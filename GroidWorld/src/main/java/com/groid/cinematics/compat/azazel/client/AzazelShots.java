@@ -237,6 +237,9 @@ public final class AzazelShots {
             cmd(p, "item replace entity @s weapon.mainhand with minecraft:bow");
             cmd(p, "item replace entity @s hotbar.5 with minecraft:arrow 32");
             cmd(p, "item replace entity @s armor.chest with minecraft:diamond_chestplate");
+            // two of the Nether's own by the arena's middle: the trial must hold them in chains too, and let them go after
+            cmd(p, "summon minecraft:wither_skeleton " + (RX + 4) + " " + floor + " " + (RZ - 4) + " {Tags:[\"groid_trial_mob\"]}");
+            cmd(p, "summon minecraft:blaze " + (RX - 4) + " " + (floor + 2) + " " + (RZ - 4) + " {Tags:[\"groid_trial_mob\"]}");
             return true;
         });
         serverWait(5);
@@ -273,6 +276,10 @@ public final class AzazelShots {
         serverWait(140);
         AutoShot.step((mc, p) -> {
             trialProbe(p, "phase trial over");
+            p.getServer().execute(() -> {
+                for (var m : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(80), m -> m.getTags().contains("groid_trial_mob")))
+                    GroidCinematics.LOG.info("[autoshot] after the trial: {} at {} noAI {} invulnerable {}", m.getType().getDescriptionId(), m.position(), m.isNoAi(), m.isInvulnerable());
+            });
             return true;
         });
     }

@@ -29,10 +29,15 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
 - **Animation**: the real entity is posed by our own clips (`f_strike`, `f_charge`, `f_cast`, `f_gather`, `f_summon` in `azazel_cine.json`, from `tools/gen_azazel_anims.py`): the server sends `CineNetwork.FightMove(entity, clip, ticks)`, `client/FightMoves` plays it and `AzazelCineModel` lays it over the bones like a scene's actor. Poses reuse the cutscene poses (not yet reviewed in Blockbench).
 - **Summoning**: statues *rise* (a gold ring closes for 2 s, then they stand, untouchable 1.5 s); he calls more between blows (every 15 / 12 / 9 s when 4 or fewer stand); each wave brings a **Gem-Keeper** (the Bossunit, tag `GroidGemKeeper`): while it lives his ward is 40% thicker, its death opens him (x1.35) for 5 s and breaks Apotheosis. A dead statue leaves a **sigil**: stand in it for 2 s to seal it, or it rises again once at half health (`GroidRisen`).
 - A wave of statues at each phase (cap 12); x0.5 damage taken while any stand; no damage to him for 20 s and he enrages (judgment every 1.2 s).
-- **The trial** (`AzazelTrial`, `GemCopy`, config `netherman.azazel_trial`, the owner's design, 2026-10-27, `claude/azazel-trial`): when the Mask Cracks scene ends,
-  before the phase's wave, he hangs 7 over the floor, untouchable and casting nothing, and every player within 48 is drawn up into a ring 9 out and 5 up
+- **The trial** (`AzazelTrial`, `GemCopy`, the owner's design, 2026-10-27, `claude/azazel-trial`): **always**, as his second phase begins (the owner,
+  2026-10-28: no config switch any more; `AzazelTrial.due`: owed from phase 1 on however it is reached, a blow past both marks too, until it has run:
+  `GroidTrialDone` on the Chariot, set only when it finishes, so one saved mid-trial runs it again; if no player is in range it waits). When the Mask
+  Cracks scene ends, before the phase's wave, he hangs 7 over the floor, untouchable and casting nothing, and every player within 48 is drawn up into a ring 9 out and 5 up
   (a place there only if he sees it with no block between and the arena's floor is under it: never outside its walls), held by four short red
-  shackle chains, wrists up and out, ankles down and out (`AzazelFx.BIND`, its param the height on the body; Levitation 255 holds them, drift is pulled back). One at a time, in random order, a player is let down
+  shackle chains, wrists up and out, ankles down and out (`AzazelFx.BIND`, its param the height on the body; Levitation 255 holds them, drift is pulled back).
+  **Every other creature in the arena** that would fight (his statues, the Gem-Keeper, anything `Enemy`) is chained where it stands: no AI, invulnerable,
+  harmless (what it was is kept on it, `GroidTrialBound`, and restored at the end or when it loads). A player who comes in during the trial is chained
+  with the rest and has their turn. One at a time, in random order, a player is let down
   5 from the middle and their **gem copy** gathers opposite (2 s of gem dust drawn down out of him). Both are set down only on a firm block that does
   nothing (`AzazelTrial.safe`: blackstone, glass...; never the Lair's `netherman:traphive`, which opens under a player into the lava below it, nor any
   block entity, fluid, fire or magma), the nearest within 5 of the spot. The copy is the player now (`GemCopy`, polished 2026-10-28, `claude/azazel-clone`):
@@ -40,7 +45,7 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   Apotheosis affixes and Sharpness counted; a pickaxe/shovel/hoe only if nothing else; a bow or crossbow only with no melee weapon; a two-handed one
   (Better Combat) empties the off hand), arrows and supplies, **every attribute with all its modifiers**, **the curios and relics they wear**
   (`CloneCurios`: put on the copy, so Curios gives it their modifiers and relic code finds them on it; slots in `data/groidcinematics/curios/entities/gem_copy.json`,
-  grown to the player's count; a curio whose code fails on a non-player is taken off, its stats kept), their effects; then health x10, armour x5, Resistance III.
+  grown to the player's count; a curio whose code fails on a non-player is taken off, its stats kept), their effects; then health x10, armour x5, Resistance IV.
   **It fights as a player** (one goal, `GemCopy.Duel`): sprints and sprint-jumps at them, circles them between swings, swings only at full strength
   (20 / its attack speed), its weapon's **Better Combat attacks** in combo order with their reach, damage multiplier, upswing (the blow lands then, if
   they are still in reach and arc) and sounds, jumps into some swings for the critical (x1.5), raises a **real shield** (vanilla blocking) between
@@ -50,8 +55,8 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   marks, implicits, gems), swings run its on-swing powers, and the right-click power is used when ready (`tryActivateWeaponAbility`, source `MOB`; e.g. Tempest's vortex).
   A copy that falls into his lava (or off the floor) bursts and gathers again on firm ground across from its player.
   It targets, hurts and is hurt by only its own player (and `/kill`); the chained neither hurt nor are hurt. Purple boss bar with its health. It ends when the
-  copy dies (the player is chained again to watch the rest) or the player dies or leaves (the copy crumbles); a duel past 5 minutes crumbles too, so no one
-  hangs forever. Each player once; then all are let down (Slow Falling 5 s) and the phase's wave comes. Copies drop nothing, give no XP, are not saved; a
+  copy dies (the player is chained again to watch the rest) or the player dies or leaves (the copy crumbles); there is no time limit (the owner, 2026-10-28:
+  one of them must fall). Each player once; then all are let down (Slow Falling 5 s) and the phase's wave comes. Copies drop nothing, give no XP, are not saved; a
   Chariot saved mid-trial is restored on load (`GroidTrial` tag). Skin: the player's own skin recoloured on the client as Paimon's gem shape is
   (`GemCopyRenderer`, the `gen_paimon_assets.py gem` ramp and sparkle), sparkle lit, a periwinkle shell. He says one thing, as each copy stands, under the fight (`Bark`, his bank,
   `tr_reborn`, padded, `VOICES['azazel:tr_']` ~10 dB under his scene lines): "From dust... you are reborn." (the owner, 2026-10-27: no more than that).

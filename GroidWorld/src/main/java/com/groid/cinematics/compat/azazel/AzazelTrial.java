@@ -31,16 +31,20 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * <b>The trial</b>, at the Mask Cracks: Azazel rises over the arena, untouchable, and chains every player in the air round it. One at a time
- * he lets one down and makes them again out of gem dust ({@link GemCopy}: their own gear, stats, relics and effects, ten times the health,
- * five times the armour, Resistance III). Only they can fight it and it fights only them; the others hang in red chains and watch. It ends
- * when the copy falls or they do (their copy goes with them), and then the next is taken, until each has had theirs. Then all are let down
- * and the fight goes on. He says one thing, as each copy stands ({@code tr_reborn}): the fight speaks in what it shows.
+ * <b>The trial</b>, always, as his second phase begins (the Mask Cracks; {@link #due}): Azazel rises over the arena, untouchable, and chains
+ * every player in the air round it, and every other creature in the arena where it stands (his statues, the Gem-Keeper, whatever else is
+ * hostile there: held, harmless and unharmed, {@link #bind}). One at a time he lets a player down and makes them again out of gem dust
+ * ({@link GemCopy}: their own gear, stats, relics and effects, ten times the health, five times the armour, Resistance IV). Only they can
+ * fight it and it fights only them; the others hang in red chains and watch. It ends only when the copy falls or they do (their copy goes
+ * with them; or they leave), and then the next is taken, until each has had theirs, those who came in during it too. Then all are let down
+ * and he fights again. He says one thing, as each copy stands ({@code tr_reborn}): the fight speaks in what it shows.
  */
 public final class AzazelTrial {
     /** On a Chariot while his trial runs (what he was before it, to be restored). */
     static final String TAG = "GroidTrial";
-    private static final int RISE = 30, FORM = 40, BETWEEN = 50, CAP = 20 * 60 * 5;
+    /** On a Chariot whose trial has run (it is owed from his second phase until then); on a creature held in chains, what it was before. */
+    private static final String DONE = "GroidTrialDone", BOUND = "GroidTrialBound";
+    private static final int RISE = 30, FORM = 40, BETWEEN = 50;
     private static final double RING = 9, LIFT = 5, CAGE = 16, HOVER = 7;
     private static final Set<RelativeMovement> KEEP_LOOK = EnumSet.of(RelativeMovement.Y_ROT, RelativeMovement.X_ROT);
 
@@ -63,7 +67,11 @@ public final class AzazelTrial {
         final Vec3 centre, hover;
         final Runnable after;
         final List<UUID> queue = new ArrayList<>();
+        /** Those who have had their turn. */
+        final Set<UUID> done = new java.util.HashSet<>();
         final Map<UUID, Held> held = new HashMap<>();
+        /** The other creatures held where they stand, with their chains. */
+        final Map<net.minecraft.world.entity.Mob, List<AzazelFx>> bound = new HashMap<>();
         final ServerBossEvent bar = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
         Stage stage = Stage.RISING;
         long stageAt, duelFrom;
@@ -88,6 +96,16 @@ public final class AzazelTrial {
         return TRIALS.containsKey(a);
     }
 
+    /** His owed trial has run (not one started by hand). */
+    static void done(AzazelEntity a) {
+        a.getPersistentData().putBoolean(DONE, true);
+    }
+
+    /** Is his trial owed: in his second phase or past it, not run yet, not running? */
+    static boolean due(AzazelEntity a, int phase) {
+        return phase >= 1 && !a.getPersistentData().getBoolean(DONE) && !TRIALS.containsKey(a);
+    }
+
     /** Begins the trial on {@code a} for every player in {@code foes}; {@code after} runs when it is over. False if no one is there to try. */
     public static boolean start(ServerLevel level, AzazelEntity a, List<Player> foes, Runnable after) {
         if (TRIALS.containsKey(a) || foes.isEmpty()) return false;
@@ -107,6 +125,7 @@ public final class AzazelTrial {
         }
         t.stageAt = now + RISE + 20;
         TRIALS.put(a, t);
+        bindAll(t, now);
         AzazelFight.anim(a, "f_summon", RISE + 20);
         level.playSound(null, a.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 5F, 0.4F);
         level.playSound(null, a.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 4F, 0.5F);
@@ -157,6 +176,25 @@ public final class AzazelTrial {
         a.setTarget(null);
         a.getEntityData().set(AzazelEntity.ATTACK_STATE, AzazelDirector.SPAWN);
         a.getEntityData().set(AzazelEntity.MERCY_TICK, 2);
+        // whoever comes in while it runs is chained with the rest and has their turn; so is any creature that comes
+        if (now % 10 == 0) {
+            for (Player q : AzazelFight.foes(t.level, a)) {
+                if (!(q instanceof ServerPlayer sp) || t.held.containsKey(q.getUUID()) || q.getUUID().equals(t.duelist) || t.queue.contains(q.getUUID()) || t.done.contains(q.getUUID())) continue;
+                t.queue.add(q.getUUID());
+                hold(t, sp, spot(t.level, t.centre, t.hover, Math.atan2(q.getZ() - t.centre.z, q.getX() - t.centre.x)), now);
+                if (t.stage == Stage.DUEL) t.bar.addPlayer(sp);
+                com.groid.cinematics.GroidCinematics.LOG.info("[azazel] {} came into the trial: chained, to be tried", q.getGameProfile().getName());
+            }
+            bindAll(t, now);
+        }
+        for (var it = t.bound.entrySet().iterator(); it.hasNext(); ) {
+            var e = it.next();
+            var m = e.getKey();
+            if (m.isRemoved() || !m.isAlive()) {
+                for (AzazelFx f : e.getValue()) f.discard();
+                it.remove();
+            } else m.setDeltaMovement(m.getDeltaMovement().multiply(0, 1, 0));
+        }
         // the watchers stay where they hang
         for (var it = t.held.entrySet().iterator(); it.hasNext(); ) {
             var e = it.next();
@@ -190,6 +228,7 @@ public final class AzazelTrial {
             return;
         }
         t.duelist = p.getUUID();
+        t.done.add(p.getUUID());
         unchain(t.held.remove(p.getUUID()));
         Vec3 dir = p.position().subtract(t.centre).multiply(1, 0, 1);
         dir = dir.lengthSqr() < 1e-3 ? new Vec3(1, 0, 0) : dir.normalize();
@@ -247,12 +286,12 @@ public final class AzazelTrial {
         t.duelFrom = now;
     }
 
-    /** Only they fight it; it ends when one of them falls (or, so no one hangs forever, after five minutes, when it crumbles). */
+    /** Only they fight it; it ends only when one of them falls (or they leave: then it crumbles). */
     private static void duel(Trial t, long now) {
         ServerPlayer p = player(t, t.duelist);
         GemCopy c = t.copy;
         boolean copyGone = c == null || c.isRemoved() || !c.isAlive();
-        if (p == null || copyGone || now - t.duelFrom > CAP) {
+        if (p == null || copyGone) {
             if (!copyGone) {
                 GemCopy.burst(t.level, c.position());
                 c.discard();
@@ -265,7 +304,7 @@ public final class AzazelTrial {
                 t.held.put(p.getUUID(), h);
                 chain(t, p, h, now);
             }
-            com.groid.cinematics.GroidCinematics.LOG.info("[azazel] trial of {} ends: {}", t.duelist, p == null ? "fell" : copyGone ? "won" : "timed out");
+            com.groid.cinematics.GroidCinematics.LOG.info("[azazel] trial of {} ends: {}", t.duelist, p == null ? "fell or left" : "won");
             between(t, now);
             return;
         }
@@ -310,6 +349,11 @@ public final class AzazelTrial {
             t.level.playSound(null, p.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 2F, 0.6F);
         }
         t.held.clear();
+        for (var e : t.bound.entrySet()) {
+            for (AzazelFx f : e.getValue()) f.discard();
+            unbind(e.getKey());
+        }
+        t.bound.clear();
         restore(t.a);
         com.groid.cinematics.GroidCinematics.LOG.info("[azazel] trial over");
         if (t.a.isAlive() && !t.a.isRemoved()) t.after.run();
@@ -380,7 +424,73 @@ public final class AzazelTrial {
 
     // ------------------------------------------------------------------ while it runs, no one else takes part
 
-    /** The copy hurts only its own player; those in chains neither hurt nor are hurt. */
+    // ------------------------------------------------------------------ the others, held where they stand
+
+    /**
+     * Every creature in his arena that would fight (his statues and Gem-Keeper, anything hostile), but him, the copies and players, held where
+     * it stands in two red chains: its mind stopped, untouchable, harmless ({@link #onAttack}). What it was is kept on it ({@code BOUND}), so a
+     * creature saved mid-trial wakes as it was ({@link #onJoin}).
+     */
+    private static void bindAll(Trial t, long now) {
+        var box = new net.minecraft.world.phys.AABB(t.centre, t.centre).inflate(AzazelFight.RANGE, 24, AzazelFight.RANGE);
+        for (var m : t.level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box, m -> m.isAlive() && !(m instanceof AzazelEntity) && !(m instanceof GemCopy)
+                && (m instanceof net.minecraft.world.entity.monster.Enemy || m instanceof com.benji.netherman.entity.StatueEntity
+                || m instanceof com.benji.netherman.entity.StatueBossunitEntity))) {
+            if (t.bound.containsKey(m)) continue;
+            t.bound.put(m, bind(t, m));
+            com.groid.cinematics.GroidCinematics.LOG.info("[azazel] the trial holds {} in chains", m.getType().getDescriptionId());
+        }
+    }
+
+    private static List<AzazelFx> bind(Trial t, net.minecraft.world.entity.Mob m) {
+        CompoundTag tag = m.getPersistentData();
+        if (!tag.contains(BOUND)) {
+            CompoundTag was = new CompoundTag();
+            was.putBoolean("NoAI", m.isNoAi());
+            was.putBoolean("Invulnerable", m.isInvulnerable());
+            tag.put(BOUND, was);
+        }
+        m.setNoAi(true);
+        m.setInvulnerable(true);
+        m.setTarget(null);
+        Vec3 in = t.centre.subtract(m.position()).multiply(1, 0, 1);
+        in = in.lengthSqr() < 1e-3 ? new Vec3(1, 0, 0) : in.normalize();
+        Vec3 side = new Vec3(-in.z, 0, in.x);
+        double w = Math.max(1.2, m.getBbWidth() + 0.7), h = m.getBbHeight();
+        List<AzazelFx> chains = new ArrayList<>();
+        for (int s = -1; s <= 1; s += 2) {
+            chains.add(AzazelFx.bind(t.level, m, m.position().add(side.scale(s * w)).add(in.scale(-0.5)).add(0, h + 1.4, 0), 0.72F, AzazelFx.FOREVER));
+            chains.add(AzazelFx.bind(t.level, m, m.position().add(side.scale(s * w * 0.8)).add(in.scale(-0.5)).add(0, -0.3, 0), 0.08F, AzazelFx.FOREVER));
+        }
+        t.level.playSound(null, m.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 1.5F, 0.6F);
+        return chains;
+    }
+
+    /** As it was before it was held. */
+    private static void unbind(net.minecraft.world.entity.Mob m) {
+        CompoundTag tag = m.getPersistentData();
+        if (!tag.contains(BOUND)) return;
+        CompoundTag was = tag.getCompound(BOUND);
+        tag.remove(BOUND);
+        m.setNoAi(was.getBoolean("NoAI"));
+        m.setInvulnerable(was.getBoolean("Invulnerable"));
+    }
+
+    /** A creature saved while held (its trial is gone with the server): as it was. */
+    @SubscribeEvent
+    public static void onJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof net.minecraft.world.entity.Mob m) || !m.getPersistentData().contains(BOUND)) return;
+        for (Trial t : TRIALS.values()) if (t.bound.containsKey(m)) return;
+        unbind(m);
+    }
+
+    private static boolean bound(net.minecraft.world.entity.Entity e) {
+        if (!(e instanceof net.minecraft.world.entity.Mob m)) return false;
+        for (Trial t : TRIALS.values()) if (t.bound.containsKey(m)) return true;
+        return false;
+    }
+
+    /** The copy hurts only its own player; those in chains, players or not, neither hurt nor are hurt. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onAttack(LivingAttackEvent event) {
         if (TRIALS.isEmpty()) return;
@@ -390,6 +500,10 @@ public final class AzazelTrial {
             return;
         }
         if (src.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        if (bound(event.getEntity()) || bound(src.getEntity())) {
+            event.setCanceled(true);
+            return;
+        }
         for (Trial t : TRIALS.values()) {
             if (t.held.containsKey(event.getEntity().getUUID()) || (src.getEntity() != null && t.held.containsKey(src.getEntity().getUUID()))) {
                 event.setCanceled(true);

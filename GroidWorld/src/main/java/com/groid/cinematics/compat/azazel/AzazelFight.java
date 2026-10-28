@@ -65,7 +65,7 @@ public final class AzazelFight {
     /** What one blow of his takes before the phase. */
     private static final float BASE = 11F;
     private static final int[] REST = {130, 95, 45};
-    private static final double RANGE = 48;
+    static final double RANGE = 48;
     private static final int STATUE_CAP = 12;
     private static final int[] SUMMON = {900, 700, 520};
 
@@ -196,12 +196,19 @@ public final class AzazelFight {
                 continue;
             }
             int phase = Math.min(2, a.getEntityData().get(AzazelEntity.PHASE_STATE));
+            boolean trialDue = AzazelTrial.due(a, phase) && !manual;
             if (phase > s.lastPhase) {
                 s.lastPhase = phase;
-                // the Mask Cracks: his trial first, each of you against yourself; the phase opens when it is over
-                if (phase == 1 && CineConfig.AZAZEL_TRIAL.get() && !manual
-                        && AzazelTrial.start(level, a, foes(level, a), () -> opened(level, a, s, phase, statues(level, a).size()))) continue;
-                opened(level, a, s, phase, statues.size());
+                if (!trialDue) opened(level, a, s, phase, statues.size());
+            }
+            // his second phase, however it is reached (a blow past both marks too): his trial first, each of you against yourself, and
+            // nothing else until it is over; owed until it has run (no one here yet, or a Chariot saved mid-trial: it waits, then runs)
+            if (trialDue) {
+                List<Player> fs = foes(level, a);
+                if (!fs.isEmpty() && AzazelTrial.start(level, a, fs, () -> {
+                    AzazelTrial.done(a);
+                    opened(level, a, s, phase, statues(level, a).size());
+                })) continue;
             }
             if (now >= s.nextGem) {
                 s.nextGem = now + 20;
