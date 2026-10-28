@@ -96,7 +96,8 @@
 1	 -58.6 
 1	 -59 -16.5 0 0
 1	 -59 -70.5 0 0
-4	 -60 
+1	 -59.3 
+6	 -60 
 1	 -60 0.5
 1	 -60 0.5 -90 -5
 1	 -60 0.5 -90 12
@@ -114,8 +115,8 @@
 2	 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 2	 10
 1	 110 
-1	 111 15
 1	 12
+1	 15
 1	 180 0
 1	 180 10
 1	 180 22
@@ -583,10 +584,10 @@
 1	%-34s -> %s
 1	%-8s job=%-6s auto=%-6s -> %s
 1	%-9s parse=%-9s(%.1f) model=%-9s %.3f  -> %s%-9s %s   [%s]%n
-6	%.1f
+7	%.1f
 1	%.1f %.1f %.1f
 1	%.1f%%
-8	%.2f
+9	%.2f
 2	%.2f %.2f %.2f %.1f
 1	%.4f
 1	%.5f
@@ -1003,7 +1004,7 @@
 1	.walk
 1	.wav
 1	.zip
-16	/
+17	/
 1	//
 1	/assets/
 1	/assets/groidcinematics/animations/dragon_extra.json
@@ -4749,6 +4750,7 @@
 1	[autoshot] tremor sea filmed
 1	[autoshot] tremor side filmed
 1	[autoshot] tremor walk filmed
+1	[autoshot] trial chase: {} blocks/s, {} from its player | at {} player {} target {} navDone {} path {} reach {} goals {} ground {} motion {}
 1	[autoshot] trial {}: chariot at {} invulnerable {} trial {} state {} | player at {} hp {}/{} armor {} levitating {}
 1	[autoshot] trial {}: copy at {} speed {} hp {}/{} armor {} damage {} resistance {} target {} main {}
 1	[autoshot] trophy files: {}
@@ -7769,7 +7771,7 @@
 1	forceload add -128 -128 127 127
 1	forceload add -64 -64 63 63
 2	forceload add 2850 2850 3150 3150
-1	forceload add 96 
+1	forceload add 96 -76 
 1	forceload remove all
 1	fore_arm1
 2	forearm
@@ -11951,7 +11953,7 @@
 1	setTexture
 1	setThrower
 1	setUser
-14	setblock 
+16	setblock 
 1	setblock -4 -60 0 minecraft:chest{Items:[{Slot:0b,id:\\"minecraft:dirt\\",Count:30b}]}
 1	setblock 0 -55 0 minecraft:air
 1	setblock 0 -55 0 minecraft:stone
@@ -11962,9 +11964,7 @@
 1	setblock 0 -57 0 minecraft:glass
 1	setblock 0 -57 0 minecraft:stone
 1	setblock 0 -60 -13 minecraft:water
-1	setblock 100 -60 
 1	setblock 100 -60 3 groidcinematics:groidcinematics_paimon_trophy[facing=south]
-1	setblock 102 -60 
 1	setblock 102 -60 0 air destroy
 1	setblock 21 -59 6 minecraft:water
 1	setblock 3 -60 0 minecraft:air
@@ -13085,7 +13085,7 @@
 1	tp @e[type=eeeabsmobs:nameless_guardian] 
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-58	tp @s 
+59	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
@@ -13147,7 +13147,6 @@
 2	tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:zombie,limit=1] eyes
 1	tp @s 0.5 -60 11.5 180 6
 1	tp @s 1.5 -60 0.5 facing 3.5 -59.5 0.5
-1	tp @s 101 -59.3 
 1	tp @s 101 -59.4 6 180 20
 1	tp @s 102 -59 22 180 10
 1	tp @s 11 -53 8 180 35
