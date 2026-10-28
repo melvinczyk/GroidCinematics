@@ -109,6 +109,7 @@ public final class GroidCinematics {
         }
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> bus.addListener(com.groid.cinematics.solo.client.SoloHud::register));
         com.groid.cinematics.trophy.Trophies.init(bus);
+        com.groid.cinematics.board.Boards.init(bus);
     }
 
     private void setup(FMLCommonSetupEvent event) {

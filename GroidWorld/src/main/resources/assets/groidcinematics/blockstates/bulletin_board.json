@@ -1,0 +1,2 @@
+{"variants": {"facing=north": {"model": "groidcinematics:block/bulletin_board"}, "facing=east": {"model": "groidcinematics:block/bulletin_board", "y": 90},
+  "facing=south": {"model": "groidcinematics:block/bulletin_board", "y": 180}, "facing=west": {"model": "groidcinematics:block/bulletin_board", "y": 270}}}
