@@ -13,6 +13,8 @@ docs/TROPHIES.md walks through adding one. Commands:
   solo <id> <tex> [<tex>...]       the solo trophy's look: the boss's second or final phase. Each <tex> (namespace:path under
                                    textures/, e.g. cataclysm:entity/ignis/ignis_soul_idle_0) is laid over the texture the trophy was
                                    cut from (found by matching its faces), then cut out the same way: <id>_solo.png
+  grow <id> <k>                    both statues k times bigger (overhanging the block: Ashlord's long skull), its row's "grow";
+                                   again after add or body rebuild it
   external <item id> <boss id> <tier>   another mod's trophy (Twilight Forest's): given and gilded by us, drawn by its own mod
   refresh                          every generated file again from the table (after editing it by hand: sound, particles, tier, head)
   pack <pack dir>                  one time, with the jar that has the trophies: the pack stops making and giving trophies
@@ -563,6 +565,32 @@ def body(args):
     print(tid, 'solo body', opt.get('part'))
 
 
+def grow(tid, k):
+    """Both statues (plain and solo) k times their size about the middle of the floor, overhanging the block where they must (a long
+    skull: Ashlord's). The collision box grows inside the block; the worn display shrinks back so it looks the same on a head.
+    Recorded as the row's "grow"; run it again after add or body rebuild the statue."""
+    k = float(k)
+    for f in (tid + '.obj', tid + '_solo.obj'):
+        p = os.path.join(MODELS, f)
+        if os.path.exists(p):
+            write(p, ''.join('v %.5f %.5f %.5f\n' % (0.5 + (v[0] - 0.5) * k, v[1] * k, 0.5 + (v[2] - 0.5) * k)
+                             if l.startswith('v ') and (v := [float(x) for x in l.split()[1:4]]) else l
+                             for l in open(p).read().splitlines(True)))
+    r = row_of(tid)
+    b = r['box']
+    r['box'] = [round(max(0.0, 8 + (b[0] - 8) * k), 2), 0.0, round(max(0.0, 8 + (b[2] - 8) * k), 2),
+                round(min(16.0, 8 + (b[3] - 8) * k), 2), round(min(24.0, b[4] * k), 2), round(min(16.0, 8 + (b[5] - 8) * k), 2)]
+    h = dict(r.get('head', HEAD))                     # the display scales about the block's middle: the floor moves up by 8 px
+    s = h['scale'][1]
+    h['translation'] = [h['translation'][0], round(h['translation'][1] - 8 * s * (1 - 1 / k), 3), h['translation'][2]]
+    h['scale'] = [round(x / k, 3) for x in h['scale']]
+    r['head'] = h
+    r['grow'] = round(r.get('grow', 1.0) * k, 3)
+    put(r)
+    refresh_one(r)
+    print(tid, 'grown', r['grow'], r['box'])
+
+
 def external(item, boss, tier):
     tid = item.split(':')[1] if item.split(':')[1].startswith(item.split(':')[0]) else item.replace(':', '_')
     put({'id': tid, 'item': item, 'boss': boss, 'tier': int(tier)})
@@ -627,6 +655,8 @@ if __name__ == '__main__':
                 solo(line.split()[0], line.split()[1:])
     elif cmd == 'body':
         body(sys.argv[2:])
+    elif cmd == 'grow':
+        grow(sys.argv[2], sys.argv[3])
     elif cmd == 'external':
         external(*sys.argv[2:5])
     elif cmd == 'refresh':
