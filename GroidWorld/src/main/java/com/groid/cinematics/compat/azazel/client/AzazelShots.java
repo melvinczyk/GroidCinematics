@@ -98,6 +98,8 @@ public final class AzazelShots {
             cmd(p, "effect clear @s minecraft:resistance");
             cmd(p, "attribute @s minecraft:generic.max_health base 400");
             cmd(p, "effect give @s minecraft:instant_health 5 20 true");
+            // two gems set in the chestplate as Apotheosis keeps them (affix_data.gems), for "You wear my work" to call back (stand-ins: no Apotheosis here)
+            cmd(p, "item replace entity @s armor.chest with minecraft:diamond_chestplate{affix_data:{gems:[{id:\"minecraft:emerald\",Count:1b,tag:{affix_data:{rarity:\"apotheosis:epic\"}}},{id:\"minecraft:amethyst_shard\",Count:1b}]}}");
             cmd(p, vantage);
             return true;
         });
@@ -108,7 +110,9 @@ public final class AzazelShots {
             final int phase = ph;
             for (String mv : moves) {
                 if (mv.equals("tithe")) continue;
-                if (phase > 0 && !(mv.equals("rush") || mv.equals("smite") || mv.equals("cleave") || mv.equals("blades") || mv.equals("chains") || mv.equals("rain")
+                boolean wrath = java.util.List.of("quake", "gaze", "volley", "reclaim", "arsenal", "congregation", "mirrors").contains(mv);
+                if (wrath && (phase == 0 && !mv.equals("quake") && !mv.equals("volley") || mv.equals("mirrors") && phase < 2)) continue;
+                if (!wrath && phase > 0 && !(mv.equals("rush") || mv.equals("smite") || mv.equals("cleave") || mv.equals("blades") || mv.equals("chains") || mv.equals("rain")
                         || (phase == 2 && mv.equals("apotheosis")))) continue;
                 if (phase == 0 && mv.equals("apotheosis")) continue;
                 AutoShot.step((mc, p) -> {
@@ -141,6 +145,33 @@ public final class AzazelShots {
                 });
             }
         }
+        // a called-back gem struck breaks; a mirror struck shatters
+        AutoShot.step((mc, p) -> {
+            cmd(p, vantage);
+            AutoShot.cmd(p, "groid azazel move reclaim 2");
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            p.getServer().execute(() -> {
+                var level = p.serverLevel();
+                GroidCinematics.LOG.info("[autoshot] while the gems circle: player attack {} armor {} weakness {}", p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE),
+                        p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR), p.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS));
+                for (var box : level.getEntitiesOfClass(net.minecraft.world.entity.Interaction.class, p.getBoundingBox().inflate(80))) p.attack(box);
+                for (var m : level.getEntitiesOfClass(com.groid.cinematics.compat.azazel.MirrorChariot.class, p.getBoundingBox().inflate(80))) {
+                    m.hurt(p.damageSources().playerAttack(p), 10F);
+                    GroidCinematics.LOG.info("[autoshot] struck a mirror: removed {}", m.isRemoved());
+                }
+            });
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            GroidCinematics.LOG.info("[autoshot] after the gems broke: player attack {} armor {} weakness {}", p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE),
+                    p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR), p.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS));
+            AutoShot.grab(mc, "az_fight_gems_broken.png");
+            return true;
+        });
     }
 
     /** The Mask Cracks and the trial that follows it, the player geared so the copy has something to copy. */
@@ -570,17 +601,13 @@ public final class AzazelShots {
             return true;
         });
         AutoShot.wait(20);
-        // the floor of the nave under the rite
+        // the floor of the nave under the rite: the hall's own (mansion_boss's floor is its layer 28), not scanned for (with the whole Lair a
+        // client-side scan can run before every piece has reached it, and found a block 5 up: the rite built there was never answered)
         AutoShot.step((mc, p) -> {
-            for (int y = Y + 46; y > Y + 10; y--) {
-                var below = mc.level.getBlockState(new BlockPos(RX, y - 1, RZ));
-                if (!below.isAir() && mc.level.getBlockState(new BlockPos(RX, y, RZ)).isAir() && mc.level.getBlockState(new BlockPos(RX, y + 1, RZ)).isAir()) {
-                    floor = y;
-                    break;
-                }
-            }
-            GroidCinematics.LOG.info("[autoshot] the nave floor at {} {} {}", RX, floor, RZ);
-            return floor != Integer.MIN_VALUE;
+            floor = Y + 29;
+            var under = p.serverLevel().getBlockState(new BlockPos(RX, floor - 1, RZ));
+            GroidCinematics.LOG.info("[autoshot] the nave floor at {} {} {} ({})", RX, floor, RZ, under.getBlock());
+            return !under.isAir();
         });
     }
 

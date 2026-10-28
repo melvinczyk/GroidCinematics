@@ -16,6 +16,8 @@ public final class AzazelCompat {
         MinecraftForge.EVENT_BUS.register(MansionSeal.class);
         MinecraftForge.EVENT_BUS.register(AzazelFight.class);
         MinecraftForge.EVENT_BUS.register(AzazelTrial.class);
+        MinecraftForge.EVENT_BUS.register(AzazelWrath.class);
+        modBus.addListener((net.minecraftforge.event.entity.EntityAttributeCreationEvent e) -> e.put(AzazelFx.MIRROR.get(), com.benji.netherman.entity.AzazelEntity.createAttributes().build()));
         modBus.addListener((net.minecraftforge.event.entity.EntityAttributeCreationEvent e) -> e.put(AzazelFx.GEM_COPY.get(), GemCopy.attributes().build()));
         MinecraftForge.EVENT_BUS.register(SkyWheel.class);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.azazel.client.SkyWheelRenderer.class));

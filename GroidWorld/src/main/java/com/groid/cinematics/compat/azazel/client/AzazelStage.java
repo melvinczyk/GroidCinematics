@@ -130,7 +130,7 @@ public final class AzazelStage {
     @Nullable
     public static AzazelEntity actor(int phase) {
         Entity e = Ghost.actor("netherman:azazel", "azazel_cine");
-        if (!(e instanceof AzazelEntity a)) return null;
+        if (!(e instanceof AzazelEntity a) || com.groid.cinematics.compat.azazel.MirrorChariot.isMirror(a)) return null;
         a.getEntityData().set(AzazelEntity.IS_AGGRO, true);
         a.getEntityData().set(AzazelEntity.ATTACK_STATE, 0);
         a.getEntityData().set(AzazelEntity.PHASE_STATE, phase);

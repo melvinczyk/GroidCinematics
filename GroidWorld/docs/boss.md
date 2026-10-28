@@ -26,6 +26,26 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   killing every statue fizzles it and leaves him open x1.35 for 7 s; otherwise 60% of your max health).
 - He comes for you himself (all phases; Smite from the Mask Cracks): **Wheel Rush** (a lane drawn through a player, he charges down it, slam at the end), **Smite** (the mod's spikes follow one player, five in a row), **Wing Cleave** (a gold fan, then his wings cut it; twice from the Mask Falls). Our hits are `mobAttack(Azazel)` scaled from his own attack_damage, so the datapack's armor shred/pierce (`Boss Base Armor.zip`, tier 5) applies.
 - More: **Gilded Rain** (marked columns of gold all over the arena), **Wing Gale** (everything within 14 blocks thrown outward), **Orbit Blades** (the mod's `AzazelSpikesProjectileEntity` circles him in two rings, then flies at you).
+- **His wrath** (`AzazelWrath`, the owner's picks, 2026-10-28, `claude/azazel-epic`; all made of what exists: the Cult of Azazel's entities, items, sounds,
+  our clips, vanilla particles and display entities):
+  - **Earthquake** (all phases): lanes drawn from him through each player and two beside, then the floor cracks down them (the floor's own block thrown up);
+    it takes whoever is on the ground on a lane. The mod's own `AzazelEarthquakeEntity` breaks and places blocks (it would open the Lair onto its lava), so it is not used.
+  - **Gaze of the Mask** (Mask Cracks on): a fan drawn, then a beam from his mask sweeps it, stopped by any block (the pillars are cover); burns.
+  - **Crimson volley** (all phases): three salvos of the mod's Crimson Arrows, and his `AzazelSplashEntity` falling on marked spots, leaving burning pools.
+  - **"You wear my work"** (Mask Cracks on; `reclaim`): he calls back the Apotheosis gems set in whoever carries the most (read from `affix_data.gems`;
+    **the gear keeps every gem**, the owner, 2026-10-28). Their likenesses (display entities of the gems themselves) circle him for 15 s (+3 s a phase):
+    the player gets Weakness and -7% attack damage and armour per gem's worth (rarity: common 1 .. ancient 2.5; at most -50%), he +6% damage and
+    -4% damage taken per worth. Strike a gem (an interaction hitbox) to break it; all broken, it ends and he is open 5 s.
+  - **Cult weapons** (Mask Cracks on; `arsenal`), his own item models on display entities: the **scythe** sweeps a drawn ring round him (jump it), the
+    **spear** is thrown down a lane and stands in the floor, the **shield** floats before him 8 s (projectiles do nothing, blows from in front half).
+  - **The congregation** (from the Mask Cracks, every 45-60 s): 4-6 Believers rise in two rows at the hall's edge and pray (the mod's `IS_PRAYING`
+    pose, no AI); each heals him 0.25% a second (gold thread) until killed; a Manipulator with them, and a Gehinnom Guard from the Mask Falls.
+  - **Mirror Chariots** (the Mask Falls, every 60 s while none stand; `MirrorChariot`, the mod's class with no mind, no boss bar, his model): two
+    circle with him and cast Smite in turn; a blow shatters one (it gathers again 8 s later); only he bleeds gem dust when struck; every 12 s he
+    trades places with one. Our scenes, fight and commands never take a mirror for the Chariot (`MirrorChariot.isMirror`).
+  - **Last breath** (under 10% in the Mask Falls): a bell toll, then the hall darkens every 10 s (Darkness), rests of 10-22 ticks, Apotheosis every 15 s.
+  Test: `-Pautoshot=azazelfight` forces every move at each phase it is in (three frames each, `az_fight_p<phase>_<move>_<tick>.png`), then breaks
+  the called-back gems and strikes a mirror; `/groid azazel move <name> [phase]`.
 - **Animation**: the real entity is posed by our own clips (`f_strike`, `f_charge`, `f_cast`, `f_gather`, `f_summon` in `azazel_cine.json`, from `tools/gen_azazel_anims.py`): the server sends `CineNetwork.FightMove(entity, clip, ticks)`, `client/FightMoves` plays it and `AzazelCineModel` lays it over the bones like a scene's actor. Poses reuse the cutscene poses (not yet reviewed in Blockbench).
 - **Summoning**: statues *rise* (a gold ring closes for 2 s, then they stand, untouchable 1.5 s); he calls more between blows (every 15 / 12 / 9 s when 4 or fewer stand); each wave brings a **Gem-Keeper** (the Bossunit, tag `GroidGemKeeper`): while it lives his ward is 40% thicker, its death opens him (x1.35) for 5 s and breaks Apotheosis. A dead statue leaves a **sigil**: stand in it for 2 s to seal it, or it rises again once at half health (`GroidRisen`).
 - A wave of statues at each phase (cap 12); x0.5 damage taken while any stand; no damage to him for 20 s and he enrages (judgment every 1.2 s).

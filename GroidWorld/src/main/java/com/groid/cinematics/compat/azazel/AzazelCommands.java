@@ -42,7 +42,7 @@ public final class AzazelCommands {
                     int n = 0;
                     for (var level : ctx.getSource().getServer().getAllLevels()) {
                         for (var e : level.getAllEntities()) {
-                            if (e instanceof AzazelEntity) {
+                            if (e instanceof AzazelEntity) {           // his mirrors too
                                 e.discard();
                                 n++;
                             }
@@ -207,7 +207,7 @@ public final class AzazelCommands {
 
     private static AzazelEntity nearest(CommandSourceStack src) {
         var pos = src.getPosition();
-        var a = src.getLevel().getEntitiesOfClass(AzazelEntity.class, new AABB(pos, pos).inflate(96)).stream().filter(e -> e.isAlive())
+        var a = src.getLevel().getEntitiesOfClass(AzazelEntity.class, new AABB(pos, pos).inflate(96)).stream().filter(e -> e.isAlive() && !MirrorChariot.isMirror(e))
                 .min(Comparator.comparingDouble(e -> e.distanceToSqr(pos))).orElse(null);
         if (a == null) src.sendFailure(Component.literal("No Divine Chariot within 96 blocks."));
         return a;
