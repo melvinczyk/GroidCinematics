@@ -33,9 +33,22 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   before the phase's wave, he hangs 7 over the floor, untouchable and casting nothing, and every player within 48 is drawn up into a ring 9 out and 5 up
   (a place there only if he sees it with no block between and the arena's floor is under it: never outside its walls), held by four short red
   shackle chains, wrists up and out, ankles down and out (`AzazelFx.BIND`, its param the height on the body; Levitation 255 holds them, drift is pulled back). One at a time, in random order, a player is let down
-  5 from the middle and their **gem copy** gathers opposite (2 s of gem dust drawn down out of him). The copy is `SoulClone`'s moveset on the player now:
-  armour, both hands, arrows and supplies, **every attribute with all its modifiers** (relics/curios too: Curios gives theirs as transient modifiers;
-  gear's and effects' own are left out and come back with the gear and effects), their effects; then health x10, armour x5, Resistance III.
+  5 from the middle and their **gem copy** gathers opposite (2 s of gem dust drawn down out of him). Both are set down only on a firm block that does
+  nothing (`AzazelTrial.safe`: blackstone, glass...; never the Lair's `netherman:traphive`, which opens under a player into the lava below it, nor any
+  block entity, fluid, fire or magma), the nearest within 5 of the spot. The copy is the player now (`GemCopy`, polished 2026-10-28, `claude/azazel-clone`):
+  armour and off hand, **their best weapon** (`CloneWeapons.best`: the hardest-hitting melee weapon in their hands or inventory as they would swing it,
+  Apotheosis affixes and Sharpness counted; a pickaxe/shovel/hoe only if nothing else; a bow or crossbow only with no melee weapon; a two-handed one
+  (Better Combat) empties the off hand), arrows and supplies, **every attribute with all its modifiers**, **the curios and relics they wear**
+  (`CloneCurios`: put on the copy, so Curios gives it their modifiers and relic code finds them on it; slots in `data/groidcinematics/curios/entities/gem_copy.json`,
+  grown to the player's count; a curio whose code fails on a non-player is taken off, its stats kept), their effects; then health x10, armour x5, Resistance III.
+  **It fights as a player** (one goal, `GemCopy.Duel`): sprints and sprint-jumps at them, circles them between swings, swings only at full strength
+  (20 / its attack speed), its weapon's **Better Combat attacks** in combo order with their reach, damage multiplier, upswing (the blow lands then, if
+  they are still in reach and arc) and sounds, jumps into some swings for the critical (x1.5), raises a **real shield** (vanilla blocking) between
+  swings and lowers it to swing, draws a bow to full and looses crit arrows while strafing. Its client plays the same Better Combat animations a
+  player's swing does, and the weapon's hold pose (`client/CloneAnim`, Player Animator over the copy's player model; a left-handed player's copy mirrors).
+  **Simply Swords** weapons hit through its own entity hit (`SimplySwordsAPI.applyEntityWeaponHit`: the unique's on-hit power, e.g. Tempest's elemental
+  marks, implicits, gems), swings run its on-swing powers, and the right-click power is used when ready (`tryActivateWeaponAbility`, source `MOB`; e.g. Tempest's vortex).
+  A copy that falls into his lava (or off the floor) bursts and gathers again on firm ground across from its player.
   It targets, hurts and is hurt by only its own player (and `/kill`); the chained neither hurt nor are hurt. Purple boss bar with its health. It ends when the
   copy dies (the player is chained again to watch the rest) or the player dies or leaves (the copy crumbles); a duel past 5 minutes crumbles too, so no one
   hangs forever. Each player once; then all are let down (Slow Falling 5 s) and the phase's wave comes. Copies drop nothing, give no XP, are not saved; a
@@ -45,6 +58,15 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   Its speed is raised so it chases as fast as its player sprints (a mob's ground speed goes as its speed attribute squared: at a player's 0.1 it crept).
   Armour x5 needs AttributeFix (in the pack) past vanilla's cap of 30. Test: `/groid azazel trial`, `-Pautoshot=azazeltrial` (checked 2026-10-27:
   health x10, Resistance III, only its own player's blows land, rechained after, released, and the Mask Cracks starts it on its own).
+  The test builds the **whole Lair**, not its hall alone: `mansion_boss` and the five pieces the mansion's jigsaw joins to it (`mansion_cave` west,
+  `mansion_entercity` east, `mansion_city4` north, `mansion_city1` south, `mansion_churchtop2` on its roof; no rotation), their jigsaw blocks cleared;
+  the player is set down only on safe floor (`AzazelTrial.near`), carries a netherite pickaxe in hand, an iron sword and an awakened Tempest in the
+  hotbar, a shield and two Cataclysm curios; `GemCopy.trace` logs every swing, blow, shield and power; `az_trial_swing_*` films its combo close up.
+  Checked 2026-10-28 (`claude/azazel-clone`, without Simply Swords: see below): it took the sword, not the pickaxe; wore the curios; Better Combat's
+  sword combo in order (slash right, slash left, stab) at 12.5 ticks a swing, blows at the upswing, crits off its jumps, its shield raised between
+  swings; the second trial took the bow and loosed full-draw arrows. **Simply Swords not checked in game**: since `libs/` was rebuilt from the pack on
+  2026-10-28, its `-dev` jars (Simply Swords, Simply Tooltips) are the pack's production jars, whose mixins (no refmap) fail in the dev client; real
+  dev builds are needed before the Tempest path can be run.
 Untested in-game.
 
 ### How he comes and goes (read from the mod's code, `libs/cultofazazelforge-1.1.4.12.jar`)

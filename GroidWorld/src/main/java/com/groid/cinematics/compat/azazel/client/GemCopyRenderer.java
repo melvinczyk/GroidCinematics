@@ -20,8 +20,10 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.BowItem;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.ItemStack;
 import org.lwjgl.opengl.GL11;
 
 import java.util.HashMap;
@@ -32,6 +34,8 @@ import java.util.Map;
  * ({@code tools/gen_paimon_assets.py gem}): each pixel's lightness kept and put on the dust's ramp (indigo, periwinkle, blush), shifted a
  * little per 8-pixel facet, and the pixels brighter than their neighbours turned to the dust's pale pink sparkle, which alone glows. Made
  * once per skin, here, from the skin as the game has it loaded. Over it a faint periwinkle shell, and their armour and what they hold.
+ * <p>It moves as a player's body does: its swings are Better Combat's animations and its weapon's hold pose ({@link CloneAnim}), its arms
+ * raise a shield, draw a bow or charge a crossbow while it uses one.
  */
 public class GemCopyRenderer extends HumanoidMobRenderer<GemCopy, PlayerModel<GemCopy>> {
     private record Gem(ResourceLocation body, ResourceLocation glow) {}
@@ -44,11 +48,13 @@ public class GemCopyRenderer extends HumanoidMobRenderer<GemCopy, PlayerModel<Ge
     private static int made;
 
     private final PlayerModel<GemCopy> wide, slim;
+    /** This frame's swing or hold pose ({@link CloneAnim}), or null. */
+    private Object frame;
 
     public GemCopyRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new PlayerModel<>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
+        super(ctx, new Body(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
         wide = model;
-        slim = new PlayerModel<>(ctx.bakeLayer(ModelLayers.PLAYER_SLIM), true);
+        slim = new Body(ctx.bakeLayer(ModelLayers.PLAYER_SLIM), true);
         addLayer(new HumanoidArmorLayer<>(this, new HumanoidModel<>(ctx.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
                 new HumanoidModel<>(ctx.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)), ctx.getModelManager()));
         addLayer(new Shine(this));
@@ -58,10 +64,73 @@ public class GemCopyRenderer extends HumanoidMobRenderer<GemCopy, PlayerModel<Ge
     public void render(GemCopy c, float yaw, float partial, PoseStack ps, MultiBufferSource buffers, int light) {
         model = SoulCloneRenderer.skin(c).slim() ? slim : wide;
         model.setAllVisible(true);
-        boolean bow = c.getMainHandItem().getItem() instanceof BowItem || c.getMainHandItem().getItem() instanceof CrossbowItem;
-        model.rightArmPose = bow && c.isAggressive() ? HumanoidModel.ArmPose.BOW_AND_ARROW : HumanoidModel.ArmPose.ITEM;
-        model.leftArmPose = HumanoidModel.ArmPose.ITEM;
-        super.render(c, yaw, partial, ps, buffers, light);
+        HumanoidModel.ArmPose main = armPose(c, InteractionHand.MAIN_HAND), off = armPose(c, InteractionHand.OFF_HAND);
+        boolean right = c.getMainArm() == HumanoidArm.RIGHT;
+        model.rightArmPose = right ? main : off;
+        model.leftArmPose = right ? off : main;
+        frame = CloneAnim.frame(c, partial);
+        ((Body) model).frame = frame;
+        try {
+            super.render(c, yaw, partial, ps, buffers, light);
+        } finally {
+            frame = null;
+            ((Body) model).frame = null;
+        }
+    }
+
+    /** Its whole body turned as its swing turns it (a spin, a lunge). */
+    @Override
+    protected void setupRotations(GemCopy c, PoseStack ps, float age, float bodyYaw, float partial) {
+        super.setupRotations(c, ps, age, bodyYaw, partial);
+        CloneAnim.body(frame, ps);
+    }
+
+    /** What its arm holding {@code hand} does, as a player's: a shield raised, a bow drawn, a crossbow charging or loaded, else held. */
+    private static HumanoidModel.ArmPose armPose(GemCopy c, InteractionHand hand) {
+        ItemStack s = c.getItemInHand(hand);
+        if (s.isEmpty()) return HumanoidModel.ArmPose.EMPTY;
+        if (c.isUsingItem() && c.getUsedItemHand() == hand && c.getUseItemRemainingTicks() > 0) {
+            switch (s.getUseAnimation()) {
+                case BLOCK -> {
+                    return HumanoidModel.ArmPose.BLOCK;
+                }
+                case BOW -> {
+                    return HumanoidModel.ArmPose.BOW_AND_ARROW;
+                }
+                case SPEAR -> {
+                    return HumanoidModel.ArmPose.THROW_SPEAR;
+                }
+                case CROSSBOW -> {
+                    return HumanoidModel.ArmPose.CROSSBOW_CHARGE;
+                }
+                default -> {
+                }
+            }
+        }
+        if (s.getItem() instanceof CrossbowItem && CrossbowItem.isCharged(s)) return HumanoidModel.ArmPose.CROSSBOW_HOLD;
+        return HumanoidModel.ArmPose.ITEM;
+    }
+
+    /** The player model, with this frame's swing or pose laid over what {@code setupAnim} made (armour and held items follow it). */
+    private static final class Body extends PlayerModel<GemCopy> {
+        Object frame;
+
+        Body(net.minecraft.client.model.geom.ModelPart root, boolean slim) {
+            super(root, slim);
+        }
+
+        @Override
+        public void setupAnim(GemCopy c, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
+            // what an earlier frame's animation moved is put back first (vanilla does not reset every offset)
+            head.resetPose();
+            body.resetPose();
+            rightArm.resetPose();
+            leftArm.resetPose();
+            rightLeg.resetPose();
+            leftLeg.resetPose();
+            super.setupAnim(c, limbSwing, limbSwingAmount, age, headYaw, headPitch);
+            CloneAnim.parts(frame, this);
+        }
     }
 
     @Override

@@ -270,6 +270,18 @@ public final class AzazelTrial {
             return;
         }
         t.bar.setProgress(Math.max(0F, c.getHealth() / c.getMaxHealth()));
+        // dust does not drown in his lava: a copy that falls in (or off the floor) gathers again on firm ground, across from its player
+        if (c.isInLava() || c.getY() < t.centre.y - 4) {
+            Vec3 dir = p.position().subtract(t.centre).multiply(1, 0, 1);
+            dir = dir.lengthSqr() < 1e-3 ? new Vec3(1, 0, 0) : dir.normalize();
+            Vec3 back = clear(t.level, t.centre.subtract(dir.scale(5)), t.centre, t.hover);
+            GemCopy.burst(t.level, c.position());
+            c.clearFire();
+            c.fallDistance = 0;
+            c.setDeltaMovement(Vec3.ZERO);
+            c.teleportTo(back.x, back.y, back.z);
+            t.level.playSound(null, back.x, back.y, back.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 2F, 0.8F);
+        }
         // neither leaves the floor under him
         keepIn(t, p);
         keepIn(t, c);
@@ -412,10 +424,51 @@ public final class AzazelTrial {
         return centre.add(0, LIFT, 0);
     }
 
-    /** {@code at} on the floor if a body fits there and it is in the arena, else {@code fallback}. */
+    /**
+     * The floor at {@code at}, or the nearest within 5 of it, where a body can stand ({@link #safe}: firm, and not one of the Lair's trap
+     * hives over its lava) in the arena; else the same around {@code fallback}; else {@code fallback}.
+     */
     private static Vec3 clear(ServerLevel level, Vec3 at, Vec3 fallback, Vec3 hover) {
-        Vec3 g = ground(level, at.add(0, 2, 0));
-        return free(level, g) && inArena(level, fallback, hover, g.add(0, 1, 0)) ? g : fallback;
+        Vec3 g = near(level, at, 5, p -> inArena(level, fallback, hover, p.add(0, 1, 0)));
+        if (g == null) g = near(level, fallback, 6, p -> inArena(level, fallback, hover, p.add(0, 1, 0)));
+        return g == null ? fallback : g;
+    }
+
+    /** The floor nearest {@code at} (within {@code r} across, ring by ring) where a body stands {@link #safe}ly and {@code ok} holds, or null. */
+    public static Vec3 near(ServerLevel level, Vec3 at, int r, java.util.function.Predicate<Vec3> ok) {
+        for (int ring = 0; ring <= r; ring++) {
+            Vec3 best = null;
+            double bd = Double.MAX_VALUE;
+            for (int dx = -ring; dx <= ring; dx++)
+                for (int dz = -ring; dz <= ring; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
+                    Vec3 g = ground(level, at.add(dx, 2, dz));
+                    BlockPos feet = BlockPos.containing(g);
+                    Vec3 stand = new Vec3(feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5);
+                    if (Math.abs(stand.y - at.y) > 4 || !safe(level, feet) || !ok.test(stand)) continue;
+                    double d = stand.distanceToSqr(at);
+                    if (d < bd) {
+                        bd = d;
+                        best = stand;
+                    }
+                }
+            if (best != null) return best;
+        }
+        return null;
+    }
+
+    /**
+     * Can a body stand at {@code feet}: room for it, on the full top of a block that does nothing (blackstone, glass...): not one with a
+     * block entity (the Lair's trap hives open under a player into the lava below them), not a fluid, fire, magma or a block that falls.
+     */
+    public static boolean safe(ServerLevel level, BlockPos feet) {
+        BlockPos below = feet.below();
+        var under = level.getBlockState(below);
+        if (under.hasBlockEntity() || !under.getFluidState().isEmpty() || under.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK)
+                || under.is(net.minecraft.tags.BlockTags.FIRE) || under.is(net.minecraft.tags.BlockTags.CAMPFIRES)
+                || under.getBlock() instanceof net.minecraft.world.level.block.FallingBlock || !under.isFaceSturdy(level, below, net.minecraft.core.Direction.UP)) return false;
+        if (!level.getFluidState(feet).isEmpty() || !level.getFluidState(feet.above()).isEmpty()) return false;
+        return free(level, new Vec3(feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5));
     }
 
     /** Is {@code at} in his arena: seen from where he hangs with no block between, over a floor within 3 of the arena's own? */
