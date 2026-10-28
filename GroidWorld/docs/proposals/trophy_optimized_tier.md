@@ -4,7 +4,7 @@ A third trophy tier above gold, for a solo under a target time. Asked about on 2
 
 What is settled:
 
-- **It needs no new trophies.** Since 0.122.0 every trophy names its owner (`trophy/Owner`) and its look is worked out live from the
+- **It needs no new trophies.** Since 0.123.0 every trophy names its owner (`trophy/Owner`) and its look is worked out live from the
   owner's record (`trophy/client/TrophyTier`, reading the projector's per-boss solo times). An Optimized tier is one more check there:
   the owner's fastest solo of the boss at or under its target. Every copy changes look at once, and lowering a target re-tiers everyone.
 - **Look: prismatic.** A slowly shifting rainbow glint over the gold (its own glint texture and render type beside `TrophyGold`'s),

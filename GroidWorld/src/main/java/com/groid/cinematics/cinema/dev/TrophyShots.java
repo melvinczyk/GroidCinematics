@@ -157,7 +157,7 @@ final class TrophyShots {
                     if (!st.isEmpty()) p.getInventory().setItem(9 + k++, st);
                 }
                 // live tiers, in the hotbar: the player soloed Paimon above, so their plain Paimon trophy is gold; their shared Naga stays
-                // plain; an unowned Paimon trophy becomes theirs when stamped (as at a first login since 0.122.0), then gold too
+                // plain; an unowned Paimon trophy becomes theirs when stamped (as at a first login since 0.123.0), then gold too
                 var me = new com.groid.cinematics.trophy.Owner(p.getGameProfile().getName(), p.getUUID());
                 p.getInventory().setItem(0, Trophies.of(new ResourceLocation("groidcinematics", "paimon")).stack(null, me));
                 p.getInventory().setItem(1, Trophies.of(new ResourceLocation("twilightforest", "naga")).stack(null, me));
