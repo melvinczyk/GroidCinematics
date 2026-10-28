@@ -240,6 +240,32 @@ public final class TremorShots {
      * Dev: AutoShot's {@code dagonhard} mode: Dagonzilla's moves of ours. The rake in its first form, half health (it evolves where it
      * stands: the dark, the rings), then the eruption, the hunt and the Evolved rake, at an iron golem 60 blocks off.
      */
+    /**
+     * {@code dagonpace}: a real fight on the flat, each form in turn, the player (unhurtable, survival) standing off at 40 blocks: the
+     * log says each beam of its own and each move of ours ({@code [dagon]}), so how often it breathes can be counted.
+     */
+    public static void dagonPacePlan() {
+        setup();
+        for (String id : new String[]{"benstitans:dagonzilla", "benstitans:dagonzillaevolved"}) {
+            AutoShot.step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] dagon pace {}", id);
+                AutoShot.cmd(p, "kill @e[type=#groidcinematics:dagonzillas]");
+                AutoShot.cmd(p, "summon " + id + " " + X + ".5 " + (G + 1) + " " + Z + ".5 {Rotation:[0f,0f]}");
+                AutoShot.cmd(p, "gamemode survival");
+                AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 255 true");
+                AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 255 true");
+                return true;
+            });
+            for (int i = 0; i < 15; i++) {
+                AutoShot.step((mc, p) -> {
+                    AutoShot.cmd(p, "tp @s " + X + ".5 " + (G + 1) + " " + (Z + 40) + ".5 180 0");
+                    return true;
+                });
+                AutoShot.wait(100);
+            }
+        }
+    }
+
     public static void dagonHardPlan() {
         setup();
         String dz = "@e[type=#groidcinematics:dagonzillas,limit=1]";

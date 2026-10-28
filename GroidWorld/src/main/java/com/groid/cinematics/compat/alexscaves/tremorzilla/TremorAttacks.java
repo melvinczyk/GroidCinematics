@@ -25,7 +25,8 @@ import java.util.WeakHashMap;
  * light gathering). A rush that hits a wall, and a grab broken by damage, leave it staggered: frozen-skinned, taking half
  * again as much.
  * <p>
- * A titan, not a brawler: it breathes often, and three moves reach far past its feet: the <b>quake</b> (it rears and drives both
+ * Its breath (the beam, the snap, the cross, the rake, the volley) shares one long rest ({@link #breathRest}): one breath, then
+ * its feet, tail and jaws for a good while, so the beam stays its big move and not every move. Three moves reach far past its feet: the <b>quake</b> (it rears and drives both
  * feet down, rings of broken ground running out from it), the <b>rake</b> (its breath dragged across the ground at the target, the
  * ground blowing up along it) and, from its second phase, the <b>volley</b> (breath into the sky, coming down in bolts around the
  * target). Its legs are armored ({@code core.titan.Titans}): it is brought down by breaking one.
@@ -42,6 +43,8 @@ public final class TremorAttacks {
         Move move;
         int t;
         int gcd = 60;
+        /** Ticks until any breath may come again: one rest shared by all of them. */
+        int breath = 60;
         final int[] cd = new int[Move.values().length];
         Vec3 dir = Vec3.ZERO;
         @Nullable UUID victim;
@@ -100,6 +103,7 @@ public final class TremorAttacks {
         if (m.isFiring()) TremorBeam.stop(m, false);
         s.aim = null;
         if (s.move != null) s.cd[s.move.ordinal()] = 60;
+        if (s.move != null && breath(s.move)) s.breath = Math.max(s.breath, 200);
         s.move = null;
         s.gcd = 20;
     }
@@ -126,6 +130,7 @@ public final class TremorAttacks {
         State s = STATES.computeIfAbsent(m, k -> new State());
         for (int i = 0; i < s.cd.length; i++) if (s.cd[i] > 0) s.cd[i]--;
         if (s.gcd > 0) s.gcd--;
+        if (s.breath > 0 && s.move == null) s.breath--;
         long now = level.getGameTime();
         if (s.staggerUntil > 0) {
             if (now < s.staggerUntil) {
@@ -154,6 +159,8 @@ public final class TremorAttacks {
         double reach = m.getBbWidth() * 0.5, edge = m.distanceTo(target) - reach;
         Move pick = under(m, target) ? underfoot(level, s, m) : pick(level, s, edge, phase, m);
         if (pick == null) return false;
+        if (!net.minecraftforge.fml.loading.FMLEnvironment.production)                                 // dev: how often it breathes, against its other moves
+            com.groid.cinematics.GroidCinematics.LOG.info("[tremor] move {} at {} blocks, swimming {}", pick, Math.round(edge), m.isTremorzillaSwimming());
         s.move = pick;
         s.t = 0;
         run(level, m, s, target, phase, ultra);
@@ -168,7 +175,7 @@ public final class TremorAttacks {
     private static Move pick(ServerLevel level, State s, double edge, int phase, TremorzillaEntity m) {
         java.util.List<Move> pool = new java.util.ArrayList<>();
         java.util.function.BiConsumer<Move, Integer> add = (mv, w) -> {
-            if (s.cd[mv.ordinal()] <= 0) for (int i = 0; i < w; i++) pool.add(mv);
+            if (s.cd[mv.ordinal()] <= 0 && (!breath(mv) || s.breath <= 0)) for (int i = 0; i < w; i++) pool.add(mv);
         };
         // swimming: no feet under it (no stomp, no rush; it surges instead, TremorSwim)
         boolean swim = m.isTremorzillaSwimming();
@@ -179,12 +186,12 @@ public final class TremorAttacks {
             if (!swim) add.accept(Move.STOMP, 3);
             if (dry) add.accept(Move.QUAKE, 2);
             if (phase >= 2 && infront(m, m.getTarget())) add.accept(Move.GRAB, 3);
-            add.accept(Move.BEAM, phase >= 2 ? 3 : 2);
-            add.accept(Move.SNAP, phase >= 2 ? 3 : 2);
+            add.accept(Move.BEAM, 1);
+            add.accept(Move.SNAP, 1);
             if (pool.isEmpty()) return Move.SWIPE;
         } else if (swim) {
-            // in the water at range it closes in itself (swimming, surging); now and then it stops to breathe fire
-            if (edge < 120 && level.random.nextFloat() < (phase >= 2 ? 0.2F : 0.12F)) {
+            // in the water at range it closes in itself (swimming, surging); once its breath is rested it may stop to breathe
+            if (edge < 120) {
                 add.accept(Move.BEAM, 1);
                 add.accept(Move.SNAP, 2);
             }
@@ -255,10 +262,21 @@ public final class TremorAttacks {
                 TremorBoss.sound("tremorzilla_stomp_attack"));
     }
 
+    /** Its breath: the moves that fire its beam, which share one rest. */
+    private static boolean breath(Move mv) {
+        return mv == Move.BEAM || mv == Move.SNAP || mv == Move.CROSS || mv == Move.RAKE || mv == Move.VOLLEY;
+    }
+
+    /** The rest after any breath before the next (ticks): 20 s or so at first, 15 s from the second phase, 11 s Ultra. */
+    private static int breathRest(ServerLevel level, int phase) {
+        return (phase >= 3 ? 220 : phase >= 2 ? 300 : 400) + level.random.nextInt(60);
+    }
+
     /** Ends the move: the shared rest, and its own cooldown. */
     private static void end(ServerLevel level, State s, boolean ultra, int moveCd) {
         if (s.move != null) s.cd[s.move.ordinal()] = moveCd;
         Move was = s.move;
+        if (was != null && breath(was)) s.breath = breathRest(level, s.phase);
         s.move = null;
         s.gcd = s.phase >= 3 ? 1 + level.random.nextInt(4) : s.phase >= 2 ? 2 + level.random.nextInt(6) : 5 + level.random.nextInt(8);
         // melee moves chain into one another

@@ -43,8 +43,10 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 
 /**
- * Dagonzilla's fight, on top of Ben's Titans' own (its beam, pulse, trample and blows stay as it has them): its breath comes
- * round sooner, holds on its target more tightly, and goes through armor ({@link #BEAM}, in {@code minecraft:bypasses_armor}).
+ * Dagonzilla's fight, on top of Ben's Titans' own (its beam, pulse, trample and blows stay as it has them): its breath holds on its
+ * target more tightly and goes through armor ({@link #BEAM}, in {@code minecraft:bypasses_armor}), at Ben's Titans' own pace. Every
+ * move of ours is its beam too, so none comes while it breathes or for a long rest after any breath ({@link #REST}): the beam is its
+ * big move, not every move.
  * Three moves of ours, each built on its real beam:
  * <ul>
  * <li><b>Rake</b> (both forms): the beam driven into the ground ahead of it and dragged out at the target and past them; Evolved,
@@ -58,8 +60,8 @@ import java.util.WeakHashMap;
  * <ul>
  * <li><b>Hunt</b> (Evolved): a roar, and lines of pillars run out from its feet after each player in reach and close round them.</li>
  * </ul>
- * Evolved is quicker and hits harder than the first form (its own stats raised here), breathes three times as often, and its
- * pulse comes back in half the time. Ben's Titans is not loaded without its classes being present: this is only registered by
+ * Evolved is quicker and hits harder than the first form (its own stats raised here), rests less between breaths, and its pulse
+ * comes back in half the time. Ben's Titans is not loaded without its classes being present: this is only registered by
  * {@link BenstitansCompat}.
  */
 public final class DagonAttacks {
@@ -70,10 +72,15 @@ public final class DagonAttacks {
 
     private enum Move {RAKE, ERUPT, HUNT}
 
+    /** Ticks after any breath (its own or one of ours) before one of ours may start: first form, Evolved. */
+    private static final int[] REST = {360, 220};
+
     private static final class State {
         @Nullable Move move;
         int t;
         int gcd = 100;
+        /** When it last breathed (its own beam or ours): the game time. */
+        long breathed = -1000;
         final int[] cd = new int[Move.values().length];
         Vec3 dir = Vec3.ZERO;
         @Nullable Vec3 at;
@@ -248,10 +255,14 @@ public final class DagonAttacks {
         boolean evo = DagonBoss.isEvolved(m);
         State s = STATES.computeIfAbsent(m, k -> new State());
         if (m.tickCount % 100 == 0 && evo) stats(m);
-        // its own breath, sooner and closer: the charge fills faster, Evolved's wind-up runs quicker, its pulse comes back sooner
-        if (!b.firing() && b.charge() < 600) b.charge(Math.min(600, b.charge() + (evo ? 3 : 1)));
+        // its own breath at Ben's Titans' own pace (its charge is not hurried); Evolved's wind-up runs quicker, its pulse comes back sooner
         if (evo && s.move == null && b.anim() == b.prepare() && b.animTick() > 46 && b.animTick() < 110) b.anim(b.prepare(), b.animTick() + 1);
         if (evo && b.pulseCooldown() > 0) b.pulseCooldown(b.pulseCooldown() - 1);
+        if (b.firing()) {
+            if (!net.minecraftforge.fml.loading.FMLEnvironment.production && level.getGameTime() - s.breathed > 1)   // dev: how often it breathes
+                com.groid.cinematics.GroidCinematics.LOG.info("[dagon] its own beam");
+            s.breathed = level.getGameTime();
+        }
         LivingEntity target = m instanceof net.minecraft.world.entity.Mob mob ? mob.getTarget() : null;
         if ((target == null || !target.isAlive()) && m.tickCount % 20 == 0 && m instanceof net.minecraft.world.entity.Mob mob) {
             Player near = level.getNearestPlayer(m, 200);
@@ -272,8 +283,10 @@ public final class DagonAttacks {
         if (s.gcd > 0) s.gcd--;
         if (s.gcd > 0 || target == null || !target.isAlive() || m.distanceTo(target) > 140) return;
         if (b.firing() || b.wantsBreath() || b.anim() != IAnimatedEntity.NO_ANIMATION) return;
+        if (level.getGameTime() - s.breathed < REST[evo ? 1 : 0]) return;                              // its breath rests between breaths
         Move pick = pick(level, s, evo);
         if (pick == null) return;
+        if (!net.minecraftforge.fml.loading.FMLEnvironment.production) com.groid.cinematics.GroidCinematics.LOG.info("[dagon] move {}", pick);
         s.move = pick;
         s.t = 0;
         run(level, m, b, s, target, evo);
@@ -314,6 +327,7 @@ public final class DagonAttacks {
         };
         s.move = null;
         s.at = null;
+        s.breathed = level.getGameTime();
         s.gcd = evo ? 30 + level.random.nextInt(30) : 90 + level.random.nextInt(60);
     }
 

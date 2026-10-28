@@ -2,7 +2,7 @@
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-653	 
+656	 
 14	  
 2	   
 1	    
@@ -1028,12 +1028,12 @@
 2	.1
 2	.1122211.
 26	.5
-74	.5 
+76	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 5
 1	.5 180 -5
-1	.5 180 0
+2	.5 180 0
 5	.5 180 10
 1	.5 180 12
 1	.5 180 22
@@ -1053,7 +1053,7 @@
 2	.5 {NoAI:1b,Invulnerable:1b,Rotation:[180f,0f]}
 2	.5 {NoAI:1b,Invulnerable:1b}
 1	.5 {NoAI:1b}
-2	.5 {Rotation:[0f,0f]}
+3	.5 {Rotation:[0f,0f]}
 1	.additions_slot
 1	.animation.json
 1	.applies_to
@@ -4855,6 +4855,7 @@
 1	[autoshot] creating world {}
 1	[autoshot] dagon filmed
 1	[autoshot] dagon hard filmed
+1	[autoshot] dagon pace {}
 1	[autoshot] deleted old world {}
 63	[autoshot] done
 1	[autoshot] drop: {}
@@ -5093,6 +5094,8 @@
 1	[cine] {} could not be written: {}
 2	[cine] {} set {} = {}
 1	[cine] {} unhit for {} min: reset at {}
+1	[dagon] its own beam
+1	[dagon] move {}
 1	[death] {} (maxHealth {}, armour {}, toughness {}) at {} {} {} {}: {}; blow {}; health before {}; msg '{}' [{}]; killer {}; direct {}; holding {}; attack {}
 1	[dragon] 
 1	[dragon] adopted {} ({}, phase {}), home {}
@@ -5140,6 +5143,7 @@
 1	[swapcheck] {}: bread={}/{} sword={}/{} totem={}/{} offhand={} -> {}
 1	[swapcheck] {}: sword={}/{} beef={}/{} pearl={}/{} hand={} -> {}
 1	[swapcheck] {}: totem={}/{} offhand={} -> {}
+1	[tremor] move {} at {} blocks, swimming {}
 1	[trophy] groid_trophies.json unreadable: {}
 1	[twisted] could not begin its intro: {}
 1	[twisted] could not reach its cooldowns (its skills keep their own pace): {}
@@ -6117,11 +6121,13 @@
 4	bell_ringer
 1	below
 15	benstitans
+1	benstitans:dagonzilla
 1	benstitans:dagonzilla_charge_almost_complete
 1	benstitans:dagonzilla_charge_normal
 1	benstitans:dagonzilla_idle
 1	benstitans:dagonzilla_roar
 2	benstitans:dagonzilla_stomp
+1	benstitans:dagonzillaevolved
 1	berries
 1	berry
 1	berry bushes
@@ -7038,6 +7044,7 @@
 1	dagon_eyes_only
 1	dagon_hitbox.png
 2	dagonhard
+3	dagonpace
 3	dagonzilla
 1	dagonzilla_charge_complete
 1	dagonzilla_roar
@@ -7515,9 +7522,11 @@
 4	effect give @s minecraft:night_vision infinite 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
+1	effect give @s minecraft:regeneration 100000 255 true
 27	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
+1	effect give @s minecraft:resistance 100000 255 true
 56	effect give @s minecraft:resistance 100000 4 true
 2	effect give @s minecraft:saturation 100000 4 true
 1	effect give @s minecraft:slow_falling infinite 0 true
@@ -8128,7 +8137,7 @@
 1	game
 61	gamemode creative
 22	gamemode spectator
-64	gamemode survival
+65	gamemode survival
 2	gamerule announceAdvancements false
 73	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
@@ -9744,6 +9753,7 @@
 31	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
 28	kill @e[type=!player]
+1	kill @e[type=#groidcinematics:dagonzillas]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
 1	kill @e[type=dungeonnowloading:fairkeeper_boros]
@@ -12785,7 +12795,7 @@
 1	sugar_cane
 1	sum
 4	summon
-1	summon 
+2	summon 
 2	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
 2	summon benstitans:dagonzilla 
@@ -13422,7 +13432,7 @@
 1	tp @e[type=eeeabsmobs:nameless_guardian] 
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-59	tp @s 
+60	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
