@@ -225,26 +225,6 @@ public final class SoloBoard {
         return ((long) System.identityHashCode(seen) << 32) ^ stamp;
     }
 
-    /**
-     * The medal table: per player, the bosses they hold the fastest timed solo of (gold, stored in {@code kills}), the second fastest (silver, in
-     * {@code best}) and the third (bronze, in {@code solo}). Most gold first, then silver, then bronze. Only trophy bosses count.
-     */
-    public static List<Stat> medals(MinecraftServer s) {
-        load(s);
-        Map<String, int[]> tally = new HashMap<>();
-        for (Trophies.Row row : Trophies.ROWS.values()) {
-            int place = 0;
-            for (Stat t : stats(s, row.boss().toString())) {
-                if (place == 3 || t.solo() < 0 || t.solo() == Long.MAX_VALUE) break;
-                tally.computeIfAbsent(t.name(), k -> new int[3])[place++]++;
-            }
-        }
-        List<Stat> out = new ArrayList<>();
-        for (var e : tally.entrySet()) out.add(new Stat(e.getKey(), uuid(s, e.getKey()), e.getValue()[0], e.getValue()[1], e.getValue()[2]));
-        out.sort(Comparator.comparingInt((Stat t) -> -t.kills()).thenComparingInt(t -> (int) -t.best()).thenComparingInt(t -> (int) -t.solo()).thenComparing(Stat::name));
-        return out;
-    }
-
     public static UUID uuid(MinecraftServer s, String name) {
         UUID u = UUIDS.get(name);
         if (u != null) return u;

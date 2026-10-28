@@ -18,7 +18,7 @@ public final class BossRules {
     /** Tier labels and colours, by tier (0 = miniboss), the same the badges and the website use. */
     public static final String[] LABEL = {"Mini Boss", "Lesser Boss", "Greater Boss", "Elite Boss", "Apex Boss", "Mythic Boss"};
     public static final int[] COLOR = {0xCD7F32, 0x8A97A8, 0xEEBA62, 0x6FE0EE, 0xE6484B, 0xB23CFF};
-    /** A boss's weight in the badge score, by tier: a Mythic kill outranks a pile of minibosses. */
+    /** A boss's weight in the score, by tier, earned by holding its record (fastest solo): a Mythic record outranks a pile of minibosses. */
     public static final int[] WEIGHT = {1, 4, 9, 16, 25, 36};
 
     private BossRules() {}

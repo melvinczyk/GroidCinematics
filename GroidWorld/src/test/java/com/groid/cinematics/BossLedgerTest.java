@@ -71,7 +71,7 @@ class BossLedgerTest {
         assertEquals(0, l.summary(CAT).bosses().get("x").kills);
     }
 
-    @Test void medalsFirstBloodAndBadges() {
+    @Test void recordsScoreFirstBloodAndBadges() {
         BossLedger l = new BossLedger();
         l.add(kill("x_mythic", 1000, 90_000, "a", A, "a", 1000));
         l.add(kill("x_mythic", 200_000, 60_000, "b", B, "b", 1000));
@@ -79,13 +79,14 @@ class BossLedgerTest {
         BossLedger.Summary s = l.summary(CAT);
         assertEquals(List.of(A), s.bosses().get("x_mythic").pioneers);
         assertEquals(List.of(B, A), s.bosses().get("x_mythic").soloists());                             // b's 60 s beats a's 90 s
-        assertEquals(1, s.players().get(B).medals[0]);
-        assertEquals(1, s.players().get(A).medals[1]);
-        assertEquals(1, s.players().get(A).stars[5]);
+        assertEquals(1, s.players().get(B).records);
+        assertEquals(0, s.players().get(A).records);
+        assertEquals(1, s.players().get(A).stars[5]);                                                   // badges still count every boss beaten
         assertEquals(1, s.players().get(A).stars[0]);
-        assertEquals(36 + 1, s.players().get(A).score);
+        assertEquals(36, s.players().get(B).score);                                                     // only the record holder scores the boss
+        assertEquals(0, s.players().get(A).score);                                                      // first blood and a shared mini kill score nothing
+        assertEquals(B, s.ranked().get(0).id);
         assertEquals(1, s.ranked().get(0).rank);
-        assertEquals(A, s.ranked().get(0).id);                                                         // same score, a has first blood
     }
 
     @Test void fightsJsonRoundTrips() {
@@ -135,7 +136,7 @@ class BossLedgerTest {
         System.out.println("[real] fights " + l.fights().size() + ", bosses " + s.bosses().size() + ", players " + s.players().size());
         for (var p : s.ranked())
             System.out.println("[real] #" + p.rank + " " + p.name + " score " + p.score + " kills " + p.kills + " assists " + p.assists + " bosses " + p.bosses
-                    + " firsts " + p.firsts + " solos " + p.solos + " records " + p.records + " medals " + p.medals[0] + "/" + p.medals[1] + "/" + p.medals[2]);
+                    + " firsts " + p.firsts + " solos " + p.solos + " records " + p.records);
         String json = l.fightsJson();
         System.out.println("[real] fights.json " + json.length() + " bytes (was " + Files.size(d.resolve("boss_fights.json")) + " + " + Files.size(d.resolve("boss_kills.json")) + ")");
         System.out.println("[real] stats.json " + l.statsJson(cat).length() + " bytes");

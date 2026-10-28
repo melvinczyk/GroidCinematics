@@ -1,9 +1,9 @@
-521	
+526	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
 649	 
-10	  
+11	  
 1	    
 1	          
 1	   (got 
@@ -31,6 +31,7 @@
 1	  scenes: 
 1	  vs found: 
 1	  where:
+1	  ·  
 1	 %s scale %s at %s;
 2	 '
 23	 (
@@ -142,10 +143,7 @@
 1	 Also 
 1	 And 
 1	 Anything left will have gone.
-2	 B
 1	 Divine Chariot(s).
-1	 G
-1	 G  
 1	 Go for the banner.
 1	 Hurt.
 1	 I can't say yet. Not until you've seen more.
@@ -160,8 +158,6 @@
 1	 Possessed Paladin(s) to dormant
 1	 Ready in 
 1	 Ready now.
-1	 S
-1	 S  
 1	 Say 'start picking up again' and I will sooner.
 1	 Say 'you can heal me again' to switch it back.
 1	 Speed: the last took %d ms from the end of speech (waiting for the end %d, queued %d, Whisper %d, for %.1f s of audio%s); over the last %d: %.0f ms (%.0f / %.0f / %.0f), %d read while they were still talking.
@@ -215,6 +211,7 @@
 1	 back out of the chests.
 1	 back to its gate
 1	 beat 
+1	 beaten
 1	 beaten 
 2	 below you
 1	 between you and this place.
@@ -234,10 +231,12 @@
 1	 blocks. I only use ones you placed yourself.
 1	 blocks. The nearest is 
 1	 blocks. Whatever's out there, it isn't here yet.
+1	 boss
 1	 boss(es) 
 1	 boss(es) to how they first loaded
 1	 boss(es) within 
 1	 boss(es), 
+1	 bosses
 1	 bosses=
 1	 broke their own 
 1	 bytes
@@ -290,9 +289,11 @@
 1	 felled
 1	 felled 
 1	 felled. 
+1	 fight
 1	 fight(s)
 1	 fight(s) going on
 1	 fight(s) going on; 
+1	 fights
 1	 fights in the ledger (
 1	 finally down. 
 1	 first
@@ -329,6 +330,7 @@
 1	 health, nothing on you. What's up?
 2	 heart
 1	 hearts)
+1	 helped, someone else got the kill
 2	 here
 1	 hounds slain, began at tick 
 2	 hour
@@ -437,7 +439,7 @@
 2	 mode
 1	 model (
 1	 model loaded).
-13	 more
+12	 more
 1	 more host
 1	 more kinds
 1	 more thing
@@ -455,6 +457,7 @@
 1	 never touched you. I'd clap.
 1	 next.
 2	 noai 
+1	 nobody had killed before
 1	 not beat
 17	 of 
 1	 of 36.
@@ -493,6 +496,8 @@
 1	 place, 
 1	 places in my head. Say 'forget <name>' first.
 1	 player(s) seen.
+2	 point
+2	 points
 1	 pools
 1	 positioned over world_surface run summon cataclysm:maledictus ~ ~ ~ {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:[\\"nocine\\"]}
 1	 positioned over world_surface run tp @s ~ ~ ~
@@ -609,7 +614,7 @@
 1	! Now we're getting somewhere. A bit of light, a lot of ego.
 1	! Stay up!
 1	! You can do this!
-17	#
+18	#
 1	# What the Wisp learned from 'did you mean...?' answers. INTENT|yeses|words, or !INTENT|words for a no. Safe to edit or delete (server restart to reload).
 1	##
 1	#%06X
@@ -856,7 +861,7 @@
 1	*glows brighter*
 1	*glows brighter* I didn't ask for that. But carry on.
 1	*turns away*
-11	+
+10	+
 1	+-*/^
 9	,
 80	, 
@@ -928,7 +933,7 @@
 1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
 1	,solo=true]
 1	,| and | or |&
-22	-
+19	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -946,7 +951,7 @@
 4	-1
 1	-1.0
 137	.
-6	. 
+7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
 1	. Chat listening: 
@@ -1053,7 +1058,7 @@
 1	.part
 4	.passive
 1	.pdb
-98	.png
+99	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1257,7 +1262,7 @@
 1	9nova_red
 1	9sweep_mad
 12	:
-24	: 
+25	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1614,6 +1619,7 @@
 1	Back. What did I miss?
 30	Backupperleg
 1	Bad lore tooltip file in {}
+1	Badges
 1	Badly. Ask me about the insult count.
 1	Banner-boy's right there. I've marked him. You're welcome.
 1	Bare hands. Bold.
@@ -1624,7 +1630,7 @@
 1	Bearers and envoys keep a piece of your max health with each blow: the Soul-Drawn.
 1	Beds are brilliant. I never get one.
 1	Behind
-2	Best
+1	Best
 1	Best light-to-human ratio in the whole pack, this.
 1	Best time
 2	BestLife
@@ -1666,6 +1672,7 @@
 1	Boss: 
 1	Bosses
 1	Bosses are out of my league. I won't mark that one.
+1	Bosses beaten
 1	Bosses speak in the fight itself (a taunt when struck, now and then, when a player falls, near their end).
 1	Both at once. You owe me a torch.
 1	Brace yourself. 
@@ -1678,7 +1685,6 @@
 1	Buffer size: 1..256 MiB
 1	Build the portal there and they'll link. Mostly. Portals have opinions.
 1	Builder golems have slept thousands of years. Some were never meant to be woken.
-2	Bulletin Board
 1	Burning, but he sent one lately. Not for another 
 1	Burning. A rider could come any night now. Or any time, in the Nether.
 1	Busy day for the undead. I mean, short.
@@ -1690,7 +1696,6 @@
 1	C creative dig: destroyBlock=
 1	CARRIES .......... 
 1	CB3F55D3-645C-4F38-A497-9C13A33DB5CF
-1	CHAMPION
 1	CHATS
 1	CHATTY/STAY
 1	CLEAVE
@@ -1716,6 +1721,7 @@
 1	Carter
 1	Catch anything? Besides my attention.
 3	Cause
+2	Champions
 1	Chance that a natural undead spawn carries Helvar's banner (it empowers undead near it and raises more; 0 turns it off).
 1	Chatting again, then. Idle talk is back.
 1	Chest
@@ -1772,6 +1778,7 @@
 1	Crown Breaker
 1	Crownwheel Pursuit
 1	Cruelty and rudeness make me sulk and grumble. I still do what you ask, but I'll be short with you. Push me far enough and I stop hiding you from him.
+1	Cuck: 
 1	Cut its echoes down to break its ward. Then it's open for a few seconds: hit hard.
 1	Cyan again. It always felt right.
 4	D
@@ -1990,6 +1997,8 @@
 1	Fire
 1	Fire! Out of it. I've put a ward on you.
 1	Fireball incoming! Hit it back or hide!
+1	First kill: 
+1	First kills
 1	Fishing is just waiting with extra steps.
 1	Fishing. The one hobby where waiting is winning.
 1	Flawless. 
@@ -2052,7 +2061,6 @@
 1	Go. I'll keep watch. Glowing at the dark.
 1	Going dark. It's a look.
 1	Going.
-1	Gold: fastest solo. Silver: second. Bronze: third.
 1	Golden hearts don't last near the Rider. He burns them off.
 1	Gone for good. Call me if you miss me.
 1	Gone gone, or 'come back when you say sorry' gone?
@@ -2382,7 +2390,6 @@
 1	GroidWispVoiceDebug
 5	H
 1	H#L-
-1	HALL OF RECORDS
 1	HALO
 1	HANG ON, 
 5	HAPPY
@@ -3083,7 +3090,6 @@
 1	Maybe. I'm still cross.
 1	Maybe. Maybe not.
 1	Meadow. Nice. Suspiciously nice.
-2	Medal table
 1	Meetings in the dark. Lights optional.
 1	Mesh layout
 1	Mhm.
@@ -3108,6 +3114,7 @@
 1	Mine's looked like that since the Nether.
 1	Mine's the better 
 1	Minecraft? It's a good world. Lots of dark. Good for glowing in.
+1	Mini 1, Lesser 4, Greater 9, Elite 16, Apex 25, Mythic 36
 1	Mini Boss
 1	Miniboss: 
 2	Minibosses
@@ -3273,7 +3280,6 @@
 1	No problem! Just doing my glow.
 1	No problem. Say the word if you want something.
 1	No recipe for 
-1	No record yet.
 1	No respawner block entity at 
 1	No room for a Seeker Drone (or GeckoLib is missing).
 1	No room for a Watcher.
@@ -3303,9 +3309,9 @@
 6	NoGravity
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
-2	Nobody has fought it yet.
+1	Nobody has beaten a boss yet.
+1	Nobody has fought it yet.
 1	Nobody has hurt it for 
-1	Nobody has soloed a boss yet.
 1	None of it would fit. Everything's back in your pack.
 2	None of the pack's 
 1	None of the pack's minibosses are within 
@@ -3584,12 +3590,13 @@
 1	Plains. Flat, quiet, and nowhere to hide.
 2	Planted
 1	Play boss cutscenes at all. Off: every boss behaves exactly as its mod made it.
-3	Player
+2	Player
 1	Players within this many blocks of a scene watch it (and are held still and kept from harm through it).
 1	Pleasure's mine. Mostly because I don't pay for anything.
 1	Poetic.
 1	Point of view
 1	Point yourself at something alive and ask again.
+1	Points: hold a boss's fastest solo. Harder bosses are worth more.
 1	Poison! Out, out, out. There. Cleaned.
 1	Popped out. Still shiny?
 1	PortalCooldown
@@ -3636,6 +3643,8 @@
 1	Realm Warden
 1	Realm Warden armor
 1	Reanimation. Watch for what he raises.
+3	Records
+1	Records held
 1	Red it is. Very dramatic. I approve.
 1	Red. Now I look like I mean it.
 1	Regard 
@@ -3814,11 +3823,11 @@
 1	Soft landings. Remember who did that.
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
 1	Solid blocks overhead needed to hide
-2	Solo
-1	Solo a boss to take
+1	Solo
 3	SoloMs
 1	Soloed by
 3	Soloist
+1	Solos
 1	Some Builder guardians have gone wrong. They still guard, they just don't know what.
 1	Some beasts and guardians stay near their own places and never wander.
 1	Some changes take hold after a restart
@@ -3860,6 +3869,7 @@
 1	Stage 
 5	Stages
 1	Standard-Bearer of Helvar
+2	Standings
 1	Starfall Chain
 1	Start with my name: 'wisp, ...'. Plain sentences work.
 2	State
@@ -4478,7 +4488,7 @@
 1	Where the boss ledger is kept, relative to the game directory: fights.json (every fight) and stats.json (kills, records, badges, ranks; what the website reads). The first start without it reads the old KubeJS files (kubejs/exported/boss_fights.json and boss_kills.json) once.
 1	Where's the fire? Is there fire? I can't smell.
 1	Which 
-1	Which fight times from the old KubeJS log count toward bests, records and medals: ALL, PLAUSIBLE (fights that account for at least half the boss's health and lasted 3 s or more; that log missed much of many fights) or NONE. Kills, assists and first blood always count.
+1	Which fight times from the old KubeJS log count toward bests and records (and so the score): ALL, PLAUSIBLE (fights that account for at least half the boss's health and lasted 3 s or more; that log missed much of many fights) or NONE. Kills, assists and first blood always count.
 1	Which item
 1	Which item? Say 'how do I craft an iron pickaxe'.
 1	Whisper
@@ -4869,6 +4879,7 @@
 1	[azazel] trial failed, ending it
 1	[azazel] trial of {} ends: {}
 1	[azazel] trial over
+1	[board] the champion statue cannot be drawn with the player renderer; drawing the plain body
 7	[bosses] 
 1	[bosses] abandoned 
 1	[bosses] auto fix is 
@@ -7054,6 +7065,7 @@
 2	deep_crack
 2	deep_hold
 2	deep_no
+2	default
 1	defeat it
 2	defeated
 2	defence
@@ -7787,7 +7799,6 @@
 2	farmer
 3	fast
 1	faster
-2	fastest solo of every boss
 1	fat
 4	fav
 1	favor
@@ -7886,7 +7897,7 @@
 1	fitch
 5	five
 1	fixstats
-8	flag
+9	flag
 2	flags
 1	flame
 1	flamed_upgrade_smithing_template
@@ -8651,6 +8662,7 @@
 1	groidcinematics:weaver
 1	groidcinematics:wisp
 1	groidcinematics_azazel
+1	groidcinematics_board_gear
 1	groidcinematics_boss_gates
 1	groidcinematics_bossfix
 1	groidcinematics_brain
@@ -8748,7 +8760,7 @@
 1	halp
 2	halt
 1	hammer
-7	hand
+8	hand
 2	hand me
 1	hand/
 1	hand/hierophant
@@ -10291,7 +10303,6 @@
 3	mean
 1	mean it
 2	meant
-1	medals
 2	medic
 5	medium
 1	medkit
@@ -10586,7 +10597,7 @@
 2	modMobGriefing
 1	modd
 7	mode
-4	model
+5	model
 4	model.bin
 4	model.onnx
 1	model.tmp
@@ -10948,6 +10959,7 @@
 1	no one likes me
 1	no one to (?:talk|play) (?:to|with)
 1	no onnxruntime.jar / model.onnx / vocab.txt in 
+2	no solo yet
 1	no such move
 1	no testable sealed piece -> FAIL
 1	no thank you
@@ -10968,6 +10980,7 @@
 1	nocine
 10	none
 1	none loaded
+1	none yet
 1	nonesuch
 1	noo
 2	noob
@@ -12314,7 +12327,7 @@
 1	sleep well
 4	slide
 2	slider
-4	slim
+6	slim
 2	slipstream
 1	slow
 1	slow danc
@@ -12510,7 +12523,13 @@
 1	starWaveFieldActive
 4	starWavePrepTimer
 3	starWaveTimer
+1	star_1
+1	star_2
+1	star_3
+1	star_4
+1	star_5
 1	star_crystal
+1	star_mini
 3	starfall
 1	starfall_chain
 2	stars
@@ -12970,6 +12989,7 @@
 2	textures/fx/helvar_seal.png
 1	textures/fx/soul_blade.png
 2	textures/fx/white.png
+1	textures/gui/badges/badge_
 1	textures/gui/icons.png
 1	textures/gui/kaizo_knight_bar.png
 1	textures/gui/kaizo_knight_bossbar.png
@@ -13101,7 +13121,6 @@
 2	the end
 1	the feat it
 1	the feeted
-1	the first place.
 1	the following 
 1	the game
 1	the liver

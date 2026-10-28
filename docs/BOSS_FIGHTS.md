@@ -65,16 +65,28 @@ moved into place, the last good `fights.json` kept as `fights.json.bak`. The web
   [kills, first ms, last ms]}} (the old kill counter's numbers for fights its log never held).
 - `stats.json`: `rules`, `tiers` (label, colour, badge weight), `bosses` {id: name, tier, kills, abandoned, first, last, pioneer, record,
   players [{name, uuid, kills, assists, fights, bestMs, soloMs, bestShare, bestShareAt, bestShareHp, first, last}]}, `players` {uuid:
-  name, rank, score, kills, assists, bosses, firsts, solos, records, medals [gold, silver, bronze], stars {tier: distinct bosses}}.
+  name, rank, score, kills, assists, bosses, firsts, solos, records, stars {tier: distinct bosses}}.
 
 The first start without `fights.json` migrates `kubejs/exported/boss_fights.json` and `boss_kills.json` once. The old log missed health
 its events never saw (half its fights account for under half the boss's health, a fifth "lasted" under three seconds), so
-`legacyTimes` decides which of its times count toward bests, records and medals: `ALL`, `PLAUSIBLE` (default: at least half the health
+`legacyTimes` decides which of its times count toward bests and records (and so the score): `ALL`, `PLAUSIBLE` (default: at least half the health
 accounted for and three seconds or more) or `NONE`. Its kills, assists and first blood always count.
 
-**Badges** (the old chat board's, now on the bulletin board and the site): a star per distinct boss a player killed or helped kill,
-coloured by tier; first blood; assists. Score = sum of tier weight x stars (mini 1, then 4, 9, 16, 25, 36); rank by score, then first
-blood, then assists. The art is `assets/groidcinematics/textures/gui/badges/` (from the pack's resource pack, which no longer needs it).
+**Score and rank.** A player scores a boss only by holding its record (the fastest timed solo): the boss's tier weight (mini 1, then
+4, 9, 16, 25, 36). Rank is by score, then records held, then kills. There are no medals.
+
+**Badges** (on the plinth's player card and the site; the art is `assets/groidcinematics/textures/gui/badges/`): a star per distinct boss
+a player killed or helped kill, coloured by tier; the flag for first blood; the hand, the **cuck** badge, for assists (winning fights
+where somebody else got the kill). Badges are for show and add nothing to the score.
+
+## The champion's plinth (`board/`)
+
+The `bulletin_board` block (named the Champion's Plinth; the registry name stays so placed ones survive). Rank 1, once they hold a record,
+stands on it life-size, drawn by the game's own player renderer in the armor and held items they last wore (`BoardGear`, taken from
+everyone online every 5 s and at logout, saved with the world). Their head turns slowly toward whoever comes within 10 blocks; their name
+and score are cut into the plinth's front ("Unclaimed" before anyone holds a record). Right-click the plinth or the champion: the
+standings (click a player for their statue, numbers and badges) and a Records tab (every boss's record holder; hover for the top five).
+If another mod's player layer cannot draw the statue, it falls back to the bare skinned body and logs why.
 
 ## Commands (`/groid bosses`, operators)
 
@@ -84,6 +96,6 @@ blood, then assists. The art is `assets/groidcinematics/textures/gui/badges/` (f
 
 ## Testing
 
-`./gradlew test` runs `BossLedgerTest` (the rules, the medals and badges, the file round trip, the migration). With
+`./gradlew test` runs `BossLedgerTest` (the rules, the score and badges, the file round trip, the migration). With
 `-Pgroid.export=<dir>` holding a real `boss_fights.json`, `boss_kills.json` and `Groid Tags.zip`, it also migrates them and prints the
 standings, and writes the result to the temp dir as `groid_fights_migrated.json` / `groid_stats_migrated.json`.
