@@ -30,7 +30,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * name; gold also glints with sparkles; the rest are plain white.
  */
 public final class SoloHud {
-    private static final int IN = 10, OUT = 10, STAGGER = 3, ROWS = 10, ROW_H = 14;
+    private static final int IN = 10, OUT = 10, STAGGER = 0, ROWS = 10, ROW_H = 14;
     /** Per rank: dark, mid, light, glint, and sparkles; gold, silver, bronze, the rest. */
     private static final int[][] RANK = {
             {0xC27C00, 0xFFC93A, 0xFFF0A0, 0xFFFFFF, 5},
@@ -95,7 +95,8 @@ public final class SoloHud {
     private static float slide(float t, int delay) {
         float in = Mth.clamp((t - delay) / IN, 0, 1);
         float out = Mth.clamp((t - delay - IN - hold) / OUT, 0, 1);
-        return backOut(in) * (1 - out * out);
+        float e = in * in * (3 - 2 * in);                                                                  // smooth, no overshoot
+        return e * (1 - out * out);
     }
 
     public static float backOut(float x) {
