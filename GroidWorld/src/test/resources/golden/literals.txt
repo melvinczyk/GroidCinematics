@@ -1,18 +1,20 @@
-543	
+542	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-652	 
+653	 
 14	  
+2	   
 1	    
-1	      
+1	        
 1	          
 1	   (got 
 3	   (wanted 
+1	   +
+1	   -
 1	   Damage 
 1	  '
 1	  (not addressed: it would ignore this without 'wisp')
-1	  +
 12	  ->  
 1	  ->  nevermind=
 1	  -> DIFFERS from 
@@ -102,8 +104,6 @@
 1	 (ready in 
 1	 (song 
 1	 (the Calling is not enabled: it is switched off, or GeckoLib is missing).
-1	 (took it from 
-1	 (you 
 2	 * 
 1	 + 
 2	 - 
@@ -120,7 +120,7 @@
 1	 -> success=
 2	 .
 1	 /
-7	 / 
+6	 / 
 2	 0
 5	 0 
 1	 0 10
@@ -197,7 +197,7 @@
 1	 after you.
 1	 after you; the nearest is 
 1	 age=
-1	 ahead of 
+1	 ahead
 1	 already
 1	 already. Keep the spare.
 21	 and 
@@ -213,7 +213,7 @@
 1	 arent junk
 1	 armour
 2	 as 
-4	 at 
+3	 at 
 1	 awake 
 1	 away.
 1	 back out of the chests.
@@ -221,7 +221,8 @@
 1	 beat 
 2	 beaten
 1	 beaten 
-2	 behind 
+1	 behind
+1	 behind 
 2	 below you
 1	 between you and this place.
 1	 block
@@ -318,7 +319,6 @@
 1	 free. A chest of yours is close (
 2	 from 
 1	 from the caps
-1	 from the crown
 1	 full.
 1	 gate(s)
 1	 gift, 
@@ -391,7 +391,6 @@
 1	 keeps an eye on you. Good. Two eyes, plus my glow.
 2	 killed 
 1	 kills
-1	 kills · no solo yet
 1	 left
 1	 left 
 1	 left at the worst. I aged a decade.
@@ -515,11 +514,9 @@
 1	 raw / 
 1	 recipe: 
 1	 recipes, like: 
-1	 record
 1	 record from 
 1	 record is gone. Take it back.
 1	 record: 
-1	 records
 1	 remain 
 1	 remaining 
 1	 removed
@@ -568,7 +565,6 @@
 3	 stack
 2	 stacks
 1	 stacks?(?: of (.+))? in (?:items|total)$
-2	 standings
 3	 state 
 1	 still out there
 2	 still there=
@@ -596,7 +592,6 @@
 1	 to this percent of the wearer's real hit (-1: as written). Press Set all.
 1	 took 
 1	 took the 
-1	 took the crown from 
 1	 topic, 
 1	 tracked; 
 1	 units, throne at 
@@ -622,9 +617,6 @@
 1	 {Tags:[\\"groidcine_nointro\\"]}
 2	 | 
 4	 ~
-5	 · 
-1	 · -
-1	 · nobody has killed it
 1	 × 
 1	 • 
 7	!
@@ -648,9 +640,9 @@
 1	$1.0
 1	$|^what (?:mobs|monsters) (?:do you|can you) (?:see|sense|feel)
 8	%
+1	%   
 1	% more
 1	% of a real hit
-1	% · 
 1	%)
 1	%,.2f
 1	%,d
@@ -850,7 +842,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-33	)
+31	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -883,7 +875,7 @@
 1	*glows brighter*
 1	*glows brighter* I didn't ask for that. But carry on.
 1	*turns away*
-12	+
+10	+
 1	+-*/^
 9	,
 84	, 
@@ -955,7 +947,7 @@
 1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
 1	,solo=true]
 1	,| and | or |&
-28	-
+26	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1770,7 +1762,6 @@
 1	Carter
 1	Catch anything? Besides my attention.
 3	Cause
-1	Champion
 1	Chance that a natural undead spawn carries Helvar's banner (it empowers undead near it and raises more; 0 turns it off).
 1	Chatting again, then. Idle talk is back.
 1	Chest
@@ -1795,7 +1786,6 @@
 2	CloneSupplies
 1	Close
 1	Close. When he falls, his revenants rise.
-1	Closest records
 1	Cold out. I'd shiver, if I had anything to shiver with.
 1	Collecting everything.
 1	Color logic operations and blending cannot be enabled together
@@ -2004,7 +1994,6 @@
 1	FETCH/GIFT
 1	FIGHTING, damaged   
 1	FINAL
-1	FIRST BLOOD
 1	FIRST BLOOD 
 1	Fair.
 1	FallDistance
@@ -2027,7 +2016,6 @@
 1	Fetching 
 1	Fetching.
 1	Fight Abandoned
-1	Fight a boss to get
 1	Fight time
 1	Fight you? I can't hurt anything. It's a limitation. And a relief.
 1	Fills in the command; press enter to clear the whole list
@@ -2052,7 +2040,7 @@
 1	Fire
 1	Fire! Out of it. I've put a ward on you.
 1	Fireball incoming! Hit it back or hide!
-3	First blood
+2	First blood
 1	First blood: 
 1	Fishing is just waiting with extra steps.
 1	Fishing. The one hobby where waiting is winning.
@@ -3049,10 +3037,9 @@
 2	Key
 1	Kill count: %d. I try not to look.
 1	Kill him and the host falters.
-1	Kill one and you are on the board; solo one faster than anyone and the record is yours.
 1	Kill what holds it and you get it back. Get 100 blocks away and it lifts.
 1	Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
-7	Kills
+6	Kills
 2	Kind
 1	Kneel — Crownless Edict
 1	KneelHandler
@@ -3075,7 +3062,6 @@
 1	LastHurtByMob
 1	LastHurtByPlayer
 1	Later. I'll keep your seat warm. Glowing.
-1	Latest records
 2	Lava! Don't. Please. I can't carry anything out.
 1	LayerGlow
 1	Lead on. I'll float behind. Supportively.
@@ -3139,6 +3125,7 @@
 6	MINE
 1	MISS
 3	MISSED
+1	MMM d, yyyy
 1	Made it. I'm all tingly.
 1	Maledictus
 1	Maledictus. Sealed in the Frosted Prison. He made a deal with Helvar for immortality, and Helvar kept the letter of it: sealed in his own prison.
@@ -3235,7 +3222,7 @@
 12	NAME
 1	NE
 2	NEW PERSONAL BEST  -
-2	NEW RECORD
+1	NEW RECORD
 1	NO
 3	NONE
 2	NOT
@@ -3269,9 +3256,7 @@
 1	Netherite. Shiny. I'm shinier.
 1	Neutral. A long way from done. That's the whole report.
 1	Never mind, then.
-1	New champion
 1	New place. Same glow.
-1	Newest records, first kills and crowns
 2	Next
 1	Next page
 1	Next time, land on something that isn't the ground.
@@ -3330,6 +3315,7 @@
 1	No bosses within 
 1	No clears yet
 1	No entity '
+2	No fights yet
 1	No floor for a Pursuer.
 1	No floor for a Sky Lance (or GeckoLib is missing).
 1	No floor for the Alpha.
@@ -3350,7 +3336,7 @@
 1	No problem! Just doing my glow.
 1	No problem. Say the word if you want something.
 1	No recipe for 
-1	No records yet. Solo a boss to set the first.
+2	No records yet
 1	No respawner block entity at 
 1	No room for a Seeker Drone (or GeckoLib is missing).
 1	No room for a Watcher.
@@ -3358,6 +3344,7 @@
 1	No room. At all. I'd carry something, but I'm a light.
 1	No seal stands.
 1	No sleep. I just dim a little. Don't tell anyone.
+1	No solo yet
 1	No such boss
 1	No such boss in the caps
 1	No such move
@@ -3380,10 +3367,8 @@
 6	NoGravity
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
-1	Nobody has fought a boss yet.
 1	Nobody has fought it yet.
 1	Nobody has hurt it for 
-1	Nobody has soloed it
 1	None of it would fit. Everything's back in your pack.
 2	None of the pack's 
 1	None of the pack's minibosses are within 
@@ -3450,7 +3435,6 @@
 1	Nothing to stop. I was just vibing.
 1	Nothing to undo. I haven't put anything away lately.
 1	Nothing yet. I only say what the place makes me remember, and we haven't been anywhere that did.
-1	Nothing yet. Solo a boss to set the first record.
 1	Nothing yet. Talk to your Wisp, or /wisp ask <text>, and it shows up here.
 1	Nothing. Absolutely nothing. You're alone, and so am I, and the view is great.
 1	Nothing. No %s that I can feel.
@@ -3650,7 +3634,7 @@
 1	Passengers
 1	Patched. Mostly.
 1	Pebblez
-1	Pebblez took The Warden · -16
+1	Pebblez took The Warden   -16
 1	Per move: -1 leaves the move's own written damage (it scales with the wearer's real hit); 80 makes every blow of that move deal 80% of the 
 1	Percent of the weapon's own hit (its damage with every buff, from the holder's last few swings with it) that every blow of this move deals: 
 1	Percent of the wearer's real hit that every blow of this move deals; -1 leaves the move's own written numbers.
@@ -3719,7 +3703,7 @@
 1	Realm Warden armor
 1	Reanimation. Watch for what he raises.
 2	Rec
-3	Record
+2	Record
 2	Records
 1	Records held
 1	Red it is. Very dramatic. I approve.
@@ -3905,9 +3889,7 @@
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
 1	Solid blocks overhead needed to hide
 2	Solo
-1	Solo a boss faster than anyone to take the crown.
 3	SoloMs
-1	Soloed
 2	Soloed by
 3	Soloist
 2	Solos
@@ -3952,7 +3934,7 @@
 1	Stage 
 5	Stages
 1	Standard-Bearer of Helvar
-3	Standings
+1	Standings
 1	Starfall Chain
 1	Start with my name: 'wisp, ...'. Plain sentences work.
 2	State
@@ -4621,7 +4603,7 @@
 2	Wisp: 
 1	With 
 1	With me glowing nearby. So, yes.
-1	Wither at 50% · 0:12 ahead of Zerobarbecue117
+1	Wither 50%   0:12 ahead
 1	Wither! Out, out, OUT.
 1	Withered Beast. Stay out of its ring.
 1	Within 32 blocks: 
@@ -4669,7 +4651,7 @@
 1	Yes? I'm all light.
 2	Yes? I'm here.
 1	Yo wisp, sort my stuff
-5	You
+4	You
 1	You already gave me something. Keep that one. I'm still glowing about the last.
 1	You already said that. Show me, don't tell me.
 1	You are 
@@ -4695,7 +4677,6 @@
 1	You feel watched.
 2	You have 
 1	You have everything for it.
-1	You have not fought a boss yet.
 1	You have: 
 1	You haven't died. Not once. Suspicious.
 1	You haven't felled any of the ones I keep track of yet. Everyone starts somewhere.
@@ -4806,7 +4787,6 @@
 1	Your pack is nearly full. One of your chests is 
 1	Your pockets are completely full. Anything you pick up now falls out of the sky. Figuratively.
 1	Your pockets are nearly full. I'd carry some, but I have none.
-1	Your rivals
 1	Your soul's draining. That's your maximum health going. Kill the knight and it all comes back.
 1	Your stomach is filing a complaint. Eat something.
 1	Your stomach is louder than the zombies.
@@ -6110,7 +6090,6 @@
 15	beast
 1	beasts
 2	beat
-1	beat 
 1	beat in
 1	beat it
 2	beaten
@@ -8099,7 +8078,6 @@
 5	friend
 6	friends
 8	from
-1	from 
 2	fromMs
 1	front
 2	front_cloth1
@@ -11070,6 +11048,7 @@
 1	no one likes me
 1	no one to (?:talk|play) (?:to|with)
 1	no onnxruntime.jar / model.onnx / vocab.txt in 
+1	no solo yet
 1	no such move
 1	no testable sealed piece -> FAIL
 1	no thank you
@@ -11085,7 +11064,6 @@
 1	nobody (?:is|plays) (?:on|online|here)
 1	nobody asked for you
 1	nobody ever plays with me
-1	nobody has soloed it
 1	nobody likes me
 2	nobody likes you
 1	nocine
@@ -11219,7 +11197,6 @@
 2	on fire
 1	on god
 1	on my way
-1	on the board.
 1	on your own
 3	onFire
 1	onFlap
@@ -12682,7 +12659,7 @@
 1	station
 1	stats
 1	stats.json
-2	statue
+1	statue
 2	statues
 19	status
 5	stay
@@ -13246,7 +13223,7 @@
 2	the end
 1	the feat it
 1	the feeted
-2	the first champion
+1	the first champion
 1	the following 
 1	the game
 1	the liver
@@ -13254,7 +13231,6 @@
 1	the nether
 1	the old one
 1	the reason i (?:keep playing|play|log on)
-1	the record
 1	the rite was broken
 1	the ritual begins
 1	the stuff you brought
@@ -13404,7 +13380,7 @@
 1	too short
 1	toodles
 2	took
-2	took the crown from 
+1	took the crown from 
 3	took2
 1	tool
 1	tooltip.groidcinematics.kaizo_knight.full_set
@@ -13983,7 +13959,6 @@
 1	warped_mosco
 1	wars
 9	was
-1	was 
 2	wasnt
 2	wasp
 1	wasps
@@ -15089,9 +15064,8 @@
 4	★ 
 1	★ Soloed by 
 1	☠ 
-1	♛ 
+3	♛ 
 1	♛ CHAMPION
-1	♛ CHAMPION · 
-1	♛ NEW CHAMPION
+1	♛ CHAMPION   
 1	♛ NEW CHAMPION 
 1	﻿

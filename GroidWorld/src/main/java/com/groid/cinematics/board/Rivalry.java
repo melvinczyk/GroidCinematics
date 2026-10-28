@@ -73,7 +73,7 @@ public final class Rivalry {
             int pts = BossRoster.tier(f.boss) >= 0 ? BossRules.WEIGHT[BossRoster.tier(f.boss)] : 0;
             later(newId, tick, p -> {
                 title(p, Component.literal("NEW RECORD").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-                        Component.literal(bn + " · " + SoloBoard.time(ms) + (taken && pts > 0 ? "  +" + pts : "")).withStyle(ChatFormatting.WHITE));
+                        Component.literal(bn + "   " + SoloBoard.time(ms) + (taken && pts > 0 ? "   +" + pts : "")).withStyle(ChatFormatting.WHITE));
                 p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.6F, 1.1F);
             });
             for (ServerPlayer p : s.getPlayerList().getPlayers()) CineNetwork.send(p, new CineNetwork.BoardNote(CineNetwork.BoardNote.FLASH, "", "", ""));
@@ -118,7 +118,7 @@ public final class Rivalry {
     private static void fell(ServerPlayer p, BoardFeed.Event e) {
         int tier = BossRoster.tier(e.boss()), pts = tier >= 0 ? BossRules.WEIGHT[tier] : 0;
         CineNetwork.send(p, new CineNetwork.BoardNote(CineNetwork.BoardNote.FELL, "YOUR RECORD FELL",
-                e.who() + " took " + BossRoster.name(e.boss()) + (pts > 0 ? " · -" + pts : ""), e.boss()));
+                e.who() + " took " + BossRoster.name(e.boss()) + (pts > 0 ? "   -" + pts : ""), e.boss()));
         p.playNotifySound(SoundEvents.WITHER_SPAWN, SoundSource.PLAYERS, 0.3F, 1.6F);
     }
 
@@ -137,11 +137,9 @@ public final class Rivalry {
         ServerPlayer p = s.getPlayerList().getPlayer(f.hits.get(0).id);
         if (p == null || SceneManager.watching(p)) return;
         long took = System.currentTimeMillis() - f.start, due = (long) (record * MARKS[mark - 1]), d = took - due;
-        String holder = SoloBoard.recordHolder(f.boss);
         boolean ahead = d < 0;
         CineNetwork.send(p, new CineNetwork.BoardNote(ahead ? CineNetwork.BoardNote.PACE : CineNetwork.BoardNote.BEHIND, ahead ? "RECORD PACE" : "BEHIND THE RECORD",
-                BossRoster.name(f.boss) + " at " + Math.round(MARKS[mark - 1] * 100) + "% · " + clock(Math.abs(d)) + (ahead ? " ahead of " : " behind ")
-                        + (holder == null ? "the record" : holder), f.boss));
+                BossRoster.name(f.boss) + " " + Math.round(MARKS[mark - 1] * 100) + "%   " + clock(Math.abs(d)) + (ahead ? " ahead" : " behind"), f.boss));
     }
 
     // ------------------------------------------------------------------ on login

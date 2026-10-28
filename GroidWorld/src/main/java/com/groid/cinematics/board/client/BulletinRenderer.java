@@ -30,14 +30,14 @@ import org.joml.Matrix4f;
 /**
  * The champions projector in the world: a column of light rises from its top and throws a screen above it ({@link ProjectorHolo}), as big as
  * the projector is set to ({@link BulletinEntity#width}), opaque and drawn from far off. The champion stands as a statue in the screen's left
- * column, scaled to the screen, in the gear they last wore, drawn by the game's own player renderer; their head turns slowly toward whoever
- * comes close. From behind the screen is a dark pane.
+ * column, scaled to the screen, in the gear they last wore, drawn by the game's own player renderer, standing still and facing out. From
+ * behind the screen is a dark pane.
  */
 public class BulletinRenderer implements BlockEntityRenderer<BulletinEntity> {
     /** The screen's foot above the block's floor, in blocks. */
     public static final float FOOT = 1.45f;
     /** The champion's height as a share of the screen's. */
-    private static final float LENS = 1.0f, CHAMP_H = 0.66f, LOOK = 16, HEAD_YAW = 50, HEAD_PITCH = 25, EASE = 0.06f;
+    private static final float LENS = 1.0f, CHAMP_H = 0.66f;
     private static boolean broken;
     private final PlayerModel<AbstractClientPlayer> wide, slim;
 
@@ -77,7 +77,6 @@ public class BulletinRenderer implements BlockEntityRenderer<BulletinEntity> {
         if (champ == null) return;
         // the champion, standing in the screen's left column (the viewer's left) on its floor of light, as tall as most of the screen
         float scale = CHAMP_H * sh / 1.9f, y = FOOT + sh * (1 - ProjectorHolo.FLOOR_V);
-        look(be, f, pos, cam, y + 1.62f * scale);
         org.joml.Vector3f at = new org.joml.Vector3f(-sw / 2 + sw * ProjectorHolo.CHAMP_U, 0, 0.1f + 0.15f * scale).rotateY(-f.toYRot() * Mth.DEG_TO_RAD);
         pose.pushPose();
         pose.translate(0.5 + at.x, y, 0.5 + at.z);
@@ -135,28 +134,13 @@ public class BulletinRenderer implements BlockEntityRenderer<BulletinEntity> {
         }
     }
 
-    /** Eases the head toward the camera when it is close and in front, back to straight ahead when not. */
-    private static void look(BulletinEntity be, Direction f, BlockPos pos, Vec3 cam, float eye) {
-        double dx = cam.x - (pos.getX() + 0.5), dy = cam.y - (pos.getY() + eye), dz = cam.z - (pos.getZ() + 0.5);
-        float yaw = 0, pitch = 0;
-        if (dx * dx + dy * dy + dz * dz < LOOK * LOOK) {
-            float rel = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-dx, dz)) - f.toYRot());
-            if (Math.abs(rel) < 100) {
-                yaw = Mth.clamp(rel, -HEAD_YAW, HEAD_YAW);
-                pitch = Mth.clamp((float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz))), -HEAD_PITCH, HEAD_PITCH);
-            }
-        }
-        be.headYaw += (yaw - be.headYaw) * EASE;
-        be.headPitch += (pitch - be.headPitch) * EASE;
-    }
-
     /** The champion as the game draws a player: skin, armor, held items. */
     private void statue(Minecraft mc, CineNetwork.Standing champ, Direction f, BulletinEntity be, BlockPos pos, float y, float partial, PoseStack pose, MultiBufferSource buf) {
         Statue t = BoardClient.statue(champ);
         float front = f.toYRot();
-        t.moveTo(pos.getX() + 0.5, pos.getY() + y, pos.getZ() + 0.5, front, be.headPitch);
+        t.moveTo(pos.getX() + 0.5, pos.getY() + y, pos.getZ() + 0.5, front, 0);
         t.yBodyRot = t.yBodyRotO = front;
-        t.yHeadRot = t.yHeadRotO = front + be.headYaw;
+        t.yHeadRot = t.yHeadRotO = front;
         t.tickCount = (int) mc.level.getGameTime();
         EntityRenderDispatcher d = mc.getEntityRenderDispatcher();
         try {
@@ -178,8 +162,8 @@ public class BulletinRenderer implements BlockEntityRenderer<BulletinEntity> {
         PlayerModel<AbstractClientPlayer> m = "slim".equals(SoloHud.model(champ.id())) ? slim : wide;
         m.young = false;
         m.setAllVisible(true);
-        m.head.yRot = m.hat.yRot = be.headYaw * Mth.DEG_TO_RAD;
-        m.head.xRot = m.hat.xRot = be.headPitch * Mth.DEG_TO_RAD;
+        m.head.yRot = m.hat.yRot = 0;
+        m.head.xRot = m.hat.xRot = 0;
         m.renderToBuffer(pose, buf.getBuffer(RenderType.entityCutoutNoCull(SoloHud.skin(champ.id(), champ.name()))), LightTexture.FULL_BRIGHT,
                 OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
     }
