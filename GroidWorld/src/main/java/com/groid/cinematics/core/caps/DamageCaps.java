@@ -19,8 +19,28 @@ import java.util.Set;
  */
 public final class DamageCaps {
     private static final Set<ResourceLocation> REPORTED = new HashSet<>();
+    /** While a boss's own script sets its health ({@link #uncapped}). */
+    private static boolean scripted;
 
     private DamageCaps() {}
+
+    /**
+     * A boss's own scripted health, not a blow: never capped (Paimon's death at the end of his Ash scene: held to 475 by the caps, he was marked
+     * dead but kept his health, and his body stood in the hall for good).
+     */
+    public static void uncapped(Runnable set) {
+        boolean was = scripted;
+        scripted = true;
+        try {
+            set.run();
+        } finally {
+            scripted = was;
+        }
+    }
+
+    public static boolean scripted() {
+        return scripted;
+    }
 
     /** What {@code boss} may lose from this drop, or {@code asked} unchanged if it is not capped / caps are off / the config is not loaded yet. */
     public static float limit(LivingEntity boss, float asked, DamageCapMath.Window window) {

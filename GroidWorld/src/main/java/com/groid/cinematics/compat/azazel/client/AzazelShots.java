@@ -104,7 +104,7 @@ public final class AzazelShots {
             AutoShot.cmd(p, "groid azazel aggro");
             // no Resistance: the damage of every move is read from the log; a big health pool and regeneration keep the test going
             cmd(p, "effect clear @s minecraft:resistance");
-            cmd(p, "attribute @s minecraft:generic.max_health base 400");
+            cmd(p, "attribute @s minecraft:generic.max_health base set 400");
             cmd(p, "effect give @s minecraft:instant_health 5 20 true");
             // two gems set in the chestplate as Apotheosis keeps them (affix_data.gems), for "You wear my work" to call back (stand-ins: no Apotheosis here)
             cmd(p, "item replace entity @s armor.chest with minecraft:diamond_chestplate{affix_data:{gems:[{id:\"minecraft:emerald\",Count:1b,tag:{affix_data:{rarity:\"apotheosis:epic\"}}},{id:\"minecraft:amethyst_shard\",Count:1b}]}}");
@@ -741,8 +741,10 @@ public final class AzazelShots {
             return true;
         });
         starts(com.groid.cinematics.openhand.paimon.PaimonScenes.DOOR);
+        paimons("door began");
         AutoShot.waitScene(com.groid.cinematics.openhand.paimon.PaimonScenes.DOOR);
         AutoShot.wait(60);
+        paimons("before the fell");
         AutoShot.step((mc, p) -> {
             cmd(p, "tp @s " + RX + ".5 " + (floor + 1) + " " + (RZ + 9) + ".5 180 8");
             cmd(p, "groid paimon fell");
@@ -750,13 +752,28 @@ public final class AzazelShots {
         });
         starts(com.groid.cinematics.openhand.paimon.PaimonScenes.ASH);
         AutoShot.waitScene(com.groid.cinematics.openhand.paimon.PaimonScenes.ASH);
+        paimons("ash over");
         starts(AzazelBeats.DESCENT);
         AutoShot.waitScene(AzazelBeats.DESCENT);
         AutoShot.wait(40);
+        paimons("descent over");
         AutoShot.step((mc, p) -> {
             var list = com.groid.cinematics.compat.azazel.AzazelDirector.near(p, 80);
             GroidCinematics.LOG.info("[autoshot] after paimon and the descent: {} chariot(s)", list.size());
             AutoShot.grab(mc, "az_after_paimon_descent.png");
+            return true;
+        });
+    }
+
+    /** Every Paimon within 96, as the server has him: which he is, his state, whether he lives and shows. */
+    private static void paimons(String when) {
+        AutoShot.step((mc, p) -> {
+            p.getServer().execute(() -> {
+                var all = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity.class, p.getBoundingBox().inflate(96));
+                GroidCinematics.LOG.info("[autoshot] paimon {}: {} of him", when, all.size());
+                for (var m : all) GroidCinematics.LOG.info("[autoshot] paimon {}: id {} true {} state {} alive {} invisible {} gem {} death {} at {} age {}", when, m.getId(), m.isTruePaimon(),
+                        m.state(), m.isAlive(), m.isInvisible(), m.gemForm(), m.deathCutscene(), m.position(), m.tickCount + " health " + m.getHealth());
+            });
             return true;
         });
     }
