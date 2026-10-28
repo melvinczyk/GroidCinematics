@@ -1,8 +1,8 @@
-543	
+555	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-656	 
+658	 
 14	  
 2	   
 1	    
@@ -104,6 +104,7 @@
 1	 (ready in 
 1	 (song 
 1	 (the Calling is not enabled: it is switched off, or GeckoLib is missing).
+1	 (the best)
 2	 * 
 1	 + 
 2	 - 
@@ -653,10 +654,10 @@
 1	%-8s job=%-6s auto=%-6s -> %s
 1	%-9s parse=%-9s(%.1f) model=%-9s %.3f  -> %s%-9s %s   [%s]%n
 2	%.0f %.0f
-7	%.1f
+10	%.1f
 1	%.1f %.1f %.1f
 1	%.1f%%
-9	%.2f
+12	%.2f
 2	%.2f %.2f %.2f %.1f
 1	%.4f
 1	%.5f
@@ -672,6 +673,7 @@
 1	%p
 1	%s
 1	%s: %d sentences. phrasebook alone %d; model alone %d. Together: %d acted on rightly, %d acted on wrongly, %d asked about (%d of them rightly), %d left unknown%n%n
+1	%s_%02d.png
 1	&
 30	'
 1	' 
@@ -893,6 +895,7 @@
 2	, chance 
 1	, chunks drawn 
 1	, client body at 
+1	, critical
 1	, dummy player 
 1	, enchanted
 1	, error=
@@ -965,6 +968,7 @@
 1	--why
 4	-1
 1	-1.0
+2	-48
 137	.
 6	. 
 1	. A person. Not one of his.
@@ -1075,7 +1079,7 @@
 1	.part
 4	.passive
 1	.pdb
-102	.png
+103	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1121,7 +1125,7 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-15	0
+28	0
 1	0+$
 1	0.44
 1	0.56
@@ -1229,6 +1233,7 @@
 4	4
 1	41
 1	44
+3	48
 1	4leap
 1	4supernova
 1	5
@@ -1281,6 +1286,7 @@
 1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a01
 1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a02
 1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a03
+1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a10
 1	7storm
 1	7x4
 1	8.0
@@ -3128,6 +3134,7 @@
 1	MISS
 3	MISSED
 1	MMM d, yyyy
+1	MOB
 1	Made it. I'm all tingly.
 1	Maledictus
 1	Maledictus. Sealed in the Frosted Prison. He made a deal with Helvar for immortality, and Helvar kept the letter of it: sealed in his own prison.
@@ -3879,13 +3886,14 @@
 1	Showing
 1	Silent. On purpose.
 2	Simple Voice Chat isn't installed on this server, so there is nothing to hear.
+1	Simply Swords' entity API was not found
 1	Since you ask, 
 1	Since you asked.
 1	Six! You're on a roll. Please don't make it seven by tripping.
 1	Sleep sounds good. I'll keep watch. Hovering.
 1	Sleep well. I'll hover.
 1	Sleep? I hover. Same thing, but upright.
-3	Slot
+5	Slot
 1	Snap. Have a spare? Please say you have a spare.
 1	Sneaking. Who from?
 1	So many villagers. If one says 'hrm' at me again I'll flicker.
@@ -4898,12 +4906,15 @@
 1	[autoshot] nameless: no {} (is the Nameless Guardian Returns jar in run/mods?)
 1	[autoshot] nameless: the chamber did not generate
 1	[autoshot] nameless: the chamber made no Nameless Guardian
+1	[autoshot] no Simply Swords Tempest in this run
+1	[autoshot] no safe floor near {} {} {}
 1	[autoshot] obliterator filmed
 1	[autoshot] obliterator freed filmed twice
 1	[autoshot] paladin drop: {}
 1	[autoshot] paladin filmed
 1	[autoshot] phase {} probe: health {}/{} phase {} state {} mercy {} aggro {} age {} noai {} invisible {}
-1	[autoshot] portrait copy {}: at {} head {} chest {} legs {} feet {} main {} off {}
+1	[autoshot] portrait copy swings {} ({})
+1	[autoshot] portrait copy {}: at {} head {} chest {} legs {} feet {} main {} off {} | curios {} | attack damage {} speed {} armor {} (player: {} {} {})
 1	[autoshot] portrait near: {} at {}
 1	[autoshot] power scaling: a move written {} ({}% of a real hit) did {}
 1	[autoshot] power scaling: blows 25, 25, 26, 90 -> real hit {} (x{} of a move)
@@ -4925,8 +4936,11 @@
 1	[autoshot] solo kept {} {}
 1	[autoshot] solo trophy dropped nothing
 1	[autoshot] stamped {}
+1	[autoshot] stood on {} at {}
 1	[autoshot] swim frame {} at {} {} {} speed {} swimming {} amount {} pitch {}
 1	[autoshot] the End is ready; the Dragon is {}
+1	[autoshot] the Lair placed: {} pieces, {} jigsaw blocks cleared
+1	[autoshot] the Tempest could not be awakened: {}
 1	[autoshot] the altar spot {} {} {} is {}
 1	[autoshot] the nave floor at {} {} {}
 1	[autoshot] the player places the last block of the rite: {} -> {} (floor block {}, mode {}, held {})
@@ -4938,8 +4952,9 @@
 1	[autoshot] tremor side filmed
 1	[autoshot] tremor walk filmed
 1	[autoshot] trial chase: {} blocks/s, {} from its player | at {} player {} target {} navDone {} path {} reach {} goals {} ground {} motion {}
+1	[autoshot] trial gear: hotbar {} {}{}
 1	[autoshot] trial {}: chariot at {} invulnerable {} trial {} state {} | player at {} hp {}/{} armor {} levitating {}
-1	[autoshot] trial {}: copy at {} speed {} hp {}/{} armor {} damage {} resistance {} target {} main {}
+1	[autoshot] trial {}: copy at {} on {} speed {} hp {}/{} armor {} damage {} resistance {} target {} main {} off {} curios {} sprinting {} using {} | player on {}
 1	[autoshot] trophy files: {}
 1	[autoshot] true azazel filmed
 1	[autoshot] twisted filmed
@@ -4951,13 +4966,24 @@
 1	[autoshot] {} move {}
 1	[autoshot] {} move {} began {}
 1	[autoshot] {} tip: {}
+1	[azazel] Better Combat's attacks for {} could not be read: {}
+1	[azazel] Simply Swords' hit failed, a plain blow instead: {}
+1	[azazel] a curio failed on a gem copy (it works only on players); the copy's curios are taken off
+1	[azazel] copy hits {} for {} (x{}{}) with {}
+1	[azazel] copy looses an arrow at {} blocks
+1	[azazel] copy raises its shield, {} from them
+1	[azazel] copy swings {} ({}), {} ticks, blow in {}, {} from them, airborne {}
+1	[azazel] copy uses {}'s power
+1	[azazel] copy's blow: {} at {} off {} deg -> {}
 1	[azazel] gem copy skin from {} could not be made: {}
 1	[azazel] hit {}: asked {} dealt {} (hurt={}, armor {})
 1	[azazel] move {} (phase {}), {} foe(s), {} statue(s)
+1	[azazel] the gem copy could not wear its player's curios: {}
 1	[azazel] trial begins: {} player(s)
 1	[azazel] trial failed, ending it
 1	[azazel] trial of {} ends: {}
 1	[azazel] trial over
+1	[azazel] {}'s gem copy takes up {} (held {}), off hand {}
 7	[bosses] 
 1	[bosses] abandoned 
 1	[bosses] auto fix is 
@@ -5287,7 +5313,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-35	_
+36	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -5681,6 +5707,7 @@
 1	apple
 1	apply
 2	applyAttributeBonuses
+1	applyEntityWeaponHit
 1	appreciate (?:it|you|that|everything|all)
 1	appreciate it
 1	appreciate you
@@ -5902,13 +5929,17 @@
 1	az_rite_built.png
 1	az_scout_
 1	az_trial_
+1	az_trial_bow
 1	az_trial_copy.png
 1	az_trial_copy_close.png
+1	az_trial_duel
+1	az_trial_duel_b
 1	az_trial_over.png
 1	az_trial_phase_120.png
 1	az_trial_phase_60.png
 1	az_trial_rechained.png
 1	az_trial_shatter.png
+1	az_trial_swing_
 1	az_true_after_answer_
 1	az_true_after_death.png
 1	az_true_after_phase_
@@ -6161,7 +6192,7 @@
 1	better combat swing played 
 1	better fishing loot.
 1	better_minoshroomtaur
-1	bettercombat
+3	bettercombat
 1	bettercombat:one_handed_slash_horizontal_left
 1	bettercombat:one_handed_slash_horizontal_right
 3	bettercombat:one_handed_stab
@@ -6256,7 +6287,7 @@
 2	blud
 3	blue
 1	blue_orchid
-86	body
+88	body
 2	boi
 2	boii
 1	bond_
@@ -6520,6 +6551,7 @@
 1	can you swim
 1	can you take a picture
 1	can't sell
+1	canActivateWeaponAbility
 6	cancel
 1	cancel my timers
 1	cancel the timer
@@ -6828,7 +6860,7 @@
 1	clean
 1	cleanse
 8	clear
-18	clear @s
+20	clear @s
 2	clear @s minecraft:diamond 0
 1	clear off
 1	clear poison
@@ -7029,7 +7061,9 @@
 27	cure
 1	cure me
 1	curing
-1	curios
+2	curios
+1	curios replace feet 0 @s with cataclysm:sturdy_boots
+1	curios replace hands 0 @s with cataclysm:blazing_grips
 1	cursed
 1	cursed_pharaoh
 10	cut
@@ -7514,7 +7548,7 @@
 2	effect clear @s minecraft:night_vision
 2	effect clear @s minecraft:resistance
 3	effect give @s minecraft:absorption 100000 4 true
-12	effect give @s minecraft:fire_resistance 100000 0 true
+13	effect give @s minecraft:fire_resistance 100000 0 true
 1	effect give @s minecraft:health_boost 100000 9 true
 1	effect give @s minecraft:instant_damage 1 1 true
 4	effect give @s minecraft:instant_health 1 10 true
@@ -8164,7 +8198,7 @@
 1	gatherin
 2	gathering
 1	gaurd
-4	gear
+6	gear
 1	geburah
 12	geckolib
 1	gehinnom_guard
@@ -8174,6 +8208,7 @@
 1	gem_copy/glow_
 1	gem_copy_armor
 1	gem_copy_health
+1	gem_copy_slots
 1	gem_copy_speed
 1	gem_fly
 1	gem_idle
@@ -8675,7 +8710,7 @@
 1	groid_ladder_awake
 1	groid_last_hit
 1	groid_ledger
-1	groid_portrait
+2	groid_portrait
 1	groid_pursuer
 1	groid_rider
 2	groid_standard
@@ -8907,7 +8942,7 @@
 1	he
 1	he'll
 1	he's court
-106	head
+107	head
 3	head_pieces
 1	heading out
 1	heads
@@ -9516,6 +9551,7 @@
 1	ingredients for
 1	init
 1	initialPrompt
+1	initializeFullyAwakened
 1	ink_sac
 1	inner.png
 1	input_ids
@@ -9594,24 +9630,26 @@
 2	item replace entity @s armor.feet with groidcinematics:
 1	item replace entity @s armor.feet with hadean_breathe:enforcer_boots
 2	item replace entity @s armor.feet with minecraft:air
-2	item replace entity @s armor.feet with minecraft:diamond_boots
+1	item replace entity @s armor.feet with minecraft:diamond_boots
 1	item replace entity @s armor.feet with minecraft:netherite_boots
 3	item replace entity @s armor.head with groidcinematics:
 1	item replace entity @s armor.head with hadean_breathe:enforcer_hood
 1	item replace entity @s armor.head with minecraft:air
-2	item replace entity @s armor.head with minecraft:diamond_helmet
+1	item replace entity @s armor.head with minecraft:diamond_helmet
 1	item replace entity @s armor.head with minecraft:netherite_helmet
 1	item replace entity @s armor.legs with 
 2	item replace entity @s armor.legs with groidcinematics:
 1	item replace entity @s armor.legs with hadean_breathe:enforcer_leggings
 1	item replace entity @s armor.legs with minecraft:air
 1	item replace entity @s armor.legs with minecraft:diamond_leggings
-2	item replace entity @s armor.legs with minecraft:iron_leggings
+1	item replace entity @s armor.legs with minecraft:iron_leggings
 3	item replace entity @s hotbar.0 with minecraft:bread 5
 2	item replace entity @s hotbar.0 with minecraft:iron_sword
+1	item replace entity @s hotbar.2 with minecraft:iron_sword
 1	item replace entity @s hotbar.4 with minecraft:cooked_beef 8
 1	item replace entity @s hotbar.4 with minecraft:iron_hoe{display:{Name:'{\\"text\\":\\"Rusty Scythe\\"}'}}
 2	item replace entity @s hotbar.4 with minecraft:iron_sword
+1	item replace entity @s hotbar.5 with minecraft:arrow 32
 3	item replace entity @s inventory.0 with minecraft:dirt 10
 1	item replace entity @s inventory.0 with minecraft:enchanted_book{StoredEnchantments:[{id:\\"minecraft:sharpness\\",lvl:5s}]}
 1	item replace entity @s inventory.1 with minecraft:bread 3
@@ -9633,12 +9671,13 @@
 2	item replace entity @s inventory.9 with minecraft:cobblestone 12
 1	item replace entity @s weapon.mainhand with 
 1	item replace entity @s weapon.mainhand with alexscaves:tremorzilla_egg
+1	item replace entity @s weapon.mainhand with minecraft:bow
 3	item replace entity @s weapon.mainhand with minecraft:cookie 3
 1	item replace entity @s weapon.mainhand with minecraft:diamond 3
-2	item replace entity @s weapon.mainhand with minecraft:diamond_sword
+1	item replace entity @s weapon.mainhand with minecraft:netherite_pickaxe
 2	item replace entity @s weapon.mainhand with minecraft:netherite_sword
 1	item replace entity @s weapon.mainhand with minecraft:netherite_sword{Enchantments:[{id:\\"minecraft:sharpness\\",lvl:5}]}
-3	item replace entity @s weapon.offhand with minecraft:shield
+2	item replace entity @s weapon.offhand with minecraft:shield
 1	item's
 2	item.groidcinematics.
 1	item.groidcinematics.helvar_ledger.read
@@ -9782,7 +9821,7 @@
 1	kill @e[type=groidcinematics:standard_bearer]
 1	kill @e[type=groidcinematics:war_banner]
 1	kill @e[type=groidcinematics:weaver]
-2	kill @e[type=groidcinematics:wisp]
+3	kill @e[type=groidcinematics:wisp]
 1	kill @e[type=hadean_breathe:hadean_enforcer]
 5	kill @e[type=husk]
 3	kill @e[type=item]
@@ -9875,6 +9914,7 @@
 7	land
 1	landed
 1	landing
+1	lands
 1	language
 14	lantern
 1	lap
@@ -9926,13 +9966,13 @@
 2	ledgerDreams
 1	leeching
 8	left
-21	leftArm
+22	leftArm
 1	leftArmUnder
 1	leftBootHip
 1	leftBootKnee
 1	leftFoot
 9	leftGlove
-13	leftLeg
+14	leftLeg
 8	leftLegUnder
 1	leftPauldron
 35	left_arm
@@ -10336,10 +10376,13 @@
 1	mans
 1	mansion
 1	mansion 
-1	mansion_boss
-1	mansion_cave
+2	mansion_boss
+2	mansion_cave
+1	mansion_churchtop2
+1	mansion_city1
+1	mansion_city4
 1	mansion_cor
-1	mansion_entercity
+2	mansion_entercity
 3	mansion_nether
 1	mansion_seal_off
 3	mansionseal
@@ -10686,6 +10729,7 @@
 1	miss me
 1	miss you
 1	missed you
+1	misses
 1	missing
 9	mknight
 2	mm
@@ -10926,6 +10970,10 @@
 1	net.mcreator.roaring.procedures.RoaringKnightMusicHandlerProcedure
 1	net.mcreator.roaring.procedures.RoaringKnightOnEntityTickUpdateProcedure
 1	net.mcreator.roaring.procedures.StarCrystalOnEntityTickUpdateProcedure
+1	net.sweenus.simplyswords.api.AwakeningApi
+1	net.sweenus.simplyswords.api.SimplySwordsAPI
+1	net.sweenus.simplyswords.api.WeaponAbilityActivationSource
+1	net.sweenus.simplyswords.api.WeaponAbilityContext
 1	net.sweenus.simplyswords.util.HelperMethods
 1	net.sweenus.simplyswords.util.RunicMethods
 15	nether
@@ -11083,7 +11131,7 @@
 1	nobody likes me
 2	nobody likes you
 1	nocine
-10	none
+11	none
 1	none loaded
 1	nonesuch
 1	noo
@@ -11176,7 +11224,7 @@
 12	occultore
 1	ocean
 2	ocean_monument
-14	of
+15	of
 1	ofd
 27	off
 1	off (wispBrain=false)
@@ -11216,6 +11264,7 @@
 1	on your own
 3	onFire
 1	onFlap
+1	onWeaponSwing
 1	on_foot
 11	one
 1	one arrow in your pack lasts forever.
@@ -11558,7 +11607,7 @@
 1	place template hadean_breathe:enforcer_arena 
 2	place template legendary_monsters:collapsed_kingdom_arena 
 1	place template legendary_monsters:collapsed_kingdom_arena @X 12 @Z
-1	place template netherman:mansion_boss 
+1	place template netherman:
 1	place template netherman:maze_lpart2 
 2	place:
 1	place_boss
@@ -11575,7 +11624,7 @@
 1	play time
 15	player
 1	player.
-3	playeranimator
+4	playeranimator
 6	players
 1	playtime
 21	please
@@ -11949,13 +11998,13 @@
 2	right by you
 1	right here.
 1	right-click
-25	rightArm
+26	rightArm
 1	rightArmUnder
 1	rightBootHip
 1	rightBootKnee
 1	rightFoot
 9	rightGlove
-13	rightLeg
+14	rightLeg
 8	rightLegUnder
 1	rightPauldron
 38	right_arm
@@ -12397,7 +12446,7 @@
 1	silk_touch
 1	silver
 1	silverfish
-2	simplyswords
+5	simplyswords
 2	simplyswords:
 2	simplyswords:chakram_spin
 1	simplyswords:chakram_spin_long
@@ -13027,6 +13076,7 @@
 1	telling
 1	temperature
 1	temperatureInc
+1	tempest
 1	temple_duality
 1	temple_of_duality
 5	ten
@@ -13414,7 +13464,7 @@
 2	torches
 1	torchflower
 1	torque
-13	torso
+14	torso
 3	torso2
 4	toss
 1	toss me
@@ -13656,6 +13706,7 @@
 1	trust
 1	trust|respect|partners|a team|reckless|careful|brave
 1	try
+1	tryActivateWeaponAbility
 1	ttyl
 1	tuff
 1	tunic

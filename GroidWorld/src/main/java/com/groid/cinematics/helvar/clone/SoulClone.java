@@ -214,6 +214,21 @@ public class SoulClone extends PathfinderMob {
         return getOffhandItem().canPerformAction(ToolActions.SHIELD_BLOCK) || getMainHandItem().canPerformAction(ToolActions.SHIELD_BLOCK);
     }
 
+    /** Does its shield stop a share of blows from the front on its own (it never raises it)? A clone that raises it for real says no. */
+    protected boolean blocksByChance() {
+        return true;
+    }
+
+    /** Does it hop now and then when close, into a swing? A clone that times its own jumps says no. */
+    protected boolean hops() {
+        return true;
+    }
+
+    /** The arrows its player carried (one, as a pattern), or empty. */
+    protected ItemStack ammo() {
+        return ammo;
+    }
+
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
@@ -331,7 +346,7 @@ public class SoulClone extends PathfinderMob {
     /** Raises its shield against what comes from the front. */
     @Override
     public boolean hurt(DamageSource src, float amount) {
-        if (!level().isClientSide() && amount > 0 && tickCount >= shieldReady && shielded() && src.getEntity() != null && !src.is(DamageTypeTags.BYPASSES_SHIELD)
+        if (!level().isClientSide() && amount > 0 && tickCount >= shieldReady && blocksByChance() && shielded() && src.getEntity() != null && !src.is(DamageTypeTags.BYPASSES_SHIELD)
                 && random.nextFloat() < 0.65F) {
             Vec3 from = src.getSourcePosition();
             if (from != null) {
@@ -380,7 +395,7 @@ public class SoulClone extends PathfinderMob {
         mend();
         // it hops into a swing, as a player does for the critical
         LivingEntity t = getTarget();
-        if (t != null && onGround() && !ranged() && distanceToSqr(t) < 16 && random.nextInt(4) == 0) jumpFromGround();
+        if (hops() && t != null && onGround() && !ranged() && distanceToSqr(t) < 16 && random.nextInt(4) == 0) jumpFromGround();
         choose();
     }
 
