@@ -17,7 +17,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
- * It saves their life. In battle mode a blow that would kill them spends a totem they are simply carrying -- in any slot of the pack or the hotbar, never
+ * It saves their life. While their wisp is out (battle mode or not) a blow that would kill them spends a totem they are simply carrying -- in any slot of the pack or the hotbar, never
  * moved into a hand, never asked for ("wisp totem" is still there for that) -- exactly as a held totem would have been spent: one off the stack, health back
  * to one, the same effects and the same pop on every client. It tells them so ("I just saved you, thank me later"). It remembers: if they thank it once the
  * fight has passed, and name the save ("thanks for saving my life", "thanks for the totem"), it is touched; a bare "thanks" does not count, so it asks what
@@ -49,7 +49,7 @@ public final class WispSave {
     }
 
     /**
-     * The totem fires from where it lies: a killing blow while it holds battle mode spends a totem found anywhere in their pack or hotbar, hands untouched,
+     * The totem fires from where it lies: a killing blow while their wisp is out spends a totem found anywhere in their pack or hotbar, hands untouched,
      * and leaves them standing exactly as a held one would have. It runs last, so the fight and the wound memory have the blow first, and cancels it -- they
      * take the hit, they simply do not go down from it. Nothing fires for a wound that would not kill them, for a blow a held totem would have answered, or
      * for damage a totem cannot answer anyway ({@code BYPASSES_INVULNERABILITY}, the void and /kill among them).
@@ -58,7 +58,7 @@ public final class WispSave {
     public static void lethal(LivingDamageEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p)) return;
         if (e.getAmount() <= 0 || !p.isAlive() || p.isCreative() || p.isSpectator()) return;
-        if (!WispBattle.on(p)) return;                                        // only the battle companion does this
+        if (!(p.level() instanceof net.minecraft.server.level.ServerLevel lv) || Wisps.existing(lv, p) == null) return;   // only while their wisp is out, battle mode or not
         if (e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return; // no totem, held or packed, answers these
         if (p.getHealth() - e.getAmount() > 0) return;                        // a wound, not a killing blow: nothing to spend
         if (p.getMainHandItem().is(Items.TOTEM_OF_UNDYING) || p.getOffhandItem().is(Items.TOTEM_OF_UNDYING)) return;    // a held totem: vanilla's own
