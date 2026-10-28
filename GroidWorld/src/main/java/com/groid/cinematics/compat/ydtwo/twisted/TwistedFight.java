@@ -94,6 +94,9 @@ public final class TwistedFight {
             WIND = "ydtwo:twisted_warden.soul_wind", WHISPER = "ydtwo:twisted_warden.soul_whispers", ECHO = "ydtwo:twisted_warden.soul_echoes",
             MOUTH = "ydtwo:twisted_warden.mouth_open", SPIN = "ydtwo:twisted_warden.spin";
 
+    /** How long the blast of its sonic boom lasts: what a beam we draw of it is sent for. */
+    private static final int BOOM_TICKS = TwistedWardenEntity.SONIC_BOOM_BLAST_END_TICK - TwistedWardenEntity.SONIC_BOOM_BLAST_START_TICK;
+
     private static Field swipeCd, sonicCd, spinCd, roarCd, vomitCd, gapTicks, boomFired;
 
     static {
@@ -289,16 +292,17 @@ public final class TwistedFight {
         }
     }
 
-    /** Its sonic boom goes down one line: two more, 24 degrees either side of it, strike alongside. */
+    /** Its sonic boom goes down one line, drawn twice as big (its own beam, scaled by the client): that line strikes as wide, and two more, 24 degrees either side, drawn with a copy of its blast, alongside. */
     private static void flank(ServerLevel level, TwistedWardenEntity m) {
         Vec3 dir = m.getSonicBoomDirection();
         if (dir == null || dir.lengthSqr() < 1e-4) return;
         dir = dir.normalize();
         Vec3 from = m.getMouthVisualOrigin(1F);
-        for (int sgn = -1; sgn <= 1; sgn += 2) {
-            double a = Math.toRadians(24 * sgn);
+        double len = 45 * TwistedFx.BOOM_SCALE, width = 2.5 * TwistedFx.BOOM_SCALE;
+        for (int sgn = -1; sgn <= 1; sgn += 1) {
+            double a = Math.toRadians(TwistedFx.FLANK_DEGREES * sgn);
             Vec3 d = new Vec3(dir.x * Math.cos(a) - dir.z * Math.sin(a), dir.y, dir.x * Math.sin(a) + dir.z * Math.cos(a)).normalize();
-            beam(level, m, from, d, 42, 3.2, 1.3F, true);
+            beam(level, m, from, d, len, width, sgn == 0 ? 1F : 1.3F, true, sgn != 0);
         }
     }
 
@@ -465,13 +469,13 @@ public final class TwistedFight {
         return p.distanceTo(a.add(ab.scale(t)));
     }
 
-    /** A sonic beam from {@code from} along {@code dir}: stopped by the first wall, striking players within {@code width} of its line. */
-    private static void beam(ServerLevel level, TwistedWardenEntity m, Vec3 from, Vec3 dir, double len, double width, float mult, boolean knock) {
+    /** A sonic beam from {@code from} along {@code dir}: stopped by the first wall, striking players within {@code width} of its line ({@code draw}: our own drawing of it, else the mod's own is on screen). */
+    private static void beam(ServerLevel level, TwistedWardenEntity m, Vec3 from, Vec3 dir, double len, double width, float mult, boolean knock, boolean draw) {
         Vec3 far = from.add(dir.scale(len));
         HitResult hr = level.clip(new ClipContext(from, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, m));
         Vec3 end = hr.getType() == HitResult.Type.MISS ? far : hr.getLocation();
-        TwistedFx.send(level, TwistedFx.BEAM, m, from, end, 8, (float) width);
-        sound(level, from, SONIC_BOOM, 4F, 0.9F);
+        if (draw) TwistedFx.send(level, TwistedFx.BEAM, m, from, end, BOOM_TICKS, (float) width);
+        if (mult != 1F || draw) sound(level, from, SONIC_BOOM, 4F, 0.9F);
         for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(from, end).inflate(width + 1), TwistedFight::prey)) {
             Vec3 c = p.position().add(0, p.getBbHeight() * 0.5, 0);
             if (distToSegment(c, from, end) > width + p.getBbWidth() * 0.5) continue;
@@ -628,7 +632,7 @@ public final class TwistedFight {
                 sound(level, from, ECHO, 4F, 1F);
                 shake(level, m.position(), 50F, 0.45F, 14);
                 TwistedFx.send(level, TwistedFx.RING, m.position(), m.position(), 14, 10F);
-                TwistedFx.send(level, TwistedFx.BEAM, m, from, from.add(f.scale(reach)), 7, 6F);
+                TwistedFx.send(level, TwistedFx.BEAM, m, from, from.add(f.scale(reach)), BOOM_TICKS, 6F);
                 TwistedFx.send(level, TwistedFx.BURST, from, from, 10, 8F);
                 for (ServerPlayer v : players(level, m)) {
                     Vec3 d = v.position().subtract(m.position());
@@ -750,7 +754,7 @@ public final class TwistedFight {
                     // each at the point it will be a moment from now, a little off true: step sideways and it misses
                     Vec3 lead = p.position().add(p.getDeltaMovement().multiply(1, 0, 1).scale(4)).add(0, p.getBbHeight() * 0.5, 0);
                     Vec3 d = lead.subtract(from).normalize();
-                    beam(level, m, from, d, 48, 1.8, 1.3F, true);
+                    beam(level, m, from, d, 48, 1.8, 1.3F, true, true);
                 }
                 shake(level, m.position(), 40F, 0.3F, 6);
                 if (k == 0) sound(level, from, ROAR, 4F, 1.3F);
