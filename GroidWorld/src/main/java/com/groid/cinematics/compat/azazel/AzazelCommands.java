@@ -139,6 +139,15 @@ public final class AzazelCommands {
                                 .executes(ctx -> move(ctx.getSource(), StringArgumentType.getString(ctx, "name"), -1))
                                 .then(Commands.argument("phase", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 2)).executes(ctx ->
                                         move(ctx.getSource(), StringArgumentType.getString(ctx, "name"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "phase"))))))
+                .then(Commands.literal("trial").executes(ctx -> {     // his Mask Cracks trial now, on everyone near him
+                    var a = nearest(ctx.getSource());
+                    if (a == null || !(a.level() instanceof net.minecraft.server.level.ServerLevel level)) return 0;
+                    if (!AzazelTrial.start(level, a, AzazelFight.foes(level, a), () -> {})) {
+                        ctx.getSource().sendFailure(Component.literal("A trial is running already, or no one is in range of him."));
+                        return 0;
+                    }
+                    return 1;
+                }))
                 .then(Commands.literal("auto")
                         .then(Commands.literal("on").executes(ctx -> {
                             AzazelFight.manual = false;

@@ -129,13 +129,14 @@ public final class AzazelFight {
     }
 
     /** The Chariot acts a move: our clip {@code clip} over {@code ticks} ticks, on every client that can see him. */
-    private static void anim(AzazelEntity a, String clip, int ticks) {
+    static void anim(AzazelEntity a, String clip, int ticks) {
         CineNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> a), new CineNetwork.FightMove(a.getId(), clip, ticks));
     }
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
         if (event.getEntity() instanceof AzazelEntity a && event.getLevel() instanceof ServerLevel level && on()) {
+            AzazelTrial.restore(a);
             State s = state(a);
             s.lastPhase = a.getEntityData().get(AzazelEntity.PHASE_STATE);
             s.lastHurt = level.getGameTime();
@@ -197,10 +198,10 @@ public final class AzazelFight {
             int phase = Math.min(2, a.getEntityData().get(AzazelEntity.PHASE_STATE));
             if (phase > s.lastPhase) {
                 s.lastPhase = phase;
-                wave(level, a, s, 3 + 2 * phase, statues.size());
-                s.next = Math.max(s.next, now + 80);
-                s.nextApo = now + 400;
-                s.nextSummon = now + 500;
+                // the Mask Cracks: his trial first, each of you against yourself; the phase opens when it is over
+                if (phase == 1 && CineConfig.AZAZEL_TRIAL.get() && !manual
+                        && AzazelTrial.start(level, a, foes(level, a), () -> opened(level, a, s, phase, statues(level, a).size()))) continue;
+                opened(level, a, s, phase, statues.size());
             }
             if (now >= s.nextGem) {
                 s.nextGem = now + 20;
@@ -230,13 +231,22 @@ public final class AzazelFight {
         }
     }
 
+    /** A phase begins: its wave, and his long moves held back a while. */
+    private static void opened(ServerLevel level, AzazelEntity a, State s, int phase, int alive) {
+        long now = level.getGameTime();
+        wave(level, a, s, 3 + 2 * phase, alive);
+        s.next = Math.max(s.next, now + 80);
+        s.nextApo = now + 400;
+        s.nextSummon = now + 500;
+    }
+
     private static boolean fighting(AzazelEntity a) {
         var tag = a.getPersistentData();
-        if (tag.contains(AzazelDirector.HELD) || tag.contains(AzazelDirector.WAITING) || tag.contains(AzazelDirector.DONE) || AzazelDirector.inScene(a)) return false;
+        if (tag.contains(AzazelTrial.TAG) || tag.contains(AzazelDirector.HELD) || tag.contains(AzazelDirector.WAITING) || tag.contains(AzazelDirector.DONE) || AzazelDirector.inScene(a)) return false;
         return a.getEntityData().get(AzazelEntity.IS_AGGRO) && a.getEntityData().get(AzazelEntity.ATTACK_STATE) < 9;
     }
 
-    private static List<Player> foes(ServerLevel level, AzazelEntity a) {
+    static List<Player> foes(ServerLevel level, AzazelEntity a) {
         List<Player> out = new ArrayList<>();
         for (Player p : level.players()) {
             if (p.isAlive() && !p.isCreative() && !p.isSpectator() && p.distanceToSqr(a) < RANGE * RANGE) out.add(p);
