@@ -166,28 +166,37 @@ public class SoulClone extends PathfinderMob {
         SoulClone c = HostEntities.SOUL_CLONE.get().create(level);
         if (c == null) return null;
         c.moveTo(x, y, z, level.random.nextFloat() * 360F, 0);
-        c.entityData.set(OWNER, Optional.of(owner));
-        c.entityData.set(OWNER_NAME, name);
+        c.dress(owner, name, snap);
         c.getPersistentData().putBoolean(HUNTER, hunter);
         c.setCustomName(Component.literal(name).withStyle(ChatFormatting.AQUA));
         c.setCustomNameVisible(true);
-        // the stats first (gear then adds its own modifiers on top, as it did on the player)
-        c.getAttributes().load(snap.getList("attrs", Tag.TAG_COMPOUND));
         double k = CineConfig.CLONE_STRENGTH.get();
         if (k != 1.0) {
             scale(c, Attributes.MAX_HEALTH, k);
             scale(c, Attributes.ATTACK_DAMAGE, k);
         }
+        c.setHealth(c.getMaxHealth());
+        return c;
+    }
+
+    /** Becomes {@code name} (account {@code owner}) from a snapshot: the stats first (gear then adds its own modifiers on top, as it did on the player), the gear, the arrows and supplies. */
+    protected void dress(UUID owner, String name, CompoundTag snap) {
+        entityData.set(OWNER, Optional.of(owner));
+        entityData.set(OWNER_NAME, name);
+        getAttributes().load(snap.getList("attrs", Tag.TAG_COMPOUND));
         for (Tag g : snap.getList("gear", Tag.TAG_COMPOUND)) {
             CompoundTag gc = (CompoundTag) g;
             EquipmentSlot slot = EquipmentSlot.byName(gc.getString("Slot"));
-            c.setItemSlot(slot, ItemStack.of(gc));
-            c.setDropChance(slot, 0F);
+            setItemSlot(slot, ItemStack.of(gc));
+            setDropChance(slot, 0F);
         }
-        if (snap.contains("ammo")) c.ammo = ItemStack.of(snap.getCompound("ammo"));
-        for (Tag s : snap.getList("supplies", Tag.TAG_COMPOUND)) c.supplies.add(ItemStack.of((CompoundTag) s));
-        c.setHealth(c.getMaxHealth());
-        return c;
+        if (snap.contains("ammo")) ammo = ItemStack.of(snap.getCompound("ammo"));
+        for (Tag s : snap.getList("supplies", Tag.TAG_COMPOUND)) supplies.add(ItemStack.of((CompoundTag) s));
+    }
+
+    /** Is it Helvar's (in his ledger: cut it down and its player is struck out; what it kills is entered)? */
+    public boolean ledgered() {
+        return true;
     }
 
     private static void scale(SoulClone c, net.minecraft.world.entity.ai.attributes.Attribute a, double k) {
@@ -364,7 +373,7 @@ public class SoulClone extends PathfinderMob {
     public void tick() {
         super.tick();
         if (level().isClientSide()) {
-            if (random.nextInt(5) == 0) level().addParticle(ParticleTypes.SOUL, getRandomX(0.5), getY() + random.nextDouble() * 1.8, getRandomZ(0.5), 0, 0.03, 0);
+            ambient();
             return;
         }
         if (tickCount % 20 != 7) return;
@@ -375,8 +384,13 @@ public class SoulClone extends PathfinderMob {
         choose();
     }
 
+    /** What it sheds as it moves (client). */
+    protected void ambient() {
+        if (random.nextInt(5) == 0) level().addParticle(ParticleTypes.SOUL, getRandomX(0.5), getY() + random.nextDouble() * 1.8, getRandomZ(0.5), 0, 0.03, 0);
+    }
+
     /** A hunter keeps to its own player (and is gone if they are far or elsewhere for two minutes); a battle clone takes the nearest player. */
-    private void choose() {
+    protected void choose() {
         if (!(level() instanceof ServerLevel level)) return;
         Player prey = null;
         if (hunter()) {

@@ -113,6 +113,7 @@
   "voice.azazel.tend": {"sounds": [{"name": "groidcinematics:voice/azazel/tend"}]},
   "voice.azazel.took": {"sounds": [{"name": "groidcinematics:voice/azazel/took"}]},
   "voice.azazel.took2": {"sounds": [{"name": "groidcinematics:voice/azazel/took2"}]},
+  "voice.azazel.tr_reborn": {"sounds": [{"name": "groidcinematics:voice/azazel/tr_reborn"}]},
   "voice.azazel.u_gems": {"sounds": [{"name": "groidcinematics:voice/azazel/u_gems"}]},
   "voice.azazel.u_mem": {"sounds": [{"name": "groidcinematics:voice/azazel/u_mem"}]},
   "voice.azazel.u_myth": {"sounds": [{"name": "groidcinematics:voice/azazel/u_myth"}]},

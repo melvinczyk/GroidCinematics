@@ -44,7 +44,7 @@ public final class AzazelDirector {
     /** Its scene is over and the mod is finishing it: not one to film again. */
     static final String DONE = "GroidCineDone";
     /** The mod's states (AzazelEntity.ATTACK_STATE): 9 its death, 10 its spawn (it does nothing in it and cannot be hurt). */
-    private static final int DEATH = 9, SPAWN = 10;
+    static final int DEATH = 9, SPAWN = 10;
     private static final double WATCH = 56;
     /** Dev: no scenes (to look at the Chariot as the mod made it). */
     public static boolean quiet;

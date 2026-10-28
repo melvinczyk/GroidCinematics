@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
  * for what is about to cut. Every shape is drawn in the entity's own space (its position the origin).
  */
 public final class AzazelFxRenderer extends EntityRenderer<AzazelFx> {
-    private static final int GOLD = 0xFFC83C, HOT = 0xFFF0B0;
+    private static final int GOLD = 0xFFC83C, HOT = 0xFFF0B0, RED = 0xD01818;
     private static final ResourceLocation WHITE = new ResourceLocation("textures/misc/white.png");
 
     public AzazelFxRenderer(EntityRendererProvider.Context ctx) {
@@ -75,6 +75,12 @@ public final class AzazelFxRenderer extends EntityRenderer<AzazelFx> {
                 if (a == null || b == null) return;
                 Vec3 pa = a.getPosition(partial).add(0, a.getBbHeight() * 0.7, 0).subtract(origin), pb = b.getPosition(partial).add(0, b.getBbHeight() * 0.6, 0).subtract(origin);
                 HadeanFx.chain(ps, buf, cam, pa, pb, 0.85F, fadeIn * fadeOut, GOLD, time, e.getId());
+            }
+            case AzazelFx.BIND -> {
+                Entity a = e.level().getEntity(e.from());
+                if (a == null) return;
+                Vec3 pa = a.getPosition(partial).add(0, a.getBbHeight() * 0.55, 0).subtract(origin);
+                HadeanFx.chain(ps, buf, cam, pa, o, 0.95F, fadeIn, RED, time, e.getId());
             }
             case AzazelFx.ORB -> orb(buf, ps, cam, e, time, k, fadeIn * fadeOut);
             case AzazelFx.FIRE -> fire(buf, ps, cam, e, time, fadeIn * fadeOut);

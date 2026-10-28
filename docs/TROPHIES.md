@@ -49,15 +49,17 @@ Edit a row by hand for sound, particles, tier, name or head, then `python3 tools
    - a Citadel model (AdvancedModelBox): `... --citadel <jar> <path/to/ModelClass> --tex <...>`
    - add `--part head` for the head alone (most big bosses), `--sound <id> --particles "<a>|<b>"` for the right-click.
 3. If it has a later phase, find what changes then. Look in this mod first (many phases are ours: Tremorzilla's ash, the Kaizo
-   Knight, the Realmwarden's red, the Ender Dragon's wounds), then the boss's renderer (a `getTextureLocation` that switches on
+   Knight, the Realmwarden's red), then the boss's renderer (a `getTextureLocation` that switches on
    phase/angry/enraged, or a layer drawn only then).
    - Its texture changes: add a line to `tools/trophy_solos.txt` (the phase texture, then any glow or eyes it wears then) and run
      `python3 tools/gen_trophies.py solos tools/trophy_solos.txt` (or `solo <id> ...` for one). `from=` names the texture the trophy
      was cut from when the guess is wrong; `pin=x,y:sx,sy` places a plain face the matcher cannot (the Hadean Enforcer's face).
-   - Its body changes (other bones in the same rig: Ashlord's burnt bones, Helvar's skull, the Paladin's Orion head, Dagonzilla's
+   - Its body changes (other bones in the same rig: Ashlord's skull, Helvar's blue skull, the Paladin's Orion head, Dagonzilla's
      evolved head): `python3 tools/gen_trophies.py body <id> --geo|--java|--citadel ... --tex ... --part <bone>`, noted in
-     `trophy_solos.txt`.
-4. `./gradlew runClient -Pautoshot=trophies` and look at `run/screenshots/trophies_*.png`.
+     `trophy_solos.txt`. `--hide <bone>` drops bones the phase does not show (Helvar's helmet), `--rot <bone>:<axis>:<deg>` sets a
+     bone modelled open to its idle angle (Ashlord's jaw; in Blockbench's angles, which flip a geo rig's y and z), `--tex a+b` lays a glow or eyes texture over the body's.
+   - Nothing changes (the Ender Dragon): no solo look; the solo trophy is the same statue, gilded.
+4. `./gradlew runClient -Pautoshot=trophies` and look at `run/screenshots/trophies_solo_<id>.png` (every trophy, plain and solo).
 
 Another mod that ships its own trophy: `python3 tools/gen_trophies.py external <item id> <boss id> <tier>`. It is given from the fight
 log, its own boss drop is removed, and it is marked like ours; drawing it gilded needs a hook into that mod's renderer (as

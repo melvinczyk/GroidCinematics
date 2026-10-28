@@ -4,7 +4,8 @@
 # colour) matches many places; pin=x,y:sx,sy puts the packed face at x,y back at sx,sy (the Hadean Enforcer's face, for his eyes).
 # tex@0.6 lays a layer over at that strength, never replacing (a ghost, the Wither's armor); clear=x0,y0,x1,y1 makes those source pixels
 # clear, hiding the part they skin (the Ender Guardian's broken helmet: its upper helmet's box UV). Several phases are this
-# mod's own (Tremorzilla's ash, the Kaizo Knight, the Realmwarden's red, the Ender Dragon's wounds): their textures are ours.
+# mod's own (Tremorzilla's ash, the Kaizo Knight, the Realmwarden's red): their textures are ours.
+# The Ender Dragon has none: its trophy is our own dragon's head (dragon/client/model/DragonModel), gilded only.
 cataclysm_ignis_trophy cataclysm:entity/ignis/ignis_soul_idle_0
 cataclysm_the_leviathan_trophy cataclysm:entity/leviathan/the_burning_leviathan
 cataclysm_netherite_monstrosity_trophy cataclysm:entity/monstrosity/netherite_monstrosity_layer cataclysm:entity/monstrosity/netherite_monstrosity_layer2
@@ -21,7 +22,6 @@ illageandspillage_freakager_trophy illageandspillage:entity/freakager/angry illa
 illageandspillage_ragno_trophy illageandspillage:entity/freakager/ragno/insane
 legendary_monsters_shulker_mimic_trophy from=legendary_monsters:entity/shulker_mimic/shulker_mimic legendary_monsters:entity/shulker_mimic/crack/crack_2
 legendary_monsters_ancient_guardian_trophy from=legendary_monsters:entity/ancient_guardian/ancient_guardian legendary_monsters:entity/ancient_guardian/ancient_guardian_crack
-minecraft_ender_dragon_trophy from=minecraft:entity/enderdragon/dragon groidcinematics:entity/end_dragon/body groidcinematics:entity/end_dragon/awake@1 groidcinematics:entity/end_dragon/eyes@1
 dungeonnowloading_chaos_spawner_trophy dungeonnowloading:entity/chaos_spawner/chaos_spawner_eyes
 cataclysm_maledictus_trophy from=cataclysm:entity/maledictus/maledictus_armor cataclysm:entity/maledictus/maledictus_ghost@0.6
 cataclysm_ender_guardian_trophy from=cataclysm:entity/ender_guardian clear=106,121,170,149 clear=147,150,179,173 cataclysm:entity/ender_guardian_layer@1
@@ -35,7 +35,7 @@ netherman_azazel_trophy netherman:entity/azazel_damaged netherman:entity/azazel_
 netherman_azazel_human_trophy from=netherman:entity/azazel_human clear=196,283,262,316 clear=360,452,512,512 netherman:entity/azazel_human_emissive@1
 block_factorys_bosses_yeti_trophy from=block_factorys_bosses:entity/yeti_boss block_factorys_bosses:entity/yeti_boss_plus
 # Other bodies of the same rig (gen_trophies.py body), not texture layers:
-# block_factorys_bosses_infernal_dragon_trophy  (body: his phase-two rig's neck and head; body block_factorys_bosses_infernal_dragon_trophy --geo <bfb jar>!assets/block_factorys_bosses/geo/entity/dragon_phase2.geo.json --tex <bfb jar>!assets/block_factorys_bosses/textures/entity/dragon_phase2.png+assets/block_factorys_bosses/textures/entity/dragon_phase2_emissive.png --part neck)
-# block_factorys_bosses_underworld_knight_trophy  (body: his phase-two skull; body block_factorys_bosses_underworld_knight_trophy --geo <bfb jar>!assets/block_factorys_bosses/geo/entity/knight_boss.geo.json --tex <bfb jar>!assets/block_factorys_bosses/textures/entity/knight_boss_phase2.png+assets/block_factorys_bosses/textures/entity/knight_boss_phase2_emissive.png --part head2)
-# legendary_monsters_posessed_paladin_trophy  (body: his Orion phase's head; body legendary_monsters_posessed_paladin_trophy --java <legendarymonsters jar> net/miauczel/legendary_monsters/entity/client/Model/NewPossessedPaladinModel --tex assets/legendary_monsters/textures/entity/posessed_paladin/new_posessed_paladin_p2.png+assets/legendary_monsters/textures/entity/posessed_paladin/posessed_paladin_glow_p2.png --part head)
+# block_factorys_bosses_infernal_dragon_trophy  (the trophy is his phase-1 red head: add --geo <bfb jar>!assets/block_factorys_bosses/geo/entity/dragon_phase1.geo.json --tex <..>/dragon_phase1.png+<..>/dragon_phase1_emissive.png --part head --rot jaw:y:109.6 (his idle jaw; Blockbench flips the geo's y, so the rig's -109.6 is +109.6 here); solo: his phase-2 skull, body --geo <..>/dragon_phase2.geo.json --tex <..>/dragon_phase2.png+<..>/dragon_phase2_emissive.png --part head --rot jaw:y:16.5)
+# block_factorys_bosses_underworld_knight_trophy  (solo: his blue skull; the phase-2 texture clears the helmet: body --geo <bfb jar>!assets/block_factorys_bosses/geo/entity/knight_boss.geo.json --tex <..>/knight_boss_phase2.png+<..>/knight_boss_phase2_emissive.png --part head --hide helmet)
+# legendary_monsters_posessed_paladin_trophy  (solo: his phase-2 helmet with its red eyes and plume, the size of the plain one: python3 tools/gen_trophies.py body legendary_monsters_posessed_paladin_trophy --java <legendarymonsters jar> net/miauczel/legendary_monsters/entity/client/Model/NewPossessedPaladinModel --tex assets/legendary_monsters/textures/entity/posessed_paladin/new_posessed_paladin_p2.png+assets/legendary_monsters/textures/entity/posessed_paladin/posessed_paladin_glow_p2.png --part head --like plain)
 # benstitans_dagonzillaevolved_trophy  (the trophy is Dagonzilla's blue head, add --citadel DagonzillaModel --tex dagonzilla.png+dagonzilla_glow.png --part head; solo: body --citadel DagonzillaEvolvedModel --tex dagonzilla_evolved.png+dagonzilla_evolved_glow.png --part head, the purple evolved head)

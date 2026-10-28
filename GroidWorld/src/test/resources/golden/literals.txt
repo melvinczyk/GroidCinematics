@@ -2,8 +2,8 @@
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-632	 
-11	  
+635	 
+10	  
 1	    
 1	          
 1	   (got 
@@ -19,7 +19,7 @@
 1	  ARMY
 5	  BAD  
 2	  GOT 
-1	  [
+2	  [
 1	  [remove]
 1	  \\u00d7
 1	  e.g. 
@@ -31,8 +31,6 @@
 1	  scenes: 
 1	  vs found: 
 1	  where:
-1	  |  
-1	  |  [
 1	 %s scale %s at %s;
 2	 '
 21	 (
@@ -116,7 +114,9 @@
 2	 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 2	 10
 1	 110 
+1	 111 15
 1	 12
+1	 180 0
 1	 180 10
 1	 180 22
 1	 180 5
@@ -287,7 +287,7 @@
 1	 goes into 
 1	 goes on 
 1	 goes where it lives.
-3	 groidcinematics:
+1	 groidcinematics:
 1	 grounded 
 1	 h ago
 1	 hadean_breathe:enforcer_altar
@@ -819,9 +819,11 @@
 1	, block entity 
 3	, camera is 
 2	, chance 
+1	, dummy player 
 1	, enchanted
 1	, error=
 1	, gone. Well done.
+1	, hands drawn 
 1	, heard only silence or noise: 
 1	, hits for about 
 1	, hunted by 
@@ -854,6 +856,7 @@
 1	, though. I like shiny things, flowers and cookies.
 1	, total 
 1	, veiled
+1	, viewed on this client 
 1	, who looks real.
 1	, with 
 1	, worldFrames=
@@ -865,6 +868,7 @@
 2	,limit=1] eyes
 1	,name=!\\"The Hunt Alpha\\"] 4 -60 12 180 0
 1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
+1	,solo=true]
 1	,| and | or |&
 18	-
 1	- the closed eye
@@ -988,7 +992,7 @@
 1	.part
 4	.passive
 1	.pdb
-95	.png
+96	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1174,6 +1178,9 @@
 1	7c1d3b52-8a44-4f0e-9b6a-3e0f5d2c8a32
 1	7c1d3b52-8a44-4f0e-9b6a-3e0f5d2c8a33
 1	7c1d3b52-8a44-4f0e-9b6a-3e0f5d2c8a34
+1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a01
+1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a02
+1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a03
 1	7storm
 1	8.0
 1	8c7d1e2a-4b3f-4a51-9e60-1f2a3b4c5d61
@@ -1358,6 +1365,7 @@
 1	A tool turned on its makers.
 1	A totem? Smart. Pop it, and run.
 1	A traveller, by the lava sea
+1	A trial is running already, or no one is in range of him.
 1	A tyrant's hound is loose somewhere in the End.
 1	A village
 1	A village. Watch the trades, they drive a hard bargain for people with no arms.
@@ -1470,7 +1478,6 @@
 1	Apologise. Then we'll talk.
 1	Apology accepted. I'm bad at being mad anyway.
 1	Apotheosis Nova
-1	Armor 
 4	Armor & weapons
 1	Armor & weapons > 
 1	Armour doesn't stop what he does. He takes health, not hits.
@@ -1540,6 +1547,7 @@
 1	Badly. Ask me about the insult count.
 1	Banner-boy's right there. I've marked him. You're welcome.
 1	Bare hands. Bold.
+1	Base
 1	Be honest. Is {me} ever going to build a roof?
 1	Be nice to the villagers. They hum at me when I pass.
 1	Be nicer to yours. It helps.
@@ -1916,7 +1924,6 @@
 1	Follow
 1	Follow me.
 1	Follow me. I'll take you there.
-1	Food 
 1	Food: 
 1	Food? I'd eat, if I had a mouth. Or a stomach. Or a plate.
 19	Foot
@@ -2150,6 +2157,7 @@
 1	GroidTableau
 1	GroidTitanNoAi
 1	GroidTitheAt
+1	GroidTrial
 1	GroidTwistedPin
 1	GroidTwistedWoken
 1	GroidTzAshT
@@ -2300,7 +2308,7 @@
 1	HE SEES YOU! GET UNDER COVER!!!
 1	HE'S LOOKING AT YOU! HIDE, NOW!!!
 2	HE'S WATCHING, HE'S LOOKING FOR YOU!!!
-25	HEAD
+26	HEAD
 1	HEIGHT .......... 1.8 M
 1	HELLO/HOWRU
 1	HELP/WHO
@@ -2378,7 +2386,6 @@
 1	Heads up. I've marked it.
 2	HealF
 2	Health
-1	Health %.0f/%.0f
 1	Health's %2$d out of %3$d, so I'd say %1$s. Stomach: %4$s.
 1	Hear that? That's a war, %s of you. Coming this way.
 1	Hear the hooves? Closer. Pick your ground.
@@ -2795,7 +2802,7 @@
 1	Invalid shader include: 
 1	Inventory's nearly full. Time for a chest?
 10	Invisible
-46	Invulnerable
+48	Invulnerable
 1	Is 
 1	Is it just me, or are the cows judging us?
 1	Is it just me, or is it spooky out here?
@@ -2968,7 +2975,6 @@
 21	Lowerleg2
 1	Luxtructosaurus
 1	Luxtructosaurus armor
-1	Lv
 2	M
 1	MALEDICTUS
 2	MARKED
@@ -3040,7 +3046,7 @@
 3	Mob
 1	Mobs? Keep your back to a wall. Or a friend. Or me. I'm not much of a wall.
 1	Mod: 
-3	Modifiers
+4	Modifiers
 1	More than I can name here.
 1	Morning! The night shift is clocking off.
 1	Morning. I kept watch. Well, I hovered.
@@ -3068,13 +3074,13 @@
 12	NAME
 1	NE
 1	NO
-2	NONE
+3	NONE
 2	NOT
 1	NOT OPEN
 2	NOT YET ENTERED
 3	NOTHING
 1	NW
-6	Name
+7	Name
 1	Name it: 'put my iron away'.
 1	Nameless Guardian
 1	Nameless Guardian armor
@@ -3204,7 +3210,7 @@
 1	No. Not for you. Not right now.
 1	No. {you} says thank you to me.
 40	NoAI
-4	NoGravity
+6	NoGravity
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
 1	Nobody has fought it yet.
@@ -3605,6 +3611,7 @@
 1	STABILITY
 1	STATS/ALERT
 3	STILL THE DUMMY
+1	STILL THERE
 1	STOP/PAUSE
 1	STORM
 1	STRUCTURES
@@ -4096,7 +4103,7 @@
 1	The drummer keeps them brave. Make him stop.
 1	The drums will be beaten at dusk
 1	The drums will be beaten at dusk and the column will walk until it finds a village.\\n\\nWhat it takes, it keeps. What it loses, I will write again.\\n\\n- the closed eye
-1	The dummy is for a player
+2	The dummy is for a player
 1	The eye is warm. It should not be.
 1	The failed Wither is down.
 1	The farthest a Watcher sees a player, in blocks.
@@ -4149,6 +4156,7 @@
 1	The spawner is silent.
 1	The swords in this hall are the graves of his legion. The shadow arms are their souls.
 1	The tableau is already up (/groid helvar tableau clear).
+1	The trial at the Mask Cracks: each player in turn fights a gem-dust copy of themselves (10x health, 5x armour, Resistance III) while the rest hang in chains and watch.
 2	The viewed player fell
 2	The viewed player left
 1	The village at the river's mouth
@@ -4285,6 +4293,7 @@
 1	Vertex must be exactly 
 1	Vertex stride
 1	View Dummy
+1	ViewDummy
 2	Viewing 
 1	Viewing is for a player
 1	Village
@@ -4707,6 +4716,8 @@
 1	[autoshot] paladin drop: {}
 1	[autoshot] paladin filmed
 1	[autoshot] phase {} probe: health {}/{} phase {} state {} mercy {} aggro {} age {} noai {} invisible {}
+1	[autoshot] portrait copy {}: at {} head {} chest {} legs {} feet {} main {} off {}
+1	[autoshot] portrait near: {} at {}
 1	[autoshot] power scaling: a move written {} ({}% of a real hit) did {}
 1	[autoshot] power scaling: blows 25, 25, 26, 90 -> real hit {} (x{} of a move)
 1	[autoshot] power scaling: no blows yet, attack stat {} -> real hit {}
@@ -4738,6 +4749,8 @@
 1	[autoshot] tremor sea filmed
 1	[autoshot] tremor side filmed
 1	[autoshot] tremor walk filmed
+1	[autoshot] trial {}: chariot at {} invulnerable {} trial {} state {} | player at {} hp {}/{} armor {} levitating {}
+1	[autoshot] trial {}: copy at {} speed {} hp {}/{} armor {} damage {} resistance {} target {} main {}
 1	[autoshot] trophy files: {}
 1	[autoshot] true azazel filmed
 1	[autoshot] twisted filmed
@@ -4749,8 +4762,13 @@
 1	[autoshot] {} move {}
 1	[autoshot] {} move {} began {}
 1	[autoshot] {} tip: {}
+1	[azazel] gem copy skin from {} could not be made: {}
 1	[azazel] hit {}: asked {} dealt {} (hurt={}, armor {})
 1	[azazel] move {} (phase {}), {} foe(s), {} statue(s)
+1	[azazel] trial begins: {} player(s)
+1	[azazel] trial failed, ending it
+1	[azazel] trial of {} ends: {}
+1	[azazel] trial over
 1	[caps] {} could not be read ({}): the caps in force stay as they were
 1	[caps] {} could not be written: {}
 1	[caps] {}: a blow of {} was held to {} (first time this session; limits {} per hit, {} per {} ticks)
@@ -4874,8 +4892,8 @@
 1	[dragon] could not read {}
 1	[dragon] move {} failed; dropping it
 1	[dragon] no dragon of ours in this dimension
-1	[facing=south,solo=true]
-2	[facing=south]
+1	[facing=south
+1	[facing=south]
 1	[heard] '%s' as %s %s (%s) regard %.1f
 1	[hunt] hound killed at {} by {}
 1	[hunt] hound leaves from {}
@@ -4894,6 +4912,7 @@
 1	[realm] could not turn its second phase red: {}
 1	[realm] could not wrap the Realm Warden's glow layers: {}
 1	[resettest] {}
+1	[rotation=8
 1	[says] 
 1	[sealtest] shot at x={} player={} 
 1	[sealtest] {}
@@ -4970,7 +4989,7 @@
 11	\\t
 1	\\u00a74The veil turns you aside. Go in by the door.
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
-5	]
+7	]
 1	] angle, /view stop
 1	] run data merge entity @s {NoAI:1b}
 4	^
@@ -5112,7 +5131,6 @@
 1	_rise.png
 1	_sad
 2	_side.png
-1	_solo.png
 2	_summoner_scroll
 1	_sword
 1	_trophy
@@ -5214,14 +5232,18 @@
 7	affix_data
 2	affixes
 1	afraid
+1	after a blow from nothing
 1	after auto-save
 1	after bare food
+1	after its own player's blow
 1	after lethal blow
 1	after pearl
 1	after respawn: viewing 
 1	after stop: viewing 
 1	after sword
 1	after sword->scythe
+1	after the Mask Cracks
+1	after the Mask Cracks +3s
 1	after totem
 1	afternoon
 9	again
@@ -5581,7 +5603,6 @@
 4	ashlord
 2	ask
 1	ask for
-1	assets/groidcinematics/textures/block/trophy/
 2	asshole
 1	assume
 14	at
@@ -5597,10 +5618,11 @@
 1	attribute @s minecraft:generic.max_health base 400
 1	attribute @s minecraft:generic.max_health base set 1000
 1	attribute @s minecraft:generic.max_health base set 20
+1	attribute @s minecraft:generic.max_health base set 200
 4	attribute @s minecraft:generic.max_health get
 1	attribute @s minecraft:generic.max_health modifier add 11111111-1111-1111-1111-111111111111 testbonus 40 add
 1	attributeslib
-2	attrs
+3	attrs
 1	audioCtx
 1	aura_farm
 1	author
@@ -5654,6 +5676,14 @@
 1	az_fight_p
 1	az_rite_built.png
 1	az_scout_
+1	az_trial_
+1	az_trial_copy.png
+1	az_trial_copy_close.png
+1	az_trial_over.png
+1	az_trial_phase_120.png
+1	az_trial_phase_60.png
+1	az_trial_rechained.png
+1	az_trial_shatter.png
 1	az_true_after_answer_
 1	az_true_after_death.png
 1	az_true_after_phase_
@@ -5680,6 +5710,7 @@
 1	azazel_phase2
 2	azazel_pray
 1	azazel_tithe
+1	azazel_trial
 2	azazel_true
 1	azazel_true_bow
 1	azazel_true_cine
@@ -5696,6 +5727,7 @@
 1	azazelpaimon
 1	azazelphase
 1	azazelscout
+3	azazeltrial
 2	azaztrue
 2	azaztruebow
 1	azaztruedeath
@@ -5854,7 +5886,7 @@
 1	been a while
 1	beeten
 1	beetroot_seeds
-1	before
+2	before
 1	began
 1	begin
 1	beginIntroFrom
@@ -6782,6 +6814,8 @@
 1	damage
 1	damage 
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
+1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:generic
+1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:player_attack by @s
 1	damage @e[type=legendary_monsters:posessed_paladin,limit=1] 100000 minecraft:generic_kill
 2	damage @e[type=minecraft:villager,limit=1,sort=nearest] 100 minecraft:player_attack by @s
 3	damage @e[type=minecraft:zombie,limit=1,sort=nearest] 1 minecraft:player_attack by @s
@@ -7232,7 +7266,7 @@
 5	effect give @s minecraft:instant_health 1 4 true
 2	effect give @s minecraft:instant_health 1 8 true
 2	effect give @s minecraft:instant_health 1 9 true
-2	effect give @s minecraft:instant_health 5 20 true
+3	effect give @s minecraft:instant_health 5 20 true
 1	effect give @s minecraft:instant_health 5 4 true
 10	effect give @s minecraft:night_vision 100000 0 true
 4	effect give @s minecraft:night_vision infinite 0 true
@@ -7246,6 +7280,7 @@
 1	effect give @s minecraft:slow_falling infinite 0 true
 1	effect give @s minecraft:slowness 3 255 true
 1	effect give @s minecraft:speed 25 0 true
+1	effect give @s minecraft:strength 600 0
 3	effect give @s minecraft:water_breathing 100000 0 true
 1	effect give @s resistance 30 4 true
 1	effects shown: 
@@ -7543,7 +7578,7 @@
 1	f_9737_
 1	f_banner
 1	f_candles
-6	f_cast
+7	f_cast
 1	f_charge
 3	f_free
 2	f_gather
@@ -7553,7 +7588,7 @@
 3	f_name
 3	f_rest
 3	f_strike
-3	f_summon
+4	f_summon
 3	f_thanks
 1	face
 2	facet_cut
@@ -7618,7 +7653,7 @@
 1	feeling
 7	feelings
 1	feet
-3	fell
+4	fell
 2	fella
 1	fellas
 2	felled
@@ -7639,6 +7674,7 @@
 3	fifteen
 2	fifty
 8	fight
+1	fight again
 1	fight me
 1	fightResults
 1	fight_result
@@ -7733,6 +7769,7 @@
 1	forceload add -128 -128 127 127
 1	forceload add -64 -64 63 63
 2	forceload add 2850 2850 3150 3150
+1	forceload add 96 
 1	forceload remove all
 1	fore_arm1
 2	forearm
@@ -7835,7 +7872,7 @@
 2	gallop
 1	game
 59	gamemode creative
-20	gamemode spectator
+22	gamemode spectator
 64	gamemode survival
 2	gamerule announceAdvancements false
 71	gamerule doDaylightCycle false
@@ -7864,6 +7901,12 @@
 12	geckolib
 1	gehinnom_guard
 3	gem
+1	gem_copy
+1	gem_copy/body_
+1	gem_copy/glow_
+1	gem_copy_armor
+1	gem_copy_health
+1	gem_copy_speed
 1	gem_fly
 1	gem_idle
 1	gems
@@ -8029,6 +8072,7 @@
 1	golden_sword
 1	golem
 2	golems2
+1	gone
 3	gonna
 8	good
 1	good boy
@@ -8115,17 +8159,19 @@
 8	groid altar seal
 4	groid altar start
 4	groid altar status
-1	groid azazel aggro
+2	groid azazel aggro
 1	groid azazel auto off
 2	groid azazel descend
 4	groid azazel ledger clear chariot_dead
 3	groid azazel ledger clear paimon_ash
 2	groid azazel ledger get
 1	groid azazel ledger set chariot_dead
+1	groid azazel ledger set paimon_ash
 1	groid azazel move 
 2	groid azazel purge
 1	groid azazel quiet off
 1	groid azazel quiet on
+1	groid azazel trial
 1	groid azazel true hurt 
 1	groid azazel true kill
 1	groid azazel true purge
@@ -8287,7 +8333,8 @@
 1	groid tremor topple
 1	groid tremor walkto 
 1	groid twisted move 
-3	groid view dummy
+1	groid view dummy
+2	groid view dummy mob
 1	groid wisp banter
 1	groid wisp call host
 1	groid wisp call muster
@@ -8353,6 +8400,7 @@
 1	groid_ladder_awake
 2	groid_last_hit
 1	groid_ledger
+1	groid_portrait
 1	groid_pursuer
 1	groid_rider
 2	groid_standard
@@ -8375,7 +8423,7 @@
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
 1	groidcinematics.ladder.kneel
-5	groidcinematics:
+8	groidcinematics:
 1	groidcinematics:altar_statue
 1	groidcinematics:azazel_fx
 1	groidcinematics:battleview
@@ -8384,6 +8432,7 @@
 13	groidcinematics:charred_knight
 3	groidcinematics:charred_revenant
 3	groidcinematics:dirge_drummer
+1	groidcinematics:gem_copy
 1	groidcinematics:gilded_occultore
 1	groidcinematics:hierophant
 7	groidcinematics:kept_archer
@@ -8425,6 +8474,7 @@
 5	groidcinematics:soul_zombie
 3	groidcinematics:standard_bearer
 1	groidcinematics:treacherous_candle
+2	groidcinematics:viewdummy
 1	groidcinematics:voice.azazel.blip
 1	groidcinematics:war_banner
 1	groidcinematics:weaver
@@ -9252,21 +9302,25 @@
 2	item replace entity @s armor.chest with groidcinematics:
 1	item replace entity @s armor.chest with hadean_breathe:enforcer_chestplate
 2	item replace entity @s armor.chest with minecraft:air
+2	item replace entity @s armor.chest with minecraft:diamond_chestplate
 1	item replace entity @s armor.chest with minecraft:netherite_chestplate
 1	item replace entity @s armor.feet with 
 2	item replace entity @s armor.feet with groidcinematics:
 1	item replace entity @s armor.feet with hadean_breathe:enforcer_boots
 2	item replace entity @s armor.feet with minecraft:air
+2	item replace entity @s armor.feet with minecraft:diamond_boots
 1	item replace entity @s armor.feet with minecraft:netherite_boots
 3	item replace entity @s armor.head with groidcinematics:
 1	item replace entity @s armor.head with hadean_breathe:enforcer_hood
 1	item replace entity @s armor.head with minecraft:air
+2	item replace entity @s armor.head with minecraft:diamond_helmet
 1	item replace entity @s armor.head with minecraft:netherite_helmet
 1	item replace entity @s armor.legs with 
 2	item replace entity @s armor.legs with groidcinematics:
 1	item replace entity @s armor.legs with hadean_breathe:enforcer_leggings
 1	item replace entity @s armor.legs with minecraft:air
 1	item replace entity @s armor.legs with minecraft:diamond_leggings
+2	item replace entity @s armor.legs with minecraft:iron_leggings
 3	item replace entity @s hotbar.0 with minecraft:bread 5
 2	item replace entity @s hotbar.0 with minecraft:iron_sword
 1	item replace entity @s hotbar.4 with minecraft:cooked_beef 8
@@ -9295,9 +9349,10 @@
 1	item replace entity @s weapon.mainhand with alexscaves:tremorzilla_egg
 3	item replace entity @s weapon.mainhand with minecraft:cookie 3
 1	item replace entity @s weapon.mainhand with minecraft:diamond 3
+2	item replace entity @s weapon.mainhand with minecraft:diamond_sword
 2	item replace entity @s weapon.mainhand with minecraft:netherite_sword
 1	item replace entity @s weapon.mainhand with minecraft:netherite_sword{Enchantments:[{id:\\"minecraft:sharpness\\",lvl:5}]}
-1	item replace entity @s weapon.offhand with minecraft:shield
+3	item replace entity @s weapon.offhand with minecraft:shield
 1	item's
 2	item.groidcinematics.
 1	item.groidcinematics.helvar_ledger.read
@@ -9401,6 +9456,7 @@
 3	kill
 3	kill 
 2	kill @e[name=\\"Herald of Helvar\\"]
+1	kill @e[tag=groid_portrait]
 3	kill @e[type=
 1	kill @e[type=!minecraft:player,distance=..120]
 1	kill @e[type=!minecraft:player,distance=..200]
@@ -9421,12 +9477,13 @@
 1	kill @e[type=cataclysm:ignis]
 1	kill @e[type=dungeonnowloading:fairkeeper_boros]
 1	kill @e[type=dungeonnowloading:fairkeeper_ouros]
+2	kill @e[type=groidcinematics:gem_copy]
 1	kill @e[type=groidcinematics:gilded_occultore]
 1	kill @e[type=groidcinematics:hierophant]
 1	kill @e[type=groidcinematics:kept_archer]
 1	kill @e[type=groidcinematics:kept_legionary]
 1	kill @e[type=groidcinematics:occultore]
-1	kill @e[type=groidcinematics:paimon]
+2	kill @e[type=groidcinematics:paimon]
 1	kill @e[type=groidcinematics:scroll_binder]
 2	kill @e[type=groidcinematics:seeker_drone]
 1	kill @e[type=groidcinematics:seeping]
@@ -9438,7 +9495,7 @@
 1	kill @e[type=groidcinematics:standard_bearer]
 1	kill @e[type=groidcinematics:war_banner]
 1	kill @e[type=groidcinematics:weaver]
-1	kill @e[type=groidcinematics:wisp]
+2	kill @e[type=groidcinematics:wisp]
 1	kill @e[type=hadean_breathe:hadean_enforcer]
 5	kill @e[type=husk]
 3	kill @e[type=item]
@@ -9921,6 +9978,7 @@
 1	luxtructosaurus_ash
 3	m
 1	m_108829_
+1	m_109120_
 1	m_142043_
 1	m_21153_
 1	m_31402_
@@ -10331,7 +10389,7 @@
 2	mm
 2	moad
 2	moat
-14	mob
+15	mob
 1	mob drops
 1	mob_death
 2	mobs
@@ -10949,7 +11007,7 @@
 2	outline
 1	outlining
 1	outpost
-4	over
+5	over
 1	over here
 1	overgrown_colossus
 2	overworld
@@ -11110,6 +11168,7 @@
 3	phantoms
 3	pharaoh
 15	phase
+1	phase trial over
 5	phase2
 1	phase2_awaken
 2	phase_take
@@ -11432,6 +11491,7 @@
 1	recap_event
 1	recap_short
 1	recap_told
+1	rechained
 3	recipe
 1	recipe for
 3	recipes
@@ -11500,6 +11560,7 @@
 1	render(Ltwilightforest/block/entity/TrophyBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V
 1	renderBeam
 1	renderByItem
+1	renderItemInHand
 1	renderProperties
 1	rending
 1	repair
@@ -11902,13 +11963,9 @@
 1	setblock 0 -57 0 minecraft:stone
 1	setblock 0 -60 -13 minecraft:water
 1	setblock 100 -60 
-1	setblock 100 -60 10 twilightforest:naga_trophy
 1	setblock 100 -60 3 groidcinematics:groidcinematics_paimon_trophy[facing=south]
 1	setblock 102 -60 
 1	setblock 102 -60 0 air destroy
-1	setblock 102 -60 10 twilightforest:naga_trophy
-1	setblock 104 -60 10 twilightforest:lich_trophy
-1	setblock 106 -60 10 twilightforest:lich_trophy
 1	setblock 21 -59 6 minecraft:water
 1	setblock 3 -60 0 minecraft:air
 1	setblock 3 -60 0 minecraft:barrel{Items:[{Slot:2b,id:\\"minecraft:dirt\\",Count:7b},{Slot:5b,id:\\"minecraft:apple\\",Count:2b},{Slot:9b,id:\\"minecraft:dirt\\",Count:9b},{Slot:14b,id:\\"minecraft:stone_sword\\",Count:1b}]}
@@ -12522,7 +12579,7 @@
 1	sworditem.tooltip3
 1	swords
 1	swords?|pickaxes|pickaxe|axes?|shovels?|hoes?|bows?|crossbows?|tridents?|shields?|helmets?|chestplates?|leggings|boots|elytra|armou?r|totems?(?: of undying)?|fishing rods?|flint and steel|shears|spyglass|bucklers?|maces?
-1	t
+2	t
 1	tTicks
 2	t_bow1
 2	t_bow2
@@ -12703,12 +12760,15 @@
 2	textures/fx/helvar_seal.png
 1	textures/fx/soul_blade.png
 2	textures/fx/white.png
+1	textures/gui/icons.png
 1	textures/gui/kaizo_knight_bar.png
 1	textures/gui/kaizo_knight_bossbar.png
 1	textures/gui/power/
 1	textures/gui/roaring_knight_bar.png
 1	textures/gui/widgets.png
 1	textures/misc/forcefield.png
+1	textures/misc/powder_snow_outline.png
+1	textures/misc/pumpkinblur.png
 1	textures/misc/soul.png
 1	textures/misc/trophy_gold_glint.png
 2	textures/misc/white.png
@@ -12942,6 +13002,7 @@
 41	time set midnight
 27	time set noon
 1	timeWithoutTarget
+1	timed out
 4	timer
 2	timers
 1	times
@@ -13024,7 +13085,7 @@
 1	tp @e[type=eeeabsmobs:nameless_guardian] 
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-57	tp @s 
+58	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
@@ -13089,7 +13150,6 @@
 1	tp @s 101 -59.3 
 1	tp @s 101 -59.4 6 180 20
 1	tp @s 102 -59 22 180 10
-1	tp @s 103 -59.3 13.2 180 22
 1	tp @s 11 -53 8 180 35
 1	tp @s 11 -57.5 8 facing entity 
 1	tp @s 13.5 -57 -0.5 facing 8.5 -56 -6.5
@@ -13140,6 +13200,7 @@
 3	tp @s ~ ~ ~ %.1f %d
 1	tp @s ~ ~ ~ facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] feet
 1	tp @s ~ ~ ~ facing entity @e[type=roaring:roaring_knight,limit=1] eyes
+1	tr_reborn
 1	trace
 1	trackingDelayTime
 1	trade
@@ -13213,6 +13274,7 @@
 1	tremorzilla_spawn_chance
 1	tremorzilla_spawn_distance
 8	tremorzilla_stomp_attack
+1	trial
 1	trick
 1	tricks
 2	trident
@@ -13221,7 +13283,6 @@
 1	trophies_inventory.png
 1	trophies_solo_
 1	trophies_stats.png
-1	trophies_twilight.png
 1	trophy
 1	trophy_solo
 1	trophy_stats
@@ -13422,9 +13483,11 @@
 3	view
 1	view stop
 1	view_1_pov.png
+1	view_1b_swing.png
 1	view_2_behind.png
 1	view_3_front.png
 1	view_4_home.png
+1	view_5_mob.png
 1	view_test
 1	viewer killed: 
 1	viewing 
@@ -14256,6 +14319,7 @@
 1	wnt
 1	wolf
 1	wolves
+1	won
 2	wont
 1	woo+
 1	wood
@@ -14633,7 +14697,6 @@
 2	”
 1	↺
 1	⇧
-1	∞
 1	▮
 1	▯
 1	◉ 

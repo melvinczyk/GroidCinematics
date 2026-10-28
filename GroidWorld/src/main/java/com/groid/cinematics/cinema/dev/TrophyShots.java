@@ -20,8 +20,8 @@ import java.util.List;
 
 /**
  * Dev: {@code ./gradlew runClient -Pautoshot=trophies}: a flat world.
- * trophies_all.png: every trophy in rows. trophies_solo_N.png: each trophy that has a solo look, plain on the left, solo (its boss's
- * last phase, gilded) on the right. trophies_twilight.png: Twilight Forest's naga and lich trophies, plain and solo.
+ * trophies_all.png: every trophy in rows. trophies_solo_<id>.png: each trophy, plain on the left, solo on the right (gilded, in its
+ * boss's last phase when it has one), Twilight Forest's too (placed as a player facing them would: rotation 8).
  * A solo trophy broken and its drop placed again must keep its soloist (logged "[autoshot] solo kept"). Two fights are then logged as
  * the pack logs them: a solo of Paimon and a shared Naga; the player must be given a solo Paimon trophy and a plain Naga trophy
  * (logged "[autoshot] given"). trophies_stats.png: Paimon's trophy right-clicked. trophies_inventory.png: the icons.
@@ -42,20 +42,18 @@ final class TrophyShots {
             if (r.item() != null) continue;
             setup.add("setblock " + (i % 12) * 2 + " -60 " + (-4 - (i / 12) * 3) + " groidcinematics:" + r.id() + "[facing=south]");
             i++;
-            if (Thread.currentThread().getContextClassLoader().getResource("assets/groidcinematics/textures/block/trophy/" + r.id() + "_solo.png") != null) solos.add(r.id());
+            solos.add("groidcinematics:" + r.id() + "[facing=south");
         }
         cmd(setup.toArray(new String[0]));
+        for (var r : Trophies.ROWS.values()) if (r.item() != null) solos.add(r.item() + "[rotation=8");     // Twilight Forest's: no +180, as skulls have
         // the solo looks: plain at x 100, solo at x 102, one pair every 4 blocks
-        List<String> pairs = new ArrayList<>();
+        List<String> pairs = new ArrayList<>(List.of("forceload add 96 -76 " + (104 + solos.size() / 18 * 10) + " 15"));   // far from the player: not loaded
         for (int k = 0; k < solos.size(); k++) {
-            int z = -(k % 18) * 4, x = 100 + k / 18 * 10;                                              // two columns, all in loaded chunks
-            pairs.add("setblock " + x + " -60 " + z + " groidcinematics:" + solos.get(k) + "[facing=south]");
-            pairs.add("setblock " + (x + 2) + " -60 " + z + " groidcinematics:" + solos.get(k) + "[facing=south,solo=true]" + MARK);
+            int z = -(k % 18) * 4, x = 100 + k / 18 * 10;                                              // two columns
+            String b = solos.get(k);
+            pairs.add("setblock " + x + " -60 " + z + " " + b + "]");
+            pairs.add("setblock " + (x + 2) + " -60 " + z + " " + b + (b.startsWith("groidcinematics:") ? ",solo=true]" : "]") + MARK);
         }
-        pairs.add("setblock 100 -60 10 twilightforest:naga_trophy");
-        pairs.add("setblock 102 -60 10 twilightforest:naga_trophy" + MARK);
-        pairs.add("setblock 104 -60 10 twilightforest:lich_trophy");
-        pairs.add("setblock 106 -60 10 twilightforest:lich_trophy" + MARK);
         cmd(pairs.toArray(new String[0]));
         cmd("tp @s 11 -53 8 180 35");
         AutoShot.wait(100);
@@ -69,11 +67,8 @@ final class TrophyShots {
             int z = -(k % 18) * 4, x = 100 + k / 18 * 10;
             cmd("tp @s " + (x + 1) + " -59.3 " + (z + 2.6) + " 180 22");
             AutoShot.wait(k == 0 ? 60 : 25);
-            grab("trophies_solo_" + solos.get(k) + ".png");
+            grab("trophies_solo_" + solos.get(k).substring(0, solos.get(k).indexOf('[')).replace("groidcinematics:", "").replace(':', '_') + ".png");
         }
-        cmd("tp @s 103 -59.3 13.2 180 22");
-        AutoShot.wait(40);
-        grab("trophies_twilight.png");
         // break a solo trophy (from afar, or the player picks the drop up), then place its drop again: the mark must survive both
         cmd("tp @s 102 -59 22 180 10", "setblock 102 -60 0 air destroy");
         AutoShot.wait(20);

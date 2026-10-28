@@ -38,9 +38,12 @@ The Wisp's own dialogue (`qa/wisp_qa_features.txt`) names `/wisp status`, `/wisp
 
 `/view <player>` puts your camera on another player (retarget by running it again); `/view stop` brings you home. Your body is parked as an unseen, unharmed spectator and
 put back exactly where it was (same place, game mode and flight; kept in saved data, so a crash or logout still restores it). Key `V` (Controls, Groid Cinematics) cycles
-point of view / behind / in front; in the point of view the viewed player's hotbar, offhand, held item, health, food, armor and effects are drawn. Ends when the viewed player dies or leaves; if the viewer dies mid-view they respawn as themselves (game mode restored), and an error in the view ends it the same way.
-Alone: operators run `/groid view dummy` (an armed zombie with effects is made ahead of you and viewed); `./gradlew runClient -Pautoshot=battleview -Pautoshotgui` films all three angles and checks `/view stop` brings the body home (`grep "\[viewtest\]" run/logs/latest.log`).
-Code: `view/BattleView` (server), `view/client/ViewClient`, messages `ViewState` and `ViewHud` in `CineNetwork`.
+point of view / behind / in front (F5 works too). You see what they see: their own HUD in place of yours (hotbar and offhand, attack charge, crosshair, hearts with
+poison/wither/frozen/absorption/hardcore and the flash when hit, armor, food with hunger and the saturation shake, air, mount health, experience, the held item's name, effect
+icons, pumpkin/powder snow/spyglass overlays; survival bars only when they can be hurt), their arms and held items in the point of view (swings, eating, bow and crossbow draws,
+shield, equip animation, their skin), the screen tilt when they are hit, fire on screen when they burn, and their blindness, darkness, night vision and nausea. Sneak, the hotbar keys and the scroll wheel are held while viewing (they would pull a spectator's camera away). Ends when the viewed player dies or leaves; if the viewer dies mid-view they respawn as themselves (game mode restored), and an error in the view ends it the same way.
+Alone: operators run `/groid view dummy` (a stand-in player with a full hotbar, armor, food, experience, absorption, poison and hunger is made ahead of you and viewed; it goes when the view ends) or `/groid view dummy mob` (an armed zombie); `./gradlew runClient -Pautoshot=battleview -Pautoshotgui` films the HUD and hands (still and mid-swing), the other angles and a mob's view, and checks `/view stop` brings the body home (`grep "\[viewtest\]" run/logs/latest.log`).
+Code: `view/BattleView` (server; HUD data every 2 ticks), `view/client/ViewClient` (state, input, sight effects), `ViewOverlay` (the HUD, copied from vanilla's `Gui`/`ForgeGui` since those read the local player), `ViewHands` + `view/mixin/ViewHandsMixin` (first-person arms), messages `ViewState` and `ViewHud` in `CineNetwork`.
 
 ## Adding a command
 

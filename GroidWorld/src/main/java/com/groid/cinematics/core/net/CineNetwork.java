@@ -203,30 +203,39 @@ public final class CineNetwork {
             for (ItemStack i : m.hotbar()) b.writeItem(i);
             b.writeItem(m.offhand());
             b.writeVarInt(m.selected());
-            b.writeFloat(m.health());
-            b.writeFloat(m.maxHealth());
+            b.writeVarInt(m.mode());
             b.writeVarInt(m.food());
+            b.writeFloat(m.saturation());
+            b.writeVarInt(m.xpLevel());
+            b.writeFloat(m.xpProgress());
+            b.writeFloat(m.attack());
             b.writeVarInt(m.armor());
+            b.writeFloat(m.absorption());
             b.writeVarInt(m.effects().size());
             for (var e : m.effects()) {
                 b.writeResourceLocation(net.minecraftforge.registries.ForgeRegistries.MOB_EFFECTS.getKey(e.getEffect()));
                 b.writeVarInt(e.getAmplifier());
                 b.writeVarInt(e.getDuration());
+                b.writeByte((e.isAmbient() ? 1 : 0) | (e.isVisible() ? 2 : 0) | (e.showIcon() ? 4 : 0));
             }
         }, b -> {
             java.util.List<ItemStack> items = new java.util.ArrayList<>();
             for (int i = 0; i < 9; i++) items.add(b.readItem());
             ItemStack off = b.readItem();
-            int sel = b.readVarInt();
-            float hp = b.readFloat(), max = b.readFloat();
-            int food = b.readVarInt(), armor = b.readVarInt(), n = b.readVarInt();
+            int sel = b.readVarInt(), mode = b.readVarInt(), food = b.readVarInt();
+            float sat = b.readFloat();
+            int xp = b.readVarInt();
+            float progress = b.readFloat(), attack = b.readFloat();
+            int armor = b.readVarInt();
+            float absorption = b.readFloat();
+            int n = b.readVarInt();
             java.util.List<net.minecraft.world.effect.MobEffectInstance> fx = new java.util.ArrayList<>();
             for (int i = 0; i < n; i++) {
                 var e = net.minecraftforge.registries.ForgeRegistries.MOB_EFFECTS.getValue(b.readResourceLocation());
-                int amp = b.readVarInt(), dur = b.readVarInt();
-                if (e != null) fx.add(new net.minecraft.world.effect.MobEffectInstance(e, dur, amp));
+                int amp = b.readVarInt(), dur = b.readVarInt(), flags = b.readByte();
+                if (e != null) fx.add(new net.minecraft.world.effect.MobEffectInstance(e, dur, amp, (flags & 1) != 0, (flags & 2) != 0, (flags & 4) != 0));
             }
-            return new ViewHud(items, off, sel, hp, max, food, armor, fx);
+            return new ViewHud(items, off, sel, mode, food, sat, xp, progress, attack, armor, absorption, fx);
         }, ViewHud::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(44, FightResult.class, (m, b) -> {
             b.writeUtf(m.boss());
@@ -595,11 +604,15 @@ public final class CineNetwork {
         }
     }
 
-    /** The viewed player's hotbar (nine slots), offhand, selected slot, health, food, armor and effects, which other clients never have. */
-    public record ViewHud(java.util.List<ItemStack> hotbar, ItemStack offhand, int selected, float health, float maxHealth, int food, int armor,
-                         java.util.List<net.minecraft.world.effect.MobEffectInstance> effects) {
+    /**
+     * What the viewed player's own HUD shows that other clients never have: the hotbar (nine slots), offhand, selected slot, game mode (-1 for a mob),
+     * food and saturation (-1 food for a mob), experience, attack charge, armor and absorption (neither is synced to other clients) and effects.
+     * Health and air are on the entity already.
+     */
+    public record ViewHud(java.util.List<ItemStack> hotbar, ItemStack offhand, int selected, int mode, int food, float saturation, int xpLevel,
+                          float xpProgress, float attack, int armor, float absorption, java.util.List<net.minecraft.world.effect.MobEffectInstance> effects) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.view.client.ViewClient.hud(hotbar, offhand, selected, health, maxHealth, food, armor, effects)));
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.view.client.ViewClient.hud(this)));
             ctx.get().setPacketHandled(true);
         }
     }

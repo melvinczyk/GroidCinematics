@@ -33,15 +33,19 @@ import net.minecraftforge.registries.RegistryObject;
  * <li>{@link #ORB}: power gathering into an entity from {@code radius} out.</li>
  * <li>{@link #FIRE}: gold fire on the floor of {@code radius}; shown as a warning until tick {@code param}, then burning.</li>
  * <li>{@link #MARK}: a shaft of light standing over an entity (the Gem-Keeper) for as long as it lives.</li>
+ * <li>{@link #BIND}: a red chain from an entity to where this stands (his trial holding a player in the air).</li>
  * </ul>
  */
 public class AzazelFx extends Entity {
-    public static final int SIGIL = 0, RUNE = 1, PILLAR = 2, WAVE = 3, FAN = 4, FAN_FLASH = 5, LANE = 6, LANE_FLASH = 7, CHAIN = 8, ORB = 9, FIRE = 10, MARK = 11;
+    public static final int SIGIL = 0, RUNE = 1, PILLAR = 2, WAVE = 3, FAN = 4, FAN_FLASH = 5, LANE = 6, LANE_FLASH = 7, CHAIN = 8, ORB = 9, FIRE = 10, MARK = 11, BIND = 12;
     public static final int FOREVER = 20 * 60 * 20;
 
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, GroidCinematics.MOD_ID);
     public static final RegistryObject<EntityType<AzazelFx>> TYPE = ENTITIES.register("azazel_fx", () -> EntityType.Builder.<AzazelFx>of(AzazelFx::new, MobCategory.MISC)
             .sized(0.1F, 0.1F).noSave().fireImmune().clientTrackingRange(16).updateInterval(2).build("groidcinematics:azazel_fx"));
+    /** A player again in gem dust, for his trial ({@link GemCopy}). */
+    public static final RegistryObject<EntityType<GemCopy>> GEM_COPY = ENTITIES.register("gem_copy", () -> EntityType.Builder.<GemCopy>of(GemCopy::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.8F).noSave().clientTrackingRange(10).build("groidcinematics:gem_copy"));
 
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(AzazelFx.class, EntityDataSerializers.INT),
             FROM = SynchedEntityData.defineId(AzazelFx.class, EntityDataSerializers.INT), TO = SynchedEntityData.defineId(AzazelFx.class, EntityDataSerializers.INT),
@@ -134,6 +138,14 @@ public class AzazelFx extends Entity {
         return e;
     }
 
+    /** A red chain from {@code from} to {@code anchor}, standing there until discarded or {@code from} is gone. */
+    public static AzazelFx bind(ServerLevel level, Entity from, Vec3 anchor, int ticks) {
+        AzazelFx e = make(level, BIND, anchor, ticks, 0, 0, 0);
+        e.entityData.set(FROM, from.getId());
+        level.addFreshEntity(e);
+        return e;
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -143,6 +155,11 @@ public class AzazelFx extends Entity {
             return;
         }
         int k = kind();
+        if (k == BIND) {
+            Entity a = level().getEntity(from());
+            if (a == null || !a.isAlive()) discard();
+            return;
+        }
         if (k == ORB || k == MARK) {
             Entity a = level().getEntity(from());
             if (a == null || !a.isAlive()) {

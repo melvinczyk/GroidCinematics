@@ -33,7 +33,7 @@ import java.util.UUID;
  * soul-light, so it is never taken for the real one.
  */
 public class SoulCloneRenderer extends HumanoidMobRenderer<SoulClone, PlayerModel<SoulClone>> {
-    private record Skin(ResourceLocation tex, boolean slim) {}
+    public record Skin(ResourceLocation tex, boolean slim) {}
 
     private static final Map<UUID, Skin> SKINS = new HashMap<>();
     private static final java.util.Set<UUID> FETCHING = new java.util.HashSet<>();
@@ -49,7 +49,7 @@ public class SoulCloneRenderer extends HumanoidMobRenderer<SoulClone, PlayerMode
         addLayer(new Soul(this));
     }
 
-    private static Skin skin(SoulClone c) {
+    public static Skin skin(SoulClone c) {
         UUID id = c.owner();
         if (id == null) return new Skin(DefaultPlayerSkin.getDefaultSkin(), false);
         Skin known = SKINS.get(id);
