@@ -48,7 +48,7 @@ import static com.groid.cinematics.compat.alexscaves.lux.LuxFight.*;
  * <li><b>Primal Flood</b> (enraged only): platforms of basalt rise, then the floor all round becomes magma for five seconds; get up on one.</li>
  * <li><b>Leap Slam</b>: it crouches and leaps onto you; where it lands the ground splits in a ring, and everyone near is stunned.</li>
  * <li><b>Rock Throw</b>: it kicks up chunks of the floor and they fly at you.</li>
- * <li><b>Magma Wave</b>: it stomps and a wall of magma blocks rolls out from it; jump it.</li>
+ * <li><b>Magma Wave</b>: it stomps and a wall of magma blocks six tall rolls out from it: true damage, no jumping it.</li>
  * <li><b>Lava Spit</b>: its breath, and tephra spat from its jaws in a fan that bends toward you.</li>
  * <li><b>Roar Slam</b>: its roar throws everyone back; those close are struck and stunned.</li>
  * </ul>
@@ -655,9 +655,12 @@ final class LuxMoves {
     // ------------------------------------------------------------------ magma wave
 
     /**
-     * It stomps, and a wall of primordial magma blocks rolls out from it along the ground, a block every two ticks; jump it. Enraged, it stomps
+     * It stomps, and a wall of primordial magma blocks, six tall, rolls out from it along the ground, a block every two ticks; it cannot be jumped, only outrun or climbed over. Enraged, it stomps
      * again and a second wall follows.
      */
+    /** How many blocks tall the wall of the wave stands. */
+    private static final int WAVE_HEIGHT = 6;
+
     static int magmaWave(ServerLevel level, LuxtructosaurusEntity m, State s, List<ServerPlayer> ps, long now, boolean mad) {
         int waves = mad ? 2 : 1;
         hold(s, now, waves * 50);
@@ -693,13 +696,13 @@ final class LuxMoves {
             BlockPos f = LuxGround.floor(level, c.x + Math.cos(a) * r, c.z + Math.sin(a) * r, y0);
             if (f == null || !done.add(f.asLong())) continue;
             if (LuxGround.ours(level, f)) LuxGround.put(level, f, LuxGround.magma(), until);        // the last ring still standing here: it stays a moment
-            else LuxGround.raise(level, f.above(), LuxGround.magma(), until);
+            else for (int k = 1; k <= WAVE_HEIGHT; k++) if (!LuxGround.raise(level, f.above(k - 1), LuxGround.magma(), until)) break;
         }
         if (r % 3 == 0) sound(level, BlockPos.containing(c), ACSoundRegistry.LUXTRUCTOSAURUS_STEP, 2F, 0.6F + r / 40F);
         for (LivingEntity v : foes(level, c, r + 1.5, 4)) {
             Vec3 rel = v.position().subtract(c).multiply(1, 0, 1);
-            if (Math.abs(rel.length() - r) > 1.2 || !v.onGround() || !hit.add(v.getUUID())) continue;   // in the air over it, it passes under
-            hurt(level, m, v, mad ? 18F : 14F);
+            if (Math.abs(rel.length() - r) > 1.2 || v.getY() > c.y + WAVE_HEIGHT + 1 || !hit.add(v.getUUID())) continue;   // only above the wall is clear
+            LuxFight.magmaHurt(level, m, v, mad ? 18F : 14F);
             fling(v, rel.lengthSqr() < 1e-4 ? Vec3.ZERO : rel.normalize(), 0.7);
         }
     }

@@ -128,7 +128,7 @@ public final class LuxFight {
      * {@code take} health off {@code v} that nothing turns aside: not armor, fire protection, Fire Resistance, Resistance, absorption or enchantments.
      * A lethal one goes through hurt() first (so a totem may still answer it), then by force.
      */
-    private static void trueHurt(LivingEntity v, DamageSource src, float take) {
+    static void trueHurt(LivingEntity v, DamageSource src, float take) {
         if (v.getHealth() - take <= 0.5F) {
             v.invulnerableTime = 0;
             float health = v.getHealth();
@@ -146,6 +146,13 @@ public final class LuxFight {
             v.hurtTime = v.hurtDuration = 10;
             v.animateHurt(0F);
         }
+    }
+
+    /** A hit of its magma: {@code amount} true damage (as standing on the magma is), in red. {@code m} is null for a block thrown loose. */
+    static void magmaHurt(ServerLevel level, LuxtructosaurusEntity m, LivingEntity v, float amount) {
+        trueHurt(v, m == null ? level.damageSources().magic() : level.damageSources().indirectMagic(m, m), amount);
+        if (m != null) v.setLastHurtByMob(m);
+        level.sendParticles(RED, v.getX(), v.getY() + 0.4, v.getZ(), 8, 0.3, 0.4, 0.3, 0.04);
     }
 
     /** The one {@link #trueHurt} is killing, while it does, and whether a totem answered for them. */
