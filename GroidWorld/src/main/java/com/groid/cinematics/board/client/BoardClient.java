@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** The projector's client side: the last data the server sent, the statues drawn from it, the thrown screen, and right-clicking that screen. */
+/** The forge's client side: the last data the server sent, the statues drawn from it, the board, and right-clicking that board. */
 public final class BoardClient {
     private static CineNetwork.BoardData data = new CineNetwork.BoardData(List.of(), List.of(), List.of());
     private static final Map<UUID, Statue> STATUES = new HashMap<>();
@@ -66,7 +66,7 @@ public final class BoardClient {
         return t;
     }
 
-    /** A rivalry note: a toast, or the screens flashing gold. */
+    /** A rivalry note: a toast, or the boards flashing white-hot. */
     public static void note(CineNetwork.BoardNote n) {
         if (n.kind() == CineNetwork.BoardNote.FLASH) ProjectorHolo.flash();
         else Minecraft.getInstance().getToasts().addToast(new BoardToast(n));
@@ -76,7 +76,7 @@ public final class BoardClient {
         Minecraft.getInstance().setScreen(new ProjectorScreen(selected));
     }
 
-    /** The thrown screen (and the champion standing in it) answers a right-click like the projector does. */
+    /** The board (and the champion standing before it) answers a right-click like the forge does. */
     private static void use(InputEvent.InteractionKeyMappingTriggered e) {
         Minecraft mc = Minecraft.getInstance();
         if (!e.isUseItem() || mc.player == null || mc.level == null || mc.screen != null || mc.player.isShiftKeyDown()) return;
@@ -86,7 +86,7 @@ public final class BoardClient {
         for (BlockPos p : BlockPos.betweenClosed(at.offset(-12, -9, -12), at.offset(12, 3, 12))) {
             if (!(mc.level.getBlockEntity(p) instanceof BulletinEntity be)) continue;
             Direction f = be.getBlockState().getValue(HorizontalDirectionalBlock.FACING);
-            double half = be.width() / 2, x = f.getAxis() == Direction.Axis.Z ? half : 0.15, z = f.getAxis() == Direction.Axis.X ? half : 0.15;
+            double half = be.width() / 2, x = f.getAxis() == Direction.Axis.Z ? half : 0.5, z = f.getAxis() == Direction.Axis.X ? half : 0.5;
             AABB box = new AABB(p.getX() + 0.5 - x, p.getY() + BulletinRenderer.FOOT, p.getZ() + 0.5 - z,
                     p.getX() + 0.5 + x, p.getY() + BulletinRenderer.FOOT + be.height(), p.getZ() + 0.5 + z);
             var hit = box.clip(eye, to);

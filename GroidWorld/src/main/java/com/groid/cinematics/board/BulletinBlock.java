@@ -21,15 +21,27 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The champions projector (the star core: obsidian with stars inside, a glass eye on its front), throwing its screen toward {@code FACING}
- * ({@code BulletinRenderer}); right-click it to open it, sneak and right-click to change the screen's size ({@code Boards#sneakUse}).
+ * The champion's forge (a blackstone hearth bound in iron, coals glowing behind a grate on its front and in a bed on its top), raising the
+ * champion's board with its face toward {@code FACING} ({@code BulletinRenderer}); right-click it to open it, sneak and right-click to change
+ * the board's size ({@code Boards#sneakUse}). Its coals throw up sparks and smoke.
  */
 public class BulletinBlock extends HorizontalDirectionalBlock implements EntityBlock {
     private static final VoxelShape SHAPE = Shapes.block();
 
     public BulletinBlock() {
-        super(Properties.of().strength(2F).sound(SoundType.POLISHED_DEEPSLATE).noOcclusion().lightLevel(st -> 7));
+        super(Properties.of().strength(2F).sound(SoundType.POLISHED_DEEPSLATE).noOcclusion().lightLevel(st -> 10));
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource r) {
+        double x = pos.getX() + 0.25 + r.nextDouble() * 0.5, y = pos.getY() + 1.02, z = pos.getZ() + 0.25 + r.nextDouble() * 0.5;
+        if (r.nextInt(3) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, x, y, z, 0, 0.01, 0);
+        if (r.nextInt(4) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, x, y, z, 0, 0.03, 0);
+        if (r.nextInt(12) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.LAVA, x, y, z, 0, 0, 0);
+        Direction f = state.getValue(FACING);                                                           // the grate in front breathes a little smoke
+        if (r.nextInt(5) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, pos.getX() + 0.5 + f.getStepX() * 0.52,
+                pos.getY() + 0.5, pos.getZ() + 0.5 + f.getStepZ() * 0.52, 0, 0.02, 0);
     }
 
     @Override

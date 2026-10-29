@@ -29,8 +29,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The champions projector (registry name {@code bulletin_board}, kept so placed ones survive): throws a screen with the champion standing in it,
- * and opens to the standings, every boss of tiers 1 to 5 and each player's records (docs/BOSS_FIGHTS.md). The data is the boss ledger's, sent
+ * The champion's forge (registry name {@code bulletin_board}, kept so placed ones survive): raises a board with the champion standing on a dais
+ * in front of it, and opens to the standings, every boss of tiers 1 to 5 and each player's records (docs/BOSS_FIGHTS.md). The data is the boss ledger's, sent
  * to every player when they join and each time the ledger or someone's gear changes.
  */
 public final class Boards {
@@ -80,7 +80,7 @@ public final class Boards {
         Rivalry.login(p);
     }
 
-    /** Sneak and right-click a projector (with anything in hand) to step its screen to the next size; everyone sees it. */
+    /** Sneak and right-click a forge (with anything in hand) to step its board to the next size; everyone sees it. */
     @SubscribeEvent
     public static void sneakUse(PlayerInteractEvent.RightClickBlock e) {
         if (!e.getEntity().isShiftKeyDown() || !(e.getLevel().getBlockEntity(e.getPos()) instanceof BulletinEntity be)) return;
@@ -88,8 +88,8 @@ public final class Boards {
         e.setCancellationResult(net.minecraft.world.InteractionResult.sidedSuccess(e.getLevel().isClientSide));
         if (e.getLevel().isClientSide || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
         be.cycle();
-        e.getEntity().displayClientMessage(net.minecraft.network.chat.Component.literal("Screen: " + BulletinEntity.label(be.size()))
-                .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), true);
+        e.getEntity().displayClientMessage(net.minecraft.network.chat.Component.literal("Board: " + BulletinEntity.label(be.size()))
+                .withStyle(net.minecraft.ChatFormatting.GOLD), true);
     }
 
     @SubscribeEvent

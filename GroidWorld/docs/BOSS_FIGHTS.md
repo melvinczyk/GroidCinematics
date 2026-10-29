@@ -82,31 +82,36 @@ accounted for and three seconds or more) or `NONE`. Its kills, assists and first
 a player killed or helped kill, coloured by tier; the flag for first blood; the **cuck** badge (a sad little man at a table, one tear) for
 assists (winning fights where somebody else got the kill). Badges are for show and add nothing to the score.
 
-## The champions projector (`board/`)
+## The champion's forge (`board/`)
 
-The `bulletin_board` block, named the Champions Projector (the registry name stays so placed ones survive): the "star core", obsidian with
-stars inside and a glass eye on its front (`tools/make_projector_textures.py`). Crafted from four stone around a glass pane with a gold ingot
-under it. A column of light rises from its top and throws an opaque space-themed screen above it (`ProjectorHolo`: a 9:5 page drawn with the
-GUI's own fills and font into a texture once a frame while a projector is in view, drawn from 128 blocks). Sneak and right-click the block
-(anything in hand) to step its size: 5×3, 7×4, 9×5 (the default) or 12×7 blocks, kept on the block and seen by everyone. The page: the
-champion's name and score apart (the name shrinks to fit), records, solos, kills and first blood in a box each, the three chasing them with
-how far behind each is, and a ticker of the newest entries (`BoardFeed`: a record in gold, first blood red, a new champion bright gold). The champion (rank 1, once they hold a
-record) stands still in the screen's left column, scaled to the screen, in the gear they last wore (`BoardGear`, taken from everyone online
-every 5 s and at logout; someone not seen since is read once from their player file), drawn by the game's player renderer.
+The `bulletin_board` block, named the Champion's Forge (the registry name stays so placed ones survive; it was the Champions Projector
+until 0.128): a blackstone hearth bound in iron, coals glowing behind a grate on its front and in a bed on its top, throwing up flames,
+smoke and the odd spark (`tools/make_forge_textures.py` makes its faces, the coals' full-bright overlay and the board's iron). Crafted from
+four stone around a glass pane with a gold ingot under it. A neck of iron rises from it and holds up the board (`BulletinRenderer`): a
+slab of riveted iron with real depth, posts, a sill and a cornice with a stepped crest and a coal at its heart, embers rising past its
+face. Sneak and right-click the block (anything in hand) to step its size: 5×3, 7×4, 9×5 (the default) or 12×7 blocks, kept on the block
+and seen by everyone. The face (`ProjectorHolo`: a 9:5 page drawn with the GUI's own fills and font into a texture once a frame while a
+forge is in view, drawn from 128 blocks) is sooty iron with molten cracks in a riveted bezel: on the left an arched alcove glowing with
+heat; on the right the champion's name hot off the anvil, their reign, the score in a plate of its own, records, solos, kills and first
+blood on one strip, the three chasing them with how far behind each is, and a channel of the newest entries along the foot (`BoardFeed`:
+a record in gold, first blood red, a new champion white-hot). The champion (rank 1, once they hold a record) stands on a stepped dais that
+juts out of the face in front of the alcove, scaled to the board, in the gear they last wore (`BoardGear`, taken from everyone online
+every 5 s and at logout; someone not seen since is read once from their player file), drawn by the game's player renderer. They stand in
+front of the slab, so nothing of them shows through its back.
 
-Right-click the block or the screen to open it (`ProjectorScreen`), four tabs and as few words as it can. Standings: everyone in fixed
+Right-click the block or the board to open it (`ProjectorScreen`, the Hall of Champions), four tabs and as few words as it can. Standings: everyone in fixed
 columns (score, records, solos, first kills, kills; re-ranked by the tier filter), your row pinned at the foot. Bosses: every boss of the
 filter in wide 4×2 tiles drawn as itself (`BossModels`: a client-only copy of the mob, never added to the level); one nobody has killed is a
 silhouette named ??? everywhere, its tooltip and page too. Records: the feed (first blood red, a new champion shining gold; dates as "Sep 30,
 2026"). You: your own page. A boss's or a player's page fills the panel alone: a boss, its record, first blood, kills, abandoned fights,
 fastest kill and everyone who has soloed it; a player, their statue, numbers, badges and the records they hold. Toasts carry no more words
 than they need and are as wide as them.
-The space theme (`SpaceFx`) is ported from Immersive Screens (MIT; its sprites and licence are in `textures/gui/space/`), so the pack does
-not need that mod. A boss whose mod cannot be made or drawn outside the world is logged once and shown as a question mark.
+The board and the Hall share the forge theme (`ForgeFx`): soot-black iron plates and rivets, molten cracks with heat running along them,
+embers, anvil sparks when the Hall opens or a page changes (it replaced the space theme ported from Immersive Screens in 0.128). A boss whose mod cannot be made or drawn outside the world is logged once and shown as a question mark.
 
 ## The race (`board/Rivalry`)
 
-After each kill: a new record gives its setter a gold title (`SoloBoard` says it in chat), flashes every projector gold, and gives whoever
+After each kill: a new record gives its setter a gold title (`SoloBoard` says it in chat), flashes every forge's board white-hot, and gives whoever
 lost it a red toast (kept for them if offline, with a line at login); first blood is told to everyone; a fighter who passes someone in the
 top 10 is told to everyone (and #2 hears how far the crown is); a new champion is a title and thunder for everyone online. During a fight
 with one fighter, at a quarter, half and three quarters of the boss's health, a toast says how far ahead of or behind the record's pace they
