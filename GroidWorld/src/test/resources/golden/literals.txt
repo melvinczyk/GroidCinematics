@@ -37,6 +37,7 @@
 1	  where:
 1	 %.0f%s
 1	 %s scale %s at %s;
+1	 %s=(%.1f %.1f %.1f)
 2	 '
 24	 (
 1	 ( $1 / 100 ) * 
@@ -129,6 +130,7 @@
 1	 0 5
 7	 0 90
 2	 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
+1	 1
 2	 10
 2	 100 minecraft:player_attack by @s
 1	 110 
@@ -569,6 +571,7 @@
 2	 still there=
 1	 stopped
 1	 sub boss 
+1	 t=
 1	 taken anyway
 1	 tally phrases
 1	 target 
@@ -613,6 +616,7 @@
 2	 {Tags:[\\"groid_trial_mob\\"]}
 1	 {Tags:[\\"groidcine_nointro\\"]}
 2	 | 
+1	 |%s (%.1f %.1f %.1f) %.1fx%.1f
 4	 ~
 1	 × 
 1	 • 
@@ -1075,7 +1079,7 @@
 1	.part
 4	.passive
 1	.pdb
-102	.png
+104	.png
 1	.primary
 1	.rise
 2	.sub
@@ -2453,7 +2457,7 @@
 1	HE SEES YOU! GET UNDER COVER!!!
 1	HE'S LOOKING AT YOU! HIDE, NOW!!!
 2	HE'S WATCHING, HE'S LOOKING FOR YOU!!!
-30	HEAD
+32	HEAD
 1	HEIGHT .......... 1.8 M
 1	HELLO/HOWRU
 1	HELP/WHO
@@ -5041,6 +5045,7 @@
 1	[bosses] {} vanished with {} hp and no next form: the fight is dropped
 1	[bosses] {} was removed mid-fight ({}): the fight is dropped
 1	[bosses] {} was removed with {} hp: not a kill, looking for its next form
+1	[boxes] 
 1	[caps] {} could not be read ({}): the caps in force stay as they were
 1	[caps] {} could not be written: {}
 1	[caps] {}: a blow of {} was held to {} (first time this session; limits {} per hit, {} per {} ticks)
@@ -5164,9 +5169,14 @@
 1	[dragon] called by Better End Island's ritual: waking it
 1	[dragon] could not add the dragon's phase; the vanilla fight stays
 1	[dragon] could not read {}
+1	[dragon] down at {} after {} s aloft
 1	[dragon] move {} failed; dropping it
 1	[dragon] no dragon of ours in this dimension
+1	[dragon] phase {} -> {} ({} crystals standing)
 1	[dragon] stuck at {}: leaping to {}
+1	[dragon] takes off after {} s on foot
+1	[dragon] the crystal at {} was invulnerable when {}; opening it
+1	[dragon] {}'s blow on the crystal at {} was cancelled by another mod; breaking it anyway
 1	[facing=south
 1	[facing=south]
 1	[forge] the champion cannot be drawn with the player renderer; drawing the plain body
@@ -5344,7 +5354,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-36	_
+37	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -6270,7 +6280,7 @@
 1	birch_sapling
 4	bit
 2	bitch
-15	bite
+17	bite
 10	black
 1	black_star_cascade
 3	black_sun_collapse
@@ -6729,7 +6739,7 @@
 1	channeling
 1	chaos
 4	chaos_spawner
-12	charge
+16	charge
 2	chargeHit
 3	chargeLeft
 3	chariot
@@ -7474,6 +7484,8 @@
 1	dragon 
 1	dragon_asleep.png
 6	dragon_bone
+1	dragon_boxes_
+1	dragon_brawl_
 3	dragon_breath
 1	dragon_clip_
 1	dragon_damage
@@ -7492,6 +7504,8 @@
 1	dragon_wake_range
 1	dragon_waking
 1	dragon_wing_
+1	dragonboxes
+1	dragonbrawl
 1	dragonclips
 1	dragonfight
 1	dragonmoves
@@ -7842,11 +7856,15 @@
 1	execute as @e[type=alexscaves:tremorzilla] run data merge entity @s {}
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
+1	execute as @e[type=minecraft:ender_dragon,limit=1] run tellraw @a [{\\"text\\":\\"[brawl] dragon at \\"},{\\"nbt\\":\\"Pos\\",\\"entity\\":\\"@s\\"}]
 1	execute as @s at @s run tp @s ~ ~ ~ facing entity 
 12	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
 1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s 
+1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s ^-22 ^4 ^2 facing entity @e[type=minecraft:ender_dragon,limit=1] feet
+1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s ~ ~ ~ 0 0
 1	execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
+1	execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] feet
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
 3	execute in minecraft:overworld positioned 
@@ -8129,7 +8147,7 @@
 10	food
 1	food's
 2	fool
-2	foot
+3	foot
 3	foot says: 
 10	for
 1	for 
@@ -8250,7 +8268,7 @@
 1	gale
 2	gallop
 1	game
-61	gamemode creative
+62	gamemode creative
 22	gamemode spectator
 65	gamemode survival
 2	gamerule announceAdvancements false
@@ -8262,7 +8280,7 @@
 3	gamerule mobGriefing false
 6	gamerule screenShake false
 25	gamerule sendCommandFeedback false
-2	gamerule sendCommandFeedback true
+3	gamerule sendCommandFeedback true
 2	gang
 3	gap
 1	gaple
@@ -8576,11 +8594,14 @@
 1	groid dagon move 
 1	groid dagon topple
 1	groid dawn
-2	groid dragon begin
-3	groid dragon clip 
+4	groid dragon begin
+4	groid dragon clip 
+2	groid dragon ground
 1	groid dragon move 
+1	groid dragon phase 2
+1	groid dragon phase 3
 1	groid dragon sleep
-5	groid dragon state
+6	groid dragon state
 2	groid dragon summon
 1	groid eye banners 0
 1	groid eye banners 5
@@ -8896,9 +8917,9 @@
 1	groidcinematics_wisp_unknown.log
 1	groove
 4	ground
-12	ground_breath
+13	ground_breath
 3	ground_fire
-8	ground_idle
+9	ground_idle
 1	grow
 5	growl
 1	grub
@@ -8978,11 +8999,12 @@
 1	halp
 2	halt
 1	hammer
-7	hand
+8	hand
 2	hand me
 1	hand/
 1	hand/hierophant
 1	hand/statue
+1	hand2
 2	handHardness
 2	hang
 1	hang around
@@ -9028,7 +9050,7 @@
 1	he
 1	he'll
 1	he's court
-106	head
+107	head
 3	head_pieces
 1	heading out
 1	heads
@@ -9432,6 +9454,7 @@
 1	hurry up
 5	hurt
 1	hurt dying low health
+1	hurt(Ljava/util/List;)V
 1	hurt(Lnet/minecraft/world/entity/boss/EnderDragonPart;Lnet/minecraft/world/damagesource/DamageSource;F)Z
 1	hurt1
 1	hurtin
@@ -9921,6 +9944,7 @@
 1	kill @e[type=legendary_monsters:annihilation_pursuer,name=!\\"The Hunt Alpha\\"]
 1	kill @e[type=legendary_monsters:posessed_paladin]
 1	kill @e[type=minecraft:creeper]
+1	kill @e[type=minecraft:end_crystal]
 1	kill @e[type=minecraft:enderman]
 5	kill @e[type=minecraft:item]
 1	kill @e[type=minecraft:pig]
@@ -9972,6 +9996,7 @@
 3	knights_sword
 2	knock
 1	knock it off
+1	knockBack
 2	knockback
 1	knockback_resistance
 1	knockdown_idle
@@ -10005,7 +10030,7 @@
 1	lain.mods.cos.api.CosArmorAPI
 2	lame
 5	lance
-7	land
+10	land
 1	landed
 1	landing
 1	lands
@@ -10409,7 +10434,9 @@
 1	m_142043_
 1	m_21153_
 1	m_31120_
+1	m_31131_
 1	m_31139_
+1	m_31141_
 1	m_31402_
 1	m_58483_
 1	m_5995_
@@ -11384,7 +11411,6 @@
 3	onFire
 1	onFlap
 1	onWeaponSwing
-1	on_foot
 11	one
 1	one arrow in your pack lasts forever.
 1	one of 
@@ -12175,7 +12201,7 @@
 1	rk_kaizo_ultra_%02d.png
 1	rk_lookb_%02d.png
 2	rn
-33	roar
+34	roar
 1	roarCooldown
 1	roar_teleport
 5	roar_volley
@@ -12537,7 +12563,7 @@
 2	short
 5	short_hum
 1	shoryuken
-2	shot
+3	shot
 5	should
 1	should i worry
 1	shouldApply
@@ -12625,14 +12651,14 @@
 1	sleep 
 1	sleep tired bed night
 1	sleep well
-4	slide
+5	slide
 2	slider
 6	slim
 2	slipstream
 1	slow
 1	slow danc
 1	slow fall
-9	smack
+10	smack
 6	small
 9	smash
 2	smashAt
@@ -12794,6 +12820,7 @@
 1	spot 
 1	spotlight
 1	spreadplayers 16 0 0 1 false @s
+1	spreadplayers 22 6 0 1 false @s
 1	sprint
 1	spruce_sapling
 1	spun
@@ -12882,7 +12909,7 @@
 1	stick around
 2	still
 2	stock me up
-26	stomp
+27	stomp
 2	stompAt
 2	stomp_attack
 2	stone
@@ -12962,6 +12989,7 @@
 1	strike
 1	string
 1	stronger sweeping attacks.
+1	struck
 1	struct_
 1	structure
 1	structure did not generate a start -> FAIL
@@ -13152,7 +13180,7 @@
 2	tag
 1	tag that
 1	tagging
-15	tail
+17	tail
 6	tail1
 3	tail2
 1	tail3
@@ -13733,7 +13761,7 @@
 1	tp @s 34 82 24 facing 0 70 0
 1	tp @s 35.5 -60 0.5 90 0
 1	tp @s 4 -56 4 facing 0.5 -56 12.5
-1	tp @s 45 75 0
+2	tp @s 45 75 0
 1	tp @s 52.5 -35 0.5 facing 8.5 -58 0.5
 1	tp @s 6.5 -58.6 10.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 6.5 -60 5.5 90 6
@@ -14145,7 +14173,7 @@
 1	wake_sub
 2	wake_tide
 2	wake_tides
-5	walk
+6	walk
 3	walk_new
 3	walk_up
 1	walkto
@@ -14507,6 +14535,8 @@
 7	window_ticks
 1	window_ticks ticks (20 ticks = 1 second; false: only the per-hit cap). enabled: false turns this boss's caps off. Edits here apply within seconds.
 1	wine
+1	wing
+1	wing2
 4	wing_gust
 1	wing_left2
 1	wing_left3
