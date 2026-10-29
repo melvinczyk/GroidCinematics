@@ -300,6 +300,50 @@ so it never speaks: title card is always LUXTRUCTOSAURUS (big) with an epithet (
 The body is the mod's own (Citadel animations: SUMMON 120, ROAR 60, EPIC_DEATH 120). `LuxDirector` holds it at the first frame (no AI, unhurt,
 unseen for the wake) and lets go at `release`; at the end of the summon the server starts its ROAR. The scene's catalyst, fissures, lava
 fountains, shock rings, soul light and ash are ours (`LuxScript`); the red sky and fog are the mod's own eruption status while it lives.
+**The fight** (`LuxFight` the brain, `LuxMoves` the moves, `LuxGround` the ground it changes, `LuxRocks` what it throws). Between the mod's own
+blows it makes one move of ours at a time, then rests (75-110 ticks, 30-55 enraged: below half health, faster and harder, and the Flood joins).
+Every move is one of the mod's animations with its blow timed to that animation's frames (stomp lands at its tick 30, kick 8, tail 20-30, leap
+lifts 15-25, breath 10-70) and real things, not drawings: the mod's tephra boulders, falling blocks, and the ground split, raised or turned to magma.
+
+| Move (`/groid lux move <name>`) | What |
+|---|---|
+| `ash_rain` | roar; the mod's tephra flung high, arcing down on each player |
+| `fissure_ring` | stomp; a shockwave rolls out, jump it |
+| `magma_surge` | tail crack; the floor under each player, marked, turns to magma 8 s |
+| `ember_brand` | breath; one player (two enraged) branded, blows up in 4 s |
+| `meteors` | roar; a huge tephra boulder falls on each player (2 waves, 3 enraged, later ones led), the spot marked; blast 22-2d, magma crater 5.5 s, flying rock |
+| `tail_sweep` | turns its back on the nearest, whips: 15/19 in a 160 (200) degree arc behind, three cracks split the ground; enraged, twice |
+| `kick` | turns to you, kicks; a crack runs from the foot a block a tick for 24, flinging floor and you (15/19); enraged, a V |
+| `geysers` | stomp; vents split open in lines toward the nearest 2 (3, three lines each), each erupts a column of magma falling blocks (13/17, launched) |
+| `flood` (enraged) | roar; flood basalt platforms rise a block (one near each player, one spare), then the floor within 22 is magma for 5 s |
+| `leap` | the mod's own leap onto a player 12-40 off; landing 16/20 within 9, stuns within 10, a ring of cracks, flying rock |
+| `rock_throw` | turns, kicks: 2x2 chunks torn out of the floor (put back after 8 s) lobbed to where the nearest 3 (5) are going (12/15) |
+| `magma_wave` | stomp; a one-block wall of magma rolls out to 26, a block per 2 ticks; jump it (14/18); enraged, two |
+| `spit` | breath; 7 (10) tephra spat in a fan, bending toward players (8/11), each leaving a splash of magma |
+| `roar_slam` | roar; everyone within 32 thrown back (harder the nearer); within 10, 8/11 and stunned once they land |
+
+**Who moves the body.** While a move plays the boss is *held* (`LuxFight.hold`): its own MOVE and LOOK goals (the mod's melee goal, strolling,
+looking) are switched off each tick with `GoalSelector.disableControlFlag` (the mob turns them back on every fifth tick, so it is redone every tick),
+navigation stopped, and the move may turn it. Not NoAI: that stops `travel()`, so no gravity and no leap. A hold always runs out on its own time;
+a scene (`LuxDirector.busy`) or its death drops every pending step and lets go; the `GroidLuxMove` tag that keeps our roars from playing the rage
+scene is dropped whenever it is not roaring. A move that does not fit (no one to leap onto or throw at) is never picked; with nothing to pick it
+looks again in a second.
+
+**Up close** (`LuxFight.react`, between moves): a player at its feet gets its tail from behind, a stomp under it, a kick ahead (the mod's own
+blow, ours throwing them with it). **Every stomp that lands stuns** players within 11 for 4 s (the mod's stomps too): no moving, jumping, mining
+or striking.
+
+**Red fire.** Players standing on primal magma or fissures, or just hurt by it, are put out (the mod sets them alight; that fire is orange), and the
+fire its breath lays on the ground is removed as it lands. Its magma shows red dust instead.
+
+**Primordial magma is true damage.** Standing on a glowing primal magma block or fissure (ours, or the mod's own volcano) takes health every 5 ticks
+through `LuxFight.trueHurt` (health set directly, a lethal one through `hurt()` first so a totem can answer): 1.5, then +0.3 per bite in a row up
+to 3.0 (6 to 12 HP/s). Armor, fire protection, Fire Resistance, Resistance, absorption and enchantments do nothing; nor does the Bone King's set.
+
+**The ground.** `LuxGround` puts every block back on its own time, and only while it is still ours (mined or replaced meanwhile, it is left);
+all of it goes back when the boss dies or the server stops. A crash mid-move would leave those blocks (they are not saved). Our tephra never
+blasts blocks (its impact is cancelled and ours runs; one saved in an unloaded chunk comes back harmless), and our falling blocks never set down.
+Autoshots: `./gradlew runClient -Pautoshot=luxmoves` (each move filmed on its own), `-Pautoshot=luxreact` (a player at its feet).
 Dev: `/groid lux wake|rage|death`, `./gradlew runClient -Pautoshot=lux` (deep-flat world `lux_flat`; delete `run/saves/lux_flat` to reset).
 Build jars `alexscaves-2.0.2` and `citadel-2.6.3-1.20.1` go in `libs/` (gitignored).
 

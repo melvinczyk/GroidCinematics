@@ -95,8 +95,6 @@ public final class Titans {
 
     private static final List<Profile> PROFILES = new ArrayList<>();
     private static final Map<LivingEntity, State> STATES = new WeakHashMap<>();
-    /** Players told how its hide works (game time, so it is said again now and then). */
-    private static final Map<UUID, Long> TOLD = new java.util.HashMap<>();
     private static boolean registered;
 
     private Titans() {}
@@ -262,24 +260,12 @@ public final class Titans {
                 float raw = amt;
                 strain(e, p, s, leg, 1F + (raw >= 30 ? 1 : 0) + (raw >= 200 ? 1 : 0), now);
                 amt = Math.min(amt * HIDE, HIDE_CAP * max);
-                tell(e, source);
             }
             default -> {
                 amt = Math.min(amt * HIDE, HIDE_CAP * max);
-                tell(e, source);
             }
         }
         event.setAmount(amt);
-    }
-
-    /** The first blows it shrugs off: whoever struck is told how it is hurt. */
-    private static void tell(LivingEntity e, DamageSource source) {
-        if (!(source.getEntity() instanceof ServerPlayer p)) return;
-        long now = e.level().getGameTime();
-        Long at = TOLD.get(p.getUUID());
-        if (at != null && now - at < 2400) return;
-        TOLD.put(p.getUUID(), now);
-        p.displayClientMessage(Component.translatable("cine.groidcinematics.titan.armored").withStyle(ChatFormatting.GRAY), true);
     }
 
     private static void strain(LivingEntity e, Profile p, State s, int leg, float points, long now) {
@@ -386,8 +372,6 @@ public final class Titans {
         level.playSound(null, e.blockPosition(), sound(p.hurtSound), SoundSource.HOSTILE, 16F, 0.5F);
         level.playSound(null, c.x, c.y, c.z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 6F, 0.4F);
         level.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y, c.z, 4, 1, 1, 1, 0);
-        Component msg = Component.translatable("cine.groidcinematics.titan.down").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
-        for (ServerPlayer pl : level.players()) if (pl.distanceToSqr(e) < 96 * 96) pl.displayClientMessage(msg, true);
         CineNetwork.CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> e), new CineNetwork.TitanDown(e.getId(), DOWN_TICKS));
     }
 
