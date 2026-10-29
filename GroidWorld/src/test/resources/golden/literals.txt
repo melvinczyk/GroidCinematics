@@ -1587,6 +1587,7 @@
 1	And... out. Still shiny?
 1	And?
 2	Annihilation Alpha
+1	Annihilation Pursuer
 1	Another day, another soul not written down. Wonderful.
 1	Another of the Builders' failures.
 1	Another one
@@ -5726,7 +5727,7 @@
 1	annihilation pursuer
 4	annihilation_alpha
 1	annihilation_laser_charge
-4	annihilation_pursuer
+5	annihilation_pursuer
 1	announce
 1	annoyed
 2	annoying
@@ -10167,7 +10168,7 @@
 33	legendary_monsters
 1	legendary_monsters:ancient_spike|minecraft:arrow
 14	legendary_monsters:annihilation_laser_charge
-3	legendary_monsters:annihilation_pursuer
+4	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
 1	legendary_monsters:corrupted_soul|minecraft:redstone_torch
 1	legendary_monsters:dagger_throw

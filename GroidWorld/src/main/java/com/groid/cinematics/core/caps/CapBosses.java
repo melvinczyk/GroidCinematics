@@ -3,7 +3,7 @@ package com.groid.cinematics.core.caps;
 import java.util.List;
 
 /**
- * The bosses whose damage is capped (the apex, tier-4 ones) and the numbers they start with. The numbers are what the boss actually loses:
+ * The bosses whose damage is capped (the apex, tier-4 ones, and the Annihilation Pursuer, an elite one that keeps its cap) and the numbers they start with. The numbers are what the boss actually loses:
  * after armor, Resistance and protection, so 100,000 damage that armor brings down to 2,000 costs a boss capped at 1,000 exactly 1,000.
  * Operators change them in {@code /groid config} under Boss fights > Damage caps.
  */
@@ -20,7 +20,8 @@ public final class CapBosses {
             new Boss("dungeonnowloading:fairkeeper_ouros", "ouros", "Ouros", 990, 990),
             new Boss("block_factorys_bosses:infernal_dragon", "infernal_dragon", "Infernal Dragon", 725, 725),
             new Boss("block_factorys_bosses:underworld_knight", "underworld_knight", "Underworld Knight", 705, 705),
-            new Boss("groidcinematics:annihilation_alpha", "annihilation_alpha", "Annihilation Alpha", 930, 930),   // 1.5x the Pursuer's 620, as it has 1.5x the life; the Pursuer itself is tier 3 now
+            new Boss("legendary_monsters:annihilation_pursuer", "annihilation_pursuer", "Annihilation Pursuer", 620, 620),
+            new Boss("groidcinematics:annihilation_alpha", "annihilation_alpha", "Annihilation Alpha", 930, 930),   // 1.5x the Pursuer's, as it has 1.5x the life
             new Boss("alexsmobs:void_worm", "void_worm", "Void Worm", 625, 625),
             new Boss("block_factorys_bosses:sandworm", "sandworm", "Sandworm (Sirok)", 890, 890),
             new Boss("eeeabsmobs:realm_warden", "realm_warden", "Realm Warden", 1040, 1040),

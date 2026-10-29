@@ -51,8 +51,10 @@ Its own entity (`AnnihilationAlpha`, a subclass of Legendary Monsters' Pursuer: 
 registered in `HuntEntities`. Alphas of the old kind (a Pursuer tagged `GroidAlpha`) are replaced by one when they load.
 
 - **Tier**: the Alpha is an **Apex** boss (tier 4: Groid Tags `bosses_tier4`, the apex attribute list, a pinned level of 415, a damage cap of 930, the
-  Field Guide's boss tag, the Wisp's Apex list); the plain Pursuer is an **Elite** boss (tier 3: the tier-3 attribute list, level 295, no damage cap,
-  the Wisp's Elite list, a tier-3 trophy). Tiers live in the pack's datapacks (`BossRoster`); `tools/alpha_pack.py` shows where each entry sits.
+  Field Guide's boss tag, the Wisp's Apex list, its own trophy); the plain Pursuer is an **Elite** boss (tier 3: Groid Tags `bosses_tier3`, the Wisp's Elite
+  list, a tier-3 trophy) that keeps the stats it had as an apex boss, at a pinned level of 300, and its damage cap of 620. Tiers live in the pack's
+  datapacks (`BossRoster`); `tools/alpha_pack.py` shows where each entry sits.
+- **Trophy**: `groidcinematics_annihilation_alpha_trophy`: the Pursuer's statue with the Alpha's skin cut onto it (the same faces of `hunt_alpha.png`).
 - **Look**: 1.35x larger, albino with red eyes and a red eye glow (`tools/host_mobs/hunt_alpha.py`), on `client/AlphaModel`.
 - **Stats**: 1.5x a plain hound's life, harm and pace, counted after the pack's buffs. Life and pace are total multipliers, so they scale whatever the pack
   stacks on it. A Pursuer's moves are fixed numbers times Legendary Monsters' damage multiplier (they never read its attack damage), so each hit is
