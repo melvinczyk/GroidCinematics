@@ -23,26 +23,26 @@ import java.util.Map;
 public final class PowerHud {
     /**
      * Each set's moves, marked with the look of the move in the boss mod's own art: "gui:name" is a picture of ours (textures/gui/power, taken from the
-     * mod the set is from), anything else an item id; "a|b" the first item the game has. Vanilla items are the last fallback.
+     * mod the set is from: tools/gen_power_icons.py), anything else an item id; "a|b" the first item the game has. Vanilla items are the last fallback.
      */
     private static final Map<String, String[]> MARKS = Map.ofEntries(
             Map.entry("harbinger", new String[] {"cataclysm:wither_assualt_shoulder_weapon|cataclysm:the_annihilator|minecraft:firework_rocket", "cataclysm:laser_gatling|cataclysm:the_incinerator|minecraft:end_rod", "cataclysm:witherite_ingot|minecraft:netherite_ingot"}),
             Map.entry("roaring", new String[] {"gui:void_slash", "gui:roaring", "gui:knife_dance", "roaring:roaring_blade_tool|minecraft:netherite_sword"}),
-            Map.entry("kaizo", new String[] {"gui:crystal_barrage", "gui:prism_rain", "gui:knife_dance", "gui:rapid_cut"}),
-            Map.entry("paladin", new String[] {"legendary_monsters:soul_great_sword|minecraft:soul_lantern", "legendary_monsters:eye_of_soul|minecraft:shield", "legendary_monsters:buckler_of_annihilation|minecraft:soul_torch", "minecraft:trident"}),
-            Map.entry("helvar", new String[] {"block_factorys_bosses:knight_sword|minecraft:soul_campfire", "block_factorys_bosses:skull|minecraft:sculk_catalyst", "minecraft:soul_lantern", "minecraft:soul_soil"}),
+            Map.entry("kaizo", new String[] {"gui:crystal_barrage", "gui:prism_rain", "gui:star_shard", "gui:rapid_cut"}),
+            Map.entry("paladin", new String[] {"gui:paladin_0", "gui:paladin_1", "gui:paladin_2", "gui:paladin_3"}),
+            Map.entry("helvar", new String[] {"gui:helvar_0", "gui:helvar_1", "gui:helvar_2", "gui:helvar_3"}),
             Map.entry("ouros", new String[] {"dungeonnowloading:eye_of_the_storm|dungeonnowloading:skull_of_chaos|minecraft:ender_eye", "dungeonnowloading:chaotic_hexahedron|dungeonnowloading:spawner_fragment|minecraft:redstone"}),
             Map.entry("boros", new String[] {"dungeonnowloading:fairkeeper_serpent_caller|minecraft:fire_charge", "dungeonnowloading:vertex_bow|minecraft:spectral_arrow"}),
-            Map.entry("nameless", new String[] {"eeeabsmobs:guardian_axe|minecraft:iron_axe", "eeeabsmobs:guardian_core|minecraft:lightning_rod", "minecraft:piston", "minecraft:cracked_stone_bricks"}),
+            Map.entry("nameless", new String[] {"gui:nameless_0", "gui:nameless_1", "gui:nameless_2", "gui:nameless_3"}),
             Map.entry("realm", new String[] {"eeeabsmobs:buster_gauntlet|minecraft:piston", "eeeabsmobs:skyfall_hammer|minecraft:anvil", "eeeabsmobs:guardian_cube|minecraft:copper_block", "minecraft:iron_block"}),
             Map.entry("lux", new String[] {"alexscaves:radiant_essence|minecraft:blaze_powder", "alexscaves:tectonic_shard|minecraft:magma_block", "alexscaves:extinction_spear|minecraft:fire_charge", "alexscaves:fissile_core|minecraft:magma_cream"}),
-            Map.entry("sandworm", new String[] {"block_factorys_bosses:sandworm_gauntlet|minecraft:spider_eye", "minecraft:sand", "minecraft:bone"}),
-            Map.entry("dragon", new String[] {"minecraft:blaze_powder", "minecraft:fire_charge", "block_factorys_bosses:dragon_bone|minecraft:bone", "minecraft:magma_block"}),
-            Map.entry("twisted", new String[] {"minecraft:echo_shard", "ydtwo:twisted_shrieker|minecraft:sculk_shrieker", "ydtwo:soul_vomit|minecraft:soul_lantern", "minecraft:sculk_catalyst"}),
-            Map.entry("tremor", new String[] {"alexscaves:heavy_bone|minecraft:bone", "alexscaves:raygun|alexscaves:uranium|minecraft:end_rod", "alexscaves:tremorzilla_egg|minecraft:turtle_egg", "minecraft:bone_block"}),
-            Map.entry("enforcer", new String[] {"minecraft:wither_skeleton_skull", "minecraft:blaze_powder", "minecraft:magma_cream", "minecraft:blaze_rod"}),
-            Map.entry("paimon", new String[] {"minecraft:netherite_sword", "minecraft:redstone", "minecraft:nether_star", "minecraft:trident"}),
-            Map.entry("paimon_gem", new String[] {"apotheosis:gem_dust|minecraft:amethyst_shard", "minecraft:amethyst_cluster", "minecraft:firework_star", "apotheosis:gem_dust|minecraft:glowstone_dust"}));
+            Map.entry("sandworm", new String[] {"gui:sandworm_0", "gui:sandworm_1", "gui:sandworm_2"}),
+            Map.entry("dragon", new String[] {"gui:dragon_0", "gui:dragon_1", "gui:dragon_2", "gui:dragon_3"}),
+            Map.entry("twisted", new String[] {"gui:twisted_0", "gui:twisted_1", "gui:twisted_2", "gui:twisted_3"}),
+            Map.entry("tremor", new String[] {"gui:tremor_0", "gui:tremor_1", "gui:tremor_2", "gui:tremor_3"}),
+            Map.entry("enforcer", new String[] {"gui:enforcer_0", "gui:enforcer_1", "gui:enforcer_2", "gui:enforcer_3"}),
+            Map.entry("paimon", new String[] {"gui:paimon_0", "gui:paimon_1", "gui:paimon_2", "gui:paimon_3"}),
+            Map.entry("paimon_gem", new String[] {"gui:paimon_gem_0", "gui:paimon_gem_1", "gui:paimon_gem_2", "gui:paimon_gem_3"}));
     private static final Map<String, ItemStack> ICONS = new java.util.HashMap<>();
     /** A slot's size and the step from one slot to the next. */
     public static final int SIZE = 26, STEP = SIZE + 4;
@@ -50,6 +50,11 @@ public final class PowerHud {
     private static final int[] TOTAL = {1, 1, 1, 1};
 
     private PowerHud() {}
+
+    /** A new world's clock starts again: cooldowns kept from the last one would lock the keys. */
+    public static void reset() {
+        java.util.Arrays.fill(READY, 0);
+    }
 
     public static void cooldown(int slot, int ticks) {
         if (slot < 0 || slot >= Powers.SLOTS || Minecraft.getInstance().level == null) return;

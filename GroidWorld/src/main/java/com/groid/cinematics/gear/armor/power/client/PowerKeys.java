@@ -37,6 +37,7 @@ public final class PowerKeys {
     private static float fuel = FUEL;
     private static int airborne, groundTicks;
     private static boolean jetting;
+    private static net.minecraft.client.multiplayer.ClientLevel level;
     private static final boolean[] held = new boolean[KEYS.length];
 
     private PowerKeys() {}
@@ -59,6 +60,10 @@ public final class PowerKeys {
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) return;
         boolean scene = ClientScenes.running();
+        if (mc.level != level) {
+            level = mc.level;
+            PowerHud.reset();
+        }
         for (int slot = 0; slot < KEYS.length; slot++) {
             // the click count is shared with every other mod's binding on the same key; the raw key state is not, so either one fires the move (once a tick)
             boolean pressed = false;
@@ -66,7 +71,8 @@ public final class PowerKeys {
             boolean down = mc.screen == null && raw(mc, KEYS[slot]);
             if (down && !held[slot]) pressed = true;
             held[slot] = down;
-            if (pressed && !scene && PowerHud.ready(slot)) CineNetwork.CHANNEL.sendToServer(new CineNetwork.PowerKey(slot));
+            // the server keeps the cooldowns: a stale client clock must never swallow a press
+            if (pressed && !scene) CineNetwork.CHANNEL.sendToServer(new CineNetwork.PowerKey(slot));
         }
         thrusters(mc, p, scene);
     }

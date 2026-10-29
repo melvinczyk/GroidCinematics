@@ -60,7 +60,7 @@ public final class PaladinPower extends ArmorPower {
      * and slammed down in front of them at tick 22, soul pillars bursting up round it. A boss too heavy to lift (a hundred hearts or more) is only struck.
      */
     private static boolean impale(ServerLevel level, ServerPlayer p, boolean red, boolean gold) {
-        LivingEntity aim = Powers.aimed(p, 10);
+        LivingEntity aim = Powers.aimed(p, 16);
         if (aim == null) return false;
         Powers.anim(p, "paladin_impale");
         Powers.sound(level, p.position(), "legendary_monsters:possessed_paladin_roll", 1F, 1.1F);
@@ -69,12 +69,21 @@ public final class PaladinPower extends ArmorPower {
             Vec3 to = aim.position().subtract(p.position()).multiply(1, 0, 1);
             if (to.lengthSqr() < 1e-4) return;
             p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, aim.getEyePosition());
-            Vec3 d = to.normalize().scale(Math.min(1.6, 0.3 + to.length() * 0.22));
-            p.setDeltaMovement(d.x, 0.05, d.z);
-            p.hurtMarked = true;
+            // the dash carries the wearer to the foe's side, however far it stands (a push alone fell short of anything past five blocks)
+            Vec3 dir = to.normalize();
+            double go = Math.max(0, to.length() - 2.2);
+            Vec3 land = p.position().add(dir.scale(go));
+            if (go > 0.5 && level.noCollision(p, p.getBoundingBox().move(dir.scale(go)))) {
+                p.teleportTo(level, land.x, land.y, land.z, java.util.Set.of(), p.getYRot(), p.getXRot());
+                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1, p.getZ(), 12, 0.3, 0.5, 0.3, 0.02);
+            } else {
+                Vec3 d = dir.scale(Math.min(1.6, 0.3 + to.length() * 0.22));
+                p.setDeltaMovement(d.x, 0.05, d.z);
+                p.hurtMarked = true;
+            }
         });
         Powers.at(p, 8, () -> {
-            if (!aim.isAlive() || aim.distanceTo(p) > 4.5) return;
+            if (!aim.isAlive() || aim.distanceTo(p) > 6) return;
             Vec3 b = aim.getBoundingBox().getCenter();
             level.sendParticles(PaladinMoves.particle(red ? "soul_strike_red" : "soul_strike", ParticleTypes.SOUL_FIRE_FLAME), b.x, b.y, b.z, 1, 0, 0, 0, 0);
             Powers.sound(level, b, "legendary_monsters:posessed_paladin_swing", 1.2F, 0.7F);

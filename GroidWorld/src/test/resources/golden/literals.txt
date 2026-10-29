@@ -3447,6 +3447,7 @@
 1	Nothing to show
 1	Nothing to stop. I was just vibing.
 1	Nothing to undo. I haven't put anything away lately.
+1	Nothing to use it on
 1	Nothing yet. I only say what the place makes me remember, and we haven't been anywhere that did.
 1	Nothing yet. Talk to your Wisp, or /wisp ask <text>, and it shows up here.
 1	Nothing. Absolutely nothing. You're alone, and so am I, and the view is great.
@@ -5562,7 +5563,6 @@
 24	alexscaves
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:fissile_core|minecraft:magma_cream
-1	alexscaves:heavy_bone|minecraft:bone
 1	alexscaves:large_nuclear_explosion
 1	alexscaves:luxtructosaurus
 1	alexscaves:luxtructosaurus_
@@ -5578,7 +5578,6 @@
 1	alexscaves:nuclear_siren
 1	alexscaves:primal_magma_fissure_close
 1	alexscaves:radiant_essence|minecraft:blaze_powder
-1	alexscaves:raygun|alexscaves:uranium|minecraft:end_rod
 1	alexscaves:tectonic_shard|minecraft:magma_block
 2	alexscaves:tephra_hit
 4	alexscaves:tephra_whistle
@@ -5591,7 +5590,6 @@
 1	alexscaves:tremorzilla_charge_complete
 2	alexscaves:tremorzilla_charge_normal
 1	alexscaves:tremorzilla_eat
-1	alexscaves:tremorzilla_egg|minecraft:turtle_egg
 1	alexscaves:tremorzilla_idle
 3	alexscaves:tremorzilla_roar
 3	alexscaves:tremorzilla_stomp
@@ -5734,8 +5732,6 @@
 1	apolog
 1	apologies
 9	apotheosis
-1	apotheosis:gem_dust|minecraft:amethyst_shard
-1	apotheosis:gem_dust|minecraft:glowstone_dust
 2	apotheosis_nova
 1	appear
 1	apple
@@ -6298,7 +6294,6 @@
 2	block_factorys_bosses:
 1	block_factorys_bosses:anchor|minecraft:anvil
 1	block_factorys_bosses:dagger|minecraft:echo_shard
-1	block_factorys_bosses:dragon_bone|minecraft:bone
 1	block_factorys_bosses:entity.knight.combo
 1	block_factorys_bosses:entity.knight.footstep
 1	block_factorys_bosses:entity.knight.heavy_attack
@@ -6310,14 +6305,11 @@
 4	block_factorys_bosses:knight_sword
 1	block_factorys_bosses:knight_sword#0
 1	block_factorys_bosses:knight_sword#1
-1	block_factorys_bosses:knight_sword|minecraft:soul_campfire
 1	block_factorys_bosses:kraken_trident_item|minecraft:trident
 1	block_factorys_bosses:large_sword
 1	block_factorys_bosses:large_sword|minecraft:blaze_powder
 2	block_factorys_bosses:pile_of_bones
 1	block_factorys_bosses:sandworm
-1	block_factorys_bosses:sandworm_gauntlet|minecraft:spider_eye
-1	block_factorys_bosses:skull|minecraft:sculk_catalyst
 6	block_factorys_bosses:soul_knight_wither_skeleton
 2	block_factorys_bosses:soul_skeleton
 5	block_factorys_bosses:underworld_knight
@@ -7603,8 +7595,6 @@
 1	eeeabsmobs:entity.relic_earthshaker.launch_grenade
 1	eeeabsmobs:entity.relic_observer.attack
 1	eeeabsmobs:entity.relic_observer.electric_pulse
-1	eeeabsmobs:guardian_axe|minecraft:iron_axe
-1	eeeabsmobs:guardian_core|minecraft:lightning_rod
 1	eeeabsmobs:guardian_cube|minecraft:copper_block
 1	eeeabsmobs:guardian_laser.shoot
 1	eeeabsmobs:immortal
@@ -8916,10 +8906,50 @@
 1	gui:
 1	gui:crystal_barrage
 1	gui:dark_fan
-2	gui:knife_dance
+1	gui:dragon_0
+1	gui:dragon_1
+1	gui:dragon_2
+1	gui:dragon_3
+1	gui:enforcer_0
+1	gui:enforcer_1
+1	gui:enforcer_2
+1	gui:enforcer_3
+1	gui:helvar_0
+1	gui:helvar_1
+1	gui:helvar_2
+1	gui:helvar_3
+1	gui:knife_dance
+1	gui:nameless_0
+1	gui:nameless_1
+1	gui:nameless_2
+1	gui:nameless_3
+1	gui:paimon_0
+1	gui:paimon_1
+1	gui:paimon_2
+1	gui:paimon_3
+1	gui:paimon_gem_0
+1	gui:paimon_gem_1
+1	gui:paimon_gem_2
+1	gui:paimon_gem_3
+1	gui:paladin_0
+1	gui:paladin_1
+1	gui:paladin_2
+1	gui:paladin_3
 1	gui:prism_rain
 1	gui:rapid_cut
 1	gui:roaring
+1	gui:sandworm_0
+1	gui:sandworm_1
+1	gui:sandworm_2
+1	gui:star_shard
+1	gui:tremor_0
+1	gui:tremor_1
+1	gui:tremor_2
+1	gui:tremor_3
+1	gui:twisted_0
+1	gui:twisted_1
+1	gui:twisted_2
+1	gui:twisted_3
 2	gui:void_slash
 1	guide
 1	gum_worm
@@ -10089,11 +10119,9 @@
 14	legendary_monsters:annihilation_laser_charge
 4	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
-1	legendary_monsters:buckler_of_annihilation|minecraft:soul_torch
 1	legendary_monsters:corrupted_soul|minecraft:redstone_torch
 1	legendary_monsters:dagger_throw
 1	legendary_monsters:eye_of_soul|minecraft:anvil
-1	legendary_monsters:eye_of_soul|minecraft:shield
 1	legendary_monsters:haunted_knight
 1	legendary_monsters:heavy_swing
 5	legendary_monsters:huge_energy_explosion
@@ -10116,7 +10144,6 @@
 3	legendary_monsters:soul_great_sword
 1	legendary_monsters:soul_great_sword#0
 1	legendary_monsters:soul_great_sword#1
-1	legendary_monsters:soul_great_sword|minecraft:soul_lantern
 6	legendary_monsters:soul_shield_smash
 1	legendary_monsters:the_obliterator
 6	legendary_monsters:the_obliterator_short_roar
@@ -10584,11 +10611,8 @@
 13	minecraft:ambient.soul_sand_valley.mood
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
-1	minecraft:amethyst_cluster
 3	minecraft:ash
 20	minecraft:big_smoke_
-2	minecraft:blaze_powder
-1	minecraft:blaze_rod
 7	minecraft:block.amethyst_block.break
 17	minecraft:block.amethyst_block.chime
 11	minecraft:block.amethyst_block.resonate
@@ -10664,12 +10688,8 @@
 6	minecraft:block.stone.break
 2	minecraft:block.stone.place
 1	minecraft:block.water.ambient
-1	minecraft:bone
-1	minecraft:bone_block
 1	minecraft:boss_event_progress
 1	minecraft:boss_overlay
-1	minecraft:cracked_stone_bricks
-1	minecraft:echo_shard
 1	minecraft:elder_guardian
 2	minecraft:end_rod
 3	minecraft:ender_dragon
@@ -10760,8 +10780,6 @@
 1	minecraft:entity.zombie.death
 4	minecraft:event.raid.horn
 1	minecraft:evoker
-1	minecraft:fire_charge
-1	minecraft:firework_star
 56	minecraft:flame
 40	minecraft:generic_
 1	minecraft:generic_0
@@ -10797,28 +10815,17 @@
 1	minecraft:item_display
 3	minecraft:large_smoke
 14	minecraft:lava
-1	minecraft:magma_block
-1	minecraft:magma_cream
 1	minecraft:nautilus
-1	minecraft:nether_star
-1	minecraft:netherite_sword
 4	minecraft:overworld
 27	minecraft:particle.soul_escape
-1	minecraft:piston
 2	minecraft:ravager
-1	minecraft:redstone
-1	minecraft:sand
-1	minecraft:sculk_catalyst
 6	minecraft:skeleton
 5	minecraft:soul
 12	minecraft:soul_
 43	minecraft:soul_fire_flame
-1	minecraft:soul_lantern
-1	minecraft:soul_soil
 3	minecraft:spark_
 3	minecraft:stray
 4	minecraft:the_nether
-2	minecraft:trident
 3	minecraft:ui.toast.challenge_complete
 2	minecraft:villager
 2	minecraft:warden
@@ -10827,7 +10834,6 @@
 3	minecraft:wither
 9	minecraft:wither_skeleton
 1	minecraft:wither_skeleton=1
-1	minecraft:wither_skeleton_skull
 7	minecraft:zombie
 3	minecraft:zombie_villager
 1	mini
@@ -14962,8 +14968,6 @@
 4	yaw
 1	yay
 7	ydtwo
-1	ydtwo:soul_vomit|minecraft:soul_lantern
-1	ydtwo:twisted_shrieker|minecraft:sculk_shrieker
 1	ydtwo:twisted_warden
 4	ydtwo:twisted_warden.mouth_open
 6	ydtwo:twisted_warden.soul_echoes
