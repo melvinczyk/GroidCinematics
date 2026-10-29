@@ -564,6 +564,7 @@ public final class LuxFight {
 
     /** A blow of its own: {@code amount} times its {@link #attack}, as a mob attack, so the pack's shred and pierce apply. */
     static void hurt(ServerLevel level, LuxtructosaurusEntity m, LivingEntity v, float amount) {
+        v.invulnerableTime = 0;                                       // as the other bosses' moves: iframes do not shield you from a second move of ours
         v.hurt(level.damageSources().mobAttack(m), amount * attack(m));
     }
 
