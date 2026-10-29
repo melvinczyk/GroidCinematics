@@ -54,7 +54,11 @@ registered in `HuntEntities`. Alphas of the old kind (a Pursuer tagged `GroidAlp
   Field Guide's boss tag, the Wisp's Apex list, its own trophy); the plain Pursuer is an **Elite** boss (tier 3: Groid Tags `bosses_tier3`, the Wisp's Elite
   list, a tier-3 trophy) that keeps the stats it had as an apex boss, at a pinned level of 300, and its damage cap of 620. Tiers live in the pack's
   datapacks (`BossRoster`); `tools/alpha_pack.py` shows where each entry sits.
-- **Trophy**: `groidcinematics_annihilation_alpha_trophy`: the Pursuer's statue with the Alpha's skin cut onto it (the same faces of `hunt_alpha.png`).
+- **Hardware**: 44 bone-white cubes on its head and neck (lens housings over the eyes, a brow visor, cheek plates and vents, jaw clamps, rear fins, a neck
+  collar), drawn by `AlphaParts` / the `Hardware` layer of `AlphaRenderer` from the *posed* `face` and neck bones, so they ride the jaw, the laser pose
+  and every attack. The cubes' definitions are Blockbench's own export; they sample two flat swatches painted into the Alpha's skin
+  (`tools/host_mobs/hunt_alpha.py`, at (0,184) and (50,184)). `-Pautoshot=huntalphahead` films the head through a fight.
+- **Trophy**: `groidcinematics_annihilation_alpha_trophy` (the head, with the hardware but not the collar, which is outside the head's bones).
 - **Look**: 1.35x larger, albino with red eyes and a red eye glow (`tools/host_mobs/hunt_alpha.py`), on `client/AlphaModel`.
 - **Stats**: 1.5x a plain hound's life, harm and pace, counted after the pack's buffs. Life and pace are total multipliers, so they scale whatever the pack
   stacks on it. A Pursuer's moves are fixed numbers times Legendary Monsters' damage multiplier (they never read its attack damage), so each hit is

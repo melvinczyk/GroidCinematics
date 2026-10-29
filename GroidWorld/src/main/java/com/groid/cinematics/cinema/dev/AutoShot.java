@@ -472,6 +472,7 @@ public final class AutoShot {
             if (MODE.equals("hunt")) LoreShots.huntPlan();
             else if (MODE.equals("huntalpha")) LoreShots.huntAlphaPlan();
             else if (MODE.equals("huntlaser")) LoreShots.huntLaserPlan();
+            else if (MODE.equals("huntalphahead")) LoreShots.huntAlphaHeadPlan();
             else LoreShots.huntPackPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");

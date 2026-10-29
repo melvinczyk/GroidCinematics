@@ -3,6 +3,7 @@ package com.groid.cinematics.compat.legendary.obliterator.hunt.client;
 import com.groid.cinematics.compat.legendary.obliterator.hunt.AnnihilationAlpha;
 import net.miauczel.legendary_monsters.entity.AnimatedMonster.Mobs.SpaceStation.Flameborn.AnnihilationPursuer.AnnihilationPursuerEntity;
 import net.miauczel.legendary_monsters.entity.client.Model.AnnihilationPursuerModel;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
@@ -16,15 +17,29 @@ import net.minecraft.util.Mth;
  * </ul>
  */
 public final class AlphaModel extends AnnihilationPursuerModel<AnnihilationPursuerEntity> {
-    private final ModelPart upperBody, leftArm, rightArm, jaw;
+    private final ModelPart base, core, upperBody, leftArm, rightArm, neck, collarBone, jaw, face;
 
     public AlphaModel(ModelPart root) {
         super(root);
-        ModelPart core = root.getChild("root").getChild("coreBody");
+        base = root.getChild("root");
+        core = base.getChild("coreBody");
         upperBody = core.getChild("upperBody");
         leftArm = upperBody.getChild("leftUpperArm");
         rightArm = upperBody.getChild("rightUpperArm");
-        jaw = upperBody.getChild("neck").getChild("jaw");
+        neck = upperBody.getChild("neck");
+        collarBone = neck.getChild("cube_r1");
+        jaw = neck.getChild("jaw");
+        face = jaw.getChild("face");
+    }
+
+    /** Moves {@code pose} to the head's {@code face} bone as it is posed now (what {@link AlphaParts} hangs the head's hardware from). */
+    public void toFace(PoseStack pose) {
+        for (ModelPart p : new ModelPart[]{base, core, upperBody, neck, jaw, face}) p.translateAndRotate(pose);
+    }
+
+    /** Moves {@code pose} to the neck column's bone as it is posed now (the collar's). */
+    public void toCollar(PoseStack pose) {
+        for (ModelPart p : new ModelPart[]{base, core, upperBody, neck, collarBone}) p.translateAndRotate(pose);
     }
 
     @Override
