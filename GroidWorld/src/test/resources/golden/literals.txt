@@ -1030,10 +1030,8 @@
 1	...Okay. For you. Again.
 1	...Okay. You said it. That means something, coming from you.
 1	...are we?
-2	..11111..
 1	.0
 2	.1
-2	.1122211.
 26	.5
 76	.5 
 1	.5 -60 20.5
@@ -1192,7 +1190,6 @@
 1	10_far
 1	11
 2	110
-1	112232211
 1	11_advice
 1	11_mending
 1	12
