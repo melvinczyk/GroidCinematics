@@ -78,6 +78,13 @@ public final class BossFights {
     /** A boss form that died into its next one: the fight waits a few seconds for the next form to appear nearby. */
     private record Handoff(Fight fight, String dim, Vec3 at, long until) {}
 
+    /** A boss whose death event fired: the kill is given only once it is really gone (its death animation over), or dropped if it got back up. */
+    private record Dying(Fight fight, @Nullable UUID finisher, long gaveUp) {}
+
+    private static final Map<LivingEntity, Dying> DYING = new HashMap<>();
+    /** How long a boss may take to finish dying before the kill is given anyway (ticks). */
+    private static final long DEATH_TICKS = 600;
+
     public static final BossLedger.Catalogue CATALOGUE = new BossLedger.Catalogue() {
         @Override
         public int tier(String boss) {
@@ -286,7 +293,31 @@ public final class BossFights {
             handoff(l, f);
             return;
         }
-        kill(l, f, player(e.getSource()));
+        f.end = System.currentTimeMillis();                                                           // the fight ends at the blow, not when the body is gone
+        ServerPlayer by = player(e.getSource());
+        DYING.put(l, new Dying(f, by == null ? null : by.getUUID(), l.level().getGameTime() + DEATH_TICKS));
+    }
+
+    /** Every tick: a dying boss is rewarded once removed (or after the timeout), and forgotten if it revived (a phase, a resurrection). */
+    @SubscribeEvent
+    public static void dying(TickEvent.ServerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || DYING.isEmpty()) return;
+        for (var en : new ArrayList<>(DYING.entrySet())) {
+            LivingEntity l = en.getKey();
+            Dying d = en.getValue();
+            boolean gone = l.isRemoved();
+            if (!gone && l.getHealth() > 0 && !l.isDeadOrDying()) {                                   // got back up: still the same fight
+                DYING.remove(l);
+                d.fight.end = 0;
+                LIVE.put(l, d.fight);
+                continue;
+            }
+            if (!gone && l.level().getGameTime() < d.gaveUp) continue;
+            DYING.remove(l);
+            MinecraftServer server = l.getServer();
+            ServerPlayer by = server == null || d.finisher == null ? null : server.getPlayerList().getPlayer(d.finisher);
+            kill(l, d.fight, by);
+        }
     }
 
     private static void kill(LivingEntity l, Fight f, @Nullable ServerPlayer finisher) {
@@ -306,7 +337,7 @@ public final class BossFights {
             List<Fight.Hit> r = f.ranked();
             if (!r.isEmpty()) f.finisher = r.get(0).name;
         }
-        f.end = System.currentTimeMillis();
+        if (f.end == 0) f.end = System.currentTimeMillis();
         f.killed = true;
         f.maxHealth = Math.max(f.maxHealth, l.getMaxHealth());
         if (BossRules.fighters(f).isEmpty()) return;                                                  // only tickled: nothing to record
