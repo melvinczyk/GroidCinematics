@@ -45,7 +45,11 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
     trades places with one. Our scenes, fight and commands never take a mirror for the Chariot (`MirrorChariot.isMirror`).
   - **Last breath** (under 10% in the Mask Falls): a bell toll, then the hall darkens every 10 s (Darkness), rests of 10-22 ticks, Apotheosis every 15 s.
   Test: `-Pautoshot=azazelfight` forces every move at each phase it is in (three frames each, `az_fight_p<phase>_<move>_<tick>.png`), then breaks
-  the called-back gems and strikes a mirror; `/groid azazel move <name> [phase]`.
+  the called-back gems and strikes a mirror; `/groid azazel move <name> [phase]`. Run 2026-10-28 (`claude/azazel-epic`, through Paimon): every move ran
+  at every phase it belongs to with no error; the called-back gems (2, worth 2.75) took the player to attack 0 and armour 8 to 6.46 with Weakness, and breaking
+  them gave it all back and left him open. Found and fixed on the way: `fighting()` took the mod's own attacks (states 11-14) for "not fighting" and threw
+  away every blow of ours in flight (quake, gaze, volley, reclaim fizzled whenever he used one); the test's camera spot was built before the floor was
+  known (every frame faced a wall) and its health command lacked `set` (the player died on the first move).
 - **Animation**: the real entity is posed by our own clips (`f_strike`, `f_charge`, `f_cast`, `f_gather`, `f_summon` in `azazel_cine.json`, from `tools/gen_azazel_anims.py`): the server sends `CineNetwork.FightMove(entity, clip, ticks)`, `client/FightMoves` plays it and `AzazelCineModel` lays it over the bones like a scene's actor. Poses reuse the cutscene poses (not yet reviewed in Blockbench).
 - **Summoning**: statues *rise* (a gold ring closes for 2 s, then they stand, untouchable 1.5 s); he calls more between blows (every 15 / 12 / 9 s when 4 or fewer stand); each wave brings a **Gem-Keeper** (the Bossunit, tag `GroidGemKeeper`): while it lives his ward is 40% thicker, its death opens him (x1.35) for 5 s and breaks Apotheosis. A dead statue leaves a **sigil**: stand in it for 2 s to seal it, or it rises again once at half health (`GroidRisen`).
 - A wave of statues at each phase (cap 12); x0.5 damage taken while any stand; no damage to him for 20 s and he enrages (judgment every 1.2 s).
@@ -81,18 +85,18 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   (`GemCopyRenderer`, the `gen_paimon_assets.py gem` ramp and sparkle), sparkle lit, a periwinkle shell. He says one thing, as each copy stands, under the fight (`Bark`, his bank,
   `tr_reborn`, padded, `VOICES['azazel:tr_']` ~10 dB under his scene lines): "From dust... you are reborn." (the owner, 2026-10-27: no more than that).
   Its speed is raised so it chases as fast as its player sprints (a mob's ground speed goes as its speed attribute squared: at a player's 0.1 it crept).
-  Armour x5 needs AttributeFix (in the pack) past vanilla's cap of 30. Test: `/groid azazel trial`, `-Pautoshot=azazeltrial` (checked 2026-10-27:
-  health x10, Resistance III, only its own player's blows land, rechained after, released, and the Mask Cracks starts it on its own).
+  Armour x5 needs AttributeFix (in the pack) past vanilla's cap of 30. Test: `/groid azazel trial`, `-Pautoshot=azazeltrial` (checked 2026-10-28,
+  through Paimon: health 200 -> copy 2000, Resistance IV on the copy though its player had V, armour 30 (the dev client has no AttributeFix: 19 x 5 capped),
+  the Chariot struck for 500 mid-duel took nothing, only its own player's blows land, rechained after, released, the chained wither skeleton and blaze
+  let go with their AI, and the Mask Cracks starts it on its own).
   The test builds the **whole Lair**, not its hall alone: `mansion_boss` and the five pieces the mansion's jigsaw joins to it (`mansion_cave` west,
   `mansion_entercity` east, `mansion_city4` north, `mansion_city1` south, `mansion_churchtop2` on its roof; no rotation), their jigsaw blocks cleared;
   the player is set down only on safe floor (`AzazelTrial.near`), carries a netherite pickaxe in hand, an iron sword and an awakened Tempest in the
   hotbar, a shield and two Cataclysm curios; `GemCopy.trace` logs every swing, blow, shield and power; `az_trial_swing_*` films its combo close up.
   Checked 2026-10-28 (`claude/azazel-clone`, without Simply Swords: see below): it took the sword, not the pickaxe; wore the curios; Better Combat's
   sword combo in order (slash right, slash left, stab) at 12.5 ticks a swing, blows at the upswing, crits off its jumps, its shield raised between
-  swings; the second trial took the bow and loosed full-draw arrows. **Simply Swords not checked in game**: since `libs/` was rebuilt from the pack on
-  2026-10-28, its `-dev` jars (Simply Swords, Simply Tooltips) are the pack's production jars, whose mixins (no refmap) fail in the dev client; real
-  dev builds are needed before the Tempest path can be run.
-Untested in-game.
+  swings; the second trial took the bow and loosed full-draw arrows. Simply Swords loads in the dev client again (its `-dev` jars remade with
+  `tools/dev_remap_mixins.py`, CLAUDE.md); the Tempest path itself is not yet seen: in the 2026-10-28 run `CloneWeapons.best` rated the test's iron sword above the Tempest, so the copy took the sword.
 
 ### How he comes and goes (read from the mod's code, `libs/cultofazazelforge-1.1.4.12.jar`)
 

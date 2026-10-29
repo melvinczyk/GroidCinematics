@@ -98,7 +98,6 @@ public final class AzazelShots {
 
     /** Every move of the fight, forced one at a time (the Chariot aggro, his own choosing off), three frames each, the state in the log. */
     private static void fight() {
-        final String vantage = "tp @s " + RX + ".5 " + (floor + 5) + " " + (RZ + 15) + ".5 180 22";
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid azazel auto off");
             AutoShot.cmd(p, "groid azazel aggro");
@@ -108,7 +107,7 @@ public final class AzazelShots {
             cmd(p, "effect give @s minecraft:instant_health 5 20 true");
             // two gems set in the chestplate as Apotheosis keeps them (affix_data.gems), for "You wear my work" to call back (stand-ins: no Apotheosis here)
             cmd(p, "item replace entity @s armor.chest with minecraft:diamond_chestplate{affix_data:{gems:[{id:\"minecraft:emerald\",Count:1b,tag:{affix_data:{rarity:\"apotheosis:epic\"}}},{id:\"minecraft:amethyst_shard\",Count:1b}]}}");
-            cmd(p, vantage);
+            cmd(p, vantage());
             return true;
         });
         AutoShot.wait(60);
@@ -124,7 +123,8 @@ public final class AzazelShots {
                         || (phase == 2 && mv.equals("apotheosis")))) continue;
                 if (phase == 0 && mv.equals("apotheosis")) continue;
                 AutoShot.step((mc, p) -> {
-                    cmd(p, vantage);
+                    cmd(p, vantage());
+                    AutoShot.cmd(p, "groid azazel aggro");      // the mod drops him out of his fight now and then: our scheduled blows go with it
                     AutoShot.cmd(p, "groid azazel move " + mv + " " + phase);
                     return true;
                 });
@@ -134,7 +134,7 @@ public final class AzazelShots {
                     last = t;
                     final int tt = t;
                     AutoShot.step((mc, p) -> {
-                        cmd(p, vantage);
+                        cmd(p, vantage());
                         return true;
                     });
                     AutoShot.wait(2);
@@ -146,7 +146,9 @@ public final class AzazelShots {
                 AutoShot.wait(mv.equals("apotheosis") ? 100 : 60);
                 AutoShot.step((mc, p) -> {
                     for (var a : com.groid.cinematics.compat.azazel.AzazelDirector.near(p, 80)) {
-                        GroidCinematics.LOG.info("[autoshot] after {} p{}: chariot health {}/{} player health {}", mv, phase, a.getHealth(), a.getMaxHealth(), p.getHealth());
+                        GroidCinematics.LOG.info("[autoshot] after {} p{}: chariot health {}/{} state {} aggro {} mercy {} player health {} at {}", mv, phase, a.getHealth(), a.getMaxHealth(),
+                                a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.ATTACK_STATE), a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.IS_AGGRO),
+                                a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.MERCY_TICK), p.getHealth(), p.position());
                     }
                     cmd(p, "effect give @s minecraft:instant_health 5 20 true");
                     return true;
@@ -155,7 +157,7 @@ public final class AzazelShots {
         }
         // a called-back gem struck breaks; a mirror struck shatters
         AutoShot.step((mc, p) -> {
-            cmd(p, vantage);
+            cmd(p, vantage());
             AutoShot.cmd(p, "groid azazel move reclaim 2");
             return true;
         });
@@ -180,6 +182,11 @@ public final class AzazelShots {
             AutoShot.grab(mc, "az_fight_gems_broken.png");
             return true;
         });
+    }
+
+    /** Where the fight is filmed from: over the nave, behind and above the rite (read when the step runs: the floor is only known then). */
+    private static String vantage() {
+        return "tp @s " + RX + ".5 " + (floor + 9) + " " + (RZ + 20) + ".5 180 32";
     }
 
     /** The Mask Cracks and the trial that follows it, the player geared so the copy has something to copy. */

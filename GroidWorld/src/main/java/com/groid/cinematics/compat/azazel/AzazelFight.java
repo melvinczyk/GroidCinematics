@@ -274,7 +274,9 @@ public final class AzazelFight {
     private static boolean fighting(AzazelEntity a) {
         var tag = a.getPersistentData();
         if (tag.contains(AzazelTrial.TAG) || tag.contains(AzazelDirector.HELD) || tag.contains(AzazelDirector.WAITING) || tag.contains(AzazelDirector.DONE) || AzazelDirector.inScene(a)) return false;
-        return a.getEntityData().get(AzazelEntity.IS_AGGRO) && a.getEntityData().get(AzazelEntity.ATTACK_STATE) < 9;
+        // not his death (9) or his spawn (10); his own attacks are 11 to 14 (they wiped our blows in flight while they were taken for "not fighting")
+        int st = a.getEntityData().get(AzazelEntity.ATTACK_STATE);
+        return a.getEntityData().get(AzazelEntity.IS_AGGRO) && st != AzazelDirector.DEATH && st != AzazelDirector.SPAWN;
     }
 
     static List<Player> foes(ServerLevel level, AzazelEntity a) {

@@ -293,7 +293,10 @@ public final class AzazelWrath {
                 p = q;
             }
         }
-        if (p == null) return 0;
+        if (p == null) {
+            com.groid.cinematics.GroidCinematics.LOG.info("[azazel] reclaim: no one here wears his gems");
+            return 0;
+        }
         long now = level.getGameTime();
         final Player who = p;
         final List<ItemStack> taken = best.subList(0, Math.min(8, best.size()));
@@ -318,7 +321,10 @@ public final class AzazelWrath {
                 r.weights.add(v);
                 w += v;
             }
-            if (r.gems.isEmpty()) return;
+            if (r.gems.isEmpty()) {
+                com.groid.cinematics.GroidCinematics.LOG.warn("[azazel] reclaim: {} gem(s) found, none could be shown", taken.size());
+                return;
+            }
             RECLAIMS.put(a, r);
             s.stolen = w;
             weaken(who, w, true);
