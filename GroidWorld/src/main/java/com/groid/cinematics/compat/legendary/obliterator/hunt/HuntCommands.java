@@ -7,7 +7,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-/** {@code /groid hunt mark <n> | watcher | pursuer | alpha | leave | lance | drone | veil | gate open|shut | end | status}: dev and testing. */
+/** {@code /groid hunt mark <n> | watcher | pursuer | alpha | laser | leave | lance | drone | veil | gate open|shut | end | status}: dev and testing. */
 public final class HuntCommands {
     private HuntCommands() {}
 
@@ -30,6 +30,13 @@ public final class HuntCommands {
                 .then(Commands.literal("alpha").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     return say(ctx.getSource(), Pursuers.spawn(p.serverLevel(), p, true, 18, 26) != null ? "The Alpha comes." : "No floor for the Alpha.");
+                }))
+                .then(Commands.literal("laser").executes(ctx -> {
+                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    var m = Pursuers.hunter(p.getServer(), p);
+                    boolean alpha = m != null && m.getPersistentData().getBoolean(Pursuers.ALPHA);
+                    if (alpha) AlphaLaser.soon(m);
+                    return say(ctx.getSource(), alpha ? "The Alpha's eyes turn on you." : "No Alpha hunts you.");
                 }))
                 .then(Commands.literal("leave").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();

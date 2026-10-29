@@ -30,10 +30,12 @@ import java.util.UUID;
  * Everything outside this class and the two mobs finds them by registry name, so nothing else loads GeckoLib classes.
  */
 public final class HuntEntities {
-    public static final String LANCE = "sky_lance", DRONE = "seeker_drone";
+    public static final String LANCE = "sky_lance", DRONE = "seeker_drone", ALPHA = AnnihilationAlpha.ID, BEAM = "alpha_beam";
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, GroidCinematics.MOD_ID);
     private static RegistryObject<EntityType<SkyLance>> SKY_LANCE;
     private static RegistryObject<EntityType<SeekerDrone>> SEEKER_DRONE;
+    private static RegistryObject<EntityType<AnnihilationAlpha>> ANNIHILATION_ALPHA;
+    private static RegistryObject<EntityType<AlphaBeam>> ALPHA_BEAM;
     private static final Map<UUID, Long> NEXT_LANCE = new HashMap<>(), NEXT_DRONE = new HashMap<>();
 
     private HuntEntities() {}
@@ -42,8 +44,28 @@ public final class HuntEntities {
         return ForgeRegistries.ENTITY_TYPES.containsKey(new ResourceLocation(GroidCinematics.MOD_ID, LANCE));
     }
 
+    /** The Annihilation Alpha (a Pursuer: needs only Legendary Monsters), if registered. */
+    public static EntityType<?> alphaType() {
+        return ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(GroidCinematics.MOD_ID, ALPHA));
+    }
+
+    /** The Alpha's laser beams (GeckoLib), or null if they are not registered. */
+    public static EntityType<?> beamType() {
+        ResourceLocation id = new ResourceLocation(GroidCinematics.MOD_ID, BEAM);
+        return ForgeRegistries.ENTITY_TYPES.containsKey(id) ? ForgeRegistries.ENTITY_TYPES.getValue(id) : null;
+    }
+
     public static void init(IEventBus modBus) {
-        if (!ModList.get().isLoaded("geckolib")) return;
+        boolean gecko = ModList.get().isLoaded("geckolib");
+        ANNIHILATION_ALPHA = ENTITIES.register(ALPHA, () -> EntityType.Builder.<AnnihilationAlpha>of(AnnihilationAlpha::new, MobCategory.MONSTER)
+                .sized(1.5F, 5.0F).fireImmune().clientTrackingRange(10).build(GroidCinematics.MOD_ID + ":" + ALPHA));
+        if (!gecko) {
+            ENTITIES.register(modBus);
+            modBus.addListener((EntityAttributeCreationEvent e) -> e.put(ANNIHILATION_ALPHA.get(), net.miauczel.legendary_monsters.entity.AnimatedMonster.Mobs.SpaceStation.Flameborn.AnnihilationPursuer.AnnihilationPursuerEntity.createAttributes().build()));
+            return;
+        }
+        ALPHA_BEAM = ENTITIES.register(BEAM, () -> EntityType.Builder.<AlphaBeam>of(AlphaBeam::new, MobCategory.MISC)
+                .sized(0.5F, 0.5F).fireImmune().clientTrackingRange(16).updateInterval(1).build(GroidCinematics.MOD_ID + ":" + BEAM));
         SKY_LANCE = ENTITIES.register(LANCE, () -> EntityType.Builder.<SkyLance>of(SkyLance::new, MobCategory.MONSTER)
                 .sized(1.3F, 3.9F).fireImmune().clientTrackingRange(16).build(GroidCinematics.MOD_ID + ":" + LANCE));
         SEEKER_DRONE = ENTITIES.register(DRONE, () -> EntityType.Builder.<SeekerDrone>of(SeekerDrone::new, MobCategory.MONSTER)
@@ -52,6 +74,7 @@ public final class HuntEntities {
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(SKY_LANCE.get(), SkyLance.attributes().build());
             e.put(SEEKER_DRONE.get(), SeekerDrone.attributes().build());
+            e.put(ANNIHILATION_ALPHA.get(), net.miauczel.legendary_monsters.entity.AnimatedMonster.Mobs.SpaceStation.Flameborn.AnnihilationPursuer.AnnihilationPursuerEntity.createAttributes().build());
         });
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(HuntEntities.class);
     }

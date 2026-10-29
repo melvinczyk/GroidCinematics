@@ -1,8 +1,8 @@
-557	
+558	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-662	 
+663	 
 14	  
 4	   
 1	    
@@ -108,6 +108,7 @@
 1	 +
 1	 + 
 2	 - 
+1	 -3 -60 12 180 0
 1	 -58.6 
 1	 -59 -16.5 0 0
 1	 -59 -70.5 0 0
@@ -134,12 +135,13 @@
 1	 110 
 1	 12
 1	 15
-1	 180 0
+2	 180 0
 1	 180 10
 1	 180 22
 1	 180 5
 1	 200 
 1	 31 
+1	 4
 1	 400 minecraft:player_attack by @s
 2	 5
 1	 70 
@@ -942,10 +944,6 @@
 3	,\\n{\\"time\\":\\"
 2	,limit=1]
 2	,limit=1] eyes
-1	,name=!\\"The Hunt Alpha\\",limit=1]
-1	,name=!\\"The Hunt Alpha\\"] 4 -60 12 180 0
-1	,name=\\"The Hunt Alpha\\",limit=1]
-1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
 1	,solo=true]
 1	,| and | or |&
 26	-
@@ -965,7 +963,9 @@
 1	--why
 4	-1
 1	-1.0
+1	-14.5 -60 0.5
 2	-48
+1	-8
 137	.
 6	. 
 1	. A person. Not one of his.
@@ -1075,7 +1075,7 @@
 1	.part
 4	.passive
 1	.pdb
-102	.png
+103	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1121,9 +1121,10 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-28	0
+29	0
 1	0+$
 1	0.44
+1	0.5 -60 -22
 1	0.56
 1	000
 2	00:00:000
@@ -1188,6 +1189,7 @@
 1	11_advice
 1	11_mending
 1	12
+1	12.5 -60 21
 1	12000
 1	125 = a quarter more than a swing. -1 leaves the move's own written numbers.
 1	128
@@ -1199,7 +1201,7 @@
 2	140
 1	14_slime
 2	150
-1	155
+2	155
 1	190
 1	1dash
 1	1fan
@@ -1266,6 +1268,7 @@
 1	5x3
 3	60
 1	64
+1	65
 1	6694d52c-0985-4a24-9789-05df23c45059
 1	67
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
@@ -1298,7 +1301,7 @@
 1	9nova_red
 1	9sweep_mad
 1	9x5
-16	:
+18	:
 22	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1380,10 +1383,12 @@
 1	@e[type=cataclysm:scylla,limit=1]
 1	@e[type=dungeonnowloading:fairkeeper_serpent_caller,limit=1]
 2	@e[type=groidcinematics:
+3	@e[type=groidcinematics:annihilation_alpha,limit=1]
 1	@e[type=groidcinematics:seeker_drone,limit=1,sort=nearest]
 1	@e[type=groidcinematics:sky_lance,limit=1,sort=nearest]
 1	@e[type=legendary_monsters:annihilation_pursuer
 1	@e[type=legendary_monsters:annihilation_pursuer,limit=1,sort=nearest]
+1	@e[type=legendary_monsters:annihilation_pursuer,limit=1]
 1	@e[type=minecraft:ender_dragon,limit=1]
 1	@e[type=ydtwo:twisted_warden,limit=1]
 4	@previous
@@ -1581,6 +1586,7 @@
 1	And the hounds are out. Stay in.
 1	And... out. Still shiny?
 1	And?
+1	Annihilation Alpha
 1	Annihilation Pursuer
 1	Another day, another soul not written down. Wonderful.
 1	Another of the Builders' failures.
@@ -2155,6 +2161,7 @@
 1	Groid settings
 1	Groid twisted warden
 1	GroidAlpha
+1	GroidAlphaLaser
 1	GroidBanner
 1	GroidBarkLast
 1	GroidBarkLow
@@ -3286,6 +3293,7 @@
 2	No
 1	No 
 1	No Acropolis within 100 chunks
+1	No Alpha hunts you.
 1	No Ancient Remnant within 128 blocks.
 1	No Cursed Tombstone in the prison built at 
 1	No Cursed Tombstone within 40 blocks.
@@ -4136,6 +4144,7 @@
 1	The Aether has queens and sliders and other old things that guard it.
 1	The Alpha comes.
 1	The Alpha is coming. Kill Eyes, get the Mark down, or fight it on your ground.
+1	The Alpha's eyes turn on you.
 1	The Ancient Remnant. Titan of the dry earth. The Pharaoh worships it.
 1	The Ancient Remnant: The Dry One (the Necklace of the Desert given to the sleeping Titan, or it being woken otherwise).
 1	The Annihilation Pursuer. The Obliterator's hound, sent when the Dragon fell.
@@ -4189,7 +4198,6 @@
 1	The Harbinger. A mechanical Wither: the Builders' unstable prototype.
 1	The Harbinger: Boot (a Nether Star offered to the dormant machine, and its power-up).
 2	The Hunt
-1	The Hunt Alpha
 1	The Hunt: after the Ender Dragon falls, Watchers (Wandering Eyes) scan players and mark them; Annihilation Pursuers then follow the marked through every dimension.
 1	The Immortal falls. For a while.
 1	The Immortal. The Great Ward of the Overworld.
@@ -5172,6 +5180,9 @@
 1	[facing=south]
 1	[forge] the champion cannot be drawn with the player renderer; drawing the plain body
 1	[heard] '%s' as %s %s (%s) regard %.1f
+1	[hunt] Alpha laser beam entity {} added: {}
+1	[hunt] Alpha laser: no beam entity ({})
+1	[hunt] Alpha laser: {} for {} ({} of a slash, before its scaling): {} -> {}
 1	[hunt] hound killed at {} by {}
 1	[hunt] hound leaves from {}
 1	[hunt] hound out of the world at {}: {}
@@ -5270,8 +5281,8 @@
 1	\\u00a74The veil turns you aside. Go in by the door.
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
 7	]
+1	] 4 -60 12 180 0
 1	] angle, /view stop
-1	] run data merge entity @s {NoAI:1b}
 1	],
 4	^
 1	^ (?:(?:what is|whats|what does|how much is|how much does|calculate|compute|work out|solve|do the math|math|quick math|can you do|can you calculate|what do you get for|what do i get for|what would) )+
@@ -5345,7 +5356,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-36	_
+37	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -5474,6 +5485,8 @@
 1	about us
 1	about yourself
 1	above
+1	abs_20
+1	abs_4
 1	absorber
 1	absorption gapple gapples golden
 1	abt
@@ -5610,6 +5623,7 @@
 1	alpha_1_side.png
 1	alpha_2_close.png
 1	alpha_3_back.png
+1	alpha_beam
 1	alpha_leave_
 1	alpha_yeti
 1	alr
@@ -5663,6 +5677,8 @@
 1	animal
 1	animals
 14	animation.
+1	animation.alpha_laser.charge
+1	animation.alpha_laser.fire
 1	animation.believer.pray_loop
 1	animation.general_stuck
 1	animation.heavy_attack_idle_1
@@ -5702,7 +5718,9 @@
 1	animations/weapon/empty.animation.json
 2	annihilate
 1	annihilation pursuer
-6	annihilation_pursuer
+1	annihilation_alpha
+1	annihilation_laser_charge
+5	annihilation_pursuer
 1	announce
 1	annoyed
 2	annoying
@@ -5902,8 +5920,8 @@
 4	attention
 1	attention_mask
 4	attribute 
-1	attribute @s minecraft:generic.max_health base set 1000
-1	attribute @s minecraft:generic.max_health base set 20
+2	attribute @s minecraft:generic.max_health base set 1000
+2	attribute @s minecraft:generic.max_health base set 20
 1	attribute @s minecraft:generic.max_health base set 200
 1	attribute @s minecraft:generic.max_health base set 400
 4	attribute @s minecraft:generic.max_health get
@@ -6166,6 +6184,8 @@
 3	beamStart
 1	beamTime
 2	beam_charge
+1	beam_left
+1	beam_right
 9	bearer
 15	beast
 1	beasts
@@ -7013,6 +7033,7 @@
 1	copy
 1	coral_golem
 1	coralssus
+1	coreBody
 1	coreforge_ruins
 4	cornelia
 1	cornflower
@@ -7144,6 +7165,8 @@
 2	dagonzillaevolved
 2	damage
 3	damage 
+1	damage @e[tag=abs_20,limit=1] 10 minecraft:mob_attack by 
+1	damage @e[tag=abs_4,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=by_alpha,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=by_plain,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
@@ -7194,6 +7217,10 @@
 1	data get block 4 -60 -3 Items
 1	data get block 4 -60 3 Items
 2	data get entity 
+1	data get entity @e[tag=abs_20,limit=1] AbsorptionAmount
+1	data get entity @e[tag=abs_20,limit=1] Health
+1	data get entity @e[tag=abs_4,limit=1] AbsorptionAmount
+1	data get entity @e[tag=abs_4,limit=1] Health
 1	data get entity @e[tag=by_alpha,limit=1] Health
 1	data get entity @e[tag=by_plain,limit=1] Health
 1	data get entity @e[type=minecraft:end_crystal,limit=1] Invulnerable
@@ -7201,7 +7228,7 @@
 3	data get entity @s ActiveEffects
 1	data get entity @s ForgeData.GroidRiderHeat
 1	data get entity @s ForgeData.GroidWispColor
-3	data get entity @s Health
+5	data get entity @s Health
 13	data get entity @s Inventory
 1	data get entity @s SelectedItem
 1	data merge block 0 -60 8 {size:
@@ -7607,15 +7634,19 @@
 1	eeeabsmobs:realm_warden
 1	eeeabsmobs:skyfall_hammer|minecraft:anvil
 1	eel
-6	effect clear @s
+7	effect clear @s
+1	effect clear @s minecraft:darkness
 2	effect clear @s minecraft:night_vision
 2	effect clear @s minecraft:resistance
 2	effect give 
+1	effect give @e[tag=abs_20] minecraft:absorption 60 4 true
+1	effect give @e[tag=abs_4] minecraft:absorption 60 0 true
 3	effect give @s minecraft:absorption 100000 4 true
 13	effect give @s minecraft:fire_resistance 100000 0 true
 1	effect give @s minecraft:health_boost 100000 9 true
 1	effect give @s minecraft:instant_damage 1 1 true
 4	effect give @s minecraft:instant_health 1 10 true
+2	effect give @s minecraft:instant_health 1 20 true
 5	effect give @s minecraft:instant_health 1 4 true
 2	effect give @s minecraft:instant_health 1 8 true
 2	effect give @s minecraft:instant_health 1 9 true
@@ -7635,6 +7666,7 @@
 2	effect give @s minecraft:saturation 100000 4 true
 1	effect give @s minecraft:slow_falling infinite 0 true
 1	effect give @s minecraft:slowness 3 255 true
+1	effect give @s minecraft:slowness 30 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:strength 600 0
 3	effect give @s minecraft:water_breathing 100000 0 true
@@ -7665,6 +7697,8 @@
 2	emerald
 1	emerge
 2	emergency
+1	emitter_left
+1	emitter_right
 7	empty
 1	en
 1	enabel
@@ -7727,6 +7761,7 @@
 1	enter
 4	entered
 1	entertain me
+1	entities/annihilation_pursuer
 1	entity
 1	entity.
 1	entity.dragon.fireballs
@@ -7827,11 +7862,12 @@
 1	excuse
 11	execute
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
-1	execute as 
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
 1	execute as @e[type=alexscaves:tremorzilla] run data merge entity @s {}
+1	execute as @e[type=groidcinematics:annihilation_alpha] run data merge entity @s {NoAI:1b}
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
+1	execute as @e[type=legendary_monsters:annihilation_pursuer] run data merge entity @s {NoAI:1b}
 1	execute as @s at @s run tp @s ~ ~ ~ facing entity 
 12	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
@@ -8216,7 +8252,7 @@
 2	funeral_constellation
 2	funny
 1	fury
-2	fx
+3	fx
 2	fx_
 1	fx_beam
 1	fx_glow
@@ -8242,17 +8278,17 @@
 1	game
 61	gamemode creative
 22	gamemode spectator
-65	gamemode survival
+66	gamemode survival
 2	gamerule announceAdvancements false
-73	gamerule doDaylightCycle false
+74	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-81	gamerule doMobSpawning false
+82	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule logAdminCommands false
 3	gamerule mobGriefing false
 6	gamerule screenShake false
-25	gamerule sendCommandFeedback false
-2	gamerule sendCommandFeedback true
+28	gamerule sendCommandFeedback false
+4	gamerule sendCommandFeedback true
 2	gang
 3	gap
 1	gaple
@@ -8628,12 +8664,14 @@
 2	groid helvar soulrider near
 1	groid helvar villain
 1	groid helvar watcher
-1	groid hunt alpha
-2	groid hunt gate open
-4	groid hunt mark 0
+2	groid hunt alpha
+3	groid hunt gate open
+1	groid hunt laser
+1	groid hunt leave
+5	groid hunt mark 0
 2	groid hunt mark 2
 2	groid hunt mark 3
-1	groid hunt mark 4
+2	groid hunt mark 4
 1	groid hunt mark 5
 2	groid hunt pursuer
 1	groid ignis bare
@@ -9444,6 +9482,7 @@
 1	hungry starving food eat
 8	hunt
 1	hunt/
+1	hunt/alpha_laser
 1	huntScanSeconds
 1	huntSight
 1	hunt_1_lance_front.png
@@ -9458,6 +9497,7 @@
 1	hunt_test
 1	huntalpha
 1	hunted
+1	huntlaser
 2	hurry
 1	hurry up
 5	hurt
@@ -9638,7 +9678,7 @@
 3	immortal_stage
 3	immortal_wake
 1	imo
-11	impact
+12	impact
 1	impaling
 2	imperial_halo_barrage
 1	impersonate
@@ -9828,7 +9868,7 @@
 1	its too dark
 1	it|that|this|him|her|them|those|these|that thing|this thing|that guy|this guy|that one|this one|the boss|that boss|this boss|that mob|this mob|he|she|they
 2	jackass
-6	jaw
+7	jaw
 1	jelly
 1	jest
 1	jetpack_thrust
@@ -9911,7 +9951,7 @@
 1	kill @e[type=!minecraft:player,type=!cataclysm:the_leviathan]
 2	kill @e[type=!minecraft:player,type=!groidcinematics:wisp]
 1	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]
-4	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]
+5	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]
 3	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..60]
 1	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:soul_fx,type=!groidcinematics:soul_tentacle,name=!\\"Envoy of Helvar\\",distance=..60]
 2	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:wisp,distance=..60]
@@ -9934,9 +9974,9 @@
 1	kill @e[type=groidcinematics:occultore]
 1	kill @e[type=groidcinematics:paimon]
 1	kill @e[type=groidcinematics:scroll_binder]
-2	kill @e[type=groidcinematics:seeker_drone]
+3	kill @e[type=groidcinematics:seeker_drone]
 1	kill @e[type=groidcinematics:seeping]
-2	kill @e[type=groidcinematics:sky_lance]
+3	kill @e[type=groidcinematics:sky_lance]
 1	kill @e[type=groidcinematics:soul_clone]
 4	kill @e[type=groidcinematics:soul_hound]
 1	kill @e[type=groidcinematics:soul_rider]
@@ -9948,8 +9988,9 @@
 1	kill @e[type=hadean_breathe:hadean_enforcer]
 5	kill @e[type=husk]
 3	kill @e[type=item]
-1	kill @e[type=legendary_monsters:annihilation_pursuer,name=!\\"The Hunt Alpha\\"]
+1	kill @e[type=legendary_monsters:annihilation_pursuer]
 1	kill @e[type=legendary_monsters:posessed_paladin]
+1	kill @e[type=legendary_monsters:wandering_eye]
 1	kill @e[type=minecraft:creeper]
 1	kill @e[type=minecraft:enderman]
 5	kill @e[type=minecraft:item]
@@ -10044,8 +10085,9 @@
 1	lap
 1	large
 1	lark
-9	laser
+11	laser
 4	laserEnd
+1	laser_
 1	laser_launch
 1	lash
 9	last
@@ -10099,6 +10141,7 @@
 14	leftLeg
 8	leftLegUnder
 1	leftPauldron
+1	leftUpperArm
 35	left_arm
 2	left_arm2
 13	left_arm_joint
@@ -10114,7 +10157,7 @@
 3	legacy
 1	legacyTimes
 3	legend
-32	legendary_monsters
+33	legendary_monsters
 1	legendary_monsters:ancient_spike|minecraft:arrow
 14	legendary_monsters:annihilation_laser_charge
 4	legendary_monsters:annihilation_pursuer
@@ -11071,7 +11114,7 @@
 3	nearest
 1	nearly
 1	nearly all
-9	neck
+10	neck
 9	need
 1	need (?:some )?sleep
 1	need Regard.
@@ -12060,7 +12103,7 @@
 1	remnant_wake
 1	remnant_wake_short
 2	remnantscout
-2	removal
+3	removal
 5	remove
 1	remove poison
 1	remove spot
@@ -12147,6 +12190,7 @@
 14	rightLeg
 8	rightLegUnder
 1	rightPauldron
+1	rightUpperArm
 38	right_arm
 3	right_arm2
 7	right_arm_joint
@@ -12257,7 +12301,7 @@
 2	rogue
 1	roll
 6	rolledDay
-25	root
+26	root
 2	root2
 4	root_skeleton
 3	root_skeleton2
@@ -12602,6 +12646,7 @@
 1	sing a song
 1	sing me a song
 1	singleSegment
+1	single_annihilation_laser_shoot
 5	sink
 2	siphon
 1	sir
@@ -13062,6 +13107,8 @@
 2	summon netherman:azazel 
 1	summon pig 0.5 -60 40 
 1	summon pig 3.5 -60 40 
+1	summon pig 6.5 -60 40 
+1	summon pig 9.5 -60 40 
 1	summon roaring:dark_fountain 
 1	summon ydtwo:twisted_warden 
 1	summon1
@@ -13260,7 +13307,6 @@
 1	textures/entity/enderdragon/dragon_exploding.png
 2	textures/entity/flame_strike_sigil.png
 1	textures/entity/flame_tornado.png
-1	textures/entity/flameborn/annihilation_pursuer/annihilation_pursuer_glow.png
 1	textures/entity/hand/chariot.png
 1	textures/entity/hand/vfx/
 1	textures/entity/hand/vfx/fx_beam.png
@@ -13552,7 +13598,7 @@
 1	time set 23990
 6	time set 6000
 41	time set midnight
-27	time set noon
+28	time set noon
 1	timeWithoutTarget
 4	timer
 2	timers
@@ -13634,7 +13680,7 @@
 6	tower
 2	tower_attack
 1	town
-2	tp 
+3	tp 
 1	tp @e[type=eeeabsmobs:nameless_guardian] 
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
@@ -13676,13 +13722,14 @@
 1	tp @s 0.5 -60 -6.5 0 5
 1	tp @s 0.5 -60 -8.5 0 -12
 1	tp @s 0.5 -60 -9.5 0 -8
+1	tp @s 0.5 -60 0.5 
 1	tp @s 0.5 -60 0.5 -60 -70
 7	tp @s 0.5 -60 0.5 -90 0
 1	tp @s 0.5 -60 0.5 0 -20
 1	tp @s 0.5 -60 0.5 0 -45
 2	tp @s 0.5 -60 0.5 0 -75
 1	tp @s 0.5 -60 0.5 0 -80
-2	tp @s 0.5 -60 0.5 0 0
+4	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
 41	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
@@ -14008,6 +14055,7 @@
 2	upgrade
 1	upgrade_smithing_template
 10	upper
+1	upperBody
 1	upper_body
 6	upper_mouth
 1	upper_part
@@ -14603,7 +14651,7 @@
 1	wisp my favourite food is pizza
 1	wisp my name is Nick
 1	wisp my nether coords
-1	wisp off
+2	wisp off
 1	wisp ping that
 1	wisp put all my junk in the chests
 1	wisp remember this spot as camp
