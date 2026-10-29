@@ -413,7 +413,7 @@ final class LuxMoves {
         Vec3 c = Vec3.atBottomCenterOf(top);
         for (LivingEntity v : foes(level, c, 2.0, 7)) {
             if (v.position().subtract(c).horizontalDistance() > 2.0 || v.getY() < vent.getY() - 0.5 || v.getY() > vent.getY() + 6) continue;
-            hurt(level, m, v, mad ? 17F : 13F);
+            LuxFight.magmaHurt(level, m, v, mad ? 17F : 13F);
             v.setDeltaMovement(v.getDeltaMovement().x, 1.1, v.getDeltaMovement().z);
             v.hurtMarked = true;
         }

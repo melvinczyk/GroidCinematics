@@ -1,7 +1,6 @@
 package com.groid.cinematics.compat.alexscaves.lux.client;
 
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
-import com.github.alexmodguy.alexscaves.server.block.PrimalMagmaBlock;
 import com.github.alexmodguy.alexscaves.server.entity.living.LuxtructosaurusEntity;
 import com.groid.cine.client.CineCamera;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -49,17 +48,17 @@ public final class LuxRedFire {
             return;
         }
         if (mc.isPaused()) return;
-        if (!p.isCreative() && !p.isSpectator() && (onMagma(p) || p.hurtTime > 0) && luxNear(p)) burn = BURN;        // its magma, or a blow, in its fight
+        if (!p.isCreative() && !p.isSpectator() && (onMagma(p) || p.hurtTime > 0 && luxNear(p))) burn = BURN;        // primordial magma anywhere, or a blow of the boss's
         else if (burn > 0) burn--;
     }
 
     private static boolean onMagma(LocalPlayer p) {
         BlockPos feet = p.blockPosition();
-        return glowing(p.level().getBlockState(feet)) || glowing(p.level().getBlockState(feet.below()));
+        return magma(p.level().getBlockState(feet)) || magma(p.level().getBlockState(feet.below()));
     }
 
-    private static boolean glowing(BlockState s) {
-        return s.is(ACBlockRegistry.FISSURE_PRIMAL_MAGMA.get()) || s.is(ACBlockRegistry.PRIMAL_MAGMA.get()) && s.getValue(PrimalMagmaBlock.ACTIVE);
+    private static boolean magma(BlockState s) {
+        return s.is(ACBlockRegistry.FISSURE_PRIMAL_MAGMA.get()) || s.is(ACBlockRegistry.PRIMAL_MAGMA.get());
     }
 
     private static boolean luxNear(LocalPlayer p) {
