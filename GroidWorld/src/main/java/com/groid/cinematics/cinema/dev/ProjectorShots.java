@@ -16,7 +16,7 @@ import java.util.UUID;
 /**
  * Dev: {@code ./gradlew runClient -Pautoshot=projector}: a flat test world with a champions projector, and sample standings put straight into
  * the client's board (the real ledger is empty here): a champion in diamond with a netherite sword, rivals, you at #14, half the bosses never
- * killed. Frames: the screen at each size, from in front and from behind; the gold flash; the record toasts; each menu tab; a boss's page, a
+ * killed. Frames: the screen at each size, from in front and from behind; the gold flash; the record toasts; kill toasts in three tier colours; each menu tab; a boss's page, a
  * page of a boss nobody has killed (???), a player's page. Frames: run/screenshots/projector_*.png.
  */
 final class ProjectorShots {
@@ -69,6 +69,15 @@ final class ProjectorShots {
         });
         AutoShot.wait(6);
         grab("projector_flash_toasts.png");
+        AutoShot.wait(110);                                                                             // the rivalry toasts gone: kills, one per tier colour
+        AutoShot.step((mc, p) -> {
+            BoardClient.note(new CineNetwork.BoardNote(CineNetwork.BoardNote.KILL, "Wither   SOLO", "Zerobarbecue117   3:20", "minecraft:wither"));
+            BoardClient.note(new CineNetwork.BoardNote(CineNetwork.BoardNote.KILL, "Ender Dragon   NEW RECORD", "blindhustler   3:34", "minecraft:ender_dragon"));
+            BoardClient.note(new CineNetwork.BoardNote(CineNetwork.BoardNote.KILL, "Ravager   FIRST BLOOD", "melvin0czyk, Pebblez +2   4:12", "minecraft:ravager"));
+            return true;
+        });
+        AutoShot.wait(20);
+        grab("projector_kill_toasts.png");
         for (int t = 0; t < 4; t++) {
             int tab = t;
             AutoShot.step((mc, p) -> {

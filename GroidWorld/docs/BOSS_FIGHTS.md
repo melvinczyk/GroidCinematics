@@ -38,7 +38,7 @@ the boss is put back with full health and the pack's stats (`BossFix.restore`: A
 effects, every effect the fight put on it gone, no target; a boss with its own reset uses `BossReset`), and every fighter online sees a red
 **Fight Abandoned** title. A boss that unloads mid-fight is checked when it loads again.
 
-**Won** (`BossFights.dying`): the kill, its line in chat, the trophies and the ledger wait until the boss is really dead, never at the killing
+**Won** (`BossFights.dying`): the kill, its toast, the trophies and the ledger wait until the boss is really dead, never at the killing
 blow (2026-10-29: kills were given and death scenes played on deaths that did not hold). The fight's time still ends at the blow.
 - The death event is read last (`LOWEST`, cancelled ones skipped), so a boss whose death another handler cancels (its own second life, a
   director turning it into its death scene) is still in its fight. Everything else that answers a boss's death does the same: the Nameless
@@ -60,8 +60,14 @@ blow (2026-10-29: kills were given and death scenes played on deaths that did no
 - A **solo** is the finisher dealing at least 95% of the fight's damage (the world's included).
 - **First blood** is everyone credited with the earliest kill of a boss.
 
-A kill is announced (`[a, b] killed Boss`, in the tier's colour; "for the first time" when it is every fighter's first), a solo too, a
-new record or personal best by `SoloBoard`, and each fighter gets the boss's trophy (`TrophyRewards`).
+A kill is one toast for everyone, never a line in chat (0.128.1: kills spammed chat): its border and title in the boss's tier colour
+(Mythic shimmering), the boss's name with the one thing that sets the kill apart (NEW RECORD, else FIRST BLOOD, else SOLO), then who
+(two names, then "+n") and how long it took; it waits for each player's cutscenes (`Rivalry.toastAll`, `BoardToast`). Personal bests are
+the fighter's own result card's (`FightResultHud`). Each fighter gets the boss's trophy (`TrophyRewards`).
+
+**Summons are not bosses.** A mob raised with Summoner Scrolls carries the entity tag `summonerscrolls.summon` (the mod tags its own
+summons and other mods' mobs alike, a Wither from a scroll included): `BossRoster.summon` keeps it out of fights, kills, toasts and the
+fight HUD.
 
 ## Gates
 
@@ -125,9 +131,10 @@ embers, anvil sparks when the Hall opens or a page changes (it replaced the spac
 
 ## The race (`board/Rivalry`)
 
-After each kill: a new record gives its setter a gold title (`SoloBoard` says it in chat), flashes every forge's board white-hot, and gives whoever
-lost it a red toast (kept for them if offline, with a line at login); first blood is told to everyone; a fighter who passes someone in the
-top 10 is told to everyone (and #2 hears how far the crown is); a new champion is a title and thunder for everyone online. During a fight
+After each kill: a new record gives its setter a gold title, flashes every forge's board white-hot, and gives whoever lost it a red toast
+(kept for them if offline, with a line at login); a record and first blood go on the boards' feed and in the kill's toast; a new champion
+is a title and thunder for everyone online. Nothing of the race goes to chat but the login line (players passing each other is seen on
+the board, not told). During a fight
 with one fighter, at a quarter, half and three quarters of the boss's health, a toast says how far ahead of or behind the record's pace they
 are (the record's time, taken as even). On login: your rank, score and the gap to the player above. Titles and toasts wait until the
 player's cutscenes are over. Test: `./gradlew runClient -Pautoshot=projector` (sample data on the client; `projector_*.png`).

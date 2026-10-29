@@ -30,14 +30,15 @@ import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
 /**
- * What makes the standings a race (docs/BOSS_FIGHTS.md): after each kill, a new record (a title for its setter, the projectors flash gold, a
- * red toast for whoever lost it, kept for them if offline), first blood, players passing each other and a new champion; during a solo fight,
- * how the fighter stands against the record at a quarter, half and three quarters of the boss's health; and a line on login. The record's
- * own chat line is {@link SoloBoard}'s. Titles and toasts wait until the player's cutscenes are over.
+ * What makes the standings a race (docs/BOSS_FIGHTS.md): after each kill, a new record (a title for its setter, the boards flash, a red
+ * toast for whoever lost it, kept for them if offline), first blood and a new champion (a title for everyone) go on the boards' feed; during
+ * a solo fight, how the fighter stands against the record at a quarter, half and three quarters of the boss's health; and a line on login.
+ * The kill itself is one toast for everyone ({@link #toastAll}, from {@code BossFights}); nothing here goes to chat but the login line.
+ * Titles and toasts wait until the player's cutscenes are over.
  */
 public final class Rivalry {
     private static final String TAG = "[Champions] ";
-    private static final int TOP = 10, DELAY = 100, AFTER_SCENE = 40;
+    private static final int DELAY = 100, KILL_DELAY = 20, AFTER_SCENE = 40;
     private static final float[] MARKS = {.25f, .5f, .75f};
     private static final Map<Fight, Integer> PACE = new WeakHashMap<>();
     private static final List<Later> LATER = new ArrayList<>();
@@ -58,10 +59,7 @@ public final class Rivalry {
         BossLedger.BossSum was = before.bosses().get(f.boss), is = now.bosses().get(f.boss);
         if ((was == null || was.kills == 0) && is != null && is.kills > 0 && !is.pioneers.isEmpty()) {     // first blood
             UUID p = is.pioneers.get(0);
-            feed.add(new BoardFeed.Event(BoardFeed.FIRST, l.name(p), p, f.boss, -1, "", -1, at));
-            String names = String.join(", ", is.pioneers.stream().map(l::name).toList());
-            s.getPlayerList().broadcastSystemMessage(tag().append(Component.literal("FIRST BLOOD ").withStyle(ChatFormatting.RED, ChatFormatting.BOLD))
-                    .append(Component.literal(names + (is.pioneers.size() == 1 ? " is" : " are") + " the first ever to kill " + bn).withStyle(ChatFormatting.WHITE)), false);
+            feed.add(new BoardFeed.Event(BoardFeed.FIRST, l.name(p), p, f.boss, -1, "", -1, at));     // the kill's toast says it
         }
         UUID oldId = holder(was), newId = holder(is);
         if (newId != null && (oldId == null || !oldId.equals(newId) || time(is, newId) < time(was, oldId))) {      // a new record
@@ -86,32 +84,16 @@ public final class Rivalry {
         ranks(s, f, before, now);
     }
 
-    /** Fighters who passed someone, and a new champion. */
+    /** A new champion: on the feed, and a title for everyone. */
     private static void ranks(MinecraftServer s, Fight f, BossLedger.Summary before, BossLedger.Summary now) {
         BossLedger.PlayerSum oldTop = top(before), newTop = top(now);
         if (newTop != null && (oldTop == null || !oldTop.id.equals(newTop.id))) {
             BoardFeed.of(s).add(new BoardFeed.Event(BoardFeed.CHAMPION, newTop.name, newTop.id, "", -1, oldTop == null ? "" : oldTop.name, -1, System.currentTimeMillis()));
-            s.getPlayerList().broadcastSystemMessage(tag().append(Component.literal("♛ NEW CHAMPION ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
-                    .append(Component.literal(newTop.name + (oldTop == null ? " is the first champion" : " takes the crown from " + oldTop.name)).withStyle(ChatFormatting.WHITE)), false);
             String crowned = newTop.name, sub = oldTop == null ? "the first champion" : "took the crown from " + oldTop.name;
             for (ServerPlayer p : s.getPlayerList().getPlayers()) later(p.getUUID(), s.getTickCount(), q -> {
                 title(q, Component.literal("♛ " + crowned).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), Component.literal(sub).withStyle(ChatFormatting.WHITE));
                 q.playNotifySound(SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.5F, 1.2F);
             });
-            return;                                                                                     // the crown says it all
-        }
-        for (Fight.Hit h : BossRules.fighters(f)) {
-            BossLedger.PlayerSum a = before.players().get(h.id), b = now.players().get(h.id);
-            if (b == null || b.score <= 0 || b.rank > TOP) continue;
-            int was = a == null || a.score <= 0 ? Integer.MAX_VALUE : a.rank;
-            if (b.rank >= was) continue;
-            String passed = b.rank < now.ranked().size() ? now.ranked().get(b.rank).name : null;        // the one now just under them
-            s.getPlayerList().broadcastSystemMessage(tag().append(Component.literal(b.name + " moves up to ").withStyle(ChatFormatting.WHITE))
-                    .append(Component.literal("#" + b.rank).withStyle(ChatFormatting.GOLD))
-                    .append(Component.literal(passed != null && was != Integer.MAX_VALUE ? " (passed " + passed + ")" : "").withStyle(ChatFormatting.GRAY)), false);
-            if (b.rank == 2 && newTop != null)
-                s.getPlayerList().broadcastSystemMessage(tag().append(Component.literal(b.name + " is " + (newTop.score - b.score) + " points from the crown")
-                        .withStyle(ChatFormatting.GRAY)), false);
         }
     }
 
@@ -168,7 +150,16 @@ public final class Rivalry {
     // ------------------------------------------------------------------ held until the player's scenes are over
 
     private static void later(UUID id, long tick, Consumer<ServerPlayer> act) {
-        LATER.add(new Later(id, act, new long[]{tick + DELAY}));
+        later(id, tick, DELAY, act);
+    }
+
+    private static void later(UUID id, long tick, int delay, Consumer<ServerPlayer> act) {
+        LATER.add(new Later(id, act, new long[]{tick + delay}));
+    }
+
+    /** {@code note} as a toast for everyone online, each once their cutscenes are over. */
+    public static void toastAll(MinecraftServer s, CineNetwork.BoardNote note) {
+        for (ServerPlayer p : s.getPlayerList().getPlayers()) later(p.getUUID(), s.getTickCount(), KILL_DELAY, q -> CineNetwork.send(q, note));
     }
 
     public static void tick(MinecraftServer s) {

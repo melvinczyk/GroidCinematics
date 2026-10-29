@@ -81,6 +81,14 @@ public final class BossRoster {
         return TIER.containsKey(t);
     }
 
+    /**
+     * A mob a player raised with Summoner Scrolls (a Wither from a scroll, say): their ally, not a boss, so it is never a fight, a kill or
+     * the fight HUD. The mod tags every summon, its own and other mods' mobs alike, so this needs nothing of it.
+     */
+    public static boolean summon(net.minecraft.world.entity.Entity e) {
+        return e.getTags().contains("summonerscrolls.summon");
+    }
+
     /** 1..5 for a boss, 0 for a miniboss, -1 for anything else (a boss's earlier form included). */
     public static int tier(EntityType<?> t) {
         return Math.max(-1, TIER.getOrDefault(t, -1));

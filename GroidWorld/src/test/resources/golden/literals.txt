@@ -4,7 +4,7 @@
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
 662	 
 14	  
-2	   
+4	   
 1	    
 1	          
 1	   (got 
@@ -40,7 +40,6 @@
 2	 '
 24	 (
 1	 ( $1 / 100 ) * 
-3	 (-
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
 1	 (?:(.+?) )?(?:is how many|in|into|to|as) stacks$
@@ -101,12 +100,12 @@
 1	 (or GeckoLib is missing).
 1	 (or similar)
 1	 (ours)
-1	 (passed 
 1	 (ready in 
 1	 (song 
 1	 (the Calling is not enabled: it is switched off, or GeckoLib is missing).
 1	 (the best)
 2	 * 
+1	 +
 1	 + 
 2	 - 
 1	 -58.6 
@@ -213,7 +212,6 @@
 1	 anim 
 1	 any time.)
 1	 apex 
-1	 are
 1	 are down yet. Everyone starts somewhere.
 1	 are yours. Call it a tip.
 1	 arent junk
@@ -252,7 +250,6 @@
 1	 boss(es) within 
 1	 boss(es), 
 1	 bosses=
-1	 broke their own 
 1	 bytes
 2	 called 
 1	 cannot be viewed right now
@@ -315,7 +312,6 @@
 1	 for my 
 1	 for our 
 1	 for the 
-1	 for the first time
 1	 for you
 1	 for you.
 1	 forced open
@@ -353,7 +349,7 @@
 2	 hp .*
 1	 hp, 
 1	 hunger.
-6	 in 
+5	 in 
 1	 in (?:the )?nether$
 1	 in (?:the )?overworld$
 1	 in hand
@@ -361,8 +357,8 @@
 1	 in sealed piece=
 1	 in your pack.
 1	 invisible=
-3	 is
-10	 is 
+2	 is
+9	 is 
 1	 is a block. Find it in the world and mine it.
 1	 is about to snap. 
 1	 is all yours.
@@ -385,7 +381,6 @@
 1	 is sealed: defeat 
 1	 is still out there.
 1	 is the 
-1	 is the first champion
 1	 is watching someone else
 1	 is watching you
 1	 is... a choice.
@@ -395,7 +390,7 @@
 1	 itself adds nothing to it.
 1	 itself gives 
 1	 keeps an eye on you. Good. Two eyes, plus my glow.
-2	 killed 
+1	 killed 
 1	 kills
 1	 left
 1	 left 
@@ -467,7 +462,6 @@
 1	 move 
 1	 move(s) set
 1	 move(s) set, the rest as written
-1	 moves up to 
 2	 named 
 1	 near you.
 1	 nearly full.
@@ -514,7 +508,6 @@
 1	 places in my head. Say 'forget <name>' first.
 1	 player(s) seen.
 1	 points
-1	 points from the crown
 1	 pools
 1	 positioned over world_surface run summon cataclysm:maledictus ~ ~ ~ {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:[\\"nocine\\"]}
 1	 positioned over world_surface run tp @s ~ ~ ~
@@ -525,9 +518,6 @@
 1	 raw / 
 1	 recipe: 
 1	 recipes, like: 
-1	 record from 
-1	 record is gone. Take it back.
-1	 record: 
 1	 remain 
 1	 remaining 
 1	 removed
@@ -563,14 +553,11 @@
 1	 seconds.
 1	 seconds. I'm still memorising the last one.
 1	 self-resetting boss(es)
-1	 set a new personal best against 
-1	 set the first solo record against 
 1	 size 
 1	 slain 
 1	 slot
 1	 solid=
 1	 soloed
-1	 soloed 
 1	 speak yet. Beat 
 1	 speaking 
 1	 sqrt $1 
@@ -583,13 +570,11 @@
 1	 stopped
 1	 sub boss 
 1	 taken anyway
-1	 takes the crown from 
 1	 tally phrases
 1	 target 
 1	 test sentences understood
 1	 thanks timed right (a thanks counts within 
 1	 that I can feel.
-1	 the first ever to kill 
 1	 thing
 1	 ticks
 1	 ticks  
@@ -603,7 +588,6 @@
 1	 to go 
 1	 to this percent of the wearer's real hit (-1: as written). Press Set all.
 1	 took 
-1	 took the 
 1	 topic, 
 1	 tracked; 
 1	 units, throne at 
@@ -640,7 +624,7 @@
 1	! Now we're getting somewhere. A bit of light, a lot of ego.
 1	! Stay up!
 1	! You can do this!
-21	#
+20	#
 1	# What the Wisp learned from 'did you mean...?' answers. INTENT|yeses|words, or !INTENT|words for a no. Safe to edit or delete (server restart to reload).
 1	##
 1	#%06X
@@ -672,7 +656,7 @@
 2	%.2f %.2f %.2f %.1f
 1	%.4f
 1	%.5f
-8	%02d
+9	%02d
 1	%02d:%02d:%03d
 2	%03d
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
@@ -856,7 +840,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-31	)
+27	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1314,8 +1298,8 @@
 1	9nova_red
 1	9sweep_mad
 1	9x5
-15	:
-25	: 
+16	:
+22	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1979,6 +1963,7 @@
 1	Enchanted: 
 1	Enchants: 
 1	Ender Dragon
+1	Ender Dragon   NEW RECORD
 1	Enough. I'm gone. You know where the 'sorry' is.
 1	Enter or clicking away applies a change at once; the server saves it
 3	Envoy of Helvar
@@ -2017,8 +2002,7 @@
 1	FETCH/GIFT
 1	FIGHTING, damaged   
 1	FINAL
-1	FIRST BLOOD
-1	FIRST BLOOD 
+2	FIRST BLOOD
 1	Fair.
 1	FallDistance
 1	Falling! I've got you.
@@ -3251,7 +3235,7 @@
 12	NAME
 1	NE
 2	NEW PERSONAL BEST  -
-1	NEW RECORD
+2	NEW RECORD
 1	NO
 3	NONE
 2	NOT
@@ -3730,6 +3714,7 @@
 1	Rain. The torches don't like it, and neither do I.
 1	Ran through the miniboss list: nothing in range. Coast is clear.
 1	Rancor Storm
+1	Ravager   FIRST BLOOD
 1	Re-glowing. Give me a second.
 1	Read-only resource: 
 1	Ready in 
@@ -3807,6 +3792,7 @@
 1	SLAIN ............ ENDER DRAGON
 1	SLAM
 1	SLASH
+1	SOLO
 1	SOLOED
 1	SOLOS
 1	SOURCE ........... ???
@@ -4639,6 +4625,7 @@
 2	Wisp: 
 1	With 
 1	With me glowing nearby. So, yes.
+1	Wither   SOLO
 1	Wither 50%   0:12 ahead
 1	Wither! Out, out, OUT.
 1	Withered Beast. Stay out of its ring.
@@ -4787,7 +4774,7 @@
 1	You. ...Fine. Hello.
 1	You. Hi.
 1	You? You keep summoning me. That's all I know. And the grave thing.
-6	Your 
+5	Your 
 1	Your Wisp can understand what you say on voice chat. The speech is turned into text on this server and thrown away. /wisp voice off to stop it.
 1	Your Wisp has stopped listening to your chat. (/wisp listen on to undo.)
 1	Your Wisp hovers %.1f to your %s, %.1f ahead, %.1f %s your eyes (only yours). /wisp spot left|right|side|ahead|height <blocks>|reset
@@ -4834,9 +4821,9 @@
 11	Z
 1	Zero deaths. I'm impressed. And suspicious.
 2	Zerobarbecue117
+1	Zerobarbecue117   3:20
 1	Zombies never say sorry. Have you noticed?
 2	Zone
-1	[
 1	[%.1f s of audio, %.1f s to read] nothing it could read%n
 1	[%.1f s of audio, %.1f s to read]%n  heard : %s%n  fixed : %s%n  wisp  : %s%s%n%n
 1	[%.1f s of audio] ignored: not speech (%s)%n%n
@@ -5282,7 +5269,6 @@
 1	\\u00a74The veil turns you aside. Go in by the door.
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
 7	]
-1	] 
 1	] angle, /view stop
 1	] run data merge entity @s {NoAI:1b}
 1	],
@@ -6301,6 +6287,7 @@
 1	bless you
 1	blessed
 2	blindhustler
+1	blindhustler   3:34
 5	blink
 3	block
 1	block.
@@ -10560,6 +10547,7 @@
 1	medkit
 1	melon_seeds
 3	melvin0czyk
+1	melvin0czyk, Pebblez +2   4:12
 1	mem_
 2	members
 1	memory
@@ -10684,7 +10672,7 @@
 1	minecraft:echo_shard
 1	minecraft:elder_guardian
 2	minecraft:end_rod
-2	minecraft:ender_dragon
+3	minecraft:ender_dragon
 1	minecraft:enderman
 1	minecraft:entity.allay.ambient_with_item
 3	minecraft:entity.allay.ambient_without_item
@@ -10817,7 +10805,7 @@
 4	minecraft:overworld
 27	minecraft:particle.soul_escape
 1	minecraft:piston
-1	minecraft:ravager
+2	minecraft:ravager
 1	minecraft:redstone
 1	minecraft:sand
 1	minecraft:sculk_catalyst
@@ -10836,7 +10824,7 @@
 2	minecraft:warden
 1	minecraft:weather.rain
 1	minecraft:white_ash
-2	minecraft:wither
+3	minecraft:wither
 9	minecraft:wither_skeleton
 1	minecraft:wither_skeleton=1
 1	minecraft:wither_skeleton_skull
@@ -11852,6 +11840,7 @@
 1	projectile_protection
 2	projector
 1	projector_flash_toasts.png
+1	projector_kill_toasts.png
 1	projector_menu_boss.png
 1	projector_menu_boss_unknown.png
 1	projector_menu_player.png
@@ -13071,6 +13060,7 @@
 1	summon ydtwo:twisted_warden 
 1	summon1
 7	summonerscrolls
+1	summonerscrolls.summon
 1	summonerscrolls:husk_summon
 1	summonerscrolls:skeleton_summon
 1	summonerscrolls:stray_summon
@@ -15292,11 +15282,9 @@
 1	▯
 1	◉ 
 1	○ 
-4	★ 
 1	★ Soloed by 
 1	☠ 
 1	♛
 3	♛ 
 2	♛ CHAMPION
-1	♛ NEW CHAMPION 
 1	﻿
