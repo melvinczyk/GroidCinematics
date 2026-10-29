@@ -91,6 +91,8 @@ final class DragonMoves {
         Vec3 to = p.position().subtract(b.pos()).multiply(1, 0, 1).normalize();
         double front = to.dot(b.forward());
         float r = b.level.random.nextFloat();
+        // under its chest, where its jaws and claws cannot reach: it stamps, or beats them out with its wings
+        if (d < 4.5) return r < 0.6F ? new Stomp(b) : new WingGust(b);
         if (front < -0.3) return new TailWhip(b);
         if (b.phase == DragonBrain.FINAL) {
             if (r < 0.1F) return new RoarVolley(b, p);
@@ -103,7 +105,7 @@ final class DragonMoves {
             if (r < 0.76F) return new VoidNova(b, true);
         }
         if (r > 0.9F) return new WingGust(b);
-        if (b.near(b.pos(), 10).size() >= 2 || r < 0.35F) return new Stomp(b);
+        if (b.near(b.pos(), 7.5).size() >= 2 || r < 0.35F) return new Stomp(b);
         if (Math.abs(front) < 0.55) return new Smack(b, p);
         return r < 0.7F ? new Smack(b, p) : new Bite(b, p);
     }
@@ -114,7 +116,7 @@ final class DragonMoves {
      */
     @Nullable
     static Move follow(DragonBrain b, Move was) {
-        float chance = b.lastStand() ? 0.85F : b.phase == DragonBrain.FINAL ? 0.6F : b.phase == DragonBrain.AIR ? (b.middleDone ? 0.45F : 0.3F) : 0.25F;
+        float chance = b.lastStand() ? 0.85F : b.phase == DragonBrain.FINAL ? 0.7F : b.grounded() ? 0.5F : b.middleDone ? 0.45F : 0.3F;
         if (b.level.random.nextFloat() >= chance) return null;
         Player p = b.target();
         if (p == null) return null;
@@ -126,6 +128,7 @@ final class DragonMoves {
             case "tail" -> new Smack(b, p);
             case "bite" -> new Stomp(b);
             case "leap" -> last ? new Eruption(b) : new Smack(b, p);
+            case "charge" -> front ? new Bite(b, p) : new TailWhip(b);
             case "roar_volley" -> last ? new VoidBeam(b, p) : new Smack(b, p);
             case "ground_breath" -> last ? new RuneWall(b, p) : new Stomp(b);
             case "void_beam" -> last ? (r < 0.5F ? new Eruption(b) : new RuneWall(b, p)) : null;
@@ -158,12 +161,14 @@ final class DragonMoves {
             case "gravity_well" -> new GravityWell(b);
             case "stagger" -> new Stagger(b, 120);
             case "middle_breath" -> new MiddleBreath(b);
-            case "final_dive" -> new FinalDive(b);
+            case "final_dive" -> new FinalDive(b, true);
+            case "land" -> new FinalDive(b, false);
             case "pillar_latch" -> b.crystals.pillars().isEmpty() ? null : new PillarLatch(b, b.crystals.pillars().get(0));
             case "smack" -> new Smack(b, p);
             case "stomp" -> new Stomp(b);
             case "tail" -> new TailWhip(b);
             case "leap" -> new Leap(b, p);
+            case "charge" -> new Charge(b, p);
             case "roar_volley" -> new RoarVolley(b, p);
             case "ground_breath" -> new GroundBreath(b, p);
             case "bite" -> new Bite(b, p);
@@ -181,7 +186,7 @@ final class DragonMoves {
     }
 
     static final String[] NAMES = {"takeoff", "strafe", "dive_bomb", "guardian_dive", "void_meteors", "gravity_well", "stagger", "middle_breath",
-            "final_dive", "pillar_latch", "smack", "stomp", "tail", "leap", "roar_volley", "ground_breath", "bite", "void_beam", "eruption", "sky_lance", "wing_gust", "tail_spin", "snatch",
+            "final_dive", "land", "pillar_latch", "smack", "stomp", "tail", "leap", "charge", "roar_volley", "ground_breath", "bite", "void_beam", "eruption", "sky_lance", "wing_gust", "tail_spin", "snatch",
             "shulker_volley", "void_nova", "rune_wall"};
 
     // ================================================================================================================ helpers
@@ -216,7 +221,10 @@ final class DragonMoves {
 
     // =========================================================================================================== on the ground
 
-    /** bbv's Smack (state 2, 0.5×): the blow lands at 48 ticks, 40 to the nearest within 14 in front, thrown back. */
+    /**
+     * bbv's Smack (state 2, at 0.75×): it rears and slams head and claw down in front of it. The slam is drawn 24 ticks in (measured), and
+     * lands there: anyone within 4.5 of a spot 6 ahead of its middle, thrown back.
+     */
     static final class Smack extends Move {
         private final Player p;
 
@@ -227,23 +235,26 @@ final class DragonMoves {
 
         @Override
         void begin() {
-            b.anim("smack", 0.5F);
+            b.anim("smack", 0.75F);
             b.sound(SoundEvents.ENDER_DRAGON_GROWL, 3F, 1.1F);
         }
 
         @Override
         boolean step(int t) {
             b.stand();
-            if (t < 40) b.face(p.position(), 2F);
-            if (t == 48) {
-                b.sound(SoundEvents.ENDER_DRAGON_FLAP, 6F, 0.45F);
-                for (Player q : b.near(b.pos().add(b.forward().scale(14)), 13)) b.hit(q, 40, b.forward().scale(2.2).add(0, 1.2, 0));
+            if (t < 16) b.face(p.position(), 6F);
+            if (t == 24) {
+                Vec3 c = groundUnder(b, b.pos().add(b.forward().scale(6)));
+                b.sound(c, SoundEvents.GENERIC_EXPLODE, 3F, 0.8F);
+                b.shake(c, 0.6F);
+                b.particles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.add(0, 0.4, 0), 14, 1.5, 0.02);
+                for (Player q : b.near(c, 4.5)) b.hit(q, 55, b.forward().scale(2.2).add(0, 1.2, 0));
             }
-            return t >= 80;
+            return t >= 32;
         }
     }
 
-    /** bbv's Stomp (state 3, 0.5×): a ring closes round it, and at 48 ticks everything within 10 takes 30 and is thrown. Jump it. */
+    /** bbv's Stomp (state 3, at 0.75×): a ring closes round its front claws, which land 24 ticks in (measured): everything within 7 is thrown. Jump it. */
     static final class Stomp extends Move {
         Stomp(DragonBrain b) {
             super(b, "stomp");
@@ -251,32 +262,36 @@ final class DragonMoves {
 
         @Override
         void begin() {
-            b.anim("stomp", 0.5F);
+            b.anim("stomp", 0.75F);
             b.sound(SoundEvents.ENDER_DRAGON_GROWL, 4F, 0.8F);
         }
 
         @Override
         boolean step(int t) {
             b.stand();
-            Vec3 c = groundUnder(b, b.pos());
-            if (t >= 18 && t < 48) b.ring(c, 10, 1F - (t - 18) / 30F, DragonBrain.VOID, 2F);
-            if (t == 48) {
+            Vec3 c = groundUnder(b, b.pos().add(b.forward().scale(3)));
+            if (t >= 4 && t < 24) b.ring(c, 7, 1F - (t - 4) / 20F, DragonBrain.VOID, 2F);
+            if (t == 24) {
                 b.sound(SoundEvents.GENERIC_EXPLODE, 5F, 0.5F);
                 b.shake(c, 1.1F);
-                b.particles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.add(0, 0.5, 0), 40, 5, 0.02);
-                for (int r = 3; r <= 10; r += 3) b.ring(c, r, 1, DragonBrain.PALE, 2.5F);
-                for (Player q : b.near(c, 10)) {
+                b.particles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.add(0, 0.5, 0), 40, 3.5, 0.02);
+                for (int r = 2; r <= 7; r += 2) b.ring(c, r, 1, DragonBrain.PALE, 2.5F);
+                for (Player q : b.near(c, 7)) {
                     if (!q.onGround()) continue;
                     Vec3 out = q.position().subtract(c).multiply(1, 0, 1).normalize();
-                    b.hit(q, 30, out.scale(1.6).add(0, 1.3, 0));
+                    b.hit(q, 42, out.scale(1.6).add(0, 1.3, 0));
                 }
             }
-            return t >= 80;
+            return t >= 32;
         }
     }
 
-    /** bbv's Tail Whip (state 8): at 15 ticks, 20 to everything within 11 behind it; then it turns round (bbv flips; here it turns). */
+    /**
+     * bbv's Tail Whip (state 8): the tail sweeps from behind it, round its right side, to its front, ticks 4 to 14 (measured): anyone within
+     * 9.5 there is struck once. Then it turns round (bbv flips; here it turns).
+     */
     static final class TailWhip extends Move {
+        private final java.util.Set<Player> struck = new java.util.HashSet<>();
         private float turnTo;
 
         TailWhip(DragonBrain b) {
@@ -292,12 +307,13 @@ final class DragonMoves {
         @Override
         boolean step(int t) {
             b.stand();
-            if (t == 15) {
-                b.sound(SoundEvents.PLAYER_ATTACK_SWEEP, 5F, 0.4F);
-                for (Player q : b.near(b.pos(), 13)) {
+            if (t == 6) b.sound(SoundEvents.PLAYER_ATTACK_SWEEP, 5F, 0.4F);
+            if (t >= 4 && t <= 14) {
+                for (Player q : b.near(b.pos(), 9.5)) {
                     Vec3 to = q.position().subtract(b.pos()).multiply(1, 0, 1).normalize();
-                    if (to.dot(b.forward()) > 0.2) continue;
-                    b.hit(q, 20, to.scale(1.9).add(0, 1.0, 0));
+                    // its front left is the one side the tail never passes
+                    if ((to.dot(b.forward()) > 0.3 && to.dot(b.right()) < -0.2) || !struck.add(q)) continue;
+                    b.hit(q, 34, to.scale(1.9).add(0, 1.0, 0));
                 }
             }
             if (t >= 30) b.turnTo(turnTo, 9F);
@@ -305,7 +321,7 @@ final class DragonMoves {
         }
     }
 
-    /** bbv's slide: it crouches, leaps onto where the player is, and lands: 40 to anyone within 7. Untouchable in the air. */
+    /** bbv's slide: it crouches and leaps so its jaws come down on where the player is: anyone within 6.5 of them. Untouchable in the air. */
     static final class Leap extends Move {
         private final Player p;
         private Vec3 from;
@@ -327,13 +343,16 @@ final class DragonMoves {
             if (t < 24) {
                 b.stand();
                 b.face(p.position(), 6F);
-                if (t >= 14) b.ring(groundUnder(b, p.position()), 7, 1F - (t - 14) / 10F, DragonBrain.VOID, 2F);
+                if (t >= 14) b.ring(groundUnder(b, p.position()), 6.5, 1F - (t - 14) / 10F, DragonBrain.VOID, 2F);
                 return false;
             }
             if (t == 24) {
                 from = b.pos();
+                // it lands with its jaws on them, not its belly (its head is some 8 blocks ahead of its middle)
                 Vec3 at = p.position();
-                to = b.overGround(at) ? groundUnder(b, at) : from;
+                Vec3 back = at.subtract(from).multiply(1, 0, 1);
+                Vec3 stop = back.lengthSqr() > 49 ? at.subtract(back.normalize().scale(7)) : from;
+                to = b.overGround(stop) ? groundUnder(b, stop) : b.overGround(at) ? groundUnder(b, at) : from;
                 b.grounded = false;
                 b.anim("dive", 1);
                 b.sound(SoundEvents.ENDER_DRAGON_FLAP, 8F, 0.5F);
@@ -342,7 +361,7 @@ final class DragonMoves {
             int len = 22;
             if (s <= len) {
                 double k = s / (double) len;
-                Vec3 at = from.lerp(to, k).add(0, Math.sin(k * Math.PI) * Math.min(14, from.distanceTo(to) * 0.4), 0);
+                Vec3 at = from.lerp(to, k).add(0, Math.sin(k * Math.PI) * Math.min(16, 3 + from.distanceTo(to) * 0.4), 0);
                 b.dragon.noPhysics = true;
                 b.vel = at.subtract(b.pos());
                 b.moveBy(b.vel);
@@ -354,7 +373,8 @@ final class DragonMoves {
                 b.sound(SoundEvents.GENERIC_EXPLODE, 6F, 0.55F);
                 b.shake(to, 1.3F);
                 b.particles(ParticleTypes.EXPLOSION, to.add(0, 1, 0), 6, 3, 0);
-                for (Player q : b.near(to, 7)) b.hit(q, 40, q.position().subtract(to).multiply(1, 0, 1).normalize().scale(1.8).add(0, 1.4, 0));
+                Vec3 jaws = to.add(b.forward().scale(5));
+                for (Player q : b.near(jaws, 6.5)) b.hit(q, 50, q.position().subtract(to).multiply(1, 0, 1).normalize().scale(1.8).add(0, 1.4, 0));
             }
             b.stand();
             return s > len + 30;
@@ -363,6 +383,75 @@ final class DragonMoves {
         @Override
         float damageTaken() {
             return t >= 20 && t <= 46 ? 0 : 1;
+        }
+    }
+
+    /**
+     * Ours: kept at a distance, it drops its head, growls, and runs straight at them at twice its walk; anyone in its path is struck and
+     * thrown aside. The line is fixed when it sets off: step out of it.
+     */
+    static final class Charge extends Move {
+        private final Player p;
+        private final java.util.Set<Player> struck = new java.util.HashSet<>();
+        private Vec3 dir;
+        private Vec3 last;
+        private int stopped = -1;
+
+        Charge(DragonBrain b, Player p) {
+            super(b, "charge");
+            this.p = p;
+        }
+
+        @Override
+        void begin() {
+            b.anim("growl", 1.4F);
+            b.sound(SoundEvents.ENDER_DRAGON_GROWL, 6F, 1.2F);
+        }
+
+        @Override
+        boolean step(int t) {
+            int wind = b.lastStand() ? 8 : 14;
+            if (t < wind) {
+                b.stand();
+                b.face(p.position(), 12F);
+                if (t % 3 == 0) b.particles(ParticleTypes.CAMPFIRE_COSY_SMOKE, b.pos().add(b.forward().scale(-2)), 4, 1.2, 0.02);
+                return false;
+            }
+            if (t == wind) {
+                dir = p.position().subtract(b.pos()).multiply(1, 0, 1).normalize();
+                b.faceInstant(b.pos().add(dir));
+                b.anim("bite", 0.7F);
+                b.sound(SoundEvents.RAVAGER_ROAR, 4F, 0.5F);
+            }
+            int s = t - wind;
+            if (stopped < 0 && s < 28) {
+                Vec3 was = b.pos();
+                b.walk(was.add(dir.scale(12)), Math.max(0.8, b.walkSpeed() * 2));
+                if (s % 4 == 0) b.sound(SoundEvents.RAVAGER_STEP, 5F, 0.5F);
+                if (s % 2 == 0) b.particles(ParticleTypes.CLOUD, groundUnder(b, was), 3, 1.2, 0.02);
+                Vec3 front = b.pos().add(b.forward().scale(5)).add(0, 1, 0);
+                for (Player q : b.near(front, 4.5)) {
+                    if (!struck.add(q)) continue;
+                    Vec3 side = q.position().subtract(b.pos()).multiply(1, 0, 1);
+                    Vec3 away = side.subtract(b.forward().scale(side.dot(b.forward()))).normalize();
+                    b.hit(q, 48, away.scale(1.6).add(b.forward().scale(1.2)).add(0, 0.9, 0));
+                    b.sound(q.position(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, 4F, 0.5F);
+                }
+                // run into a wall (a pillar, the tower): it stops short
+                if (last != null && s > 3 && b.pos().distanceTo(last) < 0.05) {
+                    stopped = s;
+                    b.shake(b.pos(), 0.8F);
+                }
+                last = b.pos();
+                return false;
+            }
+            b.stand();
+            return s > 40;
+        }
+
+        @Override
+        boolean quietRoarOk() {
+            return false;
         }
     }
 
@@ -415,35 +504,36 @@ final class DragonMoves {
         @Override
         boolean step(int t) {
             b.stand();
-            if (t < 18) {
+            // bbv's clip draws the head back until 34 ticks (measured): the breath comes as it swings down
+            if (t < 34) {
                 b.face(p.position(), 4F);
                 yaw0 = b.dragon.getYRot();
                 return false;
             }
             if (t % 10 == 0 && t <= 120) {
-                Vec3 at = b.pos().add(b.level.random.nextGaussian() * 9, 12, b.level.random.nextGaussian() * 9);
+                Vec3 at = b.pos().add(b.level.random.nextGaussian() * 7, 10, b.level.random.nextGaussian() * 7);
                 fireball(b, at, at.add(0, -10, 0));
             }
-            if (t < 104) {
-                float sweep = Mth.sin((t - 18) * 0.06F) * 45F;
+            if (t < 120) {
+                float sweep = Mth.sin((t - 34) * 0.06F) * 45F;
                 float y = (yaw0 + sweep) * Mth.DEG_TO_RAD;
                 Vec3 dir = new Vec3(Mth.sin(y), 0, -Mth.cos(y));
-                Vec3 h = b.pos().add(dir.scale(16)).add(0, 5, 0);
-                for (int i = 1; i < 6; i++) b.particles(ParticleTypes.DRAGON_BREATH, h.add(dir.scale(i * 2.5)).add(0, -i * 0.7, 0), 3, 0.4, 0.02);
+                Vec3 h = b.pos().add(dir.scale(8.5)).add(0, 2, 0);
+                for (int i = 1; i < 6; i++) b.particles(ParticleTypes.DRAGON_BREATH, h.add(dir.scale(i * 2.2)).add(0, -i * 0.45, 0), 3, 0.4, 0.02);
                 if (t % 4 == 0) {
-                    for (Player q : b.near(h, 18)) {
+                    for (Player q : b.near(h, 15)) {
                         Vec3 to = q.position().subtract(h).multiply(1, 0, 1).normalize();
                         if (to.dot(dir) < 0.88 || !sees(b, h, q)) continue;
                         b.hit(q, 6, dir.scale(0.2));
                     }
                 }
-                if (t % 12 == 0) cloud(b, groundUnder(b, h.add(dir.scale(8))), 2.6F, 80);
+                if (t % 12 == 0) cloud(b, groundUnder(b, h.add(dir.scale(7))), 2.6F, 80);
             }
-            return t >= 120;
+            return t >= 130;
         }
     }
 
-    /** Ours: a lunge and a bite at whoever is in front. */
+    /** Ours: two snaps of the jaws at whoever is in front; bbv's Bite brings the head down at 10 and 22 ticks (measured). */
     static final class Bite extends Move {
         private final Player p;
 
@@ -461,17 +551,17 @@ final class DragonMoves {
         @Override
         boolean step(int t) {
             b.stand();
-            if (t < 9) b.face(p.position(), 6F);
-            if (t == 11) {
-                Vec3 h = b.head().add(0, -6, 0);
-                for (Player q : b.near(h, 7)) b.hit(q, 28, b.forward().scale(1.1).add(0, 0.4, 0));
+            if (t < 8 || (t > 12 && t < 20)) b.face(p.position(), 6F);
+            if (t == 10 || t == 22) {
+                Vec3 h = b.head().add(0, -1, 0);
+                for (Player q : b.near(h, 4)) b.hit(q, 30, b.forward().scale(1.1).add(0, 0.4, 0));
                 b.sound(h, SoundEvents.PLAYER_ATTACK_STRONG, 3F, 0.5F);
             }
-            return t >= 22;
+            return t >= 26;
         }
     }
 
-    /** bbv's cooldown snap: anyone within 15 while it gathers itself is snapped at. */
+    /** bbv's cooldown snap: anyone close while it gathers itself is snapped at. */
     static final class Snap extends Move {
         private final Player p;
         private final int restLeft;
@@ -484,24 +574,24 @@ final class DragonMoves {
 
         @Override
         void begin() {
-            b.anim(b.level.random.nextBoolean() ? "growl" : "bite", 1);
+            b.anim("bite", 1);
         }
 
         @Override
         boolean step(int t) {
             b.stand();
-            b.face(p.position(), 2F);
-            if (t == 15) {
+            if (t < 8) b.face(p.position(), 6F);
+            if (t == 10) {
                 b.sound(SoundEvents.PHANTOM_BITE, 3F, 0.3F);
-                if (b.head().distanceTo(p.position()) < 9) b.hit(p, 8, Vec3.ZERO);
+                if (b.head().distanceTo(p.position()) < 4.5) b.hit(p, 18, b.forward().scale(0.8).add(0, 0.3, 0));
             }
-            return t >= 20;
+            return t >= 13;
         }
 
         @Override
         void end() {
             // the cooldown goes on where it was
-            b.rest = Math.max(1, restLeft - 20);
+            b.rest = Math.max(1, restLeft - 13);
         }
     }
 
@@ -520,7 +610,9 @@ final class DragonMoves {
         @Override
         void begin() {
             b.anim(awaken ? "roar" : "fly", 1);
-            to = b.pos().add(b.forward().scale(30)).add(0, 26, 0);
+            com.groid.cinematics.GroidCinematics.LOG.info("[dragon] takes off after {} s on foot", b.stintT / 20);
+            b.stintT = 0;
+            to = b.pos().add(b.forward().scale(30)).add(0, 22, 0);
             if (awaken) {
                 b.sound(SoundEvents.ENDER_DRAGON_GROWL, 12F, 0.5F);
                 for (DragonCrystals.Pillar p : b.crystals.pillars()) {
@@ -606,15 +698,15 @@ final class DragonMoves {
             int s = t - stageT;
             switch (stage) {
                 case 0 -> {
-                    Vec3 above = p.position().add(0, 34, 0);
+                    Vec3 above = p.position().add(0, 26, 0);
                     if (b.flatDistance(above) > 8 && s < 120) b.fly(above, 1.5 * b.speedScale(), 3.5F);
                     else next(1, t, "go_dive");
                 }
                 case 1 -> {
                     int wind = b.middleDone ? 24 : 32;
                     if (s < wind - 10 || strike == null) strike = groundUnder(b, p.position());
-                    b.hover(strike.add(0, 34, 0), strike);
-                    b.ring(strike, 8, 1F - (float) s / wind, DragonBrain.VOID, 2.2F);
+                    b.hover(strike.add(0, 26, 0), strike);
+                    b.ring(strike, 7, 1F - (float) s / wind, DragonBrain.VOID, 2.2F);
                     if (s % 8 == 0) b.sound(strike, SoundEvents.BEACON_POWER_SELECT, 2F, 0.5F + s * 0.03F);
                     if (s >= wind) {
                         next(2, t, "dive");
@@ -645,68 +737,22 @@ final class DragonMoves {
         private void impact() {
             b.dragon.setPos(strike.x, strike.y, strike.z);
             b.vel = Vec3.ZERO;
-            b.grounded = true;
+            b.landed();
             b.anim("land", 1);
             b.sound(SoundEvents.GENERIC_EXPLODE, 8F, 0.6F);
             b.particles(ParticleTypes.EXPLOSION_EMITTER, strike.add(0, 1, 0), 2, 1.5, 0);
             b.particles(ParticleTypes.REVERSE_PORTAL, strike.add(0, 1, 0), 120, 4, 0.4);
             b.shake(strike, 1.4F);
-            for (Player q : b.near(strike, 10)) {
+            for (Player q : b.near(strike, 8)) {
                 double d = q.position().distanceTo(strike);
                 Vec3 out = q.position().subtract(strike).multiply(1, 0, 1).normalize();
-                b.hit(q, (float) Math.max(14, 34 * (1 - d / 11)), out.scale(1.6).add(0, 0.9, 0));
+                b.hit(q, (float) Math.max(14, 34 * (1 - d / 9)), out.scale(1.6).add(0, 0.9, 0));
             }
-        }
-
-        @Override
-        void end() {
-            if (b.grounded) b.start(new OnFoot(b, b.middleDone ? 3 : 2));
         }
 
         @Override
         boolean interruptible() {
             return stage == 0;
-        }
-    }
-
-    /** Down for a while in the air phase (after a dive or a fall): a few of the ground blows, then back up. */
-    static final class OnFoot extends Move {
-        private int left;
-        @Nullable private Move blow;
-        private int wait = 20;
-
-        OnFoot(DragonBrain b, int blows) {
-            super(b, "on_foot");
-            this.left = blows;
-        }
-
-        @Override
-        boolean step(int t) {
-            if (blow != null) {
-                if (blow.tick()) {
-                    blow = null;
-                    left--;
-                    wait = 25;
-                }
-                return false;
-            }
-            if (left <= 0 || t > 600) return true;
-            Player p = b.nearest();
-            if (p == null) return true;
-            double d = b.flatDistance(p.position());
-            if (--wait > 0 || d > 12) {
-                if (d > 12 && wait <= 0) b.walk(p.position(), b.walkSpeed());
-                else b.stand();
-                return false;
-            }
-            blow = chooseGround(b, p, d);
-            blow.begin();
-            return false;
-        }
-
-        @Override
-        void end() {
-            b.start(new TakeOff(b, false));
         }
     }
 
@@ -732,7 +778,7 @@ final class DragonMoves {
             if (!struck) {
                 Vec3 at = p.position().add(0, 4, 0);
                 b.fly(at, 1.9 * b.speedScale(), 6F);
-                if (b.head().distanceTo(p.position().add(0, 4, 0)) < 9 || b.pos().distanceTo(at) < 6) {
+                if (b.head().distanceTo(p.position().add(0, 4, 0)) < 5 || b.pos().distanceTo(at) < 4) {
                     struck = true;
                     Vec3 away = p.position().subtract(b.pos()).multiply(1, 0, 1).normalize();
                     b.hit(p, 24, away.scale(1.7).add(0, 0.7, 0));
@@ -926,23 +972,30 @@ final class DragonMoves {
         }
     }
 
-    /** bbv: no crystal stands, so it dives onto the island and fights on foot until the end. */
+    /**
+     * Down onto the island by the players. {@code last} (bbv's final dive): no crystal stands, so it fights on foot until the end. Otherwise
+     * the end of a flight in the crystals' phase: it drops in near them and its time on foot starts.
+     */
     static final class FinalDive extends Move {
+        private final boolean last;
         private Vec3 spot;
         private int dropping = -1;
         private int landed = -1;
         private int roarAt = -1;
 
-        FinalDive(DragonBrain b) {
-            super(b, "final_dive");
+        FinalDive(DragonBrain b, boolean last) {
+            super(b, last ? "final_dive" : "land");
+            this.last = last;
         }
 
         @Override
         void begin() {
             Player p = b.nearest();
-            Vec3 at = p != null ? p.position().add(b.home.subtract(p.position()).multiply(1, 0, 1).normalize().scale(14)) : b.home;
-            spot = groundUnder(b, b.overGround(at) ? at : b.home);
-            b.sound(SoundEvents.ENDER_DRAGON_GROWL, 14F, 0.45F);
+            Vec3 at = p != null ? p.position().add(b.home.subtract(p.position()).multiply(1, 0, 1).normalize().scale(10)) : b.home;
+            // never onto a pillar's top: the island's floor, by the portal if need be
+            double gy = b.groundY(at.x, at.z);
+            spot = groundUnder(b, !Double.isNaN(gy) && gy < b.home.y + 8 ? at : b.home.add(10, 0, 0));
+            b.sound(SoundEvents.ENDER_DRAGON_GROWL, last ? 14F : 8F, 0.45F);
             b.anim("go_dive", 1);
         }
 
@@ -954,11 +1007,11 @@ final class DragonMoves {
                     b.anim("roar", 0.7F);
                     b.sound(SoundEvents.ENDER_DRAGON_GROWL, 14F, 0.4F);
                 }
-                return t - landed >= 90;
+                return t - landed >= (last ? 90 : 24);
             }
             if (dropping < 0) {
                 if (b.flatDistance(spot) > 5 && t < 160) {
-                    b.fly(spot.add(0, 30, 0), 1.6, 4F);
+                    b.fly(spot.add(0, last ? 30 : 20, 0), 1.6, 4F);
                     return false;
                 }
                 dropping = t;
@@ -968,16 +1021,16 @@ final class DragonMoves {
             b.moveBy(b.vel);
             if (b.dragon.getY() > spot.y + 0.5) return false;
             landed = t;
-            roarAt = t + 26;
+            roarAt = last ? t + 26 : -1;
             b.dragon.setPos(spot.x, spot.y, spot.z);
             b.vel = Vec3.ZERO;
-            b.grounded = true;
-            b.setPhase(DragonBrain.FINAL);
+            b.landed();
+            if (last) b.setPhase(DragonBrain.FINAL);
             b.anim("land", 0.8F);
-            b.sound(SoundEvents.GENERIC_EXPLODE, 12F, 0.6F);
-            b.particles(ParticleTypes.EXPLOSION_EMITTER, spot.add(0, 1, 0), 3, 3, 0);
-            b.shake(spot, 1.8F);
-            for (Player q : b.near(spot, 14)) {
+            b.sound(SoundEvents.GENERIC_EXPLODE, last ? 12F : 8F, 0.6F);
+            b.particles(ParticleTypes.EXPLOSION_EMITTER, spot.add(0, 1, 0), last ? 3 : 1, 3, 0);
+            b.shake(spot, last ? 1.8F : 1.2F);
+            for (Player q : b.near(spot, last ? 10 : 8)) {
                 Vec3 out = q.position().subtract(spot).multiply(1, 0, 1).normalize();
                 b.hit(q, 12, out.scale(2.4).add(0, 1.2, 0));
             }
@@ -1056,7 +1109,7 @@ final class DragonMoves {
         }
     }
 
-    /** Knocked out of the air (a broken latch, the bell): it falls, lies dazed and open, then gets up and fights on foot a little. */
+    /** Knocked out of the air (a broken latch, the bell): it falls, lies dazed and open, then gets up into its time on foot. */
     static final class Stagger extends Move {
         private final int lie;
         private int down = -1;
@@ -1102,17 +1155,13 @@ final class DragonMoves {
             down = t;
             b.dragon.setPos(g.x, g.y, g.z);
             b.vel = Vec3.ZERO;
-            b.grounded = true;
+            b.landed();
             b.anim("collapsed", 1);
             b.sound(SoundEvents.GENERIC_EXPLODE, 6F, 0.5F);
             b.shake(g, 1.1F);
             b.particles(ParticleTypes.CLOUD, g.add(0, 1, 0), 40, 4, 0.1);
         }
 
-        @Override
-        void end() {
-            if (b.phase == DragonBrain.AIR) b.start(new OnFoot(b, 1));
-        }
 
         @Override
         float damageTaken() {
@@ -1136,16 +1185,21 @@ final class DragonMoves {
             this.p = p;
         }
 
+        private int charge() {
+            return b.lastStand() ? 18 : b.phase == DragonBrain.FINAL ? 24 : 32;
+        }
+
         @Override
         void begin() {
-            b.anim("ground_breath", 1);
+            // bbv's clip brings the head back down 34 ticks in (measured): timed to the beam
+            b.anim("ground_breath", 34F / charge());
             b.sound(SoundEvents.BEACON_POWER_SELECT, 6F, 0.5F);
         }
 
         @Override
         boolean step(int t) {
             b.stand();
-            int charge = b.lastStand() ? 18 : b.phase == DragonBrain.FINAL ? 24 : 32;
+            int charge = charge();
             int drag = b.phase == DragonBrain.FINAL ? 34 : 44;
             if (t < charge) {
                 b.face(p.position(), 4F);
@@ -1162,7 +1216,7 @@ final class DragonMoves {
             }
             int u = t - charge;
             if (u < drag) {
-                double near = 14;
+                double near = 7;
                 double along = Mth.lerp(u / (double) drag, near, Math.max(near + 12, far));
                 Vec3 at = groundUnder(b, b.pos().add(dir.scale(along)));
                 b.light.beam(at, 4.2F);
@@ -1202,7 +1256,7 @@ final class DragonMoves {
                 return false;
             }
             if (t == charge) {
-                c = groundUnder(b, b.pos().add(b.forward().scale(18)));
+                c = groundUnder(b, b.pos().add(b.forward().scale(10)));
                 b.anim("ground_breath", 1.2F);
                 b.shake(c, 1.4F);
                 b.sound(c, SoundEvents.GENERIC_EXPLODE, 10F, 0.5F);
@@ -1314,24 +1368,24 @@ final class DragonMoves {
             if (b.grounded) b.stand();
             else b.hover(b.pos(), b.pos().add(b.forward()));
             if (t < 16) {
-                b.particles(ParticleTypes.CLOUD, b.pos().add(0, 10, 0), 3, 8, 0.02);
+                b.particles(ParticleTypes.CLOUD, b.pos().add(0, 5, 0), 3, 5, 0.02);
                 return false;
             }
             if (t == 16) {
                 b.sound(SoundEvents.ENDER_DRAGON_FLAP, 12F, 0.35F);
                 b.shake(b.pos(), 0.7F);
                 Vec3 c = b.pos();
-                for (Player q : b.near(c, 34)) {
+                for (Player q : b.near(c, 22)) {
                     Vec3 out = q.position().subtract(c).multiply(1, 0, 1).normalize();
-                    double k = 1 - q.position().distanceTo(c) / 40;
+                    double k = 1 - q.position().distanceTo(c) / 26;
                     b.hit(q, 6, out.scale(2.8 * k + 0.6).add(0, 0.5, 0));
                 }
-                for (var e : b.level.getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class, b.dragon.getBoundingBox().inflate(40))) {
+                for (var e : b.level.getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class, b.dragon.getBoundingBox().inflate(26))) {
                     if (e.getOwner() == b.dragon) continue;
                     e.setDeltaMovement(e.position().subtract(c).normalize().scale(2));
                     e.hurtMarked = true;
                 }
-                for (int r = 4; r <= 30; r += 6) b.ring(groundUnder(b, c), r, 1, DragonBrain.PALE, 2F);
+                for (int r = 4; r <= 22; r += 6) b.ring(groundUnder(b, c), r, 1, DragonBrain.PALE, 2F);
             }
             return t >= 34;
         }
@@ -1358,17 +1412,17 @@ final class DragonMoves {
             b.stand();
             Vec3 c = groundUnder(b, b.pos());
             if (t < 14) {
-                b.ring(c, 20, 1F - t / 14F, DragonBrain.VOID, 2F);
+                b.ring(c, 12, 1F - t / 14F, DragonBrain.VOID, 2F);
                 return false;
             }
             int s = t - 14;
             if (s <= 24) {
                 b.turnTo(yaw0 + s * 15F, 15F);
                 if (s % 4 == 0) b.sound(SoundEvents.PLAYER_ATTACK_SWEEP, 5F, 0.4F);
-                for (Player q : b.near(c, 20)) {
+                for (Player q : b.near(c, 12)) {
                     if (!q.onGround() || !struck.add(q)) continue;
                     Vec3 out = q.position().subtract(c).multiply(1, 0, 1).normalize();
-                    b.hit(q, 24, out.scale(2.2).add(0, 0.7, 0));
+                    b.hit(q, 36, out.scale(2.2).add(0, 0.7, 0));
                 }
             }
             return s > 34;
@@ -1397,7 +1451,7 @@ final class DragonMoves {
             if (!p.isAlive() || p.isSpectator()) return true;
             if (held < 0) {
                 b.fly(p.position().add(0, 4, 0), 1.8 * b.speedScale(), 6F);
-                if (b.head().distanceTo(p.position().add(0, 1, 0)) < 7) {
+                if (b.head().distanceTo(p.position().add(0, 1, 0)) < 4.5) {
                     held = t;
                     b.windowDamage = 0;
                     up = b.home.add(p.position().subtract(b.home).multiply(1, 0, 1).normalize().scale(20)).add(0, 36, 0);
@@ -1408,7 +1462,7 @@ final class DragonMoves {
                 return t > 120;
             }
             b.fly(up, 1.1, 4F);
-            Vec3 jaws = b.head().add(0, -3, 0);
+            Vec3 jaws = b.head().add(0, -1.5, 0);
             p.teleportTo(jaws.x, jaws.y, jaws.z);
             p.setDeltaMovement(Vec3.ZERO);
             p.fallDistance = 0;

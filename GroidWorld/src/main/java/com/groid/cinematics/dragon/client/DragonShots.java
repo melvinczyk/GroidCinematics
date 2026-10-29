@@ -59,6 +59,8 @@ public final class DragonShots {
             case "dragonmoves" -> moves();
             case "dragonwings" -> wings();
             case "dragonfight" -> fight();
+            case "dragonbrawl" -> brawl();
+            case "dragonboxes" -> boxes();
             default -> {}
         }
     }
@@ -233,6 +235,110 @@ public final class DragonShots {
                 AutoShot.grab(mc, "dragon_fight_" + n + ".png");
                 return true;
             });
+        }
+    }
+
+    /**
+     * The AI left to fight: a creative player stands on the island while it wakes, fights on foot, takes off, comes down again and (its
+     * crystals broken half way) fights to the end. Its state goes to the log every three seconds; a frame every six, over your shoulder.
+     */
+    private static void brawl() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule sendCommandFeedback true");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "tp @s 45 75 0");
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "spreadplayers 22 6 0 1 false @s");
+            AutoShot.cmd(p, "groid dragon begin");
+            AutoShot.cmd(p, "groid dragon phase 2");
+            AutoShot.cmd(p, "groid dragon ground");
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            mc.getEntityRenderDispatcher().setRenderHitBoxes(true);
+            return true;
+        });
+        for (int i = 0; i < 70; i++) {
+            final int n = i;
+            AutoShot.wait(60);
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groid dragon state");
+                AutoShot.cmd(p, "execute as @e[type=minecraft:ender_dragon,limit=1] run tellraw @a [{\"text\":\"[brawl] dragon at \"},{\"nbt\":\"Pos\",\"entity\":\"@s\"}]");
+                if (n == 40) AutoShot.cmd(p, "kill @e[type=minecraft:end_crystal]");
+                if (n % 2 == 0) AutoShot.cmd(p, "execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] feet");
+                return true;
+            });
+            if (n % 2 == 0) {
+                AutoShot.wait(2);
+                AutoShot.step((mc, p) -> {
+                    AutoShot.grab(mc, "dragon_brawl_" + n + ".png");
+                    return true;
+                });
+            }
+        }
+    }
+
+    /**
+     * Where its blows really land: each attack clip played on the standing dragon, the drawn head, claws, feet, tail tip and wingtips
+     * logged every 2 ticks ({@code [boxes]}, blocks forward / right / up of its middle), and side and top frames with the hit parts drawn.
+     */
+    private static void boxes() {
+        AutoShot.step((mc, p) -> {
+            DragonAnimState.measure = true;
+            AutoShot.cmd(p, "groid dragon begin");
+            AutoShot.cmd(p, "groid dragon phase 3");
+            AutoShot.cmd(p, "groid dragon ground");
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s ~ ~ ~ 0 0");
+            mc.getEntityRenderDispatcher().setRenderHitBoxes(true);
+            return true;
+        });
+        AutoShot.wait(10);
+        for (String c : new String[] {"ground_idle", "smack", "stomp", "bite", "tail", "ground_breath", "slide"}) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groid dragon clip " + c + " 1");
+                return true;
+            });
+            for (int i = 0; i < 26; i++) {
+                final int n = i;
+                AutoShot.wait(2);
+                AutoShot.step((mc, p) -> {
+                    for (var e : mc.level.entitiesForRendering()) {
+                        if (!(e instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon d)) continue;
+                        float yr = d.getYRot() * net.minecraft.util.Mth.DEG_TO_RAD;
+                        var f = new net.minecraft.world.phys.Vec3(net.minecraft.util.Mth.sin(yr), 0, -net.minecraft.util.Mth.cos(yr));
+                        var r = new net.minecraft.world.phys.Vec3(-f.z, 0, f.x);
+                        StringBuilder sb = new StringBuilder("[boxes] " + c + " t=" + (n * 2 + 2));
+                        for (var b : new java.util.TreeMap<>(DragonAnimState.bones(d.getId())).entrySet()) {
+                            var v = b.getValue().subtract(d.position());
+                            sb.append(String.format(" %s=(%.1f %.1f %.1f)", b.getKey(), v.dot(f), v.dot(r), v.y));
+                        }
+                        for (var part : d.getSubEntities()) {
+                            if (n > 0) break;
+                            var v = part.position().subtract(d.position());
+                            sb.append(String.format(" |%s (%.1f %.1f %.1f) %.1fx%.1f", part.name, v.dot(f), v.dot(r), v.y, part.getBbWidth(), part.getBbHeight()));
+                        }
+                        com.groid.cinematics.GroidCinematics.LOG.info(sb.toString());
+                    }
+                    return true;
+                });
+                if (n == 6 || n == 14) {
+                    AutoShot.step((mc, p) -> {
+                        AutoShot.cmd(p, "execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s ^-22 ^4 ^2 facing entity @e[type=minecraft:ender_dragon,limit=1] feet");
+                        return true;
+                    });
+                    AutoShot.wait(1);
+                    AutoShot.step((mc, p) -> {
+                        AutoShot.grab(mc, "dragon_boxes_" + c + "_" + n + ".png");
+                        return true;
+                    });
+                }
+            }
+            AutoShot.wait(30);
         }
     }
 

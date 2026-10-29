@@ -116,7 +116,11 @@ public final class DragonAnimState {
         float fromSpeed = 1;
         net.minecraft.world.phys.Vec3 head;
         float lastAge = -1, turn, lookYaw, lookPitch, bank, wing, wing4;
+        /** The stance loop's own clock: it runs faster as the dragon walks faster, so its feet keep up with the ground. */
+        float loopAge = -1, loopClock;
         net.minecraft.world.phys.Vec3 chest;
+        /** Dev ({@code dragonboxes}): the drawn claws, feet, tail tip and wingtips, by name. */
+        final java.util.Map<String, net.minecraft.world.phys.Vec3> bones = new java.util.HashMap<>();
     }
 
     static State get(int id) {
@@ -151,6 +155,13 @@ public final class DragonAnimState {
     public static net.minecraft.world.phys.Vec3 chest(int entity) {
         State s = STATES.get(entity);
         return s == null ? null : s.chest;
+    }
+
+    /** Dev: the renderer also keeps the limbs' places ({@link #bones}), for matching the server's blows to the drawn body. */
+    public static boolean measure;
+
+    public static java.util.Map<String, net.minecraft.world.phys.Vec3> bones(int entity) {
+        return get(entity).bones;
     }
 
     static void track(int entity, net.minecraft.world.phys.Vec3 head, net.minecraft.world.phys.Vec3 chest) {
@@ -189,9 +200,10 @@ public final class DragonAnimState {
         float elapsed = (age - s.start) * s.speed;
         if (clip != null && !clip.looping() && elapsed / 20F > clip.lengthInSeconds()) clip = null;
         String base = base(d, s);
+        float loop = loopTime(d, s, base, age);
         if (clip != null && overlay(s.clip)) {
             // a clip that moves only the neck, jaw or wings (a roar, a bite, a flinch) plays on top of the stance, as bbv layers them
-            play(model, CLIPS.get(base), age, 1);
+            play(model, CLIPS.get(base), loop, 1);
             float in = Mth.clamp(elapsed / FADE, 0, 1);
             float out = clip.looping() ? 1 : Mth.clamp((clip.lengthInSeconds() * 20F - elapsed) / FADE, 0, 1);
             play(model, clip, elapsed, Math.min(in, out));
@@ -202,7 +214,7 @@ public final class DragonAnimState {
             // a one-shot that ended fades back into the loop (an overlay has already faded itself out)
             float since = ended == null || overlay(s.clip) ? FADE : elapsed - ended.lengthInSeconds() * 20F;
             float k = Mth.clamp(since / FADE, 0, 1);
-            play(model, CLIPS.get(base), age, k);
+            play(model, CLIPS.get(base), loop, k);
             if (k < 1) play(model, ended, ended.lengthInSeconds() * 20F - 0.01F, 1 - k);
             return;
         }
@@ -210,7 +222,7 @@ public final class DragonAnimState {
         play(model, clip, elapsed, k);
         if (k < 1) {
             AnimationDefinition from = s.from.isEmpty() || CLIPS.get(s.from) == null || overlay(s.from) ? CLIPS.get(base) : CLIPS.get(s.from);
-            float ft = from == CLIPS.get(base) ? age : (age - s.fromStart) * s.fromSpeed;
+            float ft = from == CLIPS.get(base) ? loop : (age - s.fromStart) * s.fromSpeed;
             if (from != null) play(model, from, ft, 1 - k);
         }
     }
@@ -223,6 +235,16 @@ public final class DragonAnimState {
 
     static boolean overlay(String name) {
         return LAYERS.contains(name);
+    }
+
+    /** bbv's Walk, at half bbv's size, steps some 0.22 blocks a tick: faster or slower, the cycle runs faster or slower with it. */
+    private static float loopTime(EnderDragon d, State s, String base, float age) {
+        float dt = s.loopAge < 0 ? 0 : Mth.clamp(age - s.loopAge, 0, 4);
+        s.loopAge = age;
+        float rate = 1;
+        if (base.equals("walk")) rate = (float) Mth.clamp(Math.hypot(d.getX() - d.xo, d.getZ() - d.zo) / 0.22, 0.6, 2.6);
+        s.loopClock += dt * rate;
+        return s.loopClock;
     }
 
     private static String base(EnderDragon d, State s) {

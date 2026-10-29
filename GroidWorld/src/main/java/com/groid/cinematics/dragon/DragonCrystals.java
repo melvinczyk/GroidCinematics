@@ -90,8 +90,29 @@ final class DragonCrystals {
 
     @Nullable
     private EndCrystal crystalAt(Vec3 top) {
-        List<EndCrystal> list = b.level.getEntitiesOfClass(EndCrystal.class, new AABB(top, top).inflate(2.5, 3, 2.5));
+        List<EndCrystal> list = b.level.getEntitiesOfClass(EndCrystal.class, new AABB(top, top).inflate(3, 8, 3));
         return list.isEmpty() ? null : list.get(0);
+    }
+
+    /**
+     * A crystal standing on a pillar that the scan missed (floated higher, or put back later): its pillar's again, so it is counted, fought
+     * for and kept breakable. A pillar's crystal not counted would hold the dragon in the air and above half health with nothing to break.
+     */
+    private void adoptStrays() {
+        for (EndCrystal c : b.level.getEntitiesOfClass(EndCrystal.class, new AABB(b.home, b.home).inflate(160, 120, 160))) {
+            if (!c.isAlive() || tracked(c)) continue;
+            for (Pillar p : pillars) {
+                if (p.crystal != null || Math.hypot(c.getX() - p.top.x, c.getZ() - p.top.z) > 6) continue;
+                p.crystal = c.getUUID();
+                p.diedAt = -1;
+                break;
+            }
+        }
+    }
+
+    private boolean tracked(EndCrystal c) {
+        for (Pillar p : pillars) if (c.getUUID().equals(p.crystal)) return true;
+        return false;
     }
 
     @Nullable
@@ -147,6 +168,7 @@ final class DragonCrystals {
             }
         }
         long now = b.level.getGameTime();
+        if (now % 40 == 0) adoptStrays();
         for (Pillar p : pillars) {
             EndCrystal c = crystal(p);
             if (c != null) {
@@ -201,6 +223,25 @@ final class DragonCrystals {
             b.light.boltOff(c);
             p.turret = -1;
         }
+    }
+
+    /** The crystals hold it at half health: a line of their light runs from each standing one to it, and it rings. */
+    void shield() {
+        Vec3 to = b.pos().add(0, 3, 0);
+        DustParticleOptions dust = new DustParticleOptions(OPEN, 1.4F);
+        for (Pillar p : pillars) {
+            if (p.crystal == null) continue;
+            Vec3 from = p.top.add(0, 1.2, 0);
+            Vec3 d = to.subtract(from);
+            int n = (int) (d.length() / 1.2);
+            for (int i = 0; i <= n; i++) {
+                Vec3 q = from.add(d.scale(i / (double) Math.max(1, n)));
+                b.level.sendParticles(dust, q.x, q.y, q.z, 1, 0, 0, 0, 0);
+            }
+            b.sound(p.top, SoundEvents.BEACON_POWER_SELECT, 2F, 1.4F);
+        }
+        b.sound(SoundEvents.AMETHYST_BLOCK_RESONATE, 4F, 0.6F);
+        b.particles(ParticleTypes.END_ROD, to, 30, 2.5, 0.1);
     }
 
     void destroyed(EndCrystal crystal, @Nullable Player by) {

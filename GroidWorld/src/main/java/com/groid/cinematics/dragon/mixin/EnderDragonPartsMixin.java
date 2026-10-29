@@ -32,6 +32,23 @@ public abstract class EnderDragonPartsMixin {
         if (part != self.head && !self.level().isClientSide && DragonBrain.of(self) != null) cir.setReturnValue(self.hurt(self.head, source, amount));
     }
 
+    /**
+     * {@code m_31131_}: knockBack, the game dragon's wings shoving everything near them 4 blocks a tick (and hurting it in flight); and
+     * {@code m_31141_}: hurt(List), its head and neck hurting whatever touches them. With the parts on the ground no one could stand at its
+     * side to strike it; its own blows are its moves, each shown first.
+     */
+    @Inject(method = {"m_31131_", "knockBack"}, at = @At("HEAD"), cancellable = true, remap = false, require = 1)
+    private void groid$noShove(java.util.List<net.minecraft.world.entity.Entity> near, CallbackInfo ci) {
+        EnderDragon self = (EnderDragon) (Object) this;
+        if (!self.level().isClientSide && DragonBrain.of(self) != null) ci.cancel();
+    }
+
+    @Inject(method = {"m_31141_", "hurt(Ljava/util/List;)V"}, at = @At("HEAD"), cancellable = true, remap = false, require = 1)
+    private void groid$noTouch(java.util.List<net.minecraft.world.entity.Entity> near, CallbackInfo ci) {
+        EnderDragon self = (EnderDragon) (Object) this;
+        if (!self.level().isClientSide && DragonBrain.of(self) != null) ci.cancel();
+    }
+
     /** {@code m_31139_}: checkWalls, the game dragon's block breaking. */
     @Inject(method = {"m_31139_", "checkWalls"}, at = @At("HEAD"), cancellable = true, remap = false, require = 1)
     private void groid$noBreaking(AABB box, CallbackInfoReturnable<Boolean> cir) {

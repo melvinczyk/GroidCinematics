@@ -14,9 +14,24 @@ to be removed from the pack once this ships.
   `dragon/client/model` and `textures/entity/end_dragon`; its AI (a 2,600-line MCreator procedure) was read into a spec and rewritten as
   `DragonBrain` / `DragonMoves`, keeping its timings and blows and dropping its bugs (the dive shockwave that hit every player in the
   dimension, lift that never comes down, the teleporting slide). bbv's own death (its tower, no egg) is not used: the vanilla death is.
-- **A body, not a model:** on the ground it walks with gravity and collision (`Entity.move`), turning a few degrees a tick; in the air it
-  flies along its facing and banks. The game's flap and growl are off (`EnderDragonQuietMixin`); one flap per bbv wingbeat. Its hit parts
-  are moved and sized onto the bbv body (`DragonParts`, mixins).
+- **A body, not a model:** on the ground it walks over the terrain (`DragonBrain.stepBody`: the ground under its legs, a step of up to 3.5
+  blocks, round anything taller or over the edge, turning 4° a tick), with no block collision: the game dragon's own box is 16 by 8 and
+  `Entity.move` with it caught on every bump of the island (2026-10-29: "comes down, then gets stuck"). In the air it flies along its facing
+  and banks. The game's flap and growl are off (`EnderDragonQuietMixin`); one flap per bbv wingbeat. Its hit parts are moved and sized onto
+  the bbv body (`DragonParts`, mixins), and the game dragon's wing shove (4 blocks a tick to anyone near) and head contact damage are off
+  (`EnderDragonPartsMixin`): its blows are its moves.
+- **Half bbv's size** (render scale 0.75, from 1.5; 2026-10-29): at 1.5 it was 45 blocks nose to tail with a 50-block wingspan, stuck on
+  everything and hard to reach. The hit parts, its reach, every blow's area and the Waking's camera were halved with it.
+- **Blows land where they are drawn.** `-Pautoshot=dragonboxes` plays each attack clip on the standing dragon and logs (`[boxes]`) where
+  the drawn head, claws, feet, tail tip and wingtips are every 2 ticks, against the hit parts. From it (2026-10-29): Smack and Stomp rear
+  and slam 18 ticks into a 24-tick beat (played at 0.75×: 24 ticks; the slam lands 6 ahead, the claws 3 ahead); Bite's jaws come down at
+  10 and 22; Tail Whip's tail sweeps from behind, round the right side, to the front, ticks 4 to 14; Ground Breath draws the head back
+  until 34. The head is 8.8 ahead and 1.6 up (not 16 and 8, a guess for the old size). Before, damage came a second after the slam and
+  elsewhere, and the head's hit box floated 3 blocks over the head.
+- **Pace on foot:** it walks at 0.4 blocks a tick (0.43 to 0.52 at the end), faster than a sprint, turning 7° a tick; the walk loop runs
+  at its ground speed (`DragonAnimState.loopTime`). Cooldowns are 30 ticks (8 in the last stand), it closes in during them and snaps at
+  most once, and blows chain half the time on foot. Kept out of reach, it **Charges**: head down, then a straight run at twice its walk
+  that throws aside anyone in the line (step out of it).
 - **Animation:** the server names a clip (`DragonNet.Anim`); `DragonAnimState` plays it. bbv's partial clips (roar, bite, look-down, the
   fire pose, turns) and all of ours are layered over the stance loop (bbv's Groundidle/Walk/Fly carry the body), never alone (alone they
   leave the model in its rest pose). `DragonAlive` adds the living layer: head and neck follow the nearest player, tail sway and swing
@@ -63,11 +78,13 @@ Rests are short (air 20 to 90 ticks after the middle breath, ground 35 ticks in 
    (the eye opens, it rises, turns, roars, steps down off the portal toward you).
 2. **On the ground, one minute** (bbv phase 0): walks after the nearest player; Smack, Stomp, Tail Whip; snaps during its cooldown. Then
    it roars ("the crystals wake") and takes off.
-3. **In the air** (bbv phase 1): circuit past the pillars; Strafe Run, Dive Bomb (then blows on foot), Sky Lance, Snatch, Shulker Volley,
-   Guardian Dive (someone broke a crystal). It regenerates and cannot go below half health until its
-   crystals are down. With half the crystals down, **the Middle Breath** (hover over the portal, 15 fireballs, breath over the island:
+3. **The crystals' phase** (bbv phase 1), mostly on foot (2026-10-29: in the air for good it was out of reach and the fight never came
+   down): some 40 s of the ground blows, then a short flight (`AIR_STINT`, ~22 s: a circuit just outside the pillars at 28 above the
+   portal; Strafe Run, Dive Bomb, Sky Lance, Snatch, Shulker Volley) that ends with it landing by the players (`land`), or sooner with a
+   Dive Bomb. Breaking a crystal brings it at you (a Guardian Dive in the air, a Leap on foot). It cannot go below half health until its
+   crystals are down: a blow it shrugs off sends a line of light from each standing crystal to it. With half the crystals down, **the Middle Breath** (hover over the portal, 15 fireballs, breath over the island:
    only cover saves you); after it, Void Meteors (three waves, each marked 40 ticks ahead, a pillar and a rune where it lands), Gravity Well (with a Void Vortex) and Void Nova join.
-4. **On the ground for good** when no crystal stands (the Final Dive): Smack, Stomp, Tail Whip, Bite, Leap (a real leap), Roar Volley,
+4. **On the ground for good** when no crystal stands (the Final Dive, or where it stands): Smack, Stomp, Tail Whip, Bite, Leap (a real leap), Roar Volley,
    Ground Breath, Void Beam, Eruption, Tail Spin, Wing Gust, **Rune Wall** (three lanes of void runes racing out) and **Void Nova** (it gathers the void, then rings of pillars race out from under it, each with one gap to run through; also in the air after the middle breath); the Void Beam or Shulker Volley at anyone keeping their distance.
    **Last Stand** below 15%: a void aura, quicker beams, hardly a rest.
 
@@ -82,7 +99,9 @@ slower than a sprint. Pillars are `TitanBolts` of kind DRAGON (marked, then burs
 
 Plain crystals, broken the game's way, healing the dragon the game's way; the dragon comes for whoever breaks one, and a broken one stays
 broken. **Turrets**: every 18 s, taking turns, a crystal locks on the nearest player within 60, draws a line for 1.5 s, and fires a void
-bolt down it. (Until 2026-10-29 they were warded until a sigil at the pillar's foot was held, regrew, and each took 7% off the dragon's
+bolt down it. A player's blow or shot on a crystal near the fight opens it first if anything warded it, and a blow another mod cancels breaks
+it anyway (`GroidDragon.onSwing/onShot/onSwingRefused`, each logged as `[dragon] ... crystal`): on 0.127.0 players still met crystals that
+would not break. A crystal on a pillar that the scan missed is adopted every 2 s. (Until 2026-10-29 they were warded until a sigil at the pillar's foot was held, regrew, and each took 7% off the dragon's
 damage: in the first real fight nobody found the sigils, the crystals could not be broken and the fight never left the air.)
 
 ## Its numbers (the first real fight, 2026-10-29)
@@ -92,7 +111,8 @@ Leveling, AttributeSetter, Multiplayer Boss Fight, the permanent Resistance III 
 `BossFix` (fixstats, auto, an abandoned fight's restore) leaves the dragon to it. bbv's heal (20 hp a second after 3 s untouched) is gone.
 Every part takes a blow as the head does (the game cuts the rest to a quarter), every blow lands (no half-second immunity; the damage cap
 still holds it to 320 a second), and the parts reach the ground (`DragonParts`: before, they floated 5 blocks up, out of reach of a
-sword). Its parts never break blocks. Walking 5 s without getting anywhere (the tower, a pillar), it leaps to its target.
+sword). Its parts never break blocks. Walking 3 s without getting anywhere (boxed in by pillars), it leaps to its target. The log keeps
+the fight's rhythm: `[dragon] phase`, `down at`, `takes off`.
 
 ## Better End Island (`compat/betterendisland`)
 
@@ -100,5 +120,6 @@ Its podium bell: in the air phase, knocks the dragon down (it collapses, lies op
 
 ## Testing
 
-`./gradlew runClient -Pautoshot=dragonclips|dragonwake|dragonmoves|dragonwings|dragonritual|dragonreact` (delete `run/saves/dragon_end`). Commands:
+`./gradlew runClient -Pautoshot=dragonclips|dragonwake|dragonmoves|dragonwings|dragonritual|dragonreact|dragonbrawl` (delete `run/saves/dragon_end`).
+`dragonboxes` measures the clips (above). `dragonbrawl` leaves the AI to fight a creative player for 3.5 minutes (crystals killed half way), its state in the log every 3 s. Commands:
 `/groid dragon state|summon|wake|begin|sleep|move <name>|clip <name> [speed]|ground|phase <1-3>|health <share>`. Autoshots looked over 2026-10-24 (clips, wake, moves, wings, the ritual); a fight played through by hand is still to do.

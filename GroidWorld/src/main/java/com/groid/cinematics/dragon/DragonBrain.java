@@ -16,7 +16,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
@@ -38,16 +37,14 @@ import java.util.WeakHashMap;
  * other mod). It sleeps curled on the exit portal until a player comes within {@code dragon_wake_range}, then the Waking plays
  * ({@link DragonWaking}). Then, as bbv fights it:
  * <ol>
- * <li><b>On the ground</b> for a minute: it walks after the nearest player and smacks, stomps and whips its tail. Its crystals are warded.</li>
- * <li><b>In the air</b>: it flies a circuit past the pillars, breaking off for strafing runs and the moves of ours; the pillars' sigils open
- *     their crystals ({@link DragonCrystals}). With half the crystals down it hovers over the portal and breathes (the shorter pillars'
- *     sigils answer from the start, the taller ones' after that). Until every crystal is down it regenerates and cannot be brought below
- *     half health.</li>
- * <li><b>On the ground for good</b> when no crystal stands: it dives onto the island and fights on foot (bbv's six attacks, the leap a real
- *     leap) until it dies.</li>
+ * <li><b>On the ground</b> for a minute: it walks after the nearest player and smacks, stomps and whips its tail.</li>
+ * <li><b>The crystals' phase</b>: mostly on foot (some 40 seconds of blows), then a short flight (some 20 seconds: strafing runs, dives
+ *     and the moves of ours) that ends with it landing by the players. With half the crystals down it hovers over the portal and breathes.
+ *     Until every crystal is down ({@link DragonCrystals}) it cannot be brought below half health.</li>
+ * <li><b>On the ground for good</b> when no crystal stands: it fights on foot (bbv's six attacks, the leap a real leap) until it dies.</li>
  * </ol>
- * It moves as a body: on the ground it walks with gravity and collision, turning a few degrees a tick; in the air it flies forward and
- * banks round. Its moves are {@link DragonMoves}.
+ * It moves as a body: on the ground it walks over the terrain (stepping up what it can, round what it cannot: the pillars, the tower),
+ * turning a few degrees a tick; in the air it flies forward and banks round. Its moves are {@link DragonMoves}.
  */
 public final class DragonBrain {
     private static final Map<EnderDragon, DragonBrain> BRAINS = new WeakHashMap<>();
@@ -57,6 +54,10 @@ public final class DragonBrain {
     static final int GROUND = 1, AIR = 2, FINAL = 3;
     /** Ticks of the opening ground fight before it takes to the air (bbv: 60 s). */
     static final int GROUND_TICKS = 1200;
+    /** In the crystals' phase: ticks on foot before it takes off, and in the air before it comes down again. */
+    static final int GROUND_STINT = 800, AIR_STINT = 440;
+    /** The most it steps up in one stride; anything higher (a pillar, the tower, a cliff) it walks round. */
+    static final double STEP = 3.5;
     static final Vector3f VOID = new Vector3f(0.62F, 0.18F, 0.85F);
     static final Vector3f PALE = new Vector3f(0.92F, 0.8F, 1.0F);
     /** One beat of the bbv Fly clip (3 s at 1.3×): a flap sound on each downstroke. */
@@ -81,11 +82,17 @@ public final class DragonBrain {
     int rest = 60;
     /** Ticks into the current phase. */
     int phaseT;
+    /** Ticks since it last took off or landed (the crystals' phase: on foot, then a short flight). */
+    int stintT;
     int roarIn = 700;
     long lastHurt;
     private long flinchAt;
+    private long shieldAt;
+    /** It has snapped during this cooldown (once is a warning; every second, as it was, it only ever bit). */
+    private boolean snapped;
     private int idleIn = 120;
     private int rangedIn = 200;
+    private int chargeIn = 80;
     /** Walking after someone: where it was a few seconds ago, and for how long it has walked since (to notice it is stuck). */
     @Nullable private Vec3 walkedFrom;
     private int walkT;
@@ -208,7 +215,7 @@ public final class DragonBrain {
         if (age % 20 == 0) ownStats();
         crystals.tick();
         light.tick();
-        dragon.noPhysics = !grounded;
+        dragon.noPhysics = true;
         switch (stage) {
             case ASLEEP -> sleep();
             case WAKING -> {}
@@ -257,6 +264,7 @@ public final class DragonBrain {
     }
 
     void setPhase(int p) {
+        if (p != phase) GroidCinematics.LOG.info("[dragon] phase {} -> {} ({} crystals standing)", phase, p, crystals.alive());
         phase = p;
         phaseT = 0;
         dragon.getPersistentData().putBoolean(AWAKE, true);
@@ -265,6 +273,8 @@ public final class DragonBrain {
 
     private void fight() {
         phaseT++;
+        // the crystals' phase keeps time through its blows too (counted only between them, its time on foot never ran out)
+        if (phase == AIR) stintT++;
         if (lastStand()) {
             if (age % 3 == 0) particles(ParticleTypes.REVERSE_PORTAL, pos().add(0, 7, 0), 14, 6, 0.1);
             if (!lastStandShown) {
@@ -312,15 +322,22 @@ public final class DragonBrain {
             }
             case AIR -> {
                 if (crystals.alive() == 0 && crystals.scanned()) {
-                    start(new DragonMoves.FinalDive(this));
+                    if (grounded) lastCrystal();
+                    else start(new DragonMoves.FinalDive(this, true));
+                    return;
+                }
+                if (grounded) {
+                    // mostly on foot: a long stretch of blows, then a short flight
+                    if (stintT >= GROUND_STINT) start(new DragonMoves.TakeOff(this, false));
+                    else groundFight();
                     return;
                 }
                 if (!middleDone && crystals.down() * 2 >= crystals.total() && crystals.total() > 0) {
                     start(new DragonMoves.MiddleBreath(this));
                     return;
                 }
-                if (grounded) {
-                    start(new DragonMoves.TakeOff(this, false));
+                if (stintT >= AIR_STINT) {
+                    start(new DragonMoves.FinalDive(this, false));
                     return;
                 }
                 circuit();
@@ -334,6 +351,25 @@ public final class DragonBrain {
         }
     }
 
+    /** The last crystal broke while it stood: the final phase starts where it is. */
+    private void lastCrystal() {
+        setPhase(FINAL);
+        anim("roar", 0.7F);
+        sound(SoundEvents.ENDER_DRAGON_GROWL, 14F, 0.4F);
+        shake(pos(), 1.8F);
+        rest = 40;
+    }
+
+    /** Down on its feet (a landing, a dive, a fall): the time on foot starts. */
+    void landed() {
+        GroidCinematics.LOG.info("[dragon] down at {} after {} s aloft", BlockPos.containing(pos()).toShortString(), stintT / 20);
+        grounded = true;
+        stintT = 0;
+        rest = 30;
+        walkT = 0;
+        walkedFrom = null;
+    }
+
     /** bbv's ground step: walk after the nearest player, and with them in reach (and the cooldown over) pick a blow. */
     private void groundFight() {
         Player p = nearest();
@@ -343,43 +379,57 @@ public final class DragonBrain {
         }
         double d = flatDistance(p.position());
         if (--rest > 0) {
-            // the cooldown after a blow: it snaps at anyone close, and looks down at them
-            stand();
-            face(p.position(), 2F);
-            if (d < 26 && rest % 20 == 0) start(new DragonMoves.Snap(this, p));
+            // the cooldown after a blow: it closes in on them, and snaps once at anyone its jaws can reach
+            if (!snapped && head().distanceTo(p.position()) < 6) {
+                snapped = true;
+                start(new DragonMoves.Snap(this, p));
+                return;
+            }
+            if (d > 9) walk(p.position(), walkSpeed());
+            else {
+                stand();
+                face(p.position(), 3F);
+            }
             return;
         }
-        if (phase == FINAL && d >= 70) {
+        snapped = false;
+        if (phase == FINAL && d >= 45) {
             start(new DragonMoves.Leap(this, p));
             return;
         }
-        // its reach is from its head, some 16 blocks ahead of its middle
-        if (d <= 24) {
+        // its reach is from its head, some 8 blocks ahead of its middle (its slams land 6 ahead, 4.5 round)
+        if (d <= 10) {
             DragonMoves.Move m = DragonMoves.chooseGround(this, p, d);
             start(m);
             return;
         }
-        // out of reach: the beam or the bullets, now and then, rather than only walking at them
-        if (d > 30 && d < 90 && --rangedIn <= 0) {
+        // out of reach: it runs them down now and then (step out of its line)
+        if (d > 14 && d < 40 && --chargeIn <= 0) {
+            chargeIn = (lastStand() ? 60 : 110) + level.random.nextInt(90);
+            start(new DragonMoves.Charge(this, p));
+            return;
+        }
+        // farther: the beam or the bullets, now and then, rather than only walking at them
+        if (d > 20 && d < 80 && --rangedIn <= 0) {
             rangedIn = (lastStand() ? 80 : 160) + level.random.nextInt(120);
             start(level.random.nextFloat() < 0.7F ? new DragonMoves.VoidBeam(this, p) : new DragonMoves.ShulkerVolley(this));
             return;
         }
-        if (d > 60 && --idleIn <= 0) {
+        if (d > 40 && --idleIn <= 0) {
             // nobody near: it keeps watch, as a living thing does
             idleIn = 140 + level.random.nextInt(160);
             String[] idles = {"look_around", "sniff", "wing_stretch"};
             anim(idles[level.random.nextInt(idles.length)], 1);
         }
-        if (d < 36 && --idleIn <= 0) {
+        if (d < 20 && --idleIn <= 0) {
             idleIn = 160 + level.random.nextInt(120);
             anim("growl", 1);
             sound(SoundEvents.ENDER_DRAGON_GROWL, 3F, 0.4F);
         }
         walk(p.position(), walkSpeed());
-        // stuck (against the tower, a pillar, a ledge): it leaps to them rather than walking in place
-        if (++walkT >= 100) {
-            if (walkedFrom != null && pos().distanceTo(walkedFrom) < 3 && d > 24) {
+        // stuck (boxed in by pillars, a ledge it cannot climb): it leaps to them rather than walking in place
+        if (++walkT >= 60) {
+            if (walkedFrom != null && pos().distanceTo(walkedFrom) < 2.5 && d > 12) {
                 GroidCinematics.LOG.info("[dragon] stuck at {}: leaping to {}", BlockPos.containing(pos()).toShortString(), p.getGameProfile().getName());
                 start(new DragonMoves.Leap(this, p));
                 return;
@@ -389,20 +439,21 @@ public final class DragonBrain {
         }
     }
 
+    /** Blocks a tick on foot: faster than a sprint (0.28), so it cannot be outrun, only dodged. */
     double walkSpeed() {
-        if (phase != FINAL) return 0.45;
+        if (phase != FINAL) return 0.4 * (enraged() ? 1.15 : 1);
         float hp = dragon.getHealth() / dragon.getMaxHealth();
-        return (hp < 0.25F ? 0.6 : hp < 0.5F ? 0.55 : 0.45) * (enraged() ? 1.25 : 1);
+        return (hp < 0.25F ? 0.52 : hp < 0.5F ? 0.47 : 0.43) * (enraged() ? 1.15 : 1);
     }
 
     int restTicks() {
-        if (phase == AIR) {
-            int base = middleDone ? 20 + level.random.nextInt(70) : 40 + level.random.nextInt(110);
+        if (phase == AIR && !grounded) {
+            int base = middleDone ? 15 + level.random.nextInt(40) : 25 + level.random.nextInt(50);
             return enraged() ? base / 2 : base;
         }
-        // bbv's ground cooldown is 80 ticks; it shortens as it weakens
+        // bbv's ground cooldown is 80 ticks; ours is short, and shortens as it weakens
         float hp = dragon.getHealth() / dragon.getMaxHealth();
-        int base = lastStand() ? 10 : phase == FINAL && hp < 0.25F ? 25 : phase == FINAL ? 35 : 50;
+        int base = lastStand() ? 8 : phase == FINAL && hp < 0.25F ? 15 : phase == FINAL ? 22 : 30;
         return enraged() ? base * 2 / 3 : base;
     }
 
@@ -430,14 +481,15 @@ public final class DragonBrain {
         } else {
             DragonCrystals.Pillar p = ps.get(Math.floorMod(waypoint, ps.size()));
             Vec3 out = p.top.subtract(home).multiply(1, 0, 1).normalize();
-            target = new Vec3(p.top.x, cruiseY(), p.top.z).add(out.scale(22));
+            target = new Vec3(p.top.x, cruiseY(), p.top.z).add(out.scale(18));
         }
         fly(target, 1.25 * speedScale(), 2.2F);
         if (flatDistance(target) < 10) waypoint++;
     }
 
+    /** Low enough to be shot at and seen: about the pillars' middle height, outside their ring. */
     double cruiseY() {
-        return Math.max(home.y + 38, crystals.highestTop() + 14);
+        return home.y + 28;
     }
 
     float speedScale() {
@@ -457,7 +509,13 @@ public final class DragonBrain {
         // until its crystals are all down it cannot be brought below half health
         if (phase != FINAL) {
             float floor = dragon.getMaxHealth() * 0.5F;
-            amount = Math.min(amount, Math.max(0, dragon.getHealth() - floor));
+            float took = Math.min(amount, Math.max(0, dragon.getHealth() - floor));
+            // held up by its crystals: their light runs to it, so you can see what to break
+            if (took < amount && level.getGameTime() - shieldAt > 40) {
+                shieldAt = level.getGameTime();
+                crystals.shield();
+            }
+            amount = took;
         }
         if (amount > 0) {
             if (move == null && amount >= dragon.getMaxHealth() * 0.012F && level.getGameTime() - flinchAt > 50) {
@@ -472,12 +530,13 @@ public final class DragonBrain {
         return amount;
     }
 
-    /** Someone went for a pillar's sigil: it comes for them, unless it is busy with something it will not drop. */
+    /** Someone broke one of its crystals: it comes for them (in the air a dive, on foot a leap), unless it is busy with something it will not drop. */
     void defend(Player p) {
-        if (stage != Stage.FIGHT || phase != AIR || grounded) return;
+        if (stage != Stage.FIGHT || phase != AIR) return;
         if (move != null && !move.interruptible()) return;
         if (move instanceof DragonMoves.GuardianDive) return;
-        start(new DragonMoves.GuardianDive(this, p));
+        if (!grounded) start(new DragonMoves.GuardianDive(this, p));
+        else if (move == null && flatDistance(p.position()) > 16 && overGround(p.position())) start(new DragonMoves.Leap(this, p));
     }
 
     private long bellAt = -100000;
@@ -530,9 +589,9 @@ public final class DragonBrain {
         return new Vec3(-f.z, 0, f.x);
     }
 
-    /** Its mouth, roughly (the bbv body is huge: the head some 16 blocks ahead of its middle, 8 up). */
+    /** Its mouth, as drawn standing (measured with the {@code dragonboxes} autoshot: some 8.8 blocks ahead of its middle, 1.6 up). */
     Vec3 head() {
-        return pos().add(forward().scale(16)).add(0, 8, 0);
+        return pos().add(forward().scale(8.5)).add(0, 2, 0);
     }
 
     static float yawTo(Vec3 dir) {
@@ -567,35 +626,82 @@ public final class DragonBrain {
         return diff - d;
     }
 
-    /** On its feet, walking toward {@code at}: it turns 2° a tick (on the spot, if it has far to turn), with gravity and collision. */
+    /**
+     * On its feet, walking toward {@code at}: it turns 7° a tick (on the spot, if it has far to turn) and goes round what it cannot step
+     * up (a pillar, the tower) or would fall off (the island's edge), over the terrain.
+     */
     void walk(Vec3 at, double speed) {
         grounded = true;
-        float left = face(at, 2.5F);
-        double go = Math.abs(left) > 45 ? 0 : speed;
-        Vec3 f = forward();
-        Vec3 step = pos().add(f.scale(go + 1.5));
-        if (!overGround(step.add(f.scale(10)))) go = 0;   // it does not walk off the island
-        stepBody(f.scale(go));
-        if (go > 0 && age % 11 == 0) sound(SoundEvents.RAVAGER_STEP, 4F, 0.45F);
+        Vec3 to = at.subtract(pos());
+        float want = to.horizontalDistanceSqr() < 1e-4 ? dragon.getYRot() : yawTo(to);
+        float left = turnTo(clearHeading(want), 7F);
+        double go = Math.abs(left) > 70 ? 0 : Math.abs(left) > 30 ? speed * 0.5 : speed;
+        stepBody(forward().scale(go));
+        if (go > 0 && age % 11 == 0) sound(SoundEvents.RAVAGER_STEP, 3F, 0.6F);
     }
 
-    /** Standing (a blow, a cooldown): gravity only. */
+    /** The heading nearest {@code want} along which the next few strides are clear (no wall, no edge); {@code want} itself if none is. */
+    private float clearHeading(float want) {
+        for (float off : new float[]{0, 30, -30, 60, -60, 90, -90, 130, -130}) {
+            float y = (want + off) * Mth.DEG_TO_RAD;
+            Vec3 f = new Vec3(Mth.sin(y), 0, -Mth.cos(y));
+            boolean clear = true;
+            for (double k = 3; k <= 9 && clear; k += 3) {
+                Vec3 q = pos().add(f.scale(k));
+                double g = groundY(q.x, q.z);
+                clear = !Double.isNaN(g) && g - dragon.getY() <= STEP;
+            }
+            if (clear) return want + off;
+        }
+        return want;
+    }
+
+    /** Standing (a blow, a cooldown): it settles onto the ground under it. */
     void stand() {
         grounded = true;
         stepBody(Vec3.ZERO);
     }
 
+    /**
+     * One stride over the terrain (no block collision: its own box is the game dragon's 16 by 8, which caught on every bump): it keeps to
+     * the ground under its feet, climbing a step a tick, falling off ledges; a wall or the island's edge stops it.
+     */
     private void stepBody(Vec3 horizontal) {
-        dragon.noPhysics = false;
-        double vy = dragon.onGround() ? -0.08 : Math.max(-2.5, vel.y - 0.08);
-        vel = new Vec3(horizontal.x, vy, horizontal.z);
-        dragon.move(MoverType.SELF, vel);
-        if (dragon.onGround()) vel = new Vec3(vel.x, 0, vel.z);
-        // fallen off the island: back up into the air
-        if (dragon.getY() < level.getMinBuildHeight() + 20) {
-            grounded = false;
-            dragon.noPhysics = true;
+        dragon.noPhysics = true;
+        Vec3 p = pos();
+        Vec3 next = p.add(horizontal.x, 0, horizontal.z);
+        double floor = footY(next);
+        if (horizontal.lengthSqr() > 0 && (Double.isNaN(floor) || floor - p.y > STEP)) {
+            next = p;
+            floor = footY(p);
         }
+        double y;
+        double vy = 0;
+        if (Double.isNaN(floor) || p.y > floor + 0.01) {
+            vy = Math.max(-2.5, vel.y - 0.08);
+            y = Double.isNaN(floor) ? p.y + vy : Math.max(floor, p.y + vy);
+            if (y <= floor) vy = 0;
+        } else {
+            y = Math.min(floor, p.y + 0.6);
+        }
+        vel = new Vec3(next.x - p.x, vy, next.z - p.z);
+        dragon.setPos(next.x, y, next.z);
+        dragon.setOnGround(vy == 0);
+        // fallen off the island: back up into the air
+        if (dragon.getY() < level.getMinBuildHeight() + 20) grounded = false;
+    }
+
+    /** The ground its feet stand on at {@code at}: the middle of five spots under its legs (so one post, the portal's pillar, does not lift it). */
+    private double footY(Vec3 at) {
+        Vec3 f = forward(), r = right();
+        double[] ys = {groundY(at.x, at.z),
+                groundY(at.x + f.x * 2.5, at.z + f.z * 2.5), groundY(at.x - f.x * 2.5, at.z - f.z * 2.5),
+                groundY(at.x + r.x * 1.8, at.z + r.z * 1.8), groundY(at.x - r.x * 1.8, at.z - r.z * 1.8)};
+        if (Double.isNaN(ys[0])) return Double.NaN;
+        java.util.Arrays.sort(ys);   // NaN (the void under a foot) sorts last
+        int n = 0;
+        while (n < ys.length && !Double.isNaN(ys[n])) n++;
+        return ys[n / 2];
     }
 
     /**
