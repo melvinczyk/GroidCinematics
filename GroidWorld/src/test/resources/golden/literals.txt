@@ -1423,7 +1423,7 @@
 1	A Wisp that is fed up with its player (cruelty, insults, harming the harmless) may stop hiding them from Helvar: their heat rises, and at worst it lets one of his envoys find them. Off: it only sulks and refuses.
 1	A bastion
 1	A beggar, of no city
-1	A boss fight is abandoned when no player has hurt the boss for this many minutes: the boss heals to full and its fighters see Fight Abandoned.
+1	A boss fight is abandoned when no player has fought the boss (hurt it, struck or shot at it or its end crystals, or been hit by it) for this many minutes: the boss heals to full and its fighters see Fight Abandoned.
 1	A boss fight is also abandoned when every fighter has been dead, offline or out of range for this many seconds.
 1	A boss? I'll hover near the exit. Supportively.
 1	A bow. Good. Skeletons hate being out-ranged.
