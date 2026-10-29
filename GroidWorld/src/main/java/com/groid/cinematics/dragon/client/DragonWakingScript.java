@@ -24,38 +24,38 @@ public final class DragonWakingScript implements CineScript {
         Entity d = c.subject();
         Vec3 body = d != null ? d.position() : c.anchor;
         Vec3 fwd = d != null ? dragonForward(d) : c.front.reverse();
-        Vec3 head = body.add(fwd.scale(12)).add(0, 6, 0);
+        Vec3 head = body.add(fwd.scale(6.5)).add(0, 3.2, 0);
         if (t < EYES) {
             // the island from the intruders' side: the dragon a dark shape on the portal, the pillars behind it
             double k = smooth(t / (double) EYES);
-            Vec3 eye = c.at(46 - 8 * k, -10 + 4 * k, 2.5 + k);
-            return new Shot(eye, body.add(0, 4, 0), 58, 0, t == 0);
+            Vec3 eye = c.at(32 - 6 * k, -7 + 3 * k, 2 + k);
+            return new Shot(eye, body.add(0, 2.5, 0), 58, 0, t == 0);
         }
         if (t < RISE) {
             // the eye opens: close on the head, slow push
             double k = smooth((t - EYES) / (double) (RISE - EYES));
             Vec3 side = new Vec3(-fwd.z, 0, fwd.x);
-            Vec3 eye = head.add(side.scale(9 - 2.5 * k)).add(fwd.scale(3)).add(0, 0.5, 0);
+            Vec3 eye = head.add(side.scale(5 - 1.4 * k)).add(fwd.scale(1.6)).add(0, 0.3, 0);
             return new Shot(eye, head, 42, 0, t == EYES);
         }
         if (t < ROAR) {
             // it rises and turns: from the ground in front of the portal, looking up at it
             double k = smooth((t - RISE) / (double) (ROAR - RISE));
-            Vec3 eye = c.at(22 - 4 * k, 7 - 10 * k, 1.2 + 0.6 * k);
-            return new Shot(eye, body.add(0, 7 + 3 * k, 0), 66 - 6 * (float) k, (float) (2 * (1 - k)), t == RISE);
+            Vec3 eye = c.at(14 - 3 * k, 4 - 6 * k, 1.0 + 0.4 * k);
+            return new Shot(eye, body.add(0, 3.5 + 1.5 * k, 0), 66 - 6 * (float) k, (float) (2 * (1 - k)), t == RISE);
         }
         if (t < SHOULDER) {
             // the roar, to the lens
             double k = smooth((t - ROAR) / (double) (STEP - ROAR));
-            Vec3 eye = head.add(fwd.scale(10 + 4 * k)).add(0, -1.5, 0);
-            return new Shot(eye, head.add(0, -0.5, 0), 54 + 8 * (float) k, 0, t == ROAR);
+            Vec3 eye = head.add(fwd.scale(5.5 + 2 * k)).add(0, -0.8, 0);
+            return new Shot(eye, head.add(0, -0.3, 0), 54 + 8 * (float) k, 0, t == ROAR);
         }
         // over your shoulder: it comes down off the portal at you
         var me = c.mc().player;
         Vec3 you = me != null ? me.getEyePosition() : c.at(30, 0, 1.6);
         Vec3 look = body.subtract(you).normalize();
         Vec3 eye = you.subtract(look.multiply(1, 0, 1).normalize().scale(3)).add(new Vec3(-look.z, 0, look.x).scale(1.1)).add(0, 0.4, 0);
-        return new Shot(eye, body.add(0, 2, 0), 70, 0, t == SHOULDER);
+        return new Shot(eye, body.add(0, 1.5, 0), 70, 0, t == SHOULDER);
     }
 
     @Override
