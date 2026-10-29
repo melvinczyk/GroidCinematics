@@ -1502,6 +1502,17 @@ final class LoreShots {
         cmd("execute as " + hound + "] run data merge entity @s {NoAI:1b}",
                 "tp " + hound + ",name=\"The Hunt Alpha\"] -3 -60 12 180 0", "tp " + hound + ",name=!\"The Hunt Alpha\"] 4 -60 12 180 0");
         cmd("effect clear @s", "wisp off");
+        // its stats against the plain hound's, in the log ([CHAT]): life, pace, and the same 10-point blow from each onto a pig of 100 life
+        String alpha = hound + ",name=\"The Hunt Alpha\",limit=1]", plain = hound + ",name=!\"The Hunt Alpha\",limit=1]";
+        String pig = "{NoAI:1b,Attributes:[{Name:\"minecraft:generic.max_health\",Base:100d}],Health:100f,Tags:[\"%s\"]}";
+        cmd("gamerule sendCommandFeedback true", "summon pig 0.5 -60 40 " + pig.formatted("by_alpha"), "summon pig 3.5 -60 40 " + pig.formatted("by_plain"));
+        for (String w : new String[]{alpha, plain}) {
+            cmd("attribute " + w + " minecraft:generic.max_health get", "attribute " + w + " minecraft:generic.movement_speed get", "data get entity " + w + " Health");
+        }
+        cmd("damage @e[tag=by_alpha,limit=1] 10 minecraft:mob_attack by " + alpha, "damage @e[tag=by_plain,limit=1] 10 minecraft:mob_attack by " + plain);
+        AutoShot.wait(2);
+        cmd("data get entity @e[tag=by_alpha,limit=1] Health", "data get entity @e[tag=by_plain,limit=1] Health", "kill @e[type=minecraft:pig]",
+                "gamerule sendCommandFeedback false");
         AutoShot.wait(60);
         shot("alpha_0_pair.png", "tp @s 0.5 -58 -2 0 8", 0);
         shot("alpha_1_side.png", "tp @s 14 -58 12 90 8", 0);
