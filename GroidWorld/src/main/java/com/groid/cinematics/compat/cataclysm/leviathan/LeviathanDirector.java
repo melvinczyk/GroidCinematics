@@ -250,7 +250,7 @@ public final class LeviathanDirector {
             }
             if (inScene(m)) continue;
             if (m.isDeadOrDying()) {
-                if (m.deathTime <= 3 && !done(m, "death")) startDeath(level, m);
+                if (m.deathTime <= 3 && com.groid.cinematics.boss.BossFights.fell(m) && !done(m, "death")) startDeath(level, m);
             } else if (m.getAnimation() == The_Leviathan_Entity.LEVIATHAN_PHASE2 && m.getAnimationTick() <= 3 && !done(m, "phase2")) {
                 startPhase(level, m);
             }

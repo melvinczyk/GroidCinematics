@@ -49,7 +49,13 @@ blow (2026-10-29: kills were given and death scenes played on deaths that did no
 - A tracked boss that comes into being within 48 blocks in the moments after (5 s) is its next form and takes the fight over; a boss that
   was there already is a fight of its own, never a successor.
 - After the body is gone, the kill still waits for the death scene to end.
-- A scripted death the damage caps held above 0 (`setHealth(0)` then `die`) is let through: the boss would otherwise stand there dead.
+- A tracked boss dies only when its health is gone (`BossFights.refuse`, `HIGHEST`): a death called on one still above 0 (a weapon's execute,
+  or a `setHealth(0)` the damage caps held followed by `die`) is cancelled and logged (`was told to die with N hp left`). Before, Tremorzilla
+  took such a death into its death scene and stood up alive after it. A boss's own scripted death sets its health `DamageCaps.uncapped` first.
+- Death scenes start only on a death that went through (`BossFights.fell`, the game's `dead` flag), never on 0 health alone: Legendary
+  Monsters reads a boss's health as its max less the damage taken, so the Possessed Paladin read 0 whenever his max health dipped, and his
+  death scene played while he fought on. The Paladin, Ignis, Leviathan, Maledictus, Scylla and Hadean directors check it.
+- A boss removed as killed at 0 health with no death event (a mod whose own `die` skips Forge's: the Chaos Spawner) is a death too.
 - A server stopping with a kill still waiting gives it then.
 
 ## Who it counts for (`BossRules`)

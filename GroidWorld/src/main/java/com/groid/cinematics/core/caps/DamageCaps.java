@@ -8,9 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
-import java.util.WeakHashMap;
 
 /**
  * Caps how much health a capped boss can lose, at the one place every loss passes through: {@code LivingEntity.setHealth}
@@ -21,8 +19,6 @@ import java.util.WeakHashMap;
  */
 public final class DamageCaps {
     private static final Set<ResourceLocation> REPORTED = new HashSet<>();
-    /** When the caps last held a capped boss's drop to 0 (game time). */
-    private static final Map<LivingEntity, Long> HELD = new WeakHashMap<>();
     /** While a boss's own script sets its health ({@link #uncapped}). */
     private static boolean scripted;
 
@@ -46,15 +42,6 @@ public final class DamageCaps {
         return scripted;
     }
 
-    /**
-     * The caps held a drop to 0 on this boss this tick or the one before. A blow held that way is no death and fires none; so a death event on a
-     * boss still above 0 health just after is its mod's own scripted death ({@code setHealth(0)} then {@code die}), which must not be held: marked
-     * dead but standing, it plays its death scene and is never gone (Paimon's, before {@link #uncapped}).
-     */
-    public static boolean heldDeath(LivingEntity boss) {
-        Long at = HELD.get(boss);
-        return at != null && boss.level().getGameTime() - at <= 1;
-    }
 
     /** What {@code boss} may lose from this drop, or {@code asked} unchanged if it is not capped / caps are off / the config is not loaded yet. */
     public static float limit(LivingEntity boss, float asked, DamageCapMath.Window window) {
@@ -68,7 +55,6 @@ public final class DamageCaps {
         }
         float health = boss.getHealth();
         float result = DamageCapMath.apply(health, asked, r.maxPerHit(), r.maxPerWindow(), r.window() ? r.windowTicks() : 0, window, boss.level().getGameTime());
-        if (asked <= 0 && result > 0) HELD.put(boss, boss.level().getGameTime());
         if (result > asked && REPORTED.add(key)) {
             GroidCinematics.LOG.info("[caps] {}: a blow of {} was held to {} (first time this session; limits {} per hit, {} per {} ticks)",
                     r.name(), Math.round(health - asked), Math.round(health - result), Math.round(r.maxPerHit()), Math.round(r.maxPerWindow()), r.windowTicks());

@@ -5044,6 +5044,7 @@
 1	[bosses] {} vanished with {} hp and no next form: the fight is dropped
 1	[bosses] {} was removed mid-fight ({}): the fight is dropped
 1	[bosses] {} was removed with {} hp: not a kill, looking for its next form
+1	[bosses] {} was told to die with {} hp left ({}): refused
 1	[caps] {} could not be read ({}): the caps in force stay as they were
 1	[caps] {} could not be written: {}
 1	[caps] {}: a blow of {} was held to {} (first time this session; limits {} per hit, {} per {} ticks)

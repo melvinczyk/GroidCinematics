@@ -199,7 +199,7 @@ public final class IgnisDirector {
             }
             if (inScene(ignis)) continue;
             if (ignis.isDeadOrDying()) {
-                if (ignis.deathTime <= 3 && !done(ignis, "death")) startDeath(level, ignis);
+                if (ignis.deathTime <= 3 && com.groid.cinematics.boss.BossFights.fell(ignis) && !done(ignis, "death")) startDeath(level, ignis);
                 continue;
             }
             if (ignis.getAnimation() == Ignis_Entity.PHASE_2 && ignis.getAnimationTick() <= 3 && !done(ignis, "soul")) {
