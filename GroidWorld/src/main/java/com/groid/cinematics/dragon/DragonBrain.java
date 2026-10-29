@@ -86,6 +86,9 @@ public final class DragonBrain {
     private long flinchAt;
     private int idleIn = 120;
     private int rangedIn = 200;
+    /** Walking after someone: where it was a few seconds ago, and for how long it has walked since (to notice it is stuck). */
+    @Nullable private Vec3 walkedFrom;
+    private int walkT;
     private boolean lastStandShown;
     /** Damage taken in the current window (a latch broken). */
     float windowDamage;
@@ -119,13 +122,7 @@ public final class DragonBrain {
         if (BRAINS.containsKey(d) || d.isDeadOrDying()) return;
         DragonBrain b = new DragonBrain(d, level);
         BRAINS.put(d, b);
-        var hp = d.getAttribute(Attributes.MAX_HEALTH);
-        double want = CineConfig.DRAGON_HEALTH.get();
-        if (hp != null && hp.getBaseValue() != want) {
-            float share = d.getHealth() / d.getMaxHealth();
-            hp.setBaseValue(want);
-            d.setHealth((float) (b.stage == Stage.ASLEEP ? want : want * share));
-        }
+        b.ownStats();
         d.setMaxUpStep(2.5F);
         if (b.stage == Stage.ASLEEP) b.settle();
         else b.grounded = b.phase != AIR;
@@ -136,6 +133,37 @@ public final class DragonBrain {
         }
         d.getPhaseManager().setPhase(DragonPhase.PHASE);
         GroidCinematics.LOG.info("[dragon] adopted {} ({}, phase {}), home {}", d.getId(), b.stage, b.phase, b.home);
+    }
+
+    /**
+     * Its numbers are ours: {@code dragon_health}, no armor, and none of the pack's boss layers (Auto Leveling's bonus, AttributeSetter,
+     * Multiplayer Boss Fight's scaling, the permanent Resistance III and Regeneration II), which made it a 120,000 hp wall. Checked every
+     * second, since those mods put theirs back when it loads. Its share of health is kept.
+     */
+    public void ownStats() {
+        boolean changed = false;
+        float share = dragon.getMaxHealth() > 0 ? dragon.getHealth() / dragon.getMaxHealth() : 1;
+        for (var a : List.of(Attributes.MAX_HEALTH, Attributes.ARMOR, Attributes.ARMOR_TOUGHNESS)) {
+            var inst = dragon.getAttribute(a);
+            if (inst == null) continue;
+            double want = a == Attributes.MAX_HEALTH ? CineConfig.DRAGON_HEALTH.get() : a.getDefaultValue();
+            if (inst.getBaseValue() != want || !inst.getModifiers().isEmpty()) {
+                inst.removeModifiers();
+                inst.setBaseValue(want);
+                changed = true;
+            }
+        }
+        for (var fx : List.copyOf(dragon.getActiveEffects())) {
+            if (fx.getEffect().isBeneficial()) {
+                dragon.removeEffect(fx.getEffect());
+                changed = true;
+            }
+        }
+        if (dragon.getAbsorptionAmount() > 0) dragon.setAbsorptionAmount(0);
+        if (changed) {
+            float hp = stage == Stage.ASLEEP ? dragon.getMaxHealth() : Math.max(1, dragon.getMaxHealth() * share);
+            com.groid.cinematics.boss.BossFights.quietly(() -> com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> dragon.setHealth(hp)));
+        }
     }
 
     static void forget(EnderDragon d) {
@@ -177,6 +205,7 @@ public final class DragonBrain {
     /** The phase's server tick (the game calls it inside the dragon's own aiStep). */
     void tick() {
         age++;
+        if (age % 20 == 0) ownStats();
         crystals.tick();
         light.tick();
         dragon.noPhysics = !grounded;
@@ -245,8 +274,7 @@ public final class DragonBrain {
                 anim("roar", 0.7F);
             }
         }
-        // bbv: it heals while its crystals stand guard (phases 1 and 2), and roars now and then whatever it is doing
-        if (phase != FINAL && dragon.getHealth() < dragon.getMaxHealth() && level.getGameTime() - lastHurt > 60) dragon.heal(1F);
+        // it roars now and then whatever it is doing (its crystals heal it the game's way; bbv's own heal, 20 hp a second, is gone)
         if (--roarIn <= 0) {
             roarIn = 670 + level.random.nextInt(300);
             if (move == null || move.quietRoarOk()) {
@@ -349,6 +377,16 @@ public final class DragonBrain {
             sound(SoundEvents.ENDER_DRAGON_GROWL, 3F, 0.4F);
         }
         walk(p.position(), walkSpeed());
+        // stuck (against the tower, a pillar, a ledge): it leaps to them rather than walking in place
+        if (++walkT >= 100) {
+            if (walkedFrom != null && pos().distanceTo(walkedFrom) < 3 && d > 24) {
+                GroidCinematics.LOG.info("[dragon] stuck at {}: leaping to {}", BlockPos.containing(pos()).toShortString(), p.getGameProfile().getName());
+                start(new DragonMoves.Leap(this, p));
+                return;
+            }
+            walkT = 0;
+            walkedFrom = pos();
+        }
     }
 
     double walkSpeed() {
@@ -414,8 +452,8 @@ public final class DragonBrain {
             return 0;
         }
         if (move != null) amount *= move.damageTaken();
-        int alive = crystals.alive();
-        if (alive > 0) amount *= Math.max(0.3F, 1F - 0.07F * alive);
+        // every blow lands: one dragon fought by a party, not one blow per half second (the damage cap still holds it to 320 a second)
+        dragon.invulnerableTime = 0;
         // until its crystals are all down it cannot be brought below half health
         if (phase != FINAL) {
             float floor = dragon.getMaxHealth() * 0.5F;
@@ -466,6 +504,8 @@ public final class DragonBrain {
         DragonMoves.Move old = move;
         move = m;
         windowDamage = 0;
+        walkT = 0;
+        walkedFrom = null;
         if (old != null && old != m) {
             old.cancel();
             light.beamOff();

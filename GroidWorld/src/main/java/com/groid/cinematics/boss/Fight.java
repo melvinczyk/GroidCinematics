@@ -24,6 +24,8 @@ public final class Fight {
         public int blows, deaths;
         /** Live only: the game tick of their last blow, so a blow that takes health off in two steps counts once. */
         transient long lastTick = -1;
+        /** Live only: when they last died (ms, 0: not lately), so a fighter on the way back keeps the fight. */
+        transient long diedAt;
 
         public Hit(UUID id, String name) {
             this.id = id;
@@ -44,8 +46,10 @@ public final class Fight {
     /** Read from the old KubeJS log, whose clock and damage counts are not to be trusted the way this mod's are. */
     public boolean legacy;
     public final List<Hit> hits = new ArrayList<>();
-    /** Live only: the last time a player hurt it, and since when every fighter has been away (0: someone is here). */
+    /** Live only: the last time a player fought it, and since when everyone has been away (0: someone is here). */
     public long lastHit, goneSince;
+    /** Where the fight started (null: not known yet): a player there is still in it, wherever the boss has flown or teleported. */
+    @Nullable public net.minecraft.world.phys.Vec3 anchor;
     /** Live only: changed since it was last written onto the boss. */
     transient boolean dirty;
 
@@ -98,6 +102,11 @@ public final class Fight {
         t.putFloat("max", maxHealth);
         t.putDouble("env", env);
         t.putDouble("healed", healed);
+        if (anchor != null) {
+            t.putDouble("ax", anchor.x);
+            t.putDouble("ay", anchor.y);
+            t.putDouble("az", anchor.z);
+        }
         ListTag l = new ListTag();
         for (Hit h : hits) {
             CompoundTag c = new CompoundTag();
@@ -118,6 +127,7 @@ public final class Fight {
         f.maxHealth = t.getFloat("max");
         f.env = t.getDouble("env");
         f.healed = t.getDouble("healed");
+        if (t.contains("ax")) f.anchor = new net.minecraft.world.phys.Vec3(t.getDouble("ax"), t.getDouble("ay"), t.getDouble("az"));
         for (Tag x : t.getList("hits", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) x;
             Hit h = new Hit(c.getUUID("id"), c.getString("name"));

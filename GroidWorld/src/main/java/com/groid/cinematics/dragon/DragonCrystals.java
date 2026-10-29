@@ -20,17 +20,13 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The pillars' crystals. Each is warded (it cannot be hurt, and throws back anyone who climbs to it) until its pillar's sigil, a ring on
- * the ground at the pillar's foot facing the portal, is held: stand in it until the ring closes (the dragon comes for whoever does). The
- * ward then falls for 20 seconds. The shorter pillars' sigils answer from the start, the taller ones' from the second phase. A destroyed
- * crystal regrows (the dragon latches onto its pillar and breathes it back) unless its sigil is held once more, which seals it for good.
- * Each crystal still standing takes 7% off every blow the dragon is dealt (at most 70%). Every new phase brings the wards back.
+ * The pillars' crystals: plain crystals, broken the game's way (an arrow, a blow), healing the dragon the game's way while they stand. Each
+ * standing crystal is a turret, and the dragon comes for whoever breaks one. Every crystal down brings it to the ground for good. (The
+ * wards, the sigils that opened them and the crystals regrowing are gone: in the first fight nobody found the sigils, so the crystals could
+ * not be broken and the fight never got past the air.)
  */
 final class DragonCrystals {
     private static final Vector3f OPEN = new Vector3f(0.75F, 0.3F, 1F);
-    private static final Vector3f SHUT = new Vector3f(0.3F, 0.28F, 0.35F);
-    private static final Vector3f DONE = new Vector3f(0.95F, 0.95F, 1F);
-    private static final int EXPOSED = 400;
     private static final int REGROW = 900;
 
     static final class Pillar {
@@ -120,12 +116,6 @@ final class DragonCrystals {
         return n;
     }
 
-    /** Whether its sigil answers now: in the air phase, the shorter pillars at once, the taller ones after the middle breath. */
-    private boolean open(Pillar p) {
-        if (b.stage != DragonBrain.Stage.FIGHT || b.phase != DragonBrain.AIR || p.latching) return false;
-        return p.tier == 1 || b.middleDone;
-    }
-
     boolean scanned() {
         return scanned;
     }
@@ -160,39 +150,8 @@ final class DragonCrystals {
         for (Pillar p : pillars) {
             EndCrystal c = crystal(p);
             if (c != null) {
-                boolean warded = p.exposed <= 0;
-                c.setInvulnerable(warded);
-                if (p.exposed > 0 && --p.exposed == 0) {
-                    b.sound(p.top, SoundEvents.BEACON_ACTIVATE, 3F, 1.4F);
-                    p.hold = 0;
-                }
-                if (warded) {
-                    ward(p);
-                    turret(p, c, now);
-                }
-                else if (now % 4 == 0) b.particles(ParticleTypes.ELECTRIC_SPARK, p.top.add(0, 1, 0), 3, 1.2, 0.05);
-            }
-            sigil(p, c, now);
-        }
-    }
-
-    /** The ward: a shell of light round the crystal, and anyone up on the pillar thrown off it. */
-    private void ward(Pillar p) {
-        long now = b.level.getGameTime();
-        if (now % 3 == 0) {
-            DustParticleOptions dust = new DustParticleOptions(OPEN, 1.4F);
-            for (int i = 0; i < 6; i++) {
-                double a = b.level.random.nextDouble() * Math.PI * 2, u = b.level.random.nextDouble() * 2 - 1;
-                double r = Math.sqrt(1 - u * u) * 2.4;
-                b.level.sendParticles(dust, p.top.x + Math.cos(a) * r, p.top.y + 1 + u * 2.4, p.top.z + Math.sin(a) * r, 1, 0, 0, 0, 0);
-            }
-        }
-        if (now % 30 == 0) {
-            for (Player pl : b.near(p.top, 6)) {
-                Vec3 out = pl.position().subtract(p.top).multiply(1, 0, 1).normalize();
-                if (out.lengthSqr() < 1e-4) out = new Vec3(1, 0, 0);
-                b.hit(pl, 6, out.scale(1.8).add(0, 0.6, 0));
-                b.sound(p.top, SoundEvents.AMETHYST_BLOCK_RESONATE, 3F, 0.5F);
+                if (c.isInvulnerable()) c.setInvulnerable(false);
+                turret(p, c, now);
             }
         }
     }
@@ -244,64 +203,14 @@ final class DragonCrystals {
         }
     }
 
-    private void sigil(Pillar p, @Nullable EndCrystal c, long now) {
-        boolean wantsHold = c != null ? p.exposed <= 0 : !p.sealed;
-        if (!wantsHold) {
-            if (c == null && p.sealed && now % 20 == 0) b.ring(p.sigil, 2.5, 1, DONE, 1F);
-            return;
-        }
-        boolean open = open(p);
-        if (now % 5 == 0) b.ring(p.sigil, 2.5, 1, open ? OPEN : SHUT, 1F);
-        if (!open) {
-            p.hold = 0;
-            return;
-        }
-        Player holder = null;
-        for (Player pl : b.near(p.sigil, 2.6)) {
-            if (Math.abs(pl.getY() - p.sigil.y) < 3) {
-                holder = pl;
-                break;
-            }
-        }
-        int need = c == null ? 60 : b.phase == 3 ? 70 : b.phase == 2 ? 85 : 100;
-        if (holder == null) {
-            p.hold = Math.max(0, p.hold - 2);
-            return;
-        }
-        if (p.hold == 0 && now - p.defendedAt > 200) {
-            p.defendedAt = now;
-            b.defend(holder);
-        }
-        p.hold++;
-        float k = (float) p.hold / need;
-        if (now % 2 == 0) b.ring(p.sigil, 2.5 * (1 - k) + 0.3, 1, DONE, 1.3F);
-        if (p.hold % 20 == 0) b.sound(p.sigil, SoundEvents.NOTE_BLOCK_CHIME.value(), 2F, 0.5F + k * 1.4F);
-        if (p.hold < need) return;
-        p.hold = 0;
-        if (c != null) {
-            p.exposed = EXPOSED;
-            c.setInvulnerable(false);
-            b.sound(p.top, SoundEvents.GLASS_BREAK, 4F, 0.6F);
-            b.sound(p.sigil, SoundEvents.BEACON_DEACTIVATE, 3F, 1F);
-            b.particles(ParticleTypes.END_ROD, p.top.add(0, 1, 0), 40, 2, 0.15);
-        } else {
-            p.sealed = true;
-            b.sound(p.sigil, SoundEvents.END_PORTAL_FRAME_FILL, 3F, 0.6F);
-            b.particles(ParticleTypes.END_ROD, p.sigil.add(0, 0.5, 0), 30, 1.5, 0.08);
-        }
-    }
-
     void destroyed(EndCrystal crystal, @Nullable Player by) {
         for (Pillar p : pillars) if (crystal.getUUID().equals(p.crystal)) died(p);
+        if (by != null) b.defend(by);
     }
 
-    /** A dead, unsealed crystal whose time to regrow has come (and nothing is already regrowing it). */
+    /** Crystals no longer regrow (a broken one stays broken): never. */
     @Nullable
     Pillar regrowDue() {
-        long now = b.level.getGameTime();
-        for (Pillar p : pillars) {
-            if (p.crystal == null && !p.sealed && !p.latching && p.diedAt >= 0 && now - p.diedAt > REGROW) return p;
-        }
         return null;
     }
 
@@ -311,7 +220,6 @@ final class DragonCrystals {
         if (b.level.getBlockState(base).isAir()) b.level.setBlockAndUpdate(base, Blocks.BEDROCK.defaultBlockState());
         EndCrystal c = new EndCrystal(b.level, p.top.x, p.top.y, p.top.z);
         c.setShowBottom(true);
-        c.setInvulnerable(true);
         b.level.addFreshEntity(c);
         p.crystal = c.getUUID();
         p.diedAt = -1;

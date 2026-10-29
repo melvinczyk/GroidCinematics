@@ -29,8 +29,11 @@ calls `BossFights.health`), after armor and the caps, so the bosses whose mods s
 the player who hit the boss that tick or the one before (melee, arrows, pets, their fire), else to the world if something hurt it. The
 fight rides on the boss's own saved data, so it survives the chunk unloading and a restart.
 
-**Abandoned** (`BossFights.abandon`): no player has hurt the boss for `abandonMinutes` (5), or every fighter has been dead, offline or
-more than `awayBlocks` (96) away or in another dimension for `goneSeconds` (30). The fight is logged as abandoned (it counts for nobody),
+**Abandoned** (`BossFights.abandon`): nobody has been near it for `goneSeconds` (30): no living player within `awayBlocks` (96) of the boss
+or of where the fight started (so a boss that flies or teleports off keeps its fight), and no fighter who died in the last
+`deathGraceSeconds` (300: a wipe and the run back never abandon it). Or nobody has fought it for `abandonMinutes` (5) and no fighter is
+beside it; fighting is any blow or shot at the boss or its end crystals, damaging or not, and the boss hitting a fighter (2026-10-29: hurt
+health alone abandoned a 4-player dragon fight twice in 10 minutes). The clocks stand still while a scene plays for anyone there. The fight is logged as abandoned (it counts for nobody),
 the boss is put back with full health and the pack's stats (`BossFix.restore`: AttributeSetter, Auto Leveling, the permanent potion
 effects, every effect the fight put on it gone, no target; a boss with its own reset uses `BossReset`), and every fighter online sees a red
 **Fight Abandoned** title. A boss that unloads mid-fight is checked when it loads again.

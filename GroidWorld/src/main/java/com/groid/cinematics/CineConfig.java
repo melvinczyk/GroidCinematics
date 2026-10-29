@@ -11,7 +11,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue HELVAR_FACE;
     public static final ForgeConfigSpec.BooleanValue SOLO_HUD;
     public static final ForgeConfigSpec.ConfigValue<String> BOSS_DIR;
-    public static final ForgeConfigSpec.IntValue ABANDON_MINUTES, GONE_SECONDS, AWAY_BLOCKS;
+    public static final ForgeConfigSpec.IntValue ABANDON_MINUTES, GONE_SECONDS, AWAY_BLOCKS, DEATH_GRACE_SECONDS;
     public static final ForgeConfigSpec.EnumValue<com.groid.cinematics.boss.BossLedger.LegacyTimes> LEGACY_TIMES;
     public static final ForgeConfigSpec.BooleanValue FIGHT_RESULTS;
     public static final ForgeConfigSpec.DoubleValue BANNER_CHANCE;
@@ -338,12 +338,14 @@ public final class CineConfig {
         SOLO_HUD = b.comment("Near a boss someone has soloed, show \"Soloed by\" with their faces and names top left.").define("soloHud", true);
         BOSS_DIR = b.comment("Where the boss ledger is kept, relative to the game directory: fights.json (every fight) and stats.json (kills, records, badges, ranks; what the website reads). The first start without it reads the old KubeJS files (kubejs/exported/boss_fights.json and boss_kills.json) once.")
                 .define("bossDataDir", "groid");
-        ABANDON_MINUTES = b.comment("A boss fight is abandoned when no player has fought the boss (hurt it, struck or shot at it or its end crystals, or been hit by it) for this many minutes: the boss heals to full and its fighters see Fight Abandoned.")
+        ABANDON_MINUTES = b.comment("A boss fight is abandoned when no player has fought the boss (hurt it, struck or shot at it or its end crystals, or been hit by it) for this many minutes and no fighter is near it: the boss heals to full and its fighters see Fight Abandoned. A fight with a fighter beside the boss is never abandoned this way.")
                 .defineInRange("abandonMinutes", 5, 1, 120);
-        GONE_SECONDS = b.comment("A boss fight is also abandoned when every fighter has been dead, offline or out of range for this many seconds.")
+        GONE_SECONDS = b.comment("A boss fight is also abandoned when nobody has been near the boss or where the fight started for this many seconds (a fighter who died lately counts as on the way back).")
                 .defineInRange("goneSeconds", 30, 5, 600);
-        AWAY_BLOCKS = b.comment("How far from the boss (or in another dimension) a fighter counts as gone.")
+        AWAY_BLOCKS = b.comment("How far from the boss and from where the fight started (or in another dimension) a player counts as gone.")
                 .defineInRange("awayBlocks", 96, 16, 1024);
+        DEATH_GRACE_SECONDS = b.comment("A fighter who died counts as still in the fight for this many seconds, so a wipe and the run back never abandon it.")
+                .defineInRange("deathGraceSeconds", 300, 0, 3600);
         LEGACY_TIMES = b.comment("Which fight times from the old KubeJS log count toward bests and records (and so the score): ALL, PLAUSIBLE (fights that account for at least half the boss's health and lasted 3 s or more; that log missed much of many fights) or NONE. Kills, assists and first blood always count.")
                 .defineEnum("legacyTimes", com.groid.cinematics.boss.BossLedger.LegacyTimes.PLAUSIBLE);
         FIGHT_RESULTS = b.comment("After a boss dies (and its cutscenes end), tell each fighter their fight time, their damage share when two or more fought, and \"Soloed\" for a solo.")
