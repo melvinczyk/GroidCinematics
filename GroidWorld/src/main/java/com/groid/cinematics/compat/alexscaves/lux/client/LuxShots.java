@@ -156,4 +156,47 @@ public final class LuxShots {
         }
         GroidCinematics.LOG.info("[autoshot] lux moves filmed");
     }
+
+    /** Close up: the player stands at its foot and does nothing; it should swat or stomp, and a stomp stuns. */
+    public static void reactPlan() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "time set noon");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (Y + 1) + " " + Z);
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
+            AutoShot.cmd(p, "fill " + (X - 40) + " " + Y + " " + (Z - 40) + " " + (X + 40) + " " + Y + " " + (Z + 40) + " minecraft:basalt");
+            for (int y = Y + 1; y <= Y + 30; y += 4)
+                AutoShot.cmd(p, "fill " + (X - 40) + " " + y + " " + (Z - 40) + " " + (X + 40) + " " + (y + 3) + " " + (Z + 40) + " minecraft:air");
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "summon alexscaves:luxtructosaurus " + X + ".5 " + (Y + 1) + " " + Z + ".5");
+            return true;
+        });
+        AutoShot.waitScene("lux_wake");
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "attribute @s minecraft:generic.max_health base set 4000");
+            AutoShot.cmd(p, "effect give @s minecraft:instant_health 1 10 true");
+            AutoShot.cmd(p, "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 9) + ".5 180 10");
+            return true;
+        });
+        for (int i = 0; i < 16; i++) {
+            final String name = "luxreact_" + String.format("%02d", i);
+            AutoShot.wait(12);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, name);
+                return true;
+            });
+        }
+        GroidCinematics.LOG.info("[autoshot] lux react filmed");
+    }
 }

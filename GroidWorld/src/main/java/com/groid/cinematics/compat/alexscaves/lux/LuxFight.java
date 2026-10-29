@@ -60,6 +60,10 @@ public final class LuxFight {
     private static final float BITE_MORE = 0.3F;
     private static final int BITES_MAX = 6;
     private static final String BURN = "GroidLuxBurn";
+    /** The magma's fire is red (dust), not the orange of ordinary flame. */
+    private static final net.minecraft.core.particles.DustParticleOptions RED = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.85F, 0.03F, 0.02F), 1.7F);
+    private static final String STUN = "GroidLuxStun";
+    private static final int STUN_TICKS = 80;
     private static final UUID RAGE_SPEED = UUID.fromString("5b0e7a3c-6f1d-4c52-9a0e-1f7d3c2b8a01");
     private static final UUID RAGE_HIT = UUID.fromString("5b0e7a3c-6f1d-4c52-9a0e-1f7d3c2b8a02");
     private static final double RANGE = 48;
@@ -72,6 +76,7 @@ public final class LuxFight {
     private static final class State {
         final List<Task> tasks = new ArrayList<>();
         long next;
+        long reactAt;
         int last = -1;
     }
 
@@ -95,9 +100,8 @@ public final class LuxFight {
         d.putInt(BURN, n);
         ServerLevel level = p.serverLevel();
         trueHurt(p, level.damageSources().magic(), BITE + BITE_MORE * (n - 1));
-        p.setSecondsOnFire(4);
-        level.sendParticles(ParticleTypes.FLAME, p.getX(), p.getY() + 0.4, p.getZ(), 6, 0.3, 0.3, 0.3, 0.04);
-        level.sendParticles(ACParticleRegistry.TEPHRA_FLAME.get(), p.getX(), p.getY() + 0.2, p.getZ(), 2, 0.3, 0.2, 0.3, 0.02);
+        level.sendParticles(RED, p.getX(), p.getY() + 0.4, p.getZ(), 6, 0.3, 0.3, 0.3, 0.04);
+        level.sendParticles(RED, p.getX(), p.getY() + 0.2, p.getZ(), 2, 0.3, 0.2, 0.3, 0.02);
         if (n % 2 == 1) level.playSound(null, p.blockPosition(), SoundEvents.LAVA_EXTINGUISH, SoundSource.HOSTILE, 0.6F, 0.7F + 0.1F * n);
     }
 
@@ -156,6 +160,8 @@ public final class LuxFight {
             var a = m.getAnimation();
             if (LuxDirector.busy(m) || a == LuxtructosaurusEntity.ANIMATION_SUMMON || a == LuxtructosaurusEntity.ANIMATION_ROAR
                     || a == LuxtructosaurusEntity.ANIMATION_EPIC_DEATH) continue;
+            stompStun(level, m, a);
+            if (react(level, m, s, a, now)) continue;
             if (now < s.next || a != IAnimatedEntity.NO_ANIMATION || !m.onGround()) continue;
             List<ServerPlayer> ps = players(level, m);
             if (ps.isEmpty()) continue;
@@ -197,6 +203,105 @@ public final class LuxFight {
     }
 
     static final String[] MOVES = {"ash_rain", "fissure_ring", "magma_surge", "ember_brand", "meteors", "tail_sweep", "kick", "geysers", "flood"};
+
+
+    // ------------------------------------------------------------------ up close, and the stun
+
+    /** A stomp that lands stuns whoever is under it (the mod's own stomp, ours, and the Fissure Ring's alike). */
+    private static void stompStun(ServerLevel level, LuxtructosaurusEntity m, Animation a) {
+        if (a != LuxtructosaurusEntity.ANIMATION_STOMP) return;
+        int t = m.getAnimationTick();
+        if (t < 28 || t > 32) return;
+        Vec3 c = m.position();
+        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(c, c).inflate(11, 4, 11),
+                p -> p.isAlive() && !p.isCreative() && !p.isSpectator() && p.position().subtract(c).horizontalDistance() <= 11)) stun(level, p);
+    }
+
+    /** Four seconds in which they cannot move, jump, mine or strike. */
+    private static void stun(ServerLevel level, ServerPlayer p) {
+        long until = level.getGameTime() + STUN_TICKS;
+        if (p.getPersistentData().getLong(STUN) >= until - 5) return;
+        p.getPersistentData().putLong(STUN, until);
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STUN_TICKS, 6, false, false));
+        p.addEffect(new MobEffectInstance(MobEffects.JUMP, STUN_TICKS, 128, false, false));
+        p.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, STUN_TICKS, 4, false, false));
+        p.stopUsingItem();
+        level.playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1F, 0.6F);
+    }
+
+    private static boolean stunned(net.minecraft.world.entity.player.Player p) {
+        return p.getPersistentData().getLong(STUN) > p.level().getGameTime();
+    }
+
+    @SubscribeEvent
+    public static void onStunnedTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p) || !stunned(p)) return;
+        Vec3 v = p.getDeltaMovement();
+        p.setDeltaMovement(0, Math.min(0, v.y), 0);
+        p.hurtMarked = true;
+        if (p.tickCount % 4 == 0)
+            p.serverLevel().sendParticles(ParticleTypes.CRIT, p.getX(), p.getY() + p.getBbHeight() + 0.3, p.getZ(), 4, 0.3, 0.1, 0.3, 0.05);
+    }
+
+    @SubscribeEvent
+    public static void onStunnedStrike(net.minecraftforge.event.entity.player.AttackEntityEvent event) {
+        if (stunned(event.getEntity())) event.setCanceled(true);
+    }
+
+    /**
+     * Stand next to it and it answers: from behind, its tail; from in front or beside, a stomp when you are under it, else a kick. It does not wait
+     * for its next move; it only needs to be standing free (no animation playing).
+     */
+    private static boolean react(ServerLevel level, LuxtructosaurusEntity m, State s, Animation a, long now) {
+        if (a != IAnimatedEntity.NO_ANIMATION || !m.onGround() || now < s.reactAt) return false;
+        Vec3 c = m.position();
+        ServerPlayer near = null;
+        for (ServerPlayer p : players(level, m)) {
+            if (!m.getBoundingBox().inflate(6, 4, 6).intersects(p.getBoundingBox())) continue;
+            if (near == null || p.distanceToSqr(m) < near.distanceToSqr(m)) near = p;
+        }
+        if (near == null) return false;
+        boolean mad = enraged(m);
+        Vec3 f = facing(m);
+        Vec3 rel = near.position().subtract(c).multiply(1, 0, 1);
+        double dot = rel.lengthSqr() < 1e-4 ? 1 : rel.normalize().dot(f);
+        s.reactAt = now + (mad ? 25 : 40);
+        s.next = Math.max(s.next, now + 45);
+        if (dot < -0.3) {
+            play(m, level.random.nextBoolean() ? LuxtructosaurusEntity.ANIMATION_LEFT_WHIP : LuxtructosaurusEntity.ANIMATION_RIGHT_WHIP);
+            sound(level, m.blockPosition(), ACSoundRegistry.LUXTRUCTOSAURUS_TAIL, 3F, 1F);
+            at(s, now + 14, () -> swat(level, m, c, f.scale(-1), 18, 0.2, mad ? 16F : 12F, 1.6));
+        } else if (rel.length() < 11 && level.random.nextFloat() < 0.55F) {
+            play(m, LuxtructosaurusEntity.ANIMATION_STOMP);
+            sound(level, m.blockPosition(), ACSoundRegistry.LUXTRUCTOSAURUS_ATTACK_STOMP, 3F, 1F);
+            at(s, now + 30, () -> {
+                Powers.shake(level, c, 18, 0.9F, 14);
+                for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(c, c).inflate(11, 4, 11),
+                        p -> p.isAlive() && !p.isCreative() && !p.isSpectator() && p.position().subtract(c).horizontalDistance() <= 11)) {
+                    hurt(level, m, p, mad ? 16F : 12F);
+                    stun(level, p);
+                }
+            });
+        } else {
+            play(m, level.random.nextBoolean() ? LuxtructosaurusEntity.ANIMATION_LEFT_KICK : LuxtructosaurusEntity.ANIMATION_RIGHT_KICK);
+            sound(level, m.blockPosition(), ACSoundRegistry.LUXTRUCTOSAURUS_KICK, 3F, 1F);
+            at(s, now + 8, () -> swat(level, m, c, f, 14, 0.5, mad ? 16F : 12F, 1.5));
+        }
+        return true;
+    }
+
+    /** What stands in the half-plane arc ahead of {@code dir} within {@code reach} (and {@code cos} of it) is struck and thrown. */
+    private static void swat(ServerLevel level, LuxtructosaurusEntity m, Vec3 c, Vec3 dir, double reach, double cos, float dmg, double push) {
+        for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(reach, 5, reach),
+                v -> v.isAlive() && !(v instanceof LuxtructosaurusEntity) && !(v instanceof ServerPlayer p && (p.isCreative() || p.isSpectator())))) {
+            Vec3 rel = v.position().subtract(c).multiply(1, 0, 1);
+            if (rel.length() > reach || rel.lengthSqr() < 1e-4 || rel.normalize().dot(dir) < cos) continue;
+            hurt(level, m, v, dmg);
+            Vec3 out = rel.normalize().scale(push);
+            v.setDeltaMovement(v.getDeltaMovement().add(out.x, 0.6, out.z));
+            v.hurtMarked = true;
+        }
+    }
 
     @SubscribeEvent
     public static void onStopping(ServerStoppingEvent event) {
@@ -293,7 +398,6 @@ public final class LuxFight {
                     if (Math.abs(d - rad) <= 1.6 && p.getY() - c.y < 0.9) {
                         hit.add(p.getUUID());
                         hurt(level, m, p, mad ? 14F : 10F);
-                        p.setSecondsOnFire(4);
                         Vec3 away = p.position().subtract(c).multiply(1, 0, 1).normalize().scale(0.7);
                         p.setDeltaMovement(p.getDeltaMovement().add(away.x, 0.6, away.z));
                         p.hurtMarked = true;
@@ -365,7 +469,7 @@ public final class LuxFight {
                 long tt = t;
                 at(s, t, () -> {
                     if (!p.isAlive()) return;
-                    level.sendParticles(ACParticleRegistry.TEPHRA_FLAME.get(), p.getX(), p.getY() + 1, p.getZ(), 6, 0.3, 0.6, 0.3, 0.02);
+                    level.sendParticles(RED, p.getX(), p.getY() + 1, p.getZ(), 6, 0.3, 0.6, 0.3, 0.02);
                     ring(level, p.position(), 5 - 4.0 * (tt - now) / 80.0, ACParticleRegistry.TEPHRA_SMALL.get());
                     if ((tt - now) % 20 == 0) sound(level, p.blockPosition(), ACSoundRegistry.TEPHRA_WHISTLE, 1.5F, 0.6F + (tt - now) / 80F);
                 });
@@ -379,7 +483,6 @@ public final class LuxFight {
                 for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(5, 3, 5),
                         v -> v.isAlive() && !(v instanceof LuxtructosaurusEntity) && v.position().subtract(c).horizontalDistance() <= 5)) {
                     hurt(level, m, v, v == p ? 8F : 14F);        // the bearer takes less; the ones stood beside them take the blast
-                    v.setSecondsOnFire(6);
                 }
             });
         }
@@ -421,10 +524,10 @@ public final class LuxFight {
             double k = (t + 1) / (double) METEOR_FALL;
             Vec3 at = sky.lerp(land, k * k);
             at(s, start + t, () -> {
-                ring(level, land, 6 * (1 - k) + 1.5, ParticleTypes.FLAME);
+                ring(level, land, 6 * (1 - k) + 1.5, RED);
                 ring(level, land, 5.5, ACParticleRegistry.TEPHRA_SMALL.get());
                 level.sendParticles(ACParticleRegistry.TEPHRA.get(), at.x, at.y, at.z, 4, 0.5, 0.5, 0.5, 0);
-                level.sendParticles(ACParticleRegistry.TEPHRA_FLAME.get(), at.x, at.y + 0.8, at.z, 10, 0.7, 0.9, 0.7, 0.03);
+                level.sendParticles(RED, at.x, at.y + 0.8, at.z, 10, 0.7, 0.9, 0.7, 0.03);
                 level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + 1.6, at.z, 5, 0.6, 0.7, 0.6, 0.01);
                 level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 2, 0.5, 0.5, 0.5, 0);
             });
@@ -436,7 +539,7 @@ public final class LuxFight {
             Powers.shake(level, land, 22, 1.2F, 30);
             level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, land.x, land.y + 0.5, land.z, 2, 0.6, 0.2, 0.6, 0);
             level.sendParticles(ParticleTypes.LAVA, land.x, land.y + 0.3, land.z, 30, 2, 0.4, 2, 0);
-            level.sendParticles(ParticleTypes.FLAME, land.x, land.y + 0.5, land.z, 80, 3, 0.6, 3, 0.15);
+            level.sendParticles(RED, land.x, land.y + 0.5, land.z, 80, 3, 0.6, 3, 0.15);
             level.sendParticles(ACParticleRegistry.MUSHROOM_CLOUD_EXPLOSION.get(), land.x, land.y + 0.5, land.z, 1, 0, 0, 0, 0);
             level.sendParticles(ACParticleRegistry.LUXTRUCTOSAURUS_ASH.get(), land.x, land.y + 2, land.z, 40, 3, 2, 3, 0.05);
             for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new AABB(land, land).inflate(6.5, 4, 6.5),
@@ -444,7 +547,6 @@ public final class LuxFight {
                 double d = v.position().subtract(land).horizontalDistance();
                 if (d > 6.5) continue;
                 hurt(level, m, v, (float) Math.max(10, 22 - d * 2));
-                v.setSecondsOnFire(6);
                 Vec3 out = v.position().subtract(land).multiply(1, 0, 1);
                 out = out.lengthSqr() < 1e-4 ? Vec3.ZERO : out.normalize().scale(1.1);
                 v.setDeltaMovement(v.getDeltaMovement().add(out.x, 0.9, out.z));
@@ -488,7 +590,6 @@ public final class LuxFight {
                 double d = rel.length();
                 if (d > reach + 1 || d < 0.5 || Math.abs(v.getY() - c.y) > 4 || Math.acos(Math.min(1, rel.normalize().dot(back))) > half) continue;
                 hurt(level, m, v, mad ? 20F : 16F);
-                v.setSecondsOnFire(3);
                 Vec3 out = rel.normalize().scale(1.5);
                 v.setDeltaMovement(v.getDeltaMovement().add(out.x, 0.55, out.z));
                 v.hurtMarked = true;
@@ -529,7 +630,6 @@ public final class LuxFight {
                     double along = rel.dot(d), side = Math.abs(rel.x * d.z - rel.z * d.x);
                     if (along < 2 || along > len || side > half || Math.abs(v.getY() - c.y) > 3.5 || !hit.add(v.getUUID())) continue;
                     hurt(level, m, v, mad ? 19F : 15F);
-                    v.setSecondsOnFire(3);
                     v.setDeltaMovement(v.getDeltaMovement().add(d.x * 1.7, 0.7, d.z * 1.7));
                     v.hurtMarked = true;
                 }
@@ -574,14 +674,13 @@ public final class LuxFight {
         sound(level, pos, ACSoundRegistry.TEPHRA_HIT, 2F, 0.7F);
         level.sendParticles(ParticleTypes.LAVA, at.x, at.y + 0.3, at.z, 14, 0.8, 0.3, 0.8, 0);
         for (int h = 0; h < 8; h++) {
-            level.sendParticles(ParticleTypes.FLAME, at.x, at.y + h, at.z, 8, 0.4, 0.3, 0.4, 0.04);
-            level.sendParticles(ACParticleRegistry.TEPHRA_FLAME.get(), at.x, at.y + h + 0.5, at.z, 3, 0.4, 0.3, 0.4, 0.03);
+            level.sendParticles(RED, at.x, at.y + h, at.z, 8, 0.4, 0.3, 0.4, 0.04);
+            level.sendParticles(RED, at.x, at.y + h + 0.5, at.z, 3, 0.4, 0.3, 0.4, 0.03);
         }
         level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + 8, at.z, 6, 0.6, 0.5, 0.6, 0.03);
         for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(2.4, 0, 2.4).expandTowards(0, 7, 0).expandTowards(0, -1, 0),
                 v -> v.isAlive() && !(v instanceof LuxtructosaurusEntity) && v.position().subtract(at).horizontalDistance() <= 2.4)) {
             hurt(level, m, v, mad ? 17F : 13F);
-            v.setSecondsOnFire(4);
             v.setDeltaMovement(v.getDeltaMovement().x, 1.1, v.getDeltaMovement().z);
             v.hurtMarked = true;
         }
@@ -612,7 +711,7 @@ public final class LuxFight {
             long tt = t;
             at(s, t, () -> {
                 ring(level, c, R, ACParticleRegistry.TEPHRA_SMALL.get());
-                ring(level, c, R, ParticleTypes.FLAME);
+                ring(level, c, R, RED);
                 for (Vec3 i : isles) {
                     ring(level, i, isle, ParticleTypes.SOUL_FIRE_FLAME);
                     ring(level, i, isle * 0.5, ParticleTypes.SOUL_FIRE_FLAME);
@@ -678,7 +777,7 @@ public final class LuxFight {
         int n = (int) Math.max(8, 2 * half * r / 1.6);
         for (int i = 0; i <= n; i++) {
             Vec3 e = turn(dir, -half + 2 * half * i / n);
-            level.sendParticles(ParticleTypes.FLAME, c.x + e.x * r, c.y + 0.15, c.z + e.z * r, 1, 0, 0.05, 0, 0.0);
+            level.sendParticles(RED, c.x + e.x * r, c.y + 0.15, c.z + e.z * r, 1, 0, 0.05, 0, 0.0);
         }
     }
 
@@ -690,7 +789,7 @@ public final class LuxFight {
                 level.sendParticles(ACParticleRegistry.TEPHRA_SMALL.get(), c.x + dir.x * d + side.x * half * sgn, c.y + 0.15, c.z + dir.z * d + side.z * half * sgn, 1, 0, 0.05, 0, 0.0);
         }
         for (double w = -half; w <= half; w += 0.8)
-            level.sendParticles(ParticleTypes.FLAME, c.x + dir.x * r + side.x * w, c.y + 0.15, c.z + dir.z * r + side.z * w, 1, 0, 0.05, 0, 0.0);
+            level.sendParticles(RED, c.x + dir.x * r + side.x * w, c.y + 0.15, c.z + dir.z * r + side.z * w, 1, 0, 0.05, 0, 0.0);
     }
 
     private static void ring(ServerLevel level, Vec3 c, double r, net.minecraft.core.particles.ParticleOptions type) {
