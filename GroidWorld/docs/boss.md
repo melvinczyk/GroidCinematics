@@ -300,6 +300,22 @@ so it never speaks: title card is always LUXTRUCTOSAURUS (big) with an epithet (
 The body is the mod's own (Citadel animations: SUMMON 120, ROAR 60, EPIC_DEATH 120). `LuxDirector` holds it at the first frame (no AI, unhurt,
 unseen for the wake) and lets go at `release`; at the end of the summon the server starts its ROAR. The scene's catalyst, fissures, lava
 fountains, shock rings, soul light and ash are ours (`LuxScript`); the red sky and fog are the mod's own eruption status while it lives.
+**The fight** (`LuxFight`, config-gated like the scenes): one move at a time, each drawn on the ground first, then a rest (75-110 ticks, 30-55 enraged;
+enraged is below half health: faster, harder, and the Flood joins). Moves, all built from the mod's own animations, particles, sounds and blocks (no models or textures of ours):
+
+| Move | What |
+|---|---|
+| Ash Rain, Fissure Ring, Magma Surge, Ember Brand | the originals (tephra, rolling shockwave, floor to magma, branded detonation) |
+| Meteor Fall (`meteors`) | roar; a marked, tightening ring then a streak from the sky on each player (2 waves, 3 enraged, the later ones led); blast 22-2d, leaves magma 5 s; breaks no block |
+| Tail Sweep (`tail_sweep`) | wedge behind it (150 degrees, 200 enraged) grows for 1.5 s, then the whip animation and a sweep; 16 / 20, thrown; in front is safe |
+| Hoof Kick (`kick`) | 26-block lane ahead, kick animation; 15 / 19, hurled; enraged: two lanes in a V |
+| Magma Geysers (`geysers`) | stomp; a line of vents toward each of the nearest 2 (3 enraged, 3 lines each) erupts in sequence; 13 / 17, each leaves magma 3.5 s |
+| Primal Flood (`flood`, enraged only) | roar; blue-fire islands (one near each player, one spare) ring the ground, then the floor within 22 blocks becomes magma for 5 s |
+
+**Primordial magma is true damage.** Standing on a glowing primal magma block (the fissures, Surge, craters, geysers, the Flood, the mod's own volcano) takes health
+every 5 ticks through `LuxFight.trueHurt` (health set directly, a lethal one through `hurt()` first so a totem can answer): 1.5, then +0.3 per bite in a row up to 3.0
+(6 to 12 HP/s). Armor, fire protection, Fire Resistance, Resistance, absorption and enchantments do nothing. The Bone King's armor set does not stop it either.
+Dev: `/groid lux move <ash_rain|fissure_ring|magma_surge|ember_brand|meteors|tail_sweep|kick|geysers|flood>` runs one move now (a player must be near it).
 Dev: `/groid lux wake|rage|death`, `./gradlew runClient -Pautoshot=lux` (deep-flat world `lux_flat`; delete `run/saves/lux_flat` to reset).
 Build jars `alexscaves-2.0.2` and `citadel-2.6.3-1.20.1` go in `libs/` (gitignored).
 

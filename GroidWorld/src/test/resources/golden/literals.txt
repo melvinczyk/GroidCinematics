@@ -2241,6 +2241,7 @@
 7	GroidKeptBy
 2	GroidKeptUntil
 1	GroidLedgerDream
+1	GroidLuxBurn
 1	GroidLuxMove
 1	GroidNamelessFloat
 1	GroidNamelessMad
@@ -4469,6 +4470,7 @@
 1	Understood. You handle your own health %s. I'm still here if you yell.
 1	Underworld Knight
 1	Unexpected Roaring Knight stance: 
+1	Unknown move, or no player near it.
 1	Unknown world material 
 1	Up already? I was just getting to the good part of floating.
 1	Up high. Nice view. A lot of wind for something that can't feel it.
@@ -5889,6 +5891,7 @@
 1	ash (the Mansion's door is open)
 1	ash over
 1	ash_form
+1	ash_rain
 4	ashlord
 2	ask
 1	ask for
@@ -7670,6 +7673,7 @@
 2	elytra
 4	em
 5	ember
+1	ember_brand
 1	ember_rupture
 1	ember_sweep
 2	emerald
@@ -8097,6 +8101,7 @@
 1	fishing fish
 1	fishing_rod
 3	fissure
+1	fissure_ring
 1	fist bump
 1	fitch
 5	five
@@ -8113,6 +8118,7 @@
 4	flinch
 1	flint
 5	flip
+1	flood
 2	floor
 1	flower
 1	flowers
@@ -8353,6 +8359,7 @@
 1	gets
 1	gettin
 1	getting
+1	geysers
 1	gft
 1	gg
 1	gg nice pog poggers clutch yay woo sheesh lets
@@ -9871,6 +9878,7 @@
 1	key.groidcinematics.view_angle
 1	key.swapOffhand
 1	key.use
+1	kick
 3	kill
 3	kill 
 2	kill @e[name=\\"Herald of Helvar\\"]
@@ -10433,6 +10441,7 @@
 8	magic
 1	magispeller
 1	magma_block
+1	magma_surge
 2	mah
 2	mai
 3	mail
@@ -10560,6 +10569,7 @@
 1	mess age
 4	message
 1	messages
+1	meteors
 3	mhm
 1	mid
 3	middle1
@@ -10902,7 +10912,7 @@
 1	motion
 1	mountain
 4	mouth
-16	move
+17	move
 1	move.forwards
 1	moves
 2	moves.
@@ -11036,7 +11046,7 @@
 3	naga
 1	nagging
 5	nah
-48	name
+50	name
 1	named
 9	nameless
 1	nameless_chamber
@@ -13158,6 +13168,7 @@
 1	tail3
 1	tail4
 4	tail_spin
+1	tail_sweep
 1	tail_whip
 8	take
 1	take a bow

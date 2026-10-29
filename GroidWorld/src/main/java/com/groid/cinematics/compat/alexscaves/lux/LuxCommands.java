@@ -9,7 +9,7 @@ import net.minecraft.world.phys.AABB;
 
 import java.util.Comparator;
 
-/** {@code /groid lux wake|rage|death}: the nearest Luxtructosaurus (within 96 blocks) summoned (re-risen), made to roar, or killed, for testing. */
+/** {@code /groid lux wake|rage|move <name>|death}: the nearest Luxtructosaurus (within 96 blocks) summoned (re-risen), made to roar, made to play one of its fight moves (as if enraged), or killed, for testing. */
 public final class LuxCommands {
     private LuxCommands() {}
 
@@ -30,6 +30,20 @@ public final class LuxCommands {
                     m.setAnimationTick(0);
                     return 1;
                 }))
+                .then(Commands.literal("move")
+                        .then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(LuxFight.MOVES, b))
+                                .executes(ctx -> {
+                                    var m = nearest(ctx.getSource());
+                                    if (m == null) return 0;
+                                    String name = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name");
+                                    int i = java.util.Arrays.asList(LuxFight.MOVES).indexOf(name);
+                                    if (i < 0 || !LuxFight.force(m, i)) {
+                                        ctx.getSource().sendFailure(Component.literal("Unknown move, or no player near it."));
+                                        return 0;
+                                    }
+                                    return 1;
+                                })))
                 .then(Commands.literal("death").executes(ctx -> {
                     var m = nearest(ctx.getSource());
                     if (m == null) return 0;
