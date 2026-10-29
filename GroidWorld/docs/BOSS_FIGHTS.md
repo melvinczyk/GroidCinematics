@@ -38,6 +38,20 @@ the boss is put back with full health and the pack's stats (`BossFix.restore`: A
 effects, every effect the fight put on it gone, no target; a boss with its own reset uses `BossReset`), and every fighter online sees a red
 **Fight Abandoned** title. A boss that unloads mid-fight is checked when it loads again.
 
+**Won** (`BossFights.dying`): the kill, its line in chat, the trophies and the ledger wait until the boss is really dead, never at the killing
+blow (2026-10-29: kills were given and death scenes played on deaths that did not hold). The fight's time still ends at the blow.
+- The death event is read last (`LOWEST`, cancelled ones skipped), so a boss whose death another handler cancels (its own second life, a
+  director turning it into its death scene) is still in its fight. Everything else that answers a boss's death does the same: the Nameless
+  Guardian's and Realm Warden's death scenes, the Calling's and the Caravan's ends, the Wisp's remarks, the Hunt's end, the dragon's crystals.
+- The body must be gone at 0 health. One lying dead is waited for 30 s from when its health reached 0, longer while a scene shows its death
+  (the boss is its subject, or a fighter or anyone by it is watching one; 5 minutes at most). One marked dead but standing (the dragon flies
+  to its portal at 1 health) is waited for 2 minutes. One that stands back up without being marked dead keeps its fight.
+- A tracked boss that comes into being within 48 blocks in the moments after (5 s) is its next form and takes the fight over; a boss that
+  was there already is a fight of its own, never a successor.
+- After the body is gone, the kill still waits for the death scene to end.
+- A scripted death the damage caps held above 0 (`setHealth(0)` then `die`) is let through: the boss would otherwise stand there dead.
+- A server stopping with a kill still waiting gives it then.
+
 ## Who it counts for (`BossRules`)
 
 - A **fighter** took at least 5% of the boss's max health off it (the finisher always is one).

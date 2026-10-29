@@ -13,6 +13,7 @@ import net.minecraftforge.event.entity.living.LivingUseTotemEvent;
 import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerXpEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -83,7 +84,7 @@ public final class WispReactions {
         Wisps.remark(p, 0.6, 120, line != null ? line : "A friend! I'm not jealous. A little jealous.");
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void died(LivingDeathEvent e) {
         if (e.getEntity() instanceof ServerPlayer sp) {                                 // they died anyway: nothing to thank a totem-grab for
             WispSave.cleared(sp);

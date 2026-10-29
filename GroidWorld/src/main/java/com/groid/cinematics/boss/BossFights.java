@@ -1,7 +1,10 @@
 package com.groid.cinematics.boss;
 
+import com.groid.cine.scene.ActiveScene;
+import com.groid.cine.scene.SceneManager;
 import com.groid.cinematics.CineConfig;
 import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.core.caps.DamageCaps;
 import com.groid.cinematics.core.command.BossReset;
 import com.groid.cinematics.solo.SoloBoard;
 import com.groid.cinematics.trophy.TrophyRewards;
@@ -41,6 +44,7 @@ import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.nio.file.Path;
@@ -64,7 +68,9 @@ import java.util.UUID;
  * for anyone there the clocks stand still. It is logged as abandoned, the boss is put back at full health with its stats as the pack
  * gives them ({@link BossFix}; a boss with its own reset, {@link BossReset}), and its fighters see "Fight Abandoned".
  * <p>
- * A kill is logged in {@link BossLedger}, announced, and handed to the solo board and the trophies.
+ * A kill is given only once the boss is really dead: its death event held (it runs last, so a death another handler cancels is none), the body gone
+ * at 0 health with no next form come into being nearby, and the scene showing its death over. Then it is logged in {@link BossLedger}, announced,
+ * and handed to the solo board and the trophies.
  */
 public final class BossFights {
     private static final String TAG = "GroidFight", DONE = "GroidFightDone";
@@ -82,12 +88,21 @@ public final class BossFights {
     /** A boss form that died into its next one: the fight waits a few seconds for the next form to appear nearby. */
     private record Handoff(Fight fight, String dim, Vec3 at, long until) {}
 
-    /** A boss whose death event fired: the kill is given only once it is really gone (its death animation over), or dropped if it got back up. */
-    private record Dying(Fight fight, @Nullable UUID finisher, long gaveUp) {}
+    /**
+     * A boss whose death event fired (game time {@code at}; {@code fell}, the last time it still stood above 0 health): the kill is given only once it is
+     * really gone (its death over), or dropped if it got back up.
+     */
+    private record Dying(Fight fight, @Nullable UUID finisher, long at, long fell) {}
 
     private static final Map<LivingEntity, Dying> DYING = new HashMap<>();
-    /** How long a boss may take to finish dying before the kill is given anyway (ticks). */
+    /** How long a boss lying at 0 health may take to be gone before the kill is given anyway, unless a scene is still showing its death (ticks). */
     private static final long DEATH_TICKS = 600;
+    /** How long a boss marked dead but standing (the dragon flown to its portal at 1 health) is waited for before it counts as back up (ticks). */
+    private static final long STANDING_TICKS = 2400;
+    /** The longest a kill waits for the scene showing the death to end (ticks). */
+    private static final long SCENE_TICKS = 6000;
+    /** {@code LivingEntity.dead}: set by {@code die}, and kept while a death of the mob's own plays out at more than 0 health. */
+    @Nullable private static java.lang.reflect.Field dead;
 
     public static final BossLedger.Catalogue CATALOGUE = new BossLedger.Catalogue() {
         @Override
@@ -118,6 +133,8 @@ public final class BossFights {
         LIVE.clear();
         BLOW.clear();
         HANDOFF.clear();
+        DYING.clear();
+        GONE.clear();
         if (fresh) ledger.save(dir, CATALOGUE, true);                                                   // migrated: never read the old files again
         Path js = FMLPaths.GAMEDIR.get().resolve("kubejs").resolve("server_scripts").resolve("boss_rewards.js");
         if (java.nio.file.Files.exists(js))
@@ -126,6 +143,13 @@ public final class BossFights {
 
     @SubscribeEvent
     public static void stopping(ServerStoppingEvent e) {
+        MinecraftServer server = e.getServer();                                                       // kills still waiting on a death scene are given now, not lost
+        DYING.forEach((b, d) -> {
+            if (b.getHealth() <= 0) GONE.add(new Gone(b, d.fight, d.finisher, true, d.at, b.level().dimension(), b.position(), 0));
+        });
+        for (Gone g : GONE) if (g.dead) kill(g.boss, g.fight, g.finisher == null ? null : server.getPlayerList().getPlayer(g.finisher));
+        DYING.clear();
+        GONE.clear();
         LIVE.forEach((b, f) -> b.getPersistentData().put(TAG, f.save()));
         if (dir != null) ledger.save(dir, CATALOGUE, true);
     }
@@ -319,6 +343,8 @@ public final class BossFights {
             }
             return;
         }
+        if (l.getHealth() > 0 && DamageCaps.heldDeath(l))                                             // a scripted death the caps held above 0: it would stand there dead
+            quietly(() -> DamageCaps.uncapped(() -> l.setHealth(0)));
         if (!BossRoster.tracked(l.getType())) return;
         Fight f = LIVE.remove(l);
         if (f == null) return;                                                                        // no player ever hurt it: not a fight
@@ -329,20 +355,23 @@ public final class BossFights {
         }
         f.end = System.currentTimeMillis();                                                           // the fight ends at the blow, not when the body is gone
         ServerPlayer by = player(e.getSource());
-        DYING.put(l, new Dying(f, by == null ? null : by.getUUID(), l.level().getGameTime() + DEATH_TICKS));
+        long now = l.level().getGameTime();
+        DYING.put(l, new Dying(f, by == null ? null : by.getUUID(), now, now));
     }
 
-    /** A boss that is gone with 0 health: a kill only if nothing of its fight is left standing nearby (a boss can die into its next form). */
-    private record Gone(LivingEntity boss, Fight fight, @Nullable UUID finisher, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, Vec3 at, long until) {}
+    /** A boss that is gone ({@code dead}: with 0 health): a kill only if nothing of its fight is left standing nearby (a boss can die into its next form). */
+    private record Gone(LivingEntity boss, Fight fight, @Nullable UUID finisher, boolean dead, long died,
+                        net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, Vec3 at, long until) {}
 
     private static final List<Gone> GONE = new ArrayList<>();
     /** How long a vanished boss is watched for a successor (ticks). */
     private static final long SUCCESSOR_TICKS = 100;
 
     /**
-     * Every tick. A boss is killed only when it is really dead: gone from the world with 0 health and no living tracked boss within 48 blocks to carry
-     * on (its next form, a transformation). A boss that got back up keeps its fight; one removed while still alive (unloaded, swapped for another entity)
-     * is handed to its successor, never rewarded.
+     * Every tick. A boss is killed only when it is really dead: gone from the world with 0 health, no tracked boss come into being within 48 blocks since
+     * it fell to carry on (its next form, a transformation; a boss that was there already is a fight of its own), and no scene still showing its death.
+     * A boss that got back up keeps its fight (one marked dead but standing, as the dragon on its way to the portal, is waited for); one removed while
+     * still alive (unloaded, swapped for another entity) is handed to its successor, never rewarded.
      */
     @SubscribeEvent
     public static void dying(TickEvent.ServerTickEvent e) {
@@ -351,46 +380,81 @@ public final class BossFights {
         for (var en : new ArrayList<>(DYING.entrySet())) {
             LivingEntity l = en.getKey();
             Dying d = en.getValue();
-            boolean removed = l.isRemoved();
-            if (!removed && l.getHealth() > 0 && !l.isDeadOrDying()) {                                // got back up: still the same fight
-                DYING.remove(l);
-                d.fight.end = 0;
-                LIVE.put(l, d.fight);
-                continue;
+            long now = l.level().getGameTime();
+            if (!l.isRemoved()) {
+                if (l.getHealth() > 0) {
+                    if (!down(l) || now - d.at >= STANDING_TICKS && !onScreen(l, d.fight, server)) {      // got back up: still the same fight
+                        DYING.remove(l);
+                        d.fight.end = 0;
+                        LIVE.put(l, d.fight);
+                        GroidCinematics.LOG.info("[bosses] {} got back up with {} hp: the fight goes on", d.fight.boss, l.getHealth());
+                    } else DYING.put(l, new Dying(d.fight, d.finisher, d.at, now));                      // marked dead, still standing: its own death goes on
+                    continue;
+                }
+                if (now - d.fell < DEATH_TICKS || now - d.fell < SCENE_TICKS && onScreen(l, d.fight, server)) continue;   // its death animation, its death scene
             }
-            if (!removed && l.level().getGameTime() < d.gaveUp) continue;
             DYING.remove(l);
-            if (removed && l.getHealth() > 0) {                                                       // removed alive: not a death
+            boolean dead = l.getHealth() <= 0;
+            if (!dead) {                                                                              // removed alive: not a death
                 d.fight.end = 0;
-                GONE.add(new Gone(l, d.fight, null, l.level().dimension(), l.position(), l.level().getGameTime() + SUCCESSOR_TICKS));
                 GroidCinematics.LOG.info("[bosses] {} was removed with {} hp: not a kill, looking for its next form", d.fight.boss, l.getHealth());
-                continue;
             }
-            GONE.add(new Gone(l, d.fight, d.finisher, l.level().dimension(), l.position(), l.level().getGameTime() + SUCCESSOR_TICKS));
+            GONE.add(new Gone(l, d.fight, dead ? d.finisher : null, dead, d.at, l.level().dimension(), l.position(), now + SUCCESSOR_TICKS));
         }
         for (Iterator<Gone> it = GONE.iterator(); it.hasNext(); ) {
             Gone g = it.next();
             net.minecraft.server.level.ServerLevel level = server.getLevel(g.dim);
             if (level == null) { it.remove(); continue; }
-            var next = level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(g.at, g.at).inflate(48),
-                    o -> o != g.boss && o.isAlive() && o.getHealth() > 0 && BossRoster.tracked(o.getType()) && !LIVE.containsKey(o) && !o.getPersistentData().getBoolean(DONE));
-            if (!next.isEmpty()) {
-                LivingEntity n = next.get(0);
-                g.fight.boss = BossRoster.id(n.getType());
-                g.fight.end = 0;
-                LIVE.put(n, g.fight);
-                GroidCinematics.LOG.info("[bosses] {} carried on as {}: not a kill", g.boss.getType(), g.fight.boss);
-                it.remove();
-            } else if (level.getGameTime() >= g.until) {
-                it.remove();
-                if (g.boss.getHealth() > 0) {                                                         // vanished alive and nothing took over: dropped, never rewarded
-                    GroidCinematics.LOG.info("[bosses] {} vanished with {} hp and no next form: the fight is dropped", g.fight.boss, g.boss.getHealth());
-                    continue;
+            long now = level.getGameTime(), since = now - g.died;
+            if (now < g.until) {
+                var next = level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(g.at, g.at).inflate(48),
+                        o -> o != g.boss && o.isAlive() && o.getHealth() > 0 && o.tickCount <= since + 40 && BossRoster.tracked(o.getType())
+                                && !LIVE.containsKey(o) && !DYING.containsKey(o) && !o.getPersistentData().getBoolean(DONE));
+                if (!next.isEmpty()) {
+                    LivingEntity n = next.get(0);
+                    g.fight.boss = BossRoster.id(n.getType());
+                    g.fight.end = 0;
+                    LIVE.put(n, g.fight);
+                    GroidCinematics.LOG.info("[bosses] {} carried on as {}: not a kill", g.boss.getType(), g.fight.boss);
+                    it.remove();
                 }
-                ServerPlayer by = g.finisher == null ? null : server.getPlayerList().getPlayer(g.finisher);
-                kill(g.boss, g.fight, by);
+                continue;
             }
+            if (!g.dead) {                                                                            // vanished alive and nothing took over: dropped, never rewarded
+                it.remove();
+                GroidCinematics.LOG.info("[bosses] {} vanished with {} hp and no next form: the fight is dropped", g.fight.boss, g.boss.getHealth());
+                continue;
+            }
+            if (since < SCENE_TICKS && onScreen(g.boss, g.fight, server)) continue;                    // the kill waits for its death scene to end
+            it.remove();
+            ServerPlayer by = g.finisher == null ? null : server.getPlayerList().getPlayer(g.finisher);
+            kill(g.boss, g.fight, by);
         }
+    }
+
+    /** Its death is decided: no health left, or marked dead by {@code die} while a death of its own plays out above 0 health (the dragon's flight home). */
+    private static boolean down(LivingEntity l) {
+        if (l.isDeadOrDying()) return true;
+        try {
+            if (dead == null) dead = ObfuscationReflectionHelper.findField(LivingEntity.class, "f_20890_");
+            return dead.getBoolean(l);
+        } catch (RuntimeException | IllegalAccessException x) {
+            return false;
+        }
+    }
+
+    /** A scene plays on this boss (it is the subject) or for anyone at hand (a fighter, or a player by it): its death is still being shown. */
+    private static boolean onScreen(LivingEntity boss, Fight f, MinecraftServer server) {
+        for (ActiveScene s : SceneManager.active()) if (s.level == boss.level() && s.subjectId() == boss.getId()) return true;
+        double away = CineConfig.AWAY_BLOCKS.get();
+        for (ServerPlayer p : server.getPlayerList().getPlayers())
+            if (p.level() == boss.level() && (f.of(p.getUUID()) != null || p.distanceTo(boss) <= away) && SceneManager.watching(p)) return true;
+        return false;
+    }
+
+    /** Between its death and its kill being given (its death animation, its death scene). */
+    public static boolean ending(LivingEntity boss) {
+        return DYING.containsKey(boss);
     }
 
     private static void kill(LivingEntity l, Fight f, @Nullable ServerPlayer finisher) {
