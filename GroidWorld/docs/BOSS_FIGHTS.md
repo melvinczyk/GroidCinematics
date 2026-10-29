@@ -60,7 +60,8 @@ blow (2026-10-29: kills were given and death scenes played on deaths that did no
 - A **solo** is the finisher dealing at least 95% of the fight's damage (the world's included).
 - **First blood** is everyone credited with the earliest kill of a boss.
 
-A kill is one toast for everyone, never a line in chat (0.128.1: kills spammed chat): its border and title in the boss's tier colour
+A boss kill is one toast for everyone, never a line in chat (0.128.1: kills spammed chat), in the top right like an advancement's; a
+miniboss kill shows nothing (0.128.2). Its border and title in the boss's tier colour
 (Mythic shimmering), the boss's name with the one thing that sets the kill apart (NEW RECORD, else FIRST BLOOD, else SOLO), then who
 (two names, then "+n") and how long it took; it waits for each player's cutscenes (`Rivalry.toastAll`, `BoardToast`). Personal bests are
 the fighter's own result card's (`FightResultHud`). Each fighter gets the boss's trophy (`TrophyRewards`).

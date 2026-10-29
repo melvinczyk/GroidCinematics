@@ -10,7 +10,8 @@ import static com.groid.cinematics.board.client.ForgeFx.*;
 
 /**
  * A note in the corner, on an iron plate in the forge's theme: the boss turning on the left, its title gold (pace), orange (behind), red
- * (a record lost) or, for a kill told to everyone, the boss's tier colour (Mythic shimmering); as wide as its words.
+ * (a record lost) or, for a kill told to everyone, the boss's tier colour (Mythic shimmering); as wide as its words. A vanilla toast, so it
+ * stacks down from the top right like an advancement's.
  */
 public class BoardToast implements Toast {
     private static final int H = 32;
@@ -50,9 +51,9 @@ public class BoardToast implements Toast {
         return t >= (kill ? SHOW_KILL : SHOW) ? Visibility.HIDE : Visibility.SHOW;
     }
 
-    /** The boss's tier from the boards' data (every boss of tier 1 to 5 is there); a miniboss is 0. */
+    /** The boss's tier from the boards' data (every boss of tier 1 to 5 is there; minibosses get no toast). */
     private static int tier(String boss) {
-        for (var b : BoardClient.data().bosses()) if (b.boss().equals(boss)) return Math.max(0, Math.min(5, b.tier()));
-        return 0;
+        for (var b : BoardClient.data().bosses()) if (b.boss().equals(boss)) return Math.max(1, Math.min(5, b.tier()));
+        return 1;
     }
 }

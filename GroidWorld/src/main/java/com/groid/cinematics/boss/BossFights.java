@@ -491,14 +491,16 @@ public final class BossFights {
 
     /**
      * A toast for everyone, in the boss's tier colour, as brief as it can be: the boss, the one thing that sets this kill apart (a new
-     * record, the first kill anyone has made of it, a solo), who did it and how long it took. No line in chat.
+     * record, the first kill anyone has made of it, a solo), who did it and how long it took. No line in chat, and nothing at all for a
+     * miniboss.
      */
     private static void announce(MinecraftServer server, Fight f, BossLedger.Summary before, boolean record) {
         int tier = BossRoster.tier(f.boss);
+        if (tier < 1) return;
         List<String> names = BossRules.fighters(f).stream().map(h -> h.name).toList();
         BossLedger.BossSum had = before.bosses().get(f.boss);
-        boolean first = tier > 0 && (had == null || had.kills == 0);
-        String flag = record ? "NEW RECORD" : first ? "FIRST BLOOD" : tier > 0 && BossRules.solo(f) ? "SOLO" : "";
+        boolean first = had == null || had.kills == 0;
+        String flag = record ? "NEW RECORD" : first ? "FIRST BLOOD" : BossRules.solo(f) ? "SOLO" : "";
         String who = names.size() <= 2 ? String.join(", ", names) : names.get(0) + ", " + names.get(1) + " +" + (names.size() - 2);
         String took = f.ms() > 0 ? "   " + SoloBoard.clock(f.ms()) : "";
         com.groid.cinematics.board.Rivalry.toastAll(server, new com.groid.cinematics.core.net.CineNetwork.BoardNote(com.groid.cinematics.core.net.CineNetwork.BoardNote.KILL,
