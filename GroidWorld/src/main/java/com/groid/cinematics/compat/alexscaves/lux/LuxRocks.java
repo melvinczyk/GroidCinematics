@@ -48,7 +48,7 @@ public final class LuxRocks {
     private static final String ROCK = "GroidLuxRock";
     private static final List<Flight> FLIGHTS = new ArrayList<>();
     /** Health a falling block of magma takes off whatever it hits (nothing turns it aside). */
-    private static final float MAGMA_BITE = 6F;
+    private static final float MAGMA_BITE = 0.5F;
 
     private LuxRocks() {}
 
@@ -71,17 +71,17 @@ public final class LuxRocks {
 
     /**
      * A falling block of {@code state} from the block {@code at} (which must be air: vanilla clears the block it starts in), moving at {@code vel}.
-     * It never becomes a block; {@code hurt} &gt; 0 makes it hurt what it lands on ({@code hurt} per block fallen, at most {@code hurtMax}).
+     * It never becomes a block; {@code hurt} &gt; 0 makes it hurt what it lands on ({@code hurt} per block fallen, at most {@code hurtMax}, both times its attack damage).
      * Null if the start is not air.
      */
-    static FallingBlockEntity chunk(ServerLevel level, BlockPos at, BlockState state, Vec3 vel, float hurt, int hurtMax, Impact impact) {
+    static FallingBlockEntity chunk(ServerLevel level, BlockPos at, BlockState state, Vec3 vel, float hurt, float hurtMax, Impact impact) {
         if (!level.getBlockState(at).isAir() || !level.isLoaded(at)) return null;
         FallingBlockEntity fb = FallingBlockEntity.fall(level, at, state);
         fb.disableDrop();
         fb.dropItem = false;
         boolean magma = state.is(com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry.PRIMAL_MAGMA.get());
-        float k = LuxFight.scale(LuxFight.nearestBoss(level, Vec3.atCenterOf(at)));        // its attack damage's, as its blows are
-        if (hurt > 0 && !magma) fb.setHurtsEntities(hurt * k, Math.max(1, Math.round(hurtMax * k)));
+        float atk = LuxFight.attack(LuxFight.nearestBoss(level, Vec3.atCenterOf(at)));        // its live attack damage, as its blows are
+        if (hurt > 0 && !magma) fb.setHurtsEntities(hurt * atk, Math.max(1, Math.round(hurtMax * atk)));
         fb.setDeltaMovement(vel);
         fb.hurtMarked = true;                                        // its velocity to the client now, not at its next position update
         Flight f = new Flight(fb, impact, level.getGameTime() + 200);

@@ -104,7 +104,7 @@ final class LuxMoves {
                     // the wave runs along the ground: a foot clear of it, you are over it
                     if (Math.abs(d - rad) <= 1.6 && p.getY() - c.y < 0.9) {
                         hit.add(p.getUUID());
-                        hurt(level, m, p, mad ? 14F : 10F);
+                        hurt(level, m, p, mad ? 1.2F : 0.85F);
                         Vec3 away = p.position().subtract(c).multiply(1, 0, 1).normalize().scale(0.7);
                         fling(p, away, 0.6);
                     }
@@ -167,7 +167,7 @@ final class LuxMoves {
                 sound(level, p.blockPosition(), ACSoundRegistry.TEPHRA_HIT, 3F, 0.6F);
                 for (LivingEntity v : foes(level, c, 5, 3)) {
                     if (v.position().subtract(c).horizontalDistance() > 5) continue;
-                    hurt(level, m, v, v == p ? 8F : 14F);        // the bearer takes less; the ones stood beside them take the blast
+                    hurt(level, m, v, v == p ? 0.65F : 1.2F);        // the bearer takes less; the ones stood beside them take the blast
                 }
             });
         }
@@ -236,7 +236,7 @@ final class LuxMoves {
             Vec3 rel = v.position().subtract(at).multiply(1, 0, 1);
             double d = rel.length();
             if (d > 6.5) continue;
-            hurt(level, m, v, (float) Math.max(10, 22 - d * 2) + (mad ? 4 : 0));
+            hurt(level, m, v, (float) Math.max(0.85, 1.85 - d * 0.17) + (mad ? 0.35F : 0F));
             fling(v, d < 1e-3 ? Vec3.ZERO : rel.normalize().scale(1.1), 0.9);
         }
         BlockPos floor = LuxGround.floor(level, at.x, at.z, pos.getY());
@@ -289,7 +289,7 @@ final class LuxMoves {
                 Vec3 rel = v.position().subtract(c).multiply(1, 0, 1);
                 double d = rel.length();
                 if (d < 0.5 || d > reach + 1 || Math.acos(Mth.clamp(rel.normalize().dot(back), -1, 1)) > half) continue;
-                hurt(level, m, v, mad ? 19F : 15F);
+                hurt(level, m, v, mad ? 1.6F : 1.25F);
                 fling(v, rel.normalize().scale(1.6), 0.55);
             }
             long until = level.getGameTime() + 70;
@@ -351,12 +351,12 @@ final class LuxMoves {
         }
         if (mid != null && dist % 3 == 0) {
             Vec3 up = new Vec3(d.x * 0.25 + (level.random.nextDouble() - 0.5) * 0.3, 0.6 + level.random.nextDouble() * 0.3, d.z * 0.25 + (level.random.nextDouble() - 0.5) * 0.3);
-            LuxRocks.chunk(level, mid.above(), LuxGround.basalt(), up, 0F, 0, null);
+            LuxRocks.chunk(level, mid.above(), LuxGround.basalt(), up, 0F, 0F, null);
             sound(level, mid, ACSoundRegistry.LUXTRUCTOSAURUS_STOMP, 1.5F, 1.4F);
         }
         for (LivingEntity v : foes(level, p, 2.2, 3)) {
             if (v.position().subtract(p).horizontalDistance() > 2.2 || !hit.add(v.getUUID())) continue;
-            hurt(level, m, v, mad ? 19F : 15F);
+            hurt(level, m, v, mad ? 1.6F : 1.25F);
             fling(v, d.scale(1.6), 0.7);
         }
     }
@@ -407,13 +407,13 @@ final class LuxMoves {
         level.playSound(null, top, SoundEvents.LAVA_POP, SoundSource.HOSTILE, 2F, 0.6F);
         for (int i = 0; i < 4; i++) {
             Vec3 up = new Vec3((level.random.nextDouble() - 0.5) * 0.08, 0.75 + i * 0.22, (level.random.nextDouble() - 0.5) * 0.08);
-            LuxRocks.chunk(level, top, LuxGround.magma(), up, 1.0F, 8, null);
+            LuxRocks.chunk(level, top, LuxGround.magma(), up, 0.085F, 0.65F, null);
         }
         level.sendParticles(ParticleTypes.LAVA, top.getX() + 0.5, top.getY() + 0.2, top.getZ() + 0.5, 8, 0.4, 0.2, 0.4, 0);
         Vec3 c = Vec3.atBottomCenterOf(top);
         for (LivingEntity v : foes(level, c, 2.0, 7)) {
             if (v.position().subtract(c).horizontalDistance() > 2.0 || v.getY() < vent.getY() - 0.5 || v.getY() > vent.getY() + 6) continue;
-            LuxFight.magmaHurt(level, m, v, mad ? 17F : 13F);
+            LuxFight.magmaHurt(level, m, v, mad ? 1.4F : 1.1F);
             v.setDeltaMovement(v.getDeltaMovement().x, 1.1, v.getDeltaMovement().z);
             v.hurtMarked = true;
         }
@@ -536,7 +536,7 @@ final class LuxMoves {
         for (LivingEntity v : foes(level, c, 9, 4)) {
             Vec3 rel = v.position().subtract(c).multiply(1, 0, 1);
             if (rel.length() > 9) continue;
-            hurt(level, m, v, mad ? 20F : 16F);
+            hurt(level, m, v, mad ? 1.65F : 1.35F);
             fling(v, rel.lengthSqr() < 1e-4 ? Vec3.ZERO : rel.normalize().scale(1.4), 0.8);
         }
         stunAround(level, c, 10);
@@ -632,7 +632,7 @@ final class LuxMoves {
                     start = q.above();
                 } else continue;
                 if (vel == null) vel = LuxRocks.lob(Vec3.atBottomCenterOf(start), to, ticks);
-                LuxRocks.chunk(level, start, st, vel, 1.0F, 10, first ? (lv, at) -> rockLand(lv, m, at, mad) : null);
+                LuxRocks.chunk(level, start, st, vel, 0.085F, 0.85F, first ? (lv, at) -> rockLand(lv, m, at, mad) : null);
                 first = false;
             }
         }
@@ -647,7 +647,7 @@ final class LuxMoves {
         for (LivingEntity v : foes(level, at, 2.8, 3)) {
             Vec3 rel = v.position().subtract(at).multiply(1, 0, 1);
             if (rel.length() > 2.8) continue;
-            hurt(level, m, v, mad ? 15F : 12F);
+            hurt(level, m, v, mad ? 1.25F : 1.0F);
             fling(v, rel.lengthSqr() < 1e-4 ? Vec3.ZERO : rel.normalize().scale(0.8), 0.5);
         }
     }
@@ -702,7 +702,7 @@ final class LuxMoves {
         for (LivingEntity v : foes(level, c, r + 1.5, 4)) {
             Vec3 rel = v.position().subtract(c).multiply(1, 0, 1);
             if (Math.abs(rel.length() - r) > 1.2 || v.getY() > c.y + WAVE_HEIGHT + 1 || !hit.add(v.getUUID())) continue;   // only above the wall is clear
-            LuxFight.magmaHurt(level, m, v, mad ? 18F : 14F);
+            LuxFight.magmaHurt(level, m, v, mad ? 1.5F : 1.2F);
             fling(v, rel.lengthSqr() < 1e-4 ? Vec3.ZERO : rel.normalize(), 0.7);
         }
     }
@@ -741,7 +741,7 @@ final class LuxMoves {
         for (LivingEntity v : foes(level, at, 2.8, 3)) {
             Vec3 rel = v.position().subtract(at);
             if (rel.length() > 3) continue;
-            hurt(level, m, v, mad ? 11F : 8F);
+            hurt(level, m, v, mad ? 0.9F : 0.65F);
             fling(v, rel.horizontalDistanceSqr() < 1e-4 ? Vec3.ZERO : rel.multiply(1, 0, 1).normalize().scale(0.6), 0.4);
         }
         BlockPos f = LuxGround.floor(level, at.x, at.z, Mth.floor(at.y));
@@ -768,7 +768,7 @@ final class LuxMoves {
                 double k = 1 - d / 32;
                 fling(v, (d < 1e-3 ? new Vec3(1, 0, 0) : rel.normalize()).scale(0.4 + 2.4 * k), 0.35 + 0.45 * k);
                 if (d > 10) continue;
-                hurt(level, m, v, mad ? 11F : 8F);
+                hurt(level, m, v, mad ? 0.9F : 0.65F);
                 if (v instanceof ServerPlayer p) close.add(p);
             }
             // stunned once the throw has carried them (a stun holds them still, and would hold them here)
@@ -797,7 +797,7 @@ final class LuxMoves {
         for (LivingEntity v : foes(level, at, r, r)) {
             Vec3 rel = v.position().subtract(at);
             if (rel.length() > r + 0.5) continue;
-            hurt(level, m, v, 4F + 3F * scale);
+            hurt(level, m, v, 0.35F + 0.25F * scale);
             fling(v, rel.horizontalDistanceSqr() < 1e-4 ? Vec3.ZERO : rel.multiply(1, 0, 1).normalize().scale(0.5), 0.35);
         }
     }
@@ -809,7 +809,7 @@ final class LuxMoves {
             BlockPos at = base.offset((int) Math.round(Math.cos(a) * 1.5), 1 + level.random.nextInt(2), (int) Math.round(Math.sin(a) * 1.5));
             double k = speed * (0.6 + level.random.nextDouble() * 0.6);
             Vec3 vel = new Vec3(Math.cos(a) * k, 0.5 + level.random.nextDouble() * 0.5, Math.sin(a) * k);
-            LuxRocks.chunk(level, at, states[level.random.nextInt(states.length)], vel, 0F, 0, null);
+            LuxRocks.chunk(level, at, states[level.random.nextInt(states.length)], vel, 0F, 0F, null);
         }
     }
 }
