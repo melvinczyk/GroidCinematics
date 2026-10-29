@@ -32,6 +32,15 @@ import java.util.function.Function;
 @Mod.EventBusSubscriber(modid = CinematicEngine.MOD_ID)
 public final class SceneManager {
     private static final List<ActiveScene> SCENES = new ArrayList<>();
+    private static final List<java.util.function.Predicate<ActiveScene>> QUIET = new ArrayList<>();
+
+    /**
+     * A mod's say over scenes that are never to be shown (a boss summoned by command): a scene {@code quiet} is true for is not shown to anyone
+     * and runs to its end at once, as a skip does (its cues run, its {@code onEnd} runs), so what it holds is let go in the right state.
+     */
+    public static void quiet(java.util.function.Predicate<ActiveScene> quiet) {
+        QUIET.add(quiet);
+    }
     private static int nextId = 1;
     /** The NEARBY audience's reach when a scene names none: the engine's setting, unless a mod supplies its own. */
     private static DoubleSupplier defaultRange = EngineConfig.RANGE::get;
@@ -74,6 +83,12 @@ public final class SceneManager {
     public static ActiveScene start(SceneSpec spec) {
         ActiveScene s = new ActiveScene(nextId++, spec);
         SCENES.add(s);
+        for (var q : QUIET) {
+            if (!q.test(s)) continue;
+            s.skip = true;                                            // never shown: nobody is admitted, the next tick runs it out
+            CinematicEngine.LOG.info("[cine] scene {} '{}' at {} is quiet: run out unseen", s.id, s.key, s.anchor);
+            return s;
+        }
         CinematicEngine.LOG.info("[cine] scene {} '{}' at {} in {} for {} ticks ({})", s.id, s.key, s.anchor, s.level.dimension().location(), s.duration(),
                 spec.audience.name().toLowerCase());
         // those already here watch from the first tick; anyone to be ferried is moved after the levels have ticked
