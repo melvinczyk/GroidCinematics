@@ -65,13 +65,13 @@ public final class AzazelFight {
     /** What one blow of his takes before the phase. */
     private static final float BASE = 11F;
     private static final int[] REST = {130, 95, 45};
-    private static final double RANGE = 48;
+    static final double RANGE = 48;
     private static final int STATUE_CAP = 12;
     private static final int[] SUMMON = {900, 700, 520};
 
     private record Task(long at, Runnable run) {}
 
-    private record Zone(Vec3 at, double r, long from, long until) {}
+    record Zone(Vec3 at, double r, long from, long until) {}
 
     /** Where a statue fell: it rises again (once, at half health) unless one of you stands in the sigil for two seconds. */
     private static final class Sigil {
@@ -88,7 +88,7 @@ public final class AzazelFight {
 
     private static final String KEEPER = "GroidGemKeeper", RISEN = "GroidRisen";
 
-    private static final class State {
+    static final class State {
         final List<Task> tasks = new ArrayList<>();
         final List<Zone> zones = new ArrayList<>();
         final List<Sigil> sigils = new ArrayList<>();
@@ -96,6 +96,12 @@ public final class AzazelFight {
         int move = -1, lastPhase;
         int apoGen;
         boolean wardUp, keeperUp, enraged;
+        /** {@link AzazelWrath}: the weight of the gems he holds now, his floating shield, the last breath, when the congregation and the mirrors come. */
+        float stolen;
+        long shieldUntil, nextCongregation, nextMirrors, nextDark;
+        Vec3 shieldDir = Vec3.ZERO;
+        boolean lastBreath;
+        final List<MirrorChariot> mirrors = new ArrayList<>();
     }
 
     private static final Map<AzazelEntity, State> STATES = new WeakHashMap<>();
@@ -103,7 +109,8 @@ public final class AzazelFight {
     /** Dev: no moves of his own choosing (they are forced with {@link #force}). */
     public static boolean manual;
 
-    public static final String[] NAMES = {"judgment", "wake", "kneel", "condense", "chains", "ground", "tithe", "rush", "smite", "cleave", "rain", "gale", "blades", "summon", "apotheosis"};
+    public static final String[] NAMES = {"judgment", "wake", "kneel", "condense", "chains", "ground", "tithe", "rush", "smite", "cleave", "rain", "gale", "blades", "summon", "apotheosis",
+            "quake", "gaze", "volley", "reclaim", "arsenal", "congregation", "mirrors"};
 
     private AzazelFight() {}
 
@@ -124,7 +131,7 @@ public final class AzazelFight {
         return CineConfig.on(CineConfig.AZAZEL_HARD);
     }
 
-    private static State state(AzazelEntity a) {
+    static State state(AzazelEntity a) {
         return STATES.computeIfAbsent(a, k -> new State());
     }
 
@@ -135,7 +142,7 @@ public final class AzazelFight {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
-        if (event.getEntity() instanceof AzazelEntity a && event.getLevel() instanceof ServerLevel level && on()) {
+        if (event.getEntity() instanceof AzazelEntity a && !MirrorChariot.isMirror(a) && event.getLevel() instanceof ServerLevel level && on()) {
             AzazelTrial.restore(a);
             State s = state(a);
             s.lastPhase = a.getEntityData().get(AzazelEntity.PHASE_STATE);
@@ -146,7 +153,7 @@ public final class AzazelFight {
     /** Half damage while any of his statues stand; open (a third more) after Apotheosis fails. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onHurt(LivingHurtEvent event) {
-        if (!(event.getEntity() instanceof AzazelEntity a) || !(a.level() instanceof ServerLevel level) || !on()) return;
+        if (!(event.getEntity() instanceof AzazelEntity a) || MirrorChariot.isMirror(a) || !(a.level() instanceof ServerLevel level) || !on()) return;
         if (a.getPersistentData().contains(AzazelDirector.HELD)) return;
         State s = state(a);
         s.lastHurt = level.getGameTime();
@@ -156,7 +163,7 @@ public final class AzazelFight {
             dmg *= CineConfig.AZAZEL_WARD.get().floatValue() * (s.keeperUp ? 0.6F : 1F);
             if (level.getGameTime() % 4 == 0) level.sendParticles(BRIGHT, a.getX(), a.getY() + 2, a.getZ(), 6, 1.2, 1.4, 1.2, 0);
         }
-        event.setAmount(dmg);
+        event.setAmount(AzazelWrath.hurt(level, a, s, event.getSource(), dmg));
     }
 
     // ------------------------------------------------------------------ the loop
@@ -169,6 +176,7 @@ public final class AzazelFight {
             State s = e.getValue();
             if (a.isRemoved() || !a.isAlive() || !(a.level() instanceof ServerLevel level)) {
                 STATES.remove(a);
+                if (a.level() instanceof ServerLevel gone) AzazelWrath.clear(gone, a, s);
                 continue;
             }
             long now = level.getGameTime();
@@ -182,6 +190,7 @@ public final class AzazelFight {
             tickZones(level, a, s, now);
             tickSigils(level, a, s, now);
             List<LivingEntity> statues = statues(level, a);
+            AzazelWrath.tick(level, a, s, now, fighting(a));
             if (now >= s.wardCheck) {
                 s.wardCheck = now + 10;
                 s.wardUp = !statues.isEmpty();
@@ -196,12 +205,19 @@ public final class AzazelFight {
                 continue;
             }
             int phase = Math.min(2, a.getEntityData().get(AzazelEntity.PHASE_STATE));
+            boolean trialDue = AzazelTrial.due(a, phase) && !manual;
             if (phase > s.lastPhase) {
                 s.lastPhase = phase;
-                // the Mask Cracks: his trial first, each of you against yourself; the phase opens when it is over
-                if (phase == 1 && CineConfig.AZAZEL_TRIAL.get() && !manual
-                        && AzazelTrial.start(level, a, foes(level, a), () -> opened(level, a, s, phase, statues(level, a).size()))) continue;
-                opened(level, a, s, phase, statues.size());
+                if (!trialDue) opened(level, a, s, phase, statues.size());
+            }
+            // his second phase, however it is reached (a blow past both marks too): his trial first, each of you against yourself, and
+            // nothing else until it is over; owed until it has run (no one here yet, or a Chariot saved mid-trial: it waits, then runs)
+            if (trialDue) {
+                List<Player> fs = foes(level, a);
+                if (!fs.isEmpty() && AzazelTrial.start(level, a, fs, () -> {
+                    AzazelTrial.done(a);
+                    opened(level, a, s, phase, statues(level, a).size());
+                })) continue;
             }
             if (now >= s.nextGem) {
                 s.nextGem = now + 20;
@@ -211,6 +227,21 @@ public final class AzazelFight {
             if (ps.isEmpty()) continue;
             if (manual) continue;
             s.enraged = now - s.lastHurt > 400;
+            if (phase >= 2 && !s.lastBreath && a.getHealth() <= a.getMaxHealth() * 0.1F) AzazelWrath.lastBreath(level, a, s);
+            // the congregation, from the Mask Cracks; his mirrors, from the Mask Falls
+            if (s.nextCongregation == 0) s.nextCongregation = now + 300;
+            if (phase >= 1 && now >= s.nextCongregation && now >= s.busyUntil) {
+                s.nextCongregation = now + 900 + level.random.nextInt(300);
+                s.busyUntil = now + AzazelWrath.congregation(level, a, s, ps, phase);
+                s.next = s.busyUntil + 30;
+                continue;
+            }
+            if (phase >= 2 && now >= s.nextMirrors && s.mirrors.isEmpty() && now >= s.busyUntil) {
+                s.nextMirrors = now + 1200;
+                s.busyUntil = now + AzazelWrath.mirrors(level, a, s, ps);
+                s.next = s.busyUntil + 30;
+                continue;
+            }
             if (s.nextSummon == 0) s.nextSummon = now + 400;
             if (now >= s.nextSummon && now >= s.busyUntil && statues.size() <= 4) {
                 s.nextSummon = now + SUMMON[phase] + level.random.nextInt(200);
@@ -219,7 +250,7 @@ public final class AzazelFight {
                 continue;
             }
             if (phase >= 2 && now >= s.nextApo && now >= s.busyUntil) {
-                s.nextApo = now + 520 + level.random.nextInt(200);
+                s.nextApo = now + (s.lastBreath ? 300 : 520 + level.random.nextInt(200));
                 s.busyUntil = now + apotheosis(level, a, s) + 20;
                 s.next = s.busyUntil + 40;
                 continue;
@@ -227,7 +258,7 @@ public final class AzazelFight {
             if (now < s.next || now < s.busyUntil) continue;
             int len = s.enraged ? judgment(level, a, s, ps, phase) : pick(level, a, s, ps, phase);
             s.busyUntil = now + len;
-            s.next = now + len + (s.enraged ? 25 : REST[phase] + level.random.nextInt(40));
+            s.next = now + len + (s.enraged ? 25 : s.lastBreath ? 10 + level.random.nextInt(12) : REST[phase] + level.random.nextInt(40));
         }
     }
 
@@ -243,7 +274,9 @@ public final class AzazelFight {
     private static boolean fighting(AzazelEntity a) {
         var tag = a.getPersistentData();
         if (tag.contains(AzazelTrial.TAG) || tag.contains(AzazelDirector.HELD) || tag.contains(AzazelDirector.WAITING) || tag.contains(AzazelDirector.DONE) || AzazelDirector.inScene(a)) return false;
-        return a.getEntityData().get(AzazelEntity.IS_AGGRO) && a.getEntityData().get(AzazelEntity.ATTACK_STATE) < 9;
+        // not his death (9) or his spawn (10); his own attacks are 11 to 14 (they wiped our blows in flight while they were taken for "not fighting")
+        int st = a.getEntityData().get(AzazelEntity.ATTACK_STATE);
+        return a.getEntityData().get(AzazelEntity.IS_AGGRO) && st != AzazelDirector.DEATH && st != AzazelDirector.SPAWN;
     }
 
     static List<Player> foes(ServerLevel level, AzazelEntity a) {
@@ -254,7 +287,7 @@ public final class AzazelFight {
         return out;
     }
 
-    private static List<LivingEntity> statues(ServerLevel level, AzazelEntity a) {
+    static List<LivingEntity> statues(ServerLevel level, AzazelEntity a) {
         AABB box = a.getBoundingBox().inflate(RANGE, 24, RANGE);
         List<LivingEntity> out = new ArrayList<>(level.getEntitiesOfClass(StatueEntity.class, box, LivingEntity::isAlive));
         out.addAll(level.getEntitiesOfClass(StatueBossunitEntity.class, box, LivingEntity::isAlive));
@@ -262,12 +295,15 @@ public final class AzazelFight {
     }
 
     /** Azazel's own attack damage (the datapack's: 36 plus, with armour shred and pierce on it), more as he weakens. */
-    private static float damage(AzazelEntity a, int phase) {
+    static float damage(AzazelEntity a, int phase) {
         double ad = a.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        return (float) ((ad > 1 ? ad : BASE) * (0.45 + 0.15 * phase));
+        State s = STATES.get(a);
+        float gems = s == null ? 1F : 1F + 0.06F * s.stolen;          // the gems he has taken back (AzazelWrath.reclaim)
+        return (float) ((ad > 1 ? ad : BASE) * (0.45 + 0.15 * phase)) * gems;
     }
 
-    private static final int[][] MOVES = {{0, 1, 2, 7, 9, 11}, {0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12}, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}};
+    private static final int[][] MOVES = {{0, 1, 2, 7, 9, 11, 15, 17}, {0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19},
+            {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19}};
 
     /** Chooses the next move (never the same twice running); returns its length in ticks. */
     private static int pick(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
@@ -297,19 +333,29 @@ public final class AzazelFight {
             case 12 -> blades(level, a, s, ps, phase);
             case 13 -> summon(level, a, s, phase, statues(level, a).size());
             case 14 -> apotheosis(level, a, s);
+            case 15 -> AzazelWrath.quake(level, a, s, ps, phase);
+            case 16 -> AzazelWrath.gaze(level, a, s, ps, phase);
+            case 17 -> AzazelWrath.volley(level, a, s, ps, phase);
+            case 18 -> {
+                int len = AzazelWrath.reclaim(level, a, s, ps, phase);       // no one wears his gems: something else
+                yield len > 0 ? len : AzazelWrath.quake(level, a, s, ps, phase);
+            }
+            case 19 -> AzazelWrath.arsenal(level, a, s, ps, phase);
+            case 20 -> AzazelWrath.congregation(level, a, s, ps, phase);
+            case 21 -> AzazelWrath.mirrors(level, a, s, ps);
             default -> CineConfig.AZAZEL_TITHE.get() ? tithe(level, a, s, ps, phase) : judgment(level, a, s, ps, phase);
         };
     }
 
-    private static AzazelFx fx(ServerLevel level, int kind, Vec3 at, int ticks, float radius, float param, float aim) {
+    static AzazelFx fx(ServerLevel level, int kind, Vec3 at, int ticks, float radius, float param, float aim) {
         return AzazelFx.spawn(level, kind, at, ticks, radius, param, aim);
     }
 
-    private static float angle(Vec3 dir) {
+    static float angle(Vec3 dir) {
         return (float) Math.atan2(dir.z, dir.x);
     }
 
-    private static void at(State s, long when, Runnable r) {
+    static void at(State s, long when, Runnable r) {
         s.tasks.add(new Task(when, r));
     }
 
@@ -412,7 +458,7 @@ public final class AzazelFight {
         }
     }
 
-    private static void spawnStatue(ServerLevel level, Vec3 at) {
+    static void spawnStatue(ServerLevel level, Vec3 at) {
         if (!NetherExp.STATUE.isPresent()) return;
         Entity st = NetherExp.STATUE.get().create(level);
         if (st == null) return;
@@ -455,10 +501,10 @@ public final class AzazelFight {
     }
 
     /** Ticks from a Spike's spawn to its strike (the mod's own AzazelSpikeEntity: its model, its animation, its damage from the server's config). */
-    private static final int SPIKE_LEAD = 25;
+    static final int SPIKE_LEAD = 25;
 
     /** The mod's own spike rises from the floor at {@code at}; it strikes {@link #SPIKE_LEAD} ticks later, as in the True Azazel's fight. */
-    private static void spike(ServerLevel level, AzazelEntity a, Vec3 at) {
+    static void spike(ServerLevel level, AzazelEntity a, Vec3 at) {
         if (!NetherExp.SPIKE_ENTITY.isPresent()) return;
         AzazelSpikeEntity sp = NetherExp.SPIKE_ENTITY.get().create(level);
         if (sp == null) return;
@@ -682,7 +728,7 @@ public final class AzazelFight {
      * The hall's power gathers in him for five seconds, fed by three statues. A wall (or a hundred blocks of distance) stops it. Kill
      * every statue and it fails: he stands open for a while. Otherwise it takes most of your life.
      */
-    private static int apotheosis(ServerLevel level, AzazelEntity a, State s) {
+    static int apotheosis(ServerLevel level, AzazelEntity a, State s) {
         long now = level.getGameTime();
         anim(a, "f_gather", 125);
         int gen = ++s.apoGen;
@@ -740,18 +786,18 @@ public final class AzazelFight {
 
     // ------------------------------------------------------------------ he comes for you himself
 
-    private static Player nearest(AzazelEntity a, List<Player> ps) {
+    static Player nearest(AzazelEntity a, List<Player> ps) {
         Player best = ps.get(0);
         for (Player p : ps) if (p.distanceToSqr(a) < best.distanceToSqr(a)) best = p;
         return best;
     }
 
-    private static Vec3 flat(Vec3 v) {
+    static Vec3 flat(Vec3 v) {
         Vec3 f = v.multiply(1, 0, 1);
         return f.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : f.normalize();
     }
 
-    private static void face(AzazelEntity a, Vec3 dir) {
+    static void face(AzazelEntity a, Vec3 dir) {
         float yaw = (float) (Math.atan2(dir.z, dir.x) * 180 / Math.PI) - 90F;
         a.setYRot(yaw);
         a.yBodyRot = yaw;
@@ -930,7 +976,7 @@ public final class AzazelFight {
 
     // ------------------------------------------------------------------ what they share
 
-    private static Vec3 floor(ServerLevel level, Vec3 p) {
+    static Vec3 floor(ServerLevel level, Vec3 p) {
         BlockPos b = BlockPos.containing(p);
         for (int i = 0; i < 6 && level.isEmptyBlock(b.below()); i++) b = b.below();
         return new Vec3(p.x, b.getY(), p.z);
@@ -943,14 +989,14 @@ public final class AzazelFight {
         }
     }
 
-    private static List<LivingEntity> near(ServerLevel level, AzazelEntity a, Vec3 at, double r, double up) {
+    static List<LivingEntity> near(ServerLevel level, AzazelEntity a, Vec3 at, double r, double up) {
         return level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r, up, r),
                 v -> v != a && v.isAlive() && !(v instanceof StatueEntity) && !(v instanceof StatueBossunitEntity)
                         && !(v instanceof Player p && (p.isCreative() || p.isSpectator())) && !a.isAlliedTo(v)
                         && !v.getType().getDescriptionId().contains("netherman") && v.position().subtract(at).horizontalDistance() <= r);
     }
 
-    private static void hit(AzazelEntity a, LivingEntity v, float dmg, Vec3 from, double push, double lift) {
+    static void hit(AzazelEntity a, LivingEntity v, float dmg, Vec3 from, double push, double lift) {
         v.invulnerableTime = 0;
         float before = v.getHealth();
         boolean hurt = v.hurt(a.damageSources().mobAttack(a), dmg);

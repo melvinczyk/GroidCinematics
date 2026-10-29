@@ -384,7 +384,7 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
 
       super.tick();
       if (this.level().isClientSide && this.gemForm() && !this.deathCutscene() && !this.isInvisible()) this.shedGemDust();   // GROID
-      if (!this.level().isClientSide && !this.isRemoved()) {
+      if (!this.level().isClientSide && !this.isRemoved() && !this.dead) {   // GROID: dead, his fight stops (it gave him health back after his Ash, and he stood again)
          if (RealmController.tick(this)) {
             this.bossBar.setVisible(this.state().fighting());
             this.bossBar.setProgress(Math.max(0.0F, Math.min(1.0F, this.getHealth() / this.getMaxHealth())));
@@ -1033,7 +1033,7 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
          this.setNoAi(false);
          this.setNoGravity(false);
          this.arena.end();
-         this.setHealth(0.0F);
+         com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> this.setHealth(0.0F));   // GROID: his death, not a blow: the damage caps must not hold it
          super.die(finalSource);
          if (this.dead) {
             SpyQuest.onFinalDeath(this, finalSource);
@@ -1494,7 +1494,7 @@ public class PaimonEntity extends PathfinderMob implements GeoEntity {
          this.setNoAi(false);
          this.setNoGravity(false);
          this.arena.end();
-         this.setHealth(0.0F);
+         com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> this.setHealth(0.0F));   // GROID: his death, not a blow
          super.die(source);
          if (this.dead) {
             SpyQuest.onFinalDeath(this, source);

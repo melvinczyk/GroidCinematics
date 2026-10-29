@@ -39,4 +39,6 @@ so back-to-back swings on it can read 0 for that reason, not the cap's.
 
 ## Not covered
 
-A script that sets a boss's health to 0 at high health to kill it is held like a blow (use `/kill`).
+A script that sets a boss's health to 0 at high health to kill it is held like a blow (use `/kill`), unless it goes through `DamageCaps.uncapped`:
+Paimon's death at the end of his Ash scene does (2026-10-28: held to 475, he was marked ash, the Chariot came, and his body stood in the hall for good),
+as do the dev commands `groid paimon fell` / `rise`.

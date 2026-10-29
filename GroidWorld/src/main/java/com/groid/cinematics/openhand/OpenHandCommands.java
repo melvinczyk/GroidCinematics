@@ -105,7 +105,7 @@ public final class OpenHandCommands {
             var m = all.get(0);
             m.held = 0;
             m.debugPhase(2);
-            m.setHealth(1F);
+            com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> m.setHealth(1F));   // the last blow, whole (the caps would hold it)
             m.die(p.damageSources().playerAttack(p));
             return say(c.getSource(), "Paimon is felled.");
         }));
@@ -118,7 +118,7 @@ public final class OpenHandCommands {
             var m = all.get(0);
             m.held = 0;
             m.debugPhase(1);
-            m.setHealth(1F);
+            com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> m.setHealth(1F));
             m.die(p.damageSources().playerAttack(p));
             return say(c.getSource(), "Paimon falls, and rises.");
         }));

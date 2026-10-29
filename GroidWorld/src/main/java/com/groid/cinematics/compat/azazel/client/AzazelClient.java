@@ -30,6 +30,7 @@ public final class AzazelClient {
                 e.registerEntityRenderer(NetherExp.AZAZEL_HUMAN.get(), AzazelTrueRenderer::new));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(com.groid.cinematics.compat.azazel.AzazelFx.TYPE.get(), AzazelFxRenderer::new));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(com.groid.cinematics.compat.azazel.AzazelFx.GEM_COPY.get(), GemCopyRenderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(com.groid.cinematics.compat.azazel.AzazelFx.MIRROR.get(), AzazelCineRenderer::new));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(AzazelTrueChoice.class);
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             ClientScenes.register(AzazelTrueBeats.WAKE, AzazelTrueWakeScript::new);

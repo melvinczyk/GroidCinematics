@@ -26,13 +26,42 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   killing every statue fizzles it and leaves him open x1.35 for 7 s; otherwise 60% of your max health).
 - He comes for you himself (all phases; Smite from the Mask Cracks): **Wheel Rush** (a lane drawn through a player, he charges down it, slam at the end), **Smite** (the mod's spikes follow one player, five in a row), **Wing Cleave** (a gold fan, then his wings cut it; twice from the Mask Falls). Our hits are `mobAttack(Azazel)` scaled from his own attack_damage, so the datapack's armor shred/pierce (`Boss Base Armor.zip`, tier 5) applies.
 - More: **Gilded Rain** (marked columns of gold all over the arena), **Wing Gale** (everything within 14 blocks thrown outward), **Orbit Blades** (the mod's `AzazelSpikesProjectileEntity` circles him in two rings, then flies at you).
+- **His wrath** (`AzazelWrath`, the owner's picks, 2026-10-28, `claude/azazel-epic`; all made of what exists: the Cult of Azazel's entities, items, sounds,
+  our clips, vanilla particles and display entities):
+  - **Earthquake** (all phases): lanes drawn from him through each player and two beside, then the floor cracks down them (the floor's own block thrown up);
+    it takes whoever is on the ground on a lane. The mod's own `AzazelEarthquakeEntity` breaks and places blocks (it would open the Lair onto its lava), so it is not used.
+  - **Gaze of the Mask** (Mask Cracks on): a fan drawn, then a beam from his mask sweeps it, stopped by any block (the pillars are cover); burns.
+  - **Crimson volley** (all phases): three salvos of the mod's Crimson Arrows, and his `AzazelSplashEntity` falling on marked spots, leaving burning pools.
+  - **"You wear my work"** (Mask Cracks on; `reclaim`): he calls back the Apotheosis gems set in whoever carries the most (read from `affix_data.gems`;
+    **the gear keeps every gem**, the owner, 2026-10-28). Their likenesses (display entities of the gems themselves) circle him for 15 s (+3 s a phase):
+    the player gets Weakness and -7% attack damage and armour per gem's worth (rarity: common 1 .. ancient 2.5; at most -50%), he +6% damage and
+    -4% damage taken per worth. Strike a gem (an interaction hitbox) to break it; all broken, it ends and he is open 5 s.
+  - **Cult weapons** (Mask Cracks on; `arsenal`), his own item models on display entities: the **scythe** sweeps a drawn ring round him (jump it), the
+    **spear** is thrown down a lane and stands in the floor, the **shield** floats before him 8 s (projectiles do nothing, blows from in front half).
+  - **The congregation** (from the Mask Cracks, every 45-60 s): 4-6 Believers rise in two rows at the hall's edge and pray (the mod's `IS_PRAYING`
+    pose, no AI); each heals him 0.25% a second (gold thread) until killed; a Manipulator with them, and a Gehinnom Guard from the Mask Falls.
+  - **Mirror Chariots** (the Mask Falls, every 60 s while none stand; `MirrorChariot`, the mod's class with no mind, no boss bar, his model): two
+    circle with him and cast Smite in turn; a blow shatters one (it gathers again 8 s later); only he bleeds gem dust when struck; every 12 s he
+    trades places with one. Our scenes, fight and commands never take a mirror for the Chariot (`MirrorChariot.isMirror`).
+  - **Last breath** (under 10% in the Mask Falls): a bell toll, then the hall darkens every 10 s (Darkness), rests of 10-22 ticks, Apotheosis every 15 s.
+  Test: `-Pautoshot=azazelfight` forces every move at each phase it is in (three frames each, `az_fight_p<phase>_<move>_<tick>.png`), then breaks
+  the called-back gems and strikes a mirror; `/groid azazel move <name> [phase]`. Run 2026-10-28 (`claude/azazel-epic`, through Paimon): every move ran
+  at every phase it belongs to with no error; the called-back gems (2, worth 2.75) took the player to attack 0 and armour 8 to 6.46 with Weakness, and breaking
+  them gave it all back and left him open. Found and fixed on the way: `fighting()` took the mod's own attacks (states 11-14) for "not fighting" and threw
+  away every blow of ours in flight (quake, gaze, volley, reclaim fizzled whenever he used one); the test's camera spot was built before the floor was
+  known (every frame faced a wall) and its health command lacked `set` (the player died on the first move).
 - **Animation**: the real entity is posed by our own clips (`f_strike`, `f_charge`, `f_cast`, `f_gather`, `f_summon` in `azazel_cine.json`, from `tools/gen_azazel_anims.py`): the server sends `CineNetwork.FightMove(entity, clip, ticks)`, `client/FightMoves` plays it and `AzazelCineModel` lays it over the bones like a scene's actor. Poses reuse the cutscene poses (not yet reviewed in Blockbench).
 - **Summoning**: statues *rise* (a gold ring closes for 2 s, then they stand, untouchable 1.5 s); he calls more between blows (every 15 / 12 / 9 s when 4 or fewer stand); each wave brings a **Gem-Keeper** (the Bossunit, tag `GroidGemKeeper`): while it lives his ward is 40% thicker, its death opens him (x1.35) for 5 s and breaks Apotheosis. A dead statue leaves a **sigil**: stand in it for 2 s to seal it, or it rises again once at half health (`GroidRisen`).
 - A wave of statues at each phase (cap 12); x0.5 damage taken while any stand; no damage to him for 20 s and he enrages (judgment every 1.2 s).
-- **The trial** (`AzazelTrial`, `GemCopy`, config `netherman.azazel_trial`, the owner's design, 2026-10-27, `claude/azazel-trial`): when the Mask Cracks scene ends,
-  before the phase's wave, he hangs 7 over the floor, untouchable and casting nothing, and every player within 48 is drawn up into a ring 9 out and 5 up
+- **The trial** (`AzazelTrial`, `GemCopy`, the owner's design, 2026-10-27, `claude/azazel-trial`): **always**, as his second phase begins (the owner,
+  2026-10-28: no config switch any more; `AzazelTrial.due`: owed from phase 1 on however it is reached, a blow past both marks too, until it has run:
+  `GroidTrialDone` on the Chariot, set only when it finishes, so one saved mid-trial runs it again; if no player is in range it waits). When the Mask
+  Cracks scene ends, before the phase's wave, he hangs 7 over the floor, untouchable and casting nothing, and every player within 48 is drawn up into a ring 9 out and 5 up
   (a place there only if he sees it with no block between and the arena's floor is under it: never outside its walls), held by four short red
-  shackle chains, wrists up and out, ankles down and out (`AzazelFx.BIND`, its param the height on the body; Levitation 255 holds them, drift is pulled back). One at a time, in random order, a player is let down
+  shackle chains, wrists up and out, ankles down and out (`AzazelFx.BIND`, its param the height on the body; Levitation 255 holds them, drift is pulled back).
+  **Every other creature in the arena** that would fight (his statues, the Gem-Keeper, anything `Enemy`) is chained where it stands: no AI, invulnerable,
+  harmless (what it was is kept on it, `GroidTrialBound`, and restored at the end or when it loads). A player who comes in during the trial is chained
+  with the rest and has their turn. One at a time, in random order, a player is let down
   5 from the middle and their **gem copy** gathers opposite (2 s of gem dust drawn down out of him). Both are set down only on a firm block that does
   nothing (`AzazelTrial.safe`: blackstone, glass...; never the Lair's `netherman:traphive`, which opens under a player into the lava below it, nor any
   block entity, fluid, fire or magma), the nearest within 5 of the spot. The copy is the player now (`GemCopy`, polished 2026-10-28, `claude/azazel-clone`):
@@ -40,7 +69,7 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   Apotheosis affixes and Sharpness counted; a pickaxe/shovel/hoe only if nothing else; a bow or crossbow only with no melee weapon; a two-handed one
   (Better Combat) empties the off hand), arrows and supplies, **every attribute with all its modifiers**, **the curios and relics they wear**
   (`CloneCurios`: put on the copy, so Curios gives it their modifiers and relic code finds them on it; slots in `data/groidcinematics/curios/entities/gem_copy.json`,
-  grown to the player's count; a curio whose code fails on a non-player is taken off, its stats kept), their effects; then health x10, armour x5, Resistance III.
+  grown to the player's count; a curio whose code fails on a non-player is taken off, its stats kept), their effects; then health x10, armour x5, Resistance IV.
   **It fights as a player** (one goal, `GemCopy.Duel`): sprints and sprint-jumps at them, circles them between swings, swings only at full strength
   (20 / its attack speed), its weapon's **Better Combat attacks** in combo order with their reach, damage multiplier, upswing (the blow lands then, if
   they are still in reach and arc) and sounds, jumps into some swings for the critical (x1.5), raises a **real shield** (vanilla blocking) between
@@ -50,24 +79,24 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   marks, implicits, gems), swings run its on-swing powers, and the right-click power is used when ready (`tryActivateWeaponAbility`, source `MOB`; e.g. Tempest's vortex).
   A copy that falls into his lava (or off the floor) bursts and gathers again on firm ground across from its player.
   It targets, hurts and is hurt by only its own player (and `/kill`); the chained neither hurt nor are hurt. Purple boss bar with its health. It ends when the
-  copy dies (the player is chained again to watch the rest) or the player dies or leaves (the copy crumbles); a duel past 5 minutes crumbles too, so no one
-  hangs forever. Each player once; then all are let down (Slow Falling 5 s) and the phase's wave comes. Copies drop nothing, give no XP, are not saved; a
+  copy dies (the player is chained again to watch the rest) or the player dies or leaves (the copy crumbles); there is no time limit (the owner, 2026-10-28:
+  one of them must fall). Each player once; then all are let down (Slow Falling 5 s) and the phase's wave comes. Copies drop nothing, give no XP, are not saved; a
   Chariot saved mid-trial is restored on load (`GroidTrial` tag). Skin: the player's own skin recoloured on the client as Paimon's gem shape is
   (`GemCopyRenderer`, the `gen_paimon_assets.py gem` ramp and sparkle), sparkle lit, a periwinkle shell. He says one thing, as each copy stands, under the fight (`Bark`, his bank,
   `tr_reborn`, padded, `VOICES['azazel:tr_']` ~10 dB under his scene lines): "From dust... you are reborn." (the owner, 2026-10-27: no more than that).
   Its speed is raised so it chases as fast as its player sprints (a mob's ground speed goes as its speed attribute squared: at a player's 0.1 it crept).
-  Armour x5 needs AttributeFix (in the pack) past vanilla's cap of 30. Test: `/groid azazel trial`, `-Pautoshot=azazeltrial` (checked 2026-10-27:
-  health x10, Resistance III, only its own player's blows land, rechained after, released, and the Mask Cracks starts it on its own).
+  Armour x5 needs AttributeFix (in the pack) past vanilla's cap of 30. Test: `/groid azazel trial`, `-Pautoshot=azazeltrial` (checked 2026-10-28,
+  through Paimon: health 200 -> copy 2000, Resistance IV on the copy though its player had V, armour 30 (the dev client has no AttributeFix: 19 x 5 capped),
+  the Chariot struck for 500 mid-duel took nothing, only its own player's blows land, rechained after, released, the chained wither skeleton and blaze
+  let go with their AI, and the Mask Cracks starts it on its own).
   The test builds the **whole Lair**, not its hall alone: `mansion_boss` and the five pieces the mansion's jigsaw joins to it (`mansion_cave` west,
   `mansion_entercity` east, `mansion_city4` north, `mansion_city1` south, `mansion_churchtop2` on its roof; no rotation), their jigsaw blocks cleared;
   the player is set down only on safe floor (`AzazelTrial.near`), carries a netherite pickaxe in hand, an iron sword and an awakened Tempest in the
   hotbar, a shield and two Cataclysm curios; `GemCopy.trace` logs every swing, blow, shield and power; `az_trial_swing_*` films its combo close up.
   Checked 2026-10-28 (`claude/azazel-clone`, without Simply Swords: see below): it took the sword, not the pickaxe; wore the curios; Better Combat's
   sword combo in order (slash right, slash left, stab) at 12.5 ticks a swing, blows at the upswing, crits off its jumps, its shield raised between
-  swings; the second trial took the bow and loosed full-draw arrows. **Simply Swords not checked in game**: since `libs/` was rebuilt from the pack on
-  2026-10-28, its `-dev` jars (Simply Swords, Simply Tooltips) are the pack's production jars, whose mixins (no refmap) fail in the dev client; real
-  dev builds are needed before the Tempest path can be run.
-Untested in-game.
+  swings; the second trial took the bow and loosed full-draw arrows. Simply Swords loads in the dev client again (its `-dev` jars remade with
+  `tools/dev_remap_mixins.py`, CLAUDE.md); the Tempest path itself is not yet seen: in the 2026-10-28 run `CloneWeapons.best` rated the test's iron sword above the Tempest, so the copy took the sword.
 
 ### How he comes and goes (read from the mod's code, `libs/cultofazazelforge-1.1.4.12.jar`)
 
@@ -141,6 +170,9 @@ passes into the player: the tiers past Ancient and the new gems. What is left of
 
 ### Testing
 
+**Paimon always comes first** (the owner, 2026-10-28): the dev world is new each run, so Paimon stands and any Chariot coming into the world
+(the rite, an egg, `/summon`) is answered by him. Every mode but `azazelscout`/`azazelledger` begins as a player does: the rite raises Paimon, he is
+felled (`groid paimon fell`) and his Ash runs into the Descent (`AzazelShots.paimon`; `azazelpaimon` films it). Never fake it with `paimon_ash`.
 `./gradlew runClient -Pautoshot=<mode>`, always in the superflat dev world (`azazel_flat`, remade each run) and always in his real arena:
 `netherman:mansion_boss` placed in the Nether, the rite built in the middle of its great hall (the upper cathedral, structure x 10, z 24,
 floor at structure y 29, about 30 x 48 blocks and 19 high; not the narrow nave east of it) and its last block placed by a player, the

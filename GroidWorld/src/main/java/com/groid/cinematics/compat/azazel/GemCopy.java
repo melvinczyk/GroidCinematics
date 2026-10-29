@@ -58,7 +58,7 @@ import java.util.UUID;
 /**
  * A player made again out of gem dust by Azazel for his trial ({@link AzazelTrial}): their armour and offhand, their best weapon (not
  * whatever was in their hand: {@link CloneWeapons#best}), every attribute they have this moment ({@link #stats}), the curios and relics they
- * wear ({@link CloneCurios}) and their effects; then ten times their health, five times their armour and Resistance III. Only ever its own
+ * wear ({@link CloneCurios}) and their effects; then ten times their health, five times their armour and Resistance IV. Only ever its own
  * player: nothing else is its target, nothing else can hurt it, and it hurts nothing else. It drops nothing and is not saved.
  * <p>It fights as a player does ({@link Duel}): sprints at them and sprint-jumps the gap, circles them between swings, swings only at full
  * strength, its weapon's Better Combat attacks in combo order with their own reach, timing and animations (its renderer plays them),
@@ -126,7 +126,9 @@ public class GemCopy extends SoulClone {
         AttributeInstance speed = c.getAttribute(Attributes.MOVEMENT_SPEED);
         double v = speed == null ? 0 : speed.getValue();
         if (v > 1e-3) speed.addPermanentModifier(new AttributeModifier(SPEED, "gem_copy_speed", Math.sqrt(PACE * v) / CHASE / v - 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
-        c.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, MobEffectInstance.INFINITE_DURATION, 2, false, false));
+        // Resistance IV exactly, whatever theirs was (a copied Resistance V would leave it unkillable)
+        c.removeEffect(MobEffects.DAMAGE_RESISTANCE);
+        c.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, MobEffectInstance.INFINITE_DURATION, 3, false, false));
         c.setHealth(c.getMaxHealth());
         c.setCustomName(Component.literal(p.getGameProfile().getName()).withStyle(ChatFormatting.LIGHT_PURPLE));
         c.setCustomNameVisible(true);

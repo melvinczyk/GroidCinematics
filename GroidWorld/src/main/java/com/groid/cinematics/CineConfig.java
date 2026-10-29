@@ -77,7 +77,6 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue DRAGON_WAKE_RANGE;
     public static final ForgeConfigSpec.DoubleValue AZAZEL_WARD;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TITHE;
-    public static final ForgeConfigSpec.BooleanValue AZAZEL_TRIAL;
     public static final ForgeConfigSpec.BooleanValue HADEAN;
     public static final ForgeConfigSpec.BooleanValue FAIRKEEPERS;
     /** A diagnostic: one log line per player death, with the killer's weapon and attack damage (see {@code DeathTrace}). */
@@ -305,8 +304,6 @@ public final class CineConfig {
                 .define("azazel_hard", true);
         AZAZEL_TITHE = b.comment("The Tithe: a telegraphed blow that also wears down the armour it hits (\"every blade you break gives my power back as dust\"). Off by default; it costs players gear.")
                 .define("azazel_tithe", false);
-        AZAZEL_TRIAL = b.comment("The trial at the Mask Cracks: each player in turn fights a gem-dust copy of themselves (10x health, 5x armour, Resistance III) while the rest hang in chains and watch.")
-                .define("azazel_trial", true);
         AZAZEL_WARD = b.comment("Damage the Chariot takes while any of his statues stand (1 = no ward).").defineInRange("azazel_ward", 0.5, 0.05, 1.0);
         b.pop();
         b.push("minecraft");

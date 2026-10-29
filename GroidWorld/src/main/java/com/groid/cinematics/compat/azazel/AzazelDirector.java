@@ -63,7 +63,7 @@ public final class AzazelDirector {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
-        if (!(event.getEntity() instanceof AzazelEntity a) || !(event.getLevel() instanceof ServerLevel)) return;
+        if (!(event.getEntity() instanceof AzazelEntity a) || MirrorChariot.isMirror(a) || !(event.getLevel() instanceof ServerLevel)) return;
         TRACKED.add(a);
         PHASES.put(a, a.getEntityData().get(AzazelEntity.PHASE_STATE));
         CompoundTag tag = a.getPersistentData();
@@ -246,7 +246,7 @@ public final class AzazelDirector {
     /** Dying any way but the mod's own (an instant kill): into the mod's death state, and so into the scene. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onDeath(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof AzazelEntity a) || !(a.level() instanceof ServerLevel level) || !enabled()) return;
+        if (!(event.getEntity() instanceof AzazelEntity a) || MirrorChariot.isMirror(a) || !(a.level() instanceof ServerLevel level) || !enabled()) return;
         if (a.getPersistentData().contains(HELD) || a.getPersistentData().contains(DONE) || inScene(a)) return;
         event.setCanceled(true);
         a.setHealth(1F);
@@ -306,6 +306,6 @@ public final class AzazelDirector {
 
     /** Dev: the chariots near this player, whatever state they are in. */
     public static java.util.List<AzazelEntity> near(ServerPlayer p, double r) {
-        return p.level().getEntitiesOfClass(AzazelEntity.class, p.getBoundingBox().inflate(r));
+        return p.level().getEntitiesOfClass(AzazelEntity.class, p.getBoundingBox().inflate(r), a -> !MirrorChariot.isMirror(a));
     }
 }
