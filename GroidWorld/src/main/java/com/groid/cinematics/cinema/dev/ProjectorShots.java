@@ -69,7 +69,11 @@ final class ProjectorShots {
         });
         AutoShot.wait(6);
         grab("projector_flash_toasts.png");
-        AutoShot.wait(110);                                                                             // the rivalry toasts gone: kills, one per tier colour
+        AutoShot.step((mc, p) -> {
+            mc.getToasts().clear();                                                                     // the rivalry toasts gone, so the kills take the top slots
+            return true;
+        });
+        AutoShot.wait(2);
         AutoShot.step((mc, p) -> {
             BoardClient.note(new CineNetwork.BoardNote(CineNetwork.BoardNote.KILL, "Wither   SOLO", "Zerobarbecue117   3:20", "minecraft:wither"));
             BoardClient.note(new CineNetwork.BoardNote(CineNetwork.BoardNote.KILL, "Ender Dragon   NEW RECORD", "blindhustler   3:34", "minecraft:ender_dragon"));
