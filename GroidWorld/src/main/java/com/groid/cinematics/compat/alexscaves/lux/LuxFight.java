@@ -52,9 +52,8 @@ import java.util.WeakHashMap;
  * ours or walk it off the move; the move may turn it ({@link #faceAt}, {@link #face}). A hold always ends on its own time, and anything that
  * stops the fight (a scene, its death) drops every pending step at once, so nothing can leave it stuck or loop.
  * <ul>
- * <li><b>Primordial magma</b> is the deadliest thing in the fight: whoever stands on any of it loses health every quarter second as
- * <b>true damage</b> ({@link #trueHurt}), harder the longer they stay (the mod's own hot-floor hit is cancelled for it). Every hit of magma (the
- * wave, the geysers, magma blocks thrown) is true damage too ({@link #magmaHurt}).</li>
+ * <li><b>Primordial magma</b> (the block, in a fight or not): the mod's own hot-floor hit skips fire protection and everything else ({@link #onHotFloor});
+ * every hit of magma in a move (the wave, the geysers, magma blocks thrown) is true damage too ({@link #magmaHurt}).</li>
  * <li><b>Every damage is a multiplier of its live attack damage</b> ({@link #attack}: the pack's datapack, Auto Leveling, rage), never an absolute number. Blows are mob attacks (armor and protection shred apply to them).</li>
  * <li><b>Up close</b> it answers ({@link #react}): its tail for whoever is behind it, a stomp for whoever is under it, a kick ahead.</li>
  * <li>Its <b>stomps stun</b> whoever they land on for four seconds ({@link #stun}).</li>
@@ -64,12 +63,6 @@ import java.util.WeakHashMap;
  * </ul>
  */
 public final class LuxFight {
-    /** Ticks between bites of the primordial magma, the first bite, the extra each further bite adds, and the most bites that add. */
-    private static final int EVERY = 5;
-    private static final float BITE = 0.125F;
-    private static final float BITE_MORE = 0.025F;
-    private static final int BITES_MAX = 6;
-    private static final String BURN = "GroidLuxBurn";
     /** Its fire is red (dust), not the orange of ordinary flame. */
     static final DustParticleOptions RED = new DustParticleOptions(new Vector3f(0.85F, 0.03F, 0.02F), 1.7F);
     private static final String STUN = "GroidLuxStun";
@@ -109,24 +102,6 @@ public final class LuxFight {
     private LuxFight() {}
 
     // ------------------------------------------------------------------ primordial magma
-
-    @SubscribeEvent
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p) || p.tickCount % EVERY != 0) return;
-        var d = p.getPersistentData();
-        if (p.isCreative() || p.isSpectator() || !p.isAlive() || !onAnyMagma(p)) {
-            if (d.contains(BURN)) d.remove(BURN);
-            return;
-        }
-        int n = Math.min(BITES_MAX, d.getInt(BURN) + 1);
-        d.putInt(BURN, n);
-        ServerLevel level = p.serverLevel();
-        LuxtructosaurusEntity boss = nearestBoss(level, p.position());
-        trueHurt(p, boss == null ? level.damageSources().magic() : level.damageSources().mobAttack(boss), (BITE + BITE_MORE * (n - 1)) * attack(boss));
-        if (boss != null) p.setLastHurtByMob(boss);
-        level.sendParticles(RED, p.getX(), p.getY() + 0.4, p.getZ(), 8, 0.3, 0.4, 0.3, 0.04);
-        if (n % 2 == 1) level.playSound(null, p.blockPosition(), SoundEvents.LAVA_EXTINGUISH, SoundSource.HOSTILE, 0.6F, 0.7F + 0.1F * n);
-    }
 
     /**
      * {@code take} health off {@code v} that nothing turns aside: not armor, fire protection, Fire Resistance, Resistance, absorption or enchantments.
@@ -181,10 +156,18 @@ public final class LuxFight {
         level.sendParticles(RED, v.getX(), v.getY() + 0.4, v.getZ(), 8, 0.3, 0.4, 0.3, 0.04);
     }
 
-    /** AC's magma hurts as a hot floor (fire protection takes it down): ours replaces it ({@link #onPlayerTick}, true damage). */
+    /**
+     * The magma block's own hit (AC's hot floor: any primal or fissure magma, in a fight or not) with nothing to turn it aside: fire protection,
+     * Fire Resistance, armor and enchantments all skip it. The amount is the block's; the rate is the iframes'.
+     */
     @SubscribeEvent
     public static void onHotFloor(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
-        if (event.getEntity() instanceof Player p && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.HOT_FLOOR) && onAnyMagma(p)) event.setCanceled(true);
+        if (!(event.getEntity() instanceof Player p) || !event.getSource().is(net.minecraft.world.damagesource.DamageTypes.HOT_FLOOR) || !onAnyMagma(p)) return;
+        event.setCanceled(true);
+        if (p.level().isClientSide || p.isCreative() || p.isSpectator() || p.isInvulnerable() || p.invulnerableTime > 10) return;
+        trueHurt(p, p.level().damageSources().magic(), event.getAmount());
+        p.invulnerableTime = 20;
+        ((ServerLevel) p.level()).sendParticles(RED, p.getX(), p.getY() + 0.4, p.getZ(), 8, 0.3, 0.4, 0.3, 0.04);
     }
 
     /** The one {@link #trueHurt} is killing, while it does, and whether a totem answered for them. */
