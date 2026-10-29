@@ -33,6 +33,9 @@ public final class LuxRocks {
         final Entity e;
         final Impact impact;
         final long deadline;
+        /** Magma blocks: true damage to whatever they pass through, once each (0: none). */
+        float bite;
+        final java.util.Set<Entity> bitten = new java.util.HashSet<>();
 
         Flight(Entity e, Impact impact, long deadline) {
             this.e = e;
@@ -44,6 +47,8 @@ public final class LuxRocks {
     /** Marks a tephra as ours (kept on the entity, so one saved in an unloaded chunk still never blasts blocks when it comes back). */
     private static final String ROCK = "GroidLuxRock";
     private static final List<Flight> FLIGHTS = new ArrayList<>();
+    /** Health a falling block of magma takes off whatever it hits (nothing turns it aside). */
+    private static final float MAGMA_BITE = 6F;
 
     private LuxRocks() {}
 
@@ -74,10 +79,13 @@ public final class LuxRocks {
         FallingBlockEntity fb = FallingBlockEntity.fall(level, at, state);
         fb.disableDrop();
         fb.dropItem = false;
-        if (hurt > 0) fb.setHurtsEntities(hurt, hurtMax);
+        boolean magma = state.is(com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry.PRIMAL_MAGMA.get());
+        if (hurt > 0 && !magma) fb.setHurtsEntities(hurt, hurtMax);
         fb.setDeltaMovement(vel);
         fb.hurtMarked = true;                                        // its velocity to the client now, not at its next position update
-        FLIGHTS.add(new Flight(fb, impact, level.getGameTime() + 200));
+        Flight f = new Flight(fb, impact, level.getGameTime() + 200);
+        if (hurt > 0 && magma) f.bite = MAGMA_BITE;                  // magma is true damage, as standing on it is
+        FLIGHTS.add(f);
         return fb;
     }
 
@@ -116,7 +124,11 @@ public final class LuxRocks {
             if (now > f.deadline) {
                 it.remove();
                 f.e.discard();
+                continue;
             }
+            if (f.bite > 0)
+                for (var v : LuxFight.foes(level, f.e.position(), 1.2, 1.5))
+                    if (f.e.getBoundingBox().inflate(0.2).intersects(v.getBoundingBox()) && f.bitten.add(v)) LuxFight.magmaHurt(level, null, v, f.bite);
         }
         landed.forEach(Runnable::run);                                // after the loop: an impact may throw more
     }
