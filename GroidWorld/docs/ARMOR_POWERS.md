@@ -18,6 +18,7 @@ ability keys (Cataclysm, Arkane), which cannot be worn at the same time.
 | `armor/power/client/*` | Keys + Harbinger thrusters (`PowerKeys`), HUD (`PowerHud`), Player Animator layer (`PowerAnims`), ledger pages (`LedgerScreen`) |
 | `<mod>/...Power` | Each boss's moves, registered from its mod's compat `init` (so only class-loaded with that mod) |
 | `tools/gen_power_anims.py` | Writes `player_animation/powers.json` (all the wearer animations) |
+| `tools/gen_power_icons.py` | Writes the HUD marks `textures/gui/power/<set>_<n>.png` from each boss mod's own art (Paimon's drawn); `PowerHud.MARKS` names them `gui:<set>_<n>` |
 
 Network: `PowerKey`/`PowerJet` (client to server), `PowerCd`, `PowerAnim`, `PowerShake`, `PowerHarvest`, `PowerActor` (server to
 client).
@@ -26,6 +27,12 @@ Foreign sets (another mod's own armor) register with `Powers.register(set, power
 
 Player Animator is optional (`mods.toml`); without it the moves work unanimated. It is compiled against (`compileOnly`) and
 only touched from `PowerAnims` when `playeranimator` is loaded.
+
+## Keys and failures (2026-10-29)
+
+The client sends every press; the **server** owns the cooldown (a stale client clock, kept across worlds, used to swallow presses). A move that cannot begin
+(no foe in reach, not on the ground) shows "Nothing to use it on" and spends no cooldown. Soul Impale now reaches 16 blocks and the dash carries the
+wearer to the foe's side (it fell short of anything past five blocks, so the blow never landed). Every move has its own mark, none vanilla.
 
 ## Rules every move follows
 

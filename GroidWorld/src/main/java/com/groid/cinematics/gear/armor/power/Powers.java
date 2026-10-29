@@ -155,6 +155,7 @@ public final class Powers {
         u.move = "armor." + look(p) + "." + MoveDamage.SLOTS[slot];
         if (!power.use(p, slot, u)) {
             u.move = before;
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal("Nothing to use it on"), true);
             return;
         }
         int cd = power.cooldown(slot);
