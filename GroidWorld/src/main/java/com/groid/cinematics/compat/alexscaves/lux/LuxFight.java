@@ -1,7 +1,6 @@
 package com.groid.cinematics.compat.alexscaves.lux;
 
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
-import com.github.alexmodguy.alexscaves.server.block.PrimalMagmaBlock;
 import com.github.alexmodguy.alexscaves.server.entity.living.LuxtructosaurusEntity;
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
 import com.github.alexthe666.citadel.animation.Animation;
@@ -52,8 +51,11 @@ import java.util.WeakHashMap;
  * ours or walk it off the move; the move may turn it ({@link #faceAt}, {@link #face}). A hold always ends on its own time, and anything that
  * stops the fight (a scene, its death) drops every pending step at once, so nothing can leave it stuck or loop.
  * <ul>
- * <li><b>Primordial magma</b> is the deadliest thing in the fight: whoever stands on it while it glows loses health every quarter second as
- * <b>true damage</b> ({@link #trueHurt}), harder the longer they stay.</li>
+ * <li><b>Primordial magma</b> is the deadliest thing in the fight: whoever stands on any of it loses health every quarter second as
+ * <b>true damage</b> ({@link #trueHurt}), harder the longer they stay (the mod's own hot-floor hit is cancelled for it). Every hit of magma (the
+ * wave, the geysers, magma blocks thrown) is true damage too ({@link #magmaHurt}).</li>
+ * <li><b>Every number is its attack damage's</b>: the damage written in the moves is against the mod's default (12) and scaled by its live
+ * ATTACK_DAMAGE ({@link #scale}), so the pack's attributes carry to every move. Blows are mob attacks (armor and protection shred apply to them).</li>
  * <li><b>Up close</b> it answers ({@link #react}): its tail for whoever is behind it, a stomp for whoever is under it, a kick ahead.</li>
  * <li>Its <b>stomps stun</b> whoever they land on for four seconds ({@link #stun}).</li>
  * <li>Its fire is <b>red</b>: nobody it hurts and nothing its magma touches is set alight (that fire is orange), and the fire its breath lays on
@@ -112,14 +114,16 @@ public final class LuxFight {
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p) || p.tickCount % EVERY != 0) return;
         var d = p.getPersistentData();
-        if (p.isCreative() || p.isSpectator() || !p.isAlive() || !onGlowingMagma(p)) {
+        if (p.isCreative() || p.isSpectator() || !p.isAlive() || !onAnyMagma(p)) {
             if (d.contains(BURN)) d.remove(BURN);
             return;
         }
         int n = Math.min(BITES_MAX, d.getInt(BURN) + 1);
         d.putInt(BURN, n);
         ServerLevel level = p.serverLevel();
-        trueHurt(p, level.damageSources().magic(), BITE + BITE_MORE * (n - 1));
+        LuxtructosaurusEntity boss = nearestBoss(level, p.position());
+        trueHurt(p, boss == null ? level.damageSources().magic() : level.damageSources().mobAttack(boss), (BITE + BITE_MORE * (n - 1)) * scale(boss));
+        if (boss != null) p.setLastHurtByMob(boss);
         level.sendParticles(RED, p.getX(), p.getY() + 0.4, p.getZ(), 8, 0.3, 0.4, 0.3, 0.04);
         if (n % 2 == 1) level.playSound(null, p.blockPosition(), SoundEvents.LAVA_EXTINGUISH, SoundSource.HOSTILE, 0.6F, 0.7F + 0.1F * n);
     }
@@ -148,11 +152,37 @@ public final class LuxFight {
         }
     }
 
-    /** A hit of its magma: {@code amount} true damage (as standing on the magma is), in red. {@code m} is null for a block thrown loose. */
-    static void magmaHurt(ServerLevel level, LuxtructosaurusEntity m, LivingEntity v, float amount) {
-        trueHurt(v, m == null ? level.damageSources().magic() : level.damageSources().indirectMagic(m, m), amount);
-        if (m != null) v.setLastHurtByMob(m);
+    /** What AC's Luxtructosaurus hits for by default: the number every move's damage below is written against, scaled by the live attribute. */
+    static final double REF_DAMAGE = 12;
+
+    /** Its live ATTACK_DAMAGE (every modifier on it: the pack's attributes, our rage) over the default, so a move written as 14 hits for 14 x this. */
+    static float scale(LuxtructosaurusEntity m) {
+        return m == null ? 1F : (float) (m.getAttributeValue(Attributes.ATTACK_DAMAGE) / REF_DAMAGE);
+    }
+
+    /** The nearest living boss within reach of {@code at}, or null. */
+    static LuxtructosaurusEntity nearestBoss(ServerLevel level, Vec3 at) {
+        LuxtructosaurusEntity best = null;
+        for (LuxtructosaurusEntity b : level.getEntitiesOfClass(LuxtructosaurusEntity.class, new AABB(at, at).inflate(RANGE * 2), Entity::isAlive))
+            if (best == null || b.distanceToSqr(at) < best.distanceToSqr(at)) best = b;
+        return best;
+    }
+
+    /**
+     * A hit of its magma: {@code ref} (written against {@link #REF_DAMAGE}) scaled by the boss's attack damage, as true damage (as standing on the
+     * magma is). {@code m} is the boss it comes from, or null for a block thrown loose (the nearest boss's attack damage is used).
+     */
+    static void magmaHurt(ServerLevel level, LuxtructosaurusEntity m, LivingEntity v, float ref) {
+        LuxtructosaurusEntity by = m != null ? m : nearestBoss(level, v.position());
+        trueHurt(v, by == null ? level.damageSources().magic() : level.damageSources().mobAttack(by), ref * scale(by));
+        if (by != null) v.setLastHurtByMob(by);
         level.sendParticles(RED, v.getX(), v.getY() + 0.4, v.getZ(), 8, 0.3, 0.4, 0.3, 0.04);
+    }
+
+    /** AC's magma hurts as a hot floor (fire protection takes it down): ours replaces it ({@link #onPlayerTick}, true damage). */
+    @SubscribeEvent
+    public static void onHotFloor(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
+        if (event.getEntity() instanceof Player p && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.HOT_FLOOR) && onAnyMagma(p)) event.setCanceled(true);
     }
 
     /** The one {@link #trueHurt} is killing, while it does, and whether a totem answered for them. */
@@ -162,16 +192,6 @@ public final class LuxFight {
     @SubscribeEvent
     public static void onTotem(net.minecraftforge.event.entity.living.LivingUseTotemEvent event) {
         if (event.getEntity() == totemFor) totemUsed = true;
-    }
-
-    private static boolean onGlowingMagma(Player p) {
-        BlockPos feet = p.blockPosition();
-        return glowing(p, feet) || glowing(p, feet.below());
-    }
-
-    private static boolean glowing(Player p, BlockPos pos) {
-        BlockState s = p.level().getBlockState(pos);
-        return s.is(ACBlockRegistry.FISSURE_PRIMAL_MAGMA.get()) || s.is(ACBlockRegistry.PRIMAL_MAGMA.get()) && s.getValue(PrimalMagmaBlock.ACTIVE);
     }
 
     private static boolean onAnyMagma(Player p) {
@@ -389,9 +409,7 @@ public final class LuxFight {
     public static void onPlayerTickStart(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.START || !(event.player instanceof ServerPlayer p) || p.getRemainingFireTicks() <= 0) return;
         boolean byIt = p.getLastHurtByMob() instanceof LuxtructosaurusEntity && p.tickCount - p.getLastHurtByMobTimestamp() <= 3;
-        // its magma, in its fight: away from a living one, magma burns as the mod made it
-        if (byIt || onAnyMagma(p) && !p.level().getEntitiesOfClass(LuxtructosaurusEntity.class, p.getBoundingBox().inflate(RANGE), Entity::isAlive).isEmpty())
-            p.clearFire();
+        if (byIt || onAnyMagma(p)) p.clearFire();
     }
 
     /** The fire its breath lays on the ground goes out as it lands, in red. (Players it sets alight in its own tick: put out here too.) */
@@ -542,8 +560,9 @@ public final class LuxFight {
         s.tasks.add(new Task(when, r));
     }
 
+    /** A blow of its own: {@code amount} is written against {@link #REF_DAMAGE}; the hit is its attack damage's, a mob attack, so the pack's shred and pierce apply. */
     static void hurt(ServerLevel level, LuxtructosaurusEntity m, LivingEntity v, float amount) {
-        v.hurt(level.damageSources().indirectMagic(m, m), amount);
+        v.hurt(level.damageSources().mobAttack(m), amount * scale(m));
     }
 
     static void fling(LivingEntity v, Vec3 out, double up) {

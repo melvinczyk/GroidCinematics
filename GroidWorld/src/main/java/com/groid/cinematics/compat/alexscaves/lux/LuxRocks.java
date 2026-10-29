@@ -80,7 +80,8 @@ public final class LuxRocks {
         fb.disableDrop();
         fb.dropItem = false;
         boolean magma = state.is(com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry.PRIMAL_MAGMA.get());
-        if (hurt > 0 && !magma) fb.setHurtsEntities(hurt, hurtMax);
+        float k = LuxFight.scale(LuxFight.nearestBoss(level, Vec3.atCenterOf(at)));        // its attack damage's, as its blows are
+        if (hurt > 0 && !magma) fb.setHurtsEntities(hurt * k, Math.max(1, Math.round(hurtMax * k)));
         fb.setDeltaMovement(vel);
         fb.hurtMarked = true;                                        // its velocity to the client now, not at its next position update
         Flight f = new Flight(fb, impact, level.getGameTime() + 200);
