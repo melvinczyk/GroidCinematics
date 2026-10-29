@@ -197,6 +197,7 @@ public final class SoloBoard {
     }
 
     private static void send(MinecraftServer s, ServerPlayer p, String boss, int hold) {
+        if (com.groid.cinematics.boss.BossRoster.tier(boss) < 1) return;                                 // minibosses are not timed or listed
         List<String> names = SOLOS.getOrDefault(boss, List.of());
         boolean solo = !names.isEmpty();
         Map<String, Long> best = solo ? BEST.getOrDefault(boss, Map.of()) : FASTEST.getOrDefault(boss, Map.of());

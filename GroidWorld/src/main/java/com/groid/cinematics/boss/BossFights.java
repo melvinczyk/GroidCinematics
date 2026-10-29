@@ -312,13 +312,13 @@ public final class BossFights {
         if (BossRules.fighters(f).isEmpty()) return;                                                  // only tickled: nothing to record
         BossLedger.Summary before = ledger.summary(CATALOGUE);
         if (server != null) {
-            SoloBoard.newFight(server, f);
+            if (BossRoster.tier(f.boss) > 0) SoloBoard.newFight(server, f);
             announce(server, f, before);
             TrophyRewards.award(server, f);
         }
         ledger.add(f);
         save();
-        if (server != null) com.groid.cinematics.board.Rivalry.after(server, f, before);
+        if (server != null && BossRoster.tier(f.boss) > 0) com.groid.cinematics.board.Rivalry.after(server, f, before);
         GroidCinematics.LOG.info("[bosses] {} killed in {} by {}", f.boss, SoloBoard.time(f.ms()),
                 String.join(", ", BossRules.credited(f).stream().map(h -> h.name).toList()));
     }
@@ -338,7 +338,7 @@ public final class BossFights {
                 .append(Component.literal(allFirst ? " for the first time" : "").withStyle(ChatFormatting.GRAY));
         if (tier >= 2) line = line.withStyle(ChatFormatting.BOLD);
         server.getPlayerList().broadcastSystemMessage(line, false);
-        if (BossRules.solo(f))
+        if (tier > 0 && BossRules.solo(f))
             server.getPlayerList().broadcastSystemMessage(Component.literal("★ " + f.finisher + " soloed " + BossRoster.name(f.boss) + " in " + SoloBoard.time(f.ms()))
                     .withStyle(ChatFormatting.GOLD), false);
     }

@@ -14,6 +14,7 @@ public final class TrophyStats {
     private TrophyStats() {}
 
     public static void send(ServerPlayer p, ResourceLocation boss) {
+        if (com.groid.cinematics.boss.BossRoster.tier(boss.toString()) < 1) return;
         List<SoloBoard.Stat> all = SoloBoard.stats(p.server, boss.toString());
         CineNetwork.send(p, new CineNetwork.BossStats(boss.toString(), all.size(), all.subList(0, Math.min(MAX, all.size()))));
     }
