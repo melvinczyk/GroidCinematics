@@ -42,10 +42,19 @@ minecraft {
                 if (project.hasProperty('autoshotgui')) property 'groidcine.autoshotgui', 'true'      // frames keep the HUD (default: F1, hidden)
                 args '--width', (project.findProperty('autoshotW') ?: '854').toString(), '--height', (project.findProperty('autoshotH') ?: '480').toString()
             }
+            // ./gradlew runClient -Pdamageaudit : the same audit on the client's integrated server (the dedicated server cannot load the pack's client-only mods)
+            if (project.hasProperty('damageaudit')) {
+                property 'groid.damageaudit', 'true'
+                property 'groidcine.autoshot', 'damageaudit'
+            }
             // ./gradlew runClient -Pwisptrace : write every Wisp exchange to the log and run/logs/wisp_trace.log (also shown by /wisp trace)
             if (project.hasProperty('wisptrace')) property 'groidcine.wisptrace', 'true'
         }
-        server { args '--nogui' }
+        server {
+            args '--nogui'
+            // ./gradlew runServer -Pdamageaudit : boss.DamageAudit measures every boss we touched against the pack's attributes, writes run/damage_audit.txt, stops
+            if (project.hasProperty('damageaudit')) property 'groid.damageaudit', 'true'
+        }
     }
 }
 
