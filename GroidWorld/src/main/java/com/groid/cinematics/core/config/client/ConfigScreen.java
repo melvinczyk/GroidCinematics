@@ -25,7 +25,8 @@ import java.util.Map;
 /**
  * {@code /groid config}: every setting the mod has and every move's damage, for an operator to change while the game runs. The sections down the left,
  * a search box, the settings of a section down the middle (a switch, or a box for a number, a word or a list, and a reset to its default), what a
- * change came to along the bottom. A change is made the moment it is entered (Enter, or leaving the box) and saved by the server; one that only takes
+ * change came to along the bottom. A change is made the moment it is entered (Enter, leaving the box, another tab, or closing the screen; a damage cap as soon as the
+ * typing stops) and saved by the server; one that only takes
  * hold after a restart says so. The "Move damage" section sets how hard each move of each armor and weapon hits, as a percent of the wearer's real hit,
  * and the line at the head of each group sets all of that group's moves at once.
  */
@@ -46,6 +47,9 @@ public final class ConfigScreen extends Screen {
     private final List<Button> tabButtons = new ArrayList<>();
     private final List<EditBox> boxes = new ArrayList<>();
     private final Map<EditBox, Boolean> focusWas = new HashMap<>();
+    /** When a damage cap's box was last typed in: it is sent once typing stops for {@link #LIVE_MS}, without Enter. */
+    private final Map<EditBox, Long> typedAt = new HashMap<>();
+    private static final long LIVE_MS = 600;
     private int viewTop, viewBottom, viewLeft, viewRight;
     /** The "Add a boss" box and the mobs its text finds (id, name, already capped). */
     private EditBox capBox;
@@ -130,6 +134,7 @@ public final class ConfigScreen extends Screen {
 
     @Override
     protected void init() {
+        flush();
         rows.clear();
         tabButtons.clear();
         boxes.clear();
@@ -183,10 +188,12 @@ public final class ConfigScreen extends Screen {
     }
 
     private void buildRows() {
+        flush();
         for (Row r : rows) for (var w : r.widgets) removeWidget(w);
         rows.clear();
         boxes.clear();
         focusWas.clear();
+        typedAt.clear();
         capBox = null;
         capHits.clear();
         String lastGroup = null;
@@ -372,7 +379,10 @@ public final class ConfigScreen extends Screen {
             } else {
                 EditBox box = new EditBox(font, 0, 0, e.type() == ConfigSync.LIST || e.type() == ConfigSync.STRING ? 170 : 90, 16, Component.literal(r.label));
                 box.setMaxLength(e.type() == ConfigSync.LIST ? 8000 : 400);
-                box.setResponder(v -> box.setTextColor(valid(e.type(), v.trim(), e.min(), e.max()) ? 0xE0E0E0 : 0xFF6B6B));
+                box.setResponder(v -> {
+                    box.setTextColor(valid(e.type(), v.trim(), e.min(), e.max()) ? 0xE0E0E0 : 0xFF6B6B);
+                    if (e.path().startsWith(ConfigSync.CAPS) && box.isFocused()) typedAt.put(box, System.currentTimeMillis());
+                });
                 r.main = box;
                 boxes.add(box);
             }
@@ -476,6 +486,19 @@ public final class ConfigScreen extends Screen {
         send(r.entry.path(), v);
     }
 
+    /**
+     * Sends every box whose text differs from the setting, before the rows are rebuilt or the screen closes (switching tab, searching, Done, Esc):
+     * a value typed without Enter is entered, not lost. One that is not allowed is left as it was, quietly.
+     */
+    private void flush() {
+        for (Row r : rows) {
+            if (!(r.main instanceof EditBox box) || r.entry == null) continue;
+            String v = box.getValue().trim();
+            if (!v.equals(values.get(r.entry.path())) && valid(r.entry.type(), v, r.entry.min(), r.entry.max())) send(r.entry.path(), v);
+        }
+        typedAt.clear();
+    }
+
     /** Dev: a setting entered as if typed in its box. */
     public void enter(String path, String value) {
         send(path, value);
@@ -550,6 +573,13 @@ public final class ConfigScreen extends Screen {
             boolean was = focusWas.getOrDefault(b, false);
             if (was && !b.isFocused() && r.entry != null) commit(r);
             focusWas.put(b, b.isFocused());
+            // a damage cap applies as it is typed, once the typing stops (a half-typed number is not allowed to stand: only a whole, allowed one is sent)
+            Long at = typedAt.get(b);
+            if (at != null && System.currentTimeMillis() - at >= LIVE_MS && r.entry != null) {
+                typedAt.remove(b);
+                String v = b.getValue().trim();
+                if (!v.equals(values.get(r.entry.path())) && valid(r.entry.type(), v, r.entry.min(), r.entry.max())) send(r.entry.path(), v);
+            }
         }
         g.fill(PAD - 2, 42, PAD + TAB_W + 2, viewBottom + 2, 0x66000000);
         g.fill(viewLeft - 4, viewTop - 2, viewRight + 2, viewBottom + 2, 0x66000000);
@@ -587,7 +617,7 @@ public final class ConfigScreen extends Screen {
         if (restart) g.drawString(font, font.plainSubstrByWidth("Some changes take hold after a restart", width - 190), PAD, height - 38, 0xFFD166);
         if (!status.isEmpty()) g.drawString(font, font.plainSubstrByWidth(status, width - 190), PAD, height - 20, statusColor);
         else if (!canEdit) g.drawString(font, "You can look but not change: operators only", PAD, height - 20, 0xFF6B6B);
-        else g.drawString(font, font.plainSubstrByWidth("Enter or clicking away applies a change at once; the server saves it", width - 190), PAD, height - 20, 0x808080);
+        else g.drawString(font, font.plainSubstrByWidth("Enter, clicking away or closing applies a change at once (damage caps as you type); the server saves it", width - 190), PAD, height - 20, 0x808080);
         if (hover != null && hover.tip != null && !capListShown()) g.renderTooltip(font, font.split(Component.literal(hover.tip), 260), mx, my);
     }
 
@@ -599,5 +629,12 @@ public final class ConfigScreen extends Screen {
     @Override
     public void onClose() {
         super.onClose();
+    }
+
+    /** Closed any way (Done, Esc, another screen): what was typed and not yet entered is sent first. */
+    @Override
+    public void removed() {
+        flush();
+        super.removed();
     }
 }
