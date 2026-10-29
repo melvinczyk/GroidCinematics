@@ -298,25 +298,64 @@ public final class BossFights {
         DYING.put(l, new Dying(f, by == null ? null : by.getUUID(), l.level().getGameTime() + DEATH_TICKS));
     }
 
-    /** Every tick: a dying boss is rewarded once removed (or after the timeout), and forgotten if it revived (a phase, a resurrection). */
+    /** A boss that is gone with 0 health: a kill only if nothing of its fight is left standing nearby (a boss can die into its next form). */
+    private record Gone(LivingEntity boss, Fight fight, @Nullable UUID finisher, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, Vec3 at, long until) {}
+
+    private static final List<Gone> GONE = new ArrayList<>();
+    /** How long a vanished boss is watched for a successor (ticks). */
+    private static final long SUCCESSOR_TICKS = 100;
+
+    /**
+     * Every tick. A boss is killed only when it is really dead: gone from the world with 0 health and no living tracked boss within 48 blocks to carry
+     * on (its next form, a transformation). A boss that got back up keeps its fight; one removed while still alive (unloaded, swapped for another entity)
+     * is handed to its successor, never rewarded.
+     */
     @SubscribeEvent
     public static void dying(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || DYING.isEmpty()) return;
+        if (e.phase != TickEvent.Phase.END || DYING.isEmpty() && GONE.isEmpty()) return;
+        MinecraftServer server = e.getServer();
         for (var en : new ArrayList<>(DYING.entrySet())) {
             LivingEntity l = en.getKey();
             Dying d = en.getValue();
-            boolean gone = l.isRemoved();
-            if (!gone && l.getHealth() > 0 && !l.isDeadOrDying()) {                                   // got back up: still the same fight
+            boolean removed = l.isRemoved();
+            if (!removed && l.getHealth() > 0 && !l.isDeadOrDying()) {                                // got back up: still the same fight
                 DYING.remove(l);
                 d.fight.end = 0;
                 LIVE.put(l, d.fight);
                 continue;
             }
-            if (!gone && l.level().getGameTime() < d.gaveUp) continue;
+            if (!removed && l.level().getGameTime() < d.gaveUp) continue;
             DYING.remove(l);
-            MinecraftServer server = l.getServer();
-            ServerPlayer by = server == null || d.finisher == null ? null : server.getPlayerList().getPlayer(d.finisher);
-            kill(l, d.fight, by);
+            if (removed && l.getHealth() > 0) {                                                       // removed alive: not a death
+                d.fight.end = 0;
+                GONE.add(new Gone(l, d.fight, null, l.level().dimension(), l.position(), l.level().getGameTime() + SUCCESSOR_TICKS));
+                GroidCinematics.LOG.info("[bosses] {} was removed with {} hp: not a kill, looking for its next form", d.fight.boss, l.getHealth());
+                continue;
+            }
+            GONE.add(new Gone(l, d.fight, d.finisher, l.level().dimension(), l.position(), l.level().getGameTime() + SUCCESSOR_TICKS));
+        }
+        for (Iterator<Gone> it = GONE.iterator(); it.hasNext(); ) {
+            Gone g = it.next();
+            net.minecraft.server.level.ServerLevel level = server.getLevel(g.dim);
+            if (level == null) { it.remove(); continue; }
+            var next = level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(g.at, g.at).inflate(48),
+                    o -> o != g.boss && o.isAlive() && o.getHealth() > 0 && BossRoster.tracked(o.getType()) && !LIVE.containsKey(o) && !o.getPersistentData().getBoolean(DONE));
+            if (!next.isEmpty()) {
+                LivingEntity n = next.get(0);
+                g.fight.boss = BossRoster.id(n.getType());
+                g.fight.end = 0;
+                LIVE.put(n, g.fight);
+                GroidCinematics.LOG.info("[bosses] {} carried on as {}: not a kill", g.boss.getType(), g.fight.boss);
+                it.remove();
+            } else if (level.getGameTime() >= g.until) {
+                it.remove();
+                if (g.boss.getHealth() > 0) {                                                         // vanished alive and nothing took over: dropped, never rewarded
+                    GroidCinematics.LOG.info("[bosses] {} vanished with {} hp and no next form: the fight is dropped", g.fight.boss, g.boss.getHealth());
+                    continue;
+                }
+                ServerPlayer by = g.finisher == null ? null : server.getPlayerList().getPlayer(g.finisher);
+                kill(g.boss, g.fight, by);
+            }
         }
     }
 
