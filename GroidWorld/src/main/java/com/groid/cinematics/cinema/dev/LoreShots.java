@@ -1571,6 +1571,31 @@ final class LoreShots {
         cmd("groid hunt mark 0", "attribute @s minecraft:generic.max_health base set 20");
     }
 
+    /**
+     * Autoshot {@code huntalphahead}: the Alpha's head hardware through real attacks. A fresh Alpha 5 blocks off fights the player (a deep well of life,
+     * held still) while the camera, the player's own, looks at its head from the front for 4 seconds, every 3 ticks: its slashes, stomps and grabs open
+     * and swing the head, and every part of the hardware must stay on it.
+     */
+    static void huntAlphaHeadPlan() {
+        AutoShot.wait(100);
+        String alpha = "@e[type=groidcinematics:annihilation_alpha,limit=1]";
+        String[] others = {"kill @e[type=groidcinematics:sky_lance]", "kill @e[type=groidcinematics:seeker_drone]", "kill @e[type=legendary_monsters:wandering_eye]"};
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival",
+                "attribute @s minecraft:generic.max_health base set 1000", "effect give @s minecraft:instant_health 1 20 true", "effect give @s minecraft:resistance 600 4 true",
+                "tp @s 0.5 -60 0.5 0 0", "kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "groid hunt gate open", "wisp off", "groid hunt mark 4");
+        AutoShot.wait(20);
+        cmd("groid hunt alpha");
+        AutoShot.wait(60);
+        cmd(others);
+        cmd("effect give @s minecraft:slowness 30 255 true", "effect clear @s minecraft:darkness", "tp " + alpha + " 0.5 -60 6 180 0", "tp @s 0.5 -60 0.5 0 -22");
+        for (int i = 0; i < 40; i++) {
+            AutoShot.wait(3);
+            cmd(others);
+            shot("head_" + (i < 10 ? "0" : "") + i + ".png", "tp @s 0.5 -60 0.5 facing entity " + alpha + " eyes", 0);
+        }
+        cmd("groid hunt mark 0", "groid hunt leave", "attribute @s minecraft:generic.max_health base set 20", "effect clear @s");
+    }
+
     /** Autoshot {@code huntpack}: the hound sent at Mark 3 (its rift, its steps toward you), made the Alpha at Mark 5, close up beside a plain one, then gone with its own teleport at Mark 2. */
     static void huntPackPlan() {
         AutoShot.wait(100);

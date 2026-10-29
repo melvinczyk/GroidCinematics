@@ -1,4 +1,4 @@
-558	
+559	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -129,6 +129,7 @@
 1	 0 10
 1	 0 5
 7	 0 90
+1	 0.5 -60 6 180 0
 2	 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 2	 10
 2	 100 minecraft:player_attack by @s
@@ -289,7 +290,7 @@
 1	 entities
 1	 entities set in the config)
 1	 eye 
-22	 eyes
+23	 eyes
 1	 facing 
 2	 facing entity 
 2	 facing entity @e[type=groidcinematics:
@@ -1075,7 +1076,7 @@
 1	.part
 4	.passive
 1	.pdb
-103	.png
+104	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1121,7 +1122,7 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-29	0
+30	0
 1	0+$
 1	0.44
 1	0.5 -60 -22
@@ -1383,7 +1384,7 @@
 1	@e[type=cataclysm:scylla,limit=1]
 1	@e[type=dungeonnowloading:fairkeeper_serpent_caller,limit=1]
 2	@e[type=groidcinematics:
-3	@e[type=groidcinematics:annihilation_alpha,limit=1]
+4	@e[type=groidcinematics:annihilation_alpha,limit=1]
 1	@e[type=groidcinematics:seeker_drone,limit=1,sort=nearest]
 1	@e[type=groidcinematics:sky_lance,limit=1,sort=nearest]
 1	@e[type=legendary_monsters:annihilation_pursuer
@@ -5727,6 +5728,7 @@
 2	annihilate
 1	annihilation pursuer
 4	annihilation_alpha
+1	annihilation_alpha_parts
 1	annihilation_laser_charge
 5	annihilation_pursuer
 1	announce
@@ -5752,6 +5754,20 @@
 1	anything hostile
 1	anything hunting me
 1	anything in your hand
+1	apCBackL
+1	apCBackR
+1	apCLensL
+1	apCLensR
+1	apCLenses
+1	apCNeck
+1	apCheekBracketL
+1	apCheekBracketR
+1	apFlankFinL1
+1	apFlankFinL2
+1	apFlankFinR1
+1	apFlankFinR2
+1	apRearFin1
+1	apRearFin2
 1	apex
 1	apex_swap
 1	apo_reveal
@@ -5928,8 +5944,8 @@
 4	attention
 1	attention_mask
 4	attribute 
-2	attribute @s minecraft:generic.max_health base set 1000
-2	attribute @s minecraft:generic.max_health base set 20
+3	attribute @s minecraft:generic.max_health base set 1000
+3	attribute @s minecraft:generic.max_health base set 20
 1	attribute @s minecraft:generic.max_health base set 200
 1	attribute @s minecraft:generic.max_health base set 400
 4	attribute @s minecraft:generic.max_health get
@@ -6970,6 +6986,7 @@
 2	cod
 1	cold down
 4	collapsed
+2	collar
 6	collect
 1	collect again
 1	collect drop again
@@ -7121,7 +7138,7 @@
 1	cube_front_down_right
 1	cube_front_top_left
 1	cube_front_top_right
-1	cube_r1
+2	cube_r1
 1	cube_r2
 1	cube_r3
 1	cube_r4
@@ -7642,8 +7659,8 @@
 1	eeeabsmobs:realm_warden
 1	eeeabsmobs:skyfall_hammer|minecraft:anvil
 1	eel
-7	effect clear @s
-1	effect clear @s minecraft:darkness
+8	effect clear @s
+2	effect clear @s minecraft:darkness
 2	effect clear @s minecraft:night_vision
 2	effect clear @s minecraft:resistance
 2	effect give 
@@ -7654,7 +7671,7 @@
 1	effect give @s minecraft:health_boost 100000 9 true
 1	effect give @s minecraft:instant_damage 1 1 true
 4	effect give @s minecraft:instant_health 1 10 true
-2	effect give @s minecraft:instant_health 1 20 true
+3	effect give @s minecraft:instant_health 1 20 true
 5	effect give @s minecraft:instant_health 1 4 true
 2	effect give @s minecraft:instant_health 1 8 true
 2	effect give @s minecraft:instant_health 1 9 true
@@ -7671,10 +7688,11 @@
 1	effect give @s minecraft:resistance 100000 255 true
 56	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:resistance 600 4
+1	effect give @s minecraft:resistance 600 4 true
 2	effect give @s minecraft:saturation 100000 4 true
 1	effect give @s minecraft:slow_falling infinite 0 true
 1	effect give @s minecraft:slowness 3 255 true
-1	effect give @s minecraft:slowness 30 255 true
+2	effect give @s minecraft:slowness 30 255 true
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:strength 600 0
 3	effect give @s minecraft:water_breathing 100000 0 true
@@ -7993,7 +8011,7 @@
 6	f_strike
 7	f_summon
 3	f_thanks
-1	face
+4	face
 2	facet_cut
 2	facing
 10	fact
@@ -8286,16 +8304,16 @@
 1	game
 61	gamemode creative
 22	gamemode spectator
-66	gamemode survival
+67	gamemode survival
 2	gamerule announceAdvancements false
-74	gamerule doDaylightCycle false
+75	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-82	gamerule doMobSpawning false
+83	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule logAdminCommands false
 3	gamerule mobGriefing false
 6	gamerule screenShake false
-28	gamerule sendCommandFeedback false
+29	gamerule sendCommandFeedback false
 4	gamerule sendCommandFeedback true
 2	gang
 3	gap
@@ -8672,14 +8690,14 @@
 2	groid helvar soulrider near
 1	groid helvar villain
 1	groid helvar watcher
-2	groid hunt alpha
-3	groid hunt gate open
+3	groid hunt alpha
+4	groid hunt gate open
 1	groid hunt laser
-1	groid hunt leave
-5	groid hunt mark 0
+2	groid hunt leave
+6	groid hunt mark 0
 2	groid hunt mark 2
 2	groid hunt mark 3
-2	groid hunt mark 4
+3	groid hunt mark 4
 1	groid hunt mark 5
 2	groid hunt pursuer
 1	groid ignis bare
@@ -9106,6 +9124,7 @@
 1	he'll
 1	he's court
 106	head
+1	head_
 3	head_pieces
 1	heading out
 1	heads
@@ -9505,6 +9524,7 @@
 1	hunt_scan_
 1	hunt_test
 1	huntalpha
+1	huntalphahead
 1	hunted
 1	huntlaser
 2	hurry
@@ -9960,7 +9980,7 @@
 1	kill @e[type=!minecraft:player,type=!cataclysm:the_leviathan]
 2	kill @e[type=!minecraft:player,type=!groidcinematics:wisp]
 1	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..200]
-5	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]
+6	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]
 3	kill @e[type=!minecraft:player,type=!minecraft:item,distance=..60]
 1	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:soul_fx,type=!groidcinematics:soul_tentacle,name=!\\"Envoy of Helvar\\",distance=..60]
 2	kill @e[type=!minecraft:player,type=!minecraft:item,type=!groidcinematics:wisp,distance=..60]
@@ -9983,9 +10003,9 @@
 1	kill @e[type=groidcinematics:occultore]
 1	kill @e[type=groidcinematics:paimon]
 1	kill @e[type=groidcinematics:scroll_binder]
-3	kill @e[type=groidcinematics:seeker_drone]
+4	kill @e[type=groidcinematics:seeker_drone]
 1	kill @e[type=groidcinematics:seeping]
-3	kill @e[type=groidcinematics:sky_lance]
+4	kill @e[type=groidcinematics:sky_lance]
 1	kill @e[type=groidcinematics:soul_clone]
 4	kill @e[type=groidcinematics:soul_hound]
 1	kill @e[type=groidcinematics:soul_rider]
@@ -9999,7 +10019,7 @@
 3	kill @e[type=item]
 1	kill @e[type=legendary_monsters:annihilation_pursuer]
 1	kill @e[type=legendary_monsters:posessed_paladin]
-1	kill @e[type=legendary_monsters:wandering_eye]
+2	kill @e[type=legendary_monsters:wandering_eye]
 1	kill @e[type=minecraft:creeper]
 1	kill @e[type=minecraft:enderman]
 5	kill @e[type=minecraft:item]
@@ -10515,7 +10535,7 @@
 2	mah
 2	mai
 3	mail
-7	main
+8	main
 1	mainBooster
 3	main_controller
 1	majruszsdifficulty:cerberus
@@ -13607,7 +13627,7 @@
 1	time set 23990
 6	time set 6000
 41	time set midnight
-28	time set noon
+29	time set noon
 1	timeWithoutTarget
 4	timer
 2	timers
@@ -13689,7 +13709,7 @@
 6	tower
 2	tower_attack
 1	town
-3	tp 
+4	tp 
 1	tp @e[type=eeeabsmobs:nameless_guardian] 
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
@@ -13735,10 +13755,11 @@
 1	tp @s 0.5 -60 0.5 -60 -70
 7	tp @s 0.5 -60 0.5 -90 0
 1	tp @s 0.5 -60 0.5 0 -20
+1	tp @s 0.5 -60 0.5 0 -22
 1	tp @s 0.5 -60 0.5 0 -45
 2	tp @s 0.5 -60 0.5 0 -75
 1	tp @s 0.5 -60 0.5 0 -80
-4	tp @s 0.5 -60 0.5 0 0
+5	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
 41	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
@@ -13750,7 +13771,7 @@
 8	tp @s 0.5 -60 0.5 facing 12 -60 0.5
 4	tp @s 0.5 -60 0.5 facing 12 -60 12
 1	tp @s 0.5 -60 0.5 facing 30 -60 30
-7	tp @s 0.5 -60 0.5 facing entity 
+8	tp @s 0.5 -60 0.5 facing entity 
 4	tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_clone,limit=1] eyes
 1	tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_hound,limit=1,sort=nearest] eyes
 1	tp @s 0.5 -60 0.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
@@ -14660,7 +14681,7 @@
 1	wisp my favourite food is pizza
 1	wisp my name is Nick
 1	wisp my nether coords
-2	wisp off
+3	wisp off
 1	wisp ping that
 1	wisp put all my junk in the chests
 1	wisp remember this spot as camp

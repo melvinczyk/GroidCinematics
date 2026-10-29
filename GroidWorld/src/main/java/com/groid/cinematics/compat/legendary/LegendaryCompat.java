@@ -63,6 +63,7 @@ public final class LegendaryCompat {
         com.groid.cinematics.gear.weapon.client.WeaponHud.marks("legendary_monsters:knights_sword#0", "legendary_monsters:knights_sword_blade_half|minecraft:iron_sword", "legendary_monsters:soul_candle|minecraft:iron_chain");
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.legendary.paladin.client.PaladinClientEvents.class);
         if (net.minecraftforge.fml.ModList.get().isLoaded("geckolib")) com.groid.cinematics.compat.legendary.obliterator.hunt.client.HuntRenderer.register(modBus);
+        com.groid.cinematics.compat.legendary.obliterator.hunt.client.AlphaParts.register(modBus);
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             // enqueued: runs after the mod's own setup has registered its renderer, so ours replaces it
             var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("legendary_monsters", "the_obliterator"));

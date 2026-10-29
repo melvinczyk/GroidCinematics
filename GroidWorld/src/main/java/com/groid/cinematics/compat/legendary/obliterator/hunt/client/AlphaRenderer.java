@@ -9,6 +9,7 @@ import net.miauczel.legendary_monsters.entity.client.Render.AnnihilationPursuerR
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -29,6 +30,7 @@ public final class AlphaRenderer extends AnnihilationPursuerRenderer {
         this.model = new AlphaModel(ctx.bakeLayer(ModModelLayers.ANNIHILATION_PURSUER_LAYER));
         // the mod's own eye glow (always its green) gives way to one that glows red
         layers.replaceAll(l -> l instanceof EyesLayer ? new Eyes(this) : l);
+        addLayer(new Hardware(this, AlphaParts.Set.of(ctx.bakeLayer(AlphaParts.LAYER))));
     }
 
     @Override
@@ -40,6 +42,32 @@ public final class AlphaRenderer extends AnnihilationPursuerRenderer {
     protected void scale(AnnihilationPursuerEntity e, PoseStack pose, float partial) {
         super.scale(e, pose, partial);
         pose.scale(SCALE, SCALE, SCALE);
+    }
+
+    /** The housings, visor, plates, clamps, fins and collar ({@link AlphaParts}), drawn from the head's and neck's own posed bones. */
+    private static final class Hardware extends RenderLayer<AnnihilationPursuerEntity, AnnihilationPursuerModel<AnnihilationPursuerEntity>> {
+        private final AlphaParts.Set parts;
+
+        Hardware(RenderLayerParent<AnnihilationPursuerEntity, AnnihilationPursuerModel<AnnihilationPursuerEntity>> parent, AlphaParts.Set parts) {
+            super(parent);
+            this.parts = parts;
+        }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, AnnihilationPursuerEntity e, float limb, float limbSpeed, float partial,
+                           float age, float yaw, float pitch) {
+            if (e.isInvisible() || !(getParentModel() instanceof AlphaModel m)) return;               // gone (mid-teleport): so is the hardware
+            var buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(SKIN));
+            int overlay = LivingEntityRenderer.getOverlayCoords(e, 0F);
+            pose.pushPose();
+            m.toFace(pose);
+            parts.face().render(pose, buffer, light, overlay);
+            pose.popPose();
+            pose.pushPose();
+            m.toCollar(pose);
+            parts.collar().render(pose, buffer, light, overlay);
+            pose.popPose();
+        }
     }
 
     private static final class Eyes extends RenderLayer<AnnihilationPursuerEntity, AnnihilationPursuerModel<AnnihilationPursuerEntity>> {
