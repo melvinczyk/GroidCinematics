@@ -2261,7 +2261,6 @@
 7	GroidKeptBy
 2	GroidKeptUntil
 1	GroidLedgerDream
-1	GroidLuxBurn
 1	GroidLuxMove
 1	GroidLuxRock
 1	GroidLuxStun
