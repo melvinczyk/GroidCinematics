@@ -155,6 +155,7 @@
 1	 DAYS
 1	 Divine Chariot(s).
 1	 Go for the banner.
+1	 Health
 1	 Hurt.
 1	 I can't say yet. Not until you've seen more.
 1	 It's a curse. Don't.
@@ -421,8 +422,9 @@
 1	 minecraft:blackstone
 2	 minecraft:dark_prismarine
 1	 minecraft:end_rod
-1	 minecraft:generic.max_health get
+2	 minecraft:generic.max_health get
 1	 minecraft:generic.max_health modifier add 6c1b2a4e-0000-4000-8000-00000000d001 test 30 multiply
+1	 minecraft:generic.movement_speed get
 4	 minecraft:gold_block
 1	 minecraft:gray_concrete
 1	 minecraft:polished_blackstone
@@ -956,7 +958,9 @@
 3	,\\n{\\"time\\":\\"
 2	,limit=1]
 2	,limit=1] eyes
+1	,name=!\\"The Hunt Alpha\\",limit=1]
 1	,name=!\\"The Hunt Alpha\\"] 4 -60 12 180 0
+1	,name=\\"The Hunt Alpha\\",limit=1]
 1	,name=\\"The Hunt Alpha\\"] -3 -60 12 180 0
 1	,solo=true]
 1	,| and | or |&
@@ -5908,7 +5912,7 @@
 1	attack_stomp
 4	attention
 1	attention_mask
-2	attribute 
+4	attribute 
 1	attribute @s minecraft:generic.max_health base set 1000
 1	attribute @s minecraft:generic.max_health base set 20
 1	attribute @s minecraft:generic.max_health base set 200
@@ -6504,6 +6508,8 @@
 4	by
 1	by itself
 1	by yourself
+1	by_alpha
+1	by_plain
 3	bye
 2	bye bye
 1	byebye
@@ -7152,6 +7158,8 @@
 2	dagonzillaevolved
 2	damage
 3	damage 
+1	damage @e[tag=by_alpha,limit=1] 10 minecraft:mob_attack by 
+1	damage @e[tag=by_plain,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:generic
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:player_attack by @s
@@ -7199,7 +7207,9 @@
 1	data get block 3 -60 0 Items
 1	data get block 4 -60 -3 Items
 1	data get block 4 -60 3 Items
-1	data get entity 
+2	data get entity 
+1	data get entity @e[tag=by_alpha,limit=1] Health
+1	data get entity @e[tag=by_plain,limit=1] Health
 1	data get entity @e[type=minecraft:end_crystal,limit=1] Invulnerable
 1	data get entity @e[type=minecraft:item,limit=1] Item
 3	data get entity @s ActiveEffects
@@ -8256,8 +8266,8 @@
 1	gamerule logAdminCommands false
 3	gamerule mobGriefing false
 6	gamerule screenShake false
-24	gamerule sendCommandFeedback false
-1	gamerule sendCommandFeedback true
+25	gamerule sendCommandFeedback false
+2	gamerule sendCommandFeedback true
 2	gang
 3	gap
 1	gaple
@@ -9918,6 +9928,7 @@
 1	kill @e[type=minecraft:creeper]
 1	kill @e[type=minecraft:enderman]
 5	kill @e[type=minecraft:item]
+1	kill @e[type=minecraft:pig]
 1	kill @e[type=minecraft:skeleton]
 1	kill @e[type=minecraft:wither]
 5	kill @e[type=minecraft:zombie]
@@ -13047,6 +13058,8 @@
 1	summon minecraft:zombie 9 -60 -9 {NoAI:1b}
 1	summon mutantmonsters:mutant_skeleton -12 -60 -6 {NoAI:1b}
 2	summon netherman:azazel 
+1	summon pig 0.5 -60 40 
+1	summon pig 3.5 -60 40 
 1	summon roaring:dark_fountain 
 1	summon ydtwo:twisted_warden 
 1	summon1
@@ -15118,6 +15131,7 @@
 4	zoom
 1	{
 1	{ForgeData:{Soloist:\\"melvin0czyk\\",SoloMs:83412L}}
+1	{NoAI:1b,Attributes:[{Name:\\"minecraft:generic.max_health\\",Base:100d}],Health:100f,Tags:[\\"%s\\"]}
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:200f,Attributes:[{Name:\\"generic.max_health\\",Base:200}]}
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b,Health:300f,Attributes:[{Name:\\"generic.max_health\\",Base:300}]}
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b}
