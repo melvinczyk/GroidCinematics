@@ -33,6 +33,8 @@ public final class AlexCavesCompat {
         com.groid.cinematics.gear.armor.power.Powers.register("lux", new com.groid.cinematics.compat.alexscaves.lux.LuxPower());
         com.groid.cinematics.gear.armor.power.Powers.register("tremor", new com.groid.cinematics.compat.alexscaves.tremorzilla.TremorPower());
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.alexscaves.lux.LuxFight.class);
+        MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.alexscaves.lux.LuxGround.class);
+        MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.alexscaves.lux.LuxRocks.class);
         CineCommand.branch(LuxCommands::register);
         MinecraftForge.EVENT_BUS.register(TremorBoss.class);
         TremorBoss.registerTitan();
@@ -53,6 +55,7 @@ public final class AlexCavesCompat {
             com.groid.cinematics.cinema.dev.AutoShot.world = "tremor_flat";
             com.groid.cinematics.cinema.dev.AutoShot.flat = true;
         }
+        MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.alexscaves.lux.client.LuxRedFire.class);
         MinecraftForge.EVENT_BUS.register(TremorRender.class);
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.alexscaves.tremorzilla.client.TremorArmorBeam.class);
         com.groid.cinematics.core.titan.client.TitanBolts.look(com.groid.cinematics.core.titan.client.TitanBolts.TREMOR,

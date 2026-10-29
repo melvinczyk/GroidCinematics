@@ -60,7 +60,9 @@ public final class LuxDirector {
                 continue;
             }
             Animation a = m.getAnimation();
-            if (m.getPersistentData().contains(HELD) || m.getPersistentData().getBoolean(LuxFight.MOVE) || inScene(m) || m.getAnimationTick() > 3) continue;
+            // MOVE marks a roar of the fight's own: it only ever stands for the roar, never for the fall
+            if (m.getPersistentData().contains(HELD) || a == LuxtructosaurusEntity.ANIMATION_ROAR && m.getPersistentData().getBoolean(LuxFight.MOVE) || inScene(m)
+                    || m.getAnimationTick() > 3) continue;
             if (a == LuxtructosaurusEntity.ANIMATION_SUMMON && m.isAlive()) startWake(level, m);
             else if (a == LuxtructosaurusEntity.ANIMATION_ROAR && m.isAlive()) startRage(level, m);
             else if (a == LuxtructosaurusEntity.ANIMATION_EPIC_DEATH) startDeath(level, m);
