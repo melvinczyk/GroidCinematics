@@ -1971,7 +1971,7 @@
 1	Ender Dragon
 1	Ender Dragon   NEW RECORD
 1	Enough. I'm gone. You know where the 'sorry' is.
-1	Enter or clicking away applies a change at once; the server saves it
+1	Enter, clicking away or closing applies a change at once (damage caps as you type); the server saves it
 3	Envoy of Helvar
 1	Envoy of Helvar - warded: cut down its echoes
 2	Envoys
