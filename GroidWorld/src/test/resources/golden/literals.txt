@@ -6,13 +6,13 @@
 14	  
 2	   
 1	    
-1	        
 1	          
 1	   (got 
 3	   (wanted 
 1	   +
 1	   -
 1	   Damage 
+1	   •   
 1	  '
 1	  (not addressed: it would ignore this without 'wisp')
 12	  ->  
@@ -1091,7 +1091,7 @@
 1	.part
 4	.passive
 1	.pdb
-103	.png
+102	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1715,6 +1715,7 @@
 1	Blend color
 2	BlockEntityTag
 1	Blocks around a Dirge Drummer within which everything of Helvar's fights harder to its drums.
+1	Board: 
 32	Body
 53	Body2
 1	Bold of you to call it that.
@@ -1757,7 +1758,6 @@
 1	C creative dig: destroyBlock=
 1	CARRIES .......... 
 1	CB3F55D3-645C-4F38-A497-9C13A33DB5CF
-1	CHAMPION
 1	CHASING
 1	CHATS
 1	CHATTY/STAY
@@ -2017,6 +2017,7 @@
 1	FETCH/GIFT
 1	FIGHTING, damaged   
 1	FINAL
+1	FIRST BLOOD
 1	FIRST BLOOD 
 1	Fair.
 1	FallDistance
@@ -2063,7 +2064,7 @@
 1	Fire
 1	Fire! Out of it. I've put a ward on you.
 1	Fireball incoming! Hit it back or hide!
-2	First blood
+1	First blood
 1	First blood: 
 1	Fishing is just waiting with extra steps.
 1	Fishing. The one hobby where waiting is winning.
@@ -2672,6 +2673,7 @@
 1	Hm. Maybe. Try being nice for a bit.
 1	Hm? I didn't catch that. Try 'wisp, help'.
 1	Hmph.
+1	Hold a boss record to take the crown
 1	Hold on! Regeneration, coming right up.
 1	Hold on, I'm still on the last one.
 1	Hold on, hold on. Do you need me? Say 'wisp, heal me'. Or just stay alive, I'll notice.
@@ -3053,6 +3055,7 @@
 1	Just us. I know, riveting.
 6	K
 11	KEPT
+1	KILLS
 1	KIND ............. WALKER
 1	KING
 1	KNEEL
@@ -3065,7 +3068,7 @@
 1	Kill him and the host falters.
 1	Kill what holds it and you get it back. Get 100 blocks away and it lifts.
 1	Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
-6	Kills
+5	Kills
 2	Kind
 1	Kneel — Crownless Edict
 1	KneelHandler
@@ -3714,6 +3717,9 @@
 2	R
 1	RANCOR
 2	RECORD PACE
+1	RECORDS
+1	REIGN
+1	REIGN 
 2	RETURN
 1	RETURNED
 1	RMB
@@ -3734,7 +3740,7 @@
 1	Reanimation. Watch for what he raises.
 2	Rec
 2	Record
-2	Records
+1	Records
 1	Records held
 1	Red it is. Very dramatic. I approve.
 1	Red. Now I look like I mean it.
@@ -3802,6 +3808,7 @@
 1	SLAM
 1	SLASH
 1	SOLOED
+1	SOLOS
 1	SOURCE ........... ???
 1	SPEAR
 1	STABILITY
@@ -3847,7 +3854,6 @@
 1	Scared? Only of him. And creepers. And being written down.
 2	Scene
 1	Score
-1	Screen: 
 1	Scylla
 2	Scylla at 
 1	Scylla is down.
@@ -3923,7 +3929,7 @@
 3	SoloMs
 2	Soloed by
 3	Soloist
-2	Solos
+1	Solos
 1	Some Builder guardians have gone wrong. They still guard, they just don't know what.
 1	Some beasts and guardians stay near their own places and never wander.
 1	Some changes take hold after a restart
@@ -5176,6 +5182,7 @@
 1	[dragon] stuck at {}: leaping to {}
 1	[facing=south
 1	[facing=south]
+1	[forge] the champion cannot be drawn with the player renderer; drawing the plain body
 1	[heard] '%s' as %s %s (%s) regard %.1f
 1	[hunt] hound killed at {} by {}
 1	[hunt] hound leaves from {}
@@ -5191,7 +5198,6 @@
 1	[powers] grasp {} -> {}
 1	[powers] no player animation {}
 1	[projector] could not read {}'s gear from {}
-1	[projector] the champion cannot be drawn with the player renderer; drawing the plain body
 1	[projector] {} cannot be drawn in a screen: {}
 1	[projector] {} cannot be made outside the world: {}
 1	[realm] could not take the Warden apart: {}
@@ -12250,7 +12256,7 @@
 1	roaringkaizo
 1	roaringlook
 1	roaringrepeat
-5	rocket
+4	rocket
 1	rockets
 1	rofl
 2	rogue
@@ -12823,7 +12829,6 @@
 1	standing (he holds the Mansion's door)
 1	stap
 1	star
-1	star4
 2	star40Done
 1	star5Done
 1	star70Done
@@ -13247,6 +13252,7 @@
 1	textures/entity/azazel_emissive.png
 1	textures/entity/azazel_human_emissive.png
 1	textures/entity/beacon_beam.png
+1	textures/entity/champion_forge_iron.png
 1	textures/entity/creeper/creeper_armor.png
 1	textures/entity/danger_zone.png
 1	textures/entity/effect/crimson_crack.png
@@ -13312,7 +13318,6 @@
 1	textures/gui/kaizo_knight_bossbar.png
 1	textures/gui/power/
 1	textures/gui/roaring_knight_bar.png
-1	textures/gui/space/
 1	textures/gui/widgets.png
 1	textures/misc/forcefield.png
 1	textures/misc/powder_snow_outline.png
@@ -13948,8 +13953,6 @@
 2	u_mem
 2	u_myth
 2	u_tiers
-1	ufo_0
-1	ufo_1
 2	ugly
 4	uh
 1	uh huh
@@ -15292,8 +15295,8 @@
 4	★ 
 1	★ Soloed by 
 1	☠ 
+1	♛
 3	♛ 
-1	♛ CHAMPION
-1	♛ CHAMPION   
+2	♛ CHAMPION
 1	♛ NEW CHAMPION 
 1	﻿

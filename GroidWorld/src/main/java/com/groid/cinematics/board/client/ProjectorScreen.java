@@ -18,10 +18,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import static com.groid.cinematics.board.client.SpaceFx.*;
+import static com.groid.cinematics.board.client.ForgeFx.*;
 
 /**
- * The projector opened, in the space theme, in four tabs, with as few words as it can. Standings: everyone in fixed columns (score, records,
+ * The forge opened, in its theme (iron, molten cracks, embers, anvil sparks: {@link ForgeFx}), in four tabs, with as few words as it can. Standings: everyone in fixed columns (score, records,
  * solos, first kills, kills), your own row pinned at the foot. Bosses: every boss of the tier filter in wide tiles, each drawn as itself and
  * turning, a silhouette named ??? until someone has killed it. Records: the newest records (first blood in red, a new champion in shining
  * gold). You: your own page. Click a boss: its page alone, the record, first blood, kills, abandoned fights, fastest kill and everyone who
@@ -81,7 +81,7 @@ public class ProjectorScreen extends Screen {
         oy = (height - GH * k) / 2;
         if (opened == 0) {
             opened = switched = Util.getMillis();
-            rocket(PX + PW / 2f, PY + PH);
+            burst(PX + PW / 2f, PY, EMBER, 26);                                                            // the hammer comes down on it
         }
     }
 
@@ -187,6 +187,7 @@ public class ProjectorScreen extends Screen {
         switched = Util.getMillis();
         yaw = 30;
         listScroll = 0;
+        burst(DX + 52, PY + 120, v == View.BOSS && boss != null ? COLOR[boss.tier()] : EMBER, 16);
     }
 
     @Override
@@ -248,27 +249,27 @@ public class ProjectorScreen extends Screen {
         my = (mouseY - oy) / k;
         hits.clear();
         tip = null;
-        // behind: the world dimmed, nebula and drifting stars over the whole window
-        g.fill(0, 0, width, height, 0xE005040C);
-        nebula(g, 0, 0, width, height, now, .45f, 77);
-        stars(g, 0, 0, width, height, now, Math.min(260, width * height / 900), 501, .9f, 3);
+        // behind: the world dimmed, the forge's heat rising from the foot of the window, embers drifting up through it
+        g.fill(0, 0, width, height, 0xE0080503);
+        heatGlow(g, 0, height * .4f, width, height * .6f, now, 1);
+        embers(g, 0, 0, width, height, now, Math.min(140, width * height / 1600), 501, .9f);
         g.pose().pushPose();
         g.pose().translate(ox, oy, 0);
         g.pose().scale(k, k, 1);
-        warp(g, PX + PW / 2f, PY + PH / 2f, age, 3);
-        // the panel pops in: squashed, overshooting, settling
+        // the panel drops onto the anvil: a jolt, settling
         float t = clamp01(age / 520f), s = popScale(t), sx = popSquash(t), cx = PX + PW / 2f, cy = PY + PH / 2f;
         g.pose().pushPose();
         g.pose().translate(cx, cy, 0);
         g.pose().scale(s * sx, s, 1);
         g.pose().translate(-cx, -cy, 0);
         float pulse = .75f + .25f * Mth.sin(now / 2800f * Mth.TWO_PI);
-        fill(g, PX, PY, PX + PW, PY + PH, 0x0B0918, .94f);
-        glow(g, PX, PY, PW, PH, VIOLET, pulse);
-        frame(g, PX, PY, PW, PH, 1, FRAME, 1);
-        nebula(g, PX + 2, PY + 2, PW - 4, PH - 4, now, .5f, 41);
-        stars(g, PX + 3, PY + 3, PW - 6, PH - 6, now, 160, 977, .7f, 0);
-        sheen(g, PX, PY, PW, PH, SHEEN, (now / 6000f) % 1, .55f);
+        glow(g, PX - 4, PY - 4, PW + 8, PH + 8, EMBER, .6f * pulse);
+        fill(g, PX, PY, PX + PW, PY + PH, SOOT, .96f);
+        scale(g, PX, PY, PW, PH, 211, 1);
+        cracks(g, PX + 4, PY + 4, PW - 8, PH - 8, now, 8, 977, .32f);
+        heatGlow(g, PX, PY + PH * .5f, PW, PH * .5f, now, .7f);
+        bezel(g, PX - 4, PY - 4, PW + 8, PH + 8, 4, now, 1);
+        strike(g, PX, PY, PW, PH, age);
         header(g, now, clock);
         long va = now - switched;
         if (view == View.GRID) switch (tab) {
@@ -282,9 +283,7 @@ public class ProjectorScreen extends Screen {
             else playerView(g, now, clock, va, true);
         }
         g.pose().popPose();
-        constellation(g, PX + PW - 4, PY - 1, now);
-        comets(g, GW, GH, now);
-        ufo(g, GW, GH, now);
+        showers(PX, PY - 4, PW, now);
         sparks(g, now);
         g.pose().popPose();
         if (tip != null) g.renderComponentTooltip(font, tip, mouseX, mouseY);
@@ -297,7 +296,7 @@ public class ProjectorScreen extends Screen {
     }
 
     private void header(GuiGraphics g, long now, float clock) {
-        shimmer(g, "Hall of Champions", PX + 8, PY + 7, 0xC9B8FF, 0xFFFFFF, clock * 1.2f, 1);
+        molten(g, "Hall of Champions", PX + 8, PY + 7, 1, clock, .6f, 1);
         float tabX = PX + PW - 8;                                                                       // the tabs, right to left
         for (int i = TABS.length - 1; i >= 0; i--) {
             Tab t = Tab.values()[i];
@@ -307,11 +306,12 @@ public class ProjectorScreen extends Screen {
             float bx = tabX;
             boolean over = hit(bx, PY + 4, bx + w, PY + 17, () -> {
                 open(t);
-                burst(bx + w / 2f, PY + 10, VIOLET, 8);
+                burst(bx + w / 2f, PY + 10, EMBER, 8);
             });
-            fill(g, bx, PY + 4, bx + w, PY + 17, on ? 0xC9B8FF : over ? 0x24184E : 0x150F30, on ? 1 : .95f);
-            frame(g, bx, PY + 4, w, 13, 1, sel ? 0xC9B8FF : 0x3A2F78, 1);
-            textC(g, TABS[i], bx + w / 2f, PY + 7, on ? 0x0B0918 : over ? 0xFFFFFF : LILAC, 1);
+            plate(g, bx, PY + 4, w, 13, on ? 0xE0701C : over ? PLATE_HI : PLATE, 1);                    // the open tab glowing hot
+            if (on) heatGlow(g, bx + 1, PY + 5, w - 2, 11, now, 2);
+            frame(g, bx, PY + 4, w, 13, 1, sel ? 0xFFB347 : SEAM, 1);
+            textC(g, TABS[i], bx + w / 2f, PY + 7, on ? 0x1A0C04 : over ? 0xFFFFFF : ASH, 1);
             tabX -= 3;
         }
         if (view != View.GRID || tab == Tab.RECORDS || tab == Tab.YOU) return;                        // the tier filter only on the lists
@@ -319,7 +319,7 @@ public class ProjectorScreen extends Screen {
         int y = PY + 22;
         for (int tr = 0; tr <= 5; tr++) {
             String label = tr == 0 ? "All" : TIER[tr];
-            int w = font.width(label) + (tr == 0 ? 8 : 16), col = tr == 0 ? LILAC : COLOR[tr];
+            int w = font.width(label) + (tr == 0 ? 8 : 16), col = tr == 0 ? ASH : COLOR[tr];
             boolean on = tier == tr;
             int tt = tr;
             float tx = x;
@@ -338,23 +338,23 @@ public class ProjectorScreen extends Screen {
             } else if (over) fill(g, x, y, x + w, y + 14, col, .1f);
             if (tr > 0) sprite(g, STAR[tr], x + 3, y + 2, 11, 10, 1);
             text(g, label, x + (tr > 0 ? 15 : 4), y + 3, on ? 0xFFFFFF : over ? lerp(col, 0xFFFFFF, .4f) : col, 1);
-            if (on && tr > 0) star4(g, x + w - 1, y + 1, now);
+            if (on && tr > 0) glint(g, x + w - 1, y + 1, now);
             x += w + 3;
         }
         List<CineNetwork.BossBoard> list = filtered();                                                // how much of the filter has been soloed
         long claimed = list.stream().filter(b -> holder(b) != null).count();
         int bx = PX + 134, bw = PW - 140, by = PY + 37, fw = Math.round(bw * claimed / (float) Math.max(1, list.size()));
-        fill(g, bx, by, bx + bw, by + 1, 0x2A2350, 1);
-        fill(g, bx, by, bx + fw, by + 1, tier == 0 ? VIOLET : COLOR[tier], 1);
+        fill(g, bx, by, bx + bw, by + 1, SEAM, 1);
+        fill(g, bx, by, bx + fw, by + 1, tier == 0 ? EMBER : COLOR[tier], 1);
         fill(g, bx + fw - 2, by - 1, bx + fw, by + 2, 0xFFFFFF, .9f);
-        if (view == View.GRID && tab == Tab.BOSSES) text(g, claimed + " / " + list.size() + " soloed", TX + 2, PY + 25, 0x9F94D8, 1);
+        if (view == View.GRID && tab == Tab.BOSSES) text(g, claimed + " / " + list.size() + " soloed", TX + 2, PY + 25, DIM, 1);
     }
 
     // ------------------------------------------------------------------ the Standings tab
 
     private void standingsTab(GuiGraphics g, long now, float clock, long va) {
         int y = AY - 2;
-        int lab = 0x8F86B8;
+        int lab = DIM;
         text(g, "#", TX + 6, y, lab, 1);
         text(g, "Player", TX + 28, y, lab, 1);
         textR(g, "Score", C_SCORE, y, lab, 1);
@@ -375,16 +375,16 @@ public class ProjectorScreen extends Screen {
             float a = clamp01((va - i * 35) / 200f);
             standingRow(g, now, clock, st.get(idx), idx, y + i * 15, idx == mine, a);
         }
-        if (st.isEmpty()) text(g, "No fights yet", TX + 6, y + 4, 0x6A6090, 1);
+        if (st.isEmpty()) text(g, "No fights yet", TX + 6, y + 4, FAINT, 1);
         if (mine >= 0 && (mine < scroll || mine >= scroll + vis)) {                                    // your row, pinned at the foot
             int py = y + vis * 15 + 4;
-            fill(g, TX, py - 3, TX + TWID, py - 2, 0x2A2350, 1);
+            fill(g, TX, py - 3, TX + TWID, py - 2, SEAM, 1);
             standingRow(g, now, clock, st.get(mine), mine, py, true, 1);
         }
         if (scrollMax > 0) {
             int th = Math.max(8, Math.round(165f * vis / st.size())), ty = y + Math.round((165 - th) * scroll / (float) scrollMax);
-            fill(g, TX + TWID + 2, y, TX + TWID + 3, y + 165, 0x2A2350, 1);
-            fill(g, TX + TWID + 1, ty, TX + TWID + 4, ty + th, VIOLET, 1);
+            fill(g, TX + TWID + 2, y, TX + TWID + 3, y + 165, SEAM, 1);
+            fill(g, TX + TWID + 1, ty, TX + TWID + 4, ty + th, EMBER, 1);
         }
     }
 
@@ -395,7 +395,7 @@ public class ProjectorScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(TX - 2, 0, 0);
         SoloHud.rankRow(g, font, idx, ry, TWID + 2, 14, clock, SoloHud.skin(p.id(), p.name()));
-        SoloHud.rankText(g, font, cut(p.name(), C_SCORE - TX - 34 - 28, idx), 28, ry + 3, idx, clock + idx * 9, true, mine ? 0x6FE0EE : 0xDDDDDD);
+        SoloHud.rankText(g, font, cut(p.name(), C_SCORE - TX - 34 - 28, idx), 28, ry + 3, idx, clock + idx * 9, true, mine ? STEEL : 0xDDDDDD);
         if (idx < 3) SoloHud.rankSparkles(g, idx, ry, TWID + 2, 14, clock);
         g.pose().popPose();
         int sc = idx == 0 ? 0xFFD24A : idx == 1 ? 0xC7D1DD : idx == 2 ? 0xD08A4A : 0xFFFFFF;
@@ -404,8 +404,8 @@ public class ProjectorScreen extends Screen {
         textR(g, String.valueOf(p.solos()), C_SOLO, ry + 3, 0xDDDDDD, a);
         textR(g, String.valueOf(p.firsts()), C_FIRST, ry + 3, 0xFF8A8A, a);
         textR(g, String.valueOf(p.kills()), C_KILLS, ry + 3, 0xDDDDDD, a);
-        if (mine) frame(g, TX, ry, TWID, 14, 1, 0x6FE0EE, .9f);
-        else if (over) brackets(g, TX + 1, ry + 1, TWID - 2, 12, LILAC, .7f);
+        if (mine) frame(g, TX, ry, TWID, 14, 1, STEEL, .9f);
+        else if (over) brackets(g, TX + 1, ry + 1, TWID - 2, 12, ASH, .7f);
     }
 
     // ------------------------------------------------------------------ the Records tab
@@ -417,7 +417,7 @@ public class ProjectorScreen extends Screen {
         int vis = 14;
         scrollMax = Math.max(0, feed.size() - vis);
         scroll = Math.min(scroll, scrollMax);
-        if (feed.isEmpty()) text(g, "No records yet", x + 4, y + 4, 0x6A6090, 1);
+        if (feed.isEmpty()) text(g, "No records yet", x + 4, y + 4, FAINT, 1);
         for (int i = 0; i < Math.min(vis, feed.size() - scroll); i++) {
             var e = feed.get(scroll + i);
             float a = clamp01((va - i * 35) / 200f);
@@ -432,21 +432,21 @@ public class ProjectorScreen extends Screen {
                 else if (who != null) go(View.PLAYER, null, who);
             });
             boolean first = e.kind() == com.groid.cinematics.board.BoardFeed.FIRST, crown = e.kind() == com.groid.cinematics.board.BoardFeed.CHAMPION;
-            int col = first ? 0xFF3B4E : crown ? 0xFFC21E : 0x8A6BFF;                                   // first blood bloody red, a new champion gold
-            fill(g, x, ry, x + w, ry + 14, over ? 0x24184E : first ? 0x2A0A12 : crown ? 0x2A1D08 : 0x120E26, .9f * a);
+            int col = first ? 0xFF3B4E : crown ? 0xFFC21E : EMBER;                                   // first blood bloody red, a new champion gold, a record ember
+            fill(g, x, ry, x + w, ry + 14, over ? PLATE_HI : first ? 0x2A0A12 : crown ? 0x2A1D08 : PLATE, .9f * a);
             fill(g, x, ry, x + 2, ry + 14, col, a);
             net.minecraft.client.gui.components.PlayerFaceRenderer.draw(g, SoloHud.skin(e.id(), e.who()), x + 6, ry + 3, 8);
             if (crown) shimmer(g, "♛ " + cut(e.who(), 150), x + 18, ry + 3, 0xFFC21E, 0xFFFBE0, clock * 1.3f, a);
             else text(g, cut(e.who(), 120), x + 18, ry + 3, first ? 0xFF6E7E : 0xFFFFFF, a);
-            if (!crown) text(g, cut(b == null ? e.boss() : b.name(), 170), x + 150, ry + 3, first ? 0xFF3B4E : b == null ? 0xC9B8FF : COLOR[Math.max(0, b.tier())], a);
+            if (!crown) text(g, cut(b == null ? e.boss() : b.name(), 170), x + 150, ry + 3, first ? 0xFF3B4E : b == null ? ASH : COLOR[Math.max(0, b.tier())], a);
             if (e.kind() == com.groid.cinematics.board.BoardFeed.RECORD) textR(g, clock(e.ms()), x + 360, ry + 3, 0xFFD24A, a);
-            textR(g, date(e.at()), x + w - 4, ry + 3, 0x8F86B8, a);
+            textR(g, date(e.at()), x + w - 4, ry + 3, DIM, a);
             if (over) glow(g, x, ry, w, 14, col, .6f);
         }
         if (scrollMax > 0) {
             int th = Math.max(8, Math.round(210f * vis / feed.size())), ty = y + Math.round((210 - th) * scroll / (float) scrollMax);
-            fill(g, x + w + 2, y, x + w + 3, y + 210, 0x2A2350, 1);
-            fill(g, x + w + 1, ty, x + w + 4, ty + th, VIOLET, 1);
+            fill(g, x + w + 2, y, x + w + 3, y + 210, SEAM, 1);
+            fill(g, x + w + 1, ty, x + w + 4, ty + th, EMBER, 1);
         }
     }
 
@@ -455,7 +455,7 @@ public class ProjectorScreen extends Screen {
     private void youTab(GuiGraphics g, long now, float clock, long va) {
         CineNetwork.Standing me = me();
         if (me == null) {
-            textC(g, "No fights yet", PX + PW / 2f, PY + 120, 0x8F86B8, 1);
+            textC(g, "No fights yet", PX + PW / 2f, PY + 120, DIM, 1);
             return;
         }
         player = me;
@@ -487,7 +487,7 @@ public class ProjectorScreen extends Screen {
             g.pose().translate(cx + TW / 2f, cy + TH / 2f, 0);
             g.pose().scale(pop, pop, 1);
             g.pose().translate(-(cx + TW / 2f), -(cy + TH / 2f), 0);
-            fill(g, cx, cy, cx + TW, cy + TH, over ? 0x1C1440 : 0x120E26, .92f);
+            fill(g, cx, cy, cx + TW, cy + TH, over ? PLATE_HI : PLATE, .92f);
             fill(g, cx, cy + TH - 1, cx + TW, cy + TH, col, known ? .9f : .35f);
             if (h != null) fill(g, cx, cy, cx + TW, cy + 1, 0xFFC93A, .5f);
             if (over) {
@@ -497,16 +497,16 @@ public class ProjectorScreen extends Screen {
             if (!known) halo(g, cx + TW / 2f, cy + 34, 22, col, .45f);
             float spin = (now / (over ? 700f : 2600f) + i * .7f) * 57.3f % 360;
             if (!BossModels.draw(g, b.boss(), cx + 3, cy + 3, TW - 6, 66, spin, !known)) textC(g, "?", cx + TW / 2f, cy + 30, col, 1);
-            textC(g, cut(shown(b), TW - 6), cx + TW / 2f, cy + 71, known ? col : 0x5A5080, 1);
+            textC(g, cut(shown(b), TW - 6), cx + TW / 2f, cy + 71, known ? col : FAINT, 1);
             if (h != null) {
                 face(g, h, cx + 4, cy + 82, 8);
                 text(g, cut(h.name(), TW - 46), cx + 14, cy + 82, 0xDDDDDD, 1);
                 textR(g, clock(h.solo()), cx + TW - 3, cy + 82, 0xFFD24A, 1);
-            } else textC(g, known ? "no solo yet" : "never killed", cx + TW / 2f, cy + 82, 0x9F94D8, 1);
+            } else textC(g, known ? "no solo yet" : "never killed", cx + TW / 2f, cy + 82, DIM, 1);
             if (over) {
-                if (known) tip(b.name(), col, TIER[b.tier()] + " " + ROMAN[b.tier()] + "   " + WEIGHT[b.tier()] + " pts", 0x9F94D8);
-                else tip("???", 0x5A5080, TIER[b.tier()] + " " + ROMAN[b.tier()], 0x9F94D8);
-                star4(g, cx + TW - 2, cy + 2, now);
+                if (known) tip(b.name(), col, TIER[b.tier()] + " " + ROMAN[b.tier()] + "   " + WEIGHT[b.tier()] + " pts", DIM);
+                else tip("???", FAINT, TIER[b.tier()] + " " + ROMAN[b.tier()], DIM);
+                glint(g, cx + TW - 2, cy + 2, now);
             }
             g.pose().popPose();
         }
@@ -516,37 +516,26 @@ public class ProjectorScreen extends Screen {
                 page = pi;
                 switched = Util.getMillis();
             });
-            fill(g, dx, dy, dx + 4, dy + 2, i == page ? 0xFFFFFF : 0x4A3F80, 1);
-            if (i == page) halo(g, dx + 2, dy + 1, 5, VIOLET, .7f);
+            fill(g, dx, dy, dx + 4, dy + 2, i == page ? 0xFFFFFF : SEAM, 1);
+            if (i == page) halo(g, dx + 2, dy + 1, 5, EMBER, .7f);
         }
     }
 
     private void back(GuiGraphics g, long now, int x, int y) {
         int w = 30, h = 13;
         boolean over = hit(x, y, x + w, y + h, () -> go(View.GRID, null, null));
-        glow(g, x, y, w, h, VIOLET, over ? 1 : .6f);
-        fill(g, x, y, x + w, y + h, over ? 0x24184E : 0x150F30, .95f);
-        frame(g, x, y, w, h, 1, 0x7A5CE0, 1);
-        textC(g, "Back", x + w / 2f, y + 3, over ? 0xFFFFFF : LILAC, 1);
-        float rx = w / 2f + 4, ry = h / 2f + 3, cx = x + w / 2f, cy = y + h / 2f;                        // a moon going round the button
-        double base = now / 2400.0 * Math.PI * 2;
-        for (int kk = 6; kk >= 0; kk--) {
-            double a = base - kk * .035;
-            float px = Math.round(cx + (float) Math.cos(a) * rx), py = Math.round(cy + (float) Math.sin(a) * ry);
-            if (kk == 0) {
-                halo(g, px, py, 4, SHEEN, .8f);
-                fill(g, px - 1, py - 1, px + 1, py + 1, 0xFFFFFF, 1);
-            } else fill(g, px, py, px + 1, py + 1, MOTE, .6f * (1 - kk / 7f));
-        }
+        glow(g, x, y, w, h, EMBER, over ? 1 : .4f + .2f * Mth.sin(now / 500f));
+        plate(g, x, y, w, h, over ? PLATE_HI : PLATE, 1);
+        frame(g, x, y, w, h, 1, over ? SPARK : EDGE, 1);
+        textC(g, "Back", x + w / 2f, y + 3, over ? 0xFFFFFF : ASH, 1);
     }
 
     private void statBox(GuiGraphics g, int x, int y, int w, String label, String value, int col, long now, int delay) {
         float a = clamp01((now - switched - delay) / 220f), lift = (1 - easeOutBack(a)) * 6;
         g.pose().pushPose();
         g.pose().translate(0, lift, 0);
-        fill(g, x, y, x + w, y + 22, 0x140F2C, .9f * a);
-        frame(g, x, y, w, 22, 1, 0x3A2F78, a);
-        text(g, label, x + 4, y + 3, 0x8F86B8, a);
+        plate(g, x, y, w, 22, PLATE, .95f * a);
+        text(g, label, x + 4, y + 3, DIM, a);
         text(g, value, x + 4, y + 12, col, a);
         g.pose().popPose();
     }
@@ -561,7 +550,6 @@ public class ProjectorScreen extends Screen {
         var b = boss;
         int col = COLOR[b.tier()], x0 = DX, y0 = PY + 26, mid = x0 + 104;
         boolean known = b.kills() > 0;
-        warp(g, x0 + 52, y0 + 90, va, 11);
         back(g, now, x0, y0);
         dragBox(x0, y0 + 18, 104, 168);
         float pop = keys(clamp01(va / 520f), new float[]{0, .45f, .75f, 1}, new float[]{.2f, 1.06f, .98f, 1});
@@ -600,10 +588,10 @@ public class ProjectorScreen extends Screen {
             g.pose().popPose();
             textR(g, date(b.recordAt()), mid + 197, y + 19, 0x9C8A60, a);
         } else {
-            fill(g, mid + 4, y, mid + 200, y + 30, 0x140F2C, .8f);
-            frame(g, mid + 4, y, 196, 30, 1, 0x3A2F78, 1);
-            text(g, "Record", mid + 8, y + 4, 0x8F86B8, 1);
-            text(g, known ? "No solo yet" : "-", mid + 8, y + 16, 0xC9B8FF, 1);
+            fill(g, mid + 4, y, mid + 200, y + 30, PLATE, .8f);
+            frame(g, mid + 4, y, 196, 30, 1, SEAM, 1);
+            text(g, "Record", mid + 8, y + 4, DIM, 1);
+            text(g, known ? "No solo yet" : "-", mid + 8, y + 16, ASH, 1);
         }
         y += 35;
         if (!b.firstBy().isEmpty()) {
@@ -620,14 +608,14 @@ public class ProjectorScreen extends Screen {
         }
         int third = 63;
         statBox(g, mid + 4, y, third, "Kills", String.valueOf(b.kills()), 0xFFFFFF, now, 160);
-        statBox(g, mid + 4 + third + 3, y, third, "Abandoned", String.valueOf(b.abandoned()), b.abandoned() > 0 ? 0xFF6E8A : 0xC9B8FF, now, 210);
-        statBox(g, mid + 4 + 2 * (third + 3), y, third, "Fastest kill", b.fastest() > 0 ? clock(b.fastest()) : "-", ICE, now, 260);
+        statBox(g, mid + 4 + third + 3, y, third, "Abandoned", String.valueOf(b.abandoned()), b.abandoned() > 0 ? 0xFF6E8A : ASH, now, 210);
+        statBox(g, mid + 4 + 2 * (third + 3), y, third, "Fastest kill", b.fastest() > 0 ? clock(b.fastest()) : "-", STEEL, now, 260);
         y += 28;
         // soloed by: the fight HUD's rows, sliding in one after another
         text(g, "Soloed by", mid + 6, y, 0xFFD24A, 1);
         y += 11;
         List<SoloBoard.Stat> solos = b.rows().stream().filter(r -> r.solo() >= 0).limit(5).toList();
-        if (solos.isEmpty()) text(g, "-", mid + 6, y + 2, 0x6A6090, 1);
+        if (solos.isEmpty()) text(g, "-", mid + 6, y + 2, FAINT, 1);
         for (int i = 0; i < solos.size(); i++) {
             var r = solos.get(i);
             float s = clamp01((va - 200 - i * 70) / 200f), off = (1 - easeOutBack(s)) * -60;
@@ -643,7 +631,7 @@ public class ProjectorScreen extends Screen {
             SoloHud.rankText(g, font, tm, w - 2 - font.width(tm) - (i < 3 ? 1 : 0), ry + 3, i, clock, i == 0, 0xBBBBBB);
             if (i < 3) SoloHud.rankSparkles(g, i, ry, w + 2, 14, clock);
             g.pose().popPose();
-            if (over) brackets(g, rx + 1, ry + 1, w - 2, 12, LILAC, .7f);
+            if (over) brackets(g, rx + 1, ry + 1, w - 2, 12, ASH, .7f);
         }
     }
 
@@ -653,7 +641,6 @@ public class ProjectorScreen extends Screen {
         int rank = 0;
         for (int i = 0; i < st.size(); i++) if (st.get(i).id().equals(p.id())) rank = i;
         int x0 = DX, y0 = PY + 26, mid = x0 + 104;
-        warp(g, x0 + 52, y0 + 90, va, 19);
         if (backButton) back(g, now, x0, y0);
         dragBox(x0 + 6, y0 + 20, 92, 160);
         float pop = keys(clamp01(va / 520f), new float[]{0, .45f, .75f, 1}, new float[]{.2f, 1.06f, .98f, 1});
@@ -673,10 +660,10 @@ public class ProjectorScreen extends Screen {
         g.pose().popPose();
         text(g, "#" + (rank + 1) + (tier > 0 ? "  " + TIER[tier] : ""), mid + 6, y0 + 17, rank < 3 ? new int[]{0xFFC93A, 0xC7D1DD, 0xC4702F}[rank] : 0xBBBBBB, 1);
         String sc = String.valueOf(score(p, tier));
-        big(g, sc, mid + 200 - font.width(sc) * 2.5f, y0, 2.5f, 0xFFD24A, 1);
+        molten(g, sc, mid + 200 - font.width(sc) * 2.5f, y0, 2.5f, clock, .35f, 1);
         // the numbers
         List<CineNetwork.BossBoard> held = new ArrayList<>(held(p, tier));
-        Object[][] vals = {{"Rec", held.size(), 0xFFD24A}, {"Solos", p.solos(), 0xFFFFFF}, {"Kills", p.kills(), 0xFFFFFF}, {"Bosses", p.bosses(), ICE},
+        Object[][] vals = {{"Rec", held.size(), 0xFFD24A}, {"Solos", p.solos(), 0xFFFFFF}, {"Kills", p.kills(), 0xFFFFFF}, {"Bosses", p.bosses(), STEEL},
                 {"1st", p.firsts(), 0xFF8A8A}};
         for (int i = 0; i < vals.length; i++)
             statBox(g, mid + 4 + i * 39, y0 + 28, 37, (String) vals[i][0], String.valueOf(vals[i][1]), (Integer) vals[i][2], now, 120 + i * 50);
@@ -720,18 +707,18 @@ public class ProjectorScreen extends Screen {
             float ia = clamp01((va - 380 - i * 45) / 200f);
             int ry = y + i * 14, rx = mid + 4, w = 196, col = COLOR[b.tier()];
             boolean over = hit(rx, ry, rx + w, ry + 13, () -> go(View.BOSS, b, null));
-            fill(g, rx, ry, rx + w, ry + 13, over ? 0x24184E : 0x120E26, .85f * ia);
+            fill(g, rx, ry, rx + w, ry + 13, over ? PLATE_HI : PLATE, .85f * ia);
             fill(g, rx, ry, rx + 2, ry + 13, col, ia);
             sprite(g, STAR[b.tier()], rx + 4, ry + 2, 11, 10, ia);
             text(g, cut(b.name(), 120), rx + 17, ry + 3, col, ia);
             textR(g, SoloBoard.time(holder(b).solo()), rx + w - 3, ry + 3, 0xFFD24A, ia);
             if (over) glow(g, rx, ry, w, 13, col, .7f);
         }
-        if (held.isEmpty()) text(g, "-", mid + 6, y + 2, 0x6A6090, 1);
+        if (held.isEmpty()) text(g, "-", mid + 6, y + 2, FAINT, 1);
         if (listMax > 0) {
             int th = Math.max(8, Math.round(98f * vis / held.size())), ty = y + Math.round((98 - th) * listScroll / (float) listMax);
-            fill(g, mid + 202, y, mid + 203, y + 98, 0x2A2350, 1);
-            fill(g, mid + 201, ty, mid + 204, ty + th, VIOLET, 1);
+            fill(g, mid + 202, y, mid + 203, y + 98, SEAM, 1);
+            fill(g, mid + 201, ty, mid + 204, ty + th, EMBER, 1);
         }
     }
 }

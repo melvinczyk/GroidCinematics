@@ -72,7 +72,7 @@ public final class BossModels {
         e.xRotO = pitch;
         if (mc.player != null) e.tickCount = mc.player.tickCount;                                    // the model's idle motion
         PoseStack.Pose mark = g.pose().last();
-        SpaceFx.clip(g, x, y, x + w, y + h);
+        ForgeFx.clip(g, x, y, x + w, y + h);
         if (silhouette) RenderSystem.setShaderColor(0.05f, 0.04f, 0.11f, 1);
         boolean ok = true;
         try {
@@ -88,7 +88,7 @@ public final class BossModels {
             Lighting.setupFor3DItems();
         } finally {
             RenderSystem.setShaderColor(1, 1, 1, 1);
-            SpaceFx.unclip(g);
+            ForgeFx.unclip(g);
         }
         return ok;
     }

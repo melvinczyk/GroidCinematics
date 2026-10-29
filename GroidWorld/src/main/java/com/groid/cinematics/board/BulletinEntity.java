@@ -12,10 +12,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 /**
- * The projector's screen size (sneak and right-click to step it; saved and sent to everyone).
+ * The forge's board size (sneak and right-click to step it; saved and sent to everyone).
  */
 public class BulletinEntity extends BlockEntity {
-    /** The screen's width in blocks at each size; its height is 5/9 of that ({@code ProjectorHolo}'s 9:5 page). */
+    /** The board's width in blocks at each size; its height is 5/9 of that ({@code ProjectorHolo}'s 9:5 page). */
     public static final float[] WIDTH = {5, 7, 9, 12};
     public static final int DEFAULT = 2;
     private int size = DEFAULT;
@@ -69,10 +69,10 @@ public class BulletinEntity extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    /** The thrown screen stands well above and beside the block; without this the block's own box decides when it is drawn. */
+    /** The board stands well above and beside the block, its crest over it and its dais out in front; without this the block's own box decides when it is drawn. */
     @Override
     public AABB getRenderBoundingBox() {
-        float half = width() / 2 + 0.5f;
-        return new AABB(worldPosition).expandTowards(0, 1.5 + height(), 0).inflate(half, 0, half);
+        float half = width() / 2 + 0.7f;
+        return new AABB(worldPosition).expandTowards(0, 1.5 + height() * 1.15, 0).inflate(half, 0, half);
     }
 }
