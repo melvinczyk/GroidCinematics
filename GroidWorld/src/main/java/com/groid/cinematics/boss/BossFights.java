@@ -22,10 +22,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.TraceableEntity;
+import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.entity.PartEntity;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
@@ -157,7 +159,32 @@ public final class BossFights {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void attacked(LivingAttackEvent e) {
-        blow(e.getEntity(), player(e.getSource()));
+        ServerPlayer p = player(e.getSource());
+        blow(e.getEntity(), p);
+        if (p != null) struck(e.getEntity());
+        if (e.getEntity() instanceof ServerPlayer hurt && e.getSource().getEntity() instanceof LivingEntity boss) {
+            Fight f = LIVE.get(boss);                                                                 // the boss striking one of its fighters
+            if (f != null && f.of(hurt.getUUID()) != null) f.lastHit = System.currentTimeMillis();
+        }
+    }
+
+    /**
+     * A player struck at a fought boss, or at what keeps one alive (an end crystal near the dragon), whether or not it took health off: the fight
+     * is still going on, so it is not abandoned for want of hits (the dragon shrugs off arrows while perched, and its crystals take minutes).
+     */
+    private static void struck(@Nullable Entity target) {
+        if (target instanceof PartEntity<?> part) target = part.getParent();
+        if (target == null || target.level().isClientSide) return;
+        long now = System.currentTimeMillis();
+        if (target instanceof LivingEntity l) {
+            Fight f = LIVE.get(l);
+            if (f != null) f.lastHit = now;
+        } else if (target instanceof EndCrystal crystal) {
+            double away = CineConfig.AWAY_BLOCKS.get();
+            LIVE.forEach((boss, f) -> {
+                if (boss.level() == crystal.level() && boss.distanceTo(crystal) <= away) f.lastHit = now;
+            });
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -170,14 +197,18 @@ public final class BossFights {
     /** Melee, for the bosses that never fire Forge's damage events. */
     @SubscribeEvent
     public static void swung(AttackEntityEvent e) {
-        if (e.getTarget() instanceof LivingEntity l && e.getEntity() instanceof ServerPlayer p) blow(l, p);
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (e.getTarget() instanceof LivingEntity l) blow(l, p);
+        struck(e.getTarget());
     }
 
     @SubscribeEvent
     public static void shot(ProjectileImpactEvent e) {
-        if (e.getRayTraceResult() instanceof EntityHitResult r && r.getEntity() instanceof LivingEntity l) {
+        if (e.getRayTraceResult() instanceof EntityHitResult r) {
             ServerPlayer p = player(e.getProjectile());
-            if (p != null) blow(l, p);
+            if (p == null) return;
+            if (r.getEntity() instanceof LivingEntity l) blow(l, p);
+            struck(r.getEntity());
         }
     }
 

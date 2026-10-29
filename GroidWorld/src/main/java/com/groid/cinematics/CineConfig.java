@@ -338,7 +338,7 @@ public final class CineConfig {
         SOLO_HUD = b.comment("Near a boss someone has soloed, show \"Soloed by\" with their faces and names top left.").define("soloHud", true);
         BOSS_DIR = b.comment("Where the boss ledger is kept, relative to the game directory: fights.json (every fight) and stats.json (kills, records, badges, ranks; what the website reads). The first start without it reads the old KubeJS files (kubejs/exported/boss_fights.json and boss_kills.json) once.")
                 .define("bossDataDir", "groid");
-        ABANDON_MINUTES = b.comment("A boss fight is abandoned when no player has hurt the boss for this many minutes: the boss heals to full and its fighters see Fight Abandoned.")
+        ABANDON_MINUTES = b.comment("A boss fight is abandoned when no player has fought the boss (hurt it, struck or shot at it or its end crystals, or been hit by it) for this many minutes: the boss heals to full and its fighters see Fight Abandoned.")
                 .defineInRange("abandonMinutes", 5, 1, 120);
         GONE_SECONDS = b.comment("A boss fight is also abandoned when every fighter has been dead, offline or out of range for this many seconds.")
                 .defineInRange("goneSeconds", 30, 5, 600);
