@@ -158,6 +158,12 @@ public final class DamageAudit {
                 Throwable c = t instanceof java.lang.reflect.InvocationTargetException && t.getCause() != null ? t.getCause() : t;
                 out.add("   (a probe failed: " + c + ")");
             }
+            try {
+                fight(server, level, id, boss, base.add(60 + 12 * (n - 1), 0, 0), out);
+            } catch (Throwable t) {
+                out.add("   (live fight failed: " + t + ")");
+                GroidCinematics.LOG.error("[audit] live fight {}", id, t);
+            }
             boss.discard();
             out.add("");
         }
@@ -205,6 +211,86 @@ public final class DamageAudit {
             default -> {
                 if (fixed == null) out.add("   (its moves are the mod's own: they read the attribute themselves)");
             }
+        }
+    }
+
+    // ------------------------------------------------------------------ the live fight
+
+    private static final int FIGHT_TICKS = 700;
+    private static LivingEntity watched;
+    private static final Map<String, double[]> HITS = new LinkedHashMap<>();       // key -> {max amount before armor, count}
+
+    /** Every blow the watched boss lands, as it stands before armor and Resistance (after every other mod has had its say). */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    public static void onHurt(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
+        if (watched == null) return;
+        var src = e.getSource();
+        var by = src.getEntity();
+        var direct = src.getDirectEntity();
+        if (by != watched && direct != watched) return;
+        String via = direct == null ? "-" : direct == watched ? "self" : String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(direct.getType()));
+        String key = src.typeHolder().unwrapKey().map(k -> k.location().toString()).orElse("?") + " via " + via;
+        HITS.merge(key, new double[]{e.getAmount(), 1}, (a, b) -> new double[]{Math.max(a[0], b[0]), a[1] + 1});
+    }
+
+    /** The boss fights the real player twice, with its attack damage as the pack set it and then doubled; each kind of blow's biggest hit is compared. */
+    private static void fight(MinecraftServer server, ServerLevel level, String id, LivingEntity boss1, Vec3 at, List<String> out) throws Exception {
+        var players = server.getPlayerList().getPlayers();
+        if (players.isEmpty() || !(boss1 instanceof Mob)) {
+            out.add("   LIVE: no player or not a mob, not fought");
+            return;
+        }
+        var player = players.get(0);
+        boss1.discard();
+        Map<String, double[]>[] pass = new Map[2];
+        double[] live = new double[2];
+        for (int run = 0; run < 2; run++) {
+            LivingEntity boss = (LivingEntity) ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(id)).create(level);
+            boss.moveTo(at.x, level.getSharedSpawnPos().getY() + 1, at.z);
+            if (boss instanceof Mob m) m.setNoAi(false);
+            boss.setInvulnerable(true);
+            SummonQuiet.mark(level, at);
+            level.getChunkAt(boss.blockPosition());
+            level.addFreshEntity(boss);
+            for (int i = 0; i < 40; i++) server.tickServer(() -> true);
+            AttributeInstance atk = boss.getAttribute(Attributes.ATTACK_DAMAGE);
+            if (run == 1 && atk != null) atk.setBaseValue(atk.getBaseValue() * 2);
+            live[run] = atk == null ? Double.NaN : atk.getValue();
+            player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1e6);
+            HITS.clear();
+            watched = boss;
+            for (int t = 0; t < FIGHT_TICKS; t++) {
+                if (t % 10 == 0) {
+                    player.teleportTo(level, boss.getX() + 6, boss.getY(), boss.getZ(), java.util.Set.of(), 90F, 0F);
+                    if (boss instanceof Mob m) m.setTarget(player);
+                }
+                if (t == FIGHT_TICKS / 3 || t == 2 * FIGHT_TICKS / 3) boss.setHealth(boss.getMaxHealth() * (t < FIGHT_TICKS / 2 ? 0.6F : 0.25F));
+                player.setHealth(1e6F);
+                player.getFoodData().setFoodLevel(20);
+                server.tickServer(() -> true);
+            }
+            watched = null;
+            pass[run] = new LinkedHashMap<>(HITS);
+            boss.discard();
+            for (int i = 0; i < 20; i++) server.tickServer(() -> true);
+        }
+        double scale = live[1] / live[0];
+        out.add(String.format("   LIVE fight (%d ticks, boss attack %.2f then %.2f = x%.2f; biggest blow of each kind before armor):", FIGHT_TICKS, live[0], live[1], scale));
+        var keys = new java.util.TreeSet<String>();
+        keys.addAll(pass[0].keySet());
+        keys.addAll(pass[1].keySet());
+        if (keys.isEmpty()) out.add("      (it landed no blows: out of reach, or its moves need a script of ours)");
+        for (String k : keys) {
+            double[] a = pass[0].get(k), b = pass[1].get(k);
+            String v;
+            double r = a != null && b != null ? b[0] / a[0] : Double.NaN;
+            if (a == null || b == null) v = "SEEN IN ONE PASS ONLY";
+            else if (Math.abs(r - scale) <= 0.12 * scale) v = "SCALES with attack";
+            else if (Math.abs(r - 1) <= 0.05) v = "HARDCODED (did not move)";
+            else v = "PARTIAL";
+            out.add(String.format("      %-58s %8.2f -> %8.2f  (x%s, %d/%d hits, %.2f x attack)  [%s]", k, a == null ? 0 : a[0], b == null ? 0 : b[0],
+                    Double.isNaN(r) ? "?" : String.format("%.2f", r), a == null ? 0 : (int) a[1], b == null ? 0 : (int) b[1], (a != null ? a[0] : b[0]) / (a != null ? live[0] : live[1]), v));
         }
     }
 
