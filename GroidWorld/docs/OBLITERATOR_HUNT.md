@@ -31,7 +31,7 @@ keeper and the Obliterator is free: from then on the Hunt runs in **every dimens
 | any | Watchers: End about one per 20 s near you (up to 3); every other world about one per 2-3 minutes (up to 1), day or night. They drift in to some 16 blocks, scan, drift off, blink out after 90 s; left 128 blocks behind they despawn. |
 | 1-4 | A Seeker Drone circles you (one at a time, every 130-70 s); its scan every 20 s marks you; while it lives the hound comes and steps sooner. |
 | 3+ | **One** Annihilation Pursuer (`Pursuers`), and a Sky Lance (every 70 s if none). |
-| 5 | The hound is the **Hunt Alpha**: one already out is crowned where it stands. 1.35x larger, its own skin (`tools/host_mobs/hunt_alpha.py`), 2x life, 1.6x bite, faster. |
+| 5 | The hound is the **Hunt Alpha**: one already out is crowned where it stands. 1.35x larger, albino with red eyes (`tools/host_mobs/hunt_alpha.py`), 1.5x a plain hound's life, harm and pace, counted after the pack's buffs: life and pace are total multipliers, and each hit is scaled last (`LivingDamageEvent`, lowest priority), so a hit a plain hound lands for 60 the Alpha lands for 90. |
 
 **The hound** (one at a time, the Soul Rider's tracking made harder): out of a rift 70-110 blocks off (36-60 if no ground), the player's light dims and a
 toll sounds. Its chunk is ticketed wherever it is (a restart wakes it where it was last; lost for 30 s, another is sent). Beyond 44 blocks it **rift-steps**

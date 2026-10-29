@@ -30,10 +30,12 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerSleepInBedEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -48,8 +50,8 @@ import java.util.WeakHashMap;
 
 /**
  * The <b>Annihilation Pursuer</b>, the Obliterator's hound, sent for a player {@link Mark}ed {@link Mark#HUNTED} or more: one at a time, and at
- * {@link Mark#MAX} it is the <b>Hunt Alpha</b> (larger, its own skin, twice the life and a heavier bite; a hound already out is made the Alpha where
- * it stands). It is the Soul Rider's hunt made harder:
+ * {@link Mark#MAX} it is the <b>Hunt Alpha</b> (larger, albino, and {@link #ALPHA_STAT} times the hound in life, harm and pace, counted
+ * after every buff the pack gives the Pursuer; a hound already out is made the Alpha where it stands). It is the Soul Rider's hunt made harder:
  * <ul>
  * <li>It steps out of a rift 70 to 110 blocks off, and its chunks are kept loaded wherever it is: it does not get lost.</li>
  * <li>Too far off, it <b>rift-steps</b> toward its quarry every few seconds (sooner while a Seeker Drone is tagging them), and is heard from its side.</li>
@@ -66,10 +68,17 @@ public final class Pursuers {
             STEP = "GroidHuntStep", HEARD = "GroidHuntHeard", DEBT = "GroidHuntDebt", BIT = "GroidHuntBit";
     private static final ResourceLocation ID = new ResourceLocation("legendary_monsters", "annihilation_pursuer");
     private static final ResourceLocation OBLITERATOR = new ResourceLocation("legendary_monsters", "the_obliterator");
+    /**
+     * The Alpha against a plain hound: its life, the harm it does and its pace. Life and pace are total multipliers, so they scale whatever the pack
+     * stacks on the Pursuer (Legendary Monsters' own multipliers, Apotheosis, Infernal Mobs, Majrusz's Difficulty). Its harm is not an attribute:
+     * the Pursuer's moves do not all read one, and the pack's damage buffs land in the hit itself, so the hit is scaled last, as it lands ({@link #onDamage}).
+     */
+    public static final float ALPHA_STAT = 1.5F;
     public static final UUID ALPHA_LIFE_ID = UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e01");
-    private static final AttributeModifier ALPHA_LIFE = new AttributeModifier(ALPHA_LIFE_ID, "alpha life", 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL);
-    private static final AttributeModifier ALPHA_BITE = new AttributeModifier(UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e02"), "alpha bite", 0.6, AttributeModifier.Operation.MULTIPLY_TOTAL);
-    private static final AttributeModifier ALPHA_PACE = new AttributeModifier(UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e03"), "alpha pace", 0.15, AttributeModifier.Operation.MULTIPLY_TOTAL);
+    private static final AttributeModifier ALPHA_LIFE = new AttributeModifier(ALPHA_LIFE_ID, "alpha life", ALPHA_STAT - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
+    /** Its old bite modifier (0.126.x and before): taken off any Alpha saved with it, as the hit is scaled now. */
+    private static final UUID OLD_BITE_ID = UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e02");
+    private static final AttributeModifier ALPHA_PACE = new AttributeModifier(UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e03"), "alpha pace", ALPHA_STAT - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
     private static final UUID DEBT_ID = UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e10");
     /**
      * The Pursuer's own teleport (its "teleport chase" clip), played as it goes. Its own logic jumps it onto its target 8 ticks in, so it is held
@@ -292,12 +301,10 @@ public final class Pursuers {
         return null;
     }
 
-    /** Makes a hound the Hunt Alpha where it stands (or as it is made): larger (drawn so), its own skin, twice the life, a heavier bite, a faster run. */
+    /** Makes a hound the Hunt Alpha where it stands (or as it is made): larger and albino (drawn so), and {@link #ALPHA_STAT} times its life, harm and pace. */
     static void crown(Mob m) {
         m.getPersistentData().putBoolean(ALPHA, true);
-        add(m.getAttribute(Attributes.MAX_HEALTH), ALPHA_LIFE);
-        add(m.getAttribute(Attributes.ATTACK_DAMAGE), ALPHA_BITE);
-        add(m.getAttribute(Attributes.MOVEMENT_SPEED), ALPHA_PACE);
+        boost(m);
         m.setHealth(m.getMaxHealth());
         m.setCustomName(Component.literal("The Hunt Alpha"));
         m.setCustomNameVisible(true);
@@ -307,8 +314,35 @@ public final class Pursuers {
         }
     }
 
-    private static void add(AttributeInstance at, AttributeModifier mod) {
-        if (at != null && at.getModifier(mod.getId()) == null) at.addPermanentModifier(mod);
+    /** The Alpha's life and pace modifiers, as they are now (an Alpha saved with older ones is brought up to them, its wounds kept in proportion). */
+    private static void boost(Mob m) {
+        float frac = m.getHealth() / m.getMaxHealth();
+        AttributeInstance bite = m.getAttribute(Attributes.ATTACK_DAMAGE);
+        if (bite != null && bite.getModifier(OLD_BITE_ID) != null) bite.removeModifier(OLD_BITE_ID);
+        boolean changed = set(m.getAttribute(Attributes.MAX_HEALTH), ALPHA_LIFE);
+        set(m.getAttribute(Attributes.MOVEMENT_SPEED), ALPHA_PACE);
+        if (changed) m.setHealth(Math.max(1F, m.getMaxHealth() * frac));
+    }
+
+    /** True if the modifier had to be put on or changed. */
+    private static boolean set(AttributeInstance at, AttributeModifier mod) {
+        if (at == null) return false;
+        AttributeModifier old = at.getModifier(mod.getId());
+        if (old != null && old.getAmount() == mod.getAmount() && old.getOperation() == mod.getOperation()) return false;
+        if (old != null) at.removeModifier(mod.getId());
+        at.addPermanentModifier(mod);
+        return true;
+    }
+
+    /**
+     * The Alpha's harm, {@link #ALPHA_STAT} times what a plain hound's hit would do: scaled last, once every buff, armour and resistance has had its
+     * say, so a hit the plain hound lands for 60 the Alpha lands for 90. Its own blows and anything it shot or threw.
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onDamage(LivingDamageEvent event) {
+        if (event.getSource().getEntity() instanceof Mob m && m != event.getEntity() && m.getPersistentData().getBoolean(TAG) && m.getPersistentData().getBoolean(ALPHA)) {
+            event.setAmount(event.getAmount() * ALPHA_STAT);
+        }
     }
 
     /** True for the Alpha, on either side: the life modifier is synced to the client with the attribute. */
@@ -508,6 +542,7 @@ public final class Pursuers {
                 m.discard();                                               // it was going when the world was saved
                 return;
             }
+            if (m.getPersistentData().getBoolean(ALPHA)) boost(m);
             LIVE.add(m);
         }
     }

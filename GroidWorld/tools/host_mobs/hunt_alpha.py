@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""The Hunt Alpha's skin: the Annihilation Pursuer's own texture (read from libs/legendarymonsters-*.jar) with its cream bone plating eased
-into the mod's pale glow green, the light of every texel kept, nothing else touched. Writes
-src/main/resources/assets/groidcinematics/textures/entity/hunt/hunt_alpha.png.
+"""The Hunt Alpha's skins: an albino Annihilation Pursuer. Its own texture (read from libs/legendarymonsters-*.jar) drained of colour and lifted
+to bone white, each texel's light kept as soft shading (the darkest hollows take a faint flesh pink), and its eyes, wherever its glow texture
+lights them, turned blood red. The glow texture is turned red the same way. Writes, in
+src/main/resources/assets/groidcinematics/textures/entity/hunt/, hunt_alpha.png and hunt_alpha_glow.png.
 
   python tools/host_mobs/hunt_alpha.py
 """
@@ -14,26 +15,50 @@ import zipfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TEX = 'assets/legendary_monsters/textures/entity/flameborn/annihilation_pursuer/annihilation_pursuer.png'
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'groidcinematics', 'textures', 'entity', 'hunt', 'hunt_alpha.png')
+DIR = 'assets/legendary_monsters/textures/entity/flameborn/annihilation_pursuer/'
+OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'groidcinematics', 'textures', 'entity', 'hunt')
+
+WHITE_FLOOR, WHITE_SPAN = 0.72, 0.26      # body lightness: 0.72 in the darkest hollow, 0.98 on the brightest plate
+PINK_HUE, PINK_SAT = 0.98, 0.06           # the faintest flesh in the shadows, fading out toward the light
+RED_HUE = 0.0
+
+
+def albino(r, g, b):
+    _, l, _ = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    nl = WHITE_FLOOR + WHITE_SPAN * l ** 0.8
+    return colorsys.hls_to_rgb(PINK_HUE, nl, PINK_SAT * (1 - l))
+
+
+def red(r, g, b):
+    _, l, _ = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    return colorsys.hls_to_rgb(RED_HUE, 0.22 + 0.4 * l, 0.95)
+
+
+def rgb(c, a):
+    return tuple(int(round(v * 255)) for v in c) + (a,)
 
 
 def main():
     jar = sorted(glob.glob(os.path.join(ROOT, '..', 'libs', 'legendarymonsters-*.jar')))[-1]
     with zipfile.ZipFile(jar) as z:
-        im = Image.open(io.BytesIO(z.read(TEX))).convert('RGBA')
-    px = im.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            r, g, b, a = px[x, y]
+        skin = Image.open(io.BytesIO(z.read(DIR + 'annihilation_pursuer.png'))).convert('RGBA')
+        glow = Image.open(io.BytesIO(z.read(DIR + 'annihilation_pursuer_glow.png'))).convert('RGBA')
+    sp, gp = skin.load(), glow.load()
+    for y in range(skin.height):
+        for x in range(skin.width):
+            r, g, b, a = sp[x, y]
             if a == 0:
                 continue
-            h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
-            if r > b + 25 and r >= g - 10 and l > 0.45:            # the bone plating
-                px[x, y] = tuple(int(c * 255) for c in colorsys.hls_to_rgb(0.33, l * 0.92, 0.32)) + (a,)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    im.save(OUT)
-    print(OUT)
+            sp[x, y] = rgb(red(r, g, b) if gp[x, y][3] > 0 else albino(r, g, b), a)
+    for y in range(glow.height):
+        for x in range(glow.width):
+            r, g, b, a = gp[x, y]
+            if a > 0:
+                gp[x, y] = rgb(red(r, g, b), a)
+    os.makedirs(OUT, exist_ok=True)
+    for im, name in ((skin, 'hunt_alpha.png'), (glow, 'hunt_alpha_glow.png')):
+        im.save(os.path.join(OUT, name))
+        print(os.path.join(OUT, name))
 
 
 if __name__ == '__main__':

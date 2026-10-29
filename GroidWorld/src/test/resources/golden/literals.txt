@@ -5609,7 +5609,6 @@
 1	allium
 2	along
 1	alpha
-1	alpha bite
 1	alpha life
 1	alpha pace
 1	alpha_0_pair.png
@@ -10079,7 +10078,7 @@
 3	legacy
 1	legacyTimes
 3	legend
-31	legendary_monsters
+32	legendary_monsters
 1	legendary_monsters:ancient_spike|minecraft:arrow
 14	legendary_monsters:annihilation_laser_charge
 4	legendary_monsters:annihilation_pursuer
@@ -13244,6 +13243,7 @@
 1	textures/entity/enderdragon/dragon_exploding.png
 2	textures/entity/flame_strike_sigil.png
 1	textures/entity/flame_tornado.png
+1	textures/entity/flameborn/annihilation_pursuer/annihilation_pursuer_glow.png
 1	textures/entity/hand/chariot.png
 1	textures/entity/hand/vfx/
 1	textures/entity/hand/vfx/fx_beam.png
@@ -13258,6 +13258,7 @@
 1	textures/entity/host/withered_beast.png
 1	textures/entity/host/withered_beast_glow.png
 1	textures/entity/hunt/hunt_alpha.png
+1	textures/entity/hunt/hunt_alpha_glow.png
 1	textures/entity/knight_boss
 1	textures/entity/knight_boss.png
 1	textures/entity/knight_boss_emissive.png
