@@ -261,7 +261,7 @@ final class HelvarOpeningStage {
             m.hurt(src, 1000);
             // a blow taken on a shield, or turned by its own armour: it falls all the same, as the choreography has it
             if (m.isAlive()) {
-                m.setHealth(0);
+                com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> m.setHealth(0));
                 m.die(src);
             }
             m.setDeltaMovement(away.x * 0.9, up, away.z * 0.9);

@@ -52,7 +52,7 @@ public final class ScyllaDirector {
             }
             if (inScene(m)) continue;
             if (m.isDeadOrDying()) {
-                if (m.deathTime <= 3 && !done(m, "death")) startDeath(level, m);
+                if (m.deathTime <= 3 && com.groid.cinematics.boss.BossFights.fell(m) && !done(m, "death")) startDeath(level, m);
                 continue;
             }
             Long born = FRESH.get(m);

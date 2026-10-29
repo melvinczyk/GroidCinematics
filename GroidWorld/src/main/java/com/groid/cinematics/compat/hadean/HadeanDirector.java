@@ -157,7 +157,7 @@ public final class HadeanDirector {
                 TRACKED.remove(e);
                 continue;
             }
-            if (!inScene(e) && e.isDeadOrDying() && e.deathTime <= 3 && !e.getPersistentData().getBoolean(DONE) && !quiet) startDeath(level, e);
+            if (!inScene(e) && e.isDeadOrDying() && e.deathTime <= 3 && com.groid.cinematics.boss.BossFights.fell(e) && !e.getPersistentData().getBoolean(DONE) && !quiet) startDeath(level, e);
         }
     }
 

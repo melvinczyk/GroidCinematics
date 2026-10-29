@@ -916,7 +916,7 @@ public final class TremorBoss {
         Vec3 c = m.position();
         release(m);
         m.setInvulnerable(false);
-        m.setHealth(0F);
+        com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> m.setHealth(0F));                  // its own death: never held by the caps
         m.die(source);
         CORPSES.put(m, Long.MAX_VALUE);
         awaken(level, m, c, yaw);

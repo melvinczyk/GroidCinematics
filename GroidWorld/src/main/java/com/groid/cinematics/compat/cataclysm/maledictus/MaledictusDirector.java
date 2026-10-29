@@ -175,7 +175,7 @@ public final class MaledictusDirector {
                 TRACKED.remove(m);
                 continue;
             }
-            if (m.isDeadOrDying() && m.deathTime <= 3 && !m.getPersistentData().getCompound(DONE).getBoolean("death") && !inScene(m)) startDeath(level, m);
+            if (m.isDeadOrDying() && m.deathTime <= 3 && com.groid.cinematics.boss.BossFights.fell(m) && !m.getPersistentData().getCompound(DONE).getBoolean("death") && !inScene(m)) startDeath(level, m);
         }
     }
 

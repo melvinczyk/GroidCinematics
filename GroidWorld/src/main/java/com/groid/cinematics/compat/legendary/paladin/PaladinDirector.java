@@ -231,7 +231,7 @@ public final class PaladinDirector {
             if (e.isSleep() && !e.getIsAwakened()) com.groid.cinematics.core.command.BossReset.noteOrigin(e);
             if (quiet || inScene(e) || com.groid.cine.scene.Staged.is(e) || com.groid.cine.scene.SceneManager.anyActive("helvar_opening_")) continue;
             if (e.isDeadOrDying()) {
-                if (e.deathTime <= 3 && !e.getPersistentData().getBoolean(DONE_DEATH)) startDeath(level, e);
+                if (e.deathTime <= 3 && com.groid.cinematics.boss.BossFights.fell(e) && !e.getPersistentData().getBoolean(DONE_DEATH)) startDeath(level, e);
                 continue;
             }
             CompoundTag tag = e.getPersistentData();

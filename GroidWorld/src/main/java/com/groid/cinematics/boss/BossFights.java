@@ -316,7 +316,11 @@ public final class BossFights {
         if (l.getPersistentData().getBoolean(DONE)) return;
         if (l.getType().is(BossRoster.SCRIPTED) && l.getHealth() <= 0.11F) kill(l, f, null);
         else if (l.getType().is(BossRoster.PHASES)) handoff(l, f);
-        else GroidCinematics.LOG.info("[bosses] {} was removed mid-fight ({}): the fight is dropped", f.boss, why);
+        else if (why == Entity.RemovalReason.KILLED && l.getHealth() <= 0) {                           // died with no death event (its own die: the Chaos Spawner)
+            f.end = System.currentTimeMillis();
+            long now = l.level().getGameTime();
+            GONE.add(new Gone(l, f, null, true, now, l.level().dimension(), l.position(), now + SUCCESSOR_TICKS));
+        } else GroidCinematics.LOG.info("[bosses] {} was removed mid-fight ({}): the fight is dropped", f.boss, why);
     }
 
     private static void handoff(LivingEntity l, Fight f) {
@@ -324,6 +328,19 @@ public final class BossFights {
     }
 
     // ------------------------------------------------------------------ deaths
+
+    /**
+     * A tracked boss dies only when its health is gone. A death called on one still above 0 is refused: a weapon's execute or a script that set its
+     * health to 0 which the damage caps held, then called {@code die}. Let through, its death scene played and it stood up alive after (Tremorzilla,
+     * 2026-10-29). A boss's own scripted death sets its health {@link DamageCaps#uncapped} first.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void refuse(LivingDeathEvent e) {
+        LivingEntity l = e.getEntity();
+        if (l.level().isClientSide || l instanceof Player || DamageCaps.scripted() || !BossRoster.tracked(l.getType()) || !(l.getHealth() > 0)) return;
+        e.setCanceled(true);
+        GroidCinematics.LOG.info("[bosses] {} was told to die with {} hp left ({}): refused", BossRoster.id(l.getType()), l.getHealth(), e.getSource().getMsgId());
+    }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void died(LivingDeathEvent e) {
@@ -340,8 +357,6 @@ public final class BossFights {
             }
             return;
         }
-        if (l.getHealth() > 0 && DamageCaps.heldDeath(l))                                             // a scripted death the caps held above 0: it would stand there dead
-            quietly(() -> DamageCaps.uncapped(() -> l.setHealth(0)));
         if (!BossRoster.tracked(l.getType())) return;
         Fight f = LIVE.remove(l);
         if (f == null) return;                                                                        // no player ever hurt it: not a fight
@@ -431,12 +446,20 @@ public final class BossFights {
 
     /** Its death is decided: no health left, or marked dead by {@code die} while a death of its own plays out above 0 health (the dragon's flight home). */
     private static boolean down(LivingEntity l) {
-        if (l.isDeadOrDying()) return true;
+        return l.isDeadOrDying() || fell(l);
+    }
+
+    /**
+     * Its death went through ({@code die} ran and was not cancelled). For the death scenes: 0 health alone is no death (Legendary Monsters reads a
+     * boss's health as its max less the damage taken, so the Possessed Paladin read 0 whenever his max health dipped, and his death scene played
+     * while he fought on).
+     */
+    public static boolean fell(LivingEntity l) {
         try {
             if (dead == null) dead = ObfuscationReflectionHelper.findField(LivingEntity.class, "f_20890_");
             return dead.getBoolean(l);
         } catch (RuntimeException | IllegalAccessException x) {
-            return false;
+            return l.isDeadOrDying();
         }
     }
 
