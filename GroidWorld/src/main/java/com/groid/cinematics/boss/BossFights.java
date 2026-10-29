@@ -58,8 +58,10 @@ import java.util.UUID;
  * events is counted the same; a loss goes to the player who hit it that tick (or the tick before: melee, arrows, pets, their own fire), else to the
  * world if something hurt it, else to nobody. The fight rides on the boss's own saved data, so a boss that unloads keeps it.
  * <p>
- * A fight is <b>abandoned</b> when no player has hurt the boss for {@code abandonMinutes}, or every fighter has been dead, offline or more than
- * {@code awayBlocks} away for {@code goneSeconds}: it is logged as abandoned, the boss is put back at full health with its stats as the pack
+ * A fight is <b>abandoned</b> when nobody has been near it for {@code goneSeconds}: no living player within {@code awayBlocks} of the boss or of
+ * where the fight started, and no fighter who died in the last {@code deathGraceSeconds} (on the way back). Or when nobody has fought it for
+ * {@code abandonMinutes} (hurt it, struck or shot at it or its end crystals, been hit by it) and no fighter is beside it. While a scene plays
+ * for anyone there the clocks stand still. It is logged as abandoned, the boss is put back at full health with its stats as the pack
  * gives them ({@link BossFix}; a boss with its own reset, {@link BossReset}), and its fighters see "Fight Abandoned".
  * <p>
  * A kill is logged in {@link BossLedger}, announced, and handed to the solo board and the trophies.
@@ -311,6 +313,7 @@ public final class BossFights {
                 Fight.Hit h = f.of(p.getUUID());
                 if (h != null) {
                     h.deaths++;
+                    h.diedAt = System.currentTimeMillis();
                     f.dirty = true;
                 }
             }
@@ -462,6 +465,7 @@ public final class BossFights {
         HANDOFF.removeIf(h -> server.overworld().getGameTime() > h.until && log(h));
         BLOW.keySet().removeIf(Entity::isRemoved);
         long timeout = CineConfig.ABANDON_MINUTES.get() * 60_000L, grace = CineConfig.GONE_SECONDS.get() * 1000L;
+        long deathGrace = CineConfig.DEATH_GRACE_SECONDS.get() * 1000L;
         double away = CineConfig.AWAY_BLOCKS.get();
         for (var en : new ArrayList<>(LIVE.entrySet())) {
             LivingEntity boss = en.getKey();
@@ -473,19 +477,30 @@ public final class BossFights {
                 continue;
             }
             if (!boss.isAlive()) continue;
-            if (now - f.lastHit > timeout) {
-                abandon(boss, f, "Nobody has hurt it for " + CineConfig.ABANDON_MINUTES.get() + " minutes");
-                continue;
+            if (f.anchor == null) f.anchor = boss.position();
+            // here: anyone alive by the boss or where the fight started, or a fighter who died lately (on the way back)
+            boolean here = false, beside = false, scene = false;
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                if (p.isSpectator() || p.level() != boss.level()) continue;
+                boolean near = p.distanceTo(boss) <= away;
+                if (com.groid.cine.scene.SceneManager.watching(p) && (near || f.of(p.getUUID()) != null)) scene = true;
+                if (!p.isAlive()) continue;
+                if (near || p.position().distanceTo(f.anchor) <= away) here = true;
+                if (near && f.of(p.getUUID()) != null) beside = true;
             }
-            boolean here = false;
-            for (Fight.Hit h : f.hits) {
-                ServerPlayer p = server.getPlayerList().getPlayer(h.id);
-                if (p != null && p.isAlive() && !p.isSpectator() && p.level() == boss.level() && p.distanceTo(boss) <= away) here = true;
+            for (Fight.Hit h : f.hits) if (h.diedAt > 0 && now - h.diedAt < deathGrace) here = true;
+            if (scene) {                                                                              // a cutscene: the clocks stand still
+                f.lastHit = now;
+                f.goneSince = 0;
+            }
+            if (now - f.lastHit > timeout && !beside) {
+                abandon(boss, f, "Nobody has fought it for " + CineConfig.ABANDON_MINUTES.get() + " minutes");
+                continue;
             }
             if (here) f.goneSince = 0;
             else if (f.goneSince == 0) f.goneSince = now;
             else if (now - f.goneSince >= grace) {
-                abandon(boss, f, "Every fighter fell or left");
+                abandon(boss, f, "Everyone fell or left");
                 continue;
             }
             com.groid.cinematics.board.Rivalry.pace(server, boss, f);

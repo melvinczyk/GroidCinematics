@@ -64,9 +64,9 @@ Rests are short (air 20 to 90 ticks after the middle breath, ground 35 ticks in 
 2. **On the ground, one minute** (bbv phase 0): walks after the nearest player; Smack, Stomp, Tail Whip; snaps during its cooldown. Then
    it roars ("the crystals wake") and takes off.
 3. **In the air** (bbv phase 1): circuit past the pillars; Strafe Run, Dive Bomb (then blows on foot), Sky Lance, Snatch, Shulker Volley,
-   Guardian Dive (someone at a sigil), Pillar Latch (a dead crystal regrowing). It regenerates and cannot go below half health until its
+   Guardian Dive (someone broke a crystal). It regenerates and cannot go below half health until its
    crystals are down. With half the crystals down, **the Middle Breath** (hover over the portal, 15 fireballs, breath over the island:
-   only cover saves you); after it, Void Meteors (three waves, each marked 40 ticks ahead, a pillar and a rune where it lands), Gravity Well (with a Void Vortex) and Void Nova join, and the taller pillars' sigils answer.
+   only cover saves you); after it, Void Meteors (three waves, each marked 40 ticks ahead, a pillar and a rune where it lands), Gravity Well (with a Void Vortex) and Void Nova join.
 4. **On the ground for good** when no crystal stands (the Final Dive): Smack, Stomp, Tail Whip, Bite, Leap (a real leap), Roar Volley,
    Ground Breath, Void Beam, Eruption, Tail Spin, Wing Gust, **Rune Wall** (three lanes of void runes racing out) and **Void Nova** (it gathers the void, then rings of pillars race out from under it, each with one gap to run through; also in the air after the middle breath); the Void Beam or Shulker Volley at anyone keeping their distance.
    **Last Stand** below 15%: a void aura, quicker beams, hardly a rest.
@@ -80,10 +80,19 @@ slower than a sprint. Pillars are `TitanBolts` of kind DRAGON (marked, then burs
 
 ## The crystals (`DragonCrystals`)
 
-Warded (cannot be hurt, throw back anyone on the pillar) until the pillar's sigil (a ring at its foot, facing the portal) is held: the
-ward falls for 20 s and the dragon comes for the holder. Shorter pillars answer from the air phase, taller ones after the Middle Breath.
-A dead crystal regrows (Pillar Latch) unless its sigil is held again. **Turrets**: every 18 s, taking turns, a warded crystal locks on the
-nearest player within 60, draws a line for 1.5 s, and fires a void bolt down it. Each standing crystal takes 7% off its damage (max 70%).
+Plain crystals, broken the game's way, healing the dragon the game's way; the dragon comes for whoever breaks one, and a broken one stays
+broken. **Turrets**: every 18 s, taking turns, a crystal locks on the nearest player within 60, draws a line for 1.5 s, and fires a void
+bolt down it. (Until 2026-10-29 they were warded until a sigil at the pillar's foot was held, regrew, and each took 7% off the dragon's
+damage: in the first real fight nobody found the sigils, the crystals could not be broken and the fight never left the air.)
+
+## Its numbers (the first real fight, 2026-10-29)
+
+`DragonBrain.ownStats`, every second: `dragon_health`, no armor, no modifiers and no beneficial effects. The pack's boss layers (Auto
+Leveling, AttributeSetter, Multiplayer Boss Fight, the permanent Resistance III and Regeneration II) had made it a 120,000 hp wall;
+`BossFix` (fixstats, auto, an abandoned fight's restore) leaves the dragon to it. bbv's heal (20 hp a second after 3 s untouched) is gone.
+Every part takes a blow as the head does (the game cuts the rest to a quarter), every blow lands (no half-second immunity; the damage cap
+still holds it to 320 a second), and the parts reach the ground (`DragonParts`: before, they floated 5 blocks up, out of reach of a
+sword). Its parts never break blocks. Walking 5 s without getting anywhere (the tower, a pillar), it leaps to its target.
 
 ## Better End Island (`compat/betterendisland`)
 

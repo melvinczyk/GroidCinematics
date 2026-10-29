@@ -131,6 +131,7 @@
 7	 0 90
 2	 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 2	 10
+2	 100 minecraft:player_attack by @s
 1	 110 
 1	 12
 1	 15
@@ -195,6 +196,7 @@
 1	 a while back. Want me to start again? Say 
 2	 above you
 2	 act 
+1	 active_effects
 1	 after 
 1	 after armour
 1	 after you.
@@ -287,7 +289,7 @@
 1	 entities
 1	 entities set in the config)
 1	 eye 
-21	 eyes
+22	 eyes
 1	 facing 
 2	 facing entity 
 2	 facing entity @e[type=groidcinematics:
@@ -419,12 +421,16 @@
 1	 minecraft:blackstone
 2	 minecraft:dark_prismarine
 1	 minecraft:end_rod
+1	 minecraft:generic.max_health get
+1	 minecraft:generic.max_health modifier add 6c1b2a4e-0000-4000-8000-00000000d001 test 30 multiply
 4	 minecraft:gold_block
 1	 minecraft:gray_concrete
 1	 minecraft:polished_blackstone
 2	 minecraft:prismarine_bricks
 1	 minecraft:purpur_block
 1	 minecraft:purpur_pillar
+1	 minecraft:regeneration infinite 2
+1	 minecraft:resistance infinite 3
 1	 minecraft:sea_lantern
 10	 minecraft:stone
 1	 minecraft:stone hollow
@@ -536,6 +542,7 @@
 1	 run tp @s ~ ~ ~24 facing ~ ~8 ~
 2	 run tp @s ~ ~ ~48 180 5
 1	 run tp @s ~110 ~45 ~110 facing ~ ~10 ~
+1	 run tp @s ~30 ~12 ~30 facing entity 
 1	 run tp @s ~70 ~20 ~10 facing ~ ~12 ~
 1	 rungs of the lost ladder right (it never goes quiet; 
 1	 s ago)
@@ -1389,6 +1396,7 @@
 1	@e[type=groidcinematics:sky_lance,limit=1,sort=nearest]
 1	@e[type=legendary_monsters:annihilation_pursuer
 1	@e[type=legendary_monsters:annihilation_pursuer,limit=1,sort=nearest]
+1	@e[type=minecraft:ender_dragon,limit=1]
 1	@e[type=ydtwo:twisted_warden,limit=1]
 4	@previous
 2	A
@@ -1423,8 +1431,8 @@
 1	A Wisp that is fed up with its player (cruelty, insults, harming the harmless) may stop hiding them from Helvar: their heat rises, and at worst it lets one of his envoys find them. Off: it only sulks and refuses.
 1	A bastion
 1	A beggar, of no city
-1	A boss fight is abandoned when no player has fought the boss (hurt it, struck or shot at it or its end crystals, or been hit by it) for this many minutes: the boss heals to full and its fighters see Fight Abandoned.
-1	A boss fight is also abandoned when every fighter has been dead, offline or out of range for this many seconds.
+1	A boss fight is abandoned when no player has fought the boss (hurt it, struck or shot at it or its end crystals, or been hit by it) for this many minutes and no fighter is near it: the boss heals to full and its fighters see Fight Abandoned. A fight with a fighter beside the boss is never abandoned this way.
+1	A boss fight is also abandoned when nobody has been near the boss or where the fight started for this many seconds (a fighter who died lately counts as on the way back).
 1	A boss? I'll hover near the exit. Supportively.
 1	A bow. Good. Skeletons hate being out-ranged.
 1	A brand burns into you. Break its guard before it bursts.
@@ -1438,6 +1446,7 @@
 1	A clone's maximum health and damage as a multiple of the player's own (1 = exactly the player).
 1	A eject: player at 
 5	A farmer of the river village
+1	A fighter who died counts as still in the fight for this many seconds, so a wipe and the run back never abandon it.
 1	A friend! I'm not jealous. A little jealous.
 1	A friendly Wisp (a little buddy on the player's side) appears beside a player when something of Helvar's stirs near them (a host, a Soul Rider, an envoy, their clone...), warns them in a speech bubble, marks his key units, and shows their heat when clicked. Players can also turn theirs off with /wisp off.
 1	A ghast has seen you! Get behind something!
@@ -1973,12 +1982,12 @@
 2	Envoys
 1	Ever been clicked? Right in the middle?
 1	Every dragon move's damage is multiplied by this.
-1	Every fighter fell or left
 1	Every item
 1	Every move at once
 1	Every undead in the world answers to him. He steals souls and seals them into scrolls. Don't let him have yours.
 1	Every undead thing is a wound in the cycle, and the ledger is how he counts them.
 1	Everyone else is scenery. You're the whole view.
+1	Everyone fell or left
 1	Everyone heard. I glowed for an hour.
 1	Everything I can do is in your chat now. Say 'wisp, help' and a topic for just that: sorting, fetching, junk, favours, places, chests, giving, sums, knowing, remembering, feelings, bosses, timers, habits, tricks.
 1	Everything's frozen. Even the skeletons look chilly.
@@ -2455,7 +2464,7 @@
 1	HE SEES YOU! GET UNDER COVER!!!
 1	HE'S LOOKING AT YOU! HIDE, NOW!!!
 2	HE'S WATCHING, HE'S LOOKING FOR YOU!!!
-28	HEAD
+30	HEAD
 1	HEIGHT .......... 1.8 M
 1	HELLO/HOWRU
 1	HELP/WHO
@@ -2688,7 +2697,7 @@
 1	Hover.
 1	How do you stop a zombie from smelling? Cut off its nose. Don't. They get cranky.
 1	How does a ghost start a letter? 'Boo-ar...' I'll stop.
-1	How far from the boss (or in another dimension) a fighter counts as gone.
+1	How far from the boss and from where the fight started (or in another dimension) a player counts as gone.
 1	How fast the Wisp warms to a player: scales every gain in regard from kindness (treats, thanks, praise, love, sorries). 1 = the old fast rate, 0.5 = default, 0 = never warms. Also scales the hourly cap (10 x this).
 1	How hard each armor and weapon move hits.
 1	How long a Soul Rider's hound hunts before it gives up.
@@ -3380,8 +3389,8 @@
 6	NoGravity
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
+1	Nobody has fought it for 
 1	Nobody has fought it yet.
-1	Nobody has hurt it for 
 1	None of it would fit. Everything's back in your pack.
 2	None of the pack's 
 1	None of the pack's minibosses are within 
@@ -5159,6 +5168,7 @@
 1	[dragon] could not read {}
 1	[dragon] move {} failed; dropping it
 1	[dragon] no dragon of ours in this dimension
+1	[dragon] stuck at {}: leaping to {}
 1	[facing=south
 1	[facing=south]
 1	[heard] '%s' as %s %s (%s) regard %.1f
@@ -5899,6 +5909,7 @@
 1	attack_stomp
 4	attention
 1	attention_mask
+2	attribute 
 1	attribute @s minecraft:generic.max_health base set 1000
 1	attribute @s minecraft:generic.max_health base set 20
 1	attribute @s minecraft:generic.max_health base set 200
@@ -5939,10 +5950,11 @@
 1	awesome
 1	awful
 1	awful_ghast
-1	ax
+4	ax
 6	axe
 3	axe_back
 1	axes
+2	ay
 1	ay my bro
 1	aye
 5	ayo
@@ -5952,6 +5964,7 @@
 1	ayy
 2	ayyo
 1	ayyy
+2	az
 1	az_after_death_
 1	az_after_descent_
 1	az_after_paimon_descent.png
@@ -6322,7 +6335,7 @@
 2	blud
 3	blue
 1	blue_orchid
-88	body
+87	body
 2	boi
 2	boii
 1	bond_
@@ -6741,6 +6754,7 @@
 1	check on me
 1	check out my new base
 1	check this item
+1	checkWalls
 1	cheerio
 2	cheers
 2	cheese
@@ -7138,11 +7152,12 @@
 1	dagonzilla_stomp
 2	dagonzillaevolved
 2	damage
-1	damage 
+3	damage 
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:generic
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:player_attack by @s
 1	damage @e[type=legendary_monsters:posessed_paladin,limit=1] 100000 minecraft:generic_kill
+1	damage @e[type=minecraft:end_crystal,limit=1] 1 minecraft:player_attack by @s
 2	damage @e[type=minecraft:villager,limit=1,sort=nearest] 100 minecraft:player_attack by @s
 3	damage @e[type=minecraft:zombie,limit=1,sort=nearest] 1 minecraft:player_attack by @s
 1	damage @e[type=netherman:azazel,limit=1] 20 minecraft:player_attack by @s
@@ -7185,6 +7200,8 @@
 1	data get block 3 -60 0 Items
 1	data get block 4 -60 -3 Items
 1	data get block 4 -60 3 Items
+1	data get entity 
+1	data get entity @e[type=minecraft:end_crystal,limit=1] Invulnerable
 1	data get entity @e[type=minecraft:item,limit=1] Item
 3	data get entity @s ActiveEffects
 1	data get entity @s ForgeData.GroidRiderHeat
@@ -7218,6 +7235,7 @@
 1	death1
 1	death2
 1	death3
+1	deathGraceSeconds
 3	deathTrace
 1	death_one
 3	death_quiet
@@ -7459,6 +7477,7 @@
 1	dragon_dive
 1	dragon_end
 1	dragon_fight_
+1	dragon_fight_hitboxes.png
 4	dragon_fly
 1	dragon_health
 1	dragon_move_
@@ -7471,6 +7490,7 @@
 1	dragon_waking
 1	dragon_wing_
 1	dragonclips
+1	dragonfight
 1	dragonmoves
 1	dragonreact
 1	dragonritual
@@ -7597,6 +7617,7 @@
 6	effect clear @s
 2	effect clear @s minecraft:night_vision
 2	effect clear @s minecraft:resistance
+2	effect give 
 3	effect give @s minecraft:absorption 100000 4 true
 13	effect give @s minecraft:fire_resistance 100000 0 true
 1	effect give @s minecraft:health_boost 100000 9 true
@@ -7819,7 +7840,7 @@
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
 1	execute as @s at @s run tp @s ~ ~ ~ facing entity 
-11	execute at 
+12	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
 1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s 
 1	execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
@@ -8237,6 +8258,7 @@
 3	gamerule mobGriefing false
 6	gamerule screenShake false
 24	gamerule sendCommandFeedback false
+1	gamerule sendCommandFeedback true
 2	gang
 3	gap
 1	gaple
@@ -8550,11 +8572,11 @@
 1	groid dagon move 
 1	groid dagon topple
 1	groid dawn
-1	groid dragon begin
+2	groid dragon begin
 3	groid dragon clip 
 1	groid dragon move 
 1	groid dragon sleep
-2	groid dragon state
+5	groid dragon state
 2	groid dragon summon
 1	groid eye banners 0
 1	groid eye banners 5
@@ -9002,7 +9024,7 @@
 1	he
 1	he'll
 1	he's court
-107	head
+106	head
 3	head_pieces
 1	heading out
 1	heads
@@ -9406,6 +9428,7 @@
 1	hurry up
 5	hurt
 1	hurt dying low health
+1	hurt(Lnet/minecraft/world/entity/boss/EnderDragonPart;Lnet/minecraft/world/damagesource/DamageSource;F)Z
 1	hurt1
 1	hurtin
 1	hurting
@@ -10380,6 +10403,8 @@
 1	m_109120_
 1	m_142043_
 1	m_21153_
+1	m_31120_
+1	m_31139_
 1	m_31402_
 1	m_58483_
 1	m_5995_
@@ -11034,7 +11059,7 @@
 3	nearest
 1	nearly
 1	nearly all
-10	neck
+9	neck
 9	need
 1	need (?:some )?sleep
 1	need Regard.
@@ -14473,7 +14498,6 @@
 7	window_ticks
 1	window_ticks ticks (20 ticks = 1 second; false: only the per-hit cap). enabled: false turns this boss's caps off. Edits here apply within seconds.
 1	wine
-1	wing
 4	wing_gust
 1	wing_left2
 1	wing_left3

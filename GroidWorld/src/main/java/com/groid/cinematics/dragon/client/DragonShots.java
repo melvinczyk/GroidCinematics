@@ -8,6 +8,8 @@ import net.minecraft.client.CameraType;
  * Dev: AutoShot's {@code dragon*} modes, in the End of a normal world ({@code run/saves/dragon_end}).
  * {@code dragonclips}: every bbv clip on the sleeping dragon, from a spectator off its flank. {@code dragonwake}: walk up and wake it,
  * the Waking filmed at its beats, then the first half minute of the fight from behind the player. {@code dragonmoves}: each move in turn.
+ * {@code dragonfight}: its numbers and damage, read from the log ({@code [cine]} chat lines): the pack's layers stripped, blows to the body
+ * landing in full and back to back, the crystals breakable.
  */
 public final class DragonShots {
     static final String[] CLIPS = {"ground_idle", "fly", "fire_fly", "go_dive", "dive", "latch", "breath_mid", "ground_fire", "stomp", "walk", "walk_up", "smack", "tower_attack", "roar", "slide", "tail", "bite", "ground_breath", "cutscene", "look_down", "walk_new", "flinch", "land", "crouch_takeoff", "collapsed", "shake_off", "look_around", "sniff", "wing_stretch", "growl"};
@@ -56,6 +58,7 @@ public final class DragonShots {
             case "dragonwake" -> wake();
             case "dragonmoves" -> moves();
             case "dragonwings" -> wings();
+            case "dragonfight" -> fight();
             default -> {}
         }
     }
@@ -111,6 +114,44 @@ public final class DragonShots {
                 return true;
             });
         }
+    }
+
+    private static void fight() {
+        String d = "@e[type=minecraft:ender_dragon,limit=1]";
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule sendCommandFeedback true");
+            AutoShot.cmd(p, "groid dragon begin");
+            // what the pack does to it: Auto Leveling's multiplier, the permanent Resistance III
+            AutoShot.cmd(p, "attribute " + d + " minecraft:generic.max_health modifier add 6c1b2a4e-0000-4000-8000-00000000d001 test 30 multiply");
+            AutoShot.cmd(p, "effect give " + d + " minecraft:resistance infinite 3");
+            AutoShot.cmd(p, "effect give " + d + " minecraft:regeneration infinite 2");
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid dragon state");
+            AutoShot.cmd(p, "data get entity " + d + " active_effects");
+            AutoShot.cmd(p, "attribute " + d + " minecraft:generic.max_health get");
+            // two blows in the same tick, both to the body (the damage command hits the body part)
+            AutoShot.cmd(p, "damage " + d + " 100 minecraft:player_attack by @s");
+            AutoShot.cmd(p, "damage " + d + " 100 minecraft:player_attack by @s");
+            AutoShot.cmd(p, "groid dragon state");
+            AutoShot.cmd(p, "data get entity @e[type=minecraft:end_crystal,limit=1] Invulnerable");
+            AutoShot.cmd(p, "damage @e[type=minecraft:end_crystal,limit=1] 1 minecraft:player_attack by @s");
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid dragon state");
+            AutoShot.cmd(p, "execute at " + d + " run tp @s ~30 ~12 ~30 facing entity " + d + " eyes");
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            mc.getEntityRenderDispatcher().setRenderHitBoxes(true);
+            AutoShot.grab(mc, "dragon_fight_hitboxes.png");
+            return true;
+        });
     }
 
     /** The wings close up, lit, from above and both sides, on the fly and wing_stretch stances. */

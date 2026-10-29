@@ -710,7 +710,7 @@ final class DragonMoves {
         }
     }
 
-    /** Someone holds a sigil: it breaks off and comes straight at them. */
+    /** Someone broke one of its crystals: it breaks off and comes straight at them. */
     static final class GuardianDive extends Move {
         private final Player p;
         private boolean struck;

@@ -86,6 +86,13 @@ public final class BossFix {
         float before = e.getMaxHealth(), hp = e.getHealth();
         boolean[] lv = {false};
         List<String> fx = new ArrayList<>();
+        if (e instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon d && com.groid.cinematics.dragon.DragonBrain.of(d) != null) {
+            BossFights.quietly(() -> {                                                                 // the remade dragon's numbers are its own
+                com.groid.cinematics.dragon.DragonBrain.of(d).ownStats();
+                if (heal == Heal.FULL) e.setHealth(e.getMaxHealth());
+            });
+            return new Result(before, e.getMaxHealth(), false, fx);
+        }
         BossFights.quietly(() -> {
             BossStats.reapply(e);                                                                      // AttributeSetter's values, Auto Leveling's bonus
             if (!e.getType().is(BossRoster.MINIBOSSES)) lv[0] = level(e);

@@ -7,19 +7,21 @@ import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 
 /**
  * The game's hit parts moved onto the bbv body, which is far bigger than the game's dragon (its head some 16 blocks ahead of its middle,
- * its body 8 blocks up on its legs, its wings 25 blocks a side), and made bigger to match. Both sides, after the dragon's own aiStep.
+ * its body 8 blocks up on its legs, its wings 25 blocks a side), and sized to match. The body and neck reach down to the ground (its legs
+ * and chest), so a player on foot can hit it: the parts floated 5 blocks up before, out of every sword's reach. Both sides, after the
+ * dragon's own aiStep.
  */
 public final class DragonParts {
-    /** Per part, in the game's order (head, neck, body, tail ×3, wing ×2): forward, right, up (blocks), and the size scale. */
+    /** Per part, in the game's order (head, neck, body, tail ×3, wing ×2): forward, right, and the bottom of its box (blocks up). */
     private static final float[][] AT = {
-            {16.5F, 0, 8.5F, 3.2F},
-            {9.5F, 0, 8.5F, 1.8F},
-            {0, 0, 7.0F, 1.4F},
-            {-7.5F, 0, 7.0F, 1.6F},
-            {-12.5F, 0, 6.5F, 1.4F},
-            {-17.5F, 0, 6.0F, 1.2F},
-            {1, 10, 9.0F, 2.2F},
-            {1, -10, 9.0F, 2.2F}};
+            {16.5F, 0, 6.8F},
+            {9.5F, 0, 2.0F},
+            {0, 0, 0},
+            {-7.5F, 0, 1.5F},
+            {-12.5F, 0, 1.0F},
+            {-17.5F, 0, 0.5F},
+            {1, 10, 6.5F},
+            {1, -10, 6.5F}};
 
     private DragonParts() {}
 
@@ -29,35 +31,19 @@ public final class DragonParts {
         double fx = Mth.sin(y), fz = -Mth.cos(y), rx = -fz, rz = fx;
         for (int i = 0; i < parts.length && i < AT.length; i++) {
             float[] a = AT[i];
-            parts[i].setPos(d.getX() + fx * a[0] + rx * a[1], d.getY() + a[2] - parts[i].getBbHeight() / 2, d.getZ() + fz * a[0] + rz * a[1]);
+            parts[i].setPos(d.getX() + fx * a[0] + rx * a[1], d.getY() + a[2], d.getZ() + fz * a[0] + rz * a[1]);
         }
     }
 
+    /**
+     * The part's box, known by its game size (the part asks in its own constructor, before its parent and name are set): head 1x1, neck
+     * 3x3, body 5x3, tail 2x2, wing 4x2.
+     */
     public static EntityDimensions size(EnderDragonPart p, EntityDimensions base) {
-        // called from the part's constructor too, before its parent and name are set: then known by its game size alone
-        if (p.parentMob == null || p.name == null) return base.scale(bySize(base));
-        int i = java.util.Arrays.asList(p.parentMob.getSubEntities()).indexOf(p);
-        float s = i >= 0 && i < AT.length ? AT[i][3] : partScale(p.name);
-        return base.scale(s);
-    }
-
-    /** The game's parts: head 1x1, neck 3x3, body 5x3, tail 2x2, wing 4x2. */
-    private static float bySize(EntityDimensions d) {
-        if (d.width == 1) return AT[0][3];
-        if (d.width == 3) return AT[1][3];
-        if (d.width == 5) return AT[2][3];
-        if (d.width == 4) return AT[6][3];
-        return AT[4][3];
-    }
-
-    /** While the dragon builds its parts the array is not filled yet: by name. */
-    private static float partScale(String name) {
-        return switch (name) {
-            case "head" -> AT[0][3];
-            case "neck" -> AT[1][3];
-            case "body" -> AT[2][3];
-            case "wing" -> AT[6][3];
-            default -> AT[4][3];
-        };
+        if (base.width == 1) return EntityDimensions.scalable(3.6F, 3.6F);
+        if (base.width == 3) return EntityDimensions.scalable(4.5F, 9.0F);
+        if (base.width == 5) return EntityDimensions.scalable(9.0F, 10.0F);
+        if (base.width == 4) return EntityDimensions.scalable(6.0F, 3.0F);
+        return EntityDimensions.scalable(4.0F, 6.0F);
     }
 }
