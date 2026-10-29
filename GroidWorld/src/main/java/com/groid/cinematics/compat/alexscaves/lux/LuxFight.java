@@ -2,6 +2,7 @@ package com.groid.cinematics.compat.alexscaves.lux;
 
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.living.LuxtructosaurusEntity;
+import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
 import com.github.alexthe666.citadel.animation.Animation;
 import com.github.alexthe666.citadel.animation.IAnimatedEntity;
@@ -54,8 +55,7 @@ import java.util.WeakHashMap;
  * <li><b>Primordial magma</b> is the deadliest thing in the fight: whoever stands on any of it loses health every quarter second as
  * <b>true damage</b> ({@link #trueHurt}), harder the longer they stay (the mod's own hot-floor hit is cancelled for it). Every hit of magma (the
  * wave, the geysers, magma blocks thrown) is true damage too ({@link #magmaHurt}).</li>
- * <li><b>Every number is its attack damage's</b>: the damage written in the moves is against the mod's default (12) and scaled by its live
- * ATTACK_DAMAGE ({@link #scale}), so the pack's attributes carry to every move. Blows are mob attacks (armor and protection shred apply to them).</li>
+ * <li><b>Every damage is a multiplier of its live attack damage</b> ({@link #attack}: the pack's datapack, Auto Leveling, rage), never an absolute number. Blows are mob attacks (armor and protection shred apply to them).</li>
  * <li><b>Up close</b> it answers ({@link #react}): its tail for whoever is behind it, a stomp for whoever is under it, a kick ahead.</li>
  * <li>Its <b>stomps stun</b> whoever they land on for four seconds ({@link #stun}).</li>
  * <li>Its fire is <b>red</b>: nobody it hurts and nothing its magma touches is set alight (that fire is orange), and the fire its breath lays on
@@ -66,8 +66,8 @@ import java.util.WeakHashMap;
 public final class LuxFight {
     /** Ticks between bites of the primordial magma, the first bite, the extra each further bite adds, and the most bites that add. */
     private static final int EVERY = 5;
-    private static final float BITE = 1.5F;
-    private static final float BITE_MORE = 0.3F;
+    private static final float BITE = 0.125F;
+    private static final float BITE_MORE = 0.025F;
     private static final int BITES_MAX = 6;
     private static final String BURN = "GroidLuxBurn";
     /** Its fire is red (dust), not the orange of ordinary flame. */
@@ -122,7 +122,7 @@ public final class LuxFight {
         d.putInt(BURN, n);
         ServerLevel level = p.serverLevel();
         LuxtructosaurusEntity boss = nearestBoss(level, p.position());
-        trueHurt(p, boss == null ? level.damageSources().magic() : level.damageSources().mobAttack(boss), (BITE + BITE_MORE * (n - 1)) * scale(boss));
+        trueHurt(p, boss == null ? level.damageSources().magic() : level.damageSources().mobAttack(boss), (BITE + BITE_MORE * (n - 1)) * attack(boss));
         if (boss != null) p.setLastHurtByMob(boss);
         level.sendParticles(RED, p.getX(), p.getY() + 0.4, p.getZ(), 8, 0.3, 0.4, 0.3, 0.04);
         if (n % 2 == 1) level.playSound(null, p.blockPosition(), SoundEvents.LAVA_EXTINGUISH, SoundSource.HOSTILE, 0.6F, 0.7F + 0.1F * n);
@@ -152,12 +152,14 @@ public final class LuxFight {
         }
     }
 
-    /** What AC's Luxtructosaurus hits for by default: the number every move's damage below is written against, scaled by the live attribute. */
-    static final double REF_DAMAGE = 12;
-
-    /** Its live ATTACK_DAMAGE (every modifier on it: the pack's attributes, our rage) over the default, so a move written as 14 hits for 14 x this. */
-    static float scale(LuxtructosaurusEntity m) {
-        return m == null ? 1F : (float) (m.getAttributeValue(Attributes.ATTACK_DAMAGE) / REF_DAMAGE);
+    /**
+     * Its attack damage as it stands: the live ATTACK_DAMAGE with every modifier on it (the pack's attribute datapack, Auto Leveling's bonus, our
+     * rage). Every damage here is a multiplier of this, nothing is written in absolute numbers. With no boss about (magma it left behind), the
+     * entity type's own default.
+     */
+    static float attack(LuxtructosaurusEntity m) {
+        if (m != null) return (float) m.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        return (float) net.minecraft.world.entity.ai.attributes.DefaultAttributes.getSupplier(ACEntityRegistry.LUXTRUCTOSAURUS.get()).getBaseValue(Attributes.ATTACK_DAMAGE);
     }
 
     /** The nearest living boss within reach of {@code at}, or null. */
@@ -169,12 +171,12 @@ public final class LuxFight {
     }
 
     /**
-     * A hit of its magma: {@code ref} (written against {@link #REF_DAMAGE}) scaled by the boss's attack damage, as true damage (as standing on the
-     * magma is). {@code m} is the boss it comes from, or null for a block thrown loose (the nearest boss's attack damage is used).
+     * A hit of its magma: {@code mult} times the boss's {@link #attack}, as true damage (as standing on the magma is). {@code m} is the boss it comes
+     * from, or null for a block thrown loose (the nearest boss's attack damage is used).
      */
-    static void magmaHurt(ServerLevel level, LuxtructosaurusEntity m, LivingEntity v, float ref) {
+    static void magmaHurt(ServerLevel level, LuxtructosaurusEntity m, LivingEntity v, float mult) {
         LuxtructosaurusEntity by = m != null ? m : nearestBoss(level, v.position());
-        trueHurt(v, by == null ? level.damageSources().magic() : level.damageSources().mobAttack(by), ref * scale(by));
+        trueHurt(v, by == null ? level.damageSources().magic() : level.damageSources().mobAttack(by), mult * attack(by));
         if (by != null) v.setLastHurtByMob(by);
         level.sendParticles(RED, v.getX(), v.getY() + 0.4, v.getZ(), 8, 0.3, 0.4, 0.3, 0.04);
     }
@@ -515,7 +517,7 @@ public final class LuxFight {
         if (dot < -0.3) {
             play(m, level.random.nextBoolean() ? LuxtructosaurusEntity.ANIMATION_LEFT_WHIP : LuxtructosaurusEntity.ANIMATION_RIGHT_WHIP);
             sound(level, m.blockPosition(), ACSoundRegistry.LUXTRUCTOSAURUS_TAIL, 3F, 1F);
-            at(s, now + 22, () -> swat(level, m, m.position(), facing(m).scale(-1), 18, 0.2, mad ? 13F : 10F, 1.8));
+            at(s, now + 22, () -> swat(level, m, m.position(), facing(m).scale(-1), 18, 0.2, mad ? 1.1F : 0.85F, 1.8));
         } else if (rel.length() < 11 && level.random.nextFloat() < 0.55F) {
             play(m, LuxtructosaurusEntity.ANIMATION_STOMP);           // the mod's stomp hurts all round at its tick 30; stompStun stuns
             sound(level, m.blockPosition(), ACSoundRegistry.LUXTRUCTOSAURUS_ATTACK_STOMP, 3F, 1F);
@@ -523,7 +525,7 @@ public final class LuxFight {
         } else {
             play(m, level.random.nextBoolean() ? LuxtructosaurusEntity.ANIMATION_LEFT_KICK : LuxtructosaurusEntity.ANIMATION_RIGHT_KICK);
             sound(level, m.blockPosition(), ACSoundRegistry.LUXTRUCTOSAURUS_KICK, 3F, 1F);
-            at(s, now + 8, () -> swat(level, m, m.position(), facing(m), 14, 0.5, mad ? 13F : 10F, 1.5));
+            at(s, now + 8, () -> swat(level, m, m.position(), facing(m), 14, 0.5, mad ? 1.1F : 0.85F, 1.5));
         }
         return true;
     }
@@ -560,9 +562,9 @@ public final class LuxFight {
         s.tasks.add(new Task(when, r));
     }
 
-    /** A blow of its own: {@code amount} is written against {@link #REF_DAMAGE}; the hit is its attack damage's, a mob attack, so the pack's shred and pierce apply. */
+    /** A blow of its own: {@code amount} times its {@link #attack}, as a mob attack, so the pack's shred and pierce apply. */
     static void hurt(ServerLevel level, LuxtructosaurusEntity m, LivingEntity v, float amount) {
-        v.hurt(level.damageSources().mobAttack(m), amount * scale(m));
+        v.hurt(level.damageSources().mobAttack(m), amount * attack(m));
     }
 
     static void fling(LivingEntity v, Vec3 out, double up) {

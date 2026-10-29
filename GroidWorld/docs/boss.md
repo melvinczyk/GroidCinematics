@@ -288,6 +288,10 @@ by fill commands in the `paladin_crypt` superflat (delete `run/saves/paladin_cry
 
 ## The Luxtructosaurus (Alex's Caves `alexscaves`)
 
+**Damage:** every damage is a multiplier of its live `ATTACK_DAMAGE` (`LuxFight.attack`: the pack's attribute datapack, Auto Leveling's bonus, our rage), never an
+absolute number; blows are `mobAttack(boss)` (armor/protection shred apply). All primordial magma (standing on any, the wave, geysers, thrown magma blocks)
+is true damage (`magmaHurt`, `trueHurt`) at the same multiplier, AC's hot-floor hit is cancelled, and its fire is always red.
+
 Package `com.groid.cinematics.alexscaves.lux`, config `alexscaves.luxtructosaurus`. A Titan (lore: the Primordial Caves; made of primordial magma),
 so it never speaks: title card is always LUXTRUCTOSAURUS (big) with an epithet (small).
 
