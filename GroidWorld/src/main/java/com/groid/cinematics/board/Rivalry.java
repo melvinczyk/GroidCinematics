@@ -126,7 +126,7 @@ public final class Rivalry {
 
     /** Once a second for each live fight: a solo fighter passing a quarter of the boss's health hears how they stand against the record. */
     public static void pace(MinecraftServer s, LivingEntity boss, Fight f) {
-        if (f.hits.size() != 1 || boss.getMaxHealth() <= 0) return;
+        if (BossRoster.tier(f.boss) < 1 || f.hits.size() != 1 || boss.getMaxHealth() <= 0) return;
         long record = SoloBoard.record(f.boss);
         if (record <= 0) return;
         float done = 1 - boss.getHealth() / boss.getMaxHealth();

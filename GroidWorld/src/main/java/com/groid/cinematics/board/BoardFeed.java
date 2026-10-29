@@ -66,6 +66,7 @@ public final class BoardFeed extends SavedData {
     }
 
     public void add(Event e) {
+        if (!e.boss().isEmpty() && com.groid.cinematics.boss.BossRoster.tier(e.boss()) < 1) return;   // minibosses are not on the board
         events.add(0, e);
         while (events.size() > MAX) events.remove(events.size() - 1);
         version++;

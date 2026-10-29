@@ -222,7 +222,7 @@
 1	 back out of the chests.
 1	 back to its gate
 1	 beat 
-2	 beaten
+1	 beaten
 1	 beaten 
 1	 behind
 1	 behind 
@@ -3186,7 +3186,6 @@
 1	Mini Boss
 1	Miniboss: 
 2	Minibosses
-1	Minibosses: 
 1	Minimum blocks between camps.
 1	Mining! Take torches. Don't dig straight down. Or up.
 1	Minutes after a player is entered before their clone first hunts them.

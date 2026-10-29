@@ -683,7 +683,6 @@ public class ProjectorScreen extends Screen {
         // badges: a star per tier, first blood, the cuck
         List<Object[]> items = new ArrayList<>();
         for (int t = 5; t >= 1; t--) if (p.stars()[t] > 0) items.add(new Object[]{STAR[t], p.stars()[t], TIER[t] + ": " + p.stars()[t] + " beaten", COLOR[t]});
-        if (p.stars()[0] > 0) items.add(new Object[]{STAR[0], p.stars()[0], "Minibosses: " + p.stars()[0] + " beaten", COLOR[0]});
         if (p.firsts() > 0) items.add(new Object[]{FLAG, p.firsts(), "First blood: " + p.firsts(), 0xFF8A8A});
         if (p.assists() > 0) items.add(new Object[]{CUCK, p.assists(), "Cuck: " + p.assists(), 0xA8C0FF});
         float bx = mid + 6;

@@ -125,6 +125,6 @@ public final class Boards {
                     b == null ? -1 : b.pioneerAt, all.size(), new ArrayList<>(all.subList(0, Math.min(MAX, all.size())))));
         }
         bosses.sort(java.util.Comparator.comparingInt((CineNetwork.BossBoard b) -> -b.tier()).thenComparing(CineNetwork.BossBoard::name));
-        return new CineNetwork.BoardData(standings, bosses, new ArrayList<>(BoardFeed.of(s).events()));
+        return new CineNetwork.BoardData(standings, bosses, BoardFeed.of(s).events().stream().filter(e -> e.boss().isEmpty() || BossRoster.tier(e.boss()) > 0).collect(java.util.stream.Collectors.toCollection(ArrayList::new)));
     }
 }
