@@ -55,9 +55,10 @@ final class WispProgress {
         b("fairkeepers", 4, "Two stone guardians in the jungle are pretending to be something bigger, to scare searchers off.", "fairkeeper", "boros", "ouros");
         b("enforcer", 4, "One of the Nether ruler's loyalists was sealed by someone else.", "hadean_enforcer");
         b("husks", 4, "There are three husks. They're not what they were.", "chesed", "geburah", "malkuth");
-        b("pursuer", 4, "A tyrant's hound is loose somewhere in the End.", "annihilation_pursuer", "pursuer");
+        b("alpha", 4, "The tyrant's hound has an Alpha. It only comes for the most marked.", "annihilation_alpha");
         b("builderguard", 4, "Some Builder guardians have gone wrong. They still guard, they just don't know what.", "realm_warden", "nameless_guardian", "twisted_warden");
         // Elite
+        b("pursuer", 3, "A tyrant's hound is loose somewhere in the End.", "annihilation_pursuer", "pursuer");
         b("pharaoh", 3, "Someone took the desert and bends bones to his will. He worships something much bigger.", "cursed_pharaoh");
         b("urghast", 3, "The Nether has a gatekeeper that grows back.", "ur_ghast", "urghast");
         b("paladin", 3, "A Builder warrior serves a curse that isn't his.", "paladin", "posessed", "orion");

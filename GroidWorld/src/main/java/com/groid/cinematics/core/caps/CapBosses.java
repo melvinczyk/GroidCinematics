@@ -20,7 +20,7 @@ public final class CapBosses {
             new Boss("dungeonnowloading:fairkeeper_ouros", "ouros", "Ouros", 990, 990),
             new Boss("block_factorys_bosses:infernal_dragon", "infernal_dragon", "Infernal Dragon", 725, 725),
             new Boss("block_factorys_bosses:underworld_knight", "underworld_knight", "Underworld Knight", 705, 705),
-            new Boss("legendary_monsters:annihilation_pursuer", "annihilation_pursuer", "Annihilation Pursuer", 620, 620),
+            new Boss("groidcinematics:annihilation_alpha", "annihilation_alpha", "Annihilation Alpha", 930, 930),   // 1.5x the Pursuer's 620, as it has 1.5x the life; the Pursuer itself is tier 3 now
             new Boss("alexsmobs:void_worm", "void_worm", "Void Worm", 625, 625),
             new Boss("block_factorys_bosses:sandworm", "sandworm", "Sandworm (Sirok)", 890, 890),
             new Boss("eeeabsmobs:realm_warden", "realm_warden", "Realm Warden", 1040, 1040),

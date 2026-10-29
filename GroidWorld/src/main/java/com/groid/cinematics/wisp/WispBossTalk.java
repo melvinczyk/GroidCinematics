@@ -79,6 +79,11 @@ final class WispBossTalk {
                 new String[]{"Half. Don't let it close the distance.", "It hunts for something sealed. Keep moving."},
                 new String[]{"Nearly there.", "It's failing."},
                 new String[]{"The hound is dead. The master is not.", "The Pursuer is down. That only tells the Obliterator it needs to try again."});
+        put("annihilation_alpha",
+                new String[]{"The Alpha. The Obliterator's biggest hound, sent for the most marked.", "Its eyes charge before they fire. Don't be in the open when they do."},
+                new String[]{"Half. Break its line of sight when the eyes light.", "It sweeps after you. Cover stops it, running doesn't."},
+                new String[]{"Nearly there.", "It's failing."},
+                new String[]{"The Alpha is dead. The master is not.", "The Alpha is down. Get marked again and it will send another."});
         put("obliterator",
                 new String[]{"The Obliterator. Tyrant of the End's sea of nothing. Azazel's influence never reached it.", "It's sealed, and the Space Station's machine called it. It re-forms. Don't think it's the last time."},
                 new String[]{"It rules nothing, and calls that a kingdom.", "Half. Stay out of the dark."},

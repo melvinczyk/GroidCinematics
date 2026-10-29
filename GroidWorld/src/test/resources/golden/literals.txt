@@ -1586,8 +1586,7 @@
 1	And the hounds are out. Stay in.
 1	And... out. Still shiny?
 1	And?
-1	Annihilation Alpha
-1	Annihilation Pursuer
+2	Annihilation Alpha
 1	Another day, another soul not written down. Wonderful.
 1	Another of the Builders' failures.
 1	Another one
@@ -2481,6 +2480,7 @@
 1	Hadean Enforcer armor
 1	Hadean Sweep
 1	Half of him, and he's still a god. Stay moving.
+1	Half. Break its line of sight when the eyes light.
 1	Half. Don't let it close the distance.
 1	Half. It guards the gate.
 1	Half. It guards what the Dragon holds.
@@ -2983,6 +2983,7 @@
 1	It re-forms. A ward isn't built to die.
 1	It regrows. This isn't the last of it.
 1	It rules nothing, and calls that a kingdom.
+1	It sweeps after you. Cover stops it, running doesn't.
 1	It was built to guard. Helvar made it hold a king.
 1	It was {me}'s idea.
 1	It won't return.
@@ -3001,7 +3002,7 @@
 1	It's day 
 1	It's down, and the Mark with it. Stay out of the Eyes' sight.
 1	It's drinking you. Every heart it takes comes back when he falls.
-4	It's failing.
+5	It's failing.
 1	It's falling apart.
 1	It's fine. I don't hold grudges. Just ledgers, no wait, I don't.
 1	It's fine. I'm back.
@@ -3027,6 +3028,7 @@
 1	Its banners are down
 1	Its biggest hound. Don't let it bite you, it takes you apart.
 1	Its death frees the reef's Coral Golems.
+1	Its eyes charge before they fire. Don't be in the open when they do.
 1	Its influence still reaches the surface. Cornelia felt it.
 1	Its lances and its grave wave are drawn on the ground first. Move before they close. It doesn't start in a base, but it will walk into one.
 1	Its workings: 
@@ -3261,7 +3263,7 @@
 1	Nearest 
 1	Nearest war camp: 
 1	Nearly done.
-3	Nearly there.
+4	Nearly there.
 1	Nearly there. One more good fight and he sends someone.
 1	Nearly through. Remember: the body is still asleep in the Maze.
 1	Nearly. Finish it before it re-forms around you.
@@ -4144,7 +4146,10 @@
 1	The Aether has queens and sliders and other old things that guard it.
 1	The Alpha comes.
 1	The Alpha is coming. Kill Eyes, get the Mark down, or fight it on your ground.
+1	The Alpha is dead. The master is not.
+1	The Alpha is down. Get marked again and it will send another.
 1	The Alpha's eyes turn on you.
+1	The Alpha. The Obliterator's biggest hound, sent for the most marked.
 1	The Ancient Remnant. Titan of the dry earth. The Pharaoh worships it.
 1	The Ancient Remnant: The Dry One (the Necklace of the Desert given to the sleeping Titan, or it being woken otherwise).
 1	The Annihilation Pursuer. The Obliterator's hound, sent when the Dragon fell.
@@ -4360,6 +4365,7 @@
 1	The spawner is silent.
 1	The swords in this hall are the graves of his legion. The shadow arms are their souls.
 1	The tableau is already up (/groid helvar tableau clear).
+1	The tyrant's hound has an Alpha. It only comes for the most marked.
 2	The viewed player fell
 2	The viewed player left
 1	The village at the river's mouth
@@ -5616,7 +5622,7 @@
 1	all_bosses
 1	allium
 2	along
-1	alpha
+2	alpha
 1	alpha life
 1	alpha pace
 1	alpha_0_pair.png
@@ -5718,9 +5724,9 @@
 1	animations/weapon/empty.animation.json
 2	annihilate
 1	annihilation pursuer
-1	annihilation_alpha
+4	annihilation_alpha
 1	annihilation_laser_charge
-5	annihilation_pursuer
+4	annihilation_pursuer
 1	announce
 1	annoyed
 2	annoying
@@ -8847,6 +8853,7 @@
 1	groidcinematics.ladder.kneel
 8	groidcinematics:
 1	groidcinematics:altar_statue
+1	groidcinematics:annihilation_alpha
 1	groidcinematics:azazel_fx
 1	groidcinematics:battleview
 1	groidcinematics:called_thing
@@ -10160,7 +10167,7 @@
 33	legendary_monsters
 1	legendary_monsters:ancient_spike|minecraft:arrow
 14	legendary_monsters:annihilation_laser_charge
-4	legendary_monsters:annihilation_pursuer
+3	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
 1	legendary_monsters:corrupted_soul|minecraft:redstone_torch
 1	legendary_monsters:dagger_throw
