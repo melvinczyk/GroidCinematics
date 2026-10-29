@@ -802,6 +802,15 @@ public final class AutoShot {
             });
             return;
         }
+        if (MODE.equals("luxmoves")) {
+            com.groid.cinematics.compat.alexscaves.lux.client.LuxShots.movesPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
         if (MODE.equals("lux")) {
             com.groid.cinematics.compat.alexscaves.lux.client.LuxShots.plan();
             step((mc, p) -> {

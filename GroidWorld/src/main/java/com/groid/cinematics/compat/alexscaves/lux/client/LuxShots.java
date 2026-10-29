@@ -102,4 +102,58 @@ public final class LuxShots {
         }
         GroidCinematics.LOG.info("[autoshot] lux fight filmed");
     }
+
+    /** Each new move in turn, on its own: the player where it hurts (behind it for the tail), a frame every 12 ticks through the move. */
+    public static void movesPlan() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamemode creative");
+            AutoShot.cmd(p, "time set noon");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "execute in minecraft:overworld run tp @s " + X + " " + (Y + 1) + " " + Z);
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "kill @e[type=!minecraft:player]");
+            AutoShot.cmd(p, "fill " + (X - 40) + " " + Y + " " + (Z - 40) + " " + (X + 40) + " " + Y + " " + (Z + 40) + " minecraft:basalt");
+            for (int y = Y + 1; y <= Y + 30; y += 4)                                       // /fill takes 32768 blocks at most
+                AutoShot.cmd(p, "fill " + (X - 40) + " " + y + " " + (Z - 40) + " " + (X + 40) + " " + (y + 3) + " " + (Z + 40) + " minecraft:air");
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "summon alexscaves:luxtructosaurus " + X + ".5 " + (Y + 1) + " " + Z + ".5");
+            return true;
+        });
+        AutoShot.waitScene("lux_wake");
+        AutoShot.wait(60);
+        String[][] moves = {{"meteors", "front", "10"}, {"tail_sweep", "behind", "8"}, {"kick", "front", "8"}, {"geysers", "front", "9"}, {"flood", "front", "14"}};
+        for (String[] mv : moves) {
+            final String move = mv[0];
+            final boolean behind = mv[1].equals("behind");
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "gamemode survival");
+                AutoShot.cmd(p, "attribute @s minecraft:generic.max_health base set 4000");
+                AutoShot.cmd(p, "effect give @s minecraft:instant_health 1 10 true");
+                AutoShot.cmd(p, behind ? "tp @s " + X + ".5 " + (Y + 1) + " " + (Z - 16) + ".5 0 12" : "tp @s " + X + ".5 " + (Y + 1) + " " + (Z + 18) + ".5 180 10");
+                return true;
+            });
+            AutoShot.wait(10);
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "groid lux move " + move);
+                return true;
+            });
+            for (int i = 0; i < Integer.parseInt(mv[2]); i++) {
+                final String name = "luxmove_" + move + "_" + String.format("%02d", i);
+                AutoShot.wait(i == 0 ? 6 : 12);
+                AutoShot.step((mc, p) -> {
+                    AutoShot.grab(mc, name);
+                    return true;
+                });
+            }
+            AutoShot.wait(80);
+        }
+        GroidCinematics.LOG.info("[autoshot] lux moves filmed");
+    }
 }
