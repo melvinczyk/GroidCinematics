@@ -12,9 +12,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
@@ -241,7 +238,7 @@ public final class BossFights {
     // ------------------------------------------------------------------ health: called by the setHealth mixin, after the damage caps
 
     public static void health(LivingEntity boss, float next) {
-        if (quiet || boss.level().isClientSide || !BossRoster.tracked(boss.getType()) || boss.tickCount <= 0 || !boss.isAddedToWorld()) return;
+        if (quiet || boss.level().isClientSide || !BossRoster.tracked(boss.getType()) || boss.tickCount <= 0 || !boss.isAddedToWorld() || BossRoster.summon(boss)) return;
         float now = boss.getHealth();
         float to = Math.max(0, Math.min(next, boss.getMaxHealth()));
         if (to == now) return;
@@ -297,7 +294,7 @@ public final class BossFights {
 
     @SubscribeEvent
     public static void join(EntityJoinLevelEvent e) {
-        if (e.getLevel().isClientSide || !(e.getEntity() instanceof LivingEntity l) || !BossRoster.tracked(l.getType())) return;
+        if (e.getLevel().isClientSide || !(e.getEntity() instanceof LivingEntity l) || !BossRoster.tracked(l.getType()) || BossRoster.summon(l)) return;
         CompoundTag t = l.getPersistentData();
         if (t.contains(TAG)) {
             Fight f = Fight.load(t.getCompound(TAG));
@@ -480,8 +477,9 @@ public final class BossFights {
         if (BossRules.fighters(f).isEmpty()) return;                                                  // only tickled: nothing to record
         BossLedger.Summary before = ledger.summary(CATALOGUE);
         if (server != null) {
-            if (BossRoster.tier(f.boss) > 0) SoloBoard.newFight(server, f);
-            announce(server, f, before);
+            boolean record = BossRoster.tier(f.boss) > 0 && SoloBoard.newFight(server, f);
+            announce(server, f, before, record);
+            SoloBoard.forget(f.boss);
             TrophyRewards.award(server, f);
         }
         ledger.add(f);
@@ -491,32 +489,20 @@ public final class BossFights {
                 String.join(", ", BossRules.credited(f).stream().map(h -> h.name).toList()));
     }
 
-    /** "[a, b] killed Boss", in the boss's tier colour (bold from Greater up, rainbow for Mythic); a solo says so. */
-    private static void announce(MinecraftServer server, Fight f, BossLedger.Summary before) {
+    /**
+     * A toast for everyone, in the boss's tier colour, as brief as it can be: the boss, the one thing that sets this kill apart (a new
+     * record, the first kill anyone has made of it, a solo), who did it and how long it took. No line in chat.
+     */
+    private static void announce(MinecraftServer server, Fight f, BossLedger.Summary before, boolean record) {
         int tier = BossRoster.tier(f.boss);
-        List<Fight.Hit> fighters = BossRules.fighters(f);
-        List<String> names = fighters.stream().map(h -> h.name).toList();
+        List<String> names = BossRules.fighters(f).stream().map(h -> h.name).toList();
         BossLedger.BossSum had = before.bosses().get(f.boss);
-        boolean allFirst = tier > 0;
-        for (Fight.Hit h : fighters) if (had != null && had.players.containsKey(h.id) && had.players.get(h.id).kills + had.players.get(h.id).assists > 0) allFirst = false;
-        MutableComponent line = Component.literal("[").withStyle(ChatFormatting.DARK_GRAY).append(tiered(String.join(", ", names), tier))
-                .append(Component.literal("] ").withStyle(ChatFormatting.DARK_GRAY))
-                .append(Component.literal(" killed ").withStyle(ChatFormatting.GRAY))
-                .append(Component.literal(BossRoster.name(f.boss)).withStyle(ChatFormatting.WHITE))
-                .append(Component.literal(allFirst ? " for the first time" : "").withStyle(ChatFormatting.GRAY));
-        if (tier >= 2) line = line.withStyle(ChatFormatting.BOLD);
-        server.getPlayerList().broadcastSystemMessage(line, false);
-        if (tier > 0 && BossRules.solo(f))
-            server.getPlayerList().broadcastSystemMessage(Component.literal("★ " + f.finisher + " soloed " + BossRoster.name(f.boss) + " in " + SoloBoard.time(f.ms()))
-                    .withStyle(ChatFormatting.GOLD), false);
-    }
-
-    private static MutableComponent tiered(String s, int tier) {
-        if (tier < 5) return Component.literal(s).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(tier == 1 ? 0xAAAAAA : BossRoster.COLOR[Math.max(0, tier)])));
-        ChatFormatting[] rainbow = {ChatFormatting.RED, ChatFormatting.GOLD, ChatFormatting.YELLOW, ChatFormatting.GREEN, ChatFormatting.AQUA, ChatFormatting.LIGHT_PURPLE};
-        MutableComponent out = Component.empty();
-        for (int i = 0; i < s.length(); i++) out.append(Component.literal(String.valueOf(s.charAt(i))).withStyle(rainbow[i % rainbow.length]));
-        return out;
+        boolean first = tier > 0 && (had == null || had.kills == 0);
+        String flag = record ? "NEW RECORD" : first ? "FIRST BLOOD" : tier > 0 && BossRules.solo(f) ? "SOLO" : "";
+        String who = names.size() <= 2 ? String.join(", ", names) : names.get(0) + ", " + names.get(1) + " +" + (names.size() - 2);
+        String took = f.ms() > 0 ? "   " + SoloBoard.clock(f.ms()) : "";
+        com.groid.cinematics.board.Rivalry.toastAll(server, new com.groid.cinematics.core.net.CineNetwork.BoardNote(com.groid.cinematics.core.net.CineNetwork.BoardNote.KILL,
+                BossRoster.name(f.boss) + (flag.isEmpty() ? "" : "   " + flag), who + took, f.boss));
     }
 
     // ------------------------------------------------------------------ once a second: saving, Skor's statue, abandonment

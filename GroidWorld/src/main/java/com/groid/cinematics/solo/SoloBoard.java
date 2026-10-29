@@ -26,24 +26,23 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import com.groid.cinematics.trophy.Trophies;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import java.util.UUID;
 
 /**
  * Who has soloed which boss, and everyone's record against each: read from the boss ledger ({@code boss.BossLedger}, kept by
  * {@code boss.BossFights}). A solo is the finisher dealing at least 95% of the fight's damage ({@code boss.BossRules}).
- * A player near a boss while it is being fought is sent the list, fastest solo first, when the fight starts and again when it ends or they
- * leave; the client slides it in top left for a few seconds ({@code SoloHud}). A new fastest solo is announced to everyone (and the player it was
- * taken from). A fight just ended tells each of its fighters their time (and share, with two or more), once their cutscenes are over or 5 s after
+ * A player who comes near a boss is sent the list, fastest solo first, once; the client slides it in top left for a few seconds
+ * ({@code SoloHud}). Coming and going does not show it again: only five minutes away from that boss, or the boss being killed (the next
+ * fight), does. A summon (Summoner Scrolls) is no boss and shows nothing. A new fastest solo is told to everyone by the kill's toast
+ * ({@code BossFights}). A fight just ended tells each of its fighters their time (and share, with two or more), once their cutscenes are over or 5 s after
  * ({@code FightResultHud}); its trophies are handed out by {@code trophy/TrophyRewards}.
  */
 public final class SoloBoard {
     private static final int RANGE = 48;
     /** A solo is 95% of the fight's damage. */
     public static final double SHARE = BossRules.SOLO;
-    /** Seconds the list holds on screen at a fight's start and at its end. */
-    private static final int HOLD_START = 8, HOLD_END = 6;
+    /** Seconds the list holds on screen; ticks away from a boss before coming back shows it again. */
+    private static final int HOLD = 8, FORGET = 5 * 60 * 20;
     /** Ticks after a fight ends before its result shows, and after the last cutscene ends. */
     private static final int RESULT_DELAY = 100, AFTER_SCENE = 40;
     private static final Map<String, List<String>> SOLOS = new HashMap<>();
@@ -53,7 +52,8 @@ public final class SoloBoard {
     /** Per boss, each fighter's fastest fight (solo or not) in ms, and their kills: a trophy's stats. */
     private static final Map<String, Map<String, Long>> FASTEST = new HashMap<>();
     private static final Map<String, Map<String, Integer>> KILLS = new HashMap<>();
-    private static final Map<UUID, String> FIGHT = new HashMap<>();
+    /** Per player, each boss they have been shown the list of, and the tick they were last near one. */
+    private static final Map<UUID, Map<String, Long>> SHOWN = new HashMap<>();
     private static final List<Pending> PENDING = new ArrayList<>();
     private static long stamp = -1;
     private static BossLedger seen;
@@ -87,43 +87,27 @@ public final class SoloBoard {
         }
     }
 
-    /** A fight just ended (before the ledger has it): each fighter's result, held until the delay and their cutscenes are over; a record or personal best announced. */
-    public static void newFight(MinecraftServer server, Fight f) {
+    /** A fight just ended (before the ledger has it): each fighter's result, held until the delay and their cutscenes are over; true when it set a new record. */
+    public static boolean newFight(MinecraftServer server, Fight f) {
         load(server);
         long tick = server.getTickCount();
         Map<String, Long> before = FASTEST.getOrDefault(f.boss, Map.of()), soloBest = BEST.getOrDefault(f.boss, Map.of());
         List<Fight.Hit> fighters = BossRules.fighters(f);
-        boolean soloed = BossRules.solo(f);
+        boolean soloed = BossRules.solo(f), record = false;
         for (Fight.Hit h : fighters) {
             float share = (float) BossRules.share(f, h);
             boolean solo = soloed && h.name.equals(f.finisher);
             long took = f.ms(), prior = before.getOrDefault(h.name, -1L);
             long saved = took > 0 && prior > took ? prior - took : -1;                                    // a better time than their last best
-            if (solo && took > 0 && record(server, f.boss, h.name, took, soloBest)) saved = -1;              // a record is announced instead of a personal best
-            if (saved > 0)
-                server.getPlayerList().broadcastSystemMessage(Component.literal(h.name + " set a new personal best against " + Trophies.bossName(f.boss) + ": "
-                        + time(took) + " (-" + time(saved) + ")").withStyle(ChatFormatting.GOLD), false);
+            if (solo && took > 0 && record(took, soloBest)) record = true;
             PENDING.add(new Pending(h.name, new CineNetwork.FightResult(f.boss, took, share, fighters.size(), solo, saved), new long[]{tick + RESULT_DELAY}));
         }
+        return record;
     }
 
-    /** A new fastest solo of {@code boss}: told to everyone, and to the player it was taken from. */
-    private static boolean record(MinecraftServer server, String boss, String who, long took, Map<String, Long> soloBest) {
-        String holder = null;
-        long old = Long.MAX_VALUE;
-        for (var b : soloBest.entrySet()) if (b.getValue() < old) { old = b.getValue(); holder = b.getKey(); }
-        if (holder != null && took >= old) return false;
-        String bn = Trophies.bossName(boss);
-        Component msg = holder == null
-                ? Component.literal("★ " + who + " set the first solo record against " + bn + ": " + time(took))
-                : holder.equals(who) ? Component.literal("★ " + who + " broke their own " + bn + " record: " + time(took) + " (-" + time(old - took) + ")")
-                : Component.literal("★ " + who + " took the " + bn + " record from " + holder + ": " + time(took) + " (-" + time(old - took) + ")");
-        server.getPlayerList().broadcastSystemMessage(msg.copy().withStyle(ChatFormatting.GOLD), false);
-        ServerPlayer lost = holder == null || holder.equals(who) ? null : server.getPlayerList().getPlayerByName(holder);
-        if (lost != null) {
-            lost.sendSystemMessage(Component.literal("Your " + bn + " record is gone. Take it back.").withStyle(ChatFormatting.RED), true);
-            lost.playNotifySound(net.minecraft.sounds.SoundEvents.WITHER_SPAWN, net.minecraft.sounds.SoundSource.PLAYERS, 0.3F, 1.6F);
-        }
+    /** {@code took} beats every timed solo in {@code soloBest} (or there is none): a new record. Whoever lost it hears from {@code Rivalry}. */
+    private static boolean record(long took, Map<String, Long> soloBest) {
+        for (long t : soloBest.values()) if (took >= t) return false;
         return true;
     }
 
@@ -157,6 +141,11 @@ public final class SoloBoard {
         return String.format("%02d:%02d:%03d", ms / 60000, ms / 1000 % 60, ms % 1000);
     }
 
+    /** m:ss, for a toast. */
+    public static String clock(long ms) {
+        return ms / 60000 + ":" + String.format("%02d", ms / 1000 % 60);
+    }
+
     /** A fight's length in ms, or -1 when it was not timed. */
     public static long ms(JsonObject o) {
         if (o.has("durationMs") && !o.get("durationMs").isJsonNull()) return o.get("durationMs").getAsLong();
@@ -174,13 +163,17 @@ public final class SoloBoard {
         load(s);
         if (!CineConfig.SOLO_HUD.get()) return;
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+            Map<String, Long> shown = SHOWN.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
+            shown.values().removeIf(t -> now - t > FORGET);
             String boss = fought(p);
-            String was = FIGHT.getOrDefault(p.getUUID(), "");
-            if (boss.equals(was)) continue;
-            FIGHT.put(p.getUUID(), boss);
-            if (boss.isEmpty()) send(s, p, was, HOLD_END);                                                 // the fight ended, or they left it
-            else send(s, p, boss, HOLD_START);
+            if (!boss.isEmpty() && shown.put(boss, now) == null) send(s, p, boss, HOLD);                  // once, however often they come and go
         }
+        SHOWN.keySet().removeIf(id -> s.getPlayerList().getPlayer(id) == null && SHOWN.get(id).isEmpty());
+    }
+
+    /** {@code boss} was killed: the next fight with one shows its list again. */
+    public static void forget(String boss) {
+        for (Map<String, Long> m : SHOWN.values()) m.remove(boss);
     }
 
     private static void results(MinecraftServer s, long now) {
@@ -214,13 +207,13 @@ public final class SoloBoard {
         CineNetwork.send(p, new CineNetwork.SoloList(boss, names, ids, times, hold, solo));
     }
 
-    /** The registry id of the nearest boss within range that is alive (summoned or hit, no fight needed yet), or "". */
+    /** The registry id of the nearest boss within range that is alive (summoned or hit, no fight needed yet; a player's Summoner Scrolls summon is no boss), or "". */
     private static String fought(ServerPlayer p) {
         String best = "";
         double d = Double.MAX_VALUE;
         for (LivingEntity m : p.level().getEntitiesOfClass(LivingEntity.class, new AABB(p.blockPosition()).inflate(RANGE), x -> x != p && !(x instanceof ServerPlayer))) {
             String id = BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString();
-            if (m.isDeadOrDying() || !(SOLOS.containsKey(id) || Trophies.of(BuiltInRegistries.ENTITY_TYPE.getKey(m.getType())) != null)) continue;
+            if (m.isDeadOrDying() || com.groid.cinematics.boss.BossRoster.summon(m) || !(SOLOS.containsKey(id) || Trophies.of(BuiltInRegistries.ENTITY_TYPE.getKey(m.getType())) != null)) continue;
             double dd = m.distanceToSqr(p);
             if (dd < d) { d = dd; best = id; }
         }

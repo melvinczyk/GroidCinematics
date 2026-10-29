@@ -692,7 +692,8 @@ public final class CineNetwork {
 
     /** A rivalry toast ({@code board.Rivalry}): on record pace, behind it, a record lost; or {@code FLASH}, the projectors' screens flashing gold. */
     public record BoardNote(int kind, String title, String line, String boss) {
-        public static final int PACE = 0, BEHIND = 1, FELL = 2, FLASH = 3;
+        /** {@code KILL}: a boss killed, told to everyone; its toast takes the boss's tier colour. */
+        public static final int PACE = 0, BEHIND = 1, FELL = 2, FLASH = 3, KILL = 4;
 
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.board.client.BoardClient.note(this)));
