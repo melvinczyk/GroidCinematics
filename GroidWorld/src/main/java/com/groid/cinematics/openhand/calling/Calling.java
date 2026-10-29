@@ -44,6 +44,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import java.util.ArrayList;
@@ -941,7 +942,7 @@ public final class Calling {
 
     // ------------------------------------------------------------------ the Hierophant's death
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void died(LivingDeathEvent e) {
         if (e.getEntity() instanceof BellRinger r && r.getPersistentData().hasUUID(GUARD_TAG) && r.level() instanceof ServerLevel rl) {
             UUID id = r.getPersistentData().getUUID(GUARD_TAG);

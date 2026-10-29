@@ -246,7 +246,7 @@ public final class BossFix {
             var a = e.getAttribute(Attributes.MAX_HEALTH);
             CompoundTag t = e.getPersistentData();
             if (a == null || t.contains(BASE) && Math.abs(a.getBaseValue() - t.getDouble(BASE)) < 0.5) continue;
-            boolean known = t.contains(BASE), calm = BossFights.live(e) == null;
+            boolean known = t.contains(BASE), calm = BossFights.live(e) == null && !BossFights.ending(e);
             Result r = fix(e, known && calm ? Heal.FULL : Heal.RATIO);
             GroidCinematics.LOG.info("[bosses] reset caught: {} {} -> {} hp{}", BossRoster.id(e.getType()), Math.round(r.before), Math.round(r.after),
                     known && calm ? " (healed, not in a fight)" : " (damage ratio kept)");

@@ -5035,6 +5035,7 @@
 1	[bosses] {} carried on as {}: not a kill
 1	[bosses] {} fight abandoned after {} ({}); healed to full
 1	[bosses] {} fights from {}
+1	[bosses] {} got back up with {} hp: the fight goes on
 1	[bosses] {} is not a valid groid_bosses file: {}
 1	[bosses] {} is still installed: it and this mod both count boss kills, so every kill is counted twice. Retire it (kubejs/_retired_scripts).
 1	[bosses] {} is unreadable ({}); trying the backup
@@ -7942,6 +7943,7 @@
 1	f_104213_
 1	f_115290_
 2	f_115291_
+1	f_20890_
 1	f_31075_
 1	f_9737_
 10	f_cast

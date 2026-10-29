@@ -13,6 +13,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import vzling.hadean.breathe.entity.mob.boss.HadeanEnforcerEntity;
 
@@ -66,7 +67,7 @@ public final class HadeanDirector {
      * Any Enforcer's death turns Regard on, scene or no scene. {@link #startDeath} only runs when his death scene can play (a player within 64,
      * caught in his first death ticks), so a kill outside that left the Eye, the Heralds and the dawn ledger off for good.
      */
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
         if (event.getEntity() instanceof HadeanEnforcerEntity e && e.level() instanceof ServerLevel level) com.groid.cinematics.helvar.eye.Regard.set(level.getServer(), true);
     }

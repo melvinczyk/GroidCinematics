@@ -29,7 +29,7 @@ public final class GroidDragon {
         MinecraftForge.EVENT_BUS.addListener(GroidDragon::onLeave);
         MinecraftForge.EVENT_BUS.addListener(GroidDragon::onTick);
         MinecraftForge.EVENT_BUS.addListener(GroidDragon::onTrack);
-        MinecraftForge.EVENT_BUS.addListener(GroidDragon::onDeath);
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, GroidDragon::onDeath);   // a death that holds
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.dragon.client.DragonClient.init(modBus));
     }
 

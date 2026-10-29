@@ -33,6 +33,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -514,7 +515,7 @@ public final class Caravan {
 
     // ------------------------------------------------------------------ the Preacher falls: the caravan is broken
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void died(LivingDeathEvent e) {
         if (!(e.getEntity().level() instanceof ServerLevel sl) || !e.getEntity().getPersistentData().hasUUID(TAG)) return;
         Data d = data(sl.getServer().overworld());

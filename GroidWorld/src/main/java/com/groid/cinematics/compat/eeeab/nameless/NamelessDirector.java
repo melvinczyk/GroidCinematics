@@ -18,6 +18,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import java.util.ArrayList;
@@ -198,7 +199,7 @@ public final class NamelessDirector {
     }
 
     /** Its death: the scene over its own death animation (it is already dying: no hold). */
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof EntityNamelessGuardian m) || !(m.level() instanceof ServerLevel level) || !CineConfig.on(CineConfig.NAMELESS_GUARDIAN)) return;
         for (ActiveScene s : SceneManager.active()) if (s.subjectId() == m.getId() && s.level == level) s.stop();
