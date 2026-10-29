@@ -1494,24 +1494,32 @@ final class LoreShots {
     static void huntAlphaPlan() {
         AutoShot.wait(100);
         String hound = "@e[type=legendary_monsters:annihilation_pursuer";
+        String alphaSel = "@e[type=groidcinematics:annihilation_alpha,limit=1]";
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
                 "tp @s 0.5 -60 0.5 0 5", "kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "groid hunt gate open", "groid hunt mark 4");
         AutoShot.wait(20);
         cmd("groid hunt alpha", "groid hunt pursuer");
         AutoShot.wait(10);
-        cmd("execute as " + hound + "] run data merge entity @s {NoAI:1b}",
-                "tp " + hound + ",name=\"The Hunt Alpha\"] -3 -60 12 180 0", "tp " + hound + ",name=!\"The Hunt Alpha\"] 4 -60 12 180 0");
+        cmd("execute as @e[type=legendary_monsters:annihilation_pursuer] run data merge entity @s {NoAI:1b}", "execute as @e[type=groidcinematics:annihilation_alpha] run data merge entity @s {NoAI:1b}",
+                "tp " + alphaSel + " -3 -60 12 180 0", "tp " + hound + "] 4 -60 12 180 0");
         cmd("effect clear @s", "wisp off");
         // its stats against the plain hound's, in the log ([CHAT]): life, pace, and the same 10-point blow from each onto a pig of 100 life
-        String alpha = hound + ",name=\"The Hunt Alpha\",limit=1]", plain = hound + ",name=!\"The Hunt Alpha\",limit=1]";
+        String alpha = "@e[type=groidcinematics:annihilation_alpha,limit=1]", plain = "@e[type=legendary_monsters:annihilation_pursuer,limit=1]";
         String pig = "{NoAI:1b,Attributes:[{Name:\"minecraft:generic.max_health\",Base:100d}],Health:100f,Tags:[\"%s\"]}";
         cmd("gamerule sendCommandFeedback true", "summon pig 0.5 -60 40 " + pig.formatted("by_alpha"), "summon pig 3.5 -60 40 " + pig.formatted("by_plain"));
         for (String w : new String[]{alpha, plain}) {
             cmd("attribute " + w + " minecraft:generic.max_health get", "attribute " + w + " minecraft:generic.movement_speed get", "data get entity " + w + " Health");
         }
-        cmd("damage @e[tag=by_alpha,limit=1] 10 minecraft:mob_attack by " + alpha, "damage @e[tag=by_plain,limit=1] 10 minecraft:mob_attack by " + plain);
+        // and through absorption hearts: 20 of them (a 10 blow from the Alpha is 15, all taken by them) and 4 (15: 4 by them, 11 by its life)
+        cmd("summon pig 6.5 -60 40 " + pig.formatted("abs_20"), "summon pig 9.5 -60 40 " + pig.formatted("abs_4"),
+                "effect give @e[tag=abs_20] minecraft:absorption 60 4 true", "effect give @e[tag=abs_4] minecraft:absorption 60 0 true");
         AutoShot.wait(2);
-        cmd("data get entity @e[tag=by_alpha,limit=1] Health", "data get entity @e[tag=by_plain,limit=1] Health", "kill @e[type=minecraft:pig]",
+        cmd("damage @e[tag=by_alpha,limit=1] 10 minecraft:mob_attack by " + alpha, "damage @e[tag=by_plain,limit=1] 10 minecraft:mob_attack by " + plain,
+                "damage @e[tag=abs_20,limit=1] 10 minecraft:mob_attack by " + alpha, "damage @e[tag=abs_4,limit=1] 10 minecraft:mob_attack by " + alpha);
+        AutoShot.wait(2);
+        cmd("data get entity @e[tag=by_alpha,limit=1] Health", "data get entity @e[tag=by_plain,limit=1] Health",
+                "data get entity @e[tag=abs_20,limit=1] Health", "data get entity @e[tag=abs_20,limit=1] AbsorptionAmount",
+                "data get entity @e[tag=abs_4,limit=1] Health", "data get entity @e[tag=abs_4,limit=1] AbsorptionAmount", "kill @e[type=minecraft:pig]",
                 "gamerule sendCommandFeedback false");
         AutoShot.wait(60);
         shot("alpha_0_pair.png", "tp @s 0.5 -58 -2 0 8", 0);
@@ -1524,6 +1532,49 @@ final class LoreShots {
             shot("alpha_leave_" + i + ".png", "tp @s 0.5 -58 -2 0 8", 0);
         }
         cmd("groid hunt mark 0", "kill " + hound + "]");
+    }
+
+    /**
+     * Autoshot {@code huntlaser}: the Alpha's eye laser, twice. First taken where it is aimed (charging, then firing; the player's life before and after
+     * is in the log, each pulse too), then dodged: the player steps aside once the aim is locked and it fires past them (seen side on).
+     */
+    static void huntLaserPlan() {
+        AutoShot.wait(100);
+        String alpha = "@e[type=groidcinematics:annihilation_alpha,limit=1]";
+        // the Mark raises Sky Lances, Seeker Drones and Watchers too: they are cleared, so only the Alpha's laser is seen and felt
+        String[] others = {"kill @e[type=groidcinematics:sky_lance]", "kill @e[type=groidcinematics:seeker_drone]", "kill @e[type=legendary_monsters:wandering_eye]"};
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode survival",
+                "attribute @s minecraft:generic.max_health base set 1000", "effect give @s minecraft:instant_health 1 20 true", "tp @s 0.5 -60 0.5 0 0",
+                "kill @e[type=!minecraft:player,type=!minecraft:item,distance=..500]", "groid hunt gate open", "wisp off");
+        for (String test : new String[]{"take", "dodge"}) {
+            // a fresh Alpha each time (one that has closed in is mid-swing, and fires only once its own move is done)
+            cmd("groid hunt mark 4", "effect give @s minecraft:instant_health 1 20 true", "tp @s 0.5 -60 0.5 0 0");
+            AutoShot.wait(20);
+            cmd("groid hunt alpha", "effect give @s minecraft:slowness 30 255 true");
+            AutoShot.wait(60);                                          // awake (it comes out of its rift asleep for a moment)
+            cmd(others);
+            cmd("effect clear @s minecraft:darkness", "tp " + alpha + " 12.5 -60 21 180 0", "groid hunt laser", "tp @s 0.5 -60 0.5 -8 6",
+                    "gamerule sendCommandFeedback true", "data get entity @s Health", "gamerule sendCommandFeedback false");
+            if (test.equals("take")) {
+                for (int i = 0; i < 9; i++) {
+                    AutoShot.wait(6);
+                    cmd(others);
+                    shot("laser_take_" + i + ".png", "tp @s 0.5 -60 0.5 -8 6", 0);
+                }
+            } else {
+                AutoShot.wait(28);                                      // locked: step aside and watch it go by, side on
+                cmd("tp @s 5.5 -60 0.5 -8 6");
+                for (int i = 0; i < 7; i++) {
+                    AutoShot.wait(5);
+                    cmd(others);
+                    shot("laser_dodge_" + i + ".png", null, 0);
+                }
+            }
+            AutoShot.wait(10);
+            cmd("gamerule sendCommandFeedback true", "data get entity @s Health", "gamerule sendCommandFeedback false", "groid hunt leave", "effect clear @s");
+            AutoShot.wait(40);
+        }
+        cmd("groid hunt mark 0", "attribute @s minecraft:generic.max_health base set 20");
     }
 
     /** Autoshot {@code huntpack}: the hound sent at Mark 3 (its rift, its steps toward you), made the Alpha at Mark 5, close up beside a plain one, then gone with its own teleport at Mark 2. */
@@ -1550,7 +1601,7 @@ final class LoreShots {
             shot("pack_alpha_" + i + ".png", "tp @s 0.5 -55 -12 facing entity " + hound + " eyes", 0);
             AutoShot.wait(30);
         }
-        cmd("kill @e[type=legendary_monsters:annihilation_pursuer,name=!\"The Hunt Alpha\"]", "groid hunt mark 2");
+        cmd("kill @e[type=legendary_monsters:annihilation_pursuer]", "groid hunt mark 2");
         AutoShot.wait(20);
         for (int i = 0; i < 8; i++) {
             AutoShot.wait(4);

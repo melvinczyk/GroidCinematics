@@ -31,7 +31,7 @@ keeper and the Obliterator is free: from then on the Hunt runs in **every dimens
 | any | Watchers: End about one per 20 s near you (up to 3); every other world about one per 2-3 minutes (up to 1), day or night. They drift in to some 16 blocks, scan, drift off, blink out after 90 s; left 128 blocks behind they despawn. |
 | 1-4 | A Seeker Drone circles you (one at a time, every 130-70 s); its scan every 20 s marks you; while it lives the hound comes and steps sooner. |
 | 3+ | **One** Annihilation Pursuer (`Pursuers`), and a Sky Lance (every 70 s if none). |
-| 5 | The hound is the **Hunt Alpha**: one already out is crowned where it stands. 1.35x larger, albino with red eyes (`tools/host_mobs/hunt_alpha.py`), 1.5x a plain hound's life, harm and pace, counted after the pack's buffs: life and pace are total multipliers, and each hit is scaled last (`LivingDamageEvent`, lowest priority), so a hit a plain hound lands for 60 the Alpha lands for 90. |
+| 5 | The hound is the **Annihilation Alpha** (`groidcinematics:annihilation_alpha`, see below): a Pursuer one already out is replaced by it where it stands, with the same share of its life. |
 
 **The hound** (one at a time, the Soul Rider's tracking made harder): out of a rift 70-110 blocks off (36-60 if no ground), the player's light dims and a
 toll sounds. Its chunk is ticketed wherever it is (a restart wakes it where it was last; lost for 30 s, another is sent). Beyond 44 blocks it **rift-steps**
@@ -43,6 +43,28 @@ out, or when the Hunt ends. **Killed**, the Hunt on its quarry is over: the Mark
 the key to the Door, where the Hunt can be ended.
 
 The Null Eye is no longer dropped (the item stays registered so worlds keep it; using one still takes a Mark off).
+
+
+## The Annihilation Alpha
+
+Its own entity (`AnnihilationAlpha`, a subclass of Legendary Monsters' Pursuer: same body, moves, sounds and loot table; in the `annihilation_team` tag),
+registered in `HuntEntities`. Alphas of the old kind (a Pursuer tagged `GroidAlpha`) are replaced by one when they load.
+
+- **Look**: 1.35x larger, albino with red eyes and a red eye glow (`tools/host_mobs/hunt_alpha.py`), on `client/AlphaModel`.
+- **Stats**: 1.5x a plain hound's life, harm and pace, counted after the pack's buffs. Life and pace are total multipliers, so they scale whatever the pack
+  stacks on it. A Pursuer's moves are fixed numbers times Legendary Monsters' damage multiplier (they never read its attack damage), so each hit is
+  scaled last (`LivingDamageEvent`, lowest priority): a hit a plain hound lands for 60 the Alpha lands for 90, absorption hearts and the server's on-hit
+  Harming included (`Pursuers.onDamage`).
+- **Pack entries**: everything the pack keys to the Pursuer's id is keyed to the Alpha's too, so it is buffed as a Pursuer is, before its own 1.5x:
+  `python tools/alpha_pack.py <pack instance>` writes the datapack (Attribute Setter list, Auto Leveling) and `CONFIG_PATCH.txt` (potion effects, damage
+  cap, tags: config, added by hand). Nothing touches the server from here.
+- **Faster**: its moves run 1.5x (`AnnihilationAlpha.HASTE`): the server runs the move's ticks that much quicker and shortens its cooldowns; the client
+  draws the clips at the same speed (`AlphaModel`).
+- **Eye laser** (`AlphaLaser`): in sight 6 to 40 blocks off it stops, charges 1 s (its arms flare, a thin red line on its quarry), then fires twin beams for
+  1.2 s, a pulse every 0.2 s of half a slash, and the aim sweeps after its quarry the whole time (12 degrees a tick charging, 5 firing); cover stops it.
+  The beams are an `AlphaBeam` entity (GeckoLib: `geo/entity/hunt/alpha_laser`, built by `tools/host_mobs/alpha_laser.py`) stretched to the length of the shot
+  by `client/AlphaBeamRenderer` (after the animations: they undo a stretch put in `preRender`). `/groid hunt laser` makes it fire now.
+- **Check**: `-Pautoshot=huntalpha` logs its stats against a Pursuer's (and a blow through absorption), `-Pautoshot=huntlaser` films the laser.
 
 ## The Wisp helps (it is the ally here)
 

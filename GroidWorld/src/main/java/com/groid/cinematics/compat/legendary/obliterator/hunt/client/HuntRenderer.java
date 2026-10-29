@@ -46,6 +46,7 @@ public final class HuntRenderer extends GeoEntityRenderer<HuntMob> {
             if (!HuntEntities.available()) return;
             e.registerEntityRenderer((EntityType<HuntMob>) HuntEntities.type(HuntEntities.LANCE), ctx -> new HuntRenderer(ctx, HuntEntities.LANCE, 0.8F, 0.9F));
             e.registerEntityRenderer((EntityType<HuntMob>) HuntEntities.type(HuntEntities.DRONE), ctx -> new HuntRenderer(ctx, HuntEntities.DRONE, 0.9F, 0.3F));
+            e.registerEntityRenderer((EntityType<com.groid.cinematics.compat.legendary.obliterator.hunt.AlphaBeam>) HuntEntities.beamType(), AlphaBeamRenderer::new);
         });
     }
 }
