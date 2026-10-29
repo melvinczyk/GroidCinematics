@@ -2,7 +2,7 @@
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-663	 
+692	 
 14	  
 4	   
 1	    
@@ -37,6 +37,7 @@
 1	  where:
 1	 %.0f%s
 1	 %s scale %s at %s;
+1	 %s=(%.1f %.1f %.1f)
 2	 '
 24	 (
 1	 ( $1 / 100 ) * 
@@ -131,6 +132,7 @@
 7	 0 90
 1	 0.5 -60 6 180 0
 2	 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
+1	 1
 2	 10
 2	 100 minecraft:player_attack by @s
 1	 110 
@@ -413,9 +415,9 @@
 1	 messages understood in context
 1	 middle 
 1	 min ago
-8	 minecraft:air
+10	 minecraft:air
 3	 minecraft:ancient_debris
-2	 minecraft:basalt
+4	 minecraft:basalt
 1	 minecraft:bedrock
 1	 minecraft:blackstone
 2	 minecraft:dark_prismarine
@@ -572,6 +574,7 @@
 2	 still there=
 1	 stopped
 1	 sub boss 
+1	 t=
 1	 taken anyway
 1	 tally phrases
 1	 target 
@@ -616,6 +619,7 @@
 2	 {Tags:[\\"groid_trial_mob\\"]}
 1	 {Tags:[\\"groidcine_nointro\\"]}
 2	 | 
+1	 |%s (%.1f %.1f %.1f) %.1fx%.1f
 4	 ~
 1	 × 
 1	 • 
@@ -659,7 +663,7 @@
 2	%.2f %.2f %.2f %.1f
 1	%.4f
 1	%.5f
-9	%02d
+11	%02d
 1	%02d:%02d:%03d
 2	%03d
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
@@ -1028,15 +1032,16 @@
 1	...are we?
 1	.0
 2	.1
-26	.5
-76	.5 
+28	.5
+81	.5 
 1	.5 -60 20.5
 1	.5 -60 40.5
+1	.5 0 0
 1	.5 0 5
 1	.5 180 -5
 2	.5 180 0
-5	.5 180 10
-1	.5 180 12
+6	.5 180 10
+2	.5 180 12
 1	.5 180 32
 2	.5 180 4
 1	.5 180 40
@@ -1076,7 +1081,7 @@
 1	.part
 4	.passive
 1	.pdb
-104	.png
+106	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1180,39 +1185,44 @@
 9	1
 2	1.6.1
 1	1.7.1
-1	10
+3	10
 1	100
 2	1000000
 2	1000000000
 1	10_far
-1	11
+2	11
 2	110
 1	11_advice
 1	11_mending
-1	12
+2	12
 1	12.5 -60 21
 1	12000
 1	125 = a quarter more than a swing. -1 leaves the move's own written numbers.
 1	128
 1	12_base
 1	12x7
+1	13
 1	130
 1	13_here
 1	13_warden
+2	14
 2	140
 1	14_slime
 2	150
 2	155
+1	16
+6	18
 1	190
 1	1dash
 1	1fan
 4	1st
 6	2
-1	20
+2	20
 1	20 86 12
 4	200
 1	22
 1	24
+1	26
 1	2D image dimensions
 1	2beam
 2	2nd
@@ -1290,6 +1300,7 @@
 1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a10
 1	7storm
 1	7x4
+3	8
 1	8.0
 1	8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40
 1	8c7d1e2a-4b3f-4a51-9e60-1f2a3b4c5d61
@@ -1297,6 +1308,7 @@
 1	8c7d1e2a-4b3f-4a51-9e60-1f2a3b4c5d63
 1	8sky
 1	8tesla_red
+1	9
 1	90% under 5 s, 130% to 8 s, 200% to 15 s, 300% to 22 s, 450% beyond (an ultimate x1.25)
 1	9fan_mad
 1	9nova_red
@@ -2249,7 +2261,10 @@
 7	GroidKeptBy
 2	GroidKeptUntil
 1	GroidLedgerDream
+1	GroidLuxBurn
 1	GroidLuxMove
+1	GroidLuxRock
+1	GroidLuxStun
 1	GroidNamelessFloat
 1	GroidNamelessMad
 1	GroidNamelessPin
@@ -2461,7 +2476,7 @@
 1	HE SEES YOU! GET UNDER COVER!!!
 1	HE'S LOOKING AT YOU! HIDE, NOW!!!
 2	HE'S WATCHING, HE'S LOOKING FOR YOU!!!
-30	HEAD
+32	HEAD
 1	HEIGHT .......... 1.8 M
 1	HELLO/HOWRU
 1	HELP/WHO
@@ -4486,6 +4501,7 @@
 1	Understood. You handle your own health %s. I'm still here if you yell.
 1	Underworld Knight
 1	Unexpected Roaring Knight stance: 
+1	Unknown move, or no player near it.
 1	Unknown world material 
 1	Up already? I was just getting to the good part of floating.
 1	Up high. Nice view. A lot of wind for something that can't feel it.
@@ -4899,7 +4915,7 @@
 1	[autoshot] dagon hard filmed
 1	[autoshot] dagon pace {}
 1	[autoshot] deleted old world {}
-63	[autoshot] done
+65	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -4921,6 +4937,8 @@
 1	[autoshot] live tier {} {} owner {} -> {}
 1	[autoshot] lux fight filmed
 1	[autoshot] lux filmed
+1	[autoshot] lux moves filmed
+1	[autoshot] lux react filmed
 1	[autoshot] maledictus filmed
 1	[autoshot] monstrosity charter filmed
 1	[autoshot] moves {}/{} did:{}  it threw {}
@@ -5059,6 +5077,7 @@
 1	[bosses] {} was removed mid-fight ({}): the fight is dropped
 1	[bosses] {} was removed with {} hp: not a kill, looking for its next form
 1	[bosses] {} was told to die with {} hp left ({}): refused
+1	[boxes] 
 1	[caps] {} could not be read ({}): the caps in force stay as they were
 1	[caps] {} could not be written: {}
 1	[caps] {}: a blow of {} was held to {} (first time this session; limits {} per hit, {} per {} ticks)
@@ -5182,9 +5201,14 @@
 1	[dragon] called by Better End Island's ritual: waking it
 1	[dragon] could not add the dragon's phase; the vanilla fight stays
 1	[dragon] could not read {}
+1	[dragon] down at {} after {} s aloft
 1	[dragon] move {} failed; dropping it
 1	[dragon] no dragon of ours in this dimension
+1	[dragon] phase {} -> {} ({} crystals standing)
 1	[dragon] stuck at {}: leaping to {}
+1	[dragon] takes off after {} s on foot
+1	[dragon] the crystal at {} was invulnerable when {}; opening it
+1	[dragon] {}'s blow on the crystal at {} was cancelled by another mod; breaking it anyway
 1	[facing=south
 1	[facing=south]
 1	[forge] the champion cannot be drawn with the player renderer; drawing the plain body
@@ -5365,7 +5389,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-37	_
+39	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -5927,6 +5951,7 @@
 1	ash (the Mansion's door is open)
 1	ash over
 1	ash_form
+1	ash_rain
 4	ashlord
 2	ask
 1	ask for
@@ -5948,6 +5973,7 @@
 3	attribute @s minecraft:generic.max_health base set 20
 1	attribute @s minecraft:generic.max_health base set 200
 1	attribute @s minecraft:generic.max_health base set 400
+2	attribute @s minecraft:generic.max_health base set 4000
 4	attribute @s minecraft:generic.max_health get
 1	attribute @s minecraft:generic.max_health modifier add 11111111-1111-1111-1111-111111111111 testbonus 40 add
 1	attributeslib
@@ -6310,7 +6336,7 @@
 1	birch_sapling
 4	bit
 2	bitch
-15	bite
+17	bite
 10	black
 1	black_star_cascade
 3	black_sun_collapse
@@ -6765,7 +6791,7 @@
 1	channeling
 1	chaos
 4	chaos_spawner
-12	charge
+16	charge
 2	chargeHit
 3	chargeLeft
 3	chariot
@@ -6916,8 +6942,6 @@
 1	cine.groidcinematics.scylla.name
 1	cine.groidcinematics.scylla.tide
 1	cine.groidcinematics.scylla.title
-1	cine.groidcinematics.titan.armored
-1	cine.groidcinematics.titan.down
 2	cine.groidcinematics.tremor.
 1	cine.groidcinematics.tremor.bar
 1	cine.groidcinematics.tremor.bar.ultra
@@ -7518,6 +7542,8 @@
 1	dragon 
 1	dragon_asleep.png
 6	dragon_bone
+1	dragon_boxes_
+1	dragon_brawl_
 3	dragon_breath
 1	dragon_clip_
 1	dragon_damage
@@ -7536,6 +7562,8 @@
 1	dragon_wake_range
 1	dragon_waking
 1	dragon_wing_
+1	dragonboxes
+1	dragonbrawl
 1	dragonclips
 1	dragonfight
 1	dragonmoves
@@ -7670,7 +7698,7 @@
 13	effect give @s minecraft:fire_resistance 100000 0 true
 1	effect give @s minecraft:health_boost 100000 9 true
 1	effect give @s minecraft:instant_damage 1 1 true
-4	effect give @s minecraft:instant_health 1 10 true
+6	effect give @s minecraft:instant_health 1 10 true
 3	effect give @s minecraft:instant_health 1 20 true
 5	effect give @s minecraft:instant_health 1 4 true
 2	effect give @s minecraft:instant_health 1 8 true
@@ -7718,6 +7746,7 @@
 2	elytra
 4	em
 5	ember
+1	ember_brand
 1	ember_rupture
 1	ember_sweep
 2	emerald
@@ -7894,11 +7923,15 @@
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] run data merge entity @s {NoAI:1b}
+1	execute as @e[type=minecraft:ender_dragon,limit=1] run tellraw @a [{\\"text\\":\\"[brawl] dragon at \\"},{\\"nbt\\":\\"Pos\\",\\"entity\\":\\"@s\\"}]
 1	execute as @s at @s run tp @s ~ ~ ~ facing entity 
 12	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
 1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s 
+1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s ^-22 ^4 ^2 facing entity @e[type=minecraft:ender_dragon,limit=1] feet
+1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s ~ ~ ~ 0 0
 1	execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
+1	execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] feet
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
 3	execute in minecraft:overworld positioned 
@@ -7907,7 +7940,7 @@
 1	execute in minecraft:overworld run forceload remove all
 1	execute in minecraft:overworld run place structure block_factorys_bosses:underworld_arena 
 1	execute in minecraft:overworld run time add 24000
-19	execute in minecraft:overworld run tp @s 
+21	execute in minecraft:overworld run tp @s 
 7	execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	execute in minecraft:overworld run tp @s %d.5 %d %d.5 0 5
 3	execute in minecraft:overworld run tp @s 0 -60 0 0 0
@@ -8110,7 +8143,7 @@
 1	figure 8
 1	figure eight
 4	figure8
-33	fill 
+37	fill 
 1	fill -15 -61 -15 15 -61 15 minecraft:grass_block
 1	fill -24 -60 26 24 -50 26 minecraft:blackstone_bricks
 3	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
@@ -8149,6 +8182,7 @@
 1	fishing fish
 1	fishing_rod
 3	fissure
+1	fissure_ring
 1	fist bump
 1	fitch
 5	five
@@ -8165,6 +8199,7 @@
 4	flinch
 1	flint
 5	flip
+2	flood
 2	floor
 1	flower
 1	flowers
@@ -8181,7 +8216,7 @@
 10	food
 1	food's
 2	fool
-2	foot
+3	foot
 3	foot says: 
 10	for
 1	for 
@@ -8302,19 +8337,19 @@
 1	gale
 2	gallop
 1	game
-61	gamemode creative
+64	gamemode creative
 22	gamemode spectator
-67	gamemode survival
+69	gamemode survival
 2	gamerule announceAdvancements false
-75	gamerule doDaylightCycle false
+77	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-83	gamerule doMobSpawning false
+85	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule logAdminCommands false
 3	gamerule mobGriefing false
 6	gamerule screenShake false
 29	gamerule sendCommandFeedback false
-4	gamerule sendCommandFeedback true
+5	gamerule sendCommandFeedback true
 2	gang
 3	gap
 1	gaple
@@ -8405,6 +8440,7 @@
 1	gets
 1	gettin
 1	getting
+2	geysers
 1	gft
 1	gg
 1	gg nice pog poggers clutch yay woo sheesh lets
@@ -8628,11 +8664,14 @@
 1	groid dagon move 
 1	groid dagon topple
 1	groid dawn
-2	groid dragon begin
-3	groid dragon clip 
+4	groid dragon begin
+4	groid dragon clip 
+2	groid dragon ground
 1	groid dragon move 
+1	groid dragon phase 2
+1	groid dragon phase 3
 1	groid dragon sleep
-5	groid dragon state
+6	groid dragon state
 2	groid dragon summon
 1	groid eye banners 0
 1	groid eye banners 5
@@ -8715,6 +8754,7 @@
 1	groid leviathan phase2
 1	groid leviathan wake
 1	groid lux death
+1	groid lux move 
 3	groid lux rage
 1	groid lux wake
 2	groid maledictus death
@@ -8951,9 +8991,9 @@
 1	groidcinematics_wisp_unknown.log
 1	groove
 4	ground
-12	ground_breath
+13	ground_breath
 3	ground_fire
-8	ground_idle
+9	ground_idle
 1	grow
 5	growl
 1	grub
@@ -9073,11 +9113,12 @@
 1	halp
 2	halt
 1	hammer
-7	hand
+8	hand
 2	hand me
 1	hand/
 1	hand/hierophant
 1	hand/statue
+1	hand2
 2	handHardness
 2	hang
 1	hang around
@@ -9123,7 +9164,7 @@
 1	he
 1	he'll
 1	he's court
-106	head
+107	head
 1	head_
 3	head_pieces
 1	heading out
@@ -9531,6 +9572,7 @@
 1	hurry up
 5	hurt
 1	hurt dying low health
+1	hurt(Ljava/util/List;)V
 1	hurt(Lnet/minecraft/world/entity/boss/EnderDragonPart;Lnet/minecraft/world/damagesource/DamageSource;F)Z
 1	hurt1
 1	hurtin
@@ -9970,6 +10012,7 @@
 1	key.groidcinematics.view_angle
 1	key.swapOffhand
 1	key.use
+2	kick
 3	kill
 3	kill 
 2	kill @e[name=\\"Herald of Helvar\\"]
@@ -9987,7 +10030,7 @@
 3	kill @e[type=!minecraft:player,type=!minecraft:item]
 1	kill @e[type=!minecraft:player,type=!minecraft:zombie]
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
-31	kill @e[type=!minecraft:player]
+33	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
 28	kill @e[type=!player]
 1	kill @e[type=#groidcinematics:dagonzillas]
@@ -10021,6 +10064,7 @@
 1	kill @e[type=legendary_monsters:posessed_paladin]
 2	kill @e[type=legendary_monsters:wandering_eye]
 1	kill @e[type=minecraft:creeper]
+1	kill @e[type=minecraft:end_crystal]
 1	kill @e[type=minecraft:enderman]
 5	kill @e[type=minecraft:item]
 1	kill @e[type=minecraft:pig]
@@ -10072,6 +10116,7 @@
 3	knights_sword
 2	knock
 1	knock it off
+1	knockBack
 2	knockback
 1	knockback_resistance
 1	knockdown_idle
@@ -10105,7 +10150,7 @@
 1	lain.mods.cos.api.CosArmorAPI
 2	lame
 5	lance
-7	land
+10	land
 1	landed
 1	landing
 1	lands
@@ -10134,7 +10179,7 @@
 2	lean
 2	lean_in
 2	lean_out
-14	leap
+16	leap
 1	learning 
 1	learning phrases: 
 2	leather
@@ -10496,9 +10541,13 @@
 3	lux_fall
 1	lux_flat
 3	lux_rage
-4	lux_wake
+6	lux_wake
 1	luxfight
 1	luxfight_
+1	luxmove_
+1	luxmoves
+1	luxreact
+1	luxreact_
 9	luxtructosaurus
 1	luxtructosaurus_ash
 1	lvl:
@@ -10508,7 +10557,9 @@
 1	m_142043_
 1	m_21153_
 1	m_31120_
+1	m_31131_
 1	m_31139_
+1	m_31141_
 1	m_31402_
 1	m_58483_
 1	m_5995_
@@ -10532,6 +10583,8 @@
 8	magic
 1	magispeller
 1	magma_block
+1	magma_surge
+2	magma_wave
 2	mah
 2	mai
 3	mail
@@ -10659,6 +10712,7 @@
 1	mess age
 4	message
 1	messages
+2	meteors
 3	mhm
 1	mid
 3	middle1
@@ -10980,7 +11034,7 @@
 1	motion
 1	mountain
 4	mouth
-16	move
+17	move
 1	move.forwards
 1	moves
 2	moves.
@@ -11114,7 +11168,7 @@
 3	naga
 1	nagging
 5	nah
-48	name
+50	name
 1	named
 9	nameless
 1	nameless_chamber
@@ -11462,7 +11516,6 @@
 3	onFire
 1	onFlap
 1	onWeaponSwing
-1	on_foot
 11	one
 1	one arrow in your pack lasts forever.
 1	one of 
@@ -12254,8 +12307,9 @@
 1	rk_kaizo_ultra_%02d.png
 1	rk_lookb_%02d.png
 2	rn
-33	roar
+34	roar
 1	roarCooldown
+2	roar_slam
 1	roar_teleport
 5	roar_volley
 39	roaring
@@ -12324,6 +12378,7 @@
 1	roaringkaizo
 1	roaringlook
 1	roaringrepeat
+2	rock_throw
 4	rocket
 1	rockets
 1	rofl
@@ -12616,7 +12671,7 @@
 2	short
 5	short_hum
 1	shoryuken
-2	shot
+3	shot
 5	should
 1	should i worry
 1	shouldApply
@@ -12705,14 +12760,14 @@
 1	sleep 
 1	sleep tired bed night
 1	sleep well
-4	slide
+5	slide
 2	slider
 6	slim
 2	slipstream
 1	slow
 1	slow danc
 1	slow fall
-9	smack
+10	smack
 6	small
 9	smash
 2	smashAt
@@ -12862,6 +12917,7 @@
 1	spinAttackCooldown
 1	spirit
 1	spiritcaller
+2	spit
 2	splendor
 3	splitter
 2	spoil
@@ -12874,6 +12930,7 @@
 1	spot 
 1	spotlight
 1	spreadplayers 16 0 0 1 false @s
+1	spreadplayers 22 6 0 1 false @s
 1	sprint
 1	spruce_sapling
 1	spun
@@ -12962,7 +13019,7 @@
 1	stick around
 2	still
 2	stock me up
-26	stomp
+27	stomp
 2	stompAt
 2	stomp_attack
 2	stone
@@ -13042,6 +13099,7 @@
 1	strike
 1	string
 1	stronger sweeping attacks.
+1	struck
 1	struct_
 1	structure
 1	structure did not generate a start -> FAIL
@@ -13068,7 +13126,7 @@
 1	sum
 4	summon
 2	summon 
-2	summon alexscaves:luxtructosaurus 
+4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
 2	summon benstitans:dagonzilla 
 1	summon cataclysm:amethyst_crab 12 -60 8 {NoAI:1b}
@@ -13234,12 +13292,13 @@
 2	tag
 1	tag that
 1	tagging
-15	tail
+17	tail
 6	tail1
 3	tail2
 1	tail3
 1	tail4
 4	tail_spin
+2	tail_sweep
 1	tail_whip
 8	take
 1	take a bow
@@ -13627,7 +13686,7 @@
 1	time set 23990
 6	time set 6000
 41	time set midnight
-29	time set noon
+31	time set noon
 1	timeWithoutTarget
 4	timer
 2	timers
@@ -13710,10 +13769,11 @@
 2	tower_attack
 1	town
 4	tp 
+1	tp @e[type=alexscaves:luxtructosaurus,limit=1] 
 1	tp @e[type=eeeabsmobs:nameless_guardian] 
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-60	tp @s 
+62	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
@@ -13816,7 +13876,7 @@
 1	tp @s 34 82 24 facing 0 70 0
 1	tp @s 35.5 -60 0.5 90 0
 1	tp @s 4 -56 4 facing 0.5 -56 12.5
-1	tp @s 45 75 0
+2	tp @s 45 75 0
 1	tp @s 52.5 -35 0.5 facing 8.5 -58 0.5
 1	tp @s 6.5 -58.6 10.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 6.5 -60 5.5 90 6
@@ -14229,7 +14289,7 @@
 1	wake_sub
 2	wake_tide
 2	wake_tides
-5	walk
+6	walk
 3	walk_new
 3	walk_up
 1	walkto
@@ -14591,6 +14651,8 @@
 7	window_ticks
 1	window_ticks ticks (20 ticks = 1 second; false: only the per-hit cap). enabled: false turns this boss's caps off. Edits here apply within seconds.
 1	wine
+1	wing
+1	wing2
 4	wing_gust
 1	wing_left2
 1	wing_left3
