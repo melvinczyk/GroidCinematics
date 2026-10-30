@@ -691,17 +691,17 @@ public final class HelvarFight {
         else if (Math.round(f.wardFx.param()) != kind) f.wardFx.setParam(kind);
     }
 
-    /** Block Factory's own fixed blows (his sword wave's 5, his leap's floor ring's 12) dealt as shares of his attack, as ours are; last, so his level's projectile bonus does not stack on it. */
+    /** Block Factory's own fixed blows (his sword wave's 5, his leap's floor ring's 12) dealt as shares of his attack, as ours are, never under MIN; last, so his level's projectile bonus does not stack on it. */
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
     public static void modBlow(LivingHurtEvent e) {
         var src = e.getSource();
         if (src.getDirectEntity() instanceof net.unusual.block_factorys_bosses.entity.projectile.SwordWaveEntity w && w.getOwner() instanceof UnderworldKnightEntity h) {
-            e.setAmount(HelvarAttacks.base(h) * HelvarAttacks.WAVE_SHARE);
+            e.setAmount(Math.max(HelvarAttacks.MIN, HelvarAttacks.base(h) * HelvarAttacks.WAVE_SHARE));
         } else if (src.getEntity() == null && src.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) && e.getAmount() == 12F) {
             // the ring is dealt sourceless (in_wall): the nearest Helvar dealt it
             LivingEntity v = e.getEntity();
             for (UnderworldKnightEntity h : v.level().getEntitiesOfClass(UnderworldKnightEntity.class, v.getBoundingBox().inflate(16), Entity::isAlive)) {
-                e.setAmount(HelvarAttacks.base(h) * HelvarAttacks.FLOOR_SHARE);
+                e.setAmount(Math.max(HelvarAttacks.MIN, HelvarAttacks.base(h) * HelvarAttacks.FLOOR_SHARE));
                 return;
             }
         }

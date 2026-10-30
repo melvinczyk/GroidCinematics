@@ -41,7 +41,9 @@ public final class HelvarAttacks {
     /** ...or this, should he have no attack damage to read. */
     static final float BASE = 9F;
     /** Block Factory's own fixed blows made shares of his attack: his sword wave (5) and his leap's ring along the floor (12). */
-    static final float WAVE_SHARE = 0.25F, FLOOR_SHARE = 0.10F;
+    static final float WAVE_SHARE = 0.25F, FLOOR_SHARE = 0.30F;
+    /** No blow of his lands for less than this (players' power scales: anything under it is no blow at all). */
+    static final float MIN = 60F;
 
     private record Task(long at, Runnable run) {}
 
@@ -412,7 +414,7 @@ public final class HelvarAttacks {
     /** One of his blows by soul fire: armour counts; each of his hazards strikes through the last one's grace. */
     private static void hurt(UnderworldKnightEntity h, LivingEntity v, float dmg, Vec3 from, double push, double lift) {
         v.invulnerableTime = 0;
-        if (!v.hurt(h.damageSources().mobAttack(h), dmg)) return;
+        if (!v.hurt(h.damageSources().mobAttack(h), Math.max(MIN, dmg))) return;
         Vec3 away = v.position().subtract(from).multiply(1, 0, 1);
         away = away.lengthSqr() < 1e-4 ? Vec3.ZERO : away.normalize().scale(push);
         v.push(away.x, lift, away.z);

@@ -58,6 +58,10 @@ public final class HelvarShots {
             return;
         }
         arena();
+        if (mode.equals("helvardmg")) {
+            HelvarDmgShots.fight();
+            return;
+        }
         if (mode.equals("helvarscout")) {
             scout();
             return;

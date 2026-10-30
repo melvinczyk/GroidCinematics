@@ -36,6 +36,7 @@
 1	  vs found: 
 1	  where:
 1	 %.0f%s
+1	 %s %.0f/%.0f
 1	 %s scale %s at %s;
 1	 %s=(%.1f %.1f %.1f)
 2	 '
@@ -109,6 +110,7 @@
 1	 +
 1	 + 
 2	 - 
+1	 -20.5 -60 0.5 {Health:1f}
 1	 -3 -60 12 180 0
 1	 -58.6 
 1	 -59 -16.5 0 0
@@ -142,6 +144,7 @@
 1	 180 10
 1	 180 22
 1	 180 5
+1	 20.5 -60 0.5 {Health:1f}
 1	 200 
 1	 31 
 1	 4
@@ -947,11 +950,12 @@
 1	,:!;
 1	,\\"groidcinematics:paimon\\":[{\\"time\\":\\"
 3	,\\n{\\"time\\":\\"
-2	,limit=1]
+3	,limit=1]
 2	,limit=1] eyes
+2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-26	-
+28	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1094,6 +1098,7 @@
 1	.wav
 1	.zip
 20	/
+1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/assets/
 1	/assets/groidcinematics/animations/dragon_extra.json
 3	/assets/groidcinematics/qa/
@@ -1239,6 +1244,7 @@
 2	3rd
 1	3volley
 4	4
+1	40 ticks later (both should be full)
 1	41
 1	44
 3	48
@@ -1314,7 +1320,7 @@
 1	9nova_red
 1	9sweep_mad
 1	9x5
-18	:
+19	:
 22	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1379,7 +1385,7 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
-21	?
+22	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 2	???
@@ -1644,6 +1650,7 @@
 1	AttributeSetter
 2	Attributes
 1	Auto Leveling
+1	Auto Leveling.zip
 1	Avoid
 1	Aw. Stop it. I'll go all bright.
 1	Aw. That's sweet. But a 
@@ -1730,6 +1737,7 @@
 1	Boros
 1	Boros helm
 1	Borrowing my eyes? Here.
+1	Boss Base Armor.zip
 2	Boss cutscenes
 1	Boss cutscenes and the voices in the fights.
 7	Boss fights
@@ -1895,6 +1903,7 @@
 1	Do you ever get the feeling Helvar's listening?
 1	Do you ever wonder who places the first torch in a cave? Me neither. I just float.
 1	Do you still hold it against them?
+1	Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Groid Tags.zip
 1	Does {me} ever look up?
 1	Doing it. Don't think this means we're fine.
 1	Doing it. Silently judging.
@@ -2320,6 +2329,7 @@
 8	GroidStandard
 2	GroidStrength
 1	GroidTableau
+1	GroidTags.zip
 1	GroidTitanNoAi
 1	GroidTitheAt
 1	GroidTrial
@@ -2594,6 +2604,7 @@
 1	Hello. What are we doing?
 1	Helvar
 1	Helvar armor
+1	Helvar at %s, level %d, attack %.2f, health %.0f
 2	Helvar could not be made.
 1	Helvar couldn't break him, so he kept him: chained in blue fire under a Treacherous Candle, to guard a door no one would open.
 1	Helvar fight 
@@ -3288,6 +3299,7 @@
 25	Neck2
 27	Neck3
 2	Nether
+1	Nether Attributes.zip
 1	Nether crowd. Keep moving. Never stand still in the Nether.
 1	Netherite, eventually. Someone's been lucky.
 1	Netherite. I'd say shiny, but it's mostly dark. Very smart, though.
@@ -4914,7 +4926,7 @@
 1	[autoshot] dagon hard filmed
 1	[autoshot] dagon pace {}
 1	[autoshot] deleted old world {}
-65	[autoshot] done
+66	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -5210,8 +5222,10 @@
 1	[dragon] {}'s blow on the crystal at {} was cancelled by another mod; breaking it anyway
 1	[facing=south
 1	[facing=south]
+1	[fixtest] {}
 1	[forge] the champion cannot be drawn with the player renderer; drawing the plain body
 1	[heard] '%s' as %s %s (%s) regard %.1f
+1	[helvardmg] {}
 1	[hunt] Alpha laser beam entity {} added: {}
 1	[hunt] Alpha laser: no beam entity ({})
 1	[hunt] Alpha laser: {} for {} ({} of a slash, before its scaling): {} -> {}
@@ -5568,6 +5582,7 @@
 1	after stop: viewing 
 1	after sword
 1	after sword->scythe
+1	after targeted heal (harbinger full, remnant still hurt)
 1	after the Mask Cracks
 1	after the Mask Cracks +3s
 1	after totem
@@ -5589,6 +5604,7 @@
 3	ahead
 1	ahead of you
 1	ahoy
+1	ai
 1	ai.onnxruntime.
 2	ai/onnxruntime/native/
 2	aiStep
@@ -5969,6 +5985,7 @@
 1	attention_mask
 4	attribute 
 3	attribute @s minecraft:generic.max_health base set 1000
+1	attribute @s minecraft:generic.max_health base set 1000000
 3	attribute @s minecraft:generic.max_health base set 20
 1	attribute @s minecraft:generic.max_health base set 200
 1	attribute @s minecraft:generic.max_health base set 400
@@ -6342,7 +6359,7 @@
 1	blackstone
 5	blade
 3	blade_draw
-5	blades
+8	blades
 9	blast
 1	blast_protection
 1	blazing_edict
@@ -6449,11 +6466,13 @@
 1	bosses_tier3
 1	bosses_tier4
 1	bosses_tier5
+2	bossfix
 1	bossman
 2	bossreset
 2	bossresetstruct
 1	bossy
 2	both
+1	both hurt
 3	bottle
 2	bounce
 1	bouquet
@@ -6668,7 +6687,7 @@
 1	cancel timer
 1	candies
 3	candle
-4	candlefall
+5	candlefall
 4	candles
 1	candy
 1	cannot
@@ -6707,7 +6726,7 @@
 1	cat
 25	cataclysm
 2	cataclysm:abyss_blast_only_charge
-2	cataclysm:ancient_remnant
+3	cataclysm:ancient_remnant
 1	cataclysm:aptrgangr
 1	cataclysm:blast_dust_
 2	cataclysm:death_laser
@@ -6753,7 +6772,7 @@
 3	cataclysm:sandstorm
 4	cataclysm:scylla_roar
 1	cataclysm:sword_stomp
-1	cataclysm:the_harbinger
+2	cataclysm:the_harbinger
 1	cataclysm:wadjet
 1	cataclysm:wadjet_ambient
 1	cataclysm:wither_assualt_shoulder_weapon|cataclysm:the_annihilator|minecraft:firework_rocket
@@ -7094,6 +7113,7 @@
 4	cosmicentropy:output
 5	cosmicentropy:scene
 12	could
+1	could not copy Groid Tags.zip: 
 1	could not write roster stub 
 1	couldnt
 1	couldnt do (?:this|it) without you
@@ -7243,7 +7263,7 @@
 1	dang
 4	danger
 1	daripher.autoleveling.data.EntitiesLevelingSettingsReloader
-2	daripher.autoleveling.event.MobsLevelingEvents
+3	daripher.autoleveling.event.MobsLevelingEvents
 4	dark
 2	dark in here
 1	dark_crystal
@@ -7281,9 +7301,11 @@
 1	data get entity @s SelectedItem
 1	data merge block 0 -60 8 {size:
 1	data merge block 0 -60 8 {size:2}
+2	data merge entity @e[type=
 2	data merge entity @e[type=minecraft:ender_dragon,limit=1,sort=nearest] {Health:0f}
 1	data merge entity @e[type=minecraft:zombie,limit=1] {NoAI:1b}
 1	data merge entity @e[type=netherman:azazel,limit=1] {Health:1f}
+1	datapack enable \\"file/GroidTags.zip\\"
 3	dawg
 3	dawn
 1	dawnBells
@@ -7486,7 +7508,7 @@
 3	doing
 1	doing this
 1	dominion
-3	done
+4	done
 4	dont
 1	dont appear
 1	dont bring
@@ -7644,7 +7666,7 @@
 2	easing
 4	east
 6	eat
-10	echo
+11	echo
 1	echo:
 1	ecsort
 1	ecto
@@ -7686,7 +7708,7 @@
 1	eeeabsmobs:realm_warden
 1	eeeabsmobs:skyfall_hammer|minecraft:anvil
 1	eel
-8	effect clear @s
+9	effect clear @s
 2	effect clear @s minecraft:darkness
 2	effect clear @s minecraft:night_vision
 2	effect clear @s minecraft:resistance
@@ -7934,12 +7956,14 @@
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
 3	execute in minecraft:overworld positioned 
+1	execute in minecraft:overworld positioned %.1f %.1f %.1f run groid helvar fight %s
 1	execute in minecraft:overworld positioned %.1f %.1f %.1f run groid helvar wait
 1	execute in minecraft:overworld run forceload add %d %d %d %d
 1	execute in minecraft:overworld run forceload remove all
 1	execute in minecraft:overworld run place structure block_factorys_bosses:underworld_arena 
 1	execute in minecraft:overworld run time add 24000
 21	execute in minecraft:overworld run tp @s 
+1	execute in minecraft:overworld run tp @s %.1f %.1f %.1f
 7	execute in minecraft:overworld run tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	execute in minecraft:overworld run tp @s %d.5 %d %d.5 0 5
 3	execute in minecraft:overworld run tp @s 0 -60 0 0 0
@@ -8180,11 +8204,12 @@
 1	fish bite sooner.
 1	fishing fish
 1	fishing_rod
-3	fissure
+4	fissure
 1	fissure_ring
 1	fist bump
 1	fitch
 5	five
+1	fix_test
 1	fixed
 1	fixstats
 9	flag
@@ -8336,13 +8361,13 @@
 1	gale
 2	gallop
 1	game
-64	gamemode creative
+65	gamemode creative
 22	gamemode spectator
-69	gamemode survival
+70	gamemode survival
 2	gamerule announceAdvancements false
 77	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-85	gamerule doMobSpawning false
+86	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule logAdminCommands false
 3	gamerule mobGriefing false
@@ -8428,7 +8453,7 @@
 1	getEntriesFor
 1	getEnvironment
 1	getInputNames
-1	getLevel
+2	getLevel
 1	getMouthPosition
 1	getSettingsForEntity
 1	getStackInSlot
@@ -8604,7 +8629,7 @@
 2	grand_door
 1	grand_door_part
 1	granite
-12	grasp
+13	grasp
 1	grass
 1	grateful
 5	grave
@@ -8655,6 +8680,7 @@
 1	groid azazel true quiet off
 1	groid azazel true quiet on
 1	groid azazel true wake
+1	groid bosses fixstats heal @e[type=
 2	groid caravan end
 2	groid caravan start
 3	groid caravan status
@@ -9248,6 +9274,7 @@
 2	helvar_banner
 1	helvar_brand
 1	helvar_death
+1	helvar_dmg
 1	helvar_entered
 1	helvar_fall
 1	helvar_farmer
@@ -9282,6 +9309,8 @@
 1	helvar_ward
 1	helvar_watcher
 1	helvardeath
+3	helvardmg
+1	helvardmg/
 1	helvarecho
 1	helvarfall
 1	helvarfarewell
@@ -10148,7 +10177,7 @@
 1	lag laggy
 1	lain.mods.cos.api.CosArmorAPI
 2	lame
-5	lance
+7	lance
 10	land
 1	landed
 1	landing
@@ -10308,6 +10337,7 @@
 3	lich
 1	lich_trespasser
 10	life
+1	life %d move %-10s %-36s via %-40s %8.2f  = %.3f x attack %.2f
 1	life %d phase %d state %s hp %.0f/%.0f last %s next %d candles %d bound %d adds %d pending %d banners %d souls %d open %s ward %.2f
 1	life is good right now
 1	life is hard
@@ -11339,6 +11369,7 @@
 1	nini
 15	no
 2	no 
+1	no Helvar in the arena: stopping
 1	no Paladin within 64 of 
 1	no altar
 1	no auto heal
@@ -11430,7 +11461,7 @@
 3	notify
 1	notifying
 2	notyet
-11	nova
+12	nova
 12	now
 1	now reset themselves
 1	nuclear_explosion_rumble
@@ -11634,6 +11665,7 @@
 2	p_gear
 2	p_take
 3	pack
+1	pack not readable: 
 1	pack space
 1	pack_alpha_
 1	pack_come_
@@ -11778,7 +11810,7 @@
 1	petal
 1	petals
 2	ph
-5	phantom
+6	phantom
 1	phantom_cast
 2	phantom_procession
 3	phantoms
@@ -11837,7 +11869,7 @@
 1	pillager
 3	pillager_outpost
 4	pillar_latch
-4	pillars
+5	pillars
 1	pin
 1	pin this
 1	pin this spot
@@ -12157,7 +12189,7 @@
 1	relic_found
 1	relics
 1	relight
-3	reload
+4	reload
 2	remains
 1	remark
 1	remarking
@@ -12259,6 +12291,7 @@
 1	riderfight_
 1	rift_%d
 8	right
+1	right after summon (should still be hurt)
 2	right by you
 1	right here.
 1	right-click
@@ -12288,7 +12321,7 @@
 1	ring_%d
 3	ringer
 2	ringerBack
-4	rings
+5	rings
 1	rip oof ugh f
 3	riposte
 1	riptide
@@ -12548,7 +12581,7 @@
 1	search
 1	search any mob...
 3	sec
-10	second
+11	second
 2	seconds
 3	secret
 1	secrets
@@ -12660,7 +12693,7 @@
 1	shit
 1	shitty
 5	shock
-2	shockwave
+4	shockwave
 1	shoes
 1	shoo
 2	shoot
@@ -12972,7 +13005,7 @@
 1	starfall_chain
 2	stars
 2	starshardBurstDone
-12	start
+13	start
 1	start 
 1	start collecting
 1	start grabbing
@@ -13124,7 +13157,7 @@
 1	sugar_cane
 1	sum
 5	summon
-3	summon 
+5	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
 2	summon benstitans:dagonzilla 
@@ -13802,6 +13835,7 @@
 1	tp @s 0.5 -58.4 
 1	tp @s 0.5 -58.6 14.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
 1	tp @s 0.5 -58.6 3.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
+1	tp @s 0.5 -59 -16.5 0 0
 1	tp @s 0.5 -59 0.5 0 0
 1	tp @s 0.5 -60 
 1	tp @s 0.5 -60 -10.5 0 5
@@ -14164,7 +14198,7 @@
 3	useless
 1	useless wisp
 1	uselss
-2	user.home
+4	user.home
 1	uses
 1	using
 1	usless
