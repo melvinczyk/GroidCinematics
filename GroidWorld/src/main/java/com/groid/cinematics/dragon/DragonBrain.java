@@ -129,7 +129,6 @@ public final class DragonBrain {
         if (BRAINS.containsKey(d) || d.isDeadOrDying()) return;
         DragonBrain b = new DragonBrain(d, level);
         BRAINS.put(d, b);
-        b.ownStats();
         d.setMaxUpStep(2.5F);
         if (b.stage == Stage.ASLEEP) b.settle();
         else b.grounded = b.phase != AIR;
@@ -142,36 +141,6 @@ public final class DragonBrain {
         GroidCinematics.LOG.info("[dragon] adopted {} ({}, phase {}), home {}", d.getId(), b.stage, b.phase, b.home);
     }
 
-    /**
-     * Its numbers are ours: {@code dragon_health}, no armor, and none of the pack's boss layers (Auto Leveling's bonus, AttributeSetter,
-     * Multiplayer Boss Fight's scaling, the permanent Resistance III and Regeneration II), which made it a 120,000 hp wall. Checked every
-     * second, since those mods put theirs back when it loads. Its share of health is kept.
-     */
-    public void ownStats() {
-        boolean changed = false;
-        float share = dragon.getMaxHealth() > 0 ? dragon.getHealth() / dragon.getMaxHealth() : 1;
-        for (var a : List.of(Attributes.MAX_HEALTH, Attributes.ARMOR, Attributes.ARMOR_TOUGHNESS)) {
-            var inst = dragon.getAttribute(a);
-            if (inst == null) continue;
-            double want = a == Attributes.MAX_HEALTH ? CineConfig.DRAGON_HEALTH.get() : a.getDefaultValue();
-            if (inst.getBaseValue() != want || !inst.getModifiers().isEmpty()) {
-                inst.removeModifiers();
-                inst.setBaseValue(want);
-                changed = true;
-            }
-        }
-        for (var fx : List.copyOf(dragon.getActiveEffects())) {
-            if (fx.getEffect().isBeneficial()) {
-                dragon.removeEffect(fx.getEffect());
-                changed = true;
-            }
-        }
-        if (dragon.getAbsorptionAmount() > 0) dragon.setAbsorptionAmount(0);
-        if (changed) {
-            float hp = stage == Stage.ASLEEP ? dragon.getMaxHealth() : Math.max(1, dragon.getMaxHealth() * share);
-            com.groid.cinematics.boss.BossFights.quietly(() -> com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> dragon.setHealth(hp)));
-        }
-    }
 
     static void forget(EnderDragon d) {
         DragonBrain b = BRAINS.remove(d);
@@ -212,7 +181,6 @@ public final class DragonBrain {
     /** The phase's server tick (the game calls it inside the dragon's own aiStep). */
     void tick() {
         age++;
-        if (age % 20 == 0) ownStats();
         crystals.tick();
         light.tick();
         dragon.noPhysics = true;
