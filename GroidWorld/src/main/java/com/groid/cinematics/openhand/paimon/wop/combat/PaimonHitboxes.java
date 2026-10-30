@@ -71,12 +71,12 @@ public final class PaimonHitboxes {
    public static final float REF_ATTACK = 9.0F;
 
    /**
-    * GROID: a written number as it lands: times his live attack damage (the pack's datapack and Auto Leveling) over {@link #REF_ATTACK}, never under
-    * once. A kill (Kneel's) stays as it is.
+    * GROID: a written number as it lands: times his live attack damage over {@link #REF_ATTACK}, never under
+    * once, times his strength setting ({@code boss.BossScale.of}). A kill (Kneel's) stays as it is.
     */
    public static float scaled(PaimonEntity boss, float damage) {
       if (damage >= 1.0E9F) return damage;
-      return damage * Math.max(1.0F, (float)boss.getAttributeValue(Attributes.ATTACK_DAMAGE) / REF_ATTACK);
+      return damage * com.groid.cinematics.boss.BossScale.of(boss, REF_ATTACK);
    }
 
    public static void strike(PaimonEntity boss, AABB bounds, Predicate<Player> shape, float damage, Set<UUID> hit, boolean flame) {

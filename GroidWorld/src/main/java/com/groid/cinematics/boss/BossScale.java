@@ -24,8 +24,8 @@ import java.util.function.Supplier;
 /**
  * The other mods' bosses' fixed-number moves follow their attack damage, as their attack-damage moves already do: raising a boss's attack
  * (the pack's AttributeSetter datapack, Auto Leveling) raises every one of its blows by the same factor. A blow the boss's mod writes as a number
- * lands for that number times {@link #of}: its live attack damage over the attack its mod gives it. The part of a blow that is a share of the
- * victim's max health is kept as written. Projectile-typed blows are left alone (Auto Leveling's projectile bonus already raises them), and so
+ * lands for that number times {@link #of}: its live attack damage (whatever raises it: the pack's datapack, its level) over the attack its
+ * mod gives it, times its strength ({@link BossStrength}). So each move is a fixed multiple of the boss's attack. The part of a blow that is a share of the victim's max health is kept as written. Projectile-typed blows are left alone (Auto Leveling's projectile bonus already raises them), and so
  * are blows of ours that scale themselves ({@link #own}).
  *
  * <p>Each mod's compat registers its bosses ({@link #register}) with what its fixed moves are: {@link Moves}. The audit and the numbers:
@@ -45,6 +45,8 @@ public final class BossScale {
     private record Spec(float ref, Moves moves) {}
 
     private static final Map<ResourceLocation, Spec> SPECS = new HashMap<>();
+    /** Every boss with a strength setting: those registered here, and ours whose moves scale themselves through {@link #of}. */
+    private static final java.util.Set<String> LISTED = new java.util.TreeSet<>();
     private static final Map<EntityType<?>, Float> DEFAULT_ATTACK = new IdentityHashMap<>();
     private static int own;
     private static LivingEntity rawVictim;
@@ -56,6 +58,17 @@ public final class BossScale {
     /** A boss whose fixed moves follow its attack damage; {@code ref} 0 uses its mod's default attack. */
     public static void register(String id, float ref, Moves moves) {
         SPECS.put(new ResourceLocation(id), new Spec(ref, moves));
+        LISTED.add(id);
+    }
+
+    /** A boss of ours whose moves call {@link #of} themselves: given a strength setting. */
+    public static void listed(String id) {
+        LISTED.add(id);
+    }
+
+    /** Every boss with a strength setting, by entity id. */
+    public static java.util.Set<String> listed() {
+        return java.util.Collections.unmodifiableSet(LISTED);
     }
 
     /** Every blow it deals that is not projectile-typed is one of its fixed moves (it has no attack-damage moves), none with a health share. */
@@ -87,15 +100,17 @@ public final class BossScale {
     }
 
     /**
-     * How many times its written numbers a boss's fixed moves land for: its live attack damage over {@code ref} (0: its mod's default attack).
-     * Never under 1, so a boss the pack has no entry for hits as its mod wrote it.
+     * How many times its written numbers a boss's fixed moves land for: its live attack damage over {@code ref} (0: its mod's default
+     * attack), never under 1 (a boss the pack has no entry for hits as its mod wrote it), times its strength ({@link BossStrength}).
      */
     public static float of(LivingEntity boss, float ref) {
+        float k = (float) BossStrength.get(String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(boss.getType())));
         AttributeInstance a = boss.getAttribute(Attributes.ATTACK_DAMAGE);
-        if (a == null) return 1F;
+        if (a == null) return k;
         if (ref <= 0F) ref = defaultAttack(boss.getType(), (float) a.getBaseValue());
-        return ref <= 0F ? 1F : Math.max(1F, (float) a.getValue() / ref);
+        return ref <= 0F ? k : Math.max(1F, (float) a.getValue() / ref) * k;
     }
+
 
     /** {@link #of(LivingEntity, float)} against its mod's default attack. */
     public static float of(LivingEntity boss) {
@@ -137,7 +152,7 @@ public final class BossScale {
         if (Float.isNaN(share)) return;
         share = Math.min(Math.max(share, 0F), r);
         float k = of(boss, spec.ref);
-        if (k <= 1F) return;
+        if (k == 1F) return;
         event.setAmount(event.getAmount() * ((r - share) * k + share) / r);
     }
 

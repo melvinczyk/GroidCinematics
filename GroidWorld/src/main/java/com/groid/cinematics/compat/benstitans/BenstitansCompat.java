@@ -12,6 +12,7 @@ public final class BenstitansCompat {
     public static void init() {
         MinecraftForge.EVENT_BUS.register(DagonBoss.class);
         MinecraftForge.EVENT_BUS.register(DagonAttacks.class);
+        com.groid.cinematics.boss.BossScale.listed("benstitans:dagonzilla");   // its titan stomps scale themselves (Titans)
         // Evolved's grab (5 a tick, 60), slam (60), beam (30, struck again as our titan_beam while it fires) and pulses (5, 10) are written numbers;
         // its scratches and tail are its attack damage. Our pillars scale themselves (DagonAttacks.hit).
         com.groid.cinematics.boss.BossScale.Moves moves = com.groid.cinematics.boss.BossScale.table(5F, 0F, 10F, 0F, 30F, 0F, 60F, 0F);

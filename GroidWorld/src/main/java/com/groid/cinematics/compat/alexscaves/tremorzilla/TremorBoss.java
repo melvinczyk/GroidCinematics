@@ -104,11 +104,11 @@ public final class TremorBoss {
     static final float REF_ATTACK = 30F;
 
     /**
-     * How many times its written numbers a blow of ours lands for: its live attack damage (the pack's datapack, Auto Leveling, Ultra's +50%) over
-     * Alex's Caves' 30. Never under 1, so a Tremorzilla the pack has no entry for hits as it did.
+     * How many times its written numbers a blow of ours lands for: its attack damage (the pack's datapack, its level, Ultra's +50%) over
+     * Alex's Caves' 30, never under 1, times its strength setting ({@code BossScale.of}).
      */
     static float hit(TremorzillaEntity m) {
-        return Math.max(1F, (float) m.getAttributeValue(Attributes.ATTACK_DAMAGE) / REF_ATTACK);
+        return com.groid.cinematics.boss.BossScale.of(m, REF_ATTACK);
     }
 
     public static float scale() {

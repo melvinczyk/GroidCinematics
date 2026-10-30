@@ -1160,7 +1160,7 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-30	0
+31	0
 1	0+$
 1	0.44
 1	0.5 -60 -22
@@ -1216,10 +1216,12 @@
 1	0c4f1d0e-0000-4000-8000-00000000000a
 1	0f6b2b8e-4c51-4e7a-9a1d-6d2f3c8e5a41
 9	1
+1	1 = as that rule gives, 0.5 = half. In game: /groid config > Boss fights > Boss move strength.
+1	1.0
 2	1.6.1
 1	1.7.1
 3	10
-1	100
+2	100
 2	1000000
 2	1000000000
 1	10_far
@@ -1782,7 +1784,9 @@
 2	Boss cutscenes
 1	Boss cutscenes and the voices in the fights.
 7	Boss fights
+1	Boss fights > Boss move strength
 1	Boss fights > Damage caps > 
+1	Boss move strength
 1	Boss: 
 3	Bosses
 1	Bosses are out of my league. I won't mark that one.
@@ -2781,6 +2785,8 @@
 1	How far from the boss and from where the fight started (or in another dimension) a player counts as gone.
 1	How fast the Wisp warms to a player: scales every gain in regard from kindness (treats, thanks, praise, love, sorries). 1 = the old fast rate, 0.5 = default, 0 = never warms. Also scales the hourly cap (10 x this).
 1	How hard each armor and weapon move hits.
+1	How hard each boss's written-number moves land, times the factor from its live attack damage. 
+1	How hard this boss's written-number moves land (its moves that are not its attack damage): times its attack as the pack's datapack sets it 
 1	How long a Soul Rider's hound hunts before it gives up.
 1	How long the invulnerability window is, in ticks (20 ticks = 1 second). 20 = the boss can lose at most Max per window in any one second.
 1	How much larger Dagonzilla (Ben's Titans) is drawn and collides than its own mod makes it (its legs, tail and stride with it). Bigger than the boss Tremorzilla.
@@ -3465,7 +3471,7 @@
 1	No seal stands.
 1	No sleep. I just dim a little. Don't tell anyone.
 1	No solo yet
-1	No such boss
+2	No such boss
 1	No such boss in the caps
 1	No such move
 1	No such move, or no one in range of him.
@@ -3502,6 +3508,7 @@
 1	Not a single one. No 
 1	Not a soul. Well. Me.
 1	Not allowed here
+1	Not allowed here (0 to 100)
 1	Not allowed here (0 to 1000000000)
 1	Not allowed here (1 to 12000)
 1	Not an entity id (like mod:boss_name)
@@ -3940,7 +3947,7 @@
 1	Sandworm (Sirok)
 1	Sandworm helm
 1	Save it. I'm still admiring the other one.
-3	Saved
+4	Saved
 1	Say 
 1	Say 'wisp' if you need me.
 1	Say 'wisp, help' for the short tour.
@@ -5156,6 +5163,8 @@
 1	[azazel] trial over
 1	[azazel] {} came into the trial: chained, to be tried
 1	[azazel] {}'s gem copy takes up {} (held {}), off hand {}
+1	[bossdmg] {} could not be read ({}): every boss at 1
+1	[bossdmg] {} could not be written: {}
 7	[bosses] 
 1	[bosses] abandoned 
 1	[bosses] auto fix is 
@@ -5301,7 +5310,7 @@
 1	[cine] true azazel wakes at {}
 1	[cine] {} could not be read ({}): moves keep their written numbers
 1	[cine] {} could not be written: {}
-2	[cine] {} set {} = {}
+3	[cine] {} set {} = {}
 1	[cine] {} unhit for {} min: reset at {}
 1	[cult] HolyHell's Cherub has no wave_level: the Veilkeeper may call waves when struck
 1	[cult] a raid sets out from the altar at {} on {}
@@ -5558,7 +5567,7 @@
 1	_green
 1	_happy
 3	_helmet
-2	_help
+3	_help
 1	_hold_fp.png
 1	_hold_front.png
 1	_hold_side.png
@@ -5751,7 +5760,7 @@
 1	alexscaves:tectonic_shard|minecraft:magma_block
 2	alexscaves:tephra_hit
 4	alexscaves:tephra_whistle
-3	alexscaves:tremorzilla
+4	alexscaves:tremorzilla
 1	alexscaves:tremorzilla_
 1	alexscaves:tremorzilla_beam_end
 1	alexscaves:tremorzilla_beam_loop
@@ -6402,7 +6411,7 @@
 5	bell_ringer
 1	below
 15	benstitans
-3	benstitans:dagonzilla
+4	benstitans:dagonzilla
 1	benstitans:dagonzilla_charge_almost_complete
 1	benstitans:dagonzilla_charge_normal
 2	benstitans:dagonzilla_evolved
@@ -6577,7 +6586,8 @@
 1	boss_time
 1	boss_untracked
 1	boss_weapon
-24	bosses
+1	bossdmg.
+27	bosses
 1	bosses beaten
 1	bosses defeated
 1	bosses i have beaten
@@ -9086,6 +9096,7 @@
 1	groidcine_helvar_thrones
 1	groidcine_nointro
 59	groidcinematics
+1	groidcinematics-bossdamage.json
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
 9	groidcinematics:
@@ -9112,7 +9123,7 @@
 3	groidcinematics:mutant_soul_skeleton
 3	groidcinematics:mutant_soul_zombie
 2	groidcinematics:occultore
-7	groidcinematics:paimon
+8	groidcinematics:paimon
 1	groidcinematics:paimon.beam
 1	groidcinematics:paimon.beam_charge
 1	groidcinematics:paimon.blade_draw
@@ -11828,6 +11839,7 @@
 1	outpost
 5	over
 1	over here
+1	over its mod's own attack, times this. 1 = that rule, 0.5 = half, 2 = double. A share of the victim's health is never changed.
 1	overgrown_colossus
 2	overworld
 2	own
