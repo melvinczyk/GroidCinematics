@@ -315,13 +315,6 @@ public final class HelvarFxDraw {
         dome(b, ps, o, o, r * (0.7 + 1.4 * ease(t / 6F)), 0.9F * blast);
         flat(b, SHOCK, ps, o, o.add(0, 0.08, 0), r * (1.0 + 2.6 * ease(k * 1.6F)), e.getId(), col(PALE, a * (1 - k)));
         sprite(b, LIGHT, ps, o, o.add(0, 0.4, 0), (float) (r * 1.3 * (1 - k)), 0, col(BLUE, 0.5F * a));
-        // the souls it carries up, swooping round it
-        for (int i = 0; i < 5; i++) {
-            float y = (float) ((t * 0.32 + i * 0.9) % Math.max(1, h));
-            double ang = t * 0.35 + i * 1.257;
-            Vec3 p = o.add(Math.cos(ang) * r * 0.55, y, Math.sin(ang) * r * 0.55);
-            sprite(b, i % 2 == 0 ? FACES[(e.getId() + i) % FACES.length] : loop(SWOOP, t, 0.9F, i), ps, o, p, 0.42F, (float) ang, col(PALE, a * 0.95F));
-        }
     }
 
     /** A ring of soul fire rolling out along the floor, at the speed the blow behind it strikes (1.5 + 0.9 a tick): a wall of soul-light to jump. */
@@ -526,16 +519,11 @@ public final class HelvarFxDraw {
         VertexConsumer g = glow(b);
         Draw.ring(g, ps, o, o.add(0, 0.06, 0), r * 0.82, r, 96, col(BLUE, a * 0.25F), col(HOT, a));
         Draw.ring(g, ps, o, o.add(0, 0.06, 0), r, r + 0.9, 96, col(HOT, a), 0);
-        flat(b, SHOCK_L, ps, o, o.add(0, 0.08, 0), r * 1.15, 0, col(PALE, a));
-        crest(b, ps, o, o.add(0, 0.02, 0), r, 3.2 * a + 0.3, a, age);
-        dome(b, ps, o, o, (worn ? 3 : reach * 0.9) * ease(k * 3), a * glare);
+        flat(b, SHOCK_L, ps, o, o.add(0, 0.08, 0), r * 1.15, 0, col(BLUE, 0.6F * a));
+        crest(b, ps, o, o.add(0, 0.02, 0), r, 2.4 * a + 0.3, 0.75F * a, age);
+        dome(b, ps, o, o, (worn ? 2.5 : reach * 0.45) * ease(k * 3), 0.6F * a * glare);
         sprite(b, LIGHT, ps, o, core, (worn ? 2.5F : reach * 1.4F) * (1 - 0.6F * k), 0, col(HOT, a * glare));
         sprite(b, IMPACT, ps, o, core, (worn ? 3.5F : reach * 1.2F) * ease(k * 2), 0, col(BLUE, a * glare));
-        for (int i = 0; i < 16; i++) {
-            double ang = i * Math.PI / 8;
-            double d = reach * 1.1 * ease(k);
-            sprite(b, FACES[i % FACES.length], ps, o, core.add(Math.cos(ang) * d, Math.sin(i) * 1.2 * k, Math.sin(ang) * d), 0.7F, (float) ang, col(PALE, a));
-        }
     }
 
     // ------------------------------------------------------------------ what holds you, and what holds him
@@ -622,22 +610,24 @@ public final class HelvarFxDraw {
         for (int i = 0; i < 6; i++) {
             float s = (t * 0.06F + i / 6F) % 1F;
             double ang = i * 1.05 + t * 0.1;
-            Vec3 p = c.add(Math.cos(ang) * r * 0.6, (up ? s : 1 - s) * 2.6, Math.sin(ang) * r * 0.6);
-            sprite(b, FACES[i % FACES.length], ps, o, p, 0.38F, 0, col(PALE, a * Mth.sin(s * Mth.PI)));
+            Vec3 p = c.add(Math.cos(ang) * r * 0.6, (up ? s : 1 - s) * 2.2, Math.sin(ang) * r * 0.6);
+            upright(b, loop(FLAMES, t, 0.9F, i), ps, o, p, 0.45, 0.6, col(BLUE, a * Mth.sin(s * Mth.PI)));
         }
     }
 
-    /** A burst: a candle snuffed, a banner fallen, his hold broken. Light, a ring, souls flung out. */
+    /** A burst: a candle snuffed, a banner fallen, his hold broken. Light, the Knight's impulse, a ring, his flame flung out. */
     private static void burst(SoulFx e, MultiBufferSource b, PoseStack ps, Vec3 o, float t) {
         float life = e.life(), k = t / life, a = 1F - k, r = e.radius();
-        sprite(b, LIGHT, ps, o, o, r * 2F * (1 - 0.5F * k), 0, col(HOT, a));
-        sprite(b, at(RINGS, k), ps, o, o, r * (0.6F + 1.4F * ease(k)), 0, col(BLUE, a));
-        for (int i = 0; i < 8; i++) {
-            double ang = i * Math.PI / 4 + e.getId();
-            Vec3 p = o.add(Math.cos(ang) * r * 1.6 * ease(k), Math.sin(i * 1.3) * 0.6 * k + 0.4 * k, Math.sin(ang) * r * 1.6 * ease(k));
-            sprite(b, FACES[i % FACES.length], ps, o, p, 0.4F, (float) ang, col(PALE, a));
+        sprite(b, LIGHT, ps, o, o, r * 1.6F * (1 - 0.5F * k), 0, col(HadeanFx.mix(BLUE, HOT, 0.4F), a * 0.8F));
+        sprite(b, at(IMPULSE, k), ps, o, o, r * 2.2F, e.getId(), col(BLUE, a));
+        sprite(b, at(RINGS, k), ps, o, o, r * (0.6F + 1.4F * ease(k)), 0, col(BLUE, a * 0.8F));
+        for (int i = 0; i < 6; i++) {
+            double ang = i * Math.PI / 3 + e.getId();
+            Vec3 p = o.add(Math.cos(ang) * r * 1.3 * ease(k), 0.3 * k, Math.sin(ang) * r * 1.3 * ease(k));
+            sprite(b, at(FLAMES, k), ps, o, p, 0.45F * r * a + 0.1F, 0, col(BLUE, a));
         }
     }
+
 
     /**
      * One of his dead climbing out (it rises through the floor itself: army/Rising; {@code param} the climb's length, 0 a moment's burst):

@@ -78,7 +78,7 @@ public final class HelvarCommands {
         // the pack's opening: its own Helvar, made for the scene and removed after (no Helvar needs to exist)
         // dev: one of his fight's moves now (start: phase 0 without the intro; second: his second life)
         var fight = Commands.literal("fight");
-        for (String m : new String[]{"start", "second", "echo", "half", "open", "souls", "kept", "candles", "candlefall", "pillars", "banners", "muster", "legion", "clerk", "grab", "grasp", "sink", "phantom", "rings", "nova", "shockwave", "fissure", "blades", "lance", "status"})
+        for (String m : new String[]{"start", "second", "echo", "half", "open", "souls", "kept", "candles", "candlefall", "pillars", "banners", "muster", "legion", "clerk", "grab", "grasp", "sink", "phantom", "rings", "echoes", "halo", "judgement", "nova", "shockwave", "fissure", "blades", "lance", "status"})
             fight.then(Commands.literal(m).executes(ctx -> fight(ctx.getSource(), m)));
         h.then(fight);
         h.then(Commands.literal("farewell").executes(ctx -> {

@@ -23,6 +23,8 @@ final class HelvarFxShots {
             AutoShot.cmd(p, "gamemode survival");
             AutoShot.cmd(p, "groid helvar fight start");
             AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
+            // his soul theft ignores Resistance: a deep well of health instead, filled before every move
+            AutoShot.cmd(p, "attribute @s minecraft:generic.max_health base set 1024");
             AutoShot.cmd(p, "effect give @s minecraft:night_vision 100000 0 true");
             AutoShot.cmd(p, "wisp off");                       // no Wisp in the frames
             AutoShot.cmd(p, "kill @e[tag=fxcam]");
@@ -55,6 +57,9 @@ final class HelvarFxShots {
         move("blades", 9, 10, 4, 10, 14, 18, 22, 28);
         move("lance", 7, 9, 2, 6, 9, 12, 18);
         move("haunt", 9, 10, 8, 16, 26, 40, 56, 72);
+        move("echoes", 9, 10, 2, 6, 10, 16, 22, 25, 30, 40);
+        move("halo", 10, 11, 6, 14, 18, 22, 28, 34, 44, 52);
+        move("judgement", 10, 12, 8, 20, 27, 31, 36, 38, 42, 50);
     }
 
     /** One move: the player put {@code ahead} blocks in front of him, the watcher {@code side} blocks off their line, then a frame at each tick. */
@@ -63,7 +68,7 @@ final class HelvarFxShots {
         AutoShot.step((mc, p) -> {
             Vec3 at = HelvarShots.at;
             if (at == null) return true;
-            AutoShot.cmd(p, "effect give @s minecraft:instant_health 1 9 true");
+            p.setHealth(p.getMaxHealth());
             // he is put back on his dais (he walks after the player between moves), the player out in front of it facing him; the watcher off
             // to the side and above, looking at the ground between them
             Vec3 h = at;

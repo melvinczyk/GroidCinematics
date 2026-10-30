@@ -42,7 +42,7 @@ public final class SoulFxParticles {
 
     private static ParticleOptions type(String id) {
         return TYPES.computeIfAbsent(id, k -> ForgeRegistries.PARTICLE_TYPES.getValue(new ResourceLocation(k)) instanceof SimpleParticleType s ? s
-                : k.contains("smoke") || k.contains("cloud") || k.contains("dust") || k.contains("impact") ? ParticleTypes.SOUL : ParticleTypes.SOUL_FIRE_FLAME);
+                : k.contains("smoke") || k.contains("cloud") || k.contains("dust") || k.contains("impact") ? ParticleTypes.SMOKE : ParticleTypes.SOUL_FIRE_FLAME);
     }
 
     static void put(ClientLevel level, String id, Vec3 p, Vec3 v) {
@@ -109,7 +109,6 @@ public final class SoulFxParticles {
                     put(level, IMPACT, o.add(0, 0.2, 0), Vec3.ZERO);
                 }
                 if (t < 10) jet(level, o, r * 0.45, 7, 0.75 + param * 0.05, rnd);
-                if (t < 14 && t % 2 == 0) put(level, SOUL, o.add(0, 0.5 + rnd.nextDouble() * param * 0.6, 0), new Vec3(0, 0.12, 0));
             }
             case SoulFx.WAVE -> {
                 if (t > param + 1) return;
@@ -180,14 +179,14 @@ public final class SoulFxParticles {
                     for (int i = 0; i < 3; i++) {
                         double a = rnd.nextDouble() * Math.PI * 2, d = r * (0.6 + rnd.nextDouble() * 0.5);
                         Vec3 p = o.add(Math.cos(a) * d, 0.3 + rnd.nextDouble() * 3, Math.sin(a) * d);
-                        put(level, i == 0 ? SOUL : FLAME, p, o.add(0, 2.4, 0).subtract(p).scale(0.05));
+                        put(level, i == 0 ? EMBER : FLAME, p, o.add(0, 2.4, 0).subtract(p).scale(0.05));
                     }
                 } else if (t == wind) {
                     crumbs(level, o, r * 0.8, 40, 0.6, rnd);
                     dustRing(level, o, 1.5, 48, 0.7, rnd);
                     for (int i = 0; i < 40; i++) {
                         double a = i * Math.PI * 2 / 40;
-                        put(level, i % 2 == 0 ? FLAME : SOUL_FLIP, o.add(0, 1 + rnd.nextDouble() * 2, 0), new Vec3(Math.cos(a), 0.05, Math.sin(a)).scale(0.55 + rnd.nextDouble() * 0.3));
+                        put(level, i % 2 == 0 ? FLAME : SOUL_SMOKE, o.add(0, 1 + rnd.nextDouble() * 2, 0), new Vec3(Math.cos(a), 0.05, Math.sin(a)).scale(0.55 + rnd.nextDouble() * 0.3));
                     }
                     put(level, IMPACT, o.add(0, 0.3, 0), Vec3.ZERO);
                 }
@@ -204,7 +203,7 @@ public final class SoulFxParticles {
                 if (t != 0) return;
                 for (int i = 0; i < 10; i++) {
                     double a = i * Math.PI / 5;
-                    put(level, i % 2 == 0 ? SOUL_FLIP : FLAME, o, new Vec3(Math.cos(a) * 0.25, 0.05 + rnd.nextDouble() * 0.15, Math.sin(a) * 0.25).scale(r));
+                    put(level, i % 2 == 0 ? EMBER : FLAME, o, new Vec3(Math.cos(a) * 0.25, 0.05 + rnd.nextDouble() * 0.15, Math.sin(a) * 0.25).scale(r));
                 }
             }
             case SoulFx.RISE -> {
@@ -219,7 +218,7 @@ public final class SoulFxParticles {
                     jet(level, o, r * 0.45, 2, 0.3, rnd);
                     if (t % 3 == 0) put(level, DUST, o.add((rnd.nextDouble() - 0.5) * r, 0.1, (rnd.nextDouble() - 0.5) * r), new Vec3(0, 0.02, 0));
                 }
-                if (t == climb) put(level, SOUL_CLOUD, o.add(0, 0.4, 0), new Vec3(0, 0.05, 0));
+                if (t == climb) put(level, SOUL_SMOKE, o.add(0, 0.4, 0), new Vec3(0, 0.05, 0));
             }
             default -> {}
         }

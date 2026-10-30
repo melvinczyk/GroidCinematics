@@ -24,6 +24,12 @@ public final class Rising {
     public static final int TICKS = 18;
     private static final double DEPTH = 1.05;
 
+    /** A body that climbs out by itself (its own rise animation, a Kept's): only the floor bursts round it, for as long as it climbs. */
+    public interface Climber {
+        /** Ticks of its own climb still to come (0: it is not climbing). */
+        int riseTicks();
+    }
+
     private record Climb(Vec3 to, double depth, int ticks, boolean ai, boolean gravity, boolean physics) {}
 
     private static final Map<Entity, Climb> CLIMBING = new WeakHashMap<>();
@@ -38,6 +44,11 @@ public final class Rising {
 
     public static void up(ServerLevel level, Entity e, int ticks) {
         Vec3 to = e.position();
+        if (e instanceof Climber c && c.riseTicks() > 0) {
+            // its own animation brings it up out of the floor (the Kept claw out over most of it): the floor only bursts
+            SoulFx.spawn(level, SoulFx.RISE, to, c.riseTicks() + 12, Math.max(0.8F, e.getBbWidth()), c.riseTicks() * 0.6F, 0);
+            return;
+        }
         double depth = Math.max(1.0, e.getBbHeight() * DEPTH);
         boolean ai = e instanceof Mob m && !m.isNoAi();
         if (e instanceof Mob m) m.setNoAi(true);
