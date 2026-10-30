@@ -273,14 +273,14 @@ public final class HelvarAttacks {
         at(h, level.getGameTime() + 1, () -> fly(level, h, fx, next, dir, dmg, step + 1));
     }
 
-    /** His thrust runs on as a spectral lance: the line ahead of him, shown for a breath, then struck through. */
+    /** His thrust runs on as a spectral lance: the line ahead of him, shown along the floor for {@link SoulFx#LANCE_WIND} ticks, then struck through. */
     static void lance(ServerLevel level, UnderworldKnightEntity h, float dmg) {
         Vec3 fwd = Vec3.directionFromRotation(0, h.getYRot());
         Vec3 from = h.position().add(0, 1.6, 0);
         double len = 1.5;
         while (len < 18 && level.getBlockState(BlockPos.containing(from.add(fwd.scale(len + 0.5)))).getCollisionShape(level, BlockPos.containing(from.add(fwd.scale(len + 0.5)))).isEmpty()) len += 0.5;
-        SoulFx.spawn(level, SoulFx.LANCE, from, 18, 1, (float) len, h.getYRot());
-        at(h, level.getGameTime() + 8, () -> {
+        SoulFx.spawn(level, SoulFx.LANCE, from, SoulFx.LANCE_WIND + 10, SoulFx.LANCE_WIND, (float) len, h.getYRot());
+        at(h, level.getGameTime() + SoulFx.LANCE_WIND, () -> {
             Set<UUID> hit = new HashSet<>();
             level.playSound(null, h.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_3, SoundSource.HOSTILE, 1.6F, 0.6F);
             for (double k = 1.5; k <= 18; k += 0.5) {

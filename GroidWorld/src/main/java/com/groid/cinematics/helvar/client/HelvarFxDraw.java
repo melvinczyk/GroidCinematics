@@ -424,7 +424,7 @@ public final class HelvarFxDraw {
     }
 
     /**
-     * His thrust run on as a lance: the line it will take burnt along the floor and dashed in the air for a breath ({@code 8} ticks), then a
+     * His thrust run on as a lance: the line it will take burnt along the floor and dashed in the air for its wind ({@code radius} ticks), then a
      * ghost of his sword, huge, driven through it, rings shed along it.
      */
     private static void lance(SoulFx e, MultiBufferSource b, PoseStack ps, Vec3 o, float t) {
@@ -432,8 +432,9 @@ public final class HelvarFxDraw {
         Vec3 fwd = Vec3.directionFromRotation(0, e.aim());
         Vec3 end = o.add(fwd.scale(len));
         Vec3 floor0 = o.add(0, -1.52, 0), floor1 = end.add(0, -1.52, 0);
-        if (t < 8) {
-            float a = 0.35F + 0.35F * Mth.sin(t * 1.5F), in = ease(t / 4F);
+        int wind = Math.max(1, Math.round(e.radius()));
+        if (t < wind) {
+            float a = 0.35F + 0.35F * Mth.sin(t * 1.5F), in = ease(t / 5F);
             Draw.strip(glow(b), ps, o, floor0, floor0.lerp(floor1, in), 1.9, col(BLUE, 0.45F), 0);
             Draw.strip(glow(b), ps, o, floor0, floor0.lerp(floor1, in), 0.5, col(HOT, 0.6F), 0);
             for (int i = 0; i < 12; i++) {
@@ -441,10 +442,10 @@ public final class HelvarFxDraw {
                 Vec3 p0 = o.lerp(end, i / 12.0), p1 = o.lerp(end, (i + 0.6) / 12.0);
                 Draw.strip(glow(b), ps, o, p0, p1, 0.25, col(BLUE, a), 0);
             }
-            sprite(b, GLOW, ps, o, o, 0.8F + t * 0.12F, 0, col(BLUE, 0.6F));
+            sprite(b, GLOW, ps, o, o, 0.8F + t * 0.1F, 0, col(BLUE, 0.6F));
             return;
         }
-        float age = t - 8, k = age / Math.max(1, life - 8), a = 1F - k;
+        float age = t - wind, k = age / Math.max(1, life - wind), a = 1F - k;
         Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         Vec3 side = fwd.cross(cam.subtract(o.lerp(end, 0.5)));
         side = side.lengthSqr() < 1e-6 ? new Vec3(0, 1, 0) : side.normalize();

@@ -232,7 +232,7 @@ public final class HelvarSwordArt extends WeaponArt {
         Vec3 dir = fwd;
         float yaw = p.getYRot();
         Powers.at(p, 8, () -> {
-            SoulFx.spawn(level, SoulFx.LANCE, from, 18, 1, (float) reach, yaw);
+            SoulFx.spawn(level, SoulFx.LANCE, from, 14, 4, (float) reach, yaw);      // struck through 4 ticks on, as it hits
             p.setDeltaMovement(p.getDeltaMovement().add(dir.multiply(0.6, 0, 0.6)));
             p.hurtMarked = true;
         });

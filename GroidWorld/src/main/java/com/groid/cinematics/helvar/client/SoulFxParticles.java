@@ -164,7 +164,7 @@ public final class SoulFxParticles {
             }
             case SoulFx.LANCE -> {
                 Vec3 fwd = Vec3.directionFromRotation(0, e.aim());
-                if (t == 8) {
+                if (t == Math.max(1, Math.round(r))) {
                     for (double d = 0.5; d < param; d += 0.6)
                         put(level, d % 1.2 < 0.6 ? FLAME : EMBER, o.add(fwd.scale(d)).add((rnd.nextDouble() - 0.5) * 0.5, (rnd.nextDouble() - 0.5) * 0.5, (rnd.nextDouble() - 0.5) * 0.5),
                                 fwd.scale(0.25 + rnd.nextDouble() * 0.2));
