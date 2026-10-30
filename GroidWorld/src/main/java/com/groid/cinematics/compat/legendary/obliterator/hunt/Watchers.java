@@ -29,7 +29,7 @@ import java.util.UUID;
 
 /**
  * <b>Watchers</b>: Wandering Eyes (the Space Station's own scouts), the Obliterator's eyes in every world once the Dragon is dead. One comes out
- * of nothing near a player (often in the End, now and then anywhere else, day or night), drifts in to look, and blinks out after a while. One that
+ * of nothing near a player (often in the End, rarely anywhere else, day or night), drifts in to look, and blinks out after a while. One that
  * keeps a player in sight (at most {@code huntSight} blocks, a clear line) for {@code huntScanSeconds} puts a {@link Mark} on them, then drifts off.
  * Break the line or go unseen and the scan falls back; <b>kill any Wandering Eye</b> and the Mark goes down by one.
  */
@@ -87,7 +87,7 @@ public final class Watchers {
             chance = 0.05;                                                 // about one every 20 s, up to three: its own sea
             cap = 3;
         } else {
-            chance = level.dimension() == Level.OVERWORLD && !level.isDay() ? 0.008 : 0.005;   // one every two to three minutes
+            chance = level.dimension() == Level.OVERWORLD && !level.isDay() ? 0.0025 : 0.0015;   // one every seven to eleven minutes
             cap = 1;
         }
         if (Mark.get(p) >= Mark.MAX || eyesAround(level, p, 110).size() >= cap || level.random.nextDouble() > chance) return;
