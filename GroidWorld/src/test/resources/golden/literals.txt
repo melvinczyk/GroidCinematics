@@ -1097,7 +1097,7 @@
 1	.walk
 1	.wav
 1	.zip
-20	/
+21	/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/assets/
 1	/assets/groidcinematics/animations/dragon_extra.json
@@ -2191,7 +2191,7 @@
 1	GroidBrands
 1	GroidCallingBoss
 1	GroidCallingSite
-28	GroidCamp
+29	GroidCamp
 2	GroidCaptive
 1	GroidCaravan
 1	GroidCaravanSlot
@@ -4933,6 +4933,7 @@
 1	[autoshot] fight {} +{}: health {}
 1	[autoshot] flat ground at {} (unevenness {})
 1	[autoshot] form after turn: {}
+1	[autoshot] fx {} +{}
 1	[autoshot] given {} {} {}
 1	[autoshot] hadean filmed
 1	[autoshot] harbinger boot filmed
@@ -5225,6 +5226,10 @@
 1	[fixtest] {}
 1	[forge] the champion cannot be drawn with the player renderer; drawing the plain body
 1	[heard] '%s' as %s %s (%s) regard %.1f
+1	[helvar] clean texture {}: {}
+1	[helvar] phantom sword: {}
+1	[helvar] phantom sword: {} quads, blade {} blocks
+1	[helvar] {} sprites cleaned
 1	[helvardmg] {}
 1	[hunt] Alpha laser beam entity {} added: {}
 1	[hunt] Alpha laser: no beam entity ({})
@@ -5986,6 +5991,7 @@
 4	attribute 
 3	attribute @s minecraft:generic.max_health base set 1000
 1	attribute @s minecraft:generic.max_health base set 1000000
+1	attribute @s minecraft:generic.max_health base set 1024
 3	attribute @s minecraft:generic.max_health base set 20
 1	attribute @s minecraft:generic.max_health base set 200
 1	attribute @s minecraft:generic.max_health base set 400
@@ -6169,7 +6175,7 @@
 1	bannerEscortSeconds
 1	bannerHealthBonus
 1	bannerNetherMultiplier
-7	banners
+8	banners
 1	banshee
 1	banter
 2	bar.groidcinematics.calling
@@ -6359,7 +6365,7 @@
 1	blackstone
 5	blade
 3	blade_draw
-8	blades
+9	blades
 9	blast
 1	blast_protection
 1	blazing_edict
@@ -6376,7 +6382,7 @@
 1	block/blackstone_axon.png
 1	block/blackstone_column.png
 1	block/crimson_honey_block_side.png
-43	block_factorys_bosses
+44	block_factorys_bosses
 2	block_factorys_bosses:
 1	block_factorys_bosses:anchor|minecraft:anvil
 1	block_factorys_bosses:dagger|minecraft:echo_shard
@@ -6388,6 +6394,8 @@
 1	block_factorys_bosses:entity.knight.jumpspin_3
 1	block_factorys_bosses:entity.knight.thrust
 1	block_factorys_bosses:infernal_dragon
+1	block_factorys_bosses:knight_smoke_impact_1
+1	block_factorys_bosses:knight_smoke_impact_2
 4	block_factorys_bosses:knight_sword
 1	block_factorys_bosses:knight_sword#0
 1	block_factorys_bosses:knight_sword#1
@@ -6396,8 +6404,13 @@
 1	block_factorys_bosses:large_sword|minecraft:blaze_powder
 2	block_factorys_bosses:pile_of_bones
 1	block_factorys_bosses:sandworm
+1	block_factorys_bosses:soul
+1	block_factorys_bosses:soul_cloud
+1	block_factorys_bosses:soul_flip
 6	block_factorys_bosses:soul_knight_wither_skeleton
 2	block_factorys_bosses:soul_skeleton
+2	block_factorys_bosses:soul_smoke
+1	block_factorys_bosses:soul_trail
 5	block_factorys_bosses:underworld_knight
 1	blocking
 9	blocks
@@ -6687,8 +6700,8 @@
 1	cancel timer
 1	candies
 3	candle
-5	candlefall
-4	candles
+6	candlefall
+5	candles
 1	candy
 1	cannot
 1	cannt
@@ -6815,7 +6828,7 @@
 3	chariot
 1	chariot_dead
 1	chariot_dead = 
-21	charred
+22	charred
 3	charred_knight
 3	charred_revenant
 2	chase
@@ -6976,6 +6989,7 @@
 1	cine_helvar_bfb_%02d.png
 1	cine_helvarecho_
 1	cine_helvarfight_%02d_%s_%03d.png
+1	cine_helvarfx_%02d_%s_%03d.png
 1	cine_leviathan_look_
 1	cine_obl_look_
 1	cine_obl_s
@@ -6988,6 +7002,7 @@
 1	clawdian
 1	clay_ball
 1	clean
+1	clean/
 1	cleanse
 8	clear
 20	clear @s
@@ -6998,7 +7013,7 @@
 1	clear waypoint
 2	cleave
 1	cleaver
-17	clerk
+18	clerk
 1	clever wisp
 1	clip
 2	clips
@@ -7015,6 +7030,7 @@
 7	close
 1	close by
 2	closest
+1	cloud
 1	cloud_golem
 2	clown
 1	cls
@@ -7649,7 +7665,7 @@
 6	durationMs
 6	durationSeconds
 2	dusk
-2	dust
+3	dust
 1	dust_rise
 2	dx
 2	dy
@@ -7666,8 +7682,9 @@
 2	easing
 4	east
 6	eat
-11	echo
+12	echo
 1	echo:
+4	echoes
 1	ecsort
 1	ecto
 1	edges
@@ -7726,7 +7743,7 @@
 2	effect give @s minecraft:instant_health 1 9 true
 3	effect give @s minecraft:instant_health 5 20 true
 1	effect give @s minecraft:instant_health 5 4 true
-10	effect give @s minecraft:night_vision 100000 0 true
+11	effect give @s minecraft:night_vision 100000 0 true
 4	effect give @s minecraft:night_vision infinite 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
@@ -7735,7 +7752,7 @@
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
 1	effect give @s minecraft:resistance 100000 255 true
-56	effect give @s minecraft:resistance 100000 4 true
+57	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:resistance 600 4
 1	effect give @s minecraft:resistance 600 4 true
 2	effect give @s minecraft:saturation 100000 4 true
@@ -8204,7 +8221,7 @@
 1	fish bite sooner.
 1	fishing fish
 1	fishing_rod
-4	fissure
+5	fissure
 1	fissure_ring
 1	fist bump
 1	fitch
@@ -8343,6 +8360,7 @@
 1	fx_glow
 1	fx_obsidian
 1	fx_sigil
+1	fxcam
 2	fy
 2	fz
 2	g
@@ -8363,7 +8381,7 @@
 1	game
 65	gamemode creative
 22	gamemode spectator
-70	gamemode survival
+71	gamemode survival
 2	gamerule announceAdvancements false
 77	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
@@ -8372,7 +8390,7 @@
 1	gamerule logAdminCommands false
 3	gamerule mobGriefing false
 6	gamerule screenShake false
-29	gamerule sendCommandFeedback false
+30	gamerule sendCommandFeedback false
 5	gamerule sendCommandFeedback true
 2	gang
 3	gap
@@ -8392,7 +8410,7 @@
 2	gaze
 6	gear
 1	geburah
-12	geckolib
+13	geckolib
 1	gehinnom_guard
 3	gem
 1	gem_copy
@@ -8419,6 +8437,7 @@
 1	geo/armor/
 1	geo/entity/hand/chariot.geo.json
 1	geo/entity/royal_wagon.geo.json
+1	geo/fx/helvar_sword.geo.json
 1	geo/paimon.geo.json
 1	geo/weapon/helvar_sword.geo.json
 13	get
@@ -8609,7 +8628,7 @@
 1	gotta go
 1	gotta run
 1	gould
-17	grab
+18	grab
 1	grab again
 1	grab drops
 1	grab em
@@ -8629,7 +8648,7 @@
 2	grand_door
 1	grand_door_part
 1	granite
-13	grasp
+14	grasp
 1	grass
 1	grateful
 5	grave
@@ -8729,9 +8748,9 @@
 1	groid helvar face
 1	groid helvar fall
 1	groid helvar farewell
-1	groid helvar fight 
+2	groid helvar fight 
 1	groid helvar fight echo
-1	groid helvar fight start
+2	groid helvar fight start
 1	groid helvar fight status
 1	groid helvar final
 2	groid helvar heat 0
@@ -9133,7 +9152,7 @@
 5	half
 1	hall
 1	hallowed_relic
-3	halo
+7	halo
 1	halo_cast
 1	halp
 2	halt
@@ -9171,7 +9190,7 @@
 2	hate you
 1	hate your guts
 1	hate|dislike|mean|evil|bad|bad person|terrible|trash|the worst|dumb|stupid
-4	haunt
+5	haunt
 8	have
 1	have i beat
 1	have i beaten
@@ -9316,6 +9335,7 @@
 1	helvarfarewell
 1	helvarfight
 1	helvarfinal
+1	helvarfx
 1	helvarintro
 3	helvaropening
 1	helvarpaladin
@@ -9777,7 +9797,7 @@
 3	immortal_stage
 3	immortal_wake
 1	imo
-12	impact
+13	impact
 1	impaling
 2	imperial_halo_barrage
 1	impersonate
@@ -9976,6 +9996,7 @@
 2	joke
 1	journal
 1	journal_none
+4	judgement
 1	judgment
 1	juggernaut
 1	juggl
@@ -10044,6 +10065,7 @@
 3	kill
 3	kill 
 2	kill @e[name=\\"Herald of Helvar\\"]
+1	kill @e[tag=fxcam]
 1	kill @e[tag=groid_portrait]
 3	kill @e[type=
 1	kill @e[type=!minecraft:player,distance=..120]
@@ -10177,7 +10199,7 @@
 1	lag laggy
 1	lain.mods.cos.api.CosArmorAPI
 2	lame
-7	lance
+8	lance
 10	land
 1	landed
 1	landing
@@ -10259,7 +10281,7 @@
 3	legacy
 1	legacyTimes
 3	legend
-33	legendary_monsters
+34	legendary_monsters
 1	legendary_monsters:ancient_spike|minecraft:arrow
 14	legendary_monsters:annihilation_laser_charge
 4	legendary_monsters:annihilation_pursuer
@@ -10297,7 +10319,7 @@
 1	legendary_monsters:wandering_eye
 5	legendary_monsters:wandering_eye_ambient
 3	leggings
-4	legion
+5	legion
 28	legionary
 1	legs
 1	lel
@@ -10977,7 +10999,7 @@
 6	minecraft:skeleton
 5	minecraft:soul
 12	minecraft:soul_
-43	minecraft:soul_fire_flame
+44	minecraft:soul_fire_flame
 3	minecraft:spark_
 3	minecraft:stray
 4	minecraft:the_nether
@@ -11095,7 +11117,7 @@
 1	music.paimon.one
 1	music.paimon.two
 1	music_disc_cat
-8	muster
+9	muster
 12	mutant
 1	mutant_blaze
 1	mutant_creeper
@@ -11267,7 +11289,8 @@
 1	netherexp:banshee=2
 2	netherexp:gold_glimmer
 1	netherexp:red_smoke
-2	netherexp:small_soul_fire_flame
+3	netherexp:small_soul_fire_flame
+1	netherexp:soul_ember
 1	netherfused_gem
 4	netherite
 1	netherite monstrosity
@@ -11461,7 +11484,7 @@
 3	notify
 1	notifying
 2	notyet
-12	nova
+13	nova
 12	now
 1	now reset themselves
 1	nuclear_explosion_rumble
@@ -11599,7 +11622,7 @@
 1	op_why_new
 1	op_why_offence
 1	op_why_time
-8	open
+9	open
 1	open, sections 
 1	openHand
 2	openUntil
@@ -11810,7 +11833,7 @@
 1	petal
 1	petals
 2	ph
-6	phantom
+7	phantom
 1	phantom_cast
 2	phantom_procession
 3	phantoms
@@ -11869,7 +11892,7 @@
 1	pillager
 3	pillager_outpost
 4	pillar_latch
-5	pillars
+6	pillars
 1	pin
 1	pin this
 1	pin this spot
@@ -12321,7 +12344,7 @@
 1	ring_%d
 3	ringer
 2	ringerBack
-5	rings
+6	rings
 1	rip oof ugh f
 3	riposte
 1	riptide
@@ -12581,7 +12604,7 @@
 1	search
 1	search any mob...
 3	sec
-11	second
+12	second
 2	seconds
 3	secret
 1	secrets
@@ -12693,7 +12716,7 @@
 1	shit
 1	shitty
 5	shock
-4	shockwave
+6	shockwave
 1	shoes
 1	shoo
 2	shoot
@@ -12763,7 +12786,7 @@
 1	sing me a song
 1	singleSegment
 1	single_annihilation_laser_shoot
-5	sink
+6	sink
 2	siphon
 1	sir
 1	sirok_sandworm
@@ -12806,7 +12829,7 @@
 1	smell you later
 3	smite
 1	smithing_table
-9	smoke
+10	smoke
 1	smth
 1	snack
 2	snag
@@ -12901,6 +12924,7 @@
 7	soul_rider
 5	soul_rider_knight
 2	soul_sand
+1	soul_shockwave
 2	soul_soil
 1	soul_speed
 2	soul_strike
@@ -12915,7 +12939,7 @@
 3	soul_zombie
 4	soulfire
 1	soulrider
-5	souls
+6	souls
 1	soulsword
 2	sound
 1	sound like
@@ -13160,6 +13184,7 @@
 5	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
+1	summon armor_stand ~ ~ ~ {Marker:1b,Invisible:1b,NoGravity:1b,Tags:[\\"fxcam\\"],CustomName:'\\"fxcam\\"'}
 2	summon benstitans:dagonzilla 
 1	summon cataclysm:amethyst_crab 12 -60 8 {NoAI:1b}
 1	summon cataclysm:kobolediator 22 -60 -14 {NoAI:1b}
@@ -13444,7 +13469,7 @@
 1	textures/entity/hunt/hunt_alpha.png
 1	textures/entity/hunt/hunt_alpha_glow.png
 1	textures/entity/knight_boss
-1	textures/entity/knight_boss.png
+2	textures/entity/knight_boss.png
 1	textures/entity/knight_boss_emissive.png
 1	textures/entity/knight_boss_phase2.png
 1	textures/entity/paimon_gem.png
@@ -13802,12 +13827,15 @@
 2	tower_attack
 1	town
 4	tp 
+1	tp @e[tag=fxcam,limit=1] %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	tp @e[type=alexscaves:luxtructosaurus,limit=1] 
+1	tp @e[type=block_factorys_bosses:underworld_knight] %.2f %.2f %.2f
 1	tp @e[type=eeeabsmobs:nameless_guardian] 
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
 62	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
+1	tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
 1	tp @s -3.5 -57 18.5 facing entity 
@@ -14777,7 +14805,7 @@
 1	wisp my favourite food is pizza
 1	wisp my name is Nick
 1	wisp my nether coords
-3	wisp off
+4	wisp off
 1	wisp ping that
 1	wisp put all my junk in the chests
 1	wisp remember this spot as camp
