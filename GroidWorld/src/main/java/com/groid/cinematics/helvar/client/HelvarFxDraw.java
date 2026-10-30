@@ -38,9 +38,13 @@ public final class HelvarFxDraw {
 
     private HelvarFxDraw() {}
 
+    /** One of the Underworld Knight's sprites (its clean copy: {@link CleanTex}), or our flare without his mod. */
     private static ResourceLocation bfb(String path) {
-        return BFB ? new ResourceLocation("block_factorys_bosses", "textures/particle/" + path + ".png") : FLARE;
+        return BFB ? CleanTex.of(new ResourceLocation("block_factorys_bosses", "textures/particle/" + path + ".png")) : FLARE;
     }
+
+    /** Loads the class (its sprites' clean copies are named as it does). */
+    static void touch() {}
 
     private static ResourceLocation[] seq(String fmt, int from, int to) {
         ResourceLocation[] r = new ResourceLocation[to - from + 1];
@@ -476,7 +480,6 @@ public final class HelvarFxDraw {
                     c.subtract(across.scale(rr)).subtract(up.scale(rr)), c.add(across.scale(rr)).subtract(up.scale(rr)), col(PALE, a), 0, 0, 1, 1);
         }
         sprite(b, LIGHT, ps, o, end, 1.6F * a, 0, col(HOT, a));
-        sprite(b, at(IMPULSE, k), ps, o, end, 2.2F, 0, col(BLUE, a));
     }
 
     /** The nova: his seal across the whole blast, the hall's souls spiralling into him, his light swelling; then it breaks. {@code param}: the wind-up. */
@@ -619,7 +622,6 @@ public final class HelvarFxDraw {
     private static void burst(SoulFx e, MultiBufferSource b, PoseStack ps, Vec3 o, float t) {
         float life = e.life(), k = t / life, a = 1F - k, r = e.radius();
         sprite(b, LIGHT, ps, o, o, r * 1.6F * (1 - 0.5F * k), 0, col(HadeanFx.mix(BLUE, HOT, 0.4F), a * 0.8F));
-        sprite(b, at(IMPULSE, k), ps, o, o, r * 2.2F, e.getId(), col(BLUE, a));
         sprite(b, at(RINGS, k), ps, o, o, r * (0.6F + 1.4F * ease(k)), 0, col(BLUE, a * 0.8F));
         for (int i = 0; i < 6; i++) {
             double ang = i * Math.PI / 3 + e.getId();

@@ -349,7 +349,7 @@ public final class HelvarAttacks {
     }
 
     /**
-     * The Echo's Judgement: a ghost of his sword, as tall as the hall's pillars, hangs point-down over one of you and falls on the seal it
+     * The Echo's Judgement: a ghost of his sword, half again his own, hangs point-down over one of you and falls on the seal it
      * burns there; where it strikes, the floor erupts and a ring of soul fire rolls out (jump it).
      */
     static int judgement(ServerLevel level, UnderworldKnightEntity h, List<ServerPlayer> ps, float dmg) {
@@ -361,12 +361,12 @@ public final class HelvarAttacks {
         if (c == null) return 0;
         long now = level.getGameTime();
         int land = 36, fall = 9;
-        double r = 3.2, tip = 5.0;                         // the drawn blade's point is this far ahead of its middle (client/PhantomSword at 2x)
+        double r = 3.2, tip = 2.6;                         // the drawn blade's point is this far ahead of its middle (client/PhantomSword at 1.25x)
         Vec3 top = c.add(0, 1.6 * fall + tip, 0);
         SoulFx.spawn(level, SoulFx.SEAL, c, land, (float) r, 0, 0);
         SoulFx blade = SoulFx.blade(level, top, new Vec3(0, -1.6, 0), land + 2);
         blade.setParam(land - fall);
-        blade.setRadius(4F);
+        blade.setRadius(2.5F);
         level.playSound(null, BlockPos.containing(c), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 3F, 0.4F);
         at(h, now + land - fall, () -> level.playSound(null, BlockPos.containing(top), SoundEvents.TRIDENT_THUNDER, SoundSource.HOSTILE, 2F, 0.7F));
         at(h, now + land, () -> {
@@ -374,7 +374,7 @@ public final class HelvarAttacks {
             // it stands in the floor a moment where it struck (stilled, point down)
             SoulFx stuck = SoulFx.blade(level, c.add(0, tip - 0.8, 0), new Vec3(0, -0.01, 0), 24);
             stuck.setParam(SoulFx.FOREVER);
-            stuck.setRadius(4F);
+            stuck.setRadius(2.5F);
             level.playSound(null, BlockPos.containing(c), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 2.5F, 0.6F);
             level.playSound(null, BlockPos.containing(c), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2F, 0.8F);
             SoulFx.spawn(level, SoulFx.RISE, c, 26, (float) r, 10, 0);

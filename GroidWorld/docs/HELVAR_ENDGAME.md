@@ -99,7 +99,7 @@ Factory's own knockdown, and he is open (x1.3) for 8 s.
 |---|---|---|---|
 | **Lord of the Nether** (phase 0) | Treacherous Candles burning: x0.4 | **Treacherous Candles** (first, and 30 s after they all go out): 3-5 candles 9-13 blocks out, each player chained to one ("Stay where I put you."): slowed, dragged back past 6 blocks. Three blows or a hand on the wick puts one out; all out and he falls. **Candlefall**, **Soul Pillars** | heavy blow: **fissure** |
 | **Undead** (phase 2/3) | banner: x0.35; his dead standing: x0.7 | **War Banners** (whenever none stand; break the last and he falls), **Muster** (rings round him, "Rise."), **the Legion** (a rank of 5-9 rises across one player's path and charges), the **Soul Clerk** (now and then) | leap: **shockwave** |
-| **The Echo** | each stolen soul circling him: -12% (max 5) | **"Hold still."** (blows worth 4% of his health in the 2.5 s wind-up break it: he falls and his souls scatter; otherwise 18% of each seen player's life, a soul each), **Grasp of the Kept** (a soul each), **Sink** (stands up behind a player in a small shockwave); under half health **Soul Nova** every 40 s (spends every soul: +25% each) | combo: **soul blades**; thrust: **lance** |
+| **The Echo** | each stolen soul circling him: -12% (max 5) | **Echoes of the Kept** (three Charred Knights tear up out of the floor round one player, already swinging, and uppercut together into the ring under them: be out of it), **Halo of Swords** (eight ghosts of his sword in a half-circle over his shoulders, loosed one by one at where you stood), **Judgement** (a ghost of his sword, larger than his own, falls point-down on a seal under you: the floor erupts and a ring rolls out, jump it), **"Hold still."** (blows worth 4% of his health in the 2.5 s wind-up break it: he falls and his souls scatter; otherwise 18% of each seen player's life, a soul each), **Grasp of the Kept** (a soul each), **Sink** (stands up behind a player in a small shockwave); under half health **Soul Nova** every 40 s (spends every soul: +25% each) | combo: **soul blades**; thrust: **lance** |
 
 **FX** (2026-10-14, the user: "they look like normal particles"): no vanilla particles in his fight. Every effect is a `SoulFx` kind
 (`SEAL`..`RISE`) drawn by `client/HelvarFxDraw` from the cutscenes' tools (`HadeanFx` flame/chain/pillar/shockwave/orb), the Underworld
@@ -109,10 +109,25 @@ Knight's own sprites in Block Factory (soul faces, swooping souls, his flame, im
 Expansion's own block model (`NetherExpCandle`, as in the Enforcer's scene; a blue candle without it): three blows or a hand on the wick
 put one out. Nothing in his hall is placed or broken.
 
+**FX overhaul** (2026-10-29, the user: "the soul coming out of the ground is very bad", "the small soul things after explosions look bad"):
+no drawn tubes or cylinders anywhere in the fight. Pillars, the fissure's eruptions and the meteors' impacts are **flame columns** of the
+Underworld Knight's own flame sprites (crossed sheets in turning rings, `HelvarFxDraw.flameColumn`); blasts throw Block Factory's **soul
+shockwave** dome and its shockwave ring art (`dome`, `SHOCK`, `SHOCK_L`); waves and the nova's edge are a **crest** of the soul shockwave's
+bright foot standing round the ring. The soul blades, the Echo's phantom blades, the lance and Judgement are **his own sword**: cut out of
+his model (`tools/gen_helvar_sword.py`, previewed in Blockbench, `geo/fx/helvar_sword.geo.json`, his texture) and drawn additively in
+soul-light (`client/PhantomSword`). **His dead climb out of the floor** (`army/Rising`: the body starts sunk below and is lifted through it;
+the Kept use their own `rise` animation) over a cracking star, a soul dome and flame round the rim (`SoulFx.RISE`); no soul faces fly out of
+any blast (faces stay only on what shows a mechanic: his stolen souls, "Hold still."). Real particles ride on all of it
+(`client/SoulFxParticles`): Block Factory's soul smoke, trail and impact smoke, Nether Expansion's soul embers and small soul flames, and
+crumbs of the floor's own block (Block Factory's ground dust is the sandworm's orange sand: not used). Burning patches are tufts of his flame.
+Fixed: the soul blades flew off the moment they were made while their hits waited out the hover (now they hang, then fly in step); the
+lance's line shows 12 ticks before it strikes (was 8). Audit: `./gradlew runClient -Pautoshot=helvarfx` (every move, a watcher camera off to
+the side, the test player untouchable; `run/screenshots/cine_helvarfx_*.png`).
+
 Any life: the Tithe (deaths in his hall heal him), and a player who falls there rises as their **Kept** (`SoulClone`, drops nothing).
 The 12 combat barks (`b_*`) are voiced.
 
-Dev: `/groid helvar fight start|second|echo|half|open|souls|kept|candles|candlefall|pillars|banners|muster|legion|clerk|grab|grasp|sink|nova|shockwave|fissure|blades|lance|status`.
+Dev: `/groid helvar fight start|second|echo|half|open|souls|kept|candles|candlefall|pillars|banners|muster|legion|clerk|grab|grasp|sink|phantom|rings|echoes|halo|judgement|nova|shockwave|fissure|blades|lance|status`.
 Film: `./gradlew runClient -Pautoshot=helvarfight` (stills `run/screenshots/cine_helvarfight_*.png`; the fight's state and the test player's
 health in the log).
 
