@@ -438,6 +438,20 @@ public final class Pursuers {
         if (event.getSource().getEntity() instanceof Mob m && m != event.getEntity() && m.getPersistentData().getBoolean(TAG)) event.setAmount(event.getAmount() * scale(m));
     }
 
+    /**
+     * The Alpha's laser goes through {@link AlphaLaser#PIERCE} of the target's armour: the blow is raised by what the game's armour formula would take with
+     * that much less armour and toughness, over what it takes with all of it, so after the game's own armour step it lands as if they wore the lesser.
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onLaserPierce(LivingHurtEvent event) {
+        LivingEntity t = event.getEntity();
+        if (t.level().isClientSide() || !AlphaLaser.laser(event.getSource())) return;
+        float d = event.getAmount(), armor = (float) t.getArmorValue(), tough = (float) t.getAttributeValue(Attributes.ARMOR_TOUGHNESS), keep = 1F - AlphaLaser.PIERCE;
+        float full = net.minecraft.world.damagesource.CombatRules.getDamageAfterAbsorb(d, armor, tough);
+        if (full <= 0F) return;
+        event.setAmount(d * net.minecraft.world.damagesource.CombatRules.getDamageAfterAbsorb(d, armor * keep, tough * keep) / full);
+    }
+
     /** Each target's absorption as an Alpha's hit reached it (before the game took the hit off it), and when an Alpha last hit it (game time). */
     private static final Map<LivingEntity, Float> SHIELD = new WeakHashMap<>();
     private static final Map<LivingEntity, Long> STRUCK = new WeakHashMap<>();
