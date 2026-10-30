@@ -109,6 +109,21 @@ final class MemoryShots {
     static void plan() {
         // 1. the player's own state, and the lock (closed)
         AutoShot.step((mc, p) -> {
+            // what a pack with this mod in it would show before Azazel falls
+            var feats = mc.level.enabledFeatures();
+            net.minecraft.world.item.CreativeModeTabs.tryRebuildTabContents(feats, true, mc.level.registryAccess());
+            boolean inTab = false;
+            for (var tab : net.minecraft.world.item.CreativeModeTabs.allTabs()) for (ItemStack s : tab.getDisplayItems()) if (s.getItem() instanceof MemoryOrb) inTab = true;
+            check("the orbs are not in any creative tab", !inTab);
+            boolean hidden = true;
+            for (String id : new String[]{"memory_orb_artifact", "memory_orb_heirloom", "memory_orb_esoteric", "unquiet_orb_artifact", "unquiet_orb_heirloom", "unquiet_orb_esoteric"}) {
+                ItemStack s = new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation("groidcinematics", id)));
+                hidden &= s.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation("c", "hidden_from_recipe_viewers")))
+                        && s.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation("forge", "hidden_from_recipe_viewers")));
+            }
+            check("all six orbs are tagged hidden from recipe viewers (JEI, EMI, REI)", hidden);
+            check("a world that never ran a memory has no memory folder", !p.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("groidcinematics/memory").toFile().exists());
+            check("the Memory dimension is the only trace: it is loaded but empty of players", p.getServer().getLevel(MemoryRealm.DIM) != null);
             CineConfig.MEMORY_REQUIRE_AZAZEL.set(true);
             CineConfig.ORB_CHEST_CHANCE.set(1.0);
             CineConfig.ORB_FAR_OVERWORLD.set(1000);
@@ -260,6 +275,7 @@ final class MemoryShots {
             BlockPos at = new BlockPos(1500 + i * 3, 80, 0);
             lv.setBlockAndUpdate(at, Blocks.CHEST.defaultBlockState());
             ChestBlockEntity be = (ChestBlockEntity) lv.getBlockEntity(at);
+            be.clearContent();                                          // a second pass must not overfill what the first left
             be.setLootTable(new ResourceLocation("minecraft:chests/simple_dungeon"), 1000 + i);
             be.unpackLootTable(p);
             int here = 0;

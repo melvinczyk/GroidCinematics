@@ -19,10 +19,10 @@ public final class OrbBossDrops {
     public static void died(LivingDeathEvent e) {
         LivingEntity boss = e.getEntity();
         if (!(boss.level() instanceof ServerLevel level) || !(e.getSource().getEntity() instanceof ServerPlayer)) return;
-        if (!Unlock.open(level.getServer()) || !boss.getPersistentData().getBoolean("apoth.boss")) return;
+        if (!boss.getPersistentData().getBoolean("apoth.boss")) return;                 // the cheap checks first: this runs for every kill a player makes
         double chance = chance(boss.getPersistentData().getString("apoth.rarity"));
         OrbTier tier = OrbTier.of(level.dimension());
-        if (chance <= 0 || tier == null || level.random.nextDouble() >= chance) return;
+        if (chance <= 0 || tier == null || level.random.nextDouble() >= chance || !Unlock.open(level.getServer())) return;
         ItemEntity orb = new ItemEntity(level, boss.getX(), boss.getY() + 0.5, boss.getZ(), Orbs.roll(tier, level.random));
         orb.setDefaultPickUpDelay();
         level.addFreshEntity(orb);
