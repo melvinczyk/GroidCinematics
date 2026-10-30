@@ -1,4 +1,4 @@
-560	
+564	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -7,14 +7,26 @@
 4	   
 1	    
 1	          
+1	      %-58s %8.2f -> %8.2f  (x%s, %d/%d hits, %.2f x attack)  [%s]
+1	      (it landed no blows: out of reach, or its moves need a script of ours)
+1	   %-48s %8.2f   = %.3f x attack   [HARDCODED: never reads the attribute]
+1	   %-60s %9.2f  expected %9.2f  [%s]
+1	   (a probe failed: 
 1	   (got 
+1	   (its moves are the mod's own: they read the attribute themselves)
+1	   (live fight failed: 
 3	   (wanted 
 1	   +
 1	   -
 1	   Damage 
+1	   LIVE fight (%d ticks, boss attack %.2f then %.2f = x%.2f; biggest blow of each kind before armor):
+1	   LIVE: no player or not a mob, not fought
+1	   attack damage: live %.2f, datapack + Auto Leveling say %.2f  [%s]%s
+1	   health %.0f  armor %.1f  toughness %.1f  %s
 1	   •   
 1	  '
 1	  (not addressed: it would ignore this without 'wisp')
+1	  (the datapack has no entry for it)
 12	  ->  
 1	  ->  nevermind=
 1	  -> DIFFERS from 
@@ -27,6 +39,7 @@
 1	  [remove]
 1	  \\u00d7
 1	  e.g. 
+1	  level 
 1	  lived 
 1	  maxhp %.0f hp %.0f resistance %s
 5	  ok   
@@ -87,6 +100,7 @@
 1	 (capped)
 1	 (damage ratio kept)
 1	 (dry run)
+1	 (expect attack x 
 1	 (healed, not in a fight)
 1	 (in another world)
 1	 (last 
@@ -607,6 +621,7 @@
 1	 units, throne at 
 1	 up.
 2	 uses left.
+1	 via 
 1	 voice
 1	 walking
 1	 water above 
@@ -667,7 +682,8 @@
 10	%.1f
 1	%.1f %.1f %.1f
 1	%.1f%%
-12	%.2f
+14	%.2f
+1	%.2f  
 2	%.2f %.2f %.2f %.1f
 1	%.4f
 1	%.5f
@@ -855,7 +871,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-27	)
+30	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -965,7 +981,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-28	-
+29	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -985,7 +1001,7 @@
 1	-14.5 -60 0.5
 2	-48
 1	-8
-139	.
+140	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1091,7 +1107,7 @@
 2	.idle
 1	.ingredients
 2	.jar
-1	.json
+2	.json
 1	.part
 4	.passive
 1	.pdb
@@ -1109,6 +1125,8 @@
 1	.zip
 21	/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
+1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
+1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Nether Attributes.zip
 1	/assets/
 1	/assets/groidcinematics/animations/dragon_extra.json
 3	/assets/groidcinematics/qa/
@@ -1346,6 +1364,8 @@
 1	: hands drawn by Player Animator 
 2	: history sampler not allocated 
 1	: no boss from the structure alone, placing its mob piece  
+1	: not a living entity
+1	: not in this game (mod absent or id different)
 1	: placing  
 1	: player hits it (
 1	: player walks in
@@ -1373,6 +1393,7 @@
 1	:guardian_spark_3
 1	:guardian_spark_4
 2	:infrared_ray.target_lock
+2	;
 7	; 
 1	; epoch 
 1	; fixing:
@@ -1384,6 +1405,7 @@
 1	<colour>
 1	<n>
 4	=
+3	== 
 1	=>
 1	>
 1	> AWAITING FURTHER INSTRUCTION
@@ -1397,7 +1419,7 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
-22	?
+24	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 2	???
@@ -1529,6 +1551,7 @@
 1	A wisp. The glowy one. The one that's with you.
 1	A woman of the burned village
 1	A woodland mansion
+1	ABOVE
 1	ACTIVE
 1	AFTER /groid reset  
 1	AFTER 10 MIN UNHIT  
@@ -1584,6 +1607,7 @@
 1	Almost. Let him go with the curse, not before.
 1	Almost. Nothing that comes to him leaves, he says. Prove him wrong.
 1	Alpha
+1	Alpha slash (Pursuers.slash(): 18 x the mod's config)
 1	Already forgotten. I'm very forgetful. It's the glow.
 1	Alright, I won't fuss over you %s. Shout if you need me.
 1	Alright, no more picking up %s.
@@ -1635,6 +1659,7 @@
 1	Apologise. Then we'll talk.
 1	Apology accepted. I'm bad at being mad anyway.
 1	Apotheosis Nova
+1	Apotheosis Nova burst
 4	Armor & weapons
 1	Armor & weapons > 
 1	Armour doesn't stop what he does. He takes health, not hits.
@@ -1673,6 +1698,7 @@
 1	Ayo.
 1	Ayo. I'm here.
 4	Azazel
+1	Azazel damage phase 
 1	Azazel taught the world to condense its power. That's apotheosis, and it overpowered the gods. Keep your guard up.
 1	Azazel's mansion seal is 
 1	Azazel's mansion seal is OFF: anyone may enter by the doors. The walls still cannot be dug, built into or blasted.
@@ -1685,6 +1711,7 @@
 1	BE TAKEN
 1	BEAN_SEARCH
 1	BEHIND THE RECORD
+1	BELOW
 1	BLAZING
 2	BORED
 1	BOSS GONE
@@ -1727,6 +1754,7 @@
 1	Bing! That's my laugh. Bing.
 1	Black Star Cascade
 1	Black Sun Collapse
+1	Black Sun spirit
 1	Black. Dramatic and hard to see. Great for hiding, bad for being a light.
 1	Black. I'm a very small shadow now.
 1	BlackSunCollapseHandler
@@ -1856,12 +1884,14 @@
 1	Creative has infinite room. I'll sit this one out.
 2	Creepers are just shy explosions.
 1	Crimson Cross
+1	Crimson Horizon Max final explosion
 1	Crimson Horizon Maximum!
+1	Crimson Horizon eruption
 1	CrimsonHorizonHandler
 1	CrimsonHorizonMaximumHandler
 1	Crops are great. They never talk back.
 1	Crossing worlds won't lose it. It's following.
-1	Crown Breaker
+2	Crown Breaker
 1	Crownwheel Pursuit
 1	Cruelty and rudeness make me sulk and grumble. I still do what you ask, but I'll be short with you. Push me far enough and I stop hiding you from him.
 1	Cuck: 
@@ -1875,6 +1905,7 @@
 2	DORMANT
 2	Dagonzilla
 1	Dagonzilla's natural rising (only after a Tremorzilla has fallen and woken it): only around players at least this many blocks from the Overworld's spawn, in the deep ocean.
+1	Damage audit: live attack damage against the datapack and Auto Leveling, and what our moves do with it.
 2	Damage caps
 1	Damage caps > 
 1	Damage caps on the bosses listed under Boss fights > Damage caps. On: a capped boss never loses more health than its own limits allow, however hard the hit. Off: every boss takes whatever it is dealt.
@@ -1907,6 +1938,7 @@
 1	Did you mean '
 1	Did you tell the zombie one?
 1	Die to his soul-drinking and you're ENTERED: a copy of you walks. Strike the copy down to be free.
+1	Difficulty normal; target is a cow with 10,000,000 health. Datapack: 
 1	Digging again. Mind the lava.
 7	Dim
 1	Disappointing, I know.
@@ -2044,6 +2076,7 @@
 1	FIGHTING, damaged   
 1	FINAL
 2	FIRST BLOOD
+1	Facet Cut
 1	Fair.
 1	FallDistance
 1	Falling! I've got you.
@@ -2497,6 +2530,7 @@
 1	HALO
 1	HANG ON, 
 5	HAPPY
+1	HARDCODED (did not move)
 3	HATE
 1	HE FOUND YOU! GET UNDER A ROOF!!!
 1	HE SEES YOU! GET UNDER COVER!!!
@@ -2596,6 +2630,7 @@
 1	Heat a player needs for the rider sent for them to be a Pale Rider (heat is capped at 400; sending one spends it).
 1	Heat killing a Standard-Bearer gives.
 2	Heat thresholds
+1	Heavenbreaker impact
 1	HeavenbreakerRushHandler
 1	Hee. That tickled. ...I'm made of light. How did that tickle?
 1	Heh. I thought that was funny, too.
@@ -2624,6 +2659,7 @@
 1	Helvar at %s, level %d, attack %.2f, health %.0f
 2	Helvar could not be made.
 1	Helvar couldn't break him, so he kept him: chained in blue fire under a Treacherous Candle, to guard a door no one would open.
+1	Helvar damage (HelvarAttacks.damage(0); BASE 9)
 1	Helvar fight 
 1	Helvar has claimed ground out in the world: exploring far from spawn, you find his camps (a planted Standard, banners, a garrison) without a host having to plant them. Off: camps only come from hosts.
 1	Helvar speaks when a Sanctum's Treacherous Candle is relit, held or lost, and now and then a rogue soul of his rises.
@@ -2688,6 +2724,7 @@
 1	Hi. I'm all light.
 1	Hi. Let's keep it civil.
 2	HideFlags
+1	Hierophant blow x1 (Hierophant.dmg)
 1	Highlighting is back on. Ordinary mobs near you only; never bosses.
 1	His army is 
 1	His bone mobs will follow him.
@@ -2982,6 +3019,7 @@
 1	Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).
 1	Ignis_Entity
 1	Immortal, and sealed, and now free. I hope he finds a name.
+1	Imperial Halo spear
 1	ImperialHaloBarrageHandler
 1	In I go. Say 'wisp, stop' to get me out.
 1	In a Sanctum (Jaden's Nether Expansion) an envoy's chance is this many times the Nether's, even for a player with no scroll.
@@ -3182,14 +3220,18 @@
 19	Lowerfrontleg
 21	Lowerleg
 21	Lowerleg2
+1	Lux blow x1 (LuxFight.hurt)
+1	Lux magma hit x1 (LuxFight.magmaHurt)
 1	Luxtructosaurus
 1	Luxtructosaurus armor
 2	M
 1	MALEDICTUS
 2	MARKED
+2	MATCH
 1	MAXIMUM
 1	MEND
 6	MINE
+1	MISMATCH
 1	MISS
 3	MISSED
 1	MMM d, yyyy
@@ -3292,6 +3334,7 @@
 2	NEW PERSONAL BEST  -
 2	NEW RECORD
 1	NO
+2	NO DATA
 3	NONE
 2	NOT
 1	NOT OPEN
@@ -3302,6 +3345,7 @@
 1	Name it: 'put my iron away'.
 1	Nameless Guardian
 1	Nameless Guardian armor
+1	Nameless blow x1 (NamelessFight.strike; adds a share of the target's health)
 2	Names
 1	Natural spawns: each minute, each eligible player has a 1 in this chance of one rising near them (0 turns natural spawns off).
 1	Natural spawns: only around players at least this many blocks from the Overworld's spawn, and only in the deep ocean.
@@ -3666,6 +3710,7 @@
 2	Owner
 3	OwnerId
 2	OwnerUUID
+1	PARTIAL
 11	PASS
 1	PATTERN MATCH ... WITHER 0%
 4	PET
@@ -3789,6 +3834,7 @@
 1	Really? {you} is lovely to me. Sorry.
 1	Realm Warden
 1	Realm Warden armor
+1	Realm blow x1 (RealmFight.strike)
 1	Reanimation. Watch for what he raises.
 2	Rec
 2	Record
@@ -3837,6 +3883,7 @@
 1	Rough one, huh?
 1	Rough. Want to talk about it? I'm a light, I'm a great listener.
 1	Royal Cleave
+1	Royal Cleave chain
 1	RoyalCleaveChainHandler
 1	Rude. Noted.
 1	Rude. Quiet it is.
@@ -3848,10 +3895,12 @@
 7	S
 9	SAD
 1	SAME as found
+1	SCALES with attack
 1	SCANNING  
 3	SCARED
 1	SCORE
 1	SE
+1	SEEN IN ONE PASS ONLY
 1	SELF
 1	SENTENCE
 1	SHALL NOT
@@ -3947,10 +3996,10 @@
 3	Setup is already running.
 1	Seven. I counted.
 1	Several at once
-1	Severing Steps
+2	Severing Steps
 1	Shader define
 1	Shall we go somewhere? Anywhere. I'm not picky. I'm a light.
-1	Shardfall
+2	Shardfall
 1	She's done.
 1	She's fading.
 1	She's not our enemy. She's owed something.
@@ -4025,7 +4074,7 @@
 5	Stages
 1	Standard-Bearer of Helvar
 1	Standings
-1	Starfall Chain
+2	Starfall Chain
 1	Start with my name: 'wisp, ...'. Plain sentences work.
 2	State
 1	Statistically? No.
@@ -4526,6 +4575,7 @@
 1	Twice. It's a hobby.
 1	Twisted Warden
 1	Twisted Warden armor
+1	Twisted blow x1 (TwistedFight.strike)
 2	Twisted_warden
 1	Two brothers
 1	Two stone guardians in the jungle are pretending to be something bigger, to scare searchers off.
@@ -4939,6 +4989,13 @@
 1	[a-z0-9']+
 1	[a-z0-9_.-]+:[a-z0-9_./-]+
 3	[a-z]+
+1	[audit] Auto Leveling's bonuses unreadable: {}
+1	[audit] client left running: {}
+1	[audit] failed
+1	[audit] live fight {}
+1	[audit] server started, audit {}
+1	[audit] written to {}
+1	[audit] {}
 1	[autoshot] /{}
 1	[autoshot] Helvar at {} yaw {} phase {} state {} home {} facing {}
 1	[autoshot] Helvar home {} facing {}
@@ -5596,6 +5653,7 @@
 1	actually green
 2	add
 1	add waypoint
+1	addition
 1	adios
 1	adore you
 1	adore_act
@@ -5672,7 +5730,7 @@
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:fissile_core|minecraft:magma_cream
 1	alexscaves:large_nuclear_explosion
-1	alexscaves:luxtructosaurus
+3	alexscaves:luxtructosaurus
 1	alexscaves:luxtructosaurus_
 2	alexscaves:luxtructosaurus_attack_stomp
 2	alexscaves:luxtructosaurus_breath
@@ -5689,7 +5747,7 @@
 1	alexscaves:tectonic_shard|minecraft:magma_block
 2	alexscaves:tephra_hit
 4	alexscaves:tephra_whistle
-1	alexscaves:tremorzilla
+3	alexscaves:tremorzilla
 1	alexscaves:tremorzilla_
 1	alexscaves:tremorzilla_beam_end
 1	alexscaves:tremorzilla_beam_loop
@@ -5978,11 +6036,12 @@
 1	armor_after
 1	armor_crit
 1	armor_low
-1	armor_pierce
+2	armor_pierce
 4	armor_powers
 3	armor_powers.powerReference
 2	armor_powers.powerScaling
 1	armor_repair_pack
+1	armor_shred
 1	armor_spare
 3	armor_test
 1	armor_variant
@@ -6024,13 +6083,15 @@
 18	at
 2	at %.2f %.2f %.2f yaw %.1f
 1	atm
-35	attack
+37	attack
 1	attack.frag
 1	attack.vert
 1	attackTick
+2	attack_damage
 1	attack_stomp
 4	attention
 1	attention_mask
+1	attribute
 4	attribute 
 3	attribute @s minecraft:generic.max_health base set 1000
 1	attribute @s minecraft:generic.max_health base set 1000000
@@ -6041,9 +6102,12 @@
 2	attribute @s minecraft:generic.max_health base set 4000
 4	attribute @s minecraft:generic.max_health get
 1	attribute @s minecraft:generic.max_health modifier add 11111111-1111-1111-1111-111111111111 testbonus 40 add
-1	attributeslib
+1	attributesetter/entity/
+2	attributeslib
 3	attrs
 1	audioCtx
+1	audit/
+1	audit_test
 1	aura_farm
 1	author
 6	auto
@@ -6233,7 +6297,7 @@
 1	basalt
 1	basalt_side
 1	basalt_top
-9	base
+10	base
 1	base 
 1	based
 8	bash
@@ -6291,6 +6355,7 @@
 1	beacon
 1	bead
 7	beam
+1	beam (TremorAttacks)
 4	beamEnd
 1	beamSearchBeamSize
 1	beamSearchPatience
@@ -6331,9 +6396,10 @@
 5	bell_ringer
 1	below
 15	benstitans
-1	benstitans:dagonzilla
+3	benstitans:dagonzilla
 1	benstitans:dagonzilla_charge_almost_complete
 1	benstitans:dagonzilla_charge_normal
+2	benstitans:dagonzilla_evolved
 1	benstitans:dagonzilla_idle
 1	benstitans:dagonzilla_roar
 2	benstitans:dagonzilla_stomp
@@ -6452,7 +6518,7 @@
 2	block_factorys_bosses:soul_skeleton
 2	block_factorys_bosses:soul_smoke
 1	block_factorys_bosses:soul_trail
-5	block_factorys_bosses:underworld_knight
+7	block_factorys_bosses:underworld_knight
 1	blocking
 9	blocks
 1	blocks drop themselves, not what's in them.
@@ -7290,7 +7356,7 @@
 1	dagonzilla_spawn_distance
 1	dagonzilla_stomp
 2	dagonzillaevolved
-2	damage
+4	damage
 3	damage 
 1	damage @e[tag=abs_20,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=abs_4,limit=1] 10 minecraft:mob_attack by 
@@ -7314,6 +7380,8 @@
 1	damage @s 7 minecraft:mob_attack by @e[type=minecraft:zombie,limit=1,sort=nearest]
 1	damage ratio kept
 2	damageCaps
+1	damage_audit.txt
+2	damageaudit
 1	damn
 1	danc
 6	dance
@@ -7321,8 +7389,9 @@
 2	dandelion
 1	dang
 4	danger
+1	daripher.autoleveling.config.Config
 1	daripher.autoleveling.data.EntitiesLevelingSettingsReloader
-3	daripher.autoleveling.event.MobsLevelingEvents
+4	daripher.autoleveling.event.MobsLevelingEvents
 4	dark
 2	dark in here
 1	dark_crystal
@@ -7508,7 +7577,7 @@
 4	dive_bomb
 1	dk
 3	dm
-2	dmg
+3	dmg
 2	dnt
 12	do
 1	do a backflip
@@ -7765,8 +7834,8 @@
 1	eeeabsmobs:immortal_mage
 1	eeeabsmobs:immortal_warrior
 1	eeeabsmobs:infrared_ray.target_lock
-1	eeeabsmobs:nameless_guardian
-1	eeeabsmobs:realm_warden
+3	eeeabsmobs:nameless_guardian
+3	eeeabsmobs:realm_warden
 1	eeeabsmobs:skyfall_hammer|minecraft:anvil
 1	eel
 9	effect clear @s
@@ -7983,6 +8052,7 @@
 1	everlasting
 9	every
 1	every Orion move to 150 -> primary 
+1	every move: its number x dragon_damage config
 1	everybody
 1	everyone
 1	everyone hates me
@@ -8511,6 +8581,7 @@
 1	get them
 1	get these
 1	get those
+1	getAttributeBonuses
 1	getBeamShootFrom
 1	getCAStacks
 1	getDamage
@@ -8518,7 +8589,8 @@
 1	getEntriesFor
 1	getEnvironment
 1	getInputNames
-2	getLevel
+1	getInstance
+3	getLevel
 1	getMouthPosition
 1	getSettingsForEntity
 1	getStackInSlot
@@ -8939,6 +9011,8 @@
 1	groid-wisp-whisper
 1	groid-wisp-whisper-setup
 1	groid-wisp-whisper-warm
+1	groid.audit.packs
+3	groid.damageaudit
 2	groid.whisper.threads
 2	groidKaizoAnimation
 3	groidKaizoAnimationAttack
@@ -9009,7 +9083,7 @@
 1	groidcinematics-moves.json
 9	groidcinematics:
 1	groidcinematics:altar_statue
-1	groidcinematics:annihilation_alpha
+3	groidcinematics:annihilation_alpha
 1	groidcinematics:azazel_fx
 1	groidcinematics:battleview
 1	groidcinematics:bell_ringer
@@ -9021,7 +9095,7 @@
 1	groidcinematics:gem_copy
 2	groidcinematics:gilded_occultore
 1	groidcinematics:groidcinematics_paimon_trophy[facing=south]
-2	groidcinematics:hierophant
+4	groidcinematics:hierophant
 7	groidcinematics:kept_archer
 3	groidcinematics:kept_cavalier
 10	groidcinematics:kept_legionary
@@ -9031,7 +9105,7 @@
 3	groidcinematics:mutant_soul_skeleton
 3	groidcinematics:mutant_soul_zombie
 2	groidcinematics:occultore
-5	groidcinematics:paimon
+7	groidcinematics:paimon
 1	groidcinematics:paimon.beam
 1	groidcinematics:paimon.beam_charge
 1	groidcinematics:paimon.blade_draw
@@ -9186,7 +9260,7 @@
 2	hadean_breathe:flamed_husk
 1	hadean_breathe:hadean_blaster
 1	hadean_breathe:hadean_echo|minecraft:blaze_rod
-5	hadean_breathe:hadean_enforcer
+6	hadean_breathe:hadean_enforcer
 2	hadean_breathe:hadean_smasher
 1	hadean_death
 5	hadean_enforcer
@@ -9688,7 +9762,7 @@
 1	huntlaser
 2	hurry
 1	hurry up
-5	hurt
+6	hurt
 1	hurt dying low health
 1	hurt(Ljava/util/List;)V
 1	hurt(Lnet/minecraft/world/entity/boss/EnderDragonPart;Lnet/minecraft/world/damagesource/DamageSource;F)Z
@@ -10219,6 +10293,7 @@
 2	knifeDanceActive
 2	knifeDanceTimer
 6	knight
+1	knight blow (KaizoCombat)
 1	knight/flame_%02d
 1	knight/gust_%02d
 1	knight/impulse_%d
@@ -10356,7 +10431,7 @@
 34	legendary_monsters
 1	legendary_monsters:ancient_spike|minecraft:arrow
 14	legendary_monsters:annihilation_laser_charge
-4	legendary_monsters:annihilation_pursuer
+6	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
 1	legendary_monsters:corrupted_soul|minecraft:redstone_torch
 1	legendary_monsters:dagger_throw
@@ -10705,6 +10780,7 @@
 1	mageslayer
 8	magic
 1	magispeller
+1	magmaHurt
 1	magma_block
 1	magma_surge
 2	magma_wave
@@ -10941,7 +11017,7 @@
 1	minecraft:boss_overlay
 1	minecraft:elder_guardian
 2	minecraft:end_rod
-3	minecraft:ender_dragon
+5	minecraft:ender_dragon
 1	minecraft:enderman
 1	minecraft:entity.allay.ambient_with_item
 3	minecraft:entity.allay.ambient_without_item
@@ -11178,6 +11254,8 @@
 1	much respect
 1	muffin
 1	multiple
+1	multiply_base
+1	multiply_total
 1	multishot
 1	mushroom
 1	music.helvar
@@ -11341,6 +11419,7 @@
 1	net.mcreator.roaring.procedures.RoaringKnightMusicHandlerProcedure
 1	net.mcreator.roaring.procedures.RoaringKnightOnEntityTickUpdateProcedure
 1	net.mcreator.roaring.procedures.StarCrystalOnEntityTickUpdateProcedure
+1	net.minecraft.client.Minecraft
 1	net.sweenus.simplyswords.api.AwakeningApi
 1	net.sweenus.simplyswords.api.SimplySwordsAPI
 1	net.sweenus.simplyswords.api.WeaponAbilityActivationSource
@@ -11367,11 +11446,11 @@
 1	netherite_ingot
 3	netherite_monstrosity
 24	netherman
-2	netherman:azazel
+4	netherman:azazel
 2	netherman:azazel_damage
 1	netherman:azazel_damage1
 2	netherman:azazel_damage2
-1	netherman:azazel_human
+3	netherman:azazel_human
 1	netherman:azazel_idle1
 1	netherman:azazel_idle2
 1	netherman:azazel_idle4
@@ -11600,7 +11679,7 @@
 2	ocean_monument
 15	of
 1	ofd
-27	off
+28	off
 1	off (wispBrain=false)
 1	off for you
 1	off i go
@@ -11630,7 +11709,7 @@
 1	omg
 1	ominous_catalyst
 1	omw
-36	on
+37	on
 1	on again
 1	on do
 2	on fire
@@ -11702,6 +11781,7 @@
 2	opening_
 1	opening_real
 3	opens
+1	operation
 1	opinion
 1	options
 2	or
@@ -11963,6 +12043,8 @@
 1	pilgrims
 1	pillager
 3	pillager_outpost
+2	pillar (DagonAttacks)
+2	pillar ring
 4	pillar_latch
 6	pillars
 1	pin
@@ -12105,6 +12187,8 @@
 1	projector_world_
 1	projector_world_behind.png
 1	projector_world_close.png
+1	prot_pierce
+1	prot_shred
 1	protection
 2	proud of you
 1	psas
@@ -12416,6 +12500,7 @@
 5	right_wing
 2	right_wing2
 6	ring
+1	ring (x power)
 1	ring_%d
 3	ringer
 2	ringerBack
@@ -12438,6 +12523,7 @@
 1	rk_lookb_%02d.png
 2	rn
 34	roar
+1	roar wave (TremorBoss)
 1	roarCooldown
 2	roar_slam
 1	roar_teleport
@@ -12473,7 +12559,7 @@
 1	roaring:roaring_blade_tool#0
 1	roaring:roaring_blade_tool{roaring_blade_charge_px:40}
 1	roaring:roaring_blade_tool|minecraft:netherite_sword
-1	roaring:roaring_knight
+3	roaring:roaring_knight
 1	roaring:special_effect
 4	roaring_blade
 1	roaring_blade_charge_px
@@ -12702,7 +12788,7 @@
 7	seeping
 1	seismicWaveList
 1	select
-4	self
+5	self
 2	selfie
 1	sen
 5	send
@@ -12885,7 +12971,7 @@
 7	sky_lance
 14	slam
 1	slam_charge
-9	slash
+10	slash
 5	slashTimer
 1	slash_prepare
 3	slash_timer
@@ -13156,6 +13242,7 @@
 2	still
 2	stock me up
 27	stomp
+1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
 2	stone
@@ -13168,7 +13255,7 @@
 1	stoned
 1	stoop
 1	stoopid
-10	stop
+11	stop
 1	stop appearing
 1	stop auto
 1	stop bothering me
@@ -13232,7 +13319,7 @@
 5	streak
 3	strength
 1	stride
-1	strike
+4	strike
 1	string
 1	stronger sweeping attacks.
 1	struck
@@ -13378,6 +13465,7 @@
 1	swift_sneak
 1	swiftcall
 1	swim
+1	swim bite
 3	swing
 1	swing frame 
 1	swing1
@@ -14257,6 +14345,7 @@
 1	ultimate
 1	ultimate_cast
 2	ultra
+1	ultra roar wave
 1	ultraActive
 1	ultraTicks
 1	ultraUsed
@@ -14268,7 +14357,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-28	unchecked
+29	unchecked
 3	uncommon
 1	uncommon_material
 2	undefined
@@ -14323,7 +14412,7 @@
 3	useless
 1	useless wisp
 1	uselss
-4	user.home
+6	user.home
 1	uses
 1	using
 1	usless
@@ -14337,7 +14426,7 @@
 3	v_warn2
 3	v_warn3
 1	valkyrie_queen
-20	value
+21	value
 1	vanilla
 1	vanish
 1	vanishing_curse
@@ -15271,7 +15360,7 @@
 4	yaw
 1	yay
 7	ydtwo
-1	ydtwo:twisted_warden
+3	ydtwo:twisted_warden
 4	ydtwo:twisted_warden.mouth_open
 6	ydtwo:twisted_warden.soul_echoes
 8	ydtwo:twisted_warden.soul_whispers
