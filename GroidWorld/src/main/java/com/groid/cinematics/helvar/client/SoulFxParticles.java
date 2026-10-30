@@ -34,7 +34,7 @@ import java.util.Map;
 public final class SoulFxParticles {
     private static final Map<String, ParticleOptions> TYPES = new HashMap<>();
     static final String SOUL = "block_factorys_bosses:soul", SOUL_FLIP = "block_factorys_bosses:soul_flip", SOUL_CLOUD = "block_factorys_bosses:soul_cloud",
-            SOUL_SMOKE = "block_factorys_bosses:soul_smoke", SOUL_TRAIL = "block_factorys_bosses:soul_trail", DUST = "block_factorys_bosses:ground_dust",
+            SOUL_SMOKE = "block_factorys_bosses:soul_smoke", SOUL_TRAIL = "block_factorys_bosses:soul_trail", DUST = "block_factorys_bosses:soul_smoke",
             IMPACT = "block_factorys_bosses:knight_smoke_impact_1", IMPACT2 = "block_factorys_bosses:knight_smoke_impact_2",
             EMBER = "netherexp:soul_ember", FLAME = "netherexp:small_soul_fire_flame";
 
@@ -63,7 +63,7 @@ public final class SoulFxParticles {
         }
     }
 
-    /** Dust rolled out along the floor from {@code at}, {@code r} out. */
+    /** Soul smoke rolled out along the floor (Block Factory's ground dust is the sandworm's sand: orange) from {@code at}, {@code r} out. */
     static void dustRing(ClientLevel level, Vec3 at, double r, int n, double speed, RandomSource rnd) {
         for (int i = 0; i < n; i++) {
             double a = i * Math.PI * 2 / n + rnd.nextDouble() * 0.2;

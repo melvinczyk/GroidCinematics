@@ -266,13 +266,13 @@ public final class HelvarFxDraw {
                 upright(b, loop(FLAMES, t, 0.9F, i + l * 3 + seed), ps, o, p, lw, lh, col(l == 0 ? HadeanFx.mix(BLUE, HOT, 0.25F) : BLUE, fa));
             }
         }
-        upright(b, GLOW, ps, o, base, w * 0.7, h * 1.08, col(HadeanFx.mix(BLUE, HOT, 0.5F), a * 0.55F));
+        upright(b, GLOW, ps, o, base.add(0, -h * 0.1, 0), w * 0.45, h * 1.2, col(BLUE, a * 0.3F));
     }
 
     /** Block Factory's soul shockwave (a dome of soul-light, as his own landings throw): standing on {@code c}, {@code r} out. */
     public static void dome(MultiBufferSource b, PoseStack ps, Vec3 o, Vec3 c, double r, float a) {
         if (a <= 0.01F || r <= 0.05) return;
-        upright(b, SOUL_WAVE, ps, o, c.add(0, -0.05, 0), r * 2, r * 1.05, col(0xFFFFFF, a));
+        upright(b, SOUL_WAVE, ps, o, c.add(0, -0.05, 0), r * 2, r * 0.8, col(HadeanFx.mix(BLUE, PALE, 0.4F), 0.6F * a));
     }
 
     /** A wall of soul-light standing round {@code c} at {@code r}, {@code h} high (the bright foot of his soul shockwave, round the ring). */
@@ -286,6 +286,21 @@ public final class HelvarFxDraw {
             Vec3 p0 = c.add(Math.cos(a0) * r, 0, Math.sin(a0) * r), p1 = c.add(Math.cos(a1) * r, 0, Math.sin(a1) * r);
             float u0 = (float) ((i % 3) / 3.0 + t * 0.01), u1 = u0 + 1F / 3;
             quadCol(vc, ps, o, p0.add(0, h, 0), p1.add(0, h, 0), p1, p0, top, top, foot, foot, u0, 0.42F, u1, 1F);
+        }
+    }
+
+    /** Soul fire left burning on the floor ({@link SoulFx#FLAME}): his flame in tufts over its {@code radius}, the floor dark under it. */
+    public static void patch(SoulFx e, float partial, PoseStack ps, MultiBufferSource b) {
+        Vec3 o = e.getPosition(partial);
+        float t = e.tickCount + partial, r = e.radius(), a = fade(t, e.life(), 6, 12);
+        if (a <= 0.01F) return;
+        flat(b, GLOW, ps, o, o.add(0, 0.05, 0), r * 1.4, 0, col(DEEP, 0.5F * a));
+        java.util.Random rng = new java.util.Random(e.getId() * 7919L);
+        int tufts = Math.max(4, (int) (r * r * 2.2F));
+        for (int i = 0; i < tufts; i++) {
+            double ang = rng.nextDouble() * Math.PI * 2, d = Math.sqrt(rng.nextDouble()) * r;
+            float w = 0.5F + rng.nextFloat() * 0.3F, h = (0.55F + rng.nextFloat() * 0.5F) * (0.85F + 0.15F * Mth.sin(t * 0.3F + i));
+            upright(b, loop(FLAMES, t, 0.8F, i), ps, o, o.add(Math.cos(ang) * d, 0, Math.sin(ang) * d), w, h * a, col(BLUE, 0.85F * a));
         }
     }
 

@@ -132,6 +132,10 @@ public final class SoulFxRenderer extends EntityRenderer<SoulFx> {
     }
 
     private void flame(SoulFx e, PoseStack ps, MultiBufferSource buf, float time, float partial) {
+        if (BFB) {                                              // the Underworld Knight's own flame
+            HelvarFxDraw.patch(e, partial, ps, buf);
+            return;
+        }
         float r = e.radius(), fade = Math.max(0F, Math.min(Math.min(1F, time / 6F), (e.life() - time) / 12F));
         Matrix4f m = ps.last().pose();
         VertexConsumer vc = buf.getBuffer(RenderType.entityTranslucentEmissive(FIRE));

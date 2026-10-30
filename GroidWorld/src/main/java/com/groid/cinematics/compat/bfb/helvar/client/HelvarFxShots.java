@@ -24,6 +24,7 @@ final class HelvarFxShots {
             AutoShot.cmd(p, "groid helvar fight start");
             AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 4 true");
             AutoShot.cmd(p, "effect give @s minecraft:night_vision 100000 0 true");
+            AutoShot.cmd(p, "wisp off");                       // no Wisp in the frames
             AutoShot.cmd(p, "kill @e[tag=fxcam]");
             AutoShot.cmd(p, "summon armor_stand ~ ~ ~ {Marker:1b,Invisible:1b,NoGravity:1b,Tags:[\"fxcam\"],CustomName:'\"fxcam\"'}");
             return true;
@@ -63,9 +64,10 @@ final class HelvarFxShots {
             Vec3 at = HelvarShots.at;
             if (at == null) return true;
             AutoShot.cmd(p, "effect give @s minecraft:instant_health 1 9 true");
-            // the player out in front of his dais, facing him; the watcher off to the side and above, looking at the ground between them
-            Vec3 h = p.serverLevel().getEntitiesOfClass(net.unusual.block_factorys_bosses.entity.boss.knight.UnderworldKnightEntity.class,
-                    p.getBoundingBox().inflate(80)).stream().findFirst().map(Entity::position).orElse(at);
+            // he is put back on his dais (he walks after the player between moves), the player out in front of it facing him; the watcher off
+            // to the side and above, looking at the ground between them
+            Vec3 h = at;
+            AutoShot.cmd(p, String.format("tp @e[type=block_factorys_bosses:underworld_knight] %.2f %.2f %.2f", h.x, h.y, h.z));
             Vec3 f = Vec3.directionFromRotation(0, HelvarShots.yaw), r = new Vec3(-f.z, 0, f.x);
             Vec3 stand = h.add(f.scale(ahead));
             Vec3 mid = h.lerp(stand, 0.5);
