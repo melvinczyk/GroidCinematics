@@ -46,6 +46,9 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue REGARD_REQUIRED, EYE_ENABLED, DAWN_LEDGER, HERALDS, KING_STIRS, LEDGER_DREAMS;
     public static final ForgeConfigSpec.DoubleValue EYE_CHANCE, HERALD_CHANCE;
     public static final ForgeConfigSpec.IntValue EYE_SECONDS, EYE_HEAT_TICKS, EYE_COVER, EYE_BANNER_SECONDS, EYE_HOUND_SECONDS, KING_MINUTES;
+    /** Memory orbs (docs/proposals/MEMORY_REALM.md): where they are found and how often. */
+    public static final ForgeConfigSpec.IntValue ORB_FAR_OVERWORLD, ORB_FAR_NETHER, ORB_FAR_END;
+    public static final ForgeConfigSpec.DoubleValue ORB_CHEST_CHANCE, ORB_UNQUIET_CHANCE, ORB_BOSS_CHANCE_MYTHIC, ORB_BOSS_CHANCE_ANCIENT, ORB_BOSS_CHANCE_ARTIFACT;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
     public static final ForgeConfigSpec.BooleanValue HARBINGER;
@@ -355,6 +358,16 @@ public final class CineConfig {
         b.push("diagnostics");
         DEATH_TRACE = b.comment("Write one line to the log for every player death: what killed them, what it was holding, what its attack damage really was, and the victim's health and armour going into the blow. It is what tells a one-shot apart from the mod's own army (whose blows are capped) and points at whatever outside hand did it. Off: a quiet log.")
                 .define("deathTrace", true);
+        b.pop();
+        b.push("memory");
+        ORB_FAR_OVERWORLD = b.comment("Blocks from the world origin past which Overworld chests can hold an Artifact Memory Orb.").defineInRange("orbFarOverworld", 25000, 1000, 1000000);
+        ORB_FAR_NETHER = b.comment("Blocks from the origin (Nether coordinates) past which Nether chests can hold a Heirloom Memory Orb.").defineInRange("orbFarNether", 4000, 500, 1000000);
+        ORB_FAR_END = b.comment("Blocks from the origin past which End chests can hold an Esoteric Memory Orb.").defineInRange("orbFarEnd", 8000, 500, 1000000);
+        ORB_CHEST_CHANCE = b.comment("Chance a far-out chest also holds an orb of its dimension's tier.").defineInRange("orbChestChance", 0.15, 0.0, 1.0);
+        ORB_UNQUIET_CHANCE = b.comment("Chance any orb that drops is the Unquiet version (a harder memory with a richer reward).").defineInRange("orbUnquietChance", 0.1, 0.0, 1.0);
+        ORB_BOSS_CHANCE_MYTHIC = b.comment("Chance an Apotheosis boss of Mythic rarity drops its dimension's orb (killed by a player).").defineInRange("orbBossMythic", 0.03, 0.0, 1.0);
+        ORB_BOSS_CHANCE_ANCIENT = b.comment("Same, Ancient rarity.").defineInRange("orbBossAncient", 0.1, 0.0, 1.0);
+        ORB_BOSS_CHANCE_ARTIFACT = b.comment("Same, Artifact rarity or above.").defineInRange("orbBossArtifact", 0.25, 0.0, 1.0);
         b.pop();
         b.push("damageCaps");
         CAPS_ENABLED = b.comment("Damage caps on the bosses listed under Boss fights > Damage caps. On: a capped boss never loses more health than its own limits allow, however hard the hit. Off: every boss takes whatever it is dealt.")

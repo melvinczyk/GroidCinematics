@@ -88,6 +88,8 @@ public final class GroidCinematics {
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.lore.client.LoreTooltips::onTooltip);
         });
         com.groid.cinematics.dragon.GroidDragon.init(bus);
+        com.groid.cinematics.memory.Orbs.init(bus);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.memory.OrbBossDrops.class);
         // the Void Worm's bite is a written number (its attack is never read); its shot is a projectile
         if (ModList.get().isLoaded("alexsmobs")) com.groid.cinematics.boss.BossScale.register("alexsmobs:void_worm", 0F, com.groid.cinematics.boss.BossScale.ALL);
         if (ModList.get().isLoaded("betterendisland"))com.groid.cinematics.compat.betterendisland.EndIslandCompat.init();

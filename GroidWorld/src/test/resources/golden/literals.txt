@@ -550,6 +550,7 @@
 1	 removed 
 2	 removed=
 1	 rests 
+1	 rewards.
 1	 right now, so that's without any item.
 1	 rises
 2	 rises.
@@ -1768,6 +1769,9 @@
 1	Blend color
 2	BlockEntityTag
 1	Blocks around a Dirge Drummer within which everything of Helvar's fights harder to its drums.
+1	Blocks from the origin (Nether coordinates) past which Nether chests can hold a Heirloom Memory Orb.
+1	Blocks from the origin past which End chests can hold an Esoteric Memory Orb.
+1	Blocks from the world origin past which Overworld chests can hold an Artifact Memory Orb.
 1	Board: 
 32	Body
 53	Body2
@@ -1840,6 +1844,9 @@
 1	Carter
 1	Catch anything? Besides my attention.
 3	Cause
+1	Chance a far-out chest also holds an orb of its dimension's tier.
+1	Chance an Apotheosis boss of Mythic rarity drops its dimension's orb (killed by a player).
+1	Chance any orb that drops is the Unquiet version (a harder memory with a richer reward).
 1	Chance that a natural undead spawn carries Helvar's banner (it empowers undead near it and raises more; 0 turns it off).
 1	Chatting again, then. Idle talk is back.
 1	Chest
@@ -3770,6 +3777,7 @@
 1	Panic
 1	Passengers
 1	Patched. Mostly.
+1	Pays 
 1	Pebblez
 1	Pebblez took The Warden   -16
 3	Penitent
@@ -3943,6 +3951,8 @@
 1	Said that many times, it starts to sound like a spell.
 1	Same tone as last time. Same result.
 1	Same words, less sting. Keep going, it's getting boring.
+1	Same, Ancient rarity.
+1	Same, Artifact rarity or above.
 1	Same. We should start a club.
 1	Sand underfoot. Somewhere a cactus is waiting for you.
 1	Sand. Lots of it. I can't feel my glow.
@@ -4083,6 +4093,7 @@
 1	SourceBlock
 1	Special delivery.
 1	Speed incoming.
+1	Spent when the memory begins.
 1	Stage 
 5	Stages
 1	Standard-Bearer of Helvar
@@ -4468,6 +4479,7 @@
 1	The light you want isn't on right now.
 1	The lock is broken.
 1	The mask is cracking. He split himself to rule better, and it shows.
+1	The memory is still. Not yet.
 1	The mind is broken. His body still sleeps beneath the Overworld, though.
 1	The moon's up. So are the dead, usually.
 1	The most a move's damage can be multiplied by.
@@ -4614,6 +4626,7 @@
 1	Unexpected Roaring Knight stance: 
 1	Unknown move, or no player near it.
 1	Unknown world material 
+1	Unquiet: a harder memory, a richer reward.
 1	Up already? I was just getting to the good part of floating.
 1	Up high. Nice view. A lot of wind for something that can't feel it.
 1	Up to level 
@@ -4621,6 +4634,7 @@
 30	Upperleg2
 1	Ur-Ghast down.
 1	Usage: VoiceBench <clips dir> [whisper dir] [--ptt] [--threads N]
+1	Use to enter a memory.
 1	Usual junk
 4	V
 1	VI
@@ -5833,7 +5847,7 @@
 1	anable
 1	anchor
 1	anchoring
-3	ancient
+4	ancient
 1	ancient city
 2	ancient debris
 2	ancient_cities_warden
@@ -5942,6 +5956,8 @@
 1	apo_reveal
 1	apolog
 1	apologies
+1	apoth.boss
+1	apoth.rarity
 11	apotheosis
 2	apotheosis_nova
 1	appear
@@ -6088,7 +6104,7 @@
 1	arrows knock things further back.
 1	arrows set things on fire.
 3	arsenal
-1	artifact
+3	artifact
 1	artifact_material
 1	as
 1	as written
@@ -6993,6 +7009,7 @@
 36	chest
 3	chestplate
 4	chests
+1	chests/
 1	chests?|barrels?|furnaces?|anvils?|enchanting tables?|beacons?|portals?|villages?|fortress|bastions?|mansions?|monuments?|strongholds?|ancient cit(?:y|ies)|outposts?|spawners?|graves?|nether|biomes?|caves?|ruins?|temples?|bed
 1	chief
 1	children
@@ -8073,7 +8090,7 @@
 1	es
 2	escort
 1	escourt
-1	esoteric
+3	esoteric
 1	esoteric_material
 1	etch
 1	evasion
@@ -9416,7 +9433,7 @@
 1	heh
 1	hehe
 2	height
-1	heirloom
+3	heirloom
 1	heirloom_material
 1	hel
 1	held
@@ -10934,7 +10951,8 @@
 1	melvin0czyk, Pebblez +2   4:12
 1	mem_
 2	members
-1	memory
+2	memory
+1	memory_orb_
 9	mend
 2	mending
 1	mentor
@@ -11390,7 +11408,7 @@
 2	mybro
 4	myself
 1	mysteriousmex21
-4	mythic
+5	mythic
 4	mythic_material
 10	n
 2	n:
@@ -11822,6 +11840,15 @@
 2	orange
 1	orange_tulip
 1	orb
+1	orbBossAncient
+1	orbBossArtifact
+1	orbBossMythic
+1	orbChestChance
+1	orbFarEnd
+1	orbFarNether
+1	orbFarOverworld
+1	orbUnquietChance
+1	orb_loot
 1	organ eyes
 2	organise
 2	organize
@@ -14419,6 +14446,7 @@
 1	unlock
 2	unmark
 1	unpin
+1	unquiet_orb_
 1	unreadable: 
 2	unsave
 1	unseal
