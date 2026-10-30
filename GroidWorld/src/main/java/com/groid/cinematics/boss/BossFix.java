@@ -5,6 +5,7 @@ import com.groid.cinematics.core.command.BossStats;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -42,7 +43,7 @@ import java.util.WeakHashMap;
  * multiplies in), and the permanent potion effects of Configurable Mob Potion Effects (config/configurablemobpotioneffects/permanenteffects.txt).
  * All three mods are reached by reflection and optional. A miniboss keeps its level: it is rolled per spawn and grows with distance.
  * <p>
- * {@code /groid bosses fixstats}: re-apply to every loaded boss (a report first, then healed to full); {@code heal}, {@code ratio} (keep each
+ * {@code /groid bosses fixstats}: re-apply to every loaded boss (a report first, then healed to full); {@code heal [targets]}, {@code ratio [targets]} (a selector fixes just those bosses) (keep each
  * boss's damage ratio), {@code dry} (report only), {@code effects [dry]} (the potion layer only), {@code auto [on|off]} (fix each boss as it loads,
  * once per fix run: an epoch bumped by every real run), {@code watch} (the self-resetting bosses being watched, {@code groid:stat_resetters}).
  * Ported from the pack's fix_boss_stats.js.
@@ -221,12 +222,30 @@ public final class BossFix {
     public static void join(EntityJoinLevelEvent ev) {
         if (!(ev.getLevel() instanceof ServerLevel level) || !(ev.getEntity() instanceof LivingEntity e) || !BossRoster.tracked(e.getType())) return;
         if (e.getType().is(BossRoster.RESETTERS)) WATCH.add(e);
+        if (!ev.loadedFromDisk() && !BossRoster.summon(e)) FRESH.put(e, Heal.FULL);                  // just summoned: healed on the next tick, this boss only
         State st = State.of(level.getServer());
         if (!st.auto || e.getPersistentData().getInt(STAMP) == st.epoch) return;
-        Result r = fix(e, Heal.RATIO);                                                                // a boss loading mid-fight keeps what was taken off it
-        e.getPersistentData().putInt(STAMP, st.epoch);
-        if (r.after != r.before || !r.fx.isEmpty())
-            GroidCinematics.LOG.info("[bosses] auto fix: {} {} -> {} hp {}", BossRoster.id(e.getType()), Math.round(r.before), Math.round(r.after), String.join(" ", r.fx));
+        FRESH.putIfAbsent(e, Heal.RATIO);                                                             // a boss loading mid-fight keeps what was taken off it
+    }
+
+    /** Bosses that just came into the world (not from disk): fixed and healed once, after their own setup has run. */
+    private static final Map<LivingEntity, Heal> FRESH = new java.util.LinkedHashMap<>();
+
+    @SubscribeEvent
+    public static void fresh(TickEvent.ServerTickEvent ev) {
+        if (ev.phase != TickEvent.Phase.END || FRESH.isEmpty()) return;
+        Map<LivingEntity, Heal> now = new java.util.LinkedHashMap<>(FRESH);
+        FRESH.clear();
+        for (var en : now.entrySet()) {                                                               // after the other mods' own setup of the boss has run
+            LivingEntity e = en.getKey();
+            if (!e.isAlive() || e.isRemoved()) continue;
+            Heal heal = en.getValue() == Heal.FULL && BossFights.live(e) != null ? Heal.RATIO : en.getValue();
+            Result r = fix(e, heal);
+            State st = State.of(ev.getServer());
+            e.getPersistentData().putInt(STAMP, st.epoch);
+            if (r.after != r.before || !r.fx.isEmpty())
+                GroidCinematics.LOG.info("[bosses] auto fix: {} {} -> {} hp {}", BossRoster.id(e.getType()), Math.round(r.before), Math.round(r.after), String.join(" ", r.fx));
+        }
     }
 
     private static void record(LivingEntity e) {
@@ -257,10 +276,12 @@ public final class BossFix {
 
     public static LiteralArgumentBuilder<CommandSourceStack> command() {
         return Commands.literal("fixstats")
-                .executes(c -> run(c.getSource(), Heal.FULL, true, true))
-                .then(Commands.literal("heal").executes(c -> run(c.getSource(), Heal.FULL, false, true)))
-                .then(Commands.literal("ratio").executes(c -> run(c.getSource(), Heal.RATIO, false, true)))
-                .then(Commands.literal("dry").executes(c -> run(c.getSource(), Heal.NONE, true, false)))
+                .executes(c -> run(c.getSource(), Heal.FULL, true, true, null))
+                .then(Commands.literal("heal").executes(c -> run(c.getSource(), Heal.FULL, false, true, null))
+                        .then(Commands.argument("targets", EntityArgument.entities()).executes(c -> run(c.getSource(), Heal.FULL, false, true, EntityArgument.getEntities(c, "targets")))))
+                .then(Commands.literal("ratio").executes(c -> run(c.getSource(), Heal.RATIO, false, true, null))
+                        .then(Commands.argument("targets", EntityArgument.entities()).executes(c -> run(c.getSource(), Heal.RATIO, false, true, EntityArgument.getEntities(c, "targets")))))
+                .then(Commands.literal("dry").executes(c -> run(c.getSource(), Heal.NONE, true, false, null)))
                 .then(Commands.literal("effects").executes(c -> fx(c.getSource(), false)).then(Commands.literal("dry").executes(c -> fx(c.getSource(), true))))
                 .then(Commands.literal("auto").executes(c -> auto(c.getSource(), null))
                         .then(Commands.literal("on").executes(c -> auto(c.getSource(), true)))
@@ -281,9 +302,11 @@ public final class BossFix {
     }
 
     /** A report of what would change ({@code report}), then the fix itself unless {@code heal} is NONE. */
-    private static int run(CommandSourceStack src, Heal heal, boolean report, boolean apply) {
+    private static int run(CommandSourceStack src, Heal heal, boolean report, boolean apply, java.util.Collection<? extends Entity> only) {
         effects = null;                                                                               // a config edit counts from this run
-        List<LivingEntity> bosses = loaded(src.getServer());
+        List<LivingEntity> bosses = new ArrayList<>();
+        if (only == null) bosses = loaded(src.getServer());
+        else for (Entity t : only) if (t instanceof LivingEntity l && l.isAlive() && BossRoster.tracked(l.getType())) bosses.add(l);
         if (report) {
             int stale = 0;
             for (LivingEntity e : bosses) {
@@ -296,8 +319,10 @@ public final class BossFix {
         }
         if (!apply) return bosses.size();
         State state = State.of(src.getServer());
-        state.epoch++;
-        state.setDirty();
+        if (only == null) {                                                                           // a targeted fix leaves every other boss stale
+            state.epoch++;
+            state.setDirty();
+        }
         int changed = 0;
         for (LivingEntity e : bosses) {
             Result r = fix(e, heal);
