@@ -197,12 +197,12 @@ public final class ObliteratorDirector {
                 if (t < b.release) s.stop();
                 return;
             }
-            // "Marked. You will be found.": everyone who saw it is marked enough for the hound it sends off at the end
+            // "Marked. You will be found.": everyone who saw it gets one Mark; one already marked enough for a hound has it sent at the end
             if (t == b.mark) for (ServerPlayer p : level.players()) {
                 if (p.isSpectator() || p.isCreative() || (!s.watching(p) && p.distanceToSqr(at) > 300 * 300)) continue;
-                com.groid.cinematics.compat.legendary.obliterator.hunt.Mark.set(p, Math.max(com.groid.cinematics.compat.legendary.obliterator.hunt.Mark.get(p),
-                        com.groid.cinematics.compat.legendary.obliterator.hunt.Mark.HUNTED));
-                com.groid.cinematics.compat.legendary.obliterator.hunt.Pursuers.arm(p, (b.end - t) / 20 + 40);
+                com.groid.cinematics.compat.legendary.obliterator.hunt.Mark.add(p, 1);
+                if (com.groid.cinematics.compat.legendary.obliterator.hunt.Mark.hunted(p))
+                    com.groid.cinematics.compat.legendary.obliterator.hunt.Pursuers.arm(p, (b.end - t) / 20 + 40);
             }
             if (t >= b.release) return;
             // its death is held where it has got to (the clock would carry it up, and on to its end)

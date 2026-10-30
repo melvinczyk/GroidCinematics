@@ -76,7 +76,7 @@ public class SeekerDrone extends HuntMob {
             } else {
                 absent = 0;
                 Pursuers.hasten(p, 20);
-                if (tickCount % 400 == 200 && Mark.get(p) < Mark.MAX) {
+                if (tickCount % 400 == 200 && Mark.get(p) < Mark.MAX && hasLineOfSight(p) && !p.isInvisible()) {
                     act("scan");
                     scan = SCAN;
                     held = true;
@@ -92,10 +92,15 @@ public class SeekerDrone extends HuntMob {
         // the scan: the cutscene's beam, laid from its lantern on them for the length of the animation, rings spreading from their feet
         if (scan > 0) {
             scan--;
-            if (!hasLineOfSight(p) || p.isInvisible()) held = false;
-            if (scan == 0 && held) Watchers.scanned(level, p, this);
-            float k = Math.min(Math.min(SCAN - scan, scan) / 12F, 1F);
-            beam(position().add(0, 0.2, 0), p.position().add(0, RING_DROP, 0), k);
+            if (!hasLineOfSight(p) || p.isInvisible()) {                      // lost behind a wall: the scan is broken off, the beam out
+                scan = 0;
+                held = false;
+                beam(Vec3.ZERO, Vec3.ZERO, 0F);
+            } else {
+                if (scan == 0 && held) Watchers.scanned(level, p, this);
+                float k = Math.min(Math.min(SCAN - scan, scan) / 12F, 1F);
+                beam(position().add(0, 0.2, 0), p.position().add(0, RING_DROP, 0), k);
+            }
         } else beam(Vec3.ZERO, Vec3.ZERO, 0F);
         double a = tickCount * 0.03 + (getId() % 7);
         double r = 9.5;

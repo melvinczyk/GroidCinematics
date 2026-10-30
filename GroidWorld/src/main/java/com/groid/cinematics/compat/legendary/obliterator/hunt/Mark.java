@@ -13,7 +13,7 @@ import net.minecraft.world.entity.player.Player;
  * Kept in the player's persisted data, so it survives death. It is wiped to 0 when the hound dies, or when the hound kills them.
  */
 public final class Mark {
-    public static final int MAX = 5, HUNTED = 3;
+    public static final int MAX = 6, HUNTED = 3;
     private static final String KEY = "GroidHuntMark", VEIL = "GroidHuntVeil";
 
     private Mark() {}

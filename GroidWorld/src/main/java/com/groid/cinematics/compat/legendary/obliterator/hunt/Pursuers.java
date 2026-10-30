@@ -69,7 +69,7 @@ import java.util.WeakHashMap;
 public final class Pursuers {
     public static final String TAG = "GroidPursuer", OWNER = "GroidPursuerFor", ALPHA = "GroidAlpha", LEAVING = "GroidPursuerLeaving";
     private static final String NEXT = "GroidHuntNext", LAST_POS = "GroidHuntAt", LAST_DIM = "GroidHuntDim", LOST = "GroidHuntLost", ELSEWHERE = "GroidHuntElsewhere",
-            LEVEL = "LEVEL", STEP = "GroidHuntStep", HEARD = "GroidHuntHeard", DEBT = "GroidHuntDebt", BIT = "GroidHuntBit";
+            LEVEL = "LEVEL", STEP = "GroidHuntStep", HASTED = "GroidHuntHasted", ANCHOR = "GroidHuntAnchor", ANCHOR_AT = "GroidHuntAnchorAt", HEARD = "GroidHuntHeard", DEBT = "GroidHuntDebt", BIT = "GroidHuntBit";
     private static final ResourceLocation ID = new ResourceLocation("legendary_monsters", "annihilation_pursuer");
     private static final ResourceLocation ALPHA_ID = new ResourceLocation(com.groid.cinematics.GroidCinematics.MOD_ID, AnnihilationAlpha.ID);
     private static final ResourceLocation OBLITERATOR = new ResourceLocation("legendary_monsters", "the_obliterator");
@@ -79,7 +79,7 @@ public final class Pursuers {
      * attribute: the Pursuer's moves are fixed numbers times Legendary Monsters' damage multiplier and never read its attack damage, so the hit is
      * scaled last, as it lands ({@link #onDamage}). Its lunges and teleports move it at their own fixed speeds; only its run is faster.
      */
-    public static final float ALPHA_STAT = 1.5F;
+    public static final float ALPHA_STAT = 1F;                         // the pack's own Alpha entries make it stronger (0.138.0)
     public static final UUID ALPHA_LIFE_ID = UUID.fromString("5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e01");
     private static final AttributeModifier ALPHA_LIFE = new AttributeModifier(ALPHA_LIFE_ID, "alpha life", ALPHA_STAT - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
     /** Its old bite modifier (0.126.x and before): taken off any Alpha saved with it, as the hit is scaled now. */
@@ -124,7 +124,7 @@ public final class Pursuers {
     public static void hasten(ServerPlayer p, long ticks) {
         var d = p.getPersistentData();
         if (next(p) > 0) setNext(p, next(p) - ticks);
-        d.putInt(STEP, d.getInt(STEP) + 1);
+        d.putLong(HASTED, now(p));
     }
 
     private static long now(ServerPlayer p) {
@@ -220,6 +220,12 @@ public final class Pursuers {
                 m = a;
                 Wisps.warn(p, Wisps.Kind.HUNT_ALPHA);
             }
+        } else if (mark < Mark.MAX && m instanceof AnnihilationAlpha) {             // the Mark brought down: the Alpha gives way to a plain hound
+            Mob d = demote(m);
+            if (d != null) {
+                m = d;
+                com.groid.cinematics.GroidCinematics.LOG.info("[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer", p.getGameProfile().getName(), mark);
+            }
         }
         ServerLevel ml = (ServerLevel) m.level();
         ChunkPos cp = new ChunkPos(m.blockPosition());
@@ -247,12 +253,21 @@ public final class Pursuers {
         data.putInt(ELSEWHERE, 0);
         if (m.getTarget() != p) m.setTarget(p);
         double d = m.distanceTo(p);
-        // too far to run: it steps through a rift toward them, every few seconds (each Seeker tagging them shortens the wait)
-        int step = data.getInt(STEP) + 1;
-        data.putInt(STEP, step);
-        if (d > 44 && step >= 4 && !busy(m) && !AlphaLaser.firing(m)) {
-            data.putInt(STEP, 0);
-            riftStep(ml, m, p, d);
+        // stuck: its own AI has found no way to them (walled in, a cave pocket, a pillar) and it has not moved 3 blocks in 8 s
+        var mt = m.getPersistentData();
+        if (!mt.contains(ANCHOR) || m.blockPosition().distSqr(BlockPos.of(mt.getLong(ANCHOR))) > 9 || busy(m)) {
+            mt.putLong(ANCHOR, m.blockPosition().asLong());
+            mt.putLong(ANCHOR_AT, now);
+        }
+        boolean stuck = d > 8 && now - mt.getLong(ANCHOR_AT) > 20 * 8;
+        // too far to run, or stuck: it steps through a rift toward them, every 5 s (3 s while a Seeker Drone is tagging them)
+        long gap = now - data.getLong(HASTED) < 40 ? 60 : 100;
+        if ((d > 44 || stuck) && now - data.getLong(STEP) >= gap && !busy(m) && !AlphaLaser.firing(m)) {
+            data.putLong(STEP, now);
+            if (riftStep(ml, m, p, d, stuck)) {
+                mt.putLong(ANCHOR, m.blockPosition().asLong());
+                mt.putLong(ANCHOR_AT, now);
+            }
         }
         // and it is heard coming, from its side
         if (d > 32 && now - data.getLong(HEARD) > 20 * 10) {
@@ -345,8 +360,19 @@ public final class Pursuers {
      * where it stands: the Alpha comes out of a rift on the spot, with the same share of its life, and the Pursuer is gone. Null if it cannot be.
      */
     static Mob promote(Mob old) {
-        if (!(old.level() instanceof ServerLevel level) || !ForgeRegistries.ENTITY_TYPES.containsKey(ALPHA_ID)) return null;
-        if (!(ForgeRegistries.ENTITY_TYPES.getValue(ALPHA_ID).create(level) instanceof Mob a)) return null;
+        return remake(old, true);
+    }
+
+    /** The other way: the Mark has fallen under {@link Mark#MAX}, so the Alpha steps back into a rift and a plain Pursuer comes out where it stood. */
+    static Mob demote(Mob old) {
+        return remake(old, false);
+    }
+
+    /** The hound remade as the Alpha ({@code alpha}) or a plain Pursuer, where it stands, with the same share of its life. Null if it cannot be. */
+    private static Mob remake(Mob old, boolean alpha) {
+        ResourceLocation id = alpha ? ALPHA_ID : ID;
+        if (!(old.level() instanceof ServerLevel level) || !ForgeRegistries.ENTITY_TYPES.containsKey(id)) return null;
+        if (!(ForgeRegistries.ENTITY_TYPES.getValue(id).create(level) instanceof Mob a)) return null;
         float frac = old.getHealth() / old.getMaxHealth();
         a.moveTo(old.getX(), old.getY(), old.getZ(), old.getYRot(), 0);
         a.finalizeSpawn(level, level.getCurrentDifficultyAt(old.blockPosition()), MobSpawnType.TRIGGERED, null, null);
@@ -354,7 +380,7 @@ public final class Pursuers {
         var tag = a.getPersistentData();
         tag.putBoolean(TAG, true);
         tag.putString(OWNER, old.getPersistentData().getString(OWNER));
-        crown(a);
+        if (alpha) crown(a);
         a.setHealth(Math.max(1F, a.getMaxHealth() * frac));
         a.setTarget(old.getTarget());
         LIVE.remove(old);
@@ -491,10 +517,17 @@ public final class Pursuers {
         return m instanceof AnnihilationAlpha;
     }
 
-    /** Through a rift toward its quarry: it lands 18 to 26 blocks nearer (or, very far behind, 40 to 60 off them). */
-    private static void riftStep(ServerLevel level, Mob m, ServerPlayer p, double d) {
+    /**
+     * Through a rift toward its quarry: it lands 18 to 26 blocks nearer (or, very far behind, 40 to 60 off them); {@code stuck}, 8 to 16 blocks off them
+     * where it can see them. It lands on open ground (under the sky, or in sight of them) before any pocket a column has. True if it stepped.
+     */
+    private static boolean riftStep(ServerLevel level, Mob m, ServerPlayer p, double d, boolean stuck) {
         Vec3 from = m.position();
         BlockPos at = null;
+        if (stuck) for (int tries = 0; tries < 24 && at == null; tries++) {
+            double a = level.random.nextDouble() * Math.PI * 2, r = 8 + level.random.nextDouble() * 8;
+            at = open(level, p, (int) Math.floor(p.getX() + Math.cos(a) * r), (int) Math.floor(p.getZ() + Math.sin(a) * r), true);
+        }
         for (int tries = 0; tries < 12 && at == null; tries++) {
             Vec3 to;
             if (d > 160) {
@@ -506,9 +539,9 @@ public final class Pursuers {
                 Vec3 side = new Vec3(-dir.z, 0, dir.x).scale((level.random.nextDouble() - 0.5) * 10);
                 to = from.add(dir.scale(k)).add(side);
             }
-            at = floor(level, p, (int) Math.floor(to.x), (int) Math.floor(to.z));
+            at = open(level, p, (int) Math.floor(to.x), (int) Math.floor(to.z), false);
         }
-        if (at == null) return;
+        if (at == null) return false;
         com.groid.cinematics.GroidCinematics.LOG.debug("[hunt] rift-step {} -> {} ({} blocks off)", BlockPos.containing(from), at, (int) d);
         rift(level, from);
         level.playSound(null, BlockPos.containing(from), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 0.5F);
@@ -516,6 +549,7 @@ public final class Pursuers {
         m.setYRot(yawTo(m.position(), p.position()));
         rift(level, m.position());
         level.playSound(null, at, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 0.6F);
+        return true;
     }
 
     /** It goes: still, its own teleport clip, and gone a moment later through a rift. */
@@ -575,6 +609,24 @@ public final class Pursuers {
             if (ok(level, b)) return b;
         }
         return null;
+    }
+
+    /**
+     * A floor in this column where it will not be shut in: under the open sky, or in sight of {@code p}, the one nearest their height. {@code seen}: only
+     * one in sight of them. Otherwise, with neither, any floor ({@link #floor}).
+     */
+    private static BlockPos open(ServerLevel level, ServerPlayer p, int x, int z, boolean seen) {
+        if (!level.hasChunk(x >> 4, z >> 4)) return null;
+        BlockPos best = null;
+        for (int y = p.getBlockY() + 10; y > p.getBlockY() - 14; y--) {
+            BlockPos b = new BlockPos(x, y, z);
+            if (!ok(level, b)) continue;
+            boolean sight = level.clip(new net.minecraft.world.level.ClipContext(Vec3.atBottomCenterOf(b).add(0, 1.6, 0), p.getEyePosition(),
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+            if (!(sight || !seen && level.canSeeSky(b))) continue;
+            if (best == null || Math.abs(y - p.getBlockY()) < Math.abs(best.getY() - p.getBlockY())) best = b;
+        }
+        return best != null || seen ? best : floor(level, p, x, z);
     }
 
     private static boolean ok(ServerLevel level, BlockPos b) {

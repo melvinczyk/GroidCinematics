@@ -101,7 +101,7 @@ public final class HuntEntities {
             }
             if (mark >= 1 && mark < Mark.MAX && now >= NEXT_DRONE.getOrDefault(p.getUUID(), 0L) && count(level, p, SeekerDrone.class) == 0) {
                 Mob m = spawn(level, p, DRONE, 14, 22, true);
-                NEXT_DRONE.put(p.getUUID(), now + 20L * (m != null ? 150 - 20 * mark : 10));
+                NEXT_DRONE.put(p.getUUID(), now + (m != null ? droneGap(level) : 20L * 10));
                 if (m != null) Wisps.warn(p, Wisps.Kind.HUNT_DRONE, m);
             }
         }
@@ -111,6 +111,21 @@ public final class HuntEntities {
         int n = 0;
         for (HuntMob m : level.getEntitiesOfClass(HuntMob.class, p.getBoundingBox().inflate(160), e -> type.isInstance(e) && e.isAlive())) if (m.ownedBy(p)) n++;
         return n;
+    }
+
+    /**
+     * Ticks until the next Seeker Drone in this world, after one is sent: the End (their own ground) 4 to 6 minutes, the Overworld 8 to 15, the
+     * Twilight Forest 12 to 17, the Nether 20, any other world 10 to 15.
+     */
+    static long droneGap(ServerLevel level) {
+        var dim = level.dimension();
+        int lo, hi;
+        if (dim == net.minecraft.world.level.Level.END) { lo = 4; hi = 6; }
+        else if (dim == net.minecraft.world.level.Level.OVERWORLD) { lo = 8; hi = 15; }
+        else if (dim == net.minecraft.world.level.Level.NETHER) { lo = 20; hi = 20; }
+        else if (dim.location().toString().equals("twilightforest:twilight_forest")) { lo = 12; hi = 17; }
+        else { lo = 10; hi = 15; }
+        return 20L * 60 * lo + level.random.nextInt(20 * 60 * (hi - lo) + 1);
     }
 
     /** One of ours {@code near} to {@code far} blocks from {@code p}: on open floor, or (flying) in the air above it. */

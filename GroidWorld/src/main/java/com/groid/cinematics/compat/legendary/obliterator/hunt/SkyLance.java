@@ -90,7 +90,7 @@ public class SkyLance extends HuntMob {
                 }
             }
             case 1 -> {
-                if (phaseTick < LOCK) aim = eye;
+                if (phaseTick < LOCK && hasLineOfSight(p)) aim = eye;              // it follows what it sees, never through a wall
                 // the beam finds them, then holds still on the line it will fire along
                 lay(head, phaseTick < LOCK ? 0.2F + 0.35F * phaseTick / LOCK : 0.75F);
                 if (phaseTick >= CHARGE) {
@@ -125,7 +125,14 @@ public class SkyLance extends HuntMob {
             beam(head, head, 0F);
             return;
         }
-        beam(head, head.add(dir.normalize().scale(RANGE + 10)), strength);
+        beam(head, reach(head, dir), strength);
+    }
+
+    /** Where the beam along {@code dir} from {@code head} ends: at its full reach, or at the first block in the way. */
+    private Vec3 reach(Vec3 head, Vec3 dir) {
+        Vec3 far = head.add(dir.normalize().scale(RANGE + 10));
+        return level().clip(new net.minecraft.world.level.ClipContext(head, far, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, this)).getLocation();
     }
 
     private void fire(ServerLevel level, Vec3 head) {
@@ -133,7 +140,7 @@ public class SkyLance extends HuntMob {
         sound(SoundEvents.GUARDIAN_ATTACK, 1.6F, 0.6F);
         sound(SoundEvents.BEACON_DEACTIVATE, 1.2F, 1.8F);
         Vec3 dir = aim.subtract(head).normalize();
-        Vec3 end = head.add(dir.scale(RANGE + 10));
+        Vec3 end = reach(head, dir);                                         // cover stops it
         AABB box = new AABB(head, end).inflate(1.2);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, v -> v != this && !(v instanceof HuntMob) && v.isAlive())) {
             if (distToSegment(e.getBoundingBox().getCenter(), head, end) <= 0.9 + e.getBbWidth() * 0.5) {

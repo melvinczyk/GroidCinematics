@@ -19,23 +19,23 @@ The Dragon was the Obliterator's jailer. When one dies (`HuntState.open`, also s
 keeper and the Obliterator is free: from then on the Hunt runs in **every dimension**, forever, until the Obliterator is killed (`HuntState.end`, on any
 `the_obliterator` death; then every hound leaves and nothing spawns again). Like Helvar's heat, but harder.
 
-**The Mark (0-5)**, persisted, survives death, never fades with time. Shown on the action bar whenever it changes.
+**The Mark (0-6, 0.138.0)**, persisted, survives death, never fades with time. Shown on the action bar whenever it changes.
 - **+1**: a Watcher's finished scan (3 s in sight, 30 blocks, clear line), or a **Seeker Drone's** finished scan (its 3 s beam, held to the end).
 - **-1**: killing **any Wandering Eye** (ours or the Station's own) or a **Seeker Drone**.
 - **0**: killing the hound hunting you (the Hunt on you is over), or being killed by it.
-- The Dragon's death scene marks everyone who saw it to 3 at "Marked. You will be found." (the hound it sends off in the scene comes 40 s after it ends).
+- The Dragon's death scene gives everyone who saw it **+1** at "Marked. You will be found." (0.138.0; it was straight to 3). One already at 3+ has its hound 40 s after the scene ends.
 
 **Who comes**
 | Mark | What |
 |---|---|
 | any | Watchers: End about one per 20 s near you (up to 3); every other world about one per 2-3 minutes (up to 1), day or night. They drift in to some 16 blocks, scan, drift off, blink out after 90 s; left 128 blocks behind they despawn. |
-| 1-4 | A Seeker Drone circles you (one at a time, every 130-70 s); its scan every 20 s marks you; while it lives the hound comes and steps sooner. |
-| 3+ | **One** Annihilation Pursuer (`Pursuers`), and a Sky Lance (every 70 s if none). |
-| 5 | The hound is the **Annihilation Alpha** (`groidcinematics:annihilation_alpha`, see below): a Pursuer one already out is replaced by it where it stands, with the same share of its life. |
+| 1-5 | A Seeker Drone circles you (one at a time; the next comes after the End 4-6 min, Overworld 8-15, Twilight Forest 12-17, Nether 20, any other world 10-15: `HuntEntities.droneGap`); its scan every 20 s marks you, only while it sees you (a wall breaks the scan off); while it lives the hound comes and steps sooner. |
+| 3+ | **One** Annihilation Pursuer (`Pursuers`), and a Sky Lance (every 70 s if none; it aims only while it sees you, and its shot stops at the first block). |
+| 6 | The hound is the **Annihilation Alpha** (`groidcinematics:annihilation_alpha`, see below): a Pursuer one already out is replaced by it where it stands, with the same share of its life. Bring the Mark back under 6 and the Alpha gives way to a plain Pursuer the same way (`Pursuers.demote`); under 3 the hound leaves: lowering the Mark is the third way out, besides killing it or being killed. |
 
 **The hound** (one at a time, the Soul Rider's tracking made harder): out of a rift 70-110 blocks off (36-60 if no ground), the player's light dims and a
 toll sounds. Its chunk is ticketed wherever it is (a restart wakes it where it was last; lost for 30 s, another is sent). Beyond 44 blocks it **rift-steps**
-18-26 blocks toward you every 4 s (each Drone second shortens it; past 160 blocks it lands 40-60 off you); within it, its own AI fights. Heard every 10 s from
+18-26 blocks toward you every 5 s (3 s while a Drone tags you; past 160 blocks it lands 40-60 off you), landing under the open sky or in sight of you before any cave pocket; **stuck** (not moved 3 blocks in 8 s, 8+ blocks off) it steps to 8-16 blocks off you where it can see you (0.138.0); within it, its own AI fights. Heard every 10 s from
 its side. **Follows through every world**, the same hound with the same wounds, `max(3, 13 - 2 x Mark)` seconds after the crossing. **Bite unmakes**:
 each bite takes a heart off max health (up to 5) until it is gone. **No sleeping** while it hunts you.
 It **goes** (still, its own teleport clip, state 18, gone 16 ticks later) when your Mark falls to 2 or less, when it has killed you (Mark to 0), when you log
@@ -60,7 +60,7 @@ registered in `HuntEntities`. Alphas of the old kind (a Pursuer tagged `GroidAlp
   (`tools/host_mobs/hunt_alpha.py`, at (0,184) and (50,184)). `-Pautoshot=huntalphahead` films the head through a fight.
 - **Trophy**: `groidcinematics_annihilation_alpha_trophy` (the head, with the hardware but not the collar, which is outside the head's bones).
 - **Look**: 1.35x larger, albino with red eyes and a red eye glow (`tools/host_mobs/hunt_alpha.py`), on `client/AlphaModel`.
-- **Stats**: 1.5x a plain hound's life, harm and pace, counted after the pack's buffs. Life and pace are total multipliers, so they scale whatever the pack
+- **Stats** (0.138.0: **1x**, as a plain hound; the pack's own Alpha entries make it stronger, and its moves run at a Pursuer's pace, `HASTE` 1). Before: 1.5x a plain hound's life, harm and pace, counted after the pack's buffs. Life and pace are total multipliers, so they scale whatever the pack
   stacks on it. A Pursuer's moves are fixed numbers times Legendary Monsters' damage multiplier (they never read its attack damage), so each hit is
   scaled last (`LivingDamageEvent`, lowest priority): a hit a plain hound lands for 60 the Alpha lands for 90, absorption hearts and the server's on-hit
   Harming included (`Pursuers.onDamage`).
