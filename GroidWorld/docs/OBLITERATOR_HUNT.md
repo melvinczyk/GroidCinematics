@@ -19,19 +19,19 @@ The Dragon was the Obliterator's jailer. When one dies (`HuntState.open`, also s
 keeper and the Obliterator is free: from then on the Hunt runs in **every dimension**, forever, until the Obliterator is killed (`HuntState.end`, on any
 `the_obliterator` death; then every hound leaves and nothing spawns again). Like Helvar's heat, but harder.
 
-**The Mark (0-5)**, persisted, survives death, never fades with time. Shown on the action bar whenever it changes.
+**The Mark (0-6, 0.138.0)**, persisted, survives death, never fades with time. Shown on the action bar whenever it changes.
 - **+1**: a Watcher's finished scan (3 s in sight, 30 blocks, clear line), or a **Seeker Drone's** finished scan (its 3 s beam, held to the end).
 - **-1**: killing **any Wandering Eye** (ours or the Station's own) or a **Seeker Drone**.
 - **0**: killing the hound hunting you (the Hunt on you is over), or being killed by it.
-- The Dragon's death scene marks everyone who saw it to 3 at "Marked. You will be found." (the hound it sends off in the scene comes 40 s after it ends).
+- The Dragon's death scene gives everyone who saw it **+1** at "Marked. You will be found." (0.138.0; it was straight to 3). One already at 3+ has its hound 40 s after the scene ends.
 
 **Who comes**
 | Mark | What |
 |---|---|
 | any | Watchers: End about one per 20 s near you (up to 3); every other world about one per 2-3 minutes (up to 1), day or night. They drift in to some 16 blocks, scan, drift off, blink out after 90 s; left 128 blocks behind they despawn. |
-| 1-4 | A Seeker Drone circles you (one at a time, every 130-70 s); its scan every 20 s marks you; while it lives the hound comes and steps sooner. |
-| 3+ | **One** Annihilation Pursuer (`Pursuers`), and a Sky Lance (every 70 s if none). |
-| 5 | The hound is the **Annihilation Alpha** (`groidcinematics:annihilation_alpha`, see below): a Pursuer one already out is replaced by it where it stands, with the same share of its life. |
+| 1-5 | A Seeker Drone circles you (one at a time; the next comes after the End 4-6 min, Overworld 8-15, Twilight Forest 12-17, Nether 20, any other world 10-15: `HuntEntities.droneGap`); its scan every 20 s marks you, only while it sees you (a wall breaks the scan off); while it lives the hound comes and steps sooner. |
+| 3+ | **One** Annihilation Pursuer (`Pursuers`), and a Sky Lance (every 70 s if none; it aims only while it sees you, and its shot stops at the first block). |
+| 6 | The hound is the **Annihilation Alpha** (`groidcinematics:annihilation_alpha`, see below): a Pursuer one already out is replaced by it where it stands, with the same share of its life. Bring the Mark back under 6 and the Alpha gives way to a plain Pursuer the same way (`Pursuers.demote`); under 3 the hound leaves: lowering the Mark is the third way out, besides killing it or being killed. |
 
 **The hound** (one at a time, the Soul Rider's tracking made harder): out of a rift 70-110 blocks off (36-60 if no ground), the player's light dims and a
 toll sounds. Its chunk is ticketed wherever it is (a restart wakes it where it was last; lost for 30 s, another is sent). Beyond 44 blocks it **rift-steps**

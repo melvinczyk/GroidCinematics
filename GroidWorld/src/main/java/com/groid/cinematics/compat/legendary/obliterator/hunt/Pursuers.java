@@ -220,6 +220,12 @@ public final class Pursuers {
                 m = a;
                 Wisps.warn(p, Wisps.Kind.HUNT_ALPHA);
             }
+        } else if (mark < Mark.MAX && m instanceof AnnihilationAlpha) {             // the Mark brought down: the Alpha gives way to a plain hound
+            Mob d = demote(m);
+            if (d != null) {
+                m = d;
+                com.groid.cinematics.GroidCinematics.LOG.info("[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer", p.getGameProfile().getName(), mark);
+            }
         }
         ServerLevel ml = (ServerLevel) m.level();
         ChunkPos cp = new ChunkPos(m.blockPosition());
@@ -345,8 +351,19 @@ public final class Pursuers {
      * where it stands: the Alpha comes out of a rift on the spot, with the same share of its life, and the Pursuer is gone. Null if it cannot be.
      */
     static Mob promote(Mob old) {
-        if (!(old.level() instanceof ServerLevel level) || !ForgeRegistries.ENTITY_TYPES.containsKey(ALPHA_ID)) return null;
-        if (!(ForgeRegistries.ENTITY_TYPES.getValue(ALPHA_ID).create(level) instanceof Mob a)) return null;
+        return remake(old, true);
+    }
+
+    /** The other way: the Mark has fallen under {@link Mark#MAX}, so the Alpha steps back into a rift and a plain Pursuer comes out where it stood. */
+    static Mob demote(Mob old) {
+        return remake(old, false);
+    }
+
+    /** The hound remade as the Alpha ({@code alpha}) or a plain Pursuer, where it stands, with the same share of its life. Null if it cannot be. */
+    private static Mob remake(Mob old, boolean alpha) {
+        ResourceLocation id = alpha ? ALPHA_ID : ID;
+        if (!(old.level() instanceof ServerLevel level) || !ForgeRegistries.ENTITY_TYPES.containsKey(id)) return null;
+        if (!(ForgeRegistries.ENTITY_TYPES.getValue(id).create(level) instanceof Mob a)) return null;
         float frac = old.getHealth() / old.getMaxHealth();
         a.moveTo(old.getX(), old.getY(), old.getZ(), old.getYRot(), 0);
         a.finalizeSpawn(level, level.getCurrentDifficultyAt(old.blockPosition()), MobSpawnType.TRIGGERED, null, null);
@@ -354,7 +371,7 @@ public final class Pursuers {
         var tag = a.getPersistentData();
         tag.putBoolean(TAG, true);
         tag.putString(OWNER, old.getPersistentData().getString(OWNER));
-        crown(a);
+        if (alpha) crown(a);
         a.setHealth(Math.max(1F, a.getMaxHealth() * frac));
         a.setTarget(old.getTarget());
         LIVE.remove(old);
