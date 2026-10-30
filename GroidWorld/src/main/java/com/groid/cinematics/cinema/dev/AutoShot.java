@@ -137,6 +137,10 @@ public final class AutoShot {
             world = "paimon_test";
             flat = true;
         }
+        if (MODE.equals("damageaudit")) {                               // boss.DamageAudit: a flat world, then the audit runs and quits
+            world = "audit_test";
+            flat = true;
+        }
         if (MODE.equals("eye") || MODE.equals("eyeacts")) {             // the post-Enforcer mechanics: the Eye, the dawn ledger, the dream, a Herald, the King
             world = "eye_test";
             flat = true;
@@ -184,7 +188,7 @@ public final class AutoShot {
         tick++;
         if (tick == 1) {
             if (!SHOW_GUI) mc.options.hideGui = true;           // F1 from the start: frames without hotbar and chat (-Pautoshotgui keeps them; a plan may still show it per shot)
-            plan();
+            if (!MODE.equals("damageaudit")) plan();           // the audit only needs the world: boss.DamageAudit runs and quits on its own
         }
         shoot(mc);
         if (tick < waitUntil || STEPS.isEmpty()) return;

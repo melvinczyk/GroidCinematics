@@ -42,6 +42,11 @@ public final class SummonQuiet {
         });
     }
 
+    /** A spot where scenes are not shown for the next while (as if a command had summoned a mob there). */
+    public static void mark(ServerLevel level, Vec3 at) {
+        SPOTS.add(new Spot(level, at, level.getGameTime() + WINDOW));
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onCommand(CommandEvent event) {
         String line = event.getParseResults().getReader().getString().trim();

@@ -42,10 +42,19 @@ minecraft {
                 if (project.hasProperty('autoshotgui')) property 'groidcine.autoshotgui', 'true'      // frames keep the HUD (default: F1, hidden)
                 args '--width', (project.findProperty('autoshotW') ?: '854').toString(), '--height', (project.findProperty('autoshotH') ?: '480').toString()
             }
+            // ./gradlew runClient -Pdamageaudit : the same audit on the client's integrated server (the dedicated server cannot load the pack's client-only mods)
+            if (project.hasProperty('damageaudit')) {
+                property 'groid.damageaudit', 'true'
+                property 'groidcine.autoshot', 'damageaudit'
+            }
             // ./gradlew runClient -Pwisptrace : write every Wisp exchange to the log and run/logs/wisp_trace.log (also shown by /wisp trace)
             if (project.hasProperty('wisptrace')) property 'groidcine.wisptrace', 'true'
         }
-        server { args '--nogui' }
+        server {
+            args '--nogui'
+            // ./gradlew runServer -Pdamageaudit : boss.DamageAudit measures every boss we touched against the pack's attributes, writes run/damage_audit.txt, stops
+            if (project.hasProperty('damageaudit')) property 'groid.damageaudit', 'true'
+        }
     }
 }
 
@@ -93,7 +102,7 @@ dependencies {
     // HolyHell: the cult's HolyHell bodies are its own mobs, subclassed and recoloured at run time (compat/holyhell; optional at runtime, never class-loaded without it)
     implementation fg.deobf("local:holyhell:${holyhell_version}")
     // Jaden's Nether Expansion (the Treacherous Candle, the Sanctum) and its API: dev client only, the scene finds the candle by registry name
-    // the pack's attribute makers (dev runs only: boss damage tests): Auto Leveling's levels, AttributeSetter's datapack, Apothic Attributes' shred and pierce
+    // the pack's attribute makers (dev runs only: the damage audit, /groid boss audit): Auto Leveling's levels, AttributeSetter's datapack, Apothic Attributes' shred and pierce
     runtimeOnly fg.deobf("local:AutoLeveling:1.20-1.19b")
     runtimeOnly fg.deobf("local:attributesetter:2.1.1-forge")
     runtimeOnly fg.deobf("local:ApothicAttributes:1.20.1-1.3.7")
