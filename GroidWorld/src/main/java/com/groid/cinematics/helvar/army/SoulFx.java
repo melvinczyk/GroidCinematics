@@ -30,6 +30,8 @@ public class SoulFx extends Entity implements HostEntities.Ephemeral {
     public static final int STREAM = 0, DECAL = 1, FLAME = 2;
     public static final int SEAL = 3, PILLAR = 4, WAVE = 5, FISSURE = 6, METEOR = 7, BLADE = 8, LANCE = 9, NOVA = 10, CHAIN = 11, ORBIT = 12,
             WARD = 13, VORTEX = 14, RIFT = 15, BURST = 16, RISE = 17;
+    /** How long his lance's line is shown before it strikes through (a {@link #LANCE}'s {@code radius}: its wind, ticks). */
+    public static final int LANCE_WIND = 12;
     /** For what lasts until it is taken away. */
     public static final int FOREVER = 20 * 60 * 60;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(SoulFx.class, EntityDataSerializers.INT),
@@ -175,7 +177,8 @@ public class SoulFx extends Entity implements HostEntities.Ephemeral {
     @Override
     public void tick() {
         super.tick();
-        if (kind() == BLADE) setPos(position().add(getDeltaMovement()));
+        // a blade hangs where it was made for its hover ({@code param} ticks), then flies: in step with its hits (HelvarAttacks.fly)
+        if (kind() == BLADE && tickCount >= param()) setPos(position().add(getDeltaMovement()));
         if (level().isClientSide()) return;
         if (--ttl <= 0) {
             discard();

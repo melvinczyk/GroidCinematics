@@ -55,7 +55,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * the body controller plays idle / walk / rise / death, or a held loop from {@link #holdLoop()} (a shield wall, a planted standard).</li>
  * </ul>
  */
-public abstract class KeptMob extends Monster implements GeoEntity, HostEntities.Acts {
+public abstract class KeptMob extends Monster implements GeoEntity, HostEntities.Acts, com.groid.cinematics.helvar.army.Rising.Climber {
     public static final int RISE_TICKS = 48;
     private static final EntityDataAccessor<Integer> RISING = SynchedEntityData.defineId(KeptMob.class, EntityDataSerializers.INT);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -133,6 +133,11 @@ public abstract class KeptMob extends Monster implements GeoEntity, HostEntities
     }
 
     @Override
+    public int riseTicks() {
+        return isRising() ? entityData.get(RISING) : 0;
+    }
+
+    @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance diff, MobSpawnType how, @Nullable SpawnGroupData data, @Nullable CompoundTag tag) {
         SpawnGroupData out = super.finalizeSpawn(level, diff, how, data, tag);
         if (how == MobSpawnType.EVENT || how == MobSpawnType.MOB_SUMMONED || how == MobSpawnType.SPAWN_EGG) beginRise();
@@ -150,7 +155,7 @@ public abstract class KeptMob extends Monster implements GeoEntity, HostEntities
                 BlockState below = level().getBlockState(blockPosition().below());
                 if (!below.isAir()) for (int i = 0; i < 3; i++)
                     level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, below), getRandomX(0.9), getY() + 0.1, getRandomZ(0.9), 0, 0.15, 0);
-                if (random.nextInt(2) == 0) level().addParticle(ParticleTypes.SOUL, getRandomX(0.6), getY() + 0.2, getRandomZ(0.6), 0, 0.06, 0);
+                if (random.nextInt(2) == 0) level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, getRandomX(0.6), getY() + 0.2, getRandomZ(0.6), 0, 0.03, 0);
             }
             if (!level().isClientSide() && r == RISE_TICKS) level().playSound(null, blockPosition(), SoundEvents.ROOTED_DIRT_BREAK, SoundSource.HOSTILE, 1.4F, 0.5F);
         }
@@ -217,7 +222,7 @@ public abstract class KeptMob extends Monster implements GeoEntity, HostEntities
     protected void tickDeath() {
         ++deathTime;
         if (level().isClientSide() && deathTime > deathTicks() - 10 && random.nextInt(2) == 0)
-            level().addParticle(ParticleTypes.SOUL, getRandomX(0.8), getY() + random.nextDouble() * 0.6, getRandomZ(0.8), 0, 0.05, 0);
+            level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, getRandomX(0.8), getY() + random.nextDouble() * 0.6, getRandomZ(0.8), 0, 0.02, 0);
         if (deathTime >= deathTicks() && !level().isClientSide() && !isRemoved()) {
             level().broadcastEntityEvent(this, (byte) 60);
             remove(RemovalReason.KILLED);

@@ -237,7 +237,6 @@ public final class HelvarPower extends ArmorPower {
             int delay = 14 + i * 6;
             SoulFx.spawn(level, SoulFx.SEAL, spot, delay + 10, 1.2F, 0, 0);
             Powers.at(p, delay, () -> {
-                SoulFx.spawn(level, SoulFx.RISE, spot, 30, 1, 0, 0);
                 SoulZombie z = HostEntities.SOUL_ZOMBIE.get().create(level);
                 if (z == null) return;
                 z.moveTo(spot.x, spot.y, spot.z, p.getYRot(), 0);
@@ -253,6 +252,7 @@ public final class HelvarPower extends ArmorPower {
                 z.setCanPickUpLoot(false);
                 KeptGuard.raise(z, p, RAISE_TICKS);
                 level.addFreshEntity(z);
+                com.groid.cinematics.helvar.army.Rising.up(level, z);
                 level.playSound(null, BlockPos.containing(spot), SoundEvents.ZOMBIE_AMBIENT, SoundSource.PLAYERS, 1F, 0.5F);
             });
         }

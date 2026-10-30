@@ -32,7 +32,8 @@ import java.util.WeakHashMap;
  *     you in turn, erupting), and his heavy blow's <b>fissure</b>.</li>
  * <li>Undead: his leap lands in a rolling <b>shockwave</b> (jump it).</li>
  * <li>The Echo: <b>Grasp</b> (a soul tentacle under one of you), <b>Soul Nova</b> (a ring as wide as the blast closing on him; be out of it
- *     or out of his sight), his combo's <b>soul blades</b> and his thrust's spectral <b>lance</b>.</li>
+ *     or out of his sight), his combo's <b>soul blades</b> and his thrust's spectral <b>lance</b>; <b>Echoes of the Kept</b> (three Charred
+ *     Knights rising round you, striking as one), the <b>Halo of Swords</b> and <b>Judgement</b> (his sword, huge, falling on you).</li>
  * </ul>
  */
 public final class HelvarAttacks {
@@ -225,6 +226,7 @@ public final class HelvarAttacks {
             SoulFx.spawn(level, SoulFx.SEAL, at, land, 1.3F, 0, 0);
             SoulFx fx = SoulFx.blade(level, top, down.scale(1.4), land + 12);
             fx.setParam(land - 7);
+            fx.setRadius(1.5F);                         // his sword at its own size, near enough
             at(h, now + land - 7, () -> {
                 level.playSound(null, BlockPos.containing(top), SoundEvents.TRIDENT_THROW, SoundSource.HOSTILE, 0.9F, 0.5F);
                 fly(level, h, fx, top, down, dmg, 0);
@@ -255,6 +257,134 @@ public final class HelvarAttacks {
         return wind + 2 * gap + 12;
     }
 
+    /**
+     * The Echo's Echoes of the Kept: three of his Charred Knights tear up out of the floor round one of you, already swinging, and uppercut
+     * together into the ring they close (shown under you from the first moment: be out of it when they strike). Then they go back to smoke.
+     */
+    static int echoes(ServerLevel level, UnderworldKnightEntity h, List<ServerPlayer> ps, float dmg) {
+        if (!net.minecraftforge.fml.ModList.get().isLoaded("legendary_monsters")) return 0;
+        List<ServerPlayer> targets = new ArrayList<>(ps);
+        targets.removeIf(Player::isCreative);
+        if (targets.isEmpty()) return 0;
+        ServerPlayer t = targets.get(level.random.nextInt(targets.size()));
+        Vec3 c = ground(level, h, t.position());
+        if (c == null) return 0;
+        long now = level.getGameTime();
+        int climb = 6, strike = climb + com.groid.cinematics.compat.legendary.host.Charred.UPPERCUT_HIT;
+        double ring = 2.4;
+        SoulFx.spawn(level, SoulFx.SEAL, c, strike, (float) ring, 0, 0);
+        level.playSound(null, BlockPos.containing(c), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 3F, 0.5F);
+        level.playSound(null, BlockPos.containing(c), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1.5F, 1.4F);
+        List<net.minecraft.world.entity.Mob> knights = new ArrayList<>();
+        double a0 = level.random.nextDouble() * Math.PI * 2;
+        for (int i = 0; i < 3; i++) {
+            double a = a0 + i * Math.PI * 2 / 3;
+            Vec3 at = ground(level, h, c.add(Math.cos(a) * (ring + 0.6), 0, Math.sin(a) * (ring + 0.6)));
+            if (at == null) continue;
+            var k = com.groid.cinematics.helvar.army.Units.unit(level, "charred", BlockPos.containing(at), h.getUUID());
+            if (k == null) continue;
+            float yaw = (float) (Math.atan2(c.z - at.z, c.x - at.x) * (180 / Math.PI)) - 90F;
+            k.moveTo(at.x, at.y, at.z, yaw, 0);
+            k.setYHeadRot(yaw);
+            k.yBodyRot = yaw;
+            var ad = k.getAttribute(Attributes.ATTACK_DAMAGE);
+            if (ad != null) ad.setBaseValue(0);           // the strike is ours (below), on the ring it showed
+            k.getPersistentData().putString("GroidCamp", h.getUUID().toString());
+            level.addFreshEntity(k);
+            com.groid.cinematics.helvar.army.Rising.up(level, k, climb);
+            knights.add(k);
+        }
+        if (knights.isEmpty()) return 0;
+        at(h, now + climb, () -> {
+            for (var k : knights) if (k.isAlive()) com.groid.cinematics.compat.legendary.host.Charred.uppercut(k);
+        });
+        at(h, now + strike, () -> {
+            level.playSound(null, BlockPos.containing(c), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2F, 0.5F);
+            level.playSound(null, BlockPos.containing(c), SoundEvents.WARDEN_ATTACK_IMPACT, SoundSource.HOSTILE, 2F, 0.7F);
+            SoulFx.spawn(level, SoulFx.PILLAR, c, 18, 1.4F, 3.5F, 0);
+            for (LivingEntity v : victims(level, h, c, ring, 2.5)) hurt(h, v, dmg, c, 0.2, 0.9);
+        });
+        at(h, now + strike + 16, () -> {
+            for (var k : knights) {
+                if (!k.isAlive()) continue;
+                SoulFx.spawn(level, SoulFx.BURST, k.position().add(0, 1.2, 0), 16, 1.2F, 0, 0);
+                SoulFx.spawn(level, SoulFx.RIFT, k.position(), 16, 1.0F, 0, 0);
+                k.discard();
+            }
+        });
+        return strike + 20;
+    }
+
+    /**
+     * The Echo's Halo of Swords: ghosts of his sword stand up in a halo behind him, points turned on one of you, and are loosed one after
+     * another, each along the line to where you stood when it turned (keep moving).
+     */
+    static int halo(ServerLevel level, UnderworldKnightEntity h, List<ServerPlayer> ps, float dmg) {
+        List<ServerPlayer> targets = new ArrayList<>(ps);
+        targets.removeIf(Player::isCreative);
+        if (targets.isEmpty()) return 0;
+        ServerPlayer t = targets.get(level.random.nextInt(targets.size()));
+        long now = level.getGameTime();
+        int n = 8, first = 18, gap = 4;
+        level.playSound(null, h.blockPosition(), SoundEvents.TRIDENT_RETURN, SoundSource.HOSTILE, 3F, 0.4F);
+        level.playSound(null, h.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 2F, 0.5F);
+        Vec3 back = Vec3.directionFromRotation(0, h.getYRot()).scale(-1.2), right = Vec3.directionFromRotation(0, h.getYRot() + 90);
+        for (int i = 0; i < n; i++) {
+            double a = Math.PI * (0.12 + 0.76 * i / (n - 1));            // a half-circle over his shoulders
+            Vec3 start = h.position().add(back).add(right.scale(Math.cos(a) * 3.2)).add(0, 2.6 + Math.sin(a) * 2.6, 0);
+            int hover = first + i * gap;
+            int k = i;
+            // each turns to its mark a moment before it goes; drawn hanging until then
+            Vec3 aim = t.position().add(t.getDeltaMovement().multiply(1, 0, 1).scale(hover * 0.5)).add(0, 1.0, 0);
+            Vec3 dir = aim.subtract(start).normalize();
+            SoulFx fx = SoulFx.blade(level, start, dir.scale(1.4), hover + 32);
+            fx.setParam(hover);
+            fx.setRadius(1.15F);
+            at(h, now + hover, () -> {
+                level.playSound(null, BlockPos.containing(start), SoundEvents.TRIDENT_THROW, SoundSource.HOSTILE, 1.4F, 0.5F + 0.05F * k);
+                fly(level, h, fx, start, dir, dmg, 0);
+            });
+        }
+        return first + n * gap + 8;
+    }
+
+    /**
+     * The Echo's Judgement: a ghost of his sword, half again his own, hangs point-down over one of you and falls on the seal it
+     * burns there; where it strikes, the floor erupts and a ring of soul fire rolls out (jump it).
+     */
+    static int judgement(ServerLevel level, UnderworldKnightEntity h, List<ServerPlayer> ps, float dmg) {
+        List<ServerPlayer> targets = new ArrayList<>(ps);
+        targets.removeIf(Player::isCreative);
+        if (targets.isEmpty()) return 0;
+        ServerPlayer t = targets.get(level.random.nextInt(targets.size()));
+        Vec3 c = ground(level, h, t.position());
+        if (c == null) return 0;
+        long now = level.getGameTime();
+        int land = 36, fall = 9;
+        double r = 3.2, tip = 2.6;                         // the drawn blade's point is this far ahead of its middle (client/PhantomSword at 1.25x)
+        Vec3 top = c.add(0, 1.6 * fall + tip, 0);
+        SoulFx.spawn(level, SoulFx.SEAL, c, land, (float) r, 0, 0);
+        SoulFx blade = SoulFx.blade(level, top, new Vec3(0, -1.6, 0), land + 2);
+        blade.setParam(land - fall);
+        blade.setRadius(2.5F);
+        level.playSound(null, BlockPos.containing(c), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 3F, 0.4F);
+        at(h, now + land - fall, () -> level.playSound(null, BlockPos.containing(top), SoundEvents.TRIDENT_THUNDER, SoundSource.HOSTILE, 2F, 0.7F));
+        at(h, now + land, () -> {
+            blade.discard();
+            // it stands in the floor a moment where it struck (stilled, point down)
+            SoulFx stuck = SoulFx.blade(level, c.add(0, tip - 0.8, 0), new Vec3(0, -0.01, 0), 24);
+            stuck.setParam(SoulFx.FOREVER);
+            stuck.setRadius(2.5F);
+            level.playSound(null, BlockPos.containing(c), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 2.5F, 0.6F);
+            level.playSound(null, BlockPos.containing(c), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2F, 0.8F);
+            SoulFx.spawn(level, SoulFx.RISE, c, 26, (float) r, 10, 0);
+            SoulFx.spawn(level, SoulFx.PILLAR, c, 20, 2.2F, 6F, 0);
+            for (LivingEntity v : victims(level, h, c, r, 4)) hurt(h, v, dmg * 1.6F, c, 1.2, 0.7);
+            shockwave(level, h, c, dmg * 0.7F, 10);
+        });
+        return land + 16;
+    }
+
     /** One soul blade in flight: 1.4 blocks a tick, until it strikes something or a wall, or has gone 40 blocks. */
     private static void fly(ServerLevel level, UnderworldKnightEntity h, SoulFx fx, Vec3 at, Vec3 dir, float dmg, int step) {
         Vec3 next = at.add(dir.scale(1.4));
@@ -272,14 +402,14 @@ public final class HelvarAttacks {
         at(h, level.getGameTime() + 1, () -> fly(level, h, fx, next, dir, dmg, step + 1));
     }
 
-    /** His thrust runs on as a spectral lance: the line ahead of him, shown for a breath, then struck through. */
+    /** His thrust runs on as a spectral lance: the line ahead of him, shown along the floor for {@link SoulFx#LANCE_WIND} ticks, then struck through. */
     static void lance(ServerLevel level, UnderworldKnightEntity h, float dmg) {
         Vec3 fwd = Vec3.directionFromRotation(0, h.getYRot());
         Vec3 from = h.position().add(0, 1.6, 0);
         double len = 1.5;
         while (len < 18 && level.getBlockState(BlockPos.containing(from.add(fwd.scale(len + 0.5)))).getCollisionShape(level, BlockPos.containing(from.add(fwd.scale(len + 0.5)))).isEmpty()) len += 0.5;
-        SoulFx.spawn(level, SoulFx.LANCE, from, 18, 1, (float) len, h.getYRot());
-        at(h, level.getGameTime() + 8, () -> {
+        SoulFx.spawn(level, SoulFx.LANCE, from, SoulFx.LANCE_WIND + 10, SoulFx.LANCE_WIND, (float) len, h.getYRot());
+        at(h, level.getGameTime() + SoulFx.LANCE_WIND, () -> {
             Set<UUID> hit = new HashSet<>();
             level.playSound(null, h.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_3, SoundSource.HOSTILE, 1.6F, 0.6F);
             for (double k = 1.5; k <= 18; k += 0.5) {

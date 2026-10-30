@@ -21,6 +21,15 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 public final class Charred {
     private Charred() {}
 
+    /** The Beheaded Knight's uppercut (its attack state 2), started now; it lands {@link #UPPERCUT_HIT} ticks on. False if {@code m} is no knight of the mod's. */
+    public static boolean uppercut(Mob m) {
+        if (!(m instanceof net.miauczel.legendary_monsters.entity.AnimatedMonster.OriginClasses.IAnimatedMonster a)) return false;
+        a.setAttackState(2);
+        return true;
+    }
+
+    public static final int UPPERCUT_HIT = 18;
+
     static AttributeSupplier.Builder buff(AttributeSupplier.Builder b) {
         return b.add(Attributes.ARMOR, 12).add(Attributes.FOLLOW_RANGE, 48);
     }

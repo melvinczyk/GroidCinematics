@@ -177,6 +177,9 @@ public final class HelvarFight {
             case "haunt" -> startHaunt(level, h, f, ps, now);
             case "phantom" -> HelvarAttacks.phantomBlades(level, h, ps, dmg);
             case "rings" -> HelvarAttacks.spiritRings(level, h, dmg);
+            case "echoes" -> HelvarAttacks.echoes(level, h, ps, dmg);
+            case "halo" -> HelvarAttacks.halo(level, h, ps, dmg * 0.6F);
+            case "judgement" -> HelvarAttacks.judgement(level, h, ps, dmg);
             case "nova" -> {
                 int t = HelvarAttacks.nova(level, h, dmg, f.souls);
                 releaseSouls(level, h, f, false);
@@ -215,6 +218,9 @@ public final class HelvarFight {
                 can.add("haunt");
                 can.add("phantom");
                 can.add("rings");
+                can.add("echoes");
+                can.add("halo");
+                can.add("judgement");
             }
         }
         can.remove(f.lastMove);
@@ -315,7 +321,7 @@ public final class HelvarFight {
             level.addFreshEntity(c);
             f.candles.add(c.getUUID());
             made.add(c);
-            SoulFx.spawn(level, SoulFx.RISE, c.position(), 16, 1, 0, 0);
+            com.groid.cinematics.helvar.army.Rising.up(level, c, 22);
         }
         if (made.isEmpty()) {
             f.nextCandles = now + 20 * 10;
@@ -466,7 +472,7 @@ public final class HelvarFight {
             if (p.charge) m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 1, false, false));
             level.addFreshEntity(m);
             f.adds.add(m.getUUID());
-            SoulFx.spawn(level, SoulFx.RISE, m.position(), 16, 1, 0, 0);
+            com.groid.cinematics.helvar.army.Rising.up(level, m);
         }
     }
 
@@ -528,7 +534,7 @@ public final class HelvarFight {
         level.addFreshEntity(c);
         f.clerk = c.getUUID();
         f.adds.add(c.getUUID());
-        SoulFx.spawn(level, SoulFx.RISE, c.position(), 16, 1, 0, 0);
+        com.groid.cinematics.helvar.army.Rising.up(level, c);
         level.playSound(null, at, SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 2F, 0.6F);
         return 15;
     }
