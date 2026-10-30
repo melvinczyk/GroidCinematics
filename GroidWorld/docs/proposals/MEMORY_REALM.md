@@ -15,6 +15,17 @@ Proposal, not built. Decisions made with the owner on 2026-10-30. Companion to `
 - **Sigils of Enhancement** (augmenting) stay craftable with an expensive recipe, and some memory challenges also drop them.
 - Memory bosses (about 20): about 8 empowered versions of existing world bosses, about 12 from pack mods.
 
+## Orbs (decided 2026-10-30)
+
+- **Orbs come only from exploring the outer regions, never from clearing a memory.** Overworld far-out gives Artifact-tier orbs, the Nether Heirloom, the End Esoteric.
+  Far out in the Nether and End is deadly for an under-geared player, so players are forced to grow in order: Overworld, then Nether, then End.
+- Using an orb consumes it. A server crash or disconnect refunds it; dying or quitting does not.
+- Difficulty is a hidden roll (layout, boss, modifiers) with an **optional Heat** the player adds for better rewards.
+- Orb art: reuse Gateways to Eternity's gate pearls (MIT, Shadows_of_Fire; keep the license notice) from `Apotheosis-Groid/libs/GatewaysToEternity-1.19.2-3.2.0-dev.jar`:
+  `gate_pearl_small` (16x16), `gate_pearl_med` (12 frames), `gate_pearl_large` (16 frames), `entity/gateway.png` for the portal, `particle/glow.png`.
+- Run types wanted after the boss room: Gauntlet, Descent, Labyrinth, plus many more. "The Self" already exists in the Azazel fight.
+- Do not implement yet: the owner has mods in mind that will help.
+
 ## Shape of a run
 
 Each run is rolled from four slots, seeded: **layout** (boss room, wave gauntlet, infinite dungeon, maze), **rule** (own gear, 0-gear loadout with drafts between floors,
