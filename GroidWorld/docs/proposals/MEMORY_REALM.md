@@ -26,6 +26,33 @@ Proposal, not built. Decisions made with the owner on 2026-10-30. Companion to `
 - Run types wanted after the boss room: Gauntlet, Descent, Labyrinth, plus many more. "The Self" already exists in the Azazel fight.
 - Do not implement yet: the owner has mods in mind that will help.
 
+## Bodies, run types and drops (decided 2026-10-30)
+
+**Boss pool:** about 40 bosses. The roster already has 79 tiered bosses and 69 minibosses (`Groid Tags.zip`), so about 20-25 are repurposed lessers and minibosses
+(fodder, gauntlet and mid fights) and **15-20 new non-canon bosses are supplied by the owner**.
+
+**Orb supply:** outer-region sites are finite and never reset. Apotheosis bosses (the rogue-spawner and universal bosses) can also drop orbs, tier-matched and rare, as the renewable source.
+
+**The weak body.** Players are too strong to be threatened, so inside a memory their gear's stats do not apply. Each run picks a body: **kit** (weak, fixed health, a class kit, no flight or teleport, normal speed),
+**bare** (nearly defenceless) or **own gear, capped** (top-end fights only). The body depends on the run type; the Labyrinth is bare and scary, with something hunting the player.
+Kit runs: the player **picks a class at the start** (4-5 kits, each a different verb); boons chosen between rooms build on it. Permanent unlocks widen starting options, not raw power.
+
+| Run | What it is | Body | Drops |
+|---|---|---|---|
+| Trial | One empowered boss in a room | kit or capped | tier shards + that boss's reagent |
+| Gauntlet | 4-6 themed lesser bosses in a row, boons between, a bigger boss last | kit | bulk shards, gem dust, Sigils of Rebirth |
+| Descent | branching map (fight, elite, rest, event, shop), boss at the bottom, weekly seed | kit | scales with depth; Sigils of Enhancement at milestone floors |
+| Labyrinth | maze, an unkillable hunter, find the way out | bare | Gembound and Socketing sigils |
+| Pursuit | a boss hunts you across a large plot until the exit opens | bare | low chance of the top material |
+| Bulwark | defend a point through waves | kit | shards |
+| Duel | one humanoid, dodge and parry | kit | crit augments (Cascade, Duality) |
+| Boss Rush | 3 bosses back to back, no healing between | capped | augments, Sigils of Enhancement |
+
+**Drop economy.** Each need has a best run, so players choose runs. Tier shards come from every run, scaled by orb tier. 16 of AA's 19 crafted "eye" gems match bosses we already have
+(Cornelia, Hydra, Lich, Naga, Snow Queen, Slider, Ur-ghast, Warden, Wither, Ender Dragon, Ignis, Harbinger, Leviathan, Maledictus, Monstrosity, Remnant): the memory version drops that gem's reagent.
+**Fallen's seven augments have no recipe**, so they are memory-only (suggested: Cascade and Duality from Duel, Genesis from Boss Rush since it counts boss kills, Malice from Descent gamble nodes,
+Convergence from Labyrinth). Gauntlet themes each bring a reagent set (Twilight, Aether, Mutants...). Relics are never a memory reward.
+
 ## Shape of a run
 
 Each run is rolled from four slots, seeded: **layout** (boss room, wave gauntlet, infinite dungeon, maze), **rule** (own gear, 0-gear loadout with drafts between floors,
