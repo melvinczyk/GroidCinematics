@@ -35,7 +35,7 @@ ATK: the hit is attack_damage × a multiplier (it scales). FIXED: a number writt
 | Possessed Paladin | 4 | FIXED literal × config 1.15 (+% health on some) | none | **fixed** |
 | Ender Dragon | 4 | (replaced) | FIXED × `dragon_damage` (1.0); has no attack attribute | **fixed** |
 | Wither | 4 | FIXED skulls 8 (wither_skull: gets the projectile bonus) | none | **projectile bonus only** |
-| Azazel | 4 | FIXED config 4–8 (launch, pull, wind, wheel) | ATK ×0.45–0.75 (Wheel Rush, Smite, Wing Cleave) | **ours scale, his own fixed** |
+| Azazel | 4 | config 4–8 (launch, pull, wind, wheel), splash, spikes, fangs, lasers, Midas: put on ATK as they land (0.139.0, `AzazelDamage`) | ATK ×0.45–0.75 × move | **scales** |
 | Twisted Warden | 4 | FIXED 15–41.67 + % of target health; sonic 5 + 2.5% | ATK (TwistedFight) | **ours scale, its own fixed** |
 | Annihilation Pursuer / Alpha | 4 | slash FIXED 18 × config 1.5 | every hit × live attack ÷ slash (0.136.2, `Pursuers.scale`); laser = live attack × 0.3 | **scales** |
 | Dagonzilla Evolved | 5 | melee, stomp, tail ATK; grab 60, beam 30, pulses 5–22.5, clash 150 FIXED | pillars 20–24 × live attack ÷ 45 (0.137.1, `DagonAttacks.hit`) | **mixed** |
@@ -48,7 +48,7 @@ ATK: the hit is attack_damage × a multiplier (it scales). FIXED: a number writt
 ## Fully fixed (hit like nothing against scaled players)
 
 Tremorzilla, Chesed, Geburah, Malkuth, Paimon, Hadean Enforcer, Possessed Paladin, Ender Dragon, Annihilation Alpha, The Obliterator,
-Azazel human, Roaring Knight, and the Void Worm's bite. Partly fixed: Helvar's moves, Azazel's and the Twisted Warden's own moves,
+Azazel human, Roaring Knight, and the Void Worm's bite. Partly fixed: Helvar's moves, the Twisted Warden's own moves,
 Dagonzilla Evolved's beam and grab, Cataclysm's magic projectiles, the EEEAB lasers.
 
 ## Note on the old audit run

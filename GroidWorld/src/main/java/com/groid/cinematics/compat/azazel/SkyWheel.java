@@ -31,6 +31,8 @@ public final class SkyWheel {
     private static final ResourceLocation MANSION = new ResourceLocation("netherman", "mansion_nether");
     private static final Map<UUID, BlockPos> FOUND = new HashMap<>();
     private static final Map<UUID, Long> LOOKED = new HashMap<>();
+    /** Where each player last searched: the search blocks the server thread (a minute in a world without a Mansion near), so a failed one is not repeated until they have moved far or ten minutes have passed. */
+    private static final Map<UUID, BlockPos> LOOKED_AT = new HashMap<>();
     /** Dev ({@code /groid azazel wheel <n>}): a wheel shown to this player wherever they are in the Nether, in place of the Mansion's. */
     private static final Map<UUID, Show> FORCED = new HashMap<>();
 
@@ -78,8 +80,11 @@ public final class SkyWheel {
         long now = p.level().getGameTime();
         BlockPos known = FOUND.get(p.getUUID());
         if (known != null && known.distSqr(p.blockPosition()) < 900 * 900) return known;
-        if (now - LOOKED.getOrDefault(p.getUUID(), -10000L) < 1200) return known;
+        BlockPos lastAt = LOOKED_AT.get(p.getUUID());
+        long since = now - LOOKED.getOrDefault(p.getUUID(), -100000L);
+        if (since < 1200 || since < 12000 && lastAt != null && lastAt.distSqr(p.blockPosition()) < 800 * 800) return known;
         LOOKED.put(p.getUUID(), now);
+        LOOKED_AT.put(p.getUUID(), p.blockPosition());
         ServerLevel l = p.serverLevel();
         var holder = l.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolder(net.minecraft.resources.ResourceKey.create(Registries.STRUCTURE, MANSION));
         if (holder.isEmpty()) return null;

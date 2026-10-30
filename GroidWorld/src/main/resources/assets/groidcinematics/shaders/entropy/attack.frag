@@ -109,6 +109,11 @@ void main(){
   vec3 g=mix(vec3(.11,.10,.47),vec3(.35,.34,.69),smoothstep(0.,.35,L));g=mix(g,vec3(.54,.51,.76),smoothstep(.35,.8,L));
   g=mix(g,vec3(.83,.65,.64),smoothstep(.8,1.6,L));g=mix(g,vec3(1.,.89,.93),smoothstep(1.6,3.,L));
   color=g*(L/max(.001,dot(g,vec3(.3,.59,.11))));}
+ // GROID: the Divine Chariot's workings (vGem 2: Azazel's, on Paimon's meshes) in his gold, the brightness kept
+ else if(vGem==2){float L=dot(color,vec3(.3,.59,.11));
+  vec3 g=mix(vec3(.20,.07,.01),vec3(.62,.30,.03),smoothstep(0.,.35,L));g=mix(g,vec3(1.,.66,.16),smoothstep(.35,.9,L));
+  g=mix(g,vec3(1.,.84,.42),smoothstep(.9,1.7,L));g=mix(g,vec3(1.,.97,.82),smoothstep(1.7,3.,L));
+  color=g*(L/max(.001,dot(g,vec3(.3,.59,.11))));}
  alpha=clamp(alpha*opacity*soft,0.,1.);color=max(color,vec3(0.));
  if(alpha<.001&&dot(color,color)<.00001)discard;
  fragColor=vec4(color*alpha,alpha);

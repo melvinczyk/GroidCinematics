@@ -49,6 +49,10 @@ public final class AzazelShots {
             return;
         }
         arrive();
+        if (mode.equals("azazelfx")) {
+            fx();
+            return;
+        }
         // Paimon always comes first: the dev world is new each run (no paimon_ash), and while he stands any Chariot coming into the world
         // (the rite, an egg, /summon) is answered by him instead. So every mode raises and fells him, and his Ash runs into the Descent.
         boolean filmPaimon = mode.equals("azazelpaimon");
@@ -78,6 +82,10 @@ public final class AzazelShots {
             fight();
             return;
         }
+        if (mode.equals("azazeledicts")) {
+            edicts();
+            return;
+        }
 
         if (all || mode.equals("azazelfall") || mode.equals("azazelphase")) {
             phases();
@@ -96,8 +104,136 @@ public final class AzazelShots {
         }
     }
 
-    /** Every move of the fight, forced one at a time (the Chariot aggro, his own choosing off), three frames each, the state in the log. */
-    private static void fight() {
+    // ------------------------------------------------------------------ azazelfx: his attacks, watched from the side
+
+    private static int fxMoves;
+
+    /**
+     * Dev audit of his attacks ({@code -Pautoshot=azazelfx}), as {@code helvarfx}: no Paimon (his ledger flag set: he is ash) and no scene (the
+     * director silenced while a bare Chariot is made), his own choosing off; each attack forced at its phase with the player stood where it wants
+     * them (survival, a deep well of health refilled before each), and the frames taken in third person from behind the player, framing him. The pack's level and attribute datapacks are in the world, so the log's
+     * {@code [azazel] hit} lines are the real numbers. Frames: {@code run/screenshots/az_fx_<n>_p<phase>_<move>_<tick>.png}.
+     */
+    private static void fx() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+            AutoShot.cmd(p, "groid azazel ledger set paimon_ash");
+            AutoShot.cmd(p, "groid azazel auto off");
+            AutoShot.cmd(p, "wisp off");
+            return true;
+        });
+        AutoShot.wait(5);
+        quietChariot();
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid azazel quiet on");            // no scene comes for him while filming (his phase scenes too)
+            AutoShot.cmd(p, "groid azazel aggro");
+            AutoShot.cmd(p, "attribute @s minecraft:generic.max_health base set 1024");
+            AutoShot.cmd(p, "effect give @s minecraft:night_vision 100000 0 true");
+            AutoShot.cmd(p, "effect give @s minecraft:fire_resistance 100000 0 true");
+            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 3 true");
+            AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
+            AutoShot.cmd(p, "gamemode creative");                // his own attacks wait for the first move
+            for (var a : com.groid.cinematics.compat.azazel.AzazelDirector.near(p, 80))
+                GroidCinematics.LOG.info("[azazelfx] Chariot health {} attack {} armor {}", a.getMaxHealth(),
+                        a.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), a.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR));
+            return true;
+        });
+        // the Sky Wheel's first Mansion search blocks the server for a while in this world: let it pass before filming
+        serverWait(300);
+        // his edicts
+        fxMove("edict", 0, 14, 12, 10, 30, 44, 46, 52, 70, 90);
+        fxMove("halo", 2, 10, 13, 20, 36, 45, 54, 63, 80, 100);
+        fxMove("sun", 2, 9, 16, 20, 45, 60, 80, 100, 104, 108, 120);
+        fxMove("pillar", 2, 12, 16, 20, 50, 61, 64, 68, 75, 90);
+        // the moves redrawn on Paimon's meshes
+        fxMove("apotheosis", 2, 12, 16, 40, 90, 111, 114, 125);
+        fxMove("rush", 2, 12, 12, 10, 24, 28, 32, 38, 46);
+        fxMove("cleave", 2, 6, 10, 10, 18, 20, 30, 50);
+        fxMove("rain", 2, 9, 12, 10, 25, 31, 36, 50);
+        fxMove("wake", 2, 8, 12, 10, 26, 30, 34, 40);
+        fxMove("gaze", 2, 12, 12, 20, 30, 40, 50, 60);
+        fxMove("quake", 2, 10, 12, 10, 22, 25, 28, 34);
+        fxMove("smite", 2, 9, 10, 15, 25, 32, 45, 70);
+        fxMove("judgment", 2, 9, 10, 15, 25, 30, 45, 60);
+        fxMove("condense", 1, 6, 10, 30, 55, 61, 66);
+        fxMove("gale", 2, 6, 10, 10, 22, 24, 30);
+        fxMove("kneel", 0, 8, 10, 20, 33, 36, 44);
+        fxMove("volley", 2, 9, 12, 10, 30, 40, 60);
+        fxMove("arsenal", 2, 8, 12, 10, 25, 40, 60);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid azazel quiet off");
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            GroidCinematics.LOG.info("[azazelfx] done");
+            mc.stop();
+            return true;
+        });
+    }
+
+    /** One attack: him back on his spot, the player {@code ahead} blocks before him and a little off his line ({@code side}), a frame at each tick. */
+    private static void fxMove(String m, int phase, double ahead, double side, int... shots) {
+        int n = ++fxMoves;
+        AutoShot.step((mc, p) -> {
+            if (mc.player != null && mc.player.isDeadOrDying()) {
+                mc.player.respawn();
+                return false;
+            }
+            if (!p.isAlive()) return false;
+            p.setHealth(p.getMaxHealth());
+            p.removeAllEffects();
+            AutoShot.cmd(p, "effect give @s minecraft:night_vision 100000 0 true");
+            AutoShot.cmd(p, "effect give @s minecraft:fire_resistance 100000 0 true");
+            // his blows are the pack's (hundreds): Resistance IV keeps the player through the film; the log keeps what each asked
+            AutoShot.cmd(p, "effect give @s minecraft:resistance 100000 3 true");
+            AutoShot.cmd(p, "effect give @s minecraft:regeneration 100000 4 true");
+            AutoShot.cmd(p, "attribute @s minecraft:generic.max_health base set 1024");
+            AutoShot.cmd(p, "gamemode survival");
+            double hx = RX + 0.5, hz = RZ + 0.5, hy = floor;
+            cmd(p, String.format("tp @e[type=netherman:azazel] %.2f %.2f %.2f 0 0", hx, hy, hz));
+            // the player a little off his line (so the camera behind them sees past them), facing him; the view is third person behind the player
+            Vec3 stand = new Vec3(hx + side * 0.15, hy, hz + ahead);
+            cmd(p, String.format("tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f", stand.x, hy, stand.z, hx, hy + 1, hz));
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            return true;
+        });
+        serverWait(4);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid azazel aggro");
+            AutoShot.cmd(p, "groid azazel move " + m + " " + phase);
+            GroidCinematics.LOG.info("[azazelfx] {} p{}", m, phase);
+            return true;
+        });
+        int t = 0;
+        // timed on the server's ticks (a stall there pauses the film, never puts it out of step)
+        for (int k : shots) {
+            serverWait(k - t);
+            t = k;
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, String.format("az_fx_%02d_p%d_%s_%03d.png", n, phase, m, k));
+                return true;
+            });
+        }
+        serverWait(40);
+        AutoShot.step((mc, p) -> {
+            GroidCinematics.LOG.info("[azazelfx] after {}: player health {}/{}", m, p.getHealth(), p.getMaxHealth());
+            return true;
+        });
+    }
+
+    /** His edicts and the moves redrawn on Paimon's meshes, each with frames on its warning, its strike and after (`az_edict_p<phase>_<move>_<tick>.png`). */
+    private static void edicts() {
+        fightSetup();
+        Object[][] shots = {
+                {"edict", 0, new int[]{20, 40, 46, 70}}, {"edict", 2, new int[]{30, 45, 60}},
+                {"halo", 2, new int[]{30, 52, 75, 100}}, {"sun", 2, new int[]{30, 70, 102, 108}},
+                {"pillar", 2, new int[]{40, 63, 70, 85}}, {"apotheosis", 2, new int[]{60, 112, 118}},
+                {"rain", 2, new int[]{15, 31, 45}}, {"rush", 2, new int[]{18, 28, 40}}, {"cleave", 2, new int[]{12, 19, 34}},
+                {"wake", 2, new int[]{20, 30, 38}}, {"gaze", 2, new int[]{20, 36, 50}}, {"quake", 2, new int[]{15, 25, 34}},
+                {"smite", 2, new int[]{22, 32, 60}}, {"judgment", 2, new int[]{20, 30, 52}}, {"condense", 1, new int[]{40, 61, 70}},
+                {"gale", 2, new int[]{15, 23, 30}}, {"kneel", 0, new int[]{20, 35, 45}}};
+        for (Object[] sh : shots) forceMove("az_edict", (String) sh[0], (int) sh[1], (int[]) sh[2], 40);
+    }
+
+    private static void fightSetup() {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "groid azazel auto off");
             AutoShot.cmd(p, "groid azazel aggro");
@@ -111,6 +247,46 @@ public final class AzazelShots {
             return true;
         });
         AutoShot.wait(60);
+    }
+
+    /** One move forced at {@code phase}, frames {@code prefix_p<phase>_<move>_<tick>.png} at the ticks {@code at}, the state logged after. */
+    private static void forceMove(String prefix, String mv, int phase, int[] at, int tail) {
+        AutoShot.step((mc, p) -> {
+            cmd(p, vantage());
+            AutoShot.cmd(p, "groid azazel aggro");      // the mod drops him out of his fight now and then: our scheduled blows go with it
+            AutoShot.cmd(p, "groid azazel move " + mv + " " + phase);
+            return true;
+        });
+        int last = 0;
+        for (int t : at) {
+            AutoShot.wait(t - last - 2);
+            last = t;
+            final int tt = t;
+            AutoShot.step((mc, p) -> {
+                cmd(p, vantage());
+                return true;
+            });
+            AutoShot.wait(2);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, prefix + "_p" + phase + "_" + mv + "_" + tt + ".png");
+                return true;
+            });
+        }
+        AutoShot.wait(tail);
+        AutoShot.step((mc, p) -> {
+            for (var a : com.groid.cinematics.compat.azazel.AzazelDirector.near(p, 80)) {
+                GroidCinematics.LOG.info("[autoshot] after {} p{}: chariot health {}/{} state {} aggro {} mercy {} player health {} at {}", mv, phase, a.getHealth(), a.getMaxHealth(),
+                        a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.ATTACK_STATE), a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.IS_AGGRO),
+                        a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.MERCY_TICK), p.getHealth(), p.position());
+            }
+            cmd(p, "effect give @s minecraft:instant_health 5 20 true");
+            return true;
+        });
+    }
+
+    /** Every move of the fight, forced one at a time (the Chariot aggro, his own choosing off), three frames each, the state in the log. */
+    private static void fight() {
+        fightSetup();
         String[] moves = com.groid.cinematics.compat.azazel.AzazelFight.NAMES;
         int[] at = {20, 48, 80};
         for (int ph = 0; ph <= 2; ph += 1) {
@@ -119,40 +295,12 @@ public final class AzazelShots {
                 if (mv.equals("tithe")) continue;
                 boolean wrath = java.util.List.of("quake", "gaze", "volley", "reclaim", "arsenal", "congregation", "mirrors").contains(mv);
                 if (wrath && (phase == 0 && !mv.equals("quake") && !mv.equals("volley") || mv.equals("mirrors") && phase < 2)) continue;
-                if (!wrath && phase > 0 && !(mv.equals("rush") || mv.equals("smite") || mv.equals("cleave") || mv.equals("blades") || mv.equals("chains") || mv.equals("rain")
+                if (!wrath && phase > 0 && !(java.util.List.of("halo", "sun", "edict", "pillar").contains(mv) || mv.equals("rush") || mv.equals("smite") || mv.equals("cleave") || mv.equals("blades") || mv.equals("chains") || mv.equals("rain")
                         || (phase == 2 && mv.equals("apotheosis")))) continue;
                 if (phase == 0 && mv.equals("apotheosis")) continue;
-                AutoShot.step((mc, p) -> {
-                    cmd(p, vantage());
-                    AutoShot.cmd(p, "groid azazel aggro");      // the mod drops him out of his fight now and then: our scheduled blows go with it
-                    AutoShot.cmd(p, "groid azazel move " + mv + " " + phase);
-                    return true;
-                });
-                int last = 0;
-                for (int t : at) {
-                    AutoShot.wait(t - last - 2);
-                    last = t;
-                    final int tt = t;
-                    AutoShot.step((mc, p) -> {
-                        cmd(p, vantage());
-                        return true;
-                    });
-                    AutoShot.wait(2);
-                    AutoShot.step((mc, p) -> {
-                        AutoShot.grab(mc, "az_fight_p" + phase + "_" + mv + "_" + tt + ".png");
-                        return true;
-                    });
-                }
-                AutoShot.wait(mv.equals("apotheosis") ? 100 : 60);
-                AutoShot.step((mc, p) -> {
-                    for (var a : com.groid.cinematics.compat.azazel.AzazelDirector.near(p, 80)) {
-                        GroidCinematics.LOG.info("[autoshot] after {} p{}: chariot health {}/{} state {} aggro {} mercy {} player health {} at {}", mv, phase, a.getHealth(), a.getMaxHealth(),
-                                a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.ATTACK_STATE), a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.IS_AGGRO),
-                                a.getEntityData().get(com.benji.netherman.entity.AzazelEntity.MERCY_TICK), p.getHealth(), p.position());
-                    }
-                    cmd(p, "effect give @s minecraft:instant_health 5 20 true");
-                    return true;
-                });
+                boolean edict = java.util.List.of("halo", "sun", "edict", "pillar").contains(mv);
+                if (edict && (mv.equals("halo") && phase < 1 || mv.equals("sun") && phase < 2 || mv.equals("pillar") && phase < 2)) continue;
+                forceMove("az_fight", mv, phase, edict ? new int[]{30, 60, 100} : at, mv.equals("apotheosis") || edict ? 100 : 60);
             }
         }
         // a called-back gem struck breaks; a mirror struck shatters

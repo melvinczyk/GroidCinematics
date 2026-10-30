@@ -98,7 +98,7 @@ public final class AzazelFight {
         boolean wardUp, keeperUp, enraged;
         /** {@link AzazelWrath}: the weight of the gems he holds now, his floating shield, the last breath, when the congregation and the mirrors come. */
         float stolen;
-        long shieldUntil, nextCongregation, nextMirrors, nextDark;
+        long shieldUntil, nextCongregation, nextMirrors, nextDark, nextPillar;
         Vec3 shieldDir = Vec3.ZERO;
         boolean lastBreath;
         final List<MirrorChariot> mirrors = new ArrayList<>();
@@ -110,7 +110,7 @@ public final class AzazelFight {
     public static boolean manual;
 
     public static final String[] NAMES = {"judgment", "wake", "kneel", "condense", "chains", "ground", "tithe", "rush", "smite", "cleave", "rain", "gale", "blades", "summon", "apotheosis",
-            "quake", "gaze", "volley", "reclaim", "arsenal", "congregation", "mirrors"};
+            "quake", "gaze", "volley", "reclaim", "arsenal", "congregation", "mirrors", "halo", "sun", "edict", "pillar"};
 
     private AzazelFight() {}
 
@@ -127,7 +127,7 @@ public final class AzazelFight {
         return len;
     }
 
-    private static boolean on() {
+    static boolean on() {
         return CineConfig.on(CineConfig.AZAZEL_HARD);
     }
 
@@ -177,6 +177,7 @@ public final class AzazelFight {
             if (a.isRemoved() || !a.isAlive() || !(a.level() instanceof ServerLevel level)) {
                 STATES.remove(a);
                 if (a.level() instanceof ServerLevel gone) AzazelWrath.clear(gone, a, s);
+                AzazelPaimonFx.clear(a);
                 continue;
             }
             long now = level.getGameTime();
@@ -202,6 +203,7 @@ public final class AzazelFight {
                 s.sigils.clear();
                 s.tasks.clear();
                 s.apoGen++;
+                AzazelPaimonFx.clear(a);
                 continue;
             }
             int phase = Math.min(2, a.getEntityData().get(AzazelEntity.PHASE_STATE));
@@ -249,6 +251,13 @@ public final class AzazelFight {
                 s.next = s.busyUntil + 30;
                 continue;
             }
+            // his last breath: the Pillar of Heaven, at once and then every 25 s
+            if (s.lastBreath && now >= s.nextPillar && now >= s.busyUntil) {
+                s.nextPillar = now + 500;
+                s.busyUntil = now + AzazelEdicts.pillar(level, a, s, ps);
+                s.next = s.busyUntil + 20;
+                continue;
+            }
             if (phase >= 2 && now >= s.nextApo && now >= s.busyUntil) {
                 s.nextApo = now + (s.lastBreath ? 300 : 520 + level.random.nextInt(200));
                 s.busyUntil = now + apotheosis(level, a, s) + 20;
@@ -294,6 +303,14 @@ public final class AzazelFight {
         return out;
     }
 
+    /** A Chariot whose fight is on within {@link #RANGE} of {@code at} (for the mod's blows that carry no source), or null. */
+    static AzazelEntity fightingNear(ServerLevel level, Vec3 at) {
+        for (AzazelEntity c : STATES.keySet()) {
+            if (c.isAlive() && c.level() == level && c.distanceToSqr(at) < RANGE * RANGE && fighting(c)) return c;
+        }
+        return null;
+    }
+
     /** Azazel's own attack damage (the datapack's: 36 plus, with armour shred and pierce on it), more as he weakens. */
     static float damage(AzazelEntity a, int phase) {
         double ad = a.getAttributeValue(Attributes.ATTACK_DAMAGE);
@@ -302,8 +319,8 @@ public final class AzazelFight {
         return (float) ((ad > 1 ? ad : BASE) * (0.45 + 0.15 * phase)) * gems;
     }
 
-    private static final int[][] MOVES = {{0, 1, 2, 7, 9, 11, 15, 17}, {0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19},
-            {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19}};
+    private static final int[][] MOVES = {{0, 1, 2, 7, 9, 11, 15, 17, 24}, {0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 22, 24},
+            {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 22, 23, 24}};
 
     /** Chooses the next move (never the same twice running); returns its length in ticks. */
     private static int pick(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
@@ -343,6 +360,10 @@ public final class AzazelFight {
             case 19 -> AzazelWrath.arsenal(level, a, s, ps, phase);
             case 20 -> AzazelWrath.congregation(level, a, s, ps, phase);
             case 21 -> AzazelWrath.mirrors(level, a, s, ps);
+            case 22 -> AzazelEdicts.halo(level, a, s, ps, phase);
+            case 23 -> AzazelEdicts.sun(level, a, s, ps, phase);
+            case 24 -> AzazelEdicts.edict(level, a, s, ps, phase);
+            case 25 -> AzazelEdicts.pillar(level, a, s, ps);
             default -> CineConfig.AZAZEL_TITHE.get() ? tithe(level, a, s, ps, phase) : judgment(level, a, s, ps, phase);
         };
     }
@@ -492,7 +513,7 @@ public final class AzazelFight {
             for (int r = 0; r < rings; r++) {
                 long land = now + warn + r * 22;
                 Vec3 at = floor(level, p.position().add(lead.scale(r)));
-                at(s, land - warn, () -> fx(level, AzazelFx.SIGIL, at, warn, 2.6F, 0, 0));
+                at(s, land - warn, () -> fx(level, AzazelFx.SIGIL, at, warn, (float) SPIKE_R, 0, 0));
                 at(s, land - SPIKE_LEAD, () -> spike(level, a, at));
                 at(s, land, () -> settle(level, a, at));
             }
@@ -500,52 +521,65 @@ public final class AzazelFight {
         return warn + rings * 22 + 10;
     }
 
-    /** Ticks from a Spike's spawn to its strike (the mod's own AzazelSpikeEntity: its model, its animation, its damage from the server's config). */
-    static final int SPIKE_LEAD = 25;
+    /**
+     * Ticks from a spike's spawn to its strike: the mod's own AzazelSpikeEntity (its model and animation) has its chain up at 0.75 s; its own
+     * strikes (from tick 5, before it is seen, only where the chain stands, on anything) are cancelled ({@link AzazelDamage}).
+     */
+    static final int SPIKE_LEAD = 12;
+    /** The ring drawn for a spike, and what it strikes. */
+    static final double SPIKE_R = 2.2;
 
-    /** The mod's own spike rises from the floor at {@code at}; it strikes {@link #SPIKE_LEAD} ticks later, as in the True Azazel's fight. */
+    /** The mod's own spike rises from the floor at {@code at}; its chain stands {@link #SPIKE_LEAD} ticks later, when {@link #settle} strikes. */
     static void spike(ServerLevel level, AzazelEntity a, Vec3 at) {
         if (!NetherExp.SPIKE_ENTITY.isPresent()) return;
         AzazelSpikeEntity sp = NetherExp.SPIKE_ENTITY.get().create(level);
         if (sp == null) return;
         sp.setPos(at.x, at.y, at.z);
         sp.setOwner(a);
+        sp.addTag(AzazelDamage.SPIKE);
         level.addFreshEntity(sp);
     }
 
-    /** What the spike leaves: it holds you in the dust a moment (the spike itself hurts). */
-    private static void settle(ServerLevel level, AzazelEntity a, Vec3 at) {
+    /** The spike strikes the ring drawn for it, and holds you in the dust a moment. */
+    static void settle(ServerLevel level, AzazelEntity a, Vec3 at) {
         level.playSound(null, BlockPos.containing(at), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1.2F, 1.4F);
+        level.playSound(null, BlockPos.containing(at), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 2F, 0.5F);
         fx(level, AzazelFx.WAVE, at, 12, 0, 4.5F, 0);
-        for (LivingEntity v : near(level, a, at, 1.6, 3)) v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
+        AzazelDamage.spikeStrike(level, a, at, SPIKE_R, 0.85F);
     }
 
     /** His wings come down; a ring of gold runs out across the floor and takes everyone standing on it. */
     private static int wake(ServerLevel level, AzazelEntity a, State s, int phase) {
         long now = level.getGameTime();
         anim(a, "f_strike", Math.round((34 - phase * 4) / 0.66F));
-        int reach = 17 + phase * 2;
+        double reach = 17 + phase * 2;
+        int run = (int) Math.ceil(reach / WAKE_SPEED);
         float dmg = damage(a, phase);
         Vec3 c = floor(level, a.position());
         int warn = 34 - phase * 4;
         level.playSound(null, a.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 4F, 0.5F);
-        fx(level, AzazelFx.SIGIL, c, warn, reach, 0, 0);
+        fx(level, AzazelFx.SIGIL, c, warn, (float) reach, 0, 0);
+        // Paimon's running ring (his procession's): held small until tick 24 of its life, then out at WAKE_SPEED a tick, with ours
+        at(s, now + warn - 24, () -> AzazelPaimonFx.at(a, AzazelPaimonFx.PROCESSION, AzazelPaimonFx.WAVE, c, 0.4F, 24 + run + 2, 0));
         Set<UUID> hit = new HashSet<>();
         at(s, now + warn, () -> {
             level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3F, 0.6F);
-            fx(level, AzazelFx.WAVE, c, reach + 2, 0, (float) (1.5 + 0.9 * reach), 0);
+            fx(level, AzazelFx.WAVE, c, run + 2, 0, (float) reach, 0);
         });
-        for (int k = 0; k <= reach; k++) {
-            double r = 1.5 + k * 0.9;
+        for (int k = 0; k <= run; k++) {
+            double r = Math.min(reach, WAKE_SPEED * k);
             at(s, now + warn + k, () -> {
                 for (LivingEntity v : near(level, a, c, r + 0.8, 1.6)) {
-                    if (v.position().subtract(c).horizontalDistance() < r - 0.8 || !v.onGround() || !hit.add(v.getUUID())) continue;
+                    if (v.position().subtract(c).horizontalDistance() + v.getBbWidth() / 2 < r - 0.8 || !v.onGround() || !hit.add(v.getUUID())) continue;
                     hit(a, v, dmg, c, 0.8, 0.55);
                 }
             });
         }
-        return warn + reach + 10;
+        return warn + run + 10;
     }
+
+    /** How fast Wing Wake's ring runs (blocks a tick): Paimon's procession ring's, which draws it. */
+    private static final double WAKE_SPEED = 1.45;
 
     /** "Kneel.": the glow under each of you holds you to the floor, if you are still on it when it closes. */
     private static int kneel(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
@@ -560,6 +594,7 @@ public final class AzazelFight {
             at(s, now + warn, () -> {
                 level.playSound(null, BlockPos.containing(at), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.5F, 0.5F);
                 fx(level, AzazelFx.PILLAR, at, 14, 1.1F, 6F, 0);
+                impact(a, at, 2.2F);
                 for (LivingEntity v : near(level, a, at, 2.2, 2.5)) {
                     hit(a, v, dmg, at, 0, -0.2);
                     v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6));
@@ -600,6 +635,7 @@ public final class AzazelFight {
             level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 4F, 0.5F);
             fx(level, AzazelFx.WAVE, floor(level, c), 18, 0, (float) reach + 1F, 0);
             fx(level, AzazelFx.PILLAR, floor(level, c), 16, 2.2F, 10F, 0);
+            impact(a, floor(level, c), (float) reach);
             for (LivingEntity v : near(level, a, c, reach, 4)) hit(a, v, dmg, c, 1.4, 0.7);
         });
         return wind + 12;
@@ -690,9 +726,7 @@ public final class AzazelFight {
             if (now < z.from) continue;
             if (now % 10 == 0) {
                 for (LivingEntity v : near(level, a, z.at, z.r, 1.5)) {
-                    v.invulnerableTime = 0;
-                    v.hurt(a.damageSources().mobAttack(a), damage(a, Math.min(2, a.getEntityData().get(AzazelEntity.PHASE_STATE))) * 0.3F);
-                    v.setSecondsOnFire(2);
+                    if (AzazelDamage.strike(a, v, damage(a, AzazelDamage.phase(a)) * 0.3F)) v.setSecondsOnFire(2);
                 }
             }
         }
@@ -706,11 +740,11 @@ public final class AzazelFight {
         Vec3 at = floor(level, p.position());
         int warn = 40;
         level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 3F, 0.5F);
-        fx(level, AzazelFx.SIGIL, at, warn, 3.2F, 0, 0);
+        fx(level, AzazelFx.SIGIL, at, warn, (float) SPIKE_R, 0, 0);
         at(s, now + warn - SPIKE_LEAD, () -> spike(level, a, at));
         at(s, now + warn, () -> {
             settle(level, a, at);
-            for (LivingEntity v : near(level, a, at, 2.2, 3)) {
+            for (LivingEntity v : near(level, a, at, SPIKE_R, 3)) {
                 for (EquipmentSlot slot : EquipmentSlot.values()) {
                     if (slot.getType() != EquipmentSlot.Type.ARMOR) continue;
                     ItemStack st = v.getItemBySlot(slot);
@@ -740,6 +774,7 @@ public final class AzazelFight {
         }
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 6F, 0.4F);
         AzazelFx.follow(level, AzazelFx.ORB, a, wind + 2, 14F, 0);
+        int sun = AzazelPaimonFx.cast(a, AzazelPaimonFx.SUN, AzazelPaimonFx.SPECIAL, a.position().add(0, a.getBbHeight() + 5, 0), floor(level, a.position()).add(0, 0.2, 0), 6F, wind + 2, AzazelPaimonFx.SUN_GATHER);
         for (LivingEntity st : statues(level, a)) AzazelFx.chain(level, st, a, wind);
         fx(level, AzazelFx.SIGIL, floor(level, a.position()), wind, 38F, 0, 0);
         for (int t = 0; t < wind; t += 2) {
@@ -749,6 +784,7 @@ public final class AzazelFight {
                 List<LivingEntity> sts = statues(level, a);
                 if (sts.isEmpty() && tt > 8) {
                     s.apoGen++;
+                    AzazelPaimonFx.remove(a, sun);
                     fizzle(level, a, s);
                     return;
                 }
@@ -761,12 +797,14 @@ public final class AzazelFight {
             level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 8F, 0.4F);
             fx(level, AzazelFx.WAVE, floor(level, a.position()), 26, 0, 40F, 0);
             fx(level, AzazelFx.PILLAR, floor(level, a.position()), 30, 3.5F, 34F, 0);
+            AzazelPaimonFx.remove(a, sun);
+            AzazelPaimonFx.cast(a, AzazelPaimonFx.SUN, AzazelPaimonFx.IMPACT, floor(level, a.position()).add(0, 0.15, 0), a.position().add(0, 18, 0), 16F, 60, AzazelPaimonFx.SUN_BURST);
             for (Player p : foes(level, a)) {
                 if (p.distanceTo(a) > 38) continue;
                 Vec3 to = p.position().add(0, p.getBbHeight() * 0.6, 0);
                 if (level.clip(new ClipContext(eye, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, a)).getType() != HitResult.Type.MISS) continue;
-                p.invulnerableTime = 0;
-                p.hurt(a.damageSources().mobAttack(a), p.getMaxHealth() * 0.6F);
+                // most of your life: as magic, so armour does not take it back to a scratch (resistance still counts)
+                if (!AzazelDamage.strike(p, a.damageSources().indirectMagic(a, a), p.getMaxHealth() * 0.6F)) continue;
                 p.push(0, 0.6, 0);
                 p.hurtMarked = true;
             }
@@ -821,24 +859,36 @@ public final class AzazelFight {
         at(s, now + warn, () -> fx(level, AzazelFx.LANE_FLASH, lane0, run + 4, 1.6F, (float) len, angle(dir)));
         Set<UUID> hit = new HashSet<>();
         Vec3 step = dir.scale(len / run);
+        int[] trail = {-1};
+        at(s, now + warn, () -> trail[0] = AzazelPaimonFx.cast(a, AzazelPaimonFx.HORIZON, AzazelPaimonFx.FOLLOW, lane0.add(0, 1.2, 0), a.position().add(0, 1.2, 0), 0.7F, run + 8, 0));
         for (int i = 0; i < run; i++) {
             at(s, now + warn + i, () -> {
+                Vec3 before = a.position();
                 AABB moved = a.getBoundingBox().move(step);
                 if (level.noCollision(a, moved)) a.setPos(a.getX() + step.x, a.getY(), a.getZ() + step.z);
                 a.setDeltaMovement(Vec3.ZERO);
                 face(a, dir);
-                for (LivingEntity v : near(level, a, a.position(), 2.4, 2.5)) if (hit.add(v.getUUID())) hit(a, v, dmg, a.position().subtract(dir), 1.3, 0.45);
+                AzazelPaimonFx.move(a, trail[0], lane0.add(0, 1.2, 0), a.position().add(0, 1.2, 0));
+                // what his body (and the wheel about it) swept through this tick
+                AABB swept = a.getBoundingBox().inflate(0.6).minmax(a.getBoundingBox().move(before.subtract(a.position())).inflate(0.6));
+                for (LivingEntity v : near(level, a, a.position(), 2.4 + step.length(), 2.5)) {
+                    if (v.getBoundingBox().intersects(swept) && hit.add(v.getUUID())) hit(a, v, dmg, a.position().subtract(dir), 1.3, 0.45);
+                }
             });
         }
         at(s, now + warn + run, () -> {
             Vec3 c = floor(level, a.position());
             level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3F, 0.6F);
-            fx(level, AzazelFx.WAVE, c, 12, 0, 8F, 0);
+            fx(level, AzazelFx.WAVE, c, 12, 0, 7F, 0);
             fx(level, AzazelFx.PILLAR, c, 14, 1.6F, 7F, 0);
+            impact(a, c, 7F);
             for (LivingEntity v : near(level, a, c, 7, 1.6)) if (v.onGround()) hit(a, v, dmg * 0.8F, c, 1.0, 0.55);
         });
         return warn + run + 14;
     }
+
+    /** Ticks a Smite spike's ring is shown before it strikes. */
+    static final int SMITE_WARN = 20;
 
     /** Smite: the mod's spikes follow one of you, five in a row (two of you, from the Mask Falls), each where you now stand. */
     private static int smite(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
@@ -855,12 +905,14 @@ public final class AzazelFight {
                     if (!p.isAlive()) return;
                     Vec3 lead = p.getDeltaMovement().multiply(1, 0, 1).scale(6);
                     Vec3 where = floor(level, p.position().add(lead));
-                    fx(level, AzazelFx.SIGIL, where, SPIKE_LEAD, 2.2F, 0, 0);
-                    spike(level, a, where);
+                    long t0 = level.getGameTime();
+                    fx(level, AzazelFx.SIGIL, where, SMITE_WARN, (float) SPIKE_R, 0, 0);
+                    at(s, t0 + SMITE_WARN - SPIKE_LEAD, () -> spike(level, a, where));
+                    at(s, t0 + SMITE_WARN, () -> settle(level, a, where));
                 });
             }
         }
-        return 10 + 5 * 13 + 40;
+        return 10 + 5 * 13 + SMITE_WARN + 10;
     }
 
     /** Wing Cleave: a gold fan is drawn in front of him, then his wings cut through it (he turns to the nearest of you; twice, from the Mask Falls). */
@@ -882,10 +934,12 @@ public final class AzazelFight {
                 at(s, level.getGameTime() + warn, () -> {
                     level.playSound(null, a.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 4F, 0.5F);
                     fx(level, AzazelFx.FAN_FLASH, o, 10, 0.8727F, (float) reach, angle(dir));
-                    double cos = Math.cos(Math.toRadians(50));
+                    AzazelPaimonFx.cast(a, AzazelPaimonFx.CLEAVE, AzazelPaimonFx.ACTIVE, o.add(0, 1.1, 0), o.add(dir.scale(reach)).add(0, 1.1, 0), (float) reach, 15, 201);
                     for (LivingEntity v : near(level, a, o, reach, 3)) {
-                        Vec3 to = flat(v.position().subtract(o));
-                        if (to.dot(dir) >= cos) hit(a, v, dmg, o, 1.2, 0.4);
+                        // the fan's edge takes whoever's body is over it, not only their feet
+                        Vec3 rel = v.position().subtract(o).multiply(1, 0, 1);
+                        double d = rel.length(), slack = d < 1e-3 ? Math.PI : Math.asin(Math.min(1, v.getBbWidth() / 2 / d));
+                        if (d < 1e-3 || Math.acos(Math.max(-1, Math.min(1, rel.normalize().dot(dir)))) <= Math.toRadians(50) + slack) hit(a, v, dmg, o, 1.2, 0.4);
                     }
                 });
             });
@@ -893,26 +947,36 @@ public final class AzazelFight {
         return cuts * (warn + 14) + 16;
     }
 
+    /** Ticks from a Gilded Rain mark to its strike: Paimon's comet (his Seraphic Comet's fall) lands at tick 30 of its life. */
+    private static final int RAIN_LEAD = 30;
+
     /** Gilded Rain: marks all over the arena (most of them on you), each struck by a falling column of gold a moment after. */
     private static int rain(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
         long now = level.getGameTime();
         int n = 8 + phase * 5;
         float dmg = damage(a, phase) * 0.7F;
-        anim(a, "f_cast", 28 + n * 3 + 10);
+        anim(a, "f_cast", RAIN_LEAD + n * 3 + 10);
         level.playSound(null, a.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 4F, 0.7F);
         for (int i = 0; i < n; i++) {
             Player p = ps.get(level.random.nextInt(ps.size()));
             double spread = i < n / 2 ? 2 : 9;
             Vec3 spot = floor(level, p.position().add((level.random.nextDouble() - 0.5) * spread * 2, 0, (level.random.nextDouble() - 0.5) * spread * 2));
-            long land = now + 28 + i * 3L;
-            at(s, land - 28, () -> fx(level, AzazelFx.SIGIL, spot, 28, 1.8F, 0, 0));
+            final int idx = i;
+            long land = now + RAIN_LEAD + i * 3L;
+            double tilt = level.random.nextDouble() * Math.PI * 2;
+            Vec3 sky = spot.add(Math.cos(tilt) * 5, 24, Math.sin(tilt) * 5);
+            at(s, land - RAIN_LEAD, () -> {
+                fx(level, AzazelFx.SIGIL, spot, RAIN_LEAD, 1.8F, 0, 0);
+                AzazelPaimonFx.cast(a, AzazelPaimonFx.COMET, AzazelPaimonFx.ACTIVE, sky, spot.add(0, 0.12, 0), 0.92F, RAIN_LEAD + 4, 2000 + idx);
+            });
             at(s, land, () -> {
                 level.playSound(null, BlockPos.containing(spot), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 0.8F, 1.6F);
                 fx(level, AzazelFx.PILLAR, spot, 12, 0.9F, 26F, 0);
+                AzazelPaimonFx.cast(a, AzazelPaimonFx.COMET, AzazelPaimonFx.IMPACT, spot.add(0, 0.08, 0), spot.add(0, 4.4, 0), 1.85F, 18, 6000 + idx);
                 for (LivingEntity v : near(level, a, spot, 1.8, 3)) hit(a, v, dmg, spot, 0.4, 0.5);
             });
         }
-        return 28 + n * 3 + 10;
+        return RAIN_LEAD + n * 3 + 10;
     }
 
     /** Wing Gale: a wind-up all round him, then everything within fourteen blocks is thrown outward. Take the throw to the edge, not the fire. */
@@ -926,8 +990,9 @@ public final class AzazelFight {
         at(s, now + warn, () -> {
             Vec3 c = floor(level, a.position());
             level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 4F, 0.5F);
-            fx(level, AzazelFx.WAVE, c, 16, 0, 15F, 0);
-            for (LivingEntity v : near(level, a, c, 15, 4)) {
+            fx(level, AzazelFx.WAVE, c, 16, 0, 14F, 0);
+            impact(a, c, 8F);
+            for (LivingEntity v : near(level, a, c, 14, 4)) {
                 hit(a, v, dmg, c, 2.6, 0.35);
                 v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
             }
@@ -993,21 +1058,27 @@ public final class AzazelFight {
         return level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r, up, r),
                 v -> v != a && v.isAlive() && !(v instanceof StatueEntity) && !(v instanceof StatueBossunitEntity)
                         && !(v instanceof Player p && (p.isCreative() || p.isSpectator())) && !a.isAlliedTo(v)
-                        && !v.getType().getDescriptionId().contains("netherman") && v.position().subtract(at).horizontalDistance() <= r);
+                        && !v.getType().getDescriptionId().contains("netherman") && v.position().subtract(at).horizontalDistance() <= r + v.getBbWidth() / 2);
     }
 
-    static void hit(AzazelEntity a, LivingEntity v, float dmg, Vec3 from, double push, double lift) {
-        v.invulnerableTime = 0;
+    /** One of Paimon's impacts (a shockwave, thrown shards, a shake of the camera) at {@code at}, in his gold. */
+    static void impact(AzazelEntity a, Vec3 at, float r) {
+        AzazelPaimonFx.cast(a, AzazelPaimonFx.HORIZON, AzazelPaimonFx.IMPACT, at.add(0, 0.1, 0), at.add(0, 3, 0), r, r >= 7 ? 30 : 20, 52);
+    }
+
+    /** One of his blows on {@code v}: {@code dmg} (already on his scale), thrown from {@code from}. Whether it landed. */
+    static boolean hit(AzazelEntity a, LivingEntity v, float dmg, Vec3 from, double push, double lift) {
         float before = v.getHealth();
-        boolean hurt = v.hurt(a.damageSources().mobAttack(a), dmg);
+        boolean hurt = AzazelDamage.strike(a, v, dmg);
         if (v instanceof Player) {
             com.groid.cinematics.GroidCinematics.LOG.info("[azazel] hit {}: asked {} dealt {} (hurt={}, armor {})", v.getName().getString(), dmg, before - v.getHealth(), hurt,
                     v.getAttributeValue(Attributes.ARMOR));
         }
-        if (!hurt) return;
+        if (!hurt) return false;
         Vec3 away = v.position().subtract(from).multiply(1, 0, 1);
         away = away.lengthSqr() < 1e-4 ? Vec3.ZERO : away.normalize().scale(push);
         v.push(away.x, lift, away.z);
         v.hurtMarked = true;
+        return true;
     }
 }
