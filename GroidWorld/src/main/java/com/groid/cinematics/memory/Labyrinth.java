@@ -45,7 +45,7 @@ import java.util.UUID;
 public final class Labyrinth {
     public enum Result { WON, LOST }
 
-    public enum Trap { SNUFF, ALARM, WEB, DART }
+    public enum Trap { SNUFF, ALARM, WEB, DART, BLIND, SPIKES, DROP, DECOY }
 
     public static final SoundEvent CRY = ev("shy_guy.cry"), SCREAM = ev("shy_guy.scream"), SPAWN = ev("shy_guy.spawn"), TRIGGER = ev("shy_guy.trigger"), KILL = ev("shy_guy.kill");
     public static final double STALK = 3.2, CHASE = 4.6;
@@ -94,7 +94,7 @@ public final class Labyrinth {
         payY = by;
         burn = unquiet ? BURN * 4 / 5 : BURN;
         placePayload();
-        int count = 12 + (unquiet ? 6 : 0);
+        int count = 26 + (unquiet ? 10 : 0);
         for (int tries = 0; traps.size() < count && tries < 500; tries++) {
             int x = rnd.nextInt(Maze.N), y = rnd.nextInt(Maze.N);
             if (Math.abs(x - startX) + Math.abs(y - startY) < 3 || (x == payX && y == payY) || Math.abs(x - (Maze.N - 1)) + Math.abs(y - maze.exitRow()) < 2) continue;
@@ -116,7 +116,7 @@ public final class Labyrinth {
         level.addFreshEntity(it);
         payload = it.getUUID();
         payLight = BlockPos.containing(x, maze.floorY() + Maze.H, z);
-        level.setBlock(payLight, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, 7), 2 | 16);
+        level.setBlock(payLight, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, 3), 2 | 16);
     }
 
     // ---- what the run asks ----
@@ -198,8 +198,8 @@ public final class Labyrinth {
             light = null;
         }
         if (want != null && level.getBlockState(want).isAir() || want != null && level.getBlockState(want).is(Blocks.LIGHT)) {
-            int lvl = 3 + 7 * burn / BURN;                                // a small pool of light, shrinking
-            if (burn < 200) lvl = 2 + rnd.nextInt(5);                     // it gutters
+            int lvl = 2 + 2 * burn / BURN;                                // barely a pool of light, shrinking
+            if (burn < 200) lvl = 1 + rnd.nextInt(3);                     // it gutters
             lvl = Math.max(1, Math.min(15, lvl));
             BlockState s = Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, lvl);
             if (!level.getBlockState(want).equals(s)) level.setBlock(want, s, 2 | 16);
@@ -299,6 +299,34 @@ public final class Labyrinth {
                 level.addFreshEntity(a);
                 level.playSound(null, a.blockPosition(), SoundEvents.DISPENSER_LAUNCH, SoundSource.BLOCKS, 1.5f, 0.8f);
             }
+            case BLIND -> {                                                // a pale puff: eyes stinging, slowed
+                p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 20 * 5, 0, false, false, false));
+                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 4, 1, false, false, false));
+                level.playSound(null, p.blockPosition(), SoundEvents.PUFFER_FISH_BLOW_UP, SoundSource.HOSTILE, 1.5f, 0.6f);
+            }
+            case SPIKES -> {
+                p.hurt(level.damageSources().cactus(), 4f);
+                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 3, 1, false, false, false));
+                level.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_HIT, SoundSource.HOSTILE, 1.5f, 0.5f);
+                p.displayClientMessage(Component.literal("Spikes."), true);
+            }
+            case DROP -> {                                                 // the floor gives way: you land in another cell, away from the hunter
+                ShyGuy m = hunter();
+                int hx = m == null ? -1 : maze.cellX(m.getX()), hy = m == null ? -1 : maze.cellZ(m.getZ());
+                for (int tries = 0; tries < 60; tries++) {
+                    int x = rnd.nextInt(Maze.N), y = rnd.nextInt(Maze.N);
+                    if (Math.abs(x - cx) + Math.abs(y - cy) < 4 || (m != null && Math.abs(x - hx) + Math.abs(y - hy) < 4)) continue;
+                    p.teleportTo(maze.cx(x), maze.floorY() + 1, maze.cz(y));
+                    break;
+                }
+                p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false, false));
+                level.playSound(null, p.blockPosition(), SoundEvents.DEEPSLATE_BRICKS_BREAK, SoundSource.HOSTILE, 2.0f, 0.4f);
+            }
+            case DECOY -> {                                                // the hunter's cry, from the wrong place
+                int x = rnd.nextInt(Maze.N), y = rnd.nextInt(Maze.N);
+                level.playSound(null, BlockPos.containing(maze.cx(x), maze.floorY() + 2, maze.cz(y)), SCREAM, SoundSource.HOSTILE, 8.0f, 1.1f);
+                level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 2.0f, 0.8f);
+            }
         }
     }
 
@@ -310,16 +338,6 @@ public final class Labyrinth {
             if (m == null) return;
         }
         int pcx = maze.cellX(p.getX()), pcy = maze.cellZ(p.getZ()), mcx = maze.cellX(m.getX()), mcy = maze.cellZ(m.getZ());
-        // where to: the next cell's centre along the shortest way, or the player themselves once in their cell; re-chosen only on arrival so it never cuts a corner into a wall
-        boolean sameCell = mcx == pcx && mcy == pcy;
-        boolean arrived = waypoint == null || Math.hypot(waypoint.x - m.getX(), waypoint.z - m.getZ()) < 0.3;
-        if (sameCell || arrived) {
-            if (sameCell) waypoint = new Vec3(p.getX(), m.getY(), p.getZ());
-            else {
-                int[] step = maze.nextStep(mcx, mcy, pcx, pcy);
-                waypoint = step == null ? new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy)) : new Vec3(maze.cx(step[0]), m.getY(), maze.cz(step[1]));
-            }
-        }
         int[][] walk = maze.distances(pcx, pcy);                      // steps through the maze, not as the crow flies
         int near = walk[mcx][mcy] < 0 ? 99 : walk[mcx][mcy];
         boolean chasing = carrying || age < alertUntil || near <= 6;
@@ -336,10 +354,47 @@ public final class Labyrinth {
             level.playSound(null, m.blockPosition(), CRY, SoundSource.HOSTILE, 6.0f, 0.9f + rnd.nextFloat() * 0.2f);
             nextCry = age + 20 * (12 + rnd.nextInt(14));
         }
+        // where to: the player themselves once in their cell; otherwise down the walk to the next cell, keeping to the corridor's middle lane so it never clips a corner
+        if (mcx == pcx && mcy == pcy) waypoint = new Vec3(p.getX(), m.getY(), p.getZ());
+        else {
+            int nx = mcx, ny = mcy, best = walk[mcx][mcy];
+            for (int d = 0; d < 4; d++) {
+                int tx = mcx + DX4[d], ty = mcy + DY4[d];
+                if (tx >= 0 && ty >= 0 && tx < Maze.N && ty < Maze.N && maze.open(mcx, mcy, d) && walk[tx][ty] >= 0 && walk[tx][ty] < best) {
+                    best = walk[tx][ty];
+                    nx = tx;
+                    ny = ty;
+                }
+            }
+            double lane = nx != mcx ? Math.abs(m.getZ() - maze.cz(mcy)) : Math.abs(m.getX() - maze.cx(mcx));
+            if (nx == mcx && ny == mcy || lane > 0.25) waypoint = new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));
+            else waypoint = new Vec3(maze.cx(nx), m.getY(), maze.cz(ny));
+        }
+        unstick(m, mcx, mcy);
         double speed = (chasing ? CHASE : STALK) * (1.0 + age / (20.0 * 60.0) * 0.02) * (carrying ? 1.2 : 1.0) * (age < alertUntil ? 1.15 : 1.0) * (unquiet ? 1.15 : 1.0);
         m.go(waypoint, speed);
         double dx = m.getX() - p.getX(), dz = m.getZ() - p.getZ();
         if (dx * dx + dz * dz < 1.7 * 1.7 && Math.abs(m.getY() - p.getY()) < 3.5) caught(p, m);
+    }
+
+    private static final int[] DX4 = {1, 0, -1, 0}, DY4 = {0, 1, 0, -1};
+    private Vec3 lastPos;
+    private int stuck, stuckAgain;
+
+    /** It cannot be held up: if it has hardly moved for half a second it is put back on its cell's centre, and if that does not free it, on the next cell's. */
+    private void unstick(ShyGuy m, int mcx, int mcy) {
+        if (lastPos != null && m.mode() != 0 && Math.hypot(m.getX() - lastPos.x, m.getZ() - lastPos.z) < STALK / 20.0 * 0.25) stuck++;
+        else {
+            stuck = 0;
+            if (lastPos != null) stuckAgain = Math.max(0, stuckAgain - 1);
+        }
+        lastPos = m.position();
+        if (stuck < 10) return;
+        stuck = 0;
+        stuckAgain++;
+        Vec3 to = stuckAgain >= 3 && waypoint != null ? waypoint : new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));
+        m.setPos(to.x, m.getY(), to.z);
+        lastPos = m.position();
     }
 
     private void caught(ServerPlayer p, ShyGuy m) {

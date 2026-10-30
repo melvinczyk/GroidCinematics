@@ -275,6 +275,12 @@ final class MemoryShots {
     private static double d0;
     private static int sprung, burn0;
 
+    /** Steps through the maze between the hunter and the player. */
+    private static double walk(com.groid.cinematics.memory.ShyGuy m, ServerPlayer p) {
+        var mz = lab.maze();
+        return mz.distances(mz.cellX(p.getX()), mz.cellZ(p.getZ()))[mz.cellX(m.getX())][mz.cellZ(m.getZ())];
+    }
+
     private static void enterLab(ServerPlayer p) {
         flag = false;
         server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.LABYRINTH));
@@ -298,7 +304,7 @@ final class MemoryShots {
             check("0 gear: one torch and nothing else (" + stacks + " stacks, armour " + armor + ")", stacks == 1 && has(p, Items.TORCH) && !armor && p.getOffhandItem().isEmpty());
             check("the player is in the dark: the Darkness effect", p.getEffect(MobEffects.DARKNESS) != null);
             check("the maze is whole (every cell reachable)", lab.connected());
-            check("there are traps (" + lab.trapCount() + ")", lab.trapCount() >= 12);
+            check("there are traps (" + lab.trapCount() + ")", lab.trapCount() >= 26);
             check("the hunter is not out yet", lab.monsterNow() == null);
             check("the torch lights the player's head (a light block)", p.serverLevel().getBlockState(p.blockPosition().above()).is(net.minecraft.world.level.block.Blocks.LIGHT));
             burn0 = lab.burn();
@@ -318,7 +324,7 @@ final class MemoryShots {
             if (m == null) return true;
             check("it stalks, bagged (mode " + m.mode() + ")", m.mode() == 1);
             before = m.position();
-            d0 = m.position().distanceTo(p.position());
+            d0 = walk(m, p);
             return true;
         });
         AutoShot.wait(100);
@@ -362,8 +368,8 @@ final class MemoryShots {
         AutoShot.wait(200);
         AutoShot.step((mc, p) -> {
             var m = lab.monsterNow();
-            double d1 = m.position().distanceTo(p.position());
-            check("it closes in on wherever they go (" + String.format("%.0f", d0) + " -> " + String.format("%.0f", d1) + " blocks)", d1 < d0 - 5 || d1 < 3);
+            double d1 = walk(m, p);
+            check("it closes in on wherever they go, along the maze (" + String.format("%.0f", d0) + " -> " + String.format("%.0f", d1) + " cells)", d1 < d0 - 3 || d1 <= 1);
             // the walls shift and the maze stays whole
             lab.shiftNow();
             return true;
