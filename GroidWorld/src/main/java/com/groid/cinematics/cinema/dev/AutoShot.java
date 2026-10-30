@@ -78,6 +78,10 @@ public final class AutoShot {
         }
         if (MODE.equals("realm")) world = "realm_ruins";   // the Realm Warden in its own arena: a normal world, its Coreforge Ruins placed whole
         if (MODE.equals("nameless")) world = "nameless_chamber";   // the Nameless Guardian in its own chamber (the pack's Nameless Guardian Returns datapack, run/mods): a normal world, the chamber placed whole
+        if (MODE.equals("bossfix")) {        // BossFix on a summon and a targeted fixstats heal: a flat world of its own
+            world = "fix_test";
+            flat = true;
+        }
         if (MODE.equals("bossreset")) {      // /groid reset on each boss: a flat world of its own
             world = "reset_test";
             flat = true;
@@ -318,6 +322,10 @@ public final class AutoShot {
                 mc.stop();
                 return true;
             });
+            return;
+        }
+        if (MODE.equals("bossfix")) {
+            FixShots.plan();
             return;
         }
         if (MODE.equals("bossreset")) {
