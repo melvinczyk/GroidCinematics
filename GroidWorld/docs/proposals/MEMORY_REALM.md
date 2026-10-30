@@ -73,8 +73,20 @@ Operators have `/groid memory orb|enter|leave` for testing, which ignore the loc
 - **Dummy rewards.** The new Apotheosis, Apotheotic Additions and Fallen are not installed, so `rewards.json` pays items the pack has today (Apotheosis 7.3.5: mythic and ancient material,
   gem dust, Sigil of Socketing). The planned table (Artifact/Heirloom/Esoteric material, Sigils of Rebirth and Enhancement) sits in the same file under `_planned`; swap it in when they are.
 
+**The Labyrinth (0.143.0).** The second layout (`memory/Labyrinth`, `Maze`, `ShyGuy`; an orb opens it at `memory.labyrinthChance`, 50%; `/groid memory enter <tier> labyrinth`):
+a 17x17 maze (69 blocks across, 5 high under a closed ceiling) in total darkness, the player **bare** (no gear, one torch, the Darkness effect) and the **Shy Guy** hunting them.
+- **The torch** is a light that follows the player (a server-placed light block at their head) and burns down over 5 minutes (4 for an Unquiet orb) from a small pool to nothing; a draft trap takes 45 s off it.
+- **The hunter** is released after 15 s and always knows where they are: it follows the shortest way through the maze to their cell, recomputed as the walls move, stalking at 3.2 blocks a second
+  with its head bagged and crying out now and then (heard across the maze); within 5 steps, or once the payload is taken or the alarm trap rings, it chases at 4.6 (x1.2 with the payload, x1.15 Unquiet,
+  +2% a minute) with the bag off, screaming. A touch is death: the run is lost.
+- **The walls shift** every 30 s (18 s with the payload): a few passages close and a few open elsewhere, never one that would cut a cell off, nor one beside the player or the hunter. The maze stays whole.
+- **Traps** (12, 18 Unquiet), hidden in cells, one use each: a draft that snuffs the torch, a bell that tells the hunter where they are, cobwebs, a dart.
+- **The goal:** the payload lies at the far end of the maze; taking it opens the exit (iron bars, soul lanterns) on the far side and sends the hunter after them. Carry it out to win; it does not leave the maze.
+- **Its body** is the Shy Guy mod's (model, animations, screams; Academic Free License 3.0, `docs/SHY_GUY_NOTICE.txt`, `tools/gen_shyguy.py`); the behaviour is ours, none of the mod's code.
+- Tested by `MemoryShots` (0 gear, the dark, the hunter's release and speed, its pursuit, the shifts, the traps, the payload, the exit, being caught; the player's state back every time).
+
 **Known gaps:** the Passive Skill Tree and a worn Traveler's Backpack are not part of the journal (the tree's modifiers are taken off with the rest and put back; whether it re-applies them on
-its own while the player is in a memory is untested, since it is not in the dev client); one class (the Warrior), no class choice; one layout (the boss room); the stand-in bosses are
+its own while the player is in a memory is untested, since it is not in the dev client); one class (the Warrior), no class choice; two layouts (the boss room and the Labyrinth); the stand-in bosses are
 their ordinary selves, not yet empowered.
 
 ## Shape of a run

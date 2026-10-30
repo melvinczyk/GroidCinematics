@@ -137,7 +137,7 @@
 1	 -60 0.5 -90 -5
 1	 -60 0.5 -90 12
 1	 -60 3 
-8	 -> 
+10	 -> 
 1	 -> makes 
 1	 -> success=
 2	 .
@@ -259,8 +259,10 @@
 1	 blocks away: say 'put my stuff away' and I'll top them up.
 1	 blocks changed
 1	 blocks from where it started, camera is 
+1	 blocks in 5 s)
 1	 blocks off
 3	 blocks off.
+1	 blocks)
 1	 blocks). 'Put my stuff away' and I'll see to it.
 1	 blocks, banner every 
 7	 blocks.
@@ -582,6 +584,7 @@
 1	 seconds.
 1	 seconds. I'm still memorising the last one.
 1	 self-resetting boss(es)
+1	 shifts)
 1	 size 
 1	 slain 
 1	 slot
@@ -592,6 +595,7 @@
 1	 sqrt $1 
 3	 stack
 2	 stacks
+1	 stacks, armour 
 1	 stacks?(?: of (.+))? in (?:items|total)$
 3	 state 
 1	 still out there
@@ -680,8 +684,9 @@
 1	%-34s -> %s
 1	%-8s job=%-6s auto=%-6s -> %s
 1	%-9s parse=%-9s(%.1f) model=%-9s %.3f  -> %s%-9s %s   [%s]%n
+2	%.0f
 2	%.0f %.0f
-10	%.1f
+13	%.1f
 1	%.1f %.1f %.1f
 1	%.1f%%
 14	%.2f
@@ -873,7 +878,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-45	)
+53	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1169,6 +1174,7 @@
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
 31	0
+1	0 gear: one torch and nothing else (
 1	0+$
 1	0.44
 1	0.5 -60 -22
@@ -1514,6 +1520,7 @@
 1	A challenger with a sword
 1	A child, unnamed
 1	A clone's maximum health and damage as a multiple of the player's own (1 = exactly the player).
+1	A cold draft.
 1	A eject: player at 
 5	A farmer of the river village
 1	A fighter who died counts as still in the fight for this many seconds, so a wipe and the run back never abandon it.
@@ -1869,6 +1876,7 @@
 3	Cause
 1	Chance a far-out chest also holds an orb of its dimension's tier.
 1	Chance an Apotheosis boss of Mythic rarity drops its dimension's orb (killed by a player).
+1	Chance an orb opens the Labyrinth (the maze and the hunter) rather than a boss room.
 1	Chance any orb that drops is the Unquiet version (a harder memory with a richer reward).
 1	Chance that a natural undead spawn carries Helvar's banner (it empowers undead near it and raises more; 0 turns it off).
 1	Chatting again, then. Idle talk is back.
@@ -3092,6 +3100,7 @@
 1	Is yours rude too?
 1	It blinks. Nothing out-runs it. Don't stand on its seal.
 1	It finished the Edict. That village is on the host's list. Tomorrow at dusk, the drums.
+1	It found you.
 1	It gives 
 1	It goes.
 1	It guards the whole Overworld. Don't underestimate it.
@@ -4088,6 +4097,7 @@
 1	Someone built a clumsy copy of something greater, and it didn't turn out well.
 1	Someone took the desert and bends bones to his will. He worships something much bigger.
 1	Something far below turns to look.
+1	Something heard that. The exit is open.
 1	Something huge is listening. Sneak, and back away slowly.
 1	Something huge was sealed in the deep, and the one who sealed it still keeps the water. I'd stay out of the abyss until you're sure.
 1	Something the Builders made is wearing a coat of moss somewhere.
@@ -4537,6 +4547,7 @@
 1	The spawner is silent.
 1	The swords in this hall are the graves of his legion. The shadow arms are their souls.
 1	The tableau is already up (/groid helvar tableau clear).
+1	The torch is low.
 1	The tyrant's hound has an Alpha. It only comes for the most marked.
 2	The viewed player fell
 2	The viewed player left
@@ -4617,6 +4628,7 @@
 1	Too late, 
 1	Too much? It was too much.
 1	Took 
+1	Torch
 1	Torches. I like torches. They're like tiny cousins.
 2	Torn
 1	Tough crowd, then.
@@ -5416,6 +5428,7 @@
 1	[hunt] {} sent for {} at {} ({} blocks)
 1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
 1	[lab] shot {}
+1	[memory-test] INFO the hunter moved {} blocks in 5 seconds ({} blocks a second)
 1	[memory-test] chest {} held: {}
 1	[memory-test] {} a reward was paid (dummy items need Apotheosis, absent from this dev client: {})
 1	[memory-test] {} {}
@@ -5699,6 +5712,7 @@
 1	a round
 1	a run of 
 1	a score
+1	a second labyrinth began
 1	a smoker
 2	a stack
 1	a thing
@@ -5783,6 +5797,8 @@
 1	after a lost run
 1	after auto-save
 1	after bare food
+1	after being caught
+1	after carrying the payload out
 1	after its own player's blow
 1	after lethal blow
 1	after pearl
@@ -5793,6 +5809,7 @@
 1	after targeted heal (harbinger full, remnant still hurt)
 1	after the Mask Cracks
 1	after the Mask Cracks +3s
+1	after three shifts still whole (
 1	after totem
 1	afternoon
 9	again
@@ -5928,6 +5945,7 @@
 16	and
 1	and do
 1	and the column will walk until it finds a village.
+1	and the maze is still whole
 1	and ventory
 1	andesite
 1	angry
@@ -5936,6 +5954,9 @@
 1	animal
 1	animals
 14	animation.
+1	animation.SCP-096.aggressiv
+1	animation.SCP-096.idle
+1	animation.SCP-096.walk
 1	animation.alpha_laser.charge
 1	animation.alpha_laser.fire
 1	animation.believer.pray_loop
@@ -6644,7 +6665,7 @@
 2	blud
 3	blue
 1	blue_orchid
-87	body
+88	body
 2	boi
 2	boii
 1	bond_
@@ -9185,6 +9206,7 @@
 1	groid_rider
 2	groid_standard
 1	groid_tithe
+1	groid_torch
 1	groid_trial_mob
 1	groid_tz_ash
 1	groid_tz_stagger
@@ -9257,6 +9279,7 @@
 1	groidcinematics:seeping
 1	groidcinematics:seraph
 2	groidcinematics:shaders/entropy/
+1	groidcinematics:shy_guy
 1	groidcinematics:soul_clerk
 1	groidcinematics:soul_clone
 1	groidcinematics:soul_fx
@@ -9457,6 +9480,7 @@
 1	have i defeated
 1	have i killed
 1	have you heard of {k}
+1	having the payload sends the hunter after them: chasing, the bag off (mode 
 1	having you around makes me happy
 1	hbu
 1	hd_arena.png
@@ -10165,6 +10189,7 @@
 3	isnt
 22	it
 1	it all
+1	it closes in on wherever they go (
 1	it dangerous
 1	it disappears when you die.
 1	it feels like forever since we talked
@@ -10173,7 +10198,9 @@
 1	it lasts longer.
 1	it safe
 1	it says 
+1	it stalks, bagged (mode 
 1	it up
+1	it walks (moved 
 1	it won't come off until you die.
 47	item
 1	item info
@@ -10410,7 +10437,7 @@
 1	kill:
 4	killer
 12	kills
-3	kind
+6	kind
 1	kind_
 1	kind_cure
 1	kind_gift
@@ -10471,6 +10498,11 @@
 3	lab
 1	lab.json
 1	label
+2	labyrinth
+1	labyrinth/shy_guy
+1	labyrinthChance
+1	labyrinth_dark_torch.png
+1	labyrinth_shy_guy.png
 2	lad
 2	ladder
 1	ladderCalledThing
@@ -11041,6 +11073,7 @@
 1	memory_orb_artifact
 1	memory_orb_esoteric
 1	memory_orb_heirloom
+1	memory_payload
 1	memory_test
 9	mend
 2	mending
@@ -11333,7 +11366,7 @@
 2	mod
 2	modMobGriefing
 1	modd
-7	mode
+9	mode
 5	model
 4	model.bin
 4	model.onnx
@@ -13093,6 +13126,12 @@
 2	shut your mouth
 1	shut your trap
 1	shutup
+1	shy_guy
+1	shy_guy.cry
+1	shy_guy.kill
+1	shy_guy.scream
+1	shy_guy.spawn
+1	shy_guy.trigger
 1	sick
 2	side
 2	silence
@@ -13815,6 +13854,8 @@
 2	textures/entity/knight_boss.png
 1	textures/entity/knight_boss_emissive.png
 1	textures/entity/knight_boss_phase2.png
+1	textures/entity/labyrinth/shy_guy.png
+1	textures/entity/labyrinth/shy_guy_bag.png
 1	textures/entity/paimon_gem.png
 1	textures/entity/realm/coral_bolt_blue.png
 1	textures/entity/realm/coral_bolt_red.png
@@ -13976,28 +14017,42 @@
 1	the drops
 1	the dummy
 2	the end
+1	the exit door is open (air where the bars were)
 1	the feat it
 1	the feeted
 1	the first champion
 1	the following 
 1	the game
+1	the hunter is not out yet
+1	the hunter is out after 15 seconds
+1	the labyrinth
+1	the labyrinth began (enter returned 
 1	the liver
 1	the lock: an orb does nothing before Azazel falls (enter returned 
 1	the lock: far chests hold no orb before Azazel falls (
 1	the lock: that boss drops no orb before Azazel falls (
+1	the maze is whole (every cell reachable)
 1	the memory dimension exists
 2	the model at 
 1	the nether
 1	the old one
 1	the orbs are not in any creative tab
+1	the payload does not leave the maze with them
+1	the payload is picked up where it lay
+1	the player is in the dark: the Darkness effect
 1	the player is in the memory
+1	the player is in the memory dimension, at the maze's start
 1	the reason i (?:keep playing|play|log on)
 1	the rite was broken
 1	the ritual begins
 1	the stuff you brought
+1	the torch burns down (
+1	the torch lights the player's head (a light block)
+1	the traps spring when walked on (
 1	the village
 2	the village at 
 3	the void
+1	the walls shifted (
 1	the way i play
 1	the wild
 1	the wisp
@@ -14023,6 +14078,7 @@
 1	then 
 1	then its own moves (dives, breath, stomps, meteors, latching onto pillars), warded crystals opened at the pillars' sigils, and crystals that regrow. Off: the vanilla fight.
 10	there
+1	there are traps (
 1	there is
 1	there is nothing fun to do
 1	thermonuclear_pulse_fire
@@ -14084,7 +14140,7 @@
 2	tidy
 1	tidy's
 1	tie dee
-14	tier
+15	tier
 2	tier.
 1	tier_cool
 1	tier_fed_up
@@ -14399,7 +14455,7 @@
 1	tremorzilla_spawn_chance
 1	tremorzilla_spawn_distance
 8	tremorzilla_stomp_attack
-1	trial
+2	trial
 1	trials.json
 1	trick
 1	tricks

@@ -264,6 +264,162 @@ final class MemoryShots {
             own("after a crash", p);
             java.io.File j = p.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("groidcinematics/memory/" + p.getUUID() + ".nbt").toFile();
             check("no journal is left behind", !j.exists());
+            p.getInventory().items.forEach(s -> { if (!s.is(Items.DIAMOND_SWORD)) s.setCount(0); });
+            return true;
+        });
+        labyrinth();
+    }
+
+    private static com.groid.cinematics.memory.Labyrinth lab;
+    private static net.minecraft.world.phys.Vec3 before;
+    private static double d0;
+    private static int sprung, burn0;
+
+    private static void enterLab(ServerPlayer p) {
+        flag = false;
+        server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.LABYRINTH));
+    }
+
+    private static void labyrinth() {
+        AutoShot.step((mc, p) -> {
+            enterLab(p);
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            lab = MemoryRealm.labyrinth(p);
+            check("the labyrinth began (enter returned " + flag + ")", flag && lab != null);
+            if (lab == null) return true;
+            check("the player is in the memory dimension, at the maze's start", p.level().dimension().equals(MemoryRealm.DIM) && p.position().distanceTo(lab.start()) < 2.5);
+            int stacks = 0;
+            for (ItemStack s : p.getInventory().items) if (!s.isEmpty()) stacks++;
+            boolean armor = false;
+            for (ItemStack s : p.getInventory().armor) armor |= !s.isEmpty();
+            check("0 gear: one torch and nothing else (" + stacks + " stacks, armour " + armor + ")", stacks == 1 && has(p, Items.TORCH) && !armor && p.getOffhandItem().isEmpty());
+            check("the player is in the dark: the Darkness effect", p.getEffect(MobEffects.DARKNESS) != null);
+            check("the maze is whole (every cell reachable)", lab.connected());
+            check("there are traps (" + lab.trapCount() + ")", lab.trapCount() >= 12);
+            check("the hunter is not out yet", lab.monsterNow() == null);
+            check("the torch lights the player's head (a light block)", p.serverLevel().getBlockState(p.blockPosition().above()).is(net.minecraft.world.level.block.Blocks.LIGHT));
+            burn0 = lab.burn();
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            check("the torch burns down (" + burn0 + " -> " + lab.burn() + ")", lab.burn() < burn0);
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_dark_torch.png", mc.getMainRenderTarget(), c -> {});
+            lab.devAge(20 * 15);                                          // the hunter's release
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            var m = lab.monsterNow();
+            check("the hunter is out after 15 seconds", m != null);
+            if (m == null) return true;
+            check("it stalks, bagged (mode " + m.mode() + ")", m.mode() == 1);
+            before = m.position();
+            d0 = m.position().distanceTo(p.position());
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            var m = lab.monsterNow();
+            double moved = m.position().distanceTo(before);
+            GroidCinematics.LOG.info("[memory-test] INFO the hunter moved {} blocks in 5 seconds ({} blocks a second)", String.format("%.1f", moved), String.format("%.1f", moved / 5.0));
+            check("it walks (moved " + String.format("%.1f", moved) + " blocks in 5 s)", moved > 6 && moved < 30);
+            // a picture of it: the player faces an open way, the hunter stands six blocks down it
+            var s = lab.start();
+            int dir = 0;
+            for (int d = 0; d < 4; d++) if (lab.maze().open(0, com.groid.cinematics.memory.Maze.N / 2, d)) dir = d;
+            int dx = dir == 0 ? 1 : dir == 2 ? -1 : 0, dz = dir == 1 ? 1 : dir == 3 ? -1 : 0;
+            float yaw = dir == 0 ? -90f : dir == 1 ? 0f : dir == 2 ? 90f : 180f;
+            p.teleportTo(p.serverLevel(), s.x, s.y, s.z, yaw, 5f);
+            m.setPos(s.x + dx * 6, s.y, s.z + dz * 6);
+            return true;
+        });
+        AutoShot.wait(8);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_shy_guy.png", mc.getMainRenderTarget(), c -> {});
+            return true;
+        });
+        AutoShot.wait(6);
+        AutoShot.step((mc, p) -> {
+            var m = lab.monsterNow();
+            // it always knows where the player is: send the player far off; it must close in on the new place
+            p.teleportTo(lab.payloadAt().x, lab.payloadAt().y, lab.payloadAt().z);
+            before = m.position();
+            d0 = m.position().distanceTo(p.position());
+            return true;
+        });
+        AutoShot.wait(5);
+        AutoShot.step((mc, p) -> {
+            check("the payload is picked up where it lay", lab.carrying());
+            check("the exit door is open (air where the bars were)", p.serverLevel().getBlockState(net.minecraft.core.BlockPos.containing(lab.exitAt().x - 3.5, lab.exitAt().y + 1, lab.exitAt().z)).isAir());
+            var m = lab.monsterNow();
+            check("having the payload sends the hunter after them: chasing, the bag off (mode " + (m == null ? -1 : m.mode()) + ")", m != null && m.mode() == 2);
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            var m = lab.monsterNow();
+            double d1 = m.position().distanceTo(p.position());
+            check("it closes in on wherever they go (" + String.format("%.0f", d0) + " -> " + String.format("%.0f", d1) + " blocks)", d1 < d0 - 5 || d1 < 3);
+            // the walls shift and the maze stays whole
+            lab.shiftNow();
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            check("the walls shifted (" + lab.shiftCount() + ")", lab.shiftCount() >= 1);
+            check("and the maze is still whole", lab.connected());
+            lab.shiftNow();
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            lab.shiftNow();
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            check("after three shifts still whole (" + lab.shiftCount() + " shifts)", lab.shiftCount() >= 3 && lab.connected());
+            sprung = lab.trapsSprung();
+            for (int i = 0; i < Math.min(4, lab.trapCount()); i++) {
+                var at = lab.trapAt(i);
+                p.teleportTo(at.x, at.y, at.z);
+            }
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            check("the traps spring when walked on (" + lab.trapsSprung() + ")", lab.trapsSprung() > sprung);
+            // to the exit with the payload
+            p.teleportTo(lab.exitAt().x, lab.exitAt().y, lab.exitAt().z);
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            own("after carrying the payload out", p);
+            check("the payload does not leave the maze with them", !has(p, com.groid.cinematics.memory.Orbs.PAYLOAD.get()));
+            enterLab(p);
+            return true;
+        });
+        // caught
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            lab = MemoryRealm.labyrinth(p);
+            check("a second labyrinth began", flag && lab != null);
+            lab.devAge(20 * 15);
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            lab.forceCatch(p);
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            own("after being caught", p);
             return true;
         });
     }

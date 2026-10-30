@@ -411,5 +411,11 @@
   "voice.scylla.wake_paid": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_paid"}]},
   "voice.scylla.wake_rise": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_rise"}]},
   "voice.scylla.wake_tide": {"sounds": [{"name": "groidcinematics:voice/scylla/wake_tide"}]},
-  "voice.scylla.whisper_fall": {"sounds": [{"name": "groidcinematics:voice/scylla/whisper_fall"}]}
+  "voice.scylla.whisper_fall": {"sounds": [{"name": "groidcinematics:voice/scylla/whisper_fall"}]},
+  "shy_guy.cry": {"sounds": [{"name": "groidcinematics:labyrinth/idle1", "attenuation_distance": 56}, {"name": "groidcinematics:labyrinth/idle2", "attenuation_distance": 56}, {"name": "groidcinematics:labyrinth/idle3", "attenuation_distance": 56}]},
+  "shy_guy.scream": {"sounds": [{"name": "groidcinematics:labyrinth/chase", "attenuation_distance": 128}]},
+  "shy_guy.spawn": {"sounds": [{"name": "groidcinematics:labyrinth/spawn", "attenuation_distance": 128}]},
+  "shy_guy.trigger": {"sounds": [{"name": "groidcinematics:labyrinth/trigger", "attenuation_distance": 128}]},
+  "shy_guy.rage": {"sounds": [{"name": "groidcinematics:labyrinth/anger", "attenuation_distance": 128}]},
+  "shy_guy.kill": {"sounds": [{"name": "groidcinematics:labyrinth/kill", "attenuation_distance": 40}, {"name": "groidcinematics:labyrinth/kill2", "attenuation_distance": 40}]}
 }

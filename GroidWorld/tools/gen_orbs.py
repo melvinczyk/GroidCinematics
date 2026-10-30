@@ -36,6 +36,27 @@ def tint(im, col, unquiet):
     return out
 
 
+def payload():
+    """The Labyrinth's payload: a small violet-white crystal (drawn here, no source art)."""
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = im.load()
+    pts = {(7, 2): 0, (8, 2): 0, (6, 3): 1, (7, 3): 2, (8, 3): 2, (9, 3): 1, (5, 4): 1, (6, 4): 2, (7, 4): 3, (8, 4): 3, (9, 4): 2, (10, 4): 1}
+    for y in range(5, 12):
+        w = 5 - abs(y - 7) // 2
+        for x in range(8 - w, 8 + w):
+            pts[(x, y)] = 3 if x < 8 else 2
+    for y in range(12, 14):
+        for x in (6 + (y - 12), 9 - (y - 12)):
+            pts[(x, y)] = 1
+    pal = [(0x40, 0x14, 0x70, 255), (0x72, 0x2E, 0xB8, 255), (0xA8, 0x6A, 0xE8, 255), (0xE6, 0xD2, 0xFF, 255)]
+    for (x, y), c in pts.items():
+        px[x, y] = pal[c]
+    for xy in ((7, 7), (8, 7), (7, 8)):
+        px[xy] = (255, 255, 255, 255)
+    im.save(RES / "textures/item/memory_payload.png")
+    (RES / "models/item/memory_payload.json").write_text(json.dumps({"parent": "item/generated", "textures": {"layer0": "groidcinematics:item/memory_payload"}}, indent=2))
+
+
 def main():
     z = zipfile.ZipFile(JAR)
     (RES / "textures/item").mkdir(parents=True, exist_ok=True)
@@ -50,6 +71,7 @@ def main():
             elif mc.exists():
                 mc.unlink()
             (RES / f"models/item/{name}.json").write_text(json.dumps({"parent": "item/generated", "textures": {"layer0": f"groidcinematics:item/{name}"}}, indent=2))
+    payload()
     print("orb textures and models written")
 
 
