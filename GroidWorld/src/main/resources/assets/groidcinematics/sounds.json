@@ -417,5 +417,8 @@
   "shy_guy.spawn": {"sounds": [{"name": "groidcinematics:labyrinth/spawn", "attenuation_distance": 30}]},
   "shy_guy.trigger": {"sounds": [{"name": "groidcinematics:labyrinth/trigger", "attenuation_distance": 30}]},
   "shy_guy.rage": {"sounds": [{"name": "groidcinematics:labyrinth/anger", "attenuation_distance": 30}]},
-  "shy_guy.kill": {"sounds": [{"name": "groidcinematics:labyrinth/kill", "attenuation_distance": 20}, {"name": "groidcinematics:labyrinth/kill2", "attenuation_distance": 20}]}
+  "shy_guy.kill": {"sounds": [{"name": "groidcinematics:labyrinth/kill", "attenuation_distance": 20}, {"name": "groidcinematics:labyrinth/kill2", "attenuation_distance": 20}]},
+  "dread.calm": {"sounds": [{"name": "groidcinematics:labyrinth/dread_calm", "stream": true}]},
+  "dread.tense": {"sounds": [{"name": "groidcinematics:labyrinth/dread_tense", "stream": true}]},
+  "dread.intense": {"sounds": [{"name": "groidcinematics:labyrinth/dread_intense", "stream": true}]}
 }

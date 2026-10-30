@@ -20,7 +20,7 @@ import java.util.Set;
  * Coordinates: cell {@code (x, y)} is x east, y south; directions 0 east, 1 south, 2 west, 3 north.
  */
 public final class Maze {
-    public static final int N = 17, PITCH = 4, H = 5;
+    public static final int N = 17, PITCH = 4, H = 4;
     private static final int[] DX = {1, 0, -1, 0}, DZ = {0, 1, 0, -1};
 
     private final boolean[][] east = new boolean[N][N], south = new boolean[N][N];
@@ -78,7 +78,7 @@ public final class Maze {
             }
             if (!moved) stack.pop();
         }
-        int loops = N * N / 6;
+        int loops = N * N / 16;
         for (int i = 0; i < loops * 4 && loops > 0; i++) {
             int x = rnd.nextInt(N), y = rnd.nextInt(N), d = rnd.nextInt(4);
             if (inside(x + DX[d], y + DZ[d]) && !open(x, y, d)) {
@@ -164,12 +164,12 @@ public final class Maze {
     private static BlockState wallAt(int x, int y, int z) {
         int h = (x * 73856093) ^ (y * 19349663) ^ (z * 83492791);
         int r = Math.floorMod(h >> 3, 100);
-        return (r < 62 ? Blocks.DEEPSLATE_BRICKS : r < 80 ? Blocks.CRACKED_DEEPSLATE_BRICKS : r < 92 ? Blocks.BLACKSTONE : Blocks.POLISHED_BLACKSTONE_BRICKS).defaultBlockState();
+        return (r < 28 ? Blocks.STONE_BRICKS : r < 55 ? Blocks.MOSSY_STONE_BRICKS : r < 78 ? Blocks.CRACKED_STONE_BRICKS : r < 92 ? Blocks.DEEPSLATE_BRICKS : Blocks.COBBLED_DEEPSLATE).defaultBlockState();
     }
 
     private static BlockState floorAt(int x, int z) {
         int h = Math.floorMod((x * 31) ^ (z * 17), 7);
-        return (h == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : Blocks.POLISHED_BLACKSTONE).defaultBlockState();
+        return (h == 0 ? Blocks.MOSS_BLOCK : h <= 2 ? Blocks.MOSSY_COBBLESTONE : h <= 4 ? Blocks.COBBLESTONE : h == 5 ? Blocks.COARSE_DIRT : Blocks.STONE).defaultBlockState();
     }
 
     private static void put(ServerLevel l, int x, int y, int z, BlockState s) {

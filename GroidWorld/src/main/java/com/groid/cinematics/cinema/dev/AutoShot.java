@@ -82,7 +82,7 @@ public final class AutoShot {
             world = "fix_test";
             flat = true;
         }
-        if (MODE.equals("memory")) {         // the memory realm end to end: a flat world of its own
+        if (MODE.equals("memory") || MODE.equals("labyrinth")) {         // the memory realm end to end (or only the Labyrinth): a flat world of its own
             world = "memory_test";
             flat = true;
         }
@@ -338,8 +338,9 @@ public final class AutoShot {
             FixShots.plan();
             return;
         }
-        if (MODE.equals("memory")) {
-            MemoryShots.plan();
+        if (MODE.equals("memory") || MODE.equals("labyrinth")) {
+            if (MODE.equals("memory")) MemoryShots.plan();
+            else MemoryShots.planLabyrinth();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

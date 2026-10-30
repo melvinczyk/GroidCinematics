@@ -30,7 +30,7 @@ import java.util.UUID;
 
 /**
  * <b>The Labyrinth</b>: a maze in total darkness, the player with nothing but one torch, and the Shy Guys roaming its halls looking for them: they do not know where the player is.
- * They must find the goal, carry it to the exit and not be caught. The walls shift while they run, hidden traps wait in the cells, the torch burns out, and the longer they take the
+ * They must find the goal, carry it to the exit and not be caught. The walls never move; tripwires call the hunters, the torch burns out, and the longer they take the
  * more hunters wake. One run of it; {@link MemoryRealm} owns the player's gear and the plot, this owns what happens in the maze.
  * <ul>
  * <li><b>The hunters:</b> the first wakes at 15 seconds and another every {@link #WAKE} seconds after (up to {@link #MAX}). Each roams from one place in the maze to the next at
@@ -38,15 +38,15 @@ import java.util.UUID;
  *     open corridor; then it chases faster with a scream until it loses them for a while, when it searches where it last knew them. Loud things (the bell trap, the goat, taking the goal,
  *     the decoy) send the hunters that hear them to the place. A touch is death: the run is lost.</li>
  * <li><b>The goal</b> is a random Minecraft thing ({@link Goal}): a pig on a leash, a heavy block that slows, a goat that screams, or a relic. Taking it opens the exit.</li>
- * <li><b>The walls:</b> every half minute a few passages close and a few open elsewhere (never one that would cut a cell off, nor one beside the player or a hunter).</li>
- * <li><b>The traps:</b> a draft that snuffs the torch, a bell, cobwebs, a dart, blinding dust, spikes, a drop, a decoy cry.</li>
+ * <li><b>The traps</b> only call the hunters: a tripwire across a cell with a bell, a shrieker or chains over it.</li>
  * <li><b>The torch:</b> a faint light that follows the player and burns down; when it goes, nothing is lit.</li>
  * </ul>
  */
 public final class Labyrinth {
     public enum Result { WON, LOST }
 
-    public enum Trap { SNUFF, ALARM, WEB, DART, BLIND, SPIKES, DROP, DECOY, SHRIEK, RATTLE }
+    /** Traps only call the hunters: a tripwire across the cell, a bell, a shrieker or chains hang over it. */
+    public enum Trap { BELL, SHRIEK, RATTLE }
 
     /** What is to be carried out: only Minecraft's own things. */
     public enum Goal {
@@ -66,7 +66,7 @@ public final class Labyrinth {
     public static final SoundEvent CRY = ev("shy_guy.cry"), SCREAM = ev("shy_guy.scream"), SPAWN = ev("shy_guy.spawn"), TRIGGER = ev("shy_guy.trigger"), KILL = ev("shy_guy.kill");
     public static final double STALK = 3.4, SEARCH = 4.9, CHASE = 6.4, BOT_STALK = 4.2, BOT_SEARCH = 5.4, BOT_CHASE = 7.0;                 // a sprinting player makes 5.6
     public static final int MAX = 4, WAKE = 100;
-    private static final int SPAWN_DELAY = 20 * 15, BURN = 20 * 60 * 5, FIRST_SHIFT = 20 * 20, CATCH_DELAY = 8;
+    private static final int SPAWN_DELAY = 20 * 15, BURN = 20 * 60 * 5, CATCH_DELAY = 8;
     private static final float DEEP = 0.6f;                              // the hunters' voices, pitched down
     private static final String GOAL_TAG = "groid_goal", TORCH_TAG = "groid_torch";
 
@@ -86,14 +86,11 @@ public final class Labyrinth {
     private final Goal goal;
     private final int startX, startY, payX, payY;
     private final List<int[]> traps = new ArrayList<>();               // x, y, Trap ordinal, done (0/1)
-    private final List<BlockPos> webs = new ArrayList<>();
-    private final List<Integer> webUntil = new ArrayList<>();
-    private final List<BlockPos> pulsed = new ArrayList<>();           // ceiling tiles swapped for a redstone block, and when they go back
-    private final List<Integer> pulsedUntil = new ArrayList<>();
     private final List<Hunter> hunters = new ArrayList<>();
+    private final List<BlockPos> candles = new ArrayList<>();         // the goal's four candles, put out when it is taken
     private UUID goalEntity;
     private BlockPos light, payLight;
-    private int spawned, age, burn, nextShift = FIRST_SHIFT, nextHunter = SPAWN_DELAY, nextBleat, caught = -1, shifts, triggered;
+    private int spawned, age, burn, nextHunter = SPAWN_DELAY, nextBleat, caught = -1, triggered, tension, sentTension = -1;
     private boolean carrying, torchOut, torchLit;
 
     private static SoundEvent ev(String name) {
@@ -125,7 +122,7 @@ public final class Labyrinth {
         goal = forceGoal != null ? forceGoal : Goal.values()[rnd.nextInt(Goal.values().length)];
         GroidCinematics.LOG.info("[memory] labyrinth goal: {}", goal);
         placeGoal();
-        int count = 26 + (unquiet ? 10 : 0);
+        int count = 14 + (unquiet ? 6 : 0);
         for (int tries = 0; traps.size() < count && tries < 500; tries++) {
             int x = rnd.nextInt(Maze.N), y = rnd.nextInt(Maze.N);
             if (Math.abs(x - startX) + Math.abs(y - startY) < 3 || (x == payX && y == payY) || Math.abs(x - (Maze.N - 1)) + Math.abs(y - maze.exitRow()) < 2) continue;
@@ -134,6 +131,8 @@ public final class Labyrinth {
             if (!taken) traps.add(new int[]{x, y, rnd.nextInt(Trap.values().length), 0});
         }
         for (int[] t : traps) buildTrap(t);
+        decorate();
+        GroidCinematics.LOG.info("[memory] dread: bodies {}, steps {}, spotted {}", Dread.bots().size(), Dread.pick(rnd, Dread.STEP), Dread.pick(rnd, Dread.SPOTTED));
     }
 
     private ItemStack goalStack() {
@@ -147,62 +146,90 @@ public final class Labyrinth {
         return st.hasTag() && st.getTag().getBoolean(GOAL_TAG);
     }
 
-    /** Puts the goal where it lies at the start (and again if it is ever lost). */
-    /** A trap is in plain sight: a pressure plate on the floor and, in the ceiling above it, the machine that does it (a dispenser, a piston, ...), all real blocks. */
+    /** A trap calls the hunters and nothing else. A tripwire crosses the cell (a plus, so it cannot be stepped around) and something hangs over it. */
     private void buildTrap(int[] t) {
         int bx = (int) Math.floor(maze.cx(t[0])), bz = (int) Math.floor(maze.cz(t[1])), fy = maze.floorY(), top = fy + Maze.H;
-        BlockPos plate = new BlockPos(bx, fy + 1, bz), dev = new BlockPos(bx, top, bz);
-        level.setBlock(plate, Blocks.STONE_PRESSURE_PLATE.defaultBlockState(), 2 | 16);
+        BlockState wire = Blocks.TRIPWIRE.defaultBlockState();
+        for (int d = -1; d <= 1; d++) {
+            level.setBlock(new BlockPos(bx + d, fy + 1, bz), wire, 2 | 16);
+            level.setBlock(new BlockPos(bx, fy + 1, bz + d), wire, 2 | 16);
+        }
+        BlockPos dev = new BlockPos(bx, top, bz);
         switch (Trap.values()[t[2]]) {
-            case SNUFF -> level.setBlock(dev, Blocks.BLUE_ICE.defaultBlockState(), 2 | 16);
-            case ALARM -> level.setBlock(dev, Blocks.BELL.defaultBlockState().setValue(net.minecraft.world.level.block.BellBlock.ATTACHMENT, net.minecraft.world.level.block.state.properties.BellAttachType.CEILING), 2 | 16);
+            case BELL -> level.setBlock(dev, Blocks.BELL.defaultBlockState().setValue(net.minecraft.world.level.block.BellBlock.ATTACHMENT, net.minecraft.world.level.block.state.properties.BellAttachType.CEILING), 2 | 16);
             case SHRIEK -> level.setBlock(dev, Blocks.SCULK_SHRIEKER.defaultBlockState(), 2 | 16);
             case RATTLE -> {
                 level.setBlock(dev, Blocks.CHAIN.defaultBlockState(), 2 | 16);
                 level.setBlock(dev.below(), Blocks.CHAIN.defaultBlockState(), 2 | 16);
                 level.setBlock(dev.below(2), Blocks.IRON_BARS.defaultBlockState(), 2 | 16);
             }
-            case WEB -> {
-                for (int dx = -1; dx <= 1; dx += 2) for (int dz = -1; dz <= 1; dz += 2) level.setBlock(dev.offset(dx, 0, dz), Blocks.COBWEB.defaultBlockState(), 2 | 16);
-                level.setBlock(dev, Blocks.COBWEB.defaultBlockState(), 2 | 16);
-            }
-            case DART -> {
-                level.setBlock(dev, Blocks.DISPENSER.defaultBlockState().setValue(net.minecraft.world.level.block.DispenserBlock.FACING, net.minecraft.core.Direction.DOWN), 2 | 16);
-                if (level.getBlockEntity(dev) instanceof net.minecraft.world.level.block.entity.DispenserBlockEntity d) d.addItem(new ItemStack(Items.ARROW, 16));
-            }
-            case BLIND -> {
-                level.setBlock(dev, Blocks.DROPPER.defaultBlockState().setValue(net.minecraft.world.level.block.DropperBlock.FACING, net.minecraft.core.Direction.DOWN), 2 | 16);
-                if (level.getBlockEntity(dev) instanceof net.minecraft.world.level.block.entity.DispenserBlockEntity d) d.addItem(new ItemStack(Items.BONE_MEAL, 16));
-            }
-            case SPIKES -> level.setBlock(dev, Blocks.PISTON.defaultBlockState().setValue(net.minecraft.world.level.block.piston.PistonBaseBlock.FACING, net.minecraft.core.Direction.DOWN), 2 | 16);
-            case DROP -> level.setBlock(dev, Blocks.OBSERVER.defaultBlockState().setValue(net.minecraft.world.level.block.ObserverBlock.FACING, net.minecraft.core.Direction.DOWN), 2 | 16);
-            case DECOY -> level.setBlock(dev, Blocks.JUKEBOX.defaultBlockState(), 2 | 16);
         }
     }
 
-    /** The machine fires: a redstone block takes the place of the ceiling tile above it for a moment. */
-    private void pulse(int cx, int cy) {
-        BlockPos tile = new BlockPos((int) Math.floor(maze.cx(cx)), maze.floorY() + Maze.H + 1, (int) Math.floor(maze.cz(cy)));
-        level.setBlock(tile, Blocks.REDSTONE_BLOCK.defaultBlockState(), 3);
-        pulsed.add(tile);
-        pulsedUntil.add(age + 30);
+    /** Dread: cobwebs in the corners, bones, skulls, hanging chains, dead bushes and candles that are not lit, none of it on a cell's middle lanes where the hunters walk. */
+    private void decorate() {
+        Set<Long> taken = new HashSet<>();
+        for (int[] t : traps) taken.add(Maze.key(t[0], t[1]));
+        taken.add(Maze.key(payX, payY));
+        int fy = maze.floorY();
+        for (int x = 0; x < Maze.N; x++)
+            for (int y = 0; y < Maze.N; y++) {
+                if (taken.contains(Maze.key(x, y)) || rnd.nextInt(100) >= 55) continue;
+                int bx = (int) Math.floor(maze.cx(x)) + (rnd.nextBoolean() ? 1 : -1), bz = (int) Math.floor(maze.cz(y)) + (rnd.nextBoolean() ? 1 : -1);
+                BlockPos floor = new BlockPos(bx, fy + 1, bz), ceil = new BlockPos(bx, fy + Maze.H, bz);
+                switch (rnd.nextInt(8)) {
+                    case 0, 1 -> level.setBlock(ceil, Blocks.COBWEB.defaultBlockState(), 2 | 16);
+                    case 2 -> level.setBlock(floor, Blocks.BONE_BLOCK.defaultBlockState(), 2 | 16);
+                    case 3 -> level.setBlock(floor, Blocks.SKELETON_SKULL.defaultBlockState().setValue(net.minecraft.world.level.block.SkullBlock.ROTATION, rnd.nextInt(16)), 2 | 16);
+                    case 4 -> {
+                        level.setBlock(ceil, Blocks.CHAIN.defaultBlockState(), 2 | 16);
+                        level.setBlock(ceil.below(), Blocks.CHAIN.defaultBlockState(), 2 | 16);
+                    }
+                    case 5 -> {
+                        level.setBlock(floor.below(), Blocks.COARSE_DIRT.defaultBlockState(), 2 | 16);
+                        level.setBlock(floor, Blocks.DEAD_BUSH.defaultBlockState(), 2 | 16);
+                    }
+                    case 6 -> level.setBlock(floor, Blocks.CANDLE.defaultBlockState(), 2 | 16);
+                    default -> {
+                        level.setBlock(ceil, Blocks.COBWEB.defaultBlockState(), 2 | 16);
+                        level.setBlock(floor, Blocks.MOSS_CARPET.defaultBlockState(), 2 | 16);
+                    }
+                }
+            }
     }
 
+    /** Puts the goal where it lies at the start (and again if it is ever lost): a small shrine in its cell, four lit candles round a pedestal with the thing on it, or a post with the animal tied to it. */
     private void placeGoal() {
         double x = maze.cx(payX), z = maze.cz(payY);
+        int bx = (int) Math.floor(x), bz = (int) Math.floor(z), fy = maze.floorY();
+        BlockState lit = Blocks.CANDLE.defaultBlockState().setValue(net.minecraft.world.level.block.CandleBlock.LIT, true);
+        candles.clear();
+        for (int dx = -1; dx <= 1; dx += 2)
+            for (int dz = -1; dz <= 1; dz += 2) {
+                BlockPos c = new BlockPos(bx + dx, fy + 1, bz + dz);
+                level.setBlock(c, lit, 2 | 16);
+                candles.add(c);
+            }
         if (goal.animal) {
+            BlockPos post = new BlockPos(bx, fy + 1, bz);
+            level.setBlock(post, Blocks.OAK_FENCE.defaultBlockState(), 2 | 16);
+            level.setBlock(post.above(), Blocks.OAK_FENCE.defaultBlockState(), 2 | 16);
+            level.setBlock(new BlockPos(bx + 1, fy + 1, bz), Blocks.HAY_BLOCK.defaultBlockState(), 2 | 16);
             Mob a = (goal == Goal.PIG ? EntityType.PIG : EntityType.GOAT).create(level);
             if (a == null) return;
-            a.moveTo(x, maze.floorY() + 1, z, rnd.nextFloat() * 360f, 0f);
+            a.moveTo(x - 0.9, fy + 1, z, rnd.nextFloat() * 360f, 0f);
             a.setPersistenceRequired();
             a.setInvulnerable(true);
             a.setNoAi(true);
             a.addTag(MemoryRealm.TAG);
             a.setCustomName(Component.literal(goal == Goal.PIG ? "Pig" : "Goat"));
             level.addFreshEntity(a);
+            a.setLeashedTo(net.minecraft.world.entity.decoration.LeashFenceKnotEntity.getOrCreateKnot(level, post.above()), true);
             goalEntity = a.getUUID();
         } else {
-            ItemEntity it = new ItemEntity(level, x, maze.floorY() + 1.2, z, goalStack());
+            BlockPos ped = new BlockPos(bx, fy + 1, bz);
+            level.setBlock(ped, Blocks.POLISHED_BLACKSTONE.defaultBlockState(), 2 | 16);
+            ItemEntity it = new ItemEntity(level, x, fy + 2.4, z, goalStack());
             it.setUnlimitedLifetime();
             it.setPickUpDelay(0);
             it.setInvulnerable(true);
@@ -211,8 +238,7 @@ public final class Labyrinth {
             level.addFreshEntity(it);
             goalEntity = it.getUUID();
         }
-        payLight = BlockPos.containing(x, maze.floorY() + Maze.H, z);
-        level.setBlock(payLight, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, 2), 2 | 16);
+        payLight = null;
     }
 
     // ---- what the run asks ----
@@ -274,7 +300,6 @@ public final class Labyrinth {
         age++;
         torch(p);
         goal(p);
-        webs();
         if (caught >= 0) {
             if (--caught == 0) {
                 p.hurt(level.damageSources().genericKill(), 10000f);          // MemoryRealm turns the death into a lost run
@@ -282,9 +307,12 @@ public final class Labyrinth {
             }
             return null;
         }
-        shifts(p);
         traps(p);
         hunt(p);
+        if (tension != sentTension || age % 100 == 0) {
+            sentTension = tension;
+            com.groid.cinematics.core.net.CineNetwork.send(p, new com.groid.cinematics.core.net.CineNetwork.DreadState(tension));
+        }
         if (carrying && holding(p) && maze.inExit(p.getX()) && Math.abs(p.getZ() - maze.cz(maze.exitRow())) < 3) return Result.WON;
         return null;
     }
@@ -310,8 +338,8 @@ public final class Labyrinth {
             light = null;
         }
         if (want != null && level.getBlockState(want).isAir() || want != null && level.getBlockState(want).is(Blocks.LIGHT)) {
-            int lvl = 2 + 2 * burn / BURN;                                // a small pool of light, shrinking
-            if (burn < 200) lvl = 1 + rnd.nextInt(3);                     // it gutters
+            int lvl = 2 + burn / BURN;                                // a small pool of light, shrinking
+            if (burn < 200) lvl = 1 + rnd.nextInt(2);                     // it gutters
             lvl = Math.max(1, Math.min(15, lvl));
             BlockState s = Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, lvl);
             if (!level.getBlockState(want).equals(s)) level.setBlock(want, s, 2 | 16);
@@ -320,13 +348,19 @@ public final class Labyrinth {
     }
 
     private void goal(ServerPlayer p) {
+        if (!carrying && age % 140 == 70) {                                            // a faint sign of where it is, to be heard in the fog
+            Vec3 at = goal.animal && animal() != null ? animal().position() : new Vec3(maze.cx(payX), maze.floorY() + 2, maze.cz(payY));
+            if (goal.animal) level.playSound(null, BlockPos.containing(at), goal == Goal.PIG ? SoundEvents.PIG_AMBIENT : SoundEvents.GOAT_AMBIENT, SoundSource.NEUTRAL, 1.0f, 0.7f);
+            else level.playSound(null, BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.2f, 0.6f);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, at.x, at.y + 0.6, at.z, 4, 0.3, 0.4, 0.3, 0.01);
+        }
         if (goal.animal) {
             Mob a = animal();
             if (a == null) {
                 placeGoal();
                 return;
             }
-            if (a.getLeashHolder() == null && a.distanceToSqr(p) < 9) {
+            if (a.getLeashHolder() != p && a.distanceToSqr(p) < 9) {
                 a.setLeashedTo(p, true);
                 a.setNoAi(false);
             }
@@ -351,9 +385,9 @@ public final class Labyrinth {
     private void took(ServerPlayer p) {
         carrying = true;
         maze.closeExit(level, false);
-        if (payLight != null && level.getBlockState(payLight).is(Blocks.LIGHT)) level.setBlock(payLight, Blocks.AIR.defaultBlockState(), 2 | 16);
+        for (BlockPos c : candles)
+            if (level.getBlockState(c).is(Blocks.CANDLE)) level.setBlock(c, level.getBlockState(c).setValue(net.minecraft.world.level.block.CandleBlock.LIT, false), 2 | 16);
         level.playSound(null, p.blockPosition(), TRIGGER, SoundSource.HOSTILE, 2.5f, DEEP + 0.1f);
-        nextShift = Math.min(nextShift, age + 20 * 6);
         nextBleat = age + 20 * 6;
         noise(maze.cellX(p.getX()), maze.cellZ(p.getZ()), 99);
         p.displayClientMessage(Component.literal(goal.said + " Something heard that. The exit is open."), true);
@@ -373,46 +407,11 @@ public final class Labyrinth {
         }
     }
 
-    private void webs() {
-        for (int i = pulsed.size() - 1; i >= 0; i--)
-            if (age >= pulsedUntil.get(i)) {
-                level.setBlock(pulsed.get(i), Blocks.DEEPSLATE_TILES.defaultBlockState(), 3);
-                pulsed.remove(i);
-                pulsedUntil.remove(i);
-            }
-        for (int i = webs.size() - 1; i >= 0; i--)
-            if (age >= webUntil.get(i)) {
-                if (level.getBlockState(webs.get(i)).is(Blocks.COBWEB)) level.setBlock(webs.get(i), Blocks.AIR.defaultBlockState(), 2 | 16);
-                webs.remove(i);
-                webUntil.remove(i);
-            }
-    }
-
-    private void shifts(ServerPlayer p) {
-        if (age < nextShift) return;
-        int every = (int) ((carrying ? 20 * 18 : 20 * 30) * (unquiet ? 0.8 : 1.0));
-        nextShift = age + every;
-        Set<Long> avoid = new HashSet<>();
-        int pcx = maze.cellX(p.getX()), pcy = maze.cellZ(p.getZ());
-        for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) avoid.add(Maze.key(pcx + dx, pcy + dy));
-        for (Hunter h : hunters) {
-            Mob m = body(h);
-            if (m == null) continue;
-            int mcx = maze.cellX(m.getX()), mcy = maze.cellZ(m.getZ());
-            for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) avoid.add(Maze.key(mcx + dx, mcy + dy));
-            if (h.waypoint != null) avoid.add(Maze.key(maze.cellX(h.waypoint.x), maze.cellZ(h.waypoint.z)));
-        }
-        maze.shift(level, rnd, carrying ? 3 : 2, avoid);
-        shifts++;
-        for (BlockPos at : maze.moved) level.playSound(null, at, SoundEvents.DEEPSLATE_BRICKS_BREAK, SoundSource.BLOCKS, 3.0f, 0.5f);
-        if (!maze.moved.isEmpty()) level.playSound(null, p.blockPosition(), SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 1.0f, 0.4f);
-        for (Hunter h : hunters) h.waypoint = null;
-    }
-
     private void traps(ServerPlayer p) {
         for (int[] t : traps) {
             if (t[3] != 0) continue;
-            if (Math.abs(p.getX() - maze.cx(t[0])) > 1.4 || Math.abs(p.getZ() - maze.cz(t[1])) > 1.4) continue;
+            double dx = Math.abs(p.getX() - maze.cx(t[0])), dz = Math.abs(p.getZ() - maze.cz(t[1]));
+            if (dx > 1.6 || dz > 1.6 || dx > 0.7 && dz > 0.7) continue;           // on the plus of string
             t[3] = 1;
             triggered++;
             spring(p, Trap.values()[t[2]], t[0], t[1]);
@@ -420,63 +419,13 @@ public final class Labyrinth {
     }
 
     private void spring(ServerPlayer p, Trap trap, int cx, int cy) {
-        pulse(cx, cy);
         switch (trap) {
-            case SNUFF -> {
-                burn = Math.max(1, burn - 20 * 45);
-                level.playSound(null, p.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.0f, 0.8f);
-                p.displayClientMessage(Component.literal("A cold draft."), true);
-            }
-            case ALARM -> {
-                level.playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 1.5f, 0.5f);
+            case BELL -> {                                                 // every hunter hears it
+                level.playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 2.0f, 0.5f);
                 noise(cx, cy, 99);
             }
-            case WEB -> {
-                BlockPos at = p.blockPosition();
-                for (int dx = -1; dx <= 1; dx++)
-                    for (int dz = -1; dz <= 1; dz++)
-                        for (int dy = 0; dy <= 1; dy++) {
-                            BlockPos w = at.offset(dx, dy, dz);
-                            if (level.getBlockState(w).isAir()) {
-                                level.setBlock(w, Blocks.COBWEB.defaultBlockState(), 2 | 16);
-                                webs.add(w);
-                                webUntil.add(age + 20 * 25);
-                            }
-                        }
-                level.playSound(null, at, SoundEvents.SPIDER_AMBIENT, SoundSource.HOSTILE, 1.5f, 0.6f);
-            }
-            case DART -> {                                                 // the dispenser overhead fires arrows down
-                level.playSound(null, p.blockPosition(), SoundEvents.DISPENSER_LAUNCH, SoundSource.BLOCKS, 1.5f, 0.8f);
-            }
-            case BLIND -> {                                                // a pale puff: eyes stinging, slowed
-                p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 20 * 5, 0, false, false, false));
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 4, 1, false, false, false));
-                level.playSound(null, p.blockPosition(), SoundEvents.PUFFER_FISH_BLOW_UP, SoundSource.HOSTILE, 1.5f, 0.6f);
-            }
-            case SPIKES -> {
-                p.hurt(level.damageSources().cactus(), 4f);
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 3, 1, false, false, false));
-                level.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_HIT, SoundSource.HOSTILE, 1.5f, 0.5f);
-                p.displayClientMessage(Component.literal("Spikes."), true);
-            }
-            case DROP -> {                                                 // the floor gives way: you land in another cell, away from the hunter
-                for (int tries = 0; tries < 60; tries++) {
-                    int x = rnd.nextInt(Maze.N), y = rnd.nextInt(Maze.N);
-                    boolean near = Math.abs(x - cx) + Math.abs(y - cy) < 4;
-                    for (Hunter h : hunters) {
-                        Mob m = body(h);
-                        if (m != null && Math.abs(x - maze.cellX(m.getX())) + Math.abs(y - maze.cellZ(m.getZ())) < 4) near = true;
-                    }
-                    if (near) continue;
-                    p.teleportTo(maze.cx(x), maze.floorY() + 1, maze.cz(y));
-                    break;
-                }
-                p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false, false));
-                level.playSound(null, p.blockPosition(), SoundEvents.DEEPSLATE_BRICKS_BREAK, SoundSource.HOSTILE, 2.0f, 0.4f);
-            }
-            case SHRIEK -> {                                               // the shrieker wails: everything within 40 steps comes to this cell
+            case SHRIEK -> {                                               // the shrieker wails: everything within 40 steps comes
                 level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 1.5f, 0.6f);
-                p.displayClientMessage(Component.literal("Something shrieked."), true);
                 noise(cx, cy, 40);
             }
             case RATTLE -> {                                               // chains crash down: the nearer hunters come
@@ -484,31 +433,36 @@ public final class Labyrinth {
                 level.playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.5f, 0.5f);
                 noise(cx, cy, 20);
             }
-            case DECOY -> {                                                // the hunter's cry, from the wrong place
-                int x = rnd.nextInt(Maze.N), y = rnd.nextInt(Maze.N);
-                level.playSound(null, BlockPos.containing(maze.cx(x), maze.floorY() + 2, maze.cz(y)), SCREAM, SoundSource.HOSTILE, 3.0f, DEEP);
-                noise(x, y, 12);
-                level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 2.0f, 0.8f);
-            }
         }
     }
 
     private void hunt(ServerPlayer p) {
         int pcx = maze.cellX(p.getX()), pcy = maze.cellZ(p.getZ());
         int[][] walk = maze.distances(pcx, pcy);
-        hunters.removeIf(h -> body(h) == null);
+        hunters.removeIf(h -> {
+            if (body(h) != null) return false;
+            var e = level.getEntity(h.id);
+            GroidCinematics.LOG.info("[memory] a hunter is gone: entity {} removal {}", e, e == null ? "-" : e.getRemovalReason());
+            return true;
+        });
         if (age >= nextHunter && hunters.size() < MAX) {
             Hunter h = spawn(walk);
             if (h != null) {
                 if (!hunters.isEmpty()) p.displayClientMessage(Component.literal("Another one wakes."), true);
                 hunters.add(h);
             }
-            nextHunter = age + 20 * (unquiet ? WAKE * 4 / 5 : WAKE);
+            nextHunter = age + 20 * (spawned == 1 ? 45 : unquiet ? WAKE * 4 / 5 : WAKE);       // the second, a face, comes soon after the first
         }
+        int lv = 0;
         for (Hunter h : new ArrayList<>(hunters)) {
             Mob m = body(h);
-            if (m != null) step(h, m, p, walk, pcx, pcy);
+            if (m == null) continue;
+            step(h, m, p, walk, pcx, pcy);
+            lv = Math.max(lv, h.state == 2 ? 2 : h.state == 1 || walk[maze.cellX(m.getX())][maze.cellZ(m.getZ())] <= 7 ? 1 : 0);
+            if (age % 200 == 0 && !net.minecraftforge.fml.loading.FMLLoader.isProduction())
+                GroidCinematics.LOG.info("[memory] hunter {} {} at cell {},{} state {} -> {},{}", h.bot ? "bot" : "shy", m.getType().builtInRegistryHolder().key().location(), maze.cellX(m.getX()), maze.cellZ(m.getZ()), h.state, h.tx, h.ty);
         }
+        tension = lv;
     }
 
     private void step(Hunter h, Mob m, ServerPlayer p, int[][] walk, int pcx, int pcy) {
@@ -534,11 +488,10 @@ public final class Labyrinth {
             h.state = 0;
             roamTarget(h, mcx, mcy, pcx, pcy);
         }
-        if (h.map == null || h.mapX != h.tx || h.mapY != h.ty || h.mapShift != shifts) {
+        if (h.map == null || h.mapX != h.tx || h.mapY != h.ty) {
             h.map = maze.distances(h.tx, h.ty);
             h.mapX = h.tx;
             h.mapY = h.ty;
-            h.mapShift = shifts;
         }
         // where to: the player themselves once in their cell; otherwise down the walk to the next cell, keeping to the corridor's middle lane so it never clips a corner
         if (mcx == h.tx && mcy == h.ty) h.waypoint = spots ? new Vec3(p.getX(), m.getY(), p.getZ()) : new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));
@@ -629,7 +582,7 @@ public final class Labyrinth {
 
     private static final int[] DX4 = {1, 0, -1, 0}, DY4 = {0, 1, 0, -1};
 
-    /** It cannot be held up: if it has hardly moved for half a second it is put back on its cell's centre, and if that does not free it, on the next cell's. */
+    /** It cannot be held up: if it has hardly moved for half a second it is put back on its cell's centre. */
     private void unstick(Hunter h, Mob m, int mcx, int mcy) {
         if (h.lastPos != null && Math.hypot(m.getX() - h.lastPos.x, m.getZ() - h.lastPos.z) < STALK / 20.0 * 0.25) h.stuck++;
         else {
@@ -640,13 +593,14 @@ public final class Labyrinth {
         if (h.stuck < 10) return;
         h.stuck = 0;
         h.stuckAgain++;
-        Vec3 to = h.stuckAgain >= 3 && h.waypoint != null ? h.waypoint : new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));
+        Vec3 to = new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));                     // back to the middle of its cell, never onto the player
         m.setPos(to.x, m.getY(), to.z);
         h.lastPos = m.position();
     }
 
     private void caught(ServerPlayer p, Mob m) {
         caught = CATCH_DELAY;
+        tension = 2;
         if (m instanceof ShyGuy sg) {
             sg.go(null, 0);
             sg.mode(2);
@@ -669,7 +623,7 @@ public final class Labyrinth {
         if (cells.isEmpty()) return null;
         int[] c = cells.get(rnd.nextInt(cells.size()));
         List<EntityType<?>> bots = spawned > 0 ? Dread.bots() : List.of();
-        boolean bot = !bots.isEmpty() && rnd.nextInt(10) < 7;                    // the first is always the Shy Guy
+        boolean bot = !bots.isEmpty() && rnd.nextInt(10) < (spawned == 1 ? 10 : 6);   // the first is always the Shy Guy, the second always a face
         Mob m;
         if (bot) {
             m = (Mob) bots.get(rnd.nextInt(bots.size())).create(level);
@@ -751,10 +705,6 @@ public final class Labyrinth {
         return burn;
     }
 
-    public int shiftCount() {
-        return shifts;
-    }
-
     public boolean torchOut() {
         return torchOut;
     }
@@ -762,10 +712,6 @@ public final class Labyrinth {
     /** Tests: jumps the run's clock forward (the hunter's release is at 15 seconds). */
     public void devAge(int to) {
         age = Math.max(age, to);
-    }
-
-    public void shiftNow() {
-        nextShift = 0;
     }
 
     public boolean connected() {
