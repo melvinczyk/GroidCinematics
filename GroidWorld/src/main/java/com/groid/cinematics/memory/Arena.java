@@ -26,7 +26,7 @@ final class Arena {
             for (int dz = -R - 1; dz <= R + 1; dz++) {
                 double d = Math.sqrt(dx * dx + dz * dz);
                 if (d <= R) {
-                    set(level, o.offset(dx, 0, dz), d > R - 1.5 ? edge : floor);
+                    set(level, o.offset(dx, 0, dz), d > R - 1.5 && ((dx + dz) & 3) == 0 ? lamp : d > R - 1.5 ? edge : floor);     // the dimension is dark: lanterns in the rim
                     set(level, o.offset(dx, WALL_TOP + 1, dz), barrier);
                 } else if (d <= R + 1.5) {
                     for (int y = 0; y <= WALL_TOP; y++) set(level, o.offset(dx, y, dz), y <= 6 ? (y == 3 && (dx + dz) % 7 == 0 ? lamp : wall) : barrier);
@@ -35,8 +35,12 @@ final class Arena {
     }
 
     static void clear(ServerLevel level, BlockPos o) {
+        clearBox(level, bounds(o));
+    }
+
+    /** Everything in {@code b} but players: blocks to air, entities removed. */
+    static void clearBox(ServerLevel level, AABB b) {
         BlockState air = Blocks.AIR.defaultBlockState();
-        AABB b = bounds(o);
         for (int x = (int) b.minX; x <= b.maxX; x++)
             for (int z = (int) b.minZ; z <= b.maxZ; z++)
                 for (int y = (int) b.minY; y <= b.maxY; y++) {

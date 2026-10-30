@@ -9,6 +9,16 @@ import net.minecraft.world.item.Items;
 final class Kit {
     private Kit() {}
 
+    /** The Labyrinth: no gear at all but one torch. */
+    static void bare(ServerPlayer p) {
+        p.getInventory().setItem(0, Labyrinth.torch());
+        p.getInventory().selected = 0;
+        p.setHealth(p.getMaxHealth());
+        p.getFoodData().setFoodLevel(20);
+        p.getFoodData().setSaturation(10f);
+        p.inventoryMenu.broadcastChanges();
+    }
+
     static void give(ServerPlayer p) {
         p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
         p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));

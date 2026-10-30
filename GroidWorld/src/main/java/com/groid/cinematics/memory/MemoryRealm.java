@@ -18,6 +18,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
@@ -39,6 +40,9 @@ public final class MemoryRealm {
     private static final int CLEAR_DELAY = 100, LIMIT_TICKS = 20 * 60 * 20;
     private static final Map<UUID, Run> RUNS = new HashMap<>();
 
+    /** What a memory is: a boss room, or the maze with the hunter. */
+    public enum Kind { TRIAL, LABYRINTH }
+
     enum Outcome { WON, LOST, ABANDONED }
 
     private static final class Run {
@@ -49,6 +53,7 @@ public final class MemoryRealm {
         final boolean unquiet;
         final long start;
         UUID boss;
+        Labyrinth lab;
         long endAt = -1;
         int gone;                                                       // ticks the boss has been missing or dead
         boolean won;
@@ -65,6 +70,12 @@ public final class MemoryRealm {
 
     private MemoryRealm() {}
 
+    /** The player's Labyrinth, or null (for tests). */
+    public static Labyrinth labyrinth(ServerPlayer p) {
+        Run run = RUNS.get(p.getUUID());
+        return run == null ? null : run.lab;
+    }
+
     public static boolean in(ServerPlayer p) {
         return RUNS.containsKey(p.getUUID());
     }
@@ -76,14 +87,20 @@ public final class MemoryRealm {
 
     /** {@code force}: an operator's command, which ignores the {@link Unlock lock}. */
     public static boolean enter(ServerPlayer p, OrbTier tier, boolean unquiet, boolean force) {
+        return enter(p, tier, unquiet, force, null);
+    }
+
+    /** {@code kind} null: rolled (the {@code labyrinthChance}). */
+    public static boolean enter(ServerPlayer p, OrbTier tier, boolean unquiet, boolean force, Kind kind) {
         MinecraftServer server = p.server;
         if (!force && !Unlock.open(server)) return no(p, "The memories do not stir.");
         if (RUNS.containsKey(p.getUUID()) || p.level().dimension().equals(DIM)) return no(p, "You are already in a memory.");
         if (Journal.exists(p)) return no(p, "Your last memory has not given you back yet. Log out and in.");
         ServerLevel mem = server.getLevel(DIM);
         if (mem == null) return no(p, "The memory realm is not in this world.");
-        MemoryData.Trial trial = MemoryData.trial(tier, p.getRandom());
-        if (trial == null) return no(p, "No memory is ready for this orb.");
+        Kind what = kind != null ? kind : p.getRandom().nextDouble() < com.groid.cinematics.CineConfig.LABYRINTH_CHANCE.get() ? Kind.LABYRINTH : Kind.TRIAL;
+        MemoryData.Trial trial = what == Kind.TRIAL ? MemoryData.trial(tier, p.getRandom()) : null;
+        if (what == Kind.TRIAL && trial == null) return no(p, "No memory is ready for this orb.");
         int slot = Plots.take();
         if (slot < 0) return no(p, "The memories are all taken. Try again in a moment.");
         if (!Journal.save(p, tier, unquiet)) {
@@ -91,21 +108,29 @@ public final class MemoryRealm {
             return no(p, "Your gear could not be set aside. Nothing was taken.");
         }
         BlockPos o = Plots.origin(slot);
-        GroidCinematics.LOG.info("[memory] {} enters a{} {} memory: {} (plot {})", p.getGameProfile().getName(), unquiet ? "n unquiet" : "", tier.id, trial.boss(), slot);
+        GroidCinematics.LOG.info("[memory] {} enters a{} {} memory: {} (plot {})", p.getGameProfile().getName(), unquiet ? "n unquiet" : "", tier.id, what == Kind.LABYRINTH ? "the labyrinth" : trial.boss(), slot);
         Run run = new Run(p.getUUID(), slot, o, tier, unquiet, server.overworld().getGameTime());
         try {
             Journal.strip(p);
-            Arena.build(mem, o);
-            Kit.give(p);
-            p.teleportTo(mem, o.getX() + 0.5, o.getY() + 1, o.getZ() + Arena.R - 4 + 0.5, 180f, 0f);
-            run.boss = spawn(mem, o, trial, unquiet);
+            if (what == Kind.LABYRINTH) {
+                run.lab = new Labyrinth(mem, o, unquiet, p.getRandom());
+                Kit.bare(p);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 20 * 60 * 30, 0, false, false, false));
+                Vec3 s = run.lab.start();
+                p.teleportTo(mem, s.x, s.y, s.z, -90f, 0f);
+            } else {
+                Arena.build(mem, o);
+                Kit.give(p);
+                p.teleportTo(mem, o.getX() + 0.5, o.getY() + 1, o.getZ() + Arena.R - 4 + 0.5, 180f, 0f);
+                run.boss = spawn(mem, o, trial, unquiet);
+            }
         } catch (RuntimeException e) {
             GroidCinematics.LOG.error("[memory] the run could not start for {}", p.getGameProfile().getName(), e);
             RUNS.put(p.getUUID(), run);
             finish(run, Outcome.LOST, true);                              // the orb is kept: this returns false
             return no(p, "The memory would not form. Your orb is kept.");
         }
-        if (run.boss == null) {
+        if (what == Kind.TRIAL && run.boss == null) {
             RUNS.put(p.getUUID(), run);
             finish(run, Outcome.LOST, true);
             return no(p, "The memory would not form. Your orb is kept.");
@@ -158,7 +183,8 @@ public final class MemoryRealm {
             }
         }
         ServerLevel mem = server == null ? null : server.getLevel(DIM);
-        if (mem != null) Arena.clear(mem, run.origin);
+        if (run.lab != null) run.lab.clear();
+        else if (mem != null) Arena.clear(mem, run.origin);
         Plots.free(run.slot);
     }
 
@@ -188,7 +214,12 @@ public final class MemoryRealm {
             if (run.endAt > 0 && now >= run.endAt) finish(run, run.won ? Outcome.WON : Outcome.LOST, true);
             else if (run.endAt < 0 && now - run.start > LIMIT_TICKS) lose(run, "The memory fades. Time ran out.");
             else if (server.getPlayerList().getPlayer(run.player) == null) finish(run, Outcome.ABANDONED, false);
-            else if (run.endAt < 0 && run.boss != null) {
+            else if (run.endAt < 0 && run.lab != null) {
+                ServerPlayer lp = server.getPlayerList().getPlayer(run.player);
+                Labyrinth.Result r = run.lab.tick(lp);
+                if (r == Labyrinth.Result.WON) bossDied(lp, run);
+                else if (r == Labyrinth.Result.LOST && RUNS.containsKey(run.player)) lose(run, "It found you.");
+            } else if (run.endAt < 0 && run.boss != null) {
                 // a boss that dies in a way its death event never showed (a custom death, a discard): gone for three seconds is a clear
                 ServerLevel mem = server.getLevel(DIM);
                 Entity b = mem == null ? null : mem.getEntity(run.boss);

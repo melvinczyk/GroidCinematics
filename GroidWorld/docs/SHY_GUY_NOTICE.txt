@@ -1,0 +1,7 @@
+The Labyrinth's monster (memory/ShyGuy.java) wears the model, animations, textures and screams of "The Shy Guy" (shy_guy), a Minecraft mod by "User, MCreator",
+released under the Academic Free License v3.0 (https://opensource.org/license/afl-3-0-php). Only its assets were taken (tools/gen_shyguy.py copies them from the mod's jar into
+assets/groidcinematics/{geo,animations,textures}/entity/labyrinth and assets/groidcinematics/sounds/labyrinth); none of its code is used. The behaviour is ours.
+
+The creature is SCP-096 of the SCP Foundation (https://scp-wiki.wikidot.com/scp-096, by Dr Dan, CC BY-SA 3.0).
+
+Keep this notice with any copy of those assets. If the pack is distributed outside the server, add the full text of the Academic Free License 3.0 beside it.
