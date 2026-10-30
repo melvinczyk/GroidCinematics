@@ -274,7 +274,10 @@ public final class BossFights {
                 break;
             }
         }
-        if (f == null) f = new Fight(BossRoster.id(boss.getType()), System.currentTimeMillis());
+        if (f == null) {
+            f = new Fight(BossRoster.id(boss.getType()), System.currentTimeMillis());
+            BossFix.fix(boss, BossFix.Heal.FULL);                                                     // a new fight starts on the pack's numbers, this boss only
+        }
         f.boss = BossRoster.id(boss.getType());
         f.maxHealth = Math.max(f.maxHealth, boss.getMaxHealth());
         LIVE.put(boss, f);
