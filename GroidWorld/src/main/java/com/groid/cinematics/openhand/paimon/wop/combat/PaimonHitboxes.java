@@ -64,7 +64,19 @@ public final class PaimonHitboxes {
       DamageSource source = new DamageSource(boss.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(MAGIC), boss, boss);
       float armor = target.getArmorValue() * 0.5F;
       float toughness = (float)target.getAttributeValue(Attributes.ARMOR_TOUGHNESS) * 0.5F;
-      return target.hurt(source, CombatRules.getDamageAfterAbsorb(damage, armor, toughness));
+      return target.hurt(source, CombatRules.getDamageAfterAbsorb(scaled(boss, damage), armor, toughness));
+   }
+
+   /** GROID: his own attack damage (PaimonEntity's attributes): the number every working's damage was written against. */
+   public static final float REF_ATTACK = 9.0F;
+
+   /**
+    * GROID: a written number as it lands: times his live attack damage (the pack's datapack and Auto Leveling) over {@link #REF_ATTACK}, never under
+    * once. A kill (Kneel's) stays as it is.
+    */
+   public static float scaled(PaimonEntity boss, float damage) {
+      if (damage >= 1.0E9F) return damage;
+      return damage * Math.max(1.0F, (float)boss.getAttributeValue(Attributes.ATTACK_DAMAGE) / REF_ATTACK);
    }
 
    public static void strike(PaimonEntity boss, AABB bounds, Predicate<Player> shape, float damage, Set<UUID> hit, boolean flame) {
@@ -80,7 +92,7 @@ public final class PaimonHitboxes {
 
             if (!hit.contains(p.getUUID()) && shape.test(p)) {
                hit.add(p.getUUID());
-               if (magic ? hurt(boss, p, damage) : p.hurt(boss.damageSources().mobAttack(boss), damage)) {
+               if (magic ? hurt(boss, p, damage) : p.hurt(boss.damageSources().mobAttack(boss), scaled(boss, damage))) {
                   if (flame) {
                      p.setSecondsOnFire(2);
                   }

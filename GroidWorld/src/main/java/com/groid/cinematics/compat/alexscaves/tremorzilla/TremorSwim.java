@@ -350,7 +350,7 @@ final class TremorSwim {
         for (Boat b : level.getEntitiesOfClass(Boat.class, m.getBoundingBox().inflate(2))) b.hurt(m.damageSources().mobAttack(m), 1000F);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(2), e -> !(e instanceof TremorzillaEntity) && e.isAlive())) {
             if (e.invulnerableTime > 10) continue;
-            e.hurt(m.damageSources().mobAttack(m), ultra ? 32F : 24F);
+            e.hurt(m.damageSources().mobAttack(m), 24F * TremorBoss.hit(m));   // Ultra's +50% attack damage is in hit()
             Vec3 d = v.lengthSqr() < 1e-4 ? m.getLookAngle() : v.normalize();
             e.push(d.x * 2.6, 1.2, d.z * 2.6);
             e.hurtMarked = true;
