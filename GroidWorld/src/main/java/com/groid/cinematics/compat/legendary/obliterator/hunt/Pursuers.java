@@ -588,6 +588,7 @@ public final class Pursuers {
         }
         // the hound, killed: the Hunt on its quarry is over. The Mark is wiped and its bites are given back (the Watchers may mark them again)
         if (!(event.getEntity() instanceof Mob m) || !m.getPersistentData().getBoolean(TAG)) return;
+        AlphaLaser.stop(m);                                                        // killed mid-shot: its beams go with it
         LIVE.remove(m);
         com.groid.cinematics.GroidCinematics.LOG.info("[hunt] hound killed at {} by {}", m.blockPosition(), event.getSource().getMsgId());
         ServerPlayer p = owner(server, m);
