@@ -109,7 +109,7 @@ public final class DreadMusic {
         if (!inside() || e.getCamera().getFluidInCamera() != FogType.NONE) return;
         e.setNearPlaneDistance(0F);
         e.setFarPlaneDistance(Mth.lerp(fog, 8F, 4.5F));
-        e.setFogShape(net.minecraft.client.renderer.FogShape.SPHERE);
+        e.setFogShape(com.mojang.blaze3d.shaders.FogShape.SPHERE);
         e.setCanceled(true);
     }
 }
