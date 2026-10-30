@@ -2,7 +2,7 @@
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-692	 
+693	 
 14	  
 4	   
 1	    
@@ -1421,7 +1421,7 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
-24	?
+25	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 2	???
@@ -2245,7 +2245,9 @@
 2	GroidCaptive
 1	GroidCaravan
 1	GroidCaravanSlot
+1	GroidChariotArrow
 1	GroidChariotCalled
+1	GroidChariotSpike
 3	GroidCineActive
 1	GroidCineChoosing
 1	GroidCineDead
@@ -5150,6 +5152,8 @@
 1	[azazel] gem copy skin from {} could not be made: {}
 1	[azazel] he calls back {} gem(s) of {} (worth {})
 1	[azazel] his last breath
+1	[azazel] his own {} (no source) on {}: {} -> {}
+1	[azazel] his own {} on {}: {} -> {}
 1	[azazel] hit {}: asked {} dealt {} (hurt={}, armor {})
 1	[azazel] move {} (phase {}), {} foe(s), {} statue(s)
 1	[azazel] reclaim: no one here wears his gems
@@ -5163,6 +5167,10 @@
 1	[azazel] trial over
 1	[azazel] {} came into the trial: chained, to be tried
 1	[azazel] {}'s gem copy takes up {} (held {}), off hand {}
+1	[azazelfx] Chariot health {} attack {} armor {}
+1	[azazelfx] after {}: player health {}/{}
+1	[azazelfx] done
+1	[azazelfx] {} p{}
 1	[bossdmg] {} could not be read ({}): every boss at 1
 1	[bossdmg] {} could not be written: {}
 7	[bosses] 
@@ -5575,6 +5583,7 @@
 1	_open.png
 1	_orange
 1	_out.png
+1	_p
 1	_pale.png
 1	_phase2.png
 1	_phase2_emissive.png
@@ -5933,7 +5942,7 @@
 1	apo_reveal
 1	apolog
 1	apologies
-9	apotheosis
+11	apotheosis
 2	apotheosis_nova
 1	appear
 1	apple
@@ -6078,7 +6087,7 @@
 1	arrows go through several targets.
 1	arrows knock things further back.
 1	arrows set things on fire.
-2	arsenal
+3	arsenal
 1	artifact
 1	artifact_material
 1	as
@@ -6110,7 +6119,7 @@
 4	attribute 
 3	attribute @s minecraft:generic.max_health base set 1000
 1	attribute @s minecraft:generic.max_health base set 1000000
-1	attribute @s minecraft:generic.max_health base set 1024
+3	attribute @s minecraft:generic.max_health base set 1024
 3	attribute @s minecraft:generic.max_health base set 20
 1	attribute @s minecraft:generic.max_health base set 200
 1	attribute @s minecraft:generic.max_health base set 400
@@ -6175,8 +6184,10 @@
 1	az_after_phase_
 1	az_bel_
 2	az_descent_
+1	az_edict
+1	az_fight
 1	az_fight_gems_broken.png
-1	az_fight_p
+1	az_fx_%02d_p%d_%s_%03d.png
 1	az_rite_built.png
 1	az_scout_
 1	az_trial_
@@ -6228,8 +6239,10 @@
 1	azazel_true_wake
 1	azazel_ward
 1	azazeldeath
+1	azazeledicts
 2	azazelfall
 1	azazelfight
+2	azazelfx
 1	azazelledger
 1	azazelpaimon
 1	azazelphase
@@ -7134,7 +7147,7 @@
 1	clear poison
 1	clear that spot
 1	clear waypoint
-2	cleave
+4	cleave
 1	cleaver
 18	clerk
 1	clever wisp
@@ -7216,7 +7229,7 @@
 5	completed
 1	composite.frag
 1	comrades
-1	condense
+3	condense
 1	conduit
 2	confidence
 2	config
@@ -7817,7 +7830,7 @@
 1	ecsort
 1	ecto
 1	edges
-3	edict
+9	edict
 2	edicts
 20	eeeabsmobs
 4	eeeabsmobs:
@@ -7863,7 +7876,7 @@
 1	effect give @e[tag=abs_20] minecraft:absorption 60 4 true
 1	effect give @e[tag=abs_4] minecraft:absorption 60 0 true
 3	effect give @s minecraft:absorption 100000 4 true
-14	effect give @s minecraft:fire_resistance 100000 0 true
+16	effect give @s minecraft:fire_resistance 100000 0 true
 1	effect give @s minecraft:health_boost 100000 9 true
 1	effect give @s minecraft:instant_damage 1 1 true
 6	effect give @s minecraft:instant_health 1 10 true
@@ -7873,15 +7886,16 @@
 2	effect give @s minecraft:instant_health 1 9 true
 3	effect give @s minecraft:instant_health 5 20 true
 1	effect give @s minecraft:instant_health 5 4 true
-11	effect give @s minecraft:night_vision 100000 0 true
+13	effect give @s minecraft:night_vision 100000 0 true
 4	effect give @s minecraft:night_vision infinite 0 true
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
 1	effect give @s minecraft:regeneration 100000 255 true
-28	effect give @s minecraft:regeneration 100000 4 true
+30	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
 1	effect give @s minecraft:resistance 100000 255 true
+2	effect give @s minecraft:resistance 100000 3 true
 58	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:resistance 600 4
 1	effect give @s minecraft:resistance 600 4 true
@@ -8206,16 +8220,16 @@
 1	f_20890_
 1	f_31075_
 1	f_9737_
-10	f_cast
-1	f_charge
+11	f_cast
+2	f_charge
 3	f_free
-3	f_gather
+5	f_gather
 3	f_i
 3	f_knights
 3	f_name
 3	f_rest
 6	f_strike
-7	f_summon
+8	f_summon
 3	f_thanks
 4	face
 2	facet_cut
@@ -8509,12 +8523,12 @@
 7	g_toward
 1	gained.1
 1	gained.2
-1	gale
+3	gale
 2	gallop
 1	game
-70	gamemode creative
+71	gamemode creative
 22	gamemode spectator
-73	gamemode survival
+74	gamemode survival
 2	gamerule announceAdvancements false
 78	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
@@ -8523,7 +8537,7 @@
 1	gamerule logAdminCommands false
 3	gamerule mobGriefing false
 6	gamerule screenShake false
-31	gamerule sendCommandFeedback false
+32	gamerule sendCommandFeedback false
 5	gamerule sendCommandFeedback true
 2	gang
 3	gap
@@ -8540,7 +8554,7 @@
 1	gatherin
 2	gathering
 1	gaurd
-2	gaze
+4	gaze
 6	gear
 1	geburah
 13	geckolib
@@ -8628,7 +8642,7 @@
 1	ghostly_soul_red
 1	giant
 4	giant_axe_hit
-1	giant_bell
+2	giant_bell
 1	gie
 1	giev
 1	gifft
@@ -8820,18 +8834,19 @@
 5	groid altar start
 6	groid altar status
 5	groid altar veil
-3	groid azazel aggro
-1	groid azazel auto off
+5	groid azazel aggro
+2	groid azazel auto off
 2	groid azazel descend
 4	groid azazel ledger clear chariot_dead
 3	groid azazel ledger clear paimon_ash
 2	groid azazel ledger get
 1	groid azazel ledger set chariot_dead
-1	groid azazel move 
+1	groid azazel ledger set paimon_ash
+2	groid azazel move 
 1	groid azazel move reclaim 2
 3	groid azazel purge
-1	groid azazel quiet off
-1	groid azazel quiet on
+2	groid azazel quiet off
+2	groid azazel quiet on
 1	groid azazel trial
 1	groid azazel true hurt 
 1	groid azazel true kill
@@ -9301,7 +9316,7 @@
 5	half
 1	hall
 1	hallowed_relic
-7	halo
+13	halo
 1	halo_cast
 1	halp
 2	halt
@@ -10159,7 +10174,7 @@
 1	journal
 1	journal_none
 4	judgement
-1	judgment
+3	judgment
 1	juggernaut
 1	juggl
 3	juggle
@@ -10306,7 +10321,7 @@
 2	kingStirs
 2	kingdom
 3	kk
-9	kneel
+11	kneel
 1	kneel_broken
 2	knifeDanceActive
 2	knifeDanceTimer
@@ -11190,7 +11205,7 @@
 1	mins
 2	minute
 2	minutes
-1	mirror_chariot
+2	mirror_chariot
 3	mirrors
 1	miss me
 1	miss you
@@ -11464,7 +11479,7 @@
 3	netherite_
 1	netherite_ingot
 4	netherite_monstrosity
-24	netherman
+26	netherman
 5	netherman:azazel
 2	netherman:azazel_damage
 1	netherman:azazel_damage1
@@ -12063,6 +12078,7 @@
 1	pilgrims
 1	pillager
 3	pillager_outpost
+6	pillar
 2	pillar (DagonAttacks)
 2	pillar ring
 4	pillar_latch
@@ -12240,7 +12256,7 @@
 1	pvp_kill
 2	pyramid
 1	q
-5	quake
+7	quake
 2	queen
 1	quetzalcoatl
 1	queued
@@ -12271,7 +12287,7 @@
 2	raid
 1	raid raiders pillager pillagers
 1	raiders
-5	rain
+7	rain
 1	rainbow
 1	raining
 3	raise_shield
@@ -12659,7 +12675,7 @@
 1	runic_tablet
 1	running out of air
 1	rupture
-12	rush
+14	rush
 1	rush_charge
 2	rx
 2	ry
@@ -13012,7 +13028,7 @@
 9	smash
 2	smashAt
 1	smell you later
-3	smite
+5	smite
 1	smithing_table
 10	smoke
 1	smth
@@ -13443,7 +13459,7 @@
 1	summon pig 9.5 -60 40 
 1	summon roaring:dark_fountain 
 1	summon ydtwo:twisted_warden 
-1	summon1
+2	summon1
 7	summonerscrolls
 1	summonerscrolls.summon
 1	summonerscrolls:husk_summon
@@ -13452,6 +13468,7 @@
 2	summonerscrolls:zombie_summon
 1	sumn
 1	sumthin
+6	sun
 1	sun_spirit
 1	sunbird
 1	sundae
@@ -14028,9 +14045,10 @@
 1	tp @e[type=eeeabsmobs:nameless_guardian] 
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
+1	tp @e[type=netherman:azazel] %.2f %.2f %.2f 0 0
 63	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
-1	tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
+2	tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	tp @s -104 40 24 300 -10
 1	tp @s -3 -57 6 0 12
 1	tp @s -3.5 -57 18.5 facing entity 
@@ -14503,7 +14521,7 @@
 5	void_meteors
 5	void_nova
 4	void_worm
-10	volley
+11	volley
 1	vomitCooldown
 4	vomitEnd
 1	vosk
@@ -14533,7 +14551,7 @@
 1	wait point
 1	waitin
 1	waiting
-18	wake
+20	wake
 1	wake me
 1	wake up
 3	wake_broke
@@ -14628,7 +14646,7 @@
 1	we had to put my dog down
 1	we made it
 1	we're
-1	weakness
+2	weakness
 4	weapon
 3	weapon.
 2	weapon.ember.0.0
@@ -15017,7 +15035,7 @@
 1	wisp my favourite food is pizza
 1	wisp my name is Nick
 1	wisp my nether coords
-4	wisp off
+5	wisp off
 1	wisp ping that
 1	wisp put all my junk in the chests
 1	wisp remember this spot as camp

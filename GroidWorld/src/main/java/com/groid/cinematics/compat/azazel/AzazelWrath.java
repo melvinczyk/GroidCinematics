@@ -91,6 +91,9 @@ public final class AzazelWrath {
 
     // ------------------------------------------------------------------ Earthquake
 
+    /** Half the width of an Earthquake lane, as drawn and as it strikes. */
+    private static final double QUAKE_LANE = 1.3;
+
     /** Lanes from him through each of you (and two more beside), then the floor cracks open down them. Jump, or step off the lane. */
     static int quake(ServerLevel level, AzazelEntity a, State s, List<Player> ps, int phase) {
         long now = level.getGameTime();
@@ -107,12 +110,14 @@ public final class AzazelWrath {
             double ang = Math.atan2(first.z, first.x) + k * Math.toRadians(40);
             dirs.add(new Vec3(Math.cos(ang), 0, Math.sin(ang)));
         }
-        for (Vec3 d : dirs) fx(level, AzazelFx.LANE, o, warn, 1.3F, (float) len, angle(d));
+        for (Vec3 d : dirs) fx(level, AzazelFx.LANE, o, warn, (float) QUAKE_LANE, (float) len, angle(d));
         at(s, now + warn, () -> level.playSound(null, a.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 4F, 0.4F));
         for (Vec3 d : dirs) {
             Set<UUID> hit = new HashSet<>();
+            at(s, now + warn, () -> AzazelPaimonFx.cast(a, AzazelPaimonFx.HORIZON, AzazelPaimonFx.ACTIVE, o, floor(level, o.add(d.scale(len))), (float) QUAKE_LANE, run + 24, 2100));
             for (int i = 0; i < run; i++) {
                 final double from = len * i / run, to = len * (i + 1) / run;
+                final boolean burst = i % 4 == 3;
                 at(s, now + warn + i, () -> {
                     for (double x = from; x < to; x += 0.6) {
                         Vec3 p = floor(level, o.add(d.scale(x)));
@@ -122,8 +127,10 @@ public final class AzazelWrath {
                     }
                     Vec3 mid = floor(level, o.add(d.scale((from + to) / 2)));
                     level.playSound(null, BlockPos.containing(mid), SoundEvents.STONE_BREAK, SoundSource.HOSTILE, 1.6F, 0.5F);
-                    for (LivingEntity v : near(level, a, mid, 1.9, 2)) {
-                        if (!v.onGround() || !hit.add(v.getUUID())) continue;
+                    if (burst) impact(a, mid, 1.8F);
+                    Vec3 p0 = o.add(d.scale(from)), p1 = o.add(d.scale(to));
+                    for (LivingEntity v : near(level, a, mid, (to - from) / 2 + QUAKE_LANE, 2)) {
+                        if (!v.onGround() || !AzazelEdicts.onSegment(v, p0, p1, QUAKE_LANE) || !hit.add(v.getUUID())) continue;
                         hit(a, v, dmg, o, 0.3, 0.75);
                         v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2));
                     }
@@ -149,7 +156,12 @@ public final class AzazelWrath {
         fx(level, AzazelFx.FAN, floor(level, a.position()), warn + sweep, (float) half, (float) reach, angle(dir));
         int side = level.random.nextBoolean() ? 1 : -1;
         Map<UUID, Long> last = new java.util.HashMap<>();
-        at(s, now + warn, () -> level.playSound(null, a.blockPosition(), SoundEvents.GUARDIAN_ATTACK, SoundSource.HOSTILE, 5F, 0.5F));
+        int[] beam = {-1};
+        at(s, now + warn, () -> {
+            level.playSound(null, a.blockPosition(), SoundEvents.GUARDIAN_ATTACK, SoundSource.HOSTILE, 5F, 0.5F);
+            Vec3 eye = a.position().add(0, a.getBbHeight() * 0.62, 0);
+            beam[0] = AzazelPaimonFx.cast(a, AzazelPaimonFx.THRONE, AzazelPaimonFx.FOLLOW, eye, eye.add(dir), 0.5F, sweep + 2, 6500);
+        });
         for (int t = 0; t < sweep; t++) {
             final int tt = t;
             at(s, now + warn + t, () -> {
@@ -162,7 +174,9 @@ public final class AzazelWrath {
                 Vec3 end = clip.getType() == HitResult.Type.MISS ? aim : clip.getLocation();
                 Vec3 seg = end.subtract(eye);
                 double l = seg.length();
-                for (double x = 0; x < l; x += 0.45) {
+                AzazelPaimonFx.move(a, beam[0], eye, end);
+                if (tt % 6 == 0) impact(a, end, 1.6F);
+                for (double x = 0; x < l; x += 0.9) {
                     Vec3 q = eye.add(seg.scale(x / l));
                     level.sendParticles(BEAM, q.x, q.y, q.z, 1, 0.03, 0.03, 0.03, 0);
                 }
@@ -200,6 +214,7 @@ public final class AzazelWrath {
                     Vec3 from = a.position().add((level.random.nextDouble() - 0.5) * 3, a.getBbHeight() * 0.8, (level.random.nextDouble() - 0.5) * 3);
                     arrow.setPos(from.x, from.y, from.z);
                     arrow.setBaseDamage(dmg * 0.12);
+                    arrow.addTag(AzazelDamage.ARROW);
                     Vec3 to = p.position().add(p.getDeltaMovement().scale(8)).add(0, 1, 0).subtract(from);
                     arrow.shoot(to.x, to.y + to.horizontalDistance() * 0.12, to.z, 1.7F, 7F);
                     level.addFreshEntity(arrow);
@@ -223,6 +238,7 @@ public final class AzazelWrath {
             at(s, land, () -> {
                 level.playSound(null, BlockPos.containing(spot), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 2F, 0.6F);
                 level.sendParticles(CRIMSON, spot.x, spot.y + 0.3, spot.z, 40, 1.2, 0.2, 1.2, 0);
+                impact(a, spot, 2.4F);
                 for (LivingEntity v : near(level, a, spot, 2.4, 2.5)) hit(a, v, dmg * 0.5F, spot, 0.4, 0.3);
                 s.zones.add(new Zone(spot, 2.4, level.getGameTime(), level.getGameTime() + 160));
                 fx(level, AzazelFx.FIRE, spot, 160, 2.4F, 0F, 0);
@@ -474,24 +490,33 @@ public final class AzazelWrath {
             d.setXRot(-60F);
         }
         Set<UUID> hit = new HashSet<>();
+        int[] streak = {-1};
         at(s, now + warn, () -> {
             level.playSound(null, a.blockPosition(), mod("spec_attack2"), SoundSource.HOSTILE, 4F, 1F);
             fx(level, AzazelFx.LANE_FLASH, o, fly + 4, 1.2F, (float) len, angle(dir));
+            streak[0] = AzazelPaimonFx.cast(a, AzazelPaimonFx.HORIZON, AzazelPaimonFx.FOLLOW, o.add(0, 1.2, 0), o.add(0, 1.2, 0).add(dir.scale(0.1)), 0.35F, fly + 6, 0);
         });
         for (int i = 0; i <= fly; i++) {
             final int k = i;
             at(s, now + warn + i, () -> {
-                if (d == null) return;
                 Vec3 at = o.add(dir.scale(len * k / fly)).add(0, 1.2, 0);
-                d.setPos(at.x, at.y, at.z);
-                d.setXRot(80F);
-                for (LivingEntity v : near(level, a, at, 1.6, 2.5)) if (hit.add(v.getUUID())) hit(a, v, dmg, at.subtract(dir), 1.1, 0.35);
+                Vec3 was = o.add(dir.scale(len * Math.max(0, k - 1) / fly)).add(0, 1.2, 0);
+                if (d != null) {
+                    d.setPos(at.x, at.y, at.z);
+                    d.setXRot(80F);
+                }
+                AzazelPaimonFx.move(a, streak[0], o.add(0, 1.2, 0), at);
+                // the lane it flies down, as drawn (not only the points it is seen at)
+                for (LivingEntity v : near(level, a, was.add(at).scale(0.5), len / fly / 2 + 1.2, 2.5)) {
+                    if (AzazelEdicts.onSegment(v, was, at, 1.2) && hit.add(v.getUUID())) hit(a, v, dmg, at.subtract(dir), 1.1, 0.35);
+                }
             });
         }
         at(s, now + warn + fly, () -> {
             Vec3 end = floor(level, o.add(dir.scale(len)));
             level.playSound(null, BlockPos.containing(end), SoundEvents.TRIDENT_HIT_GROUND, SoundSource.HOSTILE, 3F, 0.6F);
             fx(level, AzazelFx.WAVE, end, 10, 0, 3.5F, 0);
+            impact(a, end, 3F);
         });
         at(s, now + warn + fly + 40, () -> {
             if (d != null) d.discard();
@@ -674,8 +699,9 @@ public final class AzazelWrath {
                 Player p = ps.get(level.random.nextInt(ps.size()));
                 anim(m, "f_cast", 30);
                 Vec3 where = floor(level, p.position().add(p.getDeltaMovement().multiply(1, 0, 1).scale(6)));
-                fx(level, AzazelFx.SIGIL, where, SPIKE_LEAD, 2.2F, 0, 0);
-                spike(level, a, where);
+                fx(level, AzazelFx.SIGIL, where, SMITE_WARN, (float) SPIKE_R, 0, 0);
+                at(s, now + SMITE_WARN - SPIKE_LEAD, () -> spike(level, a, where));
+                at(s, now + SMITE_WARN, () -> settle(level, a, where));
                 AzazelFx.chain(level, m, p, 12);
             }
         }

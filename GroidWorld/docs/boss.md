@@ -50,6 +50,33 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   them gave it all back and left him open. Found and fixed on the way: `fighting()` took the mod's own attacks (states 11-14) for "not fighting" and threw
   away every blow of ours in flight (quake, gaze, volley, reclaim fizzled whenever he used one); the test's camera spot was built before the floor was
   known (every frame faced a wall) and its health command lacked `set` (the player died on the first move).
+- **Damage and hitboxes** (`AzazelDamage`, the owner, 2026-10-30, `claude/azazel-fight`): everything he deals is a share of his live attack damage
+  (`AzazelFight.damage`), ours and the mod's alike. The mod's fixed numbers are put on that scale as they land: his launch/pull/wind/wheel (config over
+  the launch's 8), Splash x0.8, flying spikes x0.45, fangs x0.5, his own arrows x0.25 (and the no-owner arrows he rains), lasers x0.35, the Midas ring x0.6.
+  The mod's ground spike struck from tick 5 (before its chain is seen), only where the chain stood, and anything but its owner (his statues and
+  congregation too): his spikes are tagged (`GroidChariotSpike`), their own strikes cancelled, and ours land when the chain is up (`SPIKE_LEAD` 12) on the
+  whole ring drawn (2.2), with the mod's Wither. Every area counts a body, not its feet (`near`: + half its width); Wheel Rush hits what his body swept;
+  Earthquake, the spear and the Edict lane are exact lanes (`AzazelEdicts.onSegment`); Wing Cleave's fan counts the body's width; Wing Gale 14 as drawn;
+  Wing Wake's ring runs at 1.45 a tick (Paimon's ring draws it); Gilded Rain lands when its comet does (30). Apotheosis's 60% of max health is magic, so
+  armour no longer takes it back to a scratch. Mirror Chariots are the Chariot's size (3 x 4.5).
+  With BossScale (0.139.0+, `netherman:azazel` ALL at 8) his melee arrives already multiplied: `AzazelDamage.onHurt` divides that back out
+  (0.141.0), and our own strikes run inside `BossScale.own`, so nothing of his is scaled twice.
+- **On Paimon's meshes** (`AzazelPaimonFx`): the Chariot casts Paimon's ported workings' shapes (blades, sun, pillar, crescent, beams, impacts with their
+  camera shake), drawn in Azazel's gold because the caster is not Paimon (`PaimonEntropyRenderer.gold`, `attack.frag` `vGem 2`). Only with GeckoLib
+  (`WopBoot.active`); without it the floor warnings and every hit are the same. Redrawn: Wheel Rush (a gold trail, its impact), Wing Cleave (his crescent),
+  Gaze (his beam, sparks where it lands), Gilded Rain (his comets), Earthquake (a burning fissure, bursts down it), Wing Wake (his running ring), the
+  spikes' strikes, Condense, Gale, Kneel, the splash and spear impacts, Apotheosis (his sun gathering, its detonation).
+- **His edicts** (`AzazelEdicts`, the owner's picks, 2026-10-30): **Halo of Swords** (Mask Cracks on: a halo opens over him, 5/7 swords stand in it and
+  are thrown one by one at where each player is going, a ring marking each; they stay in the floor), **Gilded Sun** (Mask Falls: a sun gathers over
+  him, its 10.5 ring follows one player, locks, and the sun comes down on it over 2.7 s; run out), **Edict Blade** (all phases: a colossal blade
+  rises and is brought down a lane at one player; the lane is cut, the end bursts, a wall of gold fire stands along it), **Pillar of Heaven** (his last
+  breath, at once and every 25 s: a column of light through him, then three rings out to 27.6: jump them or be behind a block). Test:
+  `-Pautoshot=azazelfx` (no Paimon, no scene: the Lair, a quiet Chariot, then each edict and redrawn move forced at its phase, filmed in third person
+  behind the player on the server's ticks, the pack's level/attribute datapacks loaded so the `[azazel] hit` lines are real: his attack ~500, Edict lane
+  233 / burst 350, spike 317, Gilded Sun 1370; frames `az_fx_<n>_p<phase>_<move>_<tick>.png`), checked 2026-10-30; `-Pautoshot=azazeledicts` (the same moves
+  after the Paimon rite); `/groid azazel move halo|sun|edict|pillar [phase]`.
+- **Sky Wheel stall** (fixed 2026-10-30): `SkyWheel.mansion` runs `findNearestMapStructure` (50 chunks) on the server thread; with no Mansion near it
+  retried every minute and froze the server ~50 s each time (seen mid-fight). A failed search now waits until the player has moved 800 blocks or 10 minutes.
 - **Animation**: the real entity is posed by our own clips (`f_strike`, `f_charge`, `f_cast`, `f_gather`, `f_summon` in `azazel_cine.json`, from `tools/gen_azazel_anims.py`): the server sends `CineNetwork.FightMove(entity, clip, ticks)`, `client/FightMoves` plays it and `AzazelCineModel` lays it over the bones like a scene's actor. Poses reuse the cutscene poses (not yet reviewed in Blockbench).
 - **Summoning**: statues *rise* (a gold ring closes for 2 s, then they stand, untouchable 1.5 s); he calls more between blows (every 15 / 12 / 9 s when 4 or fewer stand); each wave brings a **Gem-Keeper** (the Bossunit, tag `GroidGemKeeper`): while it lives his ward is 40% thicker, its death opens him (x1.35) for 5 s and breaks Apotheosis. A dead statue leaves a **sigil**: stand in it for 2 s to seal it, or it rises again once at half health (`GroidRisen`).
 - A wave of statues at each phase (cap 12); x0.5 damage taken while any stand; no damage to him for 20 s and he enrages (judgment every 1.2 s).

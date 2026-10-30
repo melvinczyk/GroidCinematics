@@ -275,7 +275,7 @@ public final class PaimonEntropyRenderer {
                if (cast.cue() == 2 || cast.cue() == 3 || cast.cue() == 4) {
                   Vec3 point = cast.cue() == 3 ? cast.from().add(cast.to()).scale(0.5D) : cast.from();
                   float power = cast.alpha() * (cast.cue() == 2 ? 1.0F - smooth(cast.progress()) : 0.45F);
-                  Vec3 color = gem(cast) ? GEM_LIGHT : new Vec3(1.0D, 0.025D, 0.035D);   // GROID
+                  Vec3 color = gold(cast) ? GOLD_LIGHT : gem(cast) ? GEM_LIGHT : new Vec3(1.0D, 0.025D, 0.035D);   // GROID
                   lights.add(new PaimonEntropyRenderer.Light(point.add(0.0D, 0.4D, 0.0D), (float)Math.max(4.0D, Math.min(35.0D, (double)cast.radius() * 3.2D)), color.scale((double)power)));
                }
             }
@@ -302,6 +302,20 @@ public final class PaimonEntropyRenderer {
    /** GROID: gem dust's light, for his second shape's lights (its periwinkle; red for the rest). */
    private static final Vec3 GEM_LIGHT = new Vec3(0.42D, 0.40D, 1.0D);
 
+   /** GROID: added to an effect's move when another boss casts it on his meshes (the Divine Chariot, AzazelPaimonFx): attack.frag draws it in Azazel's gold. */
+   private static final int GOLD_FLAG = 128;
+   /** GROID: Azazel's gold, for the lights of his workings. */
+   private static final Vec3 GOLD_LIGHT = new Vec3(1.0D, 0.6D, 0.12D);
+
+   /** GROID: whether this effect is cast by the Divine Chariot (Cult of Azazel's, or one of his mirrors) borrowing his workings' shapes; never Paimon's armour on a player. */
+   private static boolean gold(PaimonFxCast c) {
+      net.minecraft.client.multiplayer.ClientLevel level = net.minecraft.client.Minecraft.getInstance().level;
+      net.minecraft.world.entity.Entity e = level == null ? null : level.getEntity(c.packet().bossId());
+      if (e == null || !e.getUUID().equals(c.packet().bossUuid())) return false;
+      net.minecraft.resources.ResourceLocation type = net.minecraft.world.entity.EntityType.getKey(e.getType());
+      return type.getNamespace().equals("netherman") || type.getPath().equals("mirror_chariot");
+   }
+
    /** GROID: whether this effect is cast by Paimon in his second shape (or a scene showing him take it). */
    private static boolean gem(PaimonFxCast c) {
       net.minecraft.client.multiplayer.ClientLevel level = net.minecraft.client.Minecraft.getInstance().level;
@@ -319,7 +333,7 @@ public final class PaimonEntropyRenderer {
          float bound = (float)(u.length() + v.length());
          if (frame.visible(p.x, p.y, p.z, bound, 350.0D)) {
             float detail = camera.distanceToSqr(p) < 14400.0D ? 1.0F : 0.5F;
-            raw(kind, p, u, v, c.packet().move() + (gem(c) ? GEM_FLAG : 0), c.cue(), (float)c.age(), (float)c.progress(), c.alpha() * alpha, (float)((c.seed() & '\uffff') + salt), detail);   // GROID: his second shape's, in gem dust
+            raw(kind, p, u, v, c.packet().move() + (gold(c) ? GOLD_FLAG : gem(c) ? GEM_FLAG : 0), c.cue(), (float)c.age(), (float)c.progress(), c.alpha() * alpha, (float)((c.seed() & '\uffff') + salt), detail);   // GROID: his second shape's, in gem dust
          }
       }
    }
