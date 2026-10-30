@@ -59,7 +59,7 @@ import java.util.UUID;
  * <li>its health and damage follow {@code openHand.handHardness}.</li>
  * </ul>
  */
-public abstract class OccultMob extends Monster implements GeoEntity {
+public abstract class OccultMob extends Monster implements GeoEntity, com.groid.cinematics.core.caps.DamageCaps.Scaled {
     /** Persistent tag on everything of the Open Hand's (the Hierophant too). */
     public static final String TAG = "GroidHand";
     /** The Hierophant's type description (it is not an OccultMob: it is the Spiritcaller underneath). */
@@ -184,12 +184,25 @@ public abstract class OccultMob extends Monster implements GeoEntity {
     protected void customServerAiStep() {
         super.customServerAiStep();
         LivingEntity t = getTarget();
-        if (t != null && t.isAlive() && !isRising() && tickCount >= busyUntil && level() instanceof ServerLevel sl) work(sl, t);
+        if (t != null && t.isAlive() && !isRising() && (tickCount >= busyUntil || winding()) && level() instanceof ServerLevel sl) work(sl, t);
         else if (level() instanceof ServerLevel sl) idleWork(sl);
     }
 
     /** Server, every tick it has a living target and is not busy: its own workings (one at a time). */
     protected abstract void work(ServerLevel level, LivingEntity target);
+
+    /**
+     * A working is between its warning and its blow: {@link #work} is called every tick while this holds, even while the body is held still ({@link #busyUntil}), so the
+     * warning is drawn and the blow lands on its tick.
+     */
+    protected boolean winding() {
+        return false;
+    }
+
+    /** The cult's workings: damage armour does not stop ({@link LadderBoss#WORKING}, in {@code minecraft:bypasses_armor}; protection still counts). */
+    protected DamageSource working() {
+        return new DamageSource(level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(LadderBoss.WORKING), this);
+    }
 
     /** Server, every tick with no target: nothing by default. */
     protected void idleWork(ServerLevel level) {}
@@ -219,6 +232,12 @@ public abstract class OccultMob extends Monster implements GeoEntity {
         if (boundBy == null || tickCount >= boundUntil || !(level() instanceof ServerLevel sl)) return false;
         Entity w = sl.getEntity(boundBy);
         return w instanceof Weaver && w.isAlive();
+    }
+
+    /** Its caps (when it is capped) shrink with its ward as its blows do: a Weaver's thread halves them. */
+    @Override
+    public float capScale() {
+        return bound() ? 0.5F : 1F;
     }
 
     /** What this body takes of a blow (1 by default; the thread and the Believers' ward lower it). */

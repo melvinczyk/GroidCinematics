@@ -77,6 +77,11 @@ public final class Weaver extends OccultMob {
     }
 
     @Override
+    protected boolean winding() {
+        return !rings.isEmpty();
+    }
+
+    @Override
     protected void work(ServerLevel level, LivingEntity t) {
         if (!rings.isEmpty()) {
             for (Vec3 c : rings) {
@@ -88,7 +93,7 @@ public final class Weaver extends OccultMob {
                     HandFx.column(level, c, RING * 0.7, 2.2);
                     HandFx.column(level, c, RING * 0.5, 2);
                     for (Player p : playersNear(c, RING)) {
-                        p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.7));
+                        p.hurt(working(), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.7));
                         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6));            // rooted for three seconds, near enough
                         p.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 0));
                     }
@@ -103,7 +108,7 @@ public final class Weaver extends OccultMob {
         if (tickCount >= nextMend) {
             nextMend = tickCount + MEND_EVERY;
             boolean any = false;
-            for (OccultMob m : level.getEntitiesOfClass(OccultMob.class, getBoundingBox().inflate(14), e -> e != this && e.isAlive() && e.getHealth() < e.getMaxHealth() * 0.75F)) {
+            for (OccultMob m : level.getEntitiesOfClass(OccultMob.class, getBoundingBox().inflate(14), e -> e != this && e.isAlive() && !(e instanceof LadderBoss) && e.getHealth() < e.getMaxHealth() * 0.75F)) {   // never the ladder: its caps would be mended away
                 m.heal(m.getMaxHealth() * 0.10F);
                 HandFx.line(level, position().add(0, 2, 0), m.position().add(0, m.getBbHeight() * 0.6, 0), HandFx.GOLD);
                 any = true;

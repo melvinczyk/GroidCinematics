@@ -1,4 +1,4 @@
-559	
+560	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -99,6 +99,7 @@
 1	 (none yet: voice chat is not sending the server anything)
 1	 (normally 
 1	 (not required: the post-Enforcer mechanics run anyway)
+1	 (of the altar at 
 1	 (or GeckoLib is missing).
 1	 (or similar)
 1	 (ours)
@@ -112,11 +113,12 @@
 2	 - 
 1	 -20.5 -60 0.5 {Health:1f}
 1	 -3 -60 12 180 0
+1	 -57.5 
 1	 -58.6 
 1	 -59 -16.5 0 0
 1	 -59 -70.5 0 0
 1	 -59.3 
-6	 -60 
+7	 -60 
 1	 -60 0.5
 1	 -60 0.5 -90 -5
 1	 -60 0.5 -90 12
@@ -132,6 +134,7 @@
 1	 0 10
 1	 0 5
 7	 0 90
+1	 0.5 -59 9.5 {NoAI:1b,Rotation:[180f,0f]}
 1	 0.5 -60 6 180 0
 2	 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 1	 1
@@ -219,7 +222,6 @@
 1	 and others
 1	 anim 
 1	 any time.)
-1	 apex 
 1	 are down yet. Everyone starts somewhere.
 1	 are yours. Call it a tip.
 1	 arent junk
@@ -236,7 +238,6 @@
 1	 behind
 1	 behind 
 2	 below you
-1	 between you and this place.
 1	 block
 1	 blocks
 14	 blocks 
@@ -269,6 +270,7 @@
 1	 chest or shulker box
 1	 chests or shulker boxes
 1	 coming|(?:any|got any) (?:armies|hosts|camps) (?:near|nearby|around)(?: me| here)?)$
+1	 could not rise here.
 1	 count 
 1	 crystals 
 1	 cue phrases, 
@@ -298,7 +300,7 @@
 23	 eyes
 1	 facing 
 2	 facing entity 
-2	 facing entity @e[type=groidcinematics:
+4	 facing entity @e[type=groidcinematics:
 2	 facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
 1	 facing ~ ~22 ~
 1	 facing ~ ~30 ~
@@ -360,6 +362,7 @@
 5	 in 
 1	 in (?:the )?nether$
 1	 in (?:the )?overworld$
+1	 in all).
 1	 in hand
 1	 in range. Closest: 
 1	 in sealed piece=
@@ -372,6 +375,7 @@
 1	 is all yours.
 1	 is already capped
 1	 is already capped; find it in the list below
+1	 is brought below half.
 1	 is close. Two of you, one of me. I like these odds.
 1	 is dead, and we have time to talk about how long that took. Later.
 1	 is down. I blinked and missed it.
@@ -533,6 +537,7 @@
 2	 removed=
 1	 rests 
 1	 right now, so that's without any item.
+1	 rises
 2	 rises.
 1	 rotated 0 0 run groid helvar opening enforcer here
 1	 rotated 180 0 run groid helvar opening paladin here
@@ -634,7 +639,7 @@
 1	! Now we're getting somewhere. A bit of light, a lot of ego.
 1	! Stay up!
 1	! You can do this!
-20	#
+21	#
 1	# What the Wisp learned from 'did you mean...?' answers. INTENT|yeses|words, or !INTENT|words for a no. Safe to edit or delete (server restart to reload).
 1	##
 1	#%06X
@@ -862,7 +867,7 @@
 1	))(?![\\\\p{L}\\\\p{N}_])
 1	))|(?<item>
 1	), and self-resetting bosses are watched
-3	).
+4	).
 1	). On a Mac: System Settings > Privacy & Security > Microphone > allow Terminal (or your IDE), then run this again. Also check the input device in Sound settings.\\n
 1	). Run again with: --setup turbo
 1	). Say 'wisp, ...' in chat.
@@ -910,6 +915,7 @@
 1	, hits for about 
 1	, hunted by 
 1	, if I'm counting right.
+1	, land 
 1	, last 
 1	, last hit 
 1	, level set
@@ -919,6 +925,7 @@
 1	, off their places %.2f on average, %.2f at most
 1	, one of 
 1	, or 
+1	, or its ground is not loaded.
 1	, radius 
 1	, read while talking
 1	, read while they were still talking
@@ -929,7 +936,9 @@
 1	, rite 
 1	, scaling 
 1	, seals up 
+1	, second 
 1	, server body at 
+1	, shell 
 4	, spectator 
 1	, state 
 1	, surfaces=
@@ -940,6 +949,7 @@
 1	, though.
 1	, though. I like shiny things, flowers and cookies.
 1	, total 
+1	, up 
 1	, veiled
 1	, viewed on this client 
 1	, who looks real.
@@ -951,7 +961,7 @@
 1	,\\"groidcinematics:paimon\\":[{\\"time\\":\\"
 3	,\\n{\\"time\\":\\"
 3	,limit=1]
-2	,limit=1] eyes
+4	,limit=1] eyes
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
@@ -975,7 +985,7 @@
 1	-14.5 -60 0.5
 2	-48
 1	-8
-137	.
+139	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1085,7 +1095,7 @@
 1	.part
 4	.passive
 1	.pdb
-106	.png
+108	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1304,6 +1314,7 @@
 1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a02
 1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a03
 1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a10
+1	7d0c6e44-2f1a-4c0b-8f51-3b6a9e2d7c10
 1	7storm
 1	7x4
 3	8
@@ -1338,6 +1349,7 @@
 1	: placing  
 1	: player hits it (
 1	: player walks in
+1	: raised 
 1	: saved state keys 
 1	: scenes after reset = 
 1	: scenes before reset = 
@@ -1480,6 +1492,7 @@
 1	A player killed by Helvar's soul-drinking is entered in his ledger: a clone of them (their gear, stats and weapon) is sent after them, and called into his battles, until it is cut down.
 1	A player the Eye sees gains one heat every this many ticks (10 is a heat every half second).
 1	A priest of the old roads
+1	A raid sets out on 
 1	A raid? Stand in a doorway. Bring friends. Or me. I'm not much of either.
 1	A rift is opening here. It followed you through.
 1	A ruined portal
@@ -1585,7 +1598,7 @@
 1	Also puts a re-formed Helvar (Entity Respawner) back on his dais, at his configured health, waiting.
 1	Also: 
 1	Altars ended: 
-1	An Echo of Paimon
+2	An Echo of Paimon
 1	An Eye, %s of you. It sees you. Break its line, now.
 1	An altar is planted at 
 1	An altar is planted beside you. The Gathering begins
@@ -2212,6 +2225,10 @@
 1	GroidCineWoken
 1	GroidClone
 1	GroidCloneHunter
+1	GroidCultRaid
+1	GroidCultRaidAt
+1	GroidCultRole
+1	GroidCultSite
 1	GroidDagonBoss
 1	GroidDragonAwake
 1	GroidDragonMiddle
@@ -3092,6 +3109,7 @@
 2	Kind
 1	Kneel — Crownless Edict
 1	KneelHandler
+2	Kneeler
 1	Knight's Sword
 1	Knock knock. ...Nobody ever opens a door for a wisp. I just go through.
 2	L
@@ -3228,6 +3246,7 @@
 1	Minutes before another host may be sent for the same player.
 1	Minutes before another rider of any kind may be sent for a player after a Pale Rider.
 1	Minutes between Soul Riders for one player.
+1	Minutes between an altar's raids on the nearest player base (needs HolyHell).
 1	Minutes between hunts while the clone lives.
 1	Minutes between the Wisp's friendly visits (it drops by to chat when nothing is wrong; twice as often for a player who likes it, never for one who sent it away). 0: it only comes with a warning.
 1	Missing lore file {}
@@ -3356,7 +3375,7 @@
 1	No altar is gathering or in its rite.
 1	No altar is gathering.
 1	No altar is in its rite yet.
-1	No altar stands.
+3	No altar stands.
 1	No altar there: 
 1	No armour at all. Bold. Or forgetful.
 1	No army on the march. No camps either. Enjoy it.
@@ -3383,9 +3402,11 @@
 1	No one is in the Nether to feel it (go there, or use /groid king preview).
 1	No place for Dagonzilla found (is Ben's Titans installed?).
 1	No place for a Tremorzilla found.
+1	No player base or bed within 400 blocks of the altar.
 1	No player to wake it.
 1	No problem! Just doing my glow.
 1	No problem. Say the word if you want something.
+1	No raid: nobody within 96 of 
 1	No recipe for 
 2	No records yet
 1	No respawner block entity at 
@@ -3461,6 +3482,7 @@
 1	Noted. I keep a list.
 1	Nothing I can feel. For now.
 1	Nothing alive within 32 blocks. Quiet.
+1	Nothing an altar called within 96.
 1	Nothing but blue for ages.
 1	Nothing hostile. Just 
 1	Nothing hunts you.
@@ -3498,6 +3520,7 @@
 1	ONNX Runtime has no library for this server (
 1	OPEN
 1	OPEN (forced)
+6	Objective
 1	Obsidian is a friend. Lava is not.
 1	Obviously. We're helpful.
 1	Of course it is.
@@ -3691,6 +3714,7 @@
 1	Patched. Mostly.
 1	Pebblez
 1	Pebblez took The Warden   -16
+3	Penitent
 1	Per move: -1 leaves the move's own written damage (it scales with the wearer's real hit); 80 makes every blow of that move deal 80% of the 
 1	Percent of the weapon's own hit (its damage with every buff, from the holder's last few swings with it) that every blow of this move deals: 
 1	Percent of the wearer's real hit that every blow of this move deals; -1 leaves the move's own written numbers.
@@ -3717,8 +3741,12 @@
 2	Pos
 1	Position
 1	Possessed Paladin armor (blue)
+2	Post
 1	Post-Helvar age OFF: Helvar reigns again (flag cleared).
 1	Post-Helvar age ON: Helvar is dead to the world (flag helvar_entered).
+9	PostX
+6	PostY
+6	PostZ
 1	Present and glowing.
 1	Pretty here. Don't tell the zombies.
 1	Pretty well. You're one of the good ones.
@@ -4183,6 +4211,7 @@
 1	The Annihilation Pursuer. The Obliterator's hound, sent when the Dragon fell.
 1	The Ashlord is dust. The building is yours.
 1	The Ashlord. An escapee from the Nether who took over an ancient building. One of Ignis's loyalists, I think.
+1	The Bell-Ringer
 1	The Builders built it to last.
 1	The Builders left machines and golems behind. Some of them are still on duty.
 1	The Builders' mistake is dead.
@@ -4223,6 +4252,7 @@
 1	The Fire King is dead. His revenants and berserkers will wake now. Watch your back.
 1	The Gathering is finished.
 1	The Gathering is finished; run again in a second.
+1	The Gilded Occultore
 1	The Grave Construct. A bastardized attempt at the Wither.
 1	The Great Ward of the End is gone for good.
 1	The Hadean Enforcer
@@ -4230,6 +4260,7 @@
 1	The Hadean Enforcer: the Last Oath (the Enforcer Altar, or him joining the world any other way) and the Gate Holds (his death).
 1	The Harbinger. A mechanical Wither: the Builders' unstable prototype.
 1	The Harbinger: Boot (a Nether Star offered to the dormant machine, and its power-up).
+1	The Hierophant
 2	The Hunt
 1	The Hunt: after the Ender Dragon falls, Watchers (Wandering Eyes) scan players and mark them; Annihilation Pursuers then follow the marked through every dimension.
 1	The Immortal falls. For a while.
@@ -4269,6 +4300,7 @@
 1	The Pale Rider's close! Mind the lances, mind the rings, and mind the hounds!
 1	The Pale Rider: when a player's heat is past paleRiderMinHeat, the rider Helvar sends is a Pale Rider, larger, harder and meaner than a Soul Rider. Off: only Soul Riders come.
 1	The Pale Rider? Helvar's worst. It comes when his heat on you is very high. Larger, harder, and it sends more hounds.
+1	The Penitent
 1	The Pharaoh is dust. The desert is quieter.
 1	The Piglins have a champion. They'd like you to leave him alone.
 1	The Possessed Paladin. A Builder warrior, doomed to wander by Helvar's curse. He was Orion, warden of the Collapsed Kingdom.
@@ -4284,6 +4316,7 @@
 1	The Roaring Knight's second phase, the Kaizo Knight (at half health it changes, then fights faster and harder).
 1	The Roaring Knight. The Overworld's first Ward, gone mad, sealed in the Dark World by a Builder blade.
 1	The Roaring Knight: the Unsealing (the Dark World frees it from the Builders' blade: every fight, however the Knight comes into the world).
+1	The Seraph
 1	The Standard-Bearer decides a host. Kill him on the march and it breaks, soul by soul.
 1	The Teacher is done. His cult will have nothing to kneel to now.
 1	The Titan of the sea is down.
@@ -4296,6 +4329,7 @@
 1	The Twisted Warden made hostile and aggressive: it only hunts players, its own skills come back sooner and reach further (wider swipes, a wider spin, flanking sonic booms, a roar that strikes), and combos of new moves between them: Pounce, Rampage, Soul Shriek, Seismic Quake, Tendril Lash, Sonic Barrage, Soul Pull; below half health it is faster and harder.
 1	The Twisted Warden's intro: the Shrieker's Answer (a dormant one is held until someone comes within its range, the ground gives, it climbs out).
 1	The Ur-Ghast. The Grown's gatekeeper of the Nether.
+1	The Veilkeeper
 1	The Ward is down. It'll re-form.
 1	The Warden... is down?! I'm going to need a moment.
 1	The Warlock won't be raising anyone else.
@@ -4315,7 +4349,9 @@
 1	The Wisp's brain: 
 1	The Wither. Down. I did nothing. Supportively.
 1	The Withered Beast slams the ground in a ring. Stay out of the ring, and hit it after the slam.
+1	The Zealot
 1	The air is attentive.
+1	The altar has its sacrifice (
 1	The altar's ground is wider.
 1	The altar's ladder: how strong a Calling must be when its rite completes to call the Called Thing instead of the Hierophant (docs/AGE_OF_THE_OPEN_HAND.md 9.2).
 1	The apprentice is down. One bridge between the two villains, burned.
@@ -4332,6 +4368,7 @@
 1	The chance, each night, a Herald is sent to a village near a player (0 turns it off).
 1	The chance, each night, that the Eye opens (0 turns it off; 0.25 is one night in four).
 1	The chance, each night, that the Fetching comes (0 turns it off).
+1	The cult's HolyHell bodies (needs HolyHell): a veil over each altar held by four Veilkeepers, Zealot packs that drag the land's beasts to the altar, Offering swarms, 
 1	The curse is broken, or near enough.
 1	The curse is gone. Only the man is left. Orion, the last faithful knight.
 1	The curse is slipping. I think Orion is nearly free.
@@ -4473,6 +4510,7 @@
 1	Too much? It was too much.
 1	Took 
 1	Torches. I like torches. They're like tiny cousins.
+2	Torn
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
 1	Trading? Keep them safe. His host loves a village.
@@ -4926,7 +4964,7 @@
 1	[autoshot] dagon hard filmed
 1	[autoshot] dagon pace {}
 1	[autoshot] deleted old world {}
-66	[autoshot] done
+67	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -5205,6 +5243,10 @@
 1	[cine] {} could not be written: {}
 2	[cine] {} set {} = {}
 1	[cine] {} unhit for {} min: reset at {}
+1	[cult] HolyHell's Cherub has no wave_level: the Veilkeeper may call waves when struck
+1	[cult] a raid sets out from the altar at {} on {}
+1	[cult] could not recolour {}: {}
+1	[cult] the altar at {} has a sacrifice ({} in all)
 1	[dagon] its own beam
 1	[dagon] move {}
 1	[death] {} (maxHealth {}, armour {}, toughness {}) at {} {} {} {}: {}; blow {}; health before {}; msg '{}' [{}]; killer {}; direct {}; holding {}; attack {}
@@ -5329,7 +5371,6 @@
 3	\\r
 1	\\r  level 
 11	\\t
-1	\\u00a74The veil turns you aside. Go in by the door.
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
 7	]
 1	] 4 -60 12 180 0
@@ -5407,7 +5448,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-39	_
+40	_
 3	_1.png
 1	_1_found
 1	_1_front.png
@@ -5449,7 +5490,7 @@
 1	_epic
 1	_fight.png
 1	_focus
-2	_front.png
+3	_front.png
 1	_g
 1	_glow
 1	_glow.png
@@ -5472,7 +5513,7 @@
 1	_red
 1	_rise.png
 1	_sad
-2	_side.png
+3	_side.png
 2	_summoner_scroll
 1	_sword
 1	_trophy
@@ -5486,6 +5527,7 @@
 17	a
 9	a 
 1	a Pursuer
+1	a Seraph over the nearest village, and raids on players' bases.
 1	a Zombie
 2	a bit hurt
 1	a blast furnace
@@ -5708,6 +5750,7 @@
 1	an Echo of Paimon
 2	an explosion
 1	anable
+1	anchor
 1	anchoring
 3	ancient
 1	ancient city
@@ -6178,9 +6221,7 @@
 8	banners
 1	banshee
 1	banter
-2	bar.groidcinematics.calling
-1	bar.groidcinematics.calling.open
-1	bar.groidcinematics.calling.ward
+3	bar.groidcinematics.calling
 5	bare
 2	barks
 1	barrage
@@ -6287,7 +6328,7 @@
 1	being
 1	being here
 5	believer
-4	bell_ringer
+5	bell_ringer
 1	below
 15	benstitans
 1	benstitans:dagonzilla
@@ -6451,8 +6492,8 @@
 1	bos
 47	boss
 1	boss progress
-1	boss stands
 1	boss:
+2	bossAt
 1	bossDataDir
 1	bossEvent
 2	bossName
@@ -6472,7 +6513,6 @@
 1	bosses ive beaten
 1	bosses killed
 1	bosses left
-1	bosses stand
 1	bosses's
 1	bosses_tier1
 1	bosses_tier2
@@ -7207,6 +7247,9 @@
 1	cube_r8
 1	cuck
 2	cuddle
+1	cult
+1	cultRaidMinutes
+1	cult_skin/
 1	cult_working
 1	cum
 1	cumulonimbus
@@ -7389,6 +7432,7 @@
 8	detonationPending
 4	detonationTarget
 2	detox
+1	dev
 1	diagnose me
 1	diagnostics
 1	dialogue.groidcinematics.friend.spar.paimon_win
@@ -7726,6 +7770,7 @@
 1	eeeabsmobs:skyfall_hammer|minecraft:anvil
 1	eel
 9	effect clear @s
+1	effect clear @s minecraft:blindness
 2	effect clear @s minecraft:darkness
 2	effect clear @s minecraft:night_vision
 2	effect clear @s minecraft:resistance
@@ -7733,7 +7778,7 @@
 1	effect give @e[tag=abs_20] minecraft:absorption 60 4 true
 1	effect give @e[tag=abs_4] minecraft:absorption 60 0 true
 3	effect give @s minecraft:absorption 100000 4 true
-13	effect give @s minecraft:fire_resistance 100000 0 true
+14	effect give @s minecraft:fire_resistance 100000 0 true
 1	effect give @s minecraft:health_boost 100000 9 true
 1	effect give @s minecraft:instant_damage 1 1 true
 6	effect give @s minecraft:instant_health 1 10 true
@@ -7748,11 +7793,11 @@
 1	effect give @s minecraft:poison 20 0 true
 1	effect give @s minecraft:poison 30 0 true
 1	effect give @s minecraft:regeneration 100000 255 true
-27	effect give @s minecraft:regeneration 100000 4 true
+28	effect give @s minecraft:regeneration 100000 4 true
 2	effect give @s minecraft:resistance 100000 0 true
 2	effect give @s minecraft:resistance 100000 2 true
 1	effect give @s minecraft:resistance 100000 255 true
-57	effect give @s minecraft:resistance 100000 4 true
+58	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:resistance 600 4
 1	effect give @s minecraft:resistance 600 4 true
 2	effect give @s minecraft:saturation 100000 4 true
@@ -7965,6 +8010,7 @@
 1	execute as @s at @s run tp @s ~ ~ ~ facing entity 
 12	execute at 
 1	execute at @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] run tp @s ~%.1f ~%.1f ~%.1f facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] eyes
+1	execute at @e[type=groidcinematics:zealot,limit=1,sort=random] run tp @s ~5 ~3 ~5 facing entity @e[type=groidcinematics:zealot,limit=1,sort=nearest] eyes
 1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s 
 1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s ^-22 ^4 ^2 facing entity @e[type=minecraft:ender_dragon,limit=1] feet
 1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s ~ ~ ~ 0 0
@@ -8379,18 +8425,18 @@
 1	gale
 2	gallop
 1	game
-65	gamemode creative
+70	gamemode creative
 22	gamemode spectator
-71	gamemode survival
+73	gamemode survival
 2	gamerule announceAdvancements false
-77	gamerule doDaylightCycle false
+78	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-86	gamerule doMobSpawning false
+87	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 1	gamerule logAdminCommands false
 3	gamerule mobGriefing false
 6	gamerule screenShake false
-30	gamerule sendCommandFeedback false
+31	gamerule sendCommandFeedback false
 5	gamerule sendCommandFeedback true
 2	gang
 3	gap
@@ -8500,7 +8546,7 @@
 9	gift
 1	gifts
 2	gilded
-5	gilded_occultore
+6	gilded_occultore
 1	gills
 3	gimme
 1	gimmie
@@ -8671,15 +8717,20 @@
 1	grief
 1	grieving
 7	groid
-5	groid age on
-3	groid altar call
-3	groid altar end
+6	groid age on
+4	groid altar call
+4	groid altar end
 1	groid altar grow 40
+1	groid altar halve
 1	groid altar move 
+1	groid altar raid
 1	groid altar rung 
+1	groid altar rung lord
+2	groid altar sacrifice
 8	groid altar seal
-4	groid altar start
-4	groid altar status
+5	groid altar start
+6	groid altar status
+5	groid altar veil
 3	groid azazel aggro
 1	groid azazel auto off
 2	groid azazel descend
@@ -8934,10 +8985,12 @@
 1	groid_pursuer
 1	groid_rider
 2	groid_standard
+1	groid_tithe
 1	groid_trial_mob
 1	groid_tz_ash
 1	groid_tz_stagger
 1	groid_tz_ultra
+1	groid_veil
 1	groid_wisp
 1	groid_wisp_owned
 1	groid_world_apex
@@ -8954,21 +9007,21 @@
 59	groidcinematics
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
-1	groidcinematics.ladder.kneel
-8	groidcinematics:
+9	groidcinematics:
 1	groidcinematics:altar_statue
 1	groidcinematics:annihilation_alpha
 1	groidcinematics:azazel_fx
 1	groidcinematics:battleview
+1	groidcinematics:bell_ringer
 1	groidcinematics:called_thing
 1	groidcinematics:caravan_chariot
 13	groidcinematics:charred_knight
 3	groidcinematics:charred_revenant
 3	groidcinematics:dirge_drummer
 1	groidcinematics:gem_copy
-1	groidcinematics:gilded_occultore
+2	groidcinematics:gilded_occultore
 1	groidcinematics:groidcinematics_paimon_trophy[facing=south]
-1	groidcinematics:hierophant
+2	groidcinematics:hierophant
 7	groidcinematics:kept_archer
 3	groidcinematics:kept_cavalier
 10	groidcinematics:kept_legionary
@@ -8994,11 +9047,13 @@
 4	groidcinematics:paimon.storm
 1	groidcinematics:paimon.summon
 2	groidcinematics:paimon.verdict
-1	groidcinematics:paimon_echo
+2	groidcinematics:paimon_echo
 1	groidcinematics:pale_soul_rider
 1	groidcinematics:pale_soul_rider_knight
+1	groidcinematics:penitent
 1	groidcinematics:scroll_binder
 1	groidcinematics:seeping
+1	groidcinematics:seraph
 2	groidcinematics:shaders/entropy/
 1	groidcinematics:soul_clerk
 1	groidcinematics:soul_clone
@@ -9009,11 +9064,13 @@
 5	groidcinematics:soul_zombie
 3	groidcinematics:standard_bearer
 1	groidcinematics:treacherous_candle
+1	groidcinematics:veilkeeper
 2	groidcinematics:viewdummy
 1	groidcinematics:voice.azazel.blip
 1	groidcinematics:war_banner
 1	groidcinematics:weaver
 1	groidcinematics:wisp
+1	groidcinematics:zealot
 1	groidcinematics_azazel
 1	groidcinematics_board_feed
 1	groidcinematics_board_gear
@@ -9156,6 +9213,7 @@
 1	halo_cast
 1	halp
 2	halt
+1	halve
 1	hammer
 8	hand
 2	hand me
@@ -9374,7 +9432,7 @@
 6	hidden
 2	hide
 1	hiel
-1	hierophant
+2	hierophant
 1	high
 1	high five
 4	highfive
@@ -9415,6 +9473,18 @@
 1	hollow
 1	holm
 11	holy
+1	holyCult
+2	holycult
+1	holycult_land.png
+2	holycult_mob_
+1	holycult_raid.png
+1	holycult_seraph_gaze_
+1	holycult_shell.png
+1	holycult_veil_down.png
+1	holycult_veil_post.png
+1	holycult_veil_wide.png
+1	holycult_zealot.png
+6	holyhell
 12	home
 3	homie
 2	homingDelay
@@ -9731,7 +9801,7 @@
 2	iam
 1	ice_cream
 1	icecream
-15	id
+17	id
 1	idc
 1	idems
 1	identify that
@@ -10082,7 +10152,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 33	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-28	kill @e[type=!player]
+31	kill @e[type=!player]
 1	kill @e[type=#groidcinematics:dagonzillas]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
@@ -10095,18 +10165,20 @@
 1	kill @e[type=groidcinematics:kept_legionary]
 1	kill @e[type=groidcinematics:occultore]
 1	kill @e[type=groidcinematics:paimon]
+1	kill @e[type=groidcinematics:penitent]
 1	kill @e[type=groidcinematics:scroll_binder]
 4	kill @e[type=groidcinematics:seeker_drone]
-1	kill @e[type=groidcinematics:seeping]
+2	kill @e[type=groidcinematics:seeping]
 4	kill @e[type=groidcinematics:sky_lance]
 1	kill @e[type=groidcinematics:soul_clone]
 4	kill @e[type=groidcinematics:soul_hound]
 1	kill @e[type=groidcinematics:soul_rider]
 1	kill @e[type=groidcinematics:soul_zombie]
 1	kill @e[type=groidcinematics:standard_bearer]
+1	kill @e[type=groidcinematics:veilkeeper]
 1	kill @e[type=groidcinematics:war_banner]
 1	kill @e[type=groidcinematics:weaver]
-3	kill @e[type=groidcinematics:wisp]
+6	kill @e[type=groidcinematics:wisp]
 1	kill @e[type=hadean_breathe:hadean_enforcer]
 5	kill @e[type=husk]
 3	kill @e[type=item]
@@ -11101,9 +11173,6 @@
 1	mrk
 5	ms
 3	msg
-1	msg.groidcinematics.paimon.ash
-1	msg.groidcinematics.paimon.door
-1	msg.groidcinematics.paimon.reborn
 1	much
 2	much appreciated
 1	much respect
@@ -11421,6 +11490,7 @@
 1	no testable sealed piece -> FAIL
 1	no thank you
 1	no thanks
+1	no veil
 1	no voiced stretch (
 1	no wait I mean blue
 1	no whisper-jni.jar / model.bin in 
@@ -11539,6 +11609,7 @@
 1	off_revenge
 12	offer
 1	offer_sub
+4	offering
 1	offf
 1	offhand
 3	oh
@@ -11687,7 +11758,7 @@
 2	p_gate
 2	p_gear
 2	p_take
-3	pack
+4	pack
 1	pack not readable: 
 1	pack space
 1	pack_alpha_
@@ -11706,7 +11777,7 @@
 1	paimon_cleave
 1	paimon_cross
 1	paimon_door
-2	paimon_echo
+3	paimon_echo
 1	paimon_echo_altar.png
 1	paimon_echo_called.png
 1	paimon_echo_close.png
@@ -11821,6 +11892,7 @@
 2	peel
 15	pelvis
 6	pendingDay
+4	penitent
 1	peony
 1	people
 10	percent
@@ -12092,12 +12164,14 @@
 1	ragequit
 1	ragnarok
 1	ragno
+2	raid
 1	raid raiders pillager pillagers
 1	raiders
 5	rain
 1	rainbow
 1	raining
 3	raise_shield
+2	raised
 8	rake
 5	rally
 1	rambling
@@ -12120,7 +12194,7 @@
 3	rattle
 1	ravager
 1	rave
-4	rawtypes
+5	rawtypes
 1	rc_bone
 1	rc_husk
 1	rc_titan
@@ -12192,6 +12266,7 @@
 1	reference swing played 
 2	refill
 1	refill my
+2	reform
 2	refuse
 1	refuse_cool
 1	refuse_fed_up
@@ -12500,6 +12575,7 @@
 1	saber
 1	sabre
 1	sack
+1	sacrifice
 2	sad
 1	safe
 2	salmon
@@ -12604,7 +12680,7 @@
 1	search
 1	search any mob...
 3	sec
-12	second
+14	second
 2	seconds
 3	secret
 1	secrets
@@ -12631,6 +12707,7 @@
 1	sen
 5	send
 1	senf
+5	seraph
 2	seraphic_comet
 1	server
 2	server_scripts
@@ -12680,6 +12757,8 @@
 1	setblock 4 -60 -4 minecraft:barrel{Items:[{Slot:0b,id:\\"minecraft:diamond\\",Count:20b}]}
 1	setblock 4 -60 3 minecraft:chest{Items:[{Slot:0b,id:\\"minecraft:enchanted_book\\",Count:1b,tag:{StoredEnchantments:[{id:\\"minecraft:mending\\",lvl:1s}]}},{Slot:1b,id:\\"minecraft:enchanted_book\\",Count:1b,tag:{StoredEnchantments:[{id:\\"minecraft:unbreaking\\",lvl:3s}]}}]}
 1	setblock 6 -60 5 minecraft:chest{Items:[{Slot:0b,id:\\"minecraft:golden_apple\\",Count:2b}],LootTable:\\"minecraft:chests/simple_dungeon\\"}
+1	setblock 8 -60 -137 minecraft:water
+1	setblock 8 -60 -35 minecraft:water
 1	setblock ~ ~ ~ minecraft:air
 1	setting
 1	settings
@@ -12957,6 +13036,7 @@
 1	spawn_idle
 1	spawnall
 2	spawned
+1	spawnpoint @s 8 -60 -140
 1	spawns
 2	spct
 6	spear
@@ -13196,7 +13276,7 @@
 1	summon dungeonnowloading:fairkeeper_boros 
 1	summon dungeonnowloading:fairkeeper_ouros 
 1	summon eeeabsmobs:immortal 
-2	summon groidcinematics:
+3	summon groidcinematics:
 1	summon groidcinematics:hierophant 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 1	summon groidcinematics:paimon 0.5 -60 12.5 {NoAI:1b,TruePaimon:1b,Rotation:[180f,0f]}
 1	summon groidcinematics:paimon_echo 0.5 -60 12.5 {NoAI:1b,Rotation:[180f,0f]}
@@ -13214,6 +13294,7 @@
 3	summon legendary_monsters:the_obliterator 
 1	summon minecraft:armor_stand 
 1	summon minecraft:blaze 
+1	summon minecraft:cow 
 1	summon minecraft:creeper 12 -60 12 {NoAI:1b}
 1	summon minecraft:creeper ^ ^ ^3 {NoAI:1b}
 1	summon minecraft:ender_dragon 0 90 0
@@ -13286,6 +13367,7 @@
 2	swap_held
 2	swap_none
 1	swap_ok
+1	swarm
 11	sweep
 1	sweep up
 1	sweeping
@@ -13438,10 +13520,12 @@
 1	textures/entities/kaizo_knight_emissive.png
 1	textures/entities/roaring_knight_power_glow.png
 1	textures/entity/
+1	textures/entity/angel.png
 1	textures/entity/azazel_emissive.png
 1	textures/entity/azazel_human_emissive.png
 1	textures/entity/beacon_beam.png
 1	textures/entity/champion_forge_iron.png
+1	textures/entity/cherub.png
 1	textures/entity/creeper/creeper_armor.png
 1	textures/entity/danger_zone.png
 1	textures/entity/effect/crimson_crack.png
@@ -13463,11 +13547,13 @@
 1	textures/entity/helvar_eyes_zombie.png
 1	textures/entity/helvar_flag.png
 1	textures/entity/helvar_flag_glow.png
+1	textures/entity/heretic.png
 2	textures/entity/host/
 1	textures/entity/host/withered_beast.png
 1	textures/entity/host/withered_beast_glow.png
 1	textures/entity/hunt/hunt_alpha.png
 1	textures/entity/hunt/hunt_alpha_glow.png
+1	textures/entity/kamikaze_angel.png
 1	textures/entity/knight_boss
 2	textures/entity/knight_boss.png
 1	textures/entity/knight_boss_emissive.png
@@ -13477,6 +13563,7 @@
 1	textures/entity/realm/coral_bolt_red.png
 1	textures/entity/realm/realm_warden_exhaust_red.png
 2	textures/entity/realm/realm_warden_glow_red.png
+1	textures/entity/revenant.png
 1	textures/entity/royal_wagon/black.png
 2	textures/entity/soul_flame_strike_sigil.png
 1	textures/entity/summon/underworld_knight_summon.png
@@ -13744,7 +13831,7 @@
 1	time set 23990
 6	time set 6000
 41	time set midnight
-31	time set noon
+32	time set noon
 1	timeWithoutTarget
 4	timer
 2	timers
@@ -13757,7 +13844,7 @@
 2	titan_flat
 1	titan_hurt
 3	titans
-5	tithe
+7	tithe
 6	title
 1	tkae
 1	tmrw
@@ -13833,7 +13920,7 @@
 1	tp @e[type=eeeabsmobs:nameless_guardian] 
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
-62	tp @s 
+63	tp @s 
 1	tp @s %.2f %.2f %.2f %.1f 8
 1	tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	tp @s -104 40 24 300 -10
@@ -13857,6 +13944,7 @@
 1	tp @s 0.5 -56.5 3.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
 1	tp @s 0.5 -57 4.5 facing entity 
 1	tp @s 0.5 -57 5.5 facing entity @e[type=groidcinematics:paimon_echo,limit=1] eyes
+1	tp @s 0.5 -57.5 
 1	tp @s 0.5 -57.5 0.5 facing entity 
 2	tp @s 0.5 -58 -2 0 8
 1	tp @s 0.5 -58 24 180 8
@@ -13883,7 +13971,7 @@
 1	tp @s 0.5 -60 0.5 0 -80
 5	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
-41	tp @s 0.5 -60 0.5 0 5
+43	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
 5	tp @s 0.5 -60 0.5 180 10
 1	tp @s 0.5 -60 0.5 180 30
@@ -13934,10 +14022,14 @@
 1	tp @s 30 78 12 facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
 1	tp @s 30.5 -48 14.5 facing 8.5 -59 0.5
 2	tp @s 30.5 -50 0.5 facing 8.5 -58 0.5
+1	tp @s 30.5 -50 20.5
+1	tp @s 30.5 -50 20.5 facing entity @e[type=groidcinematics:lord_of_gehinnom,limit=1] eyes
 1	tp @s 30.5 -57.4 18.5 facing 8.5 -58 0.5
+1	tp @s 31.5 -52 24.5 facing 23.5 -55 15.5
 1	tp @s 34 82 24 facing 0 70 0
 1	tp @s 35.5 -60 0.5 90 0
 1	tp @s 4 -56 4 facing 0.5 -56 12.5
+2	tp @s 44.5 -42 34.5 facing 8.5 -56 0.5
 2	tp @s 45 75 0
 1	tp @s 52.5 -35 0.5 facing 8.5 -58 0.5
 1	tp @s 6.5 -58.6 10.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
@@ -13947,11 +14039,16 @@
 1	tp @s 600 -60 600 0 5
 1	tp @s 7.5 -57 14.5 facing entity 
 1	tp @s 7.5 -58 3 facing entity 
+1	tp @s 8.5 -30 -60.5 facing 8.5 -58 20.5
 1	tp @s 8.5 -36 14.5 facing 8.5 -60 0.5
+1	tp @s 8.5 -50 -150.5 facing 8.5 -58 -110.5
 1	tp @s 8.5 -51 14.5 facing 8.5 -51.5 0.5
 1	tp @s 8.5 -56.5 15.5 facing 8.5 -57 -6.5
 1	tp @s 8.5 -57 9.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
 1	tp @s 8.5 -57.5 4.5 facing entity 
+1	tp @s 8.5 -60 -136.5 0 0
+1	tp @s 8.5 -60 -34.5 0 0
+1	tp @s 8.5 -60 -34.5 facing entity @e[type=groidcinematics:seraph,limit=1] eyes
 1	tp @s ^ ^ ^
 1	tp @s ~ ~ ~ %.1f %.1f
 3	tp @s ~ ~ ~ %.1f %d
@@ -14171,7 +14268,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-27	unchecked
+28	unchecked
 3	uncommon
 1	uncommon_material
 2	undefined
@@ -14246,8 +14343,11 @@
 1	vanishing_curse
 1	var BOSSES = {\\n  'minecraft:wither': 4, // Wither\\n}\\n
 3	vector
-1	veil
+2	veil
+1	veil 
 1	veil.frag
+5	veilkeeper
+2	veils
 1	velocity
 2	verdict
 2	very
@@ -14389,7 +14489,7 @@
 1	wassup
 1	waste of space
 1	wat
-1	watch
+2	watch
 1	watcha
 3	watcher
 1	watcher_enforcer
@@ -14400,6 +14500,7 @@
 4	wave
 1	wave at me
 1	wave hello
+1	wave_level
 1	way
 1	way back
 1	way point
@@ -15323,6 +15424,7 @@
 1	yup
 1	yus
 13	z
+4	zealot
 1	zip it
 20	zombie
 1	zombie zombies skeleton skeletons spider spiders
@@ -15465,8 +15567,6 @@
 1	~66 ~25 ~0
 2	~70 ~20 ~-10
 1	~75 ~40 ~55
-1	§4The walls hold. Go in by the door.
-1	§4The way is sealed. 
 2	«
 1	«[iteml]:(.+?)»
 1	«e:

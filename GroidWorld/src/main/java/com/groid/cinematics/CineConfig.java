@@ -30,9 +30,9 @@ public final class CineConfig {
     public static final ForgeConfigSpec.IntValue FETCHING_COOLDOWN_DAYS, FETCHING_HOUNDS, RIDER_HOUND_SECONDS;
     public static final ForgeConfigSpec.IntValue ENVOY_COOLDOWN_OVERWORLD, ENVOY_COOLDOWN_NETHER, SANCTUM_COOLDOWN, HEAT_KILL, HEAT_STANDARD, RIDER_MIN_HEAT,
             RIDER_COOLDOWN, HOST_COOLDOWN, HEAT_COOL, WISP_STAY, WISP_VISIT;
-    public static final ForgeConfigSpec.BooleanValue HAND_CALLING, PAIMON, CARAVANS, DAWN_BELLS, PILGRIMS, SKY_WHEEL;
+    public static final ForgeConfigSpec.BooleanValue HAND_CALLING, PAIMON, CARAVANS, DAWN_BELLS, PILGRIMS, SKY_WHEEL, HOLY_CULT;
     public static final ForgeConfigSpec.DoubleValue HAND_HARDNESS, HAND_CALLING_CHANCE, CARAVAN_CHANCE, PILGRIM_CHANCE;
-    public static final ForgeConfigSpec.IntValue HAND_CALLING_MAX, HAND_RITE_SECONDS, HAND_CALLING_RADIUS, HAND_CALLING_GROW_SECONDS, HAND_CALLING_GUARDS, PAIMON_STRENGTH, LADDER_CALLED, LADDER_LORD;
+    public static final ForgeConfigSpec.IntValue HAND_CALLING_MAX, HAND_RITE_SECONDS, HAND_CALLING_RADIUS, HAND_CALLING_GROW_SECONDS, HAND_CALLING_GUARDS, PAIMON_STRENGTH, LADDER_CALLED, LADDER_LORD, CULT_RAID_MINUTES;
     public static final ForgeConfigSpec.BooleanValue PALE_ENABLED, PALE_OMEN;
     public static final ForgeConfigSpec.BooleanValue POWER_SCALING;
     public static final ForgeConfigSpec.DoubleValue POWER_REFERENCE, POWER_MAX;
@@ -248,6 +248,9 @@ public final class CineConfig {
         LADDER_CALLED = b.comment("The altar's ladder: how strong a Calling must be when its rite completes to call the Called Thing instead of the Hierophant (docs/AGE_OF_THE_OPEN_HAND.md 9.2).")
                 .defineInRange("ladderCalledThing", 4, 0, 11);
         LADDER_LORD = b.comment("How strong a Calling must be to call the Lord of Gehinnom (below paimonStrength).").defineInRange("ladderLord", 7, 0, 11);
+        HOLY_CULT = b.comment("The cult's HolyHell bodies (needs HolyHell): a veil over each altar held by four Veilkeepers, Zealot packs that drag the land's beasts to the altar, Offering swarms, "
+                + "a Seraph over the nearest village, and raids on players' bases.").define("holyCult", true);
+        CULT_RAID_MINUTES = b.comment("Minutes between an altar's raids on the nearest player base (needs HolyHell).").defineInRange("cultRaidMinutes", 8, 2, 120);
         b.pop();
         b.push("cataclysm");
         IGNIS = b.comment("Ignis: the Rekindling (altar summon), Soulfire (2/3 health), No Quarter (1/3 health), the Extinguished Fire (death).")

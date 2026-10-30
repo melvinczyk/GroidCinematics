@@ -161,8 +161,38 @@ public final class HandVfx {
                 }
                 flat(x, buf.getBuffer(RenderType.eyes(SIGIL)), a.add(0, 0.06, 0), r * (1.4F + p), age * 0.05F, GOLD_R * k, GOLD_G * k, GOLD_B * k);
             }
+            case HandCast.DOME -> dome(x, buf, c, age, p);
             default -> {}
         }
+    }
+
+    /** The veil: faint crimson panels and gold ribs (meridians and rings) that turn slowly; it fades in and out over the ends of its life. */
+    private static void dome(Ctx x, MultiBufferSource buf, HandCast c, float age, float p) {
+        float k = smooth(p / 0.1F) * (1 - smooth((p - 0.9F) / 0.1F));
+        boolean sphere = (c.seed() & 1) != 0;
+        int seg = x.near ? 24 : 12, rings = x.near ? 8 : 4;
+        double r = c.size(), spin = age * 0.004;
+        VertexConsumer v = buf.getBuffer(RenderType.eyes(BEAM));
+        double lo = sphere ? -Math.PI / 2 : 0;
+        for (int j = 0; j < rings; j++) {
+            double t0 = lo + (Math.PI / 2 - lo) * j / rings, t1 = lo + (Math.PI / 2 - lo) * (j + 1) / rings;
+            for (int i = 0; i < seg; i++) {
+                double a0 = spin + Math.PI * 2 * i / seg, a1 = spin + Math.PI * 2 * (i + 1) / seg;
+                Vec3 p00 = onDome(c.a(), r, a0, t0), p10 = onDome(c.a(), r, a1, t0), p11 = onDome(c.a(), r, a1, t1), p01 = onDome(c.a(), r, a0, t1);
+                float pulse = 0.16F + 0.06F * (float) Math.sin(age * 0.15 + i * 0.7 + j);
+                quad2(x, v, p00, p10, p11, p01, CRIMSON_R * k * pulse, CRIMSON_G * k * pulse, CRIMSON_B * k * pulse, 0, 1, 0, 1);
+                if (i % 3 == 0) quad2(x, v, p00, p00.add(p10.subtract(p00).scale(0.08)), p01.add(p11.subtract(p01).scale(0.08)), p01,
+                        GOLD_R * k * 0.7F, GOLD_G * k * 0.7F, GOLD_B * k * 0.7F, 0, 1, 0, 1);              // a meridian
+                if (j % 2 == 0) quad2(x, v, p00, p10, p10.add(p11.subtract(p10).scale(0.08)), p00.add(p01.subtract(p00).scale(0.08)),
+                        GOLD_R * k * 0.5F, GOLD_G * k * 0.5F, GOLD_B * k * 0.5F, 0, 1, 0, 1);              // a ring
+            }
+        }
+        flat(x, buf.getBuffer(RenderType.eyes(SIGIL)), c.a().add(0, 0.08, 0), (float) r * (sphere ? 0.5F : 1.02F), (float) -spin * 3, GOLD_R * k * 0.5F, GOLD_G * k * 0.5F, GOLD_B * k * 0.5F);
+    }
+
+    private static Vec3 onDome(Vec3 c, double r, double ang, double lat) {
+        double h = Math.cos(lat) * r;
+        return c.add(Math.cos(ang) * h, Math.sin(lat) * r, Math.sin(ang) * h);
     }
 
     /** A cut: a crescent of light swept round the centre (a ribbon at chest height), revealed over the first fifth of its life, then gone. */

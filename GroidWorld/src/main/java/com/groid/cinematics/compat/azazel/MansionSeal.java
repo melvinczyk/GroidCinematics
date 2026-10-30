@@ -120,11 +120,7 @@ public final class MansionSeal {
 
     private static void deny(ServerPlayer p, BlockPos at) {
         int left = ApexGate.apexLeft(p);
-        if (left == 0) {                                        // every Apex is down: what still holds the door is Paimon
-            p.displayClientMessage(Component.translatable("msg.groidcinematics.paimon.door").withStyle(net.minecraft.ChatFormatting.DARK_RED), true);
-            PaimonGate.holdDoor(p, at);
-        } else
-            p.displayClientMessage(Component.literal("§4The way is sealed. " + left + " apex " + (left == 1 ? "boss stands" : "bosses stand") + " between you and this place."), true);
+        if (left == 0) PaimonGate.holdDoor(p, at);              // every Apex is down: what still holds the door is Paimon (no words: the door, the sound and the wheel say it)
         ServerLevel l = p.serverLevel();
         l.playSound(null, at, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 1.0F, 0.6F);
         l.sendParticles(p, ParticleTypes.CRIMSON_SPORE, true, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 30, 0.6, 0.8, 0.6, 0.02);
@@ -149,8 +145,7 @@ public final class MansionSeal {
     public static void onBreak(BlockEvent.BreakEvent e) {
         if (exempt(e.getPlayer()) || !(e.getLevel() instanceof ServerLevel l) || sealedAt(l, e.getPos()) == null) return;
         e.setCanceled(true);
-        if (e.getPlayer() instanceof ServerPlayer p)
-            p.displayClientMessage(Component.literal("§4The walls hold. Go in by the door."), true);
+        l.playSound(null, e.getPos(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 0.8F, 0.5F);   // the walls hold; no words
     }
 
     @SubscribeEvent
@@ -172,7 +167,7 @@ public final class MansionSeal {
         if (!(e.getEntity() instanceof ServerPlayer p) || exempt(p) || p.level().dimension() != Level.NETHER) return;
         if (sealedAt(p.serverLevel(), BlockPos.containing(e.getTargetX(), e.getTargetY(), e.getTargetZ())) == null) return;
         e.setCanceled(true);
-        p.displayClientMessage(Component.literal("\u00a74The veil turns you aside. Go in by the door."), true);
+        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 1.0F, 0.6F);   // turned aside; no words
     }
 
     // ------------------------------------------------------------------ nobody inside who may not be: put them back at once, and show the veil

@@ -225,6 +225,12 @@ public class Hierophant extends SpiritcallerEntity implements GeoEntity {
         return sl.getEntitiesOfClass(Player.class, getBoundingBox().inflate(r, 30, r), p -> p.isAlive() && !p.isCreative() && !p.isSpectator());
     }
 
+    /** Its workings strike through armour, as the rest of the cult's do. */
+    private net.minecraft.world.damagesource.DamageSource working() {
+        return new net.minecraft.world.damagesource.DamageSource(level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(com.groid.cinematics.openhand.mob.LadderBoss.WORKING), this);
+    }
+
     private float dmg(double mult) {
         return (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * mult);
     }
@@ -232,7 +238,7 @@ public class Hierophant extends SpiritcallerEntity implements GeoEntity {
     private void strike(ServerLevel sl, Vec3 c, double r, double mult, double up, int fireSeconds) {
         for (Player p : sl.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(c, c).inflate(r, 4, r),
                 p -> p.isAlive() && !p.isCreative() && !p.isSpectator() && p.position().subtract(c).multiply(1, 0, 1).length() <= r)) {
-            p.hurt(damageSources().mobAttack(this), dmg(mult));
+            p.hurt(working(), dmg(mult));
             if (up > 0) p.setDeltaMovement(p.getDeltaMovement().add(0, up, 0));
             p.hurtMarked = true;
             if (fireSeconds > 0) p.setSecondsOnFire(fireSeconds);
@@ -324,7 +330,7 @@ public class Hierophant extends SpiritcallerEntity implements GeoEntity {
             sl.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3.5F, 0.5F);
             HandFx.bell(sl, blockPosition(), 3F, 0.4F);
             for (Player p : players(sl, 7)) {
-                p.hurt(damageSources().mobAttack(this), dmg(1.7));
+                p.hurt(working(), dmg(1.7));
                 Vec3 out = p.position().subtract(c).multiply(1, 0, 1).normalize();
                 p.setDeltaMovement(out.x * 1.4, 0.7, out.z * 1.4);
                 p.hurtMarked = true;

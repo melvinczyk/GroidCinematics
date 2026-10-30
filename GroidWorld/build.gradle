@@ -90,6 +90,8 @@ dependencies {
     implementation fg.deobf("local:mutantmore:${mutantmore_version}")
     // Illage and Spillage: the Spiritcaller the Hierophant is built on (compat/illage; optional at runtime, never class-loaded without it)
     implementation fg.deobf("local:illageandspillagerespillaged:${illage_version}")
+    // HolyHell: the cult's HolyHell bodies are its own mobs, subclassed and recoloured at run time (compat/holyhell; optional at runtime, never class-loaded without it)
+    implementation fg.deobf("local:holyhell:${holyhell_version}")
     // Jaden's Nether Expansion (the Treacherous Candle, the Sanctum) and its API: dev client only, the scene finds the candle by registry name
     // the pack's attribute makers (dev runs only: boss damage tests): Auto Leveling's levels, AttributeSetter's datapack, Apothic Attributes' shred and pierce
     runtimeOnly fg.deobf("local:AutoLeveling:1.20-1.19b")
