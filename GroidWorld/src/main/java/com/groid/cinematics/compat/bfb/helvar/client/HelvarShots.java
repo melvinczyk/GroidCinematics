@@ -62,6 +62,10 @@ public final class HelvarShots {
             HelvarDmgShots.fight();
             return;
         }
+        if (mode.equals("helvarfx")) {
+            HelvarFxShots.fight();
+            return;
+        }
         if (mode.equals("helvarscout")) {
             scout();
             return;
