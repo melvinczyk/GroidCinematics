@@ -33,6 +33,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -68,7 +69,7 @@ import java.util.WeakHashMap;
 public final class Pursuers {
     public static final String TAG = "GroidPursuer", OWNER = "GroidPursuerFor", ALPHA = "GroidAlpha", LEAVING = "GroidPursuerLeaving";
     private static final String NEXT = "GroidHuntNext", LAST_POS = "GroidHuntAt", LAST_DIM = "GroidHuntDim", LOST = "GroidHuntLost", ELSEWHERE = "GroidHuntElsewhere",
-            STEP = "GroidHuntStep", HEARD = "GroidHuntHeard", DEBT = "GroidHuntDebt", BIT = "GroidHuntBit";
+            LEVEL = "LEVEL", STEP = "GroidHuntStep", HEARD = "GroidHuntHeard", DEBT = "GroidHuntDebt", BIT = "GroidHuntBit";
     private static final ResourceLocation ID = new ResourceLocation("legendary_monsters", "annihilation_pursuer");
     private static final ResourceLocation ALPHA_ID = new ResourceLocation(com.groid.cinematics.GroidCinematics.MOD_ID, AnnihilationAlpha.ID);
     private static final ResourceLocation OBLITERATOR = new ResourceLocation("legendary_monsters", "the_obliterator");
@@ -232,7 +233,7 @@ public final class Pursuers {
             if (gone == 1) Wisps.warn(p, Wisps.Kind.HUNT_CROSSING);
             if (gone >= Math.max(3, 13 - 2 * mark) && huntable(p)) {
                 float frac = m.getHealth() / m.getMaxHealth();
-                Mob n = spawn((ServerLevel) p.level(), p, m.getPersistentData().getBoolean(ALPHA), 24, 40);
+                Mob n = spawn((ServerLevel) p.level(), p, m.getPersistentData().getBoolean(ALPHA), 24, 40, m);
                 if (n != null) {
                     rift(ml, m.position());
                     LIVE.remove(m);
@@ -297,6 +298,14 @@ public final class Pursuers {
 
     /** A Pursuer (or, {@code alpha}, the Hunt Alpha) out of a rift {@code near} to {@code far} blocks from {@code p}. Null if no floor was found. */
     public static Mob spawn(ServerLevel level, ServerPlayer p, boolean alpha, double near, double far) {
+        return spawn(level, p, alpha, near, far, null);
+    }
+
+    /**
+     * As above; {@code from} is the hound this one replaces after a crossing: its Auto Leveling level is carried over (set before it joins the world, which
+     * is when Auto Leveling would give it a fresh one, with the new dimension's own bonus added to the pinned level).
+     */
+    static Mob spawn(ServerLevel level, ServerPlayer p, boolean alpha, double near, double far, Mob from) {
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(alpha && ForgeRegistries.ENTITY_TYPES.containsKey(ALPHA_ID) ? ALPHA_ID : ID);
         if (type == null) return null;
         for (int tries = 0; tries < 30; tries++) {
@@ -312,6 +321,7 @@ public final class Pursuers {
             tag.putBoolean(TAG, true);
             tag.putString(OWNER, p.getStringUUID());
             if (alpha) crown(m);
+            if (from != null && from.getPersistentData().contains(LEVEL)) m.getPersistentData().putInt(LEVEL, from.getPersistentData().getInt(LEVEL));
             m.setTarget(p);
             level.addFreshEntity(m);
             LIVE.add(m);
@@ -360,8 +370,6 @@ public final class Pursuers {
         m.getPersistentData().putBoolean(ALPHA, true);
         boost(m);
         m.setHealth(m.getMaxHealth());
-        m.setCustomName(Component.literal("Annihilation Alpha"));
-        m.setCustomNameVisible(true);
         if (m.level() instanceof ServerLevel level) {
             level.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + 1.6, m.getZ(), 50, 0.6, 1.2, 0.6, 0.12);
             level.playSound(null, m.blockPosition(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 0.7F, 1.5F);
@@ -373,6 +381,10 @@ public final class Pursuers {
         float frac = m.getHealth() / m.getMaxHealth();
         AttributeInstance bite = m.getAttribute(Attributes.ATTACK_DAMAGE);
         if (bite != null && bite.getModifier(OLD_BITE_ID) != null) bite.removeModifier(OLD_BITE_ID);
+        if (m.hasCustomName() && "Annihilation Alpha".equals(m.getCustomName().getString())) {          // it wore a nametag once
+            m.setCustomName(null);
+            m.setCustomNameVisible(false);
+        }
         boolean changed = set(m.getAttribute(Attributes.MAX_HEALTH), ALPHA_LIFE);
         set(m.getAttribute(Attributes.MOVEMENT_SPEED), ALPHA_PACE);
         if (changed) m.setHealth(Math.max(1F, m.getMaxHealth() * frac));
@@ -391,6 +403,39 @@ public final class Pursuers {
     /** A plain hound's slash as it deals it before armour: Legendary Monsters' 18, times its configured damage multiplier (the pack's 1.5). */
     static float slash() {
         return (float) (18.0 * net.miauczel.legendary_monsters.config.ModConfig.MOB_CONFIG.AnnihilationPursuerDamageMutliplier.get());
+    }
+
+    /** A hound's live attack damage: the pack's attribute datapack and Auto Leveling are on it, as on every other boss. */
+    static float attack(Mob m) {
+        AttributeInstance a = m.getAttribute(Attributes.ATTACK_DAMAGE);
+        return a == null ? 0F : (float) a.getValue();
+    }
+
+    /**
+     * How many times its fixed numbers (Legendary Monsters' moves are written in code, never read from attack damage) a hound's hit is multiplied: its live
+     * attack damage over a plain slash, so a slash lands for its attack damage and its lesser moves for their share of it, as the other bosses' do.
+     * Never under 1, so a hound the pack has no entry for hits as it did.
+     */
+    static float scale(Mob m) {
+        return Math.max(1F, attack(m) / slash());
+    }
+
+    private static boolean hound(Entity e) {
+        return e instanceof HuntMob || e instanceof Mob m && m.getPersistentData().getBoolean(TAG);
+    }
+
+    /** Whatever a hound (or anything of the Hunt) does to another of them, the Alpha's laser included, does nothing. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onAttack(LivingAttackEvent event) {
+        Entity by = event.getSource().getEntity();
+        if (by != null && hound(by) && hound(event.getEntity())) event.setCanceled(true);
+    }
+
+    /** A hound's blows are its attack damage's, not fixed numbers (the laser takes its own from {@link #attack}). */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onHurtScale(LivingHurtEvent event) {
+        if (event.getEntity().level().isClientSide() || AlphaLaser.laser(event.getSource())) return;
+        if (event.getSource().getEntity() instanceof Mob m && m != event.getEntity() && m.getPersistentData().getBoolean(TAG)) event.setAmount(event.getAmount() * scale(m));
     }
 
     /** Each target's absorption as an Alpha's hit reached it (before the game took the hit off it), and when an Alpha last hit it (game time). */
