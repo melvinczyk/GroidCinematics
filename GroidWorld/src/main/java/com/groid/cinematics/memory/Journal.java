@@ -42,9 +42,7 @@ final class Journal {
     private Journal() {}
 
     private static File file(MinecraftServer server, UUID id) {
-        File dir = server.getWorldPath(LevelResource.ROOT).resolve("groidcinematics/memory").toFile();
-        dir.mkdirs();
-        return new File(dir, id + ".nbt");
+        return server.getWorldPath(LevelResource.ROOT).resolve("groidcinematics/memory/" + id + ".nbt").toFile();
     }
 
     static boolean exists(ServerPlayer p) {
@@ -99,7 +97,9 @@ final class Journal {
         t.putBoolean("unquiet", unquiet);
         t.putBoolean("refund", true);                                 // until the run ends well or is lost fairly, the orb is owed back
         try {
-            NbtIo.writeCompressed(t, file(p.server, p.getUUID()));
+            File f = file(p.server, p.getUUID());
+            f.getParentFile().mkdirs();                                   // only a run makes the folder: a world that never uses one never has it
+            NbtIo.writeCompressed(t, f);
             return true;
         } catch (IOException e) {
             GroidCinematics.LOG.error("[memory] cannot write {}'s journal", p.getGameProfile().getName(), e);

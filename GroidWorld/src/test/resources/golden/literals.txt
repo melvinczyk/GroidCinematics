@@ -5705,6 +5705,7 @@
 1	a thrown trident calls lightning in a storm.
 2	a village
 1	a water creature
+1	a world that never ran a memory has no memory folder
 1	a41f0c7e-3b9d-4e2a-8f61-5c7d2e9b0a33
 1	aNormal
 2	aPosition
@@ -5869,6 +5870,7 @@
 1	alive 
 18	all
 1	all alone
+1	all six orbs are tagged hidden from recipe viewers (JEI, EMI, REI)
 1	all_bosses
 1	allium
 2	along
@@ -6819,7 +6821,7 @@
 3	bye
 2	bye bye
 1	byebye
-1	c
+2	c
 1	c'mon
 1	c:
 3	c_entered
@@ -8518,6 +8520,7 @@
 1	forecast
 4	forest
 2	forever
+1	forge
 3	forget
 1	forget it
 1	forget the place
@@ -9200,12 +9203,12 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-59	groidcinematics
+60	groidcinematics
 1	groidcinematics-bossdamage.json
 1	groidcinematics-damagecaps.json
 1	groidcinematics-moves.json
 1	groidcinematics/memory
-1	groidcinematics/memory/
+2	groidcinematics/memory/
 9	groidcinematics:
 1	groidcinematics:altar_statue
 3	groidcinematics:annihilation_alpha
@@ -9629,6 +9632,7 @@
 1	hi_
 1	hid
 6	hidden
+2	hidden_from_recipe_viewers
 2	hide
 1	hiel
 2	hierophant
@@ -11034,6 +11038,9 @@
 2	members
 7	memory
 1	memory_orb_
+1	memory_orb_artifact
+1	memory_orb_esoteric
+1	memory_orb_heirloom
 1	memory_test
 9	mend
 2	mending
@@ -13953,6 +13960,7 @@
 3	the End
 1	the Hierophant
 1	the Lord of Gehinnom
+1	the Memory dimension is the only trace: it is loaded but empty of players
 4	the Nether
 1	the Obliterator
 4	the Overworld
@@ -13981,6 +13989,7 @@
 2	the model at 
 1	the nether
 1	the old one
+1	the orbs are not in any creative tab
 1	the player is in the memory
 1	the reason i (?:keep playing|play|log on)
 1	the rite was broken
@@ -14554,6 +14563,9 @@
 1	unpin
 6	unquiet
 1	unquiet_orb_
+1	unquiet_orb_artifact
+1	unquiet_orb_esoteric
+1	unquiet_orb_heirloom
 1	unreadable: 
 2	unsave
 1	unseal

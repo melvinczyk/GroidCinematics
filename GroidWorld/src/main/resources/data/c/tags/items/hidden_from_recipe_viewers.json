@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "groidcinematics:memory_orb_artifact",
+    "groidcinematics:memory_orb_heirloom",
+    "groidcinematics:memory_orb_esoteric",
+    "groidcinematics:unquiet_orb_artifact",
+    "groidcinematics:unquiet_orb_heirloom",
+    "groidcinematics:unquiet_orb_esoteric"
+  ]
+}
