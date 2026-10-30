@@ -82,6 +82,10 @@ public final class AutoShot {
             world = "fix_test";
             flat = true;
         }
+        if (MODE.equals("memory")) {         // the memory realm end to end: a flat world of its own
+            world = "memory_test";
+            flat = true;
+        }
         if (MODE.equals("bossreset")) {      // /groid reset on each boss: a flat world of its own
             world = "reset_test";
             flat = true;
@@ -187,6 +191,7 @@ public final class AutoShot {
         if (mc.getSingleplayerServer() == null) return;
         tick++;
         if (tick == 1) {
+            mc.options.pauseOnLostFocus = false;                 // a window that loses focus must not pause the server mid-test
             if (!SHOW_GUI) mc.options.hideGui = true;           // F1 from the start: frames without hotbar and chat (-Pautoshotgui keeps them; a plan may still show it per shot)
             if (!MODE.equals("damageaudit")) plan();           // the audit only needs the world: boss.DamageAudit runs and quits on its own
         }
@@ -331,6 +336,15 @@ public final class AutoShot {
         }
         if (MODE.equals("bossfix")) {
             FixShots.plan();
+            return;
+        }
+        if (MODE.equals("memory")) {
+            MemoryShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
             return;
         }
         if (MODE.equals("bossreset")) {

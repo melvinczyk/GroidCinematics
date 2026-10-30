@@ -1,0 +1,268 @@
+package com.groid.cinematics.memory;
+
+import com.groid.cinematics.GroidCinematics;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * The way into a memory (docs/proposals/MEMORY_REALM.md). One void dimension; each run gets its own {@link Plots plot}, a {@link Arena room}, a
+ * {@link Kit} in place of the player's own gear (kept in the {@link Journal}), and one boss. Win: the boss dies, the gear comes back, the reward is paid.
+ * Lose or leave: the gear comes back, nothing is paid, the orb is gone. Disconnect or crash: the gear comes back and the orb is refunded.
+ */
+public final class MemoryRealm {
+    public static final ResourceKey<Level> DIM = ResourceKey.create(Registries.DIMENSION, GroidCinematics.id("memory"));
+    /** The tag on a memory's boss: no fight, no ledger, no loot ({@code BossRoster.summon}). */
+    public static final String TAG = "groid.memory";
+    private static final UUID BUFF = UUID.fromString("5b2d7f1e-3c40-4a9b-8f6d-1e0a7c9b2d44");
+    private static final int CLEAR_DELAY = 100, LIMIT_TICKS = 20 * 60 * 20;
+    private static final Map<UUID, Run> RUNS = new HashMap<>();
+
+    enum Outcome { WON, LOST, ABANDONED }
+
+    private static final class Run {
+        final UUID player;
+        final int slot;
+        final BlockPos origin;
+        final OrbTier tier;
+        final boolean unquiet;
+        final long start;
+        UUID boss;
+        long endAt = -1;
+        int gone;                                                       // ticks the boss has been missing or dead
+        boolean won;
+
+        Run(UUID player, int slot, BlockPos origin, OrbTier tier, boolean unquiet, long start) {
+            this.player = player;
+            this.slot = slot;
+            this.origin = origin;
+            this.tier = tier;
+            this.unquiet = unquiet;
+            this.start = start;
+        }
+    }
+
+    private MemoryRealm() {}
+
+    public static boolean in(ServerPlayer p) {
+        return RUNS.containsKey(p.getUUID());
+    }
+
+    /** Starts a memory for {@code p}; true when it began (the orb is then spent). */
+    public static boolean enter(ServerPlayer p, OrbTier tier, boolean unquiet) {
+        return enter(p, tier, unquiet, false);
+    }
+
+    /** {@code force}: an operator's command, which ignores the {@link Unlock lock}. */
+    public static boolean enter(ServerPlayer p, OrbTier tier, boolean unquiet, boolean force) {
+        MinecraftServer server = p.server;
+        if (!force && !Unlock.open(server)) return no(p, "The memories do not stir.");
+        if (RUNS.containsKey(p.getUUID()) || p.level().dimension().equals(DIM)) return no(p, "You are already in a memory.");
+        if (Journal.exists(p)) return no(p, "Your last memory has not given you back yet. Log out and in.");
+        ServerLevel mem = server.getLevel(DIM);
+        if (mem == null) return no(p, "The memory realm is not in this world.");
+        MemoryData.Trial trial = MemoryData.trial(tier, p.getRandom());
+        if (trial == null) return no(p, "No memory is ready for this orb.");
+        int slot = Plots.take();
+        if (slot < 0) return no(p, "The memories are all taken. Try again in a moment.");
+        if (!Journal.save(p, tier, unquiet)) {
+            Plots.free(slot);
+            return no(p, "Your gear could not be set aside. Nothing was taken.");
+        }
+        BlockPos o = Plots.origin(slot);
+        GroidCinematics.LOG.info("[memory] {} enters a{} {} memory: {} (plot {})", p.getGameProfile().getName(), unquiet ? "n unquiet" : "", tier.id, trial.boss(), slot);
+        Run run = new Run(p.getUUID(), slot, o, tier, unquiet, server.overworld().getGameTime());
+        try {
+            Journal.strip(p);
+            Arena.build(mem, o);
+            Kit.give(p);
+            p.teleportTo(mem, o.getX() + 0.5, o.getY() + 1, o.getZ() + Arena.R - 4 + 0.5, 180f, 0f);
+            run.boss = spawn(mem, o, trial, unquiet);
+        } catch (RuntimeException e) {
+            GroidCinematics.LOG.error("[memory] the run could not start for {}", p.getGameProfile().getName(), e);
+            RUNS.put(p.getUUID(), run);
+            finish(run, Outcome.LOST, true);                              // the orb is kept: this returns false
+            return no(p, "The memory would not form. Your orb is kept.");
+        }
+        if (run.boss == null) {
+            RUNS.put(p.getUUID(), run);
+            finish(run, Outcome.LOST, true);
+            return no(p, "The memory would not form. Your orb is kept.");
+        }
+        RUNS.put(p.getUUID(), run);
+        p.displayClientMessage(Component.literal(unquiet ? "An unquiet memory." : "A memory."), true);
+        return true;
+    }
+
+    private static boolean no(ServerPlayer p, String why) {
+        p.displayClientMessage(Component.literal(why), true);
+        return false;
+    }
+
+    private static UUID spawn(ServerLevel mem, BlockPos o, MemoryData.Trial trial, boolean unquiet) {
+        var type = ForgeRegistries.ENTITY_TYPES.getValue(trial.boss());
+        Entity e = type == null ? null : type.create(mem);
+        if (e == null) return null;
+        e.moveTo(o.getX() + 0.5, o.getY() + 1, o.getZ() - 8 + 0.5, 0f, 0f);
+        e.addTag(TAG);
+        if (e instanceof Mob m) {
+            m.setPersistenceRequired();
+            m.finalizeSpawn(mem, mem.getCurrentDifficultyAt(o), MobSpawnType.EVENT, null, null);
+            buff(m, Attributes.MAX_HEALTH, trial.health() * (unquiet ? 1.5 : 1.0));
+            buff(m, Attributes.ATTACK_DAMAGE, trial.damage() * (unquiet ? 1.5 : 1.0));
+            m.setHealth(m.getMaxHealth());
+        }
+        mem.addFreshEntity(e);
+        return e.getUUID();
+    }
+
+    private static void buff(Mob m, Attribute a, double mult) {
+        AttributeInstance in = m.getAttribute(a);
+        if (in != null && mult > 1.0) in.addPermanentModifier(new AttributeModifier(BUFF, "memory", mult - 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
+    }
+
+    /** Ends {@code run}: the player's gear back, where they stood, the reward if won, the orb if the run was cut short; the plot cleared and freed. */
+    private static void finish(Run run, Outcome how, boolean teleport) {
+        RUNS.remove(run.player);
+        MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
+        ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(run.player);
+        if (p != null) {
+            if (how != Outcome.ABANDONED) Journal.settle(p);
+            CompoundTag j = Journal.restore(p);
+            if (j != null) {
+                if (teleport) back(p, j);
+                else p.getPersistentData().put(RETURN, j.copy());
+                if (how == Outcome.WON) pay(p, run);
+                else if (how == Outcome.ABANDONED && j.getBoolean("refund")) give(p, Orbs.stack(run.tier, run.unquiet));
+            }
+        }
+        ServerLevel mem = server == null ? null : server.getLevel(DIM);
+        if (mem != null) Arena.clear(mem, run.origin);
+        Plots.free(run.slot);
+    }
+
+    private static final String RETURN = "groid_memory_return";
+
+    private static void back(ServerPlayer p, CompoundTag j) {
+        ServerLevel to = p.server.getLevel(Journal.dim(j));
+        if (to == null) to = p.server.overworld();
+        p.teleportTo(to, j.getDouble("x"), j.getDouble("y"), j.getDouble("z"), j.getFloat("yRot"), j.getFloat("xRot"));
+    }
+
+    private static void pay(ServerPlayer p, Run run) {
+        for (ItemStack s : MemoryData.reward(run.tier, run.unquiet, p.getRandom())) give(p, s);
+        p.displayClientMessage(Component.literal("The memory gives its due."), false);
+    }
+
+    private static void give(ServerPlayer p, ItemStack s) {
+        if (!p.getInventory().add(s)) p.drop(s, false);
+    }
+
+    // ---- the events (MemoryEvents) ----
+
+    static void tick(MinecraftServer server) {
+        if (RUNS.isEmpty()) return;
+        long now = server.overworld().getGameTime();
+        for (Run run : new ArrayList<>(RUNS.values())) {
+            if (run.endAt > 0 && now >= run.endAt) finish(run, run.won ? Outcome.WON : Outcome.LOST, true);
+            else if (run.endAt < 0 && now - run.start > LIMIT_TICKS) lose(run, "The memory fades. Time ran out.");
+            else if (server.getPlayerList().getPlayer(run.player) == null) finish(run, Outcome.ABANDONED, false);
+            else if (run.endAt < 0 && run.boss != null) {
+                // a boss that dies in a way its death event never showed (a custom death, a discard): gone for three seconds is a clear
+                ServerLevel mem = server.getLevel(DIM);
+                Entity b = mem == null ? null : mem.getEntity(run.boss);
+                run.gone = b == null || !b.isAlive() ? run.gone + 1 : 0;
+                if (run.gone >= 60) bossDied(b != null ? b : server.getPlayerList().getPlayer(run.player), run);
+            }
+        }
+    }
+
+    static void bossDied(Entity boss) {
+        for (Run run : new ArrayList<>(RUNS.values())) if (boss.getUUID().equals(run.boss)) bossDied(boss, run);
+    }
+
+    private static void bossDied(Entity any, Run run) {
+        if (run.endAt >= 0) return;
+        MinecraftServer server = any.level().getServer();
+        run.won = true;
+        run.endAt = server.overworld().getGameTime() + CLEAR_DELAY;
+        ServerPlayer p = server.getPlayerList().getPlayer(run.player);
+        if (p != null) p.displayClientMessage(Component.literal("The memory is cleared."), true);
+    }
+
+    /** True if the death was a memory's (cancel it): the run is lost, the player is whole. */
+    static boolean playerDied(ServerPlayer p) {
+        Run run = RUNS.get(p.getUUID());
+        if (run == null) return false;
+        p.setHealth(p.getMaxHealth());
+        lose(run, "The memory fades.");
+        return true;
+    }
+
+    static void lose(Run run, String why) {
+        ServerPlayer p = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayer(run.player);
+        finish(run, Outcome.LOST, true);
+        if (p != null) p.displayClientMessage(Component.literal(why), true);
+    }
+
+    /** Dev test only: forgets the run as a server crash would (no restore, no cleanup); the journal stays on disk for {@link #loggedIn}. */
+    public static void devCrash(ServerPlayer p) {
+        Run run = RUNS.remove(p.getUUID());
+        if (run != null) Plots.free(run.slot);
+    }
+
+    /** Admin: ends the player's memory as lost. */
+    public static boolean leave(ServerPlayer p) {
+        Run run = RUNS.get(p.getUUID());
+        if (run == null) return false;
+        lose(run, "You left the memory.");
+        return true;
+    }
+
+    public static void loggedOut(ServerPlayer p) {
+        Run run = RUNS.get(p.getUUID());
+        if (run != null) finish(run, Outcome.ABANDONED, false);
+    }
+
+    /** At login: a journal left by a crash is put back (the orb refunded); a player left in the Memory dimension is sent out. */
+    public static void loggedIn(ServerPlayer p) {
+        CompoundTag j = Journal.restore(p);
+        if (j != null) {
+            if (j.getBoolean("refund")) {
+                OrbTier t = OrbTier.valueOf(j.getString("tier").toUpperCase());
+                give(p, Orbs.stack(t, j.getBoolean("unquiet")));
+                p.displayClientMessage(Component.literal("Your memory was cut short. The orb is returned."), false);
+            }
+            back(p, j);
+            p.getPersistentData().remove(RETURN);
+        } else if (p.getPersistentData().contains(RETURN)) {
+            back(p, p.getPersistentData().getCompound(RETURN));
+            p.getPersistentData().remove(RETURN);
+        } else if (p.level().dimension().equals(DIM)) {
+            ServerLevel o = p.server.overworld();
+            BlockPos s = o.getSharedSpawnPos();
+            p.teleportTo(o, s.getX() + 0.5, s.getY() + 1, s.getZ() + 0.5, 0f, 0f);
+        }
+    }
+}

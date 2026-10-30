@@ -83,10 +83,11 @@ public final class BossRoster {
 
     /**
      * A mob a player raised with Summoner Scrolls (a Wither from a scroll, say): their ally, not a boss, so it is never a fight, a kill or
-     * the fight HUD. The mod tags every summon, its own and other mods' mobs alike, so this needs nothing of it.
+     * the fight HUD. The mod tags every summon, its own and other mods' mobs alike, so this needs nothing of it. A memory's boss ({@code MemoryRealm.TAG}) is
+     * never a fight either: it is non-canon and leaves no trace in the ledger.
      */
     public static boolean summon(net.minecraft.world.entity.Entity e) {
-        return e.getTags().contains("summonerscrolls.summon");
+        return e.getTags().contains("summonerscrolls.summon") || e.getTags().contains(com.groid.cinematics.memory.MemoryRealm.TAG);
     }
 
     /** 1..5 for a boss, 0 for a miniboss, -1 for anything else (a boss's earlier form included). */

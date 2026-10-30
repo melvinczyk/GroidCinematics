@@ -1,0 +1,34 @@
+package com.groid.cinematics.memory;
+
+import net.minecraft.core.BlockPos;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * A run's plot in the Memory dimension: one run per plot, a grid near the origin (kept near it so distance-scaled mobs stay modest). A plot is free
+ * again as soon as its run ends, and every plot is cleared before it is built on.
+ */
+final class Plots {
+    static final int SPACING = 256, SIDE = 8, Y = 64;
+    private static final Set<Integer> USED = new HashSet<>();
+
+    private Plots() {}
+
+    /** The lowest free slot, or -1 when all {@code SIDE*SIDE} are taken. */
+    static synchronized int take() {
+        for (int i = 0; i < SIDE * SIDE; i++) if (USED.add(i)) return i;
+        return -1;
+    }
+
+    static synchronized void free(int slot) {
+        USED.remove(slot);
+    }
+
+    /** The plot's centre (the arena's floor). */
+    static BlockPos origin(int slot) {
+        int x = (slot % SIDE - SIDE / 2) * SPACING, z = (slot / SIDE - SIDE / 2) * SPACING;
+        return new BlockPos(x, Y, z);
+    }
+}
