@@ -20,6 +20,11 @@ public final class EeeabCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(ImmortalDirector.class);
+        // the Immortal's laser and shuriken are config numbers plus a share of the victim's health; its blows are its attack
+        com.groid.cinematics.boss.BossScale.register("eeeabsmobs:immortal", 0F, (s, b, v, r) ->
+                s.getDirectEntity() instanceof com.eeeab.eeeabsmobs.sever.entity.effect.EntityImmortalLaser
+                        || s.getDirectEntity() instanceof com.eeeab.eeeabsmobs.sever.entity.effect.projectile.EntityImmortalShuriken
+                        ? b instanceof com.eeeab.eeeabsmobs.sever.entity.mob.IMob m ? m.getDamageAmountByTargetHealthPct(v) : 0F : Float.NaN);
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.eeeab.realm.RealmDirector.class);
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.eeeab.realm.RealmFight.class);
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.eeeab.nameless.NamelessDirector.class);

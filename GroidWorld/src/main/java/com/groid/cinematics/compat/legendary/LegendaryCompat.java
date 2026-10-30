@@ -21,6 +21,7 @@ public final class LegendaryCompat {
 
     public static void init(IEventBus modBus) {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.legendary.obliterator.ObliteratorDirector.class);
+        LegendaryScale.register();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.legendary.paladin.PaladinDirector.class);
         com.groid.cinematics.compat.legendary.obliterator.hunt.NullEye.register(modBus);
         com.groid.cinematics.compat.legendary.obliterator.hunt.HuntEntities.init(modBus);

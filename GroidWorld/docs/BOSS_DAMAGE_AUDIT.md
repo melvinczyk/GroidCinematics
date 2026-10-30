@@ -45,11 +45,11 @@ ATK: the hit is attack_damage × a multiplier (it scales). FIXED: a number writt
 | Azazel (human) | 5 | FIXED config 10–30; splash and flying spikes are mob_projectile (get the projectile bonus) | none | **fixed** |
 | Roaring Knight | 5 | FIXED 5–18 (MCreator procedures) | Kaizo: ×3 of those; its spells also × live attack ÷ 20 (0.137.1, `KaizoController.tripleDamage`) | **phase 1 fixed, Kaizo scales** |
 
-## Fully fixed (hit like nothing against scaled players)
+## Fully fixed (hit like nothing against scaled players), before 0.139.0
 
 Tremorzilla, Chesed, Geburah, Malkuth, Paimon, Hadean Enforcer, Possessed Paladin, Ender Dragon, Annihilation Alpha, The Obliterator,
 Azazel human, Roaring Knight, and the Void Worm's bite. Partly fixed: Helvar's moves, Azazel's and the Twisted Warden's own moves,
-Dagonzilla Evolved's beam and grab, Cataclysm's magic projectiles, the EEEAB lasers.
+Dagonzilla Evolved's beam and grab, Cataclysm's magic projectiles, the EEEAB lasers. What is left of this list: below (0.139.0).
 
 ## Note on the old audit run
 
@@ -63,3 +63,33 @@ written against), never under ×1, as `Pursuers.scale` does: Tremorzilla (30), P
 spells (20). The pack's datapack and Auto Leveling now reach them; an Ultra/Evolved attack modifier counts once (Tremorzilla's Ultra-only literal
 bumps on the stomp and the ram were removed). Left as they are: the Ender Dragon (no attack attribute, not levelled; `dragon_damage` config) and
 the Hunt's Sky Lance (a pylon with no attack and no level). Still to do: the other mods' own fixed moves (table above).
+
+## Their own moves, 2026-10-30 (0.139.0)
+
+Rule (the user's): raising a boss's attack damage raises every blow it deals by the same factor. `boss/BossScale` is one hurt-event hook: a
+blow a boss's mod writes as a number lands for that number × live attack ÷ the attack its mod gives it (`DefaultAttributes`), never under ×1.
+The part of a blow that is a share of the victim's max health is kept as written (only the number scales). Projectile-typed blows are left
+(Auto Leveling's projectile bonus already raises them, more per level than attack). Blows of ours that already scale wrap themselves in
+`BossScale.own`. Each compat registers its bosses with what their fixed moves are; the raw amount is taken at LivingAttackEvent (a player's
+blow is scaled by difficulty before LivingHurtEvent). Read from the pack's jars (decompiled, javap for Legendary Monsters):
+
+| Boss | Fixed moves now scaled | Reference attack | How they are told apart |
+|---|---|---|---|
+| Void Worm | bite 8–16 | 5 (its own) | every non-projectile blow (it never reads attack) |
+| Azazel | launch 8, pull 5, wind 5, wheel 4 | 8 (his launch: the mod leaves attack at the game's 2) | every blow but ours (`own`) |
+| Azazel (human) | stomp, scythes, spears, charge 10–30 | 30 (the charge) | every non-projectile blow |
+| Hadean Enforcer | sprint 24, kick 8, uppercut 12, jump 10/14, charge 30 + 10%, spin/barrage 1.5–2 + % | 10 | exact table (number + share) |
+| Twisted Warden | spin 15 + 1.875%, swipe 41.67, ring 22.5/30, sonic shot 5 + 2.5% | 20 | its own type `ydtwo:twisted_warden_attack`, table |
+| Dagonzilla Evolved | grab 5/tick and 60, slam 60, beam 30 (also as our titan_beam), pulses 5/10 | 45 | exact table on mob_attack / titan_beam |
+| Cataclysm's eight | every effect they leave (flame strike, storms, runes, rift, death laser, tongue...) | each one's own | direct entity ≠ boss; the number is the effect's `getDamage()`, the rest a health share; Ignis's bash 4 + 2% |
+| Immortal | laser, shuriken | 12 | direct entity; share from `IMob.getDamageAmountByTargetHealthPct` |
+| Underworld Knight (Helvar) | sword waves | 15 | direct entity `SwordWaveEntity` |
+| Roaring Knight | spells 5–18, both phases (Kaizo's own ×3 stays) | 20 | every blow that is not a mob attack (was Kaizo-only) |
+| The Obliterator | every blow (number × 1.5 + a health share) | 27 (a slash, as its Pursuers) | share noted from `IAnimatedBoss.entityBasedHpDamage` (`compat/legendary/mixin/HpShareMixin`) |
+| Possessed Paladin | 14, 16, 18 × 1.15, some + 3% | 15 | exact table; its damaging blocks (11 × n + min) are left |
+
+Ours: the titans' walking stomps (Tremorzilla 45, Dagonzilla 55/70) and knock-down crush/roar (30, 12) now × `BossScale.of`; Tremorzilla's
+Ultra-only 60 stomp is gone (Ultra's +50% attack is in the factor). Left as they are (the user's call): the Ender Dragon, the Wither and the
+three FD bosses (no attack attribute), and every projectile-typed blow. Too small to bother: the Kraken's trident 5, the Infernal Dragon's 3–4.
+Not verified in game yet: the Legendary Monsters mixin and the Paladin table were read from bytecode; the exact-table bosses fall back to
+"not scaled" if a mod's numbers change.

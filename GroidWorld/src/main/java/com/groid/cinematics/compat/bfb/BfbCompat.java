@@ -14,6 +14,9 @@ public final class BfbCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(HelvarDirector.class);
+        // the Underworld Knight's sword waves are a written number; his blows are his attack, ours (HelvarAttacks) are mob attacks from it
+        com.groid.cinematics.boss.BossScale.register("block_factorys_bosses:underworld_knight", 0F, (s, b, v, r) ->
+                s.getDirectEntity() instanceof net.unusual.block_factorys_bosses.entity.projectile.SwordWaveEntity ? 0F : Float.NaN);
         com.groid.cinematics.gear.armor.power.Powers.register("helvar", new com.groid.cinematics.compat.bfb.helvar.HelvarPower());
         // Sirok's head and Ashlord's armor (both looks share the dragon's power)
         com.groid.cinematics.gear.armor.power.Powers.register("sandworm", new SandwormPower());

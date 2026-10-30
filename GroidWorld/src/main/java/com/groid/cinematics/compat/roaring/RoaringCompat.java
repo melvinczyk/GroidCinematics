@@ -12,6 +12,9 @@ public final class RoaringCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(RoaringDirector.class);
+        // the Knight's spells (5 to 18, its MCreator procedures and our Kaizo ones) are written numbers; its blows are mob attacks from its attack
+        com.groid.cinematics.boss.BossScale.register("roaring:roaring_knight", 0F, (s, b, v, r) ->
+                s.is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK) ? Float.NaN : 0F);
         // the second phase: the Kaizo Knight
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.roaring.kaizo.KaizoController.class);
         com.groid.cinematics.compat.roaring.kaizo.KaizoParticles.register(modBus);

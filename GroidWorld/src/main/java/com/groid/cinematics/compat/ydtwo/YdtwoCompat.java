@@ -22,6 +22,11 @@ public final class YdtwoCompat {
         com.groid.cinematics.gear.armor.power.Powers.register("twisted", new TwistedPower());
         MinecraftForge.EVENT_BUS.register(TwistedDirector.class);
         MinecraftForge.EVENT_BUS.register(TwistedFight.class);
+        // its own moves (spin, swipe, sonic ring, sonic shot) are written numbers on its own damage type; ours (TwistedFight) are mob attacks from its attack
+        net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> own = net.minecraft.resources.ResourceKey.create(
+                net.minecraft.core.registries.Registries.DAMAGE_TYPE, new ResourceLocation("ydtwo", "twisted_warden_attack"));
+        com.groid.cinematics.boss.BossScale.Moves moves = com.groid.cinematics.boss.BossScale.table(15F, 0.01875F, 41.67F, 0F, 22.5F, 0F, 30F, 0F, 5F, 0.025F);
+        com.groid.cinematics.boss.BossScale.register("ydtwo:twisted_warden", 0F, (s, b, v, r) -> s.is(own) ? moves.share(s, b, v, r) : Float.NaN);
         CineCommand.branch(TwistedCommands::register);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> YdtwoCompat::client);
     }

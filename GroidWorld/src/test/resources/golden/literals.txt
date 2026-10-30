@@ -3820,7 +3820,7 @@
 1	RECORDS
 1	REIGN
 1	REIGN 
-2	RETURN
+3	RETURN
 1	RETURNED
 1	RMB
 1	RUSH
@@ -5765,7 +5765,8 @@
 3	alexscaves:tremorzilla_stomp
 1	alexscaves:tremorzilla_stomp_attack
 1	alexscaves:tremorzilla_tail_attack
-1	alexsmobs:void_worm
+1	alexsmobs
+2	alexsmobs:void_worm
 5	alive
 1	alive 
 18	all
@@ -5823,7 +5824,7 @@
 1	ancient_demon_lord
 1	ancient_guardian
 1	ancient_material
-2	ancient_remnant
+3	ancient_remnant
 16	and
 1	and do
 1	and the column will walk until it finds a village.
@@ -6408,7 +6409,7 @@
 1	benstitans:dagonzilla_idle
 1	benstitans:dagonzilla_roar
 2	benstitans:dagonzilla_stomp
-1	benstitans:dagonzillaevolved
+2	benstitans:dagonzillaevolved
 1	berries
 1	berry
 1	berry bushes
@@ -6523,7 +6524,7 @@
 2	block_factorys_bosses:soul_skeleton
 2	block_factorys_bosses:soul_smoke
 1	block_factorys_bosses:soul_trail
-7	block_factorys_bosses:underworld_knight
+8	block_factorys_bosses:underworld_knight
 1	blocking
 9	blocks
 1	blocks drop themselves, not what's in them.
@@ -6849,6 +6850,7 @@
 2	caster
 1	cat
 25	cataclysm
+1	cataclysm:
 2	cataclysm:abyss_blast_only_charge
 3	cataclysm:ancient_remnant
 1	cataclysm:aptrgangr
@@ -7832,7 +7834,7 @@
 1	eeeabsmobs:entity.relic_observer.electric_pulse
 1	eeeabsmobs:guardian_cube|minecraft:copper_block
 1	eeeabsmobs:guardian_laser.shoot
-1	eeeabsmobs:immortal
+2	eeeabsmobs:immortal
 1	eeeabsmobs:immortal_archer
 1	eeeabsmobs:immortal_knight
 1	eeeabsmobs:immortal_mage
@@ -7940,7 +7942,7 @@
 1	ender pearls
 8	ender_dragon
 1	ender_golem
-8	ender_guardian
+9	ender_guardian
 1	ender_pearl
 2	enderguardian
 1	enderite
@@ -8015,6 +8017,7 @@
 1	entity.sandworm.poison_spit
 1	entity/azazel_gold.png
 1	entity/gilded_golem.png
+1	entityBasedHpDamage
 1	entrance
 2	entries
 5	env
@@ -8588,7 +8591,7 @@
 1	getAttributeBonuses
 1	getBeamShootFrom
 1	getCAStacks
-1	getDamage
+2	getDamage
 1	getDimensions
 1	getEntriesFor
 1	getEnvironment
@@ -9264,7 +9267,7 @@
 2	hadean_breathe:flamed_husk
 1	hadean_breathe:hadean_blaster
 1	hadean_breathe:hadean_echo|minecraft:blaze_rod
-6	hadean_breathe:hadean_enforcer
+7	hadean_breathe:hadean_enforcer
 2	hadean_breathe:hadean_smasher
 1	hadean_death
 5	hadean_enforcer
@@ -9895,7 +9898,7 @@
 2	ies
 1	if
 1	ight
-21	ignis
+23	ignis
 3	ignis_berserk
 3	ignis_death
 3	ignis_intro
@@ -10432,7 +10435,7 @@
 3	legacy
 1	legacyTimes
 3	legend
-35	legendary_monsters
+36	legendary_monsters
 1	legendary_monsters:ancient_spike|minecraft:arrow
 14	legendary_monsters:annihilation_laser_charge
 6	legendary_monsters:annihilation_pursuer
@@ -10447,7 +10450,7 @@
 1	legendary_monsters:knights_sword#0
 1	legendary_monsters:knights_sword_blade_half|minecraft:iron_sword
 3	legendary_monsters:ominous_windup
-4	legendary_monsters:posessed_paladin
+5	legendary_monsters:posessed_paladin
 1	legendary_monsters:posessed_paladin_attack
 1	legendary_monsters:posessed_paladin_attack2
 1	legendary_monsters:posessed_paladin_attack3
@@ -10463,7 +10466,7 @@
 1	legendary_monsters:soul_great_sword#0
 1	legendary_monsters:soul_great_sword#1
 6	legendary_monsters:soul_shield_smash
-1	legendary_monsters:the_obliterator
+2	legendary_monsters:the_obliterator
 6	legendary_monsters:the_obliterator_short_roar
 3	legendary_monsters:the_warped_one_roar
 1	legendary_monsters:the_warped_one_stun
@@ -10812,7 +10815,7 @@
 3	mal_helvar
 3	mal_notyou
 3	mal_rise
-20	maledictus
+21	maledictus
 1	maledictus_dead
 1	maledictus_death
 1	maledictus_flat
@@ -11423,6 +11426,7 @@
 1	net.mcreator.roaring.procedures.RoaringKnightMusicHandlerProcedure
 1	net.mcreator.roaring.procedures.RoaringKnightOnEntityTickUpdateProcedure
 1	net.mcreator.roaring.procedures.StarCrystalOnEntityTickUpdateProcedure
+1	net.miauczel.legendary_monsters.entity.AnimatedMonster.OriginClasses.IAnimatedBoss
 1	net.minecraft.client.Minecraft
 1	net.sweenus.simplyswords.api.AwakeningApi
 1	net.sweenus.simplyswords.api.SimplySwordsAPI
@@ -11448,13 +11452,13 @@
 1	netherite monstrosity
 3	netherite_
 1	netherite_ingot
-3	netherite_monstrosity
+4	netherite_monstrosity
 24	netherman
-4	netherman:azazel
+5	netherman:azazel
 2	netherman:azazel_damage
 1	netherman:azazel_damage1
 2	netherman:azazel_damage2
-3	netherman:azazel_human
+4	netherman:azazel_human
 1	netherman:azazel_idle1
 1	netherman:azazel_idle2
 1	netherman:azazel_idle4
@@ -12563,7 +12567,7 @@
 1	roaring:roaring_blade_tool#0
 1	roaring:roaring_blade_tool{roaring_blade_charge_px:40}
 1	roaring:roaring_blade_tool|minecraft:netherite_sword
-3	roaring:roaring_knight
+4	roaring:roaring_knight
 1	roaring:special_effect
 4	roaring_blade
 1	roaring_blade_charge_px
@@ -12744,7 +12748,7 @@
 2	scrollBlacklist
 2	scroll_binder
 1	scum
-16	scylla
+17	scylla
 1	scylla_death
 1	scylla_deep
 1	scylla_flat
@@ -13833,9 +13837,9 @@
 1	the_aether
 1	the_ancient_remnant
 2	the_end
-3	the_harbinger
+4	the_harbinger
 1	the_immortal
-2	the_leviathan
+3	the_leviathan
 2	the_nether
 4	the_obliterator
 1	the_prowler
@@ -14285,6 +14289,7 @@
 2	twisted_vomit
 1	twisted_wake
 5	twisted_warden
+1	twisted_warden_attack
 1	twisted_warden_fight
 6	two
 2	tx
@@ -14362,7 +14367,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-29	unchecked
+30	unchecked
 3	uncommon
 1	uncommon_material
 2	undefined
@@ -15364,8 +15369,8 @@
 1	yass
 4	yaw
 1	yay
-7	ydtwo
-3	ydtwo:twisted_warden
+8	ydtwo
+4	ydtwo:twisted_warden
 4	ydtwo:twisted_warden.mouth_open
 6	ydtwo:twisted_warden.soul_echoes
 8	ydtwo:twisted_warden.soul_whispers
