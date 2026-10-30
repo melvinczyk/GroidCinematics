@@ -539,7 +539,7 @@ public final class DagonAttacks {
             LivingEntity by = p.by.isRemoved() ? null : p.by;
             AABB box = new AABB(c.x - 2.2, c.y - 1, c.z - 2.2, c.x + 2.2, c.y + PILLAR_HEIGHT, c.z + 2.2);
             for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, box, v -> v.isAlive() && !DagonBoss.isDagon(v) && !(v instanceof Player pl && (pl.isCreative() || pl.isSpectator())))) {
-                if (v.hurt(beam(level, by), by == null ? p.dmg : p.dmg * hit(by))) {
+                if (com.groid.cinematics.boss.BossScale.own(() -> v.hurt(beam(level, by), by == null ? p.dmg : p.dmg * hit(by)))) {
                     v.push(0, 1.1, 0);
                     v.hurtMarked = true;
                 }

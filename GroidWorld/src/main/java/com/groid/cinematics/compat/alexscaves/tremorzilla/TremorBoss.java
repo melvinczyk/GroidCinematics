@@ -122,7 +122,7 @@ public final class TremorBoss {
     /** Its titan rules ({@link com.groid.cinematics.core.titan.Titans}): leg hitboxes, its hide (the spines its one soft place), toppling; its footfalls. */
     public static void registerTitan() {
         com.groid.cinematics.core.titan.Titans.register(new com.groid.cinematics.core.titan.Titans.Profile(TremorBoss::isBoss, TremorBoss::scale, 0.31F, 18,
-                e -> e instanceof TremorzillaEntity m && isUltra(m) ? 60 : 45, new ResourceLocation("alexscaves", "tremorzilla_stomp_attack"),
+                e -> 45, new ResourceLocation("alexscaves", "tremorzilla_stomp_attack"),       // Ultra's +50% attack damage is in its scaling (Titans)
                 new ResourceLocation("alexscaves", "tremorzilla_hurt"), new ResourceLocation("alexscaves", "tremorzilla_roar"),
                 e -> e instanceof TremorzillaEntity m && (m.isFiring() || m.getCharge() >= 500),
                 e -> e instanceof TremorzillaEntity m && !m.getPersistentData().contains(HELD) && !m.getPersistentData().contains(ASH_T) && !m.getPersistentData().getBoolean(DYING) && !inScene(m),

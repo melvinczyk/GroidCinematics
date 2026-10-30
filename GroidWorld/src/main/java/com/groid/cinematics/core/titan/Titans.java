@@ -308,7 +308,7 @@ public final class Titans {
         if (last == Integer.MIN_VALUE || last == step || e.walkAnimation.speed() < 0.3F || e.isVisuallySwimming()
                 || (e instanceof Mob m && m.isNoAi()) || !e.onGround() && !e.isInWaterOrBubble()) return;
         AABB foot = legs(e, k, 1F)[(step & 1) == 0 ? 0 : 1];
-        impact(level, e, new Vec3(foot.getCenter().x, e.getY(), foot.getCenter().z), foot.getXsize() * 0.6, (float) p.stompDamage.applyAsDouble(e), 0.7F, sound(p.stompSound));
+        impact(level, e, new Vec3(foot.getCenter().x, e.getY(), foot.getCenter().z), foot.getXsize() * 0.6, (float) p.stompDamage.applyAsDouble(e) * com.groid.cinematics.boss.BossScale.of(e), 0.7F, sound(p.stompSound));
     }
 
     /**
@@ -387,7 +387,7 @@ public final class Titans {
             level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y + 1, c.z, 2, w * 0.2, 0.3, w * 0.2, 0);
             level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.x, c.y + 1, c.z, 20, w * 0.4, 0.5, w * 0.4, 0.05);
             for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(w * 0.5, 4, w * 0.5), v -> v != e && v.isAlive() && profile(v) == null)) {
-                v.hurt(e.damageSources().mobAttack(e), 30F);
+                v.hurt(e.damageSources().mobAttack(e), 30F * com.groid.cinematics.boss.BossScale.of(e));   // its attack over its mod's own
                 Vec3 out = v.position().subtract(c).multiply(1, 0, 1).normalize();
                 v.push(out.x * 1.5, 0.6, out.z * 1.5);
                 v.hurtMarked = true;
@@ -421,7 +421,7 @@ public final class Titans {
         for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, e.getBoundingBox().inflate(reach), v -> v != e && v.isAlive() && profile(v) == null)) {
             double d = Math.sqrt(v.distanceToSqr(e));
             if (d > reach + e.getBbWidth() * 0.5) continue;
-            v.hurt(e.damageSources().mobAttack(e), 12F);
+            v.hurt(e.damageSources().mobAttack(e), 12F * com.groid.cinematics.boss.BossScale.of(e));
             Vec3 out = v.position().subtract(c).multiply(1, 0, 1).normalize();
             v.push(out.x * 2.2, 0.9, out.z * 2.2);
             v.hurtMarked = true;

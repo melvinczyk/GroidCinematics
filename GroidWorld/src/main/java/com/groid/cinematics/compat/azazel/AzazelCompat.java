@@ -11,6 +11,9 @@ public final class AzazelCompat {
 
     public static void init(IEventBus modBus) {
         AzazelFx.ENTITIES.register(modBus);
+        // their own blows are config numbers, never their attack (the mod leaves it at the game's 2): read against their biggest (launch 8, charge 30)
+        com.groid.cinematics.boss.BossScale.register("netherman:azazel", 8F, com.groid.cinematics.boss.BossScale.ALL);
+        com.groid.cinematics.boss.BossScale.register("netherman:azazel_human", 30F, com.groid.cinematics.boss.BossScale.ALL);
         MinecraftForge.EVENT_BUS.register(AzazelDirector.class);
         MinecraftForge.EVENT_BUS.register(AzazelTrueDirector.class);
         MinecraftForge.EVENT_BUS.register(MansionSeal.class);

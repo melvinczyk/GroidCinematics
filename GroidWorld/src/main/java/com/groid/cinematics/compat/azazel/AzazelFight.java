@@ -691,7 +691,7 @@ public final class AzazelFight {
             if (now % 10 == 0) {
                 for (LivingEntity v : near(level, a, z.at, z.r, 1.5)) {
                     v.invulnerableTime = 0;
-                    v.hurt(a.damageSources().mobAttack(a), damage(a, Math.min(2, a.getEntityData().get(AzazelEntity.PHASE_STATE))) * 0.3F);
+                    com.groid.cinematics.boss.BossScale.own(() -> v.hurt(a.damageSources().mobAttack(a), damage(a, Math.min(2, a.getEntityData().get(AzazelEntity.PHASE_STATE))) * 0.3F));
                     v.setSecondsOnFire(2);
                 }
             }
@@ -766,7 +766,7 @@ public final class AzazelFight {
                 Vec3 to = p.position().add(0, p.getBbHeight() * 0.6, 0);
                 if (level.clip(new ClipContext(eye, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, a)).getType() != HitResult.Type.MISS) continue;
                 p.invulnerableTime = 0;
-                p.hurt(a.damageSources().mobAttack(a), p.getMaxHealth() * 0.6F);
+                com.groid.cinematics.boss.BossScale.own(() -> p.hurt(a.damageSources().mobAttack(a), p.getMaxHealth() * 0.6F));     // a share of health, kept
                 p.push(0, 0.6, 0);
                 p.hurtMarked = true;
             }
@@ -999,7 +999,7 @@ public final class AzazelFight {
     static void hit(AzazelEntity a, LivingEntity v, float dmg, Vec3 from, double push, double lift) {
         v.invulnerableTime = 0;
         float before = v.getHealth();
-        boolean hurt = v.hurt(a.damageSources().mobAttack(a), dmg);
+        boolean hurt = com.groid.cinematics.boss.BossScale.own(() -> v.hurt(a.damageSources().mobAttack(a), dmg));    // already its attack's
         if (v instanceof Player) {
             com.groid.cinematics.GroidCinematics.LOG.info("[azazel] hit {}: asked {} dealt {} (hurt={}, armor {})", v.getName().getString(), dmg, before - v.getHealth(), hurt,
                     v.getAttributeValue(Attributes.ARMOR));

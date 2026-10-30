@@ -13,8 +13,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -414,28 +412,11 @@ public final class KaizoController {
         victim.hurtDuration = 0;
     }
 
-    /** Roaring's own attack damage for the Knight: the number its spell damage (5 to 18) was written against. */
-    static final float REF_ATTACK = 20F;
-
-    /**
-     * ...and hurt three times as much. Its spells (written numbers, not its attack) also times its live attack damage (the pack's datapack) over
-     * {@link #REF_ATTACK}, never under once; its own blows already come from attack damage and are only tripled.
-     */
+    /** ...and hurt three times as much (its spells also follow its attack damage in both phases: {@code boss.BossScale}, RoaringCompat). */
     @SubscribeEvent
     public static void tripleDamage(LivingHurtEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide || victim instanceof RoaringKnightEntity || !KaizoPhase.isKaizoDamage(event.getSource(), victim)) return;
-        float scale = 1F;
-        if (!event.getSource().is(DamageTypes.MOB_ATTACK) && knight(event.getSource()) instanceof RoaringKnightEntity k)
-            scale = Math.max(1F, (float) k.getAttributeValue(Attributes.ATTACK_DAMAGE) / REF_ATTACK);
-        event.setAmount(event.getAmount() * 3.0F * scale);
-    }
-
-    /** The Knight behind a blow: the source's owner, or the owner a projectile carries. */
-    private static Entity knight(DamageSource source) {
-        if (source.getEntity() instanceof RoaringKnightEntity k) return k;
-        Entity direct = source.getDirectEntity();
-        if (direct == null || !(direct.level() instanceof ServerLevel level) || !direct.getPersistentData().hasUUID("ownerUUID")) return null;
-        return level.getEntity(direct.getPersistentData().getUUID("ownerUUID"));
+        event.setAmount(event.getAmount() * 3.0F);
     }
 }
