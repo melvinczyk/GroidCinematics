@@ -28,8 +28,7 @@ public final class HelvarFxDraw {
     public static final ResourceLocation SEAL = GroidCinematics.id("textures/fx/helvar_seal.png"), CRACK = GroidCinematics.id("textures/fx/crack.png"),
             BLADE = GroidCinematics.id("textures/fx/soul_blade.png"), FIRE = HadeanFx.FIRE, GLOW = HadeanFx.GLOW, FLARE = HadeanFx.FLARE,
             WHITE = HadeanFx.WHITE;
-    public static final ResourceLocation LIGHT = bfb("light"), IMPACT = bfb("impact"), SOUL_WAVE = bfb("soul_shockwave"), SHOCK = bfb("shockwave"),
-            SHOCK_L = bfb("shockwave_large");
+    public static final ResourceLocation LIGHT = bfb("light"), IMPACT = bfb("impact"), SOUL_WAVE = bfb("soul_shockwave"), SHOCK = bfb("shockwave");
     /** His own sword for the blades and the lance (needs his model: Block Factory's Bosses, and GeckoLib to read it). */
     private static final boolean SWORD = BFB && ModList.get().isLoaded("geckolib");
     public static final ResourceLocation[] FACES = seq("knight/souls_%d", 1, 9), SWOOP = seq("knight/spin_soul_%02d", 1, 32), FLAMES = seq("knight/flame_%02d", 0, 29),
@@ -522,11 +521,12 @@ public final class HelvarFxDraw {
         VertexConsumer g = glow(b);
         Draw.ring(g, ps, o, o.add(0, 0.06, 0), r * 0.82, r, 96, col(BLUE, a * 0.25F), col(HOT, a));
         Draw.ring(g, ps, o, o.add(0, 0.06, 0), r, r + 0.9, 96, col(HOT, a), 0);
-        flat(b, SHOCK_L, ps, o, o.add(0, 0.08, 0), r * 1.15, 0, col(BLUE, 0.6F * a));
+        flat(b, SHOCK, ps, o, o.add(0, 0.08, 0), r * 1.12, 0, col(BLUE, 0.7F * a));
         crest(b, ps, o, o.add(0, 0.02, 0), r, 2.4 * a + 0.3, 0.75F * a, age);
         dome(b, ps, o, o, (worn ? 2.5 : reach * 0.45) * ease(k * 3), 0.6F * a * glare);
-        sprite(b, LIGHT, ps, o, core, (worn ? 2.5F : reach * 1.4F) * (1 - 0.6F * k), 0, col(HOT, a * glare));
-        sprite(b, IMPACT, ps, o, core, (worn ? 3.5F : reach * 1.2F) * ease(k * 2), 0, col(BLUE, a * glare));
+        sprite(b, GLOW, ps, o, core, (worn ? 3F : reach * 0.9F) * (1 - 0.5F * k), 0, col(BLUE, 0.7F * a * glare));
+        sprite(b, LIGHT, ps, o, core, (worn ? 1.6F : 3.2F) * (1 - 0.6F * k), 0, col(HOT, a * glare));
+        sprite(b, IMPACT, ps, o, core, (worn ? 3F : reach * 0.6F) * ease(k * 2), 0, col(BLUE, 0.7F * a * glare));
     }
 
     // ------------------------------------------------------------------ what holds you, and what holds him

@@ -112,7 +112,7 @@ put one out. Nothing in his hall is placed or broken.
 **FX overhaul** (2026-10-29, the user: "the soul coming out of the ground is very bad", "the small soul things after explosions look bad"):
 no drawn tubes or cylinders anywhere in the fight. Pillars, the fissure's eruptions and the meteors' impacts are **flame columns** of the
 Underworld Knight's own flame sprites (crossed sheets in turning rings, `HelvarFxDraw.flameColumn`); blasts throw Block Factory's **soul
-shockwave** dome and its shockwave ring art (`dome`, `SHOCK`, `SHOCK_L`); waves and the nova's edge are a **crest** of the soul shockwave's
+shockwave** dome and its shockwave ring art (`dome`, `SHOCK`); waves and the nova's edge are a **crest** of the soul shockwave's
 bright foot standing round the ring. The soul blades, the Echo's phantom blades, the lance and Judgement are **his own sword**: cut out of
 his model (`tools/gen_helvar_sword.py`, previewed in Blockbench, `geo/fx/helvar_sword.geo.json`, his texture) and drawn additively in
 soul-light (`client/PhantomSword`). **His dead climb out of the floor** (`army/Rising`: the body starts sunk below and is lifted through it;
