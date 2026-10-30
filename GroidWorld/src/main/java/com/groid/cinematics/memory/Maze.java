@@ -290,7 +290,7 @@ public final class Maze {
                     if (x == bx && dy >= 1 && dy <= H && Math.abs(z - cz) <= 1) continue;                 // the door: closeExit
                     put(l, x, y0 + dy, z, shell ? wallAt(x, y0 + dy, z) : air);
                 }
-        put(l, bx + 3, y0 + H, cz, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 4));   // the only light but the torch: a faint glow to walk toward
+        put(l, bx + 3, y0 + H, cz, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 3));   // the only light but the torch: a faint glow to walk toward
     }
 
     /** The exit door: iron bars while the payload is still in the maze, open once it is taken. */

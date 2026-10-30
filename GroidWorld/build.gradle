@@ -104,6 +104,10 @@ dependencies {
     // Jaden's Nether Expansion (the Treacherous Candle, the Sanctum) and its API: dev client only, the scene finds the candle by registry name
     // the pack's attribute makers (dev runs only: the damage audit, /groid boss audit): Auto Leveling's levels, AttributeSetter's datapack, Apothic Attributes' shred and pierce
     // the pack's renderer and dynamic lights (dev client only): the Labyrinth is lit by the player's torch alone, which Sodium Dynamic Lights makes light the world
+    // the Labyrinth's borrowed horrors (memory/Dread: sounds and bodies by registry name; optional, nothing of them is copied): Cave Dweller (MIT), Befall, Goofy Horror Mod
+    runtimeOnly fg.deobf("local:cave_dweller:1.20.1-1.6.4")
+    runtimeOnly fg.deobf("local:befall:1.6.0-forge-1.20.1")
+    runtimeOnly fg.deobf("local:goofy_horror_mod:6.0.0-forge-1.20.1")
     runtimeOnly fg.deobf("local:embeddium:0.3.31+mc1.20.1")
     runtimeOnly fg.deobf("local:sodiumdynamiclights-forge:1.0.10-1.20.1")
     runtimeOnly fg.deobf("local:AutoLeveling:1.20-1.19b")

@@ -277,6 +277,7 @@ final class MemoryShots {
 
     /** Steps through the maze between the hunter and the player. */
     private static double walk(com.groid.cinematics.memory.ShyGuy m, ServerPlayer p) {
+        if (m == null) return 99;
         var mz = lab.maze();
         return mz.distances(mz.cellX(p.getX()), mz.cellZ(p.getZ()))[mz.cellX(m.getX())][mz.cellZ(m.getZ())];
     }
@@ -303,7 +304,7 @@ final class MemoryShots {
             boolean armor = false;
             for (ItemStack s : p.getInventory().armor) armor |= !s.isEmpty();
             check("0 gear: one torch and nothing else (" + stacks + " stacks, armour " + armor + ")", stacks == 1 && has(p, Items.TORCH) && !armor && p.getOffhandItem().isEmpty());
-            check("the player is in the dark: the Darkness effect", p.getEffect(MobEffects.DARKNESS) != null);
+            check("the player can still see a little: no Darkness effect", p.getEffect(MobEffects.DARKNESS) == null);
             check("the maze is whole (every cell reachable)", lab.connected());
             check("there are traps (" + lab.trapCount() + ")", lab.trapCount() >= 26);
             check("the hunter is not out yet", lab.monsterNow() == null);
