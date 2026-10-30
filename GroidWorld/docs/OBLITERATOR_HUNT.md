@@ -35,7 +35,7 @@ keeper and the Obliterator is free: from then on the Hunt runs in **every dimens
 
 **The hound** (one at a time, the Soul Rider's tracking made harder): out of a rift 70-110 blocks off (36-60 if no ground), the player's light dims and a
 toll sounds. Its chunk is ticketed wherever it is (a restart wakes it where it was last; lost for 30 s, another is sent). Beyond 44 blocks it **rift-steps**
-18-26 blocks toward you every 4 s (each Drone second shortens it; past 160 blocks it lands 40-60 off you); within it, its own AI fights. Heard every 10 s from
+18-26 blocks toward you every 5 s (3 s while a Drone tags you; past 160 blocks it lands 40-60 off you), landing under the open sky or in sight of you before any cave pocket; **stuck** (not moved 3 blocks in 8 s, 8+ blocks off) it steps to 8-16 blocks off you where it can see you (0.138.0); within it, its own AI fights. Heard every 10 s from
 its side. **Follows through every world**, the same hound with the same wounds, `max(3, 13 - 2 x Mark)` seconds after the crossing. **Bite unmakes**:
 each bite takes a heart off max health (up to 5) until it is gone. **No sleeping** while it hunts you.
 It **goes** (still, its own teleport clip, state 18, gone 16 ticks later) when your Mark falls to 2 or less, when it has killed you (Mark to 0), when you log
@@ -60,7 +60,7 @@ registered in `HuntEntities`. Alphas of the old kind (a Pursuer tagged `GroidAlp
   (`tools/host_mobs/hunt_alpha.py`, at (0,184) and (50,184)). `-Pautoshot=huntalphahead` films the head through a fight.
 - **Trophy**: `groidcinematics_annihilation_alpha_trophy` (the head, with the hardware but not the collar, which is outside the head's bones).
 - **Look**: 1.35x larger, albino with red eyes and a red eye glow (`tools/host_mobs/hunt_alpha.py`), on `client/AlphaModel`.
-- **Stats**: 1.5x a plain hound's life, harm and pace, counted after the pack's buffs. Life and pace are total multipliers, so they scale whatever the pack
+- **Stats** (0.138.0: **1x**, as a plain hound; the pack's own Alpha entries make it stronger, and its moves run at a Pursuer's pace, `HASTE` 1). Before: 1.5x a plain hound's life, harm and pace, counted after the pack's buffs. Life and pace are total multipliers, so they scale whatever the pack
   stacks on it. A Pursuer's moves are fixed numbers times Legendary Monsters' damage multiplier (they never read its attack damage), so each hit is
   scaled last (`LivingDamageEvent`, lowest priority): a hit a plain hound lands for 60 the Alpha lands for 90, absorption hearts and the server's on-hit
   Harming included (`Pursuers.onDamage`).

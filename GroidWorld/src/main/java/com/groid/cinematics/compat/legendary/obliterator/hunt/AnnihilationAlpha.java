@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
 public class AnnihilationAlpha extends AnnihilationPursuerEntity {
     public static final String ID = "annihilation_alpha";
     /** How much faster than a Pursuer its moves run, and how much shorter its rests are. */
-    public static final float HASTE = 1.5F;
+    public static final float HASTE = 1F;                               // as a Pursuer's (0.138.0): the pack's stats make it stronger
     private static final EntityDataAccessor<Integer> LASER = SynchedEntityData.defineId(AnnihilationAlpha.class, EntityDataSerializers.INT);
     /** Client: ticks the laser has been in its present state, for the pose. */
     public int laserAge;

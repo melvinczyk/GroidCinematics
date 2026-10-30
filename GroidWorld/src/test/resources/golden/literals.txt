@@ -2298,11 +2298,14 @@
 1	GroidHoundEvent
 1	GroidHoundFor
 1	GroidHoundUntil
+1	GroidHuntAnchor
+1	GroidHuntAnchorAt
 1	GroidHuntAt
 1	GroidHuntBit
 1	GroidHuntDebt
 1	GroidHuntDim
 1	GroidHuntElsewhere
+1	GroidHuntHasted
 1	GroidHuntHeard
 1	GroidHuntLost
 1	GroidHuntMark
@@ -5338,6 +5341,7 @@
 1	[hunt] hound out of the world at {}: {}
 1	[hunt] rift-step {} -> {} ({} blocks off)
 1	[hunt] {} sent for {} at {} ({} blocks)
+1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
 1	[lab] shot {}
 1	[note] 
 1	[obl] crystal used on {}: {}
@@ -14270,6 +14274,7 @@
 2	twilight
 2	twilightforest
 1	twilightforest:naga_trophy[rotation=8]
+1	twilightforest:twilight_forest
 2	twin
 2	twirl
 9	twisted
