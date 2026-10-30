@@ -16,6 +16,8 @@ import net.minecraft.world.level.Level;
  * ({@code tools/alpha_pack.py}), as the Pursuer's do.</li>
  * <li>Its moves come {@link #HASTE} times as fast: the ticks of a move run that much quicker, and so do its rests (the cooldowns); the client draws the
  * moves at the same speed ({@code client/AlphaModel}).</li>
+ * <li>It has two melee moves of its own ({@link AlphaChain}): the Pursuer's clips in new orders, a <b>Twin Rend</b> (slash, slash, then the cut) and a
+ * <b>Quake Reap</b> (the stomp combo, then the reaping sweep).</li>
  * <li>It fires an <b>eye laser</b> ({@link AlphaLaser}); {@link #getLaser} is what it is doing (0 nothing, 1 charging, 2 firing) for its pose.</li>
  * </ul>
  */
@@ -27,10 +29,19 @@ public class AnnihilationAlpha extends AnnihilationPursuerEntity {
     /** Client: ticks the laser has been in its present state, for the pose. */
     public int laserAge;
     private int seenLaser;
+    /** Ticks until it may start one of its own chains again. */
+    public int chainCooldown;
     private int owed;
 
     public AnnihilationAlpha(EntityType<? extends AnnihilationAlpha> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        goalSelector.addGoal(1, new AlphaChain(this, 7F, 22, 28, 11, new int[]{8, 5}, new int[]{29, 28}));       // Twin Rend: slash, slash, the cut
+        goalSelector.addGoal(1, new AlphaChain(this, 7F, 18, 34, 9, new int[]{2}, new int[]{46}));                // Quake Reap: the stomp combo, the reaping sweep
     }
 
     @Override
@@ -72,6 +83,7 @@ public class AnnihilationAlpha extends AnnihilationPursuerEntity {
         owed += Math.round((HASTE - 1F) * 100F);
         if (owed < 100) return;
         owed -= 100;
+        if (chainCooldown > 0) chainCooldown--;
         if (teleport_slam_cooldown > 0) teleport_slam_cooldown--;
         if (stomp_combo_cooldown > 0) stomp_combo_cooldown--;
         if (shield_stun_cooldown > 0) shield_stun_cooldown--;
