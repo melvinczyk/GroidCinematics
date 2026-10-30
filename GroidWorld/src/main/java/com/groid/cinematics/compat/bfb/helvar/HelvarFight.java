@@ -161,7 +161,7 @@ public final class HelvarFight {
     private static int move(ServerLevel level, UnderworldKnightEntity h, Fight f, List<ServerPlayer> ps, int life, long now, String force) {
         String m = force != null ? force : pick(level, h, f, life, now);
         if (m == null) return 0;
-        float dmg = HelvarAttacks.damage(life);
+        float dmg = HelvarAttacks.damage(h, life);
         settle(h);
         int took = switch (m) {
             case "candles" -> raiseCandles(level, h, f, ps, now);
@@ -641,8 +641,8 @@ public final class HelvarFight {
             h.yBodyRot = yaw;
             SoulFx.spawn(level, SoulFx.RIFT, h.position(), 18, 1.2F, 1, 0);
             level.playSound(null, at, SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 1.4F, 1.6F);
-            HelvarAttacks.shockwave(level, h, h.position(), HelvarAttacks.damage(ECHO_LIFE) * 0.5F, 5);
-            if (f.comboLeft == 1) HelvarAttacks.blades(level, h, ps, HelvarAttacks.damage(ECHO_LIFE) * 0.8F, 5);
+            HelvarAttacks.shockwave(level, h, h.position(), HelvarAttacks.damage(h, ECHO_LIFE) * 0.5F, 5);
+            if (f.comboLeft == 1) HelvarAttacks.blades(level, h, ps, HelvarAttacks.damage(h, ECHO_LIFE) * 0.8F, 5);
         }
         f.comboLeft--;
         f.comboAt = f.comboLeft > 0 ? now + 15 : -1;
@@ -664,7 +664,7 @@ public final class HelvarFight {
             if (!near.isCreative()) h.setTarget(near);
         }
         level.playSound(null, h.blockPosition(), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1.5F, 1.2F);
-        HelvarAttacks.shockwave(level, h, h.position(), HelvarAttacks.damage(ECHO_LIFE) * 0.6F, 8);
+        HelvarAttacks.shockwave(level, h, h.position(), HelvarAttacks.damage(h, ECHO_LIFE) * 0.6F, 8);
     }
 
     // ------------------------------------------------------------------ the ward
@@ -689,6 +689,22 @@ public final class HelvarFight {
         int kind = life == LORD ? 0 : !f.banners.isEmpty() ? 1 : 2;
         if (f.wardFx == null || f.wardFx.isRemoved()) f.wardFx = SoulFx.follow(level, SoulFx.WARD, h, SoulFx.FOREVER, 1, kind);
         else if (Math.round(f.wardFx.param()) != kind) f.wardFx.setParam(kind);
+    }
+
+    /** Block Factory's own fixed blows (his sword wave's 5, his leap's floor ring's 12) dealt as shares of his attack, as ours are, never under MIN; last, so his level's projectile bonus does not stack on it. */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    public static void modBlow(LivingHurtEvent e) {
+        var src = e.getSource();
+        if (src.getDirectEntity() instanceof net.unusual.block_factorys_bosses.entity.projectile.SwordWaveEntity w && w.getOwner() instanceof UnderworldKnightEntity h) {
+            e.setAmount(Math.max(HelvarAttacks.MIN, HelvarAttacks.base(h) * HelvarAttacks.WAVE_SHARE));
+        } else if (src.getEntity() == null && src.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) && e.getAmount() == 12F) {
+            // the ring is dealt sourceless (in_wall): the nearest Helvar dealt it
+            LivingEntity v = e.getEntity();
+            for (UnderworldKnightEntity h : v.level().getEntitiesOfClass(UnderworldKnightEntity.class, v.getBoundingBox().inflate(16), Entity::isAlive)) {
+                e.setAmount(Math.max(HelvarAttacks.MIN, HelvarAttacks.base(h) * HelvarAttacks.FLOOR_SHARE));
+                return;
+            }
+        }
     }
 
     @SubscribeEvent
@@ -795,10 +811,10 @@ public final class HelvarFight {
                 if (c == null) return false;
                 f.pending.add(new Pending(by.blockPosition().east(2), "kept", now + 20, false, c, null));
             }
-            case "shockwave" -> HelvarAttacks.shockwave(level, h, h.position(), HelvarAttacks.damage(life), 18);
-            case "fissure" -> HelvarAttacks.fissure(level, h, HelvarAttacks.damage(life));
-            case "blades" -> HelvarAttacks.blades(level, h, ps, HelvarAttacks.damage(life) * 0.7F, 3);
-            case "lance" -> HelvarAttacks.lance(level, h, HelvarAttacks.damage(life));
+            case "shockwave" -> HelvarAttacks.shockwave(level, h, h.position(), HelvarAttacks.damage(h, life), 18);
+            case "fissure" -> HelvarAttacks.fissure(level, h, HelvarAttacks.damage(h, life));
+            case "blades" -> HelvarAttacks.blades(level, h, ps, HelvarAttacks.damage(h, life) * 0.7F, 3);
+            case "lance" -> HelvarAttacks.lance(level, h, HelvarAttacks.damage(h, life));
             default -> {
                 f.moveUntil = 0;
                 f.grabAt = f.blinkAt = -1;

@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -35,8 +36,14 @@ import java.util.WeakHashMap;
  * </ul>
  */
 public final class HelvarAttacks {
-    /** What a blow of soul fire takes, before its own weight. */
+    /** What a blow of soul fire takes, before its own weight: this share of his live attack damage (the datapack's and his level's). */
+    static final float SHARE = 0.6F;
+    /** ...or this, should he have no attack damage to read. */
     static final float BASE = 9F;
+    /** Block Factory's own fixed blows made shares of his attack: his sword wave (5) and his leap's ring along the floor (12). */
+    static final float WAVE_SHARE = 0.25F, FLOOR_SHARE = 0.30F;
+    /** No blow of his lands for less than this (players' power scales: anything under it is no blow at all). */
+    static final float MIN = 60F;
 
     private record Task(long at, Runnable run) {}
 
@@ -86,7 +93,7 @@ public final class HelvarAttacks {
         if (now_.equals(was)) return;
         s.body = now_;
         if (!allowed || now < s.nextFollow || ps.isEmpty()) return;
-        float dmg = damage(life);
+        float dmg = damage(h, life);
         boolean fired = false;
         if (life == HelvarFight.LORD && (was.equals("heavy_attack") || was.equals("light_heavy_attack"))) {
             fissure(level, h, dmg);
@@ -104,8 +111,14 @@ public final class HelvarAttacks {
         if (fired) s.nextFollow = now + 160;
     }
 
-    static float damage(int life) {
-        return BASE * (life == HelvarFight.ECHO_LIFE ? 1.35F : life == HelvarFight.UNDEAD ? 1.2F : 1F);
+    static float damage(UnderworldKnightEntity h, int life) {
+        return base(h) * SHARE * (life == HelvarFight.ECHO_LIFE ? 1.35F : life == HelvarFight.UNDEAD ? 1.2F : 1F);
+    }
+
+    /** His attack damage as it stands (0 or less read as {@link #BASE} over {@link #SHARE}, so a blow is BASE). */
+    static float base(UnderworldKnightEntity h) {
+        double ad = h.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        return ad > 1 ? (float) ad : BASE / SHARE;
     }
 
     /** A ring of soul fire rolls out along the floor from {@code at}; it burns what is standing on the floor where it passes (jump it). */
@@ -401,7 +414,7 @@ public final class HelvarAttacks {
     /** One of his blows by soul fire: armour counts; each of his hazards strikes through the last one's grace. */
     private static void hurt(UnderworldKnightEntity h, LivingEntity v, float dmg, Vec3 from, double push, double lift) {
         v.invulnerableTime = 0;
-        if (!v.hurt(h.damageSources().mobAttack(h), dmg)) return;
+        if (!v.hurt(h.damageSources().mobAttack(h), Math.max(MIN, dmg))) return;
         Vec3 away = v.position().subtract(from).multiply(1, 0, 1);
         away = away.lengthSqr() < 1e-4 ? Vec3.ZERO : away.normalize().scale(push);
         v.push(away.x, lift, away.z);

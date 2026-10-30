@@ -87,6 +87,7 @@ public final class AutoShot {
             flat = true;
         }
         if (MODE.equals("bossresetstruct")) world = "reset_real";   // the bosses that come in a structure: a normal world, the structures placed whole
+        if (MODE.equals("helvardmg")) world = "helvar_dmg";   // Helvar's damage: a normal world, his Underworld Arena placed whole
         if (MODE.equals("armorpowers") || MODE.equals("weapons") || MODE.equals("solo") || MODE.equals("trophies")
                 || MODE.equals("trophystats") || MODE.equals("projector")) {     // the armor powers and boss weapons: a flat world of their own
             world = "power_test";
