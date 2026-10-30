@@ -1,6 +1,6 @@
 # The Ender Dragon (remade)
 
-Package `com.groid.cinematics.dragon` (base mod, no boss mod needed), config `minecraft.dragon` / `dragon_health` / `dragon_damage` /
+Package `com.groid.cinematics.dragon` (base mod, no boss mod needed), config `minecraft.dragon` / `dragon_damage` /
 `dragon_wake_range`, damage cap `ender_dragon` (220 a blow, 320 a second). Branch `claude/dragon-overhaul`. Wordless: no dialogue, no
 on-screen text; the Wisp's own lines about the Dragon are untouched. Ender Trigon (in the pack) was the reference for the method and is
 to be removed from the pack once this ships.
@@ -106,9 +106,10 @@ damage: in the first real fight nobody found the sigils, the crystals could not 
 
 ## Its numbers (the first real fight, 2026-10-29)
 
-`DragonBrain.ownStats`, every second: `dragon_health`, no armor, no modifiers and no beneficial effects. The pack's boss layers (Auto
-Leveling, AttributeSetter, Multiplayer Boss Fight, the permanent Resistance III and Regeneration II) had made it a 120,000 hp wall;
-`BossFix` (fixstats, auto, an abandoned fight's restore) leaves the dragon to it. bbv's heal (20 hp a second after 3 s untouched) is gone.
+The pack's numbers, as every other boss (0.137.2): AttributeSetter, Auto Leveling's level and the permanent Resistance III and
+Regeneration II, put on by `BossFix` the tick after it comes (the crystals, a summoner scroll or `/summon`) and healed to full. Before,
+`DragonBrain.ownStats` stripped them every second to `dragon_health` (4000) and fixstats skipped it, so each new dragon had to be fixed by
+hand. bbv's heal (20 hp a second after 3 s untouched) is gone.
 Every part takes a blow as the head does (the game cuts the rest to a quarter), every blow lands (no half-second immunity; the damage cap
 still holds it to 320 a second), and the parts reach the ground (`DragonParts`: before, they floated 5 blocks up, out of reach of a
 sword). Its parts never break blocks. Walking 3 s without getting anywhere (boxed in by pillars), it leaps to its target. The log keeps

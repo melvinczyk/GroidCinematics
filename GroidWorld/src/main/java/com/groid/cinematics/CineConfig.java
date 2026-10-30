@@ -72,7 +72,6 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_HARD;
     public static final ForgeConfigSpec.BooleanValue DRAGON;
-    public static final ForgeConfigSpec.DoubleValue DRAGON_HEALTH;
     public static final ForgeConfigSpec.DoubleValue DRAGON_DAMAGE;
     public static final ForgeConfigSpec.DoubleValue DRAGON_WAKE_RANGE;
     public static final ForgeConfigSpec.DoubleValue AZAZEL_WARD;
@@ -313,7 +312,6 @@ public final class CineConfig {
         DRAGON = b.comment("The Ender Dragon remade: the bbv dragon's body and animations, asleep on the portal until a player comes near (the Waking),",
                         "then its own moves (dives, breath, stomps, meteors, latching onto pillars), warded crystals opened at the pillars' sigils, and crystals that regrow. Off: the vanilla fight.")
                 .define("dragon", true);
-        DRAGON_HEALTH = b.comment("The dragon's health.").defineInRange("dragon_health", 4000.0, 200.0, 1.0E6);
         DRAGON_DAMAGE = b.comment("Every dragon move's damage is multiplied by this.").defineInRange("dragon_damage", 1.0, 0.05, 50.0);
         DRAGON_WAKE_RANGE = b.comment("How near a player must come to the sleeping dragon to wake it, in blocks.").defineInRange("dragon_wake_range", 20.0, 6.0, 80.0);
         b.pop();

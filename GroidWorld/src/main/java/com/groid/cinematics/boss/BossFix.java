@@ -87,13 +87,6 @@ public final class BossFix {
         float before = e.getMaxHealth(), hp = e.getHealth();
         boolean[] lv = {false};
         List<String> fx = new ArrayList<>();
-        if (e instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon d && com.groid.cinematics.dragon.DragonBrain.of(d) != null) {
-            BossFights.quietly(() -> {                                                                 // the remade dragon's numbers are its own
-                com.groid.cinematics.dragon.DragonBrain.of(d).ownStats();
-                if (heal == Heal.FULL) e.setHealth(e.getMaxHealth());
-            });
-            return new Result(before, e.getMaxHealth(), false, fx);
-        }
         BossFights.quietly(() -> {
             BossStats.reapply(e);                                                                      // AttributeSetter's values, Auto Leveling's bonus
             if (!e.getType().is(BossRoster.MINIBOSSES)) lv[0] = level(e);
@@ -222,7 +215,8 @@ public final class BossFix {
     public static void join(EntityJoinLevelEvent ev) {
         if (!(ev.getLevel() instanceof ServerLevel level) || !(ev.getEntity() instanceof LivingEntity e) || !BossRoster.tracked(e.getType())) return;
         if (e.getType().is(BossRoster.RESETTERS)) WATCH.add(e);
-        if (!ev.loadedFromDisk() && !BossRoster.summon(e)) FRESH.put(e, Heal.FULL);                  // just summoned: healed on the next tick, this boss only
+        // just summoned: healed on the next tick, this boss only (the dragon by any way it comes: the crystals, a scroll, /summon; it otherwise wakes at 4000)
+        if (!ev.loadedFromDisk() && (!BossRoster.summon(e) || e.getType() == net.minecraft.world.entity.EntityType.ENDER_DRAGON)) FRESH.put(e, Heal.FULL);
         State st = State.of(level.getServer());
         if (!st.auto || e.getPersistentData().getInt(STAMP) == st.epoch) return;
         FRESH.putIfAbsent(e, Heal.RATIO);                                                             // a boss loading mid-fight keeps what was taken off it

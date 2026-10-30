@@ -4423,7 +4423,6 @@
 1	The curse is gone. Only the man is left. Orion, the last faithful knight.
 1	The curse is slipping. I think Orion is nearly free.
 1	The damage that stands for 100% of a real hit in the numbers written into the moves (they were written for a hit of about 8). Raise it and every move gets weaker for everyone, lower it and stronger.
-1	The dragon's health.
 1	The dragon. Done. I'd say 'that's the end' but I'll be tactful.
 1	The drummer keeps them brave. Make him stop.
 1	The drums will be beaten at dusk
@@ -7704,7 +7703,6 @@
 1	dragon_fight_
 1	dragon_fight_hitboxes.png
 4	dragon_fly
-1	dragon_health
 1	dragon_move_
 1	dragon_react_
 1	dragon_ritual_
