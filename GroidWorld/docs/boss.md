@@ -59,6 +59,8 @@ The mod's Chariot prays while his statues are killed, so the fight was only that
   Earthquake, the spear and the Edict lane are exact lanes (`AzazelEdicts.onSegment`); Wing Cleave's fan counts the body's width; Wing Gale 14 as drawn;
   Wing Wake's ring runs at 1.45 a tick (Paimon's ring draws it); Gilded Rain lands when its comet does (30). Apotheosis's 60% of max health is magic, so
   armour no longer takes it back to a scratch. Mirror Chariots are the Chariot's size (3 x 4.5).
+  With BossScale (0.139.0+, `netherman:azazel` ALL at 8) his melee arrives already multiplied: `AzazelDamage.onHurt` divides that back out
+  (0.141.0), and our own strikes run inside `BossScale.own`, so nothing of his is scaled twice.
 - **On Paimon's meshes** (`AzazelPaimonFx`): the Chariot casts Paimon's ported workings' shapes (blades, sun, pillar, crescent, beams, impacts with their
   camera shake), drawn in Azazel's gold because the caster is not Paimon (`PaimonEntropyRenderer.gold`, `attack.frag` `vGem 2`). Only with GeckoLib
   (`WopBoot.active`); without it the floor warnings and every hit are the same. Redrawn: Wheel Rush (a gold trail, its impact), Wing Cleave (his crescent),
