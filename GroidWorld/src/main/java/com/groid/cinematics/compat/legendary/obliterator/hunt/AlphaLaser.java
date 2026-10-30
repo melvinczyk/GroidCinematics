@@ -38,6 +38,8 @@ public final class AlphaLaser {
     public static final int NEAR = 6, FAR = 40, CHARGE = 24, FIRE = 24, PULSE = 4, COOL_MIN = 100, COOL_MAX = 160;
     /** Its charge sound runs 2.14 s and builds to its end: played this much faster it ends as the charge does (2.14 / 1.8 = 1.19 s = CHARGE ticks). */
     public static final float CHARGE_PITCH = 1.8F;
+    /** The share of its target's armour (and toughness) the laser goes through. */
+    public static final float PIERCE = 0.5F;
     public static final float HARM = 0.3F, TURN_CHARGE = 12F, TURN_FIRE = 5F;
     /** Between its eyes: this high on the Alpha as drawn (its model, scaled) and this far in front of its middle. */
     public static final double EYE_Y = 6.15, EYE_FORWARD = 0.75;
