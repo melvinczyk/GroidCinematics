@@ -5,7 +5,7 @@ uniform vec4 uOrigin[32],uU[32],uV[32],uW[32],uParams[32],uExtra[32];
 out vec2 vUv;out vec3 vWorld,vLocal,vNormal,vLocalNormal;
 flat out vec4 vParams,vExtra;flat out float vSeed;flat out int vKind,vMove,vGem;
 void main(){
- int i=gl_InstanceID;vKind=int(uOrigin[i].w+.5);vMove=int(uV[i].w+.5);vGem=vMove>=64?1:0;vMove-=vGem*64;vSeed=uU[i].w;vParams=uParams[i];vExtra=uExtra[i];
+ int i=gl_InstanceID;vKind=int(uOrigin[i].w+.5);vMove=int(uV[i].w+.5);vGem=vMove>=128?2:vMove>=64?1:0;vMove-=vGem*64;vSeed=uU[i].w;vParams=uParams[i];vExtra=uExtra[i];
  vec3 p=aPosition;float t=vParams.x*.05,seed=fract(vSeed*.01373);
  // Real cylindrical mantle: the disturbance runs along an actual curved surface.
  if(vKind==2||vKind==5||vKind==9||vKind==8||vKind==17||vKind==18){

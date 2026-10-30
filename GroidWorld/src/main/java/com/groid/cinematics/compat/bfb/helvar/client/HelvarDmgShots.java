@@ -63,7 +63,8 @@ final class HelvarDmgShots {
     static final class Packs {
         @SubscribeEvent
         public static void onFinders(net.minecraftforge.event.AddPackFindersEvent event) {
-            if (!ON || event.getPackType() != net.minecraft.server.packs.PackType.SERVER_DATA) return;
+            // also for the Chariot's attacks (azazelfx: AzazelShots), so their logged damage is the pack's
+            if (!(ON || "azazelfx".equals(AutoShot.mode())) || event.getPackType() != net.minecraft.server.packs.PackType.SERVER_DATA) return;
             for (String z : new String[]{"Boss Base Armor.zip", "Nether Attributes.zip", "Auto Leveling.zip"}) {
                 java.io.File file = new java.io.File(PACKS + z);
                 var pack = net.minecraft.server.packs.repository.Pack.readMetaAndCreate("helvardmg/" + z, net.minecraft.network.chat.Component.literal(z), true,

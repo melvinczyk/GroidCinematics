@@ -18,6 +18,7 @@ public final class AzazelCompat {
         MinecraftForge.EVENT_BUS.register(AzazelTrueDirector.class);
         MinecraftForge.EVENT_BUS.register(MansionSeal.class);
         MinecraftForge.EVENT_BUS.register(AzazelFight.class);
+        MinecraftForge.EVENT_BUS.register(AzazelDamage.class);
         MinecraftForge.EVENT_BUS.register(AzazelTrial.class);
         MinecraftForge.EVENT_BUS.register(AzazelWrath.class);
         modBus.addListener((net.minecraftforge.event.entity.EntityAttributeCreationEvent e) -> e.put(AzazelFx.MIRROR.get(), com.benji.netherman.entity.AzazelEntity.createAttributes().build()));

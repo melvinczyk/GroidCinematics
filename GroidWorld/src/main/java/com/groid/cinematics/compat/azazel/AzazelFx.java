@@ -48,7 +48,7 @@ public class AzazelFx extends Entity {
             .sized(0.6F, 1.8F).noSave().clientTrackingRange(10).build("groidcinematics:gem_copy"));
     /** One of his Mirror Chariots, from the Mask Falls ({@link MirrorChariot}). */
     public static final RegistryObject<EntityType<MirrorChariot>> MIRROR = ENTITIES.register("mirror_chariot", () -> EntityType.Builder.<MirrorChariot>of(MirrorChariot::new, MobCategory.MONSTER)
-            .sized(2.4F, 4.2F).noSave().fireImmune().clientTrackingRange(10).build("groidcinematics:mirror_chariot"));
+            .sized(3.0F, 4.5F).noSave().fireImmune().clientTrackingRange(10).build("groidcinematics:mirror_chariot"));
 
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(AzazelFx.class, EntityDataSerializers.INT),
             FROM = SynchedEntityData.defineId(AzazelFx.class, EntityDataSerializers.INT), TO = SynchedEntityData.defineId(AzazelFx.class, EntityDataSerializers.INT),
