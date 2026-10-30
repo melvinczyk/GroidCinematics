@@ -11,7 +11,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Arrow;
@@ -30,16 +31,18 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * <b>The Labyrinth</b>: a maze in total darkness, the player with nothing but one torch, and the Shy Guy hunting them: it knows where they are the whole time. They must find the
- * payload, carry it to the exit and not be caught. The walls shift while they run, hidden traps wait in the cells, and the torch burns out. One run of it; {@link MemoryRealm} owns
- * the player's gear and the plot, this owns what happens in the maze.
+ * <b>The Labyrinth</b>: a maze in total darkness, the player with nothing but one torch, and the Shy Guys roaming its halls looking for them: they do not know where the player is.
+ * They must find the goal, carry it to the exit and not be caught. The walls shift while they run, hidden traps wait in the cells, the torch burns out, and the longer they take the
+ * more hunters wake. One run of it; {@link MemoryRealm} owns the player's gear and the plot, this owns what happens in the maze.
  * <ul>
- * <li><b>The hunter:</b> released after 15 seconds, it follows the shortest way through the maze to the player's cell (recomputed as the walls move) and stalks at {@link #STALK} blocks
- *     a second; near, or once the payload is taken, it chases faster with a scream. It never loses them. A touch is death: the run is lost.</li>
- * <li><b>The walls:</b> every half minute a few passages close and a few open elsewhere (never one that would cut a cell off, nor one beside the player or the hunter).
- *     Taking the payload shortens it.</li>
- * <li><b>The traps:</b> a draft that snuffs the torch, a bell that tells the hunter where you are, cobwebs, a dart.</li>
- * <li><b>The torch:</b> a light that follows the player and burns down; when it goes, nothing is lit.</li>
+ * <li><b>The hunters:</b> the first wakes at 15 seconds and another every {@link #WAKE} seconds after (up to {@link #MAX}). Each roams from one place in the maze to the next at
+ *     {@link #STALK} blocks a second. It notices the player by <em>hearing</em> (a few cells, fewer when sneaking, more when sprinting) or by <em>seeing the torch</em> down a straight,
+ *     open corridor; then it chases faster with a scream until it loses them for a while, when it searches where it last knew them. Loud things (the bell trap, the goat, taking the goal,
+ *     the decoy) send the hunters that hear them to the place. A touch is death: the run is lost.</li>
+ * <li><b>The goal</b> is a random Minecraft thing ({@link Goal}): a pig on a leash, a heavy block that slows, a goat that screams, or a relic. Taking it opens the exit.</li>
+ * <li><b>The walls:</b> every half minute a few passages close and a few open elsewhere (never one that would cut a cell off, nor one beside the player or a hunter).</li>
+ * <li><b>The traps:</b> a draft that snuffs the torch, a bell, cobwebs, a dart, blinding dust, spikes, a drop, a decoy cry.</li>
+ * <li><b>The torch:</b> a faint light that follows the player and burns down; when it goes, nothing is lit.</li>
  * </ul>
  */
 public final class Labyrinth {
@@ -47,25 +50,50 @@ public final class Labyrinth {
 
     public enum Trap { SNUFF, ALARM, WEB, DART, BLIND, SPIKES, DROP, DECOY }
 
+    /** What is to be carried out: only Minecraft's own things. */
+    public enum Goal {
+        PIG(true, "You take the pig by its leash."), SLAB(false, "It is heavy. Everything is slow now."), GOAT(true, "The goat is leashed. It will scream."), RELIC(false, "You have it.");
+        final boolean animal;
+        final String said;
+
+        Goal(boolean animal, String said) {
+            this.animal = animal;
+            this.said = said;
+        }
+    }
+
+    /** Tests: the goal of the next labyrinth, or null for a random one. */
+    public static Goal forceGoal;
+
     public static final SoundEvent CRY = ev("shy_guy.cry"), SCREAM = ev("shy_guy.scream"), SPAWN = ev("shy_guy.spawn"), TRIGGER = ev("shy_guy.trigger"), KILL = ev("shy_guy.kill");
-    public static final double STALK = 3.2, CHASE = 4.6;
+    public static final double STALK = 2.8, SEARCH = 3.8, CHASE = 4.6;
+    public static final int MAX = 4, WAKE = 100;
     private static final int SPAWN_DELAY = 20 * 15, BURN = 20 * 60 * 5, FIRST_SHIFT = 20 * 20, CATCH_DELAY = 8;
-    private static final String TORCH_TAG = "groid_torch";
+    private static final float DEEP = 0.6f;                              // the hunters' voices, pitched down
+    private static final String GOAL_TAG = "groid_goal", TORCH_TAG = "groid_torch";
+
+    /** One hunter: 0 roaming, 1 searching a place it heard or last knew, 2 chasing the player it has noticed. */
+    private static final class Hunter {
+        UUID id;
+        Vec3 waypoint, lastPos;
+        int state, tx = -1, ty = -1, lostFor, nextCry, nextScream, stuck, stuckAgain, mapX = -1, mapY = -1, mapShift = -1;
+        int[][] map;
+    }
 
     private final ServerLevel level;
     private final Maze maze;
     private final RandomSource rnd;
     private final boolean unquiet;
+    private final Goal goal;
     private final int startX, startY, payX, payY;
     private final List<int[]> traps = new ArrayList<>();               // x, y, Trap ordinal, done (0/1)
     private final List<BlockPos> webs = new ArrayList<>();
     private final List<Integer> webUntil = new ArrayList<>();
-    private UUID payload, monster;
+    private final List<Hunter> hunters = new ArrayList<>();
+    private UUID goalEntity;
     private BlockPos light, payLight;
-    private int age, burn, nextShift = FIRST_SHIFT, nextCry, nextScream, alertUntil, caught = -1, shifts, triggered;
-    private boolean carrying, torchOut;
-    private Vec3 waypoint;
-    private int lastCx = -1, lastCy = -1;
+    private int age, burn, nextShift = FIRST_SHIFT, nextHunter = SPAWN_DELAY, nextBleat, caught = -1, shifts, triggered;
+    private boolean carrying, torchOut, torchLit;
 
     private static SoundEvent ev(String name) {
         return SoundEvent.createVariableRangeEvent(GroidCinematics.id(name));
@@ -93,7 +121,9 @@ public final class Labyrinth {
         payX = bx;
         payY = by;
         burn = unquiet ? BURN * 4 / 5 : BURN;
-        placePayload();
+        goal = forceGoal != null ? forceGoal : Goal.values()[rnd.nextInt(Goal.values().length)];
+        GroidCinematics.LOG.info("[memory] labyrinth goal: {}", goal);
+        placeGoal();
         int count = 26 + (unquiet ? 10 : 0);
         for (int tries = 0; traps.size() < count && tries < 500; tries++) {
             int x = rnd.nextInt(Maze.N), y = rnd.nextInt(Maze.N);
@@ -102,21 +132,45 @@ public final class Labyrinth {
             for (int[] t : traps) taken |= t[0] == x && t[1] == y;
             if (!taken) traps.add(new int[]{x, y, rnd.nextInt(Trap.values().length), 0});
         }
-        nextCry = 20 * 8;
     }
 
-    private void placePayload() {
+    private ItemStack goalStack() {
+        ItemStack st = new ItemStack(goal == Goal.SLAB ? Items.OBSIDIAN : Items.ECHO_SHARD);
+        st.setHoverName(Component.literal(goal == Goal.SLAB ? "Heavy Block" : "Relic").withStyle(net.minecraft.ChatFormatting.WHITE));
+        st.getOrCreateTag().putBoolean(GOAL_TAG, true);
+        return st;
+    }
+
+    private static boolean isGoal(ItemStack st) {
+        return st.hasTag() && st.getTag().getBoolean(GOAL_TAG);
+    }
+
+    /** Puts the goal where it lies at the start (and again if it is ever lost). */
+    private void placeGoal() {
         double x = maze.cx(payX), z = maze.cz(payY);
-        ItemEntity it = new ItemEntity(level, x, maze.floorY() + 1.2, z, new ItemStack(Orbs.PAYLOAD.get()));
-        it.setUnlimitedLifetime();
-        it.setPickUpDelay(0);
-        it.setInvulnerable(true);
-        it.setGlowingTag(true);
-        it.setDeltaMovement(Vec3.ZERO);
-        level.addFreshEntity(it);
-        payload = it.getUUID();
+        if (goal.animal) {
+            Mob a = (goal == Goal.PIG ? EntityType.PIG : EntityType.GOAT).create(level);
+            if (a == null) return;
+            a.moveTo(x, maze.floorY() + 1, z, rnd.nextFloat() * 360f, 0f);
+            a.setPersistenceRequired();
+            a.setInvulnerable(true);
+            a.setNoAi(true);
+            a.addTag(MemoryRealm.TAG);
+            a.setCustomName(Component.literal(goal == Goal.PIG ? "Pig" : "Goat"));
+            level.addFreshEntity(a);
+            goalEntity = a.getUUID();
+        } else {
+            ItemEntity it = new ItemEntity(level, x, maze.floorY() + 1.2, z, goalStack());
+            it.setUnlimitedLifetime();
+            it.setPickUpDelay(0);
+            it.setInvulnerable(true);
+            it.setDeltaMovement(Vec3.ZERO);
+            it.addTag(MemoryRealm.TAG);
+            level.addFreshEntity(it);
+            goalEntity = it.getUUID();
+        }
         payLight = BlockPos.containing(x, maze.floorY() + Maze.H, z);
-        level.setBlock(payLight, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, 3), 2 | 16);
+        level.setBlock(payLight, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, 2), 2 | 16);
     }
 
     // ---- what the run asks ----
@@ -142,9 +196,23 @@ public final class Labyrinth {
         return false;
     }
 
-    private static boolean hasPayload(ServerPlayer p) {
-        for (ItemStack s : p.getInventory().items) if (s.is(Orbs.PAYLOAD.get())) return true;
+    private static boolean hasGoalItem(ServerPlayer p) {
+        for (ItemStack st : p.getInventory().items) if (isGoal(st)) return true;
+        for (ItemStack st : p.getInventory().offhand) if (isGoal(st)) return true;
         return false;
+    }
+
+    private Mob animal() {
+        return goalEntity == null ? null : level.getEntity(goalEntity) instanceof Mob a && a.isAlive() ? a : null;
+    }
+
+    /** Is the goal in the player's keeping right now? */
+    private boolean holding(ServerPlayer p) {
+        if (goal.animal) {
+            Mob a = animal();
+            return a != null && a.getLeashHolder() == p;
+        }
+        return hasGoalItem(p);
     }
 
     /** Removes everything of the maze (its light blocks, webs, hunter, payload) and the maze itself. */
@@ -152,8 +220,8 @@ public final class Labyrinth {
         Arena.clearBox(level, maze.bounds());
     }
 
-    private ShyGuy hunter() {
-        return monster == null ? null : level.getEntity(monster) instanceof ShyGuy s && s.isAlive() ? s : null;
+    private ShyGuy body(Hunter h) {
+        return level.getEntity(h.id) instanceof ShyGuy s && s.isAlive() ? s : null;
     }
 
     // ---- each tick ----
@@ -163,7 +231,7 @@ public final class Labyrinth {
     public Result tick(ServerPlayer p) {
         age++;
         torch(p);
-        payload(p);
+        goal(p);
         webs();
         if (caught >= 0) {
             if (--caught == 0) {
@@ -175,12 +243,13 @@ public final class Labyrinth {
         shifts(p);
         traps(p);
         hunt(p);
-        if (carrying && maze.inExit(p.getX()) && Math.abs(p.getZ() - maze.cz(maze.exitRow())) < 3) return Result.WON;
+        if (carrying && holding(p) && maze.inExit(p.getX()) && Math.abs(p.getZ() - maze.cz(maze.exitRow())) < 3) return Result.WON;
         return null;
     }
 
     private void torch(ServerPlayer p) {
         boolean lit = burn > 0 && hasTorch(p);
+        torchLit = lit;
         if (burn > 0 && hasTorch(p)) {
             burn--;
             if (burn == 20 * 30) p.displayClientMessage(Component.literal("The torch is low."), true);
@@ -189,6 +258,7 @@ public final class Labyrinth {
                 for (ItemStack s : p.getInventory().items) if (s.hasTag() && s.getTag().getBoolean(TORCH_TAG)) s.setCount(0);
                 level.playSound(null, p.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.0f, 0.6f);
                 lit = false;
+                torchLit = false;
             }
         }
         BlockPos head = p.blockPosition().above();
@@ -207,20 +277,58 @@ public final class Labyrinth {
         }
     }
 
-    private void payload(ServerPlayer p) {
-        if (carrying) return;
-        if (hasPayload(p)) {
-            carrying = true;
-            maze.closeExit(level, false);
-            if (payLight != null && level.getBlockState(payLight).is(Blocks.LIGHT)) level.setBlock(payLight, Blocks.AIR.defaultBlockState(), 2 | 16);
-            level.playSound(null, p.blockPosition(), TRIGGER, SoundSource.HOSTILE, 4.0f, 1.0f);
-            ShyGuy m = hunter();
-            if (m != null) level.playSound(null, m.blockPosition(), SCREAM, SoundSource.HOSTILE, 8.0f, 0.9f);
-            nextShift = Math.min(nextShift, age + 20 * 6);
-            p.displayClientMessage(Component.literal("Something heard that. The exit is open."), true);
+    private void goal(ServerPlayer p) {
+        if (goal.animal) {
+            Mob a = animal();
+            if (a == null) {
+                placeGoal();
+                return;
+            }
+            if (a.getLeashHolder() == null && a.distanceToSqr(p) < 9) {
+                a.setLeashedTo(p, true);
+                a.setNoAi(false);
+            }
+            if (a.getLeashHolder() == p) {
+                if (!carrying) took(p);
+                if (a.distanceToSqr(p) > 49) a.teleportTo(p.getX(), p.getY(), p.getZ());              // the leash never breaks
+                if (goal == Goal.GOAT && age >= nextBleat) {
+                    level.playSound(null, a.blockPosition(), SoundEvents.GOAT_SCREAMING_AMBIENT, SoundSource.HOSTILE, 2.5f, 1.0f);
+                    noise(maze.cellX(a.getX()), maze.cellZ(a.getZ()), 14);
+                    nextBleat = age + 20 * (10 + rnd.nextInt(8));
+                }
+            }
             return;
         }
-        if (level.getEntity(payload) == null || !level.getEntity(payload).isAlive()) placePayload();       // never lost: a dropped or despawned payload comes back where it began
+        boolean has = hasGoalItem(p);
+        if (has && !carrying) took(p);
+        if (has && goal == Goal.SLAB) p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1, false, false, false));
+        if (!has && age % 20 == 0 && level.getEntitiesOfClass(ItemEntity.class, maze.bounds(), e -> isGoal(e.getItem())).isEmpty()) placeGoal();       // never lost
+    }
+
+    /** The goal is taken: the exit opens, and everything that hears it comes to where the player stands. */
+    private void took(ServerPlayer p) {
+        carrying = true;
+        maze.closeExit(level, false);
+        if (payLight != null && level.getBlockState(payLight).is(Blocks.LIGHT)) level.setBlock(payLight, Blocks.AIR.defaultBlockState(), 2 | 16);
+        level.playSound(null, p.blockPosition(), TRIGGER, SoundSource.HOSTILE, 2.5f, DEEP + 0.1f);
+        nextShift = Math.min(nextShift, age + 20 * 6);
+        nextBleat = age + 20 * 6;
+        noise(maze.cellX(p.getX()), maze.cellZ(p.getZ()), 99);
+        p.displayClientMessage(Component.literal(goal.said + " Something heard that. The exit is open."), true);
+    }
+
+    /** A sound at cell {@code (cx, cy)}: every hunter within {@code range} steps that is not already on the player's trail goes to look. */
+    private void noise(int cx, int cy, int range) {
+        int[][] d = maze.distances(cx, cy);
+        for (Hunter h : hunters) {
+            ShyGuy m = body(h);
+            if (m == null || h.state == 2) continue;
+            int steps = d[maze.cellX(m.getX())][maze.cellZ(m.getZ())];
+            if (steps < 0 || steps > range) continue;
+            h.state = 1;
+            h.tx = cx;
+            h.ty = cy;
+        }
     }
 
     private void webs() {
@@ -239,17 +347,18 @@ public final class Labyrinth {
         Set<Long> avoid = new HashSet<>();
         int pcx = maze.cellX(p.getX()), pcy = maze.cellZ(p.getZ());
         for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) avoid.add(Maze.key(pcx + dx, pcy + dy));
-        ShyGuy m = hunter();
-        if (m != null) {
+        for (Hunter h : hunters) {
+            ShyGuy m = body(h);
+            if (m == null) continue;
             int mcx = maze.cellX(m.getX()), mcy = maze.cellZ(m.getZ());
             for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) avoid.add(Maze.key(mcx + dx, mcy + dy));
-            if (waypoint != null) avoid.add(Maze.key(maze.cellX(waypoint.x), maze.cellZ(waypoint.z)));
+            if (h.waypoint != null) avoid.add(Maze.key(maze.cellX(h.waypoint.x), maze.cellZ(h.waypoint.z)));
         }
         maze.shift(level, rnd, carrying ? 3 : 2, avoid);
         shifts++;
         for (BlockPos at : maze.moved) level.playSound(null, at, SoundEvents.DEEPSLATE_BRICKS_BREAK, SoundSource.BLOCKS, 3.0f, 0.5f);
         if (!maze.moved.isEmpty()) level.playSound(null, p.blockPosition(), SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 1.0f, 0.4f);
-        waypoint = null;
+        for (Hunter h : hunters) h.waypoint = null;
     }
 
     private void traps(ServerPlayer p) {
@@ -270,10 +379,8 @@ public final class Labyrinth {
                 p.displayClientMessage(Component.literal("A cold draft."), true);
             }
             case ALARM -> {
-                level.playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 4.0f, 0.5f);
-                alertUntil = age + 20 * 12;
-                ShyGuy m = hunter();
-                if (m != null) level.playSound(null, m.blockPosition(), SCREAM, SoundSource.HOSTILE, 8.0f, 1.0f);
+                level.playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 1.5f, 0.5f);
+                noise(cx, cy, 99);
             }
             case WEB -> {
                 BlockPos at = p.blockPosition();
@@ -311,11 +418,14 @@ public final class Labyrinth {
                 p.displayClientMessage(Component.literal("Spikes."), true);
             }
             case DROP -> {                                                 // the floor gives way: you land in another cell, away from the hunter
-                ShyGuy m = hunter();
-                int hx = m == null ? -1 : maze.cellX(m.getX()), hy = m == null ? -1 : maze.cellZ(m.getZ());
                 for (int tries = 0; tries < 60; tries++) {
                     int x = rnd.nextInt(Maze.N), y = rnd.nextInt(Maze.N);
-                    if (Math.abs(x - cx) + Math.abs(y - cy) < 4 || (m != null && Math.abs(x - hx) + Math.abs(y - hy) < 4)) continue;
+                    boolean near = Math.abs(x - cx) + Math.abs(y - cy) < 4;
+                    for (Hunter h : hunters) {
+                        ShyGuy m = body(h);
+                        if (m != null && Math.abs(x - maze.cellX(m.getX())) + Math.abs(y - maze.cellZ(m.getZ())) < 4) near = true;
+                    }
+                    if (near) continue;
                     p.teleportTo(maze.cx(x), maze.floorY() + 1, maze.cz(y));
                     break;
                 }
@@ -324,119 +434,193 @@ public final class Labyrinth {
             }
             case DECOY -> {                                                // the hunter's cry, from the wrong place
                 int x = rnd.nextInt(Maze.N), y = rnd.nextInt(Maze.N);
-                level.playSound(null, BlockPos.containing(maze.cx(x), maze.floorY() + 2, maze.cz(y)), SCREAM, SoundSource.HOSTILE, 8.0f, 1.1f);
+                level.playSound(null, BlockPos.containing(maze.cx(x), maze.floorY() + 2, maze.cz(y)), SCREAM, SoundSource.HOSTILE, 3.0f, DEEP);
+                noise(x, y, 12);
                 level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 2.0f, 0.8f);
             }
         }
     }
 
     private void hunt(ServerPlayer p) {
-        ShyGuy m = hunter();
-        if (m == null) {
-            if (age < SPAWN_DELAY) return;
-            m = spawn();
-            if (m == null) return;
+        int pcx = maze.cellX(p.getX()), pcy = maze.cellZ(p.getZ());
+        int[][] walk = maze.distances(pcx, pcy);
+        hunters.removeIf(h -> body(h) == null);
+        if (age >= nextHunter && hunters.size() < MAX) {
+            Hunter h = spawn(walk);
+            if (h != null) {
+                if (!hunters.isEmpty()) p.displayClientMessage(Component.literal("Another one wakes."), true);
+                hunters.add(h);
+            }
+            nextHunter = age + 20 * (unquiet ? WAKE * 4 / 5 : WAKE);
         }
-        int pcx = maze.cellX(p.getX()), pcy = maze.cellZ(p.getZ()), mcx = maze.cellX(m.getX()), mcy = maze.cellZ(m.getZ());
-        int[][] walk = maze.distances(pcx, pcy);                      // steps through the maze, not as the crow flies
-        int near = walk[mcx][mcy] < 0 ? 99 : walk[mcx][mcy];
-        boolean chasing = carrying || age < alertUntil || near <= 6;
-        if (chasing && m.mode() != 2) {
-            m.mode(2);
-            level.playSound(null, m.blockPosition(), SCREAM, SoundSource.HOSTILE, 8.0f, 1.0f);
-            nextScream = age + 20 * 14;
-        } else if (!chasing && m.mode() != 1) m.mode(1);
-        if (chasing && age >= nextScream) {
-            level.playSound(null, m.blockPosition(), SCREAM, SoundSource.HOSTILE, 8.0f, 0.95f + rnd.nextFloat() * 0.1f);
-            nextScream = age + 20 * (10 + rnd.nextInt(8));
+        for (Hunter h : new ArrayList<>(hunters)) {
+            ShyGuy m = body(h);
+            if (m != null) step(h, m, p, walk, pcx, pcy);
         }
-        if (!chasing && age >= nextCry) {
-            level.playSound(null, m.blockPosition(), CRY, SoundSource.HOSTILE, 6.0f, 0.9f + rnd.nextFloat() * 0.2f);
-            nextCry = age + 20 * (12 + rnd.nextInt(14));
+    }
+
+    private void step(Hunter h, ShyGuy m, ServerPlayer p, int[][] walk, int pcx, int pcy) {
+        int mcx = maze.cellX(m.getX()), mcy = maze.cellZ(m.getZ());
+        int steps = walk[mcx][mcy] < 0 ? 99 : walk[mcx][mcy];
+        // it does not know where the player is: it hears them close by (less when sneaking, more when sprinting) or sees their torch down a straight open corridor
+        int hear = p.isShiftKeyDown() ? 2 : p.isSprinting() ? 6 : 4;
+        boolean spots = steps <= hear || torchLit && steps <= 10 && straight(mcx, mcy, pcx, pcy);
+        if (spots) {
+            if (h.state != 2) {
+                level.playSound(null, m.blockPosition(), SCREAM, SoundSource.HOSTILE, 3.0f, DEEP);
+                h.nextScream = age + 20 * 14;
+            }
+            h.state = 2;
+            h.lostFor = 0;
+            h.tx = pcx;
+            h.ty = pcy;
+        } else if (h.state == 2 && ++h.lostFor > 20 * 8) h.state = 1;                    // lost them: it searches where it last knew them
+        boolean atTarget = mcx == h.tx && mcy == h.ty;
+        if (atTarget && !spots && (h.state != 0 || h.tx < 0) || h.tx < 0) {
+            h.state = 0;
+            roamTarget(h, mcx, mcy, pcx, pcy);
+        }
+        if (h.map == null || h.mapX != h.tx || h.mapY != h.ty || h.mapShift != shifts) {
+            h.map = maze.distances(h.tx, h.ty);
+            h.mapX = h.tx;
+            h.mapY = h.ty;
+            h.mapShift = shifts;
         }
         // where to: the player themselves once in their cell; otherwise down the walk to the next cell, keeping to the corridor's middle lane so it never clips a corner
-        if (mcx == pcx && mcy == pcy) waypoint = new Vec3(p.getX(), m.getY(), p.getZ());
+        if (mcx == h.tx && mcy == h.ty) h.waypoint = spots ? new Vec3(p.getX(), m.getY(), p.getZ()) : new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));
         else {
-            int nx = mcx, ny = mcy, best = walk[mcx][mcy];
+            int nx = mcx, ny = mcy, best = h.map[mcx][mcy] < 0 ? Integer.MAX_VALUE : h.map[mcx][mcy];
             for (int d = 0; d < 4; d++) {
                 int tx = mcx + DX4[d], ty = mcy + DY4[d];
-                if (tx >= 0 && ty >= 0 && tx < Maze.N && ty < Maze.N && maze.open(mcx, mcy, d) && walk[tx][ty] >= 0 && walk[tx][ty] < best) {
-                    best = walk[tx][ty];
+                if (tx >= 0 && ty >= 0 && tx < Maze.N && ty < Maze.N && maze.open(mcx, mcy, d) && h.map[tx][ty] >= 0 && h.map[tx][ty] < best) {
+                    best = h.map[tx][ty];
                     nx = tx;
                     ny = ty;
                 }
             }
             double lane = nx != mcx ? Math.abs(m.getZ() - maze.cz(mcy)) : Math.abs(m.getX() - maze.cx(mcx));
-            if (nx == mcx && ny == mcy || lane > 0.25) waypoint = new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));
-            else waypoint = new Vec3(maze.cx(nx), m.getY(), maze.cz(ny));
+            if (nx == mcx && ny == mcy || lane > 0.25) h.waypoint = new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));
+            else h.waypoint = new Vec3(maze.cx(nx), m.getY(), maze.cz(ny));
         }
-        unstick(m, mcx, mcy);
-        double speed = (chasing ? CHASE : STALK) * (1.0 + age / (20.0 * 60.0) * 0.02) * (carrying ? 1.2 : 1.0) * (age < alertUntil ? 1.15 : 1.0) * (unquiet ? 1.15 : 1.0);
-        m.go(waypoint, speed);
+        unstick(h, m, mcx, mcy);
+        m.mode(h.state == 2 ? 2 : 1);
+        if (h.state == 2 && age >= h.nextScream) {
+            level.playSound(null, m.blockPosition(), SCREAM, SoundSource.HOSTILE, 3.0f, DEEP + rnd.nextFloat() * 0.05f);
+            h.nextScream = age + 20 * (10 + rnd.nextInt(8));
+        }
+        if (h.state == 0 && age >= h.nextCry) {
+            level.playSound(null, m.blockPosition(), CRY, SoundSource.HOSTILE, 2.0f, DEEP + rnd.nextFloat() * 0.08f);
+            h.nextCry = age + 20 * (14 + rnd.nextInt(16));
+        }
+        double speed = (h.state == 2 ? CHASE : h.state == 1 ? SEARCH : STALK) * (1.0 + age / (20.0 * 60.0) * 0.02) * (unquiet ? 1.15 : 1.0);
+        m.go(h.waypoint, speed);
         double dx = m.getX() - p.getX(), dz = m.getZ() - p.getZ();
         if (dx * dx + dz * dz < 1.7 * 1.7 && Math.abs(m.getY() - p.getY()) < 3.5) caught(p, m);
     }
 
+    /** A clear corridor from one cell to another in a straight line (same row or column)? */
+    private boolean straight(int ax, int ay, int bx, int by) {
+        if (ax != bx && ay != by) return false;
+        int d = ax != bx ? (bx > ax ? 0 : 2) : (by > ay ? 1 : 3);
+        int x = ax, y = ay;
+        while (x != bx || y != by) {
+            if (!maze.open(x, y, d)) return false;
+            x += DX4[d];
+            y += DY4[d];
+        }
+        return true;
+    }
+
+    /** A new place to roam to: mostly anywhere, now and then somewhere near the player (it does not know where they are, but it hunts these halls). */
+    private void roamTarget(Hunter h, int mcx, int mcy, int pcx, int pcy) {
+        for (int tries = 0; tries < 40; tries++) {
+            int x, y;
+            if (rnd.nextInt(10) < 3) {
+                x = Math.max(0, Math.min(Maze.N - 1, pcx + rnd.nextInt(11) - 5));
+                y = Math.max(0, Math.min(Maze.N - 1, pcy + rnd.nextInt(11) - 5));
+            } else {
+                x = rnd.nextInt(Maze.N);
+                y = rnd.nextInt(Maze.N);
+            }
+            if (Math.abs(x - mcx) + Math.abs(y - mcy) < 5) continue;
+            h.tx = x;
+            h.ty = y;
+            return;
+        }
+        h.tx = rnd.nextInt(Maze.N);
+        h.ty = rnd.nextInt(Maze.N);
+    }
+
     private static final int[] DX4 = {1, 0, -1, 0}, DY4 = {0, 1, 0, -1};
-    private Vec3 lastPos;
-    private int stuck, stuckAgain;
 
     /** It cannot be held up: if it has hardly moved for half a second it is put back on its cell's centre, and if that does not free it, on the next cell's. */
-    private void unstick(ShyGuy m, int mcx, int mcy) {
-        if (lastPos != null && m.mode() != 0 && Math.hypot(m.getX() - lastPos.x, m.getZ() - lastPos.z) < STALK / 20.0 * 0.25) stuck++;
+    private void unstick(Hunter h, ShyGuy m, int mcx, int mcy) {
+        if (h.lastPos != null && Math.hypot(m.getX() - h.lastPos.x, m.getZ() - h.lastPos.z) < STALK / 20.0 * 0.25) h.stuck++;
         else {
-            stuck = 0;
-            if (lastPos != null) stuckAgain = Math.max(0, stuckAgain - 1);
+            h.stuck = 0;
+            if (h.lastPos != null) h.stuckAgain = Math.max(0, h.stuckAgain - 1);
         }
-        lastPos = m.position();
-        if (stuck < 10) return;
-        stuck = 0;
-        stuckAgain++;
-        Vec3 to = stuckAgain >= 3 && waypoint != null ? waypoint : new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));
+        h.lastPos = m.position();
+        if (h.stuck < 10) return;
+        h.stuck = 0;
+        h.stuckAgain++;
+        Vec3 to = h.stuckAgain >= 3 && h.waypoint != null ? h.waypoint : new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));
         m.setPos(to.x, m.getY(), to.z);
-        lastPos = m.position();
+        h.lastPos = m.position();
     }
 
     private void caught(ServerPlayer p, ShyGuy m) {
         caught = CATCH_DELAY;
         m.go(null, 0);
         m.mode(2);
-        level.playSound(null, p.blockPosition(), KILL, SoundSource.HOSTILE, 4.0f, 1.0f);
+        level.playSound(null, p.blockPosition(), KILL, SoundSource.HOSTILE, 2.0f, 0.8f);
         p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false, false));
     }
 
+    /** A hunter wakes somewhere well away from the player. */
     @Nullable
-    private ShyGuy spawn() {
-        int[][] d = maze.distances(startX, startY);
+    private Hunter spawn(int[][] fromPlayer) {
+        List<int[]> cells = new ArrayList<>();
         int far = 0;
-        for (int[] r : d) for (int v : r) far = Math.max(far, v);
-        int bx = -1, by = -1, gap = Integer.MAX_VALUE;
         for (int x = 0; x < Maze.N; x++)
             for (int y = 0; y < Maze.N; y++) {
-                if (d[x][y] < 8 || (x == payX && y == payY)) continue;
-                int g = Math.abs(d[x][y] - far / 2);
-                if (g < gap) {
-                    gap = g;
-                    bx = x;
-                    by = y;
-                }
+                far = Math.max(far, fromPlayer[x][y]);
+                if (fromPlayer[x][y] >= 8 && !(x == payX && y == payY)) cells.add(new int[]{x, y});
             }
-        if (bx < 0) return null;
+        if (cells.isEmpty()) return null;
+        int[] c = cells.get(rnd.nextInt(cells.size()));
         ShyGuy m = MemoryEntities.SHY_GUY.get().create(level);
         if (m == null) return null;
-        m.moveTo(maze.cx(bx), maze.floorY() + 1, maze.cz(by), 0f, 0f);
+        m.moveTo(maze.cx(c[0]), maze.floorY() + 1, maze.cz(c[1]), 0f, 0f);
         m.addTag(MemoryRealm.TAG);
         m.mode(1);
         level.addFreshEntity(m);
-        monster = m.getUUID();
-        level.playSound(null, m.blockPosition(), SPAWN, SoundSource.HOSTILE, 8.0f, 1.0f);
-        return m;
+        level.playSound(null, m.blockPosition(), SPAWN, SoundSource.HOSTILE, 3.0f, DEEP);
+        Hunter h = new Hunter();
+        h.id = m.getUUID();
+        h.nextCry = age + 20 * 8;
+        return h;
     }
 
     // ---- for tests ----
 
     public ShyGuy monsterNow() {
-        return hunter();
+        for (Hunter h : hunters) if (body(h) != null) return body(h);
+        return null;
+    }
+
+    public int hunterCount() {
+        return hunters.size();
+    }
+
+    public Goal goalKind() {
+        return goal;
+    }
+
+    /** Tests: the animal goal is moved to the player (they teleport; the leash would have pulled it along). */
+    public void devBring(ServerPlayer p) {
+        Mob a = animal();
+        if (a != null) a.teleportTo(p.getX(), p.getY(), p.getZ());
     }
 
     public Vec3 payloadAt() {
@@ -493,7 +677,7 @@ public final class Labyrinth {
     }
 
     public void forceCatch(ServerPlayer p) {
-        ShyGuy m = hunter();
+        ShyGuy m = monsterNow();
         if (m != null) {
             m.setPos(p.getX(), m.getY(), p.getZ());
             hunt(p);

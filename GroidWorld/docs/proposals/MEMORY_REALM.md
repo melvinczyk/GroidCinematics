@@ -76,14 +76,17 @@ Operators have `/groid memory orb|enter|leave` for testing, which ignore the loc
 **The Labyrinth (0.143.0).** The second layout (`memory/Labyrinth`, `Maze`, `ShyGuy`; an orb opens it at `memory.labyrinthChance`, 50%; `/groid memory enter <tier> labyrinth`):
 a 17x17 maze (69 blocks across, 5 high under a closed ceiling) in total darkness, the player **bare** (no gear, one torch, the Darkness effect) and the **Shy Guy** hunting them.
 - **The torch** is a light that follows the player (a server-placed light block at their head) and burns down over 5 minutes (4 for an Unquiet orb) from a small pool to nothing; a draft trap takes 45 s off it.
-- **The hunter** is released after 15 s and always knows where they are: it follows the shortest way through the maze to their cell, recomputed as the walls move, stalking at 3.2 blocks a second
-  with its head bagged and crying out now and then (heard across the maze); within 5 steps, or once the payload is taken or the alarm trap rings, it chases at 4.6 (x1.2 with the payload, x1.15 Unquiet,
-  +2% a minute) with the bag off, screaming. A touch is death: the run is lost.
-- **The walls shift** every 30 s (18 s with the payload): a few passages close and a few open elsewhere, never one that would cut a cell off, nor one beside the player or the hunter. The maze stays whole.
-- **Traps** (12, 18 Unquiet), hidden in cells, one use each: a draft that snuffs the torch, a bell that tells the hunter where they are, cobwebs, a dart.
-- **The goal:** the payload lies at the far end of the maze; taking it opens the exit (iron bars, soul lanterns) on the far side and sends the hunter after them. Carry it out to win; it does not leave the maze.
+- **The hunters** do not know where the player is. The first wakes at 15 s, another every 100 s (80 Unquiet) up to 4. Each roams from place to place at 2.8 blocks a second, head bagged, crying out
+  now and then (low and short-ranged: 18 blocks). It notices the player by hearing (4 cells, 2 sneaking, 6 sprinting) or by seeing the torch down a straight open corridor (10 cells); then it chases
+  at 4.6 with the bag off, screaming, until it has lost them for 8 s, when it searches where it last knew them. Loud things (the bell trap, taking the goal, the goat, the decoy) send the hunters
+  that hear them to the place (3.8). They follow the shortest way through the maze (recomputed as the walls move), keep to the corridor's middle and put themselves back on the cell's centre if held up.
+  A touch is death: the run is lost.
+- **The walls shift** every 30 s (18 s once the goal is taken): a few passages close and a few open elsewhere, never one that would cut a cell off, nor one beside the player or a hunter.
+- **Traps** (26, 36 Unquiet), hidden in cells, one use each: a draft that snuffs the torch, a bell, cobwebs, a dart, blinding dust, spikes, a drop to another cell, a decoy cry.
+- **The goal** is random and only Minecraft's own: a pig on a leash, a heavy block (obsidian; Slowness while carried), a goat on a leash that screams now and then (the hunters that hear it come), or a relic (echo shard).
+  Taking it opens the exit (iron bars) and makes a noise. Carry it out to win; it does not leave the maze.
 - **Its body** is the Shy Guy mod's (model, animations, screams; Academic Free License 3.0, `docs/SHY_GUY_NOTICE.txt`, `tools/gen_shyguy.py`); the behaviour is ours, none of the mod's code.
-- Tested by `MemoryShots` (0 gear, the dark, the hunter's release and speed, its pursuit, the shifts, the traps, the payload, the exit, being caught; the player's state back every time).
+- Tested by `MemoryShots` (0 gear, the dark, the hunter's release and speed, its pursuit, the shifts, the traps, the goal, the extra hunters, the exit, being caught; the player's state back every time).
 
 **Known gaps:** the Passive Skill Tree and a worn Traveler's Backpack are not part of the journal (the tree's modifiers are taken off with the rest and put back; whether it re-applies them on
 its own while the player is in a memory is untested, since it is not in the dev client); one class (the Warrior), no class choice; two layouts (the boss room and the Labyrinth); the stand-in bosses are

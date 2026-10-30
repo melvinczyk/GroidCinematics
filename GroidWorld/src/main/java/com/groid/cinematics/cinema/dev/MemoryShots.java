@@ -288,6 +288,7 @@ final class MemoryShots {
 
     private static void labyrinth() {
         AutoShot.step((mc, p) -> {
+            com.groid.cinematics.memory.Labyrinth.forceGoal = com.groid.cinematics.memory.Labyrinth.Goal.GOAT;
             enterLab(p);
             return true;
         });
@@ -351,18 +352,18 @@ final class MemoryShots {
         AutoShot.wait(6);
         AutoShot.step((mc, p) -> {
             var m = lab.monsterNow();
-            // it always knows where the player is: send the player far off; it must close in on the new place
+            // taking the goal makes a noise: the hunter comes to the place, where the player stays
             p.teleportTo(lab.payloadAt().x, lab.payloadAt().y, lab.payloadAt().z);
             before = m.position();
-            d0 = m.position().distanceTo(p.position());
+            d0 = walk(m, p);
             return true;
         });
         AutoShot.wait(5);
         AutoShot.step((mc, p) -> {
-            check("the payload is picked up where it lay", lab.carrying());
+            check("the goal (" + lab.goalKind() + ") is taken where it lay", lab.carrying());
             check("the exit door is open (air where the bars were)", p.serverLevel().getBlockState(net.minecraft.core.BlockPos.containing(lab.exitAt().x - 3.5, lab.exitAt().y + 1, lab.exitAt().z)).isAir());
             var m = lab.monsterNow();
-            check("having the payload sends the hunter after them: chasing, the bag off (mode " + (m == null ? -1 : m.mode()) + ")", m != null && m.mode() == 2);
+            check("taking the goal sends the hunter to the noise (mode " + (m == null ? -1 : m.mode()) + ")", m != null && m.mode() >= 1);
             return true;
         });
         AutoShot.wait(200);
@@ -399,14 +400,18 @@ final class MemoryShots {
         AutoShot.wait(10);
         AutoShot.step((mc, p) -> {
             check("the traps spring when walked on (" + lab.trapsSprung() + ")", lab.trapsSprung() > sprung);
-            // to the exit with the payload
+            // to the exit with the goal
             p.teleportTo(lab.exitAt().x, lab.exitAt().y, lab.exitAt().z);
+            lab.devBring(p);
             return true;
         });
         AutoShot.wait(200);
         AutoShot.step((mc, p) -> {
-            own("after carrying the payload out", p);
-            check("the payload does not leave the maze with them", !has(p, com.groid.cinematics.memory.Orbs.PAYLOAD.get()));
+            own("after carrying the goal out", p);
+            boolean kept = false;
+            for (ItemStack st : p.getInventory().items) kept |= st.hasTag() && st.getTag().getBoolean("groid_goal");
+            check("the goal does not leave the maze with them", !kept);
+            com.groid.cinematics.memory.Labyrinth.forceGoal = com.groid.cinematics.memory.Labyrinth.Goal.PIG;
             enterLab(p);
             return true;
         });
@@ -416,10 +421,23 @@ final class MemoryShots {
             lab = MemoryRealm.labyrinth(p);
             check("a second labyrinth began", flag && lab != null);
             lab.devAge(20 * 15);
+            p.teleportTo(lab.payloadAt().x, lab.payloadAt().y, lab.payloadAt().z);
+            return true;
+        });
+        AutoShot.wait(5);
+        AutoShot.step((mc, p) -> {
+            check("the pig is taken on its leash (" + lab.goalKind() + ")", lab.carrying());
+            com.groid.cinematics.memory.Labyrinth.forceGoal = null;
             return true;
         });
         AutoShot.wait(30);
         AutoShot.step((mc, p) -> {
+            lab.devAge(20 * 130);
+            return true;
+        });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            check("the longer they take, the more hunters wake (" + lab.hunterCount() + ")", lab.hunterCount() >= 2);
             lab.forceCatch(p);
             return true;
         });

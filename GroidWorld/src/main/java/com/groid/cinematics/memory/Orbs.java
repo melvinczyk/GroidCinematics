@@ -19,8 +19,6 @@ public final class Orbs {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     private static final Map<OrbTier, RegistryObject<Item>> PLAIN = new EnumMap<>(OrbTier.class);
     private static final Map<OrbTier, RegistryObject<Item>> UNQUIET = new EnumMap<>(OrbTier.class);
-    /** The Labyrinth's payload: carried to the exit, worth nothing outside the maze. */
-    public static final RegistryObject<Item> PAYLOAD = ITEMS.register("memory_payload", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     static {
         for (OrbTier t : OrbTier.values()) {
