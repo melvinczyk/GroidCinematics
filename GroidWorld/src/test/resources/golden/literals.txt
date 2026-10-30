@@ -3155,6 +3155,7 @@
 1	LANTERN
 1	LAUGH/JOKE
 1	LAVA. Out. Now. Please.
+1	LEVEL
 5	LIKE
 1	LIVING ........... ???
 1	LOCATE/HOME
@@ -5876,6 +5877,7 @@
 1	annihilation_alpha_parts
 1	annihilation_laser_charge
 5	annihilation_pursuer
+1	annihilation_team
 1	announce
 1	annoyed
 2	annoying
@@ -10428,7 +10430,7 @@
 3	legacy
 1	legacyTimes
 3	legend
-34	legendary_monsters
+35	legendary_monsters
 1	legendary_monsters:ancient_spike|minecraft:arrow
 14	legendary_monsters:annihilation_laser_charge
 6	legendary_monsters:annihilation_pursuer

@@ -37,7 +37,7 @@ ATK: the hit is attack_damage × a multiplier (it scales). FIXED: a number writt
 | Wither | 4 | FIXED skulls 8 (wither_skull: gets the projectile bonus) | none | **projectile bonus only** |
 | Azazel | 4 | FIXED config 4–8 (launch, pull, wind, wheel) | ATK ×0.45–0.75 (Wheel Rush, Smite, Wing Cleave) | **ours scale, his own fixed** |
 | Twisted Warden | 4 | FIXED 15–41.67 + % of target health; sonic 5 + 2.5% | ATK (TwistedFight) | **ours scale, its own fixed** |
-| Annihilation Alpha | 4 | slash FIXED 18 × config 1.5 | laser = slash × HARM | **fixed, no datapack entry** |
+| Annihilation Pursuer / Alpha | 4 | slash FIXED 18 × config 1.5 | every hit × live attack ÷ slash (0.136.2, `Pursuers.scale`); laser = live attack × 0.3 | **scales** |
 | Dagonzilla Evolved | 5 | melee, stomp, tail ATK; grab 60, beam 30, pulses 5–22.5, clash 150 FIXED | pillars FIXED 20–24 | **mixed** |
 | Ancient Remnant, Ender Guardian, Ignis, Maledictus, Netherite Monstrosity, Scylla, Harbinger, Leviathan | 5 | melee/area ATK × config + % health; projectiles and spawned effects FIXED config (mob_projectile ones get the projectile bonus, magic/custom ones do not) | none | **melee scales, projectiles mostly fixed** |
 | Immortal | 5 | melee ATK; laser, shuriken FIXED | none | **melee scales** |

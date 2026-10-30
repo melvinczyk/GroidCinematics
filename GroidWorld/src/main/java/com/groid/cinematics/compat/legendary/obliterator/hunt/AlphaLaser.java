@@ -32,8 +32,7 @@ import java.util.WeakHashMap;
  * <p>
  * The beams are an {@link AlphaBeam} (its own model) between its eyes; the sounds are the Obliterator's own laser and the harm is Legendary Monsters' own
  * {@code laser} damage, caused by the Alpha, so its {@link Pursuers#ALPHA_STAT} scaling applies to it like any of its blows. Each pulse is {@link #HARM}
- * of a plain hound's slash ({@link Pursuers#slash}: its moves are fixed numbers, never its attack damage, which the pack's levelling inflates many times
- * over). The laser does not unmake (take hearts off) the way its bite does.
+ * of its live attack damage ({@link Pursuers#attack}: the pack's datapack and levelling are on it; never under a plain slash's). The laser does not unmake (take hearts off) the way its bite does.
  */
 public final class AlphaLaser {
     public static final int NEAR = 6, FAR = 40, CHARGE = 24, FIRE = 24, PULSE = 4, COOL_MIN = 100, COOL_MAX = 160;
@@ -44,6 +43,7 @@ public final class AlphaLaser {
     public static final double EYE_Y = 6.15, EYE_FORWARD = 0.75;
     private static final double REACH = FAR + 10, WIDTH = 0.8;
     private static final ResourceKey<DamageType> LASER = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("legendary_monsters", "laser"));
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> TEAM = net.minecraft.tags.TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("legendary_monsters", "annihilation_team"));
     static final String HOLD = "GroidAlphaLaser";
 
     private static final class Shot {
@@ -166,8 +166,8 @@ public final class AlphaLaser {
     private static void pulse(ServerLevel level, Mob m, Vec3 from, Vec3 to) {
         var types = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
         DamageSource src = types.getHolder(LASER).map(h -> new DamageSource(h, m)).orElseGet(() -> m.damageSources().mobAttack(m));
-        float harm = Pursuers.slash() * HARM;
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(WIDTH + 1), v -> v != m && v.isAlive() && !(v instanceof HuntMob))) {
+        float harm = Math.max(Pursuers.slash(), Pursuers.attack(m)) * HARM;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(WIDTH + 1), v -> v != m && v.isAlive() && !(v instanceof HuntMob) && !v.getType().is(TEAM))) {
             if (e instanceof Mob o && o.getPersistentData().getBoolean(Pursuers.TAG)) continue;
             if (distToSegment(e.getBoundingBox().getCenter(), from, to) > WIDTH + e.getBbWidth() * 0.5) continue;
             float before = e.getHealth();
