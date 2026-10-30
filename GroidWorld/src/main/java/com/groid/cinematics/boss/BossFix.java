@@ -304,9 +304,8 @@ public final class BossFix {
     /** A report of what would change ({@code report}), then the fix itself unless {@code heal} is NONE. */
     private static int run(CommandSourceStack src, Heal heal, boolean report, boolean apply, java.util.Collection<? extends Entity> only) {
         effects = null;                                                                               // a config edit counts from this run
-        List<LivingEntity> bosses = new ArrayList<>();
-        if (only == null) bosses = loaded(src.getServer());
-        else for (Entity t : only) if (t instanceof LivingEntity l && l.isAlive() && BossRoster.tracked(l.getType())) bosses.add(l);
+        List<LivingEntity> bosses = new ArrayList<>(only == null ? loaded(src.getServer()) : List.of());
+        if (only != null) for (Entity t : only) if (t instanceof LivingEntity l && l.isAlive() && BossRoster.tracked(l.getType())) bosses.add(l);
         if (report) {
             int stale = 0;
             for (LivingEntity e : bosses) {
