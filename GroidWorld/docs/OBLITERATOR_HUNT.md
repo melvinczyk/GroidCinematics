@@ -70,7 +70,7 @@ registered in `HuntEntities`. Alphas of the old kind (a Pursuer tagged `GroidAlp
 - **Faster**: its moves run 1.5x (`AnnihilationAlpha.HASTE`): the server runs the move's ticks that much quicker and shortens its cooldowns; the client
   draws the clips at the same speed (`AlphaModel`).
 - **Eye laser** (`AlphaLaser`): in sight 6 to 40 blocks off it stops, charges 1.2 s (its arms flare, a thin red line on its quarry; its 2.1 s charge sound is played at 1.8x so it ends as the charge does, and the shot sound opens at full volume as the beams do), then fires twin beams for
-  1.2 s, a pulse every 0.2 s of half a slash, and the aim sweeps after its quarry the whole time (12 degrees a tick charging, 5 firing); cover stops it.
+  1.2 s, a pulse every 0.2 s of 0.3 of a slash (`AlphaLaser.HARM`; the player's hit cooldown lets about one pulse in three land, on purpose), and the aim sweeps after its quarry the whole time (12 degrees a tick charging, 5 firing); cover stops it.
   The beams are an `AlphaBeam` entity (GeckoLib: `geo/entity/hunt/alpha_laser`, built by `tools/host_mobs/alpha_laser.py`) stretched to the length of the shot
   by `client/AlphaBeamRenderer` (after the animations: they undo a stretch put in `preRender`). `/groid hunt laser` makes it fire now.
 - **Check**: `-Pautoshot=huntalpha` logs its stats against a Pursuer's (and a blow through absorption), `-Pautoshot=huntlaser` films the laser.
