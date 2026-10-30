@@ -30,6 +30,7 @@ public final class AlexCavesCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(LuxDirector.class);
+        com.groid.cinematics.boss.BossScale.listed("alexscaves:tremorzilla");   // its moves scale themselves (TremorBoss.hit, Titans)
         com.groid.cinematics.gear.armor.power.Powers.register("lux", new com.groid.cinematics.compat.alexscaves.lux.LuxPower());
         com.groid.cinematics.gear.armor.power.Powers.register("tremor", new com.groid.cinematics.compat.alexscaves.tremorzilla.TremorPower());
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.alexscaves.lux.LuxFight.class);

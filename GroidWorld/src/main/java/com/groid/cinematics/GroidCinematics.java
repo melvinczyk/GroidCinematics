@@ -58,6 +58,7 @@ public final class GroidCinematics {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.boss.BossRoster.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.boss.BossFights.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.boss.BossScale.class);
+        com.groid.cinematics.boss.BossScale.listed("groidcinematics:paimon");   // his workings scale themselves (PaimonHitboxes.scaled)
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.boss.BossFix.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.boss.BossGates.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.wisp.Wisps.class);

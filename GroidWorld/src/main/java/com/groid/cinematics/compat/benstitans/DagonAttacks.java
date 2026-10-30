@@ -511,9 +511,9 @@ public final class DagonAttacks {
     /** Ben's Titans' own attack damage for Dagonzilla Evolved: the number the pillars' damage was written against. */
     static final float REF_ATTACK = 45F;
 
-    /** A pillar's written number times its live attack damage (the pack's datapack, Auto Leveling, Evolved's +50%) over {@link #REF_ATTACK}, never under once. */
+    /** A pillar's written number times its attack damage (the pack's datapack, its level, Evolved's +50%) over {@link #REF_ATTACK}, never under once ({@code BossScale.of}). */
     static float hit(LivingEntity by) {
-        return Math.max(1F, (float) by.getAttributeValue(Attributes.ATTACK_DAMAGE) / REF_ATTACK);
+        return com.groid.cinematics.boss.BossScale.of(by, REF_ATTACK);
     }
 
     static void pillar(ServerLevel level, Vec3 at, int delay, LivingEntity by, float dmg) {

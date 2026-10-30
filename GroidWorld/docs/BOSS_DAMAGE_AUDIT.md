@@ -93,3 +93,42 @@ Ultra-only 60 stomp is gone (Ultra's +50% attack is in the factor). Left as they
 three FD bosses (no attack attribute), and every projectile-typed blow. Too small to bother: the Kraken's trident 5, the Infernal Dragon's 3–4.
 Not verified in game yet: the Legendary Monsters mixin and the Paladin table were read from bytecode; the exact-table bosses fall back to
 "not scaled" if a mod's numbers change.
+
+## A strength per boss, 2026-10-30 (0.140.0)
+
+No special case for Auto Leveling: it is one more multiplier on attack damage, ours to set. Every written move is a fixed multiple of the
+boss's attack (written number ÷ its mod's own attack), whatever raises that attack. On top, each boss has a strength (`boss/BossStrength`,
+`config/groidcinematics-bossdamage.json`, default 1): `/groid config > Boss fights > Boss move strength`, 0 to 100, live; it multiplies only
+the written part of a blow (a health share stays). The multiples per move: the table below.
+
+### Every Apex and Mythic boss's moves, as multiples of its attack (0.140.0)
+
+Multiple = written number ÷ the attack its mod gives it ("+ n% hp": a share of the victim's max health on top, kept). Melee: the mod's own
+attack-damage hits (1× unless noted). Projectile-typed and the five no-attack bosses are not scaled.
+
+| Boss (own attack) | Melee | Written moves (multiple of attack) |
+|---|---|---|
+| Paimon (9) | 1× | arena 0.2–0.4, beam 0.53, shockwave 0.67, line 0.89, orb 0.91, satellite/strike 1.0, impact/spear 1.1–1.2, eruption/rings 1.4–1.6, burst 1.8, final beam/spirit 2.0, **final explosion 3.8** |
+| Tremorzilla (30) | — (ours only) | knock-down roar 0.4, crush 1.0, release 0.67, swim 0.8, stomps 0.47–1.33 × phase 1–1.6, walking stomp 1.5, **beam 3.3** |
+| Dagonzilla Evolved (45) | 1× (scratch, tail; slam +10) | pulses 0.11–0.22, grab tick 0.11, beam 0.67, pillars 0.44–0.53, grab/slam 1.33, walking stomp 1.56 |
+| Void Worm (5) | — | **bite 1.6–3.2** |
+| Azazel (8: his launch) | — | wheel 0.5, pull/wind 0.63, launch 1.0; ours 0.45–0.75 of live attack |
+| Azazel human (30: charge) | — | spikes/push 0.33, scythe 0.5–0.83, spear 0.67, stomp 0.83, charge 1.0 |
+| Hadean Enforcer (10) | — | barrage/spin 0.15–0.2 + 0.75–1% hp, kick 0.8, jump 1.0–1.4, uppercut 1.2, **sprint 2.4, charge 3.0 + 10% hp** |
+| Twisted Warden (20) | ours: attack | sonic shot 0.25 + 2.5% hp, spin 0.75 + 1.9% hp, ring 1.1–1.5, **swipe 2.1** |
+| Helvar / Underworld Knight (15) | 1×; ours 0.6 | sword waves ~0.33 × speed |
+| Roaring Knight (20) | 1× | spells 0.25–0.9 (×3 in Kaizo) |
+| The Obliterator (27: slash) | — | blows 0.44–1.28 + 3–10% hp |
+| Possessed Paladin (15) | — | 1.07–1.38, some + 3% hp |
+| Ancient Remnant (25) | 1× × config | earthquake/stele 0.44 (stele is projectile-typed: not scaled) |
+| Ender Guardian (16) | 1× + 10–15% hp | void runes 1.25 |
+| Ignis (14) | 1× × config | shield bash 0.29 + 2% hp, flame strikes 0.43–0.57 + hp share |
+| Maledictus (13) | 1× + 5–25% hp | **phantom halberds 2.3** |
+| Netherite Monstrosity (25) | 1× + 12% hp | flare bomb/flame jet: projectile-typed |
+| Scylla (18) | 1× + 8–9% hp | lightning area 0.44, storm 0.83 + 6% hp, anchor 1.4, **storm serpent (snake) 1.9** |
+| The Harbinger (9) | 1× + 6% hp | missiles/laser: projectile-typed; **death laser 4.4 + 10% hp** |
+| The Leviathan (15) | 1× + 5–10% hp | abyss blast 0.67 + 10% hp, rift 0.67, tongue 0.4 |
+| Immortal (12) | 1× + hp share | laser, shuriken: config × 1–1.5 + hp share |
+| Lux (ours) | 0.5–1.2 of live attack | — |
+| Annihilation Pursuer / Alpha | slash = 1× | laser 0.3 |
+| Kept as they are | Ender Dragon, Wither, Chesed, Geburah, Malkuth | no attack attribute |

@@ -81,7 +81,7 @@ public final class ConfigSync {
             "After the Enforcer", "After Helvar", "Heat thresholds", "Helvar's claims",
             "Visits and manner", "Voice and brain",
             "Damage scaling",
-            "Damage caps", "Azazel", "The Open Hand", "Tremorzilla",
+            "Damage caps", "Boss move strength", "Azazel", "The Open Hand", "Tremorzilla",
             "Griefing", "Log");
 
     private static int groupRank(Entry e) {
@@ -250,11 +250,26 @@ public final class ConfigSync {
         return new Result(true, "Saved", text(parsed), false);
     }
 
+    /** The prefix of the boss-move strength paths: {@code bossdmg.<entity id>}. */
+    public static final String BOSSDMG = "bossdmg.";
+
+    /** Every boss whose written-number moves follow its attack ({@code boss.BossScale}), with its strength, under Boss fights > Boss move strength. */
+    public static List<Entry> bossDamage() {
+        List<Entry> out = new ArrayList<>();
+        for (String id : com.groid.cinematics.boss.BossScale.listed())
+            out.add(new Entry(BOSSDMG + id, "Boss fights > Boss move strength", id, DOUBLE, text(com.groid.cinematics.boss.BossStrength.get(id)), "1.0",
+                    "How hard this boss's written-number moves land (its moves that are not its attack damage): times its attack as the pack's datapack sets it "
+                            + "over its mod's own attack, times this. 1 = that rule, 0.5 = half, 2 = double. A share of the victim's health is never changed.",
+                    "0", "100", false));
+        return out;
+    }
+
     /** Opens the settings screen for {@code p} (an operator). */
     public static void open(ServerPlayer p) {
         List<Entry> all = new ArrayList<>(settings());
         all.addAll(moves());
         all.addAll(caps());
+        all.addAll(bossDamage());
         List<String> order = new ArrayList<>();
         for (String[] t : TABS) order.add(t[0]);
         all.sort(java.util.Comparator.<Entry>comparingInt(e -> order.indexOf(e.category().substring(0, e.category().indexOf(" > ")))).thenComparingInt(ConfigSync::groupRank));   // stable: the rest keep the file's order
@@ -272,6 +287,15 @@ public final class ConfigSync {
         if (!p.hasPermissions(2)) return new Result(false, "Operators only", value, false);
         try {
             if (path.startsWith("moves.")) return applyMove(path.substring(6), value);
+            if (path.startsWith(BOSSDMG)) {
+                String id = path.substring(BOSSDMG.length());
+                double d = Double.parseDouble(value.trim());
+                if (!com.groid.cinematics.boss.BossScale.listed().contains(id)) return new Result(false, "No such boss", value, false);
+                if (!(d >= 0) || d > 100) return new Result(false, "Not allowed here (0 to 100)", value, false);
+                com.groid.cinematics.boss.BossStrength.set(id, d);
+                GroidCinematics.LOG.info("[cine] {} set {} = {}", p.getGameProfile().getName(), path, d);
+                return new Result(true, "Saved", text(d), false);
+            }
             if (path.startsWith(CAPS)) {
                 Result r = applyCap(path.substring(CAPS.length()), value);
                 if (r.ok()) GroidCinematics.LOG.info("[cine] {} set {} = {}", p.getGameProfile().getName(), path, value.trim());
