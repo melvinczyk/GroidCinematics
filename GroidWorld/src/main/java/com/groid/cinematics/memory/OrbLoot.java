@@ -46,7 +46,7 @@ public class OrbLoot extends LootModifier {
 
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext ctx) {
-        if (!ctx.getQueriedLootTableId().getPath().startsWith("chests/")) return loot;
+        if (!ctx.getQueriedLootTableId().getPath().startsWith("chests/") || !Unlock.open(ctx.getLevel().getServer())) return loot;
         Vec3 at = ctx.getParamOrNull(LootContextParams.ORIGIN);
         OrbTier tier = OrbTier.of(ctx.getLevel().dimension());
         if (at == null || tier == null) return loot;

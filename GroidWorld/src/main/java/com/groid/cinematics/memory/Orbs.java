@@ -34,7 +34,7 @@ public final class Orbs {
         ITEMS.register(bus);
         OrbLoot.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
+            if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES || !com.groid.cinematics.CineConfig.ORB_CREATIVE_TAB.get()) return;
             for (OrbTier t : OrbTier.values()) {
                 e.accept(PLAIN.get(t));
                 e.accept(UNQUIET.get(t));

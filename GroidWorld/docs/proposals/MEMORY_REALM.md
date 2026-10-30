@@ -53,6 +53,30 @@ Kit runs: the player **picks a class at the start** (4-5 kits, each a different 
 **Fallen's seven augments have no recipe**, so they are memory-only (suggested: Cascade and Duality from Duel, Genesis from Boss Rush since it counts boss kills, Malice from Descent gamble nodes,
 Convergence from Labyrinth). Gauntlet themes each bring a reagent set (Twilight, Aether, Mutants...). Relics are never a memory reward.
 
+## Built so far: the foundations (0.142.0, locked)
+
+Code in `com.groid.cinematics.memory`. **Nothing of it is reachable in a world until the True Azazel has fallen** (`Unlock`, which reads `OpenHand.azazelDead`; config
+`memory.requireAzazelDead`, default on): no orb drops, none lies in a chest, none can be used, and the orbs are not in the creative menu (`memory.orbCreativeTab`, off).
+Operators have `/groid memory orb|enter|leave` for testing, which ignore the lock.
+
+- **Orbs:** `memory_orb_artifact|heirloom|esoteric` (Overworld, Nether, End) and `unquiet_orb_*` (harder, richer; `memory.orbUnquietChance`, default 10%).
+  Sources: far-out chests (`OrbLoot`, a global loot modifier: Overworld past 25000 blocks, Nether 4000, End 8000, `memory.orbFar*`, `orbChestChance`) and Apotheosis bosses killed by a
+  player (`OrbBossDrops`: Mythic 3%, Ancient 10%, Artifact+ 25%). Art: recoloured Gateways to Eternity gate pearls (`tools/gen_orbs.py`, MIT notice in `docs/ORB_ART_NOTICE.txt`).
+- **The dimension:** `groidcinematics:memory`, a void flat dimension, fixed night, no spawns. One plot per run on a grid near the origin (`Plots`), an arena built on entry and cleared
+  on exit (`Arena`), nothing in it can be broken or built on.
+- **A run:** an orb spends itself and starts a trial: one boss from `data/groidcinematics/memory/trials.json` (stand-ins from the roster), buffed (`health`, `damage`, Unquiet x1.5).
+  The player gets the Warrior kit. The boss is tagged `groid.memory`: no fight, no ledger, no loot. Win: the boss dies (or is gone for 3 seconds), the reward is paid after the player's own
+  gear is back. Lose (death is cancelled, 20-minute limit, `/groid memory leave`): gear back, nothing paid, the orb is gone. Disconnect or crash: gear back, the orb is refunded.
+- **The player's own state** is kept on disk before anything is taken (`Journal`, `world/groidcinematics/memory/<uuid>.nbt`): inventory, curios, every attribute modifier (permanent or not),
+  the base of the combat attributes, effects, health, absorption, food, experience, selected slot, and where they stood. Restored on a clear, a loss, a disconnect (at logout, and sent home
+  at login) and a crash (at login). Tested end to end by `./gradlew runClient -Pautoshot=memory` (`cinema/dev/MemoryShots`, grep `[memory-test]`).
+- **Dummy rewards.** The new Apotheosis, Apotheotic Additions and Fallen are not installed, so `rewards.json` pays items the pack has today (Apotheosis 7.3.5: mythic and ancient material,
+  gem dust, Sigil of Socketing). The planned table (Artifact/Heirloom/Esoteric material, Sigils of Rebirth and Enhancement) sits in the same file under `_planned`; swap it in when they are.
+
+**Known gaps:** the Passive Skill Tree and a worn Traveler's Backpack are not part of the journal (the tree's modifiers are taken off with the rest and put back; whether it re-applies them on
+its own while the player is in a memory is untested, since it is not in the dev client); one class (the Warrior), no class choice; one layout (the boss room); the stand-in bosses are
+their ordinary selves, not yet empowered.
+
 ## Shape of a run
 
 Each run is rolled from four slots, seeded: **layout** (boss room, wave gauntlet, infinite dungeon, maze), **rule** (own gear, 0-gear loadout with drafts between floors,

@@ -47,6 +47,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.DoubleValue EYE_CHANCE, HERALD_CHANCE;
     public static final ForgeConfigSpec.IntValue EYE_SECONDS, EYE_HEAT_TICKS, EYE_COVER, EYE_BANNER_SECONDS, EYE_HOUND_SECONDS, KING_MINUTES;
     /** Memory orbs (docs/proposals/MEMORY_REALM.md): where they are found and how often. */
+    public static final ForgeConfigSpec.BooleanValue MEMORY_REQUIRE_AZAZEL, ORB_CREATIVE_TAB;
     public static final ForgeConfigSpec.IntValue ORB_FAR_OVERWORLD, ORB_FAR_NETHER, ORB_FAR_END;
     public static final ForgeConfigSpec.DoubleValue ORB_CHEST_CHANCE, ORB_UNQUIET_CHANCE, ORB_BOSS_CHANCE_MYTHIC, ORB_BOSS_CHANCE_ANCIENT, ORB_BOSS_CHANCE_ARTIFACT;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
@@ -360,6 +361,9 @@ public final class CineConfig {
                 .define("deathTrace", true);
         b.pop();
         b.push("memory");
+        MEMORY_REQUIRE_AZAZEL = b.comment("The memory realm and its orbs do not exist in the world until the True Azazel has fallen: no orb drops or lies in a chest, and none can be used. Off: always open (testing).")
+                .define("requireAzazelDead", true);
+        ORB_CREATIVE_TAB = b.comment("Show the memory orbs in the creative menu. Off: only /groid memory orb gives one.").define("orbCreativeTab", false);
         ORB_FAR_OVERWORLD = b.comment("Blocks from the world origin past which Overworld chests can hold an Artifact Memory Orb.").defineInRange("orbFarOverworld", 25000, 1000, 1000000);
         ORB_FAR_NETHER = b.comment("Blocks from the origin (Nether coordinates) past which Nether chests can hold a Heirloom Memory Orb.").defineInRange("orbFarNether", 4000, 500, 1000000);
         ORB_FAR_END = b.comment("Blocks from the origin past which End chests can hold an Esoteric Memory Orb.").defineInRange("orbFarEnd", 8000, 500, 1000000);
