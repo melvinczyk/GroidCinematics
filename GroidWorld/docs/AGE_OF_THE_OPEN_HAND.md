@@ -261,7 +261,7 @@ workings of its own only then. The owner asked (2026-10-21) for many moves, Paim
   (rings open where you are going one after another, each a column that holds); **the Fall** (he leaps, a ring follows you and stops, he lands in it);
   **the Muster** (a Gehinnom Guard and soldiers); **the Backhand** (a wide fan, thrown far); **the Charge** (a line, he tramples it, twice / three times);
   **the Splitter** (three lines of fire walk out to you); **the Stomp**; **Crown Breaker** (anti-air). Awake (**Gehinnom Opens**): **Kneel** (a ring closes
-  about him: crouch and you are only slowed, stand and you are struck down; "Kneel." on the action bar), **the Grasp** (dragged in, then a ring bursts:
+  about him: crouch and you are only slowed, stand and you are struck down; no words, the ring and a bell), **the Grasp** (dragged in, then a ring bursts:
   run out), **Starfall** (three columns fall where you stand, he comes down with the third), **Chains of Gehinnom**.
 
 Dev: `/groid altar rung hierophant|called_thing|lord|echo` (the next rite calls it whatever its strength), `/groid altar mob called_thing|lord_of_gehinnom`,
@@ -306,3 +306,56 @@ running, and relighting a candle draws waves (6.4).
 4. The freed ledger (9.4).
 5. The Heir (9.3).
 6. Whatever the owner picks from 9.5.
+
+## 10. The cult's HolyHell bodies, the veil and the altar's land (built, 0.135.0)
+
+Needs **HolyHell** (`compat/holyhell`, optional, `ordering AFTER`); config `openHand.holyCult` (on) and `cultRaidMinutes` (8). HolyHell is All Rights Reserved, so
+nothing of its art is copied: the bodies are its own entity classes subclassed, drawn by its own renderers and models, on skins recoloured at run time from the
+textures HolyHell itself loads (`client/CultSkins`: its gold kept and a touch richer, ivory warmed to gold, shadows and marks crimson; the Seraph's body crimson).
+The owner picked the look (gold with a little red, not washed-out crimson) on 2026-10-29.
+
+| Body | HolyHell's | Health / armour / damage | Role and workings |
+|---|---|---|---|
+| **Seraph** (2x, crimson body, gold wings) | Angel | 1400 / 20 / 34, capped 40 a blow, 80 a second | The cult's eye over a village near an altar (or the altar). **Gaze**: a gold thread finds you for 1.5 s, then a beam follows you (slower than you run, not by much) for 2.5 s and burns through armour; stone stops it. **Judgement**: sigils where you are going, then columns. **Feathers**: a ring of blades falls round you. **Its eye is shut** except while it gazes and 1.5 s after: shut, it takes a fifth (blows and caps). At half life it **tears open** (four Offerings, faster beam, five columns). |
+| **Zealot** (1.3x) | Heretic | 260 / 14 / 18, capped 40 / 80 | Packs of three. Its bite stuns (HolyHell's). **Pounce** (gold line, leap). With no player to hunt it **takes a beast** (animal or villager, not tamed or named) on its back: near its altar it carries it to the dais, far off it runs from you and sinks with it after 11 s. Either way the altar has a **sacrifice**. Kill it first and the beast goes free. |
+| **Offering** | Kamikaze | 60 / 4 / 22 | Swarm of six over the altar's land. Picks whoever is in the air first; a gold line to them, then a dive and a burst (3.5 blocks, through armour, no blocks broken). Killed, it bursts anyway. |
+| **Veilkeeper** (1.5x) | Cherub | 600 / 20 / 22, capped 30 / 60 | One of four holding the veil, over a post 21 blocks out between the gates. **Kept**: untouchable while its Penitent lives (a thread between them). **Hymn**: rings under up to three players within 12, a burst that throws. Never calls HolyHell's waves. |
+| **Penitent** (1.12x) | Revenant | 900 / 22 / 28, capped 45 / 90 | Kneels under a Veilkeeper (HolyHell's catatonic kneel: untouchable) until a player is within 14, then rises with its cross-blade; kneels again when no one is near. **Censure** (gold fan, cut, thrown back), **the Chain** (gold line, hauled in). Also leads raids. |
+
+**The veil** (`Veil`, saved `groid_veil`). A dome of crimson light ribbed in gold (`HandCast.DOME`), radius 16 over the court, raised 25 s into the Gathering with four
+Veilkeepers and their Penitents. A player who walks in is thrown out (set down outside if deep in) and burned through armour (12% of max health, twice a second); shots
+into it fall apart; nothing inside can be struck from outside. It stands while one Veilkeeper lives. While it stands the rite runs at 30%. **Fed by the land**: every
+body of the cult out on the altar's land mends the Veilkeepers 0.5% a second each (eight at most), and a fallen post is raised again 45 s later while any of them
+lives. **Again at the end**: when what the altar called drops below half, the Veilkeepers return at every post and the veil shells it alone; it takes a tenth (blows and
+caps) until they fall.
+
+**The land** (`Region`), from the rite on, while a player is within 200 of the altar: Zealot packs 55-75 blocks out (two, three at night), six Offerings, a Seraph over the
+village nearest the altar (within 160) or the altar. **Raids** every `cultRaidMinutes`: a Penitent, three Zealots and three Offerings set out from 40 blocks off the
+player base nearest the altar (`WispBases`, within 400; else the nearest online player's bed), only while someone is within 96 of it; they take the base's animals.
+The Penitent falls and the rest sink one a second; after six minutes they sink anyway.
+
+**Sacrifices** (`Calling.sacrifice`, counted per altar, saved): during the rite each quickens it by a twentieth; what the altar calls gets +6% health and damage per
+sacrifice (60% at most) when it steps out, and each sacrifice after that adds as much and mends it by as much.
+
+Everything of an altar's goes when it ends (`Veil.ended`); a body left in an unloaded chunk sinks when it next ticks (`Cult.orphaned`).
+
+Dev: `/groid altar cult seraph|zealot|offering|veilkeeper|penitent`, `/groid altar veil`, `/groid altar raid`, `/groid altar sacrifice`. Film: `./gradlew runClient
+-Pautoshot=holycult` (frames `run/screenshots/holycult_*.png`).
+
+### 10.1 Fixed with it (audit of 2026-10-29)
+
+- An altar whose boss was merely **not loaded** ended as won (land restored, XP paid) and left the boss roaming with no ward. It now ends only when the boss's last chunk
+  has its entities loaded and it is still missing (a real death ends it in `died()`), and that counts as broken.
+- After the seals' open window **only one seal was raised again**; all four come back now, 8 s apart.
+- **Wards cut the blow, not the caps**, so seals, the Believers and a Weaver's thread did nothing against 100,000 a blow. `DamageCaps.scale` now shrinks the caps by the
+  altar's ward (seals, veil shell, 1.35x when open) and by the body's own (`DamageCaps.Scaled`: thread, Believers, the Seraph's shut eye), and follows `handHardness`.
+- **Uncapped**: the Hierophant (only its own 5% a blow), an Echo of Paimon (700 health: one blow), the Bell-Ringer and the Gilded Occultore. All are in `CapBosses` now.
+- **Telegraphs never drew** for the Occultore's lunge, the Gilded Cleave, the Seeping's spit and the Weaver's weave (held by `busyUntil` past their landing): `OccultMob.winding`.
+- Those workings and the Hierophant's struck with **plain damage** (stopped by 2,000 armour): all use `cult_working` now.
+- A Weaver's mend could out-heal the ladder's caps: it never mends a ladder boss now.
+- A Bell-Ringer loaded after a new one was raised doubled up; bodies of an ended altar stayed in unloaded chunks: both are removed as they load (`Calling.joined`).
+- A ladder boss saved mid-leap reloaded floating; a boss whose only fitting working was its last never used it again.
+- **No words for mechanics** (owner, 2026-10-29: gameplay speaks for itself): "Kneel." (the Lord), the Mansion's "The way is sealed. N apex bosses…", "The walls hold…",
+  "The veil turns you aside…", Paimon's door/ash/reborn messages, and the altar bar's "THE SEALS HOLD"/"THE ALTAR IS OPEN" are gone (sounds and the bar's colour remain).
+  Helvar-era hints are kept.
+- Not done: caravans still leak escorts left in unloaded chunks when they end.

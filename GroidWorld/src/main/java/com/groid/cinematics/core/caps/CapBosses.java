@@ -27,10 +27,20 @@ public final class CapBosses {
             new Boss("eeeabsmobs:realm_warden", "realm_warden", "Realm Warden", 1040, 1040),
             new Boss("eeeabsmobs:nameless_guardian", "nameless_guardian", "Nameless Guardian", 880, 880),
             new Boss("ydtwo:twisted_warden", "twisted_warden", "Twisted Warden", 805, 805),
-            new Boss("groidcinematics:paimon", "paimon", "Paimon", 700, 700),   // the True Paimon only: his Echo is its own entity (paimon_echo) and is not capped
+            new Boss("groidcinematics:paimon", "paimon", "Paimon", 700, 700),   // the True Paimon (his Echo, paimon_echo, is capped below with the altar's)
             // the altar's ladder (minibosses: a small share of their health a blow, so player scale decides nothing)
             new Boss("groidcinematics:called_thing", "called_thing", "The Called Thing", 70, 140),
-            new Boss("groidcinematics:lord_of_gehinnom", "lord_of_gehinnom", "The Lord of Gehinnom", 80, 160));
+            new Boss("groidcinematics:lord_of_gehinnom", "lord_of_gehinnom", "The Lord of Gehinnom", 80, 160),
+            // the rest of what an altar calls, and its keepers (the altar's ward and veil shrink these, DamageCaps.scale)
+            new Boss("groidcinematics:hierophant", "hierophant", "The Hierophant", 60, 120),
+            new Boss("groidcinematics:paimon_echo", "paimon_echo", "An Echo of Paimon", 20, 40),
+            new Boss("groidcinematics:bell_ringer", "bell_ringer", "The Bell-Ringer", 20, 40),
+            new Boss("groidcinematics:gilded_occultore", "gilded_occultore", "The Gilded Occultore", 18, 36),
+            // the cult's HolyHell bodies (compat/holyhell)
+            new Boss("groidcinematics:seraph", "seraph", "The Seraph", 40, 80),
+            new Boss("groidcinematics:veilkeeper", "veilkeeper", "The Veilkeeper", 30, 60),
+            new Boss("groidcinematics:penitent", "penitent", "The Penitent", 45, 90),
+            new Boss("groidcinematics:zealot", "zealot", "The Zealot", 40, 80));
 
     private CapBosses() {}
 }

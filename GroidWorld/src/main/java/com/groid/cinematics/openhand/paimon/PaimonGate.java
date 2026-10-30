@@ -55,7 +55,7 @@ public final class PaimonGate {
         if (p.level() instanceof ServerLevel level) chariotComes(level, p);
         for (ServerPlayer pl : server.getPlayerList().getPlayers())
             if (pl.level() == p.level() && pl.distanceToSqr(p) < 96 * 96)
-                pl.displayClientMessage(Component.translatable("msg.groidcinematics.paimon.ash").withStyle(net.minecraft.ChatFormatting.GOLD), true);
+                pl.playNotifySound(net.minecraft.sounds.SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 1F, 0.5F);   // the door opens: a bell, no words
         GroidCinematics.LOG.info("[cine] the True Paimon is ash; the Mansion's door is open");
     }
 
@@ -65,7 +65,6 @@ public final class PaimonGate {
         AzazelLedger.clear(server, ASH);
         ServerLevel nether = server.getLevel(Level.NETHER);
         for (ServerPlayer pl : server.getPlayerList().getPlayers()) {
-            pl.displayClientMessage(Component.translatable("msg.groidcinematics.paimon.reborn").withStyle(net.minecraft.ChatFormatting.DARK_RED), true);
             if (pl.level() == nether) pl.playNotifySound(sfx("rebirth"), SoundSource.HOSTILE, 1F, 0.6F);
         }
         GroidCinematics.LOG.info("[cine] a Calling at full strength: the True Paimon is reborn; the Mansion's door is shut");

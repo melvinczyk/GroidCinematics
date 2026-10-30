@@ -192,8 +192,12 @@ public final class OpenHandCommands {
                 return say(c.getSource(), k + " rises.");
             }));
         root.then(mob);
+        if (extraAltar != null) extraAltar.accept(root);
         return root;
     }
+
+    /** More {@code /groid altar} subcommands from a compat (compat/holyhell: {@code cult}, {@code veil}, {@code raid}, {@code sacrifice}). */
+    public static java.util.function.Consumer<LiteralArgumentBuilder<CommandSourceStack>> extraAltar;
 
     /** {@code /groid caravan start|status|end}: a caravan along a road past you (start: from 25 blocks one side of you to 25 the other). */
     public static LiteralArgumentBuilder<CommandSourceStack> caravan() {

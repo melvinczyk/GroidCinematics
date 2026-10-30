@@ -104,12 +104,17 @@ public final class Seeping extends OccultMob {
         }
     }
 
+    @Override
+    protected boolean winding() {
+        return !spits.isEmpty() || sinkTo != null;
+    }
+
     private void burst(ServerLevel level, Vec3 at) {
         HandFx.column(level, at, SPIT_RADIUS * 0.7, 2.5);
         HandFx.column(level, at, SPIT_RADIUS * 0.6, 2);
         sound(SoundEvents.SLIME_SQUISH, 1.3F, 0.5F);
         for (Player p : playersNear(at, SPIT_RADIUS)) {
-            p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.4));
+            p.hurt(working(), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.4));
             p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0));
             p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 1));
         }

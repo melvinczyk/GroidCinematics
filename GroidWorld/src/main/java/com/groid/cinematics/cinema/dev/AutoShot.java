@@ -129,7 +129,7 @@ public final class AutoShot {
             world = "lore_test";
             flat = true;
         }
-        if (MODE.equals("calling") || MODE.equals("callingmobs") || MODE.equals("ladder") || MODE.equals("ageopen") || MODE.equals("caravanwalk")) {     // the Age of the Open Hand: the cult's bodies, the altar, the rite and the Hierophant; its signs
+        if (MODE.equals("calling") || MODE.equals("callingmobs") || MODE.equals("ladder") || MODE.equals("ageopen") || MODE.equals("caravanwalk") || MODE.equals("holycult")) {     // the Age of the Open Hand: the cult's bodies, the altar, the rite and the Hierophant; its signs
             world = "calling_test";
             flat = true;
         }
@@ -461,6 +461,15 @@ public final class AutoShot {
         }
         if (MODE.equals("ladder")) {
             LoreShots.ladderPlan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("holycult")) {
+            LoreShots.holyCultPlan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

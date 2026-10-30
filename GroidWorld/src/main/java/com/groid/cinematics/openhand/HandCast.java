@@ -34,6 +34,8 @@ public record HandCast(int kind, Vec3 a, Vec3 b, float size, int life, int seed)
     public static final int PILLAR = 7;
     /** A wide half-circle at the ground, centre {@code a}, towards {@code b} (the Horizon), {@code size}: radius. */
     public static final int HORIZON = 8;
+    /** A dome of crimson light ribbed in gold over {@code a} ({@code size}: radius): the cult's veil. Seed 1: a shell round a body (a full sphere). */
+    public static final int DOME = 9;
 
     public void encode(FriendlyByteBuf buf) {
         buf.writeByte(kind);

@@ -91,6 +91,8 @@ public abstract class LadderBoss extends OccultMob {
         super.readAdditionalSaveData(t);
         awakened = t.getBoolean("Awakened");
         if (awakened) bar.setColor(BossEvent.BossBarColor.YELLOW);
+        setNoGravity(false);                                                  // saved mid-leap: the working that held it up is not saved, so neither is that
+        setInvisible(false);
     }
 
     // ------------------------------------------------------------------ the ward
@@ -240,6 +242,7 @@ public abstract class LadderBoss extends OccultMob {
                 ok.add(wk);
                 total += wk.weight();
             }
+        if (ok.isEmpty() && last != null && (!last.late || awakened) && tickCount >= last.readyAt && last.can(t, d)) return last;   // the only one that fits: twice is better than never
         if (ok.isEmpty()) return null;
         int r = random.nextInt(total);
         for (Working wk : ok) {
@@ -281,10 +284,6 @@ public abstract class LadderBoss extends OccultMob {
     }
 
     // ------------------------------------------------------------------ what its workings use
-
-    protected DamageSource working() {
-        return new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(WORKING), this);
-    }
 
     protected float dmg(double mult) {
         return (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * mult);

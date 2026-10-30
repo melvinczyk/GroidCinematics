@@ -54,6 +54,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import org.jetbrains.annotations.Nullable;
 import java.util.function.BiFunction;
 
 /**
@@ -119,6 +120,32 @@ public final class Calling {
     /** Set by the compat that provides the Hierophant (illage): spawns it at the point, in the world, and returns it. Null: the lowest rung calls the Called Thing. */
     public static BiFunction<ServerLevel, Vec3, LivingEntity> bossFactory;
 
+    /**
+     * The cult's HolyHell bodies (compat/holyhell, only with HolyHell installed): the <b>veil</b> over the court, its Veilkeepers and the region that feeds them, the
+     * sacrifices, the raids. Null without it: the altar works as before.
+     */
+    public interface Hooks {
+        /** Every second of a living altar (not ENDED), wherever its players are. {@code secs}: seconds since it was planted. */
+        void second(ServerLevel ow, UUID site, BlockPos pos, Phase phase, long secs, double radius, @Nullable LivingEntity boss);
+
+        /** What the veil leaves of a blow on what the altar called (1: no veil over it). */
+        float ward(UUID site);
+
+        /** How fast the rite runs (1: as ever; the veil slows it while it stands, so breaking it is a race, not a lost cause). */
+        float riteRate(UUID site);
+
+        /** The altar's rite completed and {@code boss} stepped out. */
+        void called(ServerLevel ow, UUID site, LivingEntity boss);
+
+        /** The altar ended ({@code won}: what it called fell). */
+        void ended(ServerLevel ow, UUID site, boolean won);
+    }
+
+    public static Hooks hooks;
+    /** What each sacrifice on the altar adds to what it calls (health and damage), and the most it can add. */
+    public static final double SACRIFICE_POWER = 0.06, SACRIFICE_MAX = 0.6;
+    private static final UUID TITHE_POWER = UUID.fromString("7d0c6e44-2f1a-4c0b-8f51-3b6a9e2d7c10");
+
     private Calling() {}
 
     // ------------------------------------------------------------------ data
@@ -136,6 +163,8 @@ public final class Calling {
         /** Dev: what the rite calls whatever its strength (not saved). */
         Rung forced;
         long ringerBack;
+        /** Where what it called was last seen (to tell "not loaded" from "gone"). */
+        long bossAt;
         boolean wild = true, gilded;
         int frontiers;
         /** Prayer not yet turned into rite seconds (not saved: under a second's worth). */
@@ -176,6 +205,8 @@ public final class Calling {
             t.putLong("ringerBack", ringerBack);
             t.putBoolean("gilded", gilded);
             t.putInt("frontiers", frontiers);
+            t.putInt("tithe", tithe);
+            t.putLong("bossAt", bossAt);
             long[] sp = new long[seals.size()];
             long[] rb = new long[seals.size()];
             byte[] upb = new byte[seals.size()];
@@ -227,6 +258,8 @@ public final class Calling {
             s.ringerBack = t.getLong("ringerBack");
             s.gilded = t.getBoolean("gilded");
             s.frontiers = t.getInt("frontiers");
+            s.tithe = t.getInt("tithe");
+            s.bossAt = t.getLong("bossAt");
             long[] sp = t.getLongArray("seals"), rb = t.getLongArray("rebuild");
             byte[] upb = t.getByteArray("up");
             for (int i = 0; i < sp.length; i++) {
@@ -286,8 +319,9 @@ public final class Calling {
     public static float wardFactor(Entity boss) {
         Site s = siteOfBoss(boss);
         if (s == null || s.phase != Phase.CALLED) return 1F;
-        if (s.sealsUp() > 0) return WARD;
-        return boss.level().getGameTime() < s.openUntil ? OPEN : 1F;
+        float veil = hooks == null ? 1F : hooks.ward(s.id);
+        if (s.sealsUp() > 0) return WARD * veil;
+        return (boss.level().getGameTime() < s.openUntil ? OPEN : 1F) * veil;
     }
 
     /** A body of the cult climbs out near {@code near} for this altar's Hierophant (nothing if the altar already has all the guards it may). */
@@ -305,6 +339,16 @@ public final class Calling {
 
     /** The altar's centre and ground radius for this Hierophant, or null. */
     /** Every standing altar's centre (for the cult's pilgrims and its dawn bells). */
+    /** A living altar, as the compats see it. */
+    public record Altar(UUID id, BlockPos pos, Phase phase, long born) {}
+
+    /** Every living altar (not ending). */
+    public static List<Altar> living(MinecraftServer server) {
+        List<Altar> out = new ArrayList<>();
+        for (Site s : data(server.overworld()).sites) if (s.phase != Phase.ENDED) out.add(new Altar(s.id, s.pos, s.phase, s.born));
+        return out;
+    }
+
     public static List<BlockPos> altars(MinecraftServer server) {
         List<BlockPos> out = new ArrayList<>();
         for (Site s : data(server.overworld()).sites) if (s.phase != Phase.ENDED) out.add(s.pos);
@@ -437,6 +481,7 @@ public final class Calling {
         }
         bar(ow, s);
         scenery(ow, s);
+        if (hooks != null && s.phase != Phase.ENDED) hooks.second(ow, s.id, s.pos, s.phase, (now - s.born) / 20, s.radius, boss(ow, s));
     }
 
     private static boolean anyNear(ServerLevel ow, Site s, double r) {
@@ -486,7 +531,7 @@ public final class Calling {
         if (r == null || r.isRising()) return;
         List<Believer> praying = believers(ow, s);
         int before = s.rite;
-        s.prayer += 1 + PRAYER * praying.size();
+        s.prayer += (1 + PRAYER * praying.size()) * (hooks == null ? 1F : hooks.riteRate(s.id));
         while (s.prayer >= 1) {
             s.rite++;
             s.prayer -= 1;
@@ -526,6 +571,8 @@ public final class Calling {
         BellRinger r = ringer(ow, s, false);
         if (r != null) r.anchor(null);                                                   // it steps down from its plinth and fights
         ow.playSound(null, s.pos, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 3F, 0.5F);
+        empower(boss, s.tithe);
+        if (hooks != null) hooks.called(ow, s.id, boss);
         GroidCinematics.LOG.info("[cine] the Calling is complete at {} (strength {}): {} stands", s.pos, strength, s.rung.label);
     }
 
@@ -573,10 +620,14 @@ public final class Calling {
     private static void called(ServerLevel ow, Site s, boolean near) {
         long now = ow.getGameTime();
         LivingEntity boss = boss(ow, s);
-        if (boss == null || !boss.isAlive()) {
-            end(ow, s, true);
+        if (boss == null) {
+            // not found: only gone if the chunk it was last seen in has its entities loaded (a real death ends it in died(); this is a body removed some other way)
+            BlockPos last = s.bossAt == 0 ? s.pos : BlockPos.of(s.bossAt);
+            if (ow.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(last)) && ow.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(s.pos))) end(ow, s, false);
             return;
         }
+        if (!boss.isAlive()) return;                                                       // dying: died() ends it
+        s.bossAt = boss.blockPosition().asLong();
         if (near) {
             double grow = Math.min(1.0, (now - s.calledAt) / (CineConfig.HAND_CALLING_GROW_SECONDS.get() * 20.0));
             s.radius = 12 + (CineConfig.HAND_CALLING_RADIUS.get() - 12) * grow;
@@ -612,7 +663,8 @@ public final class Calling {
             for (int i = 0; i < SEALS; i++) s.rebuildAt.set(i, s.openUntil + i * 160L);
             ow.playSound(null, s.pos, SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 4F, 0.4F);
         }
-        for (int i = 0; i < SEALS; i++) if (!s.up.get(i) && s.openUntil != 0 && now >= s.rebuildAt.get(i)) {
+        for (int i = 0; i < SEALS; i++) if (!s.up.get(i) && s.rebuildAt.get(i) > 0 && now >= s.rebuildAt.get(i)) {
+            s.rebuildAt.set(i, 0L);                                                         // each is raised once, in its turn, whatever the others do
             raiseSeal(ow, s, i);
             if (s.sealsUp() == 1) s.openUntil = 0;                                          // one standing again: the ward is back
         }
@@ -844,6 +896,7 @@ public final class Calling {
     /** {@code won}: what it called fell (the Calling is undone and the guards fall with it); otherwise the rite was broken (the cult withdraws). */
     private static void end(ServerLevel ow, Site s, boolean won) {
         s.phase = Phase.ENDED;
+        if (hooks != null) hooks.ended(ow, s.id, won);
         for (Mob m : guards(ow, s)) {
             HandCast.sendNear(ow, HandCast.SIGIL, m.position(), m.position(), 1.2, 14);
             m.discard();
@@ -907,7 +960,7 @@ public final class Calling {
         }
         if (s.bar == null) s.bar = new ServerBossEvent(Component.translatable("bar.groidcinematics.calling"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
         if (s.phase == Phase.CALLED) {
-            s.bar.setName(Component.translatable(s.sealsUp() > 0 ? "bar.groidcinematics.calling.ward" : "bar.groidcinematics.calling.open"));
+            s.bar.setName(Component.translatable("bar.groidcinematics.calling"));        // the colour and the fill say whether the seals hold; no words do
             s.bar.setColor(s.sealsUp() > 0 ? BossEvent.BossBarColor.PURPLE : BossEvent.BossBarColor.YELLOW);
             s.bar.setProgress(Math.max(0F, Math.min(1F, s.sealsUp() / (float) SEALS)));
         } else {
@@ -940,6 +993,24 @@ public final class Calling {
         }
     }
 
+    // ------------------------------------------------------------------ what was left in unloaded chunks
+
+    /**
+     * A body of an altar that has ended (it was in an unloaded chunk when the altar ended), or a Bell-Ringer that is not its altar's own (one was raised again while
+     * this one was unloaded), goes back into the ground as it loads.
+     */
+    @SubscribeEvent
+    public static void joined(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel sl) || !e.loadedFromDisk()) return;
+        var tag = e.getEntity().getPersistentData();
+        UUID id = tag.hasUUID(GUARD_TAG) ? tag.getUUID(GUARD_TAG) : tag.hasUUID(BOSS_TAG) ? tag.getUUID(BOSS_TAG) : null;
+        if (id == null) return;
+        Site site = null;
+        for (Site s : data(sl.getServer().overworld()).sites) if (s.id.equals(id) && s.phase != Phase.ENDED) site = s;
+        boolean stray = site == null || e.getEntity() instanceof BellRinger && site.ringer != null && !site.ringer.equals(e.getEntity().getUUID());
+        if (stray) e.setCanceled(true);
+    }
+
     // ------------------------------------------------------------------ the Hierophant's death
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -960,6 +1031,53 @@ public final class Calling {
         if (s != null && s.phase == Phase.CALLED) {
             end(sl, s, true);
             data(sl.getServer().overworld()).setDirty();
+        }
+    }
+
+    // ------------------------------------------------------------------ sacrifices (compat/holyhell: the Zealots drag the land's beasts to the altar)
+
+    /**
+     * A beast (or a villager) is given to the altar {@code site}: during the rite it quickens it by a twentieth; once something has been called it grows by
+     * {@link #SACRIFICE_POWER} (health and damage, at most {@link #SACRIFICE_MAX}) and is mended by as much. Every sacrifice is counted for what the next rite calls.
+     */
+    public static void sacrifice(ServerLevel ow, UUID site, Vec3 at) {
+        Data d = data(ow.getServer().overworld());
+        for (Site s : d.sites) if (s.id.equals(site) && s.phase != Phase.ENDED) {
+            s.tithe++;
+            if (s.phase == Phase.RITE) s.rite = Math.min(CineConfig.HAND_RITE_SECONDS.get() - 1, s.rite + CineConfig.HAND_RITE_SECONDS.get() / 20);
+            LivingEntity boss = boss(ow, s);
+            if (s.phase == Phase.CALLED && boss != null && boss.isAlive()) {
+                empower(boss, s.tithe);
+                boss.heal((float) (boss.getMaxHealth() * SACRIFICE_POWER));
+                HandFx.line(ow, at, boss.position().add(0, boss.getBbHeight() * 0.6, 0), HandFx.CRIMSON);
+            }
+            HandFx.column(ow, at, 1.2, 6);
+            HandFx.bell(ow, s.pos, 3F, 0.35F);
+            ow.playSound(null, BlockPos.containing(at), SoundEvents.WITHER_SHOOT, SoundSource.HOSTILE, 2F, 0.5F);
+            GroidCinematics.LOG.info("[cult] the altar at {} has a sacrifice ({} in all)", s.pos, s.tithe);
+            d.setDirty();
+            return;
+        }
+    }
+
+    /** How many sacrifices the altar {@code site} has had (0 if there is no such altar). */
+    public static int tithe(MinecraftServer server, UUID site) {
+        for (Site s : data(server.overworld()).sites) if (s.id.equals(site)) return s.tithe;
+        return 0;
+    }
+
+    /** Health and damage of what an altar called, raised by its sacrifices (a fixed modifier, replaced as the count grows). */
+    private static void empower(LivingEntity boss, int tithe) {
+        double add = Math.min(SACRIFICE_MAX, tithe * SACRIFICE_POWER);
+        for (var attr : new net.minecraft.world.entity.ai.attributes.Attribute[]{net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH,
+                net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE}) {
+            var a = boss.getAttribute(attr);
+            if (a == null) continue;
+            float frac = boss.getHealth() / boss.getMaxHealth();
+            a.removeModifier(TITHE_POWER);
+            if (add > 0) a.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(TITHE_POWER, "groid_tithe", add,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL));
+            if (attr == net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH) com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> boss.setHealth(boss.getMaxHealth() * frac));
         }
     }
 

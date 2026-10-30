@@ -97,6 +97,11 @@ public class Occultore extends OccultMob {
         }
     }
 
+    @Override
+    protected boolean winding() {
+        return lungeTo != null || blinkTo != null;
+    }
+
     /** The lunge: the line is shown while it holds, then it runs it in one bound and strikes whoever is still on it. */
     private void lunge(ServerLevel level) {
         getNavigation().stop();
@@ -114,7 +119,7 @@ public class Occultore extends OccultMob {
         HandFx.line(level, lungeFrom.add(0, 1, 0), to.add(0, 1, 0), HandFx.CRIMSON);
         for (Player p : level.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(lungeFrom, to).inflate(1.2, 2, 1.2),
                 p -> p.isAlive() && !p.isCreative() && !p.isSpectator() && onLine(p.position(), lungeFrom, to, 1.1))) {
-            p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.2));
+            p.hurt(working(), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.2));
             p.setSecondsOnFire(4);
         }
         Vec3 land = to;

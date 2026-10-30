@@ -130,6 +130,11 @@ public final class BellRinger extends OccultMob {
     }
 
     @Override
+    public float capScale() {
+        return super.capScale() * Math.max(MIN_WARD, 1F - PER_BELIEVER * believersNear());
+    }
+
+    @Override
     protected float wardFactor(DamageSource source) {
         return super.wardFactor(source) * Math.max(MIN_WARD, 1F - PER_BELIEVER * believersNear());
     }

@@ -432,8 +432,7 @@ public final class LordOfGehinnom extends LadderBoss {
         protected void start(ServerLevel level, LivingEntity t) {
             act("roar");
             sound(SoundEvents.RAVAGER_ROAR, 2.4F, 0.4F);
-            HandFx.bell(level, blockPosition(), 4F, 0.35F);
-            for (Player p : players(R + 4)) p.displayClientMessage(Component.translatable("groidcinematics.ladder.kneel"), true);
+            HandFx.bell(level, blockPosition(), 4F, 0.35F);                    // no words: the closing ring and the bell are the warning
         }
 
         @Override

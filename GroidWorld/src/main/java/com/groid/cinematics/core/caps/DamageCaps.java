@@ -54,12 +54,34 @@ public final class DamageCaps {
             return asked;
         }
         float health = boss.getHealth();
-        float result = DamageCapMath.apply(health, asked, r.maxPerHit(), r.maxPerWindow(), r.window() ? r.windowTicks() : 0, window, boss.level().getGameTime());
+        double scale = scale(boss);
+        float result = DamageCapMath.apply(health, asked, r.maxPerHit() * scale, r.maxPerWindow() * scale, r.window() ? r.windowTicks() : 0, window, boss.level().getGameTime());
         if (result > asked && REPORTED.add(key)) {
             GroidCinematics.LOG.info("[caps] {}: a blow of {} was held to {} (first time this session; limits {} per hit, {} per {} ticks)",
                     r.name(), Math.round(health - asked), Math.round(health - result), Math.round(r.maxPerHit()), Math.round(r.maxPerWindow()), r.windowTicks());
         }
         return result;
+    }
+
+    /**
+     * What the caps are multiplied by for this body. The cult's (docs/AGE_OF_THE_OPEN_HAND.md 9.0): its ward (an altar's seals, its veil) shrinks the caps rather than the blow,
+     * since a warded blow of 100,000 is still far over any cap; and the caps follow {@code handHardness} as its health does. A body may also scale its own ({@link Scaled}).
+     */
+    private static double scale(LivingEntity boss) {
+        double k = 1;
+        if (com.groid.cinematics.openhand.mob.OccultMob.isHand(boss)) {
+            k *= com.groid.cinematics.openhand.calling.Calling.wardFactor(boss);
+            try {
+                k *= CineConfig.HAND_HARDNESS.get();
+            } catch (IllegalStateException notLoaded) {}
+        }
+        if (boss instanceof Scaled s) k *= s.capScale();
+        return k;
+    }
+
+    /** A capped body whose caps change with what it is doing (the Seraph: shut, its eye takes a fifth). */
+    public interface Scaled {
+        float capScale();
     }
 
     /** Only the capped entity types, for the mixin's cheap early exit. */

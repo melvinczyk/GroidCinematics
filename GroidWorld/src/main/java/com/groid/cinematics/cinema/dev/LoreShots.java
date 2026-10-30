@@ -2360,6 +2360,69 @@ final class LoreShots {
         }
     }
 
+    /**
+     * Autoshot {@code holycult} (needs HolyHell): the cult's HolyHell bodies close up, then an altar's veil and its four Veilkeepers, a Zealot taking a cow, the Seraph's
+     * gaze, the veil broken, what the altar called shelled at half its life, and a raid on a bed. Frames in run/screenshots/holycult_*.png.
+     */
+    static void holyCultPlan() {
+        AutoShot.wait(100);
+        cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",
+                "effect give @s minecraft:resistance 100000 4 true", "effect give @s minecraft:regeneration 100000 4 true", "effect give @s minecraft:fire_resistance 100000 0 true",
+                "tp @s 0.5 -60 0.5 0 5", "groid age on", "kill @e[type=!player]");
+        AutoShot.wait(40);
+        String[] kinds = {"seraph", "zealot", "offering", "veilkeeper", "penitent"};
+        double[] back = {9, 6, 4, 5, 6};
+        for (int i = 0; i < kinds.length; i++) {
+            cmd("kill @e[type=!player]", "summon groidcinematics:" + kinds[i] + " 0.5 -59 9.5 {NoAI:1b,Rotation:[180f,0f]}");
+            AutoShot.wait(60);
+            shot("holycult_mob_" + kinds[i] + "_front.png", "tp @s 0.5 -57.5 " + (9.5 - back[i]) + " facing entity @e[type=groidcinematics:" + kinds[i] + ",limit=1] eyes", 10);
+            shot("holycult_mob_" + kinds[i] + "_side.png", "tp @s " + (0.5 + back[i] * 0.8) + " -57.5 " + (9.5 - back[i] * 0.6) + " facing entity @e[type=groidcinematics:" + kinds[i] + ",limit=1] eyes", 10);
+        }
+        cmd("kill @e[type=!player]", "tp @s 0.5 -60 0.5 0 5", "groid altar start");
+        AutoShot.wait(780);                                              // the whole Gathering: the veil rises at 25 s
+        shot("holycult_veil_wide.png", "tp @s 44.5 -42 34.5 facing 8.5 -56 0.5", 30);
+        shot("holycult_veil_post.png", "tp @s 31.5 -52 24.5 facing 23.5 -55 15.5", 20);
+        cmd("groid altar veil");
+        // the land: cows to take, and someone for the cult to hunt
+        cmd("setblock 8 -60 -35 minecraft:water", "gamemode survival", "tp @s 8.5 -60 -34.5 0 0");   // standing in water: the Seraph's fire never covers the frame
+        for (int i = 0; i < 8; i++) cmd("summon minecraft:cow " + (-30 + i * 8) + " -60 " + (40 + (i % 3) * 4));
+        AutoShot.wait(400);
+        cmd("kill @e[type=groidcinematics:wisp]");
+        cmd("kill @e[type=groidcinematics:seeping]");                     // their ink blinds: not in these frames
+        for (int i = 1; i <= 3; i++) {
+            cmd("effect clear @s minecraft:blindness");
+            shot("holycult_seraph_gaze_" + i + ".png", "tp @s 8.5 -60 -34.5 facing entity @e[type=groidcinematics:seraph,limit=1] eyes", 22);
+        }
+        cmd("gamemode creative", "kill @e[type=groidcinematics:wisp]");
+        shot("holycult_land.png", "tp @s 8.5 -30 -60.5 facing 8.5 -58 20.5", 20);
+        shot("holycult_zealot.png", "execute at @e[type=groidcinematics:zealot,limit=1,sort=random] run tp @s ~5 ~3 ~5 facing entity @e[type=groidcinematics:zealot,limit=1,sort=nearest] eyes", 10);
+        cmd("groid altar veil", "groid altar status");
+        // the veil broken: Penitents, then their Veilkeepers
+        cmd("kill @e[type=groidcinematics:penitent]");
+        AutoShot.wait(20);
+        cmd("kill @e[type=groidcinematics:veilkeeper]");
+        shot("holycult_veil_down.png", "tp @s 44.5 -42 34.5 facing 8.5 -56 0.5", 40);
+        cmd("groid altar veil");
+        // called: the Lord, brought to half life: the Veilkeepers come back and shell it
+        cmd("gamemode creative", "groid altar sacrifice", "groid altar sacrifice", "groid altar rung lord", "groid altar call");
+        AutoShot.wait(160);
+        cmd("tp @s 30.5 -50 20.5", "groid altar halve");
+        AutoShot.wait(60);
+        shot("holycult_shell.png", "tp @s 30.5 -50 20.5 facing entity @e[type=groidcinematics:lord_of_gehinnom,limit=1] eyes", 20);
+        cmd("groid altar veil", "groid altar status");
+        // a raid on a bed 140 blocks off
+        cmd("spawnpoint @s 8 -60 -140", "setblock 8 -60 -137 minecraft:water", "tp @s 8.5 -60 -136.5 0 0", "gamemode survival");
+        AutoShot.wait(60);
+        cmd("groid altar raid");
+        AutoShot.wait(160);
+        cmd("gamemode creative", "kill @e[type=groidcinematics:wisp]");
+        shot("holycult_raid.png", "tp @s 8.5 -50 -150.5 facing 8.5 -58 -110.5", 10);
+        cmd("gamemode creative", "groid altar end");
+        AutoShot.wait(80);
+        cmd("groid altar veil");
+        AutoShot.wait(20);
+    }
+
     static void callingPlan(boolean mobsOnly) {
         AutoShot.wait(100);
         cmd("gamerule sendCommandFeedback false", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "gamemode creative",

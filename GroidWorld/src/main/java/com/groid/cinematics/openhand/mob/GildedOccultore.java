@@ -33,6 +33,11 @@ public final class GildedOccultore extends Occultore {
     }
 
     @Override
+    protected boolean winding() {
+        return cleaveDir != null || super.winding();
+    }
+
+    @Override
     protected void work(ServerLevel level, LivingEntity t) {
         if (cleaveDir != null) {
             getNavigation().stop();
@@ -47,7 +52,7 @@ public final class GildedOccultore extends Occultore {
             for (Player p : playersNear(position(), CLEAVE_R)) {
                 Vec3 to = p.position().subtract(position()).multiply(1, 0, 1);
                 if (to.lengthSqr() > 0.01 && Math.acos(Math.max(-1, Math.min(1, to.normalize().dot(cleaveDir)))) > CLEAVE_HALF) continue;
-                p.hurt(damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.8));
+                p.hurt(working(), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.8));
                 Vec3 push = to.lengthSqr() > 0.01 ? to.normalize().scale(1.1) : cleaveDir;
                 p.push(push.x, 0.75, push.z);
                 p.hurtMarked = true;
