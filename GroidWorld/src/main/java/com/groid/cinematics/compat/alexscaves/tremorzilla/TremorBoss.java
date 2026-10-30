@@ -100,6 +100,17 @@ public final class TremorBoss {
         return m.getPersistentData().getBoolean(ULTRA);
     }
 
+    /** Alex's Caves' own attack damage for Tremorzilla: the number our moves' damage was written against. */
+    static final float REF_ATTACK = 30F;
+
+    /**
+     * How many times its written numbers a blow of ours lands for: its live attack damage (the pack's datapack, Auto Leveling, Ultra's +50%) over
+     * Alex's Caves' 30. Never under 1, so a Tremorzilla the pack has no entry for hits as it did.
+     */
+    static float hit(TremorzillaEntity m) {
+        return Math.max(1F, (float) m.getAttributeValue(Attributes.ATTACK_DAMAGE) / REF_ATTACK);
+    }
+
     public static float scale() {
         try {
             return CineConfig.TREMORZILLA_SCALE.get().floatValue();
@@ -462,7 +473,7 @@ public final class TremorBoss {
 
     static void release(ServerLevel level, TremorzillaEntity m, boolean ultra, @Nullable LivingEntity target) {
         double reach = 10 + m.getBbWidth() * 1.2;
-        float dmg = ultra ? 30F : 20F;
+        float dmg = 20F * hit(m);                                       // Ultra's +50% attack damage is in hit()
         Vec3 c = m.position();
         level.playSound(null, m.blockPosition(), sound("tremorzilla_stomp_attack"), SoundSource.HOSTILE, 10F, 0.6F);
         level.playSound(null, m.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 10F, 0.5F);

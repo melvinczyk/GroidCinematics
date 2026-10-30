@@ -258,7 +258,7 @@ public final class TremorAttacks {
     /** That foot coming down: shake, rubble, crush. */
     private static void footDown(ServerLevel level, TremorzillaEntity m, int foot, float dmg, float shake) {
         net.minecraft.world.phys.AABB box = com.groid.cinematics.core.titan.Titans.legs(m, TremorBoss.scale(), 1F)[foot];
-        com.groid.cinematics.core.titan.Titans.impact(level, m, new Vec3(box.getCenter().x, m.getY(), box.getCenter().z), box.getXsize() * 0.8, dmg, shake,
+        com.groid.cinematics.core.titan.Titans.impact(level, m, new Vec3(box.getCenter().x, m.getY(), box.getCenter().z), box.getXsize() * 0.8, dmg * TremorBoss.hit(m), shake,
                 TremorBoss.sound("tremorzilla_stomp_attack"));
     }
 
@@ -344,7 +344,7 @@ public final class TremorAttacks {
                 if (t % 2 == 0) {
                     m.breakBlocksInBoundingBox(ultra ? 3.5F : 2.5F);
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(1.5, 0, 1.5), e -> !(e instanceof TremorzillaEntity) && e.isAlive())) {
-                        e.hurt(m.damageSources().mobAttack(m), 24F * k);
+                        e.hurt(m.damageSources().mobAttack(m), 24F * k * TremorBoss.hit(m));
                         e.push(s.dir.x * 3, 0.9, s.dir.z * 3);
                         e.hurtMarked = true;
                     }
@@ -373,7 +373,7 @@ public final class TremorAttacks {
                         Vec3 to = e.position().subtract(m.position()).multiply(1, 0, 1);
                         double dd = to.length();
                         if (dd > rr + e.getBbWidth() || (dd > 1e-3 && to.scale(1 / dd).dot(look) < 0.2)) continue;
-                        e.hurt(m.damageSources().mobAttack(m), 16F * k);
+                        e.hurt(m.damageSources().mobAttack(m), 16F * k * TremorBoss.hit(m));
                         Vec3 dir = dd < 1e-3 ? look : to.scale(1 / dd);
                         e.push(dir.x * 1.8, 0.5, dir.z * 1.8);
                         e.hurtMarked = true;
@@ -441,7 +441,7 @@ public final class TremorAttacks {
             m.setTarget(victim);
             level.playSound(null, m.blockPosition(), TremorBoss.sound("tremorzilla_beam_start"), SoundSource.HOSTILE, 10F, 1.0F);
             level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, mouth.x, mouth.y, mouth.z, 1, 0, 0, 0, 0);
-            victim.hurt(com.github.alexmodguy.alexscaves.server.misc.ACDamageTypes.causeTremorzillaBeamDamage(level.registryAccess(), m), 100F);
+            victim.hurt(com.github.alexmodguy.alexscaves.server.misc.ACDamageTypes.causeTremorzillaBeamDamage(level.registryAccess(), m), 100F * TremorBoss.hit(m));
         }
         if (blast >= 52) {
             m.wantsToUseBeamFromServer = false;
@@ -546,7 +546,7 @@ public final class TremorAttacks {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(r + 2, 4, r + 2), e -> !(e instanceof TremorzillaEntity) && e.isAlive())) {
             double d = Math.sqrt(e.distanceToSqr(c.x, e.getY(), c.z));
             if (d < r - 2.5 || d > r + 1 || !e.onGround() || !s.struck.add(e.getId())) continue;
-            e.hurt(m.damageSources().mobAttack(m), dmg);
+            e.hurt(m.damageSources().mobAttack(m), dmg * TremorBoss.hit(m));
             Vec3 out = e.position().subtract(c).multiply(1, 0, 1).normalize();
             e.push(out.x * 0.8, 1.0, out.z * 0.8);
             e.hurtMarked = true;
@@ -713,7 +713,7 @@ public final class TremorAttacks {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(radius), e -> !(e instanceof TremorzillaEntity) && e.isAlive())) {
             if (Math.sqrt(e.distanceToSqr(m)) > radius + m.getBbWidth() * 0.5) continue;
             if (grounded && !e.onGround()) continue;
-            e.hurt(m.damageSources().mobAttack(m), dmg);
+            e.hurt(m.damageSources().mobAttack(m), dmg * TremorBoss.hit(m));
             Vec3 dir = e.position().subtract(c).multiply(1, 0, 1).normalize();
             e.push(dir.x * out, up, dir.z * out);
             e.hurtMarked = true;

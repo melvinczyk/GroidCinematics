@@ -508,6 +508,14 @@ public final class DagonAttacks {
     private static final float PILLAR_HEIGHT = 30F, PILLAR_WIDTH = 1.8F;
 
     /** A pillar of its beam up out of the ground at {@code at}, marked (a stub of the same beam) until {@code delay} ticks from now. */
+    /** Ben's Titans' own attack damage for Dagonzilla Evolved: the number the pillars' damage was written against. */
+    static final float REF_ATTACK = 45F;
+
+    /** A pillar's written number times its live attack damage (the pack's datapack, Auto Leveling, Evolved's +50%) over {@link #REF_ATTACK}, never under once. */
+    static float hit(LivingEntity by) {
+        return Math.max(1F, (float) by.getAttributeValue(Attributes.ATTACK_DAMAGE) / REF_ATTACK);
+    }
+
     static void pillar(ServerLevel level, Vec3 at, int delay, LivingEntity by, float dmg) {
         if (PILLARS.size() > 600) return;
         PILLARS.add(new Pillar(level, at, level.getGameTime() + delay, by, dmg));
@@ -531,7 +539,7 @@ public final class DagonAttacks {
             LivingEntity by = p.by.isRemoved() ? null : p.by;
             AABB box = new AABB(c.x - 2.2, c.y - 1, c.z - 2.2, c.x + 2.2, c.y + PILLAR_HEIGHT, c.z + 2.2);
             for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, box, v -> v.isAlive() && !DagonBoss.isDagon(v) && !(v instanceof Player pl && (pl.isCreative() || pl.isSpectator())))) {
-                if (v.hurt(beam(level, by), p.dmg)) {
+                if (v.hurt(beam(level, by), by == null ? p.dmg : p.dmg * hit(by))) {
                     v.push(0, 1.1, 0);
                     v.hurtMarked = true;
                 }
