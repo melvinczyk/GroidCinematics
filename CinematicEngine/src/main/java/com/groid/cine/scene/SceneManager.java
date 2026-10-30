@@ -6,6 +6,8 @@ import com.groid.cine.net.CineNet;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
@@ -17,7 +19,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.DoubleSupplier;
 import java.util.function.Function;
@@ -42,6 +46,12 @@ public final class SceneManager {
         QUIET.add(quiet);
     }
     private static int nextId = 1;
+    /** How far from a viewer mobs are held still while a scene plays. */
+    private static final double FREEZE_RANGE = 64;
+    /** Marks a mob this class holds, so one left held by a crash is let go when it loads. */
+    private static final String FROZEN_TAG = "cine_frozen";
+    /** The mobs held still now (their AI off), let go when no scene's viewer is near. */
+    private static final Set<UUID> FROZEN = new HashSet<>();
     /** The NEARBY audience's reach when a scene names none: the engine's setting, unless a mod supplies its own. */
     private static DoubleSupplier defaultRange = EngineConfig.RANGE::get;
 
@@ -229,6 +239,51 @@ public final class SceneManager {
             if (s.skip && !s.stopped) fastForward(s, t + 1);
             if (s.stopped || s.skip || t >= s.duration()) end(s);
         }
+        if (level.getGameTime() % 5 == 0) freeze(level);
+    }
+
+    /**
+     * Mobs near a scene's viewers stand still and drop their targets while it plays, so nothing is aggroed on the watchers (or loud) when they
+     * are let go. Mobs that already have no AI (the scene's own cast, a boss held by its mod) are left as they are.
+     */
+    private static void freeze(ServerLevel level) {
+        Set<UUID> hold = new HashSet<>();
+        for (ActiveScene s : SCENES) {
+            if (s.level != level || s.stopped || s.skip) continue;
+            Entity subject = s.subject();
+            for (ServerPlayer p : level.players()) {
+                if (!s.viewers.contains(p.getUUID())) continue;
+                for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(FREEZE_RANGE))) {
+                    if (m == subject || !m.isAlive()) continue;
+                    if (!FROZEN.contains(m.getUUID())) {
+                        if (m.isNoAi()) continue;
+                        m.setNoAi(true);
+                        m.addTag(FROZEN_TAG);
+                        FROZEN.add(m.getUUID());
+                    }
+                    m.setTarget(null);
+                    hold.add(m.getUUID());
+                }
+            }
+        }
+        for (UUID id : new ArrayList<>(FROZEN)) {
+            if (hold.contains(id)) continue;
+            Entity e = level.getEntity(id);
+            if (e == null) {                                      // in another level, or gone: forgotten once no scene is left
+                if (SCENES.isEmpty()) FROZEN.remove(id);
+                continue;
+            }
+            FROZEN.remove(id);
+            if (e instanceof Mob m && m.getTags().remove(FROZEN_TAG)) m.setNoAi(false);
+        }
+    }
+
+    /** A mob saved while held (a crash mid-scene) wakes when it loads, unless a scene near it holds it again. */
+    @SubscribeEvent
+    public static void onJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        if (e.getLevel().isClientSide || !(e.getEntity() instanceof Mob m) || !m.getTags().contains(FROZEN_TAG) || FROZEN.contains(m.getUUID())) return;
+        m.removeTag(FROZEN_TAG);
+        m.setNoAi(false);
     }
 
     /** Joining: every five ticks, after the levels (a ferry moves a player between levels, never in the middle of one's tick). */
@@ -346,6 +401,7 @@ public final class SceneManager {
     private static void end(ActiveScene s) {
         SCENES.remove(s);
         s.stopped = true;
+        freeze(s.level);
         for (ServerPlayer p : new ArrayList<>(s.level.players())) {
             if (s.viewers.contains(p.getUUID())) CineNet.send(p, new CineNet.Stop(s.id));
         }
