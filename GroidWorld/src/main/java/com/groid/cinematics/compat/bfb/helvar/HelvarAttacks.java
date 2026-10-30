@@ -225,6 +225,7 @@ public final class HelvarAttacks {
             SoulFx.spawn(level, SoulFx.SEAL, at, land, 1.3F, 0, 0);
             SoulFx fx = SoulFx.blade(level, top, down.scale(1.4), land + 12);
             fx.setParam(land - 7);
+            fx.setRadius(1.5F);                         // his sword at its own size, near enough
             at(h, now + land - 7, () -> {
                 level.playSound(null, BlockPos.containing(top), SoundEvents.TRIDENT_THROW, SoundSource.HOSTILE, 0.9F, 0.5F);
                 fly(level, h, fx, top, down, dmg, 0);

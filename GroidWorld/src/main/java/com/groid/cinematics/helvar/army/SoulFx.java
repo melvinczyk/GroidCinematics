@@ -175,7 +175,8 @@ public class SoulFx extends Entity implements HostEntities.Ephemeral {
     @Override
     public void tick() {
         super.tick();
-        if (kind() == BLADE) setPos(position().add(getDeltaMovement()));
+        // a blade hangs where it was made for its hover ({@code param} ticks), then flies: in step with its hits (HelvarAttacks.fly)
+        if (kind() == BLADE && tickCount >= param()) setPos(position().add(getDeltaMovement()));
         if (level().isClientSide()) return;
         if (--ttl <= 0) {
             discard();

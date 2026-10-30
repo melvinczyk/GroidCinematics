@@ -315,7 +315,7 @@ public final class HelvarFight {
             level.addFreshEntity(c);
             f.candles.add(c.getUUID());
             made.add(c);
-            SoulFx.spawn(level, SoulFx.RISE, c.position(), 16, 1, 0, 0);
+            com.groid.cinematics.helvar.army.Rising.up(level, c, 22);
         }
         if (made.isEmpty()) {
             f.nextCandles = now + 20 * 10;
@@ -466,7 +466,7 @@ public final class HelvarFight {
             if (p.charge) m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 1, false, false));
             level.addFreshEntity(m);
             f.adds.add(m.getUUID());
-            SoulFx.spawn(level, SoulFx.RISE, m.position(), 16, 1, 0, 0);
+            com.groid.cinematics.helvar.army.Rising.up(level, m);
         }
     }
 
@@ -528,7 +528,7 @@ public final class HelvarFight {
         level.addFreshEntity(c);
         f.clerk = c.getUUID();
         f.adds.add(c.getUUID());
-        SoulFx.spawn(level, SoulFx.RISE, c.position(), 16, 1, 0, 0);
+        com.groid.cinematics.helvar.army.Rising.up(level, c);
         level.playSound(null, at, SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 2F, 0.6F);
         return 15;
     }

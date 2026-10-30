@@ -28,7 +28,10 @@ public final class HelvarFxDraw {
     public static final ResourceLocation SEAL = GroidCinematics.id("textures/fx/helvar_seal.png"), CRACK = GroidCinematics.id("textures/fx/crack.png"),
             BLADE = GroidCinematics.id("textures/fx/soul_blade.png"), FIRE = HadeanFx.FIRE, GLOW = HadeanFx.GLOW, FLARE = HadeanFx.FLARE,
             WHITE = HadeanFx.WHITE;
-    public static final ResourceLocation LIGHT = bfb("light"), IMPACT = bfb("impact");
+    public static final ResourceLocation LIGHT = bfb("light"), IMPACT = bfb("impact"), SOUL_WAVE = bfb("soul_shockwave"), SHOCK = bfb("shockwave"),
+            SHOCK_L = bfb("shockwave_large");
+    /** His own sword for the blades and the lance (needs his model: Block Factory's Bosses, and GeckoLib to read it). */
+    private static final boolean SWORD = BFB && ModList.get().isLoaded("geckolib");
     public static final ResourceLocation[] FACES = seq("knight/souls_%d", 1, 9), SWOOP = seq("knight/spin_soul_%02d", 1, 32), FLAMES = seq("knight/flame_%02d", 0, 29),
             RINGS = seq("ring_%d", 1, 8), RIFTS = seq("rift_%d", 1, 20), IMPULSE = seq("knight/impulse_%d", 0, 9), SMOKE = seq("fancy_smoke_%d", 1, 16),
             GUST = seq("knight/gust_%02d", 1, 12);
@@ -80,6 +83,20 @@ public final class HelvarFxDraw {
     public static void flat(MultiBufferSource b, ResourceLocation tex, PoseStack ps, Vec3 o, Vec3 c, double r, double rot, int col) {
         Vec3 ex = new Vec3(Math.cos(rot) * r, 0, Math.sin(rot) * r), ez = new Vec3(-Math.sin(rot) * r, 0, Math.cos(rot) * r);
         Draw.quadUv(add(b, tex), ps, o, c.subtract(ex).subtract(ez), c.add(ex).subtract(ez), c.add(ex).add(ez), c.subtract(ex).add(ez), col, 0, 0, 1, 1);
+    }
+
+    /** A textured quad a b c d with a colour per corner (the top fading out, say). */
+    private static void quadCol(VertexConsumer vc, PoseStack ps, Vec3 o, Vec3 a, Vec3 b, Vec3 c, Vec3 d, int ca, int cb, int cc, int cd,
+                                float u0, float v0, float u1, float v1) {
+        org.joml.Matrix4f m = ps.last().pose();
+        vtx(vc, m, a, o, ca, u0, v0);
+        vtx(vc, m, b, o, cb, u1, v0);
+        vtx(vc, m, c, o, cc, u1, v1);
+        vtx(vc, m, d, o, cd, u0, v1);
+    }
+
+    private static void vtx(VertexConsumer vc, org.joml.Matrix4f m, Vec3 p, Vec3 o, int c, float u, float v) {
+        vc.vertex(m, (float) (p.x - o.x), (float) (p.y - o.y), (float) (p.z - o.z)).color((c >> 16) & 255, (c >> 8) & 255, c & 255, (c >>> 24) & 255).uv(u, v).endVertex();
     }
 
     public static void sprite(MultiBufferSource b, ResourceLocation tex, PoseStack ps, Vec3 o, Vec3 p, float size, float spin, int col) {
@@ -230,16 +247,59 @@ public final class HelvarFxDraw {
 
     // ------------------------------------------------------------------ what erupts, rolls, splits and falls
 
-    /** Soul fire erupting out of the floor: a column that bursts up and thins, souls climbing it, a ring thrown out at its foot. */
+    /**
+     * Soul fire standing up out of the floor: his own flame (the Underworld Knight's sprites) in rings of crossed sheets turning about
+     * {@code base}, wide at the foot and guttering thin at the top, a soft core of light down the middle. Never a drawn tube.
+     */
+    public static void flameColumn(MultiBufferSource b, PoseStack ps, Vec3 o, Vec3 base, double h, double r, float a, float t, int seed) {
+        if (a <= 0.01F || h <= 0.05) return;
+        double w = Math.max(0.5, r * 1.9);
+        int layers = Math.max(1, (int) Math.ceil(h / (w * 0.55)));
+        for (int l = 0; l < layers; l++) {
+            double y = l * h / layers, k = l / (double) layers;
+            double lw = w * (1.05 - 0.55 * k), lh = Math.min(h - y + lw * 0.2, lw * 1.35);
+            int around = l == 0 ? 4 : 3;
+            for (int i = 0; i < around; i++) {
+                double ang = i * Math.PI * 2 / around + t * 0.06 + l * 0.9 + seed;
+                Vec3 p = base.add(Math.cos(ang) * r * 0.32, y, Math.sin(ang) * r * 0.32);
+                float fa = a * (float) (1 - 0.45 * k);
+                upright(b, loop(FLAMES, t, 0.9F, i + l * 3 + seed), ps, o, p, lw, lh, col(l == 0 ? HadeanFx.mix(BLUE, HOT, 0.25F) : BLUE, fa));
+            }
+        }
+        upright(b, GLOW, ps, o, base, w * 0.7, h * 1.08, col(HadeanFx.mix(BLUE, HOT, 0.5F), a * 0.55F));
+    }
+
+    /** Block Factory's soul shockwave (a dome of soul-light, as his own landings throw): standing on {@code c}, {@code r} out. */
+    public static void dome(MultiBufferSource b, PoseStack ps, Vec3 o, Vec3 c, double r, float a) {
+        if (a <= 0.01F || r <= 0.05) return;
+        upright(b, SOUL_WAVE, ps, o, c.add(0, -0.05, 0), r * 2, r * 1.05, col(0xFFFFFF, a));
+    }
+
+    /** A wall of soul-light standing round {@code c} at {@code r}, {@code h} high (the bright foot of his soul shockwave, round the ring). */
+    public static void crest(MultiBufferSource b, PoseStack ps, Vec3 o, Vec3 c, double r, double h, float a, float t) {
+        if (a <= 0.01F || h <= 0.02) return;
+        VertexConsumer vc = add(b, SOUL_WAVE);
+        int n = Math.max(12, Math.min(72, (int) (r * 5)));
+        int top = col(BLUE, 0), foot = col(HadeanFx.mix(BLUE, HOT, 0.3F), a);
+        for (int i = 0; i < n; i++) {
+            double a0 = i * Math.PI * 2 / n, a1 = (i + 1) * Math.PI * 2 / n;
+            Vec3 p0 = c.add(Math.cos(a0) * r, 0, Math.sin(a0) * r), p1 = c.add(Math.cos(a1) * r, 0, Math.sin(a1) * r);
+            float u0 = (float) ((i % 3) / 3.0 + t * 0.01), u1 = u0 + 1F / 3;
+            quadCol(vc, ps, o, p0.add(0, h, 0), p1.add(0, h, 0), p1, p0, top, top, foot, foot, u0, 0.42F, u1, 1F);
+        }
+    }
+
+    /** Soul fire erupting out of the floor: a column of his flame that bursts up and thins, souls climbing it, the shockwave thrown out at its foot. */
     private static void pillar(SoulFx e, MultiBufferSource b, PoseStack ps, Vec3 o, float t) {
         float life = e.life(), r = e.radius(), H = e.param() > 0 ? e.param() : 4.5F, k = t / life;
         float up = ease(t / 3F), a = 1F - Mth.clamp((t - life * 0.45F) / (life * 0.55F), 0, 1);
         double h = H * up * (1 + 0.15 * k);
-        HadeanFx.pillar(ps, b, o, o, h, r * 0.5 * (1 - 0.4 * k), a, BLUE, t);
-        // the blast at its foot: a flash, the ring
-        sprite(b, LIGHT, ps, o, o.add(0, 0.4, 0), (float) (r * 1.5 * (1 - k)), 0, col(BLUE, 0.6F * a));    // not white: stood on, it would blind
-        flat(b, at(RINGS, k * 1.4F), ps, o, o.add(0, 0.08, 0), r * (1.2 + 2.2 * ease(k * 1.5F)), 0, col(BLUE, a));
-        
+        flameColumn(b, ps, o, o, h, r * 0.62 * (1 - 0.35 * k), a, t, e.getId());
+        // the blast at its foot: his dome, the ring of the Knight's shockwave rolling out, a low flash (not white: stood on, it would blind)
+        float blast = 1F - Mth.clamp(t / 9F, 0, 1);
+        dome(b, ps, o, o, r * (0.7 + 1.4 * ease(t / 6F)), 0.9F * blast);
+        flat(b, SHOCK, ps, o, o.add(0, 0.08, 0), r * (1.0 + 2.6 * ease(k * 1.6F)), e.getId(), col(PALE, a * (1 - k)));
+        sprite(b, LIGHT, ps, o, o.add(0, 0.4, 0), (float) (r * 1.3 * (1 - k)), 0, col(BLUE, 0.5F * a));
         // the souls it carries up, swooping round it
         for (int i = 0; i < 5; i++) {
             float y = (float) ((t * 0.32 + i * 0.9) % Math.max(1, h));
@@ -247,32 +307,25 @@ public final class HelvarFxDraw {
             Vec3 p = o.add(Math.cos(ang) * r * 0.55, y, Math.sin(ang) * r * 0.55);
             sprite(b, i % 2 == 0 ? FACES[(e.getId() + i) % FACES.length] : loop(SWOOP, t, 0.9F, i), ps, o, p, 0.42F, (float) ang, col(PALE, a * 0.95F));
         }
-        // its crown
-        for (int i = 0; i < 4; i++)
-            upright(b, loop(FLAMES, t, 0.9F, i + 3), ps, o, o.add(Math.cos(i * 1.57 + t * 0.1) * 0.3, h * 0.92, Math.sin(i * 1.57 + t * 0.1) * 0.3), 0.9, 1.3 * a, col(BLUE, a));
     }
 
-    /** A ring of soul fire rolling out along the floor, at the speed the blow behind it strikes (1.5 + 0.9 a tick): a wall of flame to jump. */
+    /** A ring of soul fire rolling out along the floor, at the speed the blow behind it strikes (1.5 + 0.9 a tick): a wall of soul-light to jump. */
     private static void wave(SoulFx e, MultiBufferSource b, PoseStack ps, Vec3 o, float t) {
-        float reach = e.param(), life = e.life();
+        float reach = e.param();
         if (t > reach + 2) return;
         double r = 1.5 + 0.9 * t;
         float k = t / reach, a = 1F - k * k;
         VertexConsumer g = glow(b);
-        Draw.ring(g, ps, o, o.add(0, 0.05, 0), Math.max(0.1, r - 1.6), r, 72, 0, col(BLUE, 0.55F * a));
-        Draw.ring(g, ps, o, o.add(0, 0.06, 0), r, r + 0.35, 72, col(HOT, a), 0);
-        // the wall: flame scrolling up round the ring, low and hot
-        Draw.tube(add(b, FIRE), ps, o, o, 1.0 * (1 - k) + 0.45, r, r + 0.1, 72, col(BLUE, a), 0, (float) (r * 1.2), 0.7F, -t * 0.08F, 0);
+        Draw.ring(g, ps, o, o.add(0, 0.05, 0), Math.max(0.1, r - 1.6), r, 72, 0, col(BLUE, 0.5F * a));
+        Draw.ring(g, ps, o, o.add(0, 0.06, 0), r - 0.12, r + 0.3, 72, col(HOT, a), 0);
+        // the Knight's own shockwave ring laid on the floor at its front, and the wall standing on it: low and hot, the height of a jump
+        flat(b, SHOCK, ps, o, o.add(0, 0.07, 0), r * 1.12, e.getId() * 0.7, col(PALE, 0.8F * a));
+        crest(b, ps, o, o.add(0, 0.02, 0), r, 0.55 + 0.75 * (1 - k), a, t);
         // his flames riding the crest
-        int n = (int) (r * 2.2);
+        int n = (int) Math.min(48, r * 1.8);
         for (int i = 0; i < n; i++) {
             double ang = i * Math.PI * 2 / n + e.getId();
-            upright(b, loop(FLAMES, t, 0.9F, i), ps, o, o.add(Math.cos(ang) * r, 0, Math.sin(ang) * r), 0.7, 1.1 * a + 0.2, col(PALE, a));
-        }
-        // dust thrown up behind it
-        for (int i = 0; i < n / 2; i++) {
-            double ang = (i + 0.5) * Math.PI * 4 / n + e.getId();
-            sprite(b, at(SMOKE, k), ps, o, o.add(Math.cos(ang) * (r - 1.2), 0.5, Math.sin(ang) * (r - 1.2)), 0.8F, (float) ang, col(DEEP, 0.5F * a));
+            upright(b, loop(FLAMES, t, 0.9F, i), ps, o, o.add(Math.cos(ang) * r, 0, Math.sin(ang) * r), 0.75, 0.9 * a + 0.25, col(PALE, 0.85F * a));
         }
     }
 
@@ -285,20 +338,20 @@ public final class HelvarFxDraw {
         float a = 1F - Mth.clamp((t - (life - 14)) / 14F, 0, 1);
         Vec3 a0 = o.add(0, 0.07, 0), a1 = a0.add(fwd.scale(run));
         // the crack: glow beneath, the jagged seam over it
-        Draw.strip(glow(b), ps, o, a0, a1, 1.8, col(BLUE, 0.6F * a), 0);
+        Draw.strip(glow(b), ps, o, a0, a1, 1.6, col(BLUE, 0.55F * a), 0);
         double w = 0.55;
         Draw.quadUv(add(b, CRACK), ps, o, a0.add(side.scale(w)), a1.add(side.scale(w)), a1.subtract(side.scale(w)), a0.subtract(side.scale(w)), col(HOT, a), 0, 0, (float) (run / 4), 1);
         Draw.quadUv(add(b, CRACK), ps, o, a0.add(side.scale(w * 1.6)), a1.add(side.scale(w * 1.6)), a1.subtract(side.scale(w * 1.6)), a0.subtract(side.scale(w * 1.6)), col(BLUE, 0.6F * a), 0.37F, 0, 0.37F + (float) (run / 5), 1);
-        // eruptions where the server strikes: the k-th at 2 + 2k ticks, 2.5 + 1.8k out
+        // eruptions where the server strikes: the k-th at 2 + 2k ticks, 2.5 + 1.8k out (each 1.6 round, as its hit)
         for (int k = 0; k < 9; k++) {
             float age = t - (2 + 2 * k);
             double d = 2.5 + 1.8 * k;
             if (age < 0 || d > len + 0.1 || age > 14) continue;
             Vec3 p = o.add(fwd.scale(d));
             float ka = 1F - age / 14F;
-            HadeanFx.pillar(ps, b, o, p, 2.8 * ease(age / 2F) * ka + 0.2, 0.42, ka, BLUE, t + k);
-            upright(b, at(RIFTS, age / 14F), ps, o, p.add(0, -0.1, 0), 1.6, 2.4, col(PALE, ka));
-            sprite(b, LIGHT, ps, o, p.add(0, 0.4, 0), 1.3F * ka, 0, col(HOT, ka));
+            flameColumn(b, ps, o, p, 3.0 * ease(age / 2F) * ka + 0.3, 0.55, ka, t, k * 5 + e.getId());
+            dome(b, ps, o, p, 0.6 + 1.0 * ease(age / 5F), 0.85F * (1 - Mth.clamp(age / 7F, 0, 1)));
+            upright(b, at(RIFTS, age / 14F), ps, o, p.add(0, -0.1, 0), 1.4, 2.0, col(PALE, ka * 0.8F));
         }
     }
 
@@ -308,41 +361,54 @@ public final class HelvarFxDraw {
         if (t < land) {
             float fall = (land - t) / 12F;
             if (fall > 1) return;
-            Vec3 head = o.add(0, fall * 20, 0), prev = o.add(0, Math.min(1.2, fall + 0.25) * 20, 0);
-            HadeanFx.orb(ps, b, o, head, prev, 0.55F, BLUE, 1F, t);
-            Draw.tube(add(b, FIRE), ps, o, head, (prev.y - head.y), 0.32, 0.05, 12, col(BLUE, 0.9F), 0, 1, 1, -t * 0.12F, 0);
-            for (int i = 0; i < 3; i++)
-                sprite(b, loop(FLAMES, t, 1.1F, i), ps, o, head.add((i - 1) * 0.25, 0.3 + i * 0.25, 0), 0.5F, 0, col(PALE, 0.9F));
+            Vec3 head = o.add(0, fall * 20, 0), prev = o.add(0, Math.min(1.2, fall + 0.3) * 20, 0);
+            HadeanFx.orb(ps, b, o, head, prev, 0.6F, BLUE, 1F, t);
+            // its tail: his flame streaming up off it
+            for (int i = 0; i < 5; i++)
+                upright(b, loop(FLAMES, t, 1.1F, i), ps, o, head.add(0, -0.3 + i * 0.55, 0), 0.9 - i * 0.12, 1.1, col(i == 0 ? PALE : BLUE, 0.9F - i * 0.14F));
             // its light on the floor, growing as it comes
             Draw.ring(glow(b), ps, o, o.add(0, 0.05, 0), 0.1, r * 1.2, 32, col(BLUE, 0.5F * (1 - fall)), 0);
             return;
         }
-        float age = t - land, k = age / 12F;
+        float age = t - land, k = age / 14F;
         if (k > 1) return;
         float a = 1F - k;
-        sprite(b, LIGHT, ps, o, o.add(0, 0.6, 0), r * 2.2F * (1 - 0.5F * k), 0, col(HOT, a));
-        sprite(b, IMPACT, ps, o, o.add(0, 0.8, 0), r * 1.6F * ease(k * 2), e.getId(), col(BLUE, a));
-        flat(b, at(RINGS, k), ps, o, o.add(0, 0.08, 0), r * (0.8 + 1.8 * ease(k)), 0, col(PALE, a));
-        // a splash of his flame thrown out and up
-        for (int i = 0; i < 7; i++) {
-            double ang = i * 0.898 + e.getId();
-            double d = r * 1.4 * ease(k);
-            Vec3 p = o.add(Math.cos(ang) * d, 1.6 * Math.sin(k * Math.PI) * (0.6 + 0.1 * i % 3), Math.sin(ang) * d);
-            sprite(b, at(FLAMES, k), ps, o, p, 0.5F * a + 0.1F, 0, col(BLUE, a));
-        }
+        dome(b, ps, o, o, r * (0.8 + 1.2 * ease(k * 2)), a);
+        flat(b, SHOCK, ps, o, o.add(0, 0.08, 0), r * (0.9 + 2.0 * ease(k)), e.getId(), col(PALE, a));
+        sprite(b, IMPACT, ps, o, o.add(0, 0.8, 0), r * 1.4F * ease(k * 2), e.getId(), col(BLUE, a * 0.8F));
+        flameColumn(b, ps, o, o, 1.6 * a + 0.2, r * 0.5, a, t, e.getId());
     }
 
-    /** A soul blade: hanging over him, turning to its mark ({@code param} ticks), then flying, a trail of light behind it. */
+    /**
+     * A soul blade: a ghost of his own sword (his model's, in soul-light), hanging turned to its mark ({@code param} ticks), then flying, a
+     * wake behind it. {@code radius} sizes it (1: a thrown blade; the Echo's phantom blades drop bigger).
+     */
     private static void blade(SoulFx e, MultiBufferSource b, PoseStack ps, Vec3 o, float t, float partial) {
         Vec3 v = e.getDeltaMovement();
         if (v.lengthSqr() < 1e-6) return;
         Vec3 dir = v.normalize();
-        float hover = e.param(), in = ease(t / 6F);
+        float hover = e.param(), in = ease(t / 6F), size = e.radius();
         Vec3 c = t < hover ? o.add(0, 0.12 * Mth.sin(t * 0.5F), 0) : o;
         Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        if (SWORD) {
+            float s = 0.5F * size;
+            double len = PhantomSword.length() * s;
+            Vec3 guard = c.subtract(dir.scale(len * 0.55));
+            PhantomSword.draw(b, ps, o, guard, dir, cam.subtract(c), s, col(HadeanFx.mix(BLUE, HOT, 0.45F), in));
+            PhantomSword.draw(b, ps, o, guard.subtract(dir.scale(0.05)), dir, cam.subtract(c), s * 1.08F, col(BLUE, 0.35F * in));
+            sprite(b, GLOW, ps, o, c, (float) (len * 0.55), 0, col(BLUE, 0.35F * in));
+            if (t >= hover) {
+                Vec3 tail = guard.subtract(dir.scale(Math.min(6, (t - hover) * 1.4)));
+                Vec3 side = dir.cross(cam.subtract(c));
+                side = side.lengthSqr() < 1e-6 ? new Vec3(0, 1, 0) : side.normalize();
+                Draw.quad(glow(b), ps, o, guard.add(side.scale(0.3 * size)), tail, tail, guard.subtract(side.scale(0.3 * size)), col(BLUE, 0.6F), 0, 0, col(BLUE, 0.6F));
+                sprite(b, loop(GUST, t, 1F, e.getId()), ps, o, guard, 0.7F * size, t * 0.3F, col(PALE, 0.5F));
+            }
+            return;
+        }
         Vec3 side = dir.cross(cam.subtract(c));
         side = side.lengthSqr() < 1e-6 ? new Vec3(0, 1, 0) : side.normalize();
-        double len = 2.4, w = 0.34;
+        double len = 2.4 * size, w = 0.34 * size;
         Vec3 tip = c.add(dir.scale(len * 0.6)), hilt = c.subtract(dir.scale(len * 0.4));
         int col = col(HadeanFx.mix(BLUE, HOT, 0.4F), in);
         // the blade, point first (the texture's top is its point)
@@ -351,23 +417,25 @@ public final class HelvarFxDraw {
         Draw.quadUv(add(b, BLADE), ps, o, tip.add(side2.scale(w)), tip.subtract(side2.scale(w)), hilt.subtract(side2.scale(w)), hilt.add(side2.scale(w)), col(BLUE, in * 0.7F), 0, 0, 1, 1);
         sprite(b, GLOW, ps, o, c, 1.1F, 0, col(BLUE, 0.5F * in));
         if (t >= hover) {
-            // its wake
             Vec3 tail = hilt.subtract(dir.scale(Math.min(5, (t - hover) * 1.4)));
             Draw.quad(glow(b), ps, o, hilt.add(side.scale(0.22)), tail, tail, hilt.subtract(side.scale(0.22)), col(BLUE, 0.7F), 0, 0, col(BLUE, 0.7F));
             sprite(b, loop(GUST, t, 1F, e.getId()), ps, o, hilt, 0.6F, t * 0.3F, col(PALE, 0.6F));
-        } else {
-            for (int i = 0; i < 3; i++)
-                sprite(b, loop(FLAMES, t, 0.9F, i), ps, o, c.add(dir.scale(-0.3 * i)), 0.32F, 0, col(BLUE, 0.6F * in));
         }
     }
 
-    /** His thrust run on as a lance of light: a line drawn ahead of him for a breath ({@code 8} ticks), then struck through, rings shed along it. */
+    /**
+     * His thrust run on as a lance: the line it will take burnt along the floor and dashed in the air for a breath ({@code 8} ticks), then a
+     * ghost of his sword, huge, driven through it, rings shed along it.
+     */
     private static void lance(SoulFx e, MultiBufferSource b, PoseStack ps, Vec3 o, float t) {
         float len = e.param(), life = e.life();
         Vec3 fwd = Vec3.directionFromRotation(0, e.aim());
         Vec3 end = o.add(fwd.scale(len));
+        Vec3 floor0 = o.add(0, -1.52, 0), floor1 = end.add(0, -1.52, 0);
         if (t < 8) {
-            float a = 0.35F + 0.35F * Mth.sin(t * 1.5F);
+            float a = 0.35F + 0.35F * Mth.sin(t * 1.5F), in = ease(t / 4F);
+            Draw.strip(glow(b), ps, o, floor0, floor0.lerp(floor1, in), 1.9, col(BLUE, 0.45F), 0);
+            Draw.strip(glow(b), ps, o, floor0, floor0.lerp(floor1, in), 0.5, col(HOT, 0.6F), 0);
             for (int i = 0; i < 12; i++) {
                 if ((i + (int) (t * 0.8F)) % 3 == 0) continue;
                 Vec3 p0 = o.lerp(end, i / 12.0), p1 = o.lerp(end, (i + 0.6) / 12.0);
@@ -376,22 +444,30 @@ public final class HelvarFxDraw {
             sprite(b, GLOW, ps, o, o, 0.8F + t * 0.12F, 0, col(BLUE, 0.6F));
             return;
         }
-        float k = (t - 8) / Math.max(1, life - 8), a = 1F - k;
+        float age = t - 8, k = age / Math.max(1, life - 8), a = 1F - k;
         Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         Vec3 side = fwd.cross(cam.subtract(o.lerp(end, 0.5)));
         side = side.lengthSqr() < 1e-6 ? new Vec3(0, 1, 0) : side.normalize();
-        double w = 0.55 * (1 - k * 0.7);
-        Draw.quadUv(add(b, FIRE), ps, o, o.add(side.scale(w)), end.add(side.scale(w * 0.4)), end.subtract(side.scale(w * 0.4)), o.subtract(side.scale(w)), col(BLUE, a), -t * 0.1F, 0, -t * 0.1F + len / 3F, 1);
-        Draw.quad(glow(b), ps, o, o.add(side.scale(w * 0.45)), end.add(side.scale(0.1)), end.subtract(side.scale(0.1)), o.subtract(side.scale(w * 0.45)), col(HOT, a), col(PALE, a * 0.6F), col(PALE, a * 0.6F), col(HOT, a));
+        if (SWORD) {
+            // driven out along the line in three ticks, its point at the end of it
+            float s = (float) Math.min(2.4, Math.max(0.8, len / PhantomSword.length() * 0.8));
+            double blade = PhantomSword.length() * s;
+            Vec3 guard = end.subtract(fwd.scale(blade)).lerp(o.subtract(fwd.scale(blade * 0.6)), 1 - ease(age / 3F));
+            PhantomSword.draw(b, ps, o, guard, fwd, new Vec3(0, 1, 0), s, col(HadeanFx.mix(BLUE, HOT, 0.5F), a));
+            PhantomSword.draw(b, ps, o, guard, fwd, new Vec3(0, 1, 0), s * 1.06F, col(BLUE, 0.4F * a));
+        }
+        Draw.quad(glow(b), ps, o, o.add(side.scale(0.3 * a)), end.add(side.scale(0.06)), end.subtract(side.scale(0.06)), o.subtract(side.scale(0.3 * a)), col(HOT, a * 0.8F), col(PALE, a * 0.5F), col(PALE, a * 0.5F), col(HOT, a * 0.8F));
+        Draw.strip(glow(b), ps, o, floor0, floor1, 1.4 * a, col(BLUE, 0.4F * a), 0);
         // rings shed along it, standing across its line
         Vec3 up = new Vec3(0, 1, 0), across = new Vec3(-fwd.z, 0, fwd.x);
         for (int i = 1; i <= 5; i++) {
             Vec3 c = o.lerp(end, i / 6.0);
             double rr = 0.5 + 1.4 * ease(k * 1.4F) * (1 - i * 0.08);
-            Draw.quadUv(add(b, at(RINGS, k)), ps, o, c.add(across.scale(rr)).add(up.scale(rr)), c.subtract(across.scale(rr)).add(up.scale(rr)),
+            Draw.quadUv(add(b, SHOCK), ps, o, c.add(across.scale(rr)).add(up.scale(rr)), c.subtract(across.scale(rr)).add(up.scale(rr)),
                     c.subtract(across.scale(rr)).subtract(up.scale(rr)), c.add(across.scale(rr)).subtract(up.scale(rr)), col(PALE, a), 0, 0, 1, 1);
         }
         sprite(b, LIGHT, ps, o, end, 1.6F * a, 0, col(HOT, a));
+        sprite(b, at(IMPULSE, k), ps, o, end, 2.2F, 0, col(BLUE, a));
     }
 
     /** The nova: his seal across the whole blast, the hall's souls spiralling into him, his light swelling; then it breaks. {@code param}: the wind-up. */
@@ -405,13 +481,20 @@ public final class HelvarFxDraw {
             float k = t / wind, a = ease(t / 10F);
             flat(b, GLOW, ps, o, o.add(0, 0.05, 0), reach * 1.3, 0, col(DEEP, 0.55F * a));
             flat(b, SEAL, ps, o, o.add(0, 0.07, 0), reach, -t * 0.01, col(BLUE, (0.6F + 0.4F * k) * a));
+            // the edge of the blast: a ring of his flame standing on it, closing in (be out of it, or out of his sight, when it ends)
             double rr = Math.max(0.5, reach * (1 - k));
             Draw.ring(glow(b), ps, o, o.add(0, 0.09, 0), rr - 0.15, rr + 0.15, 96, col(HOT, a), col(BLUE, 0.2F * a));
+            Draw.ring(glow(b), ps, o, o.add(0, 0.08, 0), reach - 0.1, reach + 0.25, 96, col(BLUE, 0.7F * a), 0);
+            int n = (int) (reach * 2.5);
+            for (int i = 0; i < n; i++) {
+                double ang = i * Math.PI * 2 / n + t * 0.01;
+                upright(b, loop(FLAMES, t, 0.8F, i), ps, o, o.add(Math.cos(ang) * reach, 0, Math.sin(ang) * reach), 0.7, 0.5 + 0.6 * k, col(BLUE, 0.8F * a));
+            }
             // the souls of the hall, spiralling into him
             for (int i = 0; i < 18; i++) {
                 float s = ((t * 0.018F + i / 18F) % 1F);
                 double d = (reach + 2) * (1 - s), ang = i * 2.4 + s * 6;
-                Vec3 p = core.add(Math.cos(ang) * d, (1 - s) * (Math.sin(i) * 2.5) , Math.sin(ang) * d);
+                Vec3 p = core.add(Math.cos(ang) * d, (1 - s) * (Math.sin(i) * 2.5), Math.sin(ang) * d);
                 sprite(b, i % 2 == 0 ? FACES[i % FACES.length] : loop(SWOOP, t, 0.9F, i), ps, o, p, 0.55F, (float) ang, col(PALE, a * Mth.sin(s * Mth.PI)));
             }
             // his light swelling, beating faster
@@ -423,10 +506,15 @@ public final class HelvarFxDraw {
         float age = t - wind, k = age / 30F;
         if (k > 1) return;
         float a = 1F - k * k;
-        HadeanFx.shockwave(ps, b, o, o, age, reach + 3, 26, BLUE);
+        double r = 0.8 + (reach + 3) * ease(k * 1.3F);
+        VertexConsumer g = glow(b);
+        Draw.ring(g, ps, o, o.add(0, 0.06, 0), r * 0.82, r, 96, col(BLUE, a * 0.25F), col(HOT, a));
+        Draw.ring(g, ps, o, o.add(0, 0.06, 0), r, r + 0.9, 96, col(HOT, a), 0);
+        flat(b, SHOCK_L, ps, o, o.add(0, 0.08, 0), r * 1.15, 0, col(PALE, a));
+        crest(b, ps, o, o.add(0, 0.02, 0), r, 3.2 * a + 0.3, a, age);
+        dome(b, ps, o, o, (worn ? 3 : reach * 0.9) * ease(k * 3), a * glare);
         sprite(b, LIGHT, ps, o, core, (worn ? 2.5F : reach * 1.4F) * (1 - 0.6F * k), 0, col(HOT, a * glare));
         sprite(b, IMPACT, ps, o, core, (worn ? 3.5F : reach * 1.2F) * ease(k * 2), 0, col(BLUE, a * glare));
-        Draw.tube(add(b, FIRE), ps, o, o, 4.5 * a, reach * ease(k * 1.5F), reach * ease(k * 1.5F) * 0.6, 64, col(BLUE, a), 0, 10, 1, -age * 0.1F, 0.4);
         for (int i = 0; i < 16; i++) {
             double ang = i * Math.PI / 8;
             double d = reach * 1.1 * ease(k);
@@ -473,8 +561,12 @@ public final class HelvarFxDraw {
         int kind = Math.round(e.param());
         flat(b, SEAL, ps, o, c, kind == 2 ? 2.2 : 2.8, t * (kind == 1 ? -0.02 : 0.012), col(BLUE, 0.75F * in));
         if (kind != 2) {
-            // a shell of light round him, faint, rippling up
-            Draw.tube(add(b, FIRE), ps, o, c, h.getBbHeight() * 1.05, 2.3, 2.0, 40, col(BLUE, 0.22F * in), 0, 4, 1, -t * 0.02F, 0.2);
+            // a ring of his flame standing round him, low, and a faint wall of soul-light on it
+            crest(b, ps, o, c, 2.2, 0.9, 0.35F * in, t);
+            for (int i = 0; i < 10; i++) {
+                double ang = i * Math.PI / 5 + t * 0.015;
+                upright(b, loop(FLAMES, t, 0.7F, i), ps, o, c.add(Math.cos(ang) * 2.2, 0, Math.sin(ang) * 2.2), 0.5, 0.55 + 0.15 * Mth.sin(t * 0.2F + i), col(BLUE, 0.6F * in));
+            }
         }
         for (int i = 0; i < 3; i++) {
             float y = (float) ((t * 0.04 + i / 3.0) % 1.0);
@@ -531,12 +623,35 @@ public final class HelvarFxDraw {
         }
     }
 
-    /** One of his dead climbing out: the floor cracked open, a short plume, a face going up. */
+    /**
+     * One of his dead climbing out (it rises through the floor itself: army/Rising; {@code param} the climb's length, 0 a moment's burst):
+     * the floor cracking open in a star under it, his soul shockwave thrown up off it, flame licking round the rim, the Knight's ring rolling out.
+     */
     private static void rise(SoulFx e, MultiBufferSource b, PoseStack ps, Vec3 o, float t) {
-        float life = e.life(), k = t / life, a = 1F - k;
-        flat(b, at(RINGS, k), ps, o, o.add(0, 0.07, 0), 0.6 + 1.2 * ease(k), 0, col(BLUE, a));
-        HadeanFx.pillar(ps, b, o, o, 2.2 * ease(k * 3) * a + 0.1, 0.35, a, BLUE, t);
-        upright(b, at(RIFTS, k), ps, o, o.add(0, -0.1, 0), 1.0, 1.8, col(PALE, a));
-        sprite(b, FACES[e.getId() % FACES.length], ps, o, o.add(0, 0.6 + 2 * k, 0), 0.5F, 0, col(PALE, a));
+        float life = e.life(), r = Math.max(0.8F, e.radius()), climb = Math.max(6, e.param());
+        float a = 1F - Mth.clamp((t - climb) / Math.max(1, life - climb), 0, 1), open = ease(t / 4F);
+        Vec3 c = o.add(0, 0.06, 0);
+        // the dark of the hole it comes out of, and the crack running out from it
+        flat(b, GLOW, ps, o, c, r * 1.6, 0, col(DEEP, 0.6F * a));
+        int arms = 6;
+        for (int i = 0; i < arms; i++) {
+            double ang = i * Math.PI * 2 / arms + e.getId() * 0.7 + (i % 2) * 0.3;
+            Vec3 d = new Vec3(Math.cos(ang), 0, Math.sin(ang)), s = new Vec3(-d.z, 0, d.x);
+            double len = r * (1.2 + 0.5 * ((i * 7 + e.getId()) % 3)) * open, w = 0.32;
+            Vec3 p0 = c.add(d.scale(0.2)), p1 = c.add(d.scale(len));
+            Draw.quadUv(add(b, CRACK), ps, o, p0.add(s.scale(w)), p1.add(s.scale(w * 0.3)), p1.subtract(s.scale(w * 0.3)), p0.subtract(s.scale(w)), col(HOT, 0.9F * a),
+                    (i % 4) * 0.25F, 0, (i % 4) * 0.25F + (float) (len / 4), 1);
+        }
+        // the burst as it breaks the floor, and the ring rolling away
+        float blast = 1F - Mth.clamp(t / (climb * 0.6F), 0, 1);
+        dome(b, ps, o, o, r * (0.6 + 0.9 * ease(t / 5F)), 0.9F * blast);
+        flat(b, SHOCK, ps, o, c.add(0, 0.01, 0), r * (0.6 + 1.8 * ease(t / (climb + 6))), e.getId(), col(PALE, a * (1 - Mth.clamp(t / (climb + 6), 0, 1))));
+        // his flame licking up round the rim while it climbs
+        int n = 7;
+        for (int i = 0; i < n; i++) {
+            double ang = i * Math.PI * 2 / n + e.getId();
+            float hgt = (0.5F + 0.7F * blast) * (0.8F + 0.2F * Mth.sin(t * 0.5F + i));
+            upright(b, loop(FLAMES, t, 0.9F, i), ps, o, c.add(Math.cos(ang) * r * 0.75, 0, Math.sin(ang) * r * 0.75), 0.6, hgt * a, col(BLUE, 0.9F * a));
+        }
     }
 }
