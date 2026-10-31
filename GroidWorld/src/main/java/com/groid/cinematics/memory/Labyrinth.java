@@ -131,7 +131,6 @@ public final class Labyrinth {
             if (!taken) traps.add(new int[]{x, y, rnd.nextInt(Trap.values().length), 0});
         }
         for (int[] t : traps) buildTrap(t);
-        decorate();
         GroidCinematics.LOG.info("[memory] dread: bodies {}, steps {}, spotted {}", Dread.bots().size(), Dread.pick(rnd, Dread.STEP), Dread.pick(rnd, Dread.SPOTTED));
     }
 
@@ -164,38 +163,6 @@ public final class Labyrinth {
                 level.setBlock(dev.below(2), Blocks.IRON_BARS.defaultBlockState(), 2 | 16);
             }
         }
-    }
-
-    /** Dread: cobwebs in the corners, bones, skulls, hanging chains, dead bushes and candles that are not lit, none of it on a cell's middle lanes where the hunters walk. */
-    private void decorate() {
-        Set<Long> taken = new HashSet<>();
-        for (int[] t : traps) taken.add(Maze.key(t[0], t[1]));
-        taken.add(Maze.key(payX, payY));
-        int fy = maze.floorY();
-        for (int x = 0; x < Maze.N; x++)
-            for (int y = 0; y < Maze.N; y++) {
-                if (taken.contains(Maze.key(x, y)) || rnd.nextInt(100) >= 55) continue;
-                int bx = (int) Math.floor(maze.cx(x)) + (rnd.nextBoolean() ? 1 : -1), bz = (int) Math.floor(maze.cz(y)) + (rnd.nextBoolean() ? 1 : -1);
-                BlockPos floor = new BlockPos(bx, fy + 1, bz), ceil = new BlockPos(bx, fy + Maze.H, bz);
-                switch (rnd.nextInt(8)) {
-                    case 0, 1 -> level.setBlock(ceil, Blocks.COBWEB.defaultBlockState(), 2 | 16);
-                    case 2 -> level.setBlock(floor, Blocks.BONE_BLOCK.defaultBlockState(), 2 | 16);
-                    case 3 -> level.setBlock(floor, Blocks.SKELETON_SKULL.defaultBlockState().setValue(net.minecraft.world.level.block.SkullBlock.ROTATION, rnd.nextInt(16)), 2 | 16);
-                    case 4 -> {
-                        level.setBlock(ceil, Blocks.CHAIN.defaultBlockState(), 2 | 16);
-                        level.setBlock(ceil.below(), Blocks.CHAIN.defaultBlockState(), 2 | 16);
-                    }
-                    case 5 -> {
-                        level.setBlock(floor.below(), Blocks.COARSE_DIRT.defaultBlockState(), 2 | 16);
-                        level.setBlock(floor, Blocks.DEAD_BUSH.defaultBlockState(), 2 | 16);
-                    }
-                    case 6 -> level.setBlock(floor, Blocks.CANDLE.defaultBlockState(), 2 | 16);
-                    default -> {
-                        level.setBlock(ceil, Blocks.COBWEB.defaultBlockState(), 2 | 16);
-                        level.setBlock(floor, Blocks.MOSS_CARPET.defaultBlockState(), 2 | 16);
-                    }
-                }
-            }
     }
 
     /** Puts the goal where it lies at the start (and again if it is ever lost): a small shrine in its cell, four lit candles round a pedestal with the thing on it, or a post with the animal tied to it. */
@@ -338,8 +305,8 @@ public final class Labyrinth {
             light = null;
         }
         if (want != null && level.getBlockState(want).isAir() || want != null && level.getBlockState(want).is(Blocks.LIGHT)) {
-            int lvl = 2 + burn / BURN;                                // a small pool of light, shrinking
-            if (burn < 200) lvl = 1 + rnd.nextInt(2);                     // it gutters
+            int lvl = 1 + burn / (BURN * 2);                                // a small pool of light, shrinking
+            if (burn < 200) lvl = rnd.nextInt(2);                     // it gutters
             lvl = Math.max(1, Math.min(15, lvl));
             BlockState s = Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, lvl);
             if (!level.getBlockState(want).equals(s)) level.setBlock(want, s, 2 | 16);

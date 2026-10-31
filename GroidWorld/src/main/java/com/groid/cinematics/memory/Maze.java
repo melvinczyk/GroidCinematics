@@ -164,12 +164,12 @@ public final class Maze {
     private static BlockState wallAt(int x, int y, int z) {
         int h = (x * 73856093) ^ (y * 19349663) ^ (z * 83492791);
         int r = Math.floorMod(h >> 3, 100);
-        return (r < 28 ? Blocks.STONE_BRICKS : r < 55 ? Blocks.MOSSY_STONE_BRICKS : r < 78 ? Blocks.CRACKED_STONE_BRICKS : r < 92 ? Blocks.DEEPSLATE_BRICKS : Blocks.COBBLED_DEEPSLATE).defaultBlockState();
+        return (r < 70 ? Blocks.DEEPSLATE_BRICKS : r < 90 ? Blocks.COBBLED_DEEPSLATE : Blocks.POLISHED_DEEPSLATE).defaultBlockState();
     }
 
     private static BlockState floorAt(int x, int z) {
         int h = Math.floorMod((x * 31) ^ (z * 17), 7);
-        return (h == 0 ? Blocks.MOSS_BLOCK : h <= 2 ? Blocks.MOSSY_COBBLESTONE : h <= 4 ? Blocks.COBBLESTONE : h == 5 ? Blocks.COARSE_DIRT : Blocks.STONE).defaultBlockState();
+        return (h <= 3 ? Blocks.COBBLED_DEEPSLATE : Blocks.DEEPSLATE).defaultBlockState();
     }
 
     private static void put(ServerLevel l, int x, int y, int z, BlockState s) {
