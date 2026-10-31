@@ -9438,7 +9438,7 @@
 2	hadean_breathe:flamed_husk
 1	hadean_breathe:hadean_blaster
 1	hadean_breathe:hadean_echo|minecraft:blaze_rod
-7	hadean_breathe:hadean_enforcer
+6	hadean_breathe:hadean_enforcer
 2	hadean_breathe:hadean_smasher
 1	hadean_death
 5	hadean_enforcer
