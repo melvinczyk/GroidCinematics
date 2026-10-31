@@ -120,7 +120,6 @@ public final class Labyrinth {
         payY = by;
         burn = unquiet ? BURN * 4 / 5 : BURN;
         goal = forceGoal != null ? forceGoal : Goal.values()[rnd.nextInt(Goal.values().length)];
-        GroidCinematics.LOG.info("[memory] labyrinth goal: {}", goal);
         placeGoal();
         int count = 14 + (unquiet ? 6 : 0);
         for (int tries = 0; traps.size() < count && tries < 500; tries++) {
@@ -131,7 +130,6 @@ public final class Labyrinth {
             if (!taken) traps.add(new int[]{x, y, rnd.nextInt(Trap.values().length), 0});
         }
         for (int[] t : traps) buildTrap(t);
-        GroidCinematics.LOG.info("[memory] dread: bodies {}, steps {}, spotted {}", Dread.bots().size(), Dread.pick(rnd, Dread.STEP), Dread.pick(rnd, Dread.SPOTTED));
     }
 
     private ItemStack goalStack() {
@@ -408,8 +406,6 @@ public final class Labyrinth {
         int[][] walk = maze.distances(pcx, pcy);
         hunters.removeIf(h -> {
             if (body(h) != null) return false;
-            var e = level.getEntity(h.id);
-            GroidCinematics.LOG.info("[memory] a hunter is gone: entity {} removal {}", e, e == null ? "-" : e.getRemovalReason());
             return true;
         });
         if (age >= nextHunter && hunters.size() < MAX) {
@@ -426,8 +422,6 @@ public final class Labyrinth {
             if (m == null) continue;
             step(h, m, p, walk, pcx, pcy);
             lv = Math.max(lv, h.state == 2 ? 2 : h.state == 1 || walk[maze.cellX(m.getX())][maze.cellZ(m.getZ())] <= 7 ? 1 : 0);
-            if (age % 200 == 0 && !net.minecraftforge.fml.loading.FMLLoader.isProduction())
-                GroidCinematics.LOG.info("[memory] hunter {} {} at cell {},{} state {} -> {},{}", h.bot ? "bot" : "shy", m.getType().builtInRegistryHolder().key().location(), maze.cellX(m.getX()), maze.cellZ(m.getZ()), h.state, h.tx, h.ty);
         }
         tension = lv;
     }
@@ -480,18 +474,18 @@ public final class Labyrinth {
         unstick(h, m, mcx, mcy);
         if (m instanceof ShyGuy sg) sg.mode(h.state == 2 ? 2 : 1);
         if (moving && age >= h.nextStep) {                                       // heavy steps, Cave Dweller's, pitched down
-            Dread.play(level, rnd, m.blockPosition(), h.state == 2 ? 1.3f : 0.9f, 0.8f + rnd.nextFloat() * 0.1f, Dread.STEP);
-            h.nextStep = age + (h.state == 2 ? 6 : 11);
+            Dread.play(level, rnd, m.blockPosition(), h.state == 2 ? 2.6f : 2.0f, 0.85f + rnd.nextFloat() * 0.1f, Dread.STEP);
+            h.nextStep = age + (h.state == 2 ? 5 : 9);
         }
         if (h.state == 2 && age >= h.nextScream) {
             if (h.bot) Dread.play(level, rnd, m.blockPosition(), 1.8f, 0.8f, Dread.CHASE);
             else level.playSound(null, m.blockPosition(), SCREAM, SoundSource.HOSTILE, 3.0f, DEEP + rnd.nextFloat() * 0.05f);
             h.nextScream = age + 20 * (h.bot ? 6 + rnd.nextInt(3) : 10 + rnd.nextInt(8));
         }
-        if (h.state == 0 && age >= h.nextCry) {
+        if (h.state <= 1 && age >= h.nextCry) {
             if (h.bot) Dread.play(level, rnd, m.blockPosition(), 1.5f, 0.8f, Dread.AMBIENT);
             else level.playSound(null, m.blockPosition(), CRY, SoundSource.HOSTILE, 2.0f, DEEP + rnd.nextFloat() * 0.08f);
-            h.nextCry = age + 20 * (14 + rnd.nextInt(16));
+            h.nextCry = age + 20 * (7 + rnd.nextInt(8));
         }
         double speed = (h.state == 2 ? (h.bot ? BOT_CHASE : CHASE) : h.state == 1 ? (h.bot ? BOT_SEARCH : SEARCH) : (h.bot ? BOT_STALK : STALK)) * (1.0 + age / (20.0 * 60.0) * 0.02) * (unquiet ? 1.15 : 1.0);
         if (m instanceof ShyGuy sg) sg.go(h.waypoint, speed);
@@ -615,7 +609,6 @@ public final class Labyrinth {
         h.id = m.getUUID();
         h.bot = bot;
         h.nextCry = age + 20 * 8;
-        GroidCinematics.LOG.info("[memory] a hunter wakes: {}", net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(m.getType()));
         return h;
     }
 

@@ -112,4 +112,10 @@ public final class DreadMusic {
         e.setFogShape(com.mojang.blaze3d.shaders.FogShape.SPHERE);
         e.setCanceled(true);
     }
+
+    /** No vignette in the dark: the fog is the only edge. */
+    @SubscribeEvent
+    public static void noVignette(net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre e) {
+        if (inside() && e.getOverlay().equals(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.VIGNETTE.type())) e.setCanceled(true);
+    }
 }

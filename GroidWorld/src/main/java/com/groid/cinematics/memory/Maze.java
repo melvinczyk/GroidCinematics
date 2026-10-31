@@ -195,9 +195,14 @@ public final class Maze {
                     put(l, x, y0 + dy, z, s);
                 }
             }
+        for (int lx = -PLATFORM; lx <= size + PLATFORM; lx++)
+            for (int lz = -PLATFORM; lz <= size + PLATFORM; lz++)
+                put(l, x0 + lx, y0 + H + 3, z0 + lz, Blocks.DEEPSLATE_TILES.defaultBlockState());   // a flat lid far over the maze: maps read this, not the halls
         buildExitRoom(l);
         closeExit(l, true);
     }
+
+    private static final int PLATFORM = 24;
 
     /** Is the wall segment on grid line {@code gx} (vertical wall) or {@code gz} (horizontal wall), beside cell row/column {@code g}, a passage? */
     private boolean wallSegmentOpen(int gx, int gz, boolean vertical) {
@@ -290,7 +295,11 @@ public final class Maze {
                     if (x == bx && dy >= 1 && dy <= H && Math.abs(z - cz) <= 1) continue;                 // the door: closeExit
                     put(l, x, y0 + dy, z, shell ? wallAt(x, y0 + dy, z) : air);
                 }
-        put(l, bx + 3, y0 + H, cz, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 3));   // the only light but the torch: a faint glow to walk toward
+        put(l, bx + 3, y0 + H, cz, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 13));   // the one bright place: a glow to walk toward
+        BlockState glow = Blocks.GLOWSTONE.defaultBlockState();
+        for (int dz = -2; dz <= 2; dz++) put(l, bx, y0 + H + 1, cz + dz, glow);                      // a glowstone lintel across the doorway
+        for (int dy = 1; dy <= H; dy++) { put(l, bx, y0 + dy, cz - 2, glow); put(l, bx, y0 + dy, cz + 2, glow); }   // and its two posts
+        put(l, bx - 1, y0 + H, cz, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 8));
     }
 
     /** The exit door: iron bars while the payload is still in the maze, open once it is taken. */
