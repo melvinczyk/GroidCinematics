@@ -108,7 +108,7 @@ public final class DreadMusic {
     public static void fog(ViewportEvent.RenderFog e) {
         if (!inside() || e.getCamera().getFluidInCamera() != FogType.NONE) return;
         e.setNearPlaneDistance(0F);
-        e.setFarPlaneDistance(Mth.lerp(fog, 5.5F, 4F));
+        e.setFarPlaneDistance(Mth.lerp(fog, 7F, 5.5F));
         e.setFogShape(com.mojang.blaze3d.shaders.FogShape.SPHERE);
         e.setCanceled(true);
     }

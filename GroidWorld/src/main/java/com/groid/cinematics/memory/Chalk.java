@@ -93,9 +93,9 @@ public final class Chalk {
     private static int[] arrowDir(Direction f, int rot) {
         int[][] up = {{0, 0, -1}, {1, 0, 0}, {0, 0, 1}, {-1, 0, 0}};
         int[] v = up[rot];
-        int xr = switch (f) { case DOWN -> 180; case NORTH -> 270; case SOUTH, EAST, WEST -> 90; default -> 0; };
+        int xr = switch (f) { case DOWN -> 180; case SOUTH -> 270; case NORTH, EAST, WEST -> 90; default -> 0; };
         int yr = switch (f) { case EAST -> 90; case WEST -> 270; default -> 0; };
-        v = new int[]{v[0], (int) Math.round(v[1] * Math.cos(Math.toRadians(xr)) - v[2] * Math.sin(Math.toRadians(xr))), (int) Math.round(v[1] * Math.sin(Math.toRadians(xr)) + v[2] * Math.cos(Math.toRadians(xr)))};
+        v = new int[]{v[0], (int) Math.round(v[1] * Math.cos(Math.toRadians(-xr)) - v[2] * Math.sin(Math.toRadians(-xr))), (int) Math.round(v[1] * Math.sin(Math.toRadians(-xr)) + v[2] * Math.cos(Math.toRadians(-xr)))};
         return new int[]{(int) Math.round(v[0] * Math.cos(Math.toRadians(yr)) - v[2] * Math.sin(Math.toRadians(yr))), v[1], (int) Math.round(v[0] * Math.sin(Math.toRadians(yr)) + v[2] * Math.cos(Math.toRadians(yr)))};
     }
 
@@ -125,6 +125,14 @@ public final class Chalk {
             Direction f = c.getClickedFace();
             BlockPos at = c.getClickedPos().relative(f);
             Level l = c.getLevel();
+            BlockState there = l.getBlockState(at);
+            if (there.is(MARK.get()) && there.getValue(Mark.FACING) == f) {                          // click a mark again: it turns
+                if (!l.isClientSide) {
+                    l.setBlock(at, there.setValue(Mark.ROT, (there.getValue(Mark.ROT) + 1) % 4), 3);
+                    l.playSound(null, at, SoundEvents.SAND_PLACE, SoundSource.PLAYERS, 0.5F, 1.8F);
+                }
+                return InteractionResult.sidedSuccess(l.isClientSide);
+            }
             BlockState mark = MARK.get().defaultBlockState().setValue(Mark.FACING, f).setValue(Mark.KIND, kind).setValue(Mark.ROT, kind == Kind.ARROW ? rotFor(f, p) : 0);
             if (!l.getBlockState(at).canBeReplaced() || !mark.canSurvive(l, at)) return InteractionResult.FAIL;
             if (!l.isClientSide) {

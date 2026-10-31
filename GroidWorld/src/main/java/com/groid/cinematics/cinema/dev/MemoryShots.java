@@ -556,6 +556,7 @@ final class MemoryShots {
         l.setBlock(new net.minecraft.core.BlockPos(bx, fy + 1, bz), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.UP).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.CROSS), 3);
         l.setBlock(new net.minecraft.core.BlockPos(bx - 1, fy + 2, bz), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.EAST).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.ARROW).setValue(com.groid.cinematics.memory.Chalk.Mark.ROT, 1), 3);
         l.setBlock(new net.minecraft.core.BlockPos(bx, fy + 2, bz - 1), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.SOUTH).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.CROSS), 3);
+        l.setBlock(new net.minecraft.core.BlockPos(bx + 1, fy + 2, bz), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.WEST).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.CROSS), 3);
         l.setBlock(new net.minecraft.core.BlockPos(bx, fy + 4, bz), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.DOWN).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.ARROW), 3);
     }
 }
