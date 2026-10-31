@@ -143,7 +143,7 @@ public final class KaizoBossBar {
             Minecraft minecraft = Minecraft.getInstance();
             Set<UUID> visibleKaizo = new HashSet();
             if (minecraft.level != null && minecraft.player != null) {
-               for(Entity entity : minecraft.level.entitiesForRendering()) {
+               for(Entity entity : com.groid.cinematics.core.client.ClientEntities.of(RoaringKnightEntity.class)) {
                   KaizoClient.View view = KaizoClient.view(entity);
                   if (entity instanceof RoaringKnightEntity kaizo && view != null && view.phaseTwo() && kaizo.isAlive() && !kaizo.isRemoved() && view.aggroed()) {
                      UUID id = kaizo.getUUID();
@@ -220,7 +220,7 @@ public final class KaizoBossBar {
       if (minecraft.level != null && minecraft.player != null) {
          int count = 0;
 
-         for(Entity entity : minecraft.level.entitiesForRendering()) {
+         for(Entity entity : com.groid.cinematics.core.client.ClientEntities.of(RoaringKnightEntity.class)) {
             ResourceLocation entityId = entity.getType().builtInRegistryHolder().key().location();
             if (ROARING_KNIGHT_ID.equals(entityId) && entity.isAlive() && !entity.isRemoved() && !KaizoClient.isPhaseTwo(entity) && minecraft.player.distanceToSqr(entity) <= 36864.0D) {
                ++count;

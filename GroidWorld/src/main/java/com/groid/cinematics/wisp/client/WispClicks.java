@@ -28,8 +28,8 @@ public final class WispClicks {
         double limit = mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.BLOCK ? mc.hitResult.getLocation().distanceTo(eye) : REACH;
         Wisp hit = null;
         double best = limit;
-        for (Entity en : mc.level.entitiesForRendering()) {
-            if (!(en instanceof Wisp w) || w.leaving() || w.isInvisible() || w.alarmed()) continue;
+        for (Wisp w : com.groid.cinematics.core.client.ClientEntities.of(Wisp.class)) {
+            if (w.leaving() || w.isInvisible() || w.alarmed()) continue;
             Vec3 d = w.orbitShift(1F);
             var box = w.getBoundingBox().inflate(0.15);
             if (d != null) box = box.move(d);

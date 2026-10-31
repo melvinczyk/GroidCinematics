@@ -75,10 +75,12 @@ public final class HelvarBannerRender {
         Vec3 cam = e.getCamera().getPosition();
         float pt = e.getPartialTick();
         boolean any = false;
-        for (var en : mc.level.entitiesForRendering()) {
-            if (!(en instanceof LivingEntity le) || !le.isAlive()) continue;
-            int fx = mark(le);
-            if (fx == 0 || le.distanceToSqr(cam) > 110 * 110) continue;
+        var marked = com.groid.cinematics.core.client.ClientEntities.marked();
+        for (int mi = 0; mi < marked.size(); mi++) {
+            LivingEntity le = marked.get(mi);
+            if (!le.isAlive()) continue;
+            int fx = com.groid.cinematics.core.client.ClientEntities.mark(mi);
+            if (le.distanceToSqr(cam) > 110 * 110) continue;
             if (flagScale(fx) > 0) {
                 flag(e.getPoseStack(), buffers, cam, le, fx, pt);
                 aura(e.getPoseStack(), buffers, cam, le, fx, pt);
@@ -187,10 +189,12 @@ public final class HelvarBannerRender {
     public static void tick(TickEvent.ClientTickEvent e) {
         var mc = Minecraft.getInstance();
         if (e.phase != TickEvent.Phase.END || mc.level == null || mc.isPaused()) return;
-        for (var en : mc.level.entitiesForRendering()) {
-            if (!(en instanceof LivingEntity le) || !le.isAlive()) continue;
-            int fx = mark(le);
-            if (fx == 0 || le.distanceToSqr(mc.player) > 48 * 48) continue;
+        var marked = com.groid.cinematics.core.client.ClientEntities.marked();
+        for (int mi = 0; mi < marked.size(); mi++) {
+            LivingEntity le = marked.get(mi);
+            if (!le.isAlive()) continue;
+            int fx = com.groid.cinematics.core.client.ClientEntities.mark(mi);
+            if (le.distanceToSqr(mc.player) > 48 * 48) continue;
             float rogue = flagScale(fx), k = 1F;
             double yaw = Math.toRadians(le.yBodyRot), bx = le.getX() + Math.sin(yaw) * 0.34 * k, bz = le.getZ() - Math.cos(yaw) * 0.34 * k;
             mc.level.addParticle(ParticleTypes.SOUL_FIRE_FLAME, bx, le.getY() + (le.getBbHeight() + 2.15F * rogue) * k, bz, 0, 0.03, 0);

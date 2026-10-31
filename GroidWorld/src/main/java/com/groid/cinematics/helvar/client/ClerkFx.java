@@ -38,8 +38,10 @@ public final class ClerkFx {
         Vec3 cam = e.getCamera().getPosition();
         float pt = e.getPartialTick();
         boolean any = false;
-        for (var en : mc.level.entitiesForRendering()) {
-            if (!(en instanceof LivingEntity le) || !le.isAlive() || HelvarBannerRender.mark(le) != 5 || le.distanceToSqr(cam) > 56 * 56) continue;
+        var marked = com.groid.cinematics.core.client.ClientEntities.marked();
+        for (int mi = 0; mi < marked.size(); mi++) {
+            LivingEntity le = marked.get(mi);
+            if (!le.isAlive() || com.groid.cinematics.core.client.ClientEntities.mark(mi) != 5 || le.distanceToSqr(cam) > 56 * 56) continue;
             List<HelvarFx.Entry> page = PAGES.computeIfAbsent(le, k -> List.of(
                     new HelvarFx.Entry("A farmer of the river village", "KEPT", 4, 0x5FA9B8, false, false),
                     new HelvarFx.Entry("Captain Cornelia's crew, eleven", "KEPT", 8, 0x5FA9B8, false, false),

@@ -80,8 +80,8 @@ public final class PaimonLook {
     public static boolean gemNear() {
         var mc = net.minecraft.client.Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return false;
-        for (var e : mc.level.entitiesForRendering())
-            if (e instanceof PaimonEntity p && p.gemForm() && p.distanceToSqr(mc.player) < 128 * 128) return true;
+        for (PaimonEntity p : com.groid.cinematics.core.client.ClientEntities.of(PaimonEntity.class))
+            if (p.gemForm() && p.distanceToSqr(mc.player) < 128 * 128) return true;
         return false;
     }
 

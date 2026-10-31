@@ -35,9 +35,11 @@ public final class DreadMusic {
         level = Mth.clamp(l, 0, 2);
     }
 
+    private static final net.minecraft.resources.ResourceLocation MEMORY = GroidCinematics.id("memory");
+
     private static boolean inside() {
         var mc = Minecraft.getInstance();
-        return mc.level != null && mc.level.dimension().location().equals(GroidCinematics.id("memory"));
+        return mc.level != null && mc.level.dimension().location().equals(MEMORY);
     }
 
     /** One loop: always running while we are inside, its volume eased toward {@code goal}: up fast when it is the danger, down slowly. */
@@ -116,6 +118,6 @@ public final class DreadMusic {
     /** No vignette in the dark: the fog is the only edge. */
     @SubscribeEvent
     public static void noVignette(net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre e) {
-        if (inside() && e.getOverlay().equals(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.VIGNETTE.type())) e.setCanceled(true);
+        if (e.getOverlay().id().equals(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.VIGNETTE.id()) && inside()) e.setCanceled(true);
     }
 }
