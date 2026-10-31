@@ -877,7 +877,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-54	)
+56	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -5435,6 +5435,8 @@
 1	[hunt] {} sent for {} at {} ({} blocks)
 1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
 1	[lab] shot {}
+1	[memory-test] INFO the Cave Dweller on the client: legs {}, moved {}
+1	[memory-test] INFO the first hunter has walked {} of {} cells
 1	[memory-test] INFO the hunter moved {} blocks in 5 seconds ({} blocks a second)
 1	[memory-test] INFO the hunter, {} -> {} cells from the player
 1	[memory-test] chest {} held: {}
@@ -5695,6 +5697,7 @@
 1	_yellow
 17	a
 9	a 
+1	a Cave Dweller is out (
 1	a Pursuer
 1	a Seraph over the nearest village, and raids on players' bases.
 1	a Zombie
@@ -10526,6 +10529,7 @@
 4	labyrinth
 1	labyrinth/shy_guy
 1	labyrinthChance
+1	labyrinth_cave_dweller.png
 1	labyrinth_chalk_ceiling.png
 1	labyrinth_chalk_floor.png
 1	labyrinth_chalk_north.png
@@ -14028,6 +14032,7 @@
 4	the 
 1	the Alpha
 1	the Called Thing
+1	the Cave Dweller walks with its legs (walk animation 
 3	the End
 1	the Hierophant
 1	the Lord of Gehinnom

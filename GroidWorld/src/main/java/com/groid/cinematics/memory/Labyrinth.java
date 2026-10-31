@@ -75,8 +75,9 @@ public final class Labyrinth {
         UUID id;
         Vec3 waypoint, lastPos;
         boolean bot;
-        int nextStep, nextVoice, state, tx = -1, ty = -1, lostFor, nextCry, nextScream, stuck, stuckAgain, mapX = -1, mapY = -1, mapShift = -1;
+        int lastCell = -1, nextStep, nextVoice, state, tx = -1, ty = -1, lostFor, nextCry, nextScream, stuck, stuckAgain, mapX = -1, mapY = -1, mapShift = -1;
         int[][] map;
+        final int[][] visits = new int[Maze.N][Maze.N];                 // how often it has walked each cell: it patrols where it has not been
     }
 
     private final ServerLevel level;
@@ -426,6 +427,10 @@ public final class Labyrinth {
 
     private void step(Hunter h, Mob m, ServerPlayer p, int[][] walk, int pcx, int pcy) {
         int mcx = maze.cellX(m.getX()), mcy = maze.cellZ(m.getZ());
+        if (h.lastCell != mcx * Maze.N + mcy) {
+            h.visits[mcx][mcy]++;
+            h.lastCell = mcx * Maze.N + mcy;
+        }
         int steps = walk[mcx][mcy] < 0 ? 99 : walk[mcx][mcy];
         // it does not know where the player is: it hears them close by (less when sneaking, more when sprinting) or sees their torch down a straight open corridor
         int hear = (p.isShiftKeyDown() ? 2 : p.isSprinting() ? 6 : 4) + (h.bot ? 2 : 0);
@@ -519,27 +524,29 @@ public final class Labyrinth {
         return true;
     }
 
-    /** A new place to roam to: mostly anywhere, now and then somewhere near the player (it does not know where they are, but it hunts these halls). */
+    /**
+     * A new place to roam to: it patrols the whole maze, not one corner of it. A few cells are drawn and the best kept: far to walk, little walked by it, and away from where
+     * the other hunters are bound (they spread out). Now and then (one time in six) it is drawn toward the player's part of the maze instead: it hunts these halls.
+     */
     private void roamTarget(Hunter h, int mcx, int mcy, int pcx, int pcy) {
         int[][] can = maze.distances(mcx, mcy, payX, payY);
-        for (int tries = 0; tries < 40; tries++) {
-            int x, y;
-            if (rnd.nextInt(10) < 3) {
-                x = Math.max(0, Math.min(Maze.N - 1, pcx + rnd.nextInt(11) - 5));
-                y = Math.max(0, Math.min(Maze.N - 1, pcy + rnd.nextInt(11) - 5));
-            } else {
-                x = rnd.nextInt(Maze.N);
-                y = rnd.nextInt(Maze.N);
-            }
-            if (Math.abs(x - mcx) + Math.abs(y - mcy) < 5 || x == payX && y == payY || can[x][y] < 0) continue;
-            h.tx = x;
-            h.ty = y;
-            return;
+        boolean near = rnd.nextInt(6) == 0;
+        int bx = -1, by = -1;
+        double best = -1e9;
+        for (int tries = 0; tries < 24; tries++) {
+            int x = near ? Math.max(0, Math.min(Maze.N - 1, pcx + rnd.nextInt(9) - 4)) : rnd.nextInt(Maze.N);
+            int y = near ? Math.max(0, Math.min(Maze.N - 1, pcy + rnd.nextInt(9) - 4)) : rnd.nextInt(Maze.N);
+            if (x == payX && y == payY || can[x][y] < 6) continue;
+            double score = Math.min(can[x][y], 30) - 4.0 * h.visits[x][y] + rnd.nextDouble() * 4;
+            for (Hunter o : hunters) if (o != h && o.tx >= 0) score -= Math.max(0, 8 - (Math.abs(o.tx - x) + Math.abs(o.ty - y))) * 2.0;
+            if (score > best) { best = score; bx = x; by = y; }
         }
-        do {
-            h.tx = rnd.nextInt(Maze.N);
-            h.ty = rnd.nextInt(Maze.N);
-        } while (h.tx == payX && h.ty == payY || can[h.tx][h.ty] < 0 && !(h.tx == mcx && h.ty == mcy));
+        if (bx < 0)
+            for (int x = 0; x < Maze.N; x++)                                          // nowhere far: the farthest place it can walk to
+                for (int y = 0; y < Maze.N; y++)
+                    if (!(x == payX && y == payY) && can[x][y] > best) { best = can[x][y]; bx = x; by = y; }
+        h.tx = bx < 0 ? mcx : bx;
+        h.ty = by < 0 ? mcy : by;
     }
 
     private static final int[] DX4 = {1, 0, -1, 0}, DY4 = {0, 1, 0, -1};
@@ -621,6 +628,20 @@ public final class Labyrinth {
     public ShyGuy monsterNow() {
         for (Hunter h : hunters) if (body(h) instanceof ShyGuy sg) return sg;
         return null;
+    }
+
+    /** Tests: the borrowed bodies (the Cave Dwellers) out now. */
+    public List<Mob> botsNow() {
+        List<Mob> out = new ArrayList<>();
+        for (Hunter h : hunters) if (h.bot && body(h) != null) out.add(body(h));
+        return out;
+    }
+
+    /** Tests: the cells the first hunter has walked. */
+    public int roamed() {
+        int n = 0;
+        if (!hunters.isEmpty()) for (int[] r : hunters.get(0).visits) for (int v : r) if (v > 0) n++;
+        return n;
     }
 
     public int hunterCount() {
