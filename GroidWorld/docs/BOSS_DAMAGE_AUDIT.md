@@ -78,7 +78,7 @@ blow is scaled by difficulty before LivingHurtEvent). Read from the pack's jars 
 | Void Worm | bite 8–16 | 5 (its own) | every non-projectile blow (it never reads attack) |
 | Azazel | launch 8, pull 5, wind 5, wheel 4 | 8 (his launch: the mod leaves attack at the game's 2) | every blow but ours (`own`) |
 | Azazel (human) | stomp, scythes, spears, charge 10–30 | 30 (the charge) | every non-projectile blow |
-| Hadean Enforcer | sprint 24, kick 8, uppercut 12, jump 10/14, charge 30 + 10%, spin/barrage 1.5–2 + % | 10 | exact table (number + share) |
+| Hadean Enforcer | (reverted in 0.144.1: his moves keep their own written numbers) | — | — |
 | Twisted Warden | spin 15 + 1.875%, swipe 41.67, ring 22.5/30, sonic shot 5 + 2.5% | 20 | its own type `ydtwo:twisted_warden_attack`, table |
 | Dagonzilla Evolved | grab 5/tick and 60, slam 60, beam 30 (also as our titan_beam), pulses 5/10 | 45 | exact table on mob_attack / titan_beam |
 | Cataclysm's eight | every effect they leave (flame strike, storms, runes, rift, death laser, tongue...) | each one's own | direct entity ≠ boss; the number is the effect's `getDamage()`, the rest a health share; Ignis's bash 4 + 2% |

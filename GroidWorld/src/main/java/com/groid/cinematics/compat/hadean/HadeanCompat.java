@@ -16,9 +16,6 @@ public final class HadeanCompat {
 
     public static void init(IEventBus modBus) {
         MinecraftForge.EVENT_BUS.register(HadeanDirector.class);
-        // the Enforcer's skills are written numbers (sprint 24, kick 8, uppercut 12, jump 10/14, charge 30, spin and barrage) plus a share of the victim's health
-        com.groid.cinematics.boss.BossScale.register("hadean_breathe:hadean_enforcer", 0F, com.groid.cinematics.boss.BossScale.table(24F, 0F, 8F, 0F, 12F, 0F,
-                10F, 0F, 14F, 0F, 30F, 0.1F, 2F, 0.01F, 1.75F, 0.0075F, 1.75F, 0.01F, 1.5F, 0.0075F));
         // the Enforcer's own armor (Hadean Breathe's set) carries his moves
         com.groid.cinematics.gear.armor.power.Powers.register("enforcer", new EnforcerPower(), new ResourceLocation("hadean_breathe", "enforcer_hood"),
                 new ResourceLocation("hadean_breathe", "enforcer_chestplate"), new ResourceLocation("hadean_breathe", "enforcer_leggings"),
