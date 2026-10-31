@@ -2352,6 +2352,7 @@
 1	GroidHuntElsewhere
 1	GroidHuntHasted
 1	GroidHuntHeard
+1	GroidHuntLanded
 1	GroidHuntLost
 1	GroidHuntMark
 1	GroidHuntNext
