@@ -149,6 +149,7 @@ public final class Pursuers {
         if (!GOING.isEmpty()) going();
         if (!available()) return;
         lasers(server);
+        if (server.getTickCount() % 5 == 1) chase(server);
         if (server.getTickCount() % 20 != 3) return;
         boolean on = CineConfig.on(CineConfig.HUNT) && HuntState.on(server);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
@@ -165,6 +166,18 @@ public final class Pursuers {
             if (m.isRemoved() || !m.isAlive() || GOING.containsKey(m)) continue;
             ServerPlayer owner = owner(server, m);
             if (owner == null || !on) leave(m);
+        }
+    }
+
+    /** Four times a second: each Alpha keeps its eyes on its quarry and runs at them whenever it is idle, instead of waiting for the once-a-second check. */
+    private static void chase(MinecraftServer server) {
+        if (!(CineConfig.on(CineConfig.HUNT) && HuntState.on(server))) return;
+        for (Mob m : new ArrayList<>(LIVE)) {
+            if (!m.getPersistentData().getBoolean(ALPHA) || m.isRemoved() || !m.isAlive() || GOING.containsKey(m)) continue;
+            ServerPlayer o = owner(server, m);
+            if (o == null || o.level() != m.level() || !huntable(o) || busy(m) || AlphaLaser.firing(m)) continue;
+            if (m.getTarget() != o) m.setTarget(o);
+            if (m.distanceToSqr(o) > 9) m.getNavigation().moveTo(o, 1.3);
         }
     }
 
@@ -262,10 +275,11 @@ public final class Pursuers {
             mt.putLong(ANCHOR, m.blockPosition().asLong());
             mt.putLong(ANCHOR_AT, now);
         }
-        boolean stuck = d > 8 && now - mt.getLong(ANCHOR_AT) > 20 * 8;
+        boolean alpha = mt.getBoolean(ALPHA);
+        boolean stuck = d > 8 && now - mt.getLong(ANCHOR_AT) > 20 * (alpha ? 4 : 8);
         // too far to run, or stuck: it steps through a rift toward them, every 5 s (3 s while a Seeker Drone is tagging them)
-        long gap = now - data.getLong(HASTED) < 40 ? 60 : 100;
-        if ((d > 44 || stuck) && now - data.getLong(STEP) >= gap && !busy(m) && !AlphaLaser.firing(m)) {
+        long gap = now - data.getLong(HASTED) < 40 ? 60 : alpha ? 60 : 100;
+        if ((d > (alpha ? 32 : 44) || stuck) && now - data.getLong(STEP) >= gap && !busy(m) && !AlphaLaser.firing(m)) {
             data.putLong(STEP, now);
             if (riftStep(ml, m, p, d, stuck)) {
                 mt.putLong(ANCHOR, m.blockPosition().asLong());
@@ -530,6 +544,7 @@ public final class Pursuers {
         if (stuck) for (int tries = 0; tries < 24 && at == null; tries++) {
             double a = level.random.nextDouble() * Math.PI * 2, r = 8 + level.random.nextDouble() * 8;
             at = open(level, p, (int) Math.floor(p.getX() + Math.cos(a) * r), (int) Math.floor(p.getZ() + Math.sin(a) * r), true);
+            if (at != null && tooAlike(m, at)) at = null;
         }
         for (int tries = 0; tries < 12 && at == null; tries++) {
             Vec3 to;
@@ -543,8 +558,10 @@ public final class Pursuers {
                 to = from.add(dir.scale(k)).add(side);
             }
             at = open(level, p, (int) Math.floor(to.x), (int) Math.floor(to.z), false);
+            if (at != null && tooAlike(m, at)) at = null;
         }
         if (at == null) return false;
+        m.getPersistentData().putLong(LANDED, at.asLong());
         com.groid.cinematics.GroidCinematics.LOG.debug("[hunt] rift-step {} -> {} ({} blocks off)", BlockPos.containing(from), at, (int) d);
         rift(level, from);
         level.playSound(null, BlockPos.containing(from), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 0.5F);
@@ -553,6 +570,14 @@ public final class Pursuers {
         rift(level, m.position());
         level.playSound(null, at, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 0.6F);
         return true;
+    }
+
+    private static final String LANDED = "GroidHuntLanded";
+
+    /** A landing within 7 blocks of where its last rift-step put it (or of where it stands): it would only be stuck there again. */
+    private static boolean tooAlike(Mob m, BlockPos at) {
+        var t = m.getPersistentData();
+        return at.distSqr(m.blockPosition()) < 49 || t.contains(LANDED) && at.distSqr(BlockPos.of(t.getLong(LANDED))) < 49;
     }
 
     /** It goes: still, its own teleport clip, and gone a moment later through a rift. */
