@@ -97,7 +97,13 @@ public class SeekerDrone extends HuntMob {
                 held = false;
                 beam(Vec3.ZERO, Vec3.ZERO, 0F);
             } else {
-                if (scan == 0 && held) Watchers.scanned(level, p, this);
+                if (scan == 0 && held) {
+                    Watchers.scanned(level, p, this);                       // it has its answer: it leaves them
+                    level.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY(), getZ(), 20, 0.3, 0.3, 0.3, 0.1);
+                    beam(Vec3.ZERO, Vec3.ZERO, 0F);
+                    discard();
+                    return;
+                }
                 float k = Math.min(Math.min(SCAN - scan, scan) / 12F, 1F);
                 beam(position().add(0, 0.2, 0), p.position().add(0, RING_DROP, 0), k);
             }
