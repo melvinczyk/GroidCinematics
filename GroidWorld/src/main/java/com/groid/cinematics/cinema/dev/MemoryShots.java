@@ -40,6 +40,8 @@ final class MemoryShots {
 
     private MemoryShots() {}
 
+    private static int waited;
+
     static void check(String what, boolean ok) {
         GroidCinematics.LOG.info("[memory-test] {} {}", ok ? "PASS" : "FAIL", what);
     }
@@ -316,6 +318,7 @@ final class MemoryShots {
         AutoShot.wait(60);
         AutoShot.step((mc, p) -> {
             lab = MemoryRealm.labyrinth(p);
+            if (lab == null && ++waited < 400) return false;             // the server may still be building the maze
             check("the labyrinth began (enter returned " + flag + ")", flag && lab != null);
             if (lab == null) return true;
             check("the player is in the memory dimension, at the maze's start", p.level().dimension().equals(MemoryRealm.DIM) && p.position().distanceTo(lab.start()) < 2.5);
@@ -425,6 +428,26 @@ final class MemoryShots {
         AutoShot.wait(4);
         AutoShot.step((mc, p) -> {
             net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_shy_guy.png", mc.getMainRenderTarget(), c -> {});
+            var sg = lab.monsterNow();
+            if (sg != null) sg.setPos(before.x, sg.getY(), before.z);         // away from the player before it catches them
+            p.teleportTo(lab.payloadAt().x, lab.payloadAt().y, lab.payloadAt().z);   // safe in the goal's cell while the second wakes
+            lab.devAge(20 * 15 + 20 * 45);                                 // the second, always a Cave Dweller when the mod is in
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            var bots = lab.botsNow();
+            check("a Cave Dweller is out (" + bots.size() + ")", !bots.isEmpty());
+            if (bots.isEmpty() || mc.level == null) return true;
+            var c = mc.level.getEntity(bots.get(0).getId());
+            float legs = c instanceof net.minecraft.world.entity.LivingEntity l ? l.walkAnimation.speed() : -1;
+            GroidCinematics.LOG.info("[memory-test] INFO the Cave Dweller on the client: legs {}, moved {}", legs, c == null ? -1 : c.position().distanceTo(new net.minecraft.world.phys.Vec3(c.xo, c.yo, c.zo)));
+            check("the Cave Dweller walks with its legs (walk animation " + legs + ")", legs > 0.15F);
+            return true;
+        });
+        AutoShot.wait(6);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_cave_dweller.png", mc.getMainRenderTarget(), c -> {});
             return true;
         });
         AutoShot.wait(2);
@@ -450,6 +473,7 @@ final class MemoryShots {
             var m = lab.monsterNow();
             double d1 = walk(m, p);
             GroidCinematics.LOG.info("[memory-test] INFO the hunter, {} -> {} cells from the player", String.format("%.0f", d0), String.format("%.0f", d1));
+            GroidCinematics.LOG.info("[memory-test] INFO the first hunter has walked {} of {} cells", lab.roamed(), com.groid.cinematics.memory.Maze.N * com.groid.cinematics.memory.Maze.N);
             check("the maze is whole (it never shifts)", lab.connected());
             sprung = lab.trapsSprung();
             for (int i = 0; i < Math.min(4, lab.trapCount()); i++) {
