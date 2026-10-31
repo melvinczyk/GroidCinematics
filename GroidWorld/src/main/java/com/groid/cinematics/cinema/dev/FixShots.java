@@ -8,7 +8,7 @@ import com.groid.cinematics.GroidCinematics;
  * {@code grep fixtest run/logs/latest.log}.
  */
 final class FixShots {
-    private static final String A = "cataclysm:the_harbinger", B = "cataclysm:ancient_remnant";
+    private static String A = "cataclysm:the_harbinger", B = "cataclysm:ancient_remnant";
 
     private FixShots() {}
 
@@ -27,7 +27,12 @@ final class FixShots {
         });
     }
 
-    static void plan() {
+    /** {@code hunt} (-Pautoshot=bossfixhunt): the Obliterator's hounds instead, the Annihilation Pursuer and the Alpha. */
+    static void plan(boolean hunt) {
+        if (hunt) {
+            A = "legendary_monsters:annihilation_pursuer";
+            B = "groidcinematics:annihilation_alpha";
+        }
         AutoShot.wait(100);
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule doMobSpawning false");
@@ -66,7 +71,12 @@ final class FixShots {
         AutoShot.step((mc, p) -> { hp(p, "both hurt"); return true; });
         AutoShot.step((mc, p) -> { AutoShot.cmd(p, "groid bosses fixstats heal @e[type=" + A + ",limit=1]"); return true; });
         AutoShot.wait(10);
-        AutoShot.step((mc, p) -> { hp(p, "after targeted heal (harbinger full, remnant still hurt)"); return true; });
+        AutoShot.step((mc, p) -> { hp(p, "after targeted heal (" + A + " full, " + B + " still hurt)"); return true; });
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "groid bosses fixstats heal @e[type=" + B + ",limit=1]"); return true; });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> { hp(p, "after healing " + B + " too (both full)"); return true; });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> { hp(p, "3 seconds later (both still full)"); return true; });
         AutoShot.step((mc, p) -> {
             GroidCinematics.LOG.info("[autoshot] done");
             mc.stop();
