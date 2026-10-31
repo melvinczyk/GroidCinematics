@@ -125,6 +125,11 @@ public final class Maze {
 
     /** Steps from {@code (sx, sy)} to every cell along open passages; -1 where unreachable. */
     public int[][] distances(int sx, int sy) {
+        return distances(sx, sy, -1, -1);
+    }
+
+    /** {@link #distances} that never passes through cell {@code (bx, by)} (unless it is where they start). */
+    public int[][] distances(int sx, int sy, int bx, int by) {
         int[][] dist = new int[N][N];
         for (int[] r : dist) java.util.Arrays.fill(r, -1);
         ArrayDeque<int[]> q = new ArrayDeque<>();
@@ -134,7 +139,7 @@ public final class Maze {
             int[] c = q.poll();
             for (int d = 0; d < 4; d++) {
                 int nx = c[0] + DX[d], ny = c[1] + DZ[d];
-                if (inside(nx, ny) && dist[nx][ny] < 0 && open(c[0], c[1], d)) {
+                if (inside(nx, ny) && dist[nx][ny] < 0 && !(nx == bx && ny == by) && open(c[0], c[1], d)) {
                     dist[nx][ny] = dist[c[0]][c[1]] + 1;
                     q.add(new int[]{nx, ny});
                 }
@@ -147,6 +152,68 @@ public final class Maze {
         int[][] d = distances(0, 0);
         for (int[] r : d) for (int v : r) if (v < 0) return false;
         return true;
+    }
+
+    /** Steps from {@code (sx, sy)} without passing through cell {@code (bx, by)}: what is left reachable when one hunter stands there. */
+    private boolean[][] reachAvoiding(int sx, int sy, int bx, int by) {
+        boolean[][] seen = new boolean[N][N];
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        seen[sx][sy] = true;
+        q.add(new int[]{sx, sy});
+        while (!q.isEmpty()) {
+            int[] c = q.poll();
+            for (int d = 0; d < 4; d++) {
+                int nx = c[0] + DX[d], ny = c[1] + DZ[d];
+                if (inside(nx, ny) && !seen[nx][ny] && !(nx == bx && ny == by) && open(c[0], c[1], d)) {
+                    seen[nx][ny] = true;
+                    q.add(new int[]{nx, ny});
+                }
+            }
+        }
+        return seen;
+    }
+
+    /**
+     * Opens walls until no single cell stands between {@code (ax, ay)} and {@code (bx, by)}: there are always two ways that share no cell, so one hunter standing anywhere can
+     * never shut the player in or out. Call before {@link #build}.
+     */
+    public void twoWays(int ax, int ay, int bx, int by, RandomSource rnd) {
+        for (int round = 0; round < 200; round++) {
+            int[] cut = cut(ax, ay, bx, by);
+            if (cut == null) return;
+            int cutX = cut[0], cutY = cut[1];
+            boolean[][] side = reachAvoiding(ax, ay, cutX, cutY);
+            // a closed wall from the cut-off side to anywhere else but the cut cell: a second way round it
+            List<int[]> walls = new ArrayList<>();
+            for (int x = 0; x < N; x++)
+                for (int y = 0; y < N; y++) {
+                    if (!side[x][y]) continue;
+                    for (int d = 0; d < 4; d++) {
+                        int nx = x + DX[d], ny = y + DZ[d];
+                        if (inside(nx, ny) && !side[nx][ny] && !(nx == cutX && ny == cutY) && !open(x, y, d)) walls.add(new int[]{x, y, d});
+                    }
+                }
+            if (walls.isEmpty()) return;
+            int[] w = walls.get(rnd.nextInt(walls.size()));
+            set(w[0], w[1], w[2], true);
+        }
+    }
+
+    /** A cell whose loss cuts {@code (ax, ay)} off from {@code (bx, by)}, or null when there is none. */
+    public int[] cut(int ax, int ay, int bx, int by) {
+        for (int x = 0; x < N; x++)
+            for (int y = 0; y < N; y++) {
+                if (x == ax && y == ay || x == bx && y == by) continue;
+                if (!reachAvoiding(ax, ay, x, y)[bx][by]) return new int[]{x, y};
+            }
+        return null;
+    }
+
+    /** Open passages out of a cell. */
+    public int doors(int x, int y) {
+        int n = 0;
+        for (int d = 0; d < 4; d++) if (open(x, y, d)) n++;
+        return n;
     }
 
     /** The first step ({@code {x, y}} of the next cell) of a shortest way from {@code from} to {@code to}, or null when there is none or they are the same cell. */

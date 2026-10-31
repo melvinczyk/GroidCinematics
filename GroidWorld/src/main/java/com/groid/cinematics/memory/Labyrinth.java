@@ -104,7 +104,6 @@ public final class Labyrinth {
         this.unquiet = unquiet;
         this.maze = new Maze(origin);
         maze.generate(rnd);
-        maze.build(level);
         startX = 0;
         startY = Maze.N / 2;
         int[][] d = maze.distances(startX, startY);
@@ -118,6 +117,9 @@ public final class Labyrinth {
                 }
         payX = bx;
         payY = by;
+        maze.twoWays(payX, payY, Maze.N - 1, maze.exitRow(), rnd);          // no one cell between the goal and the exit, nor the start and the goal: a hunter can always be gone round
+        maze.twoWays(startX, startY, payX, payY, rnd);
+        maze.build(level);
         burn = unquiet ? BURN * 4 / 5 : BURN;
         goal = forceGoal != null ? forceGoal : Goal.values()[rnd.nextInt(Goal.values().length)];
         placeGoal();
@@ -338,7 +340,7 @@ public final class Labyrinth {
         }
         boolean has = hasGoalItem(p);
         if (has && !carrying) took(p);
-        if (has && goal == Goal.SLAB) p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1, false, false, false));
+        if (has && goal == Goal.SLAB) p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0, false, false, false));
         if (!has && age % 20 == 0 && level.getEntitiesOfClass(ItemEntity.class, maze.bounds(), e -> isGoal(e.getItem())).isEmpty()) placeGoal();       // never lost
     }
 
@@ -427,7 +429,7 @@ public final class Labyrinth {
         int steps = walk[mcx][mcy] < 0 ? 99 : walk[mcx][mcy];
         // it does not know where the player is: it hears them close by (less when sneaking, more when sprinting) or sees their torch down a straight open corridor
         int hear = (p.isShiftKeyDown() ? 2 : p.isSprinting() ? 6 : 4) + (h.bot ? 2 : 0);
-        boolean spots = steps <= hear || torchLit && steps <= 10 && straight(mcx, mcy, pcx, pcy);
+        boolean spots = !safe(p) && (steps <= hear || torchLit && steps <= 10 && straight(mcx, mcy, pcx, pcy));
         if (spots) {
             if (h.state != 2) {
                 if (h.bot) Dread.play(level, rnd, m.blockPosition(), 2.0f, 0.85f, Dread.SPOTTED);
@@ -439,13 +441,13 @@ public final class Labyrinth {
             h.tx = pcx;
             h.ty = pcy;
         } else if (h.state == 2 && ++h.lostFor > (h.bot ? 20 * 25 : 20 * 8)) h.state = 1;                    // lost them: it searches where it last knew them
-        boolean atTarget = mcx == h.tx && mcy == h.ty;
-        if (atTarget && !spots && (h.state != 0 || h.tx < 0) || h.tx < 0) {
+        boolean atTarget = mcx == h.tx && mcy == h.ty || h.tx == payX && h.ty == payY && Math.abs(mcx - payX) + Math.abs(mcy - payY) <= 1;   // it never steps into the goal's cell: its doorstep is there
+        if (h.tx < 0 || atTarget && !spots) {
             h.state = 0;
             roamTarget(h, mcx, mcy, pcx, pcy);
         }
         if (h.map == null || h.mapX != h.tx || h.mapY != h.ty) {
-            h.map = maze.distances(h.tx, h.ty);
+            h.map = maze.distances(h.tx, h.ty, payX, payY);                          // its ways never cross the goal's cell
             h.mapX = h.tx;
             h.mapY = h.ty;
         }
@@ -519,6 +521,7 @@ public final class Labyrinth {
 
     /** A new place to roam to: mostly anywhere, now and then somewhere near the player (it does not know where they are, but it hunts these halls). */
     private void roamTarget(Hunter h, int mcx, int mcy, int pcx, int pcy) {
+        int[][] can = maze.distances(mcx, mcy, payX, payY);
         for (int tries = 0; tries < 40; tries++) {
             int x, y;
             if (rnd.nextInt(10) < 3) {
@@ -528,13 +531,15 @@ public final class Labyrinth {
                 x = rnd.nextInt(Maze.N);
                 y = rnd.nextInt(Maze.N);
             }
-            if (Math.abs(x - mcx) + Math.abs(y - mcy) < 5) continue;
+            if (Math.abs(x - mcx) + Math.abs(y - mcy) < 5 || x == payX && y == payY || can[x][y] < 0) continue;
             h.tx = x;
             h.ty = y;
             return;
         }
-        h.tx = rnd.nextInt(Maze.N);
-        h.ty = rnd.nextInt(Maze.N);
+        do {
+            h.tx = rnd.nextInt(Maze.N);
+            h.ty = rnd.nextInt(Maze.N);
+        } while (h.tx == payX && h.ty == payY || can[h.tx][h.ty] < 0 && !(h.tx == mcx && h.ty == mcy));
     }
 
     private static final int[] DX4 = {1, 0, -1, 0}, DY4 = {0, 1, 0, -1};
