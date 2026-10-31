@@ -436,7 +436,6 @@ public final class Labyrinth {
             if (h.state != 2) {
                 if (h.bot) Dread.play(level, rnd, m.blockPosition(), 2.0f, 0.85f, Dread.SPOTTED);
                 else level.playSound(null, m.blockPosition(), SCREAM, SoundSource.HOSTILE, 3.0f, DEEP);
-                if (h.bot) Dread.play(level, rnd, m.blockPosition(), 1.5f, 0.8f, Dread.STING);
                 h.nextScream = age + 20 * 14;
             }
             h.state = 2;
@@ -566,7 +565,6 @@ public final class Labyrinth {
             sg.go(null, 0);
             sg.mode(2);
         }
-        Dread.play(level, rnd, m.blockPosition(), 2.0f, 0.8f, Dread.BONES);
         level.playSound(null, p.blockPosition(), KILL, SoundSource.HOSTILE, 2.0f, 0.8f);
         p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false, false));
     }
@@ -603,8 +601,7 @@ public final class Labyrinth {
         m.moveTo(maze.cx(c[0]), maze.floorY() + 1, maze.cz(c[1]), 0f, 0f);
         m.addTag(MemoryRealm.TAG);
         level.addFreshEntity(m);
-        if (bot) Dread.play(level, rnd, m.blockPosition(), 2.0f, 0.8f, Dread.GLITCH);
-        else level.playSound(null, m.blockPosition(), SPAWN, SoundSource.HOSTILE, 3.0f, DEEP);
+        if (!bot) level.playSound(null, m.blockPosition(), SPAWN, SoundSource.HOSTILE, 3.0f, DEEP);
         Hunter h = new Hunter();
         h.id = m.getUUID();
         h.bot = bot;

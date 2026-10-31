@@ -323,7 +323,7 @@ final class MemoryShots {
             for (ItemStack s : p.getInventory().items) if (!s.isEmpty()) stacks++;
             boolean armor = false;
             for (ItemStack s : p.getInventory().armor) armor |= !s.isEmpty();
-            check("0 gear: one torch and nothing else (" + stacks + " stacks, armour " + armor + ")", stacks == 1 && has(p, Items.TORCH) && !armor && p.getOffhandItem().isEmpty());
+            check("0 gear: a torch and chalk, nothing else (" + stacks + " stacks, armour " + armor + ")", stacks == 2 && has(p, Items.TORCH) && has(p, com.groid.cinematics.memory.Chalk.CHALK.get()) && !armor && p.getOffhandItem().isEmpty());
             check("the player can still see a little: no Darkness effect", p.getEffect(MobEffects.DARKNESS) == null);
             check("the maze is whole (every cell reachable)", lab.connected());
             check("there are traps (" + lab.trapCount() + ")", lab.trapCount() >= 14);

@@ -46,7 +46,7 @@ public final class MemoryEvents {
     }
 
     private static boolean isTorch(net.minecraft.world.level.block.state.BlockState s) {
-        return s.is(net.minecraft.world.level.block.Blocks.TORCH) || s.is(net.minecraft.world.level.block.Blocks.WALL_TORCH);
+        return s.is(Chalk.MARK.get()) || s.is(net.minecraft.world.level.block.Blocks.TORCH) || s.is(net.minecraft.world.level.block.Blocks.WALL_TORCH);
     }
 
     @SubscribeEvent

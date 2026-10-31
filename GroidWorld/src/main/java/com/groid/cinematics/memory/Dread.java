@@ -13,18 +13,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Labyrinth's borrowed horrors, all optional: sounds and bodies from Cave Dweller (MIT), Befall and Goofy Horror Mod, looked up by registry name at run time. Nothing of theirs is
+ * The Labyrinth's borrowed horror, optional: the sounds and body of Cave Dweller (MIT), looked up by registry name at run time. Nothing of theirs is
  * copied into this mod; with a mod missing, its sounds are skipped and its bodies are never spawned (the Shy Guy carries the maze alone).
  */
 public final class Dread {
-    private static final String[] BOTS = {"goofy_horror_mod:face_1", "goofy_horror_mod:face_2", "goofy_horror_mod:face_3", "goofy_horror_mod:face_4", "goofy_horror_mod:face_5",
-            "goofy_horror_mod:face_6", "goofy_horror_mod:face_7", "goofy_horror_mod:face_8", "goofy_horror_mod:face_9", "goofy_horror_mod:face_10", "goofy_horror_mod:godly_face",
-            "cave_dweller:cave_dweller", "befalltwo:preacher", "befalltwo:skavenzoexy", "befalltwo:be_happy"};
+    private static final String[] BOTS = {"cave_dweller:cave_dweller"};
     public static final String[] STEP = {"cave_dweller:chase_step_1", "cave_dweller:chase_step_2", "cave_dweller:chase_step_3", "cave_dweller:chase_step_4"},
             SPOTTED = {"cave_dweller:spotted"}, CHASE = {"cave_dweller:chase_1", "cave_dweller:chase_2", "cave_dweller:chase_3", "cave_dweller:chase_4"},
-            AMBIENT = {"cave_dweller:cavenoise_1", "cave_dweller:cavenoise_2", "cave_dweller:cavenoise_3", "cave_dweller:cavenoise_4"},
-            GLITCH = {"befalltwo:glitch", "befalltwo:dontworry"}, BONES = {"goofy_horror_mod:bone_crack_1", "goofy_horror_mod:bone_crack_2", "goofy_horror_mod:bone_crack_3", "goofy_horror_mod:bone_crack_4",
-            "befalltwo:bonesnap5", "befalltwo:bonesnap55"}, STING = {"goofy_horror_mod:new1", "goofy_horror_mod:new2", "goofy_horror_mod:new3", "goofy_horror_mod:new4", "goofy_horror_mod:new5"};
+            AMBIENT = {"cave_dweller:cavenoise_1", "cave_dweller:cavenoise_2", "cave_dweller:cavenoise_3", "cave_dweller:cavenoise_4"};
 
     private Dread() {
     }

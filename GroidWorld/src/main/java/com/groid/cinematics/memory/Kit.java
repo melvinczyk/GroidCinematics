@@ -9,9 +9,10 @@ import net.minecraft.world.item.Items;
 final class Kit {
     private Kit() {}
 
-    /** The Labyrinth: no gear at all but one torch. */
+    /** The Labyrinth: no gear at all but one torch and a stick of chalk. */
     static void bare(ServerPlayer p) {
         p.getInventory().setItem(0, Labyrinth.torch());
+        p.getInventory().setItem(1, Chalk.stack());
         p.getInventory().selected = 0;
         p.setHealth(p.getMaxHealth());
         p.getFoodData().setFoodLevel(20);
