@@ -172,7 +172,10 @@ public final class Pursuers {
     private static void lasers(MinecraftServer server) {
         boolean on = CineConfig.on(CineConfig.HUNT) && HuntState.on(server);
         for (Mob m : new ArrayList<>(LIVE)) {
-            if (!m.getPersistentData().getBoolean(ALPHA)) continue;
+            boolean alpha = m.getPersistentData().getBoolean(ALPHA);
+            // quicker between moves: the pause after each is ticked down extra (the move's own clip is untouched)
+            if (m instanceof IAnimatedMonster a && a.getAttackState() == 0 && a.attackCooldown > 0) a.attackCooldown = Math.max(0, a.attackCooldown - (alpha ? 2 : 1));
+            if (!alpha) continue;
             ServerPlayer o = owner(server, m);
             if (!on || o == null || m.isRemoved() || !m.isAlive() || GOING.containsKey(m) || o.level() != m.level() || !huntable(o)) {
                 if (AlphaLaser.firing(m)) AlphaLaser.stop(m);

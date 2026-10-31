@@ -151,7 +151,6 @@ public final class Watchers {
         if (!target.getUUID().equals(s.player)) {
             s.player = target.getUUID();
             s.ticks = 0;
-            Wisps.warn(target, Wisps.Kind.HUNT_WATCHER, eye, compass(target, eye));
         }
         face(eye, target);
         s.ticks++;
@@ -161,10 +160,9 @@ public final class Watchers {
         }
         if (s.ticks >= need) {
             s.ticks = 0;
-            s.cool = now + 20 * 25;                                         // it has its answer; it drifts off, and soon goes
-            s.born = Math.min(s.born, now - 20L * (STAY - 20));
-            s.goal = eye.position().add(eye.position().subtract(target.position()).normalize().scale(30));
             scanned(level, target, eye);
+            blink(level, eye);                                              // it has its answer: it leaves them
+            return;
         }
     }
 
@@ -173,7 +171,6 @@ public final class Watchers {
         int mark = Mark.add(target, 1);
         level.playSound(null, target.blockPosition(), SoundEvents.ENDER_EYE_DEATH, SoundSource.HOSTILE, 1.0F, 0.6F);
         level.sendParticles(GREEN, target.getX(), target.getY() + 1, target.getZ(), 40, 0.5, 0.9, 0.5, 0.02);
-        Wisps.warn(target, Wisps.Kind.HUNT_SCANNED, by, mark);
         if (mark >= Mark.HUNTED) Pursuers.arm(target, Math.max(8, 30 - 5 * mark));
     }
 
