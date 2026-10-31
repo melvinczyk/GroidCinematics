@@ -137,7 +137,7 @@
 1	 -60 0.5 -90 -5
 1	 -60 0.5 -90 12
 1	 -60 3 
-10	 -> 
+9	 -> 
 1	 -> makes 
 1	 -> success=
 2	 .
@@ -195,6 +195,7 @@
 1	 Ready now.
 1	 Say 'start picking up again' and I will sooner.
 1	 Say 'you can heal me again' to switch it back.
+1	 Something heard that. The exit is open.
 1	 Speed: the last took %d ms from the end of speech (waiting for the end %d, queued %d, Whisper %d, for %.1f s of audio%s); over the last %d: %.0f ms (%.0f / %.0f / %.0f), %d read while they were still talking.
 1	 Still a column on the road.
 1	 That is slow for talking to the Wisp: a smaller model (/wisp voice setup whisper small) would answer sooner.
@@ -262,7 +263,6 @@
 1	 blocks in 5 s)
 1	 blocks off
 3	 blocks off.
-1	 blocks)
 1	 blocks). 'Put my stuff away' and I'll see to it.
 1	 blocks, banner every 
 7	 blocks.
@@ -584,7 +584,6 @@
 1	 seconds.
 1	 seconds. I'm still memorising the last one.
 1	 self-resetting boss(es)
-1	 shifts)
 1	 size 
 1	 slain 
 1	 slot
@@ -878,12 +877,13 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-53	)
+54	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
 1	) door=
 1	) has no speech library to download (Vosk supports x86-64 Linux/Windows, and macOS).
+1	) is taken where it lay
 1	) loaded from 
 1	)(?![a-z0-9])
 1	)(?![a-z])
@@ -1174,7 +1174,7 @@
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
 31	0
-1	0 gear: one torch and nothing else (
+1	0 gear: a torch and chalk, nothing else (
 1	0+$
 1	0.44
 1	0.5 -60 -22
@@ -1520,7 +1520,6 @@
 1	A challenger with a sword
 1	A child, unnamed
 1	A clone's maximum health and damage as a multiple of the player's own (1 = exactly the player).
-1	A cold draft.
 1	A eject: player at 
 5	A farmer of the river village
 1	A fighter who died counts as still in the fight for this many seconds, so a wipe and the run back never abandon it.
@@ -1680,6 +1679,7 @@
 1	Another day, another soul not written down. Wonderful.
 1	Another of the Builders' failures.
 1	Another one
+1	Another one wakes.
 1	Any second now. Find open ground and keep moving.
 1	Any time.
 1	Anything for a fellow unwritten.
@@ -2226,6 +2226,7 @@
 1	Go on, you're a fish now. A temporary one.
 1	Go well. Don't get entered.
 1	Go. I'll keep watch. Glowing at the dark.
+1	Goat
 1	Going dark. It's a look.
 1	Going.
 1	Golden hearts don't last near the Rider. He burns them off.
@@ -2679,6 +2680,7 @@
 2	Heat thresholds
 1	Heavenbreaker impact
 1	HeavenbreakerRushHandler
+1	Heavy Block
 1	Hee. That tickled. ...I'm made of light. How did that tickle?
 1	Heh. I thought that was funny, too.
 1	Heh. What's funny? ...I was listening. Mostly.
@@ -3107,6 +3109,7 @@
 1	It has taken a piece of your soul. Kill it to have it back.
 1	It hunts for something sealed. Keep moving.
 1	It hunts you and only you. I'll try to look supportive.
+1	It is heavy. Everything is slow now.
 1	It knows where you went. Another is coming through.
 1	It lost your scent. It's gone, for now.
 1	It marked you! Break its guard, quick!
@@ -3278,7 +3281,7 @@
 1	Luxtructosaurus armor
 2	M
 1	MALEDICTUS
-3	MARKED
+4	MARKED
 2	MATCH
 1	MAXIMUM
 1	MEND
@@ -3822,6 +3825,7 @@
 1	Pick items in the other tabs.
 1	Pick items to declare junk from a menu
 1	Picture time. I'll stand beside you.
+1	Pig
 1	Piglins like gold. Ghasts like you, apparently. Not in a good way.
 1	Pipeline state
 1	Place the candle first.
@@ -3899,6 +3903,7 @@
 1	Red. Now I look like I mean it.
 1	Regard 
 1	Reliable is underrated.
+1	Relic
 1	Reload file
 1	Remembered: 
 1	Remembering you
@@ -4097,7 +4102,6 @@
 1	Someone built a clumsy copy of something greater, and it didn't turn out well.
 1	Someone took the desert and bends bones to his will. He worships something much bigger.
 1	Something far below turns to look.
-1	Something heard that. The exit is open.
 1	Something huge is listening. Sneak, and back away slowly.
 1	Something huge was sealed in the deep, and the one who sealed it still keeps the water. I'd stay out of the abyss until you're sure.
 1	Something the Builders made is wearing a coat of moss somewhere.
@@ -4500,6 +4504,7 @@
 1	The gate is open: the Hunt is on.
 1	The gate is shut (it opens again if this world's Dragon has ever died).
 1	The gatekeeper falls. It'll grow back.
+1	The goat is leashed. It will scream.
 1	The great power the Builders tried to copy is something you can summon yourself.
 1	The ground ahead is not loaded.
 1	The ground's pulling! Get out of the ring, or jump when it bursts!
@@ -4908,6 +4913,7 @@
 1	You feel watched.
 2	You have 
 1	You have everything for it.
+1	You have it.
 1	You have: 
 1	You haven't died. Not once. Suspicious.
 1	You haven't felled any of the ones I keep track of yet. Everyone starts somewhere.
@@ -4926,6 +4932,7 @@
 1	You may as well be talking to the wall. I'm just glowing at it.
 1	You said it so easily. That's the part that stings.
 1	You sleep %s. If you sleep.
+1	You take the pig by its leash.
 1	You walk faster than I float. It's fine. I have all night.
 1	You were a mess. Cleaned and patched.
 1	You were rude. I remember.
@@ -5429,6 +5436,7 @@
 1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
 1	[lab] shot {}
 1	[memory-test] INFO the hunter moved {} blocks in 5 seconds ({} blocks a second)
+1	[memory-test] INFO the hunter, {} -> {} cells from the player
 1	[memory-test] chest {} held: {}
 1	[memory-test] {} a reward was paid (dummy items need Apotheosis, absent from this dev client: {})
 1	[memory-test] {} {}
@@ -5798,7 +5806,7 @@
 1	after auto-save
 1	after bare food
 1	after being caught
-1	after carrying the payload out
+1	after carrying the goal out
 1	after its own player's blow
 1	after lethal blow
 1	after pearl
@@ -5809,7 +5817,6 @@
 1	after targeted heal (harbinger full, remnant still hurt)
 1	after the Mask Cracks
 1	after the Mask Cracks +3s
-1	after three shifts still whole (
 1	after totem
 1	afternoon
 9	again
@@ -5945,7 +5952,6 @@
 16	and
 1	and do
 1	and the column will walk until it finds a village.
-1	and the maze is still whole
 1	and ventory
 1	andesite
 1	angry
@@ -7043,6 +7049,20 @@
 3	cattle
 10	cav
 2	cavalier
+1	cave_dweller:cave_dweller
+1	cave_dweller:cavenoise_1
+1	cave_dweller:cavenoise_2
+1	cave_dweller:cavenoise_3
+1	cave_dweller:cavenoise_4
+1	cave_dweller:chase_1
+1	cave_dweller:chase_2
+1	cave_dweller:chase_3
+1	cave_dweller:chase_4
+1	cave_dweller:chase_step_1
+1	cave_dweller:chase_step_2
+1	cave_dweller:chase_step_3
+1	cave_dweller:chase_step_4
+1	cave_dweller:spotted
 1	cease
 1	cerberus
 1	cfg_1_first.png
@@ -7056,6 +7076,9 @@
 1	chainmail_helmet
 1	chainmail_leggings
 5	chains
+1	chalk_mark
+1	chalk_red
+1	chalk_white
 2	champ
 2	champion
 3	chance
@@ -7863,6 +7886,9 @@
 3	draw
 2	drawer
 1	draws
+1	dread.calm
+1	dread.intense
+1	dread.tense
 4	dream
 1	dried_kelp
 1	drips
@@ -9185,6 +9211,7 @@
 1	groid_cav
 2	groid_clerk
 1	groid_dagon_awake
+2	groid_goal
 1	groid_hand_hardness
 1	groid_helvar_camps
 1	groid_helvar_claims
@@ -9480,7 +9507,6 @@
 1	have i defeated
 1	have i killed
 1	have you heard of {k}
-1	having the payload sends the hunter after them: chasing, the bag off (mode 
 1	having you around makes me happy
 1	hbu
 1	hd_arena.png
@@ -10189,7 +10215,6 @@
 3	isnt
 22	it
 1	it all
-1	it closes in on wherever they go (
 1	it dangerous
 1	it disappears when you die.
 1	it feels like forever since we talked
@@ -10498,9 +10523,13 @@
 3	lab
 1	lab.json
 1	label
-2	labyrinth
+4	labyrinth
 1	labyrinth/shy_guy
 1	labyrinthChance
+1	labyrinth_chalk_ceiling.png
+1	labyrinth_chalk_floor.png
+1	labyrinth_chalk_north.png
+1	labyrinth_chalk_west.png
 1	labyrinth_dark_torch.png
 1	labyrinth_shy_guy.png
 2	lad
@@ -11009,7 +11038,7 @@
 1	mar
 2	marc
 3	march
-9	mark
+10	mark
 1	mark her
 1	mark here
 1	mark him
@@ -11068,12 +11097,11 @@
 1	melvin0czyk, Pebblez +2   4:12
 1	mem_
 2	members
-7	memory
+9	memory
 1	memory_orb_
 1	memory_orb_artifact
 1	memory_orb_esoteric
 1	memory_orb_heirloom
-1	memory_payload
 1	memory_test
 9	mend
 2	mending
@@ -12805,6 +12833,7 @@
 1	roots
 1	rose_bush
 2	roster
+1	rot
 4	rotation
 1	rotten_flesh
 1	round
@@ -13749,6 +13778,7 @@
 1	take note of this
 1	take out
 4	takeoff
+1	taking the goal sends the hunter to the noise (mode 
 2	talk
 1	talk later
 1	talk less
@@ -13803,7 +13833,7 @@
 1	terrible
 1	tesla
 1	test piece 
-1	test_bonus
+2	test_bonus
 11	text
 1	textures/
 1	textures/block/
@@ -14023,6 +14053,8 @@
 1	the first champion
 1	the following 
 1	the game
+1	the goal (
+1	the goal does not leave the maze with them
 1	the hunter is not out yet
 1	the hunter is out after 15 seconds
 1	the labyrinth
@@ -14031,15 +14063,16 @@
 1	the lock: an orb does nothing before Azazel falls (enter returned 
 1	the lock: far chests hold no orb before Azazel falls (
 1	the lock: that boss drops no orb before Azazel falls (
+1	the longer they take, the more hunters wake (
 1	the maze is whole (every cell reachable)
+1	the maze is whole (it never shifts)
 1	the memory dimension exists
 2	the model at 
 1	the nether
 1	the old one
 1	the orbs are not in any creative tab
-1	the payload does not leave the maze with them
-1	the payload is picked up where it lay
-1	the player is in the dark: the Darkness effect
+1	the pig is taken on its leash (
+1	the player can still see a little: no Darkness effect
 1	the player is in the memory
 1	the player is in the memory dimension, at the maze's start
 1	the reason i (?:keep playing|play|log on)
@@ -14052,7 +14085,6 @@
 1	the village
 2	the village at 
 3	the void
-1	the walls shifted (
 1	the way i play
 1	the wild
 1	the wisp
