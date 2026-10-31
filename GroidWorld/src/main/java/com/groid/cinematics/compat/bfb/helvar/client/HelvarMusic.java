@@ -51,8 +51,8 @@ public final class HelvarMusic {
 
     private static SoundEvent wanted(Minecraft mc) {
         SoundEvent want = null;
-        for (Entity en : mc.level.entitiesForRendering()) {
-            if (!(en instanceof UnderworldKnightEntity h) || h.isRemoved() || !h.isAlive() || h.distanceToSqr(mc.player) > RANGE_SQ) continue;
+        for (UnderworldKnightEntity h : com.groid.cinematics.core.client.ClientEntities.of(UnderworldKnightEntity.class)) {
+            if (h.isRemoved() || !h.isAlive() || h.distanceToSqr(mc.player) > RANGE_SQ) continue;
             int phase = h.getBossPhase();
             // his second life is 2, its enraged half 3 (the music used to drop out there); the Echo is revived at 2
             if (phase >= 2) return WAR;

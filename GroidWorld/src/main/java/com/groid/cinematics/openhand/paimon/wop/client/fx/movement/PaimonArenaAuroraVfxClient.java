@@ -46,7 +46,7 @@ public final class PaimonArenaAuroraVfxClient {
       } else {
          Set<UUID> seen = new HashSet();
 
-         for(Entity entity : mc.level.entitiesForRendering()) {
+         for(Entity entity : com.groid.cinematics.core.client.ClientEntities.of(PaimonEntity.class)) {
             if (entity instanceof PaimonEntity) {
                PaimonEntity boss = (PaimonEntity)entity;
                if (boss.state().fighting()) {

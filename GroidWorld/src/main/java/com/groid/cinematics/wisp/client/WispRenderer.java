@@ -134,8 +134,8 @@ public final class WispRenderer extends MobRenderer<Wisp, WispRenderer.Model> {
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         Vec3 cam = e.getCamera().getPosition();
         boolean any = false;
-        for (Entity en : mc.level.entitiesForRendering()) {
-            if (!(en instanceof Wisp w) || w.leaving() || w.isInvisible() || w.tickCount < w.pop() || w.said().isEmpty() || w.distanceToSqr(cam) > 48 * 48) continue;
+        for (Wisp w : com.groid.cinematics.core.client.ClientEntities.of(Wisp.class)) {
+            if (w.leaving() || w.isInvisible() || w.tickCount < w.pop() || w.said().isEmpty() || w.distanceToSqr(cam) > 48 * 48) continue;
             float partial = e.getPartialTick();
             PoseStack ps = e.getPoseStack();
             ps.pushPose();

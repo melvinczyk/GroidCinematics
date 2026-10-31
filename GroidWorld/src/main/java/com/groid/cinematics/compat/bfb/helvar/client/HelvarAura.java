@@ -27,8 +27,8 @@ public final class HelvarAura {
         var sc = com.groid.cine.client.ClientScenes.ctx();
         if (sc != null && sc.key.startsWith(com.groid.cinematics.compat.bfb.helvar.HelvarOpening.KEY)) return;
         float time = mc.level.getGameTime() + partial;
-        for (Entity en : mc.level.entitiesForRendering()) {
-            if (!(en instanceof UnderworldKnightEntity h) || h.isRemoved() || h.distanceToSqr(cam) > 96 * 96) continue;
+        for (UnderworldKnightEntity h : com.groid.cinematics.core.client.ClientEntities.of(UnderworldKnightEntity.class)) {
+            if (h.isRemoved() || h.distanceToSqr(cam) > 96 * 96) continue;
             if (!(mc.getEntityRenderDispatcher().getRenderer(h) instanceof HelvarRenderer)) continue;
             boolean risen = h.isTransformed();
             if (HelvarRenderer.echo(h)) {
@@ -68,8 +68,8 @@ public final class HelvarAura {
         if (mc.level == null || mc.isPaused() || mc.player == null) return;
         var sc = com.groid.cine.client.ClientScenes.ctx();
         if (sc != null && sc.key.startsWith(com.groid.cinematics.compat.bfb.helvar.HelvarOpening.KEY)) return;
-        for (Entity en : mc.level.entitiesForRendering()) {
-            if (!(en instanceof UnderworldKnightEntity h) || h.isRemoved() || h.distanceToSqr(mc.player) > 64 * 64) continue;
+        for (UnderworldKnightEntity h : com.groid.cinematics.core.client.ClientEntities.of(UnderworldKnightEntity.class)) {
+            if (h.isRemoved() || h.distanceToSqr(mc.player) > 64 * 64) continue;
             if (h.getBossPhase() == -1) continue;
             boolean risen = h.isTransformed();
             int n = risen ? 3 : 1;

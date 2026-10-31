@@ -86,7 +86,7 @@ public final class SoulFxParticles {
     public static void tick(TickEvent.ClientTickEvent ev) {
         Minecraft mc = Minecraft.getInstance();
         if (ev.phase != TickEvent.Phase.END || mc.level == null || mc.isPaused()) return;
-        for (Entity e : mc.level.entitiesForRendering()) if (e instanceof SoulFx fx) emit(mc.level, fx, mc.level.random);
+        for (SoulFx fx : com.groid.cinematics.core.client.ClientEntities.of(SoulFx.class)) emit(mc.level, fx, mc.level.random);
     }
 
     private static void emit(ClientLevel level, SoulFx e, RandomSource rnd) {

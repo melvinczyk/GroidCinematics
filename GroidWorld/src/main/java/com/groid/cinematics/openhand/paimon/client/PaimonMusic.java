@@ -48,8 +48,8 @@ public final class PaimonMusic {
 
     private static SoundEvent wanted(Minecraft mc) {
         SoundEvent want = null;
-        for (Entity en : mc.level.entitiesForRendering()) {
-            if (!(en instanceof PaimonEntity p) || p.isRemoved() || !p.isAlive() || p.distanceToSqr(mc.player) > RANGE_SQ) continue;
+        for (PaimonEntity p : com.groid.cinematics.core.client.ClientEntities.of(PaimonEntity.class)) {
+            if (p.isRemoved() || !p.isAlive() || p.distanceToSqr(mc.player) > RANGE_SQ) continue;
             EncounterState s = p.state();
             if (p.gemForm() && !p.deathCutscene() && !p.isInvisible()) return TWO;   // his Ash takes his body: no climax after it
             if (s == EncounterState.PHASE_ONE || s == EncounterState.FALLING) want = ONE;
