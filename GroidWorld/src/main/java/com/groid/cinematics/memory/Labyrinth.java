@@ -38,7 +38,7 @@ import java.util.UUID;
  *     open corridor; then it chases faster with a scream until it loses them for a while, when it searches where it last knew them. Loud things (the bell trap, the goat, taking the goal,
  *     the decoy) send the hunters that hear them to the place. A touch is death: the run is lost.</li>
  * <li><b>The goal</b> is a random Minecraft thing ({@link Goal}): a pig on a leash, a heavy block that slows, a goat that screams, or a relic. Taking it opens the exit.</li>
- * <li><b>The traps</b> only call the hunters: a tripwire across a cell with a bell, a shrieker or chains over it.</li>
+ * <li><b>The traps</b> only call the hunters: a pressure plate in a corner of a hallway with a bell, a shrieker or chains over it.</li>
  * <li><b>The torch:</b> a faint light that follows the player and burns down; when it goes, nothing is lit.</li>
  * </ul>
  */
@@ -121,13 +121,13 @@ public final class Labyrinth {
         burn = unquiet ? BURN * 4 / 5 : BURN;
         goal = forceGoal != null ? forceGoal : Goal.values()[rnd.nextInt(Goal.values().length)];
         placeGoal();
-        int count = 14 + (unquiet ? 6 : 0);
+        int count = 10 + (unquiet ? 4 : 0);
         for (int tries = 0; traps.size() < count && tries < 500; tries++) {
             int x = rnd.nextInt(Maze.N), y = rnd.nextInt(Maze.N);
             if (Math.abs(x - startX) + Math.abs(y - startY) < 3 || (x == payX && y == payY) || Math.abs(x - (Maze.N - 1)) + Math.abs(y - maze.exitRow()) < 2) continue;
             boolean taken = false;
             for (int[] t : traps) taken |= t[0] == x && t[1] == y;
-            if (!taken) traps.add(new int[]{x, y, rnd.nextInt(Trap.values().length), 0});
+            if (!taken && !maze.isRoom(x, y)) traps.add(new int[]{x, y, rnd.nextInt(Trap.values().length), 0, rnd.nextBoolean() ? 1 : -1, rnd.nextBoolean() ? 1 : -1});
         }
         for (int[] t : traps) buildTrap(t);
     }
@@ -143,15 +143,11 @@ public final class Labyrinth {
         return st.hasTag() && st.getTag().getBoolean(GOAL_TAG);
     }
 
-    /** A trap calls the hunters and nothing else. A tripwire crosses the cell (a plus, so it cannot be stepped around) and something hangs over it. */
+    /** A trap calls the hunters and nothing else: a pressure plate in a corner of a hallway cell, off the middle lane, with a bell, a shrieker or chains hanging over it. */
     private void buildTrap(int[] t) {
-        int bx = (int) Math.floor(maze.cx(t[0])), bz = (int) Math.floor(maze.cz(t[1])), fy = maze.floorY(), top = fy + Maze.H;
-        BlockState wire = Blocks.TRIPWIRE.defaultBlockState();
-        for (int d = -1; d <= 1; d++) {
-            level.setBlock(new BlockPos(bx + d, fy + 1, bz), wire, 2 | 16);
-            level.setBlock(new BlockPos(bx, fy + 1, bz + d), wire, 2 | 16);
-        }
-        BlockPos dev = new BlockPos(bx, top, bz);
+        int bx = (int) Math.floor(maze.cx(t[0])) + t[4], bz = (int) Math.floor(maze.cz(t[1])) + t[5], fy = maze.floorY();
+        level.setBlock(new BlockPos(bx, fy + 1, bz), Blocks.POLISHED_BLACKSTONE_PRESSURE_PLATE.defaultBlockState(), 2 | 16);
+        BlockPos dev = new BlockPos(bx, fy + Maze.H, bz);
         switch (Trap.values()[t[2]]) {
             case BELL -> level.setBlock(dev, Blocks.BELL.defaultBlockState().setValue(net.minecraft.world.level.block.BellBlock.ATTACHMENT, net.minecraft.world.level.block.state.properties.BellAttachType.CEILING), 2 | 16);
             case SHRIEK -> level.setBlock(dev, Blocks.SCULK_SHRIEKER.defaultBlockState(), 2 | 16);
@@ -375,8 +371,8 @@ public final class Labyrinth {
     private void traps(ServerPlayer p) {
         for (int[] t : traps) {
             if (t[3] != 0) continue;
-            double dx = Math.abs(p.getX() - maze.cx(t[0])), dz = Math.abs(p.getZ() - maze.cz(t[1]));
-            if (dx > 1.6 || dz > 1.6 || dx > 0.7 && dz > 0.7) continue;           // on the plus of string
+            double dx = Math.abs(p.getX() - (Math.floor(maze.cx(t[0])) + t[4] + 0.5)), dz = Math.abs(p.getZ() - (Math.floor(maze.cz(t[1])) + t[5] + 0.5));
+            if (dx > 0.65 || dz > 0.65 || p.getY() > maze.floorY() + 1.8) continue;           // on the plate
             t[3] = 1;
             triggered++;
             spring(p, Trap.values()[t[2]], t[0], t[1]);
@@ -486,11 +482,12 @@ public final class Labyrinth {
             else level.playSound(null, m.blockPosition(), CRY, SoundSource.HOSTILE, 2.0f, DEEP + rnd.nextFloat() * 0.08f);
             h.nextCry = age + 20 * (7 + rnd.nextInt(8));
         }
+        if (maze.cellX(h.waypoint.x) == payX && maze.cellZ(h.waypoint.z) == payY && !(mcx == payX && mcy == payY)) h.waypoint = new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));   // they do not enter the goal's cell
         double speed = (h.state == 2 ? (h.bot ? BOT_CHASE : CHASE) : h.state == 1 ? (h.bot ? BOT_SEARCH : SEARCH) : (h.bot ? BOT_STALK : STALK)) * (1.0 + age / (20.0 * 60.0) * 0.02) * (unquiet ? 1.15 : 1.0);
         if (m instanceof ShyGuy sg) sg.go(h.waypoint, speed);
         else drive(m, h.waypoint, speed);
         double dx = m.getX() - p.getX(), dz = m.getZ() - p.getZ();
-        if (dx * dx + dz * dz < 1.7 * 1.7 && Math.abs(m.getY() - p.getY()) < 3.5) caught(p, m);
+        if (dx * dx + dz * dz < 1.7 * 1.7 && Math.abs(m.getY() - p.getY()) < 3.5 && !safe(p)) caught(p, m);
     }
 
     /** A borrowed body has no AI of ours: it is walked there in a straight line, as the Shy Guy is. */
@@ -556,6 +553,11 @@ public final class Labyrinth {
         Vec3 to = new Vec3(maze.cx(mcx), m.getY(), maze.cz(mcy));                     // back to the middle of its cell, never onto the player
         m.setPos(to.x, m.getY(), to.z);
         h.lastPos = m.position();
+    }
+
+    /** Safe in the goal's cell and in the exit room: the hunters do not enter the first and cannot catch anyone in either. */
+    private boolean safe(ServerPlayer p) {
+        return maze.cellX(p.getX()) == payX && maze.cellZ(p.getZ()) == payY || p.getX() > maze.exitWallX() - 0.5;
     }
 
     private void caught(ServerPlayer p, Mob m) {
@@ -643,7 +645,8 @@ public final class Labyrinth {
     }
 
     public Vec3 trapAt(int i) {
-        return new Vec3(maze.cx(traps.get(i)[0]), maze.floorY() + 1, maze.cz(traps.get(i)[1]));
+        int[] t = traps.get(i);
+        return new Vec3(Math.floor(maze.cx(t[0])) + t[4] + 0.5, maze.floorY() + 1, Math.floor(maze.cz(t[1])) + t[5] + 0.5);
     }
 
     public Trap trapType(int i) {

@@ -323,10 +323,10 @@ final class MemoryShots {
             for (ItemStack s : p.getInventory().items) if (!s.isEmpty()) stacks++;
             boolean armor = false;
             for (ItemStack s : p.getInventory().armor) armor |= !s.isEmpty();
-            check("0 gear: a torch and chalk, nothing else (" + stacks + " stacks, armour " + armor + ")", stacks == 2 && has(p, Items.TORCH) && has(p, com.groid.cinematics.memory.Chalk.CHALK.get()) && !armor && p.getOffhandItem().isEmpty());
+            check("0 gear: a torch and chalk, nothing else (" + stacks + " stacks, armour " + armor + ")", stacks == 3 && has(p, Items.TORCH) && has(p, com.groid.cinematics.memory.Chalk.RED.get()) && has(p, com.groid.cinematics.memory.Chalk.WHITE.get()) && !armor && p.getOffhandItem().isEmpty());
             check("the player can still see a little: no Darkness effect", p.getEffect(MobEffects.DARKNESS) == null);
             check("the maze is whole (every cell reachable)", lab.connected());
-            check("there are traps (" + lab.trapCount() + ")", lab.trapCount() >= 14);
+            check("there are traps (" + lab.trapCount() + ")", lab.trapCount() >= 10);
             check("the hunter is not out yet", lab.monsterNow() == null);
             check("the torch lights the player's head (a light block)", p.serverLevel().getBlockState(p.blockPosition().above()).is(net.minecraft.world.level.block.Blocks.LIGHT));
             burn0 = lab.burn();
@@ -336,6 +336,63 @@ final class MemoryShots {
         AutoShot.step((mc, p) -> {
             check("the torch burns down (" + burn0 + " -> " + lab.burn() + ")", lab.burn() < burn0);
             net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_dark_torch.png", mc.getMainRenderTarget(), c -> {});
+            chalkTest(p);
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            mc.player.setYRot(0F);
+            mc.player.setXRot(80F);
+            mc.player.yRotO = 0F;
+            mc.player.xRotO = 80F;
+            return true;
+        });
+        AutoShot.wait(8);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_chalk_floor.png", mc.getMainRenderTarget(), c -> {});
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            mc.player.setYRot(90F);
+            mc.player.setXRot(10F);
+            mc.player.yRotO = 90F;
+            mc.player.xRotO = 10F;
+            return true;
+        });
+        AutoShot.wait(8);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_chalk_west.png", mc.getMainRenderTarget(), c -> {});
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            mc.player.setYRot(180F);
+            mc.player.setXRot(10F);
+            mc.player.yRotO = 180F;
+            mc.player.xRotO = 10F;
+            return true;
+        });
+        AutoShot.wait(8);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_chalk_north.png", mc.getMainRenderTarget(), c -> {});
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            mc.player.setYRot(0F);
+            mc.player.setXRot(-85F);
+            mc.player.yRotO = 0F;
+            mc.player.xRotO = -85F;
+            return true;
+        });
+        AutoShot.wait(8);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_chalk_ceiling.png", mc.getMainRenderTarget(), c -> {});
+            return true;
+        });
+        AutoShot.wait(5);
+        AutoShot.step((mc, p) -> {
             lab.devAge(20 * 15);                                          // the hunter's release
             return true;
         });
@@ -442,6 +499,7 @@ final class MemoryShots {
         AutoShot.wait(40);
         AutoShot.step((mc, p) -> {
             check("the longer they take, the more hunters wake (" + lab.hunterCount() + ")", lab.hunterCount() >= 2);
+            p.teleportTo(lab.start().x, lab.start().y, lab.start().z);
             lab.forceCatch(p);
             return true;
         });
@@ -487,5 +545,17 @@ final class MemoryShots {
         int n = (int) lv.getEntitiesOfClass(ItemEntity.class, z.getBoundingBox().inflate(8), e -> e.getItem().getItem() instanceof MemoryOrb).stream().count();
         for (ItemStack s : p.getInventory().items) if (s.getItem() instanceof MemoryOrb) n += s.getCount();
         return n;
+    }
+
+    /** Chalk on the floor, two walls and the ceiling around the start, one shot of each (look at labyrinth_chalk_*.png). */
+    private static void chalkTest(net.minecraft.server.level.ServerPlayer p) {
+        var l = p.serverLevel();
+        int bx = (int) Math.floor(p.getX()), bz = (int) Math.floor(p.getZ()), fy = lab.maze().floorY();
+        var mark = com.groid.cinematics.memory.Chalk.MARK.get().defaultBlockState();
+        var K = com.groid.cinematics.memory.Chalk.Kind.class;
+        l.setBlock(new net.minecraft.core.BlockPos(bx, fy + 1, bz), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.UP).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.CROSS), 3);
+        l.setBlock(new net.minecraft.core.BlockPos(bx - 1, fy + 2, bz), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.EAST).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.ARROW).setValue(com.groid.cinematics.memory.Chalk.Mark.ROT, 1), 3);
+        l.setBlock(new net.minecraft.core.BlockPos(bx, fy + 2, bz - 1), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.SOUTH).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.CROSS), 3);
+        l.setBlock(new net.minecraft.core.BlockPos(bx, fy + 4, bz), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.DOWN).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.ARROW), 3);
     }
 }

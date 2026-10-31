@@ -1,7 +1,7 @@
 {
   "textures": {
-    "particle": "groidcinematics:block/chalk_cross",
-    "tex": "groidcinematics:block/chalk_cross"
+    "particle": "groidcinematics:block/chalk_cross_red",
+    "tex": "groidcinematics:block/chalk_cross_red"
   },
   "elements": [
     {
@@ -28,5 +28,6 @@
         }
       }
     }
-  ]
+  ],
+  "render_type": "minecraft:cutout"
 }
