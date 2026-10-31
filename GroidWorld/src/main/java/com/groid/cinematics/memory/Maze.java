@@ -20,10 +20,12 @@ import java.util.Set;
  * Coordinates: cell {@code (x, y)} is x east, y south; directions 0 east, 1 south, 2 west, 3 north.
  */
 public final class Maze {
-    public static final int N = 17, PITCH = 4, H = 5;
+    public static final int N = 17, PITCH = 4, H = 4, TALL = H + 3;
     private static final int[] DX = {1, 0, -1, 0}, DZ = {0, 1, 0, -1};
 
     private final boolean[][] east = new boolean[N][N], south = new boolean[N][N];
+    private final int[][] ceil = new int[N][N];                    // each cell's ceiling height: H in the halls, taller in the rooms
+    private final boolean[][] room = new boolean[N][N];
     private final BlockPos corner;                                  // the north-west corner of the grid (block of grid line 0,0), at floor height
 
     public Maze(BlockPos origin) {
@@ -78,7 +80,7 @@ public final class Maze {
             }
             if (!moved) stack.pop();
         }
-        int loops = N * N / 6;
+        int loops = N * N / 16;
         for (int i = 0; i < loops * 4 && loops > 0; i++) {
             int x = rnd.nextInt(N), y = rnd.nextInt(N), d = rnd.nextInt(4);
             if (inside(x + DX[d], y + DZ[d]) && !open(x, y, d)) {
@@ -86,6 +88,39 @@ public final class Maze {
                 loops--;
             }
         }
+        for (int[] r : ceil) java.util.Arrays.fill(r, H);
+        carveRooms(rnd);
+    }
+
+    /** Opens a few blocks of cells into rooms: every wall inside them goes, leaving a pillar at each corner, and the ceiling rises. A big hall sits in the middle. */
+    private void carveRooms(RandomSource rnd) {
+        List<int[]> done = new ArrayList<>();
+        for (int i = 0; i < 80 && done.size() < 7; i++) {
+            boolean hall = done.isEmpty();
+            int w = hall ? 4 : 2 + rnd.nextInt(2), h = hall ? 3 : 2 + rnd.nextInt(2);
+            int x = hall ? N / 2 - 2 : rnd.nextInt(N - w + 1), y = hall ? N / 2 - 1 : rnd.nextInt(N - h + 1);
+            if (x < 2 && y < 3 || x + w > N - 2 && Math.abs(y + h / 2 - exitRow()) <= 2) continue;            // not the start nor the exit's doorstep
+            boolean clash = false;
+            for (int[] o : done) clash |= x < o[0] + o[2] + 1 && o[0] < x + w + 1 && y < o[1] + o[3] + 1 && o[1] < y + h + 1;
+            if (clash) continue;
+            done.add(new int[]{x, y, w, h});
+            int height = hall ? TALL : rnd.nextBoolean() ? H + 1 : TALL;
+            for (int cx = x; cx < x + w; cx++)
+                for (int cy = y; cy < y + h; cy++) {
+                    room[cx][cy] = true;
+                    ceil[cx][cy] = height;
+                    if (cx + 1 < x + w) east[cx][cy] = true;
+                    if (cy + 1 < y + h) south[cx][cy] = true;
+                }
+        }
+    }
+
+    public boolean isRoom(int x, int y) {
+        return room[x][y];
+    }
+
+    public int height(int x, int y) {
+        return ceil[x][y];
     }
 
     /** Steps from {@code (sx, sy)} to every cell along open passages; -1 where unreachable. */
@@ -158,46 +193,62 @@ public final class Maze {
     }
 
     public AABB bounds() {
-        return new AABB(corner.getX() - 6, corner.getY() - 3, corner.getZ() - 6, corner.getX() + N * PITCH + 12, corner.getY() + H + 4, corner.getZ() + N * PITCH + 6);
+        return new AABB(corner.getX() - 6, corner.getY() - 3, corner.getZ() - 6, corner.getX() + N * PITCH + 12, corner.getY() + TALL + 6, corner.getZ() + N * PITCH + 6);
     }
 
     private static BlockState wallAt(int x, int y, int z) {
         int h = (x * 73856093) ^ (y * 19349663) ^ (z * 83492791);
         int r = Math.floorMod(h >> 3, 100);
-        return (r < 62 ? Blocks.DEEPSLATE_BRICKS : r < 80 ? Blocks.CRACKED_DEEPSLATE_BRICKS : r < 92 ? Blocks.BLACKSTONE : Blocks.POLISHED_BLACKSTONE_BRICKS).defaultBlockState();
+        return (r < 70 ? Blocks.DEEPSLATE_BRICKS : r < 90 ? Blocks.COBBLED_DEEPSLATE : Blocks.POLISHED_DEEPSLATE).defaultBlockState();
     }
 
     private static BlockState floorAt(int x, int z) {
         int h = Math.floorMod((x * 31) ^ (z * 17), 7);
-        return (h == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS : Blocks.POLISHED_BLACKSTONE).defaultBlockState();
+        return (h <= 3 ? Blocks.COBBLED_DEEPSLATE : Blocks.DEEPSLATE).defaultBlockState();
     }
 
     private static void put(ServerLevel l, int x, int y, int z, BlockState s) {
         l.setBlock(new BlockPos(x, y, z), s, 2 | 16);
     }
 
-    /** Builds the whole maze, the ceiling and the exit room (its door closed with bars). */
+    /** Builds the whole maze, the ceiling and the exit room (its door closed with bars). Each column rises to the tallest cell it touches; a passage's top is the lower of its two cells. */
     public void build(ServerLevel l) {
         int x0 = corner.getX(), z0 = corner.getZ(), y0 = corner.getY(), size = N * PITCH;
         BlockState air = Blocks.AIR.defaultBlockState();
         for (int lx = 0; lx <= size; lx++)
             for (int lz = 0; lz <= size; lz++) {
                 int x = x0 + lx, z = z0 + lz;
-                put(l, x, y0, z, floorAt(x, z));
-                put(l, x, y0 + H + 1, z, Blocks.DEEPSLATE_TILES.defaultBlockState());
                 boolean vx = lx % PITCH == 0, vz = lz % PITCH == 0;
-                for (int dy = 1; dy <= H; dy++) {
-                    BlockState s;
-                    if (vx && vz) s = wallAt(x, y0 + dy, z);
-                    else if (vx) s = wallSegmentOpen(lx / PITCH, lz / PITCH, true) ? air : wallAt(x, y0 + dy, z);
-                    else if (vz) s = wallSegmentOpen(lx / PITCH, lz / PITCH, false) ? air : wallAt(x, y0 + dy, z);
-                    else s = air;
-                    put(l, x, y0 + dy, z, s);
+                int gx = lx / PITCH, gz = lz / PITCH, hi = 0, lo = 99;
+                boolean inRoom = false;
+                for (int cx = vx ? gx - 1 : gx; cx <= gx; cx++)
+                    for (int cz = vz ? gz - 1 : gz; cz <= gz; cz++) {
+                        if (!inside(cx, cz)) continue;
+                        hi = Math.max(hi, ceil[cx][cz]);
+                        lo = Math.min(lo, ceil[cx][cz]);
+                        inRoom |= room[cx][cz];
+                    }
+                if (hi == 0) { hi = H; lo = H; }
+                put(l, x, y0, z, inRoom ? roomFloorAt(x, z) : floorAt(x, z));
+                put(l, x, y0 + hi + 1, z, Blocks.DEEPSLATE_TILES.defaultBlockState());
+                boolean open = vx && !vz && wallSegmentOpen(gx, gz, true) || vz && !vx && wallSegmentOpen(gx, gz, false);
+                for (int dy = 1; dy <= hi; dy++) {
+                    boolean solid = vx && vz || (vx || vz) && (!open || dy > lo);
+                    put(l, x, y0 + dy, z, solid ? wallAt(x, y0 + dy, z) : air);
                 }
             }
+        for (int lx = -PLATFORM; lx <= size + PLATFORM; lx++)
+            for (int lz = -PLATFORM; lz <= size + PLATFORM; lz++)
+                put(l, x0 + lx, y0 + TALL + 4, z0 + lz, Blocks.DEEPSLATE_TILES.defaultBlockState());   // a flat lid far over the maze: maps read this, not the halls
         buildExitRoom(l);
         closeExit(l, true);
     }
+
+    private static BlockState roomFloorAt(int x, int z) {
+        return (Math.floorMod((x * 31) ^ (z * 17), 5) == 0 ? Blocks.POLISHED_DEEPSLATE : Blocks.DEEPSLATE_TILES).defaultBlockState();
+    }
+
+    private static final int PLATFORM = 24;
 
     /** Is the wall segment on grid line {@code gx} (vertical wall) or {@code gz} (horizontal wall), beside cell row/column {@code g}, a passage? */
     private boolean wallSegmentOpen(int gx, int gz, boolean vertical) {
@@ -207,75 +258,6 @@ public final class Maze {
         }
         if (gz <= 0 || gz >= N || gx >= N) return false;              // the wall between cells (gx, gz-1) and (gx, gz)
         return south[gx][gz - 1];
-    }
-
-    private void paintEdge(ServerLevel l, int x, int y, int d) {
-        boolean open = open(x, y, d);
-        int x0 = corner.getX(), z0 = corner.getZ(), y0 = corner.getY();
-        BlockState air = Blocks.AIR.defaultBlockState();
-        for (int i = 1; i <= PITCH - 1; i++)
-            for (int dy = 1; dy <= H; dy++) {
-                int wx, wz;
-                switch (d) {
-                    case 0 -> { wx = x0 + (x + 1) * PITCH; wz = z0 + y * PITCH + i; }
-                    case 2 -> { wx = x0 + x * PITCH; wz = z0 + y * PITCH + i; }
-                    case 1 -> { wx = x0 + x * PITCH + i; wz = z0 + (y + 1) * PITCH; }
-                    default -> { wx = x0 + x * PITCH + i; wz = z0 + y * PITCH; }
-                }
-                put(l, wx, y0 + dy, wz, open ? air : wallAt(wx, y0 + dy, wz));
-            }
-    }
-
-    /** One wall changes: a passage closes or opens, painted at once. */
-    private void setAndPaint(ServerLevel l, int x, int y, int d, boolean v) {
-        set(x, y, d, v);
-        paintEdge(l, x, y, d);
-    }
-
-    /** The walls that moved in the last {@link #shift}: the block positions of their middles, for the sound. */
-    public final List<BlockPos> moved = new ArrayList<>();
-
-    /**
-     * The walls shift: {@code count} passages close (never one that would cut a cell off, nor one beside a cell in {@code avoid}: the player's and the monster's) and {@code count}
-     * others open elsewhere, so the maze stays whole but its ways change.
-     */
-    public void shift(ServerLevel l, RandomSource rnd, int count, Set<Long> avoid) {
-        moved.clear();
-        for (int i = 0; i < count; i++) {
-            for (int tries = 0; tries < 60; tries++) {
-                int x = rnd.nextInt(N), y = rnd.nextInt(N), d = rnd.nextInt(2);   // east or south, so each edge is met once
-                if (!open(x, y, d) || near(avoid, x, y) || near(avoid, x + DX[d], y + DZ[d])) continue;
-                set(x, y, d, false);
-                if (!connected()) {
-                    set(x, y, d, true);
-                    continue;
-                }
-                paintEdge(l, x, y, d);
-                moved.add(mid(x, y, d));
-                break;
-            }
-        }
-        for (int i = 0; i < count; i++) {
-            for (int tries = 0; tries < 60; tries++) {
-                int x = rnd.nextInt(N), y = rnd.nextInt(N), d = rnd.nextInt(2);
-                if (!inside(x + DX[d], y + DZ[d]) || open(x, y, d) || near(avoid, x, y) || near(avoid, x + DX[d], y + DZ[d])) continue;
-                setAndPaint(l, x, y, d, true);
-                moved.add(mid(x, y, d));
-                break;
-            }
-        }
-    }
-
-    private static boolean near(Set<Long> avoid, int x, int y) {
-        return avoid.contains(key(x, y));
-    }
-
-    public static long key(int x, int y) {
-        return ((long) x << 32) | (y & 0xFFFFFFFFL);
-    }
-
-    private BlockPos mid(int x, int y, int d) {
-        return new BlockPos(corner.getX() + x * PITCH + 2 + DX[d] * 2, corner.getY() + 2, corner.getZ() + y * PITCH + 2 + DZ[d] * 2);
     }
 
     // ---- the exit ----
@@ -290,7 +272,11 @@ public final class Maze {
                     if (x == bx && dy >= 1 && dy <= H && Math.abs(z - cz) <= 1) continue;                 // the door: closeExit
                     put(l, x, y0 + dy, z, shell ? wallAt(x, y0 + dy, z) : air);
                 }
-        for (int dz : new int[]{-1, 1}) put(l, bx + 4, y0 + H, cz + dz, Blocks.SOUL_LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+        put(l, bx + 3, y0 + H, cz, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 13));   // the one bright place: a glow to walk toward
+        BlockState glow = Blocks.GLOWSTONE.defaultBlockState();
+        for (int dz = -2; dz <= 2; dz++) put(l, bx, y0 + H + 1, cz + dz, glow);                      // a glowstone lintel across the doorway
+        for (int dy = 1; dy <= H; dy++) { put(l, bx, y0 + dy, cz - 2, glow); put(l, bx, y0 + dy, cz + 2, glow); }   // and its two posts
+        put(l, bx - 1, y0 + H, cz, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 8));
     }
 
     /** The exit door: iron bars while the payload is still in the maze, open once it is taken. */

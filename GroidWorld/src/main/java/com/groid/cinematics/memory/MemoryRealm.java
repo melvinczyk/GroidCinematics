@@ -115,7 +115,6 @@ public final class MemoryRealm {
             if (what == Kind.LABYRINTH) {
                 run.lab = new Labyrinth(mem, o, unquiet, p.getRandom());
                 Kit.bare(p);
-                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 20 * 60 * 30, 0, false, false, false));
                 Vec3 s = run.lab.start();
                 p.teleportTo(mem, s.x, s.y, s.z, -90f, 0f);
             } else {

@@ -39,15 +39,19 @@ public final class MemoryEvents {
         if (e.getEntity().getTags().contains(MemoryRealm.TAG)) e.setCanceled(true);
     }
 
-    /** The room is scenery: nothing in the Memory dimension is broken or built on. */
+    /** The room is scenery: nothing in the Memory dimension is broken or built on, but torches. */
     @SubscribeEvent
     public static void noBreak(BlockEvent.BreakEvent e) {
-        if (e.getLevel() instanceof net.minecraft.world.level.Level l && l.dimension().equals(MemoryRealm.DIM)) e.setCanceled(true);
+        if (e.getLevel() instanceof net.minecraft.world.level.Level l && l.dimension().equals(MemoryRealm.DIM) && !isTorch(e.getState())) e.setCanceled(true);
+    }
+
+    private static boolean isTorch(net.minecraft.world.level.block.state.BlockState s) {
+        return s.is(Chalk.MARK.get()) || s.is(net.minecraft.world.level.block.Blocks.TORCH) || s.is(net.minecraft.world.level.block.Blocks.WALL_TORCH);
     }
 
     @SubscribeEvent
     public static void noPlace(BlockEvent.EntityPlaceEvent e) {
-        if (e.getLevel() instanceof net.minecraft.world.level.Level l && l.dimension().equals(MemoryRealm.DIM)) e.setCanceled(true);
+        if (e.getLevel() instanceof net.minecraft.world.level.Level l && l.dimension().equals(MemoryRealm.DIM) && !isTorch(e.getPlacedBlock())) e.setCanceled(true);
     }
 
     @SubscribeEvent

@@ -357,6 +357,7 @@ public final class CineNetwork {
             b.writeUtf(m.line());
             b.writeUtf(m.boss());
         }, b -> new BoardNote(b.readVarInt(), b.readUtf(), b.readUtf(), b.readUtf()), BoardNote::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(52, DreadState.class, (m, b) -> b.writeVarInt(m.level()), b -> new DreadState(b.readVarInt()), DreadState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -430,6 +431,14 @@ public final class CineNetwork {
     public record RegardState(boolean on) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.lore.client.LoreQuotes.setRegard(on)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The Labyrinth's score: 0 the hunters roam, 1 one is searching or near, 2 one is locked on (memory/client/DreadMusic). */
+    public record DreadState(int level) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.DreadMusic.set(level)));
             ctx.get().setPacketHandled(true);
         }
     }

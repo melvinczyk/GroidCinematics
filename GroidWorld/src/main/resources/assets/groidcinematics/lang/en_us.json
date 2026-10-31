@@ -963,12 +963,14 @@
   "weapon.groidcinematics.soul_great_sword.switch": "Turn the blade: souls or omen",
   "entity.groidcinematics.annihilation_alpha": "Annihilation Alpha",
   "entity.groidcinematics.alpha_beam": "Annihilation Alpha Laser",
+  "item.groidcinematics.chalk_red": "Red Chalk",
+  "item.groidcinematics.chalk_white": "White Chalk",
+  "block.groidcinematics.chalk_mark": "Chalk Mark",
   "item.groidcinematics.memory_orb_artifact": "Artifact Memory Orb",
   "item.groidcinematics.unquiet_orb_artifact": "Unquiet Artifact Memory Orb",
   "item.groidcinematics.memory_orb_heirloom": "Heirloom Memory Orb",
   "item.groidcinematics.unquiet_orb_heirloom": "Unquiet Heirloom Memory Orb",
   "item.groidcinematics.memory_orb_esoteric": "Esoteric Memory Orb",
   "item.groidcinematics.unquiet_orb_esoteric": "Unquiet Esoteric Memory Orb",
-  "item.groidcinematics.memory_payload": "Payload",
   "entity.groidcinematics.shy_guy": "The Shy Guy"
 }

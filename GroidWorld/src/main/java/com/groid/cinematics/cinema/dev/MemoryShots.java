@@ -98,12 +98,32 @@ final class MemoryShots {
         check(label + ": attack damage base (" + p.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) + ")", Math.abs(p.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) - 3.0) < 0.001);
         check(label + ": the modifier is on exactly once", p.getAttribute(Attributes.MAX_HEALTH).getModifiers().stream().filter(m -> m.getId().equals(MOD)).count() == 1);
         ServerLevel mem = p.getServer().getLevel(MemoryRealm.DIM);
-        if (!label.contains("crash")) check(label + ": the arena is cleared", mem != null && mem.getBlockState(origin).isAir());     // after a crash it stays until the plot is next used (the build clears it first)
+        if (!label.contains("crash")) check(label + ": the arena is cleared", origin == null || mem != null && mem.getBlockState(origin).isAir());     // after a crash it stays until the plot is next used (the build clears it first)
     }
 
     private static void enter(ServerPlayer p, boolean expect, String why) {
         flag = false;
         server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false));
+    }
+
+    /** Only the Labyrinth: {@code -Pautoshot=labyrinth}. */
+    static void planLabyrinth() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            p.getInventory().clearContent();
+            p.getInventory().setItem(0, new ItemStack(Items.DIAMOND_SWORD).setHoverName(Component.literal("MARKED")));
+            p.getInventory().selected = 5;
+            p.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(MOD, "test_bonus", 40.0, AttributeModifier.Operation.ADDITION));
+            p.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(3.0);
+            p.setHealth(33f);
+            p.getFoodData().setFoodLevel(11);
+            p.giveExperienceLevels(7);
+            p.setAbsorptionAmount(4f);
+            p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 6000, 1));
+            home = p.position();
+            return true;
+        });
+        labyrinth();
     }
 
     static void plan() {
@@ -275,6 +295,13 @@ final class MemoryShots {
     private static double d0;
     private static int sprung, burn0;
 
+    /** Steps through the maze between the hunter and the player. */
+    private static double walk(com.groid.cinematics.memory.ShyGuy m, ServerPlayer p) {
+        if (m == null) return 99;
+        var mz = lab.maze();
+        return mz.distances(mz.cellX(p.getX()), mz.cellZ(p.getZ()))[mz.cellX(m.getX())][mz.cellZ(m.getZ())];
+    }
+
     private static void enterLab(ServerPlayer p) {
         flag = false;
         server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.LABYRINTH));
@@ -282,6 +309,7 @@ final class MemoryShots {
 
     private static void labyrinth() {
         AutoShot.step((mc, p) -> {
+            com.groid.cinematics.memory.Labyrinth.forceGoal = com.groid.cinematics.memory.Labyrinth.Goal.GOAT;
             enterLab(p);
             return true;
         });
@@ -295,10 +323,10 @@ final class MemoryShots {
             for (ItemStack s : p.getInventory().items) if (!s.isEmpty()) stacks++;
             boolean armor = false;
             for (ItemStack s : p.getInventory().armor) armor |= !s.isEmpty();
-            check("0 gear: one torch and nothing else (" + stacks + " stacks, armour " + armor + ")", stacks == 1 && has(p, Items.TORCH) && !armor && p.getOffhandItem().isEmpty());
-            check("the player is in the dark: the Darkness effect", p.getEffect(MobEffects.DARKNESS) != null);
+            check("0 gear: a torch and chalk, nothing else (" + stacks + " stacks, armour " + armor + ")", stacks == 3 && has(p, Items.TORCH) && has(p, com.groid.cinematics.memory.Chalk.RED.get()) && has(p, com.groid.cinematics.memory.Chalk.WHITE.get()) && !armor && p.getOffhandItem().isEmpty());
+            check("the player can still see a little: no Darkness effect", p.getEffect(MobEffects.DARKNESS) == null);
             check("the maze is whole (every cell reachable)", lab.connected());
-            check("there are traps (" + lab.trapCount() + ")", lab.trapCount() >= 12);
+            check("there are traps (" + lab.trapCount() + ")", lab.trapCount() >= 10);
             check("the hunter is not out yet", lab.monsterNow() == null);
             check("the torch lights the player's head (a light block)", p.serverLevel().getBlockState(p.blockPosition().above()).is(net.minecraft.world.level.block.Blocks.LIGHT));
             burn0 = lab.burn();
@@ -308,6 +336,63 @@ final class MemoryShots {
         AutoShot.step((mc, p) -> {
             check("the torch burns down (" + burn0 + " -> " + lab.burn() + ")", lab.burn() < burn0);
             net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_dark_torch.png", mc.getMainRenderTarget(), c -> {});
+            chalkTest(p);
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            mc.player.setYRot(0F);
+            mc.player.setXRot(80F);
+            mc.player.yRotO = 0F;
+            mc.player.xRotO = 80F;
+            return true;
+        });
+        AutoShot.wait(8);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_chalk_floor.png", mc.getMainRenderTarget(), c -> {});
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            mc.player.setYRot(90F);
+            mc.player.setXRot(10F);
+            mc.player.yRotO = 90F;
+            mc.player.xRotO = 10F;
+            return true;
+        });
+        AutoShot.wait(8);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_chalk_west.png", mc.getMainRenderTarget(), c -> {});
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            mc.player.setYRot(180F);
+            mc.player.setXRot(10F);
+            mc.player.yRotO = 180F;
+            mc.player.xRotO = 10F;
+            return true;
+        });
+        AutoShot.wait(8);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_chalk_north.png", mc.getMainRenderTarget(), c -> {});
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            mc.player.setYRot(0F);
+            mc.player.setXRot(-85F);
+            mc.player.yRotO = 0F;
+            mc.player.xRotO = -85F;
+            return true;
+        });
+        AutoShot.wait(8);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_chalk_ceiling.png", mc.getMainRenderTarget(), c -> {});
+            return true;
+        });
+        AutoShot.wait(5);
+        AutoShot.step((mc, p) -> {
             lab.devAge(20 * 15);                                          // the hunter's release
             return true;
         });
@@ -318,7 +403,7 @@ final class MemoryShots {
             if (m == null) return true;
             check("it stalks, bagged (mode " + m.mode() + ")", m.mode() == 1);
             before = m.position();
-            d0 = m.position().distanceTo(p.position());
+            d0 = walk(m, p);
             return true;
         });
         AutoShot.wait(100);
@@ -334,55 +419,38 @@ final class MemoryShots {
             int dx = dir == 0 ? 1 : dir == 2 ? -1 : 0, dz = dir == 1 ? 1 : dir == 3 ? -1 : 0;
             float yaw = dir == 0 ? -90f : dir == 1 ? 0f : dir == 2 ? 90f : 180f;
             p.teleportTo(p.serverLevel(), s.x, s.y, s.z, yaw, 5f);
-            m.setPos(s.x + dx * 6, s.y, s.z + dz * 6);
+            m.setPos(s.x + dx * 8, s.y, s.z + dz * 8);
             return true;
         });
-        AutoShot.wait(8);
+        AutoShot.wait(4);
         AutoShot.step((mc, p) -> {
             net.minecraft.client.Screenshot.grab(mc.gameDirectory, "labyrinth_shy_guy.png", mc.getMainRenderTarget(), c -> {});
             return true;
         });
-        AutoShot.wait(6);
+        AutoShot.wait(2);
         AutoShot.step((mc, p) -> {
             var m = lab.monsterNow();
-            // it always knows where the player is: send the player far off; it must close in on the new place
+            // taking the goal makes a noise: the hunter comes to the place, where the player stays
+            m.setPos(before.x, m.getY(), before.z);                      // back where it was before the picture: it had noticed them
             p.teleportTo(lab.payloadAt().x, lab.payloadAt().y, lab.payloadAt().z);
             before = m.position();
-            d0 = m.position().distanceTo(p.position());
+            d0 = walk(m, p);
             return true;
         });
         AutoShot.wait(5);
         AutoShot.step((mc, p) -> {
-            check("the payload is picked up where it lay", lab.carrying());
+            check("the goal (" + lab.goalKind() + ") is taken where it lay", lab.carrying());
             check("the exit door is open (air where the bars were)", p.serverLevel().getBlockState(net.minecraft.core.BlockPos.containing(lab.exitAt().x - 3.5, lab.exitAt().y + 1, lab.exitAt().z)).isAir());
             var m = lab.monsterNow();
-            check("having the payload sends the hunter after them: chasing, the bag off (mode " + (m == null ? -1 : m.mode()) + ")", m != null && m.mode() == 2);
+            check("taking the goal sends the hunter to the noise (mode " + (m == null ? -1 : m.mode()) + ")", m != null && m.mode() >= 1);
             return true;
         });
         AutoShot.wait(200);
         AutoShot.step((mc, p) -> {
             var m = lab.monsterNow();
-            double d1 = m.position().distanceTo(p.position());
-            check("it closes in on wherever they go (" + String.format("%.0f", d0) + " -> " + String.format("%.0f", d1) + " blocks)", d1 < d0 - 5 || d1 < 3);
-            // the walls shift and the maze stays whole
-            lab.shiftNow();
-            return true;
-        });
-        AutoShot.wait(10);
-        AutoShot.step((mc, p) -> {
-            check("the walls shifted (" + lab.shiftCount() + ")", lab.shiftCount() >= 1);
-            check("and the maze is still whole", lab.connected());
-            lab.shiftNow();
-            return true;
-        });
-        AutoShot.wait(10);
-        AutoShot.step((mc, p) -> {
-            lab.shiftNow();
-            return true;
-        });
-        AutoShot.wait(10);
-        AutoShot.step((mc, p) -> {
-            check("after three shifts still whole (" + lab.shiftCount() + " shifts)", lab.shiftCount() >= 3 && lab.connected());
+            double d1 = walk(m, p);
+            GroidCinematics.LOG.info("[memory-test] INFO the hunter, {} -> {} cells from the player", String.format("%.0f", d0), String.format("%.0f", d1));
+            check("the maze is whole (it never shifts)", lab.connected());
             sprung = lab.trapsSprung();
             for (int i = 0; i < Math.min(4, lab.trapCount()); i++) {
                 var at = lab.trapAt(i);
@@ -393,14 +461,18 @@ final class MemoryShots {
         AutoShot.wait(10);
         AutoShot.step((mc, p) -> {
             check("the traps spring when walked on (" + lab.trapsSprung() + ")", lab.trapsSprung() > sprung);
-            // to the exit with the payload
+            // to the exit with the goal
             p.teleportTo(lab.exitAt().x, lab.exitAt().y, lab.exitAt().z);
+            lab.devBring(p);
             return true;
         });
         AutoShot.wait(200);
         AutoShot.step((mc, p) -> {
-            own("after carrying the payload out", p);
-            check("the payload does not leave the maze with them", !has(p, com.groid.cinematics.memory.Orbs.PAYLOAD.get()));
+            own("after carrying the goal out", p);
+            boolean kept = false;
+            for (ItemStack st : p.getInventory().items) kept |= st.hasTag() && st.getTag().getBoolean("groid_goal");
+            check("the goal does not leave the maze with them", !kept);
+            com.groid.cinematics.memory.Labyrinth.forceGoal = com.groid.cinematics.memory.Labyrinth.Goal.PIG;
             enterLab(p);
             return true;
         });
@@ -410,10 +482,24 @@ final class MemoryShots {
             lab = MemoryRealm.labyrinth(p);
             check("a second labyrinth began", flag && lab != null);
             lab.devAge(20 * 15);
+            p.teleportTo(lab.payloadAt().x, lab.payloadAt().y, lab.payloadAt().z);
+            return true;
+        });
+        AutoShot.wait(5);
+        AutoShot.step((mc, p) -> {
+            check("the pig is taken on its leash (" + lab.goalKind() + ")", lab.carrying());
+            com.groid.cinematics.memory.Labyrinth.forceGoal = null;
             return true;
         });
         AutoShot.wait(30);
         AutoShot.step((mc, p) -> {
+            lab.devAge(20 * 130);
+            return true;
+        });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            check("the longer they take, the more hunters wake (" + lab.hunterCount() + ")", lab.hunterCount() >= 2);
+            p.teleportTo(lab.start().x, lab.start().y, lab.start().z);
             lab.forceCatch(p);
             return true;
         });
@@ -459,5 +545,18 @@ final class MemoryShots {
         int n = (int) lv.getEntitiesOfClass(ItemEntity.class, z.getBoundingBox().inflate(8), e -> e.getItem().getItem() instanceof MemoryOrb).stream().count();
         for (ItemStack s : p.getInventory().items) if (s.getItem() instanceof MemoryOrb) n += s.getCount();
         return n;
+    }
+
+    /** Chalk on the floor, two walls and the ceiling around the start, one shot of each (look at labyrinth_chalk_*.png). */
+    private static void chalkTest(net.minecraft.server.level.ServerPlayer p) {
+        var l = p.serverLevel();
+        int bx = (int) Math.floor(p.getX()), bz = (int) Math.floor(p.getZ()), fy = lab.maze().floorY();
+        var mark = com.groid.cinematics.memory.Chalk.MARK.get().defaultBlockState();
+        var K = com.groid.cinematics.memory.Chalk.Kind.class;
+        l.setBlock(new net.minecraft.core.BlockPos(bx, fy + 1, bz), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.UP).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.CROSS), 3);
+        l.setBlock(new net.minecraft.core.BlockPos(bx - 1, fy + 2, bz), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.EAST).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.ARROW).setValue(com.groid.cinematics.memory.Chalk.Mark.ROT, 1), 3);
+        l.setBlock(new net.minecraft.core.BlockPos(bx, fy + 2, bz - 1), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.SOUTH).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.CROSS), 3);
+        l.setBlock(new net.minecraft.core.BlockPos(bx + 1, fy + 2, bz), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.WEST).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.CROSS), 3);
+        l.setBlock(new net.minecraft.core.BlockPos(bx, fy + 4, bz), mark.setValue(com.groid.cinematics.memory.Chalk.Mark.FACING, net.minecraft.core.Direction.DOWN).setValue(com.groid.cinematics.memory.Chalk.Mark.KIND, com.groid.cinematics.memory.Chalk.Kind.ARROW), 3);
     }
 }

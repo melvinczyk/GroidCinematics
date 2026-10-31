@@ -1,0 +1,33 @@
+{
+  "textures": {
+    "particle": "groidcinematics:block/chalk_arrow",
+    "tex": "groidcinematics:block/chalk_arrow"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.02,
+        0
+      ],
+      "to": [
+        16,
+        0.02,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#tex"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

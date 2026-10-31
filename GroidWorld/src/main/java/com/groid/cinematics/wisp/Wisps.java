@@ -715,6 +715,7 @@ public final class Wisps {
 
     /** {@code rush}: it is called, so it comes in a blink (a visit it makes on its own gathers slowly, as a light would). */
     private static Wisp create(ServerLevel level, ServerPlayer p, boolean brief, boolean rush) {
+        if (level.dimension().equals(com.groid.cinematics.memory.MemoryRealm.DIM)) return null;                 // no wisp in a memory
         Wisp w = HostEntities.WISP.get().create(level);
         if (w == null) return null;
         if (rush) w.rush();
@@ -747,6 +748,10 @@ public final class Wisps {
         WispMind.drain(e.getServer());
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) {
             if (p.isSpectator() || !p.isAlive() || !(p.level() instanceof ServerLevel level)) continue;
+            if (level.dimension().equals(com.groid.cinematics.memory.MemoryRealm.DIM)) {
+                if (slow) for (Wisp w : level.getEntitiesOfClass(Wisp.class, p.getBoundingBox().inflate(128), w -> p.getUUID().equals(w.owner()))) w.discard();
+                continue;
+            }
             Mood mood = mood(p);
             if (mood == Mood.OFF) continue;
             long now = level.getGameTime();
