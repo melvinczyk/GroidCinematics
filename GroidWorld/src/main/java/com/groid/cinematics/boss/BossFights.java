@@ -555,6 +555,7 @@ public final class BossFights {
                 continue;
             }
             if (!boss.isAlive()) continue;
+            if (BossRoster.tier(boss.getType()) == 0) continue;                                       // a miniboss is never abandoned
             if (f.anchor == null) f.anchor = boss.position();
             // here: anyone alive by the boss or where the fight started, or a fighter who died lately (on the way back)
             boolean here = false, beside = false, scene = false;
