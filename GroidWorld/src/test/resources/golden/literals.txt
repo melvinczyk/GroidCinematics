@@ -5476,6 +5476,7 @@
 1	[sealveil] no Traphive texture, using the force field: {}
 1	[simplyswords] its runic code was not found; no runic compat
 1	[simplyswords] {} failed
+1	[skarrier] an Endorah head ({}) was refused: {} of its kind already stand within {} blocks (first time this session)
 1	[structtest] {}
 1	[swapcheck] {}: alive={} health={}/{} totem={}/{} -> {}
 1	[swapcheck] {}: bread={}/{} scythe={}/1 pearl={}/{} hand={} -> {}
@@ -5661,6 +5662,7 @@
 1	_emissive.png
 1	_epic
 1	_fight.png
+2	_flying
 1	_focus
 3	_front.png
 1	_g
@@ -8119,6 +8121,8 @@
 1	endersent
 2	endersurge
 1	endorah
+1	endorah_body
+2	endorah_head_
 1	enduring
 1	enemie
 2	enemies
@@ -13205,7 +13209,7 @@
 5	six
 3	sixty
 3	size
-3	skarrier_mobs
+5	skarrier_mobs
 1	skedaddle
 1	skeleton
 1	skeleton_summoner_scroll
