@@ -2366,6 +2366,7 @@
 4	GroidKaizoReflectedBy
 1	GroidKept
 3	GroidKeptArrow
+1	GroidKeptBackpack
 7	GroidKeptBy
 2	GroidKeptUntil
 1	GroidLedgerDream
@@ -14429,6 +14430,7 @@
 1	translate
 1	translation
 3	trash
+1	travelersbackpack
 1	trawler
 1	treacherous candle
 1	treacherous candles
