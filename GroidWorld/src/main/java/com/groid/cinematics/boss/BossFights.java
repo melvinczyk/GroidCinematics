@@ -521,8 +521,7 @@ public final class BossFights {
      * miniboss.
      */
     private static void announce(MinecraftServer server, Fight f, BossLedger.Summary before, boolean record) {
-        int tier = BossRoster.tier(f.boss);
-        if (tier < 1) return;
+        if (BossRoster.mini(f.boss)) return;
         List<String> names = BossRules.fighters(f).stream().map(h -> h.name).toList();
         BossLedger.BossSum had = before.bosses().get(f.boss);
         boolean first = had == null || had.kills == 0;
