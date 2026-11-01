@@ -1,11 +1,11 @@
 package com.groid.cinematics.compat.travelers;
 
+import com.groid.cinematics.memory.MemoryRealm;
 import com.tiviacz.travelersbackpack.capability.CapabilityUtils;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameRules;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -13,10 +13,10 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
- * A worn Traveler's Backpack stays on its wearer through death. The mod's own death handler (NORMAL priority) would place it in the world or drop it,
- * so first, at HIGHEST, the worn stack (its contents ride in the stack) is taken off and kept in the player's persisted data, which survives the respawn
- * and a restart; the mod then sees nothing worn. Once the player respawns it is put back on. If something cancels the death, it is put back at once.
- * With keepInventory the mod already leaves it on, so this does nothing.
+ * A worn Traveler's Backpack stays on its wearer when they die in a memory ({@code memory.MemoryRealm}: the death is cancelled, the run lost, the player
+ * sent home whole), and only there: anywhere else the mod's own rules hold. The mod's death handler (NORMAL priority) would place the backpack in the memory
+ * or drop it, so first, at HIGHEST, the worn stack (its contents ride in the stack) is taken off and kept in the player's persisted data; the mod then sees
+ * nothing worn. The cancelled death puts it straight back; a respawn or a login does too, should the player be left without it (a crash in between).
  */
 public final class KeepBackpack {
     private static final String KEY = "GroidKeptBackpack";
@@ -35,7 +35,7 @@ public final class KeepBackpack {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void death(LivingDeathEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !MemoryRealm.in(p)) return;
         if (!CapabilityUtils.isWearingBackpack(p)) return;
         ItemStack worn = CapabilityUtils.getWearingBackpack(p).copy();
         kept(p).put(KEY, worn.save(new CompoundTag()));
