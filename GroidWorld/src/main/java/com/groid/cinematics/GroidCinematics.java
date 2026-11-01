@@ -99,6 +99,7 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("alexscaves")) com.groid.cinematics.compat.alexscaves.AlexCavesCompat.init(bus);
         if (ModList.get().isLoaded("ydtwo")) com.groid.cinematics.compat.ydtwo.YdtwoCompat.init();
         if (ModList.get().isLoaded("benstitans")) com.groid.cinematics.compat.benstitans.BenstitansCompat.init();
+        if (ModList.get().isLoaded("skarrier_mobs")) com.groid.cinematics.compat.skarrier.SkarrierCompat.init();
         if (ModList.get().isLoaded("travelersbackpack")) com.groid.cinematics.compat.travelers.KeepBackpack.init();
         if (ModList.get().isLoaded("legendary_monsters")) com.groid.cinematics.compat.legendary.LegendaryCompat.init(bus);
         if (ModList.get().isLoaded("roaring")) com.groid.cinematics.compat.roaring.RoaringCompat.init(bus);
