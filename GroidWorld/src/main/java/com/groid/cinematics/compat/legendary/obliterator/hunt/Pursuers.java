@@ -755,6 +755,7 @@ public final class Pursuers {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p) Mark.show(p, Mark.get(p));
         if (event.getEntity() instanceof ServerPlayer p && Mark.hunted(p)) arm(p, 45);   // back in the world: it picks up the scent in a while
     }
 

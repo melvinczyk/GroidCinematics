@@ -1,19 +1,16 @@
 package com.groid.cinematics.compat.legendary.obliterator.hunt;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
 /**
  * The Obliterator's Mark on a player, 0 to {@link #MAX}, like Helvar's heat: a Watcher's or a Seeker Drone's finished scan puts one more on; killing a
- * Wandering Eye or a Seeker Drone takes one off. At {@link #HUNTED} a Pursuer is sent; at {@link #MAX} it is the Hunt Alpha. It never fades with time.
+ * Wandering Eye or a Seeker Drone takes one off. At {@link #HUNTED} (4) a Pursuer is sent; at {@link #MAX} (7) it is the Hunt Alpha; at {@link #DRONES} (3) the Seeker Drones come more often. It never fades with time.
  * Kept in the player's persisted data, so it survives death. It is wiped to 0 when the hound dies, or when the hound kills them.
  */
 public final class Mark {
-    public static final int MAX = 6, HUNTED = 3;
+    public static final int MAX = 7, HUNTED = 4, DRONES = 3;
     private static final String KEY = "GroidHuntMark", VEIL = "GroidHuntVeil";
 
     private Mark() {}
@@ -45,14 +42,9 @@ public final class Mark {
         return get(p) >= HUNTED;
     }
 
-    /** The Mark on the action bar: an eye for each, the rest dark; bright once it is enough to send a hound. */
+    /** The Mark on the HUD ({@code client.MarkHud}: green stars above the hunger bar). */
     public static void show(ServerPlayer p, int mark) {
-        MutableComponent bar = Component.literal("THE MARK  ").withStyle(ChatFormatting.DARK_GREEN);
-        for (int i = 0; i < MAX; i++) {
-            ChatFormatting c = i >= mark ? ChatFormatting.DARK_GRAY : mark >= HUNTED ? ChatFormatting.GREEN : ChatFormatting.DARK_GREEN;
-            bar.append(Component.literal(i < mark ? "◉ " : "○ ").withStyle(c));
-        }
-        p.displayClientMessage(bar, true);
+        com.groid.cinematics.core.net.CineNetwork.send(p, new com.groid.cinematics.core.net.CineNetwork.MarkState(mark));
     }
 
     /** The Wisp's veil lasts until this game time. */

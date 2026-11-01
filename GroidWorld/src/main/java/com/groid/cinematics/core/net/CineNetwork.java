@@ -357,6 +357,7 @@ public final class CineNetwork {
             b.writeUtf(m.line());
             b.writeUtf(m.boss());
         }, b -> new BoardNote(b.readVarInt(), b.readUtf(), b.readUtf(), b.readUtf()), BoardNote::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(53, MarkState.class, (m, b) -> b.writeVarInt(m.mark()), b -> new MarkState(b.readVarInt()), MarkState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(52, DreadState.class, (m, b) -> b.writeVarInt(m.level()), b -> new DreadState(b.readVarInt()), DreadState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
@@ -431,6 +432,14 @@ public final class CineNetwork {
     public record RegardState(boolean on) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.lore.client.LoreQuotes.setRegard(on)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The local player's Obliterator Mark (0 to 7), for the stars above the hunger bar. */
+    public record MarkState(int mark) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.compat.legendary.obliterator.hunt.client.MarkHud.set(mark)));
             ctx.get().setPacketHandled(true);
         }
     }
