@@ -70,7 +70,8 @@ public final class CineConfig {
     public static final ForgeConfigSpec.IntValue TREMORZILLA_SPAWN_DISTANCE;
     public static final ForgeConfigSpec.IntValue TREMORZILLA_SPAWN_CHANCE;
     public static final ForgeConfigSpec.BooleanValue OBLITERATOR, HUNT;
-    public static final ForgeConfigSpec.DoubleValue HUNT_SCAN_SECONDS, HUNT_SIGHT;
+    public static final ForgeConfigSpec.DoubleValue HUNT_SCAN_SECONDS, HUNT_SIGHT, HUNT_DRONE_SCALE;
+    public static final ForgeConfigSpec.IntValue HUNT_DRONE_END_MIN, HUNT_DRONE_END_MAX;
     public static final ForgeConfigSpec.BooleanValue PALADIN;
     public static final ForgeConfigSpec.BooleanValue AZAZEL;
     public static final ForgeConfigSpec.BooleanValue AZAZEL_TRUE;
@@ -297,6 +298,12 @@ public final class CineConfig {
                 .define("hunt", true);
         HUNT_SCAN_SECONDS = b.comment("Seconds a Watcher must keep a player in sight to mark them.").defineInRange("huntScanSeconds", 3.0, 1.0, 30.0);
         HUNT_SIGHT = b.comment("The farthest a Watcher sees a player, in blocks.").defineInRange("huntSight", 30.0, 8.0, 128.0);
+        HUNT_DRONE_END_MIN = b.comment("Minutes, at the least, between one Seeker Drone and the next on a Marked player in the End (the drones' own ground; the Hunt's other worlds keep their own gaps).")
+                .defineInRange("huntDroneEndMinMinutes", 10, 1, 240);
+        HUNT_DRONE_END_MAX = b.comment("Minutes, at the most, between one Seeker Drone and the next in the End (a random time between the least and this).")
+                .defineInRange("huntDroneEndMaxMinutes", 14, 1, 240);
+        HUNT_DRONE_SCALE = b.comment("Multiplies the gap between Seeker Drones in every world: 2 is half as many drones, 0.5 twice as many.")
+                .defineInRange("huntDroneGapScale", 1.0, 0.1, 10.0);
         PALADIN = b.comment("The Possessed Paladin: the Cursed Oath (the sleeper approached, or one joining the world awake gets the short stinger),"
                         + " Orion (his second phase), and Released (his death).")
                 .define("paladin", true);
