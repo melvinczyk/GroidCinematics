@@ -114,18 +114,18 @@ public final class HuntEntities {
     }
 
     /**
-     * Ticks until the next Seeker Drone in this world, after one is sent: the End (their own ground) 4 to 6 minutes, the Overworld 8 to 15, the
+     * Ticks until the next Seeker Drone in this world, after one is sent: the End (their own ground) 10 to 14 minutes (config: huntDroneEndMinMinutes / huntDroneEndMaxMinutes, in /groid config; it was 4 to 6 before 0.148.4), all of them times huntDroneGapScale, the Overworld 8 to 15, the
      * Twilight Forest 12 to 17, the Nether 20, any other world 10 to 15.
      */
     static long droneGap(ServerLevel level) {
         var dim = level.dimension();
         int lo, hi;
-        if (dim == net.minecraft.world.level.Level.END) { lo = 4; hi = 6; }
+        if (dim == net.minecraft.world.level.Level.END) { lo = CineConfig.HUNT_DRONE_END_MIN.get(); hi = Math.max(lo, CineConfig.HUNT_DRONE_END_MAX.get()); }
         else if (dim == net.minecraft.world.level.Level.OVERWORLD) { lo = 8; hi = 15; }
         else if (dim == net.minecraft.world.level.Level.NETHER) { lo = 20; hi = 20; }
         else if (dim.location().toString().equals("twilightforest:twilight_forest")) { lo = 12; hi = 17; }
         else { lo = 10; hi = 15; }
-        return 20L * 60 * lo + level.random.nextInt(20 * 60 * (hi - lo) + 1);
+        return Math.round((20L * 60 * lo + level.random.nextInt(20 * 60 * (hi - lo) + 1)) * CineConfig.HUNT_DRONE_SCALE.get());
     }
 
     /** One of ours {@code near} to {@code far} blocks from {@code p}: on open floor, or (flying) in the air above it. */

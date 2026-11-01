@@ -3352,6 +3352,8 @@
 1	Minutes between an altar's raids on the nearest player base (needs HolyHell).
 1	Minutes between hunts while the clone lives.
 1	Minutes between the Wisp's friendly visits (it drops by to chat when nothing is wrong; twice as often for a player who likes it, never for one who sent it away). 0: it only comes with a warning.
+1	Minutes, at the least, between one Seeker Drone and the next on a Marked player in the End (the drones' own ground; the Hunt's other worlds keep their own gaps).
+1	Minutes, at the most, between one Seeker Drone and the next in the End (a random time between the least and this).
 1	Missing lore file {}
 1	Mm.
 1	Mm. Ask again, politely.
@@ -3381,6 +3383,7 @@
 1	Move damage
 1	Moved '
 1	Much better. Thank you.
+1	Multiplies the gap between Seeker Drones in every world: 2 is half as many drones, 0.5 twice as many.
 1	Mushroom island. No hostiles, and I do not trust it.
 1	Mutant Soul Zombie: could not lock its slam to the ground
 1	My 
@@ -9938,6 +9941,9 @@
 8	hunt
 1	hunt/
 1	hunt/alpha_laser
+1	huntDroneEndMaxMinutes
+1	huntDroneEndMinMinutes
+1	huntDroneGapScale
 1	huntScanSeconds
 1	huntSight
 1	hunt_1_lance_front.png
