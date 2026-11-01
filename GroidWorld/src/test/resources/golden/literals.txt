@@ -2318,6 +2318,7 @@
 1	GroidDrink
 1	GroidDrinkNext
 1	GroidDrunkAt
+1	GroidEndorahNext
 1	GroidEntered
 1	GroidEnteredAt
 1	GroidEnteredBy
@@ -8099,10 +8100,13 @@
 1	end_0.png
 1	end_1.png
 1	end_2.png
+1	end_barrens
 1	end_dragon
 3	end_fire
 3	end_gate
+1	end_highlands
 2	end_ledger
+1	end_midlands
 2	end_return
 2	end_sea
 3	end_weight
@@ -11136,7 +11140,7 @@
 4	min
 1	mind
 5	mine
-29	minecraft
+30	minecraft
 3	minecraft:
 3	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
@@ -13238,6 +13242,7 @@
 1	slow fall
 10	smack
 6	small
+1	small_end_islands
 9	smash
 2	smashAt
 1	smell you later
