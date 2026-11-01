@@ -141,8 +141,9 @@ public final class SoloBoard {
         return String.format("%02d:%02d:%03d", ms / 60000, ms / 1000 % 60, ms % 1000);
     }
 
-    /** m:ss, for a toast. */
+    /** m:ss, for a toast and the boards; under a second, the milliseconds ("742 ms"). */
     public static String clock(long ms) {
+        if (ms >= 0 && ms < 1000) return ms + " ms";
         return ms / 60000 + ":" + String.format("%02d", ms / 1000 % 60);
     }
 

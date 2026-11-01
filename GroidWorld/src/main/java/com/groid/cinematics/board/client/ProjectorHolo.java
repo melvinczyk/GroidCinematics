@@ -278,7 +278,7 @@ public final class ProjectorHolo {
     }
 
     static String clock(long ms) {
-        return ms < 0 || ms == Long.MAX_VALUE ? "-" : ms / 60000 + ":" + String.format("%02d", ms / 1000 % 60);
+        return ms < 0 || ms == Long.MAX_VALUE ? "-" : com.groid.cinematics.solo.SoloBoard.clock(ms);
     }
 
     /** The target's colour buffer as a texture the level's render types can bind by name. */

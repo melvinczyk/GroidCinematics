@@ -204,6 +204,6 @@ public final class Rivalry {
     }
 
     private static String clock(long ms) {
-        return ms / 60000 + ":" + String.format("%02d", ms / 1000 % 60);
+        return SoloBoard.clock(ms);
     }
 }

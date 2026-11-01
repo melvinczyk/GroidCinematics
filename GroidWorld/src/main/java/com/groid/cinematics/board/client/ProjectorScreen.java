@@ -143,7 +143,7 @@ public class ProjectorScreen extends Screen {
     }
 
     private static String clock(long ms) {
-        return ms < 0 ? "-" : ms / 60000 + ":" + String.format("%02d", ms / 1000 % 60);
+        return ms < 0 ? "-" : SoloBoard.clock(ms);
     }
 
     private static CineNetwork.Standing standing(String name) {
