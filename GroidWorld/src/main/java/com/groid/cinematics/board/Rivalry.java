@@ -38,7 +38,7 @@ import java.util.function.Consumer;
  */
 public final class Rivalry {
     private static final String TAG = "[Champions] ";
-    private static final int DELAY = 100, KILL_DELAY = 20, AFTER_SCENE = 40;
+    private static final int DELAY = 100, AFTER_SCENE = 40;
     private static final float[] MARKS = {.25f, .5f, .75f};
     private static final Map<Fight, Integer> PACE = new WeakHashMap<>();
     private static final List<Later> LATER = new ArrayList<>();
@@ -157,9 +157,9 @@ public final class Rivalry {
         LATER.add(new Later(id, act, new long[]{tick + delay}));
     }
 
-    /** {@code note} as a toast for everyone online, each once their cutscenes are over. */
+    /** {@code note} as a toast for everyone online, at once, in any dimension: the client holds it back while a camera shot is up. */
     public static void toastAll(MinecraftServer s, CineNetwork.BoardNote note) {
-        for (ServerPlayer p : s.getPlayerList().getPlayers()) later(p.getUUID(), s.getTickCount(), KILL_DELAY, q -> CineNetwork.send(q, note));
+        for (ServerPlayer p : s.getPlayerList().getPlayers()) CineNetwork.send(p, note);
     }
 
     public static void tick(MinecraftServer s) {
