@@ -65,6 +65,14 @@ ${mod_description}
     ordering="AFTER"
     side="BOTH"
 
+# The Voidrake's extra attacks; the Voidrake and the Endorah spawn in the End (Skarrier Mobs).
+[[dependencies.${mod_id}]]
+    modId="skarrier_mobs"
+    mandatory=false
+    versionRange="[1.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # A worn backpack stays on its wearer through death (Traveler's Backpack).
 [[dependencies.${mod_id}]]
     modId="travelersbackpack"

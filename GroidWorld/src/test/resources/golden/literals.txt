@@ -8118,6 +8118,7 @@
 1	enderpearl
 1	endersent
 2	endersurge
+1	endorah
 1	enduring
 1	enemie
 2	enemies
@@ -8361,6 +8362,7 @@
 1	f_115290_
 2	f_115291_
 1	f_20890_
+1	f_21345_
 1	f_31075_
 1	f_9737_
 11	f_cast
@@ -13203,6 +13205,7 @@
 5	six
 3	sixty
 3	size
+3	skarrier_mobs
 1	skedaddle
 1	skeleton
 1	skeleton_summoner_scroll
@@ -14767,6 +14770,7 @@
 5	void_meteors
 5	void_nova
 4	void_worm
+2	voidrake
 11	volley
 1	vomitCooldown
 4	vomitEnd
