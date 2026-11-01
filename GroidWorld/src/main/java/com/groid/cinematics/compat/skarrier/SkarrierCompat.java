@@ -25,53 +25,50 @@ public final class SkarrierCompat {
         MinecraftForge.EVENT_BUS.register(ArmorIgnore.class);
     }
 
-    /** Most heads of one kind (main, melee, ranged; flying forms count with their ground kind) that may stand within {@link #HEAD_RANGE} blocks of each other. */
-    private static final int HEADS_PER_KIND = 2;
-    private static final double HEAD_RANGE = 48;
-    private static boolean warned;
-
-    private static String headKind(Entity e) {
-        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
-        if (id == null || !id.getNamespace().equals("skarrier_mobs") || !id.getPath().startsWith("endorah_head_")) return null;
-        String k = id.getPath().substring("endorah_head_".length());
-        return k.endsWith("_flying") ? k.substring(0, k.length() - "_flying".length()) : k;
-    }
+    private static final String NATURAL = "GroidNaturalEndorah", BINDING = "EndorahBindingTag";
+    /** A natural body keeps this far from another, and is gone (with its heads) once no player has been within {@link #LEAVE} blocks of it. */
+    private static final double SPACING = 160, LEAVE = 128;
 
     /**
-     * The Endorah's body re-spawns a head it cannot find (it looks for one class within a few blocks), and a head that is faster, further off or in its flying
-     * form is not found: the heads pile up. A third head of a kind within reach of two is refused.
-     */
-    private static boolean tooManyHeads(Entity head, String kind) {
-        int n = 0;
-        for (Entity o : head.level().getEntities(head, head.getBoundingBox().inflate(HEAD_RANGE), o -> o.isAlive() && kind.equals(headKind(o)))) n++;
-        return n >= HEADS_PER_KIND;
-    }
-
-    private static final double BODY_RANGE = 400;
-
-    /**
-     * A natural Endorah is rare by its weight, but its body never despawns and brings its heads, so a barren island fills up: no natural body while another stands
-     * within {@link #BODY_RANGE} blocks of it.
+     * Placement of a natural Endorah (its body is huge, flies its heads round it and never despawns by itself): on solid ground, and not near another body, so a
+     * barren island is not filled with them.
      */
     @SubscribeEvent
-    public static void natural(net.minecraftforge.event.entity.living.MobSpawnEvent.FinalizeSpawn e) {
-        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(e.getEntity().getType());
-        if (e.getSpawnType() != net.minecraft.world.entity.MobSpawnType.NATURAL || id == null || !id.equals(ENDORAH)) return;
+    public static void place(net.minecraftforge.event.entity.living.MobSpawnEvent.PositionCheck e) {
+        if (e.getSpawnType() != net.minecraft.world.entity.MobSpawnType.NATURAL || !ENDORAH.equals(ForgeRegistries.ENTITY_TYPES.getKey(e.getEntity().getType()))) return;
         Mob body = e.getEntity();
-        if (!body.level().getEntities(body, body.getBoundingBox().inflate(BODY_RANGE), o -> o.isAlive() && o.getType() == body.getType()).isEmpty()) e.setSpawnCancelled(true);
+        boolean ground = body.level().getBlockState(body.blockPosition().below()).isSolid();
+        boolean alone = body.level().getEntities(body, body.getBoundingBox().inflate(SPACING), o -> o.isAlive() && o.getType() == body.getType()).isEmpty();
+        if (!ground || !alone) e.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
+    }
+
+    @SubscribeEvent
+    public static void natural(net.minecraftforge.event.entity.living.MobSpawnEvent.FinalizeSpawn e) {
+        if (e.getSpawnType() == net.minecraft.world.entity.MobSpawnType.NATURAL && ENDORAH.equals(ForgeRegistries.ENTITY_TYPES.getKey(e.getEntity().getType()))) {
+            e.getEntity().getPersistentData().putBoolean(NATURAL, true);
+        }
+    }
+
+    /** A natural body, and the heads bound to it, leave when nobody is near, like any mob that spawned on its own: the body itself never despawns. */
+    @SubscribeEvent
+    public static void tick(net.minecraftforge.event.TickEvent.LevelTickEvent e) {
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END || !(e.level instanceof net.minecraft.server.level.ServerLevel level) || level.getGameTime() % 200 != 7) return;
+        java.util.List<Entity> bodies = new java.util.ArrayList<>();
+        for (Entity o : level.getAllEntities()) if (o.getType() == bodyType() && o.getPersistentData().getBoolean(NATURAL)) bodies.add(o);
+        for (Entity body : bodies) {
+            if (level.getNearestPlayer(body, LEAVE) != null) continue;
+            String id = body.getStringUUID();
+            for (Entity o : level.getEntities(body, body.getBoundingBox().inflate(80), o -> id.equals(o.getPersistentData().getString(BINDING)))) o.discard();
+            body.discard();
+        }
+    }
+
+    private static net.minecraft.world.entity.EntityType<?> bodyType() {
+        return ForgeRegistries.ENTITY_TYPES.getValue(ENDORAH);
     }
 
     @SubscribeEvent
     public static void join(EntityJoinLevelEvent e) {
-        String kind = e.getLevel().isClientSide ? null : headKind(e.getEntity());
-        if (kind != null && tooManyHeads(e.getEntity(), kind)) {
-            e.setCanceled(true);
-            if (!warned) {
-                warned = true;
-                com.groid.cinematics.GroidCinematics.LOG.info("[skarrier] an Endorah head ({}) was refused: {} of its kind already stand within {} blocks (first time this session)", kind, HEADS_PER_KIND, (int) HEAD_RANGE);
-            }
-            return;
-        }
         if (e.getLevel().isClientSide || !(e.getEntity() instanceof Mob m) || !VOIDRAKE.equals(ForgeRegistries.ENTITY_TYPES.getKey(m.getType()))) return;
         GoalSelector goals = ObfuscationReflectionHelper.getPrivateValue(Mob.class, m, "f_21345_");
         if (goals == null || goals.getAvailableGoals().stream().anyMatch(g -> g.getGoal() instanceof VoidrakeMoves)) return;

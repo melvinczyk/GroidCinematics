@@ -2080,6 +2080,7 @@
 1	Enchants: 
 1	Ender Dragon
 1	Ender Dragon   NEW RECORD
+1	EndorahBindingTag
 1	Enough. I'm gone. You know where the 'sorry' is.
 1	Enter, clicking away or closing applies a change at once (damage caps as you type); the server saves it
 3	Envoy of Helvar
@@ -2378,6 +2379,7 @@
 1	GroidNamelessMad
 1	GroidNamelessPin
 1	GroidNamelessWoken
+1	GroidNaturalEndorah
 2	GroidNextRaise
 4	GroidNoEscort
 1	GroidPale
@@ -5476,7 +5478,6 @@
 1	[sealveil] no Traphive texture, using the force field: {}
 1	[simplyswords] its runic code was not found; no runic compat
 1	[simplyswords] {} failed
-1	[skarrier] an Endorah head ({}) was refused: {} of its kind already stand within {} blocks (first time this session)
 1	[structtest] {}
 1	[swapcheck] {}: alive={} health={}/{} totem={}/{} -> {}
 1	[swapcheck] {}: bread={}/{} scythe={}/1 pearl={}/{} hand={} -> {}
@@ -5662,7 +5663,6 @@
 1	_emissive.png
 1	_epic
 1	_fight.png
-2	_flying
 1	_focus
 3	_front.png
 1	_g
@@ -8122,7 +8122,6 @@
 2	endersurge
 1	endorah
 1	endorah_body
-2	endorah_head_
 1	enduring
 1	enemie
 2	enemies
@@ -13209,7 +13208,7 @@
 5	six
 3	sixty
 3	size
-5	skarrier_mobs
+4	skarrier_mobs
 1	skedaddle
 1	skeleton
 1	skeleton_summoner_scroll
