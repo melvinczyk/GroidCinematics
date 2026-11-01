@@ -101,7 +101,7 @@ public final class HuntEntities {
             }
             if (mark >= 1 && mark < Mark.MAX && now >= NEXT_DRONE.getOrDefault(p.getUUID(), 0L) && count(level, p, SeekerDrone.class) == 0) {
                 Mob m = spawn(level, p, DRONE, 14, 22, true);
-                NEXT_DRONE.put(p.getUUID(), now + (m != null ? droneGap(level) : 20L * 10));
+                NEXT_DRONE.put(p.getUUID(), now + (m != null ? droneGap(level) / (mark == Mark.DRONES ? 2 : 1) : 20L * 10));   // Mark 3: twice as often
                 if (m != null) Wisps.warn(p, Wisps.Kind.HUNT_DRONE, m);
             }
         }

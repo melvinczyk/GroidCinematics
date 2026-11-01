@@ -19,26 +19,26 @@ The Dragon was the Obliterator's jailer. When one dies (`HuntState.open`, also s
 keeper and the Obliterator is free: from then on the Hunt runs in **every dimension**, forever, until the Obliterator is killed (`HuntState.end`, on any
 `the_obliterator` death; then every hound leaves and nothing spawns again). Like Helvar's heat, but harder.
 
-**The Mark (0-6, 0.138.0)**, persisted, survives death, never fades with time. Shown on the action bar whenever it changes.
+**The Mark (0-7, 0.147.0; it was 0-6)**, persisted, survives death, never fades with time. Shown as green stars above the hunger bar (`hunt/client/MarkHud`, textures from `tools/gen_mark_stars.py`; the server sends `CineNetwork.MarkState` on every change and at login), one lit per Mark, glowing once the hound is sent.
 - **+1**: a Watcher's finished scan (3 s in sight, 30 blocks, clear line), or a **Seeker Drone's** finished scan (its 3 s beam, held to the end).
 - **-1**: killing **any Wandering Eye** (ours or the Station's own) or a **Seeker Drone**.
 - **0**: killing the hound hunting you (the Hunt on you is over), or being killed by it.
-- The Dragon's death scene gives everyone who saw it **+1** at "Marked. You will be found." (0.138.0; it was straight to 3). One already at 3+ has its hound 40 s after the scene ends.
+- The Dragon's death scene gives everyone who saw it **+1** at "Marked. You will be found." (0.138.0; it was straight to 3). One already at 4+ has its hound 40 s after the scene ends.
 
 **Who comes**
 | Mark | What |
 |---|---|
 | any | Watchers: End about one per 20 s near you (up to 3); every other world about one per 2-3 minutes (up to 1), day or night. They drift in to some 16 blocks, scan, drift off, blink out after 90 s; left 128 blocks behind they despawn. |
-| 1-5 | A Seeker Drone circles you (one at a time; the next comes after the End 4-6 min, Overworld 8-15, Twilight Forest 12-17, Nether 20, any other world 10-15: `HuntEntities.droneGap`); its scan every 20 s marks you, only while it sees you (a wall breaks the scan off); while it lives the hound comes and steps sooner. |
-| 3+ | **One** Annihilation Pursuer (`Pursuers`), and a Sky Lance (every 70 s if none; it aims only while it sees you, and its shot stops at the first block). |
-| 6 | The hound is the **Annihilation Alpha** (`groidcinematics:annihilation_alpha`, see below): a Pursuer one already out is replaced by it where it stands, with the same share of its life. Bring the Mark back under 6 and the Alpha gives way to a plain Pursuer the same way (`Pursuers.demote`); under 3 the hound leaves: lowering the Mark is the third way out, besides killing it or being killed. |
+| 1-6 | A Seeker Drone circles you (one at a time; the next comes after the End 4-6 min, Overworld 8-15, Twilight Forest 12-17, Nether 20, any other world 10-15: `HuntEntities.droneGap`; at Mark 3 the gap is halved: twice the drones); its scan every 20 s marks you, only while it sees you (a wall breaks the scan off); while it lives the hound comes and steps sooner. |
+| 4+ | **One** Annihilation Pursuer (`Pursuers`), and a Sky Lance (every 70 s if none; it aims only while it sees you, and its shot stops at the first block). |
+| 7 | The hound is the **Annihilation Alpha** (`groidcinematics:annihilation_alpha`, see below): a Pursuer one already out is replaced by it where it stands, with the same share of its life. Bring the Mark back under 7 and the Alpha gives way to a plain Pursuer the same way (`Pursuers.demote`); under 4 the hound leaves: lowering the Mark is the third way out, besides killing it or being killed. |
 
 **The hound** (one at a time, the Soul Rider's tracking made harder): out of a rift 70-110 blocks off (36-60 if no ground), the player's light dims and a
 toll sounds. Its chunk is ticketed wherever it is (a restart wakes it where it was last; lost for 30 s, another is sent). Beyond 44 blocks it **rift-steps**
 18-26 blocks toward you every 5 s (3 s while a Drone tags you; past 160 blocks it lands 40-60 off you), landing under the open sky or in sight of you before any cave pocket; **stuck** (not moved 3 blocks in 8 s, 8+ blocks off) it steps to 8-16 blocks off you where it can see you (0.138.0); within it, its own AI fights. Heard every 10 s from
 its side. **Follows through every world**, the same hound with the same wounds, `max(3, 13 - 2 x Mark)` seconds after the crossing. **Bite unmakes**:
 each bite takes a heart off max health (up to 5) until it is gone. **No sleeping** while it hunts you.
-It **goes** (still, its own teleport clip, state 18, gone 16 ticks later) when your Mark falls to 2 or less, when it has killed you (Mark to 0), when you log
+It **goes** (still, its own teleport clip, state 18, gone 16 ticks later) when your Mark falls to 3 or less, when it has killed you (Mark to 0), when you log
 out, or when the Hunt ends. **Killed**, the Hunt on its quarry is over: the Mark is wiped to 0 and its bites come back (the Watchers can mark you again). It drops its own loot, the Eye Crystal included:
 the key to the Door, where the Hunt can be ended.
 
@@ -89,9 +89,9 @@ Watcher (Wandering Eye reuse), Annihilation Pursuer (hound clips from `tools/bb_
 
 | Mob | Role | Body |
 |---|---|---|
-| **Sky Lance** | Tall thin enderstone-and-green pylon; fires a slow, telegraphed beam at long range. Mark 3+ in open ground. | Flameborn Guard plates + Annihilation Lantern core |
+| **Sky Lance** | Tall thin enderstone-and-green pylon; fires a slow, telegraphed beam at long range. Mark 4+ in open ground. | Flameborn Guard plates + Annihilation Lantern core |
 | **Seeker Drone** | Tiny eye that tags and follows; while it lives the Pursuer finds you at any distance. Killing it is the mini-game. | Wandering Eye, scaled down, two fins |
-| **Unmade Husk** (proposal) | Player-shaped silhouette in teal, mini-boss at Mark 4. | Soul Clone model, Annihilation palette |
+| **Unmade Husk** (proposal) | Player-shaped silhouette in teal, mini-boss at Mark 5. | Soul Clone model, Annihilation palette |
 
 Textures sampled from the base mod's, low contrast. Models designed in Blockbench (check `localhost:3000` first), animations reviewed there.
 
@@ -128,6 +128,6 @@ Preview: `MOB=sky_lance|seeker_drone|rift_lurker python tools/bb_hunt.py sheet o
 `HuntMob` (base: GeckoLib body from `entity/hunt/<name>`, idle/move loops, named "act" moves, owner = the marked player), `SkyLance` (never moves; sees its quarry within 46 blocks, charges 1.8 s, aim
 follows 1.2 s, then freezes and shows a green line for 0.6 s, fires: 7 magic damage along it plus Slowness II, 80 tick cool-down; sinks away when its owner is below Mark 3 or gone 15 s; 20% Null Eye),
 `SeekerDrone` (flies, circles its owner 9.5 blocks off and 4 above, never attacks, runs a visible scan every 14 s; while alive `Pursuers.hasten` doubles the Pursuer clock; 30% Null Eye),
-`HuntEntities` (registry, attributes, spawning: a Lance for Mark 3+ every 70 s if none, a Drone for Mark 2+ every 90 s if none), `client/HuntRenderer`. Only when GeckoLib is installed.
-Wisp kinds `HUNT_LANCE`, `HUNT_DRONE`. Dev: `/groid hunt lance | drone`; `./gradlew runClient -Pautoshot=hunt` (stills of both, then the Hunt live at Mark 3).
+`HuntEntities` (registry, attributes, spawning: a Lance for Mark 4+ every 70 s if none, a Drone for Mark 1-6 on its dimension's gap (halved at Mark 3) if none), `client/HuntRenderer`. Only when GeckoLib is installed.
+Wisp kinds `HUNT_LANCE`, `HUNT_DRONE`. Dev: `/groid hunt lance | drone`; `./gradlew runClient -Pautoshot=hunt` (stills of both, then the Hunt live at Mark 4).
 Not yet verified in game: the Lance's hit (beam damage), the scan/charge animations in motion, Pursuer crossing a real portal, Watcher scans.

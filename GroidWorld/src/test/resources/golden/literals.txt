@@ -1124,7 +1124,7 @@
 1	.part
 4	.passive
 1	.pdb
-108	.png
+109	.png
 1	.primary
 1	.rise
 2	.sub
@@ -4198,7 +4198,6 @@
 1	THE ARMY'S BANNER HAS FALLEN
 1	THE EYE IS OPEN! HE'S WATCHING, HE'S LOOKING FOR YOU!!!
 1	THE LAND
-1	THE MARK  
 1	THE STANDARD HAS FALLEN
 1	THE STANDARD IS OPEN
 2	THREAT
@@ -6398,6 +6397,8 @@
 1	bad wisp
 1	baddie
 2	baddle
+1	badge_star_mark
+1	badge_star_mark_off
 1	badle
 2	badly hurt
 1	bahtl
@@ -9077,10 +9078,9 @@
 1	groid hunt laser
 2	groid hunt leave
 6	groid hunt mark 0
-2	groid hunt mark 2
 2	groid hunt mark 3
-3	groid hunt mark 4
-1	groid hunt mark 5
+5	groid hunt mark 4
+1	groid hunt mark 7
 2	groid hunt pursuer
 1	groid ignis bare
 1	groid ignis berserk
@@ -11877,6 +11877,7 @@
 1	obliterator_death
 1	obliterator_end
 1	obliterator_freed
+1	obliterator_mark
 1	obliterator_phase2
 1	obliterator_phase3
 1	obliterator_unmade
@@ -13922,6 +13923,7 @@
 2	textures/fx/helvar_seal.png
 1	textures/fx/soul_blade.png
 2	textures/fx/white.png
+1	textures/gui/badges/
 1	textures/gui/badges/badge_
 1	textures/gui/icons.png
 1	textures/gui/kaizo_knight_bar.png
@@ -15964,8 +15966,6 @@
 1	⇧
 1	▮
 1	▯
-1	◉ 
-1	○ 
 1	★ Soloed by 
 1	☠ 
 1	♛
