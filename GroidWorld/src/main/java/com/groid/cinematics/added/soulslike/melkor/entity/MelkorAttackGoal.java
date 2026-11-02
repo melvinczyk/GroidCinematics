@@ -65,7 +65,6 @@ extends Goal {
     private MelkorAttack recoveryPending;
     private static final int PHASE_CHANGE_TICKS = 120;
     private static final int PHASE_CHANGE_PILLAR_TICK = 55;
-    private static final int PHASE_CHANGE_MUSIC_TICK = 80;
     private static final int PHASE_CHANGE_SKIP_TICK = 81;
     private int recoveryStage = 0;
     private int recoveryTicks;
@@ -615,7 +614,6 @@ extends Goal {
             }
             case 80: {
                 this.boss.setInvisible(true);
-                this.boss.switchMusicTrack("slb.te.music.3");
                 break;
             }
             case 81: {
