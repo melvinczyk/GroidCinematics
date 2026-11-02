@@ -52,9 +52,23 @@ final class DelveData {
             if (fam.isEmpty() || elites.isEmpty()) continue;
             themes.add(new Theme(o.get("id").getAsString(), o.get("name").getAsString(), blocks(o.getAsJsonArray("floor")), blocks(o.getAsJsonArray("wall")),
                     blocks(o.getAsJsonArray("pillar")), blocks(o.getAsJsonArray("ceiling")), block(o.get("light").getAsString()), block(o.get("accent").getAsString()),
-                    blocks(o.getAsJsonArray("props")), fam, elites));
+                    blocks(o.getAsJsonArray("props")), fam, elites, layouts(o.getAsJsonArray("layouts")), o.get("hole").getAsString(),
+                    Hazard.Kind.valueOf(o.get("trap").getAsString().toUpperCase(Locale.ROOT)), strings(o.getAsJsonArray("hazards")), block(o.get("tile").getAsString()),
+                    block(o.get("warn").getAsString()), block(o.get("crumble").getAsString()), block(o.get("slick").getAsString())));
         }
         return themes;
+    }
+
+    private static List<Blueprint.Layout> layouts(JsonArray a) {
+        List<Blueprint.Layout> out = new ArrayList<>();
+        for (JsonElement e : a) out.add(Blueprint.Layout.valueOf(e.getAsString().toUpperCase(Locale.ROOT)));
+        return out;
+    }
+
+    private static List<String> strings(JsonArray a) {
+        List<String> out = new ArrayList<>();
+        for (JsonElement e : a) out.add(e.getAsString());
+        return out;
     }
 
     private static Block block(String id) {
