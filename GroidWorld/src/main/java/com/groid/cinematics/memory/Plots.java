@@ -16,9 +16,12 @@ final class Plots {
 
     private Plots() {}
 
+    /** The plot at the origin: never a run's, it is where the delve fights Asterion's Minotaur in its own arena (delve/MinotaurBout). */
+    static final int ARENA = SIDE / 2 * SIDE + SIDE / 2;
+
     /** The lowest free slot, or -1 when all {@code SIDE*SIDE} are taken. */
     static synchronized int take() {
-        for (int i = 0; i < SIDE * SIDE; i++) if (USED.add(i)) return i;
+        for (int i = 0; i < SIDE * SIDE; i++) if (i != ARENA && USED.add(i)) return i;
         return -1;
     }
 

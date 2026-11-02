@@ -343,6 +343,7 @@
 1	 different things.
 1	 doesn't drop anything I know of. Just experience, if that.
 1	 done 
+1	 door 
 1	 down, and not a scratch on you. Show-off.
 1	 down.
 1	 down. Please never do that again.
@@ -1066,7 +1067,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-30	-
+32	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -5161,6 +5162,7 @@
 1	The invulnerability window: once the boss has lost Max per window health, further blows do nothing until the window has passed (a rolling window, so it works like a damage-per-time counter). Off: only the per-hit cap applies.
 1	The jailer is dead. The Obliterator will be looking for us now.
 1	The keep is quiet. The way to the 
+1	The labyrinth opens onto its heart. Something vast is coming.
 1	The land is released
 1	The light you want isn't on right now.
 1	The lights are out; the dark things glow.
@@ -6156,6 +6158,8 @@
 1	[delve] no boss could be made for {}; the delve ends in a win
 1	[delve] room {} ({}) has nowhere to stand
 1	[delve] room {} has no template {}
+1	[delve] the Minotaur could not be woken; the delve ends in a win
+1	[delve] the Minotaur is gone ({})
 1	[delve] the run broke
 1	[delve] {} was not added
 1	[dragon] 
@@ -6196,9 +6200,12 @@
 1	[memory-test] INFO the first hunter has walked {} of {} cells
 1	[memory-test] INFO the hunter moved {} blocks in 5 seconds ({} blocks a second)
 1	[memory-test] INFO the hunter, {} -> {} cells from the player
+1	[memory-test] after the boss: at {} in {}
 1	[memory-test] chest {} held: {}
+1	[memory-test] delve boss {} at {} {}
 1	[memory-test] delve light: emitters {} ceiling {} above, block light at feet {} sky {}, state {}
 1	[memory-test] delve {} {}
+1	[memory-test] minotaur at {} alive {} target {} hp {} phase {} ticking {} noai {} age {}
 1	[memory-test] {} a reward was paid (dummy items need Apotheosis, absent from this dev client: {})
 1	[memory-test] {} {}
 1	[memory] cannot read {}
@@ -8787,6 +8794,7 @@
 2	days
 1	daze
 1	dbg_
+1	dboss_%d.png
 1	deactivate
 7	dead
 1	dead, respawning
@@ -8855,6 +8863,7 @@
 1	delve:
 1	delve:mob:
 1	delve_%02d.png
+3	delveboss
 1	delver
 3	dem
 1	departure
@@ -13237,7 +13246,7 @@
 3	miniboss
 10	minibosses
 1	minoshroom
-1	minotaur
+2	minotaur
 1	minotaur_aggro
 1	minotaur_axe
 1	minotaur_axe_draw
@@ -16482,10 +16491,11 @@
 1	the arena floor is built
 1	the attack damage attribute when he spawns.
 1	the base at 
+1	the boss's death won the run (out of the delve)
 1	the closed eye
 1	the cold
 1	the day I knew you were my favourite
-1	the delve began
+2	the delve began
 1	the delve is still running or has been won (player in realm or home)
 1	the detection above misses, for example
 1	the diamond one

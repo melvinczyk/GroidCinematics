@@ -961,7 +961,7 @@ implements GeoEntity {
         }
         Player foundPlayer = this.eclipseTarget == null ? null : level.getPlayerByUUID(this.eclipseTarget);
         ServerPlayer serverPlayer2 = player = foundPlayer instanceof ServerPlayer ? (serverPlayer = (ServerPlayer)foundPlayer) : null;
-        if (player == null || !player.isAlive() || player.isSpectator() || !player.level().dimension().equals(Asterion.ASTERION_LEVEL)) {
+        if (player == null || !player.isAlive() || player.isSpectator() || player.level() != level) {                // GROID: its arena may stand in any level, not only Asterion's labyrinth dimension
             if (this.behaviorPhase() != BehaviorPhase.BOSS) {
                 this.beginRetreat(false);
                 this.tickRetreat();

@@ -78,6 +78,9 @@ public final class Delve {
     private int waveNo;
     private UUID boss;
     private int bossGone;
+    private boolean minotaur;
+    private int minotaurWake;
+    @Nullable private Entity bossRef;
     private boolean ended;
 
     public Delve(ServerLevel level, BlockPos origin, OrbTier tier, boolean unquiet, RandomSource rnd, UUID player) {
@@ -116,6 +119,7 @@ public final class Delve {
     public void clear(@Nullable ServerPlayer p) {
         ACTIVE.remove(player);
         endEvents();
+        if (minotaur) MinotaurBout.end(level, player);
         if (p != null) build.strip(p);
         clearLabels();
         if (floor != null) floor.clear();
@@ -206,7 +210,7 @@ public final class Delve {
             p.addEffect(new MobEffectInstance(MobEffects.JUMP, 40, 1, false, false));
         }
         if (age % 20 == 0 && fighting != null && fighting.mutator == Mutator.DARKNESS) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, false, false));
-        if (p.getY() < floor.minY() - 4 && p.isAlive()) fellOut(p);
+        if (p.getY() < floor.minY() - 4 && p.isAlive() && !(minotaur && MinotaurBout.inside(p.position()))) fellOut(p);
         switch (state) {
             case ROAM -> {
                 if (here != null && !here.visited) enter(p, here);
@@ -215,8 +219,22 @@ public final class Delve {
             }
             case FIGHT -> fight(p);
             case BOSS -> {
+                if (minotaur && boss == null) {                                                 // the arena is built and the player in: the Minotaur wakes a moment later
+                    if (--minotaurWake > 0) break;
+                    bossRef = MinotaurBout.wake(level, p);
+                    if (bossRef == null) {
+                        GroidCinematics.LOG.warn("[delve] the Minotaur could not be woken; the delve ends in a win");
+                        return Result.WON;
+                    }
+                    boss = bossRef.getUUID();
+                }
                 Entity b = boss == null ? null : level.getEntity(boss);
-                bossGone = b == null || !b.isAlive() ? bossGone + 1 : 0;
+                if (b != null) bossRef = b;
+                boolean gone = minotaur && bossRef != null                                          // the Minotaur comes from the far gate, maybe out of loaded range: only its death counts
+                        ? (bossRef.isRemoved() ? bossRef.getRemovalReason() != Entity.RemovalReason.UNLOADED_TO_CHUNK : !bossRef.isAlive())
+                        : b == null || !b.isAlive();
+                bossGone = gone ? bossGone + 1 : 0;
+                if (minotaur && bossGone == 1 && bossRef != null) GroidCinematics.LOG.info("[delve] the Minotaur is gone ({})", bossRef.getRemovalReason());
                 if (bossGone >= 40) return Result.WON;
             }
         }
@@ -283,7 +301,16 @@ public final class Delve {
         fighting = c;
         floor.lock(c);
         UUID id = null;
-        if (theme.boss() != null) {
+        if (MinotaurBout.ID.equals(theme.boss())) {                                             // Asterion's Minotaur fights only in its own arena
+            say(p, "The labyrinth opens onto its heart. Something vast is coming.", true);
+            minotaur = MinotaurBout.begin(level, p);
+            if (minotaur) {
+                minotaurWake = 40;
+                boss = null;
+                state = State.BOSS;
+                return;
+            }
+        } else if (theme.boss() != null) {
             EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(theme.boss());
             Entity e = type == null ? null : type.create(level);
             if (e instanceof Mob m) {
@@ -727,6 +754,14 @@ public final class Delve {
         if (demo == null) demo = new RoomEvents(level, floor.rooms.get(0), rnd);
         demo.wave(n);
         return demo.any();
+    }
+
+    /** Dev ({@code -Pautoshot=delveboss}): straight to the end, the floor's last room fought as the run's boss. */
+    public void bossNow(ServerPlayer p) {
+        Floor.Chamber c = floor.rooms.get(1);
+        c.visited = true;
+        go(p, c.center);
+        bossIn(p, c);
     }
 
     /** Dev: gives the run a boon by id. */
