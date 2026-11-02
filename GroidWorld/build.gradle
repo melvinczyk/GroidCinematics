@@ -12,6 +12,10 @@ base { archivesName = 'groidworld' }
 
 apply from: rootProject.file('gradle/forge-common.gradle')
 
+// Groid World's mixin configs: src/main/resources/groidcinematics.<name>.mixins.json. No refmap is built, so a mixin on a vanilla class
+// names its members in SRG (m_/f_) with remap = false, alongside the dev name, and an aliased @Shadow field is private (0.159.1's crash).
+def groidMixins = ['groidcinematics.roaring.mixins.json', 'groidcinematics.caps.mixins.json', 'groidcinematics.titans.mixins.json', 'groidcinematics.dragon.mixins.json', 'groidcinematics.ydtwo.mixins.json', 'groidcinematics.legendary.mixins.json', 'groidcinematics.twilight.mixins.json', 'groidcinematics.view.mixins.json', 'groidcinematics.devourer.mixins.json']
+
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
     copyIdeResources = true
@@ -24,8 +28,8 @@ minecraft {
             // Cataclysm's and lionfish's mixins are SRG-named; remap them to the dev (official) names
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
-            // our own mixins (the Roaring Knight's second phase): src/main/resources/groidcinematics.mixins.json
-            args '-mixin.config=groidcinematics.mixins.json', '-mixin.config=groidcinematics.caps.mixins.json', '-mixin.config=groidcinematics.titans.mixins.json', '-mixin.config=groidcinematics.dragon.mixins.json', '-mixin.config=cinematicengine.mixins.json', '-mixin.config=groidcinematics.ydtwo.mixins.json', '-mixin.config=groidcinematics.legendary.mixins.json', '-mixin.config=groidcinematics.twilight.mixins.json', '-mixin.config=groidcinematics.view.mixins.json', '-mixin.config=groidcinematics.devourer.mixins.json'
+            // our own mixin configs (one per feature or compat mod, listed once in groidMixins above) and the engine's
+            for (String c : groidMixins + ['cinematicengine.mixins.json']) args '-mixin.config=' + c
             mods {
                 "${mod_id}" { source sourceSets.main }
                 "${engine_mod_id}" { source project(':CinematicEngine').sourceSets.main }
@@ -192,7 +196,7 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'  : project.name,
                 'Implementation-Version': project.jar.archiveVersion,
                 'Implementation-Vendor' : mod_authors,
-                'MixinConfigs'          : 'groidcinematics.mixins.json,groidcinematics.caps.mixins.json,groidcinematics.titans.mixins.json,groidcinematics.dragon.mixins.json,groidcinematics.ydtwo.mixins.json,groidcinematics.legendary.mixins.json,groidcinematics.twilight.mixins.json,groidcinematics.view.mixins.json,groidcinematics.devourer.mixins.json',
+                'MixinConfigs'          : groidMixins.join(','),
         ])
     }
     finalizedBy 'reobfJar'

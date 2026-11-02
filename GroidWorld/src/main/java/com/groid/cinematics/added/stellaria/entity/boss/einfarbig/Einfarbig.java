@@ -9,7 +9,6 @@ import com.groid.cinematics.added.stellaria.entity.projectiles.minions.einfarbig
 import com.groid.cinematics.added.stellaria.helper.UtilHelper;
 import com.groid.cinematics.added.stellaria.helper.Vec3Helper;
 import com.groid.cinematics.added.stellaria.sounds.ModSounds;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
