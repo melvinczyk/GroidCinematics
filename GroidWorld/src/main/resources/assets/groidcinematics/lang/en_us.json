@@ -972,5 +972,10 @@
   "item.groidcinematics.unquiet_orb_heirloom": "Unquiet Heirloom Memory Orb",
   "item.groidcinematics.memory_orb_esoteric": "Esoteric Memory Orb",
   "item.groidcinematics.unquiet_orb_esoteric": "Unquiet Esoteric Memory Orb",
-  "entity.groidcinematics.shy_guy": "The Shy Guy"
+  "entity.groidcinematics.shy_guy": "The Shy Guy",
+  "entity.groidcinematics.infinity_golem": "Infinity Golem",
+  "entity.groidcinematics.infinity_golem_test_one": "Infinity Golem Fireball",
+  "entity.groidcinematics.infinity_golem_shockwave": "Shockwave",
+  "entity.groidcinematics.infinity_golem_magma_blast": "Magma Blast",
+  "attribute.groidcinematics.infinity_golem_action_state": "Action State"
 }
