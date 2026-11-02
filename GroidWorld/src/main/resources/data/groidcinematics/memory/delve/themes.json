@@ -1,5 +1,5 @@
 {
-  "_comment": "A room set: authored rooms joined into floors (memory/delve/Layout), and the mobs that live there. rooms: id, template (a structure; its jigsaw blocks are the doorways, Archaion's coloured concrete marks where its Archaics stand), weight, max (per floor), kinds (what the room may be: combat, ambush, elite, boon (shrine), curse (altar), rest, treasure). start: the room a floor begins in; its doorway whose jigsaw pool is a main_path leads to guardian, the room the floor ends in. size: rooms a floor grows to besides those two. seal: what closes an unused doorway; bars: what locks a room while it is fought. families: role, cost (threat budget), min (first floor depth it appears), weight. elites: elites and floor guardians. boss: the last floor's boss (else the orb tier's memory boss). Entity ids that are not installed are skipped.",
+  "_comment": "A room set: authored rooms joined into floors (memory/delve/Layout), and the mobs that live there. rooms: id, template (a structure; its jigsaw blocks are the doorways, Archaion's coloured concrete marks where its Archaics stand), weight, max (per floor), kinds (what the room may be: combat, ambush, elite, boon (shrine), curse (altar), rest, treasure). start: the room a floor begins in; its doorway whose jigsaw pool is a main_path leads to guardian, the room the floor ends in. size: rooms a floor grows to besides those two. seal: what closes an unused doorway; bars: what locks a room while it is fought. families: role, cost (threat budget), min (first floor depth it appears), weight. elites: elites and floor guardians. boss: the last floor's boss (else the orb tier's memory boss). Entity ids that are not installed are skipped. A room's events (traps on pulses, crumbling floors, rising lava or water, lights dying) are data markers in its template: docs/DELVE_ROOMS.md.",
   "themes": [
     {
       "id": "archaion",
@@ -208,6 +208,124 @@
           "kinds": [
             "combat"
           ]
+        },
+        {
+          "id": "the_press",
+          "template": "groidcinematics:archaion/delve/the_press",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "sunken_nave",
+          "template": "groidcinematics:archaion/delve/sunken_nave",
+          "weight": 9,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "foundry",
+          "template": "groidcinematics:archaion/delve/foundry",
+          "weight": 9,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "hollow_choir",
+          "template": "groidcinematics:archaion/delve/hollow_choir",
+          "weight": 9,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush",
+            "curse"
+          ]
+        },
+        {
+          "id": "spear_gallery",
+          "template": "groidcinematics:archaion/delve/spear_gallery",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "orrery",
+          "template": "groidcinematics:archaion/delve/orrery",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "boon"
+          ]
+        },
+        {
+          "id": "sluice",
+          "template": "groidcinematics:archaion/delve/sluice",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "rail_depot",
+          "template": "groidcinematics:archaion/delve/rail_depot",
+          "weight": 9,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "lift_shaft",
+          "template": "groidcinematics:archaion/delve/lift_shaft",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "bell_tower",
+          "template": "groidcinematics:archaion/delve/bell_tower",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "rift",
+          "template": "groidcinematics:archaion/delve/rift",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "boiler_room",
+          "template": "groidcinematics:archaion/delve/boiler_room",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
         }
       ],
       "families": [
@@ -257,6 +375,254 @@
       "elites": [
         "groidcinematics:brave",
         "groidcinematics:deepslate_sentinel"
+      ]
+    },
+    {
+      "id": "asterion",
+      "name": "The Labyrinth of Asterion",
+      "start": "labyrinth_gate",
+      "guardian": "heart_of_the_maze",
+      "size": 9,
+      "seal": "groidcinematics:asterion_ancient_bricks",
+      "bars": "groidcinematics:asterion_mazesteel_bars",
+      "boss": "twilightforest:minoshroom",
+      "rooms": [
+        {
+          "id": "labyrinth_gate",
+          "template": "groidcinematics:asterion/delve/labyrinth_gate",
+          "weight": 0,
+          "max": 0
+        },
+        {
+          "id": "heart_of_the_maze",
+          "template": "groidcinematics:asterion/delve/heart_of_the_maze",
+          "weight": 0,
+          "max": 0
+        },
+        {
+          "id": "ossuary",
+          "template": "groidcinematics:asterion/delve/ossuary",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush",
+            "treasure"
+          ]
+        },
+        {
+          "id": "bone_climb",
+          "template": "groidcinematics:asterion/delve/bone_climb",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "puzzle_vault",
+          "template": "groidcinematics:asterion/delve/puzzle_vault",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "boon",
+            "rest",
+            "curse"
+          ]
+        },
+        {
+          "id": "brazier_crossing",
+          "template": "groidcinematics:asterion/delve/brazier_crossing",
+          "weight": 10,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "vine_crossing",
+          "template": "groidcinematics:asterion/delve/vine_crossing",
+          "weight": 10,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "rest"
+          ]
+        },
+        {
+          "id": "forge",
+          "template": "groidcinematics:asterion/delve/forge",
+          "weight": 9,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "gold_reserves",
+          "template": "groidcinematics:asterion/delve/gold_reserves",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "brazier_hall",
+          "template": "groidcinematics:asterion/delve/brazier_hall",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "fire_gauntlet",
+          "template": "groidcinematics:asterion/delve/fire_gauntlet",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "spewer_crypt",
+          "template": "groidcinematics:asterion/delve/spewer_crypt",
+          "weight": 9,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "amphitheatre",
+          "template": "groidcinematics:asterion/delve/amphitheatre",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "baths",
+          "template": "groidcinematics:asterion/delve/baths",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "rest"
+          ]
+        },
+        {
+          "id": "shale_quarry",
+          "template": "groidcinematics:asterion/delve/shale_quarry",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "rune_vault",
+          "template": "groidcinematics:asterion/delve/rune_vault",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "boon",
+            "curse"
+          ]
+        },
+        {
+          "id": "sanctuary",
+          "template": "groidcinematics:asterion/delve/sanctuary",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "boon",
+            "curse"
+          ]
+        }
+      ],
+      "families": [
+        {
+          "entity": "graveyard:ghoul",
+          "role": "melee",
+          "cost": 3,
+          "min": 0,
+          "weight": 12
+        },
+        {
+          "entity": "eeeabsmobs:immortal_skeleton",
+          "role": "melee",
+          "cost": 3,
+          "min": 0,
+          "weight": 10
+        },
+        {
+          "entity": "eeeabsmobs:immortal_archer",
+          "role": "ranged",
+          "cost": 3,
+          "min": 0,
+          "weight": 10
+        },
+        {
+          "entity": "graveyard:acolyte",
+          "role": "melee",
+          "cost": 3,
+          "min": 1,
+          "weight": 6
+        },
+        {
+          "entity": "eeeabsmobs:immortal_shaman",
+          "role": "support",
+          "cost": 4,
+          "min": 1,
+          "weight": 6
+        },
+        {
+          "entity": "graveyard:wraith",
+          "role": "flyer",
+          "cost": 3,
+          "min": 1,
+          "weight": 6
+        },
+        {
+          "entity": "graveyard:revenant",
+          "role": "skirmisher",
+          "cost": 5,
+          "min": 1,
+          "weight": 6
+        },
+        {
+          "entity": "twilightforest:minotaur",
+          "role": "brute",
+          "cost": 6,
+          "min": 2,
+          "weight": 5
+        },
+        {
+          "entity": "eeeabsmobs:immortal_knight",
+          "role": "brute",
+          "cost": 8,
+          "min": 3,
+          "weight": 4
+        }
+      ],
+      "elites": [
+        "twilightforest:minotaur",
+        "eeeabsmobs:immortal_warrior",
+        "eeeabsmobs:immortal_knight"
       ]
     }
   ]

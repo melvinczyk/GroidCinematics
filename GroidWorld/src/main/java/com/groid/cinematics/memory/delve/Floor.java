@@ -46,6 +46,8 @@ final class Floor {
         final Theme.Piece piece;
         final List<BlockPos> markers = new ArrayList<>(), low = new ArrayList<>(), high = new ArrayList<>();
         final List<List<BlockPos>> openings = new ArrayList<>();
+        /** The room's data markers: what it does while it is fought ({@link RoomEvents}). */
+        final List<RoomEvents.Mark> events = new ArrayList<>();
         BlockPos center;
         RoomKind kind = RoomKind.COMBAT;
         Reward reward = Reward.NONE;
@@ -118,11 +120,7 @@ final class Floor {
             StructurePlaceSettings set = new StructurePlaceSettings().setRotation(p.rot).setRotationPivot(BlockPos.ZERO).setIgnoreEntities(true);
             StructureTemplate t = tmpl.get(p.shape.id());
             t.placeInWorld(level, p.origin, p.origin, set, r, 2);
-            for (Block m : MARKERS)
-                for (StructureTemplate.StructureBlockInfo info : t.filterBlocks(p.origin, set, m)) {
-                    f.rooms.get(i).markers.add(info.pos());
-                    level.setBlock(info.pos(), Blocks.AIR.defaultBlockState(), 2);
-                }
+            f.marks(f.rooms.get(i), t, p.origin, set);
             List<BlockState> fin = finals.get(p.shape.id());
             for (int d = 0; d < fin.size(); d++) level.setBlock(p.door(d), fin.get(d), 2);
         }
@@ -156,13 +154,23 @@ final class Floor {
         f.rooms.add(c);
         StructurePlaceSettings set = new StructurePlaceSettings().setIgnoreEntities(true);
         t.placeInWorld(level, origin, origin, set, r, 2);
+        f.marks(c, t, origin, set);
+        for (int d = 0; d < conns.size(); d++) level.setBlock(at.door(d), Blocks.POLISHED_DEEPSLATE.defaultBlockState(), 2);
+        return f;
+    }
+
+    /** Takes a placed room's markers out of the world: where its mobs stand (coloured concrete) and its events (data structure blocks, their {@code base} put back). */
+    private void marks(Chamber c, StructureTemplate t, BlockPos origin, StructurePlaceSettings set) {
         for (Block m : MARKERS)
             for (StructureTemplate.StructureBlockInfo info : t.filterBlocks(origin, set, m)) {
                 c.markers.add(info.pos());
                 level.setBlock(info.pos(), Blocks.AIR.defaultBlockState(), 2);
             }
-        for (int d = 0; d < conns.size(); d++) level.setBlock(at.door(d), Blocks.POLISHED_DEEPSLATE.defaultBlockState(), 2);
-        return f;
+        for (StructureTemplate.StructureBlockInfo info : t.filterBlocks(origin, set, Blocks.STRUCTURE_BLOCK)) {
+            RoomEvents.Mark m = info.nbt() == null ? null : RoomEvents.parse(info.nbt().getString("metadata"), info.pos());
+            level.setBlock(info.pos(), m == null ? Blocks.AIR.defaultBlockState() : RoomEvents.state(m.s("base", "minecraft:air")), 2);
+            if (m != null) c.events.add(m);
+        }
     }
 
     private static BlockState parse(String spec) {
