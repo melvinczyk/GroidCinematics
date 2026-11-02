@@ -74,6 +74,7 @@ public final class HandMobs {
         com.groid.cinematics.added.abyssal.AbyssalBoot.init(modBus);                // the Abyssal Corrupter (ported, added/abyssal; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.devourer.DevourerBoot.init(modBus);              // the Devourer of Gods (ported, added/devourer; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.infinitygolem.InfinityGolemBoot.init(modBus);    // the Infinity Golem (ported, added/infinitygolem; docs/THIRD_PARTY.md)
+        com.groid.cinematics.added.soulslike.SoulsLikeBoot.init(modBus);            // the Nightlord and Melkor (ported, added/soulslike; docs/NOTICE-soulslike.txt)
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());
             e.put(CHARIOT.get(), com.groid.cinematics.openhand.caravan.CaravanChariot.attributes().build());

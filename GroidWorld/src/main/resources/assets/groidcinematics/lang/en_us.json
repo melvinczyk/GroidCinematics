@@ -1090,5 +1090,18 @@
   "entity.groidcinematics.infinity_golem_test_one": "Infinity Golem Fireball",
   "entity.groidcinematics.infinity_golem_shockwave": "Shockwave",
   "entity.groidcinematics.infinity_golem_magma_blast": "Magma Blast",
-  "attribute.groidcinematics.infinity_golem_action_state": "Action State"
+  "attribute.groidcinematics.infinity_golem_action_state": "Action State",
+  "entity.groidcinematics.melkor": "Melkor, Eraser of Time",
+  "entity.groidcinematics.melkor_clock": "Clock of Melkor",
+  "entity.groidcinematics.melkor_fire_pillar": "Fire Pillar",
+  "entity.groidcinematics.melkor_fire_wave": "Fire Wave",
+  "entity.groidcinematics.nightlord": "The Nightlord",
+  "item.groidcinematics.dark_moon_greatsword": "Dark Moon Greatsword",
+  "item.groidcinematics.dark_moon_greatsword.ability": "Right-Click: Summon Elemental Light Wave",
+  "item.groidcinematics.dark_moon_greatsword.charges": "Charges: %s of %s - %s second cooldown once spent",
+  "item.groidcinematics.mod_logo": "Souls Like Bosses",
+  "item.groidcinematics.nightlord_spawn_egg": "Nightlord Spawn Egg",
+  "itemGroup.groidcinematics.soulslike": "Souls Like Bosses",
+  "item.groidcinematics.spear_of_melkor": "Spear of Melkor",
+  "item.groidcinematics.melkor_spawn_egg": "Melkor Spawn Egg"
 }
