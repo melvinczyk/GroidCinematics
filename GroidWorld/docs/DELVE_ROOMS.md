@@ -5,8 +5,10 @@ The memory delve (`memory/delve/`) builds each floor from one room set in `data/
 - **The Ancient Keep** (Archaion): the ported keep rooms, plus rooms from `tools/make_keep_rooms.py` (structures in `structures/archaion/delve/`).
 - **The Labyrinth of Asterion**: Asterion's own catacomb and forge rooms, ported, plus new ones, all from `tools/make_asterion_rooms.py`
   (structures in `structures/asterion/delve/`; it reads the Asterion jar from a CurseForge instance, or `--jar`). Mobs are the pack's (The Graveyard,
-  Eeeab's immortals, Twilight Forest's minotaur); the last floor's boss is Twilight Forest's Minoshroom. Asterion's own Minotaur is not used: its AI is tied
-  to its arena at the world origin (`WorldGenerator.isInsideBossArena`, `clampBossArena`).
+  Eeeab's immortals, Twilight Forest's minotaur). The last floor ends with Asterion's own Minotaur, fought in its own arena: its AI is tied to the arena at a
+  level's origin, so `memory/delve/MinotaurBout` builds the arena round the Memory dimension's origin (that plot is never given to a run), brings the player in
+  by the south gate and, two seconds later (once the player's chunks hold it), wakes the Minotaur behind the north gate, whose chunks stay force-loaded for the
+  bout. One bout at a time; a second run reaching it meanwhile gets the memory boss. `-Pautoshot=delveboss -Pdelvetheme=asterion` goes straight to it.
 
 Both generators share the `Room` builder in `make_keep_rooms.py`. Run them from `GroidWorld/`; they write gzip without a timestamp, so rooms that did not
 change stay byte-identical.

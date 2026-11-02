@@ -385,7 +385,7 @@
       "size": 9,
       "seal": "groidcinematics:asterion_ancient_bricks",
       "bars": "groidcinematics:asterion_mazesteel_bars",
-      "boss": "twilightforest:minoshroom",
+      "boss": "groidcinematics:asterion_minotaur",
       "rooms": [
         {
           "id": "labyrinth_gate",

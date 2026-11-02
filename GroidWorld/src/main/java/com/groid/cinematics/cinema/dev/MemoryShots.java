@@ -156,6 +156,51 @@ final class MemoryShots {
         });
     }
 
+    /** A delve's boss straight away ({@code -Pautoshot=delveboss -Pdelvetheme=asterion}: the Minotaur in its arena): frames {@code dboss_<n>.png}, then the boss is
+     *  ended and the run must be won. */
+    static void planDelveBoss() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            p.getInventory().clearContent();
+            p.getInventory().setItem(0, new ItemStack(Items.NETHERITE_SWORD));
+            flag = false;
+            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            var d = MemoryRealm.delve(p);
+            check("the delve began", flag && d != null);
+            if (d != null) server(p, () -> d.bossNow(p));
+            return true;
+        });
+        for (int i = 0; i < 6; i++) {
+            final int n = i;
+            AutoShot.wait(i == 0 ? 120 : 80);
+            AutoShot.step((mc, p) -> {
+                var d = MemoryRealm.delve(p);
+                GroidCinematics.LOG.info("[memory-test] delve boss {} at {} {}", n, p.blockPosition(), d == null ? "-" : d.describe());
+                server(p, () -> {
+                    for (var e : p.serverLevel().getEntitiesOfClass(com.groid.cinematics.added.asterion.entity.MinotaurEntity.class, p.getBoundingBox().inflate(120)))
+                        GroidCinematics.LOG.info("[memory-test] minotaur at {} alive {} target {} hp {} phase {} ticking {} noai {} age {}", e.blockPosition(), e.isAlive(), e.getTarget() == null ? "-" : e.getTarget().getName().getString(), e.getHealth(), e.behaviorPhase(), p.serverLevel().isPositionEntityTicking(e.blockPosition()), e.isNoAi(), e.tickCount + " door " + e.doorEntryTicks());
+                });
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, String.format("dboss_%d.png", n), mc.getMainRenderTarget(), c -> {});
+                return true;
+            });
+        }
+        AutoShot.step((mc, p) -> {
+            var d = MemoryRealm.delve(p);
+            if (d != null) server(p, d::skip);
+            return true;
+        });
+        AutoShot.wait(140);
+        AutoShot.step((mc, p) -> {
+            check("the boss's death won the run (out of the delve)", MemoryRealm.delve(p) == null);
+            GroidCinematics.LOG.info("[memory-test] after the boss: at {} in {}", p.blockPosition(), p.level().dimension().location());
+            return true;
+        });
+    }
+
     /** The delve's own keep rooms, one at a time: {@code -Pautoshot=keeprooms}, frames {@code keep_<room>_a|b.png} (from the doorway, from up high). */
     static void planKeepRooms() {
         AutoShot.step((mc, p) -> {
