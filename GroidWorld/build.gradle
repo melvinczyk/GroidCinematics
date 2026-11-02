@@ -13,7 +13,7 @@ base { archivesName = 'groidworld' }
 apply from: rootProject.file('gradle/forge-common.gradle')
 
 // Groid World's mixin configs: src/main/resources/groidcinematics.<name>.mixins.json. No refmap is built, so a mixin on a vanilla class
-// names its members in SRG (m_/f_) with remap = false, alongside the dev name, and an aliased @Shadow field is private (0.159.1's crash).
+// names its members in SRG (m_/f_) with remap = false, alongside the dev name, and never aliases a @Shadow onto a non-private vanilla field (0.159.0-0.159.1's crash: use reflection).
 def groidMixins = ['groidcinematics.roaring.mixins.json', 'groidcinematics.caps.mixins.json', 'groidcinematics.titans.mixins.json', 'groidcinematics.dragon.mixins.json', 'groidcinematics.ydtwo.mixins.json', 'groidcinematics.legendary.mixins.json', 'groidcinematics.twilight.mixins.json', 'groidcinematics.view.mixins.json', 'groidcinematics.devourer.mixins.json']
 
 minecraft {
