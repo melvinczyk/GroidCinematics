@@ -71,6 +71,7 @@ public final class HandMobs {
         CALLED_THING = reg("called_thing", CalledThing::new, 1.4F, 4.0F, CalledThing::attributes, 1.3F, 1.3F);
         LORD = reg("lord_of_gehinnom", LordOfGehinnom::new, 2.0F, 4.9F, LordOfGehinnom::attributes, 1.5F, 1.8F);
         com.groid.cinematics.openhand.paimon.wop.WopBoot.init(modBus);              // Paimon (ported, openhand/paimon/wop; docs/PAIMON.md)
+        com.groid.cinematics.added.slopstrocity.SlopstrocityBoot.init(modBus);      // the Slopstrocity (ported from NeoForge 1.21.1, added/slopstrocity; docs/THIRD_PARTY.md)
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());
             e.put(CHARIOT.get(), com.groid.cinematics.openhand.caravan.CaravanChariot.attributes().build());
