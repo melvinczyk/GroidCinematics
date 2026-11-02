@@ -134,3 +134,15 @@ Mixed together by seed, so the same room is never the same.
 3. The Spiral, so there is a repeatable mode.
 4. Frontier: Cairns, Hollow mobs, Remembrance Stones.
 5. The Self, the Mind Tree (the Insights), then the Convergence.
+
+## TODO: the null mobs (ported, not yet built into the world)
+
+The Latcher, the Winged and the Whettled (Saint's Dragons' Draconian Swarm, `added/saintsdragons`) fit the Roaring Knight's style and are meant to be the
+**null mobs**: after Azazel is killed, random cracks open in the world and they come through. **None of this is implemented yet.** Today they are only
+registered, rendered and able to fight; they appear only by `/groid null summon`.
+
+Still to design and build:
+- the cracks (where, how often, what they look like, whether they close), gated on `OpenHand.azazelDead`;
+- spawning: which mob, how many per crack, waves, caps per player and per chunk, despawn rules;
+- what killing them gives (loot, a material, progress towards a tier), and whether they scale with Heat or distance;
+- any lore for them (none written: read lore/GROID_LORE_BIBLE.md first and ask the owner).

@@ -20,3 +20,14 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   `/groid devourer ...`.
 - **The Abyssal Corrupter** by EdDYON (1.0.0; model by Black Star Glitters): `added/abyssal`, the summoning altar (no recipe) and its ritual site.
   `/groid abyssal test ...` (creative).
+- **Stellaria** by Keko (MIT, Fabric 1.21.1, 2.0.2, backported): `added/stellaria`, Zregos and Einfarbig with their minions and projectiles only. One table
+  (`client/StellariaRenderers`) draws every body instead of their 57 renderer and model classes; their Veil shaders, lights, skies (131 MB of sky images),
+  screen effects and particles are not ported, and their lasers, which the client measured, are measured by the server. `/groid stellaria zregos|einfarbig|cleanup`.
+- **Anka Mobs** by Lenf, shuixingshow, maple_leaf (2.1, All Rights Reserved, with permission): the Ancient Wraith and his Soul Skeletons, in
+  `compat/vzling/wraith` (built on vzling, loaded only with it). No altar, tokens, treasure chest, music, black hole shader or squash mixins. `/groid wraith summon|cleanup`.
+
+## Ported mobs
+
+- **Saint's Dragons** by Leon Saint (MIT, 0.9.88): the Draconian Swarm (Latcher, Winged, Whettled) only, in `added/saintsdragons`, as the post-Azazel null mobs.
+  Their async dragon pathfinder is replaced by the vanilla flying path; no Nucleus, armour, config. **TODO (post-Azazel): no spawns yet** (docs/proposals/POST_AZAZEL.md).
+  `/groid null summon latcher|winged|whettled [count]|cleanup`.
