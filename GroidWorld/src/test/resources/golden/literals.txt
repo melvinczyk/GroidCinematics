@@ -1204,7 +1204,7 @@
 1	.part
 4	.passive
 1	.pdb
-129	.png
+130	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1544,6 +1544,7 @@
 1	:guardian_spark_3
 1	:guardian_spark_4
 2	:infrared_ray.target_lock
+1	:textures/models/armor/
 2	;
 7	; 
 1	; epoch 

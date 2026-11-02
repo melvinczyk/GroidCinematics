@@ -61,6 +61,12 @@ public class GroidArmorItem extends ArmorItem implements GeoItem {
         });
     }
 
+    /** Renderers that skip the GeckoLib model (other mods' armor layers) ask for vanilla's {@code <set>_layer_N.png}, which no set has: give them the set's own sheet. */
+    @Override
+    public String getArmorTexture(ItemStack stack, net.minecraft.world.entity.Entity entity, EquipmentSlot slot, String type) {
+        return com.groid.cinematics.GroidCinematics.MOD_ID + ":textures/models/armor/" + set.id() + ".png";
+    }
+
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "idle", 3, state -> {

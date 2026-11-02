@@ -32,7 +32,7 @@ Health is the Roaring Knight's (700), not the Kaizo Knight's 3000.
 - `KaizoController`: the tick (queue, change, Ultra, parry, damage rules); `KaizoCombat`: the attacks and projectile rules (ported from bielgg's `KaizoRoaringCombat`).
 - `KaizoPhase`: state helpers read by the mixins; `KaizoSync`: the one channel that tells clients the phase, attack and change progress.
 - `mixin/`: the Roaring mod's tick, attack manager, music, boss bar, and its projectile procedures (blade, crystal, prism, bullet, slashes, star crystal),
-  each acting only on a second-phase Knight's own. Config: `groidcinematics.mixins.json` (skipped without the Roaring mod: `KaizoMixinPlugin`).
+  each acting only on a second-phase Knight's own. Config: `groidcinematics.roaring.mixins.json` (skipped without the Roaring mod: `KaizoMixinPlugin`).
 - `client/`: `KaizoClient` (state, music, Nova), `KaizoLayers` (blue glow, rainbow trail, Rapid Cut doubles; the renderer is `RoaringCineRenderer`), `KaizoBossBar`.
 - Config `kaizo` (cinematics.toml) turns the phase off. Dev: `/groid roaring health <percent>`, `./gradlew runClient -Pautoshot=roaringkaizo`.
 - The assets are bielgg_spells' (textures under `assets/roaring/textures/entities` so the Roaring mod's renderers find them by name).
