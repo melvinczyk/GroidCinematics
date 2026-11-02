@@ -131,3 +131,23 @@ Rooms are no longer an open box. `Blueprint` is a heightmap (floor height or cha
 Hazards (`Hazard`, all telegraphed, all hurting mobs too): floor **traps** that light then strike, a **sweeper** beam to jump, **lanes** of fire across the room, a quadrant that **pulses**, **crumbling** planks.
 A theme (`themes.json`) lists its layouts, what fills its chasms, its trap kind and its hazards. Falling out of a room costs a quarter of your health and puts you back at the entry; mobs knocked in die.
 Next: NBT set-pieces from the ported Archaion, Asterion and Melkor structures as hand-built rooms (the loader needs spawn cells read from the template), more layouts, enemy-side room events.
+
+## 13. Floors of authored rooms (0.157.0): roam, clear, choose
+
+Decided 2026-11-02 (the code-built rooms of §11-12 were bland boxes; they and their hazards are gone): a floor is many **authored rooms joined door to door** and roamed freely,
+after Wesley's Roguelike Dungeons, lrdynamicdungeon and the Ancient Keep itself.
+- **Layout** (`Layout`, `LayoutTest`): a room set's start room goes down, its guardian room on the start's `main_path` doorway, then rooms grow from open doorways (jigsaw to jigsaw, any
+  rotation, up and down doorways join levels) until the floor has its size, never overlapping, inside the plot. Spare doorways are walled up with the set's `seal`.
+- **Floor** (`Floor`): places the templates, turns jigsaws into their final blocks, reads Archaion's coloured-concrete markers as authored spawn spots, and walks every room from its
+  doorways (steps, drops, ladders) for ground and high ground to spawn on.
+- **The run** (`Delve`): walk into a fight room and its doorways are barred (`reinforced_bars`) until its waves are dead; quiet rooms (shrine, altar, rest, treasure) wait for you. Signs over
+  every doorway show what is beyond (kind, reward, mutator). When every fight room is cleared, the start room's gate to the guardian opens; beat it, take a boon, then choose the way down
+  on pedestals: **the stair** (plain), **the perilous way** (a mutator on every fight, a treasure room, double Fragments), sometimes **the long way round** (+3 rooms). Floor 3 ends with
+  the set's boss (the Archaion keep: the Last of Deepslate) or the orb tier's memory boss.
+- **Plan** (`Plan`, `PlanTest`): per floor a shrine and a rest (dead ends first), sometimes an altar and a treasure room, elites away from the entrance from floor 2 on, now and then an ambush.
+- **The Archaion keep set** (`themes.json`): the ported keep rooms plus six new ones in its style, made by `tools/make_keep_rooms.py` into `structures/archaion/delve/`: the **Crucible**
+  (a lava pool under a grated cross and a hanging cage, raised hearths for shooters), the **Cell Block** (barred cells, some torn open, a grated gallery above), the **Cistern** (a water
+  shaft with a ramp spiralling up to a second level), the **Sentinel Gallery** (alcoves of dormant figures, a dais), the **Echo Vault** (treasure, a stepped dais in sculk), the
+  **Broken Bridge** (a chasm crossed by a bridge with gaps to jump). Mobs: Slated, Wight, Haunter, Grimoray, Brave, Deepslate Sentinel; elites Brave and Sentinel.
+Dev: `-Pautoshot=delve` plays a whole run; `-Pautoshot=keeprooms` photographs each new room alone (`keep_<room>_a|b.png`).
+Next: more room sets in the same way (Asterion's catacombs and forge), Archaion's teleporters as shortcuts between cleared rooms, a floor map.

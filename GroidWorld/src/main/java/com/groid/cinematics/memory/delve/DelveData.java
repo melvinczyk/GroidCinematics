@@ -6,7 +6,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.groid.cinematics.GroidCinematics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.io.InputStreamReader;
@@ -49,40 +48,26 @@ final class DelveData {
                 ResourceLocation id = new ResourceLocation(f.getAsString());
                 if (ForgeRegistries.ENTITY_TYPES.containsKey(id)) elites.add(id);
             }
-            if (fam.isEmpty() || elites.isEmpty()) continue;
-            themes.add(new Theme(o.get("id").getAsString(), o.get("name").getAsString(), blocks(o.getAsJsonArray("floor")), blocks(o.getAsJsonArray("wall")),
-                    blocks(o.getAsJsonArray("pillar")), blocks(o.getAsJsonArray("ceiling")), block(o.get("light").getAsString()), block(o.get("accent").getAsString()),
-                    blocks(o.getAsJsonArray("props")), fam, elites, layouts(o.getAsJsonArray("layouts")), o.get("hole").getAsString(),
-                    Hazard.Kind.valueOf(o.get("trap").getAsString().toUpperCase(Locale.ROOT)), strings(o.getAsJsonArray("hazards")), block(o.get("tile").getAsString()),
-                    block(o.get("warn").getAsString()), block(o.get("crumble").getAsString()), block(o.get("slick").getAsString())));
+            List<Theme.Piece> pieces = new ArrayList<>();
+            for (JsonElement f : o.getAsJsonArray("rooms")) {
+                JsonObject x = f.getAsJsonObject();
+                List<RoomKind> kinds = new ArrayList<>();
+                if (x.has("kinds")) for (String k : strings(x.getAsJsonArray("kinds"))) kinds.add(RoomKind.valueOf(k.toUpperCase(Locale.ROOT)));
+                pieces.add(new Theme.Piece(x.get("id").getAsString(), new ResourceLocation(x.get("template").getAsString()), x.has("weight") ? x.get("weight").getAsInt() : 10,
+                        x.has("max") ? x.get("max").getAsInt() : 1, kinds));
+            }
+            ResourceLocation boss = o.has("boss") ? new ResourceLocation(o.get("boss").getAsString()) : null;
+            if (boss != null && !ForgeRegistries.ENTITY_TYPES.containsKey(boss)) boss = null;
+            if (fam.isEmpty() || elites.isEmpty() || pieces.isEmpty()) continue;
+            themes.add(new Theme(o.get("id").getAsString(), o.get("name").getAsString(), pieces, o.get("start").getAsString(), o.get("guardian").getAsString(),
+                    o.get("size").getAsInt(), fam, elites, boss, new ResourceLocation(o.get("seal").getAsString()), new ResourceLocation(o.get("bars").getAsString())));
         }
         return themes;
-    }
-
-    private static List<Blueprint.Layout> layouts(JsonArray a) {
-        List<Blueprint.Layout> out = new ArrayList<>();
-        for (JsonElement e : a) out.add(Blueprint.Layout.valueOf(e.getAsString().toUpperCase(Locale.ROOT)));
-        return out;
     }
 
     private static List<String> strings(JsonArray a) {
         List<String> out = new ArrayList<>();
         for (JsonElement e : a) out.add(e.getAsString());
-        return out;
-    }
-
-    private static Block block(String id) {
-        Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(id));
-        if (b == null || !ForgeRegistries.BLOCKS.containsKey(new ResourceLocation(id))) {
-            GroidCinematics.LOG.warn("[delve] block {} is not installed; stone bricks instead", id);
-            return net.minecraft.world.level.block.Blocks.STONE_BRICKS;
-        }
-        return b;
-    }
-
-    private static List<Block> blocks(JsonArray a) {
-        List<Block> out = new ArrayList<>();
-        for (JsonElement e : a) out.add(block(e.getAsString()));
         return out;
     }
 

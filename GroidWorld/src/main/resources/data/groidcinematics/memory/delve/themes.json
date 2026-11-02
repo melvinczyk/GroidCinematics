@@ -1,475 +1,263 @@
 {
-  "_comment": "A theme is a skin and a mob table. floor/wall/pillar/ceiling/light/accent/props are block ids (repeat an id to weight it). families: role, cost (threat budget), min (first depth it appears), weight. elites: picked as the room's elite or a floor guardian. A new theme is one more entry here; entity ids that are not installed are skipped. layouts: the room shapes this theme uses (colonnade, colosseum, chasm, nave, yard, ziggurat, gauntlet, archipelago, rink). hole: what fills a chasm (lava, water, void). trap: spike, fire, frost or surge, the kind of floor trap and hazard effect. hazards: which live hazards it may use (trap, sweeper, lane, pulse; crumbling floor comes with its layouts). tile/warn/crumble/slick: blocks for trap tiles, hazard warnings, crumbling planks and ice.",
+  "_comment": "A room set: authored rooms joined into floors (memory/delve/Layout), and the mobs that live there. rooms: id, template (a structure; its jigsaw blocks are the doorways, Archaion's coloured concrete marks where its Archaics stand), weight, max (per floor), kinds (what the room may be: combat, ambush, elite, boon (shrine), curse (altar), rest, treasure). start: the room a floor begins in; its doorway whose jigsaw pool is a main_path leads to guardian, the room the floor ends in. size: rooms a floor grows to besides those two. seal: what closes an unused doorway; bars: what locks a room while it is fought. families: role, cost (threat budget), min (first floor depth it appears), weight. elites: elites and floor guardians. boss: the last floor's boss (else the orb tier's memory boss). Entity ids that are not installed are skipped.",
   "themes": [
     {
-      "id": "catacomb",
-      "name": "The Catacombs",
-      "floor": [
-        "minecraft:stone_bricks",
-        "minecraft:stone_bricks",
-        "minecraft:stone_bricks",
-        "minecraft:cracked_stone_bricks",
-        "minecraft:mossy_stone_bricks",
-        "minecraft:cobblestone"
-      ],
-      "wall": [
-        "minecraft:deepslate_bricks",
-        "minecraft:deepslate_bricks",
-        "minecraft:cracked_deepslate_bricks",
-        "minecraft:deepslate_tiles"
-      ],
-      "pillar": [
-        "minecraft:polished_deepslate"
-      ],
-      "ceiling": [
-        "minecraft:deepslate_bricks"
-      ],
-      "light": "minecraft:pearlescent_froglight",
-      "accent": "minecraft:chiseled_stone_bricks",
-      "props": [
-        "minecraft:cobweb",
-        "minecraft:bone_block",
-        "minecraft:candle",
-        "minecraft:skeleton_skull",
-        "minecraft:cobweb"
-      ],
-      "families": [
+      "id": "archaion",
+      "name": "The Ancient Keep",
+      "start": "arena_hall",
+      "guardian": "arena",
+      "size": 9,
+      "seal": "groidcinematics:reinforced_deepslate_bricks",
+      "bars": "groidcinematics:reinforced_bars",
+      "boss": "groidcinematics:last_of_deepslate",
+      "rooms": [
         {
-          "entity": "minecraft:zombie",
-          "role": "melee",
-          "cost": 2,
-          "min": 0,
-          "weight": 10
+          "id": "arena_hall",
+          "template": "groidcinematics:archaion/ancient_keep/arena_hall",
+          "weight": 0,
+          "max": 0
         },
         {
-          "entity": "minecraft:skeleton",
-          "role": "ranged",
-          "cost": 3,
-          "min": 0,
-          "weight": 10
+          "id": "arena",
+          "template": "groidcinematics:archaion/ancient_keep/arena",
+          "weight": 0,
+          "max": 0
         },
         {
-          "entity": "minecraft:cave_spider",
-          "role": "skirmisher",
-          "cost": 1,
-          "min": 0,
-          "weight": 8
+          "id": "sentinel_crossroad",
+          "template": "groidcinematics:archaion/ancient_keep/sentinel_crossroad",
+          "weight": 12,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush"
+          ]
         },
         {
-          "entity": "minecraft:husk",
-          "role": "melee",
-          "cost": 2,
-          "min": 2,
-          "weight": 6
+          "id": "sentinel_barracks",
+          "template": "groidcinematics:archaion/ancient_keep/sentinel_barracks",
+          "weight": 12,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
         },
         {
-          "entity": "minecraft:stray",
-          "role": "ranged",
-          "cost": 3,
-          "min": 1,
-          "weight": 6
+          "id": "tram_station",
+          "template": "groidcinematics:archaion/ancient_keep/tram_station",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
         },
         {
-          "entity": "minecraft:spider",
-          "role": "skirmisher",
-          "cost": 2,
-          "min": 1,
-          "weight": 6
+          "id": "tram_station_2",
+          "template": "groidcinematics:archaion/ancient_keep/tram_station_2",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
         },
         {
-          "entity": "minecraft:vex",
-          "role": "flyer",
-          "cost": 3,
-          "min": 2,
-          "weight": 4
+          "id": "map_room",
+          "template": "groidcinematics:archaion/ancient_keep/map_room",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "boon",
+            "curse",
+            "rest"
+          ]
         },
         {
-          "entity": "minecraft:witch",
-          "role": "support",
-          "cost": 4,
-          "min": 2,
-          "weight": 3
+          "id": "map_room_x",
+          "template": "groidcinematics:archaion/ancient_keep/map_room_x",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "boon",
+            "curse",
+            "rest"
+          ]
         },
         {
-          "entity": "minecraft:wither_skeleton",
-          "role": "brute",
-          "cost": 5,
-          "min": 3,
-          "weight": 5
+          "id": "water_room",
+          "template": "groidcinematics:archaion/ancient_keep/water_room",
+          "weight": 9,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "ancient_library",
+          "template": "groidcinematics:archaion/ancient_keep/ancient_library",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "boon"
+          ]
+        },
+        {
+          "id": "room_up",
+          "template": "groidcinematics:archaion/ancient_keep/room_up",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "room_down",
+          "template": "groidcinematics:archaion/ancient_keep/room_down",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "room_down_2",
+          "template": "groidcinematics:archaion/ancient_keep/room_down_2",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "storage_room",
+          "template": "groidcinematics:archaion/ancient_keep/storage_room",
+          "weight": 8,
+          "max": 2,
+          "kinds": [
+            "treasure",
+            "rest",
+            "boon",
+            "curse"
+          ]
+        },
+        {
+          "id": "crucible",
+          "template": "groidcinematics:archaion/delve/crucible",
+          "weight": 11,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "prison_block",
+          "template": "groidcinematics:archaion/delve/prison_block",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "cistern",
+          "template": "groidcinematics:archaion/delve/cistern",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "sentinel_gallery",
+          "template": "groidcinematics:archaion/delve/sentinel_gallery",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush"
+          ]
+        },
+        {
+          "id": "echo_vault",
+          "template": "groidcinematics:archaion/delve/echo_vault",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "boon",
+            "rest",
+            "curse"
+          ]
+        },
+        {
+          "id": "broken_bridge",
+          "template": "groidcinematics:archaion/delve/broken_bridge",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
         }
       ],
-      "elites": [
-        "minecraft:wither_skeleton",
-        "minecraft:vindicator",
-        "minecraft:evoker"
-      ],
-      "layouts": [
-        "colonnade",
-        "colosseum",
-        "nave",
-        "yard",
-        "gauntlet",
-        "ziggurat",
-        "chasm"
-      ],
-      "hole": "void",
-      "trap": "spike",
-      "hazards": [
-        "trap",
-        "sweeper",
-        "lane",
-        "pulse"
-      ],
-      "tile": "minecraft:smooth_stone",
-      "warn": "minecraft:redstone_block",
-      "crumble": "minecraft:sandstone",
-      "slick": "minecraft:polished_diorite"
-    },
-    {
-      "id": "frozen",
-      "name": "The Frozen Vaults",
-      "floor": [
-        "minecraft:packed_ice",
-        "minecraft:packed_ice",
-        "minecraft:snow_block",
-        "minecraft:blue_ice",
-        "minecraft:stone_bricks"
-      ],
-      "wall": [
-        "minecraft:packed_ice",
-        "minecraft:snow_block",
-        "minecraft:calcite",
-        "minecraft:packed_ice"
-      ],
-      "pillar": [
-        "minecraft:blue_ice"
-      ],
-      "ceiling": [
-        "minecraft:packed_ice"
-      ],
-      "light": "minecraft:sea_lantern",
-      "accent": "minecraft:blue_ice",
-      "props": [
-        "minecraft:snow_block",
-        "minecraft:ice",
-        "minecraft:white_candle",
-        "minecraft:snow_block"
-      ],
       "families": [
         {
-          "entity": "minecraft:stray",
-          "role": "ranged",
+          "entity": "groidcinematics:slated",
+          "role": "melee",
           "cost": 3,
           "min": 0,
           "weight": 12
         },
         {
-          "entity": "minecraft:zombie",
-          "role": "melee",
-          "cost": 2,
-          "min": 0,
-          "weight": 8
-        },
-        {
-          "entity": "minecraft:cave_spider",
-          "role": "skirmisher",
-          "cost": 1,
-          "min": 0,
-          "weight": 6
-        },
-        {
-          "entity": "minecraft:husk",
-          "role": "melee",
-          "cost": 2,
-          "min": 1,
-          "weight": 6
-        },
-        {
-          "entity": "minecraft:polar_bear",
-          "role": "brute",
-          "cost": 5,
-          "min": 2,
-          "weight": 5
-        },
-        {
-          "entity": "minecraft:vex",
-          "role": "flyer",
+          "entity": "groidcinematics:wight",
+          "role": "ranged",
           "cost": 3,
-          "min": 2,
-          "weight": 4
+          "min": 0,
+          "weight": 10
         },
         {
-          "entity": "minecraft:witch",
+          "entity": "groidcinematics:haunter",
           "role": "support",
-          "cost": 4,
-          "min": 3,
-          "weight": 3
-        },
-        {
-          "entity": "minecraft:skeleton",
-          "role": "ranged",
-          "cost": 3,
-          "min": 1,
-          "weight": 5
-        }
-      ],
-      "elites": [
-        "minecraft:polar_bear",
-        "minecraft:vindicator",
-        "minecraft:evoker"
-      ],
-      "layouts": [
-        "rink",
-        "colonnade",
-        "archipelago",
-        "ziggurat",
-        "yard",
-        "colosseum",
-        "chasm"
-      ],
-      "hole": "void",
-      "trap": "frost",
-      "hazards": [
-        "trap",
-        "lane",
-        "pulse",
-        "sweeper"
-      ],
-      "tile": "minecraft:light_blue_concrete",
-      "warn": "minecraft:sea_lantern",
-      "crumble": "minecraft:ice",
-      "slick": "minecraft:blue_ice"
-    },
-    {
-      "id": "sunken",
-      "name": "The Sunken Temple",
-      "floor": [
-        "minecraft:prismarine_bricks",
-        "minecraft:prismarine_bricks",
-        "minecraft:prismarine",
-        "minecraft:dark_prismarine"
-      ],
-      "wall": [
-        "minecraft:prismarine_bricks",
-        "minecraft:dark_prismarine",
-        "minecraft:prismarine"
-      ],
-      "pillar": [
-        "minecraft:dark_prismarine"
-      ],
-      "ceiling": [
-        "minecraft:dark_prismarine"
-      ],
-      "light": "minecraft:sea_lantern",
-      "accent": "minecraft:sea_lantern",
-      "props": [
-        "minecraft:sea_pickle",
-        "minecraft:tube_coral_block",
-        "minecraft:brain_coral_block",
-        "minecraft:horn_coral_block",
-        "minecraft:prismarine_brick_slab"
-      ],
-      "families": [
-        {
-          "entity": "minecraft:drowned",
-          "role": "melee",
-          "cost": 2,
-          "min": 0,
-          "weight": 12
-        },
-        {
-          "entity": "minecraft:zombie",
-          "role": "melee",
-          "cost": 2,
-          "min": 0,
-          "weight": 4
-        },
-        {
-          "entity": "minecraft:skeleton",
-          "role": "ranged",
           "cost": 3,
           "min": 0,
           "weight": 6
         },
         {
-          "entity": "minecraft:cave_spider",
-          "role": "skirmisher",
-          "cost": 1,
-          "min": 1,
-          "weight": 5
-        },
-        {
-          "entity": "minecraft:vex",
+          "entity": "groidcinematics:grimoray",
           "role": "flyer",
           "cost": 3,
           "min": 1,
-          "weight": 5
-        },
-        {
-          "entity": "minecraft:witch",
-          "role": "support",
-          "cost": 4,
-          "min": 2,
-          "weight": 4
-        },
-        {
-          "entity": "minecraft:pillager",
-          "role": "ranged",
-          "cost": 3,
-          "min": 2,
-          "weight": 5
-        },
-        {
-          "entity": "minecraft:vindicator",
-          "role": "brute",
-          "cost": 5,
-          "min": 3,
-          "weight": 5
-        }
-      ],
-      "elites": [
-        "minecraft:drowned",
-        "minecraft:vindicator",
-        "minecraft:evoker"
-      ],
-      "layouts": [
-        "colosseum",
-        "chasm",
-        "archipelago",
-        "gauntlet",
-        "nave",
-        "colonnade",
-        "yard"
-      ],
-      "hole": "water",
-      "trap": "surge",
-      "hazards": [
-        "trap",
-        "lane",
-        "pulse",
-        "sweeper"
-      ],
-      "tile": "minecraft:cyan_concrete",
-      "warn": "minecraft:glowstone",
-      "crumble": "minecraft:cut_sandstone",
-      "slick": "minecraft:prismarine"
-    },
-    {
-      "id": "forge",
-      "name": "The Ashen Forge",
-      "floor": [
-        "minecraft:blackstone",
-        "minecraft:blackstone",
-        "minecraft:blackstone",
-        "minecraft:polished_blackstone_bricks",
-        "minecraft:polished_blackstone_bricks",
-        "minecraft:basalt",
-        "minecraft:blackstone",
-        "minecraft:polished_blackstone_bricks",
-        "minecraft:basalt",
-        "minecraft:blackstone",
-        "minecraft:polished_blackstone_bricks",
-        "minecraft:blackstone",
-        "minecraft:magma_block"
-      ],
-      "wall": [
-        "minecraft:nether_bricks",
-        "minecraft:red_nether_bricks",
-        "minecraft:blackstone",
-        "minecraft:nether_bricks"
-      ],
-      "pillar": [
-        "minecraft:polished_blackstone_bricks"
-      ],
-      "ceiling": [
-        "minecraft:nether_bricks"
-      ],
-      "light": "minecraft:shroomlight",
-      "accent": "minecraft:gilded_blackstone",
-      "props": [
-        "minecraft:nether_brick_fence",
-        "minecraft:magma_block",
-        "minecraft:soul_sand",
-        "minecraft:blackstone_wall"
-      ],
-      "families": [
-        {
-          "entity": "minecraft:zombified_piglin",
-          "role": "melee",
-          "cost": 2,
-          "min": 0,
-          "weight": 9
-        },
-        {
-          "entity": "minecraft:skeleton",
-          "role": "ranged",
-          "cost": 3,
-          "min": 0,
-          "weight": 8
-        },
-        {
-          "entity": "minecraft:magma_cube",
-          "role": "skirmisher",
-          "cost": 3,
-          "min": 0,
           "weight": 6
         },
         {
-          "entity": "minecraft:blaze",
-          "role": "flyer",
-          "cost": 4,
+          "entity": "groidcinematics:brave",
+          "role": "skirmisher",
+          "cost": 5,
           "min": 1,
           "weight": 6
         },
         {
-          "entity": "minecraft:wither_skeleton",
+          "entity": "groidcinematics:deepslate_sentinel",
           "role": "brute",
-          "cost": 5,
-          "min": 2,
-          "weight": 7
-        },
-        {
-          "entity": "minecraft:piglin_brute",
-          "role": "brute",
-          "cost": 5,
-          "min": 3,
-          "weight": 5
-        },
-        {
-          "entity": "minecraft:hoglin",
-          "role": "brute",
-          "cost": 5,
+          "cost": 8,
           "min": 3,
           "weight": 4
         }
       ],
       "elites": [
-        "minecraft:piglin_brute",
-        "minecraft:wither_skeleton",
-        "minecraft:hoglin",
-        "minecraft:blaze"
-      ],
-      "layouts": [
-        "chasm",
-        "archipelago",
-        "ziggurat",
-        "gauntlet",
-        "colonnade",
-        "colosseum",
-        "yard"
-      ],
-      "hole": "lava",
-      "trap": "fire",
-      "hazards": [
-        "trap",
-        "sweeper",
-        "lane",
-        "pulse"
-      ],
-      "tile": "minecraft:orange_terracotta",
-      "warn": "minecraft:magma_block",
-      "crumble": "minecraft:netherrack",
-      "slick": "minecraft:polished_blackstone"
+        "groidcinematics:brave",
+        "groidcinematics:deepslate_sentinel"
+      ]
     }
   ]
 }

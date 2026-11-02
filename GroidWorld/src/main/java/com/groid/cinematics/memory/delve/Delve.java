@@ -20,7 +20,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.ArrayDeque;
@@ -36,19 +38,21 @@ import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
 /**
- * A delve (docs/proposals/MEMORY_DUNGEONS.md): three floors of six rooms in three themes, a door chosen after every room, a build of boons and curses,
- * ending in a memory boss. One room is built at a time in the run's plot. {@link MemoryRealm} owns the run (journal, plot, time limit) and calls
- * {@link #tick} until it answers {@link Result#WON} or {@link Result#LOST}.
+ * A delve (docs/proposals/MEMORY_DUNGEONS.md §13): three floors of authored rooms, roamed freely. A fight room bars its doorways when you walk in and opens them
+ * when its last foe falls; quiet rooms (shrine, altar, rest, treasure) wait for you. When every fight room on a floor is cleared the way to its guardian opens;
+ * beat it, take a boon, choose the way down. The last floor ends in a boss. {@link MemoryRealm} owns the run (journal, plot, time limit) and calls {@link #tick}
+ * until it answers {@link Result#WON} or {@link Result#LOST}.
  */
 public final class Delve {
     public enum Result { WON, LOST }
 
-    private enum State { WAIT, FIGHT, PICK, DOORS, BOSS }
+    private enum State { ROAM, FIGHT, BOSS }
 
-    private record Ped(BlockPos pos, Entity label, BooleanSupplier pick) {}
+    /** A pedestal: stand on it to choose. {@code group}: the pedestals that go away together. */
+    private record Ped(int group, BlockPos pos, Entity label, BooleanSupplier pick, BlockState under) {}
 
     private static final Map<UUID, Delve> ACTIVE = new HashMap<>();
-    private static final int FIGHT_DELAY = 40;
+    private static final int FIGHT_DELAY = 30;
 
     private final ServerLevel level;
     private final BlockPos o;
@@ -56,23 +60,20 @@ public final class Delve {
     private final boolean unquiet;
     private final RandomSource rnd;
     private final UUID player;
-    private final List<Theme> themes = new ArrayList<>();
-    private final Plan plan;
+    private final Theme theme;
     private final Director director = new Director();
     private final Build build = new Build();
     private final Set<UUID> mobs = new HashSet<>();
     private final Deque<List<Director.Spawn>> waves = new ArrayDeque<>();
     private final List<Ped> peds = new ArrayList<>();
     private final List<Entity> labels = new ArrayList<>();
+    private final Map<Integer, List<Entity>> signs = new HashMap<>();
 
-    private int floor, roomIdx, fragments, age, hold, wait, rerolls, pedCooldown;
-    private State state = State.WAIT;
-    private Plan.Offer cur;
-    private List<Plan.Offer> offers = List.of();
-    private Room room;
-    private Blueprint.Layout lastLayout;
-    private List<Hazard> hazards = List.of();
-    private Hazard.Ctx hctx;
+    private int floorNo, clearedHere, fragments, age, hold, wait, rerolls, pedCooldown, groups;
+    private State state = State.ROAM;
+    private Plan.Route route = Plan.FIRST;
+    private Floor floor;
+    private Floor.Chamber fighting, last;
     private UUID boss;
     private int bossGone;
     private boolean ended;
@@ -84,10 +85,8 @@ public final class Delve {
         this.unquiet = unquiet;
         this.rnd = rnd;
         this.player = player;
-        this.plan = new Plan(rnd);
-        List<Theme> all = new ArrayList<>(DelveData.themes());
-        Collections.shuffle(all, new java.util.Random(rnd.nextLong()));
-        for (int i = 0; i < Plan.FLOORS && !all.isEmpty(); i++) themes.add(all.get(i % all.size()));
+        List<Theme> all = DelveData.themes();
+        this.theme = all.isEmpty() ? null : all.get(rnd.nextInt(all.size()));
         ACTIVE.put(player, this);
     }
 
@@ -102,19 +101,75 @@ public final class Delve {
 
     // ---- starting and ending ----
 
-    /** Builds the first room and puts {@code p} in it. */
+    /** Builds the first floor and puts {@code p} at its entrance. */
     public void start(ServerPlayer p) {
-        if (themes.isEmpty()) throw new IllegalStateException("no delve theme is installed");
-        enter(p, plan.offers(0, 0).get(0), true);
+        if (theme == null) throw new IllegalStateException("no delve room set is installed");
+        descend(p);
     }
 
     /** Takes the run's effects off the player and clears the plot. */
     public void clear(@Nullable ServerPlayer p) {
         ACTIVE.remove(player);
         if (p != null) build.strip(p);
-        endHazards();
-        if (room != null) room.clear(level);
-        room = null;
+        clearLabels();
+        if (floor != null) floor.clear();
+        floor = null;
+    }
+
+    /** Builds floor {@code floorNo} along {@link #route} and puts {@code p} in its entrance. */
+    private void descend(ServerPlayer p) {
+        clearLabels();
+        if (floor != null) floor.clear();
+        int size = theme.rooms() + route.extra() + floorNo;
+        floor = Floor.build(level, theme, o, size, rnd);
+        if (floor == null) throw new IllegalStateException("the floor could not be laid out");
+        plan();
+        clearedHere = 0;
+        fighting = null;
+        state = State.ROAM;
+        floor.gate(false);
+        Floor.Chamber s = floor.rooms.get(0);
+        s.visited = s.cleared = true;
+        last = s;
+        for (Floor.Chamber c : floor.rooms) signs(c);
+        BlockPos at = s.center;
+        p.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), 0f);
+        p.fallDistance = 0;
+        level.sendParticles(ParticleTypes.PORTAL, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 30, 0.5, 1, 0.5, 0.1);
+        p.displayClientMessage(Component.literal(theme.name() + ". Floor " + (floorNo + 1) + "." + (route.mutator() != null ? " " + route.mutator().label + "." : "")), true);
+        hold = 60;
+        GroidCinematics.LOG.info("[delve] floor {} of {}: {} rooms ({})", floorNo + 1, theme.id(), floor.rooms.size(), describeRooms());
+    }
+
+    /** Gives every room of the floor its part. */
+    private void plan() {
+        int n = floor.rooms.size();
+        List<List<RoomKind>> allowed = new ArrayList<>();
+        boolean[] dead = new boolean[n];
+        int[] dist = new int[n];
+        java.util.Arrays.fill(dist, 99);
+        dist[0] = 0;
+        ArrayDeque<Integer> q = new ArrayDeque<>(List.of(0));
+        while (!q.isEmpty()) {
+            int i = q.poll();
+            for (int to : floor.rooms.get(i).at.link) if (to >= 0 && dist[to] > dist[i] + 1) {
+                dist[to] = dist[i] + 1;
+                q.add(to);
+            }
+        }
+        for (Floor.Chamber c : floor.rooms) {
+            allowed.add(c.piece == null ? List.of() : c.piece.kinds());
+            int links = 0;
+            for (int to : c.at.link) if (to >= 0) links++;
+            dead[c.idx] = links <= 1;
+        }
+        List<Plan.Part> parts = Plan.assign(floorNo, allowed, dead, dist, route, rnd);
+        for (Floor.Chamber c : floor.rooms) {
+            Plan.Part part = parts.get(c.idx);
+            c.kind = part.kind();
+            c.reward = part.reward();
+            c.mutator = part.mutator();
+        }
     }
 
     // ---- the tick ----
@@ -134,25 +189,23 @@ public final class Delve {
     private Result step(ServerPlayer p) {
         age++;
         if (pedCooldown > 0) pedCooldown--;
-        if (room == null) return null;
-        if (age % 20 == 0 && cur != null && cur.mutator() == Mutator.LOW_GRAVITY) {
+        if (floor == null) return null;
+        Floor.Chamber here = floor.at(p.blockPosition());
+        if (here != null) last = here;
+        Floor.Chamber bent = fighting != null ? fighting : here;
+        if (age % 20 == 0 && bent != null && bent.mutator == Mutator.LOW_GRAVITY) {
             p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 0, false, false));
             p.addEffect(new MobEffectInstance(MobEffects.JUMP, 40, 1, false, false));
         }
-        if (p.getY() < room.fallY() && p.isAlive()) fellOut(p);
+        if (age % 20 == 0 && fighting != null && fighting.mutator == Mutator.DARKNESS) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, false, false));
+        if (p.getY() < floor.minY() - 4 && p.isAlive()) fellOut(p);
         switch (state) {
-            case WAIT -> {
-                if (p.blockPosition().distSqr(room.center()) < 16) {
-                    level.setBlock(room.center(), Blocks.AIR.defaultBlockState(), 3);
-                    level.playSound(null, room.center(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.6f, 1.6f);
-                    say(p, "Ambush!", true);
-                    wait = 10;
-                    state = State.FIGHT;
-                }
+            case ROAM -> {
+                if (here != null && !here.visited) enter(p, here);
+                else if (here != null && here.kind == RoomKind.AMBUSH && !here.cleared && p.blockPosition().distSqr(here.center) < 12) ambush(p, here);
+                pick(p);
             }
             case FIGHT -> fight(p);
-            case PICK -> pick(p);
-            case DOORS -> doors(p);
             case BOSS -> {
                 Entity b = boss == null ? null : level.getEntity(boss);
                 bossGone = b == null || !b.isAlive() ? bossGone + 1 : 0;
@@ -164,32 +217,98 @@ public final class Delve {
         return null;
     }
 
-    /** A fall into a chasm or off a bridge is a setback, not a death: back to the start of the room, a quarter of your health lighter. */
+    /** A fall is a setback, not a death: back to the room you were in, a quarter of your health lighter. */
     private void fellOut(ServerPlayer p) {
-        BlockPos s = room.start();
-        p.teleportTo(level, s.getX() + 0.5, s.getY(), s.getZ() + 0.5, 180f, 0f);
+        BlockPos s = (last != null ? last : floor.rooms.get(0)).center;
+        p.teleportTo(level, s.getX() + 0.5, s.getY(), s.getZ() + 0.5, p.getYRot(), 0f);
         p.fallDistance = 0;
         p.setHealth(Math.max(1f, p.getHealth() - p.getMaxHealth() * 0.25f));
         level.playSound(null, s, SoundEvents.PLAYER_HURT, SoundSource.PLAYERS, 1f, 0.8f);
-        say(p, "You fall. The room sets you back.", true);
+        say(p, "You fall. The keep sets you back.", true);
     }
 
-    private void endHazards() {
-        if (hctx != null) for (Hazard h : hazards) h.end(hctx);
-        hazards = List.of();
+    // ---- walking into a room ----
+
+    private void enter(ServerPlayer p, Floor.Chamber c) {
+        c.visited = true;
+        dropSigns(c);
+        switch (c.kind) {
+            case COMBAT, ELITE, GUARDIAN -> fightIn(p, c);
+            case BOSS -> bossIn(p, c);
+            case AMBUSH -> {
+                level.setBlock(c.center, Blocks.CHEST.defaultBlockState(), 2 | 16);
+                label(c.center.above(1), Component.literal("?").withStyle(net.minecraft.ChatFormatting.GOLD), 0.8);
+            }
+            case BOON -> draft(p, c, 1, () -> c.cleared = true);
+            case CURSE -> bargain(p, c);
+            case REST -> rest(p, c);
+            case TREASURE -> treasure(p, c);
+            default -> c.cleared = true;
+        }
     }
+
+    private void ambush(ServerPlayer p, Floor.Chamber c) {
+        level.setBlock(c.center, Blocks.AIR.defaultBlockState(), 3);
+        level.playSound(null, c.center, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.6f, 1.6f);
+        say(p, "Ambush!", true);
+        fightIn(p, c);
+        wait = 8;
+    }
+
+    private void fightIn(ServerPlayer p, Floor.Chamber c) {
+        fighting = c;
+        floor.lock(c);
+        level.playSound(null, c.center, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1f, 0.6f);
+        mobs.clear();
+        waves.clear();
+        int depth = depth();
+        waves.addAll(director.waves(theme, depth + (c.kind == RoomKind.AMBUSH ? 2 : 0), c.kind == RoomKind.ELITE, c.kind == RoomKind.GUARDIAN, unquiet, rnd));
+        wait = FIGHT_DELAY;
+        state = State.FIGHT;
+        say(p, c.kind.label + (c.mutator != null ? ". " + c.mutator.label + ": " + c.mutator.desc : ".") + " The doors are barred.", true);
+    }
+
+    private void bossIn(ServerPlayer p, Floor.Chamber c) {
+        fighting = c;
+        floor.lock(c);
+        UUID id = null;
+        if (theme.boss() != null) {
+            EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(theme.boss());
+            Entity e = type == null ? null : type.create(level);
+            if (e instanceof Mob m) {
+                m.moveTo(c.center.getX() + 0.5, c.center.getY(), c.center.getZ() + 0.5, rnd.nextFloat() * 360f, 0f);
+                m.addTag(MemoryRealm.TAG);
+                m.setPersistenceRequired();
+                m.finalizeSpawn(level, level.getCurrentDifficultyAt(c.center), net.minecraft.world.entity.MobSpawnType.EVENT, null, null);
+                if (level.addFreshEntity(m)) {
+                    m.setTarget(p);
+                    id = m.getUUID();
+                }
+            }
+        }
+        if (id == null) {
+            MemoryData.Trial trial = MemoryData.trial(tier, rnd);
+            id = trial == null ? null : MemoryRealm.spawn(level, c.center, trial, unquiet);
+        }
+        if (id == null) {
+            GroidCinematics.LOG.warn("[delve] no boss could be made for {}; the delve ends in a win", tier.id);
+            bossGone = 40;
+        }
+        boss = id;
+        state = State.BOSS;
+        say(p, "Something waits at the end.", true);
+    }
+
+    // ---- fighting ----
 
     private void fight(ServerPlayer p) {
-        if (hctx != null && !hazards.isEmpty()) {
-            hctx.age++;
-            for (Hazard h : hazards) h.tick(hctx);
-        }
+        Floor.Chamber c = fighting;
         if (age % 4 == 0) {
             for (var it = mobs.iterator(); it.hasNext(); ) {
                 UUID id = it.next();
                 Entity e = level.getEntity(id);
-                if (e == null || !e.isAlive() || e.getY() < room.fallY() - 3) {
-                    if (e != null && e.isAlive()) e.discard();                         // knocked into the chasm
+                if (e == null || !e.isAlive() || e.getY() < floor.minY() - 6) {
+                    if (e != null && e.isAlive()) e.discard();
                     it.remove();
                     award(e != null && e.getCustomName() != null && (e.getCustomName().getString().startsWith("Elite") || e.getCustomName().getString().startsWith("Guardian")) ? 6 : 1);
                 } else if (age % 40 == 0 && e instanceof Mob m && m.getTarget() == null) m.setTarget(p);
@@ -201,245 +320,164 @@ public final class Delve {
             return;
         }
         if (!waves.isEmpty()) {
-            spawnWave(p, waves.poll());
+            spawnWave(p, c, waves.poll());
             wait = 30;
             return;
         }
-        cleared(p);
+        cleared(p, c);
     }
 
-    private void spawnWave(ServerPlayer p, List<Director.Spawn> wave) {
-        List<BlockPos> lo = new ArrayList<>(room.low), hi = new ArrayList<>(room.high);
+    private void spawnWave(ServerPlayer p, Floor.Chamber c, List<Director.Spawn> wave) {
+        List<BlockPos> mark = new ArrayList<>(c.markers), lo = new ArrayList<>(c.low), hi = new ArrayList<>(c.high);
+        Collections.shuffle(mark, new java.util.Random(rnd.nextLong()));
         Collections.shuffle(lo, new java.util.Random(rnd.nextLong()));
         Collections.shuffle(hi, new java.util.Random(rnd.nextLong()));
-        int li = 0, hj = 0;
+        lo.removeIf(b -> b.distSqr(p.blockPosition()) < 36);
+        int mi = 0, li = 0, hj = 0;
         for (Director.Spawn s : wave) {
             boolean perch = (s.role() == Theme.Role.RANGED || s.role() == Theme.Role.SUPPORT) && !hi.isEmpty();
-            BlockPos at = perch ? hi.get(hj++ % hi.size()) : lo.isEmpty() ? room.center() : lo.get(li++ % lo.size());
-            Mob m = Spawner.spawn(level, at, s, depth(), cur.mutator(), unquiet, p);
+            BlockPos at = mi < mark.size() && !perch ? mark.get(mi++) : perch ? hi.get(hj++ % hi.size()) : lo.isEmpty() ? c.center : lo.get(li++ % lo.size());
+            Mob m = Spawner.spawn(level, at, s, depth(), c.mutator, unquiet, p);
             if (m != null) {
                 mobs.add(m.getUUID());
                 level.sendParticles(ParticleTypes.SOUL, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 8, 0.3, 0.6, 0.3, 0.02);
             }
         }
-        if (mobs.isEmpty()) wait = 0;                                   // none could spawn: the room counts as clear
+        if (mobs.isEmpty()) wait = 0;
     }
 
     private int depth() {
-        return floor * Plan.ROOMS + roomIdx;
+        return floorNo * 6 + Math.min(5, clearedHere);
     }
 
-    // ---- clearing, rewards, doors ----
-
-    private void cleared(ServerPlayer p) {
-        endHazards();
+    private void cleared(ServerPlayer p, Floor.Chamber c) {
+        fighting = null;
+        state = State.ROAM;
+        floor.unlock(c);
         level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5f, 1.4f);
-        switch (cur.reward()) {
-            case BOON -> draft(p, 0);
-            case BOON_RARE -> draft(p, 1);
-            case FRAGMENTS -> {
-                award(10 + depth());
-                done(p);
-            }
+        level.playSound(null, c.center, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 0.8f);
+        if (c.kind == RoomKind.GUARDIAN) {
+            c.cleared = true;
+            say(p, "The guardian falls.", false);
+            draft(p, c, 1, () -> routes(p, c));
+            return;
+        }
+        clearedHere++;
+        c.cleared = true;
+        if (route.rich() || c.mutator == Mutator.FRENZY) award(8);
+        switch (c.reward) {
+            case BOON -> draft(p, c, 0, () -> c.cleared = true);
+            case BOON_RARE -> draft(p, c, 1, () -> c.cleared = true);
+            case FRAGMENTS -> award(10 + depth());
             case HEAL -> {
                 p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.4f));
                 say(p, "The room mends you.", false);
-                done(p);
             }
             case VITALITY -> {
                 build.vitality++;
                 build.apply(p);
                 say(p, "Your vigor grows (+1 heart).", false);
-                done(p);
             }
-            default -> done(p);
+            default -> { }
         }
+        checkFloor(p);
     }
 
-    private void done(ServerPlayer p) {
-        state = State.DOORS;
-        if (cur.mutator() == Mutator.FRENZY) award(8);
-        int next = roomIdx + 1;
-        offers = next < Plan.ROOMS ? plan.offers(floor, next) : plan.offers(floor + 1, 0);
-        room.carveDoors(level, offers.size());
-        for (int i = 0; i < offers.size(); i++) {
-            Plan.Offer of = offers.get(i);
-            MutableComponent t = Component.literal(of.kind().label).withStyle(net.minecraft.ChatFormatting.GOLD);
-            if (next >= Plan.ROOMS) t = Component.literal(themes.get(Math.min(floor + 1, themes.size() - 1)).name() + "\n").withStyle(net.minecraft.ChatFormatting.AQUA).append(t);
-            if (of.reward() != Reward.NONE) t.append(Component.literal("\n" + of.reward().label).withStyle(net.minecraft.ChatFormatting.WHITE));
-            if (of.mutator() != null) t.append(Component.literal("\n" + of.mutator().label).withStyle(net.minecraft.ChatFormatting.RED));
-            int dx = room.doorX(i, offers.size());
-            label(room.o.offset(dx, 3, -room.half), t, 0.5);
-        }
-        say(p, offers.size() == 1 ? "A way down opens." : "Choose a door.", false);
+    /** Every fight room cleared: the way to the guardian opens. */
+    private void checkFloor(ServerPlayer p) {
+        for (Floor.Chamber c : floor.rooms) if (c.kind.fights && c.kind != RoomKind.GUARDIAN && c.kind != RoomKind.BOSS && !c.cleared) return;
+        if (floor.rooms.get(1).visited) return;
+        floor.gate(true);
+        level.playSound(null, floor.rooms.get(0).center, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 0.5f, 1.2f);
+        say(p, "The keep is quiet. The way to the " + (floor.rooms.get(1).kind == RoomKind.BOSS ? "end" : "guardian") + " opens at the entrance.", false);
     }
 
-    private void doors(ServerPlayer p) {
-        int rx = p.getBlockX() - o.getX(), rz = p.getBlockZ() - o.getZ();
-        if (rz > -room.half - 1) return;
-        for (int i = 0; i < offers.size(); i++) {
-            if (Math.abs(rx - room.doorX(i, offers.size())) > 1) continue;
-            Plan.Offer pick = offers.get(i);
-            plan.took(pick);
-            if (++roomIdx >= Plan.ROOMS) {
-                roomIdx = 0;
-                floor++;
-            }
-            p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 25, 0, false, false));
-            enter(p, pick, false);
-            return;
+    /** After the guardian's boon: the ways down, on pedestals in its room. */
+    private void routes(ServerPlayer p, Floor.Chamber c) {
+        List<Plan.Route> rs = Plan.routes(floorNo, rnd);
+        int g = ++groups;
+        List<BlockPos> spots = spots(c, rs.size());
+        for (int i = 0; i < rs.size(); i++) {
+            Plan.Route r = rs.get(i);
+            ped(g, spots.get(i), Component.literal(r.text()).withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
+                route = r;
+                floorNo++;
+                p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
+                descend(p);
+                return true;
+            });
         }
+        say(p, "Choose the way down.", false);
     }
 
-    // ---- entering a room ----
+    // ---- quiet rooms and rewards: the player chooses by standing on a pedestal ----
 
-    private void enter(ServerPlayer p, Plan.Offer of, boolean first) {
-        clearRoomState();
-        endHazards();
-        if (room != null) room.clear(level);
-        cur = of;
-        Theme t = themes.get(Math.min(floor, themes.size() - 1));
-        RoomKind k = of.kind();
-        Blueprint.Layout lay = k == RoomKind.BOSS ? Blueprint.Layout.COLOSSEUM : !k.fights ? Blueprint.Layout.HALL : pickLayout(t);
-        if (k.fights && k != RoomKind.BOSS) lastLayout = lay;
-        int half = switch (k) {
-            case BOSS, GUARDIAN -> 17;
-            case ELITE, AMBUSH -> 14;
-            case COMBAT -> new int[]{11, 14, 17}[rnd.nextInt(3)];
-            default -> 11;
-        };
-        half = Math.max(half, switch (lay) {
-            case GAUNTLET -> 17;
-            case CHASM, ARCHIPELAGO, COLOSSEUM, ZIGGURAT -> 14;
-            default -> 11;
-        });
-        Blueprint bp = Blueprint.make(lay, half, new java.util.Random(rnd.nextLong()));
-        hazards = k.fights && k != RoomKind.BOSS ? Hazard.choose(t, bp, depth(), k == RoomKind.ELITE || k == RoomKind.GUARDIAN ? 1 : 0, rnd) : List.of();
-        int height = k == RoomKind.BOSS ? 14 : Math.max(8, bp.maxFloor() + 6) + (k == RoomKind.GUARDIAN ? 2 : 0);
-        room = Room.build(level, o, t, bp, height, of.mutator() == Mutator.DARKNESS, rnd);
-        hctx = new Hazard.Ctx(level, room, t.trap(), depth(), rnd);
-        BlockPos s = room.start();
-        p.teleportTo(level, s.getX() + 0.5, s.getY(), s.getZ() + 0.5, 180f, 0f);
-        level.sendParticles(ParticleTypes.PORTAL, s.getX() + 0.5, s.getY() + 1, s.getZ() + 0.5, 30, 0.5, 1, 0.5, 0.1);
-        String head = (first || roomIdx == 0 ? t.name() + ". " : "") + (of.mutator() != null ? of.mutator().label + ". " : "");
-        if (!head.isEmpty()) {
-            p.displayClientMessage(Component.literal(head.trim()), true);
-            hold = 50;
-        }
-        mobs.clear();
-        waves.clear();
-        wait = FIGHT_DELAY;
-        switch (k) {
-            case COMBAT -> {
-                waves.addAll(director.waves(t, depth(), false, false, unquiet, rnd));
-                state = State.FIGHT;
-            }
-            case ELITE -> {
-                waves.addAll(director.waves(t, depth(), true, false, unquiet, rnd));
-                state = State.FIGHT;
-            }
-            case GUARDIAN -> {
-                waves.addAll(director.waves(t, depth(), false, true, unquiet, rnd));
-                state = State.FIGHT;
-            }
-            case AMBUSH -> {
-                waves.addAll(director.waves(t, depth() + 2, false, false, unquiet, rnd));
-                level.setBlock(room.center(), Blocks.CHEST.defaultBlockState(), 2 | 16);
-                label(room.center().above(1), Component.literal("?").withStyle(net.minecraft.ChatFormatting.GOLD), 0.8);
-                state = State.WAIT;
-            }
-            case BOON -> draft(p, 1);
-            case CURSE -> bargain(p);
-            case REST -> rest(p);
-            case BOSS -> boss(p);
-        }
-    }
-
-    private Blueprint.Layout pickLayout(Theme t) {
-        List<Blueprint.Layout> l = new ArrayList<>(t.layouts());
-        if (l.size() > 1) l.remove(lastLayout);
-        return l.get(rnd.nextInt(l.size()));
-    }
-
-    private void boss(ServerPlayer p) {
-        MemoryData.Trial trial = MemoryData.trial(tier, rnd);
-        UUID id = trial == null ? null : MemoryRealm.spawn(level, o, trial, unquiet);
-        if (id == null) {
-            GroidCinematics.LOG.warn("[delve] no boss could be made for {}; the delve ends in a win", tier.id);
-            bossGone = 40;
-        }
-        boss = id;
-        state = State.BOSS;
-        say(p, "Something waits at the end.", true);
-    }
-
-    // ---- pedestals: the player chooses by standing on one ----
-
-    private void draft(ServerPlayer p, int shift) {
-        state = State.PICK;
+    private void draft(ServerPlayer p, Floor.Chamber c, int shift, Runnable then) {
         List<Boon> offer = build.draft(3, shift, rnd);
         if (offer.isEmpty()) {
-            done(p);
+            then.run();
             return;
         }
-        pedestals(offer.size() + 1);
+        int g = ++groups;
+        List<BlockPos> spots = spots(c, offer.size() + 1);
         for (int i = 0; i < offer.size(); i++) {
             Boon b = offer.get(i);
-            ped(i, offer.size() + 1, boonText(b), () -> {
+            ped(g, spots.get(i), boonText(b), () -> {
                 take(p, b);
+                then.run();
                 return true;
             });
         }
         int cost = 10 + 5 * rerolls;
-        ped(offer.size(), offer.size() + 1, Component.literal("Reroll\n" + cost + " Fragments").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
+        ped(g, spots.get(offer.size()), Component.literal("Reroll\n" + cost + " Fragments").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
             if (fragments < cost) {
                 say(p, "Not enough Fragments (" + cost + ").", true);
                 return false;
             }
             fragments -= cost;
             rerolls++;
-            clearPeds();
-            draft(p, shift);
-            return false;                                              // the new pedestals are up already
+            clearGroup(g);
+            draft(p, c, shift, then);
+            return false;
         });
     }
 
-    private void bargain(ServerPlayer p) {
-        state = State.PICK;
+    private void bargain(ServerPlayer p, Floor.Chamber c) {
         List<Boon> curses = new ArrayList<>(DelveData.curses());
         curses.removeAll(build.curses);
         Collections.shuffle(curses, new java.util.Random(rnd.nextLong()));
-        int n = Math.min(2, curses.size());
-        pedestals(n + 1);
+        int n = Math.min(2, curses.size()), g = ++groups;
+        List<BlockPos> spots = spots(c, n + 1);
         for (int i = 0; i < n; i++) {
-            Boon c = curses.get(i);
+            Boon k = curses.get(i);
             List<Boon> d = build.draft(1, 1, rnd);
             if (d.isEmpty()) continue;
             Boon b = d.get(0);
-            ped(i, n + 1, Component.literal("Bargain\n").withStyle(net.minecraft.ChatFormatting.DARK_RED).append(Component.literal(c.name() + ": " + c.desc() + "\n").withStyle(net.minecraft.ChatFormatting.RED))
+            ped(g, spots.get(i), Component.literal("Bargain\n").withStyle(net.minecraft.ChatFormatting.DARK_RED).append(Component.literal(k.name() + ": " + k.desc() + "\n").withStyle(net.minecraft.ChatFormatting.RED))
                     .append(boonText(b)), () -> {
-                build.curses.add(c);
+                build.curses.add(k);
                 take(p, b);
+                c.cleared = true;
                 return true;
             });
         }
-        ped(n, n + 1, Component.literal("Decline").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
-            done(p);
+        ped(g, spots.get(n), Component.literal("Decline").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
+            c.cleared = true;
             return true;
         });
     }
 
-    private void rest(ServerPlayer p) {
-        state = State.PICK;
-        pedestals(2);
-        ped(0, 2, Component.literal("Rest\nHeal 60%, lift a curse").withStyle(net.minecraft.ChatFormatting.GREEN), () -> {
+    private void rest(ServerPlayer p, Floor.Chamber c) {
+        int g = ++groups;
+        List<BlockPos> spots = spots(c, 2);
+        ped(g, spots.get(0), Component.literal("Rest\nHeal 60%, lift a curse").withStyle(net.minecraft.ChatFormatting.GREEN), () -> {
             p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.6f));
             if (!build.curses.isEmpty()) build.curses.remove(0);
             build.apply(p);
-            done(p);
+            c.cleared = true;
             return true;
         });
-        ped(1, 2, Component.literal("Meditate\n20 Fragments: full heal, lift all curses").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
+        ped(g, spots.get(1), Component.literal("Meditate\n20 Fragments: full heal, lift all curses").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
             if (fragments < 20) {
                 say(p, "Not enough Fragments (20).", true);
                 return false;
@@ -448,16 +486,23 @@ public final class Delve {
             p.setHealth(p.getMaxHealth());
             build.curses.clear();
             build.apply(p);
-            done(p);
+            c.cleared = true;
             return true;
         });
+    }
+
+    /** A treasure room: Fragments at once, and a rare boon to take or leave. */
+    private void treasure(ServerPlayer p, Floor.Chamber c) {
+        award(15 + depth() * 2);
+        level.playSound(null, c.center, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 1f, 1f);
+        say(p, "A cache of memories (+" + (15 + depth() * 2) + " Fragments).", false);
+        draft(p, c, 1, () -> c.cleared = true);
     }
 
     private void take(ServerPlayer p, Boon b) {
         build.add(b);
         build.apply(p);
         say(p, b.name() + " (" + b.family() + ")", false);
-        done(p);
     }
 
     private static MutableComponent boonText(Boon b) {
@@ -465,17 +510,28 @@ public final class Delve {
                 .append(Component.literal(b.desc()).withStyle(net.minecraft.ChatFormatting.WHITE));
     }
 
-    private void pedestals(int n) {
-        for (int i = 0; i < n; i++) {
-            BlockPos at = room.pedestal(i, n).below();
-            for (int y = 1; y <= 3; y++) Room.set(level, at.above(y), Blocks.AIR.defaultBlockState());
-            Room.set(level, at, room.theme.accent().defaultBlockState());
-        }
+    /** {@code n} standing places near the room's centre, three blocks apart. */
+    private List<BlockPos> spots(Floor.Chamber c, int n) {
+        List<BlockPos> cells = new ArrayList<>(c.low);
+        cells.addAll(c.high);
+        cells.sort(java.util.Comparator.comparingDouble(b -> b.distSqr(c.center)));
+        List<BlockPos> out = new ArrayList<>();
+        for (int pass = 0; pass < 2 && out.size() < n; pass++)                            // the centre's level first, then anywhere
+            for (BlockPos b : cells) {
+                if (out.size() >= n) break;
+                boolean ok = pass == 1 || Math.abs(b.getY() - c.center.getY()) <= 1;
+                for (BlockPos q : out) if (q.distSqr(b) < 9) ok = false;
+                if (ok) out.add(b);
+            }
+        while (out.size() < n) out.add(cells.isEmpty() ? c.center : cells.get(Math.min(cells.size() - 1, out.size() * 4)));
+        return out;
     }
 
-    private void ped(int i, int n, Component text, BooleanSupplier pick) {
-        BlockPos at = room.pedestal(i, n);
-        peds.add(new Ped(at, label(at.above(2), text, 0.5), pick));
+    private void ped(int g, BlockPos at, Component text, BooleanSupplier pick) {
+        BlockState under = level.getBlockState(at.below());
+        level.setBlock(at.below(), Blocks.CHISELED_DEEPSLATE.defaultBlockState(), 2);
+        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.getX() + 0.5, at.getY() + 0.2, at.getZ() + 0.5, 6, 0.2, 0.1, 0.2, 0.01);
+        peds.add(new Ped(g, at, label(at.above(2), text, 0.5), pick, under));
     }
 
     private void pick(ServerPlayer p) {
@@ -485,25 +541,56 @@ public final class Delve {
             if (dx * dx + dz * dz > 1.7 || Math.abs(p.getY() - d.pos().getY()) > 2) continue;
             pedCooldown = 30;
             int before = peds.size();
+            if (!peds.contains(d)) return;
             boolean taken = d.pick().getAsBoolean();
-            if (taken) clearPeds();
-            else if (peds.size() == before) pedCooldown = 40;
+            if (taken) {
+                clearGroup(d.group());
+                if (floor != null) checkFloor(p);
+            } else if (peds.size() == before) pedCooldown = 40;
             return;
         }
     }
 
-    private void clearPeds() {
-        for (Ped d : peds) {
+    private void clearGroup(int g) {
+        for (Ped d : new ArrayList<>(peds)) {
+            if (d.group() != g) continue;
             d.label().discard();
-            Room.set(level, d.pos().below(), room.theme.floor().isEmpty() ? Blocks.STONE_BRICKS.defaultBlockState() : room.theme.floor().get(0).defaultBlockState());
+            labels.remove(d.label());
+            level.setBlock(d.pos().below(), d.under(), 2);
+            peds.remove(d);
         }
-        peds.clear();
     }
 
-    private void clearRoomState() {
+    // ---- signs over the doorways: what lies beyond ----
+
+    private void signs(Floor.Chamber c) {
+        for (int d = 0; d < c.at.link.length; d++) {
+            int to = c.at.link[d];
+            if (to < 0) continue;
+            Floor.Chamber t = floor.rooms.get(to);
+            if (t.kind == RoomKind.START) continue;
+            BlockPos at = floor.sign(c, t);
+            if (at == null) continue;
+            MutableComponent text = Component.literal(t.kind.label).withStyle(t.kind.fights ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.AQUA);
+            if (t.reward != Reward.NONE) text.append(Component.literal("\n" + t.reward.label).withStyle(net.minecraft.ChatFormatting.WHITE));
+            if (t.mutator != null) text.append(Component.literal("\n" + t.mutator.label).withStyle(net.minecraft.ChatFormatting.RED));
+            signs.computeIfAbsent(to, k -> new ArrayList<>()).add(label(at, text, 0.0));
+        }
+    }
+
+    private void dropSigns(Floor.Chamber c) {
+        List<Entity> l = signs.remove(c.idx);
+        if (l != null) for (Entity e : l) {
+            e.discard();
+            labels.remove(e);
+        }
+    }
+
+    private void clearLabels() {
         for (Entity e : labels) e.discard();
         labels.clear();
         peds.clear();
+        signs.clear();
     }
 
     private Entity label(BlockPos at, Component text, double lift) {
@@ -536,9 +623,20 @@ public final class Delve {
     }
 
     private void hud(ServerPlayer p) {
-        String t = themes.get(Math.min(floor, themes.size() - 1)).name();
-        p.displayClientMessage(Component.literal(t + "  Floor " + (floor + 1) + "/" + Plan.FLOORS + "  Room " + (roomIdx + 1) + "/" + Plan.ROOMS + "  Fragments " + fragments
+        int fights = 0, done = 0;
+        for (Floor.Chamber c : floor.rooms)
+            if (c.kind.fights && c.kind != RoomKind.GUARDIAN && c.kind != RoomKind.BOSS) {
+                fights++;
+                if (c.cleared) done++;
+            }
+        p.displayClientMessage(Component.literal(theme.name() + "  Floor " + (floorNo + 1) + "/" + Plan.FLOORS + "  Rooms " + done + "/" + fights + "  Fragments " + fragments
                 + (build.curses.isEmpty() ? "" : "  Curses " + build.curses.size()) + (mobs.isEmpty() ? "" : "  Foes " + mobs.size())), true);
+    }
+
+    private String describeRooms() {
+        StringBuilder s = new StringBuilder();
+        for (Floor.Chamber c : floor.rooms) s.append(s.length() == 0 ? "" : ", ").append(c.piece == null ? "?" : c.piece.id()).append('=').append(c.kind.label);
+        return s.toString();
     }
 
     // ---- dev ----
@@ -549,26 +647,55 @@ public final class Delve {
             Entity e = level.getEntity(id);
             if (e != null) e.discard();
         }
+        if (state == State.BOSS && boss != null) {
+            Entity b = level.getEntity(boss);
+            if (b != null) b.discard();
+        }
         waves.clear();
         wait = 0;
     }
 
-    /** Dev: moves the run on one step the way a player would (stands in the ambush, on a pedestal, in a door), or ends a fight. */
+    /** Dev: moves the run on one step the way a player would: onto a pedestal, into the next room not yet visited, through the guardian gate; or ends a fight. */
     public void advance(ServerPlayer p) {
-        if (room == null) return;
-        switch (state) {
-            case WAIT -> go(p, room.center());
-            case FIGHT -> skip();
-            case PICK -> {
-                if (!peds.isEmpty()) go(p, peds.get(0).pos());
-            }
-            case DOORS -> go(p, room.o.offset(room.doorX(0, offers.size()), 1, -room.half - 1));
-            default -> { }
+        if (floor == null) return;
+        if (state != State.ROAM) {
+            skip();
+            return;
         }
+        if (!peds.isEmpty()) {
+            go(p, peds.get(0).pos());
+            return;
+        }
+        for (Floor.Chamber c : floor.rooms)
+            if (!c.visited && c.idx != 1) {
+                go(p, c.center);
+                return;
+            }
+        Floor.Chamber g = floor.rooms.get(1);
+        if (!g.visited) go(p, g.center);
     }
 
     private void go(ServerPlayer p, BlockPos at) {
         p.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), 0f);
+    }
+
+    /** Dev ({@code -Pautoshot=keeprooms}): the floor gone and one room of the set placed alone; {@code p} stands in its first doorway (or up high) looking in. */
+    public boolean showcase(ServerPlayer p, String id, boolean high) {
+        ended = true;
+        clearLabels();
+        if (floor != null) floor.clear();
+        floor = Floor.single(level, theme, id, o, rnd);
+        if (floor == null) return false;
+        Floor.Chamber c = floor.rooms.get(0);
+        BlockPos door = c.at.door(0).above();
+        net.minecraft.core.Direction in = c.at.facing(0).getOpposite();
+        BlockPos at = high ? door.relative(in, 2).above(Math.max(2, c.box().getYSpan() / 3)) : door.relative(in, 1);
+        float yaw = in.toYRot();
+        p.getAbilities().flying = high;
+        p.getAbilities().mayfly = true;
+        p.onUpdateAbilities();
+        p.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, high ? 25f : 5f);
+        return true;
     }
 
     /** Dev: gives the run a boon by id. */
@@ -582,6 +709,10 @@ public final class Delve {
     }
 
     public String describe() {
-        return "floor " + (floor + 1) + " room " + (roomIdx + 1) + " " + (cur == null ? "-" : cur.kind().label) + " " + (room == null ? "-" : room.bp.layout) + " state " + state + " fragments " + fragments + " boons " + build.stacks + " curses " + build.curses.size();
+        Floor.Chamber c = fighting != null ? fighting : last;
+        int done = 0;
+        if (floor != null) for (Floor.Chamber r : floor.rooms) if (r.cleared) done++;
+        return "floor " + (floorNo + 1) + " room " + (c == null ? "-" : (c.piece == null ? "?" : c.piece.id()) + " " + c.kind.label) + " cleared " + done + "/" + (floor == null ? 0 : floor.rooms.size())
+                + " state " + state + " fragments " + fragments + " boons " + build.stacks + " curses " + build.curses.size();
     }
 }
