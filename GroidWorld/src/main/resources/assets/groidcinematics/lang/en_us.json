@@ -1085,5 +1085,10 @@
   "title.groidcinematics.abyssal.ritual.seal.title": "NO ESCAPE FROM THE DEPTHS",
   "title.groidcinematics.abyssal.ritual.seal.subtitle": "The Corrupter cannot leave. The field will drag it back.",
   "title.groidcinematics.abyssal.ritual.arrival.title": "THE CORRUPTER DESCENDS",
-  "title.groidcinematics.abyssal.ritual.arrival.subtitle": "Fight inside the seal, or watch the abyss restore its champion."
+  "title.groidcinematics.abyssal.ritual.arrival.subtitle": "Fight inside the seal, or watch the abyss restore its champion.",
+  "entity.groidcinematics.infinity_golem": "Infinity Golem",
+  "entity.groidcinematics.infinity_golem_test_one": "Infinity Golem Fireball",
+  "entity.groidcinematics.infinity_golem_shockwave": "Shockwave",
+  "entity.groidcinematics.infinity_golem_magma_blast": "Magma Blast",
+  "attribute.groidcinematics.infinity_golem_action_state": "Action State"
 }

@@ -73,6 +73,7 @@ public final class HandMobs {
         com.groid.cinematics.openhand.paimon.wop.WopBoot.init(modBus);              // Paimon (ported, openhand/paimon/wop; docs/PAIMON.md)
         com.groid.cinematics.added.abyssal.AbyssalBoot.init(modBus);                // the Abyssal Corrupter (ported, added/abyssal; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.devourer.DevourerBoot.init(modBus);              // the Devourer of Gods (ported, added/devourer; docs/THIRD_PARTY.md)
+        com.groid.cinematics.added.infinitygolem.InfinityGolemBoot.init(modBus);    // the Infinity Golem (ported, added/infinitygolem; docs/THIRD_PARTY.md)
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());
             e.put(CHARIOT.get(), com.groid.cinematics.openhand.caravan.CaravanChariot.attributes().build());
