@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  */
 @Mixin(targets = "net.minecraft.server.level.ChunkMap$TrackedEntity")
 public abstract class DogTrackingMixin {
-    @Shadow(aliases = "f_140472_", remap = false) @Final Entity entity;
+    @Shadow(aliases = "f_140472_", remap = false) @Final private Entity entity;
 
     @Redirect(method = {"m_140497_", "updatePlayer"}, at = @At(value = "INVOKE", target = "Ljava/lang/Math;min(II)I"), remap = false, require = 1)
     private int groid$trackBeyondViewDistance(int range, int viewDistance) {
