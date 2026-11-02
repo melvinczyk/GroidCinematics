@@ -1,0 +1,5 @@
+DoG 1.2.0 (Forge 1.20.1) by Yuruni: the Devourer of Gods, a recreation of the boss from Terraria's Calamity Mod.
+Ported into Groid World (com.groid.cinematics.added.devourer; resources under */devourer/, made by tools/port_mod_assets.py) with the
+author's permission (obtained by the Groid Pack owner, recorded 2026-11-01). All rights in the original remain the author's.
+The head, segment, tail and Cosmic Worm models are by SCOURGE NERDS, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Not included: the soundtrack (DM DOKURO, for the Calamity Mod), which no grant covers.

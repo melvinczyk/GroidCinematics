@@ -71,6 +71,11 @@ public final class HandMobs {
         CALLED_THING = reg("called_thing", CalledThing::new, 1.4F, 4.0F, CalledThing::attributes, 1.3F, 1.3F);
         LORD = reg("lord_of_gehinnom", LordOfGehinnom::new, 2.0F, 4.9F, LordOfGehinnom::attributes, 1.5F, 1.8F);
         com.groid.cinematics.openhand.paimon.wop.WopBoot.init(modBus);              // Paimon (ported, openhand/paimon/wop; docs/PAIMON.md)
+        com.groid.cinematics.added.abyssal.AbyssalBoot.init(modBus);                // the Abyssal Corrupter (ported, added/abyssal; docs/THIRD_PARTY.md)
+        com.groid.cinematics.added.devourer.DevourerBoot.init(modBus);              // the Devourer of Gods (ported, added/devourer; docs/THIRD_PARTY.md)
+        com.groid.cinematics.added.infinitygolem.InfinityGolemBoot.init(modBus);    // the Infinity Golem (ported, added/infinitygolem; docs/THIRD_PARTY.md)
+        com.groid.cinematics.added.soulslike.SoulsLikeBoot.init(modBus);            // the Nightlord and Melkor (ported, added/soulslike; docs/NOTICE-soulslike.txt)
+        com.groid.cinematics.added.slopstrocity.SlopstrocityBoot.init(modBus);      // the Slopstrocity (ported from NeoForge 1.21.1, added/slopstrocity; docs/THIRD_PARTY.md)
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());
             e.put(CHARIOT.get(), com.groid.cinematics.openhand.caravan.CaravanChariot.attributes().build());

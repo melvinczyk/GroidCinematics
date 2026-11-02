@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "groidcinematics:abyssal_corrupter_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.groidcinematics.defeat_abyssal_corrupter.title"
+    },
+    "description": {
+      "translate": "advancement.groidcinematics.defeat_abyssal_corrupter.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat_abyssal_corrupter": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "groidcinematics:abyssal_corrupter"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 250
+  }
+}

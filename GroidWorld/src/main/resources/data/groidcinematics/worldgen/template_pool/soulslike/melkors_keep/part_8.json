@@ -1,0 +1,15 @@
+{
+    "name": "groidcinematics:soulslike/part_8",
+    "fallback": "minecraft:empty",
+    "elements": [
+        {
+            "weight": 1,
+            "element": {
+                "location": "groidcinematics:soulslike/melkors_keep/8",
+                "processors": "minecraft:empty",
+                "projection": "rigid",
+                "element_type": "single_pool_element"
+            }
+        }
+    ]
+}
