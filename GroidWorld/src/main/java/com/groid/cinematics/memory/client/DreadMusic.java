@@ -31,15 +31,29 @@ public final class DreadMusic {
 
     private DreadMusic() {}
 
+    private static long lastDread = -1;                                                                // game time of the Labyrinth's last word
+
+    /** The Labyrinth speaks every few seconds; only then is the memory dreadful (a trial or a delve is not). */
     public static void set(int l) {
         level = Mth.clamp(l, 0, 2);
+        var mc = Minecraft.getInstance();
+        if (mc.level != null) lastDread = mc.level.getGameTime();
     }
 
     private static final net.minecraft.resources.ResourceLocation MEMORY = GroidCinematics.id("memory");
 
-    private static boolean inside() {
+    private static boolean inMemory() {
         var mc = Minecraft.getInstance();
         return mc.level != null && mc.level.dimension().location().equals(MEMORY);
+    }
+
+    /** In the Labyrinth: the memory dimension with the hunters' score still coming. */
+    private static boolean inside() {
+        if (!inMemory()) {
+            lastDread = -1;
+            return false;
+        }
+        return lastDread >= 0 && Minecraft.getInstance().level.getGameTime() - lastDread < 260;
     }
 
     /** One loop: always running while we are inside, its volume eased toward {@code goal}: up fast when it is the danger, down slowly. */
@@ -76,7 +90,7 @@ public final class DreadMusic {
         if (e.phase != TickEvent.Phase.END) return;
         var mc = Minecraft.getInstance();
         boolean in = inside();
-        if (in) mc.getMusicManager().stopPlaying();                                           // none of Minecraft's own music in here
+        if (inMemory()) mc.getMusicManager().stopPlaying();                                   // none of Minecraft's own music in any memory
         for (int i = 0; i < 3; i++) {
             if (in && (LAYERS[i] == null || LAYERS[i].isStopped())) {
                 LAYERS[i] = new Layer(NAMES[i]);
@@ -95,7 +109,7 @@ public final class DreadMusic {
     /** Minecraft's own music does not start in the memory dimension. */
     @SubscribeEvent
     public static void silence(PlaySoundEvent e) {
-        if (e.getSound() != null && e.getSound().getSource() == SoundSource.MUSIC && inside()) e.setSound(null);
+        if (e.getSound() != null && e.getSound().getSource() == SoundSource.MUSIC && inMemory()) e.setSound(null);
     }
 
     @SubscribeEvent

@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /** What a player has in a kit run: nothing of their own. One class for now (the Warrior); picking a class at the start comes later. */
-final class Kit {
+public final class Kit {
     private Kit() {}
 
     /** The Labyrinth: no gear at all but one torch and two sticks of chalk. */
@@ -21,7 +21,7 @@ final class Kit {
         p.inventoryMenu.broadcastChanges();
     }
 
-    static void give(ServerPlayer p) {
+    public static void give(ServerPlayer p) {
         p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
         p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
         p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.LEATHER_LEGGINGS));

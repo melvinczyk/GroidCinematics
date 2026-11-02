@@ -17,8 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** The memory's tables (data/groidcinematics/memory/trials.json and rewards.json), read from the jar once. */
-final class MemoryData {
-    record Trial(ResourceLocation boss, double health, double damage) {}
+public final class MemoryData {
+    public record Trial(ResourceLocation boss, double health, double damage) {}
 
     private static JsonObject trials, rewards;
 
@@ -34,7 +34,7 @@ final class MemoryData {
     }
 
     /** A trial boss for {@code tier} that is installed, or null. */
-    static Trial trial(OrbTier tier, RandomSource rnd) {
+    public static Trial trial(OrbTier tier, RandomSource rnd) {
         if (trials == null) trials = load("trials.json");
         List<Trial> ok = new ArrayList<>();
         JsonArray a = trials.has(tier.id) ? trials.getAsJsonArray(tier.id) : new JsonArray();

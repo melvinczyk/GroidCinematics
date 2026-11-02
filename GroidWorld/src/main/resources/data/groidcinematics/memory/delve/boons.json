@@ -1,0 +1,29 @@
+{
+  "_comment": "Boons are drafted three at a time; rarity weights are 60/28/9/3. max = how many times one can be taken. Effects: attr (attribute modifier, op add|multiply_base|multiply_total, stacks multiply v), lifesteal, thorns, kill_heal, kill_absorb, crit (chance, v = multiplier), first_strike, low_health, hit_fire (v = seconds), hit_effect (effect, dur ticks, amp, chance), taken_mult (damage taken x (1+v)), no_heal (no natural regeneration), frag_mult. Curses use the same effects and are only offered as bargains.",
+  "boons": [
+    {"id": "keen_edge", "name": "Keen Edge", "family": "Edge", "rarity": "common", "max": 3, "desc": "+10% damage.", "fx": [{"t": "attr", "attr": "minecraft:generic.attack_damage", "op": "multiply_base", "v": 0.10}]},
+    {"id": "opening_strike", "name": "Opening Strike", "family": "Edge", "rarity": "rare", "max": 1, "desc": "+60% damage against enemies at full health.", "fx": [{"t": "first_strike", "v": 0.6}]},
+    {"id": "lucky_blow", "name": "Lucky Blow", "family": "Edge", "rarity": "rare", "max": 2, "desc": "20% chance to strike for double damage.", "fx": [{"t": "crit", "chance": 0.2, "v": 2.0}]},
+    {"id": "berserkers_wake", "name": "Berserker's Wake", "family": "Edge", "rarity": "epic", "max": 1, "desc": "+50% damage below 40% health.", "fx": [{"t": "low_health", "v": 0.5}]},
+    {"id": "stoneskin", "name": "Stoneskin", "family": "Guard", "rarity": "common", "max": 3, "desc": "+2 armor.", "fx": [{"t": "attr", "attr": "minecraft:generic.armor", "op": "add", "v": 2.0}]},
+    {"id": "bulwark_heart", "name": "Bulwark Heart", "family": "Guard", "rarity": "common", "max": 3, "desc": "+4 maximum health.", "fx": [{"t": "attr", "attr": "minecraft:generic.max_health", "op": "add", "v": 4.0}]},
+    {"id": "thorned_mantle", "name": "Thorned Mantle", "family": "Guard", "rarity": "rare", "max": 2, "desc": "Attackers take 40% of the damage they deal back.", "fx": [{"t": "thorns", "v": 0.4}]},
+    {"id": "fleet_foot", "name": "Fleet Foot", "family": "Step", "rarity": "common", "max": 3, "desc": "+8% movement speed.", "fx": [{"t": "attr", "attr": "minecraft:generic.movement_speed", "op": "multiply_base", "v": 0.08}]},
+    {"id": "quickened", "name": "Quickened", "family": "Step", "rarity": "rare", "max": 2, "desc": "+15% attack speed.", "fx": [{"t": "attr", "attr": "minecraft:generic.attack_speed", "op": "multiply_base", "v": 0.15}]},
+    {"id": "ember_touch", "name": "Ember Touch", "family": "Spark", "rarity": "common", "max": 1, "desc": "Your blows set enemies alight for 4 seconds.", "fx": [{"t": "hit_fire", "v": 4}]},
+    {"id": "frostbite", "name": "Frostbite", "family": "Spark", "rarity": "rare", "max": 1, "desc": "30% chance to slow an enemy.", "fx": [{"t": "hit_effect", "effect": "minecraft:slowness", "dur": 80, "amp": 2, "chance": 0.3}]},
+    {"id": "venom_edge", "name": "Venom Edge", "family": "Spark", "rarity": "rare", "max": 1, "desc": "30% chance to poison an enemy.", "fx": [{"t": "hit_effect", "effect": "minecraft:poison", "dur": 100, "amp": 1, "chance": 0.3}]},
+    {"id": "scavenger", "name": "Scavenger", "family": "Mind", "rarity": "common", "max": 2, "desc": "Kills grant 2 absorption.", "fx": [{"t": "kill_absorb", "v": 2.0}]},
+    {"id": "fragment_lens", "name": "Fragment Lens", "family": "Mind", "rarity": "common", "max": 2, "desc": "+40% Fragments.", "fx": [{"t": "frag_mult", "v": 0.4}]},
+    {"id": "lifedrinker", "name": "Lifedrinker", "family": "Tide", "rarity": "rare", "max": 2, "desc": "Heal for 8% of the damage you deal.", "fx": [{"t": "lifesteal", "v": 0.08}]},
+    {"id": "mending_breath", "name": "Mending Breath", "family": "Tide", "rarity": "common", "max": 2, "desc": "Kills heal 1 health.", "fx": [{"t": "kill_heal", "v": 1.0}]},
+    {"id": "hundred_cuts", "name": "Hundred Cuts", "family": "Edge", "rarity": "legendary", "max": 1, "desc": "+45% attack speed, -15% damage.", "fx": [{"t": "attr", "attr": "minecraft:generic.attack_speed", "op": "multiply_base", "v": 0.45}, {"t": "attr", "attr": "minecraft:generic.attack_damage", "op": "multiply_base", "v": -0.15}]},
+    {"id": "blood_feast", "name": "Blood Feast", "family": "Tide", "rarity": "legendary", "max": 1, "desc": "Heal for 20% of the damage you deal; -6 maximum health.", "fx": [{"t": "lifesteal", "v": 0.2}, {"t": "attr", "attr": "minecraft:generic.max_health", "op": "add", "v": -6.0}]}
+  ],
+  "curses": [
+    {"id": "weight", "name": "Curse of Weight", "desc": "-15% movement speed, +25% damage.", "fx": [{"t": "attr", "attr": "minecraft:generic.movement_speed", "op": "multiply_base", "v": -0.15}, {"t": "attr", "attr": "minecraft:generic.attack_damage", "op": "multiply_base", "v": 0.25}]},
+    {"id": "hunger", "name": "Curse of Hunger", "desc": "No natural healing.", "fx": [{"t": "no_heal"}]},
+    {"id": "frailty", "name": "Curse of Frailty", "desc": "-30% maximum health, +40% damage.", "fx": [{"t": "attr", "attr": "minecraft:generic.max_health", "op": "multiply_base", "v": -0.3}, {"t": "attr", "attr": "minecraft:generic.attack_damage", "op": "multiply_base", "v": 0.4}]},
+    {"id": "brittle", "name": "Curse of Brittleness", "desc": "You take 30% more damage; +20% damage.", "fx": [{"t": "taken_mult", "v": 0.3}, {"t": "attr", "attr": "minecraft:generic.attack_damage", "op": "multiply_base", "v": 0.2}]}
+  ]
+}

@@ -24,15 +24,42 @@ public final class MemoryCommands {
                         .then(Commands.argument("kind", StringArgumentType.word()).suggests((c, b) -> {
                             b.suggest("trial");
                             b.suggest("labyrinth");
+                            b.suggest("delve");
                             return b.buildFuture();
                         }).executes(c -> enter(c.getSource(), tier(c.getSource(), StringArgumentType.getString(c, "tier")), false, kind(StringArgumentType.getString(c, "kind"))))
                                 .then(Commands.argument("unquiet", BoolArgumentType.bool()).executes(c -> enter(c.getSource(), tier(c.getSource(), StringArgumentType.getString(c, "tier")), BoolArgumentType.getBool(c, "unquiet"), kind(StringArgumentType.getString(c, "kind"))))))))
+                .then(Commands.literal("delve")
+                        .then(Commands.literal("next").executes(c -> delve(c.getSource(), d -> d.advance(c.getSource().getPlayer()), "Advanced.")))
+                        .then(Commands.literal("skip").executes(c -> delve(c.getSource(), d -> d.skip(), "Skipped.")))
+                        .then(Commands.literal("state").executes(c -> {
+                            var d = MemoryRealm.delve(c.getSource().getPlayerOrException());
+                            c.getSource().sendSuccess(() -> Component.literal(d == null ? "No delve." : d.describe()), false);
+                            return d == null ? 0 : 1;
+                        }))
+                        .then(Commands.literal("grant").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
+                            ServerPlayer p = c.getSource().getPlayerOrException();
+                            var d = MemoryRealm.delve(p);
+                            boolean ok = d != null && d.grant(p, StringArgumentType.getString(c, "id"));
+                            if (!ok) c.getSource().sendFailure(Component.literal("No delve, or no such boon or curse."));
+                            return ok ? 1 : 0;
+                        }))))
                 .then(Commands.literal("leave").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     if (MemoryRealm.leave(p)) return 1;
                     c.getSource().sendFailure(Component.literal("You are not in a memory."));
                     return 0;
                 }));
+    }
+
+    private static int delve(CommandSourceStack s, java.util.function.Consumer<com.groid.cinematics.memory.delve.Delve> f, String ok) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var d = MemoryRealm.delve(s.getPlayerOrException());
+        if (d == null) {
+            s.sendFailure(Component.literal("You are not in a delve."));
+            return 0;
+        }
+        f.accept(d);
+        s.sendSuccess(() -> Component.literal(ok), false);
+        return 1;
     }
 
     private static OrbTier tier(CommandSourceStack s, String id) {
@@ -50,7 +77,7 @@ public final class MemoryCommands {
     }
 
     private static MemoryRealm.Kind kind(String id) {
-        return id.equals("labyrinth") ? MemoryRealm.Kind.LABYRINTH : MemoryRealm.Kind.TRIAL;
+        return id.equals("labyrinth") ? MemoryRealm.Kind.LABYRINTH : id.equals("delve") ? MemoryRealm.Kind.DELVE : MemoryRealm.Kind.TRIAL;
     }
 
     private static int enter(CommandSourceStack s, OrbTier t, boolean unquiet, MemoryRealm.Kind kind) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
