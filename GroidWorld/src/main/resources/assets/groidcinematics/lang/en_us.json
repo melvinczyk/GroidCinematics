@@ -1132,5 +1132,14 @@
   "subtitles.slopstrocity_rolling_blunder_attack_outro_near_miss": "HE ALMOST HAD 'EM!!! (Slopstrocity misses rolling blunder)",
   "subtitles.slopstrocity_rolling_blunder_attack_end": "Slopstrocity unrolls",
   "subtitles.slopstrocity_topsy_turvy": "Slopstrocity seein' stars rn",
-  "subtitles.slopstrocity_bearings_caught": "Slopstrocity catches his bearings"
+  "subtitles.slopstrocity_bearings_caught": "Slopstrocity catches his bearings",
+  "entity.groidcinematics.latcher": "Latcher",
+  "entity.groidcinematics.winged": "Winged",
+  "entity.groidcinematics.whettled": "Whettled",
+  "subtitles.groidcinematics.saintsdragons.latcher_bite": "Latcher bites",
+  "subtitles.groidcinematics.saintsdragons.draconian_swarm_hurt": "Null hurts",
+  "subtitles.groidcinematics.saintsdragons.draconian_swarm_death": "Null dies",
+  "subtitles.groidcinematics.saintsdragons.draconian_swarm_idle": "Null stirs",
+  "subtitles.groidcinematics.saintsdragons.whettled_strike": "Whettled strikes",
+  "subtitles.groidcinematics.saintsdragons.whettled_strike2": "Whettled lunges"
 }
