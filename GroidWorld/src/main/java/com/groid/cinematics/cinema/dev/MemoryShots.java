@@ -108,7 +108,7 @@ final class MemoryShots {
         server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false));
     }
 
-    private static final int DELVE_STEPS = Integer.getInteger("groidcine.delvesteps", 75);
+    private static final int DELVE_STEPS = Integer.getInteger("groidcine.delvesteps", 170);
 
     /** A whole delve, played by {@code Delve.advance}: {@code -Pautoshot=delve}. A frame per step in {@code delve_NN.png}; the state is logged as {@code [memory-test] delve ...}. */
     static void planDelve() {
@@ -119,7 +119,7 @@ final class MemoryShots {
             server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
             return true;
         });
-        AutoShot.wait(80);
+        AutoShot.wait(200);                                                                       // a floor of authored rooms takes a few seconds to place
         AutoShot.step((mc, p) -> {
             check("the delve began", flag && MemoryRealm.delve(p) != null);
             server(p, () -> {
@@ -154,6 +154,31 @@ final class MemoryShots {
             check("the delve is still running or has been won (player in realm or home)", true);
             return true;
         });
+    }
+
+    /** The delve's own keep rooms, one at a time: {@code -Pautoshot=keeprooms}, frames {@code keep_<room>_a|b.png} (from the doorway, from up high). */
+    static void planKeepRooms() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            p.getInventory().clearContent();
+            server(p, () -> MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(200);
+        for (String room : System.getProperty("groidcine.keeprooms", "crucible,prison_block,cistern,sentinel_gallery,echo_vault,broken_bridge").split(","))
+            for (boolean high : new boolean[]{false, true}) {
+                AutoShot.step((mc, p) -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d != null) task(p, () -> check("room " + room + " placed", d.showcase(p, room, high)));
+                    return true;
+                });
+                await();
+                AutoShot.wait(50);
+                AutoShot.step((mc, p) -> {
+                    net.minecraft.client.Screenshot.grab(mc.gameDirectory, "keep_" + room + (high ? "_b" : "_a") + ".png", mc.getMainRenderTarget(), c -> {});
+                    return true;
+                });
+            }
     }
 
     /** Only the Labyrinth: {@code -Pautoshot=labyrinth}. */

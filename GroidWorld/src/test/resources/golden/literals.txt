@@ -1,4 +1,4 @@
-619	
+620	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -39,7 +39,7 @@
 1	  Foes 
 1	  Fragments 
 2	  GOT 
-1	  Room 
+1	  Rooms 
 2	  [
 1	  [remove]
 1	  \\u00d7
@@ -135,7 +135,7 @@
 2	 * 
 1	 +
 1	 + 
-3	 - 
+2	 - 
 1	 - the boss will have nothing to do at that distance
 1	 -20 -45 -45 25
 1	 -20.5 -60 0.5 {Health:1f}
@@ -204,6 +204,7 @@
 1	 Devourer(s) from this dimension.
 1	 Divine Chariot(s).
 1	 Fragments
+1	 Fragments).
 1	 Go for the banner.
 1	 Health
 1	 Hurt.
@@ -230,6 +231,7 @@
 1	 Speed: the last took %d ms from the end of speech (waiting for the end %d, queued %d, Whisper %d, for %.1f s of audio%s); over the last %d: %.0f ms (%.0f / %.0f / %.0f), %d read while they were still talking.
 1	 Still a column on the road.
 1	 That is slow for talking to the Wisp: a smaller model (/wisp voice setup whisper small) would answer sooner.
+1	 The doors are barred.
 1	 The rest wouldn't fit: make room and say 'undo' again.
 1	 There are 
 1	 They vanish in about 
@@ -320,6 +322,7 @@
 1	 chest
 1	 chest or shulker box
 1	 chests or shulker boxes
+1	 cleared 
 1	 coming|(?:any|got any) (?:armies|hosts|camps) (?:near|nearby|around)(?: me| here)?)$
 1	 could not rise here.
 1	 count 
@@ -569,6 +572,7 @@
 1	 ones: 
 1	 online, none near you.
 1	 online. Near you: 
+1	 opens at the entrance.
 2	 other
 1	 other chest
 1	 other creatures
@@ -582,6 +586,7 @@
 1	 pickup
 1	 pieces
 1	 place, 
+1	 placed
 1	 places in my head. Say 'forget <name>' first.
 1	 player(s) seen.
 1	 points
@@ -606,6 +611,7 @@
 1	 rises
 2	 rises.
 1	 room 
+1	 rooms
 1	 rotated 0 0 run groid helvar opening enforcer here
 1	 rotated 180 0 run groid helvar opening paladin here
 1	 ruin at 
@@ -976,8 +982,8 @@
 1	*turns away*
 10	+
 1	+-*/^
-11	,
-86	, 
+12	,
+87	, 
 1	, Paladin third (untouched) 
 2	, about 
 1	, above you
@@ -1060,7 +1066,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-31	-
+30	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1082,8 +1088,8 @@
 1	-15
 2	-48
 1	-8
-153	.
-8	. 
+156	.
+7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
 1	. Chat listening: 
@@ -1092,6 +1098,7 @@
 1	. Everything else is on.
 1	. Extra for later.
 1	. Fashion, solved.
+1	. Floor 
 2	. Follow me.
 1	. I can't feel them from here.
 1	. I counted on my... I don't have fingers. Trust me.
@@ -1196,7 +1203,7 @@
 1	.part
 4	.passive
 1	.pdb
-128	.png
+129	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1208,7 +1215,7 @@
 1	.walk
 1	.wav
 1	.zip
-25	/
+26	/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Nether Attributes.zip
@@ -1475,7 +1482,7 @@
 1	9sweep_mad
 1	9x5
 23	:
-25	: 
+27	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1563,7 +1570,7 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
-26	?
+29	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 2	???
@@ -1627,6 +1634,7 @@
 1	A boss? I'll hover near the exit. Supportively.
 1	A bow. Good. Skeletons hate being out-ranged.
 1	A brand burns into you. Break its guard before it bursts.
+1	A cache of memories (+
 1	A camp is a planted Standard with War Banners round it. The ground goes wrong under it.
 1	A camp! Banners first, then the Standard. Don't fight on his ground.
 1	A captain went wrong after the sea got into her head. She ended up somewhere cold.
@@ -1691,7 +1699,6 @@
 1	A village. Watch the trades, they drive a hard bargain for people with no arms.
 1	A villager walks into a bar. 'Hrmm.' The bartender says, 'Hrmm.' That's the whole joke. It's sort of a villager thing.
 3	A wanderer, name unknown
-1	A way down opens.
 1	A weapon in hand. Very reassuring. For me.
 1	A well! Run OUT, don't fight it!
 1	A whole herd. Dinner, or friends? Your call.
@@ -2073,7 +2080,7 @@
 1	Chest
 1	Chests and your stuff
 1	Chi
-1	Choose a door.
+1	Choose the way down.
 5	Cinematics
 1	Clean. Mostly. Don't make a habit of it.
 1	Cleaned you up. You're welcome.
@@ -2356,6 +2363,7 @@
 1	Enough. I'm gone. You know where the 'sorry' is.
 1	Enter, clicking away or closing applies a change at once (damage caps as you type); the server saves it
 4	EntityHIT
+1	Entrance
 2	EntranceTicks
 3	Envoy of Helvar
 1	Envoy of Helvar - warded: cut down its echoes
@@ -5138,6 +5146,7 @@
 1	The great power the Builders tried to copy is something you can summon yourself.
 1	The ground ahead is not loaded.
 1	The ground's pulling! Get out of the ring, or jump when it bursts!
+1	The guardian falls.
 1	The guardian of the ocean is gone. Her soul was Helvar's all along.
 1	The heaviest single effect; turn off if charges cause frame drops.
 1	The horse is down! The knight's up, and he's worse on foot. Watch his feet.
@@ -5147,10 +5156,12 @@
 1	The hunted player's screen shakes and the world goes dark with ash and soul-light for a few seconds when a Pale Rider is sent (and, lighter, when it roars). Off: no screen effect.
 1	The invulnerability window: once the boss has lost Max per window health, further blows do nothing until the window has passed (a rolling window, so it works like a damage-per-time counter). Off: only the per-hit cap applies.
 1	The jailer is dead. The Obliterator will be looking for us now.
+1	The keep is quiet. The way to the 
 1	The land is released
 1	The light you want isn't on right now.
 1	The lights are out; the dark things glow.
 1	The lock is broken.
+1	The long way round
 1	The lunge itself happens either way.
 1	The mask is cracking. He split himself to rule better, and it shows.
 1	The memories are all taken. Try again in a moment.
@@ -5170,6 +5181,7 @@
 1	The most health the boss can lose inside one window, however many blows land. 0 = no limit.
 1	The opening is already playing (/groid scene stop).
 1	The pack's miniboss list is empty. The full bosses are a different matter.
+1	The perilous way
 1	The player count is taken once, when he is summoned. At 1.5 with a
 1	The post-Enforcer mechanics 
 1	The post-Enforcer mechanics (the Eye, the Ledger at dawn, Heralds, the King stirring, the ledger dreams, the second reading, the new quotes) wait for Helvar's Regard, which a Hadean Enforcer's death sets (/groid regard on|off). Off: they run whether or not the Enforcer has fallen.
@@ -5190,6 +5202,7 @@
 1	The sky just went dark. That's him: the Pale Rider. It's coming for you, and only you.
 1	The spawner is silent.
 1	The spear Melkor drops is unbreakable; this applies to any other copy.
+1	The stair
 1	The swords in this hall are the graves of his legion. The shadow arms are their souls.
 1	The tableau is already up (/groid helvar tableau clear).
 1	The torch is low.
@@ -5198,6 +5211,7 @@
 2	The viewed player left
 1	The village at the river's mouth
 1	The villain is dead. All those souls he kept: they're free of him now.
+1	The way in
 1	The whole Nether just shook! That's not Ignis, the Sanctums still hold him. I think the Enforcer's last word got somewhere: 'tell the King the gate held.'
 1	The word's 'sorry'. I'll wait. I'm good at waiting.
 1	The world
@@ -5297,6 +5311,7 @@
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
 1	Trading? Keep them safe. His host loves a village.
+1	Treasure
 5	Tremorzilla
 1	Tremorzilla armor (charred)
 1	Tremorzilla armor (green)
@@ -5614,7 +5629,7 @@
 1	You died to 
 1	You don't get favours for free. Not from me. Not today.
 1	You don't have any on you.
-1	You fall. The room sets you back.
+1	You fall. The keep sets you back.
 1	You feel watched.
 2	You have 
 1	You have everything for it.
@@ -6132,9 +6147,11 @@
 1	[dagon] its own beam
 1	[dagon] move {}
 1	[death] {} (maxHealth {}, armour {}, toughness {}) at {} {} {} {}: {}; blow {}; health before {}; msg '{}' [{}]; killer {}; direct {}; holding {}; attack {}
-1	[delve] block {} is not installed; stone bricks instead
 1	[delve] cannot read {}
+1	[delve] floor {} of {}: {} rooms ({})
 1	[delve] no boss could be made for {}; the delve ends in a win
+1	[delve] room {} ({}) has nowhere to stand
+1	[delve] room {} has no template {}
 1	[delve] the run broke
 1	[delve] {} was not added
 1	[dragon] 
@@ -6271,11 +6288,13 @@
 29	\\\\s+
 1	\\\\s+$
 10	\\\\|
-13	\\n
+12	\\n
 2	\\n    
+1	\\n+
 1	\\nAllowed: 
 1	\\nClick to take it off the list
 1	\\nMicrophone is live (loudest so far: 
+1	\\nRicher: a treasure room, double Fragments
 1	\\nThe microphone is giving only silence (loudest sound so far: 
 1	\\n\\nDefault: 
 1	\\n\\nTakes hold after a restart.
@@ -6408,12 +6427,12 @@
 1	_6_death_b.png
 1	_6_hand.png
 1	_7_unmade.png
-2	_a
+3	_a
 4	_a.png
 1	_ahead
 1	_armor.tooltip
 1	_axe
-2	_b
+3	_b
 3	_b.png
 1	_back.png
 1	_beam_
@@ -6557,7 +6576,6 @@
 2	ac_damage
 1	acacia_sapling
 1	accelerationStartTick
-1	accent
 4	accumulating
 4	accumulating_end
 2	acropolis
@@ -7423,6 +7441,7 @@
 1	barrel_door_open
 2	barrels
 1	barrow
+1	bars
 1	bartle
 1	basalt
 1	basalt_side
@@ -7733,7 +7752,7 @@
 3	boros_breath
 2	boros_volley
 1	bos
-62	boss
+64	boss
 1	boss progress
 1	boss:
 2	bossAt
@@ -8131,7 +8150,6 @@
 1	cave_dweller:spotted
 1	cb3f55d3-645c-4f38-a497-9c13a33db5cf
 1	cease
-1	ceiling
 1	center
 11	centeredbod
 1	cerberus
@@ -8580,8 +8598,8 @@
 2	crown
 1	crown_breaker
 1	crownwheel_pursuit
+1	crucible,prison_block,cistern,sentinel_gallery,echo_vault,broken_bridge
 1	cruel
-1	crumble
 2	crying
 2	crystal
 3	crystalBarrageActive
@@ -9396,7 +9414,7 @@
 1	enchanting_table
 1	enchantment
 1	enchantmentPierce
-20	end
+21	end
 1	end guardian
 1	end_0.png
 1	end_1.png
@@ -9862,6 +9880,7 @@
 1	finalThemeStarted
 4	final_dive
 2	final_sentence
+1	final_state
 1	finale
 1	finally (?:got|beat|killed|did|made|found|finished)
 14	find
@@ -9922,7 +9941,7 @@
 1	flint
 5	flip
 2	flood
-3	floor
+2	floor
 1	floor 
 1	flower
 1	flowers
@@ -10724,6 +10743,7 @@
 1	groidcine.autoshotgui
 5	groidcine.debug
 1	groidcine.delvesteps
+1	groidcine.keeprooms
 1	groidcine.noghost
 1	groidcine.wisptrace
 1	groidcine_actor
@@ -10888,7 +10908,7 @@
 1	guard_charred
 1	guard_knight
 2	guarded
-5	guardian
+7	guardian
 3	guardian_dive
 1	guardian_of_hell
 1	guarding
@@ -11055,7 +11075,6 @@
 1	have i killed
 1	have you heard of {k}
 1	having you around makes me happy
-1	hazards
 1	hbu
 1	hd_arena.png
 1	hd_dead
@@ -11291,7 +11310,6 @@
 1	hold your tongue
 2	holding
 1	holding 
-1	hole
 2	hole_vortex
 1	hollow
 1	holm
@@ -11633,7 +11651,7 @@
 2	iam
 1	ice_cream
 1	icecream
-26	id
+27	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -11993,6 +12011,8 @@
 1	keep picking up
 1	keep picking up for me again
 1	keep this spot
+1	keep_
+3	keeprooms
 1	keeps
 1	kek
 1	kelp
@@ -12091,6 +12111,7 @@
 1	kind_gift
 1	kind_tame
 2	kinda
+2	kinds
 1	king
 1	kingStir
 1	kingStirMinutes
@@ -12174,7 +12195,6 @@
 1	landed
 1	landing
 1	lands
-1	lane
 2	lanes
 1	language
 14	lantern
@@ -12212,10 +12232,9 @@
 1	latter
 1	lattice
 3	launch
-12	lava
+11	lava
 1	lava_eater
 1	lavender
-1	layouts
 3	lead
 2	lean
 2	lean_in
@@ -12374,7 +12393,7 @@
 1	lifesaver
 2	lifesteal
 9	lifetime
-10	light
+9	light
 1	light me up
 1	light the way
 4	light_alternative
@@ -12713,6 +12732,7 @@
 30	main
 1	mainBooster
 3	main_controller
+1	main_path
 1	majruszsdifficulty:cerberus
 2	mak
 8	make
@@ -12800,7 +12820,7 @@
 3	mate
 1	math
 2	maul
-5	max
+7	max
 1	maxBeamTime
 1	maxBeamsPerVolley
 1	maxConcurrentFireballs
@@ -12945,7 +12965,7 @@
 5	mine
 35	minecraft
 3	minecraft:
-3	minecraft:air
+4	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
 4	minecraft:ambient.basalt_deltas.loop
 8	minecraft:ambient.basalt_deltas.mood
@@ -13646,7 +13666,7 @@
 1	no cap
 1	no caravan
 2	no command understood
-1	no delve theme is installed
+1	no delve room set is installed
 1	no fight (phase 
 1	no friends
 1	no journal is left behind
@@ -14206,7 +14226,7 @@
 1	pilgrims
 1	pillager
 3	pillager_outpost
-10	pillar
+9	pillar
 2	pillar (DagonAttacks)
 2	pillar ring
 4	pillar_latch
@@ -14287,6 +14307,7 @@
 1	poisonous_potato
 3	poke
 3	polite
+1	pool
 1	pooling
 2	poppy
 1	pores
@@ -14382,7 +14403,6 @@
 1	projector_world_
 1	projector_world_behind.png
 1	projector_world_close.png
-1	props
 1	prot_pierce
 1	prot_shred
 1	protection
@@ -14399,7 +14419,6 @@
 1	pull_axe_from_back
 1	pull_sword_out
 3	pullingBack
-1	pulse
 1	pumpkin_pie
 1	pumpkin_seeds
 1	punch
@@ -14870,6 +14889,8 @@
 1	roll
 6	rolledDay
 1	roof_collapse
+1	room 
+1	rooms
 56	root
 2	root2
 4	root_skeleton
@@ -15053,7 +15074,7 @@
 2	scythe
 1	sea_lantern
 1	seagrass
-3	seal
+4	seal
 1	seal_ejected
 1	seal_test
 1	seal_veil
@@ -15303,7 +15324,7 @@
 2	sites
 5	six
 3	sixty
-4	size
+5	size
 4	skarrier_mobs
 1	skedaddle
 4	skeleton
@@ -15406,7 +15427,6 @@
 3	sleepState
 2	sleeping
 1	sleeping_state
-1	slick
 1	slick_catacomb_stone
 5	slide
 2	slider
@@ -15718,7 +15738,7 @@
 1	starfall_chain
 2	stars
 2	starshardBurstDone
-13	start
+14	start
 1	start 
 1	start collecting
 1	start grabbing
@@ -15997,7 +16017,6 @@
 1	swarm
 11	sweep
 1	sweep up
-2	sweeper
 1	sweeping
 2	sweet
 1	sweetBerryBush
@@ -16148,6 +16167,7 @@
 1	temperature
 1	temperatureInc
 1	tempest
+1	template
 1	temple_duality
 1	temple_of_duality
 5	ten
@@ -16449,6 +16469,7 @@
 1	the feat it
 1	the feeted
 1	the first champion
+1	the floor could not be laid out
 1	the following 
 1	the game
 1	the goal (
@@ -16592,7 +16613,6 @@
 1	tier_fed_up
 1	tier_hurt
 1	tiers
-1	tile
 1	tilt_
 10	time
 1	time in the floor, lower for more willingness to dive.
@@ -16867,7 +16887,6 @@
 1	transforming
 4	translate
 1	translation
-3	trap
 3	trash
 1	travelersbackpack
 1	trawler
@@ -17215,7 +17234,7 @@
 1	voice1
 1	voice2
 2	voicechat
-3	void
+2	void
 1	void worm
 1	voidVignetteEnabled
 1	voidVignetteIntensity
@@ -17309,7 +17328,6 @@
 3	walking
 2	walking_phase2
 1	walkto
-1	wall
 5	waltz
 1	wand
 1	wandering_eye
@@ -17329,7 +17347,7 @@
 1	ware
 5	warlock
 3	warlord
-8	warn
+7	warn
 1	warning
 1	warning you about danger
 2	warnings
@@ -17413,7 +17431,7 @@
 6	weaver
 1	weeps
 1	weigh point
-5	weight
+7	weight
 1	welcome back
 2	well
 2	well done

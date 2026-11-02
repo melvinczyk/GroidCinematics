@@ -4,105 +4,115 @@ import net.minecraft.util.RandomSource;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 /**
- * Which doors a delve offers after each room: three floors of {@link #ROOMS} rooms, the last a guardian (the final floor's a boss). The rules keep it
- * from repeating: no elite twice running or before the third room, no rest twice, a rest offered before every guardian, a shrine offered at least once a floor,
- * and the first room is always a fight. Pure logic: tested without a world.
+ * What the rooms of a floor are for, and the routes offered when it is cleared (docs/proposals/MEMORY_DUNGEONS.md §13). A floor has its entrance and guardian,
+ * one shrine and one rest (in rooms that allow them, dead ends first), sometimes an altar and a treasure room, an elite away from the entrance from the second
+ * floor on, now and then an ambush, and fights in the rest. Pure logic: tested without a world.
  */
 public final class Plan {
-    public static final int FLOORS = 3, ROOMS = 6;
+    public static final int FLOORS = 3;
 
-    /** A door: the room behind it, how it is bent, what it pays. */
-    public record Offer(RoomKind kind, @Nullable Mutator mutator, Reward reward) {
+    /** A way down after a floor: its name, the mutator every fight on the next floor carries, rooms added, and whether it pays more. */
+    public record Route(String name, @Nullable Mutator mutator, int extra, boolean rich) {
         public String text() {
-            StringBuilder s = new StringBuilder(kind.label);
-            if (reward != Reward.NONE) s.append(" - ").append(reward.label);
-            if (mutator != null) s.append("\n").append(mutator.label);
+            StringBuilder s = new StringBuilder(name);
+            if (mutator != null) s.append("\n").append(mutator.label).append(": ").append(mutator.desc);
+            if (extra > 0) s.append("\n+").append(extra).append(" rooms");
+            if (rich) s.append("\nRicher: a treasure room, double Fragments");
             return s.toString();
         }
     }
 
-    private final RandomSource rnd;
-    private RoomKind last = RoomKind.COMBAT;
-    private int shrines, floorOf = -1;
-    private boolean shrineOffered;
+    /** One room's part: what it is, what clearing it pays, how it is bent. */
+    public record Part(RoomKind kind, Reward reward, @Nullable Mutator mutator) {}
 
-    public Plan(RandomSource rnd) {
-        this.rnd = rnd;
-    }
+    public static final Route FIRST = new Route("The way in", null, 0, false);
 
-    /** The doors after the room before ({@code floor}, {@code room}); one door for a guardian or boss. */
-    public List<Offer> offers(int floor, int room) {
-        if (floor != floorOf) {
-            floorOf = floor;
-            shrines = 0;
-            shrineOffered = false;
-        }
-        if (room == ROOMS - 1) return List.of(new Offer(floor == FLOORS - 1 ? RoomKind.BOSS : RoomKind.GUARDIAN, null, Reward.NONE));
-        List<RoomKind> kinds = new ArrayList<>();
-        if (room == 0) {
-            kinds.add(RoomKind.COMBAT);
-            kinds.add(rnd.nextInt(3) == 0 ? RoomKind.AMBUSH : RoomKind.COMBAT);
-        } else {
-            int want = rnd.nextInt(3) == 0 ? 3 : 2;
-            if (room == ROOMS - 2) kinds.add(RoomKind.REST);
-            else if (room >= 3 && !shrineOffered) kinds.add(RoomKind.BOON);
-            for (int tries = 0; kinds.size() < want && tries < 20; tries++) {
-                RoomKind k = roll(room);
-                if (k == RoomKind.ELITE && (last == RoomKind.ELITE || kinds.contains(RoomKind.ELITE))) continue;
-                if (!kinds.contains(k)) kinds.add(k);
+    private Plan() {}
+
+    /**
+     * Parts for a floor's rooms. Index 0 is the entrance, 1 the guardian room (the last floor's boss); for the others {@code allowed} lists what the room may
+     * be, {@code dead} whether it has one doorway, {@code dist} its rooms from the entrance.
+     */
+    public static List<Part> assign(int floor, List<List<RoomKind>> allowed, boolean[] dead, int[] dist, Route route, RandomSource r) {
+        int n = allowed.size();
+        RoomKind[] kind = new RoomKind[n];
+        kind[0] = RoomKind.START;
+        kind[1] = floor == FLOORS - 1 ? RoomKind.BOSS : RoomKind.GUARDIAN;
+        List<RoomKind> quiet = new ArrayList<>(List.of(RoomKind.BOON, RoomKind.REST));
+        if (r.nextInt(2) == 0) quiet.add(RoomKind.CURSE);
+        if (route.rich() || r.nextInt(3) == 0) quiet.add(RoomKind.TREASURE);
+        for (RoomKind q : quiet) {
+            int best = -1, score = -1;
+            for (int i = 2; i < n; i++) {
+                if (kind[i] != null || !allowed.get(i).contains(q) || freeFights(kind, allowed) <= 3) continue;
+                int s = (dead[i] ? 100 : 0) + dist[i] * 3 + r.nextInt(5);
+                if (s > score) {
+                    score = s;
+                    best = i;
+                }
             }
+            if (best >= 0) kind[best] = q;
         }
-        List<Offer> out = new ArrayList<>();
-        Set<Reward> used = new LinkedHashSet<>();
-        for (RoomKind k : kinds) {
-            Reward r = reward(k);
-            for (int i = 0; i < 6 && k == RoomKind.COMBAT && used.contains(r); i++) r = reward(k);
-            used.add(r);
-            if (k == RoomKind.BOON) shrineOffered = true;
-            out.add(new Offer(k, mutator(k, room), r));
+        int elites = floor == 0 ? 0 : floor == FLOORS - 1 ? 2 : 1;
+        for (int e = 0; e < elites; e++) {
+            int best = -1, score = -1;
+            for (int i = 2; i < n; i++) {
+                if (kind[i] != null || !allowed.get(i).contains(RoomKind.ELITE) || dist[i] < 2) continue;
+                int s = dist[i] * 4 + r.nextInt(6);
+                if (s > score) {
+                    score = s;
+                    best = i;
+                }
+            }
+            if (best >= 0) kind[best] = RoomKind.ELITE;
         }
-        if (out.size() == 2 && out.get(0).kind() == RoomKind.COMBAT && out.get(1).kind() == RoomKind.COMBAT && out.get(0).reward() == out.get(1).reward())
-            out.set(1, new Offer(RoomKind.COMBAT, out.get(1).mutator(), out.get(0).reward() == Reward.BOON ? Reward.FRAGMENTS : Reward.BOON));
+        for (int i = 2; i < n; i++) {
+            if (kind[i] != null) continue;
+            kind[i] = allowed.get(i).contains(RoomKind.AMBUSH) && r.nextInt(4) == 0 && dist[i] >= 2 ? RoomKind.AMBUSH
+                    : allowed.get(i).contains(RoomKind.COMBAT) || allowed.get(i).isEmpty() ? RoomKind.COMBAT : allowed.get(i).get(0);
+        }
+        List<Part> out = new ArrayList<>();
+        for (int i = 0; i < n; i++) out.add(new Part(kind[i], reward(kind[i], r), mutator(kind[i], floor, route, r)));
         return out;
     }
 
-    /** The player went through {@code o}'s door. */
-    public void took(Offer o) {
-        last = o.kind();
-        if (o.kind() == RoomKind.BOON) shrines++;
+    private static int freeFights(RoomKind[] kind, List<List<RoomKind>> allowed) {
+        int free = 0;
+        for (int i = 2; i < kind.length; i++) if (kind[i] == null && (allowed.get(i).contains(RoomKind.COMBAT) || allowed.get(i).isEmpty())) free++;
+        return free;
     }
 
-    private RoomKind roll(int room) {
-        int[] w = {38, 12, room < 2 ? 0 : 12, shrines >= 2 ? 0 : 14, room < 2 ? 0 : 8, last == RoomKind.REST ? 0 : 8};
-        RoomKind[] k = {RoomKind.COMBAT, RoomKind.AMBUSH, RoomKind.ELITE, RoomKind.BOON, RoomKind.CURSE, RoomKind.REST};
-        int total = 0;
-        for (int x : w) total += x;
-        int r = rnd.nextInt(total);
-        for (int i = 0; i < w.length; i++) if ((r -= w[i]) < 0) return k[i];
-        return RoomKind.COMBAT;
+    /** The ways down offered after {@code floor} is cleared: always a plain one, then a perilous and sometimes a long one. */
+    public static List<Route> routes(int floor, RandomSource r) {
+        List<Route> out = new ArrayList<>();
+        out.add(new Route("The stair", null, 0, false));
+        Mutator m = Mutator.values()[r.nextInt(Mutator.values().length)];
+        out.add(new Route("The perilous way", m, 0, true));
+        if (r.nextInt(2) == 0 || floor == 0) out.add(new Route("The long way round", null, 3, false));
+        return out;
     }
 
-    private Reward reward(RoomKind k) {
+    private static Reward reward(RoomKind k, RandomSource r) {
         return switch (k) {
             case ELITE, GUARDIAN -> Reward.BOON_RARE;
-            case AMBUSH -> rnd.nextBoolean() ? Reward.BOON_RARE : Reward.FRAGMENTS;
+            case AMBUSH -> r.nextBoolean() ? Reward.BOON_RARE : Reward.FRAGMENTS;
             case COMBAT -> {
-                int r = rnd.nextInt(10);
-                yield r < 4 ? Reward.BOON : r < 7 ? Reward.FRAGMENTS : r < 9 ? Reward.HEAL : Reward.VITALITY;
+                int x = r.nextInt(10);
+                yield x < 4 ? Reward.BOON : x < 7 ? Reward.FRAGMENTS : x < 9 ? Reward.HEAL : Reward.VITALITY;
             }
             default -> Reward.NONE;
         };
     }
 
     @Nullable
-    private Mutator mutator(RoomKind k, int room) {
-        if (room == 0 || !k.fights) return null;
-        double chance = k == RoomKind.ELITE ? 0.45 : k == RoomKind.AMBUSH ? 0.4 : 0.3;
-        return rnd.nextDouble() < chance ? Mutator.values()[rnd.nextInt(Mutator.values().length)] : null;
+    private static Mutator mutator(RoomKind k, int floor, Route route, RandomSource r) {
+        if (!k.fights || k == RoomKind.BOSS) return null;
+        if (route.mutator() != null) return route.mutator();
+        if (floor == 0) return null;
+        double chance = k == RoomKind.ELITE ? 0.4 : k == RoomKind.AMBUSH ? 0.35 : 0.2;
+        return r.nextDouble() < chance ? Mutator.values()[r.nextInt(Mutator.values().length)] : null;
     }
 }
