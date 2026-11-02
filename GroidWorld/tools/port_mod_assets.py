@@ -145,7 +145,7 @@ def main():
                     merge(src, rel, side, fix, a.ns, a.sub, a.sound_prefix, skip); continue
                 parts = rel.split("/")
                 if a.from121 and side == "data" and parts[0] == "structure": parts[0] = "structures"
-                if "/".join(parts[:2]) in ("textures/mob_effect", "loot_tables/entities"):
+                if "/".join(parts[:2]) in ("textures/mob_effect", "loot_tables/entities", "loot_tables/blocks") or parts[0] == "blockstates":
                     out = rel
                 elif side == "assets" and parts[0] == "models" and parts[1] == "item":
                     stem = fn[:-5]
