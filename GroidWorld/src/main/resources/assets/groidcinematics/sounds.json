@@ -539,5 +539,7 @@
   "saintsdragons.draconian_swarm_idle1": {"subtitle": "subtitles.groidcinematics.saintsdragons.draconian_swarm_idle", "sounds": [{"name": "groidcinematics:saintsdragons/draconian_swarm_idle1", "attenuation_distance": 32}]},
   "saintsdragons.draconian_swarm_idle2": {"subtitle": "subtitles.groidcinematics.saintsdragons.draconian_swarm_idle", "sounds": [{"name": "groidcinematics:saintsdragons/draconian_swarm_idle2", "attenuation_distance": 32}]},
   "saintsdragons.whettled_strike": {"subtitle": "subtitles.groidcinematics.saintsdragons.whettled_strike", "sounds": [{"name": "groidcinematics:saintsdragons/whettled_strike", "attenuation_distance": 32}]},
-  "saintsdragons.whettled_strike2": {"subtitle": "subtitles.groidcinematics.saintsdragons.whettled_strike2", "sounds": [{"name": "groidcinematics:saintsdragons/whettled_strike2", "attenuation_distance": 32}]}
+  "saintsdragons.whettled_strike2": {"subtitle": "subtitles.groidcinematics.saintsdragons.whettled_strike2", "sounds": [{"name": "groidcinematics:saintsdragons/whettled_strike2", "attenuation_distance": 32}]},
+  "anka.shoot": {"subtitle": "subtitles.groidcinematics.anka.shoot", "sounds": [{"name": "groidcinematics:anka/shoot0"}, {"name": "groidcinematics:anka/shoot1"}, {"name": "groidcinematics:anka/shoot2"}]},
+  "anka.metal_hit": {"subtitle": "subtitles.groidcinematics.anka.metal_hit", "sounds": [{"name": "groidcinematics:anka/metal_hit0"}, {"name": "groidcinematics:anka/metal_hit1"}, {"name": "groidcinematics:anka/metal_hit2"}]}
 }

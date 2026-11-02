@@ -105,6 +105,7 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("roaring")) com.groid.cinematics.compat.roaring.RoaringCompat.init(bus);
         if (ModList.get().isLoaded("netherman")) com.groid.cinematics.compat.azazel.AzazelCompat.init(bus);
         if (ModList.get().isLoaded("hadean_breathe")) com.groid.cinematics.compat.hadean.HadeanCompat.init(bus);
+        if (ModList.get().isLoaded("vzling")) com.groid.cinematics.compat.vzling.wraith.WraithCompat.init(bus);           // the Ancient Wraith (ported from Anka Mobs; docs/THIRD_PARTY.md)
         if (ModList.get().isLoaded("dungeonnowloading")) com.groid.cinematics.compat.dnl.DnlCompat.init(bus);
         if (ModList.get().isLoaded("block_factorys_bosses")) com.groid.cinematics.compat.bfb.BfbCompat.init(bus);
         if (ModList.get().isLoaded("simplyswords")) com.groid.cinematics.compat.simplyswords.SimplySwordsCompat.init();
