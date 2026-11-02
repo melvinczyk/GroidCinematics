@@ -1179,5 +1179,13 @@
   "subtitles.groidcinematics.stellaria.eini_laser": "Einfarbig laser",
   "subtitles.groidcinematics.stellaria.eini_phase": "Einfarbig phase",
   "subtitles.groidcinematics.stellaria.eini_stars": "Einfarbig stars",
-  "subtitles.groidcinematics.stellaria.eini_tp": "Einfarbig tp"
+  "subtitles.groidcinematics.stellaria.eini_tp": "Einfarbig tp",
+  "entity.groidcinematics.mech_monstrosity": "Mech Monstrosity",
+  "entity.groidcinematics.mech_monstrosity_02": "Mech Monstrosity",
+  "entity.groidcinematics.mech_mba_03": "MBA-03 Missile",
+  "entity.groidcinematics.mech_rocket": "Rocket",
+  "entity.groidcinematics.mech_mba_05": "MBA-05",
+  "entity.groidcinematics.mech_mba_14": "MBA-14",
+  "attribute.groidcinematics.mech_mmm": "MMM",
+  "attribute.groidcinematics.mech_monstrosity_data": "Mech Monstrosity Data"
 }

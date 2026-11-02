@@ -29,6 +29,11 @@ final class PortShots {
             {"groidcinematics:einfarbig", "execute positioned ~ ~2 ~40 run groid stellaria einfarbig", "einfarbig"},
     };
 
+    /** {@code -Pautoshot=portedmech}: the Mech Monstrosity alone (it fights for a good while: a long second frame). */
+    private static final String[][] MECH = {
+            {"groidcinematics:mech_monstrosity", "execute positioned ~ ~ ~14 run groid mechmonstrosity summon", "mech"},
+    };
+
     /** {@code -Pautoshot=portedshow}: each new body stood still ({@code NoAI}) in front of the camera for a clean frame: id, distance ahead, height, pitch. */
     private static final String[][] SHOW = {
             {"ancient_wraith", "9", "0", "5"}, {"soul_skeleton", "4", "0", "10"},
@@ -100,7 +105,7 @@ final class PortShots {
             return true;
         });
         String mode = AutoShot.mode();
-        for (String[] b : mode.equals("portedarenas") ? new String[0][] : mode.equals("portednew") ? NEW : BOSSES) {
+        for (String[] b : mode.equals("portedarenas") ? new String[0][] : mode.equals("portednew") ? NEW : mode.equals("portedmech") ? MECH : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); return true; });
@@ -116,7 +121,7 @@ final class PortShots {
             });
             AutoShot.wait(60);
         }
-        String[][] arenas = mode.equals("portednew") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
+        String[][] arenas = mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
         int x = 400;
         for (String[] a : arenas) {
             int ax = x;
