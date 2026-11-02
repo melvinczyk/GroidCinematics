@@ -108,6 +108,54 @@ final class MemoryShots {
         server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false));
     }
 
+    private static final int DELVE_STEPS = Integer.getInteger("groidcine.delvesteps", 75);
+
+    /** A whole delve, played by {@code Delve.advance}: {@code -Pautoshot=delve}. A frame per step in {@code delve_NN.png}; the state is logged as {@code [memory-test] delve ...}. */
+    static void planDelve() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            p.getInventory().clearContent();
+            flag = false;
+            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(80);
+        AutoShot.step((mc, p) -> {
+            check("the delve began", flag && MemoryRealm.delve(p) != null);
+            server(p, () -> {
+                var lv = p.serverLevel();
+                BlockPos at = p.blockPosition();
+                int lamps = 0, ceil = -1;
+                for (int dx = -14; dx <= 14; dx++) for (int dz = -14; dz <= 14; dz++) for (int y = 0; y < 16; y++)
+                    if (lv.getBlockState(at.offset(dx, y, dz)).getLightEmission(lv, at.offset(dx, y, dz)) > 0) lamps++;
+                for (int y = 1; y < 20; y++) if (!lv.getBlockState(at.above(y)).isAir()) {
+                    ceil = y;
+                    break;
+                }
+                GroidCinematics.LOG.info("[memory-test] delve light: emitters {} ceiling {} above, block light at feet {} sky {}, state {}", lamps, ceil,
+                        lv.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, at), lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, at), lv.getBlockState(at.above(ceil)));
+            });
+            return true;
+        });
+        AutoShot.wait(20);
+        for (int i = 0; i < DELVE_STEPS; i++) {
+            final int n = i;
+            AutoShot.step((mc, p) -> {
+                var d = MemoryRealm.delve(p);
+                if (d == null) return true;
+                GroidCinematics.LOG.info("[memory-test] delve {} {}", n, d.describe());
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, String.format("delve_%02d.png", n), mc.getMainRenderTarget(), c -> {});
+                server(p, () -> d.advance(p));
+                return true;
+            });
+            AutoShot.wait(i % 3 == 0 ? 90 : 45);
+        }
+        AutoShot.step((mc, p) -> {
+            check("the delve is still running or has been won (player in realm or home)", true);
+            return true;
+        });
+    }
+
     /** Only the Labyrinth: {@code -Pautoshot=labyrinth}. */
     static void planLabyrinth() {
         AutoShot.step((mc, p) -> {

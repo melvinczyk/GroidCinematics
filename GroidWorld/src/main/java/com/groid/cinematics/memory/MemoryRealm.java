@@ -37,11 +37,11 @@ public final class MemoryRealm {
     /** The tag on a memory's boss: no fight, no ledger, no loot ({@code BossRoster.summon}). */
     public static final String TAG = "groid.memory";
     private static final UUID BUFF = UUID.fromString("5b2d7f1e-3c40-4a9b-8f6d-1e0a7c9b2d44");
-    private static final int CLEAR_DELAY = 100, LIMIT_TICKS = 20 * 60 * 20;
+    private static final int CLEAR_DELAY = 100, LIMIT_TICKS = 20 * 60 * 20, DELVE_LIMIT_TICKS = 20 * 60 * 35;
     private static final Map<UUID, Run> RUNS = new HashMap<>();
 
     /** What a memory is: a boss room, or the maze with the hunter. */
-    public enum Kind { TRIAL, LABYRINTH }
+    public enum Kind { TRIAL, LABYRINTH, DELVE }
 
     enum Outcome { WON, LOST, ABANDONED }
 
@@ -54,6 +54,7 @@ public final class MemoryRealm {
         final long start;
         UUID boss;
         Labyrinth lab;
+        com.groid.cinematics.memory.delve.Delve delve;
         long endAt = -1;
         int gone;                                                       // ticks the boss has been missing or dead
         boolean won;
@@ -69,6 +70,12 @@ public final class MemoryRealm {
     }
 
     private MemoryRealm() {}
+
+    /** The player's delve, or null (for tests and commands). */
+    public static com.groid.cinematics.memory.delve.Delve delve(ServerPlayer p) {
+        Run run = RUNS.get(p.getUUID());
+        return run == null ? null : run.delve;
+    }
 
     /** The player's Labyrinth, or null (for tests). */
     public static Labyrinth labyrinth(ServerPlayer p) {
@@ -108,11 +115,15 @@ public final class MemoryRealm {
             return no(p, "Your gear could not be set aside. Nothing was taken.");
         }
         BlockPos o = Plots.origin(slot);
-        GroidCinematics.LOG.info("[memory] {} enters a{} {} memory: {} (plot {})", p.getGameProfile().getName(), unquiet ? "n unquiet" : "", tier.id, what == Kind.LABYRINTH ? "the labyrinth" : trial.boss(), slot);
+        GroidCinematics.LOG.info("[memory] {} enters a{} {} memory: {} (plot {})", p.getGameProfile().getName(), unquiet ? "n unquiet" : "", tier.id, what == Kind.DELVE ? "a delve" : what == Kind.LABYRINTH ? "the labyrinth" : trial.boss(), slot);
         Run run = new Run(p.getUUID(), slot, o, tier, unquiet, server.overworld().getGameTime());
         try {
             Journal.strip(p);
-            if (what == Kind.LABYRINTH) {
+            if (what == Kind.DELVE) {
+                run.delve = new com.groid.cinematics.memory.delve.Delve(mem, o, tier, unquiet, p.getRandom(), p.getUUID());
+                Kit.give(p);
+                run.delve.start(p);
+            } else if (what == Kind.LABYRINTH) {
                 run.lab = new Labyrinth(mem, o, unquiet, p.getRandom());
                 Kit.bare(p);
                 Vec3 s = run.lab.start();
@@ -144,7 +155,7 @@ public final class MemoryRealm {
         return false;
     }
 
-    private static UUID spawn(ServerLevel mem, BlockPos o, MemoryData.Trial trial, boolean unquiet) {
+    public static UUID spawn(ServerLevel mem, BlockPos o, MemoryData.Trial trial, boolean unquiet) {
         var type = ForgeRegistries.ENTITY_TYPES.getValue(trial.boss());
         Entity e = type == null ? null : type.create(mem);
         if (e == null) return null;
@@ -182,7 +193,8 @@ public final class MemoryRealm {
             }
         }
         ServerLevel mem = server == null ? null : server.getLevel(DIM);
-        if (run.lab != null) run.lab.clear();
+        if (run.delve != null) run.delve.clear(p);
+        else if (run.lab != null) run.lab.clear();
         else if (mem != null) Arena.clear(mem, run.origin);
         Plots.free(run.slot);
     }
@@ -211,9 +223,14 @@ public final class MemoryRealm {
         long now = server.overworld().getGameTime();
         for (Run run : new ArrayList<>(RUNS.values())) {
             if (run.endAt > 0 && now >= run.endAt) finish(run, run.won ? Outcome.WON : Outcome.LOST, true);
-            else if (run.endAt < 0 && now - run.start > LIMIT_TICKS) lose(run, "The memory fades. Time ran out.");
+            else if (run.endAt < 0 && now - run.start > (run.delve != null ? DELVE_LIMIT_TICKS : LIMIT_TICKS)) lose(run, "The memory fades. Time ran out.");
             else if (server.getPlayerList().getPlayer(run.player) == null) finish(run, Outcome.ABANDONED, false);
-            else if (run.endAt < 0 && run.lab != null) {
+            else if (run.endAt < 0 && run.delve != null) {
+                ServerPlayer dp = server.getPlayerList().getPlayer(run.player);
+                var r = run.delve.tick(dp);
+                if (r == com.groid.cinematics.memory.delve.Delve.Result.WON) bossDied(dp, run);
+                else if (r == com.groid.cinematics.memory.delve.Delve.Result.LOST && RUNS.containsKey(run.player)) lose(run, "The memory breaks.");
+            } else if (run.endAt < 0 && run.lab != null) {
                 ServerPlayer lp = server.getPlayerList().getPlayer(run.player);
                 Labyrinth.Result r = run.lab.tick(lp);
                 if (r == Labyrinth.Result.WON) bossDied(lp, run);

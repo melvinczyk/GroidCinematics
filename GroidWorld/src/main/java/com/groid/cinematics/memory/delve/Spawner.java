@@ -1,0 +1,116 @@
+package com.groid.cinematics.memory.delve;
+
+import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.memory.MemoryRealm;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import javax.annotation.Nullable;
+import java.util.UUID;
+
+/** Makes a {@link Director.Spawn} real: the entity, its depth scaling, its variant, affixes and the room's mutator. */
+final class Spawner {
+    private static final UUID DEPTH_HP = id(1), DEPTH_DMG = id(2), VARIANT = id(3), VARIANT2 = id(4), AFFIX = id(5), AFFIX2 = id(6), ELITE_HP = id(7), ELITE_DMG = id(8), MUT = id(9);
+
+    private Spawner() {}
+
+    private static UUID id(int n) {
+        return UUID.nameUUIDFromBytes(("delve:mob:" + n).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    /** The mob, or null when its type is not there. It targets {@code p} at once. */
+    @Nullable
+    static Mob spawn(ServerLevel level, BlockPos at, Director.Spawn s, int depth, @Nullable Mutator mut, boolean unquiet, ServerPlayer p) {
+        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(s.entity());
+        Entity e = type == null ? null : type.create(level);
+        if (!(e instanceof Mob m)) return null;
+        m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.random.nextFloat() * 360f, 0f);
+        m.addTag(MemoryRealm.TAG);
+        m.setPersistenceRequired();
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
+        double hp = 1 + depth * 0.06, dmg = 1 + depth * 0.04;
+        if (unquiet) {
+            hp *= 1.5;
+            dmg *= 1.4;
+        }
+        mod(m, Attributes.MAX_HEALTH, DEPTH_HP, hp - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        mod(m, Attributes.ATTACK_DAMAGE, DEPTH_DMG, dmg - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        String prefix = "";
+        switch (s.variant()) {
+            case HOLLOW -> {
+                mod(m, Attributes.MOVEMENT_SPEED, VARIANT, 0.35, AttributeModifier.Operation.MULTIPLY_BASE);
+                mod(m, Attributes.MAX_HEALTH, VARIANT2, -0.4, AttributeModifier.Operation.MULTIPLY_TOTAL);
+                m.addEffect(new MobEffectInstance(MobEffects.GLOWING, Integer.MAX_VALUE, 0, false, false));
+                prefix = "Hollow ";
+            }
+            case BULWARK -> {
+                mod(m, Attributes.MAX_HEALTH, VARIANT, 0.6, AttributeModifier.Operation.MULTIPLY_TOTAL);
+                mod(m, Attributes.ARMOR, VARIANT2, 8, AttributeModifier.Operation.ADDITION);
+                mod(m, Attributes.MOVEMENT_SPEED, id(10), -0.15, AttributeModifier.Operation.MULTIPLY_BASE);
+                mod(m, Attributes.KNOCKBACK_RESISTANCE, id(11), 0.6, AttributeModifier.Operation.ADDITION);
+                prefix = "Bulwark ";
+            }
+            case VEILED -> {
+                m.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, Integer.MAX_VALUE, 0, false, false));
+                prefix = "Veiled ";
+            }
+            default -> { }
+        }
+        if (s.elite()) {
+            mod(m, Attributes.MAX_HEALTH, ELITE_HP, s.guardian() ? 4.5 : 2.5, AttributeModifier.Operation.MULTIPLY_TOTAL);
+            mod(m, Attributes.ATTACK_DAMAGE, ELITE_DMG, s.guardian() ? 0.5 : 0.3, AttributeModifier.Operation.MULTIPLY_TOTAL);
+            StringBuilder tag = new StringBuilder();
+            for (Director.Affix a : s.affixes()) {
+                tag.append(tag.length() == 0 ? "" : ", ").append(name(a));
+                switch (a) {
+                    case SWIFT -> mod(m, Attributes.MOVEMENT_SPEED, AFFIX, 0.3, AttributeModifier.Operation.MULTIPLY_BASE);
+                    case TOUGH -> {
+                        mod(m, Attributes.MAX_HEALTH, AFFIX, 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL);
+                        mod(m, Attributes.ARMOR, AFFIX2, 6, AttributeModifier.Operation.ADDITION);
+                    }
+                    case BRUTAL -> mod(m, Attributes.ATTACK_DAMAGE, AFFIX2, 0.6, AttributeModifier.Operation.MULTIPLY_TOTAL);
+                    case GLOWING -> m.addEffect(new MobEffectInstance(MobEffects.GLOWING, Integer.MAX_VALUE, 0, false, false));
+                }
+            }
+            m.setCustomName(Component.literal((s.guardian() ? "Guardian " : "Elite ") + m.getType().getDescription().getString() + (tag.length() > 0 ? " (" + tag + ")" : "")));
+            m.setCustomNameVisible(true);
+        } else if (!prefix.isEmpty()) {
+            m.setCustomName(Component.literal(prefix + m.getType().getDescription().getString()));
+        }
+        if (mut == Mutator.FRENZY) mod(m, Attributes.MOVEMENT_SPEED, MUT, 0.3, AttributeModifier.Operation.MULTIPLY_BASE);
+        else if (mut == Mutator.GLASS) mod(m, Attributes.ATTACK_DAMAGE, MUT, 0.5, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        else if (mut == Mutator.DARKNESS) m.addEffect(new MobEffectInstance(MobEffects.GLOWING, Integer.MAX_VALUE, 0, false, false));
+        m.setHealth(m.getMaxHealth());
+        if (!level.addFreshEntity(m)) {
+            GroidCinematics.LOG.warn("[delve] {} was not added", s.entity());
+            return null;
+        }
+        m.setTarget(p);
+        return m;
+    }
+
+    private static String name(Director.Affix a) {
+        String n = a.name();
+        return n.charAt(0) + n.substring(1).toLowerCase(java.util.Locale.ROOT);
+    }
+
+    private static void mod(Mob m, Attribute a, UUID id, double v, AttributeModifier.Operation op) {
+        AttributeInstance in = m.getAttribute(a);
+        if (in == null || v == 0) return;
+        in.removeModifier(id);
+        in.addPermanentModifier(new AttributeModifier(id, "delve", v, op));
+    }
+}
