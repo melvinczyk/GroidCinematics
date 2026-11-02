@@ -85,7 +85,6 @@ implements GeoAnimatable {
     public static final double BLEND_SECONDS = 0.4;
     public static final double DETECTION_RANGE = 25.0;
     public static final double COMBAT_LEASH = 60.0;
-    public static final double MUSIC_RADIUS = 75.0;
     private final AnimatableInstanceCache animatableCache = GeckoLibUtil.createInstanceCache((GeoAnimatable)this);
     private final ServerBossEvent bossBar = new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
     private int lastSeenAnimationGen = -1;
@@ -144,12 +143,6 @@ implements GeoAnimatable {
     private static final int DEATH_ANIM_TICKS = 160;
     private static final int DEATH_PILLAR_TICK = 76;
     private static final int DEATH_VANISH_TICK = 110;
-    private static final int MUSIC_LOOP_TICKS_PHASE_1 = 4600;
-    private static final int MUSIC_LOOP_TICKS_PHASE_2 = 3160;
-    private final Set<UUID> musicListeners = new HashSet<UUID>();
-    private String currentMusicTrack = "";
-    private int musicTimer;
-    private int musicRetryTicks;
     private int lastSeenSkipFlash = -1;
     private static final int SKIP_HIDE_TICKS = 8;
     private int skipHideTicks;
@@ -266,8 +259,6 @@ implements GeoAnimatable {
             this.tickLeap();
             this.tickScheduled();
             this.tickClock();
-            this.tickMusicLoop();
-            this.tickMusicListeners();
             if (this.thronePos == null) {
                 this.applyConfigAttributes();
             }
@@ -278,7 +269,6 @@ implements GeoAnimatable {
             }
             this.tickFootsteps();
             if (!this.isSeated() && !this.isIntroPlaying() && this.getTarget() != null) {
-                this.ensureCombatMusic();
             }
             this.tickOutOfCombatReset();
         }
@@ -527,7 +517,6 @@ implements GeoAnimatable {
         this.introLockTicks = 20;
         this.auraArmed = false;
         this.setTarget(null);
-        this.stopMusic();
         this.getEvaluator().resetForNewFight();
         this.hasReturnedToThrone = true;
         this.returnToThrone();
@@ -556,7 +545,6 @@ implements GeoAnimatable {
                 this.introTicks = 0;
                 this.setSeated(false);
                 this.getEvaluator().setTimeSkipTimer(460);
-                this.switchMusicTrack("slb.te.music.1");
                 this.setAnimationState("intro_cutscene", 8);
             }
             return;
@@ -575,7 +563,6 @@ implements GeoAnimatable {
             this.introTicks = -1;
             this.introPlayed = true;
             this.setAnimationState(null, 8);
-            this.ensureCombatMusic();
         }
     }
 
@@ -719,7 +706,6 @@ implements GeoAnimatable {
         }
         if (landed && this.auraArmed && !this.level().isClientSide) {
             this.auraArmed = false;
-            this.switchMusicTrack("slb.te.music.2");
             this.abortIntro();
             this.getEvaluator().forceJumpTimeSkip();
         }
@@ -803,7 +789,6 @@ implements GeoAnimatable {
             this.heal((float)((double)this.getMaxHealth() * 0.04 / 20.0));
             return;
         }
-        this.stopMusic();
         if (this.thronePos != null && !this.hasReturnedToThrone && this.position().distanceToSqr(this.thronePos) > 1.0) {
             this.hasReturnedToThrone = true;
             this.introPlayed = false;
@@ -834,7 +819,6 @@ implements GeoAnimatable {
         this.animationLocked = true;
         this.cancelScriptedLeap();
         this.releaseAllGravityHolds();
-        this.playFinalMusicTrack("slb.te.music.4");
         this.playDeathCue("slb.aw.death");
         this.bossBar.removeAllPlayers();
     }
@@ -913,118 +897,6 @@ implements GeoAnimatable {
             double dz = (this.getRandom().nextDouble() * 2.0 - 1.0) * 4.0;
             this.level().addFreshEntity((Entity)new ExperienceOrb(this.level(), this.getX() + dx, this.getY(), this.getZ() + dz, 150));
         }
-    }
-
-    private int musicLoopTicks() {
-        return this.getPhase() == 2 ? 3160 : 4600;
-    }
-
-    public void setTarget(@Nullable LivingEntity target) {
-        boolean hadTarget = this.getTarget() != null;
-        super.setTarget(target);
-        if (!hadTarget && target != null && this.getPhase() == 1) {
-            this.switchMusicTrackOnce("slb.te.music.1");
-        }
-    }
-
-    public void playFinalMusicTrack(String soundId) {
-        this.switchMusicTrack(soundId);
-        this.musicTimer = 0;
-    }
-
-    public void switchMusicTrackOnce(String soundId) {
-        if (soundId.equals(this.currentMusicTrack)) {
-            return;
-        }
-        this.switchMusicTrack(soundId);
-    }
-
-    public void switchMusicTrack(String soundId) {
-        Level level = this.level();
-        if (!(level instanceof ServerLevel)) {
-            return;
-        }
-        ServerLevel serverLevel = (ServerLevel)level;
-        this.currentMusicTrack = soundId;
-        this.musicTimer = this.musicLoopTicks();
-        ClientboundStopSoundPacket stopPacket = new ClientboundStopSoundPacket(null, SoundSource.MUSIC);
-        SoundEvent music = ModSounds.get(soundId);
-        for (ServerPlayer player : serverLevel.players()) {
-            if (!this.canHearMusic(player)) continue;
-            player.connection.send((Packet)stopPacket);
-            if (music == null) continue;
-            this.sendMusicTo(player, music);
-            this.musicListeners.add(player.getUUID());
-        }
-    }
-
-    private void sendMusicTo(ServerPlayer player, SoundEvent music) {
-        player.connection.send((Packet)new ClientboundSoundPacket(Holder.direct(music), SoundSource.MUSIC, player.getX(), player.getY(), player.getZ(), 10.0f, 1.0f, player.getRandom().nextLong()));
-    }
-
-    private boolean canHearMusic(ServerPlayer player) {
-        return player.isAlive() && player.level() == this.level() && (double)this.distanceTo((Entity)player) <= 75.0;
-    }
-
-    private void ensureCombatMusic() {
-        if (!this.musicListeners.isEmpty()) {
-            return;
-        }
-        if (this.musicRetryTicks-- > 0) {
-            return;
-        }
-        this.musicRetryTicks = 20;
-        this.switchMusicTrack(this.getPhase() == 2 ? "slb.te.music.3" : "slb.te.music.2");
-    }
-
-    private void tickMusicLoop() {
-        if (this.musicTimer <= 0) {
-            return;
-        }
-        if (--this.musicTimer > 0) {
-            return;
-        }
-        this.switchMusicTrack(this.getPhase() == 2 ? "slb.te.music.3" : "slb.te.music.2");
-    }
-
-    private void tickMusicListeners() {
-        if (this.musicListeners.isEmpty()) {
-            return;
-        }
-        Level level = this.level();
-        if (!(level instanceof ServerLevel)) {
-            return;
-        }
-        ServerLevel serverLevel = (ServerLevel)level;
-        ClientboundStopSoundPacket stop = new ClientboundStopSoundPacket(null, SoundSource.MUSIC);
-        this.musicListeners.removeIf(id -> {
-            ServerPlayer player = serverLevel.getServer().getPlayerList().getPlayer(id);
-            if (player == null) {
-                return true;
-            }
-            if (this.canHearMusic(player)) {
-                return false;
-            }
-            player.connection.send((Packet)stop);
-            return true;
-        });
-    }
-
-    public void stopMusic() {
-        this.musicTimer = 0;
-        this.currentMusicTrack = "";
-        Level level = this.level();
-        if (!(level instanceof ServerLevel)) {
-            return;
-        }
-        ServerLevel serverLevel = (ServerLevel)level;
-        ClientboundStopSoundPacket stop = new ClientboundStopSoundPacket(null, SoundSource.MUSIC);
-        for (UUID id : this.musicListeners) {
-            ServerPlayer player = serverLevel.getServer().getPlayerList().getPlayer(id);
-            if (player == null) continue;
-            player.connection.send((Packet)stop);
-        }
-        this.musicListeners.clear();
     }
 
     public int getPhase() {

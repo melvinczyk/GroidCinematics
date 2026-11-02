@@ -38,7 +38,7 @@ extends Goal {
     private boolean secondCryFired;
     private boolean darknessFired;
     private boolean titleFired;
-    private boolean musicFired;
+    private boolean specialArmed;
     private boolean teleportFired;
     private boolean walkAnimFired;
     private boolean phaseSetFired;
@@ -70,7 +70,7 @@ extends Goal {
         this.secondCryFired = false;
         this.darknessFired = false;
         this.titleFired = false;
-        this.musicFired = false;
+        this.specialArmed = false;
         this.teleportFired = false;
         this.walkAnimFired = false;
         this.phaseSetFired = false;
@@ -98,9 +98,8 @@ extends Goal {
             this.titleFired = true;
             this.sendBlackTitle();
         }
-        if (!this.musicFired && this.timer >= 4.25) {
-            this.musicFired = true;
-            this.boss.switchMusicTrack("slb.nl.music.2");
+        if (!this.specialArmed && this.timer >= 4.25) {
+            this.specialArmed = true;
             this.boss.armSpecialAttack(1960);
         }
         if (!this.teleportFired && this.timer >= 7.25) {

@@ -127,13 +127,8 @@ implements GeoEntity {
     private Consumer<NightLordEntity> landingAction;
     private boolean leftGroundSinceLeap;
     private int landingWaitTicks;
-    private static final int MUSIC_LOOP_TICKS = 6040;
-    private int musicTimer;
     public static final int SPECIAL_ATTACK_DELAY_TICKS = 1960;
     private int specialAttackTimer;
-    private String currentMusicTrack = "";
-    private static final double MUSIC_RADIUS = 75.0;
-    private final Set<UUID> musicListeners = new HashSet<UUID>();
     private static final int WALK_CYCLE_TICKS = 36;
     private static final int RUN_CYCLE_TICKS = 12;
     private int footstepTick;
@@ -217,8 +212,6 @@ implements GeoEntity {
         this.tickScriptedLeap();
         this.tickLandingAction();
         this.tickTargetFocus();
-        this.tickMusicLoop();
-        this.tickMusicListeners();
         this.tickFootsteps();
         this.tickGiantBoltTrigger();
         this.tickSpecialAttackTimer();
@@ -264,7 +257,6 @@ implements GeoEntity {
         this.setTeleportVisual(TeleportVisual.NONE);
         this.setAnimationState("aw_death", 8);
         this.animationLocked = true;
-        this.stopMusic();
         this.playCueSound("slb.aw.death");
         this.bossBar.removeAllPlayers();
     }
@@ -310,7 +302,6 @@ implements GeoEntity {
             this.heal((float)((double)this.getMaxHealth() * 0.04 / 20.0));
             return;
         }
-        this.stopMusic();
         if (this.phase() != 1) {
             this.setPhase(1);
             this.phaseChangeDone = false;
@@ -320,14 +311,6 @@ implements GeoEntity {
             this.setTeleportVisual(TeleportVisual.NONE);
             this.setTextureSet(0);
             this.setLightningBone(0);
-        }
-    }
-
-    public void setTarget(@Nullable LivingEntity target) {
-        boolean hadTarget = this.getTarget() != null;
-        super.setTarget(target);
-        if (!hadTarget && target != null && this.phase() == 1) {
-            this.switchMusicTrackOnce("slb.nl.music.1");
         }
     }
 
@@ -655,51 +638,6 @@ implements GeoEntity {
         NightLordAttacks.ALL.stream().filter(a -> a.id().equals("soc_special_attack")).findFirst().ifPresent(this.evaluator::forceNextAttack);
     }
 
-    private void tickMusicLoop() {
-        if (this.musicTimer <= 0) {
-            return;
-        }
-        if (--this.musicTimer > 0) {
-            return;
-        }
-        String again = this.currentMusicTrack.isEmpty() ? (this.phase() == 2 ? "slb.nl.music.2" : "slb.nl.music.1") : this.currentMusicTrack;
-        this.switchMusicTrack(again);
-    }
-
-    public void switchMusicTrackOnce(String soundId) {
-        if (soundId.equals(this.currentMusicTrack)) {
-            return;
-        }
-        this.switchMusicTrack(soundId);
-    }
-
-    public void switchMusicTrack(String soundId) {
-        Level level = this.level();
-        if (!(level instanceof ServerLevel)) {
-            return;
-        }
-        ServerLevel serverLevel = (ServerLevel)level;
-        this.currentMusicTrack = soundId;
-        this.musicTimer = 6040;
-        ClientboundStopSoundPacket stopPacket = new ClientboundStopSoundPacket(null, SoundSource.MUSIC);
-        SoundEvent music = ModSounds.get(soundId);
-        for (ServerPlayer player : serverLevel.players()) {
-            if (!this.canHearMusic(player)) continue;
-            player.connection.send((Packet)stopPacket);
-            if (music == null) continue;
-            this.sendMusicTo(player, music);
-            this.musicListeners.add(player.getUUID());
-        }
-    }
-
-    private void sendMusicTo(ServerPlayer player, SoundEvent music) {
-        player.connection.send((Packet)new ClientboundSoundPacket(Holder.direct(music), SoundSource.MUSIC, player.getX(), player.getY(), player.getZ(), 10.0f, 1.0f, player.getRandom().nextLong()));
-    }
-
-    private boolean canHearMusic(ServerPlayer player) {
-        return player.isAlive() && player.level() == this.level() && (double)this.distanceTo((Entity)player) <= 75.0;
-    }
-
     private void tickGiantBoltTrigger() {
         if (this.giantBoltForced) {
             return;
@@ -772,46 +710,6 @@ implements GeoEntity {
         if (sound != null) {
             this.level().playSound(null, this.blockPosition(), sound, SoundSource.HOSTILE, 3.0f, 0.75f);
         }
-    }
-
-    private void tickMusicListeners() {
-        if (this.musicListeners.isEmpty()) {
-            return;
-        }
-        Level level = this.level();
-        if (!(level instanceof ServerLevel)) {
-            return;
-        }
-        ServerLevel serverLevel = (ServerLevel)level;
-        ClientboundStopSoundPacket stop = new ClientboundStopSoundPacket(null, SoundSource.MUSIC);
-        this.musicListeners.removeIf(id -> {
-            ServerPlayer player = serverLevel.getServer().getPlayerList().getPlayer(id);
-            if (player == null) {
-                return true;
-            }
-            if (this.canHearMusic(player)) {
-                return false;
-            }
-            player.connection.send((Packet)stop);
-            return true;
-        });
-    }
-
-    public void stopMusic() {
-        this.musicTimer = 0;
-        this.currentMusicTrack = "";
-        Level level = this.level();
-        if (!(level instanceof ServerLevel)) {
-            return;
-        }
-        ServerLevel serverLevel = (ServerLevel)level;
-        ClientboundStopSoundPacket stop = new ClientboundStopSoundPacket(null, SoundSource.MUSIC);
-        for (UUID id : this.musicListeners) {
-            ServerPlayer player = serverLevel.getServer().getPlayerList().getPlayer(id);
-            if (player == null) continue;
-            player.connection.send((Packet)stop);
-        }
-        this.musicListeners.clear();
     }
 
     public void playCueSound(String soundId) {
