@@ -178,6 +178,22 @@ final class MemoryShots {
                     net.minecraft.client.Screenshot.grab(mc.gameDirectory, "keep_" + room + (high ? "_b" : "_a") + ".png", mc.getMainRenderTarget(), c -> {});
                     return true;
                 });
+                if (high) {                                                                    // its events, as if fought: two waves in, a few seconds on
+                    AutoShot.step((mc, p) -> {
+                        var d = MemoryRealm.delve(p);
+                        if (d != null) task(p, () -> {
+                            d.demo(1);
+                            d.demo(2);
+                        });
+                        return true;
+                    });
+                    await();
+                    AutoShot.wait(140);
+                    AutoShot.step((mc, p) -> {
+                        net.minecraft.client.Screenshot.grab(mc.gameDirectory, "keep_" + room + "_c.png", mc.getMainRenderTarget(), c -> {});
+                        return true;
+                    });
+                }
             }
     }
 

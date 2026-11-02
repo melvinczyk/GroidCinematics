@@ -2030,6 +2030,7 @@
 1	Bulwark 
 1	Burning, but he sent one lately. Not for another 
 1	Burning. A rider could come any night now. Or any time, in the Nether.
+2	BurstTicks
 1	Busy day for the undead. I mean, short.
 1	Busy. 
 2	Button 
@@ -4337,6 +4338,7 @@
 1	Percent of his maximum health he regains for a common enchantment.
 1	Percent of the weapon's own hit (its damage with every buff, from the holder's last few swings with it) that every blow of this move deals: 
 1	Percent of the wearer's real hit that every blow of this move deals; -1 leaves the move's own written numbers.
+2	PeriodSeconds
 1	Phantom Procession
 2	Phase60
 2	PhaseTwo
@@ -4376,6 +4378,7 @@
 9	PostX
 6	PostY
 6	PostZ
+2	Powered
 1	Present and glowing.
 1	Pretty here. Don't tell the zombies.
 1	Pretty well. You're one of the good ones.
@@ -4442,6 +4445,7 @@
 1	Reliable is underrated.
 1	Relic
 1	Reload file
+3	RemainingTicks
 1	Remembered: 
 1	Remembering you
 1	Remnant at 
@@ -6285,7 +6289,7 @@
 1	\\\\d{1,4}x?|x\\\\d{1,4}
 1	\\\\p{M}
 1	\\\\s*(?:[,;.!?]+\\\\s*(?:and\\\\s+)?((?:and\\\\s+)?then|after that|afterwards|also|next)?\\\\s*|\\\\s+(?:and\\\\s+)?((?:and\\\\s+)?then|after that|afterwards|also|plus|next)\\\\s+|\\\\s+and\\\\s+)
-29	\\\\s+
+30	\\\\s+
 1	\\\\s+$
 10	\\\\|
 12	\\n
@@ -6440,6 +6444,7 @@
 1	_black
 3	_boots
 2	_c
+1	_c.png
 4	_chestplate
 4	_defaulted
 5	_defaults_v
@@ -7160,7 +7165,7 @@
 1	asterion_sheathe_axe
 1	asterion_sheathe_swords
 1	asterion_smoke_belch
-18	at
+20	at
 2	at %.2f %.2f %.2f yaw %.1f
 1	at 10 hits; this is about 3x that.
 1	at 6 hits; this is about 3x that, since a Minecraft boss is hit more
@@ -7446,7 +7451,7 @@
 1	basalt
 1	basalt_side
 1	basalt_top
-22	base
+25	base
 1	base 
 1	base of 2000: 2 players 3000, 3 players 4500, 4 players 6750.
 1	base_attack_damage
@@ -8600,6 +8605,7 @@
 1	crownwheel_pursuit
 1	crucible,prison_block,cistern,sentinel_gallery,echo_vault,broken_bridge
 1	cruel
+1	crumble
 2	crying
 2	crystal
 3	crystalBarrageActive
@@ -8787,6 +8793,9 @@
 1	dead_bush
 1	dead_sun_strike
 1	dead_wood
+1	dead_wood_planks
+1	dead_wood_slab
+1	dead_wood_stairs
 1	deal
 1	dear
 54	death
@@ -8851,7 +8860,7 @@
 1	departure
 1	departureCommands
 1	deposit
-1	depth
+2	depth
 1	depth_strider
 1	desc
 1	descend
@@ -9586,7 +9595,7 @@
 2	events
 2	ever
 1	everlasting
-9	every
+11	every
 1	every Orion move to 150 -> primary 
 1	every move: its number x dragon_damage config
 1	everybody
@@ -9795,7 +9804,7 @@
 2	falling
 1	fallingStalactite
 1	fallow
-5	false
+6	false
 2	fam
 1	families
 3	family
@@ -9899,6 +9908,7 @@
 1	fireToNextGapTicks
 1	fire_aspect
 1	fire_burst_cracks
+1	fire_burst_trap
 1	fire_cast
 1	fire_charge
 3	fire_cracks_backwards
@@ -9935,6 +9945,7 @@
 1	flamed_upgrade_smithing_template
 2	flare
 3	flaying
+1	flicker
 5	flightTime
 1	flight_takeoff
 4	flinch
@@ -9945,6 +9956,7 @@
 1	floor 
 1	flower
 1	flowers
+1	fluid
 14	fly
 2	flyIntoWall
 3	flying
@@ -10043,7 +10055,7 @@
 1	freezeWeather
 5	friend
 6	friends
-8	from
+10	from
 1	from moving them. Ignored when musicReactiveVfx is false.
 2	fromMs
 2	front
@@ -10743,6 +10755,7 @@
 1	groidcine.autoshotgui
 5	groidcine.debug
 1	groidcine.delvesteps
+1	groidcine.delvetheme
 1	groidcine.keeprooms
 1	groidcine.noghost
 1	groidcine.wisptrace
@@ -10968,7 +10981,7 @@
 2	guy
 1	gve
 1	gvie
-1	h
+3	h
 2	h_come
 2	h_craft
 2	h_fool
@@ -12011,7 +12024,7 @@
 1	keep picking up
 1	keep picking up for me again
 1	keep this spot
-1	keep_
+2	keep_
 3	keeprooms
 1	keeps
 1	kek
@@ -12232,7 +12245,7 @@
 1	latter
 1	lattice
 3	launch
-11	lava
+12	lava
 1	lava_eater
 1	lavender
 3	lead
@@ -12345,6 +12358,7 @@
 1	legs
 1	lel
 2	lemme
+1	len
 3	lend
 3	length
 4	lerp_mode
@@ -12421,6 +12435,7 @@
 1	lightning_strike
 3	lightning_sword
 3	lightning_sword2
+1	lights
 7	like
 1	like you
 1	lilac
@@ -12837,6 +12852,10 @@
 1	maze_zap
 1	mazesteel_bars
 1	mazesteel_block
+1	mazesteel_brick_slab
+1	mazesteel_brick_stairs
+1	mazesteel_brick_wall
+1	mazesteel_bricks
 1	mazesteel_chain
 1	mazesteel_gate
 1	mazesteel_slab
@@ -12947,6 +12966,7 @@
 1	messier_spawn
 1	messier_star
 1	messier_star_impact
+1	metadata
 1	metal_hit
 1	metal_hit_sound
 2	meteors
@@ -12965,7 +12985,7 @@
 5	mine
 35	minecraft
 3	minecraft:
-4	minecraft:air
+7	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
 4	minecraft:ambient.basalt_deltas.loop
 8	minecraft:ambient.basalt_deltas.mood
@@ -14161,7 +14181,7 @@
 2	phantom_procession
 3	phantoms
 3	pharaoh
-15	phase
+16	phase
 1	phase trial over
 5	phase2
 1	phase2DamageMultiplier
@@ -14306,6 +14326,10 @@
 1	poisoned
 1	poisonous_potato
 3	poke
+1	polished_mazesteel
+1	polished_mazesteel_slab
+1	polished_mazesteel_stairs
+1	polished_mazesteel_wall
 3	polite
 1	pool
 1	pooling
@@ -14419,6 +14443,7 @@
 1	pull_axe_from_back
 1	pull_sword_out
 3	pullingBack
+1	pulse
 1	pumpkin_pie
 1	pumpkin_seeds
 1	punch
@@ -14461,7 +14486,7 @@
 2	qx
 2	qy
 2	qz
-3	r
+6	r
 2	r_call
 2	r_shadow
 1	rabbit_hide
@@ -14787,7 +14812,7 @@
 1	rip oof ugh f
 3	riposte
 1	riptide
-8	rise
+10	rise
 2	riseAt
 1	risp
 4	rite
@@ -15210,6 +15235,7 @@
 1	shale_brick_slab
 1	shale_brick_stairs
 1	shale_bricks
+1	shale_slab
 1	shalker
 2	shardfall
 2	share
@@ -15662,6 +15688,7 @@
 7	speed
 1	speedTenths
 8	spellLevel
+1	spewer
 1	spider
 1	spider_eye
 13	spin
@@ -16130,6 +16157,7 @@
 1	target_eyes
 1	target_feet
 4	targets
+1	tarnished_gold_block
 1	tart
 1	tata
 1	taunt
@@ -16623,6 +16651,7 @@
 41	time set midnight
 36	time set noon
 1	timeWithoutTarget
+1	timed_trap
 4	timer
 2	timers
 1	times
@@ -16977,7 +17006,7 @@
 1	tropical_fish
 4	trotting_wagons
 1	trouble
-12	true
+13	true
 1	true_ending:music.dragon_defeat
 1	truebody
 1	trunk
@@ -17367,7 +17396,7 @@
 1	watcha
 3	watcher
 1	watcher_enforcer
-3	water
+4	water
 1	water breathing
 3	water bucket
 1	water freezes into ice under your feet.

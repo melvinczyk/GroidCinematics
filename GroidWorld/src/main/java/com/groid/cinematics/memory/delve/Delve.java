@@ -74,6 +74,8 @@ public final class Delve {
     private Plan.Route route = Plan.FIRST;
     private Floor floor;
     private Floor.Chamber fighting, last;
+    @Nullable private RoomEvents events;
+    private int waveNo;
     private UUID boss;
     private int bossGone;
     private boolean ended;
@@ -86,7 +88,10 @@ public final class Delve {
         this.rnd = rnd;
         this.player = player;
         List<Theme> all = DelveData.themes();
-        this.theme = all.isEmpty() ? null : all.get(rnd.nextInt(all.size()));
+        Theme pick = all.isEmpty() ? null : all.get(rnd.nextInt(all.size()));
+        String force = System.getProperty("groidcine.delvetheme");                              // dev: -Pautoshot=keeprooms picks the set it shows
+        if (force != null) for (Theme t : all) if (t.id().equals(force)) pick = t;
+        this.theme = pick;
         ACTIVE.put(player, this);
     }
 
@@ -110,6 +115,7 @@ public final class Delve {
     /** Takes the run's effects off the player and clears the plot. */
     public void clear(@Nullable ServerPlayer p) {
         ACTIVE.remove(player);
+        endEvents();
         if (p != null) build.strip(p);
         clearLabels();
         if (floor != null) floor.clear();
@@ -118,6 +124,7 @@ public final class Delve {
 
     /** Builds floor {@code floorNo} along {@link #route} and puts {@code p} in its entrance. */
     private void descend(ServerPlayer p) {
+        endEvents();
         clearLabels();
         if (floor != null) floor.clear();
         int size = theme.rooms() + route.extra() + floorNo;
@@ -176,6 +183,7 @@ public final class Delve {
 
     @Nullable
     public Result tick(ServerPlayer p) {
+        if (demo != null) demo.tick();
         if (ended) return null;
         try {
             return step(p);
@@ -263,6 +271,9 @@ public final class Delve {
         waves.clear();
         int depth = depth();
         waves.addAll(director.waves(theme, depth + (c.kind == RoomKind.AMBUSH ? 2 : 0), c.kind == RoomKind.ELITE, c.kind == RoomKind.GUARDIAN, unquiet, rnd));
+        endEvents();
+        events = c.events.isEmpty() ? null : new RoomEvents(level, c, rnd);
+        waveNo = 0;
         wait = FIGHT_DELAY;
         state = State.FIGHT;
         say(p, c.kind.label + (c.mutator != null ? ". " + c.mutator.label + ": " + c.mutator.desc : ".") + " The doors are barred.", true);
@@ -301,8 +312,14 @@ public final class Delve {
 
     // ---- fighting ----
 
+    private void endEvents() {
+        if (events != null) events.end();
+        events = null;
+    }
+
     private void fight(ServerPlayer p) {
         Floor.Chamber c = fighting;
+        if (events != null) events.tick();
         if (age % 4 == 0) {
             for (var it = mobs.iterator(); it.hasNext(); ) {
                 UUID id = it.next();
@@ -321,6 +338,7 @@ public final class Delve {
         }
         if (!waves.isEmpty()) {
             spawnWave(p, c, waves.poll());
+            if (events != null) events.wave(++waveNo);
             wait = 30;
             return;
         }
@@ -352,6 +370,7 @@ public final class Delve {
 
     private void cleared(ServerPlayer p, Floor.Chamber c) {
         fighting = null;
+        endEvents();
         state = State.ROAM;
         floor.unlock(c);
         level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5f, 1.4f);
@@ -682,6 +701,8 @@ public final class Delve {
     /** Dev ({@code -Pautoshot=keeprooms}): the floor gone and one room of the set placed alone; {@code p} stands in its first doorway (or up high) looking in. */
     public boolean showcase(ServerPlayer p, String id, boolean high) {
         ended = true;
+        if (demo != null) demo.end();
+        demo = null;
         clearLabels();
         if (floor != null) floor.clear();
         floor = Floor.single(level, theme, id, o, rnd);
@@ -696,6 +717,16 @@ public final class Delve {
         p.onUpdateAbilities();
         p.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, high ? 25f : 5f);
         return true;
+    }
+
+    @Nullable private RoomEvents demo;
+
+    /** Dev: the showcased room's events run as if it were fought, wave {@code n} let loose. */
+    public boolean demo(int n) {
+        if (floor == null || floor.rooms.isEmpty()) return false;
+        if (demo == null) demo = new RoomEvents(level, floor.rooms.get(0), rnd);
+        demo.wave(n);
+        return demo.any();
     }
 
     /** Dev: gives the run a boon by id. */

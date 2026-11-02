@@ -34,6 +34,8 @@ import com.groid.cinematics.added.asterion.block.RuneDoorBlock;
 import com.groid.cinematics.added.asterion.block.ShortGrassBlock;
 import com.groid.cinematics.added.asterion.block.SkeletonBlock;
 import com.groid.cinematics.added.asterion.block.SkeletonBlockEntity;
+import com.groid.cinematics.added.asterion.block.TimedTrapBlock;
+import com.groid.cinematics.added.asterion.block.TimedTrapBlockEntity;
 import com.groid.cinematics.added.asterion.block.WaterloggedMossBlock;
 import com.groid.cinematics.added.asterion.block.WaterloggedMossCarpetBlock;
 import com.groid.cinematics.added.asterion.effect.GreekFireBurn;
@@ -371,6 +373,24 @@ public final class Asterion {
     public static final Block SHADED_SHALE_WALL = Asterion.registerBlock("shaded_shale_wall", MapColor.DEEPSLATE, p -> new WallBlock(p.requiresCorrectToolForDrops()));
     public static final Block SHADED_SHALE_BRICKS = Asterion.registerBlock("shaded_shale_bricks", MapColor.DEEPSLATE, p -> new Block(p.requiresCorrectToolForDrops()));
     public static final Block ANCIENT_STONE_SLAB = Asterion.registerBlock("ancient_stone_slab", MapColor.TERRACOTTA_BROWN, SlabBlock::new);
+
+    // the memory delve's catacomb rooms (memory/delve, tools/make_asterion_rooms.py): the rest of the mazesteel and dead wood, and the two wall traps
+    public static final Block POLISHED_MAZESTEEL = Asterion.registerBlock("polished_mazesteel", MapColor.METAL, p -> new Block(p.sound(SoundType.METAL)));
+    public static final Block POLISHED_MAZESTEEL_SLAB = Asterion.registerBlock("polished_mazesteel_slab", MapColor.METAL, p -> new SlabBlock(p.sound(SoundType.METAL)));
+    public static final Block POLISHED_MAZESTEEL_STAIRS = Asterion.registerBlock("polished_mazesteel_stairs", MapColor.METAL, p -> new StairBlock(POLISHED_MAZESTEEL.defaultBlockState(), p.sound(SoundType.METAL)){});
+    public static final Block POLISHED_MAZESTEEL_WALL = Asterion.registerBlock("polished_mazesteel_wall", MapColor.METAL, p -> new WallBlock(p.sound(SoundType.METAL)));
+    public static final Block MAZESTEEL_BRICKS = Asterion.registerBlock("mazesteel_bricks", MapColor.METAL, p -> new Block(p.sound(SoundType.METAL)));
+    public static final Block MAZESTEEL_BRICK_SLAB = Asterion.registerBlock("mazesteel_brick_slab", MapColor.METAL, p -> new SlabBlock(p.sound(SoundType.METAL)));
+    public static final Block MAZESTEEL_BRICK_STAIRS = Asterion.registerBlock("mazesteel_brick_stairs", MapColor.METAL, p -> new StairBlock(MAZESTEEL_BRICKS.defaultBlockState(), p.sound(SoundType.METAL)){});
+    public static final Block MAZESTEEL_BRICK_WALL = Asterion.registerBlock("mazesteel_brick_wall", MapColor.METAL, p -> new WallBlock(p.sound(SoundType.METAL)));
+    public static final Block DEAD_WOOD_PLANKS = Asterion.registerBlock("dead_wood_planks", MapColor.COLOR_BROWN, p -> new Block(p.strength(2.0f, 3.0f).sound(SoundType.WOOD)));
+    public static final Block DEAD_WOOD_SLAB = Asterion.registerBlock("dead_wood_slab", MapColor.COLOR_BROWN, p -> new SlabBlock(p.strength(2.0f, 3.0f).sound(SoundType.WOOD)));
+    public static final Block DEAD_WOOD_STAIRS = Asterion.registerBlock("dead_wood_stairs", MapColor.COLOR_BROWN, p -> new StairBlock(DEAD_WOOD_PLANKS.defaultBlockState(), p.strength(2.0f, 3.0f).sound(SoundType.WOOD)){});
+    public static final Block SHALE_SLAB = Asterion.registerBlock("shale_slab", MapColor.DEEPSLATE, p -> new SlabBlock(p.requiresCorrectToolForDrops()));
+    public static final Block TARNISHED_GOLD_BLOCK = Asterion.registerBlock("tarnished_gold_block", MapColor.GOLD, p -> new Block(p.sound(SoundType.METAL)));
+    public static final Block FIRE_BURST_TRAP = Asterion.registerBlock("fire_burst_trap", MapColor.TERRACOTTA_BROWN, p -> new TimedTrapBlock(false, p.strength(8.0f, 1200.0f)));
+    public static final Block SPEWER = Asterion.registerBlock("spewer", MapColor.TERRACOTTA_BROWN, p -> new TimedTrapBlock(true, p.strength(8.0f, 1200.0f)));
+    public static final BlockEntityType<TimedTrapBlockEntity> TRAP_BLOCK_ENTITY = AsterionRegistry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Asterion.id("timed_trap"), BlockEntityType.Builder.of(TimedTrapBlockEntity::new, FIRE_BURST_TRAP, SPEWER).build(null));
 
     private static Block registerBlockWithoutItem(String name, MapColor color, Function<BlockBehaviour.Properties, Block> factory) {
         ResourceLocation identifier = Asterion.id(name);

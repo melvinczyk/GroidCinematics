@@ -58,7 +58,7 @@ implements WaterloggedDecoration {
     public RuneBlock(int runeIndex, BlockBehaviour.Properties properties) {
         super(properties);
         this.runeIndex = runeIndex;
-        this.registerDefaultState((BlockState)((BlockState)((BlockState)((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH)).setValue((Property)POWERED, Boolean.valueOf(false))).setValue((Property)COLUMN, Integer.valueOf(1))).setValue((Property)ROW, Integer.valueOf(0)));
+        this.registerDefaultState((BlockState)((BlockState)((BlockState)((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH)).setValue((Property)POWERED, Boolean.valueOf(false))).setValue((Property)COLUMN, Integer.valueOf(1))).setValue((Property)ROW, Integer.valueOf(0)).setValue((Property)BlockStateProperties.WATERLOGGED, Boolean.valueOf(false)));
     }
 
     protected MapCodec<? extends BaseEntityBlock> codec() {
@@ -77,8 +77,13 @@ implements WaterloggedDecoration {
         return root.relative(facing.getClockWise(), column - 1).above(row);
     }
 
+    @Override
+    public net.minecraft.world.level.material.FluidState getFluidState(BlockState state) {
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? net.minecraft.world.level.material.Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(new Property[]{FACING, POWERED, COLUMN, ROW});
+        builder.add(new Property[]{FACING, POWERED, COLUMN, ROW, BlockStateProperties.WATERLOGGED});          // GROID: the port left waterlogged out; placing one crashed
     }
 
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
