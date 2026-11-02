@@ -77,6 +77,7 @@ public final class HandMobs {
         com.groid.cinematics.added.soulslike.SoulsLikeBoot.init(modBus);            // the Nightlord and Melkor (ported, added/soulslike; docs/NOTICE-soulslike.txt)
         com.groid.cinematics.added.slopstrocity.SlopstrocityBoot.init(modBus);      // the Slopstrocity (ported from NeoForge 1.21.1, added/slopstrocity; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.saintsdragons.SaintsDragonsBoot.init(modBus);    // the null mobs: Latcher, Winged, Whettled (ported, added/saintsdragons; docs/THIRD_PARTY.md)
+        com.groid.cinematics.added.stellaria.StellariaBoot.init(modBus);            // Zregos and Einfarbig (ported from Fabric 1.21.1, added/stellaria; docs/THIRD_PARTY.md)
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());
             e.put(CHARIOT.get(), com.groid.cinematics.openhand.caravan.CaravanChariot.attributes().build());

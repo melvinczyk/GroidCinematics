@@ -90,7 +90,7 @@ public final class AutoShot {
             world = "reset_test";
             flat = true;
         }
-        if (MODE.equals("ported") || MODE.equals("portedarenas")) {         // the ported bosses and their arenas (PortShots): a flat world of its own
+        if (MODE.equals("ported") || MODE.equals("portedarenas") || MODE.equals("portednew") || MODE.equals("portedshow")) {         // the ported bosses and their arenas (PortShots): a flat world of its own
             world = "ported_test";
             flat = true;
         }
@@ -352,7 +352,9 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("ported") || MODE.equals("portedarenas")) {
+        if (MODE.equals("portedshow")) {
+            PortShots.show();
+        } else if (MODE.equals("ported") || MODE.equals("portedarenas") || MODE.equals("portednew")) {
             PortShots.plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");

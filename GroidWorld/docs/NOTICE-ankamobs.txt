@@ -1,0 +1,3 @@
+Anka Mobs 2.1 (Forge 1.20.1) by Lenf, shuixingshow and maple_leaf. All Rights Reserved; ported with the authors' permission (obtained by the
+pack owner, recorded 2026-11-01). The Ancient Wraith and his Soul Skeletons only, in com.groid.cinematics.compat.vzling.wraith (needs vzling);
+resources under */anka/. Changes are marked GROID in the code.

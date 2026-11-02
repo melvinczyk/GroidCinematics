@@ -19,8 +19,55 @@ final class PortShots {
             {"groidcinematics:abyssal_corrupter", "summon groidcinematics:abyssal_corrupter 0.5 -60 4.5", "abyssal"},
             {"groidcinematics:devourer_head", "groid devourer summon", "devourer", "460"},
     };
+    /** The second batch ({@code -Pautoshot=portednew}): the Ancient Wraith (needs vzling), the post-Azazel null mobs, Zregos and Einfarbig. */
+    private static final String[][] NEW = {
+            {"groidcinematics:ancient_wraith", "execute positioned ~ ~ ~14 run groid wraith summon", "wraith"},
+            {"groidcinematics:latcher", "execute positioned ~ ~ ~8 run groid null summon latcher 3", "latcher"},
+            {"groidcinematics:winged", "execute positioned ~ ~ ~8 run groid null summon winged 3", "winged"},
+            {"groidcinematics:whettled", "execute positioned ~ ~ ~8 run groid null summon whettled 3", "whettled"},
+            {"groidcinematics:zregos", "execute positioned ~ ~12 ~40 run groid stellaria zregos", "zregos"},
+            {"groidcinematics:einfarbig", "execute positioned ~ ~2 ~40 run groid stellaria einfarbig", "einfarbig"},
+    };
+
+    /** {@code -Pautoshot=portedshow}: each new body stood still ({@code NoAI}) in front of the camera for a clean frame: id, distance ahead, height, pitch. */
+    private static final String[][] SHOW = {
+            {"ancient_wraith", "9", "0", "5"}, {"soul_skeleton", "4", "0", "10"},
+            {"latcher", "5", "1", "5"}, {"winged", "5", "1", "5"}, {"whettled", "5", "1", "5"},
+            {"zregos", "30", "4", "0"}, {"crystalius", "9", "0", "0"}, {"cosmic_spider", "16", "0", "5"}, {"zregos_servant", "16", "0", "5"},
+            {"einfarbig", "34", "0", "-15"}, {"star_phantom", "26", "0", "-10"}, {"void_dealer", "26", "0", "-10"},
+    };
 
     private PortShots() {}
+
+    static void show() {
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "time set noon");
+            AutoShot.cmd(p, "gamemode survival");                   // Einfarbig and his minions leave a world with no one alive and not spectating
+            AutoShot.cmd(p, "effect give @s resistance infinite 255 true");
+            AutoShot.cmd(p, "effect give @s regeneration infinite 255 true");
+            AutoShot.cmd(p, "effect give @s levitation infinite 255 true");   // amplifier 255 holds the camera still in the air
+            return true;
+        });
+        for (String[] b : SHOW) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "kill @e[type=!player]");
+                AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 " + b[3]);
+                AutoShot.cmd(p, "summon groidcinematics:" + b[0] + " 0.5 " + (-60 + Integer.parseInt(b[2])) + " " + (-14.5 + Integer.parseInt(b[1])) + " {NoAI:1b,Rotation:[180f,0f]}");
+                return true;
+            });
+            AutoShot.wait(50);
+            AutoShot.step((mc, p) -> {                                  // some move off at once (Einfarbig orbits, the Star Phantom blinks): the camera follows
+                String e = "@e[type=groidcinematics:" + b[0] + ",limit=1,sort=nearest]";
+                AutoShot.cmd(p, "execute at " + e + " run tp @s ~ ~" + (Integer.parseInt(b[2]) + 2) + " ~-" + b[1] + " facing entity " + e);
+                return true;
+            });
+            AutoShot.wait(15);
+            AutoShot.step((mc, p) -> { log("show " + b[0]); AutoShot.grab(mc, "show_" + b[0] + ".png"); return true; });
+        }
+    }
 
     private static void log(String s) {
         GroidCinematics.LOG.info("[porttest] {}", s);
@@ -52,7 +99,8 @@ final class PortShots {
             AutoShot.cmd(p, "effect give @s saturation infinite 255 true");
             return true;
         });
-        for (String[] b : AutoShot.mode().equals("portedarenas") ? new String[0][] : BOSSES) {
+        String mode = AutoShot.mode();
+        for (String[] b : mode.equals("portedarenas") ? new String[0][] : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); return true; });
@@ -68,7 +116,7 @@ final class PortShots {
             });
             AutoShot.wait(60);
         }
-        String[][] arenas = {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
+        String[][] arenas = mode.equals("portednew") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
         int x = 400;
         for (String[] a : arenas) {
             int ax = x;
