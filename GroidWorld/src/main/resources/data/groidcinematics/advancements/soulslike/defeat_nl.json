@@ -1,0 +1,30 @@
+{
+  "parent": "groidcinematics:soulslike/root",
+  "display": {
+    "icon": {
+      "item": "groidcinematics:dark_moon_greatsword"
+    },
+    "title": {
+      "text": "The End of the Night",
+      "color": "white",
+      "italic": true
+    },
+    "description": {
+      "text": "Defeat the Primordial Nightlord",
+      "color": "white",
+      "italic": true
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat_night_lord": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    ["defeat_night_lord"]
+  ]
+}

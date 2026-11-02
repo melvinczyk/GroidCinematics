@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:soulslike/font/black_screen.png",
+      "ascent": 80,
+      "height": 200,
+      "chars": [""]
+    }
+  ]
+}

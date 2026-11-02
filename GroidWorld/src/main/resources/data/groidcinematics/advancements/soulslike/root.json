@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "groidcinematics:soulslike_logo"
+    },
+    "title": {
+      "text": "Souls Like Bosses",
+      "color": "gold",
+      "bold": true
+    },
+    "description": {
+      "text": "And so it is... that ash seeketh embers",
+      "color": "white"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/black_concrete.png"
+  },
+  "criteria": {
+    "auto_grant": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

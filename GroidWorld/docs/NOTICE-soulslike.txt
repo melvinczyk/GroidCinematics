@@ -1,0 +1,4 @@
+Souls Like Bosses 1.0.4 (Forge 1.20.1) by Johann: the Nightlord and Melkor, Eraser of Time, their arenas (Melkor's Keep, the Tree of Light),
+the Dark Moon Greatsword and the Spear of Melkor.
+Ported into Groid World (com.groid.cinematics.added.soulslike; resources under */soulslike/, made by tools/port_mod_assets.py) with the
+author's permission (obtained by the Groid Pack owner, recorded 2026-11-01). All rights in the original remain the author's.

@@ -1,0 +1,30 @@
+{
+  "parent": "groidcinematics:soulslike/root",
+  "display": {
+    "icon": {
+      "item": "groidcinematics:spear_of_melkor"
+    },
+    "title": {
+      "text": "Melkor, Eraser of Time",
+      "color": "white",
+      "italic": true
+    },
+    "description": {
+      "text": "Defeat Melkor inside the soul sand valley",
+      "color": "white",
+      "italic": true
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat_melkor": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    ["defeat_melkor"]
+  ]
+}

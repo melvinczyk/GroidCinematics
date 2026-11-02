@@ -972,5 +972,18 @@
   "item.groidcinematics.unquiet_orb_heirloom": "Unquiet Heirloom Memory Orb",
   "item.groidcinematics.memory_orb_esoteric": "Esoteric Memory Orb",
   "item.groidcinematics.unquiet_orb_esoteric": "Unquiet Esoteric Memory Orb",
-  "entity.groidcinematics.shy_guy": "The Shy Guy"
+  "entity.groidcinematics.shy_guy": "The Shy Guy",
+  "entity.groidcinematics.melkor": "Melkor, Eraser of Time",
+  "entity.groidcinematics.melkor_clock": "Clock of Melkor",
+  "entity.groidcinematics.melkor_fire_pillar": "Fire Pillar",
+  "entity.groidcinematics.melkor_fire_wave": "Fire Wave",
+  "entity.groidcinematics.nightlord": "The Nightlord",
+  "item.groidcinematics.dark_moon_greatsword": "Dark Moon Greatsword",
+  "item.groidcinematics.dark_moon_greatsword.ability": "Right-Click: Summon Elemental Light Wave",
+  "item.groidcinematics.dark_moon_greatsword.charges": "Charges: %s of %s - %s second cooldown once spent",
+  "item.groidcinematics.mod_logo": "Souls Like Bosses",
+  "item.groidcinematics.nightlord_spawn_egg": "Nightlord Spawn Egg",
+  "itemGroup.groidcinematics.soulslike": "Souls Like Bosses",
+  "item.groidcinematics.spear_of_melkor": "Spear of Melkor",
+  "item.groidcinematics.melkor_spawn_egg": "Melkor Spawn Egg"
 }
