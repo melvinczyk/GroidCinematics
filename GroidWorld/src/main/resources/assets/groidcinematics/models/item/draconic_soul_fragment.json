@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "groidcinematics:devourer/item/draconic_soul_fragment"
+  }
+}

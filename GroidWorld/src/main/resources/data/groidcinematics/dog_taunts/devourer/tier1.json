@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "dog.taunt.t1.worm",
+    "dog.taunt.t1.food",
+    "dog.taunt.t1.snack",
+    "dog.taunt.t1.swing"
+  ]
+}

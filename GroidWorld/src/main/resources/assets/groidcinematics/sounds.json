@@ -420,5 +420,17 @@
   "shy_guy.kill": {"sounds": [{"name": "groidcinematics:labyrinth/kill", "attenuation_distance": 20}, {"name": "groidcinematics:labyrinth/kill2", "attenuation_distance": 20}]},
   "dread.calm": {"sounds": [{"name": "groidcinematics:labyrinth/dread_calm", "stream": true}]},
   "dread.tense": {"sounds": [{"name": "groidcinematics:labyrinth/dread_tense", "stream": true}]},
-  "dread.intense": {"sounds": [{"name": "groidcinematics:labyrinth/dread_intense", "stream": true}]}
+  "dread.intense": {"sounds": [{"name": "groidcinematics:labyrinth/dread_intense", "stream": true}]},
+  "devourer.spawn": {"category": "hostile", "sounds": ["groidcinematics:devourer/spawn"]},
+  "devourer.laser_ready": {"category": "hostile", "sounds": ["groidcinematics:devourer/laser_ready"]},
+  "devourer.laser_hit": {"category": "hostile", "sounds": ["groidcinematics:devourer/laser_hit"]},
+  "devourer.big_laser_hit": {"category": "hostile", "sounds": ["groidcinematics:devourer/big_laser_hit"]},
+  "devourer.fireball": {"category": "hostile", "sounds": ["groidcinematics:fireball"]},
+  "devourer.rift_open": {"category": "hostile", "sounds": ["groidcinematics:devourer/rift_open"]},
+  "devourer.rift_crack": {"category": "hostile", "sounds": ["groidcinematics:devourer/rift_crack"]},
+  "devourer.rift_break": {"category": "hostile", "sounds": ["groidcinematics:devourer/rift_break"]},
+  "devourer.rift_teleport": {"category": "hostile", "sounds": ["groidcinematics:devourer/rift_teleport"]},
+  "devourer.segment_break": {"category": "hostile", "sounds": ["groidcinematics:devourer/segment_break1", "groidcinematics:devourer/segment_break2", "groidcinematics:devourer/segment_break3", "groidcinematics:devourer/segment_break4"]},
+  "devourer.death_animation": {"category": "hostile", "sounds": ["groidcinematics:devourer/death_animation"]},
+  "devourer.death_explosion": {"category": "hostile", "sounds": ["groidcinematics:devourer/death_explosion"]}
 }
