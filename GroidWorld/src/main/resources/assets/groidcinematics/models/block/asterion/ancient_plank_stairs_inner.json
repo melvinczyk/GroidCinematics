@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "groidcinematics:block/asterion/ancient_planks",
+    "side": "groidcinematics:block/asterion/ancient_planks",
+    "top": "groidcinematics:block/asterion/ancient_planks"
+  }
+}

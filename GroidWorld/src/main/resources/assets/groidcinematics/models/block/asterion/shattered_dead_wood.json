@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "groidcinematics:block/asterion/shattered_dead_wood"
+  }
+}

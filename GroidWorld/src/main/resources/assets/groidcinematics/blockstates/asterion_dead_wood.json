@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=y": { "model": "groidcinematics:block/asterion/dead_wood" },
+    "axis=z": { "model": "groidcinematics:block/asterion/dead_wood", "x": 90 },
+    "axis=x": { "model": "groidcinematics:block/asterion/dead_wood", "x": 90, "y": 90 }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "groidcinematics:block/asterion/ancient_stone_slab"
+    },
+    "type=double": {
+      "model": "groidcinematics:block/asterion/ancient_stone"
+    },
+    "type=top": {
+      "model": "groidcinematics:block/asterion/ancient_stone_slab_top"
+    }
+  }
+}

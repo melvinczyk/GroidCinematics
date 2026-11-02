@@ -1,0 +1,2 @@
+{
+  "render_type": "minecraft:cutout","parent":"minecraft:block/cube_all","textures":{"all":"groidcinematics:block/asterion/red_fire_lantern"}}

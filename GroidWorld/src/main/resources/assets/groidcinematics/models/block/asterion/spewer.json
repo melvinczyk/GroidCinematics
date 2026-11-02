@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "groidcinematics:block/asterion/face_sides",
+    "side": "groidcinematics:block/asterion/face_sides",
+    "front": "groidcinematics:block/asterion/face1",
+    "particle": "groidcinematics:block/asterion/face_sides"
+  }
+}

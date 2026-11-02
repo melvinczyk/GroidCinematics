@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "groidcinematics:asterion/forging/deadwood_stick/deadwood_stick",
+    "layer1": "groidcinematics:asterion/forging/celestial_bronze/celestial_bronze_blade",
+    "layer2": "groidcinematics:asterion/forging/celestial_bronze/celestial_bronze_guard",
+    "layer3": "groidcinematics:asterion/forging/celestial_bronze/celestial_bronze_pommel"
+  }
+}

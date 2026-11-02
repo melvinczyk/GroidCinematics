@@ -4,7 +4,7 @@
   `assets/groidcinematics/textures/block/chalk_*.png`, `textures/item/chalk.png`, `models/item/chalk.json`. The code (`memory/Chalk.java`) is our own.
 - **Cave Dweller** (MIT): not copied; its body and sounds are used by registry name when the mod is installed (`memory/Dread.java`).
 
-## Ported bosses (memory trial bosses: none is world-generated or craftable to summon)
+## Ported bosses (memory trial bosses: none is world-generated or craftable to summon; the Mech Monstrosity, the Wraith, Archaion's Last of Deepslate and Asterion's Minotaur are the newest)
 
 Each is ported whole into `com.groid.cinematics.added.<name>` (decompiled, remapped, changes marked `GROID`), registered from `HandMobs.init`
 (GeckoLib only); its resources sit under `*/<name>/` in our namespace, copied by `tools/port_mod_assets.py`. The owner obtained each author's
@@ -23,7 +23,7 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
 - **Stellaria** by Keko (MIT, Fabric 1.21.1, 2.0.2, backported): `added/stellaria`, Zregos and Einfarbig with their minions and projectiles only. One table
   (`client/StellariaRenderers`) draws every body instead of their 57 renderer and model classes; their Veil shaders, lights, skies (131 MB of sky images),
   screen effects and particles are not ported, and their lasers, which the client measured, are measured by the server. `/groid stellaria zregos|einfarbig|cleanup`.
-- **Mech Monstrosity** by bbsdbz / Judica (MCreator, MechMonstrosity 1.19.2 Beta 0.2.1, All Rights Reserved, with permission): `added/mechmonstrosity`, ported from
+- **Mech Monstrosity** (a memory boss) by bbsdbz / Judica (MCreator, MechMonstrosity 1.19.2 Beta 0.2.1, All Rights Reserved, with permission): `added/mechmonstrosity`, ported from
   1.19.2 / GeckoLib 3 to 1.20.1 / GeckoLib 4 (decompiled, SRG names remapped to Mojang's, damage sources moved to the 1.20 data-driven ones: its "ignore armour" hits are
   plain mob attacks now). The boss, its second form (`mech_monstrosity_02`) and its missile, rocket and MBA-05/14 drones; its attacks run off the
   `mech_monstrosity_data` attribute (`procedures/`). Groid additions (docs/MECH_MONSTROSITY.md): a brain (`combat/`), a server-driven animation driver, smoothed and new
@@ -35,6 +35,15 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   aaa_particles (Effekseer) effects are vanilla particle bursts instead (`fx/`); its mixins are gone (a transient attack-damage modifier and a tick event do the same); its trial spawner markers
   become vanilla spawners (`worldgen/DeepslateVaultProcessor`); its vaults, items, boss music, structure fog and world generation are not ported; `misc_room` is empty in the original jar so the
   Keep leaves it out. `/groid archaion summon lod|brave|slated|wight|sentinel|grimoray|haunter`, `wake`, `cleanup`, `keep` (lays the Keep out at your feet); dev frames `-Pautoshot=portedarch`.
+- **Asterion** by DarkFox and Kronoz (1.6.9, Forge 1.20.1, AMALGAM Proprietary License, with permission recorded 2026-11-02): `added/asterion`, the **Minotaur** (a 7,100-line boss with ten
+  attacks, weapons it throws, rages and a pillar stage) and its **arena**: nine 41x48x41 catacomb parts around the level's origin (x and z within 61, floor y 54, `ArenaBuilder`) with its
+  pillars, braziers, gates and runes, three labyrinth ruins (`ruins/courtyard|gatehouse|collapsed_dwelling`) and the blocks they use (43 plus the shale family; all registered with an `asterion_`
+  prefix). Decompiled and renamed to Mojang's names like the Mech Monstrosity. The arena half of its 3,800-line `WorldGenerator` (roof, boss pillars, rubble, finale) is kept; the maze
+  hunter's queries (routes, corridors, safe runes), the Dead Sun eclipse, the saved world state, the sealed-encounter doors, the ragdolls, the cinematics, the heavy water (plain water here),
+  the pedestal and Afterblow, the keys' use (a door opens for anyone) and the loot are not. Its client is cut from 150 classes to one file (`client/AsterionClient`): the Minotaur, its swords
+  and axe, the arena's block entities and vanilla-sprite particles; no weapon chains, trails, body poses, boss bar or telegraph rings yet. Sound: only its 948 KB of sound effects (the 90 MB of
+  ambience and music is left out). Not ported at all: the infinite labyrinth dimension, catacombs, forge, beetles, centipede, construct, items. Commands:
+  `/groid asterion arena|fight|ruins <piece>|cleanup`; dev frames `-Pautoshot=portedast`.
 - **Anka Mobs** by Lenf, shuixingshow, maple_leaf (2.1, All Rights Reserved, with permission): the Ancient Wraith and his Soul Skeletons, in
   `compat/vzling/wraith` (built on vzling, loaded only with it). No altar, tokens, treasure chest, music, black hole shader or squash mixins. `/groid wraith summon|cleanup`.
 

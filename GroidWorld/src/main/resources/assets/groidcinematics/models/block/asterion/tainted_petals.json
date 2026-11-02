@@ -1,0 +1,16 @@
+{
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "groidcinematics:block/asterion/tainted_petals",
+    "petals": "groidcinematics:block/asterion/tainted_petals"
+  },
+  "elements": [{
+    "from": [0, 0, 0.1],
+    "to": [16, 16, 0.1],
+    "faces": {
+      "north": { "uv": [16, 0, 0, 16], "texture": "#petals" },
+      "south": { "uv": [0, 0, 16, 16], "texture": "#petals" }
+    }
+  }]
+}

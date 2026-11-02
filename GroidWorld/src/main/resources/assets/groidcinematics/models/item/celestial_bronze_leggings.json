@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "groidcinematics:item/asterion/celestial_bronze_leggings_icon"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "groidcinematics:item/asterion/rune_geo",
+  "textures": {
+    "particle": "groidcinematics:block/asterion/runes/17"
+  }
+}

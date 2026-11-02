@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cauldron",
+  "textures": {
+    "particle": "groidcinematics:block/asterion/mazesteel_block",
+    "top": "groidcinematics:block/asterion/mazesteel_block",
+    "bottom": "groidcinematics:block/asterion/mazesteel_block",
+    "side": "groidcinematics:block/asterion/mazesteel_block",
+    "inside": "groidcinematics:block/asterion/ancient_stone"
+  }
+}
