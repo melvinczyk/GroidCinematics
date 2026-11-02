@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The way into a memory (docs/proposals/MEMORY_REALM.md). One void dimension; each run gets its own {@link Plots plot}, a {@link Arena room}, a
+ * The way into a memory (docs/proposals/POST_AZAZEL.md). One void dimension; each run gets its own {@link Plots plot}, a {@link Arena room}, a
  * {@link Kit} in place of the player's own gear (kept in the {@link Journal}), and one boss. Win: the boss dies, the gear comes back, the reward is paid.
  * Lose or leave: the gear comes back, nothing is paid, the orb is gone. Disconnect or crash: the gear comes back and the orb is refunded.
  */

@@ -119,6 +119,8 @@ None of that needs a nerf. Each idea below attacks one of the four, and the stro
 
 ### 2.4 New land (the map is unknown)
 
+> **Cut (owner, 2026-11-01).** The Underroot and every new-land idea in sections 2.4 to 2.7 are dropped. The Memory Realm (`POST_AZAZEL.md`) is the new dimension; the surface world does not change.
+
 *"Beneath the maze... the roots remember."* When his hand opens, what he held under it is let go. Three ways to make new land, from cheapest to biggest:
 
 1. **The world grows past its edge (lore?: the land he held, released).** Add a terrain mod (Tectonic / Terralith-class) at the update. Every chunk not yet
@@ -128,7 +130,7 @@ None of that needs a nerf. Each idea below attacks one of the four, and the stro
    goes there in his death scene). Huge vertical caverns of lit roots, an underground sky, its own biomes, mobs and structures. Nothing there has a waypoint,
    no one has been there, and it is where the new tiers and gems are *from* (he took the power at the root: it is still down there, loose).
 3. **Both, in sequence.** The Underroot first (week one), and its deeper layers or the surface border expansion opened as server milestones (the Pilgrim's
-   Road, POST_AZAZEL §4.9).
+   Road, POST_AZAZEL §4).
 
 Recommended: **the Underroot**. It is the one that is *Azazel's* story, it can have its own rules (§2.5) without touching the Overworld, and it is where a
 fresh map, fresh mobs and fresh loot all live together.
@@ -146,7 +148,7 @@ Inside the new land only. Every rule is fiction first, never a debuff screen.
 - **No map you didn't make.** The minimap and waypoints don't work below (compasses spin in the roots). Players chart it with paper maps, cairns and
   ropes, and share them. The pack's teleporters, homes and waystones don't reach it: you walk in, you walk out.
 - **Hungers (lore?: the loose power, gone feral).** The new land's mobs are not stronger, they are *different*: Hollows that take damage only on a weak point
-  (POST_AZAZEL §4.4), packs linked by kill order, things that feed on gem light and run from darkness, ambushers that only show in your own light. The
+  (POST_AZAZEL §4), packs linked by kill order, things that feed on gem light and run from darkness, ambushers that only show in your own light. The
   answer is knowledge and order, not damage. Fallen's `entity_affixes` dress them.
 - **Damage that counts.** Their blows ignore armour (`minecraft:bypasses_armor`, as the cult's workings already do), and every boss down there is capped per
   blow (`DamageCaps`), so 100k and 1k hit the same.
