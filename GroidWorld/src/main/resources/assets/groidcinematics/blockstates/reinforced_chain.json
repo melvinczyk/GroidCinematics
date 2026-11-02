@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "groidcinematics:block/archaion/reinforced_chain",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "groidcinematics:block/archaion/reinforced_chain"
+    },
+    "axis=z": {
+      "model": "groidcinematics:block/archaion/reinforced_chain",
+      "x": 90
+    }
+  }
+}

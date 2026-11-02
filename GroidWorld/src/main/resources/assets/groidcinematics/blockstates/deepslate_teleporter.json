@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "color=blue": {
+      "model": "groidcinematics:block/archaion/deepslate_teleporter"
+    },
+    "color=cyan": {
+      "model": "groidcinematics:block/archaion/deepslate_teleporter"
+    },
+    "color=green": {
+      "model": "groidcinematics:block/archaion/deepslate_teleporter"
+    },
+    "color=orange": {
+      "model": "groidcinematics:block/archaion/deepslate_teleporter"
+    },
+    "color=purple": {
+      "model": "groidcinematics:block/archaion/deepslate_teleporter"
+    },
+    "color=red": {
+      "model": "groidcinematics:block/archaion/deepslate_teleporter"
+    },
+    "color=white": {
+      "model": "groidcinematics:block/archaion/deepslate_teleporter"
+    },
+    "color=yellow": {
+      "model": "groidcinematics:block/archaion/deepslate_teleporter"
+    }
+  }
+}

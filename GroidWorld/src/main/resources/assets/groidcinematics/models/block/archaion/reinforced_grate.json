@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "groidcinematics:block/archaion/reinforced_grate"
+  },
+  "render_type": "cutout"
+}

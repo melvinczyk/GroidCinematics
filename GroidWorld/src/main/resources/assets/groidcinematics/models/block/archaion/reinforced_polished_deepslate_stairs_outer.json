@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "groidcinematics:block/archaion/reinforced_polished_deepslate",
+    "side": "groidcinematics:block/archaion/reinforced_polished_deepslate",
+    "top": "groidcinematics:block/archaion/reinforced_polished_deepslate"
+  }
+}

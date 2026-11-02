@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side",
+  "textures": {
+    "wall": "groidcinematics:block/archaion/reinforced_deepslate_bricks"
+  }
+}
