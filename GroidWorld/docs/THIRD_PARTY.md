@@ -29,6 +29,12 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   `mech_monstrosity_data` attribute (`procedures/`). Groid additions (docs/MECH_MONSTROSITY.md): a brain (`combat/`), a server-driven animation driver, smoothed and new
   animations, two gatling guns on the model, and five new attacks (laser, gatling, tesla, missile salvo, EMP) built from real entities (`fx/`, `client/fx/`). Not ported: creative tab, spawn eggs, the MBA-03 hand weapon. Sounds are `mech_*`, resources under `*/mechmonstrosity/`.
   `/groid mechmonstrosity summon|cleanup`; dev frames `-Pautoshot=portedmech`.
+- **Archaion** by Ratrod (1.21.1-1.4.4, NeoForge, All Rights Reserved, with permission recorded 2026-11-02): `added/archaion`, backported to Forge 1.20.1. The Last of Deepslate (the
+  boss: asleep until woken, `wake` or an Echo Shard), his Archaics (Slated, Wight, Brave, Deepslate Sentinel, Haunter, Grimoray), and the **Ancient Keep** dungeon (a jigsaw: 22 rooms in
+  `data/groidcinematics/structures/archaion/ancient_keep`, pools under `worldgen/template_pool/archaion`) with its reinforced-deepslate blocks, hologram and teleporter blocks. Its
+  aaa_particles (Effekseer) effects are vanilla particle bursts instead (`fx/`); its mixins are gone (a transient attack-damage modifier and a tick event do the same); its trial spawner markers
+  become vanilla spawners (`worldgen/DeepslateVaultProcessor`); its vaults, items, boss music, structure fog and world generation are not ported; `misc_room` is empty in the original jar so the
+  Keep leaves it out. `/groid archaion summon lod|brave|slated|wight|sentinel|grimoray|haunter`, `wake`, `cleanup`, `keep` (lays the Keep out at your feet); dev frames `-Pautoshot=portedarch`.
 - **Anka Mobs** by Lenf, shuixingshow, maple_leaf (2.1, All Rights Reserved, with permission): the Ancient Wraith and his Soul Skeletons, in
   `compat/vzling/wraith` (built on vzling, loaded only with it). No altar, tokens, treasure chest, music, black hole shader or squash mixins. `/groid wraith summon|cleanup`.
 

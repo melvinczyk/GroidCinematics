@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "groidcinematics:block/archaion/reinforced_deepslate_pillar_top",
+    "side": "groidcinematics:block/archaion/reinforced_deepslate_pillar_side"
+  }
+}

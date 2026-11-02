@@ -29,6 +29,17 @@ final class PortShots {
             {"groidcinematics:einfarbig", "execute positioned ~ ~2 ~40 run groid stellaria einfarbig", "einfarbig"},
     };
 
+    /** {@code -Pautoshot=portedarch}: Archaion's mobs one at a time, the Last of Deepslate awake, then the Ancient Keep laid out. */
+    private static final String[][] ARCH = {
+            {"groidcinematics:last_of_deepslate", "execute positioned ~ ~ ~22 run groid archaion summon lod", "arch_lod", "200"},
+            {"groidcinematics:deepslate_sentinel", "execute positioned ~ ~ ~12 run groid archaion summon sentinel", "arch_sentinel"},
+            {"groidcinematics:haunter", "execute positioned ~ ~ ~8 run groid archaion summon haunter", "arch_haunter"},
+            {"groidcinematics:brave", "execute positioned ~ ~ ~8 run groid archaion summon brave", "arch_brave"},
+            {"groidcinematics:grimoray", "execute positioned ~ ~2 ~8 run groid archaion summon grimoray", "arch_grimoray"},
+            {"groidcinematics:wight", "execute positioned ~ ~ ~7 run groid archaion summon wight", "arch_wight"},
+            {"groidcinematics:slated", "execute positioned ~ ~ ~7 run groid archaion summon slated", "arch_slated"},
+    };
+
     /** {@code -Pautoshot=portedmech}: the Mech Monstrosity alone (it fights for a good while: a long second frame). */
     private static final String[][] MECH = {
             {"groidcinematics:mech_monstrosity", "execute positioned ~ ~ ~14 run groid mechmonstrosity summon", "mech"},
@@ -168,10 +179,10 @@ final class PortShots {
         });
         String mode = AutoShot.mode();
         if (mode.equals("portedmech")) mech();
-        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") ? new String[0][] : mode.equals("portednew") ? NEW : BOSSES) {
+        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") ? new String[0][] : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
-            AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); return true; });
+            AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); if (b[2].equals("arch_lod")) AutoShot.cmd(p, "groid archaion wake"); return true; });
             AutoShot.wait(5);
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(55 + (b.length > 3 ? Integer.parseInt(b[3]) : 0));
@@ -184,7 +195,7 @@ final class PortShots {
             });
             AutoShot.wait(60);
         }
-        String[][] arenas = mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
+        String[][] arenas = mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
         int x = 400;
         for (String[] a : arenas) {
             int ax = x;

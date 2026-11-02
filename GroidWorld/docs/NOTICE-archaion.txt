@@ -1,0 +1,5 @@
+Archaion 1.21.1-1.4.4 (NeoForge 1.21.1) by Ratrod (All Rights Reserved).
+Ported into Groid World (com.groid.cinematics.added.archaion; assets under textures/, sounds/, structures/ and worldgen/ in an archaion/ folder)
+to Forge 1.20.1 with the author's permission (obtained by the Groid Pack owner, recorded 2026-11-02). All rights in the original remain the author's.
+Ported: the Last of Deepslate and his Archaics (Slated, Wight, Brave, Deepslate Sentinel, Haunter, Grimoray), the Ancient Keep and its blocks.
+Not ported: its items, trial spawners and vaults, music, Effekseer particles (the aaa_particles mod is replaced by vanilla particle bursts).

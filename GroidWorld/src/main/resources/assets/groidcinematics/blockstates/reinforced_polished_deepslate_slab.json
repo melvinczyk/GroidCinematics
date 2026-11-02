@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "groidcinematics:block/archaion/reinforced_polished_deepslate_slab"
+    },
+    "type=double": {
+      "model": "groidcinematics:block/archaion/reinforced_polished_deepslate"
+    },
+    "type=top": {
+      "model": "groidcinematics:block/archaion/reinforced_polished_deepslate_slab_top"
+    }
+  }
+}
