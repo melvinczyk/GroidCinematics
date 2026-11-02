@@ -10,7 +10,8 @@ import java.util.List;
 
 /** A skin and a mob table (data/groidcinematics/memory/delve/themes.json). */
 public record Theme(String id, String name, List<Block> floor, List<Block> wall, List<Block> pillar, List<Block> ceiling, Block light, Block accent,
-                    List<Block> props, List<Family> families, List<ResourceLocation> elites) {
+                    List<Block> props, List<Family> families, List<ResourceLocation> elites, List<Blueprint.Layout> layouts, String hole, Hazard.Kind trap,
+                    List<String> hazards, Block tile, Block warn, Block crumble, Block slick) {
     public enum Role { MELEE, RANGED, SKIRMISHER, BRUTE, FLYER, SUPPORT }
 
     /** One entry in a theme's table: what it costs the director, when it first appears and how often it is drawn. */

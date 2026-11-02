@@ -70,7 +70,9 @@ public final class Delve {
     private Plan.Offer cur;
     private List<Plan.Offer> offers = List.of();
     private Room room;
-    private Room.Shape lastShape;
+    private Blueprint.Layout lastLayout;
+    private List<Hazard> hazards = List.of();
+    private Hazard.Ctx hctx;
     private UUID boss;
     private int bossGone;
     private boolean ended;
@@ -110,6 +112,7 @@ public final class Delve {
     public void clear(@Nullable ServerPlayer p) {
         ACTIVE.remove(player);
         if (p != null) build.strip(p);
+        endHazards();
         if (room != null) room.clear(level);
         room = null;
     }
@@ -136,6 +139,7 @@ public final class Delve {
             p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 0, false, false));
             p.addEffect(new MobEffectInstance(MobEffects.JUMP, 40, 1, false, false));
         }
+        if (p.getY() < room.fallY() && p.isAlive()) fellOut(p);
         switch (state) {
             case WAIT -> {
                 if (p.blockPosition().distSqr(room.center()) < 16) {
@@ -160,12 +164,32 @@ public final class Delve {
         return null;
     }
 
+    /** A fall into a chasm or off a bridge is a setback, not a death: back to the start of the room, a quarter of your health lighter. */
+    private void fellOut(ServerPlayer p) {
+        BlockPos s = room.start();
+        p.teleportTo(level, s.getX() + 0.5, s.getY(), s.getZ() + 0.5, 180f, 0f);
+        p.fallDistance = 0;
+        p.setHealth(Math.max(1f, p.getHealth() - p.getMaxHealth() * 0.25f));
+        level.playSound(null, s, SoundEvents.PLAYER_HURT, SoundSource.PLAYERS, 1f, 0.8f);
+        say(p, "You fall. The room sets you back.", true);
+    }
+
+    private void endHazards() {
+        if (hctx != null) for (Hazard h : hazards) h.end(hctx);
+        hazards = List.of();
+    }
+
     private void fight(ServerPlayer p) {
+        if (hctx != null && !hazards.isEmpty()) {
+            hctx.age++;
+            for (Hazard h : hazards) h.tick(hctx);
+        }
         if (age % 4 == 0) {
             for (var it = mobs.iterator(); it.hasNext(); ) {
                 UUID id = it.next();
                 Entity e = level.getEntity(id);
-                if (e == null || !e.isAlive()) {
+                if (e == null || !e.isAlive() || e.getY() < room.fallY() - 3) {
+                    if (e != null && e.isAlive()) e.discard();                         // knocked into the chasm
                     it.remove();
                     award(e != null && e.getCustomName() != null && (e.getCustomName().getString().startsWith("Elite") || e.getCustomName().getString().startsWith("Guardian")) ? 6 : 1);
                 } else if (age % 40 == 0 && e instanceof Mob m && m.getTarget() == null) m.setTarget(p);
@@ -185,11 +209,13 @@ public final class Delve {
     }
 
     private void spawnWave(ServerPlayer p, List<Director.Spawn> wave) {
-        List<BlockPos> pts = new ArrayList<>(room.spawns);
-        Collections.shuffle(pts, new java.util.Random(rnd.nextLong()));
-        int i = 0;
+        List<BlockPos> lo = new ArrayList<>(room.low), hi = new ArrayList<>(room.high);
+        Collections.shuffle(lo, new java.util.Random(rnd.nextLong()));
+        Collections.shuffle(hi, new java.util.Random(rnd.nextLong()));
+        int li = 0, hj = 0;
         for (Director.Spawn s : wave) {
-            BlockPos at = pts.isEmpty() ? room.center() : pts.get(i++ % pts.size());
+            boolean perch = (s.role() == Theme.Role.RANGED || s.role() == Theme.Role.SUPPORT) && !hi.isEmpty();
+            BlockPos at = perch ? hi.get(hj++ % hi.size()) : lo.isEmpty() ? room.center() : lo.get(li++ % lo.size());
             Mob m = Spawner.spawn(level, at, s, depth(), cur.mutator(), unquiet, p);
             if (m != null) {
                 mobs.add(m.getUUID());
@@ -206,6 +232,7 @@ public final class Delve {
     // ---- clearing, rewards, doors ----
 
     private void cleared(ServerPlayer p) {
+        endHazards();
         level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5f, 1.4f);
         switch (cur.reward()) {
             case BOON -> draft(p, 0);
@@ -268,22 +295,29 @@ public final class Delve {
 
     private void enter(ServerPlayer p, Plan.Offer of, boolean first) {
         clearRoomState();
+        endHazards();
         if (room != null) room.clear(level);
         cur = of;
         Theme t = themes.get(Math.min(floor, themes.size() - 1));
         RoomKind k = of.kind();
+        Blueprint.Layout lay = k == RoomKind.BOSS ? Blueprint.Layout.COLOSSEUM : !k.fights ? Blueprint.Layout.HALL : pickLayout(t);
+        if (k.fights && k != RoomKind.BOSS) lastLayout = lay;
         int half = switch (k) {
             case BOSS, GUARDIAN -> 17;
             case ELITE, AMBUSH -> 14;
             case COMBAT -> new int[]{11, 14, 17}[rnd.nextInt(3)];
             default -> 11;
         };
-        Room.Shape[] shapes = Room.Shape.values();
-        Room.Shape shape = k == RoomKind.BOSS ? Room.Shape.HALL : k == RoomKind.GUARDIAN ? Room.Shape.RING : shapes[rnd.nextInt(shapes.length)];
-        if (shape == lastShape && k != RoomKind.BOSS) shape = shapes[(shape.ordinal() + 1 + rnd.nextInt(shapes.length - 1)) % shapes.length];
-        lastShape = shape;
-        int height = k == RoomKind.BOSS ? 14 : k == RoomKind.GUARDIAN ? 11 : shape == Room.Shape.PILLARS ? 9 : 8;
-        room = Room.build(level, o, t, shape, half, height, of.mutator() == Mutator.DARKNESS, rnd);
+        half = Math.max(half, switch (lay) {
+            case GAUNTLET -> 17;
+            case CHASM, ARCHIPELAGO, COLOSSEUM, ZIGGURAT -> 14;
+            default -> 11;
+        });
+        Blueprint bp = Blueprint.make(lay, half, new java.util.Random(rnd.nextLong()));
+        hazards = k.fights && k != RoomKind.BOSS ? Hazard.choose(t, bp, depth(), k == RoomKind.ELITE || k == RoomKind.GUARDIAN ? 1 : 0, rnd) : List.of();
+        int height = k == RoomKind.BOSS ? 14 : Math.max(8, bp.maxFloor() + 6) + (k == RoomKind.GUARDIAN ? 2 : 0);
+        room = Room.build(level, o, t, bp, height, of.mutator() == Mutator.DARKNESS, rnd);
+        hctx = new Hazard.Ctx(level, room, t.trap(), depth(), rnd);
         BlockPos s = room.start();
         p.teleportTo(level, s.getX() + 0.5, s.getY(), s.getZ() + 0.5, 180f, 0f);
         level.sendParticles(ParticleTypes.PORTAL, s.getX() + 0.5, s.getY() + 1, s.getZ() + 0.5, 30, 0.5, 1, 0.5, 0.1);
@@ -319,6 +353,12 @@ public final class Delve {
             case REST -> rest(p);
             case BOSS -> boss(p);
         }
+    }
+
+    private Blueprint.Layout pickLayout(Theme t) {
+        List<Blueprint.Layout> l = new ArrayList<>(t.layouts());
+        if (l.size() > 1) l.remove(lastLayout);
+        return l.get(rnd.nextInt(l.size()));
     }
 
     private void boss(ServerPlayer p) {
@@ -542,6 +582,6 @@ public final class Delve {
     }
 
     public String describe() {
-        return "floor " + (floor + 1) + " room " + (roomIdx + 1) + " " + (cur == null ? "-" : cur.kind().label) + " state " + state + " fragments " + fragments + " boons " + build.stacks + " curses " + build.curses.size();
+        return "floor " + (floor + 1) + " room " + (roomIdx + 1) + " " + (cur == null ? "-" : cur.kind().label) + " " + (room == null ? "-" : room.bp.layout) + " state " + state + " fragments " + fragments + " boons " + build.stacks + " curses " + build.curses.size();
     }
 }
