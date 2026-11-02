@@ -23,6 +23,11 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
 - **Stellaria** by Keko (MIT, Fabric 1.21.1, 2.0.2, backported): `added/stellaria`, Zregos and Einfarbig with their minions and projectiles only. One table
   (`client/StellariaRenderers`) draws every body instead of their 57 renderer and model classes; their Veil shaders, lights, skies (131 MB of sky images),
   screen effects and particles are not ported, and their lasers, which the client measured, are measured by the server. `/groid stellaria zregos|einfarbig|cleanup`.
+- **Mech Monstrosity** by bbsdbz / Judica (MCreator, MechMonstrosity 1.19.2 Beta 0.2.1, All Rights Reserved, with permission): `added/mechmonstrosity`, ported from
+  1.19.2 / GeckoLib 3 to 1.20.1 / GeckoLib 4 (decompiled, SRG names remapped to Mojang's, damage sources moved to the 1.20 data-driven ones: its "ignore armour" hits are
+  plain mob attacks now). The boss, its second form (`mech_monstrosity_02`) and its missile, rocket and MBA-05/14 drones; its attacks run off the
+  `mech_monstrosity_data` attribute (`procedures/`). Not ported: creative tab, spawn eggs, the MBA-03 hand weapon. Sounds are `mech_*`, resources under `*/mechmonstrosity/`.
+  `/groid mechmonstrosity summon|cleanup`; dev frames `-Pautoshot=portedmech`.
 - **Anka Mobs** by Lenf, shuixingshow, maple_leaf (2.1, All Rights Reserved, with permission): the Ancient Wraith and his Soul Skeletons, in
   `compat/vzling/wraith` (built on vzling, loaded only with it). No altar, tokens, treasure chest, music, black hole shader or squash mixins. `/groid wraith summon|cleanup`.
 
