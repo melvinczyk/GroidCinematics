@@ -41,7 +41,6 @@ import net.minecraftforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.Nullable;
 
 public class ForgeEventHandlers {
-    private static final ResourceKey<Structure> TREE_OF_LIGHT = ResourceKey.create((ResourceKey)Registries.STRUCTURE, (ResourceLocation)new ResourceLocation("groidcinematics", "soulslike/" + "tree_of_light"));
     private static final int PROTECTED_MARGIN = 24;
     private static final Set<UUID> inProtectedArea = new HashSet<UUID>();
     private static int zoneTimer;
@@ -191,19 +190,9 @@ public class ForgeEventHandlers {
         }
     }
 
+    /** GROID: the Tree of Light is placed by {@code SoulsLikeArenas} (too big for a jigsaw), so its bounds come from there; his margin is the same. */
     private static boolean nearStructure(ServerLevel level, BlockPos pos) {
-        Structure structure = (Structure)level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(TREE_OF_LIGHT);
-        if (structure == null) {
-            return false;
-        }
-        int m = 24;
-        for (int dx = -m; dx <= m; dx += m) {
-            for (int dz = -m; dz <= m; dz += m) {
-                if (!level.structureManager().getStructureAt(pos.offset(dx, 0, dz), structure).isValid()) continue;
-                return true;
-            }
-        }
-        return false;
+        return com.groid.cinematics.added.soulslike.SoulsLikeArenas.nearTree(level, pos, PROTECTED_MARGIN);
     }
 
     @SubscribeEvent

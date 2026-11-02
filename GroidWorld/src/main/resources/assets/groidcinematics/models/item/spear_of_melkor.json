@@ -5,7 +5,7 @@
     128
   ],
   "textures": {
-    "13": "groidcinematics:soulslike/item/spear_of_melkor"
+    "13": "groidcinematics:item/soulslike/spear_of_melkor"
   },
   "elements": [
     {

@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "groidcinematics:abyssal/block/abyssal_summoning_altar_side_active",
-    "top": "groidcinematics:abyssal/block/abyssal_summoning_altar_top_active",
-    "particle": "groidcinematics:abyssal/block/abyssal_summoning_altar_side_active"
+    "side": "groidcinematics:block/abyssal/abyssal_summoning_altar_side_active",
+    "top": "groidcinematics:block/abyssal/abyssal_summoning_altar_top_active",
+    "particle": "groidcinematics:block/abyssal/abyssal_summoning_altar_side_active"
   },
   "elements": [
     {

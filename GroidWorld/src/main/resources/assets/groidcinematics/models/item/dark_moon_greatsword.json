@@ -1,9 +1,9 @@
 {
   "credit": "Made with Blockbench",
   "textures": {
-    "0": "groidcinematics:soulslike/item/dark_moon_greatsword",
-    "1": "groidcinematics:soulslike/item/dark_moon_lights",
-    "particle": "groidcinematics:soulslike/item/dark_moon_greatsword"
+    "0": "groidcinematics:item/soulslike/dark_moon_greatsword",
+    "1": "groidcinematics:item/soulslike/dark_moon_lights",
+    "particle": "groidcinematics:item/soulslike/dark_moon_greatsword"
   },
   "elements": [
     {

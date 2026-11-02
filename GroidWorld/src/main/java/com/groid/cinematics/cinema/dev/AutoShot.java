@@ -90,6 +90,10 @@ public final class AutoShot {
             world = "reset_test";
             flat = true;
         }
+        if (MODE.equals("ported") || MODE.equals("portedarenas")) {         // the ported bosses and their arenas (PortShots): a flat world of its own
+            world = "ported_test";
+            flat = true;
+        }
         if (MODE.equals("bossresetstruct")) world = "reset_real";   // the bosses that come in a structure: a normal world, the structures placed whole
         if (MODE.equals("helvardmg")) world = "helvar_dmg";   // Helvar's damage: a normal world, his Underworld Arena placed whole
         if (MODE.equals("armorpowers") || MODE.equals("weapons") || MODE.equals("solo") || MODE.equals("trophies")
@@ -341,6 +345,15 @@ public final class AutoShot {
         if (MODE.equals("memory") || MODE.equals("labyrinth")) {
             if (MODE.equals("memory")) MemoryShots.plan();
             else MemoryShots.planLabyrinth();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
+            return;
+        }
+        if (MODE.equals("ported") || MODE.equals("portedarenas")) {
+            PortShots.plan();
             step((mc, p) -> {
                 GroidCinematics.LOG.info("[autoshot] done");
                 mc.stop();

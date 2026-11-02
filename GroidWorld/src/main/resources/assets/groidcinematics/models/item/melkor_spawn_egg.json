@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "groidcinematics:soulslike/item/melkor_spawn_egg"
+    "layer0": "groidcinematics:item/soulslike/melkor_spawn_egg"
   }
 }

@@ -35,6 +35,9 @@ def rewrite_ref(s, ns, sub, names, rename):
             path = rename[path]
         if path in names or path in rename.values():
             return f"{tag}{OURS}:{path}"
+        head, _, rest = path.partition("/")
+        if head in ("item", "block") and rest:                  # the block atlas only reads textures/item and textures/block
+            return f"{tag}{OURS}:{head}/{sub}/{rest}"
         return f"{tag}{OURS}:{sub}/{path}"
     return re.sub(r"(#?)" + re.escape(ns) + r":([a-z0-9_./-]+)", one, s)
 
@@ -150,6 +153,8 @@ def main():
                 elif side == "assets" and parts[0] == "models" and parts[1] == "item":
                     stem = fn[:-5]
                     out = f"models/item/{rename.get(stem, stem)}.json"
+                elif side == "assets" and parts[0] in ("textures", "models") and parts[1] in ("item", "block"):
+                    out = "/".join(parts[:2] + [a.sub] + parts[2:])
                 elif parts[0] in ("worldgen", "tags"):                   # two-level roots: worldgen/structure, tags/blocks
                     out = "/".join(parts[:2] + [a.sub] + parts[2:])
                 else:

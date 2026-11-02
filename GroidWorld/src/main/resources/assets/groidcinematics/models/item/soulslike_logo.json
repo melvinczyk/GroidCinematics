@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "groidcinematics:soulslike/item/mod_logo"
+    "layer0": "groidcinematics:item/soulslike/mod_logo"
   }
 }
