@@ -318,11 +318,14 @@ public final class BossFix {
         }
         int changed = 0;
         for (LivingEntity e : bosses) {
+            float hp = e.getHealth();
             Result r = fix(e, heal);
             e.getPersistentData().putInt(STAMP, state.epoch);
-            if (Math.round(r.before) != Math.round(r.after) || r.levelled || !r.fx.isEmpty()) {
+            boolean healed = Math.round(e.getHealth()) != Math.round(hp);
+            if (Math.round(r.before) != Math.round(r.after) || r.levelled || !r.fx.isEmpty() || healed) {                     // a boss only healed is named too
                 changed++;
                 src.sendSuccess(() -> Component.literal(" " + BossRoster.id(e.getType()) + " " + Math.round(r.before) + " -> " + Math.round(r.after) + " hp"
+                        + (healed ? ", healed " + Math.round(hp) + " -> " + Math.round(e.getHealth()) : "")
                         + (r.levelled ? ", level set" : "") + (r.fx.isEmpty() ? "" : ", " + String.join(" ", r.fx))), false);
             }
         }
