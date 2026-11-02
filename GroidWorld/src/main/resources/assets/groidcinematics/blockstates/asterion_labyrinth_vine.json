@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=down,end=false": { "model": "groidcinematics:block/asterion/labyrinth_vine_particles" },
+    "facing=down,end=true":  { "model": "groidcinematics:block/asterion/labyrinth_vine_particles" },
+    "facing=up,end=false":   { "model": "groidcinematics:block/asterion/labyrinth_vine_particles" },
+    "facing=up,end=true":    { "model": "groidcinematics:block/asterion/labyrinth_vine_particles" }
+  }
+}

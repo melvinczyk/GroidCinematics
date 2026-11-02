@@ -40,6 +40,35 @@ final class PortShots {
             {"groidcinematics:slated", "execute positioned ~ ~ ~7 run groid archaion summon slated", "arch_slated"},
     };
 
+    /** {@code -Pautoshot=portedast}: Asterion's arena laid out, a ruin beside it, then the Minotaur's fight (frames at the gate, mid fight and late). */
+    private static void asterion() {
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule doMobSpawning false");
+            AutoShot.cmd(p, "gamerule doDaylightCycle false");
+            AutoShot.cmd(p, "time set noon");
+            AutoShot.cmd(p, "gamemode survival");
+            AutoShot.cmd(p, "effect give @s resistance infinite 255 true");
+            AutoShot.cmd(p, "effect give @s regeneration infinite 255 true");
+            AutoShot.cmd(p, "forceload add -64 -64 64 64");
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> { log("arena"); AutoShot.cmd(p, "groid asterion arena"); return true; });
+        AutoShot.wait(400);
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 75 70.5 180 35"); return true; });
+        AutoShot.wait(80);
+        AutoShot.step((mc, p) -> { AutoShot.grab(mc, "ported_ast_arena.png"); return true; });
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 56 -5 180 8"); return true; });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> { AutoShot.grab(mc, "ported_ast_inside.png"); log("fight"); AutoShot.cmd(p, "groid asterion fight"); return true; });
+        AutoShot.wait(260);
+        AutoShot.step((mc, p) -> { hp(p, "groidcinematics:asterion_minotaur", "gate"); AutoShot.grab(mc, "ported_ast_fight_a.png"); return true; });
+        AutoShot.wait(400);
+        AutoShot.step((mc, p) -> { hp(p, "groidcinematics:asterion_minotaur", "mid"); AutoShot.grab(mc, "ported_ast_fight_b.png"); return true; });
+        AutoShot.wait(400);
+        AutoShot.step((mc, p) -> { hp(p, "groidcinematics:asterion_minotaur", "late"); AutoShot.grab(mc, "ported_ast_fight_c.png"); return true; });
+    }
+
     /** {@code -Pautoshot=portedmech}: the Mech Monstrosity alone (it fights for a good while: a long second frame). */
     private static final String[][] MECH = {
             {"groidcinematics:mech_monstrosity", "execute positioned ~ ~ ~14 run groid mechmonstrosity summon", "mech"},
@@ -179,7 +208,8 @@ final class PortShots {
         });
         String mode = AutoShot.mode();
         if (mode.equals("portedmech")) mech();
-        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") ? new String[0][] : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
+        if (mode.equals("portedast")) asterion();
+        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); if (b[2].equals("arch_lod")) AutoShot.cmd(p, "groid archaion wake"); return true; });
@@ -195,7 +225,7 @@ final class PortShots {
             });
             AutoShot.wait(60);
         }
-        String[][] arenas = mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
+        String[][] arenas = mode.equals("portedast") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
         int x = 400;
         for (String[] a : arenas) {
             int ax = x;

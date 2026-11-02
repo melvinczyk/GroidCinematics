@@ -1,0 +1,6 @@
+{
+  "parent": "groidcinematics:item/asterion/forged_sword_layer",
+  "textures": {
+    "layer0": "groidcinematics:asterion/forging/netherite/netherite_blade"
+  }
+}

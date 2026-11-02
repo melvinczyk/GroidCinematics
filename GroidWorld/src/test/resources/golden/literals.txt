@@ -1,4 +1,4 @@
-607	
+609	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -193,6 +193,7 @@
 1	 And 
 1	 Anything left will have gone.
 1	 Archaion entit
+1	 Asterion entit
 1	 DAY
 1	 DAYS
 1	 Devourer(s) from this dimension.
@@ -374,7 +375,7 @@
 1	 free. A chest of yours is close (
 2	 from 
 1	 from the caps
-3	 from this dimension.
+4	 from this dimension.
 1	 full, 
 1	 full.
 1	 gate(s)
@@ -596,6 +597,7 @@
 2	 rises.
 1	 rotated 0 0 run groid helvar opening enforcer here
 1	 rotated 180 0 run groid helvar opening paladin here
+1	 ruin at 
 3	 run tp @s 
 1	 run tp @s ^ ^-13 ^14 facing entity 
 2	 run tp @s ~
@@ -1069,7 +1071,7 @@
 1	-15
 2	-48
 1	-8
-152	.
+153	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1162,7 +1164,7 @@
 1	.5 {NoAI:1b}
 3	.5 {Rotation:[0f,0f]}
 1	.additions_slot
-3	.animation.json
+4	.animation.json
 1	.applies_to
 1	.base_slot
 2	.bin
@@ -1173,7 +1175,7 @@
 1	.form.
 1	.fourth
 1	.fsh
-3	.geo.json
+5	.geo.json
 2	.groid_whisper
 2	.idle
 1	.ingredients
@@ -1183,7 +1185,7 @@
 1	.part
 4	.passive
 1	.pdb
-124	.png
+128	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1200,6 +1202,8 @@
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Nether Attributes.zip
 1	/assets/
+1	/assets/asterion/geckolib/models/physics/
+1	/assets/asterion/textures/physics/
 1	/assets/groidcinematics/animations/dragon_extra.json
 3	/assets/groidcinematics/qa/
 1	/assets/groidcinematics/qa/wisp_dims.txt
@@ -1763,7 +1767,7 @@
 10	Almost.
 1	Almost. Let him go with the curse, not before.
 1	Almost. Nothing that comes to him leaves, he says. Prove him wrong.
-1	Alpha
+2	Alpha
 1	Alpha slash (Pursuers.slash(): 18 x the mod's config)
 1	Already forgotten. I'm very forgetful. It's the glow.
 1	Alright, I won't fuss over you %s. Shout if you need me.
@@ -1930,6 +1934,7 @@
 1	Best light-to-human ratio in the whole pack, this.
 1	Best time
 2	BestLife
+1	Beta
 1	Better End Island is not loaded
 1	Better now that someone's talking to me.
 1	Better? That'll fade in a minute.
@@ -2022,6 +2027,7 @@
 1	Can't complain. I'm a light; the bar is low.
 1	Cancelled all 
 1	Cancelled. No more timers.
+1	Cannot load model collider 
 1	Caps a boss that is not listed yet. Type part of a mob's name or id and pick it from the list that opens under the box (every mob in the pack is searchable), then press Add. It starts at 1000 per hit and 1000 per second, and shows up below to change. No jar change is needed.
 1	Caps the damage a ~100 segment worm multiplies from one area attack, and caps
 4	Captain Cornelia's crew, eleven
@@ -2045,6 +2051,7 @@
 1	Chatting again, then. Idle talk is back.
 1	Chest
 1	Chests and your stuff
+1	Chi
 5	Cinematics
 1	Clean. Mostly. Don't make a habit of it.
 1	Cleaned you up. You're welcome.
@@ -2184,6 +2191,7 @@
 1	Deepslate. Quiet, and a long way from the sun.
 1	Delay
 1	Delivery.
+1	Delta
 1	Depth bias
 2	Descending
 2	Detail
@@ -2306,6 +2314,7 @@
 1	Elite Boss
 1	Ember
 1	Ember Rupture
+1	Empty collider 
 1	Empty mesh
 1	Empty, as far as I can feel. Peaceful.
 1	Enable client camera shake from boss skills.
@@ -2325,6 +2334,8 @@
 3	Envoy of Helvar
 1	Envoy of Helvar - warded: cut down its echoes
 2	Envoys
+1	Epsilon
+1	Eta
 1	Ever been clicked? Right in the middle?
 1	Every beam is sent to every nearby client, so this is bandwidth as well as work.
 1	Every dragon move's damage is multiplied by this.
@@ -2466,6 +2477,7 @@
 1	GRAVE/HOME
 1	GREEDY
 4	GRIEF
+1	Gamma
 1	Gapples? Fine, but not near him. He takes the gold right back.
 1	Gear up. I'll help from behind, being useless.
 1	General
@@ -3392,6 +3404,7 @@
 10	Invisible
 1	Invulnerability window covering his whole body, in ticks. 20 is one second.
 50	Invulnerable
+1	Iota
 1	Is 
 1	Is it just me, or are the cows judging us?
 1	Is it just me, or is it spooky out here?
@@ -3488,6 +3501,7 @@
 1	KIND ............. WALKER
 1	KING
 1	KNEEL
+1	Kappa
 1	Keep a totem in your off hand. He drinks souls, not totems. ...I think.
 1	Keep at him. The apotheosis is slipping.
 1	Keep going. I dare you.
@@ -3520,6 +3534,7 @@
 3	LONELY
 1	LORD OF TIME FALLEN
 19	LOVE
+1	Lambda
 1	Lance %s... it fires after the line shows. Sidestep!
 2	Last
 1	Last 
@@ -3765,6 +3780,7 @@
 2	Mountains. Good view, and very little cover.
 1	Move damage
 1	Moved '
+1	Mu
 1	Much better. Thank you.
 1	Multiplier applied to boss skill cooldowns. Lower values make skills happen more often.
 1	Multiplier applied to configured boss skill damage.
@@ -3949,6 +3965,7 @@
 1	No such boss in the caps
 1	No such move
 1	No such move, or no one in range of him.
+1	No such ruin: 
 2	No such setting
 1	No such structure
 1	No suitable ground within 120 blocks of any player.
@@ -4042,6 +4059,7 @@
 1	Nothing yet. Talk to your Wisp, or /wisp ask <text>, and it shows up here.
 1	Nothing. Absolutely nothing. You're alone, and so am I, and the view is great.
 1	Nothing. No %s that I can feel.
+1	Nu
 2	NucleusDeathReported
 3	NucleusEncounter
 3	NucleusPos
@@ -4128,8 +4146,10 @@
 1	Okay. That's a line. You crossed it.
 1	Okay. That's a start. I'll get there.
 1	Old enough to remember when villagers had no doors. I'm joking. I think.
+1	Omega
 1	Omen: Double Slash
 1	Omen: Thrown Daggers
+1	Omicron
 1	On it.
 1	On it. 
 1	On it. Everything that has a place in your chests goes there.
@@ -4272,14 +4292,18 @@
 1	Phantom Procession
 2	Phase60
 2	PhaseTwo
+1	Phi
+1	Pi
 1	Pick items in the other tabs.
 1	Pick items to declare junk from a menu
 1	Picture time. I'll stand beside you.
 1	Pig
 1	Piglins like gold. Ghasts like you, apparently. Not in a good way.
+1	Pillar height must be 1..27
 1	Pipeline state
 1	Pixels around the crosshair kept clear of the radar trace. 0 turns it off.
 1	Place the candle first.
+1	Placed the 
 1	Places
 1	Plains. Flat, quiet, and nowhere to hide.
 2	Planted
@@ -4314,6 +4338,7 @@
 1	Primitive index
 1	Protection levels of yours he ignores, counted the way vanilla counts them.
 1	Prototype or not, it hits hard.
+1	Psi
 2	PullAttackHits
 1	Purple it is. Royalty, but small.
 1	Purple. Mysterious. Ender-ish, but friendlier.
@@ -4372,7 +4397,7 @@
 1	Remembering you
 1	Remnant at 
 1	Remove
-11	Removed 
+12	Removed 
 1	Renamed from dragonDropsCosmicLarva, so an older config reverts to the default.
 1	Renamed from headGlow; an older config reverts to the default.
 1	Render graph dependency cycle
@@ -4386,6 +4411,7 @@
 1	Restriction
 3	Retiring
 3	Reward
+1	Rho
 1	Right Button
 1	Right behind you. Always.
 1	Right behind you. Slightly above.
@@ -4408,6 +4434,7 @@
 1	Rings and tears thrown off by his charge.
 1	Rise and shine. I'm already shining.
 2	RitualTotalTicks
+1	Roar clip does not reach frame 66
 3	RoarAt
 1	Roaring Blade
 1	Roaring Knight armor
@@ -4564,6 +4591,7 @@
 1	Show off.
 1	Show the memory orbs in the creative menu. Off: only /groid memory orb gives one.
 1	Showing
+1	Sigma
 1	Silent. On purpose.
 2	Simple Voice Chat isn't installed on this server, so there is nothing to hear.
 1	Simply Swords' entity API was not found
@@ -4726,6 +4754,7 @@
 1	THE ARMY'S BANNER HAS FALLEN
 1	THE EYE IS OPEN! HE'S WATCHING, HE'S LOOKING FOR YOU!!!
 1	THE LAND
+1	THE MINOTAUR
 1	THE SLOPSTROCITY arrives.
 1	THE STANDARD HAS FALLEN
 1	THE STANDARD IS OPEN
@@ -4753,6 +4782,7 @@
 1	Target dimensions/attachments
 1	Target entity is not an Abyssal Corrupter.
 1	Target range min cannot equal max
+1	Tau
 2	Taunted25
 2	Taunted75
 2	TauntedP2Hit
@@ -4930,6 +4960,9 @@
 1	The Mark is gone.
 1	The Mark weakens (
 1	The Mech Monstrosity rises.
+1	The Minotaur comes through the north gate.
+1	The Minotaur could not be summoned.
+1	The Minotaur's arena stands around the origin (x, z within 61; floor y 54).
 1	The Monstrosity is down. Whatever it held is stirring.
 1	The Nameless Guardian made harder: quicker on its feet, its own skills back sooner, and combos of new moves with its own weapons between its own: Blade Fan, Rupture, Hunting Lunge, Sky Breaker, Searing Sweep; mad (its powered state) a quarter harder, and Thousand Edges, Eye of the Storm and Falling Sky.
 1	The Nameless Guardian's scenes: its waking (a dormant one, when a player first comes into its chamber), its first madness (its core overloads, then its own roar) and its death (the blast, and what is left of it in the ash).
@@ -5016,6 +5049,7 @@
 1	The altar's ladder: how strong a Calling must be when its rite completes to call the Called Thing instead of the Hierophant (docs/AGE_OF_THE_OPEN_HAND.md 9.2).
 1	The apprentice is down. One bridge between the two villains, burned.
 1	The apprentice is failing. Finish him before he calls something back.
+1	The arena was placed with parts missing (see the log).
 1	The ash is falling and the ground's shaking. Something pale is coming. I'd run, but it rides faster.
 1	The banner chance (helvarBannerChance) is this many times as likely in the Nether.
 1	The best. Don't tell the others.
@@ -5144,6 +5178,7 @@
 1	There. Manners. I'll do it.
 1	There. Nothing left but you.
 1	There. Try to keep it that way.
+1	Theta
 1	They animate either way, so this does not turn anything off.
 1	They have to be in this dimension. If I can't hand it over, it comes back to you.
 1	They march in step. Break the step. Break the Standard.
@@ -5256,6 +5291,7 @@
 1	Understood. You handle your own health %s. I'm still here if you yell.
 1	Underworld Knight
 1	Unexpected Roaring Knight stance: 
+1	Unexpected stateless payload
 1	Unknown attack 
 1	Unknown move, or no player near it.
 1	Unknown skill: 
@@ -5267,6 +5303,7 @@
 1	UpperAt
 30	Upperleg
 30	Upperleg2
+1	Upsilon
 1	Ur-Ghast down.
 1	Usage: VoiceBench <clips dir> [whisper dir] [--ptt] [--threads N]
 1	Use blockedEffects below to block specific ids.
@@ -5466,6 +5503,7 @@
 1	Write what players say to the Wisp that it does not understand (words only, no names) to config/groidcinematics_wisp_unknown.log, so its phrasebook can be grown from real play.
 12	X
 1	X9v3mQzT
+1	Xi
 11	Y
 2	YES
 1	YES/ACK
@@ -5651,6 +5689,7 @@
 1	Zero deaths. I'm impressed. And suspicious.
 2	Zerobarbecue117
 1	Zerobarbecue117   3:20
+1	Zeta
 1	Zombies never say sorry. Have you noticed?
 2	Zone
 1	[%.1f s of audio, %.1f s to read] nothing it could read%n
@@ -5707,6 +5746,8 @@
 1	[a-z0-9']+
 1	[a-z0-9_.-]+:[a-z0-9_./-]+
 3	[a-z]+
+1	[asterion] arena failed
+1	[asterion] fight failed
 1	[audit] Auto Leveling's bonuses unreadable: {}
 1	[audit] client left running: {}
 1	[audit] failed
@@ -6176,6 +6217,30 @@
 3	\\r
 1	\\r  level 
 11	\\t
+1	\\u0391
+1	\\u0392
+1	\\u0393
+1	\\u0394
+1	\\u0395
+1	\\u0396
+1	\\u0397
+1	\\u0398
+1	\\u0399
+1	\\u039a
+1	\\u039b
+1	\\u039c
+1	\\u039d
+1	\\u039e
+1	\\u039f
+1	\\u03a0
+1	\\u03a1
+1	\\u03a3
+1	\\u03a4
+1	\\u03a5
+1	\\u03a6
+1	\\u03a7
+1	\\u03a8
+1	\\u03a9
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
 1	\\ue001
 9	]
@@ -6433,7 +6498,7 @@
 38	actionProgress
 24	actionTicks
 1	activate
-4	active
+5	active
 1	activeBars
 5	actually
 1	actually green
@@ -6620,13 +6685,28 @@
 4	ancient
 1	ancient city
 2	ancient debris
+1	ancient_bone
+1	ancient_brick_slab
+1	ancient_brick_stairs
+1	ancient_brick_wall
+1	ancient_bricks
 2	ancient_cities_warden
 3	ancient_city
 3	ancient_debris
 1	ancient_demon_lord
 1	ancient_guardian
+1	ancient_leaves
 1	ancient_material
+1	ancient_moss
+1	ancient_moss_carpet
+1	ancient_mossy_bricks
+1	ancient_plank_slab
+1	ancient_plank_stairs
+1	ancient_planks
 3	ancient_remnant
+1	ancient_stone
+1	ancient_stone_slab
+1	ancient_stone_stairs
 3	ancient_wraith
 1	ancient_wraith_back
 1	ancient_wraith_back_p2
@@ -6698,6 +6778,7 @@
 3	animations
 1	animations/abyssal/abyssal_corrupter.animation.json
 1	animations/armor/
+1	animations/asterion/
 1	animations/azazel_cine.json
 1	animations/azazel_human_cine.json
 1	animations/devourer/devourer_head.animation.json
@@ -6832,8 +6913,9 @@
 1	are you scared
 1	are you there
 1	area
-2	arena
+4	arena
 1	arena 
+1	arena_pillar_break
 1	arent
 1	arm or
 2	arm1
@@ -6974,6 +7056,23 @@
 2	asshole
 2	assists
 1	assume
+2	asterion
+1	asterion/
+1	asterion:minotaur
+1	asterion:minotaur_axe
+1	asterion_
+1	asterion_back_kick
+2	asterion_behavior_phase
+2	asterion_behavior_ticks
+2	asterion_boss_animation_ticks
+2	asterion_boss_stage
+2	asterion_collapse_ticks
+1	asterion_leap_land
+2	asterion_rage
+1	asterion_revive
+1	asterion_sheathe_axe
+1	asterion_sheathe_swords
+1	asterion_smoke_belch
 18	at
 2	at %.2f %.2f %.2f yaw %.1f
 1	at 10 hits; this is about 3x that.
@@ -7083,8 +7182,10 @@
 1	awful
 1	awful_ghast
 4	ax
-6	axe
+9	axe
 3	axe_back
+2	axe_scale
+1	axe_throw
 1	axes
 2	ay
 1	ay my bro
@@ -7246,6 +7347,9 @@
 1	barrage
 6	barrel
 1	barrel roll
+3	barrel_door
+1	barrel_door_close
+1	barrel_door_open
 2	barrels
 1	barrow
 1	bartle
@@ -7255,6 +7359,8 @@
 22	base
 1	base 
 1	base of 2000: 2 players 3000, 3 players 4500, 4 players 6750.
+1	base_attack_damage
+1	base_attack_speed
 1	based
 2	bases
 8	bash
@@ -7437,7 +7543,7 @@
 1	black_star_cascade
 3	black_sun_collapse
 1	blackstone
-5	blade
+7	blade
 3	blade_draw
 9	blades
 9	blast
@@ -7461,9 +7567,20 @@
 7	block.iron_door.close
 2	block.iron_trapdoor.close
 2	block.soul_sand.step
+2	block/barrel_door
 1	block/blackstone_axon.png
 1	block/blackstone_column.png
 1	block/crimson_honey_block_side.png
+1	block/floor_torch
+1	block/greek_fire_torch
+2	block/labyrinth_vine
+1	block/labyrinth_vine_up
+2	block/minotaur_door
+2	block/omega_lock
+2	block/pillar
+4	block/rune
+2	block/skeleton
+1	block/wall_torch
 1	blockVanillaEffects
 44	block_factorys_bosses
 2	block_factorys_bosses:
@@ -7508,7 +7625,7 @@
 4	blue
 1	blue_orchid
 23	bod
-142	body
+143	body
 1	body.
 1	bodyDetailDistanceScale
 1	bodyGlow
@@ -7526,7 +7643,7 @@
 1	bone_block_side
 1	bone_block_top
 1	bone_meal
-4	bones
+5	bones
 1	boogie
 2	bookmark
 1	bookmark this
@@ -7567,6 +7684,7 @@
 1	boss_radar
 2	boss_rewards.js
 1	boss_stand
+1	boss_telegraph
 1	boss_time
 1	boss_untracked
 1	boss_weapon
@@ -7617,9 +7735,11 @@
 1	brave_hurt
 1	brave_jump
 1	brawlers
+1	brazier_fire
 1	brb
 1	brb afk
 1	breach
+2	breaching
 1	bread
 1	break
 1	break danc
@@ -7911,6 +8031,7 @@
 1	cataclysm:wither_assualt_shoulder_weapon|cataclysm:the_annihilator|minecraft:firework_rocket
 1	cataclysm:witherite_ingot|minecraft:netherite_ingot
 1	catacomb
+1	catacombs/arena_part
 2	catch
 1	catch me
 1	catch ya
@@ -7934,6 +8055,7 @@
 1	cave_dweller:chase_step_3
 1	cave_dweller:chase_step_4
 1	cave_dweller:spotted
+1	cb3f55d3-645c-4f38-a497-9c13a33db5cf
 1	cease
 11	centeredbod
 1	cerberus
@@ -7943,6 +8065,9 @@
 1	cfg_4_moves_scrolled.png
 1	cfg_5_legendary.png
 1	chain
+1	chain_grapple
+2	chain_owner
+2	chain_side
 1	chainmail_boots
 1	chainmail_chestplate
 1	chainmail_helmet
@@ -7965,6 +8090,7 @@
 1	chargeEffectsEnabled
 2	chargeHit
 3	chargeLeft
+1	charge_start
 1	charged
 1	chargedbrave
 1	chargedlastofdeepslate
@@ -8158,7 +8284,7 @@
 1	clean
 1	clean/
 1	cleanse
-8	cleanup
+9	cleanup
 8	clear
 20	clear @s
 2	clear @s minecraft:diamond 0
@@ -8201,6 +8327,7 @@
 2	cod
 1	cold down
 4	collapsed
+1	collapsed_dwelling
 2	collar
 6	collect
 1	collect again
@@ -8212,7 +8339,7 @@
 6	color
 1	colossus
 3	colour
-1	column
+6	column
 1	com.httpedro.attributesetter.AttributeSetterAPI
 1	comat
 1	comb
@@ -8328,6 +8455,7 @@
 1	counter_
 3	couple
 1	court
+1	courtyard
 1	cover
 1	coz
 1	crab
@@ -8376,7 +8504,7 @@
 1	crown_breaker
 1	crownwheel_pursuit
 1	cruel
-1	crying
+2	crying
 2	crystal
 3	crystalBarrageActive
 3	crystal_timer
@@ -8414,6 +8542,7 @@
 2	cube_r7
 2	cube_r8
 1	cube_r9
+2	cubes
 1	cuck
 2	cuddle
 1	cullBuriedSegments
@@ -8432,6 +8561,7 @@
 1	curios replace feet 0 @s with cataclysm:sturdy_boots
 1	curios replace hands 0 @s with cataclysm:blazing_grips
 1	cursed
+1	cursed_locked
 1	cursed_pharaoh
 1	custom
 11	cut
@@ -8552,11 +8682,14 @@
 1	day count
 1	daylight
 2	days
+1	daze
 1	dbg_
 1	deactivate
 7	dead
 1	dead, respawning
 1	dead_bush
+1	dead_sun_strike
+1	dead_wood
 1	deal
 1	dear
 54	death
@@ -8578,6 +8711,7 @@
 3	death_thanks
 1	death_three
 1	death_two
+2	death_weapons_dropped
 8	deaths
 1	debug
 1	deceptiveChance
@@ -8616,6 +8750,7 @@
 1	departure
 1	departureCommands
 1	deposit
+1	depth
 1	depth_strider
 1	descend
 1	descent over
@@ -8667,6 +8802,7 @@
 12	die
 1	died
 1	died dead dying death
+1	dies
 1	dies or leaves.
 1	difficulty hard
 1	difficulty normal
@@ -8865,12 +9001,15 @@
 3	door
 1	door began
 2	door_answer
+1	door_break
 4	door_doom
 2	door_dragon
+1	door_dust
 2	door_gate
 4	door_ignis
 4	door_name
 2	door_realm
+1	door_smoke
 1	double
 1	doughnut
 3	down
@@ -9091,9 +9230,9 @@
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:strength 600 0
 3	effect give @s minecraft:water_breathing 100000 0 true
-2	effect give @s regeneration infinite 255 true
+3	effect give @s regeneration infinite 255 true
 1	effect give @s resistance 30 4 true
-2	effect give @s resistance infinite 255 true
+3	effect give @s resistance infinite 255 true
 1	effect give @s saturation infinite 255 true
 1	effectQuality
 3	effects
@@ -9135,6 +9274,10 @@
 1	ello
 2	elytra
 4	em
+2	embed_x
+2	embed_y
+2	embed_z
+2	embedded
 5	ember
 1	ember_brand
 1	ember_rupture
@@ -9147,7 +9290,7 @@
 1	emitter_right
 1	emitters
 3	emp
-34	empty
+35	empty
 1	en
 1	enabel
 4	enable
@@ -9167,7 +9310,7 @@
 1	enchanting_table
 1	enchantment
 1	enchantmentPierce
-19	end
+20	end
 1	end guardian
 1	end_0.png
 1	end_1.png
@@ -9292,6 +9435,9 @@
 2	entity.zombie_villager.cure
 1	entity/azazel_gold.png
 1	entity/gilded_golem.png
+3	entity/minotaur
+1	entity/minotaur_eyes
+1	entity/minotaur_eyes_rage
 1	entityBasedHpDamage
 1	entityId
 1	entrance
@@ -9513,9 +9659,10 @@
 6	f_strike
 8	f_summon
 3	f_thanks
+1	fa233e1c-4180-4865-b01b-bcce9785aca3
 4	face
 2	facet_cut
-2	facing
+3	facing
 10	fact
 2	fact2
 1	facts
@@ -9598,7 +9745,7 @@
 1	fewer
 3	fifteen
 2	fifty
-9	fight
+11	fight
 1	fight again
 1	fight in your pack.
 1	fight me
@@ -9658,7 +9805,7 @@
 1	fireballHealthThreshold
 1	fireballIntervalTicks
 1	fireballSpeed
-2	firefly
+3	firefly
 7	firework
 3	fireworks
 5	first
@@ -9690,7 +9837,7 @@
 2	floor
 1	flower
 1	flowers
-13	fly
+14	fly
 2	flyIntoWall
 3	flying
 2	focus
@@ -9720,6 +9867,7 @@
 1	forceload add %d %d %d %d
 1	forceload add -128 -128 127 127
 1	forceload add -64 -64 63 63
+1	forceload add -64 -64 64 64
 2	forceload add 2850 2850 3150 3150
 1	forceload add 96 -76 
 1	forceload remove all
@@ -9745,6 +9893,7 @@
 1	forgive me
 1	forgive_after
 2	format
+1	formed
 1	former
 1	forsaken
 1	forthrot
@@ -9771,6 +9920,7 @@
 3	free
 1	free slots
 3	free_dead
+2	free_flight
 3	free_mark
 4	free_pursuer
 3	free_quarry
@@ -9802,7 +9952,7 @@
 1	fuckin
 1	fucking
 1	fudge
-2	full
+3	full
 1	fullGetSegmentText
 1	fullNSegments
 5	fullscreen.vert
@@ -9843,11 +9993,11 @@
 1	game
 71	gamemode creative
 24	gamemode spectator
-76	gamemode survival
+77	gamemode survival
 2	gamerule announceAdvancements false
-80	gamerule doDaylightCycle false
+81	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-89	gamerule doMobSpawning false
+90	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 2	gamerule logAdminCommands false
 3	gamerule mobGriefing false
@@ -9862,9 +10012,10 @@
 3	garbage
 1	gard
 1	garrison
-4	gate
+5	gate
 1	gate_
 3	gated
+1	gatehouse
 2	gates
 6	gather
 1	gatherin
@@ -9876,6 +10027,7 @@
 1	gear use playerDamageMultiplier below instead.
 1	geburah
 13	geckolib
+1	geckolib/models/
 1	gehinnom_guard
 3	gem
 1	gem_copy
@@ -9900,8 +10052,10 @@
 3	genericKill
 1	genius
 1	genuine multi-hit weapons with it.
+1	geo/
 1	geo/abyssal/abyssal_corrupter.geo.json
 1	geo/armor/
+1	geo/asterion/
 1	geo/devourer/devourer_head.geo.json
 1	geo/devourer/devourer_segment.geo.json
 1	geo/devourer/devourer_tail.geo.json
@@ -10156,6 +10310,13 @@
 1	greater
 2	greater_
 1	greedyBestOf
+1	greek_brazier
+1	greek_fire
+1	greek_fire_floor_torch
+1	greek_fire_lantern
+1	greek_fire_soot
+1	greek_fire_torch
+1	greek_fire_wall_torch
 3	green
 2	greeting
 1	greetings
@@ -10188,6 +10349,8 @@
 5	groid altar veil
 1	groid archaion keep
 1	groid archaion wake
+1	groid asterion arena
+1	groid asterion fight
 5	groid azazel aggro
 2	groid azazel auto off
 2	groid azazel descend
@@ -10475,7 +10638,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-237	groidcinematics
+243	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -10491,6 +10654,7 @@
 1	groidcinematics:altar_statue
 2	groidcinematics:ancient_wraith
 4	groidcinematics:annihilation_alpha
+3	groidcinematics:asterion_minotaur
 1	groidcinematics:azazel_fx
 1	groidcinematics:battleview
 1	groidcinematics:bell_ringer
@@ -10687,6 +10851,7 @@
 2	gui:void_slash
 1	guide
 1	gum_worm
+1	gun_damage
 1	gunpowder
 2	guy
 1	gve
@@ -10751,6 +10916,8 @@
 1	hand/statue
 1	hand2
 2	handHardness
+1	hand_itemL
+3	hand_itemR
 1	hand_r1
 1	hand_r2
 2	hang
@@ -10766,6 +10933,7 @@
 3	harbinger_laser
 2	harbingerarmor
 1	harbringer
+2	harmless
 1	harmless, mostly
 6	harmor_
 1	harmor_4_drops.png
@@ -10806,7 +10974,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-195	head
+196	head
 1	head_
 3	head_pieces
 1	heading out
@@ -10859,7 +11027,7 @@
 1	heeling
 1	heh
 1	hehe
-4	height
+5	height
 3	heirloom
 1	heirloom_material
 1	hel
@@ -10983,6 +11151,7 @@
 6	hidden
 2	hidden_from_recipe_viewers
 2	hide
+2	hide_harvested
 1	hiel
 2	hierophant
 1	high
@@ -11376,13 +11545,13 @@
 1	identify this item
 3	idiot
 1	idk
-47	idle
+48	idle
 2	idle chatter
 2	idle2
 1	idle_1_to_knockdown
 1	idle_to_knocked_down
 2	idx
-4	ies
+5	ies
 1	if
 1	ight
 23	ignis
@@ -11473,6 +11642,7 @@
 1	infinity_spell
 1	infinitygolem
 1	infinitygolem_layer
+2	inflate
 1	info on {k}
 2	inform
 2	infrared_ray.target_lock
@@ -11879,7 +12049,7 @@
 3	lab
 1	lab.json
 1	label
-4	labyrinth
+5	labyrinth
 1	labyrinth/shy_guy
 1	labyrinthChance
 1	labyrinth_cave_dweller.png
@@ -11889,6 +12059,7 @@
 1	labyrinth_chalk_west.png
 1	labyrinth_dark_torch.png
 1	labyrinth_shy_guy.png
+3	labyrinth_vine
 2	lad
 2	ladder
 1	ladderCalledThing
@@ -11898,6 +12069,8 @@
 1	lag laggy
 1	lain.mods.cos.api.CosArmorAPI
 2	lame
+2	lamenter
+1	lamenter_tear
 8	lance
 10	land
 1	landed
@@ -11934,6 +12107,7 @@
 1	latcher.animation.move
 1	latcher.animation.spawn
 3	latcher_bite
+1	late
 2	later
 1	laters
 1	latter
@@ -11974,6 +12148,7 @@
 4	ledger
 2	ledgerDreams
 1	leeching
+1	leep
 8	left
 22	leftArm
 1	leftArmUnder
@@ -11999,6 +12174,8 @@
 1	left_spikes_1
 5	left_wing
 2	left_wing2
+1	leftleg
+1	leftshoulder
 3	legacy
 1	legacyTimes
 3	legend
@@ -12356,6 +12533,7 @@
 2	lower_shield
 4	lowerarm
 5	lowerarm2
+2	lowerbody
 1	lowerleg
 1	lowerlegright
 1	lowkey
@@ -12532,6 +12710,14 @@
 1	maximum until it is respawned.
 1	may be dropped
 1	mayday
+1	maze_shift
+1	maze_zap
+1	mazesteel_bars
+1	mazesteel_block
+1	mazesteel_chain
+1	mazesteel_gate
+1	mazesteel_slab
+1	mazesteel_stairs
 1	mb02
 1	mba14
 2	mc
@@ -12621,6 +12807,13 @@
 1	mess
 1	mess age
 4	message
+1	message.asterion.cursed_brazier_door_locked
+1	message.asterion.minotaur_dismember_order
+1	message.asterion.minotaur_dismember_tool
+1	message.asterion.minotaur_door_locked
+1	message.asterion.minotaur_harvest
+1	message.asterion.minotaur_harvest_hint
+1	message.asterion.omega_treasure
 1	message.groidcinematics.abyssal.altar.already_summoning
 1	message.groidcinematics.abyssal.altar.boss_nearby
 1	message.groidcinematics.abyssal.altar.cooldown
@@ -12632,9 +12825,10 @@
 1	messier_star
 1	messier_star_impact
 1	metal_hit
+1	metal_hit_sound
 2	meteors
 3	mhm
-1	mid
+2	mid
 3	middle1
 3	middle2
 3	middle3
@@ -12646,7 +12840,7 @@
 1	min_health must not be above max_health
 1	mind
 5	mine
-32	minecraft
+35	minecraft
 3	minecraft:
 3	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
@@ -12740,6 +12934,7 @@
 1	minecraft:boss_overlay
 1	minecraft:chests/simple_dungeon
 1	minecraft:elder_guardian
+1	minecraft:empty
 2	minecraft:end_rod
 5	minecraft:ender_dragon
 1	minecraft:enderman
@@ -12834,6 +13029,7 @@
 40	minecraft:generic_
 1	minecraft:generic_0
 3	minecraft:generic_2
+1	minecraft:geometry
 5	minecraft:glitter_
 6	minecraft:glitter_4
 7	minecraft:glow
@@ -12896,6 +13092,43 @@
 3	miniboss
 10	minibosses
 1	minoshroom
+1	minotaur
+1	minotaur_aggro
+1	minotaur_axe
+1	minotaur_axe_draw
+1	minotaur_axe_flight_loop
+1	minotaur_axe_swing
+1	minotaur_axe_throw
+2	minotaur_axe_uuid
+2	minotaur_axe_x
+2	minotaur_axe_y
+2	minotaur_axe_z
+1	minotaur_belch_fire
+1	minotaur_belch_smoke
+1	minotaur_charge_hit_player
+1	minotaur_charge_hit_wall
+1	minotaur_charge_roar
+1	minotaur_charge_warning
+3	minotaur_door
+1	minotaur_door_break
+1	minotaur_door_openclose
+1	minotaur_entry_roar
+1	minotaur_fist_swing
+1	minotaur_fist_swing_combo
+1	minotaur_global_sound
+1	minotaur_hide
+1	minotaur_hurt_exposed
+1	minotaur_hurt_light
+1	minotaur_impact
+1	minotaur_key
+1	minotaur_land_light
+1	minotaur_land_slam
+1	minotaur_roar
+1	minotaur_stagger
+1	minotaur_step
+1	minotaur_sword_sheathe
+1	minotaur_sword_swing
+1	minotaur_trophy
 1	mins
 2	minute
 2	minutes
@@ -12960,16 +13193,18 @@
 1	moss
 1	moss_block
 1	mossiness
+1	mossy_ancient_stone
 1	most
 1	mostly noise: only 
 1	mote
 1	motion
+4	motionStart
 1	mountain
 4	mouth
 17	move
 1	move.forwards
 3	movehornattack
-16	movement
+17	movement
 1	moves
 2	moves.
 6	moves.*
@@ -13105,7 +13340,7 @@
 3	naga
 1	nagging
 5	nah
-54	name
+57	name
 1	named
 11	nameless
 1	nameless_chamber
@@ -13255,6 +13490,7 @@
 3	next
 1	next boss
 2	nextMuster
+2	next_dismember_tick
 2	nga
 2	ngga
 1	ngl
@@ -13350,7 +13586,7 @@
 1	noo
 2	noob
 2	nope
-4	north
+5	north
 5	north-east
 4	north-west
 1	north_to_north_west
@@ -13470,6 +13706,8 @@
 1	okey
 1	okie
 5	old
+1	omega_key
+3	omega_lock
 2	omen
 3	omenAt
 1	omg
@@ -13541,7 +13779,7 @@
 1	op_why_new
 1	op_why_offence
 1	op_why_time
-10	open
+11	open
 1	open, sections 
 1	open: an Ancient Apotheosis boss killed by a player drops an orb (
 1	open: far chests hold an Artifact orb (
@@ -13549,6 +13787,7 @@
 2	openUntil
 1	opening
 1	opening/players.json
+2	openingTicks
 2	opening_
 1	opening_real
 3	opens
@@ -13557,6 +13796,8 @@
 1	options
 2	or
 3	orange
+1	orange_fire_floor_torch
+1	orange_fire_wall_torch
 1	orange_tulip
 2	orb
 1	orbBossAncient
@@ -13573,7 +13814,7 @@
 2	organise
 2	organize
 1	organized
-3	origin
+4	origin
 12	orion
 5	os.arch
 6	os.name
@@ -13735,6 +13976,7 @@
 2	papon
 2	papons
 1	paradox
+2	parent
 2	park
 1	parryTicks
 2	participants
@@ -13808,6 +14050,9 @@
 1	photo
 1	photo mode
 1	photo time
+2	physics/
+1	physics/axe
+1	physics/sword
 8	pick
 1	pick ax
 1	pick axe
@@ -13841,7 +14086,7 @@
 1	picture
 1	picture time
 1	pie
-1	piece
+3	piece
 1	pieces
 2	piercing
 1	pig axe
@@ -13853,7 +14098,7 @@
 1	pilgrims
 1	pillager
 3	pillager_outpost
-6	pillar
+9	pillar
 2	pillar (DagonAttacks)
 2	pillar ring
 4	pillar_latch
@@ -13875,6 +14120,7 @@
 1	pitch_span
 2	pitch_steps
 1	pitcher_plant
+1	pivot
 2	pix
 1	pk
 10	place
@@ -13941,9 +14187,15 @@
 2	ported
 2	ported_
 1	ported_arena_
+1	ported_ast_arena.png
+1	ported_ast_fight_a.png
+1	ported_ast_fight_b.png
+1	ported_ast_fight_c.png
+1	ported_ast_inside.png
 1	ported_test
 4	portedarch
 3	portedarenas
+5	portedast
 5	portedmech
 4	portednew
 2	portedshow
@@ -13992,6 +14244,7 @@
 1	precision
 1	prefix
 4	preparingStarWave
+1	pressure_button
 1	preview
 1	previous
 2	primary
@@ -14034,11 +14287,15 @@
 2	pull
 1	pull out
 3	pullTimer
+1	pull_axe_from_back
+1	pull_sword_out
 3	pullingBack
 1	pumpkin_pie
 1	pumpkin_seeds
 1	punch
+1	punch combo
 2	punch_hard_hit
+1	punch_single
 3	purge
 1	purify
 1	purl
@@ -14071,6 +14328,10 @@
 5	quips
 4	quit
 1	quite
+2	qw
+2	qx
+2	qy
+2	qz
 3	r
 2	r_call
 2	r_shadow
@@ -14080,6 +14341,8 @@
 8	radius
 1	radius is speed / radians(rate), so lower values give wider arcs and
 1	radius_blocks
+1	ragdoll_explosion
+1	ragdoll_impulse
 5	rage
 1	rage quit
 1	ragequit
@@ -14187,6 +14450,9 @@
 1	recovery
 1	recovery_to_backwards
 7	red
+1	red_fire_floor_torch
+1	red_fire_lantern
+1	red_fire_wall_torch
 1	red_mushroom
 2	red_soul_flame
 1	red_tulip
@@ -14237,7 +14503,7 @@
 1	relic_earthshaker
 1	relic_found
 1	relics
-1	relight
+2	relight
 4	reload
 2	remains
 1	remark
@@ -14271,6 +14537,7 @@
 1	remove spot
 1	remove that spot
 1	remove waypoint
+2	removed_parts
 1	render(Ltwilightforest/block/entity/TrophyBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V
 1	renderBeam
 1	renderByItem
@@ -14313,7 +14580,9 @@
 1	retarted
 2	retrieve
 2	return
+2	return_ticks
 1	returned (time)
+2	returning
 1	reunion_long
 1	reunion_short
 15	revenant
@@ -14378,6 +14647,8 @@
 1	right_spikes_1
 5	right_wing
 2	right_wing2
+1	rightleg
+1	rightshoulder
 9	ring
 1	ring (x power)
 1	ring_%d
@@ -14405,6 +14676,7 @@
 1	roar wave (TremorBoss)
 1	roarCooldown
 2	roar_slam
+1	roar_start
 1	roar_teleport
 5	roar_volley
 39	roaring
@@ -14486,6 +14758,7 @@
 2	rogue
 1	roll
 6	rolledDay
+1	roof_collapse
 56	root
 2	root2
 4	root_skeleton
@@ -14495,7 +14768,7 @@
 2	roster
 1	rot
 1	rotate_y
-8	rotation
+9	rotation
 1	rotationLead
 2	rotationX
 2	rotationY
@@ -14507,22 +14780,31 @@
 1	routine_offer_
 1	routine_stop
 1	routine_yes_stash
+5	row
 2	royal_cleave_chain
 1	royal_finisher
 1	royal_slash_a
 1	royal_slash_b
 1	royalty
 1	rubbish
+1	rubble_throw
 3	rude
 1	ruined portal
 4	ruined_portal
+1	ruins
+1	ruins/
 1	ruler_of_abyss
 1	rules
+1	rumble_smoke
 1	rumour_
-4	run
+5	run
 1	run along
+2	run charge attack
+1	rune
+1	rune_
 5	rune_wall
 1	runefused_gem
+1	runes/
 3	rung
 3	runic
 1	runic_power
@@ -14782,11 +15064,20 @@
 1	shaddup
 9	shade
 1	shaded
+1	shaded_shale
+1	shaded_shale_bricks
+1	shaded_shale_celestial_gold_ore
+1	shaded_shale_tarnished_gold_ore
+1	shaded_shale_wall
 1	shaders/post/paimon_last_garden.json
 1	shaders/post/paimon_monochrome_edict.json
 2	shaders/program/
 8	shake_ground
 4	shake_off
+1	shale
+1	shale_brick_slab
+1	shale_brick_stairs
+1	shale_bricks
 1	shalker
 2	shardfall
 2	share
@@ -14816,6 +15107,7 @@
 2	shooter
 1	shop
 2	short
+1	short_grass
 5	short_hum
 1	shoryuken
 3	shot
@@ -14887,6 +15179,7 @@
 5	sing
 1	sing a song
 1	sing me a song
+1	singed_scars
 1	singleSegment
 1	single_annihilation_laser_shoot
 1	singularity
@@ -14899,10 +15192,10 @@
 2	sites
 5	six
 3	sixty
-3	size
+4	size
 4	skarrier_mobs
 1	skedaddle
-1	skeleton
+4	skeleton
 1	skeleton_summoner_scroll
 1	skeletosaurus
 2	skill
@@ -14999,7 +15292,9 @@
 1	sleep tired bed night
 1	sleep well
 3	sleepState
+2	sleeping
 1	sleeping_state
+1	slick_catacomb_stone
 5	slide
 2	slider
 1	slider, and scaled by Master volume only. 0 disables boss music.
@@ -15238,6 +15533,9 @@
 1	spider_eye
 13	spin
 1	spinAttackCooldown
+2	spin_x
+2	spin_y
+2	spin_z
 1	spinning_trail_rotation
 1	spirit
 1	spiritcaller
@@ -15315,6 +15613,7 @@
 1	start picking things up
 1	start picking up
 1	start picking up drop
+4	startAngle
 1	started
 6	startedAt
 1	starting...
@@ -15598,16 +15897,20 @@
 1	swing frame 
 1	swing1
 3	swing2
+1	swing_axe_horizontal
+2	swing_axe_vertical
+2	swing_swords_combo
 1	swipeCooldown
 2	switch
 1	switch off
-20	sword
+25	sword
 1	sword axe armor
 1	sword's
 4	sword2
 3	sword6
 4	sword7
 5	sword9
+1	sword_throw_left
 1	sworditem.tooltip2
 1	sworditem.tooltip3
 1	swords
@@ -15687,7 +15990,8 @@
 1	tank
 2	tard
 1	tarded
-15	target
+16	target
+4	targetAngle
 9	targetUUID
 1	target_eyes
 1	target_feet
@@ -15751,7 +16055,10 @@
 1	textures/anka/soul_slash_trail.png
 1	textures/anka/wraith_greatsword.png
 1	textures/archaion/
+1	textures/asterion/
 2	textures/block/
+1	textures/block/asterion/
+1	textures/block/runes/
 1	textures/block/soul_fire_0.png
 1	textures/block/traphive.png
 1	textures/block/traphive_emissive_
@@ -16174,7 +16481,7 @@
 1	time set 23990
 6	time set 6000
 41	time set midnight
-35	time set noon
+36	time set noon
 1	timeWithoutTarget
 4	timer
 2	timers
@@ -16242,12 +16549,16 @@
 1	tooltip.groidcinematics.roaring_knight.unbreakable
 1	tooltips.json
 1	toos
-4	top
+5	top
 2	top me up
 2	top up
 1	top up my
 2	topple
 7	torch
+1	torch_greek_fire
+1	torch_no_fire
+1	torch_orange_fire
+1	torch_red_fire
 2	torches
 1	torchflower
 1	torque
@@ -16352,6 +16663,8 @@
 2	tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:zombie,limit=1] eyes
 1	tp @s 0.5 -60 11.5 180 6
 1	tp @s 0.5 -60 22.5 180 -12
+1	tp @s 0.5 56 -5 180 8
+1	tp @s 0.5 75 70.5 180 35
 1	tp @s 1.5 -60 0.5 facing 3.5 -59.5 0.5
 1	tp @s 101 -59.4 6 180 20
 1	tp @s 102 -59 22 180 10
@@ -16669,6 +16982,8 @@
 1	unknown emitter type \\"
 3	unleash
 1	unlock
+3	unlocked
+2	unlockedWithKey
 2	unmark
 1	unpin
 6	unquiet
@@ -16719,6 +17034,8 @@
 1	usually
 3	uuid
 2	uuids
+2	uv
+1	uv_size
 2	v
 3	v_claim1
 3	v_claim2
@@ -16862,7 +17179,7 @@
 1	wake_sub
 2	wake_tide
 2	wake_tides
-10	walk
+11	walk
 1	walk1
 1	walk2
 3	walk_new
@@ -16959,6 +17276,7 @@
 3	weapon_
 1	weapon_%s_%d_t%02d.png
 1	weapon_helvar_turn_t
+1	weapon_recall
 2	weapons
 1	weapons. true counts a swing as a single hit. false lets every
 3	wear
@@ -17247,7 +17565,7 @@
 7	window_ticks
 1	window_ticks ticks (20 ticks = 1 second; false: only the per-hit cap). enabled: false turns this boss's caps off. Edits here apply within seconds.
 1	wine
-1	wing
+2	wing
 1	wing2
 4	wing_gust
 1	wing_left2
@@ -17665,6 +17983,7 @@
 1	work was awful today
 2	working
 3	world
+2	worldGenerated
 1	worm is far away at any moment, so this is the biggest performance
 1	worried
 1	worst helper
@@ -17718,7 +18037,7 @@
 2	xpLevel
 2	xpProgress
 2	xpTotal
-15	y
+16	y
 2	yRot
 4	ya
 1	yapping

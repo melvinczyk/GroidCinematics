@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "groidcinematics:block/asterion/winch/winch_side",
+    "down": "groidcinematics:block/asterion/winch/winch_front_0",
+    "up": "groidcinematics:block/asterion/winch/winch_front_0",
+    "north": "groidcinematics:block/asterion/winch/winch_front_0",
+    "south": "groidcinematics:block/asterion/winch/winch_front_0",
+    "west": "groidcinematics:block/asterion/winch/winch_side",
+    "east": "groidcinematics:block/asterion/winch/winch_side"
+  }
+}

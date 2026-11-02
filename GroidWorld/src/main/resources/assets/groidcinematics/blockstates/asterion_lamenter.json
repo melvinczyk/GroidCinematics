@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "groidcinematics:block/asterion/lamenter"},
+    "facing=east": {"model": "groidcinematics:block/asterion/lamenter", "y": 90},
+    "facing=south": {"model": "groidcinematics:block/asterion/lamenter", "y": 180},
+    "facing=west": {"model": "groidcinematics:block/asterion/lamenter", "y": 270}
+  }
+}

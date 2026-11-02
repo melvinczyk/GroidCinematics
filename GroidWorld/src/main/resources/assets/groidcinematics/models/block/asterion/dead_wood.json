@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "groidcinematics:block/asterion/dead_wood",
+    "end": "groidcinematics:block/asterion/dead_wood"
+  }
+}

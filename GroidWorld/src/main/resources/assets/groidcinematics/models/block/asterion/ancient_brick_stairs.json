@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "groidcinematics:block/asterion/ancient_bricks",
+    "side": "groidcinematics:block/asterion/ancient_bricks",
+    "top": "groidcinematics:block/asterion/ancient_bricks"
+  }
+}
