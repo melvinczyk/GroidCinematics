@@ -46,7 +46,7 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue REGARD_REQUIRED, EYE_ENABLED, DAWN_LEDGER, HERALDS, KING_STIRS, LEDGER_DREAMS;
     public static final ForgeConfigSpec.DoubleValue EYE_CHANCE, HERALD_CHANCE;
     public static final ForgeConfigSpec.IntValue EYE_SECONDS, EYE_HEAT_TICKS, EYE_COVER, EYE_BANNER_SECONDS, EYE_HOUND_SECONDS, KING_MINUTES;
-    /** Memory orbs (docs/proposals/MEMORY_REALM.md): where they are found and how often. */
+    /** Memory orbs (docs/proposals/POST_AZAZEL.md): where they are found and how often. */
     public static final ForgeConfigSpec.BooleanValue MEMORY_REQUIRE_AZAZEL, ORB_CREATIVE_TAB;
     public static final ForgeConfigSpec.IntValue ORB_FAR_OVERWORLD, ORB_FAR_NETHER, ORB_FAR_END;
     public static final ForgeConfigSpec.DoubleValue LABYRINTH_CHANCE, ORB_CHEST_CHANCE, ORB_UNQUIET_CHANCE, ORB_BOSS_CHANCE_MYTHIC, ORB_BOSS_CHANCE_ANCIENT, ORB_BOSS_CHANCE_ARTIFACT;

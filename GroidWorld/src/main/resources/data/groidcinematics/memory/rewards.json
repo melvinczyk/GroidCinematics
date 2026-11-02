@@ -1,5 +1,5 @@
 {
-  "_comment": "DUMMY VALUES. Only items the pack has today (Apotheosis 7.3.5): the new Apotheosis, Apotheotic Additions and Fallen are not installed yet, so nothing here names them. Paid on a clear, after the player's own gear is back. An item id that is not installed is skipped with a log line. The Unquiet orb doubles every count and rolls the first entry twice. Swap to _planned when those mods go in (docs/proposals/MEMORY_REALM.md).",
+  "_comment": "DUMMY VALUES. Only items the pack has today (Apotheosis 7.3.5): the new Apotheosis, Apotheotic Additions and Fallen are not installed yet, so nothing here names them. Paid on a clear, after the player's own gear is back. An item id that is not installed is skipped with a log line. The Unquiet orb doubles every count and rolls the first entry twice. Swap to _planned when those mods go in (docs/proposals/POST_AZAZEL.md).",
   "artifact": [
     {"item": "apotheosis:mythic_material", "min": 2, "max": 4, "chance": 1.0},
     {"item": "apotheosis:gem_dust", "min": 8, "max": 16, "chance": 1.0},
