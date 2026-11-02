@@ -184,6 +184,9 @@ public final class AsterionClient {
                 }
             } finally {
                 poses.popPose();
+                // the weapons drew with their own texture through the one shared buffer builder; switching the body's render type back restarts it,
+                // or the rest of the body is drawn with the weapon's texture
+                buffers.getBuffer(type);
             }
         }
     }
