@@ -33,6 +33,10 @@ public class MechmonstrosityModEntityRenderers {
         event.registerEntityRenderer((EntityType)MechmonstrosityModEntities.MBA_05.get(), MBA05Renderer::new);
         event.registerEntityRenderer((EntityType)MechmonstrosityModEntities.MBA_14.get(), MBA14Renderer::new);
         event.registerEntityRenderer((EntityType)MechmonstrosityModEntities.MECH_MONSTROSITY_02.get(), MechMonstrosity02Renderer::new);
+        event.registerEntityRenderer(MechmonstrosityModEntities.MECH_BEAM.get(), com.groid.cinematics.added.mechmonstrosity.client.fx.MechBeamRenderer::new);
+        event.registerEntityRenderer(MechmonstrosityModEntities.MECH_BULLET.get(), com.groid.cinematics.added.mechmonstrosity.client.fx.MechBulletRenderer::new);
+        event.registerEntityRenderer(MechmonstrosityModEntities.MECH_ARC.get(), com.groid.cinematics.added.mechmonstrosity.client.fx.MechArcRenderer::new);
+        event.registerEntityRenderer(MechmonstrosityModEntities.MECH_WAVE.get(), com.groid.cinematics.added.mechmonstrosity.client.fx.MechWaveRenderer::new);
     }
 }
 

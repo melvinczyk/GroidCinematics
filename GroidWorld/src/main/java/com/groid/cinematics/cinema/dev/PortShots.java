@@ -78,6 +78,68 @@ final class PortShots {
         GroidCinematics.LOG.info("[porttest] {}", s);
     }
 
+    /** Every Mech Monstrosity attack in turn ({@code groid mechmonstrosity attack <name>}): a frame near the start and one near the end, the boss's and the player's health logged. */
+    private static final String[] MECH_ATTACKS = {"laser", "gatling", "tesla", "salvo", "emp", "a01", "a02", "a03", "a04", "a05", "a06", "a09", "a12", "a13", "a16", "a17"};
+
+    private static boolean hitLog;
+
+    private static void mech() {
+        if (!hitLog) {
+            hitLog = true;
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingAttackEvent e) -> {
+                if (e.getEntity() instanceof net.minecraft.world.entity.player.Player && e.getSource().getEntity() != null)
+                    log("hit " + ForgeRegistries.ENTITY_TYPES.getKey(e.getSource().getDirectEntity().getType()) + " -> player " + e.getAmount() + " (" + e.getSource().getMsgId() + ")");
+            });
+        }
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+            AutoShot.cmd(p, "gamerule logAdminCommands false");
+            AutoShot.cmd(p, "summon villager 0.5 -60 -6.5 {NoAI:1b,Tags:[\"mechtarget\"],Health:100000f,Attributes:[{Name:\"generic.max_health\",Base:100000d}]}");     // the boss's target, so the camera can stand to the side
+            AutoShot.cmd(p, "gamemode spectator");
+            return true;
+        });
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -4.5 0 8"); AutoShot.cmd(p, "execute positioned ~ ~ ~14 run groid mechmonstrosity summon"); return true; });
+        AutoShot.wait(60);
+        if (System.getenv("MECH_FIGHT") != null) {                // the boss on its own for a while: it must find the player, walk up, and pick its moves
+            AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 26 -57.5 5 90 4"); return true; });
+            for (int i = 0; i < 12; i++) {
+                int n = i;
+                AutoShot.wait(200);
+                AutoShot.step((mc, p) -> { AutoShot.grab(mc, "mechfight_" + n + ".png"); hp(p, "groidcinematics:mech_monstrosity", "fight" + n); log("player hp " + p.getHealth()); return true; });
+            }
+            AutoShot.step((mc, p) -> { AutoShot.cmd(p, "groid mechmonstrosity cleanup"); return true; });
+            return;
+        }
+        String env = System.getenv("MECH_ATTACKS");
+        for (String a : env != null && !env.isEmpty() ? env.split(",") : MECH_ATTACKS) {
+            AutoShot.step((mc, p) -> {
+                AutoShot.cmd(p, "tp @s 26 -57.5 5 90 4");
+                AutoShot.cmd(p, "execute as @e[type=groidcinematics:mech_monstrosity] run tp @s 0.5 -60 16.5 180 0");
+                AutoShot.cmd(p, "groid mechmonstrosity attack " + a);
+                log("attack " + a);
+                return true;
+            });
+            int at = 0;
+            for (int f = 1; f <= 4; f++) {
+                int when = 20 + (f - 1) * 25;
+                AutoShot.wait(when - at);
+                at = when;
+                int n = f;
+                AutoShot.step((mc, p) -> { AutoShot.grab(mc, "mech_" + a + "_" + n + ".png"); return true; });
+            }
+            AutoShot.step((mc, p) -> { hp(p, "groidcinematics:mech_monstrosity", a); log("player " + a + ": " + p.getHealth() + " mech entities: " + mechCount(p)); return true; });
+            AutoShot.wait(110);
+        }
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "groid mechmonstrosity cleanup"); return true; });
+    }
+
+    private static int mechCount(net.minecraft.server.level.ServerPlayer p) {
+        int n = 0;
+        for (var level : p.getServer().getAllLevels())
+            for (var e : level.getAllEntities()) if (e.getType().toString().contains("mech_")) n++;
+        return n;
+    }
+
     private static void hp(net.minecraft.server.level.ServerPlayer p, String id, String when) {
         p.getServer().execute(() -> {
             int n = 0;
@@ -105,7 +167,8 @@ final class PortShots {
             return true;
         });
         String mode = AutoShot.mode();
-        for (String[] b : mode.equals("portedarenas") ? new String[0][] : mode.equals("portednew") ? NEW : mode.equals("portedmech") ? MECH : BOSSES) {
+        if (mode.equals("portedmech")) mech();
+        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") ? new String[0][] : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); return true; });

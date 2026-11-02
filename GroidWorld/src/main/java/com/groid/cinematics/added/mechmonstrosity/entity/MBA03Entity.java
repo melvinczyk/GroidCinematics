@@ -99,6 +99,14 @@ implements ItemSupplier {
     }
 
     public void tick() {
+        if (!this.level().isClientSide && this.tickCount > 10 && this.getPersistentData().contains("MECHHOME")) {   // GROID: the boss's salvo missiles home on their target
+            Entity t = this.level().getEntity(this.getPersistentData().getInt("MECHHOME"));
+            if (t != null && t.isAlive()) {
+                net.minecraft.world.phys.Vec3 want = t.getBoundingBox().getCenter().subtract(this.position()).normalize().scale(1.1);
+                this.setDeltaMovement(this.getDeltaMovement().scale(0.86).add(want.scale(0.14)));
+                this.hasImpulse = true;
+            }
+        }
         super.tick();
         MBA03TICKProcedure.execute((LevelAccessor)this.level(), this.getOwner(), (Entity)this);
         if (this.inGround) {

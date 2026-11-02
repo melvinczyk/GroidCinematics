@@ -1,4 +1,4 @@
-601	
+604	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -58,7 +58,7 @@
 1	 %s scale %s at %s;
 1	 %s=(%.1f %.1f %.1f)
 2	 '
-24	 (
+25	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
@@ -148,6 +148,7 @@
 1	 -96 
 9	 -> 
 1	 -> makes 
+1	 -> player 
 1	 -> success=
 2	 .
 1	 /
@@ -459,6 +460,7 @@
 1	 loud frames sound like a voice
 2	 lvl:
 1	 many 
+1	 mech entities: 
 1	 messages split right
 1	 messages told apart (to the Wisp, or only about it / not about it)
 1	 messages understood in context
@@ -721,7 +723,7 @@
 1	%-34s -> %s
 1	%-8s job=%-6s auto=%-6s -> %s
 1	%-9s parse=%-9s(%.1f) model=%-9s %.3f  -> %s%-9s %s   [%s]%n
-2	%.0f
+3	%.0f
 2	%.0f %.0f
 14	%.1f
 1	%.1f %.1f %.1f
@@ -919,7 +921,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-56	)
+57	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -955,7 +957,7 @@
 1	*turns away*
 10	+
 1	+-*/^
-9	,
+10	,
 85	, 
 1	, Paladin third (untouched) 
 2	, about 
@@ -1171,7 +1173,7 @@
 1	.part
 4	.passive
 1	.pdb
-121	.png
+124	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1442,7 +1444,7 @@
 1	9sweep_mad
 1	9x5
 22	:
-23	: 
+24	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1665,23 +1667,23 @@
 1	A wisp. The glowy one. The one that's with you.
 1	A woman of the burned village
 1	A woodland mansion
-1	A01
-1	A02
-1	A03
-5	A04
-2	A041
-1	A05
-4	A06
-1	A061
-1	A07
-1	A08
-1	A09
-1	A10
-1	A12
-1	A13
-1	A14
-1	A16
-1	A17
+3	A01
+3	A02
+3	A03
+9	A04
+3	A041
+3	A05
+8	A06
+2	A061
+2	A07
+2	A08
+3	A09
+2	A10
+3	A12
+3	A13
+2	A14
+3	A16
+3	A17
 1	A18
 1	A19
 1	A20
@@ -3611,6 +3613,9 @@
 5	MBTarget
 10	MBWALK
 6	MB_set
+3	MECHHOME
+1	MECH_ATTACKS
+1	MECH_FIGHT
 1	MEND
 6	MINE
 1	MISMATCH
@@ -3621,8 +3626,8 @@
 32	MODE01
 30	MODE02
 34	MODE03
-8	MODEA06GL
-6	MODEA06HIT
+9	MODEA06GL
+7	MODEA06HIT
 42	MODEJUMPNUM
 1	MUSIC category is also stopped; boss music is unaffected because it
 1	Made it. I'm all tingly.
@@ -3640,6 +3645,7 @@
 1	Maybe. I'm still cross.
 1	Maybe. Maybe not.
 1	Meadow. Nice. Suspiciously nice.
+1	Mech Monstrosity: 
 1	Meetings in the dark. Lights optional.
 1	Melee attack damage of the Dark Moon Greatsword, in half-hearts.
 1	Melee attack damage of the Spear of Melkor, in half-hearts.
@@ -3847,6 +3853,7 @@
 1	No Leviathan within 96 blocks.
 1	No Luxtructosaurus within 96 blocks.
 2	No Maledictus within 64 blocks.
+1	No Mech Monstrosity here.
 1	No Nameless Guardian within 64 blocks.
 1	No Netherite Monstrosity within 64 blocks.
 1	No Obliterator within 96 blocks.
@@ -5214,6 +5221,7 @@
 1	Understood. You handle your own health %s. I'm still here if you yell.
 1	Underworld Knight
 1	Unexpected Roaring Knight stance: 
+1	Unknown attack 
 1	Unknown move, or no player near it.
 1	Unknown skill: 
 1	Unknown world material 
@@ -6021,6 +6029,7 @@
 1	[hunt] {} sent for {} at {} ({} blocks)
 1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
 1	[lab] shot {}
+1	[mech] {} (target {} blocks)
 1	[memory-test] INFO the Cave Dweller on the client: legs {}, moved {}
 1	[memory-test] INFO the first hunter has walked {} of {} cells
 1	[memory-test] INFO the hunter moved {} blocks in 5 seconds ({} blocks a second)
@@ -6208,7 +6217,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-40	_
+41	_
 1	_%s
 3	_1.png
 1	_1_found
@@ -6323,7 +6332,17 @@
 2	a village
 1	a water creature
 1	a world that never ran a memory has no memory folder
-1	a05
+1	a01
+1	a02
+1	a03
+1	a04
+2	a05
+1	a06
+1	a09
+1	a12
+1	a13
+1	a16
+1	a17
 1	a41f0c7e-3b9d-4e2a-8f61-5c7d2e9b0a33
 1	aNormal
 2	aPosition
@@ -6902,7 +6921,8 @@
 1	at 6 hits; this is about 3x that, since a Minecraft boss is hit more
 1	at the time above. It is restored when he dies or leaves.
 1	atm
-45	attack
+46	attack
+1	attack 
 1	attack. 0 disables knockback.
 1	attack.frag
 1	attack.vert
@@ -7230,7 +7250,7 @@
 1	be silent
 1	beacon
 1	bead
-8	beam
+9	beam
 1	beam (TremorAttacks)
 4	beamEnd
 1	beamSearchBeamSize
@@ -7435,6 +7455,7 @@
 1	body_r1
 2	boi
 2	boii
+1	bolt
 1	bond_
 1	bond_adores
 1	bond_friendly
@@ -9041,7 +9062,8 @@
 1	emitter_left
 1	emitter_right
 1	emitters
-38	empty
+3	emp
+34	empty
 1	en
 1	enabel
 4	enable
@@ -9253,6 +9275,7 @@
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
 1	execute as @e[type=alexscaves:tremorzilla] run data merge entity @s {}
 1	execute as @e[type=groidcinematics:annihilation_alpha] run data merge entity @s {NoAI:1b}
+1	execute as @e[type=groidcinematics:mech_monstrosity] run tp @s 0.5 -60 16.5 180 0
 1	execute as @e[type=groidcinematics:wisp] run say wisp-alive
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] at @s run tp @s ~ ~ ~ facing entity @p
 1	execute as @e[type=legendary_monsters:annihilation_pursuer] run data merge entity @s {NoAI:1b}
@@ -9303,7 +9326,7 @@
 1	execute in roaring:dark_world run summon roaring:roaring_knight_intro 
 1	execute in roaring:dark_world run tp @s 
 1	execute positioned 
-1	execute positioned ~ ~ ~14 run groid mechmonstrosity summon
+2	execute positioned ~ ~ ~14 run groid mechmonstrosity summon
 1	execute positioned ~ ~ ~14 run groid wraith summon
 1	execute positioned ~ ~ ~8 run groid null summon latcher 3
 1	execute positioned ~ ~ ~8 run groid null summon whettled 3
@@ -9483,7 +9506,7 @@
 1	fewer
 3	fifteen
 2	fifty
-8	fight
+9	fight
 1	fight again
 1	fight in your pack.
 1	fight me
@@ -9563,7 +9586,7 @@
 2	flags
 1	flame
 1	flamed_upgrade_smithing_template
-1	flare
+2	flare
 3	flaying
 5	flightTime
 1	flight_takeoff
@@ -9724,17 +9747,17 @@
 2	gallop
 1	game
 71	gamemode creative
-23	gamemode spectator
+24	gamemode spectator
 76	gamemode survival
 2	gamerule announceAdvancements false
 80	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
 89	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
-1	gamerule logAdminCommands false
+2	gamerule logAdminCommands false
 3	gamerule mobGriefing false
 6	gamerule screenShake false
-32	gamerule sendCommandFeedback false
+33	gamerule sendCommandFeedback false
 5	gamerule sendCommandFeedback true
 2	gang
 3	gap
@@ -9751,6 +9774,7 @@
 6	gather
 1	gatherin
 2	gathering
+3	gatling
 1	gaurd
 4	gaze
 6	gear
@@ -9908,7 +9932,7 @@
 1	glaive
 1	gliding
 2	glitch
-13	glow
+14	glow
 2	glow_berries
 2	glow_ink_sac
 2	glowing
@@ -10185,6 +10209,8 @@
 1	groid maledictus prison
 1	groid maledictus relight
 1	groid maledictus respawner
+1	groid mechmonstrosity attack 
+2	groid mechmonstrosity cleanup
 1	groid monstrosity wake
 1	groid moves list armor.orion
 1	groid moves reload
@@ -10343,7 +10369,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-225	groidcinematics
+226	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -10398,7 +10424,7 @@
 8	groidcinematics:mech_a11hit02
 20	groidcinematics:mech_a12fire
 2	groidcinematics:mech_a13hit
-1	groidcinematics:mech_monstrosity
+3	groidcinematics:mech_monstrosity
 18	groidcinematics:mech_walk
 1	groidcinematics:melkor
 1	groidcinematics:mirror_chariot
@@ -10859,6 +10885,7 @@
 1	his attacks or their damage.
 1	his maximum.
 1	his maximum. Calamity uses 0.75.
+1	hit 
 1	hit, so changes apply immediately.
 2	hits
 1	hits knock things further back.
@@ -11225,7 +11252,7 @@
 1	identify this item
 3	idiot
 1	idk
-44	idle
+47	idle
 2	idle chatter
 2	idle2
 1	idle_1_to_knockdown
@@ -11757,9 +11784,10 @@
 1	lap
 1	large
 1	lark
-11	laser
+14	laser
 1	laserDamage
 4	laserEnd
+1	laserR
 1	laser_
 1	laser_hit
 1	laser_launch
@@ -12241,7 +12269,7 @@
 2	mah
 2	mai
 3	mail
-22	main
+23	main
 1	mainBooster
 3	main_controller
 1	majruszsdifficulty:cerberus
@@ -12361,6 +12389,7 @@
 1	mean it
 2	meant
 1	mech
+4	mech_
 2	mech_a01fire
 2	mech_a01hit
 2	mech_a01hit02
@@ -12382,6 +12411,9 @@
 2	mech_a13hit
 1	mech_a_03fire
 1	mech_a_20
+1	mech_arc
+1	mech_beam
+1	mech_bullet
 1	mech_mba_03
 1	mech_mba_05
 1	mech_mba_14
@@ -12393,8 +12425,11 @@
 1	mech_monstrosity_data
 1	mech_rocket
 2	mech_walk
+1	mech_wave
 1	mechbehemoth
+1	mechfight_
 1	mechmonstrosity
+2	mechtarget
 2	medic
 5	medium
 1	medkit
@@ -12772,7 +12807,7 @@
 17	move
 1	move.forwards
 3	movehornattack
-17	movement
+16	movement
 1	moves
 2	moves.
 6	moves.*
@@ -12907,7 +12942,7 @@
 3	naga
 1	nagging
 5	nah
-50	name
+52	name
 1	named
 11	nameless
 1	nameless_chamber
@@ -13146,7 +13181,7 @@
 1	nobody likes me
 2	nobody likes you
 1	nocine
-12	none
+13	none
 1	none loaded
 1	nonesuch
 1	noo
@@ -13703,6 +13738,8 @@
 1	play
 1	play time
 15	player
+1	player 
+1	player hp 
 1	player.
 1	playerDamageMultiplier
 3	player_shake_set
@@ -13741,7 +13778,7 @@
 1	ported_arena_
 1	ported_test
 3	portedarenas
-4	portedmech
+5	portedmech
 4	portednew
 2	portedshow
 1	portion
@@ -13803,7 +13840,7 @@
 2	prison
 2	prisoners
 1	pro
-6	procedure
+5	procedure
 2	progress
 1	progression
 1	progression and closer to how Terraria treats boss summons.
@@ -14340,6 +14377,7 @@
 2	salmon
 1	salt
 1	salute
+3	salvo
 1	samurai
 4	sanctum
 1	sanctumEnvoy
@@ -15197,7 +15235,7 @@
 1	stow
 5	strafe
 1	stray_summoner_scroll
-5	streak
+6	streak
 3	strength
 1	stride
 4	strike
@@ -15306,6 +15344,7 @@
 1	summon pig 6.5 -60 40 
 1	summon pig 9.5 -60 40 
 1	summon roaring:dark_fountain 
+1	summon villager 0.5 -60 -6.5 {NoAI:1b,Tags:[\\"mechtarget\\"],Health:100000f,Attributes:[{Name:\\"generic.max_health\\",Base:100000d}]}
 1	summon ydtwo:twisted_warden 
 1	summon, using the same count as the co-op scaling above.
 2	summon1
@@ -15495,7 +15534,7 @@
 5	ten
 2	tend
 1	terrible
-1	tesla
+4	tesla
 1	test
 1	test piece 
 2	test_bonus
@@ -15618,6 +15657,7 @@
 5	textures/mechmonstrosity/entities/
 1	textures/mechmonstrosity/entities/mba1402.png
 1	textures/mechmonstrosity/entities/mechbehemoth02.png
+1	textures/mechmonstrosity/fx/
 1	textures/misc/forcefield.png
 1	textures/misc/powder_snow_outline.png
 1	textures/misc/pumpkinblur.png
@@ -16053,6 +16093,7 @@
 1	tp @s 0.5 -60 -14.5 0 
 2	tp @s 0.5 -60 -14.5 0 10
 2	tp @s 0.5 -60 -14.5 0 5
+1	tp @s 0.5 -60 -4.5 0 8
 1	tp @s 0.5 -60 -6.5 0 5
 1	tp @s 0.5 -60 -8.5 0 -12
 1	tp @s 0.5 -60 -9.5 0 -8
@@ -16109,6 +16150,7 @@
 1	tp @s 24.5 -50 -12.5 facing 0.5 -58 0.5
 2	tp @s 24.5 -53 0.5 facing 8.5 -57 0.5
 1	tp @s 24.5 -54 0.5 facing entity 
+2	tp @s 26 -57.5 5 90 4
 1	tp @s 26.5 -50 18.5 facing 8.5 -56 0.5
 2	tp @s 26.5 -50 18.5 facing 8.5 -58 0.5
 1	tp @s 3.5 -58.2 4.5 facing entity @e[type=groidcinematics:soul_hound,limit=1] eyes
@@ -16593,7 +16635,7 @@
 1	wake_sub
 2	wake_tide
 2	wake_tides
-8	walk
+10	walk
 1	walk1
 1	walk2
 3	walk_new
@@ -16644,7 +16686,7 @@
 1	water breathing
 3	water bucket
 1	water freezes into ice under your feet.
-4	wave
+5	wave
 1	wave at me
 1	wave hello
 1	wave_level
