@@ -104,8 +104,16 @@ implements GeoEntity {
     public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(MechMonstrosityEntity.class, (EntityDataSerializer)EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(MechMonstrosityEntity.class, (EntityDataSerializer)EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache((GeoAnimatable)this);
-        private boolean lastloop;
+    public static final EntityDataAccessor<String> ANIM_NAME = SynchedEntityData.defineId(MechMonstrosityEntity.class, (EntityDataSerializer)EntityDataSerializers.STRING);
+    public static final EntityDataAccessor<Integer> ANIM_SEQ = SynchedEntityData.defineId(MechMonstrosityEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
+    /** Animations that loop until the server ends them (the others play once and fall back to idle or walk). */
+    private static final java.util.Set<String> LOOPED = java.util.Set.of("A04", "A06");
     public String animationprocedure = "empty";
+    public double lastAnimData;
+    private int clientSeq = -1;
+    private String playing;
+    private int playingSince;
+    public final com.groid.cinematics.added.mechmonstrosity.combat.MechDirector director = new com.groid.cinematics.added.mechmonstrosity.combat.MechDirector();
     private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
 
     public MechMonstrosityEntity(PlayMessages.SpawnEntity packet, Level world) {
@@ -124,6 +132,8 @@ implements GeoEntity {
         this.entityData.define(SHOOT, false);
         this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "mechbehemoth");
+        this.entityData.define(ANIM_NAME, "");
+        this.entityData.define(ANIM_SEQ, 0);
     }
 
     public void setTexture(String texture) {
@@ -141,6 +151,8 @@ implements GeoEntity {
     protected void registerGoals() {
         super.registerGoals();
         this.targetSelector.addGoal(1, (Goal)new HurtByTargetGoal((PathfinderMob)this, new Class[0]));
+        this.targetSelector.addGoal(2, (Goal)new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>((Mob)this, net.minecraft.world.entity.player.Player.class, 10, false, false, e -> true));
+        this.targetSelector.addGoal(3, (Goal)new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>((Mob)this, net.minecraft.world.entity.LivingEntity.class, 10, false, false, e -> e.getTags().contains("mechtarget")));   // dev: a tagged mob stands in for a player
     }
 
     public MobType getMobType() {
@@ -207,6 +219,8 @@ implements GeoEntity {
     public void baseTick() {
         super.baseTick();
         MBTICKProcedure.execute((LevelAccessor)this.level(), (Entity)this);
+        com.groid.cinematics.added.mechmonstrosity.combat.MechAnimBridge.tick(this);
+        this.director.tick(this);
         this.refreshDimensions();
     }
 
@@ -247,39 +261,36 @@ implements GeoEntity {
         return builder;
     }
 
-    private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
-        }
-        return PlayState.STOP;
+    /** Starts an animation on every client (server side): they play it once, or loop it for {@link #LOOPED}. */
+    public void playAnim(String name) {
+        this.animationprocedure = name;
+        this.entityData.set(ANIM_NAME, name);
+        this.entityData.set(ANIM_SEQ, this.entityData.get(ANIM_SEQ) + 1);
     }
 
-    private PlayState procedurePredicate(AnimationState event) {
-        String condition = AnimationsProcedure.execute((Entity)this);
-        if (!condition.equals("empty")) {
-            this.animationprocedure = condition;
+    public String currentAnim() {
+        return this.entityData.get(ANIM_NAME);
+    }
+
+    private PlayState mainPredicate(AnimationState<MechMonstrosityEntity> state) {
+        AnimationController<MechMonstrosityEntity> c = state.getController();
+        int seq = this.entityData.get(ANIM_SEQ);
+        if (seq != this.clientSeq) {
+            this.clientSeq = seq;
+            String n = this.entityData.get(ANIM_NAME);
+            this.playing = n.isEmpty() || n.equals("idle") || n.equals("walk") ? null : n;
+            this.playingSince = this.tickCount;
+            c.forceAnimationReset();
         }
-        boolean loop = AnimationsLOOPProcedure.execute((Entity)this);
-        AnimationController<?> controller = event.getController();
-        if (!loop && this.lastloop) {
-            this.lastloop = false;
-            controller.setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            controller.forceAnimationReset();
-            return PlayState.STOP;
-        }
-        if (!this.animationprocedure.equals("empty") && controller.getAnimationState() == AnimationController.State.STOPPED) {
-            if (!loop) {
-                controller.setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-                if (controller.getAnimationState() == AnimationController.State.STOPPED) {
-                    this.animationprocedure = "empty";
-                    controller.forceAnimationReset();
-                }
+        if (this.playing != null) {
+            boolean loop = LOOPED.contains(this.playing);
+            if (!loop && this.tickCount - this.playingSince > 3 && c.hasAnimationFinished()) {
+                this.playing = null;
             } else {
-                controller.setAnimation(RawAnimation.begin().thenLoop(this.animationprocedure));
-                this.lastloop = true;
+                return state.setAndContinue(loop ? RawAnimation.begin().thenLoop(this.playing) : RawAnimation.begin().thenPlay(this.playing));
             }
         }
-        return PlayState.CONTINUE;
+        return state.setAndContinue(RawAnimation.begin().thenLoop(this.walkAnimation.speed() > 0.04f ? "walk" : "idle"));
     }
 
     protected void tickDeath() {
@@ -299,8 +310,7 @@ implements GeoEntity {
     }
 
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-        data.add(new AnimationController[]{new AnimationController((GeoAnimatable)this, "movement", 4, this::movementPredicate)});
-        data.add(new AnimationController[]{new AnimationController((GeoAnimatable)this, "procedure", 4, this::procedurePredicate)});
+        data.add(new AnimationController[]{new AnimationController((GeoAnimatable)this, "main", 6, this::mainPredicate)});
     }
 
     public AnimatableInstanceCache getAnimatableInstanceCache() {

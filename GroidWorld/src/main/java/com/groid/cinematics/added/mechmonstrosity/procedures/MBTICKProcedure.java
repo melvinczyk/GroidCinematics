@@ -69,7 +69,6 @@ public class MBTICKProcedure {
 
                      if (entity.getPersistentData().getBoolean("MBTICKTF")) {
                         entity.getPersistentData().putBoolean("MBTICKTF", false);
-                        MBMODEProcedure.execute(world, entity);
                      }
                   }
                } else if (entity.getPersistentData().getDouble("MBTICK") >= 120.0) {

@@ -19,7 +19,17 @@ import com.groid.cinematics.added.mechmonstrosity.procedures.EntityHIT03Procedur
 import com.groid.cinematics.added.mechmonstrosity.procedures.EntityHITProcedure;
 import com.groid.cinematics.added.mechmonstrosity.procedures.EntityTickProcedure;
 import com.groid.cinematics.core.command.CineCommand;
+import com.groid.cinematics.added.mechmonstrosity.procedures.*;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -86,6 +96,29 @@ public final class MechMonstrosityBoot {
             ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " Mech Monstrosity entit" + (n == 1 ? "y" : "ies") + " from this dimension."), true);
             return n;
         }));
+        d.then(Commands.literal("attack").then(Commands.argument("name", StringArgumentType.word())
+                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new com.groid.cinematics.added.mechmonstrosity.combat.MechDirector().names(), b))
+                .executes(ctx -> {
+                    CommandSourceStack src = ctx.getSource();
+                    String name = StringArgumentType.getString(ctx, "name");
+                    ServerLevel level = src.getLevel();
+                    MechMonstrosityEntity boss = null;
+                    for (Entity e : level.getAllEntities()) if (e instanceof MechMonstrosityEntity m && m.isAlive()) { boss = m; break; }
+                    if (boss == null) {
+                        src.sendFailure(Component.literal("No Mech Monstrosity here."));
+                        return 0;
+                    }
+                    LivingEntity target = null;                    // a dev target: a mob tagged "mechtarget" (so a camera can stand off to the side), else the nearest player
+                    for (Entity e : level.getAllEntities()) if (e instanceof LivingEntity l && l.isAlive() && e.getTags().contains("mechtarget")) { target = l; break; }
+                    if (target == null) target = level.getNearestPlayer(boss, 100);
+                    if (target != null) boss.setTarget(target);
+                    if (!boss.director.start(boss, name)) {
+                        src.sendFailure(Component.literal("Unknown attack " + name));
+                        return 0;
+                    }
+                    src.sendSuccess(() -> Component.literal("Mech Monstrosity: " + name), true);
+                    return 1;
+                })));
         root.then(d);
     }
 
