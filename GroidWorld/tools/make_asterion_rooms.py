@@ -598,7 +598,7 @@ def maze_stair(v=0):
 NEW = {"gate_hall": gate_hall, "bone_store": bone_store, "counting_house": counting_house, "bull_stalls": bull_stalls, "lamenters_crypt": lamenters_crypt,
        "fire_works": fire_works, "threshing_floor": threshing_floor, "bull_gate": bull_gate, "maze_corridor": maze_corridor, "maze_stair": maze_stair}
 PASSAGES = {"maze_corridor", "maze_stair"}
-CHECK = {"gate_hall": dict(show=("quiet",)), "threshing_floor": dict(max_open=0.25), "bull_stalls": dict(min_reach=0.7),
+CHECK = {"gate_hall": dict(show=("quiet",)), "lamenters_crypt": dict(show=("flat",)), "threshing_floor": dict(max_open=0.25), "bull_stalls": dict(min_reach=0.7),
          **{p: dict(show=("quiet", "flat"), max_open=1.0) for p in PASSAGES}}
 
 if __name__ == "__main__":

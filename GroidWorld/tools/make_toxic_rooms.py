@@ -57,13 +57,21 @@ def carve(R, cells, floor_of, head):
         for y in range(h + 1, min(R.sy - 1, h + 1 + head(x, z, c))): R.air(x, y, z)
 
 
-def soften(R, cells, floor_of, chance=0.85):
-    """Half steps where a floor rises a block: a bottom slab on the lower cell, against the higher one, so a slope reads as a slope."""
-    for (x, z), c in cells.items():
-        h = floor_of(c)
-        if h is None: continue
-        up = any((n := cells.get((x + dx, z + dz))) and floor_of(n) == h + 1 for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-        if up and R.is_air(x, h + 1, z) and R.r.random() < chance: R.set(x, h + 1, z, X + "radrock_slab", type="bottom")
+def soften(R, cells, floor_of, chance=1.0):
+    """Half steps where a floor rises a block, so a slope reads as a slope and is walked, never jumped: a bottom slab on the lower cell against
+    the higher one; where the higher cell rises again (a run of rises), a radrock stair facing up the run instead, since a slab under a slab
+    is still a block's climb."""
+    D = ((1, 0, "east"), (-1, 0, "west"), (0, 1, "south"), (0, -1, "north"))
+    def higher(x, z, h):
+        return [(x + dx, z + dz, f) for dx, dz, f in D if (n := cells.get((x + dx, z + dz))) and floor_of(n) == h + 1]
+    rising = {(x, z) for (x, z), c in cells.items() if floor_of(c) is not None and higher(x, z, floor_of(c))}
+    for (x, z) in sorted(rising):
+        h = floor_of(cells[(x, z)])
+        if not R.is_air(x, h + 1, z): continue
+        up = higher(x, z, h)
+        run = [f for (nx, nz, f) in up if (nx, nz) in rising]
+        if run: R.set(x, h + 1, z, X + "radrock_stairs", facing=run[0], half="bottom")
+        else: R.set(x, h + 1, z, X + "radrock_slab", type="bottom")
 
 
 def ceiling(R, x, z):
@@ -96,9 +104,8 @@ def dress_walls(R, cells, floor_of, chance=0.35):
             if cells.get((x + dx, z + dz), "#") != "#": continue
             k = (x * 31 + z * 17 + len(f)) % 100 / 100
             if k < chance and R.is_air(x, h + 1, z) and R.is_air(x, h + 2, z):
-                R.set(x, h + 1, z, X + ("radrock_stairs" if k < chance / 2 else "radrock_slab"), facing={"north": "south", "south": "north", "west": "east", "east": "west"}[f] if k < chance / 2 else None, half="bottom", type="bottom") if False else (
-                    R.set(x, h + 1, z, X + "radrock_stairs", facing={"north": "north", "south": "south", "west": "west", "east": "east"}[f], half="bottom") if k < chance / 2
-                    else R.set(x, h + 1, z, X + "radrock_slab", type="bottom"))
+                if k < chance / 2: R.set(x, h + 1, z, X + "radrock_stairs", facing=f, half="bottom")
+                else: R.set(x, h + 1, z, X + "radrock_slab", type="bottom")
             top = ceiling(R, x, z)
             if top and 0.4 < k < 0.4 + chance and R.is_air(x, top - 1, z) and top - 1 > h + 3:
                 R.set(x, top - 1, z, X + "radrock_stairs", facing=f, half="top")
@@ -153,9 +160,10 @@ def rack(R, x0, x1, z, fy, shelf=2, posts=4, full=0.8):
     for x in range(x0, x1 + 1):
         if (x - x0) % posts == 0 or x == x1:
             for y in range(fy + 1, fy + shelf + 1): R.set(x, y, z, X + "rusty_scaffolding", bottom="false")
-        else:
-            if R.r.random() < full: R.set(x, fy + 1, z, X + R.r.choice(["waste_drum", "waste_drum", "metal_barrel", "rusty_barrel"]), facing="up")
-            if R.r.random() < full * 0.8: R.set(x, fy + shelf + 1, z, X + R.r.choice(["waste_drum", "metal_barrel"]), facing="up")
+        else:                                                                                 # stocked in order: drums below, barrels on the shelf
+            k = x - x0
+            if full >= 1 or k % 4 != 2: R.set(x, fy + 1, z, X + "waste_drum", facing="up")
+            if full >= 0.8 and k % 2: R.set(x, fy + shelf + 1, z, X + "metal_barrel", facing="up")
         R.set(x, fy + shelf, z, X + "rusty_scrap_metal_plate") if R.is_air(x, fy + shelf, z) else None
 
 
@@ -271,12 +279,13 @@ def seep(v=0):
     rubble(R, 17, 4, 1, [(0, 0, 1), (1, 1, 1), (1, 2, 1), (0, 2, 0)])                              # the fallen corner's bricks outside it
     rubble(R, 16, 4, 3, [(0, 0, 1), (-1, 0, 1)])
     for y in range(fy + 1, fy + 6): R.set(x1 + 1, y, 6, X + "rusty_scaffolding", bottom="false")       # a scaffold against the east wall, up to the roof line
+    R.set(15, fy + 5, 7, "stone_brick_stairs", facing="west")                                      # a fallen coping block: the step from the wall onto the roof
     # inside: the pump on a plinth, a bench, drums, a chain hanging from the roof
     R.set(12, fy + 1, 3, X + "metal_barrel", facing="up"); R.set(12, fy + 2, 3, X + "rusty_scrap_metal_plate")
     R.set(12, fy + 1, 6, X + "waste_drum", facing="up"); R.set(13, fy + 1, 6, X + "waste_drum", facing="east")
     R.set(13, fy + 1, 3, "smithing_table"); R.set(16, fy + 1, 6, "chest", facing="west")
     R.set(15, fy + 1, 4, "stone_brick_slab", type="bottom"); R.set(15, fy + 2, 4, X + "scrap_metal"); R.set(15, fy + 3, 4, "lightning_rod")
-    R.set(16, fy + 1, 4, "cauldron"); R.set(16, fy + 1, 5, X + "rusty_scrap_metal_plate") if False else None
+    R.set(16, fy + 1, 4, "cauldron")
     R.set(13, fy + 4, 5, "chain", axis="y"); R.air(13, fy + 3, 5)
     R.set(12, fy + 1, 4, "cobweb"); R.set(16, fy + 3, 6, "cobweb")
 
@@ -300,7 +309,8 @@ def seep(v=0):
     for (x, z, f) in ((16, 16, "up"), (17, 17, "east"), (18, 16, "up"), (15, 17, "north"), (19, 15, "up"), (18, 17, "up"), (20, 14, "west")):
         y = fl(cells[(x, z)]) + 1
         R.set(x, y, z, X + "waste_drum", facing=f)
-    R.set(18, 4, 16, X + "waste_drum", facing="up"); R.set(19, 3, 16, X + "rusty_scrap_metal_plate") if R.is_air(19, 3, 16) else None
+    R.set(18, 4, 16, X + "waste_drum", facing="up")
+    if R.is_air(19, 3, 16): R.set(19, 3, 16, X + "rusty_scrap_metal_plate")
     R.set(17, 2, 15, X + "geothermal_vent")
     for (x, z) in ((16, 14), (18, 14), (17, 13)): R.set(x, 3, z, X + "sulfur_bud_small", facing="up")
     for (x, z) in ((15, 15), (19, 17), (17, 14), (6, 13), (8, 15), (7, 16)):                         # sulfur hanging over the vent and the seep
@@ -452,7 +462,7 @@ def sulfur_grotto(v=0):
     carve(R, cells, fl, head)
     for (x, z), c in cells.items():
         if c == "A": R.set(x, 1, z, ACID); R.set(x, 0, z, X + "acidic_radrock")
-    soften(R, cells, fl, chance=0.7)
+    soften(R, cells, fl)
     for (x, z, h, f) in ((5, 12, 3, "up"), (13, 13, 2, "up"), (4, 9, 2, "up"), (14, 6, 3, "up"), (8, 4, 2, "up"), (11, 15, 1, "up")):   # crystals growing up
         y = fl(cells[(x, z)]) + 1
         for k in range(h - 1): R.set(x, y + k, z, X + "sulfur")
@@ -597,7 +607,7 @@ def acid_crossing(v=0):
     catwalk(R, [(x, 14) for x in range(10, 15)], 3, legs=((10, 14), (14, 14)), rail=((11, 15), (13, 15), (12, 13)))
     ruin(R, 2, 3, 6, 6, 3, height=3, low=((6, 3, 1), (2, 6, 2)), gone=((6, 6),), ways=((6, 4), (4, 6)), windows=((2, 5, 4, "oxidized_cut_copper"),),
          roof=(2, 3, 5, 5), holes=((3, 4),), rebar=((6, 5, 2),))
-    R.set(3, 4, 4, "barrel", facing="up"); R.set(5, 4, 5, "lectern", facing="east"); R.set(3, 6, 5, "chain", axis="y") if False else None
+    R.set(3, 4, 4, "barrel", facing="up"); R.set(5, 4, 5, "lectern", facing="east")
     for (x, z, f) in ((18, 3, "up"), (19, 3, "up"), (19, 4, "east"), (20, 5, "up"), (21, 12, "up"), (20, 13, "north")):
         R.set(x, 5, z, X + "waste_drum", facing=f)
     R.set(19, 6, 3, X + "metal_barrel", facing="up")
@@ -642,10 +652,9 @@ def reactor_pit(v=0):
     step_check(cells, FL)
     R = Room(25, 14, 25, 406, v, TOX); R.shell()
     carve(R, cells, FL, headroom(cells, 6, lambda x, z: 2 if ((x - c) ** 2 + (z - c) ** 2) < 64 else 0))
-    acid_cells(R, cells, y=0) if False else None
     for (x, z), ch in cells.items():
         if ch == "A": R.set(x, 1, z, ACID); R.set(x, 0, z, X + "acidic_radrock")
-    soften(R, cells, FL, chance=0.6)
+    soften(R, cells, FL)
     for (x, z), ch in cells.items():                                                                # the broken containment ring on the pit's lip
         d = ((x - c) ** 2 + (z - c) ** 2) ** 0.5
         if 6 <= d < 7.2:
@@ -660,7 +669,7 @@ def reactor_pit(v=0):
     ruin(R, 15, 18, 20, 22, 4, height=3, low=((15, 18, 2), (20, 20, 1)), gone=((17, 18),), ways=((17, 18), (16, 18)),
          windows=((20, 6, 19, "oxidized_cut_copper"), (18, 6, 22, "oxidized_copper")), roof=(16, 19, 20, 22), holes=((18, 20),), rebar=((15, 22, 2),))
     for x in (16, 17, 18): R.set(x, 5, 21, R.r.choice(["observer", "dropper", "lever"]), facing="north")
-    R.set(19, 5, 20, "chest", facing="west"); R.set(19, 7, 21, "chain", axis="y") if False else None
+    R.set(19, 5, 20, "chest", facing="west")
     for (x, z) in ((4, 5), (20, 4), (3, 15)):                                                        # rebar stubs round the rim
         if FL(cells.get((x, z), "#")) == 4:
             for y in (5, 6): R.set(x, y, z, X + "rusty_rebar")
@@ -728,7 +737,7 @@ def cave_mouth(v=0):
     for x in (9, 13): R.set(x, 6, 2, "stone_brick_stairs", facing="east" if x == 9 else "west", half="top")
     ruin(R, 2, 4, 7, 8, 2, height=3, low=((7, 4, 1), (2, 8, 2)), gone=((7, 8),), ways=((7, 6), (5, 8)), windows=((2, 4, 6, "oxidized_cut_copper"),),
          roof=(2, 4, 6, 7), holes=((4, 5),), rebar=((7, 7, 2),))
-    R.set(3, 3, 5, "lectern", facing="east"); R.set(3, 3, 7, "barrel", facing="up"); R.set(4, 5, 6, "chain", axis="y") if False else None
+    R.set(3, 3, 5, "lectern", facing="east"); R.set(3, 3, 7, "barrel", facing="up")
     for (x0, z, n) in ((15, 8, 5), (2, 12, 6)):                                                     # barricades: rubble, drums and plate
         for k in range(n):
             R.set(x0 + k, 3, z, R.r.choice(["cobblestone_wall", X + "waste_drum", "cobblestone_wall", X + "rusty_scrap_metal_plate"]), facing="up")
@@ -769,14 +778,15 @@ def containment(v=0):
                 x = round(c + r * math.cos(math.radians(a0)) - w * math.sin(math.radians(a0)))
                 z = round(c + r * math.sin(math.radians(a0)) + w * math.cos(math.radians(a0)))
                 if cells.get((x, z)) == "A": cells[(x, z)] = "3"
-    for (x, z), ch in list(cells.items()):
-        if ch == "3" and any(cells.get((x + dx, z + dz)) == "A" for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))): cells[(x, z)] = "2" if False else "3"
+    for x in range(c - 1, c + 2):                                                                 # the way in from the door cuts through the rim
+        for z in range(22, 28):
+            if (x, z) in cells: cells[(x, z)] = "3"
     fl = lambda ch: None if ch == "#" else 2 if ch == "A" else int(ch)
     R = Room(29, 15, 29, 409, v, TOX); R.shell()
     carve(R, cells, fl, headroom(cells, 7, lambda x, z: 2 if ((x - c) ** 2 + (z - c) ** 2) < 49 else 0))
     for (x, z), ch in cells.items():
         if ch == "A": R.set(x, 2, z, ACID); R.set(x, 1, z, ACID); R.set(x, 0, z, X + "acidic_radrock")
-    soften(R, cells, fl, chance=0.5)
+    soften(R, cells, fl)
     for (x, z), ch in cells.items():                                                                # the vessel's shell, broken open
         d = ((x - c) ** 2 + (z - c) ** 2) ** 0.5
         if 4.4 <= d < 5.5:
@@ -786,7 +796,7 @@ def containment(v=0):
             for y in range(4, top + 1): R.set(x, y, z, "waxed_oxidized_cut_copper" if y in (5, 9) else "smooth_stone")
     for (x, z) in ((c, c), (c - 1, c + 1), (c + 1, c - 1), (c + 2, c + 1)):
         for y in range(4, 6 + (x + z) % 3): R.set(x, y, z, X + "uranium_rod", axis="y")
-    R.set(c - 2, 4, c - 1, X + "nuclear_furnace") if R.is_air(c - 2, 4, c - 1) else None
+    if R.is_air(c - 2, 4, c - 1): R.set(c - 2, 4, c - 1, X + "nuclear_furnace")
     for (x, z) in ((3, 9), (25, 19)):                                                                # scaffold ladders to the ledge
         for y in range(4, 6): R.set(x, y, z, X + "rusty_scaffolding", bottom="false")
     for a in range(0, 360, 45):
@@ -831,7 +841,7 @@ def meltdown(v=0):
     R = Room(37, 18, 37, 410, v, TOX); R.shell()
     carve(R, cells, FL, headroom(cells, 8, lambda x, z: 2 if ((x - c) ** 2 + (z - c) ** 2) < 144 else 0))
     acid_cells(R, cells)
-    soften(R, cells, FL, chance=0.5)
+    soften(R, cells, FL)
     for (x0, z0, x1, z1) in ((8, 8, 14, 9), (22, 7, 28, 8), (8, 25, 9, 30), (27, 24, 28, 29), (12, 28, 18, 29)):   # the reactor house's walls, in pieces
         for x in range(x0, x1 + 1):
             for z in range(z0, z1 + 1):
@@ -886,7 +896,7 @@ def tunnel(v=0):
     R = Room(10, 8, 13, 420, v, TOX); R.shell()
     carve(R, cells, FL, headroom(cells, 5))
     for (x, y, z) in ((3, 3, 4), (6, 3, 7)): R.set(x, y, z, X + "rusty_rebar"); R.set(x, y + 1, z, X + "rusty_rebar")
-    R.air(4, 3, 4) if False else R.air(3, 5, 4)
+    R.air(3, 5, 4)
     R.set(6, 3, 9, X + "waste_drum", facing="east")
     for (x, z) in ((4, 2), (5, 8)):
         c = ceiling(R, x, z)
@@ -940,7 +950,7 @@ def tunnel_rise(v=0):
     cells = drawn(rows, 9)
     R = Room(9, 11, 11, 422, v, TOX); R.shell()
     carve(R, cells, FL, headroom(cells, 5))
-    soften(R, cells, FL, chance=1.0)
+    soften(R, cells, FL)
     for (z, y) in ((3, 3), (5, 4), (7, 5)): R.set(6, y, z, "stone_brick_stairs", facing="south") if R.get(6, y, z).endswith("radrock") else None
     for z in (4, 6): R.set(6, FL(cells[(6, z)]) + 1, z, X + "rusty_rebar") if cells.get((6, z), "#") != "#" and R.is_air(6, FL(cells[(6, z)]) + 1, z) else None
     R.set(3, 6, 6, X + "rusty_rebar"); R.air(3, 7, 6)
@@ -1001,7 +1011,7 @@ def cooling_tower(v=0):
     carve(R, cells, fl, headroom(cells, 5, lambda x, z: (7 if dist(x, z) < 5 else 6) if dist(x, z) < 6.5 else 0))
     for (x, z), ch in cells.items():
         if ch == "A": R.set(x, 2, z, ACID); R.set(x, 1, z, X + "acidic_radrock")
-    soften(R, cells, fl, chance=0.6)
+    soften(R, cells, fl)
     for (x, z), ch in cells.items():                                                                # the pond's floor: cast concrete, cracked
         h = fl(ch)
         if h == 2 and dist(x, z) < 6.5 and ch != "A": R.set(x, 2, z, ("smooth_stone", "polished_andesite", X + "cinder_block", "cracked_stone_bricks")[(x * 5 + z * 3) % 7 % 4])
@@ -1201,7 +1211,8 @@ def subway_platform(v=0):
     R.air(10, 5, 7); R.air(11, 5, 7)                                                               # its crumpled west end
     R.set(10, 4, 7, X + "scrap_metal"); R.set(11, 4, 7, X + "rusty_rebar")
     R.set(14, 4, 8, "chain", axis="y")
-    R.set(15, 4, 6, "barrel", facing="up")                                                          # a crate to climb onto its roof
+    R.set(15, 4, 6, "stone_brick_stairs", facing="south")                                          # a step of fallen platform edge and the car's
+    R.set(15, 5, 7, "waxed_oxidized_cut_copper_stairs", facing="south")                             # buckled roof edge: the way up onto its roof
     # the ticket booth's ruin at the north platform's east end, benches against the north wall
     for (x, z) in ((18, 2), (18, 3), (18, 4), (19, 4), (21, 4)):
         for y in (4, 5): R.mix(x, y, z, WALLS)

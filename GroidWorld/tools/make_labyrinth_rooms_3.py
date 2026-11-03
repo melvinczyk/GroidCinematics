@@ -131,7 +131,9 @@ def stepwell(v=0):
     R.flight(21, 9, "south", 13, 17, width=1, name=STAIR)                                  # terrace 3 -> 2, east side
     R.flight(17, 18, "west", 9, 13, width=1, name=STAIR)                                   # terrace 4 -> 3, south side
     R.flight(13, 13, "east", 6, 9, width=1, name=STAIR)                                    # the basin -> terrace 4
-    for (x, z) in ((13, 15), (15, 15)): R.set(x, 7, z, "water" if v == 0 else "mud")
+    for (x, z) in ((13, 15), (15, 15)):                                                       # two pools either side of the column (dried to mud in b)
+        if v == 0: R.set(x, 7, z, "water")
+        else: R.set(x, 6, z, "mud")
     for y in range(7, 13): R.set(14, y, 14, MAZE)
     lantern(R, 14, 13, 14)
     # parapets on every terrace's inner row, open beside each flight's top step
@@ -159,7 +161,7 @@ def stepwell(v=0):
     for (x, y, z, f) in ((1, 23, 8, "east"), (27, 23, 20, "west"), (4, 19, 14, "east"), (24, 19, 16, "west"), (7, 15, 12, "east"), (21, 15, 18, "west")):
         if R.is_air(x, y, z): wall_torch(R, x, y, z, f)
     if v == 1:
-        for (x, z, n) in ((13, 13, 12), (15, 14, 14), (13, 15, 10), (15, 13, 16)): vine(R, x, 24, z, n)
+        for (x, z, n) in ((13, 13, 10), (15, 14, 11), (13, 15, 9), (15, 13, 11)): vine(R, x, 24, z, n)   # ending over the basin's flight
     for (x, z) in ((14, 5), (14, 23)): R.hang(x, 24, z, 2)
     moss(R, 11, 9, 17, 2, 0.5); moss(R, 17, 13, 9, 2, 0.4)
     clutter(R, 2, 22, 26, "chest"); clutter(R, 25, 18, 5, "gold"); clutter(R, 8, 14, 20, "barrel")

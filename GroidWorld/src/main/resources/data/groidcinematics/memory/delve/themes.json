@@ -1300,6 +1300,142 @@
           "variants": [
             "groidcinematics:toxic/delve/flame_gallery_b"
           ]
+        },
+        {
+          "id": "acid_lake",
+          "template": "groidcinematics:toxic/delve/acid_lake",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/acid_lake_b"
+          ]
+        },
+        {
+          "id": "waste_dump",
+          "template": "groidcinematics:toxic/delve/waste_dump",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/waste_dump_b"
+          ]
+        },
+        {
+          "id": "bomb_crater",
+          "template": "groidcinematics:toxic/delve/bomb_crater",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/bomb_crater_b"
+          ]
+        },
+        {
+          "id": "rising_sump",
+          "template": "groidcinematics:toxic/delve/rising_sump",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/rising_sump_b"
+          ]
+        },
+        {
+          "id": "crumble_gallery",
+          "template": "groidcinematics:toxic/delve/crumble_gallery",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/crumble_gallery_b"
+          ]
+        },
+        {
+          "id": "vent_field",
+          "template": "groidcinematics:toxic/delve/vent_field",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/vent_field_b"
+          ]
+        },
+        {
+          "id": "apartment_chasm",
+          "template": "groidcinematics:toxic/delve/apartment_chasm",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/apartment_chasm_b"
+          ]
+        },
+        {
+          "id": "reactor_well",
+          "template": "groidcinematics:toxic/delve/reactor_well",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/reactor_well_b"
+          ]
+        },
+        {
+          "id": "lab_office",
+          "template": "groidcinematics:toxic/delve/lab_office",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "treasure"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/lab_office_b"
+          ]
+        },
+        {
+          "id": "locker_room",
+          "template": "groidcinematics:toxic/delve/locker_room",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "rest"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/locker_room_b"
+          ]
+        },
+        {
+          "id": "tunnel_fork",
+          "template": "groidcinematics:toxic/delve/tunnel_fork",
+          "weight": 10,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
         }
       ],
       "families": [

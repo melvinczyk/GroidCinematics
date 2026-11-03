@@ -79,3 +79,29 @@ All four are wired into the `toxic` theme:
 ## Open items
 
 - `flame_gallery`, `sinkhole`, `mine_shaft` and `tunnel_fork` are still to build.
+
+## Round 5 (0.162.0), `tools/make_toxic_rooms_2.py`
+
+Caves painted from hand-laid shapes (ellipses of shore, rectangles of terrace at chosen coordinates, `paint`), carved, and their rises
+softened: a slab where the floor rises once, a radrock stair along a run of rises (a slab under a slab is still a block's climb). No lanterns;
+light from acid, uranium, waste and the nuclear furnace.
+
+| id | size (x*y*z) | role | kinds | variants |
+|---|---|---|---|---|
+| acid_lake | 35x16x31 | miniboss, big (lake round a pump-station island, three catwalks) | elite, combat | acid_lake_b |
+| waste_dump | 27x14x25 | miniboss (three terraces of drum lots, a crane tower) | elite, combat | waste_dump_b |
+| bomb_crater | 29x15x29 | miniboss (rings down to a glowing pool, a twisted frame) | elite, combat | bomb_crater_b |
+| rising_sump | 23x13x21 | trap (acid rises three layers; ledges and a valve stage are dry) | combat, ambush | rising_sump_b |
+| crumble_gallery | 23x12x17 | trap (plate decks over a pit give way; flame steps) | combat, ambush | crumble_gallery_b |
+| vent_field | 21x10x21 | trap (flame vents in the floor on pulses, rock columns) | combat | vent_field_b |
+| apartment_chasm | 19x30x19 | vertical (a fallen block of flats, three storeys, 18 of climb) | combat | apartment_chasm_b |
+| reactor_well | 17x28x17 | vertical (decks round a reactor core, a flight to each) | combat | reactor_well_b |
+| lab_office | 15x8x13 | small (desks, lab bench, observation booth) | combat, treasure | lab_office_b |
+| locker_room | 13x9x15 | small (lockers, showers, foreman's mezzanine) | combat, rest | locker_room_b |
+| tunnel_fork | 11x8x13 | passage (splits round a rock pillar) | passage | - |
+
+Older rooms fixed for the stair rule: every cave rise is now softened (it was a chance), the containment cavern's way in from its door cuts
+through the rim (it was a 1.5-block wall), the subway car's roof is reached by a step and its buckled edge (it was a barrel to hop), the
+seep's pump-house roof by a fallen coping block, drum racks stocked in order instead of at random. Acid counts as a fluid in the walk model.
+
+Studied: Alex's Caves' toxic ruins 0-11 (cut and from above), WDA scorched mines and mining system.

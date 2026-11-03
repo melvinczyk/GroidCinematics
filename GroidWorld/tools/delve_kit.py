@@ -421,15 +421,20 @@ def chk_top(R):
 
 
 def hop_ups(R, w, seen, inner):
-    """Where a player standing on reached floor faces a full block one higher with floor on it that the room's stairs never reach: each is a
-    hop the stairs should have made (the top step must be a stair flush with the floor above). Returns [(x, y, z), ...] of the floor so reached."""
+    """Floor next to reached floor that a player could only get onto by jumping (a rise of more than a step: onto a full block from the floor
+    below it, or a block up from a slab): each is a climb the room's stairs should have made smooth. Only real floor counts (a loft, a terrace:
+    twelve cells or more), not the top of a prop or a ledge. Returns [(x, y, z), ...] of the floor so reached."""
     out = []
     for (x, y, z) in seen:
         for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            lv, up = (x + dx, y, z + dz), (x + dx, y + 1, z + dz)
-            if up in seen or not w.solid(lv) or w.tall(lv) or w.low(lv) or not w.stand(up) or not w.clear((x, y, z), 3): continue
-            if any(k in R.get(*lv) for k in PROPS) or R.get(*lv).endswith("_concrete"): continue   # the top of a barrel, a chest or a spawn mark
-            if up not in out and _region(up, inner, seen) >= 3: out.append(up)                 # floor, not the top of one prop
+            for t in ((x + dx, y, z + dz), (x + dx, y + 1, z + dz)):
+                if t in seen or t in out or not w.stand(t): continue
+                under = (t[0], t[1] - 1, t[2])
+                if not w.solid(under) or w.tall(under) or any(k in R.get(*under) for k in PROPS) or R.get(*under).endswith("_concrete"): continue
+                if t[1] == y + 1 and (w.solid((x + dx, y, z + dz)) is False): continue
+                if t[1] == y and not w.stand(t): continue
+                if w.smooth((x, y, z), t) or not w.clear((x, y, z), 3): continue
+                if _region(t, inner, seen) >= 12: out.append(t)
     return sorted(out)
 
 

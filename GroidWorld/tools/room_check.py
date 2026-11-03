@@ -19,7 +19,7 @@ PASS = ("acid", "torch", "lantern", "carpet", "button", "lever", "pressure_plate
         "structure_block", "item_frame", "chain", "tall_grass", "large_fern", "rose", "bush", "petals", "pickle", "crop", "wheat", "vines", "lily_pad", "frogspawn")
 CLIMB = ("ladder", "labyrinth_vine", "vine", "scaffolding", "vines", "twisting", "weeping", "rope")
 LOW = ("slab", "stairs", "carpet", "trapdoor", "snow", "daylight", "path", "farmland", "soul_sand", "mud", "chest", "bed", "cake")
-FLUID = ("water", "lava")
+FLUID = ("water", "lava", "acid")                                                   # acid (Alex's Caves) is swum in like water
 HURT = ("acid", "lava", "fire", "magma", "spike", "campfire", "trap", "cactus", "sweet_berry", "wither_rose", "powder_snow")
 
 
@@ -84,6 +84,21 @@ class Walk:
 
     def low(self, p): return has(self.g.get(p, ""), LOW) and self.props.get(p, {}).get("type") != "double" and self.props.get(p, {}).get("half") != "top"
 
+    def surf(self, p, leaving=False):
+        """How high a player standing with feet in cell p really stands: half a block lower on a bottom slab; on a stair, half a block lower
+        stepping onto it and full height leaving it (its back half is a whole block: a flight is a run of half steps)."""
+        x, y, z = p
+        u = (x, y - 1, z)
+        n = self.g.get(u, "")
+        if self.top_half(u) or self.props.get(u, {}).get("type") == "double": return y
+        if has(n, ("slab",)): return y - 0.5
+        if has(n, ("stairs",)): return y if leaving else y - 0.5
+        return y
+
+    def smooth(self, a, b):
+        """Whether b is reached from a without a jump: a rise of a step (0.6) at most."""
+        return self.jumps or self.surf(b) - self.surf(a, leaving=True) <= 0.6
+
     def climb(self, p): return has(self.g.get(p, ""), CLIMB)
 
     def fluid(self, p): return has(self.g.get(p, ""), FLUID) and "lava" not in self.g.get(p, "")
@@ -119,10 +134,12 @@ class Walk:
             for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 nx, nz = x + dx, z + dz
                 level = (nx, y, nz)
-                if self.stand(level): nxt.append(level)
+                if self.stand(level):
+                    if self.smooth((x, y, z), level) or self.climb((x, y, z)) or self.fluid((x, y, z)): nxt.append(level)
                 elif self.solid(level):                                                  # step up: stairs and slabs need no jump
                     up = (nx, y + 1, nz)
-                    if not self.tall(level) and self.stand(up) and (self.low(level) or (self.jumps and self.clear((x, y, z), 3))): nxt.append(up)
+                    swim = self.fluid((x, y, z)) or self.fluid((x, y - 1, z))                    # out of water or acid: a swimmer climbs out
+                    if not self.tall(level) and self.stand(up) and (self.smooth((x, y, z), up) or swim or (self.jumps and self.clear((x, y, z), 3))): nxt.append(up)
                 else:
                     for dy in range(-1, -13, -1):                                       # drop
                         t = (nx, y + dy, nz)
