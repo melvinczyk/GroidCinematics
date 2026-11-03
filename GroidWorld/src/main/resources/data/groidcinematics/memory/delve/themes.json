@@ -661,6 +661,58 @@
           "kinds": [
             "passage"
           ]
+        },
+        {
+          "id": "bull_ring",
+          "template": "groidcinematics:asterion/delve/bull_ring",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/bull_ring_b"
+          ]
+        },
+        {
+          "id": "maze_spire",
+          "template": "groidcinematics:asterion/delve/maze_spire",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/maze_spire_b"
+          ]
+        },
+        {
+          "id": "flame_gauntlet",
+          "template": "groidcinematics:asterion/delve/flame_gauntlet",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/flame_gauntlet_b"
+          ]
+        },
+        {
+          "id": "vine_cistern",
+          "template": "groidcinematics:asterion/delve/vine_cistern",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "rest"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/vine_cistern_b"
+          ]
         }
       ],
       "families": [
