@@ -751,45 +751,6 @@ public final class Delve {
         return true;
     }
 
-    /** Dev: every room of the set placed alone, one per grid slot from the run's origin, the player stood in the first's doorway (or up high). {@code <id>#n} picks a variant. */
-    public boolean spawnAll(ServerPlayer p, boolean high) {
-        ended = true;
-        if (demo != null) demo.end();
-        demo = null;
-        clearLabels();
-        if (floor != null) floor.clear();
-        floor = null;
-        if (theme == null) return false;
-        List<String> ids = new ArrayList<>();
-        for (Theme.Piece piece : theme.pieces()) {
-            ids.add(piece.id());
-            for (int i = 1; i < piece.variants().size(); i++) ids.add(piece.id() + "#" + i);
-        }
-        List<Floor.Chamber> placed = new ArrayList<>();
-        BlockPos at = o;
-        for (String id : ids) {
-            Floor f = Floor.single(level, theme, id, at, rnd);
-            if (f == null || f.rooms.isEmpty()) continue;
-            Floor.Chamber c = f.rooms.get(0);
-            placed.add(c);
-            BoundingBox b = c.box();
-            BlockPos next = new BlockPos(b.maxX() + 3, b.maxY(), b.maxZ() + 3);
-            if (next.x >= o.getX() + 200) break;
-            at = next;
-        }
-        if (placed.isEmpty()) return false;
-        Floor.Chamber c = placed.get(0);
-        BlockPos door = c.at.door(0).above();
-        net.minecraft.core.Direction in = c.at.facing(0).getOpposite();
-        BlockPos where = high ? door.relative(in, 2).above(Math.max(2, c.box().getYSpan() / 3)) : door.relative(in, 1);
-        float yaw = in.toYRot();
-        p.getAbilities().flying = high;
-        p.getAbilities().mayfly = true;
-        p.onUpdateAbilities();
-        p.teleportTo(level, where.getX() + 0.5, where.getY(), where.getZ() + 0.5, yaw, high ? 25f : 5f);
-        return true;
-    }
-
     @Nullable private RoomEvents demo;
 
     /** Dev: the showcased room's events run as if it were fought, wave {@code n} let loose. */

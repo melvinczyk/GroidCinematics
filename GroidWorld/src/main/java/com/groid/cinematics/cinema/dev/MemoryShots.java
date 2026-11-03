@@ -242,6 +242,48 @@ final class MemoryShots {
             }
     }
 
+    /** {@code -Pautoshot=roomtool [-Proomset=copper]}: the room showcase workflow end to end (place, status, an edit, save, restore, clear); results are in the log ({@code [autoshot] /groid ...} then the chat lines). */
+    static void planRoomTool() {
+        String set = System.getProperty("groidcine.roomset", "copper");
+        String room = System.getProperty("groidcine.roomname", "gatehouse");
+        net.minecraft.core.BlockPos[] o = new net.minecraft.core.BlockPos[1];
+        AutoShot.step((mc, p) -> {
+            o[0] = p.blockPosition();
+            AutoShot.cmd(p, "groid memory rooms place " + set);
+            return true;
+        });
+        AutoShot.wait(300);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid memory rooms status " + set);
+            AutoShot.cmd(p, "tp @s " + (o[0].getX() + 10) + " " + (o[0].getY() + 30) + " " + (o[0].getZ() - 6) + " 0 55");
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "rooms_" + set + "_a.png", mc.getMainRenderTarget(), c -> {});
+            AutoShot.cmd(p, "groid memory rooms save " + set);
+            AutoShot.cmd(p, "setblock " + (o[0].getX() + 8) + " " + (o[0].getY() + 5) + " " + (o[0].getZ() + 7) + " minecraft:gold_block");
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid memory rooms status " + set);
+            AutoShot.cmd(p, "groid memory rooms save " + set + " nosuchroom");
+            AutoShot.cmd(p, "groid memory rooms save " + set + " " + room);
+            AutoShot.cmd(p, "groid memory rooms status " + set);
+            AutoShot.cmd(p, "groid memory rooms restore " + set + " " + room + " orig");
+            AutoShot.cmd(p, "groid memory rooms status " + set);
+            AutoShot.cmd(p, "groid memory rooms place " + set);
+            return true;
+        });
+        AutoShot.wait(300);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid memory rooms clear " + set);
+            return true;
+        });
+        AutoShot.wait(60);
+    }
+
     /** Only the Labyrinth: {@code -Pautoshot=labyrinth}. */
     static void planLabyrinth() {
         AutoShot.step((mc, p) -> {

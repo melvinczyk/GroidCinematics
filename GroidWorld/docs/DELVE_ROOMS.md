@@ -119,3 +119,26 @@ stripped, plans, zoom) and `tools/struct_sheet.py` (a contact sheet); `tools/roo
   `python tools/room_preview.py out.png <room.nbt> ...` draws them from above with the roof cut away.
 - In game: `./gradlew runClient -Pautoshot=keeprooms -Pkeeprooms=<id,id#1,...> [-Pdelvetheme=asterion|toxic]` (`id#n`: its variant n) places each room alone and shoots it from its
   doorway, from above, and from above after its events have run two waves (`keep_<id>_c.png`).
+
+## Editing rooms in game (`/groid memory rooms ...`)
+
+Operators only. Every room file of a set placed raw (jigsaws, markers and events as authored) in a labelled grid, edited by hand, saved back.
+
+| command | does |
+|---|---|
+| `rooms place <set> [force]` | every piece, variant and unwired file of `<set>/delve` in a grid from your feet (rows 240 wide, 8 apart), a sign at each (name, size, role), a smooth-stone floor under each. Refuses if earlier placed rooms have unsaved edits (`force` discards them) |
+| `rooms status <set>` | each room placed (untouched), modified (with the first three changed cells) or saved |
+| `rooms save <set> [room] [force]` | every modified room (or the one named) written to its own file; unchanged rooms are not touched |
+| `rooms restore <set> <room> [orig]` | the file put back to its latest backup (or the first one ever, `orig`), and the room placed again |
+| `rooms goto <set> <room>` | stand at the room's corner |
+| `rooms clear <set> [force]` | remove the showcase |
+
+How it keeps rooms and files together: rooms are read from the source tree (`<gameDir>/../src/main/resources/...`, or `-Dgroid.rooms.root`), not the jar,
+so a saved edit shows on the next `place` with no rebuild. `<gameDir>/delve_rooms/<set>.json` records each placed room's file, box and a hash of
+what was placed; a save writes exactly that box to exactly that file, and never a room that has not changed. Before a write the file is copied to
+`delve_rooms/backups/<set>/<room>.orig.nbt` (once) and `<room>.<timestamp>.nbt`; the write goes to a temp file, is read back and compared, then moved into place.
+A save refuses an empty room, a missing source file, and a room whose jigsaw count changed (`force` if meant). Edit inside the box: a room cannot be resized here.
+Rooms are placed with no neighbour updates and their scheduled ticks dropped, so they stay as authored until you touch them (a hopper's cooldown is ignored).
+Saved files spell out default block properties (`waterlogged:false`), so a saved room's file differs in bytes, not in blocks.
+
+Test it: `./gradlew runClient -Pautoshot=roomtool -Proomset=<set> -Proomname=<room>` (place, status, one edit, save, restore, clear; the log shows each answer).

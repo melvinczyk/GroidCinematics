@@ -5,9 +5,9 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.suggestion.SuggestionsBuilder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import com.groid.cinematics.memory.delve.RoomShowcase;
 
 /** {@code /groid memory ...}: {@code orb <tier> [unquiet]} gives yourself an orb, {@code enter <tier> [unquiet]} starts a memory without spending one, {@code leave} ends yours. */
 public final class MemoryCommands {
@@ -44,13 +44,19 @@ public final class MemoryCommands {
                             if (!ok) c.getSource().sendFailure(Component.literal("No delve, or no such boon or curse."));
                             return ok ? 1 : 0;
                         }))))
-                .then(Commands.literal("room")
-                        .then(Commands.literal("list").executes(c -> roomList(c.getSource().getPlayerOrException())))
-                        .then(Commands.literal("spawn").executes(c -> roomSpawnAll(c.getSource())))
-                        .then(Commands.literal("clear").executes(c -> roomClear(c.getSource())))
-                        .then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> roomSuggestions(c.getSource().getPlayer(), b))
-                                .executes(c -> room(c.getSource(), StringArgumentType.getString(c, "id"), false))
-                                .then(Commands.argument("high", BoolArgumentType.bool()).executes(c -> room(c.getSource(), StringArgumentType.getString(c, "id"), BoolArgumentType.getBool(c, "high"))))))
+                .then(Commands.literal("rooms")
+                        .then(Commands.literal("place").then(set().executes(c -> RoomShowcase.place(c.getSource(), set(c), false))
+                                .then(Commands.literal("force").executes(c -> RoomShowcase.place(c.getSource(), set(c), true)))))
+                        .then(Commands.literal("status").then(set().executes(c -> RoomShowcase.status(c.getSource(), set(c)))))
+                        .then(Commands.literal("save").then(set().executes(c -> RoomShowcase.save(c.getSource(), set(c), null, false))
+                                .then(Commands.literal("force").executes(c -> RoomShowcase.save(c.getSource(), set(c), null, true)))
+                                .then(roomArg().executes(c -> RoomShowcase.save(c.getSource(), set(c), StringArgumentType.getString(c, "room"), false))
+                                        .then(Commands.literal("force").executes(c -> RoomShowcase.save(c.getSource(), set(c), StringArgumentType.getString(c, "room"), true))))))
+                        .then(Commands.literal("restore").then(set().then(roomArg().executes(c -> RoomShowcase.restore(c.getSource(), set(c), StringArgumentType.getString(c, "room"), false))
+                                .then(Commands.literal("orig").executes(c -> RoomShowcase.restore(c.getSource(), set(c), StringArgumentType.getString(c, "room"), true))))))
+                        .then(Commands.literal("goto").then(set().then(roomArg().executes(c -> RoomShowcase.go(c.getSource(), set(c), StringArgumentType.getString(c, "room"))))))
+                        .then(Commands.literal("clear").then(set().executes(c -> RoomShowcase.clear(c.getSource(), set(c), false))
+                                .then(Commands.literal("force").executes(c -> RoomShowcase.clear(c.getSource(), set(c), true))))))
                 .then(Commands.literal("leave").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     if (MemoryRealm.leave(p)) return 1;
@@ -70,59 +76,22 @@ public final class MemoryCommands {
         return 1;
     }
 
-    /** {@code /groid memory room <id> [high]} (dev): the player's delve with one room of the set placed alone, stood in from its first doorway (or up high). {@code <id>#n} picks a variant. */
-    private static int room(CommandSourceStack s, String id, boolean high) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        if (!(s.getSource() instanceof ServerPlayer p)) {
-            s.sendFailure(Component.literal("The room commands are for a player."));
-            return 0;
-        }
-        var d = MemoryRealm.delve(p);
-        if (d == null) {
-            s.sendFailure(Component.literal("You are not in a delve."));
-            return 0;
-        }
-        boolean ok = d.showcase(p, id, high);
-        if (!ok) s.sendFailure(Component.literal("No such room in the set: " + id));
-        return ok ? 1 : 0;
+    private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, String> set() {
+        return Commands.argument("set", StringArgumentType.word()).suggests((c, b) -> {
+            for (String id : RoomShowcase.sets()) b.suggest(id);
+            return b.buildFuture();
+        });
     }
 
-    /** {@code /groid memory room spawn}: every room of the active set placed alone, one per grid slot; player stood in first doorway (or up high). */
-    private static int roomSpawnAll(CommandSourceStack s) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        if (!(s.getSource() instanceof ServerPlayer p)) {
-            s.sendFailure(Component.literal("The room commands are for a player."));
-            return 0;
-        }
-        var d = MemoryRealm.delve(p);
-        if (d == null) {
-            s.sendFailure(Component.literal("You are not in a delve."));
-            return 0;
-        }
-        boolean ok = d.spawnAll(p, false);
-        if (!ok) s.sendFailure(Component.literal("Failed to spawn all rooms."));
-        return ok ? 1 : 0;
+    private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, String> roomArg() {
+        return Commands.argument("room", StringArgumentType.word()).suggests((c, b) -> {
+            for (String id : RoomShowcase.labels(StringArgumentType.getString(c, "set"))) b.suggest(id);
+            return b.buildFuture();
+        });
     }
 
-    /** {@code /groid memory room clear}: the dev room is done, the run ends and the floor goes back. */
-    private static int roomClear(CommandSourceStack s) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = s.getPlayerOrException();
-        if (MemoryRealm.leave(p)) return 1;
-        s.sendFailure(Component.literal("You are not in a memory."));
-        return 0;
-    }
-
-    private static java.util.List<String> roomList(ServerPlayer p) {
-        var d = MemoryRealm.delve(p);
-        java.util.List<String> out = new java.util.ArrayList<>();
-        if (d == null) return out;
-        for (com.groid.cinematics.memory.delve.Theme.Piece piece : d.theme().pieces()) out.add(piece.id());
-        return out;
-    }
-
-    private static java.util.concurrent.CompletableFuture<java.util.List<String>> roomSuggestions(ServerPlayer p, net.minecraft.commands.suggestion.SuggestionsBuilder b) {
-        var d = MemoryRealm.delve(p);
-        if (d == null) return b.buildFuture();
-        for (String id : roomList(p)) b.suggest(id);
-        return b.buildFuture();
+    private static String set(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c) {
+        return StringArgumentType.getString(c, "set");
     }
 
     private static OrbTier tier(CommandSourceStack s, String id) {
