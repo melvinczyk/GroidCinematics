@@ -117,7 +117,7 @@ Solo ships first; the data model is written per player from the start so the par
 ## 10. Balance and exploits
 
 - Gear that enters a run is stripped by `Journal` (already). Run gear is flagged (`DelveItem` tag) and wiped at the end, so nothing is duplicated, dropped for a friend, or kept.
-- **Open decision, recommended default:** *one* "Keepsake" Epic-or-lower item may leave with you; mythic never does; the payout materials stay the real prize. Without it the run has no gear hook beyond the payout; with it, there is a farming incentive. Heat and the one-item rule limit it.
+- **Decided:** nothing but the end payout leaves a run (section 13). The payout is where Apotheosis materials and gem dust are earned, scaled by Heat, floors and boss.
 - Rarity caps per source and per floor stop a lucky chest giving a mythic on floor 1; the Apothic Attributes caps the pack uses still apply.
 - Fragments do not leave the run, cannot be traded, and interest is capped.
 - A run's payout multiplier is capped (Heat 5 about x2.2) and tied to the floors cleared and the boss, not to time alone.
@@ -153,9 +153,9 @@ Solo ships first; the data model is written per player from the start so the par
 | 8 | Party | multiplayer | H |
 | 9 | Later | rush doors, gambler, challenge seeds, boss intros per theme | O |
 
-## 13. Questions for you
+## 13. Decisions (3 Nov 2026, from the user)
 
-1. **Keepsake**: may one Epic-or-lower piece of run gear leave the dungeon (recommended), or is payout materials only the reward?
-2. **Entry**: should orbs roll a Delve like the Labyrinth and Trial, or should Delve have its own orb or altar with the dungeon-select screen?
-3. **Order**: after Phase 1, UI-first (cards and shop as screens from the start) or mechanics-first with the existing pedestals and chat, then the UI?
-4. **Multiplayer** soon (design the data per party now) or solo first and the party later?
+1. **Nothing leaves the dungeon** except the end payout (no Keepsake gear): the pack will use other Apotheosis updates and addons for its three higher tiers, so Delve gear stays run-only. The "Keepsake" start bonus in section 8 stays (a minor effect, not an item).
+2. **Orbs roll a Delve** like the Labyrinth and Trial, with a select screen later.
+3. **Mechanics first**, the custom UI over them afterwards.
+4. **Solo first**, party later (Phase 8), data per player from the start.

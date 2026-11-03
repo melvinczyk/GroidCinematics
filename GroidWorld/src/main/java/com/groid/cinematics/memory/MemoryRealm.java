@@ -87,6 +87,12 @@ public final class MemoryRealm {
         return RUNS.containsKey(p.getUUID());
     }
 
+    /** What an orb opens: a Delve ({@code delveChance}, when a room set can be built), else the Labyrinth ({@code labyrinthChance}) or a boss room. */
+    private static Kind roll(ServerPlayer p) {
+        if (com.groid.cinematics.memory.delve.Delve.available() && p.getRandom().nextDouble() < com.groid.cinematics.CineConfig.DELVE_CHANCE.get()) return Kind.DELVE;
+        return p.getRandom().nextDouble() < com.groid.cinematics.CineConfig.LABYRINTH_CHANCE.get() ? Kind.LABYRINTH : Kind.TRIAL;
+    }
+
     /** Starts a memory for {@code p}; true when it began (the orb is then spent). */
     public static boolean enter(ServerPlayer p, OrbTier tier, boolean unquiet) {
         return enter(p, tier, unquiet, false);
@@ -105,7 +111,7 @@ public final class MemoryRealm {
         if (Journal.exists(p)) return no(p, "Your last memory has not given you back yet. Log out and in.");
         ServerLevel mem = server.getLevel(DIM);
         if (mem == null) return no(p, "The memory realm is not in this world.");
-        Kind what = kind != null ? kind : p.getRandom().nextDouble() < com.groid.cinematics.CineConfig.LABYRINTH_CHANCE.get() ? Kind.LABYRINTH : Kind.TRIAL;
+        Kind what = kind != null ? kind : roll(p);
         MemoryData.Trial trial = what == Kind.TRIAL ? MemoryData.trial(tier, p.getRandom()) : null;
         if (what == Kind.TRIAL && trial == null) return no(p, "No memory is ready for this orb.");
         int slot = Plots.take();
@@ -230,6 +236,10 @@ public final class MemoryRealm {
                 var r = run.delve.tick(dp);
                 if (r == com.groid.cinematics.memory.delve.Delve.Result.WON) bossDied(dp, run);
                 else if (r == com.groid.cinematics.memory.delve.Delve.Result.LOST && RUNS.containsKey(run.player)) lose(run, "The memory breaks.");
+                else if (r == com.groid.cinematics.memory.delve.Delve.Result.BROKEN && RUNS.containsKey(run.player)) {
+                    finish(run, Outcome.ABANDONED, true);                    // not the player's doing: back to the world, the orb returned
+                    dp.displayClientMessage(Component.literal("The memory could not be held. Your orb is returned."), true);
+                }
             } else if (run.endAt < 0 && run.lab != null) {
                 ServerPlayer lp = server.getPlayerList().getPlayer(run.player);
                 Labyrinth.Result r = run.lab.tick(lp);

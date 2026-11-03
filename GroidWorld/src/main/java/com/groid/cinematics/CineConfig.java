@@ -49,7 +49,7 @@ public final class CineConfig {
     /** Memory orbs (docs/proposals/POST_AZAZEL.md): where they are found and how often. */
     public static final ForgeConfigSpec.BooleanValue MEMORY_REQUIRE_AZAZEL, ORB_CREATIVE_TAB;
     public static final ForgeConfigSpec.IntValue ORB_FAR_OVERWORLD, ORB_FAR_NETHER, ORB_FAR_END;
-    public static final ForgeConfigSpec.DoubleValue LABYRINTH_CHANCE, ORB_CHEST_CHANCE, ORB_UNQUIET_CHANCE, ORB_BOSS_CHANCE_MYTHIC, ORB_BOSS_CHANCE_ANCIENT, ORB_BOSS_CHANCE_ARTIFACT;
+    public static final ForgeConfigSpec.DoubleValue LABYRINTH_CHANCE, DELVE_CHANCE, ORB_CHEST_CHANCE, ORB_UNQUIET_CHANCE, ORB_BOSS_CHANCE_MYTHIC, ORB_BOSS_CHANCE_ANCIENT, ORB_BOSS_CHANCE_ARTIFACT;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
     public static final ForgeConfigSpec.BooleanValue HARBINGER;
@@ -371,6 +371,7 @@ public final class CineConfig {
         MEMORY_REQUIRE_AZAZEL = b.comment("The memory realm and its orbs do not exist in the world until the True Azazel has fallen: no orb drops or lies in a chest, and none can be used. Off: always open (testing).")
                 .define("requireAzazelDead", true);
         LABYRINTH_CHANCE = b.comment("Chance an orb opens the Labyrinth (the maze and the hunter) rather than a boss room.").defineInRange("labyrinthChance", 0.5, 0.0, 1.0);
+        DELVE_CHANCE = b.comment("Chance an orb opens a Delve (a floor-by-floor dungeon run); the rest is split between the Labyrinth and a boss room by labyrinthChance. Needs at least one Delve room set with its mods loaded.").defineInRange("delveChance", 0.4, 0.0, 1.0);
         ORB_CREATIVE_TAB = b.comment("Show the memory orbs in the creative menu. Off: only /groid memory orb gives one.").define("orbCreativeTab", false);
         ORB_FAR_OVERWORLD = b.comment("Blocks from the world origin past which Overworld chests can hold an Artifact Memory Orb.").defineInRange("orbFarOverworld", 25000, 1000, 1000000);
         ORB_FAR_NETHER = b.comment("Blocks from the origin (Nether coordinates) past which Nether chests can hold a Heirloom Memory Orb.").defineInRange("orbFarNether", 4000, 500, 1000000);
