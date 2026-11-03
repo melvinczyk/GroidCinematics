@@ -34,6 +34,7 @@ public final class Tags {
     public static Set<String> of(ItemStack s) {
         Set<String> t = new LinkedHashSet<>();
         if (s.isEmpty()) return t;
+        t.addAll(CurioPool.tags(s));
         if (s.getItem() instanceof BowItem || s.getItem() instanceof CrossbowItem) t.add("ranged");
         double speed = 0;
         boolean weapon = false;
@@ -64,6 +65,7 @@ public final class Tags {
         for (EquipmentSlot s : EquipmentSlot.values())
             if (s != EquipmentSlot.OFFHAND || p.getOffhandItem().getItem() instanceof net.minecraft.world.item.ShieldItem)
                 for (String t : of(p.getItemBySlot(s))) n.merge(t, 1, Integer::sum);
+        for (ItemStack c : CurioPool.worn(p)) for (String t : of(c)) n.merge(t, 1, Integer::sum);
         return n;
     }
 
@@ -71,6 +73,7 @@ public final class Tags {
     public static int signature(ServerPlayer p) {
         int h = 0;
         for (EquipmentSlot s : EquipmentSlot.values()) h = h * 31 + of(p.getItemBySlot(s)).hashCode();
+        for (ItemStack c : CurioPool.worn(p)) h = h * 31 + of(c).hashCode();
         return h;
     }
 }

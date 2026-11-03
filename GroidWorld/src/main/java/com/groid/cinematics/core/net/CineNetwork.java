@@ -359,6 +359,59 @@ public final class CineNetwork {
         }, b -> new BoardNote(b.readVarInt(), b.readUtf(), b.readUtf(), b.readUtf()), BoardNote::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(53, MarkState.class, (m, b) -> b.writeVarInt(m.mark()), b -> new MarkState(b.readVarInt()), MarkState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(52, DreadState.class, (m, b) -> b.writeVarInt(m.level()), b -> new DreadState(b.readVarInt()), DreadState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(54, OpenPick.class, (m, b) -> {
+            b.writeVarInt(m.id());
+            b.writeUtf(m.title());
+            b.writeVarInt(m.wallet());
+            b.writeVarInt(m.reroll());
+            b.writeVarInt(m.skip());
+            b.writeVarInt(m.cards().size());
+            for (PickCard c : m.cards()) {
+                b.writeUtf(c.kind());
+                b.writeItem(c.icon());
+                b.writeUtf(c.name());
+                b.writeInt(c.color());
+                b.writeVarInt(c.tier());
+                b.writeUtf(c.label());
+                b.writeUtf(c.text());
+                b.writeVarInt(c.tags().size());
+                for (String t : c.tags()) b.writeUtf(t);
+                b.writeUtf(c.note());
+            }
+        }, b -> {
+            int id = b.readVarInt();
+            String title = b.readUtf();
+            int wallet = b.readVarInt(), reroll = b.readVarInt(), skip = b.readVarInt();
+            java.util.List<PickCard> cards = new java.util.ArrayList<>();
+            for (int i = b.readVarInt(); i > 0; i--) {
+                String kind = b.readUtf();
+                net.minecraft.world.item.ItemStack icon = b.readItem();
+                String name = b.readUtf();
+                int color = b.readInt(), tier = b.readVarInt();
+                String label = b.readUtf(), text = b.readUtf();
+                java.util.List<String> tags = new java.util.ArrayList<>();
+                for (int n = b.readVarInt(); n > 0; n--) tags.add(b.readUtf());
+                cards.add(new PickCard(kind, icon, name, color, tier, label, text, tags, b.readUtf()));
+            }
+            return new OpenPick(id, title, wallet, reroll, skip, cards);
+        }, OpenPick::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(55, PickChoice.class, (m, b) -> {
+            b.writeVarInt(m.id());
+            b.writeVarInt(m.index());
+        }, b -> new PickChoice(b.readVarInt(), b.readVarInt()), PickChoice::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(56, DelveHud.class, (m, b) -> {
+            b.writeBoolean(m.active());
+            b.writeUtf(m.theme());
+            b.writeUtf(m.room());
+            b.writeUtf(m.mutator());
+            for (int x : new int[]{m.floor(), m.floors(), m.fragments(), m.done(), m.quota(), m.fights(), m.foes(), m.boons(), m.curses()}) b.writeVarInt(x);
+            b.writeBoolean(m.open());
+            b.writeBoolean(m.fighting());
+        }, b -> {
+            boolean active = b.readBoolean();
+            String theme = b.readUtf(), room = b.readUtf(), mut = b.readUtf();
+            return new DelveHud(active, theme, room, mut, b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readBoolean());
+        }, DelveHud::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
             b.writeVarInt(m.action());
@@ -723,6 +776,36 @@ public final class CineNetwork {
     public record Watchers(int count) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.view.client.WatchedEye.set(count)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** One card of a Delve pick: a piece of gear, a relic or a boon. {@code tier} 0 common to 4 legendary (the colour and the sound), {@code text} what it does (a relic's or boon's; gear shows its own tooltip). */
+    public record PickCard(String kind, net.minecraft.world.item.ItemStack icon, String name, int color, int tier, String label, String text, java.util.List<String> tags, String note) {}
+
+    /** What a delve's HUD shows, top left: the room set, the floor, Fragments, how many fight rooms are cleared against the quota that opens the way, where the player is and what it holds. {@code active} false takes it down. */
+    public record DelveHud(boolean active, String theme, String room, String mutator, int floor, int floors, int fragments, int done, int quota, int fights, int foes, int boons, int curses, boolean open, boolean fighting) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ui.DelveHud.set(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** A Delve pick opens on the player's screen: three cards to take one of, a reroll ({@code reroll} Fragments, 0 none), a skip worth {@code skip} Fragments (-1 none). No cards: closes it. */
+    public record OpenPick(int id, String title, int wallet, int reroll, int skip, java.util.List<PickCard> cards) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ui.PickScreen.open(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Client to server: the card taken ({@code index} 0..), -1 the skip, -2 the reroll. */
+    public record PickChoice(int id, int index) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            var sender = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                if (sender != null) com.groid.cinematics.memory.delve.Delve.choose(sender, id, index);
+            });
             ctx.get().setPacketHandled(true);
         }
     }

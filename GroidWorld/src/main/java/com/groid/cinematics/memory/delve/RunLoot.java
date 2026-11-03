@@ -1,9 +1,9 @@
 package com.groid.cinematics.memory.delve;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,8 +28,8 @@ public final class RunLoot {
         }
     }
 
-    /** One choice: a piece of gear or a relic ({@code relic} set); {@code price} what it sells for. */
-    public record Card(ItemStack stack, @Nullable Boon relic, int price) {}
+    /** One choice: a piece of gear or a curio from the pack's accessory mods ({@code curio}: it is worn, not carried); {@code price} what gear sells for. */
+    public record Card(ItemStack stack, boolean curio, int price) {}
 
     /** The rarity index (into {@link #RARITY}) at {@code floor} (0 based): rises with the floor, a lucky quarter one step higher, never mythic; floor 1 tops at rare, later floors at epic. */
     public static int rarity(int floor, int bump, RandomSource r) {
@@ -50,32 +50,15 @@ public final class RunLoot {
         return PRICE[1];
     }
 
-    /** A relic the build can still take, drawn by rarity weight ({@code bump}: rarer ones likelier, as in a rare room); null when it has them all. */
-    @Nullable
-    public static Boon relic(Build b, int bump, RandomSource r) {
-        List<Boon> pool = new ArrayList<>();
-        for (Boon x : DelveData.relics()) if (b.stack(x) < x.max()) pool.add(x);
-        int total = 0;
-        for (Boon x : pool) total += relicWeight(x, bump);
-        if (total <= 0) return null;
-        int n = r.nextInt(total);
-        for (Boon x : pool) if ((n -= relicWeight(x, bump)) < 0) return x;
-        return null;
-    }
-
-    private static int relicWeight(Boon x, int bump) {
-        return bump > 0 && x.rarity() != Boon.Rarity.COMMON ? x.rarity().weight * 2 : x.rarity().weight;
-    }
-
-    /** The three cards of a pick: a weapon (a bow now and then), a piece of armour and a relic; fewer when a pool is empty. */
-    public static List<Card> pick(Source s, int floor, Build b, RandomSource r) {
+    /** The three cards of a pick: a weapon (a bow now and then), a piece of armour and a curio (an artifact or relic from the pack, worn in its own slot); fewer when a pool is empty. */
+    public static List<Card> pick(Source s, int floor, ServerPlayer p, RandomSource r) {
         List<Card> out = new ArrayList<>();
         ItemStack w = gear(r.nextInt(4) == 0 ? "ranged" : "melee", floor, s.bump, r);
-        if (!w.isEmpty()) out.add(new Card(w, null, priceOf(w)));
+        if (!w.isEmpty()) out.add(new Card(w, false, priceOf(w)));
         ItemStack a = gear("armor", floor, s.bump, r);
-        if (!a.isEmpty()) out.add(new Card(a, null, priceOf(a)));
-        Boon rel = relic(b, s.bump, r);
-        if (rel != null) out.add(new Card(DelveItems.rune("relic"), rel, 0));
+        if (!a.isEmpty()) out.add(new Card(a, false, priceOf(a)));
+        ItemStack c = CurioPool.roll(rarity(floor, s.bump, r), p, r);
+        if (!c.isEmpty()) out.add(new Card(c, true, 0));
         return out;
     }
 }

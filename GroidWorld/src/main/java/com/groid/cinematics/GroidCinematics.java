@@ -125,6 +125,7 @@ public final class GroidCinematics {
             net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.groid.cinematics.gear.weapon.client.WeaponClient.init(bus));
         }
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> bus.addListener(com.groid.cinematics.solo.client.SoloHud::register));
+        net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> bus.addListener(com.groid.cinematics.memory.client.ui.DelveHud::register));
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> bus.addListener(com.groid.cinematics.compat.legendary.obliterator.hunt.client.MarkHud::register));
         com.groid.cinematics.trophy.Trophies.init(bus);
         com.groid.cinematics.board.Boards.init(bus);
