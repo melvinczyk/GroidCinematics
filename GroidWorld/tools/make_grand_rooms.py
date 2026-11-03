@@ -1,4 +1,4 @@
-"""Grand rooms for the delve sets: a boss arena (61 wide, 30 high) and a grand hall for the elite fights (45 wide), after Archaion's arena.
+"""Grand halls for the delve sets' elite fights (45 wide, 24 high), after Archaion's arena. (The boss arenas are in make_boss_arenas.py.)
 
     python tools/make_grand_rooms.py [theme ...]        # copper frozen stone_labyrinth magnetic tomb toxic (default: all)
 
@@ -142,8 +142,8 @@ THEMES = {
 def build(theme):
     T = THEMES[theme]
     folder = theme + "/delve"
+    # the boss arenas are drawn one by one in make_boss_arenas.py
     arena = lambda v: hall(T["P"], 9100 + sum(map(ord, theme)), v, 61, T["tall"], dict(extras=T["extras"], band=T["band"], panel=T["panel"]))
-    K.build(folder, "grand_arena", arena, variants=1, max_open=0.95, min_reach=0.8, show=("flat",))
     grand = lambda v: hall(T["P"], 9300 + sum(map(ord, theme)), v, 45, 24, dict(extras=[], band=T["band"], panel=T["panel"]), arena=False)
     K.build(folder, "grand_hall", grand, variants=1, max_open=0.95, min_reach=0.8, show=("flat",))
 

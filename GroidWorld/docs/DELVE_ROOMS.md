@@ -142,3 +142,12 @@ Rooms are placed as the game places them (neighbour and shape updates on, so sta
 Saved files spell out default block properties (`waterlogged:false`), so a saved room's file differs in bytes, not in blocks.
 
 Test it: `./gradlew runClient -Pautoshot=roomtool -Proomset=<set> [-Proomname=a,b,c]`: places the set, edits three rooms (blocks on three layers, a stair state, a chest holding diamonds, a solid corner carved to air), saves, places the set again from the files, checks every edit with `execute if block|data` (`Test passed` in the log), restores the originals and clears. Verified 3 Nov 2026 on Copper (42 rooms) and Asterion (52): 18 of 18 checks each, no file left changed.
+
+## Boss arenas and grand halls
+
+Each set's boss room is drawn on its own in `tools/make_boss_arenas.py` (`<set>/delve/boss_arena.nbt`, the `boss_room` piece), 73 to 81 across, one block for the mass and one for
+the floor, every flight flush (`tools/stair_check.py` finds nothing): Copper's Heart Engine (round foundry, a crucible island in a lava moat under grate, a gallery 13 up with a
+bank of furnaces), Frozen's chapel (a cross-shaped nave, galleries down every arm), Stone Labyrinth's Throne of Duality (round, light west and dark east, two thrones), Magnetic's
+foundry (eight-sided, field-line rings, four coil towers), Tomb's Royal Burial (a three-tier ziggurat in a square colonnade), Toxic's Meltdown (a web of catwalks over a sump of acid).
+Archaion keeps its own arena and Asterion fights in the Minotaur's (MinotaurBout). Elite fights get a `grand_hall` (45 across, `tools/make_grand_rooms.py`). Not yet played through
+in a real floor-3 run.
