@@ -113,6 +113,7 @@ class Walk:
         if not (0 <= x < self.size[0] and 0 <= z < self.size[2] and 0 <= y < self.size[1]): return False
         under = (x, y - 1, z)
         if self.solid(p): return False
+        if "lava" in self.g.get(p, "") or "lava" in self.g.get(under, ""): return False        # nobody stands in or on lava: a pit of it is a hazard, not floor
         if self.solid((x, y + 1, z)) and not (self.low(under) and self.top_half((x, y + 1, z))): return False   # on a slab or step, a top-half block overhead leaves room
         if self.solid(under) and not self.tall(under): return True
         return self.climb(p) or self.climb(under) or self.fluid(p) or self.fluid(under)

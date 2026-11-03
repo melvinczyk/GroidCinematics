@@ -39,12 +39,13 @@ import java.util.function.BooleanSupplier;
 
 /**
  * A delve (docs/proposals/MEMORY_DUNGEONS.md §13): three floors of authored rooms, roamed freely. A fight room bars its doorways when you walk in and opens them
- * when its last foe falls; quiet rooms (shrine, altar, rest, treasure) wait for you. When every fight room on a floor is cleared the way to its guardian opens;
+ * when its last foe falls; quiet rooms (shrine, altar, rest, treasure) wait for you. When a quota of the floor's fight rooms is cleared (the rest are optional) the way to its guardian opens;
  * beat it, take a boon, choose the way down. The last floor ends in a boss. {@link MemoryRealm} owns the run (journal, plot, time limit) and calls {@link #tick}
  * until it answers {@link Result#WON} or {@link Result#LOST}.
  */
 public final class Delve {
-    public enum Result { WON, LOST }
+    /** BROKEN: the run could not go on through no fault of the player (an error, a boss that could not be made): the orb is given back. */
+    public enum Result { WON, LOST, BROKEN }
 
     private enum State { ROAM, FIGHT, BOSS }
 
@@ -70,6 +71,8 @@ public final class Delve {
     private final Map<Integer, List<Entity>> signs = new HashMap<>();
 
     private int floorNo, clearedHere, fragments, age, hold, wait, rerolls, pedCooldown, groups;
+    private boolean broken;                      // the boss could not be made: the run is called off
+    private boolean gateOpen;                    // this floor's way to the guardian has been opened
     private State state = State.ROAM;
     private Plan.Route route = Plan.FIRST;
     private Floor floor;
@@ -107,6 +110,16 @@ public final class Delve {
         return build;
     }
 
+    /** True when at least one room set can be built (its mods are loaded): an orb may roll a delve. */
+    public static boolean available() {
+        return !DelveData.themes().isEmpty();
+    }
+
+    /** The set this run roams (the dev tools put one room of it in alone). */
+    public Theme theme() {
+        return theme;
+    }
+
     // ---- starting and ending ----
 
     /** Builds the first floor and puts {@code p} at its entrance. */
@@ -136,6 +149,7 @@ public final class Delve {
         if (floor == null) throw new IllegalStateException("the floor could not be laid out");
         plan();
         clearedHere = 0;
+        gateOpen = false;
         fighting = null;
         state = State.ROAM;
         floor.gate(false);
@@ -193,7 +207,7 @@ public final class Delve {
             return step(p);
         } catch (RuntimeException e) {
             GroidCinematics.LOG.error("[delve] the run broke", e);
-            return Result.LOST;
+            return Result.BROKEN;
         }
     }
 
@@ -219,12 +233,13 @@ public final class Delve {
             }
             case FIGHT -> fight(p);
             case BOSS -> {
+                if (broken) return Result.BROKEN;
                 if (minotaur && boss == null) {                                                 // the arena is built and the player in: the Minotaur wakes a moment later
                     if (--minotaurWake > 0) break;
                     bossRef = MinotaurBout.wake(level, p);
                     if (bossRef == null) {
-                        GroidCinematics.LOG.warn("[delve] the Minotaur could not be woken; the delve ends in a win");
-                        return Result.WON;
+                        GroidCinematics.LOG.warn("[delve] the Minotaur could not be woken; the run is called off and the orb given back");
+                        return Result.BROKEN;
                     }
                     boss = bossRef.getUUID();
                 }
@@ -329,8 +344,8 @@ public final class Delve {
             id = trial == null ? null : MemoryRealm.spawn(level, c.center, trial, unquiet);
         }
         if (id == null) {
-            GroidCinematics.LOG.warn("[delve] no boss could be made for {}; the delve ends in a win", tier.id);
-            bossGone = 40;
+            GroidCinematics.LOG.warn("[delve] no boss could be made for {}; the run is called off and the orb given back", tier.id);
+            broken = true;
         }
         boss = id;
         state = State.BOSS;
@@ -429,13 +444,31 @@ public final class Delve {
         checkFloor(p);
     }
 
-    /** Every fight room cleared: the way to the guardian opens. */
+    /** The fight rooms of the floor (not the guardian or the boss) and how many of them are cleared. */
+    private int[] fightRooms() {
+        int fights = 0, done = 0;
+        for (Floor.Chamber c : floor.rooms)
+            if (c.kind.fights && c.kind != RoomKind.GUARDIAN && c.kind != RoomKind.BOSS) {
+                fights++;
+                if (c.cleared) done++;
+            }
+        return new int[]{fights, done};
+    }
+
+    /** How many fight rooms open the way on: about three in five, never fewer than two. The rest are optional, for their rewards. */
+    private int quota() {
+        int fights = fightRooms()[0];
+        return Math.min(fights, Math.max(2, (int) Math.ceil(fights * 0.6)));
+    }
+
+    /** Enough fight rooms cleared (the quota): the way to the guardian opens. */
     private void checkFloor(ServerPlayer p) {
-        for (Floor.Chamber c : floor.rooms) if (c.kind.fights && c.kind != RoomKind.GUARDIAN && c.kind != RoomKind.BOSS && !c.cleared) return;
-        if (floor.rooms.get(1).visited) return;
+        if (gateOpen || floor.rooms.get(1).visited) return;
+        if (fightRooms()[1] < quota()) return;
+        gateOpen = true;
         floor.gate(true);
         level.playSound(null, floor.rooms.get(0).center, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 0.5f, 1.2f);
-        say(p, "The keep is quiet. The way to the " + (floor.rooms.get(1).kind == RoomKind.BOSS ? "end" : "guardian") + " opens at the entrance.", false);
+        say(p, "Enough is quiet. The way to the " + (floor.rooms.get(1).kind == RoomKind.BOSS ? "end" : "guardian") + " opens at the entrance. The other rooms are yours to take or leave.", false);
     }
 
     /** After the guardian's boon: the ways down, on pedestals in its room. */
@@ -669,13 +702,9 @@ public final class Delve {
     }
 
     private void hud(ServerPlayer p) {
-        int fights = 0, done = 0;
-        for (Floor.Chamber c : floor.rooms)
-            if (c.kind.fights && c.kind != RoomKind.GUARDIAN && c.kind != RoomKind.BOSS) {
-                fights++;
-                if (c.cleared) done++;
-            }
-        p.displayClientMessage(Component.literal(theme.name() + "  Floor " + (floorNo + 1) + "/" + Plan.FLOORS + "  Rooms " + done + "/" + fights + "  Fragments " + fragments
+        int[] f = fightRooms();
+        String rooms = gateOpen ? "Rooms " + f[1] + "/" + f[0] + " (way open)" : "Rooms " + f[1] + "/" + quota() + " to open (" + f[0] + " here)";
+        p.displayClientMessage(Component.literal(theme.name() + "  Floor " + (floorNo + 1) + "/" + Plan.FLOORS + "  " + rooms + "  Fragments " + fragments
                 + (build.curses.isEmpty() ? "" : "  Curses " + build.curses.size()) + (mobs.isEmpty() ? "" : "  Foes " + mobs.size())), true);
     }
 

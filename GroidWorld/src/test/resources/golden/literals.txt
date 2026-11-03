@@ -1,14 +1,16 @@
-622	
+627	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-698	 
-15	  
+711	 
+16	  
 4	   
 1	    
+1	      
 1	          
 1	      %-58s %8.2f -> %8.2f  (x%s, %d/%d hits, %.2f x attack)  [%s]
 1	      (it landed no blows: out of reach, or its moves need a script of ours)
+1	      (no baseline kept to compare with)
 1	   %-48s %8.2f   = %.3f x attack   [HARDCODED: never reads the attribute]
 1	   %-60s %9.2f  expected %9.2f  [%s]
 1	   (a probe failed: 
@@ -25,6 +27,7 @@
 1	   health %.0f  armor %.1f  toughness %.1f  %s
 1	   •   
 1	  '
+1	  (SOURCE FILE MISSING)
 1	  (not addressed: it would ignore this without 'wisp')
 1	  (the datapack has no entry for it)
 12	  ->  
@@ -39,7 +42,6 @@
 1	  Foes 
 1	  Fragments 
 2	  GOT 
-1	  Rooms 
 2	  [
 1	  [remove]
 1	  \\u00d7
@@ -47,6 +49,7 @@
 1	  level 
 1	  lived 
 1	  maxhp %.0f hp %.0f resistance %s
+1	  modified  
 5	  ok   
 1	  phase1=
 1	  phase2=
@@ -63,7 +66,7 @@
 1	 %s scale %s at %s;
 1	 %s=(%.1f %.1f %.1f)
 2	 '
-27	 (
+28	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
@@ -132,6 +135,7 @@
 1	 (song 
 1	 (the Calling is not enabled: it is switched off, or GeckoLib is missing).
 1	 (the best)
+1	 (way open)
 2	 * 
 1	 +
 1	 + 
@@ -152,7 +156,7 @@
 1	 -60 0.5 -90 12
 1	 -60 3 
 1	 -96 
-10	 -> 
+11	 -> 
 1	 -> makes 
 1	 -> player 
 1	 -> success=
@@ -213,6 +217,7 @@
 1	 It's a curse. Don't.
 1	 It's far longer than it was, because you've treated me badly.
 1	 It's longer than usual: I'm not feeling very generous with you.
+1	 Items[{id:\\"minecraft:diamond\\",Count:3b}] run say Test passed
 1	 Last of Deepslate (feeding one an Echo Shard wakes it too).
 1	 MB from Maven Central and Hugging Face (open licences)
 1	 MB from Maven Central and alphacephei.com (Apache-2.0). It runs in the background.
@@ -269,6 +274,7 @@
 1	 and I'll stop asking for a while.
 1	 and more
 1	 and others
+1	 and placed it again.
 1	 anim 
 1	 any time.)
 1	 are down yet. Everyone starts somewhere.
@@ -321,10 +327,12 @@
 1	 changed, 
 1	 chat, 
 1	 chest
+1	 chest holds 3 diamonds
 1	 chest or shulker box
 1	 chests or shulker boxes
 1	 cleared 
 1	 coming|(?:any|got any) (?:armies|hosts|camps) (?:near|nearby|around)(?: me| here)?)$
+1	 corner is solid before the edit
 1	 could not rise here.
 1	 count 
 1	 crystals 
@@ -362,6 +370,7 @@
 2	 facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
 1	 facing ~ ~22 ~
 1	 facing ~ ~30 ~
+1	 failed. Backups in 
 1	 falls. Good fight.
 3	 feet
 1	 fell
@@ -410,6 +419,7 @@
 2	 heart
 1	 hearts)
 2	 here
+1	 here)
 1	 hounds slain, began at tick 
 2	 hour
 1	 hour ago
@@ -463,6 +473,7 @@
 2	 items.
 1	 itself adds nothing to it.
 1	 itself gives 
+1	 jigsaws placed, 
 1	 keeps an eye on you. Good. Two eyes, plus my glow.
 1	 killed 
 1	 kills
@@ -487,6 +498,7 @@
 1	 middle 
 1	 min ago
 10	 minecraft:air
+1	 minecraft:air run say Test passed
 3	 minecraft:ancient_debris
 4	 minecraft:basalt
 1	 minecraft:bedrock
@@ -527,7 +539,8 @@
 2	 mode
 1	 model (
 1	 model loaded).
-12	 more
+1	 modified (unsaved), 
+13	 more
 1	 more host
 1	 more kinds
 1	 more thing
@@ -550,8 +563,9 @@
 1	 next.
 2	 noai 
 1	 not beat
+1	 now): add force if that is meant
 1	 null mobs from this dimension.
-17	 of 
+19	 of 
 1	 of 36.
 2	 of 6)
 1	 of his within 40 blocks.
@@ -574,7 +588,8 @@
 1	 ones: 
 1	 online, none near you.
 1	 online. Near you: 
-1	 opens at the entrance.
+1	 opens at the entrance. The other rooms are yours to take or leave.
+1	 orig
 2	 other
 1	 other chest
 1	 other creatures
@@ -589,6 +604,8 @@
 1	 pieces
 1	 place, 
 1	 placed
+1	 placed 
+1	 placed untouched, 
 1	 places in my head. Say 'forget <name>' first.
 1	 player(s) seen.
 1	 points
@@ -614,9 +631,15 @@
 2	 rises.
 1	 room 
 1	 rooms
+1	 rooms from 
+1	 rooms have edits that are not saved. Save them (rooms save 
+1	 rooms have unsaved edits; save them or clear with force.
+1	 rooms).
+1	 rooms: 
 1	 rotated 0 0 run groid helvar opening enforcer here
 1	 rotated 180 0 run groid helvar opening paladin here
 1	 ruin at 
+1	 run say Test passed
 3	 run tp @s 
 1	 run tp @s ^ ^-13 ^14 facing entity 
 2	 run tp @s ~
@@ -635,6 +658,8 @@
 1	 s, heat every 
 1	 s, hound every 
 1	 s, regard required 
+1	 saved, 
+1	 saved.
 1	 says: 
 1	 sealed=
 2	 second
@@ -643,6 +668,10 @@
 1	 seconds.
 1	 seconds. I'm still memorising the last one.
 1	 self-resetting boss(es)
+1	 showcase (
+2	 showcase is recorded.
+3	 showcase is recorded: run rooms place 
+3	 showcase.
 1	 size 
 1	 slain 
 1	 slot
@@ -679,11 +708,13 @@
 1	 to get 
 1	 to go
 1	 to go 
+1	 to open (
 1	 to this percent of the wearer's real hit (-1: as written). Press Set all.
 1	 too (both full)
 1	 took 
 1	 topic, 
 1	 tracked; 
+1	 unchanged, 
 1	 units, throne at 
 1	 up.
 2	 uses left.
@@ -705,6 +736,7 @@
 1	 would sort that out.
 1	 x
 1	 x 
+1	 yet: it has not been saved.
 1	 {ForgeData:{GroidCineWoken:1b}}
 1	 {NoAI:1b,Rotation:[180f,0f]}
 2	 {Tags:[\\"groid_trial_mob\\"]}
@@ -762,6 +794,7 @@
 1	%.5f
 8	%02d
 1	%02d:%02d:%03d
+1	%02x
 2	%03d
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
 1	%d
@@ -779,11 +812,13 @@
 31	'
 1	' 
 1	' (its mod is missing).
+1	' (looked in 
 2	' (try /groid moves list)
 1	' -> 
 1	' : '
 1	' any time.
 1	' in manual test mode.
+3	' in the 
 1	' in this pack
 1	' is not allowed for 
 2	' is not registered
@@ -948,7 +983,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-59	)
+60	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -961,7 +996,8 @@
 1	))(?![\\\\p{L}\\\\p{N}_])
 1	))|(?<item>
 1	), and self-resetting bosses are watched
-5	).
+1	), or place again with force to throw them away.
+6	).
 1	). On a Mac: System Settings > Privacy & Security > Microphone > allow Terminal (or your IDE), then run this again. Also check the input device in Sound settings.\\n
 1	). Run again with: --setup turbo
 1	). Say 'wisp, ...' in chat.
@@ -984,7 +1020,7 @@
 1	*turns away*
 10	+
 1	+-*/^
-13	,
+14	,
 87	, 
 1	, Paladin third (untouched) 
 2	, about 
@@ -1041,6 +1077,7 @@
 1	, shell 
 4	, spectator 
 1	, start=
+1	, starting at 
 1	, state 
 1	, surfaces=
 1	, the Hunt is on
@@ -1053,6 +1090,7 @@
 1	, up 
 1	, veiled
 1	, viewed on this client 
+1	, which is not loaded.
 1	, who looks real.
 1	, with 
 1	, world 
@@ -1088,7 +1126,7 @@
 1	-14.5 -60 0.5
 2	-48
 1	-8
-155	.
+161	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1121,6 +1159,7 @@
 1	. Nine to a block.
 1	. Pick one of those.
 1	. Read as words: 
+1	. Saving will not work.
 1	. Say 'turn red' and I will. Right now I'm 
 1	. Say 'undo' within five minutes to take it back.
 1	. Something that glows? A flower? A cookie?
@@ -1143,6 +1182,7 @@
 1	.*lvl:[1-9].*
 6	..
 6	...
+1	... 
 1	...Fine. Sorry would help, by the way.
 1	...Fine. Thank you. Don't do it again.
 1	...I'm here. For now.
@@ -1198,8 +1238,10 @@
 2	.idle
 1	.ingredients
 2	.jar
-2	.json
-3	.nbt
+5	.json
+11	.nbt
+1	.nbt from 
+2	.orig.nbt
 1	.part
 4	.passive
 1	.pdb
@@ -1209,13 +1251,13 @@
 2	.sub
 1	.switch
 2	.third
-1	.tmp
+2	.tmp
 1	.txt
 2	.ultimate
 1	.walk
 1	.wav
 1	.zip
-26	/
+27	/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Nether Attributes.zip
@@ -1245,6 +1287,7 @@
 1	/assets/groidcinematics/wisp_whispers.txt
 1	/data/groidcinematics/memory/
 1	/data/groidcinematics/memory/delve/
+1	/delve/
 1	/fights.json, stats.json)
 1	/filling.png
 1	/groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene (tab completes the rest)
@@ -1260,6 +1303,7 @@
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
 33	0
+2	0 5 0
 1	0 dawn, 6000 noon, 12000 dusk, 18000 midnight.
 1	0 disables it.
 1	0 gear: a torch and chalk, nothing else (
@@ -1394,6 +1438,7 @@
 1	3s
 1	3volley
 5	4
+1	4 9 10
 1	4 per second. Vanilla fire is 1 per second.
 1	40 ticks later (both should be full)
 1	41
@@ -1403,6 +1448,8 @@
 1	4leap
 1	4supernova
 8	5
+1	5 1 5
+1	5 9 5
 2	50
 1	5000
 1	54
@@ -1466,6 +1513,8 @@
 1	7storm
 1	7x4
 3	8
+1	8 4 7
+2	8 8 7
 1	8 degrees at speed 1.4 is roughly a 10 block radius.
 1	8.0
 1	8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40
@@ -1481,7 +1530,7 @@
 1	9sweep_mad
 1	9x5
 23	:
-27	: 
+32	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1527,6 +1576,7 @@
 1	: unknown material sampler 
 1	: unknown resource 
 1	: want 16 kHz mono 16-bit
+1	:air
 1	:entity.immortal.
 3	:entity.nameless_guardian.accumulating
 3	:entity.nameless_guardian.creak
@@ -2054,6 +2104,7 @@
 1	Can't complain. I'm a light; the bar is low.
 1	Cancelled all 
 1	Cancelled. No more timers.
+1	Cannot list the rooms of 
 1	Cannot load model collider 
 1	Caps a boss that is not listed yet. Type part of a mob's name or id and pick it from the list that opens under the box (every mob in the pack is searchable), then press Add. It starts at 1000 per hit and 1000 per second, and shows up below to change. No jar change is needed.
 1	Caps the damage a ~100 segment worm multiplies from one area attack, and caps
@@ -2070,6 +2121,7 @@
 3	Cause
 1	Chance a far-out chest also holds an orb of its dimension's tier.
 1	Chance an Apotheosis boss of Mythic rarity drops its dimension's orb (killed by a player).
+1	Chance an orb opens a Delve (a floor-by-floor dungeon run); the rest is split between the Labyrinth and a boss room by labyrinthChance. Needs at least one Delve room set with its mods loaded.
 1	Chance an orb opens the Labyrinth (the maze and the hunter) rather than a boss room.
 1	Chance any orb that drops is the Unquiet version (a harder memory with a richer reward).
 1	Chance each attempt heals him, 0 to 1.
@@ -2088,7 +2140,9 @@
 1	Clear skies for a good long while.
 1	Clear, as far as I can feel.
 1	Cleared all Abyssal Corrupter cooldowns.
+1	Cleared the 
 1	Cleared the nasty stuff and patched you up. Please be careful.
+1	Cleared, but could not delete the record: 
 1	Clears throat. %s, as best I can:
 1	Click me if you want me to stay. Sneak-click and I'll only come when it's urgent.
 1	Click to declare it junk
@@ -2359,6 +2413,7 @@
 1	Ender Dragon   NEW RECORD
 1	Ender Dragon. Set false to accept only the vanilla dragon and the list
 1	EndorahBindingTag
+1	Enough is quiet. The way to the 
 1	Enough. I'm gone. You know where the 'sorry' is.
 1	Enter, clicking away or closing applies a change at once (damage caps as you type); the server saves it
 4	EntityHIT
@@ -2402,6 +2457,8 @@
 1	Eyes on. I've put a glow on the nearest one.
 8	F
 12	FAIL
+1	FAILED
+1	FAILED     
 6	FAV
 1	FEATHER
 1	FETCH/GIFT
@@ -3870,7 +3927,7 @@
 3	NOTHING
 1	NULL OR INVALID PATH
 1	NW
-7	Name
+9	Name
 1	Name it: 'put my iron away'.
 1	Nameless Guardian
 1	Nameless Guardian armor
@@ -3920,7 +3977,7 @@
 1	Night night. I'll keep the creepers company.
 1	Night. %s until the sun's back.
 2	No
-1	No 
+7	No 
 1	No Abyssal Corrupter found nearby.
 1	No Acropolis within 100 chunks
 1	No Alpha hunts you.
@@ -3997,10 +4054,12 @@
 1	No recipe for 
 2	No records yet
 1	No respawner block entity at 
+3	No room '
 1	No room for a Seeker Drone (or GeckoLib is missing).
 1	No room for a Watcher.
 1	No room to rise nearby.
 1	No room. At all. I'd carry something, but I'm a light.
+1	No rooms found for '
 1	No seal stands.
 1	No skills registered.
 1	No sleep. I just dim a little. Don't tell anyone.
@@ -4061,6 +4120,7 @@
 1	Not on my watch. Take this.
 1	Not on or off
 1	Not one hit taken. I'm a little in awe. And a little suspicious.
+1	Not placed: 
 1	Not so fast. Give me 
 1	Not sure what you mean. 'Wisp, help' lists what I know.
 1	Not that. It'd notice me. Ask me about something smaller.
@@ -4352,7 +4412,9 @@
 1	Pipeline state
 1	Pixels around the crosshair kept clear of the radar trace. 0 turns it off.
 1	Place the candle first.
+1	Placed 
 1	Placed the 
+1	Placed, but could not record the rooms: 
 1	Places
 1	Plains. Flat, quiet, and nowhere to hide.
 2	Planted
@@ -4386,6 +4448,7 @@
 2	PreviousThundering
 1	Primary move
 1	Primitive index
+2	Properties
 1	Protection levels of yours he ignores, counted the way vanilla counts them.
 1	Prototype or not, it hits hard.
 1	Psi
@@ -4461,8 +4524,10 @@
 1	Rest
 1	Rest in pieces.
 1	Rest\\nHeal 60%, lift a curse
+1	Restore failed: 
 2	RestoreDaylightCycle
 2	RestoreWeatherCycle
+1	Restored 
 1	Restriction
 3	Retiring
 3	Reward
@@ -4497,6 +4562,7 @@
 5	RoaringKnightGuardEffectEnd
 1	RoaringKnightWasFullSet
 4	Rolling Blunder Attack
+2	Rooms 
 1	Rough one, huh?
 1	Rough. Want to talk about it? I'm a light, I'm a great listener.
 1	Royal Cleave
@@ -4521,6 +4587,7 @@
 1	SEEN IN ONE PASS ONLY
 1	SELF
 1	SENTENCE
+1	SHA-1
 1	SHALL NOT
 1	SILENCE/NEVER
 1	SLAIN ............ ENDER DRAGON
@@ -4557,6 +4624,7 @@
 1	Sandworm helm
 1	Save it. I'm still admiring the other one.
 4	Saved
+1	Saved, but could not update the record: 
 1	Say 
 1	Say 'wisp' if you need me.
 1	Say 'wisp, help' for the short tour.
@@ -5159,7 +5227,6 @@
 1	The hunted player's screen shakes and the world goes dark with ash and soul-light for a few seconds when a Pale Rider is sent (and, lighter, when it roars). Off: no screen effect.
 1	The invulnerability window: once the boss has lost Max per window health, further blows do nothing until the window has passed (a rolling window, so it works like a damage-per-time counter). Off: only the per-hit cap applies.
 1	The jailer is dead. The Obliterator will be looking for us now.
-1	The keep is quiet. The way to the 
 1	The labyrinth opens onto its heart. Something vast is coming.
 1	The land is released
 1	The light you want isn't on right now.
@@ -5171,6 +5238,7 @@
 1	The memories are all taken. Try again in a moment.
 1	The memories do not stir.
 1	The memory breaks.
+1	The memory could not be held. Your orb is returned.
 1	The memory fades.
 1	The memory fades. Time ran out.
 1	The memory gives its due.
@@ -5201,6 +5269,7 @@
 1	The room mends you.
 1	The second. I'm not heartless. I'm just light.
 1	The settings screen is for a player
+1	The showcase is in dimension 
 1	The sky goes dark with ash and the ground shakes when it's sent. The dark lifts again. It brings more hounds, and it's frenzied sooner.
 1	The sky he arrives under. THUNDER also darkens it.
 1	The sky just went dark. That's him: the Pale Rider. It's coming for you, and only you.
@@ -5315,6 +5384,7 @@
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
 1	Trading? Keep them safe. His host loves a village.
+1	TransferCooldown
 1	Treasure
 5	Tremorzilla
 1	Tremorzilla armor (charred)
@@ -5344,6 +5414,7 @@
 4	U
 1	UNKNOWN
 1	UNMEASURED
+1	UNWIRED
 2	UUID
 1	Ultimate move
 1	Ultra phase (half health); the Kaiju Rises (it joining the world), Ultra, and the Kaiju Falls (death).
@@ -5769,6 +5840,7 @@
 1	Zeta
 1	Zombies never say sorry. Have you noticed?
 2	Zone
+1	[
 1	[%.1f s of audio, %.1f s to read] nothing it could read%n
 1	[%.1f s of audio, %.1f s to read]%n  heard : %s%n  fixed : %s%n  wisp  : %s%s%n%n
 1	[%.1f s of audio] ignored: not speech (%s)%n%n
@@ -6153,11 +6225,11 @@
 1	[death] {} (maxHealth {}, armour {}, toughness {}) at {} {} {} {}: {}; blow {}; health before {}; msg '{}' [{}]; killer {}; direct {}; holding {}; attack {}
 1	[delve] cannot read {}
 1	[delve] floor {} of {}: {} rooms ({})
-1	[delve] no boss could be made for {}; the delve ends in a win
+1	[delve] no boss could be made for {}; the run is called off and the orb given back
 1	[delve] room {} ({}) has nowhere to stand
 1	[delve] room {} has no template {}
 1	[delve] room {}: variant {} is missing or does not match it
-1	[delve] the Minotaur could not be woken; the delve ends in a win
+1	[delve] the Minotaur could not be woken; the run is called off and the orb given back
 1	[delve] the Minotaur is gone ({})
 1	[delve] the run broke
 1	[delve] {} was not added
@@ -6234,6 +6306,10 @@
 1	[refshots] {} {}x{}x{} floor at {}
 1	[refshots] {}: {}
 1	[resettest] {}
+1	[rooms] cannot keep the baseline of {}: {}
+1	[rooms] cannot read {}
+1	[roomtool] {} placed again at {}
+1	[roomtool] {} placed at {}
 1	[rotation=8
 1	[says] 
 1	[sealtest] shot at x={} player={} 
@@ -6279,6 +6355,7 @@
 1	\\"twilightforest:naga\\":[{\\"time\\":\\"
 3	\\\\.
 1	\\\\.$
+1	\\\\.\\\\d{8}-\\\\d{6}\\\\.nbt
 1	\\\\[[^\\\\]]*\\\\]|\\\\([^)]*\\\\)|\\\\*[^*]*\\\\*|♪[^♪]*♪?
 1	\\\\b(?:in|for|after)\\\\s+(an?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|forty five|sixty|\\\\d+(?:\\\\.\\\\d+)?)\\\\s*(seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|ingame days?|minecraft days?)\\\\b
 1	\\\\b(?:it|that|them|they|those|this|him|her)\\\\b
@@ -6339,7 +6416,7 @@
 1	\\u03a9
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
 1	\\ue001
-9	]
+10	]
 1	] 4 -60 12 180 0
 1	] angle, /view stop
 1	],
@@ -6679,7 +6756,7 @@
 2	aim
 3	aim_at
 1	aint
-1	air
+4	air
 2	airCutActive
 1	airCutNextIsFirstAnim
 2	airCutTimer
@@ -7157,7 +7234,7 @@
 2	asshole
 2	assists
 1	assume
-2	asterion
+3	asterion
 1	asterion/
 1	asterion:minotaur
 1	asterion:minotaur_axe
@@ -7400,6 +7477,8 @@
 1	background
 3	backhand
 1	backstory
+1	backup
+3	backups
 4	backwards
 3	backwards_to_idle
 1	backwards_to_lightning_throw
@@ -7467,6 +7546,7 @@
 1	base_attack_damage
 1	base_attack_speed
 1	based
+1	baseline
 2	bases
 8	bash
 1	basic
@@ -7720,7 +7800,7 @@
 8	block_factorys_bosses:underworld_knight
 1	blockedEffects
 1	blocking
-9	blocks
+12	blocks
 1	blocks drop themselves, not what's in them.
 2	blood_lord
 1	blood_tyrant
@@ -7767,7 +7847,7 @@
 3	boros_breath
 2	boros_volley
 1	bos
-64	boss
+65	boss
 1	boss progress
 1	boss:
 2	bossAt
@@ -8393,7 +8473,7 @@
 1	clean/
 1	cleanse
 8	cleanup
-8	clear
+9	clear
 20	clear @s
 2	clear @s minecraft:diamond 0
 1	clear off
@@ -8521,6 +8601,7 @@
 1	coopScaling
 2	coordinates
 1	coords
+1	copper
 1	copy
 1	coral_golem
 1	coralssus
@@ -8854,10 +8935,12 @@
 1	deliver's
 1	delivery
 1	delivr
-8	delve
+12	delve
 1	delve:
 1	delve:mob:
+1	delveChance
 1	delve_%02d.png
+1	delve_rooms
 3	delveboss
 1	delver
 3	dem
@@ -9538,7 +9621,7 @@
 1	entity/minotaur_eyes_rage
 1	entityBasedHpDamage
 1	entityId
-1	entrance
+2	entrance
 1	entranceDarknessStrength
 1	entranceInvulnerableTicks
 2	entries
@@ -9617,6 +9700,8 @@
 1	execute at @e[type=minecraft:ender_dragon,limit=1] run tp @s ~ ~ ~ 0 0
 1	execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] eyes
 1	execute at @s run tp @s ~ ~ ~ facing entity @e[type=minecraft:ender_dragon,limit=1] feet
+1	execute if block 
+1	execute if data block 
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
 3	execute in minecraft:overworld positioned 
@@ -9666,6 +9751,7 @@
 1	execute positioned ~ ~ ~8 run groid null summon whettled 3
 1	execute positioned ~ ~ ~8 run groid null summon winged 3
 1	execute positioned ~ ~2 ~8 run groid archaion summon grimoray
+1	execute unless block 
 1	exist are ignored, so entries for other overhauls are harmless. The
 2	exit
 1	exitt
@@ -9966,6 +10052,7 @@
 1	for me
 2	for now
 1	for phase 2. At 1.0 that is 500 per phase, 1000 over the whole fight.
+4	force
 14	forceload add 
 1	forceload add %d %d %d %d
 1	forceload add -128 -128 127 127
@@ -10118,8 +10205,10 @@
 1	garrison
 5	gate
 1	gate_
+1	gate_hall,threshing_floor,bull_gate
 3	gated
 1	gatehouse
+1	gatehouse,crucible,gear_hall
 2	gates
 6	gather
 1	gatherin
@@ -10371,6 +10460,7 @@
 1	got my back
 1	got my back bro
 1	gotcha
+1	goto
 1	gotta
 1	gotta go
 1	gotta run
@@ -10484,6 +10574,11 @@
 1	groid dagon move 
 1	groid dagon topple
 1	groid dawn
+1	groid delve clear 
+2	groid delve place 
+1	groid delve restore 
+2	groid delve save 
+4	groid delve status 
 1	groid devourer summon
 4	groid dragon begin
 4	groid dragon clip 
@@ -10674,6 +10769,7 @@
 1	groid.audit.packs
 3	groid.damageaudit
 1	groid.memory
+1	groid.rooms.root
 2	groid.whisper.threads
 2	groidKaizoAnimation
 3	groidKaizoAnimationAttack
@@ -10742,6 +10838,8 @@
 1	groidcine.noghost
 1	groidcine.reflit
 1	groidcine.refrooms
+1	groidcine.roomname
+1	groidcine.roomset
 1	groidcine.wisptrace
 1	groidcine_actor
 1	groidcine_autoreset
@@ -10903,7 +11001,7 @@
 1	guard_charred
 1	guard_knight
 2	guarded
-7	guardian
+8	guardian
 3	guardian_dive
 1	guardian_of_hell
 1	guarding
@@ -11645,7 +11743,7 @@
 2	iam
 1	ice_cream
 1	icecream
-27	id
+28	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -11934,8 +12032,10 @@
 2	its
 1	its been forever
 1	its dark
+1	its doorways changed (
 1	its pitch black
 1	its so dark
+1	its source file is gone: 
 1	its too dark
 1	it|that|this|him|her|them|those|these|that thing|this thing|that guy|this guy|that one|this one|the boss|that boss|this boss|that mob|this mob|he|she|they
 2	jackass
@@ -12959,7 +13059,7 @@
 5	mine
 35	minecraft
 3	minecraft:
-7	minecraft:air
+9	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
 4	minecraft:ambient.basalt_deltas.loop
 8	minecraft:ambient.basalt_deltas.mood
@@ -13049,6 +13149,7 @@
 1	minecraft:block.water.ambient
 1	minecraft:boss_event_progress
 1	minecraft:boss_overlay
+1	minecraft:chest[facing=north]{Items:[{Slot:0b,id:\\"minecraft:diamond\\",Count:3b}]}
 1	minecraft:chests/simple_dungeon
 1	minecraft:elder_guardian
 1	minecraft:empty
@@ -13151,6 +13252,8 @@
 5	minecraft:glitter_
 6	minecraft:glitter_4
 7	minecraft:glow
+2	minecraft:gold_block
+1	minecraft:hopper
 6	minecraft:husk
 1	minecraft:interaction
 1	minecraft:iron_block
@@ -13177,13 +13280,17 @@
 2	minecraft:item.trident.throw
 2	minecraft:item.trident.thunder
 1	minecraft:item_display
+2	minecraft:jigsaw
 3	minecraft:large_smoke
 14	minecraft:lava
 1	minecraft:mob_spawner
 1	minecraft:nautilus
+2	minecraft:oak_stairs[facing=east,half=top]
 5	minecraft:overworld
 27	minecraft:particle.soul_escape
 2	minecraft:ravager
+2	minecraft:redstone_block
+2	minecraft:sea_lantern
 6	minecraft:skeleton
 5	minecraft:soul
 12	minecraft:soul_
@@ -13482,6 +13589,7 @@
 1	nauseous
 1	naw
 1	nay
+4	nbt
 1	nd
 6	near
 1	near by
@@ -13936,7 +14044,9 @@
 2	organise
 2	organize
 1	organized
+1	orig
 4	origin
+1	original
 12	orion
 5	os.arch
 6	os.name
@@ -14089,7 +14199,7 @@
 2	pale_soul_rider
 1	pale_soul_rider_knight
 3	palerider
-2	palette
+4	palette
 2	palml
 2	palmr
 1	panorama_
@@ -14244,7 +14354,7 @@
 1	pivot
 2	pix
 1	pk
-10	place
+11	place
 1	place structure cataclysm:acropolis 
 1	place structure cataclysm:cursed_pyramid 
 1	place structure cataclysm:frosted_prison 
@@ -14325,7 +14435,7 @@
 4	portednew
 2	portedshow
 1	portion
-8	pos
+9	pos
 2	posX
 2	posY
 2	posZ
@@ -14523,6 +14633,7 @@
 1	reactivate
 1	reactiveSkyIntensity
 4	read
+1	read-back did not match what was written; the file was left alone
 1	ready
 1	ready (
 1	ready for battle
@@ -14696,6 +14807,7 @@
 3	restock
 1	restock me
 1	restock my
+1	restore
 3	resume
 1	resume's
 1	resumé
@@ -14889,8 +15001,10 @@
 1	roll
 6	rolledDay
 1	roof_collapse
+7	room
 1	room 
-1	rooms
+2	rooms
+3	roomtool
 56	root
 2	root2
 4	root_skeleton
@@ -14994,7 +15108,7 @@
 3	sandworm_spit
 2	saturation
 1	savage_druid
-3	save
+4	save
 1	save here
 1	save me
 1	save this
@@ -15002,6 +15116,7 @@
 1	save this place
 1	save this spot
 1	saved
+1	saved      
 1	saved me
 1	saved places
 1	saved spots
@@ -15013,6 +15128,7 @@
 1	saved_what
 1	saving
 5	say
+3	say CHECK 
 1	say cheese
 1	say my name
 1	say something
@@ -15130,7 +15246,7 @@
 2	server
 2	server_scripts
 1	servus_colossus
-4	set
+7	set
 1	set a timer
 1	set a waypoint
 1	set an alarm
@@ -15152,7 +15268,7 @@
 1	setThrower
 1	setUser
 1	setWeatherOnSummon
-17	setblock 
+19	setblock 
 1	setblock -4 -60 0 minecraft:chest{Items:[{Slot:0b,id:\\"minecraft:dirt\\",Count:30b}]}
 1	setblock 0 -55 0 minecraft:air
 1	setblock 0 -55 0 minecraft:stone
@@ -15693,6 +15809,7 @@
 1	spurn
 1	spurned: never thanked for the save
 3	sqrt
+1	src/main/resources/data/groidcinematics/structures
 3	ss
 1	stache
 11	stack
@@ -15751,13 +15868,13 @@
 1	stass
 1	stat
 1	stat_resetters
-7	state
+9	state
 1	station
 1	stats
 1	stats.json
 1	statue
 2	statues
-19	status
+20	status
 5	stay
 1	stay a while
 1	stay close
@@ -16486,6 +16603,7 @@
 1	the reason i (?:keep playing|play|log on)
 1	the rite was broken
 1	the ritual begins
+1	the room is empty (all air): refusing to save it
 1	the same speed as phase 1.
 1	the stuff you brought
 1	the torch burns down (
@@ -16718,7 +16836,7 @@
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
 1	tp @e[type=netherman:azazel] %.2f %.2f %.2f 0 0
-66	tp @s 
+67	tp @s 
 1	tp @s %.1f %.1f %.1f -45 18
 1	tp @s %.1f %.1f %.1f -45 52
 1	tp @s %.1f %.1f %.1f 135 18
@@ -17093,6 +17211,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
+1	unchanged  
 32	unchecked
 3	uncommon
 1	uncommon_material
@@ -17182,6 +17301,7 @@
 1	vanishing_curse
 1	var BOSSES = {\\n  'minecraft:wither': 4, // Wither\\n}\\n
 3	variant
+1	variant of 
 2	variants
 3	vector
 2	veil
@@ -18143,7 +18263,7 @@
 1	wusp
 1	wut
 1	wyd
-19	x
+21	x
 4	x 
 2	x64
 3	x86_64
@@ -18321,6 +18441,7 @@
 1	yungin
 1	yup
 1	yus
+1	yyyyMMdd-HHmmss
 15	z
 4	zealot
 1	zip it

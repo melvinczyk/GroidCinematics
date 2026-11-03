@@ -45,6 +45,8 @@ minecraft {
                 if (project.hasProperty('norunes')) property 'groidcine.norunes', 'true'
                 if (project.hasProperty('autoshotgui')) property 'groidcine.autoshotgui', 'true'      // frames keep the HUD (default: F1, hidden)
                 if (project.hasProperty('keeprooms')) property 'groidcine.keeprooms', project.property('keeprooms').toString()     // -Pautoshot=keeprooms: which rooms
+                if (project.hasProperty('roomset')) property 'groidcine.roomset', project.property('roomset').toString()     // -Pautoshot=roomtool: which set
+                if (project.hasProperty('roomname')) property 'groidcine.roomname', project.property('roomname').toString()  // -Pautoshot=roomtool: which room it edits
                 if (project.hasProperty('delvetheme')) property 'groidcine.delvetheme', project.property('delvetheme').toString()  // and of which set
                 if (project.hasProperty('refrooms')) property 'groidcine.refrooms', project.property('refrooms').toString()        // -Pautoshot=refrooms: template files to shoot
                 if (project.hasProperty('reflit')) property 'groidcine.reflit', 'true'                                           // and in their own light (no night vision)

@@ -67,6 +67,7 @@ public final class CineCommand {
         root.then(com.groid.cine.command.SceneCommands.scene());
         root.then(com.groid.cinematics.boss.BossCommands.build());
         root.then(com.groid.cinematics.memory.MemoryCommands.build());
+        root.then(com.groid.cinematics.memory.MemoryCommands.delve());                 // /groid delve place|save <set>: the room editing workflow
         for (var b : BOSSES) b.accept(root);                                  // /groid <boss> ...
         root.then(WispTestCommands.build());
         root.then(HelvarTestCommands.helvar());

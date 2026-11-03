@@ -242,6 +242,83 @@ final class MemoryShots {
             }
     }
 
+    /** The edits the round-trip test makes in each room (offsets from its corner), across layers and kinds of block; {@code check} is what must be there after a re-place. */
+    private static final String[][] ROOM_EDITS = {
+            {"5 1 5", "minecraft:redstone_block", "minecraft:redstone_block"},
+            {"8 4 7", "minecraft:gold_block", "minecraft:gold_block"},
+            {"5 9 5", "minecraft:sea_lantern", "minecraft:sea_lantern"},
+            {"4 9 10", "minecraft:oak_stairs[facing=east,half=top]", "minecraft:oak_stairs[facing=east,half=top]"},
+            {"0 5 0", "minecraft:air", "minecraft:air"},
+    };
+    private static final String CHEST = "minecraft:chest[facing=north]{Items:[{Slot:0b,id:\"minecraft:diamond\",Count:3b}]}";
+
+    private static String at(net.minecraft.core.BlockPos o, String rel) {
+        String[] d = rel.split(" ");
+        return (o.getX() + Integer.parseInt(d[0])) + " " + (o.getY() + Integer.parseInt(d[1])) + " " + (o.getZ() + Integer.parseInt(d[2]));
+    }
+
+    /**
+     * {@code -Pautoshot=roomtool [-Proomset=copper] [-Proomname=a,b,c]}: the room showcase round trip. Places the set, edits three rooms (blocks on three layers, a stair
+     * state, a chest with an item, a solid block carved to air), saves, places the set again from the files and checks every edit survived, then restores the
+     * originals. Answers are in the log: each {@code CHECK} line is followed by {@code Test passed} or {@code Test failed}.
+     */
+    static void planRoomTool() {
+        String set = System.getProperty("groidcine.roomset", "copper");
+        String[] rooms = System.getProperty("groidcine.roomname", set.equals("asterion") ? "gate_hall,threshing_floor,bull_gate" : "gatehouse,crucible,gear_hall").split(",");
+        net.minecraft.core.BlockPos[] pre = new net.minecraft.core.BlockPos[rooms.length];
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid delve place " + set);
+            return true;
+        });
+        AutoShot.wait(300);
+        AutoShot.step((mc, p) -> {
+            for (int i = 0; i < rooms.length; i++) {
+                pre[i] = com.groid.cinematics.memory.delve.RoomShowcase.origin(set, rooms[i]);
+                GroidCinematics.LOG.info("[roomtool] {} placed at {}", rooms[i], pre[i]);
+                if (pre[i] == null) continue;
+                AutoShot.cmd(p, "say CHECK " + rooms[i] + " corner is solid before the edit");
+                AutoShot.cmd(p, "execute unless block " + at(pre[i], "0 5 0") + " minecraft:air run say Test passed");
+                for (String[] e : ROOM_EDITS) AutoShot.cmd(p, "setblock " + at(pre[i], e[0]) + " " + e[1]);
+                AutoShot.cmd(p, "setblock " + at(pre[i], "8 8 7") + " " + CHEST);
+            }
+            AutoShot.cmd(p, "groid delve status " + set);
+            AutoShot.cmd(p, "groid delve save " + set);
+            AutoShot.cmd(p, "groid delve status " + set);
+            AutoShot.cmd(p, "groid delve save " + set);
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "tp @s " + (pre[0].getX() + 40) + " " + (pre[0].getY() + 6) + " " + (pre[0].getZ() + 40));
+            AutoShot.cmd(p, "groid delve place " + set);
+            return true;
+        });
+        AutoShot.wait(300);
+        AutoShot.step((mc, p) -> {
+            for (int i = 0; i < rooms.length; i++) {
+                net.minecraft.core.BlockPos o = com.groid.cinematics.memory.delve.RoomShowcase.origin(set, rooms[i]);
+                GroidCinematics.LOG.info("[roomtool] {} placed again at {}", rooms[i], o);
+                if (o == null) continue;
+                for (String[] e : ROOM_EDITS) {
+                    AutoShot.cmd(p, "say CHECK " + rooms[i] + " " + e[0] + " " + e[2]);
+                    AutoShot.cmd(p, "execute if block " + at(o, e[0]) + " " + e[2] + " run say Test passed");
+                }
+                AutoShot.cmd(p, "say CHECK " + rooms[i] + " chest holds 3 diamonds");
+                AutoShot.cmd(p, "execute if data block " + at(o, "8 8 7") + " Items[{id:\"minecraft:diamond\",Count:3b}] run say Test passed");
+            }
+            AutoShot.cmd(p, "groid delve status " + set);
+            for (String r : rooms) AutoShot.cmd(p, "groid delve restore " + set + " " + r + " orig");
+            AutoShot.cmd(p, "groid delve status " + set);
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "groid delve clear " + set);
+            return true;
+        });
+        AutoShot.wait(60);
+    }
+
     /** Only the Labyrinth: {@code -Pautoshot=labyrinth}. */
     static void planLabyrinth() {
         AutoShot.step((mc, p) -> {
