@@ -91,3 +91,8 @@ None yet.
 ## Open items / next steps
 
 - Build and check every new room, then the `_b` variants, then render all to the scratchpad `final/archaion/`.
+
+## More rooms (0.161.0), `tools/make_keep_more.py`
+
+Reliquary Hall (35x16x31, a big fight), Well Shaft (15x36x15, vertical, a pool at its foot), Pendulum Hall (trap: spike plates, fire bursts, dart slits)
+and Sculk Garden (29x14x27: terraced mounds with catalysts and shriekers). Each has a `_b` variant.

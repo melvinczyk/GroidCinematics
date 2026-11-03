@@ -8,7 +8,8 @@ The memory delve (`memory/delve/`) builds each floor from one room set in `data/
   arena, where the Last of Deepslate fights.
 - **The Labyrinth of Asterion**: Asterion's own rooms, ported (its catacomb cells, crossings, parkour and puzzle rooms, the cursed brazier room,
   the forge, the gold reserves and the staircase; lofts its builders reached by a vine get a ladder), and hand-built rooms in its style, all
-  from `tools/make_asterion_rooms.py` (`structures/asterion/delve`: bone store, counting house, bull stalls, lamenters' crypt, fire works;
+  from `tools/make_asterion_rooms.py` (and, from 0.161.0, `tools/make_labyrinth_more.py`: Bull Ring (a 37-wide sand bowl in three terraces), Maze Spire (vertical),
+  Flame Gauntlet (trap) and Vine Cistern) (`structures/asterion/delve`: bone store, counting house, bull stalls, lamenters' crypt, fire works;
   maze corridor and maze stair as passages). Entrance: the Gate Hall. Guardian: the Threshing Floor. Boss room: the Bull Gate; the last
   floor's boss is Asterion's own Minotaur in its own arena (`memory/delve/MinotaurBout`, built round the Memory dimension's origin, one bout at
   a time; `-Pautoshot=delveboss -Pdelvetheme=asterion` goes straight to it).
@@ -45,6 +46,9 @@ makes theirs good, and what every room here keeps to:
 
 - **A place, not a hall.** Each room is something: a barracks, a cell block, an archive, an ossuary, a pump room. Its props say so, and they are
   the cover: bunks, racks, shelves, consoles, drums, sarcophagi.
+- **No size limit.** A room is as big as its fight needs: a pillared hall 35 wide, a bowl 37 across, a shaft 36 tall are all in. Small rooms
+  stay (a foreman's office is 13 by 17), and a set mixes them on purpose. Big rooms get `max_open` raised in their `check` (a fight needs floor); every
+  other rule below still holds. Passages stay narrow.
 - **Zones.** Two to four parts split by partitions, colonnades or furniture, with more than one way between them. No big flat field: the share
   of floor whose 7x7 neighbourhood is all floor at one height stays under 12% (`open` in the walk check).
 - **Levels.** Two or more floor heights joined by stairs: a loft, a gallery or catwalk over a lower floor, a sunken pit, terraces. Doorways sit on
@@ -60,6 +64,15 @@ The generators share `tools/delve_kit.py`: the `Room` builder and its parts (`pl
 lofts its builders reached by a vine or a jump get a ladder) and `auto_markers` (spawn spots for a room with too few). A room that fails prints its
 plan (heights, unreached floor as symbols) and why. Run the generators from `GroidWorld/`; they write gzip without a timestamp, so rooms that did not
 change stay byte-identical.
+
+## Decoration and shared parts
+
+`tools/delve_decor.py` dresses rooms with small props: sacks, urns, jars, goblets, hourglasses, skull piles, candles, candle holders, wall sconces,
+webs, chiseled shelves, banners and stacked crates. The Supplementaries and Amendments ones are optional: a template that names a block the game does
+not know loads it as air, so a pack without the mod loses the prop and nothing else, which is why decor carries nothing a room needs (nothing walked
+on, no spawn spot, nothing that holds a door). Each prop is placed by hand at a chosen cell, a handful to a room, never on the route.
+`tools/delve_parts.py` has `spiral`, a square stair of three flights round an open well with a gallery ring at the top (the tall rooms' stair).
+`tools/wire_rooms.py <set> <folder> room:weight:max:kinds ...` lists written rooms in `themes.json` (idempotent; every `_b`, `_c` template on disk becomes a variant).
 
 ## A room's parts
 

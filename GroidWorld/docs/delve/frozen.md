@@ -92,3 +92,10 @@ Wired into `themes.json` as theme `frozen` (19 rooms): start `glacier_gate`, gua
 
 None so far (all rooms hand-built in the Frosted Prison's manner; Cataclysm is All Rights Reserved-style licensing, used as a
 reference only).
+
+## More rooms (0.161.0), `tools/make_frozen_more.py`
+
+Guard Barracks (27x10x19: bunk bays, a table aisle, an officers' loft), Frozen Kitchen (17x11x23: hearth wall, butchers' block, a sunk cold store),
+Torture Chamber (trap: a spiked trench round a dais, four bridges), Gallows Court (25x13x25: a gallows platform, a colonnade gallery, a pen),
+Frozen Lake (33x15x29, a big fight: a lake of slick ice, three islands, a half-sunk longship, a watchers' hut) and Watch Stair (13x32x13, vertical:
+a spiral stair round a bell). Each has a `_b` variant.

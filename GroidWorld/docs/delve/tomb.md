@@ -108,3 +108,9 @@ Elites: `cataclysm:kobolediator`, `cataclysm:wadjet`, `legendary_monsters:dune_s
 ## Ports
 
 None: every room is hand-built. Ideas taken (not blocks copied) from Cataclysm (LGPL-3.0), Legendary Monsters, WDA (ARR, reference only).
+
+## More rooms (0.161.0), `tools/make_tomb_more.py`
+
+Great Hypogeum (35x16x31, a big fight: four rows of piers, a stepped pit with a gilded sarcophagus, galleries), Embalmers' Stair (15x36x15, vertical),
+Scribes' Archive (19x11x25: reading hall, stacks, loft, scriptorium dais), Spear Gauntlet (trap: pulsed spike plates and dart eyes, ledges as the way round)
+and Offering Hall (21x11x19, a rest: a lotus pool, side chapels). Each has a `_b` variant.
