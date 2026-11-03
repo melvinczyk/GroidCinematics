@@ -116,7 +116,7 @@ Four sets, each with its own entrance, guardian (end of every floor), boss room 
 | Magnetic Caves | Works Gate | Polarity Span, Lodestone Pit, Coil Dais (minibosses); Tesla Gallery, Sorting Floor, Shock Terraces (traps); Spire Shaft, Lift Works, Drift Isles (vertical); Swarf Drifts, Magnet House, Iron Seam, Pylon Yard, Keeper's Hut | Field Ring | Magnet Foundry (memory boss) | Gallery Drift, Rail Stair, Tunnel Junction | Wired in; not yet played |
 | Cursed Tomb | Dig Site | Hypostyle, Sarcophagus Hall, Canopic Store, Sand Court, Shaft Tomb, Well of Souls, Dart Gallery, False Floor, Embalming House, Sinking Gallery, Treasury, Scarab Pit, Obelisk Court, Sunken Barque, Jackal Shrine | Hall of Judgement | Royal Burial (Cataclysm's Ancient Remnant) | Tomb Corridor, Tomb Stair, Tomb Bend | Wired in; built and checked, not yet played |
 
-Every room is 15 to 29 wide (the boss caverns larger), has ceilings of 3 to 9, and passes the walk check.
+Rooms run from 11 wide to 37 across (and up to 36 tall); there is no size limit (docs/DELVE_ROOMS.md), and every one passes the walk check.
 
 ## Your feedback and decisions
 

@@ -83,3 +83,8 @@ Wired into `themes.json` as theme `stone_labyrinth` (17 rooms): start `gate_hall
 ## Open items
 
 - Build the roster; render every room; write the fragment.
+
+## More rooms (0.161.0), `tools/make_stone_more.py`
+
+Great Nave (35x16x31, a big fight), Labyrinth Well (15x36x15, vertical, coiled core), Spike Trenches (trap: three spiked trenches, bridges, arrow
+dispensers) and Catacomb Maze (27x9x27: two rings of winding walls round a dais). Each has a `_b` variant.

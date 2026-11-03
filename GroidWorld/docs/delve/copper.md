@@ -80,3 +80,9 @@ Wired into `themes.json` as theme `copper` (19 rooms): start `gatehouse`, guardi
 ## Ports
 
 None so far (all rooms hand-built).
+
+## More rooms (0.161.0), `tools/make_copper_more.py`
+
+Foundry Hall (31x14x27, a big fight: a lava channel with grated bridges, a casting platform, side galleries), Crane Shaft (19x34x19, vertical: a lava
+ladle on chains), Foreman's Office (13x10x17, small and dense), Steam Gallery (trap: a grate deck over lava, crumbling patches, fire-charge dispensers)
+and Gear Hall (25x14x25: a great flat gear in a sunken pit, corner towers). Each has a `_b` variant.
