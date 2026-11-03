@@ -36,14 +36,71 @@ import java.util.UUID;
  * never made unkillable. Operators force a gate open with {@code /groid bosses gate unlock <boss>} (kept with the world). Only players are held
  * back: fire, lava and other mobs still hurt a gated boss. Ported from the pack's boss_gating.js.
  * <p>
+ * A Mythic boss (tier 5) is sealed for good: players can never hurt it, gate or no gate, nor summon it ({@link #summoned}).
+ * <p>
  * Also here: Simply Swords' Watcher Claymore executes anything under a quarter of its health with one huge blow; that blow is refused on a boss.
  */
 public final class BossGates {
+    /** Tier of the Mythic bosses: no player can ever hurt one (fire, lava, other mobs and the bosses' own scripts still do). */
+    private static final int MYTHIC = 5;
     private static final Map<UUID, Long> TOLD = new HashMap<>();
     private static Map<String, BossRoster.Gate> checked;
     private static Map<String, BossRoster.Gate> from;
 
+    /** Where and when each player last clicked a block or used an item: a Mythic boss that appears near one soon after is a summon, and is refused. */
+    private record Click(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, net.minecraft.world.phys.Vec3 at, long tick) {}
+    private static final Map<UUID, Click> CLICKS = new HashMap<>();
+    private static final int SUMMON_TICKS = 400;
+    private static final double SUMMON_NEAR = 48;
+    /** The tick a command last ran in: operators' summons are not refused. */
+    private static long commanded = Long.MIN_VALUE;
+
     private BossGates() {}
+
+    private static void clicked(net.minecraft.world.entity.player.Player p, net.minecraft.world.phys.Vec3 at) {
+        if (p instanceof ServerPlayer sp) CLICKS.put(p.getUUID(), new Click(sp.level().dimension(), at, sp.level().getGameTime()));
+    }
+
+    @SubscribeEvent
+    public static void clickBlock(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
+        clicked(e.getEntity(), net.minecraft.world.phys.Vec3.atCenterOf(e.getPos()));
+    }
+
+    @SubscribeEvent
+    public static void clickItem(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem e) {
+        clicked(e.getEntity(), e.getEntity().position());
+    }
+
+    @SubscribeEvent
+    public static void clickEntity(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
+        clicked(e.getEntity(), e.getEntity().position());
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void command(net.minecraftforge.event.CommandEvent e) {
+        commanded = e.getParseResults().getContext().getSource().getServer().getTickCount();
+    }
+
+    @SubscribeEvent
+    public static void quit(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) {
+        CLICKS.remove(e.getEntity().getUUID());
+    }
+
+    /** A Mythic boss cannot be summoned by a player (an altar, a summoning item, ...): one that joins the world soon after a player clicked near it never does. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void summoned(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        if (!(e.getLevel() instanceof net.minecraft.server.level.ServerLevel level) || !(e.getEntity() instanceof LivingEntity boss) || e.loadedFromDisk()) return;
+        if (BossRoster.tier(boss.getType()) != MYTHIC || level.getServer().getTickCount() == commanded) return;
+        long now = level.getGameTime();
+        for (var en : CLICKS.entrySet()) {
+            Click c = en.getValue();
+            if (c.dim != level.dimension() || now - c.tick > SUMMON_TICKS || c.at.distanceToSqr(boss.position()) > SUMMON_NEAR * SUMMON_NEAR) continue;
+            e.setCanceled(true);
+            ServerPlayer p = level.getServer().getPlayerList().getPlayer(en.getKey());
+            if (p != null) p.displayClientMessage(Component.literal(BossRoster.name(BossRoster.id(boss.getType())) + " cannot be summoned by mortals").withStyle(ChatFormatting.DARK_PURPLE), true);
+            return;
+        }
+    }
 
     /** The gates with every boss caught in a cycle dropped. */
     static Map<String, BossRoster.Gate> gates() {
@@ -84,6 +141,14 @@ public final class BossGates {
     private static boolean refuse(LivingEntity boss, ServerPlayer p) {
         if (boss.level().isClientSide || !BossRoster.tracked(boss.getType()) || p == null) return false;
         String id = BossRoster.id(boss.getType());
+        if (BossRoster.tier(boss.getType()) == MYTHIC) {
+            long t = System.currentTimeMillis();
+            if (t - TOLD.getOrDefault(p.getUUID(), 0L) > 2000) {
+                TOLD.put(p.getUUID(), t);
+                p.displayClientMessage(Component.literal(BossRoster.name(id) + " cannot be harmed by mortals").withStyle(ChatFormatting.DARK_PURPLE), true);
+            }
+            return true;
+        }
         List<String> left = outstanding(p.server, id);
         if (left.isEmpty()) return false;
         long now = System.currentTimeMillis();

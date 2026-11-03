@@ -313,6 +313,8 @@
 1	 bosses=
 1	 bytes
 2	 called 
+1	 cannot be harmed by mortals
+1	 cannot be summoned by mortals
 1	 cannot be viewed right now
 1	 cataclysm:altar_of_abyss
 1	 cataclysm:boss_respawner[lit=true]{EntityType:\\"cataclysm:maledictus\\"}
