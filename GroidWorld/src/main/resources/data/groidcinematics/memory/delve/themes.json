@@ -339,6 +339,58 @@
             "combat",
             "treasure"
           ]
+        },
+        {
+          "id": "reliquary_hall",
+          "template": "groidcinematics:archaion/delve/reliquary_hall",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/reliquary_hall_b"
+          ]
+        },
+        {
+          "id": "well_shaft",
+          "template": "groidcinematics:archaion/delve/well_shaft",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/well_shaft_b"
+          ]
+        },
+        {
+          "id": "pendulum_hall",
+          "template": "groidcinematics:archaion/delve/pendulum_hall",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/pendulum_hall_b"
+          ]
+        },
+        {
+          "id": "sculk_garden",
+          "template": "groidcinematics:archaion/delve/sculk_garden",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/sculk_garden_b"
+          ]
         }
       ],
       "families": [

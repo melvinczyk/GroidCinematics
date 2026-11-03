@@ -133,7 +133,6 @@ def foremans_office(v=0):
     R.set(6, 3, 14, "grindstone", face="floor", facing="north"); R.set(5, 3, 14, "anvil", facing="east")
     for z in (8, 10, 12):
         R.set(11, 3, z, "barrel", facing="up"); R.set(11, 4, z, "barrel", facing="up") if z == 10 else None
-    for z in (6, 8): dec.shelf(R, 11, 4, z, "west", z) if False else None
     dec.jar(R, 4, 4, 1); dec.jar(R, 8, 4, 1); dec.jar(R, 10, 4, 1); dec.sack(R, 11, 3, 6); dec.crates(R, 11, 3, 14, 2); dec.hourglass(R, 3, 4, 3)
     dec.candles(R, 10, 4, 2, 2); dec.web(R, 11, 8, 15)
     for (x, z) in ((6, 8), (6, 12)): hang(R, x, 8, z, 2)
