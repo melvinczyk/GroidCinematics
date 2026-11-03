@@ -873,6 +873,153 @@
           "variants": [
             "groidcinematics:asterion/delve/vine_cistern_b"
           ]
+        },
+        {
+          "id": "maze_court",
+          "template": "groidcinematics:asterion/delve/maze_court",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/maze_court_b"
+          ]
+        },
+        {
+          "id": "stepwell",
+          "template": "groidcinematics:asterion/delve/stepwell",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/stepwell_b"
+          ]
+        },
+        {
+          "id": "catacomb_tower",
+          "template": "groidcinematics:asterion/delve/catacomb_tower",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/catacomb_tower_b"
+          ]
+        },
+        {
+          "id": "spike_bridges",
+          "template": "groidcinematics:asterion/delve/spike_bridges",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/spike_bridges_b"
+          ]
+        },
+        {
+          "id": "spewer_halls",
+          "template": "groidcinematics:asterion/delve/spewer_halls",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/spewer_halls_b"
+          ]
+        },
+        {
+          "id": "catwalk_maze",
+          "template": "groidcinematics:asterion/delve/catwalk_maze",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/catwalk_maze_b"
+          ]
+        },
+        {
+          "id": "arena_stands",
+          "template": "groidcinematics:asterion/delve/arena_stands",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/arena_stands_b"
+          ]
+        },
+        {
+          "id": "ossuary_gallery",
+          "template": "groidcinematics:asterion/delve/ossuary_gallery",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/ossuary_gallery_b"
+          ]
+        },
+        {
+          "id": "gold_vault",
+          "template": "groidcinematics:asterion/delve/gold_vault",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/gold_vault_b"
+          ]
+        },
+        {
+          "id": "priest_cell",
+          "template": "groidcinematics:asterion/delve/priest_cell",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "boon",
+            "curse",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/priest_cell_b"
+          ]
+        },
+        {
+          "id": "maze_split",
+          "template": "groidcinematics:asterion/delve/maze_split",
+          "weight": 10,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "maze_ramp",
+          "template": "groidcinematics:asterion/delve/maze_ramp",
+          "weight": 8,
+          "max": 2,
+          "kinds": [
+            "passage"
+          ]
         }
       ],
       "families": [

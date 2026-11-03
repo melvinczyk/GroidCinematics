@@ -403,7 +403,7 @@ class Room:
 PROPS = ("bookshelf", "barrel", "lectern", "carpet", "_bed", "chest", "furnace", "anvil", "grindstone", "cauldron", "crafting", "smithing",
          "enchanting", "lantern", "candle", "pot", "skull", "head", "campfire", "brazier", "drum", "lamp", "chain", "rod", "trapdoor", "button",
          "sack", "cabinet", "crate", "_table", "smoker", "bag", "bale", "hay_block", "target", "urn", "jar", "coffin", "sarcophagus", "gravestone",
-         "catalyst", "shrieker", "sensor", "bell", "cannon", "globe")
+         "catalyst", "shrieker", "sensor", "bell", "cannon", "globe", "gold_block", "ore_block", "raw_")
 
 
 def _region(p, inner, seen):

@@ -22,7 +22,8 @@ def spiral(R, x0, z0, x1, z1, y0, a, b, c, stairs, deck, fill, rail=None):
     yc = yb + c
     R.flight(x1 - 2, z1 - 1, "west", yb, yc, width=2, name=stairs)
     for z in range(z0, z1 + 1):
-        for x in (x0, x0 + 1): R.mix(x, yc, z, deck)
+        for x in (x0, x0 + 1):
+            if not R.get(x, yc, z).endswith("stairs"): R.mix(x, yc, z, deck)               # the last flight's top step stays a stair
     for x in range(x0 + 2, x1 + 1):
         for z in (z0, z0 + 1): R.mix(x, yc, z, deck)
     for z in range(z0 + 2, z1 + 1):
