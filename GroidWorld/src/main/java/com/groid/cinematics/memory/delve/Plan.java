@@ -45,10 +45,11 @@ public final class Plan {
         List<RoomKind> quiet = new ArrayList<>(List.of(RoomKind.BOON, RoomKind.REST));
         if (r.nextInt(2) == 0) quiet.add(RoomKind.CURSE);
         if (route.rich() || r.nextInt(3) == 0) quiet.add(RoomKind.TREASURE);
+        if (floor > 0 || r.nextInt(2) == 0) quiet.add(RoomKind.SHOP);                          // a merchant from the second floor on, and often on the first
         for (RoomKind q : quiet) {
             int best = -1, score = -1;
             for (int i = 2; i < n; i++) {
-                if (kind[i] != null || !allowed.get(i).contains(q) || freeFights(kind, allowed) <= 3) continue;
+                if (kind[i] != null || !(allowed.get(i).contains(q) || q == RoomKind.SHOP && (allowed.get(i).contains(RoomKind.TREASURE) || allowed.get(i).contains(RoomKind.REST))) || freeFights(kind, allowed) <= 3) continue;
                 int s = (dead[i] ? 100 : 0) + dist[i] * 3 + r.nextInt(5);
                 if (s > score) {
                     score = s;

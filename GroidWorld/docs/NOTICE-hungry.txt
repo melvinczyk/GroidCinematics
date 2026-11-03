@@ -1,0 +1,3 @@
+Delve item art (fragments, keys, runes): "rune1", "key1" and "reforge1" by Hungry (Hungry22), https://discord.gg/uNcADBt3Kb
+Licence: Creative Commons Attribution-NonCommercial-ShareAlike (BY-NC-SA). Modified here: frames and files renamed, animation metadata cleaned, textures otherwise unchanged
+(tools/import_delve_icons.py). Not for resale.

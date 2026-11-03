@@ -32,6 +32,7 @@ public final class Orbs {
 
     public static void init(IEventBus bus) {
         ITEMS.register(bus);
+        com.groid.cinematics.memory.delve.DelveItems.init(bus);
         Chalk.init(bus);
         OrbLoot.register(bus);
         MemoryEntities.init(bus);
