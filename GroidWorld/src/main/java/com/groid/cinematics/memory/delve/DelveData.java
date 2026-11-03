@@ -18,7 +18,7 @@ import java.util.Locale;
 /** The delve's tables, read from the jar once: themes, boons, curses. */
 final class DelveData {
     private static List<Theme> themes;
-    private static List<Boon> boons, curses;
+    private static List<Boon> boons, curses, relics;
 
     private DelveData() {}
 
@@ -53,6 +53,7 @@ final class DelveData {
             List<Theme.Piece> pieces = new ArrayList<>();
             for (JsonElement f : o.getAsJsonArray("rooms")) {
                 JsonObject x = f.getAsJsonObject();
+                if (x.has("requires") && !strings(x.getAsJsonArray("requires")).stream().allMatch(ModList.get()::isLoaded)) continue;   // a room built of a mod's blocks (Trials Chambers): left out without it
                 List<RoomKind> kinds = new ArrayList<>();
                 if (x.has("kinds")) for (String k : strings(x.getAsJsonArray("kinds"))) kinds.add(RoomKind.valueOf(k.toUpperCase(Locale.ROOT)));
                 List<ResourceLocation> variants = new ArrayList<>();
@@ -88,6 +89,7 @@ final class DelveData {
 
     static Boon boon(String id) {
         for (Boon b : boons()) if (b.id().equals(id)) return b;
+        for (Boon b : relics()) if (b.id().equals(id)) return b;
         for (Boon b : curses()) if (b.id().equals(id)) return b;
         return null;
     }
@@ -96,6 +98,12 @@ final class DelveData {
         JsonObject root = load("boons.json");
         boons = read(root, "boons");
         curses = read(root, "curses");
+        relics = read(load("relics.json"), "relics");
+    }
+
+    static synchronized List<Boon> relics() {
+        if (relics == null) readBoons();
+        return relics;
     }
 
     private static List<Boon> read(JsonObject root, String key) {
@@ -106,13 +114,19 @@ final class DelveData {
             List<Boon.Effect> fx = new ArrayList<>();
             for (JsonElement f : o.getAsJsonArray("fx")) {
                 JsonObject x = f.getAsJsonObject();
-                fx.add(new Boon.Effect(x.get("t").getAsString(), str(x, "attr"), str(x, "op"), num(x, "v"), str(x, "effect"), (int) num(x, "dur"), (int) num(x, "amp"), num(x, "chance")));
+                fx.add(new Boon.Effect(x.get("t").getAsString(), str(x, "attr"), str(x, "op"), num(x, "v"), str(x, "effect"), (int) num(x, "dur"), (int) num(x, "amp"), num(x, "chance"), str(x, "tag"), str(x, "when")));
             }
             Boon.Rarity r = o.has("rarity") ? Boon.Rarity.valueOf(o.get("rarity").getAsString().toUpperCase(Locale.ROOT)) : Boon.Rarity.EPIC;
             out.add(new Boon(o.get("id").getAsString(), o.get("name").getAsString(), o.has("family") ? o.get("family").getAsString() : "Curse", r,
-                    o.has("max") ? o.get("max").getAsInt() : 1, o.get("desc").getAsString(), fx));
+                    o.has("max") ? o.get("max").getAsInt() : 1, o.get("desc").getAsString(), fx, tags(o)));
         }
         return out;
+    }
+
+    private static List<String> tags(JsonObject o) {
+        List<String> t = new ArrayList<>();
+        if (o.has("tags")) for (JsonElement e : o.getAsJsonArray("tags")) t.add(e.getAsString());
+        return t;
     }
 
     private static String str(JsonObject o, String k) {

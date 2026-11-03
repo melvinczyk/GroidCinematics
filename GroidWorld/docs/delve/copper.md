@@ -86,3 +86,11 @@ None so far (all rooms hand-built).
 Foundry Hall (31x14x27, a big fight: a lava channel with grated bridges, a casting platform, side galleries), Crane Shaft (19x34x19, vertical: a lava
 ladle on chains), Foreman's Office (13x10x17, small and dense), Steam Gallery (trap: a grate deck over lava, crumbling patches, fire-charge dispensers)
 and Gear Hall (25x14x25: a great flat gear in a sunken pit, corner towers). Each has a `_b` variant.
+
+## Trials Chambers copies (3 Nov 2026)
+
+`tools/make_copper_trials.py` copies Trials Chambers rooms (Jusey1, MIT, tools/refs/trials) with their own `trials:` blocks (tuff bricks, chiseled tuff, copper grates...), no
+remapping and no random block mixes: only the mod's spawners and vaults are dropped, its hallway jigsaws become delve doorways, and the stair flights its ledges need are
+added. The pieces (`pillar_chamber`, `lava_chamber`, `smith_chamber`, `threeway_chamber`, `corner_chamber`, `treasure_chamber`) are in `themes.json` with
+`"requires": ["trials"]`: `DelveData` leaves a piece out when its mod is not loaded (a block the game does not know loads as air), so the Copper Works loads without Trials.
+The pack does not carry Trials yet; add `Trials-Final.jar` to its mods for these rooms. Dev client: `libs/Trials-Final.jar` is picked up by `build.gradle`.

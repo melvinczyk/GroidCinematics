@@ -59,9 +59,16 @@ public final class RoomShowcase {
         String label, file, role;
         int x, y, z, sx, sy, sz, jigsaws;
         String hash;
+        List<Mark> marks = new ArrayList<>();               // the spawn spots (coloured concrete): hidden while the room is shown, put back when it is saved
         boolean saved;
         BlockPos pos() { return new BlockPos(x, y, z); }
         Vec3i size() { return new Vec3i(sx, sy, sz); }
+    }
+
+    /** A spawn marker: data the floor builder reads and removes, so it is shown as nothing here and written back as it was. */
+    private static final class Mark {
+        int x, y, z;
+        String block;
     }
 
     private static final class Registry {
@@ -128,9 +135,9 @@ public final class RoomShowcase {
         return "room";
     }
 
-    /** Exactly as authored: no neighbour or shape updates (they would reconnect bars, snuff lit lamps, add empty item lists), no entities. */
+    /** As the game places a room (neighbour and shape updates on: stairs turn their corners, bars connect), so what is edited is what a player meets; no entities. */
     private static StructurePlaceSettings place() {
-        return new StructurePlaceSettings().setIgnoreEntities(true).setKnownShape(true);
+        return new StructurePlaceSettings().setIgnoreEntities(true);
     }
 
     /** Placing leaves fluid and block ticks scheduled (lava spreading, lamps snuffing): drop them so the room stays as authored until it is edited. */
@@ -138,6 +145,20 @@ public final class RoomShowcase {
         net.minecraft.world.level.levelgen.structure.BoundingBox box = net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(at, at.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1));
         level.getFluidTicks().clearArea(box);
         level.getBlockTicks().clearArea(box);
+    }
+
+    /** Spawn markers out of the world (air), remembered in {@code e}. */
+    private static void hide(ServerLevel level, StructureTemplate t, BlockPos at, Entry e) {
+        for (net.minecraft.world.level.block.Block m : Floor.MARKERS)
+            for (StructureTemplate.StructureBlockInfo info : t.filterBlocks(at, place(), m)) {
+                Mark k = new Mark();
+                k.x = info.pos().getX();
+                k.y = info.pos().getY();
+                k.z = info.pos().getZ();
+                k.block = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(m).toString();
+                e.marks.add(k);
+                level.setBlock(info.pos(), Blocks.AIR.defaultBlockState(), 2 | 16);
+            }
     }
 
     private static StructureTemplate load(ServerLevel level, String file) throws IOException {
@@ -199,6 +220,35 @@ public final class RoomShowcase {
         t.fillFromWorld(level, e.pos(), e.size(), false, Blocks.STRUCTURE_VOID);
         CompoundTag out = t.save(new CompoundTag());
         ListTag blocks = out.getList("blocks", Tag.TAG_COMPOUND);
+        ListTag pal = out.getList("palette", Tag.TAG_COMPOUND);
+        for (Mark k : e.marks) {                         // a marker's cell, if still empty, written back as the marker
+            BlockPos rel = new BlockPos(k.x, k.y, k.z).subtract(e.pos());
+            if (!level.getBlockState(new BlockPos(k.x, k.y, k.z)).isAir()) continue;
+            int idx = -1;
+            for (int i = 0; i < pal.size(); i++) if (pal.getCompound(i).getString("Name").equals(k.block) && !pal.getCompound(i).contains("Properties")) idx = i;
+            if (idx < 0) {
+                CompoundTag st = new CompoundTag();
+                st.putString("Name", k.block);
+                pal.add(st);
+                idx = pal.size() - 1;
+            }
+            int at = -1;
+            for (int i = 0; i < blocks.size(); i++) {
+                ListTag q = blocks.getCompound(i).getList("pos", Tag.TAG_INT);
+                if (q.getInt(0) == rel.getX() && q.getInt(1) == rel.getY() && q.getInt(2) == rel.getZ()) at = i;
+            }
+            CompoundTag b = new CompoundTag();
+            ListTag pos = new ListTag();
+            pos.add(net.minecraft.nbt.IntTag.valueOf(rel.getX()));
+            pos.add(net.minecraft.nbt.IntTag.valueOf(rel.getY()));
+            pos.add(net.minecraft.nbt.IntTag.valueOf(rel.getZ()));
+            b.put("pos", pos);
+            b.putInt("state", idx);
+            if (at >= 0) blocks.set(at, b);
+            else blocks.add(b);
+        }
+        out.put("palette", pal);
+        out.put("blocks", blocks);
         for (int i = 0; i < blocks.size(); i++) {      // a hopper ticks its cooldown up as the world runs: that is not an edit
             CompoundTag n = blocks.getCompound(i).contains("nbt") ? blocks.getCompound(i).getCompound("nbt") : null;
             if (n != null && n.getString("id").equals("minecraft:hopper")) n.putInt("TransferCooldown", -1);
@@ -279,9 +329,10 @@ public final class RoomShowcase {
             }
             BlockPos at = new BlockPos(x, y, z);
             base(level, at, size);
-            t.placeInWorld(level, at, at, place(), level.getRandom(), 2 | 16);
+            t.placeInWorld(level, at, at, place(), level.getRandom(), 2);
             still(level, at, size);
             Entry e = new Entry();
+            hide(level, t, at, e);
             e.file = f[0];
             e.label = f[0].substring(f[0].lastIndexOf('/') + 1);
             e.role = f[1];
@@ -507,7 +558,9 @@ public final class RoomShowcase {
                 Files.copy(from, root().resolve(e.file + ".nbt"), StandardCopyOption.REPLACE_EXISTING);
                 StructureTemplate t = load(level, e.file);
                 base(level, e.pos(), e.size());
-                t.placeInWorld(level, e.pos(), e.pos(), place(), level.getRandom(), 2 | 16);
+                t.placeInWorld(level, e.pos(), e.pos(), place(), level.getRandom(), 2);
+                e.marks = new ArrayList<>();
+                hide(level, t, e.pos(), e);
                 still(level, e.pos(), e.size());
                 CompoundTag cap = capture(level, e);
                 e.hash = hash(cap);

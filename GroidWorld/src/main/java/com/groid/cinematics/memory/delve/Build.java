@@ -19,6 +19,9 @@ import java.util.UUID;
 public final class Build {
     record Hit(MobEffect effect, int dur, int amp, double chance) {}
 
+    /** Bonus damage that needs a condition ({@code when}): burning, slowed, elite, wounded or surrounded. */
+    record Dmg(String when, double v) {}
+
     final Map<String, Integer> stacks = new LinkedHashMap<>();
     final List<Boon> curses = new ArrayList<>();
     int vitality;
@@ -27,7 +30,11 @@ public final class Build {
     double lifesteal, thorns, killHeal, killAbsorb, critChance, critMult = 1, firstStrike, lowHealth, taken, frag;
     boolean noHeal;
     int fireSecs;
-    final List<Hit> hits = new ArrayList<>();
+    double killBurst, critBurst, killHealBurning;
+    final List<Hit> hits = new ArrayList<>(), onKill = new ArrayList<>(), onHurt = new ArrayList<>();
+    final List<Dmg> conds = new ArrayList<>();
+    private Map<String, Integer> tagCount = Map.of();
+    int gearSig;
 
     private final List<Object[]> applied = new ArrayList<>();           // {Attribute, UUID} currently on the player
 
@@ -71,11 +78,16 @@ public final class Build {
             if (in != null) in.removeModifier((UUID) a[1]);
         }
         applied.clear();
-        lifesteal = thorns = killHeal = killAbsorb = critChance = firstStrike = lowHealth = taken = frag = 0;
+        lifesteal = thorns = killHeal = killAbsorb = critChance = firstStrike = lowHealth = taken = frag = killBurst = critBurst = killHealBurning = 0;
         critMult = 1;
         noHeal = false;
         fireSecs = 0;
         hits.clear();
+        onKill.clear();
+        onHurt.clear();
+        conds.clear();
+        tagCount = Tags.count(p, this);
+        gearSig = Tags.signature(p);
         for (Map.Entry<String, Integer> e : stacks.entrySet()) {
             Boon b = DelveData.boon(e.getKey());
             if (b != null) fx(p, b, e.getValue());
@@ -88,15 +100,26 @@ public final class Build {
     private void fx(ServerPlayer p, Boon b, int n) {
         int i = 0;
         for (Boon.Effect f : b.fx()) {
-            double v = f.v() * n;
+            int k = f.tag().isEmpty() ? n : tagCount.getOrDefault(f.tag(), 0);     // strength: stacks, or the items held with the effect's tag
+            double v = f.v() * k;
             switch (f.t()) {
                 case "attr" -> attr(p, f.attr(), f.op(), v, b.id() + ":" + i);
                 case "lifesteal" -> lifesteal += v;
                 case "thorns" -> thorns += v;
-                case "kill_heal" -> killHeal += v;
+                case "kill_heal" -> {
+                    if ("burning".equals(f.when())) killHealBurning += v;
+                    else killHeal += v;
+                }
+                case "dmg" -> conds.add(new Dmg(f.when(), v));
+                case "kill_burst" -> killBurst += v;
+                case "crit_burst" -> critBurst += v;
+                case "kill_effect", "hurt_effect" -> {
+                    MobEffect m = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(f.effect()));
+                    if (m != null) (f.t().equals("kill_effect") ? onKill : onHurt).add(new Hit(m, f.dur(), f.amp(), f.chance()));
+                }
                 case "kill_absorb" -> killAbsorb += v;
                 case "crit" -> {
-                    critChance += f.chance() * n;
+                    critChance += f.chance() * k;
                     critMult = Math.max(critMult, f.v());
                 }
                 case "first_strike" -> firstStrike += v;

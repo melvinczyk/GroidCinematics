@@ -19,6 +19,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -50,7 +52,10 @@ public final class Delve {
     private enum State { ROAM, FIGHT, BOSS }
 
     /** A pedestal: stand on it to choose. {@code group}: the pedestals that go away together. */
-    private record Ped(int group, BlockPos pos, Entity label, BooleanSupplier pick, BlockState under) {}
+    private record Ped(int group, BlockPos pos, Entity label, @Nullable Entity icon, BooleanSupplier pick, BlockState under) {}
+
+    /** A heap of Fragments or a key lying on the floor: picked up by walking close (a Fragment never enters the inventory; a key does). */
+    private record Pick(ItemEntity e, int value, boolean key, long born) {}
 
     private static final Map<UUID, Delve> ACTIVE = new HashMap<>();
     private static final int FIGHT_DELAY = 30;
@@ -68,6 +73,8 @@ public final class Delve {
     private final Deque<List<Director.Spawn>> waves = new ArrayDeque<>();
     private final List<Ped> peds = new ArrayList<>();
     private final List<Entity> labels = new ArrayList<>();
+    private final List<Pick> pickups = new ArrayList<>();
+    private final Map<UUID, Vec3> seen = new HashMap<>();                       // where each foe of the fight last stood: where its Fragments fall
     private final Map<Integer, List<Entity>> signs = new HashMap<>();
 
     private int floorNo, clearedHere, fragments, age, hold, wait, rerolls, pedCooldown, groups;
@@ -132,6 +139,7 @@ public final class Delve {
     public void clear(@Nullable ServerPlayer p) {
         ACTIVE.remove(player);
         endEvents();
+        collectAll(p);
         if (minotaur) MinotaurBout.end(level, player);
         if (p != null) build.strip(p);
         clearLabels();
@@ -142,6 +150,7 @@ public final class Delve {
     /** Builds floor {@code floorNo} along {@link #route} and puts {@code p} in its entrance. */
     private void descend(ServerPlayer p) {
         endEvents();
+        collectAll(p);
         clearLabels();
         if (floor != null) floor.clear();
         int size = theme.rooms() + route.extra() + floorNo;
@@ -204,6 +213,7 @@ public final class Delve {
         if (demo != null) demo.tick();
         if (ended) return null;
         try {
+            collect(p);
             return step(p);
         } catch (RuntimeException e) {
             GroidCinematics.LOG.error("[delve] the run broke", e);
@@ -284,6 +294,7 @@ public final class Delve {
             case CURSE -> bargain(p, c);
             case REST -> rest(p, c);
             case TREASURE -> treasure(p, c);
+            case SHOP -> shop(p, c);
             default -> c.cleared = true;
         }
     }
@@ -366,10 +377,15 @@ public final class Delve {
             for (var it = mobs.iterator(); it.hasNext(); ) {
                 UUID id = it.next();
                 Entity e = level.getEntity(id);
+                if (e != null && e.isAlive()) seen.put(id, e.position());
                 if (e == null || !e.isAlive() || e.getY() < floor.minY() - 6) {
                     if (e != null && e.isAlive()) e.discard();
                     it.remove();
-                    award(e != null && e.getCustomName() != null && (e.getCustomName().getString().startsWith("Elite") || e.getCustomName().getString().startsWith("Guardian")) ? 6 : 1);
+                    boolean big = e != null && e.getCustomName() != null && (e.getCustomName().getString().startsWith("Elite") || e.getCustomName().getString().startsWith("Guardian"));
+                    Vec3 at = seen.remove(id);
+                    if (at == null) at = e != null ? e.position() : fighting != null ? Vec3.atCenterOf(fighting.center) : p.position();
+                    award(big ? 6 : 1, at);
+                    if (big) dropKey(at);
                 } else if (age % 40 == 0 && e instanceof Mob m && m.getTarget() == null) m.setTarget(p);
             }
         }
@@ -420,16 +436,16 @@ public final class Delve {
         if (c.kind == RoomKind.GUARDIAN) {
             c.cleared = true;
             say(p, "The guardian falls.", false);
-            draft(p, c, 1, () -> routes(p, c));
+            draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.GUARDIAN, () -> routes(p, c)));
             return;
         }
         clearedHere++;
         c.cleared = true;
-        if (route.rich() || c.mutator == Mutator.FRENZY) award(8);
+        if (route.rich() || c.mutator == Mutator.FRENZY) award(8, p.position());
         switch (c.reward) {
             case BOON -> draft(p, c, 0, () -> c.cleared = true);
             case BOON_RARE -> draft(p, c, 1, () -> c.cleared = true);
-            case FRAGMENTS -> award(10 + depth());
+            case FRAGMENTS -> award(10 + depth(), p.position());
             case HEAL -> {
                 p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.4f));
                 say(p, "The room mends you.", false);
@@ -501,7 +517,7 @@ public final class Delve {
         List<BlockPos> spots = spots(c, offer.size() + 1);
         for (int i = 0; i < offer.size(); i++) {
             Boon b = offer.get(i);
-            ped(g, spots.get(i), boonText(b), () -> {
+            ped(g, spots.get(i), boonText(b), DelveItems.rune(b.family()), () -> {
                 take(p, b);
                 then.run();
                 return true;
@@ -533,7 +549,7 @@ public final class Delve {
             if (d.isEmpty()) continue;
             Boon b = d.get(0);
             ped(g, spots.get(i), Component.literal("Bargain\n").withStyle(net.minecraft.ChatFormatting.DARK_RED).append(Component.literal(k.name() + ": " + k.desc() + "\n").withStyle(net.minecraft.ChatFormatting.RED))
-                    .append(boonText(b)), () -> {
+                    .append(boonText(b)), DelveItems.rune(b.family()), () -> {
                 build.curses.add(k);
                 take(p, b);
                 c.cleared = true;
@@ -570,12 +586,123 @@ public final class Delve {
         });
     }
 
-    /** A treasure room: Fragments at once, and a rare boon to take or leave. */
+    /** A treasure room: a locked vault (a key from an elite opens it: gear, Fragments and a rare boon) beside the coffers anyone can prise open (a few Fragments). */
     private void treasure(ServerPlayer p, Floor.Chamber c) {
-        award(15 + depth() * 2);
         level.playSound(null, c.center, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 1f, 1f);
-        say(p, "A cache of memories (+" + (15 + depth() * 2) + " Fragments).", false);
-        draft(p, c, 1, () -> c.cleared = true);
+        int g = ++groups;
+        List<BlockPos> spots = spots(c, 2);
+        ped(g, spots.get(0), Component.literal("The vault\nSpend a key: gear, Fragments, a rare boon").withStyle(net.minecraft.ChatFormatting.GOLD), DelveItems.key(theme.id()), () -> {
+            if (!spendKey(p)) {
+                say(p, "Locked. A key lies with the elites.", true);
+                return false;
+            }
+            level.playSound(null, c.center, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 1.3f);
+            award(25 + depth() * 3, Vec3.atCenterOf(c.center));
+            gearPick(p, c, RunLoot.Source.VAULT, () -> draft(p, c, 1, () -> c.cleared = true));
+            return false;
+        });
+        ped(g, spots.get(1), Component.literal("The coffers\nPrise them open: " + (10 + depth()) + " Fragments").withStyle(net.minecraft.ChatFormatting.YELLOW), DelveItems.fragment(5), () -> {
+            award(10 + depth(), Vec3.atCenterOf(c.center));
+            c.cleared = true;
+            return true;
+        });
+    }
+
+    // ---- gear: found in vaults, bought in shops ----
+
+    /** A piece of gear from the whole pack, made into Apotheosis loot, its quality rising with the floor. */
+    private ItemStack gear(String kind, int bump) {
+        return RunLoot.gear(kind, floorNo, bump, rnd);
+    }
+
+    private static int priceOf(ItemStack s) {
+        return RunLoot.priceOf(s);
+    }
+
+    /** A pick of three (two pieces of gear and a relic): stand on one to take it, or skip for Fragments. */
+    private void gearPick(ServerPlayer p, Floor.Chamber c, RunLoot.Source src, Runnable then) {
+        List<RunLoot.Card> cards = RunLoot.pick(src, floorNo, build, rnd);
+        if (cards.isEmpty()) {
+            then.run();
+            return;
+        }
+        int g = ++groups;
+        List<BlockPos> spots = spots(c, cards.size() + 1);
+        for (int i = 0; i < cards.size(); i++) {
+            RunLoot.Card k = cards.get(i);
+            if (k.relic() != null) {
+                Boon b = k.relic();
+                ped(g, spots.get(i), boonText(b), k.stack(), () -> {
+                    take(p, b);
+                    then.run();
+                    return true;
+                });
+            } else {
+                ped(g, spots.get(i), Component.literal(k.stack().getHoverName().getString()).withStyle(net.minecraft.ChatFormatting.WHITE), k.stack(), () -> {
+                    if (!p.getInventory().add(k.stack().copy())) p.drop(k.stack().copy(), false);
+                    say(p, k.stack().getHoverName().getString(), false);
+                    then.run();
+                    return true;
+                });
+            }
+        }
+        int skip = 5 + depth();
+        ped(g, spots.get(cards.size()), Component.literal("Leave them\n" + skip + " Fragments").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
+            award(skip, p.position());
+            then.run();
+            return true;
+        });
+    }
+
+    /** A shop: four pieces of gear on pedestals with their prices, a healing draught, and a reroll that costs more each time. Walk onto one to buy it. */
+    private void shop(ServerPlayer p, Floor.Chamber c) {
+        c.cleared = true;
+        shopStock(p, c, 0);
+        say(p, "A merchant's stall. Stand on a piece to buy it.", false);
+    }
+
+    private void shopStock(ServerPlayer p, Floor.Chamber c, int rolls) {
+        int g = ++groups;
+        String[] kinds = {"melee", "armor", rnd.nextInt(3) == 0 ? "ranged" : "melee", "armor"};
+        List<BlockPos> spots = spots(c, kinds.length + 2);
+        for (int i = 0; i < kinds.length; i++) {
+            ItemStack s = gear(kinds[i], i == 2 ? 1 : 0);
+            if (s.isEmpty()) continue;
+            int price = priceOf(s);
+            Ped[] self = new Ped[1];
+            self[0] = ped(g, spots.get(i), Component.literal(s.getHoverName().getString() + "\n" + price + " Fragments").withStyle(net.minecraft.ChatFormatting.WHITE), s, () -> {
+                if (fragments < price) {
+                    say(p, "Not enough Fragments (" + price + ").", true);
+                    return false;
+                }
+                fragments -= price;
+                if (!p.getInventory().add(s.copy())) p.drop(s.copy(), false);
+                level.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 0.8f, 1.1f);
+                say(p, "Bought " + s.getHoverName().getString() + ".", true);
+                clearOne(self[0]);
+                return false;
+            });
+        }
+        ped(g, spots.get(kinds.length), Component.literal("Healing draught\n30 Fragments: heal 40%").withStyle(net.minecraft.ChatFormatting.GREEN), () -> {
+            if (fragments < 30) {
+                say(p, "Not enough Fragments (30).", true);
+                return false;
+            }
+            fragments -= 30;
+            p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.4f));
+            return false;
+        });
+        int cost = 8 + 6 * rolls;
+        ped(g, spots.get(kinds.length + 1), Component.literal("New stock\n" + cost + " Fragments").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
+            if (fragments < cost) {
+                say(p, "Not enough Fragments (" + cost + ").", true);
+                return false;
+            }
+            fragments -= cost;
+            clearGroup(g);
+            shopStock(p, c, rolls + 1);
+            return false;
+        });
     }
 
     private void take(ServerPlayer p, Boon b) {
@@ -606,11 +733,44 @@ public final class Delve {
         return out;
     }
 
-    private void ped(int g, BlockPos at, Component text, BooleanSupplier pick) {
+    private Ped ped(int g, BlockPos at, Component text, BooleanSupplier pick) {
+        return ped(g, at, text, ItemStack.EMPTY, pick);
+    }
+
+    /** A pedestal: stand on it to choose. {@code icon} floats over it (a rune for a boon's school, the gear itself in a shop). */
+    private Ped ped(int g, BlockPos at, Component text, ItemStack icon, BooleanSupplier pick) {
         BlockState under = level.getBlockState(at.below());
         level.setBlock(at.below(), Blocks.CHISELED_DEEPSLATE.defaultBlockState(), 2);
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.getX() + 0.5, at.getY() + 0.2, at.getZ() + 0.5, 6, 0.2, 0.1, 0.2, 0.01);
-        peds.add(new Ped(g, at, label(at.above(2), text, 0.5), pick, under));
+        Entity shown = null;
+        if (!icon.isEmpty()) {
+            CompoundTag t = new CompoundTag();
+            t.putString("id", "minecraft:item_display");
+            t.put("item", icon.save(new CompoundTag()));
+            t.putString("item_display", "fixed");
+            t.putString("billboard", "center");
+            shown = EntityType.create(t, level).orElse(null);
+            if (shown != null) {
+                shown.setPos(at.getX() + 0.5, at.getY() + 1.1, at.getZ() + 0.5);
+                level.addFreshEntity(shown);
+                labels.add(shown);
+            }
+        }
+        Ped d = new Ped(g, at, label(at.above(2), text, 0.5), shown, pick, under);
+        peds.add(d);
+        return d;
+    }
+
+    /** One pedestal gone (a shop item bought), the others stay. */
+    private void clearOne(Ped d) {
+        d.label().discard();
+        labels.remove(d.label());
+        if (d.icon() != null) {
+            d.icon().discard();
+            labels.remove(d.icon());
+        }
+        level.setBlock(d.pos().below(), d.under(), 2);
+        peds.remove(d);
     }
 
     private void pick(ServerPlayer p) {
@@ -633,10 +793,7 @@ public final class Delve {
     private void clearGroup(int g) {
         for (Ped d : new ArrayList<>(peds)) {
             if (d.group() != g) continue;
-            d.label().discard();
-            labels.remove(d.label());
-            level.setBlock(d.pos().below(), d.under(), 2);
-            peds.remove(d);
+            clearOne(d);
         }
     }
 
@@ -694,6 +851,103 @@ public final class Delve {
 
     private void award(int n) {
         fragments += Math.round(n * (1 + (float) build.frag));
+    }
+
+    /** {@code n} Fragments as heaps on the floor at {@code at}: the player picks them up by walking close. */
+    private void award(int n, Vec3 at) {
+        int v = Math.round(n * (1 + (float) build.frag));
+        if (v <= 0) return;
+        int[] count = new int[DelveItems.VALUES.length];
+        int rest = v;
+        for (int i = 0; i < count.length; i++) {
+            count[i] = rest / DelveItems.VALUES[i];
+            rest %= DelveItems.VALUES[i];
+        }
+        while (count[0] + count[1] + count[2] > 10) {                       // never a swarm: five singles fold into a cluster
+            if (count[2] >= 5) {
+                count[2] -= 5;
+                count[1]++;
+            } else if (count[1] >= 5) {
+                count[1] -= 5;
+                count[0]++;
+            } else break;
+        }
+        for (int i = 0; i < count.length; i++)
+            for (int k = 0; k < count[i]; k++) spill(DelveItems.fragment(DelveItems.VALUES[i]), DelveItems.VALUES[i], false, at);
+    }
+
+    private void dropKey(Vec3 at) {
+        spill(DelveItems.key(theme.id()), 0, true, at);
+    }
+
+    private void spill(ItemStack s, int value, boolean key, Vec3 at) {
+        if (s.isEmpty()) {
+            fragments += value;
+            return;
+        }
+        ItemEntity e = new ItemEntity(level, at.x, at.y + 0.6, at.z, s, (rnd.nextDouble() - 0.5) * 0.25, 0.25 + rnd.nextDouble() * 0.15, (rnd.nextDouble() - 0.5) * 0.25);
+        e.setPickUpDelay(32767);                                           // never picked up by the game: collect() takes it
+        e.setUnlimitedLifetime();
+        e.setGlowingTag(key);
+        level.addFreshEntity(e);
+        pickups.add(new Pick(e, value, key, age));
+    }
+
+    /** Heaps and keys within reach are taken (a Fragment adds to the wallet, a key goes to the pack); near ones drift to the player. */
+    private void collect(ServerPlayer p) {
+        if (pickups.isEmpty()) return;
+        for (var it = pickups.iterator(); it.hasNext(); ) {
+            Pick k = it.next();
+            ItemEntity e = k.e();
+            if (!e.isAlive()) {
+                it.remove();
+                continue;
+            }
+            if (age - k.born() < 12) continue;
+            Vec3 to = p.position().add(0, 0.7, 0).subtract(e.position());
+            double d = to.length();
+            if (d < 1.4) {
+                take(p, k);
+                e.discard();
+                it.remove();
+            } else if (d < 5) e.setDeltaMovement(e.getDeltaMovement().scale(0.6).add(to.normalize().scale(0.18)));
+        }
+    }
+
+    private void take(ServerPlayer p, Pick k) {
+        if (k.key()) {
+            ItemStack s = k.e().getItem().copy();
+            if (!p.getInventory().add(s)) p.drop(s, false);
+            level.playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.6f, 1.4f);
+            say(p, "A key.", true);
+        } else {
+            fragments += k.value();
+            level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.35f, 1.2f + Math.min(0.8f, k.value() / 30f));
+        }
+    }
+
+    /** Whatever still lies on the floor is taken at once (the floor is ending, or the run). */
+    private void collectAll(@Nullable ServerPlayer p) {
+        for (Pick k : pickups) {
+            if (!k.e().isAlive()) continue;
+            if (p != null) take(p, k);
+            else fragments += k.value();
+            k.e().discard();
+        }
+        pickups.clear();
+        seen.clear();
+    }
+
+    /** True when {@code p} carries a delve key, and one is taken. */
+    private boolean spendKey(ServerPlayer p) {
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+            ItemStack s = p.getInventory().getItem(i);
+            if (DelveItems.isKey(s)) {
+                s.shrink(1);
+                return true;
+            }
+        }
+        return false;
     }
 
     private void say(ServerPlayer p, String s, boolean bar) {

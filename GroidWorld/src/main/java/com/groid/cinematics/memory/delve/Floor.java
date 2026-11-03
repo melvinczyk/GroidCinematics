@@ -37,7 +37,7 @@ import java.util.Set;
  */
 final class Floor {
     /** Archaion marks where an Archaic stands with a coloured concrete block. */
-    private static final Set<Block> MARKERS = Set.of(Blocks.WHITE_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE, Blocks.GRAY_CONCRETE, Blocks.BLACK_CONCRETE, Blocks.YELLOW_CONCRETE,
+    static final Set<Block> MARKERS = Set.of(Blocks.WHITE_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE, Blocks.GRAY_CONCRETE, Blocks.BLACK_CONCRETE, Blocks.YELLOW_CONCRETE,
             Blocks.CYAN_CONCRETE);
 
     /** One room of the floor. */
