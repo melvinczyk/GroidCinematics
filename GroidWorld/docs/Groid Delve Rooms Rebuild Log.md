@@ -6,14 +6,24 @@ Nov 2, 2026 · @leaf
 
 The memory delve's rooms are being rebuilt by hand after the first generated set was rejected as too big, too empty and badly textured. Eight room sets are now wired into `themes.json`: the **Toxic Caves**, the **Ancient Keep** (Archaion), the **Labyrinth** (Asterion), the **Cursed Tomb**, and, new on 2 Nov, the **Copper Works**, the **Frozen Prison**, the **Stone Labyrinth** and the **Magnetic Caves**. Every set has a boss room, at least three miniboss arenas, trap rooms and vertical rooms, and every hand-built room passes the walk check. Only the Toxic Caves has been played in game.
 
-Everything sits uncommitted on branch `claude/delve-rooms-3`. Next: check the Tomb in game, then build, bump the version and merge.
+Round 5 (3 Nov, 0.162.0): 36 more hand-built rooms in the Keep, the Labyrinth and the Toxic Caves, a stricter walk check (no climb may need a
+jump; the top step is flush), themes gated on the mods they are built of, and every finding written up for the next builder in
+`docs/delve/REFERENCES.md`. Next: the Copper Works, Frozen Prison, Tomb, Stone Labyrinth and Magnetic Caves (10+ rooms each, and their older
+rooms rechecked), then three new sets: Infernal Sanctum, Soul Sanctum, Salt Shrine.
 
 ## Timeline
 
-All on 2 Nov 2026, newest first.
+Newest first (2 Nov unless marked).
 
 | Step | What happened |
 | --- | --- |
+| 3 Nov: 0.162.0 merged | Keep (13), Labyrinth (12), Toxic (11) rooms; docs/delve/REFERENCES.md; render tools in tools/ |
+| 3 Nov: walk model counts half blocks | Slabs stand half a block lower, a stair is a run of half steps, acid is swum; cave slopes: slab for one rise, stairs for a run |
+| 3 Nov: stair rule | Your rule: the top step is a stair flush with the floor; the check fails hops and prints where (`HOPS`, `tools/room_hops.py`) |
+| 3 Nov: props with intent | Your rule: no random blocks; the Keep's ore scatter and the Toxic drum racks made orderly |
+| 3 Nov: themes `requires` | A set built of a mod's blocks is skipped without that mod (`DelveData`) |
+| 3 Nov: new sets chosen | Infernal Sanctum, Soul Sanctum (Nether Expansion's sanctum), Salt Shrine (Galosphere) |
+| 3 Nov: references re-studied | WDA asylum, mines, foundry; Archaion library and tram; Asterion catacombs; Alex's Caves ruins; Nether Expansion sanctum; Galosphere shrine |
 | Four new sets wired in | Copper Works (19 rooms) and Frozen Prison (19) built by hand; Stone Labyrinth (17) and Magnetic Caves (20, 11 new) finished and wired |
 | Keep and Toxic filled out | Keep: 3 miniboss arenas, 2 trap rooms, 2 vertical rooms; Toxic: Sinkhole, Mine Shaft (vertical), Flame Gallery (trap) |
 | Labyrinth rebuilt by hand | 8 new rooms and 2 passages in Asterion's own style; Asterion's 12 ported rooms kept |
@@ -133,6 +143,14 @@ The direction is set by these, in the order you gave them.
 9. The Seep was the right direction: build more.
 10. The toxic caves must feel dark: no lanterns, more toxic waste.
 11. Give the Keep and Labyrinth rooms the same treatment: research, then hand-craft each in its own style.
+12. (3 Nov) 10+ more rooms for every set, more variety, more verticality and flow, rooms built for movement and combat; no size limit
+    (bigger battle rooms too); every set keeps a boss room, three miniboss rooms, traps and verticals.
+13. (3 Nov) More decoration from any pack mod, as optional dependencies that never crash; new sets of your choosing: Infernal Sanctum, Soul
+    Sanctum (port Nether Expansion's sanctum and build more like it), Salt Shrine.
+14. (3 Nov) Do the sets one after another in this session, not with parallel agents.
+15. (3 Nov) Place every block with intent: no random grindstones, ores or other scatter.
+16. (3 Nov) Stairs: the top level needs a stair too, so players get onto the next level smoothly.
+17. (3 Nov) Write everything found (reference structures, details) into the docs for other agents, and merge and push.
 
 ## Open items
 
@@ -140,7 +158,9 @@ The direction is set by these, in the order you gave them.
 - [x] Build the Cursed Tomb and wire it into `themes.json`
 - [ ] Play a floor of the Tomb, Copper Works, Frozen Prison, Stone Labyrinth and Magnetic Caves in game and review the shots
 - [ ] Hand-dress second and third variants of the remaining rooms (the Tomb is the first set where nearly every room has a `_b`)
-- [ ] Re-record the literals test snapshot, build, bump `mod_version`, merge into master and tag
+- [x] Re-record the literals test snapshot, build, bump `mod_version`, merge into master and tag (0.162.0)
+- [ ] Round 5 for the Copper Works, Frozen Prison, Tomb, Stone Labyrinth, Magnetic Caves (docs/delve/REFERENCES.md has the plan)
+- [ ] Build the Infernal Sanctum, Soul Sanctum and Salt Shrine sets
 - [ ] Restart a session so the structure tool's own commands load
 - [ ] Decide a fixed boss for the Toxic Caves, or keep the memory boss
 - [x] Rooms after Trials and EEEAB's coreforge, in a set of their own (the Copper Works)

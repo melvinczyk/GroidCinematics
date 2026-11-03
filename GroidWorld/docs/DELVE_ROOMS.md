@@ -110,6 +110,11 @@ Archaion's teleporter pads (`Room.teleporter`) carry a player to the nearest pad
 
 ## Looking at rooms
 
+docs/delve/REFERENCES.md has the reference structures (which mod, which file, what it teaches), the decoration the pack offers, the user's
+rules and what is left to build. Render any structure with the pack's textures: `tools/struct_look.py` (cutaways per height, near walls
+stripped, plans, zoom) and `tools/struct_sheet.py` (a contact sheet); `tools/room_hops.py <maker> <room>` explains a stair-rule failure.
+
+
 - Without the game: `python tools/room_check.py <room.nbt> ... [--plan] [--top N]` (levels, openness, palette, spawns, events, the walk, a map);
   `python tools/room_preview.py out.png <room.nbt> ...` draws them from above with the roof cut away.
 - In game: `./gradlew runClient -Pautoshot=keeprooms -Pkeeprooms=<id,id#1,...> [-Pdelvetheme=asterion|toxic]` (`id#n`: its variant n) places each room alone and shoots it from its
