@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -209,7 +210,15 @@ final class RoomEvents {
     }
 
     private void rise(Mark m, int layer) {
-        BlockState fluid = m.s("fluid", "lava").equals("water") ? Blocks.WATER.defaultBlockState() : Blocks.LAVA.defaultBlockState();
+        String kind = m.s("fluid", "lava");
+        BlockState fluid = switch (kind) {
+            case "water" -> Blocks.WATER.defaultBlockState();
+            case "acid" -> {                                                                          // Alex's Caves' acid, when it is installed
+                BlockState acid = BuiltInRegistries.BLOCK.get(new ResourceLocation("alexscaves:acid")).defaultBlockState();
+                yield acid.isAir() ? Blocks.WATER.defaultBlockState() : acid;
+            }
+            default -> Blocks.LAVA.defaultBlockState();
+        };
         int rad = m.i("r", 6);
         BlockPos c = m.pos().above(layer);
         for (int x = -rad; x <= rad; x++)

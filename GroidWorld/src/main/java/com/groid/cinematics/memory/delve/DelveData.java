@@ -53,14 +53,17 @@ final class DelveData {
                 JsonObject x = f.getAsJsonObject();
                 List<RoomKind> kinds = new ArrayList<>();
                 if (x.has("kinds")) for (String k : strings(x.getAsJsonArray("kinds"))) kinds.add(RoomKind.valueOf(k.toUpperCase(Locale.ROOT)));
+                List<ResourceLocation> variants = new ArrayList<>();
+                if (x.has("variants")) for (String v : strings(x.getAsJsonArray("variants"))) variants.add(new ResourceLocation(v));
                 pieces.add(new Theme.Piece(x.get("id").getAsString(), new ResourceLocation(x.get("template").getAsString()), x.has("weight") ? x.get("weight").getAsInt() : 10,
-                        x.has("max") ? x.get("max").getAsInt() : 1, kinds));
+                        x.has("max") ? x.get("max").getAsInt() : 1, kinds, variants));
             }
             ResourceLocation boss = o.has("boss") ? new ResourceLocation(o.get("boss").getAsString()) : null;
             if (boss != null && !ForgeRegistries.ENTITY_TYPES.containsKey(boss)) boss = null;
             if (fam.isEmpty() || elites.isEmpty() || pieces.isEmpty()) continue;
             themes.add(new Theme(o.get("id").getAsString(), o.get("name").getAsString(), pieces, o.get("start").getAsString(), o.get("guardian").getAsString(),
-                    o.get("size").getAsInt(), fam, elites, boss, new ResourceLocation(o.get("seal").getAsString()), new ResourceLocation(o.get("bars").getAsString())));
+                    o.get("size").getAsInt(), fam, elites, boss, new ResourceLocation(o.get("seal").getAsString()), new ResourceLocation(o.get("bars").getAsString()),
+                    o.has("boss_room") ? o.get("boss_room").getAsString() : null));
         }
         return themes;
     }

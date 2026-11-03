@@ -86,6 +86,10 @@ public final class AutoShot {
             world = "memory_test";
             flat = true;
         }
+        if (MODE.equals("refrooms")) {       // other mods' rooms placed from files and shot (RefShots): a flat world of its own
+            world = "ref_test";
+            flat = true;
+        }
         if (MODE.equals("bossreset")) {      // /groid reset on each boss: a flat world of its own
             world = "reset_test";
             flat = true;
@@ -340,6 +344,15 @@ public final class AutoShot {
         }
         if (MODE.startsWith("bossfix")) {
             FixShots.plan(MODE.equals("bossfixhunt"));
+            return;
+        }
+        if (MODE.equals("refrooms")) {
+            RefShots.plan();
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] done");
+                mc.stop();
+                return true;
+            });
             return;
         }
         if (MODE.equals("memory") || MODE.equals("labyrinth") || MODE.equals("delve") || MODE.equals("keeprooms") || MODE.equals("delveboss")) {

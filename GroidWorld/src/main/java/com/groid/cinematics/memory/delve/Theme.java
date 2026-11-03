@@ -8,17 +8,21 @@ import java.util.List;
 /**
  * A room set and its mob table (data/groidcinematics/memory/delve/themes.json): authored rooms (structure templates whose jigsaw blocks are the doorways) that
  * {@link Layout} joins into a floor, the start room (its "main" doorway leads to the guardian room), the guardian room, how many rooms a floor has, and who
- * lives there. {@code boss}: the final floor's boss, or null for the orb tier's memory boss.
+ * lives there. {@code boss}: the final floor's boss, or null for the orb tier's memory boss. {@code bossRoom}: the room the last floor ends in instead of the
+ * guardian room, or null.
  */
 public record Theme(String id, String name, List<Piece> pieces, String start, String guardian, int rooms, List<Family> families, List<ResourceLocation> elites,
-                    @Nullable ResourceLocation boss, ResourceLocation seal, ResourceLocation bars) {
+                    @Nullable ResourceLocation boss, ResourceLocation seal, ResourceLocation bars, @Nullable String bossRoom) {
     public enum Role { MELEE, RANGED, SKIRMISHER, BRUTE, FLYER, SUPPORT }
 
     /** One entry in a set's table: what it costs the director, when it first appears and how often it is drawn. */
     public record Family(ResourceLocation entity, Role role, int cost, int min, int weight) {}
 
-    /** A room template: how often and how many times a floor it is used, and what it may be used for (fights, or a quiet room: shrine, altar, rest, treasure). */
-    public record Piece(String id, ResourceLocation template, int weight, int max, List<RoomKind> kinds) {}
+    /**
+     * A room template: how often and how many times a floor it is used, and what it may be used for (fights, or a quiet room: shrine, altar, rest, treasure).
+     * {@code variants}: other templates of the same room (same size and doorways, other cover, traps and props), one drawn each time the room is placed.
+     */
+    public record Piece(String id, ResourceLocation template, int weight, int max, List<RoomKind> kinds, List<ResourceLocation> variants) {}
 
     @Nullable
     Piece piece(String id) {

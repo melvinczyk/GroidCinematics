@@ -22,7 +22,11 @@ final class Layout {
     record Conn(BlockPos pos, Direction facing, boolean main) {}
 
     /** A room as the layout sees it: its size and its doorways. */
-    record Shape(String id, Vec3i size, List<Conn> conns, int weight, int max) {}
+    record Shape(String id, Vec3i size, List<Conn> conns, int weight, int max, boolean passage) {
+        Shape(String id, Vec3i size, List<Conn> conns, int weight, int max) {
+            this(id, size, conns, weight, max, false);
+        }
+    }
 
     /** A room on the floor. Door {@code i} is {@code shape.conns().get(i)} in the world; {@code link[i]} is the room behind it, or -1 when it is sealed. */
     static final class Placed {
@@ -81,14 +85,31 @@ final class Layout {
         List<int[]> open = new ArrayList<>();
         for (int i = 0; i < start.conns().size(); i++) if (s.link[i] < 0) open.add(new int[]{0, i});
         int[] used = new int[pool.size()];
-        while (rooms.size() < size + 2 && !open.isEmpty()) {
-            int[] d = open.remove(r.nextInt(open.size()));
+        List<int[]> next = new ArrayList<>();                                                  // a passage's far ends: grown from first, so no corridor is left a dead end
+        while ((realRooms() < size + 2 || !next.isEmpty()) && !(open.isEmpty() && next.isEmpty())) {      // a passage left open still gets its room
+            if (next.isEmpty() && realRooms() >= size + 2) break;
+            int[] d = !next.isEmpty() ? next.remove(next.size() - 1) : open.remove(r.nextInt(open.size()));
+            boolean fromPassage = rooms.get(d[0]).shape.passage();
             int before = rooms.size();
-            if (!join(d[0], d[1], pool, used, bounds, r, false)) continue;
+            if (!join(d[0], d[1], fromPassage ? roomsOnly(pool) : pool, used, bounds, r, false)) continue;
             Placed n = rooms.get(before);
-            for (int i = 0; i < n.shape.conns().size(); i++) if (n.link[i] < 0) open.add(new int[]{before, i});
+            for (int i = 0; i < n.shape.conns().size(); i++) if (n.link[i] < 0) (n.shape.passage() ? next : open).add(new int[]{before, i});
         }
         return true;
+    }
+
+    /** Rooms placed so far that are rooms (passages are not counted in a floor's size). */
+    private int realRooms() {
+        int n = 0;
+        for (Placed p : rooms) if (!p.shape.passage()) n++;
+        return n;
+    }
+
+    /** What a passage may lead to: rooms, never another passage straight after it. */
+    private static List<Shape> roomsOnly(List<Shape> pool) {
+        List<Shape> out = new ArrayList<>();
+        for (Shape s : pool) out.add(s.passage() ? new Shape(s.id(), s.size(), s.conns(), 0, s.max(), true) : s);
+        return out;
     }
 
     /** Fits a room from {@code from} onto open doorway {@code door} of room {@code at}; false when none fits (the doorway will be sealed). */

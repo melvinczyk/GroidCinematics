@@ -2,15 +2,63 @@
 
 The memory delve (`memory/delve/`) builds each floor from one room set in `data/groidcinematics/memory/delve/themes.json`. A run draws one set:
 
-- **The Ancient Keep** (Archaion): the ported keep rooms, plus rooms from `tools/make_keep_rooms.py` (structures in `structures/archaion/delve/`).
-- **The Labyrinth of Asterion**: Asterion's own catacomb and forge rooms, ported, plus new ones, all from `tools/make_asterion_rooms.py`
-  (structures in `structures/asterion/delve/`; it reads the Asterion jar from a CurseForge instance, or `--jar`). Mobs are the pack's (The Graveyard,
-  Eeeab's immortals, Twilight Forest's minotaur). The last floor ends with Asterion's own Minotaur, fought in its own arena: its AI is tied to the arena at a
-  level's origin, so `memory/delve/MinotaurBout` builds the arena round the Memory dimension's origin (that plot is never given to a run), brings the player in
-  by the south gate and, two seconds later (once the player's chunks hold it), wakes the Minotaur behind the north gate, whose chunks stay force-loaded for the
-  bout. One bout at a time; a second run reaching it meanwhile gets the memory boss. `-Pautoshot=delveboss -Pdelvetheme=asterion` goes straight to it.
+- **The Ancient Keep** (Archaion): Archaion's own keep rooms (`structures/archaion/ancient_keep`, ported as they are; their `_x` copies are their
+  variants), and hand-built keep rooms from `tools/make_keep_rooms.py` (`structures/archaion/delve`: scriptorium, cell row, ore store, sentinel
+  hall, armoury, pump room, smithy, sculk vault; keep corridor and keep stair as passages). Guardian: the Sentinel Forge. Boss room: Archaion's
+  arena, where the Last of Deepslate fights.
+- **The Labyrinth of Asterion**: Asterion's own rooms, ported (its catacomb cells, crossings, parkour and puzzle rooms, the cursed brazier room,
+  the forge, the gold reserves and the staircase; lofts its builders reached by a vine get a ladder), and hand-built rooms in its style, all
+  from `tools/make_asterion_rooms.py` (`structures/asterion/delve`: bone store, counting house, bull stalls, lamenters' crypt, fire works;
+  maze corridor and maze stair as passages). Entrance: the Gate Hall. Guardian: the Threshing Floor. Boss room: the Bull Gate; the last
+  floor's boss is Asterion's own Minotaur in its own arena (`memory/delve/MinotaurBout`, built round the Memory dimension's origin, one bout at
+  a time; `-Pautoshot=delveboss -Pdelvetheme=asterion` goes straight to it).
+- **The Toxic Caves** (Alex's Caves): dark radrock caverns with ruined pre-war buildings in them, hand-drawn in `tools/make_toxic_rooms.py`
+  (`structures/toxic/delve`): no lanterns (the light is the acid's and the uranium's), toxic waste spilled through every room. Mobs:
+  Gammaroach, Nucleeper, Brainiac (without Alex's Caves the set has no mobs and is skipped). Entrance: the Cave Mouth. Guardian: the
+  Containment Cavern. Boss room: the Meltdown Cavern, where the orb tier's memory boss is fought. Tunnels as passages.
 
-Both generators share the `Room` builder in `make_keep_rooms.py`. Run them from `GroidWorld/`; they write gzip without a timestamp, so rooms that did not
+- **The Cursed Tomb** (Cataclysm's cursed pyramid): the trap-heavy set, `tools/make_tomb_rooms.py` (`structures/tomb/delve`), docs/delve/tomb.md.
+- **The Copper Works** (Trial Chambers, EEEAB's coreforge): a buried workshop-vault of tuff, dungeon brick and copper in every stage of weathering,
+  `tools/make_copper_rooms.py` (`structures/copper/delve`), docs/delve/copper.md. Mobs: EEEAB's Immortals. Guardian: the Crucible. Boss room:
+  the Heart Engine (EEEAB's Immortal).
+- **The Frozen Prison** (Cataclysm's frosted prison): an ice-locked prison under a glacier, `tools/make_frozen_rooms.py` (`structures/frozen/delve`),
+  docs/delve/frozen.md. Mobs: draugr, strays, Aptrgangr. Guardian: the Warden's Hall. Boss room: the Frozen Chapel (Maledictus).
+- **The Stone Labyrinth** (Dungeon Now Loading, CC0): `tools/make_stone_labyrinth_rooms.py` (`structures/stone_labyrinth/delve`),
+  docs/delve/stone_labyrinth.md. Guardian: the Pillar Sanctum. Boss room: the Throne of Duality (Fairkeeper Ouros).
+- **The Magnetic Caves** (Alex's Caves): galena caverns with the ruins of a magnet works, `tools/make_magnetic_rooms.py` (`structures/magnetic/delve`),
+  docs/delve/magnetic.md. Guardian: the Field Ring. Boss room: the Magnet Foundry (the orb tier's memory boss).
+
+Every set has an entrance, a guardian, a boss room, at least three miniboss arenas (kind `elite` first), trap rooms (traps on pulses, crumbling
+floors, rising fluids) and vertical rooms (three or more floors, ten or more blocks of climb). docs/delve/<set>.md has each set's roster.
+
+**Passages** (`"kinds": ["passage"]`) are corridors, stairs and tunnels the floor builder puts between rooms: never fought in, not counted in a
+floor's size, and a passage's far end always gets a room (`Layout`).
+
+A set names its `start` room, its `guardian` (the room every floor ends in) and its `boss_room` (the last floor ends there instead). A room's
+`variants` are other templates of it, one drawn each time it is placed (`Floor.variants`): they must match it (size and doorways), or they are
+left out with a warning.
+
+## Designing a room
+
+Archaion's keep and Asterion's catacombs were read room by room before these were built (`tools/room_check.py --plan` on their templates); what
+makes theirs good, and what every room here keeps to:
+
+- **A place, not a hall.** Each room is something: a barracks, a cell block, an archive, an ossuary, a pump room. Its props say so, and they are
+  the cover: bunks, racks, shelves, consoles, drums, sarcophagi.
+- **Zones.** Two to four parts split by partitions, colonnades or furniture, with more than one way between them. No big flat field: the share
+  of floor whose 7x7 neighbourhood is all floor at one height stays under 12% (`open` in the walk check).
+- **Levels.** Two or more floor heights joined by stairs: a loft, a gallery or catwalk over a lower floor, a sunken pit, terraces. Doorways sit on
+  different levels, so a room joins levels of the floor.
+- **Walkable.** A player walks, steps up one block (or onto a stair or slab), drops down, climbs ladders or scaffolding, or jumps a one-block gap,
+  and nothing more. Every doorway reaches every other; nearly all floor is reached (what is not is the top of something, or a sealed cell).
+- **Hazards in the room's own terms:** lava under grates, acid in sumps, fire traps in the walls on a pulse (below), never a gap to jump.
+- **Built by hand.** Each room is placed block by block (a cave as a drawn map of floor heights and head room), looked at from inside in
+  sectioned real-texture renders and in game from its doorways, and fixed until it reads: docs/proposals/DELVE_ROOMS_V2.md has the research.
+
+The generators share `tools/delve_kit.py`: the `Room` builder and its parts (`platform`, `balcony`, `flight`, `partition`, `pit`, `ladder`,
+`pillar`, `railing`), the walk check every room must pass before it is written (`check`, from `room_check.Walk`), `reach_lofts` (a ported room's
+lofts its builders reached by a vine or a jump get a ladder) and `auto_markers` (spawn spots for a room with too few). A room that fails prints its
+plan (heights, unreached floor as symbols) and why. Run the generators from `GroidWorld/`; they write gzip without a timestamp, so rooms that did not
 change stay byte-identical.
 
 ## A room's parts
@@ -44,6 +92,7 @@ Archaion's teleporter pads (`Room.teleporter`) carry a player to the nearest pad
 
 ## Looking at rooms
 
-- Without the game: `python tools/room_preview.py out.png <room.nbt> ...` draws them from above with the roof cut away.
-- In game: `./gradlew runClient -Pautoshot=keeprooms -Pkeeprooms=<id,id,...> [-Pdelvetheme=asterion]` places each room alone and shoots it from its
+- Without the game: `python tools/room_check.py <room.nbt> ... [--plan] [--top N]` (levels, openness, palette, spawns, events, the walk, a map);
+  `python tools/room_preview.py out.png <room.nbt> ...` draws them from above with the roof cut away.
+- In game: `./gradlew runClient -Pautoshot=keeprooms -Pkeeprooms=<id,id#1,...> [-Pdelvetheme=asterion|toxic]` (`id#n`: its variant n) places each room alone and shoots it from its
   doorway, from above, and from above after its events have run two waves (`keep_<id>_c.png`).

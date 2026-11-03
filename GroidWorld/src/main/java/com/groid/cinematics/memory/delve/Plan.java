@@ -41,6 +41,7 @@ public final class Plan {
         RoomKind[] kind = new RoomKind[n];
         kind[0] = RoomKind.START;
         kind[1] = floor == FLOORS - 1 ? RoomKind.BOSS : RoomKind.GUARDIAN;
+        for (int i = 2; i < n; i++) if (allowed.get(i).equals(List.of(RoomKind.PASSAGE))) kind[i] = RoomKind.PASSAGE;
         List<RoomKind> quiet = new ArrayList<>(List.of(RoomKind.BOON, RoomKind.REST));
         if (r.nextInt(2) == 0) quiet.add(RoomKind.CURSE);
         if (route.rich() || r.nextInt(3) == 0) quiet.add(RoomKind.TREASURE);

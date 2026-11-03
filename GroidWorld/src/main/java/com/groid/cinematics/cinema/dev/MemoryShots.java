@@ -210,7 +210,7 @@ final class MemoryShots {
             return true;
         });
         AutoShot.wait(200);
-        for (String room : System.getProperty("groidcine.keeprooms", "crucible,prison_block,cistern,sentinel_gallery,echo_vault,broken_bridge").split(","))
+        for (String room : System.getProperty("groidcine.keeprooms", "barracks,cell_block,archive,cistern,smeltery,chapel").split(","))
             for (boolean high : new boolean[]{false, true}) {
                 AutoShot.step((mc, p) -> {
                     var d = MemoryRealm.delve(p);

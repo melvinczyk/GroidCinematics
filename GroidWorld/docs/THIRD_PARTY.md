@@ -20,9 +20,6 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   `/groid devourer ...`.
 - **The Abyssal Corrupter** by EdDYON (1.0.0; model by Black Star Glitters): `added/abyssal`, the summoning altar (no recipe) and its ritual site.
   `/groid abyssal test ...` (creative).
-- **Stellaria** by Keko (MIT, Fabric 1.21.1, 2.0.2, backported): `added/stellaria`, Zregos and Einfarbig with their minions and projectiles only. One table
-  (`client/StellariaRenderers`) draws every body instead of their 57 renderer and model classes; their Veil shaders, lights, skies (131 MB of sky images),
-  screen effects and particles are not ported, and their lasers, which the client measured, are measured by the server. `/groid stellaria zregos|einfarbig|cleanup`.
 - **Mech Monstrosity** (a memory boss) by bbsdbz / Judica (MCreator, MechMonstrosity 1.19.2 Beta 0.2.1, All Rights Reserved, with permission): `added/mechmonstrosity`, ported from
   1.19.2 / GeckoLib 3 to 1.20.1 / GeckoLib 4 (decompiled, SRG names remapped to Mojang's, damage sources moved to the 1.20 data-driven ones: its "ignore armour" hits are
   plain mob attacks now). The boss, its second form (`mech_monstrosity_02`) and its missile, rocket and MBA-05/14 drones; its attacks run off the
