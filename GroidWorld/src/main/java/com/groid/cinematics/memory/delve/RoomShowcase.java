@@ -135,9 +135,9 @@ public final class RoomShowcase {
         return "room";
     }
 
-    /** Exactly as authored: no neighbour or shape updates (they would reconnect bars, snuff lit lamps, add empty item lists), no entities. */
+    /** As the game places a room (neighbour and shape updates on: stairs turn their corners, bars connect), so what is edited is what a player meets; no entities. */
     private static StructurePlaceSettings place() {
-        return new StructurePlaceSettings().setIgnoreEntities(true).setKnownShape(true);
+        return new StructurePlaceSettings().setIgnoreEntities(true);
     }
 
     /** Placing leaves fluid and block ticks scheduled (lava spreading, lamps snuffing): drop them so the room stays as authored until it is edited. */
@@ -329,7 +329,7 @@ public final class RoomShowcase {
             }
             BlockPos at = new BlockPos(x, y, z);
             base(level, at, size);
-            t.placeInWorld(level, at, at, place(), level.getRandom(), 2 | 16);
+            t.placeInWorld(level, at, at, place(), level.getRandom(), 2);
             still(level, at, size);
             Entry e = new Entry();
             hide(level, t, at, e);
@@ -558,7 +558,7 @@ public final class RoomShowcase {
                 Files.copy(from, root().resolve(e.file + ".nbt"), StandardCopyOption.REPLACE_EXISTING);
                 StructureTemplate t = load(level, e.file);
                 base(level, e.pos(), e.size());
-                t.placeInWorld(level, e.pos(), e.pos(), place(), level.getRandom(), 2 | 16);
+                t.placeInWorld(level, e.pos(), e.pos(), place(), level.getRandom(), 2);
                 e.marks = new ArrayList<>();
                 hide(level, t, e.pos(), e);
                 still(level, e.pos(), e.size());

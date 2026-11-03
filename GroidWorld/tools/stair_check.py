@@ -13,6 +13,17 @@ from mcstructure_mcp.structure import Structure
 from mcstructure_mcp import walkable
 
 
+MARKS = ("white_concrete", "light_gray_concrete", "gray_concrete", "black_concrete", "yellow_concrete", "cyan_concrete", "structure_block")
+
+
+def load(f):
+    """A room as the game places it: spawn markers and event blocks are taken out when a room is placed, so they count as air here."""
+    s = Structure.load(f)
+    for p, st in list(s.blocks.items()):
+        if st.split("[")[0].split(":")[-1] in MARKS: s.blocks[p] = "minecraft:air"
+    return s
+
+
 def rooms(args):
     for a in args:
         if os.path.isdir(a):
@@ -27,7 +38,7 @@ def main(argv):
     kinds = collections.Counter()
     for f in rooms([a for a in argv if not a.startswith("--")]):
         try:
-            probs, stats = walkable.check(Structure.load(f))
+            probs, stats = walkable.check(load(f))
         except Exception as e:
             print(os.path.basename(f), "UNREADABLE", e)
             continue

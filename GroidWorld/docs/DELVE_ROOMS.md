@@ -138,7 +138,7 @@ so a saved edit shows on the next `place` with no rebuild. `<gameDir>/delve_room
 what was placed; a save writes exactly that box to exactly that file, and never a room that has not changed. Before a write the file is copied to
 `delve_rooms/backups/<set>/<room>.orig.nbt` (once) and `<room>.<timestamp>.nbt`; the write goes to a temp file, is read back and compared, then moved into place.
 A save refuses an empty room, a missing source file, and a room whose jigsaw count changed (`force` if meant). Edit inside the box: a room cannot be resized here.
-Rooms are placed with no neighbour updates and their scheduled ticks dropped, so they stay as authored until you touch them (a hopper's cooldown is ignored).
+Rooms are placed as the game places them (neighbour and shape updates on, so stairs turn their corners and bars connect) with their scheduled ticks dropped, so they hold still until you touch them (a hopper's cooldown is ignored). Spawn markers (the coloured concrete) are not shown: they are hidden on placement and written back on save.
 Saved files spell out default block properties (`waterlogged:false`), so a saved room's file differs in bytes, not in blocks.
 
 Test it: `./gradlew runClient -Pautoshot=roomtool -Proomset=<set> [-Proomname=a,b,c]`: places the set, edits three rooms (blocks on three layers, a stair state, a chest holding diamonds, a solid corner carved to air), saves, places the set again from the files, checks every edit with `execute if block|data` (`Test passed` in the log), restores the originals and clears. Verified 3 Nov 2026 on Copper (42 rooms) and Asterion (52): 18 of 18 checks each, no file left changed.
