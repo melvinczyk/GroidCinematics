@@ -132,7 +132,7 @@ public final class Delve {
         clearLabels();
         if (floor != null) floor.clear();
         int size = theme.rooms() + route.extra() + floorNo;
-        floor = Floor.build(level, theme, o, size, rnd);
+        floor = Floor.build(level, theme, o, size, floorNo == Plan.FLOORS - 1, rnd);
         if (floor == null) throw new IllegalStateException("the floor could not be laid out");
         plan();
         clearedHere = 0;
@@ -614,7 +614,7 @@ public final class Delve {
             int to = c.at.link[d];
             if (to < 0) continue;
             Floor.Chamber t = floor.rooms.get(to);
-            if (t.kind == RoomKind.START) continue;
+            if (t.kind == RoomKind.START || t.kind == RoomKind.PASSAGE) continue;
             BlockPos at = floor.sign(c, t);
             if (at == null) continue;
             MutableComponent text = Component.literal(t.kind.label).withStyle(t.kind.fights ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.AQUA);

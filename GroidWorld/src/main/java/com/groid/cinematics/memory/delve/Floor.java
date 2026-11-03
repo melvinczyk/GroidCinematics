@@ -3,6 +3,7 @@ package com.groid.cinematics.memory.delve;
 import com.groid.cinematics.GroidCinematics;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -83,11 +84,14 @@ final class Floor {
         this.bars = (b == null || b == Blocks.AIR ? Blocks.IRON_BARS : b).defaultBlockState();
     }
 
-    /** Lays out and places a floor of {@code theme} around {@code origin} (the plot's centre), or null when its rooms cannot be read. */
+    /**
+     * Lays out and places a floor of {@code theme} around {@code origin} (the plot's centre), or null when its rooms cannot be read. The {@code last} floor ends
+     * in the set's boss room, when it has one. Each room is placed from one of its variants, drawn here.
+     */
     @Nullable
-    static Floor build(ServerLevel level, Theme theme, BlockPos origin, int size, RandomSource r) {
+    static Floor build(ServerLevel level, Theme theme, BlockPos origin, int size, boolean last, RandomSource r) {
         Floor f = new Floor(level, theme);
-        Map<String, StructureTemplate> tmpl = new HashMap<>();
+        Map<String, List<StructureTemplate>> tmpl = new HashMap<>();
         Map<String, Layout.Shape> shapes = new HashMap<>();
         Map<String, List<BlockState>> finals = new HashMap<>();
         for (Theme.Piece p : theme.pieces()) {
@@ -103,14 +107,16 @@ final class Floor {
                 conns.add(new Layout.Conn(j.pos(), JigsawBlock.getFrontFacing(j.state()), pool.contains("main_path")));
                 fin.add(parse(j.nbt() == null ? "minecraft:air" : j.nbt().getString("final_state")));
             }
-            tmpl.put(p.id(), t);
-            shapes.put(p.id(), new Layout.Shape(p.id(), t.getSize(), conns, p.weight(), p.max()));
+            tmpl.put(p.id(), variants(level, p, t));
+            shapes.put(p.id(), new Layout.Shape(p.id(), t.getSize(), conns, p.weight(), p.max(), p.kinds().equals(java.util.List.of(RoomKind.PASSAGE))));
             finals.put(p.id(), fin);
         }
-        Layout.Shape start = shapes.get(theme.start()), guardian = shapes.get(theme.guardian());
+        String end = last && theme.bossRoom() != null && shapes.containsKey(theme.bossRoom()) ? theme.bossRoom() : theme.guardian();
+        Layout.Shape start = shapes.get(theme.start()), guardian = shapes.get(end);
         if (start == null || guardian == null) return null;
         List<Layout.Shape> pool = new ArrayList<>();
-        for (Theme.Piece p : theme.pieces()) if (shapes.containsKey(p.id()) && !p.id().equals(theme.start()) && !p.id().equals(theme.guardian())) pool.add(shapes.get(p.id()));
+        for (Theme.Piece p : theme.pieces())
+            if (shapes.containsKey(p.id()) && !p.id().equals(theme.start()) && !p.id().equals(theme.guardian()) && !p.id().equals(theme.bossRoom())) pool.add(shapes.get(p.id()));
         BoundingBox bounds = new BoundingBox(origin.getX() - 118, origin.getY() - 40, origin.getZ() - 118, origin.getX() + 118, origin.getY() + 100, origin.getZ() + 118);
         Layout l = Layout.grow(start, guardian, pool, size, origin, bounds, r);
         if (l == null) return null;
@@ -118,7 +124,8 @@ final class Floor {
             Layout.Placed p = l.rooms.get(i);
             f.rooms.add(new Chamber(i, p, theme.piece(p.shape.id())));
             StructurePlaceSettings set = new StructurePlaceSettings().setRotation(p.rot).setRotationPivot(BlockPos.ZERO).setIgnoreEntities(true);
-            StructureTemplate t = tmpl.get(p.shape.id());
+            List<StructureTemplate> vs = tmpl.get(p.shape.id());
+            StructureTemplate t = vs.get(r.nextInt(vs.size()));
             t.placeInWorld(level, p.origin, p.origin, set, r, 2);
             f.marks(f.rooms.get(i), t, p.origin, set);
             List<BlockState> fin = finals.get(p.shape.id());
@@ -139,12 +146,16 @@ final class Floor {
         return f;
     }
 
-    /** Dev: one room of the set alone at {@code origin}, unrotated, every doorway open. */
+    /** Dev: one room of the set alone at {@code origin}, unrotated, every doorway open; {@code id#n} places its variant n (0 is the room's own template). */
     @Nullable
     static Floor single(ServerLevel level, Theme theme, String id, BlockPos origin, RandomSource r) {
+        int v = id.contains("#") ? Integer.parseInt(id.substring(id.indexOf('#') + 1)) : 0;
+        if (id.contains("#")) id = id.substring(0, id.indexOf('#'));
         Theme.Piece p = theme.piece(id);
         StructureTemplate t = p == null ? null : level.getStructureManager().get(p.template()).orElse(null);
         if (t == null) return null;
+        List<StructureTemplate> vs = variants(level, p, t);
+        t = vs.get(Math.min(v, vs.size() - 1));
         Floor f = new Floor(level, theme);
         List<Layout.Conn> conns = new ArrayList<>();
         for (StructureTemplate.StructureBlockInfo j : t.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.JIGSAW))
@@ -171,6 +182,21 @@ final class Floor {
             level.setBlock(info.pos(), m == null ? Blocks.AIR.defaultBlockState() : RoomEvents.state(m.s("base", "minecraft:air")), 2);
             if (m != null) c.events.add(m);
         }
+    }
+
+    /** A room's template and its variants that match it (same size, same doorways); a variant that does not is left out, with a warning. */
+    private static List<StructureTemplate> variants(ServerLevel level, Theme.Piece p, StructureTemplate t) {
+        List<StructureTemplate> out = new ArrayList<>(List.of(t));
+        List<BlockPos> doors = new ArrayList<>();
+        for (StructureTemplate.StructureBlockInfo j : t.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.JIGSAW)) doors.add(j.pos());
+        for (ResourceLocation id : p.variants()) {
+            StructureTemplate v = level.getStructureManager().get(id).orElse(null);
+            List<BlockPos> vd = new ArrayList<>();
+            if (v != null) for (StructureTemplate.StructureBlockInfo j : v.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.JIGSAW)) vd.add(j.pos());
+            if (v == null || !v.getSize().equals(t.getSize()) || !vd.equals(doors)) GroidCinematics.LOG.warn("[delve] room {}: variant {} is missing or does not match it", p.id(), id);
+            else out.add(v);
+        }
+        return out;
     }
 
     private static BlockState parse(String spec) {

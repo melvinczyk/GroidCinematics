@@ -19,14 +19,12 @@ final class PortShots {
             {"groidcinematics:abyssal_corrupter", "summon groidcinematics:abyssal_corrupter 0.5 -60 4.5", "abyssal"},
             {"groidcinematics:devourer_head", "groid devourer summon", "devourer", "460"},
     };
-    /** The second batch ({@code -Pautoshot=portednew}): the Ancient Wraith (needs vzling), the post-Azazel null mobs, Zregos and Einfarbig. */
+    /** The second batch ({@code -Pautoshot=portednew}): the Ancient Wraith (needs vzling), and the post-Azazel null mobs. */
     private static final String[][] NEW = {
             {"groidcinematics:ancient_wraith", "execute positioned ~ ~ ~14 run groid wraith summon", "wraith"},
             {"groidcinematics:latcher", "execute positioned ~ ~ ~8 run groid null summon latcher 3", "latcher"},
             {"groidcinematics:winged", "execute positioned ~ ~ ~8 run groid null summon winged 3", "winged"},
             {"groidcinematics:whettled", "execute positioned ~ ~ ~8 run groid null summon whettled 3", "whettled"},
-            {"groidcinematics:zregos", "execute positioned ~ ~12 ~40 run groid stellaria zregos", "zregos"},
-            {"groidcinematics:einfarbig", "execute positioned ~ ~2 ~40 run groid stellaria einfarbig", "einfarbig"},
     };
 
     /** {@code -Pautoshot=portedarch}: Archaion's mobs one at a time, the Last of Deepslate awake, then the Ancient Keep laid out. */
@@ -78,8 +76,6 @@ final class PortShots {
     private static final String[][] SHOW = {
             {"ancient_wraith", "9", "0", "5"}, {"soul_skeleton", "4", "0", "10"},
             {"latcher", "5", "1", "5"}, {"winged", "5", "1", "5"}, {"whettled", "5", "1", "5"},
-            {"zregos", "30", "4", "0"}, {"crystalius", "9", "0", "0"}, {"cosmic_spider", "16", "0", "5"}, {"zregos_servant", "16", "0", "5"},
-            {"einfarbig", "34", "0", "-15"}, {"star_phantom", "26", "0", "-10"}, {"void_dealer", "26", "0", "-10"},
     };
 
     private PortShots() {}
@@ -90,7 +86,7 @@ final class PortShots {
             AutoShot.cmd(p, "gamerule doMobSpawning false");
             AutoShot.cmd(p, "gamerule doDaylightCycle false");
             AutoShot.cmd(p, "time set noon");
-            AutoShot.cmd(p, "gamemode survival");                   // Einfarbig and his minions leave a world with no one alive and not spectating
+            AutoShot.cmd(p, "gamemode survival");
             AutoShot.cmd(p, "effect give @s resistance infinite 255 true");
             AutoShot.cmd(p, "effect give @s regeneration infinite 255 true");
             AutoShot.cmd(p, "effect give @s levitation infinite 255 true");   // amplifier 255 holds the camera still in the air
@@ -104,7 +100,7 @@ final class PortShots {
                 return true;
             });
             AutoShot.wait(50);
-            AutoShot.step((mc, p) -> {                                  // some move off at once (Einfarbig orbits, the Star Phantom blinks): the camera follows
+            AutoShot.step((mc, p) -> {                                  // some move off at once: the camera follows
                 String e = "@e[type=groidcinematics:" + b[0] + ",limit=1,sort=nearest]";
                 AutoShot.cmd(p, "execute at " + e + " run tp @s ~ ~" + (Integer.parseInt(b[2]) + 2) + " ~-" + b[1] + " facing entity " + e);
                 return true;

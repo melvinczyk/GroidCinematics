@@ -77,7 +77,6 @@ public final class HandMobs {
         com.groid.cinematics.added.soulslike.SoulsLikeBoot.init(modBus);            // the Nightlord and Melkor (ported, added/soulslike; docs/NOTICE-soulslike.txt)
         com.groid.cinematics.added.slopstrocity.SlopstrocityBoot.init(modBus);      // the Slopstrocity (ported from NeoForge 1.21.1, added/slopstrocity; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.saintsdragons.SaintsDragonsBoot.init(modBus);    // the null mobs: Latcher, Winged, Whettled (ported, added/saintsdragons; docs/THIRD_PARTY.md)
-        com.groid.cinematics.added.stellaria.StellariaBoot.init(modBus);            // Zregos and Einfarbig (ported from Fabric 1.21.1, added/stellaria; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.mechmonstrosity.MechMonstrosityBoot.init(modBus); // the Mech Monstrosity (ported from 1.19.2, added/mechmonstrosity; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.archaion.ArchaionBoot.init(modBus);               // the Last of Deepslate, his Archaics and the Ancient Keep (ported from NeoForge 1.21.1, added/archaion; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.asterion.AsterionBoot.init(modBus);               // the Minotaur and its arena (ported from Forge 1.20.1, added/asterion; docs/THIRD_PARTY.md)

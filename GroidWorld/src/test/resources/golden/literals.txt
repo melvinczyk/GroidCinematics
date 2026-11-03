@@ -1,4 +1,4 @@
-620	
+622	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -275,7 +275,6 @@
 1	 are yours. Call it a tip.
 1	 arent junk
 1	 armour
-1	 arrives.
 2	 as 
 3	 at 
 1	 awake 
@@ -722,7 +721,7 @@
 1	! Now we're getting somewhere. A bit of light, a lot of ego.
 1	! Stay up!
 1	! You can do this!
-23	#
+25	#
 1	# What the Wisp learned from 'did you mean...?' answers. INTENT|yeses|words, or !INTENT|words for a no. Safe to edit or delete (server restart to reload).
 1	##
 2	########
@@ -983,7 +982,7 @@
 1	*turns away*
 10	+
 1	+-*/^
-12	,
+13	,
 87	, 
 1	, Paladin third (untouched) 
 2	, about 
@@ -1084,12 +1083,10 @@
 1	--why
 4	-1
 1	-1.0
-2	-10
 1	-14.5 -60 0.5
-1	-15
 2	-48
 1	-8
-156	.
+155	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1183,7 +1180,7 @@
 1	.5 {NoAI:1b}
 3	.5 {Rotation:[0f,0f]}
 1	.additions_slot
-4	.animation.json
+3	.animation.json
 1	.applies_to
 1	.base_slot
 2	.bin
@@ -1194,17 +1191,17 @@
 1	.form.
 1	.fourth
 1	.fsh
-5	.geo.json
+4	.geo.json
 2	.groid_whisper
 2	.idle
 1	.ingredients
 2	.jar
 2	.json
-2	.nbt
+3	.nbt
 1	.part
 4	.passive
 1	.pdb
-130	.png
+129	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1260,7 +1257,7 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-41	0
+33	0
 1	0 dawn, 6000 noon, 12000 dusk, 18000 midnight.
 1	0 disables it.
 1	0 gear: a torch and chalk, nothing else (
@@ -1361,7 +1358,7 @@
 1	14_slime
 2	150
 2	155
-3	16
+1	16
 6	18
 1	190
 1	1dash
@@ -1376,7 +1373,7 @@
 5	200
 1	22
 1	24
-3	26
+1	26
 1	2D image dimensions
 1	2beam
 2	2nd
@@ -1384,8 +1381,7 @@
 1	3
 1	3 seconds later (both still full)
 1	3%
-1	30
-2	34
+1	34
 1	34 78 22
 1	36
 1	3D field dimensions
@@ -1395,7 +1391,7 @@
 2	3rd
 1	3s
 1	3volley
-6	4
+5	4
 1	4 per second. Vanilla fire is 1 per second.
 1	40 ticks later (both should be full)
 1	41
@@ -1404,7 +1400,7 @@
 3	48
 1	4leap
 1	4supernova
-10	5
+8	5
 2	50
 1	5000
 1	54
@@ -1476,7 +1472,7 @@
 1	8c7d1e2a-4b3f-4a51-9e60-1f2a3b4c5d63
 1	8sky
 1	8tesla_red
-3	9
+2	9
 1	90% under 5 s, 130% to 8 s, 200% to 15 s, 300% to 22 s, 450% beyond (an ultimate x1.25)
 1	9fan_mad
 1	9nova_red
@@ -1993,8 +1989,6 @@
 32	Body
 1	Body segments behind the head. Applies to a newly summoned boss only.
 53	Body2
-6	BodyChild
-6	BodyParent
 1	Bold of you to call it that.
 1	Bold. {you} uses one and calls it a base.
 1	Boon
@@ -4328,6 +4322,7 @@
 1	Pale Rider. Bigger, meaner, and it brings hounds. Find open ground and don't ever stand still.
 1	Pale Rider: it tears more with everything, roars sooner, and the world goes dark when it's sent. It lifts again; don't panic.
 1	Panic
+1	Passage
 1	Passengers
 1	Patched. Mostly.
 1	Paused during the entrance, the phase 2 transition, the death and the departure.
@@ -4452,7 +4447,7 @@
 1	Remembering you
 1	Remnant at 
 1	Remove
-12	Removed 
+11	Removed 
 1	Renamed from dragonDropsCosmicLarva, so an older config reverts to the default.
 1	Renamed from headGlow; an older config reverts to the default.
 1	Render graph dependency cycle
@@ -5860,7 +5855,7 @@
 1	[autoshot] dagon hard filmed
 1	[autoshot] dagon pace {}
 1	[autoshot] deleted old world {}
-69	[autoshot] done
+70	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -6159,6 +6154,7 @@
 1	[delve] no boss could be made for {}; the delve ends in a win
 1	[delve] room {} ({}) has nowhere to stand
 1	[delve] room {} has no template {}
+1	[delve] room {}: variant {} is missing or does not match it
 1	[delve] the Minotaur could not be woken; the delve ends in a win
 1	[delve] the Minotaur is gone ({})
 1	[delve] the run broke
@@ -6233,6 +6229,8 @@
 1	[realm] could not take the Warden apart: {}
 1	[realm] could not turn its second phase red: {}
 1	[realm] could not wrap the Realm Warden's glow layers: {}
+1	[refshots] {} {}x{}x{} floor at {}
+1	[refshots] {}: {}
 1	[resettest] {}
 1	[rotation=8
 1	[says] 
@@ -6440,19 +6438,19 @@
 1	_6_hand.png
 1	_7_unmade.png
 3	_a
-4	_a.png
+5	_a.png
 1	_ahead
 1	_armor.tooltip
 1	_axe
 3	_b
-3	_b.png
+4	_b.png
 1	_back.png
 1	_beam_
 1	_behind
 1	_black
 3	_boots
 2	_c
-1	_c.png
+2	_c.png
 4	_chestplate
 4	_defaulted
 5	_defaults_v
@@ -6591,6 +6589,7 @@
 1	accelerationStartTick
 4	accumulating
 4	accumulating_end
+1	acid
 2	acropolis
 6	act
 13	action
@@ -6689,6 +6688,7 @@
 1	alerting
 1	alerts
 24	alexscaves
+1	alexscaves:acid
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:fissile_core|minecraft:magma_cream
 1	alexscaves:large_nuclear_explosion
@@ -6902,7 +6902,6 @@
 1	animations/saintsdragons/latcher.animation.json
 1	animations/saintsdragons/whettled.animation.json
 1	animations/saintsdragons/winged.animation.json
-1	animations/stellaria/
 1	animations/weapon/empty.animation.json
 2	anka.
 2	annihilate
@@ -7446,6 +7445,7 @@
 3	bar.groidcinematics.calling
 5	bare
 2	barks
+1	barracks,cell_block,archive,cistern,smeltery,chapel
 1	barrage
 6	barrel
 1	barrel roll
@@ -7789,6 +7789,7 @@
 1	boss_quote
 1	boss_radar
 2	boss_rewards.js
+2	boss_room
 1	boss_stand
 1	boss_telegraph
 1	boss_time
@@ -7928,8 +7929,6 @@
 1	bullet
 3	bulletin_board
 1	bulwark
-6	bunny_hat
-3	bunny_hat.spawn
 10	burrow
 1	bus
 1	buses
@@ -8391,7 +8390,7 @@
 1	clean
 1	clean/
 1	cleanse
-9	cleanup
+8	cleanup
 8	clear
 20	clear @s
 2	clear @s minecraft:diamond 0
@@ -8502,7 +8501,7 @@
 1	contactKnockback
 2	container
 1	continue
-43	controller
+1	controller
 1	converge
 2	cookie
 1	cool
@@ -8542,9 +8541,6 @@
 1	cosmicFlameResistanceReduction
 1	cosmic_boss_bar
 2	cosmic_flame
-5	cosmic_spider
-3	cosmic_spider.shoot
-3	cosmic_spider.walk
 1	cosmic_worm
 2	cosmic_worm_ritual
 4	cosmicentropy:output
@@ -8611,16 +8607,12 @@
 2	crown
 1	crown_breaker
 1	crownwheel_pursuit
-1	crucible,prison_block,cistern,sentinel_gallery,echo_vault,broken_bridge
 1	cruel
 1	crumble
 2	crying
 2	crystal
 3	crystalBarrageActive
 3	crystal_timer
-5	crystalius
-3	crystalius.attack
-3	crystalius.roll
 1	cube_back_down_left
 1	cube_back_down_right
 1	cube_back_top_left
@@ -9363,25 +9355,6 @@
 1	efficiency
 1	egg
 5	eight
-7	einfarbig
-3	einfarbig.card_attack
-3	einfarbig.dash
-3	einfarbig.hat_attack
-4	einfarbig.idle
-2	einfarbig.idle2
-3	einfarbig.phase_transition
-3	einfarbig.prepare_dashing
-3	einfarbig.tp1
-3	einfarbig.tp2
-1	einfarbig_mono
-4	einfarbig_statue
-3	einfarbig_statue.idle
-1	eini_defeat
-1	eini_laser
-1	eini_phase
-1	eini_stars
-1	eini_tp
-1	einifarbig_spawn
 1	either
 1	elaborate
 1	elder_guardian
@@ -9505,7 +9478,7 @@
 2	entity.generic.death
 4	entity.generic.explode
 2	entity.generic.hurt
-2	entity.groidcinematics.
+1	entity.groidcinematics.
 2	entity.groidcinematics.abyssal_corrupter
 1	entity.groidcinematics.devourer_head
 2	entity.groidcinematics.hierophant
@@ -9690,8 +9663,6 @@
 1	execute positioned ~ ~ ~8 run groid null summon latcher 3
 1	execute positioned ~ ~ ~8 run groid null summon whettled 3
 1	execute positioned ~ ~ ~8 run groid null summon winged 3
-1	execute positioned ~ ~12 ~40 run groid stellaria zregos
-1	execute positioned ~ ~2 ~40 run groid stellaria einfarbig
 1	execute positioned ~ ~2 ~8 run groid archaion summon grimoray
 1	exist are ignored, so entries for other overhauls are harmless. The
 2	exit
@@ -10123,12 +10094,12 @@
 2	gallop
 1	game
 71	gamemode creative
-24	gamemode spectator
+25	gamemode spectator
 77	gamemode survival
 2	gamerule announceAdvancements false
-81	gamerule doDaylightCycle false
+82	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
-90	gamerule doMobSpawning false
+91	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 2	gamerule logAdminCommands false
 3	gamerule mobGriefing false
@@ -10209,7 +10180,6 @@
 1	geo/saintsdragons/latcher.geo.json
 1	geo/saintsdragons/whettled.geo.json
 1	geo/saintsdragons/winged.geo.json
-1	geo/stellaria/
 1	geo/weapon/helvar_sword.geo.json
 13	get
 1	get a picture
@@ -10768,12 +10738,14 @@
 1	groidcine.delvetheme
 1	groidcine.keeprooms
 1	groidcine.noghost
+1	groidcine.reflit
+1	groidcine.refrooms
 1	groidcine.wisptrace
 1	groidcine_actor
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-243	groidcinematics
+238	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -10784,7 +10756,7 @@
 1	groidcinematics-soulslike.toml
 1	groidcinematics/memory
 2	groidcinematics/memory/
-12	groidcinematics:
+11	groidcinematics:
 2	groidcinematics:abyssal_corrupter
 1	groidcinematics:altar_statue
 2	groidcinematics:ancient_wraith
@@ -10802,7 +10774,6 @@
 2	groidcinematics:deepslate_sentinel
 1	groidcinematics:devourer_head
 3	groidcinematics:dirge_drummer
-1	groidcinematics:einfarbig
 1	groidcinematics:gem_copy
 2	groidcinematics:gilded_occultore
 2	groidcinematics:grimoray
@@ -10892,7 +10863,6 @@
 2	groidcinematics:winged
 1	groidcinematics:wisp
 1	groidcinematics:zealot
-1	groidcinematics:zregos
 1	groidcinematics_azazel
 1	groidcinematics_board_feed
 1	groidcinematics_board_gear
@@ -11109,7 +11079,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-196	head
+190	head
 1	head_
 3	head_pieces
 1	heading out
@@ -11333,7 +11303,6 @@
 1	hold your tongue
 2	holding
 1	holding 
-2	hole_vortex
 1	hollow
 1	holm
 1	hologram
@@ -11763,7 +11732,7 @@
 3	inFire
 2	inWall
 1	incarnation
-4	index
+1	index
 2	index-
 1	indigo
 3	indirectMagic
@@ -12736,8 +12705,6 @@
 6	mac
 1	macaron
 2	mace
-3	mace.loop
-3	mace_projectile
 2	mach
 1	mad respect
 2	made
@@ -12971,11 +12938,6 @@
 1	message.groidcinematics.abyssal.altar.cooldown
 1	message.groidcinematics.abyssal.altar.needs_catalyst
 1	messages
-1	messier
-1	messier_lasers
-1	messier_spawn
-1	messier_star
-1	messier_star_impact
 1	metadata
 1	metal_hit
 1	metal_hit_sound
@@ -14130,7 +14092,6 @@
 2	palmr
 1	panorama_
 1	pants
-1	paper_hit
 2	papon
 2	papons
 1	paradox
@@ -14315,7 +14276,6 @@
 4	playeranimator
 6	players
 1	players present at the summon. Each death spends one, and he leaves
-3	playing_card_projectile
 1	plays on the master channel.
 1	plays. Only while the disc is playing, nothing else.
 1	playtime
@@ -14621,10 +14581,13 @@
 2	red_soul_flame
 1	red_tulip
 1	reduced by a quarter of this value. Applied as an attribute modifier,
+3	ref_
+1	ref_test
 1	reference swing played 
 2	refill
 1	refill my
 2	reform
+2	refrooms
 4	refund
 2	refuse
 1	refuse_cool
@@ -14935,10 +14898,8 @@
 2	roster
 1	rot
 1	rotate_y
-9	rotation
+5	rotation
 1	rotationLead
-2	rotationX
-2	rotationY
 1	rotten_flesh
 1	round
 1	round up
@@ -15681,7 +15642,6 @@
 1	spawn must be \\"target\\" or \\"caster\\"
 1	spawn's
 1	spawn_idle
-1	spawn_shatter
 1	spawnall
 2	spawned
 1	spawned boss: one already in the world keeps its current health and
@@ -15763,14 +15723,6 @@
 1	star_5
 1	star_crystal
 1	star_mini
-5	star_phantom
-3	star_phantom.fly
-3	star_phantom.sleep
-3	star_phantom.slice
-3	star_phantom.spin_and_attack
-1	star_phantom_shoot
-1	star_phantom_slash
-1	star_phantom_tp
 3	starfall
 1	starfall_chain
 2	stars
@@ -15802,7 +15754,6 @@
 1	stats
 1	stats.json
 1	statue
-1	statue_summon
 2	statues
 19	status
 5	stay
@@ -15814,8 +15765,6 @@
 1	stay with me
 1	stay with me forever
 4	steal
-1	stellaria
-2	stellaria.
 3	step
 2	step threw 
 1	stepping away.
@@ -16161,7 +16110,7 @@
 1	tank
 2	tard
 1	tarded
-16	target
+13	target
 4	targetAngle
 9	targetUUID
 1	target_eyes
@@ -16422,8 +16371,6 @@
 1	textures/slopstrocity/entity/projectile/slopstrocity_spit/slopstrocity_spit.png
 1	textures/slopstrocity/entity/slopstrocity/slopstrocity.png
 1	textures/slopstrocity/gui/bossbar/
-1	textures/stellaria/entity/
-1	textures/stellaria/entity/star_burst_1.png
 1	tf
 1	tha
 2	than
@@ -16659,7 +16606,7 @@
 1	time set 18000
 1	time set 23990
 6	time set 6000
-41	time set midnight
+42	time set midnight
 36	time set noon
 1	timeWithoutTarget
 1	timed_trap
@@ -16690,7 +16637,6 @@
 1	title.groidcinematics.abyssal.ritual.seal.title
 1	tkae
 1	tmrw
-3	tnt_bunny
 25	to
 2	to 
 1	to carry him underground and keep him there. Raise if he still spends
@@ -16771,6 +16717,10 @@
 1	tp @e[type=legendary_monsters:posessed_paladin] 
 1	tp @e[type=netherman:azazel] %.2f %.2f %.2f 0 0
 66	tp @s 
+1	tp @s %.1f %.1f %.1f -45 18
+1	tp @s %.1f %.1f %.1f -45 52
+1	tp @s %.1f %.1f %.1f 135 18
+1	tp @s %.2f %.2f %.2f %.1f 12
 1	tp @s %.2f %.2f %.2f %.1f 8
 2	tp @s %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	tp @s -104 40 24 300 -10
@@ -17141,7 +17091,7 @@
 1	unbound
 3	unbreakable
 1	unbreaking
-33	unchecked
+32	unchecked
 3	uncommon
 1	uncommon_material
 20	undefined
@@ -17230,6 +17180,7 @@
 1	vanishing_curse
 1	var BOSSES = {\\n  'minecraft:wither': 4, // Wither\\n}\\n
 3	variant
+2	variants
 3	vector
 2	veil
 1	veil 
@@ -17279,22 +17230,10 @@
 1	voidVignetteEnabled
 1	voidVignetteIntensity
 5	void_beam
-5	void_dealer
-3	void_dealer.double_range_attack
-3	void_dealer.idle
-3	void_dealer.laser
-3	void_dealer.swirl
-3	void_dealer.swirl2
-1	void_dealer_laser
 1	void_guardian
 1	void_hunter
-1	void_laser
-1	void_laser_warn
 5	void_meteors
 5	void_nova
-1	void_star
-4	void_sword
-3	void_sword.spin
 1	void_vignette
 4	void_worm
 2	voidrake
@@ -18382,7 +18321,6 @@
 1	yus
 15	z
 4	zealot
-1	zergos_ghost
 1	zip it
 20	zombie
 1	zombie zombies skeleton skeletons spider spiders
@@ -18390,32 +18328,6 @@
 1	zombies?|creepers?|skeletons?|spiders?|endermen|enderman|witch(?:es)?|phantoms?|ghasts?|blazes?|piglins?|brutes?|hoglins?|zoglins?|drowned|pillagers?|vindicators?|evokers?|ravagers?|wardens?|withers?|wither skeletons?|slimes?|guardians?|elder guardians?|shulkers?|silverfish|husks?|strays?|vexes|vex|striders?|ender dragon|dragon|soul riders?|riders?|pale riders?|knights?|hounds?|villagers?|golems?|iron golems?|bats?|cows?|sheep|pigs?|wolf|wolves|horses?
 3	zone
 4	zoom
-4	zregos
-3	zregos.open
-3	zregos_body
-5	zregos_boulders
-3	zregos_boulders.float
-1	zregos_boulders_break
-4	zregos_boulders_chains
-3	zregos_boulders_chains.destroy
-3	zregos_boulders_normal
-3	zregos_boulders_normal.lunge
-3	zregos_boulders_normal.spin
-1	zregos_boulders_summon
-1	zregos_ghost
-3	zregos_ghost.dash
-5	zregos_head
-1	zregos_laser_beam
-4	zregos_mace
-3	zregos_projectile
-1	zregos_projectile_laser
-5	zregos_servant
-3	zregos_servant.fast_punching
-2	zregos_servant.float
-3	zregos_servant.punch
-3	zregos_servant_projectile
-2	zregos_shatter
-3	zregos_tail
 1	{
 1	{ForgeData:{Soloist:\\"melvin0czyk\\",SoloMs:83412L}}
 1	{NoAI:1b,Attributes:[{Name:\\"minecraft:generic.max_health\\",Base:100d}],Health:100f,Tags:[\\"%s\\"]}

@@ -1,987 +1,843 @@
-"""New Ancient Keep rooms for the memory delve, in Archaion's style (reinforced deepslate, soul lamps, grates, chains, sculk).
+"""The Ancient Keep's rooms for the memory delve, built by hand in Archaion's own language (docs/proposals/DELVE_ROOMS_V2.md).
 
-    python tools/make_keep_rooms.py            (from GroidWorld/)
+    python tools/make_keep_rooms.py [room ...] [--draft DIR]            (from GroidWorld/)
 
-Writes structure templates to src/main/resources/data/groidcinematics/structures/archaion/delve/<room>.nbt. Each follows the keep's conventions so the
-delve's floor builder (memory/delve/Floor, Layout) joins them like the ported rooms: a doorway is a jigsaw in the floor on the room's face under a 3x3
-opening; coloured concrete marks where an Archaic stands (white Slated, light grey Wight, grey Brave, black Sentinel, yellow Grimoray, cyan Haunter).
-Walls, bars and stairs connect when the template is placed. Rooms are listed in data/groidcinematics/memory/delve/themes.json.
+What Archaion's keep does, read from inside its rooms, and what these keep to: reinforced deepslate pillars in a close rhythm (every two or
+three blocks) capped with chiseled deepslate and soul lamps, shelving or grates between them; galleries round sunken floors behind parapets
+that alternate wall blocks; stairs at the corners; dark oak against the deepslate (the library's posts, brackets and decks); stored goods
+(ore blocks, barrels, crates); sculk creeping in. Rooms are small and low. Each is placed block by block here, its coordinates chosen.
+
+Writes src/main/resources/data/groidcinematics/structures/archaion/delve/<room>.nbt (or to --draft). Coloured concrete marks where an
+Archaic stands: white Slated, light grey Wight, grey Brave, black Sentinel, yellow Grimoray, cyan Haunter. Listed in themes.json.
 """
-import gzip, io, math, os, random, struct
+import argparse, os, sys
 
-OUT = "src/main/resources/data/groidcinematics/structures/archaion/delve"
-G = "groidcinematics:"
+from delve_kit import Room, Palette, G, C, S, I, check, auto_markers
 
-# ---- NBT --------------------------------------------------------------------------------------
-def _w(f, t, v):
-    if t == 1: f.write(struct.pack(">b", v))
-    elif t == 2: f.write(struct.pack(">h", v))
-    elif t == 3: f.write(struct.pack(">i", v))
-    elif t == 4: f.write(struct.pack(">q", v))
-    elif t == 5: f.write(struct.pack(">f", v))
-    elif t == 6: f.write(struct.pack(">d", v))
-    elif t == 7: f.write(struct.pack(">i", len(v))); f.write(v)
-    elif t == 11: f.write(struct.pack(">i", len(v))); f.write(struct.pack(f">{len(v)}i", *v))
-    elif t == 12: f.write(struct.pack(">i", len(v))); f.write(struct.pack(f">{len(v)}q", *v))
-    elif t == 8: b = v.encode(); f.write(struct.pack(">H", len(b))); f.write(b)
-    elif t == 9:
-        et, items = v; f.write(bytes([et])); f.write(struct.pack(">i", len(items)))
-        for x in items: _w(f, et, x)
-    elif t == 10:
-        for k, (ct, x) in v.items(): f.write(bytes([ct])); _w(f, 8, k); _w(f, ct, x)
-        f.write(b"\0")
-
-def S(s): return (8, s)
-def B(n): return (1, n)
-def I(n): return (3, n)
-def C(d): return (10, d)
-def L(et, items): return (9, (et, items))
-
-BRICK = [("deepslate_bricks", 10), ("cracked_deepslate_bricks", 2), ("deepslate_tiles", 1)]
-TILE = [("deepslate_tiles", 8), ("cracked_deepslate_tiles", 2), ("polished_deepslate", 2)]
+FOLDER = "archaion/delve"
+BRICK = [("deepslate_bricks", 10), ("cracked_deepslate_bricks", 2)]
+TILE = [("deepslate_tiles", 8), ("cracked_deepslate_tiles", 1)]
 TRIM = G + "reinforced_polished_deepslate"
+PILLAR = G + "reinforced_deepslate_pillar"
+KEEP = Palette(
+    wall=BRICK, floor=TILE, trim=TRIM, pillar=(PILLAR, {"axis": "y"}), stairs="deepslate_tile_stairs", slab="deepslate_tile_slab",
+    rail=G + "reinforced_polished_deepslate_wall", bars=G + "reinforced_bars", grate=G + "reinforced_grate", deck="polished_deepslate",
+    lamp=G + "soul_lamp", hanging="soul_lantern", chain=G + "reinforced_chain",
+    door=dict(pillar=(PILLAR, {"axis": "y"}), lintel=TRIM, final="minecraft:polished_deepslate", pool="archaion/ancient_keep"),
+    markers={"slated": "white_concrete", "wight": "light_gray_concrete", "brave": "gray_concrete", "sentinel": "black_concrete",
+             "grimoray": "yellow_concrete", "haunter": "cyan_concrete"})
 
 
-# ---- a room -----------------------------------------------------------------------------------
-class Room:
-    def __init__(self, sx, sy, sz, seed):
-        self.sx, self.sy, self.sz = sx, sy, sz
-        self.b = {}
-        self.nbt = {}
-        self.r = random.Random(seed)
-
-    def inside(self, x, y, z):
-        return 0 <= x < self.sx and 0 <= y < self.sy and 0 <= z < self.sz
-
-    def set(self, x, y, z, name, **props):
-        if not self.inside(x, y, z): return
-        if ":" not in name: name = "minecraft:" + name
-        self.b[(x, y, z)] = (name, {k: str(v).lower() for k, v in props.items()})
-
-    def get(self, x, y, z):
-        return self.b.get((x, y, z), ("minecraft:air", {}))[0]
-
-    def air(self, x, y, z):
-        self.set(x, y, z, "air")
-
-    def fill(self, x0, y0, z0, x1, y1, z1, name, **p):
-        for x in range(min(x0, x1), max(x0, x1) + 1):
-            for y in range(min(y0, y1), max(y0, y1) + 1):
-                for z in range(min(z0, z1), max(z0, z1) + 1):
-                    self.set(x, y, z, name, **p)
-
-    def mix(self, x, y, z, choices):
-        """A block from a weighted list: [(name, weight), ...]."""
-        t = sum(w for _, w in choices); k = self.r.uniform(0, t)
-        for n, w in choices:
-            k -= w
-            if k <= 0: self.set(x, y, z, n); return
-        self.set(x, y, z, choices[-1][0])
-
-    def shell(self, top=None, brick=None):
-        """Bricks everywhere: the room is carved out of it."""
-        top = self.sy - 1 if top is None else top
-        for x in range(self.sx):
-            for y in range(top + 1):
-                for z in range(self.sz):
-                    self.mix(x, y, z, brick or BRICK)
-
-    def carve(self, x0, y0, z0, x1, y1, z1):
-        self.fill(x0, y0, z0, x1, y1, z1, "air")
-
-    def floor(self, x0, z0, x1, z1, y, pattern="tiles"):
-        for x in range(min(x0, x1), max(x0, x1) + 1):
-            for z in range(min(z0, z1), max(z0, z1) + 1):
-                if isinstance(pattern, list): self.mix(x, y, z, pattern)
-                elif pattern == "tiles": self.mix(x, y, z, TILE)
-                elif pattern == "checker": self.set(x, y, z, "polished_deepslate" if (x + z) % 2 else "deepslate_tiles")
-                else: self.set(x, y, z, pattern)
-
-    def door(self, face, along, y, main=False, pillar=None, lintel=TRIM, final="minecraft:polished_deepslate", pool="archaion/ancient_keep"):
-        """A doorway on {north, south, west, east} at {along} (x for north/south, z for west/east), its floor at {y}. {main}: the start room's way to
-        the guardian (its jigsaw's pool is a main_path). Another set gives its own frame, the block left in the jigsaw's place and its pool's folder."""
-        pillar = pillar or (G + "reinforced_deepslate_pillar", {"axis": "y"})
-        x, z = {"north": (along, 0), "south": (along, self.sz - 1), "west": (0, along), "east": (self.sx - 1, along)}[face]
-        side = (1, 0) if face in ("north", "south") else (0, 1)
-        inward = {"north": (0, 1), "south": (0, -1), "west": (1, 0), "east": (-1, 0)}[face]
-        for s in (-1, 0, 1):
-            for up in (1, 2, 3):
-                for d in (0, 1):
-                    self.air(x + side[0] * s + inward[0] * d, y + up, z + side[1] * s + inward[1] * d)
-        for s in (-2, 2):                                                                          # a frame of pillars and a lintel
-            for up in (1, 2, 3):
-                self.set(x + side[0] * s, y + up, z + side[1] * s, pillar[0], **pillar[1])
-        for s in (-2, -1, 0, 1, 2):
-            self.set(x + side[0] * s, y + 4, z + side[1] * s, lintel)
-        self.doorway(x, y, z, face, final, pool, main)
-
-    def doorway(self, x, y, z, face, final, pool, main=False):
-        """The jigsaw alone: in the floor of a doorway on the room's {face}, {final} left in its place when the room is built."""
-        self.set(x, y, z, "jigsaw", orientation=face + "_up")
-        self.nbt[(x, y, z)] = C({
-            "id": S("minecraft:jigsaw"), "joint": S("rollable"), "name": S(G + pool.split("/")[0] + "/room_in"), "target": S(G + pool.split("/")[0] + "/room_out"),
-            "pool": S(G + pool + ("/main_path" if main else "/rooms")), "final_state": S(final)})
-
-    def event(self, x, y, z, meta, base="minecraft:air"):
-        """A data marker (memory/delve/RoomEvents): a structure block in DATA mode naming what happens here while the room is fought; {base} is put
-        in its place when the room is built."""
-        self.set(x, y, z, "structure_block", mode="data")
-        self.nbt[(x, y, z)] = C({"id": S("minecraft:structure_block"), "mode": S("DATA"), "metadata": S(meta + " base=" + (base if ":" in base else "minecraft:" + base)),
-                                 "name": S(""), "author": S("groid")})
-
-    def pulse(self, x, y, z, every, phase=0, length=4, base=None, start=1):
-        """A redstone pulse cell: whatever touches it (a trap, a dispenser, a piston) fires every {every} ticks while the room is fought."""
-        self.event(x, y, z, f"pulse every={every} phase={phase} len={length} from={start}", base or self.get(x, y, z))
-
-    def dispenser(self, x, y, z, facing, item="minecraft:arrow", count=64):
-        self.set(x, y, z, "dispenser", facing=facing)
-        self.nbt[(x, y, z)] = C({"id": S("minecraft:dispenser"), "Items": L(10, [{"Slot": B(0), "id": S(item), "Count": B(count)},
-                                                                               {"Slot": B(1), "id": S(item), "Count": B(count)}])})
-
-    def teleporter(self, x, y, z, color):
-        """Archaion's teleporter pad: a player on it goes to the nearest pad of its colour."""
-        self.set(x, y, z, G + "deepslate_teleporter", color=color)
-
-    def marker(self, x, y, z, who):
-        self.set(x, y, z, {"slated": "white_concrete", "wight": "light_gray_concrete", "brave": "gray_concrete", "sentinel": "black_concrete",
-                            "grimoray": "yellow_concrete", "haunter": "cyan_concrete"}[who])
-
-    def lamp_row_ceiling(self, x0, z0, x1, z1, y, step=5):
-        for x in range(x0, x1 + 1, step):
-            for z in range(z0, z1 + 1, step):
-                self.set(x, y, z, G + "soul_lamp")
-
-    def hang(self, x, y_top, z, length, end="soul_lantern"):
-        for i in range(length): self.set(x, y_top - i, z, G + "reinforced_chain", axis="y")
-        if end: self.set(x, y_top - length, z, end, hanging="true")
-
-    def pillar(self, x, z, y0, y1, w=1, cap=True):
-        for dx in range(w):
-            for dz in range(w):
-                for y in range(y0, y1 + 1): self.set(x + dx, y, z + dz, "deepslate_bricks" if w > 1 and 0 < y - y0 < y1 - y0 else G + "reinforced_deepslate_pillar", axis="y")
-                if cap:
-                    self.set(x + dx, y0, z + dz, "chiseled_deepslate")
-                    self.set(x + dx, y1, z + dz, "chiseled_deepslate")
-
-    def stairs(self, x, y, z, facing, half="bottom", name="deepslate_tile_stairs"):
-        self.set(x, y, z, name, facing=facing, half=half)
-
-    def sculk(self, cx, y, cz, rad, chance=0.55):
-        """A patch of sculk spreading over the floor at y, veins at its edge."""
-        for x in range(cx - rad, cx + rad + 1):
-            for z in range(cz - rad, cz + rad + 1):
-                d = math.hypot(x - cx, z - cz) + self.r.uniform(-1, 1)
-                if not self.inside(x, y, z) or self.get(x, y + 1, z) != "minecraft:air": continue
-                if d < rad * 0.6 and self.get(x, y, z) != "minecraft:air" and self.r.random() < chance: self.set(x, y, z, "sculk")
-                elif d < rad and self.get(x, y, z) != "minecraft:air" and self.r.random() < chance * 0.6: self.set(x, y + 1, z, "sculk_vein", down="true")
-
-    def write(self, name, out=None):
-        pal, idx, blocks = [], {}, []
-        for x in range(self.sx):
-            for y in range(self.sy):
-                for z in range(self.sz):
-                    n, p = self.b.get((x, y, z), ("minecraft:air", {}))
-                    key = (n, tuple(sorted(p.items())))
-                    if key not in idx:
-                        idx[key] = len(pal)
-                        e = {"Name": S(n)}
-                        if p: e["Properties"] = C({k: S(v) for k, v in p.items()})
-                        pal.append(e)
-                    e = {"pos": L(3, [x, y, z]), "state": I(idx[key])}
-                    if (x, y, z) in self.nbt: e["nbt"] = self.nbt[(x, y, z)]
-                    blocks.append(e)
-        root = {"size": L(3, [self.sx, self.sy, self.sz]), "palette": L(10, pal), "blocks": L(10, blocks), "entities": L(10, []), "DataVersion": I(3465)}
-        buf = io.BytesIO(); buf.write(b"\x0a"); _w(buf, 8, ""); _w(buf, 10, root)
-        out = out or OUT
-        os.makedirs(out, exist_ok=True)
-        with open(os.path.join(out, name + ".nbt"), "wb") as fo, gzip.GzipFile(fileobj=fo, mode="wb", mtime=0) as g: g.write(buf.getvalue())   # no timestamp: unchanged rooms stay unchanged
-        print(f"{name}: {self.sx}x{self.sy}x{self.sz}, {sum(1 for v in self.b.values() if v[0] != 'minecraft:air')} blocks, "
-              f"{sum(1 for v in self.b.values() if v[0] == 'minecraft:jigsaw')} doorways, {sum(1 for v in self.b.values() if v[0] == 'minecraft:structure_block')} events")
+def room(sx, sy, sz, seed, v, fy, top):
+    """A room's mass, its hollow from x/z 1 to the far wall less one, floor at fy (tiled), air up to top (the ceiling is at top + 1)."""
+    R = Room(sx, sy, sz, seed, v, KEEP); R.shell()
+    R.carve(1, fy + 1, 1, sx - 2, top, sz - 2)
+    R.floor(1, 1, sx - 2, sz - 2, fy)
+    return R
 
 
-
-# ---- the rooms --------------------------------------------------------------------------------
-def crucible():
-    """The Crucible: a forge hall around a pool of lava. A grated cross bridges it under a hanging cage; raised hearths in the corners hold the shooters."""
-    R = Room(39, 18, 39, 1); R.shell(); fy = 4; c = 19
-    R.carve(1, fy + 1, 1, 37, 15, 37)
-    R.floor(1, 1, 37, 37, fy)
-    for x in range(1, 38):                                                                      # the crucible: lava two below the floor, a lip of trim
-        for z in range(1, 38):
-            d = max(abs(x - c), abs(z - c))
-            if d <= 9:
-                R.set(x, fy, z, "air"); R.set(x, fy - 1, z, "air"); R.set(x, fy - 2, z, "lava")
-                if d == 9: R.set(x, fy, z, TRIM)
-    for i in range(c - 10, c + 11):                                                             # the grated cross over it
-        for w in (-1, 0, 1):
-            for (x, z) in ((i, c + w), (c + w, i)):
-                if max(abs(x - c), abs(z - c)) < 9: R.set(x, fy, z, G + "reinforced_grate")
-    for (x, z) in ((c - 9, c - 2), (c - 9, c + 2), (c + 9, c - 2), (c + 9, c + 2), (c - 2, c - 9), (c + 2, c - 9), (c - 2, c + 9), (c + 2, c + 9)):
-        R.set(x, fy + 1, z, G + "reinforced_deepslate_tile_wall")                                 # bollards where the bridges meet the lip
-    for x in range(c - 1, c + 2):                                                               # the hub of the cross and the cage above it
-        for z in range(c - 1, c + 2): R.set(x, fy, z, "chiseled_deepslate")
-    for x in range(c - 2, c + 3):
-        for z in range(c - 2, c + 3):
-            edge = abs(x - c) == 2 or abs(z - c) == 2
-            for y in range(fy + 7, fy + 10):
-                if edge: R.set(x, y, z, G + "reinforced_bars")
-            R.set(x, fy + 10, z, TRIM); R.set(x, fy + 6, z, TRIM if edge else "air")
-    R.set(c, fy + 7, c, "soul_lantern")
-    for (x, z) in ((c - 2, c - 2), (c + 2, c - 2), (c - 2, c + 2), (c + 2, c + 2)): R.hang(x, 14, z, 14 - (fy + 10), None)
-    for sx, sz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):                                         # four raised hearths, stairs up from the floor
-        x0, z0 = (2 if sx > 0 else 30), (2 if sz > 0 else 30)
-        for x in range(x0, x0 + 7):
-            for z in range(z0, z0 + 7):
-                for y in range(fy + 1, fy + 3): R.mix(x, y, z, BRICK)
-                R.set(x, fy + 3, z, "polished_deepslate")
-        ex = x0 + 3; ez = z0 + 7 if sz > 0 else z0 - 1
-        for k in range(3):                                                                      # a stair of three running out from the hearth
-            zz = (ez + 2 - k) if sz > 0 else (ez - 2 + k)
-            R.stairs(ex, fy + 1 + k, zz, "north" if sz > 0 else "south")
-            for y in range(fy + 1, fy + 1 + k): R.mix(ex, y, zz, BRICK)
-        for x in range(x0, x0 + 7):
-            for z in (z0, z0 + 6): R.set(x, fy + 4, z, G + "reinforced_polished_deepslate_wall")
-        for z in range(z0, z0 + 7):
-            for x in (x0, x0 + 6): R.set(x, fy + 4, z, G + "reinforced_polished_deepslate_wall")
-        R.set(ex, fy + 4, z0 + 6 if sz > 0 else z0, "air")
-        R.set(x0 + 3, fy + 4, z0 + 3, "blast_furnace", facing="south" if sz > 0 else "north", lit="true")
-        R.set(x0 + 3, fy + 5, z0 + 3, G + "reinforced_deepslate_pillar", axis="y")
-        R.marker(x0 + 1, fy + 4, z0 + 3, "wight"); R.marker(x0 + 5, fy + 4, z0 + 3, "brave")
-    for k in range(3, 36, 4):                                                                   # pilasters and lamps on the walls, lamps in the vault
-        for y in range(fy + 1, 15):
-            for (x, z) in ((1, k), (37, k), (k, 1), (k, 37)): R.set(x, y, z, G + "reinforced_deepslate_pillar", axis="y")
-        for (x, z) in ((1, k), (37, k), (k, 1), (k, 37)): R.set(x, fy + 4, z, G + "soul_lamp")
-    for (x, z) in ((7, c), (31, c), (c, 7), (c, 31)): R.set(x, 15, z, G + "soul_lamp")
-    for (x, z) in ((10, 10), (28, 10), (10, 28), (28, 28)): R.hang(x, 15, z, 3)
-    R.marker(c - 6, fy + 1, c, "slated"); R.marker(c + 6, fy + 1, c, "slated"); R.marker(c, fy + 1, c - 6, "haunter")
-    for f in ("north", "south", "west", "east"): R.door(f, c, fy)
-    R.write("crucible")
+# ---- Archaion's parts ----------------------------------------------------------------------------------
+def pillar(R, x, z, y0, y1, lamp=False, cap="chiseled_deepslate"):
+    """A reinforced pillar from y0 to y1, a chiseled cap on top, a soul lamp set in it at head height if {lamp}."""
+    for y in range(y0, y1 + 1): R.set(x, y, z, PILLAR, axis="y")
+    if cap: R.set(x, y1, z, cap)
+    if lamp: R.set(x, y0 + 2, z, G + "soul_lamp")
 
 
-def prison():
-    """The Cell Block: two rows of barred cells along a hall, some doors torn open, a grated gallery all round above them, stairs at both ends."""
-    R = Room(33, 16, 43, 2); R.shell(); fy = 2; c = 16
-    R.carve(1, fy + 1, 1, 31, 13, 41)
-    R.floor(1, 1, 31, 41, fy)
-    for z in range(1, 42): R.set(c, fy, z, "polished_deepslate"); R.set(c - 1, fy, z, TRIM); R.set(c + 1, fy, z, TRIM)
-    cells = []
-    for side in (-1, 1):                                                                        # cells: 5 deep, 5 wide, barred fronts
-        xw = 1 if side < 0 else 26                                                              # the cell's outer x range
-        for i in range(6):
-            z0 = 6 + i * 5
-            for y in range(fy + 1, fy + 6):                                                     # side walls between cells
-                for x in range(xw, xw + 6): R.mix(x, y, z0, BRICK)
-            front = xw + 5 if side < 0 else xw
-            broken = R.r.random() < 0.35
-            for z in range(z0 + 1, z0 + 5):
-                for y in range(fy + 1, fy + 5):
-                    if not broken or y > fy + 2 + R.r.randint(0, 1) or z in (z0 + 1, z0 + 4): R.set(front, y, z, G + "reinforced_bars")
-                R.set(front, fy + 5, z, TRIM)
-            R.set(xw + (1 if side < 0 else 4), fy + 1, z0 + 2, "chain", axis="x")
-            if R.r.random() < 0.5: R.set(xw + (2 if side < 0 else 3), fy + 1, z0 + 3, "cobweb")
-            R.sculk(xw + 3, fy, z0 + 2, 2, 0.4)
-            cells.append((xw + (2 if side < 0 else 3), z0 + 2, broken))
-        for y in range(fy + 1, fy + 6):
-            for x in range(xw, xw + 6): R.mix(x, y, 36, BRICK)
-    for (x, z, broken) in cells:
-        if broken: R.marker(x, fy + 1, z, R.r.choice(["slated", "slated", "haunter"]))
-    gy = fy + 6                                                                                 # the gallery: grates over the cells, a rail on the hall side
-    for z in range(1, 42):
-        for x in list(range(1, 7)) + list(range(26, 32)): R.set(x, gy, z, G + "reinforced_grate")
-        R.set(7, gy + 1, z, G + "reinforced_polished_deepslate_wall"); R.set(25, gy + 1, z, G + "reinforced_polished_deepslate_wall")
-    for x in range(1, 32):
-        for z in list(range(1, 6)) + list(range(37, 42)): R.set(x, gy, z, G + "reinforced_grate")
-    for x in range(7, 26):
-        R.set(x, gy + 1, 6, G + "reinforced_polished_deepslate_wall"); R.set(x, gy + 1, 36, G + "reinforced_polished_deepslate_wall")
-    for x in range(c - 1, c + 2):                                                               # gaps over the doorways
-        for z in (1, 2, 3, 39, 40, 41): R.set(x, gy, z, "air"); R.set(x, gy + 1, z, "air")
-    for k in range(6):                                                                          # stairs up at the north end, both sides
-        for x in (8, 9):
-            R.stairs(x, fy + 1 + k, 12 - k, "north")
-            for y in range(fy + 1, fy + 1 + k): R.mix(x, y, 12 - k, BRICK)
-        for x in (23, 24):
-            R.stairs(x, fy + 1 + k, 30 + k, "south")
-            for y in range(fy + 1, fy + 1 + k): R.mix(x, y, 30 + k, BRICK)
-    for x in (8, 9): R.set(x, gy, 6, G + "reinforced_grate"); R.set(x, gy + 1, 6, "air")
-    for x in (23, 24): R.set(x, gy, 36, G + "reinforced_grate"); R.set(x, gy + 1, 36, "air")
-    for z in range(4, 40, 6): R.hang(c, 13, z, 4)
-    for z in range(7, 40, 12): R.set(c, 13, z, G + "soul_lamp")
-    R.marker(4, gy + 1, 20, "wight"); R.marker(28, gy + 1, 24, "wight"); R.marker(c, fy + 1, 20, "brave")
-    R.door("north", c, fy); R.door("south", c, fy)
-    R.write("prison_block")
+def wall_rhythm(R, fy, top, step=3, panel=None, lamps=2, skip=()):
+    """Pillars along every wall face every {step} (from x/z 1), {panel} between them (blocks bottom to top, or None for bare brick), a lamp in
+    every {lamps}th pillar; {skip}: cells kept clear (doorways)."""
+    sx, sz = R.sx, R.sz
+    k = 0
+    faces = [(x, 1) for x in range(1, sx - 1)] + [(x, sz - 2) for x in range(1, sx - 1)] + [(1, z) for z in range(2, sz - 2)] + [(sx - 2, z) for z in range(2, sz - 2)]
+    for (x, z) in faces:
+        if any(abs(x - a) <= 2 and abs(z - b) <= 2 for a, b in skip): continue
+        along = x if z in (1, sz - 2) else z
+        if (along - 1) % step == 0:
+            pillar(R, x, z, fy + 1, top, lamp=(k % lamps == 0)); k += 1
+        elif panel:
+            for i, b in enumerate(panel):
+                if R.is_air(x, fy + 1 + i, z): R.set(x, fy + 1 + i, z, b)
 
 
-def cistern():
-    """The Cistern: a round shaft of water with a ramp spiralling up its wall; a doorway at the bottom and one at the top, so it joins two levels."""
-    R = Room(33, 28, 33, 3); R.shell(); c = 16; rad = 14.6
-    for x in range(33):
-        for z in range(33):
-            d = math.hypot(x - c, z - c)
-            if d < rad:
-                for y in range(1, 27): R.air(x, y, z)
-                R.set(x, 0, z, "deepslate_tiles")
-                if d < rad - 4:
-                    for y in (1, 2): R.set(x, y, z, "water")
-                    R.set(x, 0, z, "sculk" if R.r.random() < 0.15 else "deepslate_tiles")
-    for x in range(33):                                                                         # the bottom ring: a walk round the water
-        for z in range(33):
-            d = math.hypot(x - c, z - c)
-            if rad - 4 <= d < rad: R.set(x, 1, z, "polished_deepslate"); R.set(x, 2, z, "air")
-    for a in range(0, 360, 45):                                                                 # pillars standing in the water
-        x, z = c + round(7 * math.cos(math.radians(a))), c + round(7 * math.sin(math.radians(a)))
-        R.pillar(x, z, 1, 26)
-        R.set(x, 12, z, G + "soul_lamp"); R.set(x, 20, z, G + "soul_lamp")
-    top = 17                                                                                    # the ramp: from the bottom ring (y 1) up to the top door (y 17)
-    steps = 200
-    for i in range(steps + 1):
-        a = math.radians(-320 + i * 1.6)                                                      # a turn and a bit, ending east at the upper door
-        h = 1 + i * (top - 1) / steps
-        y = int(h); half = h - y >= 0.5
-        for w in (0, 1, 2):
-            rr = rad - 1.0 - w
-            x, z = c + round(rr * math.cos(a)), c + round(rr * math.sin(a))
-            R.set(x, y, z, "polished_deepslate")
-            if half: R.set(x, y + 1, z, "polished_deepslate_slab", type="bottom")
-            else: R.air(x, y + 1, z)
-            R.air(x, y + 2, z); R.air(x, y + 3, z); R.air(x, y + 4, z)
-        rr = rad - 3.6
-        x, z = c + round(rr * math.cos(a)), c + round(rr * math.sin(a))
-        if i % 3 == 0 and R.get(x, y + 1, z) == "minecraft:air" and R.get(x, y, z) == "minecraft:air": R.set(x, y + 1, z, G + "reinforced_deepslate_tile_wall")
-    for x in range(33):                                                                         # the top landing by the upper door
-        for z in range(33):
-            if math.hypot(x - c, z - c) < rad and x >= 27: R.set(x, top, z, "polished_deepslate")
-    for k in range(4): R.hang(c + R.r.randint(-3, 3), 26, c + R.r.randint(-3, 3), 6 + k * 2)
-    R.marker(c, 3, c - 9, "grimoray"); R.marker(c + 9, 10, c, "grimoray"); R.marker(c - 9, 2, c, "slated"); R.marker(c, 2, c + 10, "wight")
-    R.door("west", c, 1); R.door("east", c, top)
-    R.write("cistern")
+def runner(R, x0, z0, x1, z1, y, edge="polished_deepslate", cross="chiseled_deepslate"):
+    """A floor runner: a border of {edge} round a rectangle, {cross} at its corners."""
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            if x in (x0, x1) or z in (z0, z1): R.set(x, y, z, cross if (x in (x0, x1) and z in (z0, z1)) else edge)
 
 
-def gallery():
-    """The Sentinel Gallery: a long hall of alcoves, each with a dormant figure on a plinth under a lamp; a carpet up the middle to a raised dais."""
-    R = Room(27, 17, 47, 4); R.shell(); fy = 1; c = 13
-    R.carve(1, fy + 1, 1, 25, 14, 45)
-    R.floor(1, 1, 25, 45, fy, "checker")
-    for z in range(2, 45): R.set(c, fy + 1, z, "gray_carpet"); R.set(c - 1, fy + 1, z, "gray_carpet") if z % 2 else None
-    for x in range(1, 26):                                                                      # a barrel vault of stairs
-        for y in range(11, 15):
-            for z in range(1, 46):
-                d = abs(x - c)
-                lim = 14 - max(0, (d - 7))
-                if y > lim: R.mix(x, y, z, BRICK)
-    for z in range(1, 46, 4):                                                                   # ribs across the vault
-        for x in range(1, 26):
-            for y in range(10, 15):
-                if R.get(x, y, z) == "minecraft:air" and (R.get(x, y + 1, z) != "minecraft:air" or y == 14): R.set(x, y, z, TRIM); break
-    for side in (1, 25):                                                                        # alcoves: recesses two deep with a plinth and a figure
-        inner = 3 if side == 1 else 23
-        for z0 in range(5, 42, 6):
-            if z0 == 23: continue                                                               # the side doorways
-            for z in range(z0, z0 + 3):
-                for y in range(fy + 1, fy + 8): R.mix(side, y, z, BRICK)
-            for z in (z0 - 1, z0 + 3):
-                for y in range(fy + 1, fy + 9):
-                    R.set(inner, y, z, G + "reinforced_deepslate_pillar", axis="y")
-                    R.set(2 if side == 1 else 24, y, z, G + "reinforced_deepslate_pillar", axis="y")
-            for z in range(z0 - 1, z0 + 4): R.set(inner, fy + 8, z, TRIM); R.set(2 if side == 1 else 24, fy + 8, z, TRIM)
-            px = 2 if side == 1 else 24
-            R.set(px, fy + 1, z0 + 1, "chiseled_deepslate")
-            if R.r.random() < 0.5: R.marker(px, fy + 2, z0 + 1, "sentinel" if R.r.random() < 0.25 else "slated")
-            else:
-                R.set(px, fy + 2, z0 + 1, G + "deepslate_pillar", axis="y"); R.set(px, fy + 3, z0 + 1, "chiseled_deepslate")
-            R.set(side, fy + 6, z0 + 1, G + "soul_lamp")
-    for x in range(c - 4, c + 5):                                                               # the dais at the south end
-        for z in range(37, 45):
-            R.set(x, fy + 1, z, "polished_deepslate")
-            if c - 2 <= x <= c + 2 and z >= 40: R.set(x, fy + 2, z, TRIM)
-    for x in range(c - 4, c + 5): R.stairs(x, fy + 1, 36, "south", name="polished_deepslate_stairs")
-    for x in (c - 2, c + 2): R.stairs(x, fy + 2, 39, "south", name=G + "reinforced_polished_deepslate_stairs")
-    R.set(c, fy + 3, 43, G + "deepslate_pillar", axis="y"); R.set(c, fy + 4, 43, G + "deepslate_pillar", axis="y"); R.set(c, fy + 5, 43, "soul_lantern")
-    R.marker(c, fy + 3, 41, "brave")
-    for z in range(4, 44, 8): R.hang(c, 13, z, 3)
-    R.door("north", c, fy); R.door("west", 24, fy); R.door("east", 24, fy)
-    R.write("sentinel_gallery")
+def parapet(R, cells, y):
+    """Archaion's parapet along [(x, z), ...] at y: reinforced polished walls and tile walls by turns."""
+    for i, (x, z) in enumerate(cells):
+        if R.is_air(x, y, z): R.set(x, y, z, G + "reinforced_polished_deepslate_wall" if i % 2 == 0 else "deepslate_tile_wall")
 
 
-def vault():
-    """The Echo Vault: a treasure room. A ring of steps up to a dais, sculk creeping over everything, lamps in niches round the wall."""
-    R = Room(27, 15, 27, 5); R.shell(); fy = 1; c = 13
-    for x in range(27):
-        for z in range(27):
-            d = math.hypot(x - c, z - c)
-            if d < 12.4:
-                for y in range(fy + 1, 13 - int(max(0, d - 7) * 0.6)): R.air(x, y, z)
-                R.mix(x, fy, z, TILE)
-                if d < 3.6: R.set(x, fy + 2, z, TRIM)
-                if d < 5.6: R.set(x, fy + 1, z, "polished_deepslate")
-                elif d < 6.6: R.set(x, fy + 1, z, "polished_deepslate_slab", type="bottom")
-    for a in range(0, 360, 30):                                                                 # niches round the wall
-        x, z = c + round(12.2 * math.cos(math.radians(a))), c + round(12.2 * math.sin(math.radians(a)))
-        R.air(x, fy + 2, z); R.air(x, fy + 3, z); R.set(x, fy + 2, z, "soul_lantern"); R.set(x, fy + 4, z, G + "soul_lamp")
-    for a in range(45, 360, 90):
-        x, z = c + round(5 * math.cos(math.radians(a))), c + round(5 * math.sin(math.radians(a)))
-        R.pillar(x, z, fy + 2, 11)
-    R.set(c, fy + 3, c, "chiseled_deepslate"); R.set(c, fy + 4, c, "soul_lantern")
-    R.sculk(c, fy + 1, c, 9, 0.5); R.sculk(c + 6, fy, c - 5, 4, 0.6)
-    R.hang(c, 12, c, 4, None)
-    R.door("north", c, fy)
-    R.write("echo_vault")
+def sculk(R, cells, y, veins=True):
+    """Sculk crept over the floor at [(x, z), ...] (its top at y), veins at its edge."""
+    for (x, z) in cells:
+        if not R.is_air(x, y, z) and R.is_air(x, y + 1, z): R.set(x, y, z, "sculk")
+    if veins:
+        for (x, z) in cells:
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if (x + dx, z + dz) not in cells and R.is_air(x + dx, y + 1, z + dz) and not R.is_air(x + dx, y, z + dz): R.set(x + dx, y + 1, z + dz, "sculk_vein", down="true")
 
 
-def bridge():
-    """The Broken Bridge: a chasm with no floor, crossed by a bridge with gaps to jump, ledges along the walls, pillars rising out of the dark."""
-    R = Room(43, 30, 27, 6); R.shell(); fy = 16; c = 13
-    R.carve(1, 0, 1, 41, 27, 25)
-    for x in range(1, 42):
-        for z in range(1, 26): R.set(x, 0, z, "air")
-    for x in range(0, 43):                                                                      # the bridge: three wide, broken in two places
-        gap = 13 <= x <= 14 or 27 <= x <= 29
-        for w in (-1, 0, 1):
-            if not gap:
-                R.set(x, fy, c + w, "polished_deepslate" if w == 0 else G + "reinforced_deepslate_tiles")
-                R.set(x, fy - 1, c + w, "deepslate_tile_slab", type="top")
-        if not gap and x % 2 == 0:
-            R.set(x, fy + 1, c - 2, G + "reinforced_deepslate_tile_wall"); R.set(x, fy + 1, c + 2, G + "reinforced_deepslate_tile_wall")
-        if not gap: R.set(x, fy, c - 2, TRIM); R.set(x, fy, c + 2, TRIM)
-    for x in (12, 15, 26, 30):                                                                  # the broken ends crumble
-        R.set(x, fy, c + R.r.choice([-1, 1]), "cracked_deepslate_tiles")
-    for (x0, z0) in ((7, 4), (21, 21), (35, 5), (20, 4)):                                       # pillars from the dark; their tops are perches
-        R.pillar(x0, z0, 1, fy - 2 + R.r.randint(0, 3), w=2)
-    for z in (1, 2, 24, 25):                                                                    # ledges along the long walls, a step below the bridge
-        for x in range(4, 39): R.set(x, fy - 2, z, "polished_deepslate")
-    for x in range(1, 4):
-        for z in range(1, 26): R.set(x, fy, z, "polished_deepslate")
-    for x in range(39, 42):
-        for z in range(1, 26): R.set(x, fy, z, "polished_deepslate")
-    for z in (1, 2, 24, 25):
-        R.stairs(4, fy - 1, z, "west"); R.stairs(38, fy - 1, z, "east")
-    for x in range(3, 42, 6): R.hang(x, 26, c, 4 + (x % 3))
-    for x in range(2, 42, 5):
-        for z in (1, 25): R.set(x, fy + 4, z, G + "soul_lamp")
-    R.marker(7, fy + 2, 5, "wight"); R.marker(35, fy + 2, 6, "wight"); R.marker(21, fy + 1, c, "brave"); R.marker(33, fy + 1, c, "slated"); R.marker(22, fy + 3, 22, "grimoray")
-    R.door("west", c, fy); R.door("east", c, fy)
-    R.write("broken_bridge")
+def goods(R, x, y, z, kind):
+    """Stored goods, one stack: 'ore' (blocks of ore and metal), 'crate' (dark oak with a trapdoor lid), 'barrel'."""
+    if kind == "ore": R.set(x, y, z, R.r.choice(["raw_iron_block", "raw_gold_block", "redstone_block", "raw_copper_block", "iron_block"]))
+    elif kind == "crate":
+        R.set(x, y, z, "dark_oak_planks")
+        if R.is_air(x, y + 1, z): R.set(x, y + 1, z, "dark_oak_trapdoor", half="bottom", facing="north")
+    else: R.set(x, y, z, "barrel", facing="up")
 
 
-# ---- the second set: rooms that fight back (memory/delve/RoomEvents) ------------------------------
-LM = "legendary_monsters:"
-HB = "hadean_breathe:"
+def post(R, x, z, y0, y1, brackets=()):
+    """A dark oak post, upside-down stair brackets fanning out under its top toward {brackets} (faces): the library's joinery."""
+    for y in range(y0, y1 + 1): R.set(x, y, z, "dark_oak_log", axis="y")
+    for f in brackets:
+        dx, dz = {"north": (0, -1), "south": (0, 1), "west": (-1, 0), "east": (1, 0)}[f]
+        if R.is_air(x + dx, y1, z + dz): R.set(x + dx, y1, z + dz, "dark_oak_stairs", facing={"north": "south", "south": "north", "west": "east", "east": "west"}[f], half="top")
 
 
-def spikes(R, x, fy, z, every, phase, length=16, big=False):
-    """A Legendary Monsters spike trap standing on the floor at {fy}, its pulse cell under it: up for {length} ticks every {every}."""
-    if big:
-        R.set(x, fy + 1, z, LM + "big_spike_trap_block", half="lower", powered="false")
-        R.set(x, fy + 2, z, LM + "big_spike_trap_block", half="upper", powered="false")
-    else: R.set(x, fy + 1, z, LM + "small_spike_trap_block", powered="false")
-    R.pulse(x, fy, z, every, phase, length, base=R.get(x, fy, z))
+# ---- the rooms ------------------------------------------------------------------------------------------
+def scriptorium(v=0):
+    """The Scriptorium: copying desks in two rows on a tiled floor, shelves between the pillars all round, a dark-oak gallery along the north wall
+    on posts with bracketed tops (a stair up at its west end, a door off it), a hologram on its stand at the south end, sculk crept into a
+    corner. Small and low: a fight among the desks with archers on the gallery."""
+    R = room(19, 10, 15, 501, v, fy=1, top=7)
+    wall_rhythm(R, 1, 7, step=3, panel=["bookshelf", "bookshelf", "chiseled_bookshelf"], skip={(0, 10), (18, 10), (9, 0)})
+    runner(R, 3, 5, 15, 12, 1)
+    for x in range(1, 18):                                                                        # the gallery: a dark oak deck along the north wall
+        for z in (1, 2, 3):
+            if R.get(x, 4, z).endswith(("pillar", "chiseled_deepslate", "soul_lamp")) and z == 1: continue
+            R.set(x, 4, z, "dark_oak_slab", type="top")
+            for y in (5, 6, 7):
+                if not (z == 1 and R.get(x, y, z).endswith(("pillar", "chiseled_deepslate", "soul_lamp"))): R.air(x, y, z)
+    for x in (1, 2): R.set(x, 4, 4, "dark_oak_slab", type="top")                                    # its landing
+    for x in (3, 6, 10, 14, 17): post(R, x, 3, 2, 3, brackets=("west", "east"))
+    for x in range(3, 18): R.set(x, 5, 4, "dark_oak_fence")
+    R.flight(1, 7, "north", 1, 4, width=2, name="dark_oak_stairs")
+    for x in range(1, 18):                                                                        # its shelves behind
+        if not R.get(x, 5, 1).endswith(("pillar", "chiseled_deepslate", "soul_lamp")): R.set(x, 5, 1, "bookshelf"); R.set(x, 6, 1, "bookshelf")
+    for (x0, z) in ((5, 7), (11, 7), (5, 10), (11, 10)):                                             # desks: a slab top, candles and a lectern, chairs
+        for k in range(3):
+            R.set(x0 + k, 2, z, "dark_oak_slab", type="top")
+            if R.v.random() < 0.8: R.set(x0 + k, 2, z + 1, "dark_oak_stairs", facing="north")
+        R.set(x0, 3, z, "candle", candles=str(1 + (x0 + z) % 3), lit="true")
+        if (x0 + z) % 2: R.set(x0 + 2, 3, z, "lectern", facing="south")
+    R.set(9, 2, 12, "chiseled_deepslate"); R.set(9, 3, 12, G + "deepslate_hologram")
+    R.set(8, 2, 12, "deepslate_tile_stairs", facing="east"); R.set(10, 2, 12, "deepslate_tile_stairs", facing="west")
+    sculk(R, [(15, 11), (16, 11), (16, 12), (15, 12), (16, 10), (14, 12)], 1)
+    if R.is_air(16, 2, 12): R.set(16, 2, 12, "sculk_sensor")
+    for (x, z) in ((8, 6), (8, 9), (13, 9)): R.hang(x, 7, z, 2)
+    R.door("west", 10, 1); R.door("east", 10, 1); R.door("north", 9, 4)
+    for (x, y, z, w) in ((6, 5, 2, "wight"), (13, 5, 2, "wight"), (7, 2, 9, "slated"), (13, 2, 6, "slated"), (3, 2, 12, "haunter")): R.marker(x, y, z, w)
+    return R
 
 
-def flame(R, x, fy, z, every, phase):
-    """A Hadean Breathe flame trap set in the floor: it breathes a pillar of fire when stepped on, and every {every} ticks while the room is fought."""
-    R.set(x, fy, z, HB + "shooting_flame_trap", facing="north", triggered="false")
-    R.pulse(x, fy - 1, z, every, phase, 4, base=R.get(x, fy - 1, z) if R.get(x, fy - 1, z) != "minecraft:air" else "deepslate_bricks")
+def cell_row(v=0):
+    """The Cell Row: a low corridor between two rows of barred cells, pillars between the cells, a drain of grates down its middle; some cells torn
+    open (a mob waits in them), one holding bones, one gone to sculk; a guard's alcove with his desk at the east end."""
+    R = room(21, 9, 13, 502, v, fy=1, top=5)
+    for x in range(1, 20):
+        R.set(x, 1, 6, G + "reinforced_grate"); R.set(x, 0, 6, "deepslate_tiles")
+    for side, (zc0, zc1, front) in enumerate(((1, 3, 4), (8, 10, 8))):
+        for i, x0 in enumerate((2, 6, 10, 14)):
+            for x in (x0 - 1, x0 + 3):                                                              # walls between the cells, a pillar at their front
+                for z in range(min(zc0, front), max(zc1, front) + 1):
+                    for y in range(2, 6):
+                        if z == front: R.set(x, y, z, PILLAR, axis="y")
+                        else: R.mix(x, y, z, BRICK)
+            torn = (i + side + v) % 3 == 0
+            for x in range(x0, x0 + 3):
+                for y in (2, 3, 4):
+                    if not torn or y == 4 or (x == x0 and y == 3): R.set(x, y, front, G + "reinforced_bars")
+                R.set(x, 5, front, TRIM)
+            inner = zc0 if side == 0 else zc1
+            what = ("bones", "sculk", "chain", "empty")[(i * 2 + side + v) % 4]
+            if what == "bones": R.set(x0 + 1, 2, inner, "bone_block", axis="x"); R.set(x0, 2, inner, "cobweb")
+            if what == "sculk": sculk(R, [(x0, inner), (x0 + 1, inner), (x0 + 1, inner + (1 if side == 0 else -1))], 1)
+            if what == "chain": R.set(x0 + 1, 3, inner, "chain", axis="z"); R.set(x0 + 2, 2, inner, "cobweb")
+            if torn: R.marker(x0 + 1, 2, zc0 + 1, "slated")
+    for z in (4, 8): R.set(18, 2, z, "deepslate_tile_wall")                                         # the guard's alcove
+    R.set(19, 2, 3, "dark_oak_slab", type="top"); R.set(19, 2, 2, "dark_oak_stairs", facing="south"); R.set(19, 3, 3, "candle", candles="2", lit="true")
+    R.set(19, 2, 10, "barrel", facing="up"); R.set(19, 2, 9, "chest", facing="west")
+    for x in (4, 12): R.hang(x, 5, 6, 1)
+    R.door("west", 6, 1); R.door("east", 6, 1)
+    for (x, z, w) in ((17, 6, "brave"), (8, 6, "slated"), (19, 6, "wight")): R.marker(x, 2, z, w)
+    return R
 
 
-def press():
-    """The Press: a long hall whose floor is ranked spike traps; they rise strip after strip down its length, a wave you time your way through. Raised
-    alcoves on the west wall and a gallery on the east are the only still ground; the wights shoot down from it."""
-    R = Room(23, 15, 47, 7); R.shell(); fy = 2; c = 11
-    R.carve(1, fy + 1, 1, 21, 12, 45)
-    R.floor(1, 1, 21, 45, fy)
-    for z in range(1, 46):                                                                      # the lane: tiles set in trim
-        R.set(5, fy, z, TRIM); R.set(17, fy, z, TRIM)
-    for k, z in enumerate(range(6, 41, 3)):                                                     # twelve strips, the wave running north to south
-        for x in range(6, 17):
-            spikes(R, x, fy, z, 80, (80 - k * 6) % 80, 18)
-    for z0 in (7, 19, 31):                                                                      # west alcoves: two up, a lamp, a perch
-        for x in range(1, 5):
-            for z in range(z0, z0 + 5):
-                for y in range(fy + 1, fy + 3): R.mix(x, y, z, BRICK)
-                R.set(x, fy + 2, z, "polished_deepslate")
-        R.stairs(4, fy + 1, z0 + 2, "west")
-        R.set(1, fy + 6, z0 + 2, G + "soul_lamp")
-        for y in range(fy + 3, fy + 8): R.set(1, y, z0, G + "reinforced_deepslate_pillar", axis="y"); R.set(1, y, z0 + 4, G + "reinforced_deepslate_pillar", axis="y")
-    R.marker(2, fy + 3, 21, "brave")
-    gy = fy + 5                                                                                 # the east gallery
-    for z in range(13, 46):
-        for x in range(18, 22): R.set(x, gy, z, G + "reinforced_grate")
-        R.set(17, gy + 1, z, G + "reinforced_polished_deepslate_wall")
-        if z % 4 == 1:
-            for y in range(fy + 1, gy): R.set(18, y, z, G + "deepslate_pillar", axis="y")
-    for k in range(5):                                                                          # stairs up to it from the north end
-        for x in (19, 20):
-            R.stairs(x, fy + 1 + k, 12 - k + 4, "north")
-            for y in range(fy + 1, fy + 1 + k): R.mix(x, y, 16 - k, BRICK)
-    for x in (19, 20): R.set(x, gy, 12, G + "reinforced_grate")
-    R.set(17, gy + 1, 13, "air"); R.set(17, gy + 1, 14, "air")
-    R.marker(20, gy + 1, 26, "wight"); R.marker(20, gy + 1, 38, "wight")
-    for z in range(4, 44, 5): R.hang(c + (2 if z % 2 else -2), 12, z, 3)
-    for z in range(2, 45, 7): R.set(c, 12, z, G + "soul_lamp")
-    for x in range(c - 3, c + 4):                                                               # the south dais, a broken figure on it
-        for z in range(42, 46): R.set(x, fy + 1, z, "polished_deepslate")
-    R.set(c, fy + 2, 44, "chiseled_deepslate"); R.set(c, fy + 3, 44, G + "deepslate_pillar", axis="y"); R.set(c + 1, fy + 2, 43, "cracked_deepslate_bricks")
-    R.sculk(c, fy + 1, 44, 4, 0.5)
-    R.marker(c, fy + 2, 42, "slated"); R.marker(8, fy + 1, 3, "slated"); R.marker(14, fy + 1, 22, "haunter")
-    R.door("north", c, fy); R.door("south", 8, fy); R.door("east", 36, gy)
-    R.write("the_press")
+def ore_store(v=0):
+    """The Ore Store: Archaion's storage in small: a grid of bays between pillars, some fronted with grates, some with tile walls, each holding
+    stores (ore blocks, crates, barrels), a cross aisle through the middle; a ladder up a rack to its top; a sculk catalyst gone wild in one bay."""
+    R = room(19, 9, 17, 503, v, fy=1, top=6)
+    for x in (1, 5, 9, 13, 17):
+        for z in (1, 5, 11, 15):
+            pillar(R, x, z, 2, 6, lamp=(x + z) % 8 == 2)
+    for z in range(1, 16): R.set(9, 1, z, "chiseled_deepslate" if z in (5, 11) else "polished_deepslate")
+    for x in range(1, 18): R.set(x, 1, 8, "chiseled_deepslate" if x == 9 else "polished_deepslate")
+    bays = [(2, 2, "ore", "grate", 4), (2, 12, "barrel", "grate", 11), (14, 2, "ore", "wall", 4), (14, 12, "crate", "wall", 11),
+            (10, 2, "crate", None, 0), (6, 12, "ore", None, 0), (6, 2, "sculk", "grate", 4), (2, 9, "crate", None, 0), (14, 9, "barrel", None, 0)]
+    for (x0, z0, kind, enclose, zf) in bays:
+        for x in range(x0, x0 + 3):
+            for z in range(z0, min(z0 + 3, 15)):
+                if kind == "sculk" or (x + z + v) % 4 == 0: continue
+                goods(R, x, 2, z, kind)
+                if kind in ("ore", "barrel") and (x * z + v) % 3 == 0: goods(R, x, 3, z, kind)
+        if enclose:
+            for x in range(x0, x0 + 3):
+                if x == x0 + 1: continue
+                for y in (2, 3): R.set(x, y, zf, G + "reinforced_grate" if enclose == "grate" else "deepslate_tile_wall")
+    sculk(R, [(6, 2), (7, 2), (6, 3), (7, 3), (8, 3), (6, 4)], 1)
+    R.set(7, 2, 2, "sculk_catalyst"); R.set(8, 2, 2, "sculk_sensor")
+    for y in range(2, 5):
+        if R.is_air(12, y, 9): R.set(12, y, 9, "ladder", facing="west")
+    R.door("north", 9, 1); R.door("south", 9, 1); R.door("east", 8, 1)
+    for (x, y, z, w) in ((9, 2, 4, "slated"), (9, 2, 13, "slated"), (5, 2, 8, "haunter"), (14, 2, 8, "brave"), (12, 2, 6, "slated")): R.marker(x, y, z, w)
+    return R
 
 
-def nave():
-    """The Sunken Nave: a hall laid over an undercroft. Its south-east corner has already fallen in, a slope of rubble down into the dark; on the
-    second wave the middle of the floor goes too. The undercroft is wet, its way out is the rubble."""
-    R = Room(41, 26, 31, 8); R.shell(); fy = 10; lo = 2
-    R.carve(1, lo + 1, 1, 39, 23, 29)
-    R.floor(1, 1, 39, 29, lo)
-    for x in range(1, 40):                                                                      # the nave floor: a slab over the undercroft
-        for z in range(1, 30): R.mix(x, fy, z, TILE)
-    for x in range(1, 40):                                                                      # the fallen corner
-        for z in range(1, 30):
-            d = math.hypot(x - 39, z - 29) + R.r.uniform(-2, 2)
-            if d < 17: R.air(x, fy, z)
-            if 13 < d < 19 and R.r.random() < 0.4: R.set(x, fy, z, "cracked_deepslate_tiles")
-    for i in range(0, 9):                                                                       # a slope of rubble from the undercroft up to the hole's lip
-        x0 = 24 + i; h = lo + 1 + i
-        for z in range(18, 27):
-            for y in range(lo + 1, h + 1):
-                if R.get(x0, y, z) == "minecraft:air": R.mix(x0, y, z, [("cobbled_deepslate", 5), ("deepslate", 3), ("deepslate_bricks", 2), ("gravel", 1)])
-            if R.r.random() < 0.3: R.set(x0, h + 1, z, "cobbled_deepslate_slab", type="bottom")
-    for (x, z) in ((8, 8), (8, 22), (20, 8), (20, 22), (32, 8)):                                 # columns through both levels; the ones in the fall are broken
-        R.pillar(x, z, lo + 1, 23, w=2)
-    for (x, z, h) in ((32, 22, 14), (27, 27, 8)):
-        R.pillar(x, z, lo + 1, h, w=2, cap=False)
-        R.set(x + 1, h + 1, z, "cobbled_deepslate_wall")
-    for x in range(1, 40):                                                                      # the undercroft floods where it is lowest
-        for z in range(1, 30):
-            if math.hypot(x - 30, z - 23) < 6 and R.get(x, lo + 1, z) == "minecraft:air": R.set(x, lo + 1, z, "water")
-    for (x, z) in ((5, 5), (14, 26), (18, 16), (10, 14), (25, 6)):
-        R.set(x, lo + 1, z, "dungeonnowloading:spikes")
-    R.sculk(16, lo, 12, 6, 0.5); R.sculk(30, lo, 23, 5, 0.6)
-    for x in range(3, 38, 6):                                                                   # glow on the undercroft ceiling (under the slab)
-        for z in range(3, 28, 6):
-            if R.get(x, fy, z) != "minecraft:air": R.set(x, fy - 1, z, "glow_lichen", up="true")
-    R.event(16, fy, 14, "crumble r=5 depth=1 at=2", R.get(16, fy, 14))
-    for x in range(4, 30, 5):                                                                   # pews on what is left
-        for z in (5, 6, 24):
-            if R.get(x, fy, z) != "minecraft:air": R.stairs(x, fy + 1, z, "south"); R.stairs(x + 1, fy + 1, z, "south")
-    for z in range(4, 28, 6): R.hang(14, 23, z, 5 + z % 3)
-    for (x, z) in ((5, 2), (15, 2), (25, 2), (2, 15)): R.set(x, fy + 6, z, G + "soul_lamp")
-    R.set(1, fy + 5, 9, G + "soul_lamp"); R.set(39, lo + 5, 12, G + "soul_lamp")
-    R.set(4, fy + 1, 15, "lectern", facing="east"); R.set(4, fy + 1, 13, "candle", candles="3", lit="true"); R.set(4, fy + 1, 17, "candle", candles="2", lit="true")
-    R.marker(10, fy + 1, 20, "slated"); R.marker(18, fy + 1, 4, "wight"); R.marker(12, lo + 1, 24, "slated"); R.marker(34, lo + 1, 14, "haunter"); R.marker(22, fy + 1, 10, "brave")
-    R.door("west", 15, fy); R.door("north", 20, fy); R.door("east", 8, lo)
-    R.write("sunken_nave")
+def sentinel_hall(v=0):
+    """The Sentinel Hall: a walk all round at the doors' height behind Archaion's parapet, a sunken floor in the middle down stairs on four sides,
+    four sentinels standing in niches in the walls, and a hologram table on a stepped dais in the middle."""
+    R = room(21, 11, 19, 504, v, fy=3, top=8)
+    for x in range(4, 17):                                                                          # the sunken floor
+        for z in range(4, 15):
+            for y in (2, 3): R.air(x, y, z)
+            R.mix(x, 1, z, TILE)
+    runner(R, 4, 4, 16, 14, 1)
+    ring = [(x, 3) for x in range(3, 18)] + [(x, 15) for x in range(3, 18)] + [(3, z) for z in range(4, 15)] + [(17, z) for z in range(4, 15)]
+    for (x, z) in ring: R.set(x, 3, z, TRIM)
+    stairs_at = {"south": [(9 + w, 4) for w in range(3)], "north": [(9 + w, 14) for w in range(3)], "east": [(4, 8 + w) for w in range(3)], "west": [(16, 8 + w) for w in range(3)]}
+    gaps = {(x, 3) for x in (9, 10, 11)} | {(x, 15) for x in (9, 10, 11)} | {(3, z) for z in (8, 9, 10)} | {(17, z) for z in (8, 9, 10)}
+    parapet(R, [c for c in ring if c not in gaps], 4)
+    for f, cells in stairs_at.items():                                                              # stairs down on four sides
+        for (x, z) in cells: R.stairs(x, 2, z, {"south": "north", "north": "south", "east": "west", "west": "east"}[f])
+    for (x, z) in ((1, 5), (1, 13), (19, 5), (19, 13)):                                              # sentinels in niches: pillar legs, a chiseled body, soul-lantern eyes
+        R.set(x, 4, z, PILLAR, axis="y"); R.set(x, 5, z, PILLAR, axis="y"); R.set(x, 6, z, "chiseled_deepslate"); R.set(x, 7, z, "soul_lantern")
+    wall_rhythm(R, 3, 8, step=4, panel=None, lamps=2, skip={(0, 9), (20, 9), (10, 0), (1, 5), (1, 13), (19, 5), (19, 13)})
+    for x in range(8, 13):                                                                          # the dais and its table
+        for z in range(7, 12):
+            if 9 <= x <= 11 and 8 <= z <= 10: R.set(x, 2, z, "polished_deepslate")
+            else: R.set(x, 2, z, "deepslate_tile_slab", type="bottom")
+    R.set(10, 3, 9, "chiseled_deepslate"); R.set(10, 4, 9, G + "deepslate_hologram")
+    sculk(R, [(5, 12), (5, 13), (6, 13), (14, 5), (15, 5)], 1)
+    for (x, z) in ((6, 6), (14, 12), (14, 6), (6, 12)): R.hang(x, 8, z, 2)
+    R.door("west", 9, 3); R.door("east", 9, 3); R.door("north", 10, 3)
+    for (x, y, z, w) in ((10, 3, 12, "brave"), (6, 2, 9, "slated"), (14, 2, 9, "slated"), (5, 4, 16, "wight"), (15, 4, 2, "wight")): R.marker(x, y, z, w)
+    return R
 
 
-def foundry():
-    """The Foundry: a sunken casting floor under a web of grated catwalks. Once the doors bar the furnaces are let go: the floor fills with lava, a layer
-    at a time, until only the walks are left."""
-    R = Room(39, 18, 33, 9); R.shell(); fy = 5; lo = 2
-    R.carve(1, lo + 1, 1, 37, 15, 31)
-    R.floor(1, 1, 37, 31, lo, "polished_deepslate")
-    for x in range(1, 38):
-        for z in range(1, 32):
-            if R.r.random() < 0.08: R.set(x, lo, z, "magma_block")
-    walks = []                                                                                  # catwalks: a ring, a spine and a dog-leg
-    for x in range(1, 38):
-        for z in range(1, 32):
-            if x <= 2 or x >= 36 or z <= 2 or z >= 30: walks.append((x, z))
-    for z in range(3, 30):
-        for x in (12, 13): walks.append((x, z))
-    for x in range(14, 27):
-        for z in (8, 9): walks.append((x, z))
-    for i in range(10):
-        for w in range(2): walks.append((26 + i // 2 + w, 9 + i))
-    for x in range(26, 36):
-        for z in (19, 20): walks.append((x, z))
-    for (x, z) in walks: R.set(x, fy, z, G + "reinforced_grate")
-    for (x, z) in walks:                                                                        # rails where a walk has open air beside it
-        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            if (x + dx, z + dz) not in walks and 1 <= x + dx <= 37 and 1 <= z + dz <= 31 and (x * 7 + z * 3) % 3 == 0:
-                R.set(x, fy + 1, z, G + "reinforced_polished_deepslate_wall"); break
-    for x in range(17, 24):                                                                     # the furnace island
-        for z in range(17, 24):
-            for y in range(lo + 1, fy + 1): R.mix(x, y, z, BRICK)
-            R.set(x, fy, z, "polished_deepslate")
-    for (x, z, f) in ((18, 18, "south"), (22, 18, "south"), (18, 22, "north"), (22, 22, "north")):
-        R.set(x, fy + 1, z, "blast_furnace", facing=f, lit="true"); R.set(x, fy + 2, z, G + "reinforced_deepslate_pillar", axis="y")
-    R.set(20, fy + 1, 20, "lava_cauldron")
-    for k in range(4): R.stairs(17 - 1 - k, fy - k, 20, "east"); R.set(16 - k, fy - k - 1, 20, "deepslate_bricks")
-    for x in range(18, 23):                                                                     # a crane over it with a cage on chains
-        R.set(x, 14, 20, TRIM)
-    for y in range(9, 14): R.set(20, y, 20, G + "reinforced_chain", axis="y")
-    for x in range(19, 22):
-        for z in range(19, 22):
-            R.set(x, 8, z, TRIM)
-            if x != 20 or z != 20:
-                for y in (6, 7): R.set(x, y, z, G + "reinforced_bars")
-    R.set(20, 7, 20, "soul_lantern")
-    for (x, z) in ((6, 6), (30, 26), (8, 26), (31, 5)):                                          # hearths on the walk ring, campfires smoking
-        R.set(x, fy + 1, z, "campfire", lit="true", signal_fire="true")
-    for k in range(3, 37, 5):
-        for (x, z) in ((k, 1), (k, 31)): R.set(x, fy + 4, z, G + "soul_lamp")
-    for z in (8, 24): R.set(1, fy + 4, z, G + "soul_lamp"); R.set(37, fy + 4, z, G + "soul_lamp")
-    R.event(19, lo + 1, 16, "rise fluid=lava h=2 r=24 every=220 from=1")
-    R.marker(13, fy + 1, 16, "slated"); R.marker(20, fy + 1, 9, "slated"); R.marker(30, lo + 1, 6, "brave"); R.marker(33, fy + 1, 20, "wight")
-    R.marker(6, lo + 1, 24, "slated"); R.marker(20, fy + 1, 30, "wight")
-    R.door("west", 8, fy); R.door("north", 28, fy); R.door("south", 10, fy)
-    R.write("foundry")
+def armory(v=0):
+    """The Armoury: weapon racks of grindstones and fences between the pillars, an anvil and a smithing table by the door, stacks of iron in
+    one corner, and a training pit a step down in the middle with a dummy (a pillar and a skull) and the drill master's raised stand."""
+    R = room(19, 9, 17, 505, v, fy=2, top=7)
+    wall_rhythm(R, 2, 7, step=3, panel=[("grindstone"), "deepslate_tile_wall"], skip={(0, 8), (18, 8), (9, 16)})
+    for x in range(5, 14):                                                                          # the pit, a step down, its rim of trim
+        for z in range(5, 12):
+            R.air(x, 2, z); R.mix(x, 1, z, TILE)
+            if x in (5, 13) or z in (5, 11): R.set(x, 2, z, "deepslate_tile_slab", type="bottom")
+    for (x, z) in ((9, 8),):
+        R.set(x, 2, z, PILLAR, axis="y"); R.set(x, 3, z, "chiseled_deepslate"); R.set(x, 4, z, "skeleton_skull") if False else R.set(x, 4, z, "carved_pumpkin", facing="north") if False else R.set(x, 4, z, "skeleton_skull")
+        for dx, dz, f in ((1, 0, "east"), (-1, 0, "west")): R.set(x + dx, 3, z + dz, "deepslate_tile_wall")
+    for (x, z) in ((7, 7), (11, 9)): R.set(x, 2, z, "target")
+    R.platform(14, 12, 17, 15, 3, top="polished_deepslate", rail=False)                               # the drill master's stand
+    R.set(14, 4, 12, "deepslate_tile_wall"); R.set(17, 4, 12, "deepslate_tile_wall")
+    R.flight(15, 10, "south", 2, 3, width=2)
+    R.set(2, 3, 3, "anvil", facing="east"); R.set(3, 3, 2, "smithing_table"); R.set(2, 3, 13, "chest", facing="east")
+    for (x, z) in ((15, 2), (16, 2), (16, 3), (15, 3), (16, 4)):
+        R.set(x, 3, z, "iron_block" if (x + z) % 2 else "raw_iron_block")
+        if (x, z) in ((16, 2), (15, 3)): R.set(x, 4, z, "iron_block")
+    for x in (4, 6, 12, 14):
+        R.set(x, 3, 2, "armor_stand") if False else R.set(x, 3, 2, "dark_oak_fence"); R.set(x, 4, 2, "dark_oak_fence") if False else None
+    for (x, z) in ((7, 3), (11, 3), (4, 10), (15, 7)): R.set(x, 3, z, "barrel", facing="up")
+    for (x, z) in ((9, 4), (9, 12)): R.hang(x, 7, z, 2)
+    sculk(R, [(2, 14), (3, 14), (2, 15), (3, 15)], 2)
+    R.door("west", 8, 2); R.door("east", 8, 2); R.door("south", 9, 2)
+    for (x, y, z, w) in ((9, 2, 6, "brave"), (7, 2, 10, "slated"), (11, 2, 7, "slated"), (16, 4, 14, "wight"), (4, 3, 5, "slated")): R.marker(x, y, z, w)
+    return R
 
 
-def choir():
-    """The Hollow Choir: a chapel the sculk has taken. Pews, a pipe organ of bars and chains up the west wall, an apse round a catalyst. On the second
-    wave the candles and lamps die and only stutter back."""
-    R = Room(29, 22, 41, 10); R.shell(); fy = 1; c = 14
-    R.carve(1, fy + 1, 1, 27, 19, 39)
-    R.floor(1, 1, 27, 39, fy, "checker")
-    for x in range(1, 28):                                                                      # a pointed vault
-        for z in range(1, 40):
-            d = abs(x - c)
-            for y in range(13, 20):
-                if y - 13 > 6 - d * 0.55: R.mix(x, y, z, BRICK)
-    for x in range(1, 8):                                                                       # west chapels walled off, east open into the transept
-        for z in range(2, 30):
-            if z % 7 in (0, 1):
-                for y in range(fy + 1, fy + 9): R.mix(x, y, z, BRICK)
-    for z in range(1, 30):
-        for x in (1, 2):
-            for y in range(fy + 1, fy + 3): R.mix(x, y, z, BRICK)
-    for z in range(4, 28, 3):                                                                   # pews either side of the aisle
-        for x in list(range(8, 13)) + list(range(16, 22)):
-            if R.r.random() < 0.88: R.stairs(x, fy + 1, z, "south", name="polished_deepslate_stairs")
-    for x in range(3, 26):                                                                      # the apse: steps up to the catalyst
-        for z in range(30, 40):
-            d = math.hypot(x - c, z - 30)
-            if d < 11.5:
-                if d < 9: R.set(x, fy + 1, z, "polished_deepslate")
-                if d < 6: R.set(x, fy + 2, z, TRIM)
-            else:
-                for y in range(fy + 1, 19): R.mix(x, y, z, BRICK)
-    R.set(c, fy + 3, 32, "sculk_catalyst"); R.set(c - 3, fy + 3, 31, "sculk_shrieker", can_summon="false", shrieking="false"); R.set(c + 3, fy + 3, 31, "sculk_shrieker", can_summon="false", shrieking="false")
-    for dx in (-5, -2, 2, 5): R.set(c + dx, fy + 2, 36, "candle", candles=str(1 + abs(dx) % 4), lit="true")
-    for k, x in enumerate(range(3, 8)):                                                         # the organ, pipes stepping up to the vault
-        for z in range(9, 14):
-            h = 7 + (k * 3 + z) % 6
-            for y in range(fy + 1, fy + 1 + h): R.set(x, y, z, G + "reinforced_bars" if (x + z) % 2 else G + "reinforced_chain", axis="y")
-            R.set(x, fy + 1 + h, z, "soul_lantern")
-    for x in range(3, 8):
-        for z in range(14, 16): R.set(x, fy + 1, z, "polished_deepslate_stairs", facing="west")
-    for z in range(4, 30, 6): R.hang(c, 19, z, 6)
-    for z in range(3, 28, 7):
-        for x in (8, 22): R.set(x, fy + 1, z, "candle", candles="4", lit="true")
-    for z in (10, 20): R.set(27, fy + 6, z, G + "soul_lamp")
-    R.sculk(c, fy, 33, 9, 0.6); R.sculk(20, fy, 14, 6, 0.4); R.sculk(5, fy, 24, 4, 0.5)
-    R.event(c, fy, 2, "lights at=2 flicker=true", "deepslate_tiles")
-    R.marker(c, fy + 1, 20, "slated"); R.marker(10, fy + 1, 26, "haunter"); R.marker(20, fy + 1, 8, "slated"); R.marker(c, fy + 3, 34, "brave")
-    R.marker(4, fy + 1, 5, "slated"); R.marker(22, fy + 1, 28, "grimoray")
-    R.door("north", c, fy); R.door("east", 22, fy); R.door("west", 26, fy)
-    R.write("hollow_choir")
+def pump_room(v=0):
+    """The Pump Room: a channel of water across the room under grates, the pumps (pistons and observers on pedestals) along it, valve wheels on
+    the wall, and a raised walk on the far side over the cistern's mouth, up a stair, with the third way out off it."""
+    R = room(19, 10, 17, 506, v, fy=2, top=7)
+    wall_rhythm(R, 2, 7, step=3, panel=None, skip={(0, 5), (18, 5), (9, 0)})
+    for x in range(1, 18):                                                                          # the channel: water a block down, grates over it
+        for z in (7, 8, 9):
+            R.set(x, 1, z, "water"); R.set(x, 0, z, "deepslate_tiles")
+            R.set(x, 2, z, G + "reinforced_grate" if z == 8 or (x % 4) else "air")
+        R.set(x, 2, 6, TRIM); R.set(x, 2, 10, TRIM)
+    for x in (4, 9, 14):                                                                            # pumps on pedestals by the channel
+        R.set(x, 3, 5, "chiseled_deepslate"); R.set(x, 4, 5, "piston", facing="up"); R.set(x, 5, 5, "observer", facing="north")
+        R.set(x - 1, 3, 5, "deepslate_tile_stairs", facing="east"); R.set(x + 1, 3, 5, "deepslate_tile_stairs", facing="west")
+        R.set(x, 3, 11, "lightning_rod") if False else None
+    for x in range(2, 17):
+        R.set(x, 6, 1, "chain", axis="x") if x % 2 else R.set(x, 6, 1, G + "reinforced_polished_deepslate_wall")
+    R.platform(1, 12, 17, 15, 4, top="polished_deepslate", gaps=[(x, 12) for x in (8, 9, 10)])         # the raised walk over the cistern's mouth
+    R.flight(8, 10, "south", 2, 4, width=3)
+    for (x, z) in ((3, 14), (15, 14)): R.set(x, 5, z, "barrel", facing="up")
+    R.set(9, 5, 15, "lever", face="wall", facing="north")
+    R.set(4, 3, 2, "copper_block"); R.set(4, 4, 2, "lightning_rod"); R.set(14, 3, 2, "copper_block"); R.set(14, 4, 2, "lightning_rod")
+    for (x, z) in ((6, 4), (12, 4), (9, 13)): R.hang(x, 7, z, 2)
+    R.door("west", 5, 2); R.door("east", 5, 2); R.door("south", 9, 4)
+    for (x, y, z, w) in ((6, 3, 3, "slated"), (12, 3, 3, "slated"), (5, 5, 13, "wight"), (13, 5, 13, "wight"), (9, 3, 4, "haunter")): R.marker(x, y, z, w)
+    return R
 
 
-def spear_gallery():
-    """The Spear Gallery: an L of two halls. The first breathes fire from its floor in alternating ranks; the second is set with tall spikes and raked by
-    arrows from the south wall. A watch platform in the corner is the one safe place, and it is not big."""
-    R = Room(37, 15, 37, 11); R.shell(); fy = 2
-    R.carve(1, fy + 1, 1, 12, 12, 35); R.carve(1, fy + 1, 24, 35, 12, 35)
-    R.floor(1, 1, 12, 35, fy); R.floor(1, 24, 35, 35, fy)
-    for i, z in enumerate(range(4, 22, 2)):                                                     # the fire ranks: odd and even rows take turns
-        for x in range(3, 11, 2): flame(R, x + (i % 2), fy, z, 70, 0 if i % 2 else 35)
-    for x in range(14, 34, 3):                                                                  # tall spikes in the second hall
-        for z in (27, 31):
-            spikes(R, x + (z == 31), fy, z, 90, (x * 7) % 90, 24, big=True)
-    for x in range(15, 35, 4):                                                                  # arrows from the south wall: the wall is thick there
-        R.dispenser(x, fy + 2, 35, "north")
-        R.pulse(x, fy + 2, 36, 50, (x * 11) % 50, 4, base="deepslate_bricks")
-    for x in range(1, 8):                                                                       # the watch platform in the corner
-        for z in range(28, 36):
-            for y in range(fy + 1, fy + 4): R.mix(x, y, z, BRICK)
-            R.set(x, fy + 4, z, "polished_deepslate")
-        R.set(x, fy + 5, 28, G + "reinforced_polished_deepslate_wall")
-    for k in range(3):
-        R.stairs(10 - k, fy + 1 + k, 33, "west")
-        for y in range(fy + 1, fy + 1 + k): R.mix(10 - k, y, 33, BRICK)
-    R.marker(4, fy + 5, 32, "wight")
-    for z in range(3, 24, 5): R.set(1, fy + 5, z, G + "soul_lamp"); R.set(12, fy + 5, z, G + "soul_lamp")
-    for x in range(14, 35, 5): R.hang(x, 12, 29, 3)
-    for z in range(4, 22, 4): R.set(6, 12, z, "redstone_lamp", lit="false")
-    for (x, z) in ((3, 2), (10, 2), (34, 25), (34, 34)): R.set(x, fy + 1, z, "red_candle", candles="4", lit="true")
-    R.marker(6, fy + 1, 12, "slated"); R.marker(20, fy + 1, 29, "slated"); R.marker(30, fy + 1, 26, "brave"); R.marker(26, fy + 1, 33, "slated")
-    R.door("north", 6, fy); R.door("east", 30, fy); R.door("west", 26, fy)
-    R.write("spear_gallery")
+def smithy(v=0):
+    """The Smithy: a forge alcove of blast furnaces under a hood, a trough of lava under grates before it, anvils and a quench tub, tongs (chains)
+    and finished pieces racked on the walls; a soot-black corner and the smith's bench."""
+    R = room(17, 9, 15, 507, v, fy=2, top=7)
+    wall_rhythm(R, 2, 7, step=4, panel=None, skip={(0, 10), (16, 10), (8, 14)})
+    for x in range(5, 12):                                                                          # the forge alcove and its hood
+        for y in (3, 4): R.set(x, y, 1, "blast_furnace", facing="south", lit="true") if x % 2 else R.set(x, y, 1, "deepslate_bricks")
+        R.set(x, 5, 2, "polished_deepslate_stairs", facing="north", half="top"); R.set(x, 6, 1, "polished_blackstone_bricks")
+    for x in range(5, 12):
+        R.set(x, 2, 3, G + "reinforced_grate"); R.set(x, 1, 3, "lava")
+    for x in (4, 12): R.set(x, 2, 3, TRIM)
+    for (x, z) in ((6, 6), (10, 6)): R.set(x, 3, z, "anvil", facing="east")
+    R.set(8, 3, 7, "water_cauldron", level="3")
+    R.platform(12, 8, 15, 13, 3, top="polished_deepslate", rail=False)                                # the smith's corner, a step up
+    for z in (9, 10): R.stairs(11, 3, z, "east")
+    R.set(13, 4, 9, "smithing_table"); R.set(14, 4, 11, "grindstone", face="floor", facing="north"); R.set(14, 4, 12, "chest", facing="west")
+    for x in (2, 3): R.set(x, 3, 12, "coal_block"); R.set(2, 4, 12, "coal_block")
+    for (x, z) in ((2, 11), (3, 13), (2, 13)): R.set(x, 2, z, "blackstone")
+    for z in (5, 8): R.set(15, 4, z, "chain", axis="y"); R.set(15, 5, z, G + "reinforced_polished_deepslate_wall")
+    for (x, z) in ((5, 11), (11, 11)): R.set(x, 3, z, "barrel", facing="up")
+    R.set(13, 3, 4, "dark_oak_slab", type="top"); R.set(13, 3, 5, "dark_oak_stairs", facing="north")
+    for (x, z) in ((6, 9), (7, 9), (8, 9), (9, 9)): R.set(x, 3, z, "dark_oak_slab", type="top")          # the work bench down the middle, its tools on it
+    R.set(6, 4, 9, "chain", axis="x"); R.set(9, 4, 9, "candle", candles="2", lit="true"); R.set(7, 3, 10, "dark_oak_stairs", facing="north")
+    for (x, z) in ((5, 9), (10, 9)): R.set(x, 3, z, "deepslate_tile_wall")
+    R.hang(8, 7, 9, 2) if False else R.hang(8, 7, 11, 2)
+    R.door("west", 10, 2); R.door("east", 10, 2); R.door("south", 8, 2)
+    for (x, y, z, w) in ((8, 3, 5, "brave"), (5, 3, 9, "slated"), (11, 3, 9, "slated"), (3, 3, 6, "haunter")): R.marker(x, y, z, w)
+    return R
 
 
-def orrery():
-    """The Orrery: a round domed hall with a model of the heavens hung in it. A balcony runs round under the dome; one stair climbs to it, and three
-    pairs of Archaion's pads, a colour each, carry you up and down."""
-    R = Room(35, 26, 35, 12); R.shell(); fy = 1; c = 17; rad = 16.4; by = fy + 8
-    for x in range(35):
-        for z in range(35):
-            d = math.hypot(x - c, z - c)
-            if d < rad:
-                top = 24 - int(max(0, d - 6) ** 1.25 * 0.55)
-                for y in range(fy + 1, max(fy + 4, top)): R.air(x, y, z)
-                R.set(x, fy, z, "polished_deepslate" if int(d) % 4 else "chiseled_deepslate")
-                if 12 <= d: R.set(x, by, z, "polished_deepslate")
-                if 12 <= d < 12.9: R.set(x, by + 1, z, G + "reinforced_polished_deepslate_wall")
-    for a in range(0, 360, 30):                                                                 # pillars under the balcony
-        x, z = c + round(14.2 * math.cos(math.radians(a))), c + round(14.2 * math.sin(math.radians(a)))
-        for y in range(fy + 1, by): R.set(x, y, z, G + "reinforced_deepslate_pillar", axis="y")
-        R.set(x, by - 1, z, G + "soul_lamp")
-    for i in range(12):                                                                         # one stair, against the wall
-        a = math.radians(300 + i * 6); x, z = c + round(14.3 * math.cos(a)), c + round(14.3 * math.sin(a))
-        for w in (0, 1):
-            xx, zz = c + round((14.3 - w) * math.cos(a)), c + round((14.3 - w) * math.sin(a))
-            for y in range(fy + 1, fy + 1 + min(8, i * 8 // 11)): R.mix(xx, y, zz, BRICK)
-            if i * 8 // 11 < 8: R.set(xx, fy + 1 + i * 8 // 11, zz, "polished_deepslate_slab", type="bottom")
-    for (a, col) in ((20, "cyan"), (140, "purple"), (250, "blue")):                            # the pads
-        R.teleporter(c + round(9 * math.cos(math.radians(a))), fy, c + round(9 * math.sin(math.radians(a))), col)
-        R.teleporter(c + round(14 * math.cos(math.radians(a + 8))), by, c + round(14 * math.sin(math.radians(a + 8))), col)
-    R.pillar(c, c, fy + 1, 23)                                                                   # the orrery: rings round a spindle, worlds on chains
-    for (y, rr) in ((fy + 7, 4), (fy + 12, 6.5), (fy + 16, 3)):
-        for t in range(0, 360, 6):
-            x, z = c + round(rr * math.cos(math.radians(t))), c + round(rr * math.sin(math.radians(t)))
-            R.set(x, y + (1 if 90 < t < 270 and rr > 5 else 0), z, G + "reinforced_polished_deepslate_slab", type="bottom")
-    for (rr, t, y) in ((4, 30, fy + 8), (6.5, 200, fy + 13), (3, 120, fy + 17), (6.5, 300, fy + 13)):
-        x, z = c + round(rr * math.cos(math.radians(t))), c + round(rr * math.sin(math.radians(t)))
-        R.set(x, y, z, "end_rod", facing="up"); R.set(x, y + 1, z, "sea_lantern")
-    R.set(c, 23, c, "sea_lantern")
-    R.sculk(c + 7, fy, c - 6, 4, 0.5)
-    R.event(c - 14, by, c, "crumble r=2 depth=1 at=3", "polished_deepslate")
-    R.marker(c + 5, fy + 1, c, "slated"); R.marker(c - 5, fy + 1, c + 3, "slated"); R.marker(c, by + 1, c + 14, "wight"); R.marker(c + 13, by + 1, c - 5, "wight")
-    R.marker(c, fy + 1, c - 7, "haunter"); R.marker(c - 4, fy + 6, c - 4, "grimoray")
-    R.door("west", c, fy); R.door("north", c, fy); R.door("east", c, by)
-    R.write("orrery")
+def sculk_vault(v=0):
+    """The Sculk Vault (treasure, shrine, altar, rest): a sealed strong-room the sculk has taken, its catalyst in the middle, veins over the
+    walls, the vault still standing on its plinth behind a broken grate."""
+    R = room(15, 9, 15, 508, v, fy=2, top=6)
+    wall_rhythm(R, 2, 6, step=2, panel=None, skip={(0, 7), (14, 7)})
+    cells = [(x, z) for x in range(2, 13) for z in range(2, 13) if (x - 7) ** 2 + (z - 7) ** 2 < 22 + (x * z) % 5]
+    sculk(R, cells, 2)
+    R.set(7, 3, 7, "sculk_catalyst")
+    for (x, z) in ((5, 5), (9, 9), (9, 5)): R.set(x, 3, z, "sculk_sensor")
+    R.set(7, 3, 11, "chiseled_deepslate"); R.set(7, 4, 11, G + "deepslate_hologram") if False else R.set(7, 4, 11, "vault") if False else R.set(7, 4, 11, "chest", facing="north")
+    for x in (5, 6, 8, 9): R.set(x, 3, 10, G + "reinforced_grate") if x != 8 else None
+    R.door("west", 7, 2); R.door("east", 7, 2)
+    for (x, z) in ((4, 7), (10, 7), (7, 4), (7, 9)): R.marker(x, 3, z, "haunter")
+    return R
 
 
-def sluice():
-    """The Sluice: a flooded archive. Bookstacks stand in the room like islands, channels cut the floor between them; the fight opens the sluices and
-    the water climbs three blocks, until only the tops of the stacks are dry."""
-    R = Room(35, 17, 29, 13); R.shell(); fy = 2
-    R.carve(1, fy + 1, 1, 33, 14, 27)
-    R.floor(1, 1, 33, 27, fy)
-    for z in (9, 19):                                                                           # channels, grated
-        for x in range(1, 34): R.set(x, fy, z, "water"); R.set(x, fy - 1, z, "sea_lantern" if x % 6 == 0 else "deepslate_tiles"); R.set(x, fy + 1, z, "air")
-    for x in (11, 23):
-        for z in range(1, 28): R.set(x, fy, z, "water"); R.set(x, fy - 1, z, "deepslate_tiles")
-    stacks = [(3, 3, 6, 6, 4), (14, 3, 20, 6, 3), (26, 2, 31, 7, 5), (4, 12, 8, 16, 3), (15, 12, 19, 16, 5), (26, 12, 31, 17, 3), (3, 21, 9, 25, 4), (15, 22, 20, 25, 4), (27, 21, 31, 25, 4)]
-    for (x0, z0, x1, z1, h) in stacks:                                                          # the bookstacks: shelves round a core, a lid to stand on
+def sentinel_forge(v=0):
+    """The Sentinel Forge (a floor's guardian): where the keep's sentinels were made: a round forge floor round a casting pit (lava under grates,
+    crossed by two bridges), the anvil-throne on a dais beyond it, galleries of dark oak on two sides on bracketed posts, pillars all round.
+    One way in, from the south."""
+    R = room(25, 12, 25, 509, v, fy=2, top=9)
+    wall_rhythm(R, 2, 9, step=3, panel=["deepslate_tile_wall"], skip={(12, 24)})
+    c = 12
+    for x in range(1, 24):
+        for z in range(1, 24):
+            d = ((x - c) ** 2 + (z - c) ** 2) ** 0.5
+            if 2.5 < d < 5.5 and not (abs(x - c) <= 1 or abs(z - c) <= 1):
+                R.set(x, 2, z, G + "reinforced_grate"); R.air(x, 1, z); R.set(x, 0, z, "lava")
+            elif 5.5 <= d < 6.5: R.set(x, 2, z, TRIM)
+    for x in range(c - 1, c + 2):
+        for z in range(c - 1, c + 2): R.set(x, 3, z, "polished_deepslate")
+    R.set(c, 4, c, "anvil", facing="north")
+    for (x, z) in ((c - 2, c - 2), (c + 2, c - 2), (c - 2, c + 2), (c + 2, c + 2)): pillar(R, x, z, 3, 6, lamp=True)
+    for side in (0, 1):                                                                             # galleries east and west on posts
+        x0, x1 = (1, 4) if side == 0 else (20, 23)
         for x in range(x0, x1 + 1):
-            for z in range(z0, z1 + 1):
-                edge = x in (x0, x1) or z in (z0, z1)
-                for y in range(fy + 1, fy + 1 + h): R.set(x, y, z, "bookshelf" if edge and (x + z + y) % 5 else "dark_oak_planks")
-                R.set(x, fy + 1 + h, z, "dark_oak_slab", type="bottom")
-        R.set((x0 + x1) // 2, fy + 2 + h, (z0 + z1) // 2, "lantern")
-        for k in range(h):                                                                      # a ladder up its north face
-            R.set((x0 + x1) // 2 + 1, fy + 1 + k, z0 - 1, "ladder", facing="north")
-    for x in range(1, 34, 4):
-        for z in (1, 27):
-            R.set(x, fy + 7, z, G + "soul_lamp")
-    for x in range(6, 30, 8): R.hang(x, 14, 14, 4)
-    R.event(17, fy + 1, 10, "rise fluid=water h=3 r=22 every=160 from=1")
-    R.marker(16, fy + 7, 14, "wight"); R.marker(28, fy + 9, 4, "wight"); R.marker(13, fy + 1, 18, "slated"); R.marker(24, fy + 1, 11, "slated"); R.marker(9, fy + 1, 10, "haunter")
-    R.door("west", 14, fy); R.door("east", 5, fy); R.door("north", 24, fy)
-    R.write("sluice")
+            for z in range(4, 21): R.set(x, 5, z, "dark_oak_slab", type="top") if not R.get(x, 5, z).endswith(("pillar", "chiseled_deepslate", "soul_lamp", "wall")) else None
+        px = x1 if side == 0 else x0
+        for z in (4, 8, 12, 16, 20): post(R, px, z, 3, 4, brackets=("north", "south"))
+        for z in range(4, 21): R.set(px + (1 if side == 0 else -1), 6, z, "dark_oak_fence") if R.is_air(px + (1 if side == 0 else -1), 6, z) else None
+    R.flight(5, 21, "north", 2, 5, width=2, name="dark_oak_stairs") if False else None
+    R.flight(1, 20, "north", 2, 5, width=2, name="dark_oak_stairs"); R.flight(22, 20, "north", 2, 5, width=2, name="dark_oak_stairs")
+    for (x, z) in ((c, 4), (c, 20), (4, c), (20, c)): R.hang(x, 9, z, 2)
+    sculk(R, [(6, 18), (7, 18), (6, 19), (17, 5), (18, 5)], 2)
+    R.door("south", c, 2, main=True)
+    for (x, y, z, w) in ((c, 4, c - 1, "sentinel"), (2, 6, 10, "wight"), (22, 6, 14, "wight"), (7, 3, c, "brave"), (17, 3, c, "brave")): R.marker(x, y, z, w)
+    return R
 
 
-def depot():
-    """The Rail Depot: two sunken track lanes across a station hall. Dispensers in the west wall rake each lane with arrows in turn; a wrecked car on the
-    south lane is the only cover in it."""
-    R = Room(41, 15, 27, 14); R.shell(); fy = 3
-    R.carve(2, fy + 1, 1, 39, 12, 25)
-    R.floor(2, 1, 39, 25, fy)
-    for (z0, ph) in ((6, 0), (18, 20)):                                                         # the lanes: two down, rails, dispensers at the head
-        for x in range(2, 40):
-            for z in range(z0, z0 + 3):
-                R.set(x, fy, z, "air"); R.set(x, fy - 1, z, "air"); R.set(x, fy - 2, z, "deepslate_tiles")
-                if z == z0 + 1: R.set(x, fy - 1, z, "rail", shape="east_west")
-            R.set(x, fy, z0 - 1, G + "reinforced_deepslate_tiles"); R.set(x, fy, z0 + 3, G + "reinforced_deepslate_tiles")
-        for z in range(z0, z0 + 3):
-            for y in (fy - 1, fy):
-                R.dispenser(1, y, z, "east")
-                R.pulse(0, y, z, 40, ph + (z - z0) * 3, 4, base="deepslate_bricks")
-    for x in range(22, 31):                                                                     # the wreck on the south lane
-        for z in range(18, 21):
-            for y in range(fy - 1, fy + 2):
-                if y == fy + 1 and x in (22, 30): continue
-                R.set(x, y, z, "polished_deepslate" if y < fy + 1 else ("glass_pane" if x % 2 else TRIM))
-            R.set(x, fy + 2, z, G + "reinforced_polished_deepslate_slab", type="bottom")
-    for x in range(24, 29): R.set(x, fy, 19, "air"); R.set(x, fy + 1, 19, "air")
-    for x in range(6, 36, 6):                                                                   # benches on the platform, a ticket booth
-        R.stairs(x, fy + 1, 12, "south", name="dark_oak_stairs"); R.stairs(x + 1, fy + 1, 12, "south", name="dark_oak_stairs")
-        R.stairs(x, fy + 1, 14, "north", name="dark_oak_stairs"); R.stairs(x + 1, fy + 1, 14, "north", name="dark_oak_stairs")
-    for x in range(30, 35):
-        for z in range(11, 16):
-            if x in (30, 34) or z in (11, 15):
-                for y in range(fy + 1, fy + 4): R.set(x, y, z, "glass_pane" if y == fy + 2 else "polished_deepslate")
-        R.set(x, fy + 4, 11, TRIM); R.set(x, fy + 4, 15, TRIM)
-    for x in range(31, 34):
-        for z in range(12, 15): R.set(x, fy + 4, z, TRIM)
-    R.set(32, fy + 1, 13, "air"); R.set(30, fy + 1, 13, "air"); R.set(30, fy + 2, 13, "air")
-    for x in range(5, 40, 6):
-        for z in (4, 22): R.hang(x, 12, z, 3, "lantern")
-    for x in range(4, 40, 9): R.set(x, 12, 13, G + "soul_lamp")
-    for (x, z) in ((9, 2), (26, 24), (36, 3)): R.set(x, fy + 1, z, "barrel", facing="up")
-    R.marker(32, fy + 1, 13, "wight"); R.marker(12, fy + 1, 13, "slated"); R.marker(20, fy + 1, 2, "slated"); R.marker(36, fy - 1, 7, "slated"); R.marker(15, fy + 1, 24, "brave")
-    R.door("north", 12, fy); R.door("south", 34, fy); R.door("east", 13, fy)
-    R.write("rail_depot")
+def keep_corridor(v=0):
+    """A keep corridor (a passage): pillars every two blocks down both walls with lamps between, a runner down its floor, a grate drain."""
+    R = room(7, 8, 13, 520, v, fy=1, top=5)
+    for z in range(1, 12):
+        R.set(3, 1, z, "polished_deepslate" if z % 4 else "chiseled_deepslate")
+        if z % 2 == 1:
+            for x in (1, 5): pillar(R, x, z, 2, 5, lamp=(z % 4 == 3))
+    R.set(3, 1, 6, G + "reinforced_grate")
+    R.door("north", 3, 1); R.door("south", 3, 1)
+    return R
 
 
-def lift_shaft():
-    """The Lift Shaft: three landings round a well with a bed of spikes at its foot. Stairs climb the walls; two pairs of pads skip the climb, if you can
-    reach them. Caged lamps hang down the middle. Doorways at the bottom, the middle and the top."""
-    R = Room(27, 31, 27, 15); R.shell(); c = 13; ys = (1, 10, 19)
-    R.carve(1, 2, 1, 25, 28, 25)
-    R.floor(1, 1, 25, 25, 1)
-    for x in range(c - 4, c + 5):                                                               # the spike bed
-        for z in range(c - 4, c + 5): R.set(x, 2, z, "supplementaries:bamboo_spikes", facing="up", tipped="false")
-    for x in range(c - 5, c + 6):
-        for z in (c - 5, c + 5): R.set(x, 1, z, TRIM); R.set(z, 1, x, TRIM)
-    for y in ys[1:]:                                                                            # landings: a ring four wide
-        for x in range(1, 26):
-            for z in range(1, 26):
-                if min(x, z, 26 - x, 26 - z) <= 4: R.mix(x, y, z, TILE)
-                elif min(x, z, 26 - x, 26 - z) == 5: R.set(x, y + 1, z, G + "reinforced_polished_deepslate_wall")
-    def flight(x0, z0, dx, dz, y0, n):
-        for k in range(n):
-            x, z = x0 + dx * k, z0 + dz * k
-            f = {(1, 0): "east", (-1, 0): "west", (0, 1): "south", (0, -1): "north"}[(dx, dz)]
-            for w in (0, 1):
-                xx, zz = x + (w if dz else 0), z + (w if dx else 0)
-                R.stairs(xx, y0 + 1 + k, zz, f)
-                for y in range(y0 + 1, y0 + 1 + k): R.mix(xx, y, zz, BRICK)
-                for y in range(y0 + 2 + k, y0 + 6 + k): R.air(xx, y, zz)
-    flight(6, 2, 1, 0, 1, 9); flight(24, 6, 0, 1, 10, 9)
-    for x in range(6, 16):
-        for z in (2, 3): R.air(x, 10, z)
-    for z in range(6, 16):
-        for x in (23, 24): R.air(x, 19, z)
-    R.teleporter(3, 1, 22, "yellow"); R.teleporter(22, 19, 3, "yellow")
-    R.teleporter(22, 1, 22, "green"); R.teleporter(3, 10, 3, "green")
-    for (x, z, n) in ((c - 2, c - 2, 10), (c + 2, c + 1, 16), (c, c + 3, 6)):                     # caged lamps on chains
-        for y in range(28 - n, 28): R.set(x, y, z, G + "reinforced_chain", axis="y")
-        R.set(x, 27 - n, z, G + "reinforced_bars"); R.set(x, 26 - n, z, "soul_lantern", hanging="true")
-    for y in ys:
-        for (x, z) in ((1, c), (25, c), (c, 1), (c, 25)): R.set(x, y + 4, z, G + "soul_lamp")
-    R.event(4, 10, c + 6, "crumble r=2 depth=1 at=2", "deepslate_tiles")
-    R.marker(4, 2, 4, "slated"); R.marker(20, 11, 20, "wight"); R.marker(4, 20, 20, "wight"); R.marker(20, 2, 6, "slated"); R.marker(c, 21, 3, "brave")
-    R.marker(c + 6, 15, c, "grimoray")
-    R.door("west", c, 1); R.door("north", c, 10); R.door("east", c, 19)
-    R.write("lift_shaft")
+def keep_stair(v=0):
+    """A keep stair (a passage): a stair of deepslate tile climbing four between pillars, a landing half way with a lamp."""
+    R = room(7, 12, 13, 521, v, fy=1, top=9)
+    R.flight(2, 10, "north", 1, 3, width=3)
+    for x in range(2, 5):
+        for z in range(5, 8): R.set(x, 3, z, "polished_deepslate")
+        for y in (1, 2): R.set(x, y, 6, "deepslate_bricks")
+    R.flight(2, 4, "north", 3, 5, width=3)
+    for x in range(1, 6):
+        for z in range(1, 3):
+            for y in range(1, 6): R.mix(x, y, z, BRICK)
+            R.set(x, 5, z, "polished_deepslate")
+    for z in (3, 7, 11): pillar(R, 1, z, 2, 9); pillar(R, 5, z, 2, 9, lamp=True)
+    R.door("north", 3, 5); R.door("south", 3, 1)
+    return R
 
 
-def bell_tower():
-    """The Bell Tower: three storeys, each a floor of its own with a stairwell in a different corner; the bells hang in the top one. The middle floor gives
-    way on the second wave; on the third the lamps go."""
-    R = Room(23, 34, 23, 16); R.shell(); c = 11; ys = (1, 11, 21)
-    R.carve(1, 2, 1, 21, 31, 21)
-    for y in ys:
-        R.floor(1, 1, 21, 21, y, "checker" if y == ys[1] else "tiles")
-    for (x0, z0, dx), y0 in zip(((3, 15, 1), (19, 4, -1)), ys[:2]):                             # stairwells: a flight of ten up through a hole above it
-        f = "east" if dx > 0 else "west"
-        for k in range(10):
-            x = x0 + dx * k
-            for z in (z0, z0 + 1, z0 + 2):
-                R.stairs(x, y0 + 1 + k, z, f)
-                for y in range(y0 + 1, y0 + 1 + k): R.mix(x, y, z, BRICK)
-                if k >= 4: R.air(x, y0 + 10, z)
-    for (bx, bz, h) in ((c, c, 4), (c - 4, c + 3, 3), (c + 4, c - 2, 3)):                       # the bells, on beams
-        for x in range(bx - 3, bx + 4): R.set(x, 30, bz, "dark_oak_log", axis="x")
-        for y in range(30 - h + 1, 30): R.set(bx, y, bz, G + "reinforced_chain", axis="y")
-        R.set(bx, 30 - h, bz, "bell", attachment="ceiling", facing="north")
-    for y in ys:
-        for (x, z) in ((1, 6), (21, 15), (6, 21), (15, 1)): R.set(x, y + 4, z, G + "soul_lamp")
-        for x in range(4, 19, 7): R.set(x, y + 1, 21, "candle", candles="2", lit="true")
-    for y in (8, 18, 28):                                                                       # arrow slits
-        for k in (6, 16):
-            for (x, z) in ((0, k), (22, k), (k, 0), (k, 22)): R.set(x, y, z, G + "reinforced_bars"); R.set(x, y + 1, z, G + "reinforced_bars")
-    R.event(c, ys[1], c, "crumble r=4 depth=1 at=2", "deepslate_tiles")
-    R.event(c, ys[0], 20, "lights at=3", "deepslate_tiles")
-    R.marker(c, ys[1] + 1, c - 6, "slated"); R.marker(4, ys[2] + 1, 18, "wight"); R.marker(18, ys[0] + 1, 4, "slated"); R.marker(c + 5, ys[1] + 1, c + 5, "slated")
-    R.marker(c, ys[2] + 1, c - 5, "brave"); R.marker(c, ys[0] + 6, c, "grimoray")
-    R.door("north", c, ys[0]); R.door("east", c, ys[1]); R.door("south", c, ys[2])
-    R.write("bell_tower")
+# ---- more of the keep: arenas, traps, climbs (second pass) ----------------------------------------------
+LM = "legendary_monsters:"
+EB = "eeeabsmobs:"
+AST = G + "asterion_"
+RUBBLE = [("cobbled_deepslate", 5), ("deepslate_bricks", 3), ("cracked_deepslate_bricks", 3), ("deepslate", 2), ("tuff", 1)]
 
 
-def rift():
-    """The Rift: no floor at all, only islands of keep hanging in the dark, amethyst growing out of them. A thin bridge and a broad one, and pads; the
-    thin bridge goes on the second wave."""
-    R = Room(41, 30, 41, 17); R.shell(); c = 20
-    R.carve(1, 0, 1, 39, 27, 39)
-    islands = [(5, 20, 14, 5.5, "w"), (35, 20, 14, 5.5, "e"), (20, 20, 12, 7.5, "c"), (10, 7, 19, 4, "nw"), (24, 33, 9, 4.5, "s")]
-    for (ix, iz, iy, rr, _) in islands:
-        for x in range(1, 40):
-            for z in range(1, 40):
-                d = math.hypot(x - ix, z - iz) + R.r.uniform(-0.7, 0.7)
-                if d < rr:
-                    depth = int((rr - d) * 1.3) + 1
-                    for y in range(iy - depth, iy + 1): R.mix(x, y, z, BRICK if y < iy else TILE)
-                    if depth > 3 and R.r.random() < 0.25: R.set(x, iy - depth - 1, z, "pointed_dripstone", vertical_direction="down", thickness="tip")
-                    if d > rr - 1.2 and R.r.random() < 0.18: R.set(x, iy + 1, z, "amethyst_cluster", facing="up")
-                    if d < 1.5 and _ == "c": R.set(x, iy, z, "crying_obsidian")
-    for x in range(10, 16):                                                                     # the thin bridge, west to centre (it goes)
-        R.set(x, 14, 20, "polished_deepslate"); R.set(x, 13, 20, "deepslate_tile_slab", type="top")
-    R.event(13, 14, 20, "crumble r=3 depth=2 at=2", "polished_deepslate")
-    for x in range(27, 31):                                                                     # the broad bridge, centre to east, stepping up
-        for w in (19, 20, 21):
-            y = 12 + (x - 27) // 2
-            R.set(x, y, w, "polished_deepslate")
-        R.set(x, 13 + (x - 27) // 2, 18, G + "reinforced_deepslate_tile_wall"); R.set(x, 13 + (x - 27) // 2, 22, G + "reinforced_deepslate_tile_wall")
-    for x in range(31, 33):
-        for w in (19, 20, 21): R.set(x, 14, w, "polished_deepslate")
-    R.teleporter(4, 14, 18, "purple"); R.teleporter(10, 19, 8, "purple")
-    R.teleporter(12, 19, 6, "cyan"); R.teleporter(19, 12, 24, "cyan")
-    R.teleporter(22, 12, 24, "orange"); R.teleporter(24, 9, 32, "orange")
-    for (x, z, n) in ((8, 30, 9), (30, 8, 12), (20, 4, 7), (33, 33, 10), (20, 20, 6)):
-        R.hang(x, 27, z, n, "end_rod" if n % 2 else "soul_lantern")
-    for (ix, iz, iy, rr, k) in islands: R.set(ix + (2 if k == "c" else 0), iy + 1, iz + (2 if k == "c" else 0), G + "soul_lamp")
-    R.sculk(20, 12, 20, 6, 0.5)
-    R.marker(20, 13, 16, "slated"); R.marker(23, 13, 22, "slated"); R.marker(10, 20, 7, "wight"); R.marker(24, 10, 34, "wight"); R.marker(35, 15, 10, "brave")
-    R.marker(20, 18, 20, "grimoray")
-    R.door("west", 20, 14); R.door("east", 20, 14); R.door("north", 10, 19)
-    R.write("rift")
+def rail(R, cells, y, name="dark_oak_fence"):
+    """A fence (or wall) rail along [(x, z), ...] at y, each joined to its neighbours in the run, so it reads as a rail, not posts."""
+    cs = set(cells)
+    for (x, z) in cells:
+        if not R.is_air(x, y, z): continue
+        R.set(x, y, z, name, **{f: str((x + dx, z + dz) in cs).lower() for f, (dx, dz) in (("north", (0, -1)), ("south", (0, 1)), ("west", (-1, 0)), ("east", (1, 0)))})
 
 
-def boiler_room():
-    """The Boiler Room: three great boilers, pipes into the dark, and a floor gridded with flame vents that fire in alternating squares while the room is
-    fought (and whenever anything steps on one). The control gallery in the north-east corner is the only floor that does not burn."""
-    R = Room(33, 17, 33, 18); R.shell(); fy = 2
-    R.carve(1, fy + 1, 1, 31, 14, 31)
-    R.floor(1, 1, 31, 31, fy)
-    for i, x in enumerate(range(5, 29, 4)):                                                     # the vents, in a checker of two groups
-        for j, z in enumerate(range(5, 29, 4)):
-            if (x, z) in ((25, 5), (25, 9), (21, 5)): continue
-            flame(R, x, fy, z, 80, 0 if (i + j) % 2 else 40)
-            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)): R.set(x + dx, fy, z + dz, TRIM)
-    for (bx, bz, h) in ((8, 22, 8), (17, 13, 10), (23, 25, 7)):                                  # boilers: round tanks with a fire under each
-        for x in range(bx - 3, bx + 4):
-            for z in range(bz - 3, bz + 4):
-                d = math.hypot(x - bx, z - bz)
-                if d < 2.9:
-                    for y in range(fy + 1, fy + 1 + h): R.set(x, y, z, "polished_deepslate" if d > 1.9 or y in (fy + 1, fy + h) else "lava")
-                    if d > 1.4: R.set(x, fy + 1 + h, z, TRIM)
-                    else: R.set(x, fy + 1 + h, z, "campfire", lit="true", signal_fire="true")
-        for y in range(fy + 2 + h, 15): R.set(bx + 2, y, bz, G + "reinforced_bars")                  # a flue to the vault
-        R.set(bx - 3, fy + 1, bz, "blast_furnace", facing="west", lit="true")
-    for x in range(1, 32, 3): R.set(x, 13, 16, "chain", axis="x"); R.set(16, 13, x, "chain", axis="z")
-    for x in range(22, 32):                                                                     # the control gallery
-        for z in range(1, 11):
-            for y in range(fy + 1, fy + 4): R.mix(x, y, z, BRICK)
-            R.set(x, fy + 4, z, "polished_deepslate")
-        R.set(x, fy + 5, 11, G + "reinforced_polished_deepslate_wall")
-    for z in range(1, 11): R.set(21, fy + 5, z, G + "reinforced_polished_deepslate_wall")
-    for k in range(3):
-        R.stairs(18 + k, fy + 1 + k, 12, "east")
-        for y in range(fy + 1, fy + 1 + k): R.mix(18 + k, y, 12, BRICK)
-    R.set(21, fy + 4, 12, "polished_deepslate"); R.set(21, fy + 5, 11, "air"); R.set(21, fy + 4, 11, "polished_deepslate")
-    for (x, z) in ((26, 3), (28, 3), (30, 3)): R.set(x, fy + 5, z, "lever", face="floor", facing="south")
-    R.set(27, fy + 5, 6, "lectern", facing="south")
-    for x in range(3, 31, 7):
-        for z in (1, 31): R.set(x, fy + 6, z, G + "soul_lamp")
-    for (x, z) in ((3, 3), (29, 29), (3, 29)): R.set(x, fy + 1, z, "smoker", facing="south", lit="true")
-    R.marker(26, fy + 5, 8, "wight"); R.marker(12, fy + 1, 9, "slated"); R.marker(26, fy + 1, 18, "slated"); R.marker(9, fy + 1, 14, "slated"); R.marker(16, fy + 1, 28, "brave")
-    R.door("west", 8, fy); R.door("south", 16, fy); R.door("north", 8, fy)
-    R.write("boiler_room")
+def effigy(R, x, z, y):
+    """A practice sentinel standing free: reinforced pillar legs, a chiseled body, soul-lantern eyes."""
+    R.set(x, y, z, PILLAR, axis="y"); R.set(x, y + 1, z, PILLAR, axis="y"); R.set(x, y + 2, z, "chiseled_deepslate"); R.set(x, y + 3, z, "soul_lantern")
 
+
+def pell(R, x, z, y, arms="x"):
+    """A pell to cut at: a dark oak post, tile-wall arms, a skull for a head."""
+    R.set(x, y, z, "dark_oak_log", axis="y"); R.set(x, y + 1, z, "dark_oak_log", axis="y"); R.set(x, y + 2, z, "skeleton_skull", rotation="8")
+    for d in (-1, 1):
+        ax, az = (x + d, z) if arms == "x" else (x, z + d)
+        if R.is_air(ax, y + 1, az): R.set(ax, y + 1, az, "dark_oak_trapdoor", facing={(-1, "x"): "west", (1, "x"): "east", (-1, "z"): "north", (1, "z"): "south"}[(d, arms)], half="top", open="true")
+
+
+def fire_trap(R, x, y, z, facing, every=70, phase=0):
+    """Asterion's fire burst trap (ported) in a wall face at (x, y, z), breathing toward {facing}; its pulse cell is the block behind it."""
+    R.set(x, y, z, AST + "fire_burst_trap", facing=facing, triggered="false")
+    R.nbt[(x, y, z)] = C({"id": S(AST + "timed_trap"), "PeriodSeconds": I(0)})
+    dx, dz = {"north": (0, -1), "south": (0, 1), "west": (-1, 0), "east": (1, 0)}[facing]
+    if R.is_air(x - dx, y, z - dz): R.set(x - dx, y, z - dz, "deepslate_bricks")
+    R.pulse(x - dx, y, z - dz, every, phase, 4)
+
+
+def dart_trap(R, x, y, z, facing, every=60, phase=0):
+    """Eeeab's poison dart trap in an arrow slit at (x, y, z), shooting toward {facing}; its pulse cell is the block behind it."""
+    R.set(x, y, z, EB + "redstone_poison_dart_trap", facing=facing, lit="false")
+    dx, dz = {"north": (0, -1), "south": (0, 1), "west": (-1, 0), "east": (1, 0)}[facing]
+    if R.is_air(x - dx, y, z - dz): R.set(x - dx, y, z - dz, "deepslate_bricks")
+    R.pulse(x - dx, y, z - dz, every, phase, 4)
+
+
+def spikes(R, x, y, z, step=True):
+    """A Legendary Monsters spike trap set flush in the floor at y: up when stepped on ({step}) or while its pulse cell under it is lit."""
+    R.set(x, y, z, LM + "small_spike_trap_block", power_on_step=str(step).lower(), powered="false")
+
+
+def drill_yard(v=0):
+    """The Drill Yard (a miniboss arena): where the keep drilled its sentinels. A long yard of worn tile with a sparring ring sunk a step in its
+    middle, roped with reinforced chain between four posts, two pells in it; practice sentinels, a target butt and a stack of iron about the
+    yard for cover; spear racks along the south wall. A dark-oak gallery on bracketed posts runs along the north and east walls (stairs up at
+    its west end and in the south east corner, the third way out off it), the drill master's box at its north east corner over the yard, the
+    yard's stores stacked under it. The elite holds the ring; archers hold the gallery."""
+    R = room(23, 10, 19, 530, v, fy=1, top=8)
+    # the gallery: a deck at y4 along the north wall (z1-4) and the east wall (x18-21), planks at the joists, slabs between
+    for x in range(1, 22):
+        for z in range(1, 5):
+            if x % 4 == 0: R.set(x, 4, z, "dark_oak_planks")
+            else: R.set(x, 4, z, "dark_oak_slab", type="top")
+    for x in range(18, 22):
+        for z in range(5, 18):
+            if z % 4 == 0: R.set(x, 4, z, "dark_oak_planks")
+            else: R.set(x, 4, z, "dark_oak_slab", type="top")
+    for x in (4, 8, 12, 16): post(R, x, 4, 2, 3, brackets=("west", "east"))
+    post(R, 18, 4, 2, 3, brackets=("west", "south"))
+    for z in (8, 12): post(R, 18, z, 2, 3, brackets=("north", "south"))
+    rail(R, [(x, 4) for x in range(3, 19)] + [(18, z) for z in range(5, 16)], 5)
+    for (x, z) in ((1, 5), (2, 5)): R.set(x, 4, z, "dark_oak_planks")                                # the west stair's landing
+    R.flight(1, 8, "north", 1, 4, width=2, name="dark_oak_stairs")
+    R.flight(15, 16, "east", 1, 4, width=2, name="dark_oak_stairs")
+    # the walls: pillars above the gallery on the north, down to the floor on the south and west, lamps in every other
+    for x in (3, 7, 11, 15, 19): pillar(R, x, 1, 5, 8, lamp=x in (7, 15))
+    for x in (1, 4, 11, 14): pillar(R, x, 17, 2, 8, lamp=x in (4, 14))
+    pillar(R, 1, 14, 2, 8, lamp=True)
+    for z in (8, 12, 16): pillar(R, 21, z, 5, 8, lamp=z == 12)
+    # the sparring ring, sunk a step: rough floor, a runner round it, chained posts at its corners
+    for x in range(7, 14):
+        for z in range(8, 14):
+            R.air(x, 1, z); R.mix(x, 0, z, [("cobbled_deepslate", 4), ("tuff", 2), ("deepslate_tiles", 2), ("cracked_deepslate_tiles", 1)], rng=R.v)
+    runner(R, 6, 7, 14, 14, 1)
+    for (x, z) in ((6, 7), (14, 7), (6, 14), (14, 14)):
+        R.set(x, 2, z, G + "reinforced_polished_deepslate_wall"); R.set(x, 3, z, G + "reinforced_polished_deepslate_wall"); R.set(x, 4, z, "soul_lantern")
+    for x in range(7, 14):
+        if x != 10: R.set(x, 3, 7, G + "reinforced_chain", axis="x"); R.set(x, 3, 14, G + "reinforced_chain", axis="x")
+    for z in range(8, 14):
+        if z not in (10, 11): R.set(6, 3, z, G + "reinforced_chain", axis="z"); R.set(14, 3, z, G + "reinforced_chain", axis="z")
+    for (x, z) in ((7, 10), (13, 11)): R.set(x, 1, z, "deepslate_tile_slab", type="bottom")             # steps down into it
+    pell(R, 9, 10, 1); pell(R, 12, 12, 1, arms="z")
+    # the yard: practice sentinels, a target butt, iron stacked, spear racks, worn patches
+    effigy(R, 4, 6, 2); effigy(R, 16, 9, 2); effigy(R, 5, 15, 2)
+    for (x, y, z) in ((3, 2, 8), (3, 3, 8), (3, 2, 9), (4, 2, 8)): R.set(x, y, z, "target")
+    R.set(4, 3, 8, "hay_block") if False else R.set(4, 3, 8, "dark_oak_slab", type="bottom")
+    for (x, y, z, n) in ((15, 2, 13, "iron_block"), (16, 2, 13, "raw_iron_block"), (16, 2, 14, "iron_block"), (16, 3, 13, "raw_iron_block"), (15, 2, 14, "barrel")):
+        R.set(x, y, z, n, **({"facing": "up"} if n == "barrel" else {}))
+    for x in (2, 3, 12, 13):                                                                       # spear racks: tile walls with rods for spears
+        R.set(x, 2, 16, "deepslate_tile_wall"); R.set(x, 3, 16, "lightning_rod")
+    R.set(5, 2, 16, "grindstone", face="floor", facing="north"); R.set(15, 2, 16, "barrel", facing="up"); R.set(16, 2, 16, "chest", facing="north")
+    for (x, z) in ((5, 7), (6, 6), (12, 15), (13, 15), (16, 7), (3, 13), (9, 15), (17, 11)):
+        R.set(x, 1, z, R.v.choice(["cobbled_deepslate", "polished_deepslate", "cracked_deepslate_tiles", "tuff"]))
+    sculk(R, [(2, 15), (3, 15), (2, 16), (4, 16), (3, 14)], 1)
+    R.set(2, 2, 15, "sculk_sensor") if R.is_air(2, 2, 15) else None
+    # under the gallery: the yard's stores
+    for (x, z) in ((5, 1), (6, 1), (5, 2)): goods(R, x, 2, z, "crate")
+    for (x, z) in ((9, 1), (10, 1), (10, 2)): R.set(x, 2, z, "barrel", facing="up")
+    R.set(9, 3, 1, "barrel", facing="up"); R.set(13, 2, 1, "chest", facing="south"); R.set(14, 2, 1, "deepslate_tile_wall"); R.set(14, 3, 1, "lightning_rod")
+    R.set(2, 3, 1, "cobweb"); R.set(17, 2, 1, "anvil", facing="east")
+    for (x, z) in ((21, 6), (21, 7)): R.set(x, 2, z, "barrel", facing="up")
+    for (x, z) in ((21, 14), (20, 15)): goods(R, x, 2, z, "crate")
+    R.set(21, 2, 15, "raw_iron_block")
+    # on the gallery: the drill master's box (lectern, chair, candles, his banner), arrows, crates
+    R.set(15, 5, 1, "lectern", facing="south"); R.set(16, 5, 2, "dark_oak_stairs", facing="north"); R.set(14, 5, 1, "dark_oak_slab", type="bottom")
+    R.set(14, 6, 1, "candle", candles="3", lit="true") if False else R.set(13, 5, 1, "candle", candles="3", lit="true")
+    R.set(16, 6, 1, "black_wall_banner", facing="south")
+    R.set(6, 5, 1, "barrel", facing="up"); R.set(10, 5, 1, "barrel", facing="up"); goods(R, 21, 5, 6, "crate"); R.set(21, 5, 14, "barrel", facing="up")
+    R.set(20, 5, 17, "barrel", facing="up")
+    # light: lanterns on chains over the yard and the ring, lanterns hung under the gallery
+    R.hang(10, 8, 11, 3); R.hang(4, 8, 12, 2); R.hang(13, 8, 6, 1)
+    for (x, z) in ((7, 2), (14, 3), (20, 10)): R.set(x, 3, z, "soul_lantern", hanging="true")
+    R.door("west", 11, 1); R.door("south", 8, 1); R.door("east", 10, 4)
+    for (x, y, z, w) in ((10, 1, 11, "sentinel"), (6, 5, 2, "wight"), (12, 5, 3, "wight"), (20, 5, 8, "wight"), (4, 2, 11, "brave"), (16, 2, 6, "slated"), (11, 2, 15, "slated")):
+        R.marker(x, y, z, w)
+    return R
+
+
+def chain_bridge(v=0):
+    """The Chained Bridge (a miniboss arena): a cleft under the keep, its floor gone to sculk eight blocks down, crossed north to south by a
+    bridge of grates slung on reinforced chains from the vault, a stone pier at mid-span where the elite waits. Landings at both ends and narrow
+    ledges along the walls go round; a stair down the east ledge and a ladder on the west reach the pit, and the pit's own way out is at its
+    west foot. On the second and third waves stretches of the bridge give way (crumble) and the fight goes to the ledges or the pit."""
+    R = room(19, 15, 23, 531, v, fy=1, top=12)
+    pit = lambda x, z: 4 <= x <= 14 and 4 <= z <= 18
+    for x in range(1, 18):                                                                          # ledges and landings, solid to the bridge's level
+        for z in range(1, 22):
+            if pit(x, z): continue
+            for y in range(2, 8): R.mix(x, y, z, BRICK)
+            edge = any(pit(x + dx, z + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1))
+            R.set(x, 8, z, TRIM if edge else R.r.choice(["deepslate_tiles", "deepslate_tiles", "polished_deepslate", "cracked_deepslate_tiles"]))
+    for x in range(4, 15):                                                                          # the pit's floor: sculk over rubble
+        for z in range(4, 19):
+            R.mix(x, 1, z, [("sculk", 6), ("deepslate", 2), ("cobbled_deepslate", 2), ("deepslate_tiles", 1)], rng=R.v)
+    for (x, z) in ((3, 9), (3, 10), (15, 6), (15, 15), (15, 16), (9, 19), (10, 3)):                 # the ledges' faces broken back here and there
+        for y in range(5, 8): R.air(x, y, z)
+    # the pier at mid-span: reinforced brick, pillar corners with lamps, a chiseled cap
+    for x in range(7, 12):
+        for z in range(9, 14):
+            for y in range(1, 8):
+                corner = x in (7, 11) and z in (9, 13)
+                R.set(x, y, z, PILLAR if corner else G + "reinforced_deepslate_bricks", **({"axis": "y"} if corner else {}))
+            R.set(x, 8, z, "chiseled_deepslate" if (x in (7, 11) and z in (9, 13)) else "polished_deepslate")
+    for (x, z) in ((7, 9), (11, 13), (7, 13), (11, 9)): R.set(x, 5, z, G + "soul_lamp")
+    for (x, z) in ((7, 9), (11, 9), (7, 13), (11, 13)):
+        R.set(x, 9, z, G + "reinforced_polished_deepslate_wall")
+        for y in range(10, 13): R.set(x, y, z, G + "reinforced_chain", axis="y")
+    R.set(9, 9, 11, "grindstone", face="floor", facing="north") if False else R.set(9, 9, 13, "dark_oak_log", axis="x")   # the bridge's winch drum
+    R.set(8, 9, 13, G + "reinforced_chain", axis="x"); R.set(10, 9, 13, G + "reinforced_chain", axis="x")
+    # the bridge: three grates wide, hung from chains on posts every two
+    for z in range(4, 19):
+        if 9 <= z <= 13: continue
+        for x in (8, 9, 10): R.set(x, 8, z, G + "reinforced_grate")
+        if z % 2 == 1:
+            for x in (7, 11):
+                R.set(x, 8, z, "polished_deepslate_slab", type="top"); R.set(x, 9, z, G + "reinforced_polished_deepslate_wall")
+                for y in range(10, 13): R.set(x, y, z, G + "reinforced_chain", axis="y")
+    for (x, z) in ((9, 6), (9, 16)): R.set(x, 7, z, "soul_lantern", hanging="true")
+    R.event(9, 8, 6, "crumble r=1 depth=1 at=2", G + "reinforced_grate")
+    R.event(9, 8, 16, "crumble r=1 depth=1 at=3", G + "reinforced_grate")
+    # the way down: a stair along the east ledge, a ladder on the west, the pit's door at its west foot
+    for x in (13, 14):
+        for z in (9, 10):
+            for y in range(1, 8): R.mix(x, y, z, BRICK)
+            R.set(x, 8, z, "polished_deepslate")
+    R.flight(13, 17, "north", 1, 8, width=2)
+    R.ladder(4, 12, 1, 8, "east")
+    for x in (1, 2, 3):
+        for z in (15, 16, 17):
+            for y in (2, 3, 4): R.air(x, y, z)
+    for z in (14, 18): R.set(3, 2, z, PILLAR, axis="y"); R.set(3, 3, z, PILLAR, axis="y"); R.set(3, 4, z, PILLAR, axis="y")
+    for z in range(14, 19): R.set(3, 5, z, TRIM)
+    # the walls above the ledges: pillars every three with lamps, chains looped between
+    for x in (1, 4, 14, 17):
+        for z in (1, 21):
+            if not (abs(x - 9) <= 2): pillar(R, x, z, 9, 12, lamp=x in (4, 14))
+    for z in (4, 7, 13, 18):
+        pillar(R, 1, z, 9, 12, lamp=z in (7, 18)); pillar(R, 17, z, 9, 12, lamp=z in (4, 13))
+    # the pit: the sculk's heart, sensors, a shrieker, bones, a fallen sentinel, fallen grates, webs
+    R.set(6, 2, 15, "sculk_catalyst"); R.set(12, 2, 6, "sculk_shrieker", can_summon="false", shrieking="false")
+    for (x, z) in ((5, 7), (11, 16), (7, 5)): R.set(x, 2, z, "sculk_sensor")
+    for (x, z, a) in ((5, 10, "x"), (6, 10, "x"), (5, 11, "z")): R.set(x, 2, z, "bone_block", axis=a)
+    R.set(6, 2, 11, "skeleton_skull", rotation="3"); R.set(12, 2, 9, "skeleton_skull", rotation="11")
+    R.set(12, 2, 14, PILLAR, axis="z"); R.set(12, 2, 15, PILLAR, axis="z"); R.set(12, 2, 16, "chiseled_deepslate")
+    for (x, z) in ((8, 7), (9, 7), (10, 17)): R.set(x, 2, z, G + "reinforced_grate")
+    for (x, z) in ((4, 5), (14, 5), (4, 17), (13, 4)): R.set(x, 2, z, "cobweb")
+    for (x, y, z) in ((5, 3, 4), (6, 4, 4), (4, 3, 8), (14, 4, 7), (8, 3, 18), (14, 3, 12), (4, 5, 13)):
+        if R.is_air(x, y, z): R.set(x, y, z, "sculk_vein", north=str(z == 4).lower(), south=str(z == 18).lower(), west=str(x == 4).lower(), east=str(x == 14).lower())
+    for (x, z) in ((4, 9), (5, 9), (4, 14), (14, 8)): R.set(x, 2, z, R.r.choice(RUBBLE)[0])
+    # the ledges' and landings' dressing: barrels, crates, a winch, the keepers' gear
+    for (x, z) in ((2, 2), (3, 1)): R.set(x, 9, z, "barrel", facing="up")
+    goods(R, 16, 9, 2, "crate"); goods(R, 15, 9, 1, "crate"); R.set(16, 9, 20, "barrel", facing="up"); R.set(1, 9, 20, "chest", facing="east")
+    R.set(2, 9, 6, "dark_oak_log", axis="z"); R.set(2, 9, 7, G + "reinforced_chain", axis="z")
+    R.set(16, 9, 14, "anvil", facing="north"); R.set(1, 9, 12, "cobweb")
+    for (x, z) in ((5, 3), (13, 19)): R.set(x, 9, z, "deepslate_tile_wall")
+    R.hang(4, 12, 11, 2); R.hang(14, 12, 11, 2); R.hang(9, 12, 7, 4); R.hang(9, 12, 15, 4)
+    R.door("north", 9, 8); R.door("south", 9, 8); R.door("west", 16, 1)
+    for (x, y, z, w) in ((9, 9, 11, "sentinel"), (2, 9, 2, "wight") if False else (3, 9, 3, "wight"), (15, 9, 19, "wight"), (2, 9, 11, "brave"), (16, 9, 8, "slated"),
+                         (8, 2, 15, "slated"), (10, 2, 8, "haunter")):
+        R.marker(x, y, z, w)
+    return R
+
+
+
+
+def chapter_house(v=0):
+    """The Chapter House (a miniboss arena): where the keep's masters met. A square hall round one great cluster of pillars, dark-oak beams
+    fanning from it to the walls; the floor steps down twice toward the cluster (a walk round the walls three up, a ring two up, the sunk
+    floor where the sculk has come in); deepslate benches along the walk behind Archaion's parapet; a dark-oak gallery over the north side,
+    climbed by a stair on the east walk. Doors: the walk (south and west), the gallery (north). Variant b's sculk has spread up the steps."""
+    R = room(21, 14, 21, 813, v, 1, 12)
+    for x in range(1, 20):
+        for z in range(1, 20):
+            ring = min(x, z, 20 - x, 20 - z)
+            h = 3 if ring <= 3 else 2 if ring <= 5 else 1
+            for y in range(2, h + 1): R.mix(x, y, z, BRICK)
+            if h > 1: R.mix(x, h, z, TILE)
+    runner(R, 6, 6, 14, 14, 1)
+    for (x0, z0, f) in ((10, 3, "south"), (10, 17, "north"), (3, 10, "east"), (17, 10, "west")):            # steps down on each side
+        dx, dz = {"south": (0, 1), "north": (0, -1), "east": (1, 0), "west": (-1, 0)}[f]
+        for s in (-1, 0, 1):
+            x, z = x0 + (s if dz else 0), z0 + (s if dx else 0)
+            R.set(x + dx, 3, z + dz, "deepslate_tile_stairs", facing=OPP_[f]); R.set(x + 2 * dx, 2, z + 2 * dz, "deepslate_tile_stairs", facing=OPP_[f])
+            R.air(x + dx, 4, z + dz)
+    # the cluster: 3x3 of reinforced pillars, lamps in its faces, beams to the walls
+    for x in range(9, 12):
+        for z in range(9, 12): pillar(R, x, z, 2, 12, lamp=(x + z) % 2 == 1, cap=None)
+    for (a, b, c, d) in ((10, 1, 10, 8), (10, 12, 10, 19), (1, 10, 8, 10), (12, 10, 19, 10)):
+        for x in range(min(a, c), max(a, c) + 1):
+            for z in range(min(b, d), max(b, d) + 1): R.set(x, 12, z, "dark_oak_log", axis="x" if b == d else "z")
+    for (x, z, f) in ((10, 8, "south"), (10, 12, "north"), (8, 10, "east"), (12, 10, "west")):
+        R.set(x, 11, z, "dark_oak_stairs", facing=f, half="top")
+    # the walk: benches against the walls, parapet on its lip (gaps at the steps), pillars in the walls
+    wall_rhythm(R, 3, 11, step=4, lamps=2, skip=((10, 0), (0, 10), (10, 20), (18, 7), (18, 8)))
+    lip = [(x, 3) for x in range(3, 18)] + [(x, 17) for x in range(3, 18)] + [(3, z) for z in range(4, 17)] + [(17, z) for z in range(4, 17)]
+    parapet(R, [(x, z) for (x, z) in lip if abs(x - 10) > 1 and abs(z - 10) > 1], 4)
+    for a in range(5, 16, 3):
+        for (x, z, f) in ((a, 1, "south"), (a, 19, "north"), (1, a, "east")):
+            if abs(a - 10) > 1 and R.is_air(x, 4, z): R.set(x, 4, z, "deepslate_tile_stairs", facing=f)
+    # the gallery over the north walk: a dark-oak deck on posts, brackets, a stair up the east walk
+    for x in range(4, 20):
+        for z in range(1, 4): R.set(x, 8, z, "dark_oak_planks" if (x + z) % 3 else "dark_oak_slab", **({} if (x + z) % 3 else {"type": "top"}))
+    for x in (4, 8, 12, 16): post(R, x, 4, 3, 7, brackets=("north",))
+    for x in range(4, 18): R.set(x, 9, 3, "dark_oak_fence") if R.is_air(x, 9, 3) else None
+    R.flight(18, 8, "north", 3, 8, width=2, name="dark_oak_stairs")
+    R.set(6, 9, 1, "lectern", facing="south"); R.set(14, 9, 2, "barrel", facing="up"); R.set(11, 9, 1, "chiseled_bookshelf", facing="south")
+    for x in (9, 10, 12, 13): R.set(x, 9, 1, "bookshelf")
+    # the sunk floor: sculk round the cluster (up the steps in b), an Archaic effigy, the masters' table
+    near = [(x, z) for x in range(6, 15) for z in range(6, 15) if not (8 <= x <= 12 and 8 <= z <= 12) and (x * 7 + z * 3) % 4 != 0]
+    sculk(R, near if v == 0 else near + [(x, z) for x in range(4, 17) for z in (4, 5, 15, 16) if (x + z) % 3 == 0], 1)
+    R.set(7, 2, 13, "sculk_catalyst"); R.set(13, 2, 7, "sculk_sensor")
+    for (x, z) in ((7, 7), (13, 13)): R.set(x, 2, z, "chiseled_deepslate")
+    for (x, z) in ((5, 5), (15, 15), (5, 15), (15, 5)): R.hang(x, 11, z, 3)
+    R.door("south", 10, 3); R.door("west", 10, 3); R.door("north", 12, 8)
+    for (x, y, z, w) in ((10, 2, 7, "sentinel"), (7, 2, 11, "brave"), (13, 2, 9, "brave"), (2, 4, 6, "wight"), (17, 4, 14, "wight"), (8, 9, 2, "grimoray")):
+        R.marker(x, y, z, w)
+    return R
+
+
+OPP_ = {"north": "south", "south": "north", "west": "east", "east": "west"}
+
+
+def murder_gate(v=0):
+    """The Murder Gate (a trap room): the keep's gate passage. A long passage under a vault between two raised portcullises; murder holes in
+    the vault drop fire on a pulse (dispensers), dart traps shoot from slits in the west wall, and spike traps rise in the floor between the
+    gates; a defenders' gallery runs along the east side over it all behind a parapet with arrow loops, climbed by a stair at the south end.
+    Doors: the passage's ends (north and south), the gallery (east). Variant b: the fire comes from the slits and the darts from the vault."""
+    R = room(13, 12, 25, 814, v, 1, 10)
+    for z in range(1, 24):
+        for y in range(2, 11): R.mix(1, y, z, BRICK)
+        for x in range(8, 12):
+            for y in range(2, 6): R.mix(x, y, z, BRICK)
+            R.mix(x, 6, z, TILE)
+    runner(R, 2, 1, 7, 23, 1)
+    # the gallery's parapet with loops, its posts and the vault's ribs
+    for z in range(1, 24):
+        if not 16 <= z <= 18: R.set(8, 7, z, G + "reinforced_polished_deepslate_wall" if z % 3 else "deepslate_tile_wall")
+    for z in (4, 10, 16, 22): pillar(R, 8, z, 7, 10, lamp=(z % 4 == 2))
+    for z in range(2, 23, 4):
+        for x in range(2, 8): R.set(x, 10, z, TRIM)
+    # the portcullises: reinforced bars hung across the passage four up (raised), their chains
+    for z in (7, 15):
+        for x in range(2, 8):
+            for y in (6, 7, 8): R.set(x, y, z, G + "reinforced_bars")
+            R.set(x, 9, z, G + "reinforced_chain", axis="y")
+    # the traps: murder holes in the vault (dispensers of fire charges), dart slits in the west wall, spikes in the floor
+    fire_item, dart_side = ("minecraft:fire_charge", True) if v == 0 else ("minecraft:arrow", False)
+    for (x, z) in ((4, 9), (5, 11), (4, 13)):
+        R.dispenser(x, 10, z, "down", fire_item); R.pulse(x, 11, z, 80, z * 9 % 80, 4, 2)
+    for z in (4, 10, 12, 19):
+        if dart_side: dart_trap(R, 1, 3, z, "east", 60, z * 7 % 60)
+        else: fire_trap(R, 1, 3, z, "east", 70, z * 5 % 70)
+    for (x, z) in ((3, 9), (6, 9), (3, 12), (6, 12), (4, 10), (5, 13)):
+        spikes(R, x, 1, z, step=False); R.pulse(x, 0, z, 50, (x + z) * 7 % 50, 20, 1)
+    # the gallery: stair up at the south, racks and barrels, the portcullis winches
+    R.flight(7, 22, "north", 1, 6, width=1, name="deepslate_tile_stairs")
+    R.set(7, 6, 17, "polished_deepslate")
+    for (x, z) in ((11, 7), (11, 15)): R.set(x, 7, z, "grindstone", face="floor", facing="west"); R.set(10, 7, z, G + "reinforced_chain", axis="x")
+    for z in (3, 11, 19): goods(R, 11, 7, z, "barrel"); goods(R, 11, 7, z + 1, "crate")
+    for z in (5, 13): R.set(10, 7, z, "dark_oak_fence"); R.set(10, 8, z, "lightning_rod", facing="up")
+    for z in (3, 20): R.hang(4, 9, z, 2)
+    R.door("north", 4, 1); R.door("south", 4, 1); R.door("east", 20, 6)
+    for (x, y, z, w) in ((4, 2, 3, "slated"), (5, 2, 20, "slated"), (10, 7, 9, "wight"), (10, 7, 17, "wight")): R.marker(x, y, z, w)
+    return R
+
+
+def spike_hall(v=0):
+    """The Spike Hall (a trap room): the sentinels' proving floor. A grid of spike traps set in the tile between lanes of polished deepslate
+    (the safe lines, which turn), under a colonnade along both sides two up whose pillars breathe fire on a pulse; the proving dais at the
+    north, a lever shrine on it. Doors: the floor (south), the colonnades (west and east). Variant b: the lanes run the other way."""
+    R = room(17, 10, 19, 815, v, 1, 8)
+    for z in range(1, 18):
+        for x in list(range(1, 4)) + list(range(13, 16)):
+            R.mix(x, 2, z, BRICK); R.mix(x, 3, z, TILE)
+    for x in range(4, 13):
+        for z in range(1, 4): R.mix(x, 2, z, BRICK); R.mix(x, 3, z, TILE)
+    lanes = set([(8, z) for z in range(4, 18)] + [(x, 8) for x in range(4, 9)] + [(5, z) for z in range(8, 13)] + [(x, 12) for x in range(5, 12)] + [(11, z) for z in range(4, 13)]) \
+        if v == 0 else set([(6, z) for z in range(4, 18)] + [(x, 10) for x in range(6, 12)] + [(11, z) for z in range(4, 11)] + [(x, 6) for x in range(9, 12)] + [(9, z) for z in range(4, 7)])
+    for x in range(4, 13):
+        for z in range(4, 18):
+            if (x, z) in lanes: R.set(x, 1, z, "polished_deepslate")
+            elif (x + z) % 2 == 0:
+                spikes(R, x, 1, z, step=True); R.pulse(x, 0, z, 60, (x * 3 + z * 5) % 60, 20, 1)
+    # the colonnades' pillars, fire traps facing into the floor
+    for z in range(5, 18, 4):
+        for (x, f) in ((3, "east"), (13, "west")):
+            pillar(R, x, z, 4, 8, lamp=False)
+    for i, z in enumerate((7, 11, 15)):
+        for (x, f) in ((3, "east"), (13, "west")):
+            R.set(x, 4, z, "polished_deepslate"); fire_trap(R, x, 5, z, f, 70, (i * 23 + (x == 13) * 35) % 70)
+    parapet(R, [(3, z) for z in range(4, 18) if z % 4 != 1 and z not in (7, 11, 15)] + [(13, z) for z in range(4, 18) if z % 4 != 1 and z not in (7, 11, 15)], 4)
+    for x in range(4, 13): R.set(x, 4, 3, G + "reinforced_polished_deepslate_wall") if x not in (7, 8, 9) else None
+    for x in (7, 8, 9): R.set(x, 2, 4, "deepslate_tile_stairs", facing="north")
+    R.set(4, 2, 17, "deepslate_tile_stairs", facing="west"); R.set(12, 2, 17, "deepslate_tile_stairs", facing="east")
+    # the dais: the lever shrine, effigies, a soul lantern
+    R.set(8, 4, 1, "chiseled_deepslate"); R.set(8, 5, 1, "lever", face="floor", facing="south"); R.set(7, 4, 1, G + "soul_lamp"); R.set(9, 4, 1, G + "soul_lamp")
+    effigy(R, 5, 2, 4); effigy(R, 11, 2, 4)
+    for (x, z) in ((2, 2), (14, 2), (2, 16), (14, 16)): goods(R, x, 4, z, "barrel")
+    wall_rhythm(R, 3, 8, step=4, lamps=2, skip=((8, 18), (0, 9), (16, 9)))
+    for z in (8, 14): R.hang(8, 7, z, 2)
+    R.door("south", 8, 1); R.door("west", 9, 3); R.door("east", 9, 3)
+    for (x, y, z, w) in ((2, 4, 6, "wight"), (14, 4, 12, "wight"), (8, 4, 2, "sentinel"), (8, 2, 15, "slated")): R.marker(x, y, z, w)
+    return R
+
+
+def stair_tower(v=0):
+    """The Stair Tower (vertical): a square tower round a core of reinforced pillars, a stair of deepslate tile climbing its walls in three
+    runs to landings at each storey, library shelves on the walls between the runs, a soul lantern hung down the middle. Doors: the foot
+    (west), the first landing (east), the top (west). Variant b: the shelves are fallen and sculk has climbed the core."""
+    R = room(13, 23, 13, 816, v, 1, 21)
+    for x in range(5, 8):
+        for z in range(5, 8): pillar(R, x, z, 2, 21, lamp=(x + z) % 2 == 1 and v == 0, cap=None)
+    R.flight(3, 10, "east", 1, 6, width=2, name="deepslate_tile_stairs")
+    for x in range(8, 12):
+        for z in range(8, 12):
+            for y in range(2, 6): R.mix(x, y, z, BRICK)
+            R.mix(x, 6, z, TILE)
+    R.flight(10, 7, "north", 6, 11, width=2, name="deepslate_tile_stairs")
+    for x in range(7, 12):
+        for z in (1, 2): R.mix(x, 11, z, TILE); R.set(x, 10, z, "dark_oak_stairs", facing="south", half="top") if x % 2 and z == 2 else None
+    R.flight(6, 2, "west", 11, 16, width=2, name="deepslate_tile_stairs")
+    for z in range(1, 6): R.mix(1, 16, z, TILE)
+    for z in range(3, 6): R.mix(2, 16, z, TILE)
+    for z in (3, 5): R.set(2, 15, z, "dark_oak_stairs", facing="east", half="top")
+    # rails on the runs' open sides, the landings' parapets
+    for x in range(3, 8): R.set(x, 2 + (x - 3) + 1, 9, "dark_oak_fence") if R.is_air(x, 2 + (x - 3) + 1, 9) else None
+    for z in range(3, 8): R.set(9, 7 + (7 - z) + 1, z, "dark_oak_fence") if R.is_air(9, 7 + (7 - z) + 1, z) else None
+    parapet(R, [(x, 7) for x in range(8, 10)] + [(8, z) for z in range(8, 12) if z not in (9, 10)], 7)
+    parapet(R, [(3, z) for z in range(3, 6)], 17)
+    # shelves on the walls between the runs, crates on the landings
+    for (x, z, y) in ((1, 3, 2), (1, 4, 2), (1, 8, 2), (11, 3, 7), (11, 5, 7), (4, 11, 12), (7, 11, 12), (11, 9, 14), (11, 10, 14), (5, 1, 18), (8, 1, 18)):
+        for k in range(3):
+            if R.is_air(x, y + k, z): R.set(x, y + k, z, "bookshelf" if v == 0 or k == 0 else "air")
+    for (x, y, z) in ((10, 7, 10), (9, 12, 1), (1, 17, 5)): goods(R, x, y, z, "crate")
+    if v == 1:
+        sculk(R, [(x, z) for x in range(2, 5) for z in range(2, 9)], 1)
+        for y in range(2, 14, 3): R.set(4, y, 6, "sculk_vein", east="true") if R.is_air(4, y, 6) else None
+    R.hang(9, 20, 9, 4); R.hang(3, 20, 3, 3)
+    R.door("west", 7, 1); R.door("east", 9, 6); R.door("west", 3, 16)
+    for (x, y, z, w) in ((3, 2, 4, "slated"), (9, 7, 9, "brave"), (9, 12, 2, "wight"), (2, 17, 2, "grimoray")): R.marker(x, y, z, w)
+    return R
+
+
+def archive_stack(v=0):
+    """The Archive Stack (vertical): the keep's records, stacked. Three decks of dark oak climb the room in a turning stack round an open
+    middle (the library's joinery: doubled posts with brackets, decks with fence rails, shelves between), each deck over a different side,
+    joined by stairs and a ladder up the shelves; reading desks under the lowest. Doors: the floor (south), the second deck (east), the top
+    deck (north). Variant b has lost the top deck's rails to sculk."""
+    R = room(17, 18, 17, 817, v, 1, 16)
+    decks = [(1, 11, 15, 15, 5), (12, 1, 15, 15, 9), (1, 1, 15, 4, 13)]
+    for (x0, z0, x1, z1, y) in decks:
+        for x in range(x0, x1 + 1):
+            for z in range(z0, z1 + 1): R.set(x, y, z, "dark_oak_planks" if (x + z) % 4 else "dark_oak_slab", **({} if (x + z) % 4 else {"type": "top"}))
+    for (x, z, y0, y1, br) in ((4, 11, 2, 4, ("north",)), (8, 11, 2, 4, ("north",)), (12, 11, 2, 8, ("north", "west")), (12, 5, 2, 8, ("west",)),
+                               (4, 4, 2, 12, ("south",)), (8, 4, 2, 12, ("south",)), (12, 4, 10, 12, ("south",))):
+        post(R, x, z, y0, y1, brackets=br)
+    R.flight(2, 7, "south", 1, 5, width=2, name="dark_oak_stairs")
+    R.flight(9, 14, "east", 5, 9, width=2, name="dark_oak_stairs")
+    R.flight(13, 5, "north", 9, 13, width=2, name="dark_oak_stairs")
+    rails = [(x, 11) for x in range(3, 12)] + [(12, z) for z in range(1, 11)] + [(x, 4) for x in range(1, 13)]
+    for (x, z) in rails:
+        for (x0, z0, x1, z1, y) in decks:
+            if x0 <= x <= x1 and z0 <= z <= z1 and R.is_air(x, y + 1, z) and (v == 0 or y < 13): R.set(x, y + 1, z, "dark_oak_fence")
+    # shelves on the walls under and over the decks; desks; ladders up the shelves
+    for (x, z) in [(x, 15) for x in range(2, 9)] + [(15, z) for z in range(2, 10)] + [(x, 1) for x in range(5, 12)]:
+        for y in range(2, 5):
+            if R.is_air(x, y, z): R.set(x, y, z, "bookshelf" if (x + z + y) % 5 else "chiseled_bookshelf", **({} if (x + z + y) % 5 else {"facing": "south" if z == 1 else "north" if z == 15 else "west"}))
+    for x in (4, 7):
+        R.set(x, 2, 8, "dark_oak_slab", type="top"); R.set(x, 3, 8, "lectern", facing="north") if x == 4 else R.set(x, 3, 8, "candle", candles=3, lit="true")
+        R.set(x, 2, 9, "dark_oak_stairs", facing="north")
+    for (x, y, z) in ((14, 10, 8), (3, 14, 2), (10, 14, 3), (13, 10, 13), (2, 6, 13)): goods(R, x, y, z, "crate" if x % 2 else "barrel")
+    R.set(6, 14, 2, "lectern", facing="south"); R.set(9, 6, 14, "lectern", facing="north")
+    if v == 1: sculk(R, [(x, z) for x in range(1, 16) for z in (1, 2)], 13, veins=False)
+    for (x, z) in ((7, 7), (9, 9)): R.hang(x, 15, z, 5)
+    sculk(R, [(x, z) for x in range(5, 11) for z in range(6, 10) if (x + z) % 3 == 0], 1)
+    R.door("west", 8, 1)
+    R.door("east", 7, 9); R.door("north", 8, 13)
+    for (x, y, z, w) in ((8, 2, 7, "slated"), (6, 6, 13, "wight"), (14, 10, 6, "wight"), (8, 14, 3, "haunter"), (3, 2, 9, "brave")): R.marker(x, y, z, w)
+    return R
+
+
+ROOMS = {"scriptorium": scriptorium, "cell_row": cell_row, "ore_store": ore_store, "sentinel_hall": sentinel_hall, "armory": armory, "pump_room": pump_room,
+         "smithy": smithy, "sculk_vault": sculk_vault, "sentinel_forge": sentinel_forge, "keep_corridor": keep_corridor, "keep_stair": keep_stair,
+         "drill_yard": drill_yard, "chain_bridge": chain_bridge, "chapter_house": chapter_house, "murder_gate": murder_gate,
+         "spike_hall": spike_hall, "stair_tower": stair_tower, "archive_stack": archive_stack}
+PASSAGES = {"keep_corridor", "keep_stair"}
+CHECK = {"cell_row": dict(min_reach=0.6), "sculk_vault": dict(show=("quiet",)), "sentinel_forge": dict(max_open=0.25),
+         **{p: dict(show=("quiet", "flat"), max_open=1.0) for p in PASSAGES}}                                                          # its barred cells are floor no one reaches, by design
 
 if __name__ == "__main__":
-    for f in (crucible, prison, cistern, gallery, vault, bridge, press, nave, foundry, choir, spear_gallery, orrery, sluice, depot, lift_shaft, bell_tower, rift,
-              boiler_room): f()
+    a = argparse.ArgumentParser(); a.add_argument("rooms", nargs="*"); a.add_argument("--draft")
+    o = a.parse_args()
+    for name in (o.rooms or ROOMS):
+        R = ROOMS[name](0)
+        if "quiet" not in CHECK.get(name, {}).get("show", ()): auto_markers(R)
+        check(R, name, **{"max_open": 0.15, **CHECK.get(name, {})})
+        R.write(FOLDER, name, path=os.path.join(o.draft, name + ".nbt") if o.draft else None)
