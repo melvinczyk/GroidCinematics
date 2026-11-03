@@ -2180,6 +2180,68 @@
           "variants": [
             "groidcinematics:copper/delve/gear_hall_b"
           ]
+        },
+        {
+          "id": "pillar_chamber",
+          "template": "groidcinematics:copper/delve/pillar_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "requires": [
+            "trials"
+          ]
+        },
+        {
+          "id": "lava_chamber",
+          "template": "groidcinematics:copper/delve/lava_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "requires": [
+            "trials"
+          ]
+        },
+        {
+          "id": "smith_chamber",
+          "template": "groidcinematics:copper/delve/smith_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "requires": [
+            "trials"
+          ]
+        },
+        {
+          "id": "corner_chamber",
+          "template": "groidcinematics:copper/delve/corner_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "requires": [
+            "trials"
+          ]
+        },
+        {
+          "id": "treasure_chamber",
+          "template": "groidcinematics:copper/delve/treasure_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "rest"
+          ],
+          "requires": [
+            "trials"
+          ]
         }
       ],
       "families": [

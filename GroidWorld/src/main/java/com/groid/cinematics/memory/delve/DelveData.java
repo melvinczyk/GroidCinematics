@@ -53,6 +53,7 @@ final class DelveData {
             List<Theme.Piece> pieces = new ArrayList<>();
             for (JsonElement f : o.getAsJsonArray("rooms")) {
                 JsonObject x = f.getAsJsonObject();
+                if (x.has("requires") && !strings(x.getAsJsonArray("requires")).stream().allMatch(ModList.get()::isLoaded)) continue;   // a room built of a mod's blocks (Trials Chambers): left out without it
                 List<RoomKind> kinds = new ArrayList<>();
                 if (x.has("kinds")) for (String k : strings(x.getAsJsonArray("kinds"))) kinds.add(RoomKind.valueOf(k.toUpperCase(Locale.ROOT)));
                 List<ResourceLocation> variants = new ArrayList<>();

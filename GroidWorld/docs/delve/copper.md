@@ -89,8 +89,8 @@ and Gear Hall (25x14x25: a great flat gear in a sunken pit, corner towers). Each
 
 ## Trials Chambers copies (3 Nov 2026)
 
-`tools/make_copper_trials.py` now copies Trials Chambers rooms (Jusey1, MIT, tools/refs/trials) with their own `trials:` blocks (tuff bricks, chiseled tuff, copper grates...),
-no remapping and no random block mixes: only the mod's spawners and vaults are dropped, its hallway jigsaws become delve doorways, and the stair flights its ledges need
-are added. The pieces need the Trials Chambers mod: `pillar_chamber`, `lava_chamber`, `smith_chamber`, `threeway_chamber`, `corner_chamber`, `treasure_chamber` are written
-but NOT in `themes.json` yet: a piece that names a block the game does not know loads it as air, and the pack does not have Trials. They go in with a per-piece
-`requires: ["trials"]` once `DelveData` reads it (the Copper Works itself must keep loading without Trials). Dev client: `libs/Trials-Final.jar` is picked up by `build.gradle`.
+`tools/make_copper_trials.py` copies Trials Chambers rooms (Jusey1, MIT, tools/refs/trials) with their own `trials:` blocks (tuff bricks, chiseled tuff, copper grates...), no
+remapping and no random block mixes: only the mod's spawners and vaults are dropped, its hallway jigsaws become delve doorways, and the stair flights its ledges need are
+added. The pieces (`pillar_chamber`, `lava_chamber`, `smith_chamber`, `threeway_chamber`, `corner_chamber`, `treasure_chamber`) are in `themes.json` with
+`"requires": ["trials"]`: `DelveData` leaves a piece out when its mod is not loaded (a block the game does not know loads as air), so the Copper Works loads without Trials.
+The pack does not carry Trials yet; add `Trials-Final.jar` to its mods for these rooms. Dev client: `libs/Trials-Final.jar` is picked up by `build.gradle`.
