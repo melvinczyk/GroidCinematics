@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_copper_rooms as C
 import delve_decor as dec
 from delve_parts import spiral
-from make_copper_rooms import (works, skin, frame, risers, deck, rail, pipe, hang, furnace, lamp, pile, finish, cu, flame_trap, spike_trap, E,
+from make_copper_rooms import (works, skin, frame, risers, deck, rail, pipe, hang, furnace, lamp, pile, finish, cu, flame_trap, spike_trap, stairs, E,
                                GRATE, DARK, TILE, FLOOR, FOLDER)
 from delve_kit import build
 
@@ -46,27 +46,30 @@ def foundry_hall(v=0):
             for x in (bx - 1, bx + 1): R.set(x, 3, z, "polished_deepslate_wall")
     R.flight(12, 9, "north", 2, 4, width=7)
     R.flight(1, 25, "north", 2, 5, width=2); R.flight(28, 25, "north", 2, 5, width=2)
+    for x in range(12, 19): stairs(R, x, 3, 19, "south")                 # the dais is one up: a full-width step, not a hop
     risers(R, cells, off=2, band=1, rail_y=True)
-    for x in range(3, 28, 5):                                          # the furnaces on the platform's back wall, pipe stacks to the vault
-        furnace(R, x, 5, 1, "south"); furnace(R, x + 1, 5, 1, "south", lit=(x + v) % 2 == 0)
-        pipe(R, [(x, 6, 1), (x, 11, 1)], age=0); R.set(x + 1, 6, 1, "coal_block")
-    for x in (4, 9, 21, 26): R.set(x, 5, 3, "anvil", facing="south")
-    for x in (6, 14, 24): R.set(x, 5, 5, "barrel", facing="up")
+    for i, x in enumerate(range(3, 28, 5)):                             # five bays: two lit furnaces, three cold copper housings
+        if i < 2:
+            furnace(R, x, 5, 1, "south", lit=(i == 0)); R.set(x + 1, 5, 1, "coal_block")
+        else:
+            R.set(x, 5, 1, cu("block", 2))
+        pipe(R, [(x, 6, 1), (x, 11, 1)], age=0)
+    for x in (4, 26): R.set(x, 5, 3, "anvil", facing="south")
     if v == 0:                                                         # the crucible on its dais, hung from chains
-        for x in (14, 15, 16):
-            for z in (22, 23): R.set(x, 4, z, cu("block", 0))
+        for z in (22, 23):
+            R.set(15, 4, z, cu("block", 0))
+            for x in (14, 16): R.set(x, 4, z, cu("slab", 0), type="bottom")
         R.set(15, 5, 22, "lava_cauldron"); R.set(15, 5, 23, "lava_cauldron")
         for (x, z) in ((13, 22), (17, 22), (13, 23), (17, 23)): R.set(x, 4, z, "polished_deepslate_wall"); R.set(x, 5, z, "chain", axis="y")
         for y in (6, 7, 8, 9): R.set(15, y, 22, "chain", axis="y")
     else:
-        for (x, z) in ((14, 22), (15, 22), (16, 23), (13, 24)): R.set(x, 4, z, cu("block", 2))
+        for (x, z) in ((14, 22), (15, 22), (16, 23), (13, 24)): R.set(x, 4, z, cu("slab", 2), type="bottom")
         for (x, z) in ((12, 21), (11, 21), (12, 20), (11, 22)): R.set(x, 3, z, "magma_block" if (x + z) % 2 else "obsidian")
-    for z in (9, 17, 19):                                              # crates against the walls, a smith's corner, mould racks
-        for x in (2, 28): R.set(x, 3 if z == 9 else 6, z, "barrel", facing="up")
+    for x in (2, 28): R.set(x, 3, 9, "barrel", facing="up")
     for x in range(5, 11, 2): R.set(x, 3, 24, "iron_bars")
     R.set(5, 3, 23, "smithing_table"); R.set(7, 3, 23, "grindstone", face="floor", facing="north")
     pile(R, 22, 3, 24, 3); pile(R, 24, 3, 24, 2, "gold_ingot_pile"); pile(R, 8, 3, 21, 3)
-    dec.sack(R, 27, 3, 24); dec.sack(R, 26, 3, 24); dec.crates(R, 2, 3, 10, 2)
+    dec.sack(R, 27, 3, 24); dec.sack(R, 26, 3, 24); dec.sack(R, 2, 3, 10)
     dec.jar(R, 26, 5, 5); dec.hourglass(R, 6, 5, 5); dec.web(R, 29, 12, 1)
     for (x, z) in ((6, 18), (24, 18), (15, 9), (7, 3), (23, 3)): hang(R, x, 12, z, 3)
     R.door("west", 9, 2); R.door("east", 9, 2); R.door("north", 15, 4)
@@ -82,6 +85,10 @@ def crane_shaft(v=0):
     rows = ["#" * 19] + ["#" + "1" * 17 + "#"] * 17 + ["#" * 19]
     R, cells = works(W, Ht, D, 602, v, rows, lambda x, z, h: 31)
     yc = spiral(R, 1, 1, 17, 17, 1, 9, 8, 9, "polished_deepslate_stairs", cu("cut", 1), "polished_deepslate", rail="iron_bars")
+    for x in range(3, 7):                                                                                 # the last flight lands on a stub that runs on to the west gallery
+        for z in (15, 16): R.set(x, yc, z, cu("cut", 1))
+    for z in (15, 16): R.air(3, yc + 1, z)                                                                # the rail opens where the stair arrives
+    for x in range(3, 7): R.set(x, yc + 1, 14, "iron_bars")                                               # a rail along the stub's well edge
     for x in range(7, 12):
         for z in range(7, 12): R.set(x, 1, z, "lava")
     for x in range(6, 13):
@@ -118,7 +125,9 @@ def foremans_office(v=0):
     skin(R, cells)
     frame(R, cells, step=4, off=1, bands=(1,), age=lambda x, z: 1, lamp=3)
     R.flight(1, 14, "north", 2, 5, width=2)
-    risers(R, cells, off=1, band=1, rail_y=True)
+    # the desk is one step up from the floor: a full-width row of stairs makes it walk-on, not a jump
+    for x in range(1, 12): stairs(R, x, 3, 5, "north")
+    risers(R, cells, off=1, band=1)
     C.sliding_door(R, 5, 4, 1, "south", locked=(v == 0))
     R.set(2, 4, 2, "smithing_table"); R.set(3, 4, 2, "lectern", facing="south"); R.set(9, 4, 2, "lectern", facing="south")
     for x in (8, 10): R.set(x, 4, 4, "barrel", facing="up")
@@ -172,7 +181,7 @@ def steam_gallery(v=0):
     for z in (4, 9, 15, 21, 28):
         pipe(R, [(13, 5, z), (13, 8, z)], age=2) if z % 2 else pipe(R, [(1, 5, z), (1, 8, z)], age=2)
     for z in (5, 10, 16, 22, 29):
-        R.set(2, 5, z, "water_cauldron", level="3") if z % 2 else R.set(12, 5, z, "barrel", facing="up")
+        R.set(2, 5, z, "water_cauldron", level="3") if z % 2 else pile(R, 12, 5, z, 2)
     dec.sack(R, 13, 5, 2); dec.sack(R, 2, 5, 31 - 1); dec.crates(R, 12, 5, 30, 2); dec.jar(R, 2, 5, 14); dec.web(R, 1, 8, 1); dec.hourglass(R, 13, 5, 18)
     for (x, z) in ((7, 7), (7, 15), (7, 23)): hang(R, x, 9, z, 2)
     R.door("south", 7, 4); R.door("north", 7, 4); R.door("west", 16, 4)

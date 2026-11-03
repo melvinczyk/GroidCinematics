@@ -287,23 +287,23 @@ def gatehouse(v=0):
     rail(R, [(12, z) for z in range(4, 11)] + [(12, 12)], 5)
     stairs(R, 10, 2, 11, "east", cu("stairs", 1)); stairs(R, 11, 3, 11, "east", cu("stairs", 1))
     pipe(R, [(15, 7, 5), (15, 7, 11)], age=0)
-    for z in (6, 9): R.set(15, 5, z, "barrel", facing="up")
+    for z in (6, 9): R.set(15, 5, z, "decorated_pot", facing="east")
     R.set(15, 5, 10, cu("block", 0)); R.set(15, 6, 10, "lightning_rod", facing="up")
     # the hoist cage under its shaft: bars round a grate floor, a grate roof hung from chains, the shaft open over it
     for x in range(4, 8):
         for z in range(6, 10):
             edge = x in (4, 7) or z in (6, 9)
             R.set(x, 1, z, GRATE if not edge else cu("cut", 2))
-            if edge and not (x == 7 and z in (7, 8)):
+            if edge and z != 9 and not (x == 7 and z in (7, 8)):
                 for y in (2, 3, 4): R.set(x, y, z, "iron_bars")
-            R.set(x, 5, z, GRATE)
+            R.set(x, 5, z, "iron_bars")
     for x in range(4, 8):
         for z in range(6, 10):
             for y in range(6, Ht - 1): R.air(x, y, z)
     for (x, z) in ((4, 6), (7, 6), (4, 9), (7, 9)):
         for y in range(6, Ht - 1): R.set(x, y, z, "chain", axis="y")
     for (x, z) in ((5, 6), (6, 6), (5, 9), (6, 9)): R.set(x, Ht - 2, z, cu("cut", 2))                   # the shaft's lip
-    R.set(5, 2, 7, "barrel", facing="up"); R.set(5, 2, 8, "lever", face="floor", facing="east")
+    pile(R, 5, 2, 7, 2); R.set(5, 2, 8, "lever", face="floor", facing="east")
     # the winch on the west wall: a copper drum on an axle of rods, its crank a grindstone
     for z in (6, 7, 8, 9):
         R.set(2, 2, z, cu("block", 2)); R.set(2, 3, z, cu("cut", 2))
@@ -314,12 +314,12 @@ def gatehouse(v=0):
     for x in (2, 3, 4):
         R.set(x, 2, 12, cu("slab", 1), type="top")
     pile(R, 2, 3, 12, 2); R.set(4, 3, 12, "lantern")
-    R.set(3, 2, 13, "barrel", facing="up"); R.set(4, 2, 13, "barrel", facing="up"); R.set(3, 3, 13, "barrel", facing="up")
+    pile(R, 3, 2, 13, 2); pile(R, 4, 2, 13, 1); R.set(3, 3, 13, "decorated_pot", facing="south")
     R.set(9, 2, 13, "smithing_table"); R.set(10, 2, 13, "blast_furnace", facing="north", lit="true"); R.set(11, 2, 13, cu("block", 0))
     R.set(10, 3, 13, cu("stairs", 0), facing="north", half="top")
     # crates and a cart of ore on the main floor: the cover between the cage and the gallery stair
-    for (x, z) in ((9, 7), (10, 7), (9, 8)): R.set(x, 2, z, "barrel", facing="up")
-    R.set(10, 2, 8, cu("slab", 1), type="bottom"); R.set(9, 3, 7, "barrel", facing="up")
+    for (x, z) in ((9, 7), (10, 7), (9, 8)): pile(R, x, 2, z, 2)
+    R.set(10, 2, 8, cu("slab", 1), type="bottom"); pile(R, 9, 3, 7, 2)
     for (x, z) in ((9, 10), (10, 10)): R.set(x, 2, z, "rail", shape="east_west")
     R.set(9, 2, 10, "copper_ore"); R.set(10, 2, 10, "raw_copper_block")
     # the floor: a deepslate-tile walk from the cage to the landing, a copper inlay before the stair
@@ -340,7 +340,7 @@ def gatehouse(v=0):
     for x in (6, 7, 8): R.set(x, 3, 13, cu("slab", 1), type="top")
     pile(R, 6, 4, 13, 3); pile(R, 7, 4, 13, 1, "gold_ingot_pile"); R.set(8, 4, 13, "lantern")
     R.set(6, 2, 13, "barrel", facing="north"); R.set(7, 2, 13, "grindstone", face="floor", facing="north")
-    R.set(2, 2, 5, "cauldron"); R.set(3, 2, 5, "barrel", facing="up")
+    R.set(2, 2, 5, "cauldron"); pile(R, 3, 2, 5, 2)
     R.door("east", 7, 4, main=True); R.door("west", 9, 1)
     return finish(R)
 
@@ -412,20 +412,21 @@ def crucible(v=0):
     for (x, z, b) in ((18, 18, "magma_block"), (19, 18, "blackstone"), (18, 19, "blackstone"), (17, 19, "magma_block"), (19, 17, "basalt")):
         R.set(x, 2, z, b)
     R.set(18, 3, 18, "blackstone_slab", type="bottom")
-    for x in (18, 19): R.set(x, 2, 6, "cauldron") if x == 18 else R.set(x, 2, 6, "water_cauldron", level="3")
-    for (x, z) in ((9, 6), (10, 6), (15, 18), (14, 18)): R.set(x, 2, z, "barrel", facing="up")
-    R.set(9, 3, 6, "barrel", facing="up")
+    for x in (18, 19): R.set(x, 2, 6, "cauldron") if x == 18 else R.set(x, 2, 6, cu("block", 2))
+    for (x, z) in ((9, 6), (10, 6), (15, 18), (14, 18)): pile(R, x, 2, z, 2)
+    pile(R, 9, 3, 6, 2)
     # the ledges' bays: blast furnaces under pipe stacks north, anvils and grindstones west, a pattern rack of copper east, crates south
-    for x in (8, 12, 16):
-        furnace(R, x, 5, 1, "south"); pipe(R, [(x, 6, 1), (x, 11, 1)], age=0)
+    for x in (8, 12):                                                                                               # two blast furnaces under pipe stacks, the third bay is cold
+        furnace(R, x, 5, 1, "south"); R.set(x + 1, 5, 1, "coal_block")
+        pipe(R, [(x, 6, 1), (x, 11, 1)], age=0)
     for x in (9, 15): R.set(x, 5, 1, "anvil", facing="east")
-    for z in (8, 16): R.set(1, 5, z, "grindstone", face="floor", facing="east")
+    for z in (8,): R.set(1, 5, z, "grindstone", face="floor", facing="east")
+    R.set(1, 5, 16, cu("block", 1))
     R.set(1, 5, 12, "smithing_table")
     for z in range(9, 16):
         if z != 12: R.set(23, 6, z, cu("slab", 2), type="top"); pile(R, 23, 7, z, 1 + z % 3)
-    for (x, z) in ((5, 22), (6, 22), (18, 22), (19, 22)): R.set(x, 5, z, "barrel", facing="up")
-    R.set(6, 6, 22, "barrel", facing="up")
-    # hanging lanterns over the floor, chains from the ceiling at the ring's corners
+    for (x, z) in ((5, 22), (6, 22), (18, 22), (19, 22)): pile(R, x, 5, z, 2)
+    pile(R, 6, 6, 22, 2)    # hanging lanterns over the floor, chains from the ceiling at the ring's corners
     for (x, z) in ((8, 8), (16, 8), (8, 16), (16, 16)): hang(R, x, 12, z, 3)
     for (x, z) in ((4, 4), (20, 4), (4, 20), (20, 20)): hang(R, x, 11, z, 2)
     # lava creeps over the casting floor once the fight is on (the dais, ledges and bridges stay dry)
@@ -447,10 +448,12 @@ def crucible(v=0):
     R.set(4, 2, 9, "polished_deepslate_wall"); R.set(4, 2, 3, "raw_copper_block"); R.set(4, 3, 3, "copper_ore")
     # tool racks and chains on the ledge walls, and the ledge bays' floors in deepslate tile with copper thresholds
     for (x, z, f) in ((2, 6, "east"), (2, 18, "east"), (22, 6, "west"), (22, 18, "west")):
-        R.set(x, 6, z, "chain", axis="y"); R.set(x, 7, z, "chain", axis="y"); R.set(x, 5, z, "barrel", facing="up")
-    for (x, z) in ((7, 2), (17, 2), (7, 22), (17, 22)):
-        R.set(x, 5, z, "grindstone", face="floor", facing="south" if z == 2 else "north")
-    for (x, z) in ((6, 2), (18, 2)): R.set(x, 5, z, "cauldron"); R.set(x, 6, z, "chain", axis="y")
+        R.set(x, 6, z, "chain", axis="y"); R.set(x, 7, z, "chain", axis="y"); R.set(x, 5, z, "decorated_pot", facing=f)
+    for (x, z) in ((7, 2),):
+        R.set(x, 5, z, "grindstone", face="floor", facing="south")
+    R.set(17, 5, 22, "decorated_pot", facing="east")
+    for (x, z) in ((6, 2),): R.set(x, 5, z, "cauldron"); R.set(x, 6, z, "chain", axis="y")
+    R.set(18, 5, 2, cu("block", 2)); R.set(18, 6, 2, "chain", axis="y")
     for y in range(5, 11): R.set(2, y, 2, "chain", axis="y") if R.is_air(2, y, 2) else None
     # a broken bridge rail and a fallen pipe on the floor (the hall is old): cover by the east flight
     R.set(15, 2, 20, "lightning_rod", facing="east"); R.set(16, 2, 20, "lightning_rod", facing="east"); R.set(17, 2, 20, cu("cut", 2))
@@ -538,7 +541,7 @@ def slag_run(v=0):
     skin(R, cells, fl=fl)
     frame(R, cells, fl=fl, step=4, off=2, bands=(1,), age=lambda x, z: 0 if z < 8 else 2, lamp=3)
     for x in range(1, 20):
-        for z in (7, 8, 9): R.set(x, 0, z, "lava"); R.set(x, 1, z, "lava") if z == 8 else R.set(x, 1, z, "magma_block")
+        for z in (7, 8, 9): R.set(x, 0, z, "magma_block"); R.set(x, 1, z, "lava")
     bridges = (4, 15) if v == 0 else (4,)
     for bx in bridges:
         for x in (bx, bx + 1):
@@ -546,6 +549,10 @@ def slag_run(v=0):
         for z in (7, 8, 9):
             for x in (bx - 1, bx + 2): R.set(x, 4, z, "iron_bars")
         R.set(bx - 1, 2, 8, "polished_deepslate_wall"); R.set(bx + 2, 2, 8, "polished_deepslate_wall")
+        for x in (bx, bx + 1):                                                                               # a step up at each end of the bridge, flush with the bank
+            R.set(x, 3, 9, "polished_deepslate_stairs", facing="north")
+            R.set(x, 3, 10, "polished_deepslate_stairs", facing="south")
+            R.set(x, 4, 6, "polished_deepslate_stairs", facing="north")
     for (x, y, z, b) in ((10, 2, 7, cu("cut", 2)), (10, 2, 9, cu("cut", 2)), (11, 1, 8, cu("slab", 2))):                # the fallen bridge's stubs
         R.set(x, y, z, b) if not b.endswith("slab") else R.set(x, y, z, b, type="top")
     R.set(10, 3, 6, GRATE); R.set(10, 3, 10, GRATE)
@@ -555,26 +562,29 @@ def slag_run(v=0):
     # the spout: a copper lip in the west wall and slag falling from it
     R.set(1, 5, 8, cu("cut", 0)); R.set(1, 4, 8, "magma_block"); R.set(1, 3, 8, "lava")
     # the furnace line on the north bank: furnaces at the back with a pipe over them, tap troughs, coal
-    for x in (3, 7, 11, 15):
-        furnace(R, x, 5, 1, "south"); R.set(x + 1, 5, 1, "coal_block")
-        R.set(x, 5, 6, cu("stairs", 0), facing="south")
+    for i, x in enumerate((3, 7, 11, 15)):
+        if i < 2:
+            furnace(R, x, 5, 1, "south", lit=(i == 0)); R.set(x + 1, 5, 1, "coal_block")
+        else:
+            R.set(x, 5, 1, cu("block", 2))
     pipe(R, [(2, 8, 1), (18, 8, 1)], age=1)
     for x in (3, 7, 11, 15): R.set(x, 7, 1, "lightning_rod", facing="up") if R.is_air(x, 7, 1) else None
-    for (x, z) in ((5, 3), (13, 3), (18, 4)): R.set(x, 5, z, "barrel", facing="up")
+    for (x, z) in ((5, 3), (13, 3)): R.set(x, 5, z, "barrel", facing="up")
     R.set(9, 5, 3, "anvil", facing="east"); R.set(17, 5, 2, "grindstone", face="floor", facing="south"); R.set(9, 5, 4, cu("block", 1))
     pile(R, 9, 6, 4, 2)
     for x in (1, 19): R.set(x, 5, 2, "chain", axis="y"); R.set(x, 6, 2, "chain", axis="y")
     # the south bank: slag carts on rails, the dock raised one at the east with crates
     for x in range(2, 13): R.set(x, 3, 11, "rail", shape="east_west")
-    R.set(4, 3, 11, "blackstone"); R.set(5, 3, 11, "magma_block"); R.set(8, 3, 11, "blackstone")
     R.set(13, 3, 11, "polished_deepslate_wall")
-    for (x, z) in ((15, 13), (16, 13), (17, 14), (15, 14)): R.set(x, 4, z, "barrel", facing="up")
-    R.set(16, 5, 13, "barrel", facing="up"); R.set(18, 4, 12, cu("block", 1)); pile(R, 18, 5, 12, 3)
+    for x in range(14, 20): stairs(R, x, 3, 11, "south")                                                   # a full-width step up onto the dock
+    R.set(15, 4, 13, cu("block", 2)); R.set(16, 4, 13, "decorated_pot", facing="south")
+    pile(R, 17, 4, 14, 3); R.set(15, 4, 14, "lantern")
+    R.set(18, 4, 12, cu("block", 1)); pile(R, 18, 5, 12, 3)
     for (x, z) in ((4, 14), (8, 13), (11, 14)): R.set(x, 3, z, cu("block", 2)) if x != 8 else R.set(x, 3, z, "blackstone_slab", type="bottom")
     R.set(4, 4, 14, cu("slab", 2), type="bottom"); R.set(3, 3, 14, "cauldron")
     for z in range(10, 15): R.mix(10, 2, z, TILE) if R.get(10, 2, z).endswith(("andesite", "smooth_stone")) else None
     hang(R, 4, 9, 8, 2); hang(R, 15, 9, 8, 2); hang(R, 10, 9, 3, 3); hang(R, 6, 9, 13, 2)
-    risers(R, cells, fl=fl, off=2, band=1, rail_y=True)
+    risers(R, cells, fl=fl, off=2, band=1)
     R.door("west", 12, 2); R.door("east", 4, 4); R.door("north", 16, 4)
     return finish(R, [(3, 3, 13, "melee"), (8, 3, 14, "brute"), (12, 5, 3, "ranged"), (6, 5, 4, "ranged"), (17, 4, 14, "skirmisher")])
 
@@ -974,28 +984,27 @@ def lift_shaft(v=0):
 
 
 def heart_engine(v=0):
-    """The Heart Engine (the boss room): the Works' engine house, an octagonal hall round the engine itself. The engine stands on a stepped
-    dais, a copper tower to the roof with pipe columns at its corners; a moat of slag rings the dais, crossed by four grate causeways; the
-    outer ring floor has clustered posts for cover and the hall's machines between them; a gallery runs round the hall six up (the coreforge's
-    copper ring), climbed by two stairs, with grate bridges from it to the engine's shoulders. One way in, from the south."""
+    """The Heart Engine (the boss room): the Works' engine house, an octagonal hall round the engine itself. The engine stands on one broad
+    dais two up from the outer ring, its copper tower rising to the roof; a moat of slag rings the dais, crossed by four 3-wide grate causeways
+    that end in a stair flush with the dais. A 3-wide gallery rings the hall at the height of the engine's shoulder, reached by two broad
+    stairs from the outer floor, with two bridges to the shoulder: the fight moves from the ring, over the causeways and the dais, up to the
+    gallery. One way in, from the south."""
     W, Ht, D = 31, 18, 31
     c = 15
     def kind(x, z):
         dx, dz = abs(x - c), abs(z - c)
         d = max(dx, dz, int((dx + dz) * 0.72))
         if d >= 15: return "#"
-        if d >= 10: return "3"                                                                           # the outer ring floor
-        if d >= 7: return "L"                                                                            # the moat
-        if d >= 6: return "4"
-        if d >= 5: return "5"
-        return "6"
+        if d >= 10: return "3"                                                                           # the outer ring floor (feet 4)
+        if d >= 8: return "L"                                                                            # the moat, two wide
+        return "4"                                                                                       # the dais (feet 5)
     rows = ["".join(kind(x, z) for x in range(W)) for z in range(D)]
-    rows[29] = rows[29][:14] + "333" + rows[29][17:]
-    for z in (6, 7, 8, 22, 23, 24):                                                                       # the causeways' cells: solid under the grate
-        rows[z] = rows[z][:14] + "CCC" + rows[z][17:]
-    for x in (6, 7, 8, 22, 23, 24):
-        for z in range(14, 17): rows[z] = rows[z][:x] + "C" + rows[z][x + 1:]
-    fl = lambda ch: 0 if ch == "L" else 2 if ch == "C" else H(ch)
+    for z in (14, 15, 16):                                                                               # four 3-wide causeways over the moat
+        rows[z] = "".join("C" if ch == "L" else ch for ch in rows[z])
+    for x in (14, 15, 16):
+        for z in range(D):
+            if rows[z][x] == "L": rows[z] = rows[z][:x] + "C" + rows[z][x + 1:]
+    fl = lambda ch: 0 if ch == "L" else 3 if ch == "C" else H(ch)
     R, cells = works(W, Ht, D, 511, v, rows, lambda x, z, h: 15 - h, fl=fl)
     skin(R, cells, fl=fl)
     frame(R, cells, fl=fl, step=3, off=0, bands=(1, 6), age=lambda x, z: 1 if z > 15 else 2, lamp=3)
@@ -1003,65 +1012,80 @@ def heart_engine(v=0):
         if ch == "L": R.set(x, 0, z, "lava"); R.set(x, 1, z, "lava") if (x + z) % 3 else R.set(x, 1, z, "magma_block")
         if ch == "C": R.set(x, 3, z, GRATE); R.set(x, 2, z, "polished_deepslate") if (x + z) % 2 else R.set(x, 2, z, "magma_block")
     risers(R, cells, fl=fl, off=0, band=0)
-    # the engine: a 5x5 copper tower from the dais to the roof, banded, pipe columns at its corners, vents
-    for y in range(7, 17):
-        age = 0 if y < 10 else 1 if y < 13 else 2
+    # every causeway ends on a row of stairs set into the dais edge: the step onto the dais is a stair, never a hop
+    for (x, z), ch in cells.items():
+        if ch != "4": continue
+        for d, f in (((1, 0), "west"), ((-1, 0), "east"), ((0, 1), "north"), ((0, -1), "south")):
+            if cells.get((x + d[0], z + d[1])) == "C" and R.get(x, 4, z).endswith(("andesite", "smooth_stone", "tiles")):
+                R.set(x, 4, z, "polished_deepslate_stairs", facing=f, half="bottom")
+                break
+    # the engine: a 5x5 copper tower above its shoulder, banded, pipe columns at its corners
+    for y in range(10, 17):
+        age = 0 if y < 11 else 1 if y < 14 else 2
         for x in range(13, 18):
             for z in range(13, 18):
                 edge = x in (13, 17) or z in (13, 17)
-                if edge: R.set(x, y, z, cu("cut", age) if y in (9, 12, 15) else cu("block", age))
-                else: R.set(x, y, z, "magma_block" if y < 9 else cu("block", age))
+                if edge: R.set(x, y, z, cu("cut", age) if y in (12, 15) else cu("block", age))
+                else: R.set(x, y, z, cu("block", age))
     for (x, z) in ((12, 12), (18, 12), (12, 18), (18, 18)):
         pipe(R, [(x, 7, z), (x, 16, z)], age=1)
-    for (x, z, f) in ((15, 12, "north"), (15, 18, "south"), (12, 15, "west"), (18, 15, "east")): furnace(R, x, 7, z, f)
-    for (x, z) in ((14, 12), (16, 12), (14, 18), (16, 18), (12, 14), (12, 16), (18, 14), (18, 16)): R.set(x, 7, z, "polished_deepslate_wall")
-    # the gallery: a grate ring six up over the outer floor's inner edge on brackets, cut-copper fascia, bars
-    near = lambda x, z, r: any(cells.get((x + dx, z + dz)) in ("L", "C") for dx in range(-r, r + 1) for dz in range(-r, r + 1))
-    gal = [(x, z) for (x, z), ch in cells.items() if ch == "3" and near(x, z, 2)]
+    # the engine's shoulder: a 7x7 deck at gallery height with a rail on its outer edge
+    for x in range(12, 19):
+        for z in range(12, 19):
+            R.set(x, 9, z, cu("cut", 1) if x in (12, 18) or z in (12, 18) else GRATE)
+            for k in (1, 2): R.air(x, 9 + k, z)
+    for x in range(12, 19):
+        for z in (12, 18): R.set(x, 10, z, "iron_bars") if not (13 <= x <= 17) else None
+    for z in range(12, 19):
+        for x in (12, 18): R.set(x, 10, z, "iron_bars") if not (13 <= z <= 17) else None
+    # the gallery: a 3-wide ring over the outer floor's inner edge, with a rail on its inner edge only
+    gal = [(x, z) for (x, z), ch in cells.items() if ch == "3" and kind(x, z) == "3"
+           and (max(abs(x - c), abs(z - c), int((abs(x - c) + abs(z - c)) * 0.72)) <= 12)]
     for (x, z) in gal:
         R.set(x, 9, z, GRATE)
         for k in (1, 2): R.air(x, 9 + k, z)
-    for (x, z) in gal:
-        if any(cells.get((x + dx, z + dz)) in ("L", "C") for dx, dz in N4): R.set(x, 10, z, "iron_bars")
-        elif not near(x, z, 1) and (x + z) % 4 == 0: R.set(x, 8, z, "polished_deepslate_stairs", facing="north", half="top")
-    for (x, z) in gal:                                                                                    # cut-copper fascia on the gallery's inner edge
-        if any(cells.get((x + dx, z + dz)) in ("L", "C") for dx, dz in N4): R.set(x, 9, z, cu("cut", 1))
-    # stairs up to the gallery from the outer floor, west and east, climbing north along the wall
-    for x in (3, 27):
-        R.flight(x, 21, "north", 3, 9)
-        R.set(x, 9, 15, GRATE); R.set(x, 9, 14, GRATE)
-        for k in (1, 2): R.air(x, 9 + k, 15); R.air(x, 9 + k, 14)
-    # grate bridges from the gallery to the engine's shoulders (north and east), on chains from the roof
-    for z in range(9, 13): R.set(15, 9, z, GRATE); [R.air(15, 9 + k, z) for k in (1, 2)]
-    for x in range(18, 22): R.set(x, 9, 15, GRATE); [R.air(x, 9 + k, 15) for k in (1, 2)]
-    for (x, z) in ((15, 10), (20, 15)):
-        for y in range(10, 16): R.set(x, y, z, "chain", axis="y") if R.is_air(x, y, z) and y > 11 else None
-    for (x, z) in ((15, 12), (18, 15)): R.set(x, 9, z, cu("cut", 1))
-    # the outer floor: clustered posts (cover), machines between them (furnaces, anvils, crates, coal), worn floor
-    for (x, z) in ((5, 5), (24, 5), (5, 24), (24, 24), (8, 26), (21, 26)):
+    for (x, z) in gal:                                                                                    # a cut-copper fascia on the ring's inner edge; no rail: the drop is part of the fight
+        if any(cells.get((x + dx, z + dz)) in ("L", "C", "4") for dx, dz in N4):
+            R.set(x, 9, z, cu("cut", 1))
+    # two broad stairs from the outer floor to the gallery, west and east: they climb the outer band of the floor, under the open roof, and
+    # arrive on a small landing that opens onto the gallery's outer edge, so the ring itself is never cut by a stairwell
+    for x in (1, 28):
+        R.flight(x, 21, "north", 3, 9, width=2)
+        for z in (14, 15):                                                                               # the landing, flush with the gallery
+            for xx in (x, x + 1):
+                R.set(xx, 9, z, cu("cut", 1))
+                for k in (1, 2): R.air(xx, 9 + k, z)
+        for z in (14, 15):                                                                               # a pair of posts under the landing
+            for xx in (x, x + 1):
+                for y in range(4, 9): R.set(xx, y, z, cu("block", 2)) if R.is_air(xx, y, z) else None
+    # two 3-wide bridges from the gallery to the engine's shoulder (west and east)
+    for z in (14, 15, 16):
+        for x in range(6, 12): R.set(x, 9, z, GRATE); [R.air(x, 9 + k, z) for k in (1, 2)]
+        for x in range(19, 25): R.set(x, 9, z, GRATE); [R.air(x, 9 + k, z) for k in (1, 2)]
+    for (x, z) in ((9, 14), (9, 16), (21, 14), (21, 16)):
+        for y in range(10, 15): R.set(x, y, z, "chain", axis="y") if R.is_air(x, y, z) else None
+    # the outer floor: a few clustered posts for cover, the hall's machines kept to a working set
+    for (x, z) in ((8, 5), (22, 5), (8, 25), (22, 25)):
         for (dx, dz) in ((0, 0), (1, 0), (0, 1)):
             for y in range(4, 9): R.set(x + dx, y, z + dz, "polished_deepslate" if y != 6 else cu("cut", 1))
         R.set(x + 1, 4, z + 1, "polished_deepslate_wall")
-    for (x, z, b) in ((9, 3, "barrel"), (10, 3, "barrel"), (21, 3, "anvil"), (20, 4, "coal_block"), (3, 9, "blast_furnace"), (27, 21, "blast_furnace"),
-                      (3, 21, "barrel"), (4, 22, "barrel"), (27, 9, "smithing_table"), (9, 27, "coal_block"), (21, 27, "barrel"), (22, 27, "grindstone")):
-        if b == "blast_furnace": furnace(R, x, 4, z, "east" if x < 15 else "west")
-        elif b == "anvil": R.set(x, 4, z, b, facing="east")
-        elif b == "grindstone": R.set(x, 4, z, b, face="floor", facing="north")
-        elif b == "barrel": R.set(x, 4, z, b, facing="up")
-        else: R.set(x, 4, z, b)
-    R.set(9, 5, 3, "barrel", facing="up"); pile(R, 10, 5, 3, 3); pile(R, 4, 4, 22, 2)
-    for (x, z), ch in cells.items():                                                                        # the dais: tile top, copper and trim steps, rays of copper
-        if ch == "6" and R.get(x, 6, z).endswith(("andesite", "smooth_stone")): R.mix(x, 6, z, TILE) if (x - 15) * (z - 15) else R.set(x, 6, z, cu("cut", 0))
-        if ch == "5": R.set(x, 5, z, cu("cut", 1))
-        if ch == "4": R.set(x, 4, z, "polished_deepslate")
-    for (x, z) in ((11, 11), (19, 11), (11, 19), (19, 19)):                                                   # machine housings on the dais' corners (cover)
-        R.set(x, 7, z, cu("block", 1)); R.set(x, 8, z, "lightning_rod", facing="up"); R.set(x + (1 if x < 15 else -1), 7, z, cu("slab", 1), type="bottom")
-    for (x, z) in ((15, 10), (15, 20), (10, 15), (20, 15)): R.set(x, 7, z, "barrel", facing="up")
+    furnace(R, 4, 4, 9, "east"); furnace(R, 26, 4, 9, "west")
+    R.set(20, 4, 5, "anvil", facing="east"); R.set(10, 4, 26, "smithing_table")
+    for (x, z) in ((9, 5), (21, 5)): R.set(x, 4, z, "barrel", facing="up")
+    pile(R, 9, 4, 25, 3); pile(R, 21, 4, 25, 2, "gold_ingot_pile")
+    pile(R, 10, 5, 5, 2); pile(R, 20, 4, 25, 2)
+    # the dais: deepslate tile with a copper ray to each causeway
     for (x, z), ch in cells.items():
-        if ch == "3" and (x * 5 + z * 3) % 11 == 0 and R.get(x, 3, z).endswith(("andesite", "smooth_stone")): R.mix(x, 3, z, TILE)
+        if ch == "4" and R.get(x, 4, z).endswith(("andesite", "smooth_stone")):
+            R.mix(x, 4, z, TILE) if (abs(x - 15) > 2 and abs(z - 15) > 2) else R.set(x, 4, z, cu("cut", 0))
+    for (x, z) in ((11, 11), (19, 11), (11, 19), (19, 19)):                                                   # machine housings on the dais' corners (cover)
+        R.set(x, 5, z, cu("block", 1)); R.set(x, 6, z, "lightning_rod", facing="up"); R.set(x + (1 if x < 15 else -1), 5, z, cu("slab", 1), type="bottom")
+    for (x, z) in ((12, 10), (18, 10)): R.set(x, 5, z, "lava_cauldron")                             # crucibles at the dais' shoulders
+    pile(R, 12, 5, 20, 3); pile(R, 18, 5, 20, 2, "gold_ingot_pile")
     for (x, z) in ((10, 10), (20, 10), (10, 20), (20, 20)): hang(R, x, 16, z, 4)
     R.door("south", 15, 3, main=True)
-    return finish(R, [(15, 8, 11, "brute"), (8, 4, 4, "melee"), (22, 4, 26, "melee"), (5, 10, 13, "ranged"), (25, 10, 17, "ranged"), (21, 10, 15, "flyer")])
+    return finish(R, [(15, 5, 11, "brute"), (8, 4, 4, "melee"), (22, 4, 26, "melee"), (5, 10, 8, "ranged"), (25, 10, 22, "ranged"),
+                      (15, 10, 15, "flyer"), (11, 5, 15, "skirmisher")])
 
 
 def rack(R, x, z, y, v_mix=0):
@@ -1211,8 +1235,8 @@ def cistern(v=0):
     R, cells = works(W, Ht, D, 515, v, rows, lambda x, z, h: {0: 9, 2: 7, 5: 4}[h])
     skin(R, cells)
     frame(R, cells, step=3, off=1, bands=(1, 3), age=lambda x, z: 3, lamp=3)
-    R.flight(14, 5, "north", 2, 5)
-    risers(R, cells, off=1, band=3, rail_y=True)
+    R.flight(14, 5, "north", 2, 5, width=2)
+    risers(R, cells, off=1, band=3)
     for (x, z), ch in cells.items():
         if ch == "0":
             if v == 0 or (x + z) % 3 == 0: R.set(x, 1, z, "water")
@@ -1226,7 +1250,8 @@ def cistern(v=0):
     R.set(7, 3, 8, "lever", face="floor", facing="west"); R.set(9, 3, 7, "water_cauldron", level="3"); R.set(9, 3, 9, cu("slab", 3), type="bottom")
     for (x, z) in ((7, 7), (9, 9)): R.set(x, 3, z, "polished_deepslate_wall")
     # the walk and gallery: pumps' spares, barrels, chains, a broken run of gallery (b)
-    for (x, z) in ((13, 13), (14, 13), (13, 14)): R.set(x, 3, z, "barrel", facing="up")
+    R.set(13, 3, 13, cu("block", 3)); R.set(13, 4, 13, "lantern")                                        # a stack of pump spares
+    pile(R, 14, 3, 13, 2); R.set(13, 3, 14, "decorated_pot", facing="south")
     R.set(4, 3, 14, "grindstone", face="floor", facing="north"); R.set(3, 3, 13, cu("block", 3))
     for (x, z) in ((4, 1), (10, 1), (13, 2)): R.set(x, 6, z, "barrel", facing="up") if x != 10 else R.set(x, 6, z, "water_cauldron", level="2")
     R.set(1, 6, 9, "anvil", facing="north"); R.chest(2, 6, 12, "east")

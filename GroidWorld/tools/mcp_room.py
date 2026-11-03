@@ -19,22 +19,36 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MCP = os.path.expanduser("~/Developer/tools/minecraft-structure-mcp")
-INSTANCE = os.path.expanduser("~/Documents/curseforge/minecraft/Instances/Groid Pack OG/mods")
+WIN = os.name == "nt"
+if WIN:
+    MCP = os.path.join(os.path.expanduser("~"), "Documents", "minecraft-structure-mcp")
+    INSTANCE = os.path.join(os.path.expanduser("~"), "curseforge", "minecraft", "Instances", "Test modpack", "mods")
+    CLIENT = os.path.join(os.path.expanduser("~"), "curseforge", "minecraft", "Install", "versions", "1.20.1", "1.20.1.jar")
+    PYTHON = os.path.join(MCP, ".venv", "Scripts", "python.exe")
+else:
+    MCP = os.path.expanduser("~/Developer/tools/minecraft-structure-mcp")
+    INSTANCE = os.path.expanduser("~/Documents/curseforge/minecraft/Instances/Groid Pack OG/mods")
+    CLIENT = os.path.expanduser("~/Library/Application Support/minecraft/versions/1.20.1/1.20.1.jar")
+    PYTHON = os.path.join(MCP, ".venv/bin/python")
+if not os.path.exists(PYTHON):
+    PYTHON = sys.executable
 JARS = [
     "L_Enders_Cataclysm-3.31.jar", "Dungeon Now Loading-forge-1.20.1-2.2.jar",
     "legendarymonsters-2.2.4 MC 1.20.1.jar", "The_Graveyard_3.1_(FORGE)_for_1.20.1.jar",
     "eeeabsmobs-1.20.1-0.98.1.jar", "alexscaves-2.0.2.jar", "ancient_forgemastery-1.5.0-forge-1.20.1.jar",
     "twilightforest-1.20.1-4.3.2508-universal.jar",
+    "dungeons2-1.20.1-3.0.0.jar", "LostArchitects-forge-1.0.4.jar", "epic-structures-dungeons-1.2.5.jar",
+    "Easy Dungeons 1.0.0 - 1.20.1.jar", "dungeons_enhanced-1.20.1-5.4.3.jar",
+    "DungeonsArise-1.20.x-2.1.58-release.jar", "Trials-Final.jar",
 ]
 
 
 def env():
     e = dict(os.environ)
-    e["MC_CLIENT_JAR"] = os.path.expanduser("~/Library/Application Support/minecraft/versions/1.20.1/1.20.1.jar")
+    e["MC_CLIENT_JAR"] = CLIENT
     assets = [os.path.join(ROOT, "src/main/resources")] + [os.path.join(INSTANCE, j) for j in JARS]
     e["MCSTRUCT_EXTRA_ASSETS"] = os.pathsep.join(p for p in assets if os.path.exists(p))
-    e["MCSTRUCT_WORKSPACE"] = os.path.expanduser("~/minecraft-structures")
+    e["MCSTRUCT_WORKSPACE"] = os.path.join(os.path.expanduser("~"), "minecraft-structures")
     return e
 
 
@@ -43,7 +57,7 @@ async def run(path, command, out, cut, view, scale, y, top):
     from mcp.client.stdio import StdioServerParameters, stdio_client
 
     name = os.path.splitext(os.path.basename(path))[0]
-    params = StdioServerParameters(command=os.path.join(MCP, ".venv/bin/python"), args=["-m", "mcstructure_mcp.server"], env=env())
+    params = StdioServerParameters(command=PYTHON, args=["-m", "mcstructure_mcp.server"], env=env())
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as s:
             await s.initialize()
