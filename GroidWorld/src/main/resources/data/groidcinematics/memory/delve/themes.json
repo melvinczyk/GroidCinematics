@@ -2345,6 +2345,58 @@
           "variants": [
             "groidcinematics:stone_labyrinth/delve/stone_bend_b"
           ]
+        },
+        {
+          "id": "great_nave",
+          "template": "groidcinematics:stone_labyrinth/delve/great_nave",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ],
+          "variants": [
+            "groidcinematics:stone_labyrinth/delve/great_nave_b"
+          ]
+        },
+        {
+          "id": "labyrinth_well",
+          "template": "groidcinematics:stone_labyrinth/delve/labyrinth_well",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:stone_labyrinth/delve/labyrinth_well_b"
+          ]
+        },
+        {
+          "id": "spike_trenches",
+          "template": "groidcinematics:stone_labyrinth/delve/spike_trenches",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:stone_labyrinth/delve/spike_trenches_b"
+          ]
+        },
+        {
+          "id": "catacomb_maze",
+          "template": "groidcinematics:stone_labyrinth/delve/catacomb_maze",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "treasure"
+          ],
+          "variants": [
+            "groidcinematics:stone_labyrinth/delve/catacomb_maze_b"
+          ]
         }
       ],
       "families": [
