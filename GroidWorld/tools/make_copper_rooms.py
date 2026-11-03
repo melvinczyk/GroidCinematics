@@ -389,20 +389,21 @@ def crucible(v=0):
     R.set(12, 8, 12, cu("block", 0)); R.set(12, 7, 12, "chain", axis="y"); R.set(12, 6, 12, "hopper", facing="down")
     for (x, z) in ((10, 10), (14, 10), (10, 14), (14, 14)):                                              # lightning-rod spikes on the lip's corners
         R.set(x, 4, z, "lightning_rod", facing="up")
-    # bridges at ledge height, four ways in to a ring round the dais; legs of deepslate wall where they meet the floor
-    legs = [(8, 8), (16, 8), (8, 16), (16, 16), (12, 5), (12, 19), (5, 12), (19, 12)]
-    deck(R, 12, 3, 12, 7, 4, legs=[(12, 5)]); deck(R, 12, 17, 12, 21, 4, legs=[(12, 19)])
-    deck(R, 3, 12, 7, 12, 4, legs=[(5, 12)]); deck(R, 17, 12, 21, 12, 4, legs=[(19, 12)])
-    for a in range(8, 17):
-        for (x, z) in ((a, 8), (a, 16), (8, a), (16, a)):
-            R.set(x, 4, z, GRATE)
-            for k in (1, 2): R.air(x, 4 + k, z)
-    for (x, z) in legs[:4]:
+    # bridges at ledge height, four ways in to a ring round the dais: three wide all through (the first pass was one wide, a tightrope in a fight);
+    # legs of deepslate wall at the ring's corners and under each bridge's middle
+    deck(R, 11, 3, 13, 6, 4, legs=[(12, 4)]); deck(R, 11, 18, 13, 21, 4, legs=[(12, 20)])
+    deck(R, 3, 11, 6, 13, 4, legs=[(4, 12)]); deck(R, 18, 11, 21, 13, 4, legs=[(20, 12)])
+    for x in range(6, 19):
+        for z in range(6, 19):
+            if 4 <= max(abs(x - 12), abs(z - 12)) <= 5:
+                R.set(x, 4, z, GRATE)
+                for k in (1, 2): R.air(x, 4 + k, z)
+    for (x, z) in ((7, 7), (17, 7), (7, 17), (17, 17)):
         for y in range(2, 4): R.set(x, y, z, "polished_deepslate_wall")
-    rail(R, [(11, z) for z in range(3, 8)] + [(13, z) for z in range(3, 8)] + [(11, z) for z in range(17, 22)] + [(13, z) for z in range(17, 22)], 5)
-    rail(R, [(x, 11) for x in range(3, 8)] + [(x, 13) for x in range(3, 8)] + [(x, 11) for x in range(17, 22)] + [(x, 13) for x in range(17, 22)], 5)
-    rail(R, [(a, 7) for a in range(7, 18) if a not in (11, 12, 13)] + [(a, 17) for a in range(7, 18) if a not in (11, 12, 13)], 5)
-    rail(R, [(7, a) for a in range(8, 17) if a not in (11, 12, 13)] + [(17, a) for a in range(8, 17) if a not in (11, 12, 13)], 5)
+    outer = [(a, 6) for a in range(6, 19) if not 11 <= a <= 13] + [(a, 18) for a in range(6, 19) if not 11 <= a <= 13]
+    outer += [(6, a) for a in range(7, 18) if not 11 <= a <= 13] + [(18, a) for a in range(7, 18) if not 11 <= a <= 13]
+    sides = [(x, z) for x in (10, 14) for z in (3, 4, 5, 19, 20, 21)] + [(x, z) for z in (10, 14) for x in (3, 4, 5, 19, 20, 21)]
+    rail(R, outer + sides, 5)
     # flights from the casting floor up to the ledges: south-west and north-east, and one up to the north bridge's foot
     R.flight(6, 19, "west", 1, 4); R.flight(18, 5, "east", 1, 4)
     # the casting floor: rows of ingot moulds (copper slabs) along the west, slag heaps and a cooling trough east, crates by the dais
