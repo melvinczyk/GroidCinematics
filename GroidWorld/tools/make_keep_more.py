@@ -89,8 +89,8 @@ def pendulum_hall(v=0):
     R = room(15, 11, 33, 913, v, 1, 9)
     R.platform(1, 2, 3, 30, 3, top="polished_deepslate", rail=False)
     R.platform(11, 2, 13, 30, 3, top="polished_deepslate", rail=False)
-    for z in (5, 16, 27):
-        R.stairs(4, 2, z, "west"); R.stairs(10, 2, z, "east")
+    for z in (5, 16, 27):                                                    # two steps up onto each ledge, the top one flush with it
+        R.stairs(4, 2, z, "west"); R.stairs(3, 3, z, "west"); R.stairs(10, 2, z, "east"); R.stairs(11, 3, z, "east")
     for z in range(5, 29, 2):
         for x in (5, 7, 9):
             if (x // 2 + z // 2 + v) % 2 == 0: spikes(R, x, 1, z, step=True)
@@ -120,6 +120,10 @@ def sculk_garden(v=0):
         R.platform(x0 + 1, z0 + 1, x1 - 1, z1 - 1, 4, top=TILE, rail=False)
         R.platform(x0 + 2, z0 + 2, x1 - 2, z1 - 2, 5, top=TILE, rail=False)
         tops.append(((x0 + x1) // 2, (z0 + z1) // 2))
+        mx, mz = (x0 + x1) // 2, (z0 + z1) // 2                              # a stair up each terrace on each side, flush with its top
+        for k in range(3):
+            y = 3 + k
+            R.stairs(mx, y, z0 + k, "south"); R.stairs(mx + 1, y, z1 - k, "north"); R.stairs(x0 + k, y, mz, "east"); R.stairs(x1 - k, y, mz + 1, "west")
     for x in range(10, 20):
         for z in range(22, 26):
             if (x - 14.5) ** 2 + (z - 24) ** 2 < 14: R.set(x, 2, z, "water")

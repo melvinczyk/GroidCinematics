@@ -391,6 +391,166 @@
           "variants": [
             "groidcinematics:archaion/delve/sculk_garden_b"
           ]
+        },
+        {
+          "id": "library_wing",
+          "template": "groidcinematics:archaion/delve/library_wing",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/library_wing_b"
+          ]
+        },
+        {
+          "id": "bell_tower",
+          "template": "groidcinematics:archaion/delve/bell_tower",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/bell_tower_b"
+          ]
+        },
+        {
+          "id": "cistern_undercroft",
+          "template": "groidcinematics:archaion/delve/cistern_undercroft",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/cistern_undercroft_b"
+          ]
+        },
+        {
+          "id": "throne_hall",
+          "template": "groidcinematics:archaion/delve/throne_hall",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/throne_hall_b"
+          ]
+        },
+        {
+          "id": "siege_gallery",
+          "template": "groidcinematics:archaion/delve/siege_gallery",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/siege_gallery_b"
+          ]
+        },
+        {
+          "id": "crusher_hall",
+          "template": "groidcinematics:archaion/delve/crusher_hall",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/crusher_hall_b"
+          ]
+        },
+        {
+          "id": "collapsed_floor",
+          "template": "groidcinematics:archaion/delve/collapsed_floor",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/collapsed_floor_b"
+          ]
+        },
+        {
+          "id": "buttery",
+          "template": "groidcinematics:archaion/delve/buttery",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "treasure"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/buttery_b"
+          ]
+        },
+        {
+          "id": "chart_room",
+          "template": "groidcinematics:archaion/delve/chart_room",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "boon",
+            "rest"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/chart_room_b"
+          ]
+        },
+        {
+          "id": "reliquary_crypt",
+          "template": "groidcinematics:archaion/delve/reliquary_crypt",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/reliquary_crypt_b"
+          ]
+        },
+        {
+          "id": "gate_ramparts",
+          "template": "groidcinematics:archaion/delve/gate_ramparts",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:archaion/delve/gate_ramparts_b"
+          ]
+        },
+        {
+          "id": "keep_gallery",
+          "template": "groidcinematics:archaion/delve/keep_gallery",
+          "weight": 10,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "keep_spiral",
+          "template": "groidcinematics:archaion/delve/keep_spiral",
+          "weight": 8,
+          "max": 2,
+          "kinds": [
+            "passage"
+          ]
         }
       ],
       "families": [
@@ -713,6 +873,153 @@
           "variants": [
             "groidcinematics:asterion/delve/vine_cistern_b"
           ]
+        },
+        {
+          "id": "maze_court",
+          "template": "groidcinematics:asterion/delve/maze_court",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/maze_court_b"
+          ]
+        },
+        {
+          "id": "stepwell",
+          "template": "groidcinematics:asterion/delve/stepwell",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/stepwell_b"
+          ]
+        },
+        {
+          "id": "catacomb_tower",
+          "template": "groidcinematics:asterion/delve/catacomb_tower",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/catacomb_tower_b"
+          ]
+        },
+        {
+          "id": "spike_bridges",
+          "template": "groidcinematics:asterion/delve/spike_bridges",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/spike_bridges_b"
+          ]
+        },
+        {
+          "id": "spewer_halls",
+          "template": "groidcinematics:asterion/delve/spewer_halls",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/spewer_halls_b"
+          ]
+        },
+        {
+          "id": "catwalk_maze",
+          "template": "groidcinematics:asterion/delve/catwalk_maze",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/catwalk_maze_b"
+          ]
+        },
+        {
+          "id": "arena_stands",
+          "template": "groidcinematics:asterion/delve/arena_stands",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/arena_stands_b"
+          ]
+        },
+        {
+          "id": "ossuary_gallery",
+          "template": "groidcinematics:asterion/delve/ossuary_gallery",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/ossuary_gallery_b"
+          ]
+        },
+        {
+          "id": "gold_vault",
+          "template": "groidcinematics:asterion/delve/gold_vault",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/gold_vault_b"
+          ]
+        },
+        {
+          "id": "priest_cell",
+          "template": "groidcinematics:asterion/delve/priest_cell",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "boon",
+            "curse",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:asterion/delve/priest_cell_b"
+          ]
+        },
+        {
+          "id": "maze_split",
+          "template": "groidcinematics:asterion/delve/maze_split",
+          "weight": 10,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "maze_ramp",
+          "template": "groidcinematics:asterion/delve/maze_ramp",
+          "weight": 8,
+          "max": 2,
+          "kinds": [
+            "passage"
+          ]
         }
       ],
       "families": [
@@ -790,6 +1097,9 @@
     {
       "id": "toxic",
       "name": "The Toxic Caves",
+      "requires": [
+        "alexscaves"
+      ],
       "start": "cave_mouth",
       "guardian": "containment",
       "boss_room": "meltdown",
@@ -990,6 +1300,142 @@
           "variants": [
             "groidcinematics:toxic/delve/flame_gallery_b"
           ]
+        },
+        {
+          "id": "acid_lake",
+          "template": "groidcinematics:toxic/delve/acid_lake",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/acid_lake_b"
+          ]
+        },
+        {
+          "id": "waste_dump",
+          "template": "groidcinematics:toxic/delve/waste_dump",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/waste_dump_b"
+          ]
+        },
+        {
+          "id": "bomb_crater",
+          "template": "groidcinematics:toxic/delve/bomb_crater",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/bomb_crater_b"
+          ]
+        },
+        {
+          "id": "rising_sump",
+          "template": "groidcinematics:toxic/delve/rising_sump",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/rising_sump_b"
+          ]
+        },
+        {
+          "id": "crumble_gallery",
+          "template": "groidcinematics:toxic/delve/crumble_gallery",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/crumble_gallery_b"
+          ]
+        },
+        {
+          "id": "vent_field",
+          "template": "groidcinematics:toxic/delve/vent_field",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/vent_field_b"
+          ]
+        },
+        {
+          "id": "apartment_chasm",
+          "template": "groidcinematics:toxic/delve/apartment_chasm",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/apartment_chasm_b"
+          ]
+        },
+        {
+          "id": "reactor_well",
+          "template": "groidcinematics:toxic/delve/reactor_well",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/reactor_well_b"
+          ]
+        },
+        {
+          "id": "lab_office",
+          "template": "groidcinematics:toxic/delve/lab_office",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "treasure"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/lab_office_b"
+          ]
+        },
+        {
+          "id": "locker_room",
+          "template": "groidcinematics:toxic/delve/locker_room",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "rest"
+          ],
+          "variants": [
+            "groidcinematics:toxic/delve/locker_room_b"
+          ]
+        },
+        {
+          "id": "tunnel_fork",
+          "template": "groidcinematics:toxic/delve/tunnel_fork",
+          "weight": 10,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
         }
       ],
       "families": [
@@ -1023,6 +1469,10 @@
     {
       "id": "tomb",
       "name": "The Cursed Tomb",
+      "requires": [
+        "cataclysm",
+        "graveyard"
+      ],
       "start": "dig_site",
       "guardian": "hall_of_judgement",
       "boss_room": "royal_burial",
@@ -1417,6 +1867,9 @@
     {
       "id": "copper",
       "name": "The Copper Works",
+      "requires": [
+        "eeeabsmobs"
+      ],
       "start": "gatehouse",
       "guardian": "crucible",
       "boss_room": "heart_engine",
@@ -1776,6 +2229,9 @@
     {
       "id": "frozen",
       "name": "The Frozen Prison",
+      "requires": [
+        "cataclysm"
+      ],
       "start": "glacier_gate",
       "guardian": "warden_hall",
       "boss_room": "frozen_chapel",
@@ -2144,6 +2600,9 @@
     {
       "id": "stone_labyrinth",
       "name": "The Stone Labyrinth",
+      "requires": [
+        "dungeonnowloading"
+      ],
       "start": "gate_hall",
       "guardian": "pillar_sanctum",
       "boss_room": "duality_throne",
@@ -2466,6 +2925,9 @@
     {
       "id": "magnetic",
       "name": "The Magnetic Caves",
+      "requires": [
+        "alexscaves"
+      ],
       "start": "works_gate",
       "guardian": "field_ring",
       "boss_room": "magnet_foundry",

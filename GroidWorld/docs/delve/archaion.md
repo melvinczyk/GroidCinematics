@@ -96,3 +96,31 @@ None yet.
 
 Reliquary Hall (35x16x31, a big fight), Well Shaft (15x36x15, vertical, a pool at its foot), Pendulum Hall (trap: spike plates, fire bursts, dart slits)
 and Sculk Garden (29x14x27: terraced mounds with catalysts and shriekers). Each has a `_b` variant.
+
+## Round 5 (0.162.0), `tools/make_keep_rooms_3.py`
+
+Built in the Archaion library's timber language: dark-oak decks on posts with stair brackets (`deck`), shelving between pillars, stairs as the
+feature. Every climb is a flight whose top step is flush with the floor it reaches (the walk check now fails any full-block hop).
+
+| id | size (x*y*z) | role | kinds | variants |
+|---|---|---|---|---|
+| library_wing | 23x24x23 | vertical (3 storeys round a well) | combat, ambush | library_wing_b |
+| bell_tower | 15x32x15 | vertical (switchback landings, bell loft) | combat | bell_tower_b |
+| cistern_undercroft | 33x14x29 | miniboss (causeways over water, dais) | elite, combat | cistern_undercroft_b |
+| throne_hall | 27x16x37 | miniboss (nave, raised aisles, dais, gallery) | elite, combat | throne_hall_b |
+| siege_gallery | 39x13x25 | miniboss, big (firing steps, two bridges) | elite, combat | siege_gallery_b |
+| reliquary_crypt | 21x13x21 | miniboss (gallery ring over a sunken crypt) | elite, combat | reliquary_crypt_b |
+| crusher_hall | 15x12x29 | trap (pistons on pulses, spikes, axes, darts) | combat, ambush | crusher_hall_b |
+| collapsed_floor | 21x15x21 | trap (the upper floor crumbles into the undercroft) | combat, ambush | collapsed_floor_b |
+| gate_ramparts | 21x24x17 | vertical (gate passage, winch room, wall-walk) | combat | gate_ramparts_b |
+| buttery | 15x9x13 | small (kitchen, pantry loft) | combat, treasure | buttery_b |
+| chart_room | 13x10x15 | small (map table, reading loft) | combat, boon, rest | chart_room_b |
+| keep_gallery | 9x8x17 | passage | passage | - |
+| keep_spiral | 9x12x9 | passage (four flights round a newel) | passage | - |
+
+Older rooms fixed for the stair rule: the pendulum hall's ledges and the sculk garden's mounds get flush stairs, the sentinel forge's dais gets a
+step on each arm; the ore store's bays hold one store each, stacked (it had random ore scattered through it). Cell row, ore store and sculk vault
+are single-level by design.
+
+Decor used (optional): Supplementaries globe, book piles, hourglass, cannon; Farmer's Delight cooking pot, cabinets, cutting board, crates and
+rice bag; Legendary Monsters swinging axes. Studied: Archaion's library and tram station (cut by storey), WDA plague asylum and monastery.

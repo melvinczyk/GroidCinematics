@@ -99,8 +99,9 @@ def flame_gauntlet(v=0):
         for z in range(13, 19):
             for x in (1, 2, 3):
                 for y in range(3, 5): R.air(x, y, z)
-    for z in (5, 16, 27):
-        R.stairs(4, 3, z, "west", name=STAIR); R.stairs(10, 3, z, "east", name=STAIR)
+    for z in (5, 16, 27):                                                     # two steps up onto each ledge, the top one flush with it
+        R.stairs(4, 3, z, "west", name=STAIR); R.stairs(3, 4, z, "west", name=STAIR)
+        R.stairs(10, 3, z, "east", name=STAIR); R.stairs(11, 4, z, "east", name=STAIR)
     for z in range(3, 31):
         for x in range(5, 10): R.mix(x, 2, z, WET)
     for i, z in enumerate((8, 13, 19, 24)):
@@ -122,41 +123,58 @@ def flame_gauntlet(v=0):
 
 
 def vine_cistern(v=0):
-    """The Vine Cistern: a drowned reservoir the labyrinth's vines have taken. Four brick islands in terraces (one step each) stand in black
-    water, joined by dead-wood bridges; mazesteel gates stand half-sunk between them; vines hang from the vault in curtains and a fire lantern
-    on a chain lights each island. Doors: west, east and south. Variant b: the water is lower and the bridges are gone; the islands are
-    joined by stepping stones of mud instead."""
+    """The Vine Cistern: a drowned reservoir the labyrinth's vines have taken. Five brick islands stand in black water, each rising in terraces
+    with a stair up every side; dead-wood bridges at the water line join them to each other and to a brick landing inside each door; mazesteel
+    gates stand half-sunk between them; vines hang from the vault in curtains and a fire lantern on a chain lights each island. Doors: west,
+    east and south. Variant b: the water has drained to mud and the bridges have rotted away (the islands are joined across the mud)."""
     R = room(33, 14, 29, 924, v, 2, 12)
     for x in range(1, 32):
         for z in range(1, 28):
-            R.set(x, 2, z, "water") if v == 0 else R.mix(x, 2, z, WET)
+            if v == 0: R.set(x, 2, z, "water")
+            else: R.mix(x, 2, z, WET)
             R.mix(x, 1, z, WET)
     islands = [(3, 3, 11, 10), (21, 3, 29, 9), (12, 11, 20, 18), (3, 18, 10, 25), (22, 17, 30, 25)]
-    for (x0, z0, x1, z1) in islands:
-        R.platform(x0, z0, x1, z1, 3, top=BRICK, rail=False)
-        R.platform(x0 + 1, z0 + 1, x1 - 1, z1 - 1, 4, top=BRICK, rail=False)
-        if x1 - x0 >= 8: R.platform(x0 + 2, z0 + 2, x1 - 2, z1 - 2, 5, top=BRICK, rail=False)
-    bridges = [((12, 6), (20, 6)), ((16, 10), (16, 11)), ((6, 11), (6, 17)), ((26, 10), (26, 16)), ((11, 21), (21, 21))]
-    for ((xa, za), (xb, zb)) in bridges:
-        for x in range(min(xa, xb), max(xa, xb) + 1):
-            for z in range(min(za, zb), max(za, zb) + 1):
-                if v == 0 and R.get(x, 3, z) == "minecraft:air": R.set(x, 3, z, A + "dead_wood_planks")
-                elif v == 1 and (x + z) % 3 == 0 and R.get(x, 3, z) == "minecraft:air": R.set(x, 2, z, A + "polished_mazesteel")
+    for (x0, z0, x1, z1) in islands:                                        # terraces at the water line, then one and two up
+        R.platform(x0, z0, x1, z1, 2, top=BRICK, rail=False)
+        R.platform(x0 + 1, z0 + 1, x1 - 1, z1 - 1, 3, top=BRICK, rail=False)
+        big = x1 - x0 >= 8
+        if big: R.platform(x0 + 2, z0 + 2, x1 - 2, z1 - 2, 4, top=BRICK, rail=False)
+        mx, mz = (x0 + x1) // 2, (z0 + z1) // 2
+        for k in range(1, 3 if big else 2):                                 # a stair up each side of each terrace, flush with its top
+            y = 2 + k
+            R.stairs(mx, y, z0 + k, "south", name=STAIR); R.stairs(mx, y, z1 - k, "north", name=STAIR)
+            R.stairs(x0 + k, y, mz, "east", name=STAIR); R.stairs(x1 - k, y, mz, "west", name=STAIR)
+    for (x0, z0, x1, z1) in ((1, 13, 2, 15), (30, 13, 31, 15), (15, 26, 17, 27)):   # landings inside the doors
+        R.platform(x0, z0, x1, z1, 2, top=A + "ancient_stone", rail=False)
+    bridges = [((12, 6), (20, 6)), ((16, 10), (16, 11)), ((6, 11), (6, 17)), ((26, 10), (26, 16)), ((11, 21), (21, 21)),
+               ((3, 14), (11, 14)), ((21, 14), (29, 14)), ((16, 19), (16, 25))]
+    if v == 0:
+        for ((xa, za), (xb, zb)) in bridges:
+            for x in range(min(xa, xb), max(xa, xb) + 1):
+                for z in range(min(za, zb), max(za, zb) + 1):
+                    if R.get(x, 2, z) == "minecraft:water": R.set(x, 2, z, A + "dead_wood_planks")
     for (x, z) in ((13, 4), (19, 4), (13, 8), (19, 8)):
         for y in range(3, 8): R.set(x, y, z, MAZE)
         R.set(x, 8, z, A + "mazesteel_bricks")
-    for (x, z, n) in ((8, 14, 6), (9, 14, 8), (24, 13, 5), (25, 13, 7), (14, 5, 9), (18, 24, 7), (17, 24, 5), (5, 14, 6)):
+    for (x, z, n) in ((8, 14, 6), (9, 15, 8), (24, 13, 5), (25, 15, 7), (14, 5, 9), (18, 23, 7), (13, 24, 5), (5, 12, 6)):
         vine(R, x, 12, z, n)
     for (x, z) in ((7, 6), (25, 6), (16, 14), (6, 21), (26, 21)):
         R.hang(x, 12, z, 3 if v == 0 else 4)
     R.door("west", 14, 2); R.door("east", 14, 2); R.door("south", 16, 2)
     frame_walls(R, 2, 12, step=5, skip={(0, 14), (32, 14), (16, 28)})
-    for (x, z) in ((7, 6), (25, 6), (16, 14), (6, 21), (26, 21)): moss(R, x, 4, z, 2, 0.4)
-    bones(R, 15, 4, 14, 1); bones(R, 7, 4, 8, 2); clutter(R, 26, 4, 20, "chest"); clutter(R, 5, 4, 21, "gold")
-    dec.skulls(R, 24, 4, 6); dec.candles(R, 14, 4, 15, 3, False); dec.sack(R, 9, 4, 23); dec.urn(R, 28, 4, 8); dec.web(R, 1, 11, 1); dec.web(R, 31, 11, 27)
-    for (x, y, z, w) in ((7, 4, 6, "melee"), (25, 4, 6, "melee"), (16, 4, 14, "skirmisher"), (6, 4, 21, "ranged"), (26, 4, 21, "ranged"),
-                         (16, 5, 15, "melee"), (4, 4, 5, "ranged"), (28, 4, 5, "ranged")):
-        R.marker(x, y, z, w)
+
+    def top(x, z):                                                          # the first free cell over whatever stands at (x, z)
+        for y in range(2, 12):
+            if R.is_air(x, y, z) and not R.is_air(x, y - 1, z): return y
+        return 3
+    for (x, z) in ((7, 6), (25, 6), (16, 14), (6, 21), (26, 21)): moss(R, x, top(x, z) - 1, z, 2, 0.4)
+    bones(R, 15, top(15, 13), 13, 1); bones(R, 7, top(7, 8), 8, 1)
+    clutter(R, 27, top(27, 20), 20, "chest"); clutter(R, 5, top(5, 20), 20, "gold")                 # what the drowned kept: a chest, a gold block
+    dec.skulls(R, 24, top(24, 6), 6); dec.candles(R, 14, top(14, 15), 15, 3, False); dec.sack(R, 9, top(9, 23), 23); dec.urn(R, 28, top(28, 8), 8)
+    dec.web(R, 1, 11, 1); dec.web(R, 31, 11, 27)
+    for (x, z, w) in ((7, 6, "melee"), (25, 6, "melee"), (16, 14, "skirmisher"), (6, 21, "ranged"), (26, 21, "ranged"), (17, 16, "melee"), (4, 5, "ranged"),
+                      (28, 5, "ranged")):
+        R.marker(x, top(x, z), z, w)
     return R
 
 

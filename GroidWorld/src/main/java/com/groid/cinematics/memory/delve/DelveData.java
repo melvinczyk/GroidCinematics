@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.groid.cinematics.GroidCinematics;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.io.InputStreamReader;
@@ -36,6 +37,7 @@ final class DelveData {
         JsonObject root = load("themes.json");
         if (root.has("themes")) for (JsonElement e : root.getAsJsonArray("themes")) {
             JsonObject o = e.getAsJsonObject();
+            if (o.has("requires") && !strings(o.getAsJsonArray("requires")).stream().allMatch(ModList.get()::isLoaded)) continue;   // built of that mod's blocks
             List<Theme.Family> fam = new ArrayList<>();
             for (JsonElement f : o.getAsJsonArray("families")) {
                 JsonObject x = f.getAsJsonObject();
