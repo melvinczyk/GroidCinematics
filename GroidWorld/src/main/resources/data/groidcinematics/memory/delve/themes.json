@@ -1531,6 +1531,71 @@
           "kinds": [
             "passage"
           ]
+        },
+        {
+          "id": "foundry_hall",
+          "template": "groidcinematics:copper/delve/foundry_hall",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ],
+          "variants": [
+            "groidcinematics:copper/delve/foundry_hall_b"
+          ]
+        },
+        {
+          "id": "crane_shaft",
+          "template": "groidcinematics:copper/delve/crane_shaft",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:copper/delve/crane_shaft_b"
+          ]
+        },
+        {
+          "id": "foremans_office",
+          "template": "groidcinematics:copper/delve/foremans_office",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "treasure",
+            "rest"
+          ],
+          "variants": [
+            "groidcinematics:copper/delve/foremans_office_b"
+          ]
+        },
+        {
+          "id": "steam_gallery",
+          "template": "groidcinematics:copper/delve/steam_gallery",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:copper/delve/steam_gallery_b"
+          ]
+        },
+        {
+          "id": "gear_hall",
+          "template": "groidcinematics:copper/delve/gear_hall",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:copper/delve/gear_hall_b"
+          ]
         }
       ],
       "families": [
