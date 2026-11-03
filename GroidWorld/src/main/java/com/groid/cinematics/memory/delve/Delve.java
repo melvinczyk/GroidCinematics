@@ -436,7 +436,7 @@ public final class Delve {
         if (c.kind == RoomKind.GUARDIAN) {
             c.cleared = true;
             say(p, "The guardian falls.", false);
-            draft(p, c, 1, () -> routes(p, c));
+            draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.GUARDIAN, () -> routes(p, c)));
             return;
         }
         clearedHere++;
@@ -598,12 +598,7 @@ public final class Delve {
             }
             level.playSound(null, c.center, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 1.3f);
             award(25 + depth() * 3, Vec3.atCenterOf(c.center));
-            ItemStack gear = vaultGear();
-            if (!gear.isEmpty()) {
-                if (!p.getInventory().add(gear)) p.drop(gear, false);
-                say(p, gear.getHoverName().getString(), false);
-            }
-            draft(p, c, 1, () -> c.cleared = true);
+            gearPick(p, c, RunLoot.Source.VAULT, () -> draft(p, c, 1, () -> c.cleared = true));
             return false;
         });
         ped(g, spots.get(1), Component.literal("The coffers\nPrise them open: " + (10 + depth()) + " Fragments").withStyle(net.minecraft.ChatFormatting.YELLOW), DelveItems.fragment(5), () -> {
@@ -615,27 +610,48 @@ public final class Delve {
 
     // ---- gear: found in vaults, bought in shops ----
 
-    private static final String[] RARITY = {"common", "uncommon", "rare", "epic", "mythic"};
-    private static final int[] PRICE = {20, 40, 85, 160, 320};
-
-    /** A piece of gear from the whole pack, made into Apotheosis loot, its quality rising with the floor: tier by floor, rarity by floor and luck. */
+    /** A piece of gear from the whole pack, made into Apotheosis loot, its quality rising with the floor. */
     private ItemStack gear(String kind, int bump) {
-        int tier = Math.min(4, 1 + floorNo + (rnd.nextInt(3) == 0 ? 1 : 0));
-        ItemStack s = GearPool.roll(kind, tier, rnd);
-        int r = Math.min(floorNo >= 2 ? 3 : 2, 1 + floorNo + bump + (rnd.nextInt(4) == 0 ? 1 : 0));   // never mythic here: that is the boss's
-        return GearPool.affix(s, RARITY[r], rnd);
+        return RunLoot.gear(kind, floorNo, bump, rnd);
     }
 
-    private ItemStack vaultGear() {
-        return gear(rnd.nextInt(3) == 0 ? "ranged" : rnd.nextBoolean() ? "melee" : "armor", 1);
-    }
-
-    /** What a piece costs: by its Apotheosis rarity (the colour of its name), uncommon-priced when it has none. */
     private static int priceOf(ItemStack s) {
-        net.minecraft.nbt.CompoundTag tag = s.getTag();
-        String r = tag != null && tag.contains("affix_data") ? tag.getCompound("affix_data").getString("rarity") : "";
-        for (int i = RARITY.length - 1; i >= 0; i--) if (r.endsWith(RARITY[i])) return PRICE[i];
-        return PRICE[1];
+        return RunLoot.priceOf(s);
+    }
+
+    /** A pick of three (two pieces of gear and a relic): stand on one to take it, or skip for Fragments. */
+    private void gearPick(ServerPlayer p, Floor.Chamber c, RunLoot.Source src, Runnable then) {
+        List<RunLoot.Card> cards = RunLoot.pick(src, floorNo, build, rnd);
+        if (cards.isEmpty()) {
+            then.run();
+            return;
+        }
+        int g = ++groups;
+        List<BlockPos> spots = spots(c, cards.size() + 1);
+        for (int i = 0; i < cards.size(); i++) {
+            RunLoot.Card k = cards.get(i);
+            if (k.relic() != null) {
+                Boon b = k.relic();
+                ped(g, spots.get(i), boonText(b), k.stack(), () -> {
+                    take(p, b);
+                    then.run();
+                    return true;
+                });
+            } else {
+                ped(g, spots.get(i), Component.literal(k.stack().getHoverName().getString()).withStyle(net.minecraft.ChatFormatting.WHITE), k.stack(), () -> {
+                    if (!p.getInventory().add(k.stack().copy())) p.drop(k.stack().copy(), false);
+                    say(p, k.stack().getHoverName().getString(), false);
+                    then.run();
+                    return true;
+                });
+            }
+        }
+        int skip = 5 + depth();
+        ped(g, spots.get(cards.size()), Component.literal("Leave them\n" + skip + " Fragments").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
+            award(skip, p.position());
+            then.run();
+            return true;
+        });
     }
 
     /** A shop: four pieces of gear on pedestals with their prices, a healing draught, and a reroll that costs more each time. Walk onto one to buy it. */
