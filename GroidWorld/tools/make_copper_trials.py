@@ -39,21 +39,10 @@ FLOORS = [("minecraft:polished_andesite", 5), ("minecraft:smooth_stone", 4), ("m
 
 
 def remap(name, props, x, y, z):
-    """One Trials block as the Works' own: (name, props)."""
-    n = name.split(":")[-1] if name.startswith("trials:") else None
-    if n is None: return name, props
-    if n == "tuff_bricks": return pick(x, y, z, BRICK), {}
-    if n == "chiseled_tuff_bricks": return "minecraft:polished_deepslate", {}
-    if n == "polished_tuff": return pick(x, y, z, FLOORS), {}
-    if n == "chiseled_tuff": return "minecraft:chiseled_deepslate", {}
-    if n == "chiseled_tuff_bulb": return "minecraft:redstone_lamp", {"lit": "true"}
-    if n.startswith("waxed_copper_grate"): return GRATE, {}
-    if n == "waxed_copper_trapdoor": return "minecraft:iron_trapdoor", props
-    if n == "waxed_chiseled_copper": return "minecraft:waxed_cut_copper", {}
-    if n == "waxed_chiseled_copper_oxidized": return "minecraft:waxed_oxidized_cut_copper", {}
-    if n == "waxed_copper_door": return "minecraft:iron_door", props
-    if n in ("trial_spawner", "trial_vault", "trial_vault_ominous"): return "minecraft:air", {}
-    raise SystemExit("no mapping for " + name)
+    """One Trials block, as the mod has it: the `trials:` blocks are kept (the rooms are copied, MIT, and need the Trials Chambers mod, so a piece is listed
+    with `requires: ["trials"]`). Only its spawners and vaults go (they would spawn the mod's own mobs and give its own loot)."""
+    if name in ("trials:trial_spawner", "trials:trial_vault", "trials:trial_vault_ominous"): return "minecraft:air", {}
+    return name, props
 
 
 def port(rel, seed=1):
@@ -68,7 +57,7 @@ def port(rel, seed=1):
             face = p["orientation"].split("_")[0]
             R.b[(x, y, z)] = ("minecraft:air", {})
             if "hallway_location" in nm or "hallway_placer" in nm: doors.append((x, y, z, face))
-            elif "spawner" in nm: R.b[(x, y, z)] = ("minecraft:" + cu("cut", 0), {}) if "copper" in final else ("minecraft:tuff", {})
+            elif "spawner" in nm: R.b[(x, y, z)] = (final.split("[")[0] if ":" in final else "minecraft:" + final, {})
             continue
         R.b[(x, y, z)] = remap(n, p, x, y, z)
         if (x, y, z) in T.nbt and not n.startswith("trials:"): R.nbt[(x, y, z)] = T.nbt[(x, y, z)]
@@ -103,7 +92,7 @@ def doors4(R, y=1, along=7, faces=FACING4):
         for s in (-1, 0, 1):
             for yy in range(y + 5, y + 8):
                 xx, zz = (x + s, z) if f in ("north", "south") else (x, z + s)
-                if R.is_air(xx, yy, zz) and 0 <= yy < R.sy: R.set(xx, yy, zz, pick(xx, yy, zz, BRICK))
+                if R.is_air(xx, yy, zz) and 0 <= yy < R.sy: R.set(xx, yy, zz, "trials:tuff_bricks")
 
 
 def pillar_chamber():
