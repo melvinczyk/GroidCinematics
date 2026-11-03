@@ -18,7 +18,7 @@ import java.util.Locale;
 /** The delve's tables, read from the jar once: themes, boons, curses. */
 final class DelveData {
     private static List<Theme> themes;
-    private static List<Boon> boons, curses, relics;
+    private static List<Boon> boons, curses;
 
     private DelveData() {}
 
@@ -88,7 +88,6 @@ final class DelveData {
 
     static Boon boon(String id) {
         for (Boon b : boons()) if (b.id().equals(id)) return b;
-        for (Boon b : relics()) if (b.id().equals(id)) return b;
         for (Boon b : curses()) if (b.id().equals(id)) return b;
         return null;
     }
@@ -97,14 +96,7 @@ final class DelveData {
         JsonObject root = load("boons.json");
         boons = read(root, "boons");
         curses = read(root, "curses");
-        relics = read(load("relics.json"), "relics");
     }
-
-    static synchronized List<Boon> relics() {
-        if (relics == null) readBoons();
-        return relics;
-    }
-
     private static List<Boon> read(JsonObject root, String key) {
         List<Boon> out = new ArrayList<>();
         if (!root.has(key)) return out;

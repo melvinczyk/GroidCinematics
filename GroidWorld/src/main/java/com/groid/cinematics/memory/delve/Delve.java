@@ -1,6 +1,7 @@
 package com.groid.cinematics.memory.delve;
 
 import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.core.net.CineNetwork;
 import com.groid.cinematics.memory.MemoryData;
 import com.groid.cinematics.memory.MemoryRealm;
 import com.groid.cinematics.memory.OrbTier;
@@ -140,6 +141,8 @@ public final class Delve {
         ACTIVE.remove(player);
         endEvents();
         collectAll(p);
+        closePick(p);
+        if (p != null) hud(p, false);
         if (minotaur) MinotaurBout.end(level, player);
         if (p != null) build.strip(p);
         clearLabels();
@@ -264,7 +267,7 @@ public final class Delve {
             }
         }
         if (hold > 0) hold--;
-        else if (age % 20 == 0) hud(p);
+        if (age % 5 == 0) hud(p, true);
         return null;
     }
 
@@ -513,27 +516,24 @@ public final class Delve {
             then.run();
             return;
         }
-        int g = ++groups;
-        List<BlockPos> spots = spots(c, offer.size() + 1);
-        for (int i = 0; i < offer.size(); i++) {
-            Boon b = offer.get(i);
-            ped(g, spots.get(i), boonText(b), DelveItems.rune(b.family()), () -> {
-                take(p, b);
-                then.run();
-                return true;
-            });
-        }
         int cost = 10 + 5 * rerolls;
-        ped(g, spots.get(offer.size()), Component.literal("Reroll\n" + cost + " Fragments").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
-            if (fragments < cost) {
-                say(p, "Not enough Fragments (" + cost + ").", true);
-                return false;
+        List<CineNetwork.PickCard> cards = new ArrayList<>();
+        for (Boon b : offer) cards.add(PickCards.boon(b, build.stack(b), DelveItems.rune(b.family())));
+        openPick(p, "Choose a boon", cards, cost, -1, i -> {
+            if (i == -2) {
+                if (fragments < cost) {
+                    say(p, "Not enough Fragments (" + cost + ").", true);
+                    return false;
+                }
+                fragments -= cost;
+                rerolls++;
+                draft(p, c, shift, then);
+                return true;
             }
-            fragments -= cost;
-            rerolls++;
-            clearGroup(g);
-            draft(p, c, shift, then);
-            return false;
+            if (i < 0 || i >= offer.size()) return false;
+            take(p, offer.get(i));
+            then.run();
+            return true;
         });
     }
 
@@ -619,39 +619,62 @@ public final class Delve {
         return RunLoot.priceOf(s);
     }
 
-    /** A pick of three (two pieces of gear and a relic): stand on one to take it, or skip for Fragments. */
+    /** A pick of three (a weapon, armour and a curio) on a screen: take one, or leave them for Fragments. */
     private void gearPick(ServerPlayer p, Floor.Chamber c, RunLoot.Source src, Runnable then) {
-        List<RunLoot.Card> cards = RunLoot.pick(src, floorNo, build, rnd);
+        List<RunLoot.Card> cards = RunLoot.pick(src, floorNo, p, rnd);
         if (cards.isEmpty()) {
             then.run();
             return;
         }
-        int g = ++groups;
-        List<BlockPos> spots = spots(c, cards.size() + 1);
-        for (int i = 0; i < cards.size(); i++) {
-            RunLoot.Card k = cards.get(i);
-            if (k.relic() != null) {
-                Boon b = k.relic();
-                ped(g, spots.get(i), boonText(b), k.stack(), () -> {
-                    take(p, b);
-                    then.run();
-                    return true;
-                });
-            } else {
-                ped(g, spots.get(i), Component.literal(k.stack().getHoverName().getString()).withStyle(net.minecraft.ChatFormatting.WHITE), k.stack(), () -> {
-                    if (!p.getInventory().add(k.stack().copy())) p.drop(k.stack().copy(), false);
-                    say(p, k.stack().getHoverName().getString(), false);
-                    then.run();
-                    return true;
-                });
-            }
-        }
+        List<CineNetwork.PickCard> out = new ArrayList<>();
+        for (RunLoot.Card k : cards) out.add(k.curio() ? PickCards.curio(k.stack(), CurioPool.tierOf(k.stack())) : PickCards.gear(k.stack(), "Worth " + k.price() + " Fragments"));
         int skip = 5 + depth();
-        ped(g, spots.get(cards.size()), Component.literal("Leave them\n" + skip + " Fragments").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
-            award(skip, p.position());
+        openPick(p, src == RunLoot.Source.GUARDIAN ? "The guardian's spoils" : "The vault's treasure", out, 0, skip, i -> {
+            if (i == -1) {
+                award(skip, p.position());
+                then.run();
+                return true;
+            }
+            if (i < 0 || i >= cards.size()) return false;
+            RunLoot.Card k = cards.get(i);
+            ItemStack got = k.stack().copy();
+            if (k.curio() ? !CurioPool.equip(p, got) && !p.getInventory().add(got) : !p.getInventory().add(got)) p.drop(got, false);
+            say(p, k.stack().getHoverName().getString(), false);
             then.run();
             return true;
         });
+    }
+
+    // ---- the pick screen ----
+
+    /** A pick waiting on the player's screen: {@code act} gets the card's index, -1 the skip, -2 the reroll; true when it is settled, false to leave the screen up. */
+    private record Pending(int id, java.util.function.IntPredicate act) {}
+
+    @Nullable private Pending pending;
+    private int pickIds;
+
+    private void openPick(ServerPlayer p, String title, List<CineNetwork.PickCard> cards, int reroll, int skip, java.util.function.IntPredicate act) {
+        pending = new Pending(++pickIds, act);
+        CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), new CineNetwork.OpenPick(pending.id(), title, fragments, reroll, skip, cards));
+    }
+
+    private void closePick(@Nullable ServerPlayer p) {
+        pending = null;
+        if (p != null) CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), new CineNetwork.OpenPick(-1, "", 0, 0, -1, List.of()));
+    }
+
+    /** The player's answer from the pick screen (from {@link CineNetwork.PickChoice}). */
+    public static void choose(ServerPlayer p, int id, int index) {
+        Delve d = of(p);
+        if (d == null || d.pending == null || d.pending.id() != id) return;
+        Pending pd = d.pending;
+        d.pending = null;
+        boolean settled = pd.act().test(index);
+        if (!settled && d.pending == null) d.pending = pd;                                  // refused (a reroll it could not pay): the screen stays
+        else if (settled && d.pending == null) {
+            d.closePick(p);                                                                     // nothing else on offer: the screen goes
+            if (d.floor != null) d.checkFloor(p);
+        }
     }
 
     /** A shop: four pieces of gear on pedestals with their prices, a healing draught, and a reroll that costs more each time. Walk onto one to buy it. */
@@ -955,11 +978,23 @@ public final class Delve {
         if (bar) hold = 40;
     }
 
-    private void hud(ServerPlayer p) {
-        int[] f = fightRooms();
-        String rooms = gateOpen ? "Rooms " + f[1] + "/" + f[0] + " (way open)" : "Rooms " + f[1] + "/" + quota() + " to open (" + f[0] + " here)";
-        p.displayClientMessage(Component.literal(theme.name() + "  Floor " + (floorNo + 1) + "/" + Plan.FLOORS + "  " + rooms + "  Fragments " + fragments
-                + (build.curses.isEmpty() ? "" : "  Curses " + build.curses.size()) + (mobs.isEmpty() ? "" : "  Foes " + mobs.size())), true);
+    private CineNetwork.DelveHud lastHud;
+
+    /** The HUD's numbers to the player (when they change); {@code on} false takes it down. */
+    private void hud(ServerPlayer p, boolean on) {
+        CineNetwork.DelveHud m;
+        if (!on || floor == null) m = new CineNetwork.DelveHud(false, "", "", "", 0, 0, 0, 0, 0, 0, 0, 0, 0, false, false);
+        else {
+            int[] f = fightRooms();
+            Floor.Chamber c = fighting != null ? fighting : last;
+            int boons = 0;
+            for (int n : build.stacks.values()) boons += n;
+            m = new CineNetwork.DelveHud(true, theme.name(), c == null ? "" : c.kind.label, c != null && c.mutator != null ? c.mutator.label : "", floorNo + 1, Plan.FLOORS, fragments, f[1], quota(), f[0],
+                    mobs.size(), boons, build.curses.size(), gateOpen, state != State.ROAM);
+        }
+        if (m.equals(lastHud)) return;
+        lastHud = m;
+        CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), m);
     }
 
     private String describeRooms() {
@@ -989,6 +1024,10 @@ public final class Delve {
         if (floor == null) return;
         if (state != State.ROAM) {
             skip();
+            return;
+        }
+        if (pending != null) {
+            choose(p, pending.id(), 0);
             return;
         }
         if (!peds.isEmpty()) {
@@ -1045,6 +1084,14 @@ public final class Delve {
         c.visited = true;
         go(p, c.center);
         bossIn(p, c);
+    }
+
+    /** Dev ({@code -Pautoshot=delvepick}): opens a pick as the run would: 0 a vault's, 1 a guardian's, 2 a boon draft. */
+    public void devPick(ServerPlayer p, int kind) {
+        fragments = Math.max(fragments, 60);
+        Floor.Chamber c = floor == null ? null : floor.rooms.get(0);
+        if (kind == 2) draft(p, c, 1, () -> { });
+        else gearPick(p, c, kind == 0 ? RunLoot.Source.VAULT : RunLoot.Source.GUARDIAN, () -> { });
     }
 
     /** Dev: gives the run a boon by id. */

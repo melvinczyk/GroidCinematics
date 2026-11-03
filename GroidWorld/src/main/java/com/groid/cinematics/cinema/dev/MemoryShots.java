@@ -156,6 +156,63 @@ final class MemoryShots {
         });
     }
 
+    /** The pick screen ({@code -Pautoshot=delvepick}): a vault's three cards, a boon draft with a reroll; frames {@code pick_<n>.png}, the choices made as a player would. */
+    static void planDelvePick() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            p.getInventory().clearContent();
+            flag = false;
+            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(200);
+        for (int round = 0; round < 3; round++) {
+            final int r = round;
+            AutoShot.step((mc, p) -> {
+                check("the delve began", MemoryRealm.delve(p) != null);
+                server(p, () -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d != null) d.devPick(p, r);
+                });
+                return true;
+            });
+            AutoShot.wait(60);
+            AutoShot.step((mc, p) -> {
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, String.format("pick_%d_a.png", r), mc.getMainRenderTarget(), c -> {});
+                return true;
+            });
+            AutoShot.wait(70);
+            AutoShot.step((mc, p) -> {
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, String.format("pick_%d_b.png", r), mc.getMainRenderTarget(), c -> {});
+                GroidCinematics.LOG.info("[memory-test] pick screen open: {}", mc.screen == null ? "none" : mc.screen.getClass().getSimpleName());
+                server(p, () -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d != null) d.advance(p);                                                              // chooses the first card
+                });
+                return true;
+            });
+            AutoShot.wait(30);
+            AutoShot.step((mc, p) -> {
+                GroidCinematics.LOG.info("[memory-test] pick {} taken: screen {}, inventory {} items, {}", r, mc.screen == null ? "none" : mc.screen.getClass().getSimpleName(),
+                        p.getInventory().items.stream().filter(x -> !x.isEmpty()).count(), MemoryRealm.delve(p) == null ? "no delve" : MemoryRealm.delve(p).describe());
+                return true;
+            });
+            AutoShot.wait(30);
+        }
+        AutoShot.step((mc, p) -> {                                                                      // dev: what every curio of the pack's accessory mods says about itself (curating the delve's curios)
+            var tf = net.minecraft.world.item.TooltipFlag.Default.NORMAL;
+            for (var e : net.minecraftforge.registries.ForgeRegistries.ITEMS.getEntries()) {
+                String ns = e.getKey().location().getNamespace();
+                if (!(ns.equals("artifacts") || ns.equals("oddaccessories") || ns.equals("relics") || ns.equals("morerelics") || ns.equals("marrelics"))) continue;
+                var st = new net.minecraft.world.item.ItemStack(e.getValue());
+                var sb = new StringBuilder();
+                for (var c : st.getTooltipLines(p, tf)) sb.append(c.getString()).append(" | ");
+                GroidCinematics.LOG.info("[curio-dump] {} :: {}", e.getKey().location(), sb);
+            }
+            return true;
+        });
+    }
+
     /** A delve's boss straight away ({@code -Pautoshot=delveboss -Pdelvetheme=asterion}: the Minotaur in its arena): frames {@code dboss_<n>.png}, then the boss is
      *  ended and the run must be won. */
     static void planDelveBoss() {
