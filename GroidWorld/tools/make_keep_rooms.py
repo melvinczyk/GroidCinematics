@@ -85,7 +85,7 @@ def sculk(R, cells, y, veins=True):
 
 def goods(R, x, y, z, kind):
     """Stored goods, one stack: 'ore' (blocks of ore and metal), 'crate' (dark oak with a trapdoor lid), 'barrel'."""
-    if kind == "ore": R.set(x, y, z, R.r.choice(["raw_iron_block", "raw_gold_block", "redstone_block", "raw_copper_block", "iron_block"]))
+    if kind == "ore": R.set(x, y, z, "raw_iron_block")                                   # the keep stored its iron in blocks
     elif kind == "crate":
         R.set(x, y, z, "dark_oak_planks")
         if R.is_air(x, y + 1, z): R.set(x, y + 1, z, "dark_oak_trapdoor", half="bottom", facing="north")
@@ -178,14 +178,17 @@ def ore_store(v=0):
             pillar(R, x, z, 2, 6, lamp=(x + z) % 8 == 2)
     for z in range(1, 16): R.set(9, 1, z, "chiseled_deepslate" if z in (5, 11) else "polished_deepslate")
     for x in range(1, 18): R.set(x, 1, 8, "chiseled_deepslate" if x == 9 else "polished_deepslate")
-    bays = [(2, 2, "ore", "grate", 4), (2, 12, "barrel", "grate", 11), (14, 2, "ore", "wall", 4), (14, 12, "crate", "wall", 11),
-            (10, 2, "crate", None, 0), (6, 12, "ore", None, 0), (6, 2, "sculk", "grate", 4), (2, 9, "crate", None, 0), (14, 9, "barrel", None, 0)]
+    # each bay holds one store, stacked neatly to the back of the bay (a row of three, two high where it is ore), its front left clear
+    bays = [(2, 2, "raw_iron_block", "grate", 4), (2, 12, "barrel", "grate", 11), (14, 2, "raw_copper_block", "wall", 4), (14, 12, "crate", "wall", 11),
+            (10, 2, "crate", None, 0), (6, 12, "raw_gold_block", None, 0), (6, 2, "sculk", "grate", 4), (2, 9, "crate", None, 0), (14, 9, "barrel", None, 0)]
     for (x0, z0, kind, enclose, zf) in bays:
+        if kind == "sculk": continue
+        back = z0 if z0 < 8 else min(z0 + 2, 14)
         for x in range(x0, x0 + 3):
-            for z in range(z0, min(z0 + 3, 15)):
-                if kind == "sculk" or (x + z + v) % 4 == 0: continue
-                goods(R, x, 2, z, kind)
-                if kind in ("ore", "barrel") and (x * z + v) % 3 == 0: goods(R, x, 3, z, kind)
+            if kind in ("barrel", "crate"): goods(R, x, 2, back, kind)
+            else:
+                R.set(x, 2, back, kind)
+                if x != x0 + 1 or v == 0: R.set(x, 3, back, kind)
         if enclose:
             for x in range(x0, x0 + 3):
                 if x == x0 + 1: continue
@@ -349,6 +352,7 @@ def sentinel_forge(v=0):
     for x in range(c - 1, c + 2):
         for z in range(c - 1, c + 2): R.set(x, 3, z, "polished_deepslate")
     R.set(c, 4, c, "anvil", facing="north")
+    R.stairs(c, 3, c + 2, "north"); R.stairs(c, 3, c - 2, "south"); R.stairs(c + 2, 3, c, "west"); R.stairs(c - 2, 3, c, "east")   # steps up onto the dais
     for (x, z) in ((c - 2, c - 2), (c + 2, c - 2), (c - 2, c + 2), (c + 2, c + 2)): pillar(R, x, z, 3, 6, lamp=True)
     for side in (0, 1):                                                                             # galleries east and west on posts
         x0, x1 = (1, 4) if side == 0 else (20, 23)
@@ -357,7 +361,6 @@ def sentinel_forge(v=0):
         px = x1 if side == 0 else x0
         for z in (4, 8, 12, 16, 20): post(R, px, z, 3, 4, brackets=("north", "south"))
         for z in range(4, 21): R.set(px + (1 if side == 0 else -1), 6, z, "dark_oak_fence") if R.is_air(px + (1 if side == 0 else -1), 6, z) else None
-    R.flight(5, 21, "north", 2, 5, width=2, name="dark_oak_stairs") if False else None
     R.flight(1, 20, "north", 2, 5, width=2, name="dark_oak_stairs"); R.flight(22, 20, "north", 2, 5, width=2, name="dark_oak_stairs")
     for (x, z) in ((c, 4), (c, 20), (4, c), (20, c)): R.hang(x, 9, z, 2)
     sculk(R, [(6, 18), (7, 18), (6, 19), (17, 5), (18, 5)], 2)
@@ -830,7 +833,7 @@ ROOMS = {"scriptorium": scriptorium, "cell_row": cell_row, "ore_store": ore_stor
          "drill_yard": drill_yard, "chain_bridge": chain_bridge, "chapter_house": chapter_house, "murder_gate": murder_gate,
          "spike_hall": spike_hall, "stair_tower": stair_tower, "archive_stack": archive_stack}
 PASSAGES = {"keep_corridor", "keep_stair"}
-CHECK = {"cell_row": dict(min_reach=0.6), "sculk_vault": dict(show=("quiet",)), "sentinel_forge": dict(max_open=0.25),
+CHECK = {"cell_row": dict(min_reach=0.6, show=("flat",)), "ore_store": dict(show=("flat",)), "sculk_vault": dict(show=("quiet", "flat")), "sentinel_forge": dict(max_open=0.25),
          **{p: dict(show=("quiet", "flat"), max_open=1.0) for p in PASSAGES}}                                                          # its barred cells are floor no one reaches, by design
 
 if __name__ == "__main__":

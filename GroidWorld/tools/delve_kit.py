@@ -383,7 +383,7 @@ class Room:
         """The room as room_check sees it: (floor cells, reached cells, doorways unreached, openness)."""
         g = {p: n for p, (n, _) in self.b.items() if n.split(":")[-1] not in room_check.AIR}
         props = {p: pr for p, (n, pr) in self.b.items()}
-        w = room_check.Walk((self.sx, self.sy, self.sz), g, props)
+        w = room_check.Walk((self.sx, self.sy, self.sz), g, props, jumps=False)            # no hopping up a full block: stairs reach every level
         fl = w.floors()
         inner = {p for p in fl if 1 <= p[0] < self.sx - 1 and 1 <= p[2] < self.sz - 1 and p[1] < self.sy - 1}   # the roof's top is not floor
         starts, doors = [], []
@@ -401,7 +401,9 @@ class Room:
 
 
 PROPS = ("bookshelf", "barrel", "lectern", "carpet", "_bed", "chest", "furnace", "anvil", "grindstone", "cauldron", "crafting", "smithing",
-         "enchanting", "lantern", "candle", "pot", "skull", "head", "campfire", "brazier", "drum", "lamp", "chain", "rod", "trapdoor", "button")
+         "enchanting", "lantern", "candle", "pot", "skull", "head", "campfire", "brazier", "drum", "lamp", "chain", "rod", "trapdoor", "button",
+         "sack", "cabinet", "crate", "_table", "smoker", "bag", "bale", "hay_block", "target", "urn", "jar", "coffin", "sarcophagus", "gravestone",
+         "catalyst", "shrieker", "sensor", "bell", "cannon", "globe")
 
 
 def _region(p, inner, seen):
@@ -418,6 +420,19 @@ def chk_top(R):
     return int(os.environ.get("TOP", R.sy - 2))
 
 
+def hop_ups(R, w, seen, inner):
+    """Where a player standing on reached floor faces a full block one higher with floor on it that the room's stairs never reach: each is a
+    hop the stairs should have made (the top step must be a stair flush with the floor above). Returns [(x, y, z), ...] of the floor so reached."""
+    out = []
+    for (x, y, z) in seen:
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            lv, up = (x + dx, y, z + dz), (x + dx, y + 1, z + dz)
+            if up in seen or not w.solid(lv) or w.tall(lv) or w.low(lv) or not w.stand(up) or not w.clear((x, y, z), 3): continue
+            if any(k in R.get(*lv) for k in PROPS) or R.get(*lv).endswith("_concrete"): continue   # the top of a barrel, a chest or a spawn mark
+            if up not in out and _region(up, inner, seen) >= 3: out.append(up)                 # floor, not the top of one prop
+    return sorted(out)
+
+
 def check(R, name, min_reach=0.85, max_open=0.12, show=()):
     """A room is written only if a player can walk it: every doorway reached from the others, nearly all its floor reached (what is not is
     decoration: tops of shelves, furniture), and no big flat field. Raises otherwise, saying what failed."""
@@ -427,8 +442,10 @@ def check(R, name, min_reach=0.85, max_open=0.12, show=()):
     reach = sum(1 for p in floor if p in seen) / max(1, len(floor))
     levels = sorted(y for y, c in __import__("collections").Counter(p[1] for p in floor).items() if c >= 8)
     markers = sum(1 for n, _ in R.b.values() if n.endswith("_concrete"))
-    msg = f"{name}: {R.sx}x{R.sy}x{R.sz}, levels {levels}, reach {reach:.0%}, open {open_:.0%}, doors {len(R.doors)}, spawns {markers}"
+    hops = hop_ups(R, w, seen, inner)
+    msg = f"{name}: {R.sx}x{R.sy}x{R.sz}, levels {levels}, reach {reach:.0%}, open {open_:.0%}, doors {len(R.doors)}, spawns {markers}" + (f", HOPS {hops[:6]}" if hops else "")
     bad = []
+    if hops and "hops" not in show: bad.append(f"{len(hops)} place(s) climbed only by hopping up a full block (put a stair there, flush with the top): {hops[:8]}")
     if lost_doors: bad.append(f"doorway(s) unreachable at {lost_doors}")
     if reach < min_reach: bad.append(f"reach {reach:.0%} < {min_reach:.0%}")
     if open_ > max_open: bad.append(f"open {open_:.0%} > {max_open:.0%}")

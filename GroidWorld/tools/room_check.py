@@ -62,8 +62,10 @@ def has(name, words): return any(w in name for w in words)
 
 
 class Walk:
-    def __init__(self, size, g, props):
-        self.size, self.g, self.props = size, g, props
+    def __init__(self, size, g, props, jumps=True):
+        """{jumps}: a player may hop up onto a full block (a jump). The delve's rooms are checked without (delve_kit): every way up is a
+        stair or a slab, the top step flush with the floor it reaches, so climbing a level never needs a jump."""
+        self.size, self.g, self.props, self.jumps = size, g, props, jumps
 
     def solid(self, p):
         n = self.g.get(p)
@@ -120,7 +122,7 @@ class Walk:
                 if self.stand(level): nxt.append(level)
                 elif self.solid(level):                                                  # step up: stairs and slabs need no jump
                     up = (nx, y + 1, nz)
-                    if not self.tall(level) and self.stand(up) and (self.clear((x, y, z), 3) or self.low(level)): nxt.append(up)
+                    if not self.tall(level) and self.stand(up) and (self.low(level) or (self.jumps and self.clear((x, y, z), 3))): nxt.append(up)
                 else:
                     for dy in range(-1, -13, -1):                                       # drop
                         t = (nx, y + dy, nz)

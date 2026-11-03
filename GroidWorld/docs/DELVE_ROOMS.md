@@ -35,7 +35,9 @@ floors, rising fluids) and vertical rooms (three or more floors, ten or more blo
 **Passages** (`"kinds": ["passage"]`) are corridors, stairs and tunnels the floor builder puts between rooms: never fought in, not counted in a
 floor's size, and a passage's far end always gets a room (`Layout`).
 
-A set names its `start` room, its `guardian` (the room every floor ends in) and its `boss_room` (the last floor ends there instead). A room's
+A set names its `start` room, its `guardian` (the room every floor ends in) and its `boss_room` (the last floor ends there instead).
+`requires` lists the mods whose blocks its rooms are built of: without any of them the set is skipped (a template's unknown blocks load as
+air, so their walls and floors would be holes). Decoration from any other mod is optional: it just disappears. A room's
 `variants` are other templates of it, one drawn each time it is placed (`Floor.variants`): they must match it (size and doorways), or they are
 left out with a warning.
 
@@ -53,9 +55,12 @@ makes theirs good, and what every room here keeps to:
   of floor whose 7x7 neighbourhood is all floor at one height stays under 12% (`open` in the walk check).
 - **Levels.** Two or more floor heights joined by stairs: a loft, a gallery or catwalk over a lower floor, a sunken pit, terraces. Doorways sit on
   different levels, so a room joins levels of the floor.
-- **Walkable.** A player walks, steps up one block (or onto a stair or slab), drops down, climbs ladders or scaffolding, or jumps a one-block gap,
-  and nothing more. Every doorway reaches every other; nearly all floor is reached (what is not is the top of something, or a sealed cell).
+- **Walkable.** A player walks, climbs stairs and slabs, drops down, climbs ladders or scaffolding, or jumps a one-block gap, and nothing
+  more. Never a hop up onto a full block: every flight's top step is a stair flush with the floor it reaches (the walk check fails a room
+  where floor is reached only by hopping, and prints where). Every doorway reaches every other; nearly all floor is reached (what is not is the top of something, or a sealed cell).
 - **Hazards in the room's own terms:** lava under grates, acid in sumps, fire traps in the walls on a pulse (below), never a gap to jump.
+- **Props with intent.** Every prop is there for a reason the room's story gives (the pot over the fire, the ink barrels by the desks), never
+  a scatter of random blocks.
 - **Built by hand.** Each room is placed block by block (a cave as a drawn map of floor heights and head room), looked at from inside in
   sectioned real-texture renders and in game from its doorways, and fixed until it reads: docs/proposals/DELVE_ROOMS_V2.md has the research.
 
