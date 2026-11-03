@@ -961,11 +961,11 @@ def lift_shaft(v=0):
     if v == 0:
         for k in (1, 2): R.air(7, 6 + k, 4)
     for y in range(cy + 5, 16): R.set(7, y, 7, "chain", axis="y")
-    # the winding floor: the drum over the shaft on a beam, its gear (grindstones), a brake lever
+    # the winding floor: the drum over the shaft on a beam, its flanges of copper, a brake lever
     for x in range(4, 11): R.set(x, 16, 7, "polished_deepslate")
     for x in range(6, 9): R.set(x, 15, 7, cu("block", 2)); R.set(x, 15, 6, cu("stairs", 2), facing="south", half="top"); R.set(x, 15, 8, cu("stairs", 2), facing="north", half="top")
     R.set(7, 15, 7, cu("block", 2))
-    for (x, z) in ((3, 7), (11, 7)): R.set(x, 12, z, "grindstone", face="floor", facing="east"); R.set(x, 13, z, cu("cut", 2))
+    for (x, z) in ((3, 7), (11, 7)): R.set(x, 12, z, cu("block", 2)); R.set(x, 13, z, cu("cut", 2))                        # the drum's flanges
     R.set(12, 12, 2, "barrel", facing="up"); R.set(12, 13, 2, "barrel", facing="up"); R.set(2, 12, 12, "anvil", facing="north")
     R.set(11, 12, 12, "lever", face="floor", facing="north"); R.set(12, 12, 12, cu("block", 1))
     # the control floor: a desk of copper slabs with levers and lamps, the brake (a grindstone) by the shaft
@@ -1166,7 +1166,7 @@ def pipe_gallery(v=0):
         R.set(8, 3, 11, "air"); R.set(8, 2, 11, "water_cauldron", level="3"); R.set(8, 3, 12, cu("block", 3))
         for (x, z) in ((3, 5), (4, 5), (3, 6), (15, 13), (16, 13)): R.set(x, 2, z, "barrel", facing="up")
         R.set(3, 3, 5, "barrel", facing="up")
-    for (x, z) in ((4, 2), (12, 2), (17, 2)): R.set(x, 4, z, "grindstone", face="floor", facing="south")
+    for (x, z) in ((4, 1), (12, 1), (17, 1)): R.set(x, 4, z, "lever", face="wall", facing="south")   # the manifold's valves
     for (x, z) in ((7, 1), (8, 1)): R.set(x, 4, z, "barrel", facing="up")
     pipe(R, [(3, 4, 1), (3, 8, 1)], age=2); pipe(R, [(15, 4, 1), (15, 8, 1), (19, 8, 1)], age=2)
     hang(R, 6, 8, 7, 1); hang(R, 14, 8, 7, 1)
