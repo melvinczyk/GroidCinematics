@@ -120,7 +120,7 @@ stripped, plans, zoom) and `tools/struct_sheet.py` (a contact sheet); `tools/roo
 - In game: `./gradlew runClient -Pautoshot=keeprooms -Pkeeprooms=<id,id#1,...> [-Pdelvetheme=asterion|toxic]` (`id#n`: its variant n) places each room alone and shoots it from its
   doorway, from above, and from above after its events have run two waves (`keep_<id>_c.png`).
 
-## Editing rooms in game (`/groid memory rooms ...`)
+## Editing rooms in game (`/groid delve ...`, also `/groid memory rooms ...`)
 
 Operators only. Every room file of a set placed raw (jigsaws, markers and events as authored) in a labelled grid, edited by hand, saved back.
 
@@ -141,4 +141,4 @@ A save refuses an empty room, a missing source file, and a room whose jigsaw cou
 Rooms are placed with no neighbour updates and their scheduled ticks dropped, so they stay as authored until you touch them (a hopper's cooldown is ignored).
 Saved files spell out default block properties (`waterlogged:false`), so a saved room's file differs in bytes, not in blocks.
 
-Test it: `./gradlew runClient -Pautoshot=roomtool -Proomset=<set> -Proomname=<room>` (place, status, one edit, save, restore, clear; the log shows each answer).
+Test it: `./gradlew runClient -Pautoshot=roomtool -Proomset=<set> [-Proomname=a,b,c]`: places the set, edits three rooms (blocks on three layers, a stair state, a chest holding diamonds, a solid corner carved to air), saves, places the set again from the files, checks every edit with `execute if block|data` (`Test passed` in the log), restores the originals and clears. Verified 3 Nov 2026 on Copper (42 rooms) and Asterion (52): 18 of 18 checks each, no file left changed.

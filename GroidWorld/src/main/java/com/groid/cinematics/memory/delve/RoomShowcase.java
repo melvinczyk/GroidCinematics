@@ -536,6 +536,13 @@ public final class RoomShowcase {
         return new ArrayList<>(out);
     }
 
+    /** Where a placed room's box starts (dev tests), or null. */
+    public static BlockPos origin(String set, String label) {
+        Registry r = read(set);
+        if (r != null) for (Entry e : r.rooms) if (e.label.equals(label)) return e.pos();
+        return null;
+    }
+
     /** Room labels of a set's showcase, for tab completion. */
     public static List<String> labels(String set) {
         Registry r = read(set);

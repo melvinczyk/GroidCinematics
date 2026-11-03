@@ -44,19 +44,7 @@ public final class MemoryCommands {
                             if (!ok) c.getSource().sendFailure(Component.literal("No delve, or no such boon or curse."));
                             return ok ? 1 : 0;
                         }))))
-                .then(Commands.literal("rooms")
-                        .then(Commands.literal("place").then(set().executes(c -> RoomShowcase.place(c.getSource(), set(c), false))
-                                .then(Commands.literal("force").executes(c -> RoomShowcase.place(c.getSource(), set(c), true)))))
-                        .then(Commands.literal("status").then(set().executes(c -> RoomShowcase.status(c.getSource(), set(c)))))
-                        .then(Commands.literal("save").then(set().executes(c -> RoomShowcase.save(c.getSource(), set(c), null, false))
-                                .then(Commands.literal("force").executes(c -> RoomShowcase.save(c.getSource(), set(c), null, true)))
-                                .then(roomArg().executes(c -> RoomShowcase.save(c.getSource(), set(c), StringArgumentType.getString(c, "room"), false))
-                                        .then(Commands.literal("force").executes(c -> RoomShowcase.save(c.getSource(), set(c), StringArgumentType.getString(c, "room"), true))))))
-                        .then(Commands.literal("restore").then(set().then(roomArg().executes(c -> RoomShowcase.restore(c.getSource(), set(c), StringArgumentType.getString(c, "room"), false))
-                                .then(Commands.literal("orig").executes(c -> RoomShowcase.restore(c.getSource(), set(c), StringArgumentType.getString(c, "room"), true))))))
-                        .then(Commands.literal("goto").then(set().then(roomArg().executes(c -> RoomShowcase.go(c.getSource(), set(c), StringArgumentType.getString(c, "room"))))))
-                        .then(Commands.literal("clear").then(set().executes(c -> RoomShowcase.clear(c.getSource(), set(c), false))
-                                .then(Commands.literal("force").executes(c -> RoomShowcase.clear(c.getSource(), set(c), true))))))
+                .then(rooms("rooms"))
                 .then(Commands.literal("leave").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     if (MemoryRealm.leave(p)) return 1;
@@ -74,6 +62,28 @@ public final class MemoryCommands {
         f.accept(d);
         s.sendSuccess(() -> Component.literal(ok), false);
         return 1;
+    }
+
+    /** The room showcase commands: {@code /groid memory rooms ...} and {@code /groid delve ...}. */
+    private static LiteralArgumentBuilder<CommandSourceStack> rooms(String name) {
+        return Commands.literal(name)
+                        .then(Commands.literal("place").then(set().executes(c -> RoomShowcase.place(c.getSource(), set(c), false))
+                                .then(Commands.literal("force").executes(c -> RoomShowcase.place(c.getSource(), set(c), true)))))
+                        .then(Commands.literal("status").then(set().executes(c -> RoomShowcase.status(c.getSource(), set(c)))))
+                        .then(Commands.literal("save").then(set().executes(c -> RoomShowcase.save(c.getSource(), set(c), null, false))
+                                .then(Commands.literal("force").executes(c -> RoomShowcase.save(c.getSource(), set(c), null, true)))
+                                .then(roomArg().executes(c -> RoomShowcase.save(c.getSource(), set(c), StringArgumentType.getString(c, "room"), false))
+                                        .then(Commands.literal("force").executes(c -> RoomShowcase.save(c.getSource(), set(c), StringArgumentType.getString(c, "room"), true))))))
+                        .then(Commands.literal("restore").then(set().then(roomArg().executes(c -> RoomShowcase.restore(c.getSource(), set(c), StringArgumentType.getString(c, "room"), false))
+                                .then(Commands.literal("orig").executes(c -> RoomShowcase.restore(c.getSource(), set(c), StringArgumentType.getString(c, "room"), true))))))
+                        .then(Commands.literal("goto").then(set().then(roomArg().executes(c -> RoomShowcase.go(c.getSource(), set(c), StringArgumentType.getString(c, "room"))))))
+                        .then(Commands.literal("clear").then(set().executes(c -> RoomShowcase.clear(c.getSource(), set(c), false))
+                                .then(Commands.literal("force").executes(c -> RoomShowcase.clear(c.getSource(), set(c), true)))));
+    }
+
+    /** {@code /groid delve place|status|save|restore|goto|clear <set>}: the same room showcase, where the room editing lives. */
+    public static LiteralArgumentBuilder<CommandSourceStack> delve() {
+        return rooms("delve");
     }
 
     private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, String> set() {
