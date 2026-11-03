@@ -1178,6 +1178,72 @@
           "variants": [
             "groidcinematics:tomb/delve/sunken_barque_b"
           ]
+        },
+        {
+          "id": "great_hypogeum",
+          "template": "groidcinematics:tomb/delve/great_hypogeum",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ],
+          "variants": [
+            "groidcinematics:tomb/delve/great_hypogeum_b"
+          ]
+        },
+        {
+          "id": "embalmers_stair",
+          "template": "groidcinematics:tomb/delve/embalmers_stair",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:tomb/delve/embalmers_stair_b"
+          ]
+        },
+        {
+          "id": "scribes_archive",
+          "template": "groidcinematics:tomb/delve/scribes_archive",
+          "weight": 9,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "treasure"
+          ],
+          "variants": [
+            "groidcinematics:tomb/delve/scribes_archive_b"
+          ]
+        },
+        {
+          "id": "spear_gauntlet",
+          "template": "groidcinematics:tomb/delve/spear_gauntlet",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:tomb/delve/spear_gauntlet_b"
+          ]
+        },
+        {
+          "id": "offering_hall",
+          "template": "groidcinematics:tomb/delve/offering_hall",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "boon",
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:tomb/delve/offering_hall_b"
+          ]
         }
       ],
       "families": [
@@ -1768,6 +1834,84 @@
           "max": 2,
           "kinds": [
             "passage"
+          ]
+        },
+        {
+          "id": "barracks",
+          "template": "groidcinematics:frozen/delve/barracks",
+          "weight": 10,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:frozen/delve/barracks_b"
+          ]
+        },
+        {
+          "id": "kitchen",
+          "template": "groidcinematics:frozen/delve/kitchen",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "rest"
+          ],
+          "variants": [
+            "groidcinematics:frozen/delve/kitchen_b"
+          ]
+        },
+        {
+          "id": "torture_chamber",
+          "template": "groidcinematics:frozen/delve/torture_chamber",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:frozen/delve/torture_chamber_b"
+          ]
+        },
+        {
+          "id": "gallows_court",
+          "template": "groidcinematics:frozen/delve/gallows_court",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ],
+          "variants": [
+            "groidcinematics:frozen/delve/gallows_court_b"
+          ]
+        },
+        {
+          "id": "frozen_lake",
+          "template": "groidcinematics:frozen/delve/frozen_lake",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ],
+          "variants": [
+            "groidcinematics:frozen/delve/frozen_lake_b"
+          ]
+        },
+        {
+          "id": "watch_stair",
+          "template": "groidcinematics:frozen/delve/watch_stair",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:frozen/delve/watch_stair_b"
           ]
         }
       ],
