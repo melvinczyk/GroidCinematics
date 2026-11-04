@@ -28,6 +28,15 @@ The memory delve (`memory/delve/`) builds each floor from one room set in `data/
   docs/delve/stone_labyrinth.md. Guardian: the Pillar Sanctum. Boss room: the Throne of Duality (Fairkeeper Ouros).
 - **The Magnetic Caves** (Alex's Caves): galena caverns with the ruins of a magnet works, `tools/make_magnetic_rooms.py` (`structures/magnetic/delve`),
   docs/delve/magnetic.md. Guardian: the Field Ring. Boss room: the Magnet Foundry (the orb tier's memory boss).
+- **The Soul Sanctum** (Jaden's Nether Expansion): the mod's sanctum ported and grown to 74 rooms with rooms from five other libraries put into soul slate,
+  `tools/make_sanctum_rooms.py` (`structures/sanctum/delve`), docs/delve/sanctum.md. Guardian: the Sanctum Arena (the mod's own). Boss room: the
+  Treacherous Ring or the Nave, 105 across (the orb tier's memory boss).
+
+**Arenas** (boss rooms, guardians drawn for a set, kind `elite`): one floor, no second level and no stairs up to one. Archaion's final room
+(`archaion/ancient_keep/arena`) is the model: an open inlaid floor, the walls in buttressed bays, a great gate and a throne (docs/delve/sanctum.md).
+
+**How big a floor may be**: a floor spreads at most `Floor.REACH` (172) from its plot's centre and from 60 under to 180 over it; plots are 384 apart
+(`memory/Plots`). There is no room size limit besides that: a boss arena 105 across fits with a start room and a dozen others.
 
 Every set has an entrance, a guardian, a boss room, at least three miniboss arenas (kind `elite` first), trap rooms (traps on pulses, crumbling
 floors, rising fluids) and vertical rooms (three or more floors, ten or more blocks of climb). docs/delve/<set>.md has each set's roster.
