@@ -128,8 +128,8 @@ variants = [
  v("overgrown_colossus", "Overgrown Colossus", "Moss over Old Stone", "legendary_monsters:overgrown_colossus", "boss", "stone", ["slam", "field", "nova"],
    [ph(0.5, "Roots break the floor.", ["storm"], hazard=True, adds=2)], bar=False),
  # ---- Magnetic Caves ----
- v("polarized_revenant", "Polarized Revenant", "The Twin-Pole Knight", G + "polarized_revenant", "boss", "magnetic", ["pull", "lance", "nova"],
-   [ph(0.66, "Azure and scarlet split the room.", ["barrage"], hazard=True), ph(0.33, "The poles lock round it.", ["storm"], ward=True, every=60)]),
+ v("polarized_golem", "Polarized Golem", "The Twin-Pole Engine", G + "polarized_golem", "boss", "magnetic", ["pull", "lance", "nova"],
+   [ph(0.66, "Azure and scarlet split the room.", ["barrage"], hazard=True), ph(0.33, "The poles lock round it.", ["storm"], ward=True, every=60)], health=3.0),
  v("chesed_magnetic", "Chesed", "Storm in the Lodestone", "fdbosses:chesed", "boss", "magnetic", ["lance", "barrage", "pull"],
    [ph(0.5, "The field becomes a storm.", ["storm"], hazard=True)], bar=False, hard=True),
  v("tesla_executioner", "Tesla Executioner", "The Coil's Headsman", G + "tesla_executioner", "miniboss", "magnetic", ["pull", "charge", "lance"],
@@ -172,7 +172,7 @@ variants = [
  v("maze_minoshroomtaur", "Minoshroomtaur", "The Bull Reborn", "better_minoshroomtaur:better_minoshroomtaur", "boss", "bronze", ["charge", "slam", "nova"],
    [ph(0.5, "The maze closes in.", ["storm"], hazard=True)], bar=False),
  # ---- Sanctum (rosters only: the set's rooms are not built yet) ----
- v("soul_revenant", "Soul Revenant", "Keeper of the Candles", G + "soul_revenant", "boss", "soul", ["nova", "barrage", "lance"],
+ v("soul_gladiator", "Soul Gladiator", "Champion of the Candles", G + "soul_gladiator", "boss", "soul", ["nova", "barrage", "lance"],
    [ph(0.66, "Souls pour from the walls.", ["field"], hazard=True, adds=3), ph(0.33, "The candles ward it.", ["storm"], ward=True, every=60)]),
  v("sanctum_spiritcaller", "Spiritcaller", "Voice of the Sanctum", "illageandspillage:spiritcaller", "boss", "soul", ["pull", "field", "rite"],
    [ph(0.5, "The dead answer.", ["storm"], hazard=True)], bar=False),
@@ -216,7 +216,7 @@ rosters = {
                      "bosses": ["ancient_guardian_stone", "unbreakable_stone", "ouros_hard"], "nemeses": ["overgrown_colossus"],
                      "squads": common(["Goblin Line", "Carrier Swarm", "Kobold Raid", "Mended Dead", "Chain Snare", "Hollow Pack", "Ballista Nest", "Goblin Knight's Guard"])},
  "magnetic": {"element": "magnetic", "minibosses": ["tesla_executioner", "cave_magnetron"], "guardians": ["cave_magnetron", "tesla_executioner"],
-              "bosses": ["polarized_revenant", "chesed_magnetic"], "nemeses": ["lodestone_golem"],
+              "bosses": ["polarized_golem", "chesed_magnetic"], "nemeses": ["lodestone_golem"],
               "squads": common(["Slime Wall", "Coil Caller", "Drone Sweep", "Field-Mended", "Polar Snare", "Ferrous Swarm", "Teletor Perch", "Pole Guard"])},
  "toxic": {"element": "toxic", "minibosses": ["containment_prowler", "cave_brainiac", "toxic_tank"], "guardians": ["containment_prowler", "cave_brainiac"],
            "bosses": ["irradiated_creeper"], "nemeses": ["breached_prowler"],
@@ -227,7 +227,7 @@ rosters = {
  "asterion": {"element": "bronze", "minibosses": ["arena_gladiator", "labyrinth_berserker", "maze_beheaded"], "guardians": ["arena_gladiator"], "bosses": [],
               "nemeses": ["maze_minoshroom", "maze_minoshroomtaur"],
               "squads": common(["Goblin Line", "Acolyte's Rite", "Revenant Raid", "Shaman's Host", "Chain Snare", "Ghoul Pack", "Archer Lofts", "Knight's Guard"])},
- "sanctum": {"element": "soul", "minibosses": ["soul_executioner", "sanctum_knight"], "guardians": ["soul_executioner"], "bosses": ["soul_revenant", "sanctum_spiritcaller"],
+ "sanctum": {"element": "soul", "minibosses": ["soul_executioner", "sanctum_knight"], "guardians": ["soul_executioner"], "bosses": ["soul_gladiator", "sanctum_spiritcaller"],
              "nemeses": ["sanctum_spiritcaller"], "squads": []},
 }
 

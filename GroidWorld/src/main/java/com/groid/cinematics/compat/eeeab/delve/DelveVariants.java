@@ -2,6 +2,7 @@ package com.groid.cinematics.compat.eeeab.delve;
 
 import com.groid.cinematics.memory.delve.VariantTypes;
 import com.eeeab.eeeabsmobs.sever.entity.mob.immortal.EntityImmortalExecutioner;
+import com.eeeab.eeeabsmobs.sever.entity.mob.immortal.EntityMagicGolem;
 import net.minecraft.world.entity.EntityType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -15,6 +16,8 @@ import net.minecraftforge.registries.RegistryObject;
 public final class DelveVariants {
     public static final RegistryObject<EntityType<EntityImmortalExecutioner>> TESLA_EXECUTIONER = VariantTypes.add("tesla_executioner", "eeeabsmobs:immortal_executioner", EntityImmortalExecutioner::new, EntityImmortalExecutioner::setAttributes);
     public static final RegistryObject<EntityType<EntityImmortalExecutioner>> SOUL_EXECUTIONER = VariantTypes.add("soul_executioner", "eeeabsmobs:immortal_executioner", EntityImmortalExecutioner::new, EntityImmortalExecutioner::setAttributes);
+
+    public static final RegistryObject<EntityType<EntityMagicGolem>> POLARIZED_GOLEM = VariantTypes.add("polarized_golem", "eeeabsmobs:immortal_golem", EntityMagicGolem::new, EntityMagicGolem::setAttributes);
 
     private DelveVariants() {}
 

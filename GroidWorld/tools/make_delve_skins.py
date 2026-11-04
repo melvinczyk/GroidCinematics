@@ -21,11 +21,11 @@ SKINS = {
     "petrified_gladiator": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/koboleton/kobolediator.png", (40, 0.08), (30, 0.12), 0.95, 0.10),
     "mummified_aptrgangr": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/draugar/aptrgangr.png", (44, 0.38), (28, 0.45), 1.05, 0.15),
     "containment_prowler": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/factory/the_prowler.png", (78, 0.55), (110, 0.35), 1.0, 0.15),
-    "polarized_revenant": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/revenant_body.png", (205, 0.60), (355, 0.60), 1.0, 0.05),
-    "soul_revenant": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/revenant_body.png", (182, 0.50), (205, 0.35), 1.05, 0.08),
+    "polarized_golem": ("eeeabsmobs*.jar", "assets/eeeabsmobs/textures/entity/immortal_golem.png", (205, 0.65), (355, 0.65), 1.10, 0.05),
+    "soul_gladiator": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/koboleton/kobolediator.png", (180, 0.45), (200, 0.35), 1.05, 0.08),
     "irradiated_creeper": ("mutantmonsters*.jar", "assets/mutantmonsters/textures/entity/mutant_creeper.png", (56, 0.70), (95, 0.20), 0.95, 0.05),
-    "tesla_executioner": ("eeeabsmobs*.jar", "assets/eeeabsmobs/textures/entity/immortal_executioner.png", (205, 0.55), (225, 0.40), 1.05, 0.10),
-    "soul_executioner": ("eeeabsmobs*.jar", "assets/eeeabsmobs/textures/entity/immortal_executioner.png", (180, 0.45), (200, 0.30), 0.95, 0.10),
+    "tesla_executioner": ("eeeabsmobs*.jar", "assets/eeeabsmobs/textures/entity/immortal_executioner.png", (205, 0.75), (225, 0.60), 1.30, 0.05),
+    "soul_executioner": ("eeeabsmobs*.jar", "assets/eeeabsmobs/textures/entity/immortal_executioner.png", (170, 0.40), (185, 0.30), 1.20, 0.05),
 }
 
 

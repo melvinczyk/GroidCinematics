@@ -120,7 +120,7 @@ final class Pylon {
                 m.getNavigation().stop();
                 m.getLookControl().setLookAt(at.x, at.y + 1, at.z);
                 if ((t + s[0]) % 20 == 0) strike(m);
-            } else if (t % 20 == 0) m.getNavigation().moveTo(at.x, at.y, at.z, 1.15);
+            } else if (t % 20 == 0) walk(m);
         }
         if (t % 20 != 0 || raiders.size() >= RAIDERS) return;
         Mob best = null;
@@ -133,23 +133,31 @@ final class Pylon {
             if (m.getLastHurtByMob() == p && m.tickCount - m.getLastHurtByMobTimestamp() < 100) continue;
             double d = m.distanceToSqr(at);
             if (d >= bestD) continue;
-            Path path = m.getNavigation().createPath(pos, 1);
-            if (path == null || !path.canReach()) continue;
+            Path path = m.getNavigation().createPath(pos, 2);                                       // to beside it: the pylon itself is solid
+            if (path == null || path.getEndNode() == null || path.getEndNode().asBlockPos().distSqr(pos) > 9) continue;
             best = m;
             bestD = d;
         }
         if (best == null) return;
         raiders.put(best.getUUID(), new int[]{t % 20, Integer.MAX_VALUE, t});
+        if (Boolean.getBoolean("groidcine.fightlog")) com.groid.cinematics.GroidCinematics.LOG.info("[delve-fight] raider: {}", best.getType().getDescription().getString());
         best.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 60, 0, false, false));
         best.setTarget(null);
-        best.getNavigation().moveTo(at.x, at.y, at.z, 1.15);
+        walk(best);
         level.sendParticles(fx.telegraph(), best.getX(), best.getY() + best.getBbHeight() + 0.4, best.getZ(), 6, 0.2, 0.1, 0.2, 0.01);
+    }
+
+    /** Off to the pylon: a path to beside it (the pylon itself is solid, a path into it goes nowhere). */
+    private void walk(Mob m) {
+        Path path = m.getNavigation().createPath(pos, 2);
+        if (path != null) m.getNavigation().moveTo(path, 1.15);
     }
 
     private void strike(Mob m) {
         m.swing(InteractionHand.MAIN_HAND);
         double atk = m.getAttribute(Attributes.ATTACK_DAMAGE) == null ? 3 : m.getAttributeValue(Attributes.ATTACK_DAMAGE);
         hp -= (float) Mth.clamp(2 + atk * 0.4, 2, 7);
+        if (Boolean.getBoolean("groidcine.fightlog")) com.groid.cinematics.GroidCinematics.LOG.info("[delve-fight] pylon struck by {}: {}%", m.getType().getDescription().getString(), Mth.ceil(hp));
         hitAt = t;
         Vec3 c = Vec3.atCenterOf(pos);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.LODESTONE.defaultBlockState()), c.x, c.y + 0.3, c.z, 10, 0.3, 0.4, 0.3, 0.1);

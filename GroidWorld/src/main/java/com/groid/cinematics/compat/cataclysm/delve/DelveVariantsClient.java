@@ -2,10 +2,8 @@ package com.groid.cinematics.compat.cataclysm.delve;
 
 import com.groid.cinematics.memory.delve.VariantTypes;
 import com.github.L_Ender.cataclysm.client.render.entity.Aptrgangr_Renderer;
-import com.github.L_Ender.cataclysm.client.render.entity.Ignited_Revenant_Renderer;
 import com.github.L_Ender.cataclysm.client.render.entity.Kobolediator_Renderer;
 import com.github.L_Ender.cataclysm.client.render.entity.The_Prowler_Renderer;
-import com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.Ignited_Revenant_Entity;
 import com.github.L_Ender.cataclysm.entity.InternalAnimationMonster.Draugar.Aptrgangr_Entity;
 import com.github.L_Ender.cataclysm.entity.InternalAnimationMonster.Kobolediator_Entity;
 import com.github.L_Ender.cataclysm.entity.InternalAnimationMonster.The_Prowler_Entity;
@@ -35,16 +33,10 @@ final class DelveVariantsClient {
                 return VariantTypes.skin("containment_prowler");
             }
         });
-        e.registerEntityRenderer(DelveVariants.POLARIZED_REVENANT.get(), ctx -> new Ignited_Revenant_Renderer(ctx) {
+        e.registerEntityRenderer(DelveVariants.SOUL_GLADIATOR.get(), ctx -> new Kobolediator_Renderer(ctx) {
             @Override
-            public ResourceLocation getTextureLocation(Ignited_Revenant_Entity mob) {
-                return VariantTypes.skin("polarized_revenant");
-            }
-        });
-        e.registerEntityRenderer(DelveVariants.SOUL_REVENANT.get(), ctx -> new Ignited_Revenant_Renderer(ctx) {
-            @Override
-            public ResourceLocation getTextureLocation(Ignited_Revenant_Entity mob) {
-                return VariantTypes.skin("soul_revenant");
+            public ResourceLocation getTextureLocation(Kobolediator_Entity mob) {
+                return VariantTypes.skin("soul_gladiator");
             }
         });
     }

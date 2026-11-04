@@ -1,7 +1,6 @@
 package com.groid.cinematics.compat.cataclysm.delve;
 
 import com.groid.cinematics.memory.delve.VariantTypes;
-import com.github.L_Ender.cataclysm.entity.AnimationMonster.BossMonsters.Ignited_Revenant_Entity;
 import com.github.L_Ender.cataclysm.entity.InternalAnimationMonster.Draugar.Aptrgangr_Entity;
 import com.github.L_Ender.cataclysm.entity.InternalAnimationMonster.Kobolediator_Entity;
 import com.github.L_Ender.cataclysm.entity.InternalAnimationMonster.The_Prowler_Entity;
@@ -13,14 +12,13 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Delve boss variants built on Cataclysm's mobs (docs/delve/ENCOUNTERS.md, "Adding a variant"): each is the base's class under its own id, so it is its own
- * boss to the Groid Tags and the fight tracker. Never a Mythic (tier 5) base: no delve holds one (docs/delve/ENCOUNTERS.md). One line here, one in {@link DelveVariantsClient}, a texture and its kit in encounters.json.
+ * boss to the Groid Tags and the fight tracker. Not the Ignited Revenant: its renderer draws its own body texture, so a skin never shows. Never a Mythic (tier 5) base: no delve holds one (docs/delve/ENCOUNTERS.md). One line here, one in {@link DelveVariantsClient}, a texture and its kit in encounters.json.
  */
 public final class DelveVariants {
     public static final RegistryObject<EntityType<Kobolediator_Entity>> PETRIFIED_GLADIATOR = VariantTypes.add("petrified_gladiator", "cataclysm:kobolediator", Kobolediator_Entity::new, Kobolediator_Entity::kobolediator);
     public static final RegistryObject<EntityType<Aptrgangr_Entity>> MUMMIFIED_APTRGANGR = VariantTypes.add("mummified_aptrgangr", "cataclysm:aptrgangr", Aptrgangr_Entity::new, Aptrgangr_Entity::aptrgangr);
     public static final RegistryObject<EntityType<The_Prowler_Entity>> CONTAINMENT_PROWLER = VariantTypes.add("containment_prowler", "cataclysm:the_prowler", The_Prowler_Entity::new, The_Prowler_Entity::the_prowler);
-    public static final RegistryObject<EntityType<Ignited_Revenant_Entity>> POLARIZED_REVENANT = VariantTypes.add("polarized_revenant", "cataclysm:ignited_revenant", Ignited_Revenant_Entity::new, Ignited_Revenant_Entity::ignited_revenant);
-    public static final RegistryObject<EntityType<Ignited_Revenant_Entity>> SOUL_REVENANT = VariantTypes.add("soul_revenant", "cataclysm:ignited_revenant", Ignited_Revenant_Entity::new, Ignited_Revenant_Entity::ignited_revenant);
+    public static final RegistryObject<EntityType<Kobolediator_Entity>> SOUL_GLADIATOR = VariantTypes.add("soul_gladiator", "cataclysm:kobolediator", Kobolediator_Entity::new, Kobolediator_Entity::kobolediator);
 
     private DelveVariants() {}
 

@@ -2363,6 +2363,28 @@
    "rarity": "epic",
    "max": 1,
    "unlock": "mastery_alchemist_1"
+  },
+  {
+   "id": "pack_leader",
+   "name": "Pack Leader",
+   "family": "Mind",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "+25% when surrounded, absorb 3 each fight",
+   "fx": [
+    {
+     "t": "dmg",
+     "when": "surrounded",
+     "v": 0.25
+    },
+    {
+     "t": "proc",
+     "on": "room_start",
+     "act": "absorb",
+     "v": 3
+    }
+   ],
+   "unlock": "mastery_summoner_1"
   }
  ],
  "curses": [

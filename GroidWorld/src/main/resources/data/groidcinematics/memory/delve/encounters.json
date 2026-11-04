@@ -902,10 +902,10 @@
       "bar": false
     },
     {
-      "id": "polarized_revenant",
-      "name": "Polarized Revenant",
-      "title": "The Twin-Pole Knight",
-      "entity": "groidcinematics:polarized_revenant",
+      "id": "polarized_golem",
+      "name": "Polarized Golem",
+      "title": "The Twin-Pole Engine",
+      "entity": "groidcinematics:polarized_golem",
       "tier": "boss",
       "element": "magnetic",
       "moves": [
@@ -932,7 +932,8 @@
           "every": 60,
           "ward": true
         }
-      ]
+      ],
+      "health": 3.0
     },
     {
       "id": "chesed_magnetic",
@@ -1413,10 +1414,10 @@
       "bar": false
     },
     {
-      "id": "soul_revenant",
-      "name": "Soul Revenant",
-      "title": "Keeper of the Candles",
-      "entity": "groidcinematics:soul_revenant",
+      "id": "soul_gladiator",
+      "name": "Soul Gladiator",
+      "title": "Champion of the Candles",
+      "entity": "groidcinematics:soul_gladiator",
       "tier": "boss",
       "element": "soul",
       "moves": [
@@ -2285,7 +2286,7 @@
         "tesla_executioner"
       ],
       "bosses": [
-        "polarized_revenant",
+        "polarized_golem",
         "chesed_magnetic"
       ],
       "nemeses": [
@@ -3024,7 +3025,7 @@
         "soul_executioner"
       ],
       "bosses": [
-        "soul_revenant",
+        "soul_gladiator",
         "sanctum_spiritcaller"
       ],
       "nemeses": [

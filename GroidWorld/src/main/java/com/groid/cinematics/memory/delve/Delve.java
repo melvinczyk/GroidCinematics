@@ -92,9 +92,10 @@ public final class Delve {
     private boolean ended;
     // the roguelike layer (docs/delve/ROGUELIKE.md): the Pact, the bank toward the payout, the player's Remembrance
     private int pact;
+    private int evolveStep;
     private final Spoils spoils = new Spoils();
     {
-        spoils.bonus = () -> build.spoilsMult;
+        spoils.bonus = () -> build.spoilsMult + Rating.REWARDS * rating();
     }
     private Remembrance.Record mem = new Remembrance.Record();
     private boolean woke, secondWindUsed, bossBanked;
@@ -148,6 +149,20 @@ public final class Delve {
         build.apply(p);
     }
 
+    private int found;
+
+    /** Where the orb was found, in blocks (docs/delve/RATING.md), set before {@link #start}: it sets the foes' level and raises Fragments and rewards. */
+    public void rating(int blocks) {
+        found = blocks;
+        director.orbTier = tier;
+        director.foundBlocks = blocks;
+    }
+
+    /** The orb's rating, 0 to orbRatingMax. */
+    public int rating() {
+        return Rating.of(tier, found);
+    }
+
     /** The orb's facet, set before {@link #start}. */
     public void orb(@Nullable Facet f, String set) {
         facet = f;
@@ -174,7 +189,7 @@ public final class Delve {
         if (end == Spoils.End.WOKE) r.add("wakes", 1);
         if (end == Spoils.End.WON) {
             r.add("clears", 1);
-            r.add("clears.class." + (build.cls == null ? Classes.WARRIOR : build.cls.id()), 1);
+            r.add("clears.class." + (build.cls == null ? Classes.WARRIOR : build.cls.base()), 1);          // a variant earns its class's mastery
             r.add("clears.theme." + theme.id(), 1);
             for (int i = 0; i <= pact; i++) r.add("clears.pact." + i, 1);
             if (build.curses.size() >= 3) r.add("cursed_clears", 1);
@@ -313,6 +328,7 @@ public final class Delve {
             p.setHealth(p.getMaxHealth());
         }
         director.bonusTraits = Pact.extraTraits(pact);
+        director.pactLevel = pact;
         director.budgetMult = Pact.budgetMult(pact);
         director.guardianBonus = Pact.has(pact, 10) ? 1 : 0;
         pickBossRules();
@@ -1039,7 +1055,7 @@ public final class Delve {
      */
     private void foeIn(ServerPlayer p, Floor.Chamber c, double strength, double escort) {
         Encounters.Variant v = c.foe == null ? null : Encounters.variant(c.foe);
-        Mob m = v == null ? null : Spawner.foe(level, spots(c, 1, p.blockPosition()).get(0), v.entity(), p);
+        Mob m = v == null ? null : Spawner.foe(level, spots(c, 1, p.blockPosition()).get(0), v.entity(), p, director.mobLevel(depth()));
         if (m == null) {                                                                            // its mod is gone: a plain fight in its place
             GroidCinematics.LOG.warn("[delve] {} could not be made; {} is an elite fight", c.foe, c.piece == null ? "?" : c.piece.id());
             c.foe = null;
@@ -1130,7 +1146,7 @@ public final class Delve {
             }
         } else if (c.foe != null && Encounters.variant(c.foe) != null) {                           // the set's own boss, with its kit (docs/delve/ENCOUNTERS.md)
             Encounters.Variant v = Encounters.variant(c.foe);
-            Mob m = Spawner.foe(level, spots(c, 1, p.blockPosition()).get(0), v.entity(), p);
+            Mob m = Spawner.foe(level, spots(c, 1, p.blockPosition()).get(0), v.entity(), p, director.mobLevel(depth()));
             if (m != null) {
                 boss = m.getUUID();
                 state = State.BOSS;
@@ -1273,6 +1289,8 @@ public final class Delve {
         if (c.kind == RoomKind.GUARDIAN) {
             c.cleared = true;
             spoils.guardian();
+            ItemStack evolved = Classes.evolve(p, build.cls, evolveStep++, rnd);
+            if (!evolved.isEmpty()) say(p, "Your weapon becomes " + evolved.getHoverName().getString() + ".");
             draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.GUARDIAN, () -> routes(p, c)));
             return;
         }
@@ -1880,7 +1898,7 @@ public final class Delve {
     // ---- small things ----
 
     private float fragMult() {
-        return 1 + (float) build.frag + (facet == Facet.MERCANTILE ? 0.25f : 0);
+        return 1 + (float) build.frag + (facet == Facet.MERCANTILE ? 0.25f : 0) + (float) (Rating.FRAGMENTS * rating());
     }
 
     private void award(int n) {
@@ -2190,10 +2208,10 @@ public final class Delve {
         return devRoom(p, kind);
     }
 
-    /** Dev: the player stands on the first pedestal (the optional boss's shrine). */
+    /** Dev: the player stands on the newest pedestal (the optional boss's shrine). */
     public void devShrine(ServerPlayer p) {
         if (peds.isEmpty()) return;
-        BlockPos at = peds.get(0).pos();
+        BlockPos at = peds.get(peds.size() - 1).pos();                                              // the newest: the shrine
         p.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
     }
 

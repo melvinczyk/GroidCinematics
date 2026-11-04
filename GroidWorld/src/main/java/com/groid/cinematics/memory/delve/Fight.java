@@ -247,7 +247,8 @@ final class Fight {
     static Fight variant(ServerLevel level, Floor.Chamber c, Theme theme, Director director, int depth, boolean unquiet, RandomSource r, Host host, ServerPlayer p, Mob mob,
                          Encounters.Variant v, double strength, List<BossRule> rules, double escort) {
         Fight f = boss(level, c, theme, director, depth, unquiet, r, host, p, mob, rules, 0);
-        f.kit = new BossKit(level, c, mob, v, depth, r, f.kitHost(), p, strength);
+        boolean leveled = director.mobLevel(depth) > 0 && Levels.available();                          // Auto Leveling carries the depth: the kit adds no ramp of its own
+        f.kit = new BossKit(level, c, mob, v, depth, r, f.kitHost(), p, strength, leveled);
         if (escort > 0) {
             List<Director.Spawn> first = director.escorts(theme, depth, Director.budget(depth, unquiet) * escort, r);
             if (!first.isEmpty()) f.waves.add(first);
@@ -538,7 +539,7 @@ final class Fight {
                 continue;
             }
             it.remove();
-            Mob m = Spawner.spawn(level, in.at(), in.s(), depth, c.mutator, unquiet, p);
+            Mob m = Spawner.spawn(level, in.at(), in.s(), depth, c.mutator, unquiet, p, director.mobLevel(depth));
             if (m == null) {
                 if (in.s().leader()) leaderDown = true;                                     // the marked one could not be made: the hunt ends with its escort
                 continue;

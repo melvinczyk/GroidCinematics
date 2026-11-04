@@ -1,4 +1,4 @@
-697	
+698	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -111,6 +111,7 @@
 1	 (damage ratio kept)
 1	 (dry run)
 1	 (expect attack x 
+1	 (find them further out for more)
 1	 (healed, not in a fight)
 1	 (in another world)
 1	 (its start is the arena hall; it spreads up to 110 blocks).
@@ -307,6 +308,7 @@
 1	 blocks in 5 s)
 1	 blocks off
 3	 blocks off.
+1	 blocks out. Rating 
 1	 blocks). 'Put my stuff away' and I'll see to it.
 1	 blocks, banner every 
 7	 blocks.
@@ -786,9 +788,11 @@
 11	%
 1	% 
 1	%   
+1	% Fragments, +
 1	% hp
 1	% more
 1	% of a real hit
+1	% rewards, tougher foes
 1	%)
 1	%,.2f
 2	%,d
@@ -1145,7 +1149,7 @@
 1	-14.5 -60 0.5
 2	-48
 1	-8
-166	.
+167	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1265,7 +1269,7 @@
 1	.part
 4	.passive
 1	.pdb
-132	.png
+133	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1559,6 +1563,7 @@
 1	9x5
 26	:
 43	: 
+1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1911,6 +1916,7 @@
 1	An optional boss on floors 2 and 3.
 1	An optional boss sleeps here. Stand on the shrine to wake it.
 1	An optional boss. The doors are barred.
+1	An orb's rating goes up by one for each this share of the tier's far distance (orbFarOverworld and the like) it was found beyond it: 0.25 = every extra quarter. Rating raises the delve's Fragments (+12% each) and rewards (+8% each).
 1	Anchor 
 1	Ancient debris. Now THAT'S a find.
 2	And 
@@ -1996,6 +2002,7 @@
 1	AttributeSetter
 2	Attributes
 1	Auto Leveling
+1	Auto Leveling's 'Level increase per one block distance from spawn' in this pack's config (autoleveling-common.toml): keep them equal.
 1	Auto Leveling.zip
 1	Avoid
 1	Aw. Stop it. I'll go all bright.
@@ -2365,6 +2372,7 @@
 1	Delay
 1	Delivery.
 1	Delta
+1	Delve foes are given an Auto Leveling level: this share of the level the orb's find distance would carry (distance x delveLevelPerBlock), up with depth and Pact. 0: leave Auto Leveling alone.
 1	Depth bias
 2	Descending
 2	Detail
@@ -2652,6 +2660,7 @@
 1	Fortune smiles.
 1	Fortune turns away.
 1	Found
+1	Found 
 1	Fourth move
 1	Fraction of damage dealt to a body segment that is passed on to his
 1	Fractured Heaven — Cathedral Rupture
@@ -3893,6 +3902,7 @@
 2	MEDIUM
 1	MEND
 6	MINE
+1	MINIBOSS
 1	MISMATCH
 1	MISS
 3	MISSED
@@ -4058,6 +4068,7 @@
 10	N
 12	NAME
 1	NE
+1	NEMESIS
 1	NEVER / LOG_ONLY / OPERATORS / EVERYONE.
 1	NEVER: he stays until something kills him.
 2	NEW PERSONAL BEST  -
@@ -4656,6 +4667,7 @@
 1	Rancor Storm
 1	Rare
 1	Rare boon
+1	Rating 0 (orbs found further out rate higher)
 1	Ravager   FIRST BLOOD
 1	Re-glowing. Give me a second.
 1	Reaction
@@ -5441,6 +5453,7 @@
 1	The ground's pulling! Get out of the ring, or jump when it bursts!
 1	The guardian of the ocean is gone. Her soul was Helvar's all along.
 1	The heaviest single effect; turn off if charges cause frame drops.
+1	The highest orb rating.
 1	The horse is down! The knight's up, and he's worse on foot. Watch his feet.
 1	The host dissolves
 1	The hound is dead. The master is not.
@@ -5725,7 +5738,7 @@
 1	WAKING
 1	WALKED IN AGAIN     
 2	WANTED 
-1	WARD
+3	WARD
 1	WARDEN. Don't move. Sneak. Don't make a sound.
 1	WAYPOINT_GO/HOME
 1	WEAPONS
@@ -6089,6 +6102,7 @@
 1	Your things are about to vanish. They're %s. Run.
 1	Your things are right here
 1	Your vigor grows (+1 heart).
+1	Your weapon becomes 
 1	Yours is the better listener, then.
 1	Yours looks tired.
 11	Z
@@ -6484,6 +6498,8 @@
 1	[death] {} (maxHealth {}, armour {}, toughness {}) at {} {} {} {}: {}; blow {}; health before {}; msg '{}' [{}]; killer {}; direct {}; holding {}; attack {}
 1	[delve-fight] 
 1	[delve-fight] nest block at {}: {}
+1	[delve-fight] pylon struck by {}: {}%
+1	[delve-fight] raider: {}
 1	[delve] Apotheosis loot unavailable ({}): gear stays plain
 1	[delve] cannot read classes.json
 1	[delve] cannot read curios.json
@@ -6494,6 +6510,7 @@
 1	[delve] cannot read oaths.json
 1	[delve] cannot read remembrance.json
 1	[delve] cannot read {}
+1	[delve] could not set an Auto Leveling level ({}); levels left alone
 1	[delve] curio pool: {} items from the mods that are loaded
 1	[delve] door {} of room {} ({}) at {} is wrong ({})
 1	[delve] floor of {} rooms ({}): {} doors joined, {} sealed, {} wrong
@@ -6556,6 +6573,7 @@
 1	[memory-test] delve boss {} at {} {}
 1	[memory-test] delve light: emitters {} ceiling {} above, block light at feet {} sky {}, state {}
 1	[memory-test] delve {} {}
+1	[memory-test] lineup {} {}x{}
 1	[memory-test] minotaur at {} alive {} target {} hp {} phase {} ticking {} noai {} age {}
 1	[memory-test] nemesis slain: {}
 1	[memory-test] nemesis: {}
@@ -6572,7 +6590,8 @@
 1	[memory-test] {}
 1	[memory-test] {} a reward was paid (dummy items need Apotheosis, absent from this dev client: {})
 1	[memory-test] {} {}
-2	[memory-test] {} {}: {}
+3	[memory-test] {} {}: {}
+1	[memory-test] {}: {}
 1	[memory-test] {}; reactions {} -> {}
 1	[memory] cannot read {}
 1	[memory] cannot read {}'s journal; kept at {}
@@ -6647,7 +6666,7 @@
 1	\\"minecraft:overworld\\". An empty list allows any dimension.
 1	\\"somemod:true_ender_dragon\\". Always used, even when
 1	\\"twilightforest:naga\\":[{\\"time\\":\\"
-1	\\\\*
+2	\\\\*
 3	\\\\.
 1	\\\\.$
 1	\\\\.\\\\d{8}-\\\\d{6}\\\\.nbt
@@ -6796,7 +6815,7 @@
 1	_1_found
 1	_1_front.png
 1	_1_rise.png
-1	_2
+2	_2
 3	_2.png
 1	_2_back.png
 1	_2_fighting
@@ -7346,7 +7365,7 @@
 1	appear
 1	apple
 1	apply
-2	applyAttributeBonuses
+3	applyAttributeBonuses
 1	applyEntityWeaponHit
 1	appreciate (?:it|you|that|everything|all)
 1	appreciate it
@@ -8513,8 +8532,7 @@
 4	cataclysm:ignis_earthquake
 1	cataclysm:ignis_hurt
 1	cataclysm:ignis_shield_break
-2	cataclysm:ignited_revenant
-1	cataclysm:kobolediator
+2	cataclysm:kobolediator
 1	cataclysm:laser_gatling|cataclysm:the_incinerator|minecraft:end_rod
 1	cataclysm:leviathan_defeat
 1	cataclysm:leviathan_hurt
@@ -9108,7 +9126,7 @@
 1	cure me
 1	curing
 3	curio
-7	curios
+8	curios
 1	curios replace feet 0 @s with cataclysm:sturdy_boots
 1	curios replace hands 0 @s with cataclysm:blazing_grips
 6	curse
@@ -9184,7 +9202,7 @@
 4	danger
 1	daripher.autoleveling.config.Config
 1	daripher.autoleveling.data.EntitiesLevelingSettingsReloader
-4	daripher.autoleveling.event.MobsLevelingEvents
+6	daripher.autoleveling.event.MobsLevelingEvents
 4	dark
 2	dark in here
 1	dark_crystal
@@ -9297,6 +9315,7 @@
 1	defeat_nl
 2	defeated
 3	defence
+1	defend
 1	defense
 2	delete
 1	delete spot
@@ -9316,6 +9335,8 @@
 1	delve:kit:speed
 1	delve:mob:
 1	delveChance
+1	delveLevelPerBlock
+1	delveLevelShare
 1	delve_%02d.png
 1	delve_anchored
 1	delve_elite
@@ -9328,6 +9349,7 @@
 3	delveboss
 3	delvedoors
 3	delvefight
+3	delvefoes
 3	delvepick
 1	delver
 3	delveverbs
@@ -9780,6 +9802,7 @@
 2	eeeabsmobs:immortal
 1	eeeabsmobs:immortal_archer
 2	eeeabsmobs:immortal_executioner
+1	eeeabsmobs:immortal_golem
 1	eeeabsmobs:immortal_knight
 1	eeeabsmobs:immortal_mage
 1	eeeabsmobs:immortal_warrior
@@ -10049,7 +10072,7 @@
 1	envoy_end.png
 3	envoy_r
 1	envoy_test
-7	epic
+8	epic
 1	epic_material
 2	epoch
 2	equip
@@ -10085,6 +10108,7 @@
 1	everything is going wrong for me
 1	everything you brought
 1	evoker
+1	evolve
 2	evolved_charge_complete
 2	evolved_roar
 1	exactly
@@ -10454,6 +10478,9 @@
 2	focus
 6	foe
 1	foe:
+1	foes_%s_%d.png
+3	foes_lineup
+1	foes_lineup_
 3	follow
 1	follow me
 1	followin
@@ -11237,6 +11264,7 @@
 1	groid_delve_mark
 1	groid_facet
 1	groid_facet_set
+1	groid_found
 2	groid_goal
 1	groid_hand_hardness
 1	groid_helvar_camps
@@ -11276,7 +11304,7 @@
 5	groidcine.debug
 1	groidcine.delvesteps
 1	groidcine.delvetheme
-3	groidcine.fightlog
+6	groidcine.fightlog
 1	groidcine.keeprooms
 1	groidcine.noghost
 1	groidcine.reflit
@@ -13388,7 +13416,7 @@
 1	massive w
 2	master
 3	mastery
-2	mastery_
+3	mastery_
 1	mat.
 3	mate
 2	material
@@ -13798,7 +13826,7 @@
 1	mini bosses
 1	mini-boss
 2	mini-bosses
-4	miniboss
+5	miniboss
 11	minibosses
 1	minoshroom
 2	minotaur
@@ -14545,6 +14573,8 @@
 1	orbFarEnd
 1	orbFarNether
 1	orbFarOverworld
+1	orbRatingMax
+1	orbRatingStep
 1	orbUnquietChance
 1	orb_loot
 1	organ eyes
@@ -14718,7 +14748,7 @@
 2	papon
 2	papons
 1	paradox
-2	parent
+4	parent
 2	park
 1	parryTicks
 2	participants
@@ -14926,7 +14956,7 @@
 2	poisoned
 1	poisonous_potato
 3	poke
-2	polarized_revenant
+2	polarized_golem
 1	polished_mazesteel
 1	polished_mazesteel_slab
 1	polished_mazesteel_stairs
@@ -15136,7 +15166,7 @@
 2	rappidCutActive
 1	rappidCutFieldActive
 2	rappidCutTimer
-7	rare
+8	rare
 1	rare_material
 1	rarely
 17	rarity
@@ -15804,7 +15834,7 @@
 1	setHealth
 1	setInterOpNumThreads
 1	setIntraOpNumThreads
-1	setLevel
+2	setLevel
 2	setOwner
 1	setOwnerEntity
 1	setSecondPhase
@@ -15932,6 +15962,7 @@
 2	shownNight
 1	shred
 1	shriek
+2	shrine
 1	shroomlight
 1	shrugged off, health set by hand
 1	shul ker
@@ -16265,11 +16296,11 @@
 2	soul_explosion
 2	soul_explosion_red
 1	soul_fx
+2	soul_gladiator
 4	soul_great_sword
 2	soul_hound
 1	soul_lamp
 1	soul_lantern
-2	soul_revenant
 7	soul_rider
 5	soul_rider_knight
 2	soul_sand
@@ -16465,6 +16496,7 @@
 1	stick3
 1	sticks
 2	still
+1	still in the delve or home
 2	stock me up
 27	stomp
 1	stomp ring (TremorAttacks, x power 1-1.6)
@@ -17144,7 +17176,7 @@
 1	the closed eye
 1	the cold
 1	the day I knew you were my favourite
-6	the delve began
+7	the delve began
 1	the delve is still running or has been won (player in realm or home)
 1	the delve still runs after the staged fights
 1	the detection above misses, for example
@@ -17680,7 +17712,7 @@
 1	tropical_fish
 4	trotting_wagons
 1	trouble
-15	true
+16	true
 1	true_ending:music.dragon_defeat
 1	truebody
 1	trunk

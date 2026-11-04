@@ -49,11 +49,11 @@ data. In a hard run a tier 4 option is drawn three times in five when the pool h
 | Tomb | **Mummified Aptrgangr**, Kobolediator, Wadjet, Skeletosaurus | Mummified Aptrgangr, Kobolediator | Dune Sentinel, Cursed Pharaoh | Sand-Cursed Husk | Sirok |
 | Copper | Executioner, Prowler, Immortal Golem | Golem, Executioner | Relic Annihilator | Relic Earthshaker | none |
 | Stone Labyrinth | **Petrified Gladiator**, Garhold, Stone-Skinned Giant | Gladiator, Giant | Ancient Guardian, The Unbreakable | Overgrown Colossus | Fairkeeper Ouros |
-| Magnetic | **Tesla Executioner**, Magnetron | Magnetron, Tesla Executioner | **Polarized Revenant** | Lodestone Golem | Chesed |
+| Magnetic | **Tesla Executioner**, Magnetron | Magnetron, Tesla Executioner | **Polarized Golem** | Lodestone Golem | Chesed |
 | Toxic | **Containment Prowler**, Brainiac, Hazmat Brute | Prowler, Brainiac | **Irradiated Mutant Creeper** | Breached Prowler | none (Tremorzilla does not fit indoors) |
 | Ancient Keep | Deepslate Sentinel, Forsaken, Withered Abomination | Sentinel | (Last of Deepslate) | The Keep's Warden | Twisted Warden (optional boss) |
 | Asterion | Kobolediator, Ignited Berserker, Beheaded Knight | Kobolediator | (the Minotaur) | Minoshroom, Minoshroomtaur | none |
-| Sanctum (rosters only) | **Soul Executioner**, Resurrected Knight | Soul Executioner | **Soul Revenant**, Spiritcaller | Spiritcaller | none |
+| Sanctum (rosters only) | **Soul Executioner**, Resurrected Knight | Soul Executioner | **Soul Gladiator**, Spiritcaller | Spiritcaller | none |
 
 Bold: a variant type of our own (its own id and skin, below).
 
@@ -72,8 +72,8 @@ the website (add it to a tier tag for it to be tracked), and the base's own scen
 | petrified_gladiator | cataclysm:kobolediator | Stone Labyrinth |
 | mummified_aptrgangr | cataclysm:aptrgangr | Tomb |
 | containment_prowler | cataclysm:the_prowler | Toxic |
-| polarized_revenant | cataclysm:ignited_revenant | Magnetic |
-| soul_revenant | cataclysm:ignited_revenant | Sanctum |
+| polarized_golem | eeeabsmobs:immortal_golem | Magnetic |
+| soul_gladiator | cataclysm:kobolediator | Sanctum |
 | tesla_executioner | eeeabsmobs:immortal_executioner | Magnetic |
 | soul_executioner | eeeabsmobs:immortal_executioner | Sanctum |
 | irradiated_creeper | mutantmonsters:mutant_creeper | Toxic |

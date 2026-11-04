@@ -58,6 +58,7 @@ public final class MemoryRealm {
         Labyrinth lab;
         com.groid.cinematics.memory.delve.Delve delve;
         long endAt = -1;
+        int found;                                                      // blocks from the origin the orb was found (its rating)
         int pact;                                                       // the delve's Pact, from the orb
         boolean woke;                                                   // the delve was left at a Wake pedestal
         int gone;                                                       // ticks the boss has been missing or dead
@@ -148,6 +149,8 @@ public final class MemoryRealm {
             if (what == Kind.DELVE) {
                 run.delve = new com.groid.cinematics.memory.delve.Delve(mem, o, tier, unquiet, p.getRandom(), p.getUUID());
                 run.pact = pact;
+                run.found = orb.isEmpty() ? 0 : com.groid.cinematics.memory.delve.Rating.found(orb);
+                run.delve.rating(run.found);
                 run.delve.pact(pact);
                 run.delve.orb(facet, orb.isEmpty() ? "" : com.groid.cinematics.memory.delve.Facet.set(orb));
                 Kit.give(p);
@@ -268,7 +271,7 @@ public final class MemoryRealm {
             payout.addAll(MemoryData.gems(run.tier, MemoryData.gemCount(paid) + run.delve.gemsOwed(), false, p.getRandom()));
             if (end == com.groid.cinematics.memory.delve.Spoils.End.WON) payout.addAll(MemoryData.gems(run.tier, 1, true, p.getRandom()));   // the boss's cache: a step up
         }
-        if (end == com.groid.cinematics.memory.delve.Spoils.End.WON && p.getRandom().nextDouble() < MemoryData.orbBack(run.pact)) payout.add(Orbs.roll(run.tier, p.getRandom()));
+        if (end == com.groid.cinematics.memory.delve.Spoils.End.WON && p.getRandom().nextDouble() < MemoryData.orbBack(run.pact)) payout.add(Orbs.roll(run.tier, p.getRandom(), run.found));
         List<String> itemLines = new ArrayList<>();
         for (ItemStack s : payout) {
             itemLines.add(s.save(new CompoundTag()).toString());
