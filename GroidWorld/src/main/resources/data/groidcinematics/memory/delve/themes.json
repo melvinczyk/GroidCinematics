@@ -4608,6 +4608,796 @@
         "alexscaves:magnetron",
         "alexscaves:boundroid"
       ]
+    },
+    {
+      "id": "sanctum",
+      "name": "The Soul Sanctum",
+      "requires": [
+        "netherexp"
+      ],
+      "start": "sanctum_gate",
+      "guardian": "sanctum_arena",
+      "boss_room": "treacherous_ring",
+      "size": 9,
+      "seal": "netherexp:soul_slate_bricks",
+      "bars": "minecraft:iron_bars",
+      "families": [
+        {
+          "entity": "minecraft:skeleton",
+          "role": "ranged",
+          "cost": 2,
+          "min": 0,
+          "weight": 10
+        },
+        {
+          "entity": "netherexp:ecto_slab",
+          "role": "melee",
+          "cost": 3,
+          "min": 0,
+          "weight": 8
+        },
+        {
+          "entity": "netherexp:vessel",
+          "role": "ranged",
+          "cost": 4,
+          "min": 0,
+          "weight": 8
+        },
+        {
+          "entity": "netherexp:warphopper",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "minecraft:wither_skeleton",
+          "role": "melee",
+          "cost": 4,
+          "min": 1,
+          "weight": 6
+        },
+        {
+          "entity": "netherexp:banshee",
+          "role": "flyer",
+          "cost": 4,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "netherexp:apparition",
+          "role": "support",
+          "cost": 5,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "netherexp:stampede",
+          "role": "brute",
+          "cost": 7,
+          "min": 2,
+          "weight": 3
+        }
+      ],
+      "elites": [
+        "netherexp:stampede",
+        "netherexp:apparition",
+        "minecraft:wither_skeleton"
+      ],
+      "rooms": [
+        {
+          "id": "sanctum_gate",
+          "template": "groidcinematics:sanctum/delve/sanctum_gate",
+          "weight": 0,
+          "max": 0
+        },
+        {
+          "id": "sanctum_arena",
+          "template": "groidcinematics:sanctum/delve/sanctum_arena",
+          "weight": 0,
+          "max": 0
+        },
+        {
+          "id": "treacherous_ring",
+          "template": "groidcinematics:sanctum/delve/boss_arena",
+          "weight": 0,
+          "max": 0,
+          "variants": [
+            "groidcinematics:sanctum/delve/boss_arena_b"
+          ]
+        },
+        {
+          "id": "ossified_colosseum",
+          "template": "groidcinematics:sanctum/delve/ossified_colosseum",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat",
+            "miniboss",
+            "nemesis"
+          ]
+        },
+        {
+          "id": "ectoplasm_cistern",
+          "template": "groidcinematics:sanctum/delve/ectoplasm_cistern",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat",
+            "miniboss",
+            "nemesis"
+          ]
+        },
+        {
+          "id": "gargoyle_court",
+          "template": "groidcinematics:sanctum/delve/gargoyle_court",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat",
+            "miniboss",
+            "nemesis"
+          ]
+        },
+        {
+          "id": "bland_court",
+          "template": "groidcinematics:sanctum/delve/bland_court",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat",
+            "miniboss",
+            "nemesis"
+          ],
+          "variants": [
+            "groidcinematics:sanctum/delve/bland_court_b"
+          ]
+        },
+        {
+          "id": "burning_bland",
+          "template": "groidcinematics:sanctum/delve/burning_bland",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat",
+            "miniboss",
+            "nemesis"
+          ]
+        },
+        {
+          "id": "wart_cloister",
+          "template": "groidcinematics:sanctum/delve/wart_cloister",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat",
+            "miniboss",
+            "nemesis"
+          ]
+        },
+        {
+          "id": "pyramid_court",
+          "template": "groidcinematics:sanctum/delve/pyramid_court",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ],
+          "variants": [
+            "groidcinematics:sanctum/delve/pyramid_court_b"
+          ]
+        },
+        {
+          "id": "sinkhole_court",
+          "template": "groidcinematics:sanctum/delve/sinkhole_court",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ],
+          "variants": [
+            "groidcinematics:sanctum/delve/sinkhole_court_b"
+          ]
+        },
+        {
+          "id": "burning_pyramid",
+          "template": "groidcinematics:sanctum/delve/burning_pyramid",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "burning_sinkhole",
+          "template": "groidcinematics:sanctum/delve/burning_sinkhole",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "arena_undercroft",
+          "template": "groidcinematics:sanctum/delve/arena_undercroft",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "sunken_undercroft",
+          "template": "groidcinematics:sanctum/delve/sunken_undercroft",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "church",
+          "template": "groidcinematics:sanctum/delve/church",
+          "weight": 3,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "chapel",
+          "template": "groidcinematics:sanctum/delve/chapel",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "boon",
+            "rest"
+          ]
+        },
+        {
+          "id": "street_cross",
+          "template": "groidcinematics:sanctum/delve/street_cross",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "street_straight",
+          "template": "groidcinematics:sanctum/delve/street_straight",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "street_turn",
+          "template": "groidcinematics:sanctum/delve/street_turn",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "long_street",
+          "template": "groidcinematics:sanctum/delve/long_street",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "sanctum_quarter",
+          "template": "groidcinematics:sanctum/delve/sanctum_quarter",
+          "weight": 3,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "wart_room",
+          "template": "groidcinematics:sanctum/delve/wart_room",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "breaker_room",
+          "template": "groidcinematics:sanctum/delve/breaker_room",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "treasure"
+          ]
+        },
+        {
+          "id": "brazier_stair",
+          "template": "groidcinematics:sanctum/delve/brazier_stair",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "brazier_window",
+          "template": "groidcinematics:sanctum/delve/brazier_window",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "brazier_cellar",
+          "template": "groidcinematics:sanctum/delve/brazier_cellar",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "brazier_vault",
+          "template": "groidcinematics:sanctum/delve/brazier_vault",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "treasure"
+          ]
+        },
+        {
+          "id": "brazier_hideout",
+          "template": "groidcinematics:sanctum/delve/brazier_hideout",
+          "weight": 3,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "rest"
+          ]
+        },
+        {
+          "id": "ossuary_cross",
+          "template": "groidcinematics:sanctum/delve/ossuary_cross",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "well_of_souls",
+          "template": "groidcinematics:sanctum/delve/well_of_souls",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "gargoyle_gallery",
+          "template": "groidcinematics:sanctum/delve/gargoyle_gallery",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "cipher_archive",
+          "template": "groidcinematics:sanctum/delve/cipher_archive",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "boon"
+          ]
+        },
+        {
+          "id": "soul_forge",
+          "template": "groidcinematics:sanctum/delve/soul_forge",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "brazier_bastion",
+          "template": "groidcinematics:sanctum/delve/brazier_bastion",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "anchor_shrine",
+          "template": "groidcinematics:sanctum/delve/anchor_shrine",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "boon",
+            "curse",
+            "rest"
+          ]
+        },
+        {
+          "id": "reliquary",
+          "template": "groidcinematics:sanctum/delve/reliquary",
+          "weight": 3,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "boon"
+          ]
+        },
+        {
+          "id": "pillared_crypt",
+          "template": "groidcinematics:sanctum/delve/pillared_crypt",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "tomb_hall",
+          "template": "groidcinematics:sanctum/delve/tomb_hall",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "relic_store",
+          "template": "groidcinematics:sanctum/delve/relic_store",
+          "weight": 3,
+          "max": 1,
+          "kinds": [
+            "treasure"
+          ]
+        },
+        {
+          "id": "soul_brewery",
+          "template": "groidcinematics:sanctum/delve/soul_brewery",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "curse"
+          ]
+        },
+        {
+          "id": "warren",
+          "template": "groidcinematics:sanctum/delve/warren",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "dormitory",
+          "template": "groidcinematics:sanctum/delve/dormitory",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "refectory",
+          "template": "groidcinematics:sanctum/delve/refectory",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "soul_citadel",
+          "template": "groidcinematics:sanctum/delve/soul_citadel",
+          "weight": 2,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "ossuary_spire",
+          "template": "groidcinematics:sanctum/delve/ossuary_spire",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "broken_spire",
+          "template": "groidcinematics:sanctum/delve/broken_spire",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "drowned_temple",
+          "template": "groidcinematics:sanctum/delve/drowned_temple",
+          "weight": 3,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "hollow_basilica",
+          "template": "groidcinematics:sanctum/delve/hollow_basilica",
+          "weight": 2,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "tiered_hall",
+          "template": "groidcinematics:sanctum/delve/tiered_hall",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "shaft_of_echoes",
+          "template": "groidcinematics:sanctum/delve/shaft_of_echoes",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "slate_cavern",
+          "template": "groidcinematics:sanctum/delve/slate_cavern",
+          "weight": 2,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "ring_of_ash",
+          "template": "groidcinematics:sanctum/delve/ring_of_ash",
+          "weight": 3,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "terrace_court",
+          "template": "groidcinematics:sanctum/delve/terrace_court",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "soul_tower",
+          "template": "groidcinematics:sanctum/delve/soul_tower",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "echo_well",
+          "template": "groidcinematics:sanctum/delve/echo_well",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "crossroads_hall",
+          "template": "groidcinematics:sanctum/delve/crossroads_hall",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "stepped_gallery",
+          "template": "groidcinematics:sanctum/delve/stepped_gallery",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "long_gallery",
+          "template": "groidcinematics:sanctum/delve/long_gallery",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "ectoplasm_court",
+          "template": "groidcinematics:sanctum/delve/ectoplasm_court",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "colonnade",
+          "template": "groidcinematics:sanctum/delve/colonnade",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "long_crypt",
+          "template": "groidcinematics:sanctum/delve/long_crypt",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "furnace_hall",
+          "template": "groidcinematics:sanctum/delve/furnace_hall",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "triple_crossing",
+          "template": "groidcinematics:sanctum/delve/triple_crossing",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "fungal_mine",
+          "template": "groidcinematics:sanctum/delve/fungal_mine",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "rampart",
+          "template": "groidcinematics:sanctum/delve/rampart",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "hanging_cell",
+          "template": "groidcinematics:sanctum/delve/hanging_cell",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "cell_block",
+          "template": "groidcinematics:sanctum/delve/cell_block",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "infirmary",
+          "template": "groidcinematics:sanctum/delve/infirmary",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "rest"
+          ]
+        },
+        {
+          "id": "bone_throne",
+          "template": "groidcinematics:sanctum/delve/bone_throne",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "crypt_tunnel",
+          "template": "groidcinematics:sanctum/delve/crypt_tunnel",
+          "weight": 8,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "crypt_turn",
+          "template": "groidcinematics:sanctum/delve/crypt_turn",
+          "weight": 8,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "crypt_cross",
+          "template": "groidcinematics:sanctum/delve/crypt_cross",
+          "weight": 5,
+          "max": 2,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "crypt_stair",
+          "template": "groidcinematics:sanctum/delve/crypt_stair",
+          "weight": 5,
+          "max": 2,
+          "kinds": [
+            "passage"
+          ]
+        }
+      ]
     }
   ]
 }

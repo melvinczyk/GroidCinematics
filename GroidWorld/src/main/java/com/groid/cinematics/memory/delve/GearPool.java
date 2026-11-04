@@ -64,6 +64,27 @@ public final class GearPool {
         }
     }
 
+    /** The tier of the pool item {@code id} (a namespaced item id), or -1 when it is not in the pool. */
+    public static int tierOf(String id) {
+        Entry e = entry(id);
+        return e == null ? -1 : e.tier;
+    }
+
+    /** "melee", "ranged" or "armor" for the pool item {@code id}, "" when it is not in the pool. */
+    public static String kindOf(String id) {
+        Entry e = entry(id);
+        return e == null ? "" : e.kind;
+    }
+
+    @Nullable
+    private static Entry entry(String id) {
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Item it = rl == null ? null : ForgeRegistries.ITEMS.getValue(rl);
+        if (it == null) return null;
+        for (Entry e : all()) if (e.item == it) return e;
+        return null;
+    }
+
     /** A random item of {@code kind} ("melee", "ranged", "armor") at {@code tier} or the nearest tier that has one; empty if the pool has none. */
     public static ItemStack roll(String kind, int tier, RandomSource r) {
         for (int d = 0; d < 4; d++)

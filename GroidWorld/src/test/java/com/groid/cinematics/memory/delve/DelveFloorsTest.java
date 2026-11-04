@@ -71,7 +71,7 @@ class DelveFloorsTest {
     void everySetLaysOutFloorsAPlayerCanWalk() throws IOException {
         JsonObject root = JsonParser.parseReader(new InputStreamReader(res("/data/groidcinematics/memory/delve/themes.json"), StandardCharsets.UTF_8)).getAsJsonObject();
         BlockPos o = new BlockPos(0, 64, 0);
-        BoundingBox bounds = new BoundingBox(-118, 24, -118, 118, 164, 118);
+        BoundingBox bounds = new BoundingBox(-Floor.REACH, 64 - Floor.BELOW, -Floor.REACH, Floor.REACH, 64 + Floor.ABOVE, Floor.REACH);      // as Floor.build
         for (JsonElement te : root.getAsJsonArray("themes")) {
             JsonObject t = te.getAsJsonObject();
             String set = t.get("id").getAsString(), start = t.get("start").getAsString(), guardian = t.get("guardian").getAsString();

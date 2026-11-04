@@ -42,6 +42,9 @@ public final class Remembrance extends SavedData {
         public final Set<String> found = new LinkedHashSet<>();
         public final List<String> history = new ArrayList<>();
         public String cls = Classes.WARRIOR;
+        /** The weapons ever taken in a run (the armory) and the signature weapon chosen per class (docs/delve/BRANCHES.md). */
+        public final Set<String> armory = new LinkedHashSet<>();
+        public final Map<String, String> sig = new HashMap<>();
         public static final int HISTORY = 12;
 
         public void log(String line) {
@@ -115,6 +118,12 @@ public final class Remembrance extends SavedData {
             for (String s : history) h.add(StringTag.valueOf(s));
             t.put("history", h);
             t.putString("cls", cls);
+            ListTag ar = new ListTag();
+            for (String s : armory) ar.add(StringTag.valueOf(s));
+            t.put("armory", ar);
+            CompoundTag sg = new CompoundTag();
+            sig.forEach(sg::putString);
+            t.put("sig", sg);
             t.putString("oath", oath);
             ListTag dd = new ListTag();
             for (String s : deeds) dd.add(StringTag.valueOf(s));
@@ -137,6 +146,9 @@ public final class Remembrance extends SavedData {
             for (Tag s : t.getList("found", Tag.TAG_STRING)) r.found.add(s.getAsString());
             for (Tag s : t.getList("history", Tag.TAG_STRING)) r.history.add(s.getAsString());
             if (t.contains("cls")) r.cls = t.getString("cls");
+            for (Tag s : t.getList("armory", Tag.TAG_STRING)) r.armory.add(s.getAsString());
+            CompoundTag sg = t.getCompound("sig");
+            for (String k : sg.getAllKeys()) r.sig.put(k, sg.getString(k));
             r.oath = t.getString("oath");
             for (Tag s : t.getList("deeds", Tag.TAG_STRING)) r.deeds.add(s.getAsString());
             CompoundTag cn = t.getCompound("counts");

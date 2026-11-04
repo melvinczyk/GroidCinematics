@@ -75,7 +75,7 @@ public final class DelveItems {
             case "archaion", "magnetic" -> "iron";
             case "frozen" -> "ice";
             case "stone_labyrinth" -> "stone";
-            case "toxic" -> "fire";
+            case "toxic", "sanctum" -> "fire";
             default -> "wood";
         };
         return stack("delve_key_" + k);

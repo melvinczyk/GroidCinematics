@@ -1,5 +1,5 @@
 {
- "_comment": "Delve classes (docs/delve/CURSES.md, KITS.md): kit = armour slots, offhand, items (the first is the signature weapon), curios (real accessories worn from the start, their tags feed synergies); evolve = the signature weapon's next forms, one per guardian slain; parent = a variant of that class, open once mastery II of the parent is earned (mastery_<parent>_2); mastery = extra passive from mastery II. Items not installed are skipped.",
+ "_comment": "Delve classes (docs/delve/CURSES.md, KITS.md): kit = armour slots, offhand, items (the first is the signature weapon), curios (real accessories worn from the start, their tags feed synergies); evolve = the signature weapon's next forms, one per guardian slain; parent = a variant of that class, open once mastery II of the parent is earned (mastery_<parent>_2); mastery = extra passive from mastery II. Items not installed are skipped. branches (base classes only; variants share their class's): two more weapon paths beside the class's own evolve. The first guardian asks which path; the second branch needs trial I of the class.",
  "classes": [
   {
    "id": "warrior",
@@ -45,6 +45,22 @@
      "attr": "minecraft:generic.max_health",
      "op": "add",
      "v": 2.0
+    }
+   ],
+   "branches": [
+    {
+     "name": "Katana",
+     "evolve": [
+      "simplyswords:diamond_katana",
+      "simplyswords:runic_katana"
+     ]
+    },
+    {
+     "name": "Warhammer",
+     "evolve": [
+      "legendary_monsters:sharp_battle_axe",
+      "cataclysm:the_annihilator"
+     ]
     }
    ]
   },
@@ -172,6 +188,22 @@
      "when": "far",
      "v": 0.15
     }
+   ],
+   "branches": [
+    {
+     "name": "Frost bow",
+     "evolve": [
+      "twilightforest:ice_bow",
+      "alexscaves:dreadbow"
+     ]
+    },
+    {
+     "name": "Echo bow",
+     "evolve": [
+      "simplybows:echo_bow/echo_bow",
+      "dungeonnowloading:vertex_bow"
+     ]
+    }
    ]
   },
   {
@@ -298,6 +330,22 @@
      "t": "lifesteal",
      "v": 0.02
     }
+   ],
+   "branches": [
+    {
+     "name": "Moonlight axe",
+     "evolve": [
+      "minecraft:golden_axe",
+      "epicpaladins:moonlight_axe"
+     ]
+    },
+    {
+     "name": "Brimsteel axe",
+     "evolve": [
+      "aether:skyroot_axe",
+      "blazegear:nethersteel_axe"
+     ]
+    }
    ]
   },
   {
@@ -423,6 +471,22 @@
      "t": "crit",
      "chance": 0.05,
      "v": 1.8
+    }
+   ],
+   "branches": [
+    {
+     "name": "Katana",
+     "evolve": [
+      "simplyswords:netherite_katana",
+      "simplyswords:runic_katana"
+     ]
+    },
+    {
+     "name": "Warglaive",
+     "evolve": [
+      "simplyswords:diamond_warglaive",
+      "simplyswords:runic_warglaive"
+     ]
     }
    ]
   },
@@ -562,6 +626,22 @@
      "when": "burning",
      "v": 0.15
     }
+   ],
+   "branches": [
+    {
+     "name": "Sunfire",
+     "evolve": [
+      "aether:flaming_sword",
+      "simplyswords:sunfire"
+     ]
+    },
+    {
+     "name": "Immolator",
+     "evolve": [
+      "blazegear:brimsteel_sword",
+      "cataclysm:the_immolator"
+     ]
+    }
    ]
   },
   {
@@ -695,6 +775,22 @@
     {
      "t": "taken_mult",
      "v": -0.08
+    }
+   ],
+   "branches": [
+    {
+     "name": "Gauntlet",
+     "evolve": [
+      "mutantmore:hoglance",
+      "cataclysm:gauntlet_of_maelstrom"
+     ]
+    },
+    {
+     "name": "Halberd",
+     "evolve": [
+      "legendary_monsters:golden_halbert",
+      "simplyswords:netherite_halberd"
+     ]
     }
    ]
   },
@@ -830,6 +926,22 @@
      "v": 1,
      "chance": 0.1
     }
+   ],
+   "branches": [
+    {
+     "name": "Stormbringer",
+     "evolve": [
+      "withersweapons:electrumight",
+      "simplyswords:stormbringer"
+     ]
+    },
+    {
+     "name": "Astrape",
+     "evolve": [
+      "opposing_force:spark_blade",
+      "cataclysm:astrape"
+     ]
+    }
    ]
   },
   {
@@ -963,6 +1075,22 @@
      "chance": 0.05,
      "v": 2.4
     }
+   ],
+   "branches": [
+    {
+     "name": "Twisted blade",
+     "evolve": [
+      "aquamirae:shatterblade",
+      "simplyswords:twisted_blade"
+     ]
+    },
+    {
+     "name": "Greed",
+     "evolve": [
+      "mutantmore:withered_scimitar",
+      "aquamirae:dagger_of_greed"
+     ]
+    }
    ]
   },
   {
@@ -1088,6 +1216,22 @@
      "on": "room_start",
      "act": "absorb",
      "v": 3
+    }
+   ],
+   "branches": [
+    {
+     "name": "Soulrender",
+     "evolve": [
+      "dungeonnowloading:life_stealer",
+      "simplyswords:soulrender"
+     ]
+    },
+    {
+     "name": "Sculk blade",
+     "evolve": [
+      "epicpaladins:sculk_sword",
+      "epicpaladins:angel_sword"
+     ]
     }
    ]
   },
@@ -1216,6 +1360,22 @@
     {
      "t": "kill_heal",
      "v": 0.5
+    }
+   ],
+   "branches": [
+    {
+     "name": "Scythe",
+     "evolve": [
+      "ancient_aether:valkyrum_sword",
+      "simplyswords:runic_scythe"
+     ]
+    },
+    {
+     "name": "Chorus",
+     "evolve": [
+      "legendary_monsters:chorus_blade",
+      "simplyswords:magiscythe"
+     ]
     }
    ]
   },

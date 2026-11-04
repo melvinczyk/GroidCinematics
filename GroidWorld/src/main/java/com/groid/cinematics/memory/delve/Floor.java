@@ -95,6 +95,12 @@ final class Floor {
      * Lays out and places a floor of {@code theme} around {@code origin} (the plot's centre), or null when its rooms cannot be read. The {@code last} floor ends
      * in the set's boss room, when it has one. Each room is placed from one of its variants, drawn here.
      */
+    /**
+     * How far a floor may spread from its plot's centre: no room size is assumed (a boss arena is 105 across, halls 48 cubed), only that the whole floor stays
+     * in its plot (memory/Plots.SPACING 384, so 40 blocks between two runs' floors) and inside the Memory dimension's height (0-256, plots at y 64: 4 to 244).
+     */
+    static final int REACH = 172, BELOW = 60, ABOVE = 180;
+
     @Nullable
     static Floor build(ServerLevel level, Theme theme, BlockPos origin, int size, boolean last, RandomSource r) {
         Floor f = new Floor(level, theme);
@@ -124,7 +130,7 @@ final class Floor {
         List<Layout.Shape> pool = new ArrayList<>();
         for (Theme.Piece p : theme.pieces())
             if (shapes.containsKey(p.id()) && !p.id().equals(theme.start()) && !p.id().equals(theme.guardian()) && !p.id().equals(theme.bossRoom())) pool.add(shapes.get(p.id()));
-        BoundingBox bounds = new BoundingBox(origin.getX() - 118, origin.getY() - 40, origin.getZ() - 118, origin.getX() + 118, origin.getY() + 100, origin.getZ() + 118);
+        BoundingBox bounds = new BoundingBox(origin.getX() - REACH, origin.getY() - BELOW, origin.getZ() - REACH, origin.getX() + REACH, origin.getY() + ABOVE, origin.getZ() + REACH);
         Layout l = Layout.grow(start, guardian, pool, size, origin, bounds, r);
         if (l == null) return null;
         for (int i = 0; i < l.rooms.size(); i++) {
@@ -293,7 +299,7 @@ final class Floor {
         }
         if (q.isEmpty())
             for (BlockPos m : c.markers) if (stand(m) && seen.add(m.immutable())) q.add(m.immutable());
-        while (!q.isEmpty() && seen.size() < 40000) {
+        while (!q.isEmpty() && seen.size() < 160000) {                                         // a 105-wide arena's floor alone is over 8000 cells
             BlockPos at = q.poll();
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 BlockPos n = at.relative(d);

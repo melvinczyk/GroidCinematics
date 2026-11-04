@@ -16,10 +16,11 @@ PASS = ("acid", "torch", "lantern", "carpet", "button", "lever", "pressure_plate
         "redstone_wire", "tripwire", "candle", "sapling", "mushroom", "roots", "sculk_vein", "glow_lichen", "moss_carpet", "light", "snow", "string",
         "skull", "head", "coral_fan", "dead_bush", "sea_pickle", "seagrass", "kelp", "spore_blossom", "hanging_roots", "small_dripleaf", "ladder",
         "scaffolding", "water", "bubble_column", "fire", "web", "bars_spike", "lichen", "pointed_dripstone", "amethyst_bud", "cluster", "bamboo_spikes",
-        "structure_block", "item_frame", "chain", "tall_grass", "large_fern", "rose", "bush", "petals", "pickle", "crop", "wheat", "vines", "lily_pad", "frogspawn")
+        "structure_block", "item_frame", "chain", "tall_grass", "large_fern", "rose", "bush", "petals", "pickle", "crop", "wheat", "vines", "lily_pad", "frogspawn",
+        "ectoplasm")
 CLIMB = ("ladder", "labyrinth_vine", "vine", "scaffolding", "vines", "twisting", "weeping", "rope")
 LOW = ("slab", "stairs", "carpet", "trapdoor", "snow", "daylight", "path", "farmland", "soul_sand", "mud", "chest", "bed", "cake")
-FLUID = ("water", "lava", "acid")                                                   # acid (Alex's Caves) is swum in like water
+FLUID = ("water", "lava", "acid", "ectoplasm")                                      # acid (Alex's Caves) and ectoplasm (Nether Expansion) are swum in like water
 HURT = ("acid", "lava", "fire", "magma", "spike", "campfire", "trap", "cactus", "sweet_berry", "wither_rose", "powder_snow")
 
 
