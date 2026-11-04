@@ -1,7 +1,5 @@
 package com.groid.cinematics.added.slopstrocity.network.s2c;
 
-import com.groid.cinematics.added.slopstrocity.api.vfx.ScreenShakeEffect;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.api.distmarker.Dist;
@@ -25,11 +23,7 @@ public record ScreenShakePayload(BlockPos originPos, double range, float magnitu
     }
 
     public static void handle(ScreenShakePayload payload, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> run(payload)));
+        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> SlopClientHandlers.shake(payload)));
         ctx.get().setPacketHandled(true);
-    }
-
-    private static void run(ScreenShakePayload p) {
-        new ScreenShakeEffect(p.originPos, p.range, p.magnitude, p.duration, p.fadeOut).enqueue(Minecraft.getInstance().level);
     }
 }
