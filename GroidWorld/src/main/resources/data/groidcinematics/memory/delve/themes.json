@@ -1020,6 +1020,86 @@
           "kinds": [
             "passage"
           ]
+        },
+        {
+          "id": "sunken_terraces",
+          "template": "groidcinematics:asterion/delve/sunken_terraces",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "moss_atrium",
+          "template": "groidcinematics:asterion/delve/moss_atrium",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "fallen_bridge",
+          "template": "groidcinematics:asterion/delve/fallen_bridge",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "pit_crossing",
+          "template": "groidcinematics:asterion/delve/pit_crossing",
+          "weight": 7,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "maze_heart",
+          "template": "groidcinematics:asterion/delve/maze_heart",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "vine_hall",
+          "template": "groidcinematics:asterion/delve/vine_hall",
+          "weight": 8,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "cell_gallery",
+          "template": "groidcinematics:asterion/delve/cell_gallery",
+          "weight": 7,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "sealed_tomb",
+          "template": "groidcinematics:asterion/delve/sealed_tomb",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "combat"
+          ]
         }
       ],
       "families": [
@@ -1518,8 +1598,8 @@
         {
           "id": "grand_hall",
           "template": "groidcinematics:tomb/delve/grand_hall",
-          "weight": 6,
-          "max": 1,
+          "weight": 0,
+          "max": 0,
           "kinds": [
             "elite",
             "combat"
@@ -1815,6 +1895,35 @@
           "variants": [
             "groidcinematics:tomb/delve/offering_hall_b"
           ]
+        },
+        {
+          "id": "dig_cavern",
+          "template": "groidcinematics:tomb/delve/dig_cavern",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "pillared_court",
+          "template": "groidcinematics:tomb/delve/pillared_court",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "sand_gallery",
+          "template": "groidcinematics:tomb/delve/sand_gallery",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
         }
       ],
       "families": [
@@ -1887,8 +1996,8 @@
       "requires": [
         "eeeabsmobs"
       ],
-      "start": "gatehouse",
-      "guardian": "crucible",
+      "start": "trials_entrance",
+      "guardian": "trials_heart",
       "boss_room": "heart_engine",
       "size": 9,
       "seal": "minecraft:tuff",
@@ -1916,8 +2025,8 @@
         {
           "id": "grand_hall",
           "template": "groidcinematics:copper/delve/grand_hall",
-          "weight": 6,
-          "max": 1,
+          "weight": 0,
+          "max": 0,
           "kinds": [
             "elite",
             "combat"
@@ -2184,26 +2293,20 @@
         {
           "id": "pillar_chamber",
           "template": "groidcinematics:copper/delve/pillar_chamber",
-          "weight": 7,
+          "weight": 8,
           "max": 1,
           "kinds": [
             "combat",
             "ambush"
-          ],
-          "requires": [
-            "trials"
           ]
         },
         {
           "id": "lava_chamber",
           "template": "groidcinematics:copper/delve/lava_chamber",
-          "weight": 7,
+          "weight": 8,
           "max": 1,
           "kinds": [
             "combat"
-          ],
-          "requires": [
-            "trials"
           ]
         },
         {
@@ -2213,9 +2316,6 @@
           "max": 1,
           "kinds": [
             "combat"
-          ],
-          "requires": [
-            "trials"
           ]
         },
         {
@@ -2225,22 +2325,242 @@
           "max": 1,
           "kinds": [
             "combat"
-          ],
-          "requires": [
-            "trials"
           ]
         },
         {
           "id": "treasure_chamber",
           "template": "groidcinematics:copper/delve/treasure_chamber",
-          "weight": 7,
+          "weight": 6,
           "max": 1,
           "kinds": [
             "treasure",
             "rest"
-          ],
-          "requires": [
-            "trials"
+          ]
+        },
+        {
+          "id": "furnace_nave",
+          "template": "groidcinematics:copper/delve/furnace_nave",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "ladle_crossing",
+          "template": "groidcinematics:copper/delve/ladle_crossing",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "casting_cross",
+          "template": "groidcinematics:copper/delve/casting_cross",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "mine_hub",
+          "template": "groidcinematics:copper/delve/mine_hub",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "trials_entrance",
+          "template": "groidcinematics:copper/delve/trials_entrance",
+          "weight": 0,
+          "max": 0
+        },
+        {
+          "id": "trials_heart",
+          "template": "groidcinematics:copper/delve/trials_heart",
+          "weight": 0,
+          "max": 0
+        },
+        {
+          "id": "geode_chamber",
+          "template": "groidcinematics:copper/delve/geode_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "trial_hall_chamber",
+          "template": "groidcinematics:copper/delve/trial_hall_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "snow_hall",
+          "template": "groidcinematics:copper/delve/snow_hall",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "threeway_chamber",
+          "template": "groidcinematics:copper/delve/threeway_chamber",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "bed_chamber",
+          "template": "groidcinematics:copper/delve/bed_chamber",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "boon"
+          ]
+        },
+        {
+          "id": "frost_chamber",
+          "template": "groidcinematics:copper/delve/frost_chamber",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "evoker_chamber",
+          "template": "groidcinematics:copper/delve/evoker_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "fountain_chamber",
+          "template": "groidcinematics:copper/delve/fountain_chamber",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "boon",
+            "curse"
+          ]
+        },
+        {
+          "id": "illusion_chamber",
+          "template": "groidcinematics:copper/delve/illusion_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "shaft_chamber",
+          "template": "groidcinematics:copper/delve/shaft_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "knight_chamber",
+          "template": "groidcinematics:copper/delve/knight_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "pen_chamber",
+          "template": "groidcinematics:copper/delve/pen_chamber",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "snow_chamber",
+          "template": "groidcinematics:copper/delve/snow_chamber",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "tower_chamber",
+          "template": "groidcinematics:copper/delve/tower_chamber",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "tree_chamber",
+          "template": "groidcinematics:copper/delve/tree_chamber",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "combat"
+          ]
+        },
+        {
+          "id": "water_chamber",
+          "template": "groidcinematics:copper/delve/water_chamber",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "trial_hall",
+          "template": "groidcinematics:copper/delve/trial_hall",
+          "weight": 12,
+          "max": 6,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "trial_hall_long",
+          "template": "groidcinematics:copper/delve/trial_hall_long",
+          "weight": 10,
+          "max": 4,
+          "kinds": [
+            "passage"
           ]
         }
       ],
@@ -2356,8 +2676,8 @@
         {
           "id": "grand_hall",
           "template": "groidcinematics:frozen/delve/grand_hall",
-          "weight": 6,
-          "max": 1,
+          "weight": 0,
+          "max": 0,
           "kinds": [
             "elite",
             "combat"
@@ -2634,6 +2954,26 @@
           "variants": [
             "groidcinematics:frozen/delve/watch_stair_b"
           ]
+        },
+        {
+          "id": "glacier_ruin",
+          "template": "groidcinematics:frozen/delve/glacier_ruin",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "ice_stair_hall",
+          "template": "groidcinematics:frozen/delve/ice_stair_hall",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
         }
       ],
       "families": [
@@ -2731,8 +3071,8 @@
         {
           "id": "grand_hall",
           "template": "groidcinematics:stone_labyrinth/delve/grand_hall",
-          "weight": 6,
-          "max": 1,
+          "weight": 0,
+          "max": 0,
           "kinds": [
             "elite",
             "combat"
@@ -2958,6 +3298,35 @@
           ],
           "variants": [
             "groidcinematics:stone_labyrinth/delve/catacomb_maze_b"
+          ]
+        },
+        {
+          "id": "moss_court",
+          "template": "groidcinematics:stone_labyrinth/delve/moss_court",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "broken_stair_hall",
+          "template": "groidcinematics:stone_labyrinth/delve/broken_stair_hall",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "maze_chapel",
+          "template": "groidcinematics:stone_labyrinth/delve/maze_chapel",
+          "weight": 7,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "rest"
           ]
         }
       ],

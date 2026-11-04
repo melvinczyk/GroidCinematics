@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/door_top_right_open", "textures": {"bottom": "groidcinematics:block/trials_copper_door_bottom", "top": "groidcinematics:block/trials_copper_door_top"}, "render_type": "cutout"}

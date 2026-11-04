@@ -20,6 +20,23 @@
     "groidcinematics:reinforced_deepslate_tile_slab",
     "groidcinematics:reinforced_polished_deepslate_wall",
     "groidcinematics:reinforced_deepslate_brick_wall",
-    "groidcinematics:reinforced_deepslate_tile_wall"
+    "groidcinematics:reinforced_deepslate_tile_wall",
+    "groidcinematics:trials_tuff_bricks",
+    "groidcinematics:trials_polished_tuff",
+    "groidcinematics:trials_chiseled_tuff_bricks",
+    "groidcinematics:trials_chiseled_tuff",
+    "groidcinematics:trials_chiseled_tuff_bulb",
+    "groidcinematics:trials_tuff_brick_stairs",
+    "groidcinematics:trials_tuff_brick_slab",
+    "groidcinematics:trials_tuff_brick_wall",
+    "groidcinematics:trials_polished_tuff_stairs",
+    "groidcinematics:trials_polished_tuff_slab",
+    "groidcinematics:trials_polished_tuff_wall",
+    "groidcinematics:trials_waxed_copper_grate",
+    "groidcinematics:trials_waxed_copper_grate_oxidized",
+    "groidcinematics:trials_waxed_chiseled_copper",
+    "groidcinematics:trials_waxed_chiseled_copper_oxidized",
+    "groidcinematics:trials_waxed_copper_door",
+    "groidcinematics:trials_waxed_copper_trapdoor"
   ]
 }

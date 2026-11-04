@@ -70,9 +70,13 @@ lofts its builders reached by a vine or a jump get a ladder) and `auto_markers` 
 plan (heights, unreached floor as symbols) and why. Run the generators from `GroidWorld/`; they write gzip without a timestamp, so rooms that did not
 change stay byte-identical.
 
+**Ported rooms.** `tools/port_reference.py` turns a reference mod's piece (copied into `tools/refs/<mod>/`) into a room of a set: one block for one
+block, its jigsaws as doorways, the source's gameplay taken out, flush steps for its hops; `tools/make_ported_rooms.py` finishes each by hand
+and checks it. docs/delve/REFERENCES.md ("Round 6") has the libraries surveyed, the rules and the rooms made.
+
 ## The 2026-11 expansion
 
-docs/delve/EXPANSION.md: 74 rooms over Frozen, Stone Labyrinth, Tomb, Magnetic and Toxic (the Toxic Caves now a research facility), about half
+docs/delve/EXPANSION.md: 65 rooms over Frozen, Stone Labyrinth, Tomb, Magnetic and Toxic (the Toxic Caves now a research facility), about half
 of them 40-55 across; `tools/delve_big.py` (parts for big rooms) and `tools/delve_port.py` (porting a reference mod's room, stamping its set pieces).
 
 ## Decoration and shared parts

@@ -128,6 +128,55 @@ Paths are inside the jar. Sizes are x*y*z. The attached references live in
 - The measured bar from round 4 still holds: ceilings 3-9 over a floor (tall rooms are storeys, not empty height), 0.6-4 decor blocks per
   floor block, 20-60 block kinds a room, the commonest under about 40%.
 
+## Round 6: the reference libraries surveyed, and rooms ported (4 Nov 2026)
+
+The owner gave permission to take rooms from the reference mods as they are (private mod). Every `.nbt` of the seven attached jars was
+read (1,377 pieces; 1,116 load, the rest are WDA ship parts with a format the loader does not read): size, block kinds, jigsaws, the most
+used blocks. Then the large candidates were rendered and cut open with the MCP. What each library is, for a port:
+
+| Mod | Pieces | What is in it | Good for |
+|---|---|---|---|
+| When Dungeons Arise | 819 | Mostly 48-block chunks of huge single structures (aviary, palace, keep, temples): not rooms. Room-scale sets: `foundry` (seven 31x31x31 halls: one floor, lava falls behind tall windows, a roof 24 up), `scorched_mines` (a hub in four quarters, 49x26x49 when joined; corridors 9 wide), `plague_asylum` (17-34 wide rooms on two storeys), `monastery` (15 cubes) | the Copper Works (foundry, mines), Asterion and the Keep (asylum) |
+| Epic Structures: Dungeons | 245 | Standalone rooms with 2-14 jigsaws each: `rooms/` (mossy tuff ruins 17-35 wide), `ice_dungeon/` (glacier rooms up to 48 cubed), `sand_dungeon/` (sandstone rooms up to 48 cubed), `plains_dungeon/` (mossy cobble, up to 41 wide). Built for jumping: hops of one block everywhere, lofts with no way up | Frozen (ice), Tomb (sand), Stone Labyrinth and Asterion (rooms, plains). Uneven: `large_sand_room2` and `room1` are grids of pillars, `large_sand_room25` a parkour field; skip those |
+| Dungeons Enhanced | 126 | Small sets with real rooms: `monster_maze` (boss chamber 25 square, big room, prison, church, storage), `deep_crypt` (tomb, tombs, treasure, prison), `elders_temple` (four 30x34x29 quarters), `ice_pit`, `desert_temple` (no doorways on their faces). Empty space is Structure Gel (`*_gel`): air in a port | Asterion, Stone Labyrinth, a future crypt set |
+| dungeons2 | 128 | Rooms 5x5 to 17x21, content at markers | small rooms (not ported this round) |
+| Trials | 49 | Chambers 15 square (see above) | the Copper Works (done in round 5, `make_copper_trials.py`) |
+| Lost Architects | 7 | Seven dense buildings | detail reference only |
+| Easy Dungeons | 3 | The three vanilla-style spawner rooms | nothing |
+
+**How a port is made** (`tools/port_reference.py`): one source block becomes exactly one block of the set (a table per set; the source's own
+variation is kept and nothing random is added, and noisy rock mixes are folded into one block); jigsaws on the room's faces become delve
+doorways; spawners, gel, structure blocks, live redstone, TNT, workstations, cobwebs and treasure-block scatter are taken out; chests
+become barrels (the delve gives the loot); stairs capped by masonry turn upside-down (corbels), stairs that step into a wall become slabs,
+vines and leaves leave the flights, iron cell doors come out (the cell stands open). Then, per room: a stair at every hop the walk check
+finds (`auto_steps`, top flush), a ladder to every loft still unreached (`reach_lofts`), dead space at named heights filled
+(`seal_unreached`: wall tops and dome crowns, never floor a room should reach), and by hand what the room lacks (`make_ported_rooms.py`:
+the foundry halls get galleries, a bridge, flights and gallery doorways). Every room passes `delve_kit.check`.
+
+Ported this round (20 rooms, `tools/make_ported_rooms.py`):
+
+| Set | Room | Size | From |
+|---|---|---|---|
+| Copper | Furnace Nave, Ladle Crossing, Casting Cross | 31x31x31 | WDA `foundry_corridor_0`, `_crossing_4`, `_crossing_1`, with galleries 6 up added |
+| Copper | Mine Hub | 49x26x49 | WDA `scorched_mines_hub_part_0..3`, joined |
+| Asterion | Sunken Terraces, Moss Atrium | 35x24x35, 27x21x27 | Epic `rooms/room17`, `room11` |
+| Asterion | Fallen Bridge, Pit Crossing | 34x18x17, 17x18x17 | WDA `plague_asylum_room_4_pit`, `corridor_4_crossing_pit` |
+| Asterion | Maze Heart, Vine Hall, Cell Gallery, Sealed Tomb | 25x10x25 ... 13x10x29 | DE `monster_maze__boss`, `__big_room`, `__prison`, `deep_crypt__large_tomb` |
+| Frozen | Glacier Ruin, Ice Stair Hall | 31x23x26, 23x20x31 | Epic `medium_ice_room8`, `large_ice_room5` |
+| Tomb | Dig Cavern, Pillared Court, Sand Gallery | 48x48x48, 31x12x31, 23x18x22 | Epic `large_sand_room4`, `medium_sand_room6`, `large_sand_room21` |
+| Stone Labyrinth | Moss Court, Broken Stair Hall, Maze Chapel | 25x9x25, 21x16x25, 25x9x13 | Epic `plains_room14`, `rooms/room12`, DE `monster_maze__church` |
+
+The shared procedural Grand Hall (45x24x45, one layout in six sets) is retired (weight 0) in the four sets that now have large rooms of
+their own; Magnetic and Toxic keep it until theirs are ported.
+
+**Next candidates, tried and not yet passing** (each needs work by hand, not the porter's fixes): Epic `large_ice_room17` (46x34x46, a
+ring cavern: 860 cells of a high terrace unreached), `large_ice_room6` (48x43x48), `large_ice_room21`, `large_sand_room3`, `large_sand_room24`;
+Epic `plains_room11` (41x8x41, a flooded court with one level: needs a raised walk), `ice_room20` (37x7x48, one level); DE `elders_temple`
+(four quarters to join, prismarine: a sunken-temple set), `monster_maze__storage`, `deep_crypt__tombs`; WDA `foundry_corridor_crossing_0`,
+`_crossing_3`, `_3_passages`, `_4_door` (pass with the gallery treatment, not yet made), `plague_asylum_room_6_water` (one level),
+`monastery_*` (15 cubes, for the Keep). The Magnetic and Toxic Caves have no port yet: WDA `scorched_mines` corridors and `mechanical_nest`
+are the nearest sources.
+
 ## Decoration the pack offers (optional unless the set `requires` the mod)
 
 Check ids and property names in the jar's `assets/<mod>/blockstates/<id>.json` first (wrong values fall back to the default state).

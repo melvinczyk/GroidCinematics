@@ -43,6 +43,9 @@ def _plain(t):
     if isinstance(t, nbtlib.Long): return (4, int(t))
     if isinstance(t, nbtlib.Float): return (5, float(t))
     if isinstance(t, nbtlib.Double): return (6, float(t))
+    if isinstance(t, nbtlib.IntArray): return (11, [int(v) for v in t])
+    if isinstance(t, nbtlib.LongArray): return (12, [int(v) for v in t])
+    if isinstance(t, nbtlib.ByteArray): return (7, bytes(int(v) & 0xFF for v in t))
     raise TypeError(type(t))
 
 

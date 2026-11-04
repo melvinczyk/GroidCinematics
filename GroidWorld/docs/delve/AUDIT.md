@@ -110,3 +110,34 @@ Rooms with: BLOCKED 29, SQUEEZE 17, HOLE 25, STAIRTOP 0, CLUTTER 14
 | vine_cistern.nbt | 33x14x29 | 98% | 0.6 | 29 | ok |
 | vine_cistern_b.nbt | 33x14x29 | 98% | 1.08 | 27 | ok |
 | vine_crossing.nbt | 19x31x19 | 88% | 1.47 | 53 | BLOCKED 11; SQUEEZE 1; CLUTTER 24x barrel |
+
+## Every set (4 Nov 2026, 0.166.0, after the round 6 ports)
+
+`python tools/room_audit.py <every set's folder> --json` over all 401 room files (variants and boss arenas included). Small = longest side under 17,
+medium under 30, large 30 and up. Reach is the share of floor a player walks to from the doorways (static walk, no game launched).
+
+| folder | files | small / medium / large | mean reach | reach under 80% | repeated workstations | doorway unreached |
+|---|---|---|---|---|---|---|
+| archaion/ancient_keep | 20 | 0 / 0 / 20 | 84% | 7 | 5 | 1 (`room_up`) |
+| archaion/delve | 50 | 13 / 27 / 10 | 93% | 1 | 20 | 0 |
+| asterion/delve | 60 | 10 / 35 / 15 | 89% | 11 | 19 | 0 |
+| copper/delve | 52 | 16 / 26 / 10 | 90% | 2 | 28 | 0 |
+| frozen/delve | 48 | 12 / 30 / 6 | 92% | 1 | 25 | 0 |
+| tomb/delve | 54 | 15 / 31 / 8 | 83% | 14 | 7 | 0 |
+| stone_labyrinth/delve | 41 | 12 / 23 / 6 | 89% | 4 | 9 | 0 |
+| magnetic/delve | 31 | 6 / 23 / 2 | 92% | 3 | 18 | 0 |
+| toxic/delve | 45 | 8 / 33 / 4 | 93% | 2 | 14 | 0 |
+
+What it says: medium rooms (17-29 across) are most of every set; before this round the large rooms of Copper, Frozen, Tomb, Stone
+Labyrinth, Magnetic and Toxic were their boss arena and the one shared Grand Hall. Round 6 added 20 ported rooms (REFERENCES.md, "Round
+6"), 12 of them large, and retired the Grand Hall where a set now has its own. Still open: Magnetic and Toxic have no large room of their
+own; the "repeated workstations" rooms (the grindstone / barrel / blast-furnace rows of the round 3-4 makers) are not yet re-dressed;
+Tomb's 14 low-reach rooms and Asterion's 11 are the next walk fixes; Archaion's `room_up` has a doorway nobody reaches.
+
+## De-cluttered (4 Nov 2026, 0.167.0)
+
+`delve_kit.declutter`, run on every room as it is written (so a maker cannot put it back), and once over every set's files except
+Archaion's own keep rooms: one of each workstation a room (the one against a wall), no barrel, crate or sack standing alone in the open (rows
+and stacks against walls and furniture stay; Alex's Caves' drums are the caves' cover and stay), at most two book piles and only beside a
+shelf or table. 111 rooms changed: 155 lone barrels, 38 lone sacks, 2 explosive barrels, 28 grindstones (25 from the Keep's armory),
+11 anvils, 2 smithing tables, 1 crafting table and 27 loose book piles taken out. Reviewed afterwards from renders, not in game.
