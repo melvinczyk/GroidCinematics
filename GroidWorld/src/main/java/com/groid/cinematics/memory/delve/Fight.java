@@ -482,7 +482,7 @@ final class Fight {
                 continue;
             }
             it.remove();
-            Mob m = Spawner.spawn(level, in.at(), in.s(), depth, c.mutator, unquiet, p);
+            Mob m = Spawner.spawn(level, in.at(), in.s(), depth, c.mutator, unquiet, p, director.mobLevel(depth));
             if (m == null) {
                 if (in.s().leader()) leaderDown = true;                                     // the marked one could not be made: the hunt ends with its escort
                 continue;

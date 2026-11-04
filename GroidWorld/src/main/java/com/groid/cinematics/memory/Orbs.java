@@ -52,8 +52,14 @@ public final class Orbs {
 
     /** An orb of {@code tier}, Unquiet at the configured chance, a third of them with a facet (docs/delve/OVERHAUL.md section 6). */
     public static ItemStack roll(OrbTier tier, net.minecraft.util.RandomSource rnd) {
+        return roll(tier, rnd, 0);
+    }
+
+    /** As {@link #roll(OrbTier, net.minecraft.util.RandomSource)}, found {@code blocks} from the origin: that distance is its rating (docs/delve/RATING.md). */
+    public static ItemStack roll(OrbTier tier, net.minecraft.util.RandomSource rnd, double blocks) {
         ItemStack s = stack(tier, rnd.nextDouble() < com.groid.cinematics.CineConfig.ORB_UNQUIET_CHANCE.get());
         com.groid.cinematics.memory.delve.Facet.roll(s, rnd);
+        com.groid.cinematics.memory.delve.Rating.put(s, (int) Math.min(blocks, 10_000_000));
         return s;
     }
 

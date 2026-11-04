@@ -52,7 +52,7 @@ public class OrbLoot extends LootModifier {
         if (at == null || tier == null) return loot;
         double d = Math.sqrt(at.x * at.x + at.z * at.z);
         if (d < far(tier) || ctx.getRandom().nextDouble() >= CineConfig.ORB_CHEST_CHANCE.get() || !Unlock.open(ctx.getLevel().getServer())) return loot;
-        loot.add(Orbs.roll(tier, ctx.getRandom()));
+        loot.add(Orbs.roll(tier, ctx.getRandom(), d));
         return loot;
     }
 
