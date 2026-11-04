@@ -902,10 +902,10 @@
       "bar": false
     },
     {
-      "id": "polarized_golem",
-      "name": "Polarized Golem",
+      "id": "polarized_prowler",
+      "name": "Polarized Prowler",
       "title": "The Twin-Pole Engine",
-      "entity": "groidcinematics:polarized_golem",
+      "entity": "groidcinematics:polarized_prowler",
       "tier": "boss",
       "element": "magnetic",
       "moves": [
@@ -933,7 +933,7 @@
           "ward": true
         }
       ],
-      "health": 3.0
+      "health": 1.6
     },
     {
       "id": "chesed_magnetic",
@@ -2286,7 +2286,7 @@
         "tesla_executioner"
       ],
       "bosses": [
-        "polarized_golem",
+        "polarized_prowler",
         "chesed_magnetic"
       ],
       "nemeses": [

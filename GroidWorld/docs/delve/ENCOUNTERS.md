@@ -49,7 +49,7 @@ data. In a hard run a tier 4 option is drawn three times in five when the pool h
 | Tomb | **Mummified Aptrgangr**, Kobolediator, Wadjet, Skeletosaurus | Mummified Aptrgangr, Kobolediator | Dune Sentinel, Cursed Pharaoh | Sand-Cursed Husk | Sirok |
 | Copper | Executioner, Prowler, Immortal Golem | Golem, Executioner | Relic Annihilator | Relic Earthshaker | none |
 | Stone Labyrinth | **Petrified Gladiator**, Garhold, Stone-Skinned Giant | Gladiator, Giant | Ancient Guardian, The Unbreakable | Overgrown Colossus | Fairkeeper Ouros |
-| Magnetic | **Tesla Executioner**, Magnetron | Magnetron, Tesla Executioner | **Polarized Golem** | Lodestone Golem | Chesed |
+| Magnetic | **Tesla Executioner**, Magnetron | Magnetron, Tesla Executioner | **Polarized Prowler** | Lodestone Golem | Chesed |
 | Toxic | **Containment Prowler**, Brainiac, Hazmat Brute | Prowler, Brainiac | **Irradiated Mutant Creeper** | Breached Prowler | none (Tremorzilla does not fit indoors) |
 | Ancient Keep | Deepslate Sentinel, Forsaken, Withered Abomination | Sentinel | (Last of Deepslate) | The Keep's Warden | Twisted Warden (optional boss) |
 | Asterion | Kobolediator, Ignited Berserker, Beheaded Knight | Kobolediator | (the Minotaur) | Minoshroom, Minoshroomtaur | none |
@@ -72,7 +72,7 @@ the website (add it to a tier tag for it to be tracked), and the base's own scen
 | petrified_gladiator | cataclysm:kobolediator | Stone Labyrinth |
 | mummified_aptrgangr | cataclysm:aptrgangr | Tomb |
 | containment_prowler | cataclysm:the_prowler | Toxic |
-| polarized_golem | eeeabsmobs:immortal_golem | Magnetic |
+| polarized_prowler | cataclysm:the_prowler | Magnetic |
 | soul_gladiator | cataclysm:kobolediator | Sanctum |
 | tesla_executioner | eeeabsmobs:immortal_executioner | Magnetic |
 | soul_executioner | eeeabsmobs:immortal_executioner | Sanctum |
@@ -152,7 +152,7 @@ velocity twice a second (sliding, through other mobs), it drained 1% per foe wit
 and once it fell the player waited out the clock behind barred doors for nothing.
 
 Now: at most **two raiders** at a time, chosen from the foes that walk (melee, skirmishers, brutes, disruptors) and can path to it, nearest first;
-they glow, walk there and **strike** it once a second (a swing, sparks, a clang) for 2-7 by their attack. **Hit a raider and it turns on you**:
+they glow, walk there and **strike** it once a second (a swing, sparks, a clang) for 1.5-4.5% by their attack (two left alone take it in about 12 s). **Hit a raider and it turns on you**:
 peeling raiders off is the job; one stuck for five seconds gives up. The pylon (lodestone under an end rod) has a **bar** (blue, yellow under 60%,
 red under 30%, seconds left in its name) and a **ring** on the floor: inside it you stand under Resistance. If it falls the clock stops, nothing more
 comes, and the room is an ordinary fight to finish that pays nothing.

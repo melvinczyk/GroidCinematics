@@ -156,7 +156,7 @@ final class Pylon {
     private void strike(Mob m) {
         m.swing(InteractionHand.MAIN_HAND);
         double atk = m.getAttribute(Attributes.ATTACK_DAMAGE) == null ? 3 : m.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        hp -= (float) Mth.clamp(2 + atk * 0.4, 2, 7);
+        hp -= (float) Mth.clamp(1.5 + atk * 0.3, 1.5, 4.5);                                  // two raiders left alone take it in about 12 s: peel them
         if (Boolean.getBoolean("groidcine.fightlog")) com.groid.cinematics.GroidCinematics.LOG.info("[delve-fight] pylon struck by {}: {}%", m.getType().getDescription().getString(), Mth.ceil(hp));
         hitAt = t;
         Vec3 c = Vec3.atCenterOf(pos);

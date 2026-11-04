@@ -18,6 +18,7 @@ public final class DelveVariants {
     public static final RegistryObject<EntityType<Kobolediator_Entity>> PETRIFIED_GLADIATOR = VariantTypes.add("petrified_gladiator", "cataclysm:kobolediator", Kobolediator_Entity::new, Kobolediator_Entity::kobolediator);
     public static final RegistryObject<EntityType<Aptrgangr_Entity>> MUMMIFIED_APTRGANGR = VariantTypes.add("mummified_aptrgangr", "cataclysm:aptrgangr", Aptrgangr_Entity::new, Aptrgangr_Entity::aptrgangr);
     public static final RegistryObject<EntityType<The_Prowler_Entity>> CONTAINMENT_PROWLER = VariantTypes.add("containment_prowler", "cataclysm:the_prowler", The_Prowler_Entity::new, The_Prowler_Entity::the_prowler);
+    public static final RegistryObject<EntityType<The_Prowler_Entity>> POLARIZED_PROWLER = VariantTypes.add("polarized_prowler", "cataclysm:the_prowler", The_Prowler_Entity::new, The_Prowler_Entity::the_prowler);
     public static final RegistryObject<EntityType<Kobolediator_Entity>> SOUL_GLADIATOR = VariantTypes.add("soul_gladiator", "cataclysm:kobolediator", Kobolediator_Entity::new, Kobolediator_Entity::kobolediator);
 
     private DelveVariants() {}

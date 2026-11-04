@@ -33,6 +33,12 @@ final class DelveVariantsClient {
                 return VariantTypes.skin("containment_prowler");
             }
         });
+        e.registerEntityRenderer(DelveVariants.POLARIZED_PROWLER.get(), ctx -> new The_Prowler_Renderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(The_Prowler_Entity mob) {
+                return VariantTypes.skin("polarized_prowler");
+            }
+        });
         e.registerEntityRenderer(DelveVariants.SOUL_GLADIATOR.get(), ctx -> new Kobolediator_Renderer(ctx) {
             @Override
             public ResourceLocation getTextureLocation(Kobolediator_Entity mob) {
