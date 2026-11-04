@@ -818,9 +818,14 @@ public final class Delve {
     }
 
     private void foes() {
-        Encounters.Roster ros = Encounters.roster(theme.id());
         Set<String> used = new HashSet<>();
-        for (Floor.Chamber c : floor.rooms) {
+        for (Floor.Chamber c : floor.rooms) assignFoe(c, used);
+    }
+
+    /** One big room's foe from the roster, never one in {@code used}; a miniboss arena with none becomes an elite fight. */
+    private void assignFoe(Floor.Chamber c, Set<String> used) {
+        Encounters.Roster ros = Encounters.roster(theme.id());
+        {
             List<String> pool = switch (c.kind) {
                 case MINIBOSS -> ros.minibosses();
                 case GUARDIAN -> ros.guardians();
@@ -828,7 +833,7 @@ public final class Delve {
                 case BOSS -> ros.bosses();
                 default -> null;
             };
-            if (pool == null) continue;
+            if (pool == null) return;
             List<String> fresh = new ArrayList<>(pool);
             fresh.removeAll(used);                                                                  // two big rooms of a floor never hold the same foe
             Encounters.Variant v = Encounters.pick(fresh.isEmpty() ? pool : fresh, hard(), rnd);
@@ -2177,6 +2182,21 @@ public final class Delve {
         return reactions;
     }
 
+    @Nullable private String devFoe;
+
+    /** Dev: as {@link #devRoom}, with this variant waiting there (a miniboss, guardian or optional boss). */
+    public String devRoom(ServerPlayer p, RoomKind kind, String variant) {
+        devFoe = variant;
+        return devRoom(p, kind);
+    }
+
+    /** Dev: the player stands on the first pedestal (the optional boss's shrine). */
+    public void devShrine(ServerPlayer p) {
+        if (peds.isEmpty()) return;
+        BlockPos at = peds.get(0).pos();
+        p.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+    }
+
     /** Dev: the room's kind changed and walked into: a Nemesis, a forge, a reliquary. Answers what happened. */
     public String devRoom(ServerPlayer p, RoomKind kind) {
         if (floor == null) return "no floor";
@@ -2192,7 +2212,10 @@ public final class Delve {
         for (Floor.Chamber c : floor.rooms) if (c.idx > 1 && !c.visited && c.kind != RoomKind.PASSAGE && (best == null || c.low.size() > best.low.size())) best = c;
         if (best == null) return "no room left";
         best.kind = kind;
-        best.goal = kind == RoomKind.NEMESIS ? Goal.BOSS : Goal.PURGE;
+        best.goal = kind == RoomKind.NEMESIS || kind == RoomKind.MINIBOSS ? Goal.BOSS : Goal.PURGE;
+        best.foe = devFoe;
+        if (best.foe == null) assignFoe(best, new HashSet<>());
+        devFoe = null;
         best.visited = true;
         dropSigns(best);
         go(p, best.center);

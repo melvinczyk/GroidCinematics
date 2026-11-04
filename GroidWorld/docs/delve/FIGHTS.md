@@ -1,5 +1,7 @@
 # Delve fights
 
+Minibosses, guardians, optional bosses, bosses, variants, squads, roles and the Defend pylon: `ENCOUNTERS.md` (2026-11-04).
+
 How a fight room plays (`memory/delve/Fight.java`). Decided 2026-11-04 after the research pass (When Dungeons Arise, dungeons2, Lost
 Architects): fights were all "doors bar, every foe appears at once, kill them", and elite affixes were numbers only. The player's own kit
 (actives, consumables) and hand-made per-set champions are a later pass.
