@@ -102,6 +102,11 @@ public class RemembranceScreen extends Screen {
             case 2 -> found(g, top);
             default -> runs(g, top);
         }
+        float cx = PX + PW / 2f, cy = PY + PH - 18;
+        boolean closeHov = over(cx - 36, cy, cx + 36, cy + 14);
+        fill(g, cx - 36, cy, cx + 36, cy + 14, closeHov ? PLATE_HI : PLATE, 1);
+        textC(g, "Close", cx, cy + 3, closeHov ? HOT : ASH, 1);
+        click(cx - 36, cy, cx + 36, cy + 14, this::onClose);
         if (tip != null) {
             List<FormattedCharSequence> lines = font.split(Component.literal(tip), 150);
             float px = Math.min(mx + 8, width / k - 160), py = Math.min(my + 8, height / k - 8 - lines.size() * 10);
@@ -254,6 +259,15 @@ public class RemembranceScreen extends Screen {
             }
         }
         return super.mouseClicked(x, y, button);
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if (minecraft != null && minecraft.options.keyInventory.matches(key, scan)) {
+            onClose();
+            return true;
+        }
+        return super.keyPressed(key, scan, mods);
     }
 
     @Override

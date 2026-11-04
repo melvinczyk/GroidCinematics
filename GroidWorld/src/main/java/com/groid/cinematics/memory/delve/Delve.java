@@ -68,6 +68,7 @@ public final class Delve {
     private final Director director = new Director();
     private final Build build = new Build();
     private final List<Ped> peds = new ArrayList<>();
+    @Nullable private BlockPos pedStoodOn;
     private final List<Entity> labels = new ArrayList<>();
     private final List<Pick> pickups = new ArrayList<>();
     private final Map<Integer, List<Entity>> signs = new HashMap<>();
@@ -1614,20 +1615,29 @@ public final class Delve {
         peds.remove(d);
     }
 
+    /**
+     * Stands on a pedestal to choose. It fires once and not again until the player has stepped off that spot: a pedestal that stays (the
+     * Remembrance screen, a shop item too dear) would otherwise fire every two seconds, and a screen that reopens itself cannot be left.
+     */
     private void pick(ServerPlayer p) {
-        if (pedCooldown > 0) return;
-        for (Ped d : new ArrayList<>(peds)) {
+        Ped on = null;
+        for (Ped d : peds) {
             double dx = p.getX() - (d.pos().getX() + 0.5), dz = p.getZ() - (d.pos().getZ() + 0.5);
-            if (dx * dx + dz * dz > 1.7 || Math.abs(p.getY() - d.pos().getY()) > 2) continue;
-            pedCooldown = 30;
-            int before = peds.size();
-            if (!peds.contains(d)) return;
-            boolean taken = d.pick().getAsBoolean();
-            if (taken) {
-                clearGroup(d.group());
-                if (floor != null) checkFloor(p);
-            } else if (peds.size() == before) pedCooldown = 40;
+            if (dx * dx + dz * dz <= 1.7 && Math.abs(p.getY() - d.pos().getY()) <= 2) {
+                on = d;
+                break;
+            }
+        }
+        if (on == null) {
+            pedStoodOn = null;
             return;
+        }
+        if (on.pos().equals(pedStoodOn) || pedCooldown > 0) return;
+        pedStoodOn = on.pos();
+        pedCooldown = 30;
+        if (on.pick().getAsBoolean()) {
+            clearGroup(on.group());
+            if (floor != null) checkFloor(p);
         }
     }
 

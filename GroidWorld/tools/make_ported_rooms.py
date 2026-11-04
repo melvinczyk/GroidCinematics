@@ -254,7 +254,7 @@ TB = "groidcinematics:trials_tuff_bricks"
 OPP = {"north": "south", "south": "north", "west": "east", "east": "west"}
 TRIALS = {
     # name: (source in tools/refs/trials, faces to add a doorway on (at the source door's height), check flags)
-    "trials_entrance": ("hallway_entrance", ("south",), ("flat",)),
+    "trials_entrance": ("hallway_entrance", (), ("flat",)),
     "trials_heart": ("central_chamber", (), ()),
     "geode_chamber": ("central_geode", (), ()),
     "trial_hall_chamber": ("hallway_chamber", (), ()),
@@ -282,20 +282,40 @@ TRIALS = {
 }
 
 
+def entrance_ways(R):
+    """The Trials Entrance as a start room. The mod came in from the surface: an open stair south of the box's walls, and across the room a wall of
+    copper a piston door moved (its redstone is gone, so it stood shut for good). The door is taken out, and the stair walled and roofed into a stairwell
+    with the room's second doorway at its foot."""
+    for z in (7, 8, 9):
+        for x in (4, 5, 6):
+            for y in (6, 7, 8): R.air(x, y, z)
+    for x in (4, 5, 6): R.set(x, 5, 8, "minecraft:waxed_oxidized_cut_copper")
+    for z in range(11, R.sz):
+        step = R.sz - 1 - z                                                # the flight: its foot at y 0 on the south face, its head at the room's floor (y 5)
+        for x in range(R.sx):
+            for y in range(R.sy):
+                if 4 <= x <= 6 and step < y <= step + 4: R.air(x, y, z)
+                elif R.is_air(x, y, z): R.set(x, y, z, TB)
+    R.doorway(5, 0, R.sz - 1, "south", R.P.door["final"], R.P.door["pool"])
+    R.doors.append(("south", 5, 0))
+
+
 def trials(name):
     rel, extra, _ = TRIALS[name]
     R = P.port("trials", rel, "trials")
     if name == "trials_heart":                                            # the guardian: one way in (south), the rest walled up
         made = P.doors(R, only=("south",))
         for (x, y, z), face in R.source_doors:
-            if face != "south" and P.on_face(R, (x, y, z), face): P.plug(R, face, x if face in ("north", "south") else z, y - 1 if P.solid(R, x, y - 1, z) else y, TB)
+            if face != "south" and P.on_face(R, (x, y, z), face): P.plug(R, face, x if face in ("north", "south") else z, P.door_floor(R, x, y, z, face), TB)
         P.main_door(R, "south")
     else:
         made = P.doors(R)
         for face in extra:
             src = next(m for m in made if m[0] == OPP[face])
             P.door(R, face, R.sx // 2 if face in ("north", "south") else R.sz // 2, src[2])
-        if name == "trials_entrance": P.main_door(R, "north")
+        if name == "trials_entrance":
+            P.main_door(R, "north")
+            entrance_ways(R)
     P.auto_steps(R, P.STAIR["trials"])
     K.reach_lofts(R, most=12, label=name)
     P.auto_steps(R, P.STAIR["trials"])

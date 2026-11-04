@@ -2225,7 +2225,7 @@
 2	CloneName
 3	CloneOwner
 2	CloneSupplies
-1	Close
+2	Close
 1	Close. When he falls, his revenants rise.
 1	Cold out. I'd shiver, if I had anything to shiver with.
 1	Collecting everything.
