@@ -79,6 +79,8 @@ final class Spawner {
             case MENDER -> prefix = "Mender ";
             case ANCHOR -> prefix = "Anchor ";
             case CALLER -> prefix = "Caller ";
+            case CONJURER -> prefix = "Conjurer ";
+            case HEXER -> prefix = "Hexer ";
             default -> { }
         }
         if (s.elite()) {
@@ -105,6 +107,23 @@ final class Spawner {
         }
         if (leveled && Levels.stamp(m, mobLevel)) m.setHealth(m.getMaxHealth());                    // after it joined: Auto Leveling stamped its own level at the join
         m.setTarget(p);
+        return m;
+    }
+
+    /** A named foe ({@link Encounters.Variant}): made, kept, facing the player at {@code at}; its kit does the rest. Null when its mod is not there. */
+    @Nullable
+    static Mob foe(ServerLevel level, BlockPos at, net.minecraft.resources.ResourceLocation id, ServerPlayer p, int mobLevel) {
+        if (!ForgeRegistries.ENTITY_TYPES.containsKey(id)) return null;
+        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(id);
+        Entity e = type == null ? null : type.create(level);
+        if (!(e instanceof Mob m)) return null;
+        m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, (float) Math.toDegrees(Math.atan2(at.getX() - p.getX(), p.getZ() - at.getZ())), 0f);
+        m.addTag(MemoryRealm.TAG);
+        m.addTag(ELITE);
+        m.setPersistenceRequired();
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
+        if (!level.addFreshEntity(m)) return null;
+        if (mobLevel > 0 && Levels.available()) Levels.stamp(m, mobLevel);                         // the orb's rating, as every delve foe (its kit adds no depth ramp then)
         return m;
     }
 

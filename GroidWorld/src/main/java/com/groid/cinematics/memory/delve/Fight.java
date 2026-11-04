@@ -6,6 +6,7 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -160,13 +161,17 @@ final class Fight {
     // Hold, Ritual, Ward and bosses (docs/delve/OVERHAUL.md section 4)
     private final List<Circle> circles = new ArrayList<>();
     private final Set<Zone> ringHit = new HashSet<>();
-    private int endsAt, nextPress, wardHp = 100;
-    @Nullable private BlockPos pylon;
-    @Nullable private Entity pylonLabel;
+    private int endsAt, nextPress;
+    /** The Defend goal's pylon ({@link Pylon}). */
+    @Nullable private Pylon pylon;
     private boolean wardFell, bossDone;
     @Nullable private Foe boss;
     private List<BossRule> rules = List.of();
     private int phase, bossGoneFor;
+    /** A variant's own fight (docs/delve/ENCOUNTERS.md): its moves, phases, ward and bar. */
+    @Nullable private BossKit kit;
+    /** The set's look (docs/delve/ENCOUNTERS.md): every telegraph, burst and patch of bad ground in its fights is drawn in it. */
+    private Element fx = Element.PLAIN;
     boolean struck;
 
     Fight(ServerLevel level, Floor.Chamber c, Goal goal, Theme theme, Director director, int depth, boolean unquiet, RoomKind kind, int delay, RandomSource r, Host host, ServerPlayer p) {
@@ -184,6 +189,8 @@ final class Fight {
         if (g == Goal.NEST && !placeNests(p)) g = Goal.PURGE;                                      // nowhere for nests: a plain fight
         this.goal = g;
         events = c.events.isEmpty() ? null : new RoomEvents(level, c, r);
+        director.room = Director.sizeOf(c.low.size(), c.high.size());
+        fx = Encounters.element(Encounters.roster(theme.id()).element());
         log("{} in {} ({} cells, {} entries): {} nests", g, c.piece == null ? "?" : c.piece.id(), c.low.size() + c.high.size(), c.entries.size(), nests.size());
         switch (g) {
             case PURGE -> waves.addAll(director.purge(theme, depth, kind == RoomKind.ELITE, kind == RoomKind.GUARDIAN, unquiet, 1, r));
@@ -204,23 +211,19 @@ final class Fight {
             case WARD -> {
                 endsAt = delay + 900;
                 List<BlockPos> spots = openSpots(p, 1, 6, 0);
-                pylon = spots.isEmpty() ? c.center : spots.get(0);
-                level.setBlock(pylon, Blocks.LODESTONE.defaultBlockState(), 3);
-                CompoundTag lt = new CompoundTag();
-                lt.putString("id", "minecraft:text_display");
-                lt.putString("billboard", "center");
-                lt.putInt("background", 0x55000000);
-                pylonLabel = EntityType.create(lt, level).orElse(null);
-                if (pylonLabel != null) {
-                    pylonLabel.setPos(pylon.getX() + 0.5, pylon.getY() + 1.6, pylon.getZ() + 0.5);
-                    level.addFreshEntity(pylonLabel);
-                    label(pylonLabel, "Pylon 100%", net.minecraft.ChatFormatting.AQUA);
-                }
+                pylon = new Pylon(level, spots.isEmpty() ? c.center : spots.get(0), Encounters.element(Encounters.roster(theme.id()).element()), p);
                 waves.addAll(director.purge(theme, depth, false, false, unquiet, 0.7, r));
             }
             case BOSS -> { }
         }
-        if (g != Goal.BOSS && g != Goal.HUNT && g != Goal.NEST && director.squad != Director.Squad.MIXED) host.say(p, director.squad.say);
+        if (kind == RoomKind.AMBUSH && waves.size() > 1) {                                          // an ambush is sprung all at once, from every side
+            List<Director.Spawn> all = new ArrayList<>();
+            for (List<Director.Spawn> w : waves) all.addAll(w);
+            waves.clear();
+            waves.add(all);
+        }
+        if (g != Goal.BOSS && g != Goal.HUNT && g != Goal.NEST && director.named != null && !director.named.say().isEmpty()) host.say(p, director.named.say());
+        else if (g != Goal.BOSS && g != Goal.HUNT && g != Goal.NEST && director.squad != Director.Squad.MIXED) host.say(p, director.squad.say);
     }
 
     /** A boss fight: the mod's boss, its traits and the run's rules. {@link Delve} still decides when the boss is dead. */
@@ -235,6 +238,46 @@ final class Fight {
         f.foes.put(mob.getUUID(), f.boss);
         f.rules = rules;
         return f;
+    }
+
+    /**
+     * A variant's fight (a miniboss, a guardian, an optional boss, the last boss): the mob already made, its {@link BossKit} on top, {@code strength} its
+     * health share (an optional boss is a little lighter), {@code escort} a share of a fight's budget that comes in with it.
+     */
+    static Fight variant(ServerLevel level, Floor.Chamber c, Theme theme, Director director, int depth, boolean unquiet, RandomSource r, Host host, ServerPlayer p, Mob mob,
+                         Encounters.Variant v, double strength, List<BossRule> rules, double escort) {
+        Fight f = boss(level, c, theme, director, depth, unquiet, r, host, p, mob, rules, 0);
+        boolean leveled = director.mobLevel(depth) > 0 && Levels.available();                          // Auto Leveling carries the depth: the kit adds no ramp of its own
+        f.kit = new BossKit(level, c, mob, v, depth, r, f.kitHost(), p, strength, leveled);
+        if (escort > 0) {
+            List<Director.Spawn> first = director.escorts(theme, depth, Director.budget(depth, unquiet) * escort, r);
+            if (!first.isEmpty()) f.waves.add(first);
+            f.start = 30;
+        }
+        return f;
+    }
+
+    private BossKit.Host kitHost() {
+        return new BossKit.Host() {
+            @Override
+            public void adds(int n, BlockPos near) {
+                List<BlockPos> close = new ArrayList<>();
+                for (BlockPos q : c.low) if (q.distSqr(near) <= 64 && q.distSqr(near) >= 9) close.add(q);
+                List<ResourceLocation> own = kit == null ? List.of() : kit.v.adds();
+                for (int i = 0; i < n; i++) {
+                    Director.Spawn s = !own.isEmpty() ? new Director.Spawn(own.get(r.nextInt(own.size())), Theme.Role.MELEE, Director.Variant.NONE, List.of(), false, false, false)
+                            : director.one(theme, depth, 5, r);
+                    if (s == null) continue;
+                    BlockPos at = close.isEmpty() ? near : close.get(r.nextInt(close.size()));
+                    foretell(s, at, t + WARN, From.CALL, -1);
+                }
+            }
+
+            @Override
+            public void say(ServerPlayer p, String s) {
+                host.say(p, s);
+            }
+        };
     }
 
     /** {@code n} open floor spots, well apart and away from the player. */
@@ -323,8 +366,8 @@ final class Fight {
                 }
                 yield "Capture " + left + " " + Math.round(best * 100 / RITUAL_CHARGE) + "%";
             }
-            case WARD -> (wardFell ? "Defend lost " : "Defend " + wardHp + "% ") + Math.max(0, (endsAt - t + 19) / 20) + "s";
-            case BOSS -> rules.isEmpty() ? "Boss" : rules.get(0).label + " boss";
+            case WARD -> wardFell ? "Pylon lost: finish them" : "Defend " + (pylon == null ? 0 : pylon.percent()) + "% " + Math.max(0, (endsAt - t + 19) / 20) + "s";
+            case BOSS -> kit != null ? kit.label() : rules.isEmpty() ? "Boss" : rules.get(0).label + " boss";
         };
     }
 
@@ -355,20 +398,34 @@ final class Fight {
                 if (t >= start) press(p, 150);
             }
             case WARD -> {
-                ward(p);
-                if (t >= start && t < endsAt) press(p, 130);
-                if (t >= endsAt && !bossDone) {
+                if (pylon != null && !wardFell && t >= start && t < endsAt) {
+                    Map<Mob, Theme.Role> all = new java.util.HashMap<>();
+                    for (Foe f : foes.values()) all.put(f.mob, f.s.role());
+                    if (pylon.tick(p, all, endsAt - t)) {                                              // it fell: no more foes come, the rest is a plain fight that pays nothing
+                        wardFell = true;
+                        waves.clear();
+                        host.say(p, "The pylon falls. The room will pay nothing. Finish the rest.");
+                    }
+                }
+                if (!wardFell && t >= start && t < endsAt) press(p, 130);
+                if (!wardFell && t >= endsAt && !bossDone) {
                     bossDone = true;
-                    if (!wardFell) host.say(p, "The pylon holds. What is left falls to dust.");
+                    host.say(p, "The pylon holds. What is left falls to dust.");
                     waves.clear();
                     incoming.clear();
                     for (Foe f : new ArrayList<>(foes.values())) crumble(f);
                 }
             }
             case BOSS -> {
+                if (kit != null) kit.tick(p);
                 bossRules(p);
-                if (kind == RoomKind.NEMESIS && (boss == null || !boss.mob.isAlive())) bossGoneFor++;
+                if (kind != RoomKind.BOSS && (boss == null || !boss.mob.isAlive())) bossGoneFor++;
                 else bossGoneFor = 0;
+                if (bossGoneFor == 1) {                                                             // its aid dies with it
+                    incoming.clear();
+                    waves.clear();
+                    for (Foe f : new ArrayList<>(foes.values())) if (f != boss) crumble(f);
+                }
             }
             default -> { }
         }
@@ -384,7 +441,8 @@ final class Fight {
             }
             return Status.DONE;
         }
-        if (goal == Goal.BOSS) return kind == RoomKind.NEMESIS && bossGoneFor >= 40 ? Status.DONE : Status.RUNNING;
+        if (goal == Goal.BOSS) return kind != RoomKind.BOSS && bossGoneFor >= 40 ? Status.DONE : Status.RUNNING;
+        if (goal == Goal.WARD && wardFell) return incoming.isEmpty() && foes.isEmpty() && waves.isEmpty() ? Status.DONE : Status.RUNNING;
         if (goal == Goal.HOLD || goal == Goal.WARD) return bossDone && incoming.isEmpty() ? Status.DONE : Status.RUNNING;
         if (!incoming.isEmpty() || !foes.isEmpty() || !waves.isEmpty()) return Status.RUNNING;
         return switch (goal) {
@@ -419,6 +477,7 @@ final class Fight {
 
     /** The fight is over or the floor is going: the room's events put back, the nests gone, the burning ground cold. */
     void end() {
+        if (kit != null) kit.end();
         if (events != null) events.end();
         events = null;
         for (Nest n : nests) {
@@ -433,9 +492,7 @@ final class Fight {
             f.mob.removeTag(Spawner.REFLECT);
             f.mob.removeTag(Spawner.ANCHORED);
         }
-        if (pylon != null && level.getBlockState(pylon).is(Blocks.LODESTONE)) level.setBlock(pylon, Blocks.AIR.defaultBlockState(), 3);
-        if (pylonLabel != null) pylonLabel.discard();
-        pylonLabel = null;
+        if (pylon != null) pylon.end();
     }
 
     /** Dev: every foe gone at once, the waves and nests with them. */
@@ -503,7 +560,7 @@ final class Fight {
             BlockPos b = pick(c.high, me, 16, taken);
             if (b != null) return b;
         }
-        if (!shooter && !s.elite() && waveNo > 1 && r.nextInt(2) == 0) {
+        if (!shooter && !s.elite() && (waveNo > 1 && r.nextInt(2) == 0 || kind == RoomKind.AMBUSH)) {
             List<Integer> doors = new ArrayList<>();
             for (var e : c.entries.entrySet()) if (c.at.door(e.getKey()).distSqr(me) >= 100 && !e.getValue().isEmpty()) doors.add(e.getKey());
             if (!doors.isEmpty()) {
@@ -659,6 +716,26 @@ final class Fight {
                         if (t % 40 == 0) line(m.position().add(0, m.getBbHeight() * 0.6, 0), o.mob.position().add(0, o.mob.getBbHeight() * 0.6, 0), ParticleTypes.ENCHANT);
                     }
                 }
+                case CONJURER -> {                                                                  // a summoner: one more foe every 12 s, three of its own at most
+                    if (t % 240 != 0) break;
+                    int own = 0;
+                    for (Foe o : foes.values()) if (o.from == From.CALL && o.nest == -2 - f.mob.getId()) own++;
+                    if (own >= 3) break;
+                    Director.Spawn s = director.one(theme, depth, 3, r);
+                    List<BlockPos> near = new ArrayList<>();
+                    for (BlockPos q : c.low) if (q.distSqr(m.blockPosition()) <= 25 && q.distSqr(m.blockPosition()) >= 4) near.add(q);
+                    if (s == null || near.isEmpty()) break;
+                    BlockPos at = near.get(r.nextInt(near.size()));
+                    incoming.add(new Incoming(s, at, t + 30, From.CALL, -2 - f.mob.getId()));
+                    line(m.position().add(0, m.getBbHeight() * 0.7, 0), Vec3.atBottomCenterOf(at).add(0, 0.5, 0), fx.telegraph());
+                    level.playSound(null, m.blockPosition(), fx.summon(), SoundSource.HOSTILE, 1f, 1.2f);
+                }
+                case HEXER -> {                                                                     // a disruptor: every 8 s a snare under you, a moment to step out
+                    if (t % 160 != 80 || m.distanceToSqr(p) > 400 || !m.hasLineOfSight(p)) break;
+                    zones.add(new Zone(Zk.ROOT, p.position(), 1.8, t + 25, t + 26, m, 0));
+                    line(m.position().add(0, m.getBbHeight() * 0.7, 0), p.position().add(0, 0.2, 0), fx.telegraph());
+                    level.playSound(null, p.blockPosition(), fx.charge(), SoundSource.HOSTILE, 1f, 1.4f);
+                }
                 case CALLER -> {
                     if (f.called || m.getHealth() >= m.getMaxHealth() * 0.5f) break;
                     f.called = true;
@@ -723,38 +800,7 @@ final class Fight {
     }
 
     private boolean raiding(Foe f) {
-        return goal == Goal.WARD && pylon != null && !wardFell && f.id.getLeastSignificantBits() % 2 == 0;
-    }
-
-    private void ward(ServerPlayer p) {
-        if (pylon == null || wardFell) return;
-        if (t % 8 == 0) level.sendParticles(ParticleTypes.END_ROD, pylon.getX() + 0.5, pylon.getY() + 1.2, pylon.getZ() + 0.5, 2, 0.2, 0.3, 0.2, 0.01);
-        if (t % 10 != 0) return;
-        int on = 0;
-        for (Foe f : foes.values()) {
-            double d = f.mob.distanceToSqr(pylon.getX() + 0.5, pylon.getY(), pylon.getZ() + 0.5);
-            if (d < 16) on++;
-            else if (raiding(f)) {                                                                   // a raider's own AI would turn back to the player: it is drawn on, so walking away never saves the pylon
-                f.mob.setTarget(null);
-                if (t % 40 == 0) f.mob.getNavigation().moveTo(pylon.getX() + 0.5, pylon.getY(), pylon.getZ() + 0.5, 1.1);
-                Vec3 to = new Vec3(pylon.getX() + 0.5 - f.mob.getX(), 0, pylon.getZ() + 0.5 - f.mob.getZ()).normalize().scale(0.22);
-                f.mob.setDeltaMovement(f.mob.getDeltaMovement().add(to));
-                f.mob.hurtMarked = true;
-            }
-        }
-        if (on == 0) return;
-        wardHp = Math.max(0, wardHp - on);
-        if (pylonLabel != null) label(pylonLabel, "Pylon " + wardHp + "%", wardHp > 30 ? net.minecraft.ChatFormatting.AQUA : net.minecraft.ChatFormatting.RED);
-        level.playSound(null, pylon, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.3f, 1.8f);
-        if (wardHp <= 0) {
-            wardFell = true;
-            level.setBlock(pylon, Blocks.AIR.defaultBlockState(), 3);
-            level.sendParticles(ParticleTypes.EXPLOSION, pylon.getX() + 0.5, pylon.getY() + 0.5, pylon.getZ() + 0.5, 3, 0.4, 0.4, 0.4, 0);
-            level.playSound(null, pylon, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1f, 0.9f);
-            if (pylonLabel != null) pylonLabel.discard();
-            pylonLabel = null;
-            host.say(p, "The pylon falls. The room will pay nothing; the doors stay barred until time is up.");
-        }
+        return goal == Goal.WARD && pylon != null && !wardFell && pylon.raider(f.id);
     }
 
     // ---- a boss's rules ----
@@ -961,6 +1007,7 @@ final class Fight {
 
     /** The player struck {@code pos}: true when it is one of this fight's nests (the blow is spent on it). */
     boolean strike(ServerPlayer p, BlockPos pos) {
+        if (kit != null && kit.strike(p, pos)) return true;
         for (int i = 0; i < nests.size(); i++) {
             Nest n = nests.get(i);
             if (!n.pos.equals(pos) || n.hp <= 0) continue;
@@ -1174,7 +1221,7 @@ final class Fight {
             boolean in = dx * dx + dz * dz <= z.r() * z.r() && Math.abs(p.getY() - z.at().y) < 1.6;
             switch (z.k()) {
                 case FIRE -> {
-                    if (t % 5 == 0) level.sendParticles(ParticleTypes.FLAME, z.at().x, z.at().y + 0.1, z.at().z, 2, z.r() * 0.4, 0.02, z.r() * 0.4, 0.005);
+                    if (t % 5 == 0) level.sendParticles(fx.linger(), z.at().x, z.at().y + 0.1, z.at().z, 2, z.r() * 0.4, 0.02, z.r() * 0.4, 0.005);
                     if (in && t % 10 == 0) {
                         p.hurt(source(z), z.dmg());
                         p.setSecondsOnFire(2);
@@ -1188,7 +1235,7 @@ final class Fight {
                             int n = Math.max(2, (int) (d.length() * 1.5));
                             for (int k = 0; k <= n; k++) {
                                 Vec3 q = z.at().add(d.scale(k / (double) n));
-                                level.sendParticles(ParticleTypes.FLAME, q.x, q.y + 0.1, q.z, 1, 0, 0, 0, 0);
+                                level.sendParticles(fx.telegraph(), q.x, q.y + 0.1, q.z, 1, 0, 0, 0, 0);
                             }
                         }
                         continue;
@@ -1208,22 +1255,23 @@ final class Fight {
                     if (t % 2 == 0)
                         for (int k = 0; k < 24; k++) {
                             double a = k * Math.PI / 12;
-                            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, z.at().x + Math.cos(a) * grown, z.at().y + 0.2, z.at().z + Math.sin(a) * grown, 1, 0, 0, 0, 0);
+                            level.sendParticles(fx.telegraph(), z.at().x + Math.cos(a) * grown, z.at().y + 0.2, z.at().z + Math.sin(a) * grown, 1, 0, 0, 0, 0);
                         }
                     double dist = Math.sqrt(dx * dx + dz * dz);
                     if (Math.abs(dist - grown) < 0.9 && p.getY() - z.at().y < 0.8 && p.getY() - z.at().y > -1.6 && ringHit.add(z)) p.hurt(source(z), z.dmg());
                 }
                 case BLAST, ROOT -> {
                     if (t < z.arm()) {
-                        if (t % 3 == 0) ring(z, z.k() == Zk.BLAST ? ParticleTypes.FLAME : ParticleTypes.SOUL_FIRE_FLAME);
+                        if (t % 3 == 0) ring(z, fx.telegraph());
                         continue;
                     }
                     if (t != z.arm()) continue;
                     if (z.k() == Zk.BLAST) {
-                        level.sendParticles(ParticleTypes.EXPLOSION, z.at().x, z.at().y + 0.5, z.at().z, 3, z.r() * 0.4, 0.2, z.r() * 0.4, 0);
-                        level.playSound(null, BlockPos.containing(z.at()), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 0.8f, 1.2f);
+                        level.sendParticles(fx.burst(), z.at().x, z.at().y + 0.5, z.at().z, 16, z.r() * 0.4, 0.3, z.r() * 0.4, 0.03);
+                        level.playSound(null, BlockPos.containing(z.at()), fx.impact(), SoundSource.HOSTILE, 0.8f, 1.2f);
                         if (in) {
                             p.hurt(source(z), z.dmg());
+                            fx.bite(p, 0.5f);
                             p.setDeltaMovement(p.getDeltaMovement().add(dx * 0.3, 0.55, dz * 0.3));
                             p.hurtMarked = true;
                         }

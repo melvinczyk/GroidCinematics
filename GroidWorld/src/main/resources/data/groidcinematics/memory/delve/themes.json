@@ -1,5 +1,5 @@
 {
-  "_comment": "A room set: authored rooms joined into floors (memory/delve/Layout), and the mobs that live there. rooms: id, template, variants (other templates of the same room: same size and doorways, one drawn each time it is placed) (a structure; its jigsaw blocks are the doorways, Archaion's coloured concrete marks where its Archaics stand), weight, max (per floor), kinds (what the room may be: combat, ambush, elite, boon (shrine), curse (altar), rest, treasure). start: the room a floor begins in; its doorway whose jigsaw pool is a main_path leads to guardian, the room the floor ends in; boss_room, the room the last floor ends in instead (else the guardian room). size: rooms a floor grows to besides those two. seal: what closes an unused doorway; bars: what locks a room while it is fought. families: role, cost (threat budget), min (first floor depth it appears), weight. elites: elites and floor guardians. boss: the last floor's boss (else the orb tier's memory boss). Entity ids that are not installed are skipped. A room's events (traps on pulses, crumbling floors, rising lava or water, lights dying) are data markers in its template: docs/DELVE_ROOMS.md.",
+  "_comment": "A room set: authored rooms joined into floors (memory/delve/Layout), and the mobs that live there. rooms: id, template, variants (other templates of the same room: same size and doorways, one drawn each time it is placed) (a structure; its jigsaw blocks are the doorways, Archaion's coloured concrete marks where its Archaics stand), weight, max (per floor), kinds (what the room may be: combat, ambush, elite, miniboss (a set's miniboss arena), nemesis (an optional boss may wait there, in a dead end), boon (shrine), curse (altar), rest, treasure). start: the room a floor begins in; its doorway whose jigsaw pool is a main_path leads to guardian, the room the floor ends in; boss_room, the room the last floor ends in instead (else the guardian room). size: rooms a floor grows to besides those two. seal: what closes an unused doorway; bars: what locks a room while it is fought. families: role (melee, ranged, skirmisher, brute, flyer, support, defender, summoner, disruptor: docs/delve/ENCOUNTERS.md), cost (threat budget), min (first floor depth it appears), weight. elites: elites and floor guardians. boss: the last floor's boss (else the orb tier's memory boss). Entity ids that are not installed are skipped. A room's events (traps on pulses, crumbling floors, rising lava or water, lights dying) are data markers in its template: docs/DELVE_ROOMS.md.",
   "themes": [
     {
       "id": "archaion",
@@ -279,7 +279,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ]
         },
         {
@@ -289,7 +290,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ]
         },
         {
@@ -299,7 +301,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ]
         },
         {
@@ -424,7 +427,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ],
           "variants": [
             "groidcinematics:archaion/delve/cistern_undercroft_b"
@@ -437,7 +442,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ],
           "variants": [
             "groidcinematics:archaion/delve/throne_hall_b"
@@ -450,7 +457,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ],
           "variants": [
             "groidcinematics:archaion/delve/siege_gallery_b"
@@ -516,7 +525,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:archaion/delve/reliquary_crypt_b"
@@ -594,6 +604,27 @@
           "role": "brute",
           "cost": 8,
           "min": 3,
+          "weight": 4
+        },
+        {
+          "entity": "alexscaves:underzealot",
+          "role": "summoner",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "alexscaves:watcher",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 2,
+          "weight": 3
+        },
+        {
+          "entity": "legendary_monsters:haunted_guard",
+          "role": "defender",
+          "cost": 5,
+          "min": 1,
           "weight": 4
         }
       ],
@@ -740,7 +771,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -881,7 +914,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ],
           "variants": [
             "groidcinematics:asterion/delve/maze_court_b"
@@ -956,7 +991,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ],
           "variants": [
             "groidcinematics:asterion/delve/arena_stands_b"
@@ -969,7 +1006,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ],
           "variants": [
             "groidcinematics:asterion/delve/ossuary_gallery_b"
@@ -1028,7 +1067,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -1048,7 +1089,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -1068,7 +1111,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -1126,7 +1171,7 @@
         },
         {
           "entity": "graveyard:acolyte",
-          "role": "melee",
+          "role": "summoner",
           "cost": 3,
           "min": 1,
           "weight": 6
@@ -1164,6 +1209,20 @@
           "role": "brute",
           "cost": 8,
           "min": 3,
+          "weight": 4
+        },
+        {
+          "entity": "twilightforest:blockchain_goblin",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "twilightforest:upper_goblin_knight",
+          "role": "defender",
+          "cost": 5,
+          "min": 1,
           "weight": 4
         }
       ],
@@ -1215,7 +1274,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -1275,7 +1336,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -1401,7 +1464,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ],
           "variants": [
             "groidcinematics:toxic/delve/acid_lake_b"
@@ -1414,7 +1479,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ],
           "variants": [
             "groidcinematics:toxic/delve/waste_dump_b"
@@ -1427,7 +1494,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ],
           "variants": [
             "groidcinematics:toxic/delve/bomb_crater_b"
@@ -1537,7 +1606,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -1547,7 +1618,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -1557,7 +1630,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -1678,7 +1753,7 @@
         },
         {
           "entity": "alexscaves:nucleeper",
-          "role": "skirmisher",
+          "role": "disruptor",
           "cost": 5,
           "min": 0,
           "weight": 7
@@ -1687,6 +1762,27 @@
           "entity": "alexscaves:brainiac",
           "role": "brute",
           "cost": 8,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "alexscaves:raycat",
+          "role": "ranged",
+          "cost": 3,
+          "min": 0,
+          "weight": 8
+        },
+        {
+          "entity": "dungeonsdelight:rotten_zombie",
+          "role": "melee",
+          "cost": 2,
+          "min": 0,
+          "weight": 10
+        },
+        {
+          "entity": "skarrier_mobs:gadlisk",
+          "role": "disruptor",
+          "cost": 4,
           "min": 1,
           "weight": 5
         }
@@ -1709,7 +1805,7 @@
       "size": 9,
       "seal": "cataclysm:polished_sandstone",
       "bars": "minecraft:iron_bars",
-      "boss": "cataclysm:ancient_remnant",
+      "boss": "legendary_monsters:dune_sentinel",
       "rooms": [
         {
           "id": "dig_site",
@@ -1745,7 +1841,9 @@
           "max": 0,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -1941,7 +2039,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:tomb/delve/scarab_pit_b"
@@ -1954,7 +2053,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:tomb/delve/obelisk_court_b"
@@ -1967,7 +2067,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:tomb/delve/sunken_barque_b"
@@ -2046,7 +2147,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -2075,7 +2178,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -2085,7 +2190,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -2260,6 +2367,27 @@
           "cost": 8,
           "min": 2,
           "weight": 4
+        },
+        {
+          "entity": "arkane_domains:resurrected_guard",
+          "role": "defender",
+          "cost": 5,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "arkane_domains:gargoyle_entity",
+          "role": "flyer",
+          "cost": 4,
+          "min": 1,
+          "weight": 3
+        },
+        {
+          "entity": "graveyard:acolyte",
+          "role": "summoner",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
         }
       ],
       "elites": [
@@ -2280,7 +2408,7 @@
       "size": 9,
       "seal": "minecraft:tuff",
       "bars": "minecraft:iron_bars",
-      "boss": "eeeabsmobs:immortal",
+      "boss": "eeeabsmobs:relic_annihilator",
       "rooms": [
         {
           "id": "gatehouse",
@@ -2307,7 +2435,9 @@
           "max": 0,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -2317,7 +2447,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:copper/delve/hammer_floor_b"
@@ -2330,7 +2461,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:copper/delve/slag_run_b"
@@ -2343,7 +2475,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:copper/delve/winding_pit_b"
@@ -2622,7 +2755,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -2642,7 +2777,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -2652,7 +2789,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -2674,7 +2813,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ]
         },
         {
@@ -2684,7 +2824,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -2694,7 +2836,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -2887,7 +3031,7 @@
         },
         {
           "entity": "eeeabsmobs:immortal_knight",
-          "role": "brute",
+          "role": "defender",
           "cost": 6,
           "min": 1,
           "weight": 5
@@ -2903,6 +3047,27 @@
           "entity": "cataclysm:the_prowler",
           "role": "brute",
           "cost": 8,
+          "min": 2,
+          "weight": 3
+        },
+        {
+          "entity": "eeeabsmobs:immortal_mage",
+          "role": "ranged",
+          "cost": 4,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "dungeonnowloading:copper_creep",
+          "role": "disruptor",
+          "cost": 3,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "dungeonnowloading:spawner_carrier",
+          "role": "summoner",
+          "cost": 6,
           "min": 2,
           "weight": 3
         }
@@ -2925,7 +3090,7 @@
       "size": 9,
       "seal": "cataclysm:frosted_stone_bricks",
       "bars": "cataclysm:black_steel_fence",
-      "boss": "cataclysm:maledictus",
+      "boss": "legendary_monsters:frostbitten_golem",
       "rooms": [
         {
           "id": "glacier_gate",
@@ -2961,7 +3126,9 @@
           "max": 0,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -2971,7 +3138,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:frozen/delve/interrogation_b"
@@ -2984,7 +3152,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:frozen/delve/ice_cistern_b"
@@ -2997,7 +3166,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:frozen/delve/crevasse_b"
@@ -3243,7 +3413,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -3263,7 +3435,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -3273,7 +3447,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -3283,7 +3459,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -3425,6 +3603,41 @@
           "cost": 8,
           "min": 2,
           "weight": 3
+        },
+        {
+          "entity": "block_factorys_bosses:frozen_skeleton",
+          "role": "melee",
+          "cost": 3,
+          "min": 0,
+          "weight": 8
+        },
+        {
+          "entity": "twilightforest:winter_wolf",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "twilightforest:snow_guardian",
+          "role": "defender",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "twilightforest:stable_ice_core",
+          "role": "ranged",
+          "cost": 3,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "twilightforest:unstable_ice_core",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 3
         }
       ],
       "elites": [
@@ -3445,7 +3658,7 @@
       "size": 9,
       "seal": "minecraft:stone_bricks",
       "bars": "minecraft:iron_bars",
-      "boss": "dungeonnowloading:fairkeeper_ouros",
+      "boss": "legendary_monsters:ancient_guardian",
       "rooms": [
         {
           "id": "gate_hall",
@@ -3478,7 +3691,9 @@
           "max": 0,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -3488,7 +3703,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:stone_labyrinth/delve/hollow_chamber_b"
@@ -3501,7 +3717,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:stone_labyrinth/delve/skeleton_bridge_b"
@@ -3514,7 +3731,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ],
           "variants": [
             "groidcinematics:stone_labyrinth/delve/sunken_court_b"
@@ -3739,7 +3957,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -3749,7 +3969,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -3894,7 +4116,7 @@
         },
         {
           "entity": "dungeonnowloading:spawner_carrier",
-          "role": "brute",
+          "role": "summoner",
           "cost": 7,
           "min": 2,
           "weight": 3
@@ -3903,6 +4125,34 @@
           "entity": "dungeonnowloading:garhold",
           "role": "brute",
           "cost": 8,
+          "min": 2,
+          "weight": 3
+        },
+        {
+          "entity": "twilightforest:kobold",
+          "role": "skirmisher",
+          "cost": 2,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "twilightforest:blockchain_goblin",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "twilightforest:upper_goblin_knight",
+          "role": "defender",
+          "cost": 5,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "skarrier_mobs:stone_golem",
+          "role": "brute",
+          "cost": 7,
           "min": 2,
           "weight": 3
         }
@@ -3957,7 +4207,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -3967,7 +4219,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ]
         },
         {
@@ -3977,7 +4230,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ]
         },
         {
@@ -3987,7 +4241,8 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss"
           ]
         },
         {
@@ -4160,7 +4415,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -4170,7 +4427,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -4290,7 +4549,7 @@
         },
         {
           "entity": "alexscaves:ferrouslime",
-          "role": "melee",
+          "role": "defender",
           "cost": 2,
           "min": 0,
           "weight": 10
@@ -4315,6 +4574,34 @@
           "cost": 7,
           "min": 1,
           "weight": 4
+        },
+        {
+          "entity": "opposing_force:volt",
+          "role": "ranged",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "more_critters:shock_cube",
+          "role": "disruptor",
+          "cost": 3,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "eeeabsmobs:relic_observer",
+          "role": "flyer",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "cataclysm:the_watcher",
+          "role": "flyer",
+          "cost": 4,
+          "min": 1,
+          "weight": 3
         }
       ],
       "elites": [
@@ -4426,7 +4713,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -4436,7 +4725,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -4446,7 +4737,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -4456,7 +4749,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ],
           "variants": [
             "groidcinematics:sanctum/delve/bland_court_b"
@@ -4469,7 +4764,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {
@@ -4479,7 +4776,9 @@
           "max": 1,
           "kinds": [
             "elite",
-            "combat"
+            "combat",
+            "miniboss",
+            "nemesis"
           ]
         },
         {

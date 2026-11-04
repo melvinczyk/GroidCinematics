@@ -32,8 +32,10 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
@@ -869,7 +871,10 @@ public final class Delve {
             for (int to : c.at.link) if (to >= 0) links++;
             dead[c.idx] = links <= 1;
         }
-        Plan.Mods mods = new Plan.Mods(facet == Facet.WARLIKE ? 1 : 0, facet == Facet.MERCANTILE, facet == Facet.HALLOWED, facet == Facet.RELIQUARY, facet == Facet.RELIQUARY || build.oath != null && build.oath.relics(), facet == Facet.MERCANTILE);
+        boolean sure = facet == Facet.HAUNTED || Pact.has(pact, 10) || build.oath != null && build.oath.nemesis();
+        boolean nemesisFoe = !Encounters.roster(theme.id()).nemeses().isEmpty() || trial() != null;
+        Plan.Mods mods = new Plan.Mods(facet == Facet.WARLIKE ? 1 : 0, facet == Facet.MERCANTILE, facet == Facet.HALLOWED, facet == Facet.RELIQUARY,
+                facet == Facet.RELIQUARY || build.oath != null && build.oath.relics(), facet == Facet.MERCANTILE, !nemesisFoe ? 0 : sure ? 2 : 1);
         List<Plan.Part> parts = Plan.assign(floorNo, allowed, dead, dist, route, mods, rnd);
         boolean trial = false;
         for (Floor.Chamber c : floor.rooms) {
@@ -884,24 +889,58 @@ public final class Delve {
             if (floorNo > 0 && (c.kind == RoomKind.COMBAT || c.kind == RoomKind.ELITE) && rnd.nextInt(4) == 0)
                 c.bounty = c.goal == Goal.HOLD || c.goal == Goal.WARD || rnd.nextBoolean() ? Bounty.UNTOUCHED : Bounty.SWIFT;
         }
-        nemesisRoom();
+        foes();
     }
 
-    /** The Nemesis door (docs/delve/OVERHAUL.md section 4): an optional boss in a roomy fight room, from the second floor; likelier as the orb or the Pact asks. Never one the quota would need. */
-    private void nemesisRoom() {
-        if (floorNo < 1) return;
-        boolean sure = facet == Facet.HAUNTED || Pact.has(pact, 10) || build.oath != null && build.oath.nemesis();
-        if (!sure && rnd.nextInt(3) != 0) return;
-        if (MemoryData.trial(tier, rnd) == null) return;
-        Floor.Chamber best = null;
-        for (Floor.Chamber c : floor.rooms)
-            if (c.kind == RoomKind.COMBAT && c.low.size() + c.high.size() >= Plan.ROOMY * 2 && (best == null || c.low.size() > best.low.size())) best = c;
-        if (best == null || fightRooms()[0] <= 2) return;
-        best.kind = RoomKind.NEMESIS;
-        best.goal = Goal.BOSS;
-        best.reward = Reward.RELIC;
-        best.mutator = null;
-        best.bounty = Bounty.NONE;
+    /**
+     * Who waits in the floor's big rooms (docs/delve/ENCOUNTERS.md): a miniboss arena, the guardian's room, an optional boss's dead end and the boss room each
+     * get a variant from the set's roster, chosen now so its door can name it. A miniboss arena with no roster becomes an elite fight; a set with no roster keeps
+     * its old guardian and boss.
+     */
+    /** A hard run (docs/delve/ENCOUNTERS.md): the top orb, or Difficulty 6 and up. Only a hard run may meet a tier 4 boss. */
+    private boolean hard() {
+        return tier == OrbTier.ESOTERIC || pact >= 6;
+    }
+
+    /** The orb's trial boss for a fallback fight, never Mythic (tier 5), tier 4 only in a hard run; null when the orb has none it may use. */
+    @Nullable
+    private MemoryData.Trial trial() {
+        for (int i = 0; i < 8; i++) {
+            MemoryData.Trial t = MemoryData.trial(tier, rnd);
+            if (t == null) return null;
+            int bt = Encounters.tier(t.boss());
+            if (bt < 4 || bt == 4 && hard()) return t;
+        }
+        return null;
+    }
+
+    private void foes() {
+        Set<String> used = new HashSet<>();
+        for (Floor.Chamber c : floor.rooms) assignFoe(c, used);
+    }
+
+    /** One big room's foe from the roster, never one in {@code used}; a miniboss arena with none becomes an elite fight. */
+    private void assignFoe(Floor.Chamber c, Set<String> used) {
+        Encounters.Roster ros = Encounters.roster(theme.id());
+        {
+            List<String> pool = switch (c.kind) {
+                case MINIBOSS -> ros.minibosses();
+                case GUARDIAN -> ros.guardians();
+                case NEMESIS -> ros.nemeses();
+                case BOSS -> ros.bosses();
+                default -> null;
+            };
+            if (pool == null) return;
+            List<String> fresh = new ArrayList<>(pool);
+            fresh.removeAll(used);                                                                  // two big rooms of a floor never hold the same foe
+            Encounters.Variant v = Encounters.pick(fresh.isEmpty() ? pool : fresh, hard(), rnd);
+            c.foe = v == null ? null : v.id();
+            if (v != null) used.add(v.id());
+            if (c.kind == RoomKind.MINIBOSS && v == null) {
+                c.kind = RoomKind.ELITE;
+                c.goal = Goal.PURGE;
+            }
+        }
     }
 
     // ---- the tick ----
@@ -1018,7 +1057,12 @@ public final class Delve {
         c.visited = true;
         dropSigns(c);
         switch (c.kind) {
-            case COMBAT, ELITE, GUARDIAN -> fightIn(p, c);
+            case COMBAT, ELITE -> fightIn(p, c);
+            case GUARDIAN -> {
+                if (c.foe != null) foeIn(p, c, 1.0, 0.45);
+                else fightIn(p, c);
+            }
+            case MINIBOSS -> foeIn(p, c, 1.0, theme.families().size() > 3 ? 0.3 : 0);
             case BOSS -> bossIn(p, c);
             case AMBUSH -> {
                 level.setBlock(c.center, Blocks.CHEST.defaultBlockState(), 2 | 16);
@@ -1031,7 +1075,7 @@ public final class Delve {
             case SHOP -> shop(p, c);
             case EVENT -> event(p, c);
             case RELIQUARY -> relicPick(p, () -> c.cleared = true);
-            case NEMESIS -> nemesisIn(p, c);
+            case NEMESIS -> shrine(p, c);
             default -> c.cleared = true;
         }
     }
@@ -1065,9 +1109,64 @@ public final class Delve {
         DelveEvents.fire(this, p, "room_start", null, build.power, false);
     }
 
+    /**
+     * The optional boss's room (docs/delve/ENCOUNTERS.md): walking in starts nothing. A challenge shrine stands at the far side; standing on it bars the doors
+     * and wakes the boss. The room is a dead end, so leaving it alone costs nothing.
+     */
+    private static final String NL = "\n";
+
+    private void shrine(ServerPlayer p, Floor.Chamber c) {
+        Encounters.Variant v = c.foe == null ? null : Encounters.variant(c.foe);
+        String who = v != null ? v.name() + (v.title().isEmpty() ? "" : ", " + v.title()) : "Something old";
+        BlockPos at = spots(c, 1, p.blockPosition()).get(0);
+        int g = ++groups;
+        ped(g, at, Component.literal("Challenge" + NL).withStyle(net.minecraft.ChatFormatting.RED).append(Component.literal(who + NL + "Optional. Pays a relic, a gem and Fragments." + NL + "Stand here to begin.")
+                .withStyle(net.minecraft.ChatFormatting.WHITE)), () -> {
+            if (state != State.ROAM) return false;
+            nemesisIn(p, c);
+            return true;
+        });
+        level.playSound(null, at, SoundEvents.SOUL_ESCAPE, SoundSource.BLOCKS, 1.2f, 0.6f);
+        say(p, "An optional boss sleeps here. Stand on the shrine to wake it.");
+    }
+
+    /**
+     * A variant's fight (docs/delve/ENCOUNTERS.md): the doors bar, the foe comes at the far end of the room from the player with its name across the screen,
+     * and {@code escort} of a fight's budget with it. {@code strength}: its share of its health (an optional boss is lighter).
+     */
+    private void foeIn(ServerPlayer p, Floor.Chamber c, double strength, double escort) {
+        Encounters.Variant v = c.foe == null ? null : Encounters.variant(c.foe);
+        Mob m = v == null ? null : Spawner.foe(level, spots(c, 1, p.blockPosition()).get(0), v.entity(), p, director.mobLevel(depth()));
+        if (m == null) {                                                                            // its mod is gone: a plain fight in its place
+            GroidCinematics.LOG.warn("[delve] {} could not be made; {} is an elite fight", c.foe, c.piece == null ? "?" : c.piece.id());
+            c.foe = null;
+            if (c.kind == RoomKind.NEMESIS) {
+                c.cleared = true;
+                return;
+            }
+            c.kind = c.kind == RoomKind.GUARDIAN ? RoomKind.GUARDIAN : RoomKind.ELITE;
+            c.goal = Goal.PURGE;
+            fightIn(p, c);
+            return;
+        }
+        fighting = c;
+        floor.lock(c);
+        level.playSound(null, c.center, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1f, 0.6f);
+        endEvents();
+        fight = Fight.variant(level, c, theme, director, depth(), unquiet, rnd, host, p, m, v, strength, List.of(), escort);
+        offered = false;
+        state = State.FIGHT;
+        say(p, c.kind.label + ": " + v.name() + ". The doors are barred.");
+        DelveEvents.fire(this, p, "room_start", null, build.power, false);
+    }
+
     /** A Nemesis: the orb's tier's boss, at half its strength, for a relic, a gem and a fat bank. It is optional and the sign says so. */
     private void nemesisIn(ServerPlayer p, Floor.Chamber c) {
-        MemoryData.Trial trial = MemoryData.trial(tier, rnd);
+        if (c.foe != null) {
+            foeIn(p, c, 0.75, 0);
+            return;
+        }
+        MemoryData.Trial trial = trial();
         UUID id = trial == null ? null : MemoryRealm.spawn(level, c.center, new MemoryData.Trial(trial.boss(), Math.max(1, trial.health() * 0.5), trial.damage()), unquiet);
         Entity e = id == null ? null : level.getEntity(id);
         if (!(e instanceof Mob m)) {
@@ -1126,7 +1225,20 @@ public final class Delve {
                 state = State.BOSS;
                 return;
             }
-        } else if (theme.boss() != null) {
+        } else if (c.foe != null && Encounters.variant(c.foe) != null) {                           // the set's own boss, with its kit (docs/delve/ENCOUNTERS.md)
+            Encounters.Variant v = Encounters.variant(c.foe);
+            Mob m = Spawner.foe(level, spots(c, 1, p.blockPosition()).get(0), v.entity(), p, director.mobLevel(depth()));
+            if (m != null) {
+                boss = m.getUUID();
+                state = State.BOSS;
+                say(p, "Something waits at the end.");
+                endEvents();
+                fight = Fight.variant(level, c, theme, director, depth(), unquiet, rnd, host, p, m, v, 1.0, bossRules, 0);
+                DelveEvents.fire(this, p, "room_start", null, build.power, false);
+                return;
+            }
+        }
+        if (theme.boss() != null && !MinotaurBout.ID.equals(theme.boss()) && Encounters.tier(theme.boss()) < (hard() ? 5 : 4)) {
             EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(theme.boss());
             Entity e = type == null ? null : type.create(level);
             if (e instanceof Mob m) {
@@ -1141,7 +1253,7 @@ public final class Delve {
             }
         }
         if (id == null) {
-            MemoryData.Trial trial = MemoryData.trial(tier, rnd);
+            MemoryData.Trial trial = trial();
             id = trial == null ? null : MemoryRealm.spawn(level, c.center, trial, unquiet);
         }
         if (id == null) {
@@ -1234,6 +1346,18 @@ public final class Delve {
         level.playSound(null, c.center, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 0.8f);
         Fight won = fightWon;
         fightWon = null;
+        if (c.foe != null) firstKill(p, c.foe);
+        if (c.kind == RoomKind.MINIBOSS) {
+            c.cleared = true;
+            spoils.miniboss();
+            elites++;
+            dropKey(p.position());
+            award(15 + depth(), p.position());
+            Runnable then = () -> checkFloor(p);
+            if (c.reward == Reward.RELIC) relicPick(p, () -> gearPick(p, c, RunLoot.Source.ELITE, then));
+            else draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.ELITE, then));
+            return;
+        }
         if (c.kind == RoomKind.NEMESIS) {
             c.cleared = true;
             spoils.nemesis();
@@ -1287,6 +1411,15 @@ public final class Delve {
             default -> { }
         }
         checkFloor(p);
+    }
+
+    /** The first time a player fells a variant (any run): it goes in their Found list, and the run banks Points for it (docs/delve/ENCOUNTERS.md). */
+    private void firstKill(ServerPlayer p, String foe) {
+        if (!mem.found.add("foe:" + foe)) return;
+        Remembrance.changed(p.server);
+        spoils.firstKill();
+        Encounters.Variant v = Encounters.variant(foe);
+        say(p, "First time: " + (v == null ? foe : v.name()) + " felled. +" + Spoils.E_FIRST + " Points.");
     }
 
     /** A bow with few arrows gets eight back when a room is cleared: no run ends for want of ammunition. */
@@ -1804,7 +1937,9 @@ public final class Delve {
             if (t.reward != Reward.NONE) text.append(Component.literal("\n" + t.reward.label).withStyle(net.minecraft.ChatFormatting.WHITE));
             if (t.mutator != null) text.append(Component.literal("\n" + t.mutator.label).withStyle(net.minecraft.ChatFormatting.RED));
             if (t.bounty != Bounty.NONE) text.append(Component.literal("\n" + t.bounty.label).withStyle(net.minecraft.ChatFormatting.GREEN));
-            if (t.kind == RoomKind.NEMESIS) text.append(Component.literal("\nHard. Pays a relic and a gem").withStyle(net.minecraft.ChatFormatting.RED));
+            if (t.foe != null && Encounters.variant(t.foe) != null && (t.kind != RoomKind.NEMESIS || build.oath != null && build.oath.nemesis()))
+                text.append(Component.literal("\n" + Encounters.variant(t.foe).name()).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+            if (t.kind == RoomKind.NEMESIS) text.append(Component.literal("\nOptional. Hard. Pays a relic and a gem").withStyle(net.minecraft.ChatFormatting.RED));
             if (t.kind == RoomKind.BOSS) for (Fight.BossRule r : bossRules) text.append(Component.literal("\n" + r.label + ": " + r.desc).withStyle(net.minecraft.ChatFormatting.RED));
             signs.computeIfAbsent(to, k -> new ArrayList<>()).add(label(at, text, 0.0));
         }
@@ -2148,6 +2283,21 @@ public final class Delve {
         return reactions;
     }
 
+    @Nullable private String devFoe;
+
+    /** Dev: as {@link #devRoom}, with this variant waiting there (a miniboss, guardian or optional boss). */
+    public String devRoom(ServerPlayer p, RoomKind kind, String variant) {
+        devFoe = variant;
+        return devRoom(p, kind);
+    }
+
+    /** Dev: the player stands on the newest pedestal (the optional boss's shrine). */
+    public void devShrine(ServerPlayer p) {
+        if (peds.isEmpty()) return;
+        BlockPos at = peds.get(peds.size() - 1).pos();                                              // the newest: the shrine
+        p.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+    }
+
     /** Dev: the room's kind changed and walked into: a Nemesis, a forge, a reliquary. Answers what happened. */
     public String devRoom(ServerPlayer p, RoomKind kind) {
         if (floor == null) return "no floor";
@@ -2163,7 +2313,10 @@ public final class Delve {
         for (Floor.Chamber c : floor.rooms) if (c.idx > 1 && !c.visited && c.kind != RoomKind.PASSAGE && (best == null || c.low.size() > best.low.size())) best = c;
         if (best == null) return "no room left";
         best.kind = kind;
-        best.goal = kind == RoomKind.NEMESIS ? Goal.BOSS : Goal.PURGE;
+        best.goal = kind == RoomKind.NEMESIS || kind == RoomKind.MINIBOSS ? Goal.BOSS : Goal.PURGE;
+        best.foe = devFoe;
+        if (best.foe == null) assignFoe(best, new HashSet<>());
+        devFoe = null;
         best.visited = true;
         dropSigns(best);
         go(p, best.center);

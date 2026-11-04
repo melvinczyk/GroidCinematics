@@ -58,6 +58,8 @@ final class Floor {
         @Nullable Mutator mutator;
         /** A bonus for how the fight is won, on the door (docs/delve/OVERHAUL.md section 4). */
         Bounty bounty = Bounty.NONE;
+        /** The named foe of a miniboss, guardian, optional boss or boss room: an {@link Encounters} variant id, or null (the set has none). */
+        @Nullable String foe;
         boolean cleared, visited;
 
         Chamber(int idx, Layout.Placed at, Theme.Piece piece) {

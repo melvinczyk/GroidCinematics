@@ -41,8 +41,13 @@ public final class Plan {
     }
 
     /** How an orb's facet bends a floor (docs/delve/OVERHAUL.md section 6). */
-    public record Mods(int extraElites, boolean shopEvery, boolean extraRest, boolean noShrine, boolean relicLikely, boolean plainBoons) {
+    public record Mods(int extraElites, boolean shopEvery, boolean extraRest, boolean noShrine, boolean relicLikely, boolean plainBoons, int nemesis) {
         public static final Mods NONE = new Mods(0, false, false, false, false, false);
+
+        /** {@code nemesis}: 0 no optional boss, 1 one now and then (the default), 2 one for sure. */
+        public Mods(int extraElites, boolean shopEvery, boolean extraRest, boolean noShrine, boolean relicLikely, boolean plainBoons) {
+            this(extraElites, shopEvery, extraRest, noShrine, relicLikely, plainBoons, 1);
+        }
     }
 
     /** As above, bent by {@code mods}. */
@@ -52,6 +57,22 @@ public final class Plan {
         kind[0] = RoomKind.START;
         kind[1] = floor == FLOORS - 1 ? RoomKind.BOSS : RoomKind.GUARDIAN;
         for (int i = 2; i < n; i++) if (allowed.get(i).equals(List.of(RoomKind.PASSAGE))) kind[i] = RoomKind.PASSAGE;
+        // the optional boss first (docs/delve/ENCOUNTERS.md): only ever in a dead end, so nothing lies behind it and it can always be left alone
+        if (floor > 0 && (mods.nemesis() >= 2 || mods.nemesis() == 1 && r.nextInt(3) == 0) && freeFights(kind, allowed) > 3) {
+            int best = -1, score = -1;
+            for (int i = 2; i < n; i++) {
+                if (kind[i] != null || !dead[i] || dist[i] < 2) continue;
+                List<RoomKind> a = allowed.get(i);
+                int s = a.contains(RoomKind.NEMESIS) ? 200 : a.contains(RoomKind.MINIBOSS) ? 100 : -1;
+                if (s < 0) continue;
+                s += dist[i] * 3 + r.nextInt(5);
+                if (s > score) {
+                    score = s;
+                    best = i;
+                }
+            }
+            if (best >= 0) kind[best] = RoomKind.NEMESIS;
+        }
         // the always-rooms first, then the rest in a fresh order each floor: when rooms run short, what goes is different every time
         List<RoomKind> quiet = new ArrayList<>();
         if (!mods.noShrine()) quiet.add(RoomKind.BOON);
@@ -80,6 +101,19 @@ public final class Plan {
             }
             if (best >= 0) kind[best] = q;
         }
+        // a miniboss in one of the set's arenas: now and then on the first floor, every floor after
+        if ((floor > 0 || r.nextBoolean()) && freeFights(kind, allowed) > 3) {
+            int best = -1, score = -1;
+            for (int i = 2; i < n; i++) {
+                if (kind[i] != null || !allowed.get(i).contains(RoomKind.MINIBOSS) || dist[i] < 2) continue;
+                int s = dist[i] * 4 + r.nextInt(6);
+                if (s > score) {
+                    score = s;
+                    best = i;
+                }
+            }
+            if (best >= 0) kind[best] = RoomKind.MINIBOSS;
+        }
         int elites = (floor == 0 ? 0 : floor == FLOORS - 1 ? 2 : 1) + mods.extraElites();
         for (int e = 0; e < elites; e++) {
             int best = -1, score = -1;
@@ -96,7 +130,8 @@ public final class Plan {
         for (int i = 2; i < n; i++) {
             if (kind[i] != null) continue;
             kind[i] = allowed.get(i).contains(RoomKind.AMBUSH) && r.nextInt(4) == 0 && dist[i] >= 2 ? RoomKind.AMBUSH
-                    : allowed.get(i).contains(RoomKind.COMBAT) || allowed.get(i).isEmpty() ? RoomKind.COMBAT : allowed.get(i).get(0);
+                    : allowed.get(i).contains(RoomKind.COMBAT) || allowed.get(i).isEmpty() ? RoomKind.COMBAT
+                    : allowed.get(i).get(0) == RoomKind.NEMESIS ? RoomKind.ELITE : allowed.get(i).get(0);
         }
         List<Part> out = new ArrayList<>();
         for (int i = 0; i < n; i++) {
@@ -134,6 +169,7 @@ public final class Plan {
                 yield x < 22 ? Goal.NEST : x < 36 ? Goal.HUNT : x < 48 ? Goal.HOLD : x < 60 ? Goal.RITUAL : x < 70 ? Goal.WARD : Goal.PURGE;
             }
             case ELITE -> cells >= ROOMY && r.nextBoolean() ? Goal.HUNT : Goal.PURGE;
+            case MINIBOSS, NEMESIS -> Goal.BOSS;
             default -> Goal.PURGE;
         };
     }
@@ -157,6 +193,8 @@ public final class Plan {
         return switch (k) {
             case ELITE -> r.nextInt(4) == 0 ? Reward.RELIC : Reward.BOON_RARE;
             case GUARDIAN -> Reward.BOON_RARE;
+            case MINIBOSS -> r.nextInt(3) == 0 ? Reward.RELIC : Reward.BOON_RARE;
+            case NEMESIS -> Reward.RELIC;
             case AMBUSH -> r.nextBoolean() ? Reward.BOON_RARE : Reward.FRAGMENTS;
             case COMBAT -> {
                 int x = r.nextInt(20);
@@ -168,7 +206,7 @@ public final class Plan {
 
     @Nullable
     private static Mutator mutator(RoomKind k, int floor, Route route, RandomSource r) {
-        if (!k.fights || k == RoomKind.BOSS || k == RoomKind.NEMESIS) return null;
+        if (!k.fights || k == RoomKind.BOSS || k == RoomKind.NEMESIS || k == RoomKind.MINIBOSS) return null;
         if (route.mutator() != null) return route.mutator();
         if (floor == 0) return null;
         double chance = k == RoomKind.ELITE ? 0.4 : k == RoomKind.AMBUSH ? 0.35 : 0.2;

@@ -18,7 +18,7 @@ import java.util.Map;
  * cut into waves by role: the quick ones first, shooters next, brutes last.
  */
 final class Director {
-    enum Variant { NONE, HOLLOW, BULWARK, VEILED, BOMBER, MENDER, ANCHOR, CALLER;
+    enum Variant { NONE, HOLLOW, BULWARK, VEILED, BOMBER, MENDER, ANCHOR, CALLER, CONJURER, HEXER;
         /** A foe's knack: what it does, shown by its name and its particles (docs/delve/OVERHAUL.md section 4). */
         boolean knack() {
             return ordinal() >= BOMBER.ordinal();
@@ -68,6 +68,16 @@ final class Director {
     double dread;
     /** The shape of the fight last drawn. */
     Squad squad = Squad.MIXED;
+    /** The authored squad last drawn (docs/delve/ENCOUNTERS.md), or null; and the room it is for: SMALL, MEDIUM, LARGE or VERTICAL ({@link #sizeOf}). */
+    @Nullable Encounters.Squad named;
+    String room = "MEDIUM";
+
+    /** A room's size class from its open floor: under 120 cells small, under 350 medium, else large; vertical when a third of it is up high. */
+    static String sizeOf(int low, int high) {
+        int cells = low + high;
+        if (high * 3 >= cells && cells >= 120) return "VERTICAL";
+        return cells < Plan.ROOMY ? "SMALL" : cells < Plan.ARENA ? "MEDIUM" : "LARGE";
+    }
 
     static double budget(int depth, boolean unquiet) {
         return (6 + depth * 1.6) * (unquiet ? 1.3 : 1.0);
@@ -80,7 +90,10 @@ final class Director {
     List<List<Spawn>> purge(Theme t, int depth, boolean elite, boolean guardian, boolean unquiet, double scale, RandomSource r) {
         squad = squad(depth, r);
         double budget = budget(depth, unquiet) * scale * 1.15 * budgetMult * (1 + dread) * (squad == Squad.SWARM ? 1.2 : 1);                                  // waves overlap: a little more in all than one wave held
-        List<Spawn> escorts = fresh(t, depth, elite || guardian ? budget * 0.55 : budget, r);
+        named = null;
+        List<Spawn> escorts = r.nextInt(10) < 6 ? authored(t, depth, elite || guardian ? budget * 0.55 : budget, elite, r) : null;
+        if (escorts == null) escorts = fresh(t, depth, elite || guardian ? budget * 0.55 : budget, r);
+        else squad = Squad.MIXED;
         List<List<Spawn>> out = new ArrayList<>();
         if (guardian) {
             out.addAll(split(escorts, escorts.size() >= 6 ? 2 : 1));
@@ -94,6 +107,65 @@ final class Director {
             out.addAll(split(escorts, escorts.size() >= 9 ? 3 : escorts.size() >= 5 ? 2 : 1));
         }
         return out;
+    }
+
+    /**
+     * A fight from the set's authored squads (docs/delve/ENCOUNTERS.md): one that suits the room (and an elite room, when {@code elite}) and whose roles the
+     * set can fill at this depth, its slots filled from the table, cut to the budget. Null when none fits (the budget buy is used instead).
+     */
+    @Nullable
+    List<Spawn> authored(Theme t, int depth, double budget, boolean elite, RandomSource r) {
+        List<Encounters.Squad> fit = new ArrayList<>(), stale = new ArrayList<>();
+        for (Encounters.Squad s : Encounters.roster(t.id()).squads()) {
+            if (s.elite() != elite && s.elite()) continue;
+            if (!s.rooms().isEmpty() && !s.rooms().contains(room)) continue;
+            boolean ok = true;
+            for (Encounters.Slot sl : s.slots()) if (sl.min() > 0 && pool(t, depth, sl.role()).isEmpty()) ok = false;   // an optional slot the set cannot fill is left empty
+            if (ok) (recent.contains("squad:" + s.name()) ? stale : fit).add(s);
+        }
+        if (fit.isEmpty()) fit = stale;                                                            // all drawn lately: one of them again rather than none
+        if (fit.isEmpty()) return null;
+        Encounters.Squad s = fit.get(r.nextInt(fit.size()));
+        List<Spawn> out = new ArrayList<>();
+        double left = budget;
+        for (int pass = 0; pass < 2; pass++)                                                       // the minimum of every slot first, then more while the budget lasts
+            for (Encounters.Slot sl : s.slots()) {
+                int want = pass == 0 ? sl.min() : sl.max() - sl.min();
+                for (int i = 0; i < want; i++) {
+                    List<Theme.Family> pool = pool(t, depth, sl.role());
+                    if (pool.isEmpty()) break;
+                    Theme.Family f = pool.get(r.nextInt(pool.size()));
+                    if (pass > 0 && f.cost() > left) break;
+                    left -= f.cost();
+                    out.add(new Spawn(f.entity(), sl.role(), knack(sl.role(), depth, r), List.of(), false, false, false));
+                }
+            }
+        if (out.isEmpty()) return null;
+        out.sort(Comparator.comparingInt(x -> order(x.role())));
+        named = s;
+        recent.addLast("squad:" + s.name());
+        while (recent.size() > REMEMBER) recent.removeFirst();
+        return out;
+    }
+
+    /** The table's families that can play {@code role} at this depth: those listed under it, or for a knack role any that can be given the knack. */
+    private static List<Theme.Family> pool(Theme t, int depth, Theme.Role role) {
+        List<Theme.Family> out = new ArrayList<>();
+        for (Theme.Family f : t.families()) if (f.min() <= unlock(depth) && f.role() == role) out.add(f);
+        if (out.isEmpty() && (role == Theme.Role.SUPPORT || role == Theme.Role.DEFENDER || role == Theme.Role.SUMMONER || role == Theme.Role.DISRUPTOR))
+            for (Theme.Family f : t.families()) if (f.min() <= unlock(depth) && f.cost() <= 5 && (f.role() == Theme.Role.MELEE || f.role() == Theme.Role.RANGED)) out.add(f);
+        return out;
+    }
+
+    /** A knack role always carries its knack; the rest are drawn as before. */
+    static Variant knack(Theme.Role role, int depth, RandomSource r) {
+        return switch (role) {
+            case SUPPORT -> Variant.MENDER;
+            case DEFENDER -> Variant.ANCHOR;
+            case SUMMONER -> Variant.CONJURER;
+            case DISRUPTOR -> Variant.HEXER;
+            default -> variant(depth, role, r);
+        };
     }
 
     /** Pure enough: a fight's shape; from depth 4 about two in five lean, rising a little. */
@@ -150,7 +222,7 @@ final class Director {
         int x = r.nextInt(total), i = 0;
         while ((x -= pool.get(i).weight()) >= 0) i++;
         Theme.Family f = pool.get(i);
-        return new Spawn(f.entity(), f.role(), variant(depth, f.role(), r), List.of(), false, false, false);
+        return new Spawn(f.entity(), f.role(), knack(f.role(), depth, r), List.of(), false, false, false);
     }
 
     /** Escorts not drawn in the last few rooms. */
@@ -183,8 +255,8 @@ final class Director {
 
     private static int order(Theme.Role role) {
         return switch (role) {
-            case MELEE, SKIRMISHER, FLYER -> 0;
-            case RANGED, SUPPORT -> 1;
+            case MELEE, SKIRMISHER, FLYER, DISRUPTOR -> 0;
+            case RANGED, SUPPORT, DEFENDER, SUMMONER -> 1;
             case BRUTE -> 2;
         };
     }
@@ -243,7 +315,7 @@ final class Director {
             Theme.Family f = pool.get(i);
             left -= f.cost();
             count.merge(f.role(), 1, Integer::sum);
-            out.add(new Spawn(f.entity(), f.role(), variant(depth, f.role(), r), List.of(), false, false, false));
+            out.add(new Spawn(f.entity(), f.role(), knack(f.role(), depth, r), List.of(), false, false, false));
         }
         return out;
     }
@@ -258,6 +330,9 @@ final class Director {
                 case FLYER -> Variant.CALLER;
                 case BRUTE -> Variant.ANCHOR;
                 case RANGED, SUPPORT -> Variant.MENDER;
+                case DEFENDER -> Variant.ANCHOR;
+                case SUMMONER -> Variant.CONJURER;
+                case DISRUPTOR -> Variant.HEXER;
             };
         }
         Variant[] v = {Variant.HOLLOW, Variant.BULWARK, Variant.VEILED};

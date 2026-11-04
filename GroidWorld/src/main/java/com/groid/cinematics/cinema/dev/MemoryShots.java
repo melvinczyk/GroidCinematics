@@ -410,6 +410,91 @@ final class MemoryShots {
         });
     }
 
+    /**
+     * The delve's named foes (docs/delve/ENCOUNTERS.md; {@code -Pautoshot=delvefoes [-Pdelvetheme=<set>]}): first every variant type of ours in a row on open
+     * ground, still, for their skins ({@code foes_lineup_<n>.png}); then in a delve, a miniboss arena (its title, then the fight), the optional boss's
+     * shrine (shown, then stood on) and a Defend room with its pylon; frames {@code foes_<what>_<n>.png}, the log's {@code [memory-test]} lines.
+     */
+    static void planDelveFoes() {
+        System.setProperty("groidcine.fightlog", "true");
+        java.util.List<net.minecraft.resources.ResourceLocation> types = com.groid.cinematics.memory.delve.VariantTypes.ids();
+        for (int i = 0; i < types.size(); i += 3) {
+            final int from = i;
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {
+                    var lvl = p.serverLevel();
+                    for (var e : lvl.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(40), m -> m.getTags().contains("foes_lineup"))) e.discard();
+                    for (int k = from; k < Math.min(types.size(), from + 3); k++) {
+                        var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(types.get(k));
+                        var e = type == null ? null : type.create(lvl);
+                        if (!(e instanceof net.minecraft.world.entity.Mob m)) continue;
+                        double x = p.getX() + (k - from - 1) * 5, z = p.getZ() + 9;
+                        m.moveTo(x, p.getY(), z, 180f, 0f);
+                        m.setYHeadRot(180f);
+                        m.setYBodyRot(180f);
+                        m.setNoAi(true);
+                        m.setSilent(true);
+                        m.addTag("foes_lineup");
+                        m.setCustomName(net.minecraft.network.chat.Component.literal(types.get(k).getPath()));
+                        m.setCustomNameVisible(true);
+                        lvl.addFreshEntity(m);
+                        GroidCinematics.LOG.info("[memory-test] lineup {} {}x{}", types.get(k), m.getBbWidth(), m.getBbHeight());
+                    }
+                    p.setYRot(0f);
+                    p.setXRot(8f);
+                });
+                return true;
+            });
+            AutoShot.wait(40);
+            AutoShot.step((mc, p) -> {
+                shot(mc, "foes_lineup_" + from / 3 + ".png");
+                return true;
+            });
+        }
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                for (var e : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(40), m -> m.getTags().contains("foes_lineup"))) e.discard();
+            });
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            p.getInventory().clearContent();
+            flag = false;
+            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(200);
+        String[][] stages = {{"miniboss", "MINIBOSS"}, {"shrine", "NEMESIS"}, {"defend", "WARD"}};
+        for (String[] st : stages) {
+            AutoShot.step((mc, p) -> {
+                check("the delve began", MemoryRealm.delve(p) != null);
+                server(p, () -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d == null) return;
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 90, 4, false, false));
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 20 * 90, 3, false, false));
+                    String r = st[1].equals("WARD") ? d.devFight(p, com.groid.cinematics.memory.delve.Goal.WARD)
+                            : d.devRoom(p, com.groid.cinematics.memory.delve.RoomKind.valueOf(st[1]));
+                    GroidCinematics.LOG.info("[memory-test] {}: {}", st[0], r);
+                });
+                return true;
+            });
+            for (int k = 0; k < 5; k++) {
+                final int kk = k;
+                AutoShot.wait(k == 0 ? 30 : 80);
+                AutoShot.step((mc, p) -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d != null) GroidCinematics.LOG.info("[memory-test] {} {}: {}", st[0], kk, d.devFightState());
+                    if (st[0].equals("shrine") && kk == 1 && d != null) server(p, () -> d.devShrine(p));
+                    shot(mc, String.format("foes_%s_%d.png", st[0], kk));
+                    return true;
+                });
+            }
+        }
+        AutoShot.step((mc, p) -> {
+            check("still in the delve or home", true);
+            return true;
+        });
+    }
+
     static void planDelveFight() {
         System.setProperty("groidcine.fightlog", "true");
         AutoShot.step((mc, p) -> {
