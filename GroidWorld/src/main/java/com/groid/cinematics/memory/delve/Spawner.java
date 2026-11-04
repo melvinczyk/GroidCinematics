@@ -24,7 +24,7 @@ import java.util.UUID;
 /** Makes a {@link Director.Spawn} real: the entity, its depth scaling, its variant, an elite's name and traits (which {@link Fight} runs) and the room's mutator. */
 final class Spawner {
     /** Tags on a delve elite (any elite, a guardian, a hunt's marked one) and on one that is warded just now ({@link Trait#WARDING}). */
-    static final String ELITE = "delve_elite", WARDED = "delve_warded";
+    static final String ELITE = "delve_elite", WARDED = "delve_warded", REFLECT = "delve_reflect", ANCHORED = "delve_anchored";
     private static final UUID DEPTH_HP = id(1), DEPTH_DMG = id(2), VARIANT = id(3), VARIANT2 = id(4), ELITE_HP = id(7), ELITE_DMG = id(8), MUT = id(9);
 
     private Spawner() {}
@@ -69,6 +69,10 @@ final class Spawner {
                 m.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, Integer.MAX_VALUE, 0, false, false));
                 prefix = "Veiled ";
             }
+            case BOMBER -> prefix = "Bomber ";
+            case MENDER -> prefix = "Mender ";
+            case ANCHOR -> prefix = "Anchor ";
+            case CALLER -> prefix = "Caller ";
             default -> { }
         }
         if (s.elite()) {
@@ -83,6 +87,7 @@ final class Spawner {
             if (s.leader()) m.addEffect(new MobEffectInstance(MobEffects.GLOWING, Integer.MAX_VALUE, 0, false, false));
         } else if (!prefix.isEmpty()) {
             m.setCustomName(Component.literal(prefix + m.getType().getDescription().getString()));
+            if (s.variant().knack()) m.setCustomNameVisible(true);                                  // you must be able to read who to kill first
         }
         if (mut == Mutator.FRENZY) mod(m, Attributes.MOVEMENT_SPEED, MUT, 0.3, AttributeModifier.Operation.MULTIPLY_BASE);
         else if (mut == Mutator.GLASS) mod(m, Attributes.ATTACK_DAMAGE, MUT, 0.5, AttributeModifier.Operation.MULTIPLY_TOTAL);

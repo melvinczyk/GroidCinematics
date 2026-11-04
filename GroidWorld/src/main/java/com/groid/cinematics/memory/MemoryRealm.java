@@ -37,7 +37,9 @@ public final class MemoryRealm {
     /** The tag on a memory's boss: no fight, no ledger, no loot ({@code BossRoster.summon}). */
     public static final String TAG = "groid.memory";
     private static final UUID BUFF = UUID.fromString("5b2d7f1e-3c40-4a9b-8f6d-1e0a7c9b2d44");
-    private static final int CLEAR_DELAY = 100, LIMIT_TICKS = 20 * 60 * 20, DELVE_LIMIT_TICKS = 20 * 60 * 35;
+    private static final int CLEAR_DELAY = 100, LIMIT_TICKS = 20 * 60 * 20;
+    /** A delve's clock (it is on the HUD and warns: docs/delve/OVERHAUL.md section 1): roomy, for the Dread is what makes time count. */
+    public static final int DELVE_LIMIT_TICKS = 20 * 60 * 45;
     private static final Map<UUID, Run> RUNS = new HashMap<>();
 
     /** What a memory is: a boss room, or the maze with the hunter. */
@@ -60,6 +62,8 @@ public final class MemoryRealm {
         boolean woke;                                                   // the delve was left at a Wake pedestal
         int gone;                                                       // ticks the boss has been missing or dead
         boolean won;
+        boolean timedOut;
+        net.minecraft.nbt.CompoundTag orbTag;                           // what the orb carried: a refund gives it back whole
 
         Run(UUID player, int slot, BlockPos origin, OrbTier tier, boolean unquiet, long start) {
             this.player = player;
@@ -112,18 +116,27 @@ public final class MemoryRealm {
 
     /** {@code pact}: the orb's Pact level (docs/delve/ROGUELIKE.md §4); only a delve reads it. */
     public static boolean enter(ServerPlayer p, OrbTier tier, boolean unquiet, boolean force, Kind kind, int pact) {
+        return enter(p, tier, unquiet, force, kind, pact, ItemStack.EMPTY);
+    }
+
+    /**
+     * {@code orb}: the orb used, for its facet (docs/delve/OVERHAUL.md section 6). An orb with a Pact or a facet always opens a delve: you asked for one. A plain orb stays a mystery.
+     */
+    public static boolean enter(ServerPlayer p, OrbTier tier, boolean unquiet, boolean force, Kind kind, int pact, ItemStack orb) {
         MinecraftServer server = p.server;
+        com.groid.cinematics.memory.delve.Facet facet = orb.isEmpty() ? null : com.groid.cinematics.memory.delve.Facet.of(orb);
+        if (kind == null && (pact > 0 || facet != null) && com.groid.cinematics.memory.delve.Delve.available()) kind = Kind.DELVE;
         if (!force && !Unlock.open(server)) return no(p, "The memories do not stir.");
         if (RUNS.containsKey(p.getUUID()) || p.level().dimension().equals(DIM)) return no(p, "You are already in a memory.");
-        if (Journal.exists(p)) return no(p, "Your last memory has not given you back yet. Log out and in.");
+        if (Journal.exists(p)) return no(p, "Your last run has not finished closing. Log out and back in.");
         ServerLevel mem = server.getLevel(DIM);
-        if (mem == null) return no(p, "The memory realm is not in this world.");
+        if (mem == null) return no(p, "The dungeon is not in this world.");
         Kind what = kind != null ? kind : roll(p);
         MemoryData.Trial trial = what == Kind.TRIAL ? MemoryData.trial(tier, p.getRandom()) : null;
-        if (what == Kind.TRIAL && trial == null) return no(p, "No memory is ready for this orb.");
+        if (what == Kind.TRIAL && trial == null) return no(p, "This orb cannot open anything right now.");
         int slot = Plots.take();
         if (slot < 0) return no(p, "The memories are all taken. Try again in a moment.");
-        if (!Journal.save(p, tier, unquiet)) {
+        if (!Journal.save(p, tier, unquiet, orb.isEmpty() || orb.getTag() == null ? null : orb.getTag())) {
             Plots.free(slot);
             return no(p, "Your gear could not be set aside. Nothing was taken.");
         }
@@ -136,6 +149,7 @@ public final class MemoryRealm {
                 run.delve = new com.groid.cinematics.memory.delve.Delve(mem, o, tier, unquiet, p.getRandom(), p.getUUID());
                 run.pact = pact;
                 run.delve.pact(pact);
+                run.delve.orb(facet, orb.isEmpty() ? "" : com.groid.cinematics.memory.delve.Facet.set(orb));
                 Kit.give(p);
                 run.delve.start(p);
             } else if (what == Kind.LABYRINTH) {
@@ -153,15 +167,15 @@ public final class MemoryRealm {
             GroidCinematics.LOG.error("[memory] the run could not start for {}", p.getGameProfile().getName(), e);
             RUNS.put(p.getUUID(), run);
             finish(run, Outcome.LOST, true);                              // the orb is kept: this returns false
-            return no(p, "The memory would not form. Your orb is kept.");
+            return no(p, "The dungeon could not be built. Your orb is kept.");
         }
         if (what == Kind.TRIAL && run.boss == null) {
             RUNS.put(p.getUUID(), run);
             finish(run, Outcome.LOST, true);
-            return no(p, "The memory would not form. Your orb is kept.");
+            return no(p, "The dungeon could not be built. Your orb is kept.");
         }
         RUNS.put(p.getUUID(), run);
-        p.displayClientMessage(Component.literal(unquiet ? "An unquiet memory." : "A memory."), true);
+        p.displayClientMessage(Component.literal(unquiet ? "An Unquiet run." : "The run begins."), true);
         return true;
     }
 
@@ -205,7 +219,7 @@ public final class MemoryRealm {
                 else p.getPersistentData().put(RETURN, j.copy());
                 if (run.delve != null && how != Outcome.ABANDONED) payDelve(p, run, how);
                 else if (how == Outcome.WON) pay(p, run);
-                else if (how == Outcome.ABANDONED && j.getBoolean("refund")) give(p, Orbs.stack(run.tier, run.unquiet));
+                else if (how == Outcome.ABANDONED && j.getBoolean("refund")) give(p, Orbs.refund(j, run.tier, run.unquiet));
             }
         }
         ServerLevel mem = server == null ? null : server.getLevel(DIM);
@@ -225,7 +239,7 @@ public final class MemoryRealm {
 
     private static void pay(ServerPlayer p, Run run) {
         for (ItemStack s : MemoryData.reward(run.tier, run.unquiet, p.getRandom())) give(p, s);
-        p.displayClientMessage(Component.literal("The memory gives its due."), false);
+        p.displayClientMessage(Component.literal("Run cleared."), false);
     }
 
     /**
@@ -236,7 +250,8 @@ public final class MemoryRealm {
         var sp = run.delve.spoils();
         var end = run.woke ? com.groid.cinematics.memory.delve.Spoils.End.WOKE
                 : how == Outcome.WON ? com.groid.cinematics.memory.delve.Spoils.End.WON : com.groid.cinematics.memory.delve.Spoils.End.LOST;
-        int paid = sp.paid(end, run.pact, run.unquiet);
+        var facet = run.delve.facet();
+        int paid = (int) Math.floor(sp.paid(end, run.pact, run.unquiet) * (facet == null ? 1 : facet.spoils));
         int echoes = sp.echoes(run.pact);
         var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
         int pactBefore = rec.pact;
@@ -244,11 +259,27 @@ public final class MemoryRealm {
         rec.ended(echoes, end == com.groid.cinematics.memory.delve.Spoils.End.WON, run.pact);
         com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
         rec.log(run.delve.theme().name() + "|" + run.delve.className() + "|" + run.pact + "|" + end + "|" + run.delve.floorReached() + "|" + paid + "|" + echoes + "|" + run.delve.boonsHeld());
-        if (paid > 0) for (ItemStack s : MemoryData.reward(run.tier, paid / 40.0, p.getRandom())) give(p, s);
-        String how2 = end == com.groid.cinematics.memory.delve.Spoils.End.WON ? "The memory gives its due." : end == com.groid.cinematics.memory.delve.Spoils.End.WOKE ? "You wake with what you carried out." : "An unfinished memory gives nothing. " + rec.carried + " Fragments wait for your next delve.";
-        p.displayClientMessage(Component.literal(how2 + " Spoils " + paid + ", Echoes +" + echoes + " (" + rec.echoes + ").").withStyle(net.minecraft.ChatFormatting.GOLD), false);
-        if (rec.pact > pactBefore)
-            p.displayClientMessage(Component.literal("A new Pact is open: " + com.groid.cinematics.memory.delve.Pact.NAMES[rec.pact] + ". Sneak-use an orb to take it.").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), false);
+        run.delve.tally(rec, end);
+        List<com.groid.cinematics.memory.delve.Deeds.Deed> deeds = com.groid.cinematics.memory.delve.Deeds.settle(rec);
+        com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
+        List<ItemStack> payout = new ArrayList<>();
+        if (paid > 0) {
+            payout.addAll(MemoryData.reward(run.tier, paid / 40.0, run.pact, facet, p.getRandom()));
+            payout.addAll(MemoryData.gems(run.tier, MemoryData.gemCount(paid) + run.delve.gemsOwed(), false, p.getRandom()));
+            if (end == com.groid.cinematics.memory.delve.Spoils.End.WON) payout.addAll(MemoryData.gems(run.tier, 1, true, p.getRandom()));   // the boss's cache: a step up
+        }
+        if (end == com.groid.cinematics.memory.delve.Spoils.End.WON && p.getRandom().nextDouble() < MemoryData.orbBack(run.pact)) payout.add(Orbs.roll(run.tier, p.getRandom()));
+        List<String> itemLines = new ArrayList<>();
+        for (ItemStack s : payout) {
+            itemLines.add(s.save(new CompoundTag()).toString());
+            give(p, s);
+        }
+        List<String> deedLines = new ArrayList<>();
+        for (var d : deeds) {
+            deedLines.add(d.name() + (d.echoes() > 0 ? " +" + d.echoes() : ""));
+        }
+        com.groid.cinematics.core.net.CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p),
+                new com.groid.cinematics.core.net.CineNetwork.OpenDelveBook(1, run.delve.summary(end, paid, echoes, itemLines, deedLines, run.timedOut, rec.pact > pactBefore ? "Difficulty " + rec.pact : "")));
         GroidCinematics.LOG.info("[delve] {} ends ({}): {} points banked, {} paid, {} echoes, pact {}", p.getGameProfile().getName(), end, sp.points(), paid, echoes, run.pact);
     }
 
@@ -263,7 +294,10 @@ public final class MemoryRealm {
         long now = server.overworld().getGameTime();
         for (Run run : new ArrayList<>(RUNS.values())) {
             if (run.endAt > 0 && now >= run.endAt) finish(run, run.won ? Outcome.WON : Outcome.LOST, true);
-            else if (run.endAt < 0 && now - run.start > (run.delve != null ? DELVE_LIMIT_TICKS : LIMIT_TICKS)) lose(run, "The memory fades. Time ran out.");
+            else if (run.endAt < 0 && now - run.start > (run.delve != null ? DELVE_LIMIT_TICKS : LIMIT_TICKS)) {
+                run.timedOut = true;
+                lose(run, "Time ran out.");
+            }
             else if (server.getPlayerList().getPlayer(run.player) == null) finish(run, Outcome.ABANDONED, false);
             else if (run.endAt < 0 && run.delve != null) {
                 ServerPlayer dp = server.getPlayerList().getPlayer(run.player);
@@ -273,12 +307,12 @@ public final class MemoryRealm {
                     run.woke = true;                                             // left at a Wake pedestal: paid as a wake, after the clear delay
                     run.won = true;
                     run.endAt = server.overworld().getGameTime() + 20;
-                    dp.displayClientMessage(Component.literal("You let the memory go."), true);
+                    dp.displayClientMessage(Component.literal("You leave with your rewards."), true);
                 }
-                else if (r == com.groid.cinematics.memory.delve.Delve.Result.LOST && RUNS.containsKey(run.player)) lose(run, "The memory breaks.");
+                else if (r == com.groid.cinematics.memory.delve.Delve.Result.LOST && RUNS.containsKey(run.player)) lose(run, "You died.");
                 else if (r == com.groid.cinematics.memory.delve.Delve.Result.BROKEN && RUNS.containsKey(run.player)) {
                     finish(run, Outcome.ABANDONED, true);                    // not the player's doing: back to the world, the orb returned
-                    dp.displayClientMessage(Component.literal("The memory could not be held. Your orb is returned."), true);
+                    dp.displayClientMessage(Component.literal("Something went wrong. Your orb is returned."), true);
                 }
             } else if (run.endAt < 0 && run.lab != null) {
                 ServerPlayer lp = server.getPlayerList().getPlayer(run.player);
@@ -305,7 +339,7 @@ public final class MemoryRealm {
         run.won = true;
         run.endAt = server.overworld().getGameTime() + CLEAR_DELAY;
         ServerPlayer p = server.getPlayerList().getPlayer(run.player);
-        if (p != null) p.displayClientMessage(Component.literal("The memory is cleared."), true);
+        if (p != null) p.displayClientMessage(Component.literal("Run cleared."), true);
     }
 
     /** True if the death was a memory's (cancel it): the run is lost, the player is whole. */
@@ -314,7 +348,7 @@ public final class MemoryRealm {
         if (run == null) return false;
         if (run.delve != null && run.endAt < 0 && run.delve.secondWind(p)) return true;
         p.setHealth(p.getMaxHealth());
-        lose(run, "The memory fades.");
+        lose(run, "You died.");
         return true;
     }
 
@@ -334,7 +368,7 @@ public final class MemoryRealm {
     public static boolean leave(ServerPlayer p) {
         Run run = RUNS.get(p.getUUID());
         if (run == null) return false;
-        lose(run, "You left the memory.");
+        lose(run, "You left the dungeon.");
         return true;
     }
 
@@ -349,8 +383,8 @@ public final class MemoryRealm {
         if (j != null) {
             if (j.getBoolean("refund")) {
                 OrbTier t = OrbTier.valueOf(j.getString("tier").toUpperCase());
-                give(p, Orbs.stack(t, j.getBoolean("unquiet")));
-                p.displayClientMessage(Component.literal("Your memory was cut short. The orb is returned."), false);
+                give(p, Orbs.refund(j, t, j.getBoolean("unquiet")));
+                p.displayClientMessage(Component.literal("Your run was cut short. Your orb is returned."), false);
             }
             back(p, j);
             p.getPersistentData().remove(RETURN);

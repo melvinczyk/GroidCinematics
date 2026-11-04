@@ -1,35 +1,165 @@
 {
-  "_comment": "DUMMY VALUES. Only items the pack has today (Apotheosis 7.3.5): the new Apotheosis, Apotheotic Additions and Fallen are not installed yet, so nothing here names them. Paid on a clear, after the player's own gear is back. An item id that is not installed is skipped with a log line. The Unquiet orb doubles every count and rolls the first entry twice. Swap to _planned when those mods go in (docs/proposals/POST_AZAZEL.md).",
-  "artifact": [
-    {"item": "apotheosis:mythic_material", "min": 2, "max": 4, "chance": 1.0},
-    {"item": "apotheosis:gem_dust", "min": 8, "max": 16, "chance": 1.0},
-    {"item": "apotheosis:sigil_of_socketing", "min": 1, "max": 1, "chance": 0.25}
-  ],
-  "heirloom": [
-    {"item": "apotheosis:ancient_material", "min": 1, "max": 3, "chance": 1.0},
-    {"item": "apotheosis:gem_dust", "min": 12, "max": 24, "chance": 1.0},
-    {"item": "apotheosis:sigil_of_socketing", "min": 1, "max": 2, "chance": 0.4}
-  ],
-  "esoteric": [
-    {"item": "apotheosis:ancient_material", "min": 3, "max": 6, "chance": 1.0},
-    {"item": "apotheosis:gem_dust", "min": 20, "max": 32, "chance": 1.0},
-    {"item": "apotheosis:sigil_of_socketing", "min": 1, "max": 3, "chance": 0.6}
-  ],
-  "_planned": {
-    "artifact": [
-      {"item": "apotheotic_additions:artifact_material", "min": 2, "max": 4, "chance": 1.0},
-      {"item": "apotheosis:gem_dust", "min": 8, "max": 16, "chance": 1.0},
-      {"item": "apotheosis:sigil_of_rebirth", "min": 1, "max": 2, "chance": 0.5}
+ "_comment": "Values are the owner's to tune (docs/delve/OVERHAUL.md section 9). items: the first one installed is paid, so the planned Artifact, Heirloom and Esoteric materials take over the day their jars go in (their ids are as read from docs: check them then). cat: material, dust or sigil, what an orb's facet bends. minPact: only at this Pact or above. min/max per 40 paid points. gem: the rarity of the gems a delve pays, one per 30 paid points; the boss cache one step up.",
+ "artifact": {
+  "gem": "rare",
+  "table": [
+   {
+    "cat": "material",
+    "items": [
+     "apotheotic_additions:artifact_shards",
+     "apotheotic_additions:artifact_material",
+     "apotheosis:mythic_material"
     ],
-    "heirloom": [
-      {"item": "apotheotic_additions:heirloom_material", "min": 2, "max": 4, "chance": 1.0},
-      {"item": "apotheosis:gem_dust", "min": 12, "max": 24, "chance": 1.0},
-      {"item": "apotheosis:sigil_of_enhancement", "min": 1, "max": 1, "chance": 0.15}
+    "min": 3,
+    "max": 6,
+    "chance": 1.0
+   },
+   {
+    "cat": "dust",
+    "items": [
+     "apotheosis:gem_dust"
     ],
-    "esoteric": [
-      {"item": "apotheotic_additions:esoteric_material", "min": 1, "max": 3, "chance": 1.0},
-      {"item": "apotheosis:gem_dust", "min": 20, "max": 32, "chance": 1.0},
-      {"item": "apotheosis:sigil_of_enhancement", "min": 1, "max": 1, "chance": 0.3}
-    ]
-  }
+    "min": 8,
+    "max": 16,
+    "chance": 1.0
+   },
+   {
+    "cat": "sigil",
+    "items": [
+     "apotheosis:sigil_of_socketing"
+    ],
+    "min": 1,
+    "max": 1,
+    "chance": 0.3
+   },
+   {
+    "cat": "sigil",
+    "items": [
+     "apotheosis:sigil_of_enhancement"
+    ],
+    "min": 1,
+    "max": 1,
+    "chance": 0.2,
+    "minPact": 2
+   },
+   {
+    "cat": "material",
+    "items": [
+     "apotheosis:ancient_material"
+    ],
+    "min": 1,
+    "max": 1,
+    "chance": 0.25,
+    "minPact": 4
+   }
+  ]
+ },
+ "heirloom": {
+  "gem": "epic",
+  "table": [
+   {
+    "cat": "material",
+    "items": [
+     "apotheotic_additions:core_of_the_family",
+     "apotheotic_additions:heirloom_material",
+     "apotheosis:ancient_material"
+    ],
+    "min": 1,
+    "max": 3,
+    "chance": 1.0
+   },
+   {
+    "cat": "dust",
+    "items": [
+     "apotheosis:gem_dust"
+    ],
+    "min": 12,
+    "max": 24,
+    "chance": 1.0
+   },
+   {
+    "cat": "sigil",
+    "items": [
+     "apotheosis:sigil_of_socketing"
+    ],
+    "min": 1,
+    "max": 2,
+    "chance": 0.4
+   },
+   {
+    "cat": "sigil",
+    "items": [
+     "apotheosis:sigil_of_enhancement"
+    ],
+    "min": 1,
+    "max": 1,
+    "chance": 0.3,
+    "minPact": 2
+   },
+   {
+    "cat": "sigil",
+    "items": [
+     "apotheosis:superior_sigil_of_socketing"
+    ],
+    "min": 1,
+    "max": 1,
+    "chance": 0.2,
+    "minPact": 4
+   }
+  ]
+ },
+ "esoteric": {
+  "gem": "mythic",
+  "table": [
+   {
+    "cat": "material",
+    "items": [
+     "apotheotic_additions:galactic_core",
+     "apotheotic_additions:esoteric_material",
+     "apotheosis:ancient_material"
+    ],
+    "min": 3,
+    "max": 6,
+    "chance": 1.0
+   },
+   {
+    "cat": "dust",
+    "items": [
+     "apotheosis:gem_dust"
+    ],
+    "min": 20,
+    "max": 32,
+    "chance": 1.0
+   },
+   {
+    "cat": "sigil",
+    "items": [
+     "apotheosis:sigil_of_socketing"
+    ],
+    "min": 1,
+    "max": 3,
+    "chance": 0.6
+   },
+   {
+    "cat": "sigil",
+    "items": [
+     "apotheosis:superior_sigil_of_enhancement"
+    ],
+    "min": 1,
+    "max": 1,
+    "chance": 0.25,
+    "minPact": 3
+   },
+   {
+    "cat": "sigil",
+    "items": [
+     "apotheosis:superior_sigil_of_socketing"
+    ],
+    "min": 1,
+    "max": 1,
+    "chance": 0.3,
+    "minPact": 5
+   }
+  ]
+ }
 }

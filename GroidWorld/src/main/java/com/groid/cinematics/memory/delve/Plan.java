@@ -37,20 +37,41 @@ public final class Plan {
      * be, {@code dead} whether it has one doorway, {@code dist} its rooms from the entrance.
      */
     public static List<Part> assign(int floor, List<List<RoomKind>> allowed, boolean[] dead, int[] dist, Route route, RandomSource r) {
+        return assign(floor, allowed, dead, dist, route, Mods.NONE, r);
+    }
+
+    /** How an orb's facet bends a floor (docs/delve/OVERHAUL.md section 6). */
+    public record Mods(int extraElites, boolean shopEvery, boolean extraRest, boolean noShrine, boolean relicLikely, boolean plainBoons) {
+        public static final Mods NONE = new Mods(0, false, false, false, false, false);
+    }
+
+    /** As above, bent by {@code mods}. */
+    public static List<Part> assign(int floor, List<List<RoomKind>> allowed, boolean[] dead, int[] dist, Route route, Mods mods, RandomSource r) {
         int n = allowed.size();
         RoomKind[] kind = new RoomKind[n];
         kind[0] = RoomKind.START;
         kind[1] = floor == FLOORS - 1 ? RoomKind.BOSS : RoomKind.GUARDIAN;
         for (int i = 2; i < n; i++) if (allowed.get(i).equals(List.of(RoomKind.PASSAGE))) kind[i] = RoomKind.PASSAGE;
-        List<RoomKind> quiet = new ArrayList<>(List.of(RoomKind.BOON, RoomKind.REST));
-        if (r.nextInt(2) == 0) quiet.add(RoomKind.CURSE);
-        if (route.rich() || r.nextInt(3) == 0) quiet.add(RoomKind.TREASURE);
-        if (floor > 0 || r.nextInt(2) == 0) quiet.add(RoomKind.SHOP);
-        if (r.nextInt(4) != 0) quiet.add(RoomKind.EVENT);                                      // an event room most floors: any quiet room's shape will do                          // a merchant from the second floor on, and often on the first
+        // the always-rooms first, then the rest in a fresh order each floor: when rooms run short, what goes is different every time
+        List<RoomKind> quiet = new ArrayList<>();
+        if (!mods.noShrine()) quiet.add(RoomKind.BOON);
+        quiet.add(RoomKind.REST);
+        if (mods.extraRest()) quiet.add(RoomKind.REST);
+        if (mods.shopEvery()) {
+            quiet.add(RoomKind.SHOP);
+        }
+        List<RoomKind> maybe = new ArrayList<>();
+        if (r.nextInt(2) == 0) maybe.add(RoomKind.CURSE);
+        if (route.rich() || r.nextInt(3) == 0) maybe.add(RoomKind.TREASURE);
+        if (!mods.shopEvery() && (floor > 0 || r.nextInt(2) == 0)) maybe.add(RoomKind.SHOP);    // a merchant from the second floor on, and often on the first
+        if (r.nextInt(4) != 0) maybe.add(RoomKind.EVENT);                                      // an event room most floors
+        if (mods.relicLikely() || r.nextInt(10) < 3) maybe.add(RoomKind.RELIQUARY);
+        for (int i = maybe.size() - 1; i > 0; i--) java.util.Collections.swap(maybe, i, r.nextInt(i + 1));
+        quiet.addAll(maybe);
         for (RoomKind q : quiet) {
             int best = -1, score = -1;
             for (int i = 2; i < n; i++) {
-                if (kind[i] != null || !(allowed.get(i).contains(q) || (q == RoomKind.SHOP || q == RoomKind.EVENT) && (allowed.get(i).contains(RoomKind.TREASURE) || allowed.get(i).contains(RoomKind.REST) || allowed.get(i).contains(RoomKind.BOON))) || freeFights(kind, allowed) <= 3) continue;
+                if (kind[i] != null || !(allowed.get(i).contains(q) || anyQuiet(q) && (allowed.get(i).contains(RoomKind.TREASURE) || allowed.get(i).contains(RoomKind.REST) || allowed.get(i).contains(RoomKind.BOON))) || freeFights(kind, allowed) <= 3) continue;
                 int s = (dead[i] ? 100 : 0) + dist[i] * 3 + r.nextInt(5);
                 if (s > score) {
                     score = s;
@@ -59,7 +80,7 @@ public final class Plan {
             }
             if (best >= 0) kind[best] = q;
         }
-        int elites = floor == 0 ? 0 : floor == FLOORS - 1 ? 2 : 1;
+        int elites = (floor == 0 ? 0 : floor == FLOORS - 1 ? 2 : 1) + mods.extraElites();
         for (int e = 0; e < elites; e++) {
             int best = -1, score = -1;
             for (int i = 2; i < n; i++) {
@@ -78,8 +99,17 @@ public final class Plan {
                     : allowed.get(i).contains(RoomKind.COMBAT) || allowed.get(i).isEmpty() ? RoomKind.COMBAT : allowed.get(i).get(0);
         }
         List<Part> out = new ArrayList<>();
-        for (int i = 0; i < n; i++) out.add(new Part(kind[i], reward(kind[i], r), mutator(kind[i], floor, route, r)));
+        for (int i = 0; i < n; i++) {
+            Reward w = reward(kind[i], r);
+            if (mods.plainBoons() && w == Reward.BOON_RARE) w = Reward.BOON;
+            out.add(new Part(kind[i], w, mutator(kind[i], floor, route, r)));
+        }
         return out;
+    }
+
+    /** Kinds that need no room of their own: any quiet room's shape will do. */
+    private static boolean anyQuiet(RoomKind q) {
+        return q == RoomKind.SHOP || q == RoomKind.EVENT || q == RoomKind.RELIQUARY;
     }
 
     private static int freeFights(RoomKind[] kind, List<List<RoomKind>> allowed) {
@@ -101,7 +131,7 @@ public final class Plan {
                 int x = r.nextInt(100);
                 if (cells >= ARENA && !trial && x < 18) yield Goal.TRIAL;
                 if (cells < ROOMY) yield Goal.PURGE;
-                yield x < 45 ? Goal.NEST : x < 65 ? Goal.HUNT : Goal.PURGE;
+                yield x < 22 ? Goal.NEST : x < 36 ? Goal.HUNT : x < 48 ? Goal.HOLD : x < 60 ? Goal.RITUAL : x < 70 ? Goal.WARD : Goal.PURGE;
             }
             case ELITE -> cells >= ROOMY && r.nextBoolean() ? Goal.HUNT : Goal.PURGE;
             default -> Goal.PURGE;
@@ -125,11 +155,12 @@ public final class Plan {
 
     private static Reward reward(RoomKind k, RandomSource r) {
         return switch (k) {
-            case ELITE, GUARDIAN -> Reward.BOON_RARE;
+            case ELITE -> r.nextInt(4) == 0 ? Reward.RELIC : Reward.BOON_RARE;
+            case GUARDIAN -> Reward.BOON_RARE;
             case AMBUSH -> r.nextBoolean() ? Reward.BOON_RARE : Reward.FRAGMENTS;
             case COMBAT -> {
-                int x = r.nextInt(10);
-                yield x < 4 ? Reward.BOON : x < 7 ? Reward.FRAGMENTS : x < 9 ? Reward.HEAL : Reward.VITALITY;
+                int x = r.nextInt(20);
+                yield x < 8 ? Reward.BOON : x < 13 ? Reward.FRAGMENTS : x < 16 ? Reward.HEAL : x < 18 ? Reward.VITALITY : Reward.RELIC;
             }
             default -> Reward.NONE;
         };
@@ -137,7 +168,7 @@ public final class Plan {
 
     @Nullable
     private static Mutator mutator(RoomKind k, int floor, Route route, RandomSource r) {
-        if (!k.fights || k == RoomKind.BOSS) return null;
+        if (!k.fights || k == RoomKind.BOSS || k == RoomKind.NEMESIS) return null;
         if (route.mutator() != null) return route.mutator();
         if (floor == 0) return null;
         double chance = k == RoomKind.ELITE ? 0.4 : k == RoomKind.AMBUSH ? 0.35 : 0.2;

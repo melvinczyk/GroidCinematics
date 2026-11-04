@@ -37,7 +37,7 @@ class PlanTest {
                 int fights = 0;
                 for (int i = 2; i < n; i++) {
                     Plan.Part p = parts.get(i);
-                    assertTrue(allowed.get(i).contains(p.kind()) || (p.kind() == RoomKind.SHOP || p.kind() == RoomKind.EVENT) && (allowed.get(i).contains(RoomKind.TREASURE) || allowed.get(i).contains(RoomKind.REST) || allowed.get(i).contains(RoomKind.BOON)), "seed " + seed + " room " + i + " is " + p.kind() + " but may be " + allowed.get(i));
+                    assertTrue(allowed.get(i).contains(p.kind()) || (p.kind() == RoomKind.SHOP || p.kind() == RoomKind.EVENT || p.kind() == RoomKind.RELIQUARY) && (allowed.get(i).contains(RoomKind.TREASURE) || allowed.get(i).contains(RoomKind.REST) || allowed.get(i).contains(RoomKind.BOON)), "seed " + seed + " room " + i + " is " + p.kind() + " but may be " + allowed.get(i));
                     if (p.kind() == RoomKind.ELITE) assertTrue(floor > 0 && dist[i] >= 2, "an elite on the first floor or by the entrance, seed " + seed);
                     if (p.kind().fights) fights++;
                     if (p.mutator() != null) assertTrue(p.kind().fights);
@@ -74,6 +74,7 @@ class PlanTest {
             Goal e = Plan.goal(RoomKind.ELITE, cells, trial, rnd);
             assertTrue(e == Goal.PURGE || e == Goal.HUNT && cells >= Plan.ROOMY);
         }
-        for (Goal g : Goal.values()) assertTrue(seen[g.ordinal()] > 50, g + " is too rare");
+        for (Goal g : Goal.values()) if (g != Goal.BOSS) assertTrue(seen[g.ordinal()] > 50, g + " is too rare");
+        assertEquals(0, seen[Goal.BOSS.ordinal()], "a boss is the run's business, never a room's draw");
     }
 }

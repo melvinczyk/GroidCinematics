@@ -14,6 +14,8 @@ public final class PowerClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(PowerKeys::register);
+        modBus.addListener(com.groid.cinematics.memory.client.DelveKeys::register);
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.memory.client.DelveKeys::tick);
         modBus.addListener(PowerHud::register);
         MinecraftForge.EVENT_BUS.addListener(PowerKeys::tick);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.gear.armor.power.PowerTips::foreign);

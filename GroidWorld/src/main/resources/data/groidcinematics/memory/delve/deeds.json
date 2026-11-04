@@ -1,0 +1,258 @@
+{
+ "_comment": "Achievements: a counter in the player's record reaches at: Points, and a grant (an unlock id that opens rarer boons).",
+ "deeds": [
+  {
+   "id": "first_clear",
+   "name": "Clear a run",
+   "desc": "Clear a run",
+   "stat": "clears",
+   "at": 1,
+   "echoes": 40,
+   "icon": "copper_key1"
+  },
+  {
+   "id": "ten_clears",
+   "name": "Clear 10 runs",
+   "desc": "Clear 10 runs",
+   "stat": "clears",
+   "at": 10,
+   "echoes": 120,
+   "icon": "stone_key1"
+  },
+  {
+   "id": "fifty_clears",
+   "name": "Clear 50 runs",
+   "desc": "Clear 50 runs",
+   "stat": "clears",
+   "at": 50,
+   "echoes": 400,
+   "icon": "golden_key1"
+  },
+  {
+   "id": "first_wake",
+   "name": "Leave a run early",
+   "desc": "Leave a run early",
+   "stat": "wakes",
+   "at": 1,
+   "echoes": 15,
+   "icon": "crumpled_paper"
+  },
+  {
+   "id": "hundred_elites",
+   "name": "Kill 100 elites",
+   "desc": "Kill 100 elites",
+   "stat": "elites",
+   "at": 100,
+   "echoes": 80,
+   "icon": "rocks1"
+  },
+  {
+   "id": "first_nemesis",
+   "name": "Kill an optional boss",
+   "desc": "Kill an optional boss",
+   "stat": "nemesis",
+   "at": 1,
+   "echoes": 50,
+   "icon": "wood_key1"
+  },
+  {
+   "id": "nemesis_pact3",
+   "name": "Kill one at Difficulty 3",
+   "desc": "Kill one at Difficulty 3",
+   "stat": "nemesis.pact.3",
+   "at": 1,
+   "echoes": 100,
+   "icon": "ice_key1"
+  },
+  {
+   "id": "reactor",
+   "name": "100 reactions",
+   "desc": "100 reactions",
+   "stat": "reactions",
+   "at": 100,
+   "echoes": 60,
+   "grant": "deed_reactor",
+   "icon": "fdbosses:fire_and_ice_core"
+  },
+  {
+   "id": "bounty_hunter",
+   "name": "25 bonus goals",
+   "desc": "25 bonus goals",
+   "stat": "bounties",
+   "at": 25,
+   "echoes": 75,
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "cursed_clear",
+   "name": "Clear with 3 curses",
+   "desc": "Clear with 3 curses",
+   "stat": "cursed_clears",
+   "at": 1,
+   "echoes": 100,
+   "icon": "cataclysm:cursed_eye"
+  },
+  {
+   "id": "all_goals",
+   "name": "Survive, Capture, Defend in one run",
+   "desc": "Survive, Capture, Defend in one run",
+   "stat": "all_goals",
+   "at": 1,
+   "echoes": 60,
+   "icon": "aether:victory_medal"
+  },
+  {
+   "id": "clear_warrior",
+   "name": "Clear as Warrior",
+   "desc": "Clear as Warrior",
+   "stat": "clears.class.warrior",
+   "at": 1,
+   "echoes": 30,
+   "icon": "iron_ring"
+  },
+  {
+   "id": "clear_ranger",
+   "name": "Clear as Ranger",
+   "desc": "Clear as Ranger",
+   "stat": "clears.class.ranger",
+   "at": 1,
+   "echoes": 30,
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "clear_berserker",
+   "name": "Clear as Berserker",
+   "desc": "Clear as Berserker",
+   "stat": "clears.class.berserker",
+   "at": 1,
+   "echoes": 30,
+   "icon": "stump"
+  },
+  {
+   "id": "clear_duelist",
+   "name": "Clear as Duelist",
+   "desc": "Clear as Duelist",
+   "stat": "clears.class.duelist",
+   "at": 1,
+   "echoes": 30,
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "clear_pyromancer",
+   "name": "Clear as Pyromancer",
+   "desc": "Clear as Pyromancer",
+   "stat": "clears.class.pyromancer",
+   "at": 1,
+   "echoes": 30,
+   "icon": "fire_ring"
+  },
+  {
+   "id": "clear_bulwark",
+   "name": "Clear as Bulwark",
+   "desc": "Clear as Bulwark",
+   "stat": "clears.class.bulwark",
+   "at": 1,
+   "echoes": 30,
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "pact_3",
+   "name": "Clear Difficulty 3",
+   "desc": "Clear Difficulty 3",
+   "stat": "clears.pact.3",
+   "at": 1,
+   "echoes": 150,
+   "icon": "slate"
+  },
+  {
+   "id": "pact_6",
+   "name": "Clear Difficulty 6",
+   "desc": "Clear Difficulty 6",
+   "stat": "clears.pact.6",
+   "at": 1,
+   "echoes": 300,
+   "icon": "stick1"
+  },
+  {
+   "id": "pact_10",
+   "name": "Clear Difficulty 10",
+   "desc": "Clear Difficulty 10",
+   "stat": "clears.pact.10",
+   "at": 1,
+   "echoes": 500,
+   "icon": "stone_brick1"
+  },
+  {
+   "id": "theme_archaion",
+   "name": "Clear Ancient Keep",
+   "desc": "Clear Ancient Keep",
+   "stat": "clears.theme.archaion",
+   "at": 1,
+   "echoes": 25,
+   "icon": "groidcinematics:reinforced_deepslate_bricks"
+  },
+  {
+   "id": "theme_asterion",
+   "name": "Clear Labyrinth of Asterion",
+   "desc": "Clear Labyrinth of Asterion",
+   "stat": "clears.theme.asterion",
+   "at": 1,
+   "echoes": 25,
+   "icon": "groidcinematics:asterion_ancient_bricks"
+  },
+  {
+   "id": "theme_toxic",
+   "name": "Clear Toxic Caves",
+   "desc": "Clear Toxic Caves",
+   "stat": "clears.theme.toxic",
+   "at": 1,
+   "echoes": 25,
+   "icon": "alexscaves:waste_drum"
+  },
+  {
+   "id": "theme_tomb",
+   "name": "Clear Cursed Tomb",
+   "desc": "Clear Cursed Tomb",
+   "stat": "clears.theme.tomb",
+   "at": 1,
+   "echoes": 25,
+   "icon": "cataclysm:cursed_tombstone"
+  },
+  {
+   "id": "theme_copper",
+   "name": "Clear Copper Works",
+   "desc": "Clear Copper Works",
+   "stat": "clears.theme.copper",
+   "at": 1,
+   "echoes": 25,
+   "icon": "minecraft:copper_block"
+  },
+  {
+   "id": "theme_frozen",
+   "name": "Clear Frozen Prison",
+   "desc": "Clear Frozen Prison",
+   "stat": "clears.theme.frozen",
+   "at": 1,
+   "echoes": 25,
+   "icon": "minecraft:packed_ice"
+  },
+  {
+   "id": "theme_stone_labyrinth",
+   "name": "Clear Stone Labyrinth",
+   "desc": "Clear Stone Labyrinth",
+   "stat": "clears.theme.stone_labyrinth",
+   "at": 1,
+   "echoes": 25,
+   "icon": "minecraft:mossy_stone_bricks"
+  },
+  {
+   "id": "theme_magnetic",
+   "name": "Clear Magnetic Caves",
+   "desc": "Clear Magnetic Caves",
+   "stat": "clears.theme.magnetic",
+   "at": 1,
+   "echoes": 25,
+   "icon": "alexscaves:scarlet_magnet"
+  }
+ ]
+}

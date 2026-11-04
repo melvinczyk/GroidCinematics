@@ -48,6 +48,51 @@ public final class Build {
     final List<Hit> hits = new ArrayList<>(), onKill = new ArrayList<>(), onHurt = new ArrayList<>();
     final List<Dmg> conds = new ArrayList<>();
     private Map<String, Integer> tagCount = Map.of();
+
+    // ---- docs/delve/OVERHAUL.md section 5: procs, statuses, the verbs' numbers ----
+    /** A proc: on what, does what; {@code readyAt} its own cooldown clock. */
+    static final class Proc {
+        final String on, act, when;
+        final double v, r, chance;
+        final int cd, dur, amp;
+        final MobEffect effect;
+        int readyAt;
+
+        Proc(String on, String act, String when, double v, double r, double chance, int cd, MobEffect effect, int dur, int amp) {
+            this.on = on;
+            this.act = act;
+            this.when = when;
+            this.v = v;
+            this.r = r;
+            this.chance = chance;
+            this.cd = cd;
+            this.effect = effect;
+            this.dur = dur;
+            this.amp = amp;
+        }
+    }
+
+    final List<Proc> procs = new ArrayList<>();
+    final Map<net.minecraft.world.entity.LivingEntity, Status> statuses = new java.util.WeakHashMap<>();
+    /** What a blow of yours is worth lately (arrows or steel): procs scale from it, so no weapon is left out. */
+    float power = 4;
+    int clock;
+    double reactionMult, healMult, cursePower;
+    /** The run's oath (docs/delve/OVERHAUL.md section 7): its passive is always applied. */
+    @javax.annotation.Nullable Oaths.Oath oath;
+
+    int tags(String tag) {
+        return tagCount.getOrDefault(tag, 0);
+    }
+
+    Map<String, Integer> tagCounts() {
+        return tagCount;
+    }
+
+    /** For tests: the tag counts without a player. */
+    void testTags(Map<String, Integer> t) {
+        tagCount = t;
+    }
     int gearSig;
 
     private final List<Object[]> applied = new ArrayList<>();           // {Attribute, UUID} currently on the player
@@ -60,24 +105,50 @@ public final class Build {
         stacks.merge(b.id(), 1, Integer::sum);
     }
 
-    /** Boons that can still be offered, drawn by rarity weight; {@code shift} lifts the odds (rare rooms), {@code n} distinct. */
+    private List<String> lastOffer = List.of();
+
+    /**
+     * Boons that can still be offered, drawn by rarity weight; {@code shift} lifts the odds (rare rooms), {@code n} distinct. Fairness (docs/delve/OVERHAUL.md section 5): never the offer
+     * just seen, no family twice while another can fill the place, and once the build holds a family a card of one it holds is guaranteed, so a build can be pursued.
+     */
     List<Boon> draft(int n, int shift, RandomSource r) {
         List<Boon> pool = new ArrayList<>();
         for (Boon b : DelveData.boons()) if (stack(b) < b.max() && open(b)) pool.add(b);
+        List<Boon> fresh = new ArrayList<>(pool);
+        fresh.removeIf(b -> lastOffer.contains(b.id()));
+        if (fresh.size() >= n) pool = fresh;
         List<Boon> out = new ArrayList<>();
-        while (out.size() < n && !pool.isEmpty()) {
-            int total = 0;
-            for (Boon b : pool) total += lean(b, shift);
-            int x = r.nextInt(Math.max(1, total));
-            for (Boon b : pool) {
-                if ((x -= lean(b, shift)) < 0) {
-                    out.add(b);
-                    pool.remove(b);
-                    break;
-                }
+        java.util.Set<String> held = families();
+        if (!held.isEmpty()) {
+            List<Boon> mine = new ArrayList<>(pool);
+            mine.removeIf(b -> !held.contains(b.family()));
+            if (!mine.isEmpty()) {
+                Boon b = drawOne(mine, shift, r);
+                out.add(b);
+                pool.remove(b);
             }
         }
+        while (out.size() < n && !pool.isEmpty()) {
+            List<Boon> other = new ArrayList<>(pool);
+            for (Boon o : out) other.removeIf(b -> b.family().equals(o.family()));
+            List<Boon> from = other.isEmpty() ? pool : other;
+            Boon b = drawOne(from, shift, r);
+            out.add(b);
+            pool.remove(b);
+        }
+        List<String> ids = new ArrayList<>();
+        for (Boon b : out) ids.add(b.id());
+        lastOffer = ids;
         return out;
+    }
+
+    private Boon drawOne(List<Boon> from, int shift, RandomSource r) {
+        int total = 0;
+        for (Boon b : from) total += lean(b, shift);
+        if (total <= 0) return from.get(r.nextInt(from.size()));
+        int x = r.nextInt(total);
+        for (Boon b : from) if ((x -= lean(b, shift)) < 0) return b;
+        return from.get(0);
     }
 
     /** The families of the boons held. */
@@ -128,6 +199,8 @@ public final class Build {
         nthHit = markAt = 0;
         nthShare = markShare = eliteKillHeal = hurtNova = 0;
         nthFire = false;
+        procs.clear();
+        reactionMult = healMult = cursePower = 0;
         tagCount = Tags.count(p, this);
         gearSig = Tags.signature(p);
         for (Map.Entry<String, Integer> e : stacks.entrySet()) {
@@ -136,6 +209,7 @@ public final class Build {
         }
         for (Boon c : curses) fx(p, c, 1);
         if (cls != null) fx(p, cls.passive(), 1);
+        if (oath != null) fx(p, oath.passive(), 1);
         if (vitality > 0) attr(p, "minecraft:generic.max_health", "add", 2.0 * vitality, "vitality");
         p.setHealth(Math.min(p.getHealth(), p.getMaxHealth()));
     }
@@ -143,7 +217,7 @@ public final class Build {
     private void fx(ServerPlayer p, Boon b, int n) {
         int i = 0;
         for (Boon.Effect f : b.fx()) {
-            int k = f.tag().isEmpty() ? n : tagCount.getOrDefault(f.tag(), 0);     // strength: stacks, or the items held with the effect's tag
+            int k = f.tag().isEmpty() ? n : tagCount.getOrDefault(f.tag(), 0);     // strength: stacks, the relics held, or the items held with the effect's tag
             double v = f.v() * k;
             switch (f.t()) {
                 case "attr" -> attr(p, f.attr(), f.op(), v, b.id() + ":" + i);
@@ -189,6 +263,13 @@ public final class Build {
                     MobEffect m = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(f.effect()));
                     if (m != null) onCrit.add(new Hit(m, f.dur(), f.amp(), f.chance() > 0 ? f.chance() : 1));
                 }
+                case "proc" -> {
+                    MobEffect m = f.effect().isEmpty() ? null : ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(f.effect()));
+                    procs.add(new Proc(f.on(), f.act(), f.when(), v, f.r(), f.chance() > 0 ? f.chance() : 1, f.cd(), m, f.dur(), f.amp()));
+                }
+                case "reaction_mult" -> reactionMult += v;
+                case "heal_mult" -> healMult += v;
+                case "curse_power" -> cursePower += v;
                 case "hit_fire" -> fireSecs = Math.max(fireSecs, (int) f.v());
                 case "hit_effect" -> {
                     MobEffect m = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(f.effect()));

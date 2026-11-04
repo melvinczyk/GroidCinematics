@@ -30,6 +30,7 @@ public final class DelveItems {
     private static final String[] RUNES = {"edge", "guard", "step", "spark", "mind", "tide", "curse", "blank"};
 
     static {
+        reg("point", Rarity.RARE);
         reg("fragment", Rarity.COMMON);
         reg("fragment_cluster", Rarity.UNCOMMON);
         reg("fragment_hoard", Rarity.RARE);
@@ -45,6 +46,11 @@ public final class DelveItems {
 
     public static void init(IEventBus bus) {
         ITEMS.register(bus);
+    }
+
+    /** The icon of Points, what is kept between runs (an icon only: Points are never an item in the world). */
+    public static Item point() {
+        return ALL.get("point").get();
     }
 
     /** The stack of one Fragment item worth {@code value} (25, 5 or 1). */

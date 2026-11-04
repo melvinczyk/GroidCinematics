@@ -56,6 +56,26 @@ public final class MemoryCommands {
                             c.getSource().sendSuccess(() -> Component.literal("Pact " + n + " open" + (held.getItem() instanceof MemoryOrb ? " and set on the orb." : ".")), false);
                             return 1;
                         })))
+                        .then(Commands.literal("verbs").executes(c -> {
+                            var d = MemoryRealm.delve(c.getSource().getPlayerOrException());
+                            c.getSource().sendSuccess(() -> Component.literal(d == null ? "No delve." : d.devVerbs()), false);
+                            return d == null ? 0 : 1;
+                        }))
+                        .then(Commands.literal("build").executes(c -> delve(c.getSource(), d -> d.buildScreen(c.getSource().getPlayer()), "Build.")))
+                        .then(Commands.literal("relic").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
+                            ServerPlayer p = c.getSource().getPlayerOrException();
+                            var d = MemoryRealm.delve(p);
+                            if (d != null) d.devRelic(p, StringArgumentType.getString(c, "id"));
+                            return d != null ? 1 : 0;
+                        })))
+                        .then(Commands.literal("facet").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
+                            ServerPlayer p = c.getSource().getPlayerOrException();
+                            var held = p.getMainHandItem();
+                            if (!(held.getItem() instanceof MemoryOrb)) return 0;
+                            String id = StringArgumentType.getString(c, "id").toUpperCase(java.util.Locale.ROOT);
+                            com.groid.cinematics.memory.delve.Facet.put(held, id.equals("NONE") ? null : com.groid.cinematics.memory.delve.Facet.valueOf(id), "");
+                            return 1;
+                        })))
                         .then(Commands.literal("grant").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
                             ServerPlayer p = c.getSource().getPlayerOrException();
                             var d = MemoryRealm.delve(p);

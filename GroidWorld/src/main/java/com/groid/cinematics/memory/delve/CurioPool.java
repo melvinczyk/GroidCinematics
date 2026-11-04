@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The delve's relics are the pack's own: artifacts and relics from Artifacts, Relics, More Relics, MAR Relics and Odd Accessories, picked by hand (curios.json) for what suits a
+ * The delve's relics are the pack's own: artifacts and relics from every mod with curios, gathered by tools/gen_delve_curios.py (curios.json) for what suits a
  * run, rated by tier and tagged for synergies. They are worn in their own Curios slot, so their own effects do the work; the tags make boons and the rest of the build
  * count them. Run gear only: the journal returns the player's own curios at the end.
  */

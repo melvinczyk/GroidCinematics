@@ -1,9 +1,9 @@
-650	
+692	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-714	 
-17	  
+715	 
+16	  
 4	   
 1	    
 1	      
@@ -27,7 +27,6 @@
 1	   health %.0f  armor %.1f  toughness %.1f  %s
 1	   •   
 1	  '
-1	  (
 1	  (SOURCE FILE MISSING)
 1	  (not addressed: it would ignore this without 'wisp')
 1	  (the datapack has no entry for it)
@@ -38,6 +37,7 @@
 1	  <- '
 1	  ARMY
 5	  BAD  
+1	  Difficulty 
 2	  GOT 
 2	  [
 1	  [remove]
@@ -63,7 +63,7 @@
 1	 %s scale %s at %s;
 1	 %s=(%.1f %.1f %.1f)
 2	 '
-33	 (
+31	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
@@ -129,12 +129,12 @@
 1	 (or similar)
 1	 (ours)
 1	 (ready in 
+1	 (rewards x
 1	 (song 
-1	 (spoils x
 1	 (the Calling is not enabled: it is switched off, or GeckoLib is missing).
 1	 (the best)
 2	 * 
-1	 +
+2	 +
 2	 + 
 2	 - 
 1	 - the boss will have nothing to do at that distance
@@ -191,7 +191,6 @@
 1	 70 
 1	 70 0
 1	 96
-1	 < 
 4	 <- '
 1	 = 
 7	 > 
@@ -206,15 +205,9 @@
 1	 DAYS
 1	 Devourer(s) from this dimension.
 1	 Divine Chariot(s).
-1	 Echoes
-1	 Echoes   Pact 
-1	 Echoes to spend at the Remembrance pedestal.
-1	 Echoes: unlocks, codex, past runs
 1	 Echoes; pact 
-7	 Fragments
-1	 Fragments  [R]
-1	 Fragments carried from your last delve.
-1	 Fragments wait for your next delve.
+4	 Fragments
+1	 Fragments carried from your last run.
 1	 Fragments: full heal, lift all curses
 1	 Fragments: heal 40%
 1	 Go for the banner.
@@ -234,6 +227,7 @@
 1	 NONE
 1	 Orion (his second phase), and Released (his death).
 1	 Paimon set to phase 
+1	 Points to spend.
 1	 Possessed Paladin(s) to dormant
 1	 Ready in 
 1	 Ready now.
@@ -242,7 +236,6 @@
 1	 Slopstrocity from this dimension.
 1	 Something heard that. The exit is open.
 1	 Speed: the last took %d ms from the end of speech (waiting for the end %d, queued %d, Whisper %d, for %.1f s of audio%s); over the last %d: %.0f ms (%.0f / %.0f / %.0f), %d read while they were still talking.
-1	 Spoils 
 1	 Still a column on the road.
 1	 That is slow for talking to the Wisp: a smaller model (/wisp voice setup whisper small) would answer sooner.
 1	 The doors are barred.
@@ -321,12 +314,8 @@
 1	 blocks. I only use ones you placed yourself.
 1	 blocks. The nearest is 
 1	 blocks. Whatever's out there, it isn't here yet.
-1	 boon
-1	 boon.
-1	 boons
 1	 boons 
-1	 boons come more often).
-1	 boons found. Scroll for more.
+1	 boss
 1	 boss(es) 
 1	 boss(es) to how they first loaded
 1	 boss(es) within 
@@ -353,8 +342,6 @@
 1	 count 
 1	 crystals 
 1	 cue phrases, 
-1	 curio
-1	 curse
 1	 curses 
 1	 damage a hit.
 1	 day
@@ -366,7 +353,6 @@
 2	 defeated
 1	 defeated 
 1	 deliveries named the right one
-1	 delves cleared
 1	 depth 
 1	 different things.
 1	 doesn't drop anything I know of. Just experience, if that.
@@ -383,6 +369,7 @@
 1	 entities set in the config)
 1	 eye 
 23	 eyes
+1	 facet 
 1	 facing 
 3	 facing entity 
 4	 facing entity @e[type=groidcinematics:
@@ -451,7 +438,7 @@
 2	 hp .*
 1	 hp, 
 1	 hunger.
-6	 in 
+7	 in 
 1	 in (?:the )?nether$
 1	 in (?:the )?overworld$
 1	 in all).
@@ -482,7 +469,7 @@
 1	 is nearly gone. Mend it, or say goodbye.
 1	 is not registered (GeckoLib is needed).
 1	 is on its last legs. It has legs?
-1	 is open from your next delve.
+1	 is open from your next run.
 1	 is our 
 1	 is sealed: defeat 
 1	 is still out there.
@@ -503,8 +490,9 @@
 1	 left
 1	 left 
 1	 left at the worst. I aged a decade.
+1	 left in this run.
 1	 left over
-2	 left.
+3	 left.
 1	 lines in all)
 1	 link: 
 1	 list 
@@ -548,8 +536,8 @@
 1	 minibosses left on the pack's list: 
 1	 minibosses yet. They sit one rank below the full bosses.
 1	 minibosses. All felled.
-4	 minute
-4	 minutes
+5	 minute
+5	 minutes
 1	 minutes ago
 1	 minutes sprinting.
 1	 minutes unhit
@@ -587,7 +575,7 @@
 1	 not beat
 1	 now): add force if that is meant
 1	 null mobs from this dimension.
-22	 of 
+19	 of 
 1	 of 36.
 2	 of 6)
 1	 of his within 40 blocks.
@@ -611,9 +599,7 @@
 1	 online, none near you.
 1	 online. Near you: 
 1	 open
-1	 open   
 1	 opens at the entrance. The other rooms are yours to take or leave.
-1	 opens the way)
 1	 orig
 2	 other
 1	 other chest
@@ -642,6 +628,7 @@
 1	 putBack=
 1	 questions in 
 1	 raw / 
+1	 reactions 
 1	 recipe: 
 1	 recipes, like: 
 1	 remain 
@@ -650,7 +637,6 @@
 1	 removed 
 2	 removed=
 1	 rests 
-1	 rewards.
 1	 right now, so that's without any item.
 1	 rises
 2	 rises.
@@ -704,7 +690,6 @@
 1	 soloed
 1	 speak yet. Beat 
 1	 speaking 
-1	 spoils).\\nPress on: the boss pays half again.
 1	 sqrt $1 
 3	 stack
 2	 stacks
@@ -757,10 +742,11 @@
 1	 with effects to change
 2	 within 
 1	 won't last. Swap it, or mend it.
-1	 won. Claim the spoils, or fight on.
+1	 won.
+1	 won. Take your reward, or fight on.
 2	 would not load
 1	 would sort that out.
-1	 x
+2	 x
 1	 x 
 1	 yet: it has not been saved.
 1	 {ForgeData:{GroidCineWoken:1b}}
@@ -773,7 +759,7 @@
 1	 ~-
 1	 × 
 1	 • 
-7	!
+8	!
 1	! ALMOST THERE!
 1	! FINISH IT!
 1	! GO GO GO!
@@ -795,10 +781,10 @@
 1	$1$1
 1	$1.0
 1	$|^what (?:mobs|monsters) (?:do you|can you) (?:see|sense|feel)
-10	%
+12	%
+1	% 
 1	%   
-1	% chance
-1	% health
+1	% hp
 1	% more
 1	% of a real hit
 1	%)
@@ -828,6 +814,7 @@
 1	%d
 1	%d kill%s. That's a lot of quiet dead.
 1	%d time%s you've died. I'd hold your hand, but no hands.
+1	%d:%02d
 1	%d:%02d.%02d
 1	%n%s, %s: latency from end of speech median %d ms, mean %.0f ms, p90 %d ms; whisper after the end mean %.0f ms; read while talking %d/%d; understood %d/%d, words exact %d/%d%n
 1	%p
@@ -1012,7 +999,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-61	)
+62	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1037,7 +1024,6 @@
 1	)?(?:
 2	)?(?: here| now| from here)?$
 1	)?(?:,? 
-1	)\\n
 1	)|(?<equip>(?:
 1	)|(?<mob>
 1	)|(?<thing>
@@ -1048,11 +1034,10 @@
 1	*glows brighter*
 1	*glows brighter* I didn't ask for that. But carry on.
 1	*turns away*
-11	+
+16	+
 1	+-*/^
 14	,
 90	, 
-1	, Echoes +
 1	, Paladin third (untouched) 
 2	, about 
 1	, above you
@@ -1138,7 +1123,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-33	-
+36	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1158,7 +1143,7 @@
 1	-14.5 -60 0.5
 2	-48
 1	-8
-167	.
+168	.
 8	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1176,6 +1161,7 @@
 1	. I'd say sorry, but it wasn't me.
 1	. I'm the good-looking light.
 1	. I've marked it.
+1	. It goes in your collection.
 1	. It may be dropped, found, or made in a machine from a mod.
 1	. It might be for a machine, a trade, or just for keeping.
 1	. It runs in the background.
@@ -1194,7 +1180,6 @@
 1	. Saving will not work.
 1	. Say 'turn red' and I will. Right now I'm 
 1	. Say 'undo' within five minutes to take it back.
-1	. Sneak-use an orb to take it.
 1	. Something that glows? A flower? A cookie?
 1	. Speak; a pause ends a sentence. Ctrl+C to stop.\\n
 1	. Spend it on something good. Or hoard it. I'd hoard it.
@@ -1213,8 +1198,8 @@
 1	.*\\\\bwhat (have|has) you (told|whispered|taught|said)\\\\b.*
 1	.*\\\\bwhat did you (tell|whisper|teach) me\\\\b.*
 1	.*lvl:[1-9].*
-8	..
-7	...
+6	..
+6	...
 1	... 
 1	...Fine. Sorry would help, by the way.
 1	...Fine. Thank you. Don't do it again.
@@ -1278,7 +1263,7 @@
 1	.part
 4	.passive
 1	.pdb
-129	.png
+131	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1290,7 +1275,7 @@
 1	.walk
 1	.wav
 1	.zip
-30	/
+33	/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Nether Attributes.zip
@@ -1322,8 +1307,10 @@
 1	/data/groidcinematics/memory/delve/
 1	/data/groidcinematics/memory/delve/classes.json
 1	/data/groidcinematics/memory/delve/curios.json
+1	/data/groidcinematics/memory/delve/deeds.json
 1	/data/groidcinematics/memory/delve/events.json
 1	/data/groidcinematics/memory/delve/gear.json
+1	/data/groidcinematics/memory/delve/oaths.json
 1	/data/groidcinematics/memory/delve/remembrance.json
 1	/delve/
 1	/fights.json, stats.json)
@@ -1567,8 +1554,8 @@
 1	9nova_red
 1	9sweep_mad
 1	9x5
-23	:
-38	: 
+24	:
+44	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1581,6 +1568,7 @@
 1	: attack damage base (
 1	: damage window ends at 
 1	: disturbed            
+1	: equipped.
 1	: experience level (
 1	: food (
 1	: found 
@@ -1588,6 +1576,7 @@
 1	: health (
 2	: history sampler not allocated 
 1	: in the overworld, alive
+1	: in your pack, no free slot for it.
 1	: max health (
 1	: no boss from the structure alone, placing its mob piece  
 1	: not a living entity
@@ -1647,7 +1636,7 @@
 6	=
 3	== 
 1	=>
-1	>
+2	>
 1	> AWAITING FURTHER INSTRUCTION
 1	> CLASS ............... REALM WARDEN
 1	> GUARD ............... ?
@@ -1659,10 +1648,10 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
-31	?
+33	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
-5	???
+6	???
 6	@
 2	@@ME@@
 2	@@YOU@@
@@ -1730,7 +1719,9 @@
 1	A caravan's portal opens.
 1	A challenger with a sword
 1	A child, unnamed
+1	A circle is full. 
 1	A clone's maximum health and damage as a multiple of the player's own (1 = exactly the player).
+1	A curse
 1	A eject: player at 
 5	A farmer of the river village
 1	A fighter who died counts as still in the fight for this many seconds, so a wipe and the run back never abandon it.
@@ -1741,6 +1732,7 @@
 1	A guard of the gate, nine nights
 1	A guardian of the ocean is neutral to you for now. Her soul isn't hers, though.
 1	A handful.
+1	A hunter comes in a minute if you stay on this floor.
 1	A key.
 1	A knight of the Builders
 1	A knight, kneeling
@@ -1748,21 +1740,20 @@
 1	A little. It fades. Slowly.
 1	A living target is required for this test.
 1	A mason of the stone cities
-1	A memory.
 1	A merchant's stall. Stand on a piece to buy it.
 1	A merchant, and her mules
 1	A miner, lost below
 1	A minute left on your stuff. It's %s. Go!
 1	A mount! I'd join you but I have nothing to sit with.
-1	A nest breaks. 
-1	A new Pact is open: 
 1	A noble Builder warrior was dragged back up by a curse that wasn't his.
+1	A phalanx: brutes in front, shooters behind.
 1	A pillager outpost
 1	A player killed by Helvar's soul-drinking is entered in his ledger: a clone of them (their gear, stats and weapon) is sent after them, and called into his battles, until it is cut down.
 1	A player the Eye sees gains one heat every this many ticks (10 is a heat every half second).
 1	A priest of the old roads
 1	A raid sets out on 
 1	A raid? Stand in a doorway. Bring friends. Or me. I'm not much of either.
+1	A reaction: 
 1	A rift is opening here. It followed you through.
 1	A ruined portal
 1	A sailor, washed ashore
@@ -1772,12 +1763,15 @@
 1	A secret? Alright: I'm afraid of the dark. Don't tell anyone. I AM the light. It's awkward.
 1	A shame. I'd love the shade.
 1	A shepherd, and his son
+1	A shop every floor. Fragments +25%. No rare boon rooms.
 1	A silence-keeper from the Builders' age lives in the old cities.
 1	A smith of Varn
 1	A smith, at his anvil
 2	A soldier of his own army
 2	A soul he never wrote down, I think. I'd like to keep it that way.
 1	A spark, no more. A few of his, that's all.
+1	A spawner breaks. 
+1	A swarm: many and cheap.
 1	A teacher has his mind in one place and his body in another. Find both.
 1	A tiny crowd, is all. 
 1	A titan of the dry earth sleeps out there, and a king of the desert worships it.
@@ -1901,6 +1895,7 @@
 1	Ambush!
 2	An Echo of Paimon
 1	An Eye, %s of you. It sees you. Break its line, now.
+1	An Unquiet run.
 1	An altar is planted at 
 1	An altar is planted beside you. The Gathering begins
 1	An ancient city
@@ -1911,8 +1906,9 @@
 1	An envoy's health as a multiple of its body's (2 = double).
 1	An iron golem. I respect anyone that holds flowers and punches zombies into orbit.
 1	An ocean monument
-1	An unfinished memory gives nothing. 
-1	An unquiet memory.
+1	An optional boss on floors 2 and 3.
+1	An optional boss. The doors are barred.
+1	Anchor 
 1	Ancient debris. Now THAT'S a find.
 2	And 
 1	And a few rarer things. Looting helps.
@@ -1948,9 +1944,11 @@
 1	Applies per phase: phase 1 drains the bar to 1, then he is healed to full
 1	Applies to ON_BITE and ANY_DAMAGE; INTERVAL uses its own timer.
 1	Applies to every wave regardless of its element - the element only decides
-1	Arena trial
+1	Arena
+1	Arena 
 2	Arm1
 2	Arm2
+1	Armor
 4	Armor & weapons
 1	Armor & weapons > 
 1	Armor is percentage reduction, so raising attackDamageMultiplier only multiplies
@@ -1960,7 +1958,7 @@
 1	Armor points. 30 is Minecraft's own ceiling for the attribute, not a limit here.
 1	Armor toughness of yours he ignores. -1 tracks half of armorPierce.
 1	Armor toughness, capped at 20 by the attribute. Resists armor being eaten
-2	Armour
+1	Armour
 1	Armour doesn't stop what he does. He takes health, not hits.
 1	Ash everywhere, the ground trembling, red pulsing in the sky. Ignis isn't awake. It's only a sign that something down here heard the gate held. Don't panic. Panic a little.
 1	Ashwick
@@ -1990,6 +1988,7 @@
 1	Attempted to play unknown animation: {}
 1	Attempted to stop animation for unknown entity: {}
 1	Attempted to stop unknown animation: {}
+1	Attended
 1	Attribute location
 1	AttributeSetter
 2	Attributes
@@ -2048,6 +2047,7 @@
 1	Be nicer to yours. It helps.
 1	Bearers and envoys keep a piece of your max health with each blow: the Soul-Drawn.
 1	Beds are brilliant. I never get one.
+1	Begin with a relic pick. More relic rooms. No boon shrines.
 1	Behind
 1	Below 1 makes him tankier without changing his health bar, which is
 1	Best
@@ -2089,8 +2089,10 @@
 53	Body2
 1	Bold of you to call it that.
 1	Bold. {you} uses one and calls it a base.
+1	Bomber 
+1	Bonus: clear it fast
+1	Bonus: take no damage
 1	Boon
-1	Boons
 1	Boots on the road, %s of here. A lot of them. Wear something thick.
 1	Bored? Ask me for a joke. I have jokes. Allegedly funny ones.
 1	Bored? Wanna hear a fun fact? I'm mostly glow.
@@ -2098,7 +2100,7 @@
 1	Boros
 1	Boros helm
 1	Borrowing my eyes? Here.
-1	Boss
+3	Boss
 1	Boss Base Armor.zip
 2	Boss cutscenes
 1	Boss cutscenes and the voices in the fights.
@@ -2116,20 +2118,25 @@
 1	Brain
 1	Brain setup did not finish.
 1	Brannoc
+1	Break the spawners
 1	Breathe! Mine, for half a minute.
 1	Breathe. Everything's fine. Mostly.
 1	Breathe. I've got air. Somehow.
 1	Brighter than yesterday. Slightly. How about you?
 1	Buffer size: 1..256 MiB
 1	Build the portal there and they'll link. Mostly. Portals have opinions.
+1	Build.
 1	Builder golems have slept thousands of years. Some were never meant to be woken.
 1	Bulwark 
+1	Burning + Shock: big blast
+1	Burning + chilled: burst
 1	Burning, but he sent one lately. Not for another 
 1	Burning. A rider could come any night now. Or any time, in the Nether.
 2	BurstTicks
 1	Busy day for the undead. I mean, short.
 1	Busy. 
 2	Button 
+1	Buy
 1	By the way, you told me to stop 
 2	Bye for now.
 3	C
@@ -2139,12 +2146,15 @@
 1	CHASING
 1	CHATS
 1	CHATTY/STAY
+1	CLEARED
 1	CLEAVE
 5	COLD
 1	COLORS
 2	COME ON 
 1	COMET
 1	CURE
+1	Caller 
+1	Calls foes at two thirds and one third.
 1	Calls more foes.
 1	Calm things: 
 1	Camera shake during charges, lasers and the phase 2 eruption.
@@ -2160,6 +2170,8 @@
 1	Caps the damage a ~100 segment worm multiplies from one area attack, and caps
 4	Captain Cornelia's crew, eleven
 1	Captain Cornelia. The Leviathan's influence took her. She sailed her crew to take the Acropolis from Scylla, and failed.
+1	Capture
+1	Capture 
 1	Caravans ended: 
 1	Caravans: once Helvar is gone, the cult moves its people and prisoners through a portal near a player at dawn (needs Cult of Azazel). Kill the Preacher to break one.
 1	Careful what's behind that wall. Or don't. I'm just a light.
@@ -2169,7 +2181,7 @@
 1	Carter
 1	Catch anything? Besides my attention.
 3	Cause
-1	Champion hunt
+1	Champion
 1	Chance a far-out chest also holds an orb of its dimension's tier.
 1	Chance an Apotheosis boss of Mythic rarity drops its dimension's orb (killed by a player).
 1	Chance an orb opens a Delve (a floor-by-floor dungeon run); the rest is split between the Labyrinth and a boss room by labyrinthChance. Needs at least one Delve room set with its mods loaded.
@@ -2178,19 +2190,23 @@
 1	Chance each attempt heals him, 0 to 1.
 1	Chance from 0 to 1 that a volley mixes two firing patterns instead
 1	Chance that a natural undead spawn carries Helvar's banner (it empowers undead near it and raises more; 0 turns it off).
+1	Charger
+1	Charges down a line it marks on the floor.
 1	Chatting again, then. Idle talk is back.
 1	Chest
 1	Chests and your stuff
 1	Chi
+1	Chilled + Shock: rooted
 1	Choose a boon
+1	Choose a relic
 1	Choose the way down.
+1	Choose your reward
 5	Cinematics
-1	Claim\\n
-2	Class
+3	Class
 1	Clean. Mostly. Don't make a habit of it.
 1	Cleaned you up. You're welcome.
 1	Cleaning you up. Brace.
-1	Clear a delve to open the first Pact.
+1	Clear a run to open higher difficulty.
 1	Clear now. Rain in %s, I think.
 1	Clear skies for a good long while.
 1	Clear, as far as I can feel.
@@ -2200,7 +2216,6 @@
 1	Cleared the nasty stuff and patched you up. Please be careful.
 1	Cleared, but could not delete the record: 
 1	Clears throat. %s, as best I can:
-1	Click a card or press its number
 1	Click me if you want me to stay. Sneak-click and I'll only come when it's urgent.
 1	Click to declare it junk
 1	Click to show
@@ -2212,7 +2227,6 @@
 2	CloneSupplies
 1	Close
 1	Close. When he falls, his revenants rise.
-1	Codex
 1	Cold out. I'd shiver, if I had anything to shiver with.
 1	Collecting everything.
 1	Color logic operations and blending cannot be enabled together
@@ -2274,12 +2288,14 @@
 1	Crownwheel Pursuit
 1	Cruelty and rudeness make me sulk and grumble. I still do what you ask, but I'll be short with you. Push me far enough and I stop hiding you from him.
 1	Cuck: 
-1	Curse
+1	Curio
+2	Curse
+1	Curse of 
 1	Cursed: 
 1	Curses are left alone. What he takes comes back when he is dead or gone.
 1	Cut its echoes down to break its ward. Then it's open for a few seconds: hit hard.
 1	Cyan again. It always felt right.
-4	D
+5	D
 1	D door use: 
 1	D door: none found in this piece
 1	DATA_STAGE
@@ -2334,7 +2350,11 @@
 2	DeathTime
 1	Decline
 1	Deep breath. Mine, this time.
+1	Deep-veined
 1	Deepslate. Quiet, and a long way from the sun.
+1	Defend
+1	Defend 
+1	Defend lost 
 1	Delay
 1	Delivery.
 1	Delta
@@ -2357,6 +2377,9 @@
 1	Did you mean '
 1	Did you tell the zombie one?
 1	Die to his soul-drinking and you're ENTERED: a copy of you walks. Strike the copy down to be free.
+1	Died
+4	Difficulty 
+1	Difficulty 0.
 1	Difficulty normal; target is a cow with 10,000,000 health. Datapack: 
 1	Digging again. Mind the lava.
 7	Dim
@@ -2392,7 +2415,7 @@
 1	Don't tell them I did that.
 1	Don't thank me. I'd only be annoyed if you did.
 1	Don't.
-1	Done
+2	Done
 1	Done like leaving? Or done like sulking?
 1	Done. 
 1	Done. '/wisp brain' says when it is ready.
@@ -2435,6 +2458,7 @@
 1	During an accident, his mother was drawn through one such portal and vanished.
 1	Dusk in %s.
 1	Dusk. The good light's going.
+1	Dust-veined
 1	Dynamic weighted list has no entries with positive weight
 1	EMPTY  
 7	ENTERED
@@ -2446,13 +2470,13 @@
 1	Each second, per hundred heat (every one of his host a player kills warms them), the chance Helvar sends a Soul Rider for them (at night or in the Nether; at most one every 25 minutes; 0 turns it off).
 1	Each second, the chance Helvar raises a rogue soul for a player carrying summoner scrolls (at night or in the Nether; 0 turns it off).
 1	Each second, the chance Helvar's host (his army) is sent for a player who has summoned the Wither (on the surface of the Overworld; at most one an hour). 0 turns it off.
+1	Early Hunters
 1	Earned by 
 1	Easy on his soldiers. He notices.
 1	Easy. 
 1	Easy. Give me 
 2	Easy. I've got you.
 1	Eat something. I'd offer, but I can't hold things. Not even a spoon.
-1	Echoes
 1	Edict on the Undead Army
 1	Effect ids that never apply to him, from any source. Defaults to his
 1	EffectBlock
@@ -2472,7 +2496,6 @@
 1	Enchanted: 
 1	Enchantment levels taken from the chosen item each time.
 1	Enchants: 
-1	End
 1	Ender Dragon
 1	Ender Dragon   NEW RECORD
 1	Ender Dragon. Set false to accept only the vanilla dragon and the list
@@ -2551,10 +2574,11 @@
 1	Feelings
 1	Feet
 1	Fell the horse, then the knight. The knight is pale too. Same rules: hit from the side, break the brand, never stand still.
+4	Fester
 1	Fetching
 1	Fetching 
 1	Fetching.
-1	Fight
+2	Fight
 1	Fight Abandoned
 1	Fight on\\n
 1	Fight time
@@ -2579,6 +2603,7 @@
 1	Fine. You could say sorry, you know.
 1	Finish what is left
 1	Fire
+1	Fire falls across the room; watch the rings.
 1	Fire! Out of it. I've put a ward on you.
 1	FireFall2
 1	FireFallMega2
@@ -2595,8 +2620,6 @@
 1	Flip Smash
 1	Float vertex does not fill stride
 1	Floating. Thinking. Mostly floating.
-1	Floor
-1	Floor 
 1	Flower
 1	Follow
 1	Follow me.
@@ -2618,16 +2641,18 @@
 1	Form 
 1	Fortune smiles.
 1	Fortune turns away.
+1	Found
 1	Fourth move
 1	Fraction of damage dealt to a body segment that is passed on to his
 1	Fractured Heaven — Cathedral Rupture
-2	Fragments
+1	Fragments
 1	Framebuffer texture feedback forbidden; use separate targets or image access: 
 1	Free
 1	Frenzy
 1	Friends? I have you. And the odd other wisp, when we're near each other. We gossip about our humans.
 30	Frontupperleg
 1	Full bar
+1	Full rest\\n
 1	Fun fact: I'm mostly glow.
 1	Funny how the quiet ones are always the loudest when they blow up.
 1	G
@@ -2661,6 +2686,7 @@
 1	Go on, you're a fish now. A temporary one.
 1	Go well. Don't get entered.
 1	Go. I'll keep watch. Glowing at the dark.
+1	Goals
 1	Goat
 1	Going dark. It's a look.
 1	Going.
@@ -3033,7 +3059,7 @@
 1	HIGH / MEDIUM (60%) / LOW (35%) / OFF.
 1	HIS STANDARD IS PLANTED
 1	HO#D
-3	HOLD
+4	HOLD
 1	HOLD THE
 2	HOLD THE GATE
 1	HOLD THE KING
@@ -3065,14 +3091,15 @@
 1	Half. Wards are patient.
 1	Half. Watch for his bone servants.
 2	Hall of Champions
+1	Hallowed
 1	Halted. Nothing in progress.
 22	Hand
 21	Hand2
 1	Happy to glow for you.
 1	Happy, mostly. With the occasional wobble of dread. It's fine.
 1	Harbinger armor
-1	Hard Bargains
 3	HasSpawnProcess
+1	Haunted
 1	He also reads names in battle. Your soul first, in a big host any name in the book.
 1	He arrives asking to be let in, like Cortés to the Papons. Don't let him.
 1	He cheated death. Again.
@@ -3140,7 +3167,6 @@
 1	Heh. I thought that was funny, too.
 1	Heh. What's funny? ...I was listening. Mostly.
 2	Held
-1	Held 
 1	Hello again! I'm glad.
 1	Hello again.
 1	Hello again. Miss me? ...No? Okay.
@@ -3230,6 +3256,7 @@
 1	Hi. Let's keep it civil.
 2	HideFlags
 1	Hierophant blow x1 (Hierophant.dmg)
+1	Higher Prices
 1	Highlighting is back on. Ordinary mobs near you only; never bosses.
 1	His army is 
 1	His bone mobs will follow him.
@@ -3246,12 +3273,14 @@
 1	His soul, in his own steel. Careful.
 1	His war with Papon was a clash of titans. The Nether always meant to march on the Overworld's Throne.
 2	History not allocated: 
+1	Hit the spawners until they break; what they made dies with them.
 1	Hits he lands before taunts move up to tier 2. Calamity escalates
 1	Hits he lands before taunts move up to tier 3. Calamity escalates
 2	Hm.
 1	Hm. Maybe. Try being nice for a bit.
 1	Hm? I didn't catch that. Try 'wisp, help'.
 1	Hmph.
+1	Hold 
 1	Hold a boss record to take the crown
 1	Hold on! Regeneration, coming right up.
 1	Hold on, I'm still on the last one.
@@ -3314,8 +3343,7 @@
 1	How's {you}?
 3	Hp
 2	Humans.
-1	Hunt
-1	Hunter's Pact
+1	Hunters: quick and from every side.
 1	Hurt, and still here. That's the hard part.
 1	Hurt. And I'm good at holding it. It's the glow, it traps heat.
 2	HurtByTimestamp
@@ -3588,6 +3616,9 @@
 1	Is yours rude too?
 2	IsClone
 1	It blinks. Nothing out-runs it. Don't stand on its seal.
+1	It calls for aid.
+1	It can be hurt again.
+1	It cannot be hurt. Break the spawners.
 1	It finished the Edict. That village is on the host's list. Tomorrow at dusk, the drums.
 1	It found you.
 1	It gives 
@@ -3598,6 +3629,7 @@
 1	It hunts you and only you. I'll try to look supportive.
 1	It is heavy. Everything is slow now.
 1	It knows where you went. Another is coming through.
+1	It learns: 
 1	It lost your scent. It's gone, for now.
 1	It marked you! Break its guard, quick!
 1	It marked you. They are coming for you now.
@@ -3682,11 +3714,14 @@
 1	Keep a totem in your off hand. He drinks souls, not totems. ...I think.
 1	Keep at him. The apotheosis is slipping.
 1	Keep going. I dare you.
+1	Keep the pylon standing until the time is up.
 1	Keep them above three, please.
 2	Key
+1	Keyed
 1	Kill count: %d. I try not to look.
 1	Kill him and the host falters.
-1	Kill the marked one; its escort falls with it.
+1	Kill the champion
+1	Kill the glowing one; the rest die with it.
 1	Kill them all.
 1	Kill what holds it and you get it back. Get 100 blocks away and it lifts.
 1	Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
@@ -3712,11 +3747,13 @@
 1	LODTheme.STOP has no sound event
 3	LONELY
 1	LORD OF TIME FALLEN
+1	LOST
 19	LOVE
 1	Lambda
 1	Lance %s... it fires after the line shows. Sidestep!
 2	Last
 1	Last 
+1	Last Stand
 1	LastHurtByMob
 1	LastHurtByPlayer
 1	Later. I'll keep your seat warm. Glowing.
@@ -3726,14 +3763,16 @@
 4	Leap Cheque Attack (End)
 5	Leap Cheque Attack (Loop)
 5	Leap Cheque Attack (Start)
-1	Leave them  +
+1	Learns a new trait at each threshold.
+1	Leave\\nEnd the run now and keep your rewards.\\nBeating the boss pays 50% more.
 1	Leaves burning ground behind it.
 1	Leaving. Quietly. Glowing quietly.
-2	Left
+3	Left
 1	Left alone it grows: another banner, a bigger garrison. Past strength three it sends hosts at villages.
 1	LeftWing
 1	LeftWingEdge
 1	Legs
+1	Less Healing
 1	Lesser
 1	Lesser Boss
 1	Let him live four minutes and he plants the standard: a camp.
@@ -3754,6 +3793,7 @@
 1	Listen: 'What it takes, it keeps. What it loses, I will write again.' That's an Edict. Cut the Herald down, now!
 1	Lit up.
 1	Little Eye circling you! Kill it before its scan marks you.
+1	Little Healing
 1	Ljava/lang/Math;min(II)I
 1	Lnet/mcreator/roaring/procedures/RoaringKnightAttackManagerProcedure;startStarWavePrep(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;)V
 1	Lnet/minecraft/world/entity/player/Player;heal(F)V
@@ -3777,7 +3817,6 @@
 1	LootrInfo
 3	Lore
 1	Lore hints are back on. I'll let the odd thing slip.
-1	Lost
 1	Lost? Ask me 'where am I'. I only sound smug when I know.
 1	Lost? I could point. In vague directions.
 1	Lot of monsters around. Keep your back to a wall. I'll keep my glow on them.
@@ -3858,6 +3897,7 @@
 1	Maledictus_Entity
 1	Manners cost nothing. I'd know, I cost nothing either.
 2	Mark 
+1	Mark bursts on a Bleed: pays it out
 1	Marked 
 1	Marked.
 1	Marking a mob rests for 
@@ -3870,7 +3910,6 @@
 1	Maybe. Maybe not.
 1	Meadow. Nice. Suspiciously nice.
 1	Mech Monstrosity: 
-1	Meditate\\n
 1	Meetings in the dark. Lights optional.
 1	Melee attack damage of the Dark Moon Greatsword, in half-hearts.
 1	Melee attack damage of the Spear of Melkor, in half-hearts.
@@ -3890,7 +3929,9 @@
 2	MelkorThroneY
 2	MelkorThroneYaw
 2	MelkorThroneZ
+1	Mender 
 1	Mention it when this config still has pre-1.1.0 balance defaults.
+1	Mercantile
 1	Mesh layout
 1	Mhm.
 1	Mhm. You're very sweet. Also very repetitive.
@@ -3950,6 +3991,8 @@
 5	Modifiers
 1	Molten
 1	MoonPie_
+1	More
+1	More Foes
 1	More than I can name here.
 1	Morning! The night shift is clocking off.
 1	Morning. I kept watch. Well, I hovered.
@@ -4008,7 +4051,7 @@
 2	NLPhaseChangeDone
 1	NO
 2	NO DATA
-3	NONE
+4	NONE
 2	NOT
 1	NOT OPEN
 1	NOT RECOMMENDED. Keeps what he ate after he is gone.
@@ -4036,8 +4079,7 @@
 25	Neck
 25	Neck2
 27	Neck3
-2	Nest 
-1	Nests 
+1	Needs 
 2	Nether
 1	Nether Attributes.zip
 1	Nether crowd. Keep moving. Never stand still in the Nether.
@@ -4047,7 +4089,7 @@
 1	Neutral. A long way from done. That's the whole report.
 1	Never mind, then.
 1	Never shown if you have tuned any of them.
-1	New in the codex: 
+1	New in your collection: 
 1	New place. Same glow.
 1	New stock\\n
 2	Next
@@ -4081,6 +4123,7 @@
 1	No Divine Chariot within 96 blocks.
 1	No Hadean Enforcer within 64 blocks.
 1	No Harbinger within 64 blocks.
+1	No Head Start
 2	No Helvar within 300 blocks.
 1	No Ignis within 64 blocks.
 1	No Immortal within 64 blocks.
@@ -4116,9 +4159,8 @@
 1	No boss Tremorzilla within 160 blocks.
 1	No bosses within 
 1	No clears yet
-1	No delve has ended yet.
 1	No delve, or no such boon or curse.
-1	No delve.
+2	No delve.
 1	No entity '
 2	No fights yet
 1	No floor for a Pursuer.
@@ -4132,13 +4174,11 @@
 1	No idea. I'd rather ask than pretend. Say it again for me?
 1	No laser pattern 
 1	No laser patterns loaded at all.
-1	No memory is ready for this orb.
 1	No mob here matches
 1	No modded minibosses within 
 1	No more lore hints. I'll still answer if you ask. 'Lore hints on' undoes it.
 1	No moves there
 1	No one is in the Nether to feel it (go there, or use /groid king preview).
-1	No pact.
 1	No place for Dagonzilla found (is Ben's Titans installed?).
 1	No place for a Tremorzilla found.
 1	No player base or bed within 400 blocks of the altar.
@@ -4148,6 +4188,7 @@
 1	No raid: nobody within 96 of 
 1	No recipe for 
 2	No records yet
+1	No relics
 1	No respawner block entity at 
 3	No room '
 1	No room for a Seeker Drone (or GeckoLib is missing).
@@ -4155,6 +4196,7 @@
 1	No room to rise nearby.
 1	No room. At all. I'd carry something, but I'm a light.
 1	No rooms found for '
+1	No runs yet
 1	No seal stands.
 1	No skills registered.
 1	No sleep. I just dim a little. Don't tell anyone.
@@ -4185,6 +4227,7 @@
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
 1	Nobody has fought it for 
 1	Nobody has fought it yet.
+1	None
 1	None of it would fit. Everything's back in your pack.
 2	None of the pack's 
 1	None of the pack's minibosses are within 
@@ -4203,11 +4246,11 @@
 1	Not allowed here (1 to 12000)
 1	Not an entity id (like mod:boss_name)
 1	Not changed: 
-5	Not enough Fragments (
+6	Not enough Fragments (
 1	Not entered (use 'enter'), or no wild ground near.
 1	Not even in this dimension.
 1	Not feeling it right now.
-1	Not found yet. A 
+1	Not found yet
 1	Not friendly: 
 1	Not great. You've been unkind. I'm hurt, a little.
 1	Not hostile, by the look of it.
@@ -4261,6 +4304,7 @@
 1	Nothing yet. Talk to your Wisp, or /wisp ask <text>, and it shows up here.
 1	Nothing. Absolutely nothing. You're alone, and so am I, and the view is great.
 1	Nothing. No %s that I can feel.
+1	Nova
 1	Nu
 2	NucleusDeathReported
 3	NucleusEncounter
@@ -4277,6 +4321,7 @@
 1	ON_BITE: his bite only. ANY_DAMAGE: body contact, lasers and fireball impacts
 1	OPEN
 1	OPEN (forced)
+1	Oath
 6	Objective
 1	Obsidian is a friend. Lava is not.
 1	Obviously. We're helpful.
@@ -4368,12 +4413,13 @@
 2	One job at a time. Ask me again when I'm done.
 3	One job at a time. I'm still on the last one.
 1	One less Eye on you.
+1	One more elite a floor. Rewards +20%.
 1	One more push.
+1	One more rest a floor. Rewards -25%.
 1	One of 
 1	One of his camps is within 160 blocks.
 1	One of his: 
 1	One of the Nether ruler's loyalists was sealed by someone else.
-1	One only
 1	One thing at a time.
 1	One. Don't look now.
 1	Only 
@@ -4392,8 +4438,11 @@
 1	Opacity of the trace. It sits over the middle of the screen, so this
 1	OpenGL core supports one polygon mode for FRONT_AND_BACK
 1	Opening: 
+1	Opens one room set.
 1	Operators only
 1	Opinions
+1	Optional boss
+1	Optional trade-off
 1	Or 'what does mending do', 'what is slime used for', 'how much health does the warden have', 'how do I get netherite'.
 1	Or just ask me anything. If I don't know, I'll say so.
 1	Or tell me what you'd like me to call you: 'call me ...'.
@@ -4428,9 +4477,11 @@
 1	Over 
 1	Overall scale on a host's size, on top of armySizeMultiplier: 1 = the old 100-250 soldiers a host marched with, 0.35 = about a third of that (default).
 1	Overhead trace of his body drawn around the crosshair, which stands
+5	Overload
 1	Overrun/duplicate attribute
 2	Overworld
 1	Ow. Back. Don't ask what happened.
+1	Owned
 14	Owner
 4	OwnerDamage
 3	OwnerId
@@ -4445,8 +4496,7 @@
 1	POWER_SLOTS
 9	PRAISE
 4	PROUD
-1	Pact
-4	Pact 
+1	Pact 
 1	Page 
 2	Paimon
 1	Paimon - Hard Spar
@@ -4484,10 +4534,8 @@
 1	Panic
 1	Passage
 1	Passengers
-1	Past runs
 1	Patched. Mostly.
 1	Paused during the entrance, the phase 2 transition, the death and the departure.
-1	Pays 
 1	Pebblez
 1	Pebblez took The Warden   -16
 3	Penitent
@@ -4526,6 +4574,7 @@
 1	Poetic.
 1	Point of view
 1	Point yourself at something alive and ask again.
+1	Poison + Bleed: poison spreads
 1	Poison! Out, out, out. There. Cleaned.
 1	Popped out. Still shiny?
 1	PortalCooldown
@@ -4552,7 +4601,6 @@
 1	Prototype or not, it hits hard.
 1	Psi
 2	PullAttackHits
-1	Purge
 1	Purple it is. Royalty, but small.
 1	Purple. Mysterious. Ender-ish, but friendlier.
 1	Pursuer
@@ -4562,6 +4610,8 @@
 1	Putting back and changing your mind
 1	Putting it back.
 1	Putting the 
+1	Pylon 
+1	Pylon 100%
 1	Quiet night. I don't trust it.
 1	Quiet. Only urgent things. Tell me 'come back' if that changes.
 2	R
@@ -4570,9 +4620,9 @@
 1	RECORDS
 1	REIGN
 1	REIGN 
-1	REMEMBRANCE
 3	RETURN
 1	RETURNED
+1	RITUAL
 1	RMB
 2	ROCKETy
 1	RUSH
@@ -4590,6 +4640,7 @@
 1	Rare boon
 1	Ravager   FIRST BLOOD
 1	Re-glowing. Give me a second.
+1	Reaction
 1	Read-only resource: 
 1	Ready in 
 1	Ready now.
@@ -4605,17 +4656,17 @@
 1	Records held
 1	Red it is. Very dramatic. I approve.
 1	Red. Now I look like I mean it.
+1	Reflecting
 1	Regard 
 1	Relentless
 1	Reliable is underrated.
-1	Relic
+2	Relic
+1	Relic room
+1	Reliquary
 1	Reload file
 3	RemainingTicks
-1	Remembered
-2	Remembered: 
+1	Remembered: 
 1	Remembering you
-1	Remembrance
-1	Remembrance\\n
 1	Remnant at 
 1	Remove
 11	Removed 
@@ -4624,7 +4675,7 @@
 1	Render graph dependency cycle
 1	Replaced whisper-jni.jar in {} with 1.6.1, whose Linux libraries do not need libgomp.so.1.
 2	RequiredPlayerRange
-1	Reroll  -
+1	Reroll
 1	Reserved/duplicate resource: 
 1	Resistance to knockback, 0 to 1. 1 is Minecraft's ceiling.
 1	Rest
@@ -4637,6 +4688,10 @@
 1	Restriction
 3	Retiring
 3	Reward
+1	Rewards: 
+1	Rewards: gem dust x2, material x0.75.
+1	Rewards: material x1.4, no gem dust.
+1	Rewards: three times the sigil chances.
 1	Rho
 1	Right Button
 1	Right behind you. Always.
@@ -4668,7 +4723,6 @@
 5	RoaringKnightGuardEffectEnd
 1	RoaringKnightWasFullSet
 4	Rolling Blunder Attack
-1	Rooms
 1	Rooted!
 1	Roots you where you stand.
 1	Rough one, huh?
@@ -4681,10 +4735,14 @@
 1	Rude. Quiet it is.
 1	Rumour. It's all rumour. And glow.
 1	Run as the server at permission 4, positioned on him: @s is him and ~ ~ ~ is
+2	Run cleared.
 1	Run it in Helvar's hall (no Helvar within 128 blocks).
+1	Run over
 1	Run. I'll push.
 1	Run. That's a suggestion. I'm a light, not a general.
 1	Running on empty, and your pack has nothing to eat. Find something soon.
+1	Runs
+2	Rupture
 7	S
 9	SAD
 1	SAME as found
@@ -4753,6 +4811,7 @@
 1	Scanned. Too many and something hunts you. Smash the Eyes to wear it down.
 1	Scared? Only of him. And creepers. And being written down.
 2	Scene
+1	Scorched
 1	Score
 1	Scylla
 2	Scylla at 
@@ -4764,7 +4823,7 @@
 1	Search
 1	Search every setting...
 1	Search results from every section
-1	Second Wind. The memory will not let you go yet.
+1	Second Wind: you survive with 30% health.
 1	Seconds a Watcher must keep a player in sight to mark them.
 1	Seconds a Wisp stays with a player who likes it (it stays 40% of that for one who has not said either way, and a few seconds for one who sent it away, which it then visits only for something urgent).
 1	Seconds a bearer's raised summon lasts.
@@ -4792,11 +4851,11 @@
 3	SegmentSpacing
 1	SelectedItemSlot
 1	Send his whole body to clients regardless of view distance.
+1	Sends out a ring: jump it.
 1	Separate from armorPierce, because Protection is a separate reduction step.
 1	SeraphicCometHandler
 1	Serpent Caller woken.
 1	Server-side particle packet quality for boss effects.
-1	Set
 1	Set all
 1	Sets every move 
 1	Setting up Whisper: downloading about 
@@ -4811,6 +4870,7 @@
 1	Shader define
 1	Shall we go somewhere? Anywhere. I'm not picky. I'm a light.
 2	Shardfall
+5	Shatter
 1	She's done.
 1	She's fading.
 1	She's not our enemy. She's owed something.
@@ -4818,6 +4878,7 @@
 1	Shielding
 1	Shields in front, archers behind. Classic. Go for the banner.
 1	Shields the foes around it.
+1	Shimmers; blows struck then come back at half.
 1	Shiny! Keep it. No, really. It's yours.
 1	Shiny. I'm shinier, but fine.
 1	Shop
@@ -4829,6 +4890,7 @@
 1	Show the memory orbs in the creative menu. Off: only /groid memory orb gives one.
 1	Showing
 1	Shrine
+1	Sigil-marked
 1	Sigma
 1	Silent. On purpose.
 2	Simple Voice Chat isn't installed on this server, so there is nothing to hear.
@@ -4838,6 +4900,7 @@
 1	Six! You're on a roll. Please don't make it seven by tripping.
 1	Size of the spectrum analyzer around the phase 2 boss bar.
 1	Skills: 
+1	Skip
 1	Skip drawing body segments buried inside solid blocks.
 1	Skipped.
 1	Skipping laser pattern {}: {}
@@ -4852,10 +4915,12 @@
 2	Sloppy Cleanup Attack (Left)
 2	Sloppy Cleanup Attack (Right)
 5	Slot
+1	Slot:
 1	Snap. Have a spare? Please say you have a spare.
 1	Sneak + Right-Click: Face mob to summon Fire Pillar
-1	Sneak-use to set a Pact.
+1	Sneak-use: difficulty
 1	Sneaking. Who from?
+1	Snipers: find them.
 1	So many villagers. If one says 'hrm' at me again I'll flicker.
 1	Soft landings. Remember who did that.
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
@@ -4876,6 +4941,7 @@
 1	Something huge was sealed in the deep, and the one who sealed it still keeps the water. I'd stay out of the abyss until you're sure.
 1	Something the Builders made is wearing a coat of moss somewhere.
 1	Something waits at the end.
+1	Something went wrong. Your orb is returned.
 1	Something's climbing out of the ground. Move!
 1	Something's moving out there. Keep an eye open.
 1	Something's onto you. Glowing now, so you can see it.
@@ -4908,7 +4974,8 @@
 1	SpawnPotentials
 1	SpawnRange
 3	Spawned
-1	Spawner nest
+2	Spawner 
+1	Spawners 
 1	Spear of Melkor Damage
 1	Spear of Melkor Durability
 1	Spear of Melkor Pillar Cooldown
@@ -4925,22 +4992,23 @@
 1	Speed during the passive phase, in blocks per tick.
 1	Speed incoming.
 1	Speed multiplier applied during a locked-on charge.
-1	Spent when the memory begins.
 1	Spikes are most of the body's rendering cost, and most of a 340 block
 1	Splash
 2	Splat
 1	Splits in two when it dies.
 1	Splitting
-1	Spoils
 1	Stage 
 5	Stages
+1	Stand in each circle until it is full.
 1	Standard-Bearer of Helvar
 1	Standings
 2	Starfall Chain
 1	Start with my name: 'wisp, ...'. Plain sentences work.
+5	Stasis
 2	State
 1	Statistically? No.
 3	StatueScale
+1	Stay alive until the time is up.
 1	Stay clear of its arms.
 1	Stay safe, okay? I like our little walks.
 1	Stay still.
@@ -4970,8 +5038,8 @@
 1	Strength of the glow around the boss bar. 0 removes the halo and
 1	Strike it while it reads and the scroll tears. Watch its grasp: a danger zone under your feet.
 1	Strike the copy down and you're free: Regeneration and Resistance, and a little XP for whoever did it.
-1	Strike the nests apart; what they made dies with them.
 1	Stroll
+1	Stronger Bosses
 1	Stuck? Ask me about a village, or your bed. I'm good with directions. Sort of.
 1	Sulking. For now.
 3	Summoned 
@@ -4988,8 +5056,9 @@
 1	Sure. Nothing happened.
 1	Sure. Shout if you need me.
 1	Sure. Whatever.
+1	Survive
+1	Survive 
 1	Swamps. Everything squelches and half of it watches.
-1	Swarm
 1	Swimming. I'll stay up here, being dry and smug.
 1	Sword out. I'll stay behind you. Glowing.
 12	T
@@ -5014,6 +5083,7 @@
 1	THREAT LEVEL ..... 
 1	THREATS/MOBCHECK
 1	THRONE
+1	TIME'S UP
 1	TIME/WEATHER
 2	TIRED
 1	TODAY
@@ -5024,8 +5094,8 @@
 21	Tail
 21	Tail2
 21	Tail3
+1	Take reward\\n
 1	Take the banners first, and fight off its ground.
-1	Take up the 
 1	Takes 
 1	Talk to the wall. It has better manners.
 2	Talking to me
@@ -5127,7 +5197,7 @@
 1	That's you. Wearing your stuff. Rude.
 1	That's... fair.
 1	That's... not what I heard.
-3	The 
+4	The 
 1	The Abyss is open. The reef's Coral Golems are free.
 1	The Aether has a king.
 1	The Aether has queens and sliders and other old things that guard it.
@@ -5185,7 +5255,6 @@
 1	The Fetching is on: hounds are loose. Put walls round you.
 1	The Fetching: now and then on a night in the Overworld Helvar sends the world dark and a pack of Soul Hounds after the players, until enough are slain or the dawn.
 1	The Fire King is dead. His revenants and berserkers will wake now. Watch your back.
-1	The Forgetting
 1	The Gathering is finished.
 1	The Gathering is finished; run again in a second.
 1	The Gilded Occultore
@@ -5305,8 +5374,10 @@
 1	The banner chance (helvarBannerChance) is this many times as likely in the Nether.
 1	The best. Don't tell the others.
 1	The boss armors' moves deal a share of the wearer's real hit, after every buff, enchantment, affix and critical (the middle of their last few blows in the past five minutes): a move written as 8 is 100% of a real hit, 18 is 225%. A wearer whose real hit is 25 does 25 and 56. Off: the moves deal their written numbers flat.
+1	The boss falls.
 1	The brand breaks.
 1	The captain's last voyage is over.
+1	The champion falls; the rest die with it.
 1	The chance, each dawn after Helvar is gone, that a caravan comes (one at a time).
 1	The chance, each dawn after Helvar is gone, that the cult plants an altar near a player under open sky (0 turns it off).
 1	The chance, each minute, that a Pilgrim sets out near a player while an altar stands within 400 blocks.
@@ -5326,6 +5397,9 @@
 1	The drums will be beaten at dusk
 1	The drums will be beaten at dusk and the column will walk until it finds a village.\\n\\nWhat it takes, it keeps. What it loses, I will write again.\\n\\n- the closed eye
 2	The dummy is for a player
+2	The dungeon could not be built. Your orb is kept.
+1	The dungeon is not in this world.
+1	The end of the road.
 1	The eye is warm. It should not be.
 1	The failed Wither is down.
 1	The farthest a Watcher sees a player, in blocks.
@@ -5345,7 +5419,6 @@
 1	The ground's pulling! Get out of the ring, or jump when it bursts!
 1	The guardian falls.
 1	The guardian of the ocean is gone. Her soul was Helvar's all along.
-1	The guardian's spoils
 1	The heaviest single effect; turn off if charges cause frame drops.
 1	The horse is down! The knight's up, and he's worse on foot. Watch his feet.
 1	The host dissolves
@@ -5356,25 +5429,17 @@
 1	The jailer is dead. The Obliterator will be looking for us now.
 1	The labyrinth opens onto its heart. Something vast is coming.
 1	The land is released
-1	The last nest breaks; its brood falls with it.
+1	The last circle is full. What is left falls to dust.
+1	The last spawner breaks; what it made dies with it.
 1	The light you want isn't on right now.
 1	The lights are out; the dark things glow.
 1	The lock is broken.
 1	The long way round
 1	The lunge itself happens either way.
-1	The marked one falls; its escort falls with it.
 1	The mask is cracking. He split himself to rule better, and it shows.
 1	The memories are all taken. Try again in a moment.
 1	The memories do not stir.
-1	The memory breaks.
-1	The memory could not be held. Your orb is returned.
-1	The memory fades.
-1	The memory fades. Time ran out.
-2	The memory gives its due.
-1	The memory is cleared.
 1	The memory realm and its orbs do not exist in the world until the True Azazel has fallen: no orb drops or lies in a chest, and none can be used. Off: always open (testing).
-1	The memory realm is not in this world.
-2	The memory would not form. Your orb is kept.
 1	The mind is broken. His body still sleeps beneath the Overworld, though.
 1	The moon's up. So are the dead, usually.
 1	The most a move's damage can be multiplied by.
@@ -5388,6 +5453,8 @@
 1	The post-Enforcer mechanics (the Eye, the Ledger at dawn, Heralds, the King stirring, the ledger dreams, the second reading, the new quotes) wait for Helvar's Regard, which a Hadean Enforcer's death sets (/groid regard on|off). Off: they run whether or not the Enforcer has fallen.
 1	The prison's lock is broken. Helvar's kept dead have lost a home.
 1	The prototype is scrap.
+1	The pylon falls. The room will pay nothing; the doors stay barred until time is up.
+1	The pylon holds. What is left falls to dust.
 1	The reading's done. They'll march on that village tomorrow night. Get ready, or get them out.
 1	The rider's near. Eyes up!
 1	The rite is three seconds from done.
@@ -5395,7 +5462,9 @@
 1	The ritual begins.
 1	The ritual slews toward it, then his arrival sets it exactly.
 4	The river village, six more
+1	The room is empty. Whatever waited here has gone.
 1	The room mends you.
+1	The run begins.
 1	The second. I'm not heartless. I'm just light.
 1	The settings screen is for a player
 1	The showcase is in dimension 
@@ -5409,7 +5478,6 @@
 1	The tableau is already up (/groid helvar tableau clear).
 1	The torch is low.
 1	The tyrant's hound has an Alpha. It only comes for the most marked.
-1	The vault's treasure
 1	The vault\\nSpend a key: gear, Fragments, a rare boon
 2	The viewed player fell
 2	The viewed player left
@@ -5457,13 +5525,13 @@
 1	They stand at the back of a host, with the Clerk. Archers are in front of them.
 1	They tried to copy the Wither and made this.
 1	They're glowing now. You're welcome.
-1	Thin Veil
 1	Third move
 1	This boss's caps are on. Off: it takes whatever it is dealt.
 1	This is %1$s: a %2$s. You're at y %3$d, looking %4$s.
 1	This is a long one. Back off and heal if you need to; it isn't going anywhere.
 1	This is his total health, not per phase: the phase change fires at half.
 1	This is the bit where you find out what I do when I'm stumped: this.
+1	This orb cannot open anything right now.
 1	This server's processor (
 1	This test requires a player target.
 1	Though he had failed to protect anything or anyone, he yet lived. And so he cursed the world.
@@ -5490,8 +5558,11 @@
 2	Time
 1	Time 
 1	Time of day he arrives at, in vanilla ticks.
+3	Time ran out
+1	Time ran out.
 1	Time to 
 1	Time's up!
+1	Time. What is left falls to dust.
 1	Timer
 1	Timer set: 
 1	Timers and recipes
@@ -5505,7 +5576,7 @@
 1	Told 
 1	Tombstone at 
 1	Too far for me to light up. Get closer.
-1	Too late to change your way of fighting.
+1	Too late to change class.
 1	Too late, 
 1	Too much? It was too much.
 1	Took 
@@ -5516,6 +5587,7 @@
 2	Torn
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
+1	Tougher Elites
 1	Toughness
 1	Trading? Keep them safe. His host loves a village.
 1	TransferCooldown
@@ -5524,7 +5596,6 @@
 1	Tremorzilla armor (charred)
 1	Tremorzilla armor (green)
 2	Tremorzilla's spawns
-1	Trial 
 1	Tricks
 1	Triggered skill '
 1	Triggered state 
@@ -5537,6 +5608,7 @@
 1	Turn rate during the passive phase, in degrees per tick. Turning
 1	Turning red. Not from embarrassment.
 1	Twice. It's a hobby.
+1	Twisted Rooms
 1	Twisted Warden
 1	Twisted Warden armor
 1	Twisted blow x1 (TwistedFight.strike)
@@ -5574,12 +5646,14 @@
 1	Unknown move, or no player near it.
 1	Unknown skill: 
 1	Unknown world material 
-1	Unlocks
-1	Unquiet: a harder memory, a richer reward.
+1	Unlocked: 
+3	Unlocks
+1	Unquiet: harder, double rewards
+1	Untouchable at each threshold until the wardstones are struck apart.
 1	Up already? I was just getting to the good part of floating.
 1	Up high. Nice view. A lot of wind for something that can't feel it.
 1	Up to level 
-1	Up to three rounds. Claim after any, or fight on for more.
+1	Up to three rounds. Take your reward after any, or fight on for more.
 1	UpperAt
 30	Upperleg
 30	Upperleg2
@@ -5587,7 +5661,7 @@
 1	Ur-Ghast down.
 1	Usage: VoiceBench <clips dir> [whisper dir] [--ptt] [--threads N]
 1	Use blockedEffects below to block specific ids.
-1	Use to enter a memory.
+1	Use: enter the dungeon
 1	Usual junk
 4	V
 1	VI
@@ -5627,6 +5701,7 @@
 1	WAKING
 1	WALKED IN AGAIN     
 2	WANTED 
+1	WARD
 1	WARDEN. Don't move. Sneak. Don't make a sound.
 1	WAYPOINT_GO/HOME
 1	WEAPONS
@@ -5634,18 +5709,19 @@
 1	WHEREAMI/HOME
 1	WHO/CHAT
 1	WISP!!!
-2	WOKE
-2	WON
-1	Wake\\nLeave now with what is banked (
+3	WOKE
+3	WON
 1	Wander
 1	Wander somewhere you haven't been. I'll come.
 1	Want me to 
 1	Want your things back? Say 'take me to my grave' and I'll lead the way.
+1	Warded
 1	Warding
+1	Warlike
 1	Warming. I think he's reading your name aloud.
 1	Warn when the server's view distance is too low for him.
 1	Warnings are back on: Helvar's host (heralds, camps, standard-bearers, binders, clerks, drummers), Soul Riders and the Pale Rider, envoys and hounds, the King and the Eye, the Withered Beast, Brand/Wells, clones, MUSTER/CAMP, Warden, and other dangerous events.
-2	Warrior
+1	Warrior
 1	Was that a joke? I'm laughing. Internally.
 1	Watch the fireballs.
 1	Watch this.
@@ -5700,6 +5776,7 @@
 1	What's a wisp's favourite weather? Anything with glow-bal warming. Sorry.
 2	What.
 1	Whee. That's all I've got.
+1	When 
 1	When a host's Standard-Bearer falls, the rest of the army dissolves, soul by soul, within about eight seconds. Off: they fight on leaderless until cut down.
 1	When it falls, the Pursuer comes.
 1	When the ash falls, get to open ground and pick your line. Never stand still.
@@ -5777,7 +5854,6 @@
 1	Withered Beast. Stay out of its ring.
 1	Within 32 blocks: 
 1	WitnessedFirstDragonKill
-1	Woke
 1	Woke 
 1	WopFallenSnapUsed
 1	WopFallenVictor
@@ -5786,8 +5862,6 @@
 1	World days that pass before camps start to be found out in the world.
 1	World depth framebuffer is incomplete
 12	World events
-1	Worn in its own slot
-1	Worth 
 1	Wow indeed. What did I miss?
 1	Wow. Okay.
 1	Wow. That was uncalled for.
@@ -5801,8 +5875,11 @@
 2	YES
 1	YES/ACK
 1	YES/THANKS
+1	YOU DIED
+1	YOU LEFT
 1	YOU'VE GOT IT, 
 2	YOUR RECORD FELL
+1	YOUR RUN
 1	Yeah, yeah. I heard you the first time.
 1	Yellow! Sunshine mode.
 1	Yellow. I look like a torch with ambitions.
@@ -5835,6 +5912,7 @@
 1	You are not in a delve.
 1	You are not in a memory.
 1	You are not viewing anyone
+1	You are the 
 1	You aren't carrying any of that.
 1	You broke the reading! No march, no drums. It dropped the Edict: pick it up, it's worth a read.
 1	You called! Hi!
@@ -5845,7 +5923,6 @@
 1	You can't feel shade.
 1	You can't sprint hungry. You can't do much hungry. Eat.
 1	You cannot pay that.
-1	You cannot pay this
 1	You cannot start viewing right now
 1	You cannot view yourself
 1	You could eat. I can hear it from here.
@@ -5853,11 +5930,11 @@
 1	You could try 'please'. It's a whole word.
 1	You didn't deserve this warning, but someone else might have been hurt.
 1	You died to 
+2	You died.
 1	You don't get favours for free. Not from me. Not today.
 1	You don't have any on you.
 1	You fall. The keep sets you back.
 1	You feel watched.
-2	You fight as the 
 2	You have 
 1	You have everything for it.
 1	You have it.
@@ -5872,16 +5949,18 @@
 1	You know what you did.
 1	You know, you smell like adventure. Which is mostly dirt.
 1	You know, you're pretty great. For someone who walks into lava.
-1	You left the memory.
-1	You let the memory go.
+1	You leave with your rewards.
+1	You left the dungeon
+1	You left the dungeon.
 1	You look a bit peaky. Eat something?
 1	You look fine to me.
 1	You look terrible. Here, a spark.
 1	You may as well be talking to the wall. I'm just glowing at it.
 1	You said it so easily. That's the part that stings.
 1	You sleep %s. If you sleep.
+1	You stayed too long: a hunter comes for you.
+1	You stayed too long: a hunter joins your next fight.
 1	You take the pig by its leash.
-1	You wake with what you carried out.
 1	You walk faster than I float. It's fine. I have all night.
 1	You were a mess. Cleaned and patched.
 1	You were rude. I remember.
@@ -5968,8 +6047,7 @@
 1	Your junk list
 1	Your junk list is empty.
 1	Your junk list is in chat. Click one to take it off, or say 'junk menu' to pick more.
-1	Your last memory has not given you back yet. Log out and in.
-1	Your memory was cut short. The orb is returned.
+1	Your last run has not finished closing. Log out and back in.
 1	Your name is in his ledger.
 1	Your name is struck from the ledger.
 1	Your nearest chest is 
@@ -5978,6 +6056,8 @@
 1	Your pack is nearly full. One of your chests is 
 1	Your pockets are completely full. Anything you pick up now falls out of the sky. Figuratively.
 1	Your pockets are nearly full. I'd carry some, but I have none.
+1	Your run
+1	Your run was cut short. Your orb is returned.
 1	Your soul's draining. That's your maximum health going. Kill the knight and it all comes back.
 1	Your stomach is filing a complaint. Eat something.
 1	Your stomach is louder than the zombies.
@@ -6383,8 +6463,10 @@
 1	[delve] Apotheosis loot unavailable ({}): gear stays plain
 1	[delve] cannot read classes.json
 1	[delve] cannot read curios.json
+1	[delve] cannot read deeds.json
 1	[delve] cannot read events.json
 1	[delve] cannot read gear.json
+1	[delve] cannot read oaths.json
 1	[delve] cannot read remembrance.json
 1	[delve] cannot read {}
 1	[delve] curio pool: {} items from the mods that are loaded
@@ -6437,22 +6519,30 @@
 1	[memory-test] INFO the first hunter has walked {} of {} cells
 1	[memory-test] INFO the hunter moved {} blocks in 5 seconds ({} blocks a second)
 1	[memory-test] INFO the hunter, {} -> {} cells from the player
+1	[memory-test] after the Nemesis: {}
 1	[memory-test] after the boss: at {} in {}
 1	[memory-test] chest {} held: {}
 1	[memory-test] delve boss {} at {} {}
 1	[memory-test] delve light: emitters {} ceiling {} above, block light at feet {} sky {}, state {}
 1	[memory-test] delve {} {}
 1	[memory-test] minotaur at {} alive {} target {} hp {} phase {} ticking {} noai {} age {}
+1	[memory-test] nemesis slain: {}
+1	[memory-test] nemesis: {}
 1	[memory-test] nests broken: {}
 1	[memory-test] pick screen open: {}
 1	[memory-test] pick {} taken: screen {}, inventory {} items, {}
-1	[memory-test] staged {}
+3	[memory-test] staged {}
+1	[memory-test] the boss, a while on: {}
+1	[memory-test] the boss: {}
 1	[memory-test] trial claimed: {} | {}
 1	[memory-test] trial round 2: {}
 1	[memory-test] trial round won: {}
+1	[memory-test] verbs at the start: {}
+1	[memory-test] {}
 1	[memory-test] {} a reward was paid (dummy items need Apotheosis, absent from this dev client: {})
 1	[memory-test] {} {}
-1	[memory-test] {} {}: {}
+2	[memory-test] {} {}: {}
+1	[memory-test] {}; reactions {} -> {}
 1	[memory] cannot read {}
 1	[memory] cannot read {}'s journal; kept at {}
 1	[memory] cannot settle {}'s journal
@@ -6460,7 +6550,6 @@
 1	[memory] curios not cleared: {}
 1	[memory] curios not journaled: {}
 1	[memory] curios not restored: {}
-1	[memory] reward item {} is not installed; skipped
 1	[memory] the run could not start for {}
 1	[memory] {} enters a{} {} memory: {} (plot {})
 1	[note] 
@@ -6552,15 +6641,14 @@
 30	\\\\s+
 1	\\\\s+$
 11	\\\\|
-15	\\n
+16	\\n
 2	\\n    
 1	\\n+
 1	\\nAllowed: 
-1	\\nClick to remember it.
 1	\\nClick to take it off the list
+1	\\nHard. Pays a relic and a gem
 1	\\nMicrophone is live (loudest so far: 
-1	\\nNeeds: 
-1	\\nNot yet within reach.
+1	\\nRelic: 
 1	\\nRicher: a treasure room, double Fragments
 1	\\nThe microphone is giving only silence (loudest sound so far: 
 1	\\n\\nDefault: 
@@ -6765,7 +6853,6 @@
 2	a camp of its own
 1	a campfire
 1	a crash: the journal puts the gear back at login, the orb is refunded, home
-1	a curse
 1	a delve
 1	a disconnect, back in: sent home, near where they stood
 1	a disconnect: the gear is back at once (marked sword, no kit)
@@ -6782,6 +6869,7 @@
 1	a run of 
 1	a score
 1	a second labyrinth began
+1	a slain Nemesis ends its fight
 1	a smoker
 2	a stack
 1	a thing
@@ -6830,6 +6918,7 @@
 1	above
 1	abs_20
 1	abs_4
+1	absorb
 1	absorber
 2	absorption
 1	absorption gapple gapples golden
@@ -6849,7 +6938,7 @@
 4	accumulating_end
 1	acid
 2	acropolis
-6	act
+7	act
 13	action
 38	actionProgress
 24	actionTicks
@@ -6881,7 +6970,7 @@
 1	aether_king
 1	affectsTerrain
 1	affirmative
-16	affix_data
+17	affix_data
 2	affixes
 1	afraid
 1	after a blow from nothing
@@ -6990,6 +7079,7 @@
 1	all six orbs are tagged hidden from recipe viewers (JEI, EMI, REI)
 1	all that and a piece of gear
 1	all_bosses
+1	all_goals
 1	allium
 1	allowTerrainChanges
 2	along
@@ -7041,7 +7131,7 @@
 1	anable
 1	anchor
 1	anchoring
-5	ancient
+6	ancient
 1	ancient city
 2	ancient debris
 1	ancient_bone
@@ -7215,8 +7305,10 @@
 1	apologies
 2	apoth.boss
 2	apoth.rarity
-12	apotheosis
+13	apotheosis
+2	apotheosis:
 1	apotheosis:ancient
+1	apotheosis:gem_dust
 2	apotheosis_nova
 1	appear
 1	apple
@@ -7276,6 +7368,7 @@
 1	arena 
 1	arena_pillar_break
 1	arent
+1	arkane_domains:curse_of_the_pharaoh
 1	arm or
 2	arm1
 1	arm2
@@ -7434,7 +7527,7 @@
 1	asterion_sheathe_axe
 1	asterion_sheathe_swords
 1	asterion_smoke_belch
-20	at
+23	at
 2	at %.2f %.2f %.2f yaw %.1f
 1	at 10 hits; this is about 3x that.
 1	at 6 hits; this is about 3x that, since a Minecraft boss is hit more
@@ -7657,7 +7750,7 @@
 1	back_long
 4	back_right_leg
 2	backflip
-2	background
+3	background
 3	backhand
 1	backstory
 1	backup
@@ -7895,7 +7988,7 @@
 1	bigRing
 1	big_aoe
 1	big_laser_hit
-3	billboard
+4	billboard
 2	bin
 15	binder
 1	binding_curse
@@ -7921,7 +8014,8 @@
 1	blast_protection
 1	blazing_edict
 1	blazing_fire_ball
-5	bleed
+7	bleed
+1	bleeding
 1	blend
 2	bless
 1	bless up
@@ -7994,6 +8088,7 @@
 1	bloodletting
 1	bloom.frag
 1	blossom
+1	blow
 2	blows
 2	blud
 4	blue
@@ -8022,7 +8117,7 @@
 1	boogie
 2	bookmark
 1	bookmark this
-6	boon
+5	boon
 1	boons
 1	boons.json
 2	boop
@@ -8070,6 +8165,7 @@
 1	bossdmg.
 27	bosses
 1	bosses beaten
+1	bosses carry two rules
 1	bosses defeated
 1	bosses i have beaten
 1	bosses i killed
@@ -8093,6 +8189,7 @@
 1	both_sides
 3	bottle
 2	bounce
+2	bounties
 1	bouquet
 1	bout
 12	bow
@@ -8187,7 +8284,7 @@
 4	buddy
 1	buff
 1	buff_fading
-2	build
+7	build
 1	builder
 1	builder_catacombs
 1	builder_ruins
@@ -8203,6 +8300,7 @@
 1	bulwark
 2	burning
 10	burrow
+1	burst
 1	bus
 1	buses
 1	bust a move
@@ -8346,7 +8444,7 @@
 1	carnager
 1	carol
 1	carrie
-2	carried
+5	carried
 7	carry
 1	carry on
 1	carry's
@@ -8355,13 +8453,14 @@
 1	cast_heavy
 1	cast_light
 4	caster
-1	cat
+2	cat
 25	cataclysm
 1	cataclysm:
 2	cataclysm:abyss_blast_only_charge
 3	cataclysm:ancient_remnant
 1	cataclysm:aptrgangr
 1	cataclysm:blast_dust_
+1	cataclysm:blood_clot
 2	cataclysm:death_laser
 4	cataclysm:emp_activated
 5	cataclysm:flame_burst
@@ -8437,8 +8536,9 @@
 1	cave_dweller:chase_step_4
 1	cave_dweller:spotted
 1	cb3f55d3-645c-4f38-a497-9c13a33db5cf
+1	cd
 1	cease
-3	center
+4	center
 11	centeredbod
 1	cerberus
 1	cfg_1_first.png
@@ -8446,7 +8546,7 @@
 1	cfg_3_moves.png
 1	cfg_4_moves_scrolled.png
 1	cfg_5_legendary.png
-1	chain
+2	chain
 1	chain_grapple
 2	chain_owner
 2	chain_side
@@ -8521,11 +8621,13 @@
 1	chests?|barrels?|furnaces?|anvils?|enchanting tables?|beacons?|portals?|villages?|fortress|bastions?|mansions?|monuments?|strongholds?|ancient cit(?:y|ies)|outposts?|spawners?|graves?|nether|biomes?|caves?|ruins?|temples?|bed
 1	chief
 3	children
+3	chill
 1	chill out
 1	chiseled_tuff
 1	chiseled_tuff_bricks
 1	chiseled_tuff_bulb
 1	chocolate
+7	choice
 1	chooseNetherfusedPower
 1	chooseRunefusedPower
 1	chooseRunicPower
@@ -8663,7 +8765,7 @@
 1	circle
 1	ck
 2	clash_detonation
-3	class_
+4	class_
 1	classes
 3	clawattack
 1	clawdian
@@ -8679,6 +8781,11 @@
 1	clear poison
 1	clear that spot
 1	clear waypoint
+1	cleared and home
+1	clears
+1	clears.class.
+1	clears.pact.
+1	clears.theme.
 4	cleave
 1	cleaver
 1	cleaving
@@ -8704,7 +8811,7 @@
 1	cloud
 1	cloud_golem
 2	clown
-4	cls
+7	cls
 1	clutch
 1	cmon
 1	cnt
@@ -8758,7 +8865,7 @@
 1	commenting
 1	commenting on fights and crafts
 2	comments
-2	common
+3	common
 1	common_material
 1	companionship
 1	company
@@ -8807,6 +8914,19 @@
 1	coral_golem
 1	coralssus
 5	core
+1	core/ballast
+1	core/brawlers
+1	core/breach
+1	core/combatant
+1	core/guardian
+1	core/lightning
+1	core/lunar
+1	core/samurai
+1	core/slipstream
+1	core/solar
+1	core/splendor
+1	core/tyrannical
+1	core/warlord
 1	coreBody
 1	coreforge_ruins
 4	cornelia
@@ -8829,7 +8949,7 @@
 2	cosmic_worm_ritual
 4	cosmicentropy:output
 5	cosmicentropy:scene
-6	cost
+7	cost
 12	could
 1	could not copy Groid Tags.zip: 
 1	could not write roster stub 
@@ -8841,6 +8961,7 @@
 1	count as fighting, in blocks. Large by default, since he covers ground
 1	countdown
 1	counter_
+2	counts
 3	couple
 1	court
 1	courtyard
@@ -8876,7 +8997,7 @@
 1	crimsonhorizonmaximun
 1	cringe
 1	crisp
-6	crit
+7	crit
 1	crit_burst
 2	crit_chance
 2	crit_damage
@@ -8946,15 +9067,17 @@
 27	cure
 1	cure me
 1	curing
-1	curio
+3	curio
 7	curios
 1	curios replace feet 0 @s with cataclysm:sturdy_boots
 1	curios replace hands 0 @s with cataclysm:blazing_grips
-5	curse
+6	curse
+1	curse_power
 1	cursed
+1	cursed_clears
 1	cursed_locked
 1	cursed_pharaoh
-1	curses
+4	curses
 1	custom
 11	cut
 1	cutie
@@ -9116,6 +9239,7 @@
 1	deed_here_death
 1	deed_here_find
 1	deed_here_slay
+10	deeds
 3	deep
 2	deep_crack
 2	deep_hold
@@ -9147,15 +9271,18 @@
 1	delve:mob:
 1	delveChance
 1	delve_%02d.png
+1	delve_anchored
 1	delve_elite
 1	delve_hud
 3	delve_key_
+1	delve_reflect
 1	delve_rooms
 1	delve_warded
 3	delveboss
 3	delvefight
 3	delvepick
 1	delver
+3	delveverbs
 3	dem
 1	departure
 1	departureCommands
@@ -9163,7 +9290,7 @@
 2	deprecation
 2	depth
 1	depth_strider
-9	desc
+18	desc
 1	descend
 1	descent over
 1	desert
@@ -9377,7 +9504,7 @@
 1	doing this
 1	domain
 1	dominion
-4	done
+7	done
 4	dont
 1	dont appear
 1	dont bring
@@ -9437,6 +9564,7 @@
 1	draconian_swarm_idle1
 1	draconian_swarm_idle2
 3	draconic_soul_fragment
+2	draft
 19	dragon
 1	dragon 
 1	dragon with a custom entity that a vanilla-only check would miss,
@@ -9537,7 +9665,7 @@
 6	durationSeconds
 1	during the summon ritual.
 2	dusk
-3	dust
+5	dust
 1	dust_rise
 1	dwarven
 2	dx
@@ -9566,7 +9694,7 @@
 2	echo_spin
 4	echo_star
 1	echo_star_blast
-9	echoes
+13	echoes
 1	ecsort
 1	ecto
 1	edge
@@ -9608,7 +9736,7 @@
 3	eeeabsmobs:realm_warden
 1	eeeabsmobs:skyfall_hammer|minecraft:anvil
 1	eel
-1	effect
+2	effect
 9	effect clear @s
 1	effect clear @s minecraft:blindness
 2	effect clear @s minecraft:darkness
@@ -9671,9 +9799,10 @@
 2	elemental_sword_water_attack_03
 3	eleven
 3	elite
+1	elite_kill
 1	elite_kill_heal
-2	elites
-1	elites, champions and guardians gain a trait
+5	elites
+1	elites and guardians gain a power
 1	ello
 1	elusive
 2	elytra
@@ -9684,6 +9813,7 @@
 2	embedded
 5	ember
 1	ember_brand
+1	ember_censer
 1	ember_rupture
 1	ember_sweep
 2	emerald
@@ -9714,7 +9844,7 @@
 1	enchanting_table
 1	enchantment
 1	enchantmentPierce
-21	end
+25	end
 1	end guardian
 1	end_0.png
 1	end_1.png
@@ -9863,7 +9993,7 @@
 1	envoy_end.png
 3	envoy_r
 1	envoy_test
-5	epic
+7	epic
 1	epic_material
 2	epoch
 2	equip
@@ -9883,12 +10013,13 @@
 1	etch
 1	evasion
 2	even
+8	event
 3	events
 2	ever
 1	everlasting
 11	every
 1	every Orion move to 150 -> primary 
-1	every fight room is bent by a mutator
+1	every fight room has a twist
 1	every move: its number x dragon_damage config
 1	everybody
 1	everyone
@@ -10068,6 +10199,7 @@
 3	f_thanks
 1	fa233e1c-4180-4865-b01b-bcce9785aca3
 4	face
+3	facet
 2	facet_cut
 3	facing
 10	fact
@@ -10102,10 +10234,10 @@
 6	false
 2	fam
 1	families
-8	family
+10	family
 2	fan
 1	fancy_smoke_%d
-5	far
+6	far
 1	far view: viewing 
 2	farewell
 1	farm farming crops wheat
@@ -10214,6 +10346,7 @@
 3	fire_cracks_backwards
 3	fire_cracks_combo
 5	fire_fly
+1	fire_key2
 1	fire_protection
 2	fire_wave
 6	fireball
@@ -10253,7 +10386,7 @@
 1	flint
 5	flip
 2	flood
-2	floor
+3	floor
 1	floor 
 1	flower
 1	flowers
@@ -10332,6 +10465,7 @@
 3	fr
 1	fr fr
 1	fractured_heaven
+1	frag
 2	fragColor
 1	fragGlow
 1	fragWarp
@@ -10340,7 +10474,7 @@
 3	fragment
 2	fragment_cluster
 2	fragment_hoard
-6	fragments
+8	fragments
 2	frd_hound
 2	frd_scout
 1	freakager
@@ -10381,7 +10515,7 @@
 1	fuckin
 1	fucking
 1	fudge
-3	full
+4	full
 1	fullGetSegmentText
 1	fullNSegments
 5	fullscreen.vert
@@ -10391,7 +10525,7 @@
 2	funeral_constellation
 2	funny
 1	fury
-6	fx
+8	fx
 2	fx_
 1	fx_beam
 1	fx_glow
@@ -10415,7 +10549,7 @@
 5	gael_recovery
 1	gael_teleport_in
 1	gael_teleport_out
-1	gain
+2	gain
 1	gained.1
 1	gained.2
 3	gale
@@ -10455,13 +10589,13 @@
 3	gatling
 1	gaurd
 4	gaze
-10	gear
+11	gear
 1	gear use playerDamageMultiplier below instead.
 1	geburah
 13	geckolib
 1	geckolib/models/
 1	gehinnom_guard
-3	gem
+7	gem
 1	gem_copy
 1	gem_copy/body_
 1	gem_copy/glow_
@@ -10610,6 +10744,7 @@
 1	givv
 1	givve
 1	glacial
+1	glacial_anvil
 1	glad (?:youre|you are|i have you|i met you|youre here|youre with me)
 1	glaive
 1	gliding
@@ -10664,12 +10799,13 @@
 3	golden_apple
 1	golden_axe
 1	golden_hoe
+2	golden_key2
 1	golden_pickaxe
 1	golden_shovel
 1	golden_sword
 2	golem
 2	golems2
-1	gone
+3	gone
 1	goneSeconds
 3	gonna
 8	good
@@ -10727,7 +10863,7 @@
 2	grand_door
 1	grand_door_part
 1	granite
-1	grant
+3	grant
 14	grasp
 1	grass
 1	grateful
@@ -11040,6 +11176,8 @@
 2	groid_clerk
 1	groid_dagon_awake
 1	groid_delve_mark
+1	groid_facet
+1	groid_facet_set
 2	groid_goal
 1	groid_hand_hardness
 1	groid_helvar_camps
@@ -11079,7 +11217,7 @@
 5	groidcine.debug
 1	groidcine.delvesteps
 1	groidcine.delvetheme
-2	groidcine.fightlog
+3	groidcine.fightlog
 1	groidcine.keeprooms
 1	groidcine.noghost
 1	groidcine.reflit
@@ -11091,7 +11229,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-238	groidcinematics
+240	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -11180,6 +11318,7 @@
 1	groidcinematics:pale_soul_rider
 1	groidcinematics:pale_soul_rider_knight
 1	groidcinematics:penitent
+2	groidcinematics:rune_
 1	groidcinematics:scroll_binder
 1	groidcinematics:seeping
 1	groidcinematics:seraph
@@ -11250,6 +11389,7 @@
 8	guardian
 3	guardian_dive
 1	guardian_of_hell
+1	guardians gain a power; an optional boss on every floor from the second
 1	guarding
 1	guards
 1	gui:
@@ -11407,7 +11547,7 @@
 1	haunter_explode
 1	haunter_hurt
 2	hauntermodel
-8	have
+10	have
 1	have i beat
 1	have i beaten
 1	have i defeated
@@ -11432,11 +11572,12 @@
 1	heads
 1	headspin
 1	headsup
-14	heal
+15	heal
 1	heal me again
 1	heal me automatically
 1	heal me when i need it
 1	heal potion
+1	heal_mult
 5	healed
 1	healed to full
 7	healing
@@ -11445,7 +11586,7 @@
 1	healing you when you're hurt
 1	heall
 1	heals
-18	health
+19	health
 1	health potion
 1	health untouched
 1	health. 1.0 makes the body as vulnerable as the head; lower values
@@ -11453,7 +11594,7 @@
 1	healthy
 1	heard \\"
 1	heard nothing it could read (
-11	heart
+12	heart
 1	heart_of_the_sea
 1	heart_of_the_wraith
 2	hearts
@@ -11626,6 +11767,7 @@
 1	his maximum.
 1	his maximum. Calamity uses 0.75.
 4	history
+1	hit
 1	hit 
 1	hit, so changes apply immediately.
 1	hit_effect
@@ -11872,12 +12014,13 @@
 1	huntalpha
 1	huntalphahead
 1	hunted
+1	hunters come after 5 minutes on a floor, not 10
 1	huntlaser
 2	hurlArchaicsCount
 2	hurlArchaicsIntended
 2	hurry
 1	hurry up
-8	hurt
+9	hurt
 1	hurt dying low health
 1	hurt(Ljava/util/List;)V
 1	hurt(Lnet/minecraft/world/entity/boss/EnderDragonPart;Lnet/minecraft/world/damagesource/DamageSource;F)Z
@@ -11992,8 +12135,10 @@
 2	iam
 4	ice
 1	ice_cream
+1	ice_key2
 1	icecream
-39	id
+15	icon
+50	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -12015,7 +12160,7 @@
 3	ignis_death
 3	ignis_intro
 3	ignis_soulfire
-1	ignite
+3	ignite
 1	ill
 1	ill be back
 1	ill get it myself
@@ -12188,7 +12333,7 @@
 1	it up
 1	it walks (moved 
 1	it won't come off until you die.
-49	item
+47	item
 1	item info
 1	item replace entity @s armor.chest with 
 2	item replace entity @s armor.chest with groidcinematics:
@@ -12282,7 +12427,7 @@
 1	itemGroup.groidcinematics.devourer
 1	itemGroup.groidcinematics.soulslike
 2	item_display
-7	items
+10	items
 2	its
 1	its been forever
 1	its dark
@@ -12353,6 +12498,7 @@
 2	kamehameha_recovery
 1	katana
 1	keen_draft
+1	keen_edge
 9	keep
 1	keep collecting
 1	keep me company
@@ -12372,7 +12518,8 @@
 3	kept_legionary
 1	kerry
 2	key
-5	key.categories.groidcinematics
+6	key.categories.groidcinematics
+1	key.groidcinematics.delve_build
 2	key.groidcinematics.power_fourth
 2	key.groidcinematics.power_primary
 2	key.groidcinematics.power_third
@@ -12381,7 +12528,7 @@
 1	key.swapOffhand
 1	key.use
 2	kick
-3	kill
+4	kill
 3	kill 
 2	kill @e[name=\\"Herald of Helvar\\"]
 1	kill @e[tag=
@@ -12454,7 +12601,7 @@
 1	kill_burst
 2	kill_effect
 1	kill_heal
-4	killer
+8	killer
 12	kills
 7	kind
 1	kind_
@@ -12866,7 +13013,7 @@
 9	loom
 6	loop
 1	loop the loop
-11	loot
+10	loot
 2	loot give @s loot groid:gated
 1	looting
 4	lootr
@@ -13005,6 +13152,7 @@
 1	love you so much
 1	lovely
 1	love|need|care about|care for|cute|special|favou?rite|best friend|besties|family|close
+1	low
 1	lowViewDistanceNotice
 1	low_health
 3	lower
@@ -13149,7 +13297,7 @@
 1	mar
 2	marc
 3	march
-11	mark
+13	mark
 1	mark her
 1	mark here
 1	mark him
@@ -13161,7 +13309,7 @@
 1	mark this place
 1	mark this spot
 1	mark_at
-2	marked
+3	marked
 2	marking
 1	marking mobs for you
 1	marks
@@ -13177,6 +13325,7 @@
 2	master
 1	mat.
 3	mate
+2	material
 1	math
 2	maul
 8	max
@@ -13265,7 +13414,7 @@
 2	medic
 5	medium
 1	medkit
-3	melee
+4	melee
 1	melee builds, since the body is about 335 blocks long and passes
 4	melkor
 2	melkor_clock
@@ -13320,6 +13469,7 @@
 1	mide
 1	might
 6	min
+3	minPact
 1	min_health
 1	min_health must not be above max_health
 2	mind
@@ -13564,7 +13714,7 @@
 44	minecraft:soul_fire_flame
 3	minecraft:spark_
 3	minecraft:stray
-2	minecraft:text_display
+3	minecraft:text_display
 1	minecraft:textures/block/magma.png
 4	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
@@ -13824,9 +13974,9 @@
 2	mybro
 4	myself
 1	mysteriousmex21
-8	mythic
+9	mythic
 4	mythic_material
-14	n
+17	n
 1	n unquiet
 2	n:
 1	nThreads
@@ -13834,7 +13984,7 @@
 3	naga
 1	nagging
 5	nah
-71	name
+79	name
 1	named
 11	nameless
 1	nameless_chamber
@@ -13880,6 +14030,9 @@
 1	neighbours
 1	neither
 1	neither here nor there
+1	nemeses
+3	nemesis
+1	nemesis.pact.
 1	net.mcreator.roaring.client.boss.RoaringKnightBossBar
 1	net.mcreator.roaring.procedures.BulletOnEntityTickUpdateProcedure
 1	net.mcreator.roaring.procedures.DarkCrystalOnEntityTickUpdateProcedure
@@ -13982,7 +14135,7 @@
 1	new waypoint
 1	news
 1	news_
-4	next
+6	next
 1	next boss
 2	nextMuster
 2	next_dismember_tick
@@ -14042,7 +14195,7 @@
 1	no fight
 1	no fight (phase 
 1	no fight room left
-1	no floor
+2	no floor
 1	no friends
 1	no journal is left behind
 1	no living player within 
@@ -14060,9 +14213,10 @@
 1	no one likes me
 1	no one to (?:talk|play) (?:to|with)
 1	no onnxruntime.jar / model.onnx / vocab.txt in 
-1	no opening gift; Remembrance perks halved
+1	no room left
 1	no selectable attack for 
 1	no solo yet
+1	no starting boon; unlocked starting Fragments halved
 1	no such move
 1	no testable sealed piece -> FAIL
 1	no thank you
@@ -14075,6 +14229,7 @@
 1	noSpeechThold
 1	noTimestamps
 1	no_heal
+2	no_shop_heal
 2	noai
 1	nobody
 1	nobody (?:is|plays) (?:on|online|here)
@@ -14134,7 +14289,7 @@
 1	notifyOnOutdatedDefaults
 1	notifying
 2	notyet
-14	nova
+15	nova
 12	now
 1	now reset themselves
 1	nth_fire
@@ -14157,6 +14312,9 @@
 2	o_souls
 3	o_warden
 1	oak_sapling
+3	oath
+4	oath_
+1	oaths
 5	objective
 2	objectiveName
 2	obl_hound_
@@ -14212,7 +14370,7 @@
 1	okey
 1	okie
 5	old
-1	old_coin
+2	old_coin
 1	omega_key
 3	omega_lock
 2	omen
@@ -14220,7 +14378,7 @@
 1	omg
 1	ominous_catalyst
 1	omw
-37	on
+38	on
 1	on a low setting most of his 340 block body is never sent and players
 1	on again
 1	on do
@@ -14299,6 +14457,7 @@
 2	opening_
 1	opening_real
 3	opens
+1	opens 
 1	operation
 1	opinion
 2	options
@@ -14307,7 +14466,7 @@
 1	orange_fire_floor_torch
 1	orange_fire_wall_torch
 1	orange_tulip
-2	orb
+5	orb
 1	orbBossAncient
 1	orbBossArtifact
 1	orbBossMythic
@@ -14358,6 +14517,8 @@
 1	overlapped segment deal damage, multiplying melee damage by the number
 1	overlay
 2	overworld
+1	overworld/earth
+1	overworld/royalty
 2	own
 1	own Cosmic Flame. Add ids here to block anything that trivialises the
 4	owned
@@ -14387,7 +14548,7 @@
 1	pack_come_
 1	pack_crown.png
 1	pack_leave_
-5	pact
+7	pact
 3	paddle
 1	pages
 25	paimon
@@ -14483,6 +14644,7 @@
 2	palmr
 1	panorama_
 1	pants
+1	paper
 2	papon
 2	papons
 1	paradox
@@ -14513,6 +14675,7 @@
 1	pause pickup
 1	pawn
 1	paws
+3	pays
 4	pct
 1	peace
 1	peace out
@@ -14679,14 +14842,14 @@
 11	plz
 1	pog
 1	poggers
-2	point
+5	point
 1	point that out
 1	pointed_dripstone
 1	pointer
-2	poison
+4	poison
 1	poison_area
 1	poison_spit_pr
-1	poisoned
+2	poisoned
 1	poisonous_potato
 3	poke
 1	polished_mazesteel
@@ -14741,6 +14904,7 @@
 3	pounceSlam
 1	pours
 1	power
+1	power 
 2	power.groidcinematics.
 1	power.groidcinematics.full_set
 1	power.groidcinematics.helvar.ledger_given
@@ -14780,6 +14944,7 @@
 2	prison
 2	prisoners
 1	pro
+1	proc
 5	procedure
 2	progress
 1	progression
@@ -14856,7 +15021,7 @@
 2	qx
 2	qy
 2	qz
-6	r
+7	r
 2	r_call
 2	r_shadow
 1	rabbit_hide
@@ -14890,16 +15055,16 @@
 2	random_phase
 1	randomly
 3	range
-4	ranged
+3	ranged
 1	rank
 1	rapier
 2	rappidCutActive
 1	rappidCutFieldActive
 2	rappidCutTimer
-5	rare
+7	rare
 1	rare_material
 1	rarely
-14	rarity
+17	rarity
 1	rather
 2	ratio
 3	rattle
@@ -14918,7 +15083,10 @@
 2	reach_distance
 1	react
 1	reacting
-1	reactions
+3	reaction:
+1	reaction:Shatter
+1	reaction_mult
+4	reactions
 1	reactivate
 1	reactiveSkyIntensity
 4	read
@@ -14988,6 +15156,11 @@
 1	reference swing played 
 2	refill
 1	refill my
+1	reforge_blue_small1
+1	reforge_green_small1
+1	reforge_orange_big1
+1	reforge_red_big3
+1	reforge_red_small1
 2	reform
 2	refrooms
 4	refund
@@ -15027,11 +15200,11 @@
 1	reinforced_polished_deepslate_wall
 1	relax
 2	relay
-2	relic
+5	relic
 1	relic_annihilator
 1	relic_earthshaker
 1	relic_found
-2	relics
+4	relics
 2	relight
 4	reload
 2	remains
@@ -15097,6 +15270,7 @@
 1	restock me
 1	restock my
 1	restore
+1	rests and mending rooms heal a quarter
 1	rests and mending rooms heal half
 3	resume
 1	resume's
@@ -15126,7 +15300,7 @@
 1	revitalizing
 1	revive
 1	reviving
-2	rewards.json
+1	rewards.json
 1	rich
 1	ride or die
 19	rider
@@ -15294,6 +15468,8 @@
 1	roof_collapse
 7	room
 1	room 
+1	room_clear
+3	room_start
 2	rooms
 3	roomtool
 56	root
@@ -15337,7 +15513,8 @@
 2	run charge attack
 1	rune
 3	rune_
-1	rune_blank
+2	rune_blank
+1	rune_normal1
 5	rune_wall
 1	runed
 1	runefused_gem
@@ -15351,14 +15528,14 @@
 3	running_sideways
 2	running_sideways_2
 1	running_to_lightning_throw
-4	runs
+3	runs
 1	rupture
 14	rush
 1	rush_charge
 2	rx
 2	ry
 2	rz
-40	s
+41	s
 1	s 
 1	s ago:
 2	s are
@@ -15541,7 +15718,7 @@
 2	server
 2	server_scripts
 1	servus_colossus
-7	set
+8	set
 1	set a timer
 1	set a waypoint
 1	set an alarm
@@ -15634,13 +15811,15 @@
 1	shes
 10	shield
 2	shield_root
+1	shielded
 1	shields
 1	shiftTimeOnSummon
 1	shiled
 1	shine
 1	shit
 1	shitty
-5	shock
+7	shock
+1	shocked
 6	shockwave
 1	shoes
 1	shoo
@@ -15652,7 +15831,7 @@
 1	short_grass
 5	short_hum
 1	shoryuken
-3	shot
+4	shot
 5	should
 1	should i worry
 1	shouldApply
@@ -15701,6 +15880,7 @@
 1	shy_guy.trigger
 1	sick
 2	side
+1	sigil
 2	silence
 1	silent
 1	silent_start
@@ -15755,6 +15935,7 @@
 1	slash_prepare
 12	slash_start
 3	slash_timer
+1	slate
 4	slated
 4	slay
 5	slb.aw.abyss
@@ -16092,6 +16273,7 @@
 1	spoiler
 1	spoilers
 1	spoiling
+1	spoils
 2	spore_blossom
 1	sport
 7	spot
@@ -16117,6 +16299,7 @@
 1	stahp
 1	stalagmite
 1	stalagmites
+1	stale: {} crumbles
 1	stalwart
 1	stanch
 6	stand
@@ -16164,9 +16347,10 @@
 1	stasha
 2	stashed
 1	stass
-1	stat
+2	stat
 1	stat_resetters
-12	state
+13	state
+1	state FIGHT
 1	station
 1	stats
 1	stats.json
@@ -16191,6 +16375,9 @@
 1	sth
 1	stick
 1	stick around
+1	stick2
+1	stick3
+1	sticks
 2	still
 2	stock me up
 27	stomp
@@ -16421,7 +16608,7 @@
 2	swap_held
 2	swap_none
 1	swap_ok
-2	swarm
+1	swarm
 11	sweep
 1	sweep up
 1	sweeping
@@ -16482,6 +16669,7 @@
 2	t_refuse2
 1	t_root
 2	t_whole
+4	table
 1	tableau
 1	tableau_0_throne.png
 1	tableau_1_helvar.png
@@ -16490,7 +16678,7 @@
 3	tag
 1	tag that
 1	tagging
-2	tags
+4	tags
 18	tail
 6	tail1
 1	tail1rot
@@ -16586,7 +16774,7 @@
 1	test
 1	test piece 
 2	test_bonus
-15	text
+16	text
 3	textures/
 1	textures/abyssal/entity/abyssal_corrupter.png
 1	textures/abyssal/gui/boss_bar_background.png
@@ -16718,6 +16906,7 @@
 2	textures/fx/white.png
 1	textures/gui/badges/
 1	textures/gui/badges/badge_
+1	textures/gui/delve/
 1	textures/gui/hud_misc.png
 1	textures/gui/icons.png
 1	textures/gui/kaizo_knight_bar.png
@@ -16866,7 +17055,7 @@
 1	the closed eye
 1	the cold
 1	the day I knew you were my favourite
-4	the delve began
+5	the delve began
 1	the delve is still running or has been won (player in realm or home)
 1	the delve still runs after the staged fights
 1	the detection above misses, for example
@@ -16903,13 +17092,14 @@
 1	the party spent its death budget
 1	the pig is taken on its leash (
 1	the player can still see a little: no Darkness effect
+1	the player is home
 1	the player is in the memory
 1	the player is in the memory dimension, at the maze's start
 1	the reason i (?:keep playing|play|log on)
 1	the rite was broken
 1	the ritual begins
 1	the room is empty (all air): refusing to save it
-1	the room's spoils
+1	the room's reward
 1	the same speed as phase 1.
 1	the stuff you brought
 1	the torch burns down (
@@ -16926,10 +17116,14 @@
 1	the_aether
 1	the_ancient_remnant
 2	the_end
+1	the_end/endersurge
+1	the_end/mageslayer
 4	the_harbinger
 1	the_immortal
 3	the_leviathan
 2	the_nether
+1	the_nether/blood_lord
+1	the_nether/inferno
 4	the_obliterator
 1	the_prowler
 1	the_twilight
@@ -17397,7 +17591,7 @@
 1	tropical_fish
 4	trotting_wagons
 1	trouble
-14	true
+15	true
 1	true_ending:music.dragon_defeat
 1	truebody
 1	trunk
@@ -17510,6 +17704,16 @@
 1	ui.groidcinematics.kings_domain
 1	ui.groidcinematics.phase_two
 1	ui.groidcinematics.silence
+1	ui_build.png
+1	ui_cleared.png
+1	ui_died.png
+1	ui_pick_boon.png
+1	ui_pick_class.png
+1	ui_pick_event.png
+1	ui_pick_gear.png
+1	ui_pick_relic.png
+1	ui_pick_trade.png
+1	ui_unlocks_
 1	ultimate
 1	ultimate_cast
 2	ultra
@@ -17627,6 +17831,12 @@
 2	veils
 1	velocity
 1	venomous
+1	verbs
+1	verbs_%s_%d.png
+1	verbs_boss.png
+1	verbs_hud.png
+1	verbs_hud_a.png
+1	verbs_nemesis.png
 2	verdict
 2	very
 3	view
@@ -17739,6 +17949,7 @@
 1	wake_sub
 2	wake_tide
 2	wake_tides
+1	wakes
 11	walk
 1	walk1
 1	walk2
@@ -18152,7 +18363,7 @@
 2	winged_attack
 1	winged_attack2
 1	wings
-5	wins
+4	wins
 4	wip
 1	wipe
 1	wipes
@@ -18554,6 +18765,7 @@
 3	world
 2	worldGenerated
 1	worm is far away at any moment, so this is the biggest performance
+2	worn
 1	worried
 1	worst helper
 1	worst wisp
@@ -18590,7 +18802,7 @@
 1	wusp
 1	wut
 1	wyd
-21	x
+22	x
 4	x 
 2	x64
 3	x86_64

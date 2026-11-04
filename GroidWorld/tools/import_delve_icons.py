@@ -17,6 +17,7 @@ ITEMS = {
     "fragment": ("reforge1", "reforge_orange_small1", "Fragment"),
     "fragment_cluster": ("reforge1", "reforge_orange_big1", "Fragment Cluster"),
     "fragment_hoard": ("reforge1", "reforge_orange_big3", "Fragment Hoard"),
+    "point": ("reforge1", "reforge_purple_big1", "Point"),
     "rune_edge": ("rune1", "red", "Rune of the Edge"),
     "rune_guard": ("rune1", "blue", "Rune of the Guard"),
     "rune_step": ("rune1", "lime", "Rune of the Step"),

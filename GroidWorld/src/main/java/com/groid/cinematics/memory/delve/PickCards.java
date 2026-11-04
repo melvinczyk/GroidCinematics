@@ -27,7 +27,7 @@ public final class PickCards {
     public static PickCard gear(ItemStack s, String note) {
         int t = tierOf(s);
         String kind = s.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND).containsKey(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) ? "Weapon" : "Armour";
-        return new PickCard("gear", s, s.getHoverName().getString(), COLOR[t], t, NAME[t] + " " + kind, "", new ArrayList<>(Tags.of(s)), note);
+        return new PickCard("gear", s, s.getHoverName().getString(), COLOR[t], t, NAME[t] + " " + kind, "", List.of(), note);
     }
 
     /** A boon; {@code owned} how many the build holds. */
@@ -39,12 +39,12 @@ public final class PickCards {
             default -> 4;
         };
         Integer c = ChatFormatting.getByName(b.rarity().color).getColor();
-        return new PickCard("boon", icon, b.name(), c == null ? COLOR[t] : c, t, b.family() + " boon", b.desc(), List.copyOf(b.tags()), b.max() > 1 ? "Held " + owned + " of " + b.max() : "One only");
+        return new PickCard("boon", icon, b.name(), c == null ? COLOR[t] : c, t, "", b.desc(), List.of(), "");
     }
 
     /** A curio from the pack's accessory mods: shown by its own tooltip, tagged for synergies, worn in its slot when taken. */
     public static PickCard curio(ItemStack s, int tier) {
         int t = Math.max(0, Math.min(4, tier));
-        return new PickCard("curio", s, s.getHoverName().getString(), COLOR[t], t, NAME[t] + " curio", "", new ArrayList<>(Tags.of(s)), "Worn in its own slot");
+        return new PickCard("curio", s, s.getHoverName().getString(), COLOR[t], t, "", "", List.of(), "");
     }
 }

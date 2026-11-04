@@ -17,12 +17,12 @@ public final class Events {
     /** One verb of a gain or a cost: {@code fragments 20}, {@code boon rare}, {@code heal 0.5}... */
     public record Verb(String t, String arg, double v) {}
 
-    public record Option(String label, String text, Map<String, Double> cost, double chance, List<Verb> gain, List<Verb> fail) {}
+    public record Option(String label, String text, String icon, Map<String, Double> cost, double chance, List<Verb> gain, List<Verb> fail) {}
 
-    public record Event(String id, String title, List<Option> options) {}
+    public record Event(String id, String title, String icon, List<Option> options) {}
 
     public static final List<String> COSTS = List.of("fragments", "health", "curse", "heart");
-    public static final List<String> GAINS = List.of("fragments", "boon", "gear", "heal", "heart", "cleanse", "hurt");
+    public static final List<String> GAINS = List.of("fragments", "boon", "gear", "heal", "heart", "cleanse", "hurt", "relic");
     private static List<Event> all;
 
     private Events() {}
@@ -39,10 +39,10 @@ public final class Events {
                         JsonObject x = oe.getAsJsonObject();
                         Map<String, Double> cost = new LinkedHashMap<>();
                         if (x.has("cost")) for (var c : x.getAsJsonObject("cost").entrySet()) cost.put(c.getKey(), c.getValue().getAsDouble());
-                        opts.add(new Option(x.get("label").getAsString(), x.get("text").getAsString(), cost, x.has("chance") ? x.get("chance").getAsDouble() : 1,
+                        opts.add(new Option(x.get("label").getAsString(), x.get("text").getAsString(), x.has("icon") ? x.get("icon").getAsString() : "", cost, x.has("chance") ? x.get("chance").getAsDouble() : 1,
                                 verbs(x, "gain"), verbs(x, "fail")));
                     }
-                    all.add(new Event(o.get("id").getAsString(), o.get("title").getAsString(), opts));
+                    all.add(new Event(o.get("id").getAsString(), o.get("title").getAsString(), o.get("icon").getAsString(), opts));
                 }
             } catch (Exception e) {
                 GroidCinematics.LOG.error("[delve] cannot read events.json", e);

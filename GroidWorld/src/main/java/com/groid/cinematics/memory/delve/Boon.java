@@ -29,5 +29,5 @@ public record Boon(String id, String name, String family, Rarity rarity, int max
     }
 
     /** {@code t}: the effect type; the other fields are the ones that type uses. {@code tag}: strength x the items held with that tag; {@code when}: the condition a damage effect needs. */
-    public record Effect(String t, String attr, String op, double v, String effect, int dur, int amp, double chance, String tag, String when) {}
+    public record Effect(String t, String attr, String op, double v, String effect, int dur, int amp, double chance, String tag, String when, String on, String act, double r, int cd) {}
 }

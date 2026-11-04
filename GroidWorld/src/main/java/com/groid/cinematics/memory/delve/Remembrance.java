@@ -31,7 +31,7 @@ public final class Remembrance extends SavedData {
     private static final String NAME = "groid_remembrance";
 
     /** A permanent unlock: {@code needs} another unlock first. */
-    public record Unlock(String id, String name, String path, int cost, String needs, String desc) {}
+    public record Unlock(String id, String name, String path, int cost, String needs, String desc, String icon) {}
 
     /** One player's record. Pure, so {@code RemembranceTest} can check buying. */
     public static final class Record {
@@ -49,6 +49,19 @@ public final class Remembrance extends SavedData {
             while (history.size() > HISTORY) history.remove(history.size() - 1);
         }
         public final Set<String> owned = new LinkedHashSet<>();
+        /** Deeds paid, and the counters they read (docs/delve/OVERHAUL.md section 7). */
+        public final Set<String> deeds = new LinkedHashSet<>();
+        public final Map<String, Integer> counts = new HashMap<>();
+        /** The oath taken ("" none). */
+        public String oath = "";
+
+        public int count(String stat) {
+            return counts.getOrDefault(stat, 0);
+        }
+
+        public void add(String stat, int n) {
+            if (n != 0) counts.merge(stat, n, Integer::sum);
+        }
 
         public boolean has(String id) {
             return owned.contains(id);
@@ -102,6 +115,13 @@ public final class Remembrance extends SavedData {
             for (String s : history) h.add(StringTag.valueOf(s));
             t.put("history", h);
             t.putString("cls", cls);
+            t.putString("oath", oath);
+            ListTag dd = new ListTag();
+            for (String s : deeds) dd.add(StringTag.valueOf(s));
+            t.put("deeds", dd);
+            CompoundTag cn = new CompoundTag();
+            counts.forEach(cn::putInt);
+            t.put("counts", cn);
             return t;
         }
 
@@ -117,6 +137,10 @@ public final class Remembrance extends SavedData {
             for (Tag s : t.getList("found", Tag.TAG_STRING)) r.found.add(s.getAsString());
             for (Tag s : t.getList("history", Tag.TAG_STRING)) r.history.add(s.getAsString());
             if (t.contains("cls")) r.cls = t.getString("cls");
+            r.oath = t.getString("oath");
+            for (Tag s : t.getList("deeds", Tag.TAG_STRING)) r.deeds.add(s.getAsString());
+            CompoundTag cn = t.getCompound("counts");
+            for (String k : cn.getAllKeys()) r.counts.put(k, cn.getInt(k));
             return r;
         }
     }
@@ -166,7 +190,7 @@ public final class Remembrance extends SavedData {
                 for (JsonElement e : root.getAsJsonArray("unlocks")) {
                     JsonObject o = e.getAsJsonObject();
                     unlocks.add(new Unlock(o.get("id").getAsString(), o.get("name").getAsString(), o.get("path").getAsString(), o.get("cost").getAsInt(),
-                            o.has("needs") ? o.get("needs").getAsString() : "", o.get("desc").getAsString()));
+                            o.has("needs") ? o.get("needs").getAsString() : "", o.get("desc").getAsString(), o.get("icon").getAsString()));
                 }
             } catch (Exception e) {
                 GroidCinematics.LOG.error("[delve] cannot read remembrance.json", e);

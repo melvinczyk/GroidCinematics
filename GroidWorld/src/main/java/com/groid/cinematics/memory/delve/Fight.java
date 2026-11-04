@@ -52,11 +52,26 @@ final class Fight {
         void say(ServerPlayer p, String s, boolean bar);
     }
 
+    /** A boss's rule, on the door: what the run adds to the mod's own fight (docs/delve/OVERHAUL.md section 4). */
+    enum BossRule {
+        ATTENDED("Attended", "Calls foes at two thirds and one third."),
+        WARDED("Warded", "Untouchable at each threshold until the wardstones are struck apart."),
+        SCORCHED("Scorched", "Fire falls across the room; watch the rings."),
+        RELENTLESS("Relentless", "Learns a new trait at each threshold.");
+
+        final String label, desc;
+
+        BossRule(String label, String desc) {
+            this.label = label;
+            this.desc = desc;
+        }
+    }
+
     /** ROUND: an arena trial's round is won and the player must choose (claim, or fight on). */
     enum Status { RUNNING, ROUND, DONE }
 
     /** Where a foe came from: only a wave's foes drop Fragments (the rest are endless, or part of another). */
-    private enum From { WAVE, NEST, CALL, SPLIT, ESCORT }
+    private enum From { WAVE, NEST, CALL, SPLIT, ESCORT, BOSS }
 
     private static final int WARN = 30, GAP = 60, TRIAL_ROUNDS = 3;
 
@@ -70,8 +85,10 @@ final class Fight {
         final Mob mob;
         Vec3 seen;
         final int[] next = new int[Trait.values().length];
-        int blinkAt = -1, pullAt = -1;
-        @Nullable Vec3 blinkTo;
+        int blinkAt = -1, pullAt = -1, chargeAt = -1, reflectUntil = -1, idleSince;
+        boolean called, glowing;
+        @Nullable Vec3 blinkTo, chargeTo;
+        final List<Trait> traits;
 
         Foe(Mob mob, Director.Spawn s, From from, int nest) {
             this.id = mob.getUUID();
@@ -80,6 +97,18 @@ final class Fight {
             this.from = from;
             this.nest = nest;
             this.seen = mob.position();
+            this.traits = new ArrayList<>(s.traits());
+        }
+    }
+
+    /** A Ritual's circle: charged by standing in it, it decays when you leave. */
+    private static final class Circle {
+        final BlockPos pos;
+        float charge;
+        boolean done;
+
+        Circle(BlockPos pos) {
+            this.pos = pos;
         }
     }
 
@@ -98,10 +127,16 @@ final class Fight {
         }
     }
 
-    private enum Zk { FIRE, BLAST, ROOT }
+    private enum Zk { FIRE, BLAST, ROOT, LINE, RING }
 
     /** A patch of ground that hurts: burning ground (live at once), a mortar blast or a jailer's root (each goes off once, at {@code arm}). */
-    private record Zone(Zk k, Vec3 at, double r, int arm, int until, @Nullable Mob by, float dmg) {}
+    private record Zone(Zk k, Vec3 at, double r, int arm, int until, @Nullable Mob by, float dmg, @Nullable Vec3 to) {
+        Zone(Zk k, Vec3 at, double r, int arm, int until, @Nullable Mob by, float dmg) {
+            this(k, at, r, arm, until, by, dmg, null);
+        }
+    }
+
+    private static final int RITUAL_CHARGE = 180, STALE_GLOW = 600, STALE_PULL = 1200, STALE_GONE = 2400;
 
     private final ServerLevel level;
     private final Floor.Chamber c;
@@ -122,6 +157,17 @@ final class Fight {
     @Nullable private RoomEvents events;
     private int t, start, waveNo, lastSize, lastRelease = -999, round = 1, nextEscort;
     private boolean leaderDown, cracked, broke;
+    // Hold, Ritual, Ward and bosses (docs/delve/OVERHAUL.md section 4)
+    private final List<Circle> circles = new ArrayList<>();
+    private final Set<Zone> ringHit = new HashSet<>();
+    private int endsAt, nextPress, wardHp = 100;
+    @Nullable private BlockPos pylon;
+    @Nullable private Entity pylonLabel;
+    private boolean wardFell, bossDone;
+    @Nullable private Foe boss;
+    private List<BossRule> rules = List.of();
+    private int phase, bossGoneFor;
+    boolean struck;
 
     Fight(ServerLevel level, Floor.Chamber c, Goal goal, Theme theme, Director director, int depth, boolean unquiet, RoomKind kind, int delay, RandomSource r, Host host, ServerPlayer p) {
         this.level = level;
@@ -147,7 +193,99 @@ final class Fight {
                 List<Director.Spawn> first = director.escorts(theme, depth, Director.budget(depth, unquiet) * 0.4, r);
                 if (!first.isEmpty()) waves.add(first);
             }
+            case HOLD -> {
+                endsAt = delay + 800 + r.nextInt(400);
+                waves.addAll(director.purge(theme, depth, false, false, unquiet, 0.8, r));
+            }
+            case RITUAL -> {
+                for (BlockPos b : openSpots(p, 2 + (c.low.size() + c.high.size()) / 400, 7, 100)) circles.add(new Circle(b));
+                waves.addAll(director.purge(theme, depth, false, false, unquiet, 0.6, r));
+            }
+            case WARD -> {
+                endsAt = delay + 900;
+                List<BlockPos> spots = openSpots(p, 1, 6, 0);
+                pylon = spots.isEmpty() ? c.center : spots.get(0);
+                level.setBlock(pylon, Blocks.LODESTONE.defaultBlockState(), 3);
+                CompoundTag lt = new CompoundTag();
+                lt.putString("id", "minecraft:text_display");
+                lt.putString("billboard", "center");
+                lt.putInt("background", 0x55000000);
+                pylonLabel = EntityType.create(lt, level).orElse(null);
+                if (pylonLabel != null) {
+                    pylonLabel.setPos(pylon.getX() + 0.5, pylon.getY() + 1.6, pylon.getZ() + 0.5);
+                    level.addFreshEntity(pylonLabel);
+                    label(pylonLabel, "Pylon 100%", net.minecraft.ChatFormatting.AQUA);
+                }
+                waves.addAll(director.purge(theme, depth, false, false, unquiet, 0.7, r));
+            }
+            case BOSS -> { }
         }
+        if (g != Goal.BOSS && g != Goal.HUNT && g != Goal.NEST && director.squad != Director.Squad.MIXED) host.say(p, director.squad.say, false);
+    }
+
+    /** A boss fight: the mod's boss, its traits and the run's rules. {@link Delve} still decides when the boss is dead. */
+    static Fight boss(ServerLevel level, Floor.Chamber c, Theme theme, Director director, int depth, boolean unquiet, RandomSource r, Host host, ServerPlayer p, Mob mob, List<BossRule> rules, int traits) {
+        Fight f = new Fight(level, c, Goal.BOSS, theme, director, depth, unquiet, c.kind, 0, r, host, p);
+        List<Trait> ts = new ArrayList<>(Director.traits(traits + 1, true, r));
+        ts.remove(Trait.SPLITTING);
+        ts.remove(Trait.SUMMONER);                                                                   // a boss's adds are its rule's business
+        while (ts.size() > traits) ts.remove(ts.size() - 1);
+        Director.Spawn s = new Director.Spawn(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()), Theme.Role.BRUTE, Director.Variant.NONE, ts, true, true, false);
+        f.boss = new Foe(mob, s, From.BOSS, -1);
+        f.foes.put(mob.getUUID(), f.boss);
+        f.rules = rules;
+        return f;
+    }
+
+    /** {@code n} open floor spots, well apart and away from the player. */
+    private List<BlockPos> openSpots(ServerPlayer p, int n, int minFromPlayer, int apartSq) {
+        Set<BlockPos> floor = new HashSet<>(c.low);
+        List<BlockPos> cells = new ArrayList<>(c.low);
+        Collections.shuffle(cells, new java.util.Random(r.nextLong()));
+        List<BlockPos> out = new ArrayList<>();
+        for (BlockPos b : cells) {
+            if (out.size() >= n) break;
+            if (b.distSqr(p.blockPosition()) < minFromPlayer * minFromPlayer) continue;
+            int open = 0;
+            for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) if (floor.contains(b.offset(dx, 0, dz))) open++;
+            if (open < 8) continue;
+            boolean ok = true;
+            for (BlockPos q : out) if (q.distSqr(b) < apartSq) ok = false;
+            if (ok) out.add(b);
+        }
+        if (out.isEmpty() && !cells.isEmpty()) out.add(cells.get(0));
+        return out;
+    }
+
+    private void label(Entity e, String text, net.minecraft.ChatFormatting col) {
+        CompoundTag tag = new CompoundTag();
+        e.saveWithoutId(tag);
+        tag.putString("text", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal(text).withStyle(col)));
+        e.load(tag);
+    }
+
+    /** The pylon fell: the room pays nothing. */
+    boolean spoiled() {
+        return wardFell;
+    }
+
+    /** Ticks since the first foes were due: for a Swift bounty. */
+    int elapsed() {
+        return t - start;
+    }
+
+    /** What a Swift bounty allows: more time for a longer fight. */
+    int swiftLimit() {
+        return switch (goal) {
+            case HOLD, WARD -> Integer.MAX_VALUE;
+            default -> 20 * (30 + 8 * Math.max(1, waveNo));
+        };
+    }
+
+    /** The Dread's hunter, come for the player (docs/delve/OVERHAUL.md section 4). */
+    void hunter(ServerPlayer p) {
+        Director.Spawn s = director.hunter(theme, depth, r);
+        foretell(s, place(s, p, new HashSet<>()), t + WARN, From.CALL, -1);
     }
 
     /** Dev: the fight's doings in the log ({@code -Pautoshot=delvefight} sets it). */
@@ -172,9 +310,21 @@ final class Fight {
     String label() {
         return switch (goal) {
             case PURGE -> kind.label;
-            case NEST -> "Nests " + nestsLeft() + "/" + nests.size();
-            case HUNT -> "Hunt";
-            case TRIAL -> "Trial " + round + "/" + TRIAL_ROUNDS;
+            case NEST -> "Spawners " + nestsLeft() + "/" + nests.size();
+            case HUNT -> "Champion";
+            case TRIAL -> "Arena " + round + "/" + TRIAL_ROUNDS;
+            case HOLD -> "Survive " + Math.max(0, (endsAt - t + 19) / 20) + "s";
+            case RITUAL -> {
+                int left = 0;
+                float best = 0;
+                for (Circle x : circles) if (!x.done) {
+                    left++;
+                    best = Math.max(best, x.charge);
+                }
+                yield "Capture " + left + " " + Math.round(best * 100 / RITUAL_CHARGE) + "%";
+            }
+            case WARD -> (wardFell ? "Defend lost " : "Defend " + wardHp + "% ") + Math.max(0, (endsAt - t + 19) / 20) + "s";
+            case BOSS -> rules.isEmpty() ? "Boss" : rules.get(0).label + " boss";
         };
     }
 
@@ -190,9 +340,52 @@ final class Fight {
         switch (goal) {
             case NEST -> nests(p);
             case HUNT -> escorts(p);
+            case HOLD -> {
+                if (t >= start) press(p, 120);
+                if (t >= endsAt && !bossDone) {
+                    bossDone = true;
+                    host.say(p, "Time. What is left falls to dust.", true);
+                    waves.clear();
+                    incoming.clear();
+                    for (Foe f : new ArrayList<>(foes.values())) crumble(f);
+                }
+            }
+            case RITUAL -> {
+                ritual(p);
+                if (t >= start) press(p, 150);
+            }
+            case WARD -> {
+                ward(p);
+                if (t >= start && t < endsAt) press(p, 130);
+                if (t >= endsAt && !bossDone) {
+                    bossDone = true;
+                    if (!wardFell) host.say(p, "The pylon holds. What is left falls to dust.", true);
+                    waves.clear();
+                    incoming.clear();
+                    for (Foe f : new ArrayList<>(foes.values())) crumble(f);
+                }
+            }
+            case BOSS -> {
+                bossRules(p);
+                if (kind == RoomKind.NEMESIS && (boss == null || !boss.mob.isAlive())) bossGoneFor++;
+                else bossGoneFor = 0;
+            }
             default -> { }
         }
+        if (t % 10 == 0) knacks(p);
         if (!waves.isEmpty() && t >= start && t - lastRelease >= GAP && incoming.isEmpty() && (waveNo == 0 || foes.size() <= lastSize / 4)) release(p);
+        if (goal == Goal.RITUAL && circlesLeft() == 0) {
+            if (!bossDone) {
+                bossDone = true;
+                host.say(p, "The last circle is full. What is left falls to dust.", true);
+                waves.clear();
+                incoming.clear();
+                for (Foe f : new ArrayList<>(foes.values())) crumble(f);
+            }
+            return Status.DONE;
+        }
+        if (goal == Goal.BOSS) return kind == RoomKind.NEMESIS && bossGoneFor >= 40 ? Status.DONE : Status.RUNNING;
+        if (goal == Goal.HOLD || goal == Goal.WARD) return bossDone && incoming.isEmpty() ? Status.DONE : Status.RUNNING;
         if (!incoming.isEmpty() || !foes.isEmpty() || !waves.isEmpty()) return Status.RUNNING;
         return switch (goal) {
             case PURGE -> Status.DONE;
@@ -205,6 +398,10 @@ final class Fight {
                 }
                 yield Status.ROUND;
             }
+            case HOLD -> bossDone ? Status.DONE : Status.RUNNING;
+            case WARD -> bossDone ? Status.DONE : Status.RUNNING;
+            case RITUAL -> circlesLeft() == 0 ? Status.DONE : Status.RUNNING;
+            case BOSS -> Status.RUNNING;
         };
     }
 
@@ -231,7 +428,14 @@ final class Fight {
         }
         zones.clear();
         incoming.clear();
-        for (Foe f : foes.values()) f.mob.removeTag(Spawner.WARDED);
+        for (Foe f : foes.values()) {
+            f.mob.removeTag(Spawner.WARDED);
+            f.mob.removeTag(Spawner.REFLECT);
+            f.mob.removeTag(Spawner.ANCHORED);
+        }
+        if (pylon != null && level.getBlockState(pylon).is(Blocks.LODESTONE)) level.setBlock(pylon, Blocks.AIR.defaultBlockState(), 3);
+        if (pylonLabel != null) pylonLabel.discard();
+        pylonLabel = null;
     }
 
     /** Dev: every foe gone at once, the waves and nests with them. */
@@ -241,7 +445,9 @@ final class Fight {
         incoming.clear();
         waves.clear();
         for (Nest n : nests) n.hp = 0;
+        for (Circle x : circles) x.done = true;
         leaderDown = true;
+        bossDone = true;
         end();
     }
 
@@ -282,7 +488,9 @@ final class Fight {
                 continue;
             }
             if (in.from() == From.SPLIT) m.setHealth(m.getMaxHealth() * 0.5f);
-            foes.put(m.getUUID(), new Foe(m, in.s(), in.from(), in.nest()));
+            Foe made = new Foe(m, in.s(), in.from(), in.nest());
+            made.idleSince = t;
+            foes.put(m.getUUID(), made);
             level.sendParticles(ParticleTypes.SOUL, in.at().getX() + 0.5, in.at().getY() + 1, in.at().getZ() + 0.5, 10, 0.3, 0.6, 0.3, 0.03);
         }
     }
@@ -337,7 +545,15 @@ final class Fight {
             Entity e = level.getEntity(f.id);
             if (e != null && e.isAlive() && e.getY() >= fall) {
                 f.seen = e.position();
-                if (t % 40 == 0 && e instanceof Mob m && m.getTarget() == null) m.setTarget(p);
+                if (t % 40 == 0 && e instanceof Mob m && m.getTarget() == null && !raiding(f)) m.setTarget(p);
+                if (f == boss) {
+                    if (e instanceof Mob m && (m.hurtTime > 0 || m.distanceToSqr(p) < 400)) f.idleSince = t;
+                    else if (t - f.idleSince >= STALE_PULL && !c.low.isEmpty()) {                       // a boss that cannot reach you comes to you: it is never removed, or waiting it out would pay
+                        BlockPos near = pick(c.low, p.blockPosition(), 25, new HashSet<>());
+                        if (near != null) e.teleportTo(near.getX() + 0.5, near.getY(), near.getZ() + 0.5);
+                        f.idleSince = t;
+                    }
+                } else if (stale(f, p)) it.remove();
                 continue;
             }
             killed.add(e == null || !e.isAlive());
@@ -348,8 +564,46 @@ final class Fight {
         for (int i = 0; i < lost.size(); i++) gone(lost.get(i), killed.get(i), p);
     }
 
+    /**
+     * The stalemate breaker (docs/delve/OVERHAUL.md section 4): a foe neither hurt nor near the player for 30 s glows; at 60 s it is brought to the floor near the player; at 120 s it
+     * crumbles. No room can hold a player forever. True when it is gone.
+     */
+    private boolean stale(Foe f, ServerPlayer p) {
+        Mob m = f.mob;
+        if (m.hurtTime > 0 || m.distanceToSqr(p) < 49) {
+            f.idleSince = t;
+            f.glowing = false;
+            return false;
+        }
+        int idle = t - f.idleSince;
+        if (idle >= STALE_GONE) {
+            log("stale: {} crumbles", m.getType().getDescription().getString());
+            if (f.s.leader()) leaderDown = true;
+            Vec3 at = m.position();
+            level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + 0.8, at.z, 12, 0.3, 0.5, 0.3, 0.02);
+            m.discard();
+            return true;
+        }
+        if (idle >= STALE_PULL && (idle - STALE_PULL) % 400 == 0) {
+            BlockPos near = pick(c.low, p.blockPosition(), 16, new HashSet<>());
+            if (near != null) {
+                level.sendParticles(ParticleTypes.PORTAL, m.getX(), m.getY() + 1, m.getZ(), 20, 0.4, 0.8, 0.4, 0.3);
+                m.teleportTo(near.getX() + 0.5, near.getY(), near.getZ() + 0.5);
+                m.setTarget(p);
+            }
+        } else if (idle >= STALE_GLOW && !f.glowing) {
+            f.glowing = true;
+            m.addEffect(new MobEffectInstance(MobEffects.GLOWING, STALE_GONE, 0, false, false));
+        }
+        return false;
+    }
+
     private void gone(Foe f, boolean killed, ServerPlayer p) {
         Vec3 at = f.seen;
+        if (killed && f.s.variant() == Director.Variant.BOMBER) {
+            zones.add(new Zone(Zk.BLAST, at, 3, t + 24, t + 25, null, 4 + depth * 0.5f));
+            level.playSound(null, BlockPos.containing(at), SoundEvents.TNT_PRIMED, SoundSource.HOSTILE, 1.2f, 1.2f);
+        }
         if (f.from == From.WAVE) {
             host.award(f.s.elite() ? 6 : 1, at);
             if (f.s.elite()) host.key(at);
@@ -363,7 +617,7 @@ final class Fight {
         }
         if (f.s.leader() && !leaderDown) {
             leaderDown = true;
-            host.say(p, "The marked one falls; its escort falls with it.", true);
+            host.say(p, "The champion falls; the rest die with it.", true);
             log("leader down; {} crumble", foes.size());
             for (Foe o : new ArrayList<>(foes.values())) crumble(o);
             incoming.clear();
@@ -379,6 +633,188 @@ final class Fight {
         level.sendParticles(ParticleTypes.SOUL, at.x, at.y + 0.8, at.z, 6, 0.3, 0.5, 0.3, 0.04);
         level.playSound(null, f.mob.blockPosition(), SoundEvents.SOUL_SAND_BREAK, SoundSource.HOSTILE, 1f, 0.6f);
         f.mob.discard();
+    }
+
+    // ---- foes' knacks ----
+
+    /** Every half second: what menders, anchors and callers do. Each shows itself, so the player can read who to kill first. */
+    private void knacks(ServerPlayer p) {
+        for (Foe o : foes.values()) o.mob.removeTag(Spawner.ANCHORED);
+        for (Foe f : new ArrayList<>(foes.values())) {
+            Mob m = f.mob;
+            if (!m.isAlive()) continue;
+            switch (f.s.variant()) {
+                case MENDER -> {
+                    if (t % 120 != 0) break;
+                    for (Foe o : foes.values()) {
+                        if (o == f || !o.mob.isAlive() || o.mob.distanceToSqr(m) > 64 || o.mob.getHealth() >= o.mob.getMaxHealth()) continue;
+                        o.mob.heal(o.mob.getMaxHealth() * 0.15f);
+                        line(m.position().add(0, m.getBbHeight() * 0.6, 0), o.mob.position().add(0, o.mob.getBbHeight() * 0.6, 0), ParticleTypes.HAPPY_VILLAGER);
+                    }
+                }
+                case ANCHOR -> {
+                    for (Foe o : foes.values()) {
+                        if (o == f || !o.mob.isAlive() || o.mob.distanceToSqr(m) > 36) continue;
+                        o.mob.addTag(Spawner.ANCHORED);
+                        if (t % 40 == 0) line(m.position().add(0, m.getBbHeight() * 0.6, 0), o.mob.position().add(0, o.mob.getBbHeight() * 0.6, 0), ParticleTypes.ENCHANT);
+                    }
+                }
+                case CALLER -> {
+                    if (f.called || m.getHealth() >= m.getMaxHealth() * 0.5f) break;
+                    f.called = true;
+                    level.playSound(null, m.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 1f, 1.4f);
+                    for (Foe o : foes.values()) if (o.mob.isAlive() && o.mob.distanceToSqr(m) < 100) o.mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 1));
+                }
+                default -> { }
+            }
+        }
+    }
+
+    // ---- Hold, Ritual, Ward: foes keep coming ----
+
+    /** A trickle of foes through the far doorways, every {@code gap} ticks, up to a cap. */
+    private void press(ServerPlayer p, int gap) {
+        if (t < nextPress || !waves.isEmpty()) return;
+        nextPress = t + gap;
+        if (alive() >= 6 + depth / 3) return;
+        Set<BlockPos> taken = new HashSet<>();
+        int saved = waveNo;
+        waveNo = Math.max(2, waveNo);
+        for (int i = 0; i < 2; i++) {
+            Director.Spawn s = director.one(theme, depth, 5, r);
+            if (s != null) foretell(s, place(s, p, taken), t + WARN, From.ESCORT, -1);
+        }
+        waveNo = saved;
+    }
+
+    private int circlesLeft() {
+        int n = 0;
+        for (Circle x : circles) if (!x.done) n++;
+        return n;
+    }
+
+    private void ritual(ServerPlayer p) {
+        for (Circle x : circles) {
+            if (x.done) continue;
+            double dx = p.getX() - (x.pos.getX() + 0.5), dz = p.getZ() - (x.pos.getZ() + 0.5);
+            boolean in = dx * dx + dz * dz <= 12.25 && Math.abs(p.getY() - x.pos.getY()) < 3;
+            x.charge = Mth.clamp(x.charge + (in ? 1f : -0.25f), 0, RITUAL_CHARGE);
+            if (t % 4 == 0) {
+                float share = x.charge / RITUAL_CHARGE;
+                int points = 16;
+                for (int k = 0; k < points; k++) {
+                    double a = k * Math.PI * 2 / points + t * 0.03;
+                    ParticleOptions kind = k / (float) points <= share ? ParticleTypes.END_ROD : ParticleTypes.SOUL_FIRE_FLAME;
+                    level.sendParticles(kind, x.pos.getX() + 0.5 + Math.cos(a) * 3.5, x.pos.getY() + 0.15, x.pos.getZ() + 0.5 + Math.sin(a) * 3.5, 1, 0, 0, 0, 0);
+                }
+            }
+            if (x.charge >= RITUAL_CHARGE) {
+                x.done = true;
+                level.playSound(null, x.pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.4f);
+                level.sendParticles(ParticleTypes.END_ROD, x.pos.getX() + 0.5, x.pos.getY() + 1, x.pos.getZ() + 0.5, 40, 1, 1, 1, 0.05);
+                int left = circlesLeft();
+                if (left > 0) host.say(p, "A circle is full. " + left + " left.", true);
+                if (!cracked) {
+                    cracked = true;
+                    if (events != null) events.wave(2);
+                }
+            }
+        }
+    }
+
+    private boolean raiding(Foe f) {
+        return goal == Goal.WARD && pylon != null && !wardFell && f.id.getLeastSignificantBits() % 2 == 0;
+    }
+
+    private void ward(ServerPlayer p) {
+        if (pylon == null || wardFell) return;
+        if (t % 8 == 0) level.sendParticles(ParticleTypes.END_ROD, pylon.getX() + 0.5, pylon.getY() + 1.2, pylon.getZ() + 0.5, 2, 0.2, 0.3, 0.2, 0.01);
+        if (t % 10 != 0) return;
+        int on = 0;
+        for (Foe f : foes.values()) {
+            double d = f.mob.distanceToSqr(pylon.getX() + 0.5, pylon.getY(), pylon.getZ() + 0.5);
+            if (d < 16) on++;
+            else if (raiding(f)) {                                                                   // a raider's own AI would turn back to the player: it is drawn on, so walking away never saves the pylon
+                f.mob.setTarget(null);
+                if (t % 40 == 0) f.mob.getNavigation().moveTo(pylon.getX() + 0.5, pylon.getY(), pylon.getZ() + 0.5, 1.1);
+                Vec3 to = new Vec3(pylon.getX() + 0.5 - f.mob.getX(), 0, pylon.getZ() + 0.5 - f.mob.getZ()).normalize().scale(0.22);
+                f.mob.setDeltaMovement(f.mob.getDeltaMovement().add(to));
+                f.mob.hurtMarked = true;
+            }
+        }
+        if (on == 0) return;
+        wardHp = Math.max(0, wardHp - on);
+        if (pylonLabel != null) label(pylonLabel, "Pylon " + wardHp + "%", wardHp > 30 ? net.minecraft.ChatFormatting.AQUA : net.minecraft.ChatFormatting.RED);
+        level.playSound(null, pylon, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.3f, 1.8f);
+        if (wardHp <= 0) {
+            wardFell = true;
+            level.setBlock(pylon, Blocks.AIR.defaultBlockState(), 3);
+            level.sendParticles(ParticleTypes.EXPLOSION, pylon.getX() + 0.5, pylon.getY() + 0.5, pylon.getZ() + 0.5, 3, 0.4, 0.4, 0.4, 0);
+            level.playSound(null, pylon, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1f, 0.9f);
+            if (pylonLabel != null) pylonLabel.discard();
+            pylonLabel = null;
+            host.say(p, "The pylon falls. The room will pay nothing; the doors stay barred until time is up.", true);
+        }
+    }
+
+    // ---- a boss's rules ----
+
+    private void bossRules(ServerPlayer p) {
+        if (boss == null || !boss.mob.isAlive()) return;
+        float share = boss.mob.getHealth() / boss.mob.getMaxHealth();
+        if (phase == 0 && share < 0.66f || phase == 1 && share < 0.33f) {
+            phase++;
+            threshold(p);
+        }
+        if (rules.contains(BossRule.WARDED) && boss.mob.getTags().contains(Spawner.WARDED)) {
+            nests(p);
+            if (nestsLeft() == 0) {
+                boss.mob.removeTag(Spawner.WARDED);
+                host.say(p, "It can be hurt again.", true);
+                level.playSound(null, boss.mob.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 1.4f, 0.8f);
+            } else if (t % 10 == 0) level.sendParticles(ParticleTypes.ENCHANT, boss.mob.getX(), boss.mob.getY() + boss.mob.getBbHeight() * .6, boss.mob.getZ(), 16, 0.8, 0.8, 0.8, 0.5);
+        }
+        if (rules.contains(BossRule.SCORCHED) && t % 100 == 0 && !c.low.isEmpty()) {
+            for (int i = 0; i < 3; i++) {
+                BlockPos b = i == 0 ? p.blockPosition() : c.low.get(r.nextInt(c.low.size()));
+                zones.add(new Zone(Zk.BLAST, Vec3.atBottomCenterOf(b), 2.5, t + 30, t + 31, null, 4 + depth * 0.3f));
+            }
+            level.playSound(null, p.blockPosition(), SoundEvents.TNT_PRIMED, SoundSource.HOSTILE, 0.8f, 1.1f);
+        }
+    }
+
+    private void threshold(ServerPlayer p) {
+        level.playSound(null, boss.mob.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 1f, 0.8f);
+        for (BossRule rule : rules) {
+            switch (rule) {
+                case ATTENDED -> {
+                    Set<BlockPos> taken = new HashSet<>();
+                    int saved = waveNo;
+                    waveNo = 2;
+                    for (Director.Spawn s : director.adds(theme, depth, Director.budget(depth, unquiet) * 0.6, r)) foretell(s, place(s, p, taken), t + WARN, From.CALL, -1);
+                    waveNo = saved;
+                    host.say(p, "It calls for aid.", true);
+                }
+                case WARDED -> {
+                    broke = false;
+                    nests.removeIf(n -> n.hp <= 0);
+                    if (placeNests(p)) {
+                        boss.mob.addTag(Spawner.WARDED);
+                        host.say(p, "It cannot be hurt. Break the spawners.", true);
+                    }
+                }
+                case RELENTLESS -> {
+                    List<Trait> all = new ArrayList<>(List.of(Trait.MORTAR, Trait.NOVA, Trait.CHARGER, Trait.MOLTEN, Trait.JAILER, Trait.VORTEX));
+                    all.removeAll(boss.traits);
+                    if (!all.isEmpty()) {
+                        Trait tr = all.get(r.nextInt(all.size()));
+                        boss.traits.add(tr);
+                        host.say(p, "It learns: " + tr.desc, true);
+                    }
+                }
+                default -> { }
+            }
+        }
     }
 
     // ---- the hunt ----
@@ -482,7 +918,7 @@ final class Fight {
         }
         CompoundTag tag = new CompoundTag();
         n.label.saveWithoutId(tag);
-        tag.putString("text", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal("Nest " + n.hp + "/" + n.max)
+        tag.putString("text", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal("Spawner " + n.hp + "/" + n.max)
                 .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)));
         n.label.load(tag);
     }
@@ -535,7 +971,7 @@ final class Fight {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SPAWNER.defaultBlockState()), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 14, 0.3, 0.3, 0.3, 0.1);
             level.playSound(null, pos, SoundEvents.ZOMBIE_ATTACK_IRON_DOOR, SoundSource.BLOCKS, 0.7f, 1.3f);
             if (n.hp > 0) {
-                host.say(p, "Nest " + n.hp + "/" + n.max, true);
+                host.say(p, "Spawner " + n.hp + "/" + n.max, true);
                 return true;
             }
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
@@ -550,11 +986,11 @@ final class Fight {
             }
             if (left == 0 && !broke) {
                 broke = true;
-                host.say(p, "The last nest breaks; its brood falls with it.", true);
+                host.say(p, "The last spawner breaks; what it made dies with it.", true);
                 log("last nest broken; {} standing before the crumble", foes.size());
                 for (Foe f : new ArrayList<>(foes.values())) if (f.from == From.NEST) crumble(f);
                 incoming.removeIf(in -> in.from() == From.NEST);
-            } else host.say(p, "A nest breaks. " + left + " left.", true);
+            } else host.say(p, "A spawner breaks. " + left + " left.", true);
             return true;
         }
         return false;
@@ -564,9 +1000,13 @@ final class Fight {
 
     private void traits(ServerPlayer p) {
         for (Foe f : new ArrayList<>(foes.values())) {
-            if (f.s.traits().isEmpty() || !f.mob.isAlive()) continue;
+            if (f.traits.isEmpty() || !f.mob.isAlive()) continue;
             Mob m = f.mob;
-            for (Trait tr : f.s.traits()) {
+            if (f.reflectUntil >= 0 && t >= f.reflectUntil) {
+                f.reflectUntil = -1;
+                m.removeTag(Spawner.REFLECT);
+            }
+            for (Trait tr : f.traits) {
                 int i = tr.ordinal();
                 if (tr == Trait.WARDING) {
                     if (t % 10 == 0) ward(f);
@@ -656,6 +1096,36 @@ final class Fight {
                         }
                         f.next[i] = t + 200;
                     }
+                    case CHARGER -> {
+                        if (f.chargeAt < 0) {
+                            if (m.distanceToSqr(p) < 400 && m.hasLineOfSight(p)) {
+                                f.chargeTo = p.position();
+                                f.chargeAt = t + 28;
+                                zones.add(new Zone(Zk.LINE, m.position(), 1.5, f.chargeAt, f.chargeAt + 1, m, 5 + depth * 0.5f, f.chargeTo));
+                                level.playSound(null, m.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1f, 1.5f);
+                            } else f.next[i] = t + 40;
+                        } else if (t >= f.chargeAt) {
+                            if (f.chargeTo != null) {
+                                Vec3 d = f.chargeTo.subtract(m.position());
+                                m.setDeltaMovement(d.normalize().scale(Math.min(2.2, d.length() * 0.35)).add(0, 0.1, 0));
+                                m.hurtMarked = true;
+                            }
+                            f.chargeAt = -1;
+                            f.next[i] = t + 160;
+                        }
+                    }
+                    case NOVA -> {
+                        zones.add(new Zone(Zk.RING, m.position(), 9, t + 36, t + 37, m, 4 + depth * 0.4f));
+                        level.playSound(null, m.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 0.8f, 1.6f);
+                        f.next[i] = t + 170;
+                    }
+                    case REFLECTING -> {
+                        f.reflectUntil = t + 40;
+                        m.addTag(Spawner.REFLECT);
+                        level.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + 1, m.getZ(), 20, 0.6, 0.8, 0.6, 0.02);
+                        level.playSound(null, m.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 1.4f, 1.6f);
+                        f.next[i] = t + 200;
+                    }
                     case MORTAR -> {
                         if (m.distanceToSqr(p) < 900) {
                             zones.add(new Zone(Zk.BLAST, p.position(), 2.5, t + 30, t + 31, m, 5 + depth * 0.4f));
@@ -709,6 +1179,39 @@ final class Fight {
                         p.hurt(source(z), z.dmg());
                         p.setSecondsOnFire(2);
                     }
+                }
+                case LINE -> {
+                    if (z.to() == null) continue;
+                    Vec3 d = z.to().subtract(z.at());
+                    if (t < z.arm()) {
+                        if (t % 3 == 0) {
+                            int n = Math.max(2, (int) (d.length() * 1.5));
+                            for (int k = 0; k <= n; k++) {
+                                Vec3 q = z.at().add(d.scale(k / (double) n));
+                                level.sendParticles(ParticleTypes.FLAME, q.x, q.y + 0.1, q.z, 1, 0, 0, 0, 0);
+                            }
+                        }
+                        continue;
+                    }
+                    if (t != z.arm()) continue;
+                    Vec3 me = p.position().subtract(z.at());
+                    double along = Mth.clamp(me.dot(d) / Math.max(0.01, d.lengthSqr()), 0, 1);
+                    if (me.subtract(d.scale(along)).lengthSqr() <= z.r() * z.r() && Math.abs(me.y - d.y * along) < 2.5) {
+                        p.hurt(source(z), z.dmg());
+                        p.setDeltaMovement(p.getDeltaMovement().add(d.normalize().scale(0.8)).add(0, 0.4, 0));
+                        p.hurtMarked = true;
+                    }
+                }
+                case RING -> {
+                    if (t > z.arm()) continue;
+                    double grown = z.r() * (1 - (z.arm() - t) / 36.0);
+                    if (t % 2 == 0)
+                        for (int k = 0; k < 24; k++) {
+                            double a = k * Math.PI / 12;
+                            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, z.at().x + Math.cos(a) * grown, z.at().y + 0.2, z.at().z + Math.sin(a) * grown, 1, 0, 0, 0, 0);
+                        }
+                    double dist = Math.sqrt(dx * dx + dz * dz);
+                    if (Math.abs(dist - grown) < 0.9 && p.getY() - z.at().y < 0.8 && p.getY() - z.at().y > -1.6 && ringHit.add(z)) p.hurt(source(z), z.dmg());
                 }
                 case BLAST, ROOT -> {
                     if (t < z.arm()) {

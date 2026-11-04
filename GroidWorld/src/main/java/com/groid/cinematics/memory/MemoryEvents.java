@@ -63,4 +63,18 @@ public final class MemoryEvents {
     public static void loggedIn(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) MemoryRealm.loggedIn(p);
     }
+
+    /** Attuning (docs/delve/OVERHAUL.md section 6): an orb and eight gem dust at an anvil make a new facet. What it will be is decided before you pay, shown in the result. */
+    @net.minecraftforge.eventbus.api.SubscribeEvent
+    public static void attune(net.minecraftforge.event.AnvilUpdateEvent e) {
+        if (!(e.getLeft().getItem() instanceof MemoryOrb) || e.getLeft().getCount() != 1 || e.getRight().getCount() < 8) return;
+        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(e.getRight().getItem());
+        if (id == null || !id.toString().equals("apotheosis:gem_dust")) return;
+        var out = e.getLeft().copy();
+        long seed = e.getLeft().getOrCreateTag().hashCode() * 31L + e.getPlayer().getUUID().getLeastSignificantBits() + e.getPlayer().experienceLevel;
+        com.groid.cinematics.memory.delve.Facet.attune(out, net.minecraft.util.RandomSource.create(seed));
+        e.setOutput(out);
+        e.setMaterialCost(8);
+        e.setCost(5);
+    }
 }

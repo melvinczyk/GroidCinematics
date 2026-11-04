@@ -401,6 +401,12 @@ public final class CineNetwork {
         }, b -> new PickChoice(b.readVarInt(), b.readVarInt()), PickChoice::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(57, OpenRemembrance.class, (m, b) -> b.writeUtf(m.json(), 262144), b -> new OpenRemembrance(b.readUtf(262144)), OpenRemembrance::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(58, RemembranceBuy.class, (m, b) -> b.writeUtf(m.id(), 64), b -> new RemembranceBuy(b.readUtf(64)), RemembranceBuy::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(59, DelveBuildKey.class, (m, b) -> {}, b -> new DelveBuildKey(), DelveBuildKey::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(60, DelveClock.class, (m, b) -> b.writeVarInt(m.secondsLeft()), b -> new DelveClock(b.readVarInt()), DelveClock::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(61, OpenDelveBook.class, (m, b) -> {
+            b.writeByte(m.page());
+            b.writeUtf(m.json(), 262144);
+        }, b -> new OpenDelveBook(b.readByte(), b.readUtf(262144)), OpenDelveBook::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(56, DelveHud.class, (m, b) -> {
             b.writeBoolean(m.active());
             b.writeUtf(m.theme());
@@ -789,6 +795,34 @@ public final class CineNetwork {
     public record DelveHud(boolean active, String theme, String room, String mutator, int floor, int floors, int fragments, int done, int quota, int fights, int foes, int boons, int curses, boolean open, boolean fighting) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ui.DelveHud.set(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Client to server: the Build key was pressed. */
+    public record DelveBuildKey() {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            var sender = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                var d = sender == null ? null : com.groid.cinematics.memory.delve.Delve.of(sender);
+                if (d != null) d.buildScreen(sender);
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Server to client: a delve's clock, for the HUD. */
+    public record DelveClock(int secondsLeft) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ui.DelveHud.clock(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Server to client: the Build screen ({@code page} 0) or the run summary (1), as JSON. */
+    public record OpenDelveBook(int page, String json) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ui.DelveBookScreen.open(page, json)));
             ctx.get().setPacketHandled(true);
         }
     }
