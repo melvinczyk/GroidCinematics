@@ -41,7 +41,7 @@ public final class MemoryOrb extends Item {
             Pact.set(stack, next);
             sp.displayClientMessage(Component.literal(next == 0 ? "Difficulty 0." : "Difficulty " + next + ": " + Pact.NAMES[next] + " (" + Pact.DESC[next] + ")")
                     .withStyle(Style.EMPTY.withColor(next == 0 ? 0xAAAAAA : 0xC9A0DC)), true);
-            if (max == 0) sp.displayClientMessage(Component.literal("Clear a run to open higher difficulty."), false);
+            if (max == 0) sp.displayClientMessage(Component.literal("Clear a run to open higher difficulty."), true);
             return InteractionResultHolder.success(stack);
         }
         if (!MemoryRealm.enter(sp, tier, unquiet, false, null, Pact.of(stack), stack)) return InteractionResultHolder.fail(stack);

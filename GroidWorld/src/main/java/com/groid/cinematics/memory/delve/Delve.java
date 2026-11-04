@@ -126,7 +126,6 @@ public final class Delve {
         reactions++;
         if (mem.found.add("reaction:" + name)) {
             Remembrance.changed(p.server);
-            say(p, "A reaction: " + name + ". It goes in your collection.", false);
         } else p.displayClientMessage(Component.literal(name + "!").withStyle(net.minecraft.ChatFormatting.AQUA), true);
     }
 
@@ -314,10 +313,8 @@ public final class Delve {
         int coin = (perk("old_coin") ? 20 : 0) + (perk("purse") ? 40 : 0);
         if (Pact.has(pact, 6)) coin /= 2;
         fragments += coin + mem.carried;
-        if (mem.carried > 0) say(p, mem.carried + " Fragments carried from your last run.", false);
         mem.carried = 0;
         Remembrance.changed(p.server);
-        if (pact > 0) say(p, "Difficulty " + pact + ": " + Pact.NAMES[pact] + ".", false);
         altar(p);
     }
 
@@ -433,10 +430,9 @@ public final class Delve {
                 Remembrance.changed(p.server);
                 build.unlocked.add(u.id());
                 level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
-                say(p, "Unlocked: " + u.name() + ".", true);
+                say(p, "Unlocked: " + u.name() + ".");
                 if (u.id().startsWith("class_") && floorNo == 0 && clearedHere == 0) {
                     Classes.Cls c = Classes.of(u.id().substring(6));
-                    if (c != null) say(p, "The " + c.name() + " is open from your next run.", false);
                 }
             }
         }
@@ -468,12 +464,12 @@ public final class Delve {
             if (i < 0 || i >= ev.options().size()) return false;
             Events.Option o = ev.options().get(i);
             if (!affords(p, o)) {
-                say(p, "You cannot pay that.", true);
+                say(p, "You cannot pay that.");
                 return false;
             }
             pay(p, o);
             boolean hit = o.chance() >= 1 || rnd.nextDouble() < o.chance();
-            if (o.chance() < 1) say(p, hit ? "Fortune smiles." : "Fortune turns away.", true);
+            if (o.chance() < 1) say(p, hit ? "Fortune smiles." : "Fortune turns away.");
             c.cleared = true;
             run(p, c, new ArrayList<>(hit ? o.gain() : o.fail()));
             return true;
@@ -544,7 +540,7 @@ public final class Delve {
                     Boon k = left.get(rnd.nextInt(left.size()));
                     build.curses.add(k);
                     build.apply(p);
-                    say(p, "Cursed: " + k.name() + ". " + k.desc(), false);
+                    say(p, "Cursed: " + k.name() + ". " + k.desc());
                 }
                 default -> { }
             }
@@ -610,13 +606,12 @@ public final class Delve {
         });
         ped(entranceGroup, spots.get(1), Component.literal("Class").withStyle(net.minecraft.ChatFormatting.AQUA), icon("aether:zanite_sword"), () -> {
             if (floorNo > 0 || clearedHere > 0) {
-                say(p, "Too late to change class.", true);
+                say(p, "Too late to change class.");
                 return false;
             }
             prepareClass(p);
             return false;
         });
-        say(p, "You are the " + className() + (build.oath != null ? ", " + build.oath.name() : "") + ". " + mem.echoes + " Points to spend.", false);
         Runnable relic = facet == Facet.RELIQUARY ? () -> relicPick(p, () -> { }) : () -> { };
         Runnable gift = perk("first_gift") && !Pact.has(pact, 6) ? () -> draft(p, s, 0, relic) : relic;
         if (perk("armoury_key")) gearPick(p, s, RunLoot.Source.VAULT, gift);
@@ -699,7 +694,7 @@ public final class Delve {
         p.setHealth(p.getMaxHealth() * 0.3f);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 4, false, false));
         level.playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.7f, 1.3f);
-        say(p, "Second Wind: you survive with 30% health.", true);
+        say(p, "Second Wind: you survive with 30% health.");
         return true;
     }
 
@@ -883,7 +878,7 @@ public final class Delve {
     private void clock(ServerPlayer p) {
         int left = MemoryRealm.DELVE_LIMIT_TICKS - age;
         if (left == 20 * 60 * 10 || left == 20 * 60 * 5 || left == 20 * 60) {
-            say(p, left / 1200 + (left == 1200 ? " minute" : " minutes") + " left in this run.", false);
+            say(p, left / 1200 + (left == 1200 ? " minute" : " minutes") + " left in this run.");
             level.playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1f, 0.6f);
         }
     }
@@ -891,17 +886,17 @@ public final class Delve {
     /** The Dread (docs/delve/OVERHAUL.md section 4): time on a floor is a budget. A warning, then a hunter every two minutes; between fights they wait for the next one. */
     private void dread(ServerPlayer p) {
         floorAge++;
-        if (floorAge == dreadDue - 1200 && floorAge > 0) say(p, "A hunter comes in a minute if you stay on this floor.", false);
+        if (floorAge == dreadDue - 1200 && floorAge > 0) say(p, "A hunter comes in a minute if you stay on this floor.");
         if (floorAge < dreadDue) return;
         dreadDue += 2400;
         level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_NEARBY_CLOSER, SoundSource.HOSTILE, 1f, 0.7f);
         if (fight != null && fight.goal != Goal.BOSS) {
             fight.hunter(p);
-            say(p, "You stayed too long: a hunter comes for you.", true);
+            say(p, "You stayed too long: a hunter comes for you.");
         } else {
             huntersOwed++;
             director.dread = Math.min(1.0, director.dread + 0.15);
-            say(p, "You stayed too long: a hunter joins your next fight.", false);
+            say(p, "You stayed too long: a hunter joins your next fight.");
         }
     }
 
@@ -912,7 +907,7 @@ public final class Delve {
         p.fallDistance = 0;
         p.setHealth(Math.max(1f, p.getHealth() - p.getMaxHealth() * 0.25f));
         level.playSound(null, s, SoundEvents.PLAYER_HURT, SoundSource.PLAYERS, 1f, 0.8f);
-        say(p, "You fall. The keep sets you back.", true);
+        say(p, "You fall. The keep sets you back.");
     }
 
     // ---- walking into a room ----
@@ -942,7 +937,7 @@ public final class Delve {
     private void ambush(ServerPlayer p, Floor.Chamber c) {
         level.setBlock(c.center, Blocks.AIR.defaultBlockState(), 3);
         level.playSound(null, c.center, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.6f, 1.6f);
-        say(p, "Ambush!", true);
+        say(p, "Ambush!");
         fightIn(p, c, 8);
     }
 
@@ -962,7 +957,7 @@ public final class Delve {
         state = State.FIGHT;
         Goal g = fight.goal;
         String what = g == Goal.PURGE ? c.kind.label + "." : g.label + ": " + g.desc;
-        say(p, what + (c.mutator != null ? " " + c.mutator.label + ": " + c.mutator.desc : "") + " The doors are barred.", true);
+        say(p, what + (c.mutator != null ? " " + c.mutator.label + ": " + c.mutator.desc : "") + " The doors are barred.");
         for (; huntersOwed > 0; huntersOwed--) fight.hunter(p);
         director.dread = 0;
         DelveEvents.fire(this, p, "room_start", null, build.power, false);
@@ -975,7 +970,7 @@ public final class Delve {
         Entity e = id == null ? null : level.getEntity(id);
         if (!(e instanceof Mob m)) {
             c.cleared = true;
-            say(p, "The room is empty. Whatever waited here has gone.", false);
+            say(p, "The room is empty. Whatever waited here has gone.");
             return;
         }
         m.teleportTo(c.center.getX() + 0.5, c.center.getY(), c.center.getZ() + 0.5);
@@ -987,7 +982,7 @@ public final class Delve {
         fight = Fight.boss(level, c, theme, director, depth(), unquiet, rnd, host, p, m, List.of(), 1);
         offered = false;
         state = State.FIGHT;
-        say(p, "An optional boss. The doors are barred.", true);
+        say(p, "An optional boss. The doors are barred.");
         DelveEvents.fire(this, p, "room_start", null, build.power, false);
     }
 
@@ -1006,8 +1001,8 @@ public final class Delve {
         }
 
         @Override
-        public void say(ServerPlayer p, String s, boolean bar) {
-            Delve.this.say(p, s, bar);
+        public void say(ServerPlayer p, String s) {
+            Delve.this.say(p, s);
         }
     };
 
@@ -1021,7 +1016,7 @@ public final class Delve {
         floor.lock(c);
         UUID id = null;
         if (MinotaurBout.ID.equals(theme.boss())) {                                             // Asterion's Minotaur fights only in its own arena
-            say(p, "The labyrinth opens onto its heart. Something vast is coming.", true);
+            say(p, "The labyrinth opens onto its heart. Something vast is coming.");
             minotaur = MinotaurBout.begin(level, p);
             if (minotaur) {
                 minotaurWake = 40;
@@ -1053,11 +1048,10 @@ public final class Delve {
         }
         boss = id;
         state = State.BOSS;
-        say(p, "Something waits at the end.", true);
+        say(p, "Something waits at the end.");
         if (level.getEntity(id == null ? new UUID(0, 0) : id) instanceof Mob m) {                   // the run's rule on top of the mod's own fight
             endEvents();
             fight = Fight.boss(level, c, theme, director, depth(), unquiet, rnd, host, p, m, bossRules, 1 + director.bonusTraits);
-            for (Fight.BossRule r : bossRules) say(p, r.label + ": " + r.desc, false);
             DelveEvents.fire(this, p, "room_start", null, build.power, false);
         }
     }
@@ -1102,7 +1096,7 @@ public final class Delve {
             fight.nextRound(p);
             return true;
         });
-        say(p, "Round " + won + " won. Take your reward, or fight on.", true);
+        say(p, "Round " + won + " won. Take your reward, or fight on.");
     }
 
     private static String trialSpoils(Floor.Chamber c, int round) {
@@ -1144,14 +1138,12 @@ public final class Delve {
             nemeses++;
             gemsOwed++;
             award(30 + depth() * 2, p.position());
-            say(p, "The boss falls.", false);
             relicPick(p, () -> checkFloor(p));
             return;
         }
         if (c.kind == RoomKind.GUARDIAN) {
             c.cleared = true;
             spoils.guardian();
-            say(p, "The guardian falls.", false);
             draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.GUARDIAN, () -> routes(p, c)));
             return;
         }
@@ -1170,7 +1162,6 @@ public final class Delve {
                 spoils.bounty();
                 award(12 + depth(), p.position());
                 level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8f, 1.8f);
-                say(p, c.bounty.label + " won.", false);
             }
         }
         if (spoiled) {
@@ -1183,12 +1174,12 @@ public final class Delve {
             case FRAGMENTS -> award(10 + depth(), p.position());
             case HEAL -> {
                 p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.4f * Pact.healMult(pact)));
-                say(p, "The room mends you.", false);
+                say(p, "The room mends you.");
             }
             case VITALITY -> {
                 build.vitality++;
                 build.apply(p);
-                say(p, "Your vigor grows (+1 heart).", false);
+                say(p, "Your vigor grows (+1 heart).");
             }
             case RELIC -> relicPick(p, () -> { });
             default -> { }
@@ -1232,7 +1223,7 @@ public final class Delve {
         gateOpen = true;
         floor.gate(true);
         level.playSound(null, floor.rooms.get(0).center, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 0.5f, 1.2f);
-        say(p, "Enough is quiet. The way to the " + (floor.rooms.get(1).kind == RoomKind.BOSS ? "end" : "guardian") + " opens at the entrance. The other rooms are yours to take or leave.", false);
+        say(p, "Enough is quiet. The way to the " + (floor.rooms.get(1).kind == RoomKind.BOSS ? "end" : "guardian") + " opens at the entrance. The other rooms are yours to take or leave.");
     }
 
     /** After the guardian's boon: the ways down, on pedestals in its room. */
@@ -1255,7 +1246,7 @@ public final class Delve {
                 return true;
             });
         }
-        say(p, "Choose the way down.", false);
+        say(p, "Choose the way down.");
     }
 
     // ---- quiet rooms and rewards: the player chooses by standing on a pedestal ----
@@ -1272,7 +1263,7 @@ public final class Delve {
         openPick(p, "Choose a boon", cards, cost, -1, i -> {
             if (i == -2) {
                 if (fragments < cost) {
-                    say(p, "Not enough Fragments (" + cost + ").", true);
+                    say(p, "Not enough Fragments (" + cost + ").");
                     return false;
                 }
                 fragments -= cost;
@@ -1327,7 +1318,7 @@ public final class Delve {
         ped(g, spots.get(1), Component.literal("Full rest\n" + Pact.price(pact, 20) + " Fragments: full heal, lift all curses").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
             int fee = Pact.price(pact, 20);
             if (fragments < fee) {
-                say(p, "Not enough Fragments (" + fee + ").", true);
+                say(p, "Not enough Fragments (" + fee + ").");
                 return false;
             }
             fragments -= fee;
@@ -1346,7 +1337,7 @@ public final class Delve {
         List<BlockPos> spots = spots(c, 2);
         ped(g, spots.get(0), Component.literal("The vault\nSpend a key: gear, Fragments, a rare boon").withStyle(net.minecraft.ChatFormatting.GOLD), DelveItems.key(theme.id()), () -> {
             if (!spendKey(p)) {
-                say(p, "Locked. A key lies with the elites.", true);
+                say(p, "Locked. A key lies with the elites.");
                 return false;
             }
             level.playSound(null, c.center, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 1.3f);
@@ -1392,7 +1383,6 @@ public final class Delve {
             RunLoot.Card k = cards.get(i);
             ItemStack got = k.stack().copy();
             if (k.curio() ? !CurioPool.equip(p, got) && !p.getInventory().add(got) : !p.getInventory().add(got)) p.drop(got, false);
-            say(p, k.stack().getHoverName().getString(), false);
             then.run();
             return true;
         });
@@ -1434,7 +1424,6 @@ public final class Delve {
     private void shop(ServerPlayer p, Floor.Chamber c) {
         c.cleared = true;
         shopStock(p, c, 0);
-        say(p, "A merchant's stall. Stand on a piece to buy it.", false);
     }
 
     private void shopStock(ServerPlayer p, Floor.Chamber c, int rolls) {
@@ -1448,13 +1437,13 @@ public final class Delve {
             Ped[] self = new Ped[1];
             self[0] = ped(g, spots.get(i), Component.literal(s.getHoverName().getString() + "\n" + price + " Fragments").withStyle(net.minecraft.ChatFormatting.WHITE), s, () -> {
                 if (fragments < price) {
-                    say(p, "Not enough Fragments (" + price + ").", true);
+                    say(p, "Not enough Fragments (" + price + ").");
                     return false;
                 }
                 fragments -= price;
                 if (!p.getInventory().add(s.copy())) p.drop(s.copy(), false);
                 level.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 0.8f, 1.1f);
-                say(p, "Bought " + s.getHoverName().getString() + ".", true);
+                say(p, "Bought " + s.getHoverName().getString() + ".");
                 clearOne(self[0]);
                 return false;
             });
@@ -1462,7 +1451,7 @@ public final class Delve {
         int draught = Pact.price(pact, 30);
         if (build.oath == null || !build.oath.noShopHeal()) ped(g, spots.get(kinds.length), Component.literal("Healing draught\n" + draught + " Fragments: heal 40%").withStyle(net.minecraft.ChatFormatting.GREEN), () -> {
             if (fragments < draught) {
-                say(p, "Not enough Fragments (" + draught + ").", true);
+                say(p, "Not enough Fragments (" + draught + ").");
                 return false;
             }
             fragments -= draught;
@@ -1484,7 +1473,7 @@ public final class Delve {
         int cost = Pact.price(pact, Math.min(50, 8 + 6 * rolls));
         ped(g, spots.get(kinds.length + 1), Component.literal("New stock\n" + cost + " Fragments").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
             if (fragments < cost) {
-                say(p, "Not enough Fragments (" + cost + ").", true);
+                say(p, "Not enough Fragments (" + cost + ").");
                 return false;
             }
             fragments -= cost;
@@ -1498,10 +1487,8 @@ public final class Delve {
         build.add(b);
         if (mem.found.add(b.id())) {
             Remembrance.changed(p.server);
-            say(p, "New in your collection: " + b.name() + ".", false);
         }
         build.apply(p);
-        say(p, b.name() + " (" + b.family() + ")", false);
     }
 
     // ---- relics: real items from the pack's mods (docs/delve/OVERHAUL.md section 5) ----
@@ -1524,7 +1511,7 @@ public final class Delve {
         boolean worn = CurioPool.equip(p, got);
         if (!worn && !p.getInventory().add(got)) p.drop(got, false);
         build.apply(p);
-        say(p, s.getHoverName().getString() + (worn ? ": equipped." : ": in your pack, no free slot for it."), false);
+        say(p, s.getHoverName().getString() + (worn ? ": equipped." : ": in your pack, no free slot for it."));
     }
 
     /** A pick of three relics; a skip pays Fragments. With no relics to offer (a pack without those mods), a rare boon instead. */
@@ -1552,7 +1539,7 @@ public final class Delve {
 
     private boolean spend(ServerPlayer p, int cost) {
         if (fragments < cost) {
-            say(p, "Not enough Fragments (" + cost + ").", true);
+            say(p, "Not enough Fragments (" + cost + ").");
             return false;
         }
         fragments -= cost;
@@ -1781,7 +1768,7 @@ public final class Delve {
             ItemStack s = k.e().getItem().copy();
             if (!p.getInventory().add(s)) p.drop(s, false);
             level.playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.6f, 1.4f);
-            say(p, "A key.", true);
+            say(p, "A key.");
         } else {
             fragments += k.value();
             level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.35f, 1.2f + Math.min(0.8f, k.value() / 30f));
@@ -1811,9 +1798,10 @@ public final class Delve {
         return false;
     }
 
-    void say(ServerPlayer p, String s, boolean bar) {
-        p.displayClientMessage(Component.literal(s), bar);
-        if (bar) hold = 40;
+    /** A line over the hotbar, never in chat: what the delve's screens and HUD show is not repeated. */
+    void say(ServerPlayer p, String s) {
+        p.displayClientMessage(Component.literal(s), true);
+        hold = 40;
     }
 
     private CineNetwork.DelveHud lastHud;

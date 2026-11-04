@@ -49,7 +49,7 @@ final class Fight {
 
         void key(Vec3 at);
 
-        void say(ServerPlayer p, String s, boolean bar);
+        void say(ServerPlayer p, String s);
     }
 
     /** A boss's rule, on the door: what the run adds to the mod's own fight (docs/delve/OVERHAUL.md section 4). */
@@ -220,7 +220,7 @@ final class Fight {
             }
             case BOSS -> { }
         }
-        if (g != Goal.BOSS && g != Goal.HUNT && g != Goal.NEST && director.squad != Director.Squad.MIXED) host.say(p, director.squad.say, false);
+        if (g != Goal.BOSS && g != Goal.HUNT && g != Goal.NEST && director.squad != Director.Squad.MIXED) host.say(p, director.squad.say);
     }
 
     /** A boss fight: the mod's boss, its traits and the run's rules. {@link Delve} still decides when the boss is dead. */
@@ -344,7 +344,7 @@ final class Fight {
                 if (t >= start) press(p, 120);
                 if (t >= endsAt && !bossDone) {
                     bossDone = true;
-                    host.say(p, "Time. What is left falls to dust.", true);
+                    host.say(p, "Time. What is left falls to dust.");
                     waves.clear();
                     incoming.clear();
                     for (Foe f : new ArrayList<>(foes.values())) crumble(f);
@@ -359,7 +359,7 @@ final class Fight {
                 if (t >= start && t < endsAt) press(p, 130);
                 if (t >= endsAt && !bossDone) {
                     bossDone = true;
-                    if (!wardFell) host.say(p, "The pylon holds. What is left falls to dust.", true);
+                    if (!wardFell) host.say(p, "The pylon holds. What is left falls to dust.");
                     waves.clear();
                     incoming.clear();
                     for (Foe f : new ArrayList<>(foes.values())) crumble(f);
@@ -377,7 +377,7 @@ final class Fight {
         if (goal == Goal.RITUAL && circlesLeft() == 0) {
             if (!bossDone) {
                 bossDone = true;
-                host.say(p, "The last circle is full. What is left falls to dust.", true);
+                host.say(p, "The last circle is full. What is left falls to dust.");
                 waves.clear();
                 incoming.clear();
                 for (Foe f : new ArrayList<>(foes.values())) crumble(f);
@@ -413,7 +413,7 @@ final class Fight {
         start = t + 40;
         lastRelease = -999;
         events = c.events.isEmpty() ? null : new RoomEvents(level, c, r);
-        host.say(p, "Round " + round + ".", true);
+        host.say(p, "Round " + round + ".");
         level.playSound(null, c.center, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 0.6f, 1.2f);
     }
 
@@ -617,7 +617,7 @@ final class Fight {
         }
         if (f.s.leader() && !leaderDown) {
             leaderDown = true;
-            host.say(p, "The champion falls; the rest die with it.", true);
+            host.say(p, "The champion falls; the rest die with it.");
             log("leader down; {} crumble", foes.size());
             for (Foe o : new ArrayList<>(foes.values())) crumble(o);
             incoming.clear();
@@ -713,7 +713,7 @@ final class Fight {
                 level.playSound(null, x.pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.4f);
                 level.sendParticles(ParticleTypes.END_ROD, x.pos.getX() + 0.5, x.pos.getY() + 1, x.pos.getZ() + 0.5, 40, 1, 1, 1, 0.05);
                 int left = circlesLeft();
-                if (left > 0) host.say(p, "A circle is full. " + left + " left.", true);
+                if (left > 0) host.say(p, "A circle is full. " + left + " left.");
                 if (!cracked) {
                     cracked = true;
                     if (events != null) events.wave(2);
@@ -753,7 +753,7 @@ final class Fight {
             level.playSound(null, pylon, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1f, 0.9f);
             if (pylonLabel != null) pylonLabel.discard();
             pylonLabel = null;
-            host.say(p, "The pylon falls. The room will pay nothing; the doors stay barred until time is up.", true);
+            host.say(p, "The pylon falls. The room will pay nothing; the doors stay barred until time is up.");
         }
     }
 
@@ -770,7 +770,7 @@ final class Fight {
             nests(p);
             if (nestsLeft() == 0) {
                 boss.mob.removeTag(Spawner.WARDED);
-                host.say(p, "It can be hurt again.", true);
+                host.say(p, "It can be hurt again.");
                 level.playSound(null, boss.mob.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 1.4f, 0.8f);
             } else if (t % 10 == 0) level.sendParticles(ParticleTypes.ENCHANT, boss.mob.getX(), boss.mob.getY() + boss.mob.getBbHeight() * .6, boss.mob.getZ(), 16, 0.8, 0.8, 0.8, 0.5);
         }
@@ -793,14 +793,14 @@ final class Fight {
                     waveNo = 2;
                     for (Director.Spawn s : director.adds(theme, depth, Director.budget(depth, unquiet) * 0.6, r)) foretell(s, place(s, p, taken), t + WARN, From.CALL, -1);
                     waveNo = saved;
-                    host.say(p, "It calls for aid.", true);
+                    host.say(p, "It calls for aid.");
                 }
                 case WARDED -> {
                     broke = false;
                     nests.removeIf(n -> n.hp <= 0);
                     if (placeNests(p)) {
                         boss.mob.addTag(Spawner.WARDED);
-                        host.say(p, "It cannot be hurt. Break the spawners.", true);
+                        host.say(p, "It cannot be hurt. Break the spawners.");
                     }
                 }
                 case RELENTLESS -> {
@@ -809,7 +809,7 @@ final class Fight {
                     if (!all.isEmpty()) {
                         Trait tr = all.get(r.nextInt(all.size()));
                         boss.traits.add(tr);
-                        host.say(p, "It learns: " + tr.desc, true);
+                        host.say(p, "It learns: " + tr.desc);
                     }
                 }
                 default -> { }
@@ -971,7 +971,7 @@ final class Fight {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SPAWNER.defaultBlockState()), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 14, 0.3, 0.3, 0.3, 0.1);
             level.playSound(null, pos, SoundEvents.ZOMBIE_ATTACK_IRON_DOOR, SoundSource.BLOCKS, 0.7f, 1.3f);
             if (n.hp > 0) {
-                host.say(p, "Spawner " + n.hp + "/" + n.max, true);
+                host.say(p, "Spawner " + n.hp + "/" + n.max);
                 return true;
             }
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
@@ -986,11 +986,11 @@ final class Fight {
             }
             if (left == 0 && !broke) {
                 broke = true;
-                host.say(p, "The last spawner breaks; what it made dies with it.", true);
+                host.say(p, "The last spawner breaks; what it made dies with it.");
                 log("last nest broken; {} standing before the crumble", foes.size());
                 for (Foe f : new ArrayList<>(foes.values())) if (f.from == From.NEST) crumble(f);
                 incoming.removeIf(in -> in.from() == From.NEST);
-            } else host.say(p, "A spawner breaks. " + left + " left.", true);
+            } else host.say(p, "A spawner breaks. " + left + " left.");
             return true;
         }
         return false;
@@ -1232,7 +1232,7 @@ final class Fight {
                         if (in) {
                             p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 6));
                             level.playSound(null, p.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 1.5f, 0.5f);
-                            host.say(p, "Rooted!", true);
+                            host.say(p, "Rooted!");
                         }
                     }
                 }
