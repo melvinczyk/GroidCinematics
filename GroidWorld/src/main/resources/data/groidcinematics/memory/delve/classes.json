@@ -1,5 +1,5 @@
 {
- "_comment": "Delve classes (docs/delve/ROGUELIKE.md section 10): a starting kit, one passive (boon effects, see boons.json) and a family the boon draft leans toward (twice as likely). The Warrior is free; the others are Remembrance unlocks named class_<id> in remembrance.json. Kit slots: head chest legs feet offhand, then hotbar items in order. Items not installed are skipped.",
+ "_comment": "Delve classes (docs/delve/ROGUELIKE.md section 10): a starting kit, one passive (boon effects, see boons.json) and a family the boon draft leans toward (twice as likely). The Warrior is free; the others are Remembrance unlocks named class_<id> in remembrance.json. Kit slots: head chest legs feet offhand, then hotbar items in order. Items not installed are skipped. mastery: extra passive effects from rank 2 (unlock mastery_<id>_2). Rank 1 (mastery_<id>_1) opens the class's signature boon in boons.json.",
  "classes": [
   {
    "id": "warrior",
@@ -27,7 +27,19 @@
      "v": 4.0
     }
    ],
-   "icon": "iron_ring"
+   "icon": "iron_ring",
+   "mastery": [
+    {
+     "t": "thorns",
+     "v": 0.15
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.max_health",
+     "op": "add",
+     "v": 2.0
+    }
+   ]
   },
   {
    "id": "ranger",
@@ -60,7 +72,14 @@
      "v": 0.08
     }
    ],
-   "icon": "twisted_wood"
+   "icon": "twisted_wood",
+   "mastery": [
+    {
+     "t": "dmg",
+     "when": "far",
+     "v": 0.15
+    }
+   ]
   },
   {
    "id": "berserker",
@@ -86,7 +105,13 @@
      "v": 0.03
     }
    ],
-   "icon": "stump"
+   "icon": "stump",
+   "mastery": [
+    {
+     "t": "lifesteal",
+     "v": 0.02
+    }
+   ]
   },
   {
    "id": "duelist",
@@ -119,7 +144,14 @@
      "chance": 1
     }
    ],
-   "icon": "lapis_ring"
+   "icon": "lapis_ring",
+   "mastery": [
+    {
+     "t": "crit",
+     "chance": 0.05,
+     "v": 1.8
+    }
+   ]
   },
   {
    "id": "pyromancer",
@@ -155,7 +187,14 @@
      "chance": 1
     }
    ],
-   "icon": "fire_ring"
+   "icon": "fire_ring",
+   "mastery": [
+    {
+     "t": "dmg",
+     "when": "burning",
+     "v": 0.15
+    }
+   ]
   },
   {
    "id": "bulwark",
@@ -189,7 +228,129 @@
      "v": -0.1
     }
    ],
-   "icon": "stone_bricks"
+   "icon": "stone_bricks",
+   "mastery": [
+    {
+     "t": "taken_mult",
+     "v": -0.08
+    }
+   ]
+  },
+  {
+   "id": "stormcaller",
+   "name": "Stormcaller",
+   "lean": "Spark",
+   "desc": "Shock on hit, shocked foes take more",
+   "kit": {
+    "head": "minecraft:leather_helmet",
+    "chest": "minecraft:leather_chestplate",
+    "items": [
+     "minecraft:iron_sword",
+     "minecraft:bow",
+     "minecraft:arrow*48",
+     "minecraft:cooked_beef*8"
+    ]
+   },
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "shock",
+     "v": 1,
+     "chance": 0.25
+    },
+    {
+     "t": "dmg",
+     "when": "shocked",
+     "v": 0.15
+    }
+   ],
+   "icon": "water_ring",
+   "mastery": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "shock",
+     "v": 1,
+     "chance": 0.1
+    }
+   ]
+  },
+  {
+   "id": "gambler",
+   "name": "Gambler",
+   "lean": "Mind",
+   "desc": "Big crits and Fragments, take more",
+   "kit": {
+    "chest": "minecraft:leather_chestplate",
+    "items": [
+     "minecraft:golden_sword",
+     "minecraft:bow",
+     "minecraft:arrow*32",
+     "minecraft:cooked_beef*8",
+     "minecraft:gold_ingot*8"
+    ]
+   },
+   "fx": [
+    {
+     "t": "crit",
+     "chance": 0.2,
+     "v": 2.4
+    },
+    {
+     "t": "frag_mult",
+     "v": 0.25
+    },
+    {
+     "t": "taken_mult",
+     "v": 0.15
+    }
+   ],
+   "icon": "emerald_ring",
+   "mastery": [
+    {
+     "t": "crit",
+     "chance": 0.05,
+     "v": 2.4
+    }
+   ]
+  },
+  {
+   "id": "alchemist",
+   "name": "Alchemist",
+   "lean": "Tide",
+   "desc": "Many consumables, healing +25%",
+   "kit": {
+    "chest": "minecraft:chainmail_chestplate",
+    "items": [
+     "minecraft:stone_sword",
+     "minecraft:golden_apple*3",
+     "minecraft:ender_pearl*2",
+     "minecraft:cooked_beef*16",
+     "minecraft:shield"
+    ]
+   },
+   "fx": [
+    {
+     "t": "heal_mult",
+     "v": 0.25
+    },
+    {
+     "t": "proc",
+     "on": "room_clear",
+     "act": "heal",
+     "v": 0.08
+    }
+   ],
+   "icon": "diamond_ring",
+   "mastery": [
+    {
+     "t": "proc",
+     "on": "room_start",
+     "act": "absorb",
+     "v": 3
+    }
+   ]
   }
  ]
 }

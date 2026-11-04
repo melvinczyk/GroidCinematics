@@ -1,4 +1,4 @@
-692	
+691	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -63,7 +63,7 @@
 1	 %s scale %s at %s;
 1	 %s=(%.1f %.1f %.1f)
 2	 '
-31	 (
+30	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
@@ -207,7 +207,6 @@
 1	 Divine Chariot(s).
 1	 Echoes; pact 
 4	 Fragments
-1	 Fragments carried from your last run.
 1	 Fragments: full heal, lift all curses
 1	 Fragments: heal 40%
 1	 Go for the banner.
@@ -227,7 +226,6 @@
 1	 NONE
 1	 Orion (his second phase), and Released (his death).
 1	 Paimon set to phase 
-1	 Points to spend.
 1	 Possessed Paladin(s) to dormant
 1	 Ready in 
 1	 Ready now.
@@ -469,7 +467,6 @@
 1	 is nearly gone. Mend it, or say goodbye.
 1	 is not registered (GeckoLib is needed).
 1	 is on its last legs. It has legs?
-1	 is open from your next run.
 1	 is our 
 1	 is sealed: defeat 
 1	 is still out there.
@@ -742,7 +739,6 @@
 1	 with effects to change
 2	 within 
 1	 won't last. Swap it, or mend it.
-1	 won.
 1	 won. Take your reward, or fight on.
 2	 would not load
 1	 would sort that out.
@@ -999,7 +995,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-62	)
+61	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1037,7 +1033,7 @@
 16	+
 1	+-*/^
 14	,
-90	, 
+89	, 
 1	, Paladin third (untouched) 
 2	, about 
 1	, above you
@@ -1143,8 +1139,8 @@
 1	-14.5 -60 0.5
 2	-48
 1	-8
-168	.
-8	. 
+166	.
+7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
 1	. Chat listening: 
@@ -1161,7 +1157,6 @@
 1	. I'd say sorry, but it wasn't me.
 1	. I'm the good-looking light.
 1	. I've marked it.
-1	. It goes in your collection.
 1	. It may be dropped, found, or made in a machine from a mod.
 1	. It might be for a machine, a trade, or just for keeping.
 1	. It runs in the background.
@@ -1555,7 +1550,7 @@
 1	9sweep_mad
 1	9x5
 24	:
-44	: 
+42	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1648,7 +1643,7 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
-33	?
+34	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 6	???
@@ -1740,7 +1735,6 @@
 1	A little. It fades. Slowly.
 1	A living target is required for this test.
 1	A mason of the stone cities
-1	A merchant's stall. Stand on a piece to buy it.
 1	A merchant, and her mules
 1	A miner, lost below
 1	A minute left on your stuff. It's %s. Go!
@@ -1753,7 +1747,6 @@
 1	A priest of the old roads
 1	A raid sets out on 
 1	A raid? Stand in a doorway. Bring friends. Or me. I'm not much of either.
-1	A reaction: 
 1	A rift is opening here. It followed you through.
 1	A ruined portal
 1	A sailor, washed ashore
@@ -2225,7 +2218,7 @@
 2	CloneName
 3	CloneOwner
 2	CloneSupplies
-2	Close
+1	Close
 1	Close. When he falls, his revenants rise.
 1	Cold out. I'd shiver, if I had anything to shiver with.
 1	Collecting everything.
@@ -2378,7 +2371,7 @@
 1	Did you tell the zombie one?
 1	Die to his soul-drinking and you're ENTERED: a copy of you walks. Strike the copy down to be free.
 1	Died
-4	Difficulty 
+3	Difficulty 
 1	Difficulty 0.
 1	Difficulty normal; target is a cow with 10,000,000 health. Datapack: 
 1	Digging again. Mind the lava.
@@ -4089,7 +4082,6 @@
 1	Neutral. A long way from done. That's the whole report.
 1	Never mind, then.
 1	Never shown if you have tuned any of them.
-1	New in your collection: 
 1	New place. Same glow.
 1	New stock\\n
 2	Next
@@ -5197,7 +5189,7 @@
 1	That's you. Wearing your stuff. Rude.
 1	That's... fair.
 1	That's... not what I heard.
-4	The 
+3	The 
 1	The Abyss is open. The reef's Coral Golems are free.
 1	The Aether has a king.
 1	The Aether has queens and sliders and other old things that guard it.
@@ -5374,7 +5366,6 @@
 1	The banner chance (helvarBannerChance) is this many times as likely in the Nether.
 1	The best. Don't tell the others.
 1	The boss armors' moves deal a share of the wearer's real hit, after every buff, enchantment, affix and critical (the middle of their last few blows in the past five minutes): a move written as 8 is 100% of a real hit, 18 is 225%. A wearer whose real hit is 25 does 25 and 56. Off: the moves deal their written numbers flat.
-1	The boss falls.
 1	The brand breaks.
 1	The captain's last voyage is over.
 1	The champion falls; the rest die with it.
@@ -5417,7 +5408,6 @@
 1	The great power the Builders tried to copy is something you can summon yourself.
 1	The ground ahead is not loaded.
 1	The ground's pulling! Get out of the ring, or jump when it bursts!
-1	The guardian falls.
 1	The guardian of the ocean is gone. Her soul was Helvar's all along.
 1	The heaviest single effect; turn off if charges cause frame drops.
 1	The horse is down! The knight's up, and he's worse on foot. Watch his feet.
@@ -5912,7 +5902,6 @@
 1	You are not in a delve.
 1	You are not in a memory.
 1	You are not viewing anyone
-1	You are the 
 1	You aren't carrying any of that.
 1	You broke the reading! No march, no drums. It dropped the Edict: pick it up, it's worth a read.
 1	You called! Hi!
@@ -6470,12 +6459,15 @@
 1	[delve] cannot read remembrance.json
 1	[delve] cannot read {}
 1	[delve] curio pool: {} items from the mods that are loaded
+1	[delve] door {} of room {} ({}) at {} is wrong ({})
+1	[delve] floor of {} rooms ({}): {} doors joined, {} sealed, {} wrong
 1	[delve] floor {} of {}: {} rooms ({})
 1	[delve] gear pool: {} items from the mods that are loaded
 1	[delve] no boss could be made for {}; the run is called off and the orb given back
 1	[delve] room {} ({}) has nowhere to stand
 1	[delve] room {} has no template {}
 1	[delve] room {}: variant {} is missing or does not match it
+1	[delve] set {}: seal {} is not a block here, using stone bricks
 1	[delve] the Minotaur could not be woken; the run is called off and the orb given back
 1	[delve] the Minotaur is gone ({})
 1	[delve] the run broke
@@ -8807,6 +8799,7 @@
 1	clone_test
 7	close
 1	close by
+1	closed, it stays closed while still on the pedestal
 2	closest
 1	cloud
 1	cloud_golem
@@ -9279,6 +9272,7 @@
 1	delve_rooms
 1	delve_warded
 3	delveboss
+3	delvedoors
 3	delvefight
 3	delvepick
 1	delver
@@ -9552,6 +9546,8 @@
 4	door_name
 2	door_realm
 1	door_smoke
+1	doors_remembrance.png
+1	doors_start.png
 1	double
 1	doughnut
 3	down
@@ -14224,6 +14220,7 @@
 1	no veil
 1	no voiced stretch (
 1	no wait I mean blue
+1	no way through
 1	no whisper-jni.jar / model.bin in 
 1	noContext
 1	noSpeechThold
@@ -14263,6 +14260,7 @@
 2	not now
 1	not ok
 1	not okay
+1	not sealed
 1	not set up
 1	not set up (an operator can run /wisp brain setup)
 1	not set up on this server
@@ -16307,6 +16305,7 @@
 1	standard bearer
 3	standard_bearer
 1	standing (he holds the Mansion's door)
+1	standing on the pedestal opens Remembrance
 1	stap
 1	star
 2	star40Done
@@ -16369,7 +16368,9 @@
 1	steel_touched
 4	step
 2	step threw 
+1	stepped off, nothing opens
 1	stepping away.
+1	stepping back on opens it again
 3	steps
 1	stfu
 1	sth
@@ -17055,7 +17056,7 @@
 1	the closed eye
 1	the cold
 1	the day I knew you were my favourite
-5	the delve began
+6	the delve began
 1	the delve is still running or has been won (player in realm or home)
 1	the delve still runs after the staged fights
 1	the detection above misses, for example

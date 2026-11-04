@@ -24,7 +24,7 @@ import java.util.Map;
  * {@code class_<id>}.
  */
 public final class Classes {
-    public record Cls(String id, String name, String lean, String desc, Map<String, String> armour, List<String> items, Boon passive, String icon) {
+    public record Cls(String id, String name, String lean, String desc, Map<String, String> armour, List<String> items, Boon passive, Boon mastery, String icon) {
         /** The Remembrance unlock that opens this class ("" for the Warrior). */
         public String unlock() {
             return id.equals(WARRIOR) ? "" : "class_" + id;
@@ -54,8 +54,18 @@ public final class Classes {
                     boon.addProperty("family", "Class");
                     boon.addProperty("desc", o.get("desc").getAsString());
                     boon.add("fx", o.get("fx"));
+                    Boon mastery = null;
+                    if (o.has("mastery")) {
+                        JsonObject m = new JsonObject();
+                        m.addProperty("id", "mastery_" + o.get("id").getAsString());
+                        m.addProperty("name", o.get("name").getAsString() + " mastery");
+                        m.addProperty("family", "Class");
+                        m.addProperty("desc", "mastery");
+                        m.add("fx", o.get("mastery"));
+                        mastery = DelveData.boonOf(m);
+                    }
                     all.add(new Cls(o.get("id").getAsString(), o.get("name").getAsString(), o.get("lean").getAsString(), o.get("desc").getAsString(), armour, items,
-                            DelveData.boonOf(boon), o.get("icon").getAsString()));
+                            DelveData.boonOf(boon), mastery, o.get("icon").getAsString()));
                 }
             } catch (Exception e) {
                 GroidCinematics.LOG.error("[delve] cannot read classes.json", e);

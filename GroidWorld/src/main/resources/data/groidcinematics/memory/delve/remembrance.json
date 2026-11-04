@@ -191,6 +191,48 @@
    "cost": 180,
    "desc": "+25% attack speed, take +15%",
    "icon": "reforge_blue_big3"
+  },
+  {
+   "id": "class_stormcaller",
+   "name": "Stormcaller",
+   "path": "Class",
+   "cost": 120,
+   "desc": "Shock on hit, shocked foes take more",
+   "icon": "water_ring"
+  },
+  {
+   "id": "class_gambler",
+   "name": "Gambler",
+   "path": "Class",
+   "cost": 100,
+   "desc": "Big crits and Fragments",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "class_alchemist",
+   "name": "Alchemist",
+   "path": "Class",
+   "cost": 90,
+   "desc": "Consumables, healing +25%",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "curse_lore",
+   "name": "Curse Lore",
+   "path": "Boons",
+   "cost": 100,
+   "needs": "cartographer",
+   "desc": "Boons that feed on curses appear",
+   "icon": "crumpled_paper"
+  },
+  {
+   "id": "exorcist",
+   "name": "Exorcist",
+   "path": "Survive",
+   "cost": 110,
+   "needs": "second_wind",
+   "desc": "Rests lift two curses",
+   "icon": "letter"
   }
  ]
 }

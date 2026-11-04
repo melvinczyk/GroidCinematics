@@ -64,8 +64,11 @@ public final class Spoils {
         return (int) Math.round(echoes * Pact.echoMult(pact));
     }
 
+    /** Extra share of the payout from curses taken (Build.spoilsMult), read when the bank is paid. */
+    public java.util.function.DoubleSupplier bonus = () -> 0;
+
     public int paid(End end, int pact, boolean unquiet) {
-        return paid(points, end, pact, unquiet);
+        return (int) Math.floor(paid(points, end, pact, unquiet) * (1 + Math.max(-0.5, bonus.getAsDouble())));
     }
 
     public int echoes(int pact) {

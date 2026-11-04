@@ -77,7 +77,7 @@ public final class Build {
     /** What a blow of yours is worth lately (arrows or steel): procs scale from it, so no weapon is left out. */
     float power = 4;
     int clock;
-    double reactionMult, healMult, cursePower;
+    double reactionMult, healMult, cursePower, spoilsMult;
     /** The run's oath (docs/delve/OVERHAUL.md section 7): its passive is always applied. */
     @javax.annotation.Nullable Oaths.Oath oath;
 
@@ -200,7 +200,7 @@ public final class Build {
         nthShare = markShare = eliteKillHeal = hurtNova = 0;
         nthFire = false;
         procs.clear();
-        reactionMult = healMult = cursePower = 0;
+        reactionMult = healMult = cursePower = spoilsMult = 0;
         tagCount = Tags.count(p, this);
         gearSig = Tags.signature(p);
         for (Map.Entry<String, Integer> e : stacks.entrySet()) {
@@ -209,6 +209,7 @@ public final class Build {
         }
         for (Boon c : curses) fx(p, c, 1);
         if (cls != null) fx(p, cls.passive(), 1);
+        if (cls != null && cls.mastery() != null && unlocked.contains("mastery_" + cls.id() + "_2")) fx(p, cls.mastery(), 1);
         if (oath != null) fx(p, oath.passive(), 1);
         if (vitality > 0) attr(p, "minecraft:generic.max_health", "add", 2.0 * vitality, "vitality");
         p.setHealth(Math.min(p.getHealth(), p.getMaxHealth()));
@@ -219,6 +220,7 @@ public final class Build {
         for (Boon.Effect f : b.fx()) {
             int k = f.tag().isEmpty() ? n : tagCount.getOrDefault(f.tag(), 0);     // strength: stacks, the relics held, or the items held with the effect's tag
             double v = f.v() * k;
+            if ("per_curse".equals(f.when())) v *= curses.size();                    // a boon that feeds on the curses held (docs/delve/CURSES.md)
             switch (f.t()) {
                 case "attr" -> attr(p, f.attr(), f.op(), v, b.id() + ":" + i);
                 case "lifesteal" -> lifesteal += v;
@@ -270,6 +272,7 @@ public final class Build {
                 case "reaction_mult" -> reactionMult += v;
                 case "heal_mult" -> healMult += v;
                 case "curse_power" -> cursePower += v;
+                case "spoils_mult" -> spoilsMult += v;
                 case "hit_fire" -> fireSecs = Math.max(fireSecs, (int) f.v());
                 case "hit_effect" -> {
                     MobEffect m = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(f.effect()));

@@ -253,6 +253,222 @@
    "at": 1,
    "echoes": 25,
    "icon": "alexscaves:scarlet_magnet"
+  },
+  {
+   "id": "mastery1_warrior",
+   "name": "Warrior mastery I",
+   "desc": "Clear 3 as Warrior: a signature boon",
+   "stat": "clears.class.warrior",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_warrior_1",
+   "icon": "iron_ring"
+  },
+  {
+   "id": "mastery2_warrior",
+   "name": "Warrior mastery II",
+   "desc": "Clear 8 as Warrior: a stronger passive",
+   "stat": "clears.class.warrior",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_warrior_2",
+   "icon": "iron_ring"
+  },
+  {
+   "id": "mastery1_ranger",
+   "name": "Ranger mastery I",
+   "desc": "Clear 3 as Ranger: a signature boon",
+   "stat": "clears.class.ranger",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_ranger_1",
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "mastery2_ranger",
+   "name": "Ranger mastery II",
+   "desc": "Clear 8 as Ranger: a stronger passive",
+   "stat": "clears.class.ranger",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_ranger_2",
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "mastery1_berserker",
+   "name": "Berserker mastery I",
+   "desc": "Clear 3 as Berserker: a signature boon",
+   "stat": "clears.class.berserker",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_berserker_1",
+   "icon": "stump"
+  },
+  {
+   "id": "mastery2_berserker",
+   "name": "Berserker mastery II",
+   "desc": "Clear 8 as Berserker: a stronger passive",
+   "stat": "clears.class.berserker",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_berserker_2",
+   "icon": "stump"
+  },
+  {
+   "id": "mastery1_duelist",
+   "name": "Duelist mastery I",
+   "desc": "Clear 3 as Duelist: a signature boon",
+   "stat": "clears.class.duelist",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_duelist_1",
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "mastery2_duelist",
+   "name": "Duelist mastery II",
+   "desc": "Clear 8 as Duelist: a stronger passive",
+   "stat": "clears.class.duelist",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_duelist_2",
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "mastery1_pyromancer",
+   "name": "Pyromancer mastery I",
+   "desc": "Clear 3 as Pyromancer: a signature boon",
+   "stat": "clears.class.pyromancer",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_pyromancer_1",
+   "icon": "fire_ring"
+  },
+  {
+   "id": "mastery2_pyromancer",
+   "name": "Pyromancer mastery II",
+   "desc": "Clear 8 as Pyromancer: a stronger passive",
+   "stat": "clears.class.pyromancer",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_pyromancer_2",
+   "icon": "fire_ring"
+  },
+  {
+   "id": "mastery1_bulwark",
+   "name": "Bulwark mastery I",
+   "desc": "Clear 3 as Bulwark: a signature boon",
+   "stat": "clears.class.bulwark",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_bulwark_1",
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "mastery2_bulwark",
+   "name": "Bulwark mastery II",
+   "desc": "Clear 8 as Bulwark: a stronger passive",
+   "stat": "clears.class.bulwark",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_bulwark_2",
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "mastery1_stormcaller",
+   "name": "Stormcaller mastery I",
+   "desc": "Clear 3 as Stormcaller: a signature boon",
+   "stat": "clears.class.stormcaller",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_stormcaller_1",
+   "icon": "water_ring"
+  },
+  {
+   "id": "mastery2_stormcaller",
+   "name": "Stormcaller mastery II",
+   "desc": "Clear 8 as Stormcaller: a stronger passive",
+   "stat": "clears.class.stormcaller",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_stormcaller_2",
+   "icon": "water_ring"
+  },
+  {
+   "id": "mastery1_gambler",
+   "name": "Gambler mastery I",
+   "desc": "Clear 3 as Gambler: a signature boon",
+   "stat": "clears.class.gambler",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_gambler_1",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "mastery2_gambler",
+   "name": "Gambler mastery II",
+   "desc": "Clear 8 as Gambler: a stronger passive",
+   "stat": "clears.class.gambler",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_gambler_2",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "mastery1_alchemist",
+   "name": "Alchemist mastery I",
+   "desc": "Clear 3 as Alchemist: a signature boon",
+   "stat": "clears.class.alchemist",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_alchemist_1",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "mastery2_alchemist",
+   "name": "Alchemist mastery II",
+   "desc": "Clear 8 as Alchemist: a stronger passive",
+   "stat": "clears.class.alchemist",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_alchemist_2",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "clear_stormcaller",
+   "name": "Clear as Stormcaller",
+   "desc": "Clear as Stormcaller",
+   "stat": "clears.class.stormcaller",
+   "at": 1,
+   "echoes": 30,
+   "icon": "water_ring"
+  },
+  {
+   "id": "clear_gambler",
+   "name": "Clear as Gambler",
+   "desc": "Clear as Gambler",
+   "stat": "clears.class.gambler",
+   "at": 1,
+   "echoes": 30,
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "clear_alchemist",
+   "name": "Clear as Alchemist",
+   "desc": "Clear as Alchemist",
+   "stat": "clears.class.alchemist",
+   "at": 1,
+   "echoes": 30,
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "cursed_five",
+   "name": "Clear with 5 curses",
+   "desc": "Clear with 5 curses",
+   "stat": "cursed5_clears",
+   "at": 1,
+   "echoes": 250,
+   "icon": "scroll1"
   }
  ]
 }

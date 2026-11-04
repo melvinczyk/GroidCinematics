@@ -91,6 +91,9 @@ public final class Delve {
     // the roguelike layer (docs/delve/ROGUELIKE.md): the Pact, the bank toward the payout, the player's Remembrance
     private int pact;
     private final Spoils spoils = new Spoils();
+    {
+        spoils.bonus = () -> build.spoilsMult;
+    }
     private Remembrance.Record mem = new Remembrance.Record();
     private boolean woke, secondWindUsed, bossBanked;
     private int freeRerollFloor = -1;
@@ -173,6 +176,7 @@ public final class Delve {
             r.add("clears.theme." + theme.id(), 1);
             for (int i = 0; i <= pact; i++) r.add("clears.pact." + i, 1);
             if (build.curses.size() >= 3) r.add("cursed_clears", 1);
+            if (build.curses.size() >= 5) r.add("cursed5_clears", 1);
             if (goalsWon.containsAll(List.of("HOLD", "RITUAL", "WARD"))) r.add("all_goals", 1);
         }
     }
@@ -1280,26 +1284,68 @@ public final class Delve {
         });
     }
 
+    /**
+     * The altar (docs/delve/CURSES.md): each pedestal binds a curse to a reward that grows with its severity (minor: a boon; major: a stronger boon and Fragments; dire, from the second
+     * floor: a relic and Fragments). A third pedestal buys a curse off for Fragments; a rest lifts them too.
+     */
     private void bargain(ServerPlayer p, Floor.Chamber c) {
         List<Boon> curses = new ArrayList<>(DelveData.curses());
         curses.removeAll(build.curses);
+        if (floorNo == 0) curses.removeIf(k -> k.rarity() == Boon.Rarity.EPIC);
         Collections.shuffle(curses, new java.util.Random(rnd.nextLong()));
-        int n = Math.min(2, curses.size()), g = ++groups;
-        List<BlockPos> spots = spots(c, n + 1);
+        List<Boon> offers = new ArrayList<>();
+        for (Boon k : curses) {                                                         // two offers, of different severity where there is a choice
+            if (offers.size() == 2) break;
+            if (offers.isEmpty() || offers.get(0).rarity() != k.rarity() || curses.size() < 3) offers.add(k);
+        }
+        boolean cleanse = !build.curses.isEmpty();
+        int n = offers.size(), g = ++groups;
+        List<BlockPos> spots = spots(c, n + 1 + (cleanse ? 1 : 0));
         for (int i = 0; i < n; i++) {
-            Boon k = curses.get(i);
-            List<Boon> d = build.draft(1, 1, rnd);
-            if (d.isEmpty()) continue;
-            Boon b = d.get(0);
-            ped(g, spots.get(i), Component.literal("Bargain\n").withStyle(net.minecraft.ChatFormatting.DARK_RED).append(Component.literal(k.name() + ": " + k.desc() + "\n").withStyle(net.minecraft.ChatFormatting.RED))
-                    .append(boonText(b)), DelveItems.rune(b.family()), () -> {
+            Boon k = offers.get(i);
+            int sev = k.rarity().ordinal();
+            int frags = sev == 0 ? 0 : 20 * sev + 10 * depth();
+            List<Boon> d = sev == 2 ? List.of() : build.draft(1, sev == 0 ? 1 : 3, rnd);
+            if (sev < 2 && d.isEmpty()) continue;
+            net.minecraft.network.chat.MutableComponent t = Component.literal(sev == 2 ? "Dire bargain
+" : sev == 1 ? "Major bargain
+" : "Bargain
+").withStyle(net.minecraft.ChatFormatting.DARK_RED)
+                    .append(Component.literal(k.name() + ": " + k.desc() + "
+").withStyle(net.minecraft.ChatFormatting.RED));
+            if (sev == 2) t.append(Component.literal("A relic and " + frags + " Fragments").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+            else {
+                t.append(boonText(d.get(0)));
+                if (frags > 0) t.append(Component.literal("
++" + frags + " Fragments").withStyle(net.minecraft.ChatFormatting.GOLD));
+            }
+            ped(g, spots.get(i), t, DelveItems.rune(sev == 2 ? "Edge" : d.get(0).family()), () -> {
                 build.curses.add(k);
-                take(p, b);
+                if (frags > 0) award(frags, p.position());
+                c.cleared = true;
+                if (sev == 2) {
+                    build.apply(p);
+                    relicPick(p, () -> { });
+                } else take(p, d.get(0));
+                return true;
+            });
+        }
+        if (cleanse) {
+            int fee = Pact.price(pact, 25);
+            ped(g, spots.get(n), Component.literal("Cleanse
+" + fee + " Fragments: lift your oldest curse").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
+                if (fragments < fee || build.curses.isEmpty()) {
+                    say(p, "Not enough Fragments (" + fee + ").");
+                    return false;
+                }
+                fragments -= fee;
+                build.curses.remove(0);
+                build.apply(p);
                 c.cleared = true;
                 return true;
             });
         }
-        ped(g, spots.get(n), Component.literal("Decline").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
+        ped(g, spots.get(n + (cleanse ? 1 : 0)), Component.literal("Decline").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
             c.cleared = true;
             return true;
         });
@@ -1311,7 +1357,7 @@ public final class Delve {
         ped(g, spots.get(0), Component.literal("Rest\nHeal 60%, lift a curse").withStyle(net.minecraft.ChatFormatting.GREEN), () -> {
             p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.6f * Pact.healMult(pact)));
             if (perk("mended_mind")) p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), 4f));
-            if (!build.curses.isEmpty()) build.curses.remove(0);
+            for (int k = perk("exorcist") ? 2 : 1; k > 0 && !build.curses.isEmpty(); k--) build.curses.remove(0);
             build.apply(p);
             c.cleared = true;
             return true;
