@@ -358,6 +358,7 @@ class Room:
 
     # -- write
     def write(self, folder, name, path=None):
+        declutter(self)
         pal, idx, blocks = [], {}, []
         for x in range(self.sx):
             for y in range(self.sy):
@@ -404,6 +405,45 @@ PROPS = ("bookshelf", "barrel", "lectern", "carpet", "_bed", "chest", "furnace",
          "enchanting", "lantern", "candle", "pot", "skull", "head", "campfire", "brazier", "drum", "lamp", "chain", "rod", "trapdoor", "button",
          "sack", "cabinet", "crate", "_table", "smoker", "bag", "bale", "hay_block", "target", "urn", "jar", "coffin", "sarcophagus", "gravestone",
          "catalyst", "shrieker", "sensor", "bell", "cannon", "globe", "gold_block", "ore_block", "raw_")
+
+
+WORKSTATIONS = ("grindstone", "anvil", "chipped_anvil", "damaged_anvil", "smithing_table", "crafting_table", "fletching_table", "cartography_table",
+                "stonecutter", "loom")
+LOOSE_STORE = ("minecraft:barrel", "_crate", ":sack", "explosive_barrel")     # not Alex's Caves' drums: in the caves they are the cover and the spill
+BOOKS = ("book_pile",)
+BOOK_REST = ("bookshelf", "lectern", "_table", "desk", "shelf", "cabinet", "drawers")
+
+
+def declutter(R):
+    """The user's rule, "every block needs a reason": a room keeps one of each workstation (the one against a wall), no storage prop standing
+    alone in the open (a barrel, crate or sack with nothing beside it is a scatter, not a store: rows and stacks against walls and furniture
+    stay), and at most two book piles, only beside a shelf or a table. Chests, markers, furnaces and cauldrons are never touched. Returns
+    what it took out, {kind: n}."""
+    import collections
+    out = collections.Counter()
+    def solid_side(x, y, z):
+        return sum(1 for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)) if not R.is_air(x + dx, y, z + dz) and R.get(x + dx, y, z + dz).split(":")[-1] not in ("water", "lava"))
+    for kind in WORKSTATIONS:
+        cells = [p for p, (n, _) in R.b.items() if n == "minecraft:" + kind]
+        if len(cells) <= 1: continue
+        cells.sort(key=lambda p: -solid_side(*p))
+        for p in cells[1:]: R.air(*p); out[kind] += 1
+    for p, (n, _) in list(R.b.items()):
+        if not any(k in n for k in LOOSE_STORE): continue
+        x, y, z = p
+        col = [y]
+        yy = y - 1
+        while any(k in R.get(x, yy, z) for k in LOOSE_STORE): col.append(yy); yy -= 1
+        yy = y + 1
+        while any(k in R.get(x, yy, z) for k in LOOSE_STORE): col.append(yy); yy += 1
+        if any(solid_side(x, c, z) for c in col): continue
+        for c in col: R.air(x, c, z); out["lone " + n.split(":")[-1]] += 1
+    books = [p for p, (n, _) in R.b.items() if any(k in n for k in BOOKS)]
+    keep = [p for p in books if any(any(k in R.get(p[0] + dx, p[1] + dy, p[2] + dz) for k in BOOK_REST)
+                                    for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0)))][:2]
+    for p in books:
+        if p not in keep: R.air(*p); out["book_pile"] += 1
+    return dict(out)
 
 
 def _region(p, inner, seen):

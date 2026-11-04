@@ -3,6 +3,8 @@
   "values": [
     "groidcinematics:reinforced_polished_deepslate_wall",
     "groidcinematics:reinforced_deepslate_brick_wall",
-    "groidcinematics:reinforced_deepslate_tile_wall"
+    "groidcinematics:reinforced_deepslate_tile_wall",
+    "groidcinematics:trials_tuff_brick_wall",
+    "groidcinematics:trials_polished_tuff_wall"
   ]
 }

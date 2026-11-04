@@ -180,11 +180,13 @@ def _stone():
     return t
 
 
-STAIR = {"copper": "polished_deepslate_stairs", "asterion": A + "ancient_stone_stairs", "frozen": "stone_brick_stairs",
+STAIR = {"trials": "groidcinematics:trials_tuff_brick_stairs", "copper": "polished_deepslate_stairs", "asterion": A + "ancient_stone_stairs", "frozen": "stone_brick_stairs",
          "tomb": "smooth_sandstone_stairs", "stone_labyrinth": "stone_brick_stairs"}
 
 
 SETS = {
+    "trials": dict(table={"__mass": "tuff"}, door=dict(final="groidcinematics:trials_polished_tuff", pool="copper/delve"), folder="copper/delve",
+                   palette=lambda: __import__("make_copper_rooms").CU),
     "copper": dict(table=_copper(), door=dict(final="polished_deepslate", pool="copper/delve"), folder="copper/delve", palette=lambda: __import__("make_copper_rooms").CU),
     "frozen": dict(table=_frozen(), door=dict(final="cataclysm:stone_tiles", pool="frozen/delve"), folder="frozen/delve",
                    palette=lambda: __import__("make_frozen_rooms").FRZ),
@@ -216,6 +218,11 @@ TREASURE = ("amethyst_block", "lapis_block", "raw_copper_block", "raw_iron_block
             "budding_amethyst", "crying_obsidian", "soul_sand", "soul_soil")
 
 
+TRIALS = {"tuff_bricks", "polished_tuff", "chiseled_tuff_bricks", "chiseled_tuff", "chiseled_tuff_bulb", "tuff_brick_stairs", "tuff_brick_slab",
+          "tuff_brick_wall", "polished_tuff_stairs", "polished_tuff_slab", "polished_tuff_wall", "waxed_copper_grate", "waxed_copper_grate_oxidized",
+          "waxed_chiseled_copper", "waxed_chiseled_copper_oxidized", "waxed_copper_door", "waxed_copper_trapdoor"}
+
+
 def remap(name, props, table):
     """One source block as the set's: None means air."""
     ns, _, base = name.partition(":") if ":" in name else ("minecraft", "", name)
@@ -237,6 +244,10 @@ def remap(name, props, table):
         if not tgt.endswith(("_stairs", "_slab", "_wall")) and base.endswith(("_stairs", "_slab", "_wall")): p = {}
         if base.endswith("_wall") and tgt.endswith("_wall") is False: p = {}
         return tgt, p
+    if ns == "trials":                  # Jusey1's Trials blocks: Groid World ships its own copies (memory/delve/TrialsBlocks)
+        if base in TRIALS: return "groidcinematics:trials_" + base, dict(props)
+        return None                     # its spawners, vaults and anything else of the mod's game
+    if ns == "items_displayed": return None
     return name, dict(props)            # other mods' blocks: kept as they are (decoration from a mod the set does not need loads as air)
 
 
@@ -390,6 +401,26 @@ def open_way(R, face, along, fy, final, depth=2, height=3):
             xx, zz = x + side[0] * s + dx * d, z + side[1] * s + dz * d
             for up in range(1, height + 1): R.air(xx, fy + up, zz)
             if not solid(R, xx, fy, zz): R.set(xx, fy, zz, final)
+
+
+def main_door(R, face):
+    """The doorway on {face} made the start room's way to the guardian (its pool ends in main_path), or the guardian's own one way in."""
+    for p, (n, pr) in R.b.items():
+        if n.endswith("jigsaw") and pr.get("orientation", "").startswith(face):
+            d = R.nbt[p][1]
+            d["pool"] = K.S(d["pool"][1].replace("/rooms", "/main_path"))
+
+
+def plug(R, face, along, fy, block, height=4):
+    """The source's opening on {face} that is not a doorway here, walled up: {block} in the 3 by {height} way, two deep."""
+    x, z = {"north": (along, 0), "south": (along, R.sz - 1), "west": (0, along), "east": (R.sx - 1, along)}[face]
+    side = (1, 0) if face in ("north", "south") else (0, 1)
+    dx, dz = INWARD[face]
+    for s in (-1, 0, 1):
+        for d in (0, 1):
+            for up in range(1, height + 1):
+                xx, zz = x + side[0] * s + dx * d, z + side[1] * s + dz * d
+                if R.is_air(xx, fy + up, zz): R.set(xx, fy + up, zz, block)
 
 
 def door(R, face, along, fy):

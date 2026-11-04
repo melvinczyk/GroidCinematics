@@ -34,6 +34,7 @@ public final class Orbs {
         ITEMS.register(bus);
         com.groid.cinematics.memory.delve.DelveItems.init(bus);
         Chalk.init(bus);
+        com.groid.cinematics.memory.delve.TrialsBlocks.init(bus);
         OrbLoot.register(bus);
         MemoryEntities.init(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {

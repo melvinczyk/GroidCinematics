@@ -225,14 +225,8 @@ def casting_chamber():
 
 ROOMS = {
     "casting_chamber": (casting_chamber, dict(max_open=0.3)),
-    "pillar_chamber": (pillar_chamber, {}),
-    "lava_chamber": (lava_chamber, {}),
-    "smith_chamber": (smith_chamber, {}),
-    "threeway_chamber": (threeway_chamber, {}),
-    "corner_chamber": (corner_chamber, {}),
-    "treasure_chamber": (treasure_chamber, dict(show=("flat",))),
-    "trial_hall": (lambda: chamber("hallway_small", 31), dict(show=("quiet", "flat"), max_open=1.0)),
-    "trial_hall_long": (lambda: chamber("hallway_long", 32), dict(show=("quiet", "flat"), max_open=1.0)),
+    # the Trials chambers themselves (pillar, lava, smith, threeway, corner, treasure, the halls...) are ported block for block by
+    # tools/make_ported_rooms.py (TRIALS), in Groid World's copies of the mod's blocks: they no longer need the Trials mod.
 }
 
 

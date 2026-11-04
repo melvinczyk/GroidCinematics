@@ -87,10 +87,19 @@ Foundry Hall (31x14x27, a big fight: a lava channel with grated bridges, a casti
 ladle on chains), Foreman's Office (13x10x17, small and dense), Steam Gallery (trap: a grate deck over lava, crumbling patches, fire-charge dispensers)
 and Gear Hall (25x14x25: a great flat gear in a sunken pit, corner towers). Each has a `_b` variant.
 
-## Trials Chambers copies (3 Nov 2026)
+## Built round the Trials Chambers (4 Nov 2026, 0.167.0)
 
-`tools/make_copper_trials.py` copies Trials Chambers rooms (Jusey1, MIT, tools/refs/trials) with their own `trials:` blocks (tuff bricks, chiseled tuff, copper grates...), no
-remapping and no random block mixes: only the mod's spawners and vaults are dropped, its hallway jigsaws become delve doorways, and the stair flights its ledges need are
-added. The pieces (`pillar_chamber`, `lava_chamber`, `smith_chamber`, `threeway_chamber`, `corner_chamber`, `treasure_chamber`) are in `themes.json` with
-`"requires": ["trials"]`: `DelveData` leaves a piece out when its mod is not loaded (a block the game does not know loads as air), so the Copper Works loads without Trials.
-The pack does not carry Trials yet; add `Trials-Final.jar` to its mods for these rooms. Dev client: `libs/Trials-Final.jar` is picked up by `build.gradle`.
+The Works is now built round Jusey1's Trials Chambers (MIT): 25 of its pieces ported **block for block** by `tools/make_ported_rooms.py`
+(`TRIALS`), in Groid World's own copies of the mod's blocks (`memory/delve/TrialsBlocks`: `groidcinematics:trials_tuff_bricks`, polished and
+chiseled tuff, the tuff bulb, copper grates, door and trapdoor, with tuff-brick and polished-tuff stairs, slabs and walls; the mod's textures),
+so they need no Trials mod (the per-piece `requires: ["trials"]` is gone). What a port changes and nothing else: the mod's spawners, vaults
+and redstone come out; a doorway is opened on the far face of a chamber the mod left with one (same floor height); a stair is set where it
+made you jump up a block, a ladder where a ledge had no way up.
+
+- **Start:** Trials Entrance (`hallway_entrance`, 11x13x17), its north way the main path. **Guardian:** Trials Heart (`central_chamber`,
+  21x14x21), one way in (south), the mod's other three openings walled up in tuff brick.
+- **Big fights:** Trial Hall Chamber and Snow Hall (the mod's 21x14x33 hall chambers), Geode Chamber (`central_geode`).
+- **Chambers (15 square, 8-38 high):** pillar, lava, smith, corner, treasure, threeway, bed, frost (chillager), evoker, fountain, illusion,
+  shaft (kevinator, 32 high), knight, pen (pig), snow, tower (38 high), tree, water.
+- **Passages:** Trial Hall, Trial Hall Long (the mod's hallways).
+- Left out: `chamber_end` and `hallway_caved` (caps, not rooms), the reward and spawner pieces.
