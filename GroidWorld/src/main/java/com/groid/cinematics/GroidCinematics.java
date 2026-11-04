@@ -95,6 +95,10 @@ public final class GroidCinematics {
         // the Void Worm's bite is a written number (its attack is never read); its shot is a projectile
         if (ModList.get().isLoaded("alexsmobs")) com.groid.cinematics.boss.BossScale.register("alexsmobs:void_worm", 0F, com.groid.cinematics.boss.BossScale.ALL);
         if (ModList.get().isLoaded("betterendisland"))com.groid.cinematics.compat.betterendisland.EndIslandCompat.init();
+        com.groid.cinematics.memory.delve.VariantTypes.init(bus);                                         // Delve boss variants: their own ids (docs/delve/ENCOUNTERS.md)
+        if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.compat.cataclysm.delve.DelveVariants.init(bus);
+        if (ModList.get().isLoaded("legendary_monsters")) com.groid.cinematics.compat.legendary.delve.DelveVariants.init(bus);
+        if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.compat.eeeab.delve.DelveVariants.init(bus);
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.compat.cataclysm.CataclysmCompat.init(bus);
         if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.compat.eeeab.EeeabCompat.init(bus);
         if (ModList.get().isLoaded("alexscaves")) com.groid.cinematics.compat.alexscaves.AlexCavesCompat.init(bus);
