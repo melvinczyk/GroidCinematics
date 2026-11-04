@@ -106,14 +106,15 @@ final class Director {
      */
     @Nullable
     List<Spawn> authored(Theme t, int depth, double budget, boolean elite, RandomSource r) {
-        List<Encounters.Squad> fit = new ArrayList<>();
+        List<Encounters.Squad> fit = new ArrayList<>(), stale = new ArrayList<>();
         for (Encounters.Squad s : Encounters.roster(t.id()).squads()) {
             if (s.elite() != elite && s.elite()) continue;
             if (!s.rooms().isEmpty() && !s.rooms().contains(room)) continue;
             boolean ok = true;
-            for (Encounters.Slot sl : s.slots()) if (pool(t, depth, sl.role()).isEmpty()) ok = false;
-            if (ok && !recent.contains("squad:" + s.name())) fit.add(s);
+            for (Encounters.Slot sl : s.slots()) if (sl.min() > 0 && pool(t, depth, sl.role()).isEmpty()) ok = false;   // an optional slot the set cannot fill is left empty
+            if (ok) (recent.contains("squad:" + s.name()) ? stale : fit).add(s);
         }
+        if (fit.isEmpty()) fit = stale;                                                            // all drawn lately: one of them again rather than none
         if (fit.isEmpty()) return null;
         Encounters.Squad s = fit.get(r.nextInt(fit.size()));
         List<Spawn> out = new ArrayList<>();
@@ -123,6 +124,7 @@ final class Director {
                 int want = pass == 0 ? sl.min() : sl.max() - sl.min();
                 for (int i = 0; i < want; i++) {
                     List<Theme.Family> pool = pool(t, depth, sl.role());
+                    if (pool.isEmpty()) break;
                     Theme.Family f = pool.get(r.nextInt(pool.size()));
                     if (pass > 0 && f.cost() > left) break;
                     left -= f.cost();

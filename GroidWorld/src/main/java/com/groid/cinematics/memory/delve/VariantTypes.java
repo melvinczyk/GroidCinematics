@@ -57,6 +57,13 @@ public final class VariantTypes {
         return GroidCinematics.id("textures/entity/delve/" + id + ".png");
     }
 
+    /** The base a variant type of ours is built on, or null when {@code id} is not one. */
+    @javax.annotation.Nullable
+    public static ResourceLocation base(ResourceLocation id) {
+        for (Def d : DEFS) if (d.type().getId().equals(id)) return d.base();
+        return null;
+    }
+
     /** Every variant type registered, by id: for tests and the dev command. */
     public static List<ResourceLocation> ids() {
         List<ResourceLocation> out = new ArrayList<>();

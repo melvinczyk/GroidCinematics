@@ -14,6 +14,7 @@ from PIL import Image
 MODS = r"C:/Users/Nick/curseforge/minecraft/Instances/Groid Pack OG/mods/"
 OUT = "src/main/resources/assets/groidcinematics/textures/entity/delve/"
 
+# Never a Mythic (tier 5) base: no delve holds one.
 # id: (jar glob, texture in the jar, light (hue deg, sat), dark (hue deg, sat), value gain, keep: share of the base's own colour)
 SKINS = {
     "frost_sentinel": ("legendarymonsters*.jar", "assets/legendary_monsters/textures/entity/dune_sentinel/dune_sentinel.png", (195, 0.30), (215, 0.45), 1.10, 0.10),
@@ -21,8 +22,8 @@ SKINS = {
     "mummified_aptrgangr": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/draugar/aptrgangr.png", (44, 0.38), (28, 0.45), 1.05, 0.15),
     "containment_prowler": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/factory/the_prowler.png", (78, 0.55), (110, 0.35), 1.0, 0.15),
     "polarized_revenant": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/revenant_body.png", (205, 0.60), (355, 0.60), 1.0, 0.05),
-    "meltdown_monstrosity": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/monstrosity/netherite_monstrosity.png", (95, 0.65), (140, 0.30), 1.0, 0.10),
-    "soul_maledictus": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/maledictus/maledictus_armor.png", (185, 0.50), (200, 0.35), 1.05, 0.10),
+    "soul_revenant": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/revenant_body.png", (182, 0.50), (205, 0.35), 1.05, 0.08),
+    "irradiated_creeper": ("mutantmonsters*.jar", "assets/mutantmonsters/textures/entity/mutant_creeper.png", (56, 0.70), (95, 0.20), 0.95, 0.05),
     "tesla_executioner": ("eeeabsmobs*.jar", "assets/eeeabsmobs/textures/entity/immortal_executioner.png", (205, 0.55), (225, 0.40), 1.05, 0.10),
     "soul_executioner": ("eeeabsmobs*.jar", "assets/eeeabsmobs/textures/entity/immortal_executioner.png", (180, 0.45), (200, 0.30), 0.95, 0.10),
 }

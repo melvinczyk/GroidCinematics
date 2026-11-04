@@ -99,6 +99,7 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.compat.cataclysm.delve.DelveVariants.init(bus);
         if (ModList.get().isLoaded("legendary_monsters")) com.groid.cinematics.compat.legendary.delve.DelveVariants.init(bus);
         if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.compat.eeeab.delve.DelveVariants.init(bus);
+        if (ModList.get().isLoaded("mutantmonsters")) com.groid.cinematics.compat.mutantmonsters.delve.DelveVariants.init(bus);
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.compat.cataclysm.CataclysmCompat.init(bus);
         if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.compat.eeeab.EeeabCompat.init(bus);
         if (ModList.get().isLoaded("alexscaves")) com.groid.cinematics.compat.alexscaves.AlexCavesCompat.init(bus);

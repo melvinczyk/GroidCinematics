@@ -62,7 +62,7 @@ public final class Encounters {
 
     /** {@code entity}: what is made: a variant type of ours ({@link VariantTypes}: its own id and skin) or a pack mob as it is, given a kit. */
     public record Variant(String id, String name, String title, ResourceLocation entity, Tier tier, String element, double health,
-                          double damage, double speed, double armor, List<Move> moves, int every, List<Phase> phases, List<ResourceLocation> adds, boolean bar) {}
+                          double damage, double speed, double armor, List<Move> moves, int every, List<Phase> phases, List<ResourceLocation> adds, boolean bar, boolean hard) {}
 
     /** One slot of a squad: {@code min}-{@code max} foes of a role. */
     public record Slot(Theme.Role role, int min, int max) {}
@@ -94,8 +94,9 @@ public final class Encounters {
         return variants.get(id);
     }
 
+    /** A set's roster. Plain data: read without the game's registries, so the director's tests can use it. */
     public static synchronized Roster roster(String theme) {
-        load();
+        loadRosters();
         return rosters.getOrDefault(theme, Roster.NONE);
     }
 
@@ -105,33 +106,57 @@ public final class Encounters {
     }
 
     static synchronized Map<String, Roster> rosters() {
-        load();
+        loadRosters();
         return rosters;
     }
 
-    /** One installed variant from {@code ids}, or null. */
+    /**
+     * One installed variant from {@code ids} that the run may hold, or null (docs/delve/ENCOUNTERS.md, "Which bosses"): never a Mythic (tier 5) boss, a tier 4
+     * one only in a {@code hard} run (and there, more often than not, when the pool has one), whatever the data says: the tier is the Groid Tags' (a variant
+     * type of ours goes by its base's).
+     */
     @Nullable
-    static Variant pick(List<String> ids, RandomSource r) {
-        List<Variant> ok = new ArrayList<>();
+    static Variant pick(List<String> ids, boolean hard, RandomSource r) {
+        List<Variant> ok = new ArrayList<>(), tough = new ArrayList<>();
         for (String id : ids) {
             Variant v = variant(id);
-            if (v != null) ok.add(v);
+            if (v == null) continue;
+            int tier = tier(v.entity());
+            if (tier >= 5 || (tier == 4 || v.hard()) && !hard) continue;
+            (tier == 4 || v.hard() ? tough : ok).add(v);
         }
+        if (!tough.isEmpty() && (ok.isEmpty() || r.nextInt(5) < 3)) return tough.get(r.nextInt(tough.size()));
         return ok.isEmpty() ? null : ok.get(r.nextInt(ok.size()));
+    }
+
+    /** A mob's Groid tier (0 none), a variant type of ours by its base's. */
+    static int tier(ResourceLocation entity) {
+        ResourceLocation base = VariantTypes.base(entity);
+        net.minecraft.world.entity.EntityType<?> t = ForgeRegistries.ENTITY_TYPES.getValue(base != null ? base : entity);
+        return t == null ? 0 : com.groid.cinematics.boss.BossRoster.tier(t);
+    }
+
+    private static JsonObject root() {
+        try (var in = Encounters.class.getResourceAsStream("/data/groidcinematics/memory/delve/encounters.json")) {
+            return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (Exception e) {
+            GroidCinematics.LOG.error("[delve] cannot read encounters.json", e);
+            return new JsonObject();
+        }
+    }
+
+    private static void loadRosters() {
+        if (rosters != null) return;
+        rosters = new HashMap<>();
+        JsonObject root = root();
+        if (root.has("rosters")) for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("rosters").entrySet()) rosters.put(e.getKey(), roster(e.getValue().getAsJsonObject()));
     }
 
     private static void load() {
         if (variants != null) return;
         elements = new HashMap<>();
         variants = new LinkedHashMap<>();
-        rosters = new HashMap<>();
-        JsonObject root;
-        try (var in = Encounters.class.getResourceAsStream("/data/groidcinematics/memory/delve/encounters.json")) {
-            root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
-        } catch (Exception e) {
-            GroidCinematics.LOG.error("[delve] cannot read encounters.json", e);
-            return;
-        }
+        JsonObject root = root();
         if (root.has("elements")) for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("elements").entrySet()) elements.put(e.getKey(), element(e.getKey(), e.getValue().getAsJsonObject()));
         if (root.has("variants")) for (JsonElement e : root.getAsJsonArray("variants")) {
             JsonObject o = e.getAsJsonObject();
@@ -141,7 +166,6 @@ public final class Encounters {
             Variant v = variant(o, base);
             variants.put(v.id(), v);
         }
-        if (root.has("rosters")) for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("rosters").entrySet()) rosters.put(e.getKey(), roster(e.getValue().getAsJsonObject()));
     }
 
     static Variant variant(JsonObject o, ResourceLocation base) {
@@ -158,7 +182,7 @@ public final class Encounters {
         }
         return new Variant(o.get("id").getAsString(), o.get("name").getAsString(), str(o, "title", ""), base, Tier.valueOf(str(o, "tier", "miniboss").toUpperCase(Locale.ROOT)),
                 str(o, "element", "plain"), dbl(o, "health", 1), dbl(o, "damage", 1),
-                dbl(o, "speed", 1), dbl(o, "armor", 0), moves(o), num(o, "every", 80), phases, adds, !o.has("bar") || o.get("bar").getAsBoolean());
+                dbl(o, "speed", 1), dbl(o, "armor", 0), moves(o), num(o, "every", 80), phases, adds, !o.has("bar") || o.get("bar").getAsBoolean(), bool(o, "hard"));
     }
 
     static Roster roster(JsonObject o) {

@@ -775,7 +775,7 @@ public final class Delve {
             dead[c.idx] = links <= 1;
         }
         boolean sure = facet == Facet.HAUNTED || Pact.has(pact, 10) || build.oath != null && build.oath.nemesis();
-        boolean nemesisFoe = !Encounters.roster(theme.id()).nemeses().isEmpty() || MemoryData.trial(tier, rnd) != null;
+        boolean nemesisFoe = !Encounters.roster(theme.id()).nemeses().isEmpty() || trial() != null;
         Plan.Mods mods = new Plan.Mods(facet == Facet.WARLIKE ? 1 : 0, facet == Facet.MERCANTILE, facet == Facet.HALLOWED, facet == Facet.RELIQUARY,
                 facet == Facet.RELIQUARY || build.oath != null && build.oath.relics(), facet == Facet.MERCANTILE, !nemesisFoe ? 0 : sure ? 2 : 1);
         List<Plan.Part> parts = Plan.assign(floorNo, allowed, dead, dist, route, mods, rnd);
@@ -800,6 +800,23 @@ public final class Delve {
      * get a variant from the set's roster, chosen now so its door can name it. A miniboss arena with no roster becomes an elite fight; a set with no roster keeps
      * its old guardian and boss.
      */
+    /** A hard run (docs/delve/ENCOUNTERS.md): the top orb, or Difficulty 6 and up. Only a hard run may meet a tier 4 boss. */
+    private boolean hard() {
+        return tier == OrbTier.ESOTERIC || pact >= 6;
+    }
+
+    /** The orb's trial boss for a fallback fight, never Mythic (tier 5), tier 4 only in a hard run; null when the orb has none it may use. */
+    @Nullable
+    private MemoryData.Trial trial() {
+        for (int i = 0; i < 8; i++) {
+            MemoryData.Trial t = MemoryData.trial(tier, rnd);
+            if (t == null) return null;
+            int bt = Encounters.tier(t.boss());
+            if (bt < 4 || bt == 4 && hard()) return t;
+        }
+        return null;
+    }
+
     private void foes() {
         Encounters.Roster ros = Encounters.roster(theme.id());
         Set<String> used = new HashSet<>();
@@ -814,7 +831,7 @@ public final class Delve {
             if (pool == null) continue;
             List<String> fresh = new ArrayList<>(pool);
             fresh.removeAll(used);                                                                  // two big rooms of a floor never hold the same foe
-            Encounters.Variant v = Encounters.pick(fresh.isEmpty() ? pool : fresh, rnd);
+            Encounters.Variant v = Encounters.pick(fresh.isEmpty() ? pool : fresh, hard(), rnd);
             c.foe = v == null ? null : v.id();
             if (v != null) used.add(v.id());
             if (c.kind == RoomKind.MINIBOSS && v == null) {
@@ -1047,7 +1064,7 @@ public final class Delve {
             foeIn(p, c, 0.75, 0);
             return;
         }
-        MemoryData.Trial trial = MemoryData.trial(tier, rnd);
+        MemoryData.Trial trial = trial();
         UUID id = trial == null ? null : MemoryRealm.spawn(level, c.center, new MemoryData.Trial(trial.boss(), Math.max(1, trial.health() * 0.5), trial.damage()), unquiet);
         Entity e = id == null ? null : level.getEntity(id);
         if (!(e instanceof Mob m)) {
@@ -1119,7 +1136,7 @@ public final class Delve {
                 return;
             }
         }
-        if (theme.boss() != null && !MinotaurBout.ID.equals(theme.boss())) {
+        if (theme.boss() != null && !MinotaurBout.ID.equals(theme.boss()) && Encounters.tier(theme.boss()) < (hard() ? 5 : 4)) {
             EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(theme.boss());
             Entity e = type == null ? null : type.create(level);
             if (e instanceof Mob m) {
@@ -1134,7 +1151,7 @@ public final class Delve {
             }
         }
         if (id == null) {
-            MemoryData.Trial trial = MemoryData.trial(tier, rnd);
+            MemoryData.Trial trial = trial();
             id = trial == null ? null : MemoryRealm.spawn(level, c.center, trial, unquiet);
         }
         if (id == null) {
