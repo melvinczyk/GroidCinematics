@@ -105,3 +105,8 @@ through the rim (it was a 1.5-block wall), the subway car's roof is reached by a
 seep's pump-house roof by a fallen coping block, drum racks stocked in order instead of at random. Acid counts as a fluid in the walk model.
 
 Studied: Alex's Caves' toxic ruins 0-11 (cut and from above), WDA scorched mines and mining system.
+
+## Expansion (0.169.0), `tools/make_toxic_expanse.py`
+
+Large rooms, landmarks, ports from the reference mods and a second boss arena (`boss_arena_b`, a variant of the boss room): the audit, the roster and the
+ports are in [EXPANSION.md](EXPANSION.md).

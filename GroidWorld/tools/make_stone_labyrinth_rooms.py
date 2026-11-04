@@ -717,11 +717,11 @@ def spiral_tower(v=0):
     R.flight(4, 9, "east", fy, 5, width=3)
     R.platform(8, 9, 11, 11, 5, top=SL.deck, rail=False)
     R.flight(9, 8, "north", 5, 9, width=3)
-    R.platform(9, 1, 11, 4, 9, top=SL.deck, rail=False)
-    R.flight(8, 3, "west", 9, 13, width=3)
-    R.platform(1, 1, 4, 3, 13, top=SL.deck, rail=False)
+    R.balcony(9, 1, 11, 4, 9, deck=SL.deck, rail=False, posts=0)          # the upper landings hang open over the store (solid, the top one walled off
+    R.flight(8, 3, "west", 9, 13, width=3)                                 # the way onto the first flight: the walk check found it in 2026-11)
+    R.balcony(1, 1, 4, 3, 13, deck=SL.deck, rail=False, posts=0)
     R.flight(3, 4, "south", 13, 17, width=3)
-    R.platform(1, 8, 3, 11, 17, top=SL.deck, rail=False)
+    R.balcony(1, 8, 3, 11, 17, deck=SL.deck, rail=False, posts=0)
     # the beacon cell
     R.set(2, 18, 9, "lantern", hanging="true"); R.set(1, 18, 10, "chest", facing="east")
     R.set(2, 17, 10, "chiseled_stone_bricks"); R.set(3, 18, 10, "candle", candles=3, lit="true")

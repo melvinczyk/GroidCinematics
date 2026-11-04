@@ -88,3 +88,8 @@ Wired into `themes.json` as theme `stone_labyrinth` (17 rooms): start `gate_hall
 
 Great Nave (35x16x31, a big fight), Labyrinth Well (15x36x15, vertical, coiled core), Spike Trenches (trap: three spiked trenches, bridges, arrow
 dispensers) and Catacomb Maze (27x9x27: two rings of winding walls round a dais). Each has a `_b` variant.
+
+## Expansion (0.169.0), `tools/make_stone_expanse.py`
+
+Large rooms, landmarks, ports from the reference mods and a second boss arena (`boss_arena_b`, a variant of the boss room): the audit, the roster and the
+ports are in [EXPANSION.md](EXPANSION.md).

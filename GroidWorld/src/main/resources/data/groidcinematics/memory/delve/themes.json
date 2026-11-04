@@ -1203,7 +1203,10 @@
           "id": "meltdown",
           "template": "groidcinematics:toxic/delve/boss_arena",
           "weight": 0,
-          "max": 0
+          "max": 0,
+          "variants": [
+            "groidcinematics:toxic/delve/boss_arena_b"
+          ]
         },
         {
           "id": "grand_hall",
@@ -1526,6 +1529,143 @@
           "kinds": [
             "passage"
           ]
+        },
+        {
+          "id": "research_atrium",
+          "template": "groidcinematics:toxic/delve/research_atrium",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "containment_vault",
+          "template": "groidcinematics:toxic/delve/containment_vault",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "toxic_reservoir",
+          "template": "groidcinematics:toxic/delve/toxic_reservoir",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "processing_plant",
+          "template": "groidcinematics:toxic/delve/processing_plant",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "contaminated_dig",
+          "template": "groidcinematics:toxic/delve/contaminated_dig",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "quarantine_ward",
+          "template": "groidcinematics:toxic/delve/quarantine_ward",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "deep_bunker",
+          "template": "groidcinematics:toxic/delve/deep_bunker",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "treasure"
+          ]
+        },
+        {
+          "id": "observation_post",
+          "template": "groidcinematics:toxic/delve/observation_post",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "treasure"
+          ]
+        },
+        {
+          "id": "sample_store",
+          "template": "groidcinematics:toxic/delve/sample_store",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "curse"
+          ]
+        },
+        {
+          "id": "split_ward",
+          "template": "groidcinematics:toxic/delve/split_ward",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "infirmary",
+          "template": "groidcinematics:toxic/delve/infirmary",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "cell_wing",
+          "template": "groidcinematics:toxic/delve/cell_wing",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "shaft_junction",
+          "template": "groidcinematics:toxic/delve/shaft_junction",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "shaft_bend",
+          "template": "groidcinematics:toxic/delve/shaft_bend",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
         }
       ],
       "families": [
@@ -1593,7 +1733,10 @@
           "id": "royal_burial",
           "template": "groidcinematics:tomb/delve/boss_arena",
           "weight": 0,
-          "max": 0
+          "max": 0,
+          "variants": [
+            "groidcinematics:tomb/delve/boss_arena_b"
+          ]
         },
         {
           "id": "grand_hall",
@@ -1923,6 +2066,141 @@
           "max": 1,
           "kinds": [
             "combat"
+          ]
+        },
+        {
+          "id": "street_of_tombs",
+          "template": "groidcinematics:tomb/delve/street_of_tombs",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "kings_crypt",
+          "template": "groidcinematics:tomb/delve/kings_crypt",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "mortuary_temple",
+          "template": "groidcinematics:tomb/delve/mortuary_temple",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "treasure_vault",
+          "template": "groidcinematics:tomb/delve/treasure_vault",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "combat"
+          ]
+        },
+        {
+          "id": "deep_shaft",
+          "template": "groidcinematics:tomb/delve/deep_shaft",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "catacombs",
+          "template": "groidcinematics:tomb/delve/catacombs",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "sunken_courts",
+          "template": "groidcinematics:tomb/delve/sunken_courts",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "buried_halls",
+          "template": "groidcinematics:tomb/delve/buried_halls",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "sand_ziggurat",
+          "template": "groidcinematics:tomb/delve/sand_ziggurat",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "desert_well",
+          "template": "groidcinematics:tomb/delve/desert_well",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "pillared_gallery",
+          "template": "groidcinematics:tomb/delve/pillared_gallery",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "narrow_stair",
+          "template": "groidcinematics:tomb/delve/narrow_stair",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "priests_quarters",
+          "template": "groidcinematics:tomb/delve/priests_quarters",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "boon"
+          ]
+        },
+        {
+          "id": "serdab",
+          "template": "groidcinematics:tomb/delve/serdab",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "curse"
           ]
         }
       ],
@@ -2671,7 +2949,10 @@
           "id": "frozen_chapel",
           "template": "groidcinematics:frozen/delve/boss_arena",
           "weight": 0,
-          "max": 0
+          "max": 0,
+          "variants": [
+            "groidcinematics:frozen/delve/boss_arena_b"
+          ]
         },
         {
           "id": "grand_hall",
@@ -2974,6 +3255,125 @@
             "combat",
             "ambush"
           ]
+        },
+        {
+          "id": "glacier_heart",
+          "template": "groidcinematics:frozen/delve/glacier_heart",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "ice_rampart",
+          "template": "groidcinematics:frozen/delve/ice_rampart",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "crevasse_bridges",
+          "template": "groidcinematics:frozen/delve/crevasse_bridges",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "frozen_temple",
+          "template": "groidcinematics:frozen/delve/frozen_temple",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "treasure"
+          ]
+        },
+        {
+          "id": "frozen_falls",
+          "template": "groidcinematics:frozen/delve/frozen_falls",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "buried_hamlet",
+          "template": "groidcinematics:frozen/delve/buried_hamlet",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "frost_colonnade",
+          "template": "groidcinematics:frozen/delve/frost_colonnade",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "glacial_gorge",
+          "template": "groidcinematics:frozen/delve/glacial_gorge",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "ice_vaults",
+          "template": "groidcinematics:frozen/delve/ice_vaults",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "long_ice_hall",
+          "template": "groidcinematics:frozen/delve/long_ice_hall",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "hunters_lodge",
+          "template": "groidcinematics:frozen/delve/hunters_lodge",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "treasure"
+          ]
+        },
+        {
+          "id": "oubliette",
+          "template": "groidcinematics:frozen/delve/oubliette",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "curse",
+            "boon"
+          ]
         }
       ],
       "families": [
@@ -3066,7 +3466,10 @@
           "id": "duality_throne",
           "template": "groidcinematics:stone_labyrinth/delve/boss_arena",
           "weight": 0,
-          "max": 0
+          "max": 0,
+          "variants": [
+            "groidcinematics:stone_labyrinth/delve/boss_arena_b"
+          ]
         },
         {
           "id": "grand_hall",
@@ -3328,6 +3731,122 @@
             "combat",
             "rest"
           ]
+        },
+        {
+          "id": "great_maze",
+          "template": "groidcinematics:stone_labyrinth/delve/great_maze",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "colossus_hall",
+          "template": "groidcinematics:stone_labyrinth/delve/colossus_hall",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "cistern",
+          "template": "groidcinematics:stone_labyrinth/delve/cistern",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "barbican",
+          "template": "groidcinematics:stone_labyrinth/delve/barbican",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "grand_stair",
+          "template": "groidcinematics:stone_labyrinth/delve/grand_stair",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "four_ways",
+          "template": "groidcinematics:stone_labyrinth/delve/four_ways",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "overgrown_court",
+          "template": "groidcinematics:stone_labyrinth/delve/overgrown_court",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "deep_well",
+          "template": "groidcinematics:stone_labyrinth/delve/deep_well",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "long_gallery",
+          "template": "groidcinematics:stone_labyrinth/delve/long_gallery",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "drowned_cloister",
+          "template": "groidcinematics:stone_labyrinth/delve/drowned_cloister",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "sealed_archive",
+          "template": "groidcinematics:stone_labyrinth/delve/sealed_archive",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "boon"
+          ]
+        },
+        {
+          "id": "warders_post",
+          "template": "groidcinematics:stone_labyrinth/delve/warders_post",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "curse"
+          ]
         }
       ],
       "families": [
@@ -3426,7 +3945,10 @@
           "id": "magnet_foundry",
           "template": "groidcinematics:magnetic/delve/boss_arena",
           "weight": 0,
-          "max": 0
+          "max": 0,
+          "variants": [
+            "groidcinematics:magnetic/delve/boss_arena_b"
+          ]
         },
         {
           "id": "grand_hall",
@@ -3629,6 +4151,132 @@
           "max": 2,
           "kinds": [
             "passage"
+          ]
+        },
+        {
+          "id": "field_hollow",
+          "template": "groidcinematics:magnetic/delve/field_hollow",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "lodestone_geode",
+          "template": "groidcinematics:magnetic/delve/lodestone_geode",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "elite",
+            "combat"
+          ]
+        },
+        {
+          "id": "iron_arches",
+          "template": "groidcinematics:magnetic/delve/iron_arches",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "coil_works",
+          "template": "groidcinematics:magnetic/delve/coil_works",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "ore_lift",
+          "template": "groidcinematics:magnetic/delve/ore_lift",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "gear_crossing",
+          "template": "groidcinematics:magnetic/delve/gear_crossing",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "winding_crossing",
+          "template": "groidcinematics:magnetic/delve/winding_crossing",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "ambush"
+          ]
+        },
+        {
+          "id": "nest_heart",
+          "template": "groidcinematics:magnetic/delve/nest_heart",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite"
+          ]
+        },
+        {
+          "id": "spindle_tower",
+          "template": "groidcinematics:magnetic/delve/spindle_tower",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "engine_bridge",
+          "template": "groidcinematics:magnetic/delve/engine_bridge",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "foundry_crossing",
+          "template": "groidcinematics:magnetic/delve/foundry_crossing",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "combat"
+          ]
+        },
+        {
+          "id": "compass_chamber",
+          "template": "groidcinematics:magnetic/delve/compass_chamber",
+          "weight": 5,
+          "max": 1,
+          "kinds": [
+            "rest",
+            "boon"
+          ]
+        },
+        {
+          "id": "ore_pocket",
+          "template": "groidcinematics:magnetic/delve/ore_pocket",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "treasure",
+            "curse"
           ]
         }
       ],

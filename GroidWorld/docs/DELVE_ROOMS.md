@@ -74,6 +74,11 @@ change stay byte-identical.
 block, its jigsaws as doorways, the source's gameplay taken out, flush steps for its hops; `tools/make_ported_rooms.py` finishes each by hand
 and checks it. docs/delve/REFERENCES.md ("Round 6") has the libraries surveyed, the rules and the rooms made.
 
+## The 2026-11 expansion
+
+docs/delve/EXPANSION.md: 65 rooms over Frozen, Stone Labyrinth, Tomb, Magnetic and Toxic (the Toxic Caves now a research facility), about half
+of them 40-55 across; `tools/delve_big.py` (parts for big rooms) and `tools/delve_port.py` (porting a reference mod's room, stamping its set pieces).
+
 ## Decoration and shared parts
 
 `tools/delve_decor.py` dresses rooms with small props: sacks, urns, jars, goblets, hourglasses, skull piles, candles, candle holders, wall sconces,
@@ -153,5 +158,6 @@ Each set's boss room is drawn on its own in `tools/make_boss_arenas.py` (`<set>/
 the floor, every flight flush (`tools/stair_check.py` finds nothing): Copper's Heart Engine (round foundry, a crucible island in a lava moat under grate, a gallery 13 up with a
 bank of furnaces), Frozen's chapel (a cross-shaped nave, galleries down every arm), Stone Labyrinth's Throne of Duality (round, light west and dark east, two thrones), Magnetic's
 foundry (eight-sided, field-line rings, four coil towers), Tomb's Royal Burial (a three-tier ziggurat in a square colonnade), Toxic's Meltdown (a web of catwalks over a sump of acid).
-Archaion keeps its own arena and Asterion fights in the Minotaur's (MinotaurBout). Elite fights get a `grand_hall` (45 across, `tools/make_grand_rooms.py`). Not yet played through
+Archaion keeps its own arena and Asterion fights in the Minotaur's (MinotaurBout). Frozen, Stone Labyrinth, Tomb, Magnetic and Toxic each have a second arena,
+`boss_arena_b` (same box and doorway, a variant of the boss room: docs/delve/EXPANSION.md). Elite fights get a `grand_hall` (45 across, `tools/make_grand_rooms.py`). Not yet played through
 in a real floor-3 run.
