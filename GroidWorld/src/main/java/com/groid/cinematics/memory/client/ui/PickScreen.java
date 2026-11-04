@@ -182,8 +182,8 @@ public class PickScreen extends Screen {
             default -> EDGE;
         };
         panel(g, Math.round(width / k), Math.round(height / k), X, Y, W, H, edge);
-        boolean withIcon = look.equals("event") && m.cards().get(0).tags().size() > 1;
-        if (withIcon) item(g, icon(m.cards().get(0).tags().get(1)), X + 6, Y + 5, 20);
+        boolean withIcon = look.equals("event") && m.cards().get(0).tags().size() > 2;
+        if (withIcon) draw(g, m.cards().get(0).tags().get(2), X + 6, Y + 5, 20);
         text(g, cut(m.title().toUpperCase(java.util.Locale.ROOT), (int) W - 60), withIcon ? X + 30 : X + 6, withIcon ? Y + 11 : Y + 6, look.equals("curio") ? BLUE : look.equals("event") ? 0xE0C080 : look.equals("choice") ? RED : HOT, 1);
         if (!look.equals("choice")) amount(g, DelveItems.fragment(5), String.valueOf(m.wallet()), X + W - 6, withIcon ? Y + 11 : Y + 6, SPARK);
         for (int i = 0; i < m.cards().size(); i++) {
@@ -262,11 +262,11 @@ public class PickScreen extends Screen {
             text(g, c.name(), x + 6, y + 9, hov ? ASH : DIM, 1);
             return;
         }
-        item(g, c.icon(), x + 4, y + 5, 16);
+        draw(g, c.tags().get(0), x + 4, y + 5, 16);
         text(g, c.name(), x + 24, y + 9, can ? c.color() : FAINT, 1);
         float gx = x + 84;
         text(g, ">", gx, y + 9, FAINT, 1);
-        if (!c.tags().isEmpty()) item(g, icon(c.tags().get(0)), gx + 10, y + 5, 16);
+        draw(g, c.tags().get(1), gx + 10, y + 5, 16);
         text(g, cut(c.label(), (int) (x1 - gx - 34)), gx + 30, y + 9, can ? GOOD : FAINT, 1);
     }
 
@@ -280,7 +280,7 @@ public class PickScreen extends Screen {
         hits.add(new Hit(x, y, x + w, y + h, () -> take(i)));
         fill(g, x, y, x + w, y + h, hov || on ? PLATE_HI : PLATE, 1);
         frame(g, x, y, w, h, 1, on ? GOLD : hov ? RED : SEAM, 1);
-        item(g, c.icon(), x + w / 2 - 12, y + 5, 24);
+        draw(g, c.tags().isEmpty() ? "" : c.tags().get(0), x + w / 2 - 12, y + 5, 24);
         textC(g, cut(c.name(), (int) w - 4), x + w / 2, y + 33, HOT, 1);
         float ty = y + 46;
         for (FormattedCharSequence l : font.split(Component.literal(c.text()), (int) w - 4)) {

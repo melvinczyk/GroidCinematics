@@ -29,7 +29,7 @@ import static com.groid.cinematics.memory.client.ui.DelveUi.*;
 public class RemembranceScreen extends Screen {
     private static final float W = 300, H = 196;
     private static final String[] TABS = {"Unlocks", "Goals", "Found", "Runs"};
-    private static final String[] TAB_ICONS = {"aether:victory_medal", "deep_aether:medal_of_honor", "alexscaves:cave_codex", "alexscaves:cave_map"};
+    private static final String[] TAB_ICONS = {"point", "golden_key2", "paper", "stick3"};
     private static int tab;
     private static String selected = "";
 
@@ -86,7 +86,7 @@ public class RemembranceScreen extends Screen {
             float w = font.width(TABS[i]) + 18;
             boolean on = tab == i, hov = over(tx, Y + 18, tx + w, Y + 32);
             fill(g, tx, Y + 18, tx + w, Y + 32, on || hov ? PLATE_HI : PLATE, 1);
-            item(g, icon(TAB_ICONS[i]), tx + 2, Y + 20, 10);
+            draw(g, TAB_ICONS[i], tx + 2, Y + 20, 10);
             text(g, TABS[i], tx + 14, Y + 21, on ? HOT : DIM, 1);
             int t = i;
             click(tx, Y + 18, tx + w, Y + 32, () -> {
@@ -132,7 +132,7 @@ public class RemembranceScreen extends Screen {
                 boolean hov = over(x, y, x + 20, y + 20), sel = o == chosen;
                 fill(g, x, y, x + 20, y + 20, state == 2 ? 0x1E3320 : state == 1 ? PLATE_HI : PLATE, 1);
                 frame(g, x, y, 20, 20, 1, sel || hov ? GOLD : state == 2 ? GOOD : state == 1 ? EDGE : SEAM, 1);
-                item(g, icon(o.get("icon").getAsString()), x + 2, y + 2, 16);
+                draw(g, o.get("icon").getAsString(), x + 2, y + 2, 16);
                 if (state == 0) fill(g, x + 1, y + 1, x + 19, y + 19, 0x000000, .6f);
                 if (hov) chosen = o;
                 String id = o.get("id").getAsString();
@@ -145,7 +145,7 @@ public class RemembranceScreen extends Screen {
         if (chosen == null) return;
         float dx = X + W - 94;
         fill(g, dx, top, X + W - 6, Y + H - 6, PLATE, 1);
-        item(g, icon(chosen.get("icon").getAsString()), dx + 32, top + 4, 24);
+        draw(g, chosen.get("icon").getAsString(), dx + 32, top + 4, 24);
         float ty = top + 31;
         for (FormattedCharSequence l : font.split(Component.literal(chosen.get("name").getAsString()), 84)) {
             g.drawString(font, l, Math.round(dx + 44 - font.width(l) / 2f), Math.round(ty), 0xFF000000 | HOT, true);
@@ -190,7 +190,7 @@ public class RemembranceScreen extends Screen {
             boolean is = o.get("done").getAsBoolean();
             int have = o.get("have").getAsInt(), at = o.get("at").getAsInt();
             fill(g, X + 6, y, X + W - 6, y + 23, is ? 0x1E3320 : PLATE, 1);
-            item(g, icon(o.get("icon").getAsString()), X + 9, y + 3, 16);
+            draw(g, o.get("icon").getAsString(), X + 9, y + 3, 16);
             text(g, cut(o.get("name").getAsString(), (int) W - 90), X + 30, y + 3, is ? GOOD : HOT, 1);
             fill(g, X + 30, y + 15, X + W - 54, y + 19, PLATE_HI, 1);
             fill(g, X + 30, y + 15, X + 30 + (W - 84) * have / Math.max(1, at), y + 19, is ? GOOD : EMBER, 1);
@@ -211,8 +211,8 @@ public class RemembranceScreen extends Screen {
             boolean seen = !o.get("name").getAsString().equals("???"), hov = over(x, y, x + 20, y + 20);
             fill(g, x, y, x + 20, y + 20, hov ? PLATE_HI : PLATE, 1);
             frame(g, x, y, 20, 20, 1, seen ? rarity(o.get("rarity").getAsString()) : SEAM, seen ? .8f : 1);
-            item(g, icon(o.get("icon").getAsString()), x + 2, y + 2, 16);
-            if (!seen) fill(g, x + 1, y + 1, x + 19, y + 19, 0x000000, .75f);
+            if (seen) draw(g, o.get("icon").getAsString(), x + 2, y + 2, 16);
+            else textC(g, "?", x + 10, y + 6, FAINT, 1);
             if (hov) tip = seen ? o.get("name").getAsString() + "\n" + o.get("desc").getAsString() : "Not found yet";
         }
     }

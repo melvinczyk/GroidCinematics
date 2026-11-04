@@ -393,7 +393,13 @@ public final class Delve {
             o.addProperty("family", "Reaction");
             o.addProperty("rarity", "epic");
             o.addProperty("desc", seen ? reactionText(name) : "");
-            o.addProperty("icon", "fdbosses:fire_and_ice_core");
+            o.addProperty("icon", switch (name) {
+                case "Shatter" -> "ice_key2";
+                case "Overload" -> "fire_key2";
+                case "Stasis" -> "reforge_blue_small1";
+                case "Fester" -> "reforge_green_small1";
+                default -> "reforge_red_big3";
+            });
             cx.add(o);
         }
         v.add("codex", cx);
@@ -460,10 +466,9 @@ public final class Delve {
         List<CineNetwork.PickCard> cards = new ArrayList<>();
         for (Events.Option o : ev.options()) {
             boolean can = affords(p, o), leave = o.text().isEmpty();
-            List<String> tags = leave ? List.of() : List.of(o.icon(), ev.icon());
-            cards.add(new CineNetwork.PickCard("event", costIcon(o), leave ? o.label() : price(o), costColor(o), 1, leave ? "" : o.text(), "", tags, can ? "" : "x"));
+            List<String> tags = leave ? List.of() : List.of(costIcon(o), o.icon(), ev.icon());
+            cards.add(new CineNetwork.PickCard("event", ItemStack.EMPTY, leave ? o.label() : price(o), costColor(o), 1, leave ? "" : o.text(), "", tags, can ? "" : "x"));
         }
-        if (!cards.get(0).tags().isEmpty()) cards.set(0, new CineNetwork.PickCard("event", cards.get(0).icon(), cards.get(0).name(), cards.get(0).color(), 1, cards.get(0).label(), "", List.of(ev.options().get(0).icon(), ev.icon()), cards.get(0).note()));
         openPick(p, ev.title(), cards, 0, -1, i -> {
             if (i < 0 || i >= ev.options().size()) return false;
             Events.Option o = ev.options().get(i);
@@ -492,24 +497,18 @@ public final class Delve {
         return s.isEmpty() ? "Free" : String.join(", ", s);
     }
 
-    private static ItemStack costIcon(Events.Option o) {
+    private static String costIcon(Events.Option o) {
         for (String k : o.cost().keySet()) return switch (k) {
-            case "fragments" -> DelveItems.fragment(5);
-            case "health" -> icon("cataclysm:blood_clot");
-            case "heart" -> icon("alexsmobs:soul_heart");
-            default -> DelveItems.rune("curse");
+            case "fragments" -> "reforge_orange_big1";
+            case "health" -> "cataclysm:blood_clot";
+            case "heart" -> "reforge_red_small1";
+            default -> "arkane_domains:curse_of_the_pharaoh";
         };
-        return icon("groidcinematics:rune_blank");
+        return "rune_normal1";
     }
 
     private static int costColor(Events.Option o) {
         return o.cost().containsKey("fragments") ? 0xFFC850 : o.cost().isEmpty() ? 0x8FE08F : 0xE06F5F;
-    }
-
-    /** The item {@code id}, the blank rune when its mod is not installed. */
-    private static ItemStack icon(String id) {
-        ItemStack s = Classes.stack(id);
-        return s.isEmpty() ? DelveItems.rune("blank") : s;
     }
 
     private boolean affords(ServerPlayer p, Events.Option o) {
@@ -608,7 +607,7 @@ public final class Delve {
             remembrance(p);
             return false;
         });
-        ped(entranceGroup, spots.get(1), Component.literal("Class").withStyle(net.minecraft.ChatFormatting.AQUA), icon("aether:zanite_sword"), () -> {
+        ped(entranceGroup, spots.get(1), Component.literal("Class").withStyle(net.minecraft.ChatFormatting.AQUA), DelveItems.key(theme.id()), () -> {
             if (floorNo > 0 || clearedHere > 0) {
                 say(p, "Too late to change class.", true);
                 return false;
@@ -623,8 +622,9 @@ public final class Delve {
         else gift.run();
     }
 
-    private static CineNetwork.PickCard plain(String name, String label, String text, String note, boolean on, ItemStack icon) {
-        return new CineNetwork.PickCard("choice", icon, name, on ? 0xFFD24A : 0xE0C080, on ? 3 : 1, label, text, List.of(), note);
+    /** A card of the column look; {@code icon}: one of the delve's own icons. */
+    private static CineNetwork.PickCard plain(String name, String label, String text, String note, boolean on, String icon) {
+        return new CineNetwork.PickCard("choice", ItemStack.EMPTY, name, on ? 0xFFD24A : 0xE0C080, on ? 3 : 1, label, text, List.of(icon), note);
     }
 
     /** A pick of any length on a screen that holds three cards: two and a "More" when they do not fit. {@code act} gets the index into {@code all}; its answer settles the pick. */
@@ -637,7 +637,7 @@ public final class Delve {
         List<CineNetwork.PickCard> cards = new ArrayList<>();
         for (int i = 0; i < 2 && first + i < all.size(); i++) cards.add(all.get(first + i));
         int shown = cards.size();
-        cards.add(plain("More", "", (page % pages + 1) + "/" + pages, "", false, icon("alexscaves:cave_book")));
+        cards.add(plain("More", "", (page % pages + 1) + "/" + pages, "", false, "stick2"));
         openPick(p, title, cards, 0, skip, i -> {
             if (i == -1) return act.test(-1);
             if (i < 0 || i >= cards.size()) return false;
@@ -657,7 +657,7 @@ public final class Delve {
             return;
         }
         List<CineNetwork.PickCard> cards = new ArrayList<>();
-        for (Classes.Cls c : open) cards.add(plain(c.name(), "", c.desc(), "", c == build.cls, Classes.stack(c.items().get(0))));
+        for (Classes.Cls c : open) cards.add(plain(c.name(), "", c.desc(), "", c == build.cls, c.icon()));
         pagedPick(p, "Class", cards, -1, 0, i -> {
             if (i < 0 || i >= open.size()) return false;
             Classes.Cls c = open.get(i);
@@ -680,8 +680,8 @@ public final class Delve {
             return;
         }
         List<CineNetwork.PickCard> cards = new ArrayList<>();
-        cards.add(plain("None", "", "", "", build.oath == null, icon("alexscaves:cave_book")));
-        for (Oaths.Oath o : open) cards.add(plain(o.name(), "", o.gain(), o.cost(), o == build.oath, icon(o.icon())));
+        cards.add(plain("None", "", "", "", build.oath == null, "sticks"));
+        for (Oaths.Oath o : open) cards.add(plain(o.name(), "", o.gain(), o.cost(), o == build.oath, o.icon()));
         pagedPick(p, "Optional trade-off", cards, -1, 0, i -> {
             if (i < 0 || i >= cards.size()) return false;
             build.oath = i == 0 ? null : open.get(i - 1);

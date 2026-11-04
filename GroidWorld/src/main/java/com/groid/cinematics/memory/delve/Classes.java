@@ -24,7 +24,7 @@ import java.util.Map;
  * {@code class_<id>}.
  */
 public final class Classes {
-    public record Cls(String id, String name, String lean, String desc, Map<String, String> armour, List<String> items, Boon passive) {
+    public record Cls(String id, String name, String lean, String desc, Map<String, String> armour, List<String> items, Boon passive, String icon) {
         /** The Remembrance unlock that opens this class ("" for the Warrior). */
         public String unlock() {
             return id.equals(WARRIOR) ? "" : "class_" + id;
@@ -55,7 +55,7 @@ public final class Classes {
                     boon.addProperty("desc", o.get("desc").getAsString());
                     boon.add("fx", o.get("fx"));
                     all.add(new Cls(o.get("id").getAsString(), o.get("name").getAsString(), o.get("lean").getAsString(), o.get("desc").getAsString(), armour, items,
-                            DelveData.boonOf(boon)));
+                            DelveData.boonOf(boon), o.get("icon").getAsString()));
                 }
             } catch (Exception e) {
                 GroidCinematics.LOG.error("[delve] cannot read classes.json", e);

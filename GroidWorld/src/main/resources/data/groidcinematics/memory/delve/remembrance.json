@@ -7,7 +7,7 @@
    "path": "Coin",
    "cost": 30,
    "desc": "Start with 20 Fragments",
-   "icon": "libraryferret:gold_coins_jtl"
+   "icon": "reforge_yellow_big1"
   },
   {
    "id": "cartographer",
@@ -15,7 +15,7 @@
    "path": "Boons",
    "cost": 40,
    "desc": "Long route always offered",
-   "icon": "alexscaves:cave_map"
+   "icon": "scroll1"
   },
   {
    "id": "first_gift",
@@ -23,7 +23,7 @@
    "path": "Start",
    "cost": 60,
    "desc": "Start with a boon",
-   "icon": "aether:bronze_dungeon_key"
+   "icon": "mail"
   },
   {
    "id": "second_wind",
@@ -40,7 +40,7 @@
    "cost": 90,
    "needs": "old_coin",
    "desc": "Start with 40 more",
-   "icon": "aquamirae:treasure_pouch"
+   "icon": "golden_ring"
   },
   {
    "id": "legend",
@@ -48,7 +48,7 @@
    "path": "Legend",
    "cost": 100,
    "desc": "Legendary boons appear",
-   "icon": "aether:victory_medal"
+   "icon": "mythic_key1"
   },
   {
    "id": "keen_draft",
@@ -66,7 +66,7 @@
    "cost": 140,
    "needs": "second_wind",
    "desc": "Rests give a shield",
-   "icon": "ancient_forgemastery:elixir_of_vitality"
+   "icon": "wood"
   },
   {
    "id": "favour",
@@ -75,7 +75,7 @@
    "cost": 150,
    "needs": "purse",
    "desc": "1 free reroll a floor",
-   "icon": "oddaccessories:loaded_dice"
+   "icon": "normal_ring"
   },
   {
    "id": "armoury_key",
@@ -84,7 +84,7 @@
    "cost": 160,
    "needs": "first_gift",
    "desc": "Start with a gear pick",
-   "icon": "block_factorys_bosses:ancient_trial_key"
+   "icon": "iron_key1"
   },
   {
    "id": "codex",
@@ -93,7 +93,7 @@
    "cost": 200,
    "needs": "keen_draft",
    "desc": "Two-family boons appear",
-   "icon": "alexscaves:cave_codex"
+   "icon": "letter_stack"
   },
   {
    "id": "fallen",
@@ -110,7 +110,7 @@
    "path": "Class",
    "cost": 70,
    "desc": "Bow, 5th hit bursts, faster",
-   "icon": "aether:phoenix_bow"
+   "icon": "twisted_wood"
   },
   {
    "id": "class_berserker",
@@ -118,7 +118,7 @@
    "path": "Class",
    "cost": 90,
    "desc": "Axe, +30% when low, life steal",
-   "icon": "aether:valkyrie_axe"
+   "icon": "stump"
   },
   {
    "id": "class_duelist",
@@ -126,7 +126,7 @@
    "path": "Class",
    "cost": 110,
    "desc": "Crits often, crits give Speed",
-   "icon": "aether:vampire_blade"
+   "icon": "lapis_ring"
   },
   {
    "id": "class_pyromancer",
@@ -134,7 +134,7 @@
    "path": "Class",
    "cost": 130,
    "desc": "Hits burn, kills explode",
-   "icon": "aether:flaming_sword"
+   "icon": "fire_ring"
   },
   {
    "id": "class_bulwark",
@@ -142,7 +142,7 @@
    "path": "Class",
    "cost": 150,
    "desc": "Heavy armor, kills shield, slow",
-   "icon": "legendary_monsters:spiky_shield"
+   "icon": "stone_bricks"
   },
   {
    "id": "relic_lore",
@@ -150,7 +150,7 @@
    "path": "Start",
    "cost": 130,
    "desc": "More rare boons",
-   "icon": "apotheosis:scrap_tome"
+   "icon": "paper_stack"
   },
   {
    "id": "oath_steel",
@@ -158,7 +158,7 @@
    "path": "Trade",
    "cost": 120,
    "desc": "+20% damage, no shop heal",
-   "icon": "ancient_aether:valkyrum_sword"
+   "icon": "stone_fragments"
   },
   {
    "id": "oath_collector",
@@ -166,7 +166,7 @@
    "path": "Trade",
    "cost": 150,
    "desc": "Relic rooms, fewer boon cards",
-   "icon": "aether:chest_mimic"
+   "icon": "copper_ring"
   },
   {
    "id": "oath_pathfinder",
@@ -174,7 +174,7 @@
    "path": "Trade",
    "cost": 120,
    "desc": "+30% Fragments, -10% health",
-   "icon": "netherman:altar_compass_00"
+   "icon": "torn_scroll"
   },
   {
    "id": "oath_ash",
@@ -182,7 +182,7 @@
    "path": "Trade",
    "cost": 160,
    "desc": "Kills heal, no regen",
-   "icon": "cataclysm:burning_ashes"
+   "icon": "fire_key1"
   },
   {
    "id": "oath_tempest",
@@ -190,7 +190,7 @@
    "path": "Trade",
    "cost": 180,
    "desc": "+25% attack speed, take +15%",
-   "icon": "aether:golden_feather"
+   "icon": "reforge_blue_big3"
   }
  ]
 }

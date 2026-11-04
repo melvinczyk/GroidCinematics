@@ -15,7 +15,7 @@
     }
    ],
    "no_shop_heal": true,
-   "icon": "ancient_aether:valkyrum_sword",
+   "icon": "stone_fragments",
    "gain": "+20% damage"
   },
   {
@@ -26,7 +26,7 @@
    "fx": [],
    "draft": 2,
    "relics": true,
-   "icon": "aether:chest_mimic",
+   "icon": "copper_ring",
    "gain": "Relic rooms"
   },
   {
@@ -47,7 +47,7 @@
     }
    ],
    "nemesis": true,
-   "icon": "netherman:altar_compass_00",
+   "icon": "torn_scroll",
    "gain": "+30% Fragments"
   },
   {
@@ -64,7 +64,7 @@
      "v": 2
     }
    ],
-   "icon": "cataclysm:burning_ashes",
+   "icon": "fire_key1",
    "gain": "Kills heal"
   },
   {
@@ -84,7 +84,7 @@
      "v": 0.15
     }
    ],
-   "icon": "aether:golden_feather",
+   "icon": "reforge_blue_big3",
    "gain": "+25% attack speed"
   }
  ]

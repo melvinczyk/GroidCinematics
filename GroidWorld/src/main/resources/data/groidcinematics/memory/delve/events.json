@@ -9,7 +9,7 @@
     {
      "label": "Small bet",
      "text": "50%: +50",
-     "icon": "groidcinematics:fragment_cluster",
+     "icon": "reforge_orange_big2",
      "cost": {
       "fragments": 20
      },
@@ -24,7 +24,7 @@
     {
      "label": "Big bet",
      "text": "40%: gear, +30",
-     "icon": "aether:zanite_sword",
+     "icon": "iron_key2",
      "cost": {
       "fragments": 45
      },
@@ -49,12 +49,12 @@
   {
    "id": "idol",
    "title": "A Hungry Idol",
-   "icon": "alexscaves:totem_of_possession",
+   "icon": "stone_piece",
    "options": [
     {
      "label": "Feed a heart",
      "text": "2 rare boons",
-     "icon": "groidcinematics:rune_blank",
+     "icon": "rune_normal1",
      "cost": {
       "heart": 1
      },
@@ -70,7 +70,7 @@
     {
      "label": "Feed coin",
      "text": "1 boon",
-     "icon": "groidcinematics:rune_blank",
+     "icon": "rune_normal1",
      "cost": {
       "fragments": 30
      },
@@ -90,12 +90,12 @@
   {
    "id": "blood_fountain",
    "title": "Blood Fountain",
-   "icon": "biomesoplenty:blood_bucket",
+   "icon": "water_ring",
    "options": [
     {
      "label": "Drink",
      "text": "1 rare boon",
-     "icon": "groidcinematics:rune_blank",
+     "icon": "rune_normal1",
      "cost": {
       "health": 0.2
      },
@@ -108,7 +108,7 @@
     {
      "label": "Wash",
      "text": "Heal 50%",
-     "icon": "ancient_forgemastery:elixir_of_vitality",
+     "icon": "reforge_green_big1",
      "cost": {
       "fragments": 15
      },
@@ -128,12 +128,12 @@
   {
    "id": "relic_cache",
    "title": "Sealed Cache",
-   "icon": "netherman:maze_key",
+   "icon": "letter",
    "options": [
     {
      "label": "Break it",
      "text": "1 relic",
-     "icon": "artifacts:crystal_heart",
+     "icon": "emerald_ring",
      "cost": {
       "curse": 1
      },
@@ -146,7 +146,7 @@
     {
      "label": "Pay",
      "text": "1 relic",
-     "icon": "artifacts:crystal_heart",
+     "icon": "emerald_ring",
      "cost": {
       "fragments": 50
      },
@@ -166,12 +166,12 @@
   {
    "id": "mimic_chest",
    "title": "A Breathing Chest",
-   "icon": "aether:chest_mimic",
+   "icon": "woods2",
    "options": [
     {
      "label": "Open it",
      "text": "50%: gear, relic / -35% health",
-     "icon": "artifacts:crystal_heart",
+     "icon": "emerald_ring",
      "chance": 0.5,
      "gain": [
       {

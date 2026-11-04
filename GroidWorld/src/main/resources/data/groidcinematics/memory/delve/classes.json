@@ -26,7 +26,8 @@
      "op": "add",
      "v": 4.0
     }
-   ]
+   ],
+   "icon": "iron_ring"
   },
   {
    "id": "ranger",
@@ -58,7 +59,8 @@
      "op": "multiply_base",
      "v": 0.08
     }
-   ]
+   ],
+   "icon": "twisted_wood"
   },
   {
    "id": "berserker",
@@ -83,7 +85,8 @@
      "t": "lifesteal",
      "v": 0.03
     }
-   ]
+   ],
+   "icon": "stump"
   },
   {
    "id": "duelist",
@@ -115,7 +118,8 @@
      "amp": 0,
      "chance": 1
     }
-   ]
+   ],
+   "icon": "lapis_ring"
   },
   {
    "id": "pyromancer",
@@ -150,7 +154,8 @@
      "amp": 0,
      "chance": 1
     }
-   ]
+   ],
+   "icon": "fire_ring"
   },
   {
    "id": "bulwark",
@@ -183,7 +188,8 @@
      "op": "multiply_base",
      "v": -0.1
     }
-   ]
+   ],
+   "icon": "stone_bricks"
   }
  ]
 }

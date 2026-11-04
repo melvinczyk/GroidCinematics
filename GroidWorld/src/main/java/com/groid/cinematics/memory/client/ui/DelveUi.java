@@ -21,6 +21,23 @@ final class DelveUi {
         return new ItemStack(ForgeRegistries.ITEMS.getValue(r));
     }
 
+    /**
+     * An icon named in data: a bare name is one of the delve's own textures (textures/gui/delve/, the Hungry packs), always there; {@code mod:item} is an item.
+     */
+    static void draw(GuiGraphics g, String id, float x, float y, float size) {
+        if (id == null || id.isEmpty()) return;
+        if (id.indexOf(':') >= 0) {
+            item(g, icon(id), x, y, size);
+            return;
+        }
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(size / 16f, size / 16f, 1);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        g.blit(new ResourceLocation("groidcinematics", "textures/gui/delve/" + id + ".png"), 0, 0, 0, 0, 16, 16, 16, 16);
+        g.pose().popPose();
+    }
+
     /** A stack sent as its saved tag ({@code ItemStack.save}), empty if it will not read. */
     static ItemStack parse(String snbt) {
         try {

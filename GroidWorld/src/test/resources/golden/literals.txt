@@ -1263,7 +1263,7 @@
 1	.part
 4	.passive
 1	.pdb
-130	.png
+131	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1648,7 +1648,7 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
-32	?
+33	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 6	???
@@ -2574,7 +2574,7 @@
 1	Feelings
 1	Feet
 1	Fell the horse, then the knight. The knight is pale too. Same rules: hit from the side, break the brand, never stand still.
-3	Fester
+4	Fester
 1	Fetching
 1	Fetching 
 1	Fetching.
@@ -4477,7 +4477,7 @@
 1	Over 
 1	Overall scale on a host's size, on top of armySizeMultiplier: 1 = the old 100-250 soldiers a host marched with, 0.35 = about a third of that (default).
 1	Overhead trace of his body drawn around the crosshair, which stands
-4	Overload
+5	Overload
 1	Overrun/duplicate attribute
 2	Overworld
 1	Ow. Back. Don't ask what happened.
@@ -4870,7 +4870,7 @@
 1	Shader define
 1	Shall we go somewhere? Anywhere. I'm not picky. I'm a light.
 2	Shardfall
-4	Shatter
+5	Shatter
 1	She's done.
 1	She's fading.
 1	She's not our enemy. She's owed something.
@@ -5004,7 +5004,7 @@
 1	Standings
 2	Starfall Chain
 1	Start with my name: 'wisp, ...'. Plain sentences work.
-4	Stasis
+5	Stasis
 2	State
 1	Statistically? No.
 3	StatueScale
@@ -6967,8 +6967,6 @@
 1	aerwhale
 1	aether
 1	aether2
-1	aether:victory_medal
-1	aether:zanite_sword
 1	aether_king
 1	affectsTerrain
 1	affirmative
@@ -7038,9 +7036,6 @@
 1	alerts
 24	alexscaves
 1	alexscaves:acid
-2	alexscaves:cave_book
-1	alexscaves:cave_codex
-1	alexscaves:cave_map
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:fissile_core|minecraft:magma_cream
 1	alexscaves:large_nuclear_explosion
@@ -7076,7 +7071,6 @@
 1	alexscaves:tremorzilla_stomp_attack
 1	alexscaves:tremorzilla_tail_attack
 1	alexsmobs
-1	alexsmobs:soul_heart
 2	alexsmobs:void_worm
 5	alive
 1	alive 
@@ -7374,6 +7368,7 @@
 1	arena 
 1	arena_pillar_break
 1	arent
+1	arkane_domains:curse_of_the_pharaoh
 1	arm or
 2	arm1
 1	arm2
@@ -8014,7 +8009,7 @@
 7	blade
 3	blade_draw
 9	blades
-3	blank
+2	blank
 9	blast
 1	blast_protection
 1	blazing_edict
@@ -9076,7 +9071,7 @@
 7	curios
 1	curios replace feet 0 @s with cataclysm:sturdy_boots
 1	curios replace hands 0 @s with cataclysm:blazing_grips
-7	curse
+6	curse
 1	curse_power
 1	cursed
 1	cursed_clears
@@ -9246,7 +9241,6 @@
 1	deed_here_slay
 10	deeds
 3	deep
-3	deep_aether:medal_of_honor
 2	deep_crack
 2	deep_hold
 2	deep_no
@@ -10019,7 +10013,7 @@
 1	etch
 1	evasion
 2	even
-9	event
+8	event
 3	events
 2	ever
 1	everlasting
@@ -10258,7 +10252,6 @@
 2	favour
 4	favourite
 1	favours
-1	fdbosses:fire_and_ice_core
 3	fear
 1	feat_what
 8	feather
@@ -10353,6 +10346,7 @@
 3	fire_cracks_backwards
 3	fire_cracks_combo
 5	fire_fly
+1	fire_key2
 1	fire_protection
 2	fire_wave
 6	fireball
@@ -10805,6 +10799,7 @@
 3	golden_apple
 1	golden_axe
 1	golden_hoe
+2	golden_key2
 1	golden_pickaxe
 1	golden_shovel
 1	golden_sword
@@ -11234,7 +11229,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-239	groidcinematics
+240	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -11324,7 +11319,6 @@
 1	groidcinematics:pale_soul_rider_knight
 1	groidcinematics:penitent
 2	groidcinematics:rune_
-1	groidcinematics:rune_blank
 1	groidcinematics:scroll_binder
 1	groidcinematics:seeping
 1	groidcinematics:seraph
@@ -12141,8 +12135,9 @@
 2	iam
 4	ice
 1	ice_cream
+1	ice_key2
 1	icecream
-14	icon
+15	icon
 50	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
@@ -14649,6 +14644,7 @@
 2	palmr
 1	panorama_
 1	pants
+1	paper
 2	papon
 2	papons
 1	paradox
@@ -14846,7 +14842,7 @@
 11	plz
 1	pog
 1	poggers
-4	point
+5	point
 1	point that out
 1	pointed_dripstone
 1	pointer
@@ -15160,6 +15156,11 @@
 1	reference swing played 
 2	refill
 1	refill my
+1	reforge_blue_small1
+1	reforge_green_small1
+1	reforge_orange_big1
+1	reforge_red_big3
+1	reforge_red_small1
 2	reform
 2	refrooms
 4	refund
@@ -15513,6 +15514,7 @@
 1	rune
 3	rune_
 2	rune_blank
+1	rune_normal1
 5	rune_wall
 1	runed
 1	runefused_gem
@@ -15933,6 +15935,7 @@
 1	slash_prepare
 12	slash_start
 3	slash_timer
+1	slate
 4	slated
 4	slay
 5	slb.aw.abyss
@@ -16372,6 +16375,9 @@
 1	sth
 1	stick
 1	stick around
+1	stick2
+1	stick3
+1	sticks
 2	still
 2	stock me up
 27	stomp
@@ -16900,6 +16906,7 @@
 2	textures/fx/white.png
 1	textures/gui/badges/
 1	textures/gui/badges/badge_
+1	textures/gui/delve/
 1	textures/gui/hud_misc.png
 1	textures/gui/icons.png
 1	textures/gui/kaizo_knight_bar.png

@@ -8,7 +8,7 @@
    "stat": "clears",
    "at": 1,
    "echoes": 40,
-   "icon": "aether:ambrosium_shard"
+   "icon": "copper_key1"
   },
   {
    "id": "ten_clears",
@@ -17,7 +17,7 @@
    "stat": "clears",
    "at": 10,
    "echoes": 120,
-   "icon": "aether:zanite_gemstone"
+   "icon": "stone_key1"
   },
   {
    "id": "fifty_clears",
@@ -26,7 +26,7 @@
    "stat": "clears",
    "at": 50,
    "echoes": 400,
-   "icon": "deep_aether:medal_of_honor"
+   "icon": "golden_key1"
   },
   {
    "id": "first_wake",
@@ -35,7 +35,7 @@
    "stat": "wakes",
    "at": 1,
    "echoes": 15,
-   "icon": "alexscaves:cave_book"
+   "icon": "crumpled_paper"
   },
   {
    "id": "hundred_elites",
@@ -44,7 +44,7 @@
    "stat": "elites",
    "at": 100,
    "echoes": 80,
-   "icon": "netherexp:skull_on_a_stick"
+   "icon": "rocks1"
   },
   {
    "id": "first_nemesis",
@@ -53,7 +53,7 @@
    "stat": "nemesis",
    "at": 1,
    "echoes": 50,
-   "icon": "block_factorys_bosses:dragon_skull"
+   "icon": "wood_key1"
   },
   {
    "id": "nemesis_pact3",
@@ -62,7 +62,7 @@
    "stat": "nemesis.pact.3",
    "at": 1,
    "echoes": 100,
-   "icon": "dungeonnowloading:skull_of_chaos"
+   "icon": "ice_key1"
   },
   {
    "id": "reactor",
@@ -81,7 +81,7 @@
    "stat": "bounties",
    "at": 25,
    "echoes": 75,
-   "icon": "block_factorys_bosses:coin_pile"
+   "icon": "diamond_ring"
   },
   {
    "id": "cursed_clear",
@@ -108,7 +108,7 @@
    "stat": "clears.class.warrior",
    "at": 1,
    "echoes": 30,
-   "icon": "aether:zanite_sword"
+   "icon": "iron_ring"
   },
   {
    "id": "clear_ranger",
@@ -117,7 +117,7 @@
    "stat": "clears.class.ranger",
    "at": 1,
    "echoes": 30,
-   "icon": "aether:phoenix_bow"
+   "icon": "twisted_wood"
   },
   {
    "id": "clear_berserker",
@@ -126,7 +126,7 @@
    "stat": "clears.class.berserker",
    "at": 1,
    "echoes": 30,
-   "icon": "aether:valkyrie_axe"
+   "icon": "stump"
   },
   {
    "id": "clear_duelist",
@@ -135,7 +135,7 @@
    "stat": "clears.class.duelist",
    "at": 1,
    "echoes": 30,
-   "icon": "aether:vampire_blade"
+   "icon": "lapis_ring"
   },
   {
    "id": "clear_pyromancer",
@@ -144,7 +144,7 @@
    "stat": "clears.class.pyromancer",
    "at": 1,
    "echoes": 30,
-   "icon": "aether:flaming_sword"
+   "icon": "fire_ring"
   },
   {
    "id": "clear_bulwark",
@@ -153,7 +153,7 @@
    "stat": "clears.class.bulwark",
    "at": 1,
    "echoes": 30,
-   "icon": "legendary_monsters:spiky_shield"
+   "icon": "stone_bricks"
   },
   {
    "id": "pact_3",
@@ -162,7 +162,7 @@
    "stat": "clears.pact.3",
    "at": 1,
    "echoes": 150,
-   "icon": "deep_aether:medal_of_honor"
+   "icon": "slate"
   },
   {
    "id": "pact_6",
@@ -171,7 +171,7 @@
    "stat": "clears.pact.6",
    "at": 1,
    "echoes": 300,
-   "icon": "deep_aether:medal_of_honor"
+   "icon": "stick1"
   },
   {
    "id": "pact_10",
@@ -180,7 +180,7 @@
    "stat": "clears.pact.10",
    "at": 1,
    "echoes": 500,
-   "icon": "deep_aether:medal_of_honor"
+   "icon": "stone_brick1"
   },
   {
    "id": "theme_archaion",
@@ -189,7 +189,7 @@
    "stat": "clears.theme.archaion",
    "at": 1,
    "echoes": 25,
-   "icon": "alexscaves:cave_map"
+   "icon": "groidcinematics:reinforced_deepslate_bricks"
   },
   {
    "id": "theme_asterion",
@@ -198,7 +198,7 @@
    "stat": "clears.theme.asterion",
    "at": 1,
    "echoes": 25,
-   "icon": "alexscaves:cave_map"
+   "icon": "groidcinematics:asterion_ancient_bricks"
   },
   {
    "id": "theme_toxic",
@@ -207,7 +207,7 @@
    "stat": "clears.theme.toxic",
    "at": 1,
    "echoes": 25,
-   "icon": "alexscaves:cave_map"
+   "icon": "alexscaves:waste_drum"
   },
   {
    "id": "theme_tomb",
@@ -216,7 +216,7 @@
    "stat": "clears.theme.tomb",
    "at": 1,
    "echoes": 25,
-   "icon": "alexscaves:cave_map"
+   "icon": "cataclysm:cursed_tombstone"
   },
   {
    "id": "theme_copper",
@@ -225,7 +225,7 @@
    "stat": "clears.theme.copper",
    "at": 1,
    "echoes": 25,
-   "icon": "alexscaves:cave_map"
+   "icon": "minecraft:copper_block"
   },
   {
    "id": "theme_frozen",
@@ -234,7 +234,7 @@
    "stat": "clears.theme.frozen",
    "at": 1,
    "echoes": 25,
-   "icon": "alexscaves:cave_map"
+   "icon": "minecraft:packed_ice"
   },
   {
    "id": "theme_stone_labyrinth",
@@ -243,7 +243,7 @@
    "stat": "clears.theme.stone_labyrinth",
    "at": 1,
    "echoes": 25,
-   "icon": "alexscaves:cave_map"
+   "icon": "minecraft:mossy_stone_bricks"
   },
   {
    "id": "theme_magnetic",
@@ -252,7 +252,7 @@
    "stat": "clears.theme.magnetic",
    "at": 1,
    "echoes": 25,
-   "icon": "alexscaves:cave_map"
+   "icon": "alexscaves:scarlet_magnet"
   }
  ]
 }

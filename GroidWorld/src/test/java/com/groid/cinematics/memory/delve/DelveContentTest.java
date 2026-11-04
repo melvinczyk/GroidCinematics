@@ -44,4 +44,27 @@ class DelveContentTest {
             assertTrue(free, e.id() + ": a player must always be able to walk away");
         }
     }
+
+    /** Each thing has its own icon, and none is a near twin of another (two sizes of one gem, a pair of one key): a class's unlock and goal may share the class's. */
+    @Test
+    void iconsAreNotRepeated() {
+        java.util.Map<String, String> seen = new java.util.HashMap<>();
+        java.util.Set<String> classes = new HashSet<>();
+        for (Classes.Cls c : Classes.all()) {
+            check(seen, c.icon(), "class " + c.id());
+            classes.add(c.icon());
+        }
+        for (Oaths.Oath o : Oaths.all()) check(seen, o.icon(), "trade-off " + o.id());
+        for (Remembrance.Unlock u : Remembrance.unlocks()) if (!classes.contains(u.icon()) && !u.id().startsWith("oath_")) check(seen, u.icon(), "unlock " + u.id());
+        for (Deeds.Deed d : Deeds.all()) if (!classes.contains(d.icon())) check(seen, d.icon(), "goal " + d.id());
+        for (Events.Event e : Events.all()) check(seen, e.icon(), "event " + e.id());
+    }
+
+    private static void check(java.util.Map<String, String> seen, String icon, String who) {
+        assertFalse(icon.isEmpty(), who + " has no icon");
+        assertFalse(icon.contains("rune"), who + ": a rune means a boon, and the colours look alike at this size");
+        String stem = icon.replaceAll("_?(small|big)?[0-9]*$", "");
+        String was = seen.put(stem, who);
+        assertTrue(was == null, who + " looks like " + was + " (" + icon + ")");
+    }
 }

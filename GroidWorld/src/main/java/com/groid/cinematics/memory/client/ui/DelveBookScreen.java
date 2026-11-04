@@ -154,7 +154,7 @@ public class DelveBookScreen extends Screen {
             text(g, "+" + v.get("echoes").getAsInt(), X + 36, y + 1, POINTS, 1);
             String next = s("next");
             if (!next.isEmpty()) {
-                item(g, icon("deep_aether:medal_of_honor"), X + 78, y - 3, 16);
+                draw(g, "slate", X + 78, y - 3, 16);
                 text(g, cut(next, (int) W - 104), X + 98, y + 1, HOT, 1);
             }
             y += 16;
@@ -172,7 +172,7 @@ public class DelveBookScreen extends Screen {
         }
         JsonArray deeds = v.getAsJsonArray("deeds");
         for (int i = 0; i < Math.min(3, deeds.size()); i++) {
-            item(g, icon("deep_aether:medal_of_honor"), X + 16, y - 1, 10);
+            draw(g, "golden_key2", X + 16, y - 1, 10);
             text(g, cut(deeds.get(i).getAsString(), (int) W - 40), X + 30, y, BLUE, 1);
             y += 12;
         }
