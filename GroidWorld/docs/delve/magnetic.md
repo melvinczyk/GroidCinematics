@@ -88,7 +88,7 @@ Wired into `themes.json` as theme `magnetic` (20 rooms): start `works_gate`, gua
 - Build the planned rooms, render each, fix.
 - Ports: none so far.
 
-## Expansion (0.168.0), `tools/make_magnetic_expanse.py`
+## Expansion (0.169.0), `tools/make_magnetic_expanse.py`
 
 Large rooms, landmarks, ports from the reference mods and a second boss arena (`boss_arena_b`, a variant of the boss room): the audit, the roster and the
 ports are in [EXPANSION.md](EXPANSION.md).

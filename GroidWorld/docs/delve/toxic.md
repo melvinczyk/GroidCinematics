@@ -106,7 +106,7 @@ seep's pump-house roof by a fallen coping block, drum racks stocked in order ins
 
 Studied: Alex's Caves' toxic ruins 0-11 (cut and from above), WDA scorched mines and mining system.
 
-## Expansion (0.168.0), `tools/make_toxic_expanse.py`
+## Expansion (0.169.0), `tools/make_toxic_expanse.py`
 
 Large rooms, landmarks, ports from the reference mods and a second boss arena (`boss_arena_b`, a variant of the boss room): the audit, the roster and the
 ports are in [EXPANSION.md](EXPANSION.md).
