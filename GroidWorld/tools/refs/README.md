@@ -1,0 +1,15 @@
+# Reference pieces
+
+Structure pieces copied from the reference dungeon mods, read by `tools/port_reference.py` and `tools/make_ported_rooms.py` (and, for
+`trials/`, `tools/make_copper_trials.py`). Used with the owner's permission in a private mod (2026-11-04). Only the pieces a port reads are
+here, under their names inside the jar; never run anything from a jar.
+
+| folder | mod | jar | inside the jar |
+|---|---|---|---|
+| `wda/` | When Dungeons Arise 2.1.58 | `DungeonsArise-1.20.x-2.1.58-release.jar` | `data/dungeons_arise/structures/foundry/`, `scorched_mines/`, `plague_asylum/` |
+| `de/` | Dungeons Enhanced 5.4.3 | `dungeons_enhanced-1.20.1-5.4.3.jar` | `data/dungeons_enhanced/structures/<folder>/<name>.nbt` as `<folder>__<name>.nbt` |
+| `epic/` | Epic Structures: Dungeons 1.2.5 | `epic-structures-dungeons-1.2.5.jar` | `data/epic/structure/epic_dungeon/rooms/room<N>` as `room<N>`; `ice_dungeon/large_ice_rooms/large_ice_room<N>` as `ice_room<N>`; `.../medium_ice_rooms/` as `medium_ice_room<N>`; `sand_dungeon/large_sand_rooms/large_sand_room<N>` as `sand_room<N>`; `.../medium_sand_rooms/` as `medium_sand_room<N>`; `plains_dungeon/medium_plains_rooms/medium_plains_room<N>` as `plains_room<N>` |
+| `trials/` | Trials (Jusey1, MIT) | `Trials-Final.jar` | `data/trials/structures/` (see `trials/README.md`) |
+
+The jars are in the test instance (`~/curseforge/minecraft/Instances/Test modpack/mods/`). `docs/delve/REFERENCES.md` lists every mod's
+structure library and what each piece is good for.

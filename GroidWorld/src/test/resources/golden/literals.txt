@@ -1,8 +1,8 @@
-637	
+639	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-712	 
+713	 
 16	  
 4	   
 1	    
@@ -63,7 +63,7 @@
 1	 %s scale %s at %s;
 1	 %s=(%.1f %.1f %.1f)
 2	 '
-28	 (
+29	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
@@ -324,6 +324,7 @@
 1	 cannot be viewed right now
 1	 cataclysm:altar_of_abyss
 1	 cataclysm:boss_respawner[lit=true]{EntityType:\\"cataclysm:maledictus\\"}
+1	 cells) as 
 1	 changed, 
 1	 chat, 
 1	 chest
@@ -387,6 +388,7 @@
 1	 first
 1	 foe
 1	 foes
+1	 foes, state 
 1	 following us, or are we following 
 1	 for a bit.
 1	 for a while. Pace yourself.
@@ -433,7 +435,7 @@
 2	 hp .*
 1	 hp, 
 1	 hunger.
-5	 in 
+6	 in 
 1	 in (?:the )?nether$
 1	 in (?:the )?overworld$
 1	 in all).
@@ -485,7 +487,7 @@
 1	 left 
 1	 left at the worst. I aged a decade.
 1	 left over
-1	 left.
+2	 left.
 1	 lines in all)
 1	 link: 
 1	 list 
@@ -735,6 +737,7 @@
 1	 with effects to change
 2	 within 
 1	 won't last. Swap it, or mend it.
+1	 won. Claim the spoils, or fight on.
 2	 would not load
 1	 would sort that out.
 1	 x
@@ -1025,7 +1028,7 @@
 11	+
 1	+-*/^
 14	,
-87	, 
+88	, 
 1	, Paladin third (untouched) 
 2	, about 
 1	, above you
@@ -1066,6 +1069,7 @@
 1	, one of 
 1	, or 
 1	, or its ground is not loaded.
+1	, pedestals 
 1	, radius 
 1	, read while talking
 1	, read while they were still talking
@@ -1130,8 +1134,8 @@
 1	-14.5 -60 0.5
 2	-48
 1	-8
-162	.
-7	. 
+163	.
+6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
 1	. Chat listening: 
@@ -1261,7 +1265,7 @@
 1	.walk
 1	.wav
 1	.zip
-26	/
+30	/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Nether Attributes.zip
@@ -1536,7 +1540,7 @@
 1	9sweep_mad
 1	9x5
 23	:
-32	: 
+35	: 
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1626,7 +1630,7 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
-29	?
+31	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 2	???
@@ -1721,6 +1725,7 @@
 1	A miner, lost below
 1	A minute left on your stuff. It's %s. Go!
 1	A mount! I'd join you but I have nothing to sit with.
+1	A nest breaks. 
 1	A noble Builder warrior was dragged back up by a curse that wasn't his.
 1	A pillager outpost
 1	A player killed by Helvar's soul-drinking is entered in his ledger: a clone of them (their gear, stats and weapon) is sent after them, and called into his battles, until it is cut down.
@@ -1912,6 +1917,7 @@
 1	Applies per phase: phase 1 drains the bar to 1, then he is healed to full
 1	Applies to ON_BITE and ANY_DAMAGE; INTERVAL uses its own timer.
 1	Applies to every wave regardless of its element - the element only decides
+1	Arena trial
 2	Arm1
 2	Arm2
 4	Armor & weapons
@@ -2037,6 +2043,7 @@
 1	Blend
 1	Blend attachment 0..7
 1	Blend color
+1	Blink
 2	BlockEntityTag
 2	BlockState
 1	Blocks above the terrain he tries to stay. He can still dip below it
@@ -2106,6 +2113,7 @@
 2	COME ON 
 1	COMET
 1	CURE
+1	Calls more foes.
 1	Calm things: 
 1	Camera shake during charges, lasers and the phase 2 eruption.
 1	Camera shake strength multiplier.
@@ -2113,6 +2121,7 @@
 1	Can't complain. I'm a light; the bar is low.
 1	Cancelled all 
 1	Cancelled. No more timers.
+1	Cannot be hurt while another foe stands near it.
 1	Cannot list the rooms of 
 1	Cannot load model collider 
 1	Caps a boss that is not listed yet. Type part of a mob's name or id and pick it from the list that opens under the box (every mob in the pack is searchable), then press Add. It starts at 1000 per hit and 1000 per second, and shows up below to change. No jar change is needed.
@@ -2128,6 +2137,7 @@
 1	Carter
 1	Catch anything? Besides my attention.
 3	Cause
+1	Champion hunt
 1	Chance a far-out chest also holds an orb of its dimension's tier.
 1	Chance an Apotheosis boss of Mythic rarity drops its dimension's orb (killed by a player).
 1	Chance an orb opens a Delve (a floor-by-floor dungeon run); the rest is split between the Labyrinth and a boss room by labyrinthChance. Needs at least one Delve room set with its mods loaded.
@@ -2143,6 +2153,7 @@
 1	Choose a boon
 1	Choose the way down.
 5	Cinematics
+1	Claim\\n
 1	Clean. Mostly. Don't make a habit of it.
 1	Cleaned you up. You're welcome.
 1	Cleaning you up. Brace.
@@ -2368,6 +2379,7 @@
 1	Downloading the Whisper bindings (5 MB)...
 1	Downloading the sentence model (34 MB)...
 1	Downloading the speech library (26 MB)...
+1	Drags you to it.
 1	Draw the rifts he opens during phase 2 lunges.
 1	Draws every body part twice, so turn it off if the fight runs badly.
 1	Dropping it. Not literally. Well, a bit literally.
@@ -2408,7 +2420,7 @@
 1	EffectBlock
 1	Eight blocks there for every one in the Nether.
 1	Elder guardian. Gone. My glow stopped shaking. A little.
-4	Elite
+2	Elite
 1	Elite 
 1	Elite Boss
 1	Ember
@@ -2504,6 +2516,7 @@
 1	Fetching.
 1	Fight
 1	Fight Abandoned
+1	Fight on\\n
 1	Fight time
 1	Fight you? I can't hurt anything. It's a limitation. And a relief.
 1	Fills in the command; press enter to clear the whole list
@@ -2955,7 +2968,7 @@
 1	GroidWispTreatHintAt
 1	GroidWispTreatOwedW
 1	GroidWispVoiceDebug
-3	Guardian
+1	Guardian
 1	Guardian 
 5	H
 1	H#L-
@@ -3256,6 +3269,7 @@
 1	How's {you}?
 3	Hp
 2	Humans.
+1	Hunt
 1	Hurt, and still here. That's the hard part.
 1	Hurt. And I'm good at holding it. It's the glow, it traps heat.
 2	HurtByTimestamp
@@ -3601,6 +3615,7 @@
 1	JUNK/
 1	JUNK: click to keep picking it up
 1	Jaden's Nether Expansion is not installed.
+1	Jailer
 18	Jaw
 1	Jump. I've got you.
 1	Jungle. Loud for a place so full of leaves.
@@ -3625,6 +3640,8 @@
 2	Key
 1	Kill count: %d. I try not to look.
 1	Kill him and the host falters.
+1	Kill the marked one; its escort falls with it.
+1	Kill them all.
 1	Kill what holds it and you get it back. Get 100 blocks away and it lifts.
 1	Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
 5	Kills
@@ -3664,6 +3681,7 @@
 5	Leap Cheque Attack (Loop)
 5	Leap Cheque Attack (Start)
 1	Leave them  +
+1	Leaves burning ground behind it.
 1	Leaving. Quietly. Glowing quietly.
 2	Left
 1	Left alone it grows: another banner, a bigger garrison. Past strength three it sends hosts at villages.
@@ -3696,6 +3714,7 @@
 1	Lnet/minecraft/world/entity/player/Player;m_5634_(F)V
 1	Loaded {} laser pattern(s): {}
 1	Loads. Don't count them.
+1	Lobs blasts where you stand.
 1	Locked. A key lies with the elites.
 2	Log
 1	Lone Pilgrims: once Helvar is gone, a single Believer now and then walks past a player toward the nearest altar (needs Cult of Azazel).
@@ -3792,6 +3811,7 @@
 1	Maledictus_Entity
 1	Manners cost nothing. I'd know, I cost nothing either.
 2	Mark 
+1	Marked 
 1	Marked.
 1	Marking a mob rests for 
 1	Material sampler
@@ -3881,10 +3901,12 @@
 1	Mod: 
 2	Mode
 5	Modifiers
+1	Molten
 1	MoonPie_
 1	More than I can name here.
 1	Morning! The night shift is clocking off.
 1	Morning. I kept watch. Well, I hovered.
+1	Mortar
 1	Most Faith Incinerators in the air at once, per dimension.
 1	Most altars in the world at once.
 1	Most beams one Doombeam volley may contain. Extra beams are dropped and logged.
@@ -3967,6 +3989,8 @@
 25	Neck
 25	Neck2
 27	Neck3
+2	Nest 
+1	Nests 
 2	Nether
 1	Nether Attributes.zip
 1	Nether crowd. Keep moving. Never stand still in the Nether.
@@ -4476,6 +4500,7 @@
 1	Prototype or not, it hits hard.
 1	Psi
 2	PullAttackHits
+1	Purge
 1	Purple it is. Royalty, but small.
 1	Purple. Mysterious. Ender-ish, but friendlier.
 1	Pursuer
@@ -4541,7 +4566,7 @@
 1	Renamed from headGlow; an older config reverts to the default.
 1	Render graph dependency cycle
 1	Replaced whisper-jni.jar in {} with 1.6.1, whose Linux libraries do not need libgomp.so.1.
-1	RequiredPlayerRange
+2	RequiredPlayerRange
 1	Reroll  -
 1	Reserved/duplicate resource: 
 1	Resistance to knockback, 0 to 1. 1 is Minecraft's ceiling.
@@ -4587,8 +4612,11 @@
 1	RoaringKnightWasFullSet
 4	Rolling Blunder Attack
 1	Rooms
+1	Rooted!
+1	Roots you where you stand.
 1	Rough one, huh?
 1	Rough. Want to talk about it? I'm a light, I'm a great listener.
+3	Round 
 1	Royal Cleave
 1	Royal Cleave chain
 1	RoyalCleaveChainHandler
@@ -4728,7 +4756,9 @@
 1	She's fading.
 1	She's not our enemy. She's owed something.
 1	Shh! Not so loud. He listens for his name.
+1	Shielding
 1	Shields in front, archers behind. Classic. Go for the banner.
+1	Shields the foes around it.
 1	Shiny! Keep it. No, really. It's yours.
 1	Shiny. I'm shinier, but fine.
 1	Shop
@@ -4818,6 +4848,7 @@
 1	SpawnPotentials
 1	SpawnRange
 3	Spawned
+1	Spawner nest
 1	Spear of Melkor Damage
 1	Spear of Melkor Durability
 1	Spear of Melkor Pillar Cooldown
@@ -4838,6 +4869,8 @@
 1	Spikes are most of the body's rendering cost, and most of a 340 block
 1	Splash
 2	Splat
+1	Splits in two when it dies.
+1	Splitting
 1	Stage 
 5	Stages
 1	Standard-Bearer of Helvar
@@ -4853,6 +4886,7 @@
 3	Stay unwritten.
 1	Steel: Leaping Ruin
 1	Steel: Rending Fissure
+1	Steps through the air to your back.
 1	Still ahead of you, among the 
 1	Still annoyed. Still here. Figure that out.
 1	Still at it. Mind your health, not just theirs.
@@ -4875,11 +4909,12 @@
 1	Strength of the glow around the boss bar. 0 removes the halo and
 1	Strike it while it reads and the scroll tears. Watch its grasp: a danger zone under your feet.
 1	Strike the copy down and you're free: Regeneration and Resistance, and a little XP for whoever did it.
+1	Strike the nests apart; what they made dies with them.
 1	Stroll
 1	Stuck? Ask me about a village, or your bed. I'm good with directions. Sort of.
 1	Sulking. For now.
 3	Summoned 
-3	Summoner
+4	Summoner
 1	Summoner scrolls Helvar's host never drops (Soul Rider's knight, rogue souls, scroll-binders...): the scroll's name without \\"_summoner_scroll\\", e.g. \\"mutant_shulker\\".
 2	SummoningTicks
 1	Summons a banner-bearer keeps raised around it at once (0: it raises none).
@@ -5257,11 +5292,13 @@
 1	The jailer is dead. The Obliterator will be looking for us now.
 1	The labyrinth opens onto its heart. Something vast is coming.
 1	The land is released
+1	The last nest breaks; its brood falls with it.
 1	The light you want isn't on right now.
 1	The lights are out; the dark things glow.
 1	The lock is broken.
 1	The long way round
 1	The lunge itself happens either way.
+1	The marked one falls; its escort falls with it.
 1	The mask is cracking. He split himself to rule better, and it shows.
 1	The memories are all taken. Try again in a moment.
 1	The memories do not stir.
@@ -5421,6 +5458,7 @@
 1	Tremorzilla armor (charred)
 1	Tremorzilla armor (green)
 2	Tremorzilla's spawns
+1	Trial 
 1	Tricks
 1	Triggered skill '
 1	Triggered state 
@@ -5474,6 +5512,7 @@
 1	Up already? I was just getting to the good part of floating.
 1	Up high. Nice view. A lot of wind for something that can't feel it.
 1	Up to level 
+1	Up to three rounds. Claim after any, or fight on for more.
 1	UpperAt
 30	Upperleg
 30	Upperleg2
@@ -5515,6 +5554,7 @@
 1	Voice: 
 1	Void Worm
 1	Volume of the boss soundtrack. Independent of the vanilla Music
+1	Vortex
 1	Vosk
 1	Vosk (small, streaming: much less accurate than Whisper; 
 1	WAKING
@@ -5531,6 +5571,7 @@
 1	Wander somewhere you haven't been. I'll come.
 1	Want me to 
 1	Want your things back? Say 'take me to my grave' and I'll lead the way.
+1	Warding
 1	Warming. I think he's reading your name aloud.
 1	Warn when the server's view distance is too low for him.
 1	Warnings are back on: Helvar's host (heralds, camps, standard-bearers, binders, clerks, drummers), Soul Riders and the Pale Rider, envoys and hounds, the King and the Eye, the Withered Beast, Brand/Wells, clones, MUSTER/CAMP, Warden, and other dangerous events.
@@ -6260,6 +6301,8 @@
 1	[dagon] its own beam
 1	[dagon] move {}
 1	[death] {} (maxHealth {}, armour {}, toughness {}) at {} {} {} {}: {}; blow {}; health before {}; msg '{}' [{}]; killer {}; direct {}; holding {}; attack {}
+1	[delve-fight] 
+1	[delve-fight] nest block at {}: {}
 1	[delve] Apotheosis loot unavailable ({}): gear stays plain
 1	[delve] cannot read curios.json
 1	[delve] cannot read gear.json
@@ -6319,10 +6362,16 @@
 1	[memory-test] delve light: emitters {} ceiling {} above, block light at feet {} sky {}, state {}
 1	[memory-test] delve {} {}
 1	[memory-test] minotaur at {} alive {} target {} hp {} phase {} ticking {} noai {} age {}
+1	[memory-test] nests broken: {}
 1	[memory-test] pick screen open: {}
 1	[memory-test] pick {} taken: screen {}, inventory {} items, {}
+1	[memory-test] staged {}
+1	[memory-test] trial claimed: {} | {}
+1	[memory-test] trial round 2: {}
+1	[memory-test] trial round won: {}
 1	[memory-test] {} a reward was paid (dummy items need Apotheosis, absent from this dev client: {})
 1	[memory-test] {} {}
+1	[memory-test] {} {}: {}
 1	[memory] cannot read {}
 1	[memory] cannot read {}'s journal; kept at {}
 1	[memory] cannot settle {}'s journal
@@ -6853,6 +6902,7 @@
 21	all
 1	all alone
 1	all six orbs are tagged hidden from recipe viewers (JEI, EMI, REI)
+1	all that and a piece of gear
 1	all_bosses
 1	allium
 1	allowTerrainChanges
@@ -7520,7 +7570,7 @@
 1	back_long
 4	back_right_leg
 2	backflip
-1	background
+2	background
 3	backhand
 1	backstory
 1	backup
@@ -7758,7 +7808,7 @@
 1	bigRing
 1	big_aoe
 1	big_laser_hit
-2	billboard
+3	billboard
 2	bin
 15	binder
 1	binding_curse
@@ -8299,7 +8349,7 @@
 1	cave_dweller:spotted
 1	cb3f55d3-645c-4f38-a497-9c13a33db5cf
 1	cease
-2	center
+3	center
 11	centeredbod
 1	cerberus
 1	cfg_1_first.png
@@ -9001,10 +9051,13 @@
 1	delve:mob:
 1	delveChance
 1	delve_%02d.png
+1	delve_elite
 1	delve_hud
 3	delve_key_
 1	delve_rooms
+1	delve_warded
 3	delveboss
+3	delvefight
 3	delvepick
 1	delver
 3	dem
@@ -10006,7 +10059,10 @@
 1	fight in your pack.
 1	fight me
 1	fightResults
+1	fight_%s_%d.png
 1	fight_result
+1	fight_trial_choice.png
+1	fight_trial_round2.png
 1	fighter
 1	fighters
 1	fighting
@@ -10914,6 +10970,7 @@
 5	groidcine.debug
 1	groidcine.delvesteps
 1	groidcine.delvetheme
+2	groidcine.fightlog
 1	groidcine.keeprooms
 1	groidcine.noghost
 1	groidcine.reflit
@@ -11825,7 +11882,7 @@
 4	ice
 1	ice_cream
 1	icecream
-31	id
+32	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -12396,6 +12453,7 @@
 1	lash
 9	last
 1	last death
+1	last nest broken; {} standing before the crumble
 4	lastRollDay
 2	last_of_deepslate
 1	lastofdeepslatemodel
@@ -12418,6 +12476,7 @@
 1	lava_eater
 1	lavender
 3	lead
+1	leader down; {} crumble
 2	lean
 2	lean_in
 2	lean_out
@@ -13388,7 +13447,7 @@
 44	minecraft:soul_fire_flame
 3	minecraft:spark_
 3	minecraft:stray
-1	minecraft:text_display
+2	minecraft:text_display
 1	minecraft:textures/block/magma.png
 4	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
@@ -13863,7 +13922,10 @@
 2	no command understood
 1	no delve
 1	no delve room set is installed
+1	no fight
 1	no fight (phase 
+1	no fight room left
+1	no floor
 1	no friends
 1	no journal is left behind
 1	no living player within 
@@ -16393,7 +16455,7 @@
 1	test
 1	test piece 
 2	test_bonus
-13	text
+14	text
 3	textures/
 1	textures/abyssal/entity/abyssal_corrupter.png
 1	textures/abyssal/gui/boss_bar_background.png
@@ -16637,6 +16699,7 @@
 1	that one
 1	that up
 1	that was impressive
+1	that, Fragments and a rare boon
 1	thats clean
 1	thats cold
 1	thats crazy good
@@ -16672,8 +16735,9 @@
 1	the closed eye
 1	the cold
 1	the day I knew you were my favourite
-3	the delve began
+4	the delve began
 1	the delve is still running or has been won (player in realm or home)
+1	the delve still runs after the staged fights
 1	the detection above misses, for example
 1	the diamond one
 1	the drops
@@ -16714,6 +16778,7 @@
 1	the rite was broken
 1	the ritual begins
 1	the room is empty (all air): refusing to save it
+1	the room's spoils
 1	the same speed as phase 1.
 1	the stuff you brought
 1	the torch burns down (
@@ -17200,7 +17265,7 @@
 1	tropical_fish
 4	trotting_wagons
 1	trouble
-13	true
+14	true
 1	true_ending:music.dragon_defeat
 1	truebody
 1	trunk
@@ -17591,6 +17656,7 @@
 5	wave
 1	wave at me
 1	wave hello
+1	wave {}: {} ({} standing)
 1	wave_level
 1	way
 1	way back
@@ -18629,6 +18695,8 @@
 1	{you} would have done it twice.
 1	{you} would never. {you} says thank you.
 1	{zone}
+1	{} in {} ({} cells, {} entries): {} nests
+1	{} {}
 25	|
 1	|(?:anything|anyone|anybody|something|someone|stuff|things|any) (?:around|nearby|near|close|out there)(?: me| us| here)?
 1	|(?:how )?(?:dangerous|safe) is it

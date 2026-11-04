@@ -70,6 +70,10 @@ lofts its builders reached by a vine or a jump get a ladder) and `auto_markers` 
 plan (heights, unreached floor as symbols) and why. Run the generators from `GroidWorld/`; they write gzip without a timestamp, so rooms that did not
 change stay byte-identical.
 
+**Ported rooms.** `tools/port_reference.py` turns a reference mod's piece (copied into `tools/refs/<mod>/`) into a room of a set: one block for one
+block, its jigsaws as doorways, the source's gameplay taken out, flush steps for its hops; `tools/make_ported_rooms.py` finishes each by hand
+and checks it. docs/delve/REFERENCES.md ("Round 6") has the libraries surveyed, the rules and the rooms made.
+
 ## Decoration and shared parts
 
 `tools/delve_decor.py` dresses rooms with small props: sacks, urns, jars, goblets, hourglasses, skull piles, candles, candle holders, wall sconces,
