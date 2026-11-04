@@ -101,6 +101,21 @@ final class Spawner {
         return m;
     }
 
+    /** A named foe ({@link Encounters.Variant}): made, kept, facing the player at {@code at}; its kit does the rest. Null when its mod is not there. */
+    @Nullable
+    static Mob foe(ServerLevel level, BlockPos at, net.minecraft.resources.ResourceLocation id, ServerPlayer p) {
+        if (!ForgeRegistries.ENTITY_TYPES.containsKey(id)) return null;
+        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(id);
+        Entity e = type == null ? null : type.create(level);
+        if (!(e instanceof Mob m)) return null;
+        m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, (float) Math.toDegrees(Math.atan2(at.getX() - p.getX(), p.getZ() - at.getZ())), 0f);
+        m.addTag(MemoryRealm.TAG);
+        m.addTag(ELITE);
+        m.setPersistenceRequired();
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null, null);
+        return level.addFreshEntity(m) ? m : null;
+    }
+
     private static void mod(Mob m, Attribute a, UUID id, double v, AttributeModifier.Operation op) {
         AttributeInstance in = m.getAttribute(a);
         if (in == null || v == 0) return;

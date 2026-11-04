@@ -6,6 +6,7 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -167,6 +168,8 @@ final class Fight {
     @Nullable private Foe boss;
     private List<BossRule> rules = List.of();
     private int phase, bossGoneFor;
+    /** A variant's own fight (docs/delve/ENCOUNTERS.md): its moves, phases, ward and bar. */
+    @Nullable private BossKit kit;
     boolean struck;
 
     Fight(ServerLevel level, Floor.Chamber c, Goal goal, Theme theme, Director director, int depth, boolean unquiet, RoomKind kind, int delay, RandomSource r, Host host, ServerPlayer p) {
@@ -235,6 +238,45 @@ final class Fight {
         f.foes.put(mob.getUUID(), f.boss);
         f.rules = rules;
         return f;
+    }
+
+    /**
+     * A variant's fight (a miniboss, a guardian, an optional boss, the last boss): the mob already made, its {@link BossKit} on top, {@code strength} its
+     * health share (an optional boss is a little lighter), {@code escort} a share of a fight's budget that comes in with it.
+     */
+    static Fight variant(ServerLevel level, Floor.Chamber c, Theme theme, Director director, int depth, boolean unquiet, RandomSource r, Host host, ServerPlayer p, Mob mob,
+                         Encounters.Variant v, double strength, List<BossRule> rules, double escort) {
+        Fight f = boss(level, c, theme, director, depth, unquiet, r, host, p, mob, rules, 0);
+        f.kit = new BossKit(level, c, mob, v, depth, r, f.kitHost(), p, strength);
+        if (escort > 0) {
+            List<Director.Spawn> first = director.escorts(theme, depth, Director.budget(depth, unquiet) * escort, r);
+            if (!first.isEmpty()) f.waves.add(first);
+            f.start = 30;
+        }
+        return f;
+    }
+
+    private BossKit.Host kitHost() {
+        return new BossKit.Host() {
+            @Override
+            public void adds(int n, BlockPos near) {
+                List<BlockPos> close = new ArrayList<>();
+                for (BlockPos q : c.low) if (q.distSqr(near) <= 64 && q.distSqr(near) >= 9) close.add(q);
+                List<ResourceLocation> own = kit == null ? List.of() : kit.v.adds();
+                for (int i = 0; i < n; i++) {
+                    Director.Spawn s = !own.isEmpty() ? new Director.Spawn(own.get(r.nextInt(own.size())), Theme.Role.MELEE, Director.Variant.NONE, List.of(), false, false, false)
+                            : director.one(theme, depth, 5, r);
+                    if (s == null) continue;
+                    BlockPos at = close.isEmpty() ? near : close.get(r.nextInt(close.size()));
+                    foretell(s, at, t + WARN, From.CALL, -1);
+                }
+            }
+
+            @Override
+            public void say(ServerPlayer p, String s) {
+                host.say(p, s);
+            }
+        };
     }
 
     /** {@code n} open floor spots, well apart and away from the player. */
@@ -324,7 +366,7 @@ final class Fight {
                 yield "Capture " + left + " " + Math.round(best * 100 / RITUAL_CHARGE) + "%";
             }
             case WARD -> (wardFell ? "Defend lost " : "Defend " + wardHp + "% ") + Math.max(0, (endsAt - t + 19) / 20) + "s";
-            case BOSS -> rules.isEmpty() ? "Boss" : rules.get(0).label + " boss";
+            case BOSS -> kit != null ? kit.label() : rules.isEmpty() ? "Boss" : rules.get(0).label + " boss";
         };
     }
 
@@ -366,9 +408,15 @@ final class Fight {
                 }
             }
             case BOSS -> {
+                if (kit != null) kit.tick(p);
                 bossRules(p);
-                if (kind == RoomKind.NEMESIS && (boss == null || !boss.mob.isAlive())) bossGoneFor++;
+                if (kind != RoomKind.BOSS && (boss == null || !boss.mob.isAlive())) bossGoneFor++;
                 else bossGoneFor = 0;
+                if (bossGoneFor == 1) {                                                             // its aid dies with it
+                    incoming.clear();
+                    waves.clear();
+                    for (Foe f : new ArrayList<>(foes.values())) if (f != boss) crumble(f);
+                }
             }
             default -> { }
         }
@@ -384,7 +432,7 @@ final class Fight {
             }
             return Status.DONE;
         }
-        if (goal == Goal.BOSS) return kind == RoomKind.NEMESIS && bossGoneFor >= 40 ? Status.DONE : Status.RUNNING;
+        if (goal == Goal.BOSS) return kind != RoomKind.BOSS && bossGoneFor >= 40 ? Status.DONE : Status.RUNNING;
         if (goal == Goal.HOLD || goal == Goal.WARD) return bossDone && incoming.isEmpty() ? Status.DONE : Status.RUNNING;
         if (!incoming.isEmpty() || !foes.isEmpty() || !waves.isEmpty()) return Status.RUNNING;
         return switch (goal) {
@@ -419,6 +467,7 @@ final class Fight {
 
     /** The fight is over or the floor is going: the room's events put back, the nests gone, the burning ground cold. */
     void end() {
+        if (kit != null) kit.end();
         if (events != null) events.end();
         events = null;
         for (Nest n : nests) {
@@ -961,6 +1010,7 @@ final class Fight {
 
     /** The player struck {@code pos}: true when it is one of this fight's nests (the blow is spent on it). */
     boolean strike(ServerPlayer p, BlockPos pos) {
+        if (kit != null && kit.strike(p, pos)) return true;
         for (int i = 0; i < nests.size(); i++) {
             Nest n = nests.get(i);
             if (!n.pos.equals(pos) || n.hp <= 0) continue;

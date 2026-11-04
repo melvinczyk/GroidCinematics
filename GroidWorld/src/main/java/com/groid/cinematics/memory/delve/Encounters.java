@@ -60,7 +60,8 @@ public final class Encounters {
      */
     public record Phase(float at, String say, List<Move> moves, int every, int adds, boolean ward, boolean hazard, double speed) {}
 
-    public record Variant(String id, String name, String title, ResourceLocation base, Tier tier, String element, @Nullable ResourceLocation skin, double health,
+    /** {@code entity}: what is made: a variant type of ours ({@link VariantTypes}: its own id and skin) or a pack mob as it is, given a kit. */
+    public record Variant(String id, String name, String title, ResourceLocation entity, Tier tier, String element, double health,
                           double damage, double speed, double armor, List<Move> moves, int every, List<Phase> phases, List<ResourceLocation> adds, boolean bar) {}
 
     /** One slot of a squad: {@code min}-{@code max} foes of a role. */
@@ -135,7 +136,7 @@ public final class Encounters {
         if (root.has("variants")) for (JsonElement e : root.getAsJsonArray("variants")) {
             JsonObject o = e.getAsJsonObject();
             if (o.has("requires") && !strings(o.getAsJsonArray("requires")).stream().allMatch(ModList.get()::isLoaded)) continue;
-            ResourceLocation base = new ResourceLocation(o.get("base").getAsString());
+            ResourceLocation base = new ResourceLocation(o.get("entity").getAsString());
             if (!ForgeRegistries.ENTITY_TYPES.containsKey(base)) continue;
             Variant v = variant(o, base);
             variants.put(v.id(), v);
@@ -156,7 +157,7 @@ public final class Encounters {
             if (ForgeRegistries.ENTITY_TYPES.containsKey(id)) adds.add(id);
         }
         return new Variant(o.get("id").getAsString(), o.get("name").getAsString(), str(o, "title", ""), base, Tier.valueOf(str(o, "tier", "miniboss").toUpperCase(Locale.ROOT)),
-                str(o, "element", "plain"), o.has("skin") ? new ResourceLocation(o.get("skin").getAsString()) : null, dbl(o, "health", 1), dbl(o, "damage", 1),
+                str(o, "element", "plain"), dbl(o, "health", 1), dbl(o, "damage", 1),
                 dbl(o, "speed", 1), dbl(o, "armor", 0), moves(o), num(o, "every", 80), phases, adds, !o.has("bar") || o.get("bar").getAsBoolean());
     }
 

@@ -101,7 +101,7 @@ final class BossKit {
     @Nullable private Encounters.Move last;
     private boolean hazard;
 
-    BossKit(ServerLevel level, Floor.Chamber c, Mob mob, Encounters.Variant v, int depth, RandomSource r, Host host, ServerPlayer p) {
+    BossKit(ServerLevel level, Floor.Chamber c, Mob mob, Encounters.Variant v, int depth, RandomSource r, Host host, ServerPlayer p, double strength) {
         this.level = level;
         this.c = c;
         this.mob = mob;
@@ -112,7 +112,7 @@ final class BossKit {
         this.host = host;
         this.every = Math.max(30, v.every());
         known.addAll(v.moves());
-        mod(Attributes.MAX_HEALTH, HP, v.health() - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        mod(Attributes.MAX_HEALTH, HP, v.health() * strength * (1 + depth * 0.03) - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
         mod(Attributes.ATTACK_DAMAGE, DMG, v.damage() - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
         mod(Attributes.MOVEMENT_SPEED, SPEED, v.speed() - 1, AttributeModifier.Operation.MULTIPLY_BASE);
         mod(Attributes.ARMOR, ARMOR, v.armor(), AttributeModifier.Operation.ADDITION);
