@@ -24,11 +24,21 @@ import java.util.Map;
  * {@code class_<id>}.
  */
 public final class Classes {
-    public record Cls(String id, String name, String lean, String desc, Map<String, String> armour, List<String> items, Boon passive, Boon mastery, String icon, String parent, List<String> curios, List<String> evolve) {
+    public record Cls(String id, String name, String lean, String desc, Map<String, String> armour, List<String> items, Boon passive, Boon mastery, String icon, String parent, List<String> curios, List<String> evolve, List<Branch> alts) {
         /** The Remembrance unlock that opens this class ("" for the Warrior). */
         public String unlock() {
             if (!parent.isEmpty()) return "mastery_" + parent + "_2";                // a variant opens with its class's second mastery
             return id.equals(WARRIOR) ? "" : "class_" + id;
+        }
+
+        /** The weapon path {@code i}: 0 is the class's own, then its two alternatives. */
+        public List<String> path(int i) {
+            return i <= 0 || i > alts.size() ? evolve : alts.get(i - 1).evolve();
+        }
+
+        /** How many paths a player with these unlocks may choose from: the class's own, one more, and a third after the class's first trial. */
+        public int paths(java.util.Set<String> owned) {
+            return Math.min(1 + alts.size(), owned.contains("trial_" + base() + "_1") ? 3 : 2);
         }
 
         /** The class whose mastery and clear counts this one earns: itself, or the class it varies. */
@@ -36,6 +46,9 @@ public final class Classes {
             return parent.isEmpty() ? id : parent;
         }
     }
+
+    /** One alternative weapon path: its two forms. */
+    public record Branch(String name, List<String> evolve) {}
 
     public static final String WARRIOR = "warrior";
     private static List<Cls> all;
@@ -47,6 +60,8 @@ public final class Classes {
             all = new ArrayList<>();
             try (var in = Classes.class.getResourceAsStream("/data/groidcinematics/memory/delve/classes.json")) {
                 JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+                Map<String, com.google.gson.JsonArray> branches = new LinkedHashMap<>();
+                for (JsonElement e : root.getAsJsonArray("classes")) if (e.getAsJsonObject().has("branches")) branches.put(e.getAsJsonObject().get("id").getAsString(), e.getAsJsonObject().getAsJsonArray("branches"));
                 for (JsonElement e : root.getAsJsonArray("classes")) {
                     JsonObject o = e.getAsJsonObject();
                     JsonObject kit = o.getAsJsonObject("kit");
@@ -70,8 +85,11 @@ public final class Classes {
                         m.add("fx", o.get("mastery"));
                         mastery = DelveData.boonOf(m);
                     }
+                    List<Branch> alts = new ArrayList<>();
+                    com.google.gson.JsonArray ba = branches.get(o.has("parent") ? o.get("parent").getAsString() : o.get("id").getAsString());
+                    if (ba != null) for (JsonElement b : ba) alts.add(new Branch(b.getAsJsonObject().get("name").getAsString(), strings(b.getAsJsonObject(), "evolve")));
                     all.add(new Cls(o.get("id").getAsString(), o.get("name").getAsString(), o.get("lean").getAsString(), o.get("desc").getAsString(), armour, items,
-                            DelveData.boonOf(boon), mastery, o.get("icon").getAsString(), o.has("parent") ? o.get("parent").getAsString() : "", strings(kit, "curios"), strings(o, "evolve")));
+                            DelveData.boonOf(boon), mastery, o.get("icon").getAsString(), o.has("parent") ? o.get("parent").getAsString() : "", strings(kit, "curios"), strings(o, "evolve"), alts));
                 }
             } catch (Exception e) {
                 GroidCinematics.LOG.error("[delve] cannot read classes.json", e);
@@ -100,6 +118,11 @@ public final class Classes {
 
     /** Clears the run kit and gives {@code c}'s. Only run items are touched: the Journal already holds the player's own. */
     public static void equip(ServerPlayer p, Cls c) {
+        equip(p, c, "");
+    }
+
+    /** As above; {@code sig}: a namespaced item id to carry as the signature weapon instead of the kit's (the armory), "" the kit's. */
+    public static void equip(ServerPlayer p, Cls c, String sig) {
         p.getInventory().clearContent();
         for (Map.Entry<String, String> e : c.armour().entrySet()) {
             ItemStack s = stack(e.getValue());
@@ -114,8 +137,10 @@ public final class Classes {
             p.setItemSlot(slot, s);
         }
         int slot = 0;
+        boolean first = true;
         for (String i : c.items()) {
-            ItemStack s = stack(i);
+            ItemStack s = stack(first && !sig.isEmpty() ? sig : i);
+            first = false;
             if (!s.isEmpty() && slot < 9) p.getInventory().setItem(slot++, s);
         }
         p.getInventory().selected = 0;
@@ -126,21 +151,38 @@ public final class Classes {
         p.inventoryMenu.broadcastChanges();
     }
 
+    /** The default signature weapon's id (no count). */
+    public static String signature(Cls c) {
+        return c.items().isEmpty() ? "" : c.items().get(0).split("\\*")[0];
+    }
+
+    /** Weapons from the armory the player may start with in place of {@code c}'s own: low-tier ones of the same kind, found in earlier runs. */
+    public static List<String> armoryFor(Cls c, java.util.Set<String> armory) {
+        String own = signature(c), kind = GearPool.kindOf(own);
+        List<String> out = new ArrayList<>();
+        for (String id : armory) {
+            int tier = GearPool.tierOf(id);
+            if (!id.equals(own) && tier >= 1 && tier <= 2 && GearPool.kindOf(id).equals(kind) && !stack(id).isEmpty()) out.add(id);
+        }
+        return out;
+    }
+
     /**
-     * A guardian has fallen: the signature weapon becomes its next form (docs/delve/KITS.md), made Apotheosis loot of a rarity that grows with the step. Only if the player still
-     * carries the weapon it replaces. Answers the new stack, or empty.
+     * A guardian has fallen: the signature weapon {@code from} becomes the next form on the chosen path (docs/delve/KITS.md, BRANCHES.md), made Apotheosis loot of a rarity that grows with
+     * the step (a step higher after the class's second trial). Only if the player still carries the weapon it replaces. Answers the new stack, or empty.
      */
-    public static ItemStack evolve(ServerPlayer p, Cls c, int step, net.minecraft.util.RandomSource r) {
-        if (c == null || step >= c.evolve().size() || c.items().isEmpty()) return ItemStack.EMPTY;
-        String from = (step == 0 ? c.items().get(0) : c.evolve().get(step - 1)).split("\\*")[0];
-        ItemStack next = stack(c.evolve().get(step));
+    public static ItemStack evolve(ServerPlayer p, Cls c, int path, int step, String from, boolean boost, net.minecraft.util.RandomSource r) {
+        List<String> forms = c == null ? List.of() : c.path(path);
+        if (step >= forms.size()) return ItemStack.EMPTY;
+        ItemStack next = stack(forms.get(step));
         if (next.isEmpty()) return ItemStack.EMPTY;
         var inv = p.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);
             ResourceLocation id = s.isEmpty() ? null : ForgeRegistries.ITEMS.getKey(s.getItem());
             if (id == null || !id.toString().equals(from)) continue;
-            ItemStack up = GearPool.affix(next, step == 0 ? "rare" : "epic", r);
+            String[] rar = boost ? new String[]{"epic", "mythic"} : new String[]{"rare", "epic"};
+            ItemStack up = GearPool.affix(next, rar[Math.min(step, 1)], r);
             inv.setItem(i, up);
             p.inventoryMenu.broadcastChanges();
             return up;

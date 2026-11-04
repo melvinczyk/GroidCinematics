@@ -90,7 +90,8 @@ public final class Delve {
     private boolean ended;
     // the roguelike layer (docs/delve/ROGUELIKE.md): the Pact, the bank toward the payout, the player's Remembrance
     private int pact;
-    private int evolveStep;
+    private int evolveStep, evolvePath, gearPicks;
+    private String sigItem = "";
     private final Spoils spoils = new Spoils();
     {
         spoils.bonus = () -> build.spoilsMult + Rating.REWARDS * rating();
@@ -192,6 +193,10 @@ public final class Delve {
             for (int i = 0; i <= pact; i++) r.add("clears.pact." + i, 1);
             if (build.curses.size() >= 3) r.add("cursed_clears", 1);
             if (build.curses.size() >= 5) r.add("cursed5_clears", 1);
+            String tc = build.cls == null ? Classes.WARRIOR : build.cls.base();                         // the class trials (docs/delve/BRANCHES.md)
+            if (gearPicks == 0) r.add("trial1." + tc, 1);
+            if (pact >= 3 && build.curses.size() >= 2) r.add("trial2." + tc, 1);
+            if (pact >= 6) r.add("trial3." + tc, 1);
             if (goalsWon.containsAll(List.of("HOLD", "RITUAL", "WARD"))) r.add("all_goals", 1);
         }
     }
@@ -320,7 +325,9 @@ public final class Delve {
         if (cls != null && !Classes.open(mem.owned).contains(cls)) cls = Classes.of(Classes.WARRIOR);
         if (!mem.oath.isEmpty() && mem.owned.contains("oath_" + mem.oath)) build.oath = Oaths.of(mem.oath);
         if (cls != null) {
-            Classes.equip(p, cls);
+            String sig = mem.sig.getOrDefault(cls.id(), "");
+            Classes.equip(p, cls, sig);
+            sigItem = sig.isEmpty() ? Classes.signature(cls) : sig;
             build.cls = cls;
             build.apply(p);
             p.setHealth(p.getMaxHealth());
@@ -665,11 +672,83 @@ public final class Delve {
         });
     }
 
+    /** After a guardian: the first time, a class with more than one weapon path asks which; then the signature weapon takes its next form (docs/delve/BRANCHES.md). */
+    private void evolve(ServerPlayer p, Runnable then) {
+        Classes.Cls cl = build.cls;
+        int step = evolveStep++;
+        if (cl == null) {
+            then.run();
+            return;
+        }
+        if (step == 0 && cl.paths(mem.owned) > 1) {
+            int n = cl.paths(mem.owned);
+            List<CineNetwork.PickCard> cards = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                List<String> forms = cl.path(i);
+                cards.add(plain(Classes.stack(forms.get(0)).getHoverName().getString(), "", "then " + Classes.stack(forms.get(1)).getHoverName().getString(), "", i == 0, forms.get(0)));
+            }
+            pagedPick(p, "Weapon path", cards, -1, 0, i -> {
+                if (i < 0 || i >= n) return false;
+                evolvePath = i;
+                evolveNow(p, cl, step);
+                then.run();
+                return true;
+            });
+            return;
+        }
+        evolveNow(p, cl, step);
+        then.run();
+    }
+
+    private void evolveNow(ServerPlayer p, Classes.Cls cl, int step) {
+        String from = step == 0 ? sigItem : (cl.path(evolvePath).size() > 0 ? cl.path(evolvePath).get(step - 1) : "");
+        ItemStack evolved = Classes.evolve(p, cl, evolvePath, step, from, mem.has("trial_" + cl.base() + "_2"), rnd);
+        if (!evolved.isEmpty()) {
+            discover(p, evolved);
+            say(p, "Your weapon becomes " + evolved.getHoverName().getString() + ".");
+        }
+    }
+
+    /** The armory: every weapon taken in a run is remembered, and may be chosen as a signature next time. */
+    private void discover(ServerPlayer p, ItemStack s) {
+        if (mem == null || s.isEmpty()) return;
+        var key = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem());
+        if (key != null && mem.armory.add(key.toString())) Remembrance.changed(p.server);
+    }
+
+    /** After the class: a signature weapon from the armory, when the player has found others of its kind. */
+    private void prepareSignature(ServerPlayer p) {
+        Classes.Cls c = build.cls == null ? Classes.of(Classes.WARRIOR) : build.cls;
+        List<String> found = Classes.armoryFor(c, mem.armory);
+        if (found.isEmpty()) {
+            prepareOath(p);
+            return;
+        }
+        String own = Classes.signature(c), chosen = mem.sig.getOrDefault(c.id(), "");
+        List<String> ids = new ArrayList<>();
+        ids.add(own);
+        ids.addAll(found);
+        List<CineNetwork.PickCard> cards = new ArrayList<>();
+        for (String id : ids) cards.add(plain(Classes.stack(id).getHoverName().getString(), "", id.equals(own) ? "The class's own" : "From your armory", "", id.equals(chosen.isEmpty() ? own : chosen), id));
+        pagedPick(p, "Signature weapon", cards, -1, 0, i -> {
+            if (i < 0 || i >= ids.size()) return false;
+            String id = ids.get(i);
+            if (id.equals(own)) mem.sig.remove(c.id());
+            else mem.sig.put(c.id(), id);
+            Classes.equip(p, c, id.equals(own) ? "" : id);
+            sigItem = id;
+            build.apply(p);
+            Remembrance.changed(p.server);
+            prepareOath(p);
+            return true;
+        });
+    }
+
     /** The first step of preparing: the class. Then an Oath. */
     private void prepareClass(ServerPlayer p) {
         List<Classes.Cls> open = Classes.open(mem.owned);
         if (open.size() <= 1) {
-            prepareOath(p);
+            prepareSignature(p);
             return;
         }
         List<CineNetwork.PickCard> cards = new ArrayList<>();
@@ -678,13 +757,15 @@ public final class Delve {
             if (i < 0 || i >= open.size()) return false;
             Classes.Cls c = open.get(i);
             if (c != build.cls) {
-                Classes.equip(p, c);
+                String sig = mem.sig.getOrDefault(c.id(), "");
+                Classes.equip(p, c, sig);
+                sigItem = sig.isEmpty() ? Classes.signature(c) : sig;
                 build.cls = c;
                 mem.cls = c.id();
                 build.apply(p);
                 Remembrance.changed(p.server);
             }
-            prepareOath(p);
+            prepareSignature(p);
             return true;
         });
     }
@@ -1165,9 +1246,7 @@ public final class Delve {
         if (c.kind == RoomKind.GUARDIAN) {
             c.cleared = true;
             spoils.guardian();
-            ItemStack evolved = Classes.evolve(p, build.cls, evolveStep++, rnd);
-            if (!evolved.isEmpty()) say(p, "Your weapon becomes " + evolved.getHoverName().getString() + ".");
-            draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.GUARDIAN, () -> routes(p, c)));
+            evolve(p, () -> draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.GUARDIAN, () -> routes(p, c))));
             return;
         }
         clearedHere++;
@@ -1442,6 +1521,8 @@ public final class Delve {
             RunLoot.Card k = cards.get(i);
             ItemStack got = k.stack().copy();
             if (k.curio() ? !CurioPool.equip(p, got) && !p.getInventory().add(got) : !p.getInventory().add(got)) p.drop(got, false);
+            gearPicks++;
+            if (!k.curio()) discover(p, got);
             then.run();
             return true;
         });
@@ -1501,6 +1582,8 @@ public final class Delve {
                 }
                 fragments -= price;
                 if (!p.getInventory().add(s.copy())) p.drop(s.copy(), false);
+                gearPicks++;
+                discover(p, s);
                 level.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 0.8f, 1.1f);
                 say(p, "Bought " + s.getHoverName().getString() + ".");
                 clearOne(self[0]);

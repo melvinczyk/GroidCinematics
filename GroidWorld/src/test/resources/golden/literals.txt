@@ -1,4 +1,4 @@
-692	
+705	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -2658,6 +2658,7 @@
 1	Free
 1	Frenzy
 1	Friends? I have you. And the odd other wisp, when we're near each other. We gossip about our humans.
+1	From your armory
 30	Frontupperleg
 1	Full bar
 1	Full rest\\n
@@ -4901,6 +4902,7 @@
 1	Shrine
 1	Sigil-marked
 1	Sigma
+1	Signature weapon
 1	Silent. On purpose.
 2	Simple Voice Chat isn't installed on this server, so there is nothing to hear.
 1	Simply Swords' entity API was not found
@@ -5392,6 +5394,7 @@
 1	The chance, each night, a Herald is sent to a village near a player (0 turns it off).
 1	The chance, each night, that the Eye opens (0 turns it off; 0.25 is one night in four).
 1	The chance, each night, that the Fetching comes (0 turns it off).
+1	The class's own
 1	The coffers\\nPrise them open: 
 1	The country lay in ruin. The man who once was knight had challenged the hero, but he too was no match.
 1	The cult's HolyHell bodies (needs HolyHell): a veil over each altar held by four Veilkeepers, Zealot packs that drag the land's beasts to the altar, Offering swarms, 
@@ -5752,6 +5755,7 @@
 2	Weapom2
 1	Weapon
 5	Weapon modifier
+1	Weapon path
 1	Weapon: 
 1	Weight of a ManagedAction cannot be 0 or below.
 1	Welcome back. I'll pretend that was on purpose.
@@ -6773,11 +6777,12 @@
 1	^you gave me 
 41	_
 1	_%s
+1	_1
 3	_1.png
 1	_1_found
 1	_1_front.png
 1	_1_rise.png
-2	_2
+3	_2
 3	_2.png
 1	_2_back.png
 1	_2_fighting
@@ -7483,7 +7488,7 @@
 1	armor_variant
 2	armormoves
 2	armorpowers
-1	armory
+3	armory
 3	armour
 1	armoury_key
 31	armr
@@ -8217,6 +8222,7 @@
 3	brain.properties
 1	braindead
 1	brainiac
+2	branches
 10	brand
 6	brave
 1	brave_ambient
@@ -8779,7 +8785,7 @@
 1	ck
 2	clash_detonation
 4	class_
-1	classes
+2	classes
 3	clawattack
 1	clawdian
 1	clay_ball
@@ -10013,7 +10019,7 @@
 1	envoy_end.png
 3	envoy_r
 1	envoy_test
-8	epic
+9	epic
 1	epic_material
 2	epoch
 2	equip
@@ -10049,7 +10055,7 @@
 1	everything is going wrong for me
 1	everything you brought
 1	evoker
-1	evolve
+2	evolve
 2	evolved_charge_complete
 2	evolved_roar
 1	exactly
@@ -12161,7 +12167,7 @@
 1	ice_key2
 1	icecream
 15	icon
-52	id
+54	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -13999,7 +14005,7 @@
 2	mybro
 4	myself
 1	mysteriousmex21
-9	mythic
+10	mythic
 4	mythic_material
 17	n
 1	n unquiet
@@ -14009,7 +14015,7 @@
 3	naga
 1	nagging
 5	nah
-81	name
+82	name
 1	named
 11	nameless
 1	nameless_chamber
@@ -14677,7 +14683,7 @@
 2	papon
 2	papons
 1	paradox
-4	parent
+6	parent
 2	park
 1	parryTicks
 2	participants
@@ -15910,6 +15916,7 @@
 1	shy_guy.trigger
 1	sick
 2	side
+2	sig
 1	sigil
 2	silence
 1	silent
@@ -17171,7 +17178,7 @@
 2	themes
 1	themes.json
 7	then
-1	then 
+2	then 
 1	then its own moves (dives, breath, stomps, meteors, latching onto pillars), warded crystals opened at the pillars' sigils, and crystals that regrow. Off: the vanilla fight.
 10	there
 1	there are traps (
@@ -17606,6 +17613,10 @@
 1	tremorzilla_spawn_distance
 8	tremorzilla_stomp_attack
 2	trial
+1	trial1.
+1	trial2.
+1	trial3.
+2	trial_
 1	trials.json
 2	trials_
 1	trick

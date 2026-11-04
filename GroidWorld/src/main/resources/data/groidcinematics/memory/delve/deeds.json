@@ -498,6 +498,306 @@
    "echoes": 120,
    "grant": "mastery_summoner_2",
    "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "trial1_warrior",
+   "name": "Warrior trial I",
+   "desc": "Clear as Warrior taking no gear picks: a third weapon path",
+   "stat": "trial1.warrior",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_warrior_1",
+   "icon": "iron_ring"
+  },
+  {
+   "id": "trial2_warrior",
+   "name": "Warrior trial II",
+   "desc": "Clear as Warrior on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.warrior",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_warrior_2",
+   "icon": "iron_ring"
+  },
+  {
+   "id": "trial3_warrior",
+   "name": "Warrior trial III",
+   "desc": "Clear as Warrior on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.warrior",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_warrior_3",
+   "icon": "iron_ring"
+  },
+  {
+   "id": "trial1_ranger",
+   "name": "Ranger trial I",
+   "desc": "Clear as Ranger taking no gear picks: a third weapon path",
+   "stat": "trial1.ranger",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_ranger_1",
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "trial2_ranger",
+   "name": "Ranger trial II",
+   "desc": "Clear as Ranger on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.ranger",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_ranger_2",
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "trial3_ranger",
+   "name": "Ranger trial III",
+   "desc": "Clear as Ranger on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.ranger",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_ranger_3",
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "trial1_berserker",
+   "name": "Berserker trial I",
+   "desc": "Clear as Berserker taking no gear picks: a third weapon path",
+   "stat": "trial1.berserker",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_berserker_1",
+   "icon": "stump"
+  },
+  {
+   "id": "trial2_berserker",
+   "name": "Berserker trial II",
+   "desc": "Clear as Berserker on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.berserker",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_berserker_2",
+   "icon": "stump"
+  },
+  {
+   "id": "trial3_berserker",
+   "name": "Berserker trial III",
+   "desc": "Clear as Berserker on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.berserker",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_berserker_3",
+   "icon": "stump"
+  },
+  {
+   "id": "trial1_duelist",
+   "name": "Duelist trial I",
+   "desc": "Clear as Duelist taking no gear picks: a third weapon path",
+   "stat": "trial1.duelist",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_duelist_1",
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "trial2_duelist",
+   "name": "Duelist trial II",
+   "desc": "Clear as Duelist on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.duelist",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_duelist_2",
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "trial3_duelist",
+   "name": "Duelist trial III",
+   "desc": "Clear as Duelist on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.duelist",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_duelist_3",
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "trial1_pyromancer",
+   "name": "Pyromancer trial I",
+   "desc": "Clear as Pyromancer taking no gear picks: a third weapon path",
+   "stat": "trial1.pyromancer",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_pyromancer_1",
+   "icon": "fire_ring"
+  },
+  {
+   "id": "trial2_pyromancer",
+   "name": "Pyromancer trial II",
+   "desc": "Clear as Pyromancer on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.pyromancer",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_pyromancer_2",
+   "icon": "fire_ring"
+  },
+  {
+   "id": "trial3_pyromancer",
+   "name": "Pyromancer trial III",
+   "desc": "Clear as Pyromancer on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.pyromancer",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_pyromancer_3",
+   "icon": "fire_ring"
+  },
+  {
+   "id": "trial1_bulwark",
+   "name": "Bulwark trial I",
+   "desc": "Clear as Bulwark taking no gear picks: a third weapon path",
+   "stat": "trial1.bulwark",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_bulwark_1",
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "trial2_bulwark",
+   "name": "Bulwark trial II",
+   "desc": "Clear as Bulwark on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.bulwark",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_bulwark_2",
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "trial3_bulwark",
+   "name": "Bulwark trial III",
+   "desc": "Clear as Bulwark on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.bulwark",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_bulwark_3",
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "trial1_stormcaller",
+   "name": "Stormcaller trial I",
+   "desc": "Clear as Stormcaller taking no gear picks: a third weapon path",
+   "stat": "trial1.stormcaller",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_stormcaller_1",
+   "icon": "reforge_purple_big1"
+  },
+  {
+   "id": "trial2_stormcaller",
+   "name": "Stormcaller trial II",
+   "desc": "Clear as Stormcaller on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.stormcaller",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_stormcaller_2",
+   "icon": "reforge_purple_big1"
+  },
+  {
+   "id": "trial3_stormcaller",
+   "name": "Stormcaller trial III",
+   "desc": "Clear as Stormcaller on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.stormcaller",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_stormcaller_3",
+   "icon": "reforge_purple_big1"
+  },
+  {
+   "id": "trial1_gambler",
+   "name": "Gambler trial I",
+   "desc": "Clear as Gambler taking no gear picks: a third weapon path",
+   "stat": "trial1.gambler",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_gambler_1",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "trial2_gambler",
+   "name": "Gambler trial II",
+   "desc": "Clear as Gambler on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.gambler",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_gambler_2",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "trial3_gambler",
+   "name": "Gambler trial III",
+   "desc": "Clear as Gambler on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.gambler",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_gambler_3",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "trial1_alchemist",
+   "name": "Alchemist trial I",
+   "desc": "Clear as Alchemist taking no gear picks: a third weapon path",
+   "stat": "trial1.alchemist",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_alchemist_1",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "trial2_alchemist",
+   "name": "Alchemist trial II",
+   "desc": "Clear as Alchemist on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.alchemist",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_alchemist_2",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "trial3_alchemist",
+   "name": "Alchemist trial III",
+   "desc": "Clear as Alchemist on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.alchemist",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_alchemist_3",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "trial1_summoner",
+   "name": "Summoner trial I",
+   "desc": "Clear as Summoner taking no gear picks: a third weapon path",
+   "stat": "trial1.summoner",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_summoner_1",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "trial2_summoner",
+   "name": "Summoner trial II",
+   "desc": "Clear as Summoner on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.summoner",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_summoner_2",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "trial3_summoner",
+   "name": "Summoner trial III",
+   "desc": "Clear as Summoner on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.summoner",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_summoner_3",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
   }
  ]
 }
