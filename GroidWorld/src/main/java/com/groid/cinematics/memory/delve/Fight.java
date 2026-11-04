@@ -161,9 +161,9 @@ final class Fight {
     // Hold, Ritual, Ward and bosses (docs/delve/OVERHAUL.md section 4)
     private final List<Circle> circles = new ArrayList<>();
     private final Set<Zone> ringHit = new HashSet<>();
-    private int endsAt, nextPress, wardHp = 100;
-    @Nullable private BlockPos pylon;
-    @Nullable private Entity pylonLabel;
+    private int endsAt, nextPress;
+    /** The Defend goal's pylon ({@link Pylon}). */
+    @Nullable private Pylon pylon;
     private boolean wardFell, bossDone;
     @Nullable private Foe boss;
     private List<BossRule> rules = List.of();
@@ -211,18 +211,7 @@ final class Fight {
             case WARD -> {
                 endsAt = delay + 900;
                 List<BlockPos> spots = openSpots(p, 1, 6, 0);
-                pylon = spots.isEmpty() ? c.center : spots.get(0);
-                level.setBlock(pylon, Blocks.LODESTONE.defaultBlockState(), 3);
-                CompoundTag lt = new CompoundTag();
-                lt.putString("id", "minecraft:text_display");
-                lt.putString("billboard", "center");
-                lt.putInt("background", 0x55000000);
-                pylonLabel = EntityType.create(lt, level).orElse(null);
-                if (pylonLabel != null) {
-                    pylonLabel.setPos(pylon.getX() + 0.5, pylon.getY() + 1.6, pylon.getZ() + 0.5);
-                    level.addFreshEntity(pylonLabel);
-                    label(pylonLabel, "Pylon 100%", net.minecraft.ChatFormatting.AQUA);
-                }
+                pylon = new Pylon(level, spots.isEmpty() ? c.center : spots.get(0), Encounters.element(Encounters.roster(theme.id()).element()), p);
                 waves.addAll(director.purge(theme, depth, false, false, unquiet, 0.7, r));
             }
             case BOSS -> { }
@@ -376,7 +365,7 @@ final class Fight {
                 }
                 yield "Capture " + left + " " + Math.round(best * 100 / RITUAL_CHARGE) + "%";
             }
-            case WARD -> (wardFell ? "Defend lost " : "Defend " + wardHp + "% ") + Math.max(0, (endsAt - t + 19) / 20) + "s";
+            case WARD -> wardFell ? "Pylon lost: finish them" : "Defend " + (pylon == null ? 0 : pylon.percent()) + "% " + Math.max(0, (endsAt - t + 19) / 20) + "s";
             case BOSS -> kit != null ? kit.label() : rules.isEmpty() ? "Boss" : rules.get(0).label + " boss";
         };
     }
@@ -408,11 +397,19 @@ final class Fight {
                 if (t >= start) press(p, 150);
             }
             case WARD -> {
-                ward(p);
-                if (t >= start && t < endsAt) press(p, 130);
-                if (t >= endsAt && !bossDone) {
+                if (pylon != null && !wardFell && t >= start && t < endsAt) {
+                    Map<Mob, Theme.Role> all = new java.util.HashMap<>();
+                    for (Foe f : foes.values()) all.put(f.mob, f.s.role());
+                    if (pylon.tick(p, all, endsAt - t)) {                                              // it fell: no more foes come, the rest is a plain fight that pays nothing
+                        wardFell = true;
+                        waves.clear();
+                        host.say(p, "The pylon falls. The room will pay nothing. Finish the rest.");
+                    }
+                }
+                if (!wardFell && t >= start && t < endsAt) press(p, 130);
+                if (!wardFell && t >= endsAt && !bossDone) {
                     bossDone = true;
-                    if (!wardFell) host.say(p, "The pylon holds. What is left falls to dust.");
+                    host.say(p, "The pylon holds. What is left falls to dust.");
                     waves.clear();
                     incoming.clear();
                     for (Foe f : new ArrayList<>(foes.values())) crumble(f);
@@ -444,6 +441,7 @@ final class Fight {
             return Status.DONE;
         }
         if (goal == Goal.BOSS) return kind != RoomKind.BOSS && bossGoneFor >= 40 ? Status.DONE : Status.RUNNING;
+        if (goal == Goal.WARD && wardFell) return incoming.isEmpty() && foes.isEmpty() && waves.isEmpty() ? Status.DONE : Status.RUNNING;
         if (goal == Goal.HOLD || goal == Goal.WARD) return bossDone && incoming.isEmpty() ? Status.DONE : Status.RUNNING;
         if (!incoming.isEmpty() || !foes.isEmpty() || !waves.isEmpty()) return Status.RUNNING;
         return switch (goal) {
@@ -493,9 +491,7 @@ final class Fight {
             f.mob.removeTag(Spawner.REFLECT);
             f.mob.removeTag(Spawner.ANCHORED);
         }
-        if (pylon != null && level.getBlockState(pylon).is(Blocks.LODESTONE)) level.setBlock(pylon, Blocks.AIR.defaultBlockState(), 3);
-        if (pylonLabel != null) pylonLabel.discard();
-        pylonLabel = null;
+        if (pylon != null) pylon.end();
     }
 
     /** Dev: every foe gone at once, the waves and nests with them. */
@@ -803,38 +799,7 @@ final class Fight {
     }
 
     private boolean raiding(Foe f) {
-        return goal == Goal.WARD && pylon != null && !wardFell && f.id.getLeastSignificantBits() % 2 == 0;
-    }
-
-    private void ward(ServerPlayer p) {
-        if (pylon == null || wardFell) return;
-        if (t % 8 == 0) level.sendParticles(ParticleTypes.END_ROD, pylon.getX() + 0.5, pylon.getY() + 1.2, pylon.getZ() + 0.5, 2, 0.2, 0.3, 0.2, 0.01);
-        if (t % 10 != 0) return;
-        int on = 0;
-        for (Foe f : foes.values()) {
-            double d = f.mob.distanceToSqr(pylon.getX() + 0.5, pylon.getY(), pylon.getZ() + 0.5);
-            if (d < 16) on++;
-            else if (raiding(f)) {                                                                   // a raider's own AI would turn back to the player: it is drawn on, so walking away never saves the pylon
-                f.mob.setTarget(null);
-                if (t % 40 == 0) f.mob.getNavigation().moveTo(pylon.getX() + 0.5, pylon.getY(), pylon.getZ() + 0.5, 1.1);
-                Vec3 to = new Vec3(pylon.getX() + 0.5 - f.mob.getX(), 0, pylon.getZ() + 0.5 - f.mob.getZ()).normalize().scale(0.22);
-                f.mob.setDeltaMovement(f.mob.getDeltaMovement().add(to));
-                f.mob.hurtMarked = true;
-            }
-        }
-        if (on == 0) return;
-        wardHp = Math.max(0, wardHp - on);
-        if (pylonLabel != null) label(pylonLabel, "Pylon " + wardHp + "%", wardHp > 30 ? net.minecraft.ChatFormatting.AQUA : net.minecraft.ChatFormatting.RED);
-        level.playSound(null, pylon, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.3f, 1.8f);
-        if (wardHp <= 0) {
-            wardFell = true;
-            level.setBlock(pylon, Blocks.AIR.defaultBlockState(), 3);
-            level.sendParticles(ParticleTypes.EXPLOSION, pylon.getX() + 0.5, pylon.getY() + 0.5, pylon.getZ() + 0.5, 3, 0.4, 0.4, 0.4, 0);
-            level.playSound(null, pylon, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1f, 0.9f);
-            if (pylonLabel != null) pylonLabel.discard();
-            pylonLabel = null;
-            host.say(p, "The pylon falls. The room will pay nothing; the doors stay barred until time is up.");
-        }
+        return goal == Goal.WARD && pylon != null && !wardFell && pylon.raider(f.id);
     }
 
     // ---- a boss's rules ----
