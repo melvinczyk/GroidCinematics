@@ -382,7 +382,7 @@
    "at": 3,
    "echoes": 60,
    "grant": "mastery_stormcaller_1",
-   "icon": "water_ring"
+   "icon": "reforge_purple_big1"
   },
   {
    "id": "mastery2_stormcaller",
@@ -392,7 +392,7 @@
    "at": 8,
    "echoes": 120,
    "grant": "mastery_stormcaller_2",
-   "icon": "water_ring"
+   "icon": "reforge_purple_big1"
   },
   {
    "id": "mastery1_gambler",
@@ -441,7 +441,7 @@
    "stat": "clears.class.stormcaller",
    "at": 1,
    "echoes": 30,
-   "icon": "water_ring"
+   "icon": "reforge_purple_big1"
   },
   {
    "id": "clear_gambler",
@@ -468,7 +468,7 @@
    "stat": "cursed5_clears",
    "at": 1,
    "echoes": 250,
-   "icon": "scroll1"
+   "icon": "paper"
   }
  ]
 }

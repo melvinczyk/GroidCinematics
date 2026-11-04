@@ -198,7 +198,7 @@
    "path": "Class",
    "cost": 120,
    "desc": "Shock on hit, shocked foes take more",
-   "icon": "water_ring"
+   "icon": "reforge_purple_big1"
   },
   {
    "id": "class_gambler",
@@ -223,7 +223,7 @@
    "cost": 100,
    "needs": "cartographer",
    "desc": "Boons that feed on curses appear",
-   "icon": "crumpled_paper"
+   "icon": "sticks"
   },
   {
    "id": "exorcist",
@@ -232,7 +232,7 @@
    "cost": 110,
    "needs": "second_wind",
    "desc": "Rests lift two curses",
-   "icon": "letter"
+   "icon": "reforge_red_small1"
   }
  ]
 }
