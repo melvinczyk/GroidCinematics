@@ -12,6 +12,11 @@
     {"id": "favour", "name": "Fortune's Favour", "path": "Fortune", "cost": 150, "needs": "purse", "desc": "One free boon reroll each floor."},
     {"id": "armoury_key", "name": "Armoury Key", "path": "Arsenal", "cost": 160, "needs": "first_gift", "desc": "Begin each delve with a gear pick of three."},
     {"id": "codex", "name": "Codex of Echoes", "path": "Insight", "cost": 200, "needs": "keen_draft", "desc": "Duo boons can be drafted once you hold both their families."},
-    {"id": "fallen", "name": "Echo of the Fallen", "path": "Legend", "cost": 250, "needs": "legend", "desc": "Rule-breaking legendaries join the draft."}
+    {"id": "fallen", "name": "Echo of the Fallen", "path": "Legend", "cost": 250, "needs": "legend", "desc": "Rule-breaking legendaries join the draft."},
+    {"id": "class_ranger", "name": "Ranger", "path": "Class", "cost": 70, "desc": "A class: bow first, marks that burst, faster."},
+    {"id": "class_berserker", "name": "Berserker", "path": "Class", "cost": 90, "desc": "A class: an axe, no shield, stronger when wounded."},
+    {"id": "class_duelist", "name": "Duelist", "path": "Class", "cost": 110, "desc": "A class: light armour, critical strikes that quicken you."},
+    {"id": "class_pyromancer", "name": "Pyromancer", "path": "Class", "cost": 130, "desc": "A class: blows that burn, kills that burst into flame."},
+    {"id": "class_bulwark", "name": "Bulwark", "path": "Class", "cost": 150, "desc": "A class: heavy armour and shields that burst back."}
   ]
 }

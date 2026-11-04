@@ -1,0 +1,35 @@
+{
+  "_comment": "Delve event rooms (docs/delve/ROGUELIKE.md section 10): lore-free, two or three options, every price stated on the card. An option: label, text, cost {fragments | health (share of max) | curse | heart (one heart of the run's vigor)}, gain [fragments n | boon (a draft; rare true: no commons) | gear (a pick of three) | heal (share) | heart | cleanse], chance (0-1, default 1) with fail [the same verbs] when it misses. A cost the player cannot pay greys the option out.",
+  "events": [
+    {"id": "cursed_chest", "title": "A Cursed Chest", "options": [
+      {"label": "Open it", "text": "Take a curse. A rare boon draft.", "cost": {"curse": 1}, "gain": [{"boon": "rare"}]},
+      {"label": "Leave it", "text": "Nothing ventured.", "gain": []}]},
+    {"id": "gambler", "title": "The Gambler", "options": [
+      {"label": "Small bet", "text": "20 Fragments. Half the time, 50 back.", "cost": {"fragments": 20}, "chance": 0.5, "gain": [{"fragments": 50}], "fail": []},
+      {"label": "Big bet", "text": "45 Fragments. Two times in five, a gear pick and 30 back.", "cost": {"fragments": 45}, "chance": 0.4, "gain": [{"gear": 1}, {"fragments": 30}], "fail": []},
+      {"label": "Walk away", "text": "The house always wins.", "gain": []}]},
+    {"id": "wounded_knight", "title": "A Wounded Knight", "options": [
+      {"label": "Tend him", "text": "Lose 30% of your health. +1 heart and 25 Fragments.", "cost": {"health": 0.3}, "gain": [{"heart": 1}, {"fragments": 25}]},
+      {"label": "Rob him", "text": "Take a curse. 45 Fragments.", "cost": {"curse": 1}, "gain": [{"fragments": 45}]},
+      {"label": "Leave him", "text": "Not your fight.", "gain": []}]},
+    {"id": "blood_fountain", "title": "The Blood Fountain", "options": [
+      {"label": "Drink", "text": "Lose 20% of your health. A rare boon draft.", "cost": {"health": 0.2}, "gain": [{"boon": "rare"}]},
+      {"label": "Wash", "text": "15 Fragments. Heal 50%.", "cost": {"fragments": 15}, "gain": [{"heal": 0.5}]},
+      {"label": "Pass by", "text": "It is only water. Probably.", "gain": []}]},
+    {"id": "armoury", "title": "A Forgotten Armoury", "options": [
+      {"label": "Search it", "text": "35 Fragments. A gear pick.", "cost": {"fragments": 35}, "gain": [{"gear": 1}]},
+      {"label": "Grab blind", "text": "Free. A gear pick, but take a curse.", "cost": {"curse": 1}, "gain": [{"gear": 1}]},
+      {"label": "Leave it", "text": "Rust and dust.", "gain": []}]},
+    {"id": "idol", "title": "A Hungry Idol", "options": [
+      {"label": "Feed it a heart", "text": "Lose a heart for the run. Two rare boon drafts.", "cost": {"heart": 1}, "gain": [{"boon": "rare"}, {"boon": "rare"}]},
+      {"label": "Feed it coin", "text": "30 Fragments. One boon draft.", "cost": {"fragments": 30}, "gain": [{"boon": "plain"}]},
+      {"label": "Turn away", "text": "It watches you go.", "gain": []}]},
+    {"id": "pack", "title": "A Lost Pack", "options": [
+      {"label": "Take the coin", "text": "30 Fragments.", "gain": [{"fragments": 30}]},
+      {"label": "Take the salve", "text": "Heal 40%.", "gain": [{"heal": 0.4}]},
+      {"label": "Take the charm", "text": "Lift a curse.", "gain": [{"cleanse": 1}]}]},
+    {"id": "shrine_of_dice", "title": "The Shrine of Dice", "options": [
+      {"label": "Roll", "text": "Free. Half the time a rare boon draft; else lose 25% of your health.", "chance": 0.5, "gain": [{"boon": "rare"}], "fail": [{"hurt": 0.25}]},
+      {"label": "Leave", "text": "Not today.", "gain": []}]}
+  ]
+}

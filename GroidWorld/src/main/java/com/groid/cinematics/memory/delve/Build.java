@@ -27,6 +27,8 @@ public final class Build {
     int vitality;
     /** The player's Remembrance unlocks: what the draft may offer (legendaries, duo boons, the Fallen's boons). */
     final java.util.Set<String> unlocked = new java.util.HashSet<>();
+    /** The run's class (docs/delve/ROGUELIKE.md §10): its passive is always applied; the draft leans to its family. */
+    Classes.Cls cls;
 
     // the sums the events read
     double lifesteal, thorns, killHeal, killAbsorb, critChance, critMult = 1, firstStrike, lowHealth, taken, frag;
@@ -65,10 +67,10 @@ public final class Build {
         List<Boon> out = new ArrayList<>();
         while (out.size() < n && !pool.isEmpty()) {
             int total = 0;
-            for (Boon b : pool) total += weight(b, shift);
+            for (Boon b : pool) total += lean(b, shift);
             int x = r.nextInt(Math.max(1, total));
             for (Boon b : pool) {
-                if ((x -= weight(b, shift)) < 0) {
+                if ((x -= lean(b, shift)) < 0) {
                     out.add(b);
                     pool.remove(b);
                     break;
@@ -93,6 +95,12 @@ public final class Build {
         String g = b.gate();
         if (!g.isEmpty() && !unlocked.contains(g)) return false;
         return !b.duo() || families().containsAll(b.needs());
+    }
+
+    /** A boon's draft weight, doubled for the class's family. */
+    private int lean(Boon b, int shift) {
+        int w = weight(b, shift);
+        return cls != null && cls.lean().equals(b.family()) ? w * 2 : w;
     }
 
     private static int weight(Boon b, int shift) {
@@ -127,6 +135,7 @@ public final class Build {
             if (b != null) fx(p, b, e.getValue());
         }
         for (Boon c : curses) fx(p, c, 1);
+        if (cls != null) fx(p, cls.passive(), 1);
         if (vitality > 0) attr(p, "minecraft:generic.max_health", "add", 2.0 * vitality, "vitality");
         p.setHealth(Math.min(p.getHealth(), p.getMaxHealth()));
     }

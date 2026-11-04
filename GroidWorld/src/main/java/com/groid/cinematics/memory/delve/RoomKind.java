@@ -3,7 +3,7 @@ package com.groid.cinematics.memory.delve;
 /** What a room of a floor is for (docs/proposals/MEMORY_DUNGEONS.md §4). */
 public enum RoomKind {
     START("Entrance", false), COMBAT("Fight", true), AMBUSH("Ambush", true), ELITE("Elite", true), BOON("Shrine", false), CURSE("Altar", false), REST("Rest", false),
-    TREASURE("Treasure", false), SHOP("Shop", false), GUARDIAN("Guardian", true), BOSS("Boss", true),
+    TREASURE("Treasure", false), EVENT("Event", false), SHOP("Shop", false), GUARDIAN("Guardian", true), BOSS("Boss", true),
     /** A connector between rooms (a corridor, a stair, a tunnel): walked through, never fought in, not counted in a floor's size. */
     PASSAGE("Passage", false);
 

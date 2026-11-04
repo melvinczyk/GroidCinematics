@@ -38,6 +38,16 @@ public final class Remembrance extends SavedData {
         public int echoes, pact, runs, wins, bestPact = -1;
         /** Fragments carried from a lost delve into the next one (a quarter of what was unspent). */
         public int carried;
+        /** The boons ever taken (the codex) and the last runs, newest first (at most {@link #HISTORY}). */
+        public final Set<String> found = new LinkedHashSet<>();
+        public final List<String> history = new ArrayList<>();
+        public String cls = Classes.WARRIOR;
+        public static final int HISTORY = 12;
+
+        public void log(String line) {
+            history.add(0, line);
+            while (history.size() > HISTORY) history.remove(history.size() - 1);
+        }
         public final Set<String> owned = new LinkedHashSet<>();
 
         public boolean has(String id) {
@@ -85,6 +95,13 @@ public final class Remembrance extends SavedData {
             ListTag l = new ListTag();
             for (String s : owned) l.add(StringTag.valueOf(s));
             t.put("owned", l);
+            ListTag f = new ListTag();
+            for (String s : found) f.add(StringTag.valueOf(s));
+            t.put("found", f);
+            ListTag h = new ListTag();
+            for (String s : history) h.add(StringTag.valueOf(s));
+            t.put("history", h);
+            t.putString("cls", cls);
             return t;
         }
 
@@ -97,6 +114,9 @@ public final class Remembrance extends SavedData {
             r.carried = t.getInt("carried");
             r.bestPact = t.contains("best") ? t.getInt("best") : -1;
             for (Tag s : t.getList("owned", Tag.TAG_STRING)) r.owned.add(s.getAsString());
+            for (Tag s : t.getList("found", Tag.TAG_STRING)) r.found.add(s.getAsString());
+            for (Tag s : t.getList("history", Tag.TAG_STRING)) r.history.add(s.getAsString());
+            if (t.contains("cls")) r.cls = t.getString("cls");
             return r;
         }
     }

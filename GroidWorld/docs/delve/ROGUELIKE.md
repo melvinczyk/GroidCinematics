@@ -126,3 +126,29 @@ Unquiet is now something you can aim for, not only luck. The orb's run *type* st
 
 `/groid memory delve echoes <n>` gives Echoes; `/groid memory delve pact <n>` sets the held orb's Pact; `/groid memory delve state` lists the
 bank. Tests: `SpoilsTest`, `RemembranceTest`, `BoonTagsTest` (duo boons load and need their families).
+
+## 10. Decisions for the next pass (owner, 2026-11-04)
+
+- Keep Spoils, Pacts, Remembrance and the new boons as built. A loss pays no materials; a quarter of unspent Fragments carry to the next delve.
+- Orbs: keep the Pact on the orb and the 4-to-1 Unquiet fusion; the run type stays a mystery.
+- **Classes:** a starting kit + one passive + a leaning boon family each; picked at the altar; Warrior free, the rest bought with Echoes.
+- **Event rooms:** lore-free (cursed chest, gambler, wounded knight...), 2-3 choices, every price stated.
+- **Remembrance screen:** the unlock tree (buy from it, replacing the altar pedestals), a codex of found boons (unfound shown as ???), run history.
+- **Weekly seed:** not now.
+
+## 11. Built (0.169.0): classes, event rooms, the Remembrance screen
+
+- **Classes** (`Classes.java`, `classes.json`): Warrior (free; +4 health, Guard), Ranger (bow, marks burst at five, +8% speed; Mind), Berserker (axe,
+  +30% damage when low, 3% life steal; Edge), Duelist (crits that quicken; Step), Pyromancer (burning blows, kills burst; Spark), Bulwark (heavy
+  armour, kill shields that burst back, -10% speed; Guard). The others are Remembrance unlocks `class_<id>` (70-150 Echoes, path "Class"). The last
+  class taken is remembered and equipped at the start; pedestals in the first entrance change it until the first fight room is cleared. The draft
+  is twice as likely to offer the class's family.
+- **Event rooms** (`Events.java`, `events.json`, RoomKind `EVENT`): most floors have one, placed in any quiet room's shape. Eight lore-free events
+  (Cursed Chest, Gambler, Wounded Knight, Blood Fountain, Forgotten Armoury, Hungry Idol, Lost Pack, Shrine of Dice), shown on the pick screen:
+  every option states its price and its odds, an option you cannot pay is greyed, and every event has a free way out (`DelveContentTest`).
+  No event repeats within a run.
+- **Remembrance screen** (`RemembranceScreen`, packets `OpenRemembrance` / `RemembranceBuy`): the pedestal in the first entrance opens it. Tabs:
+  **Unlocks** (one column per path, click to buy; the server checks the price), **Codex** (every boon, found ones named and described, unfound as
+  ??? with their rarity and family), **Past runs** (the last 12: set, class, Pact, end, floor, spoils, Echoes, boons). This replaces the unlock
+  pedestals.
+- Not built: Summoner and Engineer (they need their own mechanics), the weekly seed (set aside).
