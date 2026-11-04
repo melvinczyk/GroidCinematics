@@ -1,6 +1,6 @@
 # Weapon paths, the armory and class trials: the long tail
 
-Built 2026-11-04 on `claude/delve-branches-armory-trials` (0.175.0), on the owner's picks after the orb-rating talk (`RATING.md`): branching evolutions, an armory codex and class trials. Weekly rule sets were declined ("not yet"). Builds on `KITS.md`.
+Built 2026-11-04 on `claude/delve-branches-armory-trials` (0.176.0), on the owner's picks after the orb-rating talk (`RATING.md`): branching evolutions, an armory codex and class trials. Weekly rule sets were declined ("not yet"). Builds on `KITS.md`.
 Principle (OVERHAUL.md): a long career should open **options**, not add numbers. Nothing here raises raw power except trial II's rarity step.
 
 ## Weapon paths (`classes.json` `branches`, `Delve.evolve`)
