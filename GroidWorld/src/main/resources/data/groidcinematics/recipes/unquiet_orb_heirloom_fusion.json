@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "groidcinematics:memory_orb_heirloom"
+    },
+    {
+      "item": "groidcinematics:memory_orb_heirloom"
+    },
+    {
+      "item": "groidcinematics:memory_orb_heirloom"
+    },
+    {
+      "item": "groidcinematics:memory_orb_heirloom"
+    }
+  ],
+  "result": {
+    "item": "groidcinematics:unquiet_orb_heirloom",
+    "count": 1
+  }
+}

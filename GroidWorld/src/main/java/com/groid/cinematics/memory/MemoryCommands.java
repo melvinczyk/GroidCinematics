@@ -37,6 +37,25 @@ public final class MemoryCommands {
                             c.getSource().sendSuccess(() -> Component.literal(d == null ? "No delve." : d.describe()), false);
                             return d == null ? 0 : 1;
                         }))
+                        .then(Commands.literal("echoes").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0)).executes(c -> {
+                            ServerPlayer p = c.getSource().getPlayerOrException();
+                            var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
+                            rec.echoes += com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n");
+                            com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
+                            c.getSource().sendSuccess(() -> Component.literal(rec.echoes + " Echoes; pact " + rec.pact + "; owned " + rec.owned), false);
+                            return 1;
+                        })))
+                        .then(Commands.literal("pact").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, com.groid.cinematics.memory.delve.Pact.MAX)).executes(c -> {
+                            ServerPlayer p = c.getSource().getPlayerOrException();
+                            int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n");
+                            var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
+                            rec.pact = Math.max(rec.pact, n);
+                            com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
+                            var held = p.getMainHandItem();
+                            if (held.getItem() instanceof MemoryOrb) com.groid.cinematics.memory.delve.Pact.set(held, n);
+                            c.getSource().sendSuccess(() -> Component.literal("Pact " + n + " open" + (held.getItem() instanceof MemoryOrb ? " and set on the orb." : ".")), false);
+                            return 1;
+                        })))
                         .then(Commands.literal("grant").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
                             ServerPlayer p = c.getSource().getPlayerOrException();
                             var d = MemoryRealm.delve(p);

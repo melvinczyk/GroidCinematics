@@ -109,11 +109,16 @@ public final class Plan {
 
     /** The ways down offered after {@code floor} is cleared: always a plain one, then a perilous and sometimes a long one. */
     public static List<Route> routes(int floor, RandomSource r) {
+        return routes(floor, false, r);
+    }
+
+    /** {@code longWay}: the Cartographer unlock, the long way round is always offered. */
+    public static List<Route> routes(int floor, boolean longWay, RandomSource r) {
         List<Route> out = new ArrayList<>();
         out.add(new Route("The stair", null, 0, false));
         Mutator m = Mutator.values()[r.nextInt(Mutator.values().length)];
         out.add(new Route("The perilous way", m, 0, true));
-        if (r.nextInt(2) == 0 || floor == 0) out.add(new Route("The long way round", null, 3, false));
+        if (r.nextInt(2) == 0 || floor == 0 || longWay) out.add(new Route("The long way round", null, 3, false));
         return out;
     }
 

@@ -25,6 +25,9 @@ final class Director {
 
     private static final int REMEMBER = 4;
     private final Deque<String> recent = new ArrayDeque<>();
+    /** The run's Pact (docs/delve/ROGUELIKE.md §4): traits added to every elite, a budget multiplier. */
+    int bonusTraits;
+    double budgetMult = 1;
 
     static double budget(int depth, boolean unquiet) {
         return (6 + depth * 1.6) * (unquiet ? 1.3 : 1.0);
@@ -35,16 +38,16 @@ final class Director {
      * rest) or a guardian's (escorts, then the guardian alone). {@code scale} raises the budget (an arena trial's later rounds).
      */
     List<List<Spawn>> purge(Theme t, int depth, boolean elite, boolean guardian, boolean unquiet, double scale, RandomSource r) {
-        double budget = budget(depth, unquiet) * scale * 1.15;                                  // waves overlap: a little more in all than one wave held
+        double budget = budget(depth, unquiet) * scale * 1.15 * budgetMult;                                  // waves overlap: a little more in all than one wave held
         List<Spawn> escorts = fresh(t, depth, elite || guardian ? budget * 0.55 : budget, r);
         List<List<Spawn>> out = new ArrayList<>();
         if (guardian) {
             out.addAll(split(escorts, escorts.size() >= 6 ? 2 : 1));
-            out.add(new ArrayList<>(List.of(elite(t, depth, r, guardianTraits(depth), true, false, true))));
+            out.add(new ArrayList<>(List.of(elite(t, depth, r, guardianTraits(depth) + bonusTraits, true, false, true))));
         } else if (elite) {
             List<List<Spawn>> w = split(escorts, 2);
             while (w.size() < 2) w.add(new ArrayList<>());
-            w.get(1).add(0, elite(t, depth, r, eliteTraits(depth), false, false, false));
+            w.get(1).add(0, elite(t, depth, r, eliteTraits(depth) + bonusTraits, false, false, false));
             for (List<Spawn> l : w) if (!l.isEmpty()) out.add(l);
         } else {
             out.addAll(split(escorts, escorts.size() >= 9 ? 3 : escorts.size() >= 5 ? 2 : 1));
@@ -55,7 +58,7 @@ final class Director {
     /** A hunt's opening: the marked leader and its first escort. */
     List<Spawn> hunt(Theme t, int depth, boolean unquiet, RandomSource r) {
         List<Spawn> l = new ArrayList<>();
-        l.add(elite(t, depth, r, eliteTraits(depth) + (depth >= 12 ? 1 : 0), false, true, false));
+        l.add(elite(t, depth, r, eliteTraits(depth) + (depth >= 12 ? 1 : 0) + bonusTraits, false, true, false));
         l.addAll(fresh(t, depth, budget(depth, unquiet) * 0.45, r));
         return l;
     }

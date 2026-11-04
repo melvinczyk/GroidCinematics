@@ -58,6 +58,36 @@ public final class MemoryData {
         return out;
     }
 
+    /**
+     * A delve's payout: the tier's table read as a 40-point run, scaled by {@code scale} (paid points / 40; Unquiet is already in the points). A
+     * chance entry gets one roll per whole 40 points (at least one).
+     */
+    static List<ItemStack> reward(OrbTier tier, double scale, RandomSource rnd) {
+        if (rewards == null) rewards = load("rewards.json");
+        List<ItemStack> out = new ArrayList<>();
+        JsonArray a = rewards.has(tier.id) ? rewards.getAsJsonArray(tier.id) : new JsonArray();
+        for (JsonElement e : a) {
+            JsonObject o = e.getAsJsonObject();
+            ResourceLocation id = new ResourceLocation(o.get("item").getAsString());
+            Item it = ForgeRegistries.ITEMS.getValue(id);
+            if (it == null || !ForgeRegistries.ITEMS.containsKey(id)) continue;
+            int min = o.get("min").getAsInt(), max = o.get("max").getAsInt();
+            double chance = o.get("chance").getAsDouble();
+            int n;
+            if (chance >= 1.0) n = (int) Math.round((min + rnd.nextInt(max - min + 1)) * scale);
+            else {
+                n = 0;
+                for (int r = 0, rolls = Math.max(1, (int) scale); r < rolls; r++) if (rnd.nextDouble() < chance) n += min + rnd.nextInt(max - min + 1);
+            }
+            while (n > 0) {
+                int c = Math.min(n, new ItemStack(it).getMaxStackSize());
+                out.add(new ItemStack(it, c));
+                n -= c;
+            }
+        }
+        return out;
+    }
+
     private static void roll(JsonObject o, boolean unquiet, RandomSource rnd, List<ItemStack> out) {
         ResourceLocation id = new ResourceLocation(o.get("item").getAsString());
         Item it = ForgeRegistries.ITEMS.getValue(id);

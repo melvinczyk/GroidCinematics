@@ -110,14 +110,18 @@ final class DelveData {
             }
             Boon.Rarity r = o.has("rarity") ? Boon.Rarity.valueOf(o.get("rarity").getAsString().toUpperCase(Locale.ROOT)) : Boon.Rarity.EPIC;
             out.add(new Boon(o.get("id").getAsString(), o.get("name").getAsString(), o.has("family") ? o.get("family").getAsString() : "Curse", r,
-                    o.has("max") ? o.get("max").getAsInt() : 1, o.get("desc").getAsString(), fx, tags(o)));
+                    o.has("max") ? o.get("max").getAsInt() : 1, o.get("desc").getAsString(), fx, tags(o), list(o, "needs"), str(o, "unlock")));
         }
         return out;
     }
 
     private static List<String> tags(JsonObject o) {
+        return list(o, "tags");
+    }
+
+    private static List<String> list(JsonObject o, String k) {
         List<String> t = new ArrayList<>();
-        if (o.has("tags")) for (JsonElement e : o.getAsJsonArray("tags")) t.add(e.getAsString());
+        if (o.has(k)) for (JsonElement e : o.getAsJsonArray(k)) t.add(e.getAsString());
         return t;
     }
 

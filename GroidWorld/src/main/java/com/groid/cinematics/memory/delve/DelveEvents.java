@@ -20,7 +20,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 public final class DelveEvents {
     private DelveEvents() {}
 
-    private static boolean bursting;                                  // a burst's own damage does not set off bursts
+    private static boolean bursting;
+    private static final String MARK = "groid_delve_mark";                                  // a burst's own damage does not set off bursts
 
     private static boolean elite(LivingEntity e) {
         return e.getTags().contains(Spawner.ELITE);
@@ -66,6 +67,12 @@ public final class DelveEvents {
             if (b.taken > 0) e.setAmount(e.getAmount() * (float) (1 + b.taken));
             for (Build.Hit h : b.onHurt) if (p.getRandom().nextDouble() < h.chance()) p.addEffect(new MobEffectInstance(h.effect(), h.dur(), h.amp()));
             if (b.thorns > 0 && e.getSource().getEntity() instanceof LivingEntity a && a != p) a.hurt(p.level().damageSources().thorns(p), (float) (e.getAmount() * b.thorns));
+            if (b.hurtNova > 0 && p.getAbsorptionAmount() > 0 && !bursting) {                     // the shield breaks outward
+                float lost = p.getAbsorptionAmount();
+                p.setAbsorptionAmount(0);
+                burst(p, p, null, (float) (lost * b.hurtNova), 4, false);
+                p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.SONIC_BOOM, p.getX(), p.getY() + 1, p.getZ(), 1, 0, 0, 0, 0);
+            }
         } else if (e.getSource().getEntity() instanceof ServerPlayer p) {
             Delve d = Delve.of(p);
             if (d == null) return;
@@ -80,6 +87,24 @@ public final class DelveEvents {
             float dmg = (float) (e.getAmount() * m);
             e.setAmount(dmg);
             if (crit && b.critBurst > 0) burst(p, victim, victim, (float) (dmg * b.critBurst), 4, false);
+            if (crit) for (Build.Hit h : b.onCrit) if (p.getRandom().nextDouble() < h.chance()) p.addEffect(new MobEffectInstance(h.effect(), h.dur(), h.amp()));
+            if (b.nthHit > 0 && ++b.blows % b.nthHit == 0) {                                          // the rhythm blow: a shockwave
+                burst(p, victim, victim, (float) (dmg * b.nthShare), 3, b.nthFire);
+                p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK, victim.getX(), victim.getY() + 0.5, victim.getZ(), 3, 1, 0.1, 1, 0);
+            }
+            if (b.markAt > 0) {                                                                       // marks stack; at the threshold they burst
+                int marks = victim.getPersistentData().getInt(MARK) + 1;
+                if (marks >= b.markAt) {
+                    victim.getPersistentData().remove(MARK);
+                    dmg += (float) (victim.getMaxHealth() * b.markShare);
+                    e.setAmount(dmg);
+                    p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANTED_HIT, victim.getX(), victim.getY() + 1, victim.getZ(), 20, 0.4, 0.5, 0.4, 0.2);
+                    p.level().playSound(null, victim.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_CLUSTER_BREAK, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.2f);
+                } else {
+                    victim.getPersistentData().putInt(MARK, marks);
+                    victim.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, false, false));
+                }
+            }
             if (b.lifesteal > 0) p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + (float) (dmg * b.lifesteal)));
             if (b.fireSecs > 0) victim.setSecondsOnFire(b.fireSecs);
             for (Build.Hit h : b.hits) if (p.getRandom().nextDouble() < h.chance()) victim.addEffect(new MobEffectInstance(h.effect(), h.dur(), h.amp()));
@@ -122,6 +147,7 @@ public final class DelveEvents {
         if (heal > 0) p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + (float) heal));
         if (b.killBurst > 0 && !bursting) burst(p, e.getEntity(), e.getEntity(), (float) (e.getEntity().getMaxHealth() * b.killBurst), 3.5, true);
         for (Build.Hit h : b.onKill) if (p.getRandom().nextDouble() < h.chance()) p.addEffect(new MobEffectInstance(h.effect(), h.dur(), h.amp()));
+        if (b.eliteKillHeal > 0 && elite(e.getEntity())) p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + (float) (p.getMaxHealth() * b.eliteKillHeal)));
         if (b.killAbsorb > 0) p.setAbsorptionAmount(Math.min(8f, p.getAbsorptionAmount() + (float) b.killAbsorb));
     }
 
