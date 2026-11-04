@@ -2392,10 +2392,18 @@
   {
    "id": "hunger",
    "name": "Curse of Hunger",
-   "desc": "No regen",
+   "desc": "No regen, kills heal 1, +10% rewards",
    "fx": [
     {
      "t": "no_heal"
+    },
+    {
+     "t": "kill_heal",
+     "v": 1.0
+    },
+    {
+     "t": "spoils_mult",
+     "v": 0.1
     }
    ],
    "rarity": "rare",

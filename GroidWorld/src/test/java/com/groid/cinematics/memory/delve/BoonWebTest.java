@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class BoonWebTest {
     private static final Set<String> ON = Set.of("hit", "crit", "kill", "hurt", "room_start", "room_clear", "elite_kill");
     private static final Set<String> ACT = Set.of("burst", "nova", "chain", "ignite", "chill", "shock", "bleed", "poison", "mark", "heal", "absorb", "effect", "frag");
-    private static final Set<String> WHEN = Set.of("", "burning", "slowed", "poisoned", "shocked", "bleeding", "marked", "elite", "wounded", "far", "low", "full", "shielded", "shot", "melee", "surrounded");
+    private static final Set<String> WHEN = Set.of("", "burning", "slowed", "poisoned", "shocked", "bleeding", "marked", "elite", "wounded", "far", "low", "full", "shielded", "shot", "melee", "surrounded", "per_curse");
     private static final Set<String> TYPES = Set.of("attr", "lifesteal", "thorns", "kill_heal", "kill_absorb", "crit", "first_strike", "low_health", "taken_mult", "no_heal", "frag_mult", "hit_fire", "hit_effect", "dmg",
             "kill_burst", "crit_burst", "kill_effect", "hurt_effect", "nth_hit", "nth_fire", "elite_kill_heal", "mark", "mark_at", "hurt_nova", "crit_effect", "proc", "reaction_mult", "heal_mult", "curse_power");
     private static final Set<String> TAGS = Set.of("fire", "ice", "crit", "fast", "heavy", "ranged", "sustain", "guard", "storm", "bleed", "swarm", "loot");

@@ -206,9 +206,10 @@
 1	 Devourer(s) from this dimension.
 1	 Divine Chariot(s).
 1	 Echoes; pact 
-4	 Fragments
+6	 Fragments
 1	 Fragments: full heal, lift all curses
 1	 Fragments: heal 40%
+1	 Fragments: lift your oldest curse
 1	 Go for the banner.
 1	 Health
 1	 Hurt.
@@ -498,6 +499,7 @@
 1	 loud frames sound like a voice
 2	 lvl:
 1	 many 
+1	 mastery
 1	 mech entities: 
 1	 messages split right
 1	 messages told apart (to the Wisp, or only about it / not about it)
@@ -1009,7 +1011,7 @@
 1	))|(?<item>
 1	), and self-resetting bosses are watched
 1	), or place again with force to throw them away.
-11	).
+12	).
 1	). On a Mac: System Settings > Privacy & Security > Microphone > allow Terminal (or your IDE), then run this again. Also check the input device in Sound settings.\\n
 1	). Run again with: --setup turbo
 1	). Say 'wisp, ...' in chat.
@@ -1747,6 +1749,7 @@
 1	A priest of the old roads
 1	A raid sets out on 
 1	A raid? Stand in a doorway. Bring friends. Or me. I'm not much of either.
+1	A relic and 
 1	A rift is opening here. It followed you through.
 1	A ruined portal
 1	A sailor, washed ashore
@@ -2195,10 +2198,11 @@
 1	Choose the way down.
 1	Choose your reward
 5	Cinematics
-3	Class
+4	Class
 1	Clean. Mostly. Don't make a habit of it.
 1	Cleaned you up. You're welcome.
 1	Cleaning you up. Brace.
+1	Cleanse\\n
 1	Clear a run to open higher difficulty.
 1	Clear now. Rain in %s, I think.
 1	Clear skies for a good long while.
@@ -2377,6 +2381,7 @@
 1	Digging again. Mind the lava.
 7	Dim
 1	Dimension ids in which the Cosmic Worm can summon him, for example
+1	Dire bargain\\n
 1	Disappointing, I know.
 2	Dmg
 1	Do it yourself.
@@ -2470,6 +2475,7 @@
 1	Easy. Give me 
 2	Easy. I've got you.
 1	Eat something. I'd offer, but I can't hold things. Not even a spoon.
+1	Edge
 1	Edict on the Undead Army
 1	Effect ids that never apply to him, from any source. Defaults to his
 1	EffectBlock
@@ -3884,6 +3890,7 @@
 42	MODEJUMPNUM
 1	MUSIC category is also stopped; boss music is unaffected because it
 1	Made it. I'm all tingly.
+1	Major bargain\\n
 1	Maledictus
 1	Maledictus. Sealed in the Frosted Prison. He made a deal with Helvar for immortality, and Helvar kept the letter of it: sealed in his own prison.
 1	Maledictus: the Rising (a Cursed Tombstone lit, or him joining the world), and his death.
@@ -4238,7 +4245,7 @@
 1	Not allowed here (1 to 12000)
 1	Not an entity id (like mod:boss_name)
 1	Not changed: 
-6	Not enough Fragments (
+7	Not enough Fragments (
 1	Not entered (use 'enter'), or no wild ground near.
 1	Not even in this dimension.
 1	Not feeling it right now.
@@ -6635,7 +6642,7 @@
 11	\\\\|
 16	\\n
 2	\\n    
-1	\\n+
+2	\\n+
 1	\\nAllowed: 
 1	\\nClick to take it off the list
 1	\\nHard. Pays a relic and a gem
@@ -6757,6 +6764,7 @@
 1	_1_found
 1	_1_front.png
 1	_1_rise.png
+1	_2
 3	_2.png
 1	_2_back.png
 1	_2_fighting
@@ -9067,6 +9075,7 @@
 6	curse
 1	curse_power
 1	cursed
+1	cursed5_clears
 1	cursed_clears
 1	cursed_locked
 1	cursed_pharaoh
@@ -9284,7 +9293,7 @@
 2	deprecation
 2	depth
 1	depth_strider
-18	desc
+19	desc
 1	descend
 1	descent over
 1	desert
@@ -10107,6 +10116,7 @@
 1	exist are ignored, so entries for other overhauls are harmless. The
 2	exit
 1	exitt
+1	exorcist
 1	experience you pick up repairs it.
 2	explain
 1	explain {k}
@@ -10230,7 +10240,7 @@
 6	false
 2	fam
 1	families
-10	family
+11	family
 2	fan
 1	fancy_smoke_%d
 6	far
@@ -10521,7 +10531,7 @@
 2	funeral_constellation
 2	funny
 1	fury
-8	fx
+9	fx
 2	fx_
 1	fx_beam
 1	fx_glow
@@ -12134,7 +12144,7 @@
 1	ice_key2
 1	icecream
 15	icon
-50	id
+52	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -13319,6 +13329,8 @@
 1	massage
 1	massive w
 2	master
+3	mastery
+2	mastery_
 1	mat.
 3	mate
 2	material
@@ -13980,7 +13992,7 @@
 3	naga
 1	nagging
 5	nah
-79	name
+81	name
 1	named
 11	nameless
 1	nameless_chamber
@@ -14688,6 +14700,7 @@
 4	penitent
 1	peony
 1	people
+1	per_curse
 10	percent
 1	perform
 1	peril
@@ -16272,6 +16285,7 @@
 1	spoilers
 1	spoiling
 1	spoils
+1	spoils_mult
 2	spore_blossom
 1	sport
 7	spot
