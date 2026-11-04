@@ -209,7 +209,7 @@ public final class Build {
         }
         for (Boon c : curses) fx(p, c, 1);
         if (cls != null) fx(p, cls.passive(), 1);
-        if (cls != null && cls.mastery() != null && unlocked.contains("mastery_" + cls.id() + "_2")) fx(p, cls.mastery(), 1);
+        if (cls != null && cls.mastery() != null && unlocked.contains("mastery_" + cls.base() + "_2")) fx(p, cls.mastery(), 1);
         if (oath != null) fx(p, oath.passive(), 1);
         if (vitality > 0) attr(p, "minecraft:generic.max_health", "add", 2.0 * vitality, "vitality");
         p.setHealth(Math.min(p.getHealth(), p.getMaxHealth()));

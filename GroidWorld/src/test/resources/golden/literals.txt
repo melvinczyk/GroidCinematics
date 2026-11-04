@@ -1,4 +1,4 @@
-691	
+692	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -1141,7 +1141,7 @@
 1	-14.5 -60 0.5
 2	-48
 1	-8
-166	.
+167	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -6061,6 +6061,7 @@
 1	Your things are about to vanish. They're %s. Run.
 1	Your things are right here
 1	Your vigor grows (+1 heart).
+1	Your weapon becomes 
 1	Yours is the better listener, then.
 1	Yours looks tired.
 11	Z
@@ -6615,7 +6616,7 @@
 1	\\"minecraft:overworld\\". An empty list allows any dimension.
 1	\\"somemod:true_ender_dragon\\". Always used, even when
 1	\\"twilightforest:naga\\":[{\\"time\\":\\"
-1	\\\\*
+2	\\\\*
 3	\\\\.
 1	\\\\.$
 1	\\\\.\\\\d{8}-\\\\d{6}\\\\.nbt
@@ -6764,7 +6765,7 @@
 1	_1_found
 1	_1_front.png
 1	_1_rise.png
-1	_2
+2	_2
 3	_2.png
 1	_2_back.png
 1	_2_fighting
@@ -9069,7 +9070,7 @@
 1	cure me
 1	curing
 3	curio
-7	curios
+8	curios
 1	curios replace feet 0 @s with cataclysm:sturdy_boots
 1	curios replace hands 0 @s with cataclysm:blazing_grips
 6	curse
@@ -9998,7 +9999,7 @@
 1	envoy_end.png
 3	envoy_r
 1	envoy_test
-7	epic
+8	epic
 1	epic_material
 2	epoch
 2	equip
@@ -10034,6 +10035,7 @@
 1	everything is going wrong for me
 1	everything you brought
 1	evoker
+1	evolve
 2	evolved_charge_complete
 2	evolved_roar
 1	exactly
@@ -13330,7 +13332,7 @@
 1	massive w
 2	master
 3	mastery
-2	mastery_
+3	mastery_
 1	mat.
 3	mate
 2	material
@@ -14658,7 +14660,7 @@
 2	papon
 2	papons
 1	paradox
-2	parent
+4	parent
 2	park
 1	parryTicks
 2	participants
@@ -15072,7 +15074,7 @@
 2	rappidCutActive
 1	rappidCutFieldActive
 2	rappidCutTimer
-7	rare
+8	rare
 1	rare_material
 1	rarely
 17	rarity

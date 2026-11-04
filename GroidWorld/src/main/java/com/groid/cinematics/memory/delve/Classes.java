@@ -24,10 +24,16 @@ import java.util.Map;
  * {@code class_<id>}.
  */
 public final class Classes {
-    public record Cls(String id, String name, String lean, String desc, Map<String, String> armour, List<String> items, Boon passive, Boon mastery, String icon) {
+    public record Cls(String id, String name, String lean, String desc, Map<String, String> armour, List<String> items, Boon passive, Boon mastery, String icon, String parent, List<String> curios, List<String> evolve) {
         /** The Remembrance unlock that opens this class ("" for the Warrior). */
         public String unlock() {
+            if (!parent.isEmpty()) return "mastery_" + parent + "_2";                // a variant opens with its class's second mastery
             return id.equals(WARRIOR) ? "" : "class_" + id;
+        }
+
+        /** The class whose mastery and clear counts this one earns: itself, or the class it varies. */
+        public String base() {
+            return parent.isEmpty() ? id : parent;
         }
     }
 
@@ -65,13 +71,19 @@ public final class Classes {
                         mastery = DelveData.boonOf(m);
                     }
                     all.add(new Cls(o.get("id").getAsString(), o.get("name").getAsString(), o.get("lean").getAsString(), o.get("desc").getAsString(), armour, items,
-                            DelveData.boonOf(boon), mastery, o.get("icon").getAsString()));
+                            DelveData.boonOf(boon), mastery, o.get("icon").getAsString(), o.has("parent") ? o.get("parent").getAsString() : "", strings(kit, "curios"), strings(o, "evolve")));
                 }
             } catch (Exception e) {
                 GroidCinematics.LOG.error("[delve] cannot read classes.json", e);
             }
         }
         return all;
+    }
+
+    private static List<String> strings(JsonObject o, String k) {
+        List<String> out = new ArrayList<>();
+        if (o.has(k)) for (JsonElement e : o.getAsJsonArray(k)) out.add(e.getAsString());
+        return out;
     }
 
     public static Cls of(String id) {
@@ -107,7 +119,33 @@ public final class Classes {
             if (!s.isEmpty() && slot < 9) p.getInventory().setItem(slot++, s);
         }
         p.getInventory().selected = 0;
+        for (String k : c.curios()) {                                                   // real accessories, worn from the start: their tags count for synergies
+            ItemStack s = stack(k);
+            if (!s.isEmpty() && !CurioPool.equip(p, s)) p.getInventory().add(s);
+        }
         p.inventoryMenu.broadcastChanges();
+    }
+
+    /**
+     * A guardian has fallen: the signature weapon becomes its next form (docs/delve/KITS.md), made Apotheosis loot of a rarity that grows with the step. Only if the player still
+     * carries the weapon it replaces. Answers the new stack, or empty.
+     */
+    public static ItemStack evolve(ServerPlayer p, Cls c, int step, net.minecraft.util.RandomSource r) {
+        if (c == null || step >= c.evolve().size() || c.items().isEmpty()) return ItemStack.EMPTY;
+        String from = (step == 0 ? c.items().get(0) : c.evolve().get(step - 1)).split("\\*")[0];
+        ItemStack next = stack(c.evolve().get(step));
+        if (next.isEmpty()) return ItemStack.EMPTY;
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            ResourceLocation id = s.isEmpty() ? null : ForgeRegistries.ITEMS.getKey(s.getItem());
+            if (id == null || !id.toString().equals(from)) continue;
+            ItemStack up = GearPool.affix(next, step == 0 ? "rare" : "epic", r);
+            inv.setItem(i, up);
+            p.inventoryMenu.broadcastChanges();
+            return up;
+        }
+        return ItemStack.EMPTY;
     }
 
     /** {@code mod:item} or {@code mod:item*count}; empty when not installed. */

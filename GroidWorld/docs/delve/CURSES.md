@@ -1,6 +1,6 @@
 # Delve curses, class mastery and the nine classes
 
-Built 2026-11-04 on `claude/delve-curses-mastery` (0.171.0). Builds on `OVERHAUL.md` (read it first; its owner corrections still win: no dash/Arts/flasks, plain words, no new screens without a mockup).
+Built 2026-11-04 on `claude/delve-curses-mastery` (0.171.0); the kits were redone in `KITS.md` (0.172.0). Builds on `OVERHAUL.md` (read it first; its owner corrections still win: no dash/Arts/flasks, plain words, no new screens without a mockup).
 Audit result that started this pass: gear, boons, kits, Pacts, facets, deeds and Spoils already existed; the thin parts were **curses** (four stat trades, no severity,
 no way off them but a rest) and **kits** (six classes with nothing to master). Party runs and more events were left alone by the owner's call.
 
