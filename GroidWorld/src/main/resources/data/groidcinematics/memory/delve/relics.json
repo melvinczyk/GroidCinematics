@@ -1,0 +1,1254 @@
+{
+ "_comment": "Relics (docs/delve/OVERHAUL.md section 5): unique, one of each, slot capped. Same record as a boon, effects in boons.json plus proc. evolved: never drawn, only reached by evolve {tag, count, into}. unlock: a Remembrance unlock or deed grant it waits on.",
+ "relics": [
+  {
+   "id": "ember_censer",
+   "name": "Ember Censer",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Kills ignite foes within 4 blocks.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "ignite",
+     "v": 3,
+     "r": 4
+    }
+   ],
+   "tags": [
+    "fire"
+   ],
+   "evolve": {
+    "tag": "fire",
+    "count": 4,
+    "into": "inferno_censer"
+   }
+  },
+  {
+   "id": "inferno_censer",
+   "name": "Inferno Censer",
+   "family": "Relic",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "Evolved. Kills ignite foes within 6 blocks; +25% damage to burning foes.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "ignite",
+     "v": 4,
+     "r": 6
+    },
+    {
+     "t": "dmg",
+     "v": 0.25,
+     "when": "burning"
+    }
+   ],
+   "tags": [
+    "fire"
+   ],
+   "evolved": true
+  },
+  {
+   "id": "cinder_heart",
+   "name": "Cinder Heart",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Whatever strikes you burns. Being struck gives Fire Resistance.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hurt",
+     "act": "ignite",
+     "v": 4
+    },
+    {
+     "t": "hurt_effect",
+     "effect": "minecraft:fire_resistance",
+     "dur": 120,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "tags": [
+    "fire",
+    "guard"
+   ]
+  },
+  {
+   "id": "phoenix_ash",
+   "name": "Phoenix Ash",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Killing a burning foe heals 2 health. You take 10% more damage.",
+   "fx": [
+    {
+     "t": "kill_heal",
+     "when": "burning",
+     "v": 2
+    },
+    {
+     "t": "taken_mult",
+     "v": 0.1
+    }
+   ],
+   "tags": [
+    "fire",
+    "sustain"
+   ]
+  },
+  {
+   "id": "rime_lantern",
+   "name": "Rime Lantern",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Dashing chills foes within 4 blocks.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "dash",
+     "act": "chill",
+     "v": 60,
+     "r": 4
+    }
+   ],
+   "tags": [
+    "ice"
+   ],
+   "evolve": {
+    "tag": "ice",
+    "count": 4,
+    "into": "winter_heart"
+   }
+  },
+  {
+   "id": "winter_heart",
+   "name": "Winter Heart",
+   "family": "Relic",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "Evolved. Dashing chills foes within 6 blocks; +30% damage to chilled foes.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "dash",
+     "act": "chill",
+     "v": 80,
+     "r": 6
+    },
+    {
+     "t": "dmg",
+     "v": 0.3,
+     "when": "slowed"
+    }
+   ],
+   "tags": [
+    "ice"
+   ],
+   "evolved": true
+  },
+  {
+   "id": "glacial_anvil",
+   "name": "Glacial Anvil",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "A quarter of your blows chill. +20% damage to chilled foes.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "chill",
+     "v": 50,
+     "chance": 0.25
+    },
+    {
+     "t": "dmg",
+     "v": 0.2,
+     "when": "slowed"
+    }
+   ],
+   "tags": [
+    "ice",
+    "heavy"
+   ]
+  },
+  {
+   "id": "catalyst_stone",
+   "name": "Catalyst Stone",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Reactions hit 50% harder. You take 10% more damage.",
+   "fx": [
+    {
+     "t": "reaction_mult",
+     "v": 0.5
+    },
+    {
+     "t": "taken_mult",
+     "v": 0.1
+    }
+   ],
+   "tags": [
+    "storm",
+    "fire",
+    "ice"
+   ]
+  },
+  {
+   "id": "static_coil",
+   "name": "Static Coil",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "A third of your blows add Shock.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "shock",
+     "v": 1,
+     "chance": 0.33
+    }
+   ],
+   "tags": [
+    "storm"
+   ],
+   "evolve": {
+    "tag": "storm",
+    "count": 4,
+    "into": "tempest_coil"
+   }
+  },
+  {
+   "id": "tempest_coil",
+   "name": "Tempest Coil",
+   "family": "Relic",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "Evolved. Every blow adds Shock; crits arc for 50% to foes within 5.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "shock",
+     "v": 1
+    },
+    {
+     "t": "proc",
+     "on": "crit",
+     "act": "chain",
+     "v": 0.5,
+     "r": 5
+    }
+   ],
+   "tags": [
+    "storm"
+   ],
+   "evolved": true
+  },
+  {
+   "id": "lightning_rod",
+   "name": "Lightning Rod",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Struck: a blast around you and Shock on your attacker (every 3 s).",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hurt",
+     "act": "nova",
+     "v": 0.6,
+     "r": 3,
+     "cd": 60
+    },
+    {
+     "t": "proc",
+     "on": "hurt",
+     "act": "shock",
+     "v": 2,
+     "cd": 60
+    }
+   ],
+   "tags": [
+    "storm",
+    "guard"
+   ]
+  },
+  {
+   "id": "arc_battery",
+   "name": "Arc Battery",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Your Art adds two Shock to foes within 8 blocks.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "art",
+     "act": "shock",
+     "v": 2,
+     "r": 8
+    }
+   ],
+   "tags": [
+    "storm",
+    "art"
+   ]
+  },
+  {
+   "id": "hooked_blade",
+   "name": "Hooked Blade",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Crits add two Bleed; 8% chance of a 1.5x strike.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "crit",
+     "act": "bleed",
+     "v": 2
+    },
+    {
+     "t": "crit",
+     "chance": 0.08,
+     "v": 1.5
+    }
+   ],
+   "tags": [
+    "bleed",
+    "crit"
+   ],
+   "evolve": {
+    "tag": "bleed",
+    "count": 4,
+    "into": "butchers_hook"
+   }
+  },
+  {
+   "id": "butchers_hook",
+   "name": "Butcher's Hook",
+   "family": "Relic",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "Evolved. Every blow adds Bleed; kills spread three Bleed to foes within 4.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "bleed",
+     "v": 1
+    },
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "bleed",
+     "v": 3,
+     "r": 4
+    }
+   ],
+   "tags": [
+    "bleed"
+   ],
+   "evolved": true
+  },
+  {
+   "id": "leech_vial",
+   "name": "Leech Vial",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Killing a bleeding foe heals 4% of your health.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "heal",
+     "v": 0.04,
+     "when": "bleeding"
+    }
+   ],
+   "tags": [
+    "bleed",
+    "sustain"
+   ]
+  },
+  {
+   "id": "open_wound",
+   "name": "Open Wound",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "+30% damage to bleeding foes. You take 10% more damage.",
+   "fx": [
+    {
+     "t": "dmg",
+     "v": 0.3,
+     "when": "bleeding"
+    },
+    {
+     "t": "taken_mult",
+     "v": 0.1
+    }
+   ],
+   "tags": [
+    "bleed"
+   ]
+  },
+  {
+   "id": "duellists_coin",
+   "name": "Duellist's Coin",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Crits cut your Art's cooldown by a second (every half second); 8% chance of a 1.5x strike.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "crit",
+     "act": "cdr",
+     "v": 1,
+     "cd": 10
+    },
+    {
+     "t": "crit",
+     "chance": 0.08,
+     "v": 1.5
+    }
+   ],
+   "tags": [
+    "crit",
+    "art"
+   ]
+  },
+  {
+   "id": "glass_stiletto",
+   "name": "Glass Stiletto",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "25% chance to strike for 2.4x. -4 maximum health.",
+   "fx": [
+    {
+     "t": "crit",
+     "chance": 0.25,
+     "v": 2.4
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.max_health",
+     "op": "add",
+     "v": -4
+    }
+   ],
+   "tags": [
+    "crit",
+    "fast"
+   ]
+  },
+  {
+   "id": "hummingbird",
+   "name": "Hummingbird",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Kills give back a dash (every 2 s).",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "dash",
+     "v": 1,
+     "cd": 40
+    }
+   ],
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "flow_state",
+   "name": "Flow State",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Dashing gives Strength I for 3 seconds.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "dash",
+     "act": "effect",
+     "v": 0,
+     "effect": "minecraft:strength",
+     "dur": 60,
+     "amp": 0
+    }
+   ],
+   "tags": [
+    "fast",
+    "crit"
+   ]
+  },
+  {
+   "id": "tower_shard",
+   "name": "Tower Shard",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Each room's fight begins with 4 absorption. +25% damage while you hold absorption.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "room_start",
+     "act": "absorb",
+     "v": 4
+    },
+    {
+     "t": "dmg",
+     "v": 0.25,
+     "when": "shielded"
+    }
+   ],
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "mirror_plate",
+   "name": "Mirror Plate",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Attackers take 50% of what they deal back. -10% movement speed.",
+   "fx": [
+    {
+     "t": "thorns",
+     "v": 0.5
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.movement_speed",
+     "op": "multiply_base",
+     "v": -0.1
+    }
+   ],
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "bulwark_drum",
+   "name": "Bulwark Drum",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Your Art gives 6 absorption.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "art",
+     "act": "absorb",
+     "v": 6
+    }
+   ],
+   "tags": [
+    "guard",
+    "art"
+   ]
+  },
+  {
+   "id": "iron_vow",
+   "name": "Iron Vow",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "+8 armor. -15% attack speed.",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 8
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_speed",
+     "op": "multiply_base",
+     "v": -0.15
+    }
+   ],
+   "tags": [
+    "guard",
+    "heavy"
+   ]
+  },
+  {
+   "id": "worldbreaker",
+   "name": "Worldbreaker",
+   "family": "Relic",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "Every fourth blow sends a shockwave of 80% to foes within 3. -20% attack speed.",
+   "fx": [
+    {
+     "t": "nth_hit",
+     "amp": 4,
+     "v": 0.8
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_speed",
+     "op": "multiply_base",
+     "v": -0.2
+    }
+   ],
+   "tags": [
+    "heavy"
+   ]
+  },
+  {
+   "id": "anvil_charm",
+   "name": "Anvil Charm",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "+35% damage against foes at full health.",
+   "fx": [
+    {
+     "t": "first_strike",
+     "v": 0.35
+    }
+   ],
+   "tags": [
+    "heavy"
+   ]
+  },
+  {
+   "id": "vampire_tooth",
+   "name": "Vampire Tooth",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Heal 6% of the damage you deal. One flask fewer.",
+   "fx": [
+    {
+     "t": "lifesteal",
+     "v": 0.06
+    },
+    {
+     "t": "flask_max",
+     "v": -1
+    }
+   ],
+   "tags": [
+    "sustain"
+   ]
+  },
+  {
+   "id": "bottomless_flask",
+   "name": "Bottomless Flask",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "One more flask; flasks heal a tenth more.",
+   "fx": [
+    {
+     "t": "flask_max",
+     "v": 1
+    },
+    {
+     "t": "flask_heal",
+     "v": 0.1
+    }
+   ],
+   "tags": [
+    "sustain"
+   ]
+  },
+  {
+   "id": "healing_surge",
+   "name": "Healing Surge",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Drinking a flask blasts foes within 4 blocks.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "flask",
+     "act": "nova",
+     "v": 1.5,
+     "r": 4
+    }
+   ],
+   "tags": [
+    "sustain",
+    "art"
+   ]
+  },
+  {
+   "id": "red_thread",
+   "name": "Red Thread",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "+30% damage below 40% health. Healing is a quarter weaker.",
+   "fx": [
+    {
+     "t": "low_health",
+     "v": 0.3
+    },
+    {
+     "t": "heal_mult",
+     "v": -0.25
+    }
+   ],
+   "tags": [
+    "heavy"
+   ]
+  },
+  {
+   "id": "deaths_door",
+   "name": "Death's Door",
+   "family": "Relic",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "+60% damage below 40% health; kills heal 5% of your health. -20% maximum health.",
+   "fx": [
+    {
+     "t": "low_health",
+     "v": 0.6
+    },
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "heal",
+     "v": 0.05
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.max_health",
+     "op": "multiply_base",
+     "v": -0.2
+    }
+   ],
+   "tags": [
+    "sustain",
+    "heavy"
+   ]
+  },
+  {
+   "id": "quiver_of_echoes",
+   "name": "Quiver of Echoes",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Your shots arc for 40% to foes within 5.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "chain",
+     "v": 0.4,
+     "r": 5,
+     "when": "shot",
+     "cd": 5
+    }
+   ],
+   "tags": [
+    "ranged",
+    "storm"
+   ]
+  },
+  {
+   "id": "hunters_lens",
+   "name": "Hunter's Lens",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "+40% damage to foes more than 10 blocks away.",
+   "fx": [
+    {
+     "t": "dmg",
+     "v": 0.4,
+     "when": "far"
+    }
+   ],
+   "tags": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "marksman_sigil",
+   "name": "Marksman's Sigil",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Your shots leave a mark; a fourth bursts for 10% of the foe's health.",
+   "fx": [
+    {
+     "t": "mark",
+     "amp": 4,
+     "v": 0.1
+    },
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "mark",
+     "v": 1,
+     "when": "shot"
+    }
+   ],
+   "tags": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "death_ledger",
+   "name": "Death Ledger",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Marks burst at three for 8%; killing a marked foe gives back a dash.",
+   "fx": [
+    {
+     "t": "mark",
+     "amp": 3,
+     "v": 0.08
+    },
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "dash",
+     "v": 1,
+     "when": "marked",
+     "cd": 40
+    }
+   ],
+   "tags": [
+    "crit",
+    "ranged"
+   ]
+  },
+  {
+   "id": "tempo_rune",
+   "name": "Tempo Rune",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Kills cut your Art's cooldown by a second.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "cdr",
+     "v": 1,
+     "cd": 5
+    }
+   ],
+   "tags": [
+    "art"
+   ]
+  },
+  {
+   "id": "overcharged_core",
+   "name": "Overcharged Core",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Your Art is half again as strong. Its cooldown is a quarter longer.",
+   "fx": [
+    {
+     "t": "art_power",
+     "v": 0.5
+    },
+    {
+     "t": "art_cd",
+     "v": 0.25
+    }
+   ],
+   "tags": [
+    "art"
+   ]
+  },
+  {
+   "id": "spark_of_genius",
+   "name": "Spark of Genius",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Using your Art gives back a dash.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "art",
+     "act": "dash",
+     "v": 1
+    }
+   ],
+   "tags": [
+    "art",
+    "fast"
+   ]
+  },
+  {
+   "id": "twin_art",
+   "name": "Twin Art",
+   "family": "Relic",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "Your Art also blasts foes within 5 for twice your blow. Its cooldown is a fifth longer.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "art",
+     "act": "nova",
+     "v": 2,
+     "r": 5
+    },
+    {
+     "t": "art_cd",
+     "v": 0.2
+    }
+   ],
+   "tags": [
+    "art"
+   ]
+  },
+  {
+   "id": "wind_boots",
+   "name": "Wind Boots",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "One more dash.",
+   "fx": [
+    {
+     "t": "dash_charges",
+     "v": 1
+    }
+   ],
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "comet_greaves",
+   "name": "Comet Greaves",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Dashing strikes foes within 2.5 blocks for your blow's worth.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "dash",
+     "act": "nova",
+     "v": 1,
+     "r": 2.5
+    }
+   ],
+   "tags": [
+    "fast",
+    "heavy"
+   ]
+  },
+  {
+   "id": "phantom_sash",
+   "name": "Phantom Sash",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Dashing gives 2 absorption (every 2 s).",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "dash",
+     "act": "absorb",
+     "v": 2,
+     "cd": 40
+    }
+   ],
+   "tags": [
+    "guard",
+    "fast"
+   ]
+  },
+  {
+   "id": "alpha_collar",
+   "name": "Alpha Collar",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Your allies are half again as strong.",
+   "fx": [
+    {
+     "t": "ally_power",
+     "v": 0.5
+    }
+   ],
+   "tags": [
+    "ally"
+   ]
+  },
+  {
+   "id": "pack_bond",
+   "name": "Pack Bond",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Your allies gain 12% for every relic you hold.",
+   "fx": [
+    {
+     "t": "ally_power",
+     "v": 0.12,
+     "tag": "relic"
+    }
+   ],
+   "tags": [
+    "ally"
+   ]
+  },
+  {
+   "id": "misers_ring",
+   "name": "Miser's Ring",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "+30% Fragments.",
+   "fx": [
+    {
+     "t": "frag_mult",
+     "v": 0.3
+    }
+   ],
+   "tags": [
+    "loot"
+   ]
+  },
+  {
+   "id": "tithe_stone",
+   "name": "Tithe Stone",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Each fight room cleared pays 6 Fragments.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "room_clear",
+     "act": "frag",
+     "v": 6
+    }
+   ],
+   "tags": [
+    "loot"
+   ]
+  },
+  {
+   "id": "gamblers_die",
+   "name": "Gambler's Die",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "15% chance to strike for 2x. Kills sometimes pay 2 Fragments.",
+   "fx": [
+    {
+     "t": "crit",
+     "chance": 0.15,
+     "v": 2
+    },
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "frag",
+     "v": 2,
+     "chance": 0.25
+    }
+   ],
+   "tags": [
+    "loot",
+    "crit"
+   ]
+  },
+  {
+   "id": "war_horn",
+   "name": "War Horn",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Each fight begins with a blast around you and Speed I for 5 s.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "room_start",
+     "act": "nova",
+     "v": 1,
+     "r": 6
+    },
+    {
+     "t": "proc",
+     "on": "room_start",
+     "act": "effect",
+     "v": 0,
+     "effect": "minecraft:speed",
+     "dur": 100,
+     "amp": 0
+    }
+   ],
+   "tags": [
+    "heavy",
+    "swarm"
+   ]
+  },
+  {
+   "id": "trophy_rack",
+   "name": "Trophy Rack",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "An elite's death cuts your Art's cooldown by 5 seconds.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "elite_kill",
+     "act": "cdr",
+     "v": 5
+    }
+   ],
+   "tags": [
+    "art",
+    "heavy"
+   ]
+  },
+  {
+   "id": "penitents_chain",
+   "name": "Penitent's Chain",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "+15% damage for each curse you carry.",
+   "fx": [
+    {
+     "t": "curse_power",
+     "v": 0.15
+    }
+   ],
+   "tags": [
+    "heavy"
+   ],
+   "unlock": "relic_lore"
+  },
+  {
+   "id": "rot_censer",
+   "name": "Rot Censer",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Your blows poison a quarter of the time; +25% damage to poisoned foes.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "poison",
+     "v": 60,
+     "chance": 0.25
+    },
+    {
+     "t": "dmg",
+     "v": 0.25,
+     "when": "poisoned"
+    }
+   ],
+   "tags": [
+    "bleed"
+   ],
+   "unlock": "relic_lore"
+  },
+  {
+   "id": "kindled_blade",
+   "name": "Kindled Blade",
+   "family": "Relic",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "A third of your blows ignite; a third chill. Let them meet.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "ignite",
+     "v": 3,
+     "chance": 0.33
+    },
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "chill",
+     "v": 50,
+     "chance": 0.33
+    }
+   ],
+   "tags": [
+    "fire",
+    "ice"
+   ],
+   "unlock": "deed_reactor"
+  },
+  {
+   "id": "beast_totem",
+   "name": "Beast Totem",
+   "family": "Relic",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "Your Art's cooldown is 15% shorter; an elite's death heals you 10%.",
+   "fx": [
+    {
+     "t": "art_cd",
+     "v": -0.15
+    },
+    {
+     "t": "proc",
+     "on": "elite_kill",
+     "act": "heal",
+     "v": 0.1
+    }
+   ],
+   "tags": [
+    "ally",
+    "art"
+   ],
+   "unlock": "deed_collector"
+  },
+  {
+   "id": "threshing_chain",
+   "name": "Threshing Chain",
+   "family": "Relic",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Kills blast foes within 3 for half a blow (every half second).",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "burst",
+     "v": 0.5,
+     "r": 3,
+     "cd": 10
+    }
+   ],
+   "tags": [
+    "swarm",
+    "heavy"
+   ]
+  }
+ ]
+}

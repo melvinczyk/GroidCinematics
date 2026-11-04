@@ -10,7 +10,11 @@ public enum Trait {
     WARDING("Warding", "Cannot be hurt while another foe stands near it."),
     VORTEX("Vortex", "Drags you to it."),
     JAILER("Jailer", "Roots you where you stand."),
-    MORTAR("Mortar", "Lobs blasts where you stand.");
+    MORTAR("Mortar", "Lobs blasts where you stand."),
+    CHARGER("Charger", "Charges down a line it marks on the floor."),
+    NOVA("Nova", "Sends out a ring: jump it or dash through."),
+    REFLECTING("Reflecting", "Shimmers; blows struck then come back at half."),
+    HEXING("Hexing", "A ring that stops your dash.");
 
     public final String label, desc;
 

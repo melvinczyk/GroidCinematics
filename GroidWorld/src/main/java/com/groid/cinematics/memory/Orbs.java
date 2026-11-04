@@ -50,8 +50,17 @@ public final class Orbs {
         return new ItemStack((unquiet ? UNQUIET : PLAIN).get(tier).get());
     }
 
-    /** An orb of {@code tier}, Unquiet at the configured chance. */
+    /** An orb of {@code tier}, Unquiet at the configured chance, a third of them with a facet (docs/delve/OVERHAUL.md section 6). */
     public static ItemStack roll(OrbTier tier, net.minecraft.util.RandomSource rnd) {
-        return stack(tier, rnd.nextDouble() < com.groid.cinematics.CineConfig.ORB_UNQUIET_CHANCE.get());
+        ItemStack s = stack(tier, rnd.nextDouble() < com.groid.cinematics.CineConfig.ORB_UNQUIET_CHANCE.get());
+        com.groid.cinematics.memory.delve.Facet.roll(s, rnd);
+        return s;
+    }
+
+    /** The orb a journal owes back, as it was: its Pact and facet with it. */
+    static ItemStack refund(net.minecraft.nbt.CompoundTag journal, OrbTier tier, boolean unquiet) {
+        ItemStack s = stack(tier, unquiet);
+        if (journal.contains("orb")) s.setTag(journal.getCompound("orb").copy());
+        return s;
     }
 }

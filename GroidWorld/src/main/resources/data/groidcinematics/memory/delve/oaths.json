@@ -1,0 +1,77 @@
+{
+ "_comment": "Oaths (docs/delve/OVERHAUL.md section 7): one per delve, chosen at the entrance, each a trade. Bought in the Remembrance tree (oath_<id>).",
+ "oaths": [
+  {
+   "id": "steel",
+   "name": "Oath of Steel",
+   "cost": 120,
+   "desc": "+20% damage. Shops sell no healing draught.",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_damage",
+     "op": "multiply_base",
+     "v": 0.2
+    }
+   ],
+   "no_shop_heal": true
+  },
+  {
+   "id": "collector",
+   "name": "Oath of the Collector",
+   "cost": 150,
+   "desc": "One more relic slot. Boon drafts offer two cards, not three.",
+   "fx": [],
+   "slots": 1,
+   "draft": 2
+  },
+  {
+   "id": "pathfinder",
+   "name": "Oath of the Pathfinder",
+   "cost": 120,
+   "desc": "+30% Fragments. A Nemesis is always offered from floor 2. -10% maximum health.",
+   "fx": [
+    {
+     "t": "frag_mult",
+     "v": 0.3
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.max_health",
+     "op": "multiply_base",
+     "v": -0.1
+    }
+   ],
+   "nemesis": true
+  },
+  {
+   "id": "ash",
+   "name": "Oath of Ash",
+   "cost": 160,
+   "desc": "No flasks. Kills heal 2 health.",
+   "fx": [
+    {
+     "t": "kill_heal",
+     "v": 2
+    }
+   ],
+   "flasks": -99
+  },
+  {
+   "id": "tempest",
+   "name": "Oath of the Tempest",
+   "cost": 180,
+   "desc": "Your dash recovers twice as fast. Your Art takes half again as long.",
+   "fx": [
+    {
+     "t": "dash_cd",
+     "v": -0.5
+    },
+    {
+     "t": "art_cd",
+     "v": 0.5
+    }
+   ]
+  }
+ ]
+}

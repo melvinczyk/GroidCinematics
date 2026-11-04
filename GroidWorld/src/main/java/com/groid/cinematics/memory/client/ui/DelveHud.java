@@ -18,6 +18,7 @@ import static com.groid.cinematics.board.client.ForgeFx.*;
 public final class DelveHud {
     private static final int X = 6, Y = 6, W = 150;
     private static CineNetwork.DelveHud s;
+    private static CineNetwork.DelveVerbs v;
     private static long shownAt, goneAt, popAt, openAt;
     private static float shownFragments;
     private static int lastFragments, popValue;
@@ -47,6 +48,15 @@ public final class DelveHud {
             lastFragments = m.fragments();
         }
         s = m;
+    }
+
+    /** From the server: how the verbs stand. */
+    public static void verbs(CineNetwork.DelveVerbs m) {
+        v = m;
+    }
+
+    public static boolean active() {
+        return s != null;
     }
 
     public static void register(RegisterGuiOverlaysEvent e) {
@@ -128,5 +138,27 @@ public final class DelveHud {
         }
         if (!s.mutator().isEmpty()) text(g, s.mutator(), X + 8, y + 11, 0xB560FF, 1);
         g.pose().popPose();
+        drawVerbs(g, mc);
+    }
+
+    /** Bottom left: dash, Art, flask with their keys; the clock and the relic slots above them. */
+    private static void drawVerbs(GuiGraphics g, Minecraft mc) {
+        if (v == null) return;
+        int h = mc.getWindow().getGuiScaledHeight(), x = 6, y = h - 40, w = 120;
+        fill(g, x, y - 12, x + w, y + 34, SOOT, .78f);
+        frame(g, x, y - 12, w, 46, 1, EDGE, .9f);
+        int m = v.secondsLeft() / 60, sec = v.secondsLeft() % 60;
+        text(g, String.format("%d:%02d", m, sec), x + 4, y - 10, v.secondsLeft() < 300 ? 0xFF8A6A : ASH, 1);
+        textR(g, "Relics " + v.relics() + "/" + v.slots(), x + w - 4, y - 10, STEEL, 1);
+        chip(g, x + 4, y, w - 8, com.groid.cinematics.memory.client.DelveKeys.DASH.getTranslatedKeyMessage().getString(), "Dash " + v.dashes() + "/" + v.dashMax(), v.dashes() > 0 ? 100 : v.dashPct(), 0x7FD0E8);
+        chip(g, x + 4, y + 11, w - 8, com.groid.cinematics.memory.client.DelveKeys.ART.getTranslatedKeyMessage().getString(), v.artSecs() > 0 ? v.art() + " " + v.artSecs() + "s" : v.art(), v.artPct(), 0xFFD24A);
+        chip(g, x + 4, y + 22, w - 8, com.groid.cinematics.memory.client.DelveKeys.FLASK.getTranslatedKeyMessage().getString(), "Flask " + v.flasks() + "/" + v.flaskMax(), v.flaskMax() <= 0 ? 0 : v.flasks() * 100 / v.flaskMax(), 0x8FE08F);
+    }
+
+    private static void chip(GuiGraphics g, float x, float y, float w, String key, String label, int pct, int color) {
+        fill(g, x, y, x + w, y + 10, PLATE, 1);
+        fill(g, x, y, x + w * Mth.clamp(pct, 0, 100) / 100f, y + 10, color, pct >= 100 ? .35f : .18f);
+        text(g, cut(key, 30), x + 2, y + 1, pct >= 100 ? HOT : DIM, 1);
+        text(g, cut(label, (int) (w - 36)), x + 34, y + 1, pct >= 100 ? ASH : DIM, 1);
     }
 }

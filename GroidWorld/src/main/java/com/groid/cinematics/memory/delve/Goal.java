@@ -9,7 +9,15 @@ public enum Goal {
     /** One marked foe whose escort keeps coming while it lives; its death ends the fight. */
     HUNT("Champion hunt", "Kill the marked one; its escort falls with it."),
     /** Rounds, each harder: claim the spoils after any of them, or fight on for more. */
-    TRIAL("Arena trial", "Up to three rounds. Claim after any, or fight on for more.");
+    TRIAL("Arena trial", "Up to three rounds. Claim after any, or fight on for more."),
+    /** Survive until the time is up; what is left then crumbles. */
+    HOLD("Hold", "Survive until the time is up."),
+    /** Charge every circle by standing in it while foes press in. */
+    RITUAL("Ritual", "Stand in each circle until it is charged."),
+    /** Keep a pylon standing until the time is up; if it falls the fight goes on and the room pays nothing. */
+    WARD("Ward", "Keep the pylon standing until the time is up."),
+    /** A boss: its rule and phases on top of its own fight (never chosen for a room by {@link Plan}). */
+    BOSS("Boss", "The end of the road.");
 
     public final String label, desc;
 

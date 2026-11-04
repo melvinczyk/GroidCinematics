@@ -1,59 +1,1299 @@
 {
-  "_comment": "Boons are drafted three at a time; rarity weights are 60/28/9/3. max = how many times one can be taken. Effects: attr (attribute modifier, op add|multiply_base|multiply_total, stacks multiply v), lifesteal, thorns, kill_heal, kill_absorb, crit (chance, v = multiplier), first_strike, low_health, hit_fire (v = seconds), hit_effect (effect, dur ticks, amp, chance), taken_mult (damage taken x (1+v)), no_heal (no natural regeneration), frag_mult. Synergy effects: tag (strength x the items you hold with that tag: boons by stacks, gear and curios by derived tags), dmg with when (burning|slowed|elite|wounded|surrounded), kill_effect/hurt_effect (an effect on the player, chance 0-1), kill_burst (share of the victim max health as fire damage around it), crit_burst (share of the hit to foes within 4), kill_heal with when burning. tags on a boon: fire ice crit fast heavy ranged sustain guard storm bleed swarm loot. Curses use the same effects and are only offered as bargains.",
-  "boons": [
-    {"id": "keen_edge", "name": "Keen Edge", "family": "Edge", "rarity": "common", "max": 3, "desc": "+10% damage.", "fx": [{"t": "attr", "attr": "minecraft:generic.attack_damage", "op": "multiply_base", "v": 0.10}]},
-    {"id": "opening_strike", "name": "Opening Strike", "family": "Edge", "rarity": "rare", "max": 1, "desc": "+60% damage against enemies at full health.", "fx": [{"t": "first_strike", "v": 0.6}]},
-    {"id": "lucky_blow", "name": "Lucky Blow", "family": "Edge", "rarity": "rare", "max": 2, "desc": "20% chance to strike for double damage.", "fx": [{"t": "crit", "chance": 0.2, "v": 2.0}]},
-    {"id": "berserkers_wake", "name": "Berserker's Wake", "family": "Edge", "rarity": "epic", "max": 1, "desc": "+50% damage below 40% health.", "fx": [{"t": "low_health", "v": 0.5}]},
-    {"id": "stoneskin", "name": "Stoneskin", "family": "Guard", "rarity": "common", "max": 3, "desc": "+2 armor.", "fx": [{"t": "attr", "attr": "minecraft:generic.armor", "op": "add", "v": 2.0}]},
-    {"id": "bulwark_heart", "name": "Bulwark Heart", "family": "Guard", "rarity": "common", "max": 3, "desc": "+4 maximum health.", "fx": [{"t": "attr", "attr": "minecraft:generic.max_health", "op": "add", "v": 4.0}]},
-    {"id": "thorned_mantle", "name": "Thorned Mantle", "family": "Guard", "rarity": "rare", "max": 2, "desc": "Attackers take 40% of the damage they deal back.", "fx": [{"t": "thorns", "v": 0.4}]},
-    {"id": "fleet_foot", "name": "Fleet Foot", "family": "Step", "rarity": "common", "max": 3, "desc": "+8% movement speed.", "fx": [{"t": "attr", "attr": "minecraft:generic.movement_speed", "op": "multiply_base", "v": 0.08}]},
-    {"id": "quickened", "name": "Quickened", "family": "Step", "rarity": "rare", "max": 2, "desc": "+15% attack speed.", "fx": [{"t": "attr", "attr": "minecraft:generic.attack_speed", "op": "multiply_base", "v": 0.15}]},
-    {"id": "ember_touch", "name": "Ember Touch", "family": "Spark", "rarity": "common", "max": 1, "desc": "Your blows set enemies alight for 4 seconds.", "fx": [{"t": "hit_fire", "v": 4}]},
-    {"id": "frostbite", "name": "Frostbite", "family": "Spark", "rarity": "rare", "max": 1, "desc": "30% chance to slow an enemy.", "fx": [{"t": "hit_effect", "effect": "minecraft:slowness", "dur": 80, "amp": 2, "chance": 0.3}]},
-    {"id": "venom_edge", "name": "Venom Edge", "family": "Spark", "rarity": "rare", "max": 1, "desc": "30% chance to poison an enemy.", "fx": [{"t": "hit_effect", "effect": "minecraft:poison", "dur": 100, "amp": 1, "chance": 0.3}]},
-    {"id": "scavenger", "name": "Scavenger", "family": "Mind", "rarity": "common", "max": 2, "desc": "Kills grant 2 absorption.", "fx": [{"t": "kill_absorb", "v": 2.0}]},
-    {"id": "fragment_lens", "name": "Fragment Lens", "family": "Mind", "rarity": "common", "max": 2, "desc": "+40% Fragments.", "fx": [{"t": "frag_mult", "v": 0.4}]},
-    {"id": "lifedrinker", "name": "Lifedrinker", "family": "Tide", "rarity": "rare", "max": 2, "desc": "Heal for 8% of the damage you deal.", "fx": [{"t": "lifesteal", "v": 0.08}]},
-    {"id": "mending_breath", "name": "Mending Breath", "family": "Tide", "rarity": "common", "max": 2, "desc": "Kills heal 1 health.", "fx": [{"t": "kill_heal", "v": 1.0}]},
-    {"id": "hundred_cuts", "name": "Hundred Cuts", "family": "Edge", "rarity": "legendary", "max": 1, "desc": "+45% attack speed, -15% damage.", "fx": [{"t": "attr", "attr": "minecraft:generic.attack_speed", "op": "multiply_base", "v": 0.45}, {"t": "attr", "attr": "minecraft:generic.attack_damage", "op": "multiply_base", "v": -0.15}]},
-    {"id": "blood_feast", "name": "Blood Feast", "family": "Tide", "rarity": "legendary", "max": 1, "desc": "Heal for 20% of the damage you deal; -6 maximum health.", "fx": [{"t": "lifesteal", "v": 0.2}, {"t": "attr", "attr": "minecraft:generic.max_health", "op": "add", "v": -6.0}]},
-    {"id": "ember_brand", "name": "Ember Brand", "family": "Spark", "rarity": "common", "max": 3, "tags": ["fire"], "desc": "Hits ignite foes for 3s. +6% damage to burning foes per fire item you hold.", "fx": [{"t": "hit_fire", "v": 3}, {"t": "dmg", "v": 0.06, "when": "burning", "tag": "fire"}]},
-    {"id": "rime_charm", "name": "Rime Charm", "family": "Spark", "rarity": "common", "max": 3, "tags": ["ice"], "desc": "Hits slow foes. +8% damage to slowed foes per ice item you hold.", "fx": [{"t": "hit_effect", "effect": "minecraft:slowness", "dur": 60, "amp": 1, "chance": 0.35}, {"t": "dmg", "v": 0.08, "when": "slowed", "tag": "ice"}]},
-    {"id": "pyre_core", "name": "Pyre Core", "family": "Spark", "rarity": "epic", "max": 1, "tags": ["fire"], "desc": "Foes you kill burst: 20% of their health as fire damage to foes around them. Burst more with more fire items (+10% each).", "fx": [{"t": "kill_burst", "v": 0.1, "tag": "fire"}]},
-    {"id": "storm_cell", "name": "Storm Cell", "family": "Spark", "rarity": "rare", "max": 2, "tags": ["storm", "crit"], "desc": "Critical hits arc for 30% of their damage to foes within 4 blocks.", "fx": [{"t": "crit_burst", "v": 0.3}, {"t": "crit", "chance": 0.08, "v": 1.5}]},
-    {"id": "whetstone", "name": "Whetstone", "family": "Edge", "rarity": "common", "max": 3, "tags": ["crit", "fast"], "desc": "+4% critical chance per fast or critical item you hold. Crits strike for 1.7x.", "fx": [{"t": "crit", "chance": 0.04, "v": 1.7, "tag": "crit"}, {"t": "crit", "chance": 0.04, "v": 1.7, "tag": "fast"}]},
-    {"id": "executioners_mark", "name": "Executioner's Mark", "family": "Edge", "rarity": "rare", "max": 2, "tags": ["heavy"], "desc": "+25% damage to wounded foes (under 35%), +15% more per heavy item you hold.", "fx": [{"t": "dmg", "v": 0.25, "when": "wounded"}, {"t": "dmg", "v": 0.15, "when": "wounded", "tag": "heavy"}]},
-    {"id": "pack_hunter", "name": "Pack Hunter", "family": "Edge", "rarity": "common", "max": 3, "tags": ["swarm"], "desc": "+5% damage for every foe hunting you within 6 blocks (up to 5).", "fx": [{"t": "dmg", "v": 0.05, "when": "surrounded"}]},
-    {"id": "glass_edge", "name": "Glass Edge", "family": "Edge", "rarity": "rare", "max": 1, "tags": ["crit"], "desc": "20% chance to crit for 2.6x damage. You take 20% more damage.", "fx": [{"t": "crit", "chance": 0.2, "v": 2.6}, {"t": "taken_mult", "v": 0.2}]},
-    {"id": "bloodletter", "name": "Bloodletter", "family": "Tide", "rarity": "rare", "max": 3, "tags": ["sustain", "bleed"], "desc": "Heal 3% of damage dealt, +2% per sustain item you hold.", "fx": [{"t": "lifesteal", "v": 0.03}, {"t": "lifesteal", "v": 0.02, "tag": "sustain"}]},
-    {"id": "bulwark_sigil", "name": "Bulwark Sigil", "family": "Guard", "rarity": "common", "max": 3, "tags": ["guard"], "desc": "When struck, 25% chance for Resistance for 3s. Reflect 10% of damage per guard item you hold.", "fx": [{"t": "hurt_effect", "effect": "minecraft:resistance", "dur": 60, "amp": 0, "chance": 0.25}, {"t": "thorns", "v": 0.1, "tag": "guard"}]},
-    {"id": "last_stand", "name": "Last Stand", "family": "Guard", "rarity": "rare", "max": 2, "tags": ["guard"], "desc": "Below 40% health: +30% damage. Kills grant a heart of absorption.", "fx": [{"t": "low_health", "v": 0.3}, {"t": "kill_absorb", "v": 2}]},
-    {"id": "echoing_blows", "name": "Echoing Blows", "family": "Edge", "rarity": "rare", "max": 2, "desc": "Every third blow sends a shockwave: 35% of it to foes within 3.", "fx": [{"t": "nth_hit", "amp": 3, "v": 0.35}], "tags": ["heavy"]},
-    {"id": "trophy_hunter", "name": "Trophy Hunter", "family": "Tide", "rarity": "rare", "max": 2, "desc": "An elite's death heals 15% of your health.", "fx": [{"t": "elite_kill_heal", "v": 0.15}], "tags": ["sustain"]},
-    {"id": "marked_for_death", "name": "Marked for Death", "family": "Mind", "rarity": "rare", "max": 2, "desc": "Your blows mark foes; the fourth mark bursts for 12% of the foe's max health. Arrows mark too.", "fx": [{"t": "mark", "amp": 4, "v": 0.12}], "tags": ["ranged"]},
-    {"id": "rising_tempo", "name": "Rising Tempo", "family": "Step", "rarity": "common", "max": 2, "desc": "Critical strikes give you Speed II for 2 s.", "fx": [{"t": "crit_effect", "effect": "minecraft:speed", "dur": 40, "amp": 1, "chance": 1}], "tags": ["fast", "crit"]},
-    {"id": "shield_burst", "name": "Shield Burst", "family": "Guard", "rarity": "rare", "max": 2, "desc": "Struck while you hold absorption: it shatters outward for twice what you lost to foes within 4.", "fx": [{"t": "hurt_nova", "v": 2.0}], "tags": ["guard"]},
-    {"id": "bulwark_kill", "name": "Bulwark of the Fallen", "family": "Guard", "rarity": "common", "max": 2, "desc": "Kills grant 1 absorption heart (4 hearts at most).", "fx": [{"t": "kill_absorb", "v": 2.0}], "tags": ["guard"]},
-    {"id": "sidestep", "name": "Sidestep", "family": "Step", "rarity": "rare", "max": 1, "desc": "When struck, 40% chance of Speed III for 1.5 s.", "fx": [{"t": "hurt_effect", "effect": "minecraft:speed", "dur": 30, "amp": 2, "chance": 0.4}], "tags": ["fast"]},
-    {"id": "focus", "name": "Focus", "family": "Mind", "rarity": "common", "max": 2, "desc": "Kills grant Haste I for 4 s.", "fx": [{"t": "kill_effect", "effect": "minecraft:haste", "dur": 80, "amp": 0, "chance": 1}], "tags": ["fast"]},
-    {"id": "executioner", "name": "Executioner", "family": "Edge", "rarity": "common", "max": 2, "desc": "+30% damage to foes under 35% health.", "fx": [{"t": "dmg", "when": "wounded", "v": 0.3}], "tags": ["heavy"]},
-    {"id": "hunters_patience", "name": "Hunter's Patience", "family": "Mind", "rarity": "epic", "max": 1, "desc": "+80% damage to elites; -10% to the rest.", "fx": [{"t": "dmg", "when": "elite", "v": 0.8}, {"t": "dmg", "v": -0.1}], "tags": ["heavy"]},
-    {"id": "searing_echo", "name": "Searing Echo", "family": "Spark", "needs": ["Edge", "Spark"], "rarity": "epic", "max": 1, "desc": "Duo (Edge + Spark). Every fourth blow sends a burning shockwave: 30% of it.", "fx": [{"t": "nth_hit", "amp": 4, "v": 0.3, "effect": "ignite"}], "tags": ["fire", "heavy"]},
-    {"id": "iron_tempo", "name": "Iron Tempo", "family": "Guard", "needs": ["Guard", "Step"], "rarity": "epic", "max": 1, "desc": "Duo (Guard + Step). When struck: Speed II and Resistance I for 2 s.", "fx": [{"t": "hurt_effect", "effect": "minecraft:speed", "dur": 40, "amp": 1, "chance": 1}, {"t": "hurt_effect", "effect": "minecraft:resistance", "dur": 40, "amp": 0, "chance": 1}], "tags": ["guard", "fast"]},
-    {"id": "bloodtide", "name": "Bloodtide", "family": "Tide", "needs": ["Edge", "Tide"], "rarity": "epic", "max": 1, "desc": "Duo (Edge + Tide). +35% damage to wounded foes; 6% life steal.", "fx": [{"t": "dmg", "when": "wounded", "v": 0.35}, {"t": "lifesteal", "v": 0.06}], "tags": ["sustain", "bleed"]},
-    {"id": "static_ward", "name": "Static Ward", "family": "Spark", "needs": ["Guard", "Spark"], "rarity": "epic", "max": 1, "desc": "Duo (Guard + Spark). Kills grant an absorption heart; struck while shielded, the shield bursts for three times what you lost.", "fx": [{"t": "kill_absorb", "v": 2.0}, {"t": "hurt_nova", "v": 3.0}], "tags": ["guard", "storm"]},
-    {"id": "hunters_mind", "name": "Hunter's Mind", "family": "Mind", "needs": ["Mind", "Step"], "rarity": "epic", "max": 1, "desc": "Duo (Mind + Step). Marks burst at three for 8% more; +10% chance of a 1.5x strike.", "fx": [{"t": "mark", "amp": 3, "v": 0.08}, {"t": "crit", "chance": 0.1, "v": 1.5}], "tags": ["ranged", "crit"]},
-    {"id": "wildfire_harvest", "name": "Wildfire Harvest", "family": "Tide", "needs": ["Spark", "Tide"], "rarity": "epic", "max": 1, "desc": "Duo (Spark + Tide). Kills on burning foes heal 3 and burst into flame.", "fx": [{"t": "kill_heal", "when": "burning", "v": 3}, {"t": "kill_burst", "v": 0.15}], "tags": ["fire", "sustain"]},
-    {"id": "wrath_unbroken", "name": "Wrath of the Unbroken", "family": "Edge", "unlock": "fallen", "rarity": "legendary", "max": 1, "desc": "You cannot heal naturally. Every kill heals 3 hearts; +40% damage.", "fx": [{"t": "no_heal"}, {"t": "kill_heal", "v": 6}, {"t": "attr", "attr": "minecraft:generic.attack_damage", "op": "multiply_base", "v": 0.4}], "tags": ["heavy", "sustain"]},
-    {"id": "endless_waltz", "name": "Endless Waltz", "family": "Step", "unlock": "fallen", "rarity": "legendary", "max": 1, "desc": "Every second blow sends a shockwave of 60%; -15% attack speed.", "fx": [{"t": "nth_hit", "amp": 2, "v": 0.6}, {"t": "attr", "attr": "minecraft:generic.attack_speed", "op": "multiply_base", "v": -0.15}], "tags": ["fast", "heavy"]},
-    {"id": "glass_crown", "name": "Glass Crown", "family": "Mind", "unlock": "fallen", "rarity": "legendary", "max": 1, "desc": "Marks burst at two for 10%; you take 35% more damage.", "fx": [{"t": "mark", "amp": 2, "v": 0.1}, {"t": "taken_mult", "v": 0.35}], "tags": ["crit"]}
-  ],
-  "curses": [
-    {"id": "weight", "name": "Curse of Weight", "desc": "-15% movement speed, +25% damage.", "fx": [{"t": "attr", "attr": "minecraft:generic.movement_speed", "op": "multiply_base", "v": -0.15}, {"t": "attr", "attr": "minecraft:generic.attack_damage", "op": "multiply_base", "v": 0.25}]},
-    {"id": "hunger", "name": "Curse of Hunger", "desc": "No natural healing.", "fx": [{"t": "no_heal"}]},
-    {"id": "frailty", "name": "Curse of Frailty", "desc": "-30% maximum health, +40% damage.", "fx": [{"t": "attr", "attr": "minecraft:generic.max_health", "op": "multiply_base", "v": -0.3}, {"t": "attr", "attr": "minecraft:generic.attack_damage", "op": "multiply_base", "v": 0.4}]},
-    {"id": "brittle", "name": "Curse of Brittleness", "desc": "You take 30% more damage; +20% damage.", "fx": [{"t": "taken_mult", "v": 0.3}, {"t": "attr", "attr": "minecraft:generic.attack_damage", "op": "multiply_base", "v": 0.2}]}
-  ]
+ "_comment": "Boons are drafted three at a time; rarity weights are 60/28/9/3. max = how many times one can be taken. Effects: attr (attribute modifier, op add|multiply_base|multiply_total, stacks multiply v), lifesteal, thorns, kill_heal, kill_absorb, crit (chance, v = multiplier), first_strike, low_health, hit_fire (v = seconds), hit_effect (effect, dur ticks, amp, chance), taken_mult (damage taken x (1+v)), no_heal (no natural regeneration), frag_mult. Synergy effects: tag (strength x the items you hold with that tag: boons by stacks, gear and curios by derived tags), dmg with when (burning|slowed|elite|wounded|surrounded), kill_effect/hurt_effect (an effect on the player, chance 0-1), kill_burst (share of the victim max health as fire damage around it), crit_burst (share of the hit to foes within 4), kill_heal with when burning. tags on a boon: fire ice crit fast heavy ranged sustain guard storm bleed swarm loot. Curses use the same effects and are only offered as bargains. Added (docs/delve/OVERHAUL.md section 5): proc (on hit|crit|kill|hurt|dash|art|flask|room_start|room_clear|elite_kill, act burst|nova|chain|ignite|chill|shock|bleed|poison|mark|heal|absorb|effect|frag|cdr|dash, v, r, cd, chance, when, tag), flask_max, flask_heal, dash_charges, dash_cd, art_power, art_cd, ally_power, reaction_mult, reaction_cdr, heal_mult, curse_power.",
+ "boons": [
+  {
+   "id": "keen_edge",
+   "name": "Keen Edge",
+   "family": "Edge",
+   "rarity": "common",
+   "max": 3,
+   "desc": "+10% damage.",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_damage",
+     "op": "multiply_base",
+     "v": 0.1
+    }
+   ]
+  },
+  {
+   "id": "opening_strike",
+   "name": "Opening Strike",
+   "family": "Edge",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "+60% damage against enemies at full health.",
+   "fx": [
+    {
+     "t": "first_strike",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "id": "lucky_blow",
+   "name": "Lucky Blow",
+   "family": "Edge",
+   "rarity": "rare",
+   "max": 2,
+   "desc": "20% chance to strike for double damage.",
+   "fx": [
+    {
+     "t": "crit",
+     "chance": 0.2,
+     "v": 2.0
+    }
+   ]
+  },
+  {
+   "id": "berserkers_wake",
+   "name": "Berserker's Wake",
+   "family": "Edge",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "+50% damage below 40% health.",
+   "fx": [
+    {
+     "t": "low_health",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "stoneskin",
+   "name": "Stoneskin",
+   "family": "Guard",
+   "rarity": "common",
+   "max": 3,
+   "desc": "+2 armor.",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 2.0
+    }
+   ]
+  },
+  {
+   "id": "bulwark_heart",
+   "name": "Bulwark Heart",
+   "family": "Guard",
+   "rarity": "common",
+   "max": 3,
+   "desc": "+4 maximum health.",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.max_health",
+     "op": "add",
+     "v": 4.0
+    }
+   ]
+  },
+  {
+   "id": "thorned_mantle",
+   "name": "Thorned Mantle",
+   "family": "Guard",
+   "rarity": "rare",
+   "max": 2,
+   "desc": "Attackers take 40% of the damage they deal back.",
+   "fx": [
+    {
+     "t": "thorns",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "id": "fleet_foot",
+   "name": "Fleet Foot",
+   "family": "Step",
+   "rarity": "common",
+   "max": 3,
+   "desc": "+8% movement speed.",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.movement_speed",
+     "op": "multiply_base",
+     "v": 0.08
+    }
+   ]
+  },
+  {
+   "id": "quickened",
+   "name": "Quickened",
+   "family": "Step",
+   "rarity": "rare",
+   "max": 2,
+   "desc": "+15% attack speed.",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_speed",
+     "op": "multiply_base",
+     "v": 0.15
+    }
+   ]
+  },
+  {
+   "id": "ember_touch",
+   "name": "Ember Touch",
+   "family": "Spark",
+   "rarity": "common",
+   "max": 1,
+   "desc": "Your blows set enemies alight for 4 seconds.",
+   "fx": [
+    {
+     "t": "hit_fire",
+     "v": 4
+    }
+   ]
+  },
+  {
+   "id": "frostbite",
+   "name": "Frostbite",
+   "family": "Spark",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "30% chance to slow an enemy.",
+   "fx": [
+    {
+     "t": "hit_effect",
+     "effect": "minecraft:slowness",
+     "dur": 80,
+     "amp": 2,
+     "chance": 0.3
+    }
+   ]
+  },
+  {
+   "id": "venom_edge",
+   "name": "Venom Edge",
+   "family": "Spark",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "30% chance to poison an enemy.",
+   "fx": [
+    {
+     "t": "hit_effect",
+     "effect": "minecraft:poison",
+     "dur": 100,
+     "amp": 1,
+     "chance": 0.3
+    }
+   ]
+  },
+  {
+   "id": "scavenger",
+   "name": "Scavenger",
+   "family": "Mind",
+   "rarity": "common",
+   "max": 2,
+   "desc": "Kills grant 2 absorption.",
+   "fx": [
+    {
+     "t": "kill_absorb",
+     "v": 2.0
+    }
+   ]
+  },
+  {
+   "id": "fragment_lens",
+   "name": "Fragment Lens",
+   "family": "Mind",
+   "rarity": "common",
+   "max": 2,
+   "desc": "+40% Fragments.",
+   "fx": [
+    {
+     "t": "frag_mult",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "id": "lifedrinker",
+   "name": "Lifedrinker",
+   "family": "Tide",
+   "rarity": "rare",
+   "max": 2,
+   "desc": "Heal for 8% of the damage you deal.",
+   "fx": [
+    {
+     "t": "lifesteal",
+     "v": 0.08
+    }
+   ]
+  },
+  {
+   "id": "mending_breath",
+   "name": "Mending Breath",
+   "family": "Tide",
+   "rarity": "common",
+   "max": 2,
+   "desc": "Kills heal 1 health.",
+   "fx": [
+    {
+     "t": "kill_heal",
+     "v": 1.0
+    }
+   ]
+  },
+  {
+   "id": "hundred_cuts",
+   "name": "Hundred Cuts",
+   "family": "Edge",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "+45% attack speed, -15% damage.",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_speed",
+     "op": "multiply_base",
+     "v": 0.45
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_damage",
+     "op": "multiply_base",
+     "v": -0.15
+    }
+   ]
+  },
+  {
+   "id": "blood_feast",
+   "name": "Blood Feast",
+   "family": "Tide",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "Heal for 20% of the damage you deal; -6 maximum health.",
+   "fx": [
+    {
+     "t": "lifesteal",
+     "v": 0.2
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.max_health",
+     "op": "add",
+     "v": -6.0
+    }
+   ]
+  },
+  {
+   "id": "ember_brand",
+   "name": "Ember Brand",
+   "family": "Spark",
+   "rarity": "common",
+   "max": 3,
+   "tags": [
+    "fire"
+   ],
+   "desc": "Hits ignite foes for 3s. +6% damage to burning foes per fire item you hold.",
+   "fx": [
+    {
+     "t": "hit_fire",
+     "v": 3
+    },
+    {
+     "t": "dmg",
+     "v": 0.06,
+     "when": "burning",
+     "tag": "fire"
+    }
+   ]
+  },
+  {
+   "id": "rime_charm",
+   "name": "Rime Charm",
+   "family": "Spark",
+   "rarity": "common",
+   "max": 3,
+   "tags": [
+    "ice"
+   ],
+   "desc": "Hits slow foes. +8% damage to slowed foes per ice item you hold.",
+   "fx": [
+    {
+     "t": "hit_effect",
+     "effect": "minecraft:slowness",
+     "dur": 60,
+     "amp": 1,
+     "chance": 0.35
+    },
+    {
+     "t": "dmg",
+     "v": 0.08,
+     "when": "slowed",
+     "tag": "ice"
+    }
+   ]
+  },
+  {
+   "id": "pyre_core",
+   "name": "Pyre Core",
+   "family": "Spark",
+   "rarity": "epic",
+   "max": 1,
+   "tags": [
+    "fire"
+   ],
+   "desc": "Foes you kill burst: 10% of their health as fire damage around them, per fire item you hold.",
+   "fx": [
+    {
+     "t": "kill_burst",
+     "v": 0.1,
+     "tag": "fire"
+    }
+   ]
+  },
+  {
+   "id": "storm_cell",
+   "name": "Storm Cell",
+   "family": "Spark",
+   "rarity": "rare",
+   "max": 2,
+   "tags": [
+    "storm",
+    "crit"
+   ],
+   "desc": "Critical hits arc for 30% of their damage to foes within 4 blocks.",
+   "fx": [
+    {
+     "t": "crit_burst",
+     "v": 0.3
+    },
+    {
+     "t": "crit",
+     "chance": 0.08,
+     "v": 1.5
+    }
+   ]
+  },
+  {
+   "id": "whetstone",
+   "name": "Whetstone",
+   "family": "Edge",
+   "rarity": "common",
+   "max": 3,
+   "tags": [
+    "crit",
+    "fast"
+   ],
+   "desc": "+4% critical chance per fast or critical item you hold. Crits strike for 1.7x.",
+   "fx": [
+    {
+     "t": "crit",
+     "chance": 0.04,
+     "v": 1.7,
+     "tag": "crit"
+    },
+    {
+     "t": "crit",
+     "chance": 0.04,
+     "v": 1.7,
+     "tag": "fast"
+    }
+   ]
+  },
+  {
+   "id": "executioners_mark",
+   "name": "Executioner's Mark",
+   "family": "Edge",
+   "rarity": "rare",
+   "max": 2,
+   "tags": [
+    "heavy"
+   ],
+   "desc": "+25% damage to wounded foes (under 35%), +15% more per heavy item you hold.",
+   "fx": [
+    {
+     "t": "dmg",
+     "v": 0.25,
+     "when": "wounded"
+    },
+    {
+     "t": "dmg",
+     "v": 0.15,
+     "when": "wounded",
+     "tag": "heavy"
+    }
+   ]
+  },
+  {
+   "id": "pack_hunter",
+   "name": "Pack Hunter",
+   "family": "Edge",
+   "rarity": "common",
+   "max": 3,
+   "tags": [
+    "swarm"
+   ],
+   "desc": "+5% damage for every foe hunting you within 6 blocks (up to 5).",
+   "fx": [
+    {
+     "t": "dmg",
+     "v": 0.05,
+     "when": "surrounded"
+    }
+   ]
+  },
+  {
+   "id": "glass_edge",
+   "name": "Glass Edge",
+   "family": "Edge",
+   "rarity": "rare",
+   "max": 1,
+   "tags": [
+    "crit"
+   ],
+   "desc": "20% chance to crit for 2.6x damage. You take 20% more damage.",
+   "fx": [
+    {
+     "t": "crit",
+     "chance": 0.2,
+     "v": 2.6
+    },
+    {
+     "t": "taken_mult",
+     "v": 0.2
+    }
+   ]
+  },
+  {
+   "id": "bloodletter",
+   "name": "Bloodletter",
+   "family": "Tide",
+   "rarity": "rare",
+   "max": 3,
+   "tags": [
+    "sustain",
+    "bleed"
+   ],
+   "desc": "Heal 3% of damage dealt, +2% per sustain item you hold.",
+   "fx": [
+    {
+     "t": "lifesteal",
+     "v": 0.03
+    },
+    {
+     "t": "lifesteal",
+     "v": 0.02,
+     "tag": "sustain"
+    }
+   ]
+  },
+  {
+   "id": "bulwark_sigil",
+   "name": "Bulwark Sigil",
+   "family": "Guard",
+   "rarity": "common",
+   "max": 3,
+   "tags": [
+    "guard"
+   ],
+   "desc": "When struck, 25% chance for Resistance for 3s. Reflect 10% of damage per guard item you hold.",
+   "fx": [
+    {
+     "t": "hurt_effect",
+     "effect": "minecraft:resistance",
+     "dur": 60,
+     "amp": 0,
+     "chance": 0.25
+    },
+    {
+     "t": "thorns",
+     "v": 0.1,
+     "tag": "guard"
+    }
+   ]
+  },
+  {
+   "id": "last_stand",
+   "name": "Last Stand",
+   "family": "Guard",
+   "rarity": "rare",
+   "max": 2,
+   "tags": [
+    "guard"
+   ],
+   "desc": "Below 40% health: +30% damage. Kills grant a heart of absorption.",
+   "fx": [
+    {
+     "t": "low_health",
+     "v": 0.3
+    },
+    {
+     "t": "kill_absorb",
+     "v": 2
+    }
+   ]
+  },
+  {
+   "id": "echoing_blows",
+   "name": "Echoing Blows",
+   "family": "Edge",
+   "rarity": "rare",
+   "max": 2,
+   "desc": "Every third blow sends a shockwave: 35% of it to foes within 3.",
+   "fx": [
+    {
+     "t": "nth_hit",
+     "amp": 3,
+     "v": 0.35
+    }
+   ],
+   "tags": [
+    "heavy"
+   ]
+  },
+  {
+   "id": "trophy_hunter",
+   "name": "Trophy Hunter",
+   "family": "Tide",
+   "rarity": "rare",
+   "max": 2,
+   "desc": "An elite's death heals 15% of your health.",
+   "fx": [
+    {
+     "t": "elite_kill_heal",
+     "v": 0.15
+    }
+   ],
+   "tags": [
+    "sustain"
+   ]
+  },
+  {
+   "id": "marked_for_death",
+   "name": "Marked for Death",
+   "family": "Mind",
+   "rarity": "rare",
+   "max": 2,
+   "desc": "Your blows mark foes; the fourth mark bursts for 12% of the foe's max health. Arrows mark too.",
+   "fx": [
+    {
+     "t": "mark",
+     "amp": 4,
+     "v": 0.12
+    }
+   ],
+   "tags": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "rising_tempo",
+   "name": "Rising Tempo",
+   "family": "Step",
+   "rarity": "common",
+   "max": 2,
+   "desc": "Critical strikes give you Speed II for 2 s.",
+   "fx": [
+    {
+     "t": "crit_effect",
+     "effect": "minecraft:speed",
+     "dur": 40,
+     "amp": 1,
+     "chance": 1
+    }
+   ],
+   "tags": [
+    "fast",
+    "crit"
+   ]
+  },
+  {
+   "id": "shield_burst",
+   "name": "Shield Burst",
+   "family": "Guard",
+   "rarity": "rare",
+   "max": 2,
+   "desc": "Struck while you hold absorption: it shatters outward for twice what you lost to foes within 4.",
+   "fx": [
+    {
+     "t": "hurt_nova",
+     "v": 2.0
+    }
+   ],
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "sidestep",
+   "name": "Sidestep",
+   "family": "Step",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "When struck, 40% chance of Speed III for 1.5 s.",
+   "fx": [
+    {
+     "t": "hurt_effect",
+     "effect": "minecraft:speed",
+     "dur": 30,
+     "amp": 2,
+     "chance": 0.4
+    }
+   ],
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "focus",
+   "name": "Focus",
+   "family": "Mind",
+   "rarity": "common",
+   "max": 2,
+   "desc": "Kills grant Haste I for 4 s.",
+   "fx": [
+    {
+     "t": "kill_effect",
+     "effect": "minecraft:haste",
+     "dur": 80,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "hunters_patience",
+   "name": "Hunter's Patience",
+   "family": "Mind",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "+80% damage to elites; -10% to the rest.",
+   "fx": [
+    {
+     "t": "dmg",
+     "when": "elite",
+     "v": 0.8
+    },
+    {
+     "t": "dmg",
+     "v": -0.1
+    }
+   ],
+   "tags": [
+    "heavy"
+   ]
+  },
+  {
+   "id": "searing_echo",
+   "name": "Searing Echo",
+   "family": "Spark",
+   "needs": [
+    "Edge",
+    "Spark"
+   ],
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Duo (Edge + Spark). Every fourth blow sends a burning shockwave: 30% of it.",
+   "fx": [
+    {
+     "t": "nth_hit",
+     "amp": 4,
+     "v": 0.3,
+     "effect": "ignite"
+    }
+   ],
+   "tags": [
+    "fire",
+    "heavy"
+   ]
+  },
+  {
+   "id": "iron_tempo",
+   "name": "Iron Tempo",
+   "family": "Guard",
+   "needs": [
+    "Guard",
+    "Step"
+   ],
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Duo (Guard + Step). When struck: Speed II and Resistance I for 2 s.",
+   "fx": [
+    {
+     "t": "hurt_effect",
+     "effect": "minecraft:speed",
+     "dur": 40,
+     "amp": 1,
+     "chance": 1
+    },
+    {
+     "t": "hurt_effect",
+     "effect": "minecraft:resistance",
+     "dur": 40,
+     "amp": 0,
+     "chance": 1
+    }
+   ],
+   "tags": [
+    "guard",
+    "fast"
+   ]
+  },
+  {
+   "id": "bloodtide",
+   "name": "Bloodtide",
+   "family": "Tide",
+   "needs": [
+    "Edge",
+    "Tide"
+   ],
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Duo (Edge + Tide). +35% damage to wounded foes; 6% life steal.",
+   "fx": [
+    {
+     "t": "dmg",
+     "when": "wounded",
+     "v": 0.35
+    },
+    {
+     "t": "lifesteal",
+     "v": 0.06
+    }
+   ],
+   "tags": [
+    "sustain",
+    "bleed"
+   ]
+  },
+  {
+   "id": "static_ward",
+   "name": "Static Ward",
+   "family": "Spark",
+   "needs": [
+    "Guard",
+    "Spark"
+   ],
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Duo (Guard + Spark). Kills grant an absorption heart; struck while shielded, the shield bursts for three times what you lost.",
+   "fx": [
+    {
+     "t": "kill_absorb",
+     "v": 2.0
+    },
+    {
+     "t": "hurt_nova",
+     "v": 3.0
+    }
+   ],
+   "tags": [
+    "guard",
+    "storm"
+   ]
+  },
+  {
+   "id": "hunters_mind",
+   "name": "Hunter's Mind",
+   "family": "Mind",
+   "needs": [
+    "Mind",
+    "Step"
+   ],
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Duo (Mind + Step). Marks burst at three for 8% more; +10% chance of a 1.5x strike.",
+   "fx": [
+    {
+     "t": "mark",
+     "amp": 3,
+     "v": 0.08
+    },
+    {
+     "t": "crit",
+     "chance": 0.1,
+     "v": 1.5
+    }
+   ],
+   "tags": [
+    "ranged",
+    "crit"
+   ]
+  },
+  {
+   "id": "wildfire_harvest",
+   "name": "Wildfire Harvest",
+   "family": "Tide",
+   "needs": [
+    "Spark",
+    "Tide"
+   ],
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Duo (Spark + Tide). Kills on burning foes heal 3 and burst into flame.",
+   "fx": [
+    {
+     "t": "kill_heal",
+     "when": "burning",
+     "v": 3
+    },
+    {
+     "t": "kill_burst",
+     "v": 0.15
+    }
+   ],
+   "tags": [
+    "fire",
+    "sustain"
+   ]
+  },
+  {
+   "id": "wrath_unbroken",
+   "name": "Wrath of the Unbroken",
+   "family": "Edge",
+   "unlock": "fallen",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "You cannot heal naturally. Every kill heals 3 hearts; +40% damage.",
+   "fx": [
+    {
+     "t": "no_heal"
+    },
+    {
+     "t": "kill_heal",
+     "v": 6
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_damage",
+     "op": "multiply_base",
+     "v": 0.4
+    }
+   ],
+   "tags": [
+    "heavy",
+    "sustain"
+   ]
+  },
+  {
+   "id": "endless_waltz",
+   "name": "Endless Waltz",
+   "family": "Step",
+   "unlock": "fallen",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "Every second blow sends a shockwave of 60%; -15% attack speed.",
+   "fx": [
+    {
+     "t": "nth_hit",
+     "amp": 2,
+     "v": 0.6
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_speed",
+     "op": "multiply_base",
+     "v": -0.15
+    }
+   ],
+   "tags": [
+    "fast",
+    "heavy"
+   ]
+  },
+  {
+   "id": "glass_crown",
+   "name": "Glass Crown",
+   "family": "Mind",
+   "unlock": "fallen",
+   "rarity": "legendary",
+   "max": 1,
+   "desc": "Marks burst at two for 10%; you take 35% more damage.",
+   "fx": [
+    {
+     "t": "mark",
+     "amp": 2,
+     "v": 0.1
+    },
+    {
+     "t": "taken_mult",
+     "v": 0.35
+    }
+   ],
+   "tags": [
+    "crit"
+   ]
+  },
+  {
+   "id": "cold_wake",
+   "name": "Cold Wake",
+   "family": "Step",
+   "rarity": "common",
+   "max": 1,
+   "desc": "Dashing chills foes within 3 blocks.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "dash",
+     "act": "chill",
+     "v": 40,
+     "r": 3
+    }
+   ],
+   "tags": [
+    "ice",
+    "fast"
+   ]
+  },
+  {
+   "id": "kindling",
+   "name": "Kindling",
+   "family": "Spark",
+   "rarity": "common",
+   "max": 1,
+   "desc": "Your Art ignites foes within 6 blocks.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "art",
+     "act": "ignite",
+     "v": 4,
+     "r": 6
+    }
+   ],
+   "tags": [
+    "fire",
+    "art"
+   ]
+  },
+  {
+   "id": "static_touch",
+   "name": "Static Touch",
+   "family": "Spark",
+   "rarity": "common",
+   "max": 2,
+   "desc": "A fifth of your blows add Shock.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "shock",
+     "v": 1,
+     "chance": 0.2
+    }
+   ],
+   "tags": [
+    "storm"
+   ]
+  },
+  {
+   "id": "razor_edge",
+   "name": "Razor Edge",
+   "family": "Edge",
+   "rarity": "common",
+   "max": 2,
+   "desc": "A quarter of your blows add Bleed.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "bleed",
+     "v": 1,
+     "chance": 0.25
+    }
+   ],
+   "tags": [
+    "bleed"
+   ]
+  },
+  {
+   "id": "second_breath",
+   "name": "Second Breath",
+   "family": "Tide",
+   "rarity": "common",
+   "max": 2,
+   "desc": "Flasks heal a tenth more.",
+   "fx": [
+    {
+     "t": "flask_heal",
+     "v": 0.1
+    }
+   ],
+   "tags": [
+    "sustain"
+   ]
+  },
+  {
+   "id": "field_dressing",
+   "name": "Field Dressing",
+   "family": "Tide",
+   "rarity": "common",
+   "max": 2,
+   "desc": "Clearing a fight room heals 6% of your health.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "room_clear",
+     "act": "heal",
+     "v": 0.06
+    }
+   ],
+   "tags": [
+    "sustain"
+   ]
+  },
+  {
+   "id": "rally",
+   "name": "Rally",
+   "family": "Guard",
+   "rarity": "common",
+   "max": 2,
+   "desc": "Each fight begins with 3 absorption.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "room_start",
+     "act": "absorb",
+     "v": 3
+    }
+   ],
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "adrenaline",
+   "name": "Adrenaline",
+   "family": "Step",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Kills give back a dash (every 3 s).",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "dash",
+     "v": 1,
+     "cd": 60
+    }
+   ],
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "quick_study",
+   "name": "Quick Study",
+   "family": "Mind",
+   "rarity": "common",
+   "max": 3,
+   "desc": "Your Art's cooldown is a tenth shorter.",
+   "fx": [
+    {
+     "t": "art_cd",
+     "v": -0.1
+    }
+   ],
+   "tags": [
+    "art"
+   ]
+  },
+  {
+   "id": "deep_focus",
+   "name": "Deep Focus",
+   "family": "Mind",
+   "rarity": "rare",
+   "max": 2,
+   "desc": "Your Art is a quarter stronger.",
+   "fx": [
+    {
+     "t": "art_power",
+     "v": 0.25
+    }
+   ],
+   "tags": [
+    "art"
+   ]
+  },
+  {
+   "id": "exposed",
+   "name": "Exposed",
+   "family": "Mind",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Your Art leaves a mark on foes within 6; a fourth mark bursts for 8%.",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "art",
+     "act": "mark",
+     "v": 1,
+     "r": 6
+    },
+    {
+     "t": "mark",
+     "amp": 4,
+     "v": 0.08
+    }
+   ],
+   "tags": [
+    "art",
+    "crit"
+   ]
+  },
+  {
+   "id": "thermal_shock",
+   "name": "Thermal Shock",
+   "family": "Spark",
+   "needs": [
+    "Mind",
+    "Spark"
+   ],
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Duo (Mind + Spark). Reactions hit 40% harder and cut your Art's cooldown by a second.",
+   "fx": [
+    {
+     "t": "reaction_mult",
+     "v": 0.4
+    },
+    {
+     "t": "reaction_cdr",
+     "v": 1
+    }
+   ],
+   "tags": [
+    "storm",
+    "art"
+   ]
+  },
+  {
+   "id": "cold_blood",
+   "name": "Cold Blood",
+   "family": "Edge",
+   "needs": [
+    "Edge",
+    "Step"
+   ],
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Duo (Edge + Step). +25% damage to chilled foes; dashing adds Bleed to foes within 3.",
+   "fx": [
+    {
+     "t": "dmg",
+     "v": 0.25,
+     "when": "slowed"
+    },
+    {
+     "t": "proc",
+     "on": "dash",
+     "act": "bleed",
+     "v": 1,
+     "r": 3
+    }
+   ],
+   "tags": [
+    "ice",
+    "bleed"
+   ]
+  },
+  {
+   "id": "wild_heart",
+   "name": "Wild Heart",
+   "family": "Tide",
+   "needs": [
+    "Guard",
+    "Tide"
+   ],
+   "rarity": "epic",
+   "max": 1,
+   "desc": "Duo (Guard + Tide). One more flask; drinking gives 6 absorption.",
+   "fx": [
+    {
+     "t": "flask_max",
+     "v": 1
+    },
+    {
+     "t": "proc",
+     "on": "flask",
+     "act": "absorb",
+     "v": 6
+    }
+   ],
+   "tags": [
+    "sustain",
+    "guard"
+   ]
+  }
+ ],
+ "curses": [
+  {
+   "id": "weight",
+   "name": "Curse of Weight",
+   "desc": "-15% movement speed, +25% damage.",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.movement_speed",
+     "op": "multiply_base",
+     "v": -0.15
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_damage",
+     "op": "multiply_base",
+     "v": 0.25
+    }
+   ]
+  },
+  {
+   "id": "hunger",
+   "name": "Curse of Hunger",
+   "desc": "No natural healing.",
+   "fx": [
+    {
+     "t": "no_heal"
+    }
+   ]
+  },
+  {
+   "id": "frailty",
+   "name": "Curse of Frailty",
+   "desc": "-30% maximum health, +40% damage.",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.max_health",
+     "op": "multiply_base",
+     "v": -0.3
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_damage",
+     "op": "multiply_base",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "id": "brittle",
+   "name": "Curse of Brittleness",
+   "desc": "You take 30% more damage; +20% damage.",
+   "fx": [
+    {
+     "t": "taken_mult",
+     "v": 0.3
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_damage",
+     "op": "multiply_base",
+     "v": 0.2
+    }
+   ]
+  }
+ ]
 }

@@ -20,7 +20,7 @@ class RemembranceTest {
         for (Remembrance.Unlock u : all) assertTrue(ids.add(u.id()), "duplicate " + u.id());
         for (Remembrance.Unlock u : all) assertTrue(u.needs().isEmpty() || ids.contains(u.needs()), u.id() + " needs an unknown " + u.needs());
         int total = all.stream().mapToInt(Remembrance.Unlock::cost).sum();
-        assertTrue(total >= 1200 && total <= 2500, "the whole tree should take a few dozen runs: " + total);
+        assertTrue(total >= 1200 && total <= 3600, "the whole tree should take a few dozen runs: " + total);
     }
 
     @Test

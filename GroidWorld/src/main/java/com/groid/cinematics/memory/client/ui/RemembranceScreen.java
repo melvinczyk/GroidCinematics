@@ -28,7 +28,7 @@ import static com.groid.cinematics.board.client.ForgeFx.*;
  */
 public class RemembranceScreen extends Screen {
     private static final int GW = 480, GH = 270, PX = 16, PY = 12, PW = 448, PH = 246;
-    private static final String[] TABS = {"Unlocks", "Codex", "Past runs"};
+    private static final String[] TABS = {"Unlocks", "Deeds", "Codex", "Past runs"};
     private static int tab;
 
     private final JsonObject v;
@@ -91,7 +91,8 @@ public class RemembranceScreen extends Screen {
         float top = PY + 42;
         switch (tab) {
             case 0 -> unlocks(g, top);
-            case 1 -> codex(g, top);
+            case 1 -> deeds(g, top);
+            case 2 -> codex(g, top);
             default -> history(g, top);
         }
         if (tip != null) {
@@ -139,11 +140,32 @@ public class RemembranceScreen extends Screen {
         }
     }
 
+    private void deeds(GuiGraphics g, float top) {
+        JsonArray dd = v.getAsJsonArray("deeds");
+        int done = 0;
+        for (JsonElement e : dd) if (e.getAsJsonObject().get("done").getAsBoolean()) done++;
+        text(g, done + " of " + dd.size() + " deeds done. Scroll for more.", PX + 10, top, DIM, 1);
+        int cols = 3, rows = 7;
+        float cw = (PW - 20f) / cols;
+        int first = scroll * cols;
+        for (int i = first; i < Math.min(dd.size(), first + cols * rows); i++) {
+            JsonObject o = dd.get(i).getAsJsonObject();
+            int r = (i - first) / cols, col = (i - first) % cols;
+            float x = PX + 10 + col * cw, y = top + 14 + r * 26;
+            boolean is = o.get("done").getAsBoolean(), hov = over(x, y, x + cw - 4, y + 23);
+            fill(g, x, y, x + cw - 4, y + 23, is ? 0x1E3320 : hov ? PLATE_HI : PLATE, 1);
+            small(g, o.get("name").getAsString(), x + 3, y + 2, is ? 0x8FE08F : HOT, cw - 10);
+            int have = o.get("have").getAsInt(), at = o.get("at").getAsInt();
+            small(g, is ? "Done" : have + " / " + at, x + 3, y + 12, is ? 0x8FE08F : ASH, cw - 10);
+            if (hov) tip = o.get("name").getAsString() + "\n" + o.get("desc").getAsString();
+        }
+    }
+
     private void codex(GuiGraphics g, float top) {
         JsonArray cx = v.getAsJsonArray("codex");
         int found = 0;
         for (JsonElement e : cx) if (!e.getAsJsonObject().get("name").getAsString().equals("???")) found++;
-        text(g, found + " of " + cx.size() + " boons found. Scroll for more.", PX + 10, top, DIM, 1);
+        text(g, found + " of " + cx.size() + " found: boons, relics, reactions. Scroll for more.", PX + 10, top, DIM, 1);
         int cols = 4, rows = 9;
         float cw = (PW - 20f) / cols;
         int first = scroll * cols;
@@ -157,7 +179,7 @@ public class RemembranceScreen extends Screen {
             small(g, o.get("name").getAsString(), x + 3, y + 2, seen ? rarity(o.get("rarity").getAsString()) : FAINT, cw - 10);
             small(g, o.get("family").getAsString(), x + 3, y + 10, FAINT, cw - 10);
             if (hov && seen) tip = o.get("name").getAsString() + " (" + o.get("rarity").getAsString() + ", " + o.get("family").getAsString() + ")\n" + o.get("desc").getAsString();
-            else if (hov) tip = "Not found yet. A " + o.get("rarity").getAsString() + " " + o.get("family").getAsString() + " boon.";
+            else if (hov) tip = "Not found yet. " + o.get("rarity").getAsString() + ", " + o.get("family").getAsString() + ".";
         }
     }
 
@@ -224,9 +246,14 @@ public class RemembranceScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double delta) {
-        if (tab == 1) {
+        if (tab == 2) {
             int rows = (v.getAsJsonArray("codex").size() + 3) / 4;
             scroll = Math.max(0, Math.min(Math.max(0, rows - 9), scroll - (int) Math.signum(delta)));
+            return true;
+        }
+        if (tab == 1) {
+            int rows = (v.getAsJsonArray("deeds").size() + 2) / 3;
+            scroll = Math.max(0, Math.min(Math.max(0, rows - 7), scroll - (int) Math.signum(delta)));
             return true;
         }
         return super.mouseScrolled(x, y, delta);

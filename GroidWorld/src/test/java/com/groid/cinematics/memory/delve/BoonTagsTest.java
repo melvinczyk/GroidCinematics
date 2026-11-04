@@ -14,9 +14,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class BoonTagsTest {
     private static final Set<String> TYPES = Set.of("attr", "lifesteal", "thorns", "kill_heal", "kill_absorb", "crit", "first_strike", "low_health", "taken_mult", "no_heal",
             "frag_mult", "hit_fire", "hit_effect", "dmg", "kill_burst", "crit_burst", "kill_effect", "hurt_effect",
-            "nth_hit", "nth_fire", "elite_kill_heal", "mark", "mark_at", "hurt_nova", "crit_effect");
-    private static final Set<String> TAGS = Set.of("fire", "ice", "crit", "fast", "heavy", "ranged", "sustain", "guard", "storm", "bleed", "swarm", "loot");
-    private static final Set<String> WHEN = Set.of("", "burning", "slowed", "elite", "wounded", "surrounded");
+            "nth_hit", "nth_fire", "elite_kill_heal", "mark", "mark_at", "hurt_nova", "crit_effect",
+            "proc", "reaction_mult", "reaction_cdr", "flask_max", "flask_heal", "dash_charges", "dash_cd", "art_power", "art_cd", "ally_power", "heal_mult", "curse_power");
+    private static final Set<String> TAGS = Set.of("fire", "ice", "crit", "fast", "heavy", "ranged", "sustain", "guard", "storm", "bleed", "swarm", "loot", "art", "ally");
+    private static final Set<String> WHEN = Set.of("", "burning", "slowed", "poisoned", "shocked", "bleeding", "marked", "elite", "wounded", "far", "low", "full", "shielded", "shot", "melee", "surrounded");
 
     @Test
     void everyRelicIsWellFormed() {

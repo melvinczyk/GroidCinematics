@@ -41,7 +41,8 @@ class SpoilsTest {
         assertEquals(40, Spoils.paid(40, Spoils.End.WOKE, 0, false));
         assertEquals(56, Spoils.paid(40, Spoils.End.WOKE, 2, false));
         assertEquals(80, Spoils.paid(40, Spoils.End.WOKE, 5, false));
-        assertEquals(80, Spoils.paid(40, Spoils.End.WOKE, 6, false), "the Pact multiplier caps at x2");
+        assertEquals(84, Spoils.paid(40, Spoils.End.WOKE, 6, false), "past Pact 5 each still pays, more slowly");
+        assertEquals(100, Spoils.paid(40, Spoils.End.WOKE, 10, false), "x2.5 at the top");
         assertEquals(80, Spoils.paid(40, Spoils.End.WOKE, 0, true));
     }
 

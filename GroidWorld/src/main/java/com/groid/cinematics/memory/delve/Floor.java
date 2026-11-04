@@ -56,6 +56,8 @@ final class Floor {
         Goal goal = Goal.PURGE;
         Reward reward = Reward.NONE;
         @Nullable Mutator mutator;
+        /** A bonus for how the fight is won, on the door (docs/delve/OVERHAUL.md section 4). */
+        Bounty bounty = Bounty.NONE;
         boolean cleared, visited;
 
         Chamber(int idx, Layout.Placed at, Theme.Piece piece) {
@@ -137,7 +139,7 @@ final class Floor {
         BlockState seal = parse(theme.seal().toString());
         for (Chamber c : f.rooms) {
             for (int d = 0; d < c.at.shape.conns().size(); d++) {
-                List<BlockPos> open = f.opening(c.at.door(d), c.at.facing(d));
+                List<BlockPos> open = f.opening(c.at.door(d), c.at.facing(d), c.box());
                 c.openings.add(open);
                 if (c.at.link[d] < 0) for (BlockPos q : open) level.setBlock(q, seal, 2);
             }
@@ -210,16 +212,34 @@ final class Floor {
         }
     }
 
-    /** The open cells of a doorway: the 3x3 (or so) hole in the room's face above the jigsaw, or the hole in its floor or roof. */
-    private List<BlockPos> opening(BlockPos jig, Direction facing) {
+    /** The largest hole a doorway may be: past this it is an open wall ({@code tools/door_audit.py} fails such a room), and only the doorway proper is closed. */
+    private static final int MAX_HOLE = 64;
+
+    /** The open cells of a doorway: the whole hole in the room's face above the jigsaw, however big its builder made it, or the hole in its floor or roof. */
+    private List<BlockPos> opening(BlockPos jig, Direction facing, BoundingBox box) {
         List<BlockPos> out = new ArrayList<>();
         if (facing.getAxis().isHorizontal()) {
             Direction side = facing.getClockWise();
-            for (int up = 1; up <= 4; up++)
-                for (int s = -2; s <= 2; s++) {
-                    BlockPos q = jig.above(up).relative(side, s);
-                    if (!solid(q)) out.add(q);
-                }
+            Set<BlockPos> seen = new HashSet<>();
+            ArrayDeque<BlockPos> q = new ArrayDeque<>();
+            q.add(jig.above());
+            while (!q.isEmpty() && out.size() <= MAX_HOLE) {
+                BlockPos c = q.poll();
+                if (c.getY() <= jig.getY() || !box.isInside(c) || !seen.add(c) || solid(c)) continue;
+                out.add(c);
+                q.add(c.above());
+                q.add(c.below());
+                q.add(c.relative(side));
+                q.add(c.relative(side.getOpposite()));
+            }
+            if (out.size() > MAX_HOLE) {
+                out.clear();
+                for (int up = 1; up <= 4; up++)
+                    for (int s = -2; s <= 2; s++) {
+                        BlockPos c = jig.above(up).relative(side, s);
+                        if (!solid(c)) out.add(c);
+                    }
+            }
         } else {
             for (int a = -3; a <= 3; a++)
                 for (int b = -3; b <= 3; b++) {

@@ -1,0 +1,270 @@
+{
+ "_comment": "Deeds (docs/delve/OVERHAUL.md section 7): a counter in the player's Remembrance reaches at: Echoes, and a grant (an unlock id that opens an Art or a relic pool).",
+ "deeds": [
+  {
+   "id": "first_clear",
+   "name": "First Light",
+   "desc": "Clear a delve.",
+   "stat": "clears",
+   "at": 1,
+   "echoes": 40
+  },
+  {
+   "id": "ten_clears",
+   "name": "Well Trodden",
+   "desc": "Clear ten delves.",
+   "stat": "clears",
+   "at": 10,
+   "echoes": 120
+  },
+  {
+   "id": "fifty_clears",
+   "name": "Worn Stone",
+   "desc": "Clear fifty delves.",
+   "stat": "clears",
+   "at": 50,
+   "echoes": 400
+  },
+  {
+   "id": "first_wake",
+   "name": "Wise Enough",
+   "desc": "Wake with the bank.",
+   "stat": "wakes",
+   "at": 1,
+   "echoes": 15
+  },
+  {
+   "id": "hundred_elites",
+   "name": "Elite Hunter",
+   "desc": "Slay a hundred elites.",
+   "stat": "elites",
+   "at": 100,
+   "echoes": 80
+  },
+  {
+   "id": "first_nemesis",
+   "name": "Nemesis",
+   "desc": "Slay a Nemesis.",
+   "stat": "nemesis",
+   "at": 1,
+   "echoes": 50
+  },
+  {
+   "id": "nemesis_pact3",
+   "name": "Old Enemies",
+   "desc": "Slay a Nemesis at Pact 3 or above.",
+   "stat": "nemesis.pact.3",
+   "at": 1,
+   "echoes": 100
+  },
+  {
+   "id": "reactor",
+   "name": "Reactor",
+   "desc": "Set off a hundred reactions.",
+   "stat": "reactions",
+   "at": 100,
+   "echoes": 60,
+   "grant": "deed_reactor"
+  },
+  {
+   "id": "evolve",
+   "name": "Evolved",
+   "desc": "Evolve a relic.",
+   "stat": "evolved",
+   "at": 1,
+   "echoes": 50
+  },
+  {
+   "id": "collector",
+   "name": "Collector",
+   "desc": "Evolve five relics.",
+   "stat": "evolved",
+   "at": 5,
+   "echoes": 150,
+   "grant": "deed_collector"
+  },
+  {
+   "id": "bounty_hunter",
+   "name": "Bounty Hunter",
+   "desc": "Win twenty-five bounties.",
+   "stat": "bounties",
+   "at": 25,
+   "echoes": 75
+  },
+  {
+   "id": "dry_clear",
+   "name": "Dry Mouth",
+   "desc": "Clear a delve without drinking a flask.",
+   "stat": "dry_clears",
+   "at": 1,
+   "echoes": 100
+  },
+  {
+   "id": "cursed_clear",
+   "name": "Thrice Cursed",
+   "desc": "Clear a delve carrying three curses.",
+   "stat": "cursed_clears",
+   "at": 1,
+   "echoes": 100
+  },
+  {
+   "id": "all_goals",
+   "name": "Every Trial",
+   "desc": "Win a Hold, a Ritual and a Ward in one delve.",
+   "stat": "all_goals",
+   "at": 1,
+   "echoes": 60
+  },
+  {
+   "id": "clear_warrior",
+   "name": "The Warrior's Way",
+   "desc": "Clear a delve as the Warrior: its second Art opens.",
+   "stat": "clears.class.warrior",
+   "at": 1,
+   "echoes": 30,
+   "grant": "art2_warrior"
+  },
+  {
+   "id": "clear_ranger",
+   "name": "The Ranger's Way",
+   "desc": "Clear a delve as the Ranger: its second Art opens.",
+   "stat": "clears.class.ranger",
+   "at": 1,
+   "echoes": 30,
+   "grant": "art2_ranger"
+  },
+  {
+   "id": "clear_berserker",
+   "name": "The Berserker's Way",
+   "desc": "Clear a delve as the Berserker: its second Art opens.",
+   "stat": "clears.class.berserker",
+   "at": 1,
+   "echoes": 30,
+   "grant": "art2_berserker"
+  },
+  {
+   "id": "clear_duelist",
+   "name": "The Duelist's Way",
+   "desc": "Clear a delve as the Duelist: its second Art opens.",
+   "stat": "clears.class.duelist",
+   "at": 1,
+   "echoes": 30,
+   "grant": "art2_duelist"
+  },
+  {
+   "id": "clear_pyromancer",
+   "name": "The Pyromancer's Way",
+   "desc": "Clear a delve as the Pyromancer: its second Art opens.",
+   "stat": "clears.class.pyromancer",
+   "at": 1,
+   "echoes": 30,
+   "grant": "art2_pyromancer"
+  },
+  {
+   "id": "clear_bulwark",
+   "name": "The Bulwark's Way",
+   "desc": "Clear a delve as the Bulwark: its second Art opens.",
+   "stat": "clears.class.bulwark",
+   "at": 1,
+   "echoes": 30,
+   "grant": "art2_bulwark"
+  },
+  {
+   "id": "clear_summoner",
+   "name": "The Summoner's Way",
+   "desc": "Clear a delve as the Summoner: its second Art opens.",
+   "stat": "clears.class.summoner",
+   "at": 1,
+   "echoes": 30,
+   "grant": "art2_summoner"
+  },
+  {
+   "id": "pact_3",
+   "name": "Pact 3",
+   "desc": "Clear a delve at Pact 3.",
+   "stat": "clears.pact.3",
+   "at": 1,
+   "echoes": 150
+  },
+  {
+   "id": "pact_6",
+   "name": "Pact 6",
+   "desc": "Clear a delve at Pact 6.",
+   "stat": "clears.pact.6",
+   "at": 1,
+   "echoes": 300
+  },
+  {
+   "id": "pact_10",
+   "name": "Pact 10",
+   "desc": "Clear a delve at Pact 10.",
+   "stat": "clears.pact.10",
+   "at": 1,
+   "echoes": 500
+  },
+  {
+   "id": "theme_archaion",
+   "name": "The Ancient Keep",
+   "desc": "Clear The Ancient Keep.",
+   "stat": "clears.theme.archaion",
+   "at": 1,
+   "echoes": 25
+  },
+  {
+   "id": "theme_asterion",
+   "name": "The Labyrinth of Asterion",
+   "desc": "Clear The Labyrinth of Asterion.",
+   "stat": "clears.theme.asterion",
+   "at": 1,
+   "echoes": 25
+  },
+  {
+   "id": "theme_toxic",
+   "name": "The Toxic Caves",
+   "desc": "Clear The Toxic Caves.",
+   "stat": "clears.theme.toxic",
+   "at": 1,
+   "echoes": 25
+  },
+  {
+   "id": "theme_tomb",
+   "name": "The Cursed Tomb",
+   "desc": "Clear The Cursed Tomb.",
+   "stat": "clears.theme.tomb",
+   "at": 1,
+   "echoes": 25
+  },
+  {
+   "id": "theme_copper",
+   "name": "The Copper Works",
+   "desc": "Clear The Copper Works.",
+   "stat": "clears.theme.copper",
+   "at": 1,
+   "echoes": 25
+  },
+  {
+   "id": "theme_frozen",
+   "name": "The Frozen Prison",
+   "desc": "Clear The Frozen Prison.",
+   "stat": "clears.theme.frozen",
+   "at": 1,
+   "echoes": 25
+  },
+  {
+   "id": "theme_stone_labyrinth",
+   "name": "The Stone Labyrinth",
+   "desc": "Clear The Stone Labyrinth.",
+   "stat": "clears.theme.stone_labyrinth",
+   "at": 1,
+   "echoes": 25
+  },
+  {
+   "id": "theme_magnetic",
+   "name": "The Magnetic Caves",
+   "desc": "Clear The Magnetic Caves.",
+   "stat": "clears.theme.magnetic",
+   "at": 1,
+   "echoes": 25
+  }
+ ]
+}

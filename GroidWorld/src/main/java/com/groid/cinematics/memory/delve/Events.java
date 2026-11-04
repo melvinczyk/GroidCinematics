@@ -22,7 +22,7 @@ public final class Events {
     public record Event(String id, String title, List<Option> options) {}
 
     public static final List<String> COSTS = List.of("fragments", "health", "curse", "heart");
-    public static final List<String> GAINS = List.of("fragments", "boon", "gear", "heal", "heart", "cleanse", "hurt");
+    public static final List<String> GAINS = List.of("fragments", "boon", "gear", "heal", "heart", "cleanse", "hurt", "relic", "flask");
     private static List<Event> all;
 
     private Events() {}

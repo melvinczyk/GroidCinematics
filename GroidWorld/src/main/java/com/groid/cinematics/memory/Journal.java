@@ -50,7 +50,7 @@ final class Journal {
     }
 
     /** Writes the journal. False if it could not be written (then nothing may be taken off the player). */
-    static boolean save(ServerPlayer p, OrbTier tier, boolean unquiet) {
+    static boolean save(ServerPlayer p, OrbTier tier, boolean unquiet, @javax.annotation.Nullable CompoundTag orb) {
         CompoundTag t = new CompoundTag();
         t.put("inventory", p.getInventory().save(new ListTag()));
         t.put("curios", Curios.save(p));
@@ -95,6 +95,7 @@ final class Journal {
         t.putFloat("xRot", p.getXRot());
         t.putString("tier", tier.id);
         t.putBoolean("unquiet", unquiet);
+        if (orb != null) t.put("orb", orb.copy());                    // a refund gives the orb back with its Pact and facet
         t.putBoolean("refund", true);                                 // until the run ends well or is lost fairly, the orb is owed back
         try {
             File f = file(p.server, p.getUUID());

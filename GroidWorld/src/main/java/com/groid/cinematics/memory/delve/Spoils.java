@@ -8,6 +8,7 @@ public final class Spoils {
     public enum End { WON, WOKE, LOST }
 
     public static final int FIGHT = 1, ELITE = 2, GUARDIAN = 4, FLOOR = 3, BOSS = 8;
+    public static final int NEMESIS = 12, E_NEMESIS = 15;
     public static final int E_FIGHT = 1, E_ELITE = 3, E_GUARDIAN = 5, E_FLOOR = 10, E_BOSS = 25;
 
     int points, echoes;
@@ -30,6 +31,18 @@ public final class Spoils {
     public void boss() {
         points += BOSS;
         echoes += E_BOSS;
+    }
+
+    /** A Nemesis slain: a fat bank for the risk (docs/delve/OVERHAUL.md section 4). */
+    public void nemesis() {
+        points += NEMESIS;
+        echoes += E_NEMESIS;
+    }
+
+    /** A bounty won (Swift, Untouched). */
+    public void bounty() {
+        points += 1;
+        echoes += 1;
     }
 
     public int points() {

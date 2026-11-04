@@ -160,6 +160,145 @@ final class MemoryShots {
      * The delve's fights ({@code -Pautoshot=delvefight}): a nest, a hunt, an arena trial (fought on to round 2, then claimed) and an elite purge, each staged in
      * the roomiest room left and let run; frames {@code fight_<goal>_<n>.png}, the log's {@code [delve-fight]} lines say what each did.
      */
+    private static void shot(net.minecraft.client.Minecraft mc, String name) {
+        net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(), c -> {});
+    }
+
+    /** The overhaul end to end (docs/delve/OVERHAUL.md): every Art cast among foes, a reaction, the new goals, a Nemesis, the boss's rule, the forge, the Build screen, the summary. */
+    static void planDelveVerbs() {
+        System.setProperty("groidcine.fightlog", "true");
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            p.getInventory().clearContent();
+            flag = false;
+            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            check("the delve began", flag && MemoryRealm.delve(p) != null);
+            server(p, () -> {
+                var d = MemoryRealm.delve(p);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 600, 4, false, false));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 20 * 600, 3, false, false));
+                d.devRelic(p, "ember_censer");
+                d.devRelic(p, "glacial_anvil");
+                GroidCinematics.LOG.info("[memory-test] verbs at the start: {}", d.devVerbs());
+                GroidCinematics.LOG.info("[memory-test] staged {}", d.devFight(p, com.groid.cinematics.memory.delve.Goal.PURGE));
+            });
+            return true;
+        });
+        AutoShot.wait(70);
+        AutoShot.step((mc, p) -> {
+            shot(mc, "verbs_hud.png");
+            server(p, () -> {
+                var d = MemoryRealm.delve(p);
+                int r0 = d.devReact(p);
+                d.act(p, 0, 1, 0);
+                d.act(p, 2, 0, 0);
+                GroidCinematics.LOG.info("[memory-test] after a dash and a flask: {}; reactions {} -> {}", d.devVerbs(), r0, d.devReact(p));
+            });
+            return true;
+        });
+        AutoShot.wait(30);
+        for (String art : com.groid.cinematics.memory.delve.Delve.devArts()) {
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d == null) return;
+                    d.devArt(p, art);
+                    GroidCinematics.LOG.info("[memory-test] art {} cast: {}", art, d.devVerbs());
+                });
+                return true;
+            });
+            AutoShot.wait(30);
+            AutoShot.step((mc, p) -> {
+                check("the run survived " + art, MemoryRealm.delve(p) != null);
+                shot(mc, "verbs_art_" + art + ".png");
+                return true;
+            });
+            AutoShot.wait(10);
+        }
+        for (com.groid.cinematics.memory.delve.Goal g : new com.groid.cinematics.memory.delve.Goal[]{com.groid.cinematics.memory.delve.Goal.HOLD, com.groid.cinematics.memory.delve.Goal.RITUAL, com.groid.cinematics.memory.delve.Goal.WARD}) {
+            String n = g.name().toLowerCase(java.util.Locale.ROOT);
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d != null) GroidCinematics.LOG.info("[memory-test] staged {}", d.devFight(p, g));
+                });
+                return true;
+            });
+            for (int k = 0; k < 3; k++) {
+                final int kk = k;
+                AutoShot.wait(k == 0 ? 50 : 100);
+                AutoShot.step((mc, p) -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d != null) GroidCinematics.LOG.info("[memory-test] {} {}: {}", n, kk, d.devFightState());
+                    shot(mc, String.format("verbs_%s_%d.png", n, kk));
+                    return true;
+                });
+            }
+        }
+        AutoShot.step((mc, p) -> {
+            server(p, () -> GroidCinematics.LOG.info("[memory-test] {}", MemoryRealm.delve(p).devRoom(p, com.groid.cinematics.memory.delve.RoomKind.NEMESIS)));
+            return true;
+        });
+        AutoShot.wait(80);
+        AutoShot.step((mc, p) -> {
+            var d = MemoryRealm.delve(p);
+            GroidCinematics.LOG.info("[memory-test] nemesis: {}", d == null ? "gone" : d.devFightState());
+            shot(mc, "verbs_nemesis.png");
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> MemoryRealm.delve(p).skip());
+            return true;
+        });
+        AutoShot.wait(70);
+        AutoShot.step((mc, p) -> {
+            GroidCinematics.LOG.info("[memory-test] nemesis slain: {}", MemoryRealm.delve(p).devVerbs());
+            shot(mc, "verbs_relic_pick.png");
+            server(p, () -> {
+                var d = MemoryRealm.delve(p);
+                d.advance(p);
+                GroidCinematics.LOG.info("[memory-test] {}", d.devRoom(p, com.groid.cinematics.memory.delve.RoomKind.FORGE));
+            });
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            shot(mc, "verbs_forge.png");
+            server(p, () -> MemoryRealm.delve(p).devBook(p));
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            shot(mc, "verbs_build.png");
+            mc.setScreen(null);
+            server(p, () -> {
+                var d = MemoryRealm.delve(p);
+                d.bossNow(p);
+                GroidCinematics.LOG.info("[memory-test] the boss: {}", d.devFightState());
+            });
+            return true;
+        });
+        AutoShot.wait(120);
+        AutoShot.step((mc, p) -> {
+            var d = MemoryRealm.delve(p);
+            GroidCinematics.LOG.info("[memory-test] the boss, a while on: {}", d == null ? "gone" : d.devFightState());
+            shot(mc, "verbs_boss.png");
+            server(p, () -> MemoryRealm.leave(p));
+            return true;
+        });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            check("the player is home", MemoryRealm.delve(p) == null);
+            shot(mc, "verbs_summary.png");
+            return true;
+        });
+    }
+
     static void planDelveFight() {
         System.setProperty("groidcine.fightlog", "true");
         AutoShot.step((mc, p) -> {

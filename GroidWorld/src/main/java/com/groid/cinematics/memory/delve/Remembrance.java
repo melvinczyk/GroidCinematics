@@ -49,6 +49,20 @@ public final class Remembrance extends SavedData {
             while (history.size() > HISTORY) history.remove(history.size() - 1);
         }
         public final Set<String> owned = new LinkedHashSet<>();
+        /** Deeds paid, and the counters they read (docs/delve/OVERHAUL.md section 7). */
+        public final Set<String> deeds = new LinkedHashSet<>();
+        public final Map<String, Integer> counts = new HashMap<>();
+        /** The Art taken per class ({@code class -> art id}) and the oath taken ("" none). */
+        public final Map<String, String> arts = new HashMap<>();
+        public String oath = "";
+
+        public int count(String stat) {
+            return counts.getOrDefault(stat, 0);
+        }
+
+        public void add(String stat, int n) {
+            if (n != 0) counts.merge(stat, n, Integer::sum);
+        }
 
         public boolean has(String id) {
             return owned.contains(id);
@@ -102,6 +116,16 @@ public final class Remembrance extends SavedData {
             for (String s : history) h.add(StringTag.valueOf(s));
             t.put("history", h);
             t.putString("cls", cls);
+            t.putString("oath", oath);
+            ListTag dd = new ListTag();
+            for (String s : deeds) dd.add(StringTag.valueOf(s));
+            t.put("deeds", dd);
+            CompoundTag cn = new CompoundTag();
+            counts.forEach(cn::putInt);
+            t.put("counts", cn);
+            CompoundTag at = new CompoundTag();
+            arts.forEach(at::putString);
+            t.put("arts", at);
             return t;
         }
 
@@ -117,6 +141,12 @@ public final class Remembrance extends SavedData {
             for (Tag s : t.getList("found", Tag.TAG_STRING)) r.found.add(s.getAsString());
             for (Tag s : t.getList("history", Tag.TAG_STRING)) r.history.add(s.getAsString());
             if (t.contains("cls")) r.cls = t.getString("cls");
+            r.oath = t.getString("oath");
+            for (Tag s : t.getList("deeds", Tag.TAG_STRING)) r.deeds.add(s.getAsString());
+            CompoundTag cn = t.getCompound("counts");
+            for (String k : cn.getAllKeys()) r.counts.put(k, cn.getInt(k));
+            CompoundTag at = t.getCompound("arts");
+            for (String k : at.getAllKeys()) r.arts.put(k, at.getString(k));
             return r;
         }
     }

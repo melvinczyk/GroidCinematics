@@ -39,7 +39,7 @@ public final class PickCards {
             default -> 4;
         };
         Integer c = ChatFormatting.getByName(b.rarity().color).getColor();
-        return new PickCard("boon", icon, b.name(), c == null ? COLOR[t] : c, t, b.family() + " boon", b.desc(), List.copyOf(b.tags()), b.max() > 1 ? "Held " + owned + " of " + b.max() : "One only");
+        return new PickCard("boon", icon, b.name(), c == null ? COLOR[t] : c, t, b.relic() ? "Relic" : b.family() + " boon", b.desc(), List.copyOf(b.tags()), b.max() > 1 ? "Held " + owned + " of " + b.max() : "One only");
     }
 
     /** A curio from the pack's accessory mods: shown by its own tooltip, tagged for synergies, worn in its slot when taken. */

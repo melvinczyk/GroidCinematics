@@ -1,0 +1,221 @@
+{
+ "_comment": "The pack's own accessories offered as the third card of a gear pick (docs/delve/OVERHAUL.md section 5): tier 0 common .. 4 mythic; tags count for synergies. Not installed: skipped. The Relics-mod family is left out: its items need research, levels and Blood Magic to do anything.",
+ "curios": [
+  {
+   "id": "artifacts:running_shoes",
+   "tier": 0,
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "artifacts:bunny_hoppers",
+   "tier": 0,
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "artifacts:steadfast_spikes",
+   "tier": 0,
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "artifacts:pocket_piston",
+   "tier": 0,
+   "tags": [
+    "heavy"
+   ]
+  },
+  {
+   "id": "artifacts:obsidian_skull",
+   "tier": 0,
+   "tags": [
+    "fire",
+    "guard"
+   ]
+  },
+  {
+   "id": "artifacts:antidote_vessel",
+   "tier": 0,
+   "tags": [
+    "sustain"
+   ]
+  },
+  {
+   "id": "artifacts:panic_necklace",
+   "tier": 1,
+   "tags": [
+    "fast",
+    "guard"
+   ]
+  },
+  {
+   "id": "artifacts:thorn_pendant",
+   "tier": 1,
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "artifacts:flame_pendant",
+   "tier": 1,
+   "tags": [
+    "fire"
+   ]
+  },
+  {
+   "id": "artifacts:shock_pendant",
+   "tier": 1,
+   "tags": [
+    "storm"
+   ]
+  },
+  {
+   "id": "artifacts:cloud_in_a_bottle",
+   "tier": 1,
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "artifacts:umbrella",
+   "tier": 1,
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "artifacts:power_glove",
+   "tier": 2,
+   "tags": [
+    "heavy"
+   ]
+  },
+  {
+   "id": "artifacts:feral_claws",
+   "tier": 2,
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "artifacts:fire_gauntlet",
+   "tier": 2,
+   "tags": [
+    "fire"
+   ]
+  },
+  {
+   "id": "artifacts:cross_necklace",
+   "tier": 2,
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "artifacts:helium_flamingo",
+   "tier": 2,
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "artifacts:crystal_heart",
+   "tier": 3,
+   "tags": [
+    "guard",
+    "sustain"
+   ]
+  },
+  {
+   "id": "artifacts:vampiric_glove",
+   "tier": 3,
+   "tags": [
+    "sustain"
+   ]
+  },
+  {
+   "id": "artifacts:chorus_totem",
+   "tier": 3,
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "oddaccessories:crown_of_nails",
+   "tier": 2,
+   "tags": [
+    "bleed",
+    "heavy"
+   ]
+  },
+  {
+   "id": "oddaccessories:rusted_nail",
+   "tier": 1,
+   "tags": [
+    "bleed"
+   ]
+  },
+  {
+   "id": "oddaccessories:scar_tissue",
+   "tier": 1,
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "oddaccessories:loaded_dice",
+   "tier": 2,
+   "tags": [
+    "crit",
+    "loot"
+   ]
+  },
+  {
+   "id": "oddaccessories:kinetic_hand",
+   "tier": 2,
+   "tags": [
+    "heavy"
+   ]
+  },
+  {
+   "id": "oddaccessories:malicious_ring",
+   "tier": 3,
+   "tags": [
+    "crit"
+   ]
+  },
+  {
+   "id": "oddaccessories:cruel_fate",
+   "tier": 4,
+   "tags": [
+    "crit",
+    "heavy"
+   ]
+  },
+  {
+   "id": "oddaccessories:heartfelt_confession",
+   "tier": 3,
+   "tags": [
+    "sustain"
+   ]
+  },
+  {
+   "id": "oddaccessories:old_ring",
+   "tier": 0,
+   "tags": [
+    "loot"
+   ]
+  },
+  {
+   "id": "oddaccessories:tattered_belt",
+   "tier": 0,
+   "tags": [
+    "guard"
+   ]
+  }
+ ]
+}

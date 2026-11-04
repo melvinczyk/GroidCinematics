@@ -1,22 +1,195 @@
 {
-  "_comment": "Permanent Delve unlocks bought with Echoes at the Remembrance altar (docs/delve/ROGUELIKE.md section 5). Most widen what a run can hold; few add power, and those are small. The ids are read in Delve and Build: keep them.",
-  "unlocks": [
-    {"id": "old_coin", "name": "Old Coin", "path": "Fortune", "cost": 30, "desc": "Begin each delve with 20 Fragments."},
-    {"id": "cartographer", "name": "Cartographer", "path": "Insight", "cost": 40, "desc": "The long way round is always among the ways down."},
-    {"id": "first_gift", "name": "First Gift", "path": "Arsenal", "cost": 60, "desc": "Begin each delve with a boon draft."},
-    {"id": "second_wind", "name": "Second Wind", "path": "Vigor", "cost": 80, "desc": "Once a delve, a killing blow leaves you at 30% health."},
-    {"id": "purse", "name": "Purse of Memory", "path": "Fortune", "cost": 90, "needs": "old_coin", "desc": "Begin with 40 more Fragments."},
-    {"id": "legend", "name": "Legends Remembered", "path": "Legend", "cost": 100, "desc": "Legendary boons can be drafted."},
-    {"id": "keen_draft", "name": "Keen Draft", "path": "Insight", "cost": 120, "needs": "cartographer", "desc": "Every boon draft is drawn as an elite's: no common boons."},
-    {"id": "mended_mind", "name": "Mended Mind", "path": "Vigor", "cost": 140, "needs": "second_wind", "desc": "Resting also grants two absorption hearts."},
-    {"id": "favour", "name": "Fortune's Favour", "path": "Fortune", "cost": 150, "needs": "purse", "desc": "One free boon reroll each floor."},
-    {"id": "armoury_key", "name": "Armoury Key", "path": "Arsenal", "cost": 160, "needs": "first_gift", "desc": "Begin each delve with a gear pick of three."},
-    {"id": "codex", "name": "Codex of Echoes", "path": "Insight", "cost": 200, "needs": "keen_draft", "desc": "Duo boons can be drafted once you hold both their families."},
-    {"id": "fallen", "name": "Echo of the Fallen", "path": "Legend", "cost": 250, "needs": "legend", "desc": "Rule-breaking legendaries join the draft."},
-    {"id": "class_ranger", "name": "Ranger", "path": "Class", "cost": 70, "desc": "A class: bow first, marks that burst, faster."},
-    {"id": "class_berserker", "name": "Berserker", "path": "Class", "cost": 90, "desc": "A class: an axe, no shield, stronger when wounded."},
-    {"id": "class_duelist", "name": "Duelist", "path": "Class", "cost": 110, "desc": "A class: light armour, critical strikes that quicken you."},
-    {"id": "class_pyromancer", "name": "Pyromancer", "path": "Class", "cost": 130, "desc": "A class: blows that burn, kills that burst into flame."},
-    {"id": "class_bulwark", "name": "Bulwark", "path": "Class", "cost": 150, "desc": "A class: heavy armour and shields that burst back."}
-  ]
+ "_comment": "Permanent Delve unlocks bought with Echoes at the Remembrance altar (docs/delve/ROGUELIKE.md section 5). Most widen what a run can hold; few add power, and those are small. The ids are read in Delve and Build: keep them.",
+ "unlocks": [
+  {
+   "id": "old_coin",
+   "name": "Old Coin",
+   "path": "Fortune",
+   "cost": 30,
+   "desc": "Begin each delve with 20 Fragments."
+  },
+  {
+   "id": "cartographer",
+   "name": "Cartographer",
+   "path": "Insight",
+   "cost": 40,
+   "desc": "The long way round is always among the ways down."
+  },
+  {
+   "id": "first_gift",
+   "name": "First Gift",
+   "path": "Arsenal",
+   "cost": 60,
+   "desc": "Begin each delve with a boon draft."
+  },
+  {
+   "id": "second_wind",
+   "name": "Second Wind",
+   "path": "Vigor",
+   "cost": 80,
+   "desc": "Once a delve, a killing blow leaves you at 30% health."
+  },
+  {
+   "id": "purse",
+   "name": "Purse of Memory",
+   "path": "Fortune",
+   "cost": 90,
+   "needs": "old_coin",
+   "desc": "Begin with 40 more Fragments."
+  },
+  {
+   "id": "legend",
+   "name": "Legends Remembered",
+   "path": "Legend",
+   "cost": 100,
+   "desc": "Legendary boons can be drafted."
+  },
+  {
+   "id": "keen_draft",
+   "name": "Keen Draft",
+   "path": "Insight",
+   "cost": 120,
+   "needs": "cartographer",
+   "desc": "Every boon draft is drawn as an elite's: no common boons."
+  },
+  {
+   "id": "mended_mind",
+   "name": "Mended Mind",
+   "path": "Vigor",
+   "cost": 140,
+   "needs": "second_wind",
+   "desc": "Resting also grants two absorption hearts."
+  },
+  {
+   "id": "favour",
+   "name": "Fortune's Favour",
+   "path": "Fortune",
+   "cost": 150,
+   "needs": "purse",
+   "desc": "One free boon reroll each floor."
+  },
+  {
+   "id": "armoury_key",
+   "name": "Armoury Key",
+   "path": "Arsenal",
+   "cost": 160,
+   "needs": "first_gift",
+   "desc": "Begin each delve with a gear pick of three."
+  },
+  {
+   "id": "codex",
+   "name": "Codex of Echoes",
+   "path": "Insight",
+   "cost": 200,
+   "needs": "keen_draft",
+   "desc": "Duo boons can be drafted once you hold both their families."
+  },
+  {
+   "id": "fallen",
+   "name": "Echo of the Fallen",
+   "path": "Legend",
+   "cost": 250,
+   "needs": "legend",
+   "desc": "Rule-breaking legendaries join the draft."
+  },
+  {
+   "id": "class_ranger",
+   "name": "Ranger",
+   "path": "Class",
+   "cost": 70,
+   "desc": "A class: bow first, marks that burst, faster."
+  },
+  {
+   "id": "class_berserker",
+   "name": "Berserker",
+   "path": "Class",
+   "cost": 90,
+   "desc": "A class: an axe, no shield, stronger when wounded."
+  },
+  {
+   "id": "class_duelist",
+   "name": "Duelist",
+   "path": "Class",
+   "cost": 110,
+   "desc": "A class: light armour, critical strikes that quicken you."
+  },
+  {
+   "id": "class_pyromancer",
+   "name": "Pyromancer",
+   "path": "Class",
+   "cost": 130,
+   "desc": "A class: blows that burn, kills that burst into flame."
+  },
+  {
+   "id": "class_bulwark",
+   "name": "Bulwark",
+   "path": "Class",
+   "cost": 150,
+   "desc": "A class: heavy armour and shields that burst back."
+  },
+  {
+   "id": "relic_lore",
+   "name": "Relic Lore",
+   "path": "Arsenal",
+   "cost": 130,
+   "desc": "Rarer relics join the pool."
+  },
+  {
+   "id": "deep_pockets",
+   "name": "Deep Pockets",
+   "path": "Vigor",
+   "cost": 110,
+   "desc": "One more flask."
+  },
+  {
+   "id": "second_stride",
+   "name": "Second Stride",
+   "path": "Vigor",
+   "cost": 170,
+   "needs": "deep_pockets",
+   "desc": "One more dash."
+  },
+  {
+   "id": "class_summoner",
+   "name": "Summoner",
+   "path": "Class",
+   "cost": 140,
+   "desc": "A class: calls allies; they grow with your relics."
+  },
+  {
+   "id": "oath_steel",
+   "name": "Oath of Steel",
+   "path": "Oath",
+   "cost": 120,
+   "desc": "+20% damage. Shops sell no healing draught."
+  },
+  {
+   "id": "oath_collector",
+   "name": "Oath of the Collector",
+   "path": "Oath",
+   "cost": 150,
+   "desc": "One more relic slot. Boon drafts offer two cards, not three."
+  },
+  {
+   "id": "oath_pathfinder",
+   "name": "Oath of the Pathfinder",
+   "path": "Oath",
+   "cost": 120,
+   "desc": "+30% Fragments. A Nemesis is always offered from floor 2. -10% maximum health."
+  },
+  {
+   "id": "oath_ash",
+   "name": "Oath of Ash",
+   "path": "Oath",
+   "cost": 160,
+   "desc": "No flasks. Kills heal 2 health."
+  },
+  {
+   "id": "oath_tempest",
+   "name": "Oath of the Tempest",
+   "path": "Oath",
+   "cost": 180,
+   "desc": "Your dash recovers twice as fast. Your Art takes half again as long."
+  }
+ ]
 }
