@@ -135,9 +135,13 @@ final class Floor {
             for (int d = 0; d < fin.size(); d++) level.setBlock(p.door(d), fin.get(d), 2);
         }
         BlockState seal = parse(theme.seal().toString());
+        if (seal.isAir()) {                                                                     // a set's seal from a mod that is not here must not leave its doorways open on the void
+            GroidCinematics.LOG.warn("[delve] set {}: seal {} is not a block here, using stone bricks", theme.id(), theme.seal());
+            seal = Blocks.STONE_BRICKS.defaultBlockState();
+        }
         for (Chamber c : f.rooms) {
             for (int d = 0; d < c.at.shape.conns().size(); d++) {
-                List<BlockPos> open = f.opening(c.at.door(d), c.at.facing(d));
+                List<BlockPos> open = f.opening(c.at.door(d), c.at.facing(d), c.box());
                 c.openings.add(open);
                 if (c.at.link[d] < 0) for (BlockPos q : open) level.setBlock(q, seal, 2);
             }
@@ -146,6 +150,7 @@ final class Floor {
             f.survey(c);
             if (c.low.isEmpty()) GroidCinematics.LOG.warn("[delve] room {} ({}) has nowhere to stand", c.idx, c.piece == null ? "?" : c.piece.id());
         }
+        f.checkDoors();
         return f;
     }
 
@@ -210,16 +215,34 @@ final class Floor {
         }
     }
 
-    /** The open cells of a doorway: the 3x3 (or so) hole in the room's face above the jigsaw, or the hole in its floor or roof. */
-    private List<BlockPos> opening(BlockPos jig, Direction facing) {
+    /** The largest hole a doorway may be: past this it is an open wall ({@code tools/door_audit.py} fails such a room), and only the doorway proper is closed. */
+    private static final int MAX_HOLE = 64;
+
+    /** The open cells of a doorway: the whole hole in the room's face above the jigsaw, however big its builder made it, or the hole in its floor or roof. */
+    private List<BlockPos> opening(BlockPos jig, Direction facing, BoundingBox box) {
         List<BlockPos> out = new ArrayList<>();
         if (facing.getAxis().isHorizontal()) {
             Direction side = facing.getClockWise();
-            for (int up = 1; up <= 4; up++)
-                for (int s = -2; s <= 2; s++) {
-                    BlockPos q = jig.above(up).relative(side, s);
-                    if (!solid(q)) out.add(q);
-                }
+            Set<BlockPos> seen = new HashSet<>();
+            ArrayDeque<BlockPos> q = new ArrayDeque<>();
+            q.add(jig.above());
+            while (!q.isEmpty() && out.size() <= MAX_HOLE) {
+                BlockPos c = q.poll();
+                if (c.getY() <= jig.getY() || !box.isInside(c) || !seen.add(c) || solid(c)) continue;
+                out.add(c);
+                q.add(c.above());
+                q.add(c.below());
+                q.add(c.relative(side));
+                q.add(c.relative(side.getOpposite()));
+            }
+            if (out.size() > MAX_HOLE) {
+                out.clear();
+                for (int up = 1; up <= 4; up++)
+                    for (int s = -2; s <= 2; s++) {
+                        BlockPos c = jig.above(up).relative(side, s);
+                        if (!solid(c)) out.add(c);
+                    }
+            }
         } else {
             for (int a = -3; a <= 3; a++)
                 for (int b = -3; b <= 3; b++) {
@@ -228,6 +251,30 @@ final class Floor {
                 }
         }
         return out;
+    }
+
+    /** The placed floor, read back: every joined doorway has a sill and head room on both sides, every spare one is closed. Names what is wrong in the log. */
+    private void checkDoors() {
+        int joined = 0, sealed = 0, bad = 0;
+        for (Chamber c : rooms)
+            for (int d = 0; d < c.openings.size(); d++) {
+                if (c.at.facing(d).getAxis().isVertical()) continue;
+                BlockPos at = c.at.door(d);
+                boolean ok;
+                if (c.at.link[d] >= 0) {
+                    joined++;
+                    ok = solid(at) && !solid(at.above()) && !solid(at.above(2));
+                } else {
+                    sealed++;
+                    ok = true;
+                    for (BlockPos q : c.openings.get(d)) if (!solid(q)) ok = false;
+                }
+                if (!ok) {
+                    bad++;
+                    GroidCinematics.LOG.warn("[delve] door {} of room {} ({}) at {} is wrong ({})", d, c.idx, c.piece == null ? "?" : c.piece.id(), at, c.at.link[d] >= 0 ? "no way through" : "not sealed");
+                }
+            }
+        GroidCinematics.LOG.info("[delve] floor of {} rooms ({}): {} doors joined, {} sealed, {} wrong", rooms.size(), theme.id(), joined, sealed, bad);
     }
 
     /** Where mobs can stand: every cell walked to from the room's doorways (steps, drops, ladders), split into ground and high ground. */
@@ -251,7 +298,7 @@ final class Floor {
                 if (!solid(at.above(2)) && stand(n.above())) to = n.above();
                 else if (stand(n)) to = n;
                 else if (!solid(n) && !solid(n.above()))
-                    for (int dy = 1; dy <= 3 && to == null; dy++) {
+                    for (int dy = 1; dy <= 12 && to == null; dy++) {
                         if (stand(n.below(dy))) to = n.below(dy);
                         else if (solid(n.below(dy))) break;
                     }
@@ -263,6 +310,10 @@ final class Floor {
                     if (!b.isInside(up) || solid(up)) break;
                     if (stand(up) && seen.add(up)) q.add(up);
                 }
+            for (int dy = 1; dy <= 24 && level.getBlockState(at.below(dy)).is(BlockTags.CLIMBABLE); dy++) {           // and down the same ladder
+                if (stand(at.below(dy)) && seen.add(at.below(dy))) q.add(at.below(dy));
+                if (stand(at.below(dy + 1)) && seen.add(at.below(dy + 1))) q.add(at.below(dy + 1));
+            }
         }
         int minY = Integer.MAX_VALUE;
         for (BlockPos p : seen) minY = Math.min(minY, p.getY());

@@ -15,7 +15,7 @@ import java.util.List;
 /**
  * Lays out a floor the way the Ancient Keep grows (docs/proposals/MEMORY_DUNGEONS.md §13): authored rooms joined doorway to doorway, never overlapping, inside
  * the run's plot. The start room goes down first, the guardian room on its main doorway, then rooms grow from every open doorway until the floor has its size;
- * the doorways left over are sealed. Up and down doorways join rooms on different levels. Pure: no world, tested by LayoutTest.
+ * the doorways left over are sealed, and passages that lead nowhere are taken off. Up and down doorways join rooms on different levels. Pure: no world, tested by LayoutTest.
  */
 final class Layout {
     /** A doorway in a shape's own frame: the jigsaw's cell and the way out. {@code main}: the start room's way to the guardian. */
@@ -67,6 +67,8 @@ final class Layout {
         for (int tries = 0; tries < 24; tries++) {
             Layout l = new Layout();
             if (!l.attempt(start, guardian, pool, size, origin, bounds, r)) continue;
+            l.pruneDeadPassages();
+            if (!l.startHasAWayOn()) continue;
             if (best == null || l.rooms.size() > best.rooms.size()) best = l;
             if (l.rooms.size() >= size + 2) break;
         }
@@ -96,6 +98,33 @@ final class Layout {
             for (int i = 0; i < n.shape.conns().size(); i++) if (n.link[i] < 0) (n.shape.passage() ? next : open).add(new int[]{before, i});
         }
         return true;
+    }
+
+    /** The start's main doorway is barred until the floor is cleared: it needs another, or the player is shut in the first room. */
+    private boolean startHasAWayOn() {
+        Placed s = rooms.get(0);
+        for (int i = 0; i < s.link.length; i++) if (s.link[i] >= 0 && !s.shape.conns().get(i).main()) return true;
+        return false;
+    }
+
+    /** A passage that leads nowhere (no room fitted past it) is taken off: its doorway is sealed where it left the room behind it. */
+    private void pruneDeadPassages() {
+        for (boolean again = true; again; ) {
+            again = false;
+            for (int i = rooms.size() - 1; i >= 2; i--) {
+                Placed p = rooms.get(i);
+                int links = 0;
+                for (int to : p.link) if (to >= 0) links++;
+                if (!p.shape.passage() || links > 1) continue;
+                rooms.remove(i);
+                for (Placed q : rooms)
+                    for (int d = 0; d < q.link.length; d++) {
+                        if (q.link[d] == i) q.link[d] = -1;
+                        else if (q.link[d] > i) q.link[d]--;
+                    }
+                again = true;
+            }
+        }
     }
 
     /** Rooms placed so far that are rooms (passages are not counted in a floor's size). */

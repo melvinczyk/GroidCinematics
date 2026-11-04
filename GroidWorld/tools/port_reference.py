@@ -8,8 +8,8 @@ The source pieces are copied into tools/refs/<mod>/ (tools/refs/README.md says w
 - **One block for one block.** Each source block becomes exactly one block of the set (`remap`): the source's own pattern of variation is
   kept, nothing random is added. A family keeps its shape (stairs stay stairs, with their facing and half; slabs, walls, the same).
 - **Doorways where the source joined its pieces.** A jigsaw on a face of the room becomes a delve doorway on that face, its floor the block
-  under the source's (a jigsaw at foot height) or the jigsaw's own cell (a jigsaw in the floor); a 3 wide, 3 high way is cut through
-  behind it. Jigsaws that hung decoration or spawners are taken out.
+  under the source's (a jigsaw at foot height), the jigsaw's own cell (a jigsaw in the floor), or the floor below (a jigsaw hung in the
+  middle of the opening, as the Trials do); a 3 wide, 3 high way is cut through behind it. Jigsaws that hung decoration or spawners are taken out.
 - **Nothing of the source's game.** Spawners, structure blocks, Structure Gel's placement blocks and structure voids become air; chests and
   barrels keep their block and lose their loot (the delve gives its own).
 - Then the room is cut to what the set needs (`ops`: crop to a section, open or seal a face, stairs, ladders) and must pass the walk check
@@ -211,7 +211,7 @@ NEWER["waxed_copper_grate"] = "iron_bars"; NEWER["waxed_copper_bulb"] = "redston
 
 # the sources' own gameplay, which does nothing in a delve room (and a random scatter of treasure blocks the user ruled out): gone
 MECHANISM = ("tnt", "redstone_block", "redstone_wire", "redstone_torch", "redstone_wall_torch", "lever", "pressure_plate", "note_block",
-             "dispenser", "dropper", "observer", "piston", "sticky_piston", "repeater", "comparator", "tripwire", "tripwire_hook", "target",
+             "dispenser", "dropper", "observer", "piston", "sticky_piston", "piston_head", "moving_piston", "repeater", "comparator", "tripwire", "tripwire_hook", "target",
              "daylight_detector", "cobweb", "anvil", "chipped_anvil", "damaged_anvil", "grindstone", "smithing_table", "crafting_table",
              "fletching_table", "cartography_table", "hopper")
 TREASURE = ("amethyst_block", "lapis_block", "raw_copper_block", "raw_iron_block", "raw_gold_block", "diamond_block", "emerald_block",
@@ -332,6 +332,25 @@ def on_face(R, q, face):
     return {"north": z == 0, "south": z == R.sz - 1, "west": x == 0, "east": x == R.sx - 1}[face]
 
 
+def door_floor(R, x, y, z, face):
+    """The block a doorway's jigsaw belongs in: the floor the player walks in on, not where the source hung its jigsaw. Under a jigsaw at foot
+    height, in the jigsaw's own cell when it lies in a floor (masonry both sides of it), else straight down (a jigsaw in the middle of the
+    opening, as the Trials'). And when the floor just inside the room is up to three lower, that floor: the source's sill was only its stub."""
+    sx, sz = (1, 0) if face in ("north", "south") else (0, 1)
+    dx, dz = INWARD[face]
+
+    def down(cx, top, cz):
+        c = top
+        while c > 0 and not solid(R, cx, c, cz): c -= 1
+        return c
+
+    if solid(R, x, y - 1, z): fy = y - 1
+    elif solid(R, x + sx, y, z + sz) and solid(R, x - sx, y, z - sz): fy = y
+    else: fy = down(x, y - 1, z)
+    inner = down(x + dx * 2, fy, z + dz * 2)
+    return inner if 0 < fy - inner <= 3 else fy
+
+
 def doors(R, only=None, skip=()):
     """The source's jigsaws on {R}'s faces as delve doorways (a 3 wide, 3 high way cut 2 deep behind each), {only}/{skip} picking by face."""
     S = R.P.door
@@ -342,7 +361,7 @@ def doors(R, only=None, skip=()):
         if k not in lowest or y < lowest[k]: lowest[k] = y
     for (x, y, z), face in sorted({((x, lowest[(x, z, f)], z), f) for (x, _, z), f in R.source_doors}):
         if not on_face(R, (x, y, z), face) or (only and face not in only) or face in skip: continue
-        fy = y - 1 if solid(R, x, y - 1, z) else y
+        fy = door_floor(R, x, y, z, face)
         open_way(R, face, x if face in ("north", "south") else z, fy, S["final"])
         R.doorway(x, fy, z, face, S["final"], S["pool"])
         R.doors.append((face, x if face in ("north", "south") else z, fy))
@@ -411,16 +430,20 @@ def main_door(R, face):
             d["pool"] = K.S(d["pool"][1].replace("/rooms", "/main_path"))
 
 
-def plug(R, face, along, fy, block, height=4):
-    """The source's opening on {face} that is not a doorway here, walled up: {block} in the 3 by {height} way, two deep."""
+def plug(R, face, along, fy, block):
+    """The source's opening on {face} that is not a doorway here, walled up: the whole hole in that wall, whatever its size, two deep."""
     x, z = {"north": (along, 0), "south": (along, R.sz - 1), "west": (0, along), "east": (R.sx - 1, along)}[face]
     side = (1, 0) if face in ("north", "south") else (0, 1)
     dx, dz = INWARD[face]
-    for s in (-1, 0, 1):
+    todo, hole = [(x, fy + 1, z)], set()
+    while todo:
+        c = todo.pop()
+        if c in hole or not R.inside(*c) or solid(R, *c): continue
+        hole.add(c)
+        for a, b, e in ((side[0], 0, side[1]), (-side[0], 0, -side[1]), (0, 1, 0), (0, -1, 0)): todo.append((c[0] + a, c[1] + b, c[2] + e))
+    for (xx, yy, zz) in hole:
         for d in (0, 1):
-            for up in range(1, height + 1):
-                xx, zz = x + side[0] * s + dx * d, z + side[1] * s + dz * d
-                if R.is_air(xx, fy + up, zz): R.set(xx, fy + up, zz, block)
+            if R.is_air(xx + dx * d, yy, zz + dz * d): R.set(xx + dx * d, yy, zz + dz * d, block)
 
 
 def door(R, face, along, fy):

@@ -111,6 +111,53 @@ final class MemoryShots {
     private static final int DELVE_STEPS = Integer.getInteger("groidcine.delvesteps", 170);
 
     /** A whole delve, played by {@code Delve.advance}: {@code -Pautoshot=delve}. A frame per step in {@code delve_NN.png}; the state is logged as {@code [memory-test] delve ...}. */
+    /**
+     * The first room of a floor (the log has Floor's door check), and the Remembrance pedestal: it opens once, stays shut after closing while the player
+     * still stands on it, and opens again only after stepping off and back.
+     */
+    static void planDelveDoors() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            p.getInventory().clearContent();
+            flag = false;
+            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            check("the delve began", flag && MemoryRealm.delve(p) != null);
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "doors_start.png", mc.getMainRenderTarget(), c -> {});
+            server(p, () -> MemoryRealm.delve(p).devPedestal(p, 0));
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            check("standing on the pedestal opens Remembrance", mc.screen != null);
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "doors_remembrance.png", mc.getMainRenderTarget(), c -> {});
+            mc.setScreen(null);
+            return true;
+        });
+        AutoShot.wait(140);
+        AutoShot.step((mc, p) -> {
+            check("closed, it stays closed while still on the pedestal", mc.screen == null);
+            server(p, () -> p.teleportTo(p.getX() + 5, p.getY(), p.getZ()));
+            return true;
+        });
+        AutoShot.wait(50);
+        AutoShot.step((mc, p) -> {
+            check("stepped off, nothing opens", mc.screen == null);
+            server(p, () -> MemoryRealm.delve(p).devPedestal(p, 0));
+            return true;
+        });
+        AutoShot.wait(50);
+        AutoShot.step((mc, p) -> {
+            check("stepping back on opens it again", mc.screen != null);
+            mc.setScreen(null);
+            return true;
+        });
+        AutoShot.wait(20);
+    }
+
     static void planDelve() {
         AutoShot.step((mc, p) -> {
             CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
