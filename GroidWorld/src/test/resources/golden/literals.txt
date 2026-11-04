@@ -111,6 +111,7 @@
 1	 (damage ratio kept)
 1	 (dry run)
 1	 (expect attack x 
+1	 (find them further out for more)
 1	 (healed, not in a fight)
 1	 (in another world)
 1	 (its start is the arena hall; it spreads up to 110 blocks).
@@ -306,6 +307,7 @@
 1	 blocks in 5 s)
 1	 blocks off
 3	 blocks off.
+1	 blocks out. Rating 
 1	 blocks). 'Put my stuff away' and I'll see to it.
 1	 blocks, banner every 
 7	 blocks.
@@ -782,9 +784,11 @@
 12	%
 1	% 
 1	%   
+1	% Fragments, +
 1	% hp
 1	% more
 1	% of a real hit
+1	% rewards, tougher foes
 1	%)
 1	%,.2f
 2	%,d
@@ -1553,6 +1557,7 @@
 1	9x5
 24	:
 42	: 
+1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
 1	: LEFT THE WORLD  reason 
@@ -1904,6 +1909,7 @@
 1	An ocean monument
 1	An optional boss on floors 2 and 3.
 1	An optional boss. The doors are barred.
+1	An orb's rating goes up by one for each this share of the tier's far distance (orbFarOverworld and the like) it was found beyond it: 0.25 = every extra quarter. Rating raises the delve's Fragments (+12% each) and rewards (+8% each).
 1	Anchor 
 1	Ancient debris. Now THAT'S a find.
 2	And 
@@ -1989,6 +1995,7 @@
 1	AttributeSetter
 2	Attributes
 1	Auto Leveling
+1	Auto Leveling's 'Level increase per one block distance from spawn' in this pack's config (autoleveling-common.toml): keep them equal.
 1	Auto Leveling.zip
 1	Avoid
 1	Aw. Stop it. I'll go all bright.
@@ -2355,6 +2362,7 @@
 1	Delay
 1	Delivery.
 1	Delta
+1	Delve foes are given an Auto Leveling level: this share of the level the orb's find distance would carry (distance x delveLevelPerBlock), up with depth and Pact. 0: leave Auto Leveling alone.
 1	Depth bias
 2	Descending
 2	Detail
@@ -2641,6 +2649,7 @@
 1	Fortune smiles.
 1	Fortune turns away.
 1	Found
+1	Found 
 1	Fourth move
 1	Fraction of damage dealt to a body segment that is passed on to his
 1	Fractured Heaven — Cathedral Rupture
@@ -4637,6 +4646,7 @@
 1	Rancor Storm
 1	Rare
 1	Rare boon
+1	Rating 0 (orbs found further out rate higher)
 1	Ravager   FIRST BLOOD
 1	Re-glowing. Give me a second.
 1	Reaction
@@ -5417,6 +5427,7 @@
 1	The ground's pulling! Get out of the ring, or jump when it bursts!
 1	The guardian of the ocean is gone. Her soul was Helvar's all along.
 1	The heaviest single effect; turn off if charges cause frame drops.
+1	The highest orb rating.
 1	The horse is down! The knight's up, and he's worse on foot. Watch his feet.
 1	The host dissolves
 1	The hound is dead. The master is not.
@@ -6466,6 +6477,7 @@
 1	[delve] cannot read oaths.json
 1	[delve] cannot read remembrance.json
 1	[delve] cannot read {}
+1	[delve] could not set an Auto Leveling level ({}); levels left alone
 1	[delve] curio pool: {} items from the mods that are loaded
 1	[delve] door {} of room {} ({}) at {} is wrong ({})
 1	[delve] floor of {} rooms ({}): {} doors joined, {} sealed, {} wrong
@@ -7314,7 +7326,7 @@
 1	appear
 1	apple
 1	apply
-2	applyAttributeBonuses
+3	applyAttributeBonuses
 1	applyEntityWeaponHit
 1	appreciate (?:it|you|that|everything|all)
 1	appreciate it
@@ -9146,7 +9158,7 @@
 4	danger
 1	daripher.autoleveling.config.Config
 1	daripher.autoleveling.data.EntitiesLevelingSettingsReloader
-4	daripher.autoleveling.event.MobsLevelingEvents
+6	daripher.autoleveling.event.MobsLevelingEvents
 4	dark
 2	dark in here
 1	dark_crystal
@@ -9273,6 +9285,8 @@
 1	delve:
 1	delve:mob:
 1	delveChance
+1	delveLevelPerBlock
+1	delveLevelShare
 1	delve_%02d.png
 1	delve_anchored
 1	delve_elite
@@ -11186,6 +11200,7 @@
 1	groid_delve_mark
 1	groid_facet
 1	groid_facet_set
+1	groid_found
 2	groid_goal
 1	groid_hand_hardness
 1	groid_helvar_camps
@@ -14487,6 +14502,8 @@
 1	orbFarEnd
 1	orbFarNether
 1	orbFarOverworld
+1	orbRatingMax
+1	orbRatingStep
 1	orbUnquietChance
 1	orb_loot
 1	organ eyes
@@ -15741,7 +15758,7 @@
 1	setHealth
 1	setInterOpNumThreads
 1	setIntraOpNumThreads
-1	setLevel
+2	setLevel
 2	setOwner
 1	setOwnerEntity
 1	setSecondPhase

@@ -35,7 +35,7 @@ final class Spawner {
 
     /** The mob, or null when its type is not there. It targets {@code p} at once. */
     @Nullable
-    static Mob spawn(ServerLevel level, BlockPos at, Director.Spawn s, int depth, @Nullable Mutator mut, boolean unquiet, ServerPlayer p) {
+    static Mob spawn(ServerLevel level, BlockPos at, Director.Spawn s, int depth, @Nullable Mutator mut, boolean unquiet, ServerPlayer p, int mobLevel) {
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(s.entity());
         Entity e = type == null ? null : type.create(level);
         if (!(e instanceof Mob m)) return null;
@@ -48,8 +48,14 @@ final class Spawner {
             hp *= 1.5;
             dmg *= 1.4;
         }
-        mod(m, Attributes.MAX_HEALTH, DEPTH_HP, hp - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
-        mod(m, Attributes.ATTACK_DAMAGE, DEPTH_DMG, dmg - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        boolean leveled = mobLevel > 0 && Levels.available();                                       // an Auto Leveling level carries the depth: no second ramp on top
+        if (!leveled) {
+            mod(m, Attributes.MAX_HEALTH, DEPTH_HP, hp - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
+            mod(m, Attributes.ATTACK_DAMAGE, DEPTH_DMG, dmg - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        } else if (unquiet) {
+            mod(m, Attributes.MAX_HEALTH, DEPTH_HP, 0.5, AttributeModifier.Operation.MULTIPLY_TOTAL);
+            mod(m, Attributes.ATTACK_DAMAGE, DEPTH_DMG, 0.4, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        }
         String prefix = "";
         switch (s.variant()) {
             case HOLLOW -> {
@@ -97,6 +103,7 @@ final class Spawner {
             GroidCinematics.LOG.warn("[delve] {} was not added", s.entity());
             return null;
         }
+        if (leveled && Levels.stamp(m, mobLevel)) m.setHealth(m.getMaxHealth());                    // after it joined: Auto Leveling stamped its own level at the join
         m.setTarget(p);
         return m;
     }

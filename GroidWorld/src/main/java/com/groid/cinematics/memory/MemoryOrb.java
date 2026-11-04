@@ -14,6 +14,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.groid.cinematics.memory.delve.Facet;
 import com.groid.cinematics.memory.delve.Pact;
+import com.groid.cinematics.memory.delve.Rating;
 
 import java.util.List;
 
@@ -63,6 +64,11 @@ public final class MemoryOrb extends Item {
             tip.add(Component.literal("Difficulty " + pact + " (rewards x" + String.format(java.util.Locale.ROOT, "%.1f", Pact.spoilsMult(pact)) + "):").withStyle(Style.EMPTY.withColor(0xC9A0DC)));
             for (int i = 1; i <= pact; i++) tip.add(Component.literal("  " + Pact.NAMES[i] + ": " + Pact.DESC[i]).withStyle(Style.EMPTY.withColor(0x9A7AAA)));
         }
+        int found = Rating.found(stack), rating = Rating.of(tier, found);
+        if (found > 0) {
+            tip.add(Component.literal("Found " + found + " blocks out. Rating " + rating + (rating > 0 ? ": +" + Math.round(Rating.FRAGMENTS * rating * 100) + "% Fragments, +" + Math.round(Rating.REWARDS * rating * 100) + "% rewards, tougher foes" : " (find them further out for more)"))
+                    .withStyle(Style.EMPTY.withColor(0xE0C060)));
+        } else tip.add(Component.literal("Rating 0 (orbs found further out rate higher)").withStyle(Style.EMPTY.withColor(0x998040)));
         Facet facet = Facet.of(stack);
         if (facet != null) {
             tip.add(Component.literal(facet.label + ": " + (facet == Facet.KEYED ? "opens " + Facet.setName(Facet.set(stack)) + "." : facet.desc)).withStyle(Style.EMPTY.withColor(0x7FD0E8)));
