@@ -101,18 +101,22 @@ final class DelveData {
     private static List<Boon> read(JsonObject root, String key) {
         List<Boon> out = new ArrayList<>();
         if (!root.has(key)) return out;
-        for (JsonElement e : root.getAsJsonArray(key)) {
-            JsonObject o = e.getAsJsonObject();
+        for (JsonElement e : root.getAsJsonArray(key)) out.add(boonOf(e.getAsJsonObject()));
+        return out;
+    }
+
+    /** One boon, curse, relic or class passive from its JSON record. */
+    static Boon boonOf(JsonObject o) {
+        {
             List<Boon.Effect> fx = new ArrayList<>();
             for (JsonElement f : o.getAsJsonArray("fx")) {
                 JsonObject x = f.getAsJsonObject();
                 fx.add(new Boon.Effect(x.get("t").getAsString(), str(x, "attr"), str(x, "op"), num(x, "v"), str(x, "effect"), (int) num(x, "dur"), (int) num(x, "amp"), num(x, "chance"), str(x, "tag"), str(x, "when")));
             }
             Boon.Rarity r = o.has("rarity") ? Boon.Rarity.valueOf(o.get("rarity").getAsString().toUpperCase(Locale.ROOT)) : Boon.Rarity.EPIC;
-            out.add(new Boon(o.get("id").getAsString(), o.get("name").getAsString(), o.has("family") ? o.get("family").getAsString() : "Curse", r,
-                    o.has("max") ? o.get("max").getAsInt() : 1, o.get("desc").getAsString(), fx, tags(o), list(o, "needs"), str(o, "unlock")));
+            return new Boon(o.get("id").getAsString(), o.get("name").getAsString(), o.has("family") ? o.get("family").getAsString() : "Curse", r,
+                    o.has("max") ? o.get("max").getAsInt() : 1, o.get("desc").getAsString(), fx, tags(o), list(o, "needs"), str(o, "unlock"));
         }
-        return out;
     }
 
     private static List<String> tags(JsonObject o) {

@@ -399,6 +399,8 @@ public final class CineNetwork {
             b.writeVarInt(m.id());
             b.writeVarInt(m.index());
         }, b -> new PickChoice(b.readVarInt(), b.readVarInt()), PickChoice::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(57, OpenRemembrance.class, (m, b) -> b.writeUtf(m.json(), 262144), b -> new OpenRemembrance(b.readUtf(262144)), OpenRemembrance::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(58, RemembranceBuy.class, (m, b) -> b.writeUtf(m.id(), 64), b -> new RemembranceBuy(b.readUtf(64)), RemembranceBuy::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(56, DelveHud.class, (m, b) -> {
             b.writeBoolean(m.active());
             b.writeUtf(m.theme());
@@ -795,6 +797,26 @@ public final class CineNetwork {
     public record OpenPick(int id, String title, int wallet, int reroll, int skip, java.util.List<PickCard> cards) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ui.PickScreen.open(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Server to client: the Remembrance screen's view (docs/delve/ROGUELIKE.md §10), as JSON: echoes, unlocks with state, codex, history. */
+    public record OpenRemembrance(String json) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ui.RemembranceScreen.open(json)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Client to server: buy a Remembrance unlock (only inside a delve; the server checks the price). */
+    public record RemembranceBuy(String id) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            var sender = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> {
+                var d = sender == null ? null : com.groid.cinematics.memory.delve.Delve.of(sender);
+                if (d != null) d.buy(sender, id);
+            });
             ctx.get().setPacketHandled(true);
         }
     }

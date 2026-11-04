@@ -243,6 +243,7 @@ public final class MemoryRealm {
         if (end == com.groid.cinematics.memory.delve.Spoils.End.LOST) rec.carried = run.delve.fragments() / 4;
         rec.ended(echoes, end == com.groid.cinematics.memory.delve.Spoils.End.WON, run.pact);
         com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
+        rec.log(run.delve.theme().name() + "|" + run.delve.className() + "|" + run.pact + "|" + end + "|" + run.delve.floorReached() + "|" + paid + "|" + echoes + "|" + run.delve.boonsHeld());
         if (paid > 0) for (ItemStack s : MemoryData.reward(run.tier, paid / 40.0, p.getRandom())) give(p, s);
         String how2 = end == com.groid.cinematics.memory.delve.Spoils.End.WON ? "The memory gives its due." : end == com.groid.cinematics.memory.delve.Spoils.End.WOKE ? "You wake with what you carried out." : "An unfinished memory gives nothing. " + rec.carried + " Fragments wait for your next delve.";
         p.displayClientMessage(Component.literal(how2 + " Spoils " + paid + ", Echoes +" + echoes + " (" + rec.echoes + ").").withStyle(net.minecraft.ChatFormatting.GOLD), false);

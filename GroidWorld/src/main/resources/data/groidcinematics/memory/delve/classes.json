@@ -1,0 +1,29 @@
+{
+  "_comment": "Delve classes (docs/delve/ROGUELIKE.md section 10): a starting kit, one passive (boon effects, see boons.json) and a family the boon draft leans toward (twice as likely). The Warrior is free; the others are Remembrance unlocks named class_<id> in remembrance.json. Kit slots: head chest legs feet offhand, then hotbar items in order. Items not installed are skipped.",
+  "classes": [
+    {"id": "warrior", "name": "Warrior", "lean": "Guard", "desc": "Sword and shield. +4 maximum health.",
+     "kit": {"head": "minecraft:leather_helmet", "chest": "minecraft:iron_chestplate", "legs": "minecraft:leather_leggings", "feet": "minecraft:leather_boots", "offhand": "minecraft:shield",
+             "items": ["minecraft:iron_sword", "minecraft:bow", "minecraft:arrow*48", "minecraft:cooked_beef*8"]},
+     "fx": [{"t": "attr", "attr": "minecraft:generic.max_health", "op": "add", "v": 4.0}]},
+    {"id": "ranger", "name": "Ranger", "lean": "Mind", "desc": "Bow first. Every fifth blow on a foe bursts its marks for 8% of its health. +8% speed.",
+     "kit": {"head": "minecraft:leather_helmet", "chest": "minecraft:chainmail_chestplate", "legs": "minecraft:leather_leggings", "feet": "minecraft:leather_boots",
+             "items": ["minecraft:bow", "minecraft:stone_sword", "minecraft:arrow*128", "minecraft:crossbow", "minecraft:cooked_beef*8"]},
+     "fx": [{"t": "mark", "amp": 5, "v": 0.08}, {"t": "attr", "attr": "minecraft:generic.movement_speed", "op": "multiply_base", "v": 0.08}]},
+    {"id": "berserker", "name": "Berserker", "lean": "Edge", "desc": "An axe and no shield. +30% damage below 40% health; 3% life steal.",
+     "kit": {"chest": "minecraft:chainmail_chestplate", "legs": "minecraft:chainmail_leggings", "feet": "minecraft:leather_boots",
+             "items": ["minecraft:iron_axe", "minecraft:cooked_beef*12"]},
+     "fx": [{"t": "low_health", "v": 0.3}, {"t": "lifesteal", "v": 0.03}]},
+    {"id": "duelist", "name": "Duelist", "lean": "Step", "desc": "Light and quick. 15% chance of a 1.8x strike; crits give Speed I.",
+     "kit": {"head": "minecraft:leather_helmet", "chest": "minecraft:leather_chestplate", "legs": "minecraft:leather_leggings", "feet": "minecraft:iron_boots",
+             "items": ["minecraft:iron_sword", "minecraft:bow", "minecraft:arrow*32", "minecraft:cooked_beef*8"]},
+     "fx": [{"t": "crit", "chance": 0.15, "v": 1.8}, {"t": "crit_effect", "effect": "minecraft:speed", "dur": 40, "amp": 0, "chance": 1}]},
+    {"id": "pyromancer", "name": "Pyromancer", "lean": "Spark", "desc": "Blows set foes alight; kills burst into flame. Fire resistance.",
+     "kit": {"head": "minecraft:golden_helmet", "chest": "minecraft:iron_chestplate", "legs": "minecraft:leather_leggings", "feet": "minecraft:leather_boots",
+             "items": ["minecraft:golden_sword", "minecraft:bow", "minecraft:arrow*48", "minecraft:cooked_beef*8"]},
+     "fx": [{"t": "hit_fire", "v": 3}, {"t": "kill_burst", "v": 0.1}, {"t": "hurt_effect", "effect": "minecraft:fire_resistance", "dur": 200, "amp": 0, "chance": 1}]},
+    {"id": "bulwark", "name": "Bulwark", "lean": "Guard", "desc": "Heavy armour, a mace-like axe, slow. Kills grant an absorption heart; struck while shielded, it bursts back.",
+     "kit": {"head": "minecraft:iron_helmet", "chest": "minecraft:iron_chestplate", "legs": "minecraft:iron_leggings", "feet": "minecraft:iron_boots", "offhand": "minecraft:shield",
+             "items": ["minecraft:stone_axe", "minecraft:cooked_beef*8"]},
+     "fx": [{"t": "kill_absorb", "v": 2.0}, {"t": "hurt_nova", "v": 1.5}, {"t": "attr", "attr": "minecraft:generic.movement_speed", "op": "multiply_base", "v": -0.1}]}
+  ]
+}
