@@ -15577,7 +15577,7 @@
 1	salute
 3	salvo
 1	samurai
-4	sanctum
+5	sanctum
 1	sanctumEnvoy
 1	sanctumEnvoyChanceMultiplier
 1	sanctumEnvoyCooldownMinutes

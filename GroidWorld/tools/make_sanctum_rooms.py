@@ -66,7 +66,7 @@ FOUR = [("north", 19, 1), ("south", 19, 1), ("west", 19, 1), ("east", 19, 1)]
 # name: path, y0/y1 (the box's heights), doors ((face, along, floor y) in the box's frame; None: the mod's own connectors), main (the start room's way on)
 PORTS = {
     # the guardian: the mod's arena with its three gates (45 wide) and its bland floor (one floor: the pyramid floors are combat rooms, not arenas)
-    "sanctum_arena": dict(path=SAN_ + "arena/bland_normal.nbt", outside=True),
+    "sanctum_arena": dict(path=SAN_ + "arena/bland_normal.nbt", outside=True, main="north"),            # north: the way in from the start
     "bland_court": dict(path=SAN_ + "arena/bland_adventure.nbt", outside=True, doors=FOUR),
     "bland_court_b": dict(path=SAN_ + "arena/bland_apocalypse.nbt", outside=True, doors=FOUR),
     "pyramid_court": dict(path=SAN_ + "arena/pyramid_adventure.nbt", outside=True, doors=FOUR),
