@@ -1011,11 +1011,11 @@ def shaft_tomb(v=0):
     R.flight(4, 9, "east", fy, 5, width=3)
     R.platform(8, 9, 11, 11, 5, top=FLOOR, rail=False)
     R.flight(9, 8, "north", 5, 9, width=3)
-    R.platform(9, 1, 11, 4, 9, top=FLOOR, rail=False)
-    R.flight(8, 3, "west", 9, 13, width=3)
-    R.platform(1, 1, 4, 3, 13, top=FLOOR, rail=False)
+    R.balcony(9, 1, 11, 4, 9, deck=FLOOR, rail=False, posts=0)            # the upper landings hang open over the burial (solid, the top one walled
+    R.flight(8, 3, "west", 9, 13, width=3)                                 # off the way onto the first flight: the walk check found it in 2026-11)
+    R.balcony(1, 1, 4, 3, 13, deck=FLOOR, rail=False, posts=0)
     R.flight(3, 4, "south", 13, 17, width=3)
-    R.platform(1, 8, 3, 11, 17, top=FLOOR, rail=False)
+    R.balcony(1, 8, 3, 11, 17, deck=FLOOR, rail=False, posts=0)
     # the reliquary on the top landing
     R.set(2, 18, 9, "chest", facing="east"); R.set(1, 18, 10, "gold_block")
     R.set(3, 18, 10, "chiseled_sandstone"); R.set(3, 19, 10, "gold_block")
