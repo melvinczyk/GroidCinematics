@@ -56,6 +56,8 @@ public final class MemoryRealm {
         Labyrinth lab;
         com.groid.cinematics.memory.delve.Delve delve;
         long endAt = -1;
+        int pact;                                                       // the delve's Pact, from the orb
+        boolean woke;                                                   // the delve was left at a Wake pedestal
         int gone;                                                       // ticks the boss has been missing or dead
         boolean won;
 
@@ -105,6 +107,11 @@ public final class MemoryRealm {
 
     /** {@code kind} null: rolled (the {@code labyrinthChance}). */
     public static boolean enter(ServerPlayer p, OrbTier tier, boolean unquiet, boolean force, Kind kind) {
+        return enter(p, tier, unquiet, force, kind, 0);
+    }
+
+    /** {@code pact}: the orb's Pact level (docs/delve/ROGUELIKE.md §4); only a delve reads it. */
+    public static boolean enter(ServerPlayer p, OrbTier tier, boolean unquiet, boolean force, Kind kind, int pact) {
         MinecraftServer server = p.server;
         if (!force && !Unlock.open(server)) return no(p, "The memories do not stir.");
         if (RUNS.containsKey(p.getUUID()) || p.level().dimension().equals(DIM)) return no(p, "You are already in a memory.");
@@ -127,6 +134,8 @@ public final class MemoryRealm {
             Journal.strip(p);
             if (what == Kind.DELVE) {
                 run.delve = new com.groid.cinematics.memory.delve.Delve(mem, o, tier, unquiet, p.getRandom(), p.getUUID());
+                run.pact = pact;
+                run.delve.pact(pact);
                 Kit.give(p);
                 run.delve.start(p);
             } else if (what == Kind.LABYRINTH) {
@@ -194,7 +203,8 @@ public final class MemoryRealm {
             if (j != null) {
                 if (teleport) back(p, j);
                 else p.getPersistentData().put(RETURN, j.copy());
-                if (how == Outcome.WON) pay(p, run);
+                if (run.delve != null && how != Outcome.ABANDONED) payDelve(p, run, how);
+                else if (how == Outcome.WON) pay(p, run);
                 else if (how == Outcome.ABANDONED && j.getBoolean("refund")) give(p, Orbs.stack(run.tier, run.unquiet));
             }
         }
@@ -218,6 +228,29 @@ public final class MemoryRealm {
         p.displayClientMessage(Component.literal("The memory gives its due."), false);
     }
 
+    /**
+     * A delve's payout (docs/delve/ROGUELIKE.md §3): the Spoils banked, scaled by how it ended (a win x1.5, a wake x1, a loss half), the Pact and
+     * Unquiet; the tier's reward table is a 40-point run. Echoes go to the player's Remembrance whatever the end, and a win may open the next Pact.
+     */
+    private static void payDelve(ServerPlayer p, Run run, Outcome how) {
+        var sp = run.delve.spoils();
+        var end = run.woke ? com.groid.cinematics.memory.delve.Spoils.End.WOKE
+                : how == Outcome.WON ? com.groid.cinematics.memory.delve.Spoils.End.WON : com.groid.cinematics.memory.delve.Spoils.End.LOST;
+        int paid = sp.paid(end, run.pact, run.unquiet);
+        int echoes = sp.echoes(run.pact);
+        var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
+        int pactBefore = rec.pact;
+        if (end == com.groid.cinematics.memory.delve.Spoils.End.LOST) rec.carried = run.delve.fragments() / 4;
+        rec.ended(echoes, end == com.groid.cinematics.memory.delve.Spoils.End.WON, run.pact);
+        com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
+        if (paid > 0) for (ItemStack s : MemoryData.reward(run.tier, paid / 40.0, p.getRandom())) give(p, s);
+        String how2 = end == com.groid.cinematics.memory.delve.Spoils.End.WON ? "The memory gives its due." : end == com.groid.cinematics.memory.delve.Spoils.End.WOKE ? "You wake with what you carried out." : "An unfinished memory gives nothing. " + rec.carried + " Fragments wait for your next delve.";
+        p.displayClientMessage(Component.literal(how2 + " Spoils " + paid + ", Echoes +" + echoes + " (" + rec.echoes + ").").withStyle(net.minecraft.ChatFormatting.GOLD), false);
+        if (rec.pact > pactBefore)
+            p.displayClientMessage(Component.literal("A new Pact is open: " + com.groid.cinematics.memory.delve.Pact.NAMES[rec.pact] + ". Sneak-use an orb to take it.").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), false);
+        GroidCinematics.LOG.info("[delve] {} ends ({}): {} points banked, {} paid, {} echoes, pact {}", p.getGameProfile().getName(), end, sp.points(), paid, echoes, run.pact);
+    }
+
     private static void give(ServerPlayer p, ItemStack s) {
         if (!p.getInventory().add(s)) p.drop(s, false);
     }
@@ -235,6 +268,12 @@ public final class MemoryRealm {
                 ServerPlayer dp = server.getPlayerList().getPlayer(run.player);
                 var r = run.delve.tick(dp);
                 if (r == com.groid.cinematics.memory.delve.Delve.Result.WON) bossDied(dp, run);
+                else if (r == com.groid.cinematics.memory.delve.Delve.Result.WOKE && !run.woke) {
+                    run.woke = true;                                             // left at a Wake pedestal: paid as a wake, after the clear delay
+                    run.won = true;
+                    run.endAt = server.overworld().getGameTime() + 20;
+                    dp.displayClientMessage(Component.literal("You let the memory go."), true);
+                }
                 else if (r == com.groid.cinematics.memory.delve.Delve.Result.LOST && RUNS.containsKey(run.player)) lose(run, "The memory breaks.");
                 else if (r == com.groid.cinematics.memory.delve.Delve.Result.BROKEN && RUNS.containsKey(run.player)) {
                     finish(run, Outcome.ABANDONED, true);                    // not the player's doing: back to the world, the orb returned
@@ -272,6 +311,7 @@ public final class MemoryRealm {
     static boolean playerDied(ServerPlayer p) {
         Run run = RUNS.get(p.getUUID());
         if (run == null) return false;
+        if (run.delve != null && run.endAt < 0 && run.delve.secondWind(p)) return true;
         p.setHealth(p.getMaxHealth());
         lose(run, "The memory fades.");
         return true;

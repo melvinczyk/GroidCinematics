@@ -45,7 +45,7 @@ import java.util.function.BooleanSupplier;
  */
 public final class Delve {
     /** BROKEN: the run could not go on through no fault of the player (an error, a boss that could not be made): the orb is given back. */
-    public enum Result { WON, LOST, BROKEN }
+    public enum Result { WON, LOST, BROKEN, WOKE }
 
     private enum State { ROAM, FIGHT, BOSS }
 
@@ -87,6 +87,12 @@ public final class Delve {
     private int minotaurWake;
     @Nullable private Entity bossRef;
     private boolean ended;
+    // the roguelike layer (docs/delve/ROGUELIKE.md): the Pact, the bank toward the payout, the player's Remembrance
+    private int pact;
+    private final Spoils spoils = new Spoils();
+    private Remembrance.Record mem = new Remembrance.Record();
+    private boolean woke, secondWindUsed, bossBanked;
+    private int freeRerollFloor = -1;
 
     public Delve(ServerLevel level, BlockPos origin, OrbTier tier, boolean unquiet, RandomSource rnd, UUID player) {
         this.level = level;
@@ -127,7 +133,84 @@ public final class Delve {
     /** Builds the first floor and puts {@code p} at its entrance. */
     public void start(ServerPlayer p) {
         if (theme == null) throw new IllegalStateException("no delve room set is installed");
+        mem = Remembrance.of(p.server, p.getUUID());
+        build.unlocked.addAll(mem.owned);
+        director.bonusTraits = Pact.extraTraits(pact);
+        director.budgetMult = Pact.budgetMult(pact);
         descend(p);
+        int coin = (perk("old_coin") ? 20 : 0) + (perk("purse") ? 40 : 0);
+        if (Pact.has(pact, 6)) coin /= 2;
+        fragments += coin + mem.carried;
+        if (mem.carried > 0) say(p, mem.carried + " Fragments carried from your last delve.", false);
+        mem.carried = 0;
+        Remembrance.changed(p.server);
+        if (pact > 0) say(p, "Pact " + pact + ": " + Pact.NAMES[pact] + ".", false);
+        altar(p);
+    }
+
+    /** The run's Pact level (set from the orb before {@link #start}). */
+    public void pact(int level) {
+        pact = Math.max(0, Math.min(Pact.MAX, level));
+    }
+
+    public int pact() {
+        return pact;
+    }
+
+    public int fragments() {
+        return fragments;
+    }
+
+    public Spoils spoils() {
+        return spoils;
+    }
+
+    private boolean perk(String id) {
+        return mem.has(id);
+    }
+
+    /**
+     * The Remembrance altar in the first floor's entrance: up to three affordable unlocks on pedestals (walk onto one to buy it, walk on to
+     * ignore them), then the opening gifts the player owns.
+     */
+    private void altar(ServerPlayer p) {
+        Floor.Chamber s = floor.rooms.get(0);
+        List<Remembrance.Unlock> offers = mem.offers(Remembrance.unlocks(), 3);
+        if (!offers.isEmpty()) {
+            int g = ++groups;
+            List<BlockPos> spots = spots(s, offers.size());
+            for (int i = 0; i < offers.size() && i < spots.size(); i++) {
+                Remembrance.Unlock u = offers.get(i);
+                ped(g, spots.get(i), Component.literal("Remember: " + u.name() + "\n").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)
+                        .append(Component.literal(u.desc() + "\n").withStyle(net.minecraft.ChatFormatting.WHITE))
+                        .append(Component.literal(u.cost() + " Echoes (" + u.path() + ")").withStyle(net.minecraft.ChatFormatting.GRAY)), () -> {
+                    if (!mem.buy(u)) {
+                        say(p, "Not enough Echoes (" + mem.echoes + "/" + u.cost() + ").", true);
+                        return false;
+                    }
+                    Remembrance.changed(p.server);
+                    build.unlocked.add(u.id());
+                    level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
+                    say(p, "Remembered: " + u.name() + ". " + mem.echoes + " Echoes left.", false);
+                    return true;
+                });
+            }
+            say(p, "The Remembrance altar: " + mem.echoes + " Echoes to spend. Walk on to leave it.", false);
+        }
+        Runnable gift = perk("first_gift") && !Pact.has(pact, 6) ? () -> draft(p, s, 0, () -> { }) : () -> { };
+        if (perk("armoury_key")) gearPick(p, s, RunLoot.Source.VAULT, gift);
+        else gift.run();
+    }
+
+    /** Second Wind: once a run, a killing blow leaves the player at 30% (true: the death is cancelled). */
+    public boolean secondWind(ServerPlayer p) {
+        if (secondWindUsed || !perk("second_wind")) return false;
+        secondWindUsed = true;
+        p.setHealth(p.getMaxHealth() * 0.3f);
+        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 4, false, false));
+        level.playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.7f, 1.3f);
+        say(p, "Second Wind. The memory will not let you go yet.", true);
+        return true;
     }
 
     /** Takes the run's effects off the player and clears the plot. */
@@ -201,6 +284,8 @@ public final class Delve {
             c.kind = part.kind();
             c.reward = part.reward();
             c.mutator = part.mutator();
+            if (c.mutator == null && Pact.has(pact, 5) && c.kind.fights && c.kind != RoomKind.GUARDIAN && c.kind != RoomKind.BOSS)   // Relentless
+                c.mutator = Mutator.values()[rnd.nextInt(Mutator.values().length)];
             c.goal = Plan.goal(c.kind, c.low.size() + c.high.size(), trial, rnd);
             if (c.goal == Goal.TRIAL) trial = true;
         }
@@ -211,6 +296,7 @@ public final class Delve {
     @Nullable
     public Result tick(ServerPlayer p) {
         if (demo != null) demo.tick();
+        if (woke) return Result.WOKE;
         if (ended) return null;
         try {
             collect(p);
@@ -260,7 +346,11 @@ public final class Delve {
                         : b == null || !b.isAlive();
                 bossGone = gone ? bossGone + 1 : 0;
                 if (minotaur && bossGone == 1 && bossRef != null) GroidCinematics.LOG.info("[delve] the Minotaur is gone ({})", bossRef.getRemovalReason());
-                if (bossGone >= 40) return Result.WON;
+                if (bossGone >= 40) {
+                    if (!bossBanked) spoils.boss();
+                    bossBanked = true;
+                    return Result.WON;
+                }
             }
         }
         if (hold > 0) hold--;
@@ -334,6 +424,7 @@ public final class Delve {
 
         @Override
         public void key(Vec3 at) {
+            spoils.elite();
             dropKey(at);
         }
 
@@ -461,19 +552,21 @@ public final class Delve {
         level.playSound(null, c.center, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 0.8f);
         if (c.kind == RoomKind.GUARDIAN) {
             c.cleared = true;
+            spoils.guardian();
             say(p, "The guardian falls.", false);
             draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.GUARDIAN, () -> routes(p, c)));
             return;
         }
         clearedHere++;
         c.cleared = true;
+        spoils.fight();
         if (route.rich() || c.mutator == Mutator.FRENZY) award(8, p.position());
         switch (c.reward) {
             case BOON -> draft(p, c, 0, () -> c.cleared = true);
             case BOON_RARE -> draft(p, c, 1, () -> c.cleared = true);
             case FRAGMENTS -> award(10 + depth(), p.position());
             case HEAL -> {
-                p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.4f));
+                p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.4f * Pact.healMult(pact)));
                 say(p, "The room mends you.", false);
             }
             case VITALITY -> {
@@ -515,9 +608,14 @@ public final class Delve {
 
     /** After the guardian's boon: the ways down, on pedestals in its room. */
     private void routes(ServerPlayer p, Floor.Chamber c) {
-        List<Plan.Route> rs = Plan.routes(floorNo, rnd);
+        List<Plan.Route> rs = Plan.routes(floorNo, perk("cartographer"), rnd);
         int g = ++groups;
-        List<BlockPos> spots = spots(c, rs.size());
+        List<BlockPos> spots = spots(c, rs.size() + 1);
+        int bank = spoils.paid(Spoils.End.WOKE, pact, unquiet);
+        ped(g, spots.get(rs.size()), Component.literal("Wake\nLeave now with what is banked (" + bank + " spoils).\nPress on: the boss pays half again.").withStyle(net.minecraft.ChatFormatting.GOLD), () -> {
+            woke = true;
+            return true;
+        });
         for (int i = 0; i < rs.size(); i++) {
             Plan.Route r = rs.get(i);
             ped(g, spots.get(i), Component.literal(r.text()).withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
@@ -534,12 +632,12 @@ public final class Delve {
     // ---- quiet rooms and rewards: the player chooses by standing on a pedestal ----
 
     private void draft(ServerPlayer p, Floor.Chamber c, int shift, Runnable then) {
-        List<Boon> offer = build.draft(3, shift, rnd);
+        List<Boon> offer = build.draft(3, perk("keen_draft") ? Math.max(1, shift) : shift, rnd);
         if (offer.isEmpty()) {
             then.run();
             return;
         }
-        int cost = 10 + 5 * rerolls;
+        int cost = perk("favour") && freeRerollFloor != floorNo ? 0 : Pact.price(pact, 10 + 5 * rerolls);
         List<CineNetwork.PickCard> cards = new ArrayList<>();
         for (Boon b : offer) cards.add(PickCards.boon(b, build.stack(b), DelveItems.rune(b.family())));
         openPick(p, "Choose a boon", cards, cost, -1, i -> {
@@ -549,7 +647,8 @@ public final class Delve {
                     return false;
                 }
                 fragments -= cost;
-                rerolls++;
+                if (cost == 0) freeRerollFloor = floorNo;
+                else rerolls++;
                 draft(p, c, shift, then);
                 return true;
             }
@@ -589,18 +688,20 @@ public final class Delve {
         int g = ++groups;
         List<BlockPos> spots = spots(c, 2);
         ped(g, spots.get(0), Component.literal("Rest\nHeal 60%, lift a curse").withStyle(net.minecraft.ChatFormatting.GREEN), () -> {
-            p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.6f));
+            p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.6f * Pact.healMult(pact)));
+            if (perk("mended_mind")) p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), 4f));
             if (!build.curses.isEmpty()) build.curses.remove(0);
             build.apply(p);
             c.cleared = true;
             return true;
         });
-        ped(g, spots.get(1), Component.literal("Meditate\n20 Fragments: full heal, lift all curses").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
-            if (fragments < 20) {
-                say(p, "Not enough Fragments (20).", true);
+        ped(g, spots.get(1), Component.literal("Meditate\n" + Pact.price(pact, 20) + " Fragments: full heal, lift all curses").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
+            int fee = Pact.price(pact, 20);
+            if (fragments < fee) {
+                say(p, "Not enough Fragments (" + fee + ").", true);
                 return false;
             }
-            fragments -= 20;
+            fragments -= fee;
             p.setHealth(p.getMaxHealth());
             build.curses.clear();
             build.apply(p);
@@ -714,7 +815,7 @@ public final class Delve {
         for (int i = 0; i < kinds.length; i++) {
             ItemStack s = gear(kinds[i], i == 2 ? 1 : 0);
             if (s.isEmpty()) continue;
-            int price = priceOf(s);
+            int price = Pact.price(pact, priceOf(s));
             Ped[] self = new Ped[1];
             self[0] = ped(g, spots.get(i), Component.literal(s.getHoverName().getString() + "\n" + price + " Fragments").withStyle(net.minecraft.ChatFormatting.WHITE), s, () -> {
                 if (fragments < price) {
@@ -729,16 +830,17 @@ public final class Delve {
                 return false;
             });
         }
-        ped(g, spots.get(kinds.length), Component.literal("Healing draught\n30 Fragments: heal 40%").withStyle(net.minecraft.ChatFormatting.GREEN), () -> {
-            if (fragments < 30) {
-                say(p, "Not enough Fragments (30).", true);
+        int draught = Pact.price(pact, 30);
+        ped(g, spots.get(kinds.length), Component.literal("Healing draught\n" + draught + " Fragments: heal 40%").withStyle(net.minecraft.ChatFormatting.GREEN), () -> {
+            if (fragments < draught) {
+                say(p, "Not enough Fragments (" + draught + ").", true);
                 return false;
             }
-            fragments -= 30;
+            fragments -= draught;
             p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.4f));
             return false;
         });
-        int cost = 8 + 6 * rolls;
+        int cost = Pact.price(pact, 8 + 6 * rolls);
         ped(g, spots.get(kinds.length + 1), Component.literal("New stock\n" + cost + " Fragments").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
             if (fragments < cost) {
                 say(p, "Not enough Fragments (" + cost + ").", true);

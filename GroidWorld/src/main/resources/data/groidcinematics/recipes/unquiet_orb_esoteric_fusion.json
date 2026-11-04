@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "groidcinematics:memory_orb_esoteric"
+    },
+    {
+      "item": "groidcinematics:memory_orb_esoteric"
+    },
+    {
+      "item": "groidcinematics:memory_orb_esoteric"
+    },
+    {
+      "item": "groidcinematics:memory_orb_esoteric"
+    }
+  ],
+  "result": {
+    "item": "groidcinematics:unquiet_orb_esoteric",
+    "count": 1
+  }
+}

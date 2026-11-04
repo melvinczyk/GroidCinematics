@@ -2,8 +2,20 @@ package com.groid.cinematics.memory.delve;
 
 import java.util.List;
 
-/** A boon, a curse or a relic (data/groidcinematics/memory/delve/boons.json, relics.json); {@code tags} are what synergies count. Effects are data; {@link Build} applies them. */
-public record Boon(String id, String name, String family, Rarity rarity, int max, String desc, List<Effect> fx, List<String> tags) {
+/** A boon, a curse or a relic; {@code needs}: a duo boon's two families; {@code unlock}: a Remembrance unlock it waits on (data/groidcinematics/memory/delve/boons.json, relics.json); {@code tags} are what synergies count. Effects are data; {@link Build} applies them. */
+public record Boon(String id, String name, String family, Rarity rarity, int max, String desc, List<Effect> fx, List<String> tags, List<String> needs, String unlock) {
+    /** A duo boon: offered only while the build holds a boon of every family in {@code needs} (and the Codex unlock). */
+    public boolean duo() {
+        return !needs.isEmpty();
+    }
+
+    /** The Remembrance unlock this boon needs before it can be drafted: its own {@code unlock}, else "codex" for a duo, "legend" for a legendary. */
+    public String gate() {
+        if (!unlock.isEmpty()) return unlock;
+        if (duo()) return "codex";
+        return rarity == Rarity.LEGENDARY ? "legend" : "";
+    }
+
     public enum Rarity {
         COMMON(60, "white"), RARE(28, "aqua"), EPIC(9, "light_purple"), LEGENDARY(3, "gold");
 
