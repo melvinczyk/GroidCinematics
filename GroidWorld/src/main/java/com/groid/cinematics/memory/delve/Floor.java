@@ -47,10 +47,13 @@ final class Floor {
         final Theme.Piece piece;
         final List<BlockPos> markers = new ArrayList<>(), low = new ArrayList<>(), high = new ArrayList<>();
         final List<List<BlockPos>> openings = new ArrayList<>();
+        /** Per doorway: the floor three to six blocks inside it, where foes come in through that door ({@link Fight}). */
+        final Map<Integer, List<BlockPos>> entries = new HashMap<>();
         /** The room's data markers: what it does while it is fought ({@link RoomEvents}). */
         final List<RoomEvents.Mark> events = new ArrayList<>();
         BlockPos center;
         RoomKind kind = RoomKind.COMBAT;
+        Goal goal = Goal.PURGE;
         Reward reward = Reward.NONE;
         @Nullable Mutator mutator;
         boolean cleared, visited;
@@ -266,7 +269,12 @@ final class Floor {
         double cx = (b.minX() + b.maxX()) / 2.0, cz = (b.minZ() + b.maxZ()) / 2.0, best = Double.MAX_VALUE;
         for (BlockPos p : seen) {
             boolean nearDoor = false;
-            for (int d = 0; d < c.at.shape.conns().size() && !nearDoor; d++) if (p.distSqr(c.at.door(d)) < 36) nearDoor = true;
+            for (int d = 0; d < c.at.shape.conns().size(); d++) {
+                double dd = p.distSqr(c.at.door(d));
+                if (dd < 36) nearDoor = true;
+                if (dd >= 9 && dd < 36 && c.at.link[d] >= 0 && c.at.facing(d).getAxis().isHorizontal() && Math.abs(p.getY() - c.at.door(d).getY() - 1) <= 2)
+                    c.entries.computeIfAbsent(d, k -> new ArrayList<>()).add(p);
+            }
             if (!nearDoor) (p.getY() >= minY + 4 ? c.high : c.low).add(p);
             double dist = (p.getX() - cx) * (p.getX() - cx) + (p.getZ() - cz) * (p.getZ() - cz) + (p.getY() - minY) * 6.0;
             if (dist < best) {

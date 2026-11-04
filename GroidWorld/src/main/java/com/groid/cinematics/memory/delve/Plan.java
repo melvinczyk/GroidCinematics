@@ -87,6 +87,26 @@ public final class Plan {
         return free;
     }
 
+    /** Open floor (cells a foe can stand on) a room needs for nests or a hunt, and for an arena trial. */
+    public static final int ROOMY = 120, ARENA = 350;
+
+    /**
+     * What a fight room asks of the player (docs/delve/FIGHTS.md), by its part and its open floor ({@code cells}); {@code trial}: the floor already has its
+     * arena trial (one a floor). Ambushes and guardians are purges; an elite room is a hunt half the time.
+     */
+    public static Goal goal(RoomKind k, int cells, boolean trial, RandomSource r) {
+        return switch (k) {
+            case COMBAT -> {
+                int x = r.nextInt(100);
+                if (cells >= ARENA && !trial && x < 18) yield Goal.TRIAL;
+                if (cells < ROOMY) yield Goal.PURGE;
+                yield x < 45 ? Goal.NEST : x < 65 ? Goal.HUNT : Goal.PURGE;
+            }
+            case ELITE -> cells >= ROOMY && r.nextBoolean() ? Goal.HUNT : Goal.PURGE;
+            default -> Goal.PURGE;
+        };
+    }
+
     /** The ways down offered after {@code floor} is cleared: always a plain one, then a perilous and sometimes a long one. */
     public static List<Route> routes(int floor, RandomSource r) {
         List<Route> out = new ArrayList<>();

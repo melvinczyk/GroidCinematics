@@ -6,7 +6,11 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.event.entity.ProjectileImpactEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -19,7 +23,7 @@ public final class DelveEvents {
     private static boolean bursting;                                  // a burst's own damage does not set off bursts
 
     private static boolean elite(LivingEntity e) {
-        return e.getCustomName() != null && (e.getCustomName().getString().startsWith("Elite") || e.getCustomName().getString().startsWith("Guardian"));
+        return e.getTags().contains(Spawner.ELITE);
     }
 
     /** The bonus damage of every conditional effect that holds against {@code victim}. */
@@ -80,6 +84,31 @@ public final class DelveEvents {
             if (b.fireSecs > 0) victim.setSecondsOnFire(b.fireSecs);
             for (Build.Hit h : b.hits) if (p.getRandom().nextDouble() < h.chance()) victim.addEffect(new MobEffectInstance(h.effect(), h.dur(), h.amp()));
         }
+    }
+
+    /** A blow on a fight's nest (a nest is struck apart, never mined). */
+    @SubscribeEvent
+    public static void strike(PlayerInteractEvent.LeftClickBlock e) {
+        if (e.getLevel().isClientSide() || !(e.getEntity() instanceof ServerPlayer p) || e.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START) return;
+        Delve d = Delve.of(p);
+        if (d != null && d.strike(p, e.getPos())) e.setCanceled(true);
+    }
+
+    /** A shot that lands on a nest strikes it too. */
+    @SubscribeEvent
+    public static void shot(ProjectileImpactEvent e) {
+        if (e.getProjectile().level().isClientSide() || !(e.getRayTraceResult() instanceof BlockHitResult hit) || !(e.getProjectile().getOwner() instanceof ServerPlayer p)) return;
+        Delve d = Delve.of(p);
+        if (d != null && d.strike(p, hit.getBlockPos())) e.getProjectile().discard();
+    }
+
+    /** A warded elite takes no harm while it is warded ({@link Trait#WARDING}): the blow rings off. */
+    @SubscribeEvent
+    public static void warded(LivingAttackEvent e) {
+        LivingEntity v = e.getEntity();
+        if (v.level().isClientSide || !v.getTags().contains(Spawner.WARDED) || !(e.getSource().getEntity() instanceof ServerPlayer)) return;
+        e.setCanceled(true);
+        v.level().playSound(null, v.blockPosition(), net.minecraft.sounds.SoundEvents.SHIELD_BLOCK, net.minecraft.sounds.SoundSource.HOSTILE, 1f, 0.7f);
     }
 
     @SubscribeEvent
