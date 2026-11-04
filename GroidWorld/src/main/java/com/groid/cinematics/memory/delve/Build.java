@@ -25,12 +25,24 @@ public final class Build {
     final Map<String, Integer> stacks = new LinkedHashMap<>();
     final List<Boon> curses = new ArrayList<>();
     int vitality;
+    /** The player's Remembrance unlocks: what the draft may offer (legendaries, duo boons, the Fallen's boons). */
+    final java.util.Set<String> unlocked = new java.util.HashSet<>();
 
     // the sums the events read
     double lifesteal, thorns, killHeal, killAbsorb, critChance, critMult = 1, firstStrike, lowHealth, taken, frag;
     boolean noHeal;
     int fireSecs;
     double killBurst, critBurst, killHealBurning;
+    // rule-changing effects (docs/delve/ROGUELIKE.md §6)
+    int nthHit;                     // every nth blow sends a shockwave (0: none)
+    double nthShare;                // its share of the blow, to foes within 3
+    boolean nthFire;                // the shockwave ignites
+    double eliteKillHeal;           // share of max health healed on an elite's death
+    int markAt;                     // blows that make a mark burst (0: no marks)
+    double markShare;               // the burst: share of the marked foe's max health
+    double hurtNova;                // struck with absorption: it is spent, and foes within 4 take this x what was lost
+    final List<Hit> onCrit = new ArrayList<>();
+    int blows;                      // blows landed this run, for nth_hit
     final List<Hit> hits = new ArrayList<>(), onKill = new ArrayList<>(), onHurt = new ArrayList<>();
     final List<Dmg> conds = new ArrayList<>();
     private Map<String, Integer> tagCount = Map.of();
@@ -49,7 +61,7 @@ public final class Build {
     /** Boons that can still be offered, drawn by rarity weight; {@code shift} lifts the odds (rare rooms), {@code n} distinct. */
     List<Boon> draft(int n, int shift, RandomSource r) {
         List<Boon> pool = new ArrayList<>();
-        for (Boon b : DelveData.boons()) if (stack(b) < b.max()) pool.add(b);
+        for (Boon b : DelveData.boons()) if (stack(b) < b.max() && open(b)) pool.add(b);
         List<Boon> out = new ArrayList<>();
         while (out.size() < n && !pool.isEmpty()) {
             int total = 0;
@@ -66,7 +78,25 @@ public final class Build {
         return out;
     }
 
+    /** The families of the boons held. */
+    java.util.Set<String> families() {
+        java.util.Set<String> f = new java.util.HashSet<>();
+        for (String id : stacks.keySet()) {
+            Boon b = DelveData.boon(id);
+            if (b != null) f.add(b.family());
+        }
+        return f;
+    }
+
+    /** True when {@code b} may be drafted: its Remembrance gate is owned and, for a duo, both families are held. */
+    boolean open(Boon b) {
+        String g = b.gate();
+        if (!g.isEmpty() && !unlocked.contains(g)) return false;
+        return !b.duo() || families().containsAll(b.needs());
+    }
+
     private static int weight(Boon b, int shift) {
+        if (b.duo()) return 40;                                          // a duo that is open is the point of holding two families: make it likely
         int w = b.rarity().weight;
         return shift > 0 && b.rarity() == Boon.Rarity.COMMON ? 0 : shift > 0 && b.rarity() != Boon.Rarity.LEGENDARY ? w * 2 : w;
     }
@@ -86,6 +116,10 @@ public final class Build {
         onKill.clear();
         onHurt.clear();
         conds.clear();
+        onCrit.clear();
+        nthHit = markAt = 0;
+        nthShare = markShare = eliteKillHeal = hurtNova = 0;
+        nthFire = false;
         tagCount = Tags.count(p, this);
         gearSig = Tags.signature(p);
         for (Map.Entry<String, Integer> e : stacks.entrySet()) {
@@ -127,6 +161,25 @@ public final class Build {
                 case "taken_mult" -> taken += v;
                 case "no_heal" -> noHeal = true;
                 case "frag_mult" -> frag += v;
+                case "nth_hit" -> {
+                    int every = f.amp() > 0 ? f.amp() : 3;
+                    nthHit = nthHit == 0 ? every : Math.min(nthHit, every);
+                    nthShare += v;
+                    if ("ignite".equals(f.effect())) nthFire = true;
+                }
+                case "nth_fire" -> nthFire = true;
+                case "elite_kill_heal" -> eliteKillHeal += v;
+                case "mark" -> {
+                    int at = f.amp() > 0 ? f.amp() : 4;
+                    markAt = markAt == 0 ? at : Math.min(markAt, at);
+                    markShare += v;
+                }
+                case "mark_at" -> markAt = markAt == 0 ? (int) f.v() : Math.min(markAt, (int) f.v());
+                case "hurt_nova" -> hurtNova += v;
+                case "crit_effect" -> {
+                    MobEffect m = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(f.effect()));
+                    if (m != null) onCrit.add(new Hit(m, f.dur(), f.amp(), f.chance() > 0 ? f.chance() : 1));
+                }
                 case "hit_fire" -> fireSecs = Math.max(fireSecs, (int) f.v());
                 case "hit_effect" -> {
                     MobEffect m = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(f.effect()));
