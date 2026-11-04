@@ -133,3 +133,11 @@ Labyrinth, Magnetic and Toxic were their boss arena and the one shared Grand Hal
 6"), 12 of them large, and retired the Grand Hall where a set now has its own. Still open: Magnetic and Toxic have no large room of their
 own; the "repeated workstations" rooms (the grindstone / barrel / blast-furnace rows of the round 3-4 makers) are not yet re-dressed;
 Tomb's 14 low-reach rooms and Asterion's 11 are the next walk fixes; Archaion's `room_up` has a doorway nobody reaches.
+
+## De-cluttered (4 Nov 2026, 0.167.0)
+
+`delve_kit.declutter`, run on every room as it is written (so a maker cannot put it back), and once over every set's files except
+Archaion's own keep rooms: one of each workstation a room (the one against a wall), no barrel, crate or sack standing alone in the open (rows
+and stacks against walls and furniture stay; Alex's Caves' drums are the caves' cover and stay), at most two book piles and only beside a
+shelf or table. 111 rooms changed: 155 lone barrels, 38 lone sacks, 2 explosive barrels, 28 grindstones (25 from the Keep's armory),
+11 anvils, 2 smithing tables, 1 crafting table and 27 loose book piles taken out. Reviewed afterwards from renders, not in game.

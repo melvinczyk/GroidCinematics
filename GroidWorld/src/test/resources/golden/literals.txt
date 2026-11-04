@@ -8433,6 +8433,9 @@
 1	chief
 3	children
 1	chill out
+1	chiseled_tuff
+1	chiseled_tuff_bricks
+1	chiseled_tuff_bulb
 1	chocolate
 1	chooseNetherfusedPower
 1	chooseRunefusedPower
@@ -9064,6 +9067,7 @@
 1	departure
 1	departureCommands
 1	deposit
+2	deprecation
 2	depth
 1	depth_strider
 1	desc
@@ -14571,6 +14575,10 @@
 1	polished_mazesteel_slab
 1	polished_mazesteel_stairs
 1	polished_mazesteel_wall
+1	polished_tuff
+1	polished_tuff_slab
+1	polished_tuff_stairs
+1	polished_tuff_wall
 3	polite
 1	pool
 1	pooling
@@ -17248,6 +17256,7 @@
 8	tremorzilla_stomp_attack
 2	trial
 1	trials.json
+2	trials_
 1	trick
 1	tricks
 6	trident
@@ -17276,6 +17285,10 @@
 3	tryingToMove
 1	ttyl
 1	tuff
+1	tuff_brick_slab
+1	tuff_brick_stairs
+1	tuff_brick_wall
+1	tuff_bricks
 1	tunic
 6	turbo
 2	turn
@@ -17658,6 +17671,12 @@
 1	wave hello
 1	wave {}: {} ({} standing)
 1	wave_level
+1	waxed_chiseled_copper
+1	waxed_chiseled_copper_oxidized
+1	waxed_copper_door
+1	waxed_copper_grate
+1	waxed_copper_grate_oxidized
+1	waxed_copper_trapdoor
 1	way
 1	way back
 1	way point

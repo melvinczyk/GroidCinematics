@@ -245,6 +245,63 @@ def simple(name):
     return R
 
 
+# ---- the Copper Works' Trials Chambers rooms: Jusey1's Trials (MIT), block for block ------------------------------------------------------
+# The rooms are the mod's, whole: its own blocks (Groid World's copies, memory/delve/TrialsBlocks), its shapes, ledges, copper and props. Only
+# its spawners, vaults and redstone go, a doorway is opened where the mod had only one (a delve room is walked through), a step is set where it
+# made the player jump up a block, and a ladder where a ledge had no way up. The floor is built round them: the entrance is the start room, the
+# central chamber the guardian every floor ends in, the hall chambers the big fights, the hallways the passages.
+TB = "groidcinematics:trials_tuff_bricks"
+OPP = {"north": "south", "south": "north", "west": "east", "east": "west"}
+TRIALS = {
+    # name: (source in tools/refs/trials, faces to add a doorway on (at the source door's height), check flags)
+    "trials_entrance": ("hallway_entrance", ("south",), ("flat",)),
+    "trials_heart": ("central_chamber", (), ()),
+    "geode_chamber": ("central_geode", (), ()),
+    "trial_hall_chamber": ("hallway_chamber", (), ()),
+    "snow_hall": ("hallway_snowchamber", (), ()),
+    "pillar_chamber": ("chamber_pillar", ("south",), ()),
+    "lava_chamber": ("chamber_lavapit", (), ()),
+    "smith_chamber": ("chamber_smith", ("south",), ()),
+    "corner_chamber": ("chamber_corner", (), ()),
+    "treasure_chamber": ("chamber_treasure", ("south",), ("flat",)),
+    "threeway_chamber": ("chamber_threeway", (), ()),
+    "bed_chamber": ("chamber_bed", ("south",), ("flat",)),
+    "frost_chamber": ("chamber_chillager", ("south",), ()),
+    "evoker_chamber": ("chamber_evoker", ("south",), ()),
+    "fountain_chamber": ("chamber_fountain", ("south",), ()),
+    "illusion_chamber": ("chamber_illusioner", ("south",), ()),
+    "shaft_chamber": ("chamber_kevinator", (), ()),
+    "knight_chamber": ("chamber_knight", ("south",), ("flat",)),
+    "pen_chamber": ("chamber_pig", ("south",), ()),
+    "snow_chamber": ("chamber_snow", ("south",), ()),
+    "tower_chamber": ("chamber_tower", (), ()),
+    "tree_chamber": ("chamber_tree", ("south",), ()),
+    "water_chamber": ("chamber_water", ("south",), ()),
+    "trial_hall": ("hallway_small", (), ("flat", "quiet")),
+    "trial_hall_long": ("hallway_long", (), ("flat", "quiet")),
+}
+
+
+def trials(name):
+    rel, extra, _ = TRIALS[name]
+    R = P.port("trials", rel, "trials")
+    if name == "trials_heart":                                            # the guardian: one way in (south), the rest walled up
+        made = P.doors(R, only=("south",))
+        for (x, y, z), face in R.source_doors:
+            if face != "south" and P.on_face(R, (x, y, z), face): P.plug(R, face, x if face in ("north", "south") else z, y - 1 if P.solid(R, x, y - 1, z) else y, TB)
+        P.main_door(R, "south")
+    else:
+        made = P.doors(R)
+        for face in extra:
+            src = next(m for m in made if m[0] == OPP[face])
+            P.door(R, face, R.sx // 2 if face in ("north", "south") else R.sz // 2, src[2])
+        if name == "trials_entrance": P.main_door(R, "north")
+    P.auto_steps(R, P.STAIR["trials"])
+    K.reach_lofts(R, most=12, label=name)
+    P.auto_steps(R, P.STAIR["trials"])
+    return R
+
+
 ROOMS = {
     "furnace_nave": (furnace_nave, dict(max_open=0.45)),
     "ladle_crossing": (ladle_crossing, dict(max_open=0.45)),
@@ -263,6 +320,9 @@ FOLDER = {n: "copper/delve" for n in ("furnace_nave", "ladle_crossing", "casting
 for _n, (_st, *_r) in SIMPLE.items():
     ROOMS[_n] = ((lambda n=_n: simple(n)), dict(max_open=0.45))
     FOLDER[_n] = _st + "/delve"
+for _n, (_rel, _x, _show) in TRIALS.items():
+    ROOMS[_n] = ((lambda n=_n: trials(n)), dict(max_open=0.45, show=_show))
+    FOLDER[_n] = "copper/delve"
 FOLDER.update({n: "asterion/delve" for n in ("sunken_terraces", "moss_atrium", "fallen_bridge", "pit_crossing", "maze_heart", "vine_hall", "cell_gallery", "sealed_tomb")})
 
 
@@ -273,7 +333,7 @@ if __name__ == "__main__":
     for name in (o.rooms or ROOMS):
         fn, chk = ROOMS[name]
         R = fn()
-        K.auto_markers(R, n=10)
+        if "quiet" not in chk.get("show", ()): K.auto_markers(R, n=10)
         try:
             K.check(R, name, **chk)
         except SystemExit as e:

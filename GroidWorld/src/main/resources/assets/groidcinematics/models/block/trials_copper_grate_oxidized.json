@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube_all", "textures": {"all": "groidcinematics:block/trials_copper_grate_oxidized"}, "render_type": "cutout"}
