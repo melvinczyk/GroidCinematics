@@ -93,7 +93,7 @@ public final class Delve {
     private int evolveStep;
     private final Spoils spoils = new Spoils();
     {
-        spoils.bonus = () -> build.spoilsMult;
+        spoils.bonus = () -> build.spoilsMult + Rating.REWARDS * rating();
     }
     private Remembrance.Record mem = new Remembrance.Record();
     private boolean woke, secondWindUsed, bossBanked;
@@ -145,6 +145,20 @@ public final class Delve {
     /** A swap of gear changes what synergies count. */
     void gearChanged(ServerPlayer p) {
         build.apply(p);
+    }
+
+    private int found;
+
+    /** Where the orb was found, in blocks (docs/delve/RATING.md), set before {@link #start}: it sets the foes' level and raises Fragments and rewards. */
+    public void rating(int blocks) {
+        found = blocks;
+        director.orbTier = tier;
+        director.foundBlocks = blocks;
+    }
+
+    /** The orb's rating, 0 to orbRatingMax. */
+    public int rating() {
+        return Rating.of(tier, found);
     }
 
     /** The orb's facet, set before {@link #start}. */
@@ -312,6 +326,7 @@ public final class Delve {
             p.setHealth(p.getMaxHealth());
         }
         director.bonusTraits = Pact.extraTraits(pact);
+        director.pactLevel = pact;
         director.budgetMult = Pact.budgetMult(pact);
         director.guardianBonus = Pact.has(pact, 10) ? 1 : 0;
         pickBossRules();
@@ -1748,7 +1763,7 @@ public final class Delve {
     // ---- small things ----
 
     private float fragMult() {
-        return 1 + (float) build.frag + (facet == Facet.MERCANTILE ? 0.25f : 0);
+        return 1 + (float) build.frag + (facet == Facet.MERCANTILE ? 0.25f : 0) + (float) (Rating.FRAGMENTS * rating());
     }
 
     private void award(int n) {

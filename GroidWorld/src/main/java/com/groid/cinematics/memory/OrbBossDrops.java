@@ -23,7 +23,7 @@ public final class OrbBossDrops {
         double chance = chance(boss.getPersistentData().getString("apoth.rarity"));
         OrbTier tier = OrbTier.of(level.dimension());
         if (chance <= 0 || tier == null || level.random.nextDouble() >= chance || !Unlock.open(level.getServer())) return;
-        ItemEntity orb = new ItemEntity(level, boss.getX(), boss.getY() + 0.5, boss.getZ(), Orbs.roll(tier, level.random));
+        ItemEntity orb = new ItemEntity(level, boss.getX(), boss.getY() + 0.5, boss.getZ(), Orbs.roll(tier, level.random, Math.sqrt(boss.getX() * boss.getX() + boss.getZ() * boss.getZ())));
         orb.setDefaultPickUpDelay();
         level.addFreshEntity(orb);
     }
