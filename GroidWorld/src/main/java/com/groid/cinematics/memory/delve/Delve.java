@@ -90,6 +90,7 @@ public final class Delve {
     private boolean ended;
     // the roguelike layer (docs/delve/ROGUELIKE.md): the Pact, the bank toward the payout, the player's Remembrance
     private int pact;
+    private int evolveStep;
     private final Spoils spoils = new Spoils();
     {
         spoils.bonus = () -> build.spoilsMult;
@@ -172,7 +173,7 @@ public final class Delve {
         if (end == Spoils.End.WOKE) r.add("wakes", 1);
         if (end == Spoils.End.WON) {
             r.add("clears", 1);
-            r.add("clears.class." + (build.cls == null ? Classes.WARRIOR : build.cls.id()), 1);
+            r.add("clears.class." + (build.cls == null ? Classes.WARRIOR : build.cls.base()), 1);          // a variant earns its class's mastery
             r.add("clears.theme." + theme.id(), 1);
             for (int i = 0; i <= pact; i++) r.add("clears.pact." + i, 1);
             if (build.curses.size() >= 3) r.add("cursed_clears", 1);
@@ -1149,6 +1150,8 @@ public final class Delve {
         if (c.kind == RoomKind.GUARDIAN) {
             c.cleared = true;
             spoils.guardian();
+            ItemStack evolved = Classes.evolve(p, build.cls, evolveStep++, rnd);
+            if (!evolved.isEmpty()) say(p, "Your weapon becomes " + evolved.getHoverName().getString() + ".");
             draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.GUARDIAN, () -> routes(p, c)));
             return;
         }
@@ -1307,17 +1310,12 @@ public final class Delve {
             int frags = sev == 0 ? 0 : 20 * sev + 10 * depth();
             List<Boon> d = sev == 2 ? List.of() : build.draft(1, sev == 0 ? 1 : 3, rnd);
             if (sev < 2 && d.isEmpty()) continue;
-            net.minecraft.network.chat.MutableComponent t = Component.literal(sev == 2 ? "Dire bargain
-" : sev == 1 ? "Major bargain
-" : "Bargain
-").withStyle(net.minecraft.ChatFormatting.DARK_RED)
-                    .append(Component.literal(k.name() + ": " + k.desc() + "
-").withStyle(net.minecraft.ChatFormatting.RED));
+            net.minecraft.network.chat.MutableComponent t = Component.literal(sev == 2 ? "Dire bargain\n" : sev == 1 ? "Major bargain\n" : "Bargain\n").withStyle(net.minecraft.ChatFormatting.DARK_RED)
+                    .append(Component.literal(k.name() + ": " + k.desc() + "\n").withStyle(net.minecraft.ChatFormatting.RED));
             if (sev == 2) t.append(Component.literal("A relic and " + frags + " Fragments").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
             else {
                 t.append(boonText(d.get(0)));
-                if (frags > 0) t.append(Component.literal("
-+" + frags + " Fragments").withStyle(net.minecraft.ChatFormatting.GOLD));
+                if (frags > 0) t.append(Component.literal("\n+" + frags + " Fragments").withStyle(net.minecraft.ChatFormatting.GOLD));
             }
             ped(g, spots.get(i), t, DelveItems.rune(sev == 2 ? "Edge" : d.get(0).family()), () -> {
                 build.curses.add(k);
@@ -1332,8 +1330,7 @@ public final class Delve {
         }
         if (cleanse) {
             int fee = Pact.price(pact, 25);
-            ped(g, spots.get(n), Component.literal("Cleanse
-" + fee + " Fragments: lift your oldest curse").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
+            ped(g, spots.get(n), Component.literal("Cleanse\n" + fee + " Fragments: lift your oldest curse").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
                 if (fragments < fee || build.curses.isEmpty()) {
                     say(p, "Not enough Fragments (" + fee + ").");
                     return false;

@@ -22,7 +22,7 @@ class DelveContentTest {
             assertTrue(FAMILIES.contains(c.lean()), c.id() + " leans to an unknown family " + c.lean());
             assertFalse(c.items().isEmpty(), c.id() + " has no weapon");
             assertFalse(c.passive().fx().isEmpty(), c.id() + " has no passive");
-            assertTrue(c.unlock().isEmpty() || unlocks.contains(c.unlock()), c.id() + ": no unlock " + c.unlock());
+            assertTrue(c.unlock().isEmpty() || !c.parent().isEmpty() || unlocks.contains(c.unlock()), c.id() + ": no unlock " + c.unlock());
         }
         assertEquals(Classes.WARRIOR, Classes.all().get(0).id());
         assertEquals(1, Classes.open(Set.of()).size(), "only the Warrior is free");

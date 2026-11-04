@@ -1,5 +1,5 @@
 {
- "_comment": "Delve classes (docs/delve/ROGUELIKE.md section 10): a starting kit, one passive (boon effects, see boons.json) and a family the boon draft leans toward (twice as likely). The Warrior is free; the others are Remembrance unlocks named class_<id> in remembrance.json. Kit slots: head chest legs feet offhand, then hotbar items in order. Items not installed are skipped. mastery: extra passive effects from rank 2 (unlock mastery_<id>_2). Rank 1 (mastery_<id>_1) opens the class's signature boon in boons.json.",
+ "_comment": "Delve classes (docs/delve/CURSES.md, KITS.md): kit = armour slots, offhand, items (the first is the signature weapon), curios (real accessories worn from the start, their tags feed synergies); evolve = the signature weapon's next forms, one per guardian slain; parent = a variant of that class, open once mastery II of the parent is earned (mastery_<parent>_2); mastery = extra passive from mastery II. Items not installed are skipped.",
  "classes": [
   {
    "id": "warrior",
@@ -7,18 +7,25 @@
    "lean": "Guard",
    "desc": "Sword and shield, +4 health",
    "kit": {
-    "head": "minecraft:leather_helmet",
-    "chest": "minecraft:iron_chestplate",
-    "legs": "minecraft:leather_leggings",
-    "feet": "minecraft:leather_boots",
+    "head": "epicpaladins:knight_helmet",
+    "chest": "epicpaladins:knight_chestplate",
+    "legs": "epicpaladins:knight_leggings",
+    "feet": "epicpaladins:knight_boots",
     "offhand": "minecraft:shield",
     "items": [
-     "minecraft:iron_sword",
+     "simplyswords:iron_longsword",
      "minecraft:bow",
      "minecraft:arrow*48",
      "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "relics:leather_belt"
     ]
    },
+   "evolve": [
+    "simplyswords:diamond_longsword",
+    "simplyswords:runic_longsword"
+   ],
    "fx": [
     {
      "t": "attr",
@@ -42,23 +49,109 @@
    ]
   },
   {
+   "id": "crusader",
+   "name": "Crusader",
+   "lean": "Guard",
+   "desc": "Holy blade: kills heal, reflect hits",
+   "kit": {
+    "head": "immersive_armors:divine_helmet",
+    "chest": "immersive_armors:divine_chestplate",
+    "legs": "immersive_armors:divine_leggings",
+    "feet": "immersive_armors:divine_boots",
+    "offhand": "minecraft:shield",
+    "items": [
+     "epicpaladins:jade_sword",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "oddaccessories:old_cross"
+    ]
+   },
+   "evolve": [
+    "epicpaladins:moonlight_sword",
+    "epicpaladins:angel_sword"
+   ],
+   "fx": [
+    {
+     "t": "kill_heal",
+     "v": 1.0
+    },
+    {
+     "t": "thorns",
+     "v": 0.12
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.max_health",
+     "op": "add",
+     "v": 2.0
+    }
+   ],
+   "parent": "warrior",
+   "icon": "epicpaladins:jade_sword"
+  },
+  {
+   "id": "vanguard",
+   "name": "Vanguard",
+   "lean": "Guard",
+   "desc": "Knightmetal: absorb each fight, take less",
+   "kit": {
+    "head": "twilightforest:ironwood_helmet",
+    "chest": "twilightforest:ironwood_chestplate",
+    "legs": "twilightforest:ironwood_leggings",
+    "feet": "twilightforest:ironwood_boots",
+    "offhand": "minecraft:shield",
+    "items": [
+     "twilightforest:knightmetal_sword",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "artifacts:steadfast_spikes"
+    ]
+   },
+   "evolve": [
+    "simplyswords:iron_claymore",
+    "simplyswords:runic_claymore"
+   ],
+   "fx": [
+    {
+     "t": "proc",
+     "on": "room_start",
+     "act": "absorb",
+     "v": 5
+    },
+    {
+     "t": "taken_mult",
+     "v": -0.08
+    }
+   ],
+   "parent": "warrior",
+   "icon": "twilightforest:knightmetal_sword"
+  },
+  {
    "id": "ranger",
    "name": "Ranger",
    "lean": "Mind",
    "desc": "Bow, 5th hit bursts, faster",
    "kit": {
-    "head": "minecraft:leather_helmet",
-    "chest": "minecraft:chainmail_chestplate",
-    "legs": "minecraft:leather_leggings",
-    "feet": "minecraft:leather_boots",
+    "head": "immersive_armors:wooden_helmet",
+    "chest": "immersive_armors:wooden_chestplate",
+    "legs": "immersive_armors:wooden_leggings",
+    "feet": "immersive_armors:wooden_boots",
     "items": [
-     "minecraft:bow",
+     "simplybows:earth_bow/earth_bow",
      "minecraft:stone_sword",
      "minecraft:arrow*128",
-     "minecraft:crossbow",
      "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "relics:arrow_quiver"
     ]
    },
+   "evolve": [
+    "twilightforest:triple_bow",
+    "aether:phoenix_bow"
+   ],
    "fx": [
     {
      "t": "mark",
@@ -82,19 +175,113 @@
    ]
   },
   {
+   "id": "sharpshooter",
+   "name": "Sharpshooter",
+   "lean": "Mind",
+   "desc": "Seeker bow: far foes take more, crits",
+   "kit": {
+    "head": "immersive_armors:wooden_helmet",
+    "chest": "immersive_armors:wooden_chestplate",
+    "legs": "immersive_armors:wooden_leggings",
+    "feet": "immersive_armors:wooden_boots",
+    "items": [
+     "twilightforest:seeker_bow",
+     "minecraft:stone_sword",
+     "minecraft:arrow*128",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "morerelics:bionic_eye"
+    ]
+   },
+   "evolve": [
+    "twilightforest:ender_bow",
+    "opposing_force:strato_bow"
+   ],
+   "fx": [
+    {
+     "t": "dmg",
+     "when": "far",
+     "v": 0.25
+    },
+    {
+     "t": "crit",
+     "chance": 0.1,
+     "v": 1.8
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.movement_speed",
+     "op": "multiply_base",
+     "v": 0.04
+    }
+   ],
+   "parent": "ranger",
+   "icon": "twilightforest:seeker_bow"
+  },
+  {
+   "id": "trapper",
+   "name": "Trapper",
+   "lean": "Mind",
+   "desc": "Venom bow: poison, poisoned foes take more",
+   "kit": {
+    "head": "immersive_armors:slime_helmet",
+    "chest": "immersive_armors:slime_chestplate",
+    "legs": "immersive_armors:slime_leggings",
+    "feet": "immersive_armors:slime_boots",
+    "items": [
+     "simplybows:bee_bow/bee_bow",
+     "minecraft:stone_sword",
+     "minecraft:arrow*128",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "relics:spore_sack"
+    ]
+   },
+   "evolve": [
+    "simplybows:vine_bow/vine_bow",
+    "alexscaves:dreadbow"
+   ],
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "poison",
+     "v": 60,
+     "chance": 0.3
+    },
+    {
+     "t": "dmg",
+     "when": "poisoned",
+     "v": 0.15
+    }
+   ],
+   "parent": "ranger",
+   "icon": "simplybows:bee_bow/bee_bow"
+  },
+  {
    "id": "berserker",
    "name": "Berserker",
    "lean": "Edge",
    "desc": "Axe, +30% when low, life steal",
    "kit": {
+    "head": "minecraft:chainmail_helmet",
     "chest": "minecraft:chainmail_chestplate",
     "legs": "minecraft:chainmail_leggings",
-    "feet": "minecraft:leather_boots",
+    "feet": "minecraft:chainmail_boots",
     "items": [
-     "minecraft:iron_axe",
-     "minecraft:cooked_beef*12"
+     "deep_aether:skyjade_axe",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "oddaccessories:rusted_nail"
     ]
    },
+   "evolve": [
+    "epicpaladins:bloodstone_axe",
+    "cataclysm:meat_shredder"
+   ],
    "fx": [
     {
      "t": "low_health",
@@ -114,22 +301,108 @@
    ]
   },
   {
+   "id": "reaver",
+   "name": "Reaver",
+   "lean": "Edge",
+   "desc": "Serrated blades: bleed, bleeding foes take more",
+   "kit": {
+    "head": "minecraft:chainmail_helmet",
+    "chest": "minecraft:chainmail_chestplate",
+    "legs": "minecraft:chainmail_leggings",
+    "feet": "minecraft:chainmail_boots",
+    "items": [
+     "aquamirae:terrible_blade",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "oddaccessories:flaying_tool"
+    ]
+   },
+   "evolve": [
+    "aquamirae:terrible_cleaver",
+    "cataclysm:meat_shredder"
+   ],
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "bleed",
+     "v": 1,
+     "chance": 0.3
+    },
+    {
+     "t": "dmg",
+     "when": "bleeding",
+     "v": 0.15
+    }
+   ],
+   "parent": "berserker",
+   "icon": "aquamirae:terrible_blade"
+  },
+  {
+   "id": "bloodsworn",
+   "name": "Bloodsworn",
+   "lean": "Edge",
+   "desc": "Life stealer: heavy life steal, take more",
+   "kit": {
+    "head": "minecraft:iron_helmet",
+    "chest": "minecraft:iron_chestplate",
+    "legs": "minecraft:iron_leggings",
+    "feet": "minecraft:iron_boots",
+    "items": [
+     "dungeonnowloading:life_stealer",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "oddaccessories:crown_of_nails"
+    ]
+   },
+   "evolve": [
+    "aether:vampire_blade",
+    "simplyswords:livyatan"
+   ],
+   "fx": [
+    {
+     "t": "lifesteal",
+     "v": 0.06
+    },
+    {
+     "t": "taken_mult",
+     "v": 0.1
+    },
+    {
+     "t": "dmg",
+     "when": "wounded",
+     "v": 0.15
+    }
+   ],
+   "parent": "berserker",
+   "icon": "dungeonnowloading:life_stealer"
+  },
+  {
    "id": "duelist",
    "name": "Duelist",
    "lean": "Step",
    "desc": "Crits often, crits give Speed",
    "kit": {
-    "head": "minecraft:leather_helmet",
-    "chest": "minecraft:leather_chestplate",
-    "legs": "minecraft:leather_leggings",
-    "feet": "minecraft:iron_boots",
+    "head": "epicpaladins:assassin_helmet",
+    "chest": "epicpaladins:assassin_chestplate",
+    "legs": "epicpaladins:assassin_leggings",
+    "feet": "epicpaladins:assassin_boots",
     "items": [
-     "minecraft:iron_sword",
+     "simplyswords:iron_rapier",
      "minecraft:bow",
      "minecraft:arrow*32",
      "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "artifacts:running_shoes"
     ]
    },
+   "evolve": [
+    "simplyswords:runic_rapier",
+    "simplyswords:whisperwind"
+   ],
    "fx": [
     {
      "t": "crit",
@@ -154,22 +427,117 @@
    ]
   },
   {
+   "id": "bladedancer",
+   "name": "Blade Dancer",
+   "lean": "Step",
+   "desc": "Twin blades: speed on kill and crit",
+   "kit": {
+    "head": "epicpaladins:assassin_helmet",
+    "chest": "epicpaladins:assassin_chestplate",
+    "legs": "epicpaladins:assassin_leggings",
+    "feet": "epicpaladins:assassin_boots",
+    "items": [
+     "simplyswords:iron_twinblade",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "artifacts:feral_claws"
+    ]
+   },
+   "evolve": [
+    "simplyswords:netherite_twinblade",
+    "simplyswords:runic_twinblade"
+   ],
+   "fx": [
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "effect",
+     "v": 0,
+     "effect": "minecraft:speed",
+     "dur": 80,
+     "amp": 1,
+     "cd": 60
+    },
+    {
+     "t": "proc",
+     "on": "crit",
+     "act": "effect",
+     "v": 0,
+     "effect": "minecraft:haste",
+     "dur": 60,
+     "amp": 0
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_speed",
+     "op": "multiply_base",
+     "v": 0.08
+    }
+   ],
+   "parent": "duelist",
+   "icon": "simplyswords:iron_twinblade"
+  },
+  {
+   "id": "assassin",
+   "name": "Assassin",
+   "lean": "Step",
+   "desc": "Dagger: opening strikes, deadly crits",
+   "kit": {
+    "head": "epicpaladins:assassin_helmet",
+    "chest": "epicpaladins:assassin_chestplate",
+    "legs": "epicpaladins:assassin_leggings",
+    "feet": "epicpaladins:assassin_boots",
+    "items": [
+     "stalwart_dungeons:awful_dagger",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "skilltree:assassin_necklace"
+    ]
+   },
+   "evolve": [
+    "block_factorys_bosses:dagger",
+    "aquamirae:dagger_of_greed"
+   ],
+   "fx": [
+    {
+     "t": "first_strike",
+     "v": 0.4
+    },
+    {
+     "t": "crit",
+     "chance": 0.12,
+     "v": 2.2
+    }
+   ],
+   "parent": "duelist",
+   "icon": "stalwart_dungeons:awful_dagger"
+  },
+  {
    "id": "pyromancer",
    "name": "Pyromancer",
    "lean": "Spark",
    "desc": "Hits burn, kills explode",
    "kit": {
     "head": "minecraft:golden_helmet",
-    "chest": "minecraft:iron_chestplate",
-    "legs": "minecraft:leather_leggings",
-    "feet": "minecraft:leather_boots",
+    "chest": "minecraft:golden_chestplate",
+    "legs": "minecraft:golden_leggings",
+    "feet": "minecraft:golden_boots",
     "items": [
-     "minecraft:golden_sword",
+     "simplyswords:emberlash",
      "minecraft:bow",
      "minecraft:arrow*48",
      "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "artifacts:flame_pendant"
     ]
    },
+   "evolve": [
+    "blazegear:nethersteel_sword",
+    "simplyswords:emberblade"
+   ],
    "fx": [
     {
      "t": "hit_fire",
@@ -197,21 +565,115 @@
    ]
   },
   {
-   "id": "bulwark",
-   "name": "Bulwark",
-   "lean": "Guard",
-   "desc": "Heavy armor, kills shield, slow",
+   "id": "infernal",
+   "name": "Infernal Knight",
+   "lean": "Spark",
+   "desc": "Brimsteel: burning foes take more, ignite when struck",
    "kit": {
     "head": "minecraft:iron_helmet",
     "chest": "minecraft:iron_chestplate",
     "legs": "minecraft:iron_leggings",
     "feet": "minecraft:iron_boots",
-    "offhand": "minecraft:shield",
     "items": [
-     "minecraft:stone_axe",
+     "blazegear:brimsteel_sword",
      "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "artifacts:fire_gauntlet"
     ]
    },
+   "evolve": [
+    "simplyswords:molten_edge",
+    "simplyswords:flamewind"
+   ],
+   "fx": [
+    {
+     "t": "hit_fire",
+     "v": 4
+    },
+    {
+     "t": "dmg",
+     "when": "burning",
+     "v": 0.2
+    },
+    {
+     "t": "proc",
+     "on": "hurt",
+     "act": "ignite",
+     "v": 3
+    }
+   ],
+   "parent": "pyromancer",
+   "icon": "blazegear:brimsteel_sword"
+  },
+  {
+   "id": "cryomancer",
+   "name": "Cryomancer",
+   "lean": "Spark",
+   "desc": "Frost blades: chill, shatter with fire",
+   "kit": {
+    "head": "twilightforest:arctic_helmet",
+    "chest": "twilightforest:arctic_chestplate",
+    "legs": "twilightforest:arctic_leggings",
+    "feet": "twilightforest:arctic_boots",
+    "items": [
+     "twilightforest:ice_sword",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "aether:ice_ring"
+    ]
+   },
+   "evolve": [
+    "simplyswords:frostfall",
+    "simplyswords:storms_edge"
+   ],
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "chill",
+     "v": 50,
+     "chance": 0.3
+    },
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "chill",
+     "v": 60,
+     "r": 4
+    },
+    {
+     "t": "reaction_mult",
+     "v": 0.2
+    }
+   ],
+   "parent": "pyromancer",
+   "icon": "twilightforest:ice_sword"
+  },
+  {
+   "id": "bulwark",
+   "name": "Bulwark",
+   "lean": "Guard",
+   "desc": "Heavy armor, kills shield, slow",
+   "kit": {
+    "head": "immersive_armors:heavy_helmet",
+    "chest": "immersive_armors:heavy_chestplate",
+    "legs": "immersive_armors:heavy_leggings",
+    "feet": "immersive_armors:heavy_boots",
+    "offhand": "minecraft:shield",
+    "items": [
+     "mobcompack:hammer",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "aether:shield_of_repulsion"
+    ]
+   },
+   "evolve": [
+    "legendary_monsters:sharp_battle_axe",
+    "cataclysm:gauntlet_of_guard"
+   ],
    "fx": [
     {
      "t": "kill_absorb",
@@ -237,20 +699,114 @@
    ]
   },
   {
+   "id": "stoneward",
+   "name": "Stoneward",
+   "lean": "Guard",
+   "desc": "Gauntlet: absorb on fights, blasts when struck",
+   "kit": {
+    "head": "twilightforest:ironwood_helmet",
+    "chest": "twilightforest:ironwood_chestplate",
+    "legs": "twilightforest:ironwood_leggings",
+    "feet": "twilightforest:ironwood_boots",
+    "items": [
+     "mutantmore:hogfist_gauntlet",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "morerelics:runic_plate"
+    ]
+   },
+   "evolve": [
+    "mutantmore:hoglance",
+    "cataclysm:gauntlet_of_bulwark"
+   ],
+   "fx": [
+    {
+     "t": "proc",
+     "on": "room_start",
+     "act": "absorb",
+     "v": 6
+    },
+    {
+     "t": "hurt_nova",
+     "v": 1.0
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.movement_speed",
+     "op": "multiply_base",
+     "v": -0.05
+    }
+   ],
+   "parent": "bulwark",
+   "icon": "mutantmore:hogfist_gauntlet"
+  },
+  {
+   "id": "thornguard",
+   "name": "Thornguard",
+   "lean": "Guard",
+   "desc": "Anchor and spikes: reflect most hits",
+   "kit": {
+    "head": "immersive_armors:heavy_helmet",
+    "chest": "immersive_armors:heavy_chestplate",
+    "legs": "immersive_armors:heavy_leggings",
+    "feet": "immersive_armors:heavy_boots",
+    "offhand": "minecraft:shield",
+    "items": [
+     "legendary_monsters:anchor_handle",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "artifacts:thorn_pendant"
+    ]
+   },
+   "evolve": [
+    "legendary_monsters:sharp_battle_axe",
+    "cataclysm:ancient_spear"
+   ],
+   "fx": [
+    {
+     "t": "thorns",
+     "v": 0.5
+    },
+    {
+     "t": "taken_mult",
+     "v": -0.05
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.movement_speed",
+     "op": "multiply_base",
+     "v": -0.05
+    }
+   ],
+   "parent": "bulwark",
+   "icon": "legendary_monsters:anchor_handle"
+  },
+  {
    "id": "stormcaller",
    "name": "Stormcaller",
    "lean": "Spark",
    "desc": "Shock on hit, shocked foes take more",
    "kit": {
-    "head": "minecraft:leather_helmet",
-    "chest": "minecraft:leather_chestplate",
+    "head": "aether:zanite_helmet",
+    "chest": "aether:zanite_chestplate",
+    "legs": "aether:zanite_leggings",
+    "feet": "aether:zanite_boots",
     "items": [
-     "minecraft:iron_sword",
+     "simplyswords:tempest",
      "minecraft:bow",
      "minecraft:arrow*48",
      "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "artifacts:shock_pendant"
     ]
    },
+   "evolve": [
+    "aether:lightning_sword",
+    "simplyswords:storms_edge"
+   ],
    "fx": [
     {
      "t": "proc",
@@ -265,7 +821,7 @@
      "v": 0.15
     }
    ],
-   "icon": "water_ring",
+   "icon": "reforge_purple_big1",
    "mastery": [
     {
      "t": "proc",
@@ -277,20 +833,114 @@
    ]
   },
   {
+   "id": "thunderknight",
+   "name": "Thunder Knight",
+   "lean": "Spark",
+   "desc": "Charged blade: heavy shock, chain on hit",
+   "kit": {
+    "head": "aether:zanite_helmet",
+    "chest": "aether:zanite_chestplate",
+    "legs": "aether:zanite_leggings",
+    "feet": "aether:zanite_boots",
+    "items": [
+     "withersweapons:electrumight",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "morerelics:converging_orb"
+    ]
+   },
+   "evolve": [
+    "simplyswords:stormbringer",
+    "simplyswords:storms_edge"
+   ],
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "shock",
+     "v": 1,
+     "chance": 0.4
+    },
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "chain",
+     "v": 0.3,
+     "r": 4,
+     "cd": 15
+    }
+   ],
+   "parent": "stormcaller",
+   "icon": "withersweapons:electrumight"
+  },
+  {
+   "id": "coilmage",
+   "name": "Coil Mage",
+   "lean": "Spark",
+   "desc": "Spark blade: shocks overload fire",
+   "kit": {
+    "head": "aether:zanite_helmet",
+    "chest": "aether:zanite_chestplate",
+    "legs": "aether:zanite_leggings",
+    "feet": "aether:zanite_boots",
+    "items": [
+     "opposing_force:spark_blade",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "skilltree:arsonist_necklace"
+    ]
+   },
+   "evolve": [
+    "legendary_monsters:chorus_blade",
+    "opposing_force:tesla_cannon"
+   ],
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "shock",
+     "v": 1,
+     "chance": 0.3
+    },
+    {
+     "t": "reaction_mult",
+     "v": 0.3
+    },
+    {
+     "t": "hit_fire",
+     "v": 2
+    }
+   ],
+   "parent": "stormcaller",
+   "icon": "opposing_force:spark_blade"
+  },
+  {
    "id": "gambler",
    "name": "Gambler",
    "lean": "Mind",
    "desc": "Big crits and Fragments, take more",
    "kit": {
+    "head": "minecraft:leather_helmet",
     "chest": "minecraft:leather_chestplate",
+    "legs": "minecraft:leather_leggings",
+    "feet": "minecraft:leather_boots",
     "items": [
-     "minecraft:golden_sword",
+     "simplyswords:gold_katana",
      "minecraft:bow",
      "minecraft:arrow*32",
      "minecraft:cooked_beef*8",
      "minecraft:gold_ingot*8"
+    ],
+    "curios": [
+     "oddaccessories:loaded_dice"
     ]
    },
+   "evolve": [
+    "simplyswords:netherite_katana",
+    "simplyswords:runic_katana"
+   ],
    "fx": [
     {
      "t": "crit",
@@ -316,20 +966,109 @@
    ]
   },
   {
+   "id": "highroller",
+   "name": "High Roller",
+   "lean": "Mind",
+   "desc": "All-in: huge crits, take much more",
+   "kit": {
+    "head": "minecraft:leather_helmet",
+    "chest": "minecraft:leather_chestplate",
+    "legs": "minecraft:leather_leggings",
+    "feet": "minecraft:leather_boots",
+    "items": [
+     "mutantmore:withered_scimitar",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "oddaccessories:malice"
+    ]
+   },
+   "evolve": [
+    "simplyswords:runic_cutlass",
+    "simplyswords:magiblade"
+   ],
+   "fx": [
+    {
+     "t": "crit",
+     "chance": 0.25,
+     "v": 3.0
+    },
+    {
+     "t": "taken_mult",
+     "v": 0.2
+    }
+   ],
+   "parent": "gambler",
+   "icon": "mutantmore:withered_scimitar"
+  },
+  {
+   "id": "smuggler",
+   "name": "Smuggler",
+   "lean": "Mind",
+   "desc": "Loot runner: Fragments from every room",
+   "kit": {
+    "head": "minecraft:leather_helmet",
+    "chest": "minecraft:leather_chestplate",
+    "legs": "minecraft:leather_leggings",
+    "feet": "minecraft:leather_boots",
+    "items": [
+     "block_factorys_bosses:dagger",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "oddaccessories:wrinkled_dollar"
+    ]
+   },
+   "evolve": [
+    "aquamirae:remnant_saber",
+    "aquamirae:dagger_of_greed"
+   ],
+   "fx": [
+    {
+     "t": "frag_mult",
+     "v": 0.5
+    },
+    {
+     "t": "proc",
+     "on": "room_clear",
+     "act": "frag",
+     "v": 6
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.movement_speed",
+     "op": "multiply_base",
+     "v": 0.05
+    }
+   ],
+   "parent": "gambler",
+   "icon": "block_factorys_bosses:dagger"
+  },
+  {
    "id": "alchemist",
    "name": "Alchemist",
    "lean": "Tide",
    "desc": "Many consumables, healing +25%",
    "kit": {
+    "head": "minecraft:chainmail_helmet",
     "chest": "minecraft:chainmail_chestplate",
+    "legs": "minecraft:chainmail_leggings",
+    "feet": "minecraft:chainmail_boots",
     "items": [
-     "minecraft:stone_sword",
+     "skarrier_mobs:voracious_blade",
      "minecraft:golden_apple*3",
      "minecraft:ender_pearl*2",
      "minecraft:cooked_beef*16",
      "minecraft:shield"
+    ],
+    "curios": [
+     "arkane_domains:lotus_of_purification"
     ]
    },
+   "evolve": [
+    "aether:vampire_blade",
+    "simplyswords:livyatan"
+   ],
    "fx": [
     {
      "t": "heal_mult",
@@ -351,6 +1090,218 @@
      "v": 3
     }
    ]
+  },
+  {
+   "id": "herbalist",
+   "name": "Herbalist",
+   "lean": "Tide",
+   "desc": "Remedies: healing +40%, regeneration each room",
+   "kit": {
+    "head": "immersive_armors:robe_helmet",
+    "chest": "immersive_armors:robe_chestplate",
+    "legs": "immersive_armors:robe_leggings",
+    "feet": "immersive_armors:robe_boots",
+    "items": [
+     "epicpaladins:sculk_sword",
+     "minecraft:golden_apple*5",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "morerelics:axolotl_cream"
+    ]
+   },
+   "evolve": [
+    "epicpaladins:moonlight_sword",
+    "epicpaladins:angel_sword"
+   ],
+   "fx": [
+    {
+     "t": "heal_mult",
+     "v": 0.4
+    },
+    {
+     "t": "proc",
+     "on": "room_start",
+     "act": "effect",
+     "v": 0,
+     "effect": "minecraft:regeneration",
+     "dur": 100,
+     "amp": 0
+    }
+   ],
+   "parent": "alchemist",
+   "icon": "epicpaladins:sculk_sword"
+  },
+  {
+   "id": "plaguedoctor",
+   "name": "Plague Doctor",
+   "lean": "Tide",
+   "desc": "Toxins: poison spreads, poisoned foes take more",
+   "kit": {
+    "head": "immersive_armors:bone_helmet",
+    "chest": "immersive_armors:bone_chestplate",
+    "legs": "immersive_armors:bone_leggings",
+    "feet": "immersive_armors:bone_boots",
+    "items": [
+     "graveyard:bone_dagger",
+     "minecraft:golden_apple*2",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "relics:spore_sack"
+    ]
+   },
+   "evolve": [
+    "simplyswords:toxic_longsword",
+    "simplyswords:harbinger"
+   ],
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hit",
+     "act": "poison",
+     "v": 60,
+     "chance": 0.35
+    },
+    {
+     "t": "dmg",
+     "when": "poisoned",
+     "v": 0.2
+    },
+    {
+     "t": "heal_mult",
+     "v": 0.1
+    }
+   ],
+   "parent": "alchemist",
+   "icon": "graveyard:bone_dagger"
+  },
+  {
+   "id": "summoner",
+   "name": "Summoner",
+   "lean": "Mind",
+   "desc": "Scrolls call allies; strong when surrounded",
+   "kit": {
+    "head": "immersive_armors:robe_helmet",
+    "chest": "immersive_armors:robe_chestplate",
+    "legs": "immersive_armors:robe_leggings",
+    "feet": "immersive_armors:robe_boots",
+    "items": [
+     "stalwart_dungeons:tungsten_sword",
+     "summonerscrolls:skeleton_summoner_scroll",
+     "summonerscrolls:zombie_summoner_scroll",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "eeeabsmobs:soul_summon_necklace"
+    ]
+   },
+   "evolve": [
+    "simplyswords:diamond_longsword",
+    "simplyswords:runic_longsword"
+   ],
+   "fx": [
+    {
+     "t": "dmg",
+     "when": "surrounded",
+     "v": 0.2
+    },
+    {
+     "t": "kill_heal",
+     "v": 0.5
+    }
+   ],
+   "icon": "summonerscrolls:skeleton_summoner_scroll",
+   "mastery": [
+    {
+     "t": "kill_heal",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "necromancer",
+   "name": "Necromancer",
+   "lean": "Mind",
+   "desc": "Undead scrolls: kills heal, bleeding curses",
+   "kit": {
+    "head": "immersive_armors:wither_helmet",
+    "chest": "immersive_armors:wither_chestplate",
+    "legs": "immersive_armors:wither_leggings",
+    "feet": "immersive_armors:wither_boots",
+    "items": [
+     "majruszsdifficulty:wither_sword",
+     "summonerscrolls:wither_skeleton_summoner_scroll",
+     "summonerscrolls:skeleton_summoner_scroll",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "eeeabsmobs:soul_summon_necklace"
+    ]
+   },
+   "evolve": [
+    "simplyswords:soulrender",
+    "simplyswords:magiscythe"
+   ],
+   "fx": [
+    {
+     "t": "kill_heal",
+     "v": 1.5
+    },
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "bleed",
+     "v": 1,
+     "r": 4
+    }
+   ],
+   "parent": "summoner",
+   "icon": "majruszsdifficulty:wither_sword"
+  },
+  {
+   "id": "warden",
+   "name": "Warden",
+   "lean": "Mind",
+   "desc": "Golem scroll: guarded, absorb each fight",
+   "kit": {
+    "head": "twilightforest:ironwood_helmet",
+    "chest": "twilightforest:ironwood_chestplate",
+    "legs": "twilightforest:ironwood_leggings",
+    "feet": "twilightforest:ironwood_boots",
+    "offhand": "minecraft:shield",
+    "items": [
+     "ancient_aether:valkyrum_sword",
+     "summonerscrolls:iron_golem_summoner_scroll",
+     "minecraft:cooked_beef*8"
+    ],
+    "curios": [
+     "relics:bastion_ring"
+    ]
+   },
+   "evolve": [
+    "twilightforest:knightmetal_sword",
+    "simplyswords:runic_claymore"
+   ],
+   "fx": [
+    {
+     "t": "proc",
+     "on": "room_start",
+     "act": "absorb",
+     "v": 5
+    },
+    {
+     "t": "taken_mult",
+     "v": -0.06
+    },
+    {
+     "t": "dmg",
+     "when": "surrounded",
+     "v": 0.15
+    }
+   ],
+   "parent": "summoner",
+   "icon": "ancient_aether:valkyrum_sword"
   }
  ]
 }

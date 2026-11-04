@@ -34,6 +34,12 @@ class CurseMasteryTest {
         Set<String> grants = new HashSet<>();
         Deeds.all().forEach(d -> grants.add(d.grant()));
         for (Classes.Cls c : Classes.all()) {
+            if (!c.parent().isEmpty()) {                                              // a variant opens with its class's second mastery and earns that class's counts
+                assertTrue(Classes.of(c.parent()) != null && Classes.of(c.parent()).parent().isEmpty(), c.id() + " varies an unknown class");
+                assertEquals("mastery_" + c.parent() + "_2", c.unlock());
+                assertTrue(grants.contains(c.unlock()), c.id() + " opens with a goal nothing sets");
+                continue;
+            }
             assertTrue(c.mastery() != null, c.id() + " has no mastery passive");
             assertTrue(grants.contains("mastery_" + c.id() + "_1") && grants.contains("mastery_" + c.id() + "_2"), c.id() + " ranks are not granted by a goal");
             assertTrue(c.unlock().isEmpty() || unlocks.contains(c.unlock()), c.id() + " has no unlock");
