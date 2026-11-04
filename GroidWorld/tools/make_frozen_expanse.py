@@ -97,9 +97,6 @@ def glacier_heart(v=0):
     for x in range(W):
         for z in range(D):
             d = math.hypot(x - cx, z - cz)
-            if 6.2 < d < 7.2 and R.is_air(x, 9, z) and R.is_air(x, 10, z) and R.get(x, 9, z) == "minecraft:air" and not (abs(z - cz) <= 1 and x < cx):
-                if any(R.get(x + a, 9, z + b) in ("minecraft:packed_ice", "cataclysm:frosted_stone_bricks") for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                    R.set(x, 10, z, WALL) if False else None
     BG.ladder(R, cx, cz + 4, 1, 9, "south")
     R.set(cx, 9, cz + 4, "ladder", facing="south")
     # the surveyors' hut on the north terrace (h 6-7 there)
@@ -204,7 +201,6 @@ def ice_rampart(v=0):
     for y in range(WY + 1, WY + 4):
         for x in (21, 27): R.mix(x, y, 3, BRICK); R.mix(x, y, 6, BRICK)
     for x in range(21, 28): R.mix(x, WY + 4, 3, BRICK); R.mix(x, WY + 4, 6, BRICK)
-    R.set(24, WY + 1, 4, "chain", axis="y") if False else None
     for y in range(WY - 3, WY + 1): R.set(24, y, 7, "chain", axis="y") if R.is_air(24, y, 7) else None
     R.set(24, WY + 1, 5, "spruce_log", axis="x"); R.set(23, WY + 1, 5, "spruce_fence"); R.set(25, WY + 1, 5, "spruce_fence")
     # the glacier over the east end: ice heaped from the walk down into the court's corner, a slope a player walks down from the walk
@@ -257,9 +253,6 @@ def frozen_temple(v=0):
     for x in range(4, 34, 4):
         for z in range(6, 26, 4):
             for y in range(CY + 1, NY): R.set(x, y, z, PILLAR, axis="y")
-    for x in range(3, 34, 4):
-        for z in (5, 25):
-            R.set(x, CY + 1, z, "spruce_slab", type="bottom") if False else None
     for (x, z, al) in ((6, 8, "x"), (14, 8, "x"), (22, 8, "x"), (6, 22, "x"), (14, 22, "x"), (22, 22, "x"), (30, 12, "z"), (30, 18, "z")):
         for k in range(3):
             xx, zz = (x + k, z) if al == "x" else (x, z + k)
@@ -298,7 +291,6 @@ def frozen_temple(v=0):
             for y in range(NY + 1, 12):
                 if not R.get(x, y, z).endswith("stairs"): R.mix(x, y, z, BRICK) if y < NY + 1 + (x - 26) else None
     # the stairs down to the crypt: from each aisle's west end
-    R.flight(9, 3, "west", CY, NY, width=3, name=STAIR) if False else None
     for (sx, sz, f) in ((10, 3, "west"), (10, 25, "west")):
         dx = -1
         for k in range(NY - CY):
@@ -333,7 +325,6 @@ def frozen_temple(v=0):
         for y in range(NY + 1, NY + 12): R.mix(W - 2, y, z, ICE)
     for z in range(10, 21, 3): ice(R, W - 3, NY + 3, NY + 9, z)
     # the reliquary: off the crypt's south-east, behind a fallen screen; its way is a gap in the screen and a short stair down
-    R.carve(30, CY - 0, 26, 36, CY + 3, 29) if False else None
     for x in range(33, 38):
         for z in range(23, 29):
             for y in range(CY + 1, CY + 4): R.air(x, y, z)
@@ -347,7 +338,6 @@ def frozen_temple(v=0):
     for x in (34, 36): R.set(x, CY + 1, 22, "cracked_stone_bricks")
     # lights: lanterns down the nave, candles on gallery rails, icicles from the vault
     for x in range(5, 34, 7): cold_light(R, x, top_air(R, x, 15), 15, 3)
-    for (x, z) in ((6, 15), (20, 15), (28, 11), (14, 24)): cold_light(R, x, NY - 1, z if z < 20 else 16, 1) if False else None
     for x in range(6, 34, 8): R.set(x, CY + 3, 15, "soul_lantern", hanging="true") if R.is_air(x, CY + 3, 15) else None
     for (x, z, n) in ((12, 12, 3), (24, 18, 4), (30, 13, 2), (18, 16, 2)): icicle(R, x, top_air(R, x, z), z, n)
     for (x, z) in ((5, 3), (20, 27)): dec.web(R, x, 15, z)
@@ -432,7 +422,7 @@ def crevasse_bridges(v=0):
     for x in range(40, 43):
         for z in (7, 8, 17): R.mix(x, LY, z, BRICK)
     for (x, z) in ((40, 10), (42, 12), (41, 14), (39, 11)): R.mix(x, 2, z, BRICK); R.mix(x, 3, z, BRICK) if (x + z) % 2 else None
-    for x in (11, 15, 27, 31, 39, 43): R.air(x, LY + 1, 7); R.air(x, LY + 1, 18) if False else None
+    for x in (11, 15, 27, 31, 39, 43): R.air(x, LY + 1, 7)
     for x in range(12, 15): R.air(x, LY + 1, 7)
     for x in range(28, 31): R.air(x, LY + 1, 7)
     # the ramp down the west end: from the north ledge at x 2-4, along z 8-10 eastward down to the floor

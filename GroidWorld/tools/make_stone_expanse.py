@@ -97,16 +97,7 @@ def great_maze(v=0):
     for (i, j, f) in TOPS:                                                             # stairs onto the wall tops from dead ends
         x0, z0 = node_box(i, j)
         dx, dz = FACES[f]
-        if f == "south": R.flight(x0, z0 - 2 + 0, "north", 1, TY, width=3) if False else R.flight(x0, z0 + 4, "north", 1, TY, width=3) if False else None
     R.flight(2, 6, "north", 1, TY, width=3)                                            # node (0,0): from its way south, up north onto the border
-    R.flight(40, 6, "north", 1, TY, width=3) if False else None
-    R.flight(38, 6, "north", 1, TY, width=3) if False else None
-    R.flight(40, 4, "west", 1, TY, width=3) if False else None
-    R.flight(38, 38, "south", 1, TY, width=3) if False else None
-    R.flight(38, 36, "south", 1, TY, width=3) if False else None
-    R.flight(40, 36, "south", 1, TY, width=3) if False else None
-    R.flight(40, 38, "south", 1, TY, width=3) if False else None
-    R.flight(4, 36, "south", 1, TY, width=3) if False else None
     for x in range(2, 41):                                                             # the border's top is the tops' outer walk
         for z in (1,):
             R.mix(x, TY, z, BRICK)
@@ -253,10 +244,8 @@ def cistern(v=0):
     for (x, z, f) in ((4, 20, "west"), (36, 20, "east"), (20, 4, "north"), (20, 36, "south")):
         for w in (-1, 0, 1):
             xx, zz = (x, z + w) if f in ("west", "east") else (x + w, z)
-            R.set(xx, 1, zz, ST, facing=f, half="bottom") if False else None
     for (px, pz) in ((6, 6), (34, 34)):                                               # flights from the edge walk up onto the walkways
         pass
-    R.flight(1, 9, "east", 1, WY, width=3) if False else None
     for (x0, z0, f) in ((2, 5, "east"), (37, 33, "west"), (5, 37, "north"), (33, 2, "south")):
         R.flight(x0, z0, f, 1, WY, width=3)
     # the well in the middle: the centre pier left out, a shaft down to a basin three lower
@@ -264,7 +253,7 @@ def cistern(v=0):
     for x in range(M - 1, M + 2):
         for z in range(M - 1, M + 2):
             for y in range(1, H - 3): R.air(x, y, z)
-            R.set(x, 1, z, "water"); R.set(x, 0, z, "water"); R.mix(x, -1, z, MASS) if False else None
+            R.set(x, 1, z, "water"); R.set(x, 0, z, "water")
     for x in range(M - 2, M + 3):
         for z in range(M - 2, M + 3):
             if max(abs(x - M), abs(z - M)) == 2: R.set(x, WY + 1, z, WALL)
@@ -308,11 +297,8 @@ def barbican(v=0):
             if z < 7 or z > 13:
                 for y in range(GY + 1, H - 2): R.mix(x, y, z, BRICK) if (x in (W - 9, W - 2) or z in (1, D_ - 2)) and not (x == W - 9 and z in (3, 4, 16, 17) and y < GY + 4) else R.air(x, y, z)
     for (x, z) in ((1, 2), (1, 18), (W - 2, 2), (W - 2, 18)): pass
-    R.flight(6, 12, "north", 1, GY, width=2) if False else None
     R.flight(5, 7, "south", 1, GY, width=2)                                             # from the way up onto the south gallery, in the west gatehouse
     R.flight(W - 6, 13, "north", 1, GY, width=2)                                        # and onto the north gallery in the east gatehouse
-    for x in range(2, 4):
-        for z in range(13, 15): R.air(x, GY + 1, z) if False else None
     # portcullises raised, guard tables, the pit and its drawbridge
     for x in (9, W - 10):
         for z in range(7, 14):
@@ -328,7 +314,7 @@ def barbican(v=0):
     for x in range(16, 23):
         for z in range(9, 12): R.set(x, 1, z, "spruce_planks")
     for z in (9, 11):
-        for x in (15, 23): R.set(x, 2, z, "spruce_fence"); R.set(x, 3, z, "chain", axis="y") if False else None
+        for x in (15, 23): R.set(x, 2, z, "spruce_fence")
     for x in range(16, 23):
         for z in (7, 8, 12, 13):
             R.set(x, 0, z, "cobblestone"); spike(R, x, 1, z)
@@ -337,7 +323,7 @@ def barbican(v=0):
             R.dispenser(x, 3, z, f)
             R.pulse(x, 2, z, 60, (x * 7) % 60, 4, 1)
     for (x, z) in ((4, 4), (W - 5, 16)): R.set(x, GY + 1, z, "barrel", facing="up"); R.set(x + 1, GY + 1, z, "barrel", facing="up")
-    for (x, z) in ((5, 16), (W - 6, 4)): R.set(x, GY + 1, z, "crafting_table") if False else dec.crates(R, x, GY + 1, z, 2)
+    for (x, z) in ((5, 16), (W - 6, 4)): dec.crates(R, x, GY + 1, z, 2)
     for x in range(5, W - 5, 6): lamp(R, x, H - 3, 10, 3)
     for x in range(3, W - 3, 5): torch(R, x, 4, 7, "south") if not 15 <= x <= 23 else None
     ribs(R, "z", 12, 1, D_ - 2, H - 3); ribs(R, "z", 26, 1, D_ - 2, H - 3)
@@ -413,7 +399,6 @@ def four_ways(v=0):
         for x in range(1, W - 1):
             for y in range(2, 9): R.air(x, y, z)
             R.mix(x, 1, z, COBBLE)
-    BG.vault(R, M - 4, 1, M + 4, D_ - 2, 8, 3, axis="z") if False else None
     BG.dome(R, M, M, 7, 7, 2, 12)                                                       # the rotunda
     for x in range(W):
         for z in range(D_):
@@ -422,7 +407,7 @@ def four_ways(v=0):
     for x in range(W):
         for z in range(D_):
             d = math.hypot(x - M, z - M)
-            if d <= 4.5: R.air(x, 1, z); R.mix(x, 0, z, TILES) if False else None
+            if d <= 4.5: R.air(x, 1, z)
     for x in range(W):
         for z in range(D_):
             d = math.hypot(x - M, z - M)
@@ -476,7 +461,7 @@ def four_ways(v=0):
     ore_heap(R, tx + 5, 2, tz + 9, "north", "coal_ore"); dec.crates(R, tx + 9, 2, tz + 8, 2)
     hx_, hz_ = rooms["se"]
     R.platform(hx_ + 4, hz_ + 4, hx_ + 6, hz_ + 6, 2, top=TILES, rail=False)
-    R.stairs(hx_ + 5, 2, hz_ + 3, "south") if False else R.stairs(hx_ + 5, 2, hz_ + 3, "north")
+    R.stairs(hx_ + 5, 2, hz_ + 3, "north")
     coil(R, hx_ + 5, hz_ + 5, 3, 5); candle(R, hx_ + 4, 3, hz_ + 4, 4); candle(R, hx_ + 6, 3, hz_ + 6, 2)
     for (x, z) in ((M, 4), (M, D_ - 5), (4, M), (W - 5, M)): lamp(R, x, 8, z, 2)
     for z in range(3, D_ - 3, 4): ribs(R, "x", z, M - 4, M + 4, 8) if abs(z - M) > 7 else None

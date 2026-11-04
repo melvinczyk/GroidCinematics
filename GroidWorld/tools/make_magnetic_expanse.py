@@ -107,7 +107,6 @@ def field_hollow(v=0):
     for x in range(11, 14): scaffold(R, x, 17, 1, 10)
     span(R, 17, 11, 26, 11, 10)
     R.flight(27, 11, "east", 10, 16, width=3, solid=False, name=ST)
-    span(R, 37, 18, 37, 23, 16) if False else None
     R.flight(39, 18, "south", 16, 22, width=3, solid=False, name=ST)
     span(R, 37, 24, 37, 28, 22)
     R.flight(32, 35, "west", 22, 28, width=3, solid=False, name=ST)
@@ -160,17 +159,21 @@ def lodestone_geode(v=0):
                 if R.is_air(x, y, z): R.set(x, y, z, GAL)
             if R.is_air(x, FY + 1, z) and R.is_air(x, FY, z): R.mix(x, FY, z, [(GAL, 3), (X + "metal_swarf", 0), (X + "packed_galena", 1)])
     LY = FY + 12
+    for x in range(W):                                                                # the bowl's sides below the ledge filled sheer (a stepped shell is
+        for z in range(D):                                                            # one-block ledges a player could only jump up)
+            if math.hypot(x - C_, z - C_) > 11.6:
+                for y in range(FY + 1, LY): R.set(x, y, z, GAL) if R.is_air(x, y, z) else None
     for x in range(W):
         for z in range(D):
             d = math.hypot(x - C_, z - C_)
+            if 11.6 < d < 14.5 and R.is_air(x, LY + 1, z): R.mix(x, LY, z, [(GAL, 4), (X + "packed_galena", 1)])
             if 14.5 <= d <= 19.5 and R.is_air(x, LY, z):
                 R.mix(x, LY, z, [(GAL, 4), (X + "packed_galena", 1)])
-                if R.is_air(x, LY - 1, z): R.set(x, LY - 1, z, GST, facing="north", half="top") if False else R.set(x, LY - 1, z, GAL)
-            elif 13.8 <= d < 14.5 and R.is_air(x, LY, z) and R.is_air(x, LY + 1, z): R.set(x, LY + 1, z, "iron_bars") if False else None
+                if R.is_air(x, LY - 1, z): R.set(x, LY - 1, z, GAL)
     for x in range(W):
         for z in range(D):
             d = math.hypot(x - C_, z - C_)
-            if 14.5 <= d < 15.5 and R.get(x, LY, z) in (GAL, X + "packed_galena") and R.is_air(x, LY + 1, z) and not (abs(x - C_) <= 1 or abs(z - C_) <= 1):
+            if 11.6 < d < 12.6 and R.get(x, LY, z) in (GAL, X + "packed_galena") and R.is_air(x, LY + 1, z) and not (abs(x - C_) <= 1 or abs(z - C_) <= 1):
                 R.set(x, LY + 1, z, "iron_bars")
     # crystals: neodymium pillars and nodes on the shell's inner face
     for k in range(0, 360, 17):
@@ -270,7 +273,6 @@ def iron_arches(v=0):
     for x in range(8, 42, 6):
         for z in (2, 30):
             if R.is_air(x, 2, z): light(R, x, 2, z)
-    for (x, z) in ((24, 7), (24, 17), (24, 27)): light(R, x, cy + 1, z) if False else None
     veins(R, 0, W)
     R.door("west", 10, 1); R.door("east", 22, 1); R.door("south", 34, 1); R.door("north", 24, cy)
     door_pole(R, "west", 10, 1, "scarlet"); door_pole(R, "east", 22, 1, "azure")
@@ -314,7 +316,6 @@ def coil_works(v=0):
         for x in range(3, W - 3):
             zr = z1 if z0 == 1 else z0
             R.set(x, MY + 1, zr, "iron_bars")
-    R.flight(3, 12, "north", 1, MY, width=2) if False else None
     R.flight(1, 12, "north", 1, MY, width=2)                                           # floor -> north mezzanine (x 1-2, z 12 to 7, landing z 6?)
     for z in range(6, 7):
         for x in (1, 2): R.mix(x, MY, z, PLATE); R.air(x, MY + 1, z)
@@ -333,7 +334,7 @@ def coil_works(v=0):
                 if edge and not (x == x0 + 3 and z == (z1 if z0 == 1 else z0)):
                     for y in (MY + 1, MY + 2): R.mix(x, y, z, SCRAP) if not (y == MY + 2 and (x + z) % 3 == 0) else R.set(x, y, z, "glass_pane")
         R.set(x0 + 2, MY + 1, (z0 + z1) // 2, "spruce_slab", type="top"); R.set(x0 + 4, MY + 1, (z0 + z1) // 2, "lectern", facing="south")
-        barrel(R, x0 + 1, MY + 1, z0 + 1); R.set(x0 + 5, MY + 1, z1 - 1, "smithing_table") if False else barrel(R, x0 + 5, MY + 1, z1 - 1, True)
+        barrel(R, x0 + 1, MY + 1, z0 + 1); barrel(R, x0 + 5, MY + 1, z1 - 1, True)
     # the crane catwalk over the aisle
     for x in range(2, W - 2):
         for z in range(16, 19): R.mix(x, CY, z, PLATE)
@@ -373,9 +374,6 @@ def ore_lift(v=0):
             for z in range(2, D - 2):
                 if 8 < x < 14 and 8 < z < 14: continue
                 R.mix(x, y, z, PLATE)
-        for x in range(9, 14):
-            for z in range(9, 14):
-                if (x in (9, 13) or z in (9, 13)) and R.is_air(x, y, z) and R.is_air(x, y + 1, z): R.set(x, y + 1, z, "iron_bars") if False else None
         for (x, z) in ((8, 11), (9, 11), (13, 11), (14, 11), (11, 8), (11, 9), (11, 13), (11, 14)): R.mix(x, y, z, PLATE)
         for (x, z) in ((2, 2), (W - 3, 2), (2, D - 3), (W - 3, D - 3)): scaffold(R, x, z, y - 9 if y > 9 else 1, y - 1)
     for x in range(10, 13):
@@ -385,7 +383,6 @@ def ore_lift(v=0):
     R.flight(3, 18, "north", 1, 9, width=2)                                             # floor -> 9, up the west wall
     R.flight(5, 3, "east", 9, 18, width=2)                                              # 9 -> 18, along the north wall
     R.flight(18, 5, "south", 18, 27, width=2)                                           # 18 -> 27, down the east wall
-    R.flight(18, 18, "west", 27, 36, width=2) if False else None
     R.flight(17, 17, "west", 27, 36, width=2)                                           # 27 -> 36, along the south wall
     for y in levels:
         for x in range(2, W - 2):
@@ -448,7 +445,7 @@ def ore_pocket(v=0):
             for z in range(D):
                 if not R.is_air(x, y, z) and R.get(x, y, z) == GAL and any(R.is_air(x + a, y, z + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) and (x + y * 3 + z) % 3 == 0:
                     R.set(x, y, z, X + "galena_iron_ore" if (x + z) % 4 else "raw_iron_block")
-    R.set(4, 4, 2, "minecart") if False else R.set(4, 4, 2, "rail", shape="east_west")
+    R.set(4, 4, 2, "rail", shape="east_west")
     R.set(5, 4, 2, "rail", shape="east_west"); R.set(7, 4, 2, "chest", facing="south"); barrel(R, 9, 4, 2, True)
     for (x, z) in ((9, 9), (3, 9)): R.set(x, 2, z, POLE["scarlet" if x < 6 else "azure"][3], facing="up")
     light(R, 6, 2, 9)

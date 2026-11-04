@@ -107,7 +107,7 @@ def street_of_tombs(v=0):
                 elif x in (x0 + 1, x0 + 7): R.set(x, y, 7, "chiseled_sandstone" if y in (TY + 1, TY + 4) else "cut_sandstone")
                 elif x0 + 3 <= x <= x0 + 5 and y <= TY + 3: R.air(x, y, 7)
                 else: R.set(x, y, 7, "smooth_sandstone")
-        mural(R, [(x, 7) for x in range(x0 + 2, x0 + 7)], [(TY + 4, "obyb" "o"[:1] if False else "obybo")], "south")
+        mural(R, [(x, 7) for x in range(x0 + 2, x0 + 7)], [(TY + 4, "obybo")], "south")
         coffin(R, x0 + 3, TY, 3, "east", gold=gold, open_=not gold)
         for x in (x0, x0 + 8):
             niche(R, x, TY + 1, 4, "east" if x == x0 else "west", "bones")
@@ -128,7 +128,6 @@ def street_of_tombs(v=0):
             R.set(x, RY + 1, 25, "dark_oak_fence"); R.set(x, RY + 1, 30, "dark_oak_fence")
         for x in (xa - 1, xb + 1):
             for z in range(26, 30): R.air(x, RY + 1, z)
-    R.flight(1, 31, "north", 1, RY, width=2) if False else None
     for k in range(RY - 1):                                                              # the west stair onto the first roof: up the west wall
         for w in (1, 2):
             R.set(w, 2 + k, 32 - k, ST, facing="north")
@@ -264,9 +263,7 @@ def mortuary_temple(v=0):
         for z in range(1, D - 1):
             for y in range(2, H - 3): R.mix(x, y, z, MASS) if not (14 <= z <= 18 and y < 8) else R.air(x, y, z)
     for z in range(14, 19): R.set(2, 8, z, "cut_red_sandstone")
-    mural(R, [(4, z) for z in range(5, 12)], [(6, "obybyoo"[:7]), (5, "ccccccc")], "east") if False else None
     # the forecourt x 4-14: two colossi facing west, flanking the way
-    seated_king(R, 8, 5, 1, "west") if False else None
     seated_king(R, 9, 4, 1); seated_king(R, 9, 24, 1)
     for x in range(4, 15):
         for z in range(14, 19): R.set(x, 1, z, C + "polished_sandstone")
@@ -284,8 +281,6 @@ def mortuary_temple(v=0):
     for x in range(17, 33, 4):
         for z in (5, 10, 22, 27):
             column(R, x, z, 1 if z in (5, 27) else 1, GY_ - 1 if z in (5, 27) else H - 5)
-    R.flight(14, 2, "east", 1, GY_, width=2) if False else None
-    R.flight(5, 1, "east", 1, GY_, width=2) if False else None
     R.flight(7, 2, "east", 1, GY_, width=2)                                              # forecourt -> north gallery
     R.flight(7, 30, "east", 1, GY_, width=2)                                             # forecourt -> south gallery
     for x in range(7, 15):
@@ -299,7 +294,6 @@ def mortuary_temple(v=0):
         for z in range(5, 28):
             for y in range(2, SY): R.mix(x, y, z, MASS)
             R.mix(x, SY, z, FLOOR)
-    R.flight(29, 12, "east", 2, SY, width=9) if False else None
     for k in range(SY - 2):
         for z in range(12, 21): R.stairs(33 + k, 3 + k, z, "east", name=ST)
     for x in range(33, 36):
@@ -318,7 +312,6 @@ def mortuary_temple(v=0):
         R.set(41, SY + 1, (z0 + z1) // 2, "cut_red_sandstone"); dec.urn(R, 42, SY + 1, z0 + 1); dec.urn(R, 42, SY + 1, z1 - 1)
     for (x, z) in ((34, 11), (34, 21)): brazier(R, x, SY, z)
     for (x, z) in ((10, 16), (22, 16), (30, 16), (38, 9), (38, 24), (24, 4), (24, 28)): hang(R, x, z, 3)
-    for x in range(17, 33, 4): R.set(x, 1, 16, "air") if False else None
     R.door("west", 16, 1); R.door("north", 24, GY_); R.door("south", 24, GY_); R.door("east", 16, SY)
     for (x, y, z, w) in ((12, 2, 16, "melee"), (24, 3, 16, "melee"), (39, SY + 1, 12, "brute"), (24, GY_ + 1, 4, "ranged"), (24, GY_ + 1, 28, "ranged"),
                          (20, 2, 25, "skirmisher"), (28, 2, 7, "melee")): R.marker(x, y, z, w)
@@ -348,9 +341,6 @@ def treasure_vault(v=0):
     for z in range(6, D - 6):
         for x in (5, W - 6):
             if not 13 <= z <= 17: R.set(x, WY + 1, z, WALL)
-    for (x, z, f) in ((6, 9, "south"), (W - 7, D - 10, "north")):                       # corner stairs down into the treasury
-        R.flight(x, z, f, 1, WY, width=2) if False else None
-    R.flight(7, 6, "north", 1, WY, width=2) if False else None
     for (x, z, f) in ((6, 10, "north"), (W - 8, D - 11, "south")):
         for k in range(WY - 1):
             zz = z - k if f == "north" else z + k
@@ -368,7 +358,6 @@ def treasure_vault(v=0):
     for z in range(14, 17): R.air(5, WY + 1, z)
     for x in range(12, 19):
         for z in (12, 18): R.set(x, WY + 1, z, WALL) if x not in (12,) else None
-    R.flight(15, 19, "north", 1, WY, width=1) if False else None
     for k in range(WY - 1):                                                             # the island's own stair down to the treasury floor
         for w in (14, 15, 16):
             R.set(w, WY - k, 19 + k, ST, facing="north")
@@ -401,7 +390,6 @@ def deep_shaft(v=0):
     R = new(W, H, D, 9305, v)
     R.carve(2, 2, 2, W - 3, H - 3, D - 3)
     R.floor(2, 2, W - 3, D - 3, 1, FLOOR)
-    g1 = delve_parts.spiral(R, 2, 2, W - 3, D - 3, 1, 12, 7, 0, ST, FLOOR, MASS, rail=WALL) if False else None
     g1 = delve_parts.spiral(R, 2, 2, W - 3, D - 3, 1, 11, 10, 9, ST, FLOOR, MASS, rail=WALL)
     for x in range(4, W - 5):                                                         # a floor over the well at the first gallery, open in the middle
         for z in range(4, D - 5):
@@ -409,17 +397,12 @@ def deep_shaft(v=0):
     for x in range(7, 12):
         for z in range(7, 12):
             if x in (7, 11) or z in (7, 11): R.set(x, g1 + 1, z, "dark_oak_fence")
-    g2 = delve_parts.spiral(R, 2, 2, W - 3, D - 3, g1, 0, 0, 0, ST, FLOOR, MASS) if False else None
     for x in range(2, W - 2):
         for z in range(2, D - 2):
             for y in range(g1 + 1, g1 + 4): R.air(x, y, z) if not R.get(x, y, z).endswith(("fence", "wall")) else None
     for (x, z) in ((2, 2), (W - 3, D - 3)): pass
-    R.flight(2, 12, "north", g1, g1 + 7, width=2) if False else None
-    R.flight(3, 14, "north", g1, g1 + 8, width=2) if False else None
     # the second climb: straight flights up the west then north walls from the first gallery to the top floor
     TY = g1 + 9
-    R.flight(5, 14, "north", g1, TY, width=2) if False else None
-    R.flight(4, 15, "east", g1, g1 + 9, width=2) if False else None
     R.flight(14, 15, "north", g1, TY, width=2)                                           # x 14-15, z 15 to 7, onto the top landing
     for x in range(10, W - 2):
         for z in range(2, 7):
@@ -436,7 +419,6 @@ def deep_shaft(v=0):
                 niche(R, x, y, z, f, ("bones", "urn", "skull", "bones", "pot")[(x + y + z) % 5])
     for y in range(H - 4, 4, -1): R.set(9, y, 9, "chain", axis="y") if y > 6 else None
     R.set(9, 6, 9, "cauldron")
-    for (x, z, y) in ((4, 4, g1), (14, 14, 1), (4, 14, TY)): hang(R, x, z, 2) if False else None
     for y in (8, 18, 28): R.set(2, y, 16, "soul_lantern") if R.is_air(2, y, 16) else None
     R.door("south", 9, 1); R.door("west", 9, g1); R.door("north", 13, TY)
     return R
@@ -472,8 +454,6 @@ def catacombs(v=0):
                 for k in range(3):
                     for (x, z) in ((a + w, b + k), (b + k, a + w)):
                         if R.is_air(x, LY + 1, z): R.set(x, UY, z, "dark_oak_planks"); R.set(x, UY - 1, z, "dark_oak_slab", type="top")
-    R.flight(5, 30, "north", LY, UY, width=2) if False else None
-    R.flight(31, 20, "south", LY, UY, width=3) if False else None
     for (x, z, f) in ((13, 33, "north"), (22, 3, "south")):                             # stairs between the levels, along a lower gallery
         dz = -1 if f == "north" else 1
         for k in range(UY - LY):
@@ -545,7 +525,6 @@ def serdab(v=0):
     R.set(4, 4, 2, "smooth_sandstone"); R.set(6, 4, 2, "smooth_sandstone"); R.set(5, 8, 2, "gold_block")
     for (x, z) in ((3, 6), (7, 6)): R.set(x, 2, z, "decorated_pot", facing="north")
     R.set(8, 2, 9, "chest", facing="west"); dec.candles(R, 3, 2, 8, 2); dec.candles(R, 7, 2, 8, 3)
-    for x in (4, 5, 6): R.air(x, 4, 0) if False else None
     lamp(R, 5, H - 3, 8, 1)
     R.door("west", 9, 1); R.door("east", 9, 1)
     for (x, y, z, w) in ((3, 2, 10, "melee"), (7, 2, 10, "melee"), (3, 4, 2, "brute"), (5, 2, 10, "skirmisher")): R.marker(x, y, z, w)
@@ -609,10 +588,8 @@ def sun_court(v=0):
         for z in (7, S - 8): R.air(x, GY_ + 1, z)
     for x in range(8, S - 8, 6):
         for z in (8, S - 9): column(R, x, z, 1, GY_ - 1)
-    R.flight(9, 16, "north", 1, GY_, width=3) if False else None
     R.flight(11, 15, "north", 1, GY_, width=3)                                         # onto the north gallery, between two columns
     R.flight(65, S - 16, "south", 1, GY_, width=3)                                      # onto the south gallery
-    for x in range(8, 11): R.air(x, GY_ + 1, 8) if False else None
     for k in range(0, 200, 7):                                                          # stars on the vault
         x, z = 4 + (k * 13) % (S - 8), 4 + (k * 29) % (S - 8)
         y = top_air(R, x, z) + 1

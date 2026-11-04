@@ -195,7 +195,7 @@ def research_atrium(v=0):
             for z in range(z0, z1 + 1):
                 if (x + z) % 5: R.air(x, y, z)
         for (x, z) in ((x0 + 1, z0 + 2), (x0 + 3, z1 - 1), (x1 - 1, z0 + 1)): R.set(x, y - 7, z, SCRAP); R.set(x, y - 6, z, "cracked_stone_bricks")
-    R.flight(10, 13, "north", 1, 9, width=2, name="smooth_stone_slab" if False else "stone_brick_stairs")       # the west stair, 1 -> 9
+    R.flight(10, 13, "north", 1, 9, width=2, name="stone_brick_stairs")       # the west stair, 1 -> 9
     R.flight(44, 7, "south", 9, 17, width=2, name="stone_brick_stairs")                 # the east stair, 9 -> 17
     for (lx0, lx1, kinds) in ((X0, 21, ("chem", "office", "store")), (21, 33, ("sample", "chem", "sample")), (33, X1, ("store", "sample", "office"))):
         for (y, k) in zip(S[:3], kinds): lab_props(R, lx0 + 1, lx1 - 1, Z0 + 1, Z1 - 1, y, k)
@@ -213,8 +213,6 @@ def research_atrium(v=0):
     for x in range(1, X0 - 2):                                                           # and the upper one west to the west door
         for z in (21, 22, 23): R.mix(x, 17, z, DECK); R.air(x, 18, z); R.air(x, 19, z)
     scaf(R, X0 - 3, 22, floor_y(R, X0 - 3, 22) or 1, 9)                                  # the west climb, floor -> 9
-    scaf(R, X1 + 3, 24, floor_y(R, X1 + 3, 24) or 1, 9) if False else None
-    scaf(R, X1 + 2, 24, 9, 17) if False else None
     for y in range(10, 18): R.set(X1 + 3, y, 22, SCAF, bottom="false")                   # the east climb, 9 -> 17
     for y in (18, 19): R.air(X1 + 3, y, 22)
     R.mix(X1 + 3, 17, 21, DECK); R.mix(X1 + 3, 17, 23, DECK)
@@ -265,7 +263,6 @@ def containment_vault(v=0):
     for k in range(8):
         a = math.radians(45 * k + 22.5)
         BG.post_down(R, round(M + 16.5 * math.cos(a)), OY - 2, round(M + 16.5 * math.sin(a)), CIN)
-    R.flight(5, 30, "north", 1, OY, width=2, name=CINS) if False else None
     for k in range(OY - 1):                                                          # the cinder stair: up the west wall, against the ring's foot
         for w in (2, 3):
             z = 29 - k
@@ -287,7 +284,6 @@ def containment_vault(v=0):
                     R.set(x, y, z, CIN if y in (2, 12) else "tinted_glass")
             elif d < 5:
                 R.set(x, 1, z, X + "unrefined_waste" if (x + z) % 3 else ACID)
-    for y in range(13, H - 3): R.set(M, y, M, "chain", axis="y") if False else None
     for (x, z) in ((M, M), (M - 2, M + 1), (M + 1, M - 2)): R.set(x, 2, z, X + "block_of_uranium") if (x, z) == (M, M) else R.set(x, 2, z, X + "uranium_rod")
     stain(R, [(M, M + 9, 3), (M - 4, M + 12, 2), (M + 5, M + 11, 2)], rng)
     # the cleanup rigs: scaffold frames up the cylinder's east and west faces, a deck across its top
@@ -327,7 +323,6 @@ def toxic_reservoir(v=0):
                lambda x, z, h: 22)
     for x in range(10, 41):                                                          # the north ledge's face
         for y in range(2, 8): R.set(x, y, 7, ROCK) if R.is_air(x, y, 7) else None
-    R.flight(41, 13, "north", 1, 8, width=3) if False else None
     R.flight(9, 15, "north", 1, 8, width=2)                                           # up onto the ledge from the west shore
     for z in range(7, 9):
         for x in (9, 10): R.set(x, 8, z, ROCK); R.air(x, 9, z); R.air(x, 10, z)
@@ -344,16 +339,15 @@ def toxic_reservoir(v=0):
                 for y in (CY + 1, CY + 2, CY + 3): R.set(x, y, z, CIN if y < CY + 3 else "glass_pane" if (x + z) % 2 else CIN)
             R.set(x, CY + 4, z, SCRAP if edge else PLATE)
     bench(R, 23, 23, 27, CY, [(24, X + "copper_valve", {}), (26, X + "hologram_projector", {})])
-    for (x, z) in ((23, 19), (27, 19)): R.set(x, CY + 1, z, X + "nuclear_furnace_component") if False else R.set(x, CY + 1, z, X + "metal_barrel", facing="up")
+    for (x, z) in ((23, 19), (27, 19)): R.set(x, CY + 1, z, X + "metal_barrel", facing="up")
     for (x, z) in ((25, 17), (25, 25)):
         pipe(R, x, z, 2, CY - 1)
     # three catwalks to it: west, north, east (east broken)
     walk(R, 2, 20, 20, 22, CY, legs=5)
     walk(R, 24, 7, 26, 16, CY, legs=4)
     walk(R, 30, 20, 49, 22, CY, legs=5, broken=[(x, z) for x in (37, 38) for z in (20, 21, 22)])
-    scaf(R, 2, 23, 1, CY) if False else None
     for y in range(2, CY + 1): R.set(1, y, 23, SCAF, bottom="false")
-    R.air(1, CY + 1, 23); R.air(1, CY + 2, 23); R.mix(1, CY, 22, DECK) if False else None
+    R.air(1, CY + 1, 23); R.air(1, CY + 2, 23)
     for y in range(2, CY + 1): R.set(46, y, 23, SCAF, bottom="false")
     R.air(46, CY + 1, 23); R.air(46, CY + 2, 23)
     # the observation station on the ledge
@@ -368,7 +362,7 @@ def toxic_reservoir(v=0):
     drums(R, [(4, 36), (5, 36), (4, 37), (45, 37), (46, 36)], 3)
     for (x, z) in ((15, 15), (35, 28), (25, 32), (40, 12)): drip(R, x, z, 3)
     siren(R, 25, CY + 3, 21, "down")
-    R.door("south", 25, 1) if False else R.door("south", 8, 2)
+    R.door("south", 8, 2)
     R.door("west", 33, 2); R.door("north", 25, CY)
     for (x, y, z, w) in ((25, CY + 1, 21, "brute"), (10, CY + 1, 21, "melee"), (40, CY + 1, 21, "melee"), (34, 9, 3, "ranged"), (16, 9, 3, "ranged"),
                          (6, 3, 34, "skirmisher"), (44, 3, 34, "melee")): R.marker(x, y, z, w)
@@ -415,13 +409,10 @@ def processing_plant(v=0):
         for z in (3, 33): BG.post_down(R, x, L2 - 1, z, (SCAF, {"bottom": "false"}))
     for z in range(6, 31, 6): BG.post_down(R, 41, L2 - 1, z, (SCAF, {"bottom": "false"}))
     for (x, z) in ((5, 14), (33, 22)): scaf(R, x, z, 1, L1)                          # climbs: floor -> lower; lower -> upper
-    for (x, z) in ((40, 14), (8, 30)): scaf(R, x, z, L1, L2) if False else None
-    for y in range(L1 + 1, L2 + 1): R.set(40, y, 22, SCAF, bottom="false"); R.set(8, y, 22, SCAF, bottom="false") if False else None
+    for y in range(L1 + 1, L2 + 1): R.set(40, y, 22, SCAF, bottom="false")
     for y in (L2 + 1, L2 + 2): R.air(40, y, 22)
     for y in range(2, L1 + 1): R.set(42, y, 18, SCAF, bottom="false")
     R.air(42, L1 + 1, 18); R.air(42, L1 + 2, 18); R.mix(42, L1, 17, DECK)
-    for x in (12, 24):                                                               # pipes from the catwalks into the vats
-        for z in (9, 27): pipe(R, x - 3, z, 3, L1 - 1) if False else None
     for (x, z) in ((8, 9), (20, 9), (32, 9), (8, 27), (20, 27), (32, 27)): pipe(R, x, z, 3, L1 + 3)
     # the control room at the east end, over the floor
     for x in range(42, W - 1):
@@ -440,8 +431,7 @@ def processing_plant(v=0):
         for z in range(17, 20): R.mix(x, L2, z, DECK); R.air(x, L2 + 1, z); R.air(x, L2 + 2, z)
     stain(R, [(12, 20, 2), (34, 13, 2), (22, 32, 2)], rng)
     for (x, z) in ((10, 12), (22, 30), (34, 20)): siren(R, x, H - 4, z)
-    R.door("west", 18, 1); R.door("east", 30, 1); R.door("north", 13, L1) if False else R.door("north", 25, L2)
-    R.door("south", 13, L1) if False else None
+    R.door("west", 18, 1); R.door("east", 30, 1); R.door("north", 25, L2)
     for (x, y, z, w) in ((10, 2, 18, "melee"), (30, 2, 18, "melee"), (20, L1 + 1, 18, "ranged"), (36, L1 + 1, 19, "skirmisher"), (20, L2 + 1, 4, "ranged"),
                          (40, L2 + 1, 28, "ranged"), (45, L2 + 1, 18, "brute")): R.marker(x, y, z, w)
     return R
@@ -584,7 +574,7 @@ def deep_bunker(v=0):
     d = rooms["dorm"]
     for x in range(d[0] + 1, d[2], 3):
         for z in (d[1] + 1, d[3] - 1):
-            R.set(x, 2, z, "white_carpet"); R.set(x, 3, z, "spruce_slab", type="bottom") if False else None
+            R.set(x, 2, z, "white_carpet")
             R.set(x, 4, z, "spruce_slab", type="bottom")
             for y in (2, 3, 4): R.set(x - 1, y, z, "iron_bars") if x - 1 > d[0] else None
     m = rooms["mess"]
@@ -606,7 +596,6 @@ def deep_bunker(v=0):
     R.floor(20, 22, 28, 29, 6, [("smooth_stone", 1)])
     bench(R, 21, 28, 27, 6, [(22, X + "hologram_projector", {}), (24, "lectern", {"facing": "north"}), (26, X + "nuclear_siren", {})])
     R.set(27, 7, 23, "chest", facing="west"); R.set(21, 7, 23, X + "metal_barrel", facing="up")
-    for y in range(6, 8): R.air(19, y, 21) if False else None
     for x in range(14, 20):                                                           # the vent: a crawl one high from over the generator
         R.air(x, 6, 25); R.set(x, 5, 25, X + "scrap_metal_plate"); R.set(x, 7, 25, X + "scrap_metal_plate")
     BG.ladder(R, 14, 24, 1, 5, "south", back=CIN)
@@ -639,7 +628,6 @@ def observation_post(v=0):
                 if edge and not (x == 8 and z == 1 and y < PY + 3): R.set(x, y, z, CIN)
                 elif z == 5 and y == PY + 2 and not edge: R.set(x, y, z, "glass_pane")
             R.set(x, PY + 4, z, CINSL, type="bottom")
-    bench(R, 6, 4, 10, PY, [(7, X + "spelunkery_table", {}), (9, "lectern", {"facing": "south"})]) if False else None
     R.set(7, PY + 1, 2, X + "hologram_projector"); R.set(9, PY + 1, 2, "chest", facing="south"); R.set(10, PY + 1, 3, "barrel", facing="up")
     scaf(R, 13, 3, 1, PY)
     R.mix(12, PY, 3, DECK)
@@ -664,7 +652,7 @@ def sample_store(v=0):
     for z in (2, 4, 7, 8): R.set(1, 3, z, X + "metal_barrel", facing="up"); R.set(1, 4, z, X + "uranium_rod") if z % 2 else None
     R.set(2, 3, 9, "chest", facing="north"); R.set(8, 2, 8, X + "waste_drum", facing="up"); R.set(8, 1, 7, X + "unrefined_waste")
     siren(R, 5, H - 3, 5)
-    R.door("west", 7, 1) if False else R.door("north", 7, 1)
+    R.door("north", 7, 1)
     R.door("south", 7, 1)
     for (x, y, z, w) in ((7, 2, 5, "melee"), (3, 3, 3, "ranged"), (6, 2, 8, "melee"), (3, 3, 7, "skirmisher")): R.marker(x, y, z, w)
     return R

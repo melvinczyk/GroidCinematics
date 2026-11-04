@@ -1,6 +1,6 @@
 # Delve theme expansion (November 2026): Frozen, Stone Labyrinth, Tomb, Magnetic, Toxic
 
-Five sets audited and expanded together: 74 new rooms, about half of them 40 to 55 across, a second boss arena for each set, and ports from the
+Five sets audited and expanded together: 65 new rooms, about half of them 40 to 55 across, a second boss arena for each set, and ports from the
 reference mods. Every room passes the walk check (`delve_kit.check`: every doorway reached, 85% of the floor or more, no climb by a jump, two or
 more levels); none was played in game yet. Read with [`../DELVE_ROOMS.md`](../DELVE_ROOMS.md) (how a room is built) and each set's own doc.
 
@@ -59,7 +59,7 @@ variant).
 | frost_colonnade | 48x48x48 | combat, ambush | port: `large_ice_room10` (a forest of tall pillars) |
 | glacial_gorge | 48x43x48 | combat | port: `large_ice_room6` (a gorge spanned by a frozen aqueduct) |
 | ice_vaults | 30x23x30 | combat, ambush | port: `medium_ice_room2` (eight ways in) |
-| frost_galleries, long_ice_hall, ice_cascade | 31x23x26, 23x23x45, 23x20x31 | combat | ports: `medium_ice_room8`, `large_ice_room14`, `large_ice_room5` |
+| long_ice_hall | 23x23x45 | combat | port: `large_ice_room14` |
 
 Ports' remap: stone brick takes frosted brick through it, lights go soul, water freezes, powder snow (an unmarked fall) becomes packed snow.
 
@@ -76,7 +76,7 @@ Ports' remap: stone brick takes frosted brick through it, lights go soul, water 
 | sealed_archive | 13x11x13 | treasure, boon | a walled-up reading room with a gallery of shelves |
 | warders_post | 15x10x13 | rest, curse | a guardroom with a watch step |
 | boss_arena_b | 73x30x73 | boss (variant) | the Labyrinth's Heart: three rings of broken maze wall round a dais, gaps never aligned, corner towers |
-| overgrown_court, sunken_hall, root_vault, deep_well, moss_terraces, long_gallery, drowned_cloister | 33-48 across (deep_well 48^3), long_gallery 25x33 | combat (some elite, ambush) | ports: Epic Structures' mossy dungeon `rooms/room1, 17, 11, 19, 12`, `medium_plains_room1, 11`; tuff to stone, copper to chiseled brick |
+| overgrown_court, deep_well, long_gallery, drowned_cloister | 33x31x33, 48x48x48, 25x10x33, 41x8x41 | combat (some ambush) | ports: Epic Structures' mossy dungeon `rooms/room1, 19`, `medium_plains_room1, 11`; tuff to stone, copper to chiseled brick |
 
 ### Cursed Tomb (`tomb/delve`)
 
@@ -91,8 +91,8 @@ Ports' remap: stone brick takes frosted brick through it, lights go soul, water 
 | priests_quarters | 15x10x15 | rest, boon | mats, a scroll loft, a mud-brick hearth |
 | serdab | 11x10x13 | treasure, curse | the statue chamber: the king seated on a dais, offerings |
 | boss_arena_b | 75x30x75 | boss (variant) | the Sun Court: the solar barque on a cradle over a dry channel, obelisks, galleries, a starred vault |
-| sunken_courts, buried_halls, sand_labyrinth | 48x48x48 | combat (elite, ambush) | ports: Epic Structures' sand dungeon `large_sand_room1, 25, 4` |
-| sand_ziggurat, desert_well, vaulted_crossing, pillared_gallery, narrow_stair | 31x30x31, 21x48x21, 23x18x22, 17x11x35, 12x15x30 | combat | ports: `large_sand_room20, 5, 21`, `medium_sand_room1`, `large_sand_room14`; trees and grass gone, logs to cut sandstone, soul light |
+| sunken_courts, buried_halls | 48x48x48 | combat (elite) | ports: Epic Structures' sand dungeon `large_sand_room1, 25` |
+| sand_ziggurat, desert_well, pillared_gallery, narrow_stair | 31x30x31, 21x48x21, 17x11x35, 12x15x30 | combat | ports: `large_sand_room20, 5`, `medium_sand_room1`, `large_sand_room14`; trees and grass gone, logs to cut sandstone, soul light |
 
 ### Magnetic Caves (`magnetic/delve`)
 
@@ -122,7 +122,7 @@ Ports' remap: stone brick takes frosted brick through it, lights go soul, water 
 | observation_post | 17x14x15 | combat, treasure | a glass-fronted booth on scaffold stilts over a waste pit |
 | sample_store | 11x9x11 | treasure, curse | racks of barrels and rods, a leaking drum |
 | boss_arena_b | 77x34x77 | boss (variant) | the Reactor Hall: the torn reactor in an acid trench, eight scaffold towers and a catwalk ring 12 up, cooling pipes, cinder barricades |
-| isolation_pit, split_ward, infirmary, cell_wing, pit_crossing | 17-34 across, 18 high | combat | ports: WDA `plague_asylum` wards; stone to radrock and cinder, timber to rusted plate and scaffold, lamps dark, water acid, every room fouled |
+| split_ward, infirmary, cell_wing | 17-19 across | combat | ports: WDA `plague_asylum_room_1_double`, `_2_double`, `_3_cells`; stone to radrock and cinder, timber to rusted plate and scaffold, lamps dark, water acid, every room fouled |
 | shaft_junction, shaft_bend | 31x32x31 | combat | ports: WDA `mining_system_triple_0`, `_turn_0` (a second doorway added) |
 
 The set's rules hold: no lanterns, no radon lamps, no hazmat stripes. The one light added is Alex's Caves' siren light, a few to a room, as
@@ -138,6 +138,14 @@ Used with the user's permission (2026-11-04); the jars are in `Instances/Test mo
 - **Alex's Caves 2.0.2**: `magnetic_ruins_*`, `toxic_ruins_*` stamped whole into the big caverns.
 - Looked at and not used: Dungeons Enhanced (its rooms have no connectors and read as solid to the walk), Easy Dungeons (3 pieces),
   Trials (used by the Copper Works already), dungeons2 and Lost Architects (rooms too small or too dense for these sets).
+
+## Overlap with 0.166.0's ported rooms
+
+The same week another branch (0.166.0, `tools/make_ported_rooms.py`) ported 20 rooms from the same libraries. Ports here that used the same
+source piece were dropped so no layout is in two rooms: Epic `medium_ice_room8` and `large_ice_room5` (Frozen's Glacier Ruin and Ice Stair Hall),
+`large_sand_room4` and `21` (Tomb's Dig Cavern and Sand Gallery), mossy `room12` (Labyrinth's Broken Stair Hall), mossy `room17` and `room11`,
+WDA `plague_asylum_room_4_pit` and `corridor_4_crossing_pit` (all four in Asterion). The magnetic Foundry Crossing is WDA's
+`foundry_corridor_crossing_2`, a piece the Copper Works did not take.
 
 ## Fixed in older rooms
 

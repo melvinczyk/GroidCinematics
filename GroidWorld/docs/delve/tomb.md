@@ -115,7 +115,7 @@ Great Hypogeum (35x16x31, a big fight: four rows of piers, a stepped pit with a 
 Scribes' Archive (19x11x25: reading hall, stacks, loft, scriptorium dais), Spear Gauntlet (trap: pulsed spike plates and dart eyes, ledges as the way round)
 and Offering Hall (21x11x19, a rest: a lotus pool, side chapels). Each has a `_b` variant.
 
-## Expansion (0.166.0), `tools/make_tomb_expanse.py`
+## Expansion (0.168.0), `tools/make_tomb_expanse.py`
 
 Large rooms, landmarks, ports from the reference mods and a second boss arena (`boss_arena_b`, a variant of the boss room): the audit, the roster and the
 ports are in [EXPANSION.md](EXPANSION.md).

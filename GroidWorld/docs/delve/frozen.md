@@ -100,7 +100,7 @@ Torture Chamber (trap: a spiked trench round a dais, four bridges), Gallows Cour
 Frozen Lake (33x15x29, a big fight: a lake of slick ice, three islands, a half-sunk longship, a watchers' hut) and Watch Stair (13x32x13, vertical:
 a spiral stair round a bell). Each has a `_b` variant.
 
-## Expansion (0.166.0), `tools/make_frozen_expanse.py`
+## Expansion (0.168.0), `tools/make_frozen_expanse.py`
 
 Large rooms, landmarks, ports from the reference mods and a second boss arena (`boss_arena_b`, a variant of the boss room): the audit, the roster and the
 ports are in [EXPANSION.md](EXPANSION.md).
