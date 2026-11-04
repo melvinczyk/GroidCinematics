@@ -210,6 +210,15 @@
    "icon": "alexscaves:waste_drum"
   },
   {
+   "id": "theme_sanctum",
+   "name": "Clear Soul Sanctum",
+   "desc": "Clear Soul Sanctum",
+   "stat": "clears.theme.sanctum",
+   "at": 1,
+   "echoes": 25,
+   "icon": "netherexp:soul_slate_bricks"
+  },
+  {
    "id": "theme_tomb",
    "name": "Clear Cursed Tomb",
    "desc": "Clear Cursed Tomb",

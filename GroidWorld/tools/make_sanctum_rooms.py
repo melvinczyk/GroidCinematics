@@ -3,7 +3,7 @@ the arenas, the crypt, the brazier rooms, the church) and new rooms spliced from
 together again into rooms the mod does not have, in the mod's own language.
 
     python tools/make_sanctum_rooms.py [room ...] [--draft DIR] [--keep-going]      (from GroidWorld/; needs DELVE_REFS, the reference extract, with
-    Nether Expansion's data under jne/ and the other mods' under wda/, de/)
+    Nether Expansion's data under jne/ and the other mods' under wda/, de/, epic/, d2/)
 """
 import argparse, os, sys, zlib
 
@@ -65,9 +65,8 @@ def door_in(R, face, along, y, most=16):
 FOUR = [("north", 19, 1), ("south", 19, 1), ("west", 19, 1), ("east", 19, 1)]
 # name: path, y0/y1 (the box's heights), doors ((face, along, floor y) in the box's frame; None: the mod's own connectors), main (the start room's way on)
 PORTS = {
-    # the guardian: the mod's arena with its three gates (45 wide), the bland floor and the pyramid floor
+    # the guardian: the mod's arena with its three gates (45 wide) and its bland floor (one floor: the pyramid floors are combat rooms, not arenas)
     "sanctum_arena": dict(path=SAN_ + "arena/bland_normal.nbt", outside=True),
-    "sanctum_arena_b": dict(path=SAN_ + "arena/pyramid_normal.nbt", outside=True),
     "bland_court": dict(path=SAN_ + "arena/bland_adventure.nbt", outside=True, doors=FOUR),
     "bland_court_b": dict(path=SAN_ + "arena/bland_apocalypse.nbt", outside=True, doors=FOUR),
     "pyramid_court": dict(path=SAN_ + "arena/pyramid_adventure.nbt", outside=True, doors=FOUR),
@@ -133,7 +132,7 @@ def cap_burning(R):
             if R.is_air(x, yy, z): R.set(x, yy, z, BRICK)
 
 
-def force_steps(R, rounds=12):
+def force_steps(R, rounds=48):
     """The mod's low rims and benches (a block over the floor, reached by a jump): their blocks become bottom slabs, a half step up, the same line."""
     for _ in range(rounds):
         inner, seen, _, _, w = R.walk()
@@ -167,14 +166,24 @@ def ported(name):
         R.door(sp["main"], d[1], d[2], main=True)
     if sp.get("fix"): sp["fix"](R)
     force_steps(R)
+    DP.fix_hops(R, rounds=16, stairs=TSTAIR)                                                     # the pyramid floors' diagonal rims: a stair where a slab will not do
     DP.finish(R, name)
     return R
 
 # ---- the streets' roofs: the mod's players reached them by jumping; here an open stair climbs the street wall -----------------------------------
 def cross_stairs(R):
+    """A flight up the wall of each of the crossroads' four roof blocks (the mod's roofs are four separate blocks)."""
     R.flight(6, 8, "north", 1, 9, width=2, name=TSTAIR)
     R.flight(14, 12, "south", 1, 9, width=2, name=TSTAIR)
+    R.flight(14, 8, "north", 1, 9, width=2, name=TSTAIR)
+    R.flight(6, 12, "south", 1, 9, width=2, name=TSTAIR)
     bridge(R, 8, 3, 12, 5, 9); bridge(R, 8, 15, 12, 17, 9)
+
+
+def cross_stairs_at(R, x0, z0):
+    """cross_stairs for a crossroads spliced at (x0, z0): its four flights, no bridges (the block's own bridges join them)."""
+    for x, z, f in ((6, 8, "north"), (14, 12, "south"), (14, 8, "north"), (6, 12, "south")):
+        R.flight(x0 + x, z0 + z, f, 1, 9, width=2, name=TSTAIR)
 
 
 def straight_stairs(R, z0=0):
@@ -299,8 +308,9 @@ def quarter(v=0):
             if x in (0, 40) or z in (0, 40):
                 for y in range(R.sy):
                     if R.is_air(x, y, z): R.set(x, y, z, BRICK)
-    R.flight(6, 8, "north", 1, 9, width=2, name=TSTAIR)
-    R.flight(34, 32, "south", 1, 9, width=2, name=TSTAIR)
+    for k in (0, 20):                                                                              # each crossroads' four roofs: a flight to each
+        for j in (0, 20):
+            cross_stairs_at(R, k, j)
     for x0, z0, x1, z1 in ((8, 3, 12, 5), (28, 3, 32, 5), (8, 35, 12, 37), (28, 35, 32, 37), (3, 8, 5, 12), (3, 28, 5, 32), (35, 8, 37, 12), (35, 28, 37, 32),
                            (8, 19, 12, 21), (28, 19, 32, 21), (19, 8, 21, 12), (19, 28, 21, 32)):
         bridge(R, x0, z0, x1, z1, 9)
@@ -522,77 +532,356 @@ def anchor_shrine(v=0):
     return R
 
 
-def treacherous_ring(v=0):
-    """The boss room: the mod's arena grown to 75 across. A floor round a pyramid over a burning moat, a walk 12 up behind the pillars, its burning ceiling over the middle."""
-    import make_boss_arenas as BA
-    S, M, H = 75, 37, 31
+# ---- the big rooms, drawn for their fights: two boss arenas 105 across, three miniboss arenas 51-63 across, a reliquary --------------------------
+import math
+import make_boss_arenas as BA
+
+BOSS_S, BOSS_H = 105, 44                                                                          # both boss arenas: one box, one doorway (south, floor y1)
+GARGOYLE = SAN_ + "other/ghoul_gargoyle_statue.nbt"
+
+
+def cflight(R, cx, cz, facing, y0, y1, width=5, name=TSTAIR):
+    """A flight {width} wide centred on (cx, cz) across its run, starting there and climbing {facing} from floor y0 to floor y1."""
+    dx, dz = FACES[facing]
+    rx, rz = -dz, dx
+    return R.flight(cx - rx * (width // 2), cz - rz * (width // 2), facing, y0, y1, width=width, name=name)
+
+
+def outward(x, z, cx, cz):
+    dx, dz = x - cx, z - cz
+    return ("east" if dx > 0 else "west") if abs(dx) >= abs(dz) else ("south" if dz > 0 else "north")
+
+
+def turn(M, x, z, k):
+    """(x, z) turned k quarters clockwise round (M, M)."""
+    for _ in range(k % 4): x, z = M - (z - M), M + (x - M)
+    return x, z
+
+
+def turn_face(f, k):
+    order = ["north", "east", "south", "west"]
+    return order[(order.index(f) + k) % 4]
+
+
+def turn_box(M, x0, z0, x1, z1, k):
+    a, b = turn(M, x0, z0, k), turn(M, x1, z1, k)
+    return min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1])
+
+
+def lancets(R, cells, y0, y1):
+    for x, z in cells:
+        for y in range(y0, y1 + 1): R.set(x, y, z, GLASS)
+
+
+# The arenas (boss and miniboss) follow Archaion's final room (structures/archaion/ancient_keep/arena): one wide floor with nothing standing on it and no way
+# up to another level; an inlaid floor (a cross, nested frames, lights set flush); the grandeur in the walls (a buttress every few blocks, a low dado at
+# their foot, lit niches, tall lancets), chains and lanterns hung from a high ceiling, a great gate where you come in and a throne at the far end.
+LIT_GLASS = (GLASS, {"lit": "true"})
+
+
+def inlay_light(R, x, y, z):
+    R.set(x, y, z, LIT_GLASS[0], **LIT_GLASS[1])
+
+
+def relief_square(R, x0, z0, x1, z1, y0, y1, every=8, skip=()):
+    """The walls round the open floor x0..x1, z0..z1 (floor block y0-1): a buttress of brick pillar every {every}, standing out one block, capped and
+    corbelled at {y1}; a dado of tile wall at their foot between them; a soul lantern in a niche and a soul glass lancet between each pair.
+    {skip}: (face, along) of doorways, kept clear for three either side."""
+    sides = (("north", [(x, z0) for x in range(x0, x1 + 1)], (0, -1)), ("south", [(x, z1) for x in range(x0, x1 + 1)], (0, 1)),
+             ("west", [(x0, z) for z in range(z0, z1 + 1)], (-1, 0)), ("east", [(x1, z) for z in range(z0, z1 + 1)], (1, 0)))
+    for face, cells, (ox, oz) in sides:
+        for i, (x, z) in enumerate(cells):
+            along = x if face in ("north", "south") else z
+            if any(f == face and abs(along - a) <= 3 for f, a in skip): continue
+            if R.is_air(x + ox, y0, z + oz): continue                                            # no wall here (a crossing opens on another arm)
+            k = i % every
+            if k == 0 and 0 < i < len(cells) - 1:
+                R.column(x, z, y0, y1, PILLAR)
+                R.set(x, y1 + 1, z, CHISEL)
+                if R.inside(x - ox, y1 + 2, z - oz) and R.is_air(x - ox, y1 + 2, z - oz):                          # a corbel over it
+                    R.set(x - ox, y1 + 2, z - oz, BSTAIR, facing={"north": "south", "south": "north", "west": "east", "east": "west"}[face], half="top")
+            elif k == every // 2:
+                R.set(x + ox, y0 + 3, z + oz, "soul_lantern", hanging="false")                    # the niche: the wall cut back, a lantern in it
+                for y in range(y0 + 8, y1 - 2): R.set(x + ox, y, z + oz, GLASS)
+            else:
+                R.set(x, y0, z, TWALL)
+
+
+def relief_round(R, M, r, y0, y1, step=12, skip=()):
+    """The same for a round wall of radius {r} (the last floor ring): buttresses every {step} degrees, dado, niches and lancets between."""
+    for a10 in range(0, 3600, 5):
+        a = a10 / 10
+        if any(abs(((a - s + 180) % 360) - 180) < 6 for s in skip): continue
+        x, z = round(M + r * math.cos(math.radians(a))), round(M + r * math.sin(math.radians(a)))
+        wx, wz = round(M + (r + 1.5) * math.cos(math.radians(a))), round(M + (r + 1.5) * math.sin(math.radians(a)))
+        k = a % step
+        if k < 0.5:
+            R.column(x, z, y0, y1, PILLAR); R.set(x, y1 + 1, z, CHISEL)
+        elif abs(k - step / 2) < 0.5:
+            R.set(wx, y0 + 3, wz, "soul_lantern", hanging="false")
+            for y in range(y0 + 8, y1 - 2): R.set(wx, y, wz, GLASS)
+        elif R.is_air(x, y0, z): R.set(x, y0, z, TWALL)
+
+
+def inlay_square(R, x0, z0, x1, z1, y, frames=(6, 12, 18)):
+    """The floor of Archaion's arena in soul slate: tile, a cross of chiseled tile three wide, nested square frames round the middle, lit glass flush where they cross."""
+    mx, mz = (x0 + x1) // 2, (z0 + z1) // 2
+    R.floor(x0, z0, x1, z1, y, TILE)
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            if abs(x - mx) <= 1 or abs(z - mz) <= 1: R.set(x, y, z, CHISEL)
+            if max(abs(x - mx), abs(z - mz)) in frames: R.set(x, y, z, PALE)
+    for d in frames:
+        for sx in (-1, 0, 1):
+            for sz in (-1, 0, 1):
+                if (sx, sz) != (0, 0): inlay_light(R, mx + sx * d, y, mz + sz * d)
+    inlay_light(R, mx, y, mz)
+
+
+def inlay_round(R, M, r, y, rings=(8, 16, 24, 32, 40)):
+    """A round floor: tile, rings of pale slate, eight spokes of chiseled tile, lit glass where a spoke crosses a ring."""
+    for x in range(R.sx):
+        for z in range(R.sz):
+            d = BA.dist(x, z, M, M)
+            if d > r: continue
+            R.set(x, y, z, TILE)
+            if any(abs(d - q) < 0.6 for q in rings if q <= r): R.set(x, y, z, PALE)
+            a = math.degrees(math.atan2(z - M, x - M)) % 45
+            if d > 3 and min(a, 45 - a) * math.pi / 180 * d < 1.0: R.set(x, y, z, CHISEL)
+    for q in rings:
+        if q > r: continue
+        for k in range(8):
+            inlay_light(R, round(M + q * math.cos(math.radians(k * 45))), y, round(M + q * math.sin(math.radians(k * 45))))
+    inlay_light(R, M, y, M)
+
+
+def gate(R, face, along, y, h=9, half=4):
+    """The great gate inside a doorway: pillars {h} high either side, a lintel of chiseled tile, a portcullis of netherite grate hung over the way in."""
+    ox, oz = 0, 0                                                                                 # on the floor's edge row, inside the doorway
+    x, z = {"north": (along, 2), "south": (along, R.sz - 3), "west": (2, along), "east": (R.sx - 3, along)}[face]
+    sx, sz = (1, 0) if face in ("north", "south") else (0, 1)
+    for s in (-half, half):
+        for yy in range(y + 1, y + h + 1): R.set(x + sx * s + ox, yy, z + sz * s + oz, PILLAR[0], **PILLAR[1])
+    for s in range(-half, half + 1):
+        R.set(x + sx * s + ox, y + h + 1, z + sz * s + oz, CHISEL)
+        for yy in range(y + 5, y + h + 1):
+            if abs(s) < half: R.set(x + sx * s + ox, yy, z + sz * s + oz, RUST)
+
+
+def throne(R, x, y, z, facing):
+    """The boss's seat against the far wall: a stair seat on a chiseled plinth set into the floor's line (no step up), skull candles either side, a lancet over it."""
+    R.set(x, y, z, TSTAIR, facing=facing, half="bottom")
+    ox, oz = FACES[facing]
+    sx, sz = abs(oz), abs(ox)
+    for s in (-1, 1):
+        R.set(x + sx * s, y, z + sz * s, CHISEL)
+        R.set(x + sx * s, y + 1, z + sz * s, X + "soul_skeleton_skull_candle")
+        R.column(x + sx * 2 * s, z + sz * 2 * s, y, y + 6, PILLAR)
+    R.set(x, y + 1, z, "air")
+
+
+def ceiling(R, spots, top, length):
+    for x, z in spots: R.hang(x, top, z, length)
+
+
+def boss_ring(v=0):
+    """The Treacherous Ring: the Sanctum's last room, round, 105 across and 44 high, one floor 100 across. Its floor is the mod's burning arena laid flat: rings of
+    pale slate and eight spokes inlaid, lit glass where they cross, and a ring of soul magma burning with soul fire (four ways across it) round the sigil in the
+    middle. Sixteen pillars stand off the wall carrying the vault, a buttress, dado, niche and lancet in every bay; three of the mod's great gargoyles watch from
+    the wall; the great gate at the south; the throne at the north. Over the middle the mod's burning ceiling, soul magma seen through grate; chains and lanterns."""
+    S, H, M = BOSS_S, BOSS_H, BOSS_S // 2
     R = new("boss_arena", S, H, S)
-    BA.cyl(R, M, M, 34, 2, 25)
-    BA.disc(R, M, M, 0, 34, 1, TILE)
-    BA.disc(R, M, M, 24, 25, 1, CHISEL)
-    # the moat and the four causeways
+    BA.cyl(R, M, M, 50, 2, 37)
+    inlay_round(R, M, 50, 1)
     for x in range(S):
         for z in range(S):
             d = BA.dist(x, z, M, M)
-            if 11 <= d <= 15 and min(abs(x - M), abs(z - M)) > 2:
-                R.air(x, 1, z); R.set(x, 0, z, MAGMA)
-                if (x + z) % 4 == 0: R.set(x, 1, z, "soul_fire")
-    # the pyramid: three tiers, a flight up each side
-    for tier, half in enumerate((9, 6, 3)):
-        y = 2 + tier * 2
-        R.fill(M - half, 2, M - half, M + half, y + 1, M + half, BRICK)
-        R.floor(M - half, M - half, M + half, M + half, y + 1, CHISEL if tier == 2 else TILE)
-    for f, (dx, dz) in (("north", (0, 1)), ("south", (0, -1)), ("west", (1, 0)), ("east", (-1, 0))):
-        rx, rz = abs(dz), abs(dx)
-        for k in range(6):
-            half = 9 - k + 1 if False else None
-        for tier, (half, y0) in enumerate(((9, 1), (6, 3), (3, 5))):
-            for k in range(2):
-                sx, sz = M - dx * (half + 1 - k + 0), M - dz * (half + 1 - k + 0)
-                for w in (-1, 0, 1):
-                    R.set(sx + rx * w, y0 + 1 + k, sz + rz * w, TSTAIR, facing=f if False else {"north": "south", "south": "north", "west": "east", "east": "west"}[f], half="bottom")
-                    for yy in (y0 + 2 + k, y0 + 3 + k): R.air(sx + rx * w, yy, sz + rz * w)
-    for x, z in ((M - 2, M - 2), (M + 2, M - 2), (M - 2, M + 2), (M + 2, M + 2)):
-        R.set(x, 8, z, X + "soul_skeleton_skull_candle")
-    # the gallery on its pillars, with flights rising along the wall
-    gy = 13
-    BA.disc(R, M, M, 29, 34, gy, TILE)
-    for x in range(S):
-        for z in range(S):
-            d = BA.dist(x, z, M, M)
-            if 28.5 <= d < 29.6 and (x + z) % 2 == 0 and R.get(x, gy, z) == DP.full(TILE): R.set(x, gy + 1, z, TWALL)
-    for a in range(0, 360, 30):
-        import math
-        px, pz = round(M + 27 * math.cos(math.radians(a + 15))), round(M + 27 * math.sin(math.radians(a + 15)))
+            if 13.5 <= d <= 17.5 and min(abs(x - M), abs(z - M)) > 2:
+                R.set(x, 1, z, MAGMA)
+                if (x * 3 + z) % 4 == 0: R.set(x, 2, z, "soul_fire")
+    for x, z in ((M - 3, M - 3), (M + 3, M - 3), (M - 3, M + 3), (M + 3, M + 3)): R.set(x, 2, z, X + "soul_skeleton_skull_candle")
+    for k in range(16):
+        px, pz = round(M + 44 * math.cos(math.radians(k * 22.5 + 11.25))), round(M + 44 * math.sin(math.radians(k * 22.5 + 11.25)))
         for dx in (0, 1):
-            for dz in (0, 1):
-                R.column(px + dx, pz + dz, 2, 25, PILLAR)
-        wx, wz = round(M + 35 * math.cos(math.radians(a))), round(M + 35 * math.sin(math.radians(a)))
-        for y in range(15, 22): R.set(wx, y, wz, GLASS)
-    for x0, z0, f, c in ((M - 9, M - 27, "west", None), (M + 9, M + 27, "east", None), ):
-        R.flight(x0, z0, f, 1, gy, width=3, name=TSTAIR)
-        for k in range(1, gy):
-            pass
-    R.flight(M - 27, M + 9, "south", 1, gy, width=3, name=TSTAIR)
-    R.flight(M + 27, M - 9, "north", 1, gy, width=3, name=TSTAIR)
-    # the burning ceiling, seen through grate
+            for dz in (0, 1): R.column(px + dx, pz + dz, 2, 37, PILLAR)
+    relief_round(R, M, 49, 2, 30, step=11.25, skip=(90, 270))
+    for x in range(S):
+        for z in range(S):
+            if BA.dist(x, z, M, M) < 24: R.set(x, 38, z, GRATE); R.set(x, 39, z, MAGMA)
+    for rot, (gx, gz) in ((0, (S - 6, M - 2)), (2, (4, M - 2))):                                  # gargoyles east and west, the throne north
+        splice(R, GARGOYLE, (gx, 2, gz), rot=rot, air=False)
+    throne(R, M, 2, 4, "south")
+    ceiling(R, [(round(M + q * math.cos(math.radians(a))), round(M + q * math.sin(math.radians(a)))) for q in (30, 38) for a in range(0, 360, 30)], 37, 8)
+    BA.tunnel(R, M, 50)
+    gate(R, "south", M, 1, h=11, half=4)
+    return R
+
+
+def boss_nave(v=0):
+    """The Nave (boss_arena_b, the same box and doorway): the Sanctum's church grown to a cathedral, a cross 97 long each way and 33 wide under a vault 34 up and a
+    dome over the crossing, all one floor. Down every arm a colonnade and Archaion's inlay (a carpet of chiseled tile, nested frames at the crossing, lit glass);
+    the side walls in bays of buttress, dado, niche and lancet; the throne at the north end under the rose window, a great gargoyle at the end of each transept,
+    soul campfires ringing the crossing, burning patches of soul magma in the transept floors; the great gate at the south."""
+    S, H, M, W = BOSS_S, BOSS_H, BOSS_S // 2, 16
+    R = new("boss_arena_b", S, H, S)
+    R.carve(M - W, 2, 3, M + W, 34, S - 4)
+    R.carve(3, 2, M - W, S - 4, 34, M + W)
     for x in range(S):
         for z in range(S):
             d = BA.dist(x, z, M, M)
-            if d < 22:
-                R.set(x, 26, z, GRATE); R.air(x, 27, z)
-                if (x + z) % 2 == 0: R.set(x, 27, z, "soul_fire")
-                R.set(x, 26 + 0, z, GRATE)
-                R.set(x, 28, z, MAGMA) if False else None
+            for y in range(35, 42):
+                if d <= (W + 2) * math.sqrt(max(0.0, 1 - ((y - 34) / 8) ** 2)): R.air(x, y, z)
+    nave = lambda x, z: abs(x - M) <= W and 3 <= z <= S - 4
+    tran = lambda x, z: abs(z - M) <= W and 3 <= x <= S - 4
     for x in range(S):
         for z in range(S):
-            if BA.dist(x, z, M, M) < 22: R.set(x, 28, z, BRICK)
-    # cover: the mod's statues on plinths in the ring, a brazier fort at each diagonal
-    for a in (45, 135, 225, 315):
-        import math
-        fx, fz = round(M + 20 * math.cos(math.radians(a))), round(M + 20 * math.sin(math.radians(a)))
-        splice(R, SAN_ + "street/roof_brazier_fort.nbt", (fx - 3, 2, fz - 3), air=False)
-    BA.tunnel(R, M, 34)
+            if nave(x, z) or tran(x, z): R.set(x, 1, z, TILE)
+    inlay_square(R, M - W, M - W, M + W, M + W, 1, frames=(6, 12))
+    for x in range(S):
+        for z in range(S):
+            if (nave(x, z) or tran(x, z)) and (abs(x - M) <= 2 or abs(z - M) <= 2):
+                R.set(x, 1, z, CHISEL)
+                if (abs(x - M) == 0 and z % 8 == 0) or (abs(z - M) == 0 and x % 8 == 0): inlay_light(R, x, 1, z)
+    for z in list(range(9, M - W - 1, 8)) + list(range(M + W + 3, S - 6, 8)):
+        for x in (M - 10, M + 9):
+            for dx in (0, 1):
+                for dz in (0, 1): R.column(x + dx, z + dz, 2, 33, PILLAR)
+    for x in list(range(9, M - W - 1, 8)) + list(range(M + W + 3, S - 6, 8)):
+        for z in (M - 10, M + 9):
+            for dx in (0, 1):
+                for dz in (0, 1): R.column(x + dx, z + dz, 2, 33, PILLAR)
+    relief_square(R, M - W, 3, M + W, S - 4, 2, 28, every=8, skip=(("south", M), ("north", M), ("west", M), ("east", M)))
+    relief_square(R, 3, M - W, S - 4, M + W, 2, 28, every=8, skip=(("south", M), ("north", M), ("west", M), ("east", M)))
+    throne(R, M, 2, 4, "south")
+    splice(R, GARGOYLE, (4, 2, M - 2), rot=0, air=False)
+    splice(R, GARGOYLE, (S - 6, 2, M - 2), rot=2, air=False)
+    for a in range(0, 360, 45):
+        cx, cz = round(M + 13 * math.cos(math.radians(a + 22.5))), round(M + 13 * math.sin(math.radians(a + 22.5)))
+        R.set(cx, 2, cz, "soul_campfire", lit="true", facing="north")
+    for x0 in (22, S - 26):
+        for z0 in (M - 8, M + 6):
+            for x in range(x0, x0 + 3):
+                for z in range(z0, z0 + 3): R.set(x, 1, z, MAGMA)
+    for x in range(M - 9, M + 10):
+        for y in range(14, 33):
+            if 5 <= math.hypot(x - M, y - 23) <= 9 or (x == M and abs(y - 23) <= 9) or (y == 23 and abs(x - M) <= 9): R.set(x, y, 2, GLASS)
+    ceiling(R, [(M, z) for z in range(15, S - 10, 12) if abs(z - M) > 4] + [(x, M) for x in range(15, S - 10, 12) if abs(x - M) > 4], 34, 8)
+    ceiling(R, [(M - 6, M - 6), (M + 6, M - 6), (M - 6, M + 6), (M + 6, M + 6)], 40, 14)
+    BA.tunnel(R, M, 50)
+    gate(R, "south", M, 1, h=11, half=4)
+    return R
+
+
+def colosseum(v=0):
+    """Miniboss arena, the Ossified Colosseum: round, 63 across, one floor. A pit of soul soil 30 across inlaid with rings and spokes, a ring of soul magma flush
+    round it, then the tile floor to the wall. The cavea is the wall itself: an ossuary of stacked bone in the bays between buttresses, skull candles in its
+    niches, lancets over it. Four gates (one a great gate), chains and lanterns from the vault."""
+    S, H, M = 63, 28, 31
+    R = new("ossified_colosseum", S, H, S)
+    BA.cyl(R, M, M, 29, 2, 25)
+    inlay_round(R, M, 29, 1, rings=(8, 15, 22))
+    BA.disc(R, M, M, 0, 13.5, 1, "minecraft:soul_soil")
+    for k in range(4):
+        for q in (5, 10): inlay_light(R, round(M + q * math.cos(math.radians(k * 90 + 45))), 1, round(M + q * math.sin(math.radians(k * 90 + 45))))
+    for x in range(S):
+        for z in range(S):
+            if 14 <= BA.dist(x, z, M, M) <= 15.2 and min(abs(x - M), abs(z - M)) > 1: R.set(x, 1, z, MAGMA)
+    for x in range(S):                                                                            # the ossuary in the wall
+        for z in range(S):
+            d = BA.dist(x, z, M, M)
+            if 29 < d <= 30.5:
+                for y in range(2, 20):
+                    if y % 4 == 1: R.set(x, y, z, X + "stacked_bones")
+                    elif y % 4 == 2 and (x + z) % 3 == 0: R.set(x, y, z, X + "soul_skeleton_skull_candle")
+    relief_round(R, M, 28, 2, 21, step=15, skip=(0, 90, 180, 270))
+    for f in ("north", "south", "west", "east"):
+        ox, oz = FACES[f]
+        for k in range(28, S // 2 + 1):
+            for w in (-1, 0, 1):
+                x, z = M + ox * k + abs(oz) * w, M + oz * k + abs(ox) * w
+                R.set(x, 1, z, TILE)
+                for y in (2, 3, 4): R.air(x, y, z)
+        R.door(f, M, 1)
+    gate(R, "south", M, 1, h=8, half=3)
+    ceiling(R, [(round(M + 18 * math.cos(math.radians(a))), round(M + 18 * math.sin(math.radians(a)))) for a in range(0, 360, 45)], 25, 7)
+    R.hang(M, 25, M, 10)
+    return R
+
+
+def cistern(v=0):
+    """Miniboss arena, the Ectoplasm Cistern: square, 57 across, one floor. Channels of the mod's ectoplasm run flush through it (a square round the middle and a
+    cross out to the walls, each three wide and a block deep), grate bridges where the walks cross them; Archaion's frames and lights in the tile between.
+    The walls in bays: buttress, dado, a spout of rusted grate over a lancet, the vault 20 up hung with chains. Four doorways, a great gate at the south."""
+    S, H, M = 57, 24, 28
+    R = new("ectoplasm_cistern", S, H, S)
+    R.carve(2, 2, 2, S - 3, 20, S - 3)
+    inlay_square(R, 2, 2, S - 3, S - 3, 1, frames=(4, 18))
+    for x in range(2, S - 2):
+        for z in range(2, S - 2):
+            ring = 9 <= max(abs(x - M), abs(z - M)) <= 11
+            cross = (abs(x - M) <= 1 and abs(z - M) >= 13 and abs(z - M) <= 22) or (abs(z - M) <= 1 and abs(x - M) >= 13 and abs(x - M) <= 22)
+            if ring or cross:
+                R.set(x, 0, z, "minecraft:soul_soil"); R.set(x, 1, z, ECTO, level="0")
+            bridge = ring and (abs(x - M) <= 2 or abs(z - M) <= 2)
+            if bridge or (cross and abs(abs(x - M) + abs(z - M) - 17) <= 1): R.set(x, 1, z, GRATE)
+    relief_square(R, 2, 2, S - 3, S - 3, 2, 17, every=9, skip=(("north", M), ("south", M), ("west", M), ("east", M)))
+    for k in range(4):                                                                            # the spouts: ectoplasm runs from the wall over the lancets
+        for dd in (-9, 9):
+            gx, gz = turn(M, M + dd, 1, k)
+            R.set(gx, 8, gz, RUST)
+    R.set(M, 2, M, "soul_campfire", lit="true", facing="north")
+    for x, z in ((M - 2, M - 2), (M + 2, M - 2), (M - 2, M + 2), (M + 2, M + 2)): R.set(x, 2, z, X + "soul_skeleton_skull_candle")
+    ceiling(R, [(x, z) for x in (M - 14, M, M + 14) for z in (M - 14, M, M + 14) if (x, z) != (M, M)], 20, 7)
+    for f in ("north", "south", "west", "east"): R.door(f, M, 1)
+    gate(R, "south", M, 1, h=8, half=3)
+    return R
+
+
+def gargoyle_court(v=0):
+    """Miniboss arena, the Gargoyle Court: an open court 55 by 47 under a vault 26 up, one floor. Archaion's inlay; the mod's fountain gazebo in the middle in a
+    ring of ectoplasm set flush; two of its great gargoyles against the east and west walls facing each other over it; four of its roof braziers lighting the
+    corners; the walls in bays of buttress, dado, niche and lancet; the great gate at the south; chains and lanterns. Four doorways, all on the floor."""
+    SX, H, SZ = 59, 30, 51
+    MX, MZ = SX // 2, SZ // 2
+    R = new("gargoyle_court", SX, H, SZ)
+    R.carve(2, 2, 2, SX - 3, 27, SZ - 3)
+    inlay_square(R, 2, 2, SX - 3, SZ - 3, 1, frames=(9, 16))
+    for x in range(SX):
+        for z in range(SZ):
+            if 3.5 < BA.dist(x, z, MX, MZ) < 6.5: R.set(x, 0, z, "minecraft:soul_soil"); R.set(x, 1, z, ECTO, level="0")
+    splice(R, SAN_ + "street/fountain_gazebo.nbt", (MX - 2, 2, MZ - 2), air=False)
+    relief_square(R, 2, 2, SX - 3, SZ - 3, 2, 22, every=8, skip=(("north", MX), ("south", MX), ("west", MZ), ("east", MZ)))
+    splice(R, GARGOYLE, (3, 2, MZ - 9), rot=0, air=False)
+    splice(R, GARGOYLE, (SX - 5, 2, MZ + 5), rot=2, air=False)
+    for x0, z0 in ((6, 6), (SX - 11, 6), (6, SZ - 11), (SX - 11, SZ - 11)):
+        splice(R, SAN_ + "street/roof_brazier.nbt", (x0, 2, z0), air=False)
+    ceiling(R, [(MX - 12, MZ), (MX + 12, MZ), (MX, MZ - 12), (MX, MZ + 12), (MX - 12, MZ - 12), (MX + 12, MZ + 12), (MX - 12, MZ + 12), (MX + 12, MZ - 12)], 27, 9)
+    R.door("south", MX, 1); R.door("north", MX, 1); R.door("east", MZ, 1); R.door("west", MZ, 1)
+    gate(R, "south", MX, 1, h=10, half=4)
+    return R
+
+
+def reliquary(v=0):
+    """A treasure room, the Reliquary: a vaulted walk round a sealed strongroom, the mod's crypt statues in its niches. The strongroom has no door: behind the
+    north statue a slot of a passage climbs two steps into it, where the relics lie on a raised floor under a hanging lantern."""
+    S = 23
+    R = new("reliquary", S, 13, S)
+    R.carve(2, 2, 2, S - 3, 7, S - 3)
+    R.floor(2, 2, S - 3, S - 3, 1, TILE)
+    R.fill(7, 1, 7, 15, 10, 15, BRICK)
+    R.carve(9, 4, 9, 13, 8, 13)
+    R.floor(9, 9, 13, 13, 3, CHISEL)
+    R.set(11, 2, 7, TSTAIR, facing="south", half="bottom"); R.air(11, 3, 7); R.air(11, 4, 7)
+    R.set(11, 3, 8, TSTAIR, facing="south", half="bottom"); R.air(11, 4, 8); R.air(11, 5, 8)
+    R.set(11, 2, 8, BRICK)
+    statue(R, 0, 8, 2, 5, 1)                                                                      # beside the slot: the ghoul hides it
+    statue(R, 2, 13, 2, 5, 1)
+    statue(R, 1, 8, 2, 16, 3); statue(R, 3, 13, 2, 16, 3)
+    for x, z in ((9, 9), (13, 9), (9, 13), (13, 13)): R.set(x, 4, z, "barrel", facing="up")
+    R.set(11, 4, 13, X + "soul_skeleton_skull_candle"); R.set(10, 4, 13, "barrel", facing="up"); R.set(12, 4, 13, "barrel", facing="up")
+    R.hang(11, 8, 11, 2)
+    for x, z in ((3, 3), (19, 3), (3, 19), (19, 19)): R.set(x, 2, z, CANDLE, candles="3", lit="true")
+    R.door("south", 11, 1)
     return R
 
 
@@ -601,10 +890,30 @@ def soulify(n, p, x, y, z):
     """Another mod's room in the Sanctum's own block: masonry to soul slate, its timber to dark slate, its white to pale slate, lights to soul light,
     its water to ectoplasm, its plants and structure gel gone. Props stay."""
     s = n.split(":")[-1]
-    if s.endswith("_gel") or "gel" in n.split(":")[0]: return None
-    if s in ("cobweb", "vine", "fern", "grass", "tall_grass", "seagrass", "kelp", "kelp_plant", "dead_bush", "moss_carpet", "lily_pad") or s.endswith(("_leaves", "_sapling", "_door", "_banner", "_wall_banner", "_button", "_pressure_plate")): return None
+    if s.endswith("_gel") or "gel" in n.split(":")[0] or n.split(":")[0] in ("dungeons2", "dungeonblocks"): return None
+    if s in ("cobweb", "vine", "fern", "grass", "short_grass", "tall_grass", "large_fern", "seagrass", "tall_seagrass", "kelp", "kelp_plant", "dead_bush", "moss_carpet",
+             "lily_pad", "glow_lichen", "small_dripleaf", "big_dripleaf", "big_dripleaf_stem", "azalea", "flowering_azalea", "sugar_cane", "mangrove_propagule", "sea_pickle",
+             "brown_mushroom", "red_mushroom", "pumpkin", "carved_pumpkin", "jack_o_lantern", "snow", "rose_bush", "blue_orchid", "composter", "note_block",
+             "amethyst_cluster", "small_amethyst_bud", "medium_amethyst_bud", "large_amethyst_bud", "budding_amethyst", "rail", "spawner") \
+            or s.endswith(("_leaves", "_sapling", "_door", "_banner", "_wall_banner", "_button", "_pressure_plate", "_bed", "_carpet", "_flower", "_tulip")): return None
     if s in ("chest", "trapped_chest", "ender_chest"): return ("minecraft:barrel", {"facing": "up", "open": "false"})
     if s == "water": return None
+    # the Sanctum stands in a soul sand valley: no ice, snow, sand, grass or lava in it. Ice and snow are its slate, sand and soil its soul soil, lava its ectoplasm,
+    # copper its rusted netherite, ore and treasure scatter its plain slate
+    if s in ("ice", "packed_ice", "frosted_ice"): return (TILE, {})
+    if s in ("blue_ice", "snow_block", "powder_snow", "calcite"): return (PALE, {})
+    if s in ("sand", "suspicious_sand", "red_sand", "gravel", "suspicious_gravel", "podzol", "grass_block", "mycelium", "mangrove_roots", "muddy_mangrove_roots", "rooted_dirt",
+             "crimson_nylium", "warped_nylium", "coarse_dirt", "dirt", "mud", "moss_block", "farmland", "dirt_path"): return ("minecraft:soul_soil", {})
+    if s == "lava": return (ECTO, {"level": "0"})
+    if s in ("magma_block",): return (MAGMA, {})
+    if s in ("obsidian", "smooth_basalt", "coal_block", "netherrack") or s.endswith("_ore") or s.startswith("raw_") or s in ("ancient_debris", "gold_block", "iron_block",
+                                                                                                                   "diamond_block", "emerald_block", "lapis_block"): return (SLATE, {})
+    if "copper" in s: return (RUST, {}) if not s.endswith(("_slab", "_stairs")) else (BSLAB if s.endswith("_slab") else BSTAIR, p)
+    if s in ("amethyst_block", "crying_obsidian") or (s.endswith("_stained_glass") and "pane" not in s) or s == "glass": return (GLASS, {})
+    if s.endswith("_glass_pane") or s == "glass_pane": return ("minecraft:iron_bars", {k: v for k, v in p.items() if k in ("north", "south", "east", "west", "waterlogged")})
+    if s.endswith("_wool"): return (TILE, {})
+    if s.endswith("_trapdoor") and "iron" not in s: return ("minecraft:warped_trapdoor", p)
+    if s.endswith("_fence_gate"): return ("minecraft:warped_fence_gate", p)
     if s in ("torch", "lantern", "campfire", "wall_torch", "fire"):
         return ("minecraft:" + {"torch": "soul_torch", "wall_torch": "soul_wall_torch", "lantern": "soul_lantern", "campfire": "soul_campfire", "fire": "soul_fire"}[s], p)
     if s in ("glowstone", "shroomlight", "sea_lantern", "redstone_lamp", "ochre_froglight", "pearlescent_froglight", "verdant_froglight"): return (GLASS, {})
@@ -623,14 +932,43 @@ def soulify(n, p, x, y, z):
 
 DE = "de/data/dungeons_enhanced/structures/"
 WD = "wda/data/dungeons_arise/structures/"
+EP = "epic/data/epic/structures/epic_dungeon/"
 REF_PORTS = {
-    "pillared_crypt": dict(path=DE + "deep_crypt/root.nbt", two=True),
-    "tomb_hall": dict(path=DE + "deep_crypt/tombs.nbt", two=True),
-    "relic_store": dict(path=DE + "deep_crypt/treasure.nbt", quiet=True),
+    "pillared_crypt": dict(path=DE + "deep_crypt/root.nbt", two=True, doors=[("north", 10, 1), ("south", 10, 1)]),
+    "tomb_hall": dict(path=DE + "deep_crypt/tombs.nbt", two=True, doors=[("west", 9, 1), ("east", 9, 1)]),
+    "relic_store": dict(path=DE + "deep_crypt/treasure.nbt", quiet=True, doors=[("south", 7, 1)]),
     "soul_brewery": dict(path=DE + "monster_maze/brewery.nbt"),
     "warren": dict(path=DE + "ice_pit/var3.nbt", doors=[("north", 21, 1), ("south", 21, 1), ("west", 21, 1), ("east", 21, 1)]),
     "dormitory": dict(path=WD + "infested_temple/infested_temple_level_0.nbt", doors=[("north", 19, 0), ("south", 19, 0)], two=True),
-    "refectory": dict(path=WD + "infested_temple/infested_temple_level_2.nbt", doors=[("west", 19, 0), ("east", 19, 0)], two=True),
+    "refectory": dict(path=WD + "infested_temple/infested_temple_level_2.nbt", doors=[("west", 19, 0), ("east", 19, 0)], two=True, check=dict(min_reach=0.8)),
+    # round 2 (the full library): every room-scale piece of the five reference libraries was put through soulify and the walk check (271 tried, 86 passed); these
+    # are the ones that are each something the Sanctum did not have. Their own jigsaws are their doorways.
+    "soul_citadel": dict(path=DE + "black_citadel/main.nbt"),                                   # 45x47x45: a keep of thirty storeys round a broken core
+    "ossuary_spire": dict(path=DE + "black_citadel/tower/normal.nbt"),                          # 17x48x17: a tower climbed floor by floor
+    "broken_spire": dict(path=DE + "black_citadel/tower/broken.nbt"),                           # 17x35x17: the same, fallen in
+    "drowned_temple": dict(path=WD + "abandoned_temple/abandoned_temple_1.nbt"),                # 31x48x31: a temple of four storeys round a shaft
+    "hollow_basilica": dict(path=EP + "rooms/room21.nbt", check=dict(max_open=0.5)),          # 48 cubed: a ruined nave, terraces up all four walls
+    "tiered_hall": dict(path=EP + "rooms/room1.nbt"),                                          # 33x31x33: four floors round a light well
+    "shaft_of_echoes": dict(path=EP + "rooms/room16.nbt"),                                     # 25x48x25: vertical
+    "slate_cavern": dict(path=EP + "ice_dungeon/large_ice_rooms/large_ice_room10.nbt"),        # 48 cubed: a quarry cavern, galleries at 12 and 38
+    "ring_of_ash": dict(path=EP + "ice_dungeon/large_ice_rooms/large_ice_room17.nbt"),         # 46x34x46: a ring terrace round a sunken floor (elite)
+    "terrace_court": dict(path=EP + "sand_dungeon/large_sand_rooms/large_sand_room20.nbt"),    # 31x30x31: three terraces
+    "soul_tower": dict(path=EP + "sand_dungeon/large_sand_rooms/large_sand_room5.nbt"),        # 21x48x21: vertical
+    "echo_well": dict(path=EP + "ice_dungeon/medium_ice_rooms/medium_ice_room7.nbt"),          # 25x43x25: vertical
+    "crossroads_hall": dict(path=EP + "ice_dungeon/medium_ice_rooms/medium_ice_room2.nbt"),    # 30x23x30: eight ways out
+    "stepped_gallery": dict(path=EP + "ice_dungeon/large_ice_rooms/large_ice_room21.nbt"),     # 32x29x19: sixteen floor heights
+    "long_gallery": dict(path=EP + "ice_dungeon/large_ice_rooms/large_ice_room16.nbt"),        # 48x19x13: a long hall with a gallery
+    "ectoplasm_court": dict(path=EP + "plains_dungeon/medium_plains_rooms/medium_plains_room11.nbt"),   # 41x8x41: a flooded court, ectoplasm now
+    "colonnade": dict(path=EP + "plains_dungeon/medium_plains_rooms/medium_plains_room1.nbt"),  # 25x10x33
+    "long_crypt": dict(path=EP + "sand_dungeon/medium_sand_rooms/medium_sand_room1.nbt"),      # 17x11x35
+    "furnace_hall": dict(path=WD + "foundry/foundry_corridor_3_passages.nbt", check=dict(max_open=0.5)),   # 31 cubed: soul furnaces behind tall windows
+    "triple_crossing": dict(path=WD + "foundry/foundry_corridor_crossing_2.nbt", check=dict(max_open=0.5)),
+    "fungal_mine": dict(path=WD + "mushroom_mines/mushroom_mines_part_4.nbt"),                 # 32x28x32: wart caps on stalks over a mine
+    "rampart": dict(path=WD + "infested_temple/infested_temple_base_part_0.nbt"),               # 39x32x12: a wall walk over a gate passage
+    "hanging_cell": dict(path=WD + "thornborn_towers/thornborn_towers_hanging_big_0_main.nbt"),
+    "cell_block": dict(path=WD + "plague_asylum/plague_asylum_room_3_cells.nbt"),
+    "infirmary": dict(path=WD + "plague_asylum/plague_asylum_room_2_double.nbt"),
+    "bone_throne": dict(path="d2/data/dungeons2/structures/end_rooms/classic/large_boss_1.nbt"),
 }
 
 
@@ -649,8 +987,19 @@ def ref_ported(name):
 
 BUILT = {"wart_cloister": wart_cloister, "long_street": long_street, "sanctum_quarter": quarter, "ossuary_cross": ossuary_cross, "well_of_souls": well_of_souls,
          "gargoyle_gallery": gargoyle_gallery, "cipher_archive": cipher_archive, "soul_forge": soul_forge, "brazier_bastion": brazier_bastion,
-         "sunken_undercroft": sunken_undercroft, "anchor_shrine": anchor_shrine, "boss_arena": treacherous_ring}
-BUILT_CHECK = {"boss_arena": dict(max_open=1.0, min_reach=0.8, show=("flat",)), "anchor_shrine": dict(show=("flat", "quiet")), "wart_cloister": dict(show=("flat",))}
+         "sunken_undercroft": sunken_undercroft, "anchor_shrine": anchor_shrine, "boss_arena": boss_ring, "boss_arena_b": boss_nave,
+         "ossified_colosseum": colosseum, "ectoplasm_cistern": cistern, "gargoyle_court": gargoyle_court, "reliquary": reliquary}
+BUILT_CHECK = {"boss_arena": dict(max_open=1.0, min_reach=0.8, show=("flat",)), "boss_arena_b": dict(max_open=1.0, min_reach=0.8, show=("flat",)),
+               "ossified_colosseum": dict(max_open=1.0, show=("flat",)), "ectoplasm_cistern": dict(max_open=1.0, show=("flat",)), "gargoyle_court": dict(max_open=1.0, show=("flat",)), "reliquary": dict(show=("quiet",)), "anchor_shrine": dict(show=("flat", "quiet")), "wart_cloister": dict(show=("flat",))}
+
+
+def last_steps(R, rounds=8):
+    """What is still a hop once the room is joined up (the pyramid floors' one-wide diagonal rims): each such cell's block becomes a bottom slab."""
+    for _ in range(rounds):
+        inner, seen, _, _, w = R.walk()
+        hops = hop_ups(R, w, seen, inner)
+        if not hops: return
+        for (x, y, z) in hops: R.set(x, y - 1, z, TSLAB, type="bottom")
 
 
 def make(name, draft=None):
@@ -661,15 +1010,16 @@ def make(name, draft=None):
         force_steps(R)
     elif name in REF_PORTS:
         R = ref_ported(name); sp = REF_PORTS[name]
-        chk = dict(max_open=0.4)
+        chk = {"max_open": 0.4, **sp.get("check", {})}
     else:
         R = ported(name); sp = PORTS[name]
-        chk = dict(max_open=0.4, **sp.get("check", {}))
+        chk = {"max_open": 0.4, **sp.get("check", {})}
     if sp.get("passage") or sp.get("quiet"): chk["show"] = ("flat", "quiet")
     if sp.get("two"): chk["show"] = ("flat",)
     if os.environ.get("LOOSE"): chk["min_reach"] = 0.0
     F.connect(R)
     if not (sp.get("passage") or sp.get("quiet")): auto_markers(R)
+    last_steps(R)
     check(R, name, **chk)
     R.write(FOLDER, name, path=os.path.join(draft, name + ".nbt") if draft else None)
     return R
