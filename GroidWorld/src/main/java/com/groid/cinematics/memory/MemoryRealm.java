@@ -239,7 +239,7 @@ public final class MemoryRealm {
 
     private static void pay(ServerPlayer p, Run run) {
         for (ItemStack s : MemoryData.reward(run.tier, run.unquiet, p.getRandom())) give(p, s);
-        p.displayClientMessage(Component.literal("Run cleared."), false);
+        p.displayClientMessage(Component.literal("Run cleared."), true);
     }
 
     /**
@@ -384,7 +384,7 @@ public final class MemoryRealm {
             if (j.getBoolean("refund")) {
                 OrbTier t = OrbTier.valueOf(j.getString("tier").toUpperCase());
                 give(p, Orbs.refund(j, t, j.getBoolean("unquiet")));
-                p.displayClientMessage(Component.literal("Your run was cut short. Your orb is returned."), false);
+                p.displayClientMessage(Component.literal("Your run was cut short. Your orb is returned."), true);
             }
             back(p, j);
             p.getPersistentData().remove(RETURN);
