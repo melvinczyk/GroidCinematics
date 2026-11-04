@@ -126,3 +126,12 @@ Unquiet is now something you can aim for, not only luck. The orb's run *type* st
 
 `/groid memory delve echoes <n>` gives Echoes; `/groid memory delve pact <n>` sets the held orb's Pact; `/groid memory delve state` lists the
 bank. Tests: `SpoilsTest`, `RemembranceTest`, `BoonTagsTest` (duo boons load and need their families).
+
+## 10. Decisions for the next pass (owner, 2026-11-04)
+
+- Keep Spoils, Pacts, Remembrance and the new boons as built. A loss pays no materials; a quarter of unspent Fragments carry to the next delve.
+- Orbs: keep the Pact on the orb and the 4-to-1 Unquiet fusion; the run type stays a mystery.
+- **Classes:** a starting kit + one passive + a leaning boon family each; picked at the altar; Warrior free, the rest bought with Echoes.
+- **Event rooms:** lore-free (cursed chest, gambler, wounded knight...), 2-3 choices, every price stated.
+- **Remembrance screen:** the unlock tree (buy from it, replacing the altar pedestals), a codex of found boons (unfound shown as ???), run history.
+- **Weekly seed:** not now.
