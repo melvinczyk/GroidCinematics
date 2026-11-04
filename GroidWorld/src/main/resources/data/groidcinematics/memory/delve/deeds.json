@@ -267,7 +267,7 @@
   {
    "id": "mastery2_warrior",
    "name": "Warrior mastery II",
-   "desc": "Clear 8 as Warrior: a stronger passive",
+   "desc": "Clear 8 as Warrior: a stronger passive and two variants and two variants",
    "stat": "clears.class.warrior",
    "at": 8,
    "echoes": 120,
@@ -287,7 +287,7 @@
   {
    "id": "mastery2_ranger",
    "name": "Ranger mastery II",
-   "desc": "Clear 8 as Ranger: a stronger passive",
+   "desc": "Clear 8 as Ranger: a stronger passive and two variants and two variants",
    "stat": "clears.class.ranger",
    "at": 8,
    "echoes": 120,
@@ -307,7 +307,7 @@
   {
    "id": "mastery2_berserker",
    "name": "Berserker mastery II",
-   "desc": "Clear 8 as Berserker: a stronger passive",
+   "desc": "Clear 8 as Berserker: a stronger passive and two variants and two variants",
    "stat": "clears.class.berserker",
    "at": 8,
    "echoes": 120,
@@ -327,7 +327,7 @@
   {
    "id": "mastery2_duelist",
    "name": "Duelist mastery II",
-   "desc": "Clear 8 as Duelist: a stronger passive",
+   "desc": "Clear 8 as Duelist: a stronger passive and two variants and two variants",
    "stat": "clears.class.duelist",
    "at": 8,
    "echoes": 120,
@@ -347,7 +347,7 @@
   {
    "id": "mastery2_pyromancer",
    "name": "Pyromancer mastery II",
-   "desc": "Clear 8 as Pyromancer: a stronger passive",
+   "desc": "Clear 8 as Pyromancer: a stronger passive and two variants and two variants",
    "stat": "clears.class.pyromancer",
    "at": 8,
    "echoes": 120,
@@ -367,7 +367,7 @@
   {
    "id": "mastery2_bulwark",
    "name": "Bulwark mastery II",
-   "desc": "Clear 8 as Bulwark: a stronger passive",
+   "desc": "Clear 8 as Bulwark: a stronger passive and two variants and two variants",
    "stat": "clears.class.bulwark",
    "at": 8,
    "echoes": 120,
@@ -387,7 +387,7 @@
   {
    "id": "mastery2_stormcaller",
    "name": "Stormcaller mastery II",
-   "desc": "Clear 8 as Stormcaller: a stronger passive",
+   "desc": "Clear 8 as Stormcaller: a stronger passive and two variants and two variants",
    "stat": "clears.class.stormcaller",
    "at": 8,
    "echoes": 120,
@@ -407,7 +407,7 @@
   {
    "id": "mastery2_gambler",
    "name": "Gambler mastery II",
-   "desc": "Clear 8 as Gambler: a stronger passive",
+   "desc": "Clear 8 as Gambler: a stronger passive and two variants and two variants",
    "stat": "clears.class.gambler",
    "at": 8,
    "echoes": 120,
@@ -427,7 +427,7 @@
   {
    "id": "mastery2_alchemist",
    "name": "Alchemist mastery II",
-   "desc": "Clear 8 as Alchemist: a stronger passive",
+   "desc": "Clear 8 as Alchemist: a stronger passive and two variants and two variants",
    "stat": "clears.class.alchemist",
    "at": 8,
    "echoes": 120,
@@ -469,6 +469,35 @@
    "at": 1,
    "echoes": 250,
    "icon": "paper"
+  },
+  {
+   "id": "clear_summoner",
+   "name": "Clear as Summoner",
+   "desc": "Clear as Summoner",
+   "stat": "clears.class.summoner",
+   "at": 1,
+   "echoes": 30,
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "mastery1_summoner",
+   "name": "Summoner mastery I",
+   "desc": "Clear 3 as Summoner: a signature boon",
+   "stat": "clears.class.summoner",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_summoner_1",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "mastery2_summoner",
+   "name": "Summoner mastery II",
+   "desc": "Clear 8 as Summoner: a stronger passive and two variants and two variants and two variants",
+   "stat": "clears.class.summoner",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_summoner_2",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
   }
  ]
 }

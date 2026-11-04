@@ -90,6 +90,7 @@ public final class Delve {
     private boolean ended;
     // the roguelike layer (docs/delve/ROGUELIKE.md): the Pact, the bank toward the payout, the player's Remembrance
     private int pact;
+    private int evolveStep;
     private final Spoils spoils = new Spoils();
     {
         spoils.bonus = () -> build.spoilsMult;
@@ -172,7 +173,7 @@ public final class Delve {
         if (end == Spoils.End.WOKE) r.add("wakes", 1);
         if (end == Spoils.End.WON) {
             r.add("clears", 1);
-            r.add("clears.class." + (build.cls == null ? Classes.WARRIOR : build.cls.id()), 1);
+            r.add("clears.class." + (build.cls == null ? Classes.WARRIOR : build.cls.base()), 1);          // a variant earns its class's mastery
             r.add("clears.theme." + theme.id(), 1);
             for (int i = 0; i <= pact; i++) r.add("clears.pact." + i, 1);
             if (build.curses.size() >= 3) r.add("cursed_clears", 1);
@@ -1149,6 +1150,8 @@ public final class Delve {
         if (c.kind == RoomKind.GUARDIAN) {
             c.cleared = true;
             spoils.guardian();
+            ItemStack evolved = Classes.evolve(p, build.cls, evolveStep++, rnd);
+            if (!evolved.isEmpty()) say(p, "Your weapon becomes " + evolved.getHoverName().getString() + ".");
             draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.GUARDIAN, () -> routes(p, c)));
             return;
         }

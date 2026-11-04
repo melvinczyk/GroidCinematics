@@ -233,6 +233,14 @@
    "needs": "second_wind",
    "desc": "Rests lift two curses",
    "icon": "reforge_red_small1"
+  },
+  {
+   "id": "class_summoner",
+   "name": "Summoner",
+   "path": "Class",
+   "cost": 130,
+   "desc": "Scrolls call allies; strong when surrounded",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
   }
  ]
 }
