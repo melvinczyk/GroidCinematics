@@ -11,7 +11,8 @@ import java.util.UUID;
  * again as soon as its run ends, and every plot is cleared before it is built on.
  */
 final class Plots {
-    static final int SPACING = 256, SIDE = 8, Y = 64;
+    /** 384 apart: a delve floor may spread delve/Floor.REACH (172) each way from its plot's centre, so 40 blocks of void lie between two runs' floors. */
+    static final int SPACING = 384, SIDE = 8, Y = 64;
     private static final Set<Integer> USED = new HashSet<>();
 
     private Plots() {}

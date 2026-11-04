@@ -239,7 +239,7 @@ Check ids and property names in the jar's `assets/<mod>/blockstates/<id>.json` f
 | Stone Labyrinth | not started | 10+ rooms (DNL rooms may be ported, CC0); stair rule |
 | Magnetic Caves | not started | 10+ rooms; its cave slopes need the same slab/stair rule as the Toxic Caves |
 | Infernal Sanctum (new) | not started | red/orange nether citadel and forge: blackstone, nether brick, basalt, gilded blackstone, lava falls, fire (not soul fire); all structure vanilla; boss Cataclysm's Ignis; refs: vanilla bastion, Bygone citadel and manor, Cataclysm burning arena, Hadean temple, Philip's nether dungeon, BFB underworld arena, WDA foundry |
-| Soul Sanctum (new) | not started | port Nether Expansion's sanctum rooms (arena, crypt, street, brazier chests, church centre) with doorways, markers and ladders, then hand-build more in soul slate; `requires: netherexp`; boss: Hadean Breathe's enforcer or another soul boss in the pack |
+| Soul Sanctum | 74 rooms (`make_sanctum_rooms.py`, docs/delve/sanctum.md): the mod's pieces ported, rooms spliced from them, 26 rooms from the other libraries in soul slate, arenas after Archaion's | play a floor; a soul boss for the last floor |
 | Salt Shrine (new) | not started | port and extend Galosphere's pink salt shrine (its boss arena as the boss room); salt caverns as well as built rooms; `requires: galosphere` |
 
 Every set still needs a floor played in game and its shots reviewed (`-Pautoshot=delve -Pdelvetheme=<set>`).
