@@ -74,12 +74,10 @@ public final class Build {
 
     final List<Proc> procs = new ArrayList<>();
     final Map<net.minecraft.world.entity.LivingEntity, Status> statuses = new java.util.WeakHashMap<>();
-    /** What a blow of yours is worth lately (arrows or steel): procs and Arts scale from it, so no weapon is left out. */
+    /** What a blow of yours is worth lately (arrows or steel): procs scale from it, so no weapon is left out. */
     float power = 4;
     int clock;
-    boolean nextCrit;
-    double reactionMult, reactionCdr, flaskHeal, artPower, artCd, dashCd, allyPower, healMult, cursePower;
-    int flaskMax, dashCharges;
+    double reactionMult, healMult, cursePower;
     /** The run's oath (docs/delve/OVERHAUL.md section 7): its passive is always applied. */
     @javax.annotation.Nullable Oaths.Oath oath;
 
@@ -280,8 +278,7 @@ public final class Build {
         nthShare = markShare = eliteKillHeal = hurtNova = 0;
         nthFire = false;
         procs.clear();
-        reactionMult = reactionCdr = flaskHeal = artPower = artCd = dashCd = allyPower = healMult = cursePower = 0;
-        flaskMax = dashCharges = 0;
+        reactionMult = healMult = cursePower = 0;
         tagCount = Tags.count(p, this);
         gearSig = Tags.signature(p);
         for (Map.Entry<String, Integer> e : stacks.entrySet()) {
@@ -349,14 +346,6 @@ public final class Build {
                     procs.add(new Proc(f.on(), f.act(), f.when(), v, f.r(), f.chance() > 0 ? f.chance() : 1, f.cd(), m, f.dur(), f.amp()));
                 }
                 case "reaction_mult" -> reactionMult += v;
-                case "reaction_cdr" -> reactionCdr += v;
-                case "flask_max" -> flaskMax += (int) v;
-                case "flask_heal" -> flaskHeal += v;
-                case "dash_charges" -> dashCharges += (int) v;
-                case "dash_cd" -> dashCd += v;
-                case "art_power" -> artPower += v;
-                case "art_cd" -> artCd += v;
-                case "ally_power" -> allyPower += v;
                 case "heal_mult" -> healMult += v;
                 case "curse_power" -> cursePower += v;
                 case "hit_fire" -> fireSecs = Math.max(fireSecs, (int) f.v());

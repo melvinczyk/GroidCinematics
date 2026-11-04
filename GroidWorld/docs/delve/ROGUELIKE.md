@@ -2,7 +2,7 @@
 
 Decided and built 2026-11-04 (0.168.0). Builds on `docs/proposals/DELVE_ROGUELIKE_DESIGN.md` (the plan and the owner's decisions of 3 Nov),
 `DELVE_ROGUELIKE_RESEARCH.md`, `DELVE_GEAR_DESIGN.md` and `docs/delve/FIGHTS.md`. Those stay the record of what was built before; this file is
-the overall loop and the four systems added on top.
+the overall loop and the four systems added on top. **The next pass, `OVERHAUL.md`, supersedes parts of this: read it first** (relics, statuses, bosses, facets, oaths, deeds; Pacts to 10; Remembrance is opened from a pedestal, classes from Prepare).
 
 ## 1. Audit: what the Delve had, and what was missing
 

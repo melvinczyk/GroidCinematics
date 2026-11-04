@@ -108,11 +108,11 @@
    "family": "Relic",
    "rarity": "rare",
    "max": 1,
-   "desc": "Dashing chills foes within 4 blocks.",
+   "desc": "Kills chill foes within 4 blocks.",
    "fx": [
     {
      "t": "proc",
-     "on": "dash",
+     "on": "kill",
      "act": "chill",
      "v": 60,
      "r": 4
@@ -133,11 +133,11 @@
    "family": "Relic",
    "rarity": "legendary",
    "max": 1,
-   "desc": "Evolved. Dashing chills foes within 6 blocks; +30% damage to chilled foes.",
+   "desc": "Evolved. Kills chill foes within 6 blocks; +30% damage to chilled foes.",
    "fx": [
     {
      "t": "proc",
-     "on": "dash",
+     "on": "kill",
      "act": "chill",
      "v": 80,
      "r": 6
@@ -289,19 +289,18 @@
    "family": "Relic",
    "rarity": "epic",
    "max": 1,
-   "desc": "Your Art adds two Shock to foes within 8 blocks.",
+   "desc": "Kills add two Shock to foes within 5 blocks.",
    "fx": [
     {
      "t": "proc",
-     "on": "art",
+     "on": "kill",
      "act": "shock",
      "v": 2,
-     "r": 8
+     "r": 5
     }
    ],
    "tags": [
-    "storm",
-    "art"
+    "storm"
    ]
   },
   {
@@ -410,14 +409,16 @@
    "family": "Relic",
    "rarity": "rare",
    "max": 1,
-   "desc": "Crits cut your Art's cooldown by a second (every half second); 8% chance of a 1.5x strike.",
+   "desc": "Crits give Haste I for 3 seconds; 8% chance of a 1.5x strike.",
    "fx": [
     {
      "t": "proc",
      "on": "crit",
-     "act": "cdr",
-     "v": 1,
-     "cd": 10
+     "act": "effect",
+     "v": 0,
+     "effect": "minecraft:haste",
+     "dur": 60,
+     "amp": 0
     },
     {
      "t": "crit",
@@ -427,7 +428,7 @@
    ],
    "tags": [
     "crit",
-    "art"
+    "fast"
    ]
   },
   {
@@ -461,14 +462,16 @@
    "family": "Relic",
    "rarity": "rare",
    "max": 1,
-   "desc": "Kills give back a dash (every 2 s).",
+   "desc": "Kills give Speed I for 3 seconds.",
    "fx": [
     {
      "t": "proc",
      "on": "kill",
-     "act": "dash",
-     "v": 1,
-     "cd": 40
+     "act": "effect",
+     "v": 0,
+     "effect": "minecraft:speed",
+     "dur": 60,
+     "amp": 0
     }
    ],
    "tags": [
@@ -481,16 +484,17 @@
    "family": "Relic",
    "rarity": "epic",
    "max": 1,
-   "desc": "Dashing gives Strength I for 3 seconds.",
+   "desc": "Kills give Strength I for 3 seconds (every 6 s).",
    "fx": [
     {
      "t": "proc",
-     "on": "dash",
+     "on": "kill",
      "act": "effect",
      "v": 0,
      "effect": "minecraft:strength",
      "dur": 60,
-     "amp": 0
+     "amp": 0,
+     "cd": 120
     }
    ],
    "tags": [
@@ -543,26 +547,6 @@
    ],
    "tags": [
     "guard"
-   ]
-  },
-  {
-   "id": "bulwark_drum",
-   "name": "Bulwark Drum",
-   "family": "Relic",
-   "rarity": "rare",
-   "max": 1,
-   "desc": "Your Art gives 6 absorption.",
-   "fx": [
-    {
-     "t": "proc",
-     "on": "art",
-     "act": "absorb",
-     "v": 6
-    }
-   ],
-   "tags": [
-    "guard",
-    "art"
    ]
   },
   {
@@ -638,61 +622,21 @@
    "family": "Relic",
    "rarity": "rare",
    "max": 1,
-   "desc": "Heal 6% of the damage you deal. One flask fewer.",
+   "desc": "Heal 6% of the damage you deal. -4 maximum health.",
    "fx": [
     {
      "t": "lifesteal",
      "v": 0.06
     },
     {
-     "t": "flask_max",
-     "v": -1
+     "t": "attr",
+     "attr": "minecraft:generic.max_health",
+     "op": "add",
+     "v": -4
     }
    ],
    "tags": [
     "sustain"
-   ]
-  },
-  {
-   "id": "bottomless_flask",
-   "name": "Bottomless Flask",
-   "family": "Relic",
-   "rarity": "epic",
-   "max": 1,
-   "desc": "One more flask; flasks heal a tenth more.",
-   "fx": [
-    {
-     "t": "flask_max",
-     "v": 1
-    },
-    {
-     "t": "flask_heal",
-     "v": 0.1
-    }
-   ],
-   "tags": [
-    "sustain"
-   ]
-  },
-  {
-   "id": "healing_surge",
-   "name": "Healing Surge",
-   "family": "Relic",
-   "rarity": "rare",
-   "max": 1,
-   "desc": "Drinking a flask blasts foes within 4 blocks.",
-   "fx": [
-    {
-     "t": "proc",
-     "on": "flask",
-     "act": "nova",
-     "v": 1.5,
-     "r": 4
-    }
-   ],
-   "tags": [
-    "sustain",
-    "art"
    ]
   },
   {
@@ -818,7 +762,7 @@
    "family": "Relic",
    "rarity": "epic",
    "max": 1,
-   "desc": "Marks burst at three for 8%; killing a marked foe gives back a dash.",
+   "desc": "Marks burst at three for 8%; killing a marked foe gives Speed I for 3 seconds.",
    "fx": [
     {
      "t": "mark",
@@ -828,194 +772,17 @@
     {
      "t": "proc",
      "on": "kill",
-     "act": "dash",
-     "v": 1,
-     "when": "marked",
-     "cd": 40
+     "act": "effect",
+     "v": 0,
+     "effect": "minecraft:speed",
+     "dur": 60,
+     "amp": 0,
+     "when": "marked"
     }
    ],
    "tags": [
     "crit",
     "ranged"
-   ]
-  },
-  {
-   "id": "tempo_rune",
-   "name": "Tempo Rune",
-   "family": "Relic",
-   "rarity": "rare",
-   "max": 1,
-   "desc": "Kills cut your Art's cooldown by a second.",
-   "fx": [
-    {
-     "t": "proc",
-     "on": "kill",
-     "act": "cdr",
-     "v": 1,
-     "cd": 5
-    }
-   ],
-   "tags": [
-    "art"
-   ]
-  },
-  {
-   "id": "overcharged_core",
-   "name": "Overcharged Core",
-   "family": "Relic",
-   "rarity": "epic",
-   "max": 1,
-   "desc": "Your Art is half again as strong. Its cooldown is a quarter longer.",
-   "fx": [
-    {
-     "t": "art_power",
-     "v": 0.5
-    },
-    {
-     "t": "art_cd",
-     "v": 0.25
-    }
-   ],
-   "tags": [
-    "art"
-   ]
-  },
-  {
-   "id": "spark_of_genius",
-   "name": "Spark of Genius",
-   "family": "Relic",
-   "rarity": "rare",
-   "max": 1,
-   "desc": "Using your Art gives back a dash.",
-   "fx": [
-    {
-     "t": "proc",
-     "on": "art",
-     "act": "dash",
-     "v": 1
-    }
-   ],
-   "tags": [
-    "art",
-    "fast"
-   ]
-  },
-  {
-   "id": "twin_art",
-   "name": "Twin Art",
-   "family": "Relic",
-   "rarity": "legendary",
-   "max": 1,
-   "desc": "Your Art also blasts foes within 5 for twice your blow. Its cooldown is a fifth longer.",
-   "fx": [
-    {
-     "t": "proc",
-     "on": "art",
-     "act": "nova",
-     "v": 2,
-     "r": 5
-    },
-    {
-     "t": "art_cd",
-     "v": 0.2
-    }
-   ],
-   "tags": [
-    "art"
-   ]
-  },
-  {
-   "id": "wind_boots",
-   "name": "Wind Boots",
-   "family": "Relic",
-   "rarity": "rare",
-   "max": 1,
-   "desc": "One more dash.",
-   "fx": [
-    {
-     "t": "dash_charges",
-     "v": 1
-    }
-   ],
-   "tags": [
-    "fast"
-   ]
-  },
-  {
-   "id": "comet_greaves",
-   "name": "Comet Greaves",
-   "family": "Relic",
-   "rarity": "epic",
-   "max": 1,
-   "desc": "Dashing strikes foes within 2.5 blocks for your blow's worth.",
-   "fx": [
-    {
-     "t": "proc",
-     "on": "dash",
-     "act": "nova",
-     "v": 1,
-     "r": 2.5
-    }
-   ],
-   "tags": [
-    "fast",
-    "heavy"
-   ]
-  },
-  {
-   "id": "phantom_sash",
-   "name": "Phantom Sash",
-   "family": "Relic",
-   "rarity": "rare",
-   "max": 1,
-   "desc": "Dashing gives 2 absorption (every 2 s).",
-   "fx": [
-    {
-     "t": "proc",
-     "on": "dash",
-     "act": "absorb",
-     "v": 2,
-     "cd": 40
-    }
-   ],
-   "tags": [
-    "guard",
-    "fast"
-   ]
-  },
-  {
-   "id": "alpha_collar",
-   "name": "Alpha Collar",
-   "family": "Relic",
-   "rarity": "rare",
-   "max": 1,
-   "desc": "Your allies are half again as strong.",
-   "fx": [
-    {
-     "t": "ally_power",
-     "v": 0.5
-    }
-   ],
-   "tags": [
-    "ally"
-   ]
-  },
-  {
-   "id": "pack_bond",
-   "name": "Pack Bond",
-   "family": "Relic",
-   "rarity": "epic",
-   "max": 1,
-   "desc": "Your allies gain 12% for every relic you hold.",
-   "fx": [
-    {
-     "t": "ally_power",
-     "v": 0.12,
-     "tag": "relic"
-    }
-   ],
-   "tags": [
-    "ally"
    ]
   },
   {
@@ -1111,26 +878,6 @@
    ]
   },
   {
-   "id": "trophy_rack",
-   "name": "Trophy Rack",
-   "family": "Relic",
-   "rarity": "rare",
-   "max": 1,
-   "desc": "An elite's death cuts your Art's cooldown by 5 seconds.",
-   "fx": [
-    {
-     "t": "proc",
-     "on": "elite_kill",
-     "act": "cdr",
-     "v": 5
-    }
-   ],
-   "tags": [
-    "art",
-    "heavy"
-   ]
-  },
-  {
    "id": "penitents_chain",
    "name": "Penitent's Chain",
    "family": "Relic",
@@ -1202,31 +949,6 @@
     "ice"
    ],
    "unlock": "deed_reactor"
-  },
-  {
-   "id": "beast_totem",
-   "name": "Beast Totem",
-   "family": "Relic",
-   "rarity": "legendary",
-   "max": 1,
-   "desc": "Your Art's cooldown is 15% shorter; an elite's death heals you 10%.",
-   "fx": [
-    {
-     "t": "art_cd",
-     "v": -0.15
-    },
-    {
-     "t": "proc",
-     "on": "elite_kill",
-     "act": "heal",
-     "v": 0.1
-    }
-   ],
-   "tags": [
-    "ally",
-    "art"
-   ],
-   "unlock": "deed_collector"
   },
   {
    "id": "threshing_chain",

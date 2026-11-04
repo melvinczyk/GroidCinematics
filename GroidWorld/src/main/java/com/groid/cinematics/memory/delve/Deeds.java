@@ -12,7 +12,7 @@ import java.util.List;
 
 /**
  * Deeds (data/groidcinematics/memory/delve/deeds.json, docs/delve/OVERHAUL.md section 7): long goals, each a counter in the player's {@link Remembrance.Record} reaching a number. The
- * reward is Echoes and, for some, a grant: an unlock id that opens a second Art ({@code art2_<class>}) or a relic pool.
+ * reward is Echoes and, for some, a grant: an unlock id that opens a relic pool.
  */
 public final class Deeds {
     public record Deed(String id, String name, String desc, String stat, int at, int echoes, String grant) {}

@@ -52,8 +52,7 @@ public final class Remembrance extends SavedData {
         /** Deeds paid, and the counters they read (docs/delve/OVERHAUL.md section 7). */
         public final Set<String> deeds = new LinkedHashSet<>();
         public final Map<String, Integer> counts = new HashMap<>();
-        /** The Art taken per class ({@code class -> art id}) and the oath taken ("" none). */
-        public final Map<String, String> arts = new HashMap<>();
+        /** The oath taken ("" none). */
         public String oath = "";
 
         public int count(String stat) {
@@ -123,9 +122,6 @@ public final class Remembrance extends SavedData {
             CompoundTag cn = new CompoundTag();
             counts.forEach(cn::putInt);
             t.put("counts", cn);
-            CompoundTag at = new CompoundTag();
-            arts.forEach(at::putString);
-            t.put("arts", at);
             return t;
         }
 
@@ -145,8 +141,6 @@ public final class Remembrance extends SavedData {
             for (Tag s : t.getList("deeds", Tag.TAG_STRING)) r.deeds.add(s.getAsString());
             CompoundTag cn = t.getCompound("counts");
             for (String k : cn.getAllKeys()) r.counts.put(k, cn.getInt(k));
-            CompoundTag at = t.getCompound("arts");
-            for (String k : at.getAllKeys()) r.arts.put(k, at.getString(k));
             return r;
         }
     }

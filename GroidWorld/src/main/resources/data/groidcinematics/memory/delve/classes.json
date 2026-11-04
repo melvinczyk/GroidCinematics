@@ -1,5 +1,5 @@
 {
- "_comment": "Delve classes (docs/delve/ROGUELIKE.md section 10): a starting kit, one passive (boon effects, see boons.json) and a family the boon draft leans toward (twice as likely). The Warrior is free; the others are Remembrance unlocks named class_<id> in remembrance.json. Kit slots: head chest legs feet offhand, then hotbar items in order. Items not installed are skipped. arts: the class's two active abilities (docs/delve/OVERHAUL.md section 3), the second opened by the deed clear_<id>.",
+ "_comment": "Delve classes (docs/delve/ROGUELIKE.md section 10): a starting kit, one passive (boon effects, see boons.json) and a family the boon draft leans toward (twice as likely). The Warrior is free; the others are Remembrance unlocks named class_<id> in remembrance.json. Kit slots: head chest legs feet offhand, then hotbar items in order. Items not installed are skipped.",
  "classes": [
   {
    "id": "warrior",
@@ -25,20 +25,6 @@
      "attr": "minecraft:generic.max_health",
      "op": "add",
      "v": 4.0
-    }
-   ],
-   "arts": [
-    {
-     "id": "war_cry",
-     "name": "War Cry",
-     "cd": 14,
-     "desc": "Knock back and hurt foes around you; gain 4 absorption."
-    },
-    {
-     "id": "shield_wall",
-     "name": "Shield Wall",
-     "cd": 16,
-     "desc": "For a second nothing hurts you; then a blast for what you stopped."
     }
    ]
   },
@@ -72,20 +58,6 @@
      "op": "multiply_base",
      "v": 0.08
     }
-   ],
-   "arts": [
-    {
-     "id": "volley",
-     "name": "Volley",
-     "cd": 12,
-     "desc": "Loose a fan of seven arrows."
-    },
-    {
-     "id": "snare",
-     "name": "Snare",
-     "cd": 14,
-     "desc": "A ring on the floor roots and chills what walks in, for 12 seconds."
-    }
    ]
   },
   {
@@ -110,20 +82,6 @@
     {
      "t": "lifesteal",
      "v": 0.03
-    }
-   ],
-   "arts": [
-    {
-     "id": "bloodleap",
-     "name": "Bloodleap",
-     "cd": 10,
-     "desc": "Pay 10% of your health; leap and slam down."
-    },
-    {
-     "id": "rend",
-     "name": "Rend",
-     "cd": 9,
-     "desc": "A cone before you: hurts and adds three Bleed."
     }
    ]
   },
@@ -156,20 +114,6 @@
      "dur": 40,
      "amp": 0,
      "chance": 1
-    }
-   ],
-   "arts": [
-    {
-     "id": "riposte",
-     "name": "Riposte",
-     "cd": 12,
-     "desc": "For 1.5 s the next blow on you is stopped and answered for three times your blow."
-    },
-    {
-     "id": "phantom_step",
-     "name": "Phantom Step",
-     "cd": 9,
-     "desc": "Step behind the foe you look at; your next blow crits."
     }
    ]
   },
@@ -206,20 +150,6 @@
      "amp": 0,
      "chance": 1
     }
-   ],
-   "arts": [
-    {
-     "id": "flame_nova",
-     "name": "Flame Nova",
-     "cd": 14,
-     "desc": "Foes within 6 burn and take your blow's worth."
-    },
-    {
-     "id": "ember_wake",
-     "name": "Ember Wake",
-     "cd": 16,
-     "desc": "For 12 s your dashes leave fire that burns foes."
-    }
    ]
   },
   {
@@ -252,59 +182,6 @@
      "attr": "minecraft:generic.movement_speed",
      "op": "multiply_base",
      "v": -0.1
-    }
-   ],
-   "arts": [
-    {
-     "id": "bastion",
-     "name": "Bastion",
-     "cd": 18,
-     "desc": "Resistance II for 5 s; foes within 10 turn on you."
-    },
-    {
-     "id": "anchor",
-     "name": "Anchor",
-     "cd": 15,
-     "desc": "Pull foes within 8 to you; a second later, a shockwave."
-    }
-   ]
-  },
-  {
-   "id": "summoner",
-   "name": "Summoner",
-   "lean": "Mind",
-   "desc": "Calls allies to fight beside it. +10% ally strength for each relic held.",
-   "kit": {
-    "head": "minecraft:leather_helmet",
-    "chest": "minecraft:leather_chestplate",
-    "legs": "minecraft:leather_leggings",
-    "feet": "minecraft:leather_boots",
-    "items": [
-     "minecraft:wooden_sword",
-     "minecraft:bow",
-     "minecraft:arrow*48",
-     "minecraft:cooked_beef*8"
-    ]
-   },
-   "fx": [
-    {
-     "t": "ally_power",
-     "v": 0.1,
-     "tag": "relic"
-    }
-   ],
-   "arts": [
-    {
-     "id": "call_pack",
-     "name": "Call the Pack",
-     "cd": 20,
-     "desc": "Three wolves fight beside you for 30 s."
-    },
-    {
-     "id": "stone_friend",
-     "name": "Stone Friend",
-     "cd": 28,
-     "desc": "An iron golem fights beside you for 20 s."
     }
    ]
   }

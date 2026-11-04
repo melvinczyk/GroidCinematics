@@ -50,9 +50,6 @@ final class Fight {
         void key(Vec3 at);
 
         void say(ServerPlayer p, String s, boolean bar);
-
-        /** A hex on the player: no dash for {@code ticks}. */
-        void hex(int ticks);
     }
 
     /** A boss's rule, on the door: what the run adds to the mod's own fight (docs/delve/OVERHAUL.md section 4). */
@@ -130,7 +127,7 @@ final class Fight {
         }
     }
 
-    private enum Zk { FIRE, BLAST, ROOT, LINE, RING, HEX }
+    private enum Zk { FIRE, BLAST, ROOT, LINE, RING }
 
     /** A patch of ground that hurts: burning ground (live at once), a mortar blast or a jailer's root (each goes off once, at {@code arm}). */
     private record Zone(Zk k, Vec3 at, double r, int arm, int until, @Nullable Mob by, float dmg, @Nullable Vec3 to) {
@@ -228,7 +225,7 @@ final class Fight {
 
     /** A boss fight: the mod's boss, its traits and the run's rules. {@link Delve} still decides when the boss is dead. */
     static Fight boss(ServerLevel level, Floor.Chamber c, Theme theme, Director director, int depth, boolean unquiet, RandomSource r, Host host, ServerPlayer p, Mob mob, List<BossRule> rules, int traits) {
-        Fight f = new Fight(level, c, Goal.BOSS, theme, director, depth, unquiet, RoomKind.BOSS, 0, r, host, p);
+        Fight f = new Fight(level, c, Goal.BOSS, theme, director, depth, unquiet, c.kind, 0, r, host, p);
         List<Trait> ts = new ArrayList<>(Director.traits(traits + 1, true, r));
         ts.remove(Trait.SPLITTING);
         ts.remove(Trait.SUMMONER);                                                                   // a boss's adds are its rule's business
@@ -324,7 +321,7 @@ final class Fight {
                     left++;
                     best = Math.max(best, x.charge);
                 }
-                yield "Ritual " + left + " left " + Math.round(best * 100 / RITUAL_CHARGE) + "%";
+                yield "Ritual " + left + " " + Math.round(best * 100 / RITUAL_CHARGE) + "%";
             }
             case WARD -> (wardFell ? "Ward lost " : "Ward " + wardHp + "% ") + Math.max(0, (endsAt - t + 19) / 20) + "s";
             case BOSS -> rules.isEmpty() ? "Boss" : rules.get(0).label + " boss";
@@ -736,8 +733,14 @@ final class Fight {
         int on = 0;
         for (Foe f : foes.values()) {
             double d = f.mob.distanceToSqr(pylon.getX() + 0.5, pylon.getY(), pylon.getZ() + 0.5);
-            if (d < 9) on++;
-            else if (raiding(f) && t % 40 == 0) f.mob.getNavigation().moveTo(pylon.getX() + 0.5, pylon.getY(), pylon.getZ() + 0.5, 1.1);
+            if (d < 16) on++;
+            else if (raiding(f)) {                                                                   // a raider's own AI would turn back to the player: it is drawn on, so walking away never saves the pylon
+                f.mob.setTarget(null);
+                if (t % 40 == 0) f.mob.getNavigation().moveTo(pylon.getX() + 0.5, pylon.getY(), pylon.getZ() + 0.5, 1.1);
+                Vec3 to = new Vec3(pylon.getX() + 0.5 - f.mob.getX(), 0, pylon.getZ() + 0.5 - f.mob.getZ()).normalize().scale(0.22);
+                f.mob.setDeltaMovement(f.mob.getDeltaMovement().add(to));
+                f.mob.hurtMarked = true;
+            }
         }
         if (on == 0) return;
         wardHp = Math.max(0, wardHp - on);
@@ -1123,13 +1126,6 @@ final class Fight {
                         level.playSound(null, m.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 1.4f, 1.6f);
                         f.next[i] = t + 200;
                     }
-                    case HEXING -> {
-                        if (m.distanceToSqr(p) < 400) {
-                            zones.add(new Zone(Zk.HEX, p.position(), 2.0, t + 25, t + 26, m, 0));
-                            level.playSound(null, p.blockPosition(), SoundEvents.ILLUSIONER_PREPARE_BLINDNESS, SoundSource.HOSTILE, 1.2f, 1f);
-                        }
-                        f.next[i] = t + 190;
-                    }
                     case MORTAR -> {
                         if (m.distanceToSqr(p) < 900) {
                             zones.add(new Zone(Zk.BLAST, p.position(), 2.5, t + 30, t + 31, m, 5 + depth * 0.4f));
@@ -1216,18 +1212,6 @@ final class Fight {
                         }
                     double dist = Math.sqrt(dx * dx + dz * dz);
                     if (Math.abs(dist - grown) < 0.9 && p.getY() - z.at().y < 0.8 && p.getY() - z.at().y > -1.6 && ringHit.add(z)) p.hurt(source(z), z.dmg());
-                }
-                case HEX -> {
-                    if (t < z.arm()) {
-                        if (t % 3 == 0) ring(z, ParticleTypes.WITCH);
-                        continue;
-                    }
-                    if (t != z.arm()) continue;
-                    if (in) {
-                        host.hex(80);
-                        host.say(p, "Hexed: no dash for 4 seconds.", true);
-                        p.addEffect(new MobEffectInstance(MobEffects.WITHER, 40, 0));
-                    }
                 }
                 case BLAST, ROOT -> {
                     if (t < z.arm()) {

@@ -401,24 +401,8 @@ public final class CineNetwork {
         }, b -> new PickChoice(b.readVarInt(), b.readVarInt()), PickChoice::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(57, OpenRemembrance.class, (m, b) -> b.writeUtf(m.json(), 262144), b -> new OpenRemembrance(b.readUtf(262144)), OpenRemembrance::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(58, RemembranceBuy.class, (m, b) -> b.writeUtf(m.id(), 64), b -> new RemembranceBuy(b.readUtf(64)), RemembranceBuy::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(59, DelveAct.class, (m, b) -> {
-            b.writeByte(m.what());
-            b.writeFloat(m.dx());
-            b.writeFloat(m.dz());
-        }, b -> new DelveAct(b.readByte(), b.readFloat(), b.readFloat()), DelveAct::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(60, DelveVerbs.class, (m, b) -> {
-            b.writeVarInt(m.dashes());
-            b.writeVarInt(m.dashMax());
-            b.writeVarInt(m.dashPct());
-            b.writeUtf(m.art(), 64);
-            b.writeVarInt(m.artPct());
-            b.writeVarInt(m.artSecs());
-            b.writeVarInt(m.flasks());
-            b.writeVarInt(m.flaskMax());
-            b.writeVarInt(m.secondsLeft());
-            b.writeVarInt(m.relics());
-            b.writeVarInt(m.slots());
-        }, b -> new DelveVerbs(b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf(64), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt()), DelveVerbs::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(59, DelveBuildKey.class, (m, b) -> {}, b -> new DelveBuildKey(), DelveBuildKey::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(60, DelveClock.class, (m, b) -> b.writeVarInt(m.secondsLeft()), b -> new DelveClock(b.readVarInt()), DelveClock::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(61, OpenDelveBook.class, (m, b) -> {
             b.writeByte(m.page());
             b.writeUtf(m.json(), 262144);
@@ -815,22 +799,22 @@ public final class CineNetwork {
         }
     }
 
-    /** Client to server: a delve's verb (docs/delve/OVERHAUL.md section 3): 0 dash along {@code dx, dz}, 1 Art, 2 flask, 3 the Build screen. The server owns every cooldown. */
-    public record DelveAct(int what, float dx, float dz) {
+    /** Client to server: the Build key was pressed. */
+    public record DelveBuildKey() {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             var sender = ctx.get().getSender();
             ctx.get().enqueueWork(() -> {
                 var d = sender == null ? null : com.groid.cinematics.memory.delve.Delve.of(sender);
-                if (d != null) d.act(sender, what, Math.max(-1f, Math.min(1f, dx)), Math.max(-1f, Math.min(1f, dz)));
+                if (d != null) d.buildScreen(sender);
             });
             ctx.get().setPacketHandled(true);
         }
     }
 
-    /** Server to client: how a delve's verbs stand, for the HUD, and the clock. */
-    public record DelveVerbs(int dashes, int dashMax, int dashPct, String art, int artPct, int artSecs, int flasks, int flaskMax, int secondsLeft, int relics, int slots) {
+    /** Server to client: a delve's clock, for the HUD. */
+    public record DelveClock(int secondsLeft) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ui.DelveHud.verbs(this)));
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ui.DelveHud.clock(this)));
             ctx.get().setPacketHandled(true);
         }
     }

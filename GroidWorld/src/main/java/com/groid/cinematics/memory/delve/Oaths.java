@@ -13,7 +13,7 @@ import java.util.Set;
 
 /** Oaths (data/groidcinematics/memory/delve/oaths.json, docs/delve/OVERHAUL.md section 7): a trade taken at the entrance for one delve. Bought as the unlock {@code oath_<id>}. */
 public final class Oaths {
-    public record Oath(String id, String name, String desc, Boon passive, int slots, int draft, int flasks, boolean noShopHeal, boolean nemesis) {}
+    public record Oath(String id, String name, String desc, Boon passive, int slots, int draft, boolean noShopHeal, boolean nemesis) {}
 
     private static List<Oath> all;
 
@@ -33,7 +33,7 @@ public final class Oaths {
                     boon.addProperty("desc", o.get("desc").getAsString());
                     boon.add("fx", o.get("fx"));
                     all.add(new Oath(o.get("id").getAsString(), o.get("name").getAsString(), o.get("desc").getAsString(), DelveData.boonOf(boon),
-                            o.has("slots") ? o.get("slots").getAsInt() : 0, o.has("draft") ? o.get("draft").getAsInt() : 3, o.has("flasks") ? o.get("flasks").getAsInt() : 0,
+                            o.has("slots") ? o.get("slots").getAsInt() : 0, o.has("draft") ? o.get("draft").getAsInt() : 3,
                             o.has("no_shop_heal") && o.get("no_shop_heal").getAsBoolean(), o.has("nemesis") && o.get("nemesis").getAsBoolean()));
                 }
             } catch (Exception e) {

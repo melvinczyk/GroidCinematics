@@ -19,7 +19,7 @@ public final class Pact {
             "no opening gift; Remembrance perks halved",
             "the Dread comes at 5 minutes, not 10",
             "bosses carry two rules",
-            "flasks refill only at guardians",
+            "rests and mending rooms heal a quarter",
             "guardians gain a trait; a Nemesis on every floor from the second"};
     private static final String TAG = "groid_pact";
 
@@ -46,7 +46,7 @@ public final class Pact {
     }
 
     public static float healMult(int level) {
-        return has(level, 2) ? 0.5f : 1f;
+        return has(level, 9) ? 0.25f : has(level, 2) ? 0.5f : 1f;
     }
 
     public static double budgetMult(int level) {

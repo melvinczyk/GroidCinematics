@@ -24,9 +24,7 @@ import java.util.Map;
  * {@code class_<id>}.
  */
 public final class Classes {
-    public record Art(String id, String name, int cd, String desc) {}
-
-    public record Cls(String id, String name, String lean, String desc, Map<String, String> armour, List<String> items, Boon passive, List<Art> arts) {
+    public record Cls(String id, String name, String lean, String desc, Map<String, String> armour, List<String> items, Boon passive) {
         /** The Remembrance unlock that opens this class ("" for the Warrior). */
         public String unlock() {
             return id.equals(WARRIOR) ? "" : "class_" + id;
@@ -57,29 +55,13 @@ public final class Classes {
                     boon.addProperty("desc", o.get("desc").getAsString());
                     boon.add("fx", o.get("fx"));
                     all.add(new Cls(o.get("id").getAsString(), o.get("name").getAsString(), o.get("lean").getAsString(), o.get("desc").getAsString(), armour, items,
-                            DelveData.boonOf(boon), arts(o)));
+                            DelveData.boonOf(boon)));
                 }
             } catch (Exception e) {
                 GroidCinematics.LOG.error("[delve] cannot read classes.json", e);
             }
         }
         return all;
-    }
-
-    private static List<Art> arts(JsonObject o) {
-        List<Art> out = new ArrayList<>();
-        if (o.has("arts")) for (JsonElement e : o.getAsJsonArray("arts")) {
-            JsonObject a = e.getAsJsonObject();
-            out.add(new Art(a.get("id").getAsString(), a.get("name").getAsString(), a.get("cd").getAsInt(), a.get("desc").getAsString()));
-        }
-        return out;
-    }
-
-    /** The Arts of {@code c} open to a player with these unlocks: the first always, the second by its deed. */
-    public static List<Art> openArts(Cls c, java.util.Set<String> owned) {
-        List<Art> out = new ArrayList<>();
-        for (int i = 0; i < c.arts().size(); i++) if (i == 0 || owned.contains("art2_" + c.id())) out.add(c.arts().get(i));
-        return out;
     }
 
     public static Cls of(String id) {

@@ -311,23 +311,23 @@
    "title": "A Still Spring",
    "options": [
     {
-     "label": "Fill your flask",
-     "text": "Free. One flask back.",
+     "label": "Drink",
+     "text": "Free. Heal 25%.",
      "gain": [
       {
-       "flask": 1
+       "heal": 0.25
       }
      ]
     },
     {
      "label": "Drink deep",
-     "text": "Lose a heart for the run. Two flasks back and a rare boon draft.",
+     "text": "Lose a heart for the run. Heal 50% and a rare boon draft.",
      "cost": {
       "heart": 1
      },
      "gain": [
       {
-       "flask": 2
+       "heal": 0.5
       },
       {
        "boon": "rare"

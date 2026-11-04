@@ -15,7 +15,7 @@ public enum Facet {
     WARLIKE("Warlike", "One more elite a floor. Spoils +20%.", 1.2),
     MERCANTILE("Mercantile", "A shop and a forge every floor. Fragments +25%. Rooms pay plain boons.", 1.0),
     RELIQUARY("Reliquary", "Begin with a relic pick. Relic rooms are likelier. No shrines.", 1.0),
-    HALLOWED("Hallowed", "One more rest a floor, one more flask. Spoils -25%.", 0.75),
+    HALLOWED("Hallowed", "One more rest a floor. Spoils -25%.", 0.75),
     HAUNTED("Haunted", "A Nemesis door on floors 2 and 3.", 1.0),
     DUST_VEINED("Dust-veined", "The payout: gem dust x2, material x0.75.", 1.0),
     DEEP_VEINED("Deep-veined", "The payout: material x1.4, no gem dust.", 1.0),

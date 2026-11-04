@@ -35,26 +35,12 @@ Hades, Gungeon, Gunfire Reborn and Ravenswatch wiki pages (402). What is said ab
 | Enabling items rescue weak runs; win-more is a rare payoff | gamedesign.gg | commons enable, evolutions pay off; draft guarantees (section 6) |
 | Meta is an on-ramp, not an escalator | gamedesign.gg | unlocks and deeds widen; only a few small power perks |
 | Each stack has a named curve; exponential needs a hard cap | RoR2 wiki | every proc has a cooldown or cap; damage multiplier soft cap in `Build` |
-| Boss cells mix numbers with rule changes, and limit flasks | Dead Cells wiki | flasks as a resource; Pact 7-10 are rule changes, one limits flasks |
+| Boss cells mix numbers with rule changes | Dead Cells wiki | Pact 7-10 are rule changes |
 | Uncapped doubling reroll costs break; decks with spacing control repetition | Noita wiki | capped reroll cost; no boon offered twice in a row |
 
-## 3. The player's verbs (`Arts.java`, keys in `DelveKeys`)
+## 3. The player's verbs: removed
 
-Bound only inside a delve, rebindable; the HUD names the keys and shows the cooldowns.
-
-- **Dash** (Left Alt): a burst along your movement, brief invulnerability, 5 s, 1 charge. The answer to every telegraph; Step boons and relics hang off it.
-- **Art** (Caps Lock): your class's active ability, 10-18 s. Each class has two; the second is earned by a deed (Hades' aspects). Scales from your hits, so bows and swords both work.
-- **Flask** (`` ` ``): heals 35% over a second, slows you while you drink. 2 charges, refilled at rests and guardians. Replaces chewing beef as the plan; the resource you ration.
-
-| Class | First art | Second art (deed) |
-|---|---|---|
-| Warrior | War Cry: knock back and hurt around you, gain a shield | Shield Wall: 1 s of no harm, then a blast for what you stopped |
-| Ranger | Volley: a fan of seven arrows | Snare: a ring on the floor that roots what walks in |
-| Berserker | Bloodleap: pay 10% health, leap, slam | Rend: a cone of bleeding |
-| Duelist | Riposte: the next blow on you is stopped and answered | Phantom Step: behind your target, the next blow crits |
-| Pyromancer | Flame Nova: ignite all around | Ember Wake: your dashes leave fire for 12 s |
-| Bulwark | Bastion: resistance, foes drawn to you | Anchor: pull foes in, then a shockwave |
-| Summoner (new, was "not built") | Call the Pack: three wolves for 30 s | Stone Friend: an iron golem for 20 s |
+A dash, class Arts and a flask on keys were built in this pass and **removed the same day on the owner's call** ("really bad"), with the Summoner class, the Hexing trait, and the relics, boons, oaths and deeds that hung off them. Do not bring them back without asking. What survived was moved onto kills, crits and fight starts. `/groid memory delve` and the Build key (`]`) remain.
 
 ## 4. Combat
 
@@ -62,7 +48,7 @@ Bound only inside a delve, rebindable; the HUD names the keys and shows the cool
 
 **Squads** (`Director.Squad`): a fight has a shape, named when it starts: **Phalanx** (brutes in front, shooters high), **Swarm** (more, cheaper), **Snipers** (shooters and one brute), **Hunters** (skirmishers and flyers), or mixed. Thin tables (Toxic has three foes) feel wider.
 
-**New elite traits:** **Charger** (a line on the floor, then it charges down it), **Nova** (an expanding ring: jump or dash it), **Reflecting** (shimmers for 2 s: hits in that window come back at half), **Hexing** (a ring that stops your dash for 4 s).
+**New elite traits:** **Charger** (a line on the floor, then it charges down it), **Nova** (an expanding ring: jump it), **Reflecting** (shimmers for 2 s: hits in that window come back at half).
 
 **New goals** (`Goal`), all on the door sign:
 | Goal | How it plays |
@@ -83,7 +69,7 @@ Bound only inside a delve, rebindable; the HUD names the keys and shows the cool
 
 ## 5. Builds: procs, statuses, reactions, relics
 
-**Procs** (`Boon.Effect` `t: "proc"`): on `hit crit kill hurt dash art flask room_start room_clear elite_kill` do `burst nova ignite chill shock bleed heal absorb effect frag cdr dash`, conditional on `when`, with chance, cooldown and tag scaling. Data only.
+**Procs** (`Boon.Effect` `t: "proc"`): on `hit crit kill hurt room_start room_clear elite_kill` do `burst nova chain ignite chill shock bleed poison mark heal absorb effect frag`, conditional on `when`, with chance, cooldown and tag scaling. Data only.
 
 **Statuses and reactions** (`Status.java`): Burning, Chilled, Poisoned (the game's own), **Shock** and **Bleed** (ours, stacking). Two statuses on one foe react, always, once per 2 s per foe, and scale from your hits, never from the foe's health:
 
@@ -95,9 +81,9 @@ Bound only inside a delve, rebindable; the HUD names the keys and shows the cool
 | **Fester** | Poisoned + Bleed | the poison spreads to foes around it |
 | **Rupture** | a mark bursts on a bleeding foe | the bleed is paid out at once |
 
-That is the discovery engine: a fire weapon, a frost relic and a dash that chills can make a build nobody listed. Found reactions go in the codex.
+That is the discovery engine: a fire weapon and a frost relic can make a build nobody listed. Found reactions go in the codex.
 
-**Relics** (`relics.json`, 54): unique, one each, a slot cap (3, +1 per floor, +1 from the Collector's Oath). Most change a rule and carry a cost. Taken from elite drops (a quarter), Relic rooms, vaults, shops, Nemeses, events. Full slots: choose one to drop.
+**Relics** (`relics.json`, 40): unique, one each, a slot cap (3, +1 per floor, +1 from the Collector's Oath). Most change a rule and carry a cost. Taken from elite drops (a quarter), Relic rooms, vaults, shops, Nemeses, events. Full slots: choose one to drop.
 **Evolutions:** a relic with `evolve` becomes a stronger one when you hold enough of its tag ("Ember Censer" with 4 fire becomes "Inferno Censer"). The recipe shows as ??? until found.
 
 **Curios** (`curios.json`): the pack's Artifacts and Odd Accessories, picked by hand for what works without their own levelling (the Relics-mod family needs research and Blood Magic and is left out). Worn in their slots, tagged for synergies. The third card of a gear pick.
@@ -120,7 +106,7 @@ An orb now has three layers:
 | Warlike | one more elite a floor; spoils +20% |
 | Mercantile | a shop and a forge every floor; Fragments +25%; rare boon rooms become plain |
 | Reliquary | starts with a relic pick; relic rooms likelier; no shrine |
-| Hallowed | one more rest, one more flask; spoils -25% |
+| Hallowed | one more rest; spoils -25% |
 | Haunted | a Nemesis door on floors 2 and 3 for sure |
 | Dust-veined / Deep-veined / Sigil-marked | changes what the payout is: dust x2, material x1.4 with no dust, or sigil rolls x3 |
 | Keyed | rare: opens one named room set, so its boss can be sought |
@@ -129,19 +115,19 @@ An orb now has three layers:
 
 ## 7. Permanent progression
 
-- **Paths:** the unlock tree, with Insight, Fortune, Vigor, Arsenal, Legend, Class as before, and new unlocks: Relic Lore, Deep Pockets (flask), Ember Reserve, Oaths.
-- **Oaths** (`oaths.json`, one per run, chosen at the entrance, each a trade): **Steel** (+20% damage, shops sell no heal), **Collector** (+1 relic slot, drafts offer two), **Pathfinder** (Fragments +30%, Nemesis signs show the boss, -10% health), **Ash** (no flasks; kills heal 2), **Tempest** (dash cooldown halved, art cooldown +50%). These are the specialisations: different games, not five versions of more damage.
-- **Deeds** (`deeds.json`, 32): objectives with rewards: "Clear as the Bulwark" opens its second art; "Evolve a relic" opens a relic pool; "Slay a Nemesis at Pact 3"... Shown on the Remembrance screen with progress. Always something to work toward.
-- **Pacts to 10:** 7 **Hunted** (the Dread at 5 minutes), 8 **Crowned** (bosses carry two rules), 9 **Parched** (flasks refill only at guardians), 10 **Last Light** (guardians gain a trait, a Nemesis on every floor from 2). Spoils x2.5 at Pact 10 (and Pact 6 now pays: it did not).
+- **Paths:** the unlock tree, with Insight, Fortune, Vigor, Arsenal, Legend, Class as before, and new unlocks: Relic Lore, Oaths.
+- **Oaths** (`oaths.json`, one per run, chosen at the entrance, each a trade): **Steel** (+20% damage, shops sell no heal), **Collector** (+1 relic slot, drafts offer two), **Pathfinder** (Fragments +30%, Nemesis signs show the boss, -10% health), **Ash** (no natural healing; kills heal 2), **Tempest** (+25% attack speed, 15% more damage taken). These are the specialisations: different games, not five versions of more damage.
+- **Deeds** (`deeds.json`, 30): objectives with rewards: "Set off a hundred reactions" opens a relic pool; "Clear as the Bulwark"; "Slay a Nemesis at Pact 3"... Shown on the Remembrance screen with progress. Always something to work toward.
+- **Pacts to 10:** 7 **Hunted** (the Dread at 5 minutes), 8 **Crowned** (bosses carry two rules), 9 **Parched** (rests and mending rooms heal a quarter), 10 **Last Light** (guardians gain a trait, a Nemesis on every floor from 2). Spoils x2.5 at Pact 10 (and Pact 6 now pays: it did not).
 
 ## 8. The loop, stage by stage
 
 | Stage | The decision |
 |---|---|
 | Orb in hand | which tier, which facet, which Pact, attune or not |
-| Entrance | class, art, oath; spend Echoes |
+| Entrance | class, oath; spend Echoes |
 | Doors | signs show the kind, goal, reward, mutator, bounty; which rooms past the quota |
-| Fights | who first (knacks, traits), when to dash, art, flask |
+| Fights | who first (knacks, traits), where to stand |
 | Rewards | three different cards; skip for Fragments; keep or swap a relic |
 | Quiet rooms | shop, forge, event, altar, rest: what to spend on |
 | Guardian | ways down, or Wake with the bank |
@@ -176,13 +162,13 @@ Values remain the owner's to tune: `rewards.json` is still marked as such, and n
 
 | Thing | Lives |
 |---|---|
-| Boons, relics, curios, curses, Fragments, run gear, flasks, cooldowns, statuses | the run; the Journal strips and restores the player |
-| Echoes, unlocks, deeds, Pact, codex, oaths, arts | Remembrance: dungeon only, never overworld power |
+| Boons, relics, curios, curses, Fragments, run gear, statuses | the run; the Journal strips and restores the player |
+| Echoes, unlocks, deeds, Pact, codex, oaths | Remembrance: dungeon only, never overworld power |
 | Materials, dust, sigils, gems, orb back | the overworld: the payout, only on a clear or a Wake |
 
 ## 12. Not built, and why
 
-- **Engineer**: needs its own mechanics; Summoner proved the pattern but turrets do not exist yet.
+- **Engineer, Summoner**: need their own mechanics.
 - **Weekly seed**: the owner set it aside.
 - **Party runs**: decided solo first; `Delve` remains per player.
 - **Secret rooms behind cracked walls:** need a marker in every template; the Nemesis door covers the "hidden danger" need for now.
@@ -190,4 +176,4 @@ Values remain the owner's to tune: `rewards.json` is still marked as such, and n
 
 ## Dev
 
-`/groid memory delve art|dash|flask|build|relic <id>|facet <id>|deed`, plus the older `next|skip|state|grant|echoes|pact`. `-Pautoshot=delveverbs` exercises the verbs, a reaction, the new goals and the summary, frames `run/screenshots/verbs_*.png`.
+`/groid memory delve build|verbs|relic <id>|facet <id>`, plus the older `next|skip|state|grant|echoes|pact`. `-Pautoshot=delveverbs` exercises a reaction, the new goals and the summary, frames `run/screenshots/verbs_*.png`.

@@ -94,7 +94,6 @@ public final class Delve {
     private boolean woke, secondWindUsed, bossBanked;
     private int freeRerollFloor = -1;
     // the overhaul (docs/delve/OVERHAUL.md)
-    private final Arts arts = new Arts(this);
     @Nullable private Facet facet;
     private String keyedSet = "";
     private final List<Fight.BossRule> bossRules = new ArrayList<>();
@@ -102,11 +101,7 @@ public final class Delve {
     private final java.util.Set<String> awakened = new java.util.HashSet<>();
     private int elites, nemeses, bounties, evolved, reactions, gemsOwed, floorAge, dreadDue, huntersOwed, forgeUses, entranceGroup;
     private String lastHit = "", lastRoom = "";
-    private CineNetwork.DelveVerbs lastVerbs;
-
-    Arts arts() {
-        return arts;
-    }
+    private CineNetwork.DelveClock lastClock;
 
     int depthNow() {
         return depth();
@@ -130,7 +125,6 @@ public final class Delve {
     /** A reaction went off: counted, and the first of its kind goes in the codex. */
     void reacted(ServerPlayer p, String name) {
         reactions++;
-        if (build.reactionCdr > 0) arts.cut((float) build.reactionCdr);
         if (mem.found.add("reaction:" + name)) {
             Remembrance.changed(p.server);
             say(p, "A reaction: " + name + ". It goes in the codex.", false);
@@ -195,7 +189,6 @@ public final class Delve {
             r.add("clears.class." + (build.cls == null ? Classes.WARRIOR : build.cls.id()), 1);
             r.add("clears.theme." + theme.id(), 1);
             for (int i = 0; i <= pact; i++) r.add("clears.pact." + i, 1);
-            if (arts.drunk == 0) r.add("dry_clears", 1);
             if (build.curses.size() >= 3) r.add("cursed_clears", 1);
             if (goalsWon.containsAll(List.of("HOLD", "RITUAL", "WARD"))) r.add("all_goals", 1);
         }
@@ -246,10 +239,9 @@ public final class Delve {
     }
 
     /** The Build screen (docs/delve/OVERHAUL.md section 5): everything the run holds. */
-    void buildScreen(ServerPlayer p) {
+    public void buildScreen(ServerPlayer p) {
         com.google.gson.JsonObject v = new com.google.gson.JsonObject();
         v.addProperty("cls", className());
-        v.addProperty("art", arts.art == null ? "" : arts.art.name() + ": " + arts.art.desc());
         v.addProperty("oath", build.oath == null ? "" : build.oath.name() + ": " + build.oath.desc());
         v.addProperty("facet", facet == null ? "" : facet.label + ": " + facet.desc);
         v.addProperty("pact", pact);
@@ -268,18 +260,6 @@ public final class Delve {
         for (String f : mem.found) if (f.startsWith("reaction:")) re.add(f.substring(9));
         v.add("reactions", re);
         CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), new CineNetwork.OpenDelveBook(0, v.toString()));
-    }
-
-    /** A verb from the keys: 0 dash, 1 Art, 2 flask, 3 the Build screen. */
-    public void act(ServerPlayer p, int what, double dx, double dz) {
-        if (floor == null) return;
-        switch (what) {
-            case 0 -> arts.dash(p, dx, dz);
-            case 1 -> arts.art(p);
-            case 2 -> arts.flask(p);
-            case 3 -> buildScreen(p);
-            default -> { }
-        }
     }
 
     public Delve(ServerLevel level, BlockPos origin, OrbTier tier, boolean unquiet, RandomSource rnd, UUID player) {
@@ -330,11 +310,9 @@ public final class Delve {
         if (cls != null) {
             Classes.equip(p, cls);
             build.cls = cls;
-            arts.art = artOf(cls);
             build.apply(p);
             p.setHealth(p.getMaxHealth());
         }
-        arts.bonuses((perk("deep_pockets") ? 1 : 0) + (facet == Facet.HALLOWED ? 1 : 0), perk("second_stride") ? 1 : 0);
         director.bonusTraits = Pact.extraTraits(pact);
         director.budgetMult = Pact.budgetMult(pact);
         director.guardianBonus = Pact.has(pact, 10) ? 1 : 0;
@@ -348,14 +326,6 @@ public final class Delve {
         Remembrance.changed(p.server);
         if (pact > 0) say(p, "Pact " + pact + ": " + Pact.NAMES[pact] + ".", false);
         altar(p);
-    }
-
-    /** The Art taken for {@code c}: the player's choice if it is still open, else the class's first. */
-    private Classes.Art artOf(Classes.Cls c) {
-        List<Classes.Art> open = Classes.openArts(c, mem.owned);
-        String want = mem.arts.get(c.id());
-        for (Classes.Art a : open) if (a.id().equals(want)) return a;
-        return open.isEmpty() ? null : open.get(0);
     }
 
     /** The boss's rule, chosen when the run starts so its door can say (two at Pact 8). */
@@ -601,7 +571,6 @@ public final class Delve {
                     relicPick(p, () -> run(p, c, gains));
                     return;
                 }
-                case "flask" -> arts.refill((int) v.v());
                 default -> { }
             }
         }
@@ -633,7 +602,7 @@ public final class Delve {
             return false;
         });
         ped(entranceGroup, spots.get(1), Component.literal("Prepare\n").withStyle(net.minecraft.ChatFormatting.AQUA)
-                .append(Component.literal("Class, Art and Oath, until your first fight is won").withStyle(net.minecraft.ChatFormatting.WHITE)), new ItemStack(net.minecraft.world.item.Items.IRON_SWORD), () -> {
+                .append(Component.literal("Class and Oath, until your first fight is won").withStyle(net.minecraft.ChatFormatting.WHITE)), new ItemStack(net.minecraft.world.item.Items.IRON_SWORD), () -> {
             if (floorNo > 0 || clearedHere > 0) {
                 say(p, "Too late to change your way of fighting.", true);
                 return false;
@@ -641,7 +610,7 @@ public final class Delve {
             prepareClass(p);
             return false;
         });
-        say(p, "You fight as the " + className() + (arts.art != null ? ", with " + arts.art.name() : "") + (build.oath != null ? ", under the " + build.oath.name() : "") + ". " + mem.echoes + " Echoes to spend.", false);
+        say(p, "You fight as the " + className() + (build.oath != null ? ", under the " + build.oath.name() : "") + ". " + mem.echoes + " Echoes to spend.", false);
         Runnable relic = facet == Facet.RELIQUARY ? () -> relicPick(p, () -> { }) : () -> { };
         Runnable gift = perk("first_gift") && !Pact.has(pact, 6) ? () -> draft(p, s, 0, relic) : relic;
         if (perk("armoury_key")) gearPick(p, s, RunLoot.Source.VAULT, gift);
@@ -652,44 +621,47 @@ public final class Delve {
         return new CineNetwork.PickCard("boon", icon, name, on ? 0xFFD24A : 0xE0C080, on ? 3 : 1, label, text, List.of(), note);
     }
 
-    /** The first step of preparing: the class. Then its Art, then an Oath. */
+    /** A pick of any length on a screen that holds three cards: two and a "More" when they do not fit. {@code act} gets the index into {@code all}; its answer settles the pick. */
+    private void pagedPick(ServerPlayer p, String title, List<CineNetwork.PickCard> all, int skip, int page, java.util.function.IntPredicate act) {
+        if (all.size() <= 3) {
+            openPick(p, title, all, 0, skip, act);
+            return;
+        }
+        int pages = (all.size() + 1) / 2, first = page * 2 % Math.max(1, all.size());
+        List<CineNetwork.PickCard> cards = new ArrayList<>();
+        for (int i = 0; i < 2 && first + i < all.size(); i++) cards.add(all.get(first + i));
+        int shown = cards.size();
+        cards.add(plain("More", "Page " + (page % pages + 1) + " of " + pages, "See the others.", "", false, new ItemStack(net.minecraft.world.item.Items.BOOK)));
+        openPick(p, title, cards, 0, skip, i -> {
+            if (i == -1) return act.test(-1);
+            if (i < 0 || i >= cards.size()) return false;
+            if (i == shown) {
+                pagedPick(p, title, all, skip, (page + 1) % pages, act);
+                return true;
+            }
+            return act.test(first + i);
+        });
+    }
+
+    /** The first step of preparing: the class. Then an Oath. */
     private void prepareClass(ServerPlayer p) {
         List<Classes.Cls> open = Classes.open(mem.owned);
         if (open.size() <= 1) {
-            prepareArt(p);
+            prepareOath(p);
             return;
         }
         List<CineNetwork.PickCard> cards = new ArrayList<>();
         for (Classes.Cls c : open) cards.add(plain(c.name(), "Class", c.desc() + " Leans to " + c.lean() + ".", c == build.cls ? "Current" : "", c == build.cls, Classes.stack(c.items().get(0))));
-        openPick(p, "Your way of fighting", cards, 0, -1, i -> {
+        pagedPick(p, "Your way of fighting", cards, -1, 0, i -> {
             if (i < 0 || i >= open.size()) return false;
             Classes.Cls c = open.get(i);
             if (c != build.cls) {
                 Classes.equip(p, c);
                 build.cls = c;
                 mem.cls = c.id();
-                arts.art = artOf(c);
                 build.apply(p);
                 Remembrance.changed(p.server);
             }
-            prepareArt(p);
-            return true;
-        });
-    }
-
-    private void prepareArt(ServerPlayer p) {
-        List<Classes.Art> open = build.cls == null ? List.of() : Classes.openArts(build.cls, mem.owned);
-        if (open.size() <= 1) {
-            prepareOath(p);
-            return;
-        }
-        List<CineNetwork.PickCard> cards = new ArrayList<>();
-        for (Classes.Art a : open) cards.add(plain(a.name(), "Art, " + a.cd() + " s", a.desc(), a == arts.art ? "Current" : "", a == arts.art, Classes.stack(build.cls.items().get(0))));
-        openPick(p, "Your Art", cards, 0, -1, i -> {
-            if (i < 0 || i >= open.size()) return false;
-            arts.art = open.get(i);
-            mem.arts.put(build.cls.id(), arts.art.id());
-            Remembrance.changed(p.server);
             prepareOath(p);
             return true;
         });
@@ -703,13 +675,12 @@ public final class Delve {
         }
         List<CineNetwork.PickCard> cards = new ArrayList<>();
         cards.add(plain("No oath", "Oath", "Fight free of any promise.", build.oath == null ? "Current" : "", build.oath == null, new ItemStack(net.minecraft.world.item.Items.PAPER)));
-        for (Oaths.Oath o : open.subList(0, Math.min(open.size(), 3))) cards.add(plain(o.name(), "Oath", o.desc(), o == build.oath ? "Current" : "", o == build.oath, new ItemStack(net.minecraft.world.item.Items.WRITABLE_BOOK)));
-        openPick(p, "Your Oath", cards, 0, -1, i -> {
+        for (Oaths.Oath o : open) cards.add(plain(o.name(), "Oath", o.desc(), o == build.oath ? "Current" : "", o == build.oath, new ItemStack(net.minecraft.world.item.Items.WRITABLE_BOOK)));
+        pagedPick(p, "Your Oath", cards, -1, 0, i -> {
             if (i < 0 || i >= cards.size()) return false;
             build.oath = i == 0 ? null : open.get(i - 1);
             mem.oath = build.oath == null ? "" : build.oath.id();
             build.apply(p);
-            arts.refill(99);
             Remembrance.changed(p.server);
             return true;
         });
@@ -732,7 +703,6 @@ public final class Delve {
         endEvents();
         collectAll(p);
         closePick(p);
-        arts.clearAll();
         if (p != null) hud(p, false);
         if (minotaur) MinotaurBout.end(level, player);
         if (p != null) build.strip(p);
@@ -743,7 +713,6 @@ public final class Delve {
 
     /** Builds floor {@code floorNo} along {@link #route} and puts {@code p} in its entrance. */
     private void descend(ServerPlayer p) {
-        arts.clearAll();
         floorAge = 0;
         dreadDue = (Pact.has(pact, 7) ? 5 : 10) * 1200;
         huntersOwed = 0;
@@ -853,7 +822,8 @@ public final class Delve {
         age++;
         if (pedCooldown > 0) pedCooldown--;
         if (floor == null) return null;
-        arts.tick(p);
+        build.clock++;
+        if (age % 20 == 0) DelveEvents.statusTick(this, p);
         clock(p);
         dread(p);
         Floor.Chamber here = floor.at(p.blockPosition());
@@ -1034,11 +1004,6 @@ public final class Delve {
         public void say(ServerPlayer p, String s, boolean bar) {
             Delve.this.say(p, s, bar);
         }
-
-        @Override
-        public void hex(int ticks) {
-            arts.hex(ticks);
-        }
     };
 
     /** The player struck {@code pos} (from {@link DelveEvents}): true when it was a nest of the fight, and the blow is spent on it. */
@@ -1181,7 +1146,6 @@ public final class Delve {
         if (c.kind == RoomKind.GUARDIAN) {
             c.cleared = true;
             spoils.guardian();
-            arts.refill(1);
             say(p, "The guardian falls.", false);
             draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.GUARDIAN, () -> routes(p, c)));
             return;
@@ -1347,10 +1311,9 @@ public final class Delve {
     private void rest(ServerPlayer p, Floor.Chamber c) {
         int g = ++groups;
         List<BlockPos> spots = spots(c, 2);
-        ped(g, spots.get(0), Component.literal("Rest\nHeal 60%, lift a curse, fill your flasks").withStyle(net.minecraft.ChatFormatting.GREEN), () -> {
+        ped(g, spots.get(0), Component.literal("Rest\nHeal 60%, lift a curse").withStyle(net.minecraft.ChatFormatting.GREEN), () -> {
             p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.6f * Pact.healMult(pact)));
             if (perk("mended_mind")) p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), 4f));
-            if (!Pact.has(pact, 9)) arts.refill(99);
             if (!build.curses.isEmpty()) build.curses.remove(0);
             build.apply(p);
             c.cleared = true;
@@ -1364,7 +1327,6 @@ public final class Delve {
             }
             fragments -= fee;
             p.setHealth(p.getMaxHealth());
-            if (!Pact.has(pact, 9)) arts.refill(99);
             build.curses.clear();
             build.apply(p);
             c.cleared = true;
@@ -1577,9 +1539,9 @@ public final class Delve {
     private void relicDrop(ServerPlayer p, Boon got, Runnable then) {
         List<Boon> held = build.relics();
         List<CineNetwork.PickCard> cards = new ArrayList<>();
-        for (Boon b : held.subList(0, Math.min(held.size(), 3))) cards.add(PickCards.boon(b, 1, DelveItems.rune("blank")));
-        openPick(p, "No slot left: give up one for " + got.name(), cards, 0, 0, i -> {
-            if (i >= 0 && i < cards.size()) {
+        for (Boon b : held) cards.add(PickCards.boon(b, 1, DelveItems.rune("blank")));
+        pagedPick(p, "No slot left: give up one for " + got.name() + ", or keep what you hold", cards, 0, 0, i -> {
+            if (i >= 0 && i < held.size()) {
                 build.stacks.remove(held.get(i).id());
                 take(p, got);
             }
@@ -1938,10 +1900,9 @@ public final class Delve {
             CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), m);
         }
         if (!on || floor == null) return;
-        CineNetwork.DelveVerbs v = new CineNetwork.DelveVerbs(arts.dashes(), arts.dashMax(), arts.dashPct(), arts.art == null ? "" : arts.art.name(), arts.artPct(), arts.artSecs(), arts.flasks(), arts.flaskMax(),
-                Math.max(0, (MemoryRealm.DELVE_LIMIT_TICKS - age) / 20), build.relicCount(), build.relicSlots(floorNo));
-        if (v.equals(lastVerbs)) return;
-        lastVerbs = v;
+        CineNetwork.DelveClock v = new CineNetwork.DelveClock(Math.max(0, (MemoryRealm.DELVE_LIMIT_TICKS - age) / 20));
+        if (v.equals(lastClock)) return;
+        lastClock = v;
         CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), v);
     }
 
@@ -2102,24 +2063,10 @@ public final class Delve {
         if (b != null) take(p, b);
     }
 
-    /** Dev ({@code -Pautoshot=delveverbs}): casts {@code id} now, whatever the class. */
-    public void devArt(ServerPlayer p, String id) {
-        for (Classes.Cls c : Classes.all()) for (Classes.Art a : c.arts()) if (a.id().equals(id)) arts.art = a;
-        arts.devReady();
-        arts.art(p);
-    }
-
-    /** Dev: the Art ids there are. */
-    public static List<String> devArts() {
-        List<String> out = new ArrayList<>();
-        for (Classes.Cls c : Classes.all()) for (Classes.Art a : c.arts()) out.add(a.id());
-        return out;
-    }
-
     /** Dev: two statuses on the nearest foe, to see them react. Answers the run's reactions so far. */
     public int devReact(ServerPlayer p) {
         Mob near = null;
-        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(40), q -> q.isAlive() && !DelveEvents.ally(q) && q.getTags().contains(MemoryRealm.TAG)))
+        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(40), q -> q.isAlive() && q.getTags().contains(MemoryRealm.TAG)))
             if (near == null || m.distanceToSqr(p) < near.distanceToSqr(p)) near = m;
         if (near == null) return reactions;
         near.setSecondsOnFire(4);
@@ -2150,6 +2097,17 @@ public final class Delve {
         return kind + " in " + (best.piece == null ? "?" : best.piece.id()) + ": " + devFightState();
     }
 
+    /** Dev: every screen the entrance opens: 0 Remembrance, 1 Prepare's class pick. */
+    public void devEntrance(ServerPlayer p, int which) {
+        if (which == 0) remembrance(p);
+        else prepareClass(p);
+    }
+
+    /** Dev: an event's pick screen, as a room would open it. */
+    public void devEvent(ServerPlayer p) {
+        event(p, floor.rooms.get(0));
+    }
+
     /** Dev: the build screen as the key would open it. */
     public void devBook(ServerPlayer p) {
         buildScreen(p);
@@ -2157,7 +2115,7 @@ public final class Delve {
 
     /** Dev: how the verbs stand. */
     public String devVerbs() {
-        return "dash " + arts.dashes() + "/" + arts.dashMax() + " art " + (arts.art == null ? "-" : arts.art.id()) + " " + arts.artSecs() + "s flask " + arts.flasks() + "/" + arts.flaskMax() + " power " + build.power + " relics " + build.relicCount() + " reactions " + reactions + " facet " + facet;
+        return "power " + build.power + " relics " + build.relicCount() + " reactions " + reactions + " facet " + facet;
     }
 
     /** Dev: gives the run a boon by id. */

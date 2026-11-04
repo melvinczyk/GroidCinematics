@@ -6,7 +6,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -87,17 +86,12 @@ public final class DelveEvents {
         return m;
     }
 
-    /** True for what fights beside {@code p}: its allies are never hurt by its bursts. */
-    static boolean ally(Entity e) {
-        return e.getTags().contains(Arts.ALLY);
-    }
-
     /** {@code dmg} to the foes within {@code r} of {@code at} (not {@code skip}), as the player's magic. */
     static void burst(ServerPlayer p, LivingEntity at, @Nullable LivingEntity skip, float dmg, double r, boolean ignite) {
         boolean was = bursting;
         bursting = true;
         try {
-            for (Mob m : p.level().getEntitiesOfClass(Mob.class, at.getBoundingBox().inflate(r), x -> x != skip && x.isAlive() && !ally(x))) {
+            for (Mob m : p.level().getEntitiesOfClass(Mob.class, at.getBoundingBox().inflate(r), x -> x != skip && x.isAlive())) {
                 m.hurt(p.level().damageSources().indirectMagic(p, p), dmg);
                 if (ignite) m.setSecondsOnFire(3);
             }
@@ -148,7 +142,7 @@ public final class DelveEvents {
             }
             case "chain" -> {
                 if (v == null) return;
-                List<Mob> near = p.level().getEntitiesOfClass(Mob.class, v.getBoundingBox().inflate(x.r > 0 ? x.r : 4), m -> m != v && m.isAlive() && !ally(m));
+                List<Mob> near = p.level().getEntitiesOfClass(Mob.class, v.getBoundingBox().inflate(x.r > 0 ? x.r : 4), m -> m != v && m.isAlive());
                 near.sort(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(v)));
                 for (int i = 0; i < Math.min(3, near.size()); i++) {
                     Mob m = near.get(i);
@@ -158,7 +152,7 @@ public final class DelveEvents {
             }
             case "ignite", "chill", "shock", "bleed", "poison", "mark" -> {
                 if (x.r > 0) {
-                    for (Mob m : p.level().getEntitiesOfClass(Mob.class, centre.getBoundingBox().inflate(x.r), q -> q.isAlive() && !ally(q))) inflict(d, p, x.act, m, x.v);
+                    for (Mob m : p.level().getEntitiesOfClass(Mob.class, centre.getBoundingBox().inflate(x.r), q -> q.isAlive())) inflict(d, p, x.act, m, x.v);
                 } else if (v != null) inflict(d, p, x.act, v, x.v);
             }
             case "heal" -> heal(p, b, p.getMaxHealth() * (float) x.v);
@@ -167,8 +161,6 @@ public final class DelveEvents {
                 if (x.effect != null) p.addEffect(new MobEffectInstance(x.effect, x.dur, x.amp, false, false, true));
             }
             case "frag" -> d.pay((int) x.v);
-            case "cdr" -> d.arts().cut((float) x.v);
-            case "dash" -> d.arts().refund();
             default -> { }
         }
     }
@@ -244,7 +236,7 @@ public final class DelveEvents {
             case "Overload" -> {
                 s.shock = 0;
                 burst(p, e, null, pow * 2f, 4, false);
-                for (Mob m : p.level().getEntitiesOfClass(Mob.class, e.getBoundingBox().inflate(4), q -> q != e && q.isAlive() && !ally(q)))
+                for (Mob m : p.level().getEntitiesOfClass(Mob.class, e.getBoundingBox().inflate(4), q -> q != e && q.isAlive()))
                     m.knockback(0.8, e.getX() - m.getX(), e.getZ() - m.getZ());
                 lv.sendParticles(ParticleTypes.EXPLOSION, e.getX(), e.getY() + 1, e.getZ(), 2, 0.4, 0.4, 0.4, 0);
                 lv.playSound(null, e.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.8f, 1.4f);
@@ -257,7 +249,7 @@ public final class DelveEvents {
                 lv.playSound(null, e.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.8f, 1.8f);
             }
             default -> {                                                                            // Fester
-                for (Mob m : p.level().getEntitiesOfClass(Mob.class, e.getBoundingBox().inflate(4), q -> q != e && q.isAlive() && !ally(q)))
+                for (Mob m : p.level().getEntitiesOfClass(Mob.class, e.getBoundingBox().inflate(4), q -> q != e && q.isAlive()))
                     m.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0));
                 lv.sendParticles(ParticleTypes.SNEEZE, e.getX(), e.getY() + 1, e.getZ(), 24, 1.2, 0.6, 1.2, 0.03);
                 lv.playSound(null, e.blockPosition(), SoundEvents.SLIME_SQUISH, SoundSource.PLAYERS, 1f, 0.6f);
@@ -266,7 +258,7 @@ public final class DelveEvents {
         d.reacted(p, what);
     }
 
-    /** Each second: Bleed hurts, statuses show. Called by {@link Arts}. */
+    /** Each second: Bleed hurts, statuses show. Called by {@link Delve}. */
     static void statusTick(Delve d, ServerPlayer p) {
         Build b = d.build();
         var lv = p.serverLevel();
@@ -320,9 +312,8 @@ public final class DelveEvents {
             if (Tags.signature(p) != b.gearSig) d.gearChanged(p);                                 // a swap of gear changes what synergies count
             boolean shot = e.getSource().getDirectEntity() instanceof Projectile;
             double m = cond(b, p, victim, shot);
-            boolean crit = b.nextCrit || (b.critChance > 0 && p.getRandom().nextDouble() < b.critChance);
-            b.nextCrit = false;
-            if (crit) m *= Math.max(1.5, b.critMult);
+            boolean crit = b.critChance > 0 && p.getRandom().nextDouble() < b.critChance;
+            if (crit) m *= b.critMult;
             if (b.firstStrike > 0 && victim.getHealth() >= victim.getMaxHealth() - 0.01f) m *= 1 + b.firstStrike;
             if (b.lowHealth > 0 && p.getHealth() < p.getMaxHealth() * 0.4f) m *= 1 + b.lowHealth;
             float dmg = (float) (e.getAmount() * softCap(m));
@@ -361,15 +352,6 @@ public final class DelveEvents {
         }
     }
 
-    /** Allies keep a modest grip on foes: their kills count as the player's. */
-    @Nullable
-    private static ServerPlayer killer(LivingDeathEvent e) {
-        Entity by = e.getSource().getEntity();
-        if (by instanceof ServerPlayer p) return p;
-        if (by != null && ally(by) && by.getPersistentData().hasUUID(Arts.OWNER) && by.level().getPlayerByUUID(by.getPersistentData().getUUID(Arts.OWNER)) instanceof ServerPlayer p) return p;
-        return null;
-    }
-
     /** A blow on a fight's nest (a nest is struck apart, never mined). */
     @SubscribeEvent
     public static void strike(PlayerInteractEvent.LeftClickBlock e) {
@@ -386,16 +368,11 @@ public final class DelveEvents {
         if (d != null && d.strike(p, hit.getBlockPos())) e.getProjectile().discard();
     }
 
-    /** A warded elite takes no harm while it is warded ({@link Trait#WARDING}): the blow rings off. The player, in the moment a dash or an Art guards it, takes none either. */
+    /** A warded elite takes no harm while it is warded ({@link Trait#WARDING}): the blow rings off. */
     @SubscribeEvent
     public static void warded(LivingAttackEvent e) {
         LivingEntity v = e.getEntity();
         if (v.level().isClientSide) return;
-        if (v instanceof ServerPlayer p) {
-            Delve d = Delve.of(p);
-            if (d != null && d.arts().guarded(p, e.getSource(), e.getAmount())) e.setCanceled(true);
-            return;
-        }
         if (!v.getTags().contains(Spawner.WARDED) || !(e.getSource().getEntity() instanceof ServerPlayer)) return;
         e.setCanceled(true);
         v.level().playSound(null, v.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, 1f, 0.7f);
@@ -404,8 +381,7 @@ public final class DelveEvents {
     @SubscribeEvent
     public static void died(LivingDeathEvent e) {
         if (e.getEntity().level().isClientSide || e.getEntity() instanceof ServerPlayer) return;
-        ServerPlayer p = killer(e);
-        if (p == null) return;
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p)) return;
         Delve d = Delve.of(p);
         if (d == null) return;
         Build b = d.build();

@@ -266,34 +266,13 @@ class EconomySimTest {
         }
         Remembrance.Record r = new Remembrance.Record();
         r.add("clears", 1);
-        r.add("clears.class.bulwark", 1);
         int before = r.echoes;
         List<Deeds.Deed> done = Deeds.settle(r);
         assertTrue(done.stream().anyMatch(d -> d.id().equals("first_clear")));
-        assertTrue(r.owned.contains("art2_bulwark"), "the class deed opens its second Art");
         assertTrue(r.echoes > before);
         int after = r.echoes;
         assertTrue(Deeds.settle(r).isEmpty(), "a deed pays once");
         assertEquals(after, r.echoes);
-        Classes.Cls bulwark = Classes.of("bulwark");
-        assertEquals(2, Classes.openArts(bulwark, r.owned).size());
-        assertEquals(1, Classes.openArts(Classes.of("ranger"), r.owned).size());
-    }
-
-    @Test
-    void everyClassHasTwoArtsThatExistAndAnUnlock() {
-        Set<String> known = Set.of("war_cry", "shield_wall", "volley", "snare", "bloodleap", "rend", "riposte", "phantom_step", "flame_nova", "ember_wake", "bastion", "anchor", "call_pack", "stone_friend");
-        assertEquals(7, Classes.all().size());
-        Set<String> deedGrants = new HashSet<>();
-        for (Deeds.Deed d : Deeds.all()) deedGrants.add(d.grant());
-        for (Classes.Cls c : Classes.all()) {
-            assertEquals(2, c.arts().size(), c.id());
-            for (Classes.Art a : c.arts()) {
-                assertTrue(known.contains(a.id()), c.id() + ": no code for " + a.id());
-                assertTrue(a.cd() >= 5, a.id());
-            }
-            assertTrue(deedGrants.contains("art2_" + c.id()), c.id() + ": no deed opens its second Art");
-        }
     }
 
     @Test

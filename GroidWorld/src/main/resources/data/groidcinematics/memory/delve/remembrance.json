@@ -135,28 +135,6 @@
    "desc": "Rarer relics join the pool."
   },
   {
-   "id": "deep_pockets",
-   "name": "Deep Pockets",
-   "path": "Vigor",
-   "cost": 110,
-   "desc": "One more flask."
-  },
-  {
-   "id": "second_stride",
-   "name": "Second Stride",
-   "path": "Vigor",
-   "cost": 170,
-   "needs": "deep_pockets",
-   "desc": "One more dash."
-  },
-  {
-   "id": "class_summoner",
-   "name": "Summoner",
-   "path": "Class",
-   "cost": 140,
-   "desc": "A class: calls allies; they grow with your relics."
-  },
-  {
    "id": "oath_steel",
    "name": "Oath of Steel",
    "path": "Oath",
@@ -182,14 +160,14 @@
    "name": "Oath of Ash",
    "path": "Oath",
    "cost": 160,
-   "desc": "No flasks. Kills heal 2 health."
+   "desc": "You cannot heal naturally. Kills heal 2 health."
   },
   {
    "id": "oath_tempest",
    "name": "Oath of the Tempest",
    "path": "Oath",
    "cost": 180,
-   "desc": "Your dash recovers twice as fast. Your Art takes half again as long."
+   "desc": "+25% attack speed. You take 15% more damage."
   }
  ]
 }

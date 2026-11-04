@@ -1,5 +1,5 @@
 {
- "_comment": "Boons are drafted three at a time; rarity weights are 60/28/9/3. max = how many times one can be taken. Effects: attr (attribute modifier, op add|multiply_base|multiply_total, stacks multiply v), lifesteal, thorns, kill_heal, kill_absorb, crit (chance, v = multiplier), first_strike, low_health, hit_fire (v = seconds), hit_effect (effect, dur ticks, amp, chance), taken_mult (damage taken x (1+v)), no_heal (no natural regeneration), frag_mult. Synergy effects: tag (strength x the items you hold with that tag: boons by stacks, gear and curios by derived tags), dmg with when (burning|slowed|elite|wounded|surrounded), kill_effect/hurt_effect (an effect on the player, chance 0-1), kill_burst (share of the victim max health as fire damage around it), crit_burst (share of the hit to foes within 4), kill_heal with when burning. tags on a boon: fire ice crit fast heavy ranged sustain guard storm bleed swarm loot. Curses use the same effects and are only offered as bargains. Added (docs/delve/OVERHAUL.md section 5): proc (on hit|crit|kill|hurt|dash|art|flask|room_start|room_clear|elite_kill, act burst|nova|chain|ignite|chill|shock|bleed|poison|mark|heal|absorb|effect|frag|cdr|dash, v, r, cd, chance, when, tag), flask_max, flask_heal, dash_charges, dash_cd, art_power, art_cd, ally_power, reaction_mult, reaction_cdr, heal_mult, curse_power.",
+ "_comment": "Boons are drafted three at a time; rarity weights are 60/28/9/3. max = how many times one can be taken. Effects: attr (attribute modifier, op add|multiply_base|multiply_total, stacks multiply v), lifesteal, thorns, kill_heal, kill_absorb, crit (chance, v = multiplier), first_strike, low_health, hit_fire (v = seconds), hit_effect (effect, dur ticks, amp, chance), taken_mult (damage taken x (1+v)), no_heal (no natural regeneration), frag_mult. Synergy effects: tag (strength x the items you hold with that tag: boons by stacks, gear and curios by derived tags), dmg with when (burning|slowed|elite|wounded|surrounded), kill_effect/hurt_effect (an effect on the player, chance 0-1), kill_burst (share of the victim max health as fire damage around it), crit_burst (share of the hit to foes within 4), kill_heal with when burning. tags on a boon: fire ice crit fast heavy ranged sustain guard storm bleed swarm loot. Curses use the same effects and are only offered as bargains. Added (docs/delve/OVERHAUL.md section 5): proc (on hit|crit|kill|hurt|room_start|room_clear|elite_kill, act burst|nova|chain|ignite|chill|shock|bleed|poison|mark|heal|absorb|effect|frag, v, r, cd, chance, when, tag), reaction_mult, heal_mult, curse_power.",
  "boons": [
   {
    "id": "keen_edge",
@@ -929,15 +929,15 @@
   },
   {
    "id": "cold_wake",
-   "name": "Cold Wake",
+   "name": "Cold Front",
    "family": "Step",
    "rarity": "common",
    "max": 1,
-   "desc": "Dashing chills foes within 3 blocks.",
+   "desc": "Kills chill foes within 3 blocks.",
    "fx": [
     {
      "t": "proc",
-     "on": "dash",
+     "on": "kill",
      "act": "chill",
      "v": 40,
      "r": 3
@@ -954,19 +954,18 @@
    "family": "Spark",
    "rarity": "common",
    "max": 1,
-   "desc": "Your Art ignites foes within 6 blocks.",
+   "desc": "Crits ignite for 4 seconds.",
    "fx": [
     {
      "t": "proc",
-     "on": "art",
+     "on": "crit",
      "act": "ignite",
-     "v": 4,
-     "r": 6
+     "v": 4
     }
    ],
    "tags": [
     "fire",
-    "art"
+    "crit"
    ]
   },
   {
@@ -1010,23 +1009,6 @@
    ]
   },
   {
-   "id": "second_breath",
-   "name": "Second Breath",
-   "family": "Tide",
-   "rarity": "common",
-   "max": 2,
-   "desc": "Flasks heal a tenth more.",
-   "fx": [
-    {
-     "t": "flask_heal",
-     "v": 0.1
-    }
-   ],
-   "tags": [
-    "sustain"
-   ]
-  },
-  {
    "id": "field_dressing",
    "name": "Field Dressing",
    "family": "Tide",
@@ -1065,73 +1047,18 @@
    ]
   },
   {
-   "id": "adrenaline",
-   "name": "Adrenaline",
-   "family": "Step",
-   "rarity": "rare",
-   "max": 1,
-   "desc": "Kills give back a dash (every 3 s).",
-   "fx": [
-    {
-     "t": "proc",
-     "on": "kill",
-     "act": "dash",
-     "v": 1,
-     "cd": 60
-    }
-   ],
-   "tags": [
-    "fast"
-   ]
-  },
-  {
-   "id": "quick_study",
-   "name": "Quick Study",
-   "family": "Mind",
-   "rarity": "common",
-   "max": 3,
-   "desc": "Your Art's cooldown is a tenth shorter.",
-   "fx": [
-    {
-     "t": "art_cd",
-     "v": -0.1
-    }
-   ],
-   "tags": [
-    "art"
-   ]
-  },
-  {
-   "id": "deep_focus",
-   "name": "Deep Focus",
-   "family": "Mind",
-   "rarity": "rare",
-   "max": 2,
-   "desc": "Your Art is a quarter stronger.",
-   "fx": [
-    {
-     "t": "art_power",
-     "v": 0.25
-    }
-   ],
-   "tags": [
-    "art"
-   ]
-  },
-  {
    "id": "exposed",
    "name": "Exposed",
    "family": "Mind",
    "rarity": "rare",
    "max": 1,
-   "desc": "Your Art leaves a mark on foes within 6; a fourth mark bursts for 8%.",
+   "desc": "Crits leave a second mark; a fourth mark bursts for 8%.",
    "fx": [
     {
      "t": "proc",
-     "on": "art",
+     "on": "crit",
      "act": "mark",
-     "v": 1,
-     "r": 6
+     "v": 1
     },
     {
      "t": "mark",
@@ -1140,7 +1067,6 @@
     }
    ],
    "tags": [
-    "art",
     "crit"
    ]
   },
@@ -1154,20 +1080,15 @@
    ],
    "rarity": "epic",
    "max": 1,
-   "desc": "Duo (Mind + Spark). Reactions hit 40% harder and cut your Art's cooldown by a second.",
+   "desc": "Duo (Mind + Spark). Reactions hit 40% harder.",
    "fx": [
     {
      "t": "reaction_mult",
      "v": 0.4
-    },
-    {
-     "t": "reaction_cdr",
-     "v": 1
     }
    ],
    "tags": [
-    "storm",
-    "art"
+    "storm"
    ]
   },
   {
@@ -1180,7 +1101,7 @@
    ],
    "rarity": "epic",
    "max": 1,
-   "desc": "Duo (Edge + Step). +25% damage to chilled foes; dashing adds Bleed to foes within 3.",
+   "desc": "Duo (Edge + Step). +25% damage to chilled foes; crits add Bleed.",
    "fx": [
     {
      "t": "dmg",
@@ -1189,10 +1110,9 @@
     },
     {
      "t": "proc",
-     "on": "dash",
+     "on": "crit",
      "act": "bleed",
-     "v": 1,
-     "r": 3
+     "v": 1
     }
    ],
    "tags": [
@@ -1210,17 +1130,19 @@
    ],
    "rarity": "epic",
    "max": 1,
-   "desc": "Duo (Guard + Tide). One more flask; drinking gives 6 absorption.",
+   "desc": "Duo (Guard + Tide). Each fight begins with 6 absorption; clearing it heals 5%.",
    "fx": [
     {
-     "t": "flask_max",
-     "v": 1
+     "t": "proc",
+     "on": "room_start",
+     "act": "absorb",
+     "v": 6
     },
     {
      "t": "proc",
-     "on": "flask",
-     "act": "absorb",
-     "v": 6
+     "on": "room_clear",
+     "act": "heal",
+     "v": 0.05
     }
    ],
    "tags": [

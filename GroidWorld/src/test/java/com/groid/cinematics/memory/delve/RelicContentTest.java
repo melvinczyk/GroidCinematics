@@ -18,13 +18,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * shape of the system: every tag has things that enable it and things that pay it off, because a pile of unrelated bonuses is not a build system.
  */
 class RelicContentTest {
-    private static final Set<String> ON = Set.of("hit", "crit", "kill", "hurt", "dash", "art", "flask", "room_start", "room_clear", "elite_kill");
-    private static final Set<String> ACT = Set.of("burst", "nova", "chain", "ignite", "chill", "shock", "bleed", "poison", "mark", "heal", "absorb", "effect", "frag", "cdr", "dash");
+    private static final Set<String> ON = Set.of("hit", "crit", "kill", "hurt", "room_start", "room_clear", "elite_kill");
+    private static final Set<String> ACT = Set.of("burst", "nova", "chain", "ignite", "chill", "shock", "bleed", "poison", "mark", "heal", "absorb", "effect", "frag");
     private static final Set<String> WHEN = Set.of("", "burning", "slowed", "poisoned", "shocked", "bleeding", "marked", "elite", "wounded", "far", "low", "full", "shielded", "shot", "melee", "surrounded");
     private static final Set<String> TYPES = Set.of("attr", "lifesteal", "thorns", "kill_heal", "kill_absorb", "crit", "first_strike", "low_health", "taken_mult", "no_heal", "frag_mult", "hit_fire", "hit_effect", "dmg",
-            "kill_burst", "crit_burst", "kill_effect", "hurt_effect", "nth_hit", "nth_fire", "elite_kill_heal", "mark", "mark_at", "hurt_nova", "crit_effect", "proc", "reaction_mult", "reaction_cdr", "flask_max", "flask_heal",
-            "dash_charges", "dash_cd", "art_power", "art_cd", "ally_power", "heal_mult", "curse_power");
-    private static final Set<String> TAGS = Set.of("fire", "ice", "crit", "fast", "heavy", "ranged", "sustain", "guard", "storm", "bleed", "swarm", "loot", "art", "ally");
+            "kill_burst", "crit_burst", "kill_effect", "hurt_effect", "nth_hit", "nth_fire", "elite_kill_heal", "mark", "mark_at", "hurt_nova", "crit_effect", "proc", "reaction_mult", "heal_mult", "curse_power");
+    private static final Set<String> TAGS = Set.of("fire", "ice", "crit", "fast", "heavy", "ranged", "sustain", "guard", "storm", "bleed", "swarm", "loot");
 
     private static void checkEffects(Boon b) {
         for (Boon.Effect f : b.fx()) {
@@ -148,13 +147,9 @@ class RelicContentTest {
     }
 
     @Test
-    void damageSoftCapAndArtFloors() {
+    void damageSoftCap() {
         assertEquals(3.0, DelveEvents.softCap(3.0));
         assertEquals(4.0, DelveEvents.softCap(4.0));
         assertEquals(5.0, DelveEvents.softCap(7.0), 1e-9, "past x4 a multiplier counts a third");
-        assertEquals(40, Arts.artCooldown(1, -0.9), "an Art never comes round in under two seconds");
-        assertEquals(280, Arts.artCooldown(14, 0));
-        assertEquals(0, Arts.flaskMax(2, 0, -99), "an oath of no flasks never makes a negative count");
-        assertEquals(3, Arts.flaskMax(2, 1, 0));
     }
 }

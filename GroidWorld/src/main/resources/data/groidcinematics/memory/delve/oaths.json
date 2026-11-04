@@ -48,28 +48,32 @@
    "id": "ash",
    "name": "Oath of Ash",
    "cost": 160,
-   "desc": "No flasks. Kills heal 2 health.",
+   "desc": "You cannot heal naturally. Kills heal 2 health.",
    "fx": [
+    {
+     "t": "no_heal"
+    },
     {
      "t": "kill_heal",
      "v": 2
     }
-   ],
-   "flasks": -99
+   ]
   },
   {
    "id": "tempest",
    "name": "Oath of the Tempest",
    "cost": 180,
-   "desc": "Your dash recovers twice as fast. Your Art takes half again as long.",
+   "desc": "+25% attack speed. You take 15% more damage.",
    "fx": [
     {
-     "t": "dash_cd",
-     "v": -0.5
+     "t": "attr",
+     "attr": "minecraft:generic.attack_speed",
+     "op": "multiply_base",
+     "v": 0.25
     },
     {
-     "t": "art_cd",
-     "v": 0.5
+     "t": "taken_mult",
+     "v": 0.15
     }
    ]
   }

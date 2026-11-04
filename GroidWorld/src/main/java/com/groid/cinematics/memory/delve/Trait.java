@@ -12,9 +12,8 @@ public enum Trait {
     JAILER("Jailer", "Roots you where you stand."),
     MORTAR("Mortar", "Lobs blasts where you stand."),
     CHARGER("Charger", "Charges down a line it marks on the floor."),
-    NOVA("Nova", "Sends out a ring: jump it or dash through."),
-    REFLECTING("Reflecting", "Shimmers; blows struck then come back at half."),
-    HEXING("Hexing", "A ring that stops your dash.");
+    NOVA("Nova", "Sends out a ring: jump it."),
+    REFLECTING("Reflecting", "Shimmers; blows struck then come back at half.");
 
     public final String label, desc;
 

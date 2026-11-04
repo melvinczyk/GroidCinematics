@@ -1,5 +1,5 @@
 {
- "_comment": "Deeds (docs/delve/OVERHAUL.md section 7): a counter in the player's Remembrance reaches at: Echoes, and a grant (an unlock id that opens an Art or a relic pool).",
+ "_comment": "Deeds (docs/delve/OVERHAUL.md section 7): a counter in the player's Remembrance reaches at: Echoes, and a grant (an unlock id that opens a relic pool).",
  "deeds": [
   {
    "id": "first_clear",
@@ -80,8 +80,7 @@
    "desc": "Evolve five relics.",
    "stat": "evolved",
    "at": 5,
-   "echoes": 150,
-   "grant": "deed_collector"
+   "echoes": 150
   },
   {
    "id": "bounty_hunter",
@@ -90,14 +89,6 @@
    "stat": "bounties",
    "at": 25,
    "echoes": 75
-  },
-  {
-   "id": "dry_clear",
-   "name": "Dry Mouth",
-   "desc": "Clear a delve without drinking a flask.",
-   "stat": "dry_clears",
-   "at": 1,
-   "echoes": 100
   },
   {
    "id": "cursed_clear",
@@ -118,65 +109,50 @@
   {
    "id": "clear_warrior",
    "name": "The Warrior's Way",
-   "desc": "Clear a delve as the Warrior: its second Art opens.",
+   "desc": "Clear a delve as the Warrior.",
    "stat": "clears.class.warrior",
    "at": 1,
-   "echoes": 30,
-   "grant": "art2_warrior"
+   "echoes": 30
   },
   {
    "id": "clear_ranger",
    "name": "The Ranger's Way",
-   "desc": "Clear a delve as the Ranger: its second Art opens.",
+   "desc": "Clear a delve as the Ranger.",
    "stat": "clears.class.ranger",
    "at": 1,
-   "echoes": 30,
-   "grant": "art2_ranger"
+   "echoes": 30
   },
   {
    "id": "clear_berserker",
    "name": "The Berserker's Way",
-   "desc": "Clear a delve as the Berserker: its second Art opens.",
+   "desc": "Clear a delve as the Berserker.",
    "stat": "clears.class.berserker",
    "at": 1,
-   "echoes": 30,
-   "grant": "art2_berserker"
+   "echoes": 30
   },
   {
    "id": "clear_duelist",
    "name": "The Duelist's Way",
-   "desc": "Clear a delve as the Duelist: its second Art opens.",
+   "desc": "Clear a delve as the Duelist.",
    "stat": "clears.class.duelist",
    "at": 1,
-   "echoes": 30,
-   "grant": "art2_duelist"
+   "echoes": 30
   },
   {
    "id": "clear_pyromancer",
    "name": "The Pyromancer's Way",
-   "desc": "Clear a delve as the Pyromancer: its second Art opens.",
+   "desc": "Clear a delve as the Pyromancer.",
    "stat": "clears.class.pyromancer",
    "at": 1,
-   "echoes": 30,
-   "grant": "art2_pyromancer"
+   "echoes": 30
   },
   {
    "id": "clear_bulwark",
    "name": "The Bulwark's Way",
-   "desc": "Clear a delve as the Bulwark: its second Art opens.",
+   "desc": "Clear a delve as the Bulwark.",
    "stat": "clears.class.bulwark",
    "at": 1,
-   "echoes": 30,
-   "grant": "art2_bulwark"
-  },
-  {
-   "id": "clear_summoner",
-   "name": "The Summoner's Way",
-   "desc": "Clear a delve as the Summoner: its second Art opens.",
-   "stat": "clears.class.summoner",
-   "at": 1,
-   "echoes": 30,
-   "grant": "art2_summoner"
+   "echoes": 30
   },
   {
    "id": "pact_3",

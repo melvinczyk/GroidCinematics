@@ -164,7 +164,7 @@ final class MemoryShots {
         net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(), c -> {});
     }
 
-    /** The overhaul end to end (docs/delve/OVERHAUL.md): every Art cast among foes, a reaction, the new goals, a Nemesis, the boss's rule, the forge, the Build screen, the summary. */
+    /** The overhaul end to end (docs/delve/OVERHAUL.md): a reaction, the new goals, a Nemesis, the boss's rule, the forge, the Build screen, the summary. */
     static void planDelveVerbs() {
         System.setProperty("groidcine.fightlog", "true");
         AutoShot.step((mc, p) -> {
@@ -190,35 +190,50 @@ final class MemoryShots {
         });
         AutoShot.wait(70);
         AutoShot.step((mc, p) -> {
+            shot(mc, "verbs_hud_a.png");
+            return true;
+        });
+        AutoShot.wait(60);                                                                       // the long name has scrolled by now
+        AutoShot.step((mc, p) -> {
             shot(mc, "verbs_hud.png");
+            server(p, () -> MemoryRealm.delve(p).devEntrance(p, 0));
+            return true;
+        });
+        AutoShot.wait(25);
+        AutoShot.step((mc, p) -> {
+            shot(mc, "ui_remembrance.png");
+            mc.setScreen(null);
+            server(p, () -> MemoryRealm.delve(p).devPick(p, 0));
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            shot(mc, "ui_pick_gear.png");
+            server(p, () -> MemoryRealm.delve(p).devPick(p, 2));
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            shot(mc, "ui_pick_boon.png");
+            server(p, () -> MemoryRealm.delve(p).devEvent(p));
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            shot(mc, "ui_pick_event.png");
+            mc.setScreen(null);
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
             server(p, () -> {
                 var d = MemoryRealm.delve(p);
                 int r0 = d.devReact(p);
-                d.act(p, 0, 1, 0);
-                d.act(p, 2, 0, 0);
-                GroidCinematics.LOG.info("[memory-test] after a dash and a flask: {}; reactions {} -> {}", d.devVerbs(), r0, d.devReact(p));
+                GroidCinematics.LOG.info("[memory-test] {}; reactions {} -> {}", d.devVerbs(), r0, d.devReact(p));
             });
             return true;
         });
         AutoShot.wait(30);
-        for (String art : com.groid.cinematics.memory.delve.Delve.devArts()) {
-            AutoShot.step((mc, p) -> {
-                server(p, () -> {
-                    var d = MemoryRealm.delve(p);
-                    if (d == null) return;
-                    d.devArt(p, art);
-                    GroidCinematics.LOG.info("[memory-test] art {} cast: {}", art, d.devVerbs());
-                });
-                return true;
-            });
-            AutoShot.wait(30);
-            AutoShot.step((mc, p) -> {
-                check("the run survived " + art, MemoryRealm.delve(p) != null);
-                shot(mc, "verbs_art_" + art + ".png");
-                return true;
-            });
-            AutoShot.wait(10);
-        }
         for (com.groid.cinematics.memory.delve.Goal g : new com.groid.cinematics.memory.delve.Goal[]{com.groid.cinematics.memory.delve.Goal.HOLD, com.groid.cinematics.memory.delve.Goal.RITUAL, com.groid.cinematics.memory.delve.Goal.WARD}) {
             String n = g.name().toLowerCase(java.util.Locale.ROOT);
             AutoShot.step((mc, p) -> {
@@ -258,7 +273,7 @@ final class MemoryShots {
         AutoShot.wait(70);
         AutoShot.step((mc, p) -> {
             GroidCinematics.LOG.info("[memory-test] nemesis slain: {}", MemoryRealm.delve(p).devVerbs());
-            shot(mc, "verbs_relic_pick.png");
+            shot(mc, "ui_pick_relic.png");
             server(p, () -> {
                 var d = MemoryRealm.delve(p);
                 d.advance(p);
@@ -268,13 +283,13 @@ final class MemoryShots {
         });
         AutoShot.wait(30);
         AutoShot.step((mc, p) -> {
-            shot(mc, "verbs_forge.png");
+            shot(mc, "ui_forge.png");
             server(p, () -> MemoryRealm.delve(p).devBook(p));
             return true;
         });
         AutoShot.wait(30);
         AutoShot.step((mc, p) -> {
-            shot(mc, "verbs_build.png");
+            shot(mc, "ui_build.png");
             mc.setScreen(null);
             server(p, () -> {
                 var d = MemoryRealm.delve(p);
@@ -294,7 +309,7 @@ final class MemoryShots {
         AutoShot.wait(40);
         AutoShot.step((mc, p) -> {
             check("the player is home", MemoryRealm.delve(p) == null);
-            shot(mc, "verbs_summary.png");
+            shot(mc, "ui_summary.png");
             return true;
         });
     }

@@ -61,10 +61,7 @@ public final class MemoryCommands {
                             c.getSource().sendSuccess(() -> Component.literal(d == null ? "No delve." : d.devVerbs()), false);
                             return d == null ? 0 : 1;
                         }))
-                        .then(Commands.literal("dash").executes(c -> delve(c.getSource(), d -> d.act(c.getSource().getPlayer(), 0, 0, 0), "Dashed.")))
-                        .then(Commands.literal("art").executes(c -> delve(c.getSource(), d -> d.act(c.getSource().getPlayer(), 1, 0, 0), "Art.")))
-                        .then(Commands.literal("flask").executes(c -> delve(c.getSource(), d -> d.act(c.getSource().getPlayer(), 2, 0, 0), "Flask.")))
-                        .then(Commands.literal("build").executes(c -> delve(c.getSource(), d -> d.act(c.getSource().getPlayer(), 3, 0, 0), "Build.")))
+                        .then(Commands.literal("build").executes(c -> delve(c.getSource(), d -> d.buildScreen(c.getSource().getPlayer()), "Build.")))
                         .then(Commands.literal("relic").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
                             ServerPlayer p = c.getSource().getPlayerOrException();
                             var d = MemoryRealm.delve(p);
