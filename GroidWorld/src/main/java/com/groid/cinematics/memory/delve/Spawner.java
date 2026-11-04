@@ -73,6 +73,8 @@ final class Spawner {
             case MENDER -> prefix = "Mender ";
             case ANCHOR -> prefix = "Anchor ";
             case CALLER -> prefix = "Caller ";
+            case CONJURER -> prefix = "Conjurer ";
+            case HEXER -> prefix = "Hexer ";
             default -> { }
         }
         if (s.elite()) {

@@ -170,6 +170,8 @@ final class Fight {
     private int phase, bossGoneFor;
     /** A variant's own fight (docs/delve/ENCOUNTERS.md): its moves, phases, ward and bar. */
     @Nullable private BossKit kit;
+    /** The set's look (docs/delve/ENCOUNTERS.md): every telegraph, burst and patch of bad ground in its fights is drawn in it. */
+    private Element fx = Element.PLAIN;
     boolean struck;
 
     Fight(ServerLevel level, Floor.Chamber c, Goal goal, Theme theme, Director director, int depth, boolean unquiet, RoomKind kind, int delay, RandomSource r, Host host, ServerPlayer p) {
@@ -187,6 +189,8 @@ final class Fight {
         if (g == Goal.NEST && !placeNests(p)) g = Goal.PURGE;                                      // nowhere for nests: a plain fight
         this.goal = g;
         events = c.events.isEmpty() ? null : new RoomEvents(level, c, r);
+        director.room = Director.sizeOf(c.low.size(), c.high.size());
+        fx = Encounters.element(Encounters.roster(theme.id()).element());
         log("{} in {} ({} cells, {} entries): {} nests", g, c.piece == null ? "?" : c.piece.id(), c.low.size() + c.high.size(), c.entries.size(), nests.size());
         switch (g) {
             case PURGE -> waves.addAll(director.purge(theme, depth, kind == RoomKind.ELITE, kind == RoomKind.GUARDIAN, unquiet, 1, r));
@@ -223,7 +227,14 @@ final class Fight {
             }
             case BOSS -> { }
         }
-        if (g != Goal.BOSS && g != Goal.HUNT && g != Goal.NEST && director.squad != Director.Squad.MIXED) host.say(p, director.squad.say);
+        if (kind == RoomKind.AMBUSH && waves.size() > 1) {                                          // an ambush is sprung all at once, from every side
+            List<Director.Spawn> all = new ArrayList<>();
+            for (List<Director.Spawn> w : waves) all.addAll(w);
+            waves.clear();
+            waves.add(all);
+        }
+        if (g != Goal.BOSS && g != Goal.HUNT && g != Goal.NEST && director.named != null && !director.named.say().isEmpty()) host.say(p, director.named.say());
+        else if (g != Goal.BOSS && g != Goal.HUNT && g != Goal.NEST && director.squad != Director.Squad.MIXED) host.say(p, director.squad.say);
     }
 
     /** A boss fight: the mod's boss, its traits and the run's rules. {@link Delve} still decides when the boss is dead. */
@@ -552,7 +563,7 @@ final class Fight {
             BlockPos b = pick(c.high, me, 16, taken);
             if (b != null) return b;
         }
-        if (!shooter && !s.elite() && waveNo > 1 && r.nextInt(2) == 0) {
+        if (!shooter && !s.elite() && (waveNo > 1 && r.nextInt(2) == 0 || kind == RoomKind.AMBUSH)) {
             List<Integer> doors = new ArrayList<>();
             for (var e : c.entries.entrySet()) if (c.at.door(e.getKey()).distSqr(me) >= 100 && !e.getValue().isEmpty()) doors.add(e.getKey());
             if (!doors.isEmpty()) {
@@ -707,6 +718,26 @@ final class Fight {
                         o.mob.addTag(Spawner.ANCHORED);
                         if (t % 40 == 0) line(m.position().add(0, m.getBbHeight() * 0.6, 0), o.mob.position().add(0, o.mob.getBbHeight() * 0.6, 0), ParticleTypes.ENCHANT);
                     }
+                }
+                case CONJURER -> {                                                                  // a summoner: one more foe every 12 s, three of its own at most
+                    if (t % 240 != 0) break;
+                    int own = 0;
+                    for (Foe o : foes.values()) if (o.from == From.CALL && o.nest == -2 - f.mob.getId()) own++;
+                    if (own >= 3) break;
+                    Director.Spawn s = director.one(theme, depth, 3, r);
+                    List<BlockPos> near = new ArrayList<>();
+                    for (BlockPos q : c.low) if (q.distSqr(m.blockPosition()) <= 25 && q.distSqr(m.blockPosition()) >= 4) near.add(q);
+                    if (s == null || near.isEmpty()) break;
+                    BlockPos at = near.get(r.nextInt(near.size()));
+                    incoming.add(new Incoming(s, at, t + 30, From.CALL, -2 - f.mob.getId()));
+                    line(m.position().add(0, m.getBbHeight() * 0.7, 0), Vec3.atBottomCenterOf(at).add(0, 0.5, 0), fx.telegraph());
+                    level.playSound(null, m.blockPosition(), fx.summon(), SoundSource.HOSTILE, 1f, 1.2f);
+                }
+                case HEXER -> {                                                                     // a disruptor: every 8 s a snare under you, a moment to step out
+                    if (t % 160 != 80 || m.distanceToSqr(p) > 400 || !m.hasLineOfSight(p)) break;
+                    zones.add(new Zone(Zk.ROOT, p.position(), 1.8, t + 25, t + 26, m, 0));
+                    line(m.position().add(0, m.getBbHeight() * 0.7, 0), p.position().add(0, 0.2, 0), fx.telegraph());
+                    level.playSound(null, p.blockPosition(), fx.charge(), SoundSource.HOSTILE, 1f, 1.4f);
                 }
                 case CALLER -> {
                     if (f.called || m.getHealth() >= m.getMaxHealth() * 0.5f) break;
@@ -1224,7 +1255,7 @@ final class Fight {
             boolean in = dx * dx + dz * dz <= z.r() * z.r() && Math.abs(p.getY() - z.at().y) < 1.6;
             switch (z.k()) {
                 case FIRE -> {
-                    if (t % 5 == 0) level.sendParticles(ParticleTypes.FLAME, z.at().x, z.at().y + 0.1, z.at().z, 2, z.r() * 0.4, 0.02, z.r() * 0.4, 0.005);
+                    if (t % 5 == 0) level.sendParticles(fx.linger(), z.at().x, z.at().y + 0.1, z.at().z, 2, z.r() * 0.4, 0.02, z.r() * 0.4, 0.005);
                     if (in && t % 10 == 0) {
                         p.hurt(source(z), z.dmg());
                         p.setSecondsOnFire(2);
@@ -1238,7 +1269,7 @@ final class Fight {
                             int n = Math.max(2, (int) (d.length() * 1.5));
                             for (int k = 0; k <= n; k++) {
                                 Vec3 q = z.at().add(d.scale(k / (double) n));
-                                level.sendParticles(ParticleTypes.FLAME, q.x, q.y + 0.1, q.z, 1, 0, 0, 0, 0);
+                                level.sendParticles(fx.telegraph(), q.x, q.y + 0.1, q.z, 1, 0, 0, 0, 0);
                             }
                         }
                         continue;
@@ -1258,22 +1289,23 @@ final class Fight {
                     if (t % 2 == 0)
                         for (int k = 0; k < 24; k++) {
                             double a = k * Math.PI / 12;
-                            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, z.at().x + Math.cos(a) * grown, z.at().y + 0.2, z.at().z + Math.sin(a) * grown, 1, 0, 0, 0, 0);
+                            level.sendParticles(fx.telegraph(), z.at().x + Math.cos(a) * grown, z.at().y + 0.2, z.at().z + Math.sin(a) * grown, 1, 0, 0, 0, 0);
                         }
                     double dist = Math.sqrt(dx * dx + dz * dz);
                     if (Math.abs(dist - grown) < 0.9 && p.getY() - z.at().y < 0.8 && p.getY() - z.at().y > -1.6 && ringHit.add(z)) p.hurt(source(z), z.dmg());
                 }
                 case BLAST, ROOT -> {
                     if (t < z.arm()) {
-                        if (t % 3 == 0) ring(z, z.k() == Zk.BLAST ? ParticleTypes.FLAME : ParticleTypes.SOUL_FIRE_FLAME);
+                        if (t % 3 == 0) ring(z, fx.telegraph());
                         continue;
                     }
                     if (t != z.arm()) continue;
                     if (z.k() == Zk.BLAST) {
-                        level.sendParticles(ParticleTypes.EXPLOSION, z.at().x, z.at().y + 0.5, z.at().z, 3, z.r() * 0.4, 0.2, z.r() * 0.4, 0);
-                        level.playSound(null, BlockPos.containing(z.at()), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 0.8f, 1.2f);
+                        level.sendParticles(fx.burst(), z.at().x, z.at().y + 0.5, z.at().z, 16, z.r() * 0.4, 0.3, z.r() * 0.4, 0.03);
+                        level.playSound(null, BlockPos.containing(z.at()), fx.impact(), SoundSource.HOSTILE, 0.8f, 1.2f);
                         if (in) {
                             p.hurt(source(z), z.dmg());
+                            fx.bite(p, 0.5f);
                             p.setDeltaMovement(p.getDeltaMovement().add(dx * 0.3, 0.55, dz * 0.3));
                             p.hurtMarked = true;
                         }

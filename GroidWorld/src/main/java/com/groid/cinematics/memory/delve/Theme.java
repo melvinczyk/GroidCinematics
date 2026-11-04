@@ -13,7 +13,11 @@ import java.util.List;
  */
 public record Theme(String id, String name, List<Piece> pieces, String start, String guardian, int rooms, List<Family> families, List<ResourceLocation> elites,
                     @Nullable ResourceLocation boss, ResourceLocation seal, ResourceLocation bars, @Nullable String bossRoom) {
-    public enum Role { MELEE, RANGED, SKIRMISHER, BRUTE, FLYER, SUPPORT }
+    /**
+     * What a foe does in a fight (docs/delve/ENCOUNTERS.md). The last four are given a knack that does the job whatever the mob does by itself: a support mends,
+     * a defender shields those near it, a summoner calls more, a disruptor snares you.
+     */
+    public enum Role { MELEE, RANGED, SKIRMISHER, BRUTE, FLYER, SUPPORT, DEFENDER, SUMMONER, DISRUPTOR }
 
     /** One entry in a set's table: what it costs the director, when it first appears and how often it is drawn. */
     public record Family(ResourceLocation entity, Role role, int cost, int min, int weight) {}
