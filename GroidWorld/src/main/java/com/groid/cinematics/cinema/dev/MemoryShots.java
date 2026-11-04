@@ -156,6 +156,96 @@ final class MemoryShots {
         });
     }
 
+    /**
+     * The delve's fights ({@code -Pautoshot=delvefight}): a nest, a hunt, an arena trial (fought on to round 2, then claimed) and an elite purge, each staged in
+     * the roomiest room left and let run; frames {@code fight_<goal>_<n>.png}, the log's {@code [delve-fight]} lines say what each did.
+     */
+    static void planDelveFight() {
+        System.setProperty("groidcine.fightlog", "true");
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            p.getInventory().clearContent();
+            flag = false;
+            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(200);
+        for (com.groid.cinematics.memory.delve.Goal g : new com.groid.cinematics.memory.delve.Goal[]{com.groid.cinematics.memory.delve.Goal.NEST, com.groid.cinematics.memory.delve.Goal.HUNT,
+                com.groid.cinematics.memory.delve.Goal.TRIAL, com.groid.cinematics.memory.delve.Goal.PURGE}) {
+            String n = g.name().toLowerCase(java.util.Locale.ROOT);
+            AutoShot.step((mc, p) -> {
+                check("the delve began", MemoryRealm.delve(p) != null);
+                server(p, () -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d == null) return;
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 60, 4, false, false));
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 20 * 60, 3, false, false));
+                    GroidCinematics.LOG.info("[memory-test] staged {}", d.devFight(p, g));
+                });
+                return true;
+            });
+            for (int k = 0; k < 4; k++) {
+                final int kk = k;
+                AutoShot.wait(k == 0 ? 25 : 90);
+                AutoShot.step((mc, p) -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d != null) GroidCinematics.LOG.info("[memory-test] {} {}: {}", n, kk, d.devFightState());
+                    net.minecraft.client.Screenshot.grab(mc.gameDirectory, String.format("fight_%s_%d.png", n, kk), mc.getMainRenderTarget(), c -> {});
+                    return true;
+                });
+            }
+            if (g == com.groid.cinematics.memory.delve.Goal.NEST) {
+                AutoShot.step((mc, p) -> {
+                    server(p, () -> {
+                        var d = MemoryRealm.delve(p);
+                        if (d != null) d.devBreakNests(p);
+                    });
+                    return true;
+                });
+                AutoShot.wait(30);
+                AutoShot.step((mc, p) -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d != null) GroidCinematics.LOG.info("[memory-test] nests broken: {}", d.devFightState());
+                    return true;
+                });
+            }
+            if (g == com.groid.cinematics.memory.delve.Goal.TRIAL) {
+                AutoShot.step((mc, p) -> {
+                    server(p, () -> MemoryRealm.delve(p).skip());
+                    return true;
+                });
+                AutoShot.wait(40);
+                AutoShot.step((mc, p) -> {
+                    GroidCinematics.LOG.info("[memory-test] trial round won: {}", MemoryRealm.delve(p).devFightState());
+                    net.minecraft.client.Screenshot.grab(mc.gameDirectory, "fight_trial_choice.png", mc.getMainRenderTarget(), c -> {});
+                    server(p, () -> MemoryRealm.delve(p).devPedestal(p, 1));
+                    return true;
+                });
+                AutoShot.wait(120);
+                AutoShot.step((mc, p) -> {
+                    GroidCinematics.LOG.info("[memory-test] trial round 2: {}", MemoryRealm.delve(p).devFightState());
+                    net.minecraft.client.Screenshot.grab(mc.gameDirectory, "fight_trial_round2.png", mc.getMainRenderTarget(), c -> {});
+                    server(p, () -> MemoryRealm.delve(p).skip());
+                    return true;
+                });
+                AutoShot.wait(40);
+                AutoShot.step((mc, p) -> {
+                    server(p, () -> MemoryRealm.delve(p).devPedestal(p, 0));
+                    return true;
+                });
+                AutoShot.wait(60);
+                AutoShot.step((mc, p) -> {
+                    GroidCinematics.LOG.info("[memory-test] trial claimed: {} | {}", MemoryRealm.delve(p).devFightState(), MemoryRealm.delve(p).describe());
+                    return true;
+                });
+            }
+        }
+        AutoShot.step((mc, p) -> {
+            check("the delve still runs after the staged fights", MemoryRealm.delve(p) != null);
+            return true;
+        });
+    }
+
     /** The pick screen ({@code -Pautoshot=delvepick}): a vault's three cards, a boon draft with a reroll; frames {@code pick_<n>.png}, the choices made as a player would. */
     static void planDelvePick() {
         AutoShot.step((mc, p) -> {

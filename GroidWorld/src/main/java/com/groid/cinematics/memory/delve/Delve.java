@@ -31,12 +31,9 @@ import javax.annotation.Nullable;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Deque;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
@@ -70,23 +67,20 @@ public final class Delve {
     private final Theme theme;
     private final Director director = new Director();
     private final Build build = new Build();
-    private final Set<UUID> mobs = new HashSet<>();
-    private final Deque<List<Director.Spawn>> waves = new ArrayDeque<>();
     private final List<Ped> peds = new ArrayList<>();
     private final List<Entity> labels = new ArrayList<>();
     private final List<Pick> pickups = new ArrayList<>();
-    private final Map<UUID, Vec3> seen = new HashMap<>();                       // where each foe of the fight last stood: where its Fragments fall
     private final Map<Integer, List<Entity>> signs = new HashMap<>();
 
-    private int floorNo, clearedHere, fragments, age, hold, wait, rerolls, pedCooldown, groups;
+    private int floorNo, clearedHere, fragments, age, hold, rerolls, pedCooldown, groups;
     private boolean broken;                      // the boss could not be made: the run is called off
     private boolean gateOpen;                    // this floor's way to the guardian has been opened
     private State state = State.ROAM;
     private Plan.Route route = Plan.FIRST;
     private Floor floor;
     private Floor.Chamber fighting, last;
-    @Nullable private RoomEvents events;
-    private int waveNo;
+    @Nullable private Fight fight;
+    private boolean offered;                     // an arena trial's round is won and its choice is on the pedestals
     private UUID boss;
     private int bossGone;
     private boolean minotaur;
@@ -201,11 +195,14 @@ public final class Delve {
             dead[c.idx] = links <= 1;
         }
         List<Plan.Part> parts = Plan.assign(floorNo, allowed, dead, dist, route, rnd);
+        boolean trial = false;
         for (Floor.Chamber c : floor.rooms) {
             Plan.Part part = parts.get(c.idx);
             c.kind = part.kind();
             c.reward = part.reward();
             c.mutator = part.mutator();
+            c.goal = Plan.goal(c.kind, c.low.size() + c.high.size(), trial, rnd);
+            if (c.goal == Goal.TRIAL) trial = true;
         }
     }
 
@@ -306,24 +303,49 @@ public final class Delve {
         level.setBlock(c.center, Blocks.AIR.defaultBlockState(), 3);
         level.playSound(null, c.center, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.6f, 1.6f);
         say(p, "Ambush!", true);
-        fightIn(p, c);
-        wait = 8;
+        fightIn(p, c, 8);
     }
 
     private void fightIn(ServerPlayer p, Floor.Chamber c) {
+        fightIn(p, c, FIGHT_DELAY);
+    }
+
+    /** The doors bar and the room's fight begins, its first foes {@code delay} ticks on. */
+    private void fightIn(ServerPlayer p, Floor.Chamber c, int delay) {
         fighting = c;
         floor.lock(c);
         level.playSound(null, c.center, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1f, 0.6f);
-        mobs.clear();
-        waves.clear();
-        int depth = depth();
-        waves.addAll(director.waves(theme, depth + (c.kind == RoomKind.AMBUSH ? 2 : 0), c.kind == RoomKind.ELITE, c.kind == RoomKind.GUARDIAN, unquiet, rnd));
         endEvents();
-        events = c.events.isEmpty() ? null : new RoomEvents(level, c, rnd);
-        waveNo = 0;
-        wait = FIGHT_DELAY;
+        int depth = depth() + (c.kind == RoomKind.AMBUSH ? 2 : 0);
+        fight = new Fight(level, c, c.goal, theme, director, depth, unquiet, c.kind, delay, rnd, host, p);
+        offered = false;
         state = State.FIGHT;
-        say(p, c.kind.label + (c.mutator != null ? ". " + c.mutator.label + ": " + c.mutator.desc : ".") + " The doors are barred.", true);
+        Goal g = fight.goal;
+        String what = g == Goal.PURGE ? c.kind.label + "." : g.label + ": " + g.desc;
+        say(p, what + (c.mutator != null ? " " + c.mutator.label + ": " + c.mutator.desc : "") + " The doors are barred.", true);
+    }
+
+    /** What a fight needs from the run. */
+    private final Fight.Host host = new Fight.Host() {
+        @Override
+        public void award(int n, Vec3 at) {
+            Delve.this.award(n, at);
+        }
+
+        @Override
+        public void key(Vec3 at) {
+            dropKey(at);
+        }
+
+        @Override
+        public void say(ServerPlayer p, String s, boolean bar) {
+            Delve.this.say(p, s, bar);
+        }
+    };
+
+    /** The player struck {@code pos} (from {@link DelveEvents}): true when it was a nest of the fight, and the blow is spent on it. */
+    boolean strike(ServerPlayer p, BlockPos pos) {
+        return fight != null && fight.strike(p, pos);
     }
 
     private void bossIn(ServerPlayer p, Floor.Chamber c) {
@@ -369,60 +391,61 @@ public final class Delve {
     // ---- fighting ----
 
     private void endEvents() {
-        if (events != null) events.end();
-        events = null;
+        if (fight != null) fight.end();
+        fight = null;
     }
 
     private void fight(ServerPlayer p) {
         Floor.Chamber c = fighting;
-        if (events != null) events.tick();
-        if (age % 4 == 0) {
-            for (var it = mobs.iterator(); it.hasNext(); ) {
-                UUID id = it.next();
-                Entity e = level.getEntity(id);
-                if (e != null && e.isAlive()) seen.put(id, e.position());
-                if (e == null || !e.isAlive() || e.getY() < floor.minY() - 6) {
-                    if (e != null && e.isAlive()) e.discard();
-                    it.remove();
-                    boolean big = e != null && e.getCustomName() != null && (e.getCustomName().getString().startsWith("Elite") || e.getCustomName().getString().startsWith("Guardian"));
-                    Vec3 at = seen.remove(id);
-                    if (at == null) at = e != null ? e.position() : fighting != null ? Vec3.atCenterOf(fighting.center) : p.position();
-                    award(big ? 6 : 1, at);
-                    if (big) dropKey(at);
-                } else if (age % 40 == 0 && e instanceof Mob m && m.getTarget() == null) m.setTarget(p);
-            }
-        }
-        if (!mobs.isEmpty()) return;
-        if (wait > 0) {
-            wait--;
+        if (fight == null) {
+            cleared(p, c);
             return;
         }
-        if (!waves.isEmpty()) {
-            spawnWave(p, c, waves.poll());
-            if (events != null) events.wave(++waveNo);
-            wait = 30;
-            return;
-        }
-        cleared(p, c);
+        Fight.Status s = fight.tick(p);
+        if (s == Fight.Status.DONE) cleared(p, c);
+        else if (s == Fight.Status.ROUND && !offered) round(p, c);
+        else pick(p);                                                                           // an arena trial's choice
     }
 
-    private void spawnWave(ServerPlayer p, Floor.Chamber c, List<Director.Spawn> wave) {
-        List<BlockPos> mark = new ArrayList<>(c.markers), lo = new ArrayList<>(c.low), hi = new ArrayList<>(c.high);
-        Collections.shuffle(mark, new java.util.Random(rnd.nextLong()));
-        Collections.shuffle(lo, new java.util.Random(rnd.nextLong()));
-        Collections.shuffle(hi, new java.util.Random(rnd.nextLong()));
-        lo.removeIf(b -> b.distSqr(p.blockPosition()) < 36);
-        int mi = 0, li = 0, hj = 0;
-        for (Director.Spawn s : wave) {
-            boolean perch = (s.role() == Theme.Role.RANGED || s.role() == Theme.Role.SUPPORT) && !hi.isEmpty();
-            BlockPos at = mi < mark.size() && !perch ? mark.get(mi++) : perch ? hi.get(hj++ % hi.size()) : lo.isEmpty() ? c.center : lo.get(li++ % lo.size());
-            Mob m = Spawner.spawn(level, at, s, depth(), c.mutator, unquiet, p);
-            if (m != null) {
-                mobs.add(m.getUUID());
-                level.sendParticles(ParticleTypes.SOUL, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 8, 0.3, 0.6, 0.3, 0.02);
-            }
+    /** An arena trial's round is won: claim what it has earned, or fight on for more (the third round ends it). */
+    private void round(ServerPlayer p, Floor.Chamber c) {
+        offered = true;
+        int won = fight.round();
+        if (fight.lastRound()) {
+            claim(p, c, won);
+            return;
         }
-        if (mobs.isEmpty()) wait = 0;
+        level.playSound(null, c.center, SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.1f);
+        int g = ++groups;
+        List<BlockPos> spots = spots(c, 2, p.blockPosition());
+        pedCooldown = 40;
+        ped(g, spots.get(0), Component.literal("Claim\n").withStyle(net.minecraft.ChatFormatting.GOLD).append(Component.literal(trialSpoils(c, won)).withStyle(net.minecraft.ChatFormatting.WHITE)), () -> {
+            claim(p, c, won);
+            return true;
+        });
+        ped(g, spots.get(1), Component.literal("Fight on\n").withStyle(net.minecraft.ChatFormatting.RED).append(Component.literal("Round " + (won + 1) + ": " + trialSpoils(c, won + 1)).withStyle(net.minecraft.ChatFormatting.WHITE)), () -> {
+            offered = false;
+            fight.nextRound(p);
+            return true;
+        });
+        say(p, "Round " + won + " won. Claim the spoils, or fight on.", true);
+    }
+
+    private static String trialSpoils(Floor.Chamber c, int round) {
+        return switch (round) {
+            case 1 -> c.reward == Reward.NONE ? "the room's spoils" : c.reward.label;
+            case 2 -> "that, Fragments and a rare boon";
+            default -> "all that and a piece of gear";
+        };
+    }
+
+    /** An arena trial claimed after {@code round}: its extra spoils, then the room's own. */
+    private void claim(ServerPlayer p, Floor.Chamber c, int round) {
+        if (round >= 2) award(8 * round + depth(), Vec3.atCenterOf(c.center));
+        Runnable done = () -> cleared(p, c);
+        if (round >= 3) gearPick(p, c, RunLoot.Source.VAULT, () -> draft(p, c, 1, done));
+        else if (round == 2) draft(p, c, 1, done);
+        else done.run();
     }
 
     private int depth() {
@@ -741,8 +764,14 @@ public final class Delve {
 
     /** {@code n} standing places near the room's centre, three blocks apart. */
     private List<BlockPos> spots(Floor.Chamber c, int n) {
+        return spots(c, n, null);
+    }
+
+    /** As {@link #spots(Floor.Chamber, int)}, none within three blocks of {@code avoid} (where the player stands). */
+    private List<BlockPos> spots(Floor.Chamber c, int n, @Nullable BlockPos avoid) {
         List<BlockPos> cells = new ArrayList<>(c.low);
         cells.addAll(c.high);
+        if (avoid != null) cells.removeIf(b -> b.distSqr(avoid) < 10);
         cells.sort(java.util.Comparator.comparingDouble(b -> b.distSqr(c.center)));
         List<BlockPos> out = new ArrayList<>();
         for (int pass = 0; pass < 2 && out.size() < n; pass++)                            // the centre's level first, then anywhere
@@ -831,6 +860,7 @@ public final class Delve {
             BlockPos at = floor.sign(c, t);
             if (at == null) continue;
             MutableComponent text = Component.literal(t.kind.label).withStyle(t.kind.fights ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.AQUA);
+            if (t.kind.fights && t.goal != Goal.PURGE) text.append(Component.literal(": " + t.goal.label).withStyle(net.minecraft.ChatFormatting.YELLOW));
             if (t.reward != Reward.NONE) text.append(Component.literal("\n" + t.reward.label).withStyle(net.minecraft.ChatFormatting.WHITE));
             if (t.mutator != null) text.append(Component.literal("\n" + t.mutator.label).withStyle(net.minecraft.ChatFormatting.RED));
             signs.computeIfAbsent(to, k -> new ArrayList<>()).add(label(at, text, 0.0));
@@ -958,7 +988,6 @@ public final class Delve {
             k.e().discard();
         }
         pickups.clear();
-        seen.clear();
     }
 
     /** True when {@code p} carries a delve key, and one is taken. */
@@ -989,8 +1018,8 @@ public final class Delve {
             Floor.Chamber c = fighting != null ? fighting : last;
             int boons = 0;
             for (int n : build.stacks.values()) boons += n;
-            m = new CineNetwork.DelveHud(true, theme.name(), c == null ? "" : c.kind.label, c != null && c.mutator != null ? c.mutator.label : "", floorNo + 1, Plan.FLOORS, fragments, f[1], quota(), f[0],
-                    mobs.size(), boons, build.curses.size(), gateOpen, state != State.ROAM);
+            m = new CineNetwork.DelveHud(true, theme.name(), c == null ? "" : fight != null && c == fighting ? fight.label() : c.kind.label, c != null && c.mutator != null ? c.mutator.label : "", floorNo + 1, Plan.FLOORS, fragments, f[1], quota(), f[0],
+                    fight == null ? 0 : fight.alive(), boons, build.curses.size(), gateOpen, state != State.ROAM);
         }
         if (m.equals(lastHud)) return;
         lastHud = m;
@@ -1007,22 +1036,75 @@ public final class Delve {
 
     /** Dev: ends the current fight at once. */
     public void skip() {
-        for (UUID id : new ArrayList<>(mobs)) {
-            Entity e = level.getEntity(id);
-            if (e != null) e.discard();
-        }
+        if (fight != null) fight.skip();
         if (state == State.BOSS && boss != null) {
             Entity b = level.getEntity(boss);
             if (b != null) b.discard();
         }
-        waves.clear();
-        wait = 0;
+    }
+
+    /**
+     * Dev ({@code -Pautoshot=delvefight}): a fight of {@code goal} staged in the floor's roomiest fight room not yet entered (an elite room for a purge), the
+     * player in its middle. Answers what was staged.
+     */
+    public String devFight(ServerPlayer p, Goal goal) {
+        if (floor == null) return "no floor";
+        if (fighting != null) {
+            skip();
+            endEvents();
+            floor.unlock(fighting);
+            fighting = null;
+            state = State.ROAM;
+        }
+        closePick(p);
+        clearGroup(groups);
+        Floor.Chamber best = null;
+        for (Floor.Chamber c : floor.rooms)
+            if (c.idx > 1 && !c.visited && c.kind.fights && c.kind != RoomKind.BOSS && (best == null || c.low.size() + c.high.size() > best.low.size() + best.high.size())) best = c;
+        if (best == null) return "no fight room left";
+        best.kind = goal == Goal.PURGE ? RoomKind.ELITE : RoomKind.COMBAT;
+        best.goal = goal;
+        best.mutator = null;
+        best.visited = true;
+        dropSigns(best);
+        go(p, best.center);
+        fightIn(p, best);
+        BlockPos nest = fight.devNest();
+        if (nest != null) {                                                                     // a few blocks from a nest, looking at it
+            BlockPos at = best.center;
+            for (BlockPos b : best.low) {
+                double d = b.distSqr(nest);
+                if (d >= 16 && d <= 36 && Math.abs(b.getY() - nest.getY()) <= 1) {
+                    at = b;
+                    break;
+                }
+            }
+            double dx = nest.getX() + 0.5 - (at.getX() + 0.5), dz = nest.getZ() + 0.5 - (at.getZ() + 0.5);
+            p.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, (float) Math.toDegrees(Math.atan2(-dx, dz)), 15f);
+            GroidCinematics.LOG.info("[delve-fight] nest block at {}: {}", nest, level.getBlockState(nest));
+        }
+        return goal + " in " + (best.piece == null ? "?" : best.piece.id()) + " (" + (best.low.size() + best.high.size()) + " cells) as " + fight.goal;
+    }
+
+    /** Dev: what the fight is at. */
+    public String devFightState() {
+        return fight == null ? "no fight" : fight.label() + ", " + fight.alive() + " foes, state " + state + ", pedestals " + peds.size();
+    }
+
+    /** Dev: every nest of the fight struck apart. */
+    public void devBreakNests(ServerPlayer p) {
+        if (fight != null) fight.devBreakNests(p);
+    }
+
+    /** Dev: onto pedestal {@code i}. */
+    public void devPedestal(ServerPlayer p, int i) {
+        if (i < peds.size()) go(p, peds.get(i).pos());
     }
 
     /** Dev: moves the run on one step the way a player would: onto a pedestal, into the next room not yet visited, through the guardian gate; or ends a fight. */
     public void advance(ServerPlayer p) {
         if (floor == null) return;
-        if (state != State.ROAM) {
+        if (state != State.ROAM && peds.isEmpty()) {
             skip();
             return;
         }

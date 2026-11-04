@@ -21,9 +21,11 @@ import net.minecraftforge.registries.ForgeRegistries;
 import javax.annotation.Nullable;
 import java.util.UUID;
 
-/** Makes a {@link Director.Spawn} real: the entity, its depth scaling, its variant, affixes and the room's mutator. */
+/** Makes a {@link Director.Spawn} real: the entity, its depth scaling, its variant, an elite's name and traits (which {@link Fight} runs) and the room's mutator. */
 final class Spawner {
-    private static final UUID DEPTH_HP = id(1), DEPTH_DMG = id(2), VARIANT = id(3), VARIANT2 = id(4), AFFIX = id(5), AFFIX2 = id(6), ELITE_HP = id(7), ELITE_DMG = id(8), MUT = id(9);
+    /** Tags on a delve elite (any elite, a guardian, a hunt's marked one) and on one that is warded just now ({@link Trait#WARDING}). */
+    static final String ELITE = "delve_elite", WARDED = "delve_warded";
+    private static final UUID DEPTH_HP = id(1), DEPTH_DMG = id(2), VARIANT = id(3), VARIANT2 = id(4), ELITE_HP = id(7), ELITE_DMG = id(8), MUT = id(9);
 
     private Spawner() {}
 
@@ -70,23 +72,15 @@ final class Spawner {
             default -> { }
         }
         if (s.elite()) {
-            mod(m, Attributes.MAX_HEALTH, ELITE_HP, s.guardian() ? 4.5 : 2.5, AttributeModifier.Operation.MULTIPLY_TOTAL);
+            mod(m, Attributes.MAX_HEALTH, ELITE_HP, s.guardian() ? 4.5 : s.leader() ? 3.0 : 2.5, AttributeModifier.Operation.MULTIPLY_TOTAL);
             mod(m, Attributes.ATTACK_DAMAGE, ELITE_DMG, s.guardian() ? 0.5 : 0.3, AttributeModifier.Operation.MULTIPLY_TOTAL);
+            mod(m, Attributes.KNOCKBACK_RESISTANCE, id(12), 0.5, AttributeModifier.Operation.ADDITION);
             StringBuilder tag = new StringBuilder();
-            for (Director.Affix a : s.affixes()) {
-                tag.append(tag.length() == 0 ? "" : ", ").append(name(a));
-                switch (a) {
-                    case SWIFT -> mod(m, Attributes.MOVEMENT_SPEED, AFFIX, 0.3, AttributeModifier.Operation.MULTIPLY_BASE);
-                    case TOUGH -> {
-                        mod(m, Attributes.MAX_HEALTH, AFFIX, 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL);
-                        mod(m, Attributes.ARMOR, AFFIX2, 6, AttributeModifier.Operation.ADDITION);
-                    }
-                    case BRUTAL -> mod(m, Attributes.ATTACK_DAMAGE, AFFIX2, 0.6, AttributeModifier.Operation.MULTIPLY_TOTAL);
-                    case GLOWING -> m.addEffect(new MobEffectInstance(MobEffects.GLOWING, Integer.MAX_VALUE, 0, false, false));
-                }
-            }
-            m.setCustomName(Component.literal((s.guardian() ? "Guardian " : "Elite ") + m.getType().getDescription().getString() + (tag.length() > 0 ? " (" + tag + ")" : "")));
+            for (Trait a : s.traits()) tag.append(tag.length() == 0 ? "" : ", ").append(a.label);
+            m.addTag(ELITE);
+            m.setCustomName(Component.literal((s.guardian() ? "Guardian " : s.leader() ? "Marked " : "Elite ") + m.getType().getDescription().getString() + (tag.length() > 0 ? " (" + tag + ")" : "")));
             m.setCustomNameVisible(true);
+            if (s.leader()) m.addEffect(new MobEffectInstance(MobEffects.GLOWING, Integer.MAX_VALUE, 0, false, false));
         } else if (!prefix.isEmpty()) {
             m.setCustomName(Component.literal(prefix + m.getType().getDescription().getString()));
         }
@@ -100,11 +94,6 @@ final class Spawner {
         }
         m.setTarget(p);
         return m;
-    }
-
-    private static String name(Director.Affix a) {
-        String n = a.name();
-        return n.charAt(0) + n.substring(1).toLowerCase(java.util.Locale.ROOT);
     }
 
     private static void mod(Mob m, Attribute a, UUID id, double v, AttributeModifier.Operation op) {

@@ -1,5 +1,6 @@
 package com.groid.cinematics;
 
+import com.groid.cinematics.memory.delve.Goal;
 import com.groid.cinematics.memory.delve.Plan;
 import com.groid.cinematics.memory.delve.RoomKind;
 import net.minecraft.util.RandomSource;
@@ -55,5 +56,24 @@ class PlanTest {
             assertTrue(r.size() >= 2 && r.size() <= 3);
             assertTrue(r.get(0).mutator() == null && r.get(1).mutator() != null && r.get(1).rich());
         }
+    }
+
+    /** Small rooms are plain purges; an arena trial needs an arena's floor and comes once a floor; ambushes and guardians are purges. */
+    @Test void goalsFitTheRoom() {
+        RandomSource rnd = RandomSource.create(7);
+        int[] seen = new int[Goal.values().length];
+        for (int i = 0; i < 4000; i++) {
+            int cells = rnd.nextInt(900);
+            boolean trial = rnd.nextBoolean();
+            Goal g = Plan.goal(RoomKind.COMBAT, cells, trial, rnd);
+            seen[g.ordinal()]++;
+            if (cells < Plan.ROOMY) assertEquals(Goal.PURGE, g);
+            if (g == Goal.TRIAL) assertTrue(cells >= Plan.ARENA && !trial);
+            assertEquals(Goal.PURGE, Plan.goal(RoomKind.AMBUSH, cells, trial, rnd));
+            assertEquals(Goal.PURGE, Plan.goal(RoomKind.GUARDIAN, cells, trial, rnd));
+            Goal e = Plan.goal(RoomKind.ELITE, cells, trial, rnd);
+            assertTrue(e == Goal.PURGE || e == Goal.HUNT && cells >= Plan.ROOMY);
+        }
+        for (Goal g : Goal.values()) assertTrue(seen[g.ordinal()] > 50, g + " is too rare");
     }
 }
