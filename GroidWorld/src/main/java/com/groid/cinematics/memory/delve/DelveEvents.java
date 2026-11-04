@@ -318,6 +318,7 @@ public final class DelveEvents {
             if (b.lowHealth > 0 && p.getHealth() < p.getMaxHealth() * 0.4f) m *= 1 + b.lowHealth;
             float dmg = (float) (e.getAmount() * softCap(m));
             if (victim.getTags().contains(Spawner.ANCHORED)) dmg *= 0.6f;
+            if (victim.getTags().contains(BossKit.EXPOSED)) dmg *= 1.5f;                            // a staggered boss (docs/delve/ENCOUNTERS.md)
             if (victim.getTags().contains(Spawner.REFLECT)) {                                     // a shimmering foe: the blow comes back at half, and half gets through
                 dmg *= 0.5f;
                 p.hurt(p.level().damageSources().magic(), dmg);
