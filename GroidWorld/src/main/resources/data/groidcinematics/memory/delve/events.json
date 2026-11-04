@@ -1,36 +1,15 @@
 {
- "_comment": "Delve event rooms (docs/delve/ROGUELIKE.md section 10): lore-free, two or three options, every price stated on the card. An option: label, text, cost {fragments | health (share of max) | curse | heart (one heart of the run's vigor)}, gain [fragments n | boon (a draft; rare true: no commons) | gear (a pick of three) | heal (share) | heart | cleanse], chance (0-1, default 1) with fail [the same verbs] when it misses. A cost the player cannot pay greys the option out.",
+ "_comment": "Event rooms. An option: cost {fragments|health|heart|curse}, text and icon (what it gives, shown after the cost), gain [fragments|boon|gear|relic|heal|heart|cleanse], chance with fail. A cost the player cannot pay is greyed out. Every event has a free Leave.",
  "events": [
-  {
-   "id": "cursed_chest",
-   "title": "A Cursed Chest",
-   "options": [
-    {
-     "label": "Open it",
-     "text": "Take a curse. A rare boon draft.",
-     "cost": {
-      "curse": 1
-     },
-     "gain": [
-      {
-       "boon": "rare"
-      }
-     ]
-    },
-    {
-     "label": "Leave it",
-     "text": "Nothing ventured.",
-     "gain": []
-    }
-   ]
-  },
   {
    "id": "gambler",
    "title": "The Gambler",
+   "icon": "oddaccessories:loaded_dice",
    "options": [
     {
      "label": "Small bet",
-     "text": "20 Fragments. Half the time, 50 back.",
+     "text": "50%: +50",
+     "icon": "groidcinematics:fragment_cluster",
      "cost": {
       "fragments": 20
      },
@@ -44,7 +23,8 @@
     },
     {
      "label": "Big bet",
-     "text": "45 Fragments. Two times in five, a gear pick and 30 back.",
+     "text": "40%: gear, +30",
+     "icon": "aether:zanite_sword",
      "cost": {
       "fragments": 45
      },
@@ -60,57 +40,62 @@
      "fail": []
     },
     {
-     "label": "Walk away",
-     "text": "The house always wins.",
+     "label": "Leave",
+     "text": "",
      "gain": []
     }
    ]
   },
   {
-   "id": "wounded_knight",
-   "title": "A Wounded Knight",
+   "id": "idol",
+   "title": "A Hungry Idol",
+   "icon": "alexscaves:totem_of_possession",
    "options": [
     {
-     "label": "Tend him",
-     "text": "Lose 30% of your health. +1 heart and 25 Fragments.",
+     "label": "Feed a heart",
+     "text": "2 rare boons",
+     "icon": "groidcinematics:rune_blank",
      "cost": {
-      "health": 0.3
+      "heart": 1
      },
      "gain": [
       {
-       "heart": 1
+       "boon": "rare"
       },
       {
-       "fragments": 25
+       "boon": "rare"
       }
      ]
     },
     {
-     "label": "Rob him",
-     "text": "Take a curse. 45 Fragments.",
+     "label": "Feed coin",
+     "text": "1 boon",
+     "icon": "groidcinematics:rune_blank",
      "cost": {
-      "curse": 1
+      "fragments": 30
      },
      "gain": [
       {
-       "fragments": 45
+       "boon": "plain"
       }
      ]
     },
     {
-     "label": "Leave him",
-     "text": "Not your fight.",
+     "label": "Leave",
+     "text": "",
      "gain": []
     }
    ]
   },
   {
    "id": "blood_fountain",
-   "title": "The Blood Fountain",
+   "title": "Blood Fountain",
+   "icon": "biomesoplenty:blood_bucket",
    "options": [
     {
      "label": "Drink",
-     "text": "Lose 20% of your health. A rare boon draft.",
+     "text": "1 rare boon",
+     "icon": "groidcinematics:rune_blank",
      "cost": {
       "health": 0.2
      },
@@ -122,7 +107,8 @@
     },
     {
      "label": "Wash",
-     "text": "15 Fragments. Heal 50%.",
+     "text": "Heal 50%",
+     "icon": "ancient_forgemastery:elixir_of_vitality",
      "cost": {
       "fragments": 15
      },
@@ -133,151 +119,21 @@
      ]
     },
     {
-     "label": "Pass by",
-     "text": "It is only water. Probably.",
-     "gain": []
-    }
-   ]
-  },
-  {
-   "id": "armoury",
-   "title": "A Forgotten Armoury",
-   "options": [
-    {
-     "label": "Search it",
-     "text": "35 Fragments. A gear pick.",
-     "cost": {
-      "fragments": 35
-     },
-     "gain": [
-      {
-       "gear": 1
-      }
-     ]
-    },
-    {
-     "label": "Grab blind",
-     "text": "Free. A gear pick, but take a curse.",
-     "cost": {
-      "curse": 1
-     },
-     "gain": [
-      {
-       "gear": 1
-      }
-     ]
-    },
-    {
-     "label": "Leave it",
-     "text": "Rust and dust.",
-     "gain": []
-    }
-   ]
-  },
-  {
-   "id": "idol",
-   "title": "A Hungry Idol",
-   "options": [
-    {
-     "label": "Feed it a heart",
-     "text": "Lose a heart for the run. Two rare boon drafts.",
-     "cost": {
-      "heart": 1
-     },
-     "gain": [
-      {
-       "boon": "rare"
-      },
-      {
-       "boon": "rare"
-      }
-     ]
-    },
-    {
-     "label": "Feed it coin",
-     "text": "30 Fragments. One boon draft.",
-     "cost": {
-      "fragments": 30
-     },
-     "gain": [
-      {
-       "boon": "plain"
-      }
-     ]
-    },
-    {
-     "label": "Turn away",
-     "text": "It watches you go.",
-     "gain": []
-    }
-   ]
-  },
-  {
-   "id": "pack",
-   "title": "A Lost Pack",
-   "options": [
-    {
-     "label": "Take the coin",
-     "text": "30 Fragments.",
-     "gain": [
-      {
-       "fragments": 30
-      }
-     ]
-    },
-    {
-     "label": "Take the salve",
-     "text": "Heal 40%.",
-     "gain": [
-      {
-       "heal": 0.4
-      }
-     ]
-    },
-    {
-     "label": "Take the charm",
-     "text": "Lift a curse.",
-     "gain": [
-      {
-       "cleanse": 1
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shrine_of_dice",
-   "title": "The Shrine of Dice",
-   "options": [
-    {
-     "label": "Roll",
-     "text": "Free. Half the time a rare boon draft; else lose 25% of your health.",
-     "chance": 0.5,
-     "gain": [
-      {
-       "boon": "rare"
-      }
-     ],
-     "fail": [
-      {
-       "hurt": 0.25
-      }
-     ]
-    },
-    {
      "label": "Leave",
-     "text": "Not today.",
+     "text": "",
      "gain": []
     }
    ]
   },
   {
    "id": "relic_cache",
-   "title": "A Sealed Cache",
+   "title": "Sealed Cache",
+   "icon": "netherman:maze_key",
    "options": [
     {
-     "label": "Break the seal",
-     "text": "Take a curse. A relic pick.",
+     "label": "Break it",
+     "text": "1 relic",
+     "icon": "artifacts:crystal_heart",
      "cost": {
       "curse": 1
      },
@@ -288,8 +144,9 @@
      ]
     },
     {
-     "label": "Pay the toll",
-     "text": "50 Fragments. A relic pick.",
+     "label": "Pay",
+     "text": "1 relic",
+     "icon": "artifacts:crystal_heart",
      "cost": {
       "fragments": 50
      },
@@ -300,110 +157,21 @@
      ]
     },
     {
-     "label": "Leave it",
-     "text": "Some things stay sealed.",
-     "gain": []
-    }
-   ]
-  },
-  {
-   "id": "still_spring",
-   "title": "A Still Spring",
-   "options": [
-    {
-     "label": "Drink",
-     "text": "Free. Heal 25%.",
-     "gain": [
-      {
-       "heal": 0.25
-      }
-     ]
-    },
-    {
-     "label": "Drink deep",
-     "text": "Lose a heart for the run. Heal 50% and a rare boon draft.",
-     "cost": {
-      "heart": 1
-     },
-     "gain": [
-      {
-       "heal": 0.5
-      },
-      {
-       "boon": "rare"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "duel_stone",
-   "title": "A Duelling Stone",
-   "options": [
-    {
-     "label": "Swear on it",
-     "text": "Take a curse. +2 hearts.",
-     "cost": {
-      "curse": 1
-     },
-     "gain": [
-      {
-       "heart": 2
-      }
-     ]
-    },
-    {
-     "label": "Pass by",
-     "text": "You have fights enough.",
-     "gain": []
-    }
-   ]
-  },
-  {
-   "id": "scales",
-   "title": "The Scales",
-   "options": [
-    {
-     "label": "Weigh coin",
-     "text": "40 Fragments. Lift a curse and heal 30%.",
-     "cost": {
-      "fragments": 40
-     },
-     "gain": [
-      {
-       "cleanse": 1
-      },
-      {
-       "heal": 0.3
-      }
-     ]
-    },
-    {
-     "label": "Weigh blood",
-     "text": "Lose 25% of your health. 40 Fragments.",
-     "cost": {
-      "health": 0.25
-     },
-     "gain": [
-      {
-       "fragments": 40
-      }
-     ]
-    },
-    {
-     "label": "Walk on",
-     "text": "Nothing owed.",
+     "label": "Leave",
+     "text": "",
      "gain": []
     }
    ]
   },
   {
    "id": "mimic_chest",
-   "title": "A Chest That Breathes",
+   "title": "A Breathing Chest",
+   "icon": "aether:chest_mimic",
    "options": [
     {
      "label": "Open it",
-     "text": "Half the time a gear pick and a relic pick; else lose 35% of your health.",
+     "text": "50%: gear, relic / -35% health",
+     "icon": "artifacts:crystal_heart",
      "chance": 0.5,
      "gain": [
       {
@@ -420,8 +188,8 @@
      ]
     },
     {
-     "label": "Leave it",
-     "text": "It sighs.",
+     "label": "Leave",
+     "text": "",
      "gain": []
     }
    ]

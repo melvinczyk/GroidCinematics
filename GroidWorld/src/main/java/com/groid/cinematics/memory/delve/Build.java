@@ -81,84 +81,6 @@ public final class Build {
     /** The run's oath (docs/delve/OVERHAUL.md section 7): its passive is always applied. */
     @javax.annotation.Nullable Oaths.Oath oath;
 
-    /** The relics held. */
-    int relicCount() {
-        int n = 0;
-        for (String id : stacks.keySet()) {
-            Boon b = DelveData.boon(id);
-            if (b != null && b.relic()) n++;
-        }
-        return n;
-    }
-
-    /** The relics held, for the build screen and a drop. */
-    List<Boon> relics() {
-        List<Boon> out = new ArrayList<>();
-        for (String id : stacks.keySet()) {
-            Boon b = DelveData.boon(id);
-            if (b != null && b.relic()) out.add(b);
-        }
-        return out;
-    }
-
-    /** Relic slots at {@code floor} (0 based): three, one more a floor, and the Oath's. */
-    int relicSlots(int floor) {
-        return 3 + floor + (oath == null ? 0 : oath.slots());
-    }
-
-    /** Relics that can still be offered, drawn by rarity weight: not held, not an evolved form, their gate owned. */
-    List<Boon> relicDraft(int n, RandomSource r) {
-        List<Boon> pool = new ArrayList<>();
-        for (Boon b : DelveData.relics()) {
-            if (b.evolved() || stacks.containsKey(b.id()) || heldEvolution(b)) continue;
-            if (!b.unlock().isEmpty() && !unlocked.contains(b.unlock())) continue;
-            pool.add(b);
-        }
-        List<Boon> out = new ArrayList<>();
-        while (out.size() < n && !pool.isEmpty()) {
-            int total = 0;
-            for (Boon b : pool) total += relicWeight(b);
-            int x = r.nextInt(Math.max(1, total));
-            for (Boon b : pool) {
-                if ((x -= relicWeight(b)) < 0) {
-                    out.add(b);
-                    pool.remove(b);
-                    break;
-                }
-            }
-        }
-        return out;
-    }
-
-    private boolean heldEvolution(Boon b) {
-        return b.evolve() != null && stacks.containsKey(b.evolve().into());
-    }
-
-    /** Rarer relics are rarer; a relic that shares a tag with what you hold is likelier, so a build can be pursued. */
-    private int relicWeight(Boon b) {
-        int w = switch (b.rarity()) {
-            case COMMON, RARE -> 12;
-            case EPIC -> 5;
-            default -> 1;
-        };
-        for (String t : b.tags()) if (tagCount.getOrDefault(t, 0) > 0) return w * 2;
-        return w;
-    }
-
-    /** The evolutions now earned, in effect: each relic swapped for its stronger form. Answers the new forms (empty: none). */
-    List<Boon> evolve() {
-        List<Boon> out = new ArrayList<>();
-        for (Boon b : relics()) {
-            if (b.evolve() == null || tagCount.getOrDefault(b.evolve().tag(), 0) < b.evolve().count()) continue;
-            Boon into = DelveData.boon(b.evolve().into());
-            if (into == null) continue;
-            stacks.remove(b.id());
-            stacks.put(into.id(), 1);
-            out.add(into);
-        }
-        return out;
-    }
-
     int tags(String tag) {
         return tagCount.getOrDefault(tag, 0);
     }
@@ -234,7 +156,7 @@ public final class Build {
         java.util.Set<String> f = new java.util.HashSet<>();
         for (String id : stacks.keySet()) {
             Boon b = DelveData.boon(id);
-            if (b != null && !b.relic()) f.add(b.family());
+            if (b != null) f.add(b.family());
         }
         return f;
     }
@@ -295,7 +217,7 @@ public final class Build {
     private void fx(ServerPlayer p, Boon b, int n) {
         int i = 0;
         for (Boon.Effect f : b.fx()) {
-            int k = f.tag().isEmpty() ? n : f.tag().equals("relic") ? relicCount() : tagCount.getOrDefault(f.tag(), 0);     // strength: stacks, the relics held, or the items held with the effect's tag
+            int k = f.tag().isEmpty() ? n : tagCount.getOrDefault(f.tag(), 0);     // strength: stacks, the relics held, or the items held with the effect's tag
             double v = f.v() * k;
             switch (f.t()) {
                 case "attr" -> attr(p, f.attr(), f.op(), v, b.id() + ":" + i);

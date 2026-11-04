@@ -12,14 +12,14 @@ import java.util.List;
  * eight gem dust at an anvil roll a new one. A Keyed orb names one room set ({@code groid_facet_set}).
  */
 public enum Facet {
-    WARLIKE("Warlike", "One more elite a floor. Spoils +20%.", 1.2),
-    MERCANTILE("Mercantile", "A shop and a forge every floor. Fragments +25%. Rooms pay plain boons.", 1.0),
-    RELIQUARY("Reliquary", "Begin with a relic pick. Relic rooms are likelier. No shrines.", 1.0),
-    HALLOWED("Hallowed", "One more rest a floor. Spoils -25%.", 0.75),
-    HAUNTED("Haunted", "A Nemesis door on floors 2 and 3.", 1.0),
-    DUST_VEINED("Dust-veined", "The payout: gem dust x2, material x0.75.", 1.0),
-    DEEP_VEINED("Deep-veined", "The payout: material x1.4, no gem dust.", 1.0),
-    SIGIL_MARKED("Sigil-marked", "The payout: sigil rolls x3.", 1.0),
+    WARLIKE("Warlike", "One more elite a floor. Rewards +20%.", 1.2),
+    MERCANTILE("Mercantile", "A shop every floor. Fragments +25%. No rare boon rooms.", 1.0),
+    RELIQUARY("Reliquary", "Begin with a relic pick. More relic rooms. No boon shrines.", 1.0),
+    HALLOWED("Hallowed", "One more rest a floor. Rewards -25%.", 0.75),
+    HAUNTED("Haunted", "An optional boss on floors 2 and 3.", 1.0),
+    DUST_VEINED("Dust-veined", "Rewards: gem dust x2, material x0.75.", 1.0),
+    DEEP_VEINED("Deep-veined", "Rewards: material x1.4, no gem dust.", 1.0),
+    SIGIL_MARKED("Sigil-marked", "Rewards: three times the sigil chances.", 1.0),
     KEYED("Keyed", "Opens one room set.", 1.0);
 
     private static final String TAG = "groid_facet", SET = "groid_facet_set";

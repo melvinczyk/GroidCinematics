@@ -51,7 +51,7 @@ class BoonTagsTest {
                 assertTrue(families.containsAll(b.needs()), b.id() + ": unknown family in " + b.needs());
                 assertTrue(b.needs().contains(b.family()), b.id() + ": a duo belongs to one of its families");
             }
-            assertTrue(b.gate().isEmpty() || unlocks.contains(b.gate()), b.id() + ": gated on an unknown unlock " + b.gate());
+            assertTrue(b.gate().isEmpty() || unlocks.contains(b.gate()) || Deeds.all().stream().anyMatch(d -> d.grant().equals(b.gate())), b.id() + ": gated on an unknown unlock " + b.gate());
         }
         assertTrue(duos >= 5, "duo boons did not load");
         Build fresh = new Build();

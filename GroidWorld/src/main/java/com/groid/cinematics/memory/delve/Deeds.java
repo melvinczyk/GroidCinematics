@@ -15,7 +15,7 @@ import java.util.List;
  * reward is Echoes and, for some, a grant: an unlock id that opens a relic pool.
  */
 public final class Deeds {
-    public record Deed(String id, String name, String desc, String stat, int at, int echoes, String grant) {}
+    public record Deed(String id, String name, String desc, String stat, int at, int echoes, String grant, String icon) {}
 
     private static List<Deed> all;
 
@@ -29,7 +29,7 @@ public final class Deeds {
                 for (JsonElement e : root.getAsJsonArray("deeds")) {
                     JsonObject o = e.getAsJsonObject();
                     all.add(new Deed(o.get("id").getAsString(), o.get("name").getAsString(), o.get("desc").getAsString(), o.get("stat").getAsString(), o.get("at").getAsInt(),
-                            o.get("echoes").getAsInt(), o.has("grant") ? o.get("grant").getAsString() : ""));
+                            o.get("echoes").getAsInt(), o.has("grant") ? o.get("grant").getAsString() : "", o.get("icon").getAsString()));
                 }
             } catch (Exception e) {
                 GroidCinematics.LOG.error("[delve] cannot read deeds.json", e);

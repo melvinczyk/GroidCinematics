@@ -1,173 +1,196 @@
 {
- "_comment": "Permanent Delve unlocks bought with Echoes at the Remembrance altar (docs/delve/ROGUELIKE.md section 5). Most widen what a run can hold; few add power, and those are small. The ids are read in Delve and Build: keep them.",
+ "_comment": "Permanent unlocks bought with Points on the Unlocks screen. The ids are read in Delve and Build: keep them.",
  "unlocks": [
   {
    "id": "old_coin",
    "name": "Old Coin",
-   "path": "Fortune",
+   "path": "Coin",
    "cost": 30,
-   "desc": "Begin each delve with 20 Fragments."
+   "desc": "Start with 20 Fragments",
+   "icon": "libraryferret:gold_coins_jtl"
   },
   {
    "id": "cartographer",
-   "name": "Cartographer",
-   "path": "Insight",
+   "name": "Long Route",
+   "path": "Boons",
    "cost": 40,
-   "desc": "The long way round is always among the ways down."
+   "desc": "Long route always offered",
+   "icon": "alexscaves:cave_map"
   },
   {
    "id": "first_gift",
-   "name": "First Gift",
-   "path": "Arsenal",
+   "name": "Starting Boon",
+   "path": "Start",
    "cost": 60,
-   "desc": "Begin each delve with a boon draft."
+   "desc": "Start with a boon",
+   "icon": "aether:bronze_dungeon_key"
   },
   {
    "id": "second_wind",
    "name": "Second Wind",
-   "path": "Vigor",
+   "path": "Survive",
    "cost": 80,
-   "desc": "Once a delve, a killing blow leaves you at 30% health."
+   "desc": "Survive one death",
+   "icon": "arkane_domains:ankh_cross"
   },
   {
    "id": "purse",
-   "name": "Purse of Memory",
-   "path": "Fortune",
+   "name": "Bigger Purse",
+   "path": "Coin",
    "cost": 90,
    "needs": "old_coin",
-   "desc": "Begin with 40 more Fragments."
+   "desc": "Start with 40 more",
+   "icon": "aquamirae:treasure_pouch"
   },
   {
    "id": "legend",
-   "name": "Legends Remembered",
+   "name": "Legendary Boons",
    "path": "Legend",
    "cost": 100,
-   "desc": "Legendary boons can be drafted."
+   "desc": "Legendary boons appear",
+   "icon": "aether:victory_medal"
   },
   {
    "id": "keen_draft",
-   "name": "Keen Draft",
-   "path": "Insight",
+   "name": "No Commons",
+   "path": "Boons",
    "cost": 120,
    "needs": "cartographer",
-   "desc": "Every boon draft is drawn as an elite's: no common boons."
+   "desc": "No common boons",
+   "icon": "opposing_force:dicer_lens"
   },
   {
    "id": "mended_mind",
-   "name": "Mended Mind",
-   "path": "Vigor",
+   "name": "Rest Shield",
+   "path": "Survive",
    "cost": 140,
    "needs": "second_wind",
-   "desc": "Resting also grants two absorption hearts."
+   "desc": "Rests give a shield",
+   "icon": "ancient_forgemastery:elixir_of_vitality"
   },
   {
    "id": "favour",
-   "name": "Fortune's Favour",
-   "path": "Fortune",
+   "name": "Free Reroll",
+   "path": "Coin",
    "cost": 150,
    "needs": "purse",
-   "desc": "One free boon reroll each floor."
+   "desc": "1 free reroll a floor",
+   "icon": "oddaccessories:loaded_dice"
   },
   {
    "id": "armoury_key",
-   "name": "Armoury Key",
-   "path": "Arsenal",
+   "name": "Starting Gear",
+   "path": "Start",
    "cost": 160,
    "needs": "first_gift",
-   "desc": "Begin each delve with a gear pick of three."
+   "desc": "Start with a gear pick",
+   "icon": "block_factorys_bosses:ancient_trial_key"
   },
   {
    "id": "codex",
-   "name": "Codex of Echoes",
-   "path": "Insight",
+   "name": "Double Boons",
+   "path": "Boons",
    "cost": 200,
    "needs": "keen_draft",
-   "desc": "Duo boons can be drafted once you hold both their families."
+   "desc": "Two-family boons appear",
+   "icon": "alexscaves:cave_codex"
   },
   {
    "id": "fallen",
-   "name": "Echo of the Fallen",
+   "name": "Rule-Breaking Boons",
    "path": "Legend",
    "cost": 250,
    "needs": "legend",
-   "desc": "Rule-breaking legendaries join the draft."
+   "desc": "Rule-breaking boons appear",
+   "icon": "dungeonnowloading:skull_of_chaos"
   },
   {
    "id": "class_ranger",
    "name": "Ranger",
    "path": "Class",
    "cost": 70,
-   "desc": "A class: bow first, marks that burst, faster."
+   "desc": "Bow, 5th hit bursts, faster",
+   "icon": "aether:phoenix_bow"
   },
   {
    "id": "class_berserker",
    "name": "Berserker",
    "path": "Class",
    "cost": 90,
-   "desc": "A class: an axe, no shield, stronger when wounded."
+   "desc": "Axe, +30% when low, life steal",
+   "icon": "aether:valkyrie_axe"
   },
   {
    "id": "class_duelist",
    "name": "Duelist",
    "path": "Class",
    "cost": 110,
-   "desc": "A class: light armour, critical strikes that quicken you."
+   "desc": "Crits often, crits give Speed",
+   "icon": "aether:vampire_blade"
   },
   {
    "id": "class_pyromancer",
    "name": "Pyromancer",
    "path": "Class",
    "cost": 130,
-   "desc": "A class: blows that burn, kills that burst into flame."
+   "desc": "Hits burn, kills explode",
+   "icon": "aether:flaming_sword"
   },
   {
    "id": "class_bulwark",
    "name": "Bulwark",
    "path": "Class",
    "cost": 150,
-   "desc": "A class: heavy armour and shields that burst back."
+   "desc": "Heavy armor, kills shield, slow",
+   "icon": "legendary_monsters:spiky_shield"
   },
   {
    "id": "relic_lore",
-   "name": "Relic Lore",
-   "path": "Arsenal",
+   "name": "Rarer Boons",
+   "path": "Start",
    "cost": 130,
-   "desc": "Rarer relics join the pool."
+   "desc": "More rare boons",
+   "icon": "apotheosis:scrap_tome"
   },
   {
    "id": "oath_steel",
-   "name": "Oath of Steel",
-   "path": "Oath",
+   "name": "Steel",
+   "path": "Trade",
    "cost": 120,
-   "desc": "+20% damage. Shops sell no healing draught."
+   "desc": "+20% damage, no shop heal",
+   "icon": "ancient_aether:valkyrum_sword"
   },
   {
    "id": "oath_collector",
-   "name": "Oath of the Collector",
-   "path": "Oath",
+   "name": "Collector",
+   "path": "Trade",
    "cost": 150,
-   "desc": "One more relic slot. Boon drafts offer two cards, not three."
+   "desc": "Relic rooms, fewer boon cards",
+   "icon": "aether:chest_mimic"
   },
   {
    "id": "oath_pathfinder",
-   "name": "Oath of the Pathfinder",
-   "path": "Oath",
+   "name": "Pathfinder",
+   "path": "Trade",
    "cost": 120,
-   "desc": "+30% Fragments. A Nemesis is always offered from floor 2. -10% maximum health."
+   "desc": "+30% Fragments, -10% health",
+   "icon": "netherman:altar_compass_00"
   },
   {
    "id": "oath_ash",
-   "name": "Oath of Ash",
-   "path": "Oath",
+   "name": "Ash",
+   "path": "Trade",
    "cost": 160,
-   "desc": "You cannot heal naturally. Kills heal 2 health."
+   "desc": "Kills heal, no regen",
+   "icon": "cataclysm:burning_ashes"
   },
   {
    "id": "oath_tempest",
-   "name": "Oath of the Tempest",
-   "path": "Oath",
+   "name": "Tempest",
+   "path": "Trade",
    "cost": 180,
-   "desc": "+25% attack speed. You take 15% more damage."
+   "desc": "+25% attack speed, take +15%",
+   "icon": "aether:golden_feather"
   }
  ]
 }

@@ -30,7 +30,7 @@ class DelveContentTest {
 
     @Test
     void eventsUseKnownVerbsAndAlwaysOfferAFreeWayOut() {
-        assertTrue(Events.all().size() >= 6, "events.json did not load");
+        assertTrue(Events.all().size() >= 5, "events.json did not load");
         for (Events.Event e : Events.all()) {
             assertTrue(e.options().size() >= 2 && e.options().size() <= 3, e.id() + ": two or three options");
             boolean free = false;

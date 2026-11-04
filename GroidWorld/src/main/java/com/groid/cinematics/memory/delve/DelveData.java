@@ -18,7 +18,7 @@ import java.util.Locale;
 /** The delve's tables, read from the jar once: themes, boons, curses. */
 final class DelveData {
     private static List<Theme> themes;
-    private static List<Boon> boons, curses, relics;
+    private static List<Boon> boons, curses;
 
     private DelveData() {}
 
@@ -87,15 +87,8 @@ final class DelveData {
         return curses;
     }
 
-    /** The run's relics (relics.json), the evolved ones among them. */
-    static synchronized List<Boon> relics() {
-        if (relics == null) relics = read(load("relics.json"), "relics");
-        return relics;
-    }
-
     static Boon boon(String id) {
         for (Boon b : boons()) if (b.id().equals(id)) return b;
-        for (Boon b : relics()) if (b.id().equals(id)) return b;
         for (Boon b : curses()) if (b.id().equals(id)) return b;
         return null;
     }
@@ -122,14 +115,8 @@ final class DelveData {
             }
             Boon.Rarity r = o.has("rarity") ? Boon.Rarity.valueOf(o.get("rarity").getAsString().toUpperCase(Locale.ROOT)) : Boon.Rarity.EPIC;
             return new Boon(o.get("id").getAsString(), o.get("name").getAsString(), o.has("family") ? o.get("family").getAsString() : "Curse", r,
-                    o.has("max") ? o.get("max").getAsInt() : 1, o.get("desc").getAsString(), fx, tags(o), list(o, "needs"), str(o, "unlock"), evolve(o), o.has("evolved") && o.get("evolved").getAsBoolean());
+                    o.has("max") ? o.get("max").getAsInt() : 1, o.get("desc").getAsString(), fx, tags(o), list(o, "needs"), str(o, "unlock"));
         }
-    }
-
-    private static Boon.Evolve evolve(JsonObject o) {
-        if (!o.has("evolve")) return null;
-        JsonObject e = o.getAsJsonObject("evolve");
-        return new Boon.Evolve(e.get("tag").getAsString(), e.get("count").getAsInt(), e.get("into").getAsString());
     }
 
     private static List<String> tags(JsonObject o) {

@@ -5,7 +5,7 @@
    "id": "warrior",
    "name": "Warrior",
    "lean": "Guard",
-   "desc": "Sword and shield. +4 maximum health.",
+   "desc": "Sword and shield, +4 health",
    "kit": {
     "head": "minecraft:leather_helmet",
     "chest": "minecraft:iron_chestplate",
@@ -32,7 +32,7 @@
    "id": "ranger",
    "name": "Ranger",
    "lean": "Mind",
-   "desc": "Bow first. Every fifth blow on a foe bursts its marks for 8% of its health. +8% speed.",
+   "desc": "Bow, 5th hit bursts, faster",
    "kit": {
     "head": "minecraft:leather_helmet",
     "chest": "minecraft:chainmail_chestplate",
@@ -64,7 +64,7 @@
    "id": "berserker",
    "name": "Berserker",
    "lean": "Edge",
-   "desc": "An axe and no shield. +30% damage below 40% health; 3% life steal.",
+   "desc": "Axe, +30% when low, life steal",
    "kit": {
     "chest": "minecraft:chainmail_chestplate",
     "legs": "minecraft:chainmail_leggings",
@@ -89,7 +89,7 @@
    "id": "duelist",
    "name": "Duelist",
    "lean": "Step",
-   "desc": "Light and quick. 15% chance of a 1.8x strike; crits give Speed I.",
+   "desc": "Crits often, crits give Speed",
    "kit": {
     "head": "minecraft:leather_helmet",
     "chest": "minecraft:leather_chestplate",
@@ -121,7 +121,7 @@
    "id": "pyromancer",
    "name": "Pyromancer",
    "lean": "Spark",
-   "desc": "Blows set foes alight; kills burst into flame. Fire resistance.",
+   "desc": "Hits burn, kills explode",
    "kit": {
     "head": "minecraft:golden_helmet",
     "chest": "minecraft:iron_chestplate",
@@ -156,7 +156,7 @@
    "id": "bulwark",
    "name": "Bulwark",
    "lean": "Guard",
-   "desc": "Heavy armour, a mace-like axe, slow. Kills grant an absorption heart; struck while shielded, it bursts back.",
+   "desc": "Heavy armor, kills shield, slow",
    "kit": {
     "head": "minecraft:iron_helmet",
     "chest": "minecraft:iron_chestplate",

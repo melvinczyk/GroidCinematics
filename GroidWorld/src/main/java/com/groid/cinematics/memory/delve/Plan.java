@@ -41,7 +41,7 @@ public final class Plan {
     }
 
     /** How an orb's facet bends a floor (docs/delve/OVERHAUL.md section 6). */
-    public record Mods(int extraElites, boolean shopAndForge, boolean extraRest, boolean noShrine, boolean relicLikely, boolean plainBoons) {
+    public record Mods(int extraElites, boolean shopEvery, boolean extraRest, boolean noShrine, boolean relicLikely, boolean plainBoons) {
         public static final Mods NONE = new Mods(0, false, false, false, false, false);
     }
 
@@ -57,16 +57,14 @@ public final class Plan {
         if (!mods.noShrine()) quiet.add(RoomKind.BOON);
         quiet.add(RoomKind.REST);
         if (mods.extraRest()) quiet.add(RoomKind.REST);
-        if (mods.shopAndForge()) {
+        if (mods.shopEvery()) {
             quiet.add(RoomKind.SHOP);
-            quiet.add(RoomKind.FORGE);
         }
         List<RoomKind> maybe = new ArrayList<>();
         if (r.nextInt(2) == 0) maybe.add(RoomKind.CURSE);
         if (route.rich() || r.nextInt(3) == 0) maybe.add(RoomKind.TREASURE);
-        if (!mods.shopAndForge() && (floor > 0 || r.nextInt(2) == 0)) maybe.add(RoomKind.SHOP);    // a merchant from the second floor on, and often on the first
+        if (!mods.shopEvery() && (floor > 0 || r.nextInt(2) == 0)) maybe.add(RoomKind.SHOP);    // a merchant from the second floor on, and often on the first
         if (r.nextInt(4) != 0) maybe.add(RoomKind.EVENT);                                      // an event room most floors
-        if (!mods.shopAndForge() && floor > 0 && r.nextInt(2) == 0) maybe.add(RoomKind.FORGE);
         if (mods.relicLikely() || r.nextInt(10) < 3) maybe.add(RoomKind.RELIQUARY);
         for (int i = maybe.size() - 1; i > 0; i--) java.util.Collections.swap(maybe, i, r.nextInt(i + 1));
         quiet.addAll(maybe);
@@ -111,7 +109,7 @@ public final class Plan {
 
     /** Kinds that need no room of their own: any quiet room's shape will do. */
     private static boolean anyQuiet(RoomKind q) {
-        return q == RoomKind.SHOP || q == RoomKind.EVENT || q == RoomKind.FORGE || q == RoomKind.RELIQUARY;
+        return q == RoomKind.SHOP || q == RoomKind.EVENT || q == RoomKind.RELIQUARY;
     }
 
     private static int freeFights(RoomKind[] kind, List<List<RoomKind>> allowed) {

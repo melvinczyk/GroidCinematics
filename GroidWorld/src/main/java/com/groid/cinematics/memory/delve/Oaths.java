@@ -11,9 +11,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-/** Oaths (data/groidcinematics/memory/delve/oaths.json, docs/delve/OVERHAUL.md section 7): a trade taken at the entrance for one delve. Bought as the unlock {@code oath_<id>}. */
+/** Trade-offs, "oaths" in the code (data/groidcinematics/memory/delve/oaths.json, docs/delve/OVERHAUL.md section 7): a trade taken at the entrance for one delve. Bought as the unlock {@code oath_<id>}. */
 public final class Oaths {
-    public record Oath(String id, String name, String desc, Boon passive, int slots, int draft, boolean noShopHeal, boolean nemesis) {}
+    public record Oath(String id, String name, String desc, Boon passive, int draft, boolean noShopHeal, boolean nemesis, boolean relics, String icon, String gain, String cost) {}
 
     private static List<Oath> all;
 
@@ -33,8 +33,8 @@ public final class Oaths {
                     boon.addProperty("desc", o.get("desc").getAsString());
                     boon.add("fx", o.get("fx"));
                     all.add(new Oath(o.get("id").getAsString(), o.get("name").getAsString(), o.get("desc").getAsString(), DelveData.boonOf(boon),
-                            o.has("slots") ? o.get("slots").getAsInt() : 0, o.has("draft") ? o.get("draft").getAsInt() : 3,
-                            o.has("no_shop_heal") && o.get("no_shop_heal").getAsBoolean(), o.has("nemesis") && o.get("nemesis").getAsBoolean()));
+                            o.has("draft") ? o.get("draft").getAsInt() : 3,
+                            o.has("no_shop_heal") && o.get("no_shop_heal").getAsBoolean(), o.has("nemesis") && o.get("nemesis").getAsBoolean(), o.has("relics") && o.get("relics").getAsBoolean(), o.get("icon").getAsString(), o.get("gain").getAsString(), o.get("cost").getAsString()));
                 }
             } catch (Exception e) {
                 GroidCinematics.LOG.error("[delve] cannot read oaths.json", e);

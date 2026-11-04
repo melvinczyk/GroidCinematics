@@ -98,8 +98,7 @@ public final class Delve {
     private String keyedSet = "";
     private final List<Fight.BossRule> bossRules = new ArrayList<>();
     private final java.util.Set<String> goalsWon = new java.util.HashSet<>();
-    private final java.util.Set<String> awakened = new java.util.HashSet<>();
-    private int elites, nemeses, bounties, evolved, reactions, gemsOwed, floorAge, dreadDue, huntersOwed, forgeUses, entranceGroup;
+    private int elites, nemeses, bounties, reactions, gemsOwed, floorAge, dreadDue, huntersOwed, entranceGroup;
     private String lastHit = "", lastRoom = "";
     private CineNetwork.DelveClock lastClock;
 
@@ -127,7 +126,7 @@ public final class Delve {
         reactions++;
         if (mem.found.add("reaction:" + name)) {
             Remembrance.changed(p.server);
-            say(p, "A reaction: " + name + ". It goes in the codex.", false);
+            say(p, "A reaction: " + name + ". It goes in your collection.", false);
         } else p.displayClientMessage(Component.literal(name + "!").withStyle(net.minecraft.ChatFormatting.AQUA), true);
     }
 
@@ -139,24 +138,9 @@ public final class Delve {
         if (last != null) lastRoom = last.kind.label;
     }
 
-    /** A swap of gear changes what synergies count, and may evolve a relic. */
+    /** A swap of gear changes what synergies count. */
     void gearChanged(ServerPlayer p) {
         build.apply(p);
-        evolveCheck(p);
-    }
-
-    private void evolveCheck(ServerPlayer p) {
-        List<Boon> grown = build.evolve();
-        if (grown.isEmpty()) return;
-        build.apply(p);
-        for (Boon b : grown) {
-            evolved++;
-            mem.found.add(b.id());
-            level.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.PLAYERS, 0.5f, 1.6f);
-            level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY() + 1, p.getZ(), 60, 0.5, 0.8, 0.5, 0.3);
-            say(p, "A relic evolves: " + b.name() + ". " + b.desc(), false);
-        }
-        Remembrance.changed(p.server);
     }
 
     /** The orb's facet, set before {@link #start}. */
@@ -181,7 +165,6 @@ public final class Delve {
         r.add("nemesis", nemeses);
         for (int i = 0; i <= pact; i++) r.add("nemesis.pact." + i, nemeses);
         r.add("bounties", bounties);
-        r.add("evolved", evolved);
         r.add("reactions", reactions);
         if (end == Spoils.End.WOKE) r.add("wakes", 1);
         if (end == Spoils.End.WON) {
@@ -195,9 +178,10 @@ public final class Delve {
     }
 
     /** The run summary as JSON: what you earned and, on a loss, what brought you down. {@code lines}: the payout in words. */
-    public String summary(Spoils.End end, int paid, int echoes, List<String> items, List<String> deeds, boolean timedOut) {
+    public String summary(Spoils.End end, int paid, int echoes, List<String> items, List<String> deeds, boolean timedOut, String next) {
         com.google.gson.JsonObject v = new com.google.gson.JsonObject();
         v.addProperty("end", end.name());
+        v.addProperty("next", next);
         v.addProperty("set", theme.name());
         v.addProperty("cls", className());
         v.addProperty("pact", pact);
@@ -210,8 +194,7 @@ public final class Delve {
         v.addProperty("nemeses", nemeses);
         v.addProperty("bounties", bounties);
         v.addProperty("reactions", reactions);
-        v.addProperty("evolved", evolved);
-        v.addProperty("killer", end == Spoils.End.LOST ? (timedOut ? "Time ran out" : lastHit.isEmpty() ? "You left the memory" : lastHit + (lastRoom.isEmpty() ? "" : " (" + lastRoom + ")")) : "");
+        v.addProperty("killer", end == Spoils.End.LOST ? (timedOut ? "Time ran out" : lastHit.isEmpty() ? "You left the dungeon" : lastHit + (lastRoom.isEmpty() ? "" : " (" + lastRoom + ")")) : "");
         com.google.gson.JsonArray a = new com.google.gson.JsonArray();
         items.forEach(a::add);
         v.add("items", a);
@@ -245,11 +228,21 @@ public final class Delve {
         v.addProperty("oath", build.oath == null ? "" : build.oath.name() + ": " + build.oath.desc());
         v.addProperty("facet", facet == null ? "" : facet.label + ": " + facet.desc);
         v.addProperty("pact", pact);
-        v.addProperty("slots", build.relicSlots(floorNo));
         v.addProperty("blow", Math.round(build.power * 10) / 10f);
         v.add("build", buildList());
+        com.google.gson.JsonArray worn = new com.google.gson.JsonArray();
+        for (ItemStack w : CurioPool.worn(p)) worn.add(w.save(new CompoundTag()).toString());
+        v.add("worn", worn);
         com.google.gson.JsonArray c = new com.google.gson.JsonArray();
-        for (Boon k : build.curses) c.add(k.name() + ": " + k.desc());
+        for (Boon k : build.curses) {
+            com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+            o.addProperty("name", k.name().replace("Curse of ", ""));
+            o.addProperty("family", "Curse");
+            o.addProperty("rarity", "common");
+            o.addProperty("desc", k.desc());
+            o.addProperty("n", 1);
+            c.add(o);
+        }
         v.add("curses", c);
         com.google.gson.JsonObject t = new com.google.gson.JsonObject();
         build.tagCounts().forEach((k, n) -> {
@@ -321,10 +314,10 @@ public final class Delve {
         int coin = (perk("old_coin") ? 20 : 0) + (perk("purse") ? 40 : 0);
         if (Pact.has(pact, 6)) coin /= 2;
         fragments += coin + mem.carried;
-        if (mem.carried > 0) say(p, mem.carried + " Fragments carried from your last delve.", false);
+        if (mem.carried > 0) say(p, mem.carried + " Fragments carried from your last run.", false);
         mem.carried = 0;
         Remembrance.changed(p.server);
-        if (pact > 0) say(p, "Pact " + pact + ": " + Pact.NAMES[pact] + ".", false);
+        if (pact > 0) say(p, "Difficulty " + pact + ": " + Pact.NAMES[pact] + ".", false);
         altar(p);
     }
 
@@ -374,6 +367,7 @@ public final class Delve {
             o.addProperty("path", u.path());
             o.addProperty("cost", u.cost());
             o.addProperty("desc", u.desc());
+            o.addProperty("icon", u.icon());
             Remembrance.Unlock need = null;
             for (Remembrance.Unlock x : Remembrance.unlocks()) if (x.id().equals(u.needs())) need = x;
             o.addProperty("needs", need == null ? "" : need.name());
@@ -389,15 +383,7 @@ public final class Delve {
             o.addProperty("family", b.duo() ? String.join(" + ", b.needs()) : b.family());
             o.addProperty("rarity", b.rarity().name().toLowerCase(java.util.Locale.ROOT));
             o.addProperty("desc", seen ? b.desc() : "");
-            cx.add(o);
-        }
-        for (Boon b : DelveData.relics()) {
-            com.google.gson.JsonObject o = new com.google.gson.JsonObject();
-            boolean seen = mem.found.contains(b.id());
-            o.addProperty("name", seen ? b.name() : "???");
-            o.addProperty("family", b.evolved() ? "Evolved relic" : "Relic");
-            o.addProperty("rarity", b.rarity().name().toLowerCase(java.util.Locale.ROOT));
-            o.addProperty("desc", seen ? b.desc() + (b.evolve() != null ? " It may evolve." : "") : "");
+            o.addProperty("icon", "groidcinematics:rune_" + b.family().toLowerCase(java.util.Locale.ROOT));
             cx.add(o);
         }
         for (String name : List.of("Shatter", "Overload", "Stasis", "Fester", "Rupture")) {
@@ -407,6 +393,7 @@ public final class Delve {
             o.addProperty("family", "Reaction");
             o.addProperty("rarity", "epic");
             o.addProperty("desc", seen ? reactionText(name) : "");
+            o.addProperty("icon", "fdbosses:fire_and_ice_core");
             cx.add(o);
         }
         v.add("codex", cx);
@@ -414,7 +401,8 @@ public final class Delve {
         for (Deeds.Deed x : Deeds.all()) {
             com.google.gson.JsonObject o = new com.google.gson.JsonObject();
             o.addProperty("name", x.name());
-            o.addProperty("desc", x.desc() + (x.echoes() > 0 ? " Pays " + x.echoes() + " Echoes." : ""));
+            o.addProperty("icon", x.icon());
+            o.addProperty("pays", x.echoes());
             o.addProperty("have", Math.min(x.at(), mem.count(x.stat())));
             o.addProperty("at", x.at());
             o.addProperty("done", mem.deeds.contains(x.id()));
@@ -429,11 +417,11 @@ public final class Delve {
 
     private static String reactionText(String name) {
         return switch (name) {
-            case "Shatter" -> "Burning and chilled: both are spent in a burst around it.";
-            case "Overload" -> "Burning and shocked: a large blast that throws foes back.";
-            case "Stasis" -> "Chilled and shocked: rooted for two seconds.";
-            case "Fester" -> "Poisoned and bleeding: the poison spreads to foes around it.";
-            default -> "A mark bursts on a bleeding foe: the bleed is paid out at once.";
+            case "Shatter" -> "Burning + chilled: burst";
+            case "Overload" -> "Burning + Shock: big blast";
+            case "Stasis" -> "Chilled + Shock: rooted";
+            case "Fester" -> "Poison + Bleed: poison spreads";
+            default -> "Mark bursts on a Bleed: pays it out";
         };
     }
 
@@ -445,10 +433,10 @@ public final class Delve {
                 Remembrance.changed(p.server);
                 build.unlocked.add(u.id());
                 level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
-                say(p, "Remembered: " + u.name() + ".", true);
+                say(p, "Unlocked: " + u.name() + ".", true);
                 if (u.id().startsWith("class_") && floorNo == 0 && clearedHere == 0) {
                     Classes.Cls c = Classes.of(u.id().substring(6));
-                    if (c != null) say(p, "The " + c.name() + " is open from your next delve.", false);
+                    if (c != null) say(p, "The " + c.name() + " is open from your next run.", false);
                 }
             }
         }
@@ -471,11 +459,11 @@ public final class Delve {
         eventsSeen.add(ev.id());
         List<CineNetwork.PickCard> cards = new ArrayList<>();
         for (Events.Option o : ev.options()) {
-            boolean can = affords(p, o);
-            String price = price(o);
-            cards.add(new CineNetwork.PickCard("boon", new ItemStack(net.minecraft.world.item.Items.PAPER), o.label(), can ? 0xE0C080 : 0x777777, o.cost().isEmpty() ? 0 : 2,
-                    price.isEmpty() ? "Free" : price, o.text(), List.of(), o.chance() < 1 ? Math.round(o.chance() * 100) + "% chance" : can ? "" : "You cannot pay this"));
+            boolean can = affords(p, o), leave = o.text().isEmpty();
+            List<String> tags = leave ? List.of() : List.of(o.icon(), ev.icon());
+            cards.add(new CineNetwork.PickCard("event", costIcon(o), leave ? o.label() : price(o), costColor(o), 1, leave ? "" : o.text(), "", tags, can ? "" : "x"));
         }
+        if (!cards.get(0).tags().isEmpty()) cards.set(0, new CineNetwork.PickCard("event", cards.get(0).icon(), cards.get(0).name(), cards.get(0).color(), 1, cards.get(0).label(), "", List.of(ev.options().get(0).icon(), ev.icon()), cards.get(0).note()));
         openPick(p, ev.title(), cards, 0, -1, i -> {
             if (i < 0 || i >= ev.options().size()) return false;
             Events.Option o = ev.options().get(i);
@@ -495,13 +483,33 @@ public final class Delve {
     private static String price(Events.Option o) {
         List<String> s = new ArrayList<>();
         o.cost().forEach((k, v) -> s.add(switch (k) {
-            case "fragments" -> v.intValue() + " Fragments";
-            case "health" -> Math.round(v * 100) + "% health";
-            case "heart" -> v.intValue() + " heart";
-            case "curse" -> "a curse";
+            case "fragments" -> "-" + v.intValue();
+            case "health" -> "-" + Math.round(v * 100) + "% hp";
+            case "heart" -> "-" + v.intValue() + " heart";
+            case "curse" -> "A curse";
             default -> k;
         }));
-        return String.join(", ", s);
+        return s.isEmpty() ? "Free" : String.join(", ", s);
+    }
+
+    private static ItemStack costIcon(Events.Option o) {
+        for (String k : o.cost().keySet()) return switch (k) {
+            case "fragments" -> DelveItems.fragment(5);
+            case "health" -> icon("cataclysm:blood_clot");
+            case "heart" -> icon("alexsmobs:soul_heart");
+            default -> DelveItems.rune("curse");
+        };
+        return icon("groidcinematics:rune_blank");
+    }
+
+    private static int costColor(Events.Option o) {
+        return o.cost().containsKey("fragments") ? 0xFFC850 : o.cost().isEmpty() ? 0x8FE08F : 0xE06F5F;
+    }
+
+    /** The item {@code id}, the blank rune when its mod is not installed. */
+    private static ItemStack icon(String id) {
+        ItemStack s = Classes.stack(id);
+        return s.isEmpty() ? DelveItems.rune("blank") : s;
     }
 
     private boolean affords(ServerPlayer p, Events.Option o) {
@@ -596,21 +604,19 @@ public final class Delve {
         Floor.Chamber s = floor.rooms.get(0);
         List<BlockPos> spots = spots(s, 2, s.center);
         entranceGroup = ++groups;
-        ped(entranceGroup, spots.get(0), Component.literal("Remembrance\n").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)
-                .append(Component.literal(mem.echoes + " Echoes: unlocks, deeds, codex, past runs").withStyle(net.minecraft.ChatFormatting.WHITE)), new ItemStack(net.minecraft.world.item.Items.ECHO_SHARD), () -> {
+        ped(entranceGroup, spots.get(0), Component.literal("Unlocks").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), new ItemStack(DelveItems.point()), () -> {
             remembrance(p);
             return false;
         });
-        ped(entranceGroup, spots.get(1), Component.literal("Prepare\n").withStyle(net.minecraft.ChatFormatting.AQUA)
-                .append(Component.literal("Class and Oath, until your first fight is won").withStyle(net.minecraft.ChatFormatting.WHITE)), new ItemStack(net.minecraft.world.item.Items.IRON_SWORD), () -> {
+        ped(entranceGroup, spots.get(1), Component.literal("Class").withStyle(net.minecraft.ChatFormatting.AQUA), icon("aether:zanite_sword"), () -> {
             if (floorNo > 0 || clearedHere > 0) {
-                say(p, "Too late to change your way of fighting.", true);
+                say(p, "Too late to change class.", true);
                 return false;
             }
             prepareClass(p);
             return false;
         });
-        say(p, "You fight as the " + className() + (build.oath != null ? ", under the " + build.oath.name() : "") + ". " + mem.echoes + " Echoes to spend.", false);
+        say(p, "You are the " + className() + (build.oath != null ? ", " + build.oath.name() : "") + ". " + mem.echoes + " Points to spend.", false);
         Runnable relic = facet == Facet.RELIQUARY ? () -> relicPick(p, () -> { }) : () -> { };
         Runnable gift = perk("first_gift") && !Pact.has(pact, 6) ? () -> draft(p, s, 0, relic) : relic;
         if (perk("armoury_key")) gearPick(p, s, RunLoot.Source.VAULT, gift);
@@ -618,7 +624,7 @@ public final class Delve {
     }
 
     private static CineNetwork.PickCard plain(String name, String label, String text, String note, boolean on, ItemStack icon) {
-        return new CineNetwork.PickCard("boon", icon, name, on ? 0xFFD24A : 0xE0C080, on ? 3 : 1, label, text, List.of(), note);
+        return new CineNetwork.PickCard("choice", icon, name, on ? 0xFFD24A : 0xE0C080, on ? 3 : 1, label, text, List.of(), note);
     }
 
     /** A pick of any length on a screen that holds three cards: two and a "More" when they do not fit. {@code act} gets the index into {@code all}; its answer settles the pick. */
@@ -631,7 +637,7 @@ public final class Delve {
         List<CineNetwork.PickCard> cards = new ArrayList<>();
         for (int i = 0; i < 2 && first + i < all.size(); i++) cards.add(all.get(first + i));
         int shown = cards.size();
-        cards.add(plain("More", "Page " + (page % pages + 1) + " of " + pages, "See the others.", "", false, new ItemStack(net.minecraft.world.item.Items.BOOK)));
+        cards.add(plain("More", "", (page % pages + 1) + "/" + pages, "", false, icon("alexscaves:cave_book")));
         openPick(p, title, cards, 0, skip, i -> {
             if (i == -1) return act.test(-1);
             if (i < 0 || i >= cards.size()) return false;
@@ -651,8 +657,8 @@ public final class Delve {
             return;
         }
         List<CineNetwork.PickCard> cards = new ArrayList<>();
-        for (Classes.Cls c : open) cards.add(plain(c.name(), "Class", c.desc() + " Leans to " + c.lean() + ".", c == build.cls ? "Current" : "", c == build.cls, Classes.stack(c.items().get(0))));
-        pagedPick(p, "Your way of fighting", cards, -1, 0, i -> {
+        for (Classes.Cls c : open) cards.add(plain(c.name(), "", c.desc(), "", c == build.cls, Classes.stack(c.items().get(0))));
+        pagedPick(p, "Class", cards, -1, 0, i -> {
             if (i < 0 || i >= open.size()) return false;
             Classes.Cls c = open.get(i);
             if (c != build.cls) {
@@ -674,9 +680,9 @@ public final class Delve {
             return;
         }
         List<CineNetwork.PickCard> cards = new ArrayList<>();
-        cards.add(plain("No oath", "Oath", "Fight free of any promise.", build.oath == null ? "Current" : "", build.oath == null, new ItemStack(net.minecraft.world.item.Items.PAPER)));
-        for (Oaths.Oath o : open) cards.add(plain(o.name(), "Oath", o.desc(), o == build.oath ? "Current" : "", o == build.oath, new ItemStack(net.minecraft.world.item.Items.WRITABLE_BOOK)));
-        pagedPick(p, "Your Oath", cards, -1, 0, i -> {
+        cards.add(plain("None", "", "", "", build.oath == null, icon("alexscaves:cave_book")));
+        for (Oaths.Oath o : open) cards.add(plain(o.name(), "", o.gain(), o.cost(), o == build.oath, icon(o.icon())));
+        pagedPick(p, "Optional trade-off", cards, -1, 0, i -> {
             if (i < 0 || i >= cards.size()) return false;
             build.oath = i == 0 ? null : open.get(i - 1);
             mem.oath = build.oath == null ? "" : build.oath.id();
@@ -693,7 +699,7 @@ public final class Delve {
         p.setHealth(p.getMaxHealth() * 0.3f);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 4, false, false));
         level.playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.7f, 1.3f);
-        say(p, "Second Wind. The memory will not let you go yet.", true);
+        say(p, "Second Wind: you survive with 30% health.", true);
         return true;
     }
 
@@ -766,7 +772,7 @@ public final class Delve {
             for (int to : c.at.link) if (to >= 0) links++;
             dead[c.idx] = links <= 1;
         }
-        Plan.Mods mods = new Plan.Mods(facet == Facet.WARLIKE ? 1 : 0, facet == Facet.MERCANTILE, facet == Facet.HALLOWED, facet == Facet.RELIQUARY, facet == Facet.RELIQUARY, facet == Facet.MERCANTILE);
+        Plan.Mods mods = new Plan.Mods(facet == Facet.WARLIKE ? 1 : 0, facet == Facet.MERCANTILE, facet == Facet.HALLOWED, facet == Facet.RELIQUARY, facet == Facet.RELIQUARY || build.oath != null && build.oath.relics(), facet == Facet.MERCANTILE);
         List<Plan.Part> parts = Plan.assign(floorNo, allowed, dead, dist, route, mods, rnd);
         boolean trial = false;
         for (Floor.Chamber c : floor.rooms) {
@@ -877,7 +883,7 @@ public final class Delve {
     private void clock(ServerPlayer p) {
         int left = MemoryRealm.DELVE_LIMIT_TICKS - age;
         if (left == 20 * 60 * 10 || left == 20 * 60 * 5 || left == 20 * 60) {
-            say(p, "The memory thins: " + left / 1200 + (left == 1200 ? " minute" : " minutes") + " left. Wake or finish.", false);
+            say(p, left / 1200 + (left == 1200 ? " minute" : " minutes") + " left in this run.", false);
             level.playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1f, 0.6f);
         }
     }
@@ -885,17 +891,17 @@ public final class Delve {
     /** The Dread (docs/delve/OVERHAUL.md section 4): time on a floor is a budget. A warning, then a hunter every two minutes; between fights they wait for the next one. */
     private void dread(ServerPlayer p) {
         floorAge++;
-        if (floorAge == dreadDue - 1200 && floorAge > 0) say(p, "Something has noticed how long you have stayed. A minute.", false);
+        if (floorAge == dreadDue - 1200 && floorAge > 0) say(p, "A hunter comes in a minute if you stay on this floor.", false);
         if (floorAge < dreadDue) return;
         dreadDue += 2400;
         level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_NEARBY_CLOSER, SoundSource.HOSTILE, 1f, 0.7f);
         if (fight != null && fight.goal != Goal.BOSS) {
             fight.hunter(p);
-            say(p, "The Dread: a hunter comes for you.", true);
+            say(p, "You stayed too long: a hunter comes for you.", true);
         } else {
             huntersOwed++;
             director.dread = Math.min(1.0, director.dread + 0.15);
-            say(p, "The Dread: a hunter stalks you. It will find you at your next fight.", false);
+            say(p, "You stayed too long: a hunter joins your next fight.", false);
         }
     }
 
@@ -927,7 +933,6 @@ public final class Delve {
             case TREASURE -> treasure(p, c);
             case SHOP -> shop(p, c);
             case EVENT -> event(p, c);
-            case FORGE -> forge(p, c);
             case RELIQUARY -> relicPick(p, () -> c.cleared = true);
             case NEMESIS -> nemesisIn(p, c);
             default -> c.cleared = true;
@@ -982,7 +987,7 @@ public final class Delve {
         fight = Fight.boss(level, c, theme, director, depth(), unquiet, rnd, host, p, m, List.of(), 1);
         offered = false;
         state = State.FIGHT;
-        say(p, "A Nemesis. The doors are barred.", true);
+        say(p, "An optional boss. The doors are barred.", true);
         DelveEvents.fire(this, p, "room_start", null, build.power, false);
     }
 
@@ -1088,7 +1093,7 @@ public final class Delve {
         int g = ++groups;
         List<BlockPos> spots = spots(c, 2, p.blockPosition());
         pedCooldown = 40;
-        ped(g, spots.get(0), Component.literal("Claim\n").withStyle(net.minecraft.ChatFormatting.GOLD).append(Component.literal(trialSpoils(c, won)).withStyle(net.minecraft.ChatFormatting.WHITE)), () -> {
+        ped(g, spots.get(0), Component.literal("Take reward\n").withStyle(net.minecraft.ChatFormatting.GOLD).append(Component.literal(trialSpoils(c, won)).withStyle(net.minecraft.ChatFormatting.WHITE)), () -> {
             claim(p, c, won);
             return true;
         });
@@ -1097,12 +1102,12 @@ public final class Delve {
             fight.nextRound(p);
             return true;
         });
-        say(p, "Round " + won + " won. Claim the spoils, or fight on.", true);
+        say(p, "Round " + won + " won. Take your reward, or fight on.", true);
     }
 
     private static String trialSpoils(Floor.Chamber c, int round) {
         return switch (round) {
-            case 1 -> c.reward == Reward.NONE ? "the room's spoils" : c.reward.label;
+            case 1 -> c.reward == Reward.NONE ? "the room's reward" : c.reward.label;
             case 2 -> "that, Fragments and a rare boon";
             default -> "all that and a piece of gear";
         };
@@ -1139,7 +1144,7 @@ public final class Delve {
             nemeses++;
             gemsOwed++;
             award(30 + depth() * 2, p.position());
-            say(p, "The Nemesis falls.", false);
+            say(p, "The boss falls.", false);
             relicPick(p, () -> checkFloor(p));
             return;
         }
@@ -1236,7 +1241,7 @@ public final class Delve {
         int g = ++groups;
         List<BlockPos> spots = spots(c, rs.size() + 1);
         int bank = spoils.paid(Spoils.End.WOKE, pact, unquiet);
-        ped(g, spots.get(rs.size()), Component.literal("Wake\nLeave now with what is banked (" + bank + " spoils).\nPress on: the boss pays half again.").withStyle(net.minecraft.ChatFormatting.GOLD), () -> {
+        ped(g, spots.get(rs.size()), Component.literal("Leave\nEnd the run now and keep your rewards.\nBeating the boss pays 50% more.").withStyle(net.minecraft.ChatFormatting.GOLD), () -> {
             woke = true;
             return true;
         });
@@ -1319,7 +1324,7 @@ public final class Delve {
             c.cleared = true;
             return true;
         });
-        ped(g, spots.get(1), Component.literal("Meditate\n" + Pact.price(pact, 20) + " Fragments: full heal, lift all curses").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
+        ped(g, spots.get(1), Component.literal("Full rest\n" + Pact.price(pact, 20) + " Fragments: full heal, lift all curses").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
             int fee = Pact.price(pact, 20);
             if (fragments < fee) {
                 say(p, "Not enough Fragments (" + fee + ").", true);
@@ -1375,9 +1380,9 @@ public final class Delve {
             return;
         }
         List<CineNetwork.PickCard> out = new ArrayList<>();
-        for (RunLoot.Card k : cards) out.add(k.curio() ? PickCards.curio(k.stack(), CurioPool.tierOf(k.stack())) : PickCards.gear(k.stack(), "Worth " + k.price() + " Fragments"));
+        for (RunLoot.Card k : cards) out.add(k.curio() ? PickCards.curio(k.stack(), CurioPool.tierOf(k.stack())) : PickCards.gear(k.stack(), ""));
         int skip = 5 + depth();
-        openPick(p, src == RunLoot.Source.GUARDIAN ? "The guardian's spoils" : "The vault's treasure", out, 0, skip, i -> {
+        openPick(p, "Choose your reward", out, 0, skip, i -> {
             if (i == -1) {
                 award(skip, p.position());
                 then.run();
@@ -1464,21 +1469,15 @@ public final class Delve {
             p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.4f));
             return false;
         });
-        List<Boon> rel = build.relicDraft(1, rnd);
+        List<ItemStack> rel = relicOffer(p, 1);
         if (!rel.isEmpty()) {
-            Boon b = rel.get(0);
-            int price = Pact.price(pact, switch (b.rarity()) {
-                case LEGENDARY -> 320;
-                case EPIC -> 180;
-                default -> 90;
-            });
+            ItemStack r = rel.get(0);
+            int price = Pact.price(pact, 60 + CurioPool.tierOf(r) * 55);
             Ped[] self = new Ped[1];
-            self[0] = ped(g, spots.get(kinds.length + 2), Component.literal(b.name() + "\n").withStyle(net.minecraft.ChatFormatting.getByName(b.rarity().color))
-                    .append(Component.literal(b.desc() + "\n" + price + " Fragments").withStyle(net.minecraft.ChatFormatting.WHITE)), DelveItems.rune("blank"), () -> {
+            self[0] = ped(g, spots.get(kinds.length + 2), Component.literal(r.getHoverName().getString() + "\nRelic: " + price + " Fragments").withStyle(net.minecraft.ChatFormatting.AQUA), r, () -> {
                 if (!spend(p, price)) return false;
                 clearOne(self[0]);
-                if (build.relicCount() >= build.relicSlots(floorNo)) relicDrop(p, b, () -> { });
-                else take(p, b);
+                giveRelic(p, r);
                 return false;
             });
         }
@@ -1499,118 +1498,54 @@ public final class Delve {
         build.add(b);
         if (mem.found.add(b.id())) {
             Remembrance.changed(p.server);
-            say(p, "New in the codex: " + b.name() + ".", false);
+            say(p, "New in your collection: " + b.name() + ".", false);
         }
         build.apply(p);
         say(p, b.name() + " (" + b.family() + ")", false);
-        evolveCheck(p);
     }
 
-    // ---- relics (docs/delve/OVERHAUL.md section 5) ----
+    // ---- relics: real items from the pack's mods (docs/delve/OVERHAUL.md section 5) ----
 
-    /** A pick of three relics; a skip pays Fragments. Full slots: choose one to give up. */
+    /** Up to {@code n} different relics the player does not hold. */
+    private List<ItemStack> relicOffer(ServerPlayer p, int n) {
+        List<ItemStack> out = new ArrayList<>();
+        for (int tries = 0; tries < n * 6 && out.size() < n; tries++) {
+            ItemStack s = CurioPool.roll(RunLoot.rarity(floorNo, 1, rnd), p, rnd);
+            if (s.isEmpty()) continue;
+            boolean dup = false;
+            for (ItemStack o : out) dup |= o.getItem() == s.getItem();
+            if (!dup) out.add(s);
+        }
+        return out;
+    }
+
+    private void giveRelic(ServerPlayer p, ItemStack s) {
+        ItemStack got = s.copy();
+        boolean worn = CurioPool.equip(p, got);
+        if (!worn && !p.getInventory().add(got)) p.drop(got, false);
+        build.apply(p);
+        say(p, s.getHoverName().getString() + (worn ? ": equipped." : ": in your pack, no free slot for it."), false);
+    }
+
+    /** A pick of three relics; a skip pays Fragments. With no relics to offer (a pack without those mods), a rare boon instead. */
     private void relicPick(ServerPlayer p, Runnable then) {
-        List<Boon> offer = build.relicDraft(3, rnd);
+        List<ItemStack> offer = relicOffer(p, 3);
         if (offer.isEmpty()) {
-            then.run();
+            draft(p, floor.rooms.get(0), 1, then);
             return;
         }
         List<CineNetwork.PickCard> cards = new ArrayList<>();
-        for (Boon b : offer) cards.add(PickCards.boon(b, build.stack(b), DelveItems.rune("blank")));
+        for (ItemStack s : offer) cards.add(PickCards.curio(s, CurioPool.tierOf(s)));
         int skip = 8 + depth();
-        openPick(p, "Choose a relic (" + build.relicCount() + "/" + build.relicSlots(floorNo) + " slots)", cards, 0, skip, i -> {
+        openPick(p, "Choose a relic", cards, 0, skip, i -> {
             if (i == -1) {
                 award(skip, p.position());
                 then.run();
                 return true;
             }
             if (i < 0 || i >= offer.size()) return false;
-            Boon got = offer.get(i);
-            if (build.relicCount() >= build.relicSlots(floorNo)) {
-                relicDrop(p, got, then);
-                return true;
-            }
-            take(p, got);
+            giveRelic(p, offer.get(i));
             then.run();
-            return true;
-        });
-    }
-
-    private void relicDrop(ServerPlayer p, Boon got, Runnable then) {
-        List<Boon> held = build.relics();
-        List<CineNetwork.PickCard> cards = new ArrayList<>();
-        for (Boon b : held) cards.add(PickCards.boon(b, 1, DelveItems.rune("blank")));
-        pagedPick(p, "No slot left: give up one for " + got.name() + ", or keep what you hold", cards, 0, 0, i -> {
-            if (i >= 0 && i < held.size()) {
-                build.stacks.remove(held.get(i).id());
-                take(p, got);
-            }
-            then.run();
-            return true;
-        });
-    }
-
-    // ---- the forge ----
-
-    /** A forge (docs/delve/OVERHAUL.md section 5): on the weapon in hand, reform or temper it or scrap it; awaken a relic. Stays until you leave it. */
-    private void forge(ServerPlayer p, Floor.Chamber c) {
-        ItemStack held = p.getMainHandItem();
-        boolean loot = held.getTag() != null && held.getTag().contains("affix_data");
-        int tier = PickCards.tierOf(held);
-        int reform = Pact.price(pact, Math.min(90, 20 + 15 * forgeUses)), temper = Pact.price(pact, 120), awaken = Pact.price(pact, 150);
-        int scrap = held.isEmpty() ? 0 : RunLoot.priceOf(held) / 3;
-        List<Boon> sleeping = new ArrayList<>(build.relics());
-        sleeping.removeIf(b -> awakened.contains(b.id()));
-        List<CineNetwork.PickCard> cards = new ArrayList<>();
-        List<Runnable> acts = new ArrayList<>();
-        ItemStack icon = held.isEmpty() ? new ItemStack(net.minecraft.world.item.Items.ANVIL) : held.copy();
-        if (loot) {
-            cards.add(plain("Reform", reform + " Fragments", "Reroll the affixes of what you hold, at the same rarity.", "", false, icon));
-            acts.add(() -> {
-                if (!spend(p, reform)) return;
-                forgeUses++;
-                ItemStack made = GearPool.affix(new ItemStack(held.getItem()), RunLoot.RARITY[Math.min(tier, RunLoot.RARITY.length - 1)], rnd);
-                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, made);
-                say(p, "Reformed: " + made.getHoverName().getString(), false);
-            });
-            if (tier < RunLoot.RARITY.length - 1) {
-                cards.add(plain("Temper", temper + " Fragments", "One rarity higher: new affixes at " + RunLoot.RARITY[tier + 1] + ".", "", false, icon));
-                acts.add(() -> {
-                    if (!spend(p, temper)) return;
-                    ItemStack made = GearPool.affix(new ItemStack(held.getItem()), RunLoot.RARITY[tier + 1], rnd);
-                    p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, made);
-                    say(p, "Tempered: " + made.getHoverName().getString(), false);
-                });
-            }
-        }
-        if (!sleeping.isEmpty() && cards.size() < 2) {
-            Boon b = sleeping.get(rnd.nextInt(sleeping.size()));
-            cards.add(plain("Awaken " + b.name(), awaken + " Fragments", "This relic counts twice from now on. " + b.desc(), "Once a relic", false, DelveItems.rune("blank")));
-            acts.add(() -> {
-                if (!spend(p, awaken)) return;
-                awakened.add(b.id());
-                build.stacks.put(b.id(), 2);
-                build.apply(p);
-                evolveCheck(p);
-                say(p, b.name() + " awakens.", false);
-            });
-        } else if (!loot && !held.isEmpty() && scrap > 0 && cards.size() < 2) {
-            cards.add(plain("Scrap it", "Pays " + scrap, "Break what you hold down for Fragments. It is gone.", "", false, icon));
-            acts.add(() -> {
-                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-                award(scrap, p.position());
-            });
-        }
-        cards.add(plain("Leave", "Free", "The fire waits for no one.", "", false, new ItemStack(net.minecraft.world.item.Items.PAPER)));
-        openPick(p, "The Forge", cards, 0, -1, i -> {
-            if (i < 0 || i >= cards.size()) return false;
-            if (i == cards.size() - 1) {
-                c.cleared = true;
-                return true;
-            }
-            acts.get(i).run();
-            level.playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.8f, 1f);
-            forge(p, c);
             return true;
         });
     }
@@ -1731,7 +1666,7 @@ public final class Delve {
             if (t.reward != Reward.NONE) text.append(Component.literal("\n" + t.reward.label).withStyle(net.minecraft.ChatFormatting.WHITE));
             if (t.mutator != null) text.append(Component.literal("\n" + t.mutator.label).withStyle(net.minecraft.ChatFormatting.RED));
             if (t.bounty != Bounty.NONE) text.append(Component.literal("\n" + t.bounty.label).withStyle(net.minecraft.ChatFormatting.GREEN));
-            if (t.kind == RoomKind.NEMESIS) text.append(Component.literal("\nOptional. A boss: a relic, a gem").withStyle(net.minecraft.ChatFormatting.RED));
+            if (t.kind == RoomKind.NEMESIS) text.append(Component.literal("\nHard. Pays a relic and a gem").withStyle(net.minecraft.ChatFormatting.RED));
             if (t.kind == RoomKind.BOSS) for (Fight.BossRule r : bossRules) text.append(Component.literal("\n" + r.label + ": " + r.desc).withStyle(net.minecraft.ChatFormatting.RED));
             signs.computeIfAbsent(to, k -> new ArrayList<>()).add(label(at, text, 0.0));
         }
@@ -2097,10 +2032,21 @@ public final class Delve {
         return kind + " in " + (best.piece == null ? "?" : best.piece.id()) + ": " + devFightState();
     }
 
-    /** Dev: every screen the entrance opens: 0 Remembrance, 1 Prepare's class pick. */
+    /** Dev: every screen the entrance opens: 0 Unlocks, 1 the class pick, 2 the trade-off pick. */
     public void devEntrance(ServerPlayer p, int which) {
         if (which == 0) remembrance(p);
-        else prepareClass(p);
+        else if (which == 1) prepareClass(p);
+        else prepareOath(p);
+    }
+
+    /** Dev: owns everything, with points to spend, to see the screens full. */
+    public void devOwnAll(ServerPlayer p) {
+        mem.echoes = Math.max(mem.echoes, 260);
+        for (Remembrance.Unlock u : Remembrance.unlocks()) if (u.id().startsWith("class_") || u.id().startsWith("oath_") || u.id().equals("old_coin")) mem.owned.add(u.id());
+        mem.add("elites", 37);
+        mem.found.add("keen_edge");
+        mem.found.add("reaction:Shatter");
+        Remembrance.changed(p.server);
     }
 
     /** Dev: an event's pick screen, as a room would open it. */
@@ -2115,7 +2061,7 @@ public final class Delve {
 
     /** Dev: how the verbs stand. */
     public String devVerbs() {
-        return "power " + build.power + " relics " + build.relicCount() + " reactions " + reactions + " facet " + facet;
+        return "power " + build.power + " reactions " + reactions + " facet " + facet;
     }
 
     /** Dev: gives the run a boon by id. */

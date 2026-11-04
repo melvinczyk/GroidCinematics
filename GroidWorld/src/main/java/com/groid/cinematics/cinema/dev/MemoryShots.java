@@ -196,12 +196,41 @@ final class MemoryShots {
         AutoShot.wait(60);                                                                       // the long name has scrolled by now
         AutoShot.step((mc, p) -> {
             shot(mc, "verbs_hud.png");
-            server(p, () -> MemoryRealm.delve(p).devEntrance(p, 0));
+            server(p, () -> {
+                MemoryRealm.delve(p).devOwnAll(p);
+                MemoryRealm.delve(p).devEntrance(p, 0);
+            });
             return true;
         });
         AutoShot.wait(25);
+        for (int tab = 0; tab < 4; tab++) {
+            final int t = tab;
+            AutoShot.step((mc, p) -> {
+                com.groid.cinematics.memory.client.ui.RemembranceScreen.devTab(t);
+                return true;
+            });
+            AutoShot.wait(10);
+            AutoShot.step((mc, p) -> {
+                shot(mc, "ui_unlocks_" + t + ".png");
+                return true;
+            });
+            AutoShot.wait(5);
+        }
         AutoShot.step((mc, p) -> {
-            shot(mc, "ui_remembrance.png");
+            com.groid.cinematics.memory.client.ui.RemembranceScreen.devTab(0);
+            mc.setScreen(null);
+            server(p, () -> MemoryRealm.delve(p).devEntrance(p, 1));
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            shot(mc, "ui_pick_class.png");
+            server(p, () -> MemoryRealm.delve(p).devEntrance(p, 2));
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            shot(mc, "ui_pick_trade.png");
             mc.setScreen(null);
             server(p, () -> MemoryRealm.delve(p).devPick(p, 0));
             return true;
@@ -273,17 +302,17 @@ final class MemoryShots {
         AutoShot.wait(70);
         AutoShot.step((mc, p) -> {
             GroidCinematics.LOG.info("[memory-test] nemesis slain: {}", MemoryRealm.delve(p).devVerbs());
+            check("a slain Nemesis ends its fight", MemoryRealm.delve(p) != null && !MemoryRealm.delve(p).devFightState().contains("state FIGHT"));
+            GroidCinematics.LOG.info("[memory-test] after the Nemesis: {}", MemoryRealm.delve(p).devFightState());
             shot(mc, "ui_pick_relic.png");
             server(p, () -> {
                 var d = MemoryRealm.delve(p);
                 d.advance(p);
-                GroidCinematics.LOG.info("[memory-test] {}", d.devRoom(p, com.groid.cinematics.memory.delve.RoomKind.FORGE));
             });
             return true;
         });
         AutoShot.wait(30);
         AutoShot.step((mc, p) -> {
-            shot(mc, "ui_forge.png");
             server(p, () -> MemoryRealm.delve(p).devBook(p));
             return true;
         });
@@ -309,7 +338,27 @@ final class MemoryShots {
         AutoShot.wait(40);
         AutoShot.step((mc, p) -> {
             check("the player is home", MemoryRealm.delve(p) == null);
-            shot(mc, "ui_summary.png");
+            shot(mc, "ui_died.png");
+            mc.setScreen(null);
+            flag = false;
+            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            mc.setScreen(null);
+            server(p, () -> MemoryRealm.delve(p).bossNow(p));
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> MemoryRealm.delve(p).skip());
+            return true;
+        });
+        AutoShot.wait(190);
+        AutoShot.step((mc, p) -> {
+            check("cleared and home", MemoryRealm.delve(p) == null);
+            shot(mc, "ui_cleared.png");
             return true;
         });
     }

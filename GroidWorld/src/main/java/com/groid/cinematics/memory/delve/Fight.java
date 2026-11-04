@@ -310,10 +310,10 @@ final class Fight {
     String label() {
         return switch (goal) {
             case PURGE -> kind.label;
-            case NEST -> "Nests " + nestsLeft() + "/" + nests.size();
-            case HUNT -> "Hunt";
-            case TRIAL -> "Trial " + round + "/" + TRIAL_ROUNDS;
-            case HOLD -> "Hold " + Math.max(0, (endsAt - t + 19) / 20) + "s";
+            case NEST -> "Spawners " + nestsLeft() + "/" + nests.size();
+            case HUNT -> "Champion";
+            case TRIAL -> "Arena " + round + "/" + TRIAL_ROUNDS;
+            case HOLD -> "Survive " + Math.max(0, (endsAt - t + 19) / 20) + "s";
             case RITUAL -> {
                 int left = 0;
                 float best = 0;
@@ -321,9 +321,9 @@ final class Fight {
                     left++;
                     best = Math.max(best, x.charge);
                 }
-                yield "Ritual " + left + " " + Math.round(best * 100 / RITUAL_CHARGE) + "%";
+                yield "Capture " + left + " " + Math.round(best * 100 / RITUAL_CHARGE) + "%";
             }
-            case WARD -> (wardFell ? "Ward lost " : "Ward " + wardHp + "% ") + Math.max(0, (endsAt - t + 19) / 20) + "s";
+            case WARD -> (wardFell ? "Defend lost " : "Defend " + wardHp + "% ") + Math.max(0, (endsAt - t + 19) / 20) + "s";
             case BOSS -> rules.isEmpty() ? "Boss" : rules.get(0).label + " boss";
         };
     }
@@ -377,7 +377,7 @@ final class Fight {
         if (goal == Goal.RITUAL && circlesLeft() == 0) {
             if (!bossDone) {
                 bossDone = true;
-                host.say(p, "The last circle closes. What is left falls to dust.", true);
+                host.say(p, "The last circle is full. What is left falls to dust.", true);
                 waves.clear();
                 incoming.clear();
                 for (Foe f : new ArrayList<>(foes.values())) crumble(f);
@@ -617,7 +617,7 @@ final class Fight {
         }
         if (f.s.leader() && !leaderDown) {
             leaderDown = true;
-            host.say(p, "The marked one falls; its escort falls with it.", true);
+            host.say(p, "The champion falls; the rest die with it.", true);
             log("leader down; {} crumble", foes.size());
             for (Foe o : new ArrayList<>(foes.values())) crumble(o);
             incoming.clear();
@@ -713,7 +713,7 @@ final class Fight {
                 level.playSound(null, x.pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.4f);
                 level.sendParticles(ParticleTypes.END_ROD, x.pos.getX() + 0.5, x.pos.getY() + 1, x.pos.getZ() + 0.5, 40, 1, 1, 1, 0.05);
                 int left = circlesLeft();
-                if (left > 0) host.say(p, "A circle closes. " + left + " left.", true);
+                if (left > 0) host.say(p, "A circle is full. " + left + " left.", true);
                 if (!cracked) {
                     cracked = true;
                     if (events != null) events.wave(2);
@@ -770,7 +770,7 @@ final class Fight {
             nests(p);
             if (nestsLeft() == 0) {
                 boss.mob.removeTag(Spawner.WARDED);
-                host.say(p, "The ward falls.", true);
+                host.say(p, "It can be hurt again.", true);
                 level.playSound(null, boss.mob.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 1.4f, 0.8f);
             } else if (t % 10 == 0) level.sendParticles(ParticleTypes.ENCHANT, boss.mob.getX(), boss.mob.getY() + boss.mob.getBbHeight() * .6, boss.mob.getZ(), 16, 0.8, 0.8, 0.8, 0.5);
         }
@@ -800,7 +800,7 @@ final class Fight {
                     nests.removeIf(n -> n.hp <= 0);
                     if (placeNests(p)) {
                         boss.mob.addTag(Spawner.WARDED);
-                        host.say(p, "It is warded. Strike the stones apart.", true);
+                        host.say(p, "It cannot be hurt. Break the spawners.", true);
                     }
                 }
                 case RELENTLESS -> {
@@ -918,7 +918,7 @@ final class Fight {
         }
         CompoundTag tag = new CompoundTag();
         n.label.saveWithoutId(tag);
-        tag.putString("text", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal("Nest " + n.hp + "/" + n.max)
+        tag.putString("text", net.minecraft.network.chat.Component.Serializer.toJson(net.minecraft.network.chat.Component.literal("Spawner " + n.hp + "/" + n.max)
                 .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)));
         n.label.load(tag);
     }
@@ -971,7 +971,7 @@ final class Fight {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SPAWNER.defaultBlockState()), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 14, 0.3, 0.3, 0.3, 0.1);
             level.playSound(null, pos, SoundEvents.ZOMBIE_ATTACK_IRON_DOOR, SoundSource.BLOCKS, 0.7f, 1.3f);
             if (n.hp > 0) {
-                host.say(p, "Nest " + n.hp + "/" + n.max, true);
+                host.say(p, "Spawner " + n.hp + "/" + n.max, true);
                 return true;
             }
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
@@ -986,11 +986,11 @@ final class Fight {
             }
             if (left == 0 && !broke) {
                 broke = true;
-                host.say(p, "The last nest breaks; its brood falls with it.", true);
+                host.say(p, "The last spawner breaks; what it made dies with it.", true);
                 log("last nest broken; {} standing before the crumble", foes.size());
                 for (Foe f : new ArrayList<>(foes.values())) if (f.from == From.NEST) crumble(f);
                 incoming.removeIf(in -> in.from() == From.NEST);
-            } else host.say(p, "A nest breaks. " + left + " left.", true);
+            } else host.say(p, "A spawner breaks. " + left + " left.", true);
             return true;
         }
         return false;

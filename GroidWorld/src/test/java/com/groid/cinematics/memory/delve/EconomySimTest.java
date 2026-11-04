@@ -173,48 +173,6 @@ class EconomySimTest {
     }
 
     @Test
-    void relicPicksRespectGatesAndLeanToYourBuild() {
-        RandomSource r = RandomSource.create(15);
-        Build b = new Build();
-        for (int i = 0; i < 400; i++) for (Boon x : b.relicDraft(3, r)) {
-            assertFalse(x.evolved(), x.id() + ": an evolved relic is only reached by evolving");
-            assertTrue(x.unlock().isEmpty(), x.id() + " is gated and must not be offered");
-        }
-        b.unlocked.add("relic_lore");
-        boolean gated = false;
-        for (int i = 0; i < 2000 && !gated; i++) for (Boon x : b.relicDraft(3, r)) if ("relic_lore".equals(x.unlock())) gated = true;
-        assertTrue(gated, "an owned gate opens its relics");
-        Build fire = new Build();
-        fire.testTags(java.util.Map.of("fire", 3));
-        int on = 0, off = 0;
-        for (int i = 0; i < 2000; i++) for (Boon x : fire.relicDraft(1, r)) {
-            if (x.tags().contains("fire")) on++;
-            else off++;
-        }
-        Build plain = new Build();
-        int on2 = 0;
-        for (int i = 0; i < 2000; i++) for (Boon x : plain.relicDraft(1, r)) if (x.tags().contains("fire")) on2++;
-        assertTrue(on > on2 * 1.3, "holding fire should make fire relics likelier: " + on + " vs " + on2);
-        assertTrue(off > 0, "but never only fire");
-    }
-
-    @Test
-    void evolutionHappensAtItsCountAndOnlyThen() {
-        Build b = new Build();
-        Boon censer = DelveData.boon("ember_censer");
-        b.add(censer);
-        b.testTags(java.util.Map.of("fire", 3));
-        assertTrue(b.evolve().isEmpty(), "not yet");
-        b.testTags(java.util.Map.of("fire", 4));
-        List<Boon> grown = b.evolve();
-        assertEquals(1, grown.size());
-        assertEquals("inferno_censer", grown.get(0).id());
-        assertTrue(b.stacks.containsKey("inferno_censer") && !b.stacks.containsKey("ember_censer"));
-        assertTrue(b.evolve().isEmpty(), "once");
-        assertEquals(1, b.relicCount(), "an evolution takes no new slot");
-    }
-
-    @Test
     void gemsAndOrbsBackFollowThePact() {
         assertEquals(0, MemoryData.gemCount(29));
         assertEquals(2, MemoryData.gemCount(74));
@@ -231,13 +189,13 @@ class EconomySimTest {
             for (Plan.Part p : floor(1, Plan.Mods.NONE, r)) if (p.kind() == RoomKind.ELITE) plainElites++;
             for (Plan.Part p : floor(1, new Plan.Mods(1, false, false, false, false, false), r)) if (p.kind() == RoomKind.ELITE) warElites++;
             for (Plan.Part p : floor(1, new Plan.Mods(0, true, false, false, false, true), r)) {
-                if (p.kind() == RoomKind.FORGE) forges++;
+                if (p.kind() == RoomKind.SHOP) forges++;
                 assertTrue(p.reward() != Reward.BOON_RARE, "Mercantile rooms pay plain boons");
             }
             for (Plan.Part p : floor(1, new Plan.Mods(0, false, false, true, true, false), r)) if (p.kind() == RoomKind.BOON) shrines++;
         }
         assertTrue(warElites > plainElites, "Warlike adds elites");
-        assertEquals(400, forges, "Mercantile: a forge every floor");
+        assertEquals(400, forges, "Mercantile: a shop every floor");
         assertEquals(0, shrines, "Reliquary: no shrines");
     }
 
@@ -284,10 +242,29 @@ class EconomySimTest {
     }
 
     @Test
-    void relicGatesCanBeOpened() {
+    void boonGatesCanBeOpened() {
         Set<String> sources = new HashSet<>();
         for (Remembrance.Unlock u : Remembrance.unlocks()) sources.add(u.id());
         for (Deeds.Deed d : Deeds.all()) if (!d.grant().isEmpty()) sources.add(d.grant());
-        for (Boon r : DelveData.relics()) if (!r.unlock().isEmpty()) assertTrue(sources.contains(r.unlock()), r.id() + " waits on " + r.unlock() + ", which nothing grants");
+        for (Boon b : DelveData.boons()) if (!b.unlock().isEmpty()) assertTrue(sources.contains(b.unlock()), b.id() + " waits on " + b.unlock() + ", which nothing grants");
+    }
+
+    @Test
+    void theCurioPoolIsRealItemsWithTiersAndTags() throws Exception {
+        try (var in = EconomySimTest.class.getResourceAsStream("/data/groidcinematics/memory/delve/curios.json")) {
+            var root = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            var a = root.getAsJsonArray("curios");
+            assertTrue(a.size() >= 100, "the pool should span the pack: " + a.size());
+            int[] tiers = new int[5];
+            Set<String> mods = new HashSet<>();
+            for (var e : a) {
+                var o = e.getAsJsonObject();
+                tiers[o.get("tier").getAsInt()]++;
+                mods.add(o.get("id").getAsString().split(":")[0]);
+                assertFalse(o.getAsJsonArray("tags").isEmpty(), o + " has no tags");
+            }
+            for (int t = 0; t < 5; t++) assertTrue(tiers[t] >= 5, "tier " + t + " is thin: " + tiers[t]);
+            assertTrue(mods.containsAll(Set.of("artifacts", "oddaccessories", "relics", "morerelics", "aether")), "mods: " + mods);
+        }
     }
 }

@@ -31,7 +31,7 @@ public final class Remembrance extends SavedData {
     private static final String NAME = "groid_remembrance";
 
     /** A permanent unlock: {@code needs} another unlock first. */
-    public record Unlock(String id, String name, String path, int cost, String needs, String desc) {}
+    public record Unlock(String id, String name, String path, int cost, String needs, String desc, String icon) {}
 
     /** One player's record. Pure, so {@code RemembranceTest} can check buying. */
     public static final class Record {
@@ -190,7 +190,7 @@ public final class Remembrance extends SavedData {
                 for (JsonElement e : root.getAsJsonArray("unlocks")) {
                     JsonObject o = e.getAsJsonObject();
                     unlocks.add(new Unlock(o.get("id").getAsString(), o.get("name").getAsString(), o.get("path").getAsString(), o.get("cost").getAsInt(),
-                            o.has("needs") ? o.get("needs").getAsString() : "", o.get("desc").getAsString()));
+                            o.has("needs") ? o.get("needs").getAsString() : "", o.get("desc").getAsString(), o.get("icon").getAsString()));
                 }
             } catch (Exception e) {
                 GroidCinematics.LOG.error("[delve] cannot read remembrance.json", e);

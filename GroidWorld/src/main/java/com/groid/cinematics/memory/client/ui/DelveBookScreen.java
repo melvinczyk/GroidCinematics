@@ -4,34 +4,34 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import net.minecraft.Util;
+import com.groid.cinematics.memory.delve.DelveItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static com.groid.cinematics.board.client.ForgeFx.*;
+import static com.groid.cinematics.memory.client.ui.DelveUi.*;
 
-/**
- * What a delve tells you about itself (docs/delve/OVERHAUL.md section 5), in the forge theme, the server sending the whole view as JSON: page 0 the Build screen (everything you hold, what it
- * counts for), page 1 the run summary (what you earned and, on a loss, what brought you down).
- */
+/** Page 0: your run, what you wear and hold. Page 1: how it ended, what you keep, as item icons. The server sends the view as JSON. */
 public class DelveBookScreen extends Screen {
-    private static final int GW = 480, GH = 270, PX = 16, PY = 12, PW = 448, PH = 246;
     private final int page;
     private final JsonObject v;
-    private float k = 1, ox, oy, mx = -1, my = -1;
+    private final List<ItemStack> stacks = new ArrayList<>();
+    private float k = 1, X, Y, W, H, mx = -1, my = -1;
     private int scroll;
+    private ItemStack tipItem = ItemStack.EMPTY;
     private String tip;
 
     private DelveBookScreen(int page, JsonObject v) {
-        super(Component.literal(page == 0 ? "Your build" : "The memory ends"));
+        super(Component.literal(page == 0 ? "Your run" : "Run over"));
         this.page = page;
         this.v = v;
+        for (JsonElement e : v.getAsJsonArray(page == 0 ? "worn" : "items")) stacks.add(parse(e.getAsString()));
     }
 
     public static void open(int page, String json) {
@@ -40,9 +40,13 @@ public class DelveBookScreen extends Screen {
 
     @Override
     protected void init() {
-        k = Math.min(1, Math.min(width / (float) GW, height / (float) GH));
-        ox = (width - GW * k) / 2;
-        oy = (height - GH * k) / 2;
+        boolean won = !s("end").equals("LOST");
+        W = page == 0 ? 300 : won ? 226 : 200;
+        H = page == 0 ? 172 : won ? 108 : 92;
+        if (page == 1 && !v.getAsJsonArray("deeds").isEmpty()) H += 12 * Math.min(3, v.getAsJsonArray("deeds").size());
+        k = Math.min(1, Math.min(width / (W + 8), height / (H + 8)));
+        X = (width / k - W) / 2;
+        Y = (height / k - H) / 2;
     }
 
     @Override
@@ -51,150 +55,141 @@ public class DelveBookScreen extends Screen {
     }
 
     @Override
+    public void renderBackground(GuiGraphics g) {}
+
+    @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        long now = Util.getMillis();
-        mx = (mouseX - ox) / k;
-        my = (mouseY - oy) / k;
+        mx = mouseX / k;
+        my = mouseY / k;
         tip = null;
-        g.fill(0, 0, width, height, 0xE0080503);
+        tipItem = ItemStack.EMPTY;
         g.pose().pushPose();
-        g.pose().translate(ox, oy, 0);
         g.pose().scale(k, k, 1);
-        fill(g, PX, PY, PX + PW, PY + PH, SOOT, .96f);
-        bezel(g, PX - 4, PY - 4, PW + 8, PH + 8, 4, now, 1);
-        if (page == 0) buildPage(g);
-        else summaryPage(g);
-        text(g, "Esc to close", PX + PW - 10 - font.width("Esc to close"), PY + PH - 14, FAINT, 1);
-        if (tip != null) {
-            List<FormattedCharSequence> lines = font.split(Component.literal(tip), 180);
-            float tx = Math.min(mx + 8, GW - 190), ty = Math.min(my + 8, GH - 12 - lines.size() * 10);
-            fill(g, tx - 3, ty - 3, tx + 186, ty + lines.size() * 10 + 2, PLATE, .97f);
-            for (int i = 0; i < lines.size(); i++) g.drawString(font, lines.get(i), (int) tx, (int) ty + i * 10, ASH | 0xFF000000, false);
-        }
+        String end = s("end");
+        panel(g, Math.round(width / k), Math.round(height / k), X, Y, W, H, page == 0 ? EDGE : end.equals("WON") ? GOOD : end.equals("WOKE") ? SPARK : BAD);
+        if (page == 0) run(g);
+        else ended(g);
         g.pose().popPose();
+        if (!tipItem.isEmpty()) g.renderTooltip(font, tipItem, mouseX, mouseY);
+        else if (tip != null) g.renderComponentTooltip(font, List.of(Component.literal(tip)), mouseX, mouseY);
     }
 
-    private void buildPage(GuiGraphics g) {
-        text(g, "YOUR BUILD: " + s("cls"), PX + 10, PY + 8, EMBER, 1);
-        String head = "Pact " + v.get("pact").getAsInt() + "   A blow is worth " + v.get("blow").getAsFloat();
-        text(g, head, PX + PW - 10 - font.width(head), PY + 8, STEEL, 1);
-        float y = PY + 22;
-        y = wrapped(g, s("art"), PX + 10, y, 0xFFD24A, PW - 20);
-        y = wrapped(g, s("oath"), PX + 10, y, 0x7FD0E8, PW - 20);
-        y = wrapped(g, s("facet"), PX + 10, y, 0xB560FF, PW - 20);
-        y += 3;
-        JsonArray b = v.getAsJsonArray("build");
-        List<JsonObject> relics = new ArrayList<>(), boons = new ArrayList<>();
-        for (JsonElement e : b) (e.getAsJsonObject().get("family").getAsString().equals("Relic") ? relics : boons).add(e.getAsJsonObject());
-        text(g, "Relics " + relics.size() + "/" + v.get("slots").getAsInt(), PX + 10, y, EMBER, 1);
-        float ry = y + 12;
-        for (JsonObject o : relics) ry = row(g, o, PX + 10, ry, 210);
-        text(g, "Boons " + boons.size(), PX + 230, y, EMBER, 1);
-        float by = y + 12;
-        for (int i = scroll; i < boons.size(); i++) {
-            if (by > PY + PH - 44) break;
-            by = row(g, boons.get(i), PX + 230, by, 208);
+    private void run(GuiGraphics g) {
+        text(g, "YOUR RUN", X + 6, Y + 6, HOT, 1);
+        textR(g, s("cls") + "  Difficulty " + v.get("pact").getAsInt(), X + W - 6, Y + 6, STEEL, 1);
+        float x = X + 6, y = Y + 20;
+        for (ItemStack r : stacks) {
+            if (x + 24 > X + W - 6) break;
+            fill(g, x, y, x + 24, y + 24, PLATE, 1);
+            frame(g, x, y, 24, 24, 1, BLUE, 1);
+            item(g, r, x + 2, y + 2, 20);
+            if (over(x, y, x + 24, y + 24)) tipItem = r;
+            x += 26;
         }
-        float low = PY + PH - 40;
+        if (stacks.isEmpty()) text(g, "No relics", X + 6, y + 8, FAINT, 1);
+        List<JsonObject> rows = new ArrayList<>();
+        for (JsonElement e : v.getAsJsonArray("build")) rows.add(e.getAsJsonObject());
+        for (JsonElement e : v.getAsJsonArray("curses")) rows.add(e.getAsJsonObject());
+        float top = Y + 48;
+        int first = scroll * 2;
+        for (int i = first; i < Math.min(rows.size(), first + 8); i++) {
+            JsonObject o = rows.get(i);
+            float cx = X + 6 + ((i - first) % 2) * 146, cy = top + ((i - first) / 2) * 25;
+            String fam = o.get("family").getAsString().toLowerCase(java.util.Locale.ROOT);
+            boolean curse = fam.equals("curse");
+            fill(g, cx, cy, cx + 142, cy + 23, PLATE, 1);
+            item(g, icon("groidcinematics:rune_" + fam), cx + 2, cy + 3, 16);
+            int n = o.get("n").getAsInt();
+            text(g, cut(o.get("name").getAsString() + (n > 1 ? " x" + n : ""), 118), cx + 21, cy + 2, curse ? BAD : rarity(o.get("rarity").getAsString()), 1);
+            text(g, cut(o.get("desc").getAsString(), 118), cx + 21, cy + 12, ASH, 1);
+            if (over(cx, cy, cx + 142, cy + 23)) tip = o.get("desc").getAsString();
+        }
+        float cx = X + 6, by = Y + H - 16;
         JsonObject tags = v.getAsJsonObject("tags");
-        StringBuilder t = new StringBuilder("Counts: ");
-        for (var e : tags.entrySet()) t.append(e.getKey()).append(" ").append(e.getValue().getAsInt()).append("  ");
-        text(g, cut(t.toString(), PW - 20), PX + 10, low, ASH, 1);
-        StringBuilder r = new StringBuilder("Reactions found: ");
-        JsonArray re = v.getAsJsonArray("reactions");
-        if (re.isEmpty()) r.append("none yet. Burning, chilled, poisoned, Shock and Bleed react when two meet.");
-        for (JsonElement e : re) r.append(e.getAsString()).append("  ");
-        text(g, cut(r.toString(), PW - 20), PX + 10, low + 11, STEEL, 1);
-        JsonArray cu = v.getAsJsonArray("curses");
-        if (!cu.isEmpty()) text(g, cut("Curses: " + cu.get(0).getAsString() + (cu.size() > 1 ? " and " + (cu.size() - 1) + " more" : ""), PW - 110), PX + 10, low + 22, 0xE06F5F, 1);
-    }
-
-    private float row(GuiGraphics g, JsonObject o, float x, float y, float w) {
-        boolean hov = mx >= x && mx < x + w && my >= y && my < y + 11;
-        if (hov) {
-            fill(g, x - 1, y - 1, x + w, y + 10, PLATE_HI, 1);
-            tip = o.get("name").getAsString() + " (" + o.get("rarity").getAsString() + ", " + o.get("family").getAsString() + ")\n" + o.get("desc").getAsString();
+        for (var e : tags.entrySet()) {
+            String t = e.getKey() + " " + e.getValue().getAsInt();
+            int w = font.width(t) + 6, c = tagColor(e.getKey());
+            if (cx + w > X + W - 6) break;
+            fill(g, cx, by - 1, cx + w, by + 10, c, .22f);
+            text(g, t, cx + 3, by, c, 1);
+            cx += w + 3;
         }
-        int n = o.get("n").getAsInt();
-        text(g, cut(o.get("name").getAsString() + (n > 1 ? " x" + n : ""), (int) (w - 4)), x, y, rarity(o.get("rarity").getAsString()), 1);
-        return y + 11;
     }
 
-    private float wrapped(GuiGraphics g, String s, float x, float y, int col, float w) {
-        if (s.isEmpty()) return y;
-        text(g, cut(s, (int) w), x, y, col, 1);
-        if (font.width(s) > w && mx >= x && mx < x + w && my >= y && my < y + 10) tip = s;
-        return y + 11;
+    private static int tagColor(String t) {
+        return switch (t) {
+            case "fire" -> 0xFF7A1F;
+            case "ice" -> 0x7FD0E8;
+            case "crit" -> 0xFFD24A;
+            case "fast" -> 0x9FC6D8;
+            case "heavy" -> 0xD6401A;
+            case "sustain" -> 0x5FD35F;
+            case "storm" -> 0xB560FF;
+            case "bleed" -> 0xE070A0;
+            case "guard" -> 0x6FE0A0;
+            default -> DIM;
+        };
     }
 
-    private void summaryPage(GuiGraphics g) {
+    private void ended(GuiGraphics g) {
         String end = s("end");
         boolean won = end.equals("WON"), woke = end.equals("WOKE");
-        text(g, won ? "THE MEMORY IS CLEARED" : woke ? "YOU WOKE" : "THE MEMORY BREAKS", PX + 10, PY + 8, won ? 0x8FE08F : woke ? SPARK : 0xE06F5F, 1);
-        String head = s("set") + "   " + s("cls") + "   Pact " + v.get("pact").getAsInt() + (s("facet").isEmpty() ? "" : "   " + s("facet"));
-        text(g, cut(head, 270), PX + PW - 10 - Math.min(270, font.width(head)), PY + 8, STEEL, 1);
-        float y = PY + 24;
-        if (!s("killer").isEmpty()) {
-            text(g, "Brought down by: " + s("killer"), PX + 10, y, 0xFF8A6A, 1);
-            y += 12;
-        }
-        text(g, "Reached floor " + v.get("floor").getAsInt() + "   Elites " + v.get("elites").getAsInt() + "   Nemeses " + v.get("nemeses").getAsInt() + "   Bounties " + v.get("bounties").getAsInt()
-                + "   Reactions " + v.get("reactions").getAsInt() + "   Evolved " + v.get("evolved").getAsInt(), PX + 10, y, ASH, 1);
-        y += 14;
-        float top = y;
-        text(g, "Spoils " + v.get("spoils").getAsInt() + ":", PX + 10, y, EMBER, 1);
-        y += 12;
-        JsonArray items = v.getAsJsonArray("items");
-        if (items.isEmpty()) {
-            text(g, won || woke ? "Nothing of this memory's is installed." : "An unfinished memory pays no materials.", PX + 10, y, DIM, 1);
-            y += 11;
-        }
-        for (JsonElement e : items) {
-            if (y > PY + PH - 50) break;
-            text(g, cut(e.getAsString(), 200), PX + 10, y, ASH, 1);
-            y += 11;
-        }
-        float y2 = top;
-        text(g, "Echoes +" + v.get("echoes").getAsInt(), PX + 230, y2, 0xB560FF, 1);
-        y2 += 12;
-        if (v.get("carried").getAsInt() > 0) {
-            text(g, v.get("carried").getAsInt() + " Fragments wait for your next delve.", PX + 230, y2, SPARK, 1);
-            y2 += 12;
+        float cx = X + W / 2;
+        bigTitle(g, won ? "CLEARED" : woke ? "YOU LEFT" : s("killer").equals("Time ran out") ? "TIME'S UP" : "YOU DIED", cx, Y + 7, won ? GOOD : woke ? SPARK : BAD);
+        float y = Y + 30;
+        ItemStack point = new ItemStack(DelveItems.point()), frag = DelveItems.fragment(5);
+        if (won || woke) {
+            int n = Math.min(stacks.size(), 5);
+            float x = cx - (n * 40 + (n - 1) * 4) / 2f;
+            for (int i = 0; i < n; i++) {
+                ItemStack s = stacks.get(i);
+                fill(g, x, y, x + 40, y + 32, PLATE, 1);
+                item(g, s, x + 10, y + 2, 20);
+                textC(g, String.valueOf(s.getCount()), x + 20, y + 22, ASH, 1);
+                if (over(x, y, x + 40, y + 32)) tipItem = s;
+                x += 44;
+            }
+            if (n > 0) y += 38;
+            item(g, point, X + 16, y - 3, 16);
+            text(g, "+" + v.get("echoes").getAsInt(), X + 36, y + 1, POINTS, 1);
+            String next = s("next");
+            if (!next.isEmpty()) {
+                item(g, icon("deep_aether:medal_of_honor"), X + 78, y - 3, 16);
+                text(g, cut(next, (int) W - 104), X + 98, y + 1, HOT, 1);
+            }
+            y += 16;
+        } else {
+            if (!s("killer").equals("Time ran out")) textC(g, cut(s("killer"), (int) W - 10), cx, y, RED, 1);
+            y += 15;
+            fill(g, X + 20, y, X + W - 20, y + 24, PLATE, 1);
+            item(g, point, X + 30, y + 4, 16);
+            text(g, "+" + v.get("echoes").getAsInt(), X + 50, y + 8, POINTS, 1);
+            if (v.get("carried").getAsInt() > 0) {
+                item(g, frag, X + 100, y + 4, 16);
+                text(g, "+" + v.get("carried").getAsInt(), X + 120, y + 8, SPARK, 1);
+            }
+            y += 29;
         }
         JsonArray deeds = v.getAsJsonArray("deeds");
-        if (!deeds.isEmpty()) {
-            text(g, "Deeds:", PX + 230, y2, EMBER, 1);
-            y2 += 12;
-            for (JsonElement e : deeds) {
-                text(g, cut(e.getAsString(), 210), PX + 230, y2, 0x7FD0E8, 1);
-                y2 += 11;
-            }
+        for (int i = 0; i < Math.min(3, deeds.size()); i++) {
+            item(g, icon("deep_aether:medal_of_honor"), X + 16, y - 1, 10);
+            text(g, cut(deeds.get(i).getAsString(), (int) W - 40), X + 30, y, BLUE, 1);
+            y += 12;
         }
-        y2 += 4;
-        text(g, "You held:", PX + 230, y2, EMBER, 1);
-        y2 += 12;
-        for (JsonElement e : v.getAsJsonArray("build")) {
-            if (y2 > PY + PH - 24) break;
-            y2 = row(g, e.getAsJsonObject(), PX + 230, y2, 208);
-        }
+    }
+
+    private boolean over(float x0, float y0, float x1, float y1) {
+        return mx >= x0 && mx < x1 && my >= y0 && my < y1;
     }
 
     private String s(String key) {
         return v.has(key) ? v.get(key).getAsString() : "";
     }
 
-    private static int rarity(String r) {
-        return switch (r) {
-            case "rare" -> 0x55FFFF;
-            case "epic" -> 0xFF55FF;
-            case "legendary" -> 0xFFAA00;
-            default -> 0xE0E0E0;
-        };
-    }
-
     @Override
     public boolean mouseScrolled(double x, double y, double delta) {
-        scroll = Math.max(0, scroll - (int) Math.signum(delta));
+        int rows = page == 0 ? (v.getAsJsonArray("build").size() + v.getAsJsonArray("curses").size() + 1) / 2 - 4 : 0;
+        scroll = Math.max(0, Math.min(Math.max(0, rows), scroll - (int) Math.signum(delta)));
         return true;
     }
 }

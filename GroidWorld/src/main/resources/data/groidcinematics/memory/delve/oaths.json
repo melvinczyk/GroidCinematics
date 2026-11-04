@@ -3,9 +3,9 @@
  "oaths": [
   {
    "id": "steel",
-   "name": "Oath of Steel",
-   "cost": 120,
-   "desc": "+20% damage. Shops sell no healing draught.",
+   "name": "Steel",
+   "cost": "No shop heal",
+   "desc": "+20% damage, no shop heal",
    "fx": [
     {
      "t": "attr",
@@ -14,22 +14,26 @@
      "v": 0.2
     }
    ],
-   "no_shop_heal": true
+   "no_shop_heal": true,
+   "icon": "ancient_aether:valkyrum_sword",
+   "gain": "+20% damage"
   },
   {
    "id": "collector",
-   "name": "Oath of the Collector",
-   "cost": 150,
-   "desc": "One more relic slot. Boon drafts offer two cards, not three.",
+   "name": "Collector",
+   "cost": "Fewer boon cards",
+   "desc": "Relic rooms, fewer boon cards",
    "fx": [],
-   "slots": 1,
-   "draft": 2
+   "draft": 2,
+   "relics": true,
+   "icon": "aether:chest_mimic",
+   "gain": "Relic rooms"
   },
   {
    "id": "pathfinder",
-   "name": "Oath of the Pathfinder",
-   "cost": 120,
-   "desc": "+30% Fragments. A Nemesis is always offered from floor 2. -10% maximum health.",
+   "name": "Pathfinder",
+   "cost": "-10% health",
+   "desc": "+30% Fragments, -10% health",
    "fx": [
     {
      "t": "frag_mult",
@@ -42,13 +46,15 @@
      "v": -0.1
     }
    ],
-   "nemesis": true
+   "nemesis": true,
+   "icon": "netherman:altar_compass_00",
+   "gain": "+30% Fragments"
   },
   {
    "id": "ash",
-   "name": "Oath of Ash",
-   "cost": 160,
-   "desc": "You cannot heal naturally. Kills heal 2 health.",
+   "name": "Ash",
+   "cost": "No regen",
+   "desc": "Kills heal, no regen",
    "fx": [
     {
      "t": "no_heal"
@@ -57,13 +63,15 @@
      "t": "kill_heal",
      "v": 2
     }
-   ]
+   ],
+   "icon": "cataclysm:burning_ashes",
+   "gain": "Kills heal"
   },
   {
    "id": "tempest",
-   "name": "Oath of the Tempest",
-   "cost": 180,
-   "desc": "+25% attack speed. You take 15% more damage.",
+   "name": "Tempest",
+   "cost": "Take +15%",
+   "desc": "+25% attack speed, take +15%",
    "fx": [
     {
      "t": "attr",
@@ -75,7 +83,9 @@
      "t": "taken_mult",
      "v": 0.15
     }
-   ]
+   ],
+   "icon": "aether:golden_feather",
+   "gain": "+25% attack speed"
   }
  ]
 }

@@ -1,246 +1,258 @@
 {
- "_comment": "Deeds (docs/delve/OVERHAUL.md section 7): a counter in the player's Remembrance reaches at: Echoes, and a grant (an unlock id that opens a relic pool).",
+ "_comment": "Achievements: a counter in the player's record reaches at: Points, and a grant (an unlock id that opens rarer boons).",
  "deeds": [
   {
    "id": "first_clear",
-   "name": "First Light",
-   "desc": "Clear a delve.",
+   "name": "Clear a run",
+   "desc": "Clear a run",
    "stat": "clears",
    "at": 1,
-   "echoes": 40
+   "echoes": 40,
+   "icon": "aether:ambrosium_shard"
   },
   {
    "id": "ten_clears",
-   "name": "Well Trodden",
-   "desc": "Clear ten delves.",
+   "name": "Clear 10 runs",
+   "desc": "Clear 10 runs",
    "stat": "clears",
    "at": 10,
-   "echoes": 120
+   "echoes": 120,
+   "icon": "aether:zanite_gemstone"
   },
   {
    "id": "fifty_clears",
-   "name": "Worn Stone",
-   "desc": "Clear fifty delves.",
+   "name": "Clear 50 runs",
+   "desc": "Clear 50 runs",
    "stat": "clears",
    "at": 50,
-   "echoes": 400
+   "echoes": 400,
+   "icon": "deep_aether:medal_of_honor"
   },
   {
    "id": "first_wake",
-   "name": "Wise Enough",
-   "desc": "Wake with the bank.",
+   "name": "Leave a run early",
+   "desc": "Leave a run early",
    "stat": "wakes",
    "at": 1,
-   "echoes": 15
+   "echoes": 15,
+   "icon": "alexscaves:cave_book"
   },
   {
    "id": "hundred_elites",
-   "name": "Elite Hunter",
-   "desc": "Slay a hundred elites.",
+   "name": "Kill 100 elites",
+   "desc": "Kill 100 elites",
    "stat": "elites",
    "at": 100,
-   "echoes": 80
+   "echoes": 80,
+   "icon": "netherexp:skull_on_a_stick"
   },
   {
    "id": "first_nemesis",
-   "name": "Nemesis",
-   "desc": "Slay a Nemesis.",
+   "name": "Kill an optional boss",
+   "desc": "Kill an optional boss",
    "stat": "nemesis",
    "at": 1,
-   "echoes": 50
+   "echoes": 50,
+   "icon": "block_factorys_bosses:dragon_skull"
   },
   {
    "id": "nemesis_pact3",
-   "name": "Old Enemies",
-   "desc": "Slay a Nemesis at Pact 3 or above.",
+   "name": "Kill one at Difficulty 3",
+   "desc": "Kill one at Difficulty 3",
    "stat": "nemesis.pact.3",
    "at": 1,
-   "echoes": 100
+   "echoes": 100,
+   "icon": "dungeonnowloading:skull_of_chaos"
   },
   {
    "id": "reactor",
-   "name": "Reactor",
-   "desc": "Set off a hundred reactions.",
+   "name": "100 reactions",
+   "desc": "100 reactions",
    "stat": "reactions",
    "at": 100,
    "echoes": 60,
-   "grant": "deed_reactor"
-  },
-  {
-   "id": "evolve",
-   "name": "Evolved",
-   "desc": "Evolve a relic.",
-   "stat": "evolved",
-   "at": 1,
-   "echoes": 50
-  },
-  {
-   "id": "collector",
-   "name": "Collector",
-   "desc": "Evolve five relics.",
-   "stat": "evolved",
-   "at": 5,
-   "echoes": 150
+   "grant": "deed_reactor",
+   "icon": "fdbosses:fire_and_ice_core"
   },
   {
    "id": "bounty_hunter",
-   "name": "Bounty Hunter",
-   "desc": "Win twenty-five bounties.",
+   "name": "25 bonus goals",
+   "desc": "25 bonus goals",
    "stat": "bounties",
    "at": 25,
-   "echoes": 75
+   "echoes": 75,
+   "icon": "block_factorys_bosses:coin_pile"
   },
   {
    "id": "cursed_clear",
-   "name": "Thrice Cursed",
-   "desc": "Clear a delve carrying three curses.",
+   "name": "Clear with 3 curses",
+   "desc": "Clear with 3 curses",
    "stat": "cursed_clears",
    "at": 1,
-   "echoes": 100
+   "echoes": 100,
+   "icon": "cataclysm:cursed_eye"
   },
   {
    "id": "all_goals",
-   "name": "Every Trial",
-   "desc": "Win a Hold, a Ritual and a Ward in one delve.",
+   "name": "Survive, Capture, Defend in one run",
+   "desc": "Survive, Capture, Defend in one run",
    "stat": "all_goals",
    "at": 1,
-   "echoes": 60
+   "echoes": 60,
+   "icon": "aether:victory_medal"
   },
   {
    "id": "clear_warrior",
-   "name": "The Warrior's Way",
-   "desc": "Clear a delve as the Warrior.",
+   "name": "Clear as Warrior",
+   "desc": "Clear as Warrior",
    "stat": "clears.class.warrior",
    "at": 1,
-   "echoes": 30
+   "echoes": 30,
+   "icon": "aether:zanite_sword"
   },
   {
    "id": "clear_ranger",
-   "name": "The Ranger's Way",
-   "desc": "Clear a delve as the Ranger.",
+   "name": "Clear as Ranger",
+   "desc": "Clear as Ranger",
    "stat": "clears.class.ranger",
    "at": 1,
-   "echoes": 30
+   "echoes": 30,
+   "icon": "aether:phoenix_bow"
   },
   {
    "id": "clear_berserker",
-   "name": "The Berserker's Way",
-   "desc": "Clear a delve as the Berserker.",
+   "name": "Clear as Berserker",
+   "desc": "Clear as Berserker",
    "stat": "clears.class.berserker",
    "at": 1,
-   "echoes": 30
+   "echoes": 30,
+   "icon": "aether:valkyrie_axe"
   },
   {
    "id": "clear_duelist",
-   "name": "The Duelist's Way",
-   "desc": "Clear a delve as the Duelist.",
+   "name": "Clear as Duelist",
+   "desc": "Clear as Duelist",
    "stat": "clears.class.duelist",
    "at": 1,
-   "echoes": 30
+   "echoes": 30,
+   "icon": "aether:vampire_blade"
   },
   {
    "id": "clear_pyromancer",
-   "name": "The Pyromancer's Way",
-   "desc": "Clear a delve as the Pyromancer.",
+   "name": "Clear as Pyromancer",
+   "desc": "Clear as Pyromancer",
    "stat": "clears.class.pyromancer",
    "at": 1,
-   "echoes": 30
+   "echoes": 30,
+   "icon": "aether:flaming_sword"
   },
   {
    "id": "clear_bulwark",
-   "name": "The Bulwark's Way",
-   "desc": "Clear a delve as the Bulwark.",
+   "name": "Clear as Bulwark",
+   "desc": "Clear as Bulwark",
    "stat": "clears.class.bulwark",
    "at": 1,
-   "echoes": 30
+   "echoes": 30,
+   "icon": "legendary_monsters:spiky_shield"
   },
   {
    "id": "pact_3",
-   "name": "Pact 3",
-   "desc": "Clear a delve at Pact 3.",
+   "name": "Clear Difficulty 3",
+   "desc": "Clear Difficulty 3",
    "stat": "clears.pact.3",
    "at": 1,
-   "echoes": 150
+   "echoes": 150,
+   "icon": "deep_aether:medal_of_honor"
   },
   {
    "id": "pact_6",
-   "name": "Pact 6",
-   "desc": "Clear a delve at Pact 6.",
+   "name": "Clear Difficulty 6",
+   "desc": "Clear Difficulty 6",
    "stat": "clears.pact.6",
    "at": 1,
-   "echoes": 300
+   "echoes": 300,
+   "icon": "deep_aether:medal_of_honor"
   },
   {
    "id": "pact_10",
-   "name": "Pact 10",
-   "desc": "Clear a delve at Pact 10.",
+   "name": "Clear Difficulty 10",
+   "desc": "Clear Difficulty 10",
    "stat": "clears.pact.10",
    "at": 1,
-   "echoes": 500
+   "echoes": 500,
+   "icon": "deep_aether:medal_of_honor"
   },
   {
    "id": "theme_archaion",
-   "name": "The Ancient Keep",
-   "desc": "Clear The Ancient Keep.",
+   "name": "Clear Ancient Keep",
+   "desc": "Clear Ancient Keep",
    "stat": "clears.theme.archaion",
    "at": 1,
-   "echoes": 25
+   "echoes": 25,
+   "icon": "alexscaves:cave_map"
   },
   {
    "id": "theme_asterion",
-   "name": "The Labyrinth of Asterion",
-   "desc": "Clear The Labyrinth of Asterion.",
+   "name": "Clear Labyrinth of Asterion",
+   "desc": "Clear Labyrinth of Asterion",
    "stat": "clears.theme.asterion",
    "at": 1,
-   "echoes": 25
+   "echoes": 25,
+   "icon": "alexscaves:cave_map"
   },
   {
    "id": "theme_toxic",
-   "name": "The Toxic Caves",
-   "desc": "Clear The Toxic Caves.",
+   "name": "Clear Toxic Caves",
+   "desc": "Clear Toxic Caves",
    "stat": "clears.theme.toxic",
    "at": 1,
-   "echoes": 25
+   "echoes": 25,
+   "icon": "alexscaves:cave_map"
   },
   {
    "id": "theme_tomb",
-   "name": "The Cursed Tomb",
-   "desc": "Clear The Cursed Tomb.",
+   "name": "Clear Cursed Tomb",
+   "desc": "Clear Cursed Tomb",
    "stat": "clears.theme.tomb",
    "at": 1,
-   "echoes": 25
+   "echoes": 25,
+   "icon": "alexscaves:cave_map"
   },
   {
    "id": "theme_copper",
-   "name": "The Copper Works",
-   "desc": "Clear The Copper Works.",
+   "name": "Clear Copper Works",
+   "desc": "Clear Copper Works",
    "stat": "clears.theme.copper",
    "at": 1,
-   "echoes": 25
+   "echoes": 25,
+   "icon": "alexscaves:cave_map"
   },
   {
    "id": "theme_frozen",
-   "name": "The Frozen Prison",
-   "desc": "Clear The Frozen Prison.",
+   "name": "Clear Frozen Prison",
+   "desc": "Clear Frozen Prison",
    "stat": "clears.theme.frozen",
    "at": 1,
-   "echoes": 25
+   "echoes": 25,
+   "icon": "alexscaves:cave_map"
   },
   {
    "id": "theme_stone_labyrinth",
-   "name": "The Stone Labyrinth",
-   "desc": "Clear The Stone Labyrinth.",
+   "name": "Clear Stone Labyrinth",
+   "desc": "Clear Stone Labyrinth",
    "stat": "clears.theme.stone_labyrinth",
    "at": 1,
-   "echoes": 25
+   "echoes": 25,
+   "icon": "alexscaves:cave_map"
   },
   {
    "id": "theme_magnetic",
-   "name": "The Magnetic Caves",
-   "desc": "Clear The Magnetic Caves.",
+   "name": "Clear Magnetic Caves",
+   "desc": "Clear Magnetic Caves",
    "stat": "clears.theme.magnetic",
    "at": 1,
-   "echoes": 25
+   "echoes": 25,
+   "icon": "alexscaves:cave_map"
   }
  ]
 }

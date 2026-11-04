@@ -5,7 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.groid.cinematics.core.net.CineNetwork;
-import net.minecraft.Util;
+import com.groid.cinematics.memory.delve.DelveItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -20,39 +20,45 @@ import java.util.List;
 import java.util.Map;
 
 import static com.groid.cinematics.board.client.ForgeFx.*;
+import static com.groid.cinematics.memory.client.ui.DelveUi.*;
 
 /**
- * The Remembrance screen (docs/delve/ROGUELIKE.md §10), opened from the pedestal in a delve's entrance: the unlock tree by path (click to
- * buy), the codex of boons found (unfound ones as ???), and the last runs. Drawn on the leaderboard's 480x270 canvas with its ForgeFx look;
- * the server sends the whole view as JSON and checks every purchase.
+ * What stays between runs: Unlocks (a tree of icons, the one under the mouse explained on the right), Goals (an icon, the goal, a bar), Found (every boon and reaction, unfound ones dark) and Runs. The
+ * server sends the whole view as JSON and checks every purchase.
  */
 public class RemembranceScreen extends Screen {
-    private static final int GW = 480, GH = 270, PX = 16, PY = 12, PW = 448, PH = 246;
-    private static final String[] TABS = {"Unlocks", "Deeds", "Codex", "Past runs"};
+    private static final float W = 300, H = 196;
+    private static final String[] TABS = {"Unlocks", "Goals", "Found", "Runs"};
+    private static final String[] TAB_ICONS = {"aether:victory_medal", "deep_aether:medal_of_honor", "alexscaves:cave_codex", "alexscaves:cave_map"};
     private static int tab;
+    private static String selected = "";
 
     private final JsonObject v;
-    private float k = 1, ox, oy, mx = -1, my = -1;
+    private float k = 1, X, Y, mx = -1, my = -1;
     private int scroll;
     private String tip;
     private final List<Runnable> clicks = new ArrayList<>();
     private final List<float[]> boxes = new ArrayList<>();
 
     private RemembranceScreen(JsonObject v) {
-        super(Component.literal("Remembrance"));
+        super(Component.literal("Unlocks"));
         this.v = v;
     }
 
+    /** Dev: which tab shows. */
+    public static void devTab(int t) {
+        tab = t;
+    }
+
     public static void open(String json) {
-        JsonObject v = JsonParser.parseString(json).getAsJsonObject();
-        Minecraft.getInstance().setScreen(new RemembranceScreen(v));
+        Minecraft.getInstance().setScreen(new RemembranceScreen(JsonParser.parseString(json).getAsJsonObject()));
     }
 
     @Override
     protected void init() {
-        k = Math.min(1, Math.min(width / (float) GW, height / (float) GH));
-        ox = (width - GW * k) / 2;
-        oy = (height - GH * k) / 2;
+        k = Math.min(1, Math.min(width / (W + 8), height / (H + 8)));
+        X = (width / k - W) / 2;
+        Y = (height / k - H) / 2;
     }
 
     @Override
@@ -61,165 +67,171 @@ public class RemembranceScreen extends Screen {
     }
 
     @Override
+    public void renderBackground(GuiGraphics g) {}
+
+    @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        long now = Util.getMillis();
-        mx = (mouseX - ox) / k;
-        my = (mouseY - oy) / k;
+        mx = mouseX / k;
+        my = mouseY / k;
         tip = null;
         clicks.clear();
         boxes.clear();
-        g.fill(0, 0, width, height, 0xE0080503);
         g.pose().pushPose();
-        g.pose().translate(ox, oy, 0);
         g.pose().scale(k, k, 1);
-        fill(g, PX, PY, PX + PW, PY + PH, SOOT, .96f);
-        bezel(g, PX - 4, PY - 4, PW + 8, PH + 8, 4, now, 1);
-        text(g, "REMEMBRANCE", PX + 10, PY + 8, EMBER, 1);
-        String head = v.get("echoes").getAsInt() + " Echoes   Pact " + v.get("pact").getAsInt() + " open   " + v.get("wins").getAsInt() + " of " + v.get("runs").getAsInt() + " delves cleared";
-        text(g, head, PX + PW - 10 - font.width(head), PY + 8, STEEL, 1);
+        panel(g, Math.round(width / k), Math.round(height / k), X, Y, W, H, EDGE);
+        text(g, TABS[tab].toUpperCase(java.util.Locale.ROOT), X + 6, Y + 6, HOT, 1);
+        amount(g, new net.minecraft.world.item.ItemStack(DelveItems.point()), String.valueOf(v.get("echoes").getAsInt()), X + W - 6, Y + 6, POINTS);
+        float tx = X + 6;
         for (int i = 0; i < TABS.length; i++) {
-            float x = PX + 10 + i * 78, y = PY + 22;
-            boolean on = tab == i, hov = over(x, y, x + 72, y + 14);
-            fill(g, x, y, x + 72, y + 14, on ? PLATE_HI : PLATE, 1);
-            textC(g, TABS[i], x + 36, y + 3, on ? HOT : hov ? ASH : DIM, 1);
+            float w = font.width(TABS[i]) + 18;
+            boolean on = tab == i, hov = over(tx, Y + 18, tx + w, Y + 32);
+            fill(g, tx, Y + 18, tx + w, Y + 32, on || hov ? PLATE_HI : PLATE, 1);
+            item(g, icon(TAB_ICONS[i]), tx + 2, Y + 20, 10);
+            text(g, TABS[i], tx + 14, Y + 21, on ? HOT : DIM, 1);
             int t = i;
-            click(x, y, x + 72, y + 14, () -> {
+            click(tx, Y + 18, tx + w, Y + 32, () -> {
                 tab = t;
                 scroll = 0;
             });
+            tx += w + 2;
         }
-        float top = PY + 42;
+        float top = Y + 37;
         switch (tab) {
             case 0 -> unlocks(g, top);
-            case 1 -> deeds(g, top);
-            case 2 -> codex(g, top);
-            default -> history(g, top);
+            case 1 -> goals(g, top);
+            case 2 -> found(g, top);
+            default -> runs(g, top);
         }
         if (tip != null) {
-            List<FormattedCharSequence> lines = font.split(Component.literal(tip), 180);
-            float tx = Math.min(mx + 8, GW - 190), ty = Math.min(my + 8, GH - 12 - lines.size() * 10);
-            fill(g, tx - 3, ty - 3, tx + 186, ty + lines.size() * 10 + 2, PLATE, .97f);
-            for (int i = 0; i < lines.size(); i++) g.drawString(font, lines.get(i), (int) tx, (int) ty + i * 10, ASH | 0xFF000000, false);
+            List<FormattedCharSequence> lines = font.split(Component.literal(tip), 150);
+            float px = Math.min(mx + 8, width / k - 160), py = Math.min(my + 8, height / k - 8 - lines.size() * 10);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 400);
+            fill(g, px - 3, py - 3, px + 154, py + lines.size() * 10 + 2, PLATE, .98f);
+            for (int i = 0; i < lines.size(); i++) g.drawString(font, lines.get(i), (int) px, (int) py + i * 10, 0xFF000000 | ASH, false);
+            g.pose().popPose();
         }
         g.pose().popPose();
     }
 
     private void unlocks(GuiGraphics g, float top) {
         Map<String, List<JsonObject>> paths = new LinkedHashMap<>();
+        JsonObject first = null, chosen = null;
         for (JsonElement e : v.getAsJsonArray("unlocks")) {
             JsonObject o = e.getAsJsonObject();
             paths.computeIfAbsent(o.get("path").getAsString(), x -> new ArrayList<>()).add(o);
+            if (first == null) first = o;
+            if (o.get("id").getAsString().equals(selected)) chosen = o;
         }
-        int n = Math.max(1, paths.size());
-        float cw = (PW - 20f) / n;
-        int c = 0;
+        float y = top;
         for (Map.Entry<String, List<JsonObject>> p : paths.entrySet()) {
-            float x = PX + 10 + c * cw;
-            textC(g, p.getKey(), x + cw / 2, top, EMBER, 1);
-            float y = top + 14;
+            text(g, p.getKey(), X + 6, y + 5, ASH, 1);
+            float x = X + 48;
             for (JsonObject o : p.getValue()) {
                 int state = o.get("state").getAsInt();
-                float x1 = x + cw - 4, y1 = y + 30;
-                boolean hov = over(x, y, x1, y1);
-                fill(g, x, y, x1, y1, state == 2 ? 0x1E3320 : state == 1 ? (hov ? PLATE_HI : PLATE) : 0x150F0C, 1);
-                int col = state == 2 ? 0x8FE08F : state == 1 ? HOT : FAINT;
-                small(g, o.get("name").getAsString(), x + 3, y + 3, col, cw - 10);
-                small(g, state == 2 ? "Remembered" : o.get("cost").getAsInt() + " Echoes", x + 3, y + 18, state == 2 ? 0x8FE08F : state == 1 ? SPARK : FAINT, cw - 10);
-                if (hov) {
-                    String needs = o.get("needs").getAsString();
-                    tip = o.get("name").getAsString() + "\n" + o.get("desc").getAsString() + (needs.isEmpty() ? "" : "\nNeeds: " + needs)
-                            + (state == 1 ? "\nClick to remember it." : state == 0 ? "\nNot yet within reach." : "");
-                }
-                if (state == 1) click(x, y, x1, y1, () -> {
-                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1f));
-                    CineNetwork.CHANNEL.sendToServer(new CineNetwork.RemembranceBuy(o.get("id").getAsString()));
-                });
-                y += 34;
+                boolean hov = over(x, y, x + 20, y + 20), sel = o == chosen;
+                fill(g, x, y, x + 20, y + 20, state == 2 ? 0x1E3320 : state == 1 ? PLATE_HI : PLATE, 1);
+                frame(g, x, y, 20, 20, 1, sel || hov ? GOLD : state == 2 ? GOOD : state == 1 ? EDGE : SEAM, 1);
+                item(g, icon(o.get("icon").getAsString()), x + 2, y + 2, 16);
+                if (state == 0) fill(g, x + 1, y + 1, x + 19, y + 19, 0x000000, .6f);
+                if (hov) chosen = o;
+                String id = o.get("id").getAsString();
+                click(x, y, x + 20, y + 20, () -> selected = id);
+                x += 22;
             }
-            c++;
+            y += 22;
+        }
+        if (chosen == null) chosen = first;
+        if (chosen == null) return;
+        float dx = X + W - 94;
+        fill(g, dx, top, X + W - 6, Y + H - 6, PLATE, 1);
+        item(g, icon(chosen.get("icon").getAsString()), dx + 32, top + 4, 24);
+        float ty = top + 31;
+        for (FormattedCharSequence l : font.split(Component.literal(chosen.get("name").getAsString()), 84)) {
+            g.drawString(font, l, Math.round(dx + 44 - font.width(l) / 2f), Math.round(ty), 0xFF000000 | HOT, true);
+            ty += 10;
+        }
+        ty += 3;
+        for (FormattedCharSequence l : font.split(Component.literal(chosen.get("desc").getAsString()), 84)) {
+            g.drawString(font, l, Math.round(dx + 44 - font.width(l) / 2f), Math.round(ty), 0xFF000000 | ASH, true);
+            ty += 10;
+        }
+        int state = chosen.get("state").getAsInt();
+        String needs = chosen.get("needs").getAsString();
+        float by = Y + H - 24;
+        if (state == 2) textC(g, "Owned", dx + 44, by + 3, GOOD, 1);
+        else if (state == 0 && !needs.isEmpty()) textC(g, cut("Needs " + needs, 84), dx + 44, by - 8, BAD, 1);
+        if (state != 2) {
+            boolean can = state == 1, hov = can && over(dx + 4, by, dx + 84, by + 14);
+            fill(g, dx + 4, by, dx + 84, by + 14, hov ? EDGE : PLATE_HI, 1);
+            frame(g, dx + 4, by, 80, 14, 1, can ? GOLD : SEAM, 1);
+            item(g, new net.minecraft.world.item.ItemStack(DelveItems.point()), dx + 12, by + 2, 10);
+            text(g, String.valueOf(chosen.get("cost").getAsInt()), dx + 25, by + 3, can ? POINTS : FAINT, 1);
+            text(g, "Buy", dx + 58, by + 3, can ? HOT : FAINT, 1);
+            if (can) {
+                String id = chosen.get("id").getAsString();
+                click(dx + 4, by, dx + 84, by + 14, () -> {
+                    selected = id;
+                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1f));
+                    CineNetwork.CHANNEL.sendToServer(new CineNetwork.RemembranceBuy(id));
+                });
+            }
         }
     }
 
-    private void deeds(GuiGraphics g, float top) {
+    private void goals(GuiGraphics g, float top) {
         JsonArray dd = v.getAsJsonArray("deeds");
         int done = 0;
         for (JsonElement e : dd) if (e.getAsJsonObject().get("done").getAsBoolean()) done++;
-        text(g, done + " of " + dd.size() + " deeds done. Scroll for more.", PX + 10, top, DIM, 1);
-        int cols = 3, rows = 7;
-        float cw = (PW - 20f) / cols;
-        int first = scroll * cols;
-        for (int i = first; i < Math.min(dd.size(), first + cols * rows); i++) {
+        textR(g, done + "/" + dd.size(), X + W - 40, Y + 6, STEEL, 1);
+        for (int i = scroll, r = 0; i < dd.size() && r < 6; i++, r++) {
             JsonObject o = dd.get(i).getAsJsonObject();
-            int r = (i - first) / cols, col = (i - first) % cols;
-            float x = PX + 10 + col * cw, y = top + 14 + r * 26;
-            boolean is = o.get("done").getAsBoolean(), hov = over(x, y, x + cw - 4, y + 23);
-            fill(g, x, y, x + cw - 4, y + 23, is ? 0x1E3320 : hov ? PLATE_HI : PLATE, 1);
-            small(g, o.get("name").getAsString(), x + 3, y + 2, is ? 0x8FE08F : HOT, cw - 10);
+            float y = top + r * 25;
+            boolean is = o.get("done").getAsBoolean();
             int have = o.get("have").getAsInt(), at = o.get("at").getAsInt();
-            small(g, is ? "Done" : have + " / " + at, x + 3, y + 12, is ? 0x8FE08F : ASH, cw - 10);
-            if (hov) tip = o.get("name").getAsString() + "\n" + o.get("desc").getAsString();
+            fill(g, X + 6, y, X + W - 6, y + 23, is ? 0x1E3320 : PLATE, 1);
+            item(g, icon(o.get("icon").getAsString()), X + 9, y + 3, 16);
+            text(g, cut(o.get("name").getAsString(), (int) W - 90), X + 30, y + 3, is ? GOOD : HOT, 1);
+            fill(g, X + 30, y + 15, X + W - 54, y + 19, PLATE_HI, 1);
+            fill(g, X + 30, y + 15, X + 30 + (W - 84) * have / Math.max(1, at), y + 19, is ? GOOD : EMBER, 1);
+            if (is) textR(g, "Done", X + W - 10, y + 7, GOOD, 1);
+            else if (o.get("pays").getAsInt() > 0) amount(g, new net.minecraft.world.item.ItemStack(DelveItems.point()), String.valueOf(o.get("pays").getAsInt()), X + W - 10, y + 7, POINTS);
         }
     }
 
-    private void codex(GuiGraphics g, float top) {
+    private void found(GuiGraphics g, float top) {
         JsonArray cx = v.getAsJsonArray("codex");
-        int found = 0;
-        for (JsonElement e : cx) if (!e.getAsJsonObject().get("name").getAsString().equals("???")) found++;
-        text(g, found + " of " + cx.size() + " found: boons, relics, reactions. Scroll for more.", PX + 10, top, DIM, 1);
-        int cols = 4, rows = 9;
-        float cw = (PW - 20f) / cols;
-        int first = scroll * cols;
+        int have = 0;
+        for (JsonElement e : cx) if (!e.getAsJsonObject().get("name").getAsString().equals("???")) have++;
+        textR(g, have + "/" + cx.size(), X + W - 40, Y + 6, STEEL, 1);
+        int cols = 13, rows = 7, first = scroll * cols;
         for (int i = first; i < Math.min(cx.size(), first + cols * rows); i++) {
             JsonObject o = cx.get(i).getAsJsonObject();
-            int r = (i - first) / cols, col = (i - first) % cols;
-            float x = PX + 10 + col * cw, y = top + 14 + r * 20;
-            boolean seen = !o.get("name").getAsString().equals("???");
-            boolean hov = over(x, y, x + cw - 4, y + 17);
-            fill(g, x, y, x + cw - 4, y + 17, hov ? PLATE_HI : PLATE, 1);
-            small(g, o.get("name").getAsString(), x + 3, y + 2, seen ? rarity(o.get("rarity").getAsString()) : FAINT, cw - 10);
-            small(g, o.get("family").getAsString(), x + 3, y + 10, FAINT, cw - 10);
-            if (hov && seen) tip = o.get("name").getAsString() + " (" + o.get("rarity").getAsString() + ", " + o.get("family").getAsString() + ")\n" + o.get("desc").getAsString();
-            else if (hov) tip = "Not found yet. " + o.get("rarity").getAsString() + ", " + o.get("family").getAsString() + ".";
+            float x = X + 6 + ((i - first) % cols) * 22, y = top + ((i - first) / cols) * 22;
+            boolean seen = !o.get("name").getAsString().equals("???"), hov = over(x, y, x + 20, y + 20);
+            fill(g, x, y, x + 20, y + 20, hov ? PLATE_HI : PLATE, 1);
+            frame(g, x, y, 20, 20, 1, seen ? rarity(o.get("rarity").getAsString()) : SEAM, seen ? .8f : 1);
+            item(g, icon(o.get("icon").getAsString()), x + 2, y + 2, 16);
+            if (!seen) fill(g, x + 1, y + 1, x + 19, y + 19, 0x000000, .75f);
+            if (hov) tip = seen ? o.get("name").getAsString() + "\n" + o.get("desc").getAsString() : "Not found yet";
         }
     }
 
-    private void history(GuiGraphics g, float top) {
+    private void runs(GuiGraphics g, float top) {
         JsonArray h = v.getAsJsonArray("history");
-        if (h.isEmpty()) {
-            text(g, "No delve has ended yet.", PX + 10, top, DIM, 1);
-            return;
-        }
-        String[] cols = {"Set", "Class", "Pact", "End", "Floor", "Spoils", "Echoes", "Boons"};
-        float[] at = {0, 120, 190, 225, 275, 315, 360, 405};
-        for (int i = 0; i < cols.length; i++) text(g, cols[i], PX + 10 + at[i], top, EMBER, 1);
-        for (int r = 0; r < h.size(); r++) {
+        if (h.isEmpty()) textC(g, "No runs yet", X + W / 2, top + 60, DIM, 1);
+        for (int r = 0; r < Math.min(10, h.size()); r++) {
             String[] f = h.get(r).getAsString().split("\\|");
-            float y = top + 14 + r * 14;
-            if (r % 2 == 0) fill(g, PX + 6, y - 2, PX + PW - 6, y + 11, PLATE, 1);
-            for (int i = 0; i < Math.min(f.length, cols.length); i++) {
-                String s = i == 3 ? (f[i].equals("WON") ? "Cleared" : f[i].equals("WOKE") ? "Woke" : "Lost") : f[i];
-                int col = i == 3 ? (f[i].equals("WON") ? 0x8FE08F : f[i].equals("WOKE") ? SPARK : 0xD06050) : ASH;
-                small(g, s, PX + 10 + at[i], y, col, (i + 1 < at.length ? at[i + 1] - at[i] : 40) - 4);
-            }
+            if (f.length < 7) continue;
+            float y = top + r * 15;
+            fill(g, X + 6, y, X + W - 6, y + 13, PLATE, 1);
+            boolean won = f[3].equals("WON"), woke = f[3].equals("WOKE");
+            text(g, won ? "Cleared" : woke ? "Left" : "Died", X + 9, y + 3, won ? GOOD : woke ? SPARK : BAD, 1);
+            text(g, cut(f[0].replace("The ", ""), 110), X + 54, y + 3, ASH, 1);
+            text(g, cut(f[1], 56), X + 168, y + 3, DIM, 1);
+            text(g, "D" + f[2], X + 226, y + 3, STEEL, 1);
+            amount(g, new net.minecraft.world.item.ItemStack(DelveItems.point()), "+" + f[6], X + W - 9, y + 3, POINTS);
         }
-    }
-
-    private static int rarity(String r) {
-        return switch (r) {
-            case "rare" -> 0x55FFFF;
-            case "epic" -> 0xFF55FF;
-            case "legendary" -> 0xFFAA00;
-            default -> 0xE0E0E0;
-        };
-    }
-
-    /** Text cut to {@code w} (an ellipsis when it does not fit). */
-    private void small(GuiGraphics g, String s, float x, float y, int col, float w) {
-        if (font.width(s) > w) {
-            while (s.length() > 1 && font.width(s + "..") > w) s = s.substring(0, s.length() - 1);
-            s = s + "..";
-        }
-        text(g, s, x, y, col, 1);
     }
 
     private boolean over(float x0, float y0, float x1, float y1) {
@@ -233,7 +245,7 @@ public class RemembranceScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double x, double y, int button) {
-        float cx = (float) ((x - ox) / k), cy = (float) ((y - oy) / k);
+        float cx = (float) x / k, cy = (float) y / k;
         for (int i = boxes.size() - 1; i >= 0; i--) {
             float[] b = boxes.get(i);
             if (cx >= b[0] && cx < b[2] && cy >= b[1] && cy < b[3]) {
@@ -246,16 +258,8 @@ public class RemembranceScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double delta) {
-        if (tab == 2) {
-            int rows = (v.getAsJsonArray("codex").size() + 3) / 4;
-            scroll = Math.max(0, Math.min(Math.max(0, rows - 9), scroll - (int) Math.signum(delta)));
-            return true;
-        }
-        if (tab == 1) {
-            int rows = (v.getAsJsonArray("deeds").size() + 2) / 3;
-            scroll = Math.max(0, Math.min(Math.max(0, rows - 7), scroll - (int) Math.signum(delta)));
-            return true;
-        }
-        return super.mouseScrolled(x, y, delta);
+        int rows = tab == 1 ? v.getAsJsonArray("deeds").size() - 6 : tab == 2 ? v.getAsJsonArray("codex").size() / 13 - 6 : 0;
+        scroll = Math.max(0, Math.min(Math.max(0, rows), scroll - (int) Math.signum(delta)));
+        return true;
     }
 }
