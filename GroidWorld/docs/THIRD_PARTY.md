@@ -46,6 +46,14 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
 
 ## Ported mobs
 
+- **Monster Expansion** by Saksolm (1.20.1-v0.7.6, All Rights Reserved, with permission recorded 2026-11-05): four mobs, **Skrythe, Rhyza, Rakoth and Leivekilth** (their tails, break-away parts and
+  attack projectiles), in `added/monsterexpansion`, registered from `HandMobs.init`. Decompiled with ForgeFlower and remapped to Mojang's names (`tools/srg_to_moj.py`, `tools/port_monsterexpansion.py`;
+  resources `tools/port_monsterexpansion_assets.py`). Each is a hostile boss: weak-point part damage, staggers, topples, tail cuts, enrage, a threat table, its own pathfinder and animation system are kept.
+  **Not ported:** items (so no drops: loot is Groid's), armour, weapons (a hit counts as slashing, not elemental), quests, screens, the guidebook, config (every stat multiplier is 1),
+  riding, taming, owners, sitting and following, the fight themes, the original's mixins (damage data now lives in `util/CombatData`), epic fight compat; **Arborix** (a rideable pet with no attacks),
+  **Ignathos** and **Kobeko** (the owner's Not picks). Added: the `AbstractLargeMonster` base is a plain `PathfinderMob` and always aggressive; `LargeMonsterPartEntity` finds its parent among nearby monsters (the
+  original searched players). `/groid monsterexpansion summon skrythe|rhyza|rakoth|leivekilth`, `/groid monsterexpansion cleanup`; dev frames `-Pautoshot=portedme`.
+
 - **Saint's Dragons** by Leon Saint (MIT, 0.9.88): the Draconian Swarm (Latcher, Winged, Whettled) only, in `added/saintsdragons`, as the post-Azazel null mobs.
   Their async dragon pathfinder is replaced by the vanilla flying path; no Nucleus, armour, config. **TODO (post-Azazel): no spawns yet** (docs/proposals/POST_AZAZEL.md).
   `/groid null summon latcher|winged|whettled [count]|cleanup`.
