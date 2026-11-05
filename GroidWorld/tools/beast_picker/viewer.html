@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beast Picker</title>
+<style>
+:root{--bg:#14151a;--card:#1d1f27;--line:#2c2f3a;--fg:#e6e7ea;--dim:#8d92a0;--beast:#e0663c;--maybe:#e2b93b;--not:#6b7280}
+@media (prefers-color-scheme: light){:root{--bg:#f3f3f5;--card:#fff;--line:#d9dbe1;--fg:#1b1c20;--dim:#6a6f7c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{font-size:16px;margin:0 12px 0 0}
+select,input,button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 9px;font:inherit}
+button{cursor:pointer}button.on{border-color:var(--fg)}
+.counts{margin-left:auto;color:var(--dim)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card.beast{border-color:var(--beast)}.card.maybe{border-color:var(--maybe)}.card.not{opacity:.55}
+.thumb{aspect-ratio:1;background:#0d0e12;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.thumb .tag{position:absolute;top:6px;left:6px;font-size:11px;background:#0008;color:#fff;padding:2px 6px;border-radius:4px}
+.meta{padding:8px 10px 4px}.meta b{display:block}.meta small{color:var(--dim)}
+.note{color:var(--maybe);font-size:12px;padding:0 10px}
+.btns{display:flex;gap:6px;padding:8px 10px 10px}.btns button{flex:1;padding:5px 0}
+.btns .b.on{background:var(--beast);border-color:var(--beast);color:#fff}.btns .m.on{background:var(--maybe);border-color:var(--maybe);color:#111}.btns .n.on{background:var(--not);border-color:var(--not);color:#fff}
+#modal{position:fixed;inset:0;background:#000c;display:none;z-index:10;align-items:center;justify-content:center}
+#modal.open{display:flex}
+#panel{background:var(--card);border-radius:12px;width:min(900px,96vw);max-height:96vh;display:flex;flex-direction:column;overflow:hidden}
+#view{height:min(60vh,560px);background:#0d0e12;position:relative}
+#view canvas{width:100%;height:100%;display:block;cursor:grab}
+#view img.flat{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+#pinfo{padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#pinfo input[type=text]{flex:1;min-width:200px}
+.hint{color:var(--dim);font-size:12px;padding:0 16px 12px}
+.big button{padding:8px 18px;font-weight:600}
+</style></head><body>
+<header>
+ <h1>Gem-fed beast picker</h1>
+ <select id="fmod"></select>
+ <select id="fst"><option value="">All answers</option><option value="none">Undecided</option><option value="beast">Beast</option><option value="maybe">Maybe</option><option value="not">Not</option><option value="new">New mods only</option></select>
+ <input id="q" placeholder="Search" size="14">
+ <label><input type="checkbox" id="fobj"> show props, projectiles</label>
+ <span class="counts" id="counts"></span>
+ <button id="exp">Copy list</button>
+</header>
+<div id="grid"></div>
+<div id="modal"><div id="panel">
+ <div id="view"></div>
+ <div id="pinfo">
+  <b id="pname" style="font-size:16px"></b><span id="pmod" style="color:var(--dim)"></span>
+  <span class="big"><button class="b" data-s="beast">Beast (B)</button> <button class="m" data-s="maybe">Maybe (M)</button> <button class="n" data-s="not">Not (N)</button></span>
+  <button id="tprev">&lt; skin</button><span id="tinfo" style="color:var(--dim)"></span><button id="tnext">skin &gt;</button>
+  <input type="text" id="pnote" placeholder="Note">
+ </div>
+ <div class="hint">Arrow keys: previous / next mob. Drag to turn it, wheel to zoom. B / M / N to answer, Esc to close. A static pose: idle animations are not played here.</div>
+</div></div>
+<script src="three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+let M=[],picks={},thumbs={},cur=-1,shown=[];
+const geoCache={},texCache={};
+const DEG=Math.PI/180;let ROT=[-1,-1,1];
+
+// ---------- Bedrock geometry -> three.js ----------
+function faceUV(c,tw,th){
+  const [sx,sy,sz]=c.size, f={};
+  let U=c.uv;
+  if(Array.isArray(U)){const [u,v]=U;
+    f.east=[u,v+sz,sz,sy];f.north=[u+sz,v+sz,sx,sy];f.west=[u+sz+sx,v+sz,sz,sy];f.south=[u+sz+sx+sz,v+sz,sx,sy];
+    f.up=[u+sz,v,sx,sz];f.down=[u+sz+sx,v,sx,sz];
+    if(c.mirror){[f.east,f.west]=[f.west,f.east];for(const k in f)f[k]=[f[k][0]+f[k][2],f[k][1],-f[k][2],f[k][3]]}
+  }else if(U){for(const k of ['north','south','east','west','up','down']){const o=U[k];if(o&&o.uv){const s=o.uv_size||[0,0];f[k]=[o.uv[0],o.uv[1],s[0],s[1]]}}}
+  return f;
+}
+function boxMesh(c,tw,th,mat){
+  const inf=c.inflate||0,[ox,oy,oz]=c.origin,[sx,sy,sz]=c.size;
+  const x0=(ox-inf)/16,y0=(oy-inf)/16,z0=(oz-inf)/16,x1=(ox+sx+inf)/16,y1=(oy+sy+inf)/16,z1=(oz+sz+inf)/16;
+  const F={north:[[x1,y1,z0],[x0,y1,z0],[x1,y0,z0],[x0,y0,z0]],south:[[x0,y1,z1],[x1,y1,z1],[x0,y0,z1],[x1,y0,z1]],
+    east:[[x1,y1,z1],[x1,y1,z0],[x1,y0,z1],[x1,y0,z0]],west:[[x0,y1,z0],[x0,y1,z1],[x0,y0,z0],[x0,y0,z1]],
+    up:[[x0,y1,z0],[x1,y1,z0],[x0,y1,z1],[x1,y1,z1]],down:[[x0,y0,z1],[x1,y0,z1],[x0,y0,z0],[x1,y0,z0]]};
+  const uv=faceUV(c,tw,th),pos=[],uvs=[],idx=[];
+  for(const k in F){const r=uv[k];if(!r)continue;const [u,v,w,h]=r;
+    const b=pos.length/3;for(const p of F[k])pos.push(...p);
+    const U0=u/tw,U1=(u+w)/tw,V0=1-v/th,V1=1-(v+h)/th;
+    uvs.push(U0,V0,U1,V0,U0,V1,U1,V1);idx.push(b,b+2,b+1,b+1,b+2,b+3)}
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+  g.setIndex(idx);g.computeVertexNormals();
+  return new THREE.Mesh(g,mat);
+}
+function buildModel(json,mat){
+  let geo,tw=64,th=64,bones;
+  if(json['minecraft:geometry']){geo=json['minecraft:geometry'][0];const d=geo.description||{};tw=d.texture_width||64;th=d.texture_height||64;bones=geo.bones||[]}
+  else{const k=Object.keys(json).find(k=>k.startsWith('geometry.'));geo=json[k];tw=geo.texturewidth||64;th=geo.textureheight||64;bones=geo.bones||[]}
+  const root=new THREE.Group(),by={},piv={};
+  for(const b of bones){const g=new THREE.Group();g.userData.b=b;by[b.name]=g;piv[b.name]=(b.pivot||[0,0,0]).map(v=>v/16)}
+  const FX=/(fx|special|hitbox|shadow|aura|particle|effect|trail|glow|laser|beam|breath)/i;
+  for(const b of bones){const g=by[b.name],p=piv[b.name],par=b.parent&&by[b.parent];if(FX.test(b.name))continue;
+    const pp=par?piv[b.parent]:[0,0,0];g.position.set(p[0]-pp[0],p[1]-pp[1],p[2]-pp[2]);
+    const r=b.rotation||[0,0,0];g.rotation.set(ROT[0]*r[0]*DEG,ROT[1]*r[1]*DEG,ROT[2]*r[2]*DEG,'ZYX');
+    (par||root).add(g);
+    for(const c of b.cubes||[]){
+      const m=boxMesh(c,tw,th,mat);
+      if(c.rotation){const cp=(c.pivot||[0,0,0]).map(v=>v/16),h=new THREE.Group();
+        h.position.set(cp[0]-p[0],cp[1]-p[1],cp[2]-p[2]);const cr=c.rotation;h.rotation.set(ROT[0]*cr[0]*DEG,ROT[1]*cr[1]*DEG,ROT[2]*cr[2]*DEG,'ZYX');
+        m.position.set(-cp[0],-cp[1],-cp[2]);h.add(m);g.add(h)}
+      else{m.position.set(-p[0],-p[1],-p[2]);g.add(m)}}}
+  return root;
+}
+const loadTex=url=>texCache[url]||(texCache[url]=new Promise(res=>{new THREE.TextureLoader().load(url,t=>{t.magFilter=t.minFilter=THREE.NearestFilter;t.encoding=THREE.sRGBEncoding;res(t)},undefined,()=>res(null))}));
+const loadGeo=url=>geoCache[url]||(geoCache[url]=fetch(url).then(r=>r.json()));
+async function makeScene(e,skin){
+  const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xffffff,.75));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(-2,4,-3);sc.add(dl);
+  const t=e.textures.length?await loadTex(e.textures[skin%e.textures.length]):null;
+  const mat=new THREE.MeshLambertMaterial({map:t,color:t?0xffffff:0x9aa0ad,alphaTest:.1,side:THREE.DoubleSide});
+  const m=buildModel(await loadGeo(e.geo),mat);sc.add(m);
+  const box=new THREE.Box3().setFromObject(m),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
+  return {sc,m,c,r:Math.max(s.x,s.y,s.z)*.5||1};
+}
+function placeCam(cam,c,r,yaw,pitch,zoom){const d=r*4.2/zoom;cam.position.set(c.x+d*Math.sin(yaw)*Math.cos(pitch),c.y+d*Math.sin(pitch),c.z-d*Math.cos(yaw)*Math.cos(pitch));cam.lookAt(c)}
+
+// ---------- thumbnails ----------
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.outputEncoding=THREE.sRGBEncoding;
+async function thumbnails(){
+  R.setSize(320,320,false);const cam=new THREE.PerspectiveCamera(30,1,.05,200);
+  for(const e of M){if(!e.geo||thumbs[e.id])continue;
+    try{const {sc,c,r}=await makeScene(e,0);placeCam(cam,c,r,-.6,.28,1);R.setClearColor(0x0d0e12,1);R.render(sc,cam);
+      thumbs[e.id]=R.domElement.toDataURL('image/jpeg',.88);const im=document.querySelector(`[data-id="${CSS.escape(e.id)}"] .thumb`);if(im)setThumb(im,e)}catch(err){console.warn(e.id,err)}
+    await new Promise(r=>setTimeout(r,0))}
+}
+function setThumb(el,e){el.innerHTML=(thumbs[e.id]?`<img src="${thumbs[e.id]}">`:(e.textures[0]?`<img src="${e.textures[0]}" style="image-rendering:pixelated">`:'<span style="color:var(--dim)">no preview</span>'))+(e.geo?'':'<span class="tag">texture only</span>')}
+
+// ---------- state ----------
+const state=e=>(picks[e.id]&&picks[e.id].s)||e.seed||'';
+let saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{fetch('/save',{method:'POST',body:JSON.stringify(picks)}).catch(()=>{})},250)}
+function setState(e,s){const p=picks[e.id]=picks[e.id]||{};p.s=eff(e)===s?'none':s;save();render()}
+const eff=e=>{const s=state(e);return s==='none'?'':s};
+function filtered(){const m=$('#fmod').value,st=$('#fst').value,q=$('#q').value.toLowerCase(),obj=$('#fobj').checked;
+  return M.filter(e=>(obj||!e.hidden)&&(!m||e.src===m)&&(!q||(e.name+e.mod).toLowerCase().includes(q))&&
+    (!st||(st==='new'?!e.seen:st==='none'?!eff(e):eff(e)===st)))}
+function render(){
+  shown=filtered();const g=$('#grid');g.innerHTML='';
+  for(const e of shown){const s=eff(e),d=document.createElement('div');d.className='card '+s;d.dataset.id=e.id;
+    d.innerHTML=`<div class="thumb"></div><div class="meta"><b>${e.name}</b><small>${e.mod}${e.seen?'':' · new'}</small></div>${e.note?`<div class="note">${e.note}</div>`:''}
+    <div class="btns"><button class="b ${s==='beast'?'on':''}" data-s="beast">Beast</button><button class="m ${s==='maybe'?'on':''}" data-s="maybe">Maybe</button><button class="n ${s==='not'?'on':''}" data-s="not">Not</button></div>`;
+    setThumb(d.querySelector('.thumb'),e);
+    d.querySelector('.thumb').onclick=()=>openModal(shown.indexOf(e));
+    d.querySelectorAll('.btns button').forEach(b=>b.onclick=()=>setState(e,b.dataset.s));g.appendChild(d)}
+  const all=M.filter(e=>!e.hidden),c=k=>all.filter(e=>eff(e)===k).length;
+  $('#counts').textContent=`${shown.length} shown · beast ${c('beast')} · maybe ${c('maybe')} · not ${c('not')} · undecided ${all.filter(e=>!eff(e)).length}`;
+}
+// ---------- modal ----------
+let VR,vcam,vsc,vyaw,vpitch,vzoom,vskin,vinfo,vraf;
+async function openModal(i){
+  if(i<0||i>=shown.length)return;cur=i;const e=shown[i];vskin=vskin||0;$('#modal').classList.add('open');
+  $('#pname').textContent=e.name;$('#pmod').textContent=e.mod+(e.note?' · '+e.note:'');$('#pnote').value=(picks[e.id]&&picks[e.id].note)||'';
+  syncBtns();const v=$('#view');cancelAnimationFrame(vraf);v.innerHTML='';vskin=0;tinfo(e);
+  if(!e.geo){v.innerHTML=e.textures[0]?`<img class="flat" src="${e.textures[0]}">`:'';return}
+  if(!VR){VR=new THREE.WebGLRenderer({antialias:true});VR.outputEncoding=THREE.sRGBEncoding;VR.setClearColor(0x0d0e12)}
+  v.appendChild(VR.domElement);await loadScene(e);
+  const w=v.clientWidth,h=v.clientHeight;VR.setSize(w,h,false);vcam=new THREE.PerspectiveCamera(30,w/h,.05,200);
+  const cv=VR.domElement;let drag=null;cv.onpointerdown=ev=>{drag=[ev.clientX,ev.clientY];cv.setPointerCapture(ev.pointerId)};
+  cv.onpointerup=()=>drag=null;cv.onpointermove=ev=>{if(!drag)return;vyaw-= (ev.clientX-drag[0])*.01;vpitch=Math.max(-1.3,Math.min(1.3,vpitch+(ev.clientY-drag[1])*.01));drag=[ev.clientX,ev.clientY]};
+  cv.onwheel=ev=>{ev.preventDefault();vzoom=Math.max(.4,Math.min(5,vzoom*(ev.deltaY<0?1.1:.9)))};
+  (function loop(){vraf=requestAnimationFrame(loop);if(!drag)vyaw+=.004;placeCam(vcam,vinfo.c,vinfo.r,vyaw,vpitch,vzoom);VR.render(vsc,vcam)})();
+}
+async function loadScene(e){const o=await makeScene(e,vskin);vsc=o.sc;vinfo=o;if(vyaw===undefined||!vsc._kept){vyaw=-.6;vpitch=.28;vzoom=1}vsc._kept=1}
+function tinfo(e){$('#tinfo').textContent=e.textures.length?`skin ${vskin%e.textures.length+1}/${e.textures.length}: ${e.textures[vskin%e.textures.length].split('/').pop().replace(/__/g,'/')}`:'no texture found'}
+function syncBtns(){const e=shown[cur],s=eff(e);document.querySelectorAll('#pinfo .big button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  document.querySelectorAll('#pinfo .big button').forEach(b=>{b.style.background=b.dataset.s===s?({beast:'var(--beast)',maybe:'var(--maybe)',not:'var(--not)'})[s]:'';b.style.color=b.dataset.s===s?'#fff':''})}
+document.querySelectorAll('#pinfo .big button').forEach(b=>b.onclick=()=>{setState(shown[cur],b.dataset.s);syncBtns()});
+async function skin(d){const e=shown[cur];if(!e||!e.geo||!e.textures.length)return;vskin=(vskin+d+e.textures.length)%e.textures.length;const keep=[vyaw,vpitch,vzoom];await loadScene(e);[vyaw,vpitch,vzoom]=keep;tinfo(e)}
+$('#tprev').onclick=()=>skin(-1);$('#tnext').onclick=()=>skin(1);
+$('#pnote').oninput=ev=>{const e=shown[cur];(picks[e.id]=picks[e.id]||{}).note=ev.target.value;save()};
+function closeModal(){cancelAnimationFrame(vraf);$('#modal').classList.remove('open');render()}
+$('#modal').onclick=ev=>{if(ev.target.id==='modal')closeModal()};
+addEventListener('keydown',ev=>{if(!$('#modal').classList.contains('open')||ev.target.tagName==='INPUT')return;
+  const k=ev.key.toLowerCase(),e=shown[cur];
+  if(k==='escape')closeModal();else if(k==='arrowright')openModal(cur+1);else if(k==='arrowleft')openModal(cur-1);
+  else if(k==='b'||k==='m'||k==='n'){setState(e,{b:'beast',m:'maybe',n:'not'}[k]);syncBtns()}});
+$('#exp').onclick=()=>{const all=M.filter(e=>!e.hidden),sec=(t,k)=>`${t}:\n`+all.filter(e=>eff(e)===k).map(e=>`- ${e.name} (${e.mod})${(picks[e.id]&&picks[e.id].note)||e.note?' - '+((picks[e.id]&&picks[e.id].note)||e.note):''}`).join('\n');
+  navigator.clipboard.writeText([sec('Beast','beast'),sec('Maybe','maybe'),sec('Not','not'),sec('Undecided','')].join('\n\n'));$('#exp').textContent='Copied';setTimeout(()=>$('#exp').textContent='Copy list',1200)};
+['#fmod','#fst','#q','#fobj'].forEach(s=>$(s).oninput=render);
+(async()=>{
+  M=await (await fetch('manifest.json')).json();
+  try{picks=await (await fetch('picks.json')).json()}catch(e){}
+  const mods=[...new Map(M.map(e=>[e.src,e.mod]))];$('#fmod').innerHTML='<option value="">All mods</option>'+mods.map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  render();thumbnails();
+})();
+</script></body></html>
