@@ -48,6 +48,12 @@ This **supersedes the earlier splits** (first 26 / 11 / 38, then 37 / 19 / 63). 
 
 Duplicates to settle: **Plesioth** (M3H or Unnamed Monster), **Dragan** (Sharp Sweet or Earth and Water: one model), **Nectra** (Kaiju fish, Sharp Sweet; Earth and Water's is a Not). With 52 Beasts this is a long list: the next step is a first release subset.
 
+## Ported so far
+
+- **Monster Expansion (2026-11-05):** Skrythe, Rhyza, Rakoth, Leivekilth, mobs only (`added/monsterexpansion`, docs/THIRD_PARTY.md): hostile, no items, weapons, armour, riding or taming.
+  **Arborix is not ported**: the owner picked it Beast, but it has no attack moves or animations at all (it only wanders, flees, climbs, glides and is ridden), so with the riding and taming cut nothing is left of it as a boss.
+  Decide: skip it, or design a moveset for it. Ignathos and Kobeko were Not picks. Rhyza (a Maybe) was ported with the Beasts.
+
 ## Observations for the design
 
 - The picks lean to **big, bipedal or quadrupedal bosses with a clear silhouette** (wyverns, brutes, kaiju), which suits the standard in `POST_AZAZEL.md`: a roaming boss with a moveset, not a mob with a gimmick.

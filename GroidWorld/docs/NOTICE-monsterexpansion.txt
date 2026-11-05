@@ -1,0 +1,4 @@
+Monster Expansion 1.20.1-v0.7.6 (Forge 1.20.1) by Saksolm: Skrythe, Rhyza, Rakoth and Leivekilth (with their tails, parts and attack projectiles).
+Ported into Groid World (com.groid.cinematics.added.monsterexpansion; resources under */monsterexpansion/, made by tools/port_monsterexpansion_assets.py)
+with the author's permission (obtained by the Groid Pack owner, recorded 2026-11-05). All rights in the original remain the author's.
+Only the mobs are ported: no items, armour, weapons, quests, screens, riding, taming, Arborix, Ignathos or Kobeko, no mixins and no fight music.

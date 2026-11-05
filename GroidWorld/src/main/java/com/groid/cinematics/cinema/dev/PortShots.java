@@ -78,6 +78,14 @@ final class PortShots {
             {"latcher", "5", "1", "5"}, {"winged", "5", "1", "5"}, {"whettled", "5", "1", "5"},
     };
 
+    /** {@code -Pautoshot=portedme}: the four ported Monster Expansion mobs, one after another (a long second and third frame: they fight). */
+    private static final String[][] ME = {
+            {"groidcinematics:skrythe", "execute positioned ~ ~ ~22 run groid monsterexpansion summon skrythe", "me_skrythe", "300"},
+            {"groidcinematics:rhyza", "execute positioned ~ ~ ~16 run groid monsterexpansion summon rhyza", "me_rhyza", "300"},
+            {"groidcinematics:rakoth", "execute positioned ~ ~ ~18 run groid monsterexpansion summon rakoth", "me_rakoth", "300"},
+            {"groidcinematics:leivekilth", "execute positioned ~ ~ ~26 run groid monsterexpansion summon leivekilth", "me_leivekilth", "300"},
+    };
+
     private PortShots() {}
 
     static void show() {
@@ -205,7 +213,7 @@ final class PortShots {
         String mode = AutoShot.mode();
         if (mode.equals("portedmech")) mech();
         if (mode.equals("portedast")) asterion();
-        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
+        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); if (b[2].equals("arch_lod")) AutoShot.cmd(p, "groid archaion wake"); return true; });
@@ -213,6 +221,7 @@ final class PortShots {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(55 + (b.length > 3 ? Integer.parseInt(b[3]) : 0));
             AutoShot.step((mc, p) -> { hp(p, b[0], "3s"); AutoShot.grab(mc, "ported_" + b[2] + "_a.png"); return true; });
+            if (mode.equals("portedme")) AutoShot.step((mc, p) -> { AutoShot.cmd(p, "damage @e[type=" + b[0] + ",limit=1] 80 minecraft:player_attack by @p"); return true; });   // a hit from the player: the weak-point system answers
             AutoShot.wait(200);
             AutoShot.step((mc, p) -> { hp(p, b[0], "13s"); AutoShot.grab(mc, "ported_" + b[2] + "_b.png"); return true; });
             AutoShot.step((mc, p) -> {
@@ -221,7 +230,7 @@ final class PortShots {
             });
             AutoShot.wait(60);
         }
-        String[][] arenas = mode.equals("portedast") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
+        String[][] arenas = mode.equals("portedast") || mode.equals("portedme") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
         int x = 400;
         for (String[] a : arenas) {
             int ax = x;
