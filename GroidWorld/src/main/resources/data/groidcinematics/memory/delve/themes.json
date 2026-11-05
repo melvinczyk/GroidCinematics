@@ -1587,7 +1587,7 @@
         {
           "id": "sunken_terraces",
           "template": "groidcinematics:asterion/delve/sunken_terraces",
-          "weight": 0,
+          "weight": 7,
           "max": 1,
           "kinds": [
             "elite",
@@ -3516,7 +3516,7 @@
         {
           "id": "sand_gallery",
           "template": "groidcinematics:tomb/delve/sand_gallery",
-          "weight": 0,
+          "weight": 7,
           "max": 1,
           "kinds": [
             "combat",
@@ -4770,7 +4770,7 @@
         {
           "id": "mine_hub",
           "template": "groidcinematics:copper/delve/mine_hub",
-          "weight": 0,
+          "weight": 6,
           "max": 1,
           "kinds": [
             "hall",
@@ -5760,7 +5760,7 @@
         {
           "id": "ice_stair_hall",
           "template": "groidcinematics:frozen/delve/ice_stair_hall",
-          "weight": 0,
+          "weight": 7,
           "max": 1,
           "kinds": [
             "combat",
