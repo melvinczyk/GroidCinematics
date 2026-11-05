@@ -350,11 +350,14 @@ def fetch(refs):
         if os.path.exists(src): shutil.copy(src, os.path.join(REFS, "epicd", rel + ".nbt"))
 
 
+EPIC_ONLY = "--epic" in sys.argv                                                                    # only Epic's pieces, the rest of the list kept
+
+
 def build_set(set_):
     folder = P.SETS[set_]["folder"]
     made, skipped = [], []
     stair = STAIRS[set_]
-    for fam in WRD_FAMILIES[set_]:
+    for fam in ([] if EPIC_ONLY else WRD_FAMILIES[set_]):
         for piece, nums in WRD_PIECES:
             for n in nums:
                 rel = f"{fam}_south_{piece}" + (f"_{n}" if n else "")
@@ -408,7 +411,7 @@ def build_set(set_):
 
 
 def main():
-    args = sys.argv[1:]
+    args = [a for a in sys.argv[1:] if a != "--epic"]
     if "--fetch" in args:
         i = args.index("--fetch")
         fetch(args[i + 1])
@@ -417,7 +420,7 @@ def main():
     man = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
     for s in sets:
         old = {r["id"]: r for r in man.get(s, [])}
-        man[s] = build_set(s)
+        man[s] = build_set(s) + ([r for r in man.get(s, []) if not r["id"].startswith("epic_")] if EPIC_ONLY else [])
         keep = {r["id"] for r in man[s]}
         for i, r in old.items():                                                                     # a room that no longer passes is gone from the jar too
             if i not in keep:

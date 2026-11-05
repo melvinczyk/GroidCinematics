@@ -37,7 +37,8 @@ final class DelveData {
         JsonObject root = load("themes.json");
         if (root.has("themes")) for (JsonElement e : root.getAsJsonArray("themes")) {
             JsonObject o = e.getAsJsonObject();
-            if (o.has("requires") && !strings(o.getAsJsonArray("requires")).stream().allMatch(ModList.get()::isLoaded)) continue;   // built of that mod's blocks
+            boolean forced = o.get("id").getAsString().equals(System.getProperty("groidcine.delvetheme"));   // dev: a set asked for by name is built even if a mod of its foes is not in the dev client
+            if (!forced && o.has("requires") && !strings(o.getAsJsonArray("requires")).stream().allMatch(ModList.get()::isLoaded)) continue;   // built of that mod's blocks
             List<Theme.Family> fam = new ArrayList<>();
             for (JsonElement f : o.getAsJsonArray("families")) {
                 JsonObject x = f.getAsJsonObject();

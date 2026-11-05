@@ -123,14 +123,20 @@ final class Floor {
     private int unreached() {
         java.util.Map<BlockPos, Integer> dist = walk();
         boolean[] seen = new boolean[rooms.size()];
+        int[] nearest = new int[rooms.size()];
+        java.util.Arrays.fill(nearest, -1);
         for (BlockPos p : dist.keySet())
-            for (Chamber c : rooms) if (!seen[c.idx] && c.box().isInside(p)) seen[c.idx] = true;
+            for (Chamber c : rooms) if (c.box().isInside(p)) {
+                seen[c.idx] = true;
+                nearest[c.idx] = 0;
+            }
         int lost = 0;
         for (int i = 0; i < seen.length; i++)
             if (!seen[i]) {
                 lost++;
                 GroidCinematics.LOG.warn("[delve]   not reached: {}", rooms.get(i).piece == null ? "?" : rooms.get(i).piece.id());
             }
+        if (lost > 0) GroidCinematics.LOG.warn("[delve] {}", cuts(dist, nearest));
         return lost;
     }
 
@@ -235,7 +241,7 @@ final class Floor {
         f.sealLeaks(seal);
         for (Chamber c : f.rooms) {
             f.survey(c);
-            if (c.low.isEmpty()) GroidCinematics.LOG.warn("[delve] room {} ({}) has nowhere to stand", c.idx, c.piece == null ? "?" : c.piece.id());
+            if (c.low.isEmpty() && c.high.isEmpty() && c.entries.isEmpty()) GroidCinematics.LOG.warn("[delve] room {} ({}) has nowhere to stand", c.idx, c.piece == null ? "?" : c.piece.id());
         }
         f.checkDoors();
         return f;
@@ -455,7 +461,7 @@ final class Floor {
             if (level.getBlockState(at).is(BlockTags.CLIMBABLE) || level.getBlockState(at.above()).is(BlockTags.CLIMBABLE))
                 for (int dy = 1; dy <= 24; dy++) {
                     BlockPos up = at.above(dy);
-                    if (!b.isInside(up) || solid(up)) break;
+                    if (!b.isInside(up) || solid(up) && !level.getBlockState(up).is(BlockTags.CLIMBABLE)) break;   // scaffolding has a shape, and a player climbs through it
                     if (stand(up) && seen.add(up)) q.add(up);
                 }
             for (int dy = 1; dy <= 24 && level.getBlockState(at.below(dy)).is(BlockTags.CLIMBABLE); dy++) {           // and down the same ladder
@@ -563,26 +569,75 @@ final class Floor {
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 BlockPos n = at.relative(d);
                 BlockPos to = null;
-                if (stand(n)) to = n;
-                else if (!solid(at.above(2)) && stand(n.above())) to = n.above();
-                else if (!solid(n) && !solid(n.above()))
+                if (feet(n) || climbs(n)) to = n;
+                else if (open(at.above(2)) && feet(n.above())) to = n.above();
+                else if (open(n) && open(n.above()))
                     for (int dy = 1; dy <= 12 && to == null; dy++) {
-                        if (stand(n.below(dy))) to = n.below(dy);
-                        else if (solid(n.below(dy))) break;
+                        if (feet(n.below(dy))) to = n.below(dy);
+                        else if (!open(n.below(dy))) break;
                     }
                 if (to != null && !dist.containsKey(to)) {
                     dist.put(to, d0 + 1);
                     q.add(to);
                 }
             }
-            if (level.getBlockState(at).is(BlockTags.CLIMBABLE) || level.getBlockState(at.above()).is(BlockTags.CLIMBABLE) || level.getBlockState(at.below()).is(BlockTags.CLIMBABLE) || !level.getFluidState(at).isEmpty())
+            if (climbs(at) || climbs(at.above()) || climbs(at.below()) || swims(at))
                 for (BlockPos n : new BlockPos[]{at.above(), at.below()})
-                    if (!solid(n) && !dist.containsKey(n)) {
+                    if ((open(n) || climbs(n)) && !dist.containsKey(n)) {
                         dist.put(n, d0 + 1);
                         q.add(n);
                     }
         }
         return dist;
+    }
+
+    /** A player's body passes this cell: nothing in it, or a thing too thin to bar the way (a chain, a hung lantern), or water. Not lava. */
+    private boolean open(BlockPos p) {
+        if (level.getFluidState(p).is(net.minecraft.tags.FluidTags.LAVA)) return false;
+        net.minecraft.world.phys.shapes.VoxelShape shape = level.getBlockState(p).getCollisionShape(level, p);
+        if (shape.isEmpty()) return true;
+        return shape.bounds().getXsize() <= 0.4 && shape.bounds().getZsize() <= 0.4;
+    }
+
+    private boolean swims(BlockPos p) {
+        return !level.getFluidState(p).isEmpty() && !level.getFluidState(p).is(net.minecraft.tags.FluidTags.LAVA);
+    }
+
+    private boolean climbs(BlockPos p) {
+        return level.getBlockState(p).is(BlockTags.CLIMBABLE);
+    }
+
+    /** A player can be here: room for the body, and something to stand on, swim in or climb. */
+    private boolean feet(BlockPos p) {
+        if (!open(p) || !open(p.above())) return false;
+        BlockState below = level.getBlockState(p.below());
+        if (below.is(Blocks.MAGMA_BLOCK) || level.getFluidState(p.below()).is(net.minecraft.tags.FluidTags.LAVA)) return false;
+        return swims(p) || swims(p.below()) || climbs(p) || !below.getCollisionShape(level, p.below()).isEmpty();
+    }
+
+    /** Where a walk stopped: the doors from a reached room to one it did not reach, what stands in them, and which of those cells were walked (*). */
+    private String cuts(java.util.Map<BlockPos, Integer> dist, int[] nearest) {
+        StringBuilder s = new StringBuilder();
+        for (Chamber c : rooms)
+            if (nearest[c.idx] >= 0)
+                for (int d = 0; d < c.at.link.length; d++) {
+                    if (c.at.link[d] < 0 || nearest[c.at.link[d]] >= 0) continue;
+                    BlockPos door = c.at.door(d);
+                    s.append(String.format("  CUT from %s to %s at %s:", c.piece == null ? "?" : c.piece.id(), rooms.get(c.at.link[d]).piece == null ? "?" : rooms.get(c.at.link[d]).piece.id(), door));
+                    Direction in = c.at.facing(d).getOpposite();
+                    for (int k = -3; k <= 3; k++) {
+                        BlockPos q = door.relative(in, k);
+                        boolean walked = false;
+                        for (int dy = -2; dy <= 3; dy++) walked |= dist.containsKey(q.above(dy));
+                        s.append(String.format(" [%d%s %s/%s/%s]", k, walked ? "*" : "", name(q), name(q.above()), name(q.above(2))));
+                    }
+                    s.append(String.format("%n"));
+                }
+        return s.toString();
+    }
+
+    private String name(BlockPos p) {
+        return ForgeRegistries.BLOCKS.getKey(level.getBlockState(p).getBlock()).getPath();
     }
 
     private String report(int floorNo, java.util.Map<BlockPos, Integer> dist, StringBuilder s) {
@@ -617,6 +672,7 @@ final class Floor {
                         c.piece == null ? 0 : c.piece.space().clear(), c.piece == null ? 0 : c.piece.space().head(), nearest[c.idx] < 0 ? "UNREACHED" : "" + nearest[c.idx], c.foe == null ? "" : " foe " + c.foe));
             }
         for (int n : nearest) if (n < 0) unreached++;
+        s.append(cuts(dist, nearest));
         int joins = 0, jumps = 0;                                                                   // each joined door, as a player crosses it: the floor either side
         for (Chamber c : rooms)
             for (int d = 0; d < c.at.link.length; d++) {
@@ -624,7 +680,7 @@ final class Floor {
                 joins++;
                 BlockPos door = c.at.door(d);
                 BlockPos inner = door.relative(c.at.facing(d).getOpposite());
-                int top = inner.getY() + 3;
+                int top = inner.getY() + 2;                                                         // from head height: a low lintel over the threshold is not a floor
                 while (top > inner.getY() - 6 && !solid(new BlockPos(inner.getX(), top, inner.getZ()))) top--;
                 BlockPos under = new BlockPos(inner.getX(), top, inner.getZ());
                 if (top - door.getY() >= 1 && level.getBlockState(under).getCollisionShape(level, under).max(Direction.Axis.Y) >= 1 || top - door.getY() <= -1) {

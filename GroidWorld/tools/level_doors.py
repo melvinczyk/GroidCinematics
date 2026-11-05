@@ -64,12 +64,23 @@ def floor_in(R, door):
     def get(q): return R.b.get(q, ("minecraft:air", {}))[0]
     def solid(q): return FX.holds(get(q)) and not FX.is_fluid(get(q))
     out = []
-    for k in (1, 2):
+    for k in (1, 2, 3, 4):                                                                          # the floor walked on, a few cells in: a short dip or lip at the threshold does not count
         cx, cz = x + dx * k, z + dz * k
+        if not R.inside(cx, y, cz): continue
         c = y + 1                                                                                   # from head height: never so high that a low hallway's ceiling reads as its floor
         while c >= 0 and not solid((cx, c, cz)): c -= 1
-        out.append(c)
-    return out[0], (dx, dz)
+        if c >= 0: out.append(c)
+    if not out: return -1, (dx, dz)
+    return collections.Counter(out[1:] or out).most_common(1)[0][0], (dx, dz)
+
+
+def dip(R, d, f):
+    """Whether a cell just inside doorway {d} is lower than the floor {f} it opens onto."""
+    dx, dz = INWARD[R.b[d][1].get("orientation", "north_up").split("_")[0]]
+    for k in (1, 2, 3):
+        q = (d[0] + dx * k, f, d[2] + dz * k)
+        if R.inside(*q) and not FX.holds(R.b.get(q, ("minecraft:air", {}))[0]): return True
+    return False
 
 
 def move_plan(R):
@@ -79,7 +90,11 @@ def move_plan(R):
         if not n.endswith("jigsaw"): continue
         if pr.get("orientation", "north_up").split("_")[0] not in INWARD: continue
         f, _ = floor_in(R, d)
-        if f == d[1] or f < 0: continue
+        if f == d[1] and dip(R, d, f): plan[d] = f
+        if f < 0: continue
+        if f == d[1]:                                                                               # at the right height, but with a dip just inside: fill it
+            fx, fz = _[0], _[1]
+            continue
         if f < d[1] and d[1] - f <= 4: plan[d] = f                                                  # the door stands above the floor: it comes down
         elif f == d[1] + 1: plan[d] = f                                                             # the floor rises a block behind it: it goes up. More than that is a wall: join_doors closes it
     return plan
@@ -106,6 +121,10 @@ def apply(R, plan):
             if R.inside(cx, y, cz) and not FX.holds(get((cx, y, cz))): R.b[(cx, y, cz)] = (tile, {})
             for c in range(y + 1, y + 4):
                 if abs(s) <= 1 and R.inside(cx, c, cz) and not get((cx, c, cz)).endswith("jigsaw"): R.b[(cx, c, cz)] = ("minecraft:air", {})
+        for k in (1, 2, 3):                                                                         # the threshold's dip filled to the floor walked on, so the way in is flush
+            for s in (-2, -1, 0, 1, 2):
+                cx, cz = d[0] + dx * k + sx * s, d[2] + dz * k + sz * s
+                if R.inside(cx, y, cz) and not FX.holds(get((cx, y, cz))) and not FX.holds(get((cx, y + 1, cz))) and not FX.holds(get((cx, y + 2, cz))): R.b[(cx, y, cz)] = (tile, {})
         for k in (1,):                                                                              # and the cell behind it: no lip left to trip on
             for s in (-1, 0, 1):
                 cx, cz = d[0] + dx * k + sx * s, d[2] + dz * k + sz * s
@@ -115,6 +134,9 @@ def apply(R, plan):
         if nbt is not None: R.nbt[nd] = nbt
         moved += 1
     return moved
+
+
+ONLY = re.compile(os.environ["ROOM_ONLY"]) if os.environ.get("ROOM_ONLY") else None           # a regex of room ids: a fix to a few rooms need not walk every room
 
 
 def main():
@@ -128,6 +150,7 @@ def main():
         doors = 0
         odd = collections.Counter()
         for r in t["rooms"]:
+            if ONLY and not ONLY.search(r["id"]): continue
             name = r["template"].split(":")[1]
             if not os.path.exists(os.path.join(K.STRUCTURES, name + ".nbt")): continue
             R = room_edit.load(name)

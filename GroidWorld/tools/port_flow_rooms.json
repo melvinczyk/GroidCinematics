@@ -1,6 +1,54 @@
 {
  "frozen": [
   {
+   "id": "epic_tunnel_a",
+   "template": "groidcinematics:frozen/delve/epic_tunnel_a",
+   "piece": "tunnel_a",
+   "source": "epicd/ovds/ovds_path_1"
+  },
+  {
+   "id": "epic_tunnel_b",
+   "template": "groidcinematics:frozen/delve/epic_tunnel_b",
+   "piece": "tunnel_b",
+   "source": "epicd/ovds/ovds_path_2"
+  },
+  {
+   "id": "epic_tunnel_c",
+   "template": "groidcinematics:frozen/delve/epic_tunnel_c",
+   "piece": "tunnel_c",
+   "source": "epicd/ovds/ovds_path_3"
+  },
+  {
+   "id": "epic_ramp_a",
+   "template": "groidcinematics:frozen/delve/epic_ramp_a",
+   "piece": "ramp_a",
+   "source": "epicd/ovds/ovds_path_12"
+  },
+  {
+   "id": "epic_great_hall_b",
+   "template": "groidcinematics:frozen/delve/epic_great_hall_b",
+   "piece": "great_hall_b",
+   "source": "epicd/ovdp/ovdp_hall_2"
+  },
+  {
+   "id": "epic_chamber_a",
+   "template": "groidcinematics:frozen/delve/epic_chamber_a",
+   "piece": "chamber_a",
+   "source": "epicd/ovds/ovds_room_1"
+  },
+  {
+   "id": "epic_chamber_b",
+   "template": "groidcinematics:frozen/delve/epic_chamber_b",
+   "piece": "chamber_b",
+   "source": "epicd/ovds/ovds_room_3"
+  },
+  {
+   "id": "epic_long_room_a",
+   "template": "groidcinematics:frozen/delve/epic_long_room_a",
+   "piece": "long_room_a",
+   "source": "epicd/ovds/ovds_room_4"
+  },
+  {
    "id": "wrd_frosthold_straight_2",
    "template": "groidcinematics:frozen/delve/wrd_frosthold_straight_2",
    "piece": "straight",
@@ -179,57 +227,57 @@
    "template": "groidcinematics:frozen/delve/wrd_glacier_endroom_2",
    "piece": "endroom",
    "source": "wrd/glacier_south_endroom_2"
-  },
+  }
+ ],
+ "tomb": [
   {
    "id": "epic_tunnel_a",
-   "template": "groidcinematics:frozen/delve/epic_tunnel_a",
+   "template": "groidcinematics:tomb/delve/epic_tunnel_a",
    "piece": "tunnel_a",
    "source": "epicd/ovds/ovds_path_1"
   },
   {
    "id": "epic_tunnel_b",
-   "template": "groidcinematics:frozen/delve/epic_tunnel_b",
+   "template": "groidcinematics:tomb/delve/epic_tunnel_b",
    "piece": "tunnel_b",
    "source": "epicd/ovds/ovds_path_2"
   },
   {
    "id": "epic_tunnel_c",
-   "template": "groidcinematics:frozen/delve/epic_tunnel_c",
+   "template": "groidcinematics:tomb/delve/epic_tunnel_c",
    "piece": "tunnel_c",
    "source": "epicd/ovds/ovds_path_3"
   },
   {
    "id": "epic_ramp_a",
-   "template": "groidcinematics:frozen/delve/epic_ramp_a",
+   "template": "groidcinematics:tomb/delve/epic_ramp_a",
    "piece": "ramp_a",
    "source": "epicd/ovds/ovds_path_12"
   },
   {
    "id": "epic_great_hall_b",
-   "template": "groidcinematics:frozen/delve/epic_great_hall_b",
+   "template": "groidcinematics:tomb/delve/epic_great_hall_b",
    "piece": "great_hall_b",
    "source": "epicd/ovdp/ovdp_hall_2"
   },
   {
    "id": "epic_chamber_a",
-   "template": "groidcinematics:frozen/delve/epic_chamber_a",
+   "template": "groidcinematics:tomb/delve/epic_chamber_a",
    "piece": "chamber_a",
    "source": "epicd/ovds/ovds_room_1"
   },
   {
    "id": "epic_chamber_b",
-   "template": "groidcinematics:frozen/delve/epic_chamber_b",
+   "template": "groidcinematics:tomb/delve/epic_chamber_b",
    "piece": "chamber_b",
    "source": "epicd/ovds/ovds_room_3"
   },
   {
    "id": "epic_long_room_a",
-   "template": "groidcinematics:frozen/delve/epic_long_room_a",
+   "template": "groidcinematics:tomb/delve/epic_long_room_a",
    "piece": "long_room_a",
    "source": "epicd/ovds/ovds_room_4"
-  }
- ],
- "tomb": [
+  },
   {
    "id": "wrd_tomb_straight_1",
    "template": "groidcinematics:tomb/delve/wrd_tomb_straight_1",
@@ -499,57 +547,57 @@
    "template": "groidcinematics:tomb/delve/wrd_cursedsepulchres_boss_active",
    "piece": "boss_active",
    "source": "wrd/cursedsepulchres_south_boss_active"
-  },
+  }
+ ],
+ "stone_labyrinth": [
   {
    "id": "epic_tunnel_a",
-   "template": "groidcinematics:tomb/delve/epic_tunnel_a",
+   "template": "groidcinematics:stone_labyrinth/delve/epic_tunnel_a",
    "piece": "tunnel_a",
    "source": "epicd/ovds/ovds_path_1"
   },
   {
    "id": "epic_tunnel_b",
-   "template": "groidcinematics:tomb/delve/epic_tunnel_b",
+   "template": "groidcinematics:stone_labyrinth/delve/epic_tunnel_b",
    "piece": "tunnel_b",
    "source": "epicd/ovds/ovds_path_2"
   },
   {
    "id": "epic_tunnel_c",
-   "template": "groidcinematics:tomb/delve/epic_tunnel_c",
+   "template": "groidcinematics:stone_labyrinth/delve/epic_tunnel_c",
    "piece": "tunnel_c",
    "source": "epicd/ovds/ovds_path_3"
   },
   {
    "id": "epic_ramp_a",
-   "template": "groidcinematics:tomb/delve/epic_ramp_a",
+   "template": "groidcinematics:stone_labyrinth/delve/epic_ramp_a",
    "piece": "ramp_a",
    "source": "epicd/ovds/ovds_path_12"
   },
   {
    "id": "epic_great_hall_b",
-   "template": "groidcinematics:tomb/delve/epic_great_hall_b",
+   "template": "groidcinematics:stone_labyrinth/delve/epic_great_hall_b",
    "piece": "great_hall_b",
    "source": "epicd/ovdp/ovdp_hall_2"
   },
   {
    "id": "epic_chamber_a",
-   "template": "groidcinematics:tomb/delve/epic_chamber_a",
+   "template": "groidcinematics:stone_labyrinth/delve/epic_chamber_a",
    "piece": "chamber_a",
    "source": "epicd/ovds/ovds_room_1"
   },
   {
    "id": "epic_chamber_b",
-   "template": "groidcinematics:tomb/delve/epic_chamber_b",
+   "template": "groidcinematics:stone_labyrinth/delve/epic_chamber_b",
    "piece": "chamber_b",
    "source": "epicd/ovds/ovds_room_3"
   },
   {
    "id": "epic_long_room_a",
-   "template": "groidcinematics:tomb/delve/epic_long_room_a",
+   "template": "groidcinematics:stone_labyrinth/delve/epic_long_room_a",
    "piece": "long_room_a",
    "source": "epicd/ovds/ovds_room_4"
-  }
- ],
- "stone_labyrinth": [
+  },
   {
    "id": "wrd_maze_straight_1",
    "template": "groidcinematics:stone_labyrinth/delve/wrd_maze_straight_1",
@@ -681,57 +729,57 @@
    "template": "groidcinematics:stone_labyrinth/delve/wrd_ruins_miniboss_1",
    "piece": "miniboss",
    "source": "wrd/ruins_south_miniboss_1"
-  },
+  }
+ ],
+ "magnetic": [
   {
    "id": "epic_tunnel_a",
-   "template": "groidcinematics:stone_labyrinth/delve/epic_tunnel_a",
+   "template": "groidcinematics:magnetic/delve/epic_tunnel_a",
    "piece": "tunnel_a",
    "source": "epicd/ovds/ovds_path_1"
   },
   {
    "id": "epic_tunnel_b",
-   "template": "groidcinematics:stone_labyrinth/delve/epic_tunnel_b",
+   "template": "groidcinematics:magnetic/delve/epic_tunnel_b",
    "piece": "tunnel_b",
    "source": "epicd/ovds/ovds_path_2"
   },
   {
    "id": "epic_tunnel_c",
-   "template": "groidcinematics:stone_labyrinth/delve/epic_tunnel_c",
+   "template": "groidcinematics:magnetic/delve/epic_tunnel_c",
    "piece": "tunnel_c",
    "source": "epicd/ovds/ovds_path_3"
   },
   {
    "id": "epic_ramp_a",
-   "template": "groidcinematics:stone_labyrinth/delve/epic_ramp_a",
+   "template": "groidcinematics:magnetic/delve/epic_ramp_a",
    "piece": "ramp_a",
    "source": "epicd/ovds/ovds_path_12"
   },
   {
    "id": "epic_great_hall_b",
-   "template": "groidcinematics:stone_labyrinth/delve/epic_great_hall_b",
+   "template": "groidcinematics:magnetic/delve/epic_great_hall_b",
    "piece": "great_hall_b",
    "source": "epicd/ovdp/ovdp_hall_2"
   },
   {
    "id": "epic_chamber_a",
-   "template": "groidcinematics:stone_labyrinth/delve/epic_chamber_a",
+   "template": "groidcinematics:magnetic/delve/epic_chamber_a",
    "piece": "chamber_a",
    "source": "epicd/ovds/ovds_room_1"
   },
   {
    "id": "epic_chamber_b",
-   "template": "groidcinematics:stone_labyrinth/delve/epic_chamber_b",
+   "template": "groidcinematics:magnetic/delve/epic_chamber_b",
    "piece": "chamber_b",
    "source": "epicd/ovds/ovds_room_3"
   },
   {
    "id": "epic_long_room_a",
-   "template": "groidcinematics:stone_labyrinth/delve/epic_long_room_a",
+   "template": "groidcinematics:magnetic/delve/epic_long_room_a",
    "piece": "long_room_a",
    "source": "epicd/ovds/ovds_room_4"
-  }
- ],
- "magnetic": [
+  },
   {
    "id": "wrd_theforge_straight_1",
    "template": "groidcinematics:magnetic/delve/wrd_theforge_straight_1",
@@ -797,57 +845,57 @@
    "template": "groidcinematics:magnetic/delve/wrd_theforge_boss_active",
    "piece": "boss_active",
    "source": "wrd/theforge_south_boss_active"
-  },
+  }
+ ],
+ "toxic": [
   {
    "id": "epic_tunnel_a",
-   "template": "groidcinematics:magnetic/delve/epic_tunnel_a",
+   "template": "groidcinematics:toxic/delve/epic_tunnel_a",
    "piece": "tunnel_a",
    "source": "epicd/ovds/ovds_path_1"
   },
   {
    "id": "epic_tunnel_b",
-   "template": "groidcinematics:magnetic/delve/epic_tunnel_b",
+   "template": "groidcinematics:toxic/delve/epic_tunnel_b",
    "piece": "tunnel_b",
    "source": "epicd/ovds/ovds_path_2"
   },
   {
    "id": "epic_tunnel_c",
-   "template": "groidcinematics:magnetic/delve/epic_tunnel_c",
+   "template": "groidcinematics:toxic/delve/epic_tunnel_c",
    "piece": "tunnel_c",
    "source": "epicd/ovds/ovds_path_3"
   },
   {
    "id": "epic_ramp_a",
-   "template": "groidcinematics:magnetic/delve/epic_ramp_a",
+   "template": "groidcinematics:toxic/delve/epic_ramp_a",
    "piece": "ramp_a",
    "source": "epicd/ovds/ovds_path_12"
   },
   {
    "id": "epic_great_hall_b",
-   "template": "groidcinematics:magnetic/delve/epic_great_hall_b",
+   "template": "groidcinematics:toxic/delve/epic_great_hall_b",
    "piece": "great_hall_b",
    "source": "epicd/ovdp/ovdp_hall_2"
   },
   {
    "id": "epic_chamber_a",
-   "template": "groidcinematics:magnetic/delve/epic_chamber_a",
+   "template": "groidcinematics:toxic/delve/epic_chamber_a",
    "piece": "chamber_a",
    "source": "epicd/ovds/ovds_room_1"
   },
   {
    "id": "epic_chamber_b",
-   "template": "groidcinematics:magnetic/delve/epic_chamber_b",
+   "template": "groidcinematics:toxic/delve/epic_chamber_b",
    "piece": "chamber_b",
    "source": "epicd/ovds/ovds_room_3"
   },
   {
    "id": "epic_long_room_a",
-   "template": "groidcinematics:magnetic/delve/epic_long_room_a",
+   "template": "groidcinematics:toxic/delve/epic_long_room_a",
    "piece": "long_room_a",
    "source": "epicd/ovds/ovds_room_4"
-  }
- ],
- "toxic": [
+  },
   {
    "id": "wrd_prison_straight_1",
    "template": "groidcinematics:toxic/delve/wrd_prison_straight_1",
@@ -1039,57 +1087,57 @@
    "template": "groidcinematics:toxic/delve/wrd_illagerarchives_minigames_1",
    "piece": "minigames",
    "source": "wrd/illagerarchives_south_minigames_1"
-  },
+  }
+ ],
+ "sanctum": [
   {
    "id": "epic_tunnel_a",
-   "template": "groidcinematics:toxic/delve/epic_tunnel_a",
+   "template": "groidcinematics:sanctum/delve/epic_tunnel_a",
    "piece": "tunnel_a",
    "source": "epicd/ovds/ovds_path_1"
   },
   {
    "id": "epic_tunnel_b",
-   "template": "groidcinematics:toxic/delve/epic_tunnel_b",
+   "template": "groidcinematics:sanctum/delve/epic_tunnel_b",
    "piece": "tunnel_b",
    "source": "epicd/ovds/ovds_path_2"
   },
   {
    "id": "epic_tunnel_c",
-   "template": "groidcinematics:toxic/delve/epic_tunnel_c",
+   "template": "groidcinematics:sanctum/delve/epic_tunnel_c",
    "piece": "tunnel_c",
    "source": "epicd/ovds/ovds_path_3"
   },
   {
    "id": "epic_ramp_a",
-   "template": "groidcinematics:toxic/delve/epic_ramp_a",
+   "template": "groidcinematics:sanctum/delve/epic_ramp_a",
    "piece": "ramp_a",
    "source": "epicd/ovds/ovds_path_12"
   },
   {
    "id": "epic_great_hall_b",
-   "template": "groidcinematics:toxic/delve/epic_great_hall_b",
+   "template": "groidcinematics:sanctum/delve/epic_great_hall_b",
    "piece": "great_hall_b",
    "source": "epicd/ovdp/ovdp_hall_2"
   },
   {
    "id": "epic_chamber_a",
-   "template": "groidcinematics:toxic/delve/epic_chamber_a",
+   "template": "groidcinematics:sanctum/delve/epic_chamber_a",
    "piece": "chamber_a",
    "source": "epicd/ovds/ovds_room_1"
   },
   {
    "id": "epic_chamber_b",
-   "template": "groidcinematics:toxic/delve/epic_chamber_b",
+   "template": "groidcinematics:sanctum/delve/epic_chamber_b",
    "piece": "chamber_b",
    "source": "epicd/ovds/ovds_room_3"
   },
   {
    "id": "epic_long_room_a",
-   "template": "groidcinematics:toxic/delve/epic_long_room_a",
+   "template": "groidcinematics:sanctum/delve/epic_long_room_a",
    "piece": "long_room_a",
    "source": "epicd/ovds/ovds_room_4"
-  }
- ],
- "sanctum": [
+  },
   {
    "id": "wrd_necropolis_straight_1",
    "template": "groidcinematics:sanctum/delve/wrd_necropolis_straight_1",
@@ -1269,57 +1317,57 @@
    "template": "groidcinematics:sanctum/delve/wrd_cursedsepulchres_boss_active",
    "piece": "boss_active",
    "source": "wrd/cursedsepulchres_south_boss_active"
-  },
+  }
+ ],
+ "copper": [
   {
    "id": "epic_tunnel_a",
-   "template": "groidcinematics:sanctum/delve/epic_tunnel_a",
+   "template": "groidcinematics:copper/delve/epic_tunnel_a",
    "piece": "tunnel_a",
    "source": "epicd/ovds/ovds_path_1"
   },
   {
    "id": "epic_tunnel_b",
-   "template": "groidcinematics:sanctum/delve/epic_tunnel_b",
+   "template": "groidcinematics:copper/delve/epic_tunnel_b",
    "piece": "tunnel_b",
    "source": "epicd/ovds/ovds_path_2"
   },
   {
    "id": "epic_tunnel_c",
-   "template": "groidcinematics:sanctum/delve/epic_tunnel_c",
+   "template": "groidcinematics:copper/delve/epic_tunnel_c",
    "piece": "tunnel_c",
    "source": "epicd/ovds/ovds_path_3"
   },
   {
    "id": "epic_ramp_a",
-   "template": "groidcinematics:sanctum/delve/epic_ramp_a",
+   "template": "groidcinematics:copper/delve/epic_ramp_a",
    "piece": "ramp_a",
    "source": "epicd/ovds/ovds_path_12"
   },
   {
    "id": "epic_great_hall_b",
-   "template": "groidcinematics:sanctum/delve/epic_great_hall_b",
+   "template": "groidcinematics:copper/delve/epic_great_hall_b",
    "piece": "great_hall_b",
    "source": "epicd/ovdp/ovdp_hall_2"
   },
   {
    "id": "epic_chamber_a",
-   "template": "groidcinematics:sanctum/delve/epic_chamber_a",
+   "template": "groidcinematics:copper/delve/epic_chamber_a",
    "piece": "chamber_a",
    "source": "epicd/ovds/ovds_room_1"
   },
   {
    "id": "epic_chamber_b",
-   "template": "groidcinematics:sanctum/delve/epic_chamber_b",
+   "template": "groidcinematics:copper/delve/epic_chamber_b",
    "piece": "chamber_b",
    "source": "epicd/ovds/ovds_room_3"
   },
   {
    "id": "epic_long_room_a",
-   "template": "groidcinematics:sanctum/delve/epic_long_room_a",
+   "template": "groidcinematics:copper/delve/epic_long_room_a",
    "piece": "long_room_a",
    "source": "epicd/ovds/ovds_room_4"
-  }
- ],
- "copper": [
+  },
   {
    "id": "wrd_theforge_straight_1",
    "template": "groidcinematics:copper/delve/wrd_theforge_straight_1",
@@ -1427,57 +1475,63 @@
    "template": "groidcinematics:copper/delve/wrd_magmachambers_endroom_3",
    "piece": "endroom",
    "source": "wrd/magmachambers_south_endroom_3"
-  },
+  }
+ ],
+ "archaion": [
   {
    "id": "epic_tunnel_a",
-   "template": "groidcinematics:copper/delve/epic_tunnel_a",
+   "template": "groidcinematics:archaion/delve/epic_tunnel_a",
    "piece": "tunnel_a",
    "source": "epicd/ovds/ovds_path_1"
   },
   {
    "id": "epic_tunnel_b",
-   "template": "groidcinematics:copper/delve/epic_tunnel_b",
+   "template": "groidcinematics:archaion/delve/epic_tunnel_b",
    "piece": "tunnel_b",
    "source": "epicd/ovds/ovds_path_2"
   },
   {
    "id": "epic_tunnel_c",
-   "template": "groidcinematics:copper/delve/epic_tunnel_c",
+   "template": "groidcinematics:archaion/delve/epic_tunnel_c",
    "piece": "tunnel_c",
    "source": "epicd/ovds/ovds_path_3"
   },
   {
    "id": "epic_ramp_a",
-   "template": "groidcinematics:copper/delve/epic_ramp_a",
+   "template": "groidcinematics:archaion/delve/epic_ramp_a",
    "piece": "ramp_a",
    "source": "epicd/ovds/ovds_path_12"
   },
   {
+   "id": "epic_gallery_a",
+   "template": "groidcinematics:archaion/delve/epic_gallery_a",
+   "piece": "gallery_a",
+   "source": "epicd/ovdp/ovdp_hallway_l_1"
+  },
+  {
    "id": "epic_great_hall_b",
-   "template": "groidcinematics:copper/delve/epic_great_hall_b",
+   "template": "groidcinematics:archaion/delve/epic_great_hall_b",
    "piece": "great_hall_b",
    "source": "epicd/ovdp/ovdp_hall_2"
   },
   {
    "id": "epic_chamber_a",
-   "template": "groidcinematics:copper/delve/epic_chamber_a",
+   "template": "groidcinematics:archaion/delve/epic_chamber_a",
    "piece": "chamber_a",
    "source": "epicd/ovds/ovds_room_1"
   },
   {
    "id": "epic_chamber_b",
-   "template": "groidcinematics:copper/delve/epic_chamber_b",
+   "template": "groidcinematics:archaion/delve/epic_chamber_b",
    "piece": "chamber_b",
    "source": "epicd/ovds/ovds_room_3"
   },
   {
    "id": "epic_long_room_a",
-   "template": "groidcinematics:copper/delve/epic_long_room_a",
+   "template": "groidcinematics:archaion/delve/epic_long_room_a",
    "piece": "long_room_a",
    "source": "epicd/ovds/ovds_room_4"
-  }
- ],
- "archaion": [
+  },
   {
    "id": "wrd_crypt_straight_1",
    "template": "groidcinematics:archaion/delve/wrd_crypt_straight_1",
@@ -1663,57 +1717,57 @@
    "template": "groidcinematics:archaion/delve/wrd_prison_minigames_1",
    "piece": "minigames",
    "source": "wrd/prison_south_minigames_1"
-  },
+  }
+ ],
+ "asterion": [
   {
    "id": "epic_tunnel_a",
-   "template": "groidcinematics:archaion/delve/epic_tunnel_a",
+   "template": "groidcinematics:asterion/delve/epic_tunnel_a",
    "piece": "tunnel_a",
    "source": "epicd/ovds/ovds_path_1"
   },
   {
    "id": "epic_tunnel_b",
-   "template": "groidcinematics:archaion/delve/epic_tunnel_b",
+   "template": "groidcinematics:asterion/delve/epic_tunnel_b",
    "piece": "tunnel_b",
    "source": "epicd/ovds/ovds_path_2"
   },
   {
    "id": "epic_tunnel_c",
-   "template": "groidcinematics:archaion/delve/epic_tunnel_c",
+   "template": "groidcinematics:asterion/delve/epic_tunnel_c",
    "piece": "tunnel_c",
    "source": "epicd/ovds/ovds_path_3"
   },
   {
    "id": "epic_ramp_a",
-   "template": "groidcinematics:archaion/delve/epic_ramp_a",
+   "template": "groidcinematics:asterion/delve/epic_ramp_a",
    "piece": "ramp_a",
    "source": "epicd/ovds/ovds_path_12"
   },
   {
    "id": "epic_great_hall_b",
-   "template": "groidcinematics:archaion/delve/epic_great_hall_b",
+   "template": "groidcinematics:asterion/delve/epic_great_hall_b",
    "piece": "great_hall_b",
    "source": "epicd/ovdp/ovdp_hall_2"
   },
   {
    "id": "epic_chamber_a",
-   "template": "groidcinematics:archaion/delve/epic_chamber_a",
+   "template": "groidcinematics:asterion/delve/epic_chamber_a",
    "piece": "chamber_a",
    "source": "epicd/ovds/ovds_room_1"
   },
   {
    "id": "epic_chamber_b",
-   "template": "groidcinematics:archaion/delve/epic_chamber_b",
+   "template": "groidcinematics:asterion/delve/epic_chamber_b",
    "piece": "chamber_b",
    "source": "epicd/ovds/ovds_room_3"
   },
   {
    "id": "epic_long_room_a",
-   "template": "groidcinematics:archaion/delve/epic_long_room_a",
+   "template": "groidcinematics:asterion/delve/epic_long_room_a",
    "piece": "long_room_a",
    "source": "epicd/ovds/ovds_room_4"
-  }
- ],
- "asterion": [
+  },
   {
    "id": "wrd_catacombs_straight_4",
    "template": "groidcinematics:asterion/delve/wrd_catacombs_straight_4",
@@ -1809,54 +1863,6 @@
    "template": "groidcinematics:asterion/delve/wrd_maze_minigames_1",
    "piece": "minigames",
    "source": "wrd/maze_south_minigames_1"
-  },
-  {
-   "id": "epic_tunnel_a",
-   "template": "groidcinematics:asterion/delve/epic_tunnel_a",
-   "piece": "tunnel_a",
-   "source": "epicd/ovds/ovds_path_1"
-  },
-  {
-   "id": "epic_tunnel_b",
-   "template": "groidcinematics:asterion/delve/epic_tunnel_b",
-   "piece": "tunnel_b",
-   "source": "epicd/ovds/ovds_path_2"
-  },
-  {
-   "id": "epic_tunnel_c",
-   "template": "groidcinematics:asterion/delve/epic_tunnel_c",
-   "piece": "tunnel_c",
-   "source": "epicd/ovds/ovds_path_3"
-  },
-  {
-   "id": "epic_ramp_a",
-   "template": "groidcinematics:asterion/delve/epic_ramp_a",
-   "piece": "ramp_a",
-   "source": "epicd/ovds/ovds_path_12"
-  },
-  {
-   "id": "epic_great_hall_b",
-   "template": "groidcinematics:asterion/delve/epic_great_hall_b",
-   "piece": "great_hall_b",
-   "source": "epicd/ovdp/ovdp_hall_2"
-  },
-  {
-   "id": "epic_chamber_a",
-   "template": "groidcinematics:asterion/delve/epic_chamber_a",
-   "piece": "chamber_a",
-   "source": "epicd/ovds/ovds_room_1"
-  },
-  {
-   "id": "epic_chamber_b",
-   "template": "groidcinematics:asterion/delve/epic_chamber_b",
-   "piece": "chamber_b",
-   "source": "epicd/ovds/ovds_room_3"
-  },
-  {
-   "id": "epic_long_room_a",
-   "template": "groidcinematics:asterion/delve/epic_long_room_a",
-   "piece": "long_room_a",
-   "source": "epicd/ovds/ovds_room_4"
   }
  ]
 }

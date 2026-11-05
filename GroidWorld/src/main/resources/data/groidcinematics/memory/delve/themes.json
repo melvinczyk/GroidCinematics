@@ -1008,6 +1008,18 @@
           "weight": 0,
           "max": 0,
           "kinds": []
+        },
+        {
+          "id": "epic_gallery_a",
+          "template": "groidcinematics:archaion/delve/epic_gallery_a",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "explore"
+          ]
         }
       ],
       "families": [
@@ -5639,7 +5651,6 @@
           "kinds": [
             "combat",
             "ambush",
-            "hall",
             "explore"
           ],
           "variants": [
@@ -5686,7 +5697,6 @@
           "weight": 6,
           "max": 1,
           "kinds": [
-            "hall",
             "explore"
           ]
         },
