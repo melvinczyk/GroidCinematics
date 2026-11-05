@@ -568,7 +568,7 @@ def reach_lofts(R, most=8, min_cells=8, label=""):
     return n
 
 
-def _ladder_for(R, region, seen, w):
+def _ladder_for(R, region, seen, w, span=12):
     """The cheapest ladder joining {region} to reached floor: in a column beside one of its cells, up from floor below it or down from floor
     above it (through a hatch), hung on a wall or on a post set for it. (cost, x, z, lo, hi, facing, post)."""
     best = None
@@ -576,7 +576,7 @@ def _ladder_for(R, region, seen, w):
         for f, (dx, dz) in FACES.items():
             qx, qz = x + dx, z + dz
             if not (1 <= qx < R.sx - 1 and 1 <= qz < R.sz - 1): continue
-            for L in range(max(1, y - 12), min(R.sy - 2, y + 13)):
+            for L in range(max(1, y - span), min(R.sy - 2, y + span + 1)):
                 if L == y or (qx, L, qz) not in seen: continue
                 lo, hi = min(L, y), max(L, y)
                 if w.solid((qx, hi, qz)) or w.solid((qx, hi + 1, qz)): continue

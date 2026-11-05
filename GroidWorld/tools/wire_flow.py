@@ -74,7 +74,7 @@ def main():
                 t["rooms"].append(r)
                 rooms[p["id"]] = r
             r["ported"] = p["piece"]
-        for name, kinds, w, mx in (("flow_court", ["miniboss", "nemesis"], 14, 2), ("flow_guardian", [], 0, 0), ("flow_boss", [], 0, 0), ("flow_entrance", [], 0, 0)):
+        for name, kinds, w, mx in (("flow_court", ["miniboss", "nemesis"], 14, 2), ("flow_court_b", ["miniboss"], 10, 1), ("flow_court_c", ["miniboss"], 10, 1), ("flow_guardian", [], 0, 0), ("flow_boss", [], 0, 0), ("flow_entrance", [], 0, 0)):
             tp = f"groidcinematics:{folder}/delve/{name}"
             if os.path.exists(f"src/main/resources/data/groidcinematics/structures/{folder}/delve/{name}.nbt") and name not in rooms:
                 r = dict(id=name, template=tp, weight=w, max=mx, kinds=kinds)
@@ -96,7 +96,7 @@ def main():
             t["boss_room"] = "flow_boss"
         special = {t["start"], t["guardian"], t.get("boss_room")}
         for r in t["rooms"]:
-            if r["id"] in special or r["template"] not in meta or r["id"] == "flow_court": continue
+            if r["id"] in special or r["template"] not in meta or r["id"].startswith("flow_court"): continue
             m = meta[r["template"]]
             connector = r.get("ported") in CONNECTOR or r.get("ported") and r["ported"].split("_")[0] in CONNECTOR
             r["kinds"] = judge(r, m, bool(connector))

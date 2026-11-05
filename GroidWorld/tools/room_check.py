@@ -8,7 +8,7 @@ spawn concrete, its doorways, and a walk from the first doorway: every place a p
 stair), dropping down, climbing (ladders, vines, scaffolding, chains), crossing water, or jumping a one-block gap. Floor it cannot reach is listed: a
 room with unreachable floor needs a two-block jump or more (the rule: none, unless the floor is a ledge for show). Teleporter pads count as joined.
 """
-import argparse, collections, gzip, io, os, struct, sys
+import argparse, collections, functools, gzip, io, os, struct, sys
 
 AIR = {"air", "cave_air", "void_air", "structure_void"}
 # blocks a player walks through (no collision, or so low it does not matter)
@@ -62,18 +62,26 @@ def load(path):
 def has(name, words): return any(w in name for w in words)
 
 
+@functools.lru_cache(maxsize=None)
+def _solid_name(n):
+    """Whether a block of this name stops a player (it depends on the name alone, so it is remembered)."""
+    n = n.split(":")[-1]
+    if has(n, ("_bars", "fence", "wall")) and not has(n, ("wall_torch", "wall_sign", "wall_banner", "wall_head", "wall_skull", "wall_fan")): return True
+    return not has(n, PASS)
+
+
 class Walk:
-    def __init__(self, size, g, props, jumps=True):
+    def __init__(self, size, g, props, jumps=True, cache=False):
         """{jumps}: a player may hop up onto a full block (a jump). The delve's rooms are checked without (delve_kit): every way up is a
         stair or a slab, the top step flush with the floor it reaches, so climbing a level never needs a jump."""
         self.size, self.g, self.props, self.jumps = size, g, props, jumps
+        # {cache}: remember stand() and moves() per cell. Only for a walker whose blocks no longer change (door_audit): the walks repeat the same cells.
+        self._stand = {} if cache else None
+        self._moves = {} if cache else None
 
     def solid(self, p):
         n = self.g.get(p)
-        if n is None: return False
-        n = n.split(":")[-1]
-        if has(n, ("_bars", "fence", "wall")) and not has(n, ("wall_torch", "wall_sign", "wall_banner", "wall_head", "wall_skull", "wall_fan")): return True
-        return not has(n, PASS)
+        return False if n is None else _solid_name(n)
 
     def tall(self, p):                     # fences, walls and bars are 1.5 high: nothing steps onto them
         n = self.g.get(p, "")
@@ -110,6 +118,12 @@ class Walk:
 
     def stand(self, p):
         """A player's feet can be at p: room for two, and something under (a block, a climbable, water)."""
+        if self._stand is None: return self._stand_at(p)
+        r = self._stand.get(p)
+        if r is None: r = self._stand[p] = self._stand_at(p)
+        return r
+
+    def _stand_at(self, p):
         x, y, z = p
         if not (0 <= x < self.size[0] and 0 <= z < self.size[2] and 0 <= y < self.size[1]): return False
         under = (x, y - 1, z)
@@ -122,6 +136,39 @@ class Walk:
     def floors(self):
         return {(x, y + 1, z) for (x, y, z) in self.g if self.solid((x, y, z)) and not self.tall((x, y, z)) and self.stand((x, y + 1, z))}
 
+    def moves(self, p):
+        """Every cell a player standing at p can come to in one move (a step, a drop, a climb, a hop over a one-block gap); not yet checked for standing."""
+        if self._moves is None: return self._moves_at(p)
+        r = self._moves.get(p)
+        if r is None: r = self._moves[p] = self._moves_at(p)
+        return r
+
+    def _moves_at(self, p):
+        x, y, z = p
+        nxt = []
+        if self.climb((x, y, z)) or self.climb((x, y - 1, z)) or self.fluid((x, y, z)): nxt.append((x, y + 1, z))
+        nxt.append((x, y - 1, z))
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, nz = x + dx, z + dz
+            level = (nx, y, nz)
+            if self.stand(level):
+                if self.smooth((x, y, z), level) or self.climb((x, y, z)) or self.fluid((x, y, z)): nxt.append(level)
+            elif self.solid(level):                                                  # step up: stairs and slabs need no jump
+                up = (nx, y + 1, nz)
+                swim = self.fluid((x, y, z)) or self.fluid((x, y - 1, z))                    # out of water or acid: a swimmer climbs out
+                if not self.tall(level) and self.stand(up) and (self.smooth((x, y, z), up) or swim or (self.jumps and self.clear((x, y, z), 3))): nxt.append(up)
+            else:
+                for dy in range(-1, -13, -1):                                       # drop
+                    t = (nx, y + dy, nz)
+                    if self.solid((nx, y + dy + 1, nz)) and dy < -1: break
+                    if self.stand(t): nxt.append(t); break
+            # a one-block gap: over air to a floor two away, level or lower
+            if not self.stand((nx, y, nz)) and self.clear((nx, y, nz), 3) and self.clear((x, y, z), 3):
+                for dy in (0, -1, -2, -3):
+                    t = (x + 2 * dx, y + dy, z + 2 * dz)
+                    if self.stand(t): nxt.append(t); break
+        return nxt
+
     def reach(self, starts, tps=()):
         seen, q = set(), collections.deque()
         for s in starts:
@@ -129,30 +176,8 @@ class Walk:
         tp = collections.defaultdict(list)
         for p, colour in tps: tp[colour].append(p)
         while q:
-            x, y, z = q.popleft()
-            nxt = []
-            if self.climb((x, y, z)) or self.climb((x, y - 1, z)) or self.fluid((x, y, z)): nxt.append((x, y + 1, z))
-            nxt.append((x, y - 1, z))
-            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                nx, nz = x + dx, z + dz
-                level = (nx, y, nz)
-                if self.stand(level):
-                    if self.smooth((x, y, z), level) or self.climb((x, y, z)) or self.fluid((x, y, z)): nxt.append(level)
-                elif self.solid(level):                                                  # step up: stairs and slabs need no jump
-                    up = (nx, y + 1, nz)
-                    swim = self.fluid((x, y, z)) or self.fluid((x, y - 1, z))                    # out of water or acid: a swimmer climbs out
-                    if not self.tall(level) and self.stand(up) and (self.smooth((x, y, z), up) or swim or (self.jumps and self.clear((x, y, z), 3))): nxt.append(up)
-                else:
-                    for dy in range(-1, -13, -1):                                       # drop
-                        t = (nx, y + dy, nz)
-                        if self.solid((nx, y + dy + 1, nz)) and dy < -1: break
-                        if self.stand(t): nxt.append(t); break
-                # a one-block gap: over air to a floor two away, level or lower
-                if not self.stand((nx, y, nz)) and self.clear((nx, y, nz), 3) and self.clear((x, y, z), 3):
-                    for dy in (0, -1, -2, -3):
-                        t = (x + 2 * dx, y + dy, z + 2 * dz)
-                        if self.stand(t): nxt.append(t); break
-            for t in nxt:
+            p = q.popleft()
+            for t in self.moves(p):
                 if t in seen or not self.stand(t): continue
                 seen.add(t); q.append(t)
                 under = self.g.get((t[0], t[1] - 1, t[2]), "")
@@ -160,6 +185,20 @@ class Walk:
                     for o in tp.get(under, []):
                         if o not in seen: seen.add(o); q.append(o)
         return seen
+
+    def trapped(self, seen, starts):
+        """The cells of {seen} from which no walk leads back to a doorway: a pit, or a ledge dropped from and never climbed again. Reverse reach over the forward moves."""
+        back = collections.defaultdict(list)
+        for p in seen:
+            for t in self.moves(p):
+                if t in seen: back[t].append(p)
+        ok, q = set(), collections.deque()
+        for s in starts:
+            if s in seen: ok.add(s); q.append(s)
+        while q:
+            for t in back.get(q.popleft(), ()):
+                if t not in ok: ok.add(t); q.append(t)
+        return seen - ok
 
 
 def doorways(g, props, size):
