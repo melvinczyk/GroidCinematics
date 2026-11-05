@@ -39,7 +39,7 @@ public final class MemoryRealm {
     private static final UUID BUFF = UUID.fromString("5b2d7f1e-3c40-4a9b-8f6d-1e0a7c9b2d44");
     private static final int CLEAR_DELAY = 100, LIMIT_TICKS = 20 * 60 * 20;
     /** A delve's clock (it is on the HUD and warns: docs/delve/OVERHAUL.md section 1): roomy, for the Dread is what makes time count. */
-    public static final int DELVE_LIMIT_TICKS = 20 * 60 * 45;
+    public static final int DELVE_LIMIT_TICKS = 20 * 60 * 75;
     private static final Map<UUID, Run> RUNS = new HashMap<>();
 
     /** What a memory is: a boss room, or the maze with the hunter. */

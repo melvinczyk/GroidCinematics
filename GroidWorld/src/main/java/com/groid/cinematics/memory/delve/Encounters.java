@@ -129,6 +129,21 @@ public final class Encounters {
         return ok.isEmpty() ? null : ok.get(r.nextInt(ok.size()));
     }
 
+    /** As {@link #pick(List, boolean, RandomSource)}, among the variants whose body and moves {@code room} can hold; with a room of no known size, any. */
+    @Nullable
+    static Variant pick(List<String> ids, boolean hard, Arena.Space room, RandomSource r) {
+        List<String> ok = new ArrayList<>();
+        for (String id : ids) {
+            Variant v = variant(id);
+            if (v == null) continue;
+            net.minecraft.world.entity.EntityType<?> t = ForgeRegistries.ENTITY_TYPES.getValue(v.entity());
+            List<Move> moves = new ArrayList<>(v.moves());
+            for (Phase f : v.phases()) moves.addAll(f.moves());
+            if (t == null || room.clear() == 0 || Arena.fits(v.tier(), t.getWidth(), t.getHeight(), moves, room)) ok.add(id);
+        }
+        return pick(ok, hard, r);
+    }
+
     /** A mob's Groid tier (0 none), a variant type of ours by its base's. */
     static int tier(ResourceLocation entity) {
         ResourceLocation base = VariantTypes.base(entity);

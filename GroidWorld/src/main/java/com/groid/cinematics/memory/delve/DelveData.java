@@ -59,16 +59,33 @@ final class DelveData {
                 List<ResourceLocation> variants = new ArrayList<>();
                 if (x.has("variants")) for (String v : strings(x.getAsJsonArray("variants"))) variants.add(new ResourceLocation(v));
                 pieces.add(new Theme.Piece(x.get("id").getAsString(), new ResourceLocation(x.get("template").getAsString()), x.has("weight") ? x.get("weight").getAsInt() : 10,
-                        x.has("max") ? x.get("max").getAsInt() : 1, kinds, variants));
+                        x.has("max") ? x.get("max").getAsInt() : 1, kinds, variants, Arena.space(x.get("template").getAsString())));
             }
             ResourceLocation boss = o.has("boss") ? new ResourceLocation(o.get("boss").getAsString()) : null;
             if (boss != null && !ForgeRegistries.ENTITY_TYPES.containsKey(boss)) boss = null;
             if (fam.isEmpty() || elites.isEmpty() || pieces.isEmpty()) continue;
             themes.add(new Theme(o.get("id").getAsString(), o.get("name").getAsString(), pieces, o.get("start").getAsString(), o.get("guardian").getAsString(),
                     o.get("size").getAsInt(), fam, elites, boss, new ResourceLocation(o.get("seal").getAsString()), new ResourceLocation(o.get("bars").getAsString()),
-                    o.has("boss_room") ? o.get("boss_room").getAsString() : null));
+                    o.has("boss_room") ? o.get("boss_room").getAsString() : null, style(o), corridor(o)));
         }
         return themes;
+    }
+
+    /** A set's way of building floors (themes.json "flow"), or the default. */
+    static Flow.Style style(JsonObject o) {
+        if (!o.has("flow")) return Flow.Style.DEFAULT;
+        JsonObject f = o.getAsJsonObject("flow");
+        Flow.Style d = Flow.Style.DEFAULT;
+        return new Flow.Style(f.has("link_min") ? f.get("link_min").getAsInt() : d.linkMin(), f.has("link_max") ? f.get("link_max").getAsInt() : d.linkMax(),
+                f.has("branch_share") ? f.get("branch_share").getAsDouble() : d.branchShare(), f.has("branch_link") ? f.get("branch_link").getAsInt() : d.branchLink(),
+                f.has("loops") ? f.get("loops").getAsInt() : d.loops(), f.has("hall_every") ? f.get("hall_every").getAsInt() : d.hallEvery());
+    }
+
+    private static Theme.Corridor corridor(JsonObject o) {
+        if (!o.has("corridor")) return Theme.Corridor.PLAIN;
+        JsonObject c = o.getAsJsonObject("corridor");
+        return new Theme.Corridor(new ResourceLocation(c.get("wall").getAsString()), new ResourceLocation(c.get("floor").getAsString()), new ResourceLocation(c.get("post").getAsString()),
+                new ResourceLocation(c.get("light").getAsString()), new ResourceLocation(c.get("stairs").getAsString()));
     }
 
     private static List<String> strings(JsonArray a) {

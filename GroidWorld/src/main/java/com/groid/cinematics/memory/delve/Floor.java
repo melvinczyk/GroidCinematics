@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JigsawBlock;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -81,6 +82,7 @@ final class Floor {
 
     final Theme theme;
     final List<Chamber> rooms = new ArrayList<>();
+    final List<Layout.Stitch> stitches = new ArrayList<>();
     private final ServerLevel level;
     private final BlockState bars;
 
@@ -97,12 +99,83 @@ final class Floor {
      */
     /**
      * How far a floor may spread from its plot's centre: no room size is assumed (a boss arena is 105 across, halls 48 cubed), only that the whole floor stays
-     * in its plot (memory/Plots.SPACING 384, so 40 blocks between two runs' floors) and inside the Memory dimension's height (0-256, plots at y 64: 4 to 244).
+     * in its plot (memory/Plots.SPACING 768, so 48 blocks between two runs' floors: a floor is a long walk now) and inside the Memory dimension's height (0-256, plots at y 64: 4 to 244).
      */
-    static final int REACH = 172, BELOW = 60, ABOVE = 180;
+    static final int REACH = 360, BELOW = 60, ABOVE = 180;
 
     @Nullable
-    static Floor build(ServerLevel level, Theme theme, BlockPos origin, int size, boolean last, RandomSource r) {
+    static Floor build(ServerLevel level, Theme theme, BlockPos origin, Flow.Script script, boolean last, RandomSource r) {
+        Floor best = null;
+        for (int tries = 0; tries < 4; tries++) {                                                   // a floor must be walkable from end to end: docs/delve/FLOW.md
+            Floor f = place(level, theme, origin, script, last, r);
+            if (f == null) return best;
+            int lost = f.unreached();
+            if (lost == 0) return f;
+            GroidCinematics.LOG.warn("[delve] floor of {} has {} rooms that cannot be walked to; building another (try {})", theme.id(), lost, tries + 1);
+            f.clear();
+            best = null;
+        }
+        GroidCinematics.LOG.error("[delve] no floor of {} could be walked after four tries: the last is used", theme.id());
+        return place(level, theme, origin, script, last, r);
+    }
+
+    /** How many rooms a walk from the entrance through the real blocks does not come to. */
+    private int unreached() {
+        java.util.Map<BlockPos, Integer> dist = walk();
+        boolean[] seen = new boolean[rooms.size()];
+        for (BlockPos p : dist.keySet())
+            for (Chamber c : rooms) if (!seen[c.idx] && c.box().isInside(p)) seen[c.idx] = true;
+        int lost = 0;
+        for (int i = 0; i < seen.length; i++)
+            if (!seen[i]) {
+                lost++;
+                GroidCinematics.LOG.warn("[delve]   not reached: {}", rooms.get(i).piece == null ? "?" : rooms.get(i).piece.id());
+            }
+        return lost;
+    }
+
+    /**
+     * No hole may show the outside: air (or anything that can be seen through) is followed from every room's doorways and its corridors, and wherever it comes out past the floor's own
+     * boxes the cell there is walled with the set's seal. Runs after the rooms and corridors are placed, so it also closes what two rooms of different shapes leave at a joined door.
+     */
+    private void sealLeaks(BlockState seal) {
+        Set<BlockPos> seen = new HashSet<>();
+        ArrayDeque<BlockPos> q = new ArrayDeque<>();
+        for (Chamber c : rooms)
+            for (int d = 0; d < c.at.shape.conns().size(); d++) {
+                BlockPos s = c.at.door(d).above();
+                if (seen.add(s)) q.add(s);
+            }
+        for (Layout.Stitch s : stitches)
+            for (BlockPos p : s.path()) if (seen.add(p.above())) q.add(p.above());
+        int sealed = 0;
+        while (!q.isEmpty() && seen.size() < 3_000_000) {
+            BlockPos at = q.poll();
+            if (level.getBlockState(at).canOcclude()) continue;
+            for (Direction d : Direction.values()) {
+                BlockPos n = at.relative(d);
+                if (seen.contains(n)) continue;
+                if (!insideFloor(n)) {
+                    level.setBlock(n, seal, 2);
+                    sealed++;
+                    seen.add(n);
+                    continue;
+                }
+                seen.add(n);
+                q.add(n);
+            }
+        }
+        if (sealed > 0) GroidCinematics.LOG.info("[delve] {} cells walled where the floor showed the outside", sealed);
+    }
+
+    private boolean insideFloor(BlockPos p) {
+        if (inRoom(p)) return true;
+        for (Layout.Stitch s : stitches) for (BoundingBox b : s.boxes()) if (b.isInside(p)) return true;
+        return false;
+    }
+
+    @Nullable
+    private static Floor place(ServerLevel level, Theme theme, BlockPos origin, Flow.Script script, boolean last, RandomSource r) {
         Floor f = new Floor(level, theme);
         Map<String, List<StructureTemplate>> tmpl = new HashMap<>();
         Map<String, Layout.Shape> shapes = new HashMap<>();
@@ -121,7 +194,8 @@ final class Floor {
                 fin.add(parse(j.nbt() == null ? "minecraft:air" : j.nbt().getString("final_state")));
             }
             tmpl.put(p.id(), variants(level, p, t));
-            shapes.put(p.id(), new Layout.Shape(p.id(), t.getSize(), conns, p.weight(), p.max(), p.kinds().equals(java.util.List.of(RoomKind.PASSAGE))));
+            shapes.put(p.id(), new Layout.Shape(p.id(), t.getSize(), conns, p.weight(), p.max(), p.kinds().equals(java.util.List.of(RoomKind.PASSAGE)),
+                    p.kinds().isEmpty() ? Set.of() : java.util.EnumSet.copyOf(p.kinds()), p.space().clear()));
             finals.put(p.id(), fin);
         }
         String end = last && theme.bossRoom() != null && shapes.containsKey(theme.bossRoom()) ? theme.bossRoom() : theme.guardian();
@@ -131,8 +205,9 @@ final class Floor {
         for (Theme.Piece p : theme.pieces())
             if (shapes.containsKey(p.id()) && !p.id().equals(theme.start()) && !p.id().equals(theme.guardian()) && !p.id().equals(theme.bossRoom())) pool.add(shapes.get(p.id()));
         BoundingBox bounds = new BoundingBox(origin.getX() - REACH, origin.getY() - BELOW, origin.getZ() - REACH, origin.getX() + REACH, origin.getY() + ABOVE, origin.getZ() + REACH);
-        Layout l = Layout.grow(start, guardian, pool, size, origin, bounds, r);
+        Layout l = Layout.flow(start, guardian, pool, script, origin, bounds, r);
         if (l == null) return null;
+        f.stitches.addAll(l.stitches);
         for (int i = 0; i < l.rooms.size(); i++) {
             Layout.Placed p = l.rooms.get(i);
             f.rooms.add(new Chamber(i, p, theme.piece(p.shape.id())));
@@ -156,12 +231,75 @@ final class Floor {
                 if (c.at.link[d] < 0) for (BlockPos q : open) level.setBlock(q, seal, 2);
             }
         }
+        f.stitch();
+        f.sealLeaks(seal);
         for (Chamber c : f.rooms) {
             f.survey(c);
             if (c.low.isEmpty()) GroidCinematics.LOG.warn("[delve] room {} ({}) has nowhere to stand", c.idx, c.piece == null ? "?" : c.piece.id());
         }
         f.checkDoors();
         return f;
+    }
+
+    /**
+     * The corridors that close loops (docs/delve/FLOW.md), cut in the set's own stone: five wide and four high, a post each side every seventh cell with a light hung
+     * between, a flight where the height changes. They never touch a room's own blocks: the room's doorway is the way in.
+     */
+    private void stitch() {
+        Theme.Corridor k = theme.corridor();
+        BlockState wall = state(k.wall()), floorB = state(k.floor()), post = state(k.post()), light = state(k.light()), step = state(k.stairs());
+        for (Layout.Stitch s : stitches) {
+            List<BlockPos> path = s.path();
+            int W = Layout.STITCH_WALL, H = Layout.STITCH_HALF, H2 = Layout.STITCH_HEAD;
+            for (BlockPos c : path)                                                                 // the shell first, so one run's walkway is not walled up by the next
+                for (int a = -W; a <= W; a++)
+                    for (int b = -W; b <= W; b++)
+                        for (int y = -1; y <= H2 + 1; y++) {
+                            BlockPos q = c.offset(a, y, b);
+                            if (!inRoom(q)) level.setBlock(q, wall, 2);
+                        }
+            for (int i = 0; i < path.size(); i++) {
+                BlockPos c = path.get(i);
+                for (int a = -H; a <= H; a++)
+                    for (int b = -H; b <= H; b++) {
+                        BlockPos q = c.offset(a, 0, b);
+                        if (inRoom(q)) continue;
+                        level.setBlock(q, floorB, 2);
+                        for (int y = 1; y <= H2; y++) level.setBlock(q.above(y), Blocks.AIR.defaultBlockState(), 2);
+                    }
+            }
+            for (int i = 1; i < path.size(); i++) {                                                 // the steps: on the higher cell, facing up the flight
+                BlockPos a = path.get(i - 1), b = path.get(i);
+                if (a.getY() == b.getY()) continue;
+                BlockPos hi = a.getY() > b.getY() ? a : b, lo = a.getY() > b.getY() ? b : a;
+                Direction up = Direction.getNearest(hi.getX() - lo.getX(), 0, hi.getZ() - lo.getZ());
+                Direction across = up.getClockWise();
+                BlockState st = step.hasProperty(net.minecraft.world.level.block.StairBlock.FACING) ? step.setValue(net.minecraft.world.level.block.StairBlock.FACING, up) : step;
+                for (int w = -H; w <= H; w++) {
+                    BlockPos q = hi.relative(across, w);
+                    if (!inRoom(q)) level.setBlock(q, st, 2);
+                }
+            }
+            for (int i = 3; i < path.size() - 2; i += 7) {
+                BlockPos c = path.get(i);
+                Direction go = Direction.getNearest(path.get(i + 1).getX() - c.getX(), 0, path.get(i + 1).getZ() - c.getZ());
+                if (path.get(i + 1).getY() != c.getY() || path.get(i - 1).getY() != c.getY() || go.getAxis().isVertical()) continue;
+                Direction across = go.getClockWise();
+                for (int side : new int[]{-H, H})
+                    for (int y = 1; y <= H2; y++) if (!inRoom(c.relative(across, side).above(y))) level.setBlock(c.relative(across, side).above(y), post, 2);
+                if (!inRoom(c.above(H2))) level.setBlock(c.above(H2), light.hasProperty(net.minecraft.world.level.block.LanternBlock.HANGING) ? light.setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true) : light, 2);
+            }
+        }
+    }
+
+    private boolean inRoom(BlockPos q) {
+        for (Chamber c : rooms) if (c.at.box.isInside(q)) return true;
+        return false;
+    }
+
+    private static BlockState state(ResourceLocation id) {
+        Block b = ForgeRegistries.BLOCKS.getValue(id);
+        return (b == null || b == Blocks.AIR ? Blocks.STONE_BRICKS : b).defaultBlockState();
     }
 
     /** Dev: one room of the set alone at {@code origin}, unrotated, every doorway open; {@code id#n} places its variant n (0 is the room's own template). */
@@ -327,7 +465,8 @@ final class Floor {
         }
         int minY = Integer.MAX_VALUE;
         for (BlockPos p : seen) minY = Math.min(minY, p.getY());
-        double cx = (b.minX() + b.maxX()) / 2.0, cz = (b.minZ() + b.maxZ()) / 2.0, best = Double.MAX_VALUE;
+        double cx = (b.minX() + b.maxX()) / 2.0, cz = (b.minZ() + b.maxZ()) / 2.0, best = Double.MAX_VALUE, anyBest = Double.MAX_VALUE;
+        BlockPos anyCell = null;
         for (BlockPos p : seen) {
             boolean nearDoor = false;
             for (int d = 0; d < c.at.shape.conns().size(); d++) {
@@ -338,13 +477,28 @@ final class Floor {
             }
             if (!nearDoor) (p.getY() >= minY + 4 ? c.high : c.low).add(p);
             double dist = (p.getX() - cx) * (p.getX() - cx) + (p.getZ() - cz) * (p.getZ() - cz) + (p.getY() - minY) * 6.0;
-            if (dist < best) {
+            if (dist < best && openGround(p)) {                                                 // a player set down here stands in the open, never in a pot or a prop
                 best = dist;
                 c.center = p;
             }
+            if (dist < anyBest) {
+                anyBest = dist;
+                anyCell = p;
+            }
         }
+        if (c.center == null) c.center = anyCell;
         if (c.center == null) c.center = BlockPos.containing((b.minX() + b.maxX()) / 2.0, b.minY() + 1, (b.minZ() + b.maxZ()) / 2.0);
         if (c.low.isEmpty()) c.low.addAll(c.high);
+    }
+
+    /** Empty air at feet and head on a cell and the eight round it: nothing there, not even what has no collision. */
+    private boolean openGround(BlockPos p) {
+        for (int a = -1; a <= 1; a++)
+            for (int b = -1; b <= 1; b++) {
+                BlockPos q = p.offset(a, 0, b);
+                if (!level.getBlockState(q).isAir() || !level.getBlockState(q.above()).isAir() || !stand(q)) return false;
+            }
+        return true;
     }
 
     private boolean solid(BlockPos p) {
@@ -365,22 +519,164 @@ final class Floor {
         return null;
     }
 
-    /** Bars every doorway of {@code c} (the start room's main doorway stays barred until the floor is cleared). */
+    /**
+     * Where a big foe of {@code type} is brought into {@code c}: the middle of the room's measured open floor, or the cell nearest it its body fits at; {@code fallback} when
+     * the room was never measured.
+     */
+    BlockPos arenaSpot(Chamber c, BlockPos fallback, ResourceLocation type) {
+        Arena.Space sp = c.piece == null ? Arena.Space.UNKNOWN : c.piece.space();
+        if (sp.clear() == 0) return fallback;
+        BlockPos mid = c.at.origin.offset(StructureTemplate.transform(sp.spot(), Mirror.NONE, c.at.rot, BlockPos.ZERO));
+        net.minecraft.world.entity.EntityType<?> t = ForgeRegistries.ENTITY_TYPES.getValue(type);
+        for (int ring = 0; ring <= sp.clear() / 2; ring++)
+            for (int a = -ring; a <= ring; a++)
+                for (int b = -ring; b <= ring; b++) {
+                    if (Math.max(Math.abs(a), Math.abs(b)) != ring) continue;
+                    BlockPos q = mid.offset(a, 0, b);
+                    if (!stand(q)) continue;
+                    if (t == null || level.noCollision(t.getAABB(q.getX() + 0.5, q.getY(), q.getZ() + 0.5))) return q;
+                }
+        GroidCinematics.LOG.warn("[delve] no room for {} at the middle of {}: it comes in where it can", type, c.piece.id());
+        return fallback;
+    }
+
+    /**
+     * Dev (docs/delve/FLOW.md): walks the floor as a player does, through the real blocks from the entrance (a step or a jump of one up, any drop to 12 down, ladders), and
+     * says what it found: how far each room is on foot, the distance from the entrance to the end room and between fights, rooms that cannot be reached, and a plan.
+     */
+    String flowReport(int floorNo) {
+        java.util.Map<BlockPos, Integer> dist = walk();
+        StringBuilder s = new StringBuilder();
+        return report(floorNo, dist, s);
+    }
+
+    /** The floor walked from the entrance through its real blocks: a step or a jump of one up, any drop to 12, ladders and water. Every cell come to, and how far. */
+    private java.util.Map<BlockPos, Integer> walk() {
+        java.util.Map<BlockPos, Integer> dist = new HashMap<>();
+        ArrayDeque<BlockPos> q = new ArrayDeque<>();
+        Chamber start = rooms.get(0);
+        dist.put(start.center, 0);
+        q.add(start.center);
+        while (!q.isEmpty() && dist.size() < 1_500_000) {
+            BlockPos at = q.poll();
+            int d0 = dist.get(at);
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockPos n = at.relative(d);
+                BlockPos to = null;
+                if (stand(n)) to = n;
+                else if (!solid(at.above(2)) && stand(n.above())) to = n.above();
+                else if (!solid(n) && !solid(n.above()))
+                    for (int dy = 1; dy <= 12 && to == null; dy++) {
+                        if (stand(n.below(dy))) to = n.below(dy);
+                        else if (solid(n.below(dy))) break;
+                    }
+                if (to != null && !dist.containsKey(to)) {
+                    dist.put(to, d0 + 1);
+                    q.add(to);
+                }
+            }
+            if (level.getBlockState(at).is(BlockTags.CLIMBABLE) || level.getBlockState(at.above()).is(BlockTags.CLIMBABLE) || level.getBlockState(at.below()).is(BlockTags.CLIMBABLE) || !level.getFluidState(at).isEmpty())
+                for (BlockPos n : new BlockPos[]{at.above(), at.below()})
+                    if (!solid(n) && !dist.containsKey(n)) {
+                        dist.put(n, d0 + 1);
+                        q.add(n);
+                    }
+        }
+        return dist;
+    }
+
+    private String report(int floorNo, java.util.Map<BlockPos, Integer> dist, StringBuilder s) {
+        int[] nearest = new int[rooms.size()];
+        java.util.Arrays.fill(nearest, -1);
+        for (java.util.Map.Entry<BlockPos, Integer> e : dist.entrySet())
+            for (Chamber c : rooms)
+                if (c.box().isInside(e.getKey()) && (nearest[c.idx] < 0 || e.getValue() < nearest[c.idx])) nearest[c.idx] = e.getValue();
+        List<Chamber> way = new ArrayList<>();
+        for (Chamber c : rooms) if (c.at.order >= 0) way.add(c);
+        way.sort(java.util.Comparator.comparingInt(c -> c.at.order));
+        int fightsRunning = 0, worstRun = 0, lastFight = -1, leastGap = Integer.MAX_VALUE, fights = 0, passages = 0, side = 0, unreached = 0;
+        s.append("floor ").append(floorNo + 1).append(" of ").append(theme.id()).append(": ").append(rooms.size()).append(" rooms, ").append(stitches.size()).append(" loops\n");
+        for (Chamber c : way) {
+            s.append(String.format("  way %2d %-10s %-34s %dx%dx%d clear %d head %d doors %d, %s blocks walked%s%n", c.at.order, c.kind, c.piece == null ? "?" : c.piece.id(), c.box().getXSpan(), c.box().getYSpan(), c.box().getZSpan(),
+                    c.piece == null ? 0 : c.piece.space().clear(), c.piece == null ? 0 : c.piece.space().head(), c.at.link.length, nearest[c.idx] < 0 ? "UNREACHED" : "" + nearest[c.idx], c.foe == null ? "" : " foe " + c.foe));
+            if (c.kind.fights) {
+                fights++;
+                fightsRunning++;
+                worstRun = Math.max(worstRun, fightsRunning);
+                if (lastFight >= 0 && nearest[c.idx] >= 0) leastGap = Math.min(leastGap, nearest[c.idx] - lastFight);
+                if (nearest[c.idx] >= 0) lastFight = nearest[c.idx];
+            } else if (c.kind != RoomKind.PASSAGE) fightsRunning = 0;
+            if (c.kind == RoomKind.PASSAGE) passages++;
+        }
+        for (Chamber c : rooms)
+            if (c.at.order < 0) {
+                side++;
+                if (c.kind == RoomKind.PASSAGE) passages++;
+                if (c.kind.fights) fights++;
+                s.append(String.format("  side   %-10s %-34s %dx%dx%d clear %d head %d, %s blocks walked%s%n", c.kind, c.piece == null ? "?" : c.piece.id(), c.box().getXSpan(), c.box().getYSpan(), c.box().getZSpan(),
+                        c.piece == null ? 0 : c.piece.space().clear(), c.piece == null ? 0 : c.piece.space().head(), nearest[c.idx] < 0 ? "UNREACHED" : "" + nearest[c.idx], c.foe == null ? "" : " foe " + c.foe));
+            }
+        for (int n : nearest) if (n < 0) unreached++;
+        int joins = 0, jumps = 0;                                                                   // each joined door, as a player crosses it: the floor either side
+        for (Chamber c : rooms)
+            for (int d = 0; d < c.at.link.length; d++) {
+                if (c.at.link[d] < 0 || c.at.facing(d).getAxis().isVertical()) continue;
+                joins++;
+                BlockPos door = c.at.door(d);
+                BlockPos inner = door.relative(c.at.facing(d).getOpposite());
+                int top = inner.getY() + 3;
+                while (top > inner.getY() - 6 && !solid(new BlockPos(inner.getX(), top, inner.getZ()))) top--;
+                BlockPos under = new BlockPos(inner.getX(), top, inner.getZ());
+                if (top - door.getY() >= 1 && level.getBlockState(under).getCollisionShape(level, under).max(Direction.Axis.Y) >= 1 || top - door.getY() <= -1) {
+                    jumps++;
+                    s.append(String.format("  DOOR STEP %+d into %s at %s%n", top - door.getY(), c.piece == null ? "?" : c.piece.id(), door));
+                }
+            }
+        s.append(String.format("  doors joined %d, with a step at the door %d%n", joins, jumps));
+        s.append(String.format("  walk to the end room %d blocks; %d fights of %d rooms (%d connectors, %d off the way); most fights running %d; least walk between fights on the way %d; unreached rooms %d; %d cells walked%n",
+                nearest[1], fights, rooms.size(), passages, side, worstRun, leastGap == Integer.MAX_VALUE ? -1 : leastGap, unreached, dist.size()));
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (Chamber c : rooms) {
+            minX = Math.min(minX, c.box().minX());
+            minZ = Math.min(minZ, c.box().minZ());
+            maxX = Math.max(maxX, c.box().maxX());
+            maxZ = Math.max(maxZ, c.box().maxZ());
+        }
+        int cell = 4, w = (maxX - minX) / cell + 1, h = (maxZ - minZ) / cell + 1;
+        char[][] map = new char[h][w];
+        for (char[] row : map) java.util.Arrays.fill(row, ' ');
+        for (BlockPos p : dist.keySet()) if (p.getX() >= minX && p.getX() <= maxX && p.getZ() >= minZ && p.getZ() <= maxZ) map[(p.getZ() - minZ) / cell][(p.getX() - minX) / cell] = '.';
+        for (Chamber c : rooms) {
+            char m = c.idx == 0 ? 'S' : c.idx == 1 ? 'E' : c.kind == RoomKind.MINIBOSS ? 'M' : c.kind == RoomKind.NEMESIS ? 'N' : c.kind == RoomKind.PASSAGE ? '+' : c.kind == RoomKind.HALL ? 'H' : c.kind.fights ? 'f' : 'q';
+            map[(c.box().minZ() + c.box().maxZ()) / 2 / cell - minZ / cell < 0 ? 0 : Math.min(h - 1, ((c.box().minZ() + c.box().maxZ()) / 2 - minZ) / cell)][Math.min(w - 1, ((c.box().minX() + c.box().maxX()) / 2 - minX) / cell)] = m;
+        }
+        for (char[] row : map) s.append("  ").append(row).append('\n');
+        String out = s.toString();
+        GroidCinematics.LOG.info("[delve-flow] {}", out);
+        try {
+            java.nio.file.Files.writeString(java.nio.file.Path.of("delve_flow_" + theme.id() + "_" + floorNo + ".txt"), out);
+        } catch (java.io.IOException e) {
+            GroidCinematics.LOG.warn("[delve-flow] could not write the report", e);
+        }
+        return out;
+    }
+
+    /** Bars every doorway of {@code c} (the way to the end room stays barred until enough of the floor is cleared). */
     void lock(Chamber c) {
         for (int d = 0; d < c.openings.size(); d++) if (c.at.link[d] >= 0) bar(c, d, true);
     }
 
     void unlock(Chamber c) {
-        for (int d = 0; d < c.openings.size(); d++) if (c.at.link[d] >= 0 && !(c.idx == 0 && c.at.link[d] == 1 && !gateOpen)) bar(c, d, false);
+        for (int d = 0; d < c.openings.size(); d++) if (c.at.link[d] >= 0 && !(c.at.link[d] == 1 && !gateOpen)) bar(c, d, false);
     }
 
     private boolean gateOpen;
 
-    /** The start room's way to the guardian: barred until every fight room is cleared. */
+    /** The way into the end room, on the room before it: barred until the quota of fights is cleared. */
     void gate(boolean open) {
         gateOpen = open;
-        Chamber s = rooms.get(0);
-        for (int d = 0; d < s.openings.size(); d++) if (s.at.link[d] == 1) bar(s, d, !open);
+        for (Chamber s : rooms)
+            for (int d = 0; d < s.openings.size(); d++) if (s.at.link[d] == 1) bar(s, d, !open);
     }
 
     private void bar(Chamber c, int d, boolean shut) {
@@ -416,5 +712,13 @@ final class Floor {
             AABB box = AABB.of(b).inflate(2);
             for (Entity e : level.getEntities((Entity) null, box, x -> !(x instanceof Player))) e.discard();
         }
+        for (Layout.Stitch s : stitches)
+            for (BoundingBox b : s.boxes())
+                for (int x = b.minX(); x <= b.maxX(); x++)
+                    for (int z = b.minZ(); z <= b.maxZ(); z++)
+                        for (int y = b.minY(); y <= b.maxY(); y++) {
+                            q.set(x, y, z);
+                            if (!level.getBlockState(q).isAir()) level.setBlock(q, air, 2 | 16);
+                        }
     }
 }

@@ -7,7 +7,11 @@ public enum RoomKind {
     /** A set's miniboss arena (docs/delve/ENCOUNTERS.md): one named foe of the set's roster with its own moves, sometimes with aid. */
     MINIBOSS("Miniboss", true),
     /** A connector between rooms (a corridor, a stair, a tunnel): walked through, never fought in, not counted in a floor's size. */
-    PASSAGE("Passage", false);
+    PASSAGE("Passage", false),
+    /** A landmark of the walk (docs/delve/FLOW.md): a great hall, a court, a cavern. Nothing waits in it. */
+    HALL("Hall", false),
+    /** A room to look round in: nothing waits there, sometimes a small find. */
+    EXPLORE("Quiet room", false);
 
     public final String label;
     public final boolean fights;

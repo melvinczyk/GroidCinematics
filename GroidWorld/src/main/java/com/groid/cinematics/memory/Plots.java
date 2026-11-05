@@ -12,7 +12,7 @@ import java.util.UUID;
  */
 final class Plots {
     /** 384 apart: a delve floor may spread delve/Floor.REACH (172) each way from its plot's centre, so 40 blocks of void lie between two runs' floors. */
-    static final int SPACING = 384, SIDE = 8, Y = 64;
+    static final int SPACING = 768, SIDE = 8, Y = 64;
     private static final Set<Integer> USED = new HashSet<>();
 
     private Plots() {}

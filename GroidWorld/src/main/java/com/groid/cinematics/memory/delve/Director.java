@@ -89,7 +89,7 @@ final class Director {
      */
     List<List<Spawn>> purge(Theme t, int depth, boolean elite, boolean guardian, boolean unquiet, double scale, RandomSource r) {
         squad = squad(depth, r);
-        double budget = budget(depth, unquiet) * scale * 1.15 * budgetMult * (1 + dread) * (squad == Squad.SWARM ? 1.2 : 1);                                  // waves overlap: a little more in all than one wave held
+        double budget = budget(depth, unquiet) * scale * 1.15 * budgetMult * (1 + dread) * (squad == Squad.SWARM ? 1.2 : 1) * ("SMALL".equals(room) ? 0.65 : 1);                                  // waves overlap: a little more in all than one wave held
         named = null;
         List<Spawn> escorts = r.nextInt(10) < 6 ? authored(t, depth, elite || guardian ? budget * 0.55 : budget, elite, r) : null;
         if (escorts == null) escorts = fresh(t, depth, elite || guardian ? budget * 0.55 : budget, r);

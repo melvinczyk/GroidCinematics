@@ -158,6 +158,82 @@ final class MemoryShots {
         AutoShot.wait(20);
     }
 
+    /**
+     * The floors of a set, walked (docs/delve/FLOW.md; {@code -Pautoshot=delveflow -Pdelvetheme=<set>}): each floor's report ({@code delve_flow_<set>_<floor>.txt}), and a frame
+     * of every room that is not a connector, plus a few connectors ({@code flow_<floor>_<room>.png}). Nothing wakes while the camera goes round; then the last floor's boss is
+     * met in its arena.
+     */
+    static void planDelveFlow() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            p.getInventory().clearContent();
+            p.getAbilities().mayfly = true;
+            p.getAbilities().flying = true;
+            p.onUpdateAbilities();
+            flag = false;
+            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(260);
+        for (int floor = 0; floor < 3; floor++) {
+            final int fl = floor;
+            AutoShot.step((mc, p) -> {
+                var d = MemoryRealm.delve(p);
+                check("the delve began", d != null);
+                if (d != null) server(p, () -> {
+                    d.devSightsee = true;
+                    d.devFlowReport();
+                });
+                return true;
+            });
+            AutoShot.wait(60);
+            for (int room = 0; room < 34; room++) {
+                final int r = room;
+                AutoShot.step((mc, p) -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d == null || r >= d.devRooms()) return true;
+                    server(p, () -> GroidCinematics.LOG.info("[delve-flow] floor {} room {}", fl + 1, d.devGoto(p, r)));
+                    return true;
+                });
+                AutoShot.wait(50);
+                AutoShot.step((mc, p) -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d == null || r >= d.devRooms()) return true;
+                    net.minecraft.client.Screenshot.grab(mc.gameDirectory, String.format("flow_%d_%02d.png", fl, r), mc.getMainRenderTarget(), c -> {});
+                    return true;
+                });
+                AutoShot.wait(4);
+            }
+            if (floor < 2) {
+                AutoShot.step((mc, p) -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d != null) server(p, () -> d.devDescend(p));
+                    return true;
+                });
+                AutoShot.wait(260);
+            }
+        }
+        AutoShot.step((mc, p) -> {
+            var d = MemoryRealm.delve(p);
+            if (d != null) server(p, () -> {
+                d.devSightsee = false;
+                p.getInventory().setItem(0, new ItemStack(Items.NETHERITE_SWORD));
+                d.bossNow(p);
+            });
+            return true;
+        });
+        for (int i = 0; i < 4; i++) {
+            final int n = i;
+            AutoShot.wait(i == 0 ? 120 : 80);
+            AutoShot.step((mc, p) -> {
+                var d = MemoryRealm.delve(p);
+                GroidCinematics.LOG.info("[delve-flow] boss {} at {} {}", n, p.blockPosition(), d == null ? "-" : d.describe());
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, String.format("flow_boss_%d.png", n), mc.getMainRenderTarget(), c -> {});
+                return true;
+            });
+        }
+    }
+
     static void planDelve() {
         AutoShot.step((mc, p) -> {
             CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);

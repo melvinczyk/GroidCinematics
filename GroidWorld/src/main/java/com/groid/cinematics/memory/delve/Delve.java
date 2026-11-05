@@ -819,7 +819,7 @@ public final class Delve {
     /** Builds floor {@code floorNo} along {@link #route} and puts {@code p} in its entrance. */
     private void descend(ServerPlayer p) {
         floorAge = 0;
-        dreadDue = (Pact.has(pact, 7) ? 5 : 10) * 1200;
+        dreadDue = (Pact.has(pact, 7) ? 8 : 15) * 1200;                                             // a floor is a long walk (docs/delve/FLOW.md)
         huntersOwed = 0;
         director.dread = 0;
         endEvents();
@@ -827,7 +827,8 @@ public final class Delve {
         clearLabels();
         if (floor != null) floor.clear();
         int size = theme.rooms() + route.extra() + floorNo;
-        floor = Floor.build(level, theme, o, size, floorNo == Plan.FLOORS - 1, rnd);
+        boolean sureNemesis = facet == Facet.HAUNTED || Pact.has(pact, 10) || build.oath != null && build.oath.nemesis();
+        floor = Floor.build(level, theme, o, Flow.script(theme.flow(), size, floorNo, floorNo > 0 || rnd.nextBoolean(), floorNo > 0 && (sureNemesis || rnd.nextInt(2) == 0), rnd), floorNo == Plan.FLOORS - 1, rnd);
         if (floor == null) throw new IllegalStateException("the floor could not be laid out");
         plan();
         clearedHere = 0;
@@ -875,7 +876,9 @@ public final class Delve {
         boolean nemesisFoe = !Encounters.roster(theme.id()).nemeses().isEmpty() || trial() != null;
         Plan.Mods mods = new Plan.Mods(facet == Facet.WARLIKE ? 1 : 0, facet == Facet.MERCANTILE, facet == Facet.HALLOWED, facet == Facet.RELIQUARY,
                 facet == Facet.RELIQUARY || build.oath != null && build.oath.relics(), facet == Facet.MERCANTILE, !nemesisFoe ? 0 : sure ? 2 : 1);
-        List<Plan.Part> parts = Plan.assign(floorNo, allowed, dead, dist, route, mods, rnd);
+        int[] spine = new int[n];
+        for (Floor.Chamber c : floor.rooms) spine[c.idx] = c.at.order;
+        List<Plan.Part> parts = Plan.assign(floorNo, allowed, dead, dist, spine, route, mods, rnd);
         boolean trial = false;
         for (Floor.Chamber c : floor.rooms) {
             Plan.Part part = parts.get(c.idx);
@@ -914,6 +917,20 @@ public final class Delve {
         return null;
     }
 
+    /** As {@link #trial()}, one this room can hold (docs/delve/FLOW.md): the orb's own list has bodies far too big for any room, and it never squeezes one in. */
+    @Nullable
+    private MemoryData.Trial trial(Floor.Chamber c) {
+        Arena.Space room = c.piece == null ? Arena.Space.UNKNOWN : c.piece.space();
+        for (int i = 0; i < 16; i++) {
+            MemoryData.Trial t = trial();
+            if (t == null) return null;
+            EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(t.boss());
+            if (type == null || room.clear() == 0 || Arena.fits(Encounters.Tier.BOSS, type.getWidth(), type.getHeight(), List.of(), room)) return t;
+        }
+        GroidCinematics.LOG.warn("[delve] no trial boss of {} fits {} (clear {}, head {})", tier.id, c.piece == null ? "?" : c.piece.id(), room.clear(), room.head());
+        return null;
+    }
+
     private void foes() {
         Set<String> used = new HashSet<>();
         for (Floor.Chamber c : floor.rooms) assignFoe(c, used);
@@ -933,9 +950,12 @@ public final class Delve {
             if (pool == null) return;
             List<String> fresh = new ArrayList<>(pool);
             fresh.removeAll(used);                                                                  // two big rooms of a floor never hold the same foe
-            Encounters.Variant v = Encounters.pick(fresh.isEmpty() ? pool : fresh, hard(), rnd);
+            Arena.Space room = c.piece == null ? Arena.Space.UNKNOWN : c.piece.space();
+            Encounters.Variant v = Encounters.pick(fresh, hard(), room, rnd);                       // only a foe this room was measured to hold (docs/delve/FLOW.md)
+            if (v == null && fresh.size() < pool.size()) v = Encounters.pick(pool, hard(), room, rnd);
             c.foe = v == null ? null : v.id();
             if (v != null) used.add(v.id());
+            if (v == null && !pool.isEmpty()) GroidCinematics.LOG.warn("[delve] {}: no {} of {} fits {} (clear {}, head {})", theme.id(), c.kind, pool, c.piece == null ? "?" : c.piece.id(), room.clear(), room.head());
             if (c.kind == RoomKind.MINIBOSS && v == null) {
                 c.kind = RoomKind.ELITE;
                 c.goal = Goal.PURGE;
@@ -970,6 +990,7 @@ public final class Delve {
         dread(p);
         Floor.Chamber here = floor.at(p.blockPosition());
         if (here != null) last = here;
+        if (devSightsee) return null;                                                              // dev: looking round a floor, nothing wakes
         Floor.Chamber bent = fighting != null ? fighting : here;
         if (age % 20 == 0 && bent != null && bent.mutator == Mutator.LOW_GRAVITY) {
             p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 0, false, false));
@@ -1076,8 +1097,20 @@ public final class Delve {
             case EVENT -> event(p, c);
             case RELIQUARY -> relicPick(p, () -> c.cleared = true);
             case NEMESIS -> shrine(p, c);
+            case EXPLORE, HALL -> quietRoom(p, c);
             default -> c.cleared = true;
         }
+    }
+
+    /** A room with nothing waiting in it (docs/delve/FLOW.md): one in three holds a small find, for whoever looks round. */
+    private void quietRoom(ServerPlayer p, Floor.Chamber c) {
+        c.cleared = true;
+        if (rnd.nextInt(3) != 0 || c.low.isEmpty()) return;
+        int g = ++groups, pay = 4 + depth() / 2;
+        ped(g, spots(c, 1, p.blockPosition()).get(0), Component.literal("Left behind\n" + pay + " Fragments").withStyle(net.minecraft.ChatFormatting.YELLOW), DelveItems.fragment(5), () -> {
+            award(pay, Vec3.atCenterOf(c.center));
+            return true;
+        });
     }
 
     private void ambush(ServerPlayer p, Floor.Chamber c) {
@@ -1136,7 +1169,7 @@ public final class Delve {
      */
     private void foeIn(ServerPlayer p, Floor.Chamber c, double strength, double escort) {
         Encounters.Variant v = c.foe == null ? null : Encounters.variant(c.foe);
-        Mob m = v == null ? null : Spawner.foe(level, spots(c, 1, p.blockPosition()).get(0), v.entity(), p, director.mobLevel(depth()));
+        Mob m = v == null ? null : Spawner.foe(level, floor.arenaSpot(c, spots(c, 1, p.blockPosition()).get(0), v.entity()), v.entity(), p, director.mobLevel(depth()));
         if (m == null) {                                                                            // its mod is gone: a plain fight in its place
             GroidCinematics.LOG.warn("[delve] {} could not be made; {} is an elite fight", c.foe, c.piece == null ? "?" : c.piece.id());
             c.foe = null;
@@ -1166,7 +1199,7 @@ public final class Delve {
             foeIn(p, c, 0.75, 0);
             return;
         }
-        MemoryData.Trial trial = trial();
+        MemoryData.Trial trial = trial(c);
         UUID id = trial == null ? null : MemoryRealm.spawn(level, c.center, new MemoryData.Trial(trial.boss(), Math.max(1, trial.health() * 0.5), trial.damage()), unquiet);
         Entity e = id == null ? null : level.getEntity(id);
         if (!(e instanceof Mob m)) {
@@ -1227,7 +1260,7 @@ public final class Delve {
             }
         } else if (c.foe != null && Encounters.variant(c.foe) != null) {                           // the set's own boss, with its kit (docs/delve/ENCOUNTERS.md)
             Encounters.Variant v = Encounters.variant(c.foe);
-            Mob m = Spawner.foe(level, spots(c, 1, p.blockPosition()).get(0), v.entity(), p, director.mobLevel(depth()));
+            Mob m = Spawner.foe(level, floor.arenaSpot(c, spots(c, 1, p.blockPosition()).get(0), v.entity()), v.entity(), p, director.mobLevel(depth()));
             if (m != null) {
                 boss = m.getUUID();
                 state = State.BOSS;
@@ -1253,7 +1286,7 @@ public final class Delve {
             }
         }
         if (id == null) {
-            MemoryData.Trial trial = trial();
+            MemoryData.Trial trial = trial(c);
             id = trial == null ? null : MemoryRealm.spawn(level, c.center, trial, unquiet);
         }
         if (id == null) {
@@ -1457,8 +1490,8 @@ public final class Delve {
         if (fightRooms()[1] < quota()) return;
         gateOpen = true;
         floor.gate(true);
-        level.playSound(null, floor.rooms.get(0).center, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 0.5f, 1.2f);
-        say(p, "Enough is quiet. The way to the " + (floor.rooms.get(1).kind == RoomKind.BOSS ? "end" : "guardian") + " opens at the entrance. The other rooms are yours to take or leave.");
+        level.playSound(null, p.blockPosition(), SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 0.5f, 1.2f);
+        say(p, "Enough is quiet. The way to the " + (floor.rooms.get(1).kind == RoomKind.BOSS ? "end" : "guardian") + " stands open. The other rooms are yours to take or leave.");
     }
 
     /** After the guardian's boon: the ways down, on pedestals in its room. */
@@ -1929,7 +1962,7 @@ public final class Delve {
             int to = c.at.link[d];
             if (to < 0) continue;
             Floor.Chamber t = floor.rooms.get(to);
-            if (t.kind == RoomKind.START || t.kind == RoomKind.PASSAGE) continue;
+            if (t.kind == RoomKind.START || t.kind == RoomKind.PASSAGE || t.kind == RoomKind.HALL || t.kind == RoomKind.EXPLORE) continue;
             BlockPos at = floor.sign(c, t);
             if (at == null) continue;
             MutableComponent text = Component.literal(t.kind.label).withStyle(t.kind.fights ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.AQUA);
@@ -2186,6 +2219,36 @@ public final class Delve {
     }
 
     /** Dev: onto pedestal {@code i}. */
+    /** Dev (docs/delve/FLOW.md): nothing in the floor wakes while the camera goes round it. */
+    public boolean devSightsee;
+
+    /** Dev: the placed floor, walked from the entrance through its real blocks and written up; the report also goes to {@code delve_flow_<set>_<floor>.txt}. */
+    public String devFlowReport() {
+        floor.gate(true);
+        String out = floor.flowReport(floorNo);
+        floor.gate(false);
+        return out;
+    }
+
+    /** Dev: the player stood in room {@code i}, looking across it. Returns what it is. */
+    public String devGoto(ServerPlayer p, int i) {
+        Floor.Chamber c = floor.rooms.get(i);
+        BlockPos at = c.center;
+        p.teleportTo(level, at.getX() + 0.5, at.getY() + 1.5, at.getZ() + 0.5, rnd.nextFloat() * 360f, 10f);
+        return c.idx + " " + c.kind + " " + (c.piece == null ? "?" : c.piece.id()) + (c.foe == null ? "" : " foe " + c.foe);
+    }
+
+    public int devRooms() {
+        return floor.rooms.size();
+    }
+
+    /** Dev: on to the next floor, by the plain way. */
+    public void devDescend(ServerPlayer p) {
+        floorNo++;
+        route = Plan.FIRST;
+        descend(p);
+    }
+
     public void devPedestal(ServerPlayer p, int i) {
         if (i < peds.size()) go(p, peds.get(i).pos());
     }

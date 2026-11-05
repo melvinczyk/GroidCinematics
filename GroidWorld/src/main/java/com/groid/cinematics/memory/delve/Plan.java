@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * What the rooms of a floor are for, and the routes offered when it is cleared (docs/proposals/MEMORY_DUNGEONS.md §13). A floor has its entrance and guardian,
- * one shrine and one rest (in rooms that allow them, dead ends first), sometimes an altar and a treasure room, an elite away from the entrance from the second
- * floor on, now and then an ambush, and fights in the rest. Pure logic: tested without a world.
+ * What the rooms of a floor are for, and the routes offered when it is cleared (docs/delve/FLOW.md). A floor has its entrance and end room, fights spaced along the way
+ * on with quiet stops between them, one shrine and one rest (side rooms first), sometimes an altar and a treasure room, an elite and a miniboss from the second floor on,
+ * and rooms left empty to walk through. Pure logic: tested without a world.
  */
 public final class Plan {
     public static final int FLOORS = 3;
@@ -50,22 +50,36 @@ public final class Plan {
         }
     }
 
-    /** As above, bent by {@code mods}. */
+    /** As below, with no spine known: the rooms that are not dead ends, nearest the entrance first. */
     public static List<Part> assign(int floor, List<List<RoomKind>> allowed, boolean[] dead, int[] dist, Route route, Mods mods, RandomSource r) {
+        int[] spine = new int[allowed.size()];
+        for (int i = 0; i < spine.length; i++) spine[i] = i >= 2 && !dead[i] ? dist[i] : -1;
+        return assign(floor, allowed, dead, dist, spine, route, mods, r);
+    }
+
+    /** Of the stops on the way on, about this share is fought: the rest are for walking through (docs/delve/FLOW.md). */
+    private static final double SPINE_FIGHTS = 0.45, BRANCH_FIGHTS = 0.45;
+
+    /**
+     * What each room is for, paced (docs/delve/FLOW.md). {@code spine}: each room's place along the way on, -1 on a branch. Two fights never stand back to back on the way
+     * on; the first stop past the entrance and the last before the end room are quiet; what must be there (shrine, rest) goes to side rooms first; an optional boss only
+     * in a dead end; a miniboss on the way on past its middle, and only in a room that was measured to hold one. What is left is left empty, to walk through.
+     */
+    public static List<Part> assign(int floor, List<List<RoomKind>> allowed, boolean[] dead, int[] dist, int[] spine, Route route, Mods mods, RandomSource r) {
         int n = allowed.size();
         RoomKind[] kind = new RoomKind[n];
         kind[0] = RoomKind.START;
         kind[1] = floor == FLOORS - 1 ? RoomKind.BOSS : RoomKind.GUARDIAN;
         for (int i = 2; i < n; i++) if (allowed.get(i).equals(List.of(RoomKind.PASSAGE))) kind[i] = RoomKind.PASSAGE;
+        List<Integer> way = new ArrayList<>(), side = new ArrayList<>();
+        for (int i = 2; i < n; i++) if (kind[i] == null) (spine[i] >= 0 ? way : side).add(i);
+        way.sort(java.util.Comparator.comparingInt(i -> spine[i]));
         // the optional boss first (docs/delve/ENCOUNTERS.md): only ever in a dead end, so nothing lies behind it and it can always be left alone
-        if (floor > 0 && (mods.nemesis() >= 2 || mods.nemesis() == 1 && r.nextInt(3) == 0) && freeFights(kind, allowed) > 3) {
+        if (floor > 0 && (mods.nemesis() >= 2 || mods.nemesis() == 1 && r.nextInt(3) == 0)) {
             int best = -1, score = -1;
             for (int i = 2; i < n; i++) {
-                if (kind[i] != null || !dead[i] || dist[i] < 2) continue;
-                List<RoomKind> a = allowed.get(i);
-                int s = a.contains(RoomKind.NEMESIS) ? 200 : a.contains(RoomKind.MINIBOSS) ? 100 : -1;
-                if (s < 0) continue;
-                s += dist[i] * 3 + r.nextInt(5);
+                if (kind[i] != null || !dead[i] || dist[i] < 2 || !allowed.get(i).contains(RoomKind.NEMESIS)) continue;
+                int s = dist[i] * 3 + r.nextInt(5);
                 if (s > score) {
                     score = s;
                     best = i;
@@ -73,14 +87,66 @@ public final class Plan {
             }
             if (best >= 0) kind[best] = RoomKind.NEMESIS;
         }
-        // the always-rooms first, then the rest in a fresh order each floor: when rooms run short, what goes is different every time
+        // a miniboss in one of the set's arenas: now and then on the first floor, every floor after; the furthest one on the way on
+        if (floor > 0 || r.nextBoolean())
+            for (int k = way.size() - 1; k >= way.size() / 2; k--) {
+                int i = way.get(k);
+                if (kind[i] == null && allowed.get(i).contains(RoomKind.MINIBOSS)) {
+                    kind[i] = RoomKind.MINIBOSS;
+                    break;
+                }
+            }
+        // the fights on the way on, spaced: never two running, none in the first stop, none in the last
+        int target = Math.max(way.size() >= 3 ? 2 : way.size() >= 2 ? 1 : 0, (int) Math.round(way.size() * SPINE_FIGHTS)) + mods.extraElites();
+        List<Integer> fights = new ArrayList<>();
+        boolean lastFought = true;                                                                  // the entrance counts: the first stop is a breath
+        for (int k = 0; k < way.size(); k++) {
+            int i = way.get(k);
+            if (kind[i] != null && kind[i].fights) {
+                lastFought = true;
+                continue;
+            }
+            boolean nextIsBig = k + 1 < way.size() && kind[way.get(k + 1)] == RoomKind.MINIBOSS;
+            if (!lastFought && !nextIsBig && kind[i] == null && k < way.size() - 1 && fights.size() < target && fightable(allowed.get(i)) && r.nextInt(5) != 0) {
+                fights.add(i);
+                lastFought = true;
+            } else {
+                lastFought = false;
+            }
+        }
+        for (int i : side) {                                                                        // some detours are worth the fight: what they pay is theirs
+            if (kind[i] != null || !fightable(allowed.get(i)) || r.nextDouble() >= BRANCH_FIGHTS) continue;
+            fights.add(i);
+        }
+        boolean anyBig = false;
+        for (int i = 2; i < n; i++) anyBig |= kind[i] == RoomKind.MINIBOSS;
+        if (fights.isEmpty() && !anyBig)                                                            // a short floor still has its fight
+            for (int i : way.isEmpty() ? side : way)
+                if (kind[i] == null && fightable(allowed.get(i))) {
+                    fights.add(i);
+                    break;
+                }
+        for (int i : fights) kind[i] = allowed.get(i).contains(RoomKind.AMBUSH) && r.nextInt(4) == 0 && dist[i] >= 2 ? RoomKind.AMBUSH : RoomKind.COMBAT;
+        // elites: the furthest fights, from the second floor on
+        int elites = (floor == 0 ? 0 : floor == FLOORS - 1 ? 2 : 1) + mods.extraElites();
+        for (int e = 0; e < elites; e++) {
+            int best = -1, score = -1;
+            for (int i : fights) {
+                if (kind[i] != RoomKind.COMBAT || !allowed.get(i).contains(RoomKind.ELITE) || dist[i] < 2) continue;
+                int s = dist[i] * 4 + r.nextInt(6);
+                if (s > score) {
+                    score = s;
+                    best = i;
+                }
+            }
+            if (best >= 0) kind[best] = RoomKind.ELITE;
+        }
+        // the always-rooms, then the rest in a fresh order each floor: when rooms run short, what goes is different every time
         List<RoomKind> quiet = new ArrayList<>();
         if (!mods.noShrine()) quiet.add(RoomKind.BOON);
         quiet.add(RoomKind.REST);
         if (mods.extraRest()) quiet.add(RoomKind.REST);
-        if (mods.shopEvery()) {
-            quiet.add(RoomKind.SHOP);
-        }
+        if (mods.shopEvery()) quiet.add(RoomKind.SHOP);
         List<RoomKind> maybe = new ArrayList<>();
         if (r.nextInt(2) == 0) maybe.add(RoomKind.CURSE);
         if (route.rich() || r.nextInt(3) == 0) maybe.add(RoomKind.TREASURE);
@@ -92,8 +158,9 @@ public final class Plan {
         for (RoomKind q : quiet) {
             int best = -1, score = -1;
             for (int i = 2; i < n; i++) {
-                if (kind[i] != null || !(allowed.get(i).contains(q) || anyQuiet(q) && (allowed.get(i).contains(RoomKind.TREASURE) || allowed.get(i).contains(RoomKind.REST) || allowed.get(i).contains(RoomKind.BOON))) || freeFights(kind, allowed) <= 3) continue;
-                int s = (dead[i] ? 100 : 0) + dist[i] * 3 + r.nextInt(5);
+                List<RoomKind> a = allowed.get(i);
+                if (kind[i] != null || !(a.contains(q) || anyQuiet(q) && (a.contains(RoomKind.TREASURE) || a.contains(RoomKind.REST) || a.contains(RoomKind.BOON) || a.contains(RoomKind.EXPLORE)))) continue;
+                int s = (spine[i] < 0 ? 200 : 0) + (dead[i] ? 100 : 0) + dist[i] * 3 + r.nextInt(5);
                 if (s > score) {
                     score = s;
                     best = i;
@@ -101,38 +168,7 @@ public final class Plan {
             }
             if (best >= 0) kind[best] = q;
         }
-        // a miniboss in one of the set's arenas: now and then on the first floor, every floor after
-        if ((floor > 0 || r.nextBoolean()) && freeFights(kind, allowed) > 3) {
-            int best = -1, score = -1;
-            for (int i = 2; i < n; i++) {
-                if (kind[i] != null || !allowed.get(i).contains(RoomKind.MINIBOSS) || dist[i] < 2) continue;
-                int s = dist[i] * 4 + r.nextInt(6);
-                if (s > score) {
-                    score = s;
-                    best = i;
-                }
-            }
-            if (best >= 0) kind[best] = RoomKind.MINIBOSS;
-        }
-        int elites = (floor == 0 ? 0 : floor == FLOORS - 1 ? 2 : 1) + mods.extraElites();
-        for (int e = 0; e < elites; e++) {
-            int best = -1, score = -1;
-            for (int i = 2; i < n; i++) {
-                if (kind[i] != null || !allowed.get(i).contains(RoomKind.ELITE) || dist[i] < 2) continue;
-                int s = dist[i] * 4 + r.nextInt(6);
-                if (s > score) {
-                    score = s;
-                    best = i;
-                }
-            }
-            if (best >= 0) kind[best] = RoomKind.ELITE;
-        }
-        for (int i = 2; i < n; i++) {
-            if (kind[i] != null) continue;
-            kind[i] = allowed.get(i).contains(RoomKind.AMBUSH) && r.nextInt(4) == 0 && dist[i] >= 2 ? RoomKind.AMBUSH
-                    : allowed.get(i).contains(RoomKind.COMBAT) || allowed.get(i).isEmpty() ? RoomKind.COMBAT
-                    : allowed.get(i).get(0) == RoomKind.NEMESIS ? RoomKind.ELITE : allowed.get(i).get(0);
-        }
+        for (int i = 2; i < n; i++) if (kind[i] == null) kind[i] = allowed.get(i).contains(RoomKind.HALL) ? RoomKind.HALL : RoomKind.EXPLORE;
         List<Part> out = new ArrayList<>();
         for (int i = 0; i < n; i++) {
             Reward w = reward(kind[i], r);
@@ -142,15 +178,13 @@ public final class Plan {
         return out;
     }
 
+    private static boolean fightable(List<RoomKind> a) {
+        return a.contains(RoomKind.COMBAT) || a.isEmpty();
+    }
+
     /** Kinds that need no room of their own: any quiet room's shape will do. */
     private static boolean anyQuiet(RoomKind q) {
         return q == RoomKind.SHOP || q == RoomKind.EVENT || q == RoomKind.RELIQUARY;
-    }
-
-    private static int freeFights(RoomKind[] kind, List<List<RoomKind>> allowed) {
-        int free = 0;
-        for (int i = 2; i < kind.length; i++) if (kind[i] == null && (allowed.get(i).contains(RoomKind.COMBAT) || allowed.get(i).isEmpty())) free++;
-        return free;
     }
 
     /** Open floor (cells a foe can stand on) a room needs for nests or a hunt, and for an arena trial. */

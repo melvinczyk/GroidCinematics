@@ -58,13 +58,12 @@ class DelveFloorsTest {
             Direction f = FACES.get(state.getCompound("Properties").getString("orientation").split("_")[0]);
             conns.add(new Layout.Conn(new BlockPos(p.getInt(0), p.getInt(1), p.getInt(2)), f, b.getCompound("nbt").getString("pool").contains("main_path")));
         }
-        boolean passage = false;
-        if (room.has("kinds")) {
-            passage = room.getAsJsonArray("kinds").size() == 1 && room.getAsJsonArray("kinds").get(0).getAsString().equalsIgnoreCase("passage");
-        }
+        java.util.Set<RoomKind> kinds = java.util.EnumSet.noneOf(RoomKind.class);
+        if (room.has("kinds")) for (JsonElement k : room.getAsJsonArray("kinds")) kinds.add(RoomKind.valueOf(k.getAsString().toUpperCase(java.util.Locale.ROOT)));
+        boolean passage = kinds.size() == 1 && kinds.contains(RoomKind.PASSAGE);
         int weight = room.has("weight") ? room.get("weight").getAsInt() : 1;
         int max = room.has("max") ? room.get("max").getAsInt() : 1;
-        return new Layout.Shape(id, new Vec3i(size.getInt(0), size.getInt(1), size.getInt(2)), conns, weight, max, passage);
+        return new Layout.Shape(id, new Vec3i(size.getInt(0), size.getInt(1), size.getInt(2)), conns, weight, max, passage, kinds, 0);
     }
 
     @Test
@@ -85,15 +84,27 @@ class DelveFloorsTest {
                 if (!s.id().equals(start) && !s.id().equals(guardian) && !s.id().equals(boss)) pool.add(s);
             }
             int size = t.has("size") ? t.get("size").getAsInt() : 9;
-            long rooms = 0;
+            Flow.Style style = DelveData.style(t);
+            long rooms = 0, main = 0, passages = 0, branches = 0, stitches = 0, spineStops = 0;
             for (long seed = 0; seed < 40; seed++) {
                 String end = boss != null && seed % 2 == 1 ? boss : guardian;
-                Layout l = Layout.grow(shapes.get(start), shapes.get(end), pool, size, o, bounds, RandomSource.create(seed));
+                RandomSource r = RandomSource.create(seed);
+                int floor = (int) (seed % 3);
+                Layout l = Layout.flow(shapes.get(start), shapes.get(end), pool, Flow.script(style, size, floor, floor > 0, floor > 0, r), o, bounds, r);
                 assertNotNull(l, set + " seed " + seed + ": no floor");
                 rooms += l.rooms.size();
+                stitches += l.stitches.size();
+                for (Layout.Placed p : l.rooms) {
+                    if (p.shape.passage()) passages++;
+                    else if (p.order < 0) branches++;
+                    else spineStops++;
+                }
                 check(l, set + " seed " + seed);
             }
-            assertTrue(rooms / 40.0 >= size * 0.6, set + ": floors come out too small: " + rooms / 40.0);
+            System.out.printf("[flow] %s: %.1f rooms a floor: %.1f stops on the way, %.1f connectors, %.1f side rooms, %.1f loops%n", set, rooms / 40.0, spineStops / 40.0, passages / 40.0, branches / 40.0, stitches / 40.0);
+            assertTrue(spineStops / 40.0 >= 4, set + ": the way on is too short: " + spineStops / 40.0);
+            assertTrue(passages / 40.0 >= 3, set + ": too few connectors: " + passages / 40.0);
+            assertTrue(branches / 40.0 >= 1.5, set + ": too few side rooms: " + branches / 40.0);
         }
     }
 
@@ -111,11 +122,9 @@ class DelveFloorsTest {
     }
 
     private static void check(Layout l, String where) {
-        Layout.Placed s = l.rooms.get(0);
-        boolean wayOn = false;
-        for (int d = 0; d < s.link.length; d++) if (s.link[d] >= 0 && !s.shape.conns().get(d).main()) wayOn = true;
-        assertTrue(wayOn, where + ": the start's only way out is its barred main door");
-        assertEquals(1, s.link[mainDoor(s)], where + ": the main door does not reach the guardian");
+        int into = 0;
+        for (Layout.Placed p : l.rooms) for (int t : p.link) if (t == 1) into++;
+        assertEquals(1, into, where + ": the end room must have one way in");
         boolean[] seen = new boolean[l.rooms.size()];
         ArrayDeque<Integer> q = new ArrayDeque<>(List.of(0));
         seen[0] = true;
@@ -136,15 +145,16 @@ class DelveFloorsTest {
                 links++;
                 Layout.Placed t = l.rooms.get(to);
                 boolean meets = false;
-                for (int e = 0; e < t.link.length; e++) if (t.link[e] == i && t.door(e).equals(p.door(d).relative(p.facing(d))) && t.facing(e) == p.facing(d).getOpposite()) meets = true;
+                for (int e = 0; e < t.link.length; e++) if (t.link[e] == i) {
+                    boolean touching = t.door(e).equals(p.door(d).relative(p.facing(d))) && t.facing(e) == p.facing(d).getOpposite();
+                    boolean stitched = false;
+                    for (Layout.Stitch st : l.stitches) stitched |= st.path().get(0).equals(p.door(d).relative(p.facing(d))) || st.path().get(st.path().size() - 1).equals(p.door(d).relative(p.facing(d)));
+                    if (touching || stitched) meets = true;
+                }
                 assertTrue(meets, where + ": a door of " + p.shape.id() + " does not meet its neighbour " + t.shape.id());
             }
             if (p.shape.passage()) assertTrue(links >= 2, where + ": passage " + p.shape.id() + " leads nowhere");
         }
     }
 
-    private static int mainDoor(Layout.Placed s) {
-        for (int d = 0; d < s.link.length; d++) if (s.shape.conns().get(d).main()) return d;
-        return -1;
-    }
 }

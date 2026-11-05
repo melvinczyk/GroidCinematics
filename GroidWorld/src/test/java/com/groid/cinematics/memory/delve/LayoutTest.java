@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayDeque;
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -16,29 +17,32 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class LayoutTest {
-    /** Rooms shaped like the Ancient Keep's: a hub with a main doorway, a guardian arena, crossroads, halls, a shaft up, a dead end. */
     private static Layout.Conn c(int x, int y, int z, Direction f) {
         return new Layout.Conn(new BlockPos(x, y, z), f, false);
     }
 
-    private static final Layout.Shape HALL = new Layout.Shape("hall", new Vec3i(33, 21, 44), List.of(c(0, 0, 22, Direction.WEST), new Layout.Conn(new BlockPos(14, 0, 43), Direction.SOUTH, true),
-            c(16, 0, 0, Direction.NORTH), c(32, 0, 22, Direction.EAST)), 0, 0);
-    private static final Layout.Shape ARENA = new Layout.Shape("arena", new Vec3i(61, 32, 61), List.of(new Layout.Conn(new BlockPos(28, 0, 0), Direction.NORTH, true)), 0, 0);
+    private static final Set<RoomKind> FIGHT = Set.of(RoomKind.COMBAT, RoomKind.EXPLORE), BIG = Set.of(RoomKind.HALL, RoomKind.COMBAT, RoomKind.MINIBOSS, RoomKind.NEMESIS, RoomKind.EXPLORE),
+            CONN = Set.of(RoomKind.PASSAGE);
+    private static final Layout.Shape HALL = new Layout.Shape("hall", new Vec3i(33, 21, 33), List.of(c(0, 0, 16, Direction.WEST), c(16, 0, 32, Direction.SOUTH), c(16, 0, 0, Direction.NORTH), c(32, 0, 16, Direction.EAST)), 0, 0, false, FIGHT, 10);
+    private static final Layout.Shape ARENA = new Layout.Shape("arena", new Vec3i(61, 32, 61), List.of(new Layout.Conn(new BlockPos(30, 0, 0), Direction.NORTH, true)), 0, 0, false, Set.of(), 40);
     private static final List<Layout.Shape> POOL = List.of(
-            new Layout.Shape("cross", new Vec3i(45, 23, 45), List.of(c(44, 0, 22, Direction.EAST), c(0, 13, 22, Direction.WEST), c(22, 13, 0, Direction.NORTH), c(22, 13, 44, Direction.SOUTH)), 12, 1),
-            new Layout.Shape("barracks", new Vec3i(37, 13, 37), List.of(c(18, 2, 0, Direction.NORTH), c(18, 2, 36, Direction.SOUTH), c(36, 2, 18, Direction.EAST)), 12, 2),
-            new Layout.Shape("tram", new Vec3i(32, 13, 39), List.of(c(14, 3, 0, Direction.NORTH), c(14, 3, 38, Direction.SOUTH), c(31, 3, 19, Direction.EAST)), 10, 2),
-            new Layout.Shape("water", new Vec3i(25, 32, 41), List.of(c(12, 19, 0, Direction.NORTH), c(12, 19, 40, Direction.SOUTH)), 9, 1),
-            new Layout.Shape("up", new Vec3i(30, 27, 23), List.of(c(29, 0, 11, Direction.EAST), c(5, 26, 11, Direction.UP)), 6, 1),
-            new Layout.Shape("down", new Vec3i(31, 12, 31), List.of(c(6, 0, 15, Direction.DOWN), c(30, 0, 15, Direction.EAST)), 6, 1),
-            new Layout.Shape("storage", new Vec3i(47, 17, 34), List.of(c(23, 0, 0, Direction.NORTH)), 8, 2));
+            new Layout.Shape("cross", new Vec3i(45, 23, 45), List.of(c(44, 0, 22, Direction.EAST), c(0, 0, 22, Direction.WEST), c(22, 0, 0, Direction.NORTH), c(22, 0, 44, Direction.SOUTH)), 12, 2, false, BIG, 30),
+            new Layout.Shape("barracks", new Vec3i(37, 13, 37), List.of(c(18, 2, 0, Direction.NORTH), c(18, 2, 36, Direction.SOUTH), c(36, 2, 18, Direction.EAST)), 12, 3, false, FIGHT, 8),
+            new Layout.Shape("store", new Vec3i(17, 9, 15), List.of(c(8, 0, 0, Direction.NORTH)), 8, 3, false, Set.of(RoomKind.EXPLORE, RoomKind.TREASURE), 5),
+            new Layout.Shape("arm", new Vec3i(37, 16, 37), List.of(c(18, 0, 0, Direction.NORTH)), 8, 1, false, BIG, 30),
+            new Layout.Shape("corridor", new Vec3i(7, 6, 31), List.of(c(3, 0, 0, Direction.NORTH), c(3, 0, 30, Direction.SOUTH)), 12, 6, true, CONN, 3),
+            new Layout.Shape("bend", new Vec3i(21, 6, 21), List.of(c(10, 0, 0, Direction.NORTH), c(20, 0, 10, Direction.EAST)), 12, 4, true, CONN, 3),
+            new Layout.Shape("fork", new Vec3i(21, 6, 21), List.of(c(10, 0, 0, Direction.NORTH), c(20, 0, 10, Direction.EAST), c(0, 0, 10, Direction.WEST)), 8, 3, true, CONN, 3),
+            new Layout.Shape("ramp", new Vec3i(9, 14, 25), List.of(c(4, 0, 0, Direction.NORTH), c(4, 9, 24, Direction.SOUTH)), 6, 2, true, CONN, 3));
 
-    @Test void floorsAreJoinedAndNeverOverlap() {
+    @Test void floorsWalkFromEntranceToEndWithBranches() {
         BlockPos o = new BlockPos(0, 64, 0);
-        BoundingBox bounds = new BoundingBox(-118, 24, -118, 118, 164, 118);
-        int total = 0;
-        for (long seed = 0; seed < 120; seed++) {
-            Layout l = Layout.grow(HALL, ARENA, POOL, 9, o, bounds, RandomSource.create(seed));
+        BoundingBox bounds = new BoundingBox(-Floor.REACH, 64 - Floor.BELOW, -Floor.REACH, Floor.REACH, 64 + Floor.ABOVE, Floor.REACH);
+        int total = 0, branches = 0, passages = 0;
+        for (long seed = 0; seed < 150; seed++) {
+            RandomSource r = RandomSource.create(seed);
+            Flow.Script s = Flow.script(Flow.Style.DEFAULT, 10, (int) (seed % 3), true, true, r);
+            Layout l = Layout.flow(HALL, ARENA, POOL, s, o, bounds, r);
             assertNotNull(l, "seed " + seed);
             assertEquals("hall", l.rooms.get(0).shape.id());
             assertEquals("arena", l.rooms.get(1).shape.id());
@@ -46,18 +50,17 @@ class LayoutTest {
             for (int i = 0; i < l.rooms.size(); i++) {
                 Layout.Placed a = l.rooms.get(i);
                 BoundingBox b = a.box;
+                if (a.order < 0 && !a.shape.passage()) branches++;
+                if (a.shape.passage()) passages++;
                 assertTrue(b.minX() >= bounds.minX() && b.maxX() <= bounds.maxX() && b.minY() >= bounds.minY() && b.maxY() <= bounds.maxY(), "out of the plot, seed " + seed);
                 for (int j = i + 1; j < l.rooms.size(); j++) assertFalse(b.intersects(l.rooms.get(j).box), "rooms " + i + " and " + j + " overlap, seed " + seed);
-                for (int d = 0; d < a.link.length; d++) {
-                    int to = a.link[d];
-                    if (to < 0) continue;
-                    Layout.Placed t = l.rooms.get(to);
-                    int back = -1;
-                    for (int e = 0; e < t.link.length; e++) if (t.link[e] == i && t.door(e).equals(a.door(d).relative(a.facing(d)))) back = e;
-                    assertTrue(back >= 0, "door " + d + " of room " + i + " does not meet a door of room " + to + ", seed " + seed);
-                    assertEquals(a.facing(d).getOpposite(), t.facing(back));
-                }
             }
+            for (Layout.Stitch st : l.stitches)
+                for (BoundingBox b : st.boxes()) for (Layout.Placed p : l.rooms) assertFalse(b.intersects(p.box), "a corridor runs through " + p.shape.id() + ", seed " + seed);
+            // the spine is a walk: each room joins the next, and the end room has the one door
+            int doorsToEnd = 0;
+            for (Layout.Placed p : l.rooms) for (int t : p.link) if (t == 1) doorsToEnd++;
+            assertEquals(1, doorsToEnd, "the end room has one way in, seed " + seed);
             boolean[] seen = new boolean[l.rooms.size()];
             ArrayDeque<Integer> q = new ArrayDeque<>(List.of(0));
             seen[0] = true;
@@ -65,8 +68,31 @@ class LayoutTest {
                 seen[to] = true;
                 q.add(to);
             }
-            for (boolean s : seen) assertTrue(s, "a room cannot be reached, seed " + seed);
+            for (boolean b : seen) assertTrue(b, "a room cannot be reached, seed " + seed);
         }
-        assertTrue(total / 120.0 >= 9, "floors come out too small: " + total / 120.0 + " rooms on average");
+        assertTrue(total / 150.0 >= 14, "floors come out too small: " + total / 150.0 + " rooms on average");
+        assertTrue(branches / 150.0 >= 2, "too few side rooms: " + branches / 150.0);
+        assertTrue(passages / 150.0 >= 5, "too few connectors: " + passages / 150.0);
+    }
+
+    /** A loop's corridor runs from one spare doorway to another: straight, with a jog, or round one corner, and ends where it should. */
+    @Test void loopsAreWalkableCorridors() {
+        BlockPos o = new BlockPos(0, 64, 0);
+        BoundingBox bounds = new BoundingBox(-Floor.REACH, 64 - Floor.BELOW, -Floor.REACH, Floor.REACH, 64 + Floor.ABOVE, Floor.REACH);
+        int loops = 0;
+        for (long seed = 0; seed < 150; seed++) {
+            RandomSource r = RandomSource.create(seed);
+            Layout l = Layout.flow(HALL, ARENA, POOL, new Flow.Script(List.of(Flow.Beat.HALL, Flow.Beat.ROOM, Flow.Beat.QUIET, Flow.Beat.ROOM), 1, 2, 3, 1, 3, false), o, bounds, r);
+            assertNotNull(l);
+            for (Layout.Stitch st : l.stitches) {
+                loops++;
+                for (int i = 1; i < st.path().size(); i++) {
+                    BlockPos a = st.path().get(i - 1), b = st.path().get(i);
+                    assertEquals(1, Math.abs(a.getX() - b.getX()) + Math.abs(a.getZ() - b.getZ()), "a gap in a corridor");
+                    assertTrue(Math.abs(a.getY() - b.getY()) <= 1, "a corridor climbs more than a step");
+                }
+            }
+        }
+        assertTrue(loops >= 40, "too few loops: " + loops);
     }
 }

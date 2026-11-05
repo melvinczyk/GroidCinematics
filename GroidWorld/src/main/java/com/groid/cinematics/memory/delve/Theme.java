@@ -12,7 +12,18 @@ import java.util.List;
  * guardian room, or null.
  */
 public record Theme(String id, String name, List<Piece> pieces, String start, String guardian, int rooms, List<Family> families, List<ResourceLocation> elites,
-                    @Nullable ResourceLocation boss, ResourceLocation seal, ResourceLocation bars, @Nullable String bossRoom) {
+                    @Nullable ResourceLocation boss, ResourceLocation seal, ResourceLocation bars, @Nullable String bossRoom, Flow.Style flow, Corridor corridor) {
+    /** A set's stone for the corridors that close loops (docs/delve/FLOW.md): walls, floor, the posts and lights along them, the steps of a flight. */
+    public record Corridor(ResourceLocation wall, ResourceLocation floor, ResourceLocation post, ResourceLocation light, ResourceLocation stairs) {
+        static final Corridor PLAIN = new Corridor(new ResourceLocation("stone_bricks"), new ResourceLocation("stone_bricks"), new ResourceLocation("chiseled_stone_bricks"),
+                new ResourceLocation("lantern"), new ResourceLocation("stone_brick_stairs"));
+    }
+
+    public Theme(String id, String name, List<Piece> pieces, String start, String guardian, int rooms, List<Family> families, List<ResourceLocation> elites,
+                 @Nullable ResourceLocation boss, ResourceLocation seal, ResourceLocation bars, @Nullable String bossRoom) {
+        this(id, name, pieces, start, guardian, rooms, families, elites, boss, seal, bars, bossRoom, Flow.Style.DEFAULT, Corridor.PLAIN);
+    }
+
     /**
      * What a foe does in a fight (docs/delve/ENCOUNTERS.md). The last four are given a knack that does the job whatever the mob does by itself: a support mends,
      * a defender shields those near it, a summoner calls more, a disruptor snares you.
@@ -26,7 +37,7 @@ public record Theme(String id, String name, List<Piece> pieces, String start, St
      * A room template: how often and how many times a floor it is used, and what it may be used for (fights, or a quiet room: shrine, altar, rest, treasure).
      * {@code variants}: other templates of the same room (same size and doorways, other cover, traps and props), one drawn each time the room is placed.
      */
-    public record Piece(String id, ResourceLocation template, int weight, int max, List<RoomKind> kinds, List<ResourceLocation> variants) {}
+    public record Piece(String id, ResourceLocation template, int weight, int max, List<RoomKind> kinds, List<ResourceLocation> variants, Arena.Space space) {}
 
     @Nullable
     Piece piece(String id) {
