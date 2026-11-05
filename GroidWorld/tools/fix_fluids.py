@@ -144,6 +144,7 @@ def main():
         if sets and t["id"] not in sets: continue
         names = set()
         for r in t["rooms"]:
+            if os.environ.get("ROOM_ONLY") and not __import__("re").search(os.environ["ROOM_ONLY"], r["id"]): continue
             names.add(r["template"].split(":")[1])
             for v in r.get("variants", []): names.add(v.split(":")[1])
         fixed = 0

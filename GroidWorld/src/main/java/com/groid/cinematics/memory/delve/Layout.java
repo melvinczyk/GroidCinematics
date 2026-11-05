@@ -69,6 +69,9 @@ final class Layout {
     /** A loop's corridor: the floor cells walked from one doorway to another, in order (a change of height is a stair), and the boxes it takes up. */
     record Stitch(List<BlockPos> path, List<BoundingBox> boxes) {}
 
+    /** A loop joins rooms at most this many stops apart: another way round, never a short cut past most of the floor. */
+    static final int LOOP_REACH = 6;
+
     /** How wide a stitched corridor is, each side of its middle: walkway then wall. */
     static final int STITCH_HALF = 2, STITCH_WALL = 3, STITCH_HEAD = 4;
     /** How many tries the spine's search may spend before the script is shortened. */
@@ -319,6 +322,7 @@ final class Layout {
     /** Joins spare doorways of two different rooms with a corridor, when one can run between them through open ground: another way round. */
     private void loops(int want) {
         if (want <= 0) return;
+        int[] along = along();
         List<int[]> open = new ArrayList<>();
         int endIdx = spineEnd();
         for (int i = 0; i < rooms.size(); i++) {
@@ -331,7 +335,7 @@ final class Layout {
         for (int a = 0; a < open.size() && made < want; a++)
             for (int b = a + 1; b < open.size(); b++) {
                 int[] x = open.get(a), y = open.get(b);
-                if (x[0] == y[0] || rooms.get(x[0]).link[x[1]] >= 0 || rooms.get(y[0]).link[y[1]] >= 0 || linked(x[0], y[0])) continue;
+                if (x[0] == y[0] || rooms.get(x[0]).link[x[1]] >= 0 || rooms.get(y[0]).link[y[1]] >= 0 || linked(x[0], y[0]) || Math.abs(along[x[0]] - along[y[0]]) > LOOP_REACH) continue;
                 Stitch st = route(rooms.get(x[0]), x[1], rooms.get(y[0]), y[1]);
                 if (st == null) continue;
                 stitches.add(st);
@@ -340,6 +344,27 @@ final class Layout {
                 made++;
                 break;
             }
+    }
+
+    /** How far along the way each room comes: a spine room's own stop, a branch room's the stop it grows from. */
+    private int[] along() {
+        int[] at = new int[rooms.size()];
+        java.util.Arrays.fill(at, -1);
+        java.util.ArrayDeque<Integer> q = new java.util.ArrayDeque<>();
+        for (int i = 0; i < rooms.size(); i++)
+            if (rooms.get(i).order >= 0) {
+                at[i] = rooms.get(i).order;
+                q.add(i);
+            }
+        while (!q.isEmpty()) {
+            int i = q.poll();
+            for (int to : rooms.get(i).link)
+                if (to >= 0 && at[to] < 0) {
+                    at[to] = at[i];
+                    q.add(to);
+                }
+        }
+        return at;
     }
 
     private boolean linked(int a, int b) {

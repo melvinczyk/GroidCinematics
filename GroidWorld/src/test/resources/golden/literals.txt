@@ -1,4 +1,4 @@
-716	
+717	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -37,6 +37,7 @@
 1	  <- '
 1	  ARMY
 5	  BAD  
+1	  CUT from %s to %s at %s:
 1	  DOOR STEP %+d into %s at %s%n
 1	  Difficulty 
 2	  GOT 
@@ -253,6 +254,7 @@
 1	 Wisp exchanges
 1	 You won't get it at a table: books from loot or trades only.
 1	 [
+1	 [%d%s %s/%s/%s]
 1	 [clear all]
 1	 [open menu]
 1	 [z%d lost %.0f, knocked %.1f]
@@ -830,6 +832,7 @@
 1	%d time%s you've died. I'd hold your hand, but no hands.
 1	%d:%02d
 1	%d:%02d.%02d
+1	%n
 1	%n%s, %s: latency from end of speech median %d ms, mean %.0f ms, p90 %d ms; whisper after the end mean %.0f ms; read while talking %d/%d; understood %d/%d, words exact %d/%d%n
 1	%p
 1	%s
@@ -1041,7 +1044,7 @@
 1	)|(?<equip>(?:
 1	)|(?<mob>
 1	)|(?<thing>
-3	*
+4	*
 1	*bobs happily* ...I didn't do that. Nobody saw that.
 1	*dims a little*
 1	*does it, dimly*
@@ -1665,7 +1668,7 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
-42	?
+44	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 6	???
@@ -6552,6 +6555,7 @@
 1	[delve] the Minotaur could not be woken; the run is called off and the orb given back
 1	[delve] the Minotaur is gone ({})
 1	[delve] the run broke
+1	[delve] {}
 1	[delve] {} cells walled where the floor showed the outside
 1	[delve] {} could not be made; {} is an elite fight
 1	[delve] {} ends ({}): {} points banked, {} paid, {} echoes, pact {}
@@ -11342,7 +11346,7 @@
 1	groidcine.autoshotgui
 5	groidcine.debug
 1	groidcine.delvesteps
-1	groidcine.delvetheme
+2	groidcine.delvetheme
 6	groidcine.fightlog
 1	groidcine.keeprooms
 1	groidcine.noghost
@@ -12268,7 +12272,7 @@
 1	ice_key2
 1	icecream
 15	icon
-55	id
+56	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems

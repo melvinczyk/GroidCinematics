@@ -3,8 +3,8 @@
     python tools/light_rooms.py [--dry] [set ...]        (from GroidWorld/)
 
 Walked floor far from any light gets invisible light three over it, and a visible lantern of the set's own hung from the ceiling on a wider grid, so the light has somewhere to come from. A
-room's own lamps are left alone and count. One room in four, chosen by its name so the choice stays put, is left dim on purpose, for variety: dim is still walkable. Frozen stays at light 11,
-under what melts its snow. Safe to re-run: what is already lit is not lit again.
+room's own lamps are left alone and count. One room in four, chosen by its name so the choice stays put, is lit lower for variety, never dark. Frozen stays at light 11, under what melts its snow. A corridor too low for
+light three over the floor gets it at head height. Safe to re-run: what is already lit is only raised to the level its room should have.
 """
 import json, os, sys, zlib
 
@@ -19,17 +19,23 @@ EMIT = ("lantern", "torch", "lamp", "glowstone", "froglight", "campfire", "sea_l
 
 def light(R, set_, name):
     dim = zlib.crc32(name.encode()) % 4 == 0
-    level = 9 if dim else 11 if set_ == "frozen" else 14
-    step, reach = (9, 7) if dim else (5, 5)
+    level = 11 if dim or set_ == "frozen" else 15
+    step, reach = (6, 5) if dim else (4, 4)
     lamps = [q for q, (n, _) in R.b.items() if any(k in n.split(":")[-1] for k in EMIT)]
+    raised = 0
+    for q, (n, pr) in list(R.b.items()):
+        if n == "minecraft:light" and int(pr.get("level", 15)) < level:
+            R.b[q] = (n, dict(pr, level=str(level)))
+            raised += 1
     def near(p, r): return any(abs(p[0] - q[0]) + abs(p[1] - q[1]) + abs(p[2] - q[2]) <= r for q in lamps)
     seen = R.walk()[1]
     added = 0
     for (x, y, z) in sorted(seen):
-        if x % step or z % step or not R.inside(x, y + 3, z) or not R.is_air(x, y + 3, z) or not R.is_air(x, y + 2, z): continue
-        if near((x, y + 3, z), reach): continue
-        R.set(x, y + 3, z, "light", level=level)
-        lamps.append((x, y + 3, z))
+        if x % step or z % step: continue
+        at = next((c for c in (y + 3, y + 2, y + 1) if R.inside(x, c, z) and R.is_air(x, c, z)), None)
+        if at is None or near((x, at, z), reach): continue
+        R.set(x, at, z, "light", level=level)
+        lamps.append((x, at, z))
         added += 1
     hung = 0
     lantern = LANTERN.get(set_, "minecraft:lantern")
@@ -42,7 +48,7 @@ def light(R, set_, name):
         if not R.is_air(x, c - 1, z): continue
         R.set(x, c - 1, z, lantern, hanging="true")
         hung += 1
-    return added, hung
+    return added + raised, hung
 
 
 def main():
@@ -55,6 +61,7 @@ def main():
         if sets and s not in sets: continue
         added = hung = rooms = 0
         for r in t["rooms"]:
+            if os.environ.get("ROOM_ONLY") and not __import__("re").search(os.environ["ROOM_ONLY"], r["id"]): continue
             names = [r["template"].split(":")[1]] + [v.split(":")[1] for v in r.get("variants", [])]
             for name in names:
                 if not os.path.exists(os.path.join(K.STRUCTURES, name + ".nbt")): continue

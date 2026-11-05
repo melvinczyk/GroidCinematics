@@ -6,7 +6,7 @@ way between them, two or more floor levels joined by stairs, cover a player and 
 block. Each room comes in variants: the same shell and doorways (a room's variants are placed in its stead, so they must match), other cover,
 traps and props. Structure is built from the room's own seed (R.r), dressing from the variant's (R.v).
 """
-import gzip, io, math, os, random, struct, sys
+import gzip, io, math, os, random, struct, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import room_check
@@ -377,7 +377,15 @@ class Room:
         buf = io.BytesIO(); buf.write(b"\x0a"); _w(buf, 8, ""); _w(buf, 10, root)
         out = os.path.join(STRUCTURES, folder) if path is None else os.path.dirname(path)
         os.makedirs(out, exist_ok=True)
-        with open(path or os.path.join(out, name + ".nbt"), "wb") as fo, gzip.GzipFile(fileobj=fo, mode="wb", mtime=0) as g: g.write(buf.getvalue())
+        target = path or os.path.join(out, name + ".nbt")
+        for attempt in range(20):                                                                   # Windows: a file sync or scanner holding the file refuses the open for a moment
+            try:
+                fo = open(target, "wb")
+                break
+            except OSError:
+                if attempt == 19: raise
+                time.sleep(1.5)
+        with fo, gzip.GzipFile(fileobj=fo, mode="wb", mtime=0) as g: g.write(buf.getvalue())
 
     # -- the walk check
     def walk(self):
