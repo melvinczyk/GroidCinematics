@@ -7,7 +7,7 @@ For a room: `clear`, the side of the largest square of level floor with nothing 
 a big room full of columns scores low); `head`, the air over that square; `floor`, the cells a player can stand on; `w`/`h`/`d`, its size; `doors`, its doorways.
 `Theme.Piece` reads these; `Floor` and `Plan` place a boss only where its body and its moves fit. Re-run after changing any room (RoomMetaTest fails if stale).
 """
-import collections, json, os, sys
+import collections, concurrent.futures, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import room_check as rc
@@ -46,7 +46,7 @@ def clear_square(w):
 def measure(path):
     size, g, props, nbt, ents = rc.load(path)
     for q in [q for q, n in g.items() if n.endswith("_concrete") and "powder" not in n or n.endswith("structure_block")]: del g[q]   # spawn markers and data marks: gone when the room is placed
-    w = rc.Walk(size, g, props)
+    w = rc.Walk(size, g, props, cache=True)
     starts = []                                                                                     # only floor a walk from the doorways reaches counts: never a roof or a walled-off loft
     for q, n in g.items():
         if n.endswith("jigsaw"):
@@ -60,13 +60,15 @@ def measure(path):
 
 def main():
     data = json.load(open(THEMES, encoding="utf-8"))
-    meta = {}
+    todo = {}
     for t in data["themes"]:
         for r in t["rooms"]:
             ns, path = r["template"].split(":")
             f = STRUCT + path + ".nbt"
-            if os.path.exists(f) and r["template"] not in meta:
-                meta[r["template"]] = measure(f)
+            if os.path.exists(f) and r["template"] not in todo:
+                todo[r["template"]] = f
+    with concurrent.futures.ProcessPoolExecutor() as pool:                                          # a room is its own job: this was a minute of one core
+        meta = dict(zip(todo, pool.map(measure, todo.values(), chunksize=4)))
     if "--report" in sys.argv:
         for t in data["themes"]:
             print(f"\n=== {t['id']}  size {t.get('size')}  rooms {len(t['rooms'])}  start {t['start']}  guardian {t['guardian']}  boss {t.get('boss_room')}")

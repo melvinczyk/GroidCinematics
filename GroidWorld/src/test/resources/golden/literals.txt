@@ -213,7 +213,7 @@
 1	 Devourer(s) from this dimension.
 1	 Divine Chariot(s).
 1	 Echoes; pact 
-7	 Fragments
+6	 Fragments
 1	 Fragments: full heal, lift all curses
 1	 Fragments: heal 40%
 1	 Fragments: lift your oldest curse
@@ -1574,7 +1574,7 @@
 1	9sweep_mad
 1	9x5
 26	:
-44	: 
+42	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1732,6 +1732,7 @@
 1	A boss? I'll hover near the exit. Supportively.
 1	A bow. Good. Skeletons hate being out-ranged.
 1	A brand burns into you. Break its guard before it bursts.
+1	A cache
 1	A camp is a planted Standard with War Banners round it. The ground goes wrong under it.
 1	A camp! Banners first, then the Standard. Don't fight on his ground.
 1	A captain went wrong after the sea got into her head. She ended up somewhere cold.
@@ -1777,6 +1778,7 @@
 1	A ruined portal
 1	A sailor, washed ashore
 1	A seal is broken.
+1	A sealed cache
 1	A sealed singleton. Once gone, it stays gone.
 1	A sealed singleton. Once gone, it's gone.
 1	A secret? Alright: I'm afraid of the dark. Don't tell anyone. I AM the light. It's awkward.
@@ -3677,6 +3679,7 @@
 1	It sweeps after you. Cover stops it, running doesn't.
 1	It was built to guard. Helvar made it hold a king.
 1	It was the dead of night, and from the sky poured down a great rain.
+1	It was trapped!
 1	It was {me}'s idea.
 1	It won't return.
 1	It's a Warden! Quiet! Sneak! Go around!
@@ -3806,7 +3809,6 @@
 1	Leaving. Quietly. Glowing quietly.
 3	Left
 1	Left alone it grows: another banner, a bigger garrison. Past strength three it sends hosts at villages.
-1	Left behind\\n
 1	LeftWing
 1	LeftWingEdge
 1	Legs
@@ -6544,6 +6546,7 @@
 1	[delve] floor {} of {}: {} rooms ({})
 1	[delve] gear pool: {} items from the mods that are loaded
 1	[delve] no boss could be made for {}; the run is called off and the orb given back
+1	[delve] no clear ground for {} near {}
 1	[delve] no floor of {} could be walked after four tries: the last is used
 1	[delve] no hitbox field on EntityType; variants keep 1x2
 1	[delve] no room for {} at the middle of {}: it comes in where it can
@@ -6724,13 +6727,12 @@
 30	\\\\s+
 1	\\\\s+$
 11	\\\\|
-18	\\n
+13	\\n
 2	\\n    
 2	\\n+
 1	\\nAllowed: 
 1	\\nClick to take it off the list
 1	\\nMicrophone is live (loudest so far: 
-1	\\nOptional. Hard. Pays a relic and a gem
 1	\\nRelic: 
 1	\\nRicher: a treasure room, double Fragments
 1	\\nThe microphone is giving only silence (loudest sound so far: 

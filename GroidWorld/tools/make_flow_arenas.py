@@ -5,12 +5,14 @@ level; what a room has to say it says on its walls, its floor's inlay and high o
     <set>/delve/flow_boss.nbt      the last floor's end room: 67 across or more, one way in
     <set>/delve/flow_guardian.nbt  a floor's end room: 45 across, one way in
     <set>/delve/flow_court.nbt     39 across, two ways through: a miniboss on the way on, or an optional boss when a branch ends in it
+    <set>/delve/flow_court_b.nbt   35 across and round, two ways through: a second miniboss arena, so floors do not repeat one room
+    <set>/delve/flow_court_c.nbt   45 across and square, three ways through, lower and wider: a third
 
     python tools/make_flow_arenas.py [set ...]              (from GroidWorld/)
 
 The walk check passes each, and tools/room_meta.py measures what it holds; RoomMetaTest holds every set to it.
 """
-import math, os, sys
+import copy, math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import delve_kit as K
@@ -215,10 +217,15 @@ def build(set_):
     look, mod, pal, folder = LOOKS[set_]
     palette = getattr(__import__(mod), pal)
     out = []
-    plans = [("flow_entrance", 29, 12, ["south", "north", "west", "east"], 10), ("flow_guardian", 45, 17, ["south"], 11), ("flow_court", 39, 14, ["south", "north"], 12)]
+    plans = [("flow_entrance", 29, 12, ["south", "north", "west", "east"], 10), ("flow_guardian", 45, 17, ["south"], 11), ("flow_court", 39, 14, ["south", "north"], 12),
+             ("flow_court_b", 35, 13, ["west", "east"], 14, "round"), ("flow_court_c", 45, 12, ["south", "north", "west"], 15, "square")]
     if set_ in SIZES: plans.insert(0, ("flow_boss", SIZES[set_], 28, ["south"], 13))
-    for name, S, H, doors, seed in plans:
-        R = arena(look, palette, S, H, doors, seed, set_)
+    for name, S, H, doors, seed, *shape in plans:
+        lk = look
+        if shape:                                                                                  # the same set's stone, another floor plan
+            lk = copy.copy(look)
+            lk.shape = shape[0]
+        R = arena(lk, palette, S, H, doors, seed, set_)
         K.auto_markers(R, n=8)
         K.check(R, f"{set_}/{name}", min_reach=0.85, max_open=1.0, show=("flat", "quiet"))
         port_flow.glow(R, level=14, step=8)

@@ -1020,6 +1020,24 @@
             "ambush",
             "explore"
           ]
+        },
+        {
+          "id": "flow_court_b",
+          "template": "groidcinematics:archaion/delve/flow_court_b",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "flow_court_c",
+          "template": "groidcinematics:archaion/delve/flow_court_c",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
         }
       ],
       "families": [
@@ -1569,7 +1587,7 @@
         {
           "id": "sunken_terraces",
           "template": "groidcinematics:asterion/delve/sunken_terraces",
-          "weight": 7,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "elite",
@@ -1920,6 +1938,24 @@
           "weight": 0,
           "max": 0,
           "kinds": []
+        },
+        {
+          "id": "flow_court_b",
+          "template": "groidcinematics:asterion/delve/flow_court_b",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "flow_court_c",
+          "template": "groidcinematics:asterion/delve/flow_court_c",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
         }
       ],
       "families": [
@@ -2999,6 +3035,24 @@
           "weight": 0,
           "max": 0,
           "kinds": []
+        },
+        {
+          "id": "flow_court_b",
+          "template": "groidcinematics:toxic/delve/flow_court_b",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "flow_court_c",
+          "template": "groidcinematics:toxic/delve/flow_court_c",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
         }
       ],
       "families": [
@@ -3269,9 +3323,7 @@
           "kinds": [
             "explore"
           ],
-          "variants": [
-            "groidcinematics:tomb/delve/dart_gallery_b"
-          ]
+          "variants": []
         },
         {
           "id": "false_floor",
@@ -3464,7 +3516,7 @@
         {
           "id": "sand_gallery",
           "template": "groidcinematics:tomb/delve/sand_gallery",
-          "weight": 7,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "combat",
@@ -3568,7 +3620,7 @@
         {
           "id": "sand_ziggurat",
           "template": "groidcinematics:tomb/delve/sand_ziggurat",
-          "weight": 5,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "combat",
@@ -4191,6 +4243,24 @@
           "weight": 0,
           "max": 0,
           "kinds": []
+        },
+        {
+          "id": "flow_court_b",
+          "template": "groidcinematics:tomb/delve/flow_court_b",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "flow_court_c",
+          "template": "groidcinematics:tomb/delve/flow_court_c",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
         }
       ],
       "families": [
@@ -4700,7 +4770,7 @@
         {
           "id": "mine_hub",
           "template": "groidcinematics:copper/delve/mine_hub",
-          "weight": 6,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "hall",
@@ -4857,7 +4927,7 @@
         {
           "id": "snow_chamber",
           "template": "groidcinematics:copper/delve/snow_chamber",
-          "weight": 6,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "explore"
@@ -4885,7 +4955,7 @@
         {
           "id": "water_chamber",
           "template": "groidcinematics:copper/delve/water_chamber",
-          "weight": 6,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "combat",
@@ -5204,6 +5274,24 @@
           "weight": 0,
           "max": 0,
           "kinds": []
+        },
+        {
+          "id": "flow_court_b",
+          "template": "groidcinematics:copper/delve/flow_court_b",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "flow_court_c",
+          "template": "groidcinematics:copper/delve/flow_court_c",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
         }
       ],
       "families": [
@@ -5672,7 +5760,7 @@
         {
           "id": "ice_stair_hall",
           "template": "groidcinematics:frozen/delve/ice_stair_hall",
-          "weight": 7,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "combat",
@@ -5684,7 +5772,7 @@
         {
           "id": "glacier_heart",
           "template": "groidcinematics:frozen/delve/glacier_heart",
-          "weight": 5,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "hall",
@@ -6253,6 +6341,24 @@
           "weight": 0,
           "max": 0,
           "kinds": []
+        },
+        {
+          "id": "flow_court_b",
+          "template": "groidcinematics:frozen/delve/flow_court_b",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "flow_court_c",
+          "template": "groidcinematics:frozen/delve/flow_court_c",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
         }
       ],
       "families": [
@@ -7155,6 +7261,24 @@
           "weight": 0,
           "max": 0,
           "kinds": []
+        },
+        {
+          "id": "flow_court_b",
+          "template": "groidcinematics:stone_labyrinth/delve/flow_court_b",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "flow_court_c",
+          "template": "groidcinematics:stone_labyrinth/delve/flow_court_c",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
         }
       ],
       "families": [
@@ -7902,6 +8026,24 @@
           "weight": 0,
           "max": 0,
           "kinds": []
+        },
+        {
+          "id": "flow_court_b",
+          "template": "groidcinematics:magnetic/delve/flow_court_b",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "flow_court_c",
+          "template": "groidcinematics:magnetic/delve/flow_court_c",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
         }
       ],
       "families": [
@@ -8426,7 +8568,7 @@
         {
           "id": "cipher_archive",
           "template": "groidcinematics:sanctum/delve/cipher_archive",
-          "weight": 5,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "combat",
@@ -8565,7 +8707,7 @@
         {
           "id": "ossuary_spire",
           "template": "groidcinematics:sanctum/delve/ossuary_spire",
-          "weight": 4,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "combat",
@@ -8576,7 +8718,7 @@
         {
           "id": "broken_spire",
           "template": "groidcinematics:sanctum/delve/broken_spire",
-          "weight": 4,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "combat",
@@ -8652,7 +8794,7 @@
         {
           "id": "terrace_court",
           "template": "groidcinematics:sanctum/delve/terrace_court",
-          "weight": 4,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "combat",
@@ -8716,7 +8858,7 @@
         {
           "id": "ectoplasm_court",
           "template": "groidcinematics:sanctum/delve/ectoplasm_court",
-          "weight": 4,
+          "weight": 0,
           "max": 1,
           "kinds": [
             "combat",
@@ -9294,6 +9436,24 @@
           "weight": 0,
           "max": 0,
           "kinds": []
+        },
+        {
+          "id": "flow_court_b",
+          "template": "groidcinematics:sanctum/delve/flow_court_b",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "flow_court_c",
+          "template": "groidcinematics:sanctum/delve/flow_court_c",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
         }
       ],
       "flow": {

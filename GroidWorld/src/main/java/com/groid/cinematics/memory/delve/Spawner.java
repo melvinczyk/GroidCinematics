@@ -39,6 +39,7 @@ final class Spawner {
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(s.entity());
         Entity e = type == null ? null : type.create(level);
         if (!(e instanceof Mob m)) return null;
+        at = fit(level, m, at);
         m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.random.nextFloat() * 360f, 0f);
         m.addTag(MemoryRealm.TAG);
         m.setPersistenceRequired();
@@ -117,6 +118,7 @@ final class Spawner {
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(id);
         Entity e = type == null ? null : type.create(level);
         if (!(e instanceof Mob m)) return null;
+        at = fit(level, m, at);
         m.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, (float) Math.toDegrees(Math.atan2(at.getX() - p.getX(), p.getZ() - at.getZ())), 0f);
         m.addTag(MemoryRealm.TAG);
         m.addTag(ELITE);
@@ -125,6 +127,28 @@ final class Spawner {
         if (!level.addFreshEntity(m)) return null;
         if (mobLevel > 0 && Levels.available()) Levels.stamp(m, mobLevel);                         // the orb's rating, as every delve foe (its kit adds no depth ramp then)
         return m;
+    }
+
+    /**
+     * Where {@code m}'s whole body fits: {@code at} when nothing solid is in its box there, else the nearest cell (rings out to 8, two up or down) whose box is
+     * clear and that has ground under it. A foe set down inside a wall suffocates and dies at once, which is how a champion was lost in a tram station.
+     */
+    static BlockPos fit(ServerLevel level, Mob m, BlockPos at) {
+        if (clear(level, m, at)) return at;
+        for (int ring = 1; ring <= 8; ring++)
+            for (int dy : new int[] {0, 1, -1, 2, -2})
+                for (int a = -ring; a <= ring; a++)
+                    for (int b = -ring; b <= ring; b++) {
+                        if (Math.max(Math.abs(a), Math.abs(b)) != ring) continue;
+                        BlockPos q = at.offset(a, dy, b);
+                        if (clear(level, m, q) && !level.getBlockState(q.below()).getCollisionShape(level, q.below()).isEmpty()) return q;
+                    }
+        GroidCinematics.LOG.warn("[delve] no clear ground for {} near {}", m.getType(), at);
+        return at;
+    }
+
+    private static boolean clear(ServerLevel level, Mob m, BlockPos q) {
+        return level.noCollision(m.getType().getAABB(q.getX() + 0.5, q.getY(), q.getZ() + 0.5));
     }
 
     private static void mod(Mob m, Attribute a, UUID id, double v, AttributeModifier.Operation op) {

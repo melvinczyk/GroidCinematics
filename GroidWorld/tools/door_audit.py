@@ -17,7 +17,7 @@ Per template (variants too), against what Floor does (the jigsaw's final state g
 Per set: the start needs a way on besides the main door, the guardian and boss room need a main door. Exit status: number of templates with findings.
 Run from GroidWorld/.
 """
-import argparse, json, os, sys
+import argparse, concurrent.futures, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import room_check as rc
@@ -63,7 +63,7 @@ def audit(path):
         if name.split(":")[-1] in rc.AIR: g.pop(p, None)
         else: g[p] = name
         props[p] = {}
-    w = rc.Walk(size, g, props, jumps=True)
+    w = rc.Walk(size, g, props, jumps=True, cache=True)
 
     def on_edge(q): return q[0] in (0, sx - 1) or q[2] in (0, sz - 1)
 
@@ -143,8 +143,10 @@ def audit(path):
 
 
 def traps(w, seen, home):
-    """The flat patches of {seen} (4 cells or more) from which {home} cannot be walked back to: a list of (patch, what that patch can reach)."""
-    left, out = set(seen), []
+    """The flat patches (4 cells or more) of {seen} from which {home} cannot be walked back to, as (patch, the cells they can reach). One reverse walk from home
+    finds every cell with no way back; the old check walked on from each patch in turn."""
+    stuck = w.trapped(seen, [c for c in home if c in seen])
+    left, out = set(stuck), []
     while left:
         c = left.pop()
         patch, todo = {c}, [c]
@@ -155,9 +157,7 @@ def traps(w, seen, home):
                     left.discard(q)
                     patch.add(q)
                     todo.append(q)
-        if len(patch) < 4: continue
-        r = w.reach([c])
-        if not (r & home): out.append((patch, r))
+        if len(patch) >= 4: out.append((patch, ()))
     return out
 
 
@@ -174,6 +174,9 @@ def main():
     themes = json.load(open(os.path.join(RES, "memory/delve/themes.json"), encoding="utf8"))["themes"]
     res, bad, sets = {}, 0, []
     tally = {}
+    jobs = sorted({path_of(tp) for t in themes if not o.only or o.only == t["id"] for r, temps in rooms_of(t) for tp in temps if path_of(tp) and os.path.exists(path_of(tp))})
+    with concurrent.futures.ProcessPoolExecutor() as pool:                                   # every template is its own job: the audit was minutes of one core
+        done = dict(zip(jobs, pool.map(audit, jobs, chunksize=2)))
     for t in themes:
         if o.only and o.only != t["id"]: continue
         mains, plain = {}, {}
@@ -182,7 +185,7 @@ def main():
                 f = path_of(tp)
                 if f is None or not os.path.exists(f):
                     print(f"{t['id']:16} {tp}: template missing"); bad += 1; continue
-                x = audit(f)
+                x = done[f]
                 res[tp] = x
                 mains[r["id"]] = sum(1 for d in x["doors"] if d[2])
                 plain[r["id"]] = sum(1 for d in x["doors"] if not d[2])

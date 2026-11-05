@@ -74,6 +74,10 @@ public final class Delve {
     private final List<Entity> labels = new ArrayList<>();
     private final List<Pick> pickups = new ArrayList<>();
     private final Map<Integer, List<Entity>> signs = new HashMap<>();
+    /** Foes that wander the empty rooms between fights (docs/delve/FLOW.md): no doors bar, and each pays Fragments when it falls. */
+    private record Wander(Mob m, int value) {}
+
+    private final List<Wander> wanderers = new ArrayList<>();
 
     private int floorNo, clearedHere, fragments, age, hold, rerolls, pedCooldown, groups;
     private boolean broken;                      // the boss could not be made: the run is called off
@@ -839,7 +843,6 @@ public final class Delve {
         Floor.Chamber s = floor.rooms.get(0);
         s.visited = s.cleared = true;
         last = s;
-        for (Floor.Chamber c : floor.rooms) signs(c);
         BlockPos at = s.center;
         p.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), 0f);
         p.fallDistance = 0;
@@ -972,6 +975,7 @@ public final class Delve {
         if (ended) return null;
         try {
             collect(p);
+            wander(p);
             return step(p);
         } catch (RuntimeException e) {
             GroidCinematics.LOG.error("[delve] the run broke", e);
@@ -1097,21 +1101,80 @@ public final class Delve {
             case EVENT -> event(p, c);
             case RELIQUARY -> relicPick(p, () -> c.cleared = true);
             case NEMESIS -> shrine(p, c);
-            case EXPLORE, HALL -> quietRoom(p, c);
+            case EXPLORE, HALL, PASSAGE -> quietRoom(p, c);
             default -> c.cleared = true;
         }
     }
 
-    /** A room with nothing waiting in it (docs/delve/FLOW.md): one in three holds a small find, for whoever looks round. */
+    /**
+     * A room with nothing waiting in it (docs/delve/FLOW.md), entered for the first time: what is between the fights. Some hold a wandering pack that pays
+     * Fragments for every foe, some a cache to open (a few of them trapped), none bar a door.
+     */
     private void quietRoom(ServerPlayer p, Floor.Chamber c) {
         c.cleared = true;
-        if (rnd.nextInt(3) != 0 || c.low.isEmpty()) return;
-        int g = ++groups, pay = 4 + depth() / 2;
-        ped(g, spots(c, 1, p.blockPosition()).get(0), Component.literal("Left behind\n" + pay + " Fragments").withStyle(net.minecraft.ChatFormatting.YELLOW), DelveItems.fragment(5), () -> {
+        if (c.low.isEmpty()) return;
+        boolean passage = c.kind == RoomKind.PASSAGE;
+        if (rnd.nextInt(100) < (passage ? 30 : c.kind == RoomKind.HALL ? 45 : 55)) {
+            roam(p, c, 2 + rnd.nextInt(2) + (c.kind == RoomKind.HALL ? 1 : 0) + depth() / 8);
+            return;
+        }
+        if (rnd.nextInt(100) < (passage ? 15 : 50)) cache(p, c);
+    }
+
+    /** A pack that roams: {@code n} foes of the set at the far side of the room, hunting the player, each worth Fragments. */
+    private void roam(ServerPlayer p, Floor.Chamber c, int n) {
+        List<Director.Spawn> pack = director.adds(theme, depth(), Director.budget(depth(), unquiet) * 0.5, rnd);
+        if (pack.size() > n) pack = pack.subList(0, n);
+        List<BlockPos> cells = new ArrayList<>(c.low);
+        cells.addAll(c.high);
+        cells.removeIf(b -> b.distSqr(p.blockPosition()) < 64);
+        if (cells.isEmpty()) return;
+        int made = 0;
+        for (Director.Spawn sp : pack) {
+            Mob m = Spawner.spawn(level, cells.get(rnd.nextInt(cells.size())), sp, depth(), null, unquiet, p, director.mobLevel(depth()));
+            if (m == null) continue;
+            wanderers.add(new Wander(m, 3 + depth() / 2 + (sp.elite() ? 6 : 0)));
+            made++;
+        }
+        if (made > 0) level.playSound(null, p.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 0.8f, 0.7f);
+    }
+
+    /** Wanderers that fell pay out where they fell; ones that were only removed pay nothing. */
+    private void wander(ServerPlayer p) {
+        if (wanderers.isEmpty()) return;
+        for (var it = wanderers.iterator(); it.hasNext(); ) {
+            Wander w = it.next();
+            if (w.m().isAlive()) {
+                if (age % 40 == 0 && w.m().getTarget() == null) w.m().setTarget(p);
+                continue;
+            }
+            it.remove();
+            if (w.m().getRemovalReason() == Entity.RemovalReason.KILLED || w.m().deathTime > 0) award(w.value(), w.m().position());
+        }
+    }
+
+    /**
+     * A cache lying in the room: stand on it to open it. Most pay a handful of Fragments, one in six a pick of gear, and one in three is trapped: opening it
+     * wakes a pack from the room's edges (no doors bar, but it is a fight).
+     */
+    private void cache(ServerPlayer p, Floor.Chamber c) {
+        int g = ++groups;
+        boolean trapped = rnd.nextInt(3) == 0, rich = rnd.nextInt(6) == 0;
+        int pay = (rich ? 20 : 6) + depth();
+        ped(g, spots(c, 1, p.blockPosition()).get(0), Component.literal(rich ? "A sealed cache" : "A cache").withStyle(net.minecraft.ChatFormatting.YELLOW),
+                new ItemStack(rich ? net.minecraft.world.item.Items.ENDER_CHEST : net.minecraft.world.item.Items.CHEST), () -> {
+            level.playSound(null, c.center, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 1f, 1f);
             award(pay, Vec3.atCenterOf(c.center));
+            if (trapped) {
+                level.playSound(null, c.center, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, 1.6f);
+                say(p, "It was trapped!");
+                roam(p, c, 3 + depth() / 6);
+            }
+            if (rich) gearPick(p, c, RunLoot.Source.ELITE, () -> { });
             return true;
         });
     }
+
 
     private void ambush(ServerPlayer p, Floor.Chamber c) {
         level.setBlock(c.center, Blocks.AIR.defaultBlockState(), 3);
@@ -1955,28 +2018,7 @@ public final class Delve {
         }
     }
 
-    // ---- signs over the doorways: what lies beyond ----
-
-    private void signs(Floor.Chamber c) {
-        for (int d = 0; d < c.at.link.length; d++) {
-            int to = c.at.link[d];
-            if (to < 0) continue;
-            Floor.Chamber t = floor.rooms.get(to);
-            if (t.kind == RoomKind.START || t.kind == RoomKind.PASSAGE || t.kind == RoomKind.HALL || t.kind == RoomKind.EXPLORE) continue;
-            BlockPos at = floor.sign(c, t);
-            if (at == null) continue;
-            MutableComponent text = Component.literal(t.kind.label).withStyle(t.kind.fights ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.AQUA);
-            if (t.kind.fights && t.goal != Goal.PURGE && t.goal != Goal.BOSS) text.append(Component.literal(": " + t.goal.label).withStyle(net.minecraft.ChatFormatting.YELLOW));
-            if (t.reward != Reward.NONE) text.append(Component.literal("\n" + t.reward.label).withStyle(net.minecraft.ChatFormatting.WHITE));
-            if (t.mutator != null) text.append(Component.literal("\n" + t.mutator.label).withStyle(net.minecraft.ChatFormatting.RED));
-            if (t.bounty != Bounty.NONE) text.append(Component.literal("\n" + t.bounty.label).withStyle(net.minecraft.ChatFormatting.GREEN));
-            if (t.foe != null && Encounters.variant(t.foe) != null && (t.kind != RoomKind.NEMESIS || build.oath != null && build.oath.nemesis()))
-                text.append(Component.literal("\n" + Encounters.variant(t.foe).name()).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
-            if (t.kind == RoomKind.NEMESIS) text.append(Component.literal("\nOptional. Hard. Pays a relic and a gem").withStyle(net.minecraft.ChatFormatting.RED));
-            if (t.kind == RoomKind.BOSS) for (Fight.BossRule r : bossRules) text.append(Component.literal("\n" + r.label + ": " + r.desc).withStyle(net.minecraft.ChatFormatting.RED));
-            signs.computeIfAbsent(to, k -> new ArrayList<>()).add(label(at, text, 0.0));
-        }
-    }
+    // ---- door signs were removed: what lies beyond a door is a surprise ----
 
     private void dropSigns(Floor.Chamber c) {
         List<Entity> l = signs.remove(c.idx);
@@ -1987,6 +2029,8 @@ public final class Delve {
     }
 
     private void clearLabels() {
+        for (Wander w : wanderers) w.m().discard();
+        wanderers.clear();
         for (Entity e : labels) e.discard();
         labels.clear();
         peds.clear();
@@ -2083,6 +2127,10 @@ public final class Delve {
     }
 
     private void take(ServerPlayer p, Pick k) {
+        take(p, k, true);
+    }
+
+    private void take(ServerPlayer p, Pick k, boolean sound) {
         if (k.key()) {
             ItemStack s = k.e().getItem().copy();
             if (!p.getInventory().add(s)) p.drop(s, false);
@@ -2090,7 +2138,20 @@ public final class Delve {
             say(p, "A key.");
         } else {
             fragments += k.value();
-            level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.35f, 1.2f + Math.min(0.8f, k.value() / 30f));
+            if (sound) fragmentSound(p, k.value());
+        }
+    }
+
+    /** What taking a heap sounds like: a bright chime for a splinter, a ring and a rising note for a cluster, a full chord for a hoard. */
+    private void fragmentSound(ServerPlayer p, int value) {
+        BlockPos at = p.blockPosition();
+        float pitch = 1.3f + (rnd.nextFloat() - 0.5f) * 0.2f;
+        level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9f, pitch);
+        level.playSound(null, at, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.35f, pitch + 0.2f);
+        if (value >= 5) level.playSound(null, at, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 0.7f, 1.2f);
+        if (value >= 25) {
+            level.playSound(null, at, SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.45f, 1.6f);
+            level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.9f, 1.1f);
         }
     }
 
@@ -2098,10 +2159,11 @@ public final class Delve {
     private void collectAll(@Nullable ServerPlayer p) {
         for (Pick k : pickups) {
             if (!k.e().isAlive()) continue;
-            if (p != null) take(p, k);
+            if (p != null) take(p, k, false);
             else fragments += k.value();
             k.e().discard();
         }
+        if (p != null && !pickups.isEmpty()) fragmentSound(p, 5);
         pickups.clear();
     }
 
