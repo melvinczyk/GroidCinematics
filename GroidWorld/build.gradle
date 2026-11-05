@@ -213,6 +213,8 @@ tasks.named('jar', Jar).configure {
 // ./gradlew test ; -Pgolden.update rewrites the snapshots in src/test/resources/golden (only after a deliberate behaviour change)
 tasks.named('test', Test).configure {
     useJUnitPlatform()
+    // test classes run in parallel JVMs (the Wisp golden tests are the long ones and are split into classes for this)
+    maxParallelForks = 4
     // the snapshots and the Wisp's case files are read from this mod's folder (tools/, src/test/resources/golden)
     workingDir = projectDir
     if (project.hasProperty('golden.update')) systemProperty 'golden.update', 'true'

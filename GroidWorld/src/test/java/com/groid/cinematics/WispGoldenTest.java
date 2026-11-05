@@ -27,26 +27,6 @@ class WispGoldenTest {
     @Test void mindLost() throws Exception { Golden.check("wisp_mind_lost", run("WispMind", "--lost", "tools/wisp_lost_cases.txt")); }
     @Test void mindThanks() throws Exception { Golden.check("wisp_mind_thanks", run("WispMind", "--thanks", "tools/wisp_thanks_cases.txt")); }
 
-    /** Every case sentence, through every reader that takes sentences as arguments. */
-    @Test void readers() throws Exception {
-        String[] all = sentences();
-        var rng = Class.forName(WISP + "WispQA").getDeclaredField("RNG");      // its sample answer is a random pick: seed it
-        rng.setAccessible(true);
-        for (String cls : List.of("WispCalc", "WispQA", "WispJunkAsk", "WispScanAsk", "WispUndo", "WispAffect", "WispMemory", "WispView", "WispGive")) {
-            ((java.util.Random) rng.get(null)).setSeed(7);                       // right before each run: other tests draw from it too
-            Golden.check("wisp_reader_" + cls, run(cls, all));
-        }
-    }
-
-    /** The full parse (intent, slot, score, guess) and the hearing repair of every case sentence, not only the runner's pass count. */
-    @Test void parses() throws Exception {
-        var parse = Class.forName(WISP + "WispTalk").getMethod("parse", String.class);
-        var pick = Class.forName(WISP + "WispHearing").getMethod("pick", List.class);
-        StringBuilder out = new StringBuilder();
-        for (String s : sentences()) out.append(s).append("  ->  ").append(parse.invoke(null, s)).append("  heard: ").append(pick.invoke(null, List.of(s))).append('\n');
-        Golden.check("wisp_parses", out.toString());
-    }
-
     static String[] sentences() throws Exception {
         List<String> out = new ArrayList<>();
         for (String f : List.of("wisp_cases", "wisp_context_cases", "wisp_give_cases", "wisp_relay_cases", "wisp_split_cases", "wisp_addressing_cases", "wisp_junk_cases"))
