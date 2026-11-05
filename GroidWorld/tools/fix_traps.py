@@ -56,6 +56,29 @@ def patches(cells, least=4):
     return out
 
 
+def rim_ladder(R, region, good, w, span=48):
+    """For a pit no wall-hung ladder reaches the top of: a ladder up a wall of the pit, past the rim (the wall cut through where it is in the way), whose top
+    steps sideways onto floor that leads back. (cost, x, z, lo, hi, facing, cuts). The wall behind the ladder must be solid the whole way."""
+    best = None
+    for (x, y, z) in region:
+        for f, (dx, dz) in K.FACES.items():
+            qx, qz = x + dx, z + dz
+            if not (1 <= qx < R.sx - 1 and 1 <= qz < R.sz - 1): continue
+            for back, (bx, bz) in K.FACES.items():
+                px, pz = qx + bx, qz + bz
+                if not (1 <= px < R.sx - 1 and 1 <= pz < R.sz - 1) or (px, pz) == (x, z): continue
+                for L in range(y + 1, min(R.sy - 2, y + span)):
+                    # the top steps out sideways (not back into the wall) onto good floor at feet height L
+                    if not any((qx + ox, L, qz + oz) in good for o, (ox, oz) in K.FACES.items() if o != back): continue
+                    cut = [yy for yy in range(y, L + 2) if w.solid((qx, yy, qz))]
+                    if len(cut) > 4: continue
+                    if not all(w.solid((px, yy, pz)) for yy in range(y, L + 1)): continue
+                    cost = (L - y) + 4 * len(cut)
+                    if best is None or cost < best[0]: best = (cost, qx, qz, y, L, K.OPP[back], len(cut))
+                    break
+    return best
+
+
 def mend(path, dry=False):
     name = os.path.relpath(path, K.STRUCTURES)[:-4]
     R = re_.load(name)
@@ -70,12 +93,21 @@ def mend(path, dry=False):
         for reg in regs:
             best = K._ladder_for(R, reg, good, w, span=48)
             if best: break
-        if best is None: left = sum(map(len, regs)); break
-        _, qx, qz, yb, y, facing, (bx, bz) = best
-        for yy in range(yb, y):
-            if R.is_air(bx, yy, bz): R.set(bx, yy, bz, R.P.pillar[0] if R.P else "stone_bricks", **(R.P.pillar[1] if R.P else {}))
-            R.set(qx, yy, qz, "ladder", facing=facing)
-        for yy in (y, y + 1): R.air(qx, yy, qz)
+        if best is not None:
+            _, qx, qz, yb, y, facing, (bx, bz) = best
+            for yy in range(yb, y):
+                if R.is_air(bx, yy, bz): R.set(bx, yy, bz, R.P.pillar[0] if R.P else "stone_bricks", **(R.P.pillar[1] if R.P else {}))
+                R.set(qx, yy, qz, "ladder", facing=facing)
+            for yy in (y, y + 1): R.air(qx, yy, qz)
+        else:
+            rim = None
+            for reg in regs:
+                rim = rim_ladder(R, reg, good, w)
+                if rim: break
+            if rim is None: left = sum(map(len, regs)); break
+            _, qx, qz, yb, top, facing, _ = rim
+            for yy in range(yb, top + 1): R.set(qx, yy, qz, "ladder", facing=facing)
+            R.air(qx, top + 1, qz)
         ladders += 1
     if ladders and not dry: re_.save(R, name)
     return name, ladders, left
