@@ -15,48 +15,38 @@ Nothing here is ported or built. Every jar is a third-party mod: check each lice
 | Sharp Sweet | `kotmsharpsweet-1.1.0-forge-1.20.1.jar` | `kotmsharpsweet` | Dragan, Dragan Arms and Nectra (GeckoLib) |
 | Monster Expansion | `monsterexpansion-1.20.1-v0.7.6.jar` | `monsterexpansion` | Compiled Java models, **no GeckoLib files**: needs in-game look or a Java-model port |
 
-## Final answers (2026-11-05, from the picker: `tools/beast_picker/`)
+## Final answers (2026-11-05, second pass, from the picker: `tools/beast_picker/`)
 
-The owner went through all 171 entries of 11 mods (the six above plus Antarchy, Earth and Water, Infinity, King Gumborah, Anthology: no mobs) in the picker and answered each Beast, Maybe or Not.
-This **supersedes the earlier 26 / 11 / 38 split**. Counts: 37 Beast, 19 Maybe, 63 Not, 1 undecided.
+The owner went through every mob of 11 mods (the six above plus Antarchy, Earth and Water, Infinity, King Gumborah; Anthology has no mobs) in the picker and answered each Beast, Maybe or Not.
+This **supersedes the earlier splits** (first 26 / 11 / 38, then 37 / 19 / 63). Counts: **52 Beast, 2 Maybe, 76 Not, none undecided.**
 
 `*` = maybe memory boss (Delve or Boss Rush instead of the far lands).
 
-### Beast (37)
+### Beast (52)
 
-- **M3H:** Bulldrome, Nargacuga, Plesioth (also picked from Unnamed Monster: choose one), Popo, Zamtrios
-- **Unnamed Monster:** Anjanath, Barroth, Jyuratodus, Plesioth (see above), Rathalos
-- **Kaiju Calamity:** Anguirus (fish), Nectra (fish), Kinghog, Nostarion, Grumpzilla*, Lucimus*, Jet Oxuwar*, Vissiyah* (base and phases 1, 2, 3: four models of one boss)
-- **Grugantuar:** Grugantuar* (three damage-state skins)
-- **Sharp Sweet:** Dragan (same model as Earth and Water's)
-- **Earth and Water:** Anglopine, Titano Salmon
-- **Antarchy:** King, Kraken, Manticore, Nightmare, Queen, Spit Bug, Springbug, Stratoshark
-- **Monster Expansion:** Leivekilth, Rakoth, Skrythe
-- **King Gumborah:** King Gumborah (texture only, no model preview)
+- **M3H (11):** Arzuros, Barioth, Basarios, Bulldrome, Nargacuga, Plesioth (also picked from Unnamed Monster: choose one), Popo, Rhenokaika, Tetsucabra, Uragaan, Zamtrios
+- **Unnamed Monster (8):** Anjanath, Barroth, Great Girros, Great Jagras, Jyuratodus, Plesioth (see above), Rathalos, Zinogre
+- **Kaiju Calamity (11):** Anguirus (fish), Nectra (fish), Kinghog, Nostarion, Grumpzilla*, Lucimus*, Jet Oxuwar*, Vissiyah* (base and phases 1, 2, 3: four models of one boss)
+- **Grugantuar (1):** Grugantuar* (three damage-state skins)
+- **Sharp Sweet (2):** Dragan, Nectra (the same Nectra as the Kaiju fish form?)
+- **Earth and Water (3):** Anglopine, Dragan (same model as Sharp Sweet's), Titano Salmon
+- **Antarchy (11):** Basilisk, Hercules Beetle, King, Kraken, Manticore, Mantis, Nightmare, Queen, Spit Bug, Springbug, Stratoshark
+- **Monster Expansion (4):** Arborix, Leivekilth, Rakoth, Skrythe
+- **King Gumborah (1):** King Gumborah (texture only, no model preview)
 
-### Maybe (19)
+### Maybe (2)
 
-- **M3H:** Arzuros, Barioth, Basarios, Blangonga, Rhenokaika, Tetsucabra, Uragaan
-- **Unnamed Monster:** Great Girros, Great Jagras, Zinogre
-- **Sharp Sweet:** Nectra (also Nectra (fish) in Kaiju Calamity)
-- **Earth and Water:** Dragan (same as Sharp Sweet's)
-- **Antarchy:** Basilisk, Emperor Scorpion, Lucid, Mantis
-- **Monster Expansion:** Arborix, Ignathos, Rhyza
+- Emperor Scorpion (Antarchy), Rhyza (Monster Expansion)
 
-### Undecided (1)
+### Not (76)
 
-- Bulldrome (Unnamed Monster): M3H's Bulldrome is a Beast; decide whether this one is the same pick.
+- **M3H:** Anteka, Apceros, Aptonoth, Blangonga, Bullfango, Gendrome, Genprey, Giadrome, Giaprey, Hermitaur, Iodrome, Ioprey, Khezu, Kut-Ku, Malfestio, Palico, Somnacanth, Velocidrome, Velociprey, Vespoid
+- **Unnamed Monster:** Baby Seikret, Bitterbug, Bulldrome, Felyne, Gastodon, Gekko, Genprey, Giaprey, Jagras, Porkeplume, Seikret, Velociprey
+- **Kaiju Calamity:** Baby G. **Sharp Sweet:** Dragan Arms. **Earth and Water:** Nectra
+- **Antarchy (37):** Alpha Jerry, Ant, Apple Cow (and baby), Bed Bug, Big Bertha, Brutalfly, Butterfly, Caterpillar, Cheep, Crawling Blight, Dorrie, Easter Bunny, Elka (and baby), Eye Of The Storm, Flying Squirrel, Flytrap, Gamma Jerry, Infant Jerry, Lucid, Mature Jerry, Molevore, Moleworm, Ouranwood Deer (and baby), Prince, Princess, Reverie, Rolly Polly, Scorpion, Skulking Fright, Stink Bug, Termite, Toreterror, Wasp, Worm Large
+- **Monster Expansion:** Ignathos, Kobeko. **Infinity:** Ant, Bishop
 
-### Not (63)
-
-- **M3H:** Anteka, Apceros, Aptonoth, Bullfango, Gendrome, Genprey, Giadrome, Giaprey, Hermitaur, Iodrome, Ioprey, Khezu, Kut-Ku, Malfestio, Palico, Somnacanth, Velocidrome, Velociprey, Vespoid
-- **Unnamed Monster:** Baby Seikret, Bitterbug, Felyne, Gastodon, Gekko, Genprey, Giaprey, Jagras, Porkeplume, Seikret, Velociprey
-- **Kaiju Calamity:** Baby G
-- **Sharp Sweet:** Dragan Arms. **Earth and Water:** Nectra (also in Sharp Sweet)
-- **Antarchy:** Alpha Jerry, Ant, Apple Cow (and baby), Bed Bug, Big Bertha, Brutalfly, Butterfly, Caterpillar, Cheep, Crawling Blight, Dorrie, Easter Bunny, Elka (and baby), Eye Of The Storm, Flying Squirrel, Flytrap, Gamma Jerry, Hercules Beetle, Infant Jerry, Mature Jerry, Molevore, Moleworm, Ouranwood Deer (and baby), Prince, Princess, Reverie, Rolly Polly, Scorpion, Skulking Fright, Stink Bug, Termite, Toreterror, Wasp, Worm Large
-- **Monster Expansion:** Kobeko. **Infinity:** Ant, Bishop
-
-Changes from the first pass: Basarios, Great Girros and Great Jagras moved Skip to Maybe; the new mods are Antarchy (8 Beast, 4 Maybe), Earth and Water (2 Beast), King Gumborah (Beast), Infinity (Not).
+Duplicates to settle: **Plesioth** (M3H or Unnamed Monster), **Dragan** (Sharp Sweet or Earth and Water: one model), **Nectra** (Kaiju fish, Sharp Sweet; Earth and Water's is a Not). With 52 Beasts this is a long list: the next step is a first release subset.
 
 ## Observations for the design
 
