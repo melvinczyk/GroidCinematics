@@ -1,0 +1,377 @@
+package com.groid.cinematics.added.kotm.grumpzilla;
+
+import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.SlowRotMoveControl;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * GROID: Grumpzilla (KOTM Kaiju Chronicles), from its hostile form BossGrumpzilla. The attack clock, the atomic breath, the echo beam, the sculk corruption and the night strength are kept,
+ * every block change under mobGriefing. The rider's roar and sprint are given to the AI. Not ported: taming, riding, sitting, rival targeting, the Grumpy baby and its growth, the hide drop.
+ */
+public class GrumpzillaEntity extends KotmBeast {
+    // the original reset at 430, so its attack_4 on 477 never ran: the clock now reaches it, one tick after the beam ends
+    private static final int CYCLE = 478;
+    private static final int BEAM_TICKS = 95;
+    private static final int BEAM_CHARGE = 10;
+    private static final double SPRINT_FROM = 32.0D;
+
+    private int clock;
+    private boolean beamActive;
+    private int beamTimer;
+    private int beamCharge;
+    private int sprintTicks;
+
+    public GrumpzillaEntity(EntityType<? extends GrumpzillaEntity> type, Level level) {
+        super(type, level);
+        this.xpReward = 1954;
+        this.moveControl = new SlowRotMoveControl(this);
+        this.setMaxUpStep(4.0F);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.25D).add(Attributes.MAX_HEALTH, 700.0D).add(Attributes.ARMOR, 20.0D).add(Attributes.ATTACK_DAMAGE, 35.0D)
+                .add(Attributes.FOLLOW_RANGE, 128.0D).add(Attributes.KNOCKBACK_RESISTANCE, 10.0D).add(Attributes.ATTACK_KNOCKBACK, 8.0D);
+    }
+
+    @Override
+    protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("smash", this::smash);
+        moves.put("crush", this::crush);
+        moves.put("shove", this::shove);
+        moves.put("roar", this::roar);
+        moves.put("bellow", this::bellow);
+        moves.put("atomic", this::atomic);
+        moves.put("breath", this::breath);
+        moves.put("beam", this::riderBeam);
+        moves.put("sprint", () -> sprintTicks = 100);
+    }
+
+    @Override
+    protected String defaultTexture() {
+        return "grumpzilla";
+    }
+
+    @Override
+    protected String loopAnim(boolean moving) {
+        if (!moving) return idleAnim();
+        return isAggressive() || isSprinting() ? "walk_aggro" : walkAnim();
+    }
+
+    @Override
+    protected String deathAnim() {
+        return "roar";
+    }
+
+    @Override
+    protected int deathTicks() {
+        return 20;
+    }
+
+    @Override
+    protected String meleeAnim() {
+        return "attack_1";
+    }
+
+    @Override
+    protected BossEvent.BossBarColor barColor() {
+        return BossEvent.BossBarColor.BLUE;
+    }
+
+    @Override
+    protected double meleeSpeed() {
+        return 1.4D;
+    }
+
+    @Override
+    protected double meleeReachSqr(LivingEntity target) {
+        return 64.0D;
+    }
+
+    @Override
+    public MobType getMobType() {
+        return MobType.UNDEFINED;
+    }
+
+    @Override
+    public boolean canChangeDimensions() {
+        return false;
+    }
+
+    @Override
+    protected boolean immuneTo(DamageSource s) {
+        // the original's filter
+        return s.is(DamageTypes.IN_FIRE) || s.is(DamageTypes.FALL) || s.is(DamageTypes.CACTUS) || s.is(DamageTypes.DROWN) || s.is(DamageTypes.FALLING_ANVIL);
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return GrumpzillaReg.IDLE.get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource s) {
+        return GrumpzillaReg.HURT.get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return GrumpzillaReg.ROAR.get();
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState block) {
+        playSound(GrumpzillaReg.WALK.get(), 0.15F, 1.0F);
+    }
+
+    /** The tameable form's entrance (the boss form had none): no root, it walks while it roars, as there. */
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData data, CompoundTag tag) {
+        SpawnGroupData d = super.finalizeSpawn(world, difficulty, reason, data, tag);
+        play("roar", 80);
+        sound(SoundEvents.WARDEN_ROAR, 1.0F);
+        return d;
+    }
+
+    @Override
+    protected void combatTick(LivingEntity target) {
+        passives();
+        tickSprint(target);
+        if (isAggressive()) {
+            clock = clock + 1 >= CYCLE ? 0 : clock + 1;
+            switch (clock) {
+                case 69 -> smash();
+                case 117, 357 -> roar();
+                case 205 -> bellow();
+                case 261 -> crush();
+                case 381 -> atomic();
+                case 477 -> shove();
+                default -> {}
+            }
+        }
+        tickBeam();
+    }
+
+    /** GrumpIdle and the walking procedure: regeneration, strength by night, dolphin's grace, the body clearing its way, the ground going to sculk. */
+    private void passives() {
+        if (tickCount % 60 == 0) addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, false, false));
+        if (level().isDay()) removeEffect(MobEffects.DAMAGE_BOOST);
+        else if (tickCount % 20 == 0 || !hasEffect(MobEffects.DAMAGE_BOOST)) addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, 1, false, false));
+        if (isInWaterOrBubble()) addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 100, 3, false, false));
+        // the original's grumpair template: 9 wide, 10 tall of air every tick; soft blocks every half second here
+        else if (tickCount % 10 == 0) carve(4, 10, 3.0F);
+        if (tickCount % 25 == 0) corrupt();
+    }
+
+    private boolean griefing() {
+        return level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
+    }
+
+    /** What none of its sculk may replace. The wither tag holds the bedrock of the original's list and the other blocks that must never go. */
+    private static boolean hardened(BlockState s) {
+        return s.isAir() || s.is(BlockTags.WITHER_IMMUNE) || s.is(Blocks.OBSIDIAN) || s.is(Blocks.CRYING_OBSIDIAN);
+    }
+
+    private void corrupt() {
+        if (!griefing()) return;
+        ServerLevel s = server();
+        BlockPos base = blockPosition();
+        for (int i = 0; i < 20; i++) {
+            BlockPos p = base.offset(random.nextInt(17) - 8, random.nextInt(3) - 1, random.nextInt(17) - 8);
+            BlockState state = s.getBlockState(p);
+            if (hardened(state) || !state.getFluidState().isEmpty() || state.is(Blocks.SCULK) || state.is(Blocks.SCULK_CATALYST)) continue;
+            s.setBlock(p, random.nextInt(100) < 70 ? Blocks.SCULK.defaultBlockState() : Blocks.SCULK_CATALYST.defaultBlockState(), 3);
+            double px = p.getX() + 0.5D + (random.nextDouble() - 0.5D), py = p.getY() + 0.5D + (random.nextDouble() - 0.5D), pz = p.getZ() + 0.5D + (random.nextDouble() - 0.5D);
+            s.sendParticles(ParticleTypes.SCULK_SOUL, px, py, pz, 4, 0.2D, 0.2D, 0.2D, 0.02D);
+            s.sendParticles(ParticleTypes.SOUL, px, py, pz, 3, 0.15D, 0.15D, 0.15D, 0.03D);
+            if (random.nextFloat() < 0.3F) s.sendParticles(ParticleTypes.ASH, px, py, pz, 3, 0.25D, 0.2D, 0.25D, 0.02D);
+        }
+    }
+
+    /** The rider's sprint key, given to the AI: its speed V and sprint flag, to close on a far target. */
+    private void tickSprint(LivingEntity target) {
+        if (target != null && target.isAlive() && isAggressive() && !hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && distanceTo(target) > SPRINT_FROM) sprintTicks = Math.max(sprintTicks, 5);
+        if (sprintTicks > 0) {
+            sprintTicks--;
+            addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 5, 5, false, false));
+            setSprinting(true);
+        } else if (isSprinting()) {
+            setSprinting(false);
+        }
+    }
+
+    private void slowed(int ticks, int amplifier) {
+        addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, amplifier, false, false));
+    }
+
+    private void smash() {
+        play("attack_2", 20);
+        slowed(24, 6);
+        server().sendParticles(ParticleTypes.ASH, getX(), getY(), getZ(), 20, 1.0D, 1.0D, 1.0D, 1.0D);
+        sound(GrumpzillaReg.HIT.get(), 1.0F, 0.5F);
+    }
+
+    private void crush() {
+        play("attack_3", 25);
+        slowed(30, 1);
+        server().sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, getX(), getY(), getZ(), 20, 0.5D, 0.5D, 0.5D, 1.0D);
+        sound(SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, 1.0F, 0.5F);
+    }
+
+    private void shove() {
+        play("attack_4", 25);
+        slowed(24, 6);
+        double x = getX(), y = getY(), z = getZ();
+        server().sendParticles(ParticleTypes.ASH, x, y, z, 20, 1.0D, 1.0D, 1.0D, 1.0D);
+        sound(GrumpzillaReg.HIT.get(), 1.0F, 0.5F);
+        AABB box = new AABB(x - 6.0D, y, z - 6.0D, x + 6.0D, y + 3.0D, z + 6.0D);
+        for (LivingEntity t : foes(6.0D)) {
+            if (!t.getBoundingBox().intersects(box)) continue;
+            Vec3 knock = new Vec3(t.getX() - x, 0.5D, t.getZ() - z).normalize().scale(3.5D);
+            fling(t, knock.x, knock.y, knock.z);
+        }
+    }
+
+    private void roar() {
+        play("roar", 80);
+        sound(SoundEvents.WARDEN_ROAR, 1.0F, 0.5F);
+        LivingEntity t = getTarget();
+        if (t != null) {
+            t.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 120, 1));
+            t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
+        }
+    }
+
+    /** The rider's roar key, given to the AI: it plants itself and bellows. */
+    private void bellow() {
+        play("roar", 80);
+        sound(GrumpzillaReg.ROAR.get(), 1.0F);
+        slowed(95, 8);
+    }
+
+    /** Clock tick 381: two procedures fire together, the beam at once and the breath 35 ticks in. */
+    private void atomic() {
+        play("roar", 80);
+        sound(SoundEvents.WARDEN_SONIC_CHARGE, 1.0F);
+        startBeam();
+        after(35, this::breath);
+    }
+
+    /** The rider's ability key: the same beam on its own, with the roar sound. The clock's atomic already fires it, so it holds no slot of its own. */
+    private void riderBeam() {
+        play("roar", 80);
+        sound(GrumpzillaReg.ROAR.get(), 1.0F);
+        startBeam();
+    }
+
+    /** One burst along the look, out to 80: a blast at every step, 15 of dragon's breath, sculk around it. */
+    private void breath() {
+        ServerLevel s = server();
+        Vec3 eye = getEyePosition(1.0F);
+        Vec3 look = getLookAngle().normalize();
+        boolean grief = griefing();
+        for (double d = 0.0D; d < 80.0D; d += 0.6D) {
+            Vec3 at = eye.add(look.scale(d));
+            s.sendParticles(ParticleTypes.SONIC_BOOM, at.x, at.y, at.z, 1, 0.02D, 0.02D, 0.02D, 0.0D);
+            s.sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y, at.z, 2, 0.02D, 0.02D, 0.02D, 0.0D);
+            s.sendParticles(ParticleTypes.SOUL, at.x, at.y, at.z, 2, 0.03D, 0.03D, 0.03D, 0.0D);
+            for (LivingEntity t : foes(at.x, at.y, at.z, 0.6D)) t.hurt(damageSources().dragonBreath(), 15.0F);
+            blast(at.x, at.y, at.z, 1.5F);
+            if (!grief) continue;
+            BlockPos here = BlockPos.containing(at);
+            for (int i = 0; i < 5; i++) {
+                BlockPos p = here.offset(random.nextInt(9) - 4, random.nextInt(5) - 2, random.nextInt(9) - 4);
+                if (hardened(s.getBlockState(p))) continue;
+                int pick = random.nextInt(100);
+                s.setBlock(p, (pick < 50 ? Blocks.SCULK : pick < 75 ? Blocks.SCULK_VEIN : pick < 90 ? Blocks.SCULK_SENSOR : Blocks.SCULK_CATALYST).defaultBlockState(), 3);
+            }
+        }
+    }
+
+    private void startBeam() {
+        if (beamActive) return;
+        beamActive = true;
+        beamTimer = BEAM_TICKS;
+        beamCharge = BEAM_CHARGE;
+    }
+
+    /** The echo beam: half a second of charge at the mouth, then 85 ticks of a line along the look, out to 90. */
+    private void tickBeam() {
+        if (!beamActive) return;
+        ServerLevel s = server();
+        Vec3 mouth = getEyePosition(1.0F).add(getLookAngle());
+        if (beamTimer <= 0) {
+            beamActive = false;
+            s.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, mouth.x, mouth.y, mouth.z, 20, 0.3D, 0.3D, 0.3D, 0.01D);
+            s.sendParticles(ParticleTypes.SMOKE, mouth.x, mouth.y, mouth.z, 30, 0.4D, 0.4D, 0.4D, 0.01D);
+            return;
+        }
+        beamTimer--;
+        if (beamCharge > 0) {
+            beamCharge--;
+            s.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, mouth.x, mouth.y, mouth.z, 12, 0.5D, 0.5D, 0.5D, 0.02D);
+            s.sendParticles(ParticleTypes.SCULK_CHARGE_POP, mouth.x, mouth.y, mouth.z, 8, 0.5D, 0.5D, 0.5D, 0.02D);
+            return;
+        }
+        Vec3 eye = getEyePosition(1.0F);
+        Vec3 look = getLookAngle().normalize();
+        boolean grief = griefing();
+        int step = 0;
+        for (double d = 0.0D; d <= 90.0D; d++) {
+            step++;
+            Vec3 at = eye.add(look.scale(d));
+            s.sendParticles(ParticleTypes.SOUL, at.x, at.y, at.z, 1, 0.02D, 0.02D, 0.02D, 0.0D);
+            s.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y, at.z, 1, 0.02D, 0.02D, 0.02D, 0.0D);
+            if (step % 5 == 0) {
+                for (int i = 0; i < 6; i++) {
+                    double a = (Math.PI / 3.0D) * i;
+                    double ox = at.x + Math.cos(a) * 0.6D, oy = at.y + (random.nextDouble() - 0.5D) * 0.3D, oz = at.z + Math.sin(a) * 0.6D;
+                    s.sendParticles(ParticleTypes.SONIC_BOOM, ox, oy, oz, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                    s.sendParticles(ParticleTypes.SCULK_CHARGE_POP, ox, oy, oz, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                }
+            }
+            for (LivingEntity t : foes(at.x, at.y, at.z, 0.5D)) t.hurt(damageSources().generic(), 15.0F);
+            BlockPos here = BlockPos.containing(at);
+            if (step % 2 == 0 && !s.getBlockState(here).isAir()) {
+                blast(at.x, at.y, at.z, 5.0F);
+                if (grief) sculkPatch(s, here);
+            }
+        }
+    }
+
+    /** Where the beam lands: 11 wide, 3 tall, every solid block to sculk (two in three) or vein. */
+    private void sculkPatch(ServerLevel s, BlockPos centre) {
+        for (BlockPos p : BlockPos.betweenClosed(centre.offset(-5, -1, -5), centre.offset(5, 1, 5))) {
+            BlockState b = s.getBlockState(p);
+            if (hardened(b) || b.is(Blocks.SCULK_SENSOR) || b.is(Blocks.SCULK_SHRIEKER)) continue;
+            s.setBlock(p, random.nextInt(3) == 1 ? Blocks.SCULK_VEIN.defaultBlockState() : Blocks.SCULK.defaultBlockState(), 3);
+        }
+    }
+}

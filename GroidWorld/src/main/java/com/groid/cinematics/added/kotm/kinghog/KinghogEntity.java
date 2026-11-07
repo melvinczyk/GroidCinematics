@@ -1,0 +1,268 @@
+package com.groid.cinematics.added.kotm.kinghog;
+
+import com.groid.cinematics.added.kotm.KotmBeast;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * GROID: the Kinghog (Hog Kong of KOTM Kaiju Calamity, by kodyd). The original's attack clock, its weakness out of the Nether and its turning of everything nearby are kept. What only a
+ * rider or owner could start goes to the AI: the feral beat, the roar key, the mount punch, the sprint, the trample. Not ported: taming, riding, sitting, the netherite skin (an item), the gauntlet drop.
+ */
+public class KinghogEntity extends KotmBeast {
+    private static final int CYCLE = 381;
+    /** The rider's bar filled by 0.1 a tick to 100: the beat waits as long. */
+    private static final int RAGE_READY = 1000;
+    private static final double CHARGE_FROM = 24.0D;
+
+    private int clock;
+    private int rage;
+    private int forcedCharge;
+
+    public KinghogEntity(EntityType<? extends KinghogEntity> type, Level level) {
+        super(type, level);
+        this.xpReward = 1962;
+        this.setMaxUpStep(3.0F);
+        this.moveControl = new com.groid.cinematics.added.kotm.SlowRotMoveControl(this);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.3D).add(Attributes.MAX_HEALTH, 500.0D).add(Attributes.ARMOR, 12.0D).add(Attributes.ATTACK_DAMAGE, 32.0D)
+                .add(Attributes.FOLLOW_RANGE, 128.0D).add(Attributes.KNOCKBACK_RESISTANCE, 12.0D).add(Attributes.ATTACK_KNOCKBACK, 8.0D);
+    }
+
+    @Override
+    protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("swing", this::swing);
+        moves.put("roar", this::roar);
+        moves.put("fling", this::fling);
+        moves.put("ferral", this::ferral);
+        moves.put("bellow", this::bellow);
+        moves.put("beat", this::beat);
+        moves.put("punch", this::punch);
+        moves.put("charge", () -> forcedCharge = 40);
+    }
+
+    @Override
+    protected String defaultTexture() {
+        return "kinghog";
+    }
+
+    @Override
+    protected String walkAnim() {
+        return "walk2";
+    }
+
+    @Override
+    protected String loopAnim(boolean moving) {
+        if (isSprinting()) return "run";
+        if (!moving) return idleAnim();
+        return isAggressive() ? "run" : walkAnim();
+    }
+
+    @Override
+    protected String meleeAnim() {
+        return "attack_1";
+    }
+
+    @Override
+    protected double meleeReachSqr(LivingEntity target) {
+        return 64.0D;
+    }
+
+    @Override
+    protected boolean immuneTo(DamageSource s) {
+        // the original's filter
+        return s.is(DamageTypes.IN_FIRE) || s.is(DamageTypes.FALL) || s.is(DamageTypes.WITHER) || s.is(DamageTypes.WITHER_SKULL);
+    }
+
+    @Override
+    public SoundEvent getAmbientSound() {
+        return KinghogReg.IDLE.get();
+    }
+
+    @Override
+    public SoundEvent getHurtSound(DamageSource ds) {
+        return KinghogReg.HURT.get();
+    }
+
+    @Override
+    public SoundEvent getDeathSound() {
+        return KinghogReg.ROAR.get();
+    }
+
+    @Override
+    public void playStepSound(BlockPos pos, BlockState block) {
+        playSound(KinghogReg.STEP.get(), 0.15F, 1.0F);
+    }
+
+    /** Both sides, as the original's tick event: a player's view only turns from the client. */
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        turnNearby();
+    }
+
+    /** Everything within 7.5 is turned while it comes on. The original's nextDouble(0.5, -0.5) always gives 0.5, so a steady drift and no shake: kept as it was. */
+    private void turnNearby() {
+        if (!(getDeltaMovement().x > 0.0D || getLookAngle().z > 0.0D)) return;
+        for (Entity e : level().getEntitiesOfClass(Entity.class, new AABB(position(), position()).inflate(7.5D), e -> e != this && !e.isPassenger())) {
+            if (e instanceof Player p && p.getAbilities().instabuild) continue;
+            e.setYRot(e.getYRot() + 0.5F);
+            e.setXRot(e.getXRot() + 0.5F);
+            e.setYBodyRot(e.getYRot());
+            e.setYHeadRot(e.getYRot());
+            e.yRotO = e.getYRot();
+            e.xRotO = e.getXRot();
+            if (e instanceof LivingEntity l) {
+                l.yBodyRotO = l.getYRot();
+                l.yHeadRotO = l.getYRot();
+            }
+        }
+    }
+
+    @Override
+    protected void combatTick(LivingEntity target) {
+        homeGround();
+        if (rage < RAGE_READY) rage++;
+        if (isInWaterOrBubble()) addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 10, 1, false, false));
+        charge(target);
+        if (!isAggressive()) return;
+        // the rider's hog_air template, 7 by 9 by 8, while it hunts: soft blocks only here
+        if (tickCount % 10 == 0 && !isInWaterOrBubble()) carve(3, 9, 3.0F);
+        // the original's clock runs while aggressive and holds its place when it is not
+        clock = clock + 1 >= CYCLE ? 0 : clock + 1;
+        switch (clock) {
+            case 48 -> swing();
+            case 96 -> roar();
+            case 126 -> fling();
+            case 160, 360 -> punch();
+            case 192 -> ferral();
+            case 288 -> { if (rage >= RAGE_READY) beat(); else bellow(); }
+            default -> {}
+        }
+    }
+
+    /** Weak in the Overworld, and clean of weakness, poison and wither in the Nether. */
+    private void homeGround() {
+        if (level().dimension().equals(Level.OVERWORLD)) {
+            addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 3, false, false));
+        } else if (level().dimension().equals(Level.NETHER)) {
+            removeEffect(MobEffects.WEAKNESS);
+            removeEffect(MobEffects.POISON);
+            removeEffect(MobEffects.WITHER);
+        }
+    }
+
+    /** The rider's sprint key, its speed and the run loop: the AI takes it to close a long gap. */
+    private void charge(LivingEntity target) {
+        if (forcedCharge > 0) forcedCharge--;
+        boolean far = isAggressive() && target != null && distanceToSqr(target) > CHARGE_FROM * CHARGE_FROM;
+        boolean on = (far || forcedCharge > 0) && !hasEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        if (on) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 5, 5, false, false));
+        if (on != isSprinting()) setSprinting(on);
+    }
+
+    /** The original's second swing is only this: the hit comes from the melee goal. */
+    private void swing() {
+        play("attack_2", 30);
+        after(12, () -> sound(KinghogReg.HIT.get(), 1.0F));
+    }
+
+    private void roar() {
+        play("roar", 40);
+        addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6, false, false));
+        sound(KinghogReg.HIT.get(), 1.0F);
+        sicken();
+    }
+
+    private void fling() {
+        play("attack_3", 15);
+        after(7, () -> {
+            sound(KinghogReg.HIT.get(), 1.0F);
+            LivingEntity t = getTarget();
+            // the original had no reach check, and missed players (no velocity packet). With the packet the check is needed: its melee reach
+            if (t == null || !t.isAlive() || distanceToSqr(t) > 64.0D) return;
+            double dx = t.getX() - getX(), dz = t.getZ() - getZ(), dist = Math.sqrt(dx * dx + dz * dz);
+            if (dist == 0.0D) dist = 0.1D;
+            fling(t, dx * 3.0D / dist, 3.0D, dz * 3.0D / dist);
+        });
+    }
+
+    private void ferral() {
+        play("ferral", 60);
+        addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6, false, false));
+        sound(KinghogReg.HIT.get(), 1.0F);
+        sicken();
+        after(10, this::tornado);
+    }
+
+    private void tornado() {
+        ServerLevel s = server();
+        double step = getBbHeight() / 100.0D, base = getBbWidth() / 2.0D;
+        for (int i = 0; i < 100; i++) {
+            double a = i * Math.PI / 8.0D, r = base + Math.sin(i * 0.3D) * 2.0D;
+            s.sendParticles(random.nextBoolean() ? ParticleTypes.CRIMSON_SPORE : ParticleTypes.FLAME, getX() + Math.cos(a) * r, getY() + i * step, getZ() + Math.sin(a) * r, 2, 0.0D, 0.0D, 0.0D, 0.01D);
+        }
+    }
+
+    /** The roar key: the same animation with the real roar, no more than that. */
+    private void bellow() {
+        play("ferral", 60);
+        sound(KinghogReg.ROAR.get(), 1.0F);
+        addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 8, false, false));
+    }
+
+    /** The owner's feral beat: the rage. Resistance 6 stops all damage for its 15 seconds, so the bar's wait is kept. */
+    private void beat() {
+        rage = 0;
+        play("ferral", 60);
+        sound(KinghogReg.ROAR.get(), 1.0F);
+        addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 96, 6, false, false));
+        after(10, () -> {
+            addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 425, 3, false, false));
+            addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 300, 5, false, true));
+            ServerLevel s = server();
+            double step = getBbHeight() / 60.0D;
+            for (int i = 0; i < 60; i++) {
+                double a = i * Math.PI / 6.0D, r = 3.0D + random.nextDouble() * 3.0D;
+                s.sendParticles(random.nextBoolean() ? ParticleTypes.CRIMSON_SPORE : ParticleTypes.FLAME, getX() + Math.cos(a) * r, getY() + i * step, getZ() + Math.sin(a) * r, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            }
+        });
+    }
+
+    /** The rider's left click: a light blow to all around that draws other mobs on it. */
+    private void punch() {
+        play("attack_1", 13);
+        for (LivingEntity t : around(10.0D)) {
+            t.hurt(hit(), 8.0F);
+            if (t instanceof Mob m) m.setTarget(this);
+        }
+    }
+
+    private void sicken() {
+        for (LivingEntity t : around(6.0D)) t.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 180, 1, false, false));
+    }
+
+    /** The original measures from the body's box, not from its feet as {@link #foes} does. */
+    private List<LivingEntity> around(double grow) {
+        return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(grow), e -> e != this && !(e instanceof KotmBeast) && !e.isSpectator() && e.isAlive());
+    }
+}
