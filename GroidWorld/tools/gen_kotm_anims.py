@@ -1,0 +1,533 @@
+#!/usr/bin/env python3
+"""The KOTM mobs' animation files: the original mods' animations smoothed, plus the new ones written here (attacks for the combat brain, living walks).
+
+    python3 tools/gen_kotm_anims.py                 # every mob; first run saves the originals to tools/data/kotm_original/ (never overwritten), later runs read those
+    python3 tools/gen_kotm_anims.py kc/gumpzilla    # one
+
+Smoothing: the originals' keyframed channels were linear between keys (a jolt at every key) or eased with bounce, elastic and back curves (shudder). Each
+keyframed channel is read as a Catmull-Rom curve through its keys (explicit eases kept, bounce/elastic/back/step swapped for a sine ease), sampled at
+20 Hz and written back as plain keys (tools/gen_mech_anims.py's baking). Channels written in Molang (math.cos(query.anim_time ...)) are smooth already
+and kept as written.
+
+New animations come from templates over bone roles (ROLES: which bone is each mob's body, chest, head, jaw, arms, legs, knees, tail): walk and run cycles
+that move the whole body (hips rolling and twisting, chest counter-turning, arms swinging, knees bending, head steadied, tail following), and the attack
+poses k_slam, k_swipe, k_breath, k_stomp, k_leap, k_cast, k_spin, k_lunge. Rotations are in the file's (Bedrock) sense: -x swings a hanging limb forward
+or raises an arm, +x tips a forward part (head, jaw) down, z rolls. Check them with tools/bb_kotm.py strip/sheet.
+"""
+import gzip
+import json
+import math
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from gen_mech_anims import _clean, _ease, bake, STEP  # noqa: E402
+
+RES = os.path.join(HERE, '..', 'src', 'main', 'resources', 'assets', 'groidcinematics', 'animations', 'kotm')
+ORIG = os.path.join(HERE, 'data', 'kotm_original')
+
+# role -> bone (or list for chains); S: the model's size (pixels of its standing height / 32), scales positions; ARMS/LEGS amplitudes; quad: four legs
+ROLES = {
+    'kc/gumpzilla': dict(root='grumps', body='body', chest='upper_body', neck='neck', head='head', jaw='lower_jaw', armL='left_arm', armR='right_arm',
+                         legL='left_leg', legR='right_leg', kneeL='left_knee', kneeR='right_knee', tail=['tail', 'tail2', 'tail3', 'tail4'], S=2.2, biped=True),
+    'kc/vissiyah': dict(root='root', body='lower_body', chest='upper_body', neck='neck', head='head', jaw='jaw', armL='left_arm', armR='right_arm',
+                        legL='left_leg', legR='right_leg', tail=['tail', 'tail_2', 'tail_3', 'tail_4', 'tail_5'], wingL='left_wing', wingR='right_wing', S=2.6, biped=True),
+    'grug/grugantuar': dict(root='root', chest='upper_body', head='head', armL='left_arm', armR='right_arm', foreL='left_middle_arm', foreR='right_middle_arm',
+                            legL='left_leg', legR='right_leg', S=2.0, biped=True),
+    'kc/oxuwar': dict(root='oxuar', body='tower_torso', chest='upper_torso', head='head', jaw='jaw', armL='left_arm', armR='right_arm', foreL='left_elbow',
+                      foreR='right_elbow', legL='left_leg', legR='right_leg', kneeL='left_knee', kneeR='right_knee', S=1.4, biped=True),
+    'kc/kinghog': dict(root='king_hog', chest='body', head='head', armL='left_arm', armR='right_arm', legL='left_leg', legR='right_leg', S=1.8, biped=True),
+    'sharp/thedragan': dict(root='dragan', body='lower_body', chest='upper_body', neck='neck', head='head', jaw='jaw', armL='left_arm', armR='right_arm',
+                            arm2L='left_arm2', arm2R='right_arm2', legL='left_leg', legR='right_leg', kneeL='lower_left_leg', kneeR='lower_right_leg',
+                            tail=['tail', 'tail2', 'tail3', 'tail_tip'], wingL='left_wing', wingR='right_wing', S=1.8, biped=True),
+    'earth/anglopine': dict(root='root', body='body', head='head', jaw='jaw', armL='left_arm', armR='right_arm', legL='left_leg', legR='right_leg',
+                            tail=['tail', 'lower_tail'], S=1.6, biped=True),
+    'earth/titanosalmon': dict(root='salmon', body='body', neck='neck', head='head', jaw='jaw', armL='left_arm', armR='right_arm', legL='left_leg',
+                               legR='right_leg', tail=['tail', 'tail2', 'tail3', 'tail4'], S=2.4, biped=True),
+    'kc/nostarioncompletecherry': dict(root='Nostarion', body='Torso', chest='upper_Body', neck='neck', head='head', jaw='Bottom', armL='left_leg', armR='right_leg',
+                                       foreL='left_knee', foreR='right_knee', legL='back_left_leg', legR='back_right_leg', tail=['tail'], S=2.0, biped=False),
+    'kc/anguirus_fish': dict(root='root', body='body', chest='chest', head='head', jaw='mouth', armL='left_leg', armR='right_leg', legL='left_leg3', legR='right_leg3',
+                             tail=['tail', 'tail_2'], S=1.6, biped=False),
+    'kc/fish_nectra': dict(root='root', body='body', head='head', chest='thorax', tail=['stinger'], wingL='left_wing', wingR='right_wing', armL='l_leg_1', armR='r_leg_1', S=1.6, flier=True),
+    'sharp/nectra': dict(root='root', body='body', head='head', chest='thorax', tail=['stinger'], wingL='left_wing', wingR='right_wing', armL='l_leg_1', armR='r_leg_1', S=1.6, flier=True),
+    'kc/lucimus': dict(root='lucimus', body='Body', chest='upperhalf', neck='neck', head='head', jaw='Jaw', armL='Larm', armR='Rarm', wingL='Left', wingR='Right',
+                       tail=['neck4', 'neck5'], S=3.0, flier=True),
+    'kc/vissiyah_one': dict(root='phase_one', body='body', neck='neck', head='head', armL='left_arm', armR='right_arm', legL='left_leg', legR='right_leg', tail=['tail'], S=0.8, biped=True),
+    'kc/vissiyah_two': dict(root='phase_two', body='body', neck='neck', head='head', armL='left_arm', armR='right_arm', legL='left_leg', legR='right_leg', tail=['tail'], S=1.2, biped=False),
+    'kc/vissiyah_three': dict(root='des_three', body='body', head='head', jaw='jaw', wingL='l_wing', wingR='r_wing', tail=['tail', 'tail_two', 'tail_three', 'tail_four'], S=1.4, flier=True),
+}
+
+# which new animations each mob gets (name: template(args)); lengths in seconds, tied to the attack's busy time in Java
+PLAN = {
+    'kc/gumpzilla': ['walk', 'run', 'k_slam', 'k_swipe', 'k_breath:4.2', 'k_stomp', 'k_leap', 'k_cast:3.0', 'k_spin'],
+    'kc/vissiyah': ['walk', 'run', 'k_slam', 'k_swipe', 'k_breath:4.6', 'k_stomp', 'k_leap', 'k_cast:3.5', 'k_spin'],
+    'grug/grugantuar': ['walk', 'run', 'k_slam', 'k_swipe', 'k_breath:3.2', 'k_stomp', 'k_leap', 'k_cast:2.5', 'k_lunge'],
+    'kc/oxuwar': ['walk', 'run', 'k_slam', 'k_swipe', 'k_breath:3.0', 'k_stomp', 'k_leap', 'k_lunge'],
+    'kc/kinghog': ['walk', 'run', 'k_slam', 'k_swipe', 'k_stomp', 'k_leap', 'k_cast:2.5', 'k_lunge'],
+    'sharp/thedragan': ['walk', 'run', 'k_slam', 'k_swipe', 'k_breath:3.0', 'k_leap', 'k_cast:2.5', 'k_spin', 'k_lunge'],
+    'earth/anglopine': ['walk', 'run', 'k_slam', 'k_swipe', 'k_stomp', 'k_leap', 'k_spin', 'k_cast:2.2'],
+    'earth/titanosalmon': ['walk', 'run', 'k_slam', 'k_swipe', 'k_breath:3.2', 'k_stomp', 'k_spin', 'k_cast:2.5'],
+    'kc/nostarioncompletecherry': ['run', 'k_stomp', 'k_lunge', 'k_cast:3.0', 'k_breath:3.0', 'k_leap'],
+    'kc/anguirus_fish': ['run', 'k_stomp', 'k_lunge', 'k_cast:2.5', 'k_spin', 'k_leap'],
+    'kc/fish_nectra': ['k_dive', 'k_cast:2.5', 'k_breath:3.0', 'k_swipe'],
+    'sharp/nectra': ['k_dive', 'k_cast:2.5', 'k_breath:3.0', 'k_swipe'],
+    'kc/lucimus': ['k_dive', 'k_cast:3.5', 'k_breath:4.0', 'k_swipe'],
+    'kc/vissiyah_one': ['walk', 'k_lunge'],
+    'kc/vissiyah_two': ['k_lunge', 'k_cast:2.0'],
+    'kc/vissiyah_three': ['k_dive', 'k_breath:2.5'],
+}
+
+
+# ---- reading the originals ---------------------------------------------------------------------------------------------------------
+
+MOLANG = re.compile(r'[a-z_]+\.')
+
+
+def molang(expr, t):
+    """A Molang number at anim_time t (math.* in degrees as Bedrock has them)."""
+    if not isinstance(expr, str):
+        return expr
+    e = expr.replace('query.anim_time', '(%r)' % t).replace('q.anim_time', '(%r)' % t)
+    env = {'math': type('M', (), {'cos': staticmethod(lambda d: math.cos(math.radians(d))), 'sin': staticmethod(lambda d: math.sin(math.radians(d))),
+                                   'abs': staticmethod(abs), 'clamp': staticmethod(lambda v, a, b: max(a, min(b, v))), 'pow': staticmethod(pow),
+                                   'sqrt': staticmethod(math.sqrt), 'pi': math.pi, 'lerp': staticmethod(lambda a, b, k: a + (b - a) * k),
+                                   'floor': staticmethod(math.floor), 'round': staticmethod(round), 'min': staticmethod(min), 'max': staticmethod(max),
+                                   'random': staticmethod(lambda a, b: (a + b) / 2), 'mod': staticmethod(lambda a, b: a % b)})}
+    try:
+        return float(eval(e, {'__builtins__': {}}, env))
+    except Exception:
+        return 0.0
+
+
+def is_molang(chan):
+    return 'query.' in json.dumps(chan) or 'q.anim_time' in json.dumps(chan) or 'math.' in json.dumps(chan)
+
+
+def keys_of(chan):
+    """[(t, vec, easing)] of a keyframed channel; a single vector is a key at 0."""
+    if isinstance(chan, list):
+        return [(0.0, [molang(x, 0) for x in chan], None)]
+    if 'vector' in chan:
+        return [(0.0, [molang(x, 0) for x in chan['vector']], chan.get('easing'))]
+    out = []
+    for t, k in chan.items():
+        if t in ('lerp_mode', 'easing'):
+            continue
+        if isinstance(k, dict):
+            vec = k.get('vector') or k.get('post') or k.get('pre')
+            ease = k.get('easing')
+            if k.get('lerp_mode') == 'catmullrom':
+                ease = 'catmullrom'
+        else:
+            vec, ease = k, None
+        if isinstance(vec, list):
+            out.append((float(t), [molang(x, float(t)) for x in vec], ease))
+    return sorted(out, key=lambda a: a[0])
+
+
+class Smooth:
+    """A keyframed channel as a curve: a monotone cubic (Fritsch-Carlson) through the keys where the segment was linear, so motion flows through each key
+    without the jolt of a corner and never overshoots a key; the key's own ease where it named one (bounce, elastic, back, step become a sine ease)."""
+
+    def __init__(self, keys):
+        self.k = keys
+        n = len(keys)
+        self.m = [[0.0] * 3 for _ in range(n)]
+        for j in range(3):
+            d = [(keys[i + 1][1][j] - keys[i][1][j]) / max(1e-6, keys[i + 1][0] - keys[i][0]) for i in range(n - 1)]
+            for i in range(n):
+                if i == 0 or i == n - 1:
+                    self.m[i][j] = 0.0                       # rest at the ends of the curve
+                elif d[i - 1] * d[i] <= 0:
+                    self.m[i][j] = 0.0                       # a turning point: hold it
+                else:
+                    h0, h1 = keys[i][0] - keys[i - 1][0], keys[i + 1][0] - keys[i][0]
+                    w1, w2 = 2 * h1 + h0, h1 + 2 * h0
+                    self.m[i][j] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i])   # weighted harmonic mean: monotone
+
+    def at(self, t):
+        k = self.k
+        if len(k) == 1 or t <= k[0][0]:
+            return list(k[0][1])
+        if t >= k[-1][0]:
+            return list(k[-1][1])
+        for i in range(1, len(k)):
+            if t <= k[i][0]:
+                t0, v0, _ = k[i - 1]
+                t1, v1, e = k[i]
+                h = max(1e-6, t1 - t0)
+                u = (t - t0) / h
+                e = _clean(e) if e not in (None, 'linear', 'catmullrom') else e
+                if e in (None, 'linear', 'catmullrom'):
+                    h00, h10, h01, h11 = 2 * u ** 3 - 3 * u * u + 1, u ** 3 - 2 * u * u + u, -2 * u ** 3 + 3 * u * u, u ** 3 - u * u
+                    return [h00 * v0[j] + h10 * h * self.m[i - 1][j] + h01 * v1[j] + h11 * h * self.m[i][j] for j in range(3)]
+                f = _ease(e, u)
+                return [a + (b - a) * f for a, b in zip(v0, v1)]
+
+
+def smooth_anim(a):
+    length = a.get('animation_length')
+    loop = a.get('loop') is True
+    if length is None:          # poses with no length (a held pose): leave
+        return a
+    out = {k: v for k, v in a.items() if k != 'bones'}
+    bones = {}
+    for bone, chans in a.get('bones', {}).items():
+        nb = {}
+        for ch in ('rotation', 'position', 'scale'):
+            c = chans.get(ch)
+            if c is None:
+                continue
+            if is_molang(c):
+                nb[ch] = c
+                continue
+            keys = keys_of(c)
+            if len(keys) <= 1 or any(abs(x) > 3600 for _, v, _ in keys for x in v):     # one key, or the original's junk numbers: as written
+                nb[ch] = c
+                continue
+            if ch == 'rotation' and max(abs(a - b) for a, b in zip(keys[0][1], keys[-1][1])) > 90:     # a spin (a full turn or more): steady, as written
+                nb[ch] = c
+                continue
+            baked = bake(Smooth(keys), length, ch, loop)
+            if baked:
+                nb[ch] = baked
+        if nb:
+            bones[bone] = nb
+    out['bones'] = bones
+    return out
+
+
+# ---- writing new ones ----------------------------------------------------------------------------------------------------------------------
+
+class A:
+    """An animation built from functions of time per bone channel, sampled at 20 Hz."""
+
+    def __init__(self, length, loop=False):
+        self.length, self.loop, self.ch = length, loop, {}
+
+    def f(self, bone, chan, fn):
+        if bone is None:
+            return
+        prev = self.ch.get((bone, chan))
+        if prev:
+            old = prev
+            self.ch[(bone, chan)] = lambda t, o=old, n=fn: [x + y for x, y in zip(o(t), n(t))]
+        else:
+            self.ch[(bone, chan)] = fn
+
+    def rot(self, bone, fn):
+        self.f(bone, 'rotation', fn)
+
+    def pos(self, bone, fn):
+        self.f(bone, 'position', fn)
+
+    def build(self):
+        class C:
+            def __init__(s, fn):
+                s.fn = fn
+
+            def at(s, t):
+                return s.fn(t)
+        bones = {}
+        for (bone, chan), fn in self.ch.items():
+            b = bake(C(fn), self.length, chan, self.loop)
+            if b:
+                bones.setdefault(bone, {})[chan] = b
+        out = {'animation_length': self.length, 'bones': bones}
+        if self.loop:
+            out['loop'] = True
+        return out
+
+
+def sm(x):
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def env(t, keys):
+    """A smooth envelope through [(time, value)] (smoothstep between, held at the ends)."""
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for i in range(1, len(keys)):
+        t0, v0 = keys[i - 1]
+        t1, v1 = keys[i]
+        if t <= t1:
+            return v0 + (v1 - v0) * sm((t - t0) / max(1e-6, t1 - t0))
+    return keys[-1][1]
+
+
+def R(x=0.0, y=0.0, z=0.0):
+    return [x, y, z]
+
+
+def walk(r, L, run=False):
+    """A walk (or run) that moves the whole body. L: cycle length (the original walk's, so the feet keep pace with the ground)."""
+    a = A(L, loop=True)
+    S = r['S']
+    k = 1.45 if run else 1.0
+    leg, arm = 26 * k, 20 * k
+    w = lambda t: 2 * math.pi * t / L
+    if r.get('biped', True):
+        a.rot(r.get('legL'), lambda t: R(-leg * math.sin(w(t))))
+        a.rot(r.get('legR'), lambda t: R(leg * math.sin(w(t))))
+        a.rot(r.get('kneeL'), lambda t: R(34 * k * max(0, math.cos(w(t))) ** 1.5))
+        a.rot(r.get('kneeR'), lambda t: R(34 * k * max(0, -math.cos(w(t))) ** 1.5))
+        a.pos(r.get('legL'), lambda t: R(0, 1.2 * S * max(0, math.cos(w(t))) ** 2, 0))
+        a.pos(r.get('legR'), lambda t: R(0, 1.2 * S * max(0, -math.cos(w(t))) ** 2, 0))
+        hips = r.get('body') or r.get('chest')
+        a.rot(hips, lambda t: R(4 * k if run else 2, 5 * math.sin(w(t)), 3.5 * math.sin(w(t))))
+        a.pos(hips, lambda t: R(0, -0.6 * S * k + 0.6 * S * k * math.cos(2 * w(t)), 0))
+        a.rot(r.get('chest') if r.get('body') else None, lambda t: R(3 * k, -8 * math.sin(w(t)), -2 * math.sin(w(t))))
+        a.rot(r.get('armL'), lambda t: R(arm * math.sin(w(t)) - (8 if run else 0), 0, -3 - 2 * math.cos(w(t))))
+        a.rot(r.get('armR'), lambda t: R(-arm * math.sin(w(t)) - (8 if run else 0), 0, 3 + 2 * math.cos(w(t))))
+        a.rot(r.get('foreL'), lambda t: R(-10 - 8 * k * max(0, math.sin(w(t)))))
+        a.rot(r.get('foreR'), lambda t: R(-10 - 8 * k * max(0, -math.sin(w(t)))))
+    else:
+        # four legs: front pair (armL/armR, foreL/foreR knees) and back pair (legL/legR) in a walking trot
+        a.rot(r.get('armL'), lambda t: R(-leg * math.sin(w(t))))
+        a.rot(r.get('armR'), lambda t: R(leg * math.sin(w(t))))
+        a.rot(r.get('legL'), lambda t: R(leg * math.sin(w(t))))
+        a.rot(r.get('legR'), lambda t: R(-leg * math.sin(w(t))))
+        a.rot(r.get('foreL'), lambda t: R(30 * k * max(0, math.cos(w(t)))))
+        a.rot(r.get('foreR'), lambda t: R(30 * k * max(0, -math.cos(w(t)))))
+        a.rot(r.get('body') or r.get('chest'), lambda t: R(2 * math.sin(2 * w(t)) * k, 3 * math.sin(w(t)), 2.5 * math.sin(w(t))))
+        a.pos(r.get('body') or r.get('chest'), lambda t: R(0, 0.5 * S * k * math.cos(2 * w(t)), 0))
+    # the head steadied against the bob and turn
+    a.rot(r.get('head'), lambda t: R(-1.5 * k * math.cos(2 * w(t)), -3 * math.sin(w(t)), -1.5 * math.sin(w(t))))
+    a.rot(r.get('neck'), lambda t: R(2 * math.cos(2 * w(t)), -2 * math.sin(w(t)), 0))
+    for i, tb in enumerate(r.get('tail', [])):
+        a.rot(tb, lambda t, i=i: R(2.5 * math.cos(2 * w(t) - i * 0.6), (7 + 3 * i) * k * math.sin(w(t) - 0.7 - i * 0.6), 0))
+    for side, wb in (('L', r.get('wingL')), ('R', r.get('wingR'))):
+        a.rot(wb, lambda t, s=side: R(0, 0, (1 if s == 'L' else -1) * 6 * math.sin(2 * w(t))))
+    return a
+
+
+def k_slam(r, L=1.8):
+    """Both arms up and back, the chest rearing, then everything down onto the ground in front (the blow lands at 0.75)."""
+    a = A(L)
+    S = r['S']
+    up = [(0, 0), (0.6, 1), (0.72, 1), (0.8, -0.45), (1.25, -0.45), (L, 0)]
+    a.rot(r.get('armL'), lambda t: R(-150 * max(0, env(t, up)) + 40 * min(0, env(t, up)) * -1, 0, -18 * max(0, env(t, up))))
+    a.rot(r.get('armR'), lambda t: R(-150 * max(0, env(t, up)) + 40 * min(0, env(t, up)) * -1, 0, 18 * max(0, env(t, up))))
+    a.rot(r.get('foreL'), lambda t: R(-25 * max(0, env(t, up))))
+    a.rot(r.get('foreR'), lambda t: R(-25 * max(0, env(t, up))))
+    a.rot(r.get('chest') or r.get('body'), lambda t: R(-16 * max(0, env(t, up)) - 30 * min(0, env(t, up)), 0, 0))
+    a.pos(r.get('body') or r.get('chest'), lambda t: R(0, 1.5 * S * max(0, env(t, up)) + 3.5 * S * min(0, env(t, up)), 0))
+    a.rot(r.get('head'), lambda t: R(-18 * max(0, env(t, up)) + 10 * min(0, env(t, up)) * -1, 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(22 * env(t, [(0, 0), (0.55, 1), (0.85, 1), (1.2, 0)])))
+    knee = lambda t: R(28 * max(0, -env(t, up)))
+    a.rot(r.get('kneeL'), knee)
+    a.rot(r.get('kneeR'), knee)
+    a.rot(r.get('legL'), lambda t: R(-14 * max(0, -env(t, up))))
+    a.rot(r.get('legR'), lambda t: R(-14 * max(0, -env(t, up))))
+    for i, tb in enumerate(r.get('tail', [])):
+        a.rot(tb, lambda t, i=i: R(-3.5 * env(t, up), 0, 0))
+    return a
+
+
+def k_swipe(r, L=1.2):
+    """A wide sweep of the right arm across the body, the chest twisting into it (the blow passes the middle at 0.5)."""
+    a = A(L)
+    wind = [(0, 0), (0.35, 1), (0.42, 1), (0.6, -1), (0.8, -1), (L, 0)]
+    a.rot(r.get('armR'), lambda t: R(-80 * abs(env(t, wind)) - 10, 0, 60 * max(0, env(t, wind)) - 20 * min(0, env(t, wind))))
+    a.rot(r.get('foreR'), lambda t: R(-30 * abs(env(t, wind))))
+    a.rot(r.get('armL'), lambda t: R(15 * env(t, wind), 0, -10))
+    a.rot(r.get('chest') or r.get('body'), lambda t: R(6 * abs(env(t, wind)), 34 * env(t, wind), -6 * env(t, wind)))
+    a.rot(r.get('head'), lambda t: R(0, -20 * env(t, wind), 0))
+    a.rot(r.get('jaw'), lambda t: R(15 * abs(env(t, wind))))
+    for i, tb in enumerate(r.get('tail', [])):
+        a.rot(tb, lambda t, i=i: R(0, -14 * env(t, [(0, 0), (0.45, 1), (0.75, -1), (L, 0)]) * (1 + i * 0.25), 0))
+    for side, wb in (('L', r.get('wingL')), ('R', r.get('wingR'))):
+        a.rot(wb, lambda t, s=side: R(0, 0, (1 if s == 'L' else -1) * 25 * abs(env(t, wind))))
+    return a
+
+
+def k_breath(r, L=4.0):
+    """The beam: rear back and draw in (0-0.8), head thrown forward and jaw wide as it fires, held burning with a tremor, then closing (the last 0.6)."""
+    a = A(L)
+    S = r['S']
+    draw = [(0, 0), (0.75, 1), (0.95, -0.35), (L - 0.6, -0.35), (L, 0)]
+    fire = [(0, 0), (0.7, 0), (0.95, 1), (L - 0.6, 1), (L, 0)]
+    trem = lambda t: math.sin(t * 50) * 1.6 * env(t, fire)
+    a.rot(r.get('chest') or r.get('body'), lambda t: R(-22 * max(0, env(t, draw)) + 12 * min(0, env(t, draw)) * -1 + trem(t) * 0.4, 0, 0))
+    a.pos(r.get('body') or r.get('chest'), lambda t: R(0, 1.2 * S * max(0, env(t, draw)) - 1.2 * S * env(t, fire), 0))
+    a.rot(r.get('neck'), lambda t: R(-20 * max(0, env(t, draw)) + 10 * env(t, fire), 0, 0))
+    a.rot(r.get('head'), lambda t: R(-28 * max(0, env(t, draw)) + 14 * env(t, fire) + trem(t), trem(t) * 0.6, 0))
+    a.rot(r.get('jaw'), lambda t: R(8 * env(t, draw) * 0 + 38 * env(t, fire)))
+    a.rot(r.get('armL'), lambda t: R(-35 * env(t, fire) + 20 * max(0, env(t, draw)), 0, -30 * env(t, fire)))
+    a.rot(r.get('armR'), lambda t: R(-35 * env(t, fire) + 20 * max(0, env(t, draw)), 0, 30 * env(t, fire)))
+    knees = lambda t: R(20 * env(t, fire))
+    a.rot(r.get('kneeL'), knees)
+    a.rot(r.get('kneeR'), knees)
+    a.rot(r.get('legL'), lambda t: R(-10 * env(t, fire)))
+    a.rot(r.get('legR'), lambda t: R(-10 * env(t, fire)))
+    for i, tb in enumerate(r.get('tail', [])):
+        a.rot(tb, lambda t, i=i: R(-2.5 * env(t, fire), 6 * math.sin(t * 3 - i), 0))
+    for side, wb in (('L', r.get('wingL')), ('R', r.get('wingR'))):
+        a.rot(wb, lambda t, s=side: R(0, 0, (1 if s == 'L' else -1) * (-30 * env(t, fire) + 20 * max(0, env(t, draw)))))
+    return a
+
+
+def k_stomp(r, L=1.5):
+    """A foot (or the front of a four-legged body) raised high and brought down (it lands at 0.7): the ground quake."""
+    a = A(L)
+    S = r['S']
+    up = [(0, 0), (0.55, 1), (0.65, 1), (0.72, -0.25), (1.0, -0.25), (L, 0)]
+    if r.get('biped', True):
+        a.rot(r.get('legR'), lambda t: R(-55 * max(0, env(t, up)), 0, 10 * max(0, env(t, up))))
+        a.rot(r.get('kneeR'), lambda t: R(50 * max(0, env(t, up))))
+        a.rot(r.get('body') or r.get('chest'), lambda t: R(-6 * max(0, env(t, up)) + 10 * max(0, -env(t, up)), 0, -10 * max(0, env(t, up))))
+        a.pos(r.get('body') or r.get('chest'), lambda t: R(0, 1.0 * S * max(0, env(t, up)) - 2.5 * S * max(0, -env(t, up)), 0))
+        a.rot(r.get('armL'), lambda t: R(-30 * max(0, env(t, up)), 0, -40 * max(0, env(t, up))))
+        a.rot(r.get('armR'), lambda t: R(-30 * max(0, env(t, up)), 0, 40 * max(0, env(t, up))))
+    else:
+        # rear up on the hind legs, front legs high, then down
+        a.rot(r.get('body') or r.get('chest'), lambda t: R(-35 * max(0, env(t, up)) + 8 * max(0, -env(t, up)), 0, 0))
+        a.pos(r.get('body') or r.get('chest'), lambda t: R(0, 3 * S * max(0, env(t, up)) - 1.5 * S * max(0, -env(t, up)), 0))
+        a.rot(r.get('armL'), lambda t: R(-70 * max(0, env(t, up))))
+        a.rot(r.get('armR'), lambda t: R(-80 * max(0, env(t, up))))
+        a.rot(r.get('foreL'), lambda t: R(60 * max(0, env(t, up))))
+        a.rot(r.get('foreR'), lambda t: R(60 * max(0, env(t, up))))
+        a.rot(r.get('legL'), lambda t: R(30 * max(0, env(t, up))))
+        a.rot(r.get('legR'), lambda t: R(30 * max(0, env(t, up))))
+    a.rot(r.get('head'), lambda t: R(-15 * max(0, env(t, up)) + 12 * max(0, -env(t, up)), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(30 * env(t, [(0, 0), (0.6, 1), (0.9, 1), (1.2, 0)])))
+    for i, tb in enumerate(r.get('tail', [])):
+        a.rot(tb, lambda t, i=i: R(4 * env(t, up), 0, 0))
+    return a
+
+
+def k_leap(r, L=1.6):
+    """Crouch (0-0.35), spring (0.45), tucked in the air, arms high to come down with (lands at about 1.1), the landing taken low."""
+    a = A(L)
+    S = r['S']
+    crouch = [(0, 0), (0.35, 1), (0.45, -0.6), (0.9, -0.6), (1.1, 1.2), (1.35, 1.2), (L, 0)]
+    arms = [(0, 0), (0.35, 0.3), (0.55, 1), (1.0, 1), (1.12, -0.4), (1.35, -0.4), (L, 0)]
+    a.pos(r.get('body') or r.get('chest') or r.get('root'), lambda t: R(0, -3 * S * max(0, env(t, crouch)), 0))
+    a.rot(r.get('body') or r.get('chest'), lambda t: R(14 * max(0, env(t, crouch)) - 10 * max(0, -env(t, crouch)), 0, 0))
+    knee = lambda t: R(45 * max(0, env(t, crouch)) + 30 * max(0, -env(t, crouch)))
+    a.rot(r.get('kneeL'), knee)
+    a.rot(r.get('kneeR'), knee)
+    hip = lambda t: R(-35 * max(0, env(t, crouch)) - 25 * max(0, -env(t, crouch)))
+    a.rot(r.get('legL'), hip)
+    a.rot(r.get('legR'), hip)
+    if r.get('biped', True):
+        a.rot(r.get('armL'), lambda t: R(-140 * max(0, env(t, arms)) + 30 * max(0, -env(t, arms)), 0, -15))
+        a.rot(r.get('armR'), lambda t: R(-140 * max(0, env(t, arms)) + 30 * max(0, -env(t, arms)), 0, 15))
+    else:
+        a.rot(r.get('armL'), lambda t: R(-45 * max(0, -env(t, crouch)) + 30 * max(0, env(t, crouch))))
+        a.rot(r.get('armR'), lambda t: R(-45 * max(0, -env(t, crouch)) + 30 * max(0, env(t, crouch))))
+    a.rot(r.get('head'), lambda t: R(-12 * max(0, -env(t, crouch)) + 8 * max(0, env(t, crouch)), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(25 * env(t, [(0, 0), (0.4, 1), (0.6, 0.3), (1.05, 1), (1.3, 0)])))
+    for i, tb in enumerate(r.get('tail', [])):
+        a.rot(tb, lambda t, i=i: R(-5 * env(t, crouch), 0, 0))
+    for side, wb in (('L', r.get('wingL')), ('R', r.get('wingR'))):
+        a.rot(wb, lambda t, s=side: R(0, 0, (1 if s == 'L' else -1) * -45 * max(0, -env(t, crouch))))
+    return a
+
+
+def k_cast(r, L=3.0):
+    """Calling down power: arms flung up and out, chest arched, head to the sky, held shaking (0.5 to L-0.5), then down hard."""
+    a = A(L)
+    S = r['S']
+    up = [(0, 0), (0.5, 1), (L - 0.5, 1), (L - 0.35, -0.3), (L, 0)]
+    shake = lambda t: math.sin(t * 40) * 1.2 * max(0, env(t, up))
+    a.rot(r.get('armL'), lambda t: R(-165 * max(0, env(t, up)) + shake(t), 0, -35 * max(0, env(t, up))))
+    a.rot(r.get('armR'), lambda t: R(-165 * max(0, env(t, up)) - shake(t), 0, 35 * max(0, env(t, up))))
+    a.rot(r.get('foreL'), lambda t: R(-15 * max(0, env(t, up))))
+    a.rot(r.get('foreR'), lambda t: R(-15 * max(0, env(t, up))))
+    a.rot(r.get('chest') or r.get('body'), lambda t: R(-20 * max(0, env(t, up)) + 18 * max(0, -env(t, up)) + shake(t) * 0.5, 0, 0))
+    a.pos(r.get('body') or r.get('chest'), lambda t: R(0, 1.5 * S * max(0, env(t, up)) - 2 * S * max(0, -env(t, up)), 0))
+    a.rot(r.get('neck'), lambda t: R(-20 * max(0, env(t, up)), 0, 0))
+    a.rot(r.get('head'), lambda t: R(-30 * max(0, env(t, up)) + shake(t), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(35 * max(0, env(t, up))))
+    for side, wb in (('L', r.get('wingL')), ('R', r.get('wingR'))):
+        a.rot(wb, lambda t, s=side: R(0, 0, (1 if s == 'L' else -1) * (-50 * max(0, env(t, up)) + 8 * math.sin(t * 9))))
+    for i, tb in enumerate(r.get('tail', [])):
+        a.rot(tb, lambda t, i=i: R(-4 * max(0, env(t, up)), 5 * math.sin(t * 6 - i), 0))
+    return a
+
+
+def k_spin(r, L=1.3):
+    """The pose of a full turn (the entity itself turns, in Java): arms flung out, tail whipping, body low; the hit is 0.35 to 0.95."""
+    a = A(L)
+    a.rot(r.get('body') or r.get('chest'), lambda t: R(10 * env(t, [(0, 0), (0.3, 1), (0.95, 1), (L, 0)]), 0, 0))
+    for i, tb in enumerate(r.get('tail', [])):
+        a.rot(tb, lambda t, i=i: R(-6, 25 * env(t, [(0, 0), (0.3, -1), (0.6, 1), (0.95, 0.4), (L, 0)]) * (1 + i * 0.3), 0))
+    for side, ab in (('L', r.get('armL')), ('R', r.get('armR'))):
+        a.rot(ab, lambda t, s=side: R(-30 * env(t, [(0, 0), (0.3, 1), (0.95, 1), (L, 0)]), 0, (1 if s == 'R' else -1) * 70 * env(t, [(0, 0), (0.3, 1), (0.95, 1), (L, 0)])))
+    return a
+
+
+def k_lunge(r, L=1.2):
+    """Head down, a coiled lean back, then the whole body thrown forward (the blow at 0.55)."""
+    a = A(L)
+    S = r['S']
+    k = [(0, 0), (0.35, -1), (0.5, 1), (0.75, 1), (L, 0)]
+    a.rot(r.get('body') or r.get('chest'), lambda t: R(14 * env(t, k), 0, 0))
+    a.pos(r.get('body') or r.get('chest') or r.get('root'), lambda t: R(0, -1.0 * S * abs(env(t, k)), -3 * S * env(t, k)))
+    a.rot(r.get('head'), lambda t: R(12 * env(t, k), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(35 * max(0, env(t, k))))
+    a.rot(r.get('armL'), lambda t: R(-70 * max(0, env(t, k)) + 30 * max(0, -env(t, k)), 0, -10))
+    a.rot(r.get('armR'), lambda t: R(-70 * max(0, env(t, k)) + 30 * max(0, -env(t, k)), 0, 10))
+    a.rot(r.get('legL'), lambda t: R(-20 * max(0, env(t, k))))
+    a.rot(r.get('legR'), lambda t: R(25 * max(0, env(t, k))))
+    for i, tb in enumerate(r.get('tail', [])):
+        a.rot(tb, lambda t, i=i: R(-3.5 * env(t, k), 0, 0))
+    return a
+
+
+def k_dive(r, L=1.6):
+    """A flier's dive: wings swept back and the body pitched down (0.3 to 1.0), then pulled up with a great beat."""
+    a = A(L)
+    k = [(0, 0), (0.3, 1), (1.0, 1), (1.25, -0.6), (L, 0)]
+    a.rot(r.get('body') or r.get('root'), lambda t: R(35 * env(t, k), 0, 0))
+    for side, wb in (('L', r.get('wingL')), ('R', r.get('wingR'))):
+        a.rot(wb, lambda t, s=side: R(0, (1 if s == 'L' else -1) * 50 * max(0, env(t, k)), (1 if s == 'L' else -1) * -60 * max(0, -env(t, k))))
+    a.rot(r.get('head'), lambda t: R(-20 * env(t, k), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(30 * max(0, env(t, k))))
+    a.rot(r.get('armL'), lambda t: R(-60 * max(0, env(t, k))))
+    a.rot(r.get('armR'), lambda t: R(-60 * max(0, env(t, k))))
+    for i, tb in enumerate(r.get('tail', [])):
+        a.rot(tb, lambda t, i=i: R(-7 * env(t, k), 0, 0))
+    return a
+
+
+TEMPLATES = {'k_slam': k_slam, 'k_swipe': k_swipe, 'k_breath': k_breath, 'k_stomp': k_stomp, 'k_leap': k_leap, 'k_cast': k_cast, 'k_spin': k_spin,
+             'k_lunge': k_lunge, 'k_dive': k_dive}
+
+
+def generate(model):
+    sub, name = model.split('/')
+    path = os.path.join(RES, sub, name + '.animation.json')
+    orig = os.path.join(ORIG, sub, name + '.animation.json.gz')
+    if not os.path.exists(orig):
+        os.makedirs(os.path.dirname(orig), exist_ok=True)
+        with gzip.open(orig, 'wt') as f:
+            f.write(open(path).read())
+    data = json.load(gzip.open(orig, 'rt'))
+    anims = data['animations']
+    out = {n: smooth_anim(a) for n, a in anims.items()}
+    r = ROLES.get(model)
+    for spec in PLAN.get(model, []):
+        n, _, ln = spec.partition(':')
+        if n in ('walk', 'run'):
+            base = anims.get('walk', {}).get('animation_length', 2.0)
+            out[n] = walk(r, base * (0.62 if n == 'run' else 1.0), run=(n == 'run')).build()
+        else:
+            out[n] = (TEMPLATES[n](r, float(ln)) if ln else TEMPLATES[n](r)).build()
+    data['animations'] = out
+    json.dump(data, open(path, 'w'), indent=1)
+    return len(anims), len(out)
+
+
+def main():
+    models = sys.argv[1:] or list(ROLES)
+    for m in models:
+        print(m, *generate(m))
+
+
+if __name__ == '__main__':
+    main()

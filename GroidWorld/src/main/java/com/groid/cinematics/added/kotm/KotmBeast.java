@@ -6,6 +6,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -70,6 +76,11 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     private int actingUntil;
     private int seenSeq;
     private boolean actionPlaying;
+    private final List<Attack> attacks = new ArrayList<>();
+    private final Map<String, Integer> readyAt = new java.util.HashMap<>();
+    private int nextAttackAt = 40;
+    private boolean enraged;
+    private static final java.util.UUID ENRAGE_SPEED = java.util.UUID.fromString("6c1f2b7e-6a0e-4c8f-9f63-1a7a2d0c4e11");
 
     protected KotmBeast(EntityType<? extends KotmBeast> type, Level level) {
         super(type, level);
@@ -78,6 +89,8 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         this.setPersistenceRequired();
         this.bossBar = new ServerBossEvent(getDisplayName(), barColor(), BossEvent.BossBarOverlay.PROGRESS);
         registerMoves(moves);
+        registerAttacks(attacks);
+        for (Attack a : attacks) moves.putIfAbsent(a.name(), () -> { LivingEntity t = getTarget(); if (t != null) a.run().accept(t); });
     }
 
     // ---- what a mob supplies ----------------------------------------------------------------------------------------------------------
@@ -112,6 +125,226 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     protected double meleeReachSqr(LivingEntity target) { return getBbWidth() * getBbWidth() * 2.0D + target.getBbWidth(); }
     /** Damage this body ignores (the original's {@code hurt} filter). */
     protected boolean immuneTo(DamageSource source) { return false; }
+
+    // ---- the combat brain ---------------------------------------------------------------------------------------------------------------
+
+    /**
+     * One of a beast's attacks for the brain: used when the target is between {@code min} and {@code max} blocks off (from the body's edge), picked by
+     * {@code weight}, not again for {@code cooldown} ticks, holding the brain for {@code busy} ticks. {@code ranged} ones are favoured when the target
+     * cannot be reached (up a tower, over water, behind walls); {@code enraged} ones only come once it is below half health.
+     */
+    public record Attack(String name, double min, double max, int weight, int cooldown, int busy, boolean ranged, boolean enraged, Consumer<LivingEntity> run) {
+        public static Attack melee(String name, double max, int weight, int cooldown, int busy, Consumer<LivingEntity> run) {
+            return new Attack(name, 0, max, weight, cooldown, busy, false, false, run);
+        }
+
+        public static Attack ranged(String name, double min, double max, int weight, int cooldown, int busy, Consumer<LivingEntity> run) {
+            return new Attack(name, min, max, weight, cooldown, busy, true, false, run);
+        }
+
+        public Attack rage() {
+            return new Attack(name, min, max, weight, cooldown, busy, ranged, true, run);
+        }
+    }
+
+    /** The beast's attacks (the brain picks among them); none keeps the old clock in {@link #combatTick}. */
+    protected void registerAttacks(List<Attack> attacks) {}
+
+    /** Ticks of breath between two attacks (shorter once enraged). */
+    protected int attackGap() { return 22; }
+
+    /** What it does on falling below half health, once (a roar by default). */
+    protected void onEnrage() {
+        String r = roarAnim();
+        if (r != null) {
+            play(r, 40);
+            root(30);
+        }
+        sound(net.minecraft.sounds.SoundEvents.RAVAGER_ROAR, 5F, 0.5F);
+        KotmFx.shake(server(), position(), 40, 1.2F, 30);
+        KotmFx.wave(this, position(), 18, 0.8, 2.5, 12F, palette());
+    }
+
+    /** Its roar's animation, or null. */
+    protected String roarAnim() { return null; }
+
+    /** The colour of its power (its beams, waves, blasts). */
+    public FxPalette palette() { return FxPalette.RED; }
+
+    public boolean enraged() { return enraged; }
+
+    /** A multiplier for its blows: up a fifth once enraged. */
+    public float dmg(float base) { return base * (enraged ? 1.2F : 1F); }
+
+    private void brainTick(LivingEntity t) {
+        if (!enraged && getHealth() < getMaxHealth() * 0.5F) {
+            enraged = true;
+            var speed = getAttribute(Attributes.MOVEMENT_SPEED);
+            if (speed != null && speed.getModifier(ENRAGE_SPEED) == null)
+                speed.addPermanentModifier(new AttributeModifier(ENRAGE_SPEED, "kotm enraged", 0.25, AttributeModifier.Operation.MULTIPLY_BASE));
+            onEnrage();
+            nextAttackAt = age + 40;
+            return;
+        }
+        if (attacks.isEmpty() || t == null || !t.isAlive() || isActing() || age < nextAttackAt) return;
+        double d = Math.max(0, distanceTo(t) - getBbWidth() * 0.5 - t.getBbWidth() * 0.5);
+        boolean stuck = t.getY() - getY() > 5 || (getNavigation().isDone() && d > meleeRange() + 2) || (t.isInWater() && !isInWater());
+        int total = 0;
+        List<Attack> ok = new ArrayList<>();
+        for (Attack a : attacks) {
+            if (a.enraged() && !enraged) continue;
+            if (d < a.min() || d > a.max()) continue;
+            if (readyAt.getOrDefault(a.name(), 0) > age) continue;
+            ok.add(a);
+            total += a.weight() * (stuck && a.ranged() ? 4 : 1);
+        }
+        if (ok.isEmpty()) return;
+        int roll = random.nextInt(total);
+        Attack pick = ok.get(0);
+        for (Attack a : ok) {
+            roll -= a.weight() * (stuck && a.ranged() ? 4 : 1);
+            if (roll < 0) {
+                pick = a;
+                break;
+            }
+        }
+        lookAt(t, 180, 90);
+        pick.run().accept(t);
+        readyAt.put(pick.name(), age + (int) (pick.cooldown() * (enraged ? 0.7F : 1F)));
+        nextAttackAt = age + pick.busy() + (int) (attackGap() * (enraged ? 0.55F : 1F));
+        actingUntil = Math.max(actingUntil, age + pick.busy());
+    }
+
+    /** About how far its plain blows reach (from its edge). */
+    protected double meleeRange() { return Math.max(3, getBbWidth() * 0.7); }
+
+    // ---- moves the beasts build from -------------------------------------------------------------------------------------------------------
+
+    /** A point {@code fwd} ahead of it and {@code up} above its feet, {@code side} to its right. */
+    public Vec3 ahead(double fwd, double up, double side) {
+        float r = yBodyRot * Mth.DEG_TO_RAD;
+        double sx = -Mth.sin(r), sz = Mth.cos(r);
+        return position().add(sx * fwd - sz * side, up, sz * fwd + sx * side);
+    }
+
+    /** Faces the target at once (a move begins facing it). */
+    public void faceNow(LivingEntity t) {
+        double dx = t.getX() - getX(), dz = t.getZ() - getZ();
+        float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90F;
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
+    }
+
+    /**
+     * A blow that comes down at {@code at} after a warning ring of {@code warn} ticks: a blast of {@code radius}, a shockwave out to
+     * {@code waveRadius} (0 for none), the ground blown out.
+     */
+    public void slamAt(Vec3 at, int warn, double radius, float damage, double waveRadius) {
+        KotmFx.ring(this, at, radius, warn, palette());
+        after(warn, () -> {
+            Vec3 g = new Vec3(at.x, KotmFx.groundY(level(), at.x, at.y, at.z), at.z);
+            KotmFx.blast(this, g, radius, dmg(damage), false, palette());
+            if (waveRadius > 0) KotmFx.wave(this, g, waveRadius, 0.85, 2.2, dmg(damage * 0.45F), palette());
+            KotmFx.crater(server(), g, Math.min(4, radius * 0.5), 10);
+            KotmFx.shake(server(), g, (float) radius * 4 + 10, 1.0F, 14);
+        });
+    }
+
+    /** A line of spikes from its feet to the target and past, one after another ({@code every} ticks apart), {@code count} of them. */
+    public void spikeLine(LivingEntity t, int count, double spacing, int every, float height, float damage) {
+        Vec3 from = position(), dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+        double start = getBbWidth() * 0.6 + 1;
+        for (int i = 0; i < count; i++) {
+            Vec3 at = from.add(dir.scale(start + i * spacing));
+            KotmFx.pillar(this, at, height * (0.8F + 0.4F * i / count), 1.0F + 0.6F * i / count, 8 + i * every, dmg(damage));
+        }
+    }
+
+    /** Spikes round the target where it stands, a ring of {@code count} closing on it, and one under it. */
+    public void spikeCage(LivingEntity t, int count, double radius, float height, float damage) {
+        Vec3 c = t.position();
+        for (int i = 0; i < count; i++) {
+            double a = Math.PI * 2 * i / count;
+            KotmFx.pillar(this, c.add(Math.cos(a) * radius, 0, Math.sin(a) * radius), height, 1.2F, 14, dmg(damage));
+        }
+        KotmFx.pillar(this, c, height * 1.3F, 1.6F, 22, dmg(damage * 1.3F));
+    }
+
+    /** {@code n} balls of power from {@code from}, spread {@code spread} degrees, at {@code speed}, falling onto the target (lobbed). */
+    public void lob(LivingEntity t, Vec3 from, int n, float spread, float size, float damage, float blastRadius) {
+        for (int i = 0; i < n; i++) {
+            Vec3 aim = t.position().add((random.nextDouble() - 0.5) * spread, 0, (random.nextDouble() - 0.5) * spread);
+            Vec3 d = aim.subtract(from);
+            double flight = Mth.clamp(d.horizontalDistance() / 1.1, 14, 40);
+            double g = 0.05;
+            Vec3 v = new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight);
+            KotmFx.orb(this, from, v, size, dmg(damage), blastRadius, palette()).falling(g);
+        }
+    }
+
+    /** One ball of power straight at the target, turning after it a little. */
+    public void shoot(LivingEntity t, Vec3 from, float speed, float size, float damage, float blastRadius, double homing) {
+        Vec3 v = t.getBoundingBox().getCenter().subtract(from).normalize().scale(speed);
+        KotmFx.orb(this, from, v, size, dmg(damage), blastRadius, palette()).homing(homing);
+    }
+
+    /** A crescent from in front of it at chest height toward the target. */
+    public void slashAt(LivingEntity t, double up, float span, float roll, float damage) {
+        faceNow(t);
+        KotmFx.slash(this, ahead(getBbWidth() * 0.4, up, 0), getYRot(), span, roll, 1.4F, 40, dmg(damage), palette());
+    }
+
+    /**
+     * A leap that lands on the target: up in a {@code apex}-high arc, a warning ring where it will land, and a slam there (blast and shockwave) when it
+     * comes down.
+     */
+    public void leapAt(LivingEntity t, double apex, double radius, float damage) {
+        Vec3 land = t.position();
+        Vec3 d = land.subtract(position());
+        double g = 0.08, vy = Math.sqrt(2 * g * apex);
+        double flight = (vy + Math.sqrt(Math.max(0, vy * vy + 2 * g * (d.y)))) / g;
+        flight = Math.max(10, flight);
+        faceNow(t);
+        KotmFx.ring(this, land, radius, (int) flight, palette());
+        setDeltaMovement(d.x / flight, vy, d.z / flight);
+        hasImpulse = true;
+        leapLanding = (int) flight + 1;
+        leapRadius = radius;
+        leapDamage = damage;
+    }
+
+    private int leapLanding;
+    private double leapRadius;
+    private float leapDamage;
+
+    private void leapTick() {
+        if (leapLanding <= 0) return;
+        leapLanding--;
+        if ((onGround() && leapLanding < 40) || leapLanding == 0) {
+            leapLanding = 0;
+            KotmFx.blast(this, position(), leapRadius, dmg(leapDamage), false, palette());
+            KotmFx.wave(this, position(), leapRadius * 2.5, 0.9, 2.4, dmg(leapDamage * 0.5F), palette());
+            KotmFx.crater(server(), position(), Math.min(4, leapRadius * 0.5), 12);
+            KotmFx.shake(server(), position(), (float) leapRadius * 5, 1.4F, 18);
+        }
+    }
+
+    /** A breath beam from the mouth ({@code fwd} ahead, {@code up} above its feet) after the target. */
+    public void beamAt(double fwd, double up, int charge, int ticks, float width, float range, float dps, float turn) {
+        KotmFx.beam(this, fwd, up, charge, ticks, width, range, dmg(dps), turn, palette());
+        root(ticks);
+    }
+
+    /** The great blast: a ball of power that goes off as a mushroom cloud where it lands. */
+    public void nukeAt(LivingEntity t, Vec3 from, float radius, float damage) {
+        Vec3 aim = t.position();
+        Vec3 d = aim.subtract(from);
+        double flight = Mth.clamp(d.horizontalDistance() / 0.9, 24, 50), g = 0.04;
+        Vec3 v = new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight);
+        KotmFx.ring(this, aim, radius, (int) flight, palette());
+        KotmFx.orb(this, from, v, 2.2F, dmg(damage), radius, palette()).falling(g).nuke();
+    }
 
     // ---- goals: hostile to players, nothing owned ---------------------------------------------------------------------------------------
 
@@ -199,6 +432,8 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
                     l.work.run();
                 }
             }
+            leapTick();
+            brainTick(getTarget());
             combatTick(getTarget());
         }
     }
@@ -376,8 +611,8 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-        data.add(new AnimationController<>(this, "movement", 3, this::movement));
-        data.add(new AnimationController<>(this, "action", 3, this::action));
+        data.add(new AnimationController<>(this, "movement", 7, this::movement));
+        data.add(new AnimationController<>(this, "action", 4, this::action));
     }
 
     @Override
