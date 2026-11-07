@@ -73,6 +73,11 @@ public class JetOxuwarEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // third wave: a missile swarm, a drill spin that bores forward, a grab and throw, a sonic boom across the field.
+        a.add(Attack.ranged("missile_swarm", 8, 64, 5, 170, 40, t -> { play("battle_cry", 40); for (int i = 0; i < 10; i++) { int k = i; after(6 + i * 3, () -> shoot(t, ahead(-1, 5.5, k % 2 == 0 ? 1.4 : -1.4).add(0, k * 0.2, 0), 0.75F, 0.5F, 12, 2.5F, 0.1)); } }));
+        a.add(Attack.ranged("drill_spin", 4, 24, 4, 140, 40, t -> { play("k_spin", 26); faceNow(t); spinFor(30); for (int i = 0; i < 6; i++) after(i * 5, () -> { Vec3 f = ahead(1, 0, 0).subtract(position()).normalize(); LivingEntity tt = getTarget(); if (tt != null) { faceNow(tt); } setDeltaMovement(getLookAngle().multiply(1, 0, 1).normalize().scale(1.4).add(0, 0.05, 0)); slashRing(6, 2, 6, 16); }); }));
+        a.add(Attack.melee("grab_throw", 6, 4, 140, 46, t -> { play("k_grab", 44); grab(t, 5, 5, 30, 28); }));
+        a.add(Attack.ranged("sonic_boom", 10, 50, 4, 170, 34, t -> { play("k_lunge", 24); after(8, () -> { lungeAt(t, 1, 3.2, 4, 30); KotmFx.lane(this, position(), getYRot(), 30, 4, 10, palette()); }); after(14, () -> KotmFx.wave(this, position(), 16, 1.4, 2.6, dmg(18), palette())); }));
         // signature: the jet mech. Rocket fists flung at the target, an air raid from on high, afterburner dashes that leave burning ground.
         a.add(Attack.ranged("rocket_fists", 6, 50, 6, 120, 30, t -> { faceNow(t); play("k_lunge", 24); after(10, () -> shoot(t, ahead(1, 3.5, 1.4), 1.6F, 0.9F, 24, 3.5F, 0.03)); after(16, () -> shoot(t, ahead(1, 3.5, -1.4), 1.6F, 0.9F, 24, 3.5F, 0.03)); }));
         a.add(Attack.ranged("air_raid", 10, 50, 4, 220, 50, t -> { play("k_leap", 32); after(9, () -> leapAt(t, 18, 6, 34)); for (int i = 0; i < 6; i++) after(16 + i * 3, () -> shoot(t, position().add(0, 2, 0), 1.2F, 0.7F, 14, 3, 0.05)); }));

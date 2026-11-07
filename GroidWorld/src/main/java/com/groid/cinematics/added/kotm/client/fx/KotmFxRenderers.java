@@ -63,6 +63,9 @@ public final class KotmFxRenderers {
         e.registerEntityRenderer(KotmFx.DEBRIS.get(), Debris::new);
         e.registerEntityRenderer(KotmFx.PORTAL.get(), Portal::new);
         e.registerEntityRenderer(KotmFx.ZONE.get(), Zone::new);
+        e.registerEntityRenderer(KotmFx.VORTEX.get(), Vortex::new);
+        e.registerEntityRenderer(KotmFx.ARC.get(), Arc::new);
+        e.registerEntityRenderer(KotmFx.SHIELD.get(), Shield::new);
     }
 
     /** The base: never culled (they are big and thin), no texture of their own. */
@@ -354,6 +357,110 @@ public final class KotmFxRenderers {
                 KDraw.vt(vc, m, n, 0, 0, 0, 0.5F, 0.5F, 1, 1, 1, 0.85F * a, light);
             }
             KDraw.flat(buf.getBuffer(KDraw.glow(RING)), pose.last(), r * 2.1, t * 0.02, tint(p, 0.45F * a));
+            pose.popPose();
+        }
+    }
+
+    // ---- vortex, arc, shield ---------------------------------------------------------------------------------------------------------------
+
+    /** A tornado: rings stacked up a funnel, each wider than the one under it and turning faster, the palette's pulse and the wave streaks on them. */
+    static final class Vortex extends Base<com.groid.cinematics.added.kotm.fx.KotmVortexEntity> {
+        Vortex(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(com.groid.cinematics.added.kotm.fx.KotmVortexEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            float g = e.grow(pt), t = e.tickCount + pt;
+            if (g <= 0) return;
+            FxPalette p = e.palette();
+            float h = e.height() * g, r0 = e.radius() * g;
+            Vec3 cr = KDraw.camRel(e, pt);
+            g *= (float) Mth.clamp((Math.sqrt(cr.x * cr.x + cr.z * cr.z) - r0 * 1.2) / (r0 * 2 + 1), 0.12, 1);     // from inside, it thins
+            int rings = 9;
+            for (int i = 0; i < rings; i++) {
+                float k = (float) i / rings, k1 = (float) (i + 1) / rings;
+                double y0 = h * k, y1 = h * k1;
+                double ra = r0 * (0.35 + 1.4 * k * k), rb = r0 * (0.35 + 1.4 * k1 * k1);
+                pose.pushPose();
+                pose.translate(Math.sin(t * 0.13 + i * 0.7) * 0.4 * k, y0, Math.cos(t * 0.11 + i * 0.7) * 0.4 * k);
+                pose.mulPose(Axis.YP.rotationDegrees(t * (14 + i * 6)));
+                KDraw.band(buf.getBuffer(KDraw.glow(BAND)), pose.last(), ra, rb, y1 - y0, 20, 3, tint(p, 0.4F * g));
+                KDraw.band(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), ra * 0.9, rb * 0.9, y1 - y0, 20, 2, KDraw.white(0.16F * g));
+                pose.popPose();
+            }
+            pose.pushPose();
+            pose.translate(0, 0.05, 0);
+            KDraw.annulus(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), r0 * 0.3, r0 * 1.8, 32, 4, KDraw.white(0.3F * g), 1F, 0F);
+            pose.popPose();
+        }
+    }
+
+    /** Lightning: a jagged line from the arc's foot to its end, new zigzags every two ticks, a white core in the palette's glow; a flash at the end. */
+    static final class Arc extends Base<com.groid.cinematics.added.kotm.fx.KotmArcEntity> {
+        Arc(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(com.groid.cinematics.added.kotm.fx.KotmArcEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            float a = Mth.clamp((e.life() - e.tickCount - pt) / 7F, 0, 1);
+            if (a <= 0) return;
+            Vec3 end = e.end(), cam = KDraw.camRel(e, pt);
+            double len = end.length();
+            int segs = Math.max(4, (int) (len / 1.5));
+            java.util.Random rnd = new java.util.Random(e.getId() * 31L + e.tickCount / 2);
+            Vec3 side = end.cross(new Vec3(0, 1, 0));
+            if (side.lengthSqr() < 1e-4) side = new Vec3(1, 0, 0);
+            side = side.normalize();
+            Vec3 up = end.cross(side).normalize();
+            // the bolt's points (and its forks) first, then each layer drawn in its own pass: a buffer of another render type closes the last one
+            java.util.List<Vec3[]> segs2 = new java.util.ArrayList<>(), forks = new java.util.ArrayList<>();
+            Vec3 prev = Vec3.ZERO;
+            for (int i = 1; i <= segs; i++) {
+                double k = (double) i / segs;
+                double jit = i == segs ? 0 : Math.min(2.2, len * 0.08) * Math.sin(k * Math.PI);
+                Vec3 nxt = end.scale(k).add(side.scale((rnd.nextDouble() - 0.5) * 2 * jit)).add(up.scale((rnd.nextDouble() - 0.5) * 2 * jit));
+                segs2.add(new Vec3[]{prev, nxt});
+                if (rnd.nextFloat() < 0.25F)
+                    forks.add(new Vec3[]{nxt, nxt.add(side.scale((rnd.nextDouble() - 0.5) * 3)).add(up.scale((rnd.nextDouble() - 0.5) * 3)).add(end.normalize().scale(1.2))});
+                prev = nxt;
+            }
+            float[] c = tint(e.palette(), a), w = KDraw.white(a);
+            VertexConsumer glow = buf.getBuffer(KDraw.glow(GLOW));
+            for (Vec3[] sg : segs2) stripCam(glow, pose.last(), sg[0], sg[1], cam, 0.7, c);
+            for (Vec3[] sg : forks) stripCam(glow, pose.last(), sg[0], sg[1], cam, 0.3, c);
+            KDraw.billboard(glow, pose.last(), end, cam, 3.5 * a, 0, c);
+            VertexConsumer core = buf.getBuffer(KDraw.glow(FILL));
+            for (Vec3[] sg : segs2) stripCam(core, pose.last(), sg[0], sg[1], cam, 0.16, w);
+        }
+
+        private static void stripCam(VertexConsumer c, PoseStack.Pose p, Vec3 from, Vec3 to, Vec3 cam, double half, float[] col) {
+            Vec3 dir = to.subtract(from);
+            Vec3 sd = dir.cross(cam.subtract(from.add(to).scale(0.5)));
+            if (sd.lengthSqr() < 1e-9) return;
+            sd = sd.normalize().scale(half);
+            KDraw.quad(c, p, from.add(sd), from.subtract(sd), to.subtract(sd), to.add(sd), 0, 0, 1, 1, col);
+        }
+    }
+
+    /** A shield dome: two shells of the palette's pulse turning against each other, thin where the camera looks straight through. */
+    static final class Shield extends Base<com.groid.cinematics.added.kotm.fx.KotmShieldEntity> {
+        Shield(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(com.groid.cinematics.added.kotm.fx.KotmShieldEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            float t = e.tickCount + pt;
+            float a = Mth.clamp(t / 6F, 0, 1) * Mth.clamp((e.life() - t) / 6F, 0, 1) * (0.75F + 0.25F * (float) Math.sin(t * 0.4));
+            if (a <= 0) return;
+            FxPalette p = e.palette();
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(t * 3));
+            KDraw.sphere(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), e.radius(), 24, 16, 4, t * 0.01F, KDraw.white(0.32F * a));
+            pose.mulPose(Axis.YP.rotationDegrees(-t * 7));
+            KDraw.sphere(buf.getBuffer(KDraw.glow(RING)), pose.last(), e.radius() * 1.02, 24, 16, 6, 0, tint(p, 0.35F * a));
             pose.popPose();
         }
     }

@@ -69,6 +69,11 @@ public class KinghogEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // third wave: a bull rush across the field three times, a grab and throw, a magma fissure, slams marching on the target.
+        a.add(Attack.ranged("bull_rush", 6, 44, 5, 170, 60, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 18, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_lunge", 24); lungeAt(tt, 6, 2.8, 4.5, 32); } }); }));
+        a.add(Attack.melee("grab_throw", 7, 4, 140, 46, t -> { play("k_grab", 44); grab(t, 6, 7, 30, 34); }));
+        a.add(Attack.ranged("magma_fissure", 6, 40, 5, 140, 34, t -> move("k_stomp", 30, 6, () -> { fissure(t, 32, 12, 28, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState()); after(16, () -> KotmFx.zone(this, t.position(), 4, 100, 3, 6, palette())); })));
+        a.add(Attack.ranged("marching_fists", 8, 44, 4, 170, 50, t -> { play("k_slam", 36); march(t, 5, 5, 6, 4.5, 32); }));
         // signature: the nether brute. It hurls boulders of the ground, beats its chest in quakes, and the ground under the target erupts in magma.
         a.add(Attack.ranged("boulder_hurl", 6, 48, 6, 120, 38, t -> { faceNow(t); play("k_throw", 38); root(30); boulderAt(t, 22, 8, 2.0F, 38, 6, net.minecraft.world.level.block.Blocks.BLACKSTONE.defaultBlockState()); }));
         a.add(Attack.melee("chest_beat", 18, 4, 200, 44, t -> {

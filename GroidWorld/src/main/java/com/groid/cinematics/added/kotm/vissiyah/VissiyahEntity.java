@@ -62,6 +62,11 @@ public class VissiyahEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // third wave: hatchlings called from her brood, fire tornadoes, the breath swept round, a wing buffet that hurls everything back.
+        a.add(Attack.ranged("brood", 0, 50, 3, 500, 40, t -> { play("roar", 40); for (int i = 0; i < 3; i++) after(10 + i * 5, () -> { var h = VissiyahReg.ONE.get().create(level()); if (h != null) { h.moveTo(ahead(3, 0, (random.nextDouble() - 0.5) * 8)); h.setTarget(t); level().addFreshEntity(h); KotmFx.blast(this, h.position(), 2, 0, false, palette()); } }); }));
+        a.add(Attack.ranged("fire_tornadoes", 6, 56, 5, 240, 50, t -> { play("k_rise", 50); after(16, () -> tornadoes(2, 2.5F, 16, 160, 28)); }));
+        a.add(Attack.ranged("inferno_sweep", 0, 40, 4, 260, 92, t -> { play("k_breath", 92); spinBeam(3.6, 9.4, 18, 92, 1.6F, 40, 60, 5F); }));
+        a.add(Attack.melee("wing_buffet", 14, 4, 140, 40, t -> { play("k_brace", 40); after(30, () -> { for (LivingEntity v : KotmFx.around(level(), this, position(), 16)) { KotmFx.hit(this, v, dmg(20), false); KotmFx.fling(v, position(), 3.0, 1.0); } KotmFx.wave(this, position(), 20, 1.4, 3, dmg(14), palette()); }); }));
         // signature: fire from the sky. She rises on her wings and beams of fire fall round the target; she spits lava that pools; walls of flame roll out.
         a.add(Attack.ranged("sky_fire", 6, 60, 6, 200, 60, t -> { play("k_rise", 60); root(60); skyBeams(t, 7, 9, 6, 1.4F, 50, 40); }));
         a.add(Attack.ranged("lava_spit", 8, 56, 5, 150, 50, t -> { play("k_breath", 50); root(50); for (int i = 0; i < 5; i++) after(14 + i * 6, () -> { var o = KotmFx.orb(this, ahead(3.6, 9.4, 0), Vec3.ZERO, 1.2F, dmg(18), 3.5F, palette()); lobOrb(o, t, 8); o.pool(3); }); }));

@@ -111,7 +111,37 @@ public class KingGumborahEntity extends Monster {
    private static final EntityDataAccessor<Integer> AURA = SynchedEntityData.defineId(KingGumborahEntity.class, EntityDataSerializers.INT);
    /** GROID: 1 while its beams are gum (pink, sticking, leaving pools), drawn so by its renderer. */
    private static final EntityDataAccessor<Integer> GUM = SynchedEntityData.defineId(KingGumborahEntity.class, EntityDataSerializers.INT);
-   private int gumBeamReady, gumBombReady, gumRainReady;
+   private int gumBeamReady, gumBombReady, gumRainReady, stormReady, gumWallReady;
+
+   /** GROID: its storm: lightning from the sky onto and round the target, each bolt leaping on to the next foe (the KOTM kit's arcs, its own colours). */
+   private void lightningStorm(LivingEntity t) {
+      this.startAction(1);
+      this.vanilla("entity.lightning_bolt.thunder", 6.0F, 0.7F);
+      float dmg = (float) this.getAttributeValue(attr("generic.attack_damage")) * 0.8F;
+      for (int i = 0; i < 9; i++) {
+         int k = i;
+         this.at(12 + i * 5, () -> {
+            if (!t.isAlive()) return;
+            Vec3 at = k == 0 ? t.position() : t.position().add((this.random.nextDouble() - 0.5D) * 16.0D, 0.0D, (this.random.nextDouble() - 0.5D) * 16.0D);
+            double gy = com.groid.cinematics.added.kotm.fx.KotmFx.groundY(this.level(), at.x, at.y, at.z);
+            com.groid.cinematics.added.kotm.fx.FxPalette p = k % 3 == 0 ? com.groid.cinematics.added.kotm.fx.FxPalette.BLUE : (k % 3 == 1 ? com.groid.cinematics.added.kotm.fx.FxPalette.RED : com.groid.cinematics.added.kotm.fx.FxPalette.VIOLET);
+            com.groid.cinematics.added.kotm.fx.KotmFx.arc(this, new Vec3(at.x, gy + 30.0D, at.z), new Vec3(at.x, gy + 0.5D, at.z), dmg, 2, p, null);
+            com.groid.cinematics.added.kotm.fx.KotmFx.blast(this, new Vec3(at.x, gy, at.z), 3.0D, dmg * 0.4F, false, p);
+         });
+      }
+   }
+
+   /** GROID: a wall of gum: pools spring up in a ring round the target and then in its middle, a trap it has to fight its way out of. */
+   private void gumWall(LivingEntity t) {
+      this.startAction(1);
+      Vec3 c = t.position();
+      for (int i = 0; i < 8; i++) {
+         double a = Math.PI * 2.0D * i / 8.0D;
+         int k = i;
+         this.at(10 + k * 2, () -> com.groid.cinematics.added.kotm.fx.KotmFx.zone(this, c.add(Math.cos(a) * 6.0D, 0.0D, Math.sin(a) * 6.0D), 3.2D, 200, 0, 5.0F, com.groid.cinematics.added.kotm.fx.FxPalette.PINK));
+      }
+      this.at(30, () -> this.gumBomb(1, t, 0.0F));
+   }
    private static final Map<String, BakedModel.Anim> MASKED = new HashMap();
    private int actionStart;
    private int seenSerial = -1;
@@ -225,6 +255,18 @@ public class KingGumborahEntity extends Monster {
             return true;
          }
          return false;
+      }
+      if (dist < 48.0D && this.tickCount >= this.stormReady && this.ready(1) && this.random.nextFloat() < 0.12F) {
+         this.stormReady = this.tickCount + 300;
+         this.lightningStorm(t);
+         this.cast(1, 120, 60);
+         return true;
+      }
+      if (dist < 36.0D && this.tickCount >= this.gumWallReady && this.ready(1) && this.random.nextFloat() < 0.1F) {
+         this.gumWallReady = this.tickCount + 360;
+         this.gumWall(t);
+         this.cast(1, 120, 40);
+         return true;
       }
       if (sees && dist > 8.0D && dist < 44.0D && this.tickCount >= this.gumBeamReady && this.ready(8) && this.random.nextFloat() < 0.25F) {
          if (!this.beam(8, t)) return false;
@@ -1904,6 +1946,10 @@ public class KingGumborahEntity extends Monster {
       } else {
          LivingEntity var3 = this.getTarget() != null && this.getTarget().isAlive() && !untouchable(this.getTarget()) ? this.getTarget() : (untouchable(var2) ? null : var2);
          this.awake = true;
+         if (var1.equals("lightning_storm") && var3 != null) {
+            this.lightningStorm(var3);
+            return null;
+         }
          if (var1.startsWith("gum_") && var3 != null) {      // GROID: force a gum move (/groid kotm move gum_beams|gum_bombs|gum_rain)
             this.gumBeamReady = this.gumBombReady = this.gumRainReady = 0;
             this.gcdUntil = this.tickCount;
@@ -1931,6 +1977,10 @@ public class KingGumborahEntity extends Monster {
                   LivingEntity tt = var3;
                   this.at(4 + i * 5, () -> this.gumBomb(h, tt, 10.0F));
                }
+               return null;
+            }
+            if (var1.equals("gum_wall")) {
+               this.gumWall(var3);
                return null;
             }
             return "has no move " + var1;

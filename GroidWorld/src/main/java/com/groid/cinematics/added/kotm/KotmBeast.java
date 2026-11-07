@@ -500,6 +500,108 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         sound(net.minecraft.sounds.SoundEvents.BEEHIVE_EXIT, 3F, 0.6F);
     }
 
+    /** A beam swept round a full circle from the mouth, {@code degPerTick} a tick, pitched {@code pitch} down to rake the ground. */
+    public void spinBeam(double fwd, double up, int charge, int ticks, float width, float range, float dps, float degPerTick) {
+        KotmFx.beam(this, fwd, up, charge, ticks, width, range, dmg(dps), 0, palette()).spinning(degPerTick);
+        root(ticks);
+    }
+
+    /** {@code n} tornadoes born round it, drifting after the target. */
+    public void tornadoes(int n, float radius, float height, int ticks, float dps) {
+        for (int i = 0; i < n; i++) {
+            double a = Math.PI * 2 * i / n + random.nextDouble();
+            KotmFx.vortex(this, position().add(Math.cos(a) * (getBbWidth() + 4), 0, Math.sin(a) * (getBbWidth() + 4)), radius, height, 0.22F, ticks, dmg(dps), palette());
+        }
+    }
+
+    /** {@code n} lightning strikes from the sky onto and round the target, {@code every} ticks apart, each chaining on {@code chains} times. */
+    public void lightning(LivingEntity t, int n, double spread, int every, float damage, int chains) {
+        for (int i = 0; i < n; i++) {
+            int k = i;
+            after(i * every, () -> {
+                Vec3 at = k == 0 ? t.position() : t.position().add((random.nextDouble() - 0.5) * spread * 2, 0, (random.nextDouble() - 0.5) * spread * 2);
+                double gy = KotmFx.groundY(level(), at.x, at.y, at.z);
+                KotmFx.ring(this, new Vec3(at.x, gy, at.z), 2, 10, palette());
+                after(10, () -> {
+                    KotmFx.arc(this, new Vec3(at.x, gy + 28, at.z), new Vec3(at.x, gy + 0.5, at.z), dmg(damage), chains, palette(), null);
+                    KotmFx.blast(this, new Vec3(at.x, gy, at.z), 2.5, dmg(damage * 0.5F), false, palette());
+                });
+            });
+        }
+    }
+
+    /** Arcs from {@code from} to every foe within {@code radius} (a tesla burst), each chaining on once. */
+    public void teslaBurst(Vec3 from, double radius, float damage) {
+        for (LivingEntity v : KotmFx.around(level(), this, from, radius)) KotmFx.arc(this, from, v.getBoundingBox().getCenter(), dmg(damage), 1, palette(), null);
+        sound(net.minecraft.sounds.SoundEvents.LIGHTNING_BOLT_THUNDER, 3F, 1.4F);
+    }
+
+    /**
+     * Grabs the target if it is within {@code reach} ahead: holds it up before it ({@code up} blocks) for {@code hold} ticks, then hurls it forward and up
+     * for {@code damage}. Returns false (and does nothing) if it is out of reach.
+     */
+    public boolean grab(LivingEntity t, double reach, double up, int hold, float damage) {
+        if (distanceTo(t) - getBbWidth() * 0.5 > reach) return false;
+        faceNow(t);
+        root(hold + 10);
+        for (int i = 0; i < hold; i++) {
+            int k = i;
+            after(i, () -> {
+                if (!t.isAlive()) return;
+                Vec3 at = ahead(getBbWidth() * 0.6 + 1, up + Math.sin(k * 0.3) * 0.3, 0);
+                if (t instanceof net.minecraft.server.level.ServerPlayer sp) sp.connection.teleport(at.x, at.y, at.z, sp.getYRot(), sp.getXRot());
+                else t.setPos(at);
+                t.setDeltaMovement(Vec3.ZERO);
+                t.fallDistance = 0;
+                if (k % 8 == 0) KotmFx.hit(this, t, dmg(damage * 0.15F), true);
+            });
+        }
+        after(hold, () -> {
+            if (!t.isAlive()) return;
+            KotmFx.hit(this, t, dmg(damage), true);
+            Vec3 d = ahead(1, 0, 0).subtract(position()).normalize();
+            t.setDeltaMovement(d.x * 2.6, 1.1, d.z * 2.6);
+            t.hurtMarked = true;
+            sound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_KNOCKBACK, 3F, 0.5F);
+        });
+        return true;
+    }
+
+    /** Steps through a gate: a portal opens where it stands and another behind the target; it comes out there {@code delay} ticks later facing it. */
+    public void blink(LivingEntity t, int delay, Runnable then) {
+        KotmFx.portal(this, position(), getBbHeight() * 1.1F, delay + 14, false);
+        Vec3 behind = t.position().add(t.getLookAngle().multiply(1, 0, 1).normalize().scale(-(getBbWidth() + 3)));
+        Vec3 out = new Vec3(behind.x, KotmFx.groundY(level(), behind.x, t.getY(), behind.z), behind.z);
+        KotmFx.portal(this, out, getBbHeight() * 1.1F, delay + 14, false);
+        after(delay, () -> {
+            teleportTo(out.x, out.y, out.z);
+            faceNow(t);
+            sound(net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT, 3F, 0.5F);
+            if (then != null) then.run();
+        });
+    }
+
+    /** A fissure: a lane cracks from it to the target and {@code warn} ticks later the ground along it erupts, spike after spike. */
+    public void fissure(LivingEntity t, double len, int warn, float damage, net.minecraft.world.level.block.state.BlockState block) {
+        faceNow(t);
+        Vec3 dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+        KotmFx.lane(this, position(), getYRot(), len, 3, warn, palette());
+        for (int i = 0; i * 1.6 < len; i++) {
+            Vec3 at = position().add(dir.scale(getBbWidth() * 0.5 + 1 + i * 1.6)).add(new Vec3(-dir.z, 0, dir.x).scale((random.nextDouble() - 0.5) * 1.6));
+            var p = block == null ? KotmFx.pillar(this, at, 3.5F + random.nextFloat() * 2, 0.9F, warn + i, dmg(damage)) : KotmFx.pillarOf(this, at, 3.5F + random.nextFloat() * 2, 0.9F, warn + i, dmg(damage), block);
+        }
+    }
+
+    /** Slams marching from it to the target and on: {@code n} of them, {@code spacing} apart, each {@code every} ticks after the last. */
+    public void march(LivingEntity t, int n, double spacing, int every, double radius, float damage) {
+        Vec3 dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+        for (int i = 0; i < n; i++) {
+            Vec3 at = position().add(dir.scale(getBbWidth() * 0.5 + 3 + i * spacing));
+            int k = i;
+            after(k * every, () -> slamAt(at, 12, radius, damage, radius * 2));
+        }
+    }
+
     private int spinLeft;
     private float spinStep;
 
@@ -676,9 +778,26 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         return d;
     }
 
+    private int shieldedUntil;
+
+    /** Raises a shield dome for {@code ticks}: no harm comes to it while it stands; it bursts for {@code burst} when it ends. */
+    public void shield(int ticks, float burst) {
+        shieldedUntil = age + ticks;
+        KotmFx.shield(this, getBbWidth() * 0.9F + 2.5F, ticks, dmg(burst), palette());
+        sound(net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, 4F, 0.6F);
+    }
+
+    public boolean shielded() {
+        return age < shieldedUntil;
+    }
+
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (immuneTo(source)) return false;
+        if (shielded() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            if (!level().isClientSide) sound(net.minecraft.sounds.SoundEvents.SHIELD_BLOCK, 2F, 0.6F);
+            return false;
+        }
         if (source.is(DamageTypeTags.IS_EXPLOSION) && source.getEntity() == this) return false;  // its own blasts
         return super.hurt(source, amount);
     }

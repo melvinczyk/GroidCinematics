@@ -46,6 +46,29 @@ Kit pieces added for them: `KotmZoneEntity` (pools: gum, honey, sculk, lava), sk
 heads), fixed beams (`.fixed()`), boulder orbs (`.boulder()`), spikes of a chosen block (`pillarOf`). Spikes are now pointed shard clusters with the
 block's own texture, blasts thin out when seen from inside, crescents leave a trail.
 
+## Third wave (2026-11-07)
+
+Three or four more each, on new kit pieces: `KotmVortexEntity` (a tornado that drifts after the target, lifts, spins and throws), `KotmArcEntity`
+(lightning: struck from the sky or between points, chaining to the next foe), `KotmShieldEntity` (a dome: the beast takes no harm while it stands, then
+it bursts), spinning beams (`spinBeam`, a full circle), frost pools (zone kind 4), and the moves `grab` (seize, hold overhead, hurl), `blink` (a portal
+out and one behind the target), `fissure` (a lane cracks, then erupts), `march` (slams walking at the target), brood summons. New animations: `k_grab`, `k_brace`.
+
+| Beast | Third wave |
+|---|---|
+| Grugantuar | tesla burst, homing missiles from the rails, grab and slam, energy shield (enraged) |
+| Grumpzilla | atomic sweep (full circle), sculk fissure, marching quake, grab and crush |
+| Vissiyah | brood (three hatchlings), fire tornadoes, inferno sweep, wing buffet |
+| Jet Oxuwar | missile swarm, drill spin, grab and throw, sonic boom |
+| Kinghog | bull rush (three charges), grab and throw, magma fissure, marching fists |
+| Dragan | portal strike (from behind), pink sweep, pink lightning storm, saber guard (enraged) |
+| Anglopine | quill tornado, spike rows, grab and slam, sand fissure |
+| Titanosalmon | water spouts, frost breath (ice pools), grab and dunk, tidal charge |
+| Nostarion | stampede, black hole, gate blink, petal shield (enraged) |
+| Anguirus | shell shield (bursts in crystal), amethyst fissure, marching quake, crystal tornado |
+| Nectra, Nectra (fish) | honey / mana tornado, antenna arcs (chain lightning), dive chain, royal guard (enraged) |
+| Lucimus | holy lightning, holy sweep, light blink, celestial shield (enraged), light vortex |
+| King Gumborah | lightning storm (bolts chaining in its three colours), gum wall (a ring of gum pools trapping the target) |
+
 ## The attack kit (`added/kotm/fx`, renderers `client/fx`)
 
 | Entity | What it is | Art |

@@ -83,8 +83,8 @@ public final class KotmBoot {
             return SharedSuggestionProvider.suggest(n == null ? List.of() : n.moveNames(), b);
         }).executes(ctx -> {
             CommandSourceStack src = ctx.getSource();
-            KotmBeast n = nearest(src);
             String move = StringArgumentType.getString(ctx, "name");
+            KotmBeast n = nearest(src, move);
             if (n == null) {       // King Gumborah answers its own moves (KingGumborahEntity.command)
                 var pos = src.getPosition();
                 var gum = src.getLevel().getEntitiesOfClass(KingGumborahEntity.class, new AABB(pos, pos).inflate(128.0D)).stream().findFirst().orElse(null);
@@ -113,6 +113,13 @@ public final class KotmBoot {
             return n;
         }));
         root.then(d);
+    }
+
+    /** The nearest KOTM beast that has the move (a summoned hatchling near by does not stand in for its mother). */
+    private static KotmBeast nearest(CommandSourceStack src, String move) {
+        var pos = src.getPosition();
+        return src.getLevel().getEntitiesOfClass(KotmBeast.class, new AABB(pos, pos).inflate(128.0D), b -> b.moveNames().contains(move)).stream()
+                .min(java.util.Comparator.comparingDouble(b -> b.distanceToSqr(pos))).orElse(null);
     }
 
     private static KotmBeast nearest(CommandSourceStack src) {

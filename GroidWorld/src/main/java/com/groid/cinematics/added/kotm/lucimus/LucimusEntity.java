@@ -81,6 +81,12 @@ public class LucimusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // third wave: holy lightning, the holy beam swept round, a blink through a gate of light, a celestial shield, a vortex of light.
+        a.add(Attack.ranged("holy_lightning", 6, 64, 5, 170, 44, t -> { play("k_rise", 44); lightning(t, 8, 9, 4, 28, 2); }));
+        a.add(Attack.ranged("holy_sweep", 0, 44, 4, 240, 80, t -> { play("k_breath", 80); spinBeam(4.0, 6.0, 16, 80, 1.4F, 44, 56, 5F); }));
+        a.add(Attack.ranged("light_blink", 8, 64, 4, 180, 40, t -> { play("k_brace", 30); blink(t, 16, () -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 60, 5, 11, 30)); }); }));
+        a.add(Attack.ranged("celestial_shield", 0, 72, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 36); }).rage());
+        a.add(Attack.ranged("light_vortex", 6, 56, 4, 240, 40, t -> { play("k_rise", 40); after(14, () -> tornadoes(2, 2.6F, 18, 160, 26)); }));
         // signature: the heavens. A constellation of beams falls in a ring and then the middle, a halo of light runs out, meteors fall burning.
         a.add(Attack.ranged("constellation", 6, 64, 6, 200, 70, t -> {
             play("k_rise", 70);
