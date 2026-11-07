@@ -5102,6 +5102,214 @@
     "attenuation_distance": 64,
     "stream": true
   },
+  "kotm_earth_anglopine_dead": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_dead",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_dead2",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_earth_anglopine_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_hurt",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_hurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_hurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_hurt4",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_earth_anglopine_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_idle",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_idle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_idle3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_idle4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_idle5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_idle6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_idle7",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_idle8",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_idle9",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_idle10",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_earth_anglopine_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_roar",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_roar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_roar3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_roar4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/anglopine_roar5",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_earth_monster_walk": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/earth/monsterstep1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/monsterstep2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/monsterstep3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/monsterstep4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/monsterstep5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/monsterstep6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/monsterstep7",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/monsterstep8",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_earth_titano_dead": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/earth/titanodead",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_earth_titano_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/earth/titanohurt",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titanohurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titanohurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titanohurt4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titanohurt5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titanohurt6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titanohurt7",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titanohurt8",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titanohurt9",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_earth_titano_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/earth/titanoidle",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titanoidle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titanosnore",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titansnore2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/earth/titansnore3",
+        "stream": false
+      }
+    ]
+  },
   "kotm_grug_grugattack": {
     "sounds": [
       {
@@ -5146,6 +5354,822 @@
     "sounds": [
       {
         "name": "groidcinematics:kotm/grug/gruguppercut",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_gum_alpha_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/alpha_roar",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "kotm_gum_ambient": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/ambient"
+      }
+    ]
+  },
+  "kotm_gum_beam_charge": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/beam_charge"
+      }
+    ]
+  },
+  "kotm_gum_beam_end": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/beam_end"
+      }
+    ]
+  },
+  "kotm_gum_beam_fire": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/beam_fire"
+      }
+    ]
+  },
+  "kotm_gum_beam_hum": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/beam_hum"
+      }
+    ]
+  },
+  "kotm_gum_beam_ready": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/beam_ready"
+      }
+    ]
+  },
+  "kotm_gum_beam_throw": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/beam_throw"
+      }
+    ]
+  },
+  "kotm_gum_bite": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/bite"
+      }
+    ]
+  },
+  "kotm_gum_bite_windup": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/bite_windup"
+      }
+    ]
+  },
+  "kotm_gum_celebrate": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/celebrate"
+      }
+    ]
+  },
+  "kotm_gum_death": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/death"
+      }
+    ]
+  },
+  "kotm_gum_death_burst": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/death_burst"
+      }
+    ]
+  },
+  "kotm_gum_death_thud": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/death_thud"
+      }
+    ]
+  },
+  "kotm_gum_fall_asleep": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/fall_asleep"
+      }
+    ]
+  },
+  "kotm_gum_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/hurt"
+      }
+    ]
+  },
+  "kotm_gum_kick_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/kick_roar",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "kotm_gum_land": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/land"
+      }
+    ]
+  },
+  "kotm_gum_laugh_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/laugh_roar",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "kotm_gum_snore": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/snore"
+      }
+    ]
+  },
+  "kotm_gum_victory": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/victory"
+      }
+    ]
+  },
+  "kotm_gum_wake_up": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/wake_up"
+      }
+    ]
+  },
+  "kotm_gum_wing_flap": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/gum/wing_flap"
+      }
+    ]
+  },
+  "kotm_kc_grumpy_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/grumphurt",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumphurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumphurt3",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_grumpy_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/grumpidle",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumpidle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumpidle3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumpidle4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumpidle5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumpidle6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumpidle7",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumpidle8",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_grumpy_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/grumproar",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumproar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumproar3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/grumproar4",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_hog_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/hog_hurt1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/hog_hurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/hog_hurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/hog_hurt4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/hog_hurt5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/hog_hurt7",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_hog_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/01-hog_idle10",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/02-hog_idle11",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/03-hog_idle12",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/04-hog_idle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/05-hog_idle3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/06-hog_idle6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/07-hog_idle7",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/08-hog_idle8",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/09-hog_idle9",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/hog_idle1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/hog_idle4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/hog_idle5",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_hog_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/hog_roar1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/hog_roar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/hog_roar3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/hog_roar4",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_kaiju_walking": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/monsterstep1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/monsterstep2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/monsterstep3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/monsterstep4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/monsterstep5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/monsterstep6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/monsterstep7",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/monsterstep8",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_kc_hit": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/kc_hir6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/kc_hit",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/kc_hit2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/kc_hit3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/kc_hit4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/kc_hit5",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_lucimus_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/lucimus_ambient1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/lucimus_ambient2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/lusimuc_ambient3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/lusimus_ambient1ver2",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_lucimus_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/lucimus_roar",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_nectra_ability_p": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/nectra_ability_particles",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_nectra_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/_nectra_hurt_4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nectra_hurt_1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nectra_hurt_2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nectra_hurt_3",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_nectra_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/nectra_idle_1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nectra_idle_2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nectra_idle_3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nectra_idle_4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nectra_idle_5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nectra_idle_6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nectra_idle_7",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_nectra_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/nectra_roar_1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nectra_roar_2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nectra_roar_3",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_nostarion_ability": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/nostability",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_nostarion_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/nostarionability",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/nostarionroar",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_snifferous_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_hurt",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_hurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_hurt3",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_snifferous_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_idle",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_idle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_idle3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_idle4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_idle5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_idle6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_idle7",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_idle8",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_idle9",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_idle10",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_idle11",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_snifferous_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_roar",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_roar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/snifferous_roar3",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_star_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/star_1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/star_2",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_vissiyah_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_hurt",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_hurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_hurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_hurt4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_hurt5",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_vissiyah_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_idle1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_idle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_phase3",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kc_vissiyah_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_roar1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_roar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_roar3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kc/destricaris_roar4",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_sharp_dragan_beam": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_beam",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_sharp_dragan_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_hurt",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_hurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_hurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_hurt4",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_sharp_dragan_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_idle",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_idle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_idle3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_idle4",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_sharp_dragan_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_roar",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_roar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_roar3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/dragan_roar4",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_sharp_nectra_ability": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_ability_particles",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_sharp_nectra_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_hurt_1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_hurt_2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_hurt_3",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_sharp_nectra_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_idle_1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_idle_2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_idle_3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_idle_4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_idle_5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_idle_6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_idle_7",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_sharp_nectra_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_roar_1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_roar_2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/sharp/nectra_roar_3",
         "stream": false
       }
     ]

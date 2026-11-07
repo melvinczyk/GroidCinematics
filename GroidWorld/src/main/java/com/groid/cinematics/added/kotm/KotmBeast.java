@@ -105,6 +105,8 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     /** The plain melee swing: picks an animation for a landed hit, or null for none. */
     protected String meleeAnim() { return null; }
     protected BossEvent.BossBarColor barColor() { return BossEvent.BossBarColor.RED; }
+    /** False for a helper or a small phase: no bar on the screen. */
+    protected boolean hasBossBar() { return true; }
     protected double meleeSpeed() { return 1.2D; }
     /** Squared reach of the melee goal; big bodies need much more than vanilla's. */
     protected double meleeReachSqr(LivingEntity target) { return getBbWidth() * getBbWidth() * 2.0D + target.getBbWidth(); }
@@ -251,7 +253,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     @Override
     public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
-        bossBar.addPlayer(player);
+        if (hasBossBar()) bossBar.addPlayer(player);
     }
 
     @Override

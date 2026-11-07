@@ -1,5 +1,19 @@
 package com.groid.cinematics.added.kotm;
 
+import com.groid.cinematics.added.kotm.dragan.DraganReg;
+import com.groid.cinematics.added.kotm.nectra.NectraReg;
+import com.groid.cinematics.added.kotm.anglopine.AnglopineReg;
+import com.groid.cinematics.added.kotm.titanosalmon.TitanosalmonReg;
+import com.groid.cinematics.added.kotm.anguirus.AnguirusReg;
+import com.groid.cinematics.added.kotm.fishnectra.FishNectraReg;
+import com.groid.cinematics.added.kotm.kinghog.KinghogReg;
+import com.groid.cinematics.added.kotm.nostarion.NostarionReg;
+import com.groid.cinematics.added.kotm.grumpzilla.GrumpzillaReg;
+import com.groid.cinematics.added.kotm.lucimus.LucimusReg;
+import com.groid.cinematics.added.kotm.jetoxuwar.JetOxuwarReg;
+import com.groid.cinematics.added.kotm.vissiyah.VissiyahReg;
+import com.groid.cinematics.added.kotm.gumborah.GumborahReg;
+import com.groid.cinematics.added.kotm.gumborah.KingGumborahEntity;
 import com.groid.cinematics.added.kotm.grugantuar.GrugantuarReg;
 import com.groid.cinematics.core.command.CineCommand;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -29,6 +43,19 @@ public final class KotmBoot {
 
     public static void init(IEventBus modBus) {
         GrugantuarReg.init();
+        DraganReg.init();
+        NectraReg.init();
+        AnglopineReg.init();
+        TitanosalmonReg.init();
+        AnguirusReg.init();
+        FishNectraReg.init();
+        KinghogReg.init();
+        NostarionReg.init();
+        GrumpzillaReg.init();
+        LucimusReg.init();
+        JetOxuwarReg.init();
+        VissiyahReg.init();
+        GumborahReg.init(modBus);
         KotmRegistry.register(modBus);
         CineCommand.branch(KotmBoot::command);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Client.init(modBus));
@@ -66,7 +93,7 @@ public final class KotmBoot {
         d.then(Commands.literal("cleanup").executes(ctx -> {
             ServerLevel level = ctx.getSource().getLevel();
             List<Entity> found = new ArrayList<>();
-            for (Entity e : level.getAllEntities()) if (e instanceof KotmBeast) found.add(e);
+            for (Entity e : level.getAllEntities()) if (e instanceof KotmBeast || e instanceof KingGumborahEntity) found.add(e);
             found.forEach(Entity::discard);
             int n = found.size();
             ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " KOTM mobs from this dimension."), true);
@@ -92,10 +119,24 @@ public final class KotmBoot {
     private static final class Client {
         static void init(IEventBus modBus) {
             modBus.addListener(Client::renderers);
+            modBus.addListener(GumborahReg.Client::particles);
         }
 
         static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             GrugantuarReg.Client.renderers(e);
+            DraganReg.Client.renderers(e);
+            NectraReg.Client.renderers(e);
+            AnglopineReg.Client.renderers(e);
+            TitanosalmonReg.Client.renderers(e);
+            AnguirusReg.Client.renderers(e);
+            FishNectraReg.Client.renderers(e);
+            KinghogReg.Client.renderers(e);
+            NostarionReg.Client.renderers(e);
+            GrumpzillaReg.Client.renderers(e);
+            LucimusReg.Client.renderers(e);
+            JetOxuwarReg.Client.renderers(e);
+            VissiyahReg.Client.renderers(e);
+            GumborahReg.Client.renderers(e);
         }
     }
 }

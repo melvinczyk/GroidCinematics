@@ -1,0 +1,216 @@
+package com.groid.cinematics.added.kotm.lucimus;
+
+import com.groid.cinematics.added.kotm.KotmBeast;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * GROID: the Lucimus (Kaiju Calamity by kodyd): a flier whose 380 tick clock stops while a move holds it still, with a bite, a shove that heals it, a burst and falling stars. Standing strength
+ * and resistance are the original's; the rider's roar is the same i_roar its stars open with. Not ported: taming, riding, the Holy Gate (only the Luna Shield item opened it), the theme.
+ */
+public class LucimusEntity extends KotmBeast {
+    private int clock;
+    private int frozen;
+
+    public LucimusEntity(EntityType<? extends LucimusEntity> type, Level level) {
+        super(type, level);
+        this.xpReward = 2023;
+        this.moveControl = new FlyingMoveControl(this, 10, true);
+        this.setNoGravity(true);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.25D).add(Attributes.MAX_HEALTH, 650.0D).add(Attributes.ARMOR, 15.0D).add(Attributes.ATTACK_DAMAGE, 20.0D)
+                .add(Attributes.FOLLOW_RANGE, 48.0D).add(Attributes.KNOCKBACK_RESISTANCE, 5.0D).add(Attributes.ATTACK_KNOCKBACK, 6.0D).add(Attributes.FLYING_SPEED, 0.25D);
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level world) {
+        return new FlyingPathNavigation(this, world);
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData data, CompoundTag tag) {
+        SpawnGroupData d = super.finalizeSpawn(world, difficulty, reason, data, tag);
+        LucimusPart part = LucimusReg.PART.get().create(level());
+        if (part != null) {
+            part.moveTo(getX(), getY(), getZ() - 1.0D, getYRot(), 0.0F);
+            world.addFreshEntity(part);
+        }
+        return d;
+    }
+
+    @Override
+    protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("bite", this::bite);
+        moves.put("shove", this::shove);
+        moves.put("burst", this::burst);
+        moves.put("stars", this::stars);
+    }
+
+    @Override
+    protected String defaultTexture() {
+        return "lucitex_fixed";
+    }
+
+    @Override
+    protected String loopAnim(boolean moving) {
+        if (isInWaterOrBubble()) return "swim";
+        if (onGround()) return moving ? "sneak" : "idle";
+        return isAggressive() ? "fly" : "soaring";
+    }
+
+    @Override
+    protected String deathAnim() {
+        return "i_roar";
+    }
+
+    @Override
+    protected String meleeAnim() {
+        return "attack";
+    }
+
+    @Override
+    protected boolean immuneTo(DamageSource s) {
+        return s.is(DamageTypes.FALL) || s.is(DamageTypes.CACTUS) || s.is(DamageTypes.DROWN) || s.is(DamageTypes.EXPLOSION);
+    }
+
+    @Override
+    protected void combatTick(LivingEntity target) {
+        if (tickCount % 20 == 0) {
+            addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 2, false, false));
+            addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 2, false, false));
+        }
+        if (tickCount % 10 == 0 && !isInWaterOrBubble()) carve(4, 7, 3.0F);
+        if (!isAggressive()) {
+            Vec3 v = getDeltaMovement();
+            setDeltaMovement(v.x, -0.3D, v.z);
+            return;
+        }
+        if (frozen > 0) {
+            frozen--;
+            root(1);
+            return;
+        }
+        clock++;
+        switch (clock) {
+            case 40 -> bite();
+            case 111 -> shove();
+            case 250 -> burst();
+            case 320 -> stars();
+            default -> {}
+        }
+        if (clock >= 380) clock = 0;
+    }
+
+    private AABB around() {
+        return new AABB(getX() - 10.0D, getY() - 5.0D, getZ() - 10.0D, getX() + 10.0D, getY() + 5.0D, getZ() + 10.0D);
+    }
+
+    private java.util.List<LivingEntity> inBox() {
+        return level().getEntitiesOfClass(LivingEntity.class, around(), e -> e != this && !(e instanceof KotmBeast) && !(e instanceof LucimusPart) && !e.isSpectator() && e.isAlive());
+    }
+
+    /** attack2: 30 to the nearest within 12, 24 ticks in. */
+    private void bite() {
+        play("attack2", 45);
+        frozen = 54;
+        after(24, () -> {
+            LivingEntity best = null;
+            double bestD = Double.MAX_VALUE;
+            for (LivingEntity l : foes(12.0D)) {
+                if (l instanceof LucimusPart) continue;
+                double d = l.distanceToSqr(this);
+                if (d < bestD) {
+                    bestD = d;
+                    best = l;
+                }
+            }
+            if (best == null) return;
+            server().sendParticles(ParticleTypes.CRIT, best.getX(), best.getY() + 1.0D, best.getZ(), 20, 0.5D, 1.0D, 0.5D, 0.1D);
+            best.hurt(hit(), 30.0F);
+        });
+    }
+
+    /** attack3: throws all around it, 10 each, then springs back and heals 12. */
+    private void shove() {
+        play("attack3", 80);
+        frozen = 96;
+        for (LivingEntity t : inBox()) {
+            double dx = t.getX() - getX(), dz = t.getZ() - getZ(), dist = Math.sqrt(dx * dx + dz * dz);
+            if (dist == 0.0D) continue;
+            t.hurt(hit(), 10.0F);
+            fling(t, dx / dist * 2.5D, 0.6D, dz / dist * 2.5D);
+        }
+        setDeltaMovement(-getLookAngle().x * 1.2D, 0.4D, -getLookAngle().z * 1.2D);
+        hurtMarked = true;
+        setHealth(Math.min(getMaxHealth(), getHealth() + 12.0F));
+    }
+
+    /** attack2: 20 to all around it. */
+    private void burst() {
+        play("attack2", 45);
+        frozen = 54;
+        for (LivingEntity t : inBox()) {
+            t.hurt(hit(), 20.0F);
+            server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), t.getY(), t.getZ(), 1, 0.3D, 0.3D, 0.3D, 0.01D);
+        }
+    }
+
+    /** i_roar: three stars over each thing within 15, each falling from 36 to 40 up, within the next four seconds. */
+    private void stars() {
+        play("i_roar", 120);
+        sound(LucimusReg.ROAR.get(), 1.0F, 0.5F);
+        after(20, () -> server().sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 20, 3.0D, 3.0D, 3.0D, 1.0D));
+        for (LivingEntity t : foes(15.0D)) {
+            if (t instanceof LucimusPart || t instanceof FallingStar) continue;
+            for (int i = 0; i < 3; i++) {
+                after(20 + random.nextInt(60), () -> LucimusReg.STAR.get().spawn(server(), BlockPos.containing(t.getX(), t.getY() + 36.0D + random.nextDouble() * 4.0D, t.getZ()), MobSpawnType.MOB_SUMMONED));
+            }
+        }
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return LucimusReg.IDLE.get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource s) {
+        return SoundEvents.ENDER_DRAGON_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return LucimusReg.ROAR.get();
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState block) {
+        playSound(LucimusReg.WALK.get(), 0.15F, 1.0F);
+    }
+}

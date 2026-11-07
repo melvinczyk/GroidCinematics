@@ -23,8 +23,8 @@ FILES = {
     'grug': (['grugantuar'], ['grugantuar', 'grugantuar25', 'grugantuar50', 'grugantuar75', 'grugantuar_e']),
     'sharp': (['thedragan', 'dragan_arms', 'nectra'], ['dragan', 'dragan_better*', 'dragan_e', 'dragam_arm', 'dragan_arm_e', 'nectra*']),
     'earth': (['anglopine', 'titanosalmon'], ['the_anglopine*', 'titansalmon*']),
-    'kc': (['anguirus_fish', 'fish_nectra', 'kinghog', 'nostarioncompletecherry', 'gumpzilla', 'lucimus', 'oxuwar', 'vissiyah', 'vissiyah_one', 'vissiyah_two', 'vissiyah_three', 'fallingstar', 'holy_gate'],
-           ['snifferous*', 'nectra_queen*', 'kinghog*', 'nostarion*', 'grumpzilla*', 'lucitex*', 'jet_jag*', 'des_*', 'star', 'holy_gate*', 'hitbox']),
+    'kc': (['anguirus_fish', 'fish_nectra', 'kinghog', 'nostarioncompletecherry', 'gumpzilla', 'lucimus', 'oxuwar', 'vissiyah', 'vissiyah_one', 'vissiyah_two', 'vissiyah_three', 'fallingstar'],
+           ['snifferous*', 'nectra_queen*', 'kinghog*', 'nostarion*', 'grumpzilla*', 'lucitex*', 'jet_jag*', 'des_*', 'star']),
     'gum': ([], ['*']),
 }
 
@@ -46,6 +46,17 @@ def main():
                 n = os.path.basename(f)[:-4]
                 if any(t == '*' or n == t or (t.endswith('*') and n.startswith(t[:-1])) for t in textures):
                     copy(f, os.path.join(RES, 'textures', 'kotm', key, 'entities', n + '.png'))
+
+    # King Gumborah's baked model and particles (not GeckoLib; the particle atlas reads fixed paths)
+    gum = os.path.join(root, 'gum')
+    copy(os.path.join(gum, 'king-gumborah-models', 'king_gumborah.json'), os.path.join(RES, 'kotm_gum_models', 'king_gumborah.json'))
+    for f in glob.glob(os.path.join(gum, 'assets', 'king_gumborah', 'particles', '*.json')):
+        d = json.load(open(f, encoding='utf8'))
+        d['textures'] = ['groidcinematics:kotm/gum/' + n.split(':', 1)[1] for n in d['textures']]
+        with open(os.path.join(RES, 'particles', 'kotm_gum_' + os.path.basename(f)), 'w', encoding='utf8', newline='\n') as o:
+            json.dump(d, o)
+    for f in glob.glob(os.path.join(gum, 'assets', 'king_gumborah', 'textures', 'particle', '*.png')):
+        copy(f, os.path.join(RES, 'textures', 'particle', 'kotm', 'gum', os.path.basename(f)))
 
     used = set()
     for d, _, fs in os.walk(JAVA):

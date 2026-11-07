@@ -89,12 +89,29 @@ final class PortShots {
     /** {@code -Pautoshot=portedkotm}: the KOTM mobs, one after another, each move forced in turn with a frame: type, summon, label, wait, moves ("" for none), frames per move at 10 ticks. */
     private static final String[][] KOTM = {
             {"groidcinematics:kotm_grugantuar", "execute positioned ~ ~ ~14 run groid kotm summon grugantuar", "kotm_grugantuar", "20", "smash,uppercut,push,sweep,launch,drive,jump,block,beam"},
+            {"groidcinematics:kotm_dragan", "execute positioned ~ ~ ~16 run groid kotm summon dragan", "kotm_dragan", "20", "swipe,impale,buzzsaw,whirl,laser,roar,charge"},
+            {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~14 run groid kotm summon nectra", "kotm_nectra", "20", "scratch,sting,spin,cloud"},
+            {"groidcinematics:kotm_anglopine", "execute positioned ~ ~ ~16 run groid kotm summon anglopine", "kotm_anglopine", "20", "burst,flurry,roll,roar"},
+            {"groidcinematics:kotm_titanosalmon", "execute positioned ~ ~ ~18 run groid kotm summon titanosalmon", "kotm_titanosalmon", "20", "lash,gust,slam"},
+            {"groidcinematics:kotm_anguirus", "execute positioned ~ ~ ~14 run groid kotm summon anguirus", "kotm_anguirus", "20", "wake,stomp,bash,pit,pits"},
+            {"groidcinematics:kotm_fish_nectra", "execute positioned ~ ~ ~14 run groid kotm summon fish_nectra", "kotm_fish_nectra", "20", "hex,sting,double,rays"},
+            {"groidcinematics:kotm_kinghog", "execute positioned ~ ~ ~20 run groid kotm summon kinghog", "kotm_kinghog", "20", "swing,roar,fling,ferral,bellow,beat,punch,charge"},
+            {"groidcinematics:kotm_nostarion", "execute positioned ~ ~ ~18 run groid kotm summon nostarion", "kotm_nostarion", "20", "gore,roar,ability,bellow,punch,fly,gift"},
+            {"groidcinematics:kotm_grumpzilla", "execute positioned ~ ~ ~22 run groid kotm summon grumpzilla", "kotm_grumpzilla", "20", "smash,crush,shove,roar,atomic,sprint"},
+            {"groidcinematics:kotm_lucimus", "execute positioned ~ ~ ~20 run groid kotm summon lucimus", "kotm_lucimus", "20", "bite,shove,burst,stars"},
+            {"groidcinematics:kotm_jet_oxuwar", "execute positioned ~ ~ ~14 run groid kotm summon jet_oxuwar", "kotm_jet_oxuwar", "20", "kick,flurry,launch,punch,battle_cry"},
+            {"groidcinematics:kotm_vissiyah_phase_one", "execute positioned ~ ~ ~8 run groid kotm summon vissiyah_phase_one", "kotm_vissiyah_phase_one", "20", ""},
+            {"groidcinematics:kotm_vissiyah_phase_two", "execute positioned ~ ~ ~10 run groid kotm summon vissiyah_phase_two", "kotm_vissiyah_phase_two", "20", ""},
+            {"groidcinematics:kotm_vissiyah_phase_three", "execute positioned ~ ~ ~12 run groid kotm summon vissiyah_phase_three", "kotm_vissiyah_phase_three", "20", "evolve"},
+            {"groidcinematics:kotm_vissiyah", "execute positioned ~ ~ ~24 run groid kotm summon vissiyah", "kotm_vissiyah", "20", "sweep,slam,skyblasts,beam,quake"},
+            {"groidcinematics:kotm_king_gumborah", "execute positioned ~ ~ ~28 run groid kotm summon king_gumborah", "kotm_king_gumborah", "20", ""},
     };
 
     private PortShots() {}
 
     /** Each named move of the mob in front, with a frame just after its wind-up; the player is healed and put back between. */
     private static void kotmMoves(String[] b) {
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "gamerule mobGriefing false"); return true; });
         for (String move : b[4].isEmpty() ? new String[0] : b[4].split(",")) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); AutoShot.cmd(p, "groid kotm move " + move); return true; });
             AutoShot.wait(14);
