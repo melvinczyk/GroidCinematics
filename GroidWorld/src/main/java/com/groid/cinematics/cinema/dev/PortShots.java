@@ -86,7 +86,23 @@ final class PortShots {
             {"groidcinematics:leivekilth", "execute positioned ~ ~ ~26 run groid monsterexpansion summon leivekilth", "me_leivekilth", "300"},
     };
 
+    /** {@code -Pautoshot=portedkotm}: the KOTM mobs, one after another, each move forced in turn with a frame: type, summon, label, wait, moves ("" for none), frames per move at 10 ticks. */
+    private static final String[][] KOTM = {
+            {"groidcinematics:kotm_grugantuar", "execute positioned ~ ~ ~14 run groid kotm summon grugantuar", "kotm_grugantuar", "20", "smash,uppercut,push,sweep,launch,drive,jump,block,beam"},
+    };
+
     private PortShots() {}
+
+    /** Each named move of the mob in front, with a frame just after its wind-up; the player is healed and put back between. */
+    private static void kotmMoves(String[] b) {
+        for (String move : b[4].isEmpty() ? new String[0] : b[4].split(",")) {
+            AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); AutoShot.cmd(p, "groid kotm move " + move); return true; });
+            AutoShot.wait(14);
+            AutoShot.step((mc, p) -> { log("move " + b[2] + " " + move); AutoShot.grab(mc, "ported_" + b[2] + "_m_" + move + ".png"); return true; });
+            AutoShot.wait(move.equals("beam") ? 130 : 50);
+            AutoShot.step((mc, p) -> { hp(p, b[0], "3s"); return true; });
+        }
+    }
 
     static void show() {
         AutoShot.wait(100);
@@ -213,7 +229,7 @@ final class PortShots {
         String mode = AutoShot.mode();
         if (mode.equals("portedmech")) mech();
         if (mode.equals("portedast")) asterion();
-        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
+        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedkotm") ? KOTM : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); if (b[2].equals("arch_lod")) AutoShot.cmd(p, "groid archaion wake"); return true; });
@@ -221,6 +237,7 @@ final class PortShots {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(55 + (b.length > 3 ? Integer.parseInt(b[3]) : 0));
             AutoShot.step((mc, p) -> { hp(p, b[0], "3s"); AutoShot.grab(mc, "ported_" + b[2] + "_a.png"); return true; });
+            if (b.length > 4) kotmMoves(b);
             if (mode.equals("portedme")) AutoShot.step((mc, p) -> { AutoShot.cmd(p, "damage @e[type=" + b[0] + ",limit=1] 80 minecraft:player_attack by @p"); return true; });   // a hit from the player: the weak-point system answers
             AutoShot.wait(200);
             AutoShot.step((mc, p) -> { hp(p, b[0], "13s"); AutoShot.grab(mc, "ported_" + b[2] + "_b.png"); return true; });
@@ -230,7 +247,7 @@ final class PortShots {
             });
             AutoShot.wait(60);
         }
-        String[][] arenas = mode.equals("portedast") || mode.equals("portedme") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
+        String[][] arenas = mode.equals("portedast") || mode.equals("portedme") || mode.equals("portedkotm") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
         int x = 400;
         for (String[] a : arenas) {
             int ax = x;
