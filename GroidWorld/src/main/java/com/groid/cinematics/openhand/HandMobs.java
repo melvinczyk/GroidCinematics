@@ -81,6 +81,7 @@ public final class HandMobs {
         com.groid.cinematics.added.archaion.ArchaionBoot.init(modBus);               // the Last of Deepslate, his Archaics and the Ancient Keep (ported from NeoForge 1.21.1, added/archaion; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.asterion.AsterionBoot.init(modBus);               // the Minotaur and its arena (ported from Forge 1.20.1, added/asterion; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.monsterexpansion.MonsterExpansionBoot.init(modBus); // Skrythe, Rhyza, Rakoth, Leivekilth (ported mobs only, added/monsterexpansion; docs/THIRD_PARTY.md)
+        com.groid.cinematics.added.kotm.KotmBoot.init(modBus);                       // the KOTM mobs: gem-fed beast picks (ported, added/kotm; docs/THIRD_PARTY.md)
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());
             e.put(CHARIOT.get(), com.groid.cinematics.openhand.caravan.CaravanChariot.attributes().build());

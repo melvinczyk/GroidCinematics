@@ -48,6 +48,7 @@ minecraft {
                 if (project.hasProperty('roomset')) property 'groidcine.roomset', project.property('roomset').toString()     // -Pautoshot=roomtool: which set
                 if (project.hasProperty('roomname')) property 'groidcine.roomname', project.property('roomname').toString()  // -Pautoshot=roomtool: which room it edits
                 if (project.hasProperty('delvetheme')) property 'groidcine.delvetheme', project.property('delvetheme').toString()  // and of which set
+                if (project.hasProperty('kotmonly')) property 'kotm.only', project.property('kotmonly').toString()                          // -Pautoshot=kotmfx: which beasts
                 if (project.hasProperty('refrooms')) property 'groidcine.refrooms', project.property('refrooms').toString()        // -Pautoshot=refrooms: template files to shoot
                 if (project.hasProperty('reflit')) property 'groidcine.reflit', 'true'                                           // and in their own light (no night vision)
                 args '--width', (project.findProperty('autoshotW') ?: '854').toString(), '--height', (project.findProperty('autoshotH') ?: '480').toString()

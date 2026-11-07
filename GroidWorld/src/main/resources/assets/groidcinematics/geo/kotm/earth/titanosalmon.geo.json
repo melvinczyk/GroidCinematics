@@ -1,0 +1,131 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 512,
+				"texture_height": 512,
+				"visible_bounds_width": 20,
+				"visible_bounds_height": 5.5,
+				"visible_bounds_offset": [0, 2.25, 0]
+			},
+			"bones": [
+				{
+					"name": "salmon",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "left_leg",
+					"parent": "salmon",
+					"pivot": [10, 32, 15],
+					"cubes": [
+						{"origin": [7, 19, 5], "size": [12, 22, 22], "uv": [200, 51]},
+						{"origin": [7, 0, 15], "size": [12, 19, 12], "uv": [176, 239]},
+						{"origin": [7, 0, 7], "size": [12, 2, 9], "uv": [0, 252]}
+					]
+				},
+				{
+					"name": "right_leg",
+					"parent": "salmon",
+					"pivot": [-10, 32, 15],
+					"cubes": [
+						{"origin": [-19, 19, 5], "size": [12, 22, 22], "uv": [0, 176]},
+						{"origin": [-19, 0, 15], "size": [12, 19, 12], "uv": [236, 0]},
+						{"origin": [-19, 0, 7], "size": [12, 2, 9], "uv": [236, 31]}
+					]
+				},
+				{
+					"name": "body",
+					"parent": "salmon",
+					"pivot": [0, 33.5, 22.5],
+					"cubes": [
+						{"origin": [-11, 16, -27], "size": [22, 32, 56], "uv": [0, 0]},
+						{"origin": [-16, 38, -33], "size": [0, 26, 62], "inflate": 0.001, "pivot": [-16, 54, -13], "rotation": [0, 0, -52.5], "uv": [0, 88]},
+						{"origin": [16, 38, -33], "size": [0, 26, 62], "inflate": 0.001, "pivot": [16, 54, -13], "rotation": [0, 0, 52.5], "uv": [0, 88], "mirror": true}
+					]
+				},
+				{
+					"name": "right_arm",
+					"parent": "body",
+					"pivot": [-8, 17, -20],
+					"cubes": [
+						{"origin": [-12, 14, -25], "size": [8, 2, 5], "pivot": [0.5, 15, -22.5], "rotation": [90, 0, 0], "uv": [176, 213]}
+					]
+				},
+				{
+					"name": "left_arm",
+					"parent": "body",
+					"pivot": [8, 17, -20],
+					"cubes": [
+						{"origin": [4, 14, -25], "size": [8, 2, 5], "pivot": [-0.5, 15, -22.5], "rotation": [90, 0, 0], "uv": [176, 213], "mirror": true}
+					]
+				},
+				{
+					"name": "neck",
+					"parent": "body",
+					"pivot": [0, 32, -31],
+					"cubes": [
+						{"origin": [-6, 18, -47], "size": [12, 18, 22], "uv": [200, 95]},
+						{"origin": [0, 36, -47], "size": [0, 14, 16], "inflate": 0.001, "uv": [144, 251]}
+					]
+				},
+				{
+					"name": "head",
+					"parent": "neck",
+					"pivot": [0, 32, -47],
+					"cubes": [
+						{"origin": [-4, 26, -87], "size": [8, 10, 22], "uv": [204, 207]},
+						{"origin": [-4, 20, -83], "size": [8, 6, 18], "uv": [224, 239]},
+						{"origin": [-6, 20, -65], "size": [12, 16, 18], "uv": [200, 135]},
+						{"origin": [0, 36, -65], "size": [0, 14, 18], "inflate": 0.001, "uv": [156, 51]},
+						{"origin": [-4, 22, -87], "size": [8, 4, 4], "uv": [96, 227]}
+					]
+				},
+				{
+					"name": "jaw",
+					"parent": "head",
+					"pivot": [0, 26, -65],
+					"cubes": [
+						{"origin": [-3, 22, -83], "size": [6, 4, 18], "uv": [96, 251]}
+					]
+				},
+				{
+					"name": "tail",
+					"parent": "body",
+					"pivot": [0, 42, 29],
+					"cubes": [
+						{"origin": [-6, 23, 28], "size": [12, 23, 28], "inflate": 0.1, "uv": [156, 0]},
+						{"origin": [-6.5, 43.6, 30], "size": [0, 12, 26], "inflate": 0.001, "pivot": [-6.5, 49.6, 50], "rotation": [0, 0, -35], "uv": [124, 213]},
+						{"origin": [6.5, 43.6, 30], "size": [0, 12, 26], "inflate": 0.001, "pivot": [6.5, 49.6, 50], "rotation": [0, 0, 35], "uv": [124, 213], "mirror": true}
+					]
+				},
+				{
+					"name": "tail2",
+					"parent": "tail",
+					"pivot": [0, 42, 57],
+					"cubes": [
+						{"origin": [-6, 31, 55], "size": [12, 15, 28], "uv": [124, 170]},
+						{"origin": [0, 45.2, 55], "size": [0, 10, 28], "inflate": 0.001, "uv": [204, 169]}
+					]
+				},
+				{
+					"name": "tail3",
+					"parent": "tail2",
+					"pivot": [0, 42, 83],
+					"cubes": [
+						{"origin": [0, 31, 82], "size": [0, 23, 28], "inflate": 0.001, "uv": [68, 176]}
+					]
+				},
+				{
+					"name": "tail4",
+					"parent": "tail3",
+					"pivot": [0, 42, 110],
+					"cubes": [
+						{"origin": [0, 21, 110], "size": [0, 44, 38], "inflate": 0.001, "uv": [124, 88]}
+					]
+				}
+			]
+		}
+	]
+}

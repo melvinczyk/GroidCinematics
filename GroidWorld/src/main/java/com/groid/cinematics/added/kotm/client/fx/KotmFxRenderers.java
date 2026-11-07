@@ -1,0 +1,426 @@
+package com.groid.cinematics.added.kotm.client.fx;
+
+import com.groid.cine.client.CineFx;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmBeamEntity;
+import com.groid.cinematics.added.kotm.fx.KotmBlastEntity;
+import com.groid.cinematics.added.kotm.fx.KotmDebrisEntity;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
+import com.groid.cinematics.added.kotm.fx.KotmFxEntity;
+import com.groid.cinematics.added.kotm.fx.KotmOrbEntity;
+import com.groid.cinematics.added.kotm.fx.KotmPillarEntity;
+import com.groid.cinematics.added.kotm.fx.KotmPortalEntity;
+import com.groid.cinematics.added.kotm.fx.KotmSlashEntity;
+import com.groid.cinematics.added.kotm.fx.KotmTelegraphEntity;
+import com.groid.cinematics.added.kotm.fx.KotmWaveEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+
+/** GROID: the renderers of the KOTM attack kit (added/kotm/fx), and the screen hooks it calls on the client. */
+public final class KotmFxRenderers {
+    static final ResourceLocation RING = FxPalette.tex("telegraph_ring"), FILL = FxPalette.tex("telegraph_fill"), SLASH = FxPalette.tex("slash"), GLOW = FxPalette.tex("glow"),
+            BAND = FxPalette.tex("wave_band"), CRACK = FxPalette.tex("crack"), CLOUD = FxPalette.tex("mushroom_cloud"), CLOUD_GLOW = FxPalette.tex("mushroom_cloud_glow"),
+            CLOUD_PINK = FxPalette.tex("mushroom_cloud_pink"), CLOUD_PINK_GLOW = FxPalette.tex("mushroom_cloud_pink_glow"), PORTAL = FxPalette.tex("portal_pink"),
+            PORTAL_BLUE = FxPalette.tex("portal_blue");
+
+    private KotmFxRenderers() {}
+
+    public static void register(EntityRenderersEvent.RegisterRenderers e) {
+        KotmFx.screen = new KotmFx.Screen() {
+            @Override
+            public void shake(Vec3 at, float radius, float magnitude, int ticks) {
+                CineFx.shake(at, radius, magnitude, ticks);
+            }
+
+            @Override
+            public void flashNear(Vec3 at, double within, int rgb, float strength, float decay) {
+                var p = Minecraft.getInstance().player;
+                if (p != null && p.distanceToSqr(at) < within * within) CineFx.flash(rgb, strength, decay);
+            }
+        };
+        e.registerEntityRenderer(KotmFx.BEAM.get(), Beam::new);
+        e.registerEntityRenderer(KotmFx.WAVE.get(), Wave::new);
+        e.registerEntityRenderer(KotmFx.BLAST.get(), Blast::new);
+        e.registerEntityRenderer(KotmFx.ORB.get(), Orb::new);
+        e.registerEntityRenderer(KotmFx.PILLAR.get(), Pillar::new);
+        e.registerEntityRenderer(KotmFx.SLASH.get(), Slash::new);
+        e.registerEntityRenderer(KotmFx.TELEGRAPH.get(), Telegraph::new);
+        e.registerEntityRenderer(KotmFx.DEBRIS.get(), Debris::new);
+        e.registerEntityRenderer(KotmFx.PORTAL.get(), Portal::new);
+    }
+
+    /** The base: never culled (they are big and thin), no texture of their own. */
+    abstract static class Base<T extends KotmFxEntity> extends EntityRenderer<T> {
+        Base(EntityRendererProvider.Context ctx) {
+            super(ctx);
+            this.shadowRadius = 0;
+        }
+
+        @Override
+        public boolean shouldRender(T e, Frustum f, double x, double y, double z) {
+            return true;
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(T e) {
+            return GLOW;
+        }
+
+        static float[] tint(FxPalette p, float a) {
+            return KDraw.col(p.rgb, a);
+        }
+    }
+
+    // ---- beam -------------------------------------------------------------------------------------------------------------------------------
+
+    /** Alex's Caves' Tremorzilla beam, as its renderer draws it: an inner four-sided tube and an outer eight-sided one, both flowing, a flare where it lands. */
+    static final class Beam extends Base<KotmBeamEntity> {
+        Beam(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(KotmBeamEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            float s = e.strength(pt);
+            if (s <= 0) return;
+            FxPalette p = e.palette();
+            float t = e.tickCount + pt;
+            float w = e.width() * (e.burning() ? s : s * 0.35F);
+            float len = e.burning() ? e.length() : Math.min(e.length(), 3F);
+            Vec3 cam = KDraw.camRel(e, pt);
+            pose.pushPose();
+            // the mouth: a glow that swells while it builds
+            KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, e.width() * (e.burning() ? 2.6 : 1.2 + 2.4 * s), t * 0.05, tint(p, 0.6F));
+            float sh = (float) Math.sin(t * 4) * 0.06F, sh2 = (float) Math.sin(t * 4 + 1.2) * 0.06F;
+            pose.translate(sh, sh2, -sh);
+            pose.mulPose(Axis.YP.rotationDegrees(-e.yaw()));
+            pose.mulPose(Axis.XP.rotationDegrees(e.pitch()));
+            if (e.burning()) {
+                float flow = t * -0.25F;
+                pose.pushPose();
+                pose.mulPose(Axis.ZP.rotationDegrees(45));
+                KDraw.tube(buf.getBuffer(KDraw.glow(p.inner())), pose.last(), 4, len, w * 0.55, w, flow * 0.5F, flow * 0.5F + len * 0.5F, KDraw.white(1), 1, 1);
+                KDraw.tube(buf.getBuffer(KDraw.glow(p.outer())), pose.last(), 8, len, (w + 0.25F) * 0.55, w + 0.25F, flow, flow + len * 0.15F, KDraw.white(1), 1, 0.15F);
+                pose.popPose();
+                // the flare where it lands, turned to face the camera
+                pose.popPose();
+                pose.pushPose();
+                Vec3 end = e.dir().scale(len);
+                VertexConsumer ec = buf.getBuffer(KDraw.glow(p.end(e.tickCount)));
+                KDraw.billboard(ec, pose.last(), end, cam, w * 5, t * 0.15, KDraw.white(1));
+                KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), end, cam, w * 6, 0, tint(p, 0.5F));
+            }
+            pose.popPose();
+        }
+
+        @Override
+        public boolean shouldRender(KotmBeamEntity e, Frustum f, double x, double y, double z) {
+            return true;
+        }
+    }
+
+    // ---- wave -------------------------------------------------------------------------------------------------------------------------------
+
+    static final class Wave extends Base<KotmWaveEntity> {
+        Wave(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(KotmWaveEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            float a = e.alpha(pt);
+            if (a <= 0) return;
+            FxPalette p = e.palette();
+            float r = e.radius(pt);
+            int segs = Mth.clamp((int) (r * 4), 24, 96);
+            pose.pushPose();
+            pose.translate(0, 0.08, 0);
+            KDraw.annulus(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), Math.max(0, r - 2.2), r + 0.6, segs, r * 0.6F, KDraw.white(a), 0.0F, 1F);
+            KDraw.band(buf.getBuffer(KDraw.glow(BAND)), pose.last(), r, r + e.height() * 0.35, e.height(), segs, r * 0.5F, tint(p, a));
+            KDraw.band(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), r - 0.2, r + e.height() * 0.15, e.height() * 0.55, segs, r * 0.4F, KDraw.white(a * 0.8F));
+            pose.popPose();
+        }
+    }
+
+    // ---- blast ------------------------------------------------------------------------------------------------------------------------------
+
+    static final class Blast extends Base<KotmBlastEntity> {
+        Blast(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(KotmBlastEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            FxPalette p = e.palette();
+            float t = e.tickCount + pt;
+            float sw = e.swell(pt), f = e.fade(pt), r = e.radius();
+            if (f > 0) {
+                pose.pushPose();
+                pose.mulPose(Axis.YP.rotationDegrees(t * 6));
+                KDraw.sphere(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), r * sw, 20, 14, 3, t * 0.02F, KDraw.white(f * 0.55F));
+                KDraw.sphere(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), r * sw * 0.6, 14, 10, 2, -t * 0.03F, KDraw.white(f * 0.6F));
+                pose.popPose();
+                Vec3 cam = KDraw.camRel(e, pt);
+                KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, r * 2.2 * sw, 0, tint(p, f * 0.55F));
+                float flash = Mth.clamp(1 - t / 4F, 0, 1);
+                if (flash > 0) KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, r * 2.4, 0, KDraw.white(flash * 0.6F));
+            }
+            if (e.nuke()) cloud(e, t, pose, buf);
+        }
+
+        /** Alex's Caves' mushroom cloud over the blast, its size from the blast's (its own particle drew it at -scale). */
+        private static void cloud(KotmBlastEntity e, float t, PoseStack pose, MultiBufferSource buf) {
+            int life = e.life();
+            float scale = e.radius() / 5F;
+            float grow = (float) Math.log(1 + Math.max(0, t - 10) / Math.max(1, life - 10)) * 2F;
+            float alpha = Mth.clamp((life - t) / 14F, 0, 1);
+            float glowLife = grow < 1 ? 1 - grow : 0;
+            MushroomCloud.animate(t, smin(grow, 1F, 0.5F));
+            boolean pink = e.palette() == FxPalette.PINK || e.palette() == FxPalette.VIOLET;
+            pose.pushPose();
+            pose.translate(0, -0.5, 0);
+            pose.scale(-scale, -scale, scale);
+            var root = MushroomCloud.root();
+            ResourceLocation base = pink ? CLOUD_PINK : CLOUD, glow = pink ? CLOUD_PINK_GLOW : CLOUD_GLOW;
+            root.render(pose, buf.getBuffer(RenderType.entityTranslucent(base)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1, 1, 1, alpha);
+            root.render(pose, buf.getBuffer(RenderType.eyes(base)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, alpha, alpha, alpha, alpha);
+            if (glowLife > 0)
+                root.render(pose, buf.getBuffer(RenderType.eyes(glow)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, glowLife * alpha, glowLife * alpha, glowLife * alpha, glowLife * alpha);
+            pose.popPose();
+        }
+
+        /** Alex's Caves' smooth minimum (ACMath.smin). */
+        private static float smin(float a, float b, float k) {
+            float h = Math.max(k - Math.abs(a - b), 0) / k;
+            return Math.min(a, b) - h * h * k * 0.25F;
+        }
+    }
+
+    // ---- orb --------------------------------------------------------------------------------------------------------------------------------
+
+    static final class Orb extends Base<KotmOrbEntity> {
+        Orb(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(KotmOrbEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            FxPalette p = e.palette();
+            float t = e.tickCount + pt;
+            float sz = e.size() * Mth.clamp(t / 4F, 0.2F, 1F) * (1 + 0.06F * (float) Math.sin(t * 0.8));
+            Vec3 cam = KDraw.camRel(e, pt);
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(t * 12));
+            pose.mulPose(Axis.XP.rotationDegrees(t * 7));
+            KDraw.sphere(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), sz, 16, 12, 2, t * 0.04F, KDraw.white(1));
+            KDraw.sphere(buf.getBuffer(KDraw.glow(p.inner())), pose.last(), sz * 0.7, 12, 8, 3, -t * 0.08F, KDraw.white(1));
+            pose.popPose();
+            KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, sz * 3.2, 0, tint(p, 0.6F));
+            // the tail: glows trailing back along its flight
+            Vec3 back = e.getDeltaMovement().scale(-1);
+            if (back.lengthSqr() > 1e-4) {
+                Vec3 step = back.normalize().scale(sz * 0.9);
+                for (int i = 1; i <= 6; i++)
+                    KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), step.scale(i), cam, sz * (3.2 - i * 0.4), i, tint(p, 0.75F - i * 0.1F));
+            }
+        }
+    }
+
+    // ---- pillar -----------------------------------------------------------------------------------------------------------------------------
+
+    /** A jagged column of the ground's block: layer on layer, each turned and narrower toward the point; the ground cracks and a ring glows before it. */
+    static final class Pillar extends Base<KotmPillarEntity> {
+        Pillar(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(KotmPillarEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            float t = e.tickCount + pt;
+            float up = e.up(pt);
+            float warn = e.delay() <= 0 ? 0 : Mth.clamp(t / e.delay(), 0, 1);
+            // the crack and the warning glow on the ground
+            pose.pushPose();
+            pose.translate(0, 0.03, 0);
+            float crackA = up > 0 ? Mth.clamp(up * 1.5F, 0, 0.95F) : warn * 0.9F;
+            Matrix4f m = pose.last().pose();
+            Matrix3f n = pose.last().normal();
+            VertexConsumer cc = buf.getBuffer(RenderType.entityTranslucent(CRACK));
+            double cs = e.radius() * 3.2 * (0.5 + 0.5 * Math.max(warn, up));
+            KDraw.vt(cc, m, n, -cs, 0, -cs, 0, 0, 1, 1, 1, crackA, light);
+            KDraw.vt(cc, m, n, -cs, 0, cs, 0, 1, 1, 1, 1, crackA, light);
+            KDraw.vt(cc, m, n, cs, 0, cs, 1, 1, 1, 1, 1, crackA, light);
+            KDraw.vt(cc, m, n, cs, 0, -cs, 1, 0, 1, 1, 1, crackA, light);
+            if (up <= 0) KDraw.flat(buf.getBuffer(KDraw.glow(RING)), pose.last(), e.radius() * 2.6 * (1.4 - warn * 0.4), t * 0.1, KDraw.col(0xFF5A28, 0.4F + warn * 0.6F));
+            pose.popPose();
+            if (up <= 0) return;
+            var br = Minecraft.getInstance().getBlockRenderer();
+            float h = e.height();
+            int layers = Math.max(2, (int) Math.ceil(h));
+            long seed = e.getId() * 7919L;
+            for (int i = 0; i < layers; i++) {
+                float k = (float) i / layers;
+                float wdt = e.radius() * 2F * (1F - k * 0.78F);
+                double y = i * (h / layers) - h * (1 - up);
+                if (y + h / layers < -0.2) continue;
+                pose.pushPose();
+                double jx = ((seed >> (i % 13)) & 7) / 7.0 - 0.5, jz = ((seed >> ((i + 5) % 13)) & 7) / 7.0 - 0.5;
+                pose.translate(jx * 0.25 * (1 - k), y, jz * 0.25 * (1 - k));
+                pose.mulPose(Axis.YP.rotationDegrees((seed * (i + 3)) % 90));
+                pose.mulPose(Axis.ZP.rotationDegrees((float) (jx * 10)));
+                pose.scale(wdt, h / layers * 1.05F, wdt);
+                pose.translate(-0.5, 0, -0.5);
+                br.renderSingleBlock(e.block(), pose, buf, light, OverlayTexture.NO_OVERLAY);
+                pose.popPose();
+            }
+        }
+    }
+
+    // ---- slash ------------------------------------------------------------------------------------------------------------------------------
+
+    /** A crescent: an arc of light 140 degrees wide, its edge leading, tilted by its roll. */
+    static final class Slash extends Base<KotmSlashEntity> {
+        Slash(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(KotmSlashEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            float a = e.alpha(pt);
+            if (a <= 0) return;
+            FxPalette p = e.palette();
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(-e.getYRot()));
+            pose.mulPose(Axis.ZP.rotationDegrees(e.roll()));
+            double rad = e.span() * 0.5, thick = Math.max(0.6, e.span() * 0.16);
+            int segs = 24;
+            Matrix4f m = pose.last().pose();
+            Matrix3f n = pose.last().normal();
+            float[] c = tint(p, a), w = KDraw.white(a * 0.85F);
+            for (int pass = 0; pass < 2; pass++) {
+                VertexConsumer vc = buf.getBuffer(KDraw.glow(pass == 0 ? SLASH : p.pulse()));
+                float[] col = pass == 0 ? c : w;
+                double r0 = pass == 0 ? rad - thick : rad - thick * 0.45, r1 = pass == 0 ? rad : rad - thick * 0.15;
+                for (int i = 0; i < segs; i++) {
+                    double a0 = Math.toRadians(-70 + 140.0 * i / segs), a1 = Math.toRadians(-70 + 140.0 * (i + 1) / segs);
+                    float u0 = (float) i / segs, u1 = (float) (i + 1) / segs;
+                    // the arc bows forward (+z): x across, z ahead
+                    double[][] q = {{Math.sin(a0) * r0, 0, Math.cos(a0) * r0 - rad * 0.6}, {Math.sin(a0) * r1, 0, Math.cos(a0) * r1 - rad * 0.6},
+                            {Math.sin(a1) * r1, 0, Math.cos(a1) * r1 - rad * 0.6}, {Math.sin(a1) * r0, 0, Math.cos(a1) * r0 - rad * 0.6}};
+                    float[][] uv = {{u0, 1}, {u0, 0}, {u1, 0}, {u1, 1}};
+                    for (int k = 0; k < 4; k++) KDraw.v(vc, m, n, q[k][0], q[k][1], q[k][2], uv[k][0], uv[k][1], col[0], col[1], col[2], col[3]);
+                    for (int k = 3; k >= 0; k--) KDraw.v(vc, m, n, q[k][0], q[k][1], q[k][2], uv[k][0], uv[k][1], col[0], col[1], col[2], col[3]);
+                }
+            }
+            pose.popPose();
+        }
+    }
+
+    // ---- telegraph --------------------------------------------------------------------------------------------------------------------------
+
+    static final class Telegraph extends Base<KotmTelegraphEntity> {
+        Telegraph(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(KotmTelegraphEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            float k = e.progress(pt), t = e.tickCount + pt;
+            float pulse = 0.65F + 0.35F * (float) Math.sin(t * (0.4 + k * 0.8));
+            FxPalette p = e.palette();
+            pose.pushPose();
+            pose.translate(0, 0.04, 0);
+            if (!e.isLane()) {
+                double d = e.a() * 2;
+                KDraw.flat(buf.getBuffer(KDraw.glow(RING)), pose.last(), d, t * 0.02, tint(p, 0.9F * pulse));
+                KDraw.flat(buf.getBuffer(KDraw.glow(FILL)), pose.last(), d * k, 0, tint(p, 0.75F));
+            } else {
+                pose.mulPose(Axis.YP.rotationDegrees(-e.c()));
+                double len = e.a(), hw = e.b() * 0.5;
+                Matrix4f m = pose.last().pose();
+                Matrix3f n = pose.last().normal();
+                VertexConsumer edge = buf.getBuffer(KDraw.glow(FILL));
+                float[] c = tint(p, 0.5F * pulse);
+                quadFlat(edge, m, n, -hw, 0, hw, len, c);
+                float[] f = tint(p, 0.85F);
+                quadFlat(buf.getBuffer(KDraw.glow(FILL)), m, n, -hw * 0.9, 0, hw * 0.9, len * k, f);
+            }
+            pose.popPose();
+        }
+
+        private static void quadFlat(VertexConsumer c, Matrix4f m, Matrix3f n, double x0, double z0, double x1, double z1, float[] col) {
+            KDraw.v(c, m, n, x0, 0, z0, 0, 0.5F, col[0], col[1], col[2], col[3]);
+            KDraw.v(c, m, n, x0, 0, z1, 0, 0.5F, col[0], col[1], col[2], col[3]);
+            KDraw.v(c, m, n, x1, 0, z1, 1, 0.5F, col[0], col[1], col[2], col[3]);
+            KDraw.v(c, m, n, x1, 0, z0, 1, 0.5F, col[0], col[1], col[2], col[3]);
+            KDraw.v(c, m, n, x1, 0, z0, 1, 0.5F, col[0], col[1], col[2], col[3]);
+            KDraw.v(c, m, n, x1, 0, z1, 1, 0.5F, col[0], col[1], col[2], col[3]);
+            KDraw.v(c, m, n, x0, 0, z1, 0, 0.5F, col[0], col[1], col[2], col[3]);
+            KDraw.v(c, m, n, x0, 0, z0, 0, 0.5F, col[0], col[1], col[2], col[3]);
+        }
+    }
+
+    // ---- debris, portal -----------------------------------------------------------------------------------------------------------------------
+
+    static final class Debris extends Base<KotmDebrisEntity> {
+        Debris(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(KotmDebrisEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            float t = e.tickCount + pt;
+            pose.pushPose();
+            pose.translate(0, 0.4, 0);
+            pose.mulPose(Axis.YP.rotationDegrees(t * (7 + e.getId() % 9)));
+            pose.mulPose(Axis.XP.rotationDegrees(t * (11 + e.getId() % 7)));
+            pose.scale(0.8F, 0.8F, 0.8F);
+            pose.translate(-0.5, -0.5, -0.5);
+            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(e.block(), pose, buf, light, OverlayTexture.NO_OVERLAY);
+            pose.popPose();
+        }
+    }
+
+    static final class Portal extends Base<KotmPortalEntity> {
+        Portal(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(KotmPortalEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            float o = e.open(pt), t = e.tickCount + pt;
+            if (o <= 0) return;
+            double s = e.size() * (0.2 + 0.8 * o);
+            int frame = (e.tickCount / 3) % 4;
+            float v0 = frame / 4F, v1 = (frame + 1) / 4F;
+            pose.pushPose();
+            pose.translate(0, e.size() * 0.5, 0);
+            pose.mulPose(Axis.YP.rotationDegrees(-e.getYRot()));
+            VertexConsumer vc = buf.getBuffer(KDraw.glow(e.blue() ? PORTAL_BLUE : PORTAL));
+            for (int i = 0; i < 2; i++) {
+                pose.pushPose();
+                pose.mulPose(Axis.ZP.rotationDegrees(t * (i == 0 ? 4 : -6)));
+                double h = s * 0.5 * (i == 0 ? 1 : 0.8);
+                KDraw.quad(vc, pose.last(), new Vec3(-h, h, 0), new Vec3(-h, -h, 0), new Vec3(h, -h, 0), new Vec3(h, h, 0), 0, v0, 1, v1, KDraw.white(o));
+                pose.popPose();
+            }
+            KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, KDraw.camRel(e, pt).subtract(0, e.size() * 0.5, 0), s * 1.8, 0, tint(e.palette(), o * 0.7F));
+            pose.popPose();
+        }
+    }
+}

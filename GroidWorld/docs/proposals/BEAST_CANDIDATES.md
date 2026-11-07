@@ -53,6 +53,9 @@ Duplicates to settle: **Plesioth** (M3H or Unnamed Monster), **Dragan** (Sharp S
 - **Monster Expansion (2026-11-05):** Skrythe, Rhyza, Rakoth, Leivekilth, mobs only (`added/monsterexpansion`, docs/THIRD_PARTY.md): hostile, no items, weapons, armour, riding or taming.
   **Arborix is not ported**: the owner picked it Beast, but it has no attack moves or animations at all (it only wanders, flees, climbs, glides and is ridden), so with the riding and taming cut nothing is left of it as a boss.
   Decide: skip it, or design a moveset for it. Ignathos and Kobeko were Not picks. Rhyza (a Maybe) was ported with the Beasts.
+- **KOTM (2026-11-06):** all 14 KOTM-family Beasts, mobs only (`added/kotm`, docs/THIRD_PARTY.md): Grugantuar; Sharp Sweet's Dragan and Nectra; Anglopine, Titanosalmon; Kaiju Calamity's
+  Anguirus, Nectra (fish), Kinghog, Nostarion, Grumpzilla, Lucimus, Jet Oxuwar, Vissiyah (with phases one to three); King Gumborah. Hostile, no items, taming, owners or riding.
+  Duplicates settled: one Dragan (Sharp Sweet's; Earth and Water never registered its copy); both Beast Nectras are ported, as `nectra` (Sharp Sweet) and `fish_nectra` (Kaiju Calamity).
 
 ## Observations for the design
 

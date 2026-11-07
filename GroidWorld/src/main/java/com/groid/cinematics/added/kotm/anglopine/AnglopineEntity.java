@@ -1,0 +1,263 @@
+package com.groid.cinematics.added.kotm.anglopine;
+
+import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * GROID: the Anglopine (KOTM Earth and Water by Kody P). The attack clock and the 10 second roll at tick 300 are the original's. Its clock only counted within reach for the hits, so the roll
+ * is what reaches a player at range. Not ported: taming, riding, the rider's own roll key (its momentum roll is the same roll), sand healing, the spike drops, rival targets.
+ */
+public class AnglopineEntity extends KotmBeast {
+    private static final EntityDataAccessor<Boolean> ROLLING = SynchedEntityData.defineId(AnglopineEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final int ROLL_TICKS = 200;
+    private static final double ROLL_SPEED = 0.35D;
+
+    private int clock;
+    private int rollTime;
+    private int roarCooldown;
+    private boolean busy;
+
+    public AnglopineEntity(EntityType<? extends AnglopineEntity> type, Level level) {
+        super(type, level);
+        this.xpReward = 200;
+        this.setMaxUpStep(3.0F);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 1000.0D).add(Attributes.ARMOR, 15.0D).add(Attributes.ATTACK_DAMAGE, 24.0D)
+                .add(Attributes.FOLLOW_RANGE, 112.0D).add(Attributes.KNOCKBACK_RESISTANCE, 4.0D).add(Attributes.ATTACK_KNOCKBACK, 6.0D);
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(ROLLING, false);
+    }
+
+    @Override
+    protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("burst", this::burst);
+        moves.put("flurry", this::flurry);
+        moves.put("roll", this::startRoll);
+        moves.put("roar", this::roar);
+    }
+
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): its own burst, flurry and boulder roll; a quill slam, a quill spin of crescents and a claw up close; a spike field round the target, a leap and a quill volley at range; below half health, the earth shattered in spike lines all round and a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("burst", 7, 4, 40, 30, t -> { faceNow(t); burst(); }));
+        a.add(Attack.melee("flurry", 7, 3, 60, 39, t -> { faceNow(t); flurry(); }));
+        a.add(Attack.melee("quill_slam", 11, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4.5, 0, 0), 15, 5, 32, 15); }));
+        a.add(Attack.melee("quill_spin", 9, 4, 90, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 2, 7, 22); KotmFx.wave(this, position(), 11, 1.0, 2.0, dmg(18), palette()); }); }));
+        a.add(Attack.melee("claw", 8, 4, 40, 24, t -> move("k_swipe", 24, 9, () -> slashAt(t, 3, 8, 20, 22))));
+        a.add(Attack.ranged("spike_field", 6, 44, 5, 130, 30, t -> move("k_stomp", 30, 12, () -> spikeCage(t, 7, 3.5, 6, 26))));
+        a.add(Attack.ranged("roll", 10, 50, 3, 200, 40, t -> startRoll()));
+        a.add(Attack.ranged("leap", 14, 44, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 6, 40))));
+        a.add(Attack.ranged("quill_volley", 8, 50, 4, 150, 44, t -> { play("k_cast", 44); for (int i = 0; i < 3; i++) after(8 + i * 9, () -> lob(t, ahead(0, 6, 0), 5, 12, 0.6F, 12, 2.5F)); }));
+        a.add(Attack.ranged("earthshatter", 0, 60, 7, 400, 44, t -> { play("k_cast", 44); after(14, () -> spikeStar(8, 7, 2.6, 7, 28)); after(22, () -> nukeAt(t, ahead(1, 8, 0), 10, 48)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.GOLD;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "roar";
+    }
+
+    @Override
+    protected String defaultTexture() {
+        return "the_anglopine";
+    }
+
+    @Override
+    protected String loopAnim(boolean moving) {
+        if (entityData.get(ROLLING)) return "roll";
+        if (moving) return isAggressive() ? "run" : "walk";
+        return "idle";
+    }
+
+    @Override
+    protected String birthAnim() {
+        return "transform_monster";
+    }
+
+    @Override
+    protected int birthAnimTicks() {
+        return 28;
+    }
+
+    @Override
+    protected String meleeAnim() {
+        return "attack";
+    }
+
+    @Override
+    protected double meleeReachSqr(LivingEntity target) {
+        return getBbWidth() * 2.0F * getBbWidth() * 2.0F + target.getBbWidth();
+    }
+
+    @Override
+    protected boolean immuneTo(DamageSource s) {
+        return s.is(DamageTypes.IN_FIRE) || s.is(DamageTypes.FALL) || s.is(DamageTypes.CACTUS) || s.is(DamageTypes.DROWN) || s.is(DamageTypes.FALLING_ANVIL);
+    }
+
+    @Override
+    protected void combatTick(LivingEntity target) {
+        updateSkin();
+        if (tickCount % 10 == 0 && level().getFluidState(blockPosition().below()).isEmpty()) carve(3, entityData.get(ROLLING) ? 6 : 7, 3.0F);
+        if (entityData.get(ROLLING)) {
+            rollTick(target);
+            return;
+        }
+        if (target == null || !target.isAlive()) {
+            clock = 0;
+            busy = false;
+            idleRoar();
+            return;
+        }
+        if (busy) return;
+        clock++;
+        if (clock == 90 || clock == 130 || clock == 190) sound(SoundEvents.GENERIC_EXPLODE, 2.0F, 0.2F);
+        if (clock == 150 || clock == 230) for (int i = 0; i < 5; i++) sound(SoundEvents.THORNS_HIT, 1.0F, 0.2F);
+        if (distanceTo(target) <= 5.0D + getBbWidth() / 2) {
+            // the original's 5, from the centre, could not be met by anything but a body inside this one
+            if (legacyClock()) switch (clock) {
+                case 80, 120, 180 -> burst();
+                case 140, 220 -> flurry();
+                default -> {}
+            }
+        }
+        if (legacyClock() && clock == 300) startRoll();
+        if (clock >= 600) clock = 0;
+    }
+
+    private void updateSkin() {
+        float hp = getHealth();
+        setTexture(hp >= 400.0F ? "the_anglopine" : hp >= 201.0F ? "the_anglopine_75" : hp >= 151.0F ? "the_anglopine_50" : "the_anglopine_25");
+    }
+
+    /** Out of a fight it roars now and then. */
+    private void idleRoar() {
+        if (roarCooldown <= 0) roarCooldown = 400 + random.nextInt(801);
+        if (--roarCooldown <= 0) roar();
+    }
+
+    private void roar() {
+        play("roar", 50);
+        addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 57, 5, false, false, false));
+        sound(AnglopineReg.ROAR.get(), 3.0F);
+    }
+
+    /** attack2: everything within 6 of it, 26 ticks in, an explosion of particles on each. */
+    private void burst() {
+        busy = true;
+        play("attack2", 30);
+        root(26);
+        after(26, () -> {
+            for (LivingEntity t : foes(6.0D + getBbWidth() / 2)) {
+                t.hurt(hit(), 25.0F);
+                server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), t.getY(), t.getZ(), 20, 1.0D, 1.0D, 1.0D, 0.3D);
+                level().playSound(null, t.blockPosition(), SoundEvents.GENERIC_EXPLODE, net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 0.8F);
+            }
+            busy = false;
+        });
+    }
+
+    /** attack3: from 26 ticks in, 15 stabs at the target two ticks apart; a shield stops each. */
+    private void flurry() {
+        busy = true;
+        play("attack3", 39);
+        root(71);
+        after(26, () -> {
+            for (int i = 0; i < 15; i++) after(i * 2, this::stab);
+            after(45, () -> busy = false);
+        });
+    }
+
+    private void stab() {
+        LivingEntity t = getTarget();
+        if (t == null || distanceTo(t) > 7.0F + getBbWidth() / 2 || t.isBlocking()) return;
+        t.invulnerableTime = 0;   // the original's 5 a stab, which vanilla's hit timer would turn into two stabs out of 15
+        t.hurt(hit(), 5.0F);
+        server().sendParticles(ParticleTypes.ENCHANTED_HIT, t.getX(), t.getY() + 1.0D, t.getZ(), 5, 0.3D, 0.3D, 0.3D, 0.1D);
+        level().playSound(null, t.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, net.minecraft.sounds.SoundSource.HOSTILE, 0.8F, 0.7F + random.nextFloat() * 0.3F);
+    }
+
+    private void startRoll() {
+        busy = true;
+        rollTime = 0;
+        getNavigation().stop();
+        play("transform_roll", 27);
+        after(20, () -> entityData.set(ROLLING, true));
+    }
+
+    /** Ten seconds rolling at the target, 2 damage a tick to all it touches. */
+    private void rollTick(LivingEntity target) {
+        rollTime++;
+        getNavigation().stop();
+        if (target != null) {
+            Vec3 d = new Vec3(target.getX() - getX(), 0.0D, target.getZ() - getZ()).normalize();
+            setDeltaMovement(d.x * ROLL_SPEED, getDeltaMovement().y, d.z * ROLL_SPEED);
+            setYRot((float) (Math.atan2(d.z, d.x) * 180.0D / Math.PI) - 90.0F);
+            yBodyRot = getYRot();
+        }
+        for (LivingEntity v : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(2.2D), e -> e != this && !(e instanceof KotmBeast) && !e.isSpectator())) {
+            v.hurt(hit(), 2.0F);
+            v.push((v.getX() - getX()) * 0.5D, 0.4D, (v.getZ() - getZ()) * 0.5D);
+            v.hurtMarked = true;
+        }
+        if (rollTime >= ROLL_TICKS) {
+            entityData.set(ROLLING, false);
+            busy = false;
+            setDeltaMovement(0.0D, getDeltaMovement().y, 0.0D);
+            play("transform_monster", 28);
+        }
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return AnglopineReg.IDLE.get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource s) {
+        return AnglopineReg.HURT.get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return AnglopineReg.DEAD.get();
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState block) {
+        playSound(AnglopineReg.WALK.get(), 10.0F, 1.0F);
+    }
+}

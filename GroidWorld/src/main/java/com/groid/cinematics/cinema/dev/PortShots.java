@@ -86,7 +86,83 @@ final class PortShots {
             {"groidcinematics:leivekilth", "execute positioned ~ ~ ~26 run groid monsterexpansion summon leivekilth", "me_leivekilth", "300"},
     };
 
+    /** {@code -Pautoshot=portedkotm}: the KOTM mobs, one after another, each move forced in turn with a frame: type, summon, label, wait, moves ("" for none), frames per move at 10 ticks. */
+    private static final String[][] KOTM = {
+            {"groidcinematics:kotm_grugantuar", "execute positioned ~ ~ ~14 run groid kotm summon grugantuar", "kotm_grugantuar", "20", "smash,uppercut,push,sweep,launch,drive,jump,block,beam"},
+            {"groidcinematics:kotm_dragan", "execute positioned ~ ~ ~16 run groid kotm summon dragan", "kotm_dragan", "20", "swipe,impale,buzzsaw,whirl,laser,roar,charge"},
+            {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~14 run groid kotm summon nectra", "kotm_nectra", "20", "scratch,sting,spin,cloud,roar"},
+            {"groidcinematics:kotm_anglopine", "execute positioned ~ ~ ~16 run groid kotm summon anglopine", "kotm_anglopine", "20", "burst,flurry,roll,roar"},
+            {"groidcinematics:kotm_titanosalmon", "execute positioned ~ ~ ~18 run groid kotm summon titanosalmon", "kotm_titanosalmon", "20", "lash,gust,slam"},
+            {"groidcinematics:kotm_anguirus", "execute positioned ~ ~ ~14 run groid kotm summon anguirus", "kotm_anguirus", "20", "wake,stomp,bash,pit,pits"},
+            {"groidcinematics:kotm_fish_nectra", "execute positioned ~ ~ ~14 run groid kotm summon fish_nectra", "kotm_fish_nectra", "20", "hex,sting,double,rays"},
+            {"groidcinematics:kotm_kinghog", "execute positioned ~ ~ ~20 run groid kotm summon kinghog", "kotm_kinghog", "20", "swing,roar,fling,ferral,bellow,beat,punch,charge"},
+            {"groidcinematics:kotm_nostarion", "execute positioned ~ ~ ~18 run groid kotm summon nostarion", "kotm_nostarion", "20", "gore,roar,ability,bellow,punch,fly,gift"},
+            {"groidcinematics:kotm_grumpzilla", "execute positioned ~ ~ ~22 run groid kotm summon grumpzilla", "kotm_grumpzilla", "20", "smash,crush,shove,roar,atomic,sprint"},
+            {"groidcinematics:kotm_lucimus", "execute positioned ~ ~ ~20 run groid kotm summon lucimus", "kotm_lucimus", "20", "bite,shove,burst,stars"},
+            {"groidcinematics:kotm_jet_oxuwar", "execute positioned ~ ~ ~14 run groid kotm summon jet_oxuwar", "kotm_jet_oxuwar", "20", "kick,flurry,launch,punch,battle_cry"},
+            {"groidcinematics:kotm_vissiyah_phase_one", "execute positioned ~ ~ ~8 run groid kotm summon vissiyah_phase_one", "kotm_vissiyah_phase_one", "20", ""},
+            {"groidcinematics:kotm_vissiyah_phase_two", "execute positioned ~ ~ ~10 run groid kotm summon vissiyah_phase_two", "kotm_vissiyah_phase_two", "20", ""},
+            {"groidcinematics:kotm_vissiyah_phase_three", "execute positioned ~ ~ ~12 run groid kotm summon vissiyah_phase_three", "kotm_vissiyah_phase_three", "20", "evolve"},
+            {"groidcinematics:kotm_vissiyah", "execute positioned ~ ~ ~24 run groid kotm summon vissiyah", "kotm_vissiyah", "20", "sweep,slam,skyblasts,beam,quake"},
+            {"groidcinematics:kotm_king_gumborah", "execute positioned ~ ~ ~28 run groid kotm summon king_gumborah", "kotm_king_gumborah", "20", ""},
+    };
+
+    /**
+     * {@code -Pautoshot=kotmfx}: the KOTM beasts' new attacks (the combat brain's, KotmBeast.registerAttacks), each forced in turn with three frames as it
+     * plays out, mobGriefing on (the ground thrown up is part of it), chat off. Set {@code -Dkotm.only=grumpzilla,vissiyah} to film a few.
+     */
+    private static final String[][] KOTMFX = {
+            {"groidcinematics:kotm_grumpzilla", "execute positioned ~ ~ ~30 run groid kotm summon grumpzilla", "fx_grumpzilla", "20", "claw,tail_sweep,slam,stomp,atomic_breath,spike_line,echo_orbs,crushing_leap,roar,cataclysm"},
+            {"groidcinematics:kotm_vissiyah", "execute positioned ~ ~ ~32 run groid kotm summon vissiyah", "fx_vissiyah", "20", "sweep,slam,quake,titan_slam,tail_whip,eruption,atomic_breath,sky_blasts,firestorm,meteor_leap,roar,inferno"},
+            {"groidcinematics:kotm_grugantuar", "execute positioned ~ ~ ~18 run groid kotm summon grugantuar", "fx_grugantuar", "20", "smash,uppercut,push,launch,ground_pound,shock_stomp,piston_lunge,eye_beam,rail_cannon,missile_volley,rocket_leap,overload"},
+            {"groidcinematics:kotm_jet_oxuwar", "execute positioned ~ ~ ~18 run groid kotm summon jet_oxuwar", "fx_jet_oxuwar", "20", "punch,kick,flurry,launch,jet_slam,copper_quake,dash_strike,thruster_beam,rocket_leap,flak_barrage,core_overload"},
+            {"groidcinematics:kotm_kinghog", "execute positioned ~ ~ ~22 run groid kotm summon kinghog", "fx_kinghog", "20", "swing,punch,fling,ferral,ground_pound,magma_fists,eruption_line,charge_lunge,leap,fireball_barrage,roar,inferno"},
+            {"groidcinematics:kotm_dragan", "execute positioned ~ ~ ~20 run groid kotm summon dragan", "fx_dragan", "20", "swipe,impale,buzzsaw,whirl,saber_crescents,blade_storm,impale_lunge,pink_beam,laser,dive_bomb,homing_orbs,charge,pink_nova"},
+            {"groidcinematics:kotm_anglopine", "execute positioned ~ ~ ~18 run groid kotm summon anglopine", "fx_anglopine", "20", "burst,flurry,quill_slam,quill_spin,claw,spike_field,roll,leap,quill_volley,earthshatter"},
+            {"groidcinematics:kotm_titanosalmon", "execute positioned ~ ~ ~20 run groid kotm summon titanosalmon", "fx_titanosalmon", "20", "lash,gust,slam,tidal_slam,jaw_swipe,breach_stomp,whirlpool,hydro_beam,bubble_barrage,tsunami"},
+            {"groidcinematics:kotm_nostarion", "execute positioned ~ ~ ~20 run groid kotm summon nostarion", "fx_nostarion", "20", "gore,punch,rearing_stomp,antler_charge,mana_beam,blossom_rain,leap,bellow,bloom_nova"},
+            {"groidcinematics:kotm_anguirus", "execute positioned ~ ~ ~16 run groid kotm summon anguirus", "fx_anguirus", "20", "stomp,bash,pits,shell_spin,crystal_spikes,rolling_charge,body_slam,crystal_volley,crystal_nova"},
+            {"groidcinematics:kotm_fish_nectra", "execute positioned ~ ~ ~16 run groid kotm summon fish_nectra", "fx_fish_nectra", "20", "hex,sting,double,wing_gale,rays,mana_beam,dive,homing_stingers,royal_nova"},
+            {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~16 run groid kotm summon nectra", "fx_nectra", "20", "scratch,sting,spin,wing_gale,cloud,honey_beam,dive,homing_stingers,roar,royal_nova"},
+            {"groidcinematics:kotm_lucimus", "execute positioned ~ ~ ~24 run groid kotm summon lucimus", "fx_lucimus", "20", "bite,shove,burst,wing_crescents,stars,holy_beam,dive,starfall,supernova"},
+            {"groidcinematics:kotm_king_gumborah", "execute positioned ~ ~ ~34 run groid kotm summon king_gumborah", "fx_king_gumborah", "200", ""},
+    };
+
+    private static String[][] kotmfx() {
+        String only = System.getProperty("kotm.only", "");
+        if (only.isEmpty()) return KOTMFX;
+        java.util.List<String> want = java.util.List.of(only.split(","));
+        return java.util.Arrays.stream(KOTMFX).filter(b -> want.contains(b[2].substring(3))).toArray(String[][]::new);
+    }
+
     private PortShots() {}
+
+    /** Each named move of the mob in front, with a frame just after its wind-up; the player is healed and put back between. */
+    private static void kotmMoves(String[] b) {
+        if (AutoShot.mode().equals("kotmfx")) {
+            AutoShot.step((mc, p) -> { AutoShot.cmd(p, "gamerule mobGriefing true"); AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+                AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); return true; });
+            for (String move : b[4].isEmpty() ? new String[0] : b[4].split(",")) {
+                AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 0"); AutoShot.cmd(p, "groid kotm move " + move); log("move " + b[2] + " " + move); return true; });
+                for (int f : new int[]{10, 16, 22}) {
+                    AutoShot.wait(f);
+                    String n = "kfx_" + b[2].substring(3) + "_" + move + "_" + f;
+                    AutoShot.step((mc, p) -> { AutoShot.grab(mc, n + ".png"); return true; });
+                }
+                AutoShot.wait(move.contains("breath") || move.equals("cataclysm") ? 90 : 30);
+                AutoShot.step((mc, p) -> { AutoShot.cmd(p, "effect give @s instant_health 1 10 true"); hp(p, b[0], "3s"); return true; });
+            }
+            return;
+        }
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "gamerule mobGriefing false"); return true; });
+        for (String move : b[4].isEmpty() ? new String[0] : b[4].split(",")) {
+            AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); AutoShot.cmd(p, "groid kotm move " + move); return true; });
+            AutoShot.wait(14);
+            AutoShot.step((mc, p) -> { log("move " + b[2] + " " + move); AutoShot.grab(mc, "ported_" + b[2] + "_m_" + move + ".png"); return true; });
+            AutoShot.wait(move.equals("beam") ? 130 : 50);
+            AutoShot.step((mc, p) -> { hp(p, b[0], "3s"); return true; });
+        }
+    }
 
     static void show() {
         AutoShot.wait(100);
@@ -213,7 +289,7 @@ final class PortShots {
         String mode = AutoShot.mode();
         if (mode.equals("portedmech")) mech();
         if (mode.equals("portedast")) asterion();
-        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
+        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); if (b[2].equals("arch_lod")) AutoShot.cmd(p, "groid archaion wake"); return true; });
@@ -221,6 +297,7 @@ final class PortShots {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(55 + (b.length > 3 ? Integer.parseInt(b[3]) : 0));
             AutoShot.step((mc, p) -> { hp(p, b[0], "3s"); AutoShot.grab(mc, "ported_" + b[2] + "_a.png"); return true; });
+            if (b.length > 4) kotmMoves(b);
             if (mode.equals("portedme")) AutoShot.step((mc, p) -> { AutoShot.cmd(p, "damage @e[type=" + b[0] + ",limit=1] 80 minecraft:player_attack by @p"); return true; });   // a hit from the player: the weak-point system answers
             AutoShot.wait(200);
             AutoShot.step((mc, p) -> { hp(p, b[0], "13s"); AutoShot.grab(mc, "ported_" + b[2] + "_b.png"); return true; });
@@ -230,7 +307,7 @@ final class PortShots {
             });
             AutoShot.wait(60);
         }
-        String[][] arenas = mode.equals("portedast") || mode.equals("portedme") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
+        String[][] arenas = mode.equals("portedast") || mode.equals("portedme") || mode.equals("portedkotm") || mode.equals("kotmfx") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
         int x = 400;
         for (String[] a : arenas) {
             int ax = x;
