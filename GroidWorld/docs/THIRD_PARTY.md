@@ -64,6 +64,10 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   or owner could start (roars, sprints, punches, flights, sweeps) is given to the AI, so no attack animation is lost. **Not ported:** items of any kind (so no drops), taming, owners,
   riding, sitting and following, spawn eggs, altars and blocks, themes, rival-kaiju targeting, natural spawns. Not picked: Baby G (Grumpy), Dragan Arms, Earth and Water's Nectra.
   `/groid kotm summon <mob>|move <move>|cleanup`; dev frames `-Pautoshot=portedkotm` (every mob, every move forced in turn).
+  **Tuned 2026-11-07 (docs/KOTM_BEASTS.md):** a combat brain and an attack kit of model-drawn effects (`added/kotm/fx`): beams, shockwaves, blasts with a
+  mushroom cloud, orbs, ground spikes, crescents, telegraphs. Its art: **Alex's Caves** by AlexModGuy (LGPL-3.0): the Tremorzilla beam textures and the
+  mushroom cloud model and textures; **Ben's Titans** (GPL-3.0): the Dagonzilla beam and pulse textures and the titan portals (`textures/kotm/fx/`,
+  `tools/port_kotm_fx.py`; docs/NOTICE-kotm.txt). Dev frames `-Pautoshot=kotmfx`.
 
 - **Saint's Dragons** by Leon Saint (MIT, 0.9.88): the Draconian Swarm (Latcher, Winged, Whettled) only, in `added/saintsdragons`, as the post-Azazel null mobs.
   Their async dragon pathfinder is replaced by the vanilla flying path; no Nucleus, armour, config. **TODO (post-Azazel): no spawns yet** (docs/proposals/POST_AZAZEL.md).

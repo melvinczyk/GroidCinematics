@@ -145,7 +145,7 @@ public final class KotmFx {
         BlockPos p = BlockPos.containing(at.x, at.y - 0.5, at.z);
         for (int i = 0; i < 4; i++, p = p.below()) {
             BlockState s = level.getBlockState(p);
-            if (!s.isAir() && s.getFluidState().isEmpty() && s.isSolidRender(level, p)) return s;
+            if (!s.isAir() && s.getFluidState().isEmpty() && s.isSolidRender(level, p) && s.getDestroySpeed(level, p) >= 0) return s;     // never bedrock and the like
         }
         return Blocks.STONE.defaultBlockState();
     }

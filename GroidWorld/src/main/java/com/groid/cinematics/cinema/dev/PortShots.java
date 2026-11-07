@@ -112,7 +112,20 @@ final class PortShots {
      * plays out, mobGriefing on (the ground thrown up is part of it), chat off. Set {@code -Dkotm.only=grumpzilla,vissiyah} to film a few.
      */
     private static final String[][] KOTMFX = {
-            {"groidcinematics:kotm_grumpzilla", "execute positioned ~ ~ ~30 run groid kotm summon grumpzilla", "fx_grumpzilla", "20", "claw,tail_sweep,slam,stomp,atomic_breath,spike_line,echo_orbs,crushing_leap,cataclysm"},
+            {"groidcinematics:kotm_grumpzilla", "execute positioned ~ ~ ~30 run groid kotm summon grumpzilla", "fx_grumpzilla", "20", "claw,tail_sweep,slam,stomp,atomic_breath,spike_line,echo_orbs,crushing_leap,roar,cataclysm"},
+            {"groidcinematics:kotm_vissiyah", "execute positioned ~ ~ ~32 run groid kotm summon vissiyah", "fx_vissiyah", "20", "sweep,slam,quake,titan_slam,tail_whip,eruption,atomic_breath,sky_blasts,firestorm,meteor_leap,roar,inferno"},
+            {"groidcinematics:kotm_grugantuar", "execute positioned ~ ~ ~18 run groid kotm summon grugantuar", "fx_grugantuar", "20", "smash,uppercut,push,launch,ground_pound,shock_stomp,piston_lunge,eye_beam,rail_cannon,missile_volley,rocket_leap,overload"},
+            {"groidcinematics:kotm_jet_oxuwar", "execute positioned ~ ~ ~18 run groid kotm summon jet_oxuwar", "fx_jet_oxuwar", "20", "punch,kick,flurry,launch,jet_slam,copper_quake,dash_strike,thruster_beam,rocket_leap,flak_barrage,core_overload"},
+            {"groidcinematics:kotm_kinghog", "execute positioned ~ ~ ~22 run groid kotm summon kinghog", "fx_kinghog", "20", "swing,punch,fling,ferral,ground_pound,magma_fists,eruption_line,charge_lunge,leap,fireball_barrage,roar,inferno"},
+            {"groidcinematics:kotm_dragan", "execute positioned ~ ~ ~20 run groid kotm summon dragan", "fx_dragan", "20", "swipe,impale,buzzsaw,whirl,saber_crescents,blade_storm,impale_lunge,pink_beam,laser,dive_bomb,homing_orbs,charge,pink_nova"},
+            {"groidcinematics:kotm_anglopine", "execute positioned ~ ~ ~18 run groid kotm summon anglopine", "fx_anglopine", "20", "burst,flurry,quill_slam,quill_spin,claw,spike_field,roll,leap,quill_volley,earthshatter"},
+            {"groidcinematics:kotm_titanosalmon", "execute positioned ~ ~ ~20 run groid kotm summon titanosalmon", "fx_titanosalmon", "20", "lash,gust,slam,tidal_slam,jaw_swipe,breach_stomp,whirlpool,hydro_beam,bubble_barrage,tsunami"},
+            {"groidcinematics:kotm_nostarion", "execute positioned ~ ~ ~20 run groid kotm summon nostarion", "fx_nostarion", "20", "gore,punch,rearing_stomp,antler_charge,mana_beam,blossom_rain,leap,bellow,bloom_nova"},
+            {"groidcinematics:kotm_anguirus", "execute positioned ~ ~ ~16 run groid kotm summon anguirus", "fx_anguirus", "20", "stomp,bash,pits,shell_spin,crystal_spikes,rolling_charge,body_slam,crystal_volley,crystal_nova"},
+            {"groidcinematics:kotm_fish_nectra", "execute positioned ~ ~ ~16 run groid kotm summon fish_nectra", "fx_fish_nectra", "20", "hex,sting,double,wing_gale,rays,mana_beam,dive,homing_stingers,royal_nova"},
+            {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~16 run groid kotm summon nectra", "fx_nectra", "20", "scratch,sting,spin,wing_gale,cloud,honey_beam,dive,homing_stingers,roar,royal_nova"},
+            {"groidcinematics:kotm_lucimus", "execute positioned ~ ~ ~24 run groid kotm summon lucimus", "fx_lucimus", "20", "bite,shove,burst,wing_crescents,stars,holy_beam,dive,starfall,supernova"},
+            {"groidcinematics:kotm_king_gumborah", "execute positioned ~ ~ ~34 run groid kotm summon king_gumborah", "fx_king_gumborah", "200", ""},
     };
 
     private static String[][] kotmfx() {
@@ -129,7 +142,7 @@ final class PortShots {
         if (AutoShot.mode().equals("kotmfx")) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "gamerule mobGriefing true"); AutoShot.cmd(p, "gamerule sendCommandFeedback false");
                 AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); return true; });
-            for (String move : b[4].split(",")) {
+            for (String move : b[4].isEmpty() ? new String[0] : b[4].split(",")) {
                 AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 0"); AutoShot.cmd(p, "groid kotm move " + move); log("move " + b[2] + " " + move); return true; });
                 for (int f : new int[]{10, 16, 22}) {
                     AutoShot.wait(f);
