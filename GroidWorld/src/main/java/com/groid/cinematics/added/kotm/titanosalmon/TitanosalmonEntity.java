@@ -92,6 +92,11 @@ public class TitanosalmonEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // third wave: water spouts (tornadoes), a frost breath that leaves ice, a grab and a dunk, a tidal charge behind a wall of water.
+        a.add(Attack.ranged("water_spouts", 6, 56, 5, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(2, 2.2F, 14, 150, 24)); }));
+        a.add(Attack.ranged("frost_breath", 6, 44, 5, 200, 64, t -> { play("k_breath", 64); beamAt(3.0, 3.2, 14, 64, 1.0F, 44, 40, 2.4F); for (int i = 0; i < 4; i++) after(20 + i * 10, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.zone(this, tt.position(), 4, 140, 4, 4, palette()); }); }));
+        a.add(Attack.melee("grab_dunk", 6, 4, 140, 46, t -> { play("k_grab", 44); if (grab(t, 5, 4, 30, 30)) after(31, () -> KotmFx.zone(this, position(), 6, 100, 4, 4, palette())); }));
+        a.add(Attack.ranged("tidal_charge", 8, 40, 4, 170, 40, t -> { play("k_lunge", 24); walls(t, 1, 1, 14, 1.4F, 30); after(6, () -> lungeAt(t, 1, 2.6, 4.5, 30)); }));
         // signature: the tide. Geysers of the deep burst up round the target, a tidal wall rolls out, a whirlpool drags everything in.
         a.add(Attack.ranged("geysers", 6, 44, 6, 140, 34, t -> move("k_stomp", 30, 12, () -> { for (int i = 0; i < 6; i++) { double an = random.nextDouble() * Math.PI * 2, rr = 2 + random.nextDouble() * 5;
             KotmFx.pillarOf(this, t.position().add(Math.cos(an) * rr, 0, Math.sin(an) * rr), 7, 1.3F, 8 + i * 4, dmg(24), net.minecraft.world.level.block.Blocks.PRISMARINE.defaultBlockState()); } })));

@@ -81,6 +81,11 @@ public class DraganEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // third wave: through a portal to strike from behind, the pink beam swept round, pink lightning, a guard that bursts.
+        a.add(Attack.ranged("portal_strike", 8, 60, 5, 180, 50, t -> { play("k_brace", 30); blink(t, 18, () -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 50, 4, 10, 30)); }); }));
+        a.add(Attack.ranged("pink_sweep", 0, 36, 4, 240, 60, t -> { play("k_breath", 60); spinBeam(2.4, 7.0, 14, 60, 1.1F, 36, 50, 6.5F); }));
+        a.add(Attack.ranged("pink_storm", 8, 60, 4, 180, 40, t -> { play("k_rise", 40); lightning(t, 6, 7, 5, 26, 2); }));
+        a.add(Attack.ranged("saber_guard", 0, 64, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 32); }).rage());
         // signature: the saber dragon. Its sabers flung out and back, a fan of beams that grids the ground, and pink beams called down from the sky.
         a.add(Attack.ranged("saber_boomerang", 6, 40, 6, 120, 40, t -> {
             play("k_swipe", 24);

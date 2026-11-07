@@ -39,6 +39,9 @@ public final class KotmFx {
     public static final RegistryObject<EntityType<KotmTelegraphEntity>> TELEGRAPH = KotmRegistry.projectile("fx_telegraph", KotmTelegraphEntity::new, 0.5F, 0.1F);
     public static final RegistryObject<EntityType<KotmDebrisEntity>> DEBRIS = KotmRegistry.projectile("fx_debris", KotmDebrisEntity::new, 0.8F, 0.8F);
     public static final RegistryObject<EntityType<KotmZoneEntity>> ZONE = KotmRegistry.projectile("fx_zone", KotmZoneEntity::new, 1.0F, 0.2F);
+    public static final RegistryObject<EntityType<KotmVortexEntity>> VORTEX = KotmRegistry.projectile("fx_vortex", KotmVortexEntity::new, 2.0F, 4.0F);
+    public static final RegistryObject<EntityType<KotmArcEntity>> ARC = KotmRegistry.projectile("fx_arc", KotmArcEntity::new, 0.5F, 0.5F);
+    public static final RegistryObject<EntityType<KotmShieldEntity>> SHIELD = KotmRegistry.projectile("fx_shield", KotmShieldEntity::new, 1.0F, 1.0F);
     public static final RegistryObject<EntityType<KotmPortalEntity>> PORTAL = KotmRegistry.projectile("fx_portal", KotmPortalEntity::new, 1.0F, 1.0F);
 
     /** What the kit does on a client's screen (set by the client's init; nothing on a server). */
@@ -282,6 +285,36 @@ public final class KotmFx {
         z.owner(by).palette(p).life(ticks);
         by.level().addFreshEntity(z);
         return z;
+    }
+
+    /** A tornado at {@code at} that drifts after the owner's target for {@code ticks}. */
+    public static KotmVortexEntity vortex(LivingEntity by, Vec3 at, float radius, float height, float speed, int ticks, float dps, FxPalette p) {
+        KotmVortexEntity v = new KotmVortexEntity(VORTEX.get(), by.level());
+        v.setPos(at.x, groundY(by.level(), at.x, at.y, at.z), at.z);
+        v.set(radius, height, speed, dps);
+        v.owner(by).palette(p).life(ticks);
+        by.level().addFreshEntity(v);
+        return v;
+    }
+
+    /** A lightning arc from {@code from} to {@code to}, striking there, leaping on {@code chains} times. */
+    public static KotmArcEntity arc(LivingEntity by, Vec3 from, Vec3 to, float damage, int chains, FxPalette p, java.util.Set<Integer> struck) {
+        KotmArcEntity a = new KotmArcEntity(ARC.get(), by.level());
+        a.setPos(from);
+        a.set(to, damage, chains, struck);
+        a.owner(by).palette(p).life(14);
+        by.level().addFreshEntity(a);
+        return a;
+    }
+
+    /** A shield dome round {@code by} for {@code ticks}, bursting for {@code burst} when it ends. */
+    public static KotmShieldEntity shield(LivingEntity by, float radius, int ticks, float burst, FxPalette p) {
+        KotmShieldEntity s = new KotmShieldEntity(SHIELD.get(), by.level());
+        s.setPos(by.getX(), by.getY() + by.getBbHeight() * 0.45, by.getZ());
+        s.set(radius, burst);
+        s.owner(by).palette(p).life(ticks);
+        by.level().addFreshEntity(s);
+        return s;
     }
 
     public static KotmPortalEntity portal(LivingEntity by, Vec3 at, float size, int ticks, boolean blue) {

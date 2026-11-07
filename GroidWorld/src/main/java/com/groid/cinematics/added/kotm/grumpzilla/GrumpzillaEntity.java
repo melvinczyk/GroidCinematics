@@ -85,6 +85,11 @@ public class GrumpzillaEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // third wave: the atomic breath swept a full circle, a sculk fissure, slams marching on the target, a grab and a body slam.
+        a.add(Attack.ranged("atomic_sweep", 0, 40, 4, 260, 84, t -> { play("k_breath", 84); spinBeam(4.2, 7.6, 16, 84, 1.4F, 40, 56, 5.5F); }));
+        a.add(Attack.ranged("sculk_fissure", 6, 40, 5, 140, 34, t -> move("k_stomp", 30, 6, () -> fissure(t, 32, 12, 26, net.minecraft.world.level.block.Blocks.SCULK.defaultBlockState()))));
+        a.add(Attack.ranged("marching_quake", 8, 44, 4, 170, 50, t -> { play("k_stomp", 30); march(t, 5, 5.5, 6, 4, 30); }));
+        a.add(Attack.melee("grab_crush", 7, 3, 160, 46, t -> { play("k_grab", 44); grab(t, 6, 8, 30, 36); }));
         // signature: the sculk. Tendrils of sculk erupt in a line, a sonic roar sends walls of force, sculk pools spread darkness and withering.
         a.add(Attack.ranged("sculk_tendrils", 6, 44, 6, 120, 32, t -> move("k_stomp", 30, 13, () -> spikeLineOf(t, 12, 2.8, 2, 7, 26, net.minecraft.world.level.block.Blocks.SCULK.defaultBlockState()))));
         a.add(Attack.ranged("sonic_roar", 4, 40, 5, 170, 60, t -> {

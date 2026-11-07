@@ -66,6 +66,11 @@ public class GrugantuarEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // third wave: tesla arcs off its reactor, homing missiles out of the rails, a grab-and-slam, an energy shield that bursts.
+        a.add(Attack.melee("tesla_burst", 16, 5, 120, 30, t -> { play("k_cast", 30); after(10, () -> teslaBurst(ahead(0, 5, 0), 18, 22)); after(18, () -> teslaBurst(ahead(0, 5, 0), 18, 16)); }));
+        a.add(Attack.ranged("homing_missiles", 8, 64, 5, 160, 48, t -> { play("k_mortar", 48); root(48); for (int i = 0; i < 8; i++) { int k = i; after(10 + i * 4, () -> shoot(t, ahead(-1.5, 9.5, k % 2 == 0 ? 1.3 : -1.3), 0.7F, 0.55F, 14, 2.5F, 0.09)); } }));
+        a.add(Attack.melee("grab_slam", 6, 4, 140, 46, t -> { play("k_grab", 44); if (!grab(t, 5, 6, 30, 30)) return; after(31, () -> KotmFx.wave(this, position(), 14, 1.0, 2.2, dmg(18), palette())); }));
+        a.add(Attack.ranged("energy_shield", 0, 64, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 30); }).rage());
         // signature: the guns on its back. The rails swing over its shoulders and fire twin green beams; tilted up, they shell the target;
         // it tears up the ground and hurls it; its reactor bursts, leaving the ground poisoned round it.
         a.add(Attack.ranged("rail_lasers", 6, 60, 7, 200, 80, t -> {

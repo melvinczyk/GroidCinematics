@@ -86,6 +86,11 @@ public class AnguirusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // third wave: its shell as a shield that bursts in crystal, an amethyst fissure, a marching quake, a crystal tornado.
+        a.add(Attack.ranged("shell_shield", 0, 64, 3, 360, 64, t -> { play("k_brace", 64); root(64); shield(60, 26); after(60, () -> spikeStar(6, 4, 2.4, 5, 20)); }));
+        a.add(Attack.ranged("amethyst_fissure", 6, 40, 5, 140, 34, t -> move("k_stomp", 30, 6, () -> fissure(t, 30, 12, 24, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()))));
+        a.add(Attack.ranged("marching_quake", 8, 44, 4, 170, 50, t -> { play("k_stomp", 30); march(t, 5, 5, 6, 4, 28); }));
+        a.add(Attack.ranged("crystal_tornado", 6, 50, 4, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(1, 2.4F, 12, 160, 24)); }));
         // signature: the amethyst shell. Crystals rain from the sky, it bowls itself at the target three times, an amethyst prison closes round the target.
         a.add(Attack.ranged("crystal_rain", 6, 50, 6, 160, 40, t -> { play("k_cast", 40); skyRain(t, 10, 7, 36, 0.8F, 18, 3, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState(), -1); }));
         a.add(Attack.ranged("shell_bowling", 4, 30, 5, 150, 50, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 15, () -> { LivingEntity tt = getTarget(); if (tt != null) lungeAt(tt, 4, 2.6, 4, 26); }); }));

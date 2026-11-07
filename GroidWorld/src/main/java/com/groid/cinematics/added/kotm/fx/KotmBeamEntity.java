@@ -24,6 +24,13 @@ import net.minecraft.world.phys.Vec3;
 public class KotmBeamEntity extends KotmFxEntity {
     private double forward, up, side;
     private boolean fixed, steer = true;
+    private float spin;
+
+    /** Turns {@code degPerTick} round every tick instead of following the target (a beam swept round a full circle). */
+    public KotmBeamEntity spinning(float degPerTick) {
+        this.spin = degPerTick;
+        return this;
+    }
     private int charge;
     private float range, dps, turn;
 
@@ -130,7 +137,8 @@ public class KotmBeamEntity extends KotmFxEntity {
         if (!fixed) setPos(mouth());
         // turn after the target
         LivingEntity t = owner instanceof Mob m ? m.getTarget() : null;
-        if (t != null && !fixed) {
+        if (spin != 0 && burning()) entityData.set(C, yaw() + spin);
+        else if (t != null && !fixed) {
             Vec3 to = t.getBoundingBox().getCenter().subtract(position());
             float wantYaw = (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90F;
             float wantPitch = (float) -(Mth.atan2(to.y, to.horizontalDistance()) * Mth.RAD_TO_DEG);

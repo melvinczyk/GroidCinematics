@@ -70,6 +70,11 @@ public class AnglopineEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // third wave: a quill tornado, rows of spikes marching out, a grab and a slam, a sand fissure.
+        a.add(Attack.ranged("quill_tornado", 6, 50, 5, 220, 40, t -> { play("k_cast", 44); after(14, () -> tornadoes(1, 2.5F, 14, 160, 26)); }));
+        a.add(Attack.ranged("spike_rows", 6, 40, 5, 150, 30, t -> move("k_stomp", 30, 10, () -> { for (int i = -1; i <= 1; i++) { setYRot(getYRot() + i * 22); spikeLine(t, 8, 2.6, 2, 5, 22); } })));
+        a.add(Attack.melee("grab_slam", 6, 4, 140, 46, t -> { play("k_grab", 44); if (grab(t, 5, 5, 30, 28)) after(31, () -> KotmFx.wave(this, position(), 12, 1.0, 2.2, dmg(16), palette())); }));
+        a.add(Attack.ranged("sand_fissure", 6, 40, 4, 140, 34, t -> move("k_stomp", 30, 6, () -> fissure(t, 30, 12, 26, net.minecraft.world.level.block.Blocks.SANDSTONE.defaultBlockState()))));
         // signature: the anglerfish lure. A blinding flash from its lure and a lunge on the dazzled; quills rained from the sky; spikes burrowing after the target.
         a.add(Attack.ranged("lure_flash", 4, 30, 5, 180, 40, t -> {
             play("k_beat", 40);

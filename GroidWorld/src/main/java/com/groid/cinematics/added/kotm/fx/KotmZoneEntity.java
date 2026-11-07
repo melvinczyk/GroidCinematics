@@ -10,7 +10,7 @@ import net.minecraft.world.phys.AABB;
 
 /**
  * GROID: a pool left on the ground by a beast's blow: 0 gum (sticks: slowed hard, no jumping out), 1 honey (slowed, poisoned), 2 sculk (darkness and
- * withering), 3 lava (burns). It hurts whoever stands in it every second and spreads in over its first ticks, drying away over its last.
+ * withering), 3 lava (burns), 4 frost (slowed, weakened hands, freezing). It hurts whoever stands in it every second and spreads in over its first ticks, drying away over its last.
  * Synced: A = radius, B = kind.
  */
 public class KotmZoneEntity extends KotmFxEntity {
@@ -53,6 +53,11 @@ public class KotmZoneEntity extends KotmFxEntity {
                 case 2 -> {
                     v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, false, false));
                     v.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 1, false, true));
+                }
+                case 4 -> {
+                    v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 3, false, false));
+                    v.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 60, 2, false, false));
+                    v.setTicksFrozen(Math.min(v.getTicksRequiredToFreeze() + 40, v.getTicksFrozen() + 6));
                 }
                 default -> v.setSecondsOnFire(4);
             }

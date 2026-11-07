@@ -113,6 +113,11 @@ public class NectraEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // third wave: a honey tornado, chain lightning from her antennae, three dives in a row, a royal guard (shield).
+        a.add(Attack.ranged("honey_tornado", 6, 50, 5, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(1, 2.2F, 12, 150, 22)); }));
+        a.add(Attack.ranged("antenna_arcs", 4, 30, 5, 140, 36, t -> { play("k_cast", 36); for (int i = 0; i < 3; i++) after(8 + i * 8, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.arc(this, ahead(1.5, 3.2, 0), tt.getBoundingBox().getCenter(), dmg(18), 2, palette(), null); }); }));
+        a.add(Attack.ranged("dive_chain", 8, 44, 4, 200, 70, t -> { play("k_dive", 32); for (int i = 0; i < 3; i++) after(i * 22, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_dive", 32); diveAt(tt, 6, 1.7, 4, 28); } }); }));
+        a.add(Attack.ranged("royal_guard", 0, 64, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 22); swarm(t, 3); }).rage());
         // signature: the hive queen. Her guard swarms out, honey pools rain down and stick, stingers fall from the sky.
         a.add(Attack.ranged("royal_swarm", 0, 40, 4, 300, 30, t -> { play("k_rise", 30); after(10, () -> swarm(t, 5)); }));
         a.add(Attack.ranged("honey_pools", 6, 50, 5, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 4; i++) after(10 + i * 8, () -> { var o = KotmFx.orb(this, ahead(1, 2.5, 0), Vec3.ZERO, 1.0F, dmg(12), 3, palette()); lobOrb(o, t, 8); o.pool(1); }); }));
