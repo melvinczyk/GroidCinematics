@@ -17,6 +17,35 @@ Titans, both open licences), Cataclysm-boss difficulty.
   `slashRing`, `leapAt` (arcs onto the target, slam on landing), `lungeAt`, `diveAt` (fliers), `beamAt`, `nukeAt`, `spinFor` (the body turns; the animation
   holds the pose).
 
+## Armour
+
+Every blow of a KOTM beast (its own moves, the originals', the kit's, King Gumborah's, their projectiles) goes **75% through armour** (`KotmArmor`, a
+LivingHurtEvent hook): the victim takes 75% as if unarmoured and 25% cut by armour as usual; protection enchantments still count after.
+
+## Signature moves (2026-11-07, second pass)
+
+Each beast has three or four moves no other has, built on its body and theme:
+
+| Beast | Signature moves |
+|---|---|
+| Grugantuar | **rail lasers** (the two rails on its back swing over its shoulders, `k_rails`, and fire twin green beams it traverses after you), **rail mortar** (rails tilted up, eight shells lobbed, `k_mortar`), boulder hurl, reactor burst (a poisoned pool round it and three shockwaves) |
+| King Gumborah | **gum beams** (its three-headed beam turned gum: pink, sticks whoever it hits, leaves gum pools), **gum bombs** (six lobbed from its three mouths, each leaving a sticky pool), **gum rain** while flying |
+| Grumpzilla | sculk tendrils (a line of sculk spikes), sonic roar (walls of force and darkness), sculk pools (darkness and withering), deepslate boulder |
+| Vissiyah | sky fire (beams of fire falling round you while she rises on her wings), lava spit (pools that burn), flame walls |
+| Jet Oxuwar | rocket fists, air raid (a high leap firing down), afterburner (three dashes leaving burning ground) |
+| Kinghog | blackstone boulder hurl, chest beat (four quakes, it grows stronger), magma eruption (a cage of magma spikes on a lava pool) |
+| Dragan | saber boomerang (crescents out and back again), laser grid (five fixed beams fanned across the ground), pink sky beams |
+| Anglopine | lure flash (blinds, then lunges), quill rain, burrowing spikes that follow you |
+| Titanosalmon | geysers (prismarine bursts round you), tidal wall, whirlpool (pulls everything in, then bursts) |
+| Nostarion | cherry grove (a cage of cherry trunks), petal storm (spiral rings of crescents), mana fall |
+| Anguirus | crystal rain (amethyst falling from the sky), shell bowling (three lunges), amethyst prison |
+| Nectra, Nectra (fish) | royal swarm (angry bees), honey / mana pools (slow and poison), stinger rain |
+| Lucimus | constellation (a ring of sky beams, then the middle), halo (a ring of light and crescents), meteor shower (burning magma meteors that leave lava) |
+
+Kit pieces added for them: `KotmZoneEntity` (pools: gum, honey, sculk, lava), sky beams (`KotmFx.skyBeam`), side-mounted beams (`.side()`, guns and
+heads), fixed beams (`.fixed()`), boulder orbs (`.boulder()`), spikes of a chosen block (`pillarOf`). Spikes are now pointed shard clusters with the
+block's own texture, blasts thin out when seen from inside, crescents leave a trail.
+
 ## The attack kit (`added/kotm/fx`, renderers `client/fx`)
 
 | Entity | What it is | Art |
@@ -64,4 +93,4 @@ Block damage happens only under `mobGriefing`, never to wither-immune blocks or 
 | King Gumborah | (its own) | its head beams blow out the ground, landings send a shockwave and crater, kicks fling a crescent and a ring | (its own) |
 
 Health went up about 1.75x (Jet Oxuwar, Anguirus and Nectra more, being small), follow range to 112.
-Dev frames: `./gradlew runClient -Pautoshot=kotmfx [-Pkotmonly=grumpzilla,vissiyah]` (third person, three frames per attack).
+Dev frames: `./gradlew runClient -Pautoshot=kotmfx [-Pkotmonly=grumpzilla,vissiyah]` (third person, three frames per attack; the list is the signature moves). `/groid kotm move <name>` forces any attack, King Gumborah's gum moves too.

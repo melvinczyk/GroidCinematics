@@ -4,6 +4,7 @@ import com.groid.cinematics.added.kotm.KotmBeast;
 import com.groid.cinematics.added.kotm.SlowRotMoveControl;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.util.Mth;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import net.minecraft.core.BlockPos;
@@ -84,6 +85,18 @@ public class GrumpzillaEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the sculk. Tendrils of sculk erupt in a line, a sonic roar sends walls of force, sculk pools spread darkness and withering.
+        a.add(Attack.ranged("sculk_tendrils", 6, 44, 6, 120, 32, t -> move("k_stomp", 30, 13, () -> spikeLineOf(t, 12, 2.8, 2, 7, 26, net.minecraft.world.level.block.Blocks.SCULK.defaultBlockState()))));
+        a.add(Attack.ranged("sonic_roar", 4, 40, 5, 170, 60, t -> {
+            faceNow(t);
+            play("roar", 60);
+            root(40);
+            sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM, 6F, 0.6F);
+            walls(t, 3, 8, 12, 1.1F, 26);
+            after(4, () -> { for (LivingEntity v : KotmFx.around(level(), this, position(), 30)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 100, 0)); });
+        }));
+        a.add(Attack.ranged("sculk_pools", 8, 56, 4, 180, 50, t -> { play("k_cast", 50); for (int i = 0; i < 4; i++) after(10 + i * 9, () -> { var o = KotmFx.orb(this, ahead(3, 9, 0), Vec3.ZERO, 1.2F, dmg(14), 3.5F, palette()); lobOrb(o, t, 8); o.pool(2); }); }));
+        a.add(Attack.ranged("boulder_hurl", 8, 44, 3, 150, 38, t -> { faceNow(t); play("k_throw", 38); boulderAt(t, 22, 9, 2.0F, 36, 6, net.minecraft.world.level.block.Blocks.DEEPSLATE.defaultBlockState()); }));
         a.add(Attack.melee("claw", 9, 5, 40, 24, t -> move("k_swipe", 24, 9, () -> slashAt(t, 4.5, 11, 20, 26))));
         a.add(Attack.melee("tail_sweep", 8, 4, 90, 26, t -> {
             play("k_spin", 26);

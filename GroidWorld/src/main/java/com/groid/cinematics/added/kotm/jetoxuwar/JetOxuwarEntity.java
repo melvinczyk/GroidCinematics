@@ -6,6 +6,7 @@ import com.groid.cinematics.added.kotm.fx.KotmFx;
 import com.groid.cinematics.added.kotm.SlowRotMoveControl;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.util.Mth;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -72,6 +73,13 @@ public class JetOxuwarEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the jet mech. Rocket fists flung at the target, an air raid from on high, afterburner dashes that leave burning ground.
+        a.add(Attack.ranged("rocket_fists", 6, 50, 6, 120, 30, t -> { faceNow(t); play("k_lunge", 24); after(10, () -> shoot(t, ahead(1, 3.5, 1.4), 1.6F, 0.9F, 24, 3.5F, 0.03)); after(16, () -> shoot(t, ahead(1, 3.5, -1.4), 1.6F, 0.9F, 24, 3.5F, 0.03)); }));
+        a.add(Attack.ranged("air_raid", 10, 50, 4, 220, 50, t -> { play("k_leap", 32); after(9, () -> leapAt(t, 18, 6, 34)); for (int i = 0; i < 6; i++) after(16 + i * 3, () -> shoot(t, position().add(0, 2, 0), 1.2F, 0.7F, 14, 3, 0.05)); }));
+        a.add(Attack.ranged("afterburner", 4, 30, 4, 130, 46, t -> {
+            play("k_lunge", 24);
+            for (int i = 0; i < 3; i++) after(i * 14, () -> { LivingEntity tt = getTarget(); if (tt != null) { lungeAt(tt, 4, 2.4, 3, 22); KotmFx.zone(this, position(), 3, 100, 3, 4, palette()); } });
+        }));
         a.add(Attack.melee("punch", 6, 4, 30, 20, t -> { faceNow(t); punch(); }));
         a.add(Attack.melee("kick", 6, 3, 50, 22, t -> { faceNow(t); kick(12); }));
         a.add(Attack.melee("flurry", 6, 3, 80, 35, t -> { faceNow(t); flurry(); }));

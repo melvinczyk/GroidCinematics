@@ -5,6 +5,7 @@ import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.util.Mth;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -69,6 +70,14 @@ public class AnglopineEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the anglerfish lure. A blinding flash from its lure and a lunge on the dazzled; quills rained from the sky; spikes burrowing after the target.
+        a.add(Attack.ranged("lure_flash", 4, 30, 5, 180, 40, t -> {
+            play("k_beat", 40);
+            after(14, () -> { KotmFx.blast(this, ahead(1, 5, 0), 3, 0, false, palette()); for (LivingEntity v : KotmFx.around(level(), this, position(), 26)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 60, 0)); KotmFx.screen.flashNear(position(), 30, palette().rgb, 0.6F, 0.05F); });
+            after(20, () -> { LivingEntity tt = getTarget(); if (tt != null) lungeAt(tt, 4, 2.4, 4, 32); });
+        }));
+        a.add(Attack.ranged("quill_rain", 6, 50, 5, 160, 40, t -> { play("k_cast", 44); skyRain(t, 14, 8, 30, 0.5F, 12, 2.5F, null, -1); }));
+        a.add(Attack.ranged("burrowing_spikes", 4, 40, 5, 150, 40, t -> { play("k_stomp", 30); for (int i = 0; i < 4; i++) after(6 + i * 9, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.pillar(this, tt.position(), 6, 1.6F, 12, dmg(26)); }); }));
         a.add(Attack.melee("burst", 7, 4, 40, 30, t -> { faceNow(t); burst(); }));
         a.add(Attack.melee("flurry", 7, 3, 60, 39, t -> { faceNow(t); flurry(); }));
         a.add(Attack.melee("quill_slam", 11, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4.5, 0, 0), 15, 5, 32, 15); }));

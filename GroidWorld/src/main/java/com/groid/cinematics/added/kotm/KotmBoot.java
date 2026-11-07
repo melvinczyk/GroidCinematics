@@ -57,6 +57,7 @@ public final class KotmBoot {
         VissiyahReg.init();
         GumborahReg.init(modBus);
         com.groid.cinematics.added.kotm.fx.KotmFx.init();
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.kotm.fx.KotmArmor::onHurt);   // 75% through armour
         KotmRegistry.register(modBus);
         CineCommand.branch(KotmBoot::command);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Client.init(modBus));
@@ -84,7 +85,18 @@ public final class KotmBoot {
             CommandSourceStack src = ctx.getSource();
             KotmBeast n = nearest(src);
             String move = StringArgumentType.getString(ctx, "name");
-            if (n == null || !n.runMove(move)) {
+            if (n == null) {       // King Gumborah answers its own moves (KingGumborahEntity.command)
+                var pos = src.getPosition();
+                var gum = src.getLevel().getEntitiesOfClass(KingGumborahEntity.class, new AABB(pos, pos).inflate(128.0D)).stream().findFirst().orElse(null);
+                var who = src.getEntity() instanceof net.minecraft.world.entity.LivingEntity l ? l : null;
+                String err = gum == null ? "no King Gumborah near" : gum.command(move, who);
+                if (err != null) {
+                    src.sendFailure(Component.literal("King Gumborah " + err + "."));
+                    return 0;
+                }
+                return 1;
+            }
+            if (!n.runMove(move)) {
                 src.sendFailure(Component.literal("No KOTM mob near with the move " + move + "."));
                 return 0;
             }

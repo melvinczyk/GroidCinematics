@@ -227,6 +227,25 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         return position().add(sx * fwd - sz * side, up, sz * fwd + sx * side);
     }
 
+    /** Turns toward the target at most {@code deg} degrees (a gun traverses). */
+    public void faceSlow(LivingEntity t, float deg) {
+        double dx = t.getX() - getX(), dz = t.getZ() - getZ();
+        float want = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90F;
+        float yaw = getYRot() + Mth.clamp(Mth.wrapDegrees(want - getYRot()), -deg, deg);
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
+    }
+
+    /** Sends an orb already made on a lobbed arc onto the target, landing within {@code spread}. */
+    public void lobOrb(com.groid.cinematics.added.kotm.fx.KotmOrbEntity o, LivingEntity t, double spread) {
+        Vec3 aim = t.position().add((random.nextDouble() - 0.5) * spread, 0, (random.nextDouble() - 0.5) * spread);
+        Vec3 d = aim.subtract(o.position());
+        double flight = Mth.clamp(d.horizontalDistance() / 1.1, 14, 40), g = 0.05;
+        o.setDeltaMovement(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight);
+        o.falling(g);
+    }
+
     /** Faces the target at once (a move begins facing it). */
     public void faceNow(LivingEntity t) {
         double dx = t.getX() - getX(), dz = t.getZ() - getZ();
@@ -379,6 +398,106 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
                 KotmFx.pillar(this, at, height * (0.7F + 0.5F * i / count), 1.0F + 0.5F * i / count, 8 + i * 2, dmg(damage));
             }
         }
+    }
+
+    /** {@code n} beams straight down from the sky onto and round the target, {@code every} ticks apart, each warned by a ring first. */
+    public void skyBeams(LivingEntity t, int n, double spread, int every, float width, float dps, int ticks) {
+        for (int i = 0; i < n; i++) {
+            int k = i;
+            after(i * every, () -> {
+                Vec3 at = k == 0 ? t.position() : t.position().add((random.nextDouble() - 0.5) * spread * 2, 0, (random.nextDouble() - 0.5) * spread * 2);
+                KotmFx.skyBeam(this, at, 30, 18, ticks, width, dps, palette());
+            });
+        }
+    }
+
+    /**
+     * {@code n} things falling from the sky round the target over {@code over} ticks: balls of power, or boulders of {@code block} (null for none), leaving
+     * a pool of {@code pool} (-1 for none) where they land. Each is warned by a ring.
+     */
+    public void skyRain(LivingEntity t, int n, double spread, int over, float size, float damage, float blastRadius, net.minecraft.world.level.block.state.BlockState block, int pool) {
+        for (int i = 0; i < n; i++) {
+            after(random.nextInt(Math.max(1, over)), () -> {
+                Vec3 at = t.position().add((random.nextDouble() - 0.5) * spread * 2, 0, (random.nextDouble() - 0.5) * spread * 2);
+                double gy = KotmFx.groundY(level(), at.x, at.y, at.z);
+                KotmFx.ring(this, new Vec3(at.x, gy, at.z), blastRadius, 24, palette());
+                var o = KotmFx.orb(this, new Vec3(at.x, gy + 34, at.z), new Vec3(0, -1.4, 0), size, dmg(damage), blastRadius, palette()).falling(0.0);
+                if (block != null) o.boulder(block);
+                if (pool >= 0) o.pool(pool);
+            });
+        }
+    }
+
+    /** A wall of force: a crescent stood on its edge, {@code span} wide, rolling out at the target; {@code n} of them, {@code gap} ticks apart. */
+    public void walls(LivingEntity t, int n, int gap, float span, float speed, float damage) {
+        for (int i = 0; i < n; i++)
+            after(i * gap, () -> {
+                faceNow(t);
+                KotmFx.slash(this, ahead(getBbWidth() * 0.5 + 1, span * 0.35, 0), getYRot(), span, 90, speed, 44, dmg(damage), palette());
+            });
+    }
+
+    /** Tears a boulder of {@code block} from the ground and hurls it at the target after {@code at} ticks (its arm's throw). */
+    public void boulderAt(LivingEntity t, int at, double up, float size, float damage, float radius, net.minecraft.world.level.block.state.BlockState block) {
+        after(at, () -> {
+            Vec3 from = ahead(1, up, 0);
+            Vec3 d = t.position().subtract(from);
+            double flight = Mth.clamp(d.horizontalDistance() / 1.3, 10, 30), g = 0.06;
+            Vec3 v = new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight);
+            KotmFx.orb(this, from, v, size, dmg(damage), radius, palette()).falling(g).boulder(block);
+            KotmFx.ring(this, t.position(), radius, (int) flight, palette());
+            sound(net.minecraft.sounds.SoundEvents.ANVIL_LAND, 3F, 0.4F);
+        });
+    }
+
+    /** Draws everything within {@code radius} in toward it for {@code ticks} (a whirlpool, a vacuum), then lets go with a shockwave. */
+    public void pullIn(double radius, int ticks, float damage) {
+        for (int i = 0; i < ticks; i += 2)
+            after(i, () -> {
+                for (LivingEntity v : KotmFx.around(level(), this, position(), radius)) {
+                    Vec3 d = position().subtract(v.position());
+                    if (d.lengthSqr() < 4) continue;
+                    v.setDeltaMovement(v.getDeltaMovement().scale(0.6).add(d.normalize().scale(0.22)));
+                    v.hurtMarked = true;
+                }
+            });
+        after(ticks, () -> {
+            KotmFx.blast(this, position(), getBbWidth() + 3, dmg(damage), false, palette());
+            KotmFx.wave(this, position(), radius, 1.0, 2.6, dmg(damage * 0.5F), palette());
+        });
+    }
+
+    /** A line of spikes of {@code block} from its feet to the target. */
+    public void spikeLineOf(LivingEntity t, int count, double spacing, int every, float height, float damage, net.minecraft.world.level.block.state.BlockState block) {
+        Vec3 from = position(), dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+        for (int i = 0; i < count; i++) {
+            Vec3 at = from.add(dir.scale(getBbWidth() * 0.6 + 1 + i * spacing));
+            KotmFx.pillarOf(this, at, height * (0.8F + 0.4F * i / count), 1.0F + 0.6F * i / count, 8 + i * every, dmg(damage), block);
+        }
+    }
+
+    /** A ring of spikes of {@code block} closing on the target, and one under it. */
+    public void spikeCageOf(LivingEntity t, int count, double radius, float height, float damage, net.minecraft.world.level.block.state.BlockState block) {
+        Vec3 c = t.position();
+        for (int i = 0; i < count; i++) {
+            double a = Math.PI * 2 * i / count;
+            KotmFx.pillarOf(this, c.add(Math.cos(a) * radius, 0, Math.sin(a) * radius), height, 1.2F, 14, dmg(damage), block);
+        }
+        KotmFx.pillarOf(this, c, height * 1.3F, 1.6F, 22, dmg(damage * 1.3F), block);
+    }
+
+    /** Calls {@code n} bees, angry at the target (vanilla bees: they sting and die). */
+    public void swarm(LivingEntity t, int n) {
+        for (int i = 0; i < n; i++) {
+            var b = net.minecraft.world.entity.EntityType.BEE.create(level());
+            if (b == null) continue;
+            b.moveTo(getX() + random.nextGaussian(), getY() + getBbHeight() * 0.6, getZ() + random.nextGaussian(), random.nextFloat() * 360, 0);
+            b.setPersistentAngerTarget(t.getUUID());
+            b.setRemainingPersistentAngerTime(400);
+            b.setTarget(t);
+            level().addFreshEntity(b);
+        }
+        sound(net.minecraft.sounds.SoundEvents.BEEHIVE_EXIT, 3F, 0.6F);
     }
 
     private int spinLeft;

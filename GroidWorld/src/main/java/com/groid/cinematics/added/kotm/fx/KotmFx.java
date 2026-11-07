@@ -38,6 +38,7 @@ public final class KotmFx {
     public static final RegistryObject<EntityType<KotmSlashEntity>> SLASH = KotmRegistry.projectile("fx_slash", KotmSlashEntity::new, 1.0F, 1.0F);
     public static final RegistryObject<EntityType<KotmTelegraphEntity>> TELEGRAPH = KotmRegistry.projectile("fx_telegraph", KotmTelegraphEntity::new, 0.5F, 0.1F);
     public static final RegistryObject<EntityType<KotmDebrisEntity>> DEBRIS = KotmRegistry.projectile("fx_debris", KotmDebrisEntity::new, 0.8F, 0.8F);
+    public static final RegistryObject<EntityType<KotmZoneEntity>> ZONE = KotmRegistry.projectile("fx_zone", KotmZoneEntity::new, 1.0F, 0.2F);
     public static final RegistryObject<EntityType<KotmPortalEntity>> PORTAL = KotmRegistry.projectile("fx_portal", KotmPortalEntity::new, 1.0F, 1.0F);
 
     /** What the kit does on a client's screen (set by the client's init; nothing on a server). */
@@ -71,10 +72,11 @@ public final class KotmFx {
         return e -> e != by && !spared(e);
     }
 
-    /** A blow from {@code by}: a plain mob blow, or one that goes through armour ({@code pierce}, the beams and the great blasts). */
+    /** A blow from {@code by} (75% through armour, KotmArmor); {@code pierce}: ignores the grace after the last blow (a beam's every tick lands). */
     public static boolean hit(LivingEntity by, LivingEntity v, float amount, boolean pierce) {
         if (spared(v) || v == by) return false;
-        DamageSource s = by == null ? v.damageSources().magic() : pierce ? by.damageSources().indirectMagic(by, by) : by.damageSources().mobAttack(by);
+        // every kit blow is a mob blow: KotmArmor takes 75% of it through armour (pierce only clears the last blow's grace, for beams)
+        DamageSource s = by == null ? v.damageSources().magic() : by.damageSources().mobAttack(by);
         int iframes = v.invulnerableTime;
         if (pierce) v.invulnerableTime = 0;      // a beam's tick is not swallowed by the last melee blow's grace
         boolean done = v.hurt(s, amount);
@@ -239,6 +241,13 @@ public final class KotmFx {
         return s;
     }
 
+    /** A spike of a given block (sculk, amethyst, cherry log, prismarine) instead of the ground's. */
+    public static KotmPillarEntity pillarOf(LivingEntity by, Vec3 at, float height, float radius, int delay, float damage, BlockState block) {
+        KotmPillarEntity s = pillar(by, at, height, radius, delay, damage);
+        s.set(height, radius, delay, damage, block);
+        return s;
+    }
+
     /** A crescent flung from {@code from} along {@code yaw}, {@code span} wide, tilted {@code roll} degrees, out to {@code range} at {@code speed}. */
     public static KotmSlashEntity slash(LivingEntity by, Vec3 from, float yaw, float span, float roll, float speed, float range, float damage, FxPalette p) {
         KotmSlashEntity s = new KotmSlashEntity(SLASH.get(), by.level());
@@ -248,6 +257,31 @@ public final class KotmFx {
         s.owner(by).palette(p).life((int) Math.ceil(range / speed));
         by.level().addFreshEntity(s);
         return s;
+    }
+
+    /** A beam straight down from {@code height} above {@code at} (a strike from the sky), after a ring warning of {@code warn} ticks. */
+    public static void skyBeam(LivingEntity by, Vec3 at, double height, int warn, int ticks, float width, float dps, FxPalette p) {
+        ring(by, at, width * 2.2, warn, p);
+        if (by instanceof com.groid.cinematics.added.kotm.KotmBeast b) b.after(warn, () -> skyBeamNow(by, at, height, ticks, width, dps, p));
+        else skyBeamNow(by, at, height, ticks, width, dps, p);
+    }
+
+    private static void skyBeamNow(LivingEntity by, Vec3 at, double height, int ticks, float width, float dps, FxPalette p) {
+        KotmBeamEntity b = new KotmBeamEntity(BEAM.get(), by.level());
+        b.set(0, 0, 4, width, (float) height + 4, dps, 0);
+        b.owner(by).palette(p).life(ticks);
+        b.fixed(new Vec3(at.x, groundY(by.level(), at.x, at.y, at.z) + height, at.z), 0, 90);
+        by.level().addFreshEntity(b);
+    }
+
+    /** A pool on the ground ({@link KotmZoneEntity}: 0 gum, 1 honey, 2 sculk, 3 lava) of radius {@code r} for {@code ticks}, {@code dps} a second. */
+    public static KotmZoneEntity zone(LivingEntity by, Vec3 at, double r, int ticks, int kind, float dps, FxPalette p) {
+        KotmZoneEntity z = new KotmZoneEntity(ZONE.get(), by.level());
+        z.setPos(at.x, groundY(by.level(), at.x, at.y, at.z) + 0.02, at.z);
+        z.set((float) r, kind, dps);
+        z.owner(by).palette(p).life(ticks);
+        by.level().addFreshEntity(z);
+        return z;
     }
 
     public static KotmPortalEntity portal(LivingEntity by, Vec3 at, float size, int ticks, boolean blue) {

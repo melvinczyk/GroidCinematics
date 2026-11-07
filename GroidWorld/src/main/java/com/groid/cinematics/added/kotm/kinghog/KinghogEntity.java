@@ -5,6 +5,8 @@ import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -67,6 +69,15 @@ public class KinghogEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the nether brute. It hurls boulders of the ground, beats its chest in quakes, and the ground under the target erupts in magma.
+        a.add(Attack.ranged("boulder_hurl", 6, 48, 6, 120, 38, t -> { faceNow(t); play("k_throw", 38); root(30); boulderAt(t, 22, 8, 2.0F, 38, 6, net.minecraft.world.level.block.Blocks.BLACKSTONE.defaultBlockState()); }));
+        a.add(Attack.melee("chest_beat", 18, 4, 200, 44, t -> {
+            play("k_beat", 44);
+            root(44);
+            addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST, 300, 1));
+            for (int i = 0; i < 4; i++) { int k = i; after(7 + k * 8, () -> { KotmFx.wave(this, position(), 10 + k * 5, 1.1, 2.2, dmg(16), palette()); sound(net.minecraft.sounds.SoundEvents.RAVAGER_STEP, 5F, 0.5F); }); }
+        }));
+        a.add(Attack.ranged("magma_eruption", 6, 44, 5, 170, 30, t -> move("k_stomp", 30, 12, () -> { spikeCageOf(t, 6, 3.5F, 6, 26, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState()); KotmFx.zone(this, t.position(), 5, 120, 3, 6, palette()); })));
         a.add(Attack.melee("swing", 8, 4, 40, 30, t -> { faceNow(t); swing(); }));
         a.add(Attack.melee("punch", 7, 4, 30, 14, t -> { faceNow(t); punch(); }));
         a.add(Attack.melee("fling", 7, 2, 70, 16, t -> { faceNow(t); fling(); }));

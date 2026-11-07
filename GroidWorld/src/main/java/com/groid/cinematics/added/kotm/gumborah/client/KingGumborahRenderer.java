@@ -99,7 +99,8 @@ public class KingGumborahRenderer extends EntityRenderer<KingGumborahEntity> {
                var23 = (new Vector3f(var22)).add((new Vector3f(0.0F, -0.35F, -1.0F)).normalize().mul(640.0F));
             }
 
-            this.beam(var5, var6, BEAM_TEX[KingGumborahEntity.beamColor(var19)], var22, var23, var15 + (float)var19 * 7.0F, var4);
+            // GROID: gum beams take the KOTM kit's pink beam (Ben's Titans' evolved Dagonzilla beam) instead of its lightning
+            this.beam(var5, var6, var1.gum() ? (var19 == 1 ? com.groid.cinematics.added.kotm.fx.FxPalette.PINK.inner() : com.groid.cinematics.added.kotm.fx.FxPalette.PINK.outer()) : BEAM_TEX[KingGumborahEntity.beamColor(var19)], var22, var23, var15 + (float)var19 * 7.0F, var1.gum() ? var4 * 1.4F : var4);
          }
       }
 

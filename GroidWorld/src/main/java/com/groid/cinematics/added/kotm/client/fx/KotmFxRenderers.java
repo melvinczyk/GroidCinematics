@@ -62,6 +62,7 @@ public final class KotmFxRenderers {
         e.registerEntityRenderer(KotmFx.TELEGRAPH.get(), Telegraph::new);
         e.registerEntityRenderer(KotmFx.DEBRIS.get(), Debris::new);
         e.registerEntityRenderer(KotmFx.PORTAL.get(), Portal::new);
+        e.registerEntityRenderer(KotmFx.ZONE.get(), Zone::new);
     }
 
     /** The base: never culled (they are big and thin), no texture of their own. */
@@ -169,6 +170,8 @@ public final class KotmFxRenderers {
             FxPalette p = e.palette();
             float t = e.tickCount + pt;
             float sw = e.swell(pt), f = e.fade(pt), r = e.radius();
+            double camD = KDraw.camRel(e, pt).length();
+            f *= (float) Mth.clamp((camD - r * sw * 0.55) / (r * 0.6 + 1), 0.15, 1);       // seen from inside, the shell thins (no white screen)
             if (f > 0) {
                 pose.pushPose();
                 pose.mulPose(Axis.YP.rotationDegrees(t * 6));
@@ -224,6 +227,18 @@ public final class KotmFxRenderers {
             float t = e.tickCount + pt;
             float sz = e.size() * Mth.clamp(t / 4F, 0.2F, 1F) * (1 + 0.06F * (float) Math.sin(t * 0.8));
             Vec3 cam = KDraw.camRel(e, pt);
+            if (!e.block().isAir()) {        // a boulder: the block itself, tumbling, with a faint glow of the palette
+                pose.pushPose();
+                pose.mulPose(Axis.YP.rotationDegrees(t * 9));
+                pose.mulPose(Axis.XP.rotationDegrees(t * 13));
+                float b = e.size() * 2;
+                pose.scale(b, b, b);
+                pose.translate(-0.5, -0.5, -0.5);
+                Minecraft.getInstance().getBlockRenderer().renderSingleBlock(e.block(), pose, buf, light, OverlayTexture.NO_OVERLAY);
+                pose.popPose();
+                KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, e.size() * 2.6, 0, tint(p, 0.25F));
+                return;
+            }
             pose.pushPose();
             pose.mulPose(Axis.YP.rotationDegrees(t * 12));
             pose.mulPose(Axis.XP.rotationDegrees(t * 7));
@@ -269,25 +284,77 @@ public final class KotmFxRenderers {
             if (up <= 0) KDraw.flat(buf.getBuffer(KDraw.glow(RING)), pose.last(), e.radius() * 2.6 * (1.4 - warn * 0.4), t * 0.1, KDraw.col(0xFF5A28, 0.4F + warn * 0.6F));
             pose.popPose();
             if (up <= 0) return;
-            var br = Minecraft.getInstance().getBlockRenderer();
             float h = e.height();
-            int layers = Math.max(2, (int) Math.ceil(h));
+            var sprite = Minecraft.getInstance().getBlockRenderer().getBlockModel(e.block()).getParticleIcon();
+            VertexConsumer vc = buf.getBuffer(RenderType.entityCutoutNoCull(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS));
             long seed = e.getId() * 7919L;
-            for (int i = 0; i < layers; i++) {
-                float k = (float) i / layers;
-                float wdt = e.radius() * 2F * (1F - k * 0.78F);
-                double y = i * (h / layers) - h * (1 - up);
-                if (y + h / layers < -0.2) continue;
+            java.util.Random rnd = new java.util.Random(seed);
+            // a cluster: one great shard and a few smaller leaning round it, each a six-sided tapering point
+            int shards = 1 + (int) Math.min(4, e.radius() * 2);
+            for (int i = 0; i < shards; i++) {
+                double a = rnd.nextDouble() * Math.PI * 2, off = i == 0 ? 0 : e.radius() * (0.6 + rnd.nextDouble() * 0.5);
+                double sh = i == 0 ? h : h * (0.45 + rnd.nextDouble() * 0.35), base = i == 0 ? e.radius() : e.radius() * (0.4 + rnd.nextDouble() * 0.3);
+                float lean = i == 0 ? (float) (rnd.nextGaussian() * 4) : (float) (18 + rnd.nextDouble() * 14);
                 pose.pushPose();
-                double jx = ((seed >> (i % 13)) & 7) / 7.0 - 0.5, jz = ((seed >> ((i + 5) % 13)) & 7) / 7.0 - 0.5;
-                pose.translate(jx * 0.25 * (1 - k), y, jz * 0.25 * (1 - k));
-                pose.mulPose(Axis.YP.rotationDegrees((seed * (i + 3)) % 90));
-                pose.mulPose(Axis.ZP.rotationDegrees((float) (jx * 10)));
-                pose.scale(wdt, h / layers * 1.05F, wdt);
-                pose.translate(-0.5, 0, -0.5);
-                br.renderSingleBlock(e.block(), pose, buf, light, OverlayTexture.NO_OVERLAY);
+                pose.translate(Math.cos(a) * off, -sh * (1 - up), Math.sin(a) * off);
+                pose.mulPose(Axis.YP.rotationDegrees((float) Math.toDegrees(-a) + 90));
+                pose.mulPose(Axis.ZP.rotationDegrees(-lean));
+                shard(vc, pose.last(), sprite, base, sh, rnd.nextFloat() * 60, light);
                 pose.popPose();
             }
+        }
+    }
+
+    /** A six-sided point {@code h} tall from a base of radius {@code r}, the block's sprite on each face, lit by the world. */
+    static void shard(VertexConsumer c, PoseStack.Pose p, net.minecraft.client.renderer.texture.TextureAtlasSprite sp, double r, double h, float turn, int light) {
+        Matrix4f m = p.pose();
+        Matrix3f n = p.normal();
+        int sides = 6;
+        double tipX = r * 0.08, tipZ = -r * 0.05;
+        for (int j = 0; j < sides; j++) {
+            double a0 = Math.toRadians(turn + 360.0 * j / sides), a1 = Math.toRadians(turn + 360.0 * (j + 1) / sides);
+            double x0 = Math.cos(a0) * r, z0 = Math.sin(a0) * r, x1 = Math.cos(a1) * r, z1 = Math.sin(a1) * r;
+            float u0 = sp.getU0(), u1 = sp.getU1(), v0 = sp.getV0(), v1 = sp.getV1(), um = (u0 + u1) / 2;
+            float shade = 0.7F + 0.3F * (float) Math.abs(Math.cos((a0 + a1) / 2));
+            int[] q = {0};
+            double[][] pts = {{x0, 0, z0}, {x1, 0, z1}, {tipX, h, tipZ}, {tipX, h, tipZ}};
+            float[][] uv = {{u0, v1}, {u1, v1}, {um, v0}, {um, v0}};
+            for (int k = 0; k < 4; k++)
+                c.vertex(m, (float) pts[k][0], (float) pts[k][1], (float) pts[k][2]).color(shade, shade, shade, 1F).uv(uv[k][0], uv[k][1])
+                        .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, (float) Math.cos((a0 + a1) / 2), 0.3F, (float) Math.sin((a0 + a1) / 2)).endVertex();
+        }
+    }
+
+    // ---- zone -----------------------------------------------------------------------------------------------------------------------------------
+
+    /** A pool on the ground: its colour's pulse texture, slowly turning, a bright rim, bubbling. */
+    static final class Zone extends Base<com.groid.cinematics.added.kotm.fx.KotmZoneEntity> {
+        Zone(EntityRendererProvider.Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public void render(com.groid.cinematics.added.kotm.fx.KotmZoneEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buf, int light) {
+            float r = e.radius(pt), t = e.tickCount + pt;
+            if (r <= 0.05) return;
+            FxPalette p = e.palette();
+            pose.pushPose();
+            pose.translate(0, 0.03, 0);
+            float a = Mth.clamp((e.life() - t) / 20F, 0, 1);
+            Matrix4f m = pose.last().pose();
+            Matrix3f n = pose.last().normal();
+            VertexConsumer vc = buf.getBuffer(RenderType.entityTranslucent(p.pulse()));
+            int segs = 32;
+            for (int j = 0; j < segs; j++) {
+                double a0 = Math.PI * 2 * j / segs + t * 0.01, a1 = Math.PI * 2 * (j + 1) / segs + t * 0.01;
+                double wob0 = 1 + 0.06 * Math.sin(j * 1.7 + t * 0.2), wob1 = 1 + 0.06 * Math.sin((j + 1) * 1.7 + t * 0.2);
+                KDraw.vt(vc, m, n, 0, 0, 0, 0.5F, 0.5F, 1, 1, 1, 0.85F * a, light);
+                KDraw.vt(vc, m, n, Math.cos(a0) * r * wob0, 0, Math.sin(a0) * r * wob0, 0.5F + 0.5F * (float) Math.cos(a0), 0.5F + 0.5F * (float) Math.sin(a0), 1, 1, 1, 0.85F * a, light);
+                KDraw.vt(vc, m, n, Math.cos(a1) * r * wob1, 0, Math.sin(a1) * r * wob1, 0.5F + 0.5F * (float) Math.cos(a1), 0.5F + 0.5F * (float) Math.sin(a1), 1, 1, 1, 0.85F * a, light);
+                KDraw.vt(vc, m, n, 0, 0, 0, 0.5F, 0.5F, 1, 1, 1, 0.85F * a, light);
+            }
+            KDraw.flat(buf.getBuffer(KDraw.glow(RING)), pose.last(), r * 2.1, t * 0.02, tint(p, 0.45F * a));
+            pose.popPose();
         }
     }
 
@@ -307,15 +374,20 @@ public final class KotmFxRenderers {
             pose.pushPose();
             pose.mulPose(Axis.YP.rotationDegrees(-e.getYRot()));
             pose.mulPose(Axis.ZP.rotationDegrees(e.roll()));
-            double rad = e.span() * 0.5, thick = Math.max(0.6, e.span() * 0.16);
-            int segs = 24;
+            double rad = e.span() * 0.5, thick = Math.max(0.8, e.span() * 0.2);
+            int segs = 28;
             Matrix4f m = pose.last().pose();
             Matrix3f n = pose.last().normal();
             float[] c = tint(p, a), w = KDraw.white(a * 0.85F);
-            for (int pass = 0; pass < 2; pass++) {
-                VertexConsumer vc = buf.getBuffer(KDraw.glow(pass == 0 ? SLASH : p.pulse()));
-                float[] col = pass == 0 ? c : w;
-                double r0 = pass == 0 ? rad - thick : rad - thick * 0.45, r1 = pass == 0 ? rad : rad - thick * 0.15;
+            for (int pass = 0; pass < 5; pass++) {
+                // passes 0-1: the blade (glow, hot core); 2-4: its trail, copies further back and fainter
+                int trail = Math.max(0, pass - 1);
+                VertexConsumer vc = buf.getBuffer(KDraw.glow(pass == 1 ? p.pulse() : SLASH));
+                float fade = trail == 0 ? 1F : 0.5F / trail;
+                float[] col = pass == 1 ? w : new float[]{c[0], c[1], c[2], c[3] * fade};
+                double back = trail * 0.9;
+                double r0 = (pass == 1 ? rad - thick * 0.45 : rad - thick) - back, r1 = (pass == 1 ? rad - thick * 0.15 : rad) - back;
+                if (r0 <= 0.2) continue;
                 for (int i = 0; i < segs; i++) {
                     double a0 = Math.toRadians(-70 + 140.0 * i / segs), a1 = Math.toRadians(-70 + 140.0 * (i + 1) / segs);
                     float u0 = (float) i / segs, u1 = (float) (i + 1) / segs;

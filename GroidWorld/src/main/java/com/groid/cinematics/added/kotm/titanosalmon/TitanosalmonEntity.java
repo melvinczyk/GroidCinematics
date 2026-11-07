@@ -5,6 +5,7 @@ import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.util.Mth;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -91,6 +92,11 @@ public class TitanosalmonEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the tide. Geysers of the deep burst up round the target, a tidal wall rolls out, a whirlpool drags everything in.
+        a.add(Attack.ranged("geysers", 6, 44, 6, 140, 34, t -> move("k_stomp", 30, 12, () -> { for (int i = 0; i < 6; i++) { double an = random.nextDouble() * Math.PI * 2, rr = 2 + random.nextDouble() * 5;
+            KotmFx.pillarOf(this, t.position().add(Math.cos(an) * rr, 0, Math.sin(an) * rr), 7, 1.3F, 8 + i * 4, dmg(24), net.minecraft.world.level.block.Blocks.PRISMARINE.defaultBlockState()); } })));
+        a.add(Attack.ranged("tidal_wall", 4, 36, 5, 150, 30, t -> { play("k_slam", 36); walls(t, 2, 10, 18, 0.8F, 32); }));
+        a.add(Attack.melee("whirlpool_pull", 16, 4, 220, 70, t -> { play("k_spin", 26); spinFor(26); KotmFx.zone(this, position(), 12, 70, 1, 4, palette()); pullIn(18, 60, 34); }));
         a.add(Attack.melee("lash", 8, 4, 40, 22, t -> { faceNow(t); lash(); }));
         a.add(Attack.melee("gust", 10, 3, 60, 20, t -> { faceNow(t); gust(); }));
         a.add(Attack.melee("slam", 10, 2, 120, 57, t -> { faceNow(t); slam(); }));
