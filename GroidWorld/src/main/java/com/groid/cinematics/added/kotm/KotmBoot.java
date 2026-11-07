@@ -56,6 +56,7 @@ public final class KotmBoot {
         JetOxuwarReg.init();
         VissiyahReg.init();
         GumborahReg.init(modBus);
+        com.groid.cinematics.added.kotm.fx.KotmFx.init();
         KotmRegistry.register(modBus);
         CineCommand.branch(KotmBoot::command);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Client.init(modBus));
@@ -137,6 +138,7 @@ public final class KotmBoot {
             JetOxuwarReg.Client.renderers(e);
             VissiyahReg.Client.renderers(e);
             GumborahReg.Client.renderers(e);
+            com.groid.cinematics.added.kotm.client.fx.KotmFxRenderers.register(e);
         }
     }
 }
