@@ -101,6 +101,7 @@ public class NectraEntity extends KotmBeast {
         moves.put("sting", this::sting);
         moves.put("spin", this::spin);
         moves.put("cloud", this::cloud);
+        moves.put("roar", this::roar);
     }
 
     @Override
@@ -141,6 +142,7 @@ public class NectraEntity extends KotmBeast {
             case 100, 200, 320 -> spin();
             case 160, 240, 340 -> sting();
             case 440 -> cloud();
+            case 280 -> roar();
             default -> {}
         }
     }
@@ -153,6 +155,12 @@ public class NectraEntity extends KotmBeast {
             else continue;
             p.hurtMarked = true;
         }
+    }
+
+    /** The rider's roar (the original plays the Dragan's roar for it), given to the AI like the Dragan's. */
+    private void roar() {
+        play("roar", 40);
+        sound(com.groid.cinematics.added.kotm.dragan.DraganReg.ROAR.get(), 3.0F);
     }
 
     private void scratch() {

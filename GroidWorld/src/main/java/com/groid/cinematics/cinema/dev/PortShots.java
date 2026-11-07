@@ -90,7 +90,7 @@ final class PortShots {
     private static final String[][] KOTM = {
             {"groidcinematics:kotm_grugantuar", "execute positioned ~ ~ ~14 run groid kotm summon grugantuar", "kotm_grugantuar", "20", "smash,uppercut,push,sweep,launch,drive,jump,block,beam"},
             {"groidcinematics:kotm_dragan", "execute positioned ~ ~ ~16 run groid kotm summon dragan", "kotm_dragan", "20", "swipe,impale,buzzsaw,whirl,laser,roar,charge"},
-            {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~14 run groid kotm summon nectra", "kotm_nectra", "20", "scratch,sting,spin,cloud"},
+            {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~14 run groid kotm summon nectra", "kotm_nectra", "20", "scratch,sting,spin,cloud,roar"},
             {"groidcinematics:kotm_anglopine", "execute positioned ~ ~ ~16 run groid kotm summon anglopine", "kotm_anglopine", "20", "burst,flurry,roll,roar"},
             {"groidcinematics:kotm_titanosalmon", "execute positioned ~ ~ ~18 run groid kotm summon titanosalmon", "kotm_titanosalmon", "20", "lash,gust,slam"},
             {"groidcinematics:kotm_anguirus", "execute positioned ~ ~ ~14 run groid kotm summon anguirus", "kotm_anguirus", "20", "wake,stomp,bash,pit,pits"},

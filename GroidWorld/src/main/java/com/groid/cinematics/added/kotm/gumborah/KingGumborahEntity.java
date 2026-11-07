@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.protocol.game.ClientboundStopSoundPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -157,7 +158,6 @@ public class KingGumborahEntity extends Monster {
    public static final int ROAR_SOUND = 18;
    public static final int ROAR_FIRST_PEAK = 32;
    public static final int ROAR_SECOND = 83;
-   private boolean rideLanding;
 
    public KingGumborahEntity(EntityType<? extends Monster> var1, Level var2) {
       super(var1, var2);
@@ -516,7 +516,7 @@ public class KingGumborahEntity extends Monster {
       });
       this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<Player>(this, Player.class, false) {
          public boolean canUse() {
-            return KingGumborahEntity.this.awake && !KingGumborahEntity.this.deepSleep && !KingGumborahEntity.this.fleeing() && !false && super.canUse();
+            return KingGumborahEntity.this.awake && !KingGumborahEntity.this.deepSleep && !KingGumborahEntity.this.fleeing() && super.canUse();
          }
       });
       this.goalSelector.addGoal(1, new KingGumborahEntity.ChaseGoal());
@@ -666,7 +666,7 @@ public class KingGumborahEntity extends Monster {
 
          this.hadTarget = var4;
          if (!var4 && !this.isFlying() && this.action() == 0) {
-            if (++this.idleTicks > (var7 ? 600 : 2400) && !this.isSitting() && !this.isVehicle() && (!var7 || false)) {
+            if (++this.idleTicks > (var7 ? 600 : 2400) && !this.isSitting() && !this.isVehicle() && !var7) {
                this.entityData.set(SITTING, 1);
                this.restTicks = 0;
                this.getNavigation().stop();
@@ -702,9 +702,7 @@ public class KingGumborahEntity extends Monster {
             this.magneticAura(var1);
          }
 
-         if (this.isVehicle() && this.getControllingPassenger() != null) {
-            this.riddenServerTick(var1);
-         } else {
+         {
             this.faceTarget(var8, var4);
             if (this.escapeStart >= 0 && this.isFlying()) {
                this.escapeFlight(var1);
@@ -727,7 +725,7 @@ public class KingGumborahEntity extends Monster {
 
    boolean canWander() {
       LivingEntity var1 = this.getTarget();
-      return !this.level().isClientSide && (var1 == null || !var1.isAlive()) && !false && !this.deepSleep && !this.isSitting() && this.knockout <= 0 && !this.fleeing() && !this.isFlying() && !this.landing && this.action() == 0 && !this.isVehicle() && this.tickCount >= this.speedLockUntil;
+      return !this.level().isClientSide && (var1 == null || !var1.isAlive()) && !this.deepSleep && !this.isSitting() && this.knockout <= 0 && !this.fleeing() && !this.isFlying() && !this.landing && this.action() == 0 && !this.isVehicle() && this.tickCount >= this.speedLockUntil;
    }
 
    public boolean fleeing() {
@@ -975,33 +973,6 @@ public class KingGumborahEntity extends Monster {
          }
       }
 
-   }
-
-   static boolean tamer(Entity var0) {
-      var0 = GumRivals.owner(var0);
-      if (var0 instanceof Player) {
-         return true;
-      } else {
-         if (var0 instanceof TamableAnimal) {
-            TamableAnimal var1 = (TamableAnimal)var0;
-            if (var1.getOwnerUUID() != null) {
-               return true;
-            }
-         }
-
-         return false;
-      }
-   }
-
-   static boolean pet(Entity var0) {
-      var0 = GumRivals.owner(var0);
-      if (var0 instanceof TamableAnimal var1) {
-         if (var1.getOwnerUUID() != null) {
-            return true;
-         }
-      }
-
-      return false;
    }
 
    private boolean protectsFrom(DamageSource var1) {
@@ -1884,12 +1855,8 @@ public class KingGumborahEntity extends Monster {
                }
             }
          } else if (var1.equals("knockout")) {
-            if (false) {
-               return "is already tamed";
-            } else {
-               this.knockOut();
-               return null;
-            }
+            this.knockOut();
+            return null;
          } else if (var1.equals("wake") && this.knockout > 0) {
             this.endKnockout(false);
             return null;
@@ -2217,151 +2184,8 @@ public class KingGumborahEntity extends Monster {
 
    }
 
-   public void rideLand() {
-      this.rideLanding = true;
-   }
-
-   private void riddenServerTick(ServerLevel var1) {
-      this.setTarget((LivingEntity)null);
-      this.getNavigation().stop();
-      this.idleTicks = 0;
-      if (this.isSitting()) {
-         this.entityData.set(SITTING, 0);
-      }
-
-      if (!this.isFlying()) {
-         this.rideLanding = false;
-         this.setNoGravity(false);
-      } else {
-         this.setNoGravity(true);
-         if (this.tickCount % 20 == 0 && this.random.nextFloat() < 0.6F) {
-            this.play("wing_flap", 6.0F);
-         }
-
-         int var2 = var1.getHeight(Types.MOTION_BLOCKING, Mth.floor(this.getX()), Mth.floor(this.getZ()));
-         if (this.action() != 9 && (this.onGround() || this.rideLanding && this.getY() - (double)var2 < 1.2D)) {
-            this.setFlying(false);
-            this.rideLanding = false;
-            this.landing = false;
-            this.nextFlightAt = this.tickCount + 200;
-            this.startAction(10);
-            this.play("land", 10.0F);
-            this.dustRing(7.0D, 1.8D);
-            this.landingShock(var1);
-         }
-      }
-
-   }
-
-   public LivingEntity getControllingPassenger() {
-      Entity var2 = this.getFirstPassenger();
-      if (var2 instanceof Player var1) {
-         if (false) {
-            return var1;
-         }
-      }
-
-      return super.getControllingPassenger();
-   }
-
    protected boolean canAddPassenger(Entity var1) {
-      return this.getPassengers().isEmpty() && var1 instanceof Player && false;
-   }
-
-   protected void tickRidden(Player var1, Vec3 var2) {
-      super.tickRidden(var1, var2);
-      float var3 = var1.getYRot();
-      float var4 = Mth.approachDegrees(this.getYRot(), var3, this.modelLocked() ? 2.5F : 8.0F);
-      this.setYRot(var4);
-      this.yRotO = var4;
-      this.setXRot(0.0F);
-      this.yBodyRot = var4;
-      this.yHeadRot = var4;
-   }
-
-   protected Vec3 getRiddenInput(Player var1, Vec3 var2) {
-      if (this.modelLocked() && !this.isFlying()) {
-         return Vec3.ZERO;
-      } else {
-         float var3 = var1.zza;
-         if (var3 < 0.0F) {
-            var3 *= 0.4F;
-         }
-
-         return new Vec3((double)(var1.xxa * 0.4F), 0.0D, (double)var3);
-      }
-   }
-
-   protected float getRiddenSpeed(Player var1) {
-      return (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED) * (this.isFlying() ? 1.7F : 1.0F);
-   }
-
-   public void travel(Vec3 var1) {
-      if (this.isFlying() && this.isVehicle()) {
-         LivingEntity var3 = this.getControllingPassenger();
-         if (var3 instanceof Player) {
-            Player var2 = (Player)var3;
-            if (this.isControlledByLocalInstance()) {
-               double var15 = Math.toRadians((double)this.getYRot());
-               Vec3 var5 = new Vec3(-Math.sin(var15), 0.0D, Math.cos(var15));
-               Vec3 var6 = new Vec3(Math.cos(var15), 0.0D, Math.sin(var15));
-               Vec3 var7 = this.getRiddenInput(var2, var1);
-               double var8 = (double)this.getRiddenSpeed(var2) * 2.2D;
-               Vec3 var10 = var5.scale(var7.z * var8).add(var6.scale(var7.x * var8));
-               double var11 = 0.0D;
-               if (this.action() == 9) {
-                  var11 = 0.42D;
-               } else if (this.rideUp()) {
-                  var11 = 0.35D;
-               } else if (this.rideDown()) {
-                  var11 = -0.45D;
-               } else {
-                  var11 = Math.sin((double)this.tickCount * 0.21D) * 0.03D;
-               }
-
-               Vec3 var13 = this.getDeltaMovement();
-               Vec3 var14 = new Vec3(Mth.lerp(0.15D, var13.x, var10.x), Mth.lerp(0.2D, var13.y, var11), Mth.lerp(0.15D, var13.z, var10.z));
-               this.setDeltaMovement(var14);
-               this.move(MoverType.SELF, var14);
-               this.calculateEntityAnimation(false);
-               return;
-            }
-         }
-      }
-
-      super.travel(var1);
-   }
-
-   private boolean rideUp() {
-      try {
-         return FMLEnvironment.dist.isClient() && false;
-      } catch (Throwable var2) {
-         return false;
-      }
-   }
-
-   private boolean rideDown() {
-      try {
-         return FMLEnvironment.dist.isClient() && (false);
-      } catch (Throwable var2) {
-         return false;
-      }
-   }
-
-   protected void positionRider(Entity var1, Entity.MoveFunction var2) {
-      if (this.hasPassenger(var1)) {
-         try {
-            Vec3 var3 = this.boneWorld(this.serverPose(), "chest");
-            var2.accept(var1, var3.x, var3.y + 0.4D + var1.getMyRidingOffset(), var3.z);
-         } catch (RuntimeException var4) {
-            super.positionRider(var1, var2);
-         }
-      }
-
-   }
-
-   public double getPassengersRidingOffset() {
-      return (double)this.getBbHeight() * 0.55D;
+      return false;   // GROID: never ridden
    }
 
    private final class ChaseGoal extends Goal {
