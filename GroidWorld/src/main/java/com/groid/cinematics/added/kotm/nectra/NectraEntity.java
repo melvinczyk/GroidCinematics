@@ -6,6 +6,7 @@ import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.util.Mth;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -112,6 +113,10 @@ public class NectraEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the hive queen. Her guard swarms out, honey pools rain down and stick, stingers fall from the sky.
+        a.add(Attack.ranged("royal_swarm", 0, 40, 4, 300, 30, t -> { play("k_rise", 30); after(10, () -> swarm(t, 5)); }));
+        a.add(Attack.ranged("honey_pools", 6, 50, 5, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 4; i++) after(10 + i * 8, () -> { var o = KotmFx.orb(this, ahead(1, 2.5, 0), Vec3.ZERO, 1.0F, dmg(12), 3, palette()); lobOrb(o, t, 8); o.pool(1); }); }));
+        a.add(Attack.ranged("stinger_rain", 6, 50, 5, 150, 40, t -> { play("k_rise", 40); skyRain(t, 12, 7, 30, 0.6F, 12, 2.5F, null, -1); }));
         a.add(Attack.melee("scratch", 8, 4, 40, 31, t -> { faceNow(t); scratch(); }));
         a.add(Attack.melee("sting", 7, 4, 40, 25, t -> { faceNow(t); sting(); }));
         a.add(Attack.melee("spin", 7, 3, 60, 16, t -> spin()));

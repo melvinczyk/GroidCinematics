@@ -18,6 +18,10 @@ import net.minecraft.world.phys.Vec3;
  * Synced: A = size (radius, blocks).
  */
 public class KotmOrbEntity extends KotmFxEntity {
+    private static final net.minecraft.network.syncher.EntityDataAccessor<net.minecraft.world.level.block.state.BlockState> BLOCK =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(KotmOrbEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BLOCK_STATE);
+    /** A pool left where it goes off (gum, honey, sculk, lava), or -1. */
+    public int zone = -1;
     private float damage, blastRadius;
     public double gravity;
     public double homing;
@@ -25,6 +29,28 @@ public class KotmOrbEntity extends KotmFxEntity {
 
     public KotmOrbEntity(EntityType<?> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(BLOCK, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+    }
+
+    /** Drawn as this block, tumbling, {@code size} wide: a boulder torn from the ground. */
+    public KotmOrbEntity boulder(net.minecraft.world.level.block.state.BlockState s) {
+        entityData.set(BLOCK, s);
+        return this;
+    }
+
+    public net.minecraft.world.level.block.state.BlockState block() {
+        return entityData.get(BLOCK);
+    }
+
+    /** Leaves a pool of this kind where it goes off (KotmZoneEntity kinds). */
+    public KotmOrbEntity pool(int kind) {
+        this.zone = kind;
+        return this;
     }
 
     void set(float size, float damage, float blastRadius) {
@@ -88,6 +114,9 @@ public class KotmOrbEntity extends KotmFxEntity {
             return;
         }
         KotmFx.blast(owner, position(), blastRadius, damage, nuke, palette());
+        if (zone >= 0) KotmFx.zone(owner, position(), Math.max(2.5, blastRadius * 0.9), 120, zone, damage * 0.08F, palette());
+        if (!block().isAir()) for (int i = 0; i < 8; i++)
+            KotmFx.debris((net.minecraft.server.level.ServerLevel) level(), position().add(0, 0.5, 0), block(), new Vec3(random.nextGaussian() * 0.3, 0.4 + random.nextDouble() * 0.5, random.nextGaussian() * 0.3));
         if (blastRadius >= 4) KotmFx.wave(owner, position(), blastRadius * 2.2, 0.9, 1.8, damage * 0.35F, palette());
         discard();
     }

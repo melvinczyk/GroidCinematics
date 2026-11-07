@@ -5,6 +5,7 @@ import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.util.Mth;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -80,6 +81,16 @@ public class LucimusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the heavens. A constellation of beams falls in a ring and then the middle, a halo of light runs out, meteors fall burning.
+        a.add(Attack.ranged("constellation", 6, 64, 6, 200, 70, t -> {
+            play("k_rise", 70);
+            root(60);
+            Vec3 c = t.position();
+            for (int i = 0; i < 6; i++) { double an = Math.PI * 2 * i / 6; after(i * 4, () -> KotmFx.skyBeam(this, c.add(Math.cos(an) * 6, 0, Math.sin(an) * 6), 30, 16, 40, 1.2F, dmg(44), palette())); }
+            after(28, () -> skyBeams(t, 1, 0, 0, 2.4F, 70, 46));
+        }));
+        a.add(Attack.melee("halo", 20, 5, 140, 40, t -> { play("k_cast", 40); after(14, () -> { KotmFx.wave(this, position(), 30, 1.2, 4, dmg(30), palette()); slashRing(12, 3, 10, 22); }); }));
+        a.add(Attack.ranged("meteor_shower", 8, 64, 5, 200, 50, t -> { play("k_rise", 50); skyRain(t, 9, 9, 40, 1.4F, 26, 4.5F, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState(), 3); }));
         a.add(Attack.melee("bite", 9, 4, 40, 45, t -> { faceNow(t); bite(); }));
         a.add(Attack.melee("shove", 9, 2, 140, 80, t -> { faceNow(t); shove(); }));
         a.add(Attack.melee("burst", 10, 3, 80, 45, t -> burst()));

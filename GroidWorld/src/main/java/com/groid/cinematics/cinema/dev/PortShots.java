@@ -112,20 +112,20 @@ final class PortShots {
      * plays out, mobGriefing on (the ground thrown up is part of it), chat off. Set {@code -Dkotm.only=grumpzilla,vissiyah} to film a few.
      */
     private static final String[][] KOTMFX = {
-            {"groidcinematics:kotm_grumpzilla", "execute positioned ~ ~ ~30 run groid kotm summon grumpzilla", "fx_grumpzilla", "20", "claw,tail_sweep,slam,stomp,atomic_breath,spike_line,echo_orbs,crushing_leap,roar,cataclysm"},
-            {"groidcinematics:kotm_vissiyah", "execute positioned ~ ~ ~32 run groid kotm summon vissiyah", "fx_vissiyah", "20", "sweep,slam,quake,titan_slam,tail_whip,eruption,atomic_breath,sky_blasts,firestorm,meteor_leap,roar,inferno"},
-            {"groidcinematics:kotm_grugantuar", "execute positioned ~ ~ ~18 run groid kotm summon grugantuar", "fx_grugantuar", "20", "smash,uppercut,push,launch,ground_pound,shock_stomp,piston_lunge,eye_beam,rail_cannon,missile_volley,rocket_leap,overload"},
-            {"groidcinematics:kotm_jet_oxuwar", "execute positioned ~ ~ ~18 run groid kotm summon jet_oxuwar", "fx_jet_oxuwar", "20", "punch,kick,flurry,launch,jet_slam,copper_quake,dash_strike,thruster_beam,rocket_leap,flak_barrage,core_overload"},
-            {"groidcinematics:kotm_kinghog", "execute positioned ~ ~ ~22 run groid kotm summon kinghog", "fx_kinghog", "20", "swing,punch,fling,ferral,ground_pound,magma_fists,eruption_line,charge_lunge,leap,fireball_barrage,roar,inferno"},
-            {"groidcinematics:kotm_dragan", "execute positioned ~ ~ ~20 run groid kotm summon dragan", "fx_dragan", "20", "swipe,impale,buzzsaw,whirl,saber_crescents,blade_storm,impale_lunge,pink_beam,laser,dive_bomb,homing_orbs,charge,pink_nova"},
-            {"groidcinematics:kotm_anglopine", "execute positioned ~ ~ ~18 run groid kotm summon anglopine", "fx_anglopine", "20", "burst,flurry,quill_slam,quill_spin,claw,spike_field,roll,leap,quill_volley,earthshatter"},
-            {"groidcinematics:kotm_titanosalmon", "execute positioned ~ ~ ~20 run groid kotm summon titanosalmon", "fx_titanosalmon", "20", "lash,gust,slam,tidal_slam,jaw_swipe,breach_stomp,whirlpool,hydro_beam,bubble_barrage,tsunami"},
-            {"groidcinematics:kotm_nostarion", "execute positioned ~ ~ ~20 run groid kotm summon nostarion", "fx_nostarion", "20", "gore,punch,rearing_stomp,antler_charge,mana_beam,blossom_rain,leap,bellow,bloom_nova"},
-            {"groidcinematics:kotm_anguirus", "execute positioned ~ ~ ~16 run groid kotm summon anguirus", "fx_anguirus", "20", "stomp,bash,pits,shell_spin,crystal_spikes,rolling_charge,body_slam,crystal_volley,crystal_nova"},
-            {"groidcinematics:kotm_fish_nectra", "execute positioned ~ ~ ~16 run groid kotm summon fish_nectra", "fx_fish_nectra", "20", "hex,sting,double,wing_gale,rays,mana_beam,dive,homing_stingers,royal_nova"},
-            {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~16 run groid kotm summon nectra", "fx_nectra", "20", "scratch,sting,spin,wing_gale,cloud,honey_beam,dive,homing_stingers,roar,royal_nova"},
-            {"groidcinematics:kotm_lucimus", "execute positioned ~ ~ ~24 run groid kotm summon lucimus", "fx_lucimus", "20", "bite,shove,burst,wing_crescents,stars,holy_beam,dive,starfall,supernova"},
-            {"groidcinematics:kotm_king_gumborah", "execute positioned ~ ~ ~34 run groid kotm summon king_gumborah", "fx_king_gumborah", "200", ""},
+            {"groidcinematics:kotm_grugantuar", "execute positioned ~ ~ ~18 run groid kotm summon grugantuar", "fx_grugantuar", "20", "rail_lasers,rail_mortar,boulder_hurl,reactor_burst"},
+            {"groidcinematics:kotm_grumpzilla", "execute positioned ~ ~ ~30 run groid kotm summon grumpzilla", "fx_grumpzilla", "20", "sculk_tendrils,sonic_roar,sculk_pools,boulder_hurl"},
+            {"groidcinematics:kotm_vissiyah", "execute positioned ~ ~ ~32 run groid kotm summon vissiyah", "fx_vissiyah", "20", "sky_fire,lava_spit,flame_walls"},
+            {"groidcinematics:kotm_jet_oxuwar", "execute positioned ~ ~ ~18 run groid kotm summon jet_oxuwar", "fx_jet_oxuwar", "20", "rocket_fists,air_raid,afterburner"},
+            {"groidcinematics:kotm_kinghog", "execute positioned ~ ~ ~22 run groid kotm summon kinghog", "fx_kinghog", "20", "boulder_hurl,chest_beat,magma_eruption"},
+            {"groidcinematics:kotm_dragan", "execute positioned ~ ~ ~20 run groid kotm summon dragan", "fx_dragan", "20", "saber_boomerang,laser_grid,pink_sky"},
+            {"groidcinematics:kotm_anglopine", "execute positioned ~ ~ ~18 run groid kotm summon anglopine", "fx_anglopine", "20", "lure_flash,quill_rain,burrowing_spikes"},
+            {"groidcinematics:kotm_titanosalmon", "execute positioned ~ ~ ~20 run groid kotm summon titanosalmon", "fx_titanosalmon", "20", "geysers,tidal_wall,whirlpool_pull"},
+            {"groidcinematics:kotm_nostarion", "execute positioned ~ ~ ~20 run groid kotm summon nostarion", "fx_nostarion", "20", "cherry_grove,petal_storm,mana_fall"},
+            {"groidcinematics:kotm_anguirus", "execute positioned ~ ~ ~16 run groid kotm summon anguirus", "fx_anguirus", "20", "crystal_rain,shell_bowling,amethyst_prison"},
+            {"groidcinematics:kotm_fish_nectra", "execute positioned ~ ~ ~16 run groid kotm summon fish_nectra", "fx_fish_nectra", "20", "royal_swarm,mana_pools,stinger_rain"},
+            {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~16 run groid kotm summon nectra", "fx_nectra", "20", "royal_swarm,honey_pools,stinger_rain"},
+            {"groidcinematics:kotm_lucimus", "execute positioned ~ ~ ~24 run groid kotm summon lucimus", "fx_lucimus", "20", "constellation,halo,meteor_shower"},
+            {"groidcinematics:kotm_king_gumborah", "execute positioned ~ ~ ~34 run groid kotm summon king_gumborah", "fx_king_gumborah", "60", "gum_beams,gum_beams,gum_bombs,gum_rain"},
     };
 
     private static String[][] kotmfx() {
@@ -149,7 +149,7 @@ final class PortShots {
                     String n = "kfx_" + b[2].substring(3) + "_" + move + "_" + f;
                     AutoShot.step((mc, p) -> { AutoShot.grab(mc, n + ".png"); return true; });
                 }
-                AutoShot.wait(move.contains("breath") || move.equals("cataclysm") ? 90 : 30);
+                AutoShot.wait(move.contains("breath") || move.contains("beam") || move.contains("laser") || move.equals("cataclysm") ? 90 : 40);
                 AutoShot.step((mc, p) -> { AutoShot.cmd(p, "effect give @s instant_health 1 10 true"); hp(p, b[0], "3s"); return true; });
             }
             return;

@@ -81,6 +81,21 @@ public class DraganEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the saber dragon. Its sabers flung out and back, a fan of beams that grids the ground, and pink beams called down from the sky.
+        a.add(Attack.ranged("saber_boomerang", 6, 40, 6, 120, 40, t -> {
+            play("k_swipe", 24);
+            after(8, () -> slashFan(t, 2, 16, 4, 10, 26));
+            after(30, () -> { LivingEntity tt = getTarget(); if (tt != null) { Vec3 back = tt.position().add(tt.position().subtract(position()).normalize().scale(4)).add(0, 3, 0);
+                float yaw = (float) (Mth.atan2(getZ() - back.z, getX() - back.x) * Mth.RAD_TO_DEG) - 90F;
+                KotmFx.slash(this, back, yaw, 10, 70, 1.4F, 40, dmg(24), palette()); KotmFx.slash(this, back, yaw, 10, -70, 1.4F, 40, dmg(24), palette()); } });
+        }));
+        a.add(Attack.ranged("laser_grid", 6, 50, 5, 180, 46, t -> {
+            faceNow(t);
+            play("k_breath", 60);
+            root(46);
+            after(10, () -> { for (int i = -2; i <= 2; i++) KotmFx.beam(this, 2.0, 6.0, 4, 34, 0.55F, 50, dmg(30), 0.4F, palette()).fixed(ahead(2, 6, 0), getYRot() + i * 16, 22); });
+        }));
+        a.add(Attack.ranged("pink_sky", 8, 60, 4, 200, 50, t -> { play("k_rise", 50); skyBeams(t, 5, 7, 7, 1.3F, 48, 36); }));
         a.add(Attack.melee("swipe", 8, 4, 40, 34, t -> { faceNow(t); swipe(); }));
         a.add(Attack.melee("impale", 8, 3, 50, 30, t -> { faceNow(t); impale(); }));
         a.add(Attack.melee("buzzsaw", 8, 2, 100, 45, t -> { faceNow(t); buzzsaw(); }));

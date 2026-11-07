@@ -93,6 +93,10 @@ public class NostarionEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the cherry grove. Cherry trunks erupt round the target, petals storm out in rings, mana falls from the sky.
+        a.add(Attack.ranged("cherry_grove", 6, 44, 6, 140, 30, t -> move("k_stomp", 30, 12, () -> spikeCageOf(t, 7, 3.5F, 7, 26, net.minecraft.world.level.block.Blocks.CHERRY_LOG.defaultBlockState()))));
+        a.add(Attack.melee("petal_storm", 14, 5, 130, 40, t -> { play("k_cast", 40); for (int i = 0; i < 3; i++) after(8 + i * 8, () -> { setYRot(getYRot() + 20); slashRing(10, 2, 8, 20); }); }));
+        a.add(Attack.ranged("mana_fall", 8, 60, 5, 180, 50, t -> { play("k_cast", 50); skyBeams(t, 4, 5, 8, 1.2F, 46, 34); }));
         a.add(Attack.melee("gore", 8, 4, 40, 20, t -> { faceNow(t); gore(); }));
         a.add(Attack.melee("punch", 8, 3, 40, 20, t -> { faceNow(t); punch(); }));
         a.add(Attack.melee("rearing_stomp", 12, 5, 80, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 18, 1.0, 2.4, dmg(24), palette()); spikeStar(5, 4, 2.4, 5, 22); })));

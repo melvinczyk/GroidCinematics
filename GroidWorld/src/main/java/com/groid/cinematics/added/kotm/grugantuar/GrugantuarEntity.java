@@ -5,6 +5,7 @@ import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.util.Mth;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -65,6 +66,29 @@ public class GrugantuarEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the guns on its back. The rails swing over its shoulders and fire twin green beams; tilted up, they shell the target;
+        // it tears up the ground and hurls it; its reactor bursts, leaving the ground poisoned round it.
+        a.add(Attack.ranged("rail_lasers", 6, 60, 7, 200, 80, t -> {
+            faceNow(t);
+            play("k_rails", 80);
+            root(80);
+            after(12, () -> {
+                KotmFx.beam(this, 1.7, 5.6, 6, 66, 0.9F, 60, dmg(45), 1.8F, palette()).side(1.3);
+                KotmFx.beam(this, 1.7, 5.6, 6, 66, 0.9F, 60, dmg(45), 1.8F, palette()).side(-1.3);
+            });
+            for (int i = 12; i < 78; i += 2) after(i, () -> { LivingEntity tt = getTarget(); if (tt != null) faceSlow(tt, 2.2F); });
+        }));
+        a.add(Attack.ranged("rail_mortar", 8, 56, 5, 160, 48, t -> {
+            play("k_mortar", 48);
+            root(48);
+            for (int i = 0; i < 8; i++) { int k = i; after(10 + i * 4, () -> lob(t, ahead(-1.5, 9, k % 2 == 0 ? 1.3 : -1.3), 1, 9, 0.9F, 20, 3.5F)); }
+        }));
+        a.add(Attack.ranged("boulder_hurl", 6, 44, 4, 140, 38, t -> { faceNow(t); play("k_throw", 38); root(30); boulderAt(t, 22, 7, 1.6F, 34, 5, KotmFx.ground(level(), position())); }));
+        a.add(Attack.melee("reactor_burst", 12, 3, 220, 50, t -> {
+            play("k_cast", 50);
+            root(50);
+            after(20, () -> { KotmFx.zone(this, position(), 10, 200, 1, 8, palette()); for (int i = 0; i < 3; i++) { int k = i; after(k * 8, () -> KotmFx.wave(this, position(), 14 + k * 6, 1.0, 2.4, dmg(20), palette())); } });
+        }));
         a.add(Attack.melee("smash", 7, 4, 40, 16, t -> { faceNow(t); smash(); }));
         a.add(Attack.melee("uppercut", 7, 3, 60, 36, t -> { faceNow(t); uppercut(); }));
         a.add(Attack.melee("push", 7, 2, 70, 31, t -> { faceNow(t); push(); }));

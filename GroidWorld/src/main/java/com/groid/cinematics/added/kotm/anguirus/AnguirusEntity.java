@@ -5,6 +5,8 @@ import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -84,6 +86,10 @@ public class AnguirusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the amethyst shell. Crystals rain from the sky, it bowls itself at the target three times, an amethyst prison closes round the target.
+        a.add(Attack.ranged("crystal_rain", 6, 50, 6, 160, 40, t -> { play("k_cast", 40); skyRain(t, 10, 7, 36, 0.8F, 18, 3, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState(), -1); }));
+        a.add(Attack.ranged("shell_bowling", 4, 30, 5, 150, 50, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 15, () -> { LivingEntity tt = getTarget(); if (tt != null) lungeAt(tt, 4, 2.6, 4, 26); }); }));
+        a.add(Attack.ranged("amethyst_prison", 4, 40, 5, 170, 30, t -> move("k_stomp", 30, 12, () -> spikeCageOf(t, 8, 3.2F, 6, 24, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()))));
         a.add(Attack.melee("stomp", 6, 4, 40, 16, t -> { faceNow(t); stomp(); }));
         a.add(Attack.melee("bash", 7, 3, 60, 30, t -> { faceNow(t); bash(); }));
         a.add(Attack.ranged("pits", 4, 30, 2, 160, 30, t -> pits()));

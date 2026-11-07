@@ -5,6 +5,7 @@ import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.util.Mth;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -62,6 +63,10 @@ public class FishNectraEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // signature: the hive queen. Her guard swarms out, mana pools rain down and stick, stingers fall from the sky.
+        a.add(Attack.ranged("royal_swarm", 0, 40, 4, 300, 30, t -> { play("k_rise", 30); after(10, () -> swarm(t, 5)); }));
+        a.add(Attack.ranged("mana_pools", 6, 50, 5, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 4; i++) after(10 + i * 8, () -> { var o = KotmFx.orb(this, ahead(1, 2.5, 0), Vec3.ZERO, 1.0F, dmg(12), 3, palette()); lobOrb(o, t, 8); o.pool(1); }); }));
+        a.add(Attack.ranged("stinger_rain", 6, 50, 5, 150, 40, t -> { play("k_rise", 40); skyRain(t, 12, 7, 30, 0.6F, 12, 2.5F, null, -1); }));
         a.add(Attack.melee("hex", 8, 3, 70, 31, t -> { faceNow(t); hex(); }));
         a.add(Attack.melee("sting", 7, 4, 40, 25, t -> { faceNow(t); sting(); }));
         a.add(Attack.melee("double", 7, 3, 50, 16, t -> { faceNow(t); doubleHit(); }));

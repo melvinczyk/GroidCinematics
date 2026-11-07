@@ -22,7 +22,8 @@ import net.minecraft.world.phys.Vec3;
  * Synced: A = length now, B = width, C = yaw, D = pitch.
  */
 public class KotmBeamEntity extends KotmFxEntity {
-    private double forward, up;
+    private double forward, up, side;
+    private boolean fixed, steer = true;
     private int charge;
     private float range, dps, turn;
 
@@ -94,7 +95,26 @@ public class KotmBeamEntity extends KotmFxEntity {
 
     private Vec3 mouth() {
         float br = owner.yBodyRot * Mth.DEG_TO_RAD;
-        return owner.position().add(-Mth.sin(br) * forward, up, Mth.cos(br) * forward);
+        double sx = -Mth.sin(br), sz = Mth.cos(br);
+        return owner.position().add(sx * forward - sz * side, up, sz * forward + sx * side);
+    }
+
+    /** From a point {@code side} blocks to the owner's right (one of several heads or guns); such a beam does not turn the owner. */
+    public KotmBeamEntity side(double side) {
+        this.side = side;
+        this.steer = false;
+        place();
+        return this;
+    }
+
+    /** Fixed where it is, aimed along {@code yaw}/{@code pitch}, never turning (a beam from the sky, a gun's line). */
+    public KotmBeamEntity fixed(Vec3 from, float yaw, float pitch) {
+        this.fixed = true;
+        this.steer = false;
+        setPos(from);
+        entityData.set(C, yaw);
+        entityData.set(D, pitch);
+        return this;
     }
 
     public Vec3 dir() {
@@ -107,10 +127,10 @@ public class KotmBeamEntity extends KotmFxEntity {
             discard();
             return;
         }
-        setPos(mouth());
+        if (!fixed) setPos(mouth());
         // turn after the target
         LivingEntity t = owner instanceof Mob m ? m.getTarget() : null;
-        if (t != null) {
+        if (t != null && !fixed) {
             Vec3 to = t.getBoundingBox().getCenter().subtract(position());
             float wantYaw = (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90F;
             float wantPitch = (float) -(Mth.atan2(to.y, to.horizontalDistance()) * Mth.RAD_TO_DEG);
@@ -118,13 +138,15 @@ public class KotmBeamEntity extends KotmFxEntity {
             entityData.set(C, yaw() + Mth.clamp(Mth.wrapDegrees(wantYaw - yaw()), -k, k));
             entityData.set(D, Mth.clamp(pitch() + Mth.clamp(wantPitch - pitch(), -k, k), -70F, 80F));
         }
-        owner.setYRot(yaw());
-        owner.setYHeadRot(yaw());
-        owner.yBodyRot = Mth.approachDegrees(owner.yBodyRot, yaw(), 6F);
-        if (owner instanceof Mob m) m.getNavigation().stop();
+        if (steer) {
+            owner.setYRot(yaw());
+            owner.setYHeadRot(yaw());
+            owner.yBodyRot = Mth.approachDegrees(owner.yBodyRot, yaw(), 6F);
+            if (owner instanceof Mob m) m.getNavigation().stop();
+        }
         Vec3 from = position(), d = dir();
         Vec3 to = from.add(d.scale(range));
-        BlockHitResult hit = level().clip(new ClipContext(from.add(d.scale(2)), to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        BlockHitResult hit = level().clip(new ClipContext(from.add(d.scale(fixed ? 0.5 : 2)), to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         double len = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation().distanceTo(from) : range;
         entityData.set(A, (float) len);
         if (!burning()) {

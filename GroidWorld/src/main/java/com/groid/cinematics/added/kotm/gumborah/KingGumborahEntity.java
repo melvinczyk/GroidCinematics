@@ -109,6 +109,9 @@ public class KingGumborahEntity extends Monster {
    private static final EntityDataAccessor<Integer> BEAM_TARGET = SynchedEntityData.defineId(KingGumborahEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> SITTING = SynchedEntityData.defineId(KingGumborahEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> AURA = SynchedEntityData.defineId(KingGumborahEntity.class, EntityDataSerializers.INT);
+   /** GROID: 1 while its beams are gum (pink, sticking, leaving pools), drawn so by its renderer. */
+   private static final EntityDataAccessor<Integer> GUM = SynchedEntityData.defineId(KingGumborahEntity.class, EntityDataSerializers.INT);
+   private int gumBeamReady, gumBombReady, gumRainReady;
    private static final Map<String, BakedModel.Anim> MASKED = new HashMap();
    private int actionStart;
    private int seenSerial = -1;
@@ -186,6 +189,61 @@ public class KingGumborahEntity extends Monster {
       this.entityData.define(BEAM_TARGET, -1);
       this.entityData.define(SITTING, 0);
       this.entityData.define(AURA, 0);
+      this.entityData.define(GUM, 0);
+   }
+
+   /** GROID: whether its beams are gum now. */
+   public boolean gum() {
+      return this.entityData.get(GUM) == 1;
+   }
+
+   /** GROID: a gum bomb from one head's mouth, lobbed onto the target: it goes off pink and leaves a pool that sticks (KotmZoneEntity kind 0). */
+   private void gumBomb(int head, LivingEntity t, float spread) {
+      if (t == null || !t.isAlive()) return;
+      Vec3 from = this.mouthWorld(this.serverPose(), head);
+      Vec3 aim = t.position().add((this.random.nextDouble() - 0.5D) * spread, 0.0D, (this.random.nextDouble() - 0.5D) * spread);
+      Vec3 d = aim.subtract(from);
+      double flight = Mth.clamp(d.horizontalDistance() / 1.0D, 16.0D, 40.0D), g = 0.05D;
+      Vec3 v = new Vec3(d.x / flight, (d.y + 0.5D * g * flight * flight) / flight, d.z / flight);
+      float dmg = (float) this.getAttributeValue(attr("generic.attack_damage")) * 0.9F;
+      com.groid.cinematics.added.kotm.fx.KotmFx.orb(this, from, v, 1.5F, dmg, 4.5F, com.groid.cinematics.added.kotm.fx.FxPalette.PINK).falling(g).pool(0);
+      this.vanilla("entity.slime.squish", 4.0F, 0.5F);
+   }
+
+   /**
+    * GROID: the gum moves, tried before its own: gum beams (its three-headed beam, but gum), gum bombs from each mouth, and gum rained down while it
+    * flies. Returns true when one began.
+    */
+   private boolean tryGum(LivingEntity t, double dist, boolean sees) {
+      if (this.isFlying()) {
+         if (this.tickCount >= this.gumRainReady && dist < 30.0D && this.random.nextFloat() < 0.04F) {
+            this.gumRainReady = this.tickCount + 240;
+            for (int i = 0; i < 9; i++) {
+               int h = i % 3;
+               this.at(4 + i * 5, () -> this.gumBomb(h, t, 10.0F));
+            }
+            return true;
+         }
+         return false;
+      }
+      if (sees && dist > 8.0D && dist < 44.0D && this.tickCount >= this.gumBeamReady && this.ready(8) && this.random.nextFloat() < 0.25F) {
+         if (!this.beam(8, t)) return false;
+         this.gumBeamReady = this.tickCount + 420;
+         this.entityData.set(GUM, 1);
+         return true;
+      }
+      if (dist > 6.0D && dist < 40.0D && this.tickCount >= this.gumBombReady && this.ready(1) && this.random.nextFloat() < 0.2F) {
+         this.gumBombReady = this.tickCount + 260;
+         this.startAction(1);
+         this.vanilla("entity.ravager.roar", 6.0F, 0.6F);
+         for (int i = 0; i < 6; i++) {
+            int h = i % 3;
+            this.at(14 + i * 6, () -> this.gumBomb(h, t, 7.0F));
+         }
+         this.cast(1, 200, 60);
+         return true;
+      }
+      return false;
    }
 
    public int action() {
@@ -1151,6 +1209,7 @@ public class KingGumborahEntity extends Monster {
    }
 
    private void trySkills(LivingEntity var1) {
+      if (!this.busy() && this.offGcd() && this.tryGum(var1, Math.sqrt(this.horizDistSqr(var1)), this.hasLineOfSight(var1))) return;
       if (!this.busy() && this.offGcd()) {
          double var2 = Math.sqrt(this.horizDistSqr(var1));
          double var4 = var1.getY() - this.getY();
@@ -1508,6 +1567,7 @@ public class KingGumborahEntity extends Monster {
 
    private void beamTick(ServerLevel var1) {
       int[] var2 = this.beamHeads();
+      if (var2.length == 0 && this.gum()) this.entityData.set(GUM, 0);
       if (var2.length != 0 && this.actionAnim(model()) != null) {
          int var3 = (int)this.actionTime(0.0F) - this.beamOffset();
          int var4 = this.action();
@@ -1536,6 +1596,7 @@ public class KingGumborahEntity extends Monster {
                Vec3 var15 = this.mouthWorld(var32, var14);
                Vec3 var16 = this.beamEnd(var15, var14);
                // GROID: where a head's beam strikes the ground, the KOTM kit's blast and the ground blown out (added/kotm/fx)
+               if (this.gum() && var3 % 10 == 0) com.groid.cinematics.added.kotm.fx.KotmFx.zone(this, var16, 4.0D, 160, 0, 6.0F, com.groid.cinematics.added.kotm.fx.FxPalette.PINK);
                if (var3 % 8 == 0 && !var1.getBlockState(net.minecraft.core.BlockPos.containing(var16.subtract(var16.subtract(var15).normalize().scale(0.6)))).isAir()) {
                   com.groid.cinematics.added.kotm.fx.KotmFx.blast(this, var16, 3.5, 12F, false, com.groid.cinematics.added.kotm.fx.FxPalette.BLUE);
                   com.groid.cinematics.added.kotm.fx.KotmFx.crater(var1, var16, 2.2, 4);
@@ -1557,6 +1618,10 @@ public class KingGumborahEntity extends Monster {
                            if (var28.distanceToSqr(var25) <= var29 * var29) {
                               ((LivingEntity)var24).invulnerableTime = 0;
                               ((LivingEntity)var24).hurt(this.damageSources().mobAttack(this), var17);
+                              if (this.gum()) {      // GROID: gum sticks
+                                 ((LivingEntity)var24).addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 50, 4, false, false));
+                                 ((LivingEntity)var24).addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.JUMP, 50, 128, false, false));
+                              }
                            }
                         }
                      }
@@ -1839,6 +1904,37 @@ public class KingGumborahEntity extends Monster {
       } else {
          LivingEntity var3 = this.getTarget() != null && this.getTarget().isAlive() && !untouchable(this.getTarget()) ? this.getTarget() : (untouchable(var2) ? null : var2);
          this.awake = true;
+         if (var1.startsWith("gum_") && var3 != null) {      // GROID: force a gum move (/groid kotm move gum_beams|gum_bombs|gum_rain)
+            this.gumBeamReady = this.gumBombReady = this.gumRainReady = 0;
+            this.gcdUntil = this.tickCount;
+            if (var1.equals("gum_beams")) {
+               if (this.isFlying()) return "is flying (land it first)";
+               this.scheduledTicks.clear();
+               this.scheduledJobs.clear();
+               this.startAction(0);
+               if (!this.beam(8, var3)) return "can't fire right now";
+               this.entityData.set(GUM, 1);
+               return null;
+            }
+            if (var1.equals("gum_bombs")) {
+               this.startAction(1);
+               for (int i = 0; i < 6; i++) {
+                  int h = i % 3;
+                  LivingEntity tt = var3;
+                  this.at(14 + i * 6, () -> this.gumBomb(h, tt, 7.0F));
+               }
+               return null;
+            }
+            if (var1.equals("gum_rain")) {
+               for (int i = 0; i < 9; i++) {
+                  int h = i % 3;
+                  LivingEntity tt = var3;
+                  this.at(4 + i * 5, () -> this.gumBomb(h, tt, 10.0F));
+               }
+               return null;
+            }
+            return "has no move " + var1;
+         }
          if (var1.equals("stop")) {
             this.scheduledTicks.clear();
             this.scheduledJobs.clear();
