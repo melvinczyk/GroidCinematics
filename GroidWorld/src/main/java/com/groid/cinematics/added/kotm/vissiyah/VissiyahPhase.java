@@ -2,6 +2,7 @@ package com.groid.cinematics.added.kotm.vissiyah;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -97,6 +98,17 @@ public abstract class VissiyahPhase extends KotmBeast {
             return VissiyahReg.TWO.get();
         }
 
+        /** GROID: a hatchling's lunge with a small blast where it lands (KotmBeast's brain). */
+        @Override
+        protected void registerAttacks(List<Attack> a) {
+            a.add(Attack.ranged("pounce", 3, 14, 4, 60, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 1.4, 2, 9); }));
+        }
+
+        @Override
+        public com.groid.cinematics.added.kotm.fx.FxPalette palette() {
+            return com.groid.cinematics.added.kotm.fx.FxPalette.RED;
+        }
+
         @Override
         protected boolean hasBossBar() {
             return false;
@@ -143,6 +155,18 @@ public abstract class VissiyahPhase extends KotmBeast {
         @Override
         protected EntityType<?> next() {
             return VissiyahReg.THREE.get();
+        }
+
+        /** GROID: the stalker's lunge and lobbed fire (KotmBeast's brain). */
+        @Override
+        protected void registerAttacks(List<Attack> a) {
+            a.add(Attack.ranged("pounce", 3, 18, 4, 70, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 1.7, 3, 16); }));
+            a.add(Attack.ranged("spit_fire", 8, 40, 3, 120, 40, t -> { play("k_cast", 40); after(14, () -> lob(t, ahead(1, 4, 0), 3, 8, 0.8F, 12, 3)); }));
+        }
+
+        @Override
+        public com.groid.cinematics.added.kotm.fx.FxPalette palette() {
+            return com.groid.cinematics.added.kotm.fx.FxPalette.RED;
         }
 
         @Override
@@ -194,6 +218,18 @@ public abstract class VissiyahPhase extends KotmBeast {
         @Override
         protected PathNavigation createNavigation(Level world) {
             return new FlyingPathNavigation(this, world);
+        }
+
+        /** GROID: the flier's dive and a short breath (KotmBeast's brain). */
+        @Override
+        protected void registerAttacks(List<Attack> a) {
+            a.add(Attack.ranged("dive", 6, 40, 4, 90, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.5, 4, 24); }));
+            a.add(Attack.ranged("breath", 6, 44, 4, 160, 50, t -> { play("k_breath", 50); beamAt(2.4, 1.6, 12, 50, 0.8F, 44, 36, 2.6F); }));
+        }
+
+        @Override
+        public com.groid.cinematics.added.kotm.fx.FxPalette palette() {
+            return com.groid.cinematics.added.kotm.fx.FxPalette.RED;
         }
 
         @Override

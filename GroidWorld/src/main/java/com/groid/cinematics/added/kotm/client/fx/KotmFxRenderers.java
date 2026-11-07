@@ -105,7 +105,7 @@ public final class KotmFxRenderers {
             Vec3 cam = KDraw.camRel(e, pt);
             pose.pushPose();
             // the mouth: a glow that swells while it builds
-            KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, e.width() * (e.burning() ? 3.2 : 1.5 + 3 * s), t * 0.05, tint(p, 0.9F));
+            KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, e.width() * (e.burning() ? 2.6 : 1.2 + 2.4 * s), t * 0.05, tint(p, 0.6F));
             float sh = (float) Math.sin(t * 4) * 0.06F, sh2 = (float) Math.sin(t * 4 + 1.2) * 0.06F;
             pose.translate(sh, sh2, -sh);
             pose.mulPose(Axis.YP.rotationDegrees(-e.yaw()));
@@ -123,7 +123,7 @@ public final class KotmFxRenderers {
                 Vec3 end = e.dir().scale(len);
                 VertexConsumer ec = buf.getBuffer(KDraw.glow(p.end(e.tickCount)));
                 KDraw.billboard(ec, pose.last(), end, cam, w * 5, t * 0.15, KDraw.white(1));
-                KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), end, cam, w * 9, 0, tint(p, 0.8F));
+                KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), end, cam, w * 6, 0, tint(p, 0.5F));
             }
             pose.popPose();
         }
@@ -172,13 +172,13 @@ public final class KotmFxRenderers {
             if (f > 0) {
                 pose.pushPose();
                 pose.mulPose(Axis.YP.rotationDegrees(t * 6));
-                KDraw.sphere(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), r * sw, 20, 14, 3, t * 0.02F, KDraw.white(f));
-                KDraw.sphere(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), r * sw * 0.6, 14, 10, 2, -t * 0.03F, KDraw.white(f * 0.8F));
+                KDraw.sphere(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), r * sw, 20, 14, 3, t * 0.02F, KDraw.white(f * 0.55F));
+                KDraw.sphere(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), r * sw * 0.6, 14, 10, 2, -t * 0.03F, KDraw.white(f * 0.6F));
                 pose.popPose();
                 Vec3 cam = KDraw.camRel(e, pt);
-                KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, r * 3.2 * sw, 0, tint(p, f));
-                float flash = Mth.clamp(1 - t / 6F, 0, 1);
-                if (flash > 0) KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, r * 5, 0, KDraw.white(flash));
+                KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, r * 2.2 * sw, 0, tint(p, f * 0.55F));
+                float flash = Mth.clamp(1 - t / 4F, 0, 1);
+                if (flash > 0) KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, r * 2.4, 0, KDraw.white(flash * 0.6F));
             }
             if (e.nuke()) cloud(e, t, pose, buf);
         }
@@ -230,7 +230,7 @@ public final class KotmFxRenderers {
             KDraw.sphere(buf.getBuffer(KDraw.glow(p.pulse())), pose.last(), sz, 16, 12, 2, t * 0.04F, KDraw.white(1));
             KDraw.sphere(buf.getBuffer(KDraw.glow(p.inner())), pose.last(), sz * 0.7, 12, 8, 3, -t * 0.08F, KDraw.white(1));
             pose.popPose();
-            KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, sz * 4.5, 0, tint(p, 0.9F));
+            KDraw.billboard(buf.getBuffer(KDraw.glow(GLOW)), pose.last(), Vec3.ZERO, cam, sz * 3.2, 0, tint(p, 0.6F));
             // the tail: glows trailing back along its flight
             Vec3 back = e.getDeltaMovement().scale(-1);
             if (back.lengthSqr() > 1e-4) {

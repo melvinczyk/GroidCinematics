@@ -171,7 +171,7 @@ public class KingGumborahEntity extends Monster {
    }
 
    public static AttributeSupplier.Builder createAttributes() {
-      return Monster.createMonsterAttributes().add(attr("generic.max_health"), 700.0D).add(attr("generic.attack_damage"), 18.0D).add(attr("generic.armor"), 12.0D).add(attr("generic.knockback_resistance"), 1.0D).add(attr("generic.follow_range"), 64.0D).add(attr("generic.movement_speed"), 0.32D);
+      return Monster.createMonsterAttributes().add(attr("generic.max_health"), 1400.0D).add(attr("generic.attack_damage"), 28.0D).add(attr("generic.armor"), 12.0D).add(attr("generic.knockback_resistance"), 1.0D).add(attr("generic.follow_range"), 112.0D).add(attr("generic.movement_speed"), 0.32D);
    }
 
    static Attribute attr(String var0) {
@@ -1435,6 +1435,9 @@ public class KingGumborahEntity extends Monster {
          }
 
          var1.sendParticles(GumborahReg.lightning(2), var8.x, var8.y, var8.z, 25, 1.5D, 1.5D, 1.5D, 0.0D);
+         // GROID: the kick's force runs on as a crescent and a ring on the ground
+         com.groid.cinematics.added.kotm.fx.KotmFx.slash(this, this.position().add(var4 * 6.0D, 4.0D, var6 * 6.0D), this.getYRot(), 16F, 10F, 1.5F, 40F, var9 * 0.6F, com.groid.cinematics.added.kotm.fx.FxPalette.VIOLET);
+         com.groid.cinematics.added.kotm.fx.KotmFx.wave(this, this.position().add(var4 * 8.0D, 0, var6 * 8.0D), 16, 1.0, 2.4, var9 * 0.4F, com.groid.cinematics.added.kotm.fx.FxPalette.VIOLET);
          var1.sendParticles(ParticleTypes.SOUL, var8.x, var8.y, var8.z, 30, 1.2D, 1.2D, 1.2D, 0.15D);
          this.vanilla(var10 ? "entity.generic.explode" : "entity.player.attack.sweep", var10 ? 3.0F : 4.0F, var10 ? 1.3F : 0.6F);
          if (var10) {
@@ -1532,8 +1535,13 @@ public class KingGumborahEntity extends Monster {
             for(int var14 : var2) {
                Vec3 var15 = this.mouthWorld(var32, var14);
                Vec3 var16 = this.beamEnd(var15, var14);
+               // GROID: where a head's beam strikes the ground, the KOTM kit's blast and the ground blown out (added/kotm/fx)
+               if (var3 % 8 == 0 && !var1.getBlockState(net.minecraft.core.BlockPos.containing(var16.subtract(var16.subtract(var15).normalize().scale(0.6)))).isAir()) {
+                  com.groid.cinematics.added.kotm.fx.KotmFx.blast(this, var16, 3.5, 12F, false, com.groid.cinematics.added.kotm.fx.FxPalette.BLUE);
+                  com.groid.cinematics.added.kotm.fx.KotmFx.crater(var1, var16, 2.2, 4);
+               }
                if (var10 && var3 % 4 == 0) {
-                  float var17 = var4 == 6 ? 6.0F : (var4 == 8 ? 3.0F : 4.0F);
+                  float var17 = var4 == 6 ? 10.0F : (var4 == 8 ? 6.0F : 7.0F);     // GROID: up from 6/3/4 (Cataclysm-boss tier)
                   AABB var18 = (new AABB(var15, var16)).inflate(2.4D);
                   Vec3 var19 = var16.subtract(var15);
                   double var20 = Math.max(0.001D, var19.length());
@@ -1713,6 +1721,10 @@ public class KingGumborahEntity extends Monster {
    }
 
    private void landingShock(ServerLevel var1) {
+      // GROID: the landing sends a KOTM shockwave out over the ground and blows a bowl under it
+      com.groid.cinematics.added.kotm.fx.KotmFx.wave(this, this.position(), 28, 1.1, 3.2, 22F, com.groid.cinematics.added.kotm.fx.FxPalette.BLUE);
+      com.groid.cinematics.added.kotm.fx.KotmFx.crater(var1, this.position(), 4.5, 16);
+      com.groid.cinematics.added.kotm.fx.KotmFx.shake(var1, this.position(), 60, 1.8F, 24);
       for(Object var3 : var1.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(14.4D))) {
          if (var3 != this && ((LivingEntity)var3).isAlive() && !untouchable((Entity)var3) && !(var3 instanceof KingGumborahEntity) && ((LivingEntity)var3).onGround()) {
             Vec3 var4 = ((LivingEntity)var3).position().subtract(this.position());

@@ -1,6 +1,9 @@
 package com.groid.cinematics.added.kotm.anglopine;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -43,8 +46,8 @@ public class AnglopineEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 600.0D).add(Attributes.ARMOR, 15.0D).add(Attributes.ATTACK_DAMAGE, 12.0D)
-                .add(Attributes.FOLLOW_RANGE, 80.0D).add(Attributes.KNOCKBACK_RESISTANCE, 4.0D).add(Attributes.ATTACK_KNOCKBACK, 6.0D);
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 1000.0D).add(Attributes.ARMOR, 15.0D).add(Attributes.ATTACK_DAMAGE, 24.0D)
+                .add(Attributes.FOLLOW_RANGE, 112.0D).add(Attributes.KNOCKBACK_RESISTANCE, 4.0D).add(Attributes.ATTACK_KNOCKBACK, 6.0D);
     }
 
     @Override
@@ -61,6 +64,33 @@ public class AnglopineEntity extends KotmBeast {
         moves.put("roar", this::roar);
     }
 
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): its own burst, flurry and boulder roll; a quill slam, a quill spin of crescents and a claw up close; a spike field round the target, a leap and a quill volley at range; below half health, the earth shattered in spike lines all round and a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("burst", 7, 4, 40, 30, t -> { faceNow(t); burst(); }));
+        a.add(Attack.melee("flurry", 7, 3, 60, 39, t -> { faceNow(t); flurry(); }));
+        a.add(Attack.melee("quill_slam", 11, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4.5, 0, 0), 15, 5, 32, 15); }));
+        a.add(Attack.melee("quill_spin", 9, 4, 90, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 2, 7, 22); KotmFx.wave(this, position(), 11, 1.0, 2.0, dmg(18), palette()); }); }));
+        a.add(Attack.melee("claw", 8, 4, 40, 24, t -> move("k_swipe", 24, 9, () -> slashAt(t, 3, 8, 20, 22))));
+        a.add(Attack.ranged("spike_field", 6, 44, 5, 130, 30, t -> move("k_stomp", 30, 12, () -> spikeCage(t, 7, 3.5, 6, 26))));
+        a.add(Attack.ranged("roll", 10, 50, 3, 200, 40, t -> startRoll()));
+        a.add(Attack.ranged("leap", 14, 44, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 6, 40))));
+        a.add(Attack.ranged("quill_volley", 8, 50, 4, 150, 44, t -> { play("k_cast", 44); for (int i = 0; i < 3; i++) after(8 + i * 9, () -> lob(t, ahead(0, 6, 0), 5, 12, 0.6F, 12, 2.5F)); }));
+        a.add(Attack.ranged("earthshatter", 0, 60, 7, 400, 44, t -> { play("k_cast", 44); after(14, () -> spikeStar(8, 7, 2.6, 7, 28)); after(22, () -> nukeAt(t, ahead(1, 8, 0), 10, 48)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.GOLD;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "roar";
+    }
+
     @Override
     protected String defaultTexture() {
         return "the_anglopine";
@@ -69,7 +99,7 @@ public class AnglopineEntity extends KotmBeast {
     @Override
     protected String loopAnim(boolean moving) {
         if (entityData.get(ROLLING)) return "roll";
-        if (moving) return isAggressive() ? "aggressive" : "walk";
+        if (moving) return isAggressive() ? "run" : "walk";
         return "idle";
     }
 
@@ -118,13 +148,13 @@ public class AnglopineEntity extends KotmBeast {
         if (clock == 150 || clock == 230) for (int i = 0; i < 5; i++) sound(SoundEvents.THORNS_HIT, 1.0F, 0.2F);
         if (distanceTo(target) <= 5.0D + getBbWidth() / 2) {
             // the original's 5, from the centre, could not be met by anything but a body inside this one
-            switch (clock) {
+            if (legacyClock()) switch (clock) {
                 case 80, 120, 180 -> burst();
                 case 140, 220 -> flurry();
                 default -> {}
             }
         }
-        if (clock == 300) startRoll();
+        if (legacyClock() && clock == 300) startRoll();
         if (clock >= 600) clock = 0;
     }
 

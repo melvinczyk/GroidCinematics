@@ -1,7 +1,10 @@
 package com.groid.cinematics.added.kotm.vissiyah;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
 import com.groid.cinematics.added.kotm.SlowRotMoveControl;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -39,7 +42,7 @@ public class VissiyahEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 1000.0D).add(Attributes.ARMOR, 20.0D).add(Attributes.ATTACK_DAMAGE, 30.0D)
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 1750.0D).add(Attributes.ARMOR, 20.0D).add(Attributes.ATTACK_DAMAGE, 36.0D)
                 .add(Attributes.FOLLOW_RANGE, 128.0D).add(Attributes.KNOCKBACK_RESISTANCE, 3.0D).add(Attributes.ATTACK_KNOCKBACK, 6.0D);
     }
 
@@ -53,6 +56,35 @@ public class VissiyahEntity extends KotmBeast {
         moves.put("quake", this::quake);
     }
 
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): her own sweep, slam, quake and sky blasts; a titan slam, a tail whip of crescents, an eruption of spikes round her and a meteor leap up close; the atomic breath (Alex's Caves' tectonic beam) and a firestorm of lobbed fire at range; below half health, an inferno called down as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("sweep", 10, 4, 60, 40, t -> { faceNow(t); sweep(); }));
+        a.add(Attack.melee("slam", 10, 3, 80, 26, t -> { faceNow(t); slam(); after(12, () -> KotmFx.wave(this, ahead(5, 0, 0), 14, 0.9, 2.4, dmg(24), palette())); }));
+        a.add(Attack.melee("quake", 14, 3, 140, 40, t -> quake()));
+        a.add(Attack.melee("titan_slam", 13, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(7, 0, 0), 15, 6.5, 40, 18); }));
+        a.add(Attack.melee("tail_whip", 9, 4, 90, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 2.5, 8, 26); KotmFx.wave(this, position(), 12, 1.0, 2.2, dmg(22), palette()); }); }));
+        a.add(Attack.melee("eruption", 16, 3, 150, 30, t -> move("k_stomp", 30, 13, () -> { spikeStar(6, 5, 2.6, 7, 26); KotmFx.wave(this, position(), 18, 1.0, 2.6, dmg(20), palette()); })));
+        a.add(Attack.ranged("atomic_breath", 6, 64, 6, 220, 92, t -> { play("k_breath", 92); beamAt(3.6, 9.4, 18, 92, 2.0F, 72, 80, 1.3F); sound(VissiyahReg.ROAR.get(), 5F, 0.8F); }));
+        a.add(Attack.ranged("sky_blasts", 10, 50, 2, 240, 120, t -> skyBlasts()));
+        a.add(Attack.ranged("firestorm", 10, 60, 4, 170, 70, t -> { play("k_cast", 70); for (int i = 0; i < 3; i++) after(14 + i * 14, () -> lob(t, ahead(2, 12, 0), 4, 12, 1.4F, 22, 4.5F)); }));
+        a.add(Attack.ranged("meteor_leap", 16, 48, 4, 200, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 11, 7.5, 46))));
+        a.add(Attack.ranged("roar", 0, 64, 1, 400, 40, t -> roar()));
+        a.add(Attack.ranged("inferno", 0, 72, 7, 400, 72, t -> { play("k_cast", 70); after(26, () -> nukeAt(t, ahead(2, 14, 0), 14, 66)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.RED;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "roar";
+    }
+
     @Override
     protected String defaultTexture() {
         return "des_four";
@@ -61,7 +93,7 @@ public class VissiyahEntity extends KotmBeast {
     @Override
     protected String loopAnim(boolean moving) {
         if (!onGround()) return "fly";
-        if (moving) return isAggressive() ? "aggressive" : "walk";
+        if (moving) return isAggressive() ? "run" : "walk";
         return "idle";
     }
 
@@ -92,7 +124,7 @@ public class VissiyahEntity extends KotmBeast {
         if (beam > 0) beamTick();
         if (!isAggressive()) return;
         clock++;
-        switch (clock) {
+        if (legacyClock()) switch (clock) {
             case 144 -> sweep();
             case 192 -> roar();
             case 288 -> slam();

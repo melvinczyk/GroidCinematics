@@ -1,6 +1,8 @@
 package com.groid.cinematics.added.kotm.titanosalmon;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -51,8 +53,8 @@ public class TitanosalmonEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 650.0D).add(Attributes.ARMOR, 10.0D).add(Attributes.ATTACK_DAMAGE, 25.0D)
-                .add(Attributes.FOLLOW_RANGE, 16.0D).add(Attributes.KNOCKBACK_RESISTANCE, 2.8D).add(Attributes.ATTACK_KNOCKBACK, 5.0D);
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 1100.0D).add(Attributes.ARMOR, 10.0D).add(Attributes.ATTACK_DAMAGE, 30.0D)
+                .add(Attributes.FOLLOW_RANGE, 112.0D).add(Attributes.KNOCKBACK_RESISTANCE, 2.8D).add(Attributes.ATTACK_KNOCKBACK, 5.0D);
     }
 
     @Override
@@ -84,6 +86,28 @@ public class TitanosalmonEntity extends KotmBeast {
         moves.put("dance", this::dance);
     }
 
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): its own lash, gust and slam; a tidal slam, a jaw swipe, a breaching stomp and a whirlpool spin up close; the hydro beam (Ben's Titans' Dagonzilla beam) and a bubble barrage at range; below half health, three tsunami waves and a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("lash", 8, 4, 40, 22, t -> { faceNow(t); lash(); }));
+        a.add(Attack.melee("gust", 10, 3, 60, 20, t -> { faceNow(t); gust(); }));
+        a.add(Attack.melee("slam", 10, 2, 120, 57, t -> { faceNow(t); slam(); }));
+        a.add(Attack.melee("tidal_slam", 12, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4.5, 0, 0), 15, 5.5, 34, 20); }));
+        a.add(Attack.melee("jaw_swipe", 8, 4, 40, 24, t -> move("k_swipe", 24, 9, () -> slashAt(t, 2.5, 9, 10, 24))));
+        a.add(Attack.melee("breach_stomp", 14, 3, 110, 30, t -> move("k_stomp", 30, 14, () -> KotmFx.wave(this, position(), 22, 1.1, 3.0, dmg(24), palette()))));
+        a.add(Attack.melee("whirlpool", 10, 3, 110, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(8, () -> { KotmFx.wave(this, position(), 12, 1.0, 2.0, dmg(20), palette()); KotmFx.wave(this, position(), 20, 0.7, 2.4, dmg(14), palette()); }); }));
+        a.add(Attack.ranged("hydro_beam", 6, 56, 5, 200, 64, t -> { play("k_breath", 64); beamAt(3.0, 3.2, 14, 64, 1.3F, 56, 58, 2.0F); }));
+        a.add(Attack.ranged("bubble_barrage", 10, 56, 4, 150, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(2, 5, 0), 4, 12, 1.0F, 16, 3.5F)); }));
+        a.add(Attack.ranged("tsunami", 0, 60, 7, 400, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 12, () -> KotmFx.wave(this, position(), 30, 1.2, 3.5, dmg(26), palette())); after(24, () -> nukeAt(t, ahead(1, 8, 0), 10, 48)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.BLUE;
+    }
+
     @Override
     protected String defaultTexture() {
         return "titansalmon";
@@ -92,7 +116,7 @@ public class TitanosalmonEntity extends KotmBeast {
     @Override
     protected String loopAnim(boolean moving) {
         if (isInWaterOrBubble()) return "swim";   // the original played walk here while moving, so swim only showed when still
-        if (moving && entityData.get(CHASING)) return "sprint";
+        if (moving && (entityData.get(CHASING) || isAggressive())) return "run";
         return super.loopAnim(moving);
     }
 
@@ -158,7 +182,7 @@ public class TitanosalmonEntity extends KotmBeast {
         }
         chase(target);
         clock++;
-        switch (clock) {
+        if (legacyClock()) switch (clock) {
             case 50, 250, 550 -> lash();
             case 150, 450 -> gust();
             case 350 -> slam();

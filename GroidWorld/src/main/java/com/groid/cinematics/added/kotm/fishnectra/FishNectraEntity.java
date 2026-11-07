@@ -1,6 +1,9 @@
 package com.groid.cinematics.added.kotm.fishnectra;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
@@ -36,7 +39,7 @@ public class FishNectraEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.35D).add(Attributes.MAX_HEALTH, 300.0D).add(Attributes.ARMOR, 4.0D).add(Attributes.ATTACK_DAMAGE, 20.0D)
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.35D).add(Attributes.MAX_HEALTH, 750.0D).add(Attributes.ARMOR, 4.0D).add(Attributes.ATTACK_DAMAGE, 24.0D)
                 .add(Attributes.FOLLOW_RANGE, 128.0D).add(Attributes.KNOCKBACK_RESISTANCE, 5.0D).add(Attributes.ATTACK_KNOCKBACK, 12.0D).add(Attributes.FLYING_SPEED, 0.35D);
     }
 
@@ -52,6 +55,32 @@ public class FishNectraEntity extends KotmBeast {
         moves.put("roar", this::roar);
         moves.put("double", this::doubleHit);
         moves.put("rays", this::rays);
+    }
+
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): her own hex, sting, double hit and mana rays; wing gales of crescents up close; a mana beam, a dive strike and homing stingers at range; below half health, a royal nova as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("hex", 8, 3, 70, 31, t -> { faceNow(t); hex(); }));
+        a.add(Attack.melee("sting", 7, 4, 40, 25, t -> { faceNow(t); sting(); }));
+        a.add(Attack.melee("double", 7, 3, 50, 16, t -> { faceNow(t); doubleHit(); }));
+        a.add(Attack.melee("wing_gale", 10, 4, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 36, 2.5, 7, 20)); }));
+        a.add(Attack.ranged("rays", 8, 50, 2, 300, 120, t -> rays()));
+        a.add(Attack.ranged("mana_beam", 6, 56, 5, 200, 60, t -> { play("k_breath", 60); beamAt(2.0, 2.6, 14, 60, 1.0F, 56, 50, 2.4F); }));
+        a.add(Attack.ranged("dive", 10, 44, 4, 150, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.6, 5, 32); }));
+        a.add(Attack.ranged("homing_stingers", 8, 60, 4, 140, 50, t -> { play("k_cast", 50); for (int i = 0; i < 6; i++) { int k = i; after(8 + i * 5, () -> shoot(t, ahead(0.5, 2.5, (k % 3 - 1) * 1.2), 0.85F, 0.6F, 12, 2.5F, 0.07)); } }));
+        a.add(Attack.ranged("royal_nova", 0, 64, 7, 400, 50, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 4, 0), 10, 46)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.BLUE;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "roar";
     }
 
     @Override
@@ -87,7 +116,7 @@ public class FishNectraEntity extends KotmBeast {
             return;
         }
         clock++;
-        switch (clock) {
+        if (legacyClock()) switch (clock) {
             case 61 -> hex();
             case 159 -> sting();
             case 269 -> roar();

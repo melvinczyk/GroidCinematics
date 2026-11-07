@@ -1,6 +1,9 @@
 package com.groid.cinematics.added.kotm.dragan;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -51,8 +54,8 @@ public class DraganEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.3D).add(Attributes.MAX_HEALTH, 650.0D).add(Attributes.ARMOR, 12.0D).add(Attributes.ATTACK_DAMAGE, 15.0D)
-                .add(Attributes.FOLLOW_RANGE, 86.0D).add(Attributes.KNOCKBACK_RESISTANCE, 4.0D).add(Attributes.ATTACK_KNOCKBACK, 6.0D);
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.3D).add(Attributes.MAX_HEALTH, 1100.0D).add(Attributes.ARMOR, 12.0D).add(Attributes.ATTACK_DAMAGE, 26.0D)
+                .add(Attributes.FOLLOW_RANGE, 112.0D).add(Attributes.KNOCKBACK_RESISTANCE, 4.0D).add(Attributes.ATTACK_KNOCKBACK, 6.0D);
     }
 
     @Override
@@ -73,6 +76,36 @@ public class DraganEntity extends KotmBeast {
         moves.put("charge", this::startCharge);
     }
 
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): its own swipe, impale, buzzsaw, whirl, shotgun laser and flying charge; saber crescents, a blade storm of crescents all round and an impaling lunge up close; its pink beam (Ben's Titans' evolved Dagonzilla beam), a dive bomb and homing orbs at range; below half health, a pink mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("swipe", 8, 4, 40, 34, t -> { faceNow(t); swipe(); }));
+        a.add(Attack.melee("impale", 8, 3, 50, 30, t -> { faceNow(t); impale(); }));
+        a.add(Attack.melee("buzzsaw", 8, 2, 100, 45, t -> { faceNow(t); buzzsaw(); }));
+        a.add(Attack.melee("whirl", 10, 1, 220, 102, t -> whirl()));
+        a.add(Attack.melee("saber_crescents", 12, 5, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 40, 4, 9, 24)); }));
+        a.add(Attack.melee("blade_storm", 10, 3, 110, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> slashRing(10, 3, 8, 24)); }));
+        a.add(Attack.ranged("impale_lunge", 4, 22, 4, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 2.0, 4, 30); }));
+        a.add(Attack.ranged("pink_beam", 8, 56, 5, 200, 60, t -> { play("k_breath", 60); beamAt(2.4, 7.0, 14, 60, 1.3F, 60, 60, 2.0F); }));
+        a.add(Attack.ranged("laser", 14, 60, 2, 260, 80, t -> laser()));
+        a.add(Attack.ranged("dive_bomb", 14, 46, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 12, 6, 40))));
+        a.add(Attack.ranged("homing_orbs", 10, 60, 4, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 5; i++) { int k = i; after(8 + i * 6, () -> shoot(t, ahead(1, 9, (k - 2) * 1.2), 0.8F, 0.8F, 16, 3, 0.06)); } }));
+        a.add(Attack.ranged("charge", 18, 70, 2, 240, 40, t -> startCharge()));
+        a.add(Attack.ranged("pink_nova", 0, 66, 7, 400, 52, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 10, 0), 12, 58)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.PINK;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "roar";
+    }
+
     @Override
     protected String defaultTexture() {
         return "dragan";
@@ -82,7 +115,7 @@ public class DraganEntity extends KotmBeast {
     protected String loopAnim(boolean moving) {
         if (entityData.get(FLYING)) return "fly";
         if (entityData.get(GUARDING)) return "blocking";
-        if (moving) return isAggressive() ? "aggressive" : "walk";
+        if (moving) return isAggressive() ? "run" : "walk";
         return "idle";
     }
 
@@ -130,7 +163,7 @@ public class DraganEntity extends KotmBeast {
         boolean advance = d <= 8.0D || (d <= 16.0D ? random.nextFloat() < 0.25F : random.nextFloat() < 0.05F);
         if (advance) {
             clock = clock + 1 >= CYCLE ? 0 : clock + 1;
-            switch (clock) {
+            if (legacyClock()) switch (clock) {
                 case 40 -> roar();
                 case 80, 200, 500 -> swipe();
                 case 140, 260, 320, 400 -> impale();

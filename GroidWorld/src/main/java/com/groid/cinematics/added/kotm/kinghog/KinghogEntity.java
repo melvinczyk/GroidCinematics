@@ -1,6 +1,8 @@
 package com.groid.cinematics.added.kotm.kinghog;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -44,7 +46,7 @@ public class KinghogEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.3D).add(Attributes.MAX_HEALTH, 500.0D).add(Attributes.ARMOR, 12.0D).add(Attributes.ATTACK_DAMAGE, 32.0D)
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.3D).add(Attributes.MAX_HEALTH, 950.0D).add(Attributes.ARMOR, 12.0D).add(Attributes.ATTACK_DAMAGE, 34.0D)
                 .add(Attributes.FOLLOW_RANGE, 128.0D).add(Attributes.KNOCKBACK_RESISTANCE, 12.0D).add(Attributes.ATTACK_KNOCKBACK, 8.0D);
     }
 
@@ -58,6 +60,35 @@ public class KinghogEntity extends KotmBeast {
         moves.put("beat", this::beat);
         moves.put("punch", this::punch);
         moves.put("charge", () -> forcedCharge = 40);
+    }
+
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): its own swing, punch, fling, feral beat and roar; a ground pound, magma fists (crescents both hands) and an eruption line of the ground's spikes up close; a charging lunge, a leap and a fireball barrage at range; below half health, an inferno called down as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("swing", 8, 4, 40, 30, t -> { faceNow(t); swing(); }));
+        a.add(Attack.melee("punch", 7, 4, 30, 14, t -> { faceNow(t); punch(); }));
+        a.add(Attack.melee("fling", 7, 2, 70, 16, t -> { faceNow(t); fling(); }));
+        a.add(Attack.melee("ferral", 10, 2, 160, 60, t -> ferral()));
+        a.add(Attack.melee("ground_pound", 11, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(5, 0, 0), 15, 5.5, 36, 16); }));
+        a.add(Attack.melee("magma_fists", 10, 4, 70, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 2, 24, 3.5, 9, 24)); }));
+        a.add(Attack.ranged("eruption_line", 6, 40, 4, 110, 30, t -> move("k_stomp", 30, 13, () -> spikeLine(t, 10, 3.0, 2, 6, 26))));
+        a.add(Attack.ranged("charge_lunge", 4, 24, 4, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 2.2, 5, 34); }));
+        a.add(Attack.ranged("leap", 14, 44, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 7, 42))));
+        a.add(Attack.ranged("fireball_barrage", 10, 56, 4, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(1, 8, 0), 3, 10, 1.2F, 20, 4)); }));
+        a.add(Attack.ranged("roar", 0, 64, 1, 400, 40, t -> roar()));
+        a.add(Attack.ranged("inferno", 0, 66, 7, 400, 52, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 10, 0), 12, 58)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.RED;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "roar";
     }
 
     @Override
@@ -149,7 +180,7 @@ public class KinghogEntity extends KotmBeast {
         if (tickCount % 10 == 0 && !isInWaterOrBubble()) carve(3, 9, 3.0F);
         // the original's clock runs while aggressive and holds its place when it is not
         clock = clock + 1 >= CYCLE ? 0 : clock + 1;
-        switch (clock) {
+        if (legacyClock()) switch (clock) {
             case 48 -> swing();
             case 96 -> roar();
             case 126 -> fling();

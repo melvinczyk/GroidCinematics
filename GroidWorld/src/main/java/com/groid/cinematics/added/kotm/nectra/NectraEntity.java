@@ -1,7 +1,10 @@
 package com.groid.cinematics.added.kotm.nectra;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -46,7 +49,7 @@ public class NectraEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.3D).add(Attributes.MAX_HEALTH, 400.0D).add(Attributes.ARMOR, 5.0D).add(Attributes.ATTACK_DAMAGE, 28.0D)
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.3D).add(Attributes.MAX_HEALTH, 800.0D).add(Attributes.ARMOR, 5.0D).add(Attributes.ATTACK_DAMAGE, 28.0D)
                 .add(Attributes.FOLLOW_RANGE, 82.0D).add(Attributes.KNOCKBACK_RESISTANCE, 5.0D).add(Attributes.ATTACK_KNOCKBACK, 12.0D).add(Attributes.FLYING_SPEED, 0.3D);
     }
 
@@ -104,6 +107,33 @@ public class NectraEntity extends KotmBeast {
         moves.put("roar", this::roar);
     }
 
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): her own scratch, sting, spin, poison cloud and roar; wing gales of crescents up close; a honey beam, a dive strike and homing stingers at range; below half health, a royal nova as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("scratch", 8, 4, 40, 31, t -> { faceNow(t); scratch(); }));
+        a.add(Attack.melee("sting", 7, 4, 40, 25, t -> { faceNow(t); sting(); }));
+        a.add(Attack.melee("spin", 7, 3, 60, 16, t -> spin()));
+        a.add(Attack.melee("wing_gale", 10, 4, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 36, 2.5, 7, 22)); }));
+        a.add(Attack.ranged("cloud", 0, 40, 1, 400, 60, t -> cloud()));
+        a.add(Attack.ranged("honey_beam", 6, 56, 5, 200, 60, t -> { play("k_breath", 60); beamAt(2.0, 2.4, 14, 60, 1.0F, 56, 52, 2.4F); }));
+        a.add(Attack.ranged("dive", 10, 44, 4, 150, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.6, 5, 34); }));
+        a.add(Attack.ranged("homing_stingers", 8, 60, 4, 140, 50, t -> { play("k_cast", 50); for (int i = 0; i < 6; i++) { int k = i; after(8 + i * 5, () -> shoot(t, ahead(0.5, 2.2, (k % 3 - 1) * 1.2), 0.85F, 0.6F, 13, 2.5F, 0.07)); } }));
+        a.add(Attack.ranged("roar", 0, 40, 1, 400, 40, t -> roar()));
+        a.add(Attack.ranged("royal_nova", 0, 64, 7, 400, 50, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 4, 0), 10, 48)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.GOLD;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "roar";
+    }
+
     @Override
     protected String defaultTexture() {
         return "nectra";
@@ -137,7 +167,7 @@ public class NectraEntity extends KotmBeast {
         boolean advance = d <= 8.0D || (d <= 16.0D ? random.nextFloat() < 0.25F : random.nextFloat() < 0.05F);
         if (!advance) return;
         clock = clock + 1 >= CYCLE ? 0 : clock + 1;
-        switch (clock) {
+        if (legacyClock()) switch (clock) {
             case 40, 120, 400 -> scratch();
             case 100, 200, 320 -> spin();
             case 160, 240, 340 -> sting();

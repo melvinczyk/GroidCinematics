@@ -1,7 +1,10 @@
 package com.groid.cinematics.added.kotm.jetoxuwar;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
 import com.groid.cinematics.added.kotm.SlowRotMoveControl;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -44,8 +47,8 @@ public class JetOxuwarEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 150.0D).add(Attributes.ARMOR, 5.0D).add(Attributes.ATTACK_DAMAGE, 10.0D)
-                .add(Attributes.FOLLOW_RANGE, 64.0D).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D).add(Attributes.ATTACK_KNOCKBACK, 2.0D);
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 650.0D).add(Attributes.ARMOR, 5.0D).add(Attributes.ATTACK_DAMAGE, 24.0D)
+                .add(Attributes.FOLLOW_RANGE, 112.0D).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D).add(Attributes.ATTACK_KNOCKBACK, 2.0D);
     }
 
     @Override
@@ -62,6 +65,34 @@ public class JetOxuwarEntity extends KotmBeast {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(RUNNING, false);
+    }
+
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): its own punch, kicks, flurry and launch; a jet slam, a copper quake of spikes and a dash strike up close; the thruster beam, a rocket leap and a flak barrage at range; below half health, its core overloaded as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("punch", 6, 4, 30, 20, t -> { faceNow(t); punch(); }));
+        a.add(Attack.melee("kick", 6, 3, 50, 22, t -> { faceNow(t); kick(12); }));
+        a.add(Attack.melee("flurry", 6, 3, 80, 35, t -> { faceNow(t); flurry(); }));
+        a.add(Attack.melee("launch", 7, 2, 100, 30, t -> { faceNow(t); launch(); }));
+        a.add(Attack.melee("jet_slam", 10, 4, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4, 0, 0), 15, 4.5, 30, 14); }));
+        a.add(Attack.melee("copper_quake", 12, 3, 110, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 16, 1.0, 2.2, dmg(20), palette()); spikeStar(4, 4, 2.4F, 4.5F, 20); })));
+        a.add(Attack.ranged("dash_strike", 4, 22, 4, 80, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 2.1, 3.5, 28); }));
+        a.add(Attack.ranged("thruster_beam", 6, 50, 5, 200, 60, t -> { play("k_breath", 60); beamAt(1.6, 4.8, 12, 60, 1.0F, 48, 48, 2.6F); }));
+        a.add(Attack.ranged("rocket_leap", 12, 44, 4, 160, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 5.5, 34))));
+        a.add(Attack.ranged("flak_barrage", 10, 50, 3, 150, 40, t -> { play("battle_cry", 40); for (int i = 0; i < 4; i++) { int k = i; after(6 + i * 7, () -> shoot(t, ahead(1, 5.5, k % 2 == 0 ? 1.5 : -1.5), 1.1F, 0.7F, 14, 3, 0.04)); } }));
+        a.add(Attack.ranged("core_overload", 0, 60, 7, 400, 40, t -> { play("battle_cry", 40); after(16, () -> nukeAt(t, ahead(1, 7, 0), 10, 50)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.ORANGE;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "battle_cry";
     }
 
     @Override
@@ -141,7 +172,7 @@ public class JetOxuwarEntity extends KotmBeast {
         if (!inWater && tickCount % 10 == 0) carve(3, 10, 3.0F);
         // the original's clock: it holds while it is not fighting
         clock++;
-        switch (clock) {
+        if (legacyClock()) switch (clock) {
             case 45, 233 -> punch();
             case 97 -> kick(12);
             case 188 -> flurry();

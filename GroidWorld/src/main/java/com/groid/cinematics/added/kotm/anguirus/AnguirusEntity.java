@@ -1,6 +1,9 @@
 package com.groid.cinematics.added.kotm.anguirus;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -44,7 +47,7 @@ public class AnguirusEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.35D).add(Attributes.MAX_HEALTH, 300.0D).add(Attributes.ARMOR, 25.0D).add(Attributes.ATTACK_DAMAGE, 20.0D)
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.35D).add(Attributes.MAX_HEALTH, 850.0D).add(Attributes.ARMOR, 25.0D).add(Attributes.ATTACK_DAMAGE, 28.0D)
                 .add(Attributes.FOLLOW_RANGE, 128.0D).add(Attributes.KNOCKBACK_RESISTANCE, 20.0D).add(Attributes.ATTACK_KNOCKBACK, 4.0D);
     }
 
@@ -76,6 +79,32 @@ public class AnguirusEntity extends KotmBeast {
         moves.put("pits", this::pits);
     }
 
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): its own stomp, bash and pits; a shell spin of crescents and a body slam up close; crystal spike lines fanned at the target, a rolling charge and a crystal volley at range; below half health, a crystal nova as a violet mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("stomp", 6, 4, 40, 16, t -> { faceNow(t); stomp(); }));
+        a.add(Attack.melee("bash", 7, 3, 60, 30, t -> { faceNow(t); bash(); }));
+        a.add(Attack.ranged("pits", 4, 30, 2, 160, 30, t -> pits()));
+        a.add(Attack.melee("shell_spin", 9, 5, 80, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 1.5, 7, 22); KotmFx.wave(this, position(), 12, 1.0, 2.0, dmg(18), palette()); }); }));
+        a.add(Attack.ranged("crystal_spikes", 6, 40, 5, 120, 30, t -> move("k_stomp", 30, 13, () -> { spikeLine(t, 9, 2.8, 2, 5.5F, 24); faceNow(t); setYRot(getYRot() + 25); spikeStar(2, 6, 2.8, 5, 20); })));
+        a.add(Attack.ranged("rolling_charge", 4, 26, 4, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 2.4, 4, 30); }));
+        a.add(Attack.ranged("body_slam", 10, 40, 4, 160, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 6, 36))));
+        a.add(Attack.ranged("crystal_volley", 8, 56, 4, 150, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(0, 4, 0), 4, 12, 0.9F, 16, 3.5F)); }));
+        a.add(Attack.ranged("crystal_nova", 0, 60, 7, 400, 50, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 6, 0), 10, 48)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.VIOLET;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "roar";
+    }
+
     @Override
     protected String defaultTexture() {
         return "snifferous";
@@ -85,7 +114,7 @@ public class AnguirusEntity extends KotmBeast {
     protected String loopAnim(boolean moving) {
         if (entityData.get(ASLEEP)) return "cave";
         if (isSprinting()) return "ball";
-        return moving ? "walk" : "idle";
+        return moving ? (isAggressive() ? "run" : "walk") : "idle";
     }
 
     @Override
@@ -142,7 +171,7 @@ public class AnguirusEntity extends KotmBeast {
         }
         if (!isAggressive()) return;
         clock++;
-        switch (clock) {
+        if (legacyClock()) switch (clock) {
             case 180 -> stomp();
             case 250 -> roar();
             case 340 -> pits();

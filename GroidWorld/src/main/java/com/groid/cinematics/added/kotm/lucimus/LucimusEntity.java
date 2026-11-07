@@ -1,6 +1,9 @@
 package com.groid.cinematics.added.kotm.lucimus;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -44,8 +47,8 @@ public class LucimusEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.25D).add(Attributes.MAX_HEALTH, 650.0D).add(Attributes.ARMOR, 15.0D).add(Attributes.ATTACK_DAMAGE, 20.0D)
-                .add(Attributes.FOLLOW_RANGE, 48.0D).add(Attributes.KNOCKBACK_RESISTANCE, 5.0D).add(Attributes.ATTACK_KNOCKBACK, 6.0D).add(Attributes.FLYING_SPEED, 0.25D);
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.25D).add(Attributes.MAX_HEALTH, 1200.0D).add(Attributes.ARMOR, 15.0D).add(Attributes.ATTACK_DAMAGE, 30.0D)
+                .add(Attributes.FOLLOW_RANGE, 112.0D).add(Attributes.KNOCKBACK_RESISTANCE, 5.0D).add(Attributes.ATTACK_KNOCKBACK, 6.0D).add(Attributes.FLYING_SPEED, 0.25D);
     }
 
     @Override
@@ -70,6 +73,32 @@ public class LucimusEntity extends KotmBeast {
         moves.put("shove", this::shove);
         moves.put("burst", this::burst);
         moves.put("stars", this::stars);
+    }
+
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): its own bite, healing shove, burst and falling stars; wing crescents up close; the holy beam (a gold Tremorzilla beam), a dive strike and a starfall of lobbed light at range; below half health, a supernova as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("bite", 9, 4, 40, 45, t -> { faceNow(t); bite(); }));
+        a.add(Attack.melee("shove", 9, 2, 140, 80, t -> { faceNow(t); shove(); }));
+        a.add(Attack.melee("burst", 10, 3, 80, 45, t -> burst()));
+        a.add(Attack.melee("wing_crescents", 12, 5, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 50, 5, 11, 26)); }));
+        a.add(Attack.ranged("stars", 6, 50, 2, 260, 120, t -> stars()));
+        a.add(Attack.ranged("holy_beam", 8, 64, 6, 200, 80, t -> { play("k_breath", 80); beamAt(4.0, 6.0, 16, 80, 1.6F, 66, 66, 1.8F); }));
+        a.add(Attack.ranged("dive", 12, 50, 4, 160, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.8, 6.5, 40); }));
+        a.add(Attack.ranged("starfall", 8, 64, 4, 170, 70, t -> { play("k_cast", 70); for (int i = 0; i < 4; i++) after(12 + i * 10, () -> lob(t, ahead(0, 12, 0), 4, 14, 1.1F, 20, 4)); }));
+        a.add(Attack.ranged("supernova", 0, 72, 7, 400, 70, t -> { play("k_cast", 70); after(26, () -> nukeAt(t, ahead(1, 10, 0), 14, 62)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.GOLD;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "i_roar";
     }
 
     @Override
@@ -117,7 +146,7 @@ public class LucimusEntity extends KotmBeast {
             return;
         }
         clock++;
-        switch (clock) {
+        if (legacyClock()) switch (clock) {
             case 40 -> bite();
             case 111 -> shove();
             case 250 -> burst();

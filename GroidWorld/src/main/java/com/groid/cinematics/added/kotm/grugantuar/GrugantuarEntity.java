@@ -1,6 +1,9 @@
 package com.groid.cinematics.added.kotm.grugantuar;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -26,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public class GrugantuarEntity extends KotmBeast {
     private static final int CYCLE = 519;
-    private static final float MAX_HEALTH = 400.0F;
+    private static final float MAX_HEALTH = 900.0F;
 
     private int clock;
     private int blockCooldown;
@@ -40,7 +43,7 @@ public class GrugantuarEntity extends KotmBeast {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.22D).add(Attributes.MAX_HEALTH, MAX_HEALTH).add(Attributes.ARMOR, 12.0D).add(Attributes.ARMOR_TOUGHNESS, 0.0D)
-                .add(Attributes.ATTACK_DAMAGE, 30.0D).add(Attributes.FOLLOW_RANGE, 48.0D).add(Attributes.ATTACK_KNOCKBACK, 0.5D).add(Attributes.KNOCKBACK_RESISTANCE, 0.8D);
+                .add(Attributes.ATTACK_DAMAGE, 34.0D).add(Attributes.FOLLOW_RANGE, 112.0D).add(Attributes.ATTACK_KNOCKBACK, 0.5D).add(Attributes.KNOCKBACK_RESISTANCE, 0.8D);
     }
 
     @Override
@@ -57,6 +60,35 @@ public class GrugantuarEntity extends KotmBeast {
         moves.put("block", this::block);
     }
 
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): its own smash, uppercut, push, rail sweeps, jump and eye beam; a ground pound, a shock stomp of spikes and a piston lunge up close; the rail cannon (a green Tremorzilla beam from its eyes), a missile volley and a rocket leap at range; below half health, a reactor overload called down as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("smash", 7, 4, 40, 16, t -> { faceNow(t); smash(); }));
+        a.add(Attack.melee("uppercut", 7, 3, 60, 36, t -> { faceNow(t); uppercut(); }));
+        a.add(Attack.melee("push", 7, 2, 70, 31, t -> { faceNow(t); push(); }));
+        a.add(Attack.melee("launch", 8, 2, 90, 30, t -> { faceNow(t); sweep(30, true, false, false, "attack6"); }));
+        a.add(Attack.melee("ground_pound", 10, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4, 0, 0), 15, 4.5, 34, 14); }));
+        a.add(Attack.melee("shock_stomp", 12, 3, 110, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 18, 1.0, 2.4, dmg(24), palette()); spikeLine(t, 7, 2.6, 2, 5, 22); })));
+        a.add(Attack.ranged("piston_lunge", 4, 20, 4, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 1.9, 4, 32); }));
+        a.add(Attack.ranged("eye_beam", 8, 40, 2, 260, 121, t -> beam()));
+        a.add(Attack.ranged("rail_cannon", 6, 56, 5, 200, 64, t -> { play("k_breath", 64); beamAt(1.4, 5.3, 14, 64, 1.1F, 56, 55, 2.2F); }));
+        a.add(Attack.ranged("missile_volley", 10, 56, 4, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(0, 6.5, 0), 3, 10, 0.9F, 18, 3.5F)); }));
+        a.add(Attack.ranged("rocket_leap", 14, 44, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 6, 38))));
+        a.add(Attack.ranged("overload", 0, 64, 7, 400, 52, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 8, 0), 11, 55)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.GREEN;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "summoned";
+    }
+
     @Override
     protected String defaultTexture() {
         return "grugantuar";
@@ -65,6 +97,7 @@ public class GrugantuarEntity extends KotmBeast {
     @Override
     protected String loopAnim(boolean moving) {
         if (blocking > 0) return moving ? "block_walk" : "block";
+        if (moving && isAggressive()) return "run";
         return super.loopAnim(moving);
     }
 
@@ -141,7 +174,7 @@ public class GrugantuarEntity extends KotmBeast {
         boolean advance = d <= 8.0D || (d <= 16.0D ? random.nextFloat() < 0.25F : random.nextFloat() < 0.05F);
         if (!advance) return;
         clock = clock + 1 >= CYCLE ? 0 : clock + 1;
-        switch (clock) {
+        if (legacyClock()) switch (clock) {
             case 84, 393 -> smash();
             case 120, 471 -> uppercut();
             case 144, 435 -> push();

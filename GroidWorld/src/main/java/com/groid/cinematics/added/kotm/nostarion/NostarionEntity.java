@@ -1,6 +1,8 @@
 package com.groid.cinematics.added.kotm.nostarion;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
 import com.groid.cinematics.added.kotm.SlowRotMoveControl;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -70,7 +72,7 @@ public class NostarionEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 400.0D).add(Attributes.ARMOR, 8.0D).add(Attributes.ATTACK_DAMAGE, 30.0D)
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 900.0D).add(Attributes.ARMOR, 8.0D).add(Attributes.ATTACK_DAMAGE, 32.0D)
                 .add(Attributes.FOLLOW_RANGE, 128.0D).add(Attributes.KNOCKBACK_RESISTANCE, 0.5D).add(Attributes.ATTACK_KNOCKBACK, 1.5D);
     }
 
@@ -84,6 +86,32 @@ public class NostarionEntity extends KotmBeast {
         moves.put("fly", () -> flight = CHARGE);
         moves.put("hover", () -> flight = HOVER);
         moves.put("gift", this::giftOfLife);
+    }
+
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): its own gore, punch and bellow; an antler charge and a rearing stomp of spikes up close; the mana beam, a blossom rain of lobbed petals and a leap at range; below half health, a bloom nova as a pink mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("gore", 8, 4, 40, 20, t -> { faceNow(t); gore(); }));
+        a.add(Attack.melee("punch", 8, 3, 40, 20, t -> { faceNow(t); punch(); }));
+        a.add(Attack.melee("rearing_stomp", 12, 5, 80, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 18, 1.0, 2.4, dmg(24), palette()); spikeStar(5, 4, 2.4, 5, 22); })));
+        a.add(Attack.ranged("antler_charge", 4, 26, 5, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 2.3, 4.5, 34); }));
+        a.add(Attack.ranged("mana_beam", 6, 56, 5, 200, 60, t -> { play("k_breath", 60); beamAt(3.0, 4.5, 14, 60, 1.2F, 56, 55, 2.2F); }));
+        a.add(Attack.ranged("blossom_rain", 10, 60, 4, 160, 60, t -> { play("k_cast", 60); for (int i = 0; i < 4; i++) after(10 + i * 10, () -> lob(t, ahead(0, 8, 0), 3, 14, 0.9F, 16, 3.5F)); }));
+        a.add(Attack.ranged("leap", 14, 44, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 6, 38))));
+        a.add(Attack.ranged("bellow", 0, 40, 1, 360, 80, t -> bellow()));
+        a.add(Attack.ranged("bloom_nova", 0, 66, 7, 400, 60, t -> { play("k_cast", 60); after(24, () -> nukeAt(t, ahead(1, 9, 0), 12, 55)); }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.PINK;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "roar";
     }
 
     @Override
@@ -158,7 +186,7 @@ public class NostarionEntity extends KotmBeast {
             return;
         }
         clock++;
-        switch (clock) {
+        if (legacyClock()) switch (clock) {
             case 96 -> gore();
             case 192 -> roar();
             case 336 -> bellow();

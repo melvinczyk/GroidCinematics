@@ -2,7 +2,10 @@ package com.groid.cinematics.added.kotm.grumpzilla;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
 import com.groid.cinematics.added.kotm.SlowRotMoveControl;
+import java.util.List;
 import java.util.Map;
+import com.groid.cinematics.added.kotm.fx.FxPalette;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -57,7 +60,7 @@ public class GrumpzillaEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.25D).add(Attributes.MAX_HEALTH, 700.0D).add(Attributes.ARMOR, 20.0D).add(Attributes.ATTACK_DAMAGE, 35.0D)
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.25D).add(Attributes.MAX_HEALTH, 1250.0D).add(Attributes.ARMOR, 20.0D).add(Attributes.ATTACK_DAMAGE, 38.0D)
                 .add(Attributes.FOLLOW_RANGE, 128.0D).add(Attributes.KNOCKBACK_RESISTANCE, 10.0D).add(Attributes.ATTACK_KNOCKBACK, 8.0D);
     }
 
@@ -74,6 +77,58 @@ public class GrumpzillaEntity extends KotmBeast {
         moves.put("sprint", () -> sprintTicks = 100);
     }
 
+    /**
+     * GROID: the combat brain's moves (KotmBeast.Attack): a claw crescent, a spinning tail sweep, a two-armed slam and a stomp up close; the atomic breath
+     * (an Alex's Caves Tremorzilla beam in its sculk blue), a line of sculk-black spikes, lobbed echo orbs and a crushing leap at range; once below half
+     * health, a mushroom-cloud blast called down on the target. Animations: tools/gen_kotm_anims.py (k_*).
+     */
+    @Override
+    protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.melee("claw", 9, 5, 40, 24, t -> move("k_swipe", 24, 9, () -> slashAt(t, 4.5, 11, 20, 26))));
+        a.add(Attack.melee("tail_sweep", 8, 4, 90, 26, t -> {
+            play("k_spin", 26);
+            after(6, () -> spinFor(14));
+            after(8, () -> KotmFx.wave(this, position(), 11, 1.0, 2.4, dmg(28), palette()));
+        }));
+        a.add(Attack.melee("slam", 12, 5, 70, 36, t -> {
+            faceNow(t);
+            play("k_slam", 36);
+            slamAt(ahead(6.5, 0, 0), 15, 5.5, 36, 16);
+        }));
+        a.add(Attack.melee("stomp", 14, 3, 110, 30, t -> move("k_stomp", 30, 14, () -> {
+            KotmFx.blast(this, ahead(2, 0, 2), 6, dmg(30), false, palette());
+            KotmFx.wave(this, position(), 22, 1.1, 3.0, dmg(22), palette());
+            KotmFx.shake(server(), position(), 40, 1.6F, 20);
+        })));
+        a.add(Attack.ranged("atomic_breath", 6, 56, 6, 220, 84, t -> {
+            play("k_breath", 84);
+            beamAt(4.2, 7.6, 16, 84, 1.6F, 64, 70, 1.5F);
+            sound(GrumpzillaReg.ROAR.get(), 4F, 0.8F);
+        }));
+        a.add(Attack.ranged("spike_line", 6, 40, 5, 120, 32, t -> move("k_stomp", 30, 13, () -> spikeLine(t, 10, 3.0, 2, 6.5F, 24))));
+        a.add(Attack.ranged("echo_orbs", 10, 60, 4, 160, 60, t -> {
+            play("k_cast", 60);
+            for (int i = 0; i < 3; i++) after(12 + i * 12, () -> lob(t, ahead(3, 9, 0), 3, 9, 1.3F, 20, 4.5F));
+        }));
+        a.add(Attack.ranged("crushing_leap", 16, 44, 4, 200, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 7, 44))));
+        a.add(Attack.ranged("roar", 0, 64, 1, 360, 40, t -> roar()));
+        a.add(Attack.ranged("cataclysm", 0, 70, 7, 420, 62, t -> {
+            play("k_cast", 60);
+            sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_CHARGE, 5F, 0.5F);
+            after(24, () -> nukeAt(t, ahead(2, 13, 0), 13, 60));
+        }).rage());
+    }
+
+    @Override
+    public FxPalette palette() {
+        return FxPalette.BLUE;
+    }
+
+    @Override
+    protected String roarAnim() {
+        return "roar";
+    }
+
     @Override
     protected String defaultTexture() {
         return "grumpzilla";
@@ -82,7 +137,7 @@ public class GrumpzillaEntity extends KotmBeast {
     @Override
     protected String loopAnim(boolean moving) {
         if (!moving) return idleAnim();
-        return isAggressive() || isSprinting() ? "walk_aggro" : walkAnim();
+        return isAggressive() || isSprinting() ? "run" : walkAnim();
     }
 
     @Override
@@ -164,18 +219,6 @@ public class GrumpzillaEntity extends KotmBeast {
     protected void combatTick(LivingEntity target) {
         passives();
         tickSprint(target);
-        if (isAggressive()) {
-            clock = clock + 1 >= CYCLE ? 0 : clock + 1;
-            switch (clock) {
-                case 69 -> smash();
-                case 117, 357 -> roar();
-                case 205 -> bellow();
-                case 261 -> crush();
-                case 381 -> atomic();
-                case 477 -> shove();
-                default -> {}
-            }
-        }
         tickBeam();
     }
 

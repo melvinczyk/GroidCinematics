@@ -314,6 +314,99 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         leapDamage = damage;
     }
 
+    /** Whether the original mod's fixed attack clock still runs (false: the combat brain picks the moves; a mob's combatTick checks it before its switch). */
+    protected boolean legacyClock() {
+        return false;
+    }
+
+    /** A lunge: after {@code windup} ticks it is thrown at the target, and {@code 4} ticks later the blow lands just ahead of it (a blast of {@code radius}). */
+    public void lungeAt(LivingEntity t, int windup, double power, double radius, float damage) {
+        faceNow(t);
+        KotmFx.lane(this, position(), getYRot(), Math.min(distanceTo(t) + 4, power * 9), getBbWidth() * 0.9, windup, palette());
+        after(windup, () -> {
+            faceNow(t);
+            Vec3 d = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize().scale(power);
+            setDeltaMovement(d.x, 0.25, d.z);
+            hasImpulse = true;
+        });
+        after(windup + 5, () -> {
+            KotmFx.blast(this, ahead(getBbWidth() * 0.7 + 1, 1, 0), radius, dmg(damage), false, palette());
+            KotmFx.shake(server(), position(), 30, 0.9F, 10);
+        });
+    }
+
+    /** A flier's dive: straight at the target at {@code speed} blocks a tick, going off where it arrives. */
+    public void diveAt(LivingEntity t, int windup, double speed, double radius, float damage) {
+        faceNow(t);
+        Vec3 aim = t.position();
+        KotmFx.ring(this, aim, radius, windup + 10, palette());
+        after(windup, () -> {
+            Vec3 d = aim.subtract(position());
+            int ticks = (int) Math.max(4, Math.min(30, d.length() / speed));
+            setDeltaMovement(d.scale(1.0 / ticks));
+            hasImpulse = true;
+            after(ticks, () -> {
+                KotmFx.blast(this, position(), radius, dmg(damage), false, palette());
+                KotmFx.wave(this, position(), radius * 2.5, 0.9, 2.0, dmg(damage * 0.4F), palette());
+                KotmFx.crater(server(), position(), Math.min(3.5, radius * 0.5), 10);
+                setDeltaMovement(getDeltaMovement().scale(0.2).add(0, 0.6, 0));
+            });
+        });
+    }
+
+    /** Crescents fanned out ahead: {@code n} of them across {@code fan} degrees, at chest height {@code up}. */
+    public void slashFan(LivingEntity t, int n, float fan, double up, float span, float damage) {
+        faceNow(t);
+        for (int i = 0; i < n; i++) {
+            float yaw = getYRot() + (n == 1 ? 0 : -fan / 2 + fan * i / (n - 1));
+            KotmFx.slash(this, ahead(getBbWidth() * 0.4, up, 0), yaw, span, (i % 2 == 0 ? 15 : -15) + (i - n / 2) * 10, 1.3F, 40, dmg(damage), palette());
+        }
+    }
+
+    /** Crescents flung out all round it (a spin's edge). */
+    public void slashRing(int n, double up, float span, float damage) {
+        for (int i = 0; i < n; i++)
+            KotmFx.slash(this, ahead(0, up, 0), getYRot() + 360F * i / n, span, 0, 1.1F, 26, dmg(damage), palette());
+    }
+
+    /** Spike lines from its feet in {@code n} directions round it. */
+    public void spikeStar(int n, int count, double spacing, float height, float damage) {
+        for (int k = 0; k < n; k++) {
+            double a = Math.PI * 2 * k / n + random.nextDouble() * 0.3;
+            Vec3 dir = new Vec3(Math.cos(a), 0, Math.sin(a));
+            for (int i = 0; i < count; i++) {
+                Vec3 at = position().add(dir.scale(getBbWidth() * 0.6 + 1.5 + i * spacing));
+                KotmFx.pillar(this, at, height * (0.7F + 0.5F * i / count), 1.0F + 0.5F * i / count, 8 + i * 2, dmg(damage));
+            }
+        }
+    }
+
+    private int spinLeft;
+    private float spinStep;
+
+    /** Turns the whole body one full circle over {@code ticks} (a spin attack's turn; its animation holds the pose). */
+    public void spinFor(int ticks) {
+        spinLeft = ticks;
+        spinStep = 360F / ticks;
+        root(ticks);
+    }
+
+    private void spinTick() {
+        if (spinLeft <= 0) return;
+        spinLeft--;
+        float y = getYRot() + spinStep;
+        setYRot(y);
+        yBodyRot = y;
+        yBodyRotO = y - spinStep;
+        yHeadRot = y;
+    }
+
+    /** {@code play} and the hit {@code at} ticks in, in one: the usual shape of an attack. */
+    public void move(String anim, int ticks, int at, Runnable hit) {
+        play(anim, ticks);
+        if (at >= 0) after(at, hit);
+    }
+
     private int leapLanding;
     private double leapRadius;
     private float leapDamage;
@@ -433,6 +526,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
                 }
             }
             leapTick();
+            spinTick();
             brainTick(getTarget());
             combatTick(getTarget());
         }
