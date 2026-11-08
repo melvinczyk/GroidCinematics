@@ -77,7 +77,7 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   Barioth's tornado, Bulldrome's Bullfangos, the six effects (stun with its particle, bleeding, guard crush, terrified, infuriated, themeless), sounds, damage types and
   the `wildmhmonsters` tags. **Not ported:** items (Nargacuga's spike draws as flint, the mod's ammo item), armour, weapons, quests, the guild, the guidebook, achievements,
   the boss themes (owner's call: their plays and stops are cut), the world and player variables (only the terrified screen-shake counter is kept, `M3hVars`), the
-  natural-spawn placeholder entities and their spawn procedures. `/groid m3h summon <mob>|cleanup`. Replaces the 0.184.0 port on the KOTM chassis (`kotm_<mob>`, removed).
+  natural-spawn placeholder entities and their spawn procedures. `/groid m3h summon <mob>|cleanup`; dev frames `-Pautoshot=m3hall [-Pm3honly=arzuros,...]` (third person, every attack each monster starts on its own, four frames each, `m3hall_<mob>_<anim>_<n>.png`; the log names attacks not seen, `[m3hall]`). Replaces the 0.184.0 port on the KOTM chassis (`kotm_<mob>`, removed).
 
 - **Saint's Dragons** by Leon Saint (MIT, 0.9.88): the Draconian Swarm (Latcher, Winged, Whettled) only, in `added/saintsdragons`, as the post-Azazel null mobs.
   Their async dragon pathfinder is replaced by the vanilla flying path; no Nucleus, armour, config. **TODO (post-Azazel): no spawns yet** (docs/proposals/POST_AZAZEL.md).
