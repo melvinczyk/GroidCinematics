@@ -69,14 +69,15 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   mushroom cloud model and textures; **Ben's Titans** (GPL-3.0): the Dagonzilla beam and pulse textures and the titan portals (`textures/kotm/fx/`,
   `tools/port_kotm_fx.py`; docs/NOTICE-kotm.txt). Dev frames `-Pautoshot=kotmfx`.
 
-- **M3H (Monster Hunter: Heaven and Hell)** (`M3H-1.5.3-1.20.1.jar`, modid `mhheavenandhell`, MCreator; 2026-11-08): the owner's eleven Beast picks, mobs only, in `added/kotm/m3h` on the KOTM
-  chassis (`M3hBeast`, `M3hBeasts`, `M3hReg`; registered as `kotm_<name>` from `KotmBoot`; resources under `*/kotm/m3h/`, `tools/port_kotm_assets.py`). **Licence: not checked yet; no
-  author permission recorded.** **Arzuros, Barioth, Basarios, Bulldrome, Nargacuga, Plesioth** (M3H's, not Unnamed Monster's), **Popo, Rhenokaika, Tetsucabra, Uragaan, Zamtrios.**
-  Each attack is the original's (decompiled `<Mob>AttacksProcedure`, `WildAssault`, `Fireball`): its animation, the ticks its blows land, damage and reach, now picked by the combat brain,
-  with the kit's blasts and crescents on each blow; roar, leap, rage texture below half health, wild assault as the enraged ultimate. One kit move each for a target out of reach.
-  Health is the original's times 1.75; Bulldrome and Popo are grown (render 1.6 and 1.5) to boss size. **Not ported:** items, armour, weapons, quests, the guild, themes, the mod's
-  effects (stun, bleeding, guard crush, terror: wither, slowness and weakness stand in), the wild-assault hitbox entities, spawn entities, natural spawns, the Not picks.
-  `/groid kotm summon <name>`; dev frames `-Pautoshot=kotmfx -Pkotmonly=arzuros,...`.
+- **M3H (Monster Hunter: Heaven and Hell)** (`M3H-1.5.3-1.20.1.jar`, modid `mhheavenandhell`, MCreator; 2026-11-08): the owner's eleven Beast picks, ported **1:1** in `added/m3h`
+  by `tools/port_m3h.py` (decompiled with ForgeFlower, package renamed, SRG remapped, ids moved to `groidcinematics:m3h_*`; `--assets` copies the resources). **Licence: not
+  checked yet; no author permission recorded.** **Arzuros, Barioth, Basarios, Bulldrome, Nargacuga, Plesioth** (M3H's, not Unnamed Monster's), **Popo, Rhenokaika, Tetsucabra,
+  Uragaan, Zamtrios**, with their own AI unchanged: each `<Mob>TimerProcedure` (attack, wild-assault and leap clocks, rage), `AttacksProcedure` (on a landed hit),
+  `ROARProcedure` (on taking a target), `WildAssaultProcedure` and its hitbox entity, `FireballProcedure`; the projectiles (wind ball, strong fireball, Nargacuga's spike),
+  Barioth's tornado, Bulldrome's Bullfangos, the six effects (stun with its particle, bleeding, guard crush, terrified, infuriated, themeless), sounds, damage types and
+  the `wildmhmonsters` tags. **Not ported:** items (Nargacuga's spike draws as flint, the mod's ammo item), armour, weapons, quests, the guild, the guidebook, achievements,
+  the boss themes (owner's call: their plays and stops are cut), the world and player variables (only the terrified screen-shake counter is kept, `M3hVars`), the
+  natural-spawn placeholder entities and their spawn procedures. `/groid m3h summon <mob>|cleanup`. Replaces the 0.184.0 port on the KOTM chassis (`kotm_<mob>`, removed).
 
 - **Saint's Dragons** by Leon Saint (MIT, 0.9.88): the Draconian Swarm (Latcher, Winged, Whettled) only, in `added/saintsdragons`, as the post-Azazel null mobs.
   Their async dragon pathfinder is replaced by the vanilla flying path; no Nucleus, armour, config. **TODO (post-Azazel): no spawns yet** (docs/proposals/POST_AZAZEL.md).

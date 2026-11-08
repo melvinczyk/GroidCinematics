@@ -1,0 +1,289 @@
+package com.groid.cinematics.added.m3h.procedures;
+
+import java.util.Comparator;
+import javax.annotation.Nullable;
+import com.groid.cinematics.added.m3h.M3hBoot;
+import com.groid.cinematics.added.m3h.entity.RhenokaikaEntity;
+import com.groid.cinematics.added.m3h.M3hMobEffects;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ClipContext.Block;
+import net.minecraft.world.level.ClipContext.Fluid;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.registries.ForgeRegistries;
+
+@EventBusSubscriber
+public class RhenokaikaROARProcedure {
+   @SubscribeEvent
+   public static void onEntitySetsAttackTarget(LivingChangeTargetEvent event) {
+      execute(event, event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getOriginalTarget(), event.getEntity());
+   }
+
+   public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
+      execute((Event)null, world, x, y, z, entity, sourceentity);
+   }
+
+   private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
+      if (entity != null && sourceentity != null) {
+         if (sourceentity instanceof RhenokaikaEntity) {
+            boolean var10000;
+            label138: {
+               if (sourceentity instanceof RhenokaikaEntity) {
+                  RhenokaikaEntity _datEntL1 = (RhenokaikaEntity)sourceentity;
+                  if (_datEntL1.getEntityData().get(RhenokaikaEntity.DATA_rhenoroar)) {
+                     var10000 = true;
+                     break label138;
+                  }
+               }
+
+               var10000 = false;
+            }
+
+            if (var10000) {
+               if (sourceentity instanceof LivingEntity) {
+                  LivingEntity _entity = (LivingEntity)sourceentity;
+                  if (!_entity.level().isClientSide()) {
+                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 10, false, false));
+                  }
+               }
+
+               if (sourceentity instanceof RhenokaikaEntity) {
+                  ((RhenokaikaEntity)sourceentity).setAnimation("rhenokaikaroar");
+               }
+
+               M3hBoot.queueServerWork(30, () -> {
+                  if (world instanceof Level _level) {
+                     if (!_level.isClientSide()) {
+                        _level.playSound((Player)null, BlockPos.containing(x, y, z), (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:m3h_rhenokaikaroar")), SoundSource.HOSTILE, 4.0F, -0.5F);
+                     } else {
+                        _level.playLocalSound(x, y, z, (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:m3h_rhenokaikaroar")), SoundSource.HOSTILE, 4.0F, -0.5F, false);
+                     }
+                  }
+
+               });
+               M3hBoot.queueServerWork(40, () -> {
+                  Vec3 _center0 = new Vec3(x, y, z);
+
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center0, _center0)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
+                     if (entityiterator instanceof LivingEntity _entity) {
+                        if (!_entity.level().isClientSide()) {
+                           _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 40, 10, false, false));
+                        }
+                     }
+                  }
+
+                  if (sourceentity instanceof RhenokaikaEntity _datEntSetL) {
+                     _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoroarpartices, true);
+                  }
+
+                  M3hBoot.queueServerWork(50, () -> {
+                     if (sourceentity instanceof RhenokaikaEntity _datEntSetL) {
+                        _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoroarpartices, false);
+                     }
+
+                  });
+               });
+               if (sourceentity instanceof RhenokaikaEntity) {
+                  RhenokaikaEntity _datEntSetL = (RhenokaikaEntity)sourceentity;
+                  _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoroar, false);
+               }
+            } else {
+               label131: {
+                  if (sourceentity instanceof RhenokaikaEntity) {
+                     RhenokaikaEntity _datEntL13 = (RhenokaikaEntity)sourceentity;
+                     if (_datEntL13.getEntityData().get(RhenokaikaEntity.DATA_rhenoWA)) {
+                        var10000 = true;
+                        break label131;
+                     }
+                  }
+
+                  var10000 = false;
+               }
+
+               if (var10000) {
+                  RhenoWildAssaultProcedure.execute(world, x, y, z, entity, sourceentity);
+               }
+            }
+
+            label124: {
+               if (sourceentity instanceof RhenokaikaEntity) {
+                  RhenokaikaEntity _datEntL14 = (RhenokaikaEntity)sourceentity;
+                  if (_datEntL14.getEntityData().get(RhenokaikaEntity.DATA_rhenorage)) {
+                     var10000 = true;
+                     break label124;
+                  }
+               }
+
+               var10000 = false;
+            }
+
+            if (var10000) {
+               label117: {
+                  if (sourceentity instanceof RhenokaikaEntity) {
+                     RhenokaikaEntity _datEntL15 = (RhenokaikaEntity)sourceentity;
+                     if (_datEntL15.getEntityData().get(RhenokaikaEntity.DATA_rhenorageroar)) {
+                        var10000 = true;
+                        break label117;
+                     }
+                  }
+
+                  var10000 = false;
+               }
+
+               if (var10000) {
+                  if (sourceentity instanceof LivingEntity) {
+                     LivingEntity _entity = (LivingEntity)sourceentity;
+                     if (!_entity.level().isClientSide()) {
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 10, false, false));
+                     }
+                  }
+
+                  if (sourceentity instanceof LivingEntity) {
+                     LivingEntity _entity = (LivingEntity)sourceentity;
+                     if (!_entity.level().isClientSide()) {
+                        _entity.addEffect(new MobEffectInstance(MobEffects.HEAL, 1, 1, false, false));
+                     }
+                  }
+
+                  if (sourceentity instanceof RhenokaikaEntity) {
+                     ((RhenokaikaEntity)sourceentity).setAnimation("rhenokaikaroar");
+                  }
+
+                  M3hBoot.queueServerWork(30, () -> {
+                     if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                           _level.playSound((Player)null, BlockPos.containing(x, y, z), (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:m3h_rhenokaikaroar")), SoundSource.HOSTILE, 4.0F, -0.5F);
+                        } else {
+                           _level.playLocalSound(x, y, z, (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:m3h_rhenokaikaroar")), SoundSource.HOSTILE, 4.0F, -0.5F, false);
+                        }
+                     }
+
+                  });
+                  M3hBoot.queueServerWork(40, () -> {
+                     Vec3 _center1 = new Vec3(x, y, z);
+
+                     for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center1, _center1)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
+                        if (entityiterator instanceof LivingEntity _entity) {
+                           if (!_entity.level().isClientSide()) {
+                              _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 40, 10, false, false));
+                           }
+                        }
+                     }
+
+                     if (sourceentity instanceof RhenokaikaEntity _datEntSetL) {
+                        _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoroarpartices, true);
+                     }
+
+                     M3hBoot.queueServerWork(50, () -> {
+                        if (sourceentity instanceof RhenokaikaEntity _datEntSetL) {
+                           _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoroarpartices, false);
+                        }
+
+                     });
+                  });
+                  if (sourceentity instanceof RhenokaikaEntity) {
+                     RhenokaikaEntity _datEntSetL = (RhenokaikaEntity)sourceentity;
+                     _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenorageroar, false);
+                  }
+               }
+            }
+
+            if (sourceentity.getPersistentData().getDouble("RhenoLeapTimer") != 0.0D && sourceentity.getPersistentData().getDouble("RhenoLeapTimerATK") != 0.0D) {
+               sourceentity.getPersistentData().putDouble("RhenoLeapTimer", sourceentity.getPersistentData().getDouble("RhenoLeapTimer") - 1.0D);
+            } else {
+               label106: {
+                  if (sourceentity instanceof RhenokaikaEntity) {
+                     RhenokaikaEntity _datEntL30 = (RhenokaikaEntity)sourceentity;
+                     if (_datEntL30.getEntityData().get(RhenokaikaEntity.DATA_rhenoroar)) {
+                        var10000 = true;
+                        break label106;
+                     }
+                  }
+
+                  var10000 = false;
+               }
+
+               if (!var10000) {
+                  if (sourceentity instanceof LivingEntity) {
+                     LivingEntity _livEnt31 = (LivingEntity)sourceentity;
+                     if (_livEnt31.hasEffect((MobEffect)M3hMobEffects.STUN.get())) {
+                        return;
+                     }
+                  }
+
+                  if (Math.random() < 0.6D || sourceentity.getPersistentData().getDouble("RhenoLeapTimerATK") == 0.0D) {
+                     sourceentity.getPersistentData().putDouble("RhenoWATimer", 200.0D);
+                     sourceentity.getPersistentData().putDouble("RhenoAttackTimer", 125.0D);
+                     if (sourceentity instanceof LivingEntity) {
+                        LivingEntity _entity = (LivingEntity)sourceentity;
+                        if (!_entity.level().isClientSide()) {
+                           _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 10, false, false));
+                        }
+                     }
+
+                     if (sourceentity instanceof RhenokaikaEntity) {
+                        ((RhenokaikaEntity)sourceentity).setAnimation("leap");
+                     }
+
+                     if (sourceentity instanceof RhenokaikaEntity) {
+                        RhenokaikaEntity _datEntSetL = (RhenokaikaEntity)sourceentity;
+                        _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoattack, false);
+                     }
+
+                     M3hBoot.queueServerWork(15, () -> {
+                        if (world instanceof Level _level) {
+                           if (!_level.isClientSide()) {
+                              _level.playSound((Player)null, BlockPos.containing(x, y, z), (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:m3h_fwoosh")), SoundSource.HOSTILE, 4.0F, 1.0F);
+                           } else {
+                              _level.playLocalSound(x, y, z, (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:m3h_fwoosh")), SoundSource.HOSTILE, 4.0F, 1.0F, false);
+                           }
+                        }
+
+                        if (world instanceof Level _level) {
+                           if (!_level.isClientSide()) {
+                              _level.playSound((Player)null, BlockPos.containing(x, y, z), (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:m3h_fwoosh")), SoundSource.HOSTILE, 4.0F, 1.0F);
+                           } else {
+                              _level.playLocalSound(x, y, z, (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:m3h_fwoosh")), SoundSource.HOSTILE, 4.0F, 1.0F, false);
+                           }
+                        }
+
+                        if (sourceentity instanceof RhenokaikaEntity _datEntSetL) {
+                           _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoroarpartices, true);
+                        }
+
+                        sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 2.0D, 0.8D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 2.0D);
+                        M3hBoot.queueServerWork(15, () -> {
+                           if (sourceentity instanceof RhenokaikaEntity _datEntSetL) {
+                              _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoroarpartices, false);
+                           }
+
+                           sourceentity.setDeltaMovement(new Vec3(0.0D, -1.0D, 0.0D));
+                        });
+                     });
+                     sourceentity.getPersistentData().putDouble("RhenoLeapTimerATK", 1.0D);
+                  }
+
+                  sourceentity.getPersistentData().putDouble("RhenoLeapTimer", 280.0D);
+               }
+            }
+         }
+
+      }
+   }
+}
