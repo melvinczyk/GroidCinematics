@@ -2,7 +2,7 @@
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-722	 
+723	 
 18	  
 4	   
 1	    
@@ -188,7 +188,7 @@
 1	 12
 1	 135 25
 1	 15
-2	 180 0
+3	 180 0
 1	 180 10
 1	 180 22
 1	 180 5
@@ -585,6 +585,7 @@
 1	 move 
 1	 move(s) set
 1	 move(s) set, the rest as written
+1	 moves 
 1	 ms
 1	 must be [x, y, z]
 1	 must be at least 1
@@ -804,7 +805,7 @@
 1	#version 150
 1	#version 430\\n#define USE_SSBO 1
 10	$
-1	$1
+2	$1
 1	$1$1
 1	$1.0
 1	$|^what (?:mobs|monsters) (?:do you|can you) (?:see|sense|feel)
@@ -1067,7 +1068,7 @@
 1	*turns away*
 17	+
 1	+-*/^
-23	,
+24	,
 91	, 
 1	, Paladin third (untouched) 
 2	, about 
@@ -1230,6 +1231,7 @@
 1	.*\\\\bwhat (have|has) you (told|whispered|taught|said)\\\\b.*
 1	.*\\\\bwhat did you (tell|whisper|teach) me\\\\b.*
 1	.*lvl:[1-9].*
+1	.*~ ~ ~(\\\\d+).*
 6	..
 6	...
 1	... 
@@ -1295,7 +1297,7 @@
 1	.part
 4	.passive
 1	.pdb
-138	.png
+139	.png
 1	.primary
 1	.rise
 2	.sub
@@ -6887,10 +6889,11 @@
 1	\\u03a9
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
 1	\\ue001
-10	]
+11	]
 1	]  surfaceY=
 1	] 4 -60 12 180 0
 1	] angle, /view stop
+1	] run tp @s 0.5 -60 
 1	],
 1	]\\n
 4	^
@@ -6965,7 +6968,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-46	_
+48	_
 1	_%s
 1	_1
 3	_1.png
@@ -10330,8 +10333,8 @@
 2	effect give 
 1	effect give @e[tag=abs_20] minecraft:absorption 60 4 true
 1	effect give @e[tag=abs_4] minecraft:absorption 60 0 true
-1	effect give @s fire_resistance infinite 0 true
-1	effect give @s instant_health 1 10 true
+2	effect give @s fire_resistance infinite 0 true
+2	effect give @s instant_health 1 10 true
 1	effect give @s levitation infinite 255 true
 3	effect give @s minecraft:absorption 100000 4 true
 16	effect give @s minecraft:fire_resistance 100000 0 true
@@ -10650,6 +10653,7 @@
 1	excuse
 11	execute
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
+1	execute as @e[type=
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
 1	execute as @e[type=alexscaves:tremorzilla] run data merge entity @s {}
 1	execute as @e[type=groidcinematics:annihilation_alpha] run data merge entity @s {NoAI:1b}
@@ -11289,9 +11293,9 @@
 2	gamerule doWeatherCycle false
 2	gamerule logAdminCommands false
 4	gamerule mobGriefing false
-1	gamerule mobGriefing true
+2	gamerule mobGriefing true
 6	gamerule screenShake false
-34	gamerule sendCommandFeedback false
+35	gamerule sendCommandFeedback false
 5	gamerule sendCommandFeedback true
 2	gang
 3	gap
@@ -11786,7 +11790,7 @@
 1	groid immortal stage
 1	groid immortal wake
 1	groid king preview
-2	groid kotm move 
+3	groid kotm move 
 1	groid leviathan anim 
 1	groid leviathan clear
 1	groid leviathan death
@@ -13399,6 +13403,7 @@
 1	kaizo_knight_beam
 1	kaizo_roaring_knife
 1	kaizo_slash
+1	kall_
 1	kamehameha
 2	kamehameha_beam
 2	kamehameha_orb
@@ -13448,7 +13453,7 @@
 1	kill @e[tag=
 1	kill @e[tag=fxcam]
 1	kill @e[tag=groid_portrait]
-3	kill @e[type=
+4	kill @e[type=
 1	kill @e[type=!minecraft:player,distance=..120]
 1	kill @e[type=!minecraft:player,distance=..200]
 1	kill @e[type=!minecraft:player,type=!cataclysm:the_leviathan]
@@ -13463,7 +13468,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 33	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-33	kill @e[type=!player]
+34	kill @e[type=!player]
 1	kill @e[type=#groidcinematics:dagonzillas]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
@@ -13599,6 +13604,8 @@
 1	kotm_vissiyah_phase_one
 1	kotm_vissiyah_phase_three
 1	kotm_vissiyah_phase_two
+5	kotmall
+1	kotmall 
 5	kotmfx
 1	kraken
 1	ks
@@ -14934,7 +14941,7 @@
 1	mountain
 5	mouth
 18	move
-2	move 
+3	move 
 1	move.forwards
 3	movehornattack
 18	movement
@@ -18930,6 +18937,7 @@
 1	tp @s 0.5 -60 -14.5 0 0
 3	tp @s 0.5 -60 -14.5 0 10
 2	tp @s 0.5 -60 -14.5 0 5
+1	tp @s 0.5 -60 -14.5 0 8
 1	tp @s 0.5 -60 -4.5 0 8
 1	tp @s 0.5 -60 -6.5 0 5
 1	tp @s 0.5 -60 -8.5 0 -12

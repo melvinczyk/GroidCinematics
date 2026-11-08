@@ -116,4 +116,4 @@ Block damage happens only under `mobGriefing`, never to wither-immune blocks or 
 | King Gumborah | (its own) | its head beams blow out the ground, landings send a shockwave and crater, kicks fling a crescent and a ring | (its own) |
 
 Health went up about 1.75x (Jet Oxuwar, Anguirus and Nectra more, being small), follow range to 112.
-Dev frames: `./gradlew runClient -Pautoshot=kotmfx [-Pkotmonly=grumpzilla,vissiyah]` (third person, three frames per attack; the list is the signature moves). `/groid kotm move <name>` forces any attack, King Gumborah's gum moves too.
+Dev frames: `-Pautoshot=kotmall [-Pkotmonly=kinghog]` films every move each beast has (read off the live entity; frames `kall_<beast>_<move>_<1-4>.png`). `./gradlew runClient -Pautoshot=kotmfx [-Pkotmonly=grumpzilla,vissiyah]` (third person, three frames per attack; the list is the signature moves). `/groid kotm move <name>` forces any attack, King Gumborah's gum moves too.
