@@ -131,7 +131,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     protected BossEvent.BossBarColor barColor() { return BossEvent.BossBarColor.RED; }
     /** False for a helper or a small phase: no bar on the screen. */
     protected boolean hasBossBar() { return true; }
-    protected double meleeSpeed() { return 1.2D; }
+    protected double meleeSpeed() { return 1.0D; }
     /** Squared reach of the melee goal; big bodies need much more than vanilla's. */
     protected double meleeReachSqr(LivingEntity target) { return getBbWidth() * getBbWidth() * 2.0D + target.getBbWidth(); }
     /** Damage this body ignores (the original's {@code hurt} filter). */
@@ -196,7 +196,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
             enraged = true;
             var speed = getAttribute(Attributes.MOVEMENT_SPEED);
             if (speed != null && speed.getModifier(ENRAGE_SPEED) == null)
-                speed.addPermanentModifier(new AttributeModifier(ENRAGE_SPEED, "kotm enraged", 0.25, AttributeModifier.Operation.MULTIPLY_BASE));
+                speed.addPermanentModifier(new AttributeModifier(ENRAGE_SPEED, "kotm enraged", 0.1, AttributeModifier.Operation.MULTIPLY_BASE));
             onEnrage();
             nextAttackAt = age + 40;
             return;
@@ -770,6 +770,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         super.aiStep();
         if (level().isClientSide) return;
         age++;
+        if (isActing() && !isRooted()) getNavigation().stop();   // no walking under an attack pose: the legs would freeze and the body glide (lunges and leaps move it themselves)
         if (isRooted()) {
             getNavigation().stop();
             setDeltaMovement(getDeltaMovement().multiply(0.0D, 1.0D, 0.0D));

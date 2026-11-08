@@ -117,3 +117,26 @@ Block damage happens only under `mobGriefing`, never to wither-immune blocks or 
 
 Health went up about 1.75x (Jet Oxuwar, Anguirus and Nectra more, being small), follow range to 112.
 Dev frames: `-Pautoshot=kotmall [-Pkotmonly=kinghog]` films every move each beast has (read off the live entity; frames `kall_<beast>_<move>_<1-4>.png`). `./gradlew runClient -Pautoshot=kotmfx [-Pkotmonly=grumpzilla,vissiyah]` (third person, three frames per attack; the list is the signature moves). `/groid kotm move <name>` forces any attack, King Gumborah's gum moves too.
+
+## Themed kits (2026-11-08)
+
+Owner's call: every beast fights with moves built on its own body and theme; the shared moves (spikes, fissures, marches, grabs, slams, the old
+waves) stay only as rare fillers (weight 1). The mushroom cloud is Grugantuar's alone (its reactor `overload`); every other beast has its own ultimate.
+
+| Beast | Its kit | Ultimate (enraged) |
+|---|---|---|
+| Grumpzilla (Warden) | sonic boom (jaw open, rings of force down a line, darkness), jaw crunch (bite, hold, shake, spit), blind hunt (darkness; whoever moves gets a sonic burst, sneaking hides you), sculk bloom (rings of sculk pools, tendril cage), tail scythe | deep dark collapse (dark, pulled in, one arena-wide sonic shockwave) |
+| Vissiyah | phoenix dive (lava ring on landing), searing wingbeat (crescents, burning lane), magma tail lash, sun breath | solar flare (magma rains, then a pillar of fire on the target) |
+| Grugantuar | piston uppercut (launches you), tesla cage (four pylons arc), reactor vent (poison pools, venting blasts) | overload (the mushroom cloud) |
+| Jet Oxuwar | afterburner charge (burning trail), lightning rod (chain lightning), turbine vortex | supersonic (five passes through the target, a boom each) |
+| Kinghog | royal decree (three Piglin Brutes of his court), gold hurl, twin fists (lava where they land), barter bomb | nether throne (lava rings, his court, four quakes) |
+| Dragan | saber dance (three fans then a lunge), rift cut (portal behind, one vertical cut) | thousand cuts (four portal-steps, sabers, pink beam down) |
+| Anglopine | abyss maw (pulls in, then bites), quill barrage, sand ambush (sinks, bursts up under you) | angler's abyss (dark but the lure, sand drains in, quill star) |
+| Titanosalmon | upstream leap (frost pools on landing), riptide (whirl and pull, burst), bubble prison (lifted, then slammed) | tsunami |
+| Nostarion | antler toss, root snare (cherry trunks, held), spring bloom (heals, pools) | eternal spring (rings of cherry trunks, petals, pink light) |
+| Anguirus | ball rush (three rolls), geode burst (amethyst ring shatters outward) | geode heart (dome, cage, chime, burst) |
+| Nectra, Nectra (fish) | stinger lance (dive, poison), honey trap, hive call | queen's wrath (the hive, honey floods, stinger rain) |
+| Lucimus | judgement (ring of light, then the middle), radiance (blinding flash) | dawnbreaker (a vast beam of light, rings out) |
+
+Gaits: walk/run loops play at the rate the body moves (`strideSpeed()`, about the speed attribute; `runStride()`), a run at walking pace falls back
+to the walk; lunges go off on contact (`dash`). Check: `-Pautoshot=kotmwalk` (attacks held, `KotmBeast.devNoAttacks`), `-Pautoshot=kotmall`.

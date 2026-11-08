@@ -62,27 +62,32 @@ public class VissiyahEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        a.add(Attack.ranged("phoenix_dive", 10, 48, 7, 160, 40, t -> { play("k_leap", 36); after(8, () -> leapAt(t, 16, 7, 40)); after(30, () -> lavaRing(position(), 8, 7)); }));
+        a.add(Attack.ranged("searing_wingbeat", 4, 32, 7, 100, 30, t -> move("k_swipe", 28, 10, () -> { slashFan(t, 5, 70, 4, 9, 22); KotmFx.lane(this, position(), getYRot(), 26, 6, 10, palette()); for (int i = 1; i <= 5; i++) KotmFx.zone(this, ahead(i * 5, 0, 0), 3, 120, 3, dmg(4), palette()); })));
+        a.add(Attack.melee("magma_tail_lash", 12, 6, 80, 30, t -> { play("k_spin", 30); after(6, () -> spinFor(14)); after(10, () -> { slashRing(8, 1.0, 9, dmg(22)); lavaRing(position(), 7, 10); }); }));
+        a.add(Attack.ranged("sun_breath", 6, 56, 6, 200, 70, t -> { play("k_breath", 70); beamAt(4, 9, 16, 70, 2.2F, 64, 60, 2.0F); }));
         // third wave: hatchlings called from her brood, fire tornadoes, the breath swept round, a wing buffet that hurls everything back.
-        a.add(Attack.ranged("brood", 0, 50, 3, 500, 40, t -> { play("roar", 40); for (int i = 0; i < 3; i++) after(10 + i * 5, () -> { var h = VissiyahReg.ONE.get().create(level()); if (h != null) { h.moveTo(ahead(3, 0, (random.nextDouble() - 0.5) * 8)); h.setTarget(t); level().addFreshEntity(h); KotmFx.blast(this, h.position(), 2, 0, false, palette()); } }); }));
-        a.add(Attack.ranged("fire_tornadoes", 6, 56, 5, 240, 50, t -> { play("k_rise", 50); after(16, () -> tornadoes(2, 2.5F, 16, 160, 28)); }));
-        a.add(Attack.ranged("inferno_sweep", 0, 40, 4, 260, 92, t -> { play("k_breath", 92); spinBeam(3.6, 9.4, 18, 92, 1.6F, 40, 60, 5F); }));
-        a.add(Attack.melee("wing_buffet", 14, 4, 140, 40, t -> { play("k_brace", 40); after(30, () -> { for (LivingEntity v : KotmFx.around(level(), this, position(), 16)) { KotmFx.hit(this, v, dmg(20), false); KotmFx.fling(v, position(), 3.0, 1.0); } KotmFx.wave(this, position(), 20, 1.4, 3, dmg(14), palette()); }); }));
+        a.add(Attack.ranged("brood", 0, 50, 1, 500, 40, t -> { play("roar", 40); for (int i = 0; i < 3; i++) after(10 + i * 5, () -> { var h = VissiyahReg.ONE.get().create(level()); if (h != null) { h.moveTo(ahead(3, 0, (random.nextDouble() - 0.5) * 8)); h.setTarget(t); level().addFreshEntity(h); KotmFx.blast(this, h.position(), 2, 0, false, palette()); } }); }));
+        a.add(Attack.ranged("fire_tornadoes", 6, 56, 1, 240, 50, t -> { play("k_rise", 50); after(16, () -> tornadoes(2, 2.5F, 16, 160, 28)); }));
+        a.add(Attack.ranged("inferno_sweep", 0, 40, 1, 260, 92, t -> { play("k_breath", 92); spinBeam(3.6, 9.4, 18, 92, 1.6F, 40, 60, 5F); }));
+        a.add(Attack.melee("wing_buffet", 14, 1, 140, 40, t -> { play("k_brace", 40); after(30, () -> { for (LivingEntity v : KotmFx.around(level(), this, position(), 16)) { KotmFx.hit(this, v, dmg(20), false); KotmFx.fling(v, position(), 3.0, 1.0); } KotmFx.wave(this, position(), 20, 1.4, 3, dmg(14), palette()); }); }));
         // signature: fire from the sky. She rises on her wings and beams of fire fall round the target; she spits lava that pools; walls of flame roll out.
-        a.add(Attack.ranged("sky_fire", 6, 60, 6, 200, 60, t -> { play("k_rise", 60); root(60); skyBeams(t, 7, 9, 6, 1.4F, 50, 40); }));
-        a.add(Attack.ranged("lava_spit", 8, 56, 5, 150, 50, t -> { play("k_breath", 50); root(50); for (int i = 0; i < 5; i++) after(14 + i * 6, () -> { var o = KotmFx.orb(this, ahead(3.6, 9.4, 0), Vec3.ZERO, 1.2F, dmg(18), 3.5F, palette()); lobOrb(o, t, 8); o.pool(3); }); }));
-        a.add(Attack.melee("flame_walls", 22, 5, 120, 36, t -> { play("k_swipe", 24); walls(t, 3, 7, 14, 1.0F, 30); }));
-        a.add(Attack.melee("sweep", 10, 4, 60, 40, t -> { faceNow(t); sweep(); }));
-        a.add(Attack.melee("slam", 10, 3, 80, 26, t -> { faceNow(t); slam(); after(12, () -> KotmFx.wave(this, ahead(5, 0, 0), 14, 0.9, 2.4, dmg(24), palette())); }));
-        a.add(Attack.melee("quake", 14, 3, 140, 40, t -> quake()));
-        a.add(Attack.melee("titan_slam", 13, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(7, 0, 0), 15, 6.5, 40, 18); }));
-        a.add(Attack.melee("tail_whip", 9, 4, 90, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 2.5, 8, 26); KotmFx.wave(this, position(), 12, 1.0, 2.2, dmg(22), palette()); }); }));
-        a.add(Attack.melee("eruption", 16, 3, 150, 30, t -> move("k_stomp", 30, 13, () -> { spikeStar(6, 5, 2.6, 7, 26); KotmFx.wave(this, position(), 18, 1.0, 2.6, dmg(20), palette()); })));
-        a.add(Attack.ranged("atomic_breath", 6, 64, 6, 220, 92, t -> { play("k_breath", 92); beamAt(3.6, 9.4, 18, 92, 2.0F, 72, 80, 1.3F); sound(VissiyahReg.ROAR.get(), 5F, 0.8F); }));
-        a.add(Attack.ranged("sky_blasts", 10, 50, 2, 240, 120, t -> skyBlasts()));
-        a.add(Attack.ranged("firestorm", 10, 60, 4, 170, 70, t -> { play("k_cast", 70); for (int i = 0; i < 3; i++) after(14 + i * 14, () -> lob(t, ahead(2, 12, 0), 4, 12, 1.4F, 22, 4.5F)); }));
-        a.add(Attack.ranged("meteor_leap", 16, 48, 4, 200, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 11, 7.5, 46))));
+        a.add(Attack.ranged("sky_fire", 6, 60, 1, 200, 60, t -> { play("k_rise", 60); root(60); skyBeams(t, 7, 9, 6, 1.4F, 50, 40); }));
+        a.add(Attack.ranged("lava_spit", 8, 56, 1, 150, 50, t -> { play("k_breath", 50); root(50); for (int i = 0; i < 5; i++) after(14 + i * 6, () -> { var o = KotmFx.orb(this, ahead(3.6, 9.4, 0), Vec3.ZERO, 1.2F, dmg(18), 3.5F, palette()); lobOrb(o, t, 8); o.pool(3); }); }));
+        a.add(Attack.melee("flame_walls", 22, 1, 120, 36, t -> { play("k_swipe", 24); walls(t, 3, 7, 14, 1.0F, 30); }));
+        a.add(Attack.melee("sweep", 10, 1, 60, 40, t -> { faceNow(t); sweep(); }));
+        a.add(Attack.melee("slam", 10, 1, 80, 26, t -> { faceNow(t); slam(); after(12, () -> KotmFx.wave(this, ahead(5, 0, 0), 14, 0.9, 2.4, dmg(24), palette())); }));
+        a.add(Attack.melee("quake", 14, 1, 140, 40, t -> quake()));
+        a.add(Attack.melee("titan_slam", 13, 1, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(7, 0, 0), 15, 6.5, 40, 18); }));
+        a.add(Attack.melee("tail_whip", 9, 1, 90, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 2.5, 8, 26); KotmFx.wave(this, position(), 12, 1.0, 2.2, dmg(22), palette()); }); }));
+        a.add(Attack.melee("eruption", 16, 1, 150, 30, t -> move("k_stomp", 30, 13, () -> { spikeStar(6, 5, 2.6, 7, 26); KotmFx.wave(this, position(), 18, 1.0, 2.6, dmg(20), palette()); })));
+        a.add(Attack.ranged("atomic_breath", 6, 64, 1, 220, 92, t -> { play("k_breath", 92); beamAt(3.6, 9.4, 18, 92, 2.0F, 72, 80, 1.3F); sound(VissiyahReg.ROAR.get(), 5F, 0.8F); }));
+        a.add(Attack.ranged("sky_blasts", 10, 50, 1, 240, 120, t -> skyBlasts()));
+        a.add(Attack.ranged("firestorm", 10, 60, 1, 170, 70, t -> { play("k_cast", 70); for (int i = 0; i < 3; i++) after(14 + i * 14, () -> lob(t, ahead(2, 12, 0), 4, 12, 1.4F, 22, 4.5F)); }));
+        a.add(Attack.ranged("meteor_leap", 16, 48, 1, 200, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 11, 7.5, 46))));
         a.add(Attack.ranged("roar", 0, 64, 1, 400, 40, t -> roar()));
-        a.add(Attack.ranged("inferno", 0, 72, 7, 400, 72, t -> { play("k_cast", 70); after(26, () -> nukeAt(t, ahead(2, 14, 0), 14, 66)); }).rage());
+        a.add(Attack.ranged("solar_flare", 0, 72, 7, 420, 90, t -> solarFlare(t)).rage());
     }
 
     @Override
@@ -254,5 +259,19 @@ public class VissiyahEntity extends KotmBeast {
     @Override
     protected void playStepSound(BlockPos pos, BlockState block) {
         playSound(VissiyahReg.WALK.get(), 0.15F, 1.0F);
+    }
+
+    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+
+    private void lavaRing(Vec3 c, double r, int n) {
+        for (int i = 0; i < n; i++) { double a = 2 * Math.PI * i / n; KotmFx.zone(this, c.add(Math.cos(a) * r, 0, Math.sin(a) * r), 3, 140, 3, dmg(5), palette()); }
+    }
+
+    /** Rises on her wings and calls the sun down: molten rock rains over the arena, then a pillar of fire on the target. */
+    private void solarFlare(LivingEntity t) {
+        play("k_rise", 90); root(90);
+        sound(net.minecraft.sounds.SoundEvents.BLAZE_SHOOT, 6F, 0.4F);
+        skyRain(t, 18, 16, 60, 2.2F, dmg(30), 5F, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState(), 3);
+        after(64, () -> { LivingEntity tt = getTarget(); if (tt != null) { KotmFx.skyBeam(this, tt.position(), 60, 20, 30, 6F, dmg(70), palette()); after(22, () -> KotmFx.wave(this, tt.position(), 24, 1.1, 3, dmg(30), palette())); } });
     }
 }

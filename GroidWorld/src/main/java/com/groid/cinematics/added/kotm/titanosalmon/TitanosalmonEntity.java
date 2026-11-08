@@ -71,7 +71,7 @@ public class TitanosalmonEntity extends KotmBeast {
         goalSelector.removeAllGoals(g -> g instanceof WaterAvoidingRandomStrollGoal);
         goalSelector.addGoal(6, new RandomStrollGoal(this, 0.8D));
         // the original's second melee goal: takes over at 6 blocks when no path can be found
-        goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D, false) {
+        goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.0D, false) {
             @Override
             protected double getAttackReachSqr(LivingEntity target) {
                 return 36.0D;
@@ -92,25 +92,30 @@ public class TitanosalmonEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        a.add(Attack.ranged("upstream_leap", 10, 48, 7, 150, 36, t -> move("k_lunge", 30, 6, () -> { leapAt(t, 14, 7, 40); after(20, () -> { KotmFx.wave(this, position(), 22, 1.0, 3.5, dmg(24), palette()); for (int i = 0; i < 6; i++) { double a2 = Math.PI / 3 * i; KotmFx.zone(this, position().add(Math.cos(a2) * 6, 0, Math.sin(a2) * 6), 3, 120, 4, dmg(3), palette()); } }); })));
+        a.add(Attack.ranged("riptide", 0, 30, 6, 180, 60, t -> { play("k_spin", 60); KotmFx.vortex(this, position(), 10, 8, 0.0F, 60, dmg(6), palette()); pullIn(26, 50, dmg(2)); after(52, () -> KotmFx.blast(this, position().add(0, 2, 0), 8, dmg(36), false, palette())); }));
+        a.add(Attack.ranged("bubble_prison", 6, 44, 5, 180, 40, t -> { play("k_cast", 40); after(10, () -> { t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.LEVITATION, 30, 2)); KotmFx.blast(this, t.position().add(0, 1, 0), 2.5, 0, false, palette()); });
+            after(40, () -> { if (t.isAlive()) { KotmFx.fling(t, t.position().add(0, 3, 0), 0, -3); KotmFx.blast(this, t.position(), 4, dmg(30), false, palette()); } }); }));
         // third wave: water spouts (tornadoes), a frost breath that leaves ice, a grab and a dunk, a tidal charge behind a wall of water.
-        a.add(Attack.ranged("water_spouts", 6, 56, 5, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(2, 2.2F, 14, 150, 24)); }));
-        a.add(Attack.ranged("frost_breath", 6, 44, 5, 200, 64, t -> { play("k_breath", 64); beamAt(3.0, 3.2, 14, 64, 1.0F, 44, 40, 2.4F); for (int i = 0; i < 4; i++) after(20 + i * 10, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.zone(this, tt.position(), 4, 140, 4, 4, palette()); }); }));
-        a.add(Attack.melee("grab_dunk", 6, 4, 140, 46, t -> { play("k_grab", 44); if (grab(t, 5, 4, 30, 30)) after(31, () -> KotmFx.zone(this, position(), 6, 100, 4, 4, palette())); }));
-        a.add(Attack.ranged("tidal_charge", 8, 40, 4, 170, 40, t -> { play("k_lunge", 24); walls(t, 1, 1, 14, 1.4F, 30); after(6, () -> lungeAt(t, 1, 2.6, 4.5, 30)); }));
+        a.add(Attack.ranged("water_spouts", 6, 56, 1, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(2, 2.2F, 14, 150, 24)); }));
+        a.add(Attack.ranged("frost_breath", 6, 44, 1, 200, 64, t -> { play("k_breath", 64); beamAt(3.0, 3.2, 14, 64, 1.0F, 44, 40, 2.4F); for (int i = 0; i < 4; i++) after(20 + i * 10, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.zone(this, tt.position(), 4, 140, 4, 4, palette()); }); }));
+        a.add(Attack.melee("grab_dunk", 6, 1, 140, 46, t -> { play("k_grab", 44); if (grab(t, 5, 4, 30, 30)) after(31, () -> KotmFx.zone(this, position(), 6, 100, 4, 4, palette())); }));
+        a.add(Attack.ranged("tidal_charge", 8, 40, 1, 170, 40, t -> { play("k_lunge", 24); walls(t, 1, 1, 14, 1.4F, 30); after(6, () -> lungeAt(t, 1, 2.6, 4.5, 30)); }));
         // signature: the tide. Geysers of the deep burst up round the target, a tidal wall rolls out, a whirlpool drags everything in.
-        a.add(Attack.ranged("geysers", 6, 44, 6, 140, 34, t -> move("k_stomp", 30, 12, () -> { for (int i = 0; i < 6; i++) { double an = random.nextDouble() * Math.PI * 2, rr = 2 + random.nextDouble() * 5;
+        a.add(Attack.ranged("geysers", 6, 44, 1, 140, 34, t -> move("k_stomp", 30, 12, () -> { for (int i = 0; i < 6; i++) { double an = random.nextDouble() * Math.PI * 2, rr = 2 + random.nextDouble() * 5;
             KotmFx.pillarOf(this, t.position().add(Math.cos(an) * rr, 0, Math.sin(an) * rr), 7, 1.3F, 8 + i * 4, dmg(24), net.minecraft.world.level.block.Blocks.PRISMARINE.defaultBlockState()); } })));
-        a.add(Attack.ranged("tidal_wall", 4, 36, 5, 150, 30, t -> { play("k_slam", 36); walls(t, 2, 10, 18, 0.8F, 32); }));
-        a.add(Attack.melee("whirlpool_pull", 16, 4, 220, 70, t -> { play("k_spin", 26); spinFor(26); KotmFx.zone(this, position(), 12, 70, 1, 4, palette()); pullIn(18, 60, 34); }));
-        a.add(Attack.melee("lash", 8, 4, 40, 22, t -> { faceNow(t); lash(); }));
-        a.add(Attack.melee("gust", 10, 3, 60, 20, t -> { faceNow(t); gust(); }));
-        a.add(Attack.melee("slam", 10, 2, 120, 57, t -> { faceNow(t); slam(); }));
-        a.add(Attack.melee("tidal_slam", 12, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4.5, 0, 0), 15, 5.5, 34, 20); }));
-        a.add(Attack.melee("jaw_swipe", 8, 4, 40, 24, t -> move("k_swipe", 24, 9, () -> slashAt(t, 2.5, 9, 10, 24))));
-        a.add(Attack.melee("breach_stomp", 14, 3, 110, 30, t -> move("k_stomp", 30, 14, () -> KotmFx.wave(this, position(), 22, 1.1, 3.0, dmg(24), palette()))));
-        a.add(Attack.melee("whirlpool", 10, 3, 110, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(8, () -> { KotmFx.wave(this, position(), 12, 1.0, 2.0, dmg(20), palette()); KotmFx.wave(this, position(), 20, 0.7, 2.4, dmg(14), palette()); }); }));
-        a.add(Attack.ranged("hydro_beam", 6, 56, 5, 200, 64, t -> { play("k_breath", 64); beamAt(3.0, 3.2, 14, 64, 1.3F, 56, 58, 2.0F); }));
-        a.add(Attack.ranged("bubble_barrage", 10, 56, 4, 150, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(2, 5, 0), 4, 12, 1.0F, 16, 3.5F)); }));
+        a.add(Attack.ranged("tidal_wall", 4, 36, 1, 150, 30, t -> { play("k_slam", 36); walls(t, 2, 10, 18, 0.8F, 32); }));
+        a.add(Attack.melee("whirlpool_pull", 16, 1, 220, 70, t -> { play("k_spin", 26); spinFor(26); KotmFx.zone(this, position(), 12, 70, 1, 4, palette()); pullIn(18, 60, 34); }));
+        a.add(Attack.melee("lash", 8, 1, 40, 22, t -> { faceNow(t); lash(); }));
+        a.add(Attack.melee("gust", 10, 1, 60, 20, t -> { faceNow(t); gust(); }));
+        a.add(Attack.melee("slam", 10, 1, 120, 57, t -> { faceNow(t); slam(); }));
+        a.add(Attack.melee("tidal_slam", 12, 1, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4.5, 0, 0), 15, 5.5, 34, 20); }));
+        a.add(Attack.melee("jaw_swipe", 8, 1, 40, 24, t -> move("k_swipe", 24, 9, () -> slashAt(t, 2.5, 9, 10, 24))));
+        a.add(Attack.melee("breach_stomp", 14, 1, 110, 30, t -> move("k_stomp", 30, 14, () -> KotmFx.wave(this, position(), 22, 1.1, 3.0, dmg(24), palette()))));
+        a.add(Attack.melee("whirlpool", 10, 1, 110, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(8, () -> { KotmFx.wave(this, position(), 12, 1.0, 2.0, dmg(20), palette()); KotmFx.wave(this, position(), 20, 0.7, 2.4, dmg(14), palette()); }); }));
+        a.add(Attack.ranged("hydro_beam", 6, 56, 1, 200, 64, t -> { play("k_breath", 64); beamAt(3.0, 3.2, 14, 64, 1.3F, 56, 58, 2.0F); }));
+        a.add(Attack.ranged("bubble_barrage", 10, 56, 1, 150, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(2, 5, 0), 4, 12, 1.0F, 16, 3.5F)); }));
         a.add(Attack.ranged("tsunami", 0, 60, 7, 400, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 12, () -> KotmFx.wave(this, position(), 30, 1.2, 3.5, dmg(26), palette())); after(24, () -> nukeAt(t, ahead(1, 8, 0), 10, 48)); }).rage());
     }
 

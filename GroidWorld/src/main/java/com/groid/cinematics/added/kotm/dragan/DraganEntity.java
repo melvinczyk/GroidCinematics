@@ -81,39 +81,42 @@ public class DraganEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        a.add(Attack.melee("saber_dance", 10, 9, 70, 40, t -> { for (int i = 0; i < 3; i++) { int n = i; after(n * 10, () -> { faceNow(t); play("k_swipe", 12); slashFan(t, 3, 40, 2.5, 7, 22); if (n == 2) lungeAt(t, 2, 1.6, 3, 20); }); } }));
+        a.add(Attack.ranged("rift_cut", 8, 48, 6, 160, 40, t -> blink(t, 10, () -> { faceNow(t); play("k_slam", 30); after(8, () -> { KotmFx.slash(this, ahead(1, 3, 0), getYRot(), 14, 90, 1.5F, 40, dmg(40), palette()); KotmFx.lane(this, position(), getYRot(), 36, 2, 6, palette()); }); })));
         // third wave: through a portal to strike from behind, the pink beam swept round, pink lightning, a guard that bursts.
-        a.add(Attack.ranged("portal_strike", 8, 60, 5, 180, 50, t -> { play("k_brace", 30); blink(t, 18, () -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 50, 4, 10, 30)); }); }));
-        a.add(Attack.ranged("pink_sweep", 0, 36, 4, 240, 60, t -> { play("k_breath", 60); spinBeam(2.4, 7.0, 14, 60, 1.1F, 36, 50, 6.5F); }));
-        a.add(Attack.ranged("pink_storm", 8, 60, 4, 180, 40, t -> { play("k_rise", 40); lightning(t, 6, 7, 5, 26, 2); }));
+        a.add(Attack.ranged("portal_strike", 8, 60, 1, 180, 50, t -> { play("k_brace", 30); blink(t, 18, () -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 50, 4, 10, 30)); }); }));
+        a.add(Attack.ranged("pink_sweep", 0, 36, 1, 240, 60, t -> { play("k_breath", 60); spinBeam(2.4, 7.0, 14, 60, 1.1F, 36, 50, 6.5F); }));
+        a.add(Attack.ranged("pink_storm", 8, 60, 1, 180, 40, t -> { play("k_rise", 40); lightning(t, 6, 7, 5, 26, 2); }));
         a.add(Attack.ranged("saber_guard", 0, 64, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 32); }).rage());
         // signature: the saber dragon. Its sabers flung out and back, a fan of beams that grids the ground, and pink beams called down from the sky.
-        a.add(Attack.ranged("saber_boomerang", 6, 40, 6, 120, 40, t -> {
+        a.add(Attack.ranged("saber_boomerang", 6, 40, 1, 120, 40, t -> {
             play("k_swipe", 24);
             after(8, () -> slashFan(t, 2, 16, 4, 10, 26));
             after(30, () -> { LivingEntity tt = getTarget(); if (tt != null) { Vec3 back = tt.position().add(tt.position().subtract(position()).normalize().scale(4)).add(0, 3, 0);
                 float yaw = (float) (Mth.atan2(getZ() - back.z, getX() - back.x) * Mth.RAD_TO_DEG) - 90F;
                 KotmFx.slash(this, back, yaw, 10, 70, 1.4F, 40, dmg(24), palette()); KotmFx.slash(this, back, yaw, 10, -70, 1.4F, 40, dmg(24), palette()); } });
         }));
-        a.add(Attack.ranged("laser_grid", 6, 50, 5, 180, 46, t -> {
+        a.add(Attack.ranged("laser_grid", 6, 50, 1, 180, 46, t -> {
             faceNow(t);
             play("k_breath", 60);
             root(46);
             after(10, () -> { for (int i = -2; i <= 2; i++) KotmFx.beam(this, 2.0, 6.0, 4, 34, 0.55F, 50, dmg(30), 0.4F, palette()).fixed(ahead(2, 6, 0), getYRot() + i * 16, 22); });
         }));
-        a.add(Attack.ranged("pink_sky", 8, 60, 4, 200, 50, t -> { play("k_rise", 50); skyBeams(t, 5, 7, 7, 1.3F, 48, 36); }));
-        a.add(Attack.melee("swipe", 8, 4, 40, 34, t -> { faceNow(t); swipe(); }));
-        a.add(Attack.melee("impale", 8, 3, 50, 30, t -> { faceNow(t); impale(); }));
-        a.add(Attack.melee("buzzsaw", 8, 2, 100, 45, t -> { faceNow(t); buzzsaw(); }));
+        a.add(Attack.ranged("pink_sky", 8, 60, 1, 200, 50, t -> { play("k_rise", 50); skyBeams(t, 5, 7, 7, 1.3F, 48, 36); }));
+        a.add(Attack.melee("swipe", 8, 1, 40, 34, t -> { faceNow(t); swipe(); }));
+        a.add(Attack.melee("impale", 8, 1, 50, 30, t -> { faceNow(t); impale(); }));
+        a.add(Attack.melee("buzzsaw", 8, 1, 100, 45, t -> { faceNow(t); buzzsaw(); }));
         a.add(Attack.melee("whirl", 10, 1, 220, 102, t -> whirl()));
-        a.add(Attack.melee("saber_crescents", 12, 5, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 40, 4, 9, 24)); }));
-        a.add(Attack.melee("blade_storm", 10, 3, 110, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> slashRing(10, 3, 8, 24)); }));
-        a.add(Attack.ranged("impale_lunge", 4, 22, 4, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 2.0, 4, 30); }));
-        a.add(Attack.ranged("pink_beam", 8, 56, 5, 200, 60, t -> { play("k_breath", 60); beamAt(2.4, 7.0, 14, 60, 1.3F, 60, 60, 2.0F); }));
-        a.add(Attack.ranged("laser", 14, 60, 2, 260, 80, t -> laser()));
-        a.add(Attack.ranged("dive_bomb", 14, 46, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 12, 6, 40))));
-        a.add(Attack.ranged("homing_orbs", 10, 60, 4, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 5; i++) { int k = i; after(8 + i * 6, () -> shoot(t, ahead(1, 9, (k - 2) * 1.2), 0.8F, 0.8F, 16, 3, 0.06)); } }));
-        a.add(Attack.ranged("charge", 18, 70, 2, 240, 40, t -> startCharge()));
-        a.add(Attack.ranged("pink_nova", 0, 66, 7, 400, 52, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 10, 0), 12, 58)); }).rage());
+        a.add(Attack.melee("saber_crescents", 12, 1, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 40, 4, 9, 24)); }));
+        a.add(Attack.melee("blade_storm", 10, 1, 110, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> slashRing(10, 3, 8, 24)); }));
+        a.add(Attack.ranged("impale_lunge", 4, 22, 1, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 2.0, 4, 30); }));
+        a.add(Attack.ranged("pink_beam", 8, 56, 1, 200, 60, t -> { play("k_breath", 60); beamAt(2.4, 7.0, 14, 60, 1.3F, 60, 60, 2.0F); }));
+        a.add(Attack.ranged("laser", 14, 60, 1, 260, 80, t -> laser()));
+        a.add(Attack.ranged("dive_bomb", 14, 46, 1, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 12, 6, 40))));
+        a.add(Attack.ranged("homing_orbs", 10, 60, 1, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 5; i++) { int k = i; after(8 + i * 6, () -> shoot(t, ahead(1, 9, (k - 2) * 1.2), 0.8F, 0.8F, 16, 3, 0.06)); } }));
+        a.add(Attack.ranged("charge", 18, 70, 1, 240, 40, t -> startCharge()));
+        a.add(Attack.ranged("thousand_cuts", 0, 66, 7, 420, 90, t -> thousandCuts(t)).rage());
     }
 
     @Override
@@ -146,7 +149,7 @@ public class DraganEntity extends KotmBeast {
 
     @Override
     protected double meleeSpeed() {
-        return 1.2D;
+        return 1.0D;
     }
 
     @Override
@@ -498,5 +501,13 @@ public class DraganEntity extends KotmBeast {
     @Override
     protected SoundEvent getDeathSound() {
         return DraganReg.ROAR.get();
+    }
+
+    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+
+    /** Four portal-steps round the target, a fan of sabers from each, then a pink beam straight down onto it. */
+    private void thousandCuts(LivingEntity t) {
+        for (int i = 0; i < 4; i++) after(i * 16, () -> { LivingEntity tt = getTarget(); if (tt != null) blink(tt, 6, () -> { faceNow(tt); play("k_swipe", 12); slashFan(tt, 5, 80, 2.5, 8, 24); }); });
+        after(70, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.skyBeam(this, tt.position(), 50, 16, 24, 5F, dmg(60), palette()); });
     }
 }

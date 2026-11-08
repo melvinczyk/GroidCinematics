@@ -69,32 +69,37 @@ public class KinghogEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        a.add(Attack.ranged("royal_decree", 0, 60, 4, 500, 40, t -> { play("ferral", 40); sound(net.minecraft.sounds.SoundEvents.PIGLIN_BRUTE_ANGRY, 6F, 0.6F); after(20, () -> brutes(t, 3)); }));
+        a.add(Attack.ranged("gold_hurl", 8, 44, 6, 140, 38, t -> { faceNow(t); play("k_throw", 38); boulderAt(t, 22, 6, 1.8F, dmg(30), 5, net.minecraft.world.level.block.Blocks.GOLD_BLOCK.defaultBlockState()); }));
+        a.add(Attack.melee("twin_fists", 10, 9, 60, 34, t -> { faceNow(t); play("k_slam", 34); for (int s = -1; s <= 1; s += 2) { int side = s; after(12 + (side + 1) * 3, () -> { Vec3 p = ahead(5, 0, side * 2.5); KotmFx.blast(this, p, 4, dmg(30), false, palette()); KotmFx.zone(this, p, 3, 100, 3, dmg(4), palette()); KotmFx.crater(server(), p, 2, 8); }); } }));
+        a.add(Attack.ranged("barter_bomb", 6, 40, 5, 160, 30, t -> { play("k_throw", 30); after(12, () -> { var o = KotmFx.orb(this, ahead(2, 5, 0), Vec3.ZERO, 1.4F, dmg(20), 5F, palette()); lobOrb(o, t, 4); o.pool(3); }); }));
         // third wave: a bull rush across the field three times, a grab and throw, a magma fissure, slams marching on the target.
-        a.add(Attack.ranged("bull_rush", 6, 44, 5, 170, 60, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 18, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_lunge", 24); lungeAt(tt, 6, 2.8, 4.5, 32); } }); }));
-        a.add(Attack.melee("grab_throw", 7, 4, 140, 46, t -> { play("k_grab", 44); grab(t, 6, 7, 30, 34); }));
-        a.add(Attack.ranged("magma_fissure", 6, 40, 5, 140, 34, t -> move("k_stomp", 30, 6, () -> { fissure(t, 32, 12, 28, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState()); after(16, () -> KotmFx.zone(this, t.position(), 4, 100, 3, 6, palette())); })));
-        a.add(Attack.ranged("marching_fists", 8, 44, 4, 170, 50, t -> { play("k_slam", 36); march(t, 5, 5, 6, 4.5, 32); }));
+        a.add(Attack.ranged("bull_rush", 6, 44, 1, 170, 60, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 18, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_lunge", 24); lungeAt(tt, 6, 2.8, 4.5, 32); } }); }));
+        a.add(Attack.melee("grab_throw", 7, 1, 140, 46, t -> { play("k_grab", 44); grab(t, 6, 7, 30, 34); }));
+        a.add(Attack.ranged("magma_fissure", 6, 40, 1, 140, 34, t -> move("k_stomp", 30, 6, () -> { fissure(t, 32, 12, 28, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState()); after(16, () -> KotmFx.zone(this, t.position(), 4, 100, 3, 6, palette())); })));
+        a.add(Attack.ranged("marching_fists", 8, 44, 1, 170, 50, t -> { play("k_slam", 36); march(t, 5, 5, 6, 4.5, 32); }));
         // signature: the nether brute. It hurls boulders of the ground, beats its chest in quakes, and the ground under the target erupts in magma.
-        a.add(Attack.ranged("boulder_hurl", 6, 48, 6, 120, 38, t -> { faceNow(t); play("k_throw", 38); root(30); boulderAt(t, 22, 8, 2.0F, 38, 6, net.minecraft.world.level.block.Blocks.BLACKSTONE.defaultBlockState()); }));
-        a.add(Attack.melee("chest_beat", 18, 4, 200, 44, t -> {
+        a.add(Attack.ranged("boulder_hurl", 6, 48, 1, 120, 38, t -> { faceNow(t); play("k_throw", 38); root(30); boulderAt(t, 22, 8, 2.0F, 38, 6, net.minecraft.world.level.block.Blocks.BLACKSTONE.defaultBlockState()); }));
+        a.add(Attack.melee("chest_beat", 18, 1, 200, 44, t -> {
             play("k_beat", 44);
             root(44);
             addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST, 300, 1));
             for (int i = 0; i < 4; i++) { int k = i; after(7 + k * 8, () -> { KotmFx.wave(this, position(), 10 + k * 5, 1.1, 2.2, dmg(16), palette()); sound(net.minecraft.sounds.SoundEvents.RAVAGER_STEP, 5F, 0.5F); }); }
         }));
-        a.add(Attack.ranged("magma_eruption", 6, 44, 5, 170, 30, t -> move("k_stomp", 30, 12, () -> { spikeCageOf(t, 6, 3.5F, 6, 26, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState()); KotmFx.zone(this, t.position(), 5, 120, 3, 6, palette()); })));
-        a.add(Attack.melee("swing", 8, 4, 40, 30, t -> { faceNow(t); swing(); }));
-        a.add(Attack.melee("punch", 7, 4, 30, 14, t -> { faceNow(t); punch(); }));
-        a.add(Attack.melee("fling", 7, 2, 70, 16, t -> { faceNow(t); fling(); }));
-        a.add(Attack.melee("ferral", 10, 2, 160, 60, t -> ferral()));
-        a.add(Attack.melee("ground_pound", 11, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(5, 0, 0), 15, 5.5, 36, 16); }));
-        a.add(Attack.melee("magma_fists", 10, 4, 70, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 2, 24, 3.5, 9, 24)); }));
-        a.add(Attack.ranged("eruption_line", 6, 40, 4, 110, 30, t -> move("k_stomp", 30, 13, () -> spikeLine(t, 10, 3.0, 2, 6, 26))));
-        a.add(Attack.ranged("charge_lunge", 4, 24, 4, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 2.2, 5, 34); }));
-        a.add(Attack.ranged("leap", 14, 44, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 7, 42))));
-        a.add(Attack.ranged("fireball_barrage", 10, 56, 4, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(1, 8, 0), 3, 10, 1.2F, 20, 4)); }));
+        a.add(Attack.ranged("magma_eruption", 6, 44, 1, 170, 30, t -> move("k_stomp", 30, 12, () -> { spikeCageOf(t, 6, 3.5F, 6, 26, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState()); KotmFx.zone(this, t.position(), 5, 120, 3, 6, palette()); })));
+        a.add(Attack.melee("swing", 8, 1, 40, 30, t -> { faceNow(t); swing(); }));
+        a.add(Attack.melee("punch", 7, 1, 30, 14, t -> { faceNow(t); punch(); }));
+        a.add(Attack.melee("fling", 7, 1, 70, 16, t -> { faceNow(t); fling(); }));
+        a.add(Attack.melee("ferral", 10, 1, 160, 60, t -> ferral()));
+        a.add(Attack.melee("ground_pound", 11, 1, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(5, 0, 0), 15, 5.5, 36, 16); }));
+        a.add(Attack.melee("magma_fists", 10, 1, 70, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 2, 24, 3.5, 9, 24)); }));
+        a.add(Attack.ranged("eruption_line", 6, 40, 1, 110, 30, t -> move("k_stomp", 30, 13, () -> spikeLine(t, 10, 3.0, 2, 6, 26))));
+        a.add(Attack.ranged("charge_lunge", 4, 24, 1, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 2.2, 5, 34); }));
+        a.add(Attack.ranged("leap", 14, 44, 1, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 7, 42))));
+        a.add(Attack.ranged("fireball_barrage", 10, 56, 1, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(1, 8, 0), 3, 10, 1.2F, 20, 4)); }));
         a.add(Attack.ranged("roar", 0, 64, 1, 400, 40, t -> roar()));
-        a.add(Attack.ranged("inferno", 0, 66, 7, 400, 52, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 10, 0), 12, 58)); }).rage());
+        a.add(Attack.ranged("nether_throne", 0, 66, 7, 420, 70, t -> netherThrone(t)).rage());
     }
 
     @Override
@@ -223,7 +228,7 @@ public class KinghogEntity extends KotmBeast {
         if (forcedCharge > 0) forcedCharge--;
         boolean far = isAggressive() && target != null && distanceToSqr(target) > CHARGE_FROM * CHARGE_FROM;
         boolean on = (far || forcedCharge > 0) && !hasEffect(MobEffects.MOVEMENT_SLOWDOWN);
-        if (on) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 5, 2, false, false));
+        if (on) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 5, 1, false, false));
         if (on != isSprinting()) setSprinting(on);
     }
 
@@ -311,5 +316,31 @@ public class KinghogEntity extends KotmBeast {
     /** The original measures from the body's box, not from its feet as {@link #foes} does. */
     private List<LivingEntity> around(double grow) {
         return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(grow), e -> e != this && !(e instanceof KotmBeast) && !e.isSpectator() && e.isAlive());
+    }
+
+    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+
+    /** Brutes of his court, sworn to him: they do not turn to zombies here and go for his target. */
+    private void brutes(LivingEntity t, int n) {
+        for (int i = 0; i < n; i++) {
+            var b = net.minecraft.world.entity.EntityType.PIGLIN_BRUTE.create(level());
+            if (b == null) continue;
+            double a2 = 2 * Math.PI * i / n;
+            b.moveTo(getX() + Math.cos(a2) * 4, getY(), getZ() + Math.sin(a2) * 4, getYRot(), 0);
+            b.setImmuneToZombification(true);
+            b.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_AXE));
+            b.setTarget(t);
+            level().addFreshEntity(b);
+            KotmFx.blast(this, b.position(), 2, 0, false, palette());
+        }
+    }
+
+    /** The king's throne: the ground round him turns to lava in rings, his court comes, and he pounds the earth four times. */
+    private void netherThrone(LivingEntity t) {
+        play("k_beat", 44); root(60);
+        sound(net.minecraft.sounds.SoundEvents.PIGLIN_BRUTE_ANGRY, 8F, 0.4F);
+        for (int r = 0; r < 3; r++) { int rr = r; after(rr * 10, () -> { int n = 8 + rr * 4; for (int i = 0; i < n; i++) { double a2 = 2 * Math.PI * i / n; KotmFx.zone(this, position().add(Math.cos(a2) * (8 + rr * 6), 0, Math.sin(a2) * (8 + rr * 6)), 3.5, 200, 3, dmg(6), palette()); } }); }
+        after(20, () -> brutes(t, 4));
+        for (int i = 0; i < 4; i++) after(30 + i * 10, () -> { KotmFx.wave(this, position(), 26, 1.2, 3, dmg(26), palette()); KotmFx.shake(server(), position(), 50, 1.8F, 10); });
     }
 }

@@ -836,7 +836,7 @@
 2	%.2f %.2f %.2f %.1f
 1	%.4f
 1	%.5f
-8	%02d
+9	%02d
 1	%02d:%02d:%03d
 1	%02x
 2	%03d
@@ -1297,7 +1297,7 @@
 1	.part
 4	.passive
 1	.pdb
-139	.png
+140	.png
 1	.primary
 1	.rise
 2	.sub
@@ -6893,6 +6893,7 @@
 1	]  surfaceY=
 1	] 4 -60 12 180 0
 1	] angle, /view stop
+1	] run tp @s -6 -60 30 180 0
 1	] run tp @s 0.5 -60 
 1	],
 1	]\\n
@@ -6968,7 +6969,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-48	_
+49	_
 1	_%s
 1	_1
 3	_1.png
@@ -7149,6 +7150,7 @@
 1	absorption gapple gapples golden
 1	abt
 2	abyss
+1	abyss_maw
 6	abyss_recovery
 2	abyss_teleport_in
 2	abyss_teleport_out
@@ -7229,6 +7231,7 @@
 1	after the Mask Cracks +3s
 1	after totem
 1	afterburner
+1	afterburner_charge
 1	afternoon
 9	again
 7	age
@@ -7457,6 +7460,7 @@
 1	and the column will walk until it finds a village.
 1	and ventory
 1	andesite
+1	anglers_abyss
 2	anglopine
 1	anglopine_dead
 1	anglopine_hurt
@@ -7553,6 +7557,7 @@
 6	antennas
 1	antidote
 1	antler_charge
+1	antler_toss
 1	anvil
 9	any
 1	any bosses left
@@ -8073,6 +8078,7 @@
 1	bahtl
 1	bai
 1	ball
+1	ball_rush
 1	ballast
 1	ballroom
 1	bamboo
@@ -8116,6 +8122,7 @@
 2	barrels
 1	barrow
 1	bars
+1	barter_bomb
 1	bartle
 1	basalt
 1	basalt_side
@@ -8352,6 +8359,7 @@
 1	bless up
 1	bless you
 1	blessed
+1	blind_hunt
 1	blinded
 2	blindhustler
 1	blindhustler   3:34
@@ -8421,7 +8429,6 @@
 1	blood_tyrant
 1	bloodletting
 1	bloom.frag
-1	bloom_nova
 1	blossom
 1	blossom_rain
 1	blow
@@ -8627,6 +8634,7 @@
 2	bruv
 1	bruvva
 1	bubble_barrage
+1	bubble_prison
 5	bucket
 1	bucket's
 1	buckets
@@ -8816,7 +8824,7 @@
 1	cast_light
 4	caster
 2	cat
-28	cataclysm
+27	cataclysm
 1	cataclysm:
 2	cataclysm:abyss_blast_only_charge
 3	cataclysm:ancient_remnant
@@ -9312,7 +9320,6 @@
 1	core/warlord
 1	coreBody
 1	core_mist_particle
-1	core_overload
 1	coreforge_ruins
 4	cornelia
 1	cornflower
@@ -9410,7 +9417,6 @@
 2	crying
 2	crystal
 3	crystalBarrageActive
-1	crystal_nova
 1	crystal_rain
 1	crystal_spikes
 3	crystal_timer
@@ -9731,6 +9737,7 @@
 3	dawn
 1	dawnBells
 2	dawnLedger
+1	dawnbreaker
 2	day
 1	day count
 1	daylight
@@ -9783,6 +9790,7 @@
 10	deeds
 3	deep
 2	deep_crack
+1	deep_dark_collapse
 2	deep_hold
 2	deep_no
 1	deepslate_hologram
@@ -10267,7 +10275,6 @@
 1	e:
 3	each
 17	earth
-1	earthshatter
 2	easing
 4	east
 6	eat
@@ -10625,6 +10632,7 @@
 3	esoteric
 1	esoteric_material
 1	etch
+1	eternal_spring
 1	evasion
 2	even
 8	event
@@ -10653,7 +10661,7 @@
 1	excuse
 11	execute
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
-1	execute as @e[type=
+2	execute as @e[type=
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
 1	execute as @e[type=alexscaves:tremorzilla] run data merge entity @s {}
 1	execute as @e[type=groidcinematics:annihilation_alpha] run data merge entity @s {NoAI:1b}
@@ -10930,7 +10938,7 @@
 2	felt
 1	fern
 1	ferocity
-5	ferral
+6	ferral
 1	festive
 10	fetch
 1	fetch me
@@ -11295,7 +11303,7 @@
 4	gamerule mobGriefing false
 2	gamerule mobGriefing true
 6	gamerule screenShake false
-35	gamerule sendCommandFeedback false
+36	gamerule sendCommandFeedback false
 5	gamerule sendCommandFeedback true
 2	gang
 3	gap
@@ -11387,6 +11395,8 @@
 1	geo/saintsdragons/whettled.geo.json
 1	geo/saintsdragons/winged.geo.json
 1	geo/weapon/helvar_sword.geo.json
+1	geode_burst
+1	geode_heart
 13	get
 1	get a picture
 1	get back here
@@ -11537,6 +11547,7 @@
 2	going
 1	going to die
 5	gold
+1	gold_hurl
 3	golden
 3	golden apple
 3	golden_apple
@@ -12627,6 +12638,7 @@
 2	hits
 1	hits knock things further back.
 1	hits set things on fire.
+2	hive_call
 2	hiya
 1	hlep
 1	hlp
@@ -12684,6 +12696,7 @@
 1	honey_pools
 1	honey_tornado
 1	honey_tornado,antenna_arcs,dive_chain,royal_guard
+2	honey_trap
 1	honeycomb
 7	hook
 4	hop
@@ -13110,7 +13123,7 @@
 1	infernal
 4	infernal_dragon
 1	infernal_overlord
-6	inferno
+4	inferno
 1	inferno_sweep
 4	infinity
 1	infinity_golem
@@ -13328,6 +13341,7 @@
 1	it|that|this|him|her|them|those|these|that thing|this thing|that guy|this guy|that one|this one|the boss|that boss|this boss|that mob|this mob|he|she|they
 2	jackass
 336	jaw
+1	jaw_crunch
 1	jaw_swipe
 1	jelly
 1	jest
@@ -13341,7 +13355,7 @@
 2	joke
 1	journal
 1	journal_none
-4	judgement
+5	judgement
 3	judgment
 1	juggernaut
 1	juggl
@@ -13374,22 +13388,22 @@
 1	just now
 11	k
 2	k:
-2	k_beat
-11	k_brace
-18	k_breath
-43	k_cast
-8	k_dive
-6	k_grab
-10	k_leap
-18	k_lunge
+3	k_beat
+15	k_brace
+20	k_breath
+46	k_cast
+10	k_dive
+7	k_grab
+11	k_leap
+24	k_lunge
 2	k_mortar
 1	k_rails
-12	k_rise
-9	k_slam
-8	k_spin
-23	k_stomp
-12	k_swipe
-3	k_throw
+16	k_rise
+11	k_slam
+13	k_spin
+26	k_stomp
+16	k_swipe
+5	k_throw
 6	kaiju_walking
 12	kaizo
 1	kaizo.music
@@ -13468,7 +13482,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 33	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-34	kill @e[type=!player]
+35	kill @e[type=!player]
 1	kill @e[type=#groidcinematics:dagonzillas]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
@@ -13607,10 +13621,12 @@
 5	kotmall
 1	kotmall 
 5	kotmfx
+5	kotmwalk
 1	kraken
 1	ks
 5	kubejs
 1	kukulkan
+1	kwalk_
 1	l
 1	l8r
 5	la_1
@@ -13962,6 +13978,7 @@
 1	lightning_catch
 1	lightning_jump
 5	lightning_jump_recovery
+1	lightning_rod
 1	lightning_shockwave
 2	lightning_smash
 1	lightning_smash_recovery
@@ -14299,6 +14316,7 @@
 1	magma_fissure
 1	magma_fists
 1	magma_surge
+1	magma_tail_lash
 2	magma_wave
 1	magnetic
 3	magnetic_ring2
@@ -15174,6 +15192,7 @@
 1	nether/summon_wither
 1	nether_keeper
 1	nether_star
+1	nether_throne
 1	nether_wart
 5	netherexp
 1	netherexp:banshee=2
@@ -15856,6 +15875,7 @@
 4	phases
 1	phases may only contain 1 and 2
 1	phases must not be empty
+1	phoenix_dive
 1	photo
 1	photo mode
 1	photo time
@@ -15923,7 +15943,6 @@
 1	pinging
 1	pink
 1	pink_beam
-1	pink_nova
 1	pink_petals
 1	pink_sky
 1	pink_storm
@@ -15934,6 +15953,7 @@
 1	pipe down
 1	piss off
 1	piston_lunge
+1	piston_uppercut
 1	pit
 4	pitch
 1	pitch_span
@@ -16166,6 +16186,7 @@
 1	quads
 9	quake
 2	queen
+2	queens_wrath
 1	quetzalcoatl
 1	queued
 7	quick
@@ -16176,6 +16197,7 @@
 3	quickslash
 9	quiet
 1	quiet down
+1	quill_barrage
 1	quill_rain
 1	quill_slam
 1	quill_spin
@@ -16204,7 +16226,7 @@
 4	ra_8
 1	rabbit_hide
 1	race
-1	radiance
+2	radiance
 8	radius
 1	radius is speed / radians(rate), so lower values give wider arcs and
 1	radius_blocks
@@ -16286,6 +16308,7 @@
 1	reactivate
 1	reactiveSkyIntensity
 1	reactor_burst
+1	reactor_vent
 4	read
 1	read-back did not match what was written; the file was left alone
 1	ready
@@ -16544,6 +16567,7 @@
 1	rift_%d
 1	rift_break
 1	rift_crack
+1	rift_cut
 1	rift_open
 1	rift_teleport
 8	right
@@ -16647,7 +16671,7 @@
 8	rings
 1	rip oof ugh f
 3	riposte
-1	riptide
+2	riptide
 10	rise
 2	riseAt
 1	risp
@@ -16662,7 +16686,7 @@
 1	rk_kaizo_ultra_%02d.png
 1	rk_lookb_%02d.png
 2	rn
-84	roar
+85	roar
 1	roar wave (TremorBoss)
 1	roarCooldown
 1	roar_beam
@@ -16779,6 +16803,7 @@
 2	root2
 4	root_skeleton
 3	root_skeleton2
+1	root_snare
 1	roots
 1	rose_bush
 2	roster
@@ -16797,9 +16822,9 @@
 1	routine_yes_stash
 5	row
 2	royal_cleave_chain
+1	royal_decree
 1	royal_finisher
 2	royal_guard
-2	royal_nova
 1	royal_slash_a
 1	royal_slash_b
 2	royal_swarm
@@ -16815,7 +16840,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-16	run
+19	run
 1	run along
 2	run charge attack
 1	run_end
@@ -16864,6 +16889,7 @@
 1	saber
 1	saber_boomerang
 1	saber_crescents
+1	saber_dance
 1	saber_guard
 1	sabre
 1	sack
@@ -16882,6 +16908,7 @@
 1	sanctumEnvoyCooldownMinutes
 1	sanctums
 1	sand
+1	sand_ambush
 1	sand_column
 1	sand_fissure
 11	sandworm
@@ -16956,6 +16983,7 @@
 1	scripted_death
 2	scrollBlacklist
 2	scroll_binder
+1	sculk_bloom
 1	sculk_fissure
 1	sculk_pools
 1	sculk_tendrils
@@ -16985,6 +17013,7 @@
 2	seals
 1	search
 1	search any mob...
+1	searing_wingbeat
 3	sec
 15	second
 1	second is damage x 20 / procIntervalTicks, so the defaults give about
@@ -17456,7 +17485,7 @@
 1	snap a picture
 9	snatch
 1	snd
-1	sneak
+2	sneak
 1	sneak + right-click
 1	sned
 1	snet
@@ -17509,6 +17538,7 @@
 4	soc_special_attack
 3	soc_thrust
 4	solar
+1	solar_flare
 1	soldier
 1	solid_bolt
 5	solo
@@ -17536,7 +17566,7 @@
 1	song
 1	sonicBoomCooldown
 1	sonicBoomFired
-2	sonic_boom
+3	sonic_boom
 1	sonic_roar
 1	sonicboom
 2	sord
@@ -17683,6 +17713,7 @@
 1	spread
 1	spreadplayers 16 0 0 1 false @s
 1	spreadplayers 22 6 0 1 false @s
+1	spring_bloom
 2	sprint
 1	spruce_sapling
 1	spun
@@ -17794,6 +17825,7 @@
 2	still
 1	still in the delve or home
 4	sting
+2	stinger_lance
 2	stinger_rain
 2	stock me up
 33	stomp
@@ -18007,6 +18039,7 @@
 1	sumn
 1	sumthin
 6	sun
+1	sun_breath
 1	sun_spirit
 1	sunbird
 1	sundae
@@ -18019,7 +18052,8 @@
 3	supercool_detonation
 1	supercooled_orb
 1	supercooledorb
-2	supernova
+1	supernova
+1	supersonic
 2	supplies
 1	suppressBlank
 1	suppressNonSpeechTokens
@@ -18149,6 +18183,7 @@
 4	tail8_anchor
 6	tail_anchor
 6	tail_cut
+1	tail_scythe
 6	tail_slam
 4	tail_spin
 6	tail_sweep
@@ -18244,6 +18279,7 @@
 5	tesla
 1	tesla_burst
 1	tesla_burst,homing_missiles,grab_slam,energy_shield
+1	tesla_cage
 2	tesla_executioner
 1	test
 1	test piece 
@@ -18690,6 +18726,7 @@
 1	those drops
 1	though
 1	thoughts on {k}
+1	thousand_cuts
 4	threat
 5	three
 3	throne
@@ -18982,6 +19019,7 @@
 1	tp @s 13.5 -57 -0.5 facing 8.5 -56 -6.5
 1	tp @s 14 -58 12 90 8
 1	tp @s 14.5 -56.5 9.5 facing entity @e[type=groidcinematics:hierophant,limit=1] eyes
+2	tp @s 16 -60 4 90 10
 1	tp @s 16.5 -56 4.5 facing entity @e[type=groidcinematics:paimon_echo,limit=1] eyes
 1	tp @s 16.5 -60 0.5 0 8
 1	tp @s 16.5 -60 0.5 90 18
@@ -19172,6 +19210,7 @@
 1	tuff_brick_wall
 1	tuff_bricks
 1	tunic
+1	turbine_vortex
 6	turbo
 2	turn
 3	turn 
@@ -19201,6 +19240,7 @@
 1	twilightforest:naga_trophy[rotation=8]
 1	twilightforest:twilight_forest
 2	twin
+1	twin_fists
 2	twirl
 9	twisted
 1	twisted_move_
@@ -19359,6 +19399,7 @@
 47	upperbody
 2	uppercut
 1	upset
+1	upstream_leap
 3	ur
 1	ur ghast
 1	ur-ghast
@@ -19542,9 +19583,10 @@
 2	wake_tides
 3	wake_up
 1	wakes
-19	walk
+21	walk
+1	walk %s %d v=%.3f
 1	walk1
-2	walk2
+1	walk2
 3	walk_bite
 1	walk_bite_end
 3	walk_new

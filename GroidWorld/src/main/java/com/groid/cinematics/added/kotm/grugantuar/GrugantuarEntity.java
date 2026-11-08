@@ -66,14 +66,18 @@ public class GrugantuarEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        a.add(Attack.melee("piston_uppercut", 9, 8, 80, 30, t -> move("k_swipe", 28, 12, () -> { if (distanceTo(t) < getBbWidth() * 0.5 + 6) { KotmFx.hit(this, t, dmg(30), true); KotmFx.fling(t, position(), 0.6, 2.4); KotmFx.blast(this, t.position().add(0, 1, 0), 3.5, 0, false, palette()); sound(net.minecraft.sounds.SoundEvents.PISTON_EXTEND, 6F, 0.5F); } })));
+        a.add(Attack.ranged("tesla_cage", 6, 40, 6, 160, 40, t -> { play("k_cast", 40); Vec3 c = t.position(); for (int i = 0; i < 4; i++) { double a2 = Math.PI / 2 * i; Vec3 p = c.add(Math.cos(a2) * 6, 0, Math.sin(a2) * 6); KotmFx.pillar(this, p, 6, 1.2F, 10, dmg(10)); after(14 + i * 3, () -> teslaBurst(p.add(0, 5, 0), 7, dmg(18))); } }));
+        a.add(Attack.ranged("reactor_vent", 0, 24, 5, 200, 50, t -> { play("k_brace", 50); root(40); for (int i = 0; i < 6; i++) after(6 + i * 6, () -> { double a2 = random.nextDouble() * Math.PI * 2; KotmFx.zone(this, position().add(Math.cos(a2) * 8, 0, Math.sin(a2) * 8), 4, 140, 1, dmg(4), palette()); KotmFx.blast(this, position().add(0, getBbHeight(), 0), 3, dmg(10), false, palette()); }); }));
         // third wave: tesla arcs off its reactor, homing missiles out of the rails, a grab-and-slam, an energy shield that bursts.
-        a.add(Attack.melee("tesla_burst", 16, 5, 120, 30, t -> { play("k_cast", 30); after(10, () -> teslaBurst(ahead(0, 5, 0), 18, 22)); after(18, () -> teslaBurst(ahead(0, 5, 0), 18, 16)); }));
-        a.add(Attack.ranged("homing_missiles", 8, 64, 5, 160, 48, t -> { play("k_mortar", 48); root(48); for (int i = 0; i < 8; i++) { int k = i; after(10 + i * 4, () -> shoot(t, ahead(-1.5, 9.5, k % 2 == 0 ? 1.3 : -1.3), 0.7F, 0.55F, 14, 2.5F, 0.09)); } }));
-        a.add(Attack.melee("grab_slam", 6, 4, 140, 46, t -> { play("k_grab", 44); if (!grab(t, 5, 6, 30, 30)) return; after(31, () -> KotmFx.wave(this, position(), 14, 1.0, 2.2, dmg(18), palette())); }));
+        a.add(Attack.melee("tesla_burst", 16, 1, 120, 30, t -> { play("k_cast", 30); after(10, () -> teslaBurst(ahead(0, 5, 0), 18, 22)); after(18, () -> teslaBurst(ahead(0, 5, 0), 18, 16)); }));
+        a.add(Attack.ranged("homing_missiles", 8, 64, 1, 160, 48, t -> { play("k_mortar", 48); root(48); for (int i = 0; i < 8; i++) { int k = i; after(10 + i * 4, () -> shoot(t, ahead(-1.5, 9.5, k % 2 == 0 ? 1.3 : -1.3), 0.7F, 0.55F, 14, 2.5F, 0.09)); } }));
+        a.add(Attack.melee("grab_slam", 6, 1, 140, 46, t -> { play("k_grab", 44); if (!grab(t, 5, 6, 30, 30)) return; after(31, () -> KotmFx.wave(this, position(), 14, 1.0, 2.2, dmg(18), palette())); }));
         a.add(Attack.ranged("energy_shield", 0, 64, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 30); }).rage());
         // signature: the guns on its back. The rails swing over its shoulders and fire twin green beams; tilted up, they shell the target;
         // it tears up the ground and hurls it; its reactor bursts, leaving the ground poisoned round it.
-        a.add(Attack.ranged("rail_lasers", 6, 60, 7, 200, 80, t -> {
+        a.add(Attack.ranged("rail_lasers", 6, 60, 1, 200, 80, t -> {
             faceNow(t);
             play("k_rails", 80);
             root(80);
@@ -83,28 +87,28 @@ public class GrugantuarEntity extends KotmBeast {
             });
             for (int i = 12; i < 78; i += 2) after(i, () -> { LivingEntity tt = getTarget(); if (tt != null) faceSlow(tt, 2.2F); });
         }));
-        a.add(Attack.ranged("rail_mortar", 8, 56, 5, 160, 48, t -> {
+        a.add(Attack.ranged("rail_mortar", 8, 56, 1, 160, 48, t -> {
             play("k_mortar", 48);
             root(48);
             for (int i = 0; i < 8; i++) { int k = i; after(10 + i * 4, () -> lob(t, ahead(-1.5, 9, k % 2 == 0 ? 1.3 : -1.3), 1, 9, 0.9F, 20, 3.5F)); }
         }));
-        a.add(Attack.ranged("boulder_hurl", 6, 44, 4, 140, 38, t -> { faceNow(t); play("k_throw", 38); root(30); boulderAt(t, 22, 7, 1.6F, 34, 5, KotmFx.ground(level(), position())); }));
-        a.add(Attack.melee("reactor_burst", 12, 3, 220, 50, t -> {
+        a.add(Attack.ranged("boulder_hurl", 6, 44, 1, 140, 38, t -> { faceNow(t); play("k_throw", 38); root(30); boulderAt(t, 22, 7, 1.6F, 34, 5, KotmFx.ground(level(), position())); }));
+        a.add(Attack.melee("reactor_burst", 12, 1, 220, 50, t -> {
             play("k_cast", 50);
             root(50);
             after(20, () -> { KotmFx.zone(this, position(), 10, 200, 1, 8, palette()); for (int i = 0; i < 3; i++) { int k = i; after(k * 8, () -> KotmFx.wave(this, position(), 14 + k * 6, 1.0, 2.4, dmg(20), palette())); } });
         }));
-        a.add(Attack.melee("smash", 7, 4, 40, 16, t -> { faceNow(t); smash(); }));
-        a.add(Attack.melee("uppercut", 7, 3, 60, 36, t -> { faceNow(t); uppercut(); }));
-        a.add(Attack.melee("push", 7, 2, 70, 31, t -> { faceNow(t); push(); }));
-        a.add(Attack.melee("launch", 8, 2, 90, 30, t -> { faceNow(t); sweep(30, true, false, false, "attack6"); }));
-        a.add(Attack.melee("ground_pound", 10, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4, 0, 0), 15, 4.5, 34, 14); }));
-        a.add(Attack.melee("shock_stomp", 12, 3, 110, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 18, 1.0, 2.4, dmg(24), palette()); spikeLine(t, 7, 2.6, 2, 5, 22); })));
-        a.add(Attack.ranged("piston_lunge", 4, 20, 4, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 1.9, 4, 32); }));
-        a.add(Attack.ranged("eye_beam", 8, 40, 2, 260, 121, t -> beam()));
-        a.add(Attack.ranged("rail_cannon", 6, 56, 5, 200, 64, t -> { play("k_breath", 64); beamAt(1.4, 5.3, 14, 64, 1.1F, 56, 55, 2.2F); }));
-        a.add(Attack.ranged("missile_volley", 10, 56, 4, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(0, 6.5, 0), 3, 10, 0.9F, 18, 3.5F)); }));
-        a.add(Attack.ranged("rocket_leap", 14, 44, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 6, 38))));
+        a.add(Attack.melee("smash", 7, 1, 40, 16, t -> { faceNow(t); smash(); }));
+        a.add(Attack.melee("uppercut", 7, 1, 60, 36, t -> { faceNow(t); uppercut(); }));
+        a.add(Attack.melee("push", 7, 1, 70, 31, t -> { faceNow(t); push(); }));
+        a.add(Attack.melee("launch", 8, 1, 90, 30, t -> { faceNow(t); sweep(30, true, false, false, "attack6"); }));
+        a.add(Attack.melee("ground_pound", 10, 1, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4, 0, 0), 15, 4.5, 34, 14); }));
+        a.add(Attack.melee("shock_stomp", 12, 1, 110, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 18, 1.0, 2.4, dmg(24), palette()); spikeLine(t, 7, 2.6, 2, 5, 22); })));
+        a.add(Attack.ranged("piston_lunge", 4, 20, 1, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 1.9, 4, 32); }));
+        a.add(Attack.ranged("eye_beam", 8, 40, 1, 260, 121, t -> beam()));
+        a.add(Attack.ranged("rail_cannon", 6, 56, 1, 200, 64, t -> { play("k_breath", 64); beamAt(1.4, 5.3, 14, 64, 1.1F, 56, 55, 2.2F); }));
+        a.add(Attack.ranged("missile_volley", 10, 56, 1, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(0, 6.5, 0), 3, 10, 0.9F, 18, 3.5F)); }));
+        a.add(Attack.ranged("rocket_leap", 14, 44, 1, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 6, 38))));
         a.add(Attack.ranged("overload", 0, 64, 7, 400, 52, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 8, 0), 11, 55)); }).rage());
     }
 

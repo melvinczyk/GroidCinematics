@@ -86,24 +86,27 @@ public class AnguirusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        a.add(Attack.ranged("ball_rush", 6, 44, 8, 120, 50, t -> { setSprinting(true); for (int i = 0; i < 3; i++) after(i * 15, () -> { LivingEntity tt = getTarget(); if (tt != null) lungeAt(tt, 4, 2.6, 4, 28); }); after(48, () -> setSprinting(false)); }));
+        a.add(Attack.ranged("geode_burst", 0, 20, 6, 160, 40, t -> { play("k_brace", 40); for (int i = 0; i < 8; i++) { double a2 = Math.PI / 4 * i; KotmFx.pillarOf(this, position().add(Math.cos(a2) * 5, 0, Math.sin(a2) * 5), 5F, 1.2F, 8, dmg(16), net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()); } after(26, () -> { sound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_BREAK, 6F, 0.5F); slashRing(12, 1.5, 7, dmg(22)); }); }));
         // third wave: its shell as a shield that bursts in crystal, an amethyst fissure, a marching quake, a crystal tornado.
         a.add(Attack.ranged("shell_shield", 0, 64, 3, 360, 64, t -> { play("k_brace", 64); root(64); shield(60, 26); after(60, () -> spikeStar(6, 4, 2.4, 5, 20)); }));
-        a.add(Attack.ranged("amethyst_fissure", 6, 40, 5, 140, 34, t -> move("k_stomp", 30, 6, () -> fissure(t, 30, 12, 24, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()))));
-        a.add(Attack.ranged("marching_quake", 8, 44, 4, 170, 50, t -> { play("k_stomp", 30); march(t, 5, 5, 6, 4, 28); }));
-        a.add(Attack.ranged("crystal_tornado", 6, 50, 4, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(1, 2.4F, 12, 160, 24)); }));
+        a.add(Attack.ranged("amethyst_fissure", 6, 40, 1, 140, 34, t -> move("k_stomp", 30, 6, () -> fissure(t, 30, 12, 24, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()))));
+        a.add(Attack.ranged("marching_quake", 8, 44, 1, 170, 50, t -> { play("k_stomp", 30); march(t, 5, 5, 6, 4, 28); }));
+        a.add(Attack.ranged("crystal_tornado", 6, 50, 1, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(1, 2.4F, 12, 160, 24)); }));
         // signature: the amethyst shell. Crystals rain from the sky, it bowls itself at the target three times, an amethyst prison closes round the target.
-        a.add(Attack.ranged("crystal_rain", 6, 50, 6, 160, 40, t -> { play("k_cast", 40); skyRain(t, 10, 7, 36, 0.8F, 18, 3, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState(), -1); }));
-        a.add(Attack.ranged("shell_bowling", 4, 30, 5, 150, 50, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 15, () -> { LivingEntity tt = getTarget(); if (tt != null) lungeAt(tt, 4, 2.6, 4, 26); }); }));
-        a.add(Attack.ranged("amethyst_prison", 4, 40, 5, 170, 30, t -> move("k_stomp", 30, 12, () -> spikeCageOf(t, 8, 3.2F, 6, 24, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()))));
-        a.add(Attack.melee("stomp", 6, 4, 40, 16, t -> { faceNow(t); stomp(); }));
-        a.add(Attack.melee("bash", 7, 3, 60, 30, t -> { faceNow(t); bash(); }));
-        a.add(Attack.ranged("pits", 4, 30, 2, 160, 30, t -> pits()));
-        a.add(Attack.melee("shell_spin", 9, 5, 80, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 1.5, 7, 22); KotmFx.wave(this, position(), 12, 1.0, 2.0, dmg(18), palette()); }); }));
-        a.add(Attack.ranged("crystal_spikes", 6, 40, 5, 120, 30, t -> move("k_stomp", 30, 13, () -> { spikeLine(t, 9, 2.8, 2, 5.5F, 24); faceNow(t); setYRot(getYRot() + 25); spikeStar(2, 6, 2.8, 5, 20); })));
-        a.add(Attack.ranged("rolling_charge", 4, 26, 4, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 2.4, 4, 30); }));
-        a.add(Attack.ranged("body_slam", 10, 40, 4, 160, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 6, 36))));
-        a.add(Attack.ranged("crystal_volley", 8, 56, 4, 150, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(0, 4, 0), 4, 12, 0.9F, 16, 3.5F)); }));
-        a.add(Attack.ranged("crystal_nova", 0, 60, 7, 400, 50, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 6, 0), 10, 48)); }).rage());
+        a.add(Attack.ranged("crystal_rain", 6, 50, 1, 160, 40, t -> { play("k_cast", 40); skyRain(t, 10, 7, 36, 0.8F, 18, 3, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState(), -1); }));
+        a.add(Attack.ranged("shell_bowling", 4, 30, 1, 150, 50, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 15, () -> { LivingEntity tt = getTarget(); if (tt != null) lungeAt(tt, 4, 2.6, 4, 26); }); }));
+        a.add(Attack.ranged("amethyst_prison", 4, 40, 1, 170, 30, t -> move("k_stomp", 30, 12, () -> spikeCageOf(t, 8, 3.2F, 6, 24, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()))));
+        a.add(Attack.melee("stomp", 6, 1, 40, 16, t -> { faceNow(t); stomp(); }));
+        a.add(Attack.melee("bash", 7, 1, 60, 30, t -> { faceNow(t); bash(); }));
+        a.add(Attack.ranged("pits", 4, 30, 1, 160, 30, t -> pits()));
+        a.add(Attack.melee("shell_spin", 9, 1, 80, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 1.5, 7, 22); KotmFx.wave(this, position(), 12, 1.0, 2.0, dmg(18), palette()); }); }));
+        a.add(Attack.ranged("crystal_spikes", 6, 40, 1, 120, 30, t -> move("k_stomp", 30, 13, () -> { spikeLine(t, 9, 2.8, 2, 5.5F, 24); faceNow(t); setYRot(getYRot() + 25); spikeStar(2, 6, 2.8, 5, 20); })));
+        a.add(Attack.ranged("rolling_charge", 4, 26, 1, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 2.4, 4, 30); }));
+        a.add(Attack.ranged("body_slam", 10, 40, 1, 160, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 6, 36))));
+        a.add(Attack.ranged("crystal_volley", 8, 56, 1, 150, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(0, 4, 0), 4, 12, 0.9F, 16, 3.5F)); }));
+        a.add(Attack.ranged("geode_heart", 0, 60, 7, 420, 80, t -> geodeHeart(t)).rage());
     }
 
     @Override
@@ -172,7 +175,7 @@ public class AnguirusEntity extends KotmBeast {
         if (tickCount % 10 == 0 && level().getFluidState(blockPosition()).isEmpty()) carve(3, 5, 3.0F);
         boolean far = target != null && distanceTo(target) > 16.0D && !isActing();
         setSprinting(far);
-        if (far) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20, 3, false, false));
+        if (far) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20, 1, false, false));
         if (target != null && !hasRoared) {
             // the first time it sets on a target it stops to roar at it
             hasRoared = true;
@@ -299,5 +302,15 @@ public class AnguirusEntity extends KotmBeast {
     @Override
     protected void playStepSound(BlockPos pos, BlockState block) {
         playSound(AnguirusReg.WALK.get(), 0.15F, 1.0F);
+    }
+
+    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+
+    /** Curls into a geode: a crystal dome, the ground ringed with amethyst, a rising chime, then the whole geode bursts outward. */
+    private void geodeHeart(LivingEntity t) {
+        play("k_brace", 80); root(80); shield(60, dmg(40));
+        for (int i = 0; i < 6; i++) after(i * 10, () -> sound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, 6F, 0.5F + 0.15F * (tickCount % 6)));
+        spikeCageOf(t, 10, 5, 7F, dmg(20), net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState());
+        after(62, () -> { spikeStar(12, 6, 2.4, 6F, dmg(26)); KotmFx.wave(this, position(), 30, 1.2, 3, dmg(30), palette()); });
     }
 }

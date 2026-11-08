@@ -73,29 +73,33 @@ public class JetOxuwarEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        a.add(Attack.ranged("afterburner_charge", 6, 44, 7, 120, 30, t -> { play("k_lunge", 24); lungeAt(t, 8, 3.0, 4.5, 30); for (int i = 0; i < 10; i++) after(8 + i, () -> KotmFx.zone(this, position(), 2.5, 100, 3, dmg(4), palette())); }));
+        a.add(Attack.ranged("lightning_rod", 6, 56, 6, 160, 40, t -> { play("k_cast", 40); sound(net.minecraft.sounds.SoundEvents.TRIDENT_THUNDER, 5F, 1F); lightning(t, 6, 6, 5, dmg(20), 3); }));
+        a.add(Attack.ranged("turbine_vortex", 0, 30, 5, 200, 50, t -> { play("k_spin", 50); tornadoes(1, 6, 16, 120, dmg(5)); pullIn(20, 40, 0); }));
         // third wave: a missile swarm, a drill spin that bores forward, a grab and throw, a sonic boom across the field.
-        a.add(Attack.ranged("missile_swarm", 8, 64, 5, 170, 40, t -> { play("battle_cry", 40); for (int i = 0; i < 10; i++) { int k = i; after(6 + i * 3, () -> shoot(t, ahead(-1, 5.5, k % 2 == 0 ? 1.4 : -1.4).add(0, k * 0.2, 0), 0.75F, 0.5F, 12, 2.5F, 0.1)); } }));
-        a.add(Attack.ranged("drill_spin", 4, 24, 4, 140, 40, t -> { play("k_spin", 26); faceNow(t); spinFor(30); for (int i = 0; i < 6; i++) after(i * 5, () -> { Vec3 f = ahead(1, 0, 0).subtract(position()).normalize(); LivingEntity tt = getTarget(); if (tt != null) { faceNow(tt); } setDeltaMovement(getLookAngle().multiply(1, 0, 1).normalize().scale(1.4).add(0, 0.05, 0)); slashRing(6, 2, 6, 16); }); }));
-        a.add(Attack.melee("grab_throw", 6, 4, 140, 46, t -> { play("k_grab", 44); grab(t, 5, 5, 30, 28); }));
-        a.add(Attack.ranged("sonic_boom", 10, 50, 4, 170, 34, t -> { play("k_lunge", 24); after(8, () -> { lungeAt(t, 1, 3.2, 4, 30); KotmFx.lane(this, position(), getYRot(), 30, 4, 10, palette()); }); after(14, () -> KotmFx.wave(this, position(), 16, 1.4, 2.6, dmg(18), palette())); }));
+        a.add(Attack.ranged("missile_swarm", 8, 64, 1, 170, 40, t -> { play("battle_cry", 40); for (int i = 0; i < 10; i++) { int k = i; after(6 + i * 3, () -> shoot(t, ahead(-1, 5.5, k % 2 == 0 ? 1.4 : -1.4).add(0, k * 0.2, 0), 0.75F, 0.5F, 12, 2.5F, 0.1)); } }));
+        a.add(Attack.ranged("drill_spin", 4, 24, 1, 140, 40, t -> { play("k_spin", 26); faceNow(t); spinFor(30); for (int i = 0; i < 6; i++) after(i * 5, () -> { Vec3 f = ahead(1, 0, 0).subtract(position()).normalize(); LivingEntity tt = getTarget(); if (tt != null) { faceNow(tt); } setDeltaMovement(getLookAngle().multiply(1, 0, 1).normalize().scale(1.4).add(0, 0.05, 0)); slashRing(6, 2, 6, 16); }); }));
+        a.add(Attack.melee("grab_throw", 6, 1, 140, 46, t -> { play("k_grab", 44); grab(t, 5, 5, 30, 28); }));
+        a.add(Attack.ranged("sonic_boom", 10, 50, 1, 170, 34, t -> { play("k_lunge", 24); after(8, () -> { lungeAt(t, 1, 3.2, 4, 30); KotmFx.lane(this, position(), getYRot(), 30, 4, 10, palette()); }); after(14, () -> KotmFx.wave(this, position(), 16, 1.4, 2.6, dmg(18), palette())); }));
         // signature: the jet mech. Rocket fists flung at the target, an air raid from on high, afterburner dashes that leave burning ground.
-        a.add(Attack.ranged("rocket_fists", 6, 50, 6, 120, 30, t -> { faceNow(t); play("k_lunge", 24); after(10, () -> shoot(t, ahead(1, 3.5, 1.4), 1.6F, 0.9F, 24, 3.5F, 0.03)); after(16, () -> shoot(t, ahead(1, 3.5, -1.4), 1.6F, 0.9F, 24, 3.5F, 0.03)); }));
-        a.add(Attack.ranged("air_raid", 10, 50, 4, 220, 50, t -> { play("k_leap", 32); after(9, () -> leapAt(t, 18, 6, 34)); for (int i = 0; i < 6; i++) after(16 + i * 3, () -> shoot(t, position().add(0, 2, 0), 1.2F, 0.7F, 14, 3, 0.05)); }));
-        a.add(Attack.ranged("afterburner", 4, 30, 4, 130, 46, t -> {
+        a.add(Attack.ranged("rocket_fists", 6, 50, 1, 120, 30, t -> { faceNow(t); play("k_lunge", 24); after(10, () -> shoot(t, ahead(1, 3.5, 1.4), 1.6F, 0.9F, 24, 3.5F, 0.03)); after(16, () -> shoot(t, ahead(1, 3.5, -1.4), 1.6F, 0.9F, 24, 3.5F, 0.03)); }));
+        a.add(Attack.ranged("air_raid", 10, 50, 1, 220, 50, t -> { play("k_leap", 32); after(9, () -> leapAt(t, 18, 6, 34)); for (int i = 0; i < 6; i++) after(16 + i * 3, () -> shoot(t, position().add(0, 2, 0), 1.2F, 0.7F, 14, 3, 0.05)); }));
+        a.add(Attack.ranged("afterburner", 4, 30, 1, 130, 46, t -> {
             play("k_lunge", 24);
             for (int i = 0; i < 3; i++) after(i * 14, () -> { LivingEntity tt = getTarget(); if (tt != null) { lungeAt(tt, 4, 2.4, 3, 22); KotmFx.zone(this, position(), 3, 100, 3, 4, palette()); } });
         }));
-        a.add(Attack.melee("punch", 6, 4, 30, 20, t -> { faceNow(t); punch(); }));
-        a.add(Attack.melee("kick", 6, 3, 50, 22, t -> { faceNow(t); kick(12); }));
-        a.add(Attack.melee("flurry", 6, 3, 80, 35, t -> { faceNow(t); flurry(); }));
-        a.add(Attack.melee("launch", 7, 2, 100, 30, t -> { faceNow(t); launch(); }));
-        a.add(Attack.melee("jet_slam", 10, 4, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4, 0, 0), 15, 4.5, 30, 14); }));
-        a.add(Attack.melee("copper_quake", 12, 3, 110, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 16, 1.0, 2.2, dmg(20), palette()); spikeStar(4, 4, 2.4F, 4.5F, 20); })));
-        a.add(Attack.ranged("dash_strike", 4, 22, 4, 80, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 2.1, 3.5, 28); }));
-        a.add(Attack.ranged("thruster_beam", 6, 50, 5, 200, 60, t -> { play("k_breath", 60); beamAt(1.6, 4.8, 12, 60, 1.0F, 48, 48, 2.6F); }));
-        a.add(Attack.ranged("rocket_leap", 12, 44, 4, 160, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 5.5, 34))));
-        a.add(Attack.ranged("flak_barrage", 10, 50, 3, 150, 40, t -> { play("battle_cry", 40); for (int i = 0; i < 4; i++) { int k = i; after(6 + i * 7, () -> shoot(t, ahead(1, 5.5, k % 2 == 0 ? 1.5 : -1.5), 1.1F, 0.7F, 14, 3, 0.04)); } }));
-        a.add(Attack.ranged("core_overload", 0, 60, 7, 400, 40, t -> { play("battle_cry", 40); after(16, () -> nukeAt(t, ahead(1, 7, 0), 10, 50)); }).rage());
+        a.add(Attack.melee("punch", 6, 1, 30, 20, t -> { faceNow(t); punch(); }));
+        a.add(Attack.melee("kick", 6, 1, 50, 22, t -> { faceNow(t); kick(12); }));
+        a.add(Attack.melee("flurry", 6, 1, 80, 35, t -> { faceNow(t); flurry(); }));
+        a.add(Attack.melee("launch", 7, 1, 100, 30, t -> { faceNow(t); launch(); }));
+        a.add(Attack.melee("jet_slam", 10, 1, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4, 0, 0), 15, 4.5, 30, 14); }));
+        a.add(Attack.melee("copper_quake", 12, 1, 110, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 16, 1.0, 2.2, dmg(20), palette()); spikeStar(4, 4, 2.4F, 4.5F, 20); })));
+        a.add(Attack.ranged("dash_strike", 4, 22, 1, 80, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 2.1, 3.5, 28); }));
+        a.add(Attack.ranged("thruster_beam", 6, 50, 1, 200, 60, t -> { play("k_breath", 60); beamAt(1.6, 4.8, 12, 60, 1.0F, 48, 48, 2.6F); }));
+        a.add(Attack.ranged("rocket_leap", 12, 44, 1, 160, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 5.5, 34))));
+        a.add(Attack.ranged("flak_barrage", 10, 50, 1, 150, 40, t -> { play("battle_cry", 40); for (int i = 0; i < 4; i++) { int k = i; after(6 + i * 7, () -> shoot(t, ahead(1, 5.5, k % 2 == 0 ? 1.5 : -1.5), 1.1F, 0.7F, 14, 3, 0.04)); } }));
+        a.add(Attack.ranged("supersonic", 0, 60, 7, 400, 80, t -> supersonic(t)).rage());
     }
 
     @Override
@@ -138,7 +142,7 @@ public class JetOxuwarEntity extends KotmBeast {
 
     @Override
     protected double meleeSpeed() {
-        return 1.4D;
+        return 1.0D;
     }
 
     @Override
@@ -177,7 +181,7 @@ public class JetOxuwarEntity extends KotmBeast {
         // the pilot's in water buff
         if (inWater) addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 10, 1, false, false));
         boolean run = isAggressive() && target != null && !inWater && !isActing() && distanceTo(target) > SPRINT_FROM;
-        if (run) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 5, 3, false, false));
+        if (run) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 5, 1, false, false));
         // a flag, not setSprinting: that adds 30% on top of the pilot's numbers
         entityData.set(RUNNING, run);
         if (!isAggressive()) return;
@@ -255,5 +259,14 @@ public class JetOxuwarEntity extends KotmBeast {
         for (LivingEntity t : foes(getX(), getY() + 3.0D, getZ(), 13.0D)) {
             if (box.intersects(t.getBoundingBox())) t.hurt(hit(), 8.0F);
         }
+    }
+
+    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+
+    /** Breaks the sound barrier: five passes straight through the target, a boom and a ring at each. */
+    private void supersonic(LivingEntity t) {
+        play("battle_cry", 20);
+        for (int i = 0; i < 5; i++) after(16 + i * 12, () -> { LivingEntity tt = getTarget(); if (tt == null) return; play("k_lunge", 12); lungeAt(tt, 2, 3.6, 4, 24);
+            after(6, () -> { sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 5F, 1.6F); KotmFx.wave(this, position(), 14, 1.4, 2, dmg(16), palette()); }); });
     }
 }

@@ -63,24 +63,28 @@ public class FishNectraEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        a.add(Attack.ranged("stinger_lance", 6, 40, 8, 100, 30, t -> { play("k_dive", 30); diveAt(t, 10, 1.6, 3, 26); after(16, () -> { if (t.isAlive() && distanceTo(t) < 6) t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 100, 2)); }); }));
+        a.add(Attack.ranged("honey_trap", 6, 44, 6, 160, 30, t -> { play("k_cast", 30); after(10, () -> { KotmFx.zone(this, t.position(), 4, 160, 0, dmg(3), palette()); spikeCageOf(t, 6, 3.5, 4F, dmg(12), net.minecraft.world.level.block.Blocks.HONEYCOMB_BLOCK.defaultBlockState()); }); }));
+        a.add(Attack.ranged("hive_call", 0, 60, 4, 300, 30, t -> { play("k_cast", 30); swarm(t, 6); }));
         // third wave: a mana tornado, chain lightning from her antennae, three dives in a row, a royal guard (shield).
-        a.add(Attack.ranged("mana_tornado", 6, 50, 5, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(1, 2.2F, 12, 150, 22)); }));
-        a.add(Attack.ranged("antenna_arcs", 4, 30, 5, 140, 36, t -> { play("k_cast", 36); for (int i = 0; i < 3; i++) after(8 + i * 8, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.arc(this, ahead(1.5, 3.5, 0), tt.getBoundingBox().getCenter(), dmg(18), 2, palette(), null); }); }));
-        a.add(Attack.ranged("dive_chain", 8, 44, 4, 200, 70, t -> { play("k_dive", 32); for (int i = 0; i < 3; i++) after(i * 22, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_dive", 32); diveAt(tt, 6, 1.7, 4, 26); } }); }));
+        a.add(Attack.ranged("mana_tornado", 6, 50, 1, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(1, 2.2F, 12, 150, 22)); }));
+        a.add(Attack.ranged("antenna_arcs", 4, 30, 1, 140, 36, t -> { play("k_cast", 36); for (int i = 0; i < 3; i++) after(8 + i * 8, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.arc(this, ahead(1.5, 3.5, 0), tt.getBoundingBox().getCenter(), dmg(18), 2, palette(), null); }); }));
+        a.add(Attack.ranged("dive_chain", 8, 44, 1, 200, 70, t -> { play("k_dive", 32); for (int i = 0; i < 3; i++) after(i * 22, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_dive", 32); diveAt(tt, 6, 1.7, 4, 26); } }); }));
         a.add(Attack.ranged("royal_guard", 0, 64, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 22); swarm(t, 3); }).rage());
         // signature: the hive queen. Her guard swarms out, mana pools rain down and stick, stingers fall from the sky.
-        a.add(Attack.ranged("royal_swarm", 0, 40, 4, 300, 30, t -> { play("k_rise", 30); after(10, () -> swarm(t, 5)); }));
-        a.add(Attack.ranged("mana_pools", 6, 50, 5, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 4; i++) after(10 + i * 8, () -> { var o = KotmFx.orb(this, ahead(1, 2.5, 0), Vec3.ZERO, 1.0F, dmg(12), 3, palette()); lobOrb(o, t, 8); o.pool(1); }); }));
-        a.add(Attack.ranged("stinger_rain", 6, 50, 5, 150, 40, t -> { play("k_rise", 40); skyRain(t, 12, 7, 30, 0.6F, 12, 2.5F, null, -1); }));
-        a.add(Attack.melee("hex", 8, 3, 70, 31, t -> { faceNow(t); hex(); }));
-        a.add(Attack.melee("sting", 7, 4, 40, 25, t -> { faceNow(t); sting(); }));
-        a.add(Attack.melee("double", 7, 3, 50, 16, t -> { faceNow(t); doubleHit(); }));
-        a.add(Attack.melee("wing_gale", 10, 4, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 36, 2.5, 7, 20)); }));
-        a.add(Attack.ranged("rays", 8, 50, 2, 300, 120, t -> rays()));
-        a.add(Attack.ranged("mana_beam", 6, 56, 5, 200, 60, t -> { play("k_breath", 60); beamAt(2.0, 2.6, 14, 60, 1.0F, 56, 50, 2.4F); }));
-        a.add(Attack.ranged("dive", 10, 44, 4, 150, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.6, 5, 32); }));
-        a.add(Attack.ranged("homing_stingers", 8, 60, 4, 140, 50, t -> { play("k_cast", 50); for (int i = 0; i < 6; i++) { int k = i; after(8 + i * 5, () -> shoot(t, ahead(0.5, 2.5, (k % 3 - 1) * 1.2), 0.85F, 0.6F, 12, 2.5F, 0.07)); } }));
-        a.add(Attack.ranged("royal_nova", 0, 64, 7, 400, 50, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 4, 0), 10, 46)); }).rage());
+        a.add(Attack.ranged("royal_swarm", 0, 40, 1, 300, 30, t -> { play("k_rise", 30); after(10, () -> swarm(t, 5)); }));
+        a.add(Attack.ranged("mana_pools", 6, 50, 1, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 4; i++) after(10 + i * 8, () -> { var o = KotmFx.orb(this, ahead(1, 2.5, 0), Vec3.ZERO, 1.0F, dmg(12), 3, palette()); lobOrb(o, t, 8); o.pool(1); }); }));
+        a.add(Attack.ranged("stinger_rain", 6, 50, 1, 150, 40, t -> { play("k_rise", 40); skyRain(t, 12, 7, 30, 0.6F, 12, 2.5F, null, -1); }));
+        a.add(Attack.melee("hex", 8, 1, 70, 31, t -> { faceNow(t); hex(); }));
+        a.add(Attack.melee("sting", 7, 1, 40, 25, t -> { faceNow(t); sting(); }));
+        a.add(Attack.melee("double", 7, 1, 50, 16, t -> { faceNow(t); doubleHit(); }));
+        a.add(Attack.melee("wing_gale", 10, 1, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 36, 2.5, 7, 20)); }));
+        a.add(Attack.ranged("rays", 8, 50, 1, 300, 120, t -> rays()));
+        a.add(Attack.ranged("mana_beam", 6, 56, 1, 200, 60, t -> { play("k_breath", 60); beamAt(2.0, 2.6, 14, 60, 1.0F, 56, 50, 2.4F); }));
+        a.add(Attack.ranged("dive", 10, 44, 1, 150, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.6, 5, 32); }));
+        a.add(Attack.ranged("homing_stingers", 8, 60, 1, 140, 50, t -> { play("k_cast", 50); for (int i = 0; i < 6; i++) { int k = i; after(8 + i * 5, () -> shoot(t, ahead(0.5, 2.5, (k % 3 - 1) * 1.2), 0.85F, 0.6F, 12, 2.5F, 0.07)); } }));
+        a.add(Attack.ranged("queens_wrath", 0, 64, 7, 420, 70, t -> queensWrath(t)).rage());
     }
 
     @Override
@@ -227,5 +231,15 @@ public class FishNectraEntity extends KotmBeast {
     @Override
     protected SoundEvent getDeathSound() {
         return FishNectraReg.ROAR.get();
+    }
+
+    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+
+    /** The queen's wrath: the hive pours out, honey floods the ground round the target and stingers rain on it. */
+    private void queensWrath(LivingEntity t) {
+        play("k_rise", 60);
+        swarm(t, 8);
+        for (int i = 0; i < 6; i++) { double a2 = Math.PI / 3 * i; KotmFx.zone(this, t.position().add(Math.cos(a2) * 5, 0, Math.sin(a2) * 5), 3.5, 200, 0, dmg(3), palette()); }
+        after(20, () -> skyRain(t, 16, 9, 40, 1.0F, dmg(18), 2.5F, net.minecraft.world.level.block.Blocks.HONEYCOMB_BLOCK.defaultBlockState(), 1));
     }
 }

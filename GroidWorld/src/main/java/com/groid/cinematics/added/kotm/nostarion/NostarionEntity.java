@@ -93,24 +93,28 @@ public class NostarionEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        a.add(Attack.melee("antler_toss", 10, 9, 70, 30, t -> { play("k_lunge", 28); lungeAt(t, 8, 2.0, 3, 24); after(14, () -> { if (t.isAlive() && distanceTo(t) < getBbWidth() * 0.5 + 5) KotmFx.fling(t, position(), 1.0, 2.2); }); }));
+        a.add(Attack.ranged("root_snare", 6, 44, 6, 160, 30, t -> { play("k_stomp", 30); after(10, () -> { spikeCageOf(t, 6, 3.0, 5F, dmg(14), net.minecraft.world.level.block.Blocks.CHERRY_LOG.defaultBlockState()); t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 5)); }); }));
+        a.add(Attack.ranged("spring_bloom", 0, 40, 4, 260, 40, t -> { play("k_cast", 40); heal(getMaxHealth() * 0.03F); for (int i = 0; i < 8; i++) { double a2 = Math.PI / 4 * i; KotmFx.zone(this, position().add(Math.cos(a2) * 9, 0, Math.sin(a2) * 9), 3, 160, 1, dmg(4), palette()); } }));
         // third wave: a stampede across the field, a mana black hole, a blink through a gate, a petal shield.
-        a.add(Attack.ranged("stampede", 6, 44, 5, 170, 60, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 18, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_lunge", 24); lungeAt(tt, 6, 2.6, 4, 28); } }); }));
-        a.add(Attack.ranged("black_hole", 6, 44, 4, 260, 70, t -> { play("k_cast", 60); root(60); Vec3 c = t.position(); after(12, () -> KotmFx.vortex(this, c, 1.6F, 7, 0F, 52, dmg(10), palette())); for (int i = 0; i < 50; i += 2) after(12 + i, () -> { for (LivingEntity v : KotmFx.around(level(), this, c, 14)) { Vec3 d = c.subtract(v.position()); if (d.lengthSqr() > 2) { v.setDeltaMovement(v.getDeltaMovement().scale(0.5).add(d.normalize().scale(0.3))); v.hurtMarked = true; } } }); after(62, () -> KotmFx.blast(this, c, 7, dmg(44), false, palette())); }));
-        a.add(Attack.ranged("gate_blink", 8, 60, 4, 180, 40, t -> { play("k_brace", 30); blink(t, 16, () -> { play("k_lunge", 24); lungeAt(t, 4, 1.8, 4, 30); }); }));
+        a.add(Attack.ranged("stampede", 6, 44, 1, 170, 60, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 18, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_lunge", 24); lungeAt(tt, 6, 2.6, 4, 28); } }); }));
+        a.add(Attack.ranged("black_hole", 6, 44, 1, 260, 70, t -> { play("k_cast", 60); root(60); Vec3 c = t.position(); after(12, () -> KotmFx.vortex(this, c, 1.6F, 7, 0F, 52, dmg(10), palette())); for (int i = 0; i < 50; i += 2) after(12 + i, () -> { for (LivingEntity v : KotmFx.around(level(), this, c, 14)) { Vec3 d = c.subtract(v.position()); if (d.lengthSqr() > 2) { v.setDeltaMovement(v.getDeltaMovement().scale(0.5).add(d.normalize().scale(0.3))); v.hurtMarked = true; } } }); after(62, () -> KotmFx.blast(this, c, 7, dmg(44), false, palette())); }));
+        a.add(Attack.ranged("gate_blink", 8, 60, 1, 180, 40, t -> { play("k_brace", 30); blink(t, 16, () -> { play("k_lunge", 24); lungeAt(t, 4, 1.8, 4, 30); }); }));
         a.add(Attack.ranged("petal_shield", 0, 64, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 28); }).rage());
         // signature: the cherry grove. Cherry trunks erupt round the target, petals storm out in rings, mana falls from the sky.
-        a.add(Attack.ranged("cherry_grove", 6, 44, 6, 140, 30, t -> move("k_stomp", 30, 12, () -> spikeCageOf(t, 7, 3.5F, 7, 26, net.minecraft.world.level.block.Blocks.CHERRY_LOG.defaultBlockState()))));
-        a.add(Attack.melee("petal_storm", 14, 5, 130, 40, t -> { play("k_cast", 40); for (int i = 0; i < 3; i++) after(8 + i * 8, () -> { setYRot(getYRot() + 20); slashRing(10, 2, 8, 20); }); }));
-        a.add(Attack.ranged("mana_fall", 8, 60, 5, 180, 50, t -> { play("k_cast", 50); skyBeams(t, 4, 5, 8, 1.2F, 46, 34); }));
-        a.add(Attack.melee("gore", 8, 4, 40, 20, t -> { faceNow(t); gore(); }));
-        a.add(Attack.melee("punch", 8, 3, 40, 20, t -> { faceNow(t); punch(); }));
-        a.add(Attack.melee("rearing_stomp", 12, 5, 80, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 18, 1.0, 2.4, dmg(24), palette()); spikeStar(5, 4, 2.4, 5, 22); })));
-        a.add(Attack.ranged("antler_charge", 4, 26, 5, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 2.3, 4.5, 34); }));
-        a.add(Attack.ranged("mana_beam", 6, 56, 5, 200, 60, t -> { play("k_breath", 60); beamAt(3.0, 4.5, 14, 60, 1.2F, 56, 55, 2.2F); }));
-        a.add(Attack.ranged("blossom_rain", 10, 60, 4, 160, 60, t -> { play("k_cast", 60); for (int i = 0; i < 4; i++) after(10 + i * 10, () -> lob(t, ahead(0, 8, 0), 3, 14, 0.9F, 16, 3.5F)); }));
-        a.add(Attack.ranged("leap", 14, 44, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 6, 38))));
+        a.add(Attack.ranged("cherry_grove", 6, 44, 1, 140, 30, t -> move("k_stomp", 30, 12, () -> spikeCageOf(t, 7, 3.5F, 7, 26, net.minecraft.world.level.block.Blocks.CHERRY_LOG.defaultBlockState()))));
+        a.add(Attack.melee("petal_storm", 14, 1, 130, 40, t -> { play("k_cast", 40); for (int i = 0; i < 3; i++) after(8 + i * 8, () -> { setYRot(getYRot() + 20); slashRing(10, 2, 8, 20); }); }));
+        a.add(Attack.ranged("mana_fall", 8, 60, 1, 180, 50, t -> { play("k_cast", 50); skyBeams(t, 4, 5, 8, 1.2F, 46, 34); }));
+        a.add(Attack.melee("gore", 8, 1, 40, 20, t -> { faceNow(t); gore(); }));
+        a.add(Attack.melee("punch", 8, 1, 40, 20, t -> { faceNow(t); punch(); }));
+        a.add(Attack.melee("rearing_stomp", 12, 1, 80, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 18, 1.0, 2.4, dmg(24), palette()); spikeStar(5, 4, 2.4, 5, 22); })));
+        a.add(Attack.ranged("antler_charge", 4, 26, 1, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 2.3, 4.5, 34); }));
+        a.add(Attack.ranged("mana_beam", 6, 56, 1, 200, 60, t -> { play("k_breath", 60); beamAt(3.0, 4.5, 14, 60, 1.2F, 56, 55, 2.2F); }));
+        a.add(Attack.ranged("blossom_rain", 10, 60, 1, 160, 60, t -> { play("k_cast", 60); for (int i = 0; i < 4; i++) after(10 + i * 10, () -> lob(t, ahead(0, 8, 0), 3, 14, 0.9F, 16, 3.5F)); }));
+        a.add(Attack.ranged("leap", 14, 44, 1, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 6, 38))));
         a.add(Attack.ranged("bellow", 0, 40, 1, 360, 80, t -> bellow()));
-        a.add(Attack.ranged("bloom_nova", 0, 66, 7, 400, 60, t -> { play("k_cast", 60); after(24, () -> nukeAt(t, ahead(1, 9, 0), 12, 55)); }).rage());
+        a.add(Attack.ranged("eternal_spring", 0, 66, 7, 420, 80, t -> eternalSpring(t)).rage());
     }
 
     @Override
@@ -140,7 +144,7 @@ public class NostarionEntity extends KotmBeast {
 
     @Override
     protected double meleeSpeed() {
-        return 1.2D;
+        return 1.0D;
     }
 
     @Override
@@ -368,5 +372,14 @@ public class NostarionEntity extends KotmBeast {
     /** The original's bare thorns source: no attacker on it. */
     private DamageSource thorns() {
         return new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.THORNS));
+    }
+
+    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+
+    /** The grove in full bloom: rings of cherry trunks burst outward from it, petals spiral off them, then pink light falls on the target. */
+    private void eternalSpring(LivingEntity t) {
+        play("k_cast", 80); root(70);
+        for (int r = 0; r < 3; r++) { int rr = r; after(rr * 12, () -> { int n = 8 + rr * 4; for (int i = 0; i < n; i++) { double a2 = 2 * Math.PI * i / n; KotmFx.pillarOf(this, position().add(Math.cos(a2) * (7 + rr * 6), 0, Math.sin(a2) * (7 + rr * 6)), 7F, 1.3F, 8, dmg(24), net.minecraft.world.level.block.Blocks.CHERRY_LOG.defaultBlockState()); } slashRing(10, 1.5, 7, dmg(16)); }); }
+        after(50, () -> skyBeams(t, 5, 8, 4, 3F, dmg(40), 30));
     }
 }

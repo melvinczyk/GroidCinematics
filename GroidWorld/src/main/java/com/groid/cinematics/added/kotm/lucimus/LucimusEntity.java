@@ -81,31 +81,34 @@ public class LucimusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        a.add(Attack.ranged("judgement", 6, 60, 8, 140, 40, t -> { play("k_cast", 40); Vec3 c = t.position(); for (int i = 0; i < 6; i++) { double a2 = Math.PI / 3 * i; KotmFx.skyBeam(this, c.add(Math.cos(a2) * 5, 0, Math.sin(a2) * 5), 40, 18, 20, 2F, dmg(24), palette()); } KotmFx.skyBeam(this, c, 40, 30, 24, 3.5F, dmg(40), palette()); }));
+        a.add(Attack.ranged("radiance", 0, 30, 5, 180, 40, t -> { play("k_brace", 40); after(16, () -> { for (LivingEntity v : KotmFx.around(level(), this, position(), 30)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 50, 0)); KotmFx.blast(this, position().add(0, getBbHeight() * 0.5, 0), 9, dmg(30), false, palette()); }); }));
         // third wave: holy lightning, the holy beam swept round, a blink through a gate of light, a celestial shield, a vortex of light.
-        a.add(Attack.ranged("holy_lightning", 6, 64, 5, 170, 44, t -> { play("k_rise", 44); lightning(t, 8, 9, 4, 28, 2); }));
-        a.add(Attack.ranged("holy_sweep", 0, 44, 4, 240, 80, t -> { play("k_breath", 80); spinBeam(4.0, 6.0, 16, 80, 1.4F, 44, 56, 5F); }));
-        a.add(Attack.ranged("light_blink", 8, 64, 4, 180, 40, t -> { play("k_brace", 30); blink(t, 16, () -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 60, 5, 11, 30)); }); }));
+        a.add(Attack.ranged("holy_lightning", 6, 64, 1, 170, 44, t -> { play("k_rise", 44); lightning(t, 8, 9, 4, 28, 2); }));
+        a.add(Attack.ranged("holy_sweep", 0, 44, 1, 240, 80, t -> { play("k_breath", 80); spinBeam(4.0, 6.0, 16, 80, 1.4F, 44, 56, 5F); }));
+        a.add(Attack.ranged("light_blink", 8, 64, 1, 180, 40, t -> { play("k_brace", 30); blink(t, 16, () -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 60, 5, 11, 30)); }); }));
         a.add(Attack.ranged("celestial_shield", 0, 72, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 36); }).rage());
-        a.add(Attack.ranged("light_vortex", 6, 56, 4, 240, 40, t -> { play("k_rise", 40); after(14, () -> tornadoes(2, 2.6F, 18, 160, 26)); }));
+        a.add(Attack.ranged("light_vortex", 6, 56, 1, 240, 40, t -> { play("k_rise", 40); after(14, () -> tornadoes(2, 2.6F, 18, 160, 26)); }));
         // signature: the heavens. A constellation of beams falls in a ring and then the middle, a halo of light runs out, meteors fall burning.
-        a.add(Attack.ranged("constellation", 6, 64, 6, 200, 70, t -> {
+        a.add(Attack.ranged("constellation", 6, 64, 1, 200, 70, t -> {
             play("k_rise", 70);
             root(60);
             Vec3 c = t.position();
             for (int i = 0; i < 6; i++) { double an = Math.PI * 2 * i / 6; after(i * 4, () -> KotmFx.skyBeam(this, c.add(Math.cos(an) * 6, 0, Math.sin(an) * 6), 30, 16, 40, 1.2F, dmg(44), palette())); }
             after(28, () -> skyBeams(t, 1, 0, 0, 2.4F, 70, 46));
         }));
-        a.add(Attack.melee("halo", 20, 5, 140, 40, t -> { play("k_cast", 40); after(14, () -> { KotmFx.wave(this, position(), 30, 1.2, 4, dmg(30), palette()); slashRing(12, 3, 10, 22); }); }));
-        a.add(Attack.ranged("meteor_shower", 8, 64, 5, 200, 50, t -> { play("k_rise", 50); skyRain(t, 9, 9, 40, 1.4F, 26, 4.5F, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState(), 3); }));
-        a.add(Attack.melee("bite", 9, 4, 40, 45, t -> { faceNow(t); bite(); }));
-        a.add(Attack.melee("shove", 9, 2, 140, 80, t -> { faceNow(t); shove(); }));
-        a.add(Attack.melee("burst", 10, 3, 80, 45, t -> burst()));
-        a.add(Attack.melee("wing_crescents", 12, 5, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 50, 5, 11, 26)); }));
-        a.add(Attack.ranged("stars", 6, 50, 2, 260, 120, t -> stars()));
-        a.add(Attack.ranged("holy_beam", 8, 64, 6, 200, 80, t -> { play("k_breath", 80); beamAt(4.0, 6.0, 16, 80, 1.6F, 66, 66, 1.8F); }));
-        a.add(Attack.ranged("dive", 12, 50, 4, 160, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.8, 6.5, 40); }));
-        a.add(Attack.ranged("starfall", 8, 64, 4, 170, 70, t -> { play("k_cast", 70); for (int i = 0; i < 4; i++) after(12 + i * 10, () -> lob(t, ahead(0, 12, 0), 4, 14, 1.1F, 20, 4)); }));
-        a.add(Attack.ranged("supernova", 0, 72, 7, 400, 70, t -> { play("k_cast", 70); after(26, () -> nukeAt(t, ahead(1, 10, 0), 14, 62)); }).rage());
+        a.add(Attack.melee("halo", 20, 1, 140, 40, t -> { play("k_cast", 40); after(14, () -> { KotmFx.wave(this, position(), 30, 1.2, 4, dmg(30), palette()); slashRing(12, 3, 10, 22); }); }));
+        a.add(Attack.ranged("meteor_shower", 8, 64, 1, 200, 50, t -> { play("k_rise", 50); skyRain(t, 9, 9, 40, 1.4F, 26, 4.5F, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState(), 3); }));
+        a.add(Attack.melee("bite", 9, 1, 40, 45, t -> { faceNow(t); bite(); }));
+        a.add(Attack.melee("shove", 9, 1, 140, 80, t -> { faceNow(t); shove(); }));
+        a.add(Attack.melee("burst", 10, 1, 80, 45, t -> burst()));
+        a.add(Attack.melee("wing_crescents", 12, 1, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 50, 5, 11, 26)); }));
+        a.add(Attack.ranged("stars", 6, 50, 1, 260, 120, t -> stars()));
+        a.add(Attack.ranged("holy_beam", 8, 64, 1, 200, 80, t -> { play("k_breath", 80); beamAt(4.0, 6.0, 16, 80, 1.6F, 66, 66, 1.8F); }));
+        a.add(Attack.ranged("dive", 12, 50, 1, 160, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.8, 6.5, 40); }));
+        a.add(Attack.ranged("starfall", 8, 64, 1, 170, 70, t -> { play("k_cast", 70); for (int i = 0; i < 4; i++) after(12 + i * 10, () -> lob(t, ahead(0, 12, 0), 4, 14, 1.1F, 20, 4)); }));
+        a.add(Attack.ranged("dawnbreaker", 0, 72, 7, 420, 90, t -> dawnbreaker(t)).rage());
     }
 
     @Override
@@ -258,5 +261,15 @@ public class LucimusEntity extends KotmBeast {
     @Override
     protected void playStepSound(BlockPos pos, BlockState block) {
         playSound(LucimusReg.WALK.get(), 0.15F, 1.0F);
+    }
+
+    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+
+    /** Gathers the dawn above itself, then brings it down: one vast beam of light onto the target, rings of light running out from it. */
+    private void dawnbreaker(LivingEntity t) {
+        play("k_rise", 90); root(90);
+        for (int i = 0; i < 6; i++) after(i * 8, () -> KotmFx.blast(this, position().add(0, getBbHeight() + 6, 0), 2 + random.nextInt(3), 0, false, palette()));
+        after(50, () -> { LivingEntity tt = getTarget(); if (tt == null) return; Vec3 c = tt.position(); KotmFx.skyBeam(this, c, 80, 20, 40, 9F, dmg(60), palette());
+            for (int i = 0; i < 3; i++) after(22 + i * 8, () -> KotmFx.wave(this, c, 26, 1.1, 2.5, dmg(24), palette())); });
     }
 }
