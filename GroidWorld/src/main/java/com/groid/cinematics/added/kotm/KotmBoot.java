@@ -56,7 +56,6 @@ public final class KotmBoot {
         JetOxuwarReg.init();
         VissiyahReg.init();
         GumborahReg.init(modBus);
-        com.groid.cinematics.added.kotm.m3h.M3hReg.init();
         com.groid.cinematics.added.kotm.fx.KotmFx.init();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.kotm.fx.KotmArmor::onHurt);   // 75% through armour
         KotmRegistry.register(modBus);
@@ -158,7 +157,6 @@ public final class KotmBoot {
             JetOxuwarReg.Client.renderers(e);
             VissiyahReg.Client.renderers(e);
             GumborahReg.Client.renderers(e);
-            com.groid.cinematics.added.kotm.m3h.M3hReg.Client.renderers(e);
             com.groid.cinematics.added.kotm.client.fx.KotmFxRenderers.register(e);
         }
     }

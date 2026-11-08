@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Resources of the ported KOTM mobs (docs/THIRD_PARTY.md): only what the mobs in added/kotm use.
 
-  python tools/port_kotm_assets.py <dir holding the unzipped jars: grug/ sharp/ earth/ kc/ gum/ m3h/, each the jar's root;
+  python tools/port_kotm_assets.py <dir holding the unzipped jars: grug/ sharp/ earth/ kc/ gum/, each the jar's root;
   a mod's folder left out keeps what it has>    (from GroidWorld/)
 
 Models, animations and textures named in FILES go to geo/kotm/<modkey>/, animations/kotm/<modkey>/ and textures/kotm/<modkey>/entities/. Sounds: every
@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MAIN = os.path.join(HERE, '..', 'src', 'main')
 RES = os.path.join(MAIN, 'resources', 'assets', 'groidcinematics')
 JAVA = os.path.join(MAIN, 'java', 'com', 'groid', 'cinematics', 'added', 'kotm')
-NS = {'grug': 'kotm_grugantuar', 'sharp': 'kotmsharpsweet', 'earth': 'kotm_earth_and_water', 'kc': 'kc', 'gum': 'king_gumborah', 'm3h': 'mhheavenandhell'}
+NS = {'grug': 'kotm_grugantuar', 'sharp': 'kotmsharpsweet', 'earth': 'kotm_earth_and_water', 'kc': 'kc', 'gum': 'king_gumborah'}
 # modkey -> (geo and animation names, texture names without .png; a trailing * is a prefix)
 FILES = {
     'grug': (['grugantuar'], ['grugantuar', 'grugantuar25', 'grugantuar50', 'grugantuar75', 'grugantuar_e']),
@@ -27,11 +27,6 @@ FILES = {
     'kc': (['anguirus_fish', 'fish_nectra', 'kinghog', 'nostarioncompletecherry', 'gumpzilla', 'lucimus', 'oxuwar', 'vissiyah', 'vissiyah_one', 'vissiyah_two', 'vissiyah_three', 'fallingstar'],
            ['snifferous*', 'nectra_queen*', 'kinghog*', 'nostarion*', 'grumpzilla*', 'lucitex*', 'jet_jag*', 'des_*', 'star']),
     'gum': ([], ['*']),
-    'm3h': (['arzurosremaster', 'bariothremaster', 'basariosremaster', 'bulldrome', 'nargacugaremaster', 'plesiothremaster', 'poporemaster', 'rhenokaikaremaster',
-             'tetsucabraremaster', 'uragaanremaster', 'zamtriosremaster'],
-            ['arzurosremaster*', 'arzurosrage*', 'bariothremaster*', 'bariothrage*', 'basariosremaster*', 'basariosrage*', 'bulldromeremaster*', 'nargacugatextureremaster',
-             'nargacugaragetextureremaster', 'plesiothremaster*', 'plesiothrage*', 'popotexture', 'rhenokaikaremaster*', 'rhenokaikarage*', 'tetsucabraremaster*',
-             'tetsucabrarage*', 'uragaanremaster*', 'uragaanrage*', 'zamtriosremaster*', 'zamtriosrage*']),
 }
 
 

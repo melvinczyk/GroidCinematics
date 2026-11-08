@@ -6174,202 +6174,238 @@
       }
     ]
   },
-  "kotm_m3h_amphibianambient": {
+  "m3h_amphibianambient": {
+    "subtitle": "subtitles.m3h_amphibianambient",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/amphibiansound3",
+        "name": "groidcinematics:m3h/amphibiansound3",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/amphibiansound2",
+        "name": "groidcinematics:m3h/amphibiansound2",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/amphibiansound1",
+        "name": "groidcinematics:m3h/amphibiansound1",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_arzuroar": {
+  "m3h_arzuroar": {
+    "subtitle": "subtitles.m3h_arzuroar",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/arzuroar",
+        "name": "groidcinematics:m3h/arzuroar",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_bariroar": {
+  "m3h_bariroar": {
+    "subtitle": "subtitles.m3h_bariroar",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/bariroar",
+        "name": "groidcinematics:m3h/bariroar",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_basaroar": {
+  "m3h_basaroar": {
+    "subtitle": "subtitles.m3h_basaroar",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/basaroar",
+        "name": "groidcinematics:m3h/basaroar",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_boulderroll": {
+  "m3h_boulderroll": {
+    "subtitle": "subtitles.m3h_boulderroll",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/boulderroll",
+        "name": "groidcinematics:m3h/boulderroll",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_chargebiped": {
+  "m3h_chargebiped": {
+    "subtitle": "subtitles.m3h_chargebiped",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/heavysprintbiped",
+        "name": "groidcinematics:m3h/heavysprintbiped",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_chargequad": {
+  "m3h_chargequad": {
+    "subtitle": "subtitles.m3h_chargequad",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/heavysprintquad",
+        "name": "groidcinematics:m3h/heavysprintquad",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_fwoosh": {
+  "m3h_fwoosh": {
+    "subtitle": "subtitles.m3h_fwoosh",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/fwoosh4",
+        "name": "groidcinematics:m3h/fwoosh4",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/fwoosh3",
+        "name": "groidcinematics:m3h/fwoosh3",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/fwoosh2",
+        "name": "groidcinematics:m3h/fwoosh2",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/fwoosh1",
+        "name": "groidcinematics:m3h/fwoosh1",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_heavymonsterambient": {
+  "m3h_heavymonsterambient": {
+    "subtitle": "subtitles.m3h_heavymonsterambient",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/heavymonsterambient2",
+        "name": "groidcinematics:m3h/heavymonsterambient2",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/heavymonsterambient3",
+        "name": "groidcinematics:m3h/heavymonsterambient3",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/heavymonsterambient1",
+        "name": "groidcinematics:m3h/heavymonsterambient1",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_heavyshot": {
+  "m3h_heavyshot": {
+    "subtitle": "subtitles.m3h_heavyshot",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/heavyshot",
+        "name": "groidcinematics:m3h/heavyshot",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_nargaambient": {
+  "m3h_nargaambient": {
+    "subtitle": "subtitles.m3h_nargaambient",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/nargasound3",
+        "name": "groidcinematics:m3h/nargasound3",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/nargasound2",
+        "name": "groidcinematics:m3h/nargasound2",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/nargasound1",
+        "name": "groidcinematics:m3h/nargasound1",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_nargaroar": {
+  "m3h_nargaroar": {
+    "subtitle": "subtitles.m3h_nargaroar",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/nargaroar",
+        "name": "groidcinematics:m3h/nargaroar",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_plesiroar": {
+  "m3h_plesiroar": {
+    "subtitle": "subtitles.m3h_plesiroar",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/plesiroar",
+        "name": "groidcinematics:m3h/plesiroar",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_scratch": {
+  "m3h_rhenokaikaroar": {
+    "subtitle": "subtitles.m3h_rhenokaikaroar",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/scratch4",
+        "name": "groidcinematics:m3h/diablosroar_1",
+        "stream": false
+      }
+    ]
+  },
+  "m3h_scratch": {
+    "subtitle": "subtitles.m3h_scratch",
+    "sounds": [
+      {
+        "name": "groidcinematics:m3h/scratch4",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/scratch3",
+        "name": "groidcinematics:m3h/scratch3",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/scratch2",
+        "name": "groidcinematics:m3h/scratch2",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/scratch1",
+        "name": "groidcinematics:m3h/scratch1",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_smash": {
+  "m3h_smash": {
+    "subtitle": "subtitles.m3h_smash",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/rockslam3",
+        "name": "groidcinematics:m3h/rockslam3",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/rockslam2",
+        "name": "groidcinematics:m3h/rockslam2",
         "stream": false
       },
       {
-        "name": "groidcinematics:kotm/m3h/rockslam1",
+        "name": "groidcinematics:m3h/rockslam1",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_tetsuroar": {
+  "m3h_tetsuroar": {
+    "subtitle": "subtitles.m3h_tetsuroar",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/tetsuroar",
+        "name": "groidcinematics:m3h/tetsuroar",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_uragroar": {
+  "m3h_uragroar": {
+    "subtitle": "subtitles.m3h_uragroar",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/uragroar",
+        "name": "groidcinematics:m3h/uragroar",
         "stream": false
       }
     ]
   },
-  "kotm_m3h_zamroar": {
+  "m3h_wind": {
+    "subtitle": "subtitles.m3h_wind",
     "sounds": [
       {
-        "name": "groidcinematics:kotm/m3h/zamroar",
+        "name": "groidcinematics:m3h/wind_1",
+        "stream": false
+      }
+    ]
+  },
+  "m3h_zamroar": {
+    "subtitle": "subtitles.m3h_zamroar",
+    "sounds": [
+      {
+        "name": "groidcinematics:m3h/zamroar",
         "stream": false
       }
     ]
