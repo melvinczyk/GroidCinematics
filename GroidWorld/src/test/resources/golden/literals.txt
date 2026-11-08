@@ -1,8 +1,8 @@
-724	
+728	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-723	 
+726	 
 18	  
 4	   
 1	    
@@ -174,6 +174,7 @@
 1	 / phase 
 2	 0
 5	 0 
+1	 0 0
 1	 0 10
 1	 0 5
 7	 0 90
@@ -279,7 +280,7 @@
 2	 above you
 2	 act 
 1	 active_effects
-1	 after 
+2	 after 
 1	 after armour
 1	 after you.
 1	 after you; the nearest is 
@@ -301,7 +302,7 @@
 1	 armour
 3	 arrives.
 2	 as 
-3	 at 
+4	 at 
 1	 awake 
 1	 away.
 1	 back out of the chests.
@@ -676,6 +677,7 @@
 1	 rotated 0 0 run groid helvar opening enforcer here
 1	 rotated 180 0 run groid helvar opening paladin here
 1	 ruin at 
+1	 run groid m3h summon 
 1	 run say Test passed
 3	 run tp @s 
 1	 run tp @s ^ ^-13 ^14 facing entity 
@@ -740,6 +742,8 @@
 1	 ticks
 1	 ticks  
 1	 ticks, cover 
+1	 ticks; not seen 
+1	 ticks; seen 
 1	 timers already. Say 'cancel my timers' first, or wait for one to go off.
 1	 timers.
 7	 to 
@@ -1069,7 +1073,7 @@
 1	*turns away*
 17	+
 1	+-*/^
-24	,
+26	,
 91	, 
 1	, Paladin third (untouched) 
 2	, about 
@@ -1152,8 +1156,10 @@
 3	,\\n{\\"time\\":\\"
 1	,limit=1,sort=nearest]
 4	,limit=1]
+1	,limit=1] 1 minecraft:player_attack by @p
 1	,limit=1] 80 minecraft:player_attack by @p
 4	,limit=1] eyes
+1	,limit=1] feet
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
@@ -1298,7 +1304,7 @@
 1	.part
 4	.passive
 1	.pdb
-152	.png
+153	.png
 1	.primary
 1	.rise
 2	.sub
@@ -1440,7 +1446,7 @@
 1	1.0 is intended. Lower for speed, raise if you see spikes pop in.
 2	1.6.1
 1	1.7.1
-4	10
+6	10
 1	10 degrees at speed 3.6 is roughly a 21 block radius.
 2	100
 2	1000000
@@ -1462,13 +1468,13 @@
 1	13_here
 1	13_warden
 1	13s
-2	14
+5	14
 2	140
 1	14_slime
 2	150
 2	155
-1	16
-6	18
+4	16
+7	18
 1	190
 1	1dash
 1	1e8d3a97-64b2-4c05-9d7f-3a5e8c1b6042
@@ -1476,11 +1482,11 @@
 4	1st
 6	2
 1	2 to 5 also cut every other source a quarter at a time; 5 stops healing entirely.
-32	20
+33	20
 1	20 86 12
 2	20 ticks = 1 second.
 5	200
-1	22
+2	22
 1	24
 1	26
 1	2D image dimensions
@@ -1612,9 +1618,11 @@
 1	: damage window ends at 
 1	: disturbed            
 1	: equipped.
+1	: every attack seen
 1	: experience level (
 1	: food (
 1	: found 
+1	: gone after 
 1	: hands drawn by Player Animator 
 1	: health (
 2	: history sampler not allocated 
@@ -1640,6 +1648,7 @@
 1	: the modifier is on exactly once
 1	: the strength effect is back
 1	: timed action at 
+1	: timed out
 1	: trigger sound '
 1	: unknown anchor \\"
 1	: unknown material program 
@@ -6840,6 +6849,7 @@
 1	[hunt] {} sent for {} at {} ({} blocks)
 1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
 1	[lab] shot {}
+1	[m3hall] 
 1	[mech] {} (target {} blocks)
 1	[memory-test] INFO the Cave Dweller on the client: legs {}, moved {}
 1	[memory-test] INFO the first hunter has walked {} of {} cells
@@ -7088,7 +7098,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-48	_
+50	_
 1	_%s
 1	_1
 3	_1.png
@@ -7919,8 +7929,9 @@
 1	artifacts
 1	arzu_wa_hitbox
 1	arzuroar
-2	arzuros
+3	arzuros
 1	arzurosattack1
+1	arzurosattack1,arzurosattack2,arzurosattack3,arzurosroar,arzuroswildassault,leap
 1	arzurosattack2
 1	arzurosattack3
 1	arzurosrageremastertexture
@@ -7971,7 +7982,7 @@
 2	atomic_breath
 1	atomic_sweep
 1	atomic_sweep,sculk_fissure,marching_quake,grab_crush
-58	attack
+61	attack
 1	attack 
 1	attack 1
 1	attack 2
@@ -8252,8 +8263,9 @@
 3	bar.groidcinematics.calling
 5	bare
 1	bari_wa_hitbox
-2	barioth
+3	barioth
 1	bariothattack1
+1	bariothattack1,bariothattack2,bariothattack3,bariothattack4,bariothattack5,bariothattack6,bariothprojectile,bariothroar,bariothwildassault,leap
 1	bariothattack2
 1	bariothattack3
 1	bariothattack4
@@ -8282,8 +8294,9 @@
 1	basalt_side
 1	basalt_top
 1	basar_wa_hitbox
-2	basarios
+3	basarios
 1	basariosattack1
+1	basariosattack1,basariosattack2,basariosattack3,basariosattack4,basariosattack5,basariosattack6,basariosprojectile,basariosroar,basarioswildassault,leap
 1	basariosattack2
 1	basariosattack3
 1	basariosattack4
@@ -8832,7 +8845,7 @@
 1	bull_rush
 1	bull_rush,grab_throw,magma_fissure,marching_fists
 1	bulldrogioth
-2	bulldrome
+3	bulldrome
 1	bulldromeremastertexture
 1	bullet
 3	bulletin_board
@@ -9838,7 +9851,7 @@
 1	damage @e[tag=abs_4,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=by_alpha,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=by_plain,limit=1] 10 minecraft:mob_attack by 
-1	damage @e[type=
+2	damage @e[type=
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:generic
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:player_attack by @s
@@ -10264,7 +10277,7 @@
 1	doing this
 1	domain
 1	dominion
-7	done
+8	done
 4	dont
 1	dont appear
 1	dont bring
@@ -10524,7 +10537,7 @@
 2	effect give 
 1	effect give @e[tag=abs_20] minecraft:absorption 60 4 true
 1	effect give @e[tag=abs_4] minecraft:absorption 60 0 true
-2	effect give @s fire_resistance infinite 0 true
+3	effect give @s fire_resistance infinite 0 true
 2	effect give @s instant_health 1 10 true
 1	effect give @s levitation infinite 255 true
 3	effect give @s minecraft:absorption 100000 4 true
@@ -10558,10 +10571,10 @@
 1	effect give @s minecraft:speed 25 0 true
 1	effect give @s minecraft:strength 600 0
 3	effect give @s minecraft:water_breathing 100000 0 true
-3	effect give @s regeneration infinite 255 true
+4	effect give @s regeneration infinite 255 true
 1	effect give @s resistance 30 4 true
-3	effect give @s resistance infinite 255 true
-1	effect give @s saturation infinite 255 true
+4	effect give @s resistance infinite 255 true
+2	effect give @s saturation infinite 255 true
 1	effectQuality
 1	effect_amp
 1	effect_ticks
@@ -10917,6 +10930,7 @@
 1	execute in roaring:dark_world run summon roaring:roaring_knight_intro 
 1	execute in roaring:dark_world run tp @s 
 1	execute positioned 
+1	execute positioned 0.5 -60 
 1	execute positioned ~ ~ ~10 run groid kotm summon vissiyah_phase_two
 1	execute positioned ~ ~ ~12 run groid archaion summon sentinel
 1	execute positioned ~ ~ ~12 run groid kotm summon vissiyah_phase_three
@@ -11493,17 +11507,17 @@
 1	game
 71	gamemode creative
 25	gamemode spectator
-77	gamemode survival
+78	gamemode survival
 2	gamerule announceAdvancements false
-82	gamerule doDaylightCycle false
+83	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
 91	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 2	gamerule logAdminCommands false
 4	gamerule mobGriefing false
-2	gamerule mobGriefing true
+3	gamerule mobGriefing true
 6	gamerule screenShake false
-35	gamerule sendCommandFeedback false
+36	gamerule sendCommandFeedback false
 5	gamerule sendCommandFeedback true
 2	gang
 3	gap
@@ -11647,6 +11661,7 @@
 1	getSettingsForEntity
 1	getStackInSlot
 1	getStyle
+1	getSyncedAnimation
 1	getUpdatePacket
 1	getUpdateTag
 2	getValue
@@ -12266,6 +12281,7 @@
 1	groidcinematics:leivekilth_part
 1	groidcinematics:leivekilth_tail
 1	groidcinematics:lord_of_gehinnom
+1	groidcinematics:m3h_
 6	groidcinematics:m3h_amphibianambient
 6	groidcinematics:m3h_arzu_damage
 6	groidcinematics:m3h_arzuroar
@@ -13722,7 +13738,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 33	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-34	kill @e[type=!player]
+36	kill @e[type=!player]
 1	kill @e[type=#groidcinematics:dagonzillas]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
@@ -14513,6 +14529,7 @@
 1	lvl:
 3	m
 1	m3h
+1	m3h.only
 5	m3h_
 1	m3h_bleeding
 1	m3h_guard_crush
@@ -14521,6 +14538,8 @@
 1	m3h_stun_particle
 1	m3h_terrified
 1	m3h_themeless
+2	m3hall
+1	m3hall_
 1	m_108829_
 1	m_109120_
 1	m_140497_
@@ -15373,11 +15392,12 @@
 1	narga_wa_hitbox
 1	nargaambient
 1	nargaattack1
+1	nargaattack1,nargaattack2,nargaattack3,nargaattack4,nargaattack5,nargaroar,nargawildassault,leap
 1	nargaattack2
 1	nargaattack3
 1	nargaattack4
 1	nargaattack5
-2	nargacuga
+3	nargacuga
 1	nargacuga_bullet
 1	nargacugaragetextureremaster
 1	nargacugatextureremaster
@@ -16261,8 +16281,9 @@
 1	playtime
 21	please
 1	ples_wa_hitbox
-2	plesioth
+3	plesioth
 1	plesiothattack1
+1	plesiothattack1,plesiothattack2,plesiothattack3,plesiothattack4,plesiothattack5,plesiothattack6,plesiothroar,plesiothwildassault
 1	plesiothattack2
 1	plesiothattack3
 1	plesiothattack4
@@ -16305,7 +16326,7 @@
 3	polite
 1	pool
 1	pooling
-2	popo
+3	popo
 1	popotexture
 2	poppy
 1	pores
@@ -16797,8 +16818,9 @@
 1	reviving
 1	rewards.json
 1	rheno_wa_hitbox
-2	rhenokaika
+3	rhenokaika
 1	rhenokaikaattack1
+1	rhenokaikaattack1,rhenokaikaattack2,rhenokaikaattack3,rhenokaikaattack4,rhenokaikaroar,rhenokaikawildassault,leap
 1	rhenokaikaattack2
 1	rhenokaikaattack3
 1	rhenokaikaattack4
@@ -18217,7 +18239,7 @@
 1	sugar_cane
 1	sum
 17	summon
-6	summon 
+7	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
 1	summon armor_stand ~ ~ ~ {Marker:1b,Invisible:1b,NoGravity:1b,Tags:[\\"fxcam\\"],CustomName:'\\"fxcam\\"'}
@@ -18555,8 +18577,9 @@
 1	test piece 
 2	test_bonus
 1	tetsu_wa_hitbox
-2	tetsucabra
+3	tetsucabra
 1	tetsucabraattack1
+1	tetsucabraattack1,tetsucabraattack2,tetsucabraattack3,tetsucabraattack4,tetsucabraroar,TETSUCABRAWILDASSAULT,leap
 1	tetsucabraattack2
 1	tetsucabraattack3
 1	tetsucabraattack4
@@ -19063,7 +19086,7 @@
 1	time set 23990
 6	time set 6000
 42	time set midnight
-36	time set noon
+37	time set noon
 1	timeWithoutTarget
 1	timed_trap
 6	timer
@@ -19213,7 +19236,7 @@
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
 1	tp @e[type=netherman:azazel] %.2f %.2f %.2f 0 0
-67	tp @s 
+68	tp @s 
 1	tp @s %.1f %.1f %.1f -45 18
 1	tp @s %.1f %.1f %.1f -45 52
 1	tp @s %.1f %.1f %.1f 135 18
@@ -19271,7 +19294,7 @@
 1	tp @s 0.5 -60 0.5 0 -45
 2	tp @s 0.5 -60 0.5 0 -75
 1	tp @s 0.5 -60 0.5 0 -80
-5	tp @s 0.5 -60 0.5 0 0
+6	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
 43	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
@@ -19357,6 +19380,7 @@
 1	tp @s ^ ^ ^
 1	tp @s ~ ~ ~ %.1f %.1f
 3	tp @s ~ ~ ~ %.1f %d
+1	tp @s ~ ~ ~ facing entity @e[type=
 1	tp @s ~ ~ ~ facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] feet
 1	tp @s ~ ~ ~ facing entity @e[type=roaring:roaring_knight,limit=1] eyes
 1	tp ViewDummy ~400 ~ ~
@@ -19685,8 +19709,9 @@
 1	ur-ghast
 10	ur_ghast
 1	urag_wa_hitbox
-2	uragaan
+3	uragaan
 1	uragaanattack1
+1	uragaanattack1,uragaanattack2,uragaanattack3,uragaanattack4,uragaanattack5,uragaanroar,uragaanwildassault,leap
 1	uragaanattack2
 1	uragaanattack3
 1	uragaanattack4
@@ -20927,8 +20952,9 @@
 1	zam_wa_hitbox
 1	zamroar
 5	zamtheme
-2	zamtrios
+3	zamtrios
 1	zamtriosattack1
+1	zamtriosattack1,zamtriosattack2,zamtriosattack3,zamtriosattack4,zamtriosattack5,zamtriosroar,zamtrioswildassault,leap
 1	zamtriosattack2
 1	zamtriosattack3
 1	zamtriosattack4
