@@ -139,6 +139,7 @@ final class PortShots {
 
     /** Each named move of the mob in front, with a frame just after its wind-up; the player is healed and put back between. */
     private static void kotmMoves(String[] b) {
+        if (AutoShot.mode().equals("kotmall")) { kotmAll(b); return; }
         if (AutoShot.mode().equals("kotmfx")) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "gamerule mobGriefing true"); AutoShot.cmd(p, "gamerule sendCommandFeedback false");
                 AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); return true; });
@@ -162,6 +163,51 @@ final class PortShots {
             AutoShot.wait(move.equals("beam") ? 130 : 50);
             AutoShot.step((mc, p) -> { hp(p, b[0], "3s"); return true; });
         }
+    }
+
+    /**
+     * {@code -Pautoshot=kotmall}: every move the beast has (its {@code moveNames()}: the original's, the brain's, the signatures), read off the live
+     * entity and forced in turn, third person behind the player, four frames each, then a heal and the beast put back. Frames
+     * {@code kall_<beast>_<move>_<n>.png}; {@code -Dkotm.only=} narrows the beasts as for kotmfx.
+     */
+    private static void kotmAll(String[] b) {
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "gamerule mobGriefing true"); AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+            AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); return true; });
+        int[] frames = {8, 18, 30, 46};
+        int[] st = {0, -1, 0};              // move index, tick in move, settle
+        java.util.List<String> list = new java.util.ArrayList<>();
+        AutoShot.step((mc, p) -> {
+            if (st[1] == -1 && list.isEmpty()) {
+                var beast = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.added.kotm.KotmBeast.class, p.getBoundingBox().inflate(96)).stream().findFirst();
+                if (beast.isPresent()) list.addAll(beast.get().moveNames());
+                else if (!b[4].isEmpty()) list.addAll(java.util.List.of(b[4].split(",")));
+                log("kotmall " + b[2] + " moves " + list);
+                if (list.isEmpty()) return true;
+            }
+            if (st[0] >= list.size()) return true;
+            String move = list.get(st[0]);
+            if (st[1] == -1) {
+                AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 8");
+                AutoShot.cmd(p, "groid kotm move " + move);
+                mc.gui.getChat().clearMessages(false);
+                log("move " + b[2] + " " + move);
+                st[1] = 0;
+                return false;
+            }
+            st[1]++;
+            for (int i = 0; i < frames.length; i++)
+                if (st[1] == frames[i]) AutoShot.grab(mc, "kall_" + b[2] + "_" + move + "_" + (i + 1) + ".png");
+            if (st[1] >= 110) {
+                AutoShot.cmd(p, "effect give @s instant_health 1 10 true");
+                hp(p, b[0], move);
+                AutoShot.cmd(p, "execute as @e[type=" + b[0] + "] run tp @s 0.5 -60 " + (-14.5 + Double.parseDouble(b[1].replaceAll(".*~ ~ ~(\\d+).*", "$1"))) + " 180 0");
+                st[0]++;
+                st[1] = -1;
+            }
+            return false;
+        });
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "kill @e[type=" + b[0] + "]"); AutoShot.cmd(p, "kill @e[type=!player]"); return true; });
+        AutoShot.wait(20);
     }
 
     static void show() {
@@ -289,7 +335,7 @@ final class PortShots {
         String mode = AutoShot.mode();
         if (mode.equals("portedmech")) mech();
         if (mode.equals("portedast")) asterion();
-        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
+        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); if (b[2].equals("arch_lod")) AutoShot.cmd(p, "groid archaion wake"); return true; });
@@ -307,7 +353,7 @@ final class PortShots {
             });
             AutoShot.wait(60);
         }
-        String[][] arenas = mode.equals("portedast") || mode.equals("portedme") || mode.equals("portedkotm") || mode.equals("kotmfx") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
+        String[][] arenas = mode.equals("portedast") || mode.equals("portedme") || mode.equals("portedkotm") || mode.equals("kotmfx") || mode.equals("kotmall") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
         int x = 400;
         for (String[] a : arenas) {
             int ax = x;
