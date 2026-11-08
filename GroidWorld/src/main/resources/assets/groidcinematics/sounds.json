@@ -6173,5 +6173,205 @@
         "stream": false
       }
     ]
+  },
+  "kotm_m3h_amphibianambient": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/amphibiansound3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/amphibiansound2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/amphibiansound1",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_arzuroar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/arzuroar",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_bariroar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/bariroar",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_basaroar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/basaroar",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_boulderroll": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/boulderroll",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_chargebiped": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/heavysprintbiped",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_chargequad": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/heavysprintquad",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_fwoosh": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/fwoosh4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/fwoosh3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/fwoosh2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/fwoosh1",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_heavymonsterambient": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/heavymonsterambient2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/heavymonsterambient3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/heavymonsterambient1",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_heavyshot": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/heavyshot",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_nargaambient": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/nargasound3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/nargasound2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/nargasound1",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_nargaroar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/nargaroar",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_plesiroar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/plesiroar",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_scratch": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/scratch4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/scratch3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/scratch2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/scratch1",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_smash": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/rockslam3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/rockslam2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/m3h/rockslam1",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_tetsuroar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/tetsuroar",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_uragroar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/uragroar",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_m3h_zamroar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/m3h/zamroar",
+        "stream": false
+      }
+    ]
   }
 }

@@ -69,6 +69,15 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   mushroom cloud model and textures; **Ben's Titans** (GPL-3.0): the Dagonzilla beam and pulse textures and the titan portals (`textures/kotm/fx/`,
   `tools/port_kotm_fx.py`; docs/NOTICE-kotm.txt). Dev frames `-Pautoshot=kotmfx`.
 
+- **M3H (Monster Hunter: Heaven and Hell)** (`M3H-1.5.3-1.20.1.jar`, modid `mhheavenandhell`, MCreator; 2026-11-08): the owner's eleven Beast picks, mobs only, in `added/kotm/m3h` on the KOTM
+  chassis (`M3hBeast`, `M3hBeasts`, `M3hReg`; registered as `kotm_<name>` from `KotmBoot`; resources under `*/kotm/m3h/`, `tools/port_kotm_assets.py`). **Licence: not checked yet; no
+  author permission recorded.** **Arzuros, Barioth, Basarios, Bulldrome, Nargacuga, Plesioth** (M3H's, not Unnamed Monster's), **Popo, Rhenokaika, Tetsucabra, Uragaan, Zamtrios.**
+  Each attack is the original's (decompiled `<Mob>AttacksProcedure`, `WildAssault`, `Fireball`): its animation, the ticks its blows land, damage and reach, now picked by the combat brain,
+  with the kit's blasts and crescents on each blow; roar, leap, rage texture below half health, wild assault as the enraged ultimate. One kit move each for a target out of reach.
+  Health is the original's times 1.75; Bulldrome and Popo are grown (render 1.6 and 1.5) to boss size. **Not ported:** items, armour, weapons, quests, the guild, themes, the mod's
+  effects (stun, bleeding, guard crush, terror: wither, slowness and weakness stand in), the wild-assault hitbox entities, spawn entities, natural spawns, the Not picks.
+  `/groid kotm summon <name>`; dev frames `-Pautoshot=kotmfx -Pkotmonly=arzuros,...`.
+
 - **Saint's Dragons** by Leon Saint (MIT, 0.9.88): the Draconian Swarm (Latcher, Winged, Whettled) only, in `added/saintsdragons`, as the post-Azazel null mobs.
   Their async dragon pathfinder is replaced by the vanilla flying path; no Nucleus, armour, config. **TODO (post-Azazel): no spawns yet** (docs/proposals/POST_AZAZEL.md).
   `/groid null summon latcher|winged|whettled [count]|cleanup`.

@@ -1475,7 +1475,7 @@
 4	1st
 6	2
 1	2 to 5 also cut every other source a quarter at a time; 5 stops healing entirely.
-32	20
+43	20
 1	20 86 12
 2	20 ticks = 1 second.
 5	200
@@ -5221,6 +5221,7 @@
 5	TAIL
 1	TALLIES
 1	TELL (a message: \\"
+1	TETSUCABRAWILDASSAULT
 5	THANKS
 1	THANKS/ACK
 1	THAT WAS CLOSE. I'm taking some of the credit.
@@ -7397,6 +7398,7 @@
 4	ammo
 2	amount
 1	amp
+1	amphibianambient
 14	an
 2	an 
 1	an Echo of Paimon
@@ -7783,6 +7785,15 @@
 3	artifact
 1	artifact_material
 1	artifacts
+1	arzuroar
+2	arzuros
+2	arzurosattack1
+1	arzurosattack2
+1	arzurosattack3
+1	arzurosrageremastertexture
+1	arzurosremaster
+1	arzurosremastertexture
+1	arzuroswildassault
 1	as
 1	as written
 3	asap
@@ -7826,7 +7837,7 @@
 2	atomic_breath
 1	atomic_sweep
 1	atomic_sweep,sculk_fissure,marching_quake,grab_crush
-55	attack
+57	attack
 1	attack 
 1	attack 1
 1	attack 2
@@ -8105,6 +8116,19 @@
 3	bar
 3	bar.groidcinematics.calling
 5	bare
+2	barioth
+1	bariothattack1
+1	bariothattack2
+1	bariothattack3
+1	bariothattack4
+1	bariothattack5
+1	bariothattack6
+1	bariothprojectile
+1	bariothrageremastertexture
+1	bariothremaster
+1	bariothremastertexture
+1	bariothwildassault
+1	bariroar
 2	barks
 1	barracks,cell_block,archive,cistern,smeltery,chapel
 1	barrage
@@ -8120,6 +8144,19 @@
 1	basalt
 1	basalt_side
 1	basalt_top
+2	basarios
+1	basariosattack1
+1	basariosattack2
+1	basariosattack3
+1	basariosattack4
+1	basariosattack5
+1	basariosattack6
+1	basariosprojectile
+1	basariosrageremastertexture
+1	basariosremaster
+1	basariosremastertexture
+1	basarioswildassault
+1	basaroar
 25	base
 1	base 
 1	base of 2000: 2 players 3000, 3 players 4500, 4 players 6750.
@@ -8234,7 +8271,8 @@
 1	being here
 5	believer
 5	bell_ringer
-4	bellow
+5	bellow
+1	belly_flop
 3	belly_flop_end
 3	belly_flop_mega_crash
 3	belly_flop_mega_leap
@@ -8322,9 +8360,11 @@
 1	birch_sapling
 4	bit
 2	bitch
-30	bite
+32	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
+1	bite,hip_check,tail_sweep,water_beam,dive_lunge,wild_assault
 1	bite,shove,burst,stars
+1	bite,spin,bellow,ice_armor,ice_spikes,wild_assault
 1	biteDamage
 4	bite_left
 1	bite_middle
@@ -8337,6 +8377,7 @@
 3	black_sun_collapse
 1	blackstone
 7	blade
+1	blade_dance
 3	blade_draw
 1	blade_storm
 9	blades
@@ -8439,7 +8480,7 @@
 1	bodyGlowColor
 9	body_flinch
 1	body_r1
-1	body_slam
+3	body_slam
 2	boi
 2	boii
 1	bolstering
@@ -8527,7 +8568,9 @@
 1	both hurt
 1	both_sides
 3	bottle
+1	boulder
 3	boulder_hurl
+1	boulderroll
 2	bounce
 2	bounties
 1	bouquet
@@ -8647,6 +8690,8 @@
 1	bull_rush
 1	bull_rush,grab_throw,magma_fissure,marching_fists
 1	bulldrogioth
+3	bulldrome
+1	bulldromeremastertexture
 1	bullet
 3	bulletin_board
 1	bulwark
@@ -8934,7 +8979,7 @@
 1	channeling
 1	chaos
 4	chaos_spawner
-26	charge
+28	charge
 1	charge surge multiplier is applied.
 1	chargeEffectsEnabled
 2	chargeHit
@@ -8942,9 +8987,11 @@
 6	charge_end
 1	charge_lunge
 4	charge_start
+1	chargebiped
 1	charged
 1	chargedbrave
 1	chargedlastofdeepslate
+1	chargequad
 3	chariot
 1	chariot_dead
 1	chariot_dead = 
@@ -9140,7 +9187,7 @@
 2	clash_detonation
 4	class_
 2	classes
-2	claw
+3	claw
 3	clawattack
 1	clawdian
 1	clay_ball
@@ -9749,7 +9796,7 @@
 1	dead_wood_stairs
 1	deal
 1	dear
-58	death
+59	death
 1	death count
 1	death.sub
 1	death1
@@ -9967,6 +10014,7 @@
 19	dive
 5	dive_bomb
 2	dive_chain
+1	dive_lunge
 1	dk
 3	dm
 4	dmg
@@ -10124,6 +10172,9 @@
 1	doors_remembrance.png
 1	doors_start.png
 3	double
+1	double_smash
+1	double_smash,charge,stomps,fireball,rock_burst,wild_assault
+1	double_sweep
 1	doughnut
 3	down
 1	down bad for you
@@ -10710,25 +10761,34 @@
 1	execute in roaring:dark_world run summon roaring:roaring_knight_intro 
 1	execute in roaring:dark_world run tp @s 
 1	execute positioned 
+1	execute positioned ~ ~ ~10 run groid kotm summon bulldrome
 1	execute positioned ~ ~ ~10 run groid kotm summon vissiyah_phase_two
 1	execute positioned ~ ~ ~12 run groid archaion summon sentinel
+1	execute positioned ~ ~ ~12 run groid kotm summon popo
 1	execute positioned ~ ~ ~12 run groid kotm summon vissiyah_phase_three
 1	execute positioned ~ ~ ~14 run groid kotm summon anguirus
+1	execute positioned ~ ~ ~14 run groid kotm summon arzuros
+1	execute positioned ~ ~ ~14 run groid kotm summon basarios
 1	execute positioned ~ ~ ~14 run groid kotm summon fish_nectra
 1	execute positioned ~ ~ ~14 run groid kotm summon grugantuar
 1	execute positioned ~ ~ ~14 run groid kotm summon jet_oxuwar
 1	execute positioned ~ ~ ~14 run groid kotm summon nectra
+1	execute positioned ~ ~ ~14 run groid kotm summon rhenokaika
 2	execute positioned ~ ~ ~14 run groid mechmonstrosity summon
 1	execute positioned ~ ~ ~14 run groid wraith summon
 1	execute positioned ~ ~ ~16 run groid kotm summon anglopine
 1	execute positioned ~ ~ ~16 run groid kotm summon anguirus
+1	execute positioned ~ ~ ~16 run groid kotm summon barioth
 1	execute positioned ~ ~ ~16 run groid kotm summon dragan
 1	execute positioned ~ ~ ~16 run groid kotm summon fish_nectra
 1	execute positioned ~ ~ ~16 run groid kotm summon nectra
+1	execute positioned ~ ~ ~16 run groid kotm summon tetsucabra
+1	execute positioned ~ ~ ~16 run groid kotm summon zamtrios
 1	execute positioned ~ ~ ~16 run groid monsterexpansion summon rhyza
 1	execute positioned ~ ~ ~18 run groid kotm summon anglopine
 1	execute positioned ~ ~ ~18 run groid kotm summon grugantuar
 1	execute positioned ~ ~ ~18 run groid kotm summon jet_oxuwar
+1	execute positioned ~ ~ ~18 run groid kotm summon nargacuga
 1	execute positioned ~ ~ ~18 run groid kotm summon nostarion
 1	execute positioned ~ ~ ~18 run groid kotm summon titanosalmon
 1	execute positioned ~ ~ ~18 run groid monsterexpansion summon rakoth
@@ -10737,9 +10797,11 @@
 1	execute positioned ~ ~ ~20 run groid kotm summon lucimus
 1	execute positioned ~ ~ ~20 run groid kotm summon nostarion
 1	execute positioned ~ ~ ~20 run groid kotm summon titanosalmon
+1	execute positioned ~ ~ ~20 run groid kotm summon uragaan
 1	execute positioned ~ ~ ~22 run groid archaion summon lod
 1	execute positioned ~ ~ ~22 run groid kotm summon grumpzilla
 1	execute positioned ~ ~ ~22 run groid kotm summon kinghog
+1	execute positioned ~ ~ ~22 run groid kotm summon plesioth
 1	execute positioned ~ ~ ~22 run groid monsterexpansion summon skrythe
 1	execute positioned ~ ~ ~24 run groid kotm summon lucimus
 1	execute positioned ~ ~ ~24 run groid kotm summon vissiyah
@@ -10893,6 +10955,7 @@
 11	family
 2	fan
 1	fancy_smoke_%d
+1	fang_combo
 6	far
 1	far view: viewing 
 2	farewell
@@ -11013,7 +11076,7 @@
 1	fire_protection
 1	fire_tornadoes
 2	fire_wave
-6	fireball
+7	fireball
 1	fireballDamage
 1	fireballHealthThreshold
 1	fireballIntervalTicks
@@ -11071,7 +11134,7 @@
 1	flower
 1	flowers
 1	fluid
-4	flurry
+5	flurry
 23	fly
 2	flyIntoWall
 4	flying
@@ -11227,13 +11290,18 @@
 2	funeral_constellation
 2	funny
 1	fury
+1	fwoosh
 9	fx
 2	fx_
 1	fx_anglopine
 1	fx_anguirus
 1	fx_arc
+1	fx_arzuros
+1	fx_barioth
+1	fx_basarios
 2	fx_beam
 1	fx_blast
+1	fx_bulldrome
 1	fx_debris
 1	fx_dragan
 1	fx_fish_nectra
@@ -11244,20 +11312,27 @@
 1	fx_king_gumborah
 1	fx_kinghog
 1	fx_lucimus
+1	fx_nargacuga
 1	fx_nectra
 1	fx_nostarion
 1	fx_obsidian
 1	fx_orb
 1	fx_pillar
+1	fx_plesioth
+1	fx_popo
 1	fx_portal
+1	fx_rhenokaika
 1	fx_shield
 1	fx_sigil
 1	fx_slash
 1	fx_telegraph
+1	fx_tetsucabra
 1	fx_titanosalmon
+1	fx_uragaan
 1	fx_vissiyah
 1	fx_vortex
 1	fx_wave
+1	fx_zamtrios
 1	fx_zone
 1	fxcam
 2	fy
@@ -11570,7 +11645,8 @@
 1	goodbye
 2	goods
 1	good|cool|smart|funny|good player|bad player|noob|pro|good at this|bad at this|awesome|great|the best|skilled|strong|rate|enough|fun|helpful|kind|nice|good person|a good person|how good am i|doing
-2	gore
+3	gore
+1	gore,charge,triple_charge
 1	gore,roar,ability,bellow,punch,fly,gift
 1	gossip_bad
 1	gossip_good
@@ -12024,6 +12100,10 @@
 10	groidcinematics:kept_legionary
 2	groidcinematics:kotm_anglopine
 2	groidcinematics:kotm_anguirus
+1	groidcinematics:kotm_arzuros
+1	groidcinematics:kotm_barioth
+1	groidcinematics:kotm_basarios
+1	groidcinematics:kotm_bulldrome
 2	groidcinematics:kotm_dragan
 2	groidcinematics:kotm_fish_nectra
 2	groidcinematics:kotm_grugantuar
@@ -12032,13 +12112,20 @@
 2	groidcinematics:kotm_king_gumborah
 2	groidcinematics:kotm_kinghog
 2	groidcinematics:kotm_lucimus
+1	groidcinematics:kotm_nargacuga
 2	groidcinematics:kotm_nectra
 2	groidcinematics:kotm_nostarion
+1	groidcinematics:kotm_plesioth
+1	groidcinematics:kotm_popo
+1	groidcinematics:kotm_rhenokaika
+1	groidcinematics:kotm_tetsucabra
 2	groidcinematics:kotm_titanosalmon
+1	groidcinematics:kotm_uragaan
 2	groidcinematics:kotm_vissiyah
 1	groidcinematics:kotm_vissiyah_phase_one
 1	groidcinematics:kotm_vissiyah_phase_three
 1	groidcinematics:kotm_vissiyah_phase_two
+1	groidcinematics:kotm_zamtrios
 1	groidcinematics:last_of_deepslate
 2	groidcinematics:latcher
 2	groidcinematics:leivekilth
@@ -12397,7 +12484,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-720	head
+721	head
 1	head_
 30	head_anchor
 33	head_break
@@ -12411,6 +12498,7 @@
 1	head_r5
 1	head_r6
 1	head_r7
+1	head_slam
 3	head_stab
 36	head_stagger
 3	head_swipe
@@ -12462,6 +12550,8 @@
 5	heavy_recovery
 1	heavy_teleport_in
 1	heavy_teleport_out
+1	heavymonsterambient
+1	heavyshot
 3	heel
 1	heeling
 1	heh
@@ -12611,6 +12701,7 @@
 3	hint
 1	hints
 158	hip
+1	hip_check
 1	hip_r1
 1	hip_r2
 2	hips
@@ -12681,18 +12772,23 @@
 1	honey
 1	honey_beam
 1	honey_bottle
+1	honey_lob
 1	honey_pools
 1	honey_tornado
 1	honey_tornado,antenna_arcs,dive_chain,royal_guard
 1	honeycomb
 7	hook
 4	hop
+1	hops
 3	horizon
 1	horizon_slash
 13	horn
 3	horn2
 2	hornL
 2	hornR
+1	horn_sweep
+1	horn_sweep,horn_toss,rampage,leap,wild_assault
+1	horn_toss
 1	horseman
 16	host
 1	host.boom
@@ -13003,10 +13099,13 @@
 2	i_there
 2	iam
 4	ice
+1	ice_armor
 1	ice_cream
 1	ice_key2
 1	ice_shard_particle
+1	ice_shot
 1	ice_spike_marker
+1	ice_spikes
 1	icecream
 1	icespikemarkermodel
 15	icon
@@ -13018,7 +13117,7 @@
 1	identify this item
 3	idiot
 1	idk
-63	idle
+66	idle
 2	idle chatter
 2	idle2
 1	idle_1_to_knockdown
@@ -13328,6 +13427,8 @@
 1	it|that|this|him|her|them|those|these|that thing|this thing|that guy|this guy|that one|this one|the boss|that boss|this boss|that mob|this mob|he|she|they
 2	jackass
 336	jaw
+1	jaw_slam
+1	jaw_slam,quake_combo,roll,magma_line,wild_assault
 1	jaw_swipe
 1	jelly
 1	jest
@@ -13701,7 +13802,7 @@
 3	lean
 2	lean_in
 2	lean_out
-22	leap
+37	leap
 1	learning 
 1	learning phrases: 
 2	leather
@@ -14238,6 +14339,7 @@
 1	lumen
 4	lunar
 5	lunge
+1	lunge_bite
 1	lure
 1	lure_flash
 1	lute
@@ -14258,6 +14360,7 @@
 1	luxtructosaurus_ash
 1	lvl:
 3	m
+19	m3h
 1	m_108829_
 1	m_109120_
 1	m_140497_
@@ -14298,6 +14401,7 @@
 1	magma_eruption
 1	magma_fissure
 1	magma_fists
+1	magma_line
 1	magma_surge
 2	magma_wave
 1	magnetic
@@ -15107,6 +15211,19 @@
 1	nameless_wake
 2	names
 1	nap time
+1	narga
+1	nargaambient
+1	nargaattack1
+1	nargaattack2
+1	nargaattack3
+1	nargaattack4
+1	nargaattack5
+1	nargacuga
+1	nargacugaragetextureremaster
+1	nargacugaremaster
+1	nargacugatextureremaster
+1	nargaroar
+1	nargawildassault
 1	nauseous
 1	naw
 1	nay
@@ -15641,6 +15758,7 @@
 1	over here
 1	over its mod's own attack, times this. 1 = that rule, 0.5 = half, 2 = double. A share of the victim's health is never changed.
 1	overgrown_colossus
+1	overhead
 1	overlapped segment deal damage, multiplying melee damage by the number
 1	overlay
 1	overload
@@ -15983,6 +16101,18 @@
 1	plays. Only while the disc is playing, nothing else.
 1	playtime
 21	please
+2	plesioth
+1	plesiothattack1
+1	plesiothattack2
+1	plesiothattack3
+1	plesiothattack4
+1	plesiothattack5
+1	plesiothattack6
+1	plesiothrageremastertexture
+1	plesiothremaster
+1	plesiothremastertexture
+1	plesiothwildassault
+1	plesiroar
 15	pls
 1	plss
 2	plume
@@ -16014,6 +16144,10 @@
 3	polite
 1	pool
 1	pooling
+2	popo
+3	popoattack
+1	poporemaster
+1	popotexture
 2	poppy
 1	pores
 1	portal
@@ -16057,7 +16191,7 @@
 11	potion
 1	potion's
 1	potions
-8	pounce
+9	pounce
 3	pounceSlam
 1	pours
 1	power
@@ -16165,6 +16299,7 @@
 1	q
 1	quads
 9	quake
+1	quake_combo
 2	queen
 1	quetzalcoatl
 1	queued
@@ -16244,7 +16379,7 @@
 1	rakothtailmodel
 5	rally
 1	rambling
-1	rampage
+2	rampage
 1	rancor_storm
 1	random
 2	random_phase
@@ -16503,6 +16638,15 @@
 1	revive
 1	reviving
 1	rewards.json
+2	rhenokaika
+1	rhenokaikaattack1
+1	rhenokaikaattack2
+1	rhenokaikaattack3
+1	rhenokaikaattack4
+1	rhenokaikarageremastertexture
+1	rhenokaikaremaster
+1	rhenokaikaremastertexture
+1	rhenokaikawildassault
 4	rhyza
 2	rhyza_backslash
 2	rhyza_claw
@@ -16662,7 +16806,7 @@
 1	rk_kaizo_ultra_%02d.png
 1	rk_lookb_%02d.png
 2	rn
-84	roar
+94	roar
 1	roar wave (TremorBoss)
 1	roarCooldown
 1	roar_beam
@@ -16749,6 +16893,7 @@
 1	roaringkaizo
 1	roaringlook
 1	roaringrepeat
+1	rock_burst
 2	rock_throw
 5	rocket
 1	rocket_fists
@@ -16763,7 +16908,7 @@
 1	rofl
 2	rogue
 2	role
-7	roll
+8	roll
 3	roll_end
 3	roll_start
 6	rolledDay
@@ -16815,7 +16960,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-16	run
+19	run
 1	run along
 2	run charge attack
 1	run_end
@@ -16942,7 +17087,7 @@
 1	scout_side
 1	scram
 2	scrap
-3	scratch
+4	scratch
 1	scratch,sting,spin,cloud,roar
 1	scream
 1	screen 
@@ -17437,7 +17582,7 @@
 7	small
 1	small_aoe
 1	small_end_islands
-15	smash
+16	smash
 1	smash,crush,shove,roar,atomic,sprint
 1	smash,uppercut,push,sweep,launch,drive,jump,block,beam
 2	smashAt
@@ -17656,7 +17801,7 @@
 1	spike_field
 1	spike_line
 1	spike_rows
-18	spin
+19	spin
 1	spinAttackCooldown
 2	spin_x
 2	spin_y
@@ -17705,7 +17850,7 @@
 1	stalagmites
 1	stale: {} crumbles
 1	stalwart
-1	stampede
+2	stampede
 1	stampede,black_hole,gate_blink,petal_shield
 1	stanch
 6	stand
@@ -17796,12 +17941,13 @@
 4	sting
 2	stinger_rain
 2	stock me up
-33	stomp
+34	stomp
 1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
 3	stomp_end
 3	stomp_start
+1	stomps
 4	stone
 1	stone_axe
 1	stone_brick_stairs
@@ -18036,7 +18182,7 @@
 2	swap_none
 1	swap_ok
 1	swarm
-15	sweep
+16	sweep
 1	sweep up
 1	sweep,slam,skyblasts,beam,quake
 1	sweeping
@@ -18046,7 +18192,7 @@
 7	swift
 1	swift_sneak
 1	swiftcall
-3	swim
+4	swim
 1	swim bite
 3	swim_idle
 1	swimming
@@ -18058,7 +18204,8 @@
 1	swing_axe_horizontal
 2	swing_axe_vertical
 2	swing_swords_combo
-2	swipe
+3	swipe
+1	swipe,flurry,overhead,leap,honey_lob,wild_assault
 1	swipe,impale,buzzsaw,whirl,laser,roar,charge
 1	swipeCooldown
 3	swipe_left
@@ -18149,10 +18296,13 @@
 4	tail8_anchor
 6	tail_anchor
 6	tail_cut
-6	tail_slam
-4	tail_spin
-6	tail_sweep
-2	tail_whip
+8	tail_slam
+1	tail_spikes
+5	tail_spin
+1	tail_spin,fang_combo,pounce,wind_ball,body_slam,wild_assault
+7	tail_sweep
+1	tail_swing
+3	tail_whip
 11	tails
 12	tailswipe
 8	take
@@ -18248,6 +18398,15 @@
 1	test
 1	test piece 
 2	test_bonus
+2	tetsucabra
+2	tetsucabraattack1
+1	tetsucabraattack2
+1	tetsucabraattack3
+1	tetsucabraattack4
+1	tetsucabrarageremastertexture
+1	tetsucabraremaster
+1	tetsucabraremastertexture
+1	tetsuroar
 17	text
 2	textures
 3	textures/
@@ -19052,6 +19211,7 @@
 1	trail_5
 1	trails
 2	trains
+1	trample
 1	transfer
 2	transform_monster
 1	transform_roll
@@ -19142,6 +19302,9 @@
 6	trident
 2	trigger
 1	triple
+1	triple_charge
+1	triple_jaw
+1	triple_smash
 3	trophies
 1	trophies_all.png
 1	trophies_inventory.png
@@ -19194,6 +19357,10 @@
 3	turn_slam_right
 1	turning
 2	turquoise
+1	tusk
+1	tusk,trample,stampede
+1	tusk_scoop
+1	tusk_scoop,triple_smash,hops,boulder,wild_assault
 3	twelve
 3	twenty
 2	twilight
@@ -19363,6 +19530,17 @@
 1	ur ghast
 1	ur-ghast
 10	ur_ghast
+2	uragaan
+1	uragaanattack1
+2	uragaanattack2
+1	uragaanattack3
+1	uragaanattack4
+1	uragaanattack5
+1	uragaanrageremastertexture
+1	uragaanremaster
+1	uragaanremastertexture
+1	uragaanwildassault
+1	uragroar
 1	urgent
 6	urghast
 2	urself
@@ -19542,7 +19720,7 @@
 2	wake_tides
 3	wake_up
 1	wakes
-19	walk
+24	walk
 1	walk1
 2	walk2
 3	walk_bite
@@ -19597,6 +19775,7 @@
 1	water breathing
 3	water bucket
 1	water freezes into ice under your feet.
+1	water_beam
 1	water_spouts
 1	water_spouts,frost_breath,grab_dunk,tidal_charge
 5	wave
@@ -19933,6 +20112,7 @@
 4	wight
 1	wiki
 1	wild
+9	wild_assault
 12	will
 1	will a rider come
 1	will it rain
@@ -19942,12 +20122,15 @@
 1	win-x64
 1	win32-x86-64
 1	wind
+1	wind_ball
 7	window_ticks
 1	window_ticks ticks (20 ticks = 1 second; false: only the per-hit cap). enabled: false turns this boss's caps off. Edits here apply within seconds.
 1	windswept
 1	wine
 2	wing
 1	wing2
+1	wing_blade
+1	wing_blade,tail_whip,tail_spikes,blade_dance,leap,wild_assault
 1	wing_buffet
 1	wing_crescents
 9	wing_flap
@@ -20589,6 +20772,17 @@
 1	yus
 1	yyyyMMdd-HHmmss
 15	z
+1	zamroar
+2	zamtrios
+1	zamtriosattack1
+1	zamtriosattack2
+1	zamtriosattack3
+2	zamtriosattack4
+1	zamtriosattack5
+1	zamtriosrageremastertexture
+1	zamtriosremaster
+1	zamtriosremastertexture
+1	zamtrioswildassault
 4	zealot
 1	zip it
 20	zombie
