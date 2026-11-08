@@ -114,7 +114,7 @@ public class KinghogEntity extends KotmBeast {
 
     @Override
     protected String walkAnim() {
-        return "walk2";
+        return "walk";
     }
 
     @Override
@@ -223,7 +223,7 @@ public class KinghogEntity extends KotmBeast {
         if (forcedCharge > 0) forcedCharge--;
         boolean far = isAggressive() && target != null && distanceToSqr(target) > CHARGE_FROM * CHARGE_FROM;
         boolean on = (far || forcedCharge > 0) && !hasEffect(MobEffects.MOVEMENT_SLOWDOWN);
-        if (on) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 5, 5, false, false));
+        if (on) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 5, 2, false, false));
         if (on != isSprinting()) setSprinting(on);
     }
 

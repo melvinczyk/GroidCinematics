@@ -106,6 +106,17 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
 
     protected String idleAnim() { return "idle"; }
     protected String walkAnim() { return "walk"; }
+
+    private double animRate = 1.0;
+
+    /** Ground speed (blocks a tick) at which its walk loop's feet match the ground; the loop plays faster or slower to keep them planted. */
+    protected double strideSpeed() {
+        var a = getAttribute(Attributes.MOVEMENT_SPEED);
+        return Math.max(0.06, (a == null ? 0.25 : a.getBaseValue()) * 0.95);
+    }
+
+    /** How many times faster than the walk its run loop covers ground. */
+    protected double runStride() { return 1.9; }
     /** The looping animation to play while no one-shot runs; override for flight, swimming, a sprint. */
     protected String loopAnim(boolean moving) { return moving ? walkAnim() : idleAnim(); }
     /** Played while dying, or null for the vanilla fall over. */
@@ -176,7 +187,11 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     /** A multiplier for its blows: up a fifth once enraged. */
     public float dmg(float base) { return base * (enraged ? 1.2F : 1F); }
 
+    /** Dev only (-Pautoshot=kotmwalk): the brain picks no attacks, so the beasts just chase and their gaits can be watched. */
+    public static boolean devNoAttacks;
+
     private void brainTick(LivingEntity t) {
+        if (devNoAttacks) return;
         if (!enraged && getHealth() < getMaxHealth() * 0.5F) {
             enraged = true;
             var speed = getAttribute(Attributes.MOVEMENT_SPEED);
@@ -344,14 +359,35 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         KotmFx.lane(this, position(), getYRot(), Math.min(distanceTo(t) + 4, power * 9), getBbWidth() * 0.9, windup, palette());
         after(windup, () -> {
             faceNow(t);
-            Vec3 d = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize().scale(power);
-            setDeltaMovement(d.x, 0.25, d.z);
+            Vec3 d = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+            int max = (int) Mth.clamp((distanceTo(t) + 3) / power, 4, 16);
+            dash(t, d, power, radius, damage, 0, max);
+        });
+    }
+
+    /** One tick of a lunge: drives along the ground and goes off where it meets the target (or a wall, or runs out), not at a fixed time. */
+    private void dash(LivingEntity t, Vec3 d, double power, double radius, float damage, int i, int max) {
+        if (!isAlive()) return;
+        boolean hit = t.isAlive() && getBoundingBox().inflate(0.8, 0.5, 0.8).intersects(t.getBoundingBox());
+        if (!hit && !horizontalCollision && i < max) {
+            setDeltaMovement(d.x * power, Math.min(getDeltaMovement().y, 0.0), d.z * power);
             hasImpulse = true;
-        });
-        after(windup + 5, () -> {
-            KotmFx.blast(this, ahead(getBbWidth() * 0.7 + 1, 1, 0), radius, dmg(damage), false, palette());
-            KotmFx.shake(server(), position(), 30, 0.9F, 10);
-        });
+            after(1, () -> dash(t, d, power, radius, damage, i + 1, max));
+            return;
+        }
+        // the impact: at the front of the body where it struck, on the ground
+        Vec3 at = hit ? new Vec3((getX() + t.getX()) * 0.5 + d.x * getBbWidth() * 0.25, getY(), (getZ() + t.getZ()) * 0.5 + d.z * getBbWidth() * 0.25)
+                : position().add(d.scale(getBbWidth() * 0.5 + 0.5));
+        setDeltaMovement(getDeltaMovement().multiply(0.1, 1.0, 0.1));
+        if (hit) {
+            t.hurt(damageSources().mobAttack(this), dmg(damage));
+            t.setDeltaMovement(t.getDeltaMovement().add(d.x * 1.6, 0.7, d.z * 1.6));
+            t.hurtMarked = true;
+        }
+        KotmFx.blast(this, at.add(0, 1, 0), radius, dmg(damage * (hit ? 0.5F : 1F)), false, palette());
+        KotmFx.wave(this, at, radius * 2.0, 0.8, 1.5, dmg(damage * 0.3F), palette());
+        KotmFx.crater(server(), at, Math.min(3.0, radius * 0.5), 10);
+        KotmFx.shake(server(), at, 30, 0.9F, 10);
     }
 
     /** A flier's dive: straight at the target at {@code speed} blocks a tick, going off where it arrives. */
@@ -919,7 +955,17 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         if (isDeadOrDying() && deathAnim() != null) return e.setAndContinue(RawAnimation.begin().thenPlayAndHold(deathAnim()));
         if (actionPlaying) return PlayState.STOP;
         boolean moving = e.isMoving() || Mth.abs(e.getLimbSwingAmount()) > 0.15F;
-        return e.setAndContinue(RawAnimation.begin().thenLoop(loopAnim(moving)));
+        String loop = loopAnim(moving);
+        // the feet keep pace with the ground: the loop plays at the rate the body actually moves (no sliding when it hurries, no
+        // treadmill when it creeps); smoothed so a stop or a burst eases in
+        double v = Math.sqrt((getX() - xo) * (getX() - xo) + (getZ() - zo) * (getZ() - zo));
+        if (loop.equals("run") && moving && v < strideSpeed() * 1.3) loop = walkAnim();   // a run loop at walking pace reads as a treadmill: walk
+        double ref = strideSpeed() * (loop.contains("run") ? runStride() : 1.0);
+        boolean gait = loop.contains("walk") || loop.contains("run") || loop.equals("sneak");
+        double want = !moving || !gait ? 1.0 : Mth.clamp(v / ref, 0.55, 2.2);
+        animRate += (want - animRate) * 0.25;
+        e.getController().setAnimationSpeed(animRate);
+        return e.setAndContinue(RawAnimation.begin().thenLoop(loop));
     }
 
     private PlayState action(AnimationState<KotmBeast> e) {

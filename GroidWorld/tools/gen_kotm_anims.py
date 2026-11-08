@@ -262,45 +262,62 @@ def R(x=0.0, y=0.0, z=0.0):
     return [x, y, z]
 
 
+def _gait(p, A, stance):
+    """One leg over the cycle (p in 0..1, 0 = foot down in front): planted and pushed back at an even rate through the stance (the foot holds the
+    ground, no slide), then lifted and swung forward fast. Returns (hip angle, knee bend 0..1, foot lift 0..1); -A is forward."""
+    p %= 1.0
+    if p < stance:
+        q = p / stance
+        return -A + 2 * A * q, 0.12 * math.sin(math.pi * q), 0.0          # a little give in the knee as the weight passes over
+    q = (p - stance) / (1 - stance)
+    e = 0.5 - 0.5 * math.cos(math.pi * q)
+    return A - 2 * A * e, math.sin(math.pi * q) ** 0.8, math.sin(math.pi * q)
+
+
 def walk(r, L, run=False):
-    """A walk (or run) that moves the whole body. L: cycle length (the original walk's, so the feet keep pace with the ground)."""
+    """A heavy walk (or run): feet planted through the stance and swung through the air, the body dropping onto each footfall and rolling over the
+    standing leg, chest and arms countering, head steadied, tail trailing. L: cycle length (the loop's rate is matched to ground speed in game)."""
     a = A(L, loop=True)
     S = r['S']
-    k = 1.45 if run else 1.0
-    leg, arm = 26 * k, 20 * k
+    k = 1.4 if run else 1.0
+    st = 0.5 if run else 0.62                    # share of the cycle a foot is down
+    leg, arm, knee = 24 * k, 18 * k, 48 * k
+    P = lambda t: t / L
     w = lambda t: 2 * math.pi * t / L
+    drop = lambda t: -(0.5 + 0.5 * math.cos(4 * math.pi * (P(t) - 0.06)))   # lowest just after each foot lands
+    hips = r.get('body') or r.get('chest')
     if r.get('biped', True):
-        a.rot(r.get('legL'), lambda t: R(-leg * math.sin(w(t))))
-        a.rot(r.get('legR'), lambda t: R(leg * math.sin(w(t))))
-        a.rot(r.get('kneeL'), lambda t: R(34 * k * max(0, math.cos(w(t))) ** 1.5))
-        a.rot(r.get('kneeR'), lambda t: R(34 * k * max(0, -math.cos(w(t))) ** 1.5))
-        a.pos(r.get('legL'), lambda t: R(0, 1.2 * S * max(0, math.cos(w(t))) ** 2, 0))
-        a.pos(r.get('legR'), lambda t: R(0, 1.2 * S * max(0, -math.cos(w(t))) ** 2, 0))
-        hips = r.get('body') or r.get('chest')
-        a.rot(hips, lambda t: R(4 * k if run else 2, 5 * math.sin(w(t)), 3.5 * math.sin(w(t))))
-        a.pos(hips, lambda t: R(0, -0.6 * S * k + 0.6 * S * k * math.cos(2 * w(t)), 0))
-        a.rot(r.get('chest') if r.get('body') else None, lambda t: R(3 * k, -8 * math.sin(w(t)), -2 * math.sin(w(t))))
-        a.rot(r.get('armL'), lambda t: R(arm * math.sin(w(t)) - (8 if run else 0), 0, -3 - 2 * math.cos(w(t))))
-        a.rot(r.get('armR'), lambda t: R(-arm * math.sin(w(t)) - (8 if run else 0), 0, 3 + 2 * math.cos(w(t))))
-        a.rot(r.get('foreL'), lambda t: R(-10 - 8 * k * max(0, math.sin(w(t)))))
-        a.rot(r.get('foreR'), lambda t: R(-10 - 8 * k * max(0, -math.sin(w(t)))))
+        for side, off in (('L', 0.0), ('R', 0.5)):
+            g = lambda t, o=off: _gait(P(t) + o, leg, st)
+            a.rot(r.get('leg' + side), lambda t, g=g: R(g(t)[0]))
+            a.rot(r.get('knee' + side), lambda t, g=g: R(knee * g(t)[1]))
+            a.pos(r.get('leg' + side), lambda t, g=g: R(0, 1.4 * S * k * g(t)[2], 0))
+            # arms counter the opposite leg, a beat behind, elbows bent more on the back swing
+            ga = lambda t, o=off: _gait(P(t) + o + 0.5 - 0.06, arm, 0.5)
+            sgn = 1 if side == 'L' else -1
+            a.rot(r.get('arm' + side), lambda t, ga=ga, sgn=sgn: R(ga(t)[0] - (10 if run else 2), 0, sgn * (-4 - 2 * math.cos(w(t)))))
+            a.rot(r.get('fore' + side), lambda t, ga=ga: R(-12 * k - 14 * k * max(0.0, ga(t)[0] / arm)))
+        a.rot(hips, lambda t: R((6 if run else 2) + 2 * k * drop(t), 6 * k * math.sin(w(t)), 5 * k * math.sin(w(t))))
+        a.pos(hips, lambda t: R(0, 0.9 * S * k * drop(t), 0))
+        a.rot(r.get('chest') if r.get('body') else None, lambda t: R(3 * k - 1.5 * drop(t), -10 * k * math.sin(w(t)), -3 * math.sin(w(t))))
     else:
-        # four legs: front pair (armL/armR, foreL/foreR knees) and back pair (legL/legR) in a walking trot
-        a.rot(r.get('armL'), lambda t: R(-leg * math.sin(w(t))))
-        a.rot(r.get('armR'), lambda t: R(leg * math.sin(w(t))))
-        a.rot(r.get('legL'), lambda t: R(leg * math.sin(w(t))))
-        a.rot(r.get('legR'), lambda t: R(-leg * math.sin(w(t))))
-        a.rot(r.get('foreL'), lambda t: R(30 * k * max(0, math.cos(w(t)))))
-        a.rot(r.get('foreR'), lambda t: R(30 * k * max(0, -math.cos(w(t)))))
-        a.rot(r.get('body') or r.get('chest'), lambda t: R(2 * math.sin(2 * w(t)) * k, 3 * math.sin(w(t)), 2.5 * math.sin(w(t))))
-        a.pos(r.get('body') or r.get('chest'), lambda t: R(0, 0.5 * S * k * math.cos(2 * w(t)), 0))
+        # four legs, diagonal pairs together (front left with back right): a trot
+        for name, off in (('armL', 0.0), ('legR', 0.0), ('armR', 0.5), ('legL', 0.5)):
+            g = lambda t, o=off: _gait(P(t) + o, leg, st)
+            a.rot(r.get(name), lambda t, g=g: R(g(t)[0]))
+            a.pos(r.get(name), lambda t, g=g: R(0, 1.0 * S * k * g(t)[2], 0))
+        for name, off in (('foreL', 0.0), ('foreR', 0.5)):
+            a.rot(r.get(name), lambda t, o=off: R(36 * k * _gait(P(t) + o, leg, st)[1]))
+        a.rot(hips, lambda t: R(2.5 * k * drop(t), 4 * math.sin(w(t)), 3.5 * k * math.sin(w(t))))
+        a.pos(hips, lambda t: R(0, 0.7 * S * k * drop(t), 0))
     # the head steadied against the bob and turn
-    a.rot(r.get('head'), lambda t: R(-1.5 * k * math.cos(2 * w(t)), -3 * math.sin(w(t)), -1.5 * math.sin(w(t))))
-    a.rot(r.get('neck'), lambda t: R(2 * math.cos(2 * w(t)), -2 * math.sin(w(t)), 0))
+    a.rot(r.get('head'), lambda t: R(-2 * k * drop(t), -4 * math.sin(w(t)), -2 * math.sin(w(t))))
+    a.rot(r.get('neck'), lambda t: R(2.5 * drop(t), -3 * math.sin(w(t)), 0))
+    a.rot(r.get('jaw'), lambda t: R(2 + 2 * k * (-drop(t))))
     for i, tb in enumerate(r.get('tail', [])):
-        a.rot(tb, lambda t, i=i: R(2.5 * math.cos(2 * w(t) - i * 0.6), (7 + 3 * i) * k * math.sin(w(t) - 0.7 - i * 0.6), 0))
+        a.rot(tb, lambda t, i=i: R(3 * math.cos(4 * math.pi * P(t) - i * 0.7), (8 + 4 * i) * k * math.sin(w(t) - 0.8 - i * 0.7), 0))
     for side, wb in (('L', r.get('wingL')), ('R', r.get('wingR'))):
-        a.rot(wb, lambda t, s=side: R(0, 0, (1 if s == 'L' else -1) * 6 * math.sin(2 * w(t))))
+        a.rot(wb, lambda t, s=side: R(0, 0, (1 if s == 'L' else -1) * 7 * drop(t)))
     return a
 
 

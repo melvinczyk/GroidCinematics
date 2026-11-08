@@ -177,7 +177,7 @@ public class JetOxuwarEntity extends KotmBeast {
         // the pilot's in water buff
         if (inWater) addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 10, 1, false, false));
         boolean run = isAggressive() && target != null && !inWater && !isActing() && distanceTo(target) > SPRINT_FROM;
-        if (run) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 5, 6, false, false));
+        if (run) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 5, 3, false, false));
         // a flag, not setSprinting: that adds 30% on top of the pilot's numbers
         entityData.set(RUNNING, run);
         if (!isAggressive()) return;
