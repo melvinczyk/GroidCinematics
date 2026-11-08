@@ -57,6 +57,9 @@ Duplicates to settle: **Plesioth** (M3H or Unnamed Monster), **Dragan** (Sharp S
   Anguirus, Nectra (fish), Kinghog, Nostarion, Grumpzilla, Lucimus, Jet Oxuwar, Vissiyah (with phases one to three); King Gumborah. Hostile, no items, taming, owners or riding.
   Duplicates settled: one Dragan (Sharp Sweet's; Earth and Water never registered its copy); both Beast Nectras are ported, as `nectra` (Sharp Sweet) and `fish_nectra` (Kaiju Calamity).
 
+- **M3H (2026-11-08):** all 11 M3H Beasts, mobs only (`added/kotm/m3h`, docs/THIRD_PARTY.md): Arzuros, Barioth, Basarios, Bulldrome, Nargacuga, Plesioth, Popo, Rhenokaika, Tetsucabra,
+  Uragaan, Zamtrios, on the KOTM combat brain with the originals' attacks. Duplicate settled: **Plesioth is M3H's** (Unnamed Monster's not ported).
+
 ## Observations for the design
 
 - The picks lean to **big, bipedal or quadrupedal bosses with a clear silhouette** (wyverns, brutes, kaiju), which suits the standard in `POST_AZAZEL.md`: a roaming boss with a moveset, not a mob with a gimmick.

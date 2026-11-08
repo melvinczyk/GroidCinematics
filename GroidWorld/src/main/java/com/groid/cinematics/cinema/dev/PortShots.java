@@ -126,6 +126,18 @@ final class PortShots {
             {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~16 run groid kotm summon nectra", "fx_nectra", "20", "honey_tornado,antenna_arcs,dive_chain,royal_guard"},
             {"groidcinematics:kotm_lucimus", "execute positioned ~ ~ ~24 run groid kotm summon lucimus", "fx_lucimus", "20", "holy_lightning,holy_sweep,light_blink,celestial_shield,light_vortex"},
             {"groidcinematics:kotm_king_gumborah", "execute positioned ~ ~ ~34 run groid kotm summon king_gumborah", "fx_king_gumborah", "60", "lightning_storm,gum_wall"},
+            // the M3H monsters (added/kotm/m3h)
+            {"groidcinematics:kotm_arzuros", "execute positioned ~ ~ ~14 run groid kotm summon arzuros", "fx_arzuros", "20", "swipe,flurry,overhead,leap,honey_lob,wild_assault"},
+            {"groidcinematics:kotm_barioth", "execute positioned ~ ~ ~16 run groid kotm summon barioth", "fx_barioth", "20", "tail_spin,fang_combo,pounce,wind_ball,body_slam,wild_assault"},
+            {"groidcinematics:kotm_basarios", "execute positioned ~ ~ ~14 run groid kotm summon basarios", "fx_basarios", "20", "double_smash,charge,stomps,fireball,rock_burst,wild_assault"},
+            {"groidcinematics:kotm_bulldrome", "execute positioned ~ ~ ~10 run groid kotm summon bulldrome", "fx_bulldrome", "20", "gore,charge,triple_charge"},
+            {"groidcinematics:kotm_nargacuga", "execute positioned ~ ~ ~18 run groid kotm summon nargacuga", "fx_nargacuga", "20", "wing_blade,tail_whip,tail_spikes,blade_dance,leap,wild_assault"},
+            {"groidcinematics:kotm_plesioth", "execute positioned ~ ~ ~22 run groid kotm summon plesioth", "fx_plesioth", "20", "bite,hip_check,tail_sweep,water_beam,dive_lunge,wild_assault"},
+            {"groidcinematics:kotm_popo", "execute positioned ~ ~ ~12 run groid kotm summon popo", "fx_popo", "20", "tusk,trample,stampede"},
+            {"groidcinematics:kotm_rhenokaika", "execute positioned ~ ~ ~14 run groid kotm summon rhenokaika", "fx_rhenokaika", "20", "horn_sweep,horn_toss,rampage,leap,wild_assault"},
+            {"groidcinematics:kotm_tetsucabra", "execute positioned ~ ~ ~16 run groid kotm summon tetsucabra", "fx_tetsucabra", "20", "tusk_scoop,triple_smash,hops,boulder,wild_assault"},
+            {"groidcinematics:kotm_uragaan", "execute positioned ~ ~ ~20 run groid kotm summon uragaan", "fx_uragaan", "20", "jaw_slam,quake_combo,roll,magma_line,wild_assault"},
+            {"groidcinematics:kotm_zamtrios", "execute positioned ~ ~ ~16 run groid kotm summon zamtrios", "fx_zamtrios", "20", "bite,spin,bellow,ice_armor,ice_spikes,wild_assault"},
     };
 
     private static String[][] kotmfx() {
