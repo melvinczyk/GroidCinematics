@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.Comparator;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hBoot;
@@ -41,6 +42,7 @@ public class TetsucabraROARProcedure {
 
    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
       if (entity != null && sourceentity != null) {
+         if (M3hCombat.busy(sourceentity)) return;   // GROID: not over a move still playing
          if (sourceentity instanceof TetsucabraEntity) {
             boolean var10000;
             label138: {
@@ -59,7 +61,7 @@ public class TetsucabraROARProcedure {
                if (sourceentity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)sourceentity;
                   if (!_entity.level().isClientSide()) {
-                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(110), 10, false, false));
                   }
                }
 
@@ -148,7 +150,7 @@ public class TetsucabraROARProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(110), 10, false, false));
                      }
                   }
 
@@ -224,8 +226,8 @@ public class TetsucabraROARProcedure {
                   }
 
                   if (Math.random() < 0.6D || sourceentity.getPersistentData().getDouble("TetsucabraLeapTimerATK") == 0.0D) {
-                     sourceentity.getPersistentData().putDouble("TetsucabraAttackTimer", 60.0D);
-                     sourceentity.getPersistentData().putDouble("TetsucabraWATimer", 180.0D);
+                     sourceentity.getPersistentData().putDouble("TetsucabraAttackTimer", 27.0D /* GROID: was 60.0 */);
+                     /* GROID: TetsucabraWATimer is no longer put back here */
                      if (sourceentity instanceof TetsucabraEntity) {
                         TetsucabraEntity _datEntSetL = (TetsucabraEntity)sourceentity;
                         _datEntSetL.getEntityData().set(TetsucabraEntity.DATA_tetsuattack, false);
@@ -238,7 +240,7 @@ public class TetsucabraROARProcedure {
                      if (sourceentity instanceof LivingEntity) {
                         LivingEntity _entity = (LivingEntity)sourceentity;
                         if (!_entity.level().isClientSide()) {
-                           _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 10, false, false));
+                           _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(40), 10, false, false));
                         }
                      }
 
@@ -259,7 +261,7 @@ public class TetsucabraROARProcedure {
                            }
                         }
 
-                        sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 2.0D, 1.0D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 2.0D);
+                        M3hCombat.leap(sourceentity, 1.0);
                         M3hBoot.queueServerWork(15, () -> {
                            sourceentity.setDeltaMovement(new Vec3(0.0D, -1.5D, 0.0D));
                            if (world instanceof Level _level) {
@@ -293,7 +295,7 @@ public class TetsucabraROARProcedure {
                      sourceentity.getPersistentData().putDouble("TetsucabraLeapTimerATK", 1.0D);
                   }
 
-                  sourceentity.getPersistentData().putDouble("TetsucabraLeapTimer", 260.0D);
+                  sourceentity.getPersistentData().putDouble("TetsucabraLeapTimer", 117.0D /* GROID: was 260.0 */);
                }
             }
          }

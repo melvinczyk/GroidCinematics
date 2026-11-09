@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.Comparator;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hBoot;
@@ -68,7 +69,7 @@ public class PlesiothAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 65, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(65), 10, false, false));
                      }
                   }
 
@@ -120,11 +121,7 @@ public class PlesiothAttacksProcedure {
                                  }
                               }
 
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-1.0D, 0.0D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(1.0D, 0.0D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 1.0, 0.0);
                            }
                         }
 
@@ -150,7 +147,7 @@ public class PlesiothAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 95, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(95), 10, false, false));
                      }
                   }
 
@@ -298,7 +295,7 @@ public class PlesiothAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 65, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(65), 10, false, false));
                      }
                   }
 
@@ -352,11 +349,7 @@ public class PlesiothAttacksProcedure {
                               }
 
                               entityiterator.hurt(var10001, (float)(35 + var10003));
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-2.0D, 1.2D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(2.0D, 1.2D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 2.0, 1.2);
                            }
                         }
                      }
@@ -370,7 +363,7 @@ public class PlesiothAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(70), 10, false, false));
                      }
                   }
 
@@ -415,11 +408,7 @@ public class PlesiothAttacksProcedure {
                               }
 
                               entityiterator.hurt(var10001, (float)(30 + var10003));
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-2.0D, 0.0D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(2.0D, 0.0D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 2.0, 0.0);
                            }
                         }
                      }
@@ -433,7 +422,7 @@ public class PlesiothAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(100), 10, false, false));
                      }
                   }
 
@@ -513,11 +502,7 @@ public class PlesiothAttacksProcedure {
                                     }
 
                                     entityiterator.hurt(var10001, (float)(30 + var10003));
-                                    if (entityiterator.getX() > 0.0D) {
-                                       entityiterator.setDeltaMovement(new Vec3(-2.0D, 0.0D, 0.0D));
-                                    } else {
-                                       entityiterator.setDeltaMovement(new Vec3(2.0D, 0.0D, 0.0D));
-                                    }
+                                    M3hCombat.knock(entityiterator, sourceentity, 2.0, 0.0);
                                  }
                               }
                            }
@@ -534,7 +519,7 @@ public class PlesiothAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(100), 10, false, false));
                      }
                   }
 
@@ -579,11 +564,7 @@ public class PlesiothAttacksProcedure {
                               }
 
                               entityiterator.hurt(var10001, (float)(100 + var10003));
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-3.0D, 0.0D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(3.0D, 0.0D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 3.0, 0.0);
                            }
                         }
 
@@ -608,7 +589,7 @@ public class PlesiothAttacksProcedure {
                   _datEntSetL.getEntityData().set(PlesiothEntity.DATA_plesattacks, false);
                }
 
-               sourceentity.getPersistentData().putDouble("PlesiothWATimer", 500.0D);
+               /* GROID: PlesiothWATimer is no longer put back here */
             }
          }
 

@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.Comparator;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hBoot;
@@ -70,7 +71,7 @@ public class ZamtriosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(70), 10, false, false));
                      }
                   }
 
@@ -113,11 +114,7 @@ public class ZamtriosAttacksProcedure {
                                  }
                               }
 
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-0.5D, 0.0D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(0.5D, 0.0D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 0.5, 0.0);
                            }
                         }
                      }
@@ -131,7 +128,7 @@ public class ZamtriosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(70), 10, false, false));
                      }
                   }
 
@@ -248,11 +245,7 @@ public class ZamtriosAttacksProcedure {
                                        }
 
                                        entityiterator.hurt(var10001, (float)(32 + var10003));
-                                       if (entity.getX() > 0.0D) {
-                                          entity.setDeltaMovement(new Vec3(-2.0D, 1.0D, 0.0D));
-                                       } else {
-                                          entity.setDeltaMovement(new Vec3(2.0D, 1.0D, 0.0D));
-                                       }
+                                       M3hCombat.knock(entityiterator, sourceentity, 2.0, 1.0);
                                     }
                                  }
                               }
@@ -280,7 +273,7 @@ public class ZamtriosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(70), 10, false, false));
                      }
                   }
 
@@ -332,11 +325,7 @@ public class ZamtriosAttacksProcedure {
                                  }
                               }
 
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-2.0D, 1.2D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(2.0D, 1.2D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 2.0, 1.2);
                            }
                         }
 
@@ -362,7 +351,7 @@ public class ZamtriosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 85, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(85), 10, false, false));
                      }
                   }
 
@@ -433,7 +422,7 @@ public class ZamtriosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(20), 10, false, false));
                      }
                   }
 
@@ -521,7 +510,7 @@ public class ZamtriosAttacksProcedure {
                               if (sourceentity instanceof LivingEntity) {
                                  LivingEntity _entity = (LivingEntity)sourceentity;
                                  if (!_entity.level().isClientSide()) {
-                                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 45, 10, false, false));
+                                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(45), 10, false, false));
                                  }
                               }
 
@@ -669,10 +658,10 @@ public class ZamtriosAttacksProcedure {
                   _datEntSetL.getEntityData().set(ZamtriosEntity.DATA_zamattacks, false);
                }
 
-               sourceentity.getPersistentData().putDouble("ZamtriosWATimer", 150.0D);
+               /* GROID: ZamtriosWATimer is no longer put back here */
             }
 
-            sourceentity.getPersistentData().putDouble("ZamtriosLeapTimer", 60.0D);
+            sourceentity.getPersistentData().putDouble("ZamtriosLeapTimer", 27.0D /* GROID: was 60.0 */);
          }
 
       }

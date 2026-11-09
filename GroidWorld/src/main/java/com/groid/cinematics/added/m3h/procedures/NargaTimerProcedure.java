@@ -38,7 +38,7 @@ public class NargaTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("NargaAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("NargaAttackTimer", 95.0D);
+               entity.getPersistentData().putDouble("NargaAttackTimer", 43.0D /* GROID: was 95.0 */);
             } else {
                boolean var10000;
                label303: {
@@ -153,7 +153,7 @@ public class NargaTimerProcedure {
                            _datEntSetL.getEntityData().set(NargacugaEntity.DATA_nargaattack, false);
                         }
 
-                        entity.getPersistentData().putDouble("NargaAttackTimer", 95.0D);
+                        entity.getPersistentData().putDouble("NargaAttackTimer", 43.0D /* GROID: was 95.0 */);
                      }
                   }
                }
@@ -313,9 +313,9 @@ public class NargaTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("nargatheme", 0.0D);
-               entity.getPersistentData().putDouble("NargaAttackTimer", 95.0D);
+               entity.getPersistentData().putDouble("NargaAttackTimer", 43.0D /* GROID: was 95.0 */);
                entity.getPersistentData().putDouble("NargaWATimer", 300.0D);
-               entity.getPersistentData().putDouble("NargacugaLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("NargacugaLeapTimer", 27.0D /* GROID: was 60.0 */);
                entity.getPersistentData().putDouble("NargacugaLeapTimerATK", 1.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;

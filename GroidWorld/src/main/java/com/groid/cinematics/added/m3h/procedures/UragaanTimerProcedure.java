@@ -38,7 +38,7 @@ public class UragaanTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("UraAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("UraAttackTimer", 115.0D);
+               entity.getPersistentData().putDouble("UraAttackTimer", 52.0D /* GROID: was 115.0 */);
             } else {
                boolean var10000;
                label303: {
@@ -153,7 +153,7 @@ public class UragaanTimerProcedure {
                            _datEntSetL.getEntityData().set(UragaanEntity.DATA_uragaanattack, false);
                         }
 
-                        entity.getPersistentData().putDouble("UraAttackTimer", 115.0D);
+                        entity.getPersistentData().putDouble("UraAttackTimer", 52.0D /* GROID: was 115.0 */);
                      }
                   }
                }
@@ -313,8 +313,8 @@ public class UragaanTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("uragtheme", 0.0D);
-               entity.getPersistentData().putDouble("UraAttackTimer", 115.0D);
-               entity.getPersistentData().putDouble("UraLeapTimer", 150.0D);
+               entity.getPersistentData().putDouble("UraAttackTimer", 52.0D /* GROID: was 115.0 */);
+               entity.getPersistentData().putDouble("UraLeapTimer", 68.0D /* GROID: was 150.0 */);
                entity.getPersistentData().putDouble("UraLeapTimerATK", 1.0D);
                entity.getPersistentData().putDouble("UraWATimer", 300.0D);
                if (entity instanceof LivingEntity) {

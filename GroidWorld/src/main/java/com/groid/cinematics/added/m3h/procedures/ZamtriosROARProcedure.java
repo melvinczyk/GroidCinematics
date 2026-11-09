@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.Comparator;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hBoot;
@@ -43,6 +44,7 @@ public class ZamtriosROARProcedure {
 
    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
       if (entity != null && sourceentity != null) {
+         if (M3hCombat.busy(sourceentity)) return;   // GROID: not over a move still playing
          if (sourceentity instanceof ZamtriosEntity) {
             boolean var10000;
             label173: {
@@ -61,7 +63,7 @@ public class ZamtriosROARProcedure {
                if (sourceentity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)sourceentity;
                   if (!_entity.level().isClientSide()) {
-                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 65, 10, false, false));
+                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(65), 10, false, false));
                   }
                }
 
@@ -184,7 +186,7 @@ public class ZamtriosROARProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 65, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(65), 10, false, false));
                      }
                   }
 
@@ -260,12 +262,12 @@ public class ZamtriosROARProcedure {
                   }
 
                   if (Math.random() < 0.6D || sourceentity.getPersistentData().getDouble("ZamtriosLeapTimerATK") == 0.0D) {
-                     sourceentity.getPersistentData().putDouble("ZamtriosWATimer", 120.0D);
-                     sourceentity.getPersistentData().putDouble("ZamtriosAttackTimer", 60.0D);
+                     /* GROID: ZamtriosWATimer is no longer put back here */
+                     sourceentity.getPersistentData().putDouble("ZamtriosAttackTimer", 27.0D /* GROID: was 60.0 */);
                      if (sourceentity instanceof LivingEntity) {
                         LivingEntity _entity = (LivingEntity)sourceentity;
                         if (!_entity.level().isClientSide()) {
-                           _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 10, false, false));
+                           _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(40), 10, false, false));
                         }
                      }
 
@@ -295,7 +297,7 @@ public class ZamtriosROARProcedure {
                            }
                         }
 
-                        sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 2.0D, 1.0D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 2.0D);
+                        M3hCombat.leap(sourceentity, 1.0);
                         M3hBoot.queueServerWork(15, () -> {
                            if (world instanceof Level _level) {
                               if (!_level.isClientSide()) {
@@ -328,7 +330,7 @@ public class ZamtriosROARProcedure {
                      sourceentity.getPersistentData().putDouble("ZamtriosLeapTimerATK", 1.0D);
                   }
 
-                  sourceentity.getPersistentData().putDouble("ZamtriosLeapTimer", 200.0D);
+                  sourceentity.getPersistentData().putDouble("ZamtriosLeapTimer", 90.0D /* GROID: was 200.0 */);
                }
             }
          }

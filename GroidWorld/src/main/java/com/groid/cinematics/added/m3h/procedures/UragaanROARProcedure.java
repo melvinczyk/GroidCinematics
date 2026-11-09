@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.Comparator;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hBoot;
@@ -44,6 +45,7 @@ public class UragaanROARProcedure {
 
    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
       if (entity != null && sourceentity != null) {
+         if (M3hCombat.busy(sourceentity)) return;   // GROID: not over a move still playing
          if (sourceentity instanceof UragaanEntity) {
             boolean var10000;
             label170: {
@@ -62,7 +64,7 @@ public class UragaanROARProcedure {
                if (sourceentity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)sourceentity;
                   if (!_entity.level().isClientSide()) {
-                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(110), 10, false, false));
                   }
                }
 
@@ -235,7 +237,7 @@ public class UragaanROARProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(110), 10, false, false));
                      }
                   }
 
@@ -396,8 +398,8 @@ public class UragaanROARProcedure {
                      }
 
                      if (Math.random() < 0.5D || sourceentity.getPersistentData().getDouble("UraLeapTimerATK") == 0.0D) {
-                        sourceentity.getPersistentData().putDouble("UraAttackTimer", 200.0D);
-                        sourceentity.getPersistentData().putDouble("UraWATimer", 500.0D);
+                        sourceentity.getPersistentData().putDouble("UraAttackTimer", 90.0D /* GROID: was 200.0 */);
+                        /* GROID: UraWATimer is no longer put back here */
                         if (sourceentity instanceof UragaanEntity) {
                            ((UragaanEntity)sourceentity).setAnimation("leap");
                         }
@@ -405,7 +407,7 @@ public class UragaanROARProcedure {
                         if (sourceentity instanceof LivingEntity) {
                            LivingEntity _entity = (LivingEntity)sourceentity;
                            if (!_entity.level().isClientSide()) {
-                              _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 140, 10, false, false));
+                              _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(140), 10, false, false));
                            }
                         }
 
@@ -452,7 +454,7 @@ public class UragaanROARProcedure {
                            }
 
                         });
-                        sourceentity.getPersistentData().putDouble("UraLeapTimer", 600.0D);
+                        sourceentity.getPersistentData().putDouble("UraLeapTimer", 270.0D /* GROID: was 600.0 */);
                         sourceentity.getPersistentData().putDouble("UraLeapTimerATK", 1.0D);
                      }
                   }

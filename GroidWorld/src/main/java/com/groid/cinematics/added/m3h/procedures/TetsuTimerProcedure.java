@@ -38,7 +38,7 @@ public class TetsuTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("TetsucabraAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("TetsucabraAttackTimer", 110.0D);
+               entity.getPersistentData().putDouble("TetsucabraAttackTimer", 50.0D /* GROID: was 110.0 */);
             } else {
                boolean var10000;
                label304: {
@@ -153,7 +153,7 @@ public class TetsuTimerProcedure {
                            _datEntSetL.getEntityData().set(TetsucabraEntity.DATA_tetsuattack, false);
                         }
 
-                        entity.getPersistentData().putDouble("TetsucabraAttackTimer", 110.0D);
+                        entity.getPersistentData().putDouble("TetsucabraAttackTimer", 50.0D /* GROID: was 110.0 */);
                      }
                   }
                }
@@ -313,9 +313,9 @@ public class TetsuTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("tetsutheme", 0.0D);
-               entity.getPersistentData().putDouble("TetsucabraAttackTimer", 110.0D);
+               entity.getPersistentData().putDouble("TetsucabraAttackTimer", 50.0D /* GROID: was 110.0 */);
                entity.getPersistentData().putDouble("TetsucabraWATimer", 240.0D);
-               entity.getPersistentData().putDouble("TetsucabraLeapTimer", 200.0D);
+               entity.getPersistentData().putDouble("TetsucabraLeapTimer", 90.0D /* GROID: was 200.0 */);
                entity.getPersistentData().putDouble("TetsucabraLeapTimerATK", 1.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;

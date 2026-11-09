@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.Comparator;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hBoot;
@@ -41,6 +42,7 @@ public class NargacugaROARProcedure {
 
    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
       if (entity != null && sourceentity != null) {
+         if (M3hCombat.busy(sourceentity)) return;   // GROID: not over a move still playing
          if (sourceentity instanceof NargacugaEntity) {
             boolean var10000;
             label138: {
@@ -59,7 +61,7 @@ public class NargacugaROARProcedure {
                if (sourceentity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)sourceentity;
                   if (!_entity.level().isClientSide()) {
-                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(80), 10, false, false));
                   }
                }
 
@@ -150,7 +152,7 @@ public class NargacugaROARProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(80), 10, false, false));
                      }
                   }
 
@@ -228,8 +230,8 @@ public class NargacugaROARProcedure {
 
                if (!var10000) {
                   if (Math.random() < 0.5D || sourceentity.getPersistentData().getDouble("NargacugaLeapTimerATK") == 0.0D) {
-                     sourceentity.getPersistentData().putDouble("NargaAttackTimer", 95.0D);
-                     sourceentity.getPersistentData().putDouble("NargaWATimer", 160.0D);
+                     sourceentity.getPersistentData().putDouble("NargaAttackTimer", 43.0D /* GROID: was 95.0 */);
+                     /* GROID: NargaWATimer is no longer put back here */
                      if (sourceentity instanceof NargacugaEntity) {
                         NargacugaEntity _datEntSetL = (NargacugaEntity)sourceentity;
                         _datEntSetL.getEntityData().set(NargacugaEntity.DATA_nargaattack, false);
@@ -238,7 +240,7 @@ public class NargacugaROARProcedure {
                      if (sourceentity instanceof LivingEntity) {
                         LivingEntity _entity = (LivingEntity)sourceentity;
                         if (!_entity.level().isClientSide()) {
-                           _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 10, false, false));
+                           _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(40), 10, false, false));
                         }
                      }
 
@@ -263,7 +265,7 @@ public class NargacugaROARProcedure {
                            }
                         }
 
-                        sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 2.0D, 0.8D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 2.0D);
+                        M3hCombat.leap(sourceentity, 0.8);
                         if (sourceentity instanceof NargacugaEntity _datEntSetL) {
                            _datEntSetL.getEntityData().set(NargacugaEntity.DATA_nargaroarparticles, true);
                         }
@@ -279,7 +281,7 @@ public class NargacugaROARProcedure {
                      sourceentity.getPersistentData().putDouble("NargacugaLeapTimerATK", 1.0D);
                   }
 
-                  sourceentity.getPersistentData().putDouble("NargacugaLeapTimer", 220.0D);
+                  sourceentity.getPersistentData().putDouble("NargacugaLeapTimer", 99.0D /* GROID: was 220.0 */);
                }
             }
          }

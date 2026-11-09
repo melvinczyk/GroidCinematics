@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.Comparator;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hBoot;
@@ -70,7 +71,7 @@ public class NargacugaAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(60), 10, false, false));
                      }
                   }
 
@@ -122,11 +123,7 @@ public class NargacugaAttacksProcedure {
                                  }
                               }
 
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-0.5D, 0.5D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(0.5D, 0.5D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 0.5, 0.5);
                            }
                         }
                      }
@@ -140,7 +137,7 @@ public class NargacugaAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(80), 10, false, false));
                      }
                   }
 
@@ -201,11 +198,7 @@ public class NargacugaAttacksProcedure {
                                  }
                               }
 
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-1.0D, 0.5D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(1.0D, 0.5D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 1.0, 0.5);
                            }
                         }
                      }
@@ -219,7 +212,7 @@ public class NargacugaAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(80), 10, false, false));
                      }
                   }
 
@@ -306,7 +299,7 @@ public class NargacugaAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(70), 10, false, false));
                      }
                   }
 
@@ -384,11 +377,7 @@ public class NargacugaAttacksProcedure {
                                     }
                                  }
 
-                                 if (entityiterator.getX() > 0.0D) {
-                                    entityiterator.setDeltaMovement(new Vec3(-1.0D, 0.5D, 0.0D));
-                                 } else {
-                                    entityiterator.setDeltaMovement(new Vec3(1.0D, 0.5D, 0.0D));
-                                 }
+                                 M3hCombat.knock(entityiterator, sourceentity, 1.0, 0.5);
                               }
                            }
 
@@ -414,7 +403,7 @@ public class NargacugaAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 90, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(90), 10, false, false));
                      }
                   }
 
@@ -629,10 +618,10 @@ public class NargacugaAttacksProcedure {
                   _datEntSetL.getEntityData().set(NargacugaEntity.DATA_nargaattack, false);
                }
 
-               sourceentity.getPersistentData().putDouble("NargacugaWATimer", 150.0D);
+               /* GROID: NargacugaWATimer is no longer put back here */
             }
 
-            sourceentity.getPersistentData().putDouble("NargacugaLeapTimer", 60.0D);
+            sourceentity.getPersistentData().putDouble("NargacugaLeapTimer", 27.0D /* GROID: was 60.0 */);
          }
 
       }

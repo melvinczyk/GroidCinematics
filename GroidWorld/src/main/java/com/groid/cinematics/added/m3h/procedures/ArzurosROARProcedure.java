@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.Comparator;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hBoot;
@@ -41,6 +42,7 @@ public class ArzurosROARProcedure {
 
    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
       if (entity != null && sourceentity != null) {
+         if (M3hCombat.busy(sourceentity)) return;   // GROID: not over a move still playing
          if (sourceentity instanceof ArzurosEntity) {
             boolean var10000;
             label138: {
@@ -63,7 +65,7 @@ public class ArzurosROARProcedure {
                if (sourceentity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)sourceentity;
                   if (!_entity.level().isClientSide()) {
-                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(80), 10, false, false));
                   }
                }
 
@@ -159,7 +161,7 @@ public class ArzurosROARProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(80), 10, false, false));
                      }
                   }
 
@@ -224,8 +226,8 @@ public class ArzurosROARProcedure {
                   }
 
                   if (sourceentity.getPersistentData().getDouble("ArzurosLeapTimerATK") == 0.0D || Math.random() < 0.6D) {
-                     sourceentity.getPersistentData().putDouble("ArzurosAttackTimer", 60.0D);
-                     sourceentity.getPersistentData().putDouble("ArzurosWATimer", 120.0D);
+                     sourceentity.getPersistentData().putDouble("ArzurosAttackTimer", 27.0D /* GROID: was 60.0 */);
+                     /* GROID: ArzurosWATimer is no longer put back here */
                      if (sourceentity instanceof ArzurosEntity) {
                         ArzurosEntity _datEntSetL = (ArzurosEntity)sourceentity;
                         _datEntSetL.getEntityData().set(ArzurosEntity.DATA_arzurosattack, false);
@@ -238,7 +240,7 @@ public class ArzurosROARProcedure {
                      if (sourceentity instanceof LivingEntity) {
                         LivingEntity _entity = (LivingEntity)sourceentity;
                         if (!_entity.level().isClientSide()) {
-                           _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 10, false, false));
+                           _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(40), 10, false, false));
                         }
                      }
 
@@ -259,7 +261,7 @@ public class ArzurosROARProcedure {
                            }
                         }
 
-                        sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 2.0D, 0.8D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 2.0D);
+                        M3hCombat.leap(sourceentity, 0.8);
                         M3hBoot.queueServerWork(10, () -> {
                            if (world instanceof Level _level) {
                               if (!_level.isClientSide()) {
@@ -293,7 +295,7 @@ public class ArzurosROARProcedure {
                      sourceentity.getPersistentData().putDouble("ArzurosLeapTimerATK", 1.0D);
                   }
 
-                  sourceentity.getPersistentData().putDouble("ArzurosLeapTimer", 400.0D);
+                  sourceentity.getPersistentData().putDouble("ArzurosLeapTimer", 180.0D /* GROID: was 400.0 */);
                }
             }
          }

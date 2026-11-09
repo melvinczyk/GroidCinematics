@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.entity;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import com.groid.cinematics.added.m3h.SlowRotMoveControl;
 import com.groid.cinematics.added.m3h.M3hEntities;
 import com.groid.cinematics.added.m3h.procedures.AggroProcedureProcedure;
@@ -27,7 +28,7 @@ import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import com.groid.cinematics.added.m3h.M3hMeleeGoal;   // GROID: the original's MeleeAttackGoal, stopping at body contact
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -113,7 +114,7 @@ public class RhenokaikaEntity extends Monster implements GeoEntity {
 
    protected void registerGoals() {
       super.registerGoals();
-      this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2D, true) {
+      this.goalSelector.addGoal(1, new M3hMeleeGoal(this, 1.2D, true) {
          protected double getAttackReachSqr(LivingEntity entity) {
             return (double)(this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth());
          }
@@ -329,7 +330,7 @@ public class RhenokaikaEntity extends Monster implements GeoEntity {
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
       data.add(new AnimationController[]{new AnimationController(this, "movement", 0, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

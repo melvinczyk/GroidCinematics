@@ -77,7 +77,24 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   Barioth's tornado, Bulldrome's Bullfangos, the six effects (stun with its particle, bleeding, guard crush, terrified, infuriated, themeless), sounds, damage types and
   the `wildmhmonsters` tags. **Not ported:** items (Nargacuga's spike draws as flint, the mod's ammo item), armour, weapons, quests, the guild, the guidebook, achievements,
   the boss themes (owner's call: their plays and stops are cut), the world and player variables (only the terrified screen-shake counter is kept, `M3hVars`), the
-  natural-spawn placeholder entities and their spawn procedures. `/groid m3h summon <mob>|cleanup`; dev frames `-Pautoshot=m3hall [-Pm3honly=arzuros,...]` (third person, every attack each monster starts on its own, four frames each, `m3hall_<mob>_<anim>_<n>.png`; the log names attacks not seen, `[m3hall]`). Replaces the 0.184.0 port on the KOTM chassis (`kotm_<mob>`, removed).
+  natural-spawn placeholder entities and their spawn procedures. `/groid m3h summon <mob>|cleanup`; dev frames `-Pautoshot=m3hall [-Pm3honly=arzuros,...] [-Pm3htimeout=<ticks>]` (third person, every attack each monster starts on its own, four frames each, `m3hall_<mob>_<anim>_<n>.png`; the log names attacks not seen and dumps each monster's AI state every 100 ticks, `[m3hall]`; the Plesioth is filmed in a pool). Replaces the 0.184.0 port on the KOTM chassis (`kotm_<mob>`, removed).
+  **Fixed in 0.186.0** (the edits to copied files are made by `port_m3h.py`, our own files are kept by `--clean`, so a re-port keeps them all): the original's `EntityAnimationFactory` was missing (`M3hAnimationSync`): without it the
+  procedures' `setAnimation` never reached the GeckoLib "procedure" controller, so no attack, roar, leap or wild-assault animation ever played: the monsters glided
+  through leaps and stood idle on their targets while the hits landed. The melee goal (`M3hMeleeGoal`) stops at body contact, faces the target, and steps back off it
+  after a leap or wild assault lands on it (vanilla's walks to the target's centre, and these monsters neither push nor are pushed). Bulldrome, Bullfango and Popo
+  strolled at priority 1, above their melee, breaking off every fight (now last). Popo's swing named a missing animation (`attack`, the file's is `popoattack`). The
+  Zamtrios never re-armed its leap flag while calm, and any monster spawned beside a player had unset leap timers: the first leap overwrote the opening roar (leap
+  timers now start set on joining, `M3hAnimationSync.join`). `/groid m3h summon` makes Bulldrome and Popo persistent.
+  **Tuned in 0.186.0** (no longer 1:1: the originals were slow and loose; `M3hCombat`, `M3hMeleeGoal`, `port_m3h.py` `tune()`, which `--tune` re-applies alone):
+  moves play at `M3hCombat.TEMPO` (1.3x; the hit delays and the slowness-10 freezes scale with them); the clocks between moves are shortened (`PACE`: attacks
+  x0.45, leaps x0.45; the wild assault's and the projectiles' keep their length, and no leap or attack puts them back any more); nothing new starts while a move plays
+  (`M3hCombat.busy`: the originals cut their own animations off, their hits still landing); the wild assault (and Barioth's and Basarios' projectiles) get a fair
+  turn when their clocks come round; within 24 blocks in sight a monster steers straight at its target (vanilla's re-pathing left the big ones idling 5-6 blocks
+  out with an attack armed), 1.3x faster, turning up to 24 degrees a tick (5-10: they circled); leaps land beside the target (they flew 10 blocks along the view
+  and overshot by a dozen); the wild assault's pounce lands against the target, not on it; knockback throws away from the monster (it went along world X, by the
+  sign of the victim's X). The Plesioth is amphibious (it could only swim along a water path and crawled at 5% on land) and its wild assault no longer waits for
+  the target to be under water (armed, it blocked every other attack). Measured with `-Pautoshot=m3hall`: 15-19 moves a minute each (the Plesioth, ten blocks long, ~10) (Bulldrome and Popo swing
+  32-36), longest wait 4-9 s, where the port as it was gave a move every 10-75 s.
 
 - **Saint's Dragons** by Leon Saint (MIT, 0.9.88): the Draconian Swarm (Latcher, Winged, Whettled) only, in `added/saintsdragons`, as the post-Azazel null mobs.
   Their async dragon pathfinder is replaced by the vanilla flying path; no Nucleus, armour, config. **TODO (post-Azazel): no spawns yet** (docs/proposals/POST_AZAZEL.md).

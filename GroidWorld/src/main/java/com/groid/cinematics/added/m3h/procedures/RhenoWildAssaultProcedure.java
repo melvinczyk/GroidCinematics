@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import com.groid.cinematics.added.m3h.M3hBoot;
 import com.groid.cinematics.added.m3h.entity.RhenokaikaEntity;
 import com.groid.cinematics.added.m3h.M3hEntities;
@@ -40,14 +41,14 @@ public class RhenoWildAssaultProcedure {
             if (sourceentity instanceof LivingEntity) {
                LivingEntity _entity = (LivingEntity)sourceentity;
                if (!_entity.level().isClientSide()) {
-                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 10, false, false));
+                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(100), 10, false, false));
                }
             }
 
             if (sourceentity instanceof LivingEntity) {
                LivingEntity _entity = (LivingEntity)sourceentity;
                if (!_entity.level().isClientSide()) {
-                  _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 10, false, false));
+                  _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, M3hCombat.beat(100), 10, false, false));
                }
             }
 
@@ -73,7 +74,7 @@ public class RhenoWildAssaultProcedure {
                }
 
                M3hBoot.queueServerWork(15, () -> {
-                  sourceentity.teleportTo(entity.getX(), entity.getY(), entity.getZ());
+                  M3hCombat.pounce(sourceentity, entity);
                   if (sourceentity instanceof ServerPlayer _serverPlayer) {
                      _serverPlayer.connection.teleport(entity.getX(), entity.getY(), entity.getZ(), sourceentity.getYRot(), sourceentity.getXRot());
                   }
@@ -172,7 +173,7 @@ public class RhenoWildAssaultProcedure {
                _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoWA, false);
             }
 
-            sourceentity.getPersistentData().putDouble("RhenoLeapTimer", 320.0D);
+            sourceentity.getPersistentData().putDouble("RhenoLeapTimer", 144.0D /* GROID: was 320.0 */);
          }
 
       }

@@ -4,10 +4,12 @@ eleven Beast picks' entities, their AI (timer, attack, roar, leap, wild-assault,
 effects, renderers and models. Package renamed, SRG names remapped to Mojang's (tools/srg_to_moj.py), registry, sound and damage-type ids moved to ours.
 
   java -jar forgeflower.jar M3H-1.5.3-1.20.1.jar <out>;  unzip <out>/M3H-1.5.3-1.20.1.jar -d <out>;  python tools/port_m3h.py <out> [--clean]    (from GroidWorld/)
+  python tools/port_m3h.py x --tune                    our tuning alone (tune(): pace, tempo, leaps, knockback, ...), over the ported files as they are
   python tools/port_m3h.py <unzipped jar> --assets     the resources the Java names: geo/, animations/, textures/ under m3h/, sounds m3h_<event>
                                                         (the boss themes left out), damage types and entity tags m3h_<name>
 
-Then fixed by hand where it does not compile (marked GROID). The registries (M3hEntities, M3hMobEffects, M3hSounds) and M3hBoot are ours, not copied.
+Then fixed by hand where it does not compile (marked GROID). The registries (M3hEntities, M3hMobEffects, M3hSounds), M3hBoot and M3hAnimationSync (the
+original's EntityAnimationFactory: without it no procedure animation ever plays) are ours, not copied.
 """
 import os
 import re
@@ -174,7 +176,7 @@ def copy(src, dst):
 TYPES = {'BOOLEAN': 'Boolean', 'INT': 'Integer', 'STRING': 'String', 'FLOAT': 'Float'}
 
 
-def post(s):
+def post(s, path=None):
     """After the remap: what the decompiler could not write back as source."""
     s = s.replace('((<undefinedtype>)(new Object() {', '((new Object() {')     # an anonymous class called in place
     s = re.sub(r'public static final EntityDataAccessor (\w+) = SynchedEntityData\.defineId\((\w+)\.class, EntityDataSerializers\.(\w+)\)',
@@ -196,6 +198,17 @@ def post(s):
     # the stun's end resets every M3H monster's animation: only the ported ones are left
     s = re.sub(r'\n\s*if \(entity instanceof (Blangonga|DeepSeaSomnacanth|Khezu|Malfestio|YianKutKu)Entity\) \{\n[^\n]*\n\s*\}', '', s)
     s = re.sub(r'import [\w.]+\.entity\.(Blangonga|DeepSeaSomnacanth|Khezu|Malfestio|YianKutKu)Entity;\n', '', s)
+    # the melee goal stops at body contact instead of walking onto the target (M3hMeleeGoal); not the tornado's, which should pass through
+    if 'public class TornadoEntity ' not in s and 'new MeleeAttackGoal(this' in s:
+        s = s.replace('new MeleeAttackGoal(this', 'new M3hMeleeGoal(this')
+        s = s.replace('import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;', 'import %s.M3hMeleeGoal;   // GROID: the original\'s MeleeAttackGoal, stopping at body contact' % NEWPKG)
+    # Bulldrome, Bullfango and Popo stroll at priority 1, above their melee goal, so they broke off every fight to wander: the stroll goes last
+    s = s.replace('this.goalSelector.addGoal(1, new RandomStrollGoal(this, 1.0D));', 'this.goalSelector.addGoal(9, new RandomStrollGoal(this, 1.0D));   // GROID: 1 in the original, above the melee goal: it broke off every fight to wander')
+    # the Zamtrios' timer, alone of them, never re-arms its leap's ATK flag while calm, so its first leap always overwrote its roar
+    s = s.replace('               entity.getPersistentData().putDouble("ZamtriosLeapTimer", 60.0D);\n               entity.getPersistentData().putDouble("ZamtriosWATimer", 220.0D);', '               entity.getPersistentData().putDouble("ZamtriosLeapTimer", 60.0D);\n               entity.getPersistentData().putDouble("ZamtriosLeapTimerATK", 1.0D);   // GROID: missing in the original (its siblings all reset it): its first leap overwrote its roar\n               entity.getPersistentData().putDouble("ZamtriosWATimer", 220.0D);')
+    # the Popo's swing names an animation its file does not have ("attack"; the file's is "popoattack")
+    if 'public class PopoEntity ' in s:
+        s = s.replace('thenPlay("attack")', 'thenPlay("popoattack")   /* GROID: the original names "attack", which its animation file does not have */')
     s = s.replace('.m_129892_()', '.getCommands()')     # srg_to_moj misses MinecraftServer.getCommands
     # the boss themes are not ported: their plays and stops go (the statements around them stay, now empty)
     themes = '|'.join(THEMES)
@@ -208,7 +221,8 @@ def post(s):
     s = re.sub(r'public class (\w+)Layer extends GeoRenderLayer \{', r'public class \1Layer extends GeoRenderLayer<\1Entity> {', s)
     s = re.sub(r'public class (\w+)Renderer extends HumanoidMobRenderer \{', r'public class \1Renderer extends HumanoidMobRenderer<\1Entity, HumanoidModel<\1Entity>> {', s)
     s = s.replace('implements ParticleProvider {', 'implements ParticleProvider<SimpleParticleType> {')
-    return roar_reset(s)
+    s = roar_reset(s)
+    return tune(s, '/procedures/' in path.replace(os.sep, '/')) if path else s
 
 
 def centers(s):
@@ -257,7 +271,102 @@ def declare(s):
     return s
 
 
+# ---- our tuning (0.186.0): faster, tighter fights; the Java side is M3hCombat ----------------------------------------------------------------------------
+
+PACE = {'AttackTimer': 0.45, 'WATimer': 1.0, 'ProjectileTimer': 1.0, 'LeapTimer': 0.45}   # each clock between attacks, scaled
+CLIP = (r'\(\(double\)sourceentity\.level\(\)\.clip\(new ClipContext\(sourceentity\.getEyePosition\(1\.0F\), sourceentity\.getEyePosition\(1\.0F\)\.add\('
+        r'sourceentity\.getViewVector\(1\.0F\)\.scale\(10\.0D\)\), Block\.OUTLINE, Fluid\.NONE, sourceentity\)\)\.getBlockPos\(\)\.get%s\(\) - %s\)')
+
+
+def tune(s, procedure):
+    """Faster clocks, animations and hits at M3hCombat.TEMPO, knockback away from the monster, leaps that land beside the target. Idempotent."""
+    if procedure:
+        # the clocks between attacks: "<Mob><Clock>" set to a literal
+        def pace(m):
+            was = m.group(3) or m.group(2)       # a second pass re-scales from the original
+            for k, f in PACE.items():
+                if m.group(1).endswith(k) and float(was) >= 2:
+                    v = max(1, round(float(was) * f))
+                    return 'putDouble("%s", %d.0D /* GROID: was %s */)' % (m.group(1), v, was) if v != float(was) else 'putDouble("%s", %sD)' % (m.group(1), was)
+            return m.group(0)
+        s = re.sub(r'putDouble\("(\w+)", ([0-9.]+)D(?: /\* GROID: was ([0-9.]+) \*/)?\)', pace, s)
+        # leaps and attacks put the wild assault's (and the projectile's) clock back; at our pace they come often enough that it never ran out: it runs on its own
+        if 'TimerProcedure' not in s:
+            s = re.sub(r'\w+\.getPersistentData\(\)\.putDouble\("(\w+(?:WA|Projectile)Timer)", [0-9.]+D[^;]*\);', r'/* GROID: \1 is no longer put back here */', s)
+        # a target change (every other tick in a fight) runs the roar, the wild assault, the leap and Barioth's flying moves: not while one is playing,
+        # which they cut off mid-animation (their hits still landed)
+        if 'ROARProcedure {' in s and 'M3hCombat.busy(' not in s:
+            s = s.replace('   private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {\n'
+                          '      if (entity != null && sourceentity != null) {\n',
+                          '   private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {\n'
+                          '      if (entity != null && sourceentity != null) {\n'
+                          '         if (M3hCombat.busy(sourceentity)) return;   // GROID: not over a move still playing\n', 1)
+        # the freeze (slowness 10) and wild-assault guard (resistance 10) that hold a monster through an animation, at its tempo
+        s = re.sub(r'MobEffects\.(MOVEMENT_SLOWDOWN|DAMAGE_RESISTANCE), (\d+), 10,', r'MobEffects.\1, M3hCombat.beat(\2), 10,', s)
+        # knockback away from the monster, not along world X by the sign of the victim's X
+        s = re.sub(r'if \(entityiterator\.getX\(\) > 0\.0D\) \{\s*entityiterator\.setDeltaMovement\(new Vec3\(-([0-9.]+)D, ([0-9.]+)D, 0\.0D\)\);\s*\} else \{\s*'
+                   r'entityiterator\.setDeltaMovement\(new Vec3\(\1D, \2D, 0\.0D\)\);\s*\}', r'M3hCombat.knock(entityiterator, sourceentity, \1, \2);', s)
+        # (one of the Zamtrios' throws the first victim, once for each entity in reach, instead of each one hit)
+        s = re.sub(r'if \(entity\.getX\(\) > 0\.0D\) \{\s*entity\.setDeltaMovement\(new Vec3\(-([0-9.]+)D, ([0-9.]+)D, 0\.0D\)\);\s*\} else \{\s*'
+                   r'entity\.setDeltaMovement\(new Vec3\(\1D, \2D, 0\.0D\)\);\s*\}', r'M3hCombat.knock(entityiterator, sourceentity, \1, \2);', s)
+        # the wild assault's pounce lands just inside the monster's front, not with the target dead in its middle (it stood on them after)
+        s = s.replace('sourceentity.teleportTo(entity.getX(), entity.getY(), entity.getZ());', 'M3hCombat.pounce(sourceentity, entity);')
+        # the Plesioth's wild assault waited for its target to be under water: one on land never was, and the armed assault blocked every other attack
+        if 'class PlesiothROARProcedure' in s:
+            s = s.replace('if (var10000 && entity.isUnderWater()) {', 'if (var10000) {   // GROID: the original waited for the target to be under water')
+        # leaps at the target, not at a point 10 blocks along the view
+        s = re.sub(r'sourceentity\.push\(%s / 2\.0D, ([0-9.]+)D, %s / 2\.0D\);' % (CLIP % ('X', 'x'), CLIP % ('Z', 'z')), r'M3hCombat.leap(sourceentity, \1);', s)
+    elif 'class SlowRotMoveControl' in s:
+        # it turned 5-10 degrees a tick while walking: they circled their targets
+        s = s.replace('f9, 5.0F + this.additionalRot * 5.0F));', 'f9, 12.0F + this.additionalRot * 12.0F));   // GROID: 5 + 5 in the original: they circled their targets')
+    if 'public class PlesiothEntity ' in s:
+        # amphibious: it could only swim along a water path (a target out of water was out of reach for good) and crawled at 5% on land
+        s = s.replace('if (this.operation == MoveControl.Operation.MOVE_TO && !PlesiothEntity.this.getNavigation().isDone()) {',
+                      'if (this.operation == MoveControl.Operation.MOVE_TO && PlesiothEntity.this.distanceToSqr(this.wantedX, this.wantedY, this.wantedZ) > 0.25D) {   // GROID: any wanted point, not only along a path')
+        s = s.replace('PlesiothEntity.this.setSpeed(f1 * 0.05F);', 'PlesiothEntity.this.setSpeed(f1 * 0.5F);   // GROID: 0.05 in the original')
+        if 'landNavigation' not in s:
+          s = s.replace('''   protected PathNavigation createNavigation(Level world) {
+      return new WaterBoundPathNavigation(this, world);
+   }''', '''   protected PathNavigation createNavigation(Level world) {
+      return new WaterBoundPathNavigation(this, world);
+   }
+
+   // GROID: a ground path out of water, the water path in it
+   private final PathNavigation landNavigation = new net.minecraft.world.entity.ai.navigation.GroundPathNavigation(this, this.level());
+   private PathNavigation waterNavigation;
+
+   public void aiStep() {
+      if (this.waterNavigation == null) this.waterNavigation = this.navigation;
+      PathNavigation want = this.isInWater() ? this.waterNavigation : this.landNavigation;
+      if (this.navigation != want) {
+         this.navigation.stop();
+         this.navigation = want;
+      }
+      super.aiStep();
+   }''')
+    else:
+        # the attack, roar, leap and wild-assault animations at the tempo
+        s = re.sub(r'new AnimationController\(this, "procedure", (\d+), this::procedurePredicate\)(?!\.setAnimationSpeed)',
+                   r'new AnimationController(this, "procedure", \1, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)', s)
+    if 'M3hCombat.' in s and 'import %s.M3hCombat;' % NEWPKG not in s:
+        s = re.sub(r'\n(import )', r'\nimport %s.M3hCombat;\n\1' % NEWPKG, s, count=1)
+    return s
+
+
 def main():
+    if '--tune' in sys.argv:          # the tuning alone, over the ported files as they are
+        for d, _, fs in os.walk(DEST):
+            for f in fs:
+                p = os.path.join(d, f)
+                if f.startswith('M3h') or not f.endswith('.java'):
+                    continue
+                s = open(p, encoding='utf8').read()
+                t = tune(s, '/procedures/' in p.replace(os.sep, '/'))
+                if t != s:
+                    with open(p, 'w', encoding='utf8', newline='\n') as o:
+                        o.write(t)
+                    print('tuned', f)
+        return
     if '--assets' in sys.argv:
         assets(sys.argv[1])
         return
@@ -265,7 +374,7 @@ def main():
     if '--clean' in sys.argv and os.path.isdir(DEST):
         for d, _, fs in os.walk(DEST):
             for f in fs:
-                if f not in ('M3hBoot.java', 'M3hEntities.java', 'M3hMobEffects.java', 'M3hSounds.java', 'M3hVars.java', 'M3hParticles.java'):
+                if f not in ('M3hBoot.java', 'M3hAnimationSync.java', 'M3hMeleeGoal.java', 'M3hCombat.java', 'M3hEntities.java', 'M3hMobEffects.java', 'M3hSounds.java', 'M3hVars.java', 'M3hParticles.java'):
                     os.remove(os.path.join(d, f))
     todo = files(root)
     for rel in todo:
@@ -280,7 +389,7 @@ def main():
         p = os.path.join(DEST, rel)
         s = open(p, encoding='utf8').read()
         with open(p, 'w', encoding='utf8', newline='\n') as f:
-            f.write(post(s))
+            f.write(post(s, p))
     print(len(todo), 'files')
 
 

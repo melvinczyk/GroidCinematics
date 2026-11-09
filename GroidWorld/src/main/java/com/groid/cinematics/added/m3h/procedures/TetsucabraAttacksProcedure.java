@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.Comparator;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hBoot;
@@ -70,7 +71,7 @@ public class TetsucabraAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(80), 10, false, false));
                      }
                   }
 
@@ -115,11 +116,7 @@ public class TetsucabraAttacksProcedure {
                               }
 
                               entityiterator.hurt(var10001, (float)(17 + var10003));
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-0.5D, 1.0D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(0.5D, 1.0D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 0.5, 1.0);
 
                               if (entityiterator instanceof LivingEntity) {
                                  LivingEntity _entity = (LivingEntity)entityiterator;
@@ -152,7 +149,7 @@ public class TetsucabraAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 65, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(65), 10, false, false));
                      }
                   }
 
@@ -232,7 +229,7 @@ public class TetsucabraAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(80), 10, false, false));
                      }
                   }
 
@@ -332,11 +329,7 @@ public class TetsucabraAttacksProcedure {
                                     }
 
                                     entityiterator.hurt(var10001, (float)(17 + var10003));
-                                    if (entityiterator.getX() > 0.0D) {
-                                       entityiterator.setDeltaMovement(new Vec3(-1.2D, 1.2D, 0.0D));
-                                    } else {
-                                       entityiterator.setDeltaMovement(new Vec3(1.2D, 1.2D, 0.0D));
-                                    }
+                                    M3hCombat.knock(entityiterator, sourceentity, 1.2, 1.2);
 
                                     if (entityiterator instanceof LivingEntity) {
                                        LivingEntity _entity = (LivingEntity)entityiterator;
@@ -388,11 +381,7 @@ public class TetsucabraAttacksProcedure {
                                     }
 
                                     entityiterator.hurt(var10001, (float)(16 + var10003));
-                                    if (entityiterator.getX() > 0.0D) {
-                                       entityiterator.setDeltaMovement(new Vec3(-1.2D, 1.2D, 0.0D));
-                                    } else {
-                                       entityiterator.setDeltaMovement(new Vec3(1.2D, 1.2D, 0.0D));
-                                    }
+                                    M3hCombat.knock(entityiterator, sourceentity, 1.2, 1.2);
 
                                     if (entityiterator instanceof LivingEntity) {
                                        LivingEntity _entity = (LivingEntity)entityiterator;
@@ -423,7 +412,7 @@ public class TetsucabraAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(100), 10, false, false));
                      }
                   }
 
@@ -601,10 +590,10 @@ public class TetsucabraAttacksProcedure {
                   _datEntSetL.getEntityData().set(TetsucabraEntity.DATA_tetsuattack, false);
                }
 
-               sourceentity.getPersistentData().putDouble("TetsucabraWATimer", 160.0D);
+               /* GROID: TetsucabraWATimer is no longer put back here */
             }
 
-            sourceentity.getPersistentData().putDouble("TetsucabraLeapTimer", 80.0D);
+            sourceentity.getPersistentData().putDouble("TetsucabraLeapTimer", 36.0D /* GROID: was 80.0 */);
          }
 
       }

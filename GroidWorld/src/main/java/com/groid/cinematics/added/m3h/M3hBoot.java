@@ -45,6 +45,9 @@ public final class M3hBoot {
         M3hParticles.REGISTRY.register(modBus);
         modBus.addListener(M3hEntities::attributes);
         MinecraftForge.EVENT_BUS.addListener(M3hBoot::tick);
+        MinecraftForge.EVENT_BUS.addListener(M3hAnimationSync::tick);
+        MinecraftForge.EVENT_BUS.addListener(M3hAnimationSync::join);
+        MinecraftForge.EVENT_BUS.addListener(M3hCombat::tick);
         SUMMONABLE.put("arzuros", M3hEntities.ARZUROS);
         SUMMONABLE.put("barioth", M3hEntities.BARIOTH);
         SUMMONABLE.put("basarios", M3hEntities.BASARIOS);
@@ -67,8 +70,9 @@ public final class M3hBoot {
 
     private static final Collection<AbstractMap.SimpleEntry<Runnable, Integer>> WORK = new ConcurrentLinkedQueue<>();
 
+    /** The procedures' delays (mostly a hit timed to its animation's frame) run at {@link M3hCombat#TEMPO}, as the animations do. */
     public static void queueServerWork(int tick, Runnable action) {
-        if (Thread.currentThread().getThreadGroup() == SidedThreadGroups.SERVER) WORK.add(new AbstractMap.SimpleEntry<>(action, tick));
+        if (Thread.currentThread().getThreadGroup() == SidedThreadGroups.SERVER) WORK.add(new AbstractMap.SimpleEntry<>(action, M3hCombat.beat(tick)));
     }
 
     private static void tick(TickEvent.ServerTickEvent event) {
@@ -94,6 +98,7 @@ public final class M3hBoot {
                 src.sendFailure(Component.literal("Could not spawn the " + name + "."));
                 return 0;
             }
+            if (mob instanceof net.minecraft.world.entity.Mob m) m.setPersistenceRequired();   // Bulldrome and Popo are not persistent of themselves
             src.sendSuccess(() -> Component.literal("The " + name + " arrives."), true);
             return 1;
         })));
