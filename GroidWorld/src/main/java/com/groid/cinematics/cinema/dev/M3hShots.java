@@ -61,7 +61,11 @@ final class M3hShots {
             mc.getEntityRenderDispatcher().setRenderHitBoxes(true);   // the boxes drawn, to check them against the models
             return true;
         });
-        for (String[] m : MOBS) if (want == null || want.contains(m[0])) mob(m);
+        boolean brutal = AutoShot.mode().equals("m3hbrutal");
+        for (String[] m : MOBS) if (want == null || want.contains(m[0])) {
+            if (brutal) brutal(m);
+            else mob(m);
+        }
         AutoShot.step((mc, p) -> { log("done"); return true; });
     }
 
@@ -127,6 +131,60 @@ final class M3hShots {
                 missing.removeAll(seen);
                 log(name + (all ? ": every attack seen" : ": timed out") + " after " + t[0] + " ticks; not seen " + missing);
                 return true;
+            }
+            return false;
+        });
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "kill @e[type=!player]"); return true; });
+        AutoShot.wait(20);
+    }
+
+    /**
+     * {@code -Pautoshot=m3hbrutal}: each monster's brutal moves (added/m3h/brutal), forced in turn on the golem with the same side camera, frames at a fifth,
+     * two fifths, three fifths and four fifths of the move ({@code m3hbrutal_<mob>_<move>_<n>.png}).
+     */
+    private static void brutal(String[] m) {
+        String name = m[0], type = "groidcinematics:m3h_" + name;
+        List<String> moves = new ArrayList<>();
+        int[] st = {0, -1, 0};                  // move index, tick in move, frames taken
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "kill @e[type=!player]");
+            AutoShot.cmd(p, "gamemode spectator");
+            AutoShot.cmd(p, "summon minecraft:iron_golem 0.5 -60 0.5 {NoAI:1b,Tags:[\"m3hdummy\"],PersistenceRequired:1b}");
+            AutoShot.cmd(p, "effect give @e[tag=m3hdummy] resistance infinite 255 true");
+            AutoShot.cmd(p, "effect give @e[tag=m3hdummy] regeneration infinite 255 true");
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "execute positioned 0.5 -60 " + (0.5 + Integer.parseInt(m[1])) + " run groid m3h summon " + name); return true; });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "damage @e[type=" + type + ",limit=1] 1 minecraft:mob_attack by @e[tag=m3hdummy,limit=1]"); return true; });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            Entity e = p.serverLevel().getEntities((Entity) null, new net.minecraft.world.phys.AABB(-200, -100, -200, 200, 100, 200), x -> x.getType().builtInRegistryHolder().key().location().toString().equals(type)).stream().findFirst().orElse(null);
+            Entity dummy = p.serverLevel().getEntities((Entity) null, new net.minecraft.world.phys.AABB(-200, -100, -200, 200, 100, 200), x -> x.getTags().contains("m3hdummy")).stream().findFirst().orElse(null);
+            if (e == null || dummy == null) { log(name + ": gone"); return true; }
+            if (moves.isEmpty()) {
+                moves.addAll(com.groid.cinematics.added.m3h.brutal.Brutal.names((LivingEntity) e));
+                log(name + " brutal moves " + moves);
+                if (moves.isEmpty()) return true;
+            }
+            camera(p, e, dummy);
+            mc.gui.getChat().clearMessages(false);
+            if (st[1] == -1) {
+                if (st[0] >= moves.size()) return true;
+                // the move from where the monster stands now: the golem a fair distance off for the ranged ones
+                AutoShot.cmd(p, "groid m3h brutal " + moves.get(st[0]));
+                log(name + " brutal " + moves.get(st[0]));
+                st[1] = 0;
+                return false;
+            }
+            st[1]++;
+            int len = 150;
+            for (int i = 1; i <= 4; i++) if (st[1] == len * i / 5) AutoShot.grab(mc, "m3hbrutal_" + name + "_" + moves.get(st[0]) + "_" + i + ".png");
+            if (st[1] >= len) {
+                AutoShot.cmd(p, "effect clear @e[type=" + type + "] minecraft:slowness");
+                st[0]++;
+                st[1] = -1;
             }
             return false;
         });

@@ -101,8 +101,9 @@ public final class M3hRootMotion {
 
     /** A one-shot starts (M3hAnimations takes it in, the same one again restarts it). */
     static void start(LivingEntity e, String anim) {
+        com.groid.cinematics.added.m3h.brutal.Brutal.onAnim(e, anim);
         Run run = RUNS.computeIfAbsent(e, k -> new Run());
-        run.anim = anim;
+        run.anim = com.groid.cinematics.added.m3h.brutal.Brutal.CODE_DRIVEN.contains(anim) ? "" : anim;   // its code moves it
         run.start = e.tickCount;
         run.px = 0;
         run.pz = 0;

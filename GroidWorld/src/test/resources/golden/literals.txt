@@ -1,4 +1,4 @@
-729	
+730	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -338,6 +338,8 @@
 1	 boss(es) within 
 1	 boss(es), 
 1	 bosses=
+1	 brutal 
+1	 brutal moves 
 1	 bytes
 2	 called 
 1	 cannot be harmed by mortals
@@ -677,7 +679,7 @@
 1	 rotated 0 0 run groid helvar opening enforcer here
 1	 rotated 180 0 run groid helvar opening paladin here
 1	 ruin at 
-1	 run groid m3h summon 
+2	 run groid m3h summon 
 1	 run say Test passed
 3	 run tp @s 
 1	 run tp @s ^ ^-13 ^14 facing entity 
@@ -1156,7 +1158,7 @@
 3	,\\n{\\"time\\":\\"
 1	,limit=1,sort=nearest]
 4	,limit=1]
-2	,limit=1] 1 minecraft:mob_attack by @e[tag=m3hdummy,limit=1]
+3	,limit=1] 1 minecraft:mob_attack by @e[tag=m3hdummy,limit=1]
 1	,limit=1] 80 minecraft:player_attack by @p
 4	,limit=1] eyes
 2	,limit=1] {Health:50f}
@@ -1182,7 +1184,7 @@
 1	-14.5 -60 0.5
 2	-48
 1	-8
-172	.
+173	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1303,7 +1305,7 @@
 1	.part
 4	.passive
 1	.pdb
-153	.png
+154	.png
 1	.primary
 1	.procedures.
 1	.rise
@@ -1623,6 +1625,7 @@
 1	: experience level (
 1	: food (
 1	: found 
+1	: gone
 1	: hands drawn by Player Animator 
 1	: health (
 2	: history sampler not allocated 
@@ -2021,7 +2024,7 @@
 1	Armour doesn't stop what he does. He takes health, not hits.
 1	Arzuros
 8	ArzurosAttackTimer
-1	ArzurosEntity
+4	ArzurosEntity
 7	ArzurosLeapTimer
 5	ArzurosLeapTimerATK
 10	ArzurosWATimer
@@ -2111,14 +2114,14 @@
 1	Bargain\\n
 1	Barioth
 8	BariothAttackTimer
-1	BariothEntity
+4	BariothEntity
 7	BariothLeapTimer
 5	BariothLeapTimerATK
 10	BariothProjectileTimer
 12	BariothWATimer
 1	Basarios
 8	BasariosAttackTimer
-1	BasariosEntity
+4	BasariosEntity
 7	BasariosLeapTimer
 5	BasariosLeapTimerATK
 9	BasariosProjectileTimer
@@ -2215,6 +2218,7 @@
 1	Build the portal there and they'll link. Mostly. Portals have opinions.
 1	Build.
 1	Builder golems have slept thousands of years. Some were never meant to be woken.
+1	BulldromeEntity
 1	Bulwark 
 1	Burning + Shock: big blast
 1	Burning + chilled: burst
@@ -4307,7 +4311,7 @@
 8	NargaAttackTimer
 8	NargaWATimer
 1	Nargacuga
-1	NargacugaEntity
+4	NargacugaEntity
 7	NargacugaLeapTimer
 5	NargacugaLeapTimerATK
 2	NargacugaWATimer
@@ -4375,6 +4379,7 @@
 1	No KOTM mob near with the move 
 1	No Leviathan within 96 blocks.
 1	No Luxtructosaurus within 96 blocks.
+1	No M3H monster near with the move 
 2	No Maledictus within 64 blocks.
 1	No Mech Monstrosity here.
 1	No Nameless Guardian within 64 blocks.
@@ -4827,13 +4832,14 @@
 1	Pleasure's mine. Mostly because I don't pay for anything.
 1	Plesioth
 7	PlesiothAttackTimer
-1	PlesiothEntity
+4	PlesiothEntity
 8	PlesiothWATimer
 1	Poetic.
 1	Point of view
 1	Point yourself at something alive and ask again.
 1	Poison + Bleed: poison spreads
 1	Poison! Out, out, out. There. Cleaned.
+2	PopoEntity
 1	Popped out. Still shiny?
 1	PortalCooldown
 2	Pos
@@ -4962,7 +4968,7 @@
 5	RhenoLeapTimerATK
 10	RhenoWATimer
 1	Rhenokaika
-1	RhenokaikaEntity
+4	RhenokaikaEntity
 1	Rho
 5	Rhyza
 1	Right Button
@@ -5408,7 +5414,7 @@
 1	Tessellation stages must be paired
 1	Tetsucabra
 8	TetsucabraAttackTimer
-1	TetsucabraEntity
+4	TetsucabraEntity
 7	TetsucabraLeapTimer
 5	TetsucabraLeapTimerATK
 10	TetsucabraWATimer
@@ -5969,7 +5975,7 @@
 10	UraWATimer
 5	UragRollTimer
 1	Uragaan
-1	UragaanEntity
+5	UragaanEntity
 1	Usage: VoiceBench <clips dir> [whisper dir] [--ptt] [--threads N]
 1	Use blockedEffects below to block specific ids.
 1	Use: enter the dungeon
@@ -6387,7 +6393,7 @@
 11	Z
 1	Zamtrios
 8	ZamtriosAttackTimer
-1	ZamtriosEntity
+4	ZamtriosEntity
 7	ZamtriosLeapTimer
 4	ZamtriosLeapTimerATK
 10	ZamtriosWATimer
@@ -7047,6 +7053,7 @@
 1	]  surfaceY=
 1	] 4 -60 12 180 0
 1	] angle, /view stop
+1	] minecraft:slowness
 1	] run tp @s 0.5 -60 
 1	],
 1	]\\n
@@ -7122,7 +7129,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-50	_
+52	_
 1	_%s
 1	_1
 3	_1.png
@@ -7316,6 +7323,7 @@
 4	accumulating
 4	accumulating_end
 1	acid
+1	acid_mortar
 2	acropolis
 7	act
 14	action
@@ -7928,6 +7936,7 @@
 2	armorpowers
 3	armory
 3	armour
+1	armour_shed
 1	armoury_key
 31	armr
 2	armright
@@ -8079,6 +8088,7 @@
 1	autopsy_other
 1	autopsy_repeat
 1	autopsy_share
+2	avalanche
 1	avaritia
 4	aw_abyss
 4	aw_abyss_combo
@@ -8553,6 +8563,7 @@
 1	blackstone
 7	blade
 3	blade_draw
+1	blade_rush
 1	blade_storm
 9	blades
 2	blank
@@ -8667,6 +8678,7 @@
 2	boii
 1	bolstering
 1	bolt
+1	bombard
 1	bond_
 1	bond_adores
 1	bond_friendly
@@ -8751,6 +8763,7 @@
 1	both_sides
 3	bottle
 3	boulder_hurl
+1	boulder_juggle
 1	boulderroll
 2	bounce
 2	bounties
@@ -8847,6 +8860,23 @@
 2	bruhh
 2	bruhhh
 2	bruhs
+1	brutal
+1	brutal_
+1	brutal_avalanche
+1	brutal_blade_rush
+1	brutal_fang_drag
+1	brutal_flood_dive
+1	brutal_forklift
+1	brutal_gore_chain
+1	brutal_grapple
+1	brutal_ice_shark
+1	brutal_juggernaut
+1	brutal_pounce_chain
+1	brutal_puffer
+1	brutal_rock_ambush
+1	brutal_shadow_vanish
+1	brutal_sleep_slam
+1	brutal_stampede
 2	bruther
 2	bruv
 1	bruvva
@@ -9877,7 +9907,7 @@
 1	damage @e[tag=abs_4,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=by_alpha,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=by_plain,limit=1] 10 minecraft:mob_attack by 
-3	damage @e[type=
+4	damage @e[type=
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:generic
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:player_attack by @s
@@ -10555,6 +10585,7 @@
 1	eeeabsmobs:skyfall_hammer|minecraft:anvil
 1	eel
 3	effect
+1	effect clear @e[type=
 9	effect clear @s
 1	effect clear @s minecraft:blindness
 2	effect clear @s minecraft:darkness
@@ -10563,8 +10594,8 @@
 2	effect give 
 1	effect give @e[tag=abs_20] minecraft:absorption 60 4 true
 1	effect give @e[tag=abs_4] minecraft:absorption 60 0 true
-1	effect give @e[tag=m3hdummy] regeneration infinite 255 true
-1	effect give @e[tag=m3hdummy] resistance infinite 255 true
+2	effect give @e[tag=m3hdummy] regeneration infinite 255 true
+2	effect give @e[tag=m3hdummy] resistance infinite 255 true
 3	effect give @s fire_resistance infinite 0 true
 2	effect give @s instant_health 1 10 true
 1	effect give @s levitation infinite 255 true
@@ -10958,7 +10989,7 @@
 1	execute in roaring:dark_world run summon roaring:roaring_knight_intro 
 1	execute in roaring:dark_world run tp @s 
 1	execute positioned 
-1	execute positioned 0.5 -60 
+2	execute positioned 0.5 -60 
 1	execute positioned ~ ~ ~10 run groid kotm summon vissiyah_phase_two
 1	execute positioned ~ ~ ~12 run groid archaion summon sentinel
 1	execute positioned ~ ~ ~12 run groid kotm summon vissiyah_phase_three
@@ -11142,6 +11173,7 @@
 11	family
 2	fan
 1	fancy_smoke_%d
+2	fang_drag
 6	far
 1	far view: viewing 
 2	farewell
@@ -11295,6 +11327,7 @@
 1	flame
 1	flame_ball_particle
 1	flame_glob_particle
+1	flame_sweep
 1	flame_walls
 1	flamed_upgrade_smithing_template
 3	flapping
@@ -11312,6 +11345,7 @@
 1	flint
 5	flip
 2	flood
+1	flood_dive
 5	floor
 2	floor 
 2	flow
@@ -11383,6 +11417,7 @@
 1	forget this spot
 1	forgive me
 1	forgive_after
+2	forklift
 2	format
 1	formed
 1	former
@@ -11456,6 +11491,7 @@
 1	frost_mote_particle
 2	frost_sentinel
 1	frost_walker
+1	frost_wall
 1	frostbitten_golem
 1	frostmaw
 1	frostvein
@@ -11534,7 +11570,7 @@
 2	gallop
 1	game
 71	gamemode creative
-26	gamemode spectator
+27	gamemode spectator
 78	gamemode survival
 2	gamerule announceAdvancements false
 83	gamerule doDaylightCycle false
@@ -11555,6 +11591,7 @@
 3	garbage
 1	gard
 1	garrison
+1	gas_vents
 5	gate
 1	gate_
 1	gate_blink
@@ -11835,6 +11872,7 @@
 1	good|cool|smart|funny|good player|bad player|noob|pro|good at this|bad at this|awesome|great|the best|skilled|strong|rate|enough|fun|helpful|kind|nice|good person|a good person|how good am i|doing
 2	gore
 1	gore,roar,ability,bellow,punch,fly,gift
+2	gore_chain
 1	gossip_bad
 1	gossip_good
 1	gossip_neutral
@@ -11876,6 +11914,7 @@
 1	grand_door_part
 1	granite
 3	grant
+1	grapple
 14	grasp
 1	grass
 1	grateful
@@ -12063,6 +12102,7 @@
 1	groid lux move 
 3	groid lux rage
 1	groid lux wake
+1	groid m3h brutal 
 2	groid maledictus death
 1	groid maledictus pose 
 1	groid maledictus prison
@@ -12308,7 +12348,7 @@
 1	groidcinematics:leivekilth_part
 1	groidcinematics:leivekilth_tail
 1	groidcinematics:lord_of_gehinnom
-1	groidcinematics:m3h_
+2	groidcinematics:m3h_
 6	groidcinematics:m3h_amphibianambient
 6	groidcinematics:m3h_arzu_damage
 6	groidcinematics:m3h_arzuroar
@@ -12908,6 +12948,7 @@
 3	hint
 1	hints
 158	hip
+2	hip_barrage
 1	hip_r1
 1	hip_r2
 2	hips
@@ -12975,7 +13016,7 @@
 2	homing_timer
 1	hone
 1	honestly
-1	honey
+2	honey
 1	honey_beam
 1	honey_bottle
 1	honey_pools
@@ -13180,6 +13221,7 @@
 1	hunted
 1	hunters come after 5 minutes on a floor, not 10
 1	huntlaser
+2	hurl
 2	hurlArchaicsCount
 2	hurlArchaicsIntended
 2	hurry
@@ -13303,6 +13345,7 @@
 1	ice_cream
 1	ice_key2
 1	ice_shard_particle
+1	ice_shark
 1	ice_spike_marker
 1	icecream
 1	icespikemarkermodel
@@ -13632,6 +13675,7 @@
 1	jet_jag_e
 1	jet_oxuwar
 1	jet_slam
+1	jet_sweep
 1	jetpack_thrust
 5	jig
 1	jock
@@ -13640,7 +13684,7 @@
 1	journal_none
 4	judgement
 3	judgment
-1	juggernaut
+3	juggernaut
 1	juggl
 3	juggle
 3	jump
@@ -13765,7 +13809,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 33	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-36	kill @e[type=!player]
+38	kill @e[type=!player]
 1	kill @e[type=#groidcinematics:dagonzillas]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
@@ -14559,7 +14603,7 @@
 2	m3h director: 
 1	m3h root motion not loaded
 1	m3h.only
-6	m3h_
+7	m3h_
 1	m3h_bleeding
 1	m3h_guard_crush
 1	m3h_infuriated
@@ -14569,7 +14613,9 @@
 1	m3h_themeless
 2	m3hall
 1	m3hall_
-1	m3hdummy
+3	m3hbrutal
+1	m3hbrutal_
+2	m3hdummy
 1	m_108829_
 1	m_109120_
 1	m_140497_
@@ -15252,7 +15298,7 @@
 4	motionStart
 1	mountain
 5	mouth
-18	move
+20	move
 3	move 
 1	move.forwards
 3	movehornattack
@@ -15465,6 +15511,7 @@
 1	need help
 1	need you
 1	needed
+1	needle_barrage
 7	needs
 1	negative
 2	nehemoth
@@ -16403,6 +16450,7 @@
 1	potions
 8	pounce
 3	pounceSlam
+1	pounce_chain
 1	pours
 1	power
 1	power 
@@ -16475,6 +16523,7 @@
 2	psst
 1	psychic
 1	pudding
+2	puffer
 1	pufferfish
 2	pull
 1	pull out
@@ -16510,6 +16559,7 @@
 1	q
 1	quads
 9	quake
+1	quake_stomp
 2	queen
 1	quetzalcoatl
 1	queued
@@ -17106,6 +17156,7 @@
 1	roaringkaizo
 1	roaringlook
 1	roaringrepeat
+2	rock_ambush
 2	rock_throw
 5	rocket
 1	rocket_fists
@@ -17399,6 +17450,7 @@
 1	set an alarm
 1	set timer
 1	set waypoint
+1	setAnimation
 1	setCaster
 1	setHealth
 1	setInterOpNumThreads
@@ -17468,6 +17520,7 @@
 1	shaders/post/tunnel_blur.json
 2	shaders/program/
 1	shadowRadius
+1	shadow_vanish
 8	shake_ground
 4	shake_off
 1	shale
@@ -17653,6 +17706,7 @@
 7	sky_lance
 1	skyblasts
 1	skyfall
+1	slag_mines
 22	slam
 1	slam_charge
 15	slash
@@ -17742,6 +17796,7 @@
 1	sleep tired bed night
 1	sleep well
 3	sleepState
+1	sleep_slam
 2	sleeping
 1	sleeping_state
 1	slick_catacomb_stone
@@ -18062,7 +18117,7 @@
 1	stalagmites
 1	stale: {} crumbles
 1	stalwart
-1	stampede
+2	stampede
 1	stampede,black_hole,gate_blink,petal_shield
 1	stanch
 6	stand
@@ -18312,6 +18367,7 @@
 1	summon minecraft:ender_dragon 0 90 0
 4	summon minecraft:iron_golem 
 1	summon minecraft:iron_golem 0.5 -60 0.5 {NoAI:1b,Tags:[\\"m3hdummy\\"],PersistenceRequired:1b,Rotation:[0f,0f]}
+1	summon minecraft:iron_golem 0.5 -60 0.5 {NoAI:1b,Tags:[\\"m3hdummy\\"],PersistenceRequired:1b}
 1	summon minecraft:item 10 -59 0 {Item:{id:\\"minecraft:diamond\\",Count:3b}}
 1	summon minecraft:item 5 -59 6 {Item:{id:\\"minecraft:arrow\\",Count:4b}}
 1	summon minecraft:item 5 -59 6 {Item:{id:\\"minecraft:gold_nugget\\",Count:3b}}
@@ -19570,6 +19626,7 @@
 3	turn_slam_right
 1	turning
 2	turquoise
+2	tusk_toss
 3	twelve
 3	twenty
 2	twilight
@@ -19711,7 +19768,7 @@
 1	unseal
 1	until you say otherwise
 1	untouched
-1	unused
+2	unused
 10	up
 3	upAt
 1	up_p
@@ -19747,6 +19804,7 @@
 1	uragaanattack3
 1	uragaanattack4
 1	uragaanattack5
+1	uragaanattack[1245]|brutal_sleep_slam
 1	uragaanrageremastertexture
 1	uragaanremastertexture
 2	uragaanroar

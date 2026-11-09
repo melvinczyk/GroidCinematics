@@ -73,11 +73,16 @@ final class M3hDirector {
     static void tick(LivingEntity e) {
         if (!(e instanceof Mob mob)) return;
         Brain b = brain(e.getClass());
-        if (b == null) return;
+        if (b == null) {                     // Bulldrome, Popo: no original procedures, only their brutal moves
+            LivingEntity t0 = mob.getTarget();
+            if (t0 != null && t0.isAlive() && !busy(e)) com.groid.cinematics.added.m3h.brutal.Brutal.tick(e, t0);
+            return;
+        }
         LivingEntity t = mob.getTarget();
         if (t == null || !t.isAlive()) return;
         armSpecials(e, b);
         if (busy(e)) return;
+        if (com.groid.cinematics.added.m3h.brutal.Brutal.tick(e, t)) return;     // the brutal moves (docs/proposals/M3H_BRUTAL_ATTACKS.md)
         Boolean waArmed = b.wa() == null ? null : e.getEntityData().get(b.wa());
         Boolean attackArmed = b.attack() == null ? null : e.getEntityData().get(b.attack());
         // the attack: armed, and the target within reach of its front (the original waited on a body bump landing)

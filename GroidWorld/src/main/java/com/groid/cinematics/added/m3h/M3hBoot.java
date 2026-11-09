@@ -127,6 +127,11 @@ public final class M3hBoot {
         if (Thread.currentThread().getThreadGroup() == SidedThreadGroups.SERVER) WORK.add(new AbstractMap.SimpleEntry<>(action, Math.max(1, Math.round(tick / SPEED))));
     }
 
+    /** GROID: the same queue in plain server ticks (not scaled by SPEED): per-tick work such as a grab's hold. */
+    public static void queueServerTicks(int tick, Runnable action) {
+        if (Thread.currentThread().getThreadGroup() == SidedThreadGroups.SERVER) WORK.add(new AbstractMap.SimpleEntry<>(action, Math.max(1, tick)));
+    }
+
     private static void tick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         List<AbstractMap.SimpleEntry<Runnable, Integer>> due = new ArrayList<>();
@@ -154,6 +159,18 @@ public final class M3hBoot {
             return 1;
         })));
         d.then(summon);
+        // /groid m3h brutal <move>: the nearest M3H monster runs one of its brutal moves now
+        d.then(Commands.literal("brutal").then(Commands.argument("move", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+            String move = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "move");
+            var pos = ctx.getSource().getPosition();
+            var m = ctx.getSource().getLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(pos, pos).inflate(96),
+                    x -> com.groid.cinematics.added.m3h.brutal.Brutal.names(x).contains(move)).stream().min(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(pos))).orElse(null);
+            if (m == null || !com.groid.cinematics.added.m3h.brutal.Brutal.force(m, move)) {
+                ctx.getSource().sendFailure(Component.literal("No M3H monster near with the move " + move + "."));
+                return 0;
+            }
+            return 1;
+        })));
         d.then(Commands.literal("cleanup").executes(ctx -> {
             List<Entity> found = new ArrayList<>();
             for (Entity e : ctx.getSource().getLevel().getAllEntities())

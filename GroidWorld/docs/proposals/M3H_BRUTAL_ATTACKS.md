@@ -1,4 +1,4 @@
-# M3H brutal attacks (proposal, 2026-11-09: not built)
+# M3H brutal attacks (built 2026-11-09: added/m3h/brutal, tools/gen_m3h_brutal.py; not yet seen in game)
 
 Owner's brief: every M3H monster very hard, dynamic and unique; players should never face the same attacks twice or be able to predict them. Mostly **body
 attacks**, with a few **crazy elemental** ones; **no shared effects recoloured** (the failure of earlier boss work: five generic attacks in different colours).
@@ -75,3 +75,12 @@ Sources: [Gamer Guides: Nargacuga (MH3U)](https://www.gamerguides.com/monster-hu
 [Gamer Guides: Arzuros (MH3U)](https://gamerguides.com/monster-hunter-3-ultimate/guide/the-monsters/fanged-beasts/arzuros), [Gamer Guides: Tetsucabra (MHGen)](https://gamerguides.com/monster-hunter-generations/guide/the-bestiary/amphibians/tetsucabra),
 [Gamer Guides: Uragaan (MHGen)](https://gamerguides.com/monster-hunter-generations/guide/the-bestiary/brute-wyverns/uragaan), [Gamer Guides: Uragaan (World)](https://www.gamerguides.com/monster-hunter-world/walkthrough/bestiary/uragaan),
 [Gamer Guides: Rhenoplos (MH4)](https://www.gamerguides.com/monster-hunter-4/the-monsterdex/herbivores/rhenoplos).
+
+## As built
+
+- Animations: `tools/gen_m3h_brutal.py` composes each `brutal_<move>` on its own rig from that monster's own animations, re-timed and chained, with new
+  poses laid over (burrows sink the root, Zamtrios swells, Arzuros hunches over its catch); `tools/port_m3h.py --assets` runs it after copying the originals.
+- Moves: `added/m3h/brutal/Brutal.java` (per monster), `BrutalKit.java` (timing on the move's clock, blows, grabs, thrown blocks, temporary blocks that are
+  always put back). Chosen in `M3hDirector` before the originals' own moves: by gap to the target, against a shield the guard-breakers weigh more, the third
+  only enraged, rarely the same twice, a combo 40% (60% enraged), branches as each starts (2-3 pounces, behind or beside, a skipped hip check).
+- `/groid m3h brutal <move>` forces one on the nearest monster; `-Pautoshot=m3hbrutal [-Pm3honly=...]` films them all (`m3hbrutal_<mob>_<move>_<n>.png`).

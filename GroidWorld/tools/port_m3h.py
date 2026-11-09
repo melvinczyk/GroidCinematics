@@ -97,7 +97,8 @@ def assets(jar):
     tex = set(re.findall(r'(?:setTexture\(|TEXTURE, )"([a-z0-9_]+)"', java)) | set(re.findall(r'textures/m3h/entities/([a-z0-9_]+)\.png', java))
     for n in sorted(tex):
         copy(os.path.join(a, 'textures', 'entities', n + '.png'), os.path.join(ours, 'textures', 'm3h', 'entities', n + '.png'))
-    root_motion(ours)
+    import gen_m3h_brutal     # the brutal moves' animations go back into the files just copied (and root motion is rebuilt with them)
+    gen_m3h_brutal.main()
     # the stun's particle
     copy(os.path.join(a, 'textures', 'particle', 'stun_particle.png'), os.path.join(ours, 'textures', 'particle', 'm3h', 'stun_particle.png'))
     os.makedirs(os.path.join(ours, 'particles'), exist_ok=True)
@@ -393,6 +394,8 @@ def main():
     root = os.path.join(sys.argv[1], SRC)
     if '--clean' in sys.argv and os.path.isdir(DEST):
         for d, _, fs in os.walk(DEST):
+            if os.sep + 'brutal' in d:      # ours (the brutal moves), not ported
+                continue
             for f in fs:
                 if f not in ('M3hBoot.java', 'M3hEntities.java', 'M3hMobEffects.java', 'M3hSounds.java', 'M3hVars.java', 'M3hParticles.java', 'M3hAnimations.java', 'M3hRootMotion.java', 'M3hDirector.java'):
                     os.remove(os.path.join(d, f))

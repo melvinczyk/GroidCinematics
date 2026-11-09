@@ -94,7 +94,7 @@ public final class AutoShot {
             world = "reset_test";
             flat = true;
         }
-        if (MODE.equals("ported") || MODE.equals("portedarenas") || MODE.equals("portednew") || MODE.equals("portedmech") || MODE.equals("portedarch") || MODE.equals("portedast") || MODE.equals("portedme") || MODE.equals("portedkotm") || MODE.equals("kotmfx") || MODE.equals("kotmall") || MODE.equals("portedshow") || MODE.equals("m3hall")) {         // the ported bosses and their arenas (PortShots): a flat world of its own
+        if (MODE.equals("ported") || MODE.equals("portedarenas") || MODE.equals("portednew") || MODE.equals("portedmech") || MODE.equals("portedarch") || MODE.equals("portedast") || MODE.equals("portedme") || MODE.equals("portedkotm") || MODE.equals("kotmfx") || MODE.equals("kotmall") || MODE.equals("portedshow") || MODE.equals("m3hall") || MODE.equals("m3hbrutal")) {         // the ported bosses and their arenas (PortShots): a flat world of its own
             world = "ported_test";
             flat = true;
         }
@@ -377,7 +377,7 @@ public final class AutoShot {
         }
         if (MODE.equals("portedshow")) {
             PortShots.show();
-        } else if (MODE.equals("m3hall")) {
+        } else if (MODE.equals("m3hall") || MODE.equals("m3hbrutal")) {
             M3hShots.plan();
         } else if (MODE.equals("ported") || MODE.equals("portedarenas") || MODE.equals("portednew") || MODE.equals("portedmech") || MODE.equals("portedarch") || MODE.equals("portedast") || MODE.equals("portedme") || MODE.equals("portedkotm") || MODE.equals("kotmfx") || MODE.equals("kotmall")) {
             PortShots.plan();
