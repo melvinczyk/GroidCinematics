@@ -30,6 +30,8 @@ public class KingGumborahRenderer extends EntityRenderer<KingGumborahEntity> {
       this.shadowRadius = 3.0F;
    }
 
+
+
    public ResourceLocation getTextureLocation(KingGumborahEntity var1) {
       return ModelDraw.texture(this.model.textures[0]);
    }
@@ -85,7 +87,7 @@ public class KingGumborahRenderer extends EntityRenderer<KingGumborahEntity> {
       for(int var19 : var1.beamHeads()) {
          int var20 = this.heads[var19];
          if (var20 >= 0) {
-            float[] var21 = KingGumborahEntity.MOUTH_LOCAL[var19];
+            float[] var21 = GumBeamFx.mouth(var19);
             Vector3f var22 = this.mats[var20].transformPosition(new Vector3f(var21[0], var21[1], var21[2]));
             Vector3f var23;
             if (var14 != null && var14.isAlive()) {
@@ -100,7 +102,7 @@ public class KingGumborahRenderer extends EntityRenderer<KingGumborahEntity> {
             }
 
             // GROID: gum beams take the KOTM kit's pink beam (Ben's Titans' evolved Dagonzilla beam) instead of its lightning
-            this.beam(var5, var6, var1.gum() ? (var19 == 1 ? com.groid.cinematics.added.kotm.fx.FxPalette.PINK.inner() : com.groid.cinematics.added.kotm.fx.FxPalette.PINK.outer()) : BEAM_TEX[KingGumborahEntity.beamColor(var19)], var22, var23, var15 + (float)var19 * 7.0F, var1.gum() ? var4 * 1.4F : var4);
+            GumBeamFx.beam(this, var5, var6, var1.gum() ? (var19 == 1 ? com.groid.cinematics.added.kotm.fx.FxPalette.PINK.inner() : com.groid.cinematics.added.kotm.fx.FxPalette.PINK.outer()) : BEAM_TEX[KingGumborahEntity.beamColor(var19)], var22, var23, var15 + (float)var19 * 7.0F, var4);
          }
       }
 

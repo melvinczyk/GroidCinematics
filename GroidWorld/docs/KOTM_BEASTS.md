@@ -29,7 +29,7 @@ Each beast has three or four moves no other has, built on its body and theme:
 | Beast | Signature moves |
 |---|---|
 | Grugantuar | **rail lasers** (the two rails on its back swing over its shoulders, `k_rails`, and fire twin green beams it traverses after you), **rail mortar** (rails tilted up, eight shells lobbed, `k_mortar`), boulder hurl, reactor burst (a poisoned pool round it and three shockwaves) |
-| King Gumborah | **gum beams** (its three-headed beam turned gum: pink, sticks whoever it hits, leaves gum pools), **gum bombs** (six lobbed from its three mouths, each leaving a sticky pool), **gum rain** while flying |
+| King Gumborah | **gum beams** (its three-headed beam turned gum: pink, sticks whoever it hits, leaves gum pools), **gum bombs** (six lobbed from its three mouths, each leaving a sticky pool), **gum rain** while flying; and its own (1.5.48): **eagle drop** (grabs you, climbs, lets go), **toss** (all three heads grab a mob and fling it, tumbling), **crush**, **kick laugh** |
 | Grumpzilla | sculk tendrils (a line of sculk spikes), sonic roar (walls of force and darkness), sculk pools (darkness and withering), deepslate boulder |
 | Vissiyah | sky fire (beams of fire falling round you while she rises on her wings), lava spit (pools that burn), flame walls |
 | Jet Oxuwar | rocket fists, air raid (a high leap firing down), afterburner (three dashes leaving burning ground) |

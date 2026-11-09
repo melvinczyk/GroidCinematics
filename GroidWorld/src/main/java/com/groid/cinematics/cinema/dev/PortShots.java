@@ -125,7 +125,7 @@ final class PortShots {
             {"groidcinematics:kotm_fish_nectra", "execute positioned ~ ~ ~16 run groid kotm summon fish_nectra", "fx_fish_nectra", "20", "mana_tornado,antenna_arcs,dive_chain,royal_guard"},
             {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~16 run groid kotm summon nectra", "fx_nectra", "20", "honey_tornado,antenna_arcs,dive_chain,royal_guard"},
             {"groidcinematics:kotm_lucimus", "execute positioned ~ ~ ~24 run groid kotm summon lucimus", "fx_lucimus", "20", "holy_lightning,holy_sweep,light_blink,celestial_shield,light_vortex"},
-            {"groidcinematics:kotm_king_gumborah", "execute positioned ~ ~ ~34 run groid kotm summon king_gumborah", "fx_king_gumborah", "60", "lightning_storm,gum_wall"},
+            {"groidcinematics:kotm_king_gumborah", "execute positioned ~ ~ ~34 run groid kotm summon king_gumborah", "fx_king_gumborah", "60", "lightning_storm,gum_wall,toss,crush,eagledrop,kicklaugh"},
     };
 
     private static String[][] kotmfx() {
@@ -173,8 +173,11 @@ final class PortShots {
     private static void kotmAll(String[] b) {
         AutoShot.step((mc, p) -> { AutoShot.cmd(p, "gamerule mobGriefing true"); AutoShot.cmd(p, "gamerule sendCommandFeedback false");
             AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); return true; });
-        int[] frames = {8, 18, 30, 46};
-        int[] st = {0, -1, 0};              // move index, tick in move, settle
+        // King Gumborah's own moves are long (the eagle drop climbs, swoops, grabs and drops) and refuse while another plays: filmed longer, asked till it takes them
+        boolean gum = b[0].endsWith("king_gumborah");
+        int[] frames = gum ? new int[] {10, 30, 55, 85, 120, 170} : new int[] {8, 18, 30, 46};
+        int span = gum ? 230 : 110;
+        int[] st = {0, -1, 0};              // move index, tick in move, tries
         java.util.List<String> list = new java.util.ArrayList<>();
         AutoShot.step((mc, p) -> {
             if (st[1] == -1 && list.isEmpty()) {
@@ -188,16 +191,35 @@ final class PortShots {
             String move = list.get(st[0]);
             if (st[1] == -1) {
                 AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 8");
-                AutoShot.cmd(p, "groid kotm move " + move);
+                if (gum) {
+                    if (st[2]++ % 10 != 0) return false;     // asked every half second
+                    // on the server's thread (this runs on the client's): the mod's own way to force a move, stop what it is doing and come down first;
+                    // no commander, so the grabs may take the player (they never take the one who asks)
+                    String err = p.getServer().submit(() -> {
+                        var g = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.added.kotm.gumborah.KingGumborahEntity.class, p.getBoundingBox().inflate(128)).stream().findFirst().orElse(null);
+                        if (g == null) return "gone";
+                        g.command("stop", null);
+                        if (g.isFlying()) g.command("land", null);
+                        return g.command(move, null);
+                    }).join();
+                    if (err != null && st[2] < 400) {        // busy or still flying: again, for 20 s at most
+                        if (st[2] == 1) log("move " + b[2] + " " + move + " waits: " + err);
+                        return false;
+                    }
+                    st[2] = 0;
+                    log("move " + b[2] + " " + move + (err == null ? "" : " refused: " + err));
+                } else {
+                    AutoShot.cmd(p, "groid kotm move " + move);
+                    log("move " + b[2] + " " + move);
+                }
                 mc.gui.getChat().clearMessages(false);
-                log("move " + b[2] + " " + move);
                 st[1] = 0;
                 return false;
             }
             st[1]++;
             for (int i = 0; i < frames.length; i++)
                 if (st[1] == frames[i]) AutoShot.grab(mc, "kall_" + b[2] + "_" + move + "_" + (i + 1) + ".png");
-            if (st[1] >= 110) {
+            if (st[1] >= span) {
                 AutoShot.cmd(p, "effect give @s instant_health 1 10 true");
                 hp(p, b[0], move);
                 AutoShot.cmd(p, "execute as @e[type=" + b[0] + "] run tp @s 0.5 -60 " + (-14.5 + Double.parseDouble(b[1].replaceAll(".*~ ~ ~(\\d+).*", "$1"))) + " 180 0");
@@ -206,6 +228,25 @@ final class PortShots {
             }
             return false;
         });
+        if (gum) {                          // then a minute of it fighting on its own: the log names what it picks ([gumtest])
+            int[] t = {0};
+            AutoShot.step((mc, p) -> {
+                if (t[0] == 0) {
+                    log("kotmall " + b[2] + " free fight");
+                    AutoShot.cmd(p, "gamemode survival");          // a creative player is nobody's target
+                    AutoShot.cmd(p, "effect give @s resistance infinite 255 true");
+                    AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 8");
+                }
+                if (t[0] % 40 == 0) AutoShot.cmd(p, "effect give @s instant_health 1 10 true");
+                if (t[0] % 100 == 0) {
+                    int at = t[0];
+                    p.getServer().execute(() -> p.serverLevel().getEntitiesOfClass(com.groid.cinematics.added.kotm.gumborah.KingGumborahEntity.class, p.getBoundingBox().inflate(128)).stream().findFirst()
+                            .ifPresent(g -> log(String.format("free %d: target=%s flying=%s dist=%.1f action=%d", at, g.getTarget() == null ? "none" : g.getTarget().getType().toShortString(), g.isFlying(), g.distanceTo(p), g.action()))));
+                }
+                if (t[0] % 300 == 150) AutoShot.grab(mc, "kall_" + b[2] + "_free_" + (t[0] / 300 + 1) + ".png");
+                return ++t[0] >= 1200;
+            });
+        }
         AutoShot.step((mc, p) -> { AutoShot.cmd(p, "kill @e[type=" + b[0] + "]"); AutoShot.cmd(p, "kill @e[type=!player]"); return true; });
         AutoShot.wait(20);
     }

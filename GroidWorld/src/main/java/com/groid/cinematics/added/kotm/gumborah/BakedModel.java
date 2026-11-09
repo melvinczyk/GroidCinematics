@@ -1,7 +1,7 @@
 package com.groid.cinematics.added.kotm.gumborah;
 
-import java.util.Iterator;
 import com.google.gson.JsonElement;
+import java.util.Iterator;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -317,9 +317,6 @@ public final class BakedModel {
       public float[][] rot;
       public float[][] pos;
       public float[][] scale;
-
-      public Anim() {
-      }
    }
 
    public static final class Bone {
@@ -330,9 +327,6 @@ public final class BakedModel {
       public boolean visible;
       public int[] quadTex;
       public float[] quadData;
-
-      public Bone() {
-      }
    }
 
    public static final class Layer {

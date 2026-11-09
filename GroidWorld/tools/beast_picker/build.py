@@ -34,7 +34,7 @@ SOURCES = [
      {'net.saksolm.monsterexpansion.entity.client.%sModel': ['Arborix', 'Ignathos', 'Kobeko', 'Leivekilth', 'Rakoth', 'Rhyza', 'Skrythe']}),
     ('infinity', 'infinity-2.7.3+1.20.1-forge.jar', 'Infinity', 'infinity',
      {'net.codexarchonic.infinity.entity.client.%sModel': ['Ant', 'Bishop']}),
-    ('gumborah', 'king_gumborah-1.5.24.jar', 'King Gumborah', 'king_gumborah', 'texonly'),
+    ('gumborah', 'king_gumborah-1.5.48.jar', 'King Gumborah', 'king_gumborah', 'texonly'),
 ]
 
 # geo basename -> texture basename (without .png) where the name does not match

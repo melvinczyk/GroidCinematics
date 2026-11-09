@@ -1,8 +1,8 @@
-730	
+731	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-726	 
+728	 
 18	  
 4	   
 1	    
@@ -428,6 +428,7 @@
 1	 fragments 
 1	 frames)
 1	 frames: keyboard, click or breath)
+1	 free fight
 1	 free slot
 1	 free. A chest of yours is close (
 2	 from 
@@ -663,6 +664,7 @@
 1	 reactions 
 1	 recipe: 
 1	 recipes, like: 
+1	 refused: 
 1	 remain 
 1	 remaining 
 1	 removed
@@ -770,6 +772,7 @@
 1	 variant 
 1	 via 
 1	 voice
+1	 waits: 
 1	 walking
 1	 water above 
 1	 wet
@@ -1043,7 +1046,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-61	)
+63	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1289,6 +1292,8 @@
 2	.5 {NoAI:1b,Invulnerable:1b}
 1	.5 {NoAI:1b}
 3	.5 {Rotation:[0f,0f]}
+1	.YellTime
+1	.ZillaYell
 1	.additions_slot
 4	.animation.json
 1	.applies_to
@@ -1313,7 +1318,7 @@
 1	.part
 4	.passive
 1	.pdb
-153	.png
+154	.png
 1	.primary
 1	.rise
 2	.sub
@@ -2406,6 +2411,7 @@
 1	D door use: 
 1	D door: none found in this piece
 1	DATA_
+1	DATA_MOB_FLAGS_ID
 1	DATA_STAGE
 1	DEATH_COUNTDOWN only. Deaths granted per player counted at the
 1	DEATH_COUNTDOWN only. Minimum total budget, whatever the player count
@@ -2414,7 +2420,7 @@
 1	DISTORTION_PARTICLE
 1	DON'T YOU DARE, 
 2	DORMANT
-2	Dagonzilla
+3	Dagonzilla
 1	Dagonzilla's natural rising (only after a Tremorzilla has fallen and woken it): only around players at least this many blocks from the Overworld's spawn, in the deep ocean.
 3	Damage
 1	Damage audit: live attack damage against the datapack and Auto Leveling, and what our moves do with it.
@@ -2880,6 +2886,7 @@
 1	GRAVE/HOME
 1	GREEDY
 4	GRIEF
+1	Galactic
 1	Gamma
 1	Gapples? Fine, but not near him. He takes the gold right back.
 1	Gear up. I'll help from behind, being useless.
@@ -3254,6 +3261,10 @@
 1	GroidWispVoiceDebug
 1	Guardian
 1	Guardian 
+2	GumEagleDrop
+1	GumEagleDropT
+1	GumEagleDropYaw
+3	GumKnock
 5	H
 1	H#L-
 1	HALO
@@ -3957,7 +3968,8 @@
 5	Kills
 2	Kind
 1	King Gumborah 
-1	King Gumborah crashes down, unconscious.
+1	King Gumborah crashes down, unconscious! Bind all three heads with Totems of Control before he wakes.
+1	King Gumborah is badly hurt and flies off to recover!
 1	King Gumborah is badly hurt and tries to flee into the dark - bring him down!
 1	King Gumborah stirs...
 1	Kneel — Crownless Edict
@@ -4137,6 +4149,7 @@
 9	MODEA06GL
 7	MODEA06HIT
 42	MODEJUMPNUM
+1	MOUTH_LOCAL
 1	MUSIC category is also stopped; boss music is unaffected because it
 1	Made it. I'm all tingly.
 1	Major bargain\\n
@@ -7178,6 +7191,7 @@
 1	_epic
 1	_fight.png
 1	_focus
+1	_free_
 3	_front.png
 1	_g
 1	_glow
@@ -7522,7 +7536,7 @@
 1	alpha_3_back.png
 1	alpha_beam
 1	alpha_leave_
-2	alpha_roar
+3	alpha_roar
 1	alpha_yeti
 1	alr
 3	alright
@@ -8004,7 +8018,7 @@
 1	asterion_sheathe_axe
 1	asterion_sheathe_swords
 1	asterion_smoke_belch
-24	at
+25	at
 2	at %.2f %.2f %.2f yaw %.1f
 1	at 10 hits; this is about 3x that.
 1	at 6 hits; this is about 3x that, since a Minecraft boss is hit more
@@ -8404,7 +8418,7 @@
 1	be silent
 1	beacon
 1	bead
-14	beam
+16	beam
 1	beam (TremorAttacks)
 4	beamEnd
 1	beamSearchBeamSize
@@ -8414,15 +8428,15 @@
 5	beam_
 1	beam_all
 1	beam_burst
-6	beam_charge
-4	beam_end
+4	beam_charge
+2	beam_end
 4	beam_fire
-4	beam_hum
+2	beam_hum
 2	beam_left
 1	beam_middle
-4	beam_ready
+2	beam_ready
 2	beam_right
-3	beam_throw
+5	beam_throw
 1	beams
 9	bearer
 15	beast
@@ -8543,7 +8557,7 @@
 1	birch_sapling
 4	bit
 2	bitch
-30	bite
+33	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,shove,burst,stars
 1	biteDamage
@@ -8551,7 +8565,11 @@
 1	bite_middle
 3	bite_move
 4	bite_right
-4	bite_windup
+5	bite_windup
+1	bites
+1	bites with his left head
+1	bites with his middle head
+1	bites with his right head
 10	black
 1	black_hole
 1	black_star_cascade
@@ -8978,6 +8996,7 @@
 1	campMaxStrength
 1	campPatrolSeconds
 1	campSpacing
+1	campfire_cosy_smoke
 2	camps
 16	can
 1	can i craft
@@ -8999,11 +9018,17 @@
 1	can you take a picture
 4	can't bite right now
 1	can't dance in the air
+1	can't do that while being ridden
+1	can't do the Eagle Drop while being ridden
 5	can't fire right now
+1	can't grab another King Gumborah
+1	can't grab that mob
 1	can't kick right now
+1	can't kick while flying
 9	can't roar right now
 1	can't sell
 1	can't sit while flying
+1	can't toss while flying
 1	canActivateWeaponAbility
 6	cancel
 1	cancel my timers
@@ -9206,7 +9231,7 @@
 1	chatting with you
 2	chatty
 1	cheats
-1	check
+2	check
 1	check me
 1	check on me
 1	check out my new base
@@ -9423,7 +9448,7 @@
 1	close by
 1	closed, it stays closed while still on the pedestal
 2	closest
-6	cloud
+7	cloud
 1	cloud_golem
 2	clown
 7	cls
@@ -9452,7 +9477,12 @@
 1	colossus
 3	colour
 6	column
+1	com.
 1	com.httpedro.attributesetter.AttributeSetterAPI
+1	com.spacedagonzilla
+1	com.spacedagonzilla.
+2	com.spacedagonzilla.crawl
+1	com.spacedagonzilla.crawl.FlyRoam
 1	comat
 1	comb
 3	combat
@@ -9575,6 +9605,8 @@
 12	could
 1	could not copy Groid Tags.zip: 
 1	could not write roster stub 
+1	couldn't crush (
+1	couldn't toss (
 1	couldnt
 1	couldnt do (?:this|it) without you
 1	council
@@ -9641,7 +9673,7 @@
 1	crownwheel_pursuit
 1	cruel
 1	crumble
-1	crush
+6	crush
 1	crushing_leap
 2	crying
 2	crystal
@@ -9862,7 +9894,7 @@
 1	da
 1	dagger
 3	dagger2
-3	dagon
+4	dagon
 2	dagon_
 1	dagon_down.png
 1	dagon_eyes_only
@@ -9910,6 +9942,7 @@
 1	danc
 11	dance
 1	dance for me
+1	dances
 2	dandelion
 1	dang
 4	danger
@@ -10502,6 +10535,10 @@
 1	e83c1f50-2a9d-4b76-8d04-71f6c5b2a9e3
 1	e:
 3	each
+1	eagle_hold
+1	eagle_reach
+1	eagle_release
+3	eagledrop
 17	earth
 1	earthshatter
 2	easing
@@ -10570,7 +10607,7 @@
 1	effect give @e[tag=abs_20] minecraft:absorption 60 4 true
 1	effect give @e[tag=abs_4] minecraft:absorption 60 0 true
 3	effect give @s fire_resistance infinite 0 true
-2	effect give @s instant_health 1 10 true
+3	effect give @s instant_health 1 10 true
 1	effect give @s levitation infinite 255 true
 3	effect give @s minecraft:absorption 100000 4 true
 16	effect give @s minecraft:fire_resistance 100000 0 true
@@ -10605,7 +10642,7 @@
 3	effect give @s minecraft:water_breathing 100000 0 true
 4	effect give @s regeneration infinite 255 true
 1	effect give @s resistance 30 4 true
-4	effect give @s resistance infinite 255 true
+5	effect give @s resistance infinite 255 true
 2	effect give @s saturation infinite 255 true
 1	effectQuality
 1	effect_amp
@@ -10757,12 +10794,12 @@
 2	entity.dragon.roar
 1	entity.dragon.tailswipe
 2	entity.dragon.wing
-56	entity.dragon_fireball.explode
+57	entity.dragon_fireball.explode
 6	entity.ender_dragon.death
 8	entity.evoker_fangs.attack
 4	entity.firework_rocket.shoot
 3	entity.generic.death
-13	entity.generic.explode
+14	entity.generic.explode
 3	entity.generic.hurt
 1	entity.groidcinematics.
 2	entity.groidcinematics.abyssal_corrupter
@@ -11021,8 +11058,9 @@
 1	explain {k}
 1	explain {k} to me
 2	explodingCooldown
-6	explosion
+7	explosion
 3	explosion.player
+1	explosion_emitter
 1	explosions
 3	exported
 1	extendBossTrackingRange
@@ -11276,6 +11314,10 @@
 1	fireballSpeed
 1	fireball_barrage
 3	firefly
+1	fires all three gravity beams
+1	fires the blue gravity beam (grab and throw)
+1	fires the purple gravity beam (grab, throw and burn)
+1	fires the red gravity beam
 1	firestorm
 7	firework
 3	fireworks
@@ -11424,6 +11466,7 @@
 1	freaking
 1	freaking out
 3	free
+1	free %d: target=%s flying=%s dist=%.1f action=%d
 1	free slots
 3	free_dead
 2	free_flight
@@ -11542,7 +11585,7 @@
 1	game
 71	gamemode creative
 25	gamemode spectator
-78	gamemode survival
+79	gamemode survival
 2	gamerule announceAdvancements false
 83	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
@@ -11596,7 +11639,7 @@
 4	generic.
 4	generic.armor
 2	generic.armor_toughness
-10	generic.attack_damage
+12	generic.attack_damage
 1	generic.attack_knockback
 1	generic.attack_speed
 1	generic.follow_range
@@ -11707,7 +11750,7 @@
 1	gg
 1	gg nice pog poggers clutch yay woo sheesh lets
 1	ghast ghasts blaze blazes piglin piglins
-1	ghost
+2	ghost
 1	ghostie
 1	ghostly_soul_red
 1	giant
@@ -11803,6 +11846,7 @@
 1	goated
 2	god
 1	god bless
+1	goes to sleep
 1	goin
 2	going
 1	going to die
@@ -11818,7 +11862,7 @@
 1	golden_sword
 2	golem
 2	golems2
-3	gone
+4	gone
 1	goneSeconds
 3	gonna
 8	good
@@ -11875,6 +11919,7 @@
 1	grabbin
 2	grabbing
 1	grabs
+1	grabs a mob with all three heads and tosses it
 1	graceful
 1	grad
 1	grade
@@ -11914,6 +11959,7 @@
 1	grey
 1	grief
 1	grieving
+1	grim
 4	grimoray
 3	grimorayType
 2	grimoray_spell
@@ -12250,7 +12296,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-300	groidcinematics
+301	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -12663,6 +12709,10 @@
 1	harsher run without changing the per-player figure.
 6	has
 1	has no move 
+1	has no one to grab
+1	has nobody to crush
+1	has nobody to toss
+1	has to land first
 2	hasChargedArchaics
 4	hasLaunched
 1	hasnt
@@ -12717,7 +12767,7 @@
 36	head_stagger
 3	head_swipe
 1	heading out
-1	heads
+2	heads
 1	headspin
 1	headsup
 15	heal
@@ -13490,17 +13540,23 @@
 1	is already asleep
 1	is already awake
 1	is already flying
-1	is dead
+1	is already performing the Eagle Drop
+2	is asleep
+2	is busy
+3	is busy with an Eagle Drop
+5	is dead
 1	is flying (land it first)
-1	is in the middle of another move
+3	is in the middle of another move
 1	is it going to rain
 1	is it night
 2	is it safe
+5	is knocked out
 1	is my inventory full
 1	is my pack full
 1	is the setting to reach for if it distracts.
 2	is there
 1	is there a creeper near me
+1	is too far away to crush that
 1	is {k} bad
 1	is {k} dangerous
 1	is {k} evil
@@ -13641,6 +13697,7 @@
 1	jet_slam
 1	jetpack_thrust
 5	jig
+1	jira
 1	jock
 2	joke
 1	journal
@@ -13707,7 +13764,7 @@
 1	kaizo_knight_beam
 1	kaizo_roaring_knife
 1	kaizo_slash
-1	kall_
+2	kall_
 1	kamehameha
 2	kamehameha_beam
 2	kamehameha_orb
@@ -13750,7 +13807,10 @@
 1	kick,flurry,launch,punch,battle_cry
 1	kick_end
 1	kick_late
-3	kick_roar
+4	kick_roar
+3	kicklaugh
+1	kicks
+1	kicks, then lets out his laughing roar
 4	kill
 3	kill 
 2	kill @e[name=\\"Herald of Helvar\\"]
@@ -13837,10 +13897,11 @@
 1	kingStir
 1	kingStirMinutes
 2	kingStirs
-3	king_gumborah
+4	king_gumborah
 2	kingdom
 3	kinghog
 1	kinghog_e
+1	kiryu
 1	kit
 3	kk
 11	kneel
@@ -13909,7 +13970,7 @@
 1	kotm_vissiyah_phase_three
 1	kotm_vissiyah_phase_two
 5	kotmall
-1	kotmall 
+2	kotmall 
 5	kotmfx
 1	kraken
 1	ks
@@ -13949,16 +14010,16 @@
 2	lamenter
 1	lamenter_tear
 8	lance
-16	land
+18	land
 1	landed
 1	landing
-1	lands
+2	lands
 2	lanes
 1	language
 15	lantern
 1	lap
 1	large
-1	large_smoke
+2	large_smoke
 1	lark
 17	laser
 1	laserDamage
@@ -13976,6 +14037,7 @@
 9	last
 1	last death
 1	last nest broken; {} standing before the crumble
+1	lastHurtTick
 4	lastRollDay
 2	last_of_deepslate
 1	lastofdeepslatemodel
@@ -13993,7 +14055,7 @@
 1	laters
 1	latter
 1	lattice
-5	laugh_roar
+6	laugh_roar
 1	laughroar
 7	launch
 12	lava
@@ -14078,7 +14140,7 @@
 91	left_headthings
 8	left_item
 1	left_jaw
-344	left_knee
+345	left_knee
 387	left_leg
 1	left_lower_feet_r1
 1	left_lower_feet_r2
@@ -14215,6 +14277,8 @@
 1	lets go letsgo
 1	lets go+
 1	lets gooo
+1	lets out his alpha roar
+1	lets out his laughing roar
 1	letter
 1	lever after effectQuality.
 12	leviathan
@@ -14272,7 +14336,7 @@
 1	lightning_smash_teleport_out
 1	lightning_spear
 1	lightning_storm
-1	lightning_storm,gum_wall
+1	lightning_storm,gum_wall,toss,crush,eagledrop,kicklaugh
 1	lightning_strike
 3	lightning_sword
 3	lightning_sword2
@@ -14725,6 +14789,7 @@
 3	mate
 2	material
 1	math
+1	mats
 2	maul
 9	max
 1	maxBeamTime
@@ -14809,6 +14874,7 @@
 1	mech_rocket
 2	mech_walk
 1	mech_wave
+1	mecha
 1	mechbehemoth
 1	mechfight_
 1	mechmonstrosity
@@ -14878,7 +14944,7 @@
 1	min_health must not be above max_health
 2	mind
 5	mine
-40	minecraft
+41	minecraft
 3	minecraft:
 9	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
@@ -15258,7 +15324,7 @@
 1	mountain
 5	mouth
 18	move
-3	move 
+5	move 
 1	move.forwards
 3	movehornattack
 31	movement
@@ -15480,6 +15546,7 @@
 3	nemesis
 1	nemesis.pact.
 1	net.irisshaders.iris.api.v0.IrisApi
+2	net.mcreator.benstitans.crawl
 1	net.mcreator.roaring.client.boss.RoaringKnightBossBar
 1	net.mcreator.roaring.procedures.BulletOnEntityTickUpdateProcedure
 1	net.mcreator.roaring.procedures.DarkCrystalOnEntityTickUpdateProcedure
@@ -15687,7 +15754,7 @@
 1	nobody likes me
 2	nobody likes you
 1	nocine
-17	none
+18	none
 1	none loaded
 1	nonesuch
 1	noo
@@ -16114,6 +16181,7 @@
 7	parent
 2	park
 1	parryTicks
+1	part
 2	participants
 1	particleQuality
 1	particle_refraction
@@ -16157,6 +16225,7 @@
 1	per_curse
 10	percent
 1	perform
+1	performs the Eagle Drop
 1	peril
 2	permanent
 1	permanenteffects.txt
@@ -16955,7 +17024,7 @@
 91	right_headthings
 43	right_item
 1	right_jaw
-344	right_knee
+345	right_knee
 386	right_leg
 1	right_lower_feet_r1
 1	right_lower_feet_r2
@@ -17111,6 +17180,14 @@
 1	roaringkaizo
 1	roaringlook
 1	roaringrepeat
+1	roars while firing beams
+1	roars while his left head bites
+1	roars while his middle head bites
+1	roars while his right head bites
+1	roars while one head bites
+1	roars with his middle head while the side heads fire
+1	roars with his side heads while the middle head fires
+1	roars, soars up and crashes down on a mob
 2	rock_throw
 5	rocket
 1	rocket_fists
@@ -17605,6 +17682,7 @@
 1	sista
 4	sit
 2	sites
+1	sits down / gets up
 5	six
 3	sixty
 5	size
@@ -18097,7 +18175,7 @@
 1	starfall_chain
 4	stars
 2	starshardBurstDone
-14	start
+15	start
 1	start 
 1	start collecting
 1	start grabbing
@@ -18177,7 +18255,7 @@
 1	stoned
 1	stoop
 1	stoopid
-13	stop
+14	stop
 1	stop appearing
 1	stop auto
 1	stop bothering me
@@ -18222,6 +18300,7 @@
 3	stop_flying
 1	stopp
 7	stoppedLocking
+1	stops
 6	storage
 1	storages
 3	store
@@ -18535,6 +18614,7 @@
 1	take out
 1	taken_mult
 4	takeoff
+1	takes to the sky
 1	taking the goal sends the hunter to the noise (mode 
 2	talk
 1	talk later
@@ -19246,7 +19326,7 @@
 1	torso_r7
 1	torso_r8
 1	torso_r9
-4	toss
+9	toss
 1	toss me
 1	tosss
 2	total
@@ -19318,7 +19398,7 @@
 1	tp @s 0.5 -60 -14.5 0 0
 3	tp @s 0.5 -60 -14.5 0 10
 2	tp @s 0.5 -60 -14.5 0 5
-1	tp @s 0.5 -60 -14.5 0 8
+2	tp @s 0.5 -60 -14.5 0 8
 1	tp @s 0.5 -60 -4.5 0 8
 1	tp @s 0.5 -60 -6.5 0 5
 1	tp @s 0.5 -60 -8.5 0 -12
@@ -19938,6 +20018,7 @@
 2	wake_tides
 3	wake_up
 1	wakes
+1	wakes up
 30	walk
 1	walk1
 2	walk2
@@ -20348,7 +20429,7 @@
 1	wing2
 1	wing_buffet
 1	wing_crescents
-9	wing_flap
+12	wing_flap
 2	wing_gale
 4	wing_gust
 1	wing_left2
@@ -21002,6 +21083,7 @@
 2	zamtriosroar
 1	zamtrioswildassault
 4	zealot
+1	zilla
 1	zip it
 20	zombie
 1	zombie zombies skeleton skeletons spider spiders

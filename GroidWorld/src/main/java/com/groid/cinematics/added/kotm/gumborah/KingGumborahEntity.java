@@ -1,5 +1,7 @@
 package com.groid.cinematics.added.kotm.gumborah;
 
+import net.minecraft.world.entity.ExperienceOrb;
+import java.util.Iterator;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
@@ -32,8 +34,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
-import java.util.Iterator;
-import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,10 +61,6 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-/**
- * GROID: King Gumborah by Slavien (design, model, art), ported nearly whole: its own AI, baked model, renderer and particles. Hostile to players. Not ported: taming and riding, the Totem of Control
- * (the knockout at low health stays, with nothing to bind), the altar and its items and blocks, the spawn egg, the victory roar over other mods' kaiju, the damage rules against named rival kaiju.
- */
 public class KingGumborahEntity extends Monster {
    public static final int ACT_NONE = 0;
    public static final int ACT_ROAR = 1;
@@ -85,7 +81,7 @@ public class KingGumborahEntity extends Monster {
    public static final int ACT_ROAR_BITE_M = 16;
    public static final int ROAR_BEAM_OFF = 24;
    public static final int[] ROAR_BITES = new int[]{30, 62};
-   public static final String[] ACT_ANIM = new String[]{null, "alpha_roar", "attack 1", "attack 2", "attack 3", "ability_1", "ability_2", "ability_3", "ability_4", "ascend", "land", "dance", "roar_beam_sides", "roar_beam_mid", "roar_bite_l", "roar_bite_r", "roar_bite_m", "kick", "laugh_roar"};
+   public static final String[] ACT_ANIM = GumToss.acts(new String[]{null, "alpha_roar", "attack 1", "attack 2", "attack 3", "ability_1", "ability_2", "ability_3", "ability_4", "ascend", "land", "dance", "roar_beam_sides", "roar_beam_mid", "roar_bite_l", "roar_bite_r", "roar_bite_m", "kick", "laugh_roar"});
    public static final int ACT_LAUGH_ROAR = 18;
    public static final int LAUGH_LOOK = 70;
    public static final int LAUGH_ALL_ROAR = 93;
@@ -112,6 +108,8 @@ public class KingGumborahEntity extends Monster {
    /** GROID: 1 while its beams are gum (pink, sticking, leaving pools), drawn so by its renderer. */
    private static final EntityDataAccessor<Integer> GUM = SynchedEntityData.defineId(KingGumborahEntity.class, EntityDataSerializers.INT);
    private int gumBeamReady, gumBombReady, gumRainReady, stormReady, gumWallReady;
+   /** GROID: when each of 1.5.48's grabs is next allowed (eagle drop, toss, crush). */
+   private int eagleReady = 200, tossReady = 120, crushReady = 160;
 
    /** GROID: its storm: lightning from the sky onto and round the target, each bolt leaping on to the next foe (the KOTM kit's arcs, its own colours). */
    private void lightningStorm(LivingEntity t) {
@@ -149,7 +147,7 @@ public class KingGumborahEntity extends Monster {
    public float walkWeightO;
    public float sitWeight;
    public float sitWeightO;
-   private boolean awake;
+   boolean awake;
    private boolean hadTarget;
    private LivingEntity lastTarget;
    private LivingEntity roarFocus;
@@ -163,7 +161,7 @@ public class KingGumborahEntity extends Monster {
    public static final int KO_TICKS = 2400;
    private int escapeStart = -1;
    private int escapeCooldownUntil;
-   private int knockout;
+   int knockout;
    private int boundHeads;
    private boolean koFalling;
    private boolean guardLethal;
@@ -171,17 +169,17 @@ public class KingGumborahEntity extends Monster {
    public static final float MODEL_SCALE = 0.075F;
    public static final double SIZE = 1.6D;
    private int gcdUntil;
-   private int speedLockUntil;
+   int speedLockUntil;
    private final int[] cooldownUntil = new int[18];
-   private final List<int[]> scheduledTicks = new ArrayList();
-   private final List<Runnable> scheduledJobs = new ArrayList();
+   final List<int[]> scheduledTicks = new ArrayList();
+   final List<Runnable> scheduledJobs = new ArrayList();
    private ServerBossEvent bossBar;
    private float energy = 100.0F;
-   private int flightUntil;
-   private boolean landing;
+   int flightUntil;
+   boolean landing;
    private float orbitAngle;
    private int idleTicks;
-   private boolean deepSleep;
+   boolean deepSleep;
    private boolean sleepAfterLanding;
    private int nextFlightAt = 600;
    private Matrix4f[] poseCache;
@@ -244,6 +242,31 @@ public class KingGumborahEntity extends Monster {
     * GROID: the gum moves, tried before its own: gum beams (its three-headed beam, but gum), gum bombs from each mouth, and gum rained down while it
     * flies. Returns true when one began.
     */
+   /**
+    * GROID: 1.5.48's grabs, which it only does at a tamer's word there (GumCommands): here it picks them itself, each on its own clock. The eagle drop
+    * (swoops on the target from up to 48 blocks, climbs, lets go), the crush (leaps onto it from up to 40) and the toss (all three heads grab it and
+    * fling it, within 20). It fights from 20-35 blocks with its beams, so the toss comes when you close in. Returns true when one began.
+    */
+   private boolean tryGrab(LivingEntity t, double dist) {
+      if (this.isFlying() || t.isPassenger() || !t.onGround()) return false;
+      if (dist < 48.0D && this.tickCount >= this.eagleReady && this.random.nextFloat() < 0.2F) {
+         boolean ok = GumKick.dispatch(this, null, "eagledrop") == null;
+         this.eagleReady = this.tickCount + (ok ? 600 + this.random.nextInt(300) : 60);   // refused (its own busy rules): soon again
+         if (ok) return true;
+      }
+      if (dist < 20.0D && this.inFront(t, 60.0F) && this.tickCount >= this.tossReady && this.random.nextFloat() < 0.25F) {
+         boolean ok = GumKick.dispatch(this, null, "toss") == null;
+         this.tossReady = this.tickCount + (ok ? 400 + this.random.nextInt(200) : 60);
+         if (ok) return true;
+      }
+      if (dist < 40.0D && this.tickCount >= this.crushReady && this.random.nextFloat() < 0.2F) {
+         boolean ok = GumKick.dispatch(this, null, "crush") == null;
+         this.crushReady = this.tickCount + (ok ? 500 + this.random.nextInt(250) : 60);
+         if (ok) return true;
+      }
+      return false;
+   }
+
    private boolean tryGum(LivingEntity t, double dist, boolean sees) {
       if (this.isFlying()) {
          if (this.tickCount >= this.gumRainReady && dist < 30.0D && this.random.nextFloat() < 0.04F) {
@@ -296,7 +319,7 @@ public class KingGumborahEntity extends Monster {
       return this.entityData.get(FLYING) != 0;
    }
 
-   private void setFlying(boolean var1) {
+   void setFlying(boolean var1) {
       this.entityData.set(FLYING, var1 ? 1 : 0);
       this.setNoGravity(var1);
    }
@@ -324,10 +347,11 @@ public class KingGumborahEntity extends Monster {
    }
 
    public float actionTime(float var1) {
+      this.checkSerial();
       return (float)(this.tickCount - this.actionStart) + var1;
    }
 
-   private void startAction(int var1) {
+   void startAction(int var1) {
       this.entityData.set(ACTION, var1);
       this.entityData.set(ACTION_SERIAL, this.entityData.get(ACTION_SERIAL) + 1);
       this.checkSerial();
@@ -399,7 +423,7 @@ public class KingGumborahEntity extends Monster {
             var6.add(new BakedModel.Layer(var15, Math.min((float)this.deathTime + var2, (float)var15.ticks), 1.0F, false));
          }
 
-         return (BakedModel.Layer[])var6.toArray(new BakedModel.Layer[0]);
+         return EagleDrop.layers((BakedModel.Layer[])var6.toArray(new BakedModel.Layer[0]), this, var1, var2);
       } else {
          if (var9) {
             BakedModel.Anim var10 = var1.anim("fly");
@@ -432,7 +456,7 @@ public class KingGumborahEntity extends Monster {
             var6.add(new BakedModel.Layer(var19, Math.max(0.0F, var14), Mth.clamp(var16, 0.0F, 1.0F), false));
          }
 
-         return (BakedModel.Layer[])var6.toArray(new BakedModel.Layer[0]);
+         return EagleDrop.layers((BakedModel.Layer[])var6.toArray(new BakedModel.Layer[0]), this, var1, var2);
       }
    }
 
@@ -469,7 +493,7 @@ public class KingGumborahEntity extends Monster {
       }
    }
 
-   private Vec3 boneWorld(Matrix4f[] var1, String var2) {
+   Vec3 boneWorld(Matrix4f[] var1, String var2) {
       BakedModel var3 = model();
       int var4 = var3.bone(var2);
       return var4 < 0 ? this.position() : this.modelToWorld(var3.pivotOf(var1, var4), this.getYRot());
@@ -551,18 +575,18 @@ public class KingGumborahEntity extends Monster {
          this.entityData.set(BEAM_TARGET, var2 != null && var2.isAlive() ? var2.getId() : -1);
          this.roarStart(var4);
          byte var5 = 24;
-         this.at(var5 + 4, () -> this.play("beam_charge", 5.0F));
-         this.at(var5 + 10, () -> this.play("beam_ready", 6.0F));
-         this.at(var5 + 16, () -> this.play("beam_fire", 8.0F));
+         this.at(var5 + 4, () -> {
+         });
+         this.at(var5 + 10, () -> {
+         });
+         this.at(var5 + 14, () -> GumBeamSound.fire(this, "beam_fire", 8.0F));
 
          for(int var6 = var5 + 22; var6 < var5 + 50; var6 += 8) {
-            this.at(var6, () -> this.play("beam_hum", 6.0F));
+            this.at(var6, () -> {
+            });
          }
 
-         this.at(var5 + (var1 ? 50 : 44), () -> {
-            this.play("beam_end", 6.0F);
-            this.entityData.set(BEAM_TARGET, -1);
-         });
+         this.at(var5 + (var1 ? 50 : 44), () -> this.entityData.set(BEAM_TARGET, -1));
          return true;
       } else {
          return false;
@@ -586,13 +610,13 @@ public class KingGumborahEntity extends Monster {
    }
 
    private void biteHit(int var1) {
-      Matrix4f[] var2 = this.serverPose();
-      Vec3 var3 = this.mouthWorld(var2, var1);
+      Matrix4f[] pose = this.serverPose();
+      Vec3 mouth = this.mouthWorld(pose, var1);
       this.play("bite", 4.0F);
       float var4 = (float)this.getAttributeValue(attr("generic.attack_damage"));
 
-      for(Object var6 : this.level().getEntitiesOfClass(LivingEntity.class, (new AABB(var3, var3)).inflate(6.0D))) {
-         if (var6 != this && ((LivingEntity)var6).isAlive() && !untouchable((Entity)var6) && !(var6 instanceof KingGumborahEntity) && ((LivingEntity)var6).position().add(0.0D, (double)((LivingEntity)var6).getBbHeight() * 0.5D, 0.0D).distanceTo(var3) <= 6.0D + (double)((LivingEntity)var6).getBbWidth() * 0.5D) {
+      for(Object var6 : this.level().getEntitiesOfClass(LivingEntity.class, (new AABB(mouth, mouth)).inflate(6.0D))) {
+         if (var6 != this && ((LivingEntity)var6).isAlive() && !untouchable((Entity)var6) && !(var6 instanceof KingGumborahEntity) && ((LivingEntity)var6).position().add(0.0D, (double)((LivingEntity)var6).getBbHeight() * 0.5D, 0.0D).distanceTo(mouth) <= 6.0D + (double)((LivingEntity)var6).getBbWidth() * 0.5D) {
             ((LivingEntity)var6).invulnerableTime = 0;
             if (((LivingEntity)var6).hurt(this.damageSources().mobAttack(this), var4)) {
                Vec3 var7 = ((LivingEntity)var6).position().subtract(this.position());
@@ -620,7 +644,7 @@ public class KingGumborahEntity extends Monster {
          }
       });
       this.goalSelector.addGoal(1, new KingGumborahEntity.ChaseGoal());
-      this.goalSelector.addGoal(6, new KingGumborahEntity.WanderGoal());
+      this.goalSelector.addGoal(6, new GumWanderGoal(this));
    }
 
    static void reportOnce(String var0, Throwable var1) {
@@ -654,6 +678,7 @@ public class KingGumborahEntity extends Monster {
 
       this.checkSerial();
       super.tick();
+      GumToss.tick(this);
       if (this.level().isClientSide) {
          try {
             this.clientTick();
@@ -721,6 +746,7 @@ public class KingGumborahEntity extends Monster {
    }
 
    private void serverTick() {
+      EagleDrop.tick(this);
       ServerLevel var1 = (ServerLevel)this.level();
 
       for(int var2 = 0; var2 < this.scheduledTicks.size(); ++var2) {
@@ -868,7 +894,7 @@ public class KingGumborahEntity extends Monster {
          }
 
          this.idleTicks = 0;
-         if (!this.isFlying() && this.action() != 9 && !this.busy()) {
+         if (!this.isFlying() && this.action() != 9 && !GumFlee.clearForTakeoff(this)) {
             this.takeOff();
          }
 
@@ -904,7 +930,7 @@ public class KingGumborahEntity extends Monster {
       this.awake = true;
       this.landing = false;
       this.play("hurt", 8.0F);
-      this.tell(48.0D, "King Gumborah is badly hurt and tries to flee into the dark - bring him down!");
+      this.tell(48.0D, GumFlee.message(this, "King Gumborah is badly hurt and tries to flee into the dark - bring him down!"));
    }
 
    private void escapeFlight(ServerLevel var1) {
@@ -931,13 +957,13 @@ public class KingGumborahEntity extends Monster {
          var4 /= var6;
          int var19 = 0;
 
-         for(BlockPos var9 = this.blockPosition(); var19 < 24 && var9.getY() > var1.getMinBuildHeight() && var1.getBlockState(var9.below()).isAir(); ++var19) {
+         for(BlockPos var9 = this.blockPosition(); var19 < 48 && var9.getY() > var1.getMinBuildHeight() && var1.getBlockState(var9.below()).isAir(); ++var19) {
             var9 = var9.below();
          }
 
-         double var10 = var19 < 11 ? 0.06D : (var19 > 16 ? -0.03D : 0.0D);
+         double var10 = var19 < 22 ? 0.15D : (var19 > 34 ? -0.06D : 0.0D);
          Vec3 var12 = this.getDeltaMovement();
-         double var13 = 0.13D;
+         double var13 = 0.75D;
          this.setDeltaMovement(new Vec3(var12.x * 0.6D + var2 * var13 * 0.4D, var12.y * 0.6D + var10 * 0.4D, var12.z * 0.6D + var4 * var13 * 0.4D));
          float var15 = (float)(Mth.atan2(var4, var2) * (180D / Math.PI)) - 90.0F;
          float var16 = this.getYRot();
@@ -975,7 +1001,7 @@ public class KingGumborahEntity extends Monster {
       this.idleTicks = 601;
       this.play("hurt", 10.0F);
       this.play("fall_asleep", 6.0F);
-      this.tell(64.0D, "King Gumborah crashes down, unconscious.");
+      this.tell(64.0D, "King Gumborah crashes down, unconscious! Bind all three heads with Totems of Control before he wakes.");
    }
 
    private void knockoutTick() {
@@ -1023,6 +1049,7 @@ public class KingGumborahEntity extends Monster {
 
    private void endKnockout(boolean var1) {
       int var2 = Integer.bitCount(this.boundHeads);
+
       this.boundHeads = 0;
       this.knockout = 0;
       this.koFalling = false;
@@ -1088,7 +1115,7 @@ public class KingGumborahEntity extends Monster {
    }
 
    private void fleeTick() {
-      if (!false) {
+      if (!GumFlee.groundFlee(this)) {
          this.escapeTick();
       } else {
          float var1 = this.getMaxHealth();
@@ -1222,7 +1249,7 @@ public class KingGumborahEntity extends Monster {
       }
    }
 
-   private void setYaw(float var1) {
+   void setYaw(float var1) {
       this.setYRot(var1);
       this.yBodyRot = var1;
       this.yHeadRot = var1;
@@ -1251,72 +1278,73 @@ public class KingGumborahEntity extends Monster {
    }
 
    private void trySkills(LivingEntity var1) {
-      if (!this.busy() && this.offGcd() && this.tryGum(var1, Math.sqrt(this.horizDistSqr(var1)), this.hasLineOfSight(var1))) return;
-      if (!this.busy() && this.offGcd()) {
-         double var2 = Math.sqrt(this.horizDistSqr(var1));
-         double var4 = var1.getY() - this.getY();
-         boolean var6 = this.hasLineOfSight(var1);
-         boolean var7 = this.getHealth() < this.getMaxHealth() * 0.5F;
-         if (!this.isFlying()) {
-            if (this.ready(9) && (var2 > 50.0D || var4 > 14.4D || this.tickCount >= this.nextFlightAt)) {
-               this.takeOff();
-               return;
-            }
-
-            if (this.ready(1) && this.random.nextFloat() < 0.08F) {
-               this.alphaRoar();
-               return;
-            }
-
-            if (var2 > 6.4D && var2 < 17.6D && this.inFront(var1, 40.0F) && this.ready(14) && this.random.nextFloat() < 0.22F) {
-               this.kick(var1);
-               return;
-            }
-
-            if (var2 < 15.6D && this.inFront(var1, 70.0F)) {
-               int var8 = this.pickHead(var1);
-               int var9 = 2 + var8;
-               if (this.ready(13) && this.ready(1) && this.random.nextFloat() < 0.3F) {
-                  this.roarBite(var8);
+      if (!EagleDrop.busy(this)) {
+         if (!this.busy() && this.offGcd() && this.tryGum(var1, Math.sqrt(this.horizDistSqr(var1)), this.hasLineOfSight(var1))) return;
+         if (!this.busy() && this.offGcd() && this.tryGrab(var1, Math.sqrt(this.horizDistSqr(var1)))) return;
+         if (!this.busy() && this.offGcd()) {
+            double var2 = Math.sqrt(this.horizDistSqr(var1));
+            double var4 = var1.getY() - this.getY();
+            boolean var6 = this.hasLineOfSight(var1);
+            boolean var7 = this.getHealth() < this.getMaxHealth() * 0.5F;
+            if (!this.isFlying()) {
+               if (this.ready(9) && (var2 > 50.0D || var4 > 14.4D || this.tickCount >= this.nextFlightAt)) {
+                  this.takeOff();
                   return;
                }
 
-               if (this.ready(var9)) {
-                  this.bite(var8);
+               if (this.ready(1) && this.random.nextFloat() < 0.08F) {
+                  this.alphaRoar();
                   return;
+               }
+
+               if (var2 > 6.4D && var2 < 17.6D && this.inFront(var1, 40.0F) && this.ready(14) && this.random.nextFloat() < 0.22F) {
+                  this.kick(var1);
+                  return;
+               }
+
+               if (var2 < 15.6D && this.inFront(var1, 70.0F)) {
+                  int var8 = this.pickHead(var1);
+                  int var9 = 2 + var8;
+                  if (this.ready(13) && this.ready(1) && this.random.nextFloat() < 0.3F) {
+                     this.roarBite(var8);
+                     return;
+                  }
+
+                  if (this.ready(var9)) {
+                     this.bite(var8);
+                     return;
+                  }
+               }
+            }
+
+            if (var6 && var2 > 6.0D && var2 < 48.0D) {
+               if (var7 && this.ready(8) && this.energy >= 90.0F) {
+                  this.beam(8, var1);
+                  return;
+               }
+
+               if (this.ready(12) && this.ready(1) && this.energy >= 70.0F && this.random.nextFloat() < 0.35F) {
+                  this.roarBeam(this.random.nextFloat() < 0.5F, var1);
+                  return;
+               }
+
+               int[] var14 = this.random.nextFloat() < 0.5F ? new int[]{5, 6, 7} : new int[]{6, 7, 5};
+
+               for(int var12 : var14) {
+                  float var13 = var12 == 7 ? 60.0F : 35.0F;
+                  if (this.ready(var12) && this.energy >= var13 && this.random.nextFloat() < 0.45F) {
+                     this.beam(var12, var1);
+                     return;
+                  }
                }
             }
          }
 
-         if (var6 && var2 > 6.0D && var2 < 48.0D) {
-            if (var7 && this.ready(8) && this.energy >= 90.0F) {
-               this.beam(8, var1);
-               return;
-            }
-
-            if (this.ready(12) && this.ready(1) && this.energy >= 70.0F && this.random.nextFloat() < 0.35F) {
-               this.roarBeam(this.random.nextFloat() < 0.5F, var1);
-               return;
-            }
-
-            int[] var14 = this.random.nextFloat() < 0.5F ? new int[]{5, 6, 7} : new int[]{6, 7, 5};
-
-            for(int var12 : var14) {
-               float var13 = var12 == 7 ? 60.0F : 35.0F;
-               if (this.ready(var12) && this.energy >= var13 && this.random.nextFloat() < 0.45F) {
-                  this.beam(var12, var1);
-                  return;
-               }
-            }
-         }
       }
-
    }
 
    private double horizDistSqr(Entity var1) {
-      double var2 = var1.getX() - this.getX();
-      double var4 = var1.getZ() - this.getZ();
-      return var2 * var2 + var4 * var4;
+      return EdgeDist.horizSqr(this, var1);
    }
 
    private boolean inFront(Entity var1, float var2) {
@@ -1337,7 +1365,9 @@ public class KingGumborahEntity extends Monster {
    }
 
    public boolean alphaRoar() {
-      if (!this.busy() && (!this.isFlying() || this.action() == 0)) {
+      if (GumRoar.defend(this)) {
+         return true;
+      } else if (!this.busy() && (!this.isFlying() || this.action() == 0)) {
          this.cast(1, 900, 126);
          this.speedLockUntil = this.tickCount + 122;
          LivingEntity var1 = this.getTarget();
@@ -1445,12 +1475,7 @@ public class KingGumborahEntity extends Monster {
          this.at(12, () -> this.lunge(0.25D));
          this.laughFocus = var1;
          this.at(13, this::kickHit);
-         this.at(31, () -> {
-            if (this.tickCount - this.lastHurtTick > 10) {
-               this.laughRoar(this.laughFocus);
-            }
-
-         });
+         this.at(31, () -> GumKick.afterKick(this, this.lastHurtTick, this.laughFocus));
          this.at(22, () -> {
             this.play("land", 8.0F);
             this.dustRing(7.0D, 1.6D);
@@ -1524,7 +1549,7 @@ public class KingGumborahEntity extends Monster {
          boolean var10 = false;
 
          for(Object var12 : var1.getEntitiesOfClass(LivingEntity.class, (new AABB(var8, var8)).inflate(7.2D, 8.0D, 7.2D))) {
-            if (var12 != this && ((LivingEntity)var12).isAlive() && !untouchable((Entity)var12) && !(var12 instanceof KingGumborahEntity) && true && ((LivingEntity)var12).hurt(this.damageSources().mobAttack(this), var9)) {
+            if (var12 != this && ((LivingEntity)var12).isAlive() && !untouchable((Entity)var12) && !(var12 instanceof KingGumborahEntity) && !false && ((LivingEntity)var12).hurt(this.damageSources().mobAttack(this), var9)) {
                if (!var10 || var12 == this.getTarget()) {
                   this.laughFocus = (LivingEntity)var12;
                }
@@ -1591,18 +1616,18 @@ public class KingGumborahEntity extends Monster {
          this.speedLockUntil = this.tickCount + 60;
          this.entityData.set(BEAM_TARGET, var2 != null && var2.isAlive() ? var2.getId() : -1);
          this.startAction(var1);
-         this.at(4, () -> this.play("beam_charge", 5.0F));
-         this.at(10, () -> this.play("beam_ready", 6.0F));
-         this.at(16, () -> this.play("beam_fire", 8.0F));
+         this.at(4, () -> {
+         });
+         this.at(10, () -> {
+         });
+         this.at(14, () -> GumBeamSound.fire(this, "beam_fire", 8.0F));
 
          for(byte var4 = 22; var4 < 50; var4 = (byte)(var4 + 8)) {
-            this.at(var4, () -> this.play("beam_hum", 6.0F));
+            this.at(var4, () -> {
+            });
          }
 
-         this.at(50, () -> {
-            this.play("beam_end", 6.0F);
-            this.entityData.set(BEAM_TARGET, -1);
-         });
+         this.at(50, () -> this.entityData.set(BEAM_TARGET, -1));
          return true;
       }
    }
@@ -1762,69 +1787,71 @@ public class KingGumborahEntity extends Monster {
    }
 
    private void flightTick(ServerLevel var1, LivingEntity var2, boolean var3) {
-      int var4 = this.action();
-      if (var4 == 9 && this.actionAnim(model()) != null) {
-         float var14 = this.actionTime(0.0F);
-         if (var14 >= 22.0F) {
-            Vec3 var15 = this.getDeltaMovement();
-            this.setDeltaMovement(new Vec3(var15.x * 0.8D, 0.42D, var15.z * 0.8D));
-         }
-      } else if (!this.isFlying()) {
-         this.setNoGravity(false);
-      } else {
-         this.setNoGravity(true);
-         if (this.tickCount % 20 == 0 && this.random.nextFloat() < 0.6F) {
-            this.play("wing_flap", 6.0F);
-         }
-
-         if (!this.landing && (this.tickCount >= this.flightUntil || !var3 && this.tickCount % 20 == 0 && this.random.nextFloat() < 0.2F)) {
-            this.landing = true;
-         }
-
-         int var5 = var1.getHeight(Types.MOTION_BLOCKING, Mth.floor(this.getX()), Mth.floor(this.getZ()));
-         Vec3 var6 = this.getDeltaMovement();
-         if (this.landing) {
-            if (!(this.getY() - (double)var5 < 1.5D) && !this.onGround()) {
-               if (!this.modelLocked()) {
-                  this.setDeltaMovement(new Vec3(var6.x * 0.85D, Math.max(-0.5D, var6.y - 0.04D), var6.z * 0.85D));
-               } else {
-                  this.setDeltaMovement(new Vec3(var6.x * 0.8D, var6.y * 0.8D, var6.z * 0.8D));
-               }
-            } else {
-               this.setFlying(false);
-               this.landing = false;
-               this.nextFlightAt = this.tickCount + 900 + this.random.nextInt(900);
-               this.speedLockUntil = this.tickCount + 30;
-               this.startAction(10);
-               if (this.sleepAfterLanding) {
-                  this.sleepAfterLanding = false;
-                  this.at(32, this::goToSleep);
-               }
-
-               this.play("land", 10.0F);
-               this.dustRing(7.0D, 1.8D);
-               this.landingShock(var1);
+      if (!EagleDrop.flight(this)) {
+         int var4 = this.action();
+         if (var4 == 9 && this.actionAnim(model()) != null) {
+            float var14 = this.actionTime(0.0F);
+            if (var14 >= 22.0F) {
+               Vec3 var15 = this.getDeltaMovement();
+               this.setDeltaMovement(new Vec3(var15.x * 0.8D, 0.42D, var15.z * 0.8D));
             }
+         } else if (!this.isFlying()) {
+            this.setNoGravity(false);
          } else {
-            Vec3 var7;
-            if (var3) {
-               this.orbitAngle += 0.012F;
-               double var8 = 35.0D;
-               double var10 = Math.max(var2.getY() + 21.0D, (double)var5 + 14.0D);
-               var7 = new Vec3(var2.getX() + Math.cos((double)this.orbitAngle) * var8, var10, var2.getZ() + Math.sin((double)this.orbitAngle) * var8);
-            } else {
-               var7 = new Vec3(this.getX(), (double)var5 + 19.0D, this.getZ());
+            this.setNoGravity(true);
+            if (this.tickCount % 20 == 0 && this.random.nextFloat() < 0.6F) {
+               this.play("wing_flap", 6.0F);
             }
 
-            Vec3 var16 = var7.subtract(this.position());
-            double var9 = var16.length();
-            double var11 = this.modelLocked() ? 0.12D : Math.min(0.75D, 0.15D + var9 * 0.04D);
-            Vec3 var13 = var9 < 0.001D ? Vec3.ZERO : var16.scale(var11 / var9);
-            var13 = var13.add(0.0D, Math.sin((double)this.tickCount * 0.21D) * 0.05D, 0.0D);
-            this.setDeltaMovement(var6.add(var13.subtract(var6).scale(0.12D)));
-         }
-      }
+            if (!this.landing && (this.tickCount >= this.flightUntil || !var3 && this.tickCount % 20 == 0 && this.random.nextFloat() < 0.2F)) {
+               this.landing = true;
+            }
 
+            int var5 = var1.getHeight(Types.MOTION_BLOCKING, Mth.floor(this.getX()), Mth.floor(this.getZ()));
+            Vec3 var6 = this.getDeltaMovement();
+            if (this.landing) {
+               if (!(this.getY() - (double)var5 < 1.5D) && !this.onGround()) {
+                  if (!this.modelLocked()) {
+                     this.setDeltaMovement(new Vec3(var6.x * 0.85D, Math.max(-0.5D, var6.y - 0.04D), var6.z * 0.85D));
+                  } else {
+                     this.setDeltaMovement(new Vec3(var6.x * 0.8D, var6.y * 0.8D, var6.z * 0.8D));
+                  }
+               } else {
+                  this.setFlying(false);
+                  this.landing = false;
+                  this.nextFlightAt = this.tickCount + 900 + this.random.nextInt(900);
+                  this.speedLockUntil = this.tickCount + 30;
+                  this.startAction(10);
+                  if (this.sleepAfterLanding) {
+                     this.sleepAfterLanding = false;
+                     this.at(32, this::goToSleep);
+                  }
+
+                  this.play("land", 10.0F);
+                  this.dustRing(7.0D, 1.8D);
+                  this.landingShock(var1);
+               }
+            } else {
+               Vec3 var7;
+               if (var3) {
+                  this.orbitAngle += 0.012F;
+                  double var8 = 35.0D;
+                  double var10 = Math.max(var2.getY() + 21.0D, (double)var5 + 14.0D);
+                  var7 = new Vec3(var2.getX() + Math.cos((double)this.orbitAngle) * var8, var10, var2.getZ() + Math.sin((double)this.orbitAngle) * var8);
+               } else {
+                  var7 = new Vec3(this.getX(), (double)var5 + 19.0D, this.getZ());
+               }
+
+               Vec3 var16 = var7.subtract(this.position());
+               double var9 = var16.length();
+               double var11 = this.modelLocked() ? 0.12D : Math.min(0.75D, 0.15D + var9 * 0.04D);
+               Vec3 var13 = var9 < 0.001D ? Vec3.ZERO : var16.scale(var11 / var9);
+               var13 = var13.add(0.0D, Math.sin((double)this.tickCount * 0.21D) * 0.05D, 0.0D);
+               this.setDeltaMovement(var6.add(var13.subtract(var6).scale(0.12D)));
+            }
+         }
+
+      }
    }
 
    private void landingShock(ServerLevel var1) {
@@ -1941,7 +1968,9 @@ public class KingGumborahEntity extends Monster {
    }
 
    public String command(String var1, LivingEntity var2) {
-      if (!this.isAlive()) {
+      if (GumKick.special(var1)) {
+         return GumKick.dispatch(this, var2, var1);
+      } else if (!this.isAlive()) {
          return "is dead";
       } else {
          LivingEntity var3 = this.getTarget() != null && this.getTarget().isAlive() && !untouchable(this.getTarget()) ? this.getTarget() : (untouchable(var2) ? null : var2);
@@ -2124,7 +2153,7 @@ public class KingGumborahEntity extends Monster {
 
          if (var5 && !this.level().isClientSide && this.knockout > 0) {
             return true;
-         } else if (var5 && !this.level().isClientSide && this.escapeStart >= 0 && this.tickCount - this.escapeStart >= 30) {
+         } else if (var5 && !this.level().isClientSide && this.escapeStart >= 0 && GumFlee.knocksOut(this, var1) && this.tickCount - this.escapeStart >= 30) {
             this.knockOut();
             return true;
          } else {
@@ -2135,11 +2164,11 @@ public class KingGumborahEntity extends Monster {
                if (var6 instanceof LivingEntity) {
                   LivingEntity var7 = (LivingEntity)var6;
                   if (var6 != this && !(var6 instanceof KingGumborahEntity)) {
-                     label179: {
+                     label183: {
                         if (var7 instanceof Player) {
                            Player var8 = (Player)var7;
                            if (var8.isCreative() || var8.isSpectator()) {
-                              break label179;
+                              break label183;
                            }
                         }
 
@@ -2217,6 +2246,7 @@ public class KingGumborahEntity extends Monster {
                var2.sendParticles(var3, this.getX(), this.getY() + 3.0, this.getZ(), 12, 4.0, 3.0, 4.0, 0.0);
             }
 
+
             for(int var12 = 0; var12 < 12; ++var12) {
                var2.addFreshEntity(new ExperienceOrb(var2, this.getX() + (this.random.nextDouble() - 0.5) * 4.0, this.getY() + 1.0, this.getZ() + (this.random.nextDouble() - 0.5) * 4.0, 50));
             }
@@ -2257,7 +2287,7 @@ public class KingGumborahEntity extends Monster {
       return this.action() == 1 && this.actionAnim(model()) != null;
    }
 
-   private void play(String var1, float var2) {
+   void play(String var1, float var2) {
       if (!this.roaring()) {
          SoundEvent var3 = GumborahReg.sound(var1);
          if (var3 != null) {
@@ -2344,6 +2374,27 @@ public class KingGumborahEntity extends Monster {
 
    protected boolean canAddPassenger(Entity var1) {
       return false;   // GROID: never ridden
+   }
+
+   /** GROID: nobody steers it (vanilla lets a Mob passenger steer: a mob in Eagle Drop's grip would have). */
+   public LivingEntity getControllingPassenger() {
+      return null;
+   }
+
+   /** GROID: its only passenger is Eagle Drop's victim, held in its grip. */
+   protected void positionRider(Entity var1, Entity.MoveFunction var2) {
+      if (!EagleDrop.position(this, var1, var2)) {
+         super.positionRider(var1, var2);
+      }
+   }
+
+   public Vec3 getDismountLocationForPassenger(LivingEntity var1) {
+      Vec3 var10000 = EagleDrop.dismount(this, var1);
+      return var10000 != null ? var10000 : super.getDismountLocationForPassenger(var1);
+   }
+
+   public boolean shouldRiderSit() {
+      return EagleFace.riderSits(this);
    }
 
    private final class ChaseGoal extends Goal {
