@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.Comparator;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hBoot;
@@ -70,7 +71,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(110), 10, false, false));
                      }
                   }
 
@@ -171,11 +172,7 @@ public class BasariosAttacksProcedure {
                                     }
 
                                     entityiterator.hurt(var10001, (float)(35 + var10003));
-                                    if (entityiterator.getX() > 0.0D) {
-                                       entityiterator.setDeltaMovement(new Vec3(-1.5D, 0.75D, 0.0D));
-                                    } else {
-                                       entityiterator.setDeltaMovement(new Vec3(1.5D, 0.75D, 0.0D));
-                                    }
+                                    M3hCombat.knock(entityiterator, sourceentity, 1.5, 0.75);
                                  }
                               }
 
@@ -204,7 +201,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(120), 10, false, false));
                      }
                   }
 
@@ -249,11 +246,7 @@ public class BasariosAttacksProcedure {
                               }
 
                               entityiterator.hurt(var10001, (float)(42 + var10003));
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-2.0D, 1.0D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(2.0D, 1.0D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 2.0, 1.0);
                            }
                         }
 
@@ -279,7 +272,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(20), 10, false, false));
                      }
                   }
 
@@ -444,7 +437,7 @@ public class BasariosAttacksProcedure {
                                                 if (sourceentity instanceof LivingEntity) {
                                                    LivingEntity _entity = (LivingEntity)sourceentity;
                                                    if (!_entity.level().isClientSide()) {
-                                                      _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 10, false, false));
+                                                      _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(30), 10, false, false));
                                                    }
                                                 }
 
@@ -462,11 +455,7 @@ public class BasariosAttacksProcedure {
                                                       }
 
                                                       entityiterator.hurt(var10001, (float)(30 + var10003));
-                                                      if (entityiterator.getX() > 0.0D) {
-                                                         entityiterator.setDeltaMovement(new Vec3(-2.0D, 0.5D, 0.0D));
-                                                      } else {
-                                                         entityiterator.setDeltaMovement(new Vec3(2.0D, 0.5D, 0.0D));
-                                                      }
+                                                      M3hCombat.knock(entityiterator, sourceentity, 2.0, 0.5);
                                                    }
                                                 }
                                              }
@@ -492,7 +481,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 90, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(90), 10, false, false));
                      }
                   }
 
@@ -537,11 +526,7 @@ public class BasariosAttacksProcedure {
                               }
 
                               entityiterator.hurt(var10001, (float)(35 + var10003));
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-2.0D, 0.4D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(2.0D, 0.4D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 2.0, 0.4);
                            }
                         }
                      }
@@ -555,7 +540,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(40), 10, false, false));
                      }
                   }
 
@@ -747,7 +732,7 @@ public class BasariosAttacksProcedure {
                                              if (sourceentity instanceof LivingEntity) {
                                                 LivingEntity _entity = (LivingEntity)sourceentity;
                                                 if (!_entity.level().isClientSide()) {
-                                                   _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 10, false, false));
+                                                   _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(20), 10, false, false));
                                                 }
                                              }
 
@@ -817,7 +802,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(100), 10, false, false));
                      }
                   }
 
@@ -880,11 +865,7 @@ public class BasariosAttacksProcedure {
                               }
 
                               entityiterator.hurt(var10001, (float)(42 + var10003));
-                              if (entityiterator.getX() > 0.0D) {
-                                 entityiterator.setDeltaMovement(new Vec3(-3.0D, 1.0D, 0.0D));
-                              } else {
-                                 entityiterator.setDeltaMovement(new Vec3(3.0D, 1.0D, 0.0D));
-                              }
+                              M3hCombat.knock(entityiterator, sourceentity, 3.0, 1.0);
                            }
                         }
                      }
@@ -897,11 +878,11 @@ public class BasariosAttacksProcedure {
                   _datEntSetL.getEntityData().set(BasariosEntity.DATA_basariosattack, false);
                }
 
-               sourceentity.getPersistentData().putDouble("BasariosProjectileTimer", 200.0D);
-               sourceentity.getPersistentData().putDouble("BasariosWATimer", 250.0D);
+               /* GROID: BasariosProjectileTimer is no longer put back here */
+               /* GROID: BasariosWATimer is no longer put back here */
             }
 
-            sourceentity.getPersistentData().putDouble("BasariosLeapTimer", 80.0D);
+            sourceentity.getPersistentData().putDouble("BasariosLeapTimer", 36.0D /* GROID: was 80.0 */);
          }
 
       }

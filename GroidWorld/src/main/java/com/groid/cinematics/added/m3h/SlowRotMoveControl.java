@@ -67,7 +67,7 @@ public class SlowRotMoveControl extends MoveControl {
             this.additionalRot += 0.1F;
          }
 
-         this.mob.setYRot(this.rotlerp(this.mob.getYRot(), f9, 5.0F + this.additionalRot * 5.0F));
+         this.mob.setYRot(this.rotlerp(this.mob.getYRot(), f9, 12.0F + this.additionalRot * 12.0F));   // GROID: 5 + 5 in the original: they circled their targets
          this.mob.setSpeed((float)(this.speedModifier * this.mob.getAttributeValue(Attributes.MOVEMENT_SPEED)));
          BlockPos blockpos = this.mob.blockPosition();
          BlockState blockstate = this.mob.level().getBlockState(blockpos);

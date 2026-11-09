@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import com.groid.cinematics.added.m3h.M3hBoot;
 import com.groid.cinematics.added.m3h.entity.NargacugaEntity;
 import com.groid.cinematics.added.m3h.M3hEntities;
@@ -40,14 +41,14 @@ public class NargaWildAssaultProcedure {
             if (sourceentity instanceof LivingEntity) {
                LivingEntity _entity = (LivingEntity)sourceentity;
                if (!_entity.level().isClientSide()) {
-                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(110), 10, false, false));
                }
             }
 
             if (sourceentity instanceof LivingEntity) {
                LivingEntity _entity = (LivingEntity)sourceentity;
                if (!_entity.level().isClientSide()) {
-                  _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 110, 10, false, false));
+                  _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, M3hCombat.beat(110), 10, false, false));
                }
             }
 
@@ -81,7 +82,7 @@ public class NargaWildAssaultProcedure {
                }
 
                M3hBoot.queueServerWork(10, () -> {
-                  sourceentity.teleportTo(entity.getX(), entity.getY(), entity.getZ());
+                  M3hCombat.pounce(sourceentity, entity);
                   if (sourceentity instanceof ServerPlayer _serverPlayer) {
                      _serverPlayer.connection.teleport(entity.getX(), entity.getY(), entity.getZ(), sourceentity.getYRot(), sourceentity.getXRot());
                   }
@@ -282,7 +283,7 @@ public class NargaWildAssaultProcedure {
                _datEntSetL.getEntityData().set(NargacugaEntity.DATA_nargaWA, false);
             }
 
-            sourceentity.getPersistentData().putDouble("NargacugaLeapTimer", 360.0D);
+            sourceentity.getPersistentData().putDouble("NargacugaLeapTimer", 162.0D /* GROID: was 360.0 */);
          }
 
       }

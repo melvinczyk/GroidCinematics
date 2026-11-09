@@ -38,7 +38,7 @@ public class ZamtriosTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("ZamtriosAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("ZamtriosAttackTimer", 100.0D);
+               entity.getPersistentData().putDouble("ZamtriosAttackTimer", 45.0D /* GROID: was 100.0 */);
             } else {
                boolean var10000;
                label299: {
@@ -153,7 +153,7 @@ public class ZamtriosTimerProcedure {
                            _datEntSetL.getEntityData().set(ZamtriosEntity.DATA_zamattacks, false);
                         }
 
-                        entity.getPersistentData().putDouble("ZamtriosAttackTimer", 100.0D);
+                        entity.getPersistentData().putDouble("ZamtriosAttackTimer", 45.0D /* GROID: was 100.0 */);
                      }
                   }
                }
@@ -313,8 +313,9 @@ public class ZamtriosTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("zamtheme", 0.0D);
-               entity.getPersistentData().putDouble("ZamtriosAttackTimer", 100.0D);
-               entity.getPersistentData().putDouble("ZamtriosLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("ZamtriosAttackTimer", 45.0D /* GROID: was 100.0 */);
+               entity.getPersistentData().putDouble("ZamtriosLeapTimer", 27.0D /* GROID: was 60.0 */);
+               entity.getPersistentData().putDouble("ZamtriosLeapTimerATK", 1.0D);   // GROID: missing in the original (its siblings all reset it): its first leap overwrote its roar
                entity.getPersistentData().putDouble("ZamtriosWATimer", 220.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;

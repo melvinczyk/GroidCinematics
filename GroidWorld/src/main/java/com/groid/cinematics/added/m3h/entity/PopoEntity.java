@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.entity;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.List;
 import com.groid.cinematics.added.m3h.M3hEntities;
 import net.minecraft.core.BlockPos;
@@ -30,7 +31,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.EatBlockGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import com.groid.cinematics.added.m3h.M3hMeleeGoal;   // GROID: the original's MeleeAttackGoal, stopping at body contact
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -96,9 +97,9 @@ public class PopoEntity extends Animal implements GeoEntity {
 
    protected void registerGoals() {
       super.registerGoals();
-      this.goalSelector.addGoal(1, new RandomStrollGoal(this, 1.0D));
+      this.goalSelector.addGoal(9, new RandomStrollGoal(this, 1.0D));   // GROID: 1 in the original, above the melee goal: it broke off every fight to wander
       this.targetSelector.addGoal(2, (new HurtByTargetGoal(this, new Class[0])).setAlertOthers(new Class[0]));
-      this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D, false) {
+      this.goalSelector.addGoal(3, new M3hMeleeGoal(this, 1.2D, false) {
          protected double getAttackReachSqr(LivingEntity entity) {
             return (double)(this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth());
          }
@@ -207,7 +208,7 @@ public class PopoEntity extends Animal implements GeoEntity {
 
       if (this.swinging && event.getController().getAnimationState() == State.STOPPED) {
          event.getController().forceAnimationReset();
-         return event.setAndContinue(RawAnimation.begin().thenPlay("attack"));
+         return event.setAndContinue(RawAnimation.begin().thenPlay("popoattack")   /* GROID: the original names "attack", which its animation file does not have */);
       } else {
          return PlayState.CONTINUE;
       }
@@ -253,7 +254,7 @@ public class PopoEntity extends Animal implements GeoEntity {
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
       data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate)});
       data.add(new AnimationController[]{new AnimationController(this, "attacking", 4, this::attackingPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

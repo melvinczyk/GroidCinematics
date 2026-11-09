@@ -42,7 +42,7 @@ public class BariothTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("BariothAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("BariothAttackTimer", 130.0D);
+               entity.getPersistentData().putDouble("BariothAttackTimer", 58.0D /* GROID: was 130.0 */);
             } else {
                boolean var10000;
                label468: {
@@ -202,7 +202,7 @@ public class BariothTimerProcedure {
                                  _datEntSetL.getEntityData().set(BariothEntity.DATA_bariothprojectiletimer, false);
                               }
 
-                              entity.getPersistentData().putDouble("BariothAttackTimer", 130.0D);
+                              entity.getPersistentData().putDouble("BariothAttackTimer", 58.0D /* GROID: was 130.0 */);
                               entity.getPersistentData().putDouble("BariothProjectileTimer", 170.0D);
                            }
                         }
@@ -402,7 +402,7 @@ public class BariothTimerProcedure {
                   ((BariothEntity)entity).setAnimation("fly");
                }
 
-               entity.getPersistentData().putDouble("BariothLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("BariothLeapTimer", 27.0D /* GROID: was 60.0 */);
             }
 
             label343: {
@@ -507,10 +507,10 @@ public class BariothTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("baritheme", 0.0D);
-               entity.getPersistentData().putDouble("BariothAttackTimer", 130.0D);
+               entity.getPersistentData().putDouble("BariothAttackTimer", 58.0D /* GROID: was 130.0 */);
                entity.getPersistentData().putDouble("BariothProjectileTimer", 170.0D);
                entity.getPersistentData().putDouble("BariothWATimer", 320.0D);
-               entity.getPersistentData().putDouble("BariothLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("BariothLeapTimer", 27.0D /* GROID: was 60.0 */);
                entity.getPersistentData().putDouble("BariothLeapTimerATK", 1.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;

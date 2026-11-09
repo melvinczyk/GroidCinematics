@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import java.util.Comparator;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hBoot;
@@ -41,6 +42,7 @@ public class RhenokaikaROARProcedure {
 
    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
       if (entity != null && sourceentity != null) {
+         if (M3hCombat.busy(sourceentity)) return;   // GROID: not over a move still playing
          if (sourceentity instanceof RhenokaikaEntity) {
             boolean var10000;
             label138: {
@@ -59,7 +61,7 @@ public class RhenokaikaROARProcedure {
                if (sourceentity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)sourceentity;
                   if (!_entity.level().isClientSide()) {
-                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 10, false, false));
+                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(100), 10, false, false));
                   }
                }
 
@@ -150,7 +152,7 @@ public class RhenokaikaROARProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(100), 10, false, false));
                      }
                   }
 
@@ -228,12 +230,12 @@ public class RhenokaikaROARProcedure {
                   }
 
                   if (Math.random() < 0.6D || sourceentity.getPersistentData().getDouble("RhenoLeapTimerATK") == 0.0D) {
-                     sourceentity.getPersistentData().putDouble("RhenoWATimer", 200.0D);
-                     sourceentity.getPersistentData().putDouble("RhenoAttackTimer", 125.0D);
+                     /* GROID: RhenoWATimer is no longer put back here */
+                     sourceentity.getPersistentData().putDouble("RhenoAttackTimer", 56.0D /* GROID: was 125.0 */);
                      if (sourceentity instanceof LivingEntity) {
                         LivingEntity _entity = (LivingEntity)sourceentity;
                         if (!_entity.level().isClientSide()) {
-                           _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 10, false, false));
+                           _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(40), 10, false, false));
                         }
                      }
 
@@ -267,7 +269,7 @@ public class RhenokaikaROARProcedure {
                            _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoroarpartices, true);
                         }
 
-                        sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 2.0D, 0.8D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 2.0D);
+                        M3hCombat.leap(sourceentity, 0.8);
                         M3hBoot.queueServerWork(15, () -> {
                            if (sourceentity instanceof RhenokaikaEntity _datEntSetL) {
                               _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoroarpartices, false);
@@ -279,7 +281,7 @@ public class RhenokaikaROARProcedure {
                      sourceentity.getPersistentData().putDouble("RhenoLeapTimerATK", 1.0D);
                   }
 
-                  sourceentity.getPersistentData().putDouble("RhenoLeapTimer", 280.0D);
+                  sourceentity.getPersistentData().putDouble("RhenoLeapTimer", 126.0D /* GROID: was 280.0 */);
                }
             }
          }

@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.entity;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hEntities;
 import com.groid.cinematics.added.m3h.procedures.TornadoOnEntityTickUpdateProcedure;
@@ -257,7 +258,7 @@ public class TornadoEntity extends Monster implements GeoEntity {
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
       data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

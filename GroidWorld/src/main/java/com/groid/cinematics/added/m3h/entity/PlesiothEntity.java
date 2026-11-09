@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.entity;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import com.groid.cinematics.added.m3h.M3hEntities;
 import com.groid.cinematics.added.m3h.procedures.AggroProcedureProcedure;
 import com.groid.cinematics.added.m3h.procedures.PlesiothRoarResetProcedure;
@@ -30,7 +31,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.FollowBoatGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import com.groid.cinematics.added.m3h.M3hMeleeGoal;   // GROID: the original's MeleeAttackGoal, stopping at body contact
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -96,7 +97,7 @@ public class PlesiothEntity extends Monster implements GeoEntity {
                PlesiothEntity.this.setDeltaMovement(PlesiothEntity.this.getDeltaMovement().add(0.0D, 0.005D, 0.0D));
             }
 
-            if (this.operation == MoveControl.Operation.MOVE_TO && !PlesiothEntity.this.getNavigation().isDone()) {
+            if (this.operation == MoveControl.Operation.MOVE_TO && PlesiothEntity.this.distanceToSqr(this.wantedX, this.wantedY, this.wantedZ) > 0.25D) {   // GROID: any wanted point, not only along a path
                double dx = this.wantedX - PlesiothEntity.this.getX();
                double dy = this.wantedY - PlesiothEntity.this.getY();
                double dz = this.wantedZ - PlesiothEntity.this.getZ();
@@ -114,7 +115,7 @@ public class PlesiothEntity extends Monster implements GeoEntity {
                   PlesiothEntity.this.setZza(f3 * f1);
                   PlesiothEntity.this.setYya((float)((double)f1 * dy));
                } else {
-                  PlesiothEntity.this.setSpeed(f1 * 0.05F);
+                  PlesiothEntity.this.setSpeed(f1 * 0.5F);   // GROID: 0.05 in the original
                }
             } else {
                PlesiothEntity.this.setSpeed(0.0F);
@@ -159,11 +160,26 @@ public class PlesiothEntity extends Monster implements GeoEntity {
       return new WaterBoundPathNavigation(this, world);
    }
 
+
+   // GROID: a ground path out of water, the water path in it
+   private final PathNavigation landNavigation = new net.minecraft.world.entity.ai.navigation.GroundPathNavigation(this, this.level());
+   private PathNavigation waterNavigation;
+
+   public void aiStep() {
+      if (this.waterNavigation == null) this.waterNavigation = this.navigation;
+      PathNavigation want = this.isInWater() ? this.waterNavigation : this.landNavigation;
+      if (this.navigation != want) {
+         this.navigation.stop();
+         this.navigation = want;
+      }
+      super.aiStep();
+   }
+
    protected void registerGoals() {
       super.registerGoals();
       this.targetSelector.addGoal(1, new NearestAttackableTargetGoal(this, ServerPlayer.class, true, false));
       this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true, false));
-      this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D, true) {
+      this.goalSelector.addGoal(3, new M3hMeleeGoal(this, 1.2D, true) {
          protected double getAttackReachSqr(LivingEntity entity) {
             return (double)(this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth());
          }
@@ -394,7 +410,7 @@ public class PlesiothEntity extends Monster implements GeoEntity {
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
       data.add(new AnimationController[]{new AnimationController(this, "movement", 0, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

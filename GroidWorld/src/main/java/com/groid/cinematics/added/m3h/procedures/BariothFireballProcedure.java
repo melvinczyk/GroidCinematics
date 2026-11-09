@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hCombat;
 import com.groid.cinematics.added.m3h.M3hBoot;
 import com.groid.cinematics.added.m3h.entity.BariothEntity;
 import com.groid.cinematics.added.m3h.entity.WindBallEntity;
@@ -60,7 +61,7 @@ public class BariothFireballProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(50), 10, false, false));
                      }
                   }
 

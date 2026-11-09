@@ -1,4 +1,4 @@
-728	
+730	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -139,6 +139,7 @@
 1	 (or GeckoLib is missing).
 1	 (or similar)
 1	 (ours)
+1	 (player %.1f from centre, half-width %.1f)
 1	 (ready in 
 1	 (rewards x
 1	 (song 
@@ -302,7 +303,7 @@
 1	 armour
 3	 arrives.
 2	 as 
-4	 at 
+5	 at 
 1	 awake 
 1	 away.
 1	 back out of the chests.
@@ -374,6 +375,7 @@
 1	 deliveries named the right one
 1	 depth 
 1	 different things.
+1	 dist=%.1f dy=%.1f
 2	 distSq=
 1	 doesn't drop anything I know of. Just experience, if that.
 1	 done 
@@ -433,8 +435,10 @@
 4	 from this dimension.
 1	 full, 
 1	 full.
+1	 fx=
 1	 gate(s)
 1	 gift, 
+1	 goal=
 1	 goes into 
 1	 goes on 
 1	 goes where it lives.
@@ -584,9 +588,10 @@
 1	 more were left out as already meaning something else (see --clashes)
 1	 more.
 1	 more: type more of the name
-1	 move 
+2	 move 
 1	 move(s) set
 1	 move(s) set, the rest as written
+1	 move=%s speed=%.2f v=%.2f yaw=%.0f
 1	 moves 
 1	 ms
 1	 must be [x, y, z]
@@ -633,6 +638,7 @@
 1	 other kinds
 1	 out of the damage caps (it takes whatever it is dealt). Add it again with its id to bring it back.
 1	 out there.
+1	 path=
 2	 phase 
 1	 phrases do not parse to their own intent; 
 1	 phrases)
@@ -725,6 +731,7 @@
 1	 stacks?(?: of (.+))? in (?:items|total)$
 1	 stands open. The other rooms are yours to take or leave.
 4	 state 
+1	 state at 
 1	 still hurt)
 1	 still out there
 2	 still there=
@@ -1183,6 +1190,7 @@
 1	-14.5 -60 0.5
 2	-48
 1	-8
+1	->
 172	.
 7	. 
 1	. A person. Not one of his.
@@ -1234,6 +1242,7 @@
 1	.#.##.#.
 1	.)
 1	.* (?:here|around|around here|nearby|out there|now|tonight|outside)$
+2	.*\\\\.
 1	.*\\\\.(dll|so|dylib)$
 1	.*\\\\bwhat (have|has) you (told|whispered|taught|said)\\\\b.*
 1	.*\\\\bwhat did you (tell|whisper|teach) me\\\\b.*
@@ -1316,7 +1325,7 @@
 1	.walk
 1	.wav
 1	.zip
-39	/
+40	/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Nether Attributes.zip
@@ -1489,6 +1498,7 @@
 2	22
 1	24
 1	26
+6	27
 1	2D image dimensions
 1	2beam
 2	2nd
@@ -1559,6 +1569,7 @@
 1	65
 1	6694d52c-0985-4a24-9789-05df23c45059
 1	67
+1	68
 1	6A2FA0
 1	6c1f2b7e-6a0e-4c8f-9f63-1a7a2d0c4e11
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
@@ -1597,13 +1608,14 @@
 1	8sky
 1	8tesla_red
 2	9
+1	90
 1	90% under 5 s, 130% to 8 s, 200% to 15 s, 300% to 22 s, 450% beyond (an ultimate x1.25)
 1	9fan_mad
 1	9nova_red
 1	9sweep_mad
 1	9x5
 27	:
-43	: 
+44	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1674,6 +1686,7 @@
 1	:textures/models/armor/
 2	;
 7	; 
+1	; %d moves, %.1f a minute, longest wait %d ticks
 1	; epoch 
 1	; fixing:
 1	; it wasn't addressed: start with 'wisp'
@@ -2019,10 +2032,12 @@
 1	Armor toughness, capped at 20 by the attribute. Resists armor being eaten
 1	Armour
 1	Armour doesn't stop what he does. He takes health, not hits.
+1	Arzuros
 8	ArzurosAttackTimer
+1	ArzurosEntity
 7	ArzurosLeapTimer
 5	ArzurosLeapTimerATK
-8	ArzurosWATimer
+7	ArzurosWATimer
 1	Ash everywhere, the ground trembling, red pulsing in the sky. Ignis isn't awake. It's only a sign that something down here heard the gate held. Don't panic. Panic a little.
 1	Ashwick
 1	Ask 'what enchants are on this' about what's in your hand, or 'what's my armor' for a stat.
@@ -2106,16 +2121,20 @@
 1	Banner-boy's right there. I've marked him. You're welcome.
 1	Bare hands. Bold.
 1	Bargain\\n
+1	Barioth
 8	BariothAttackTimer
+1	BariothEntity
 7	BariothLeapTimer
 5	BariothLeapTimerATK
-10	BariothProjectileTimer
-9	BariothWATimer
+8	BariothProjectileTimer
+7	BariothWATimer
+1	Basarios
 8	BasariosAttackTimer
+1	BasariosEntity
 7	BasariosLeapTimer
 5	BasariosLeapTimerATK
-9	BasariosProjectileTimer
-8	BasariosWATimer
+8	BasariosProjectileTimer
+7	BasariosWATimer
 1	Base
 1	Base maximum health, for a single player. Only applies to a newly
 1	Be honest. Is {me} ever going to build a roof?
@@ -2386,6 +2405,7 @@
 5	D
 1	D door use: 
 1	D door: none found in this piece
+1	DATA_
 1	DATA_STAGE
 1	DEATH_COUNTDOWN only. Deaths granted per player counted at the
 1	DEATH_COUNTDOWN only. Minimum total budget, whatever the player count
@@ -3981,6 +4001,8 @@
 4	Leap Cheque Attack (End)
 5	Leap Cheque Attack (Loop)
 5	Leap Cheque Attack (Start)
+2	LeapTimer
+1	LeapTimerATK
 1	Learns a new trait at each threshold.
 1	Leave\\nEnd the run now and keep your rewards.\\nBeating the boss pays 50% more.
 1	Leaves burning ground behind it.
@@ -4298,9 +4320,10 @@
 2	Names
 8	NargaAttackTimer
 7	NargaWATimer
+1	Nargacuga
+1	NargacugaEntity
 7	NargacugaLeapTimer
 5	NargacugaLeapTimerATK
-1	NargacugaWATimer
 1	Natural spawns: each minute, each eligible player has a 1 in this chance of one rising near them (0 turns natural spawns off).
 1	Natural spawns: only around players at least this many blocks from the Overworld's spawn, and only in the deep ocean.
 1	Near a boss someone has soloed, show \\"Soloed by\\" with their faces and names top left.
@@ -4943,10 +4966,12 @@
 1	Rewards: gem dust x2, material x0.75.
 1	Rewards: material x1.4, no gem dust.
 1	Rewards: three times the sigil chances.
+1	Rheno
 8	RhenoAttackTimer
 7	RhenoLeapTimer
 5	RhenoLeapTimerATK
-8	RhenoWATimer
+7	RhenoWATimer
+1	RhenokaikaEntity
 1	Rho
 5	Rhyza
 1	Right Button
@@ -5390,10 +5415,12 @@
 1	Tell {you} to eat something.
 2	Tempered
 1	Tessellation stages must be paired
+1	Tetsucabra
 8	TetsucabraAttackTimer
+1	TetsucabraEntity
 7	TetsucabraLeapTimer
 5	TetsucabraLeapTimerATK
-8	TetsucabraWATimer
+7	TetsucabraWATimer
 3	Text
 42	Texture
 1	Thank you for saying it. I mean that.
@@ -5845,7 +5872,7 @@
 1	Time to 
 1	Time's up!
 1	Time. What is left falls to dust.
-1	Timer
+2	Timer
 1	Timer set: 
 1	Timers and recipes
 2	Tip
@@ -5945,11 +5972,13 @@
 30	Upperleg2
 1	Upsilon
 1	Ur-Ghast down.
+1	Ura
 8	UraAttackTimer
 7	UraLeapTimer
 5	UraLeapTimerATK
-8	UraWATimer
+7	UraWATimer
 5	UragRollTimer
+1	UragaanEntity
 1	Usage: VoiceBench <clips dir> [whisper dir] [--ptt] [--threads N]
 1	Use blockedEffects below to block specific ids.
 1	Use: enter the dungeon
@@ -6363,10 +6392,12 @@
 1	Yours is the better listener, then.
 1	Yours looks tired.
 11	Z
+1	Zamtrios
 8	ZamtriosAttackTimer
+1	ZamtriosEntity
 7	ZamtriosLeapTimer
-4	ZamtriosLeapTimerATK
-8	ZamtriosWATimer
+5	ZamtriosLeapTimerATK
+7	ZamtriosWATimer
 1	Zero deaths. I'm impressed. And suspicious.
 2	Zerobarbecue117
 1	Zerobarbecue117   3:20
@@ -7389,7 +7420,7 @@
 2	aim
 3	aim_at
 1	aint
-4	air
+5	air
 2	airCutActive
 1	airCutNextIsFirstAnim
 2	airCutTimer
@@ -7636,6 +7667,7 @@
 1	animation.thurst
 3	animation.walk
 6	animation_length
+1	animationprocedure
 5	animations
 1	animations/abyssal/abyssal_corrupter.animation.json
 1	animations/armor/
@@ -10277,7 +10309,7 @@
 1	doing this
 1	domain
 1	dominion
-8	done
+9	done
 4	dont
 1	dont appear
 1	dont bring
@@ -11187,7 +11219,10 @@
 37	fill 
 1	fill -15 -61 -15 15 -61 15 minecraft:grass_block
 1	fill -24 -60 26 24 -50 26 minecraft:blackstone_bricks
+1	fill -24 -61 -12 24 -61 48 grass_block
 3	fill -24 -61 -24 24 -61 24 minecraft:polished_blackstone
+1	fill -24 -63 -12 24 -59 48 
+1	fill -24 -63 -12 24 -62 48 dirt
 2	fill -26 -60 -26 26 -57 26 minecraft:air
 1	fill -30 -61 -30 30 -61 30 minecraft:grass_block
 1	fill -30 -61 -30 30 -61 30 minecraft:polished_blackstone
@@ -11661,7 +11696,6 @@
 1	getSettingsForEntity
 1	getStackInSlot
 1	getStyle
-1	getSyncedAnimation
 1	getUpdatePacket
 1	getUpdateTag
 2	getValue
@@ -13288,7 +13322,7 @@
 1	identify this item
 3	idiot
 1	idk
-75	idle
+76	idle
 2	idle chatter
 2	idle2
 1	idle_1_to_knockdown
@@ -14530,6 +14564,7 @@
 3	m
 1	m3h
 1	m3h.only
+1	m3h.timeout
 5	m3h_
 1	m3h_bleeding
 1	m3h_guard_crush
@@ -15652,7 +15687,7 @@
 1	nobody likes me
 2	nobody likes you
 1	nocine
-15	none
+17	none
 1	none loaded
 1	nonesuch
 1	noo
@@ -16281,7 +16316,7 @@
 1	playtime
 21	please
 1	ples_wa_hitbox
-3	plesioth
+4	plesioth
 1	plesiothattack1
 1	plesiothattack1,plesiothattack2,plesiothattack3,plesiothattack4,plesiothattack5,plesiothattack6,plesiothroar,plesiothwildassault
 1	plesiothattack2
@@ -16327,6 +16362,7 @@
 1	pool
 1	pooling
 3	popo
+1	popoattack
 1	popotexture
 2	poppy
 1	pores
@@ -18515,6 +18551,7 @@
 2	tard
 1	tarded
 13	target
+1	target=
 4	targetAngle
 9	targetUUID
 1	target_eyes
@@ -19647,7 +19684,7 @@
 33	unchecked
 4	uncommon
 1	uncommon_material
-33	undefined
+35	undefined
 1	under a minute
 1	understood
 2	underwater
@@ -19919,6 +19956,7 @@
 1	wanna fight
 13	want
 1	want to cry
+1	wanted
 1	war banner
 2	war_banner
 1	warbeat
@@ -19952,7 +19990,7 @@
 1	watcha
 3	watcher
 1	watcher_enforcer
-4	water
+5	water
 1	water breathing
 3	water bucket
 1	water freezes into ice under your feet.

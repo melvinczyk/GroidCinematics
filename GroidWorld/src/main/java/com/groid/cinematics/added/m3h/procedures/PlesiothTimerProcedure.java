@@ -38,7 +38,7 @@ public class PlesiothTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("PlesiothAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("PlesiothAttackTimer", 150.0D);
+               entity.getPersistentData().putDouble("PlesiothAttackTimer", 68.0D /* GROID: was 150.0 */);
             } else {
                boolean var10000;
                label307: {
@@ -153,7 +153,7 @@ public class PlesiothTimerProcedure {
                            _datEntSetL.getEntityData().set(PlesiothEntity.DATA_plesattacks, false);
                         }
 
-                        entity.getPersistentData().putDouble("PlesiothAttackTimer", 150.0D);
+                        entity.getPersistentData().putDouble("PlesiothAttackTimer", 68.0D /* GROID: was 150.0 */);
                      }
                   }
                }
@@ -317,7 +317,7 @@ public class PlesiothTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("plestheme", 0.0D);
-               entity.getPersistentData().putDouble("PlesiothAttackTimer", 150.0D);
+               entity.getPersistentData().putDouble("PlesiothAttackTimer", 68.0D /* GROID: was 150.0 */);
                entity.getPersistentData().putDouble("PlesiothWATimer", 500.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;

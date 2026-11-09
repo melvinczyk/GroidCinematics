@@ -14,13 +14,13 @@ import org.slf4j.Logger;
 /**
  * GROID: {@code -Pautoshot=m3hall}: every attack of every ported M3H monster (added/m3h), filmed in third person. The originals pick their attacks themselves (a
  * timer, a landed hit, a roar on taking a target), so nothing is forced: the player stands as an unkillable target, provokes the monster and turns to face it,
- * and each attack animation the monster starts (read off its synced animation, or the swing for Bulldrome and Popo, which only swing) is shot four times as it
- * plays: {@code m3hall_<mob>_<animation>_<1-4>.png}. A monster is done when every attack in its list has been seen, or after {@link #TIMEOUT} ticks; the log names
+ * and each attack animation the monster starts (read off the client's animationprocedure, or the swing for Bulldrome and Popo, which only swing) is shot four times as it
+ * plays: {@code m3hall_<mob>_<animation>_<1-4>.png}. Each monster fights for {@link #TIMEOUT} ticks ({@code -Pm3htimeout}); the log names
  * what was not seen ({@code [m3hall]}). {@code -Pm3honly=arzuros,barioth} films a few.
  */
 final class M3hShots {
     private static final Logger LOG = LogUtils.getLogger();
-    private static final int TIMEOUT = 3600;
+    private static final int TIMEOUT = Integer.getInteger("m3h.timeout", 3600);
     private static final int[] FRAMES = {6, 18, 32, 50};
 
     /** mob, how far off it is summoned, the attack animations to see (from its animation file: attacks, roar, leap, wild assault, projectile). */
@@ -37,6 +37,9 @@ final class M3hShots {
             {"uragaan", "20", "uragaanattack1,uragaanattack2,uragaanattack3,uragaanattack4,uragaanattack5,uragaanroar,uragaanwildassault,leap"},
             {"zamtrios", "16", "zamtriosattack1,zamtriosattack2,zamtriosattack3,zamtriosattack4,zamtriosattack5,zamtriosroar,zamtrioswildassault,leap"},
     };
+
+    /** Whether the arena is the Plesioth's pool. */
+    private static final boolean[] pool = {false};
 
     private M3hShots() {}
 
@@ -72,8 +75,17 @@ final class M3hShots {
         List<String> names = new ArrayList<>();
         String[] last = {""};
         int[] t = {0};
+        int[] pace = {0, 0, 0};                             // moves started, longest gap, tick of the last
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "kill @e[type=!player]");
+            // the Plesioth is aquatic (water-bound pathing, a crawl on land): it is filmed in a pool, the rest on dry grass
+            boolean wet = name.equals("plesioth");
+            if (wet != pool[0]) {                       // only on a change: a fill that changes nothing says so in chat, over the frames
+                pool[0] = wet;
+                AutoShot.cmd(p, "fill -24 -63 -12 24 -59 48 " + (wet ? "water" : "air"));   // the player stands in it, waist deep
+                if (!wet) AutoShot.cmd(p, "fill -24 -63 -12 24 -62 48 dirt");
+                if (!wet) AutoShot.cmd(p, "fill -24 -61 -12 24 -61 48 grass_block");
+            }
             AutoShot.cmd(p, "tp @s 0.5 -60 0.5 0 0");
             return true;
         });
@@ -89,6 +101,7 @@ final class M3hShots {
             t[0]++;
             Entity e = p.serverLevel().getEntities((Entity) null, p.getBoundingBox().inflate(160), x -> x.getType().builtInRegistryHolder().key().location().toString().equals(type))
                     .stream().findFirst().orElse(null);
+            if (e == null && t[0] < 100) return false;   // the server lags the client at a world's start: the summon may not have run yet
             if (e == null) {
                 log(name + ": gone after " + t[0] + " ticks; seen " + seen);
                 return true;
@@ -96,11 +109,20 @@ final class M3hShots {
             // keep the player in reach and looking at it: the camera sits behind the player
             if (t[0] % 4 == 0) AutoShot.cmd(p, "tp @s ~ ~ ~ facing entity @e[type=" + type + ",limit=1] feet");
             if (t[0] % 100 == 0 && p.distanceTo(e) > 40) AutoShot.cmd(p, "tp @s " + e.getX() + " " + e.getY() + " " + (e.getZ() - 14) + " 0 0");
-            String anim = anim(e);
+            Entity seenBy = mc.level == null ? null : mc.level.getEntity(e.getId());   // what the client plays, not what the server asked for
+            String anim = anim(seenBy == null ? e : seenBy, expect.contains("attack"));
+            if (t[0] % 100 == 0) log(name + " state at " + t[0] + ": " + state(e, p));
             if (!anim.equals(last[0])) {
                 last[0] = anim;
+                if (expect.contains(anim)) {   // the pace: every move it starts, and the longest wait between two
+                    pace[0]++;
+                    pace[1] = Math.max(pace[1], t[0] - pace[2]);
+                    pace[2] = t[0];
+                    log(name + " move " + anim + " at " + t[0]);
+                }
                 if (expect.contains(anim) && seen.add(anim)) {
-                    log(name + " " + anim + " at " + t[0]);
+                    // how far the player is from the monster's centre, against its half-width: under it means the player stands inside the monster
+                    log(name + " " + anim + " at " + t[0] + String.format(" (player %.1f from centre, half-width %.1f)", Math.sqrt(Math.pow(p.getX() - e.getX(), 2) + Math.pow(p.getZ() - e.getZ(), 2)), e.getBbWidth() / 2));
                     names.add(anim);
                     pending.add(new int[] {0, names.size() - 1});
                 }
@@ -112,10 +134,11 @@ final class M3hShots {
                 if (s[0] >= FRAMES[FRAMES.length - 1]) pending.remove(s);
             }
             boolean all = seen.containsAll(expect) && pending.isEmpty();
-            if (all || t[0] >= TIMEOUT) {
+            if (t[0] >= TIMEOUT && pending.isEmpty()) {   // the whole time, every monster: the pace is measured over it
                 Set<String> missing = new LinkedHashSet<>(expect);
                 missing.removeAll(seen);
-                log(name + (all ? ": every attack seen" : ": timed out") + " after " + t[0] + " ticks; not seen " + missing);
+                log(name + (all ? ": every attack seen" : ": timed out") + " after " + t[0] + " ticks; not seen " + missing
+                        + String.format("; %d moves, %.1f a minute, longest wait %d ticks", pace[0], pace[0] * 1200.0 / t[0], Math.max(pace[1], t[0] - pace[2])));
                 return true;
             }
             return false;
@@ -124,11 +147,35 @@ final class M3hShots {
         AutoShot.wait(20);
     }
 
-    /** The animation it is playing: the originals' synced animation, or "attack" while Bulldrome and Popo swing. */
-    private static String anim(Entity e) {
-        if (e instanceof LivingEntity l && l.swinging) return "attack";
+    /** What its AI is waiting on: its true DATA_ flags, its timers, its target, how far the player is, its effects, its running goals. */
+    private static String state(Entity e, ServerPlayer p) {
+        StringBuilder b = new StringBuilder();
+        for (java.lang.reflect.Field f : e.getClass().getFields())
+            if (f.getName().startsWith("DATA_") && java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                try {
+                    Object v = e.getEntityData().get((net.minecraft.network.syncher.EntityDataAccessor<?>) f.get(null));
+                    if (Boolean.TRUE.equals(v)) b.append(f.getName().substring(5)).append(' ');
+                } catch (ReflectiveOperationException ignored) {}
+            }
+        for (String k : e.getPersistentData().getAllKeys()) if (k.contains("Timer")) b.append(k).append('=').append((int) e.getPersistentData().getDouble(k)).append(' ');
+        if (e instanceof net.minecraft.world.entity.Mob m) {
+            b.append("target=").append(m.getTarget() == null ? "none" : m.getTarget().getType().toShortString());
+            m.goalSelector.getRunningGoals().forEach(g -> b.append(" goal=").append(g.getGoal().getClass().getName().replaceAll(".*\\.", "")));
+            var path = m.getNavigation().getPath();
+            b.append(" path=").append(path == null ? "none" : path.isDone() ? "done" : (path.getNextNodeIndex() + "/" + path.getNodeCount() + "->" + path.getTarget().toShortString()));
+            b.append(String.format(" move=%s speed=%.2f v=%.2f yaw=%.0f", m.getMoveControl().hasWanted() ? "wanted" : "idle", m.getSpeed(), m.getDeltaMovement().horizontalDistance(), m.getYRot()));
+            m.getActiveEffects().forEach(x -> b.append(" fx=").append(x.getEffect().getDescriptionId().replaceAll(".*\\.", "")).append(x.getAmplifier()));
+        }
+        b.append(String.format(" dist=%.1f dy=%.1f", Math.sqrt(Math.pow(p.getX() - e.getX(), 2) + Math.pow(p.getZ() - e.getZ(), 2)), p.getY() - e.getY()));
+        return b.toString();
+    }
+
+    /** The animation it is playing: the client's {@code animationprocedure} (what its "procedure" controller plays, "empty" between), or "attack" while
+     *  Bulldrome and Popo swing. */
+    private static String anim(Entity e, boolean swings) {
+        if (swings && e instanceof LivingEntity l && l.swinging) return "attack";
         try {
-            Object a = e.getClass().getMethod("getSyncedAnimation").invoke(e);
+            Object a = e.getClass().getField("animationprocedure").get(e);
             return a == null ? "" : a.toString();
         } catch (ReflectiveOperationException ex) {
             return "";

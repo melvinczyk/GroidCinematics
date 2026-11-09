@@ -38,7 +38,7 @@ public class RhenoTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("RhenoAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("RhenoAttackTimer", 125.0D);
+               entity.getPersistentData().putDouble("RhenoAttackTimer", 56.0D /* GROID: was 125.0 */);
             } else {
                boolean var10000;
                label303: {
@@ -153,7 +153,7 @@ public class RhenoTimerProcedure {
                            _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoattack, false);
                         }
 
-                        entity.getPersistentData().putDouble("RhenoAttackTimer", 125.0D);
+                        entity.getPersistentData().putDouble("RhenoAttackTimer", 56.0D /* GROID: was 125.0 */);
                      }
                   }
                }
@@ -313,9 +313,9 @@ public class RhenoTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("rhenotheme", 0.0D);
-               entity.getPersistentData().putDouble("RhenoLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("RhenoLeapTimer", 27.0D /* GROID: was 60.0 */);
                entity.getPersistentData().putDouble("RhenoLeapTimerATK", 1.0D);
-               entity.getPersistentData().putDouble("RhenoAttackTimer", 125.0D);
+               entity.getPersistentData().putDouble("RhenoAttackTimer", 56.0D /* GROID: was 125.0 */);
                entity.getPersistentData().putDouble("RhenoWATimer", 250.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;

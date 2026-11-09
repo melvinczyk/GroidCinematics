@@ -38,7 +38,7 @@ public class ArzurosTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("ArzurosAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("ArzurosAttackTimer", 110.0D);
+               entity.getPersistentData().putDouble("ArzurosAttackTimer", 50.0D /* GROID: was 110.0 */);
             } else {
                boolean var10000;
                label300: {
@@ -153,7 +153,7 @@ public class ArzurosTimerProcedure {
                            _datEntSetL.getEntityData().set(ArzurosEntity.DATA_arzurosattack, false);
                         }
 
-                        entity.getPersistentData().putDouble("ArzurosAttackTimer", 110.0D);
+                        entity.getPersistentData().putDouble("ArzurosAttackTimer", 50.0D /* GROID: was 110.0 */);
                      }
                   }
                }
@@ -313,9 +313,9 @@ public class ArzurosTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("arzutheme", 0.0D);
-               entity.getPersistentData().putDouble("ArzurosAttackTimer", 110.0D);
+               entity.getPersistentData().putDouble("ArzurosAttackTimer", 50.0D /* GROID: was 110.0 */);
                entity.getPersistentData().putDouble("ArzurosWATimer", 240.0D);
-               entity.getPersistentData().putDouble("ArzurosLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("ArzurosLeapTimer", 27.0D /* GROID: was 60.0 */);
                entity.getPersistentData().putDouble("ArzurosLeapTimerATK", 1.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;
