@@ -172,7 +172,7 @@ public class RhenoWildAssaultProcedure {
                _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoWA, false);
             }
 
-            sourceentity.getPersistentData().putDouble("RhenoLeapTimer", 320.0D);
+            sourceentity.getPersistentData().putDouble("RhenoLeapTimer", 100.0D);
          }
 
       }

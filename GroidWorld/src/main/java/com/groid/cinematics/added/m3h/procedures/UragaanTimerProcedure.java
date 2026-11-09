@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.Comparator;
 import com.groid.cinematics.added.m3h.entity.UragaanEntity;
@@ -38,7 +39,7 @@ public class UragaanTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("UraAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("UraAttackTimer", 115.0D);
+               entity.getPersistentData().putDouble("UraAttackTimer", 36.0D);
             } else {
                boolean var10000;
                label303: {
@@ -102,7 +103,7 @@ public class UragaanTimerProcedure {
             }
 
             if (entity.getPersistentData().getDouble("UraWATimer") == 0.0D) {
-               entity.getPersistentData().putDouble("UraWATimer", 300.0D);
+               entity.getPersistentData().putDouble("UraWATimer", 150.0D);
             } else {
                entity.getPersistentData().putDouble("UraWATimer", entity.getPersistentData().getDouble("UraWATimer") - 1.0D);
             }
@@ -153,7 +154,7 @@ public class UragaanTimerProcedure {
                            _datEntSetL.getEntityData().set(UragaanEntity.DATA_uragaanattack, false);
                         }
 
-                        entity.getPersistentData().putDouble("UraAttackTimer", 115.0D);
+                        entity.getPersistentData().putDouble("UraAttackTimer", 36.0D);
                      }
                   }
                }
@@ -313,10 +314,10 @@ public class UragaanTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("uragtheme", 0.0D);
-               entity.getPersistentData().putDouble("UraAttackTimer", 115.0D);
-               entity.getPersistentData().putDouble("UraLeapTimer", 150.0D);
+               entity.getPersistentData().putDouble("UraAttackTimer", 36.0D);
+               entity.getPersistentData().putDouble("UraLeapTimer", 47.0D);
                entity.getPersistentData().putDouble("UraLeapTimerATK", 1.0D);
-               entity.getPersistentData().putDouble("UraWATimer", 300.0D);
+               entity.getPersistentData().putDouble("UraWATimer", 150.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;
                   if (!_entity.level().isClientSide()) {
@@ -344,7 +345,7 @@ public class UragaanTimerProcedure {
                if (!var56) {
                   Vec3 _center = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                      if (world instanceof ServerLevel) {
                         ServerLevel _level = (ServerLevel)world;
    // GROID: boss theme not ported

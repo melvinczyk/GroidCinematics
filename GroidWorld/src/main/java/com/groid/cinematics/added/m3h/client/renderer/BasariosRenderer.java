@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.client.renderer;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.groid.cinematics.added.m3h.entity.BasariosEntity;
@@ -14,7 +15,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class BasariosRenderer extends GeoEntityRenderer<BasariosEntity> {
    public BasariosRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new BasariosModel());
-      this.shadowRadius = 4.0F;
+      this.shadowRadius = 3.0F * M3hBoot.SCALE;   // GROID: half the fitted box (M3hEntities)
    }
 
    public RenderType getRenderType(BasariosEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
@@ -22,7 +23,7 @@ public class BasariosRenderer extends GeoEntityRenderer<BasariosEntity> {
    }
 
    public void preRender(PoseStack poseStack, BasariosEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      float scale = 1.0F;
+      float scale = M3hBoot.SCALE;   // GROID: bigger
       this.scaleHeight = scale;
       this.scaleWidth = scale;
       super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);

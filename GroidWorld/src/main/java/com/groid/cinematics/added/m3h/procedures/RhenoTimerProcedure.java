@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.Comparator;
 import com.groid.cinematics.added.m3h.entity.RhenokaikaEntity;
@@ -38,7 +39,7 @@ public class RhenoTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("RhenoAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("RhenoAttackTimer", 125.0D);
+               entity.getPersistentData().putDouble("RhenoAttackTimer", 39.0D);
             } else {
                boolean var10000;
                label303: {
@@ -102,7 +103,7 @@ public class RhenoTimerProcedure {
             }
 
             if (entity.getPersistentData().getDouble("RhenoWATimer") == 0.0D) {
-               entity.getPersistentData().putDouble("RhenoWATimer", 260.0D);
+               entity.getPersistentData().putDouble("RhenoWATimer", 130.0D);
             } else {
                entity.getPersistentData().putDouble("RhenoWATimer", entity.getPersistentData().getDouble("RhenoWATimer") - 1.0D);
             }
@@ -153,7 +154,7 @@ public class RhenoTimerProcedure {
                            _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoattack, false);
                         }
 
-                        entity.getPersistentData().putDouble("RhenoAttackTimer", 125.0D);
+                        entity.getPersistentData().putDouble("RhenoAttackTimer", 39.0D);
                      }
                   }
                }
@@ -313,10 +314,10 @@ public class RhenoTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("rhenotheme", 0.0D);
-               entity.getPersistentData().putDouble("RhenoLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("RhenoLeapTimer", 19.0D);
                entity.getPersistentData().putDouble("RhenoLeapTimerATK", 1.0D);
-               entity.getPersistentData().putDouble("RhenoAttackTimer", 125.0D);
-               entity.getPersistentData().putDouble("RhenoWATimer", 250.0D);
+               entity.getPersistentData().putDouble("RhenoAttackTimer", 39.0D);
+               entity.getPersistentData().putDouble("RhenoWATimer", 125.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;
                   if (!_entity.level().isClientSide()) {
@@ -344,7 +345,7 @@ public class RhenoTimerProcedure {
                if (!var56) {
                   Vec3 _center = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                      if (world instanceof ServerLevel) {
                         ServerLevel _level = (ServerLevel)world;
    // GROID: boss theme not ported

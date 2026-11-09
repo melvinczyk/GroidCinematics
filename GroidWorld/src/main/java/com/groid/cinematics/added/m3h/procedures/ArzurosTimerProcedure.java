@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.Comparator;
 import com.groid.cinematics.added.m3h.entity.ArzurosEntity;
@@ -38,7 +39,7 @@ public class ArzurosTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("ArzurosAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("ArzurosAttackTimer", 110.0D);
+               entity.getPersistentData().putDouble("ArzurosAttackTimer", 34.0D);
             } else {
                boolean var10000;
                label300: {
@@ -102,7 +103,7 @@ public class ArzurosTimerProcedure {
             }
 
             if (entity.getPersistentData().getDouble("ArzurosWATimer") == 0.0D) {
-               entity.getPersistentData().putDouble("ArzurosWATimer", 240.0D);
+               entity.getPersistentData().putDouble("ArzurosWATimer", 120.0D);
             } else {
                entity.getPersistentData().putDouble("ArzurosWATimer", entity.getPersistentData().getDouble("ArzurosWATimer") - 1.0D);
             }
@@ -153,7 +154,7 @@ public class ArzurosTimerProcedure {
                            _datEntSetL.getEntityData().set(ArzurosEntity.DATA_arzurosattack, false);
                         }
 
-                        entity.getPersistentData().putDouble("ArzurosAttackTimer", 110.0D);
+                        entity.getPersistentData().putDouble("ArzurosAttackTimer", 34.0D);
                      }
                   }
                }
@@ -313,9 +314,9 @@ public class ArzurosTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("arzutheme", 0.0D);
-               entity.getPersistentData().putDouble("ArzurosAttackTimer", 110.0D);
-               entity.getPersistentData().putDouble("ArzurosWATimer", 240.0D);
-               entity.getPersistentData().putDouble("ArzurosLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("ArzurosAttackTimer", 34.0D);
+               entity.getPersistentData().putDouble("ArzurosWATimer", 120.0D);
+               entity.getPersistentData().putDouble("ArzurosLeapTimer", 19.0D);
                entity.getPersistentData().putDouble("ArzurosLeapTimerATK", 1.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;
@@ -339,7 +340,7 @@ public class ArzurosTimerProcedure {
                if (!var55) {
                   Vec3 _center = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                      if (world instanceof ServerLevel) {
                         ServerLevel _level = (ServerLevel)world;
    // GROID: boss theme not ported

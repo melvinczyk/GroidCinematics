@@ -35,6 +35,61 @@ import net.minecraftforge.registries.RegistryObject;
 public final class M3hBoot {
     private M3hBoot() {}
 
+    /**
+     * GROID tuning: how much faster than the original the monsters move, animate and land their queued blows (the attacks' {@link #queueServerWork} delays and
+     * their slowness shrink by it; tools/port_m3h.py writes it into the ported code). 1 is the original.
+     */
+    public static final float SPEED = 2.0F;
+    /** GROID: how much bigger than the original (fitted) size they are drawn and boxed, and how far round their target each blow reaches. */
+    public static final float SCALE = 1.5F;   // tools/port_m3h.py SPEED must match (the attack clocks are scaled at port time)
+
+    /**
+     * GROID: how hard a monster's blows land: its attack-damage attribute over the base of 1 the port gives it (Bulldrome, Popo and Bullfango keep the original's
+     * base, their melee is their attack). Anything that raises the attribute (a command, a pack's scaling, a difficulty mod) raises every attack, projectile and
+     * wild assault with it. 1 for anything that is not an M3H monster.
+     */
+    public static float power(net.minecraft.world.entity.Entity e) {
+        if (!(e instanceof net.minecraft.world.entity.LivingEntity l) || !isMonster(e)) return 1F;
+        var a = l.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        return a == null || a.getBaseValue() <= 0 ? 1F : (float) (a.getValue() / a.getBaseValue());
+    }
+
+    /** {@link #power} of the nearest M3H monster (a wild assault's hitbox has no owner of its own: it is spawned at its monster's feet). */
+    public static float powerNear(net.minecraft.world.level.LevelAccessor world, double x, double y, double z) {
+        var c = new net.minecraft.world.phys.Vec3(x, y, z);
+        return world.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(16), M3hBoot::isMonster).stream()
+                .min(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(c))).map(M3hBoot::power).orElse(1F);
+    }
+
+    private static boolean isMonster(net.minecraft.world.entity.Entity e) {
+        return SUMMONABLE.values().stream().anyMatch(t -> t.get() == e.getType());
+    }
+
+    /** GROID: how close a monster comes before it strikes, squared, centre to centre: its edge within a block of the target's (the original's reach stopped it well short). */
+    public static double reachSqr(net.minecraft.world.entity.Entity mob, net.minecraft.world.entity.Entity target) {
+        double r = mob.getBbWidth() * 0.5 + target.getBbWidth() * 0.5 + 1.0;
+        return r * r;
+    }
+
+    /**
+     * GROID: the monsters' leap, aimed. The original shoved it toward a point 10 blocks along its view at half that distance a tick (40 blocks of flight, past
+     * its target); here it jumps as high (1 block a tick up) and far enough to come down at the target's edge: in the air a mob keeps 0.91 of its speed a tick, so
+     * over the ~25 ticks of the jump it travels about 10.4 times its starting speed.
+     */
+    public static void leap(net.minecraft.world.entity.Entity e) {
+        net.minecraft.world.entity.LivingEntity t = e instanceof net.minecraft.world.entity.Mob m ? m.getTarget() : null;
+        if (t == null) {
+            e.push(0, 1.0D, 0);
+            return;
+        }
+        double dx = t.getX() - e.getX(), dz = t.getZ() - e.getZ(), d = Math.sqrt(dx * dx + dz * dz);
+        double go = Math.max(0, d - e.getBbWidth() * 0.5 - t.getBbWidth() * 0.5);
+        double v = Math.min(2.5D, go / 10.4D);
+        if (d > 1.0E-3) e.push(dx / d * v, 1.0D, dz / d * v);
+        else e.push(0, 1.0D, 0);
+        e.hurtMarked = true;
+    }
+
     /** What {@code /groid m3h summon} can name. */
     private static final Map<String, RegistryObject<? extends EntityType<?>>> SUMMONABLE = new LinkedHashMap<>();
 
@@ -45,6 +100,7 @@ public final class M3hBoot {
         M3hParticles.REGISTRY.register(modBus);
         modBus.addListener(M3hEntities::attributes);
         MinecraftForge.EVENT_BUS.addListener(M3hBoot::tick);
+        MinecraftForge.EVENT_BUS.addListener(M3hAnimations::onTick);
         SUMMONABLE.put("arzuros", M3hEntities.ARZUROS);
         SUMMONABLE.put("barioth", M3hEntities.BARIOTH);
         SUMMONABLE.put("basarios", M3hEntities.BASARIOS);
@@ -68,7 +124,7 @@ public final class M3hBoot {
     private static final Collection<AbstractMap.SimpleEntry<Runnable, Integer>> WORK = new ConcurrentLinkedQueue<>();
 
     public static void queueServerWork(int tick, Runnable action) {
-        if (Thread.currentThread().getThreadGroup() == SidedThreadGroups.SERVER) WORK.add(new AbstractMap.SimpleEntry<>(action, tick));
+        if (Thread.currentThread().getThreadGroup() == SidedThreadGroups.SERVER) WORK.add(new AbstractMap.SimpleEntry<>(action, Math.max(1, Math.round(tick / SPEED))));
     }
 
     private static void tick(TickEvent.ServerTickEvent event) {

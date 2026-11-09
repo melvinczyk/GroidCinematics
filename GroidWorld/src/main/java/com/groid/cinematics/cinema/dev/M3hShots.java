@@ -12,9 +12,9 @@ import net.minecraft.world.entity.LivingEntity;
 import org.slf4j.Logger;
 
 /**
- * GROID: {@code -Pautoshot=m3hall}: every attack of every ported M3H monster (added/m3h), filmed in third person. The originals pick their attacks themselves (a
- * timer, a landed hit, a roar on taking a target), so nothing is forced: the player stands as an unkillable target, provokes the monster and turns to face it,
- * and each attack animation the monster starts (read off its synced animation, or the swing for Bulldrome and Popo, which only swing) is shot four times as it
+ * GROID: {@code -Pautoshot=m3hall}: every attack of every ported M3H monster (added/m3h), filmed from the side. The originals pick their attacks themselves (a
+ * timer, a landed hit, a roar on taking a target), so nothing is forced: an iron golem that cannot move or die stands as the target (the golem provokes it), and
+ * the player, a spectator, is the camera, kept square to the fight and back for the monster's size. Each attack animation the monster starts (read off its animationprocedure, or the swing for Bulldrome and Popo, which only swing) is shot four times as it
  * plays: {@code m3hall_<mob>_<animation>_<1-4>.png}. A monster is done when every attack in its list has been seen, or after {@link #TIMEOUT} ticks; the log names
  * what was not seen ({@code [m3hall]}). {@code -Pm3honly=arzuros,barioth} films a few.
  */
@@ -57,7 +57,8 @@ final class M3hShots {
             AutoShot.cmd(p, "effect give @s regeneration infinite 255 true");
             AutoShot.cmd(p, "effect give @s saturation infinite 255 true");
             AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true");
-            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            mc.options.setCameraType(CameraType.FIRST_PERSON);   // a spectator's eye is the camera
+            mc.getEntityRenderDispatcher().setRenderHitBoxes(true);   // the boxes drawn, to check them against the models
             return true;
         });
         for (String[] m : MOBS) if (want == null || want.contains(m[0])) mob(m);
@@ -74,7 +75,11 @@ final class M3hShots {
         int[] t = {0};
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "kill @e[type=!player]");
-            AutoShot.cmd(p, "tp @s 0.5 -60 0.5 0 0");
+            AutoShot.cmd(p, "gamemode spectator");       // the camera: no monster takes a spectator for its target
+            // the target: an iron golem that cannot move, fight back or die. The monster's blows on it start its attacks (LivingAttackEvent), as on a player
+            AutoShot.cmd(p, "summon minecraft:iron_golem 0.5 -60 0.5 {NoAI:1b,Tags:[\"m3hdummy\"],PersistenceRequired:1b,Rotation:[0f,0f]}");
+            AutoShot.cmd(p, "effect give @e[tag=m3hdummy] resistance infinite 255 true");
+            AutoShot.cmd(p, "effect give @e[tag=m3hdummy] regeneration infinite 255 true");
             return true;
         });
         AutoShot.wait(20);
@@ -84,18 +89,23 @@ final class M3hShots {
             return true;
         });
         AutoShot.wait(10);
-        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "damage @e[type=" + type + ",limit=1] 1 minecraft:player_attack by @p"); return true; });   // provoked: Popo only fights back
+        // provoked by the golem: its hurt-by goal takes the golem for its target (the roar comes with it)
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "damage @e[type=" + type + ",limit=1] 1 minecraft:mob_attack by @e[tag=m3hdummy,limit=1]"); return true; });
         AutoShot.step((mc, p) -> {
             t[0]++;
-            Entity e = p.serverLevel().getEntities((Entity) null, p.getBoundingBox().inflate(160), x -> x.getType().builtInRegistryHolder().key().location().toString().equals(type))
+            Entity e = p.serverLevel().getEntities((Entity) null, new net.minecraft.world.phys.AABB(-200, -100, -200, 200, 100, 200), x -> x.getType().builtInRegistryHolder().key().location().toString().equals(type))
                     .stream().findFirst().orElse(null);
-            if (e == null) {
-                log(name + ": gone after " + t[0] + " ticks; seen " + seen);
+            Entity dummy = p.serverLevel().getEntities((Entity) null, new net.minecraft.world.phys.AABB(-200, -100, -200, 200, 100, 200), x -> x.getTags().contains("m3hdummy"))
+                    .stream().findFirst().orElse(null);
+            if (e == null || dummy == null) {
+                log(name + ": " + (e == null ? "monster" : "dummy") + " gone after " + t[0] + " ticks; seen " + seen);
                 return true;
             }
-            // keep the player in reach and looking at it: the camera sits behind the player
-            if (t[0] % 4 == 0) AutoShot.cmd(p, "tp @s ~ ~ ~ facing entity @e[type=" + type + ",limit=1] feet");
-            if (t[0] % 100 == 0 && p.distanceTo(e) > 40) AutoShot.cmd(p, "tp @s " + e.getX() + " " + e.getY() + " " + (e.getZ() - 14) + " 0 0");
+            if (e instanceof net.minecraft.world.entity.Mob mob && mob.getTarget() == null && t[0] % 40 == 0)
+                AutoShot.cmd(p, "damage @e[type=" + type + ",limit=1] 1 minecraft:mob_attack by @e[tag=m3hdummy,limit=1]");
+            if (dummy.distanceToSqr(0.5, -60, 0.5) > 400) dummy.teleportTo(0.5, -60, 0.5);   // flung too far: back to the middle
+            camera(p, e, dummy);
+            mc.gui.getChat().clearMessages(false);
             String anim = anim(e);
             if (!anim.equals(last[0])) {
                 last[0] = anim;
@@ -124,11 +134,28 @@ final class M3hShots {
         AutoShot.wait(20);
     }
 
+    /** The camera from the side of the fight: square to the line between monster and golem, far enough back for the monster's size, a little above. */
+    private static void camera(ServerPlayer p, Entity e, Entity dummy) {
+        double mx = (e.getX() + dummy.getX()) / 2, my = Math.min(e.getY(), dummy.getY()), mz = (e.getZ() + dummy.getZ()) / 2;
+        double dx = e.getX() - dummy.getX(), dz = e.getZ() - dummy.getZ(), len = Math.sqrt(dx * dx + dz * dz);
+        if (len < 1) {           // on top of each other: square to the monster's own facing
+            double r = Math.toRadians(e.getYRot());
+            dx = -Math.sin(r);
+            dz = Math.cos(r);
+            len = 1;
+        }
+        double back = Math.max(12, e.getBbWidth() * 2.5 + 6);
+        double cx = mx - dz / len * back, cz = mz + dx / len * back, cy = my + e.getBbHeight() * 0.6 + 4;
+        double fx = mx - cx, fy = my + e.getBbHeight() * 0.5 - cy, fz = mz - cz;
+        float yaw = (float) (Math.toDegrees(Math.atan2(fz, fx)) - 90), pitch = (float) -Math.toDegrees(Math.atan2(fy, Math.sqrt(fx * fx + fz * fz)));
+        p.teleportTo(p.serverLevel(), cx, cy, cz, yaw, pitch);
+    }
+
     /** The animation it is playing: the originals' synced animation, or "attack" while Bulldrome and Popo swing. */
     private static String anim(Entity e) {
         if (e instanceof LivingEntity l && l.swinging) return "attack";
         try {
-            Object a = e.getClass().getMethod("getSyncedAnimation").invoke(e);
+            Object a = e.getClass().getField("animationprocedure").get(e);   // the synced value is cleared the next tick (M3hAnimations)
             return a == null ? "" : a.toString();
         } catch (ReflectiveOperationException ex) {
             return "";

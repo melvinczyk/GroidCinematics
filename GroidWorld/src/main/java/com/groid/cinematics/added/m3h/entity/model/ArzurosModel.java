@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.entity.model;
 
+import com.groid.cinematics.added.m3h.M3hRootMotion;
 import com.groid.cinematics.added.m3h.entity.ArzurosEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.constant.DataTickets;
@@ -22,6 +23,7 @@ public class ArzurosModel extends GeoModel<ArzurosEntity> {
    }
 
    public void setCustomAnimations(ArzurosEntity animatable, long instanceId, AnimationState animationState) {
+      M3hRootMotion.cancel(this, animatable, animatable.animationprocedure);   // GROID: the entity walks the root track (M3hRootMotion)
       CoreGeoBone head = this.getAnimationProcessor().getBone("head");
       if (head != null) {
          EntityModelData entityData = (EntityModelData)animationState.getData(DataTickets.ENTITY_MODEL_DATA);

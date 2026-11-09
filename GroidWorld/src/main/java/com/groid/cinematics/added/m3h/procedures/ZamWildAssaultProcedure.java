@@ -178,7 +178,7 @@ public class ZamWildAssaultProcedure {
                _datEntSetL.getEntityData().set(ZamtriosEntity.DATA_zamWA, false);
             }
 
-            sourceentity.getPersistentData().putDouble("ZamtriosLeapTimer", 340.0D);
+            sourceentity.getPersistentData().putDouble("ZamtriosLeapTimer", 106.0D);
          }
 
       }

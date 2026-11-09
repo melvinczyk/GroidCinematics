@@ -1,5 +1,8 @@
 package com.groid.cinematics.added.m3h.entity;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import java.util.List;
 import com.groid.cinematics.added.m3h.M3hEntities;
 import net.minecraft.core.BlockPos;
@@ -97,10 +100,11 @@ public class PopoEntity extends Animal implements GeoEntity {
    protected void registerGoals() {
       super.registerGoals();
       this.goalSelector.addGoal(1, new RandomStrollGoal(this, 1.0D));
+      this.targetSelector.addGoal(0, new NearestAttackableTargetGoal(this, Player.class, true, false));   // GROID: always hostile
       this.targetSelector.addGoal(2, (new HurtByTargetGoal(this, new Class[0])).setAlertOthers(new Class[0]));
-      this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D, false) {
+      this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D * 1.25D, false) {
          protected double getAttackReachSqr(LivingEntity entity) {
-            return (double)(this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth());
+            return M3hBoot.reachSqr(this.mob, entity);   // GROID: edge to edge (M3hBoot.reachSqr)
          }
       });
       this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
@@ -172,11 +176,11 @@ public class PopoEntity extends Animal implements GeoEntity {
 
    public static AttributeSupplier.Builder createAttributes() {
       AttributeSupplier.Builder builder = Mob.createMobAttributes();
-      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.2D);
+      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.2D * M3hBoot.SPEED);
       builder = builder.add(Attributes.MAX_HEALTH, 40.0D);
       builder = builder.add(Attributes.ARMOR, 4.0D);
       builder = builder.add(Attributes.ATTACK_DAMAGE, 6.0D);
-      builder = builder.add(Attributes.FOLLOW_RANGE, 16.0D);
+      builder = builder.add(Attributes.FOLLOW_RANGE, 64.0D)   /* GROID: was 16.0 */;
       return builder.add(Attributes.ATTACK_KNOCKBACK, 0.5D);
    }
 
@@ -251,9 +255,9 @@ public class PopoEntity extends Animal implements GeoEntity {
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "attacking", 4, this::attackingPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate).setAnimationSpeed(M3hBoot.SPEED)});
+      data.add(new AnimationController[]{new AnimationController(this, "attacking", 4, this::attackingPredicate).setAnimationSpeed(M3hBoot.SPEED)});
+      data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate).setAnimationSpeed(M3hBoot.SPEED)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

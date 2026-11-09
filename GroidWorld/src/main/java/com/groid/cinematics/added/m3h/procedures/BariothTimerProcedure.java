@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.Comparator;
 import com.groid.cinematics.added.m3h.entity.BariothEntity;
@@ -42,7 +43,7 @@ public class BariothTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("BariothAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("BariothAttackTimer", 130.0D);
+               entity.getPersistentData().putDouble("BariothAttackTimer", 41.0D);
             } else {
                boolean var10000;
                label468: {
@@ -120,7 +121,7 @@ public class BariothTimerProcedure {
             }
 
             if (entity.getPersistentData().getDouble("BariothWATimer") == 0.0D) {
-               entity.getPersistentData().putDouble("BariothWATimer", 320.0D);
+               entity.getPersistentData().putDouble("BariothWATimer", 160.0D);
             } else {
                entity.getPersistentData().putDouble("BariothWATimer", entity.getPersistentData().getDouble("BariothWATimer") - 1.0D);
             }
@@ -202,8 +203,8 @@ public class BariothTimerProcedure {
                                  _datEntSetL.getEntityData().set(BariothEntity.DATA_bariothprojectiletimer, false);
                               }
 
-                              entity.getPersistentData().putDouble("BariothAttackTimer", 130.0D);
-                              entity.getPersistentData().putDouble("BariothProjectileTimer", 170.0D);
+                              entity.getPersistentData().putDouble("BariothAttackTimer", 41.0D);
+                              entity.getPersistentData().putDouble("BariothProjectileTimer", 53.0D);
                            }
                         }
                      }
@@ -212,7 +213,7 @@ public class BariothTimerProcedure {
             }
 
             if (entity.getPersistentData().getDouble("BariothProjectileTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("BariothProjectileTimer", 170.0D);
+               entity.getPersistentData().putDouble("BariothProjectileTimer", 53.0D);
             } else {
                entity.getPersistentData().putDouble("BariothProjectileTimer", entity.getPersistentData().getDouble("BariothProjectileTimer") - 1.0D);
             }
@@ -402,7 +403,7 @@ public class BariothTimerProcedure {
                   ((BariothEntity)entity).setAnimation("fly");
                }
 
-               entity.getPersistentData().putDouble("BariothLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("BariothLeapTimer", 19.0D);
             }
 
             label343: {
@@ -507,10 +508,10 @@ public class BariothTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("baritheme", 0.0D);
-               entity.getPersistentData().putDouble("BariothAttackTimer", 130.0D);
-               entity.getPersistentData().putDouble("BariothProjectileTimer", 170.0D);
-               entity.getPersistentData().putDouble("BariothWATimer", 320.0D);
-               entity.getPersistentData().putDouble("BariothLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("BariothAttackTimer", 41.0D);
+               entity.getPersistentData().putDouble("BariothProjectileTimer", 53.0D);
+               entity.getPersistentData().putDouble("BariothWATimer", 160.0D);
+               entity.getPersistentData().putDouble("BariothLeapTimer", 19.0D);
                entity.getPersistentData().putDouble("BariothLeapTimerATK", 1.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;
@@ -539,7 +540,7 @@ public class BariothTimerProcedure {
                if (!var81) {
                   Vec3 _center = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                      if (world instanceof ServerLevel) {
                         ServerLevel _level = (ServerLevel)world;
    // GROID: boss theme not ported

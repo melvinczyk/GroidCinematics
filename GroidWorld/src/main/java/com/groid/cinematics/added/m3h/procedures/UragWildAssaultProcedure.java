@@ -168,7 +168,7 @@ public class UragWildAssaultProcedure {
                _datEntSetL.getEntityData().set(UragaanEntity.DATA_uragaanWA, false);
             }
 
-            sourceentity.getPersistentData().putDouble("UraLeapTimer", 380.0D);
+            sourceentity.getPersistentData().putDouble("UraLeapTimer", 119.0D);
          }
 
       }

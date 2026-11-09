@@ -210,7 +210,7 @@ public class BasarWildAssaultProcedure {
                _datEntSetL.getEntityData().set(BasariosEntity.DATA_basariosWA, false);
             }
 
-            sourceentity.getPersistentData().putDouble("BasariosLeapTimer", 420.0D);
+            sourceentity.getPersistentData().putDouble("BasariosLeapTimer", 131.0D);
          }
 
       }

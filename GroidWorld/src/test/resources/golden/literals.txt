@@ -1,8 +1,8 @@
-728	
+729	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-726	 
+724	 
 18	  
 4	   
 1	    
@@ -174,7 +174,6 @@
 1	 / phase 
 2	 0
 5	 0 
-1	 0 0
 1	 0 10
 1	 0 5
 7	 0 90
@@ -438,6 +437,7 @@
 1	 goes into 
 1	 goes on 
 1	 goes where it lives.
+1	 gone after 
 1	 groidcinematics:
 1	 grounded 
 1	 h ago
@@ -1156,10 +1156,9 @@
 3	,\\n{\\"time\\":\\"
 1	,limit=1,sort=nearest]
 4	,limit=1]
-1	,limit=1] 1 minecraft:player_attack by @p
+2	,limit=1] 1 minecraft:mob_attack by @e[tag=m3hdummy,limit=1]
 1	,limit=1] 80 minecraft:player_attack by @p
 4	,limit=1] eyes
-1	,limit=1] feet
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
@@ -1306,6 +1305,7 @@
 1	.pdb
 153	.png
 1	.primary
+1	.procedures.
 1	.rise
 2	.sub
 1	.switch
@@ -1324,6 +1324,7 @@
 1	/assets/asterion/geckolib/models/physics/
 1	/assets/asterion/textures/physics/
 1	/assets/groidcinematics/animations/dragon_extra.json
+1	/assets/groidcinematics/m3h/root_motion.json
 3	/assets/groidcinematics/qa/
 1	/assets/groidcinematics/qa/wisp_dims.txt
 1	/assets/groidcinematics/qa/wisp_impressions.json
@@ -1603,7 +1604,7 @@
 1	9sweep_mad
 1	9x5
 27	:
-43	: 
+44	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1622,7 +1623,6 @@
 1	: experience level (
 1	: food (
 1	: found 
-1	: gone after 
 1	: hands drawn by Player Animator 
 1	: health (
 2	: history sampler not allocated 
@@ -2019,10 +2019,12 @@
 1	Armor toughness, capped at 20 by the attribute. Resists armor being eaten
 1	Armour
 1	Armour doesn't stop what he does. He takes health, not hits.
+1	Arzuros
 8	ArzurosAttackTimer
+1	ArzurosEntity
 7	ArzurosLeapTimer
 5	ArzurosLeapTimerATK
-8	ArzurosWATimer
+10	ArzurosWATimer
 1	Ash everywhere, the ground trembling, red pulsing in the sky. Ignis isn't awake. It's only a sign that something down here heard the gate held. Don't panic. Panic a little.
 1	Ashwick
 1	Ask 'what enchants are on this' about what's in your hand, or 'what's my armor' for a stat.
@@ -2047,6 +2049,7 @@
 1	At dawn after an Eye night, faint blue script drifts across the clouds for a minute (a tally of the kept that night; atmosphere only).
 1	At the limit the oldest is retired to make room for the new one.
 1	Atbasic
+1	AttacksProcedure
 3	Attempted to construct a Utility Class!
 1	Attempted to play animation for unknown entity: {}
 1	Attempted to play unknown animation: {}
@@ -2106,16 +2109,20 @@
 1	Banner-boy's right there. I've marked him. You're welcome.
 1	Bare hands. Bold.
 1	Bargain\\n
+1	Barioth
 8	BariothAttackTimer
+1	BariothEntity
 7	BariothLeapTimer
 5	BariothLeapTimerATK
 10	BariothProjectileTimer
-9	BariothWATimer
+12	BariothWATimer
+1	Basarios
 8	BasariosAttackTimer
+1	BasariosEntity
 7	BasariosLeapTimer
 5	BasariosLeapTimerATK
 9	BasariosProjectileTimer
-8	BasariosWATimer
+10	BasariosWATimer
 1	Base
 1	Base maximum health, for a single player. Only applies to a newly
 1	Be honest. Is {me} ever going to build a roof?
@@ -2386,6 +2393,7 @@
 5	D
 1	D door use: 
 1	D door: none found in this piece
+1	DATA_
 1	DATA_STAGE
 1	DEATH_COUNTDOWN only. Deaths granted per player counted at the
 1	DEATH_COUNTDOWN only. Minimum total budget, whatever the player count
@@ -4297,10 +4305,12 @@
 1	Nameless blow x1 (NamelessFight.strike; adds a share of the target's health)
 2	Names
 8	NargaAttackTimer
-7	NargaWATimer
+8	NargaWATimer
+1	Nargacuga
+1	NargacugaEntity
 7	NargacugaLeapTimer
 5	NargacugaLeapTimerATK
-1	NargacugaWATimer
+2	NargacugaWATimer
 1	Natural spawns: each minute, each eligible player has a 1 in this chance of one rising near them (0 turns natural spawns off).
 1	Natural spawns: only around players at least this many blocks from the Overworld's spawn, and only in the deep ocean.
 1	Near a boss someone has soloed, show \\"Soloed by\\" with their faces and names top left.
@@ -4815,8 +4825,10 @@
 2	PlayerHitTally
 1	Players within this many blocks of a scene watch it (and are held still and kept from harm through it).
 1	Pleasure's mine. Mostly because I don't pay for anything.
+1	Plesioth
 7	PlesiothAttackTimer
-7	PlesiothWATimer
+1	PlesiothEntity
+8	PlesiothWATimer
 1	Poetic.
 1	Point of view
 1	Point yourself at something alive and ask again.
@@ -4842,6 +4854,7 @@
 2	PreviousThundering
 1	Primary move
 1	Primitive index
+1	ProjectileTimer
 3	Properties
 1	Protection levels of yours he ignores, counted the way vanilla counts them.
 1	Prototype or not, it hits hard.
@@ -4873,6 +4886,7 @@
 1	RETURNED
 1	RITUAL
 1	RMB
+1	ROARProcedure
 2	ROCKETy
 1	RUSH
 1	Radius in blocks used to count players for the co-op scaling above.
@@ -4946,7 +4960,9 @@
 8	RhenoAttackTimer
 7	RhenoLeapTimer
 5	RhenoLeapTimerATK
-8	RhenoWATimer
+10	RhenoWATimer
+1	Rhenokaika
+1	RhenokaikaEntity
 1	Rho
 5	Rhyza
 1	Right Button
@@ -5390,10 +5406,12 @@
 1	Tell {you} to eat something.
 2	Tempered
 1	Tessellation stages must be paired
+1	Tetsucabra
 8	TetsucabraAttackTimer
+1	TetsucabraEntity
 7	TetsucabraLeapTimer
 5	TetsucabraLeapTimerATK
-8	TetsucabraWATimer
+10	TetsucabraWATimer
 3	Text
 42	Texture
 1	Thank you for saying it. I mean that.
@@ -5948,8 +5966,10 @@
 8	UraAttackTimer
 7	UraLeapTimer
 5	UraLeapTimerATK
-8	UraWATimer
+10	UraWATimer
 5	UragRollTimer
+1	Uragaan
+1	UragaanEntity
 1	Usage: VoiceBench <clips dir> [whisper dir] [--ptt] [--threads N]
 1	Use blockedEffects below to block specific ids.
 1	Use: enter the dungeon
@@ -5991,11 +6011,13 @@
 1	Vosk
 1	Vosk (small, streaming: much less accurate than Whisper; 
 1	W
+1	WA
 1	WAKING
 1	WALKED IN AGAIN     
 2	WANTED 
 3	WARD
 1	WARDEN. Don't move. Sneak. Don't make a sound.
+1	WATimer
 1	WAYPOINT_GO/HOME
 1	WEAPONS
 1	WEAPON_MOVES
@@ -6363,10 +6385,12 @@
 1	Yours is the better listener, then.
 1	Yours looks tired.
 11	Z
+1	Zamtrios
 8	ZamtriosAttackTimer
+1	ZamtriosEntity
 7	ZamtriosLeapTimer
 4	ZamtriosLeapTimerATK
-8	ZamtriosWATimer
+10	ZamtriosWATimer
 1	Zero deaths. I'm impressed. And suspicious.
 2	Zerobarbecue117
 1	Zerobarbecue117   3:20
@@ -7636,6 +7660,7 @@
 1	animation.thurst
 3	animation.walk
 6	animation_length
+1	animationprocedure
 5	animations
 1	animations/abyssal/abyssal_corrupter.animation.json
 1	animations/armor/
@@ -7982,7 +8007,7 @@
 2	atomic_breath
 1	atomic_sweep
 1	atomic_sweep,sculk_fissure,marching_quake,grab_crush
-61	attack
+62	attack
 1	attack 
 1	attack 1
 1	attack 2
@@ -8007,6 +8032,7 @@
 2	attack_damage
 1	attack_stomp
 3	attacking
+1	attacks
 4	attention
 1	attention_mask
 2	attr
@@ -9372,7 +9398,7 @@
 1	client
 2	client_stunned
 1	clip
-2	clips
+3	clips
 1	cloaked
 1	cloaked_cooldown
 1	clock_appearing_slower
@@ -9851,7 +9877,7 @@
 1	damage @e[tag=abs_4,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=by_alpha,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=by_plain,limit=1] 10 minecraft:mob_attack by 
-2	damage @e[type=
+3	damage @e[type=
 1	damage @e[type=cataclysm:the_harbinger,limit=1] 100000 minecraft:generic_kill
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:generic
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:player_attack by @s
@@ -10424,7 +10450,7 @@
 1	dumb thing
 1	dumb wisp
 2	dumbass
-3	dummy
+4	dummy
 1	dummy killed: viewing 
 1	dune
 1	dune_sentinel
@@ -10537,6 +10563,8 @@
 2	effect give 
 1	effect give @e[tag=abs_20] minecraft:absorption 60 4 true
 1	effect give @e[tag=abs_4] minecraft:absorption 60 0 true
+1	effect give @e[tag=m3hdummy] regeneration infinite 255 true
+1	effect give @e[tag=m3hdummy] resistance infinite 255 true
 3	effect give @s fire_resistance infinite 0 true
 2	effect give @s instant_health 1 10 true
 1	effect give @s levitation infinite 255 true
@@ -10871,7 +10899,7 @@
 1	examine this
 1	examine this item
 1	excuse
-11	execute
+12	execute
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
 1	execute as @e[type=
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
@@ -11449,7 +11477,7 @@
 2	funny
 1	fury
 1	fwoosh
-9	fx
+10	fx
 2	fx_
 1	fx_anglopine
 1	fx_anguirus
@@ -11506,7 +11534,7 @@
 2	gallop
 1	game
 71	gamemode creative
-25	gamemode spectator
+26	gamemode spectator
 78	gamemode survival
 2	gamerule announceAdvancements false
 83	gamerule doDaylightCycle false
@@ -11661,7 +11689,6 @@
 1	getSettingsForEntity
 1	getStackInSlot
 1	getStyle
-1	getSyncedAnimation
 1	getUpdatePacket
 1	getUpdateTag
 2	getValue
@@ -14529,8 +14556,10 @@
 1	lvl:
 3	m
 1	m3h
+2	m3h director: 
+1	m3h root motion not loaded
 1	m3h.only
-5	m3h_
+6	m3h_
 1	m3h_bleeding
 1	m3h_guard_crush
 1	m3h_infuriated
@@ -14540,6 +14569,7 @@
 1	m3h_themeless
 2	m3hall
 1	m3hall_
+1	m3hdummy
 1	m_108829_
 1	m_109120_
 1	m_140497_
@@ -15184,7 +15214,7 @@
 2	moed
 2	mold
 1	moment
-5	monster
+6	monster
 1	monster drops
 2	monster_walk
 21	monsterexpansion
@@ -16424,6 +16454,7 @@
 1	progression
 1	progression and closer to how Terraria treats boss summons.
 1	projectile_protection
+1	projectiletimer
 2	projector
 1	projector_flash_toasts.png
 1	projector_kill_toasts.png
@@ -17101,7 +17132,7 @@
 5	room_start
 4	rooms
 3	roomtool
-68	root
+69	root
 2	root2
 4	root_skeleton
 3	root_skeleton2
@@ -18280,6 +18311,7 @@
 1	summon minecraft:creeper ^ ^ ^3 {NoAI:1b}
 1	summon minecraft:ender_dragon 0 90 0
 4	summon minecraft:iron_golem 
+1	summon minecraft:iron_golem 0.5 -60 0.5 {NoAI:1b,Tags:[\\"m3hdummy\\"],PersistenceRequired:1b,Rotation:[0f,0f]}
 1	summon minecraft:item 10 -59 0 {Item:{id:\\"minecraft:diamond\\",Count:3b}}
 1	summon minecraft:item 5 -59 6 {Item:{id:\\"minecraft:arrow\\",Count:4b}}
 1	summon minecraft:item 5 -59 6 {Item:{id:\\"minecraft:gold_nugget\\",Count:3b}}
@@ -19236,7 +19268,7 @@
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
 1	tp @e[type=netherman:azazel] %.2f %.2f %.2f 0 0
-68	tp @s 
+67	tp @s 
 1	tp @s %.1f %.1f %.1f -45 18
 1	tp @s %.1f %.1f %.1f -45 52
 1	tp @s %.1f %.1f %.1f 135 18
@@ -19294,7 +19326,7 @@
 1	tp @s 0.5 -60 0.5 0 -45
 2	tp @s 0.5 -60 0.5 0 -75
 1	tp @s 0.5 -60 0.5 0 -80
-6	tp @s 0.5 -60 0.5 0 0
+5	tp @s 0.5 -60 0.5 0 0
 1	tp @s 0.5 -60 0.5 0 10
 43	tp @s 0.5 -60 0.5 0 5
 2	tp @s 0.5 -60 0.5 0 8
@@ -19380,7 +19412,6 @@
 1	tp @s ^ ^ ^
 1	tp @s ~ ~ ~ %.1f %.1f
 3	tp @s ~ ~ ~ %.1f %d
-1	tp @s ~ ~ ~ facing entity @e[type=
 1	tp @s ~ ~ ~ facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] feet
 1	tp @s ~ ~ ~ facing entity @e[type=roaring:roaring_knight,limit=1] eyes
 1	tp ViewDummy ~400 ~ ~
@@ -19644,10 +19675,10 @@
 3	unbreakable
 1	unbreaking
 1	unchanged  
-33	unchecked
+34	unchecked
 4	uncommon
 1	uncommon_material
-33	undefined
+59	undefined
 1	under a minute
 1	understood
 2	underwater

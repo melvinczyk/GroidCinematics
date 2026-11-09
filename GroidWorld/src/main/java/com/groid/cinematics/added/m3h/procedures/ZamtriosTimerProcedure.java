@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.Comparator;
 import com.groid.cinematics.added.m3h.entity.ZamtriosEntity;
@@ -38,7 +39,7 @@ public class ZamtriosTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("ZamtriosAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("ZamtriosAttackTimer", 100.0D);
+               entity.getPersistentData().putDouble("ZamtriosAttackTimer", 31.0D);
             } else {
                boolean var10000;
                label299: {
@@ -102,7 +103,7 @@ public class ZamtriosTimerProcedure {
             }
 
             if (entity.getPersistentData().getDouble("ZamtriosWATimer") == 0.0D) {
-               entity.getPersistentData().putDouble("ZamtriosWATimer", 220.0D);
+               entity.getPersistentData().putDouble("ZamtriosWATimer", 110.0D);
             } else {
                entity.getPersistentData().putDouble("ZamtriosWATimer", entity.getPersistentData().getDouble("ZamtriosWATimer") - 1.0D);
             }
@@ -153,7 +154,7 @@ public class ZamtriosTimerProcedure {
                            _datEntSetL.getEntityData().set(ZamtriosEntity.DATA_zamattacks, false);
                         }
 
-                        entity.getPersistentData().putDouble("ZamtriosAttackTimer", 100.0D);
+                        entity.getPersistentData().putDouble("ZamtriosAttackTimer", 31.0D);
                      }
                   }
                }
@@ -313,9 +314,9 @@ public class ZamtriosTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("zamtheme", 0.0D);
-               entity.getPersistentData().putDouble("ZamtriosAttackTimer", 100.0D);
-               entity.getPersistentData().putDouble("ZamtriosLeapTimer", 60.0D);
-               entity.getPersistentData().putDouble("ZamtriosWATimer", 220.0D);
+               entity.getPersistentData().putDouble("ZamtriosAttackTimer", 31.0D);
+               entity.getPersistentData().putDouble("ZamtriosLeapTimer", 19.0D);
+               entity.getPersistentData().putDouble("ZamtriosWATimer", 110.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;
                   if (!_entity.level().isClientSide()) {
@@ -343,7 +344,7 @@ public class ZamtriosTimerProcedure {
                if (!var55) {
                   Vec3 _center = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                      if (world instanceof ServerLevel) {
                         ServerLevel _level = (ServerLevel)world;
    // GROID: boss theme not ported

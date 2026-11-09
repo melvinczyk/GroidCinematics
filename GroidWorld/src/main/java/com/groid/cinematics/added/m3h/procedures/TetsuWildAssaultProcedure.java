@@ -120,7 +120,7 @@ public class TetsuWildAssaultProcedure {
                _datEntSetL.getEntityData().set(TetsucabraEntity.DATA_tetsuWA, false);
             }
 
-            sourceentity.getPersistentData().putDouble("TetsucabraLeapTimer", 300.0D);
+            sourceentity.getPersistentData().putDouble("TetsucabraLeapTimer", 94.0D);
          }
 
       }

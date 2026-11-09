@@ -78,7 +78,7 @@ public class TetsucabraROARProcedure {
 
                   Vec3 _center0 = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center0, _center0)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center0, _center0)).inflate(10.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
                      if (entityiterator instanceof LivingEntity _entity) {
                         if (!_entity.level().isClientSide()) {
                            _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 40, 10, false, false));
@@ -174,7 +174,7 @@ public class TetsucabraROARProcedure {
 
                      Vec3 _center1 = new Vec3(x, y, z);
 
-                     for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center1, _center1)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
+                     for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center1, _center1)).inflate(10.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
                         if (entityiterator instanceof LivingEntity _entity) {
                            if (!_entity.level().isClientSide()) {
                               _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 40, 10, false, false));
@@ -224,8 +224,8 @@ public class TetsucabraROARProcedure {
                   }
 
                   if (Math.random() < 0.6D || sourceentity.getPersistentData().getDouble("TetsucabraLeapTimerATK") == 0.0D) {
-                     sourceentity.getPersistentData().putDouble("TetsucabraAttackTimer", 60.0D);
-                     sourceentity.getPersistentData().putDouble("TetsucabraWATimer", 180.0D);
+                     sourceentity.getPersistentData().putDouble("TetsucabraAttackTimer", 19.0D);
+                     sourceentity.getPersistentData().putDouble("TetsucabraWATimer", Math.max(1.0D, Math.min(sourceentity.getPersistentData().getDouble("TetsucabraWATimer"), 180.0D)));
                      if (sourceentity instanceof TetsucabraEntity) {
                         TetsucabraEntity _datEntSetL = (TetsucabraEntity)sourceentity;
                         _datEntSetL.getEntityData().set(TetsucabraEntity.DATA_tetsuattack, false);
@@ -259,7 +259,7 @@ public class TetsucabraROARProcedure {
                            }
                         }
 
-                        sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 2.0D, 1.0D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 2.0D);
+                        M3hBoot.leap(sourceentity);   // GROID: aimed at the target
                         M3hBoot.queueServerWork(15, () -> {
                            sourceentity.setDeltaMovement(new Vec3(0.0D, -1.5D, 0.0D));
                            if (world instanceof Level _level) {
@@ -293,7 +293,7 @@ public class TetsucabraROARProcedure {
                      sourceentity.getPersistentData().putDouble("TetsucabraLeapTimerATK", 1.0D);
                   }
 
-                  sourceentity.getPersistentData().putDouble("TetsucabraLeapTimer", 260.0D);
+                  sourceentity.getPersistentData().putDouble("TetsucabraLeapTimer", 81.0D);
                }
             }
          }

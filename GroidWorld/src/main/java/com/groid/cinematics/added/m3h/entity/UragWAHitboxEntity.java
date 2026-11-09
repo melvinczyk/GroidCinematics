@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.entity;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import javax.annotation.Nullable;
 import com.groid.cinematics.added.m3h.M3hEntities;
 import com.groid.cinematics.added.m3h.procedures.UragWAHitboxOnInitialEntitySpawnProcedure;
@@ -144,11 +145,11 @@ public class UragWAHitboxEntity extends Monster {
 
    public static AttributeSupplier.Builder createAttributes() {
       AttributeSupplier.Builder builder = Mob.createMobAttributes();
-      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.0D);
+      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.0D * M3hBoot.SPEED);
       builder = builder.add(Attributes.MAX_HEALTH, 999.0D);
       builder = builder.add(Attributes.ARMOR, 0.0D);
       builder = builder.add(Attributes.ATTACK_DAMAGE, 0.0D);
-      builder = builder.add(Attributes.FOLLOW_RANGE, 0.0D);
+      builder = builder.add(Attributes.FOLLOW_RANGE, 64.0D)   /* GROID: was 0.0 */;
       return builder.add(Attributes.FLYING_SPEED, 0.0D);
    }
 }

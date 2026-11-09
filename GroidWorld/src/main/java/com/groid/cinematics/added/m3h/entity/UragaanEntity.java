@@ -1,5 +1,8 @@
 package com.groid.cinematics.added.m3h.entity;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import com.groid.cinematics.added.m3h.SlowRotMoveControl;
 import com.groid.cinematics.added.m3h.M3hEntities;
 import com.groid.cinematics.added.m3h.procedures.AggroProcedureProcedure;
@@ -115,12 +118,13 @@ public class UragaanEntity extends Monster implements GeoEntity {
 
    protected void registerGoals() {
       super.registerGoals();
-      this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2D, true) {
+      this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2D * 1.25D, true) {
          protected double getAttackReachSqr(LivingEntity entity) {
-            return (double)(this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth());
+            return M3hBoot.reachSqr(this.mob, entity);   // GROID: edge to edge (M3hBoot.reachSqr)
          }
       });
       this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.8D));
+      this.targetSelector.addGoal(0, new NearestAttackableTargetGoal(this, Player.class, true, false));   // GROID: always hostile
       this.targetSelector.addGoal(3, new HurtByTargetGoal(this, new Class[0]));
       this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
       this.goalSelector.addGoal(5, new FloatGoal(this));
@@ -277,11 +281,11 @@ public class UragaanEntity extends Monster implements GeoEntity {
 
    public static AttributeSupplier.Builder createAttributes() {
       AttributeSupplier.Builder builder = Mob.createMobAttributes();
-      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3D);
+      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3D * M3hBoot.SPEED);
       builder = builder.add(Attributes.MAX_HEALTH, 420.0D);
       builder = builder.add(Attributes.ARMOR, 30.0D);
       builder = builder.add(Attributes.ATTACK_DAMAGE, 0.0D);
-      builder = builder.add(Attributes.FOLLOW_RANGE, 40.0D);
+      builder = builder.add(Attributes.FOLLOW_RANGE, 64.0D)   /* GROID: was 40.0 */;
       return builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
    }
 
@@ -335,8 +339,8 @@ public class UragaanEntity extends Monster implements GeoEntity {
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 0, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController(this, "movement", 0, this::movementPredicate).setAnimationSpeed(M3hBoot.SPEED)});
+      data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate).setAnimationSpeed(M3hBoot.SPEED)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

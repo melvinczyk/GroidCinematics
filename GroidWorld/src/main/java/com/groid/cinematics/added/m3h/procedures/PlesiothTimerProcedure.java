@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.Comparator;
 import com.groid.cinematics.added.m3h.entity.PlesiothEntity;
@@ -38,7 +39,7 @@ public class PlesiothTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("PlesiothAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("PlesiothAttackTimer", 150.0D);
+               entity.getPersistentData().putDouble("PlesiothAttackTimer", 47.0D);
             } else {
                boolean var10000;
                label307: {
@@ -102,7 +103,7 @@ public class PlesiothTimerProcedure {
             }
 
             if (entity.getPersistentData().getDouble("PlesiothWATimer") == 0.0D) {
-               entity.getPersistentData().putDouble("PlesiothWATimer", 500.0D);
+               entity.getPersistentData().putDouble("PlesiothWATimer", 250.0D);
             } else {
                entity.getPersistentData().putDouble("PlesiothWATimer", entity.getPersistentData().getDouble("PlesiothWATimer") - 1.0D);
             }
@@ -153,7 +154,7 @@ public class PlesiothTimerProcedure {
                            _datEntSetL.getEntityData().set(PlesiothEntity.DATA_plesattacks, false);
                         }
 
-                        entity.getPersistentData().putDouble("PlesiothAttackTimer", 150.0D);
+                        entity.getPersistentData().putDouble("PlesiothAttackTimer", 47.0D);
                      }
                   }
                }
@@ -317,8 +318,8 @@ public class PlesiothTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("plestheme", 0.0D);
-               entity.getPersistentData().putDouble("PlesiothAttackTimer", 150.0D);
-               entity.getPersistentData().putDouble("PlesiothWATimer", 500.0D);
+               entity.getPersistentData().putDouble("PlesiothAttackTimer", 47.0D);
+               entity.getPersistentData().putDouble("PlesiothWATimer", 250.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;
                   if (!_entity.level().isClientSide()) {
@@ -346,7 +347,7 @@ public class PlesiothTimerProcedure {
                if (!var56) {
                   Vec3 _center = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                      if (world instanceof ServerLevel) {
                         ServerLevel _level = (ServerLevel)world;
    // GROID: boss theme not ported

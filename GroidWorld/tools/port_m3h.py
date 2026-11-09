@@ -97,6 +97,7 @@ def assets(jar):
     tex = set(re.findall(r'(?:setTexture\(|TEXTURE, )"([a-z0-9_]+)"', java)) | set(re.findall(r'textures/m3h/entities/([a-z0-9_]+)\.png', java))
     for n in sorted(tex):
         copy(os.path.join(a, 'textures', 'entities', n + '.png'), os.path.join(ours, 'textures', 'm3h', 'entities', n + '.png'))
+    root_motion(ours)
     # the stun's particle
     copy(os.path.join(a, 'textures', 'particle', 'stun_particle.png'), os.path.join(ours, 'textures', 'particle', 'm3h', 'stun_particle.png'))
     os.makedirs(os.path.join(ours, 'particles'), exist_ok=True)
@@ -166,6 +167,74 @@ def assets(jar):
     print(len(events), 'sound events (M3hSounds.EVENTS must list them):', ' '.join(events))
 
 
+def _num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return 0.0      # a molang expression: no motion taken from it
+
+
+def _sample(track, length):
+    """A bone channel (GeckoLib JSON: a fixed vector, or time -> vector / {vector|pre|post}) sampled at 20 Hz, linear between keys, as [x, z] pixels."""
+    if isinstance(track, list):
+        return [[_num(track[0]), _num(track[2])]] * (int(length * 20) + 1)
+    keys = []
+    for t, v in track.items():
+        if isinstance(v, dict):
+            v = v.get('post', v.get('vector', v.get('pre')))
+            if isinstance(v, dict):
+                v = v.get('vector')
+        if isinstance(v, list):
+            keys.append((float(t), _num(v[0]), _num(v[2])))
+    keys.sort()
+    if not keys:
+        return []
+    out = []
+    for i in range(int(length * 20) + 1):
+        t = i / 20
+        if t <= keys[0][0]:
+            out.append([keys[0][1], keys[0][2]])
+        elif t >= keys[-1][0]:
+            out.append([keys[-1][1], keys[-1][2]])
+        else:
+            for a, b in zip(keys, keys[1:]):
+                if a[0] <= t <= b[0]:
+                    f = (t - a[0]) / (b[0] - a[0]) if b[0] > a[0] else 0
+                    out.append([a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f])
+                    break
+    return [[round(x, 2), round(z, 2)] for x, z in out]
+
+
+def root_motion(ours):
+    """GROID: m3h/root_motion.json, read by M3hRootMotion. Many attacks move the whole model through its root bone (Nargacuga's lunge 14 blocks, its wild
+    assault 24) while the entity, and its box, stayed put. Per entity class: the root bone, the effect bones beside it (parentless bones, which move with the
+    model), and each one-shot's root x/z track at 20 Hz of the animation's own clock."""
+    import json
+    out = {}
+    for d, _, fs in os.walk(os.path.join(DEST, 'entity', 'model')):
+        for f in fs:
+            src = open(os.path.join(d, f), encoding='utf8').read()
+            ent = re.search(r'extends GeoModel<(\w+)>', src).group(1)
+            geo = re.search(r'"geo/m3h/([a-z0-9_]+)\.geo\.json"', src).group(1)
+            anim = re.search(r'"animations/m3h/([a-z0-9_]+)\.animation\.json"', src).group(1)
+            g = json.load(open(os.path.join(ours, 'geo', 'm3h', geo + '.geo.json'), encoding='utf8'))['minecraft:geometry'][0]
+            roots = [b['name'] for b in g['bones'] if 'parent' not in b]
+            main = next((r for r in roots if not r.startswith('specialfx')), roots[0])
+            clips = {}
+            for name, a in json.load(open(os.path.join(ours, 'animations', 'm3h', anim + '.animation.json'), encoding='utf8'))['animations'].items():
+                pos = a.get('bones', {}).get(main, {}).get('position')
+                if pos is None or name in ('idle', 'walk', 'run', 'swim', 'fly', 'death', 'sleep'):
+                    continue
+                track = _sample(pos, float(a.get('animation_length', 0)))
+                if any(abs(x) > 0.5 or abs(z) > 0.5 for x, z in track):
+                    clips[name] = track
+            out[ent] = {'root': main, 'fx': [r for r in roots if r != main], 'clips': clips}
+    os.makedirs(os.path.join(ours, 'm3h'), exist_ok=True)
+    with open(os.path.join(ours, 'm3h', 'root_motion.json'), 'w', encoding='utf8') as f:
+        json.dump(out, f, separators=(',', ':'))
+    print(sum(len(v['clips']) for v in out.values()), 'animations with root motion')
+
+
 def copy(src, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copyfile(src, dst)
@@ -202,6 +271,7 @@ def post(s):
     s = re.sub(r'\n[^\n]*(?:playSound|playLocalSound)\([^\n]*"groidcinematics:m3h_(?:%s)"[^\n]*' % themes, '\n   // GROID: boss theme not ported', s)
     s = re.sub(r'\n[^\n]*performPrefixedCommand\([^\n]*stopsound[^\n]*', '\n   // GROID: boss theme not ported', s)
     s = centers(s)
+    s = tune(s)
     # generics the decompiler erased
     s = re.sub(r'public class (\w+)Model extends GeoModel \{', r'public class \1Model extends GeoModel<\1Entity> {', s)
     s = re.sub(r'public class (\w+)Renderer extends GeoEntityRenderer \{', r'public class \1Renderer extends GeoEntityRenderer<\1Entity> {', s)
@@ -209,6 +279,65 @@ def post(s):
     s = re.sub(r'public class (\w+)Renderer extends HumanoidMobRenderer \{', r'public class \1Renderer extends HumanoidMobRenderer<\1Entity, HumanoidModel<\1Entity>> {', s)
     s = s.replace('implements ParticleProvider {', 'implements ParticleProvider<SimpleParticleType> {')
     return roar_reset(s)
+
+
+# GROID tuning (owner's call, 2026-11-08): the originals' boxes and shadows did not fit their models, and every attack held the monster still at Slowness X
+# for its whole 3-7 s animation. Shadows follow M3hEntities' fitted boxes; movement, animations, the attacks' queued blows and their slowness run at
+# M3hBoot.SPEED, so each blow still lands on its frame of the animation.
+SPEED = 2.0   # M3hBoot.SPEED: the clocks are written in at port time
+AGGRO = 1.6   # GROID (owner's call, 2026-11-09, "bigger and more aggressive"): the waits between attacks shrink by this on top of SPEED
+SHADOW = {'Arzuros': 1.75, 'Barioth': 2.5, 'Basarios': 3.0, 'Bulldrome': 1.25, 'Bullfango': 0.75, 'Nargacuga': 2.5, 'Plesioth': 4.0, 'Popo': 1.5,
+          'Rhenokaika': 2.5, 'Tetsucabra': 3.0, 'Uragaan': 3.0, 'Zamtrios': 2.5}
+
+
+def tune(s):
+    m = re.search(r'public class (\w+)Renderer extends GeoEntityRenderer', s)
+    if m and m.group(1) in SHADOW:
+        s = re.sub(r'this\.shadowRadius = [\d.]+F;', 'this.shadowRadius = %sF * M3hBoot.SCALE;   // GROID: half the fitted box (M3hEntities)' % SHADOW[m.group(1)], s)
+    s = re.sub(r'new AnimationController\((this, "\w+", \d+, this::\w+)\)', r'new AnimationController(\1).setAnimationSpeed(M3hBoot.SPEED)', s)
+    s = re.sub(r'add\(Attributes\.MOVEMENT_SPEED, ([\d.]+)D\)', r'add(Attributes.MOVEMENT_SPEED, \1D * M3hBoot.SPEED)', s)
+    # the attack clocks (the wait between attacks, wild assaults, leaps) run at SPEED too: they count down by one a tick to exactly 0, so their starts shrink
+    # an attack or a leap (Uragaan's) set the wild-assault clock back up, so with attacks coming quickly the wild assault never came: they may only bring it nearer
+    if 'TimerProcedure' not in s:
+        s = re.sub(r'(\w+)\.getPersistentData\(\)\.putDouble\("(\w+WATimer)", ([\d.]+)D\)',
+                   lambda m: '%s.getPersistentData().putDouble("%s", Math.max(1.0D, Math.min(%s.getPersistentData().getDouble("%s"), %sD)))' % (m.group(1), m.group(2), m.group(1), m.group(2), m.group(3)), s)
+    # (the wild assault, their ultimate, keeps the original's place in the cycle: only SPEED. With AGGRO too it came every 4 s, and each one disarms the attacks)
+    s = re.sub(r'putDouble\("(\w+Timer)", ([\d.]+)D\)', lambda m: 'putDouble("%s", %d.0D)' % (m.group(1), max(1, round(float(m.group(2)) / SPEED / (1 if m.group(1).endswith('WATimer') else AGGRO)))), s)
+    # bigger (M3hBoot.SCALE): the models drawn larger, every blow's reach round its target with them (M3hEntities scales the boxes)
+    s = re.sub(r'(\n\s*)float scale = 1\.0F;', r'\1float scale = M3hBoot.SCALE;   // GROID: bigger', s)
+    if 'Procedure' in s:
+        s = re.sub(r'\.inflate\(([\d.]+)D\)', r'.inflate(\1D * M3hBoot.SCALE)', s)
+    # more aggressive: they hunt from further and chase faster; Popo, a herd beast that only fought back, hunts players too
+    s = re.sub(r'add\(Attributes\.FOLLOW_RANGE, ([\d.]+)D\)', lambda m: 'add(Attributes.FOLLOW_RANGE, %s.0D)   /* GROID: was %s */' % (max(64, int(float(m.group(1)))), m.group(1)), s)
+    s = re.sub(r'new MeleeAttackGoal\(this, ([\d.]+)D,', r'new MeleeAttackGoal(this, \1D * 1.25D,', s)
+    # the leap: a shove toward a point 10 blocks along its view (velocity half the distance: 5 blocks a tick when nothing was hit), from where it stood 15 ticks
+    # before; it flew 40 blocks past its target. Aimed at the target and sized to land on it, the original's jump height kept (M3hBoot.leap)
+    s = re.sub(r'sourceentity\.push\(\(\(double\)sourceentity\.level\(\)\.clip\(.*?\.getZ\(\) - z\) / 2\.0D\);', 'M3hBoot.leap(sourceentity);   // GROID: aimed at the target', s)
+    # melee reach: the originals' width^2 + target width (centre to centre) left a 5-wide body swinging at air 3 blocks short; now its edge comes within a block
+    s = s.replace('return (double)(this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth());',
+                  'return M3hBoot.reachSqr(this.mob, entity);   // GROID: edge to edge (M3hBoot.reachSqr)')
+    # root motion (M3hRootMotion): the model takes the root track back out while the entity walks it
+    s = re.sub(r'(public void setCustomAnimations\((\w+Entity) animatable, long instanceId, AnimationState animationState\) \{)',
+               r'\1\n      M3hRootMotion.cancel(this, animatable, animatable.animationprocedure);   // GROID: the entity walks the root track (M3hRootMotion)', s)
+    if 'M3hRootMotion.' in s and 'import ' + NEWPKG + '.M3hRootMotion;' not in s:
+        s = s.replace('\nimport ', '\nimport ' + NEWPKG + '.M3hRootMotion;\nimport ', 1)
+    # Plesioth: a water monster in the original (water-only paths, 5% speed on land), so on dry ground it never closed in and, never aggressive, its clocks
+    # reset each tick: it only roared. Amphibious here: it paths on land and in water and walks at full speed (the far lands are mostly dry)
+    if 'public class PlesiothEntity' in s:
+        s = s.replace('return new WaterBoundPathNavigation(this, world);', 'return new net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation(this, world);   // GROID: amphibious')
+        s = s.replace('PlesiothEntity.this.setSpeed(f1 * 0.05F);', 'PlesiothEntity.this.setSpeed(f1);   // GROID: full speed on land (was 5%)')
+    # always hostile to players (owner's call, 2026-11-09): Popo, Rhenokaika and Uragaan only fought back, Bulldrome and Bullfango only hunted players they could see
+    m = re.search(r'public class (\w+)Entity extends (?:Monster|Animal) implements GeoEntity', s)
+    if m and m.group(1) in SHADOW:
+        s = s.replace('Player.class, true, true)', 'Player.class, true, false)')
+        if 'NearestAttackableTargetGoal(this, Player.class' not in s:
+            s = re.sub(r'(\n(\s*)this\.targetSelector\.addGoal\()(\d+)(, )', r'\n\2this.targetSelector.addGoal(0, new NearestAttackableTargetGoal(this, Player.class, true, false));   // GROID: always hostile\1\3\4', s, count=1)
+            for imp in ('net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal', 'net.minecraft.world.entity.player.Player'):
+                if 'import %s;' % imp not in s:
+                    s = s.replace('\nimport ', '\nimport %s;\nimport ' % imp, 1)
+    if 'M3hBoot.' in s and 'import ' + NEWPKG + '.M3hBoot;' not in s:
+        s = s.replace('\nimport ', '\nimport ' + NEWPKG + '.M3hBoot;\nimport ', 1)
+    return s
 
 
 def centers(s):
@@ -265,7 +394,7 @@ def main():
     if '--clean' in sys.argv and os.path.isdir(DEST):
         for d, _, fs in os.walk(DEST):
             for f in fs:
-                if f not in ('M3hBoot.java', 'M3hEntities.java', 'M3hMobEffects.java', 'M3hSounds.java', 'M3hVars.java', 'M3hParticles.java'):
+                if f not in ('M3hBoot.java', 'M3hEntities.java', 'M3hMobEffects.java', 'M3hSounds.java', 'M3hVars.java', 'M3hParticles.java', 'M3hAnimations.java', 'M3hRootMotion.java', 'M3hDirector.java'):
                     os.remove(os.path.join(d, f))
     todo = files(root)
     for rel in todo:

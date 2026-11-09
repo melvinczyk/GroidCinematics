@@ -144,7 +144,7 @@ public class ArzurosWildAssaultProcedure {
                _datEntSetL.getEntityData().set(ArzurosEntity.DATA_arzurosWA, false);
             }
 
-            sourceentity.getPersistentData().putDouble("ArzurosLeapTimer", 120.0D);
+            sourceentity.getPersistentData().putDouble("ArzurosLeapTimer", 38.0D);
          }
 
       }

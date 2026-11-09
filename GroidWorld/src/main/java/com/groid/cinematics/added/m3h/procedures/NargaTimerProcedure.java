@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.Comparator;
 import com.groid.cinematics.added.m3h.entity.NargacugaEntity;
@@ -38,7 +39,7 @@ public class NargaTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("NargaAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("NargaAttackTimer", 95.0D);
+               entity.getPersistentData().putDouble("NargaAttackTimer", 30.0D);
             } else {
                boolean var10000;
                label303: {
@@ -102,7 +103,7 @@ public class NargaTimerProcedure {
             }
 
             if (entity.getPersistentData().getDouble("NargaWATimer") == 0.0D) {
-               entity.getPersistentData().putDouble("NargaWATimer", 300.0D);
+               entity.getPersistentData().putDouble("NargaWATimer", 150.0D);
             } else {
                entity.getPersistentData().putDouble("NargaWATimer", entity.getPersistentData().getDouble("NargaWATimer") - 1.0D);
             }
@@ -153,7 +154,7 @@ public class NargaTimerProcedure {
                            _datEntSetL.getEntityData().set(NargacugaEntity.DATA_nargaattack, false);
                         }
 
-                        entity.getPersistentData().putDouble("NargaAttackTimer", 95.0D);
+                        entity.getPersistentData().putDouble("NargaAttackTimer", 30.0D);
                      }
                   }
                }
@@ -313,9 +314,9 @@ public class NargaTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("nargatheme", 0.0D);
-               entity.getPersistentData().putDouble("NargaAttackTimer", 95.0D);
-               entity.getPersistentData().putDouble("NargaWATimer", 300.0D);
-               entity.getPersistentData().putDouble("NargacugaLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("NargaAttackTimer", 30.0D);
+               entity.getPersistentData().putDouble("NargaWATimer", 150.0D);
+               entity.getPersistentData().putDouble("NargacugaLeapTimer", 19.0D);
                entity.getPersistentData().putDouble("NargacugaLeapTimerATK", 1.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;
@@ -344,7 +345,7 @@ public class NargaTimerProcedure {
                if (!var56) {
                   Vec3 _center = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                      if (world instanceof ServerLevel) {
                         ServerLevel _level = (ServerLevel)world;
    // GROID: boss theme not ported

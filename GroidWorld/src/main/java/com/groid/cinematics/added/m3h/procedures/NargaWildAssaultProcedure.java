@@ -282,7 +282,7 @@ public class NargaWildAssaultProcedure {
                _datEntSetL.getEntityData().set(NargacugaEntity.DATA_nargaWA, false);
             }
 
-            sourceentity.getPersistentData().putDouble("NargacugaLeapTimer", 360.0D);
+            sourceentity.getPersistentData().putDouble("NargacugaLeapTimer", 112.0D);
          }
 
       }

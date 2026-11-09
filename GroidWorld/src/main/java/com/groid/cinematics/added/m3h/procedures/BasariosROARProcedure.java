@@ -78,7 +78,7 @@ public class BasariosROARProcedure {
 
                   Vec3 _center0 = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center0, _center0)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center0, _center0)).inflate(10.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
                      if (entityiterator instanceof LivingEntity _entity) {
                         if (!_entity.level().isClientSide()) {
                            _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 60, 10, false, false));
@@ -207,7 +207,7 @@ public class BasariosROARProcedure {
 
                      Vec3 _center1 = new Vec3(x, y, z);
 
-                     for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center1, _center1)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
+                     for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center1, _center1)).inflate(10.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
                         if (entityiterator instanceof LivingEntity _entity) {
                            if (!_entity.level().isClientSide()) {
                               _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 60, 10, false, false));
@@ -257,9 +257,9 @@ public class BasariosROARProcedure {
                   }
 
                   if (Math.random() < 0.6D || sourceentity.getPersistentData().getDouble("BasariosLeapTimerATK") == 0.0D) {
-                     sourceentity.getPersistentData().putDouble("BasariosWATimer", 220.0D);
-                     sourceentity.getPersistentData().putDouble("BasariosAttackTimer", 80.0D);
-                     sourceentity.getPersistentData().putDouble("BasariosProjectileTimer", 140.0D);
+                     sourceentity.getPersistentData().putDouble("BasariosWATimer", Math.max(1.0D, Math.min(sourceentity.getPersistentData().getDouble("BasariosWATimer"), 220.0D)));
+                     sourceentity.getPersistentData().putDouble("BasariosAttackTimer", 25.0D);
+                     sourceentity.getPersistentData().putDouble("BasariosProjectileTimer", 44.0D);
                      if (sourceentity instanceof LivingEntity) {
                         LivingEntity _entity = (LivingEntity)sourceentity;
                         if (!_entity.level().isClientSide()) {
@@ -302,7 +302,7 @@ public class BasariosROARProcedure {
                               _datEntSetL.getEntityData().set(BasariosEntity.DATA_basaroarparticles, false);
                            }
 
-                           sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 2.0D, 1.0D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 2.0D);
+                           M3hBoot.leap(sourceentity);   // GROID: aimed at the target
                         });
                         M3hBoot.queueServerWork(15, () -> {
                            if (sourceentity instanceof BasariosEntity _datEntSetL) {
@@ -321,7 +321,7 @@ public class BasariosROARProcedure {
                      sourceentity.getPersistentData().putDouble("BasariosLeapTimerATK", 1.0D);
                   }
 
-                  sourceentity.getPersistentData().putDouble("BasariosLeapTimer", 300.0D);
+                  sourceentity.getPersistentData().putDouble("BasariosLeapTimer", 94.0D);
                }
             }
          }

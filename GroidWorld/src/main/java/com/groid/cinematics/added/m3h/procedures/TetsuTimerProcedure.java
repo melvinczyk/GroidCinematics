@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.Comparator;
 import com.groid.cinematics.added.m3h.entity.TetsucabraEntity;
@@ -38,7 +39,7 @@ public class TetsuTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("TetsucabraAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("TetsucabraAttackTimer", 110.0D);
+               entity.getPersistentData().putDouble("TetsucabraAttackTimer", 34.0D);
             } else {
                boolean var10000;
                label304: {
@@ -102,7 +103,7 @@ public class TetsuTimerProcedure {
             }
 
             if (entity.getPersistentData().getDouble("TetsucabraWATimer") == 0.0D) {
-               entity.getPersistentData().putDouble("TetsucabraWATimer", 240.0D);
+               entity.getPersistentData().putDouble("TetsucabraWATimer", 120.0D);
             } else {
                entity.getPersistentData().putDouble("TetsucabraWATimer", entity.getPersistentData().getDouble("TetsucabraWATimer") - 1.0D);
             }
@@ -153,7 +154,7 @@ public class TetsuTimerProcedure {
                            _datEntSetL.getEntityData().set(TetsucabraEntity.DATA_tetsuattack, false);
                         }
 
-                        entity.getPersistentData().putDouble("TetsucabraAttackTimer", 110.0D);
+                        entity.getPersistentData().putDouble("TetsucabraAttackTimer", 34.0D);
                      }
                   }
                }
@@ -313,9 +314,9 @@ public class TetsuTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("tetsutheme", 0.0D);
-               entity.getPersistentData().putDouble("TetsucabraAttackTimer", 110.0D);
-               entity.getPersistentData().putDouble("TetsucabraWATimer", 240.0D);
-               entity.getPersistentData().putDouble("TetsucabraLeapTimer", 200.0D);
+               entity.getPersistentData().putDouble("TetsucabraAttackTimer", 34.0D);
+               entity.getPersistentData().putDouble("TetsucabraWATimer", 120.0D);
+               entity.getPersistentData().putDouble("TetsucabraLeapTimer", 62.0D);
                entity.getPersistentData().putDouble("TetsucabraLeapTimerATK", 1.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;
@@ -344,7 +345,7 @@ public class TetsuTimerProcedure {
                if (!var56) {
                   Vec3 _center = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                      if (world instanceof ServerLevel) {
                         ServerLevel _level = (ServerLevel)world;
    // GROID: boss theme not ported

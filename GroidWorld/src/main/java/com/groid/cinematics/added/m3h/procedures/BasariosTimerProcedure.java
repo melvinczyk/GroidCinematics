@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.procedures;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.Comparator;
 import com.groid.cinematics.added.m3h.entity.BasariosEntity;
@@ -38,7 +39,7 @@ public class BasariosTimerProcedure {
       if (entity != null) {
          if (!world.isClientSide()) {
             if (entity.getPersistentData().getDouble("BasariosAttackTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("BasariosAttackTimer", 150.0D);
+               entity.getPersistentData().putDouble("BasariosAttackTimer", 47.0D);
             } else {
                boolean var10000;
                label366: {
@@ -116,7 +117,7 @@ public class BasariosTimerProcedure {
             }
 
             if (entity.getPersistentData().getDouble("BasariosWATimer") == 0.0D) {
-               entity.getPersistentData().putDouble("BasariosWATimer", 360.0D);
+               entity.getPersistentData().putDouble("BasariosWATimer", 180.0D);
             } else {
                entity.getPersistentData().putDouble("BasariosWATimer", entity.getPersistentData().getDouble("BasariosWATimer") - 1.0D);
             }
@@ -185,8 +186,8 @@ public class BasariosTimerProcedure {
                               _datEntSetL.getEntityData().set(BasariosEntity.DATA_basariosprojectiletimer, false);
                            }
 
-                           entity.getPersistentData().putDouble("BasariosAttackTimer", 150.0D);
-                           entity.getPersistentData().putDouble("BasariosProjectileTimer", 200.0D);
+                           entity.getPersistentData().putDouble("BasariosAttackTimer", 47.0D);
+                           entity.getPersistentData().putDouble("BasariosProjectileTimer", 62.0D);
                         }
                      }
                   }
@@ -194,7 +195,7 @@ public class BasariosTimerProcedure {
             }
 
             if (entity.getPersistentData().getDouble("BasariosProjectileTimer") == 0.0D) {
-               entity.getPersistentData().putDouble("BasariosProjectileTimer", 200.0D);
+               entity.getPersistentData().putDouble("BasariosProjectileTimer", 62.0D);
             } else {
                entity.getPersistentData().putDouble("BasariosProjectileTimer", entity.getPersistentData().getDouble("BasariosProjectileTimer") - 1.0D);
             }
@@ -389,10 +390,10 @@ public class BasariosTimerProcedure {
                }
 
                entity.getPersistentData().putDouble("basartheme", 0.0D);
-               entity.getPersistentData().putDouble("BasariosAttackTimer", 150.0D);
-               entity.getPersistentData().putDouble("BasariosProjectileTimer", 200.0D);
-               entity.getPersistentData().putDouble("BasariosWATimer", 360.0D);
-               entity.getPersistentData().putDouble("BasariosLeapTimer", 60.0D);
+               entity.getPersistentData().putDouble("BasariosAttackTimer", 47.0D);
+               entity.getPersistentData().putDouble("BasariosProjectileTimer", 62.0D);
+               entity.getPersistentData().putDouble("BasariosWATimer", 180.0D);
+               entity.getPersistentData().putDouble("BasariosLeapTimer", 19.0D);
                entity.getPersistentData().putDouble("BasariosLeapTimerATK", 1.0D);
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;
@@ -421,7 +422,7 @@ public class BasariosTimerProcedure {
                if (!var66) {
                   Vec3 _center = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(25.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                      if (world instanceof ServerLevel) {
                         ServerLevel _level = (ServerLevel)world;
    // GROID: boss theme not ported

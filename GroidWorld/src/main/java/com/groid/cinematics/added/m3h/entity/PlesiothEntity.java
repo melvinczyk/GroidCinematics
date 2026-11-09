@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.entity;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import com.groid.cinematics.added.m3h.M3hEntities;
 import com.groid.cinematics.added.m3h.procedures.AggroProcedureProcedure;
 import com.groid.cinematics.added.m3h.procedures.PlesiothRoarResetProcedure;
@@ -114,7 +115,7 @@ public class PlesiothEntity extends Monster implements GeoEntity {
                   PlesiothEntity.this.setZza(f3 * f1);
                   PlesiothEntity.this.setYya((float)((double)f1 * dy));
                } else {
-                  PlesiothEntity.this.setSpeed(f1 * 0.05F);
+                  PlesiothEntity.this.setSpeed(f1);   // GROID: full speed on land (was 5%)
                }
             } else {
                PlesiothEntity.this.setSpeed(0.0F);
@@ -156,16 +157,16 @@ public class PlesiothEntity extends Monster implements GeoEntity {
    }
 
    protected PathNavigation createNavigation(Level world) {
-      return new WaterBoundPathNavigation(this, world);
+      return new net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation(this, world);   // GROID: amphibious
    }
 
    protected void registerGoals() {
       super.registerGoals();
       this.targetSelector.addGoal(1, new NearestAttackableTargetGoal(this, ServerPlayer.class, true, false));
       this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true, false));
-      this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D, true) {
+      this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D * 1.25D, true) {
          protected double getAttackReachSqr(LivingEntity entity) {
-            return (double)(this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth());
+            return M3hBoot.reachSqr(this.mob, entity);   // GROID: edge to edge (M3hBoot.reachSqr)
          }
       });
       this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.0D, 40));
@@ -332,11 +333,11 @@ public class PlesiothEntity extends Monster implements GeoEntity {
 
    public static AttributeSupplier.Builder createAttributes() {
       AttributeSupplier.Builder builder = Mob.createMobAttributes();
-      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.35D);
+      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.35D * M3hBoot.SPEED);
       builder = builder.add(Attributes.MAX_HEALTH, 530.0D);
       builder = builder.add(Attributes.ARMOR, 20.0D);
       builder = builder.add(Attributes.ATTACK_DAMAGE, 0.0D);
-      builder = builder.add(Attributes.FOLLOW_RANGE, 40.0D);
+      builder = builder.add(Attributes.FOLLOW_RANGE, 64.0D)   /* GROID: was 40.0 */;
       builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
       return builder.add((Attribute)ForgeMod.SWIM_SPEED.get(), 3.2D);
    }
@@ -393,8 +394,8 @@ public class PlesiothEntity extends Monster implements GeoEntity {
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 0, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController(this, "movement", 0, this::movementPredicate).setAnimationSpeed(M3hBoot.SPEED)});
+      data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate).setAnimationSpeed(M3hBoot.SPEED)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

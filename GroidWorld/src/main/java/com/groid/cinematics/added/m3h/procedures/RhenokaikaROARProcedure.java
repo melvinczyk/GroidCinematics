@@ -80,7 +80,7 @@ public class RhenokaikaROARProcedure {
                M3hBoot.queueServerWork(40, () -> {
                   Vec3 _center0 = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center0, _center0)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center0, _center0)).inflate(10.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
                      if (entityiterator instanceof LivingEntity _entity) {
                         if (!_entity.level().isClientSide()) {
                            _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 40, 10, false, false));
@@ -178,7 +178,7 @@ public class RhenokaikaROARProcedure {
                   M3hBoot.queueServerWork(40, () -> {
                      Vec3 _center1 = new Vec3(x, y, z);
 
-                     for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center1, _center1)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
+                     for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center1, _center1)).inflate(10.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
                         if (entityiterator instanceof LivingEntity _entity) {
                            if (!_entity.level().isClientSide()) {
                               _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 40, 10, false, false));
@@ -228,8 +228,8 @@ public class RhenokaikaROARProcedure {
                   }
 
                   if (Math.random() < 0.6D || sourceentity.getPersistentData().getDouble("RhenoLeapTimerATK") == 0.0D) {
-                     sourceentity.getPersistentData().putDouble("RhenoWATimer", 200.0D);
-                     sourceentity.getPersistentData().putDouble("RhenoAttackTimer", 125.0D);
+                     sourceentity.getPersistentData().putDouble("RhenoWATimer", Math.max(1.0D, Math.min(sourceentity.getPersistentData().getDouble("RhenoWATimer"), 200.0D)));
+                     sourceentity.getPersistentData().putDouble("RhenoAttackTimer", 39.0D);
                      if (sourceentity instanceof LivingEntity) {
                         LivingEntity _entity = (LivingEntity)sourceentity;
                         if (!_entity.level().isClientSide()) {
@@ -267,7 +267,7 @@ public class RhenokaikaROARProcedure {
                            _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoroarpartices, true);
                         }
 
-                        sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 2.0D, 0.8D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 2.0D);
+                        M3hBoot.leap(sourceentity);   // GROID: aimed at the target
                         M3hBoot.queueServerWork(15, () -> {
                            if (sourceentity instanceof RhenokaikaEntity _datEntSetL) {
                               _datEntSetL.getEntityData().set(RhenokaikaEntity.DATA_rhenoroarpartices, false);
@@ -279,7 +279,7 @@ public class RhenokaikaROARProcedure {
                      sourceentity.getPersistentData().putDouble("RhenoLeapTimerATK", 1.0D);
                   }
 
-                  sourceentity.getPersistentData().putDouble("RhenoLeapTimer", 280.0D);
+                  sourceentity.getPersistentData().putDouble("RhenoLeapTimer", 88.0D);
                }
             }
          }

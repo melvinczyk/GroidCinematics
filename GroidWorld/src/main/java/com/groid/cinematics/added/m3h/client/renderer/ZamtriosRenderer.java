@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.client.renderer;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.groid.cinematics.added.m3h.entity.ZamtriosEntity;
@@ -14,7 +15,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class ZamtriosRenderer extends GeoEntityRenderer<ZamtriosEntity> {
    public ZamtriosRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new ZamtriosModel());
-      this.shadowRadius = 6.0F;
+      this.shadowRadius = 2.5F * M3hBoot.SCALE;   // GROID: half the fitted box (M3hEntities)
    }
 
    public RenderType getRenderType(ZamtriosEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
@@ -22,7 +23,7 @@ public class ZamtriosRenderer extends GeoEntityRenderer<ZamtriosEntity> {
    }
 
    public void preRender(PoseStack poseStack, ZamtriosEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      float scale = 1.0F;
+      float scale = M3hBoot.SCALE;   // GROID: bigger
       this.scaleHeight = scale;
       this.scaleWidth = scale;
       super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);

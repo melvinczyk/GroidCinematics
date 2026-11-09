@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.m3h.entity;
 
+import com.groid.cinematics.added.m3h.M3hBoot;
 import com.groid.cinematics.added.m3h.SlowRotMoveControl;
 import com.groid.cinematics.added.m3h.M3hEntities;
 import com.groid.cinematics.added.m3h.procedures.AggroProcedureProcedure;
@@ -118,9 +119,9 @@ public class ZamtriosEntity extends Monster implements GeoEntity {
       super.registerGoals();
       this.targetSelector.addGoal(1, new NearestAttackableTargetGoal(this, ServerPlayer.class, true, false));
       this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true, false));
-      this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D, true) {
+      this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D * 1.25D, true) {
          protected double getAttackReachSqr(LivingEntity entity) {
-            return (double)(this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth());
+            return M3hBoot.reachSqr(this.mob, entity);   // GROID: edge to edge (M3hBoot.reachSqr)
          }
       });
       this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.8D));
@@ -275,11 +276,11 @@ public class ZamtriosEntity extends Monster implements GeoEntity {
 
    public static AttributeSupplier.Builder createAttributes() {
       AttributeSupplier.Builder builder = Mob.createMobAttributes();
-      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.35D);
+      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.35D * M3hBoot.SPEED);
       builder = builder.add(Attributes.MAX_HEALTH, 450.0D);
       builder = builder.add(Attributes.ARMOR, 20.0D);
       builder = builder.add(Attributes.ATTACK_DAMAGE, 0.0D);
-      builder = builder.add(Attributes.FOLLOW_RANGE, 40.0D);
+      builder = builder.add(Attributes.FOLLOW_RANGE, 64.0D)   /* GROID: was 40.0 */;
       return builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
    }
 
@@ -333,8 +334,8 @@ public class ZamtriosEntity extends Monster implements GeoEntity {
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 0, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController(this, "movement", 0, this::movementPredicate).setAnimationSpeed(M3hBoot.SPEED)});
+      data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate).setAnimationSpeed(M3hBoot.SPEED)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {
