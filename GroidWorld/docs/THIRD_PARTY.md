@@ -59,7 +59,9 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   **"Personal use"** (King Gumborah by Slavien); no author permission is recorded yet (docs/NOTICE-kotm.txt).
   **Grugantuar** (Grugantuar); **Dragan**, **Nectra** (Sharp Sweet); **Anglopine**, **Titanosalmon** (Earth and Water; its Dragan is the same model as Sharp Sweet's, ported once);
   **Anguirus** (Snifferous' boss form), **Nectra (fish)** (`fish_nectra`), **Kinghog** (Hog Kong), **Nostarion**, **Grumpzilla** (from BossGrumpzilla), **Lucimus** (with its hitbox
-  parts and falling stars), **Jet Oxuwar**, **Vissiyah** and her three young forms (Kaiju Calamity); **King Gumborah** (ported nearly whole: its own AI, baked model and particles).
+  parts and falling stars), **Jet Oxuwar**, **Vissiyah** and her three young forms (Kaiju Calamity); **King Gumborah** (ported nearly whole: its own AI, baked model and particles; updated to 1.5.48 on 2026-11-09 with `tools/port_gumborah.py`:
+  its new combat came in, eagle drop, toss, crush, kick laugh, tumbling knockback, curved beams, the new beam sound, model and textures; its new taming, riding,
+  Totem of Control, altar, chat commands, its own commands and its rules against other mods' kaiju stay out, the owner's call: it stays a hostile Beast).
   The MCreator originals are tameable pets run by global tick events; here each is a `Monster` hostile to players, on the original's attack clock and numbers, and every move only a rider
   or owner could start (roars, sprints, punches, flights, sweeps) is given to the AI, so no attack animation is lost. **Not ported:** items of any kind (so no drops), taming, owners,
   riding, sitting and following, spawn eggs, altars and blocks, themes, rival-kaiju targeting, natural spawns. Not picked: Baby G (Grumpy), Dragan Arms, Earth and Water's Nectra.
