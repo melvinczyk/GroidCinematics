@@ -66,6 +66,7 @@ public final class KotmFxRenderers {
         e.registerEntityRenderer(KotmFx.VORTEX.get(), Vortex::new);
         e.registerEntityRenderer(KotmFx.ARC.get(), Arc::new);
         e.registerEntityRenderer(KotmFx.SHIELD.get(), Shield::new);
+        e.registerEntityRenderer(KotmFx.PROP.get(), KotmPropRenderer::new);
     }
 
     /** The base: never culled (they are big and thin), no texture of their own. */

@@ -167,7 +167,7 @@ final class PortShots {
 
     /**
      * {@code -Pautoshot=kotmall}: every move the beast has (its {@code moveNames()}: the original's, the brain's, the signatures), read off the live
-     * entity and forced in turn, third person behind the player, four frames each, then a heal and the beast put back. Frames
+     * entity and forced in turn, third person behind the player, six frames each, then a heal and the beast put back. Frames
      * {@code kall_<beast>_<move>_<n>.png}; {@code -Dkotm.only=} narrows the beasts as for kotmfx.
      */
     private static void kotmAll(String[] b) {
@@ -175,8 +175,8 @@ final class PortShots {
             AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); return true; });
         // King Gumborah's own moves are long (the eagle drop climbs, swoops, grabs and drops) and refuse while another plays: filmed longer, asked till it takes them
         boolean gum = b[0].endsWith("king_gumborah");
-        int[] frames = gum ? new int[] {10, 30, 55, 85, 120, 170} : new int[] {8, 18, 30, 46};
-        int span = gum ? 230 : 110;
+        int[] frames = gum ? new int[] {10, 30, 55, 85, 120, 170} : new int[] {8, 18, 30, 46, 70, 96};     // the last two for the long ones (a vent, the Annihilator at 88)
+        int span = gum ? 230 : 130;
         int[] st = {0, -1, 0};              // move index, tick in move, tries
         java.util.List<String> list = new java.util.ArrayList<>();
         AutoShot.step((mc, p) -> {
