@@ -13,6 +13,7 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
 - **Infinity Golem** by gi050 (MCreator, InfinityGolem 1.0.0): `added/infinitygolem`. `/groid infinitygolem summon|cleanup`.
 - **Souls Like Bosses** by Johann (1.0.4): the Nightlord, Melkor, Melkor's Keep, the Tree of Light (its crown only: the trunk lagged everything), the Dark Moon Greatsword, the Spear of Melkor:
   `added/soulslike`. `/groid soulslike nightlord|melkor spawn`, `/groid soulslike arena keep|tree`.
+  Souls Like Bosses 1.1.2 adds the Cinder bosses (Abyss Watchers, Soul of Cinder, Lothric, Time Eraser) and their arenas: `added/soulslike/cinder`, `docs/CINDER_BOSSES.md`.
 - **Slopstrocity** by Meme Man, LaDiamond, Boxknight (MIT, NeoForge 1.21.1, backported): `added/slopstrocity`, its Slopping Arena.
   `/groid slopstrocity summon|cleanup|arena`.
 - **The Devourer of Gods** by Yuruni (DoG 1.2.0; models CC BY 4.0 by SCOURGE NERDS): `added/devourer`, its mixins in `groidcinematics.devourer.mixins.json`.

@@ -6409,5 +6409,19 @@
         "stream": false
       }
     ]
-  }
+  },
+  "slb.lothran.heavy_slam": {"sounds": ["groidcinematics:soulslike/lothran/heavy_slam/1", "groidcinematics:soulslike/lothran/heavy_slam/2"]},
+  "slb.cast_incantation": {"sounds": ["groidcinematics:soulslike/cast_incantation"]},
+  "slb.firekeeper": {"sounds": ["groidcinematics:soulslike/firekeeper"]},
+  "slb.rekindle": {"sounds": ["groidcinematics:soulslike/rekindle"]},
+  "slb.lothran.voice": {"sounds": ["groidcinematics:soulslike/lothran/voice/1", "groidcinematics:soulslike/lothran/voice/2", "groidcinematics:soulslike/lothran/voice/3", "groidcinematics:soulslike/lothran/voice/4"]},
+  "slb.lothran.death": {"sounds": ["groidcinematics:soulslike/lothran/voice/5"]},
+  "slb.lothran.light_wave": {"sounds": ["groidcinematics:soulslike/lothran/light_wave/boss"]},
+  "slb.lothran.player_light_wave_2": {"sounds": ["groidcinematics:soulslike/lothran/light_wave/player2"]},
+  "slb.lothran.followup_light_above_attack": {"sounds": ["groidcinematics:soulslike/lothran/light_wave/boss_ultra_fast"]},
+  "slb.lothran.jump": {"sounds": ["groidcinematics:soulslike/lothran/jump/1", "groidcinematics:soulslike/lothran/jump/2"]},
+  "slb.lothran.spinning_jump": {"sounds": ["groidcinematics:soulslike/lothran/jump/3"]},
+  "slb.lothran.land": {"sounds": ["groidcinematics:soulslike/lothran/land/1", "groidcinematics:soulslike/lothran/land/2", "groidcinematics:soulslike/lothran/land/3"]},
+  "slb.lothran.slam": {"sounds": ["groidcinematics:soulslike/lothran/slam/1", "groidcinematics:soulslike/lothran/slam/2", "groidcinematics:soulslike/lothran/slam/3", "groidcinematics:soulslike/lothran/slam/4"]},
+  "slb.lothran.swing": {"sounds": ["groidcinematics:soulslike/lothran/swing/1", "groidcinematics:soulslike/lothran/swing/2", "groidcinematics:soulslike/lothran/swing/3", "groidcinematics:soulslike/lothran/swing/4", "groidcinematics:soulslike/lothran/swing/5", "groidcinematics:soulslike/lothran/swing/6", "groidcinematics:soulslike/lothran/swing/7"]}
 }

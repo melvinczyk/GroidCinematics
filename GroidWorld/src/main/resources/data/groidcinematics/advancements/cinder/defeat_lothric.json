@@ -1,0 +1,32 @@
+{
+  "parent": "groidcinematics:soulslike/root",
+  "display": {
+    "icon": {
+      "item": "groidcinematics:firelink_greatsword"
+    },
+    "title": {
+      "text": "You remain among the accursed",
+      "color": "white",
+      "italic": true
+    },
+    "description": {
+      "text": "Defeat Lothric, Lord of Cinder",
+      "color": "white",
+      "italic": true
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat_lothric": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "defeat_lothric"
+    ]
+  ]
+}

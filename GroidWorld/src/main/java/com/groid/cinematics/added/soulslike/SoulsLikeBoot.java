@@ -60,6 +60,7 @@ public final class SoulsLikeBoot {
             e.put(MelkorRegistry.MELKOR.get(), MelkorEntity.createAttributes().build());
         });
         MinecraftForge.EVENT_BUS.register(ForgeEventHandlers.class);
+        com.groid.cinematics.added.soulslike.cinder.CinderBoot.init(modBus);
         CineCommand.branch(SoulsLikeCommands::command);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Client.init(modBus));
     }

@@ -1,0 +1,575 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/dark.png",
+      "ascent": 128,
+      "height": 256,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/1.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/2.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/3.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/4.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/5.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/6.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/7.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/8.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/9.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/10.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/11.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/12.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/13.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/14.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/15.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/16.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/17.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/18.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/19.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/20.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/21.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/22.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/23.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/24.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/25.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/26.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/27.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/28.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/29.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/30.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/31.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/32.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/33.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/34.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/35.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/36.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/37.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/38.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/39.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/40.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/41.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/42.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/43.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/44.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/45.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/46.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/47.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/48.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/49.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/50.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/51.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/52.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/53.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/54.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/55.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/56.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/57.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/58.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/59.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/fire/60.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/timeskip/tl37.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "groidcinematics:cinder/original_font/overlay/timeskip/tl38.png",
+      "ascent": 45,
+      "height": 95,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

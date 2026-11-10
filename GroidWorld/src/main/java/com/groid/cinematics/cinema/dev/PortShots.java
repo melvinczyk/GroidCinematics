@@ -19,6 +19,13 @@ final class PortShots {
             {"groidcinematics:abyssal_corrupter", "summon groidcinematics:abyssal_corrupter 0.5 -60 4.5", "abyssal"},
             {"groidcinematics:devourer_head", "groid devourer summon", "devourer", "460"},
     };
+    /** The Cinder bosses ({@code -Pautoshot=portedcinder}): Souls Like Bosses 1.1.2, with their arenas below. */
+    private static final String[][] CINDER = {
+            {"groidcinematics:abyss_watcher", "groid soulslike abyss_watcher spawn", "abyss_watcher"},
+            {"groidcinematics:soul_of_cinder", "groid soulslike soul_of_cinder spawn", "soul_of_cinder"},
+            {"groidcinematics:lothric", "groid soulslike lothric spawn", "lothric"},
+            {"groidcinematics:time_eraser", "groid soulslike time_eraser spawn", "time_eraser"},
+    };
     /** The second batch ({@code -Pautoshot=portednew}): the Ancient Wraith (needs vzling), and the post-Azazel null mobs. */
     private static final String[][] NEW = {
             {"groidcinematics:ancient_wraith", "execute positioned ~ ~ ~14 run groid wraith summon", "wraith"},
@@ -376,7 +383,7 @@ final class PortShots {
         String mode = AutoShot.mode();
         if (mode.equals("portedmech")) mech();
         if (mode.equals("portedast")) asterion();
-        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
+        for (String[] b : mode.equals("portedcinder") ? CINDER : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); if (b[2].equals("arch_lod")) AutoShot.cmd(p, "groid archaion wake"); return true; });
@@ -394,7 +401,7 @@ final class PortShots {
             });
             AutoShot.wait(60);
         }
-        String[][] arenas = mode.equals("portedast") || mode.equals("portedme") || mode.equals("portedkotm") || mode.equals("kotmfx") || mode.equals("kotmall") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
+        String[][] arenas = mode.equals("portedcinder") ? new String[][] {{"groid soulslike arena catacombs", "catacombs"}, {"groid soulslike arena kiln", "kiln"}, {"groid soulslike arena lothric", "lothric_castle"}} : mode.equals("portedast") || mode.equals("portedme") || mode.equals("portedkotm") || mode.equals("kotmfx") || mode.equals("kotmall") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
         int x = 400;
         for (String[] a : arenas) {
             int ax = x;

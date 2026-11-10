@@ -1,0 +1,1 @@
+{"textures":{"17":"groidcinematics:cinder/aj_rig/magic_circle_edited_64x64"},"elements":[{"from":[-4,8.48,-4],"to":[20,8.48,20],"rotation":{"angle":0,"axis":"y","origin":[8,8,8]},"faces":{"up":{"uv":[16,0,0,16],"texture":"#17"},"down":{"uv":[16,16,0,0],"texture":"#17"}}}],"display":{"head":{"rotation":[0,180,0]}}}
