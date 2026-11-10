@@ -64,6 +64,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     private static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(KotmBeast.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> ANIMATION_SEQ = SynchedEntityData.defineId(KotmBeast.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(KotmBeast.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> HIDDEN = SynchedEntityData.defineId(KotmBeast.class, EntityDataSerializers.STRING);
 
     private record Later(int at, Runnable work) {}
 
@@ -188,6 +189,31 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     public float dmg(float base) { return base * (enraged ? 1.2F : 1F); }
 
     private String lastPick, chained;
+
+    /**
+     * True while the beast steers itself (its stance: circling, holding a range, flying a pattern): the walk-at-the-target goal lets go, and unlike
+     * {@link #root} its motion is left alone.
+     */
+    protected boolean ownMovement() { return false; }
+
+    private int orbitDir = 1, orbitFlip;
+
+    /**
+     * One tick of going round the target at about {@code radius} (centre to centre) at {@code speed} blocks a tick, changing its way every few
+     * seconds or when something is in its path. The caller keeps it facing where it wants and reports {@link #ownMovement} while this runs.
+     */
+    public void orbit(LivingEntity t, double radius, double speed) {
+        getNavigation().stop();
+        if (--orbitFlip <= 0 || horizontalCollision) {
+            orbitDir = -orbitDir;
+            orbitFlip = 60 + random.nextInt(80);
+        }
+        Vec3 to = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize(), side = new Vec3(-to.z, 0, to.x).scale(orbitDir);
+        double d = distanceTo(t), in = d > radius + 1.5 ? 0.6 : d < radius - 1.5 ? -0.6 : 0;
+        Vec3 v = side.add(to.scale(in)).normalize().scale(speed);
+        setDeltaMovement(v.x, getDeltaMovement().y, v.z);
+        hasImpulse = true;
+    }
 
     /** False while a state of the beast's own holds the brain (a vent, a stun): no attack is picked. */
     protected boolean brainFree() { return true; }
@@ -734,11 +760,11 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
             }
             @Override
             public boolean canUse() {
-                return !isRooted() && super.canUse();
+                return !isRooted() && !ownMovement() && super.canUse();
             }
             @Override
             public boolean canContinueToUse() {
-                return !isRooted() && super.canContinueToUse();
+                return !isRooted() && !ownMovement() && super.canContinueToUse();
             }
         });
         this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8D));
@@ -897,6 +923,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         entityData.define(ANIMATION, "");
         entityData.define(ANIMATION_SEQ, 0);
         entityData.define(TEXTURE, defaultTexture());
+        entityData.define(HIDDEN, "");
     }
 
     @Override
@@ -909,6 +936,18 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("KotmTexture")) setTexture(tag.getString("KotmTexture"));
+    }
+
+    /** The bones not drawn now, comma separated: a weapon that has left the hand and flies as a prop (KotmModel hides them). */
+    public String hiddenBones() {
+        return entityData.get(HIDDEN);
+    }
+
+    /** Hides or shows a bone of the model on every client (a thrown saber, a fist that is away). */
+    public void hideBone(String bone, boolean hide) {
+        java.util.Set<String> set = new java.util.TreeSet<>(java.util.Arrays.asList(hiddenBones().split(",")));
+        set.remove("");
+        if (hide ? set.add(bone) : set.remove(bone)) entityData.set(HIDDEN, String.join(",", set));
     }
 
     public String getTexture() {

@@ -47,6 +47,20 @@ class Tex:
             c['inflate'] = inflate
         return c
 
+    def lift(self, origin, size, uv, src, src_uv, glow_src=None, inflate=0.0):
+        """A cube whose faces are taken as they are from a beast's own texture: the box-UV footprint at `src_uv` of `src` is copied to `uv` here
+        (and the same of its glow texture), so a prop made of a beast's part looks exactly like that part."""
+        w, h, d = (int(math.ceil(v)) for v in size)
+        box = (src_uv[0], src_uv[1], src_uv[0] + 2 * (w + d), src_uv[1] + d + h)
+        self.img.paste(src.crop(box), tuple(uv))
+        if glow_src is not None and glow_src.crop(box).getbbox():
+            self.glow.paste(glow_src.crop(box), tuple(uv))
+            self.any_glow = True
+        c = {'origin': list(origin), 'size': list(size), 'uv': list(uv)}
+        if inflate:
+            c['inflate'] = inflate
+        return c
+
     def save(self, path):
         self.img.save(path)
         if self.any_glow:
@@ -182,7 +196,164 @@ def blackstone_pillar():
     write('blackstone_pillar', geo('blackstone_pillar', 64, 64, [{'name': 'pillar', 'pivot': [0, 0, 0], 'cubes': cubes}]), t, {})
 
 
+def _beast(sub, model, tex):
+    g = json.load(open(os.path.join(RES, 'geo', 'kotm', sub, model + '.geo.json')))
+    d = os.path.join(RES, 'textures', 'kotm', sub, 'entities')
+    skin = Image.open(os.path.join(d, tex + '.png')).convert('RGBA')
+    glow = os.path.join(d, tex + '_e.png')
+    return g, skin, Image.open(glow).convert('RGBA') if os.path.exists(glow) else None
+
+
+def dragan_blades():
+    """The Dragan's thrown weapons, made of its own parts and texture.
+    `dragan_saw`: the saw at its waist (hub and toothed disc), lying flat, spinning about its axle; `run` adds a wobble as it bites along the ground.
+    `dragan_saber`: an upper saber (blade, guard, grip) centred on the middle of its blade, cartwheeling end over end down its flight.
+    The upper sabers' blades are moved from the hand bones to the (empty) `l_saber2`/`r_saber2` bones, so the model can hide a blade that is away."""
+    path = os.path.join(RES, 'geo', 'kotm', 'sharp', 'thedragan.geo.json')
+    g, skin, glow = _beast('sharp', 'thedragan', 'dragan')
+    bones = {b['name']: b for b in g['minecraft:geometry'][0]['bones']}
+    t = Tex(128, 64)
+    disc = t.lift([-14, -1, -14], [28, 2, 28], [0, 0], skin, [1, 481], glow)
+    hub = t.lift([-4, -3, -4], [8, 6, 8], [0, 32], skin, [432, 304], glow)
+    spin = {'0.0': [0, 0, 0], '0.25': [0, -360, 0]}
+    write('dragan_saw', geo('dragan_saw', 128, 64, [{'name': 'tilt', 'pivot': [0, 0, 0]}, {'name': 'saw', 'parent': 'tilt', 'pivot': [0, 0, 0], 'cubes': [disc, hub]}]), t,
+          {'spin': {'loop': True, 'animation_length': 0.25, 'bones': {'saw': {'rotation': spin}}},
+           'run': {'loop': True, 'animation_length': 0.5, 'bones': {'saw': {'rotation': {'0.0': [0, 0, 0], '0.25': [0, -360, 0], '0.5': [0, -720, 0]}},
+                   'tilt': {'rotation': {'0.0': [7, 0, -5], '0.125': [-4, 0, 8], '0.25': [-7, 0, -6], '0.375': [5, 0, 5], '0.5': [7, 0, -5]}}}}})
+    t = Tex(128, 128)
+    cx, cy, cz = 0.0, -6.5, -27.5        # the middle of the blade, from the hand's pivot
+    blade = t.lift([1 - cx, -21 - cy, -53 - cz], [0, 29, 51], [0, 0], skin, [0, 491], glow, inflate=0.001)
+    guard = t.lift([-5 - cx, -5 - cy, -4 - cz], [10, 10, 4], [0, 82], skin, [440, 0], glow)
+    grip = t.lift([-3 - cx, -3 - cy, -2 - cz], [6, 6, 5], [32, 82], skin, [386, 443], glow)
+    write('dragan_saber', geo('dragan_saber', 128, 128, [{'name': 'saber', 'pivot': [0, 0, 0], 'cubes': [blade, guard, grip]}]), t,
+          {'spin': {'loop': True, 'animation_length': 0.3, 'bones': {'saber': {'rotation': {'0.0': [0, 0, 0], '0.3': [-360, 0, 0]}}}}})
+    for hand, saber in (('l_hand2', 'l_saber2'), ('r_hand2', 'r_saber2')):
+        moved = [c for c in bones[hand].get('cubes', []) if c['size'][0] == 0]
+        if moved:
+            bones[hand]['cubes'] = [c for c in bones[hand]['cubes'] if c['size'][0] != 0]
+            bones[saber].setdefault('cubes', []).extend(moved)
+    json.dump(g, open(path, 'w'), indent='\t')
+
+
+COPPER, COPPER_D, OXIDE = (196, 110, 78), (120, 62, 44), (84, 170, 140)
+
+
+def flame(seed, hot=(255, 240, 170), mid=(255, 150, 40), cool=(220, 60, 20)):
+    """A jet's flame, hot at the nozzle end (the low end of its long way) and ragged at the other."""
+    rnd = random.Random(seed)
+    n = [[rnd.random() for _ in range(64)] for _ in range(64)]
+
+    def paint(f, x, y, w, h):
+        along = (y / max(1, h - 1)) if f in ('up', 'down') else (x / max(1, w - 1)) if f in ('east', 'west') else 0.0
+        k = along + (n[y % 64][x % 64] - 0.5) * 0.5
+        if k > 0.95:
+            return (0, 0, 0, 0)
+        c = hot if k < 0.25 else mid if k < 0.6 else cool
+        return c + (255,)
+    return paint
+
+
+def oxuwar_parts():
+    """Jet Oxuwar's props.
+    `oxuwar_fist`: its own forearm block and texture, laid along its flight knuckles first, a jet flame out of the wrist end (`fly` flickers it,
+    `rest` has none: the fist lying where it fell).
+    `oxuwar_slug`: a round of its guns: a copper casing with a white-hot nose and a tracer tail.
+    `oxuwar_pod`: the captain's seat: a copper tub with a glass front, a headrest, two small jets under it."""
+    g, skin, glow = _beast('kc', 'oxuwar', 'jet_jag')
+    t = Tex(128, 128)
+    block = t.lift([-9, -18.5, -9], [18, 37, 18], [0, 0], skin, [152, 0], glow)
+    fl = flame(7)
+    jet = t.cube([-5, -5, 18.5], [10, 10, 14], [0, 60], fl, glow=fl)
+    core = t.cube([-3, -3, 18.5], [6, 6, 20], [50, 60], flame(8, mid=(255, 220, 120), cool=(255, 150, 40)), glow=flame(8, mid=(255, 220, 120), cool=(255, 150, 40)))
+    bones = [{'name': 'fist', 'pivot': [0, 0, 0]},
+             {'name': 'block', 'parent': 'fist', 'pivot': [0, 0, 0], 'rotation': [90, 0, 0], 'cubes': [block]},
+             {'name': 'jet', 'parent': 'fist', 'pivot': [0, 0, 18.5], 'cubes': [jet, core]}]
+    flick = {('%.2f' % (i * 0.05)): [1 + 0.15 * math.sin(i * 2.3), 1 + 0.15 * math.cos(i * 1.7), 0.8 + 0.5 * abs(math.sin(i * 1.9))] for i in range(9)}
+    write('oxuwar_fist', geo('oxuwar_fist', 128, 128, bones), t,
+          {'fly': {'loop': True, 'animation_length': 0.4, 'bones': {'jet': {'scale': flick}, 'fist': {'rotation': {'0.0': [0, 0, 0], '0.4': [0, 0, 360]}}}},
+           'rest': {'loop': True, 'animation_length': 1.0, 'bones': {'jet': {'scale': [0.01, 0.01, 0.01]}}}})
+
+    t = Tex(32, 32)
+    hot = lambda f, x, y, w, h: (255, 244, 200, 255)
+    tail = flame(9, hot=(255, 230, 150), mid=(255, 170, 60), cool=(255, 110, 30))
+    cubes = [t.cube([-1.5, -1.5, -4], [3, 3, 7], [0, 0], metal(COPPER, 11, rivets=False, bands=[(5, 6, COPPER_D)])),
+             t.cube([-1, -1, -6], [2, 2, 2], [0, 12], hot, glow=hot),
+             t.cube([-1, -1, 3], [2, 2, 10], [0, 18], tail, glow=tail)]
+    write('oxuwar_slug', geo('oxuwar_slug', 32, 32, [{'name': 'slug', 'pivot': [0, 0, 0], 'cubes': cubes}]), t, {})
+
+    t = Tex(64, 64)
+    glass = lambda f, x, y, w, h: (150, 230, 240, 255) if (x + y) % 5 else (230, 250, 255, 255)
+    fl2 = flame(12)
+    # the jets point down: the flame's long way is y, so paint it by hand along y
+    down = lambda f, x, y, w, h: (0, 0, 0, 0) if f in ('up', 'down') and False else ((255, 240, 170, 255) if y < h * 0.3 else (255, 150, 40, 255) if y < h * 0.7 else (220, 60, 20, 255)) if f not in ('up', 'down') else (255, 200, 90, 255)
+    cubes = [t.cube([-4, 0, -4], [8, 6, 8], [0, 0], metal(COPPER, 13, bands=[(0, 1, COPPER_D)])),
+             t.cube([-3, 6, -4], [6, 5, 1], [0, 16], glass, glow=lambda f, x, y, w, h: (60, 110, 120, 255)),
+             t.cube([-4, 6, 2], [8, 8, 2], [0, 24], metal(COPPER_D, 14)),
+             t.cube([-2, 6, -2], [4, 4, 4], [22, 24], metal((60, 60, 70), 15, rivets=False)),      # the captain, helmeted
+             t.cube([-2, 10, -2], [4, 3, 4], [40, 24], metal(OXIDE, 16, rivets=False))]
+    jets = [t.cube([-3.5, -7, -1], [2, 7, 2], [0, 36], down, glow=down), t.cube([1.5, -7, -1], [2, 7, 2], [10, 36], down, glow=down)]
+    write('oxuwar_pod', geo('oxuwar_pod', 64, 64, [{'name': 'pod', 'pivot': [0, 4, 0], 'cubes': cubes}, {'name': 'jets', 'parent': 'pod', 'pivot': [0, 0, 0], 'cubes': jets}]), t,
+          {'fly': {'loop': True, 'animation_length': 0.3, 'bones': {'jets': {'scale': {'0.0': [1, 1, 1], '0.1': [1.2, 1.5, 1.2], '0.2': [0.9, 0.8, 0.9], '0.3': [1, 1, 1]}},
+                   'pod': {'rotation': {'0.0': [0, 0, -4], '0.15': [0, 0, 4], '0.3': [0, 0, -4]}}}}})
+
+
+def vissiyah_spine():
+    """Vissiyah's tail spine: the spine row of her third tail joint (her own texture), as two crossed blades so it reads from every side, point
+    toward -z. It flies point first and stands in the ground where it lands, a third of it buried; `hum` shivers it while it waits to be called back."""
+    g, skin, glow = _beast('kc', 'vissiyah', 'des_four')
+    t = Tex(128, 128)
+    a = t.lift([0, -9.5, -30], [0, 19, 45], [0, 0], skin, [636, 658], glow, inflate=0.001)
+    b = t.lift([0, -9.5, -30], [0, 19, 45], [0, 0], skin, [636, 658], glow, inflate=0.001)
+    bones = [{'name': 'spine', 'pivot': [0, 0, 0], 'cubes': [a]}, {'name': 'cross', 'parent': 'spine', 'pivot': [0, 0, 0], 'rotation': [0, 0, 90], 'cubes': [b]}]
+    write('vissiyah_spine', geo('vissiyah_spine', 128, 128, bones), t,
+          {'hum': {'loop': True, 'animation_length': 0.2, 'bones': {'spine': {'rotation': {'0.0': [0, 0, -3], '0.1': [0, 0, 3], '0.2': [0, 0, -3]}}}},
+           'fly': {'loop': True, 'animation_length': 0.4, 'bones': {'spine': {'rotation': {'0.0': [0, 0, 0], '0.4': [0, 0, 360]}}}}})
+
+
+def _mean(img, box):
+    c = img.crop(box)
+    px = [p for p in (c.getpixel((x, y)) for y in range(c.height) for x in range(c.width)) if p[3] > 0]
+    return tuple(sum(c[i] for c in px) // max(1, len(px)) for i in range(3)) if px else (128, 128, 128)
+
+
+def anglopine_parts():
+    """The Anglopine's props.
+    `anglopine_quill`: one of the quill stubs of its back (its own texture), drawn out to a point: point toward -z. Shed, it stands point up in
+    its track; called, it flies point first.
+    `anglopine_lure`: the light: a pale bulb on a bent stalk of its hide's colour, a halo of four faint planes round it. `glow` breathes slowly (the
+    true light), `false` beats quicker and unevenly (the false one: the tell)."""
+    g, skin, glow = _beast('earth', 'anglopine', 'the_anglopine')
+    t = Tex(64, 64)
+    base = t.lift([-4, -4, 0], [8, 8, 12], [0, 0], skin, [128, 58], glow)
+    hide = _mean(skin, (128, 58, 168, 78))
+    tip_c = tuple(min(255, int(c * 1.25)) for c in hide)
+    mid = t.cube([-3, -3, -7], [6, 6, 7], [0, 22], metal(hide, 31, rivets=False))
+    fore = t.cube([-2, -2, -13], [4, 4, 6], [0, 36], metal(tip_c, 32, rivets=False))
+    tip = t.cube([-1, -1, -17], [2, 2, 4], [20, 36], metal((240, 232, 210), 33, rivets=False))
+    write('anglopine_quill', geo('anglopine_quill', 64, 64, [{'name': 'quill', 'pivot': [0, 0, 0], 'cubes': [base, mid, fore, tip]}]), t,
+          {'stand': {'loop': True, 'animation_length': 2.0, 'bones': {'quill': {'rotation': {'0.0': [0, 0, 0], '0.1': [4, 3, 0], '0.25': [-2, -2, 0], '0.45': [0, 0, 0], '2.0': [0, 0, 0]}}}},
+           'fly': {'loop': True, 'animation_length': 0.3, 'bones': {'quill': {'rotation': {'0.0': [0, 0, 0], '0.3': [0, 0, 360]}}}}})
+
+    t = Tex(64, 128)
+    light = lambda f, x, y, w, h: (255, 250, 200, 255) if 0 < x < w - 1 and 0 < y < h - 1 else (255, 220, 120, 255)
+    halo = lambda f, x, y, w, h: (255, 236, 150, 90) if (x + y) % 2 == 0 and min(x, y, w - 1 - x, h - 1 - y) > 0 else (0, 0, 0, 0)
+    stalk = metal(hide, 41, rivets=False)
+    cubes = [t.cube([-1, 0, -1], [2, 10, 2], [0, 0], stalk), t.cube([-1, 9, -5], [2, 2, 5], [10, 0], stalk)]
+    bulb = [t.cube([-3, 5, -11], [6, 6, 6], [0, 14], light, glow=light),
+            t.cube([-6, 8, -14], [12, 0, 12], [0, 28], halo, glow=halo), t.cube([0, 2, -14], [0, 12, 12], [0, 42], halo, glow=halo)]
+    pulse = lambda ks: {('%.2f' % k): [v, v, v] for k, v in ks}
+    write('anglopine_lure', geo('anglopine_lure', 64, 128, [{'name': 'stalk', 'pivot': [0, 0, 0], 'cubes': cubes}, {'name': 'bulb', 'parent': 'stalk', 'pivot': [0, 8, -8], 'cubes': bulb}]), t,
+          {'glow': {'loop': True, 'animation_length': 2.0, 'bones': {'bulb': {'scale': pulse([(0, 1.0), (1.0, 1.35), (2.0, 1.0)])},
+                    'stalk': {'rotation': {'0.0': [0, 0, -4], '1.0': [0, 0, 4], '2.0': [0, 0, -4]}}}},
+           'false': {'loop': True, 'animation_length': 1.3, 'bones': {'bulb': {'scale': pulse([(0, 1.0), (0.2, 1.4), (0.35, 0.9), (0.5, 1.3), (1.3, 1.0)])},
+                     'stalk': {'rotation': {'0.0': [0, 0, -4], '0.65': [0, 0, 4], '1.3': [0, 0, -4]}}}}})
+
+
 if __name__ == '__main__':
+    anglopine_parts()
+    vissiyah_spine()
+    oxuwar_parts()
+    dragan_blades()
     blackstone_pillar()
     mortar_shell()
     grugantuar_piston()

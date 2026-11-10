@@ -62,12 +62,12 @@ ROLES = {
 # which new animations each mob gets (name: template(args)); lengths in seconds, tied to the attack's busy time in Java
 PLAN = {
     'kc/gumpzilla': ['walk', 'run', 'k_breath:4.2', 'k_tail_l', 'k_tail_r', 'k_tongue', 'k_stagger'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'kc/vissiyah': ['k_brace:3.2', 'k_rise:3.0', 'walk', 'run', 'k_slam', 'k_swipe', 'k_breath:4.6', 'k_stomp', 'k_leap', 'k_cast:3.5', 'k_spin'],
+    'kc/vissiyah': ['walk', 'run', 'k_breath:4.6', 'k_slam', 'k_spines', 'k_recall', 'k_mend', 'k_broken', 'k_buffet', 'k_strafe'],   # docs/KOTM_OVERHAUL.md: her own poses; the slam is her landing
     'grug/grugantuar': ['k_rails:4.0', 'k_mortar:2.4', 'walk', 'run', 'k_piston', 'k_vent', 'k_siege', 'k_siege_fire'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'kc/oxuwar': ['k_spin', 'k_grab', 'k_brace:3.2', 'k_throw', 'walk', 'run', 'k_slam', 'k_swipe', 'k_breath:3.0', 'k_stomp', 'k_leap', 'k_lunge'],
+    'kc/oxuwar': ['walk', 'run', 'k_fist_r', 'k_fist_l', 'k_hover', 'k_rod', 'k_eject', 'k_slam', 'k_lunge'],   # docs/KOTM_OVERHAUL.md: its own poses; the slam is its landing, the lunge its dash
     'kc/kinghog': ['k_grab', 'k_beat', 'k_throw', 'walk', 'run', 'k_slam', 'k_swipe', 'k_stomp', 'k_leap', 'k_cast:2.5', 'k_lunge'],
-    'sharp/thedragan': ['k_brace:3.2', 'k_rise:2.6', 'walk', 'run', 'k_slam', 'k_swipe', 'k_breath:3.0', 'k_leap', 'k_cast:2.5', 'k_spin', 'k_lunge'],
-    'earth/anglopine': ['k_grab', 'k_beat', 'walk', 'run', 'k_slam', 'k_swipe', 'k_stomp', 'k_leap', 'k_spin', 'k_cast:2.2'],
+    'sharp/thedragan': ['walk', 'run', 'k_upper', 'k_lower', 'k_saw_throw', 'k_saber_throw', 'k_parry', 'k_winded', 'k_catch'],   # docs/KOTM_OVERHAUL.md: only its own poses
+    'earth/anglopine': ['walk', 'run', 'k_onback', 'k_lure', 'k_burrow', 'k_emerge', 'k_bristle'],   # docs/KOTM_OVERHAUL.md: only its own poses
     'earth/titanosalmon': ['k_lunge', 'k_grab', 'k_throw', 'walk', 'run', 'k_slam', 'k_swipe', 'k_breath:3.2', 'k_stomp', 'k_spin', 'k_cast:2.5'],
     'kc/nostarioncompletecherry': ['k_brace:3.2', 'run', 'k_stomp', 'k_lunge', 'k_cast:3.0', 'k_breath:3.0', 'k_leap'],
     'kc/anguirus_fish': ['k_brace:3.2', 'run', 'k_stomp', 'k_lunge', 'k_cast:2.5', 'k_spin', 'k_leap'],
@@ -763,7 +763,392 @@ def k_brace(r, L=3.2):
     return a
 
 
-TEMPLATES = {'k_tail_r': lambda r, L=1.5: k_tail(r, L, 1), 'k_tail_l': lambda r, L=1.5: k_tail(r, L, -1), 'k_tongue': k_tongue, 'k_stagger': k_stagger, 'k_piston': k_piston, 'k_vent': k_vent, 'k_siege': k_siege, 'k_siege_fire': lambda r, L=2.4: k_siege(r, L, fire=True), 'k_grab': k_grab, 'k_brace': k_brace, 'k_rails': k_rails, 'k_mortar': k_mortar, 'k_beat': k_beat, 'k_throw': k_throw, 'k_rise': k_rise, 'k_slam': k_slam, 'k_swipe': k_swipe, 'k_breath': k_breath, 'k_stomp': k_stomp, 'k_leap': k_leap, 'k_cast': k_cast, 'k_spin': k_spin,
+# ---- the Dragan (docs/KOTM_OVERHAUL.md): four sabers on four arms. Upper pair left_arm2/right_arm2 (elbows l_bow2/r_bow2), lower pair left_arm/right_arm.
+
+def _dragan_arms(a, pair, fn):
+    """fn(t, s) -> (shoulder [x, y, z], elbow x) for the side s (+1 its right_* bones, -1 its left_*); pair '2' the upper arms, '' the lower."""
+    for side, s in (('right', 1), ('left', -1)):
+        a.rot('%s_arm%s' % (side, pair), lambda t, s=s: fn(t, s)[0])
+        a.rot('%s_bow%s' % (side[0], pair), lambda t, s=s: R(fn(t, s)[1]))
+
+
+def k_upper(r, L=1.0):
+    """The upper pair's cross-cut: both upper sabers thrown up and wide (0-0.3), brought down and across each other (0.3-0.45; the hit is at 0.4), the
+    chest following them down, then drawn back apart."""
+    a = A(L)
+    up = lambda t: env(t, [(0, 0), (0.28, 1), (0.34, 1), (0.45, 0), (L, 0)])
+    cut = lambda t: env(t, [(0, 0), (0.32, 0), (0.45, 1), (0.62, 1), (L, 0)])
+    _dragan_arms(a, '2', lambda t, s: (R(-70 * up(t) + 38 * cut(t), s * (-50 * up(t) + 62 * cut(t)), s * 30 * up(t)), -25 * up(t) + 20 * cut(t)))
+    _dragan_arms(a, '', lambda t, s: (R(14 * up(t) - 10 * cut(t), 0, -s * 16 * up(t)), 0))
+    a.rot('upper_body', lambda t: R(-14 * up(t) + 20 * cut(t), 0, 0))
+    a.rot('neck', lambda t: R(-10 * up(t) + 6 * cut(t), 0, 0))
+    a.rot('jaw', lambda t: R(24 * cut(t), 0, 0))
+    for wing, s in (('left_wing', -1), ('right_wing', 1)):
+        a.rot(wing, lambda t, s=s: R(0, s * (26 * up(t) - 18 * cut(t)), 0))
+    for i, bone in enumerate(['tail3', 'tail2', 'tail']):
+        a.rot(bone, lambda t, i=i: R(4 * up(t) - 5 * cut(t), 0, 0))
+    return a
+
+
+def k_lower(r, L=1.0):
+    """The lower pair's scissor: the lower sabers swept out flat to either side as it leans in (0-0.32), then shut on what stands between them
+    (0.36-0.48; the hit is at 0.45) and held shut a beat."""
+    a = A(L)
+    out = lambda t: env(t, [(0, 0), (0.3, 1), (0.36, 1), (0.48, 0), (L, 0)])
+    shut = lambda t: env(t, [(0, 0), (0.36, 0), (0.48, 1), (0.7, 1), (L, 0)])
+    _dragan_arms(a, '', lambda t, s: (R(-22 * out(t) - 30 * shut(t), s * (-72 * out(t) + 44 * shut(t)), 0), 18 * out(t) - 12 * shut(t)))
+    _dragan_arms(a, '2', lambda t, s: (R(-30 * out(t), s * -24 * out(t), s * 16 * out(t)), 0))
+    a.rot('upper_body', lambda t: R(16 * out(t) + 24 * shut(t), 0, 0))
+    a.pos('body_top', lambda t: R(0, -5 * (out(t) + shut(t)), -6 * shut(t)))
+    a.rot('neck', lambda t: R(-12 * (out(t) + shut(t)), 0, 0))
+    a.rot('jaw', lambda t: R(20 * shut(t), 0, 0))
+    a.rot('l_mandi', lambda t: R(0, -20 * out(t) + 12 * shut(t), 0))
+    a.rot('r_mandi', lambda t: R(0, 20 * out(t) - 12 * shut(t), 0))
+    for i, bone in enumerate(['tail3', 'tail2', 'tail']):
+        a.rot(bone, lambda t, i=i: R(-4 * (out(t) + shut(t)), 0, 0))
+    return a
+
+
+def k_saw_throw(r, L=1.6):
+    """The saw thrown from the waist: the whole trunk winds to its left with the arms drawn clear (0-0.5), then whips round the other way (0.5-0.65;
+    the saw leaves at 0.6 and is hidden from then), and it stands open, arms wide, watching it run."""
+    a = A(L)
+    wind = lambda t: env(t, [(0, 0), (0.46, 1), (0.52, 1), (0.66, 0), (L, 0)])
+    whip = lambda t: env(t, [(0, 0), (0.52, 0), (0.66, 1), (1.1, 0.7), (L, 0)])
+    a.rot('body_top', lambda t: R(8 * wind(t) - 6 * whip(t), 48 * wind(t) - 40 * whip(t), 0))
+    a.rot('buzz_saw', lambda t: R(0, -720 * env(t, [(0, 0), (0.6, 1)]) ** 2, 0))
+    a.pos('buzz_saw', lambda t: R(0, 0, -10 * env(t, [(0, 0), (0.5, 0), (0.6, 1)])))
+    _dragan_arms(a, '', lambda t, s: (R(-30 * wind(t) - 14 * whip(t), -s * 30 * whip(t), s * 26 * wind(t)), 0))
+    _dragan_arms(a, '2', lambda t, s: (R(-40 * wind(t) - 20 * whip(t), -s * 40 * whip(t), s * 30 * wind(t)), 0))
+    a.rot('neck', lambda t: R(0, -30 * wind(t) + 24 * whip(t), 0))
+    a.rot('jaw', lambda t: R(28 * whip(t), 0, 0))
+    for wing, s in (('left_wing', -1), ('right_wing', 1)):
+        a.rot(wing, lambda t, s=s: R(0, s * 30 * whip(t), 0))
+    for i, bone in enumerate(['tail3', 'tail2', 'tail']):
+        a.rot(bone, lambda t, i=i: R(0, (-16 * wind(t) + 22 * whip(t)) * (1 + 0.3 * i), 0))
+    return a
+
+
+def k_saber_throw(r, L=1.4):
+    """The upper sabers thrown: both upper arms cocked back over the shoulders as it rears (0-0.42), flung forward and out (0.45-0.55; they leave the
+    hands at 0.5), the empty hands held out after them."""
+    a = A(L)
+    cock = lambda t: env(t, [(0, 0), (0.4, 1), (0.45, 1), (0.56, 0), (L, 0)])
+    fling = lambda t: env(t, [(0, 0), (0.45, 0), (0.56, 1), (1.0, 0.8), (L, 0)])
+    _dragan_arms(a, '2', lambda t, s: (R(-120 * cock(t) - 20 * fling(t), s * (-20 * cock(t) - 34 * fling(t)), s * 20 * cock(t)), -40 * cock(t) + 10 * fling(t)))
+    _dragan_arms(a, '', lambda t, s: (R(20 * cock(t) - 12 * fling(t), 0, -s * 14 * cock(t)), 0))
+    a.rot('upper_body', lambda t: R(-22 * cock(t) + 24 * fling(t), 0, 0))
+    a.rot('neck', lambda t: R(-12 * cock(t) + 2 * fling(t), 0, 0))
+    a.rot('jaw', lambda t: R(30 * fling(t), 0, 0))
+    for wing, s in (('left_wing', -1), ('right_wing', 1)):
+        a.rot(wing, lambda t, s=s: R(0, s * (30 * cock(t) - 26 * fling(t)), 0))
+    return a
+
+
+def k_parry(r, L=1.2):
+    """The parry and riposte: all four sabers snapped across the chest (0-0.15), a beat, then the lower pair driven straight out (0.4-0.5; the hit is
+    at 0.5) with the upper pair thrown wide."""
+    a = A(L)
+    cross = lambda t: env(t, [(0, 0), (0.14, 1), (0.38, 1), (0.5, 0), (L, 0)])
+    thrust = lambda t: env(t, [(0, 0), (0.38, 0), (0.5, 1), (0.75, 1), (L, 0)])
+    _dragan_arms(a, '', lambda t, s: (R(-40 * cross(t) - 58 * thrust(t), s * (46 * cross(t) + 10 * thrust(t)), 0), 20 * cross(t) - 14 * thrust(t)))
+    _dragan_arms(a, '2', lambda t, s: (R(-20 * cross(t) - 30 * thrust(t), s * (58 * cross(t) - 44 * thrust(t)), 0), 24 * cross(t)))
+    a.rot('upper_body', lambda t: R(-8 * cross(t) + 22 * thrust(t), 0, 0))
+    a.pos('body_top', lambda t: R(0, -3 * thrust(t), 5 * cross(t) - 10 * thrust(t)))
+    a.rot('neck', lambda t: R(10 * cross(t) - 12 * thrust(t), 0, 0))
+    a.rot('jaw', lambda t: R(26 * thrust(t), 0, 0))
+    return a
+
+
+def k_winded(r, L=2.0):
+    """Blown after a string: the four sabers hang, the chest heaves, the head is down (the opening)."""
+    a = A(L)
+    k = lambda t: env(t, [(0, 0), (0.3, 1), (L - 0.4, 1), (L, 0)])
+    heave = lambda t: math.sin(t * 7.5) * k(t)
+    _dragan_arms(a, '', lambda t, s: (R(26 * k(t) + 3 * heave(t), 0, -s * 8 * k(t)), 10 * k(t)))
+    _dragan_arms(a, '2', lambda t, s: (R(34 * k(t) + 3 * heave(t), 0, -s * 12 * k(t)), 14 * k(t)))
+    a.rot('upper_body', lambda t: R(22 * k(t) + 4 * heave(t), 0, 0))
+    a.pos('body_top', lambda t: R(0, -4 * k(t) + heave(t), 0))
+    a.rot('neck', lambda t: R(16 * k(t) - 3 * heave(t), 0, 0))
+    a.rot('jaw', lambda t: R(16 * k(t) + 8 * max(0, heave(t)), 0, 0))
+    for wing, s in (('left_wing', -1), ('right_wing', 1)):
+        a.rot(wing, lambda t, s=s: R(0, -s * 18 * k(t), -s * 8 * k(t)))
+    return a
+
+
+def k_catch(r, L=0.8):
+    """Catching what it threw: the upper arms shot up and out (0.2), closed (0.35), drawn back down."""
+    a = A(L)
+    k = lambda t: env(t, [(0, 0), (0.2, 1), (0.4, 0.8), (L, 0)])
+    _dragan_arms(a, '2', lambda t, s: (R(-80 * k(t), -s * 22 * k(t), 0), -18 * k(t)))
+    a.rot('upper_body', lambda t: R(-10 * k(t), 0, 0))
+    a.rot('neck', lambda t: R(-10 * k(t), 0, 0))
+    return a
+
+
+# ---- Jet Oxuwar (docs/KOTM_OVERHAUL.md): arms right_arm > right_elbow > right_wrist (the fist block); legs right_leg > right_knee.
+
+def k_fist(r, L=1.2, side=1):
+    """The rocket fist: that arm is drawn back with the trunk turned away (0-0.35), thrown level (0.4; the fist leaves at 0.45 and is hidden from then),
+    the empty arm kicked up by the recoil and held out, smoking, until it is lowered."""
+    a = A(L)
+    arm, bow = ('right_arm', 'right_elbow') if side > 0 else ('left_arm', 'left_elbow')
+    other = 'left_arm' if side > 0 else 'right_arm'
+    wind = lambda t: env(t, [(0, 0), (0.32, 1), (0.38, 1), (0.46, 0), (L, 0)])
+    out = lambda t: env(t, [(0, 0), (0.36, 0), (0.46, 1), (0.9, 1), (L, 0)])
+    kick = lambda t: math.exp(-(t - 0.45) * 7) * math.sin((t - 0.45) * 30) if t >= 0.45 else 0.0
+    a.rot(arm, lambda t: R(40 * wind(t) - 92 * out(t) - 14 * kick(t), 0, side * 8 * wind(t)))
+    a.rot(bow, lambda t: R(-50 * wind(t) + 4 * out(t), 0, 0))
+    a.rot(other, lambda t: R(-20 * wind(t) + 26 * out(t), 0, -side * 10 * out(t)))
+    a.rot('upper_torso', lambda t: R(-4 * wind(t) + 8 * out(t) - 3 * kick(t), side * (26 * wind(t) - 30 * out(t)), 0))
+    a.pos('upper_torso', lambda t: R(0, 0, 2 * wind(t) - 4 * out(t) + 3 * kick(t)))
+    a.rot('head', lambda t: R(0, side * (-20 * wind(t) + 24 * out(t)), 0))
+    a.rot('right_leg', lambda t: R(side * (10 * wind(t) - 16 * out(t)), 0, 0))
+    a.rot('left_leg', lambda t: R(side * (-10 * wind(t) + 16 * out(t)), 0, 0))
+    return a
+
+
+def k_hover(r, L=1.0):
+    """On its jets (a loop): the trunk tipped forward over the target, knees drawn up behind, both arms pointed down its line of fire, the whole of it
+    juddering on the thrust."""
+    a = A(L, loop=True)
+    w = lambda t: 2 * math.pi * t / L
+    a.rot('oxuar', lambda t: R(16 + 2 * math.sin(w(t)), 0, 3 * math.sin(w(t))))
+    a.pos('oxuar', lambda t: R(0, 3 * math.sin(2 * w(t)), 0))
+    for leg, knee, s in (('right_leg', 'right_knee', 1), ('left_leg', 'left_knee', -1)):
+        a.rot(leg, lambda t, s=s: R(-22 + 4 * math.sin(w(t) + s), 0, s * 6))
+        a.rot(knee, lambda t, s=s: R(64 + 6 * math.sin(w(t) + s), 0, 0))
+    for arm, bow, s in (('right_arm', 'right_elbow', 1), ('left_arm', 'left_elbow', -1)):
+        a.rot(arm, lambda t, s=s: R(-58 + 3 * math.sin(4 * w(t) + s), 0, s * 10))
+        a.rot(bow, lambda t: R(-14, 0, 0))
+    a.rot('head', lambda t: R(22, 0, 0))
+    return a
+
+
+def k_rod(r, L=1.6):
+    """The lightning rod: the right fist is driven straight up (0-0.55), the bolt takes it at 0.7 and the whole frame locks and shudders, then it
+    brings the charged fist down in front of its face."""
+    a = A(L)
+    up = lambda t: env(t, [(0, 0), (0.5, 1), (1.1, 1), (L, 0)])
+    hit = lambda t: math.exp(-(t - 0.7) * 3.5) * math.sin((t - 0.7) * 70) if t >= 0.7 else 0.0
+    a.rot('right_arm', lambda t: R(-172 * up(t) + 5 * hit(t), 0, 6 * up(t)))
+    a.rot('right_elbow', lambda t: R(-6 * up(t), 0, 0))
+    a.rot('left_arm', lambda t: R(14 * up(t) + 5 * hit(t), 0, -22 * up(t)))
+    a.rot('upper_torso', lambda t: R(-10 * up(t) + 3 * hit(t), 0, 3 * hit(t)))
+    a.rot('head', lambda t: R(-26 * up(t) + 4 * hit(t), 0, 0))
+    a.rot('jaw', lambda t: R(18 * up(t), 0, 0))
+    a.rot('right_leg', lambda t: R(-8 * up(t), 0, 4 * up(t)))
+    a.rot('left_leg', lambda t: R(8 * up(t), 0, -4 * up(t)))
+    a.pos('oxuar', lambda t: R(0, -2 * up(t) + 1.5 * hit(t), 0))
+    return a
+
+
+def k_eject(r, L=1.6):
+    """The captain bails: the mech staggers back with its arms thrown wide (0-0.4), the head snaps back as the seat goes (0.5: the head is hidden
+    from then), and the frame sags forward, arms hanging, before it comes up again without him."""
+    a = A(L)
+    back = lambda t: env(t, [(0, 0), (0.38, 1), (0.55, 1), (0.8, 0), (L, 0)])
+    sag = lambda t: env(t, [(0, 0), (0.55, 0), (0.85, 1), (1.3, 1), (L, 0)])
+    a.rot('upper_torso', lambda t: R(-20 * back(t) + 34 * sag(t), 0, 4 * math.sin(t * 9) * sag(t)))
+    a.rot('head', lambda t: R(-50 * back(t), 0, 0))
+    for arm, s in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(arm, lambda t, s=s: R(-30 * back(t) + 30 * sag(t), 0, s * (60 * back(t) + 6 * sag(t))))
+    for knee in ('right_knee', 'left_knee'):
+        a.rot(knee, lambda t: R(26 * sag(t), 0, 0))
+    for leg in ('right_leg', 'left_leg'):
+        a.rot(leg, lambda t: R(-14 * sag(t), 0, 0))
+    a.pos('oxuar', lambda t: R(0, -5 * sag(t), 4 * back(t)))
+    return a
+
+
+# ---- Vissiyah (docs/KOTM_OVERHAUL.md): wings left_wing/right_wing (outer joints bone2/bone), tail tail..tail_5, arms left_arm/right_arm.
+
+VTAIL = ['tail', 'tail_2', 'tail_3', 'tail_4', 'tail_5']
+
+
+def k_spines(r, L=1.5):
+    """The tail spines loosed: she drops her chest and the tail is drawn up and back over her (0-0.6), then cracked forward over her head joint by
+    joint (0.6-0.75; the spines leave at 0.7), and it comes down behind her again."""
+    a = A(L)
+    for i, bone in enumerate(VTAIL):
+        d = i * 0.03
+        up = lambda t, d=d: env(t, [(0, 0), (0.55 + d, 1), (0.62 + d, 1), (0.76 + d, -0.5), (1.0, -0.3), (L, 0)])
+        a.rot(bone, lambda t, up=up, i=i: R((16 + 3 * i) * up(t), 0, 0))
+    low = lambda t: env(t, [(0, 0), (0.5, 1), (0.9, 1), (L, 0)])
+    a.rot('upper_body', lambda t: R(22 * low(t), 0, 0))
+    a.rot('neck', lambda t: R(-16 * low(t), 0, 0))
+    a.rot('jaw', lambda t: R(24 * low(t), 0, 0))
+    a.pos('root', lambda t: R(0, -8 * low(t), 0))
+    for arm, s in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(arm, lambda t, s=s: R(-30 * low(t), 0, s * 20 * low(t)))
+    for wing, s in (('left_wing', -1), ('right_wing', 1)):
+        a.rot(wing, lambda t, s=s: R(0, s * 22 * low(t), 0))
+    return a
+
+
+def k_recall(r, L=1.2):
+    """Calling the spines home: both arms thrown out toward them (0-0.3), then dragged back to her chest as she leans away (0.4-0.6)."""
+    a = A(L)
+    out = lambda t: env(t, [(0, 0), (0.28, 1), (0.4, 1), (0.6, 0), (L, 0)])
+    pull = lambda t: env(t, [(0, 0), (0.4, 0), (0.6, 1), (0.9, 1), (L, 0)])
+    for arm, s in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(arm, lambda t, s=s: R(-88 * out(t) - 30 * pull(t), 0, s * (26 * out(t) - 10 * pull(t))))
+    a.rot('upper_body', lambda t: R(12 * out(t) - 16 * pull(t), 0, 0))
+    a.rot('neck', lambda t: R(-8 * out(t) + 10 * pull(t), 0, 0))
+    a.rot('jaw', lambda t: R(20 * pull(t), 0, 0))
+    for i, bone in enumerate(VTAIL):
+        a.rot(bone, lambda t, i=i: R(0, 8 * math.sin(t * 9 - i) * pull(t), 0))
+    return a
+
+
+def k_mend(r, L=5.0):
+    """Mending: she sinks down and folds both wings forward round herself (0-0.8), head tucked under them, and stays so, breathing slowly, until
+    she opens them again (the last 0.6)."""
+    a = A(L)
+    k = lambda t: env(t, [(0, 0), (0.8, 1), (L - 0.6, 1), (L, 0)])
+    br = lambda t: math.sin(t * 2.2) * k(t)
+    for wing, tip, s in (('left_wing', 'bone2', -1), ('right_wing', 'bone', 1)):
+        a.rot(wing, lambda t, s=s: R(0, s * (-78 * k(t) + 3 * br(t)), s * 10 * k(t)))
+        a.rot(tip, lambda t, s=s: R(0, s * -40 * k(t), 0))
+    a.rot('upper_body', lambda t: R(26 * k(t) + 2 * br(t), 0, 0))
+    a.rot('neck', lambda t: R(30 * k(t), 0, 0))
+    a.rot('head', lambda t: R(18 * k(t), 0, 0))
+    a.pos('root', lambda t: R(0, -16 * k(t) + 1.5 * br(t), 0))
+    for arm, s in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(arm, lambda t, s=s: R(-50 * k(t), s * -30 * k(t), 0))
+    for leg in ('left_leg', 'right_leg'):
+        a.rot(leg, lambda t: R(-18 * k(t), 0, 0))
+    for i, bone in enumerate(VTAIL):
+        a.rot(bone, lambda t, i=i: R(0, 14 * k(t), 0))
+    return a
+
+
+def k_broken(r, L=3.0):
+    """The mending broken: the wings are thrown open and back, her head whips up and aside (0-0.3), and she reels with her jaw hanging (to L-0.6)."""
+    a = A(L)
+    k = lambda t: env(t, [(0, 0), (0.25, 1), (L - 0.6, 1), (L, 0)])
+    sway = lambda t: math.sin(t * 4) * k(t)
+    for wing, s in (('left_wing', -1), ('right_wing', 1)):
+        a.rot(wing, lambda t, s=s: R(0, s * 30 * k(t), s * (-16 * k(t)) + 8 * sway(t)))
+    a.rot('upper_body', lambda t: R(-14 * k(t) + 4 * sway(t), 0, 6 * sway(t)))
+    a.rot('neck', lambda t: R(-26 * k(t), 16 * sway(t), 0))
+    a.rot('head', lambda t: R(-10 * k(t), 0, 12 * sway(t)))
+    a.rot('jaw', lambda t: R(28 * k(t), 0, 0))
+    for arm, s in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(arm, lambda t, s=s: R(-12 * k(t), 0, s * 34 * k(t) + 8 * sway(t)))
+    for i, bone in enumerate(VTAIL):
+        a.rot(bone, lambda t, i=i: R(3 * k(t), 9 * math.sin(t * 4 - i * 0.6) * k(t), 0))
+    return a
+
+
+def k_buffet(r, L=1.5):
+    """The wing buffet: both wings hauled back and high as she rears (0-0.6), then clapped forward together (0.62-0.75; the gust goes at 0.7)."""
+    a = A(L)
+    back = lambda t: env(t, [(0, 0), (0.55, 1), (0.62, 1), (0.76, 0), (L, 0)])
+    clap = lambda t: env(t, [(0, 0), (0.62, 0), (0.76, 1), (1.05, 0.8), (L, 0)])
+    for wing, tip, s in (('left_wing', 'bone2', -1), ('right_wing', 'bone', 1)):
+        a.rot(wing, lambda t, s=s: R(0, s * (34 * back(t) - 62 * clap(t)), s * -14 * back(t)))
+        a.rot(tip, lambda t, s=s: R(0, s * (10 * back(t) - 24 * clap(t)), 0))
+    a.rot('upper_body', lambda t: R(-18 * back(t) + 20 * clap(t), 0, 0))
+    a.rot('neck', lambda t: R(-10 * back(t) + 4 * clap(t), 0, 0))
+    a.rot('jaw', lambda t: R(30 * clap(t), 0, 0))
+    a.pos('root', lambda t: R(0, 4 * back(t) - 6 * clap(t), 0))
+    for arm, s in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(arm, lambda t, s=s: R(-20 * back(t) - 40 * clap(t), 0, s * 30 * back(t)))
+    return a
+
+
+def k_strafe(r, L=1.0):
+    """Breathing straight down in flight (a loop over `fly`'s own beat): neck and head hung down under her, jaw wide, arms swept back."""
+    a = A(L, loop=True)
+    w = lambda t: 2 * math.pi * t / L
+    for wing, s in (('left_wing', -1), ('right_wing', 1)):
+        a.rot(wing, lambda t, s=s: R(0, 0, s * (-8 + 30 * math.sin(w(t)))))
+    a.rot('root', lambda t: R(24, 0, 0))
+    a.pos('root', lambda t: R(0, 5 * math.sin(w(t)), 0))
+    a.rot('neck', lambda t: R(38 + 2 * math.sin(w(t) * 6), 0, 0))
+    a.rot('head', lambda t: R(26, 0, 0))
+    a.rot('jaw', lambda t: R(38, 0, 0))
+    for arm, s in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(arm, lambda t, s=s: R(40, 0, s * 16))
+    for leg in ('left_leg', 'right_leg'):
+        a.rot(leg, lambda t: R(40, 0, 0))
+    for i, bone in enumerate(VTAIL):
+        a.rot(bone, lambda t, i=i: R(-5, 6 * math.sin(w(t) - i * 0.7), 0))
+    return a
+
+
+# ---- the Anglopine (docs/KOTM_OVERHAUL.md): a squat quilled body on four short limbs (left_arm/right_arm before, left_leg/right_leg behind).
+
+def k_onback(r, L=4.0):
+    """Thrown onto its back by a wall: it goes over sideways (0-0.4), lies belly up with all four limbs kicking, rocks, and rights itself (the last 0.7)."""
+    a = A(L)
+    k = lambda t: env(t, [(0, 0), (0.4, 1), (L - 0.7, 1), (L, 0)])
+    rock = lambda t: math.sin(t * 5) * k(t)
+    a.rot('root', lambda t: R(0, 0, 172 * k(t) + 9 * rock(t)))
+    a.pos('root', lambda t: R(0, 26 * k(t), 0))
+    for i, limb in enumerate(['left_arm', 'right_arm', 'left_leg', 'right_leg']):
+        a.rot(limb, lambda t, i=i: R(34 * math.sin(t * 11 + i * 1.7) * k(t), 0, 0))
+    a.rot('jaw', lambda t: R(22 * k(t), 0, 0))
+    a.rot('tail', lambda t: R(0, 18 * rock(t), 0))
+    return a
+
+
+def k_lure(r, L=5.0):
+    """The lure: it crouches flat, head low and still, jaw just open, only its tail tip moving (held from 0.5 to L-0.5)."""
+    a = A(L)
+    k = lambda t: env(t, [(0, 0), (0.5, 1), (L - 0.4, 1), (L, 0)])
+    a.pos('root', lambda t: R(0, -7 * k(t), 0))
+    a.rot('head', lambda t: R(14 * k(t), 0, 0))
+    a.rot('jaw', lambda t: R(12 * k(t), 0, 0))
+    for limb, s in (('left_arm', -1), ('right_arm', 1), ('left_leg', -1), ('right_leg', 1)):
+        a.rot(limb, lambda t, s=s: R(0, 0, s * 24 * k(t)))
+    a.rot('lower_tail', lambda t: R(0, 20 * math.sin(t * 3) * k(t), 0))
+    return a
+
+
+def k_burrow(r, L=1.2):
+    """Going under: the forelimbs dig (0-0.6) as the head goes down, and the whole body sinks out of sight (0.5-1.1); it stays under at the end."""
+    a = A(L)
+    dig = lambda t: env(t, [(0, 0), (0.15, 1), (0.9, 1), (L, 1)])
+    sink = lambda t: env(t, [(0, 0), (0.4, 0), (1.1, 1), (L, 1)])
+    a.rot('root', lambda t: R(30 * dig(t), 0, 0))
+    a.pos('root', lambda t: R(0, -96 * sink(t), 0))
+    a.rot('left_arm', lambda t: R(-50 * math.sin(t * 26) * dig(t), 0, 0))
+    a.rot('right_arm', lambda t: R(50 * math.sin(t * 26) * dig(t), 0, 0))
+    a.rot('head', lambda t: R(20 * dig(t), 0, 0))
+    return a
+
+
+def k_emerge(r, L=1.4):
+    """Coming up under the target: it bursts from below jaws first and rearing (0-0.2), hangs at the top of it (0.35), and drops onto its feet."""
+    a = A(L)
+    up = lambda t: env(t, [(0, 1), (0.2, 0), (L, 0)])
+    rear = lambda t: env(t, [(0, 1), (0.35, 1), (0.7, 0), (L, 0)])
+    a.pos('root', lambda t: R(0, -96 * up(t) + 10 * rear(t), 0))
+    a.rot('root', lambda t: R(-50 * rear(t), 0, 0))
+    a.rot('jaw', lambda t: R(36 * rear(t), 0, 0))
+    a.rot('head', lambda t: R(-16 * rear(t), 0, 0))
+    for limb, s in (('left_arm', -1), ('right_arm', 1)):
+        a.rot(limb, lambda t, s=s: R(-60 * rear(t), 0, s * 20 * rear(t)))
+    a.rot('tail', lambda t: R(20 * rear(t), 0, 0))
+    return a
+
+
+def k_bristle(r, L=3.2):
+    """Bristling: it hunches and the whole quilled body swells and shivers (0.3 to L-0.4), head pulled in, then it lets the breath go."""
+    a = A(L)
+    k = lambda t: env(t, [(0, 0), (0.3, 1), (L - 0.4, 1), (L, 0)])
+    a.scl('body', lambda t: [1 + (0.16 + 0.03 * math.sin(t * 45)) * k(t)] * 3)
+    a.rot('body', lambda t: R(8 * k(t), 0, 2.5 * math.sin(t * 38) * k(t)))
+    a.pos('root', lambda t: R(0, -4 * k(t), 0))
+    a.rot('head', lambda t: R(16 * k(t), 0, 0))
+    for limb, s in (('left_arm', -1), ('right_arm', 1), ('left_leg', -1), ('right_leg', 1)):
+        a.rot(limb, lambda t, s=s: R(0, 0, s * 16 * k(t)))
+    return a
+
+
+TEMPLATES = {'k_onback': k_onback, 'k_lure': k_lure, 'k_burrow': k_burrow, 'k_emerge': k_emerge, 'k_bristle': k_bristle, 'k_spines': k_spines, 'k_recall': k_recall, 'k_mend': k_mend, 'k_broken': k_broken, 'k_buffet': k_buffet, 'k_strafe': k_strafe, 'k_fist_r': lambda r, L=1.2: k_fist(r, L, 1), 'k_fist_l': lambda r, L=1.2: k_fist(r, L, -1), 'k_hover': k_hover, 'k_rod': k_rod, 'k_eject': k_eject, 'k_upper': k_upper, 'k_lower': k_lower, 'k_saw_throw': k_saw_throw, 'k_saber_throw': k_saber_throw, 'k_parry': k_parry, 'k_winded': k_winded, 'k_catch': k_catch, 'k_tail_r': lambda r, L=1.5: k_tail(r, L, 1), 'k_tail_l': lambda r, L=1.5: k_tail(r, L, -1), 'k_tongue': k_tongue, 'k_stagger': k_stagger, 'k_piston': k_piston, 'k_vent': k_vent, 'k_siege': k_siege, 'k_siege_fire': lambda r, L=2.4: k_siege(r, L, fire=True), 'k_grab': k_grab, 'k_brace': k_brace, 'k_rails': k_rails, 'k_mortar': k_mortar, 'k_beat': k_beat, 'k_throw': k_throw, 'k_rise': k_rise, 'k_slam': k_slam, 'k_swipe': k_swipe, 'k_breath': k_breath, 'k_stomp': k_stomp, 'k_leap': k_leap, 'k_cast': k_cast, 'k_spin': k_spin,
              'k_lunge': k_lunge, 'k_dive': k_dive}
 
 

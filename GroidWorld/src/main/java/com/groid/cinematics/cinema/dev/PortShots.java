@@ -114,11 +114,11 @@ final class PortShots {
     private static final String[][] KOTMFX = {
             {"groidcinematics:kotm_grugantuar", "execute positioned ~ ~ ~18 run groid kotm summon grugantuar", "fx_grugantuar", "20", "tesla_burst,homing_missiles,grab_slam,energy_shield"},
             {"groidcinematics:kotm_grumpzilla", "execute positioned ~ ~ ~30 run groid kotm summon grumpzilla", "fx_grumpzilla", "20", "atomic_sweep,sculk_fissure,marching_quake,grab_crush"},
-            {"groidcinematics:kotm_vissiyah", "execute positioned ~ ~ ~32 run groid kotm summon vissiyah", "fx_vissiyah", "20", "brood,fire_tornadoes,inferno_sweep,wing_buffet"},
-            {"groidcinematics:kotm_jet_oxuwar", "execute positioned ~ ~ ~18 run groid kotm summon jet_oxuwar", "fx_jet_oxuwar", "20", "missile_swarm,drill_spin,grab_throw,sonic_boom"},
+            {"groidcinematics:kotm_vissiyah", "execute positioned ~ ~ ~32 run groid kotm summon vissiyah", "fx_vissiyah", "20", "strafing_run,tail_spines,spine_recall,wing_buffet"},
+            {"groidcinematics:kotm_jet_oxuwar", "execute positioned ~ ~ ~18 run groid kotm summon jet_oxuwar", "fx_jet_oxuwar", "20", "rocket_fist,gun_run,sentry,lightning_rod"},
             {"groidcinematics:kotm_kinghog", "execute positioned ~ ~ ~22 run groid kotm summon kinghog", "fx_kinghog", "20", "bull_rush,grab_throw,magma_fissure,marching_fists"},
-            {"groidcinematics:kotm_dragan", "execute positioned ~ ~ ~20 run groid kotm summon dragan", "fx_dragan", "20", "portal_strike,pink_sweep,pink_storm,saber_guard"},
-            {"groidcinematics:kotm_anglopine", "execute positioned ~ ~ ~18 run groid kotm summon anglopine", "fx_anglopine", "20", "quill_tornado,spike_rows,grab_slam,sand_fissure"},
+            {"groidcinematics:kotm_dragan", "execute positioned ~ ~ ~20 run groid kotm summon dragan", "fx_dragan", "20", "string_impale,saw_disc,saber_boomerang,parry"},
+            {"groidcinematics:kotm_anglopine", "execute positioned ~ ~ ~18 run groid kotm summon anglopine", "fx_anglopine", "20", "roll,quill_call,lure,burrow"},
             {"groidcinematics:kotm_titanosalmon", "execute positioned ~ ~ ~20 run groid kotm summon titanosalmon", "fx_titanosalmon", "20", "water_spouts,frost_breath,grab_dunk,tidal_charge"},
             {"groidcinematics:kotm_nostarion", "execute positioned ~ ~ ~20 run groid kotm summon nostarion", "fx_nostarion", "20", "stampede,black_hole,gate_blink,petal_shield"},
             {"groidcinematics:kotm_anguirus", "execute positioned ~ ~ ~16 run groid kotm summon anguirus", "fx_anguirus", "20", "shell_shield,amethyst_fissure,marching_quake,crystal_tornado"},
@@ -172,6 +172,7 @@ final class PortShots {
      */
     private static void kotmAll(String[] b) {
         AutoShot.step((mc, p) -> { AutoShot.cmd(p, "gamerule mobGriefing true"); AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+            AutoShot.cmd(p, "gamerule doInsomnia false"); AutoShot.cmd(p, "kill @e[type=phantom]");      // phantoms flew into every frame
             AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); return true; });
         // King Gumborah's own moves are long (the eagle drop climbs, swoops, grabs and drops) and refuse while another plays: filmed longer, asked till it takes them
         boolean gum = b[0].endsWith("king_gumborah");
