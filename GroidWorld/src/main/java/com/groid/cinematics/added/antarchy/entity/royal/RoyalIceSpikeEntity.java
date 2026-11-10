@@ -1,0 +1,216 @@
+package com.groid.cinematics.added.antarchy.entity.royal;
+
+import com.groid.cinematics.added.antarchy.config.AntarchySettings;
+import com.groid.cinematics.added.antarchy.AntarchyObjects;
+import com.groid.cinematics.added.antarchy.glimmerecho.GlimmerEcho;
+import com.groid.cinematics.added.antarchy.glimmerecho.GlimmerEchoes;
+import com.groid.cinematics.added.antarchy.item.RoyalGuardianSwordAbilities;
+import java.util.UUID;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+public class RoyalIceSpikeEntity extends Entity implements GeoEntity, GlimmerEcho {
+   private static final RawAnimation SPIKE_ANIMATION = RawAnimation.begin().thenPlay("animation");
+   private static final String ANIMATION_CONTROLLER = "ice_spike";
+   private static final EntityDataAccessor<Boolean> GLIMMER_ECHO = SynchedEntityData.defineId(RoyalIceSpikeEntity.class, EntityDataSerializers.BOOLEAN);
+   private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+   private boolean impacted;
+   private @Nullable UUID ownerId;
+   private float customImpactDamage = -1.0F;
+   private double customImpactRadius = 2.2D;
+   private int customFreezeTicks = 100;
+   private int customSlowTicks;
+   private int customSlowAmplifier;
+   private double customKnockup = 0.35D;
+
+   public RoyalIceSpikeEntity(EntityType<? extends RoyalIceSpikeEntity> type, Level level) {
+      super(type, level);
+      this.noPhysics = true;
+      this.noCulling = true;
+   }
+
+   public static RoyalIceSpikeEntity create(ServerLevel level, Vec3 position) {
+      RoyalIceSpikeEntity spike = new RoyalIceSpikeEntity((EntityType)AntarchyObjects.ROYAL_ICE_SPIKE.get(), level);
+      spike.setPos(position.x, position.y, position.z);
+      return spike;
+   }
+
+   public static RoyalIceSpikeEntity create(ServerLevel level, Vec3 position, LivingEntity owner) {
+      RoyalIceSpikeEntity spike = create(level, position);
+      spike.ownerId = owner.getUUID();
+      GlimmerEchoes.markSummon(owner, spike);
+      return spike;
+   }
+
+   public static RoyalIceSpikeEntity create(ServerLevel level, Vec3 position, LivingEntity owner, float damage, double radius, int freezeTicks, int slowTicks, int slowAmplifier) {
+      RoyalIceSpikeEntity spike = create(level, position, owner);
+      spike.customImpactDamage = damage;
+      spike.customImpactRadius = radius;
+      spike.customFreezeTicks = freezeTicks;
+      spike.customSlowTicks = slowTicks;
+      spike.customSlowAmplifier = slowAmplifier;
+      spike.customKnockup = 0.1D;
+      return spike;
+   }
+
+   protected void defineSynchedData() {
+      this.entityData.define(GLIMMER_ECHO, false);
+   }
+
+   public boolean isGlimmerEcho() {
+      return this.entityData.get(GLIMMER_ECHO);
+   }
+
+   public void setGlimmerEcho(boolean glimmerEcho) {
+      this.entityData.set(GLIMMER_ECHO, glimmerEcho);
+   }
+
+   public void tick() {
+      super.tick();
+      if (this.tickCount == 1) {
+         this.triggerAnim("ice_spike", "emerge");
+      }
+
+      if (!this.level().isClientSide && this.tickCount == 6 && !this.impacted) {
+         this.impacted = true;
+         this.impact((ServerLevel)this.level());
+      }
+
+      if (!this.level().isClientSide && this.tickCount > 110) {
+         this.discard();
+      }
+
+      if (this.level().isClientSide && this.tickCount < 10) {
+         this.level().addParticle(GlimmerEchoes.particle(this, ParticleTypes.SNOWFLAKE), this.getX(), this.getY() + (double)this.tickCount * 0.4D, this.getZ(), 0.0D, 0.03D, 0.0D);
+      }
+
+   }
+
+   private void impact(ServerLevel level) {
+      DamageSource source = this.damageSources().magic();
+      Entity owner = this.ownerId == null ? null : level.getEntity(this.ownerId);
+      if (this.ownerId == null || owner != null) {
+         for(LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, (new AABB(this.blockPosition())).inflate(this.customImpactRadius), (entity) -> entity.isAlive() && entity.distanceToSqr(this.position()) <= this.customImpactRadius * this.customImpactRadius && this.canHitOwnerTarget(owner, entity))) {
+            float var10000;
+            if (this.customImpactDamage >= 0.0F) {
+               var10000 = this.customImpactDamage;
+            } else if (owner instanceof RoyalBossEntity) {
+               RoyalBossEntity royalBoss = (RoyalBossEntity)owner;
+               var10000 = royalBoss.scaleRoyalDamage(AntarchySettings.kingIceSpikeDamage());
+            } else {
+               var10000 = (float)AntarchySettings.kingIceSpikeDamage();
+            }
+
+            label43: {
+               float damage = var10000;
+               if (owner instanceof Player) {
+                  Player player = (Player)owner;
+                  if (this.customImpactDamage >= 0.0F) {
+                     var10 = RoyalGuardianSwordAbilities.applySecondaryDamage(player, living, damage);
+                     break label43;
+                  }
+               }
+
+               var10 = living.hurt(source, damage);
+            }
+
+            boolean hit = var10;
+            if (hit) {
+               living.setTicksFrozen(Math.min(living.getTicksRequiredToFreeze() + 60, living.getTicksFrozen() + this.customFreezeTicks));
+               if (this.customSlowTicks > 0) {
+                  living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, this.customSlowTicks, this.customSlowAmplifier));
+               }
+
+               living.setDeltaMovement(living.getDeltaMovement().add(0.0D, this.customKnockup, 0.0D));
+               living.hasImpulse = true;
+            }
+         }
+
+         level.sendParticles(GlimmerEchoes.particle(this, ParticleTypes.SNOWFLAKE), this.getX(), this.getY() + 1.5D, this.getZ(), 25, 1.5D, 1.0D, 1.5D, 0.04D);
+      }
+   }
+
+   private boolean canHitOwnerTarget(@Nullable Entity owner, LivingEntity target) {
+      if (owner == null) {
+         return this.ownerId == null;
+      } else if (target != owner && !target.isAlliedTo(owner) && !owner.isAlliedTo(target)) {
+         if (owner instanceof RoyalBossEntity) {
+            RoyalBossEntity royalBoss = (RoyalBossEntity)owner;
+            return royalBoss.canDamageWithRoyalAttack(target);
+         } else if (owner instanceof Player) {
+            Player player = (Player)owner;
+            return RoyalGuardianSwordAbilities.canDamageTarget(player, target, false);
+         } else {
+            return true;
+         }
+      } else {
+         return false;
+      }
+   }
+
+   protected void readAdditionalSaveData(CompoundTag tag) {
+      this.impacted = tag.getBoolean("Impacted");
+      this.setGlimmerEcho(tag.getBoolean("GlimmerEcho"));
+      if (tag.hasUUID("Owner")) {
+         this.ownerId = tag.getUUID("Owner");
+      }
+
+      if (tag.contains("CustomImpactDamage")) {
+         this.customImpactDamage = tag.getFloat("CustomImpactDamage");
+         this.customImpactRadius = tag.getDouble("CustomImpactRadius");
+         this.customFreezeTicks = tag.getInt("CustomFreezeTicks");
+         this.customSlowTicks = tag.getInt("CustomSlowTicks");
+         this.customSlowAmplifier = tag.getInt("CustomSlowAmplifier");
+         this.customKnockup = tag.getDouble("CustomKnockup");
+      }
+
+   }
+
+   protected void addAdditionalSaveData(CompoundTag tag) {
+      tag.putBoolean("Impacted", this.impacted);
+      tag.putBoolean("GlimmerEcho", this.isGlimmerEcho());
+      if (this.ownerId != null) {
+         tag.putUUID("Owner", this.ownerId);
+      }
+
+      if (this.customImpactDamage >= 0.0F) {
+         tag.putFloat("CustomImpactDamage", this.customImpactDamage);
+         tag.putDouble("CustomImpactRadius", this.customImpactRadius);
+         tag.putInt("CustomFreezeTicks", this.customFreezeTicks);
+         tag.putInt("CustomSlowTicks", this.customSlowTicks);
+         tag.putInt("CustomSlowAmplifier", this.customSlowAmplifier);
+         tag.putDouble("CustomKnockup", this.customKnockup);
+      }
+
+   }
+
+   public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+      controllers.add(new AnimationController[]{(new AnimationController(this, "ice_spike", 0, (state) -> PlayState.STOP)).triggerableAnim("emerge", SPIKE_ANIMATION)});
+   }
+
+   public AnimatableInstanceCache getAnimatableInstanceCache() {
+      return this.geoCache;
+   }
+}
