@@ -198,7 +198,7 @@ public class VissiyahEntity extends KotmBeast {
             Vec3 mouth = ahead(6, 6, 0);
             double gy = KotmFx.groundY(level(), mouth.x, mouth.y - 8, mouth.z);
             Vec3 burn = new Vec3(mouth.x, gy, mouth.z);
-            if (runTicks % 2 == 0) KotmFx.beam(this, 0, 0, 0, 3, 1.8F, (float) Math.max(4, mouth.y - gy), 0, 0, palette()).fixed(mouth, getYRot(), 90);
+            if (runTicks % 3 == 0) KotmFx.beam(this, 0, 0, 0, 9, 1.8F, (float) Math.max(4, mouth.y - gy), 0, 0, palette()).fixed(mouth, getYRot(), 90);
             for (LivingEntity e : KotmFx.around(level(), this, burn, 3.4)) if (KotmFx.hit(this, e, dmg(8), true)) e.setSecondsOnFire(5);
             if (runTicks % 3 == 0) {
                 KotmFx.zone(this, burn, 3.2, 260, 3, 6, palette());

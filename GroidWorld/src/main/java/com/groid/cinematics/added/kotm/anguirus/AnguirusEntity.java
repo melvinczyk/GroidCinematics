@@ -79,31 +79,133 @@ public class AnguirusEntity extends KotmBeast {
         moves.put("bash", this::bash);
         moves.put("pit", this::pit);
         moves.put("pits", this::pits);
+        moves.put("tip", this::tip);
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): its own stomp, bash and pits; a shell spin of crescents and a body slam up close; crystal spike lines fanned at the target, a rolling charge and a crystal volley at range; below half health, a crystal nova as a violet mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     * GROID: the digger (docs/KOTM_OVERHAUL.md): armour and earth. It does not come to you; the ground does. It sniffs the target out, tunnels to
+     * it (the ground caves in along its way) and comes up behind it. What it digs out it throws: a geode that splits into amethyst shards where it
+     * lands. Its carapace turns blows from before and above it; whoever goes behind it gets its back spines. The pits are the original's, and the
+     * way in: a pit opened while the target stands against it takes its own feet, and it lies on its back with its belly showing.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: its shell as a shield that bursts in crystal, an amethyst fissure, a marching quake, a crystal tornado.
-        a.add(Attack.ranged("shell_shield", 0, 64, 3, 360, 64, t -> { play("k_brace", 64); root(64); shield(60, 26); after(60, () -> spikeStar(6, 4, 2.4, 5, 20)); }));
-        a.add(Attack.ranged("amethyst_fissure", 6, 40, 5, 140, 34, t -> move("k_stomp", 30, 6, () -> fissure(t, 30, 12, 24, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()))));
-        a.add(Attack.ranged("marching_quake", 8, 44, 4, 170, 50, t -> { play("k_stomp", 30); march(t, 5, 5, 6, 4, 28); }));
-        a.add(Attack.ranged("crystal_tornado", 6, 50, 4, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(1, 2.4F, 12, 160, 24)); }));
-        // signature: the amethyst shell. Crystals rain from the sky, it bowls itself at the target three times, an amethyst prison closes round the target.
-        a.add(Attack.ranged("crystal_rain", 6, 50, 6, 160, 40, t -> { play("k_cast", 40); skyRain(t, 10, 7, 36, 0.8F, 18, 3, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState(), -1); }));
-        a.add(Attack.ranged("shell_bowling", 4, 30, 5, 150, 50, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 15, () -> { LivingEntity tt = getTarget(); if (tt != null) lungeAt(tt, 4, 2.6, 4, 26); }); }));
-        a.add(Attack.ranged("amethyst_prison", 4, 40, 5, 170, 30, t -> move("k_stomp", 30, 12, () -> spikeCageOf(t, 8, 3.2F, 6, 24, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()))));
-        a.add(Attack.melee("stomp", 6, 4, 40, 16, t -> { faceNow(t); stomp(); }));
-        a.add(Attack.melee("bash", 7, 3, 60, 30, t -> { faceNow(t); bash(); }));
-        a.add(Attack.ranged("pits", 4, 30, 2, 160, 30, t -> pits()));
-        a.add(Attack.melee("shell_spin", 9, 5, 80, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 1.5, 7, 22); KotmFx.wave(this, position(), 12, 1.0, 2.0, dmg(18), palette()); }); }));
-        a.add(Attack.ranged("crystal_spikes", 6, 40, 5, 120, 30, t -> move("k_stomp", 30, 13, () -> { spikeLine(t, 9, 2.8, 2, 5.5F, 24); faceNow(t); setYRot(getYRot() + 25); spikeStar(2, 6, 2.8, 5, 20); })));
-        a.add(Attack.ranged("rolling_charge", 4, 26, 4, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 2.4, 4, 30); }));
-        a.add(Attack.ranged("body_slam", 10, 40, 4, 160, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 6, 36))));
-        a.add(Attack.ranged("crystal_volley", 8, 56, 4, 150, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(0, 4, 0), 4, 12, 0.9F, 16, 3.5F)); }));
-        a.add(Attack.ranged("crystal_nova", 0, 60, 7, 400, 50, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 6, 0), 10, 48)); }).rage());
+        a.add(Attack.melee("stomp", 6, 4, 40, 20, t -> { faceNow(t); stomp(); }));
+        a.add(Attack.melee("bash", 7, 4, 60, 30, t -> { faceNow(t); bash(); }));
+        a.add(Attack.melee("back_spines", 10, 12, 50, 24, t -> backSpines()).when(t -> Math.abs(bearing(t)) > 115));
+        a.add(Attack.ranged("pit", 0, 40, 4, 160, 31, t -> pit()));
+        a.add(Attack.ranged("pits", 4, 30, 2, 260, 30, t -> pits()).rage());
+        a.add(Attack.ranged("spoil", 8, 56, 6, 110, 36, this::spoil));
+        a.add(Attack.ranged("sniff_and_dig", 8, 60, 6, 220, 120, this::sniffAndDig));
+    }
+
+    private int tipped;
+    private boolean under;
+
+    @Override
+    protected boolean brainFree() {
+        return tipped <= 0 && !under && !entityData.get(ASLEEP) && waking <= 0;
+    }
+
+    /** {@code n} amethyst shards from {@code at}, one down each of the yaws from {@code yaw0} stepping {@code step}, pitched {@code pitch} up. */
+    private void shards(Vec3 at, int n, float yaw0, float step, float pitch, float damage) {
+        for (int i = 0; i < n; i++) {
+            Vec3 d = Vec3.directionFromRotation(-pitch, yaw0 + i * step);
+            KotmFx.prop(this, "amethyst_shard", at.add(d.scale(1.2)), 2.2F, 50).anim("fly").falling(0.03).motion(d.scale(1.25))
+                    .hit(0.9, (p, v) -> { if (KotmFx.hit(this, v, dmg(damage), true)) p.discard(); })
+                    .land(p -> { server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()), p.getX(), p.getY() + 0.2, p.getZ(), 8, 0.3, 0.2, 0.3, 0.1); p.life(p.tickCount + 40); });
+        }
+        level().playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.HOSTILE, 3F, 0.7F);
+    }
+
+    /** The spoil (k_spoil: the geode leaves its nose at 22): a boulder dug out and lobbed at the target; where it lands it bursts and eight shards go out all round, low. */
+    private void spoil(LivingEntity t) {
+        faceNow(t);
+        play("k_spoil", 36);
+        root(30);
+        sound(SoundEvents.GRAVEL_BREAK, 3F, 0.6F);
+        after(22, () -> {
+            if (!t.isAlive()) return;
+            Vec3 from = ahead(4, 3.5, 0), to = t.position().subtract(from);
+            double flight = Mth.clamp(to.horizontalDistance() / 1.3, 10, 30), g = 0.06;
+            KotmFx.ring(this, t.position(), 3, (int) flight, palette());
+            KotmFx.prop(this, "geode", from, 2.6F, (int) flight + 40).anim("tumble").falling(g).motion(new Vec3(to.x / flight, (to.y + 0.5 * g * flight * flight) / flight, to.z / flight))
+                    .hit(1.5, (p, v) -> KotmFx.hit(this, v, dmg(24), false))
+                    .land(p -> {
+                        Vec3 at = p.position();
+                        for (LivingEntity v : KotmFx.around(level(), this, at, 3)) if (KotmFx.hit(this, v, dmg(20), false)) KotmFx.fling(v, at, 0.8, 0.5);
+                        KotmFx.crater(server(), at, 1.6, 8);
+                        KotmFx.shake(server(), at, 18, 0.8F, 8);
+                        level().playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 2F, 1.2F);
+                        shards(at.add(0, 0.8, 0), 8, random.nextFloat() * 45, 45, 8, 12);
+                        p.discard();
+                    });
+        });
+    }
+
+    /** The back spines (k_backspines: they go at 9): for whoever stands behind it, five shards thrown backward in a fan. */
+    private void backSpines() {
+        play("k_backspines", 24);
+        root(20);
+        after(9, () -> {
+            shards(position().add(0, 3.5, 0), 5, getYRot() + 180 - 36, 18, 10, 14);
+            for (LivingEntity v : KotmFx.around(level(), this, ahead(-4, 1, 0), 4.5)) if (KotmFx.hit(this, v, dmg(18), true)) KotmFx.fling(v, position(), 1.2, 0.5);
+        });
+    }
+
+    /**
+     * Sniff and dig (k_sniff, k_under, k_surface): it snuffles the target out (they glow to it), goes under, and tunnels to them: the ground caves
+     * in along its way. It comes up behind where they are looking and brings both front feet down.
+     */
+    private void sniffAndDig(LivingEntity t) {
+        faceNow(t);
+        play("k_sniff", 32);
+        root(116);
+        after(8, () -> { t.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0, false, false)); sound(AnguirusReg.IDLE.get(), 2F, 1.5F); });
+        after(32, () -> { play("k_under", 24); sound(SoundEvents.GRAVEL_BREAK, 4F, 0.5F); });
+        Vec3[] at = {position()};
+        after(54, () -> { under = true; setInvisible(true); at[0] = position(); });
+        for (int i = 0; i < 44; i++) {
+            int k = i;
+            after(54 + i, () -> {
+                LivingEntity tt = getTarget();
+                if (tt != null) {
+                    Vec3 look = tt.getLookAngle().multiply(1, 0, 1);
+                    Vec3 goal = tt.position().subtract((look.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : look.normalize()).scale(5));
+                    Vec3 d = new Vec3(goal.x - at[0].x, 0, goal.z - at[0].z);
+                    at[0] = at[0].add(d.length() > 1.0 ? d.normalize().scale(1.0) : d);
+                }
+                double gy = KotmFx.groundY(level(), at[0].x, getY() + 1, at[0].z);
+                Vec3 m = new Vec3(at[0].x, gy, at[0].z);
+                server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, KotmFx.ground(level(), m)), m.x, m.y + 0.2, m.z, 12, 1.0, 0.2, 1.0, 0.3);
+                if (k % 3 == 0) { KotmFx.crater(server(), m, 1.4, 3); level().playSound(null, m.x, m.y, m.z, SoundEvents.GRAVEL_STEP, SoundSource.HOSTILE, 3F, 0.5F); KotmFx.shake(server(), m, 12, 0.4F, 4); }
+            });
+        }
+        after(92, () -> KotmFx.ring(this, at[0], 4.5, 8, palette()));
+        after(100, () -> {
+            double gy = KotmFx.groundY(level(), at[0].x, getY() + 2, at[0].z);
+            teleportTo(at[0].x, gy, at[0].z);
+            under = false;
+            setInvisible(false);
+            LivingEntity tt = getTarget();
+            if (tt != null) faceNow(tt);
+            play("k_surface", 28);
+            KotmFx.crater(server(), position(), 2.5, 14);
+            sound(SoundEvents.GENERIC_EXPLODE, 2.5F, 0.7F);
+        });
+        after(110, () -> {
+            for (LivingEntity v : KotmFx.around(level(), this, ahead(4, 0, 0), 5)) if (KotmFx.hit(this, v, dmg(34), true)) KotmFx.fling(v, position(), 1.5, 0.6);
+            KotmFx.shake(server(), position(), 30, 1.3F, 12);
+        });
+    }
+
+    /** Its own pit took its feet: on its back for four and a half seconds, belly up, every blow counting three quarters again. */
+    private void tip() {
+        tipped = 90;
+        play("k_tipped", 90);
+        root(90);
+        sound(AnguirusReg.HURT.get(), 3F, 0.7F);
+        KotmFx.shake(server(), position(), 30, 1.2F, 12);
     }
 
     @Override
@@ -150,10 +252,22 @@ public class AnguirusEntity extends KotmBeast {
 
     @Override
     public boolean hurt(DamageSource s, float amount) {
+        if (!level().isClientSide) {
+            if (under && !s.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+            net.minecraft.world.entity.Entity e = s.getEntity();
+            if (tipped > 0) amount *= 1.75F;
+            else if (e != null && e != this && !entityData.get(ASLEEP)) {          // the carapace: plated before and above
+                float want = (float) (Mth.atan2(e.getZ() - getZ(), e.getX() - getX()) * Mth.RAD_TO_DEG) - 90F;
+                float off = Math.abs(Mth.wrapDegrees(want - yBodyRot));
+                boolean above = e.getY() > getY() + getBbHeight() * 0.8;
+                if (above || off < 70) { amount *= 0.4F; sound(SoundEvents.AMETHYST_BLOCK_HIT, 2F, 0.6F); }
+                else if (off < 115) amount *= 0.8F;
+            }
+        }
         boolean r = super.hurt(s, amount);
         if (r && !level().isClientSide && s.getEntity() != null) {
             if (entityData.get(ASLEEP)) wake();
-            else if (waking <= 0 && random.nextFloat() < 0.5F) s.getEntity().hurt(damageSources().thorns(this), 1.0F + random.nextFloat() * 4.0F);
+            else if (waking <= 0 && tipped <= 0 && random.nextFloat() < 0.5F) s.getEntity().hurt(damageSources().thorns(this), 1.0F + random.nextFloat() * 4.0F);
         }
         return r;
     }
@@ -180,6 +294,7 @@ public class AnguirusEntity extends KotmBeast {
             root(160);
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 75, 3));
         }
+        if (tipped > 0) tipped--;
         if (!isAggressive()) return;
         clock++;
         if (legacyClock()) switch (clock) {
@@ -252,7 +367,9 @@ public class AnguirusEntity extends KotmBeast {
             if (t == null) return;
             level().playSound(null, t.blockPosition(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 1.0F, 1.0F);
             server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), t.getY(), t.getZ(), 20, 0.5D, 0.5D, 0.5D, 1.0D);
+            boolean own = distanceTo(t) - getBbWidth() * 0.5 < 3.5;      // opened against its own body: it takes its feet
             hole(t);
+            if (own) tip();
         });
     }
 

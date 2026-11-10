@@ -278,7 +278,7 @@ public final class KotmFx {
         by.level().addFreshEntity(b);
     }
 
-    /** A pool on the ground ({@link KotmZoneEntity}: 0 gum, 1 honey, 2 sculk, 3 lava) of radius {@code r} for {@code ticks}, {@code dps} a second. */
+    /** A pool on the ground ({@link KotmZoneEntity}: 0 gum, 1 honey, 2 sculk, 3 lava, 4 frost, 5 the tide: water that slows) of radius {@code r} for {@code ticks}, {@code dps} a second. */
     public static KotmZoneEntity zone(LivingEntity by, Vec3 at, double r, int ticks, int kind, float dps, FxPalette p) {
         KotmZoneEntity z = new KotmZoneEntity(ZONE.get(), by.level());
         z.setPos(at.x, groundY(by.level(), at.x, at.y, at.z) + 0.02, at.z);

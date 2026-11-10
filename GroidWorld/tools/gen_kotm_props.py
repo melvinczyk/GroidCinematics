@@ -349,7 +349,177 @@ def anglopine_parts():
                      'stalk': {'rotation': {'0.0': [0, 0, -4], '0.65': [0, 0, 4], '1.3': [0, 0, -4]}}}}})
 
 
+def salmon_parts():
+    """The Titanosalmon's tide and props.
+    `textures/kotm/fx/tide.png`: the water of its flood (KotmZoneEntity kind 5), a tiling sheet of deep blue with pale ripple lines.
+    `salmon_wave`: the wall of water its tail sends down a lane: a curling crest 20 wide, dark at the foot, pale and foaming at the lip, travelling
+    toward -z; `roll` heaves it.
+    `salmon_roe`: a clutch of five eggs in its own belly's orange, each with a dark eye; `ripen` swells them over eight seconds and sets them twitching."""
+    rnd = random.Random(51)
+    w = Image.new('RGBA', (64, 64))
+    for y in range(64):
+        for x in range(64):
+            v = math.sin((x + 9 * math.sin(y / 10.2)) * math.pi / 16) * math.sin((y + 7 * math.sin(x / 8.1)) * math.pi / 16)
+            k = 0.5 + 0.5 * v + rnd.uniform(-0.05, 0.05)
+            c = (150, 220, 250, 215) if k > 0.93 else (int(30 + 40 * k), int(90 + 70 * k), int(170 + 60 * k), 190)
+            w.putpixel((x, y), c)
+    d = os.path.join(RES, 'textures', 'kotm', 'fx')
+    os.makedirs(d, exist_ok=True)
+    w.save(os.path.join(d, 'tide.png'))
+
+    t = Tex(128, 128)
+    r2 = random.Random(52)
+    noise = [[r2.random() for _ in range(128)] for _ in range(128)]
+
+    def water(level):
+        base = [(22, 70, 150), (40, 110, 190), (80, 160, 225), (170, 225, 250)][level]
+
+        def paint(f, x, y, w_, h):
+            n = noise[y % 128][x % 128]
+            if level == 3 and n > 0.45:
+                return (245, 252, 255, 255)
+            if f == 'up' and n > 0.8:
+                return (220, 245, 255, 255)
+            return shade(base, FACE_LIGHT[f] * (0.9 + 0.2 * n))
+        return paint
+    foot = t.cube([-10, 0, -3], [20, 5, 9], [0, 0], water(0))
+    mid = t.cube([-10, 5, -5], [20, 6, 8], [0, 16], water(1))
+    top = t.cube([-10, 11, -8], [20, 5, 7], [0, 32], water(2))
+    lip = t.cube([-10, 14, -12], [20, 3, 5], [0, 46], water(3))
+    drip = t.cube([-9, 10, -13], [18, 4, 2], [0, 56], water(3))
+    heave = {'0.0': [1, 1, 1], '0.25': [1.03, 1.12, 1.1], '0.5': [1, 0.94, 1], '0.75': [0.98, 1.08, 0.95], '1.0': [1, 1, 1]}
+    write('salmon_wave', geo('salmon_wave', 128, 128, [{'name': 'wave', 'pivot': [0, 0, 0], 'cubes': [foot, mid]}, {'name': 'crest', 'parent': 'wave', 'pivot': [0, 11, -4], 'cubes': [top, lip, drip]}]), t,
+          {'roll': {'loop': True, 'animation_length': 1.0, 'bones': {'wave': {'scale': heave},
+                    'crest': {'rotation': {'0.0': [0, 0, 0], '0.5': [-14, 0, 0], '1.0': [0, 0, 0]}}}}})
+
+    g, skin, glow = _beast('earth', 'titanosalmon', 'titansalmon')
+    belly = _mean(skin, (0, 0, 256, 256))
+    egg_c = (245, 120, 50)
+    t = Tex(64, 64)
+
+    def egg(seed):
+        def paint(f, x, y, w_, h):
+            if f == 'north' and w_ // 2 - 1 <= x <= w_ // 2 and h // 2 - 1 <= y <= h // 2:
+                return (40, 20, 20, 255)
+            edge = x in (0, w_ - 1) or y in (0, h - 1)
+            return shade(egg_c, FACE_LIGHT[f] * (0.8 if edge else 1.12 if (x + y + seed) % 5 == 0 else 1.0))
+        return paint
+    lit = lambda f, x, y, w_, h: (255, 150, 70, 255) if not (x in (0, w_ - 1) or y in (0, h - 1)) else None
+    spots = [([-3, 0, -3], 6), ([3, 0, 1], 5), ([-6, 0, 2], 4), ([0, 4, 0], 5), ([-2, 0, 4], 4)]
+    bones, u = [{'name': 'roe', 'pivot': [0, 0, 0]}], 0
+    anim = {}
+    for i, (o, n) in enumerate(spots):
+        bones.append({'name': 'egg%d' % i, 'parent': 'roe', 'pivot': [o[0] + n / 2, o[1] + n / 2, o[2] + n / 2], 'cubes': [t.cube(o, [n, n, n], [0, u], egg(i), glow=lit)]})
+        u += n * 2
+        keys = {}
+        for k in range(0, 161, 4):
+            tt = k / 20
+            grow = 0.7 + 0.5 * tt / 8
+            tw = 0.1 * math.sin(tt * (6 + i) + i) * (tt / 8) ** 2
+            keys['%.2f' % tt] = [round(grow + tw, 3)] * 3
+        anim['egg%d' % i] = {'scale': keys}
+    write('salmon_roe', geo('salmon_roe', 64, 64, bones), t, {'ripen': {'loop': 'hold_on_last_frame', 'animation_length': 8.0, 'bones': anim}})
+
+
+def anguirus_parts():
+    """The Anguirus's spoil.
+    `geode`: a boulder of the stone it digs through, split by a seam with amethyst showing in it; it tumbles as it flies.
+    `amethyst_shard`: one crystal of that amethyst: a six-sided point 12 long, pale at the tip, point toward -z; it spins on its length."""
+    AM, AM_L, AM_D, ROCK = (150, 96, 214), (214, 178, 255), (88, 52, 150), (112, 108, 116)
+    r2 = random.Random(61)
+    n = [[r2.random() for _ in range(64)] for _ in range(64)]
+
+    def rock(seed):
+        def paint(f, x, y, w, h):
+            k = FACE_LIGHT[f] * (0.82 + 0.36 * n[(y + seed * 5) % 64][(x + seed * 9) % 64])
+            seam = abs((x - w / 2) + 0.6 * math.sin(y * 1.3 + seed)) < 1.1
+            if seam:
+                return shade(AM_L if n[y % 64][(x + seed) % 64] > 0.6 else AM, FACE_LIGHT[f])
+            return shade(ROCK, k)
+        return paint
+
+    def seam(seed):
+        return lambda f, x, y, w, h: (190, 140, 255, 255) if abs((x - w / 2) + 0.6 * math.sin(y * 1.3 + seed)) < 1.1 else None
+    t = Tex(128, 64)
+    cubes = [t.cube([-5, -5, -5], [10, 10, 10], [0, 0], rock(1), glow=seam(1)),
+             t.cube([-6, -3, -3], [12, 6, 6], [0, 20], rock(2), glow=seam(2)),
+             t.cube([-3, -6, -4], [6, 12, 8], [0, 32], rock(3), glow=seam(3)),
+             t.cube([-4, -4, -6], [7, 7, 12], [64, 0], rock(4), glow=seam(4))]
+    write('geode', geo('geode', 128, 64, [{'name': 'geode', 'pivot': [0, 0, 0], 'cubes': cubes}]), t,
+          {'tumble': {'loop': True, 'animation_length': 0.8, 'bones': {'geode': {'rotation': {'0.0': [0, 0, 0], '0.8': [-360, 0, 120]}}}}})
+
+    def crystal(seed, tip=False):
+        def paint(f, x, y, w, h):
+            long = y if f in ('up', 'down') else x if f in ('east', 'west') else 0
+            k = FACE_LIGHT[f] * (1.15 if (x + y + seed) % 4 == 0 else 0.95)
+            base = AM_L if tip or long < 2 else AM_D if (x in (0, w - 1) or y in (0, h - 1)) else AM
+            return shade(base, k)
+        return paint
+    lit = lambda f, x, y, w, h: (200, 150, 255, 255) if (x + y) % 3 == 0 else None
+    t = Tex(32, 64)
+    cubes = [t.cube([-1.5, -1.5, -3], [3, 3, 8], [0, 0], crystal(1), glow=lit),
+             t.cube([-1, -1, -6], [2, 2, 3], [0, 12], crystal(2, tip=True), glow=lit),
+             t.cube([-0.5, -0.5, -8], [1, 1, 2], [12, 12], crystal(3, tip=True), glow=lit),
+             t.cube([-2, -0.5, -2], [4, 1, 5], [0, 18], crystal(4)), t.cube([-0.5, -2, -2], [1, 4, 5], [0, 24], crystal(5))]
+    write('amethyst_shard', geo('amethyst_shard', 32, 64, [{'name': 'shard', 'pivot': [0, 0, 0], 'cubes': cubes}]), t,
+          {'fly': {'loop': True, 'animation_length': 0.3, 'bones': {'shard': {'rotation': {'0.0': [0, 0, 0], '0.3': [0, 0, 360]}}}}})
+
+
+def nostarion_parts():
+    """The Nostarion's grove.
+    `cherry_tree`: a young cherry: a dark trunk with one branch, a canopy of three pink masses with pale blossom. `grow` takes it from a shoot to
+    full size in eight seconds and holds; `stand` sways it; `fall` tips it over at the root.
+    `root_snare`: four roots come up out of the ground and close over what stands there: `hold` clenches them."""
+    BARK, PINK, PALE, LEAFD = (62, 40, 46), (236, 150, 190), (255, 214, 232), (200, 104, 150)
+    r2 = random.Random(71)
+    n = [[r2.random() for _ in range(64)] for _ in range(64)]
+
+    def bark(f, x, y, w, h):
+        return shade(BARK, FACE_LIGHT[f] * (0.8 + 0.35 * n[y % 64][(x * 3) % 64]) * (0.85 if x % 3 == 0 else 1.0))
+
+    def leaves(seed):
+        def paint(f, x, y, w, h):
+            v = n[(y + seed * 7) % 64][(x + seed * 13) % 64]
+            if v > 0.9 and f != 'down':
+                return (0, 0, 0, 0)
+            return shade(PALE if v < 0.22 else LEAFD if v > 0.7 else PINK, FACE_LIGHT[f])
+        return paint
+    t = Tex(128, 128)
+    trunk = [t.cube([-2, 0, -2], [4, 22, 4], [0, 0], bark), t.cube([1, 14, -1], [8, 2, 2], [16, 0], bark)]
+    canopy = [t.cube([-9, 20, -9], [18, 10, 18], [0, 28], leaves(1)), t.cube([-6, 29, -6], [12, 6, 12], [0, 58], leaves(2)), t.cube([6, 14, -5], [9, 7, 9], [50, 58], leaves(3))]
+    grow = {}
+    for k in range(0, 161, 8):
+        u = k / 160
+        e = u * u * (3 - 2 * u)
+        grow['%.2f' % (k / 20)] = [round(0.12 + 0.88 * e, 3), round(0.1 + 0.9 * e, 3), round(0.12 + 0.88 * e, 3)]
+    cgrow = {('%.2f' % (k / 20)): [round(max(0.01, (k / 160 - 0.25) / 0.75), 3)] * 3 for k in range(0, 161, 8)}
+    sway = {'0.0': [0, 0, -2], '1.5': [0, 0, 2], '3.0': [0, 0, -2]}
+    bones = [{'name': 'tree', 'pivot': [0, 0, 0], 'cubes': trunk}, {'name': 'canopy', 'parent': 'tree', 'pivot': [0, 22, 0], 'cubes': canopy}]
+    write('cherry_tree', geo('cherry_tree', 128, 128, bones), t,
+          {'grow': {'loop': 'hold_on_last_frame', 'animation_length': 8.0, 'bones': {'tree': {'scale': grow}, 'canopy': {'scale': cgrow}}},
+           'stand': {'loop': True, 'animation_length': 3.0, 'bones': {'canopy': {'rotation': sway}}},
+           'fall': {'loop': 'hold_on_last_frame', 'animation_length': 1.0, 'bones': {'tree': {'rotation': {'0.0': [0, 0, 0], '0.15': [0, 0, 6], '0.8': [0, 0, 88], '0.9': [0, 0, 84], '1.0': [0, 0, 88]}}}}})
+
+    t = Tex(64, 64)
+    bones = [{'name': 'snare', 'pivot': [0, 0, 0]}]
+    hold, rise = {}, {}
+    for i in range(4):
+        ang = i * 90
+        low = t.cube([-1.5, 0, 5], [3, 9, 3], [0, i * 14], bark)
+        top = t.cube([-1, 8, 1], [2, 2, 6], [14, i * 14], bark)
+        tip = t.cube([-0.5, 7, -1], [1, 2, 3], [32, i * 14], bark)
+        bones.append({'name': 'turn%d' % i, 'parent': 'snare', 'pivot': [0, 0, 0], 'rotation': [0, ang, 0]})
+        bones.append({'name': 'root%d' % i, 'parent': 'turn%d' % i, 'pivot': [0, 0, 6.5], 'cubes': [low, top, tip]})
+        hold['root%d' % i] = {'rotation': {'0.0': [-12, 0, 0], '0.3': [-20 - 3 * i, 0, 0], '0.6': [-12, 0, 0]}}
+        rise['root%d' % i] = {'rotation': {'0.0': [60, 0, 0], '0.25': [-18, 0, 0], '0.35': [-12, 0, 0]}, 'scale': {'0.0': [1, 0.05, 1], '0.25': [1, 1.1, 1], '0.35': [1, 1, 1]}}
+    write('root_snare', geo('root_snare', 64, 64, bones), t,
+          {'hold': {'loop': True, 'animation_length': 0.6, 'bones': hold}, 'rise': {'loop': 'hold_on_last_frame', 'animation_length': 0.35, 'bones': rise}})
+
+
 if __name__ == '__main__':
+    nostarion_parts()
+    anguirus_parts()
+    salmon_parts()
     anglopine_parts()
     vissiyah_spine()
     oxuwar_parts()

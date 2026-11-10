@@ -333,6 +333,7 @@ public final class KotmFxRenderers {
 
     /** A pool on the ground: its colour's pulse texture, slowly turning, a bright rim, bubbling. */
     static final class Zone extends Base<com.groid.cinematics.added.kotm.fx.KotmZoneEntity> {
+        private static final net.minecraft.resources.ResourceLocation TIDE = new net.minecraft.resources.ResourceLocation("groidcinematics", "textures/kotm/fx/tide.png");
         Zone(EntityRendererProvider.Context ctx) {
             super(ctx);
         }
@@ -347,6 +348,23 @@ public final class KotmFxRenderers {
             float a = Mth.clamp((e.life() - t) / 20F, 0, 1);
             Matrix4f m = pose.last().pose();
             Matrix3f n = pose.last().normal();
+            if (e.kind() == 5) {           // the tide: standing water, ankle deep, its ripples drifting; no pulse, no bubbling
+                pose.translate(0, 0.3, 0);
+                Matrix4f wm = pose.last().pose();
+                Matrix3f wn = pose.last().normal();
+                VertexConsumer w = buf.getBuffer(RenderType.entityTranslucent(TIDE));
+                float d = t * 0.004F;
+                for (int j = 0; j < 40; j++) {
+                    double a0 = Math.PI * 2 * j / 40, a1 = Math.PI * 2 * (j + 1) / 40;
+                    double x0 = Math.cos(a0) * r, z0 = Math.sin(a0) * r, x1 = Math.cos(a1) * r, z1 = Math.sin(a1) * r;
+                    KDraw.vt(w, wm, wn, 0, 0, 0, d, d, 1, 1, 1, 0.8F * a, light);
+                    KDraw.vt(w, wm, wn, x0, 0, z0, (float) x0 / 6 + d, (float) z0 / 6 + d, 1, 1, 1, 0.8F * a, light);
+                    KDraw.vt(w, wm, wn, x1, 0, z1, (float) x1 / 6 + d, (float) z1 / 6 + d, 1, 1, 1, 0.8F * a, light);
+                    KDraw.vt(w, wm, wn, 0, 0, 0, d, d, 1, 1, 1, 0.8F * a, light);
+                }
+                pose.popPose();
+                return;
+            }
             VertexConsumer vc = buf.getBuffer(RenderType.entityTranslucent(p.pulse()));
             int segs = 32;
             for (int j = 0; j < segs; j++) {
