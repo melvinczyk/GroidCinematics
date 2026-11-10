@@ -71,6 +71,7 @@ public class GrugantuarEntity extends KotmBeast {
         moves.put("block", this::block);
         // states that are not the brain's to pick, for /groid kotm move and the autoshot
         moves.put("vent", this::vent);
+        moves.put("spotter_flare", () -> { LivingEntity t = getTarget(); if (t != null) spotterFlare(t); });
         moves.put("siege", () -> { entityData.set(SIEGE, true); siegeFor = 0; siegeHeld = 100; });
         moves.put("duds", () -> { LivingEntity t = getTarget(); if (t != null) { allDuds = true; volley(t, 5, 12); after(40, () -> allDuds = false); } });
     }
@@ -92,6 +93,7 @@ public class GrugantuarEntity extends KotmBeast {
         a.add(Attack.ranged("dud_punt", 6, 40, 9, 60, 31, this::dudPunt).when(t -> nearDud() != null));
         a.add(Attack.ranged("rail_lasers", 9, 60, 6, 220, 80, this::railLasers).when(t -> heat < 60));
         a.add(Attack.ranged("rail_mortar", 12, 56, 6, 140, 48, t -> { faceNow(t); play("k_mortar", 48); root(48); volley(t, 8, 9); }).when(t -> heat < 75));
+        a.add(Attack.ranged("spotter_flare", 14, 64, 5, 360, 40, this::spotterFlare).when(t -> (flare == null || flare.isRemoved()) && heat < 70));
         a.add(Attack.ranged("annihilator", 8, 60, 7, 500, 122, this::annihilator).rage().when(t -> heat < 45));
     }
 
@@ -199,9 +201,12 @@ public class GrugantuarEntity extends KotmBeast {
 
     /** One shell on a mortar's arc. One in three buries itself and ticks: a dud, set off by the lasers, a smash, the Annihilator, another dud, or 12 seconds. */
     private void shell(LivingEntity t, int k, double spread) {
-        Vec3 from = ahead(-1.5, 9.4, k % 2 == 0 ? 1.4 : -1.4);
         double ax = t.getX() + (random.nextDouble() - 0.5) * spread, az = t.getZ() + (random.nextDouble() - 0.5) * spread;
-        Vec3 aim = new Vec3(ax, KotmFx.groundY(level(), ax, t.getY(), az), az);
+        shellAt(new Vec3(ax, KotmFx.groundY(level(), ax, t.getY(), az), az), k);
+    }
+
+    private void shellAt(Vec3 aim, int k) {
+        Vec3 from = ahead(-1.5, 9.4, k % 2 == 0 ? 1.4 : -1.4);
         Vec3 d = aim.subtract(from);
         double flight = Mth.clamp(d.horizontalDistance() / 1.0, 18, 46), g = 0.05;
         KotmFx.ring(this, aim, 3.5, (int) flight, palette());
@@ -223,6 +228,68 @@ public class GrugantuarEntity extends KotmBeast {
                 });
         server().sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, from.x, from.y + 1, from.z, 6, 0.3, 0.3, 0.3, 0.02);
         sound(SoundEvents.FIREWORK_ROCKET_BLAST, 4F, 0.5F);
+    }
+
+    private KotmPropEntity flare;
+
+    /**
+     * The spotter flare: a canister thrown high off the back that opens a canopy fourteen blocks over the target and drifts down after it for ten
+     * seconds, while every second and a half a shell comes down where it hangs, wherever the target runs. An arrow or any shot that passes
+     * through it brings it down. It is the one move of the Grugantuar's that does not need it to stand still.
+     */
+    private void spotterFlare(LivingEntity t) {
+        faceNow(t);
+        play("k_mortar", 40);
+        root(30);
+        heat += 12;
+        after(14, () -> {
+            if (!t.isAlive()) return;
+            Vec3 from = ahead(-1.5, 10, 0);
+            Vec3 top = t.position().add(0, 14, 0);
+            sound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 5F, 0.5F);
+            int[] shots = {0};
+            flare = KotmFx.prop(this, "grug_flare", from, 3.0F, 240).anim("drift").fixedFacing(0, 0);
+            flare.tick(p -> {
+                int a = p.tickCount;
+                if (a <= 26) {                  // up and over, then the canopy catches
+                    double u = a / 26.0;
+                    Vec3 at = from.lerp(top, u).add(0, Math.sin(u * Math.PI) * 10, 0);
+                    p.setPos(at);
+                    server().sendParticles(ParticleTypes.FLAME, at.x, at.y - 0.6, at.z, 2, 0.05, 0.05, 0.05, 0.01);
+                    if (a == 26) level().playSound(null, at.x, at.y, at.z, SoundEvents.WOOL_PLACE, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.6F);
+                    return;
+                }
+                LivingEntity tt = getTarget();
+                Vec3 at = p.position();
+                if (tt != null) {               // drifts after the target, slower than it walks, and sinks
+                    Vec3 d = new Vec3(tt.getX() - at.x, 0, tt.getZ() - at.z);
+                    if (d.lengthSqr() > 0.01) at = at.add(d.normalize().scale(Math.min(0.11, d.length())));
+                }
+                double floor = KotmFx.groundY(level(), at.x, at.y, at.z);
+                at = new Vec3(at.x, Math.max(floor + 3, at.y - 0.035), at.z);
+                p.setPos(at);
+                server().sendParticles(ParticleTypes.FLAME, at.x, at.y - 0.4, at.z, 3, 0.1, 0.05, 0.1, 0.02);
+                server().sendParticles(ParticleTypes.SMOKE, at.x, at.y - 0.6, at.z, 2, 0.1, 0.1, 0.1, 0.01);
+                if (a % 30 == 0 && heat < 96) {   // a shell where it hangs
+                    heat += 3;
+                    shellAt(new Vec3(at.x + (random.nextDouble() - 0.5) * 3, floor, at.z + (random.nextDouble() - 0.5) * 3), shots[0]++);
+                }
+                for (net.minecraft.world.entity.Entity e : level().getEntities(p, p.getBoundingBox().inflate(1.6),
+                        e -> e instanceof net.minecraft.world.entity.projectile.Projectile pr && !(pr.getOwner() instanceof GrugantuarEntity))) {
+                    e.discard();
+                    shootDown(p);
+                    return;
+                }
+            }).end(this::shootDown);
+        });
+    }
+
+    private void shootDown(KotmPropEntity p) {
+        if (p.isRemoved()) return;
+        server().sendParticles(ParticleTypes.LAVA, p.getX(), p.getY(), p.getZ(), 12, 0.4, 0.4, 0.4, 0.1);
+        level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.FIREWORK_ROCKET_TWINKLE, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.6F);
+        p.discard();
+        if (flare == p) flare = null;
     }
 
     /** A shell goes off: a live one where it lands, a dud bigger, with a ring, and taking the duds near it with it a moment later. */

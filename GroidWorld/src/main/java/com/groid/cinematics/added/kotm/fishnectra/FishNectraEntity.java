@@ -29,7 +29,6 @@ import net.minecraft.world.phys.Vec3;
  * sinks to the ground when it has nothing to fight. Not ported: taming, riding and the rider's buffs, pollinating crops, the honey block drop, the theme.
  */
 public class FishNectraEntity extends KotmBeast {
-    private int clock;
 
     public FishNectraEntity(EntityType<? extends FishNectraEntity> type, Level level) {
         super(type, level);
@@ -52,6 +51,7 @@ public class FishNectraEntity extends KotmBeast {
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
         moves.put("hex", this::hex);
+        moves.put("doom", () -> { LivingEntity t = getTarget(); if (t != null) doom(t); });
         moves.put("sting", this::sting);
         moves.put("roar", this::roar);
         moves.put("double", this::doubleHit);
@@ -59,28 +59,250 @@ public class FishNectraEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): her own hex, sting, double hit and mana rays; wing gales of crescents up close; a mana beam, a dive strike and homing stingers at range; below half health, a royal nova as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     * GROID: the hexer (docs/KOTM_OVERHAUL.md): the queen's body, so nothing else is the queen's. Her hexes are sigils drawn on the ground: stand
+     * in one and you are pinned; she draws three in a line and fires her rays down it. Her rays come from the two antenna tips and cross where she
+     * looks. The mirror: three false queens beside her, alike but for the antennae (only the true one's are lit). Strike a false one and its hex
+     * takes you; strike the true one among them and the mirror breaks and she reels: the opening. She keeps her distance, and steps away from a blade.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: a mana tornado, chain lightning from her antennae, three dives in a row, a royal guard (shield).
-        a.add(Attack.ranged("mana_tornado", 6, 50, 5, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(1, 2.2F, 12, 150, 22)); }));
-        a.add(Attack.ranged("antenna_arcs", 4, 30, 5, 140, 36, t -> { play("k_cast", 36); for (int i = 0; i < 3; i++) after(8 + i * 8, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.arc(this, ahead(1.5, 3.5, 0), tt.getBoundingBox().getCenter(), dmg(18), 2, palette(), null); }); }));
-        a.add(Attack.ranged("dive_chain", 8, 44, 4, 200, 70, t -> { play("k_dive", 32); for (int i = 0; i < 3; i++) after(i * 22, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_dive", 32); diveAt(tt, 6, 1.7, 4, 26); } }); }));
-        a.add(Attack.ranged("royal_guard", 0, 64, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 22); swarm(t, 3); }).rage());
-        // signature: the hive queen. Her guard swarms out, mana pools rain down and stick, stingers fall from the sky.
-        a.add(Attack.ranged("royal_swarm", 0, 40, 4, 300, 30, t -> { play("k_rise", 30); after(10, () -> swarm(t, 5)); }));
-        a.add(Attack.ranged("mana_pools", 6, 50, 5, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 4; i++) after(10 + i * 8, () -> { var o = KotmFx.orb(this, ahead(1, 2.5, 0), Vec3.ZERO, 1.0F, dmg(12), 3, palette()); lobOrb(o, t, 8); o.pool(1); }); }));
-        a.add(Attack.ranged("stinger_rain", 6, 50, 5, 150, 40, t -> { play("k_rise", 40); skyRain(t, 12, 7, 30, 0.6F, 12, 2.5F, null, -1); }));
-        a.add(Attack.melee("hex", 8, 3, 70, 31, t -> { faceNow(t); hex(); }));
-        a.add(Attack.melee("sting", 7, 4, 40, 25, t -> { faceNow(t); sting(); }));
-        a.add(Attack.melee("double", 7, 3, 50, 16, t -> { faceNow(t); doubleHit(); }));
-        a.add(Attack.melee("wing_gale", 10, 4, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 36, 2.5, 7, 20)); }));
-        a.add(Attack.ranged("rays", 8, 50, 2, 300, 120, t -> rays()));
-        a.add(Attack.ranged("mana_beam", 6, 56, 5, 200, 60, t -> { play("k_breath", 60); beamAt(2.0, 2.6, 14, 60, 1.0F, 56, 50, 2.4F); }));
-        a.add(Attack.ranged("dive", 10, 44, 4, 150, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.6, 5, 32); }));
-        a.add(Attack.ranged("homing_stingers", 8, 60, 4, 140, 50, t -> { play("k_cast", 50); for (int i = 0; i < 6; i++) { int k = i; after(8 + i * 5, () -> shoot(t, ahead(0.5, 2.5, (k % 3 - 1) * 1.2), 0.85F, 0.6F, 12, 2.5F, 0.07)); } }));
-        a.add(Attack.ranged("royal_nova", 0, 64, 7, 400, 50, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 4, 0), 10, 46)); }).rage());
+        if (decoy) return;
+        a.add(Attack.melee("sting", 7, 3, 60, 25, t -> { faceNow(t); sting(); }));
+        a.add(Attack.melee("double", 7, 3, 60, 16, t -> { faceNow(t); doubleHit(); }));
+        a.add(Attack.ranged("sigils", 6, 50, 6, 180, 62, this::sigils));
+        a.add(Attack.ranged("antenna_rays", 8, 60, 5, 200, 60, this::antennaRays));
+        a.add(Attack.ranged("mirror", 0, 60, 5, 400, 32, this::mirror).when(t -> mirrored <= 0));
+        a.add(Attack.ranged("hex", 0, 40, 2, 160, 31, t -> hex()));
+        a.add(Attack.ranged("doom", 4, 48, 5, 300, 40, this::doom).then("antenna_rays"));
+        a.add(Attack.ranged("grand_hex", 6, 60, 7, 320, 62, t -> { sigils(t); after(34, () -> { LivingEntity tt = getTarget(); if (tt != null) sigilsAt(tt, 90); }); }).rage());
+    }
+
+    private boolean decoy;
+    private int mirrored, reeling, stepCooldown;
+    private FishNectraEntity queen;
+    private final List<FishNectraEntity> images = new java.util.ArrayList<>();
+    private double ringAngle;
+
+    @Override
+    protected boolean hasBossBar() {
+        return !decoy;
+    }
+
+    /** An image never goes to disk: its flag is not saved, so it would come back as a second queen. */
+    @Override
+    public boolean shouldBeSaved() {
+        return !decoy && super.shouldBeSaved();
+    }
+
+    @Override
+    protected boolean brainFree() {
+        return !decoy && reeling <= 0;
+    }
+
+    @Override
+    protected boolean ownMovement() {
+        return true;
+    }
+
+    private final List<com.groid.cinematics.added.kotm.fx.KotmPropEntity> drawn = new java.util.ArrayList<>();
+
+    private boolean inSigil(LivingEntity v) {
+        drawn.removeIf(net.minecraft.world.entity.Entity::isRemoved);
+        for (var p : drawn) if (p.position().distanceToSqr(v.getX(), p.getY(), v.getZ()) < 2.3 * 2.3 && Math.abs(v.getY() - p.getY()) < 2) return true;
+        return false;
+    }
+
+    /**
+     * The doom (k_doom): a rune of three rings hangs over the target's head and follows it, closing for three seconds; when it shuts it bursts on
+     * the target for heavy harm that armour does not turn and a wither. One way out: be standing in one of her sigils when it shuts (she draws one
+     * a few blocks off as she speaks it). The sigil holds you, and she follows the doom with the antenna rays: choose which to take.
+     */
+    private void doom(LivingEntity t) {
+        faceNow(t);
+        play("k_doom", 40);
+        root(30);
+        sound(SoundEvents.EVOKER_PREPARE_ATTACK, 4F, 0.6F);
+        after(20, () -> {
+            if (!t.isAlive()) return;
+            Vec3 side = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize().yRot((random.nextBoolean() ? 1 : -1) * Mth.HALF_PI).scale(6);
+            sigil(t.position().add(side));
+            level().playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, net.minecraft.sounds.SoundSource.HOSTILE, 1.5F, 1.4F);
+            KotmFx.prop(this, "doom_rune", t.position().add(0, t.getBbHeight() + 1.4, 0), 1.6F, 60).anim("count").fixedFacing(0, 0).tick(p -> {
+                if (!t.isAlive()) { p.discard(); return; }
+                p.setPos(t.getX(), t.getY() + t.getBbHeight() + 1.4, t.getZ());
+                if (p.tickCount % 20 == 0) level().playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.NOTE_BLOCK_BELL.get(), net.minecraft.sounds.SoundSource.HOSTILE, 2F, 0.5F + p.tickCount / 40F);
+            }).end(p -> {
+                p.discard();
+                if (!t.isAlive()) return;
+                Vec3 at = t.position().add(0, t.getBbHeight() + 1.4, 0);
+                if (inSigil(t)) {
+                    server().sendParticles(ParticleTypes.ENCHANT, at.x, at.y, at.z, 40, 0.5, 0.5, 0.5, 0.6);
+                    level().playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_VILLAGER_CURE, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 1.6F);
+                    return;
+                }
+                server().sendParticles(ParticleTypes.DRAGON_BREATH, at.x, at.y - 1, at.z, 80, 0.6, 1, 0.6, 0.1);
+                server().sendParticles(ParticleTypes.FLASH, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+                level().playSound(null, at.x, at.y, at.z, SoundEvents.WITHER_SHOOT, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.5F);
+                t.hurt(damageSources().indirectMagic(this, this), dmg(30));
+                t.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 1));
+            });
+        });
+    }
+
+    /** A sigil on the ground at {@code at} for eight seconds: whoever stands in it is pinned there. */
+    private void sigil(Vec3 at) {
+        Vec3 g = new Vec3(at.x, KotmFx.groundY(level(), at.x, at.y + 1, at.z) + 0.06, at.z);
+        level().playSound(null, g.x, g.y, g.z, SoundEvents.BEACON_ACTIVATE, net.minecraft.sounds.SoundSource.HOSTILE, 1.5F, 1.6F);
+        drawn.removeIf(net.minecraft.world.entity.Entity::isRemoved);
+        drawn.add(KotmFx.prop(this, "hex_sigil", g, 2.6F, 160).anim("turn").fixedFacing(random.nextFloat() * 360, 0).tick(p -> {
+            for (LivingEntity v : KotmFx.around(level(), this, p.position(), 2.3)) {
+                if (Math.abs(v.getY() - p.getY()) > 2) continue;
+                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 12, 7, false, false));
+                v.addEffect(new MobEffectInstance(MobEffects.JUMP, 12, 128, false, false));
+                v.setDeltaMovement(0, Math.min(0, v.getDeltaMovement().y), 0);
+                v.hurtMarked = true;
+                if (p.tickCount % 10 == 0) server().sendParticles(ParticleTypes.WITCH, v.getX(), v.getY() + 0.5, v.getZ(), 8, 0.3, 0.5, 0.3, 0.02);
+            }
+        }));
+    }
+
+    /** The sigils (k_sigil): three drawn in a line through the target, a third of a second apart; a second and a half later eight rays go down that line. */
+    private void sigils(LivingEntity t) {
+        faceNow(t);
+        play("k_sigil", 32);
+        root(30);
+        sigilsAt(t, 0);
+    }
+
+    private void sigilsAt(LivingEntity t, float turn) {
+        Vec3 dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize().yRot(turn * Mth.DEG_TO_RAD), c = t.position();
+        for (int i = -1; i <= 1; i++) {
+            int k = i;
+            after(8 + (i + 1) * 6, () -> sigil(c.add(dir.scale(k * 5.5))));
+        }
+        Vec3 from = c.subtract(dir.scale(16)).add(0, 1.2, 0);
+        after(30, () -> KotmFx.lane(this, from, (float) (Mth.atan2(dir.z, dir.x) * Mth.RAD_TO_DEG) - 90F, 32, 3, 22, palette()));
+        for (int i = 0; i < 8; i++) after(52 + i * 2, () -> ray(from, dir));
+    }
+
+    private void ray(Vec3 from, Vec3 dir) {
+        ManaRay ray = new ManaRay(FishNectraReg.MANA_RAY.get(), level());
+        ray.setOwner(this);
+        ray.setBaseDamage(5.0D);
+        ray.setKnockback(1);
+        ray.setPos(from);
+        ray.shoot(dir.x, dir.y, dir.z, 1.3F, 0.0F);
+        level().addFreshEntity(ray);
+    }
+
+    /** The antenna rays (k_rays): for two seconds each antenna tip fires in turn, the two lines crossing at the target. */
+    private void antennaRays(LivingEntity t) {
+        faceNow(t);
+        play("k_rays", 60);
+        root(56);
+        sound(FishNectraReg.ABILITY_P.get(), 1.0F);
+        for (int i = 0; i < 20; i++) {
+            int k = i;
+            after(10 + i * 2, () -> {
+                LivingEntity tt = getTarget();
+                if (tt == null) return;
+                faceSlow(tt, 4);
+                Vec3 tip = ahead(4.2, 4.6, k % 2 == 0 ? 2.6 : -2.6);
+                ray(tip, tt.getBoundingBox().getCenter().subtract(tip).normalize());
+                server().sendParticles(ParticleTypes.END_ROD, tip.x, tip.y, tip.z, 4, 0.1, 0.1, 0.1, 0.05);
+            });
+        }
+    }
+
+    /**
+     * The mirror (k_mirror: the flash at 8): three images of her stand with her at the four quarters round the target, turning slowly, for ten
+     * seconds. The images' antennae are dark. An image struck bursts and its hex pins the striker; the true queen struck among them loses the
+     * mirror, takes the blow twice over and reels for two seconds.
+     */
+    private void mirror(LivingEntity t) {
+        play("k_mirror", 32);
+        root(20);
+        after(8, () -> {
+            mirrored = 200;
+            ringAngle = Math.atan2(getZ() - t.getZ(), getX() - t.getX());
+            sound(SoundEvents.ILLUSIONER_MIRROR_MOVE, 4F, 0.6F);
+            server().sendParticles(ParticleTypes.FLASH, getX(), getY() + 3, getZ(), 1, 0, 0, 0, 0);
+            for (int i = 0; i < 3; i++) {
+                FishNectraEntity img = FishNectraReg.FISH_NECTRA.get().create(level());
+                if (img == null) continue;
+                img.decoy = true;
+                img.queen = this;
+                img.moveTo(getX(), getY(), getZ(), getYRot(), 0);
+                img.setTarget(t);
+                img.hideBone("l_beam", true);
+                img.hideBone("right_beam", true);
+                level().addFreshEntity(img);
+                images.add(img);
+            }
+        });
+    }
+
+    private void mirrorTick(LivingEntity t) {
+        mirrored--;
+        images.removeIf(i -> !i.isAlive());
+        if (mirrored <= 0 || t == null) { endMirror(); return; }
+        ringAngle += 0.012;
+        for (int i = 0; i < 4; i++) {
+            FishNectraEntity e = i == 0 ? this : i - 1 < images.size() ? images.get(i - 1) : null;
+            if (e == null) continue;
+            double an = ringAngle + Math.PI / 2 * i;
+            Vec3 want = new Vec3(t.getX() + Math.cos(an) * 12, t.getY() + 4, t.getZ() + Math.sin(an) * 12), d = want.subtract(e.position());
+            e.getNavigation().stop();
+            if (!e.isRooted()) e.setDeltaMovement(d.length() > 0.9 ? d.normalize().scale(0.9) : d);
+            e.faceNow(t);
+        }
+    }
+
+    private void endMirror() {
+        mirrored = 0;
+        for (FishNectraEntity i : images) if (i.isAlive()) i.puff();
+        images.clear();
+    }
+
+    private void puff() {
+        server().sendParticles(ParticleTypes.WITCH, getX(), getY() + 3, getZ(), 60, 1.5, 1.5, 1.5, 0.1);
+        sound(SoundEvents.ILLUSIONER_MIRROR_MOVE, 2F, 1.4F);
+        discard();
+    }
+
+    @Override
+    public boolean hurt(DamageSource s, float amount) {
+        if (level().isClientSide || s.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(s, amount);
+        if (decoy) {
+            if (s.getEntity() instanceof LivingEntity l && !(l instanceof FishNectraEntity)) {       // the image's hex takes the striker
+                l.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6, false, false));
+                l.hurt(damageSources().indirectMagic(this, queen), 8);
+                puff();
+            }
+            return false;
+        }
+        if (mirrored > 0 && s.getEntity() instanceof LivingEntity) {
+            amount *= 2;
+            endMirror();
+            reeling = 40;
+            play("no", 40);
+            root(40);
+            sound(FishNectraReg.HURT.get(), 3F, 0.6F);
+        } else if (reeling > 0) amount *= 1.5F;
+        boolean r = super.hurt(s, amount);
+        if (r && reeling <= 0 && mirrored <= 0 && stepCooldown <= 0 && !isActing() && s.getEntity() instanceof LivingEntity l && s.getDirectEntity() == l) stepAway(l);
+        return r;
+    }
+
+    /** She steps away from a blade: gone, and fourteen blocks off on the far side of whoever struck. */
+    private void stepAway(LivingEntity from) {
+        stepCooldown = 120;
+        double an = random.nextDouble() * Math.PI * 2;
+        Vec3 to = from.position().add(Math.cos(an) * 14, 5, Math.sin(an) * 14);
+        server().sendParticles(ParticleTypes.WITCH, getX(), getY() + 3, getZ(), 50, 1.5, 1.5, 1.5, 0.1);
+        teleportTo(to.x, to.y, to.z);
+        sound(SoundEvents.ILLUSIONER_MIRROR_MOVE, 3F, 1.0F);
+        faceNow(from);
     }
 
     @Override
@@ -120,21 +342,28 @@ public class FishNectraEntity extends KotmBeast {
 
     @Override
     protected void combatTick(LivingEntity target) {
-        if (!isAggressive()) {
-            Vec3 v = getDeltaMovement();
-            setDeltaMovement(v.x, -0.3D, v.z);
+        if (decoy) {
+            if (queen == null || !queen.isAlive() || queen.mirrored <= 0) puff();
             return;
         }
-        clock++;
-        if (legacyClock()) switch (clock) {
-            case 61 -> hex();
-            case 159 -> sting();
-            case 269 -> roar();
-            case 339 -> doubleHit();
-            case 359 -> rays();
-            case 599 -> clock = 0;
-            default -> {}
+        if (reeling > 0) reeling--;
+        if (stepCooldown > 0) stepCooldown--;
+        LivingEntity t = target != null && target.isAlive() ? target : null;
+        if (mirrored > 0) { mirrorTick(t); return; }
+        if (t == null) {
+            Vec3 v = getDeltaMovement();
+            setDeltaMovement(v.x * 0.8, isAggressive() ? 0 : -0.3D, v.z * 0.8);
+            return;
         }
+        if (isRooted()) return;
+        // her stance: she hangs twelve blocks off and five up, drifting round the target; close with her and she backs away
+        ringAngle += 0.01;
+        double d = Math.sqrt(distanceToSqr(t.getX(), getY(), t.getZ()));
+        Vec3 away = new Vec3(getX() - t.getX(), 0, getZ() - t.getZ()).normalize(), side = new Vec3(-away.z, 0, away.x);
+        Vec3 v = side.scale(0.12).add(away.scale(d < 10 ? 0.3 : d > 15 ? -0.3 : 0)).add(0, Mth.clamp((t.getY() + 5 - getY()) * 0.15, -0.3, 0.3), 0);
+        getNavigation().stop();
+        setDeltaMovement(v);
+        faceSlow(t, 10);
     }
 
     private LivingEntity near(double radius) {

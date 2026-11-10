@@ -1,0 +1,321 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.root_snare",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "snare",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "turn0",
+     "parent": "snare",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "root0",
+     "parent": "turn0",
+     "pivot": [
+      0,
+      0,
+      6.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        0,
+        5
+       ],
+       "size": [
+        3,
+        9,
+        3
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        8,
+        1
+       ],
+       "size": [
+        2,
+        2,
+        6
+       ],
+       "uv": [
+        14,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -0.5,
+        7,
+        -1
+       ],
+       "size": [
+        1,
+        2,
+        3
+       ],
+       "uv": [
+        32,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "turn1",
+     "parent": "snare",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "name": "root1",
+     "parent": "turn1",
+     "pivot": [
+      0,
+      0,
+      6.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        0,
+        5
+       ],
+       "size": [
+        3,
+        9,
+        3
+       ],
+       "uv": [
+        0,
+        14
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        8,
+        1
+       ],
+       "size": [
+        2,
+        2,
+        6
+       ],
+       "uv": [
+        14,
+        14
+       ]
+      },
+      {
+       "origin": [
+        -0.5,
+        7,
+        -1
+       ],
+       "size": [
+        1,
+        2,
+        3
+       ],
+       "uv": [
+        32,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "name": "turn2",
+     "parent": "snare",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      180,
+      0
+     ]
+    },
+    {
+     "name": "root2",
+     "parent": "turn2",
+     "pivot": [
+      0,
+      0,
+      6.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        0,
+        5
+       ],
+       "size": [
+        3,
+        9,
+        3
+       ],
+       "uv": [
+        0,
+        28
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        8,
+        1
+       ],
+       "size": [
+        2,
+        2,
+        6
+       ],
+       "uv": [
+        14,
+        28
+       ]
+      },
+      {
+       "origin": [
+        -0.5,
+        7,
+        -1
+       ],
+       "size": [
+        1,
+        2,
+        3
+       ],
+       "uv": [
+        32,
+        28
+       ]
+      }
+     ]
+    },
+    {
+     "name": "turn3",
+     "parent": "snare",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      270,
+      0
+     ]
+    },
+    {
+     "name": "root3",
+     "parent": "turn3",
+     "pivot": [
+      0,
+      0,
+      6.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        0,
+        5
+       ],
+       "size": [
+        3,
+        9,
+        3
+       ],
+       "uv": [
+        0,
+        42
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        8,
+        1
+       ],
+       "size": [
+        2,
+        2,
+        6
+       ],
+       "uv": [
+        14,
+        42
+       ]
+      },
+      {
+       "origin": [
+        -0.5,
+        7,
+        -1
+       ],
+       "size": [
+        1,
+        2,
+        3
+       ],
+       "uv": [
+        32,
+        42
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

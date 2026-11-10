@@ -1,0 +1,104 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.oxuwar_fist",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "fist",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "block",
+     "parent": "fist",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -9,
+        -18.5,
+        -9
+       ],
+       "size": [
+        18,
+        37,
+        18
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "jet",
+     "parent": "fist",
+     "pivot": [
+      0,
+      0,
+      18.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        -5,
+        18.5
+       ],
+       "size": [
+        10,
+        10,
+        14
+       ],
+       "uv": [
+        0,
+        60
+       ]
+      },
+      {
+       "origin": [
+        -3,
+        -3,
+        18.5
+       ],
+       "size": [
+        6,
+        6,
+        20
+       ],
+       "uv": [
+        50,
+        60
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

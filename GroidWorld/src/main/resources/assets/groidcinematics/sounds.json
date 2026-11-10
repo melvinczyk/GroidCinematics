@@ -6423,5 +6423,865 @@
   "slb.lothran.spinning_jump": {"sounds": ["groidcinematics:soulslike/lothran/jump/3"]},
   "slb.lothran.land": {"sounds": ["groidcinematics:soulslike/lothran/land/1", "groidcinematics:soulslike/lothran/land/2", "groidcinematics:soulslike/lothran/land/3"]},
   "slb.lothran.slam": {"sounds": ["groidcinematics:soulslike/lothran/slam/1", "groidcinematics:soulslike/lothran/slam/2", "groidcinematics:soulslike/lothran/slam/3", "groidcinematics:soulslike/lothran/slam/4"]},
-  "slb.lothran.swing": {"sounds": ["groidcinematics:soulslike/lothran/swing/1", "groidcinematics:soulslike/lothran/swing/2", "groidcinematics:soulslike/lothran/swing/3", "groidcinematics:soulslike/lothran/swing/4", "groidcinematics:soulslike/lothran/swing/5", "groidcinematics:soulslike/lothran/swing/6", "groidcinematics:soulslike/lothran/swing/7"]}
+  "slb.lothran.swing": {"sounds": ["groidcinematics:soulslike/lothran/swing/1", "groidcinematics:soulslike/lothran/swing/2", "groidcinematics:soulslike/lothran/swing/3", "groidcinematics:soulslike/lothran/swing/4", "groidcinematics:soulslike/lothran/swing/5", "groidcinematics:soulslike/lothran/swing/6", "groidcinematics:soulslike/lothran/swing/7"]},
+  "antarchy_basilisk_death": {
+    "subtitle": "subtitles.groidcinematics.antarchy_basilisk_death",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/basilisk/basilisk_death"
+      }
+    ]
+  },
+  "antarchy_basilisk_hiss": {
+    "subtitle": "subtitles.groidcinematics.antarchy_basilisk_hiss",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/basilisk/basilisk_hiss"
+      }
+    ]
+  },
+  "antarchy_basilisk_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_basilisk_hurt",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/basilisk/basilisk_hurt1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/basilisk/basilisk_hurt2"
+      }
+    ]
+  },
+  "antarchy_dimensional_tear_close": {
+    "subtitle": "subtitles.groidcinematics.antarchy_dimensional_tear_close",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/dimensional_tear/tear_close"
+      }
+    ]
+  },
+  "antarchy_dimensional_tear_creature_leaves": {
+    "subtitle": "subtitles.groidcinematics.antarchy_dimensional_tear_creature_leaves",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/dimensional_tear/tear_creature_leaves"
+      }
+    ]
+  },
+  "antarchy_dimensional_tear_open": {
+    "subtitle": "subtitles.groidcinematics.antarchy_dimensional_tear_open",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/dimensional_tear/tear_open"
+      }
+    ]
+  },
+  "antarchy_emperor_scorpion_ambient": {
+    "subtitle": "subtitles.groidcinematics.antarchy_emperor_scorpion_ambient",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/emperor_scorpion/emperor_scorpion_ambient1"
+      }
+    ]
+  },
+  "antarchy_emperor_scorpion_attack": {
+    "subtitle": "subtitles.groidcinematics.antarchy_emperor_scorpion_attack",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/emperor_scorpion/emperor_scorpion_attack1"
+      }
+    ]
+  },
+  "antarchy_emperor_scorpion_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_emperor_scorpion_hurt",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/emperor_scorpion/emperor_scorpion_hurt1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/emperor_scorpion/emperor_scorpion_hurt2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/emperor_scorpion/emperor_scorpion_hurt3"
+      }
+    ]
+  },
+  "antarchy_emperor_scorpion_roar": {
+    "subtitle": "subtitles.groidcinematics.antarchy_emperor_scorpion_roar",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/emperor_scorpion/emperor_scorpion_roar1"
+      }
+    ]
+  },
+  "antarchy_hercules_beetle_attack": {
+    "subtitle": "subtitles.groidcinematics.antarchy_hercules_beetle_attack",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/attack1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/attack2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/attack3"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/attack4"
+      }
+    ]
+  },
+  "antarchy_hercules_beetle_charge_start": {
+    "subtitle": "subtitles.groidcinematics.antarchy_hercules_beetle_charge_start",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/charge_start"
+      }
+    ]
+  },
+  "antarchy_hercules_beetle_cry": {
+    "subtitle": "subtitles.groidcinematics.antarchy_hercules_beetle_cry",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/cry1"
+      }
+    ]
+  },
+  "antarchy_hercules_beetle_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_hercules_beetle_hurt",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/hurt1"
+      }
+    ]
+  },
+  "antarchy_hercules_beetle_idle": {
+    "subtitle": "subtitles.groidcinematics.antarchy_hercules_beetle_idle",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/idle1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/idle2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/idle3"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/idle4"
+      }
+    ]
+  },
+  "antarchy_hercules_beetle_knocked_down": {
+    "subtitle": "subtitles.groidcinematics.antarchy_hercules_beetle_knocked_down",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/hercules_beetle/knocked_down1"
+      }
+    ]
+  },
+  "antarchy_king_beam_shoot": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_beam_shoot",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/laser_shoot"
+      }
+    ]
+  },
+  "antarchy_king_bite": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_bite",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/bite_1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/king/bite_2"
+      }
+    ]
+  },
+  "antarchy_king_death": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_death",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/death"
+      }
+    ]
+  },
+  "antarchy_king_decree": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_decree",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/decree"
+      }
+    ]
+  },
+  "antarchy_king_decree_cast": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_decree_cast",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/black_hole_shoot"
+      }
+    ]
+  },
+  "antarchy_king_fireball_shoot": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_fireball_shoot",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/fireball_shoot"
+      }
+    ]
+  },
+  "antarchy_king_fly_loop": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_fly_loop",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/fly_loop_1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/king/fly_loop_2"
+      }
+    ]
+  },
+  "antarchy_king_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_hurt",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/hurt_1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/king/hurt_2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/king/hurt_3"
+      }
+    ]
+  },
+  "antarchy_king_ice_spikes": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_ice_spikes",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/ice_spikes"
+      }
+    ]
+  },
+  "antarchy_king_idle": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_idle",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/idle_1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/king/idle_2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/king/idle_3"
+      }
+    ]
+  },
+  "antarchy_king_judgement": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_judgement",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/judgement"
+      }
+    ]
+  },
+  "antarchy_king_roar": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_roar",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/roar"
+      }
+    ]
+  },
+  "antarchy_king_stomp": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_stomp",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/stomp"
+      }
+    ]
+  },
+  "antarchy_king_success": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_success",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/success"
+      }
+    ]
+  },
+  "antarchy_king_wing_flap": {
+    "subtitle": "subtitles.groidcinematics.antarchy_king_wing_flap",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/king/wing_flap"
+      }
+    ]
+  },
+  "antarchy_kraken_attack": {
+    "subtitle": "subtitles.groidcinematics.antarchy_kraken_attack",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/kraken/kraken_attack1"
+      }
+    ]
+  },
+  "antarchy_kraken_death": {
+    "subtitle": "subtitles.groidcinematics.antarchy_kraken_death",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/kraken/kraken_death"
+      }
+    ]
+  },
+  "antarchy_kraken_flying_loop": {
+    "subtitle": "subtitles.groidcinematics.antarchy_kraken_flying_loop",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/kraken/kraken_flying_loop1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/kraken/kraken_flying_loop2"
+      }
+    ]
+  },
+  "antarchy_kraken_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_kraken_hurt",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/kraken/kraken_hurt1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/kraken/kraken_hurt2"
+      }
+    ]
+  },
+  "antarchy_kraken_roar": {
+    "subtitle": "subtitles.groidcinematics.antarchy_kraken_roar",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/kraken/kraken_roar"
+      }
+    ]
+  },
+  "antarchy_kraken_spin": {
+    "subtitle": "subtitles.groidcinematics.antarchy_kraken_spin",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/kraken/kraken_spin"
+      }
+    ]
+  },
+  "antarchy_kraken_summon": {
+    "subtitle": "subtitles.groidcinematics.antarchy_kraken_summon",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/kraken/kraken_spawn"
+      }
+    ]
+  },
+  "antarchy_manticore_bite": {
+    "subtitle": "subtitles.groidcinematics.antarchy_manticore_bite",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/bite1"
+      }
+    ]
+  },
+  "antarchy_manticore_fly": {
+    "subtitle": "subtitles.groidcinematics.antarchy_manticore_fly",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/fly1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/fly2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/fly3"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/fly4"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/fly5"
+      }
+    ]
+  },
+  "antarchy_manticore_idle": {
+    "subtitle": "subtitles.groidcinematics.antarchy_manticore_idle",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/idle1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/idle2"
+      }
+    ]
+  },
+  "antarchy_manticore_walk": {
+    "subtitle": "subtitles.groidcinematics.antarchy_manticore_walk",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/walk1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/walk2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/walk3"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/walk4"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/manticore/walk5"
+      }
+    ]
+  },
+  "antarchy_mantis_ambient": {
+    "subtitle": "subtitles.groidcinematics.antarchy_mantis_ambient",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_idle1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_idle2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_idle3"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_idle4"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_idle5"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_idle6"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_idle7"
+      }
+    ]
+  },
+  "antarchy_mantis_attack": {
+    "subtitle": "subtitles.groidcinematics.antarchy_mantis_attack",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_attack1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_attack2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_attack3"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_attack4"
+      }
+    ]
+  },
+  "antarchy_mantis_fly_loop": {
+    "subtitle": "subtitles.groidcinematics.antarchy_mantis_fly_loop",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_fly_loop"
+      }
+    ]
+  },
+  "antarchy_mantis_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_mantis_hurt",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_hurt1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_hurt2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/mantis/mantis_hurt3"
+      }
+    ]
+  },
+  "antarchy_missile_squid_ambient": {
+    "subtitle": "subtitles.groidcinematics.antarchy_missile_squid_ambient",
+    "sounds": []
+  },
+  "antarchy_missile_squid_attack": {
+    "subtitle": "subtitles.groidcinematics.antarchy_missile_squid_attack",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/missile_squid/missile_squid_attack1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/missile_squid/missile_squid_attack2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/missile_squid/missile_squid_attack3"
+      }
+    ]
+  },
+  "antarchy_missile_squid_death": {
+    "subtitle": "subtitles.groidcinematics.antarchy_missile_squid_death",
+    "sounds": []
+  },
+  "antarchy_missile_squid_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_missile_squid_hurt",
+    "sounds": []
+  },
+  "antarchy_nightmare_bite": {
+    "subtitle": "subtitles.groidcinematics.antarchy_nightmare_bite",
+    "sounds": [
+      {
+        "name": "minecraft:mob/phantom/bite1"
+      },
+      {
+        "name": "minecraft:mob/phantom/bite2"
+      }
+    ]
+  },
+  "antarchy_nightmare_death": {
+    "subtitle": "subtitles.groidcinematics.antarchy_nightmare_death",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/nightmare/nightmare_death"
+      }
+    ]
+  },
+  "antarchy_nightmare_flap": {
+    "subtitle": "subtitles.groidcinematics.antarchy_nightmare_flap",
+    "sounds": [
+      {
+        "name": "minecraft:mob/enderdragon/wings1"
+      },
+      {
+        "name": "minecraft:mob/enderdragon/wings2"
+      },
+      {
+        "name": "minecraft:mob/enderdragon/wings3"
+      },
+      {
+        "name": "minecraft:mob/enderdragon/wings4"
+      },
+      {
+        "name": "minecraft:mob/enderdragon/wings5"
+      },
+      {
+        "name": "minecraft:mob/enderdragon/wings6"
+      }
+    ]
+  },
+  "antarchy_nightmare_idle": {
+    "subtitle": "subtitles.groidcinematics.antarchy_nightmare_idle",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/nightmare/nightmare_idle1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/nightmare/nightmare_idle2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/nightmare/nightmare_idle3"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/nightmare/nightmare_idle4"
+      }
+    ]
+  },
+  "antarchy_nightmare_roar": {
+    "subtitle": "subtitles.groidcinematics.antarchy_nightmare_roar",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/nightmare/nightmare_roar1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/nightmare/nightmare_roar2"
+      }
+    ]
+  },
+  "antarchy_queen_beam_end": {
+    "subtitle": "subtitles.groidcinematics.antarchy_queen_beam_end",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/queen/queen_beam_end"
+      }
+    ]
+  },
+  "antarchy_queen_beam_loop": {
+    "subtitle": "subtitles.groidcinematics.antarchy_queen_beam_loop",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/queen/queen_beam_loop"
+      }
+    ]
+  },
+  "antarchy_queen_beam_shoot": {
+    "subtitle": "subtitles.groidcinematics.antarchy_queen_beam_shoot",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/queen/laser_shoot"
+      }
+    ]
+  },
+  "antarchy_queen_beam_start": {
+    "subtitle": "subtitles.groidcinematics.antarchy_queen_beam_start",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/queen/queen_beam_start"
+      }
+    ]
+  },
+  "antarchy_queen_bite": {
+    "subtitle": "subtitles.groidcinematics.antarchy_queen_bite",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/queen/bite_1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/queen/bite_2"
+      }
+    ]
+  },
+  "antarchy_queen_death": {
+    "subtitle": "subtitles.groidcinematics.antarchy_queen_death",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/queen/death"
+      }
+    ]
+  },
+  "antarchy_queen_fly_loop": {
+    "subtitle": "subtitles.groidcinematics.antarchy_queen_fly_loop",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/queen/fly_loop_1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/queen/fly_loop_2"
+      }
+    ]
+  },
+  "antarchy_queen_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_queen_hurt",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/queen/hurt_1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/queen/hurt_2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/queen/hurt_3"
+      }
+    ]
+  },
+  "antarchy_queen_idle": {
+    "subtitle": "subtitles.groidcinematics.antarchy_queen_idle",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/queen/idle_1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/queen/idle_2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/queen/idle_3"
+      }
+    ]
+  },
+  "antarchy_queen_roar": {
+    "subtitle": "subtitles.groidcinematics.antarchy_queen_roar",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/queen/roar"
+      }
+    ]
+  },
+  "antarchy_scorpion_ambient": {
+    "subtitle": "subtitles.groidcinematics.antarchy_scorpion_ambient",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/scorpion/scorpion_ambient1"
+      }
+    ]
+  },
+  "antarchy_scorpion_attack": {
+    "subtitle": "subtitles.groidcinematics.antarchy_scorpion_attack",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/scorpion/scorpion_attack1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/scorpion/scorpion_attack2"
+      }
+    ]
+  },
+  "antarchy_scorpion_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_scorpion_hurt",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/scorpion/scorpion_hurt1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/scorpion/scorpion_hurt2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/scorpion/scorpion_hurt3"
+      }
+    ]
+  },
+  "antarchy_spit_bug_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_spit_bug_hurt",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/spit_bug/hurt1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/spit_bug/hurt2"
+      }
+    ]
+  },
+  "antarchy_spit_bug_idle": {
+    "subtitle": "subtitles.groidcinematics.antarchy_spit_bug_idle",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/spit_bug/idle1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/spit_bug/idle2"
+      }
+    ]
+  },
+  "antarchy_spit_bug_spit": {
+    "subtitle": "subtitles.groidcinematics.antarchy_spit_bug_spit",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/spit_bug/spit1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/spit_bug/spit2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/spit_bug/spit3"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/spit_bug/spit4"
+      }
+    ]
+  },
+  "antarchy_springbug_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_springbug_hurt",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/springbug/hurt1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/springbug/hurt2"
+      }
+    ]
+  },
+  "antarchy_springbug_idle": {
+    "subtitle": "subtitles.groidcinematics.antarchy_springbug_idle",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/springbug/idle1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/springbug/idle2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/springbug/idle3"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/springbug/idle4"
+      }
+    ]
+  },
+  "antarchy_springbug_jump": {
+    "subtitle": "subtitles.groidcinematics.antarchy_springbug_jump",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/springbug/jump1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/springbug/jump2"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/springbug/jump3"
+      }
+    ]
+  },
+  "antarchy_stratoshark_bite": {
+    "subtitle": "subtitles.groidcinematics.antarchy_stratoshark_bite",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/stratoshark/stratoshark_bite"
+      }
+    ]
+  },
+  "antarchy_stratoshark_death": {
+    "subtitle": "subtitles.groidcinematics.antarchy_stratoshark_death",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/stratoshark/stratoshark_death"
+      }
+    ]
+  },
+  "antarchy_stratoshark_fly": {
+    "subtitle": "subtitles.groidcinematics.antarchy_stratoshark_fly",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/stratoshark/stratoshark_fly1"
+      }
+    ]
+  },
+  "antarchy_stratoshark_hurt": {
+    "subtitle": "subtitles.groidcinematics.antarchy_stratoshark_hurt",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/stratoshark/stratoshark_hurt"
+      }
+    ]
+  },
+  "antarchy_basilisk_bite": {
+    "subtitle": "subtitles.groidcinematics.antarchy_basilisk_bite",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/basilisk/basilisk_bite"
+      }
+    ]
+  },
+  "antarchy_basilisk_idle_loop": {
+    "subtitle": "subtitles.groidcinematics.antarchy_basilisk_idle_loop",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/basilisk/basilisk_idle_loop1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/basilisk/basilisk_idle_loop2"
+      }
+    ]
+  },
+  "antarchy_basilisk_slither_loop": {
+    "subtitle": "subtitles.groidcinematics.antarchy_basilisk_slither_loop",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/basilisk/basilisk_slither_loop1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/basilisk/basilisk_slither_loop2"
+      }
+    ]
+  },
+  "antarchy_kraken_flying_sideways_loop": {
+    "subtitle": "subtitles.groidcinematics.antarchy_kraken_flying_sideways_loop",
+    "sounds": [
+      {
+        "name": "groidcinematics:antarchy/mob/kraken/kraken_flying_sideways_loop1"
+      },
+      {
+        "name": "groidcinematics:antarchy/mob/kraken/kraken_flying_sideways_loop2"
+      }
+    ]
+  }
 }

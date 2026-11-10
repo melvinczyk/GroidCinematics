@@ -1,0 +1,95 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.geode",
+    "texture_width": 128,
+    "texture_height": 64,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "geode",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        -5,
+        -5
+       ],
+       "size": [
+        10,
+        10,
+        10
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -6,
+        -3,
+        -3
+       ],
+       "size": [
+        12,
+        6,
+        6
+       ],
+       "uv": [
+        0,
+        20
+       ]
+      },
+      {
+       "origin": [
+        -3,
+        -6,
+        -4
+       ],
+       "size": [
+        6,
+        12,
+        8
+       ],
+       "uv": [
+        0,
+        32
+       ]
+      },
+      {
+       "origin": [
+        -4,
+        -4,
+        -6
+       ],
+       "size": [
+        7,
+        7,
+        12
+       ],
+       "uv": [
+        64,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
