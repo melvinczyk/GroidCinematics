@@ -313,7 +313,7 @@ public final class SoulOfCinderEntity extends CinderBossEntity {
          case "soc/running_to_target":
             this.turnTowards(this.socTarget(), true);
             if (this.script.in("movement_active", 1, 1)) {
-               this.script.tpLocal(0.0D, 0.0D, 0.4875D);
+               this.script.tpLocal(0.0D, 0.0D, 0.4875D * CinderConfig.CHASE_SPEED);
             }
 
             this.rangeDeciders("soc");
@@ -435,7 +435,7 @@ public final class SoulOfCinderEntity extends CinderBossEntity {
    }
 
    private void comboMeterCheck() {
-      if (this.script.chance(0.25D)) {
+      if (this.script.chance(0.25D * CinderConfig.COMBO_CUT)) {
          this.script.set("combo_meter", 7);
       }
 
@@ -483,7 +483,7 @@ public final class SoulOfCinderEntity extends CinderBossEntity {
       this.script.rngArg("in", -1);
       this.script.rngArg("in1", 1);
       this.script.rngRange();
-      this.script.set("recovery_meter", this.script.rngOut());
+      this.script.set("recovery_meter", this.script.rngOut() + CinderConfig.RECOVERY_SKIP);
       this.script.sound("slb.soc.armor", "hostile", 50.0D, 0.0D, 3.0F, 1.0F);
       this.script.sound("slb.soc.breathing", "hostile", 50.0D, 0.0D, 3.0F, 1.0F);
       this.retarget(75.0D);

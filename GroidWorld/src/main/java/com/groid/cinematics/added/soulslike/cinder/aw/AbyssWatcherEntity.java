@@ -208,7 +208,7 @@ public final class AbyssWatcherEntity extends CinderBossEntity {
          case 1:
             this.turnTowards(this.script.target(), true);
             if (this.script.in("movement_active", 1, 1)) {
-               this.script.tpLocal(0.0D, 0.0D, 0.28125D);
+               this.script.tpLocal(0.0D, 0.0D, 0.28125D * CinderConfig.CHASE_SPEED);
             }
 
             this.rangeDeciders();
@@ -528,11 +528,11 @@ public final class AbyssWatcherEntity extends CinderBossEntity {
    }
 
    private void comboMeterCheck() {
-      if (this.script.in("boss_phase", 1, 1) && this.script.chance(0.33D)) {
+      if (this.script.in("boss_phase", 1, 1) && this.script.chance(0.33D * CinderConfig.COMBO_CUT)) {
          this.script.set("combo_meter", 7);
       }
 
-      if (this.script.in("boss_phase", 2, 2) && this.script.chance(0.33D)) {
+      if (this.script.in("boss_phase", 2, 2) && this.script.chance(0.33D * CinderConfig.COMBO_CUT)) {
          this.script.set("combo_meter", 9);
       }
 
@@ -581,7 +581,7 @@ public final class AbyssWatcherEntity extends CinderBossEntity {
       this.script.rngArg("in", phaseOne ? -2 : -1);
       this.script.rngArg("in1", phaseOne ? 0 : 1);
       this.script.rngRange();
-      this.script.set("recovery_meter", this.script.rngOut());
+      this.script.set("recovery_meter", this.script.rngOut() + CinderConfig.RECOVERY_SKIP);
       this.script.sound("slb.aw.armor", "hostile", 50.0D, 0.0D, 3.0F, 0.75F);
       this.script.sound("slb.aw.breathing", "hostile", 50.0D, 0.0D, 3.0F, 0.75F);
       boolean fightsWatcher = !this.watchersNear(50.0D, (w) -> FightScores.get(w, this.targetKey()) >= 1 && FightScores.get(w, "in_boss_fight") == 6 && (double)w.distanceTo(this) >= 0.1D).isEmpty();

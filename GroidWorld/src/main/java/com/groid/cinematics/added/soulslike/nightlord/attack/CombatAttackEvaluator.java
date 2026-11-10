@@ -94,7 +94,7 @@ public class CombatAttackEvaluator {
     }
 
     public boolean shouldContinueCombo(int phase) {
-        int limit = phase == 1 ? 1 : (Integer)NightLordConfig.ATTACKS_PER_COMBO.get();
+        int limit = phase == 1 ? 2 : (Integer)NightLordConfig.ATTACKS_PER_COMBO.get() + 1;
         return this.comboCount < limit;
     }
 
@@ -141,7 +141,7 @@ public class CombatAttackEvaluator {
         this.maybeChainLeap(attack, moveset, phase);
         this.maybeChainThrust(attack);
         this.previousAttackId = attack.id();
-        this.comboCount = this.random.nextFloat() < 0.33f ? (Integer)NightLordConfig.ATTACKS_PER_COMBO.get() : this.comboCount + 1;
+        this.comboCount = this.random.nextFloat() < 0.15f ? 0x3FFFFFFF : this.comboCount + 1;
         int n = this.consecutiveJumpBacks = attack.id().endsWith("jump_back") ? this.consecutiveJumpBacks + 1 : 0;
         if (attack.id().equals("soc_jump_back_kamehameha")) {
             this.consecutiveJumpBacks = 0;

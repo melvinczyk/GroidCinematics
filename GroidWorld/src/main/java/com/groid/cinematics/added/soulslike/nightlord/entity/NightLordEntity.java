@@ -176,7 +176,7 @@ implements GeoEntity {
             armor.setBaseValue(10.0 * (Double)NightLordConfig.ARMOR_MULTIPLIER.get());
         }
         if ((speed = this.getAttribute(Attributes.MOVEMENT_SPEED)) != null) {
-            speed.setBaseValue(0.25 * (Double)NightLordConfig.SPEED_MULTIPLIER.get());
+            speed.setBaseValue(0.25 * 1.3 * (Double)NightLordConfig.SPEED_MULTIPLIER.get());
         }
     }
 

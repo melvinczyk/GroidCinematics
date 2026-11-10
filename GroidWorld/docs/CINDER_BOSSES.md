@@ -26,3 +26,10 @@ empty element, so their jigsaw blocks place nothing.
 
 ## Re-porting
 `tools/port_cinder_assets.py <extracted jar>` and `tools/port_cinder_structures.py <extracted jar>`; the code is decompiled with ForgeFlower and run through `tools/srg_to_mojmap.py`.
+
+## Groid tuning (0.191.0): faster, more aggressive
+On top of the config, so existing config files get it too.
+- Cinder bosses (`CinderConfig.EXTRA_COMBO`, `CHASE_SPEED`, `COMBO_CUT`, `RECOVERY_SKIP`): one more attack per combo, combos cut short at 45 % of
+  the original chance, chase steps x1.25 (Lothric's spin too), recovery walk-back one cycle (two in the Watchers' first phase) instead of up to three.
+- Melkor and the Nightlord (1.0.4): move speed x1.3, attack cooldowns x0.7, combo cut 33 % -> 15 %, one more attack per combo (the Nightlord
+  chains two in phase 1), shorter recovery (Melkor one cycle; Nightlord 0.6 s, breather 1.5 s and at most every 25 s).

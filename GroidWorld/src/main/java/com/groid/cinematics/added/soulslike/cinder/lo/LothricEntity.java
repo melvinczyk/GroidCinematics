@@ -230,7 +230,7 @@ public final class LothricEntity extends CinderBossEntity {
          this.spinningChangeDirection();
       }
 
-      double step = this.script.in("boss_phase", 3, 3) ? 1.1D : 0.9D;
+      double step = (this.script.in("boss_phase", 3, 3) ? 1.1D : 0.9D) * CinderConfig.CHASE_SPEED;
       this.script.tpLocal(0.0D, 0.0D, step);
    }
 

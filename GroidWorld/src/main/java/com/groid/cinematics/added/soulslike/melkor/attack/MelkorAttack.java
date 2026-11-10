@@ -85,7 +85,7 @@ public final class MelkorAttack {
     }
 
     public double cooldownSeconds() {
-        return this.cooldownSeconds;
+        return this.cooldownSeconds * 0.7;
     }
 
     public List<DamageWindow> damageWindows() {

@@ -542,11 +542,11 @@ public final class TimeEraserEntity extends CinderBossEntity {
          case "te/soc/running_to_target":
             this.turnTowards(this.teTarget(), true);
             if (this.script.in("boss_phase", 2, 2) && this.script.in("movement_active", 1, 1)) {
-               this.script.tpLocal(0.0D, 0.0D, 0.651D);
+               this.script.tpLocal(0.0D, 0.0D, 0.651D * CinderConfig.CHASE_SPEED);
             }
 
             if (this.script.in("boss_phase", 1, 1) && this.script.in("movement_active", 1, 1)) {
-               this.script.tpLocal(0.0D, 0.0D, 0.15D);
+               this.script.tpLocal(0.0D, 0.0D, 0.15D * CinderConfig.CHASE_SPEED);
             }
             break;
          case "te/soc/spinning_wheel":
@@ -654,7 +654,7 @@ public final class TimeEraserEntity extends CinderBossEntity {
    }
 
    private void comboMeterCheck() {
-      if (this.script.chance(0.33D)) {
+      if (this.script.chance(0.33D * CinderConfig.COMBO_CUT)) {
          this.script.set("combo_meter", 5);
       }
 
@@ -704,7 +704,7 @@ public final class TimeEraserEntity extends CinderBossEntity {
       this.script.rngArg("in", -1);
       this.script.rngArg("in1", 1);
       this.script.rngRange();
-      this.script.set("recovery_meter", this.script.rngOut());
+      this.script.set("recovery_meter", this.script.rngOut() + CinderConfig.RECOVERY_SKIP);
       this.script.sound("slb.soc.armor", "hostile", 50.0D, 0.0D, 3.0F, 0.75F);
       this.script.sound("slb.soc.breathing", "hostile", 50.0D, 0.0D, 3.0F, 0.75F);
       this.retarget(75.0D);

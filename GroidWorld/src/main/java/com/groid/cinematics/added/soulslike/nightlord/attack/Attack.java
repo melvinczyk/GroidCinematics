@@ -150,7 +150,7 @@ public final class Attack {
     }
 
     public double cooldownSeconds() {
-        return AttackTuning.get(this.id, "cooldown", this.cooldownSeconds);
+        return AttackTuning.get(this.id, "cooldown", this.cooldownSeconds * 0.7);
     }
 
     public double lastEventTime() {

@@ -5,6 +5,12 @@ import net.minecraftforge.common.ForgeConfigSpec;
 
 public final class CinderConfig {
    public static final double BASE_ARMOR = 20.0D;
+   /** Groid tuning (on top of the config): one more attack per combo, a chase this much faster, fewer combos cut short. */
+   public static final int EXTRA_COMBO = 1;
+   public static final double CHASE_SPEED = 1.25D;
+   public static final double COMBO_CUT = 0.45D;
+   /** Recovery loops: the meter starts this much higher, so a breather is one walk-back cycle (two in the Watchers' first phase), not up to three. */
+   public static final int RECOVERY_SKIP = 2;
    public static ForgeConfigSpec.DoubleValue FIRELINK_DAMAGE;
    public static ForgeConfigSpec.DoubleValue FIRELINK_ORB_DAMAGE;
    public static ForgeConfigSpec.DoubleValue FIRELINK_BEAM_DAMAGE;
@@ -145,7 +151,7 @@ public final class CinderConfig {
       }
 
       public int combo() {
-         return this.combo != null && CinderConfig.SPEC_LOADED.getAsBoolean() ? this.combo.get() : this.defaultCombo;
+         return (this.combo != null && CinderConfig.SPEC_LOADED.getAsBoolean() ? this.combo.get() : this.defaultCombo) + CinderConfig.EXTRA_COMBO;
       }
 
       public double defaultDamage() {
