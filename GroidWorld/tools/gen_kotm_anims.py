@@ -61,9 +61,9 @@ ROLES = {
 
 # which new animations each mob gets (name: template(args)); lengths in seconds, tied to the attack's busy time in Java
 PLAN = {
-    'kc/gumpzilla': ['k_grab', 'k_throw', 'walk', 'run', 'k_slam', 'k_swipe', 'k_breath:4.2', 'k_stomp', 'k_leap', 'k_cast:3.0', 'k_spin'],
+    'kc/gumpzilla': ['walk', 'run', 'k_breath:4.2', 'k_tail_l', 'k_tail_r', 'k_tongue', 'k_stagger'],   # docs/KOTM_OVERHAUL.md: only its own poses
     'kc/vissiyah': ['k_brace:3.2', 'k_rise:3.0', 'walk', 'run', 'k_slam', 'k_swipe', 'k_breath:4.6', 'k_stomp', 'k_leap', 'k_cast:3.5', 'k_spin'],
-    'grug/grugantuar': ['k_grab', 'k_brace:3.2', 'k_rails:4.0', 'k_mortar:2.4', 'k_throw', 'walk', 'run', 'k_slam', 'k_swipe', 'k_breath:3.2', 'k_stomp', 'k_leap', 'k_cast:2.5', 'k_lunge'],
+    'grug/grugantuar': ['k_rails:4.0', 'k_mortar:2.4', 'walk', 'run', 'k_piston', 'k_vent', 'k_siege', 'k_siege_fire'],   # docs/KOTM_OVERHAUL.md: only its own poses
     'kc/oxuwar': ['k_spin', 'k_grab', 'k_brace:3.2', 'k_throw', 'walk', 'run', 'k_slam', 'k_swipe', 'k_breath:3.0', 'k_stomp', 'k_leap', 'k_lunge'],
     'kc/kinghog': ['k_grab', 'k_beat', 'k_throw', 'walk', 'run', 'k_slam', 'k_swipe', 'k_stomp', 'k_leap', 'k_cast:2.5', 'k_lunge'],
     'sharp/thedragan': ['k_brace:3.2', 'k_rise:2.6', 'walk', 'run', 'k_slam', 'k_swipe', 'k_breath:3.0', 'k_leap', 'k_cast:2.5', 'k_spin', 'k_lunge'],
@@ -205,7 +205,11 @@ class A:
     """An animation built from functions of time per bone channel, sampled at 20 Hz."""
 
     def __init__(self, length, loop=False):
-        self.length, self.loop, self.ch = length, loop, {}
+        self.length, self.loop, self.ch, self.sc = length, loop, {}, {}
+
+    def scl(self, bone, fn):
+        """A scale channel [x, y, z] (1 is rest), written as plain keys at 20 Hz."""
+        self.sc[bone] = fn
 
     def f(self, bone, chan, fn):
         if bone is None:
@@ -235,6 +239,9 @@ class A:
             b = bake(C(fn), self.length, chan, self.loop)
             if b:
                 bones.setdefault(bone, {})[chan] = b
+        for bone, fn in self.sc.items():
+            n = int(round(self.length * 20))
+            bones.setdefault(bone, {})['scale'] = {('%.2f' % (i / 20)): [round(v, 3) for v in fn(i / 20)] for i in range(n + 1)}
         out = {'animation_length': self.length, 'bones': bones}
         if self.loop:
             out['loop'] = True
@@ -532,6 +539,134 @@ def k_mortar(r, L=2.4):
     return a
 
 
+def k_piston(r, L=1.6):
+    """Grugantuar's piston fist: the right shoulder is drawn back (0-0.45), the arm snaps level and the forearm drives out on its rod to 6 blocks
+    (0.55-0.65; the hit is at 0.65), holds, and is hauled back in (1.0-1.5). `right_piston` is the rod, hidden inside the forearm at rest."""
+    a = A(L)
+    wind = [(0, 0), (0.42, 1), (0.52, 1), (0.62, 0)]
+    level = [(0, 0), (0.5, 0), (0.6, 1), (1.05, 1), (1.5, 0)]
+    ext = [(0, 0), (0.54, 0), (0.65, 1), (1.0, 1), (1.45, 0)]
+    jolt = lambda t: math.sin((t - 0.65) * 60) * math.exp(-(t - 0.65) * 9) if t >= 0.65 else 0.0
+    a.rot('right_arm', lambda t: R(30 * env(t, wind) - 90 * env(t, level), 0, 6 * env(t, wind)))
+    a.pos('right_middle_arm', lambda t: R(0, -96 * env(t, ext), 0))
+    a.scl('right_piston', lambda t: [1, 1 + 6.2 * env(t, ext), 1])
+    a.rot('right_hand', lambda t: R(-8 * env(t, wind), 0, 0))
+    a.rot('upper_body', lambda t: R(-6 * env(t, wind) + 12 * env(t, level) + 2 * jolt(t), 22 * env(t, wind) - 26 * env(t, level), 0))
+    a.pos('upper_body', lambda t: R(0, -3 * env(t, level), 3 * env(t, wind) - 8 * env(t, level) + 2 * jolt(t)))
+    a.rot('left_arm', lambda t: R(-28 * env(t, wind) + 22 * env(t, level), 0, -10 * env(t, level)))
+    a.rot('left_middle_arm', lambda t: R(-35 * env(t, wind), 0, 0))
+    a.rot('head', lambda t: R(-6 * env(t, level), 22 * env(t, level) - 14 * env(t, wind), 0))
+    a.rot('right_leg', lambda t: R(18 * env(t, level) - 8 * env(t, wind), 0, 0))
+    a.rot('left_leg', lambda t: R(-22 * env(t, level) + 6 * env(t, wind), 0, 0))
+    return a
+
+
+def _kneel(a, k, deep):
+    """Grugantuar down on a braced stride: one leg forward, one back, the hips dropped to match, the fists toward the ground."""
+    a.rot('left_leg', lambda t: R(-32 * deep * k(t), 0, -4 * k(t)))
+    a.rot('right_leg', lambda t: R(30 * deep * k(t), 0, 4 * k(t)))
+    a.pos('root', lambda t: R(0, -5.5 * deep * k(t), 0))
+    a.rot('right_arm', lambda t: R(-22 * k(t), 0, 14 * k(t)))
+    a.rot('left_arm', lambda t: R(-22 * k(t), 0, -14 * k(t)))
+    a.rot('right_middle_arm', lambda t: R(-24 * k(t), 0, 0))
+    a.rot('left_middle_arm', lambda t: R(-24 * k(t), 0, 0))
+
+
+def k_vent(r, L=4.0):
+    """Grugantuar overheated: it drops onto a stride and hangs its head (0-0.5), the rails fall open backward with their lids thrown wide and shake as
+    the steam goes (0.5 to L-0.7), then it hauls itself up."""
+    a = A(L)
+    k = lambda t: env(t, [(0, 0), (0.5, 1), (L - 0.7, 1), (L, 0)])
+    hiss = lambda t: math.sin(t * 47) * 1.4 * env(t, [(0, 0), (0.5, 0), (0.7, 1), (L - 0.9, 1), (L - 0.7, 0)])
+    heave = lambda t: math.sin(t * 3.4) * 2.0 * k(t)
+    _kneel(a, k, 1.25)
+    a.rot('upper_body', lambda t: R(36 * k(t) + heave(t) + hiss(t) * 0.3, 0, 0))
+    a.pos('upper_body', lambda t: R(0, -6 * k(t), -4 * k(t)))
+    a.rot('head', lambda t: R(30 * k(t) + heave(t), 0, 5 * math.sin(t * 2.1) * k(t)))
+    for arm, s in (('right_arm', 1), ('left_arm', -1)):        # the arms hang off the slumped chest, fists toward the ground, swaying
+        a.rot(arm, lambda t, s=s: R(-30 * k(t) + heave(t) * 1.5, 0, s * 16 * k(t)))
+    for rail, top, bot, sgn in (('right_rail', 'right_top_lid', 'right_bottom_lid', 1), ('left_rail', 'left_top_lid', 'left_bottom_lid', -1)):
+        a.rot(rail, lambda t, s=sgn: R(-30 * k(t) + hiss(t), 0, -s * 32 * k(t) + s * hiss(t) * 0.6))
+        a.rot(top, lambda t, s=sgn: R(0, 0, s * 80 * k(t)))
+        a.rot(bot, lambda t, s=sgn: R(0, 0, -s * 80 * k(t)))
+    return a
+
+
+def k_siege(r, L=2.0, fire=False):
+    """Grugantuar deployed: braced on a stride with its rails laid over its head at the mortar's angle, lids open; breathing as a loop, bucking with each
+    shell as `k_siege_fire` (the pose is held from the first frame: it is only played out of the loop)."""
+    a = A(L, loop=not fire)
+    k = lambda t: 1.0
+    buck = (lambda t: max(0.0, math.sin(t * 22)) * 4 * env(t, [(0, 0), (0.5, 0), (0.55, 1), (L - 0.5, 1), (L - 0.4, 0)])) if fire else (lambda t: 0.0)
+    br = lambda t: math.sin(t * math.pi * 2 / L) if not fire else 0.0
+    _kneel(a, k, 0.8)
+    a.rot('upper_body', lambda t: R(6 + br(t) + buck(t) * 0.5, 0, 0))
+    a.pos('upper_body', lambda t: R(0, -2 - buck(t) * 0.4, 0))
+    a.rot('head', lambda t: R(-4 - br(t), 0, 0))
+    for rail, top, sgn in (('right_rail', 'right_top_lid', 1), ('left_rail', 'left_top_lid', -1)):
+        a.rot(rail, lambda t, s=sgn: R(30 - buck(t) + br(t) * 0.6, 0, s * 10))
+        a.rot(top, lambda t, s=sgn: R(0, 0, s * 60))
+    return a
+
+
+def k_tail(r, L=1.5, side=1):
+    """Grumpzilla's tail brought round one flank (side 1: its right): the hips wind the other way (0-0.4), then the four joints whip round in turn, root
+    first and tip last (0.4-0.75; the hit is at 0.6), and it settles. The chest and head counter-turn so it keeps its eyes ahead."""
+    a = A(L)
+    wind = [(0, 0), (0.38, 1), (0.5, 0)]
+    for i, bone in enumerate(['tail', 'tail2', 'tail3', 'tail4']):
+        d = i * 0.05
+        whip = [(0, 0), (0.4 + d, 0), (0.62 + d, 1), (0.85 + d, 0.9), (L, 0)]
+        a.rot(bone, lambda t, w=whip, i=i: R(-3 * env(t, w), side * (-14 * env(t, wind) + (30 + 6 * i) * env(t, w)), 0))
+    hips = [(0, 0), (0.4, 0), (0.62, 1), (0.9, 0.8), (L, 0)]
+    a.rot('body', lambda t: R(0, side * (-12 * env(t, wind) + 34 * env(t, hips)), 0))
+    a.rot('upper_body', lambda t: R(4 * env(t, hips), -side * 22 * env(t, hips), 0))
+    a.rot('neck', lambda t: R(0, -side * 10 * env(t, hips), 0))
+    a.rot('left_leg', lambda t: R(side * 10 * env(t, hips), 0, 0))
+    a.rot('right_leg', lambda t: R(-side * 10 * env(t, hips), 0, 0))
+    a.rot('left_arm', lambda t: R(-20 * env(t, hips), 0, -18 * env(t, hips)))
+    a.rot('right_arm', lambda t: R(-20 * env(t, hips), 0, 18 * env(t, hips)))
+    return a
+
+
+def k_tongue(r, L=1.8):
+    """Grumpzilla's tongue lash: the head drops and the jaw falls open (0-0.45), the tongue shoots out to six times its length (0.5-0.65), holds a beat,
+    is reeled back in (0.8-1.3) and the jaws snap shut on what it brought (1.4)."""
+    a = A(L)
+    gape = [(0, 0), (0.42, 1), (1.32, 1), (1.4, -0.15), (1.55, 0), (L, 0)]
+    out = [(0, 0), (0.5, 0), (0.65, 1), (0.8, 1), (1.3, 0)]
+    low = [(0, 0), (0.45, 1), (1.3, 1), (L, 0)]
+    a.rot('lower_jaw', lambda t: R(38 * env(t, gape), 0, 0))
+    a.rot('upper_jaw', lambda t: R(-10 * env(t, gape), 0, 0))
+    a.scl('tounge', lambda t: [1, 1, 1 + 5.5 * env(t, out)])
+    a.rot('tounge', lambda t: R(-38 * env(t, gape) + math.sin(t * 40) * 2 * env(t, out), math.sin(t * 31) * 3 * env(t, out), 0))     # the jaw's drop taken back out: it flies level with the head
+    a.rot('neck', lambda t: R(12 * env(t, low), 0, 0))
+    a.rot('head', lambda t: R(6 * env(t, low) - 14 * (1 if 1.38 < t < 1.5 else 0), 0, 0))
+    a.rot('upper_body', lambda t: R(10 * env(t, low), 0, 0))
+    a.rot('left_arm', lambda t: R(18 * env(t, low), 0, -10 * env(t, low)))
+    a.rot('right_arm', lambda t: R(18 * env(t, low), 0, 10 * env(t, low)))
+    for i, bone in enumerate(['tail', 'tail2', 'tail3', 'tail4']):
+        a.rot(bone, lambda t: R(-5 * env(t, low), 0, 0))
+    return a
+
+
+def k_stagger(r, L=3.0):
+    """Grumpzilla's breath broken in its throat: the head is thrown back and aside (0-0.3), it reels on its feet with its jaw hanging (to L-0.6), recovers."""
+    a = A(L)
+    k = lambda t: env(t, [(0, 0), (0.25, 1), (L - 0.6, 1), (L, 0)])
+    sway = lambda t: math.sin(t * 4.2) * k(t)
+    a.rot('neck', lambda t: R(-30 * k(t) + 6 * sway(t), 18 * sway(t), 0))
+    a.rot('head', lambda t: R(-12 * k(t), 0, 14 * sway(t)))
+    a.rot('lower_jaw', lambda t: R(26 * k(t), 0, 0))
+    a.rot('upper_body', lambda t: R(-12 * k(t) + 4 * sway(t), 0, 6 * sway(t)))
+    a.rot('body', lambda t: R(0, 0, 4 * sway(t)))
+    a.rot('left_arm', lambda t: R(-10 * k(t), 0, -30 * k(t) + 8 * sway(t)))
+    a.rot('right_arm', lambda t: R(-10 * k(t), 0, 30 * k(t) + 8 * sway(t)))
+    for i, bone in enumerate(['tail', 'tail2', 'tail3', 'tail4']):
+        a.rot(bone, lambda t, i=i: R(4 * k(t), 10 * math.sin(t * 4.2 - i * 0.6) * k(t), 0))
+    return a
+
+
 def k_beat(r, L=2.2):
     """Chest beats: the arms come in by turns on the chest four times (0.35, 0.75, 1.15, 1.55), the head thrown back."""
     a = A(L)
@@ -628,7 +763,7 @@ def k_brace(r, L=3.2):
     return a
 
 
-TEMPLATES = {'k_grab': k_grab, 'k_brace': k_brace, 'k_rails': k_rails, 'k_mortar': k_mortar, 'k_beat': k_beat, 'k_throw': k_throw, 'k_rise': k_rise, 'k_slam': k_slam, 'k_swipe': k_swipe, 'k_breath': k_breath, 'k_stomp': k_stomp, 'k_leap': k_leap, 'k_cast': k_cast, 'k_spin': k_spin,
+TEMPLATES = {'k_tail_r': lambda r, L=1.5: k_tail(r, L, 1), 'k_tail_l': lambda r, L=1.5: k_tail(r, L, -1), 'k_tongue': k_tongue, 'k_stagger': k_stagger, 'k_piston': k_piston, 'k_vent': k_vent, 'k_siege': k_siege, 'k_siege_fire': lambda r, L=2.4: k_siege(r, L, fire=True), 'k_grab': k_grab, 'k_brace': k_brace, 'k_rails': k_rails, 'k_mortar': k_mortar, 'k_beat': k_beat, 'k_throw': k_throw, 'k_rise': k_rise, 'k_slam': k_slam, 'k_swipe': k_swipe, 'k_breath': k_breath, 'k_stomp': k_stomp, 'k_leap': k_leap, 'k_cast': k_cast, 'k_spin': k_spin,
              'k_lunge': k_lunge, 'k_dive': k_dive}
 
 

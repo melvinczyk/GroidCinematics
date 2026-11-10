@@ -79,62 +79,184 @@ public class GrumpzillaEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): a claw crescent, a spinning tail sweep, a two-armed slam and a stomp up close; the atomic breath
-     * (an Alex's Caves Tremorzilla beam in its sculk blue), a line of sculk-black spikes, lobbed echo orbs and a crushing leap at range; once below half
-     * health, a mushroom-cloud blast called down on the target. Animations: tools/gen_kotm_anims.py (k_*).
+     * GROID: the thing that hears you (docs/KOTM_OVERHAUL.md). Its own blows in front; its tail for whoever is at its flank or behind, on that side; its
+     * tongue for whoever stands off, reeled into the bite; the atomic breath, whose charge can be broken; a blackout roar. It listens the whole time
+     * ({@link #listen}): running and jumping near it draw a sonic boom to the sound. Enraged, the original's echo beam and breath together.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: the atomic breath swept a full circle, a sculk fissure, slams marching on the target, a grab and a body slam.
-        a.add(Attack.ranged("atomic_sweep", 0, 40, 4, 260, 84, t -> { play("k_breath", 84); spinBeam(4.2, 7.6, 16, 84, 1.4F, 40, 56, 5.5F); }));
-        a.add(Attack.ranged("sculk_fissure", 6, 40, 5, 140, 34, t -> move("k_stomp", 30, 6, () -> fissure(t, 32, 12, 26, net.minecraft.world.level.block.Blocks.SCULK.defaultBlockState()))));
-        a.add(Attack.ranged("marching_quake", 8, 44, 4, 170, 50, t -> { play("k_stomp", 30); march(t, 5, 5.5, 6, 4, 30); }));
-        a.add(Attack.melee("grab_crush", 7, 3, 160, 46, t -> { play("k_grab", 44); grab(t, 6, 8, 30, 36); }));
-        // signature: the sculk. Tendrils of sculk erupt in a line, a sonic roar sends walls of force, sculk pools spread darkness and withering.
-        a.add(Attack.ranged("sculk_tendrils", 6, 44, 6, 120, 32, t -> move("k_stomp", 30, 13, () -> spikeLineOf(t, 12, 2.8, 2, 7, 26, net.minecraft.world.level.block.Blocks.SCULK.defaultBlockState()))));
-        a.add(Attack.ranged("sonic_roar", 4, 40, 5, 170, 60, t -> {
-            faceNow(t);
-            play("roar", 60);
-            root(40);
-            sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM, 6F, 0.6F);
-            walls(t, 3, 8, 12, 1.1F, 26);
-            after(4, () -> { for (LivingEntity v : KotmFx.around(level(), this, position(), 30)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 100, 0)); });
-        }));
-        a.add(Attack.ranged("sculk_pools", 8, 56, 4, 180, 50, t -> { play("k_cast", 50); for (int i = 0; i < 4; i++) after(10 + i * 9, () -> { var o = KotmFx.orb(this, ahead(3, 9, 0), Vec3.ZERO, 1.2F, dmg(14), 3.5F, palette()); lobOrb(o, t, 8); o.pool(2); }); }));
-        a.add(Attack.ranged("boulder_hurl", 8, 44, 3, 150, 38, t -> { faceNow(t); play("k_throw", 38); boulderAt(t, 22, 9, 2.0F, 36, 6, net.minecraft.world.level.block.Blocks.DEEPSLATE.defaultBlockState()); }));
-        a.add(Attack.melee("claw", 9, 5, 40, 24, t -> move("k_swipe", 24, 9, () -> slashAt(t, 4.5, 11, 20, 26))));
-        a.add(Attack.melee("tail_sweep", 8, 4, 90, 26, t -> {
-            play("k_spin", 26);
-            after(6, () -> spinFor(14));
-            after(8, () -> KotmFx.wave(this, position(), 11, 1.0, 2.4, dmg(28), palette()));
-        }));
-        a.add(Attack.melee("slam", 12, 5, 70, 36, t -> {
-            faceNow(t);
-            play("k_slam", 36);
-            slamAt(ahead(6.5, 0, 0), 15, 5.5, 36, 16);
-        }));
-        a.add(Attack.melee("stomp", 14, 3, 110, 30, t -> move("k_stomp", 30, 14, () -> {
-            KotmFx.blast(this, ahead(2, 0, 2), 6, dmg(30), false, palette());
-            KotmFx.wave(this, position(), 22, 1.1, 3.0, dmg(22), palette());
-            KotmFx.shake(server(), position(), 40, 1.6F, 20);
-        })));
-        a.add(Attack.ranged("atomic_breath", 6, 56, 6, 220, 84, t -> {
-            play("k_breath", 84);
-            beamAt(4.2, 7.6, 16, 84, 1.6F, 64, 70, 1.5F);
-            sound(GrumpzillaReg.ROAR.get(), 4F, 0.8F);
-        }));
-        a.add(Attack.ranged("spike_line", 6, 40, 5, 120, 32, t -> move("k_stomp", 30, 13, () -> spikeLine(t, 10, 3.0, 2, 6.5F, 24))));
-        a.add(Attack.ranged("echo_orbs", 10, 60, 4, 160, 60, t -> {
-            play("k_cast", 60);
-            for (int i = 0; i < 3; i++) after(12 + i * 12, () -> lob(t, ahead(3, 9, 0), 3, 9, 1.3F, 20, 4.5F));
-        }));
-        a.add(Attack.ranged("crushing_leap", 16, 44, 4, 200, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 7, 44))));
-        a.add(Attack.ranged("roar", 0, 64, 1, 360, 40, t -> roar()));
-        a.add(Attack.ranged("cataclysm", 0, 70, 7, 420, 62, t -> {
-            play("k_cast", 60);
-            sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_CHARGE, 5F, 0.5F);
-            after(24, () -> nukeAt(t, ahead(2, 13, 0), 13, 60));
-        }).rage());
+        a.add(Attack.melee("smash", 8, 4, 40, 20, t -> { faceNow(t); smash(); bite(t, 10, 30, 7.5); }).when(this::ahead).then("crush"));
+        a.add(Attack.melee("crush", 8, 3, 60, 25, t -> { faceNow(t); crush(); bite(t, 12, 36, 7.5); }).when(this::ahead).then("shove"));
+        a.add(Attack.melee("shove", 8, 3, 70, 25, t -> { faceNow(t); shove(); }).when(this::ahead));
+        a.add(Attack.melee("tail_right", 17, 12, 50, 30, t -> tail(1)).when(t -> bearing(t) > 65));
+        a.add(Attack.melee("tail_left", 17, 12, 50, 30, t -> tail(-1)).when(t -> bearing(t) < -65));
+        a.add(Attack.ranged("tongue_lash", 7, 19, 7, 110, 36, this::tongue).when(this::ahead));
+        a.add(Attack.ranged("atomic_breath", 6, 60, 6, 200, 98, this::breathAttack));
+        a.add(Attack.ranged("blackout", 0, 48, 3, 420, 60, t -> blackout()).when(t -> blackout <= 0));
+        a.add(Attack.ranged("echo_breath", 0, 64, 6, 380, 120, t -> { faceNow(t); atomic(); }).rage());
+    }
+
+    private int noise, deaf, blackout, charging, staggered;
+    private float chargeHurt;
+    private com.groid.cinematics.added.kotm.fx.KotmBeamEntity breathBeam;
+
+    private boolean ahead(LivingEntity t) {
+        return Math.abs(bearing(t)) < 70;
+    }
+
+    @Override
+    protected boolean brainFree() {
+        return staggered <= 0;
+    }
+
+    /** The blow of one of its own swings (the originals were poses over the melee goal): whoever is before its chest {@code at} ticks in. */
+    private void bite(LivingEntity t, int at, float damage, double reach) {
+        after(at, () -> {
+            for (LivingEntity v : KotmFx.around(level(), this, ahead(5.5, 2, 0), reach)) if (KotmFx.hit(this, v, dmg(damage), false)) KotmFx.fling(v, position(), 1.0, 0.35);
+        });
+    }
+
+    /**
+     * The tail brought round one flank (k_tail_l / k_tail_r: it lands at 12 ticks). It is 16 blocks of tail: everything on that side of it out to 17, from
+     * its flank round to behind, is struck and thrown the way the tail travels; the ground it rakes is thrown up.
+     */
+    private void tail(int side) {
+        play(side > 0 ? "k_tail_r" : "k_tail_l", 30);
+        root(24);
+        sound(GrumpzillaReg.HIT.get(), 2F, 0.4F);
+        after(12, () -> {
+            Vec3 fwd = Vec3.directionFromRotation(0, yBodyRot);
+            for (LivingEntity v : foes(18)) {
+                float b = bearing(v) * side;
+                if (b < 40 || v.getY() - getY() > 5) continue;
+                if (!KotmFx.hit(this, v, dmg(34), true)) continue;
+                fling(v, fwd.x * 2.2, 0.9, fwd.z * 2.2);        // the tip is coming forward when it meets them
+            }
+            for (int i = 0; i < 9; i++) {
+                double ang = Math.toRadians(yBodyRot + side * (100 + i * 8)), r = 6 + i * 1.2;
+                Vec3 at = position().add(-Math.sin(ang) * r, 0, Math.cos(ang) * r);
+                KotmFx.debris(server(), at.add(0, 0.6, 0), KotmFx.ground(level(), at), new Vec3(fwd.x * 0.4, 0.5 + random.nextDouble() * 0.3, fwd.z * 0.4));
+            }
+            KotmFx.shake(server(), position(), 34, 1.0F, 10);
+            sound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 5F, 0.4F);
+        });
+    }
+
+    /**
+     * The tongue (k_tongue: out by 13 ticks, reeling from 16 to 26, the jaws shut at 28). It goes down the line to where the target stood when the mouth
+     * opened: step off that line and it misses. Caught, the target is drawn in under the jaws and bitten.
+     */
+    private void tongue(LivingEntity t) {
+        faceNow(t);
+        play("k_tongue", 36);
+        root(34);
+        Vec3 mark = t.position();
+        KotmFx.lane(this, position(), getYRot(), Math.min(21, distanceTo(t) + 3), 2.2, 11, palette());
+        sound(net.minecraft.sounds.SoundEvents.FROG_TONGUE, 6F, 0.4F);
+        after(12, () -> {
+            if (!t.isAlive() || t.position().distanceToSqr(mark) > 3.5 * 3.5 || distanceTo(t) > 23) return;
+            sound(net.minecraft.sounds.SoundEvents.SLIME_ATTACK, 4F, 0.5F);
+            KotmFx.hit(this, t, dmg(10), true);
+            Vec3 from = t.position();
+            for (int i = 0; i <= 12; i++) {
+                int k = i;
+                after(3 + i, () -> {
+                    if (!t.isAlive()) return;
+                    Vec3 to = ahead(6, 0.4, 0), at = from.add(to.subtract(from).scale(k / 12.0)).add(0, Math.sin(k / 12.0 * Math.PI) * 2.5, 0);
+                    if (t instanceof net.minecraft.server.level.ServerPlayer sp) sp.connection.teleport(at.x, at.y, at.z, sp.getYRot(), sp.getXRot());
+                    else t.setPos(at);
+                    t.setDeltaMovement(Vec3.ZERO);
+                    t.fallDistance = 0;
+                });
+            }
+            after(17, () -> {
+                if (!t.isAlive() || distanceTo(t) > 11) return;
+                KotmFx.hit(this, t, dmg(40), true);
+                KotmFx.fling(t, position(), 1.6, 0.6);
+                sound(net.minecraft.sounds.SoundEvents.EVOKER_FANGS_ATTACK, 5F, 0.4F);
+                server().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + 1, t.getZ(), 30, 0.6, 0.6, 0.6, 0.3);
+            });
+        });
+    }
+
+    /**
+     * The atomic breath, with a way in: for the second and a half it charges, 45 damage dealt to it breaks the breath in its throat and it reels for
+     * three seconds (k_stagger), hurt half again.
+     */
+    private void breathAttack(LivingEntity t) {
+        faceNow(t);
+        play("k_breath", 98);
+        root(98);
+        charging = 30;
+        chargeHurt = 0;
+        sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_CHARGE, 6F, 0.5F);
+        breathBeam = KotmFx.beam(this, 4.2, 7.6, 30, 98, 1.6F, 64, dmg(70), 1.7F, palette());
+        after(30, () -> { if (staggered <= 0) sound(GrumpzillaReg.ROAR.get(), 4F, 0.8F); });
+    }
+
+    private void stagger() {
+        charging = 0;
+        staggered = 60;
+        if (breathBeam != null) breathBeam.discard();
+        breathBeam = null;
+        play("k_stagger", 60);
+        root(60);
+        sound(GrumpzillaReg.HURT.get(), 4F, 0.5F);
+        sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 3F, 1.4F);
+        Vec3 m = ahead(4.2, 8, 0);
+        server().sendParticles(ParticleTypes.SCULK_SOUL, m.x, m.y, m.z, 60, 1.2, 1.2, 1.2, 0.2);
+        server().sendParticles(ParticleTypes.EXPLOSION, m.x, m.y, m.z, 4, 0.8, 0.8, 0.8, 0);
+    }
+
+    /** The light goes out for all within 40 for 12 seconds, and for that long it hears twice as well. */
+    private void blackout() {
+        play("roar", 60);
+        root(40);
+        blackout = 240;
+        sound(net.minecraft.sounds.SoundEvents.WARDEN_ROAR, 6F, 0.5F);
+        for (LivingEntity v : KotmFx.around(level(), this, position(), 40)) v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 240, 0, false, false));
+    }
+
+    /**
+     * It listens. A target within 40 that sprints, jumps or lands a blow makes noise; sneaking and standing let it fade. Enough of it (a second and a half
+     * of running; half that in the blackout) and it turns its head to the sound: a sonic boom to where the noise was, through walls, a second later.
+     */
+    private void listen(LivingEntity t) {
+        if (blackout > 0) blackout--;
+        if (charging > 0) charging--;
+        if (staggered > 0) staggered--;
+        if (deaf > 0) { deaf--; return; }
+        if (t == null || !t.isAlive() || distanceTo(t) > 40) { noise = 0; return; }
+        boolean loud = !t.isShiftKeyDown() && (t.isSprinting() || (!t.onGround() && t.getDeltaMovement().y > 0.1) || t.swinging);
+        noise = loud ? noise + 1 : Math.max(0, noise - 2);
+        if (noise < (blackout > 0 ? 15 : 30) || isActing() || staggered > 0) return;
+        noise = 0;
+        deaf = 90;
+        Vec3 heard = t.getBoundingBox().getCenter();
+        sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_CHARGE, 6F, 1.0F);
+        lookAt(t, 180, 90);
+        level().playSound(null, heard.x, heard.y, heard.z, net.minecraft.sounds.SoundEvents.SCULK_CLICKING, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.6F);
+        KotmFx.ring(this, new Vec3(heard.x, KotmFx.groundY(level(), heard.x, heard.y, heard.z), heard.z), 3.5, 20, palette());
+        after(20, () -> {
+            Vec3 from = ahead(4.2, 8, 0), d = heard.subtract(from);
+            int n = (int) Math.ceil(d.length() / 1.5);
+            for (int i = 1; i <= n; i++) {
+                Vec3 at = from.add(d.scale(i / (double) n));
+                server().sendParticles(ParticleTypes.SONIC_BOOM, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+            }
+            sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM, 6F, 0.8F);
+            for (LivingEntity v : KotmFx.around(level(), this, heard, 3.5)) {
+                if (!KotmFx.hit(this, v, dmg(30), true)) continue;
+                KotmFx.fling(v, from, 1.8, 0.6);
+            }
+        });
+    }
+
+    @Override
+    public boolean hurt(DamageSource s, float amount) {
+        boolean r = super.hurt(s, staggered > 0 ? amount * 1.5F : amount);
+        if (r && !level().isClientSide && charging > 0 && (chargeHurt += amount) >= 45) stagger();
+        return r;
     }
 
     @Override
@@ -236,6 +358,7 @@ public class GrumpzillaEntity extends KotmBeast {
     @Override
     protected void combatTick(LivingEntity target) {
         passives();
+        listen(target);
         tickSprint(target);
         tickBeam();
     }

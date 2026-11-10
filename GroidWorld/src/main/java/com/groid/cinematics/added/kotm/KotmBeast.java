@@ -78,7 +78,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     private boolean actionPlaying;
     private final List<Attack> attacks = new ArrayList<>();
     private final Map<String, Integer> readyAt = new java.util.HashMap<>();
-    private int nextAttackAt = 40;
+    private int nextAttackAt = 20;
     private boolean enraged;
     private static final java.util.UUID ENRAGE_SPEED = java.util.UUID.fromString("6c1f2b7e-6a0e-4c8f-9f63-1a7a2d0c4e11");
 
@@ -133,17 +133,28 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
      * {@code weight}, not again for {@code cooldown} ticks, holding the brain for {@code busy} ticks. {@code ranged} ones are favoured when the target
      * cannot be reached (up a tower, over water, behind walls); {@code enraged} ones only come once it is below half health.
      */
-    public record Attack(String name, double min, double max, int weight, int cooldown, int busy, boolean ranged, boolean enraged, Consumer<LivingEntity> run) {
+    public record Attack(String name, double min, double max, int weight, int cooldown, int busy, boolean ranged, boolean enraged, Consumer<LivingEntity> run,
+                         java.util.function.Predicate<LivingEntity> when, String then) {
         public static Attack melee(String name, double max, int weight, int cooldown, int busy, Consumer<LivingEntity> run) {
-            return new Attack(name, 0, max, weight, cooldown, busy, false, false, run);
+            return new Attack(name, 0, max, weight, cooldown, busy, false, false, run, null, null);
         }
 
         public static Attack ranged(String name, double min, double max, int weight, int cooldown, int busy, Consumer<LivingEntity> run) {
-            return new Attack(name, min, max, weight, cooldown, busy, true, false, run);
+            return new Attack(name, min, max, weight, cooldown, busy, true, false, run, null, null);
         }
 
         public Attack rage() {
-            return new Attack(name, min, max, weight, cooldown, busy, ranged, true, run);
+            return new Attack(name, min, max, weight, cooldown, busy, ranged, true, run, when, then);
+        }
+
+        /** Only picked while this holds for the target (it is behind, at the flank, in the air; the beast is in some state of its own). */
+        public Attack when(java.util.function.Predicate<LivingEntity> p) {
+            return new Attack(name, min, max, weight, cooldown, busy, ranged, enraged, run, p, then);
+        }
+
+        /** A combo: when this ends, the attack of that name follows at once if the target is still in its reach (its cooldown does not count). */
+        public Attack then(String next) {
+            return new Attack(name, min, max, weight, cooldown, busy, ranged, enraged, run, when, next);
         }
     }
 
@@ -151,7 +162,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     protected void registerAttacks(List<Attack> attacks) {}
 
     /** Ticks of breath between two attacks (shorter once enraged). */
-    protected int attackGap() { return 22; }
+    protected int attackGap() { return 10; }
 
     /** What it does on falling below half health, once (a roar by default). */
     protected void onEnrage() {
@@ -176,7 +187,26 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     /** A multiplier for its blows: up a fifth once enraged. */
     public float dmg(float base) { return base * (enraged ? 1.2F : 1F); }
 
+    private String lastPick, chained;
+
+    /** False while a state of the beast's own holds the brain (a vent, a stun): no attack is picked. */
+    protected boolean brainFree() { return true; }
+
+    /** The target's bearing off the way the body faces, in degrees: 0 ahead, 180 behind, positive to its right. */
+    public float bearing(LivingEntity t) {
+        float want = (float) (Mth.atan2(t.getZ() - getZ(), t.getX() - getX()) * Mth.RAD_TO_DEG) - 90F;
+        return Mth.wrapDegrees(want - yBodyRot);
+    }
+
+    private double reachTo(LivingEntity t) {
+        return Math.max(0, distanceTo(t) - getBbWidth() * 0.5 - t.getBbWidth() * 0.5);
+    }
+
+    /** Dev (the kotmall autoshot): no beast picks a move of its own, so a forced one is filmed alone. */
+    public static volatile boolean brainOff;
+
     private void brainTick(LivingEntity t) {
+        if (brainOff) return;
         if (!enraged && getHealth() < getMaxHealth() * 0.5F) {
             enraged = true;
             var speed = getAttribute(Attributes.MOVEMENT_SPEED);
@@ -186,8 +216,18 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
             nextAttackAt = age + 40;
             return;
         }
-        if (attacks.isEmpty() || t == null || !t.isAlive() || isActing() || age < nextAttackAt) return;
-        double d = Math.max(0, distanceTo(t) - getBbWidth() * 0.5 - t.getBbWidth() * 0.5);
+        if (attacks.isEmpty() || t == null || !t.isAlive() || isActing() || !brainFree()) return;
+        if (chained != null) {
+            String c = chained;
+            chained = null;
+            for (Attack a : attacks)
+                if (a.name().equals(c) && reachTo(t) <= a.max() * 1.4) {
+                    fire(a, t);
+                    return;
+                }
+        }
+        if (age < nextAttackAt) return;
+        double d = reachTo(t);
         boolean stuck = t.getY() - getY() > 5 || (getNavigation().isDone() && d > meleeRange() + 2) || (t.isInWater() && !isInWater());
         int total = 0;
         List<Attack> ok = new ArrayList<>();
@@ -195,8 +235,13 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
             if (a.enraged() && !enraged) continue;
             if (d < a.min() || d > a.max()) continue;
             if (readyAt.getOrDefault(a.name(), 0) > age) continue;
+            if (a.when() != null && !a.when().test(t)) continue;
             ok.add(a);
             total += a.weight() * (stuck && a.ranged() ? 4 : 1);
+        }
+        if (ok.size() > 1 && ok.removeIf(a -> a.name().equals(lastPick))) {   // never the same move twice running while another is ready
+            total = 0;
+            for (Attack a : ok) total += a.weight() * (stuck && a.ranged() ? 4 : 1);
         }
         if (ok.isEmpty()) return;
         int roll = random.nextInt(total);
@@ -208,12 +253,21 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
                 break;
             }
         }
+        fire(pick, t);
+    }
+
+    private void fire(Attack pick, LivingEntity t) {
         lookAt(t, 180, 90);
+        lastPick = pick.name();
+        chained = pick.then();
         pick.run().accept(t);
         readyAt.put(pick.name(), age + (int) (pick.cooldown() * (enraged ? 0.7F : 1F)));
-        nextAttackAt = age + pick.busy() + (int) (attackGap() * (enraged ? 0.55F : 1F));
+        nextAttackAt = age + pick.busy() + (chained != null ? 2 : (int) (attackGap() * (enraged ? 0.55F : 1F)));
         actingUntil = Math.max(actingUntil, age + pick.busy());
     }
+
+    /** The beast's own clock (ticks alive, server side): what {@link #after} counts in. */
+    public int age() { return age; }
 
     /** About how far its plain blows reach (from its edge). */
     protected double meleeRange() { return Math.max(3, getBbWidth() * 0.7); }
@@ -244,6 +298,14 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         double flight = Mth.clamp(d.horizontalDistance() / 1.1, 14, 40), g = 0.05;
         o.setDeltaMovement(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight);
         o.falling(g);
+    }
+
+    /** Faces a point at once. */
+    public void faceNow(double x, double z) {
+        float yaw = (float) (Mth.atan2(z - getZ(), x - getX()) * Mth.RAD_TO_DEG) - 90F;
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
     }
 
     /** Faces the target at once (a move begins facing it). */

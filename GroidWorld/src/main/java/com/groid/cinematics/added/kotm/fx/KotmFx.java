@@ -42,6 +42,7 @@ public final class KotmFx {
     public static final RegistryObject<EntityType<KotmVortexEntity>> VORTEX = KotmRegistry.projectile("fx_vortex", KotmVortexEntity::new, 2.0F, 4.0F);
     public static final RegistryObject<EntityType<KotmArcEntity>> ARC = KotmRegistry.projectile("fx_arc", KotmArcEntity::new, 0.5F, 0.5F);
     public static final RegistryObject<EntityType<KotmShieldEntity>> SHIELD = KotmRegistry.projectile("fx_shield", KotmShieldEntity::new, 1.0F, 1.0F);
+    public static final RegistryObject<EntityType<KotmPropEntity>> PROP = KotmRegistry.projectile("fx_prop", KotmPropEntity::new, 0.6F, 0.6F);
     public static final RegistryObject<EntityType<KotmPortalEntity>> PORTAL = KotmRegistry.projectile("fx_portal", KotmPortalEntity::new, 1.0F, 1.0F);
 
     /** What the kit does on a client's screen (set by the client's init; nothing on a server). */
@@ -325,5 +326,15 @@ public final class KotmFx {
         g.owner(by).palette(blue ? FxPalette.BLUE : FxPalette.PINK).life(ticks);
         by.level().addFreshEntity(g);
         return g;
+    }
+
+    /** A modelled prop ({@link KotmPropEntity}) of {@code model} at {@code at}, {@code scale} times its size, living {@code ticks}: its attack gives it motion and behaviour. */
+    public static KotmPropEntity prop(LivingEntity by, String model, Vec3 at, float scale, int ticks) {
+        KotmPropEntity e = new KotmPropEntity(PROP.get(), by.level());
+        e.setPos(at);
+        e.owner(by).life(ticks);
+        e.set(model, scale);
+        by.level().addFreshEntity(e);
+        return e;
     }
 }

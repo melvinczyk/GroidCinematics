@@ -38,6 +38,8 @@ def paths(model):
     anim = os.path.join(RES, 'animations', 'kotm', sub, os.environ.get('ANIM', name) + '.animation.json')
     tname = os.environ.get('TEX') or TEXNAME.get(model, name)
     tex = os.path.join(RES, 'textures', 'kotm', sub, 'entities', tname + '.png')
+    if sub == 'prop':        # the attack props (tools/gen_kotm_props.py) keep their texture beside nothing else
+        tex = os.path.join(RES, 'textures', 'kotm', 'prop', tname + '.png')
     return geo, anim, tex
 
 

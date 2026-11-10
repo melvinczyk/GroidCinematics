@@ -1,4 +1,4 @@
-731	
+733	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -1295,7 +1295,7 @@
 1	.YellTime
 1	.ZillaYell
 1	.additions_slot
-4	.animation.json
+5	.animation.json
 1	.applies_to
 1	.base_slot
 2	.bin
@@ -1306,7 +1306,7 @@
 1	.form.
 1	.fourth
 1	.fsh
-5	.geo.json
+6	.geo.json
 2	.groid_whisper
 2	.idle
 1	.ingredients
@@ -1318,7 +1318,7 @@
 1	.part
 4	.passive
 1	.pdb
-154	.png
+155	.png
 1	.primary
 1	.rise
 2	.sub
@@ -7195,7 +7195,7 @@
 3	_front.png
 1	_g
 1	_glow
-1	_glow.png
+2	_glow.png
 1	_green
 1	_happy
 3	_helmet
@@ -7698,6 +7698,7 @@
 1	animations/helvar_cine.json
 1	animations/infinitygolem/infinitygolem.animation.json
 1	animations/kotm/
+1	animations/kotm/prop/
 1	animations/m3h/arzurosremaster.animation.json
 1	animations/m3h/bariothremaster.animation.json
 1	animations/m3h/basariosremaster.animation.json
@@ -7734,6 +7735,7 @@
 1	annihilation_laser_charge
 5	annihilation_pursuer
 1	annihilation_team
+1	annihilator
 1	announce
 1	annoyed
 2	annoying
@@ -8026,7 +8028,6 @@
 1	atm
 1	atomic
 2	atomic_breath
-1	atomic_sweep
 1	atomic_sweep,sculk_fissure,marching_quake,grab_crush
 61	attack
 1	attack 
@@ -8038,16 +8039,16 @@
 1	attack.vert
 16	attack2
 12	attack3
-8	attack4
-9	attack5
+9	attack4
+10	attack5
 10	attack6
 9	attack7
 6	attackDamage
 1	attackDamageMultiplier
 1	attackTick
-8	attack_1
+9	attack_1
 5	attack_2
-4	attack_3
+6	attack_3
 3	attack_4
 15	attack_controller
 2	attack_damage
@@ -8418,7 +8419,7 @@
 1	be silent
 1	beacon
 1	bead
-16	beam
+15	beam
 1	beam (TremorAttacks)
 4	beamEnd
 1	beamSearchBeamSize
@@ -8574,7 +8575,9 @@
 1	black_hole
 1	black_star_cascade
 3	black_sun_collapse
+1	blackout
 1	blackstone
+1	blackstone_pillar
 7	blade
 3	blade_draw
 1	blade_storm
@@ -8774,7 +8777,6 @@
 1	both hurt
 1	both_sides
 3	bottle
-3	boulder_hurl
 1	boulderroll
 2	bounce
 2	bounties
@@ -8892,7 +8894,7 @@
 2	built
 1	builtin/missing
 1	bulb
-1	bull_rush
+2	bull_rush
 1	bull_rush,grab_throw,magma_fissure,marching_fists
 1	bulldrogioth
 3	bulldrome
@@ -9075,7 +9077,7 @@
 1	cast_light
 4	caster
 2	cat
-28	cataclysm
+27	cataclysm
 1	cataclysm:
 2	cataclysm:abyss_blast_only_charge
 3	cataclysm:ancient_remnant
@@ -9199,7 +9201,6 @@
 2	chargeHit
 3	chargeLeft
 6	charge_end
-1	charge_lunge
 4	charge_start
 1	chargebiped
 1	charged
@@ -9246,7 +9247,7 @@
 1	chesed
 2	chess
 40	chest
-1	chest_beat
+2	chest_beat
 1	chest_r1
 3	chestplate
 4	chests
@@ -9401,7 +9402,7 @@
 2	clash_detonation
 4	class_
 2	classes
-2	claw
+1	claw
 3	clawattack
 1	clawdian
 1	clay_ball
@@ -9660,7 +9661,7 @@
 1	crit_effect
 1	critter
 1	crop_king
-1	cross
+3	cross
 4	crossEnd
 4	crossFx
 2	crossStart
@@ -9673,8 +9674,7 @@
 1	crownwheel_pursuit
 1	cruel
 1	crumble
-6	crush
-1	crushing_leap
+8	crush
 2	crying
 2	crystal
 3	crystalBarrageActive
@@ -10479,8 +10479,10 @@
 1	drumRange
 19	drummer
 2	dry
-1	dud
+2	dud
+1	dud_punt
 5	dude
+1	duds
 2	due
 2	dum
 4	dumb
@@ -10549,8 +10551,8 @@
 2	echoChargesFed
 3	echo_blast
 3	echo_blast_intercept
+1	echo_breath
 1	echo_mace_throw
-1	echo_orbs
 2	echo_spin
 4	echo_star
 1	echo_star_blast
@@ -10747,7 +10749,6 @@
 1	enemie
 2	enemies
 2	enemy
-1	energy_shield
 15	enforcer
 2	enforcer_
 1	enforcer_barrage
@@ -10906,7 +10907,6 @@
 2	erm
 1	erupt
 8	eruption
-1	eruption_line
 1	es
 1	escalation, so the tiers below still advance.
 2	escort
@@ -11110,7 +11110,6 @@
 1	eye_7_up_left.png
 1	eye_8_status.png
 1	eye_9_covered.png
-1	eye_beam
 1	eye_test
 2	eyeacts
 1	eyeacts_1.png
@@ -11312,7 +11311,6 @@
 1	fireballHealthThreshold
 1	fireballIntervalTicks
 1	fireballSpeed
-1	fireball_barrage
 3	firefly
 1	fires all three gravity beams
 1	fires the blue gravity beam (grab and throw)
@@ -11370,7 +11368,7 @@
 1	flowers
 1	fluid
 4	flurry
-25	fly
+27	fly
 2	flyIntoWall
 4	flying
 3	flying_to_hover
@@ -11550,6 +11548,7 @@
 1	fx_orb
 1	fx_pillar
 1	fx_portal
+1	fx_prop
 1	fx_shield
 1	fx_sigil
 1	fx_slash
@@ -11674,6 +11673,7 @@
 1	geo/fx/helvar_sword.geo.json
 1	geo/infinitygolem/infinitygolem.geo.json
 1	geo/kotm/
+1	geo/kotm/prop/
 1	geo/m3h/arzurosremaster.geo.json
 1	geo/m3h/bariothremaster.geo.json
 1	geo/m3h/basariosremaster.geo.json
@@ -11912,10 +11912,10 @@
 1	grab them
 1	grab these
 1	grab those
-1	grab_crush
+1	grab_beat
 1	grab_dunk
-2	grab_slam
-2	grab_throw
+1	grab_slam
+1	grab_throw
 1	grabbin
 2	grabbing
 1	grabs
@@ -12296,7 +12296,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-301	groidcinematics
+302	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -12518,7 +12518,6 @@
 9	ground_idle
 3	ground_left_wing_break
 3	ground_orb
-2	ground_pound
 3	ground_right_wing_break
 7	ground_stagger
 6	ground_tail_cut
@@ -13026,7 +13025,6 @@
 2	homingDelay
 2	homingPrismActive
 3	homingTick
-1	homing_missiles
 1	homing_orbs
 2	homing_stingers
 2	homing_timer
@@ -13464,7 +13462,7 @@
 1	infernal
 4	infernal_dragon
 1	infernal_overlord
-6	inferno
+5	inferno
 1	inferno_sweep
 4	infinity
 1	infinity_golem
@@ -13686,6 +13684,7 @@
 1	its source file is gone: 
 1	its too dark
 1	it|that|this|him|her|them|those|these|that thing|this thing|that guy|this guy|that one|this one|the boss|that boss|this boss|that mob|this mob|he|she|they
+1	jab
 2	jackass
 336	jaw
 1	jaw_swipe
@@ -13736,21 +13735,29 @@
 11	k
 2	k:
 2	k_beat
-11	k_brace
-18	k_breath
-43	k_cast
+10	k_brace
+16	k_breath
+34	k_cast
 8	k_dive
-6	k_grab
-10	k_leap
-18	k_lunge
-2	k_mortar
+4	k_grab
+7	k_leap
+15	k_lunge
+1	k_mortar
+1	k_piston
 1	k_rails
 12	k_rise
-9	k_slam
-8	k_spin
-23	k_stomp
-12	k_swipe
-3	k_throw
+1	k_siege
+1	k_siege_fire
+6	k_slam
+7	k_spin
+1	k_stagger
+14	k_stomp
+10	k_swipe
+1	k_tail_l
+1	k_tail_r
+1	k_throw
+1	k_tongue
+1	k_vent
 6	kaiju_walking
 12	kaizo
 1	kaizo.music
@@ -14057,7 +14064,7 @@
 1	lattice
 6	laugh_roar
 1	laughroar
-7	launch
+8	launch
 12	lava
 1	lava_eater
 1	lava_spit
@@ -14067,7 +14074,7 @@
 3	lean
 2	lean_in
 2	lean_out
-30	leap
+29	leap
 1	learning 
 1	learning phrases: 
 2	leather
@@ -14430,7 +14437,7 @@
 1	looking
 1	looks
 9	loom
-10	loop
+11	loop
 1	loop the loop
 2	loops
 10	loot
@@ -14676,9 +14683,6 @@
 1	magispeller
 1	magmaHurt
 1	magma_block
-1	magma_eruption
-1	magma_fissure
-1	magma_fists
 1	magma_surge
 2	magma_wave
 1	magnetic
@@ -14755,8 +14759,7 @@
 1	mar
 2	marc
 3	march
-1	marching_fists
-2	marching_quake
+1	marching_quake
 13	mark
 1	mark her
 1	mark here
@@ -15255,7 +15258,6 @@
 1	misses
 1	missile_swarm
 1	missile_swarm,drill_spin,grab_throw,sonic_boom
-1	missile_volley
 1	missing
 9	mknight
 2	mm
@@ -15312,6 +15314,7 @@
 2	morerelics
 2	morning
 2	moron
+1	mortar_shell
 1	moss
 1	moss_block
 1	mossiness
@@ -15754,7 +15757,7 @@
 1	nobody likes me
 2	nobody likes you
 1	nocine
-18	none
+20	none
 1	none loaded
 1	nonesuch
 1	noo
@@ -16040,10 +16043,11 @@
 1	over here
 1	over its mod's own attack, times this. 1 = that rule, 0.5 = half, 2 = double. A share of the victim's health is never changed.
 1	overgrown_colossus
+2	overhand
 1	overlapped segment deal damage, multiplying melee damage by the number
 1	overlay
-1	overload
 1	override
+1	overrun
 2	overworld
 1	overworld/earth
 1	overworld/royalty
@@ -16315,6 +16319,7 @@
 2	pillar (DagonAttacks)
 2	pillar ring
 4	pillar_latch
+1	pillar_toss
 6	pillars
 1	pin
 1	pin this
@@ -16334,7 +16339,7 @@
 1	pioneer
 1	pipe down
 1	piss off
-1	piston_lunge
+2	piston_fist
 1	pit
 4	pitch
 1	pitch_span
@@ -16560,7 +16565,7 @@
 1	pulse_
 1	pumpkin_pie
 1	pumpkin_seeds
-7	punch
+6	punch
 1	punch combo
 2	punch_hard_hit
 1	punch_single
@@ -16637,7 +16642,6 @@
 2	raid
 1	raid raiders pillager pillagers
 1	raiders
-1	rail_cannon
 1	rail_lasers
 1	rail_mortar
 7	rain
@@ -16663,7 +16667,7 @@
 1	rakothtailmodel
 5	rally
 1	rambling
-1	rampage
+2	rampage
 1	rancor_storm
 1	random
 2	random_phase
@@ -16704,7 +16708,6 @@
 4	reactions
 1	reactivate
 1	reactiveSkyIntensity
-1	reactor_burst
 4	read
 1	read-back did not match what was written; the file was left alone
 1	ready
@@ -16729,6 +16732,7 @@
 1	realm_warden_fight
 2	reap
 4	rear
+1	rear_smash
 1	rearing_stomp
 5	rebirth
 1	reborn
@@ -17093,7 +17097,7 @@
 1	rk_kaizo_ultra_%02d.png
 1	rk_lookb_%02d.png
 2	rn
-84	roar
+82	roar
 1	roar wave (TremorBoss)
 1	roarCooldown
 1	roar_beam
@@ -17191,7 +17195,7 @@
 2	rock_throw
 5	rocket
 1	rocket_fists
-2	rocket_leap
+1	rocket_leap
 1	rockets
 2	rod1
 2	rod2
@@ -17395,9 +17399,6 @@
 1	scripted_death
 2	scrollBlacklist
 2	scroll_binder
-1	sculk_fissure
-1	sculk_pools
-1	sculk_tendrils
 1	scum
 17	scylla
 1	scylla_death
@@ -17584,7 +17585,6 @@
 1	shit
 1	shitty
 7	shock
-1	shock_stomp
 1	shocked
 7	shockwave
 1	shockwave_ring_particle
@@ -17610,7 +17610,7 @@
 23	shoulderright
 1	shouldnt
 1	shout
-4	shove
+6	shove
 1	shove off
 3	shovel
 5	show
@@ -17649,6 +17649,7 @@
 1	shy_guy.trigger
 1	sick
 2	side
+1	siege
 2	sig
 1	sigil
 2	silence
@@ -17680,7 +17681,7 @@
 1	sir
 1	sirok_sandworm
 1	sista
-4	sit
+5	sit
 2	sites
 1	sits down / gets up
 5	six
@@ -17736,7 +17737,7 @@
 7	sky_lance
 1	skyblasts
 1	skyfall
-22	slam
+21	slam
 1	slam_charge
 15	slash
 5	slashTimer
@@ -17877,7 +17878,7 @@
 7	small
 1	small_aoe
 1	small_end_islands
-16	smash
+18	smash
 1	smash,crush,shove,roar,atomic,sprint
 1	smash,uppercut,push,sweep,launch,drive,jump,block,beam
 2	smashAt
@@ -17977,7 +17978,6 @@
 1	sonicBoomCooldown
 1	sonicBoomFired
 2	sonic_boom
-1	sonic_roar
 1	sonicboom
 2	sord
 1	sore
@@ -18094,7 +18094,6 @@
 1	spider_eye
 5	spike
 1	spike_field
-1	spike_line
 1	spike_rows
 19	spin
 1	spinAttackCooldown
@@ -18236,7 +18235,7 @@
 4	sting
 2	stinger_rain
 2	stock me up
-33	stomp
+32	stomp
 1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
@@ -18479,7 +18478,7 @@
 2	swap_none
 1	swap_ok
 1	swarm
-15	sweep
+16	sweep
 1	sweep up
 1	sweep,slam,skyblasts,beam,quake
 1	sweeping
@@ -18592,9 +18591,11 @@
 4	tail8_anchor
 6	tail_anchor
 6	tail_cut
+1	tail_left
+1	tail_right
 6	tail_slam
 4	tail_spin
-6	tail_sweep
+5	tail_sweep
 2	tail_whip
 11	tails
 12	tailswipe
@@ -18687,7 +18688,6 @@
 2	tend
 1	terrible
 5	tesla
-1	tesla_burst
 1	tesla_burst,homing_missiles,grab_slam,energy_shield
 2	tesla_executioner
 1	test
@@ -18880,6 +18880,7 @@
 1	textures/kotm/gum/entities/king_gumborah_glow_blue.png
 1	textures/kotm/gum/entities/king_gumborah_glow_eyes.png
 1	textures/kotm/gum/entities/king_gumborah_glow_red.png
+2	textures/kotm/prop/
 13	textures/m3h/entities/
 1	textures/m3h/entities/tornadotexture.png
 5	textures/mechmonstrosity/entities/
@@ -19271,6 +19272,7 @@
 2	tomorrow
 1	tomorrow's
 1	tone
+1	tongue_lash
 1	too
 1	too chatty
 1	too dark
@@ -19883,6 +19885,7 @@
 2	veils
 1	velocity
 1	venomous
+1	vent
 1	verbs
 1	verbs_%s_%d.png
 1	verbs_boss.png
