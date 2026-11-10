@@ -21,6 +21,10 @@ import net.minecraft.world.level.levelgen.structure.Structure;
  */
 public final class SoulsLikeArenas {
     public static final ResourceKey<Structure> MELKORS_KEEP = key("melkors_keep");
+    /** The Cinder arenas (Souls Like Bosses 1.1.2), cut to the boss room: the structures are under {@code cinder/}, their markers start the fights. */
+    public static final ResourceKey<Structure> CATACOMBS = cinder("catacombs_of_carthus");
+    public static final ResourceKey<Structure> KILN = cinder("kiln_of_the_first_flame");
+    public static final ResourceKey<Structure> LOTHRIC_CASTLE = cinder("lothric_castle");
     /** The crown's pieces and where each one's corner goes from the first's (worked out from their jigsaw blocks). */
     private static final String[] TREE_PIECES = {"tree_of_light_top/1", "tree_of_light_top/2", "tree_of_light_top/3", "tree_of_light_top/4"};
     private static final int[][] TREE_OFFSETS = {{0, 0, 0}, {-105, 0, 0}, {-105, 0, -114}, {0, 0, -114}};
@@ -29,6 +33,10 @@ public final class SoulsLikeArenas {
 
     private static ResourceKey<Structure> key(String name) {
         return ResourceKey.create(Registries.STRUCTURE, new ResourceLocation("groidcinematics", "soulslike/" + name));
+    }
+
+    private static ResourceKey<Structure> cinder(String name) {
+        return ResourceKey.create(Registries.STRUCTURE, new ResourceLocation("groidcinematics", "cinder/" + name));
     }
 
     /** Places {@code which} with its start at {@code at}, as {@code /place structure} does. */
@@ -101,6 +109,9 @@ public final class SoulsLikeArenas {
     static void commands(LiteralArgumentBuilder<CommandSourceStack> d) {
         d.then(Commands.literal("arena")
                 .then(Commands.literal("keep").executes(ctx -> place(ctx.getSource(), MELKORS_KEEP, BlockPos.containing(ctx.getSource().getPosition()))))
+                .then(Commands.literal("catacombs").executes(ctx -> place(ctx.getSource(), CATACOMBS, BlockPos.containing(ctx.getSource().getPosition()))))
+                .then(Commands.literal("kiln").executes(ctx -> place(ctx.getSource(), KILN, BlockPos.containing(ctx.getSource().getPosition()))))
+                .then(Commands.literal("lothric").executes(ctx -> place(ctx.getSource(), LOTHRIC_CASTLE, BlockPos.containing(ctx.getSource().getPosition()))))
                 .then(Commands.literal("tree").executes(ctx -> {
                     var box = placeTree(ctx.getSource().getLevel(), BlockPos.containing(ctx.getSource().getPosition()));
                     if (box == null) {

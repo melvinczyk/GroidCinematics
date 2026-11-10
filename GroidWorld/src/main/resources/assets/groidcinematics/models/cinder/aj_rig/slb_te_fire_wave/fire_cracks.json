@@ -1,0 +1,1 @@
+{"textures":{"0":"groidcinematics:cinder/aj_rig/slb_te_fire_wave/29"},"elements":[{"from":[7.90625,8,7.90625],"to":[31.90625,20,7.90625],"rotation":{"angle":0,"axis":"y","origin":[20,8,8]},"faces":{"north":{"uv":[16,0,0,16],"texture":"#0"},"south":{"uv":[0,0,16,16],"texture":"#0"}}}],"display":{"head":{"rotation":[0,180,0]}}}

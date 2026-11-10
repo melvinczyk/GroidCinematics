@@ -227,3 +227,10 @@ tasks.named('test', Test).configure {
     if (project.hasProperty('groid.export')) systemProperty 'groid.export', project.property('groid.export')
     testLogging { events 'failed'; exceptionFormat 'full' }
 }
+
+// the ported Cinder bosses (added/soulslike/cinder) are ~90k lines with 25k-line clip classes: javac's default worker heap runs out
+tasks.withType(JavaCompile).configureEach {
+    options.fork = true
+    options.forkOptions.memoryMaximumSize = '6g'
+    options.compilerArgs += ['-Xmaxwarns', '10']
+}

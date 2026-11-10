@@ -96,11 +96,11 @@ public final class MelkorCombatEvaluator {
     }
 
     public boolean continueCombo(RandomSource random) {
-        if (random.nextDouble() < 0.33) {
+        if (random.nextDouble() < 0.15) {
             this.comboMeter = 0x7FFFFFFE;
         }
         ++this.comboMeter;
-        return this.comboMeter < (Integer)MelkorConfig.ATTACKS_PER_COMBO.get();
+        return this.comboMeter < (Integer)MelkorConfig.ATTACKS_PER_COMBO.get() + 1;
     }
 
     @Nullable

@@ -492,13 +492,13 @@ extends Goal {
             this.recoveryTicks = 0;
             this.recoveryHoldTicks = (int)Math.round(hold * 20.0);
             this.recoveryPending = finished;
-            this.recoveryMeter = this.boss.getRandom().nextInt(3) - 1;
+            this.recoveryMeter = this.boss.getRandom().nextInt(3) + 1;
             this.recoveryHealth = this.boss.getHealth();
             return;
         }
         this.recoveryStage = 1;
         this.recoveryTicks = 0;
-        this.recoveryMeter = this.boss.getRandom().nextInt(3) - 1;
+        this.recoveryMeter = this.boss.getRandom().nextInt(3) + 1;
         this.recoveryHealth = this.boss.getHealth();
         String clip = finished == null ? null : finished.recoveryClip();
         int blend = finished == null || finished.recoveryBlendTicks() < 0 ? 0 : finished.recoveryBlendTicks();

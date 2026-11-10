@@ -1,0 +1,32 @@
+{
+  "parent": "groidcinematics:cinder/defeat_soc",
+  "display": {
+    "icon": {
+      "item": "minecraft:campfire"
+    },
+    "title": {
+      "text": "Lord of Cinder",
+      "color": "white",
+      "italic": true
+    },
+    "description": {
+      "text": "Link the First Flame",
+      "color": "white",
+      "italic": true
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat_soul_of_cinder": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "defeat_soul_of_cinder"
+    ]
+  ]
+}

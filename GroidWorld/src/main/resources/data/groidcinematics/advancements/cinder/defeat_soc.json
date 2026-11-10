@@ -1,0 +1,32 @@
+{
+  "parent": "groidcinematics:soulslike/root",
+  "display": {
+    "icon": {
+      "item": "groidcinematics:firelink_greatsword"
+    },
+    "title": {
+      "text": "Plin Plin Plon",
+      "color": "white",
+      "italic": true
+    },
+    "description": {
+      "text": "Defeat the Soul of Cinder",
+      "color": "white",
+      "italic": true
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat_soul_of_cinder": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "defeat_soul_of_cinder"
+    ]
+  ]
+}

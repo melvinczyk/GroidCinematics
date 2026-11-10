@@ -2,3 +2,7 @@ Souls Like Bosses 1.0.4 (Forge 1.20.1) by Johann: the Nightlord and Melkor, Eras
 the Dark Moon Greatsword and the Spear of Melkor.
 Ported into Groid World (com.groid.cinematics.added.soulslike; resources under */soulslike/, made by tools/port_mod_assets.py) with the
 author's permission (obtained by the Groid Pack owner, recorded 2026-11-01). All rights in the original remain the author's.
+
+Souls Like Bosses 1.1.2 (Johann) added the Abyss Watchers, the Soul of Cinder, Lothric and the Time Eraser (his rewrite of Melkor) with the Catacombs of Carthus,
+the Kiln of the First Flame and Lothric Castle. Ported into com.groid.cinematics.added.soulslike.cinder (resources under */cinder/, tools/port_cinder_assets.py and
+tools/port_cinder_structures.py) on the Groid Pack owner's request; the author's permission for these additions is still to be recorded here.

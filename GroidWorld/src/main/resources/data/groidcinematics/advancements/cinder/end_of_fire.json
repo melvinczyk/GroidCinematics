@@ -1,0 +1,32 @@
+{
+  "parent": "groidcinematics:cinder/defeat_soc",
+  "display": {
+    "icon": {
+      "item": "minecraft:black_concrete"
+    },
+    "title": {
+      "text": "The End of Fire",
+      "color": "white",
+      "italic": true
+    },
+    "description": {
+      "text": "Usher in the Age of Dark",
+      "color": "white",
+      "italic": true
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat_soul_of_cinder": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "defeat_soul_of_cinder"
+    ]
+  ]
+}

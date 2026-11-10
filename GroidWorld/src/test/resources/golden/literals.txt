@@ -1,8 +1,8 @@
-738	
+758	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-728	 
+731	 
 19	  
 4	   
 1	    
@@ -214,9 +214,13 @@
 1	 Antarchy entities from this dimension.
 1	 Anything left will have gone.
 1	 Archaion entit
+1	 Armor Multiplier
 1	 Asterion entit
+1	 Attacks Per Combo
 1	 DAY
 1	 DAYS
+1	 DPS Cap
+1	 Damage Multiplier
 1	 Devourer(s) from this dimension.
 1	 Divine Chariot(s).
 1	 Echoes; pact 
@@ -226,6 +230,7 @@
 1	 Fragments: lift your oldest curse
 1	 Go for the banner.
 1	 Health
+1	 Health Multiplier
 1	 Hurt.
 1	 I can't say yet. Not until you've seen more.
 1	 Infinity Golem(s) from this dimension.
@@ -239,6 +244,9 @@
 1	 MB from Maven Central and Hugging Face (open licences)
 1	 MB from Maven Central and alphacephei.com (Apache-2.0). It runs in the background.
 2	 MB)...
+1	 Magic Damage Taken Multiplier
+1	 Max Damage Per Hit
+1	 Max Health Damage
 1	 Mech Monstrosity entit
 1	 Monster Expansion entities from this dimension.
 1	 NONE
@@ -246,10 +254,12 @@
 1	 Paimon set to phase 
 1	 Points.
 1	 Possessed Paladin(s) to dormant
+1	 Range Cap
 1	 Ready in 
 1	 Ready now.
 1	 Say 'start picking up again' and I will sooner.
 1	 Say 'you can heal me again' to switch it back.
+1	 Settings
 1	 Slopstrocity from this dimension.
 1	 Something heard that. The exit is open.
 1	 Speed: the last took %d ms from the end of speech (waiting for the end %d, queued %d, Whisper %d, for %.1f s of audio%s); over the last %d: %.0f ms (%.0f / %.0f / %.0f), %d read while they were still talking.
@@ -290,6 +300,7 @@
 1	 ahead
 1	 already
 1	 already. Keep the spare.
+1	 also deals this share of the target's max health (0.05 = 5 %),
 21	 and 
 1	 and I'll stop asking for a while.
 1	 and more
@@ -349,6 +360,7 @@
 1	 cataclysm:altar_of_abyss
 1	 cataclysm:boss_respawner[lit=true]{EntityType:\\"cataclysm:maledictus\\"}
 1	 cells) as 
+1	 chains before he takes a breather.
 1	 changed, 
 1	 chat, 
 1	 chest
@@ -742,6 +754,7 @@
 1	 sub boss 
 1	 t=
 1	 taken anyway
+1	 takes (vanilla magic, and every damage type
 1	 tally phrases
 1	 target 
 1	 test sentences understood
@@ -801,7 +814,7 @@
 1	 ~-
 1	 × 
 1	 • 
-8	!
+10	!
 1	! ALMOST THERE!
 1	! FINISH IT!
 1	! GO GO GO!
@@ -809,6 +822,9 @@
 1	! Now we're getting somewhere. A bit of light, a lot of ego.
 1	! Stay up!
 1	! You can do this!
+2	!abyss_team
+24	!creative
+24	!spectator
 27	#
 1	# What the Wisp learned from 'did you mean...?' answers. INTENT|yeses|words, or !INTENT|words for a no. Safe to edit or delete (server restart to reload).
 1	##
@@ -857,6 +873,7 @@
 1	%02x
 2	%03d
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
+1	%=
 1	%d
 1	%d kill%s. That's a lot of quiet dead.
 1	%d time%s you've died. I'd hold your hand, but no hands.
@@ -1076,6 +1093,7 @@
 1	)|(?<mob>
 1	)|(?<thing>
 4	*
+1	*=
 1	*bobs happily* ...I didn't do that. Nobody saw that.
 1	*dims a little*
 1	*does it, dimly*
@@ -1084,7 +1102,8 @@
 1	*turns away*
 17	+
 1	+-*/^
-31	,
+1	+=
+32	,
 91	, 
 1	, Paladin third (untouched) 
 2	, about 
@@ -1093,6 +1112,8 @@
 5	, and 
 1	, and I'll give it a go.
 1	, and more besides
+1	, attacks and effects alike.
+1	, before armor. 0 means no limit.
 1	, below you
 1	, block entity 
 1	, body %.0f head %.0f yaw %.0f
@@ -1194,11 +1215,13 @@
 1	-14.5 -60 0.5
 2	-48
 1	-8
+1	-=
 1	->
-173	.
+176	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
+1	. At 1.0 that is 20.
 1	. Chat listening: 
 1	. Don't actually say it.
 1	. Eat something. Sit down.
@@ -1296,7 +1319,7 @@
 1	.YellTime
 1	.ZillaYell
 1	.additions_slot
-7	.animation.json
+8	.animation.json
 1	.applies_to
 1	.base_slot
 2	.bin
@@ -1307,22 +1330,23 @@
 1	.form.
 1	.fourth
 1	.fsh
-8	.geo.json
+9	.geo.json
 1	.glimmer
 2	.groid_whisper
 2	.idle
 1	.ingredients
 2	.jar
-6	.json
+8	.json
 11	.nbt
 1	.nbt from 
 2	.orig.nbt
 1	.part
 4	.passive
 1	.pdb
-158	.png
+160	.png
 1	.primary
 1	.rise
+1	.snbt
 2	.sub
 1	.subtitle
 1	.switch
@@ -1333,7 +1357,8 @@
 1	.walk
 1	.wav
 1	.zip
-41	/
+42	/
+1	/=
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Nether Attributes.zip
@@ -1341,6 +1366,7 @@
 1	/assets/asterion/geckolib/models/physics/
 1	/assets/asterion/textures/physics/
 1	/assets/groidcinematics/animations/dragon_extra.json
+1	/assets/groidcinematics/cinder/item_templates/
 3	/assets/groidcinematics/qa/
 1	/assets/groidcinematics/qa/wisp_dims.txt
 1	/assets/groidcinematics/qa/wisp_impressions.json
@@ -1361,6 +1387,8 @@
 1	/assets/groidcinematics/wisp_lines_whisper.txt
 1	/assets/groidcinematics/wisp_lines_world.txt
 1	/assets/groidcinematics/wisp_whispers.txt
+1	/attack_type_decider
+1	/close_range_attack_decider
 1	/data/groidcinematics/memory/
 1	/data/groidcinematics/memory/delve/
 1	/data/groidcinematics/memory/delve/classes.json
@@ -1381,8 +1409,11 @@
 1	/groid reset 
 1	/groid_trophies.json
 1	/lore/
+1	/mid_range_decider
 1	/overlay.png
+1	/running_close_range_decider
 1	/shell.png
+1	/transition_to/to_abyss
 1	/wisp ask '%s' as %s slot='%s' (%.1f)
 1	/wisp junk clear
 1	/wisp junk menu
@@ -1625,7 +1656,7 @@
 1	9nova_red
 1	9sweep_mad
 1	9x5
-27	:
+29	:
 44	: 
 1	: +
 1	: 3D field attachment must be 0
@@ -1705,14 +1736,14 @@
 1	; the door is open to those past the Apex rule.
 1	; the door is shut.
 1	; tracked 
-1	<
+2	<
 1	<< 
 1	<colour>
 1	<n>
-7	=
+10	=
 3	== 
 1	=>
-2	>
+3	>
 1	> AWAITING FURTHER INSTRUCTION
 1	> CLASS ............... REALM WARDEN
 1	> GUARD ............... ?
@@ -1724,6 +1755,7 @@
 1	> STATUS .............. DORMANT
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
+1	><
 44	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
@@ -1920,6 +1952,9 @@
 1	About one in this many map cells (400 blocks across) holds a camp of Helvar's out in the world (1: every cell).
 1	About this many minutes pass between stirrings of the King while a player is in the Nether.
 2	AbsorptionAmount
+1	Abyss Watcher: cue {}
+1	Abyss Watcher: no port for function {}
+2	Abyss Watchers
 2	AccelerationCooldownTicks
 1	Acropolis at 
 3	ActionAnimTicks
@@ -1977,6 +2012,7 @@
 1	Alright. That's one for the list.
 1	Alright. We're okay. For now.
 1	Also puts a re-formed Helvar (Entity Respawner) back on his dais, at his configured health, waiting.
+1	Also the size of his damage budget (see DPS Cap). Keeps single huge hits from skipping the fight.
 1	Also: 
 1	Altar
 1	Altars ended: 
@@ -1990,6 +2026,7 @@
 1	An ancient city
 1	An apprentice is learning to raise the dead at an altar in the Nether.
 1	An archer, at the wall
+1	An attacker farther away than this many blocks deals less damage, none at 1.5 times the distance.
 1	An envoy is a rogue soul raised for you: at night, if you carry summoner scrolls (held ones count four times).
 1	An envoy! Cut its echoes down and its ward breaks.
 1	An envoy's health as a multiple of its body's (2 = double).
@@ -2082,6 +2119,7 @@
 1	Asked the server to read the moves file again
 4	Asleep
 7	At
+1	At 1.0 that is 
 1	At dawn after an Eye night, faint blue script drifts across the clouds for a minute (a tally of the kept that night; atmosphere only).
 1	At the limit the oldest is retired to make room for the new one.
 1	Atbasic
@@ -2094,6 +2132,7 @@
 1	Attempted to stop unknown animation: {}
 1	Attended
 1	Attribute location
+1	AttributeModifiers
 1	AttributeSetter
 2	Attributes
 1	Auto Leveling
@@ -2297,7 +2336,11 @@
 1	Cancelled. No more timers.
 1	Cannot be hurt while another foe stands near it.
 1	Cannot list the rooms of 
+1	Cannot load Animated Java rig {}
 1	Cannot load model collider 
+1	Cannot load original reward: 
+1	Cannot load rig model {}
+1	Cannot read rig texture {}
 1	Caps a boss that is not listed yet. Type part of a mob's name or id and pick it from the list that opens under the box (every mob in the pack is searchable), then press Add. It starts at 1000 per hit and 1000 per second, and shows up below to change. No jar change is needed.
 1	Caps the damage a ~100 segment worm multiplies from one area attack, and caps
 4	Captain Cornelia's crew, eleven
@@ -2311,6 +2354,7 @@
 1	Careful. I'm the one holding the light.
 1	Careful: 
 1	Carter
+1	Catacombs of Carthus
 1	Catch anything? Besides my attention.
 3	Cause
 1	Challenge
@@ -2335,6 +2379,16 @@
 1	Choose a relic
 1	Choose the way down.
 1	Choose your reward
+2	CinderBattleKind
+2	CinderClips
+2	CinderHitbox
+2	CinderInitialized
+3	CinderJumpX
+2	CinderJumpY
+2	CinderJumpZ
+3	CinderPool
+2	CinderScores
+3	CinderVariant
 5	Cinematics
 4	Class
 1	Clean. Mostly. Don't make a habit of it.
@@ -2383,9 +2437,15 @@
 2	ControllerSummoned
 1	Cook 
 1	Cooldown after a successful altar summon in ticks.
+1	Cooldown after the last Sunlight Spear charge has been thrown, in seconds.
 1	Cooldown after the last charge has been spent, in seconds.
 1	Cooldown after the last flame wave charge has been spent, in seconds.
+1	Cooldown of the Firelink beam (sneak + right-click with the staff in the off hand), in seconds.
+1	Cooldown of the Light Wave Miracle, in seconds.
+1	Cooldown of the Spinning Strike Miracle, in seconds.
+1	Cooldown of the Teleport Miracle, in seconds.
 1	Cooldown of the fire pillar ability, in seconds.
+1	Cooldown of the five Firelink orbs (right-click with the staff in the off hand), in seconds.
 2	CooldownTicks
 1	Cooling. Not cooled. There's a difference. Barely.
 1	Cornelia is down, in the Ice Maze where the Deep is bound.
@@ -2440,6 +2500,7 @@
 3	CustomImpactDamage
 2	CustomImpactRadius
 2	CustomKnockup
+3	CustomModelData
 2	CustomSlowAmplifier
 2	CustomSlowTicks
 1	Cut its echoes down to break its ward. Then it's open for a few seconds: hit hard.
@@ -2470,9 +2531,12 @@
 1	Damage dealt by the body segments touching a living entity. Read per
 1	Damage dealt by the head touching a living entity. Applied through
 1	Damage from anything with no player behind it is unaffected.
+1	Damage of a Sunlight Spear hit, in half-hearts.
 1	Damage of a single flame wave hit, in half-hearts.
 1	Damage of a single light wave, in half-hearts.
+1	Damage of one of the five Firelink orbs, in half-hearts.
 1	Damage per Cosmic Flame tick, plus 1 per amplifier level. Damage per
+1	Damage per hit of the Firelink beam, in half-hearts.
 1	Damage per hit of the fire pillar, in half-hearts. It keeps hitting for several seconds.
 2	Damage scaling
 1	Damage taunts only start once his health is below this fraction of
@@ -2704,12 +2768,13 @@
 1	Dusk. The good light's going.
 1	Dust-veined
 1	Dynamic weighted list has no entries with positive weight
-1	E
+2	E
 1	EMPTY  
 7	ENTERED
 1	ERROR
 11	EVENT
 1	Each favour rests: 
+1	Each hit of the 
 1	Each minute, each eligible player has a 1 in this chance of Dagonzilla rising near them once it is awake (0 turns natural spawns off).
 1	Each right-click spends one charge.
 1	Each second, per hundred heat (every one of his host a player kills warms them), the chance Helvar sends a Soul Rider for them (at night or in the Nether; at most one every 25 minutes; 0 turns it off).
@@ -2774,6 +2839,7 @@
 1	Every beam is sent to every nearby client, so this is bandwidth as well as work.
 1	Every dragon move's damage is multiplied by this.
 1	Every fight then degrades gear permanently, with no way to undo it short of
+1	Every hit fills a budget of Max Damage Per Hit; it empties by this much per second.
 1	Every item
 1	Every move at once
 1	Every segment is a ticked, tracked entity, so this is the most expensive number
@@ -2793,6 +2859,7 @@
 1	External buffer view
 1	Extra armor points.
 1	Extra cooldown multiplier used below 60% health.
+1	Extra damage against the Warden, in half-hearts.
 1	Extra health a banner-bearer has over its body's (2 = +200%).
 1	Extra knockback resistance (1 = immune).
 1	Extra melee damage a banner-bearer has over its body's (0.5 = +50%).
@@ -2829,6 +2896,10 @@
 1	Fancy. I'm proud. I think. It's the warm feeling.
 1	Fancy. {me} wears whatever's on the floor.
 1	Farming! Peaceful. Suspiciously peaceful.
+1	Farron Greatsword Damage
+1	Farron Greatsword Durability
+1	Farron Greatsword Settings
+1	Farron Greatsword Warden Damage
 1	Fast. Fast fast fast.
 1	Fastest fights
 1	Fastest kill
@@ -2875,6 +2946,13 @@
 1	Fireball speed in blocks per tick. 2.5 is 50 blocks per second.
 1	Fireballs become available once his health is below this fraction of
 1	Fired 
+1	Firelink Greatsword Beam Cooldown
+1	Firelink Greatsword Beam Damage
+1	Firelink Greatsword Damage
+1	Firelink Greatsword Durability
+1	Firelink Greatsword Orb Cooldown
+1	Firelink Greatsword Orb Damage
+1	Firelink Greatsword Settings
 1	First blood
 1	First blood: 
 1	First time: 
@@ -3327,6 +3405,7 @@
 1	GumEagleDropT
 1	GumEagleDropYaw
 3	GumKnock
+1	Gwyn, Lord of Cinder
 5	H
 1	H#L-
 1	HALO
@@ -3575,6 +3654,7 @@
 1	His war with Papon was a clash of titans. The Nether always meant to march on the Overworld's Throne.
 2	History not allocated: 
 1	Hit the spawners until they break; what they made dies with them.
+1	Hits beyond a full budget deal almost nothing, so bursts and multi-hit spells cannot shred him. 0 means no limit.
 1	Hits he lands before taunts move up to tier 2. Calamity escalates
 1	Hits he lands before taunts move up to tier 3. Calamity escalates
 2	Hm.
@@ -3625,13 +3705,15 @@
 1	How hard this boss's written-number moves land (its moves that are not its attack damage): times its attack as the pack's datapack sets it 
 1	How long a Soul Rider's hound hunts before it gives up.
 1	How long the invulnerability window is, in ticks (20 ticks = 1 second). 20 = the boss can lose at most Max per window in any one second.
+1	How many Sunlight Spears can be thrown, two seconds apart, before the long cooldown starts.
 1	How many attacks Melkor chains before he takes a breather.
+1	How many attacks the 
 1	How many attacks the Nightlord chains before he takes a breather.
 1	How many blocks the outer edge represents. Anything further away is
 1	How many flame waves can be fired, three seconds apart, before the long cooldown starts.
 1	How many light waves can be fired before the cooldown starts.
 1	How many uses the spear has before it breaks.
-1	How many uses the sword has before it breaks.
+3	How many uses the sword has before it breaks.
 1	How much larger Dagonzilla (Ben's Titans) is drawn and collides than its own mod makes it (its legs, tail and stride with it). Bigger than the boss Tremorzilla.
 1	How much larger the boss Tremorzilla is drawn and collides than Alex's Caves' own (its legs, tail and stride with it).
 1	How near a player must come to the sleeping dragon to wake it, in blocks.
@@ -4039,7 +4121,8 @@
 1	Kill what holds it and you get it back. Get 100 blocks away and it lifts.
 1	Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
 5	Kills
-2	Kind
+1	Kiln of the First Flame
+4	Kind
 1	King Gumborah 
 1	King Gumborah crashes down, unconscious! Bind all three heads with Totems of Control before he wakes.
 1	King Gumborah is badly hurt and flies off to recover!
@@ -4069,7 +4152,8 @@
 1	LOCKED
 1	LODTheme.STOP has no sound event
 3	LONELY
-1	LORD OF TIME FALLEN
+3	LORD OF CINDER FALLEN
+2	LORD OF TIME FALLEN
 1	LOST
 19	LOVE
 1	Lambda
@@ -4120,6 +4204,7 @@
 2	LifeMin
 2	Lifetime
 4	LifetimeTicks
+1	Light Wave Miracle Cooldown
 1	Light as a feather. Mostly a feather.
 3	LightPosX
 2	LightPosY
@@ -4167,6 +4252,21 @@
 1	Lost? Ask me 'where am I'. I only sound smug when I know.
 1	Lost? I could point. In vague directions.
 1	Lot of monsters around. Keep your back to a wall. I'll keep my glow on them.
+2	Lothric
+1	Lothric Castle
+1	Lothric Miracle Settings
+1	Lothric, Lord of Cinder
+2	Lothric, Lord of Light
+1	Lothric: unported cue {}
+1	Lothric: unported function {}
+2	LothricCutscene
+2	LothricDetect
+2	LothricDoor
+3	LothricHomeX
+2	LothricHomeY
+2	LothricHomeYaw
+2	LothricHomeZ
+2	LothricPoints
 1	Lots of animals around. Peaceful. I don't trust peaceful, but I'll allow it.
 1	Lovely. Says thanks. Every time.
 1	Low gravity
@@ -4264,8 +4364,10 @@
 1	Mech Monstrosity: 
 1	Meetings in the dark. Lights optional.
 1	Melee attack damage of the Dark Moon Greatsword, in half-hearts.
+1	Melee attack damage of the Farron Greatsword, in half-hearts.
+1	Melee attack damage of the Firelink Greatsword, in half-hearts.
 1	Melee attack damage of the Spear of Melkor, in half-hearts.
-1	Melkor
+2	Melkor
 1	Melkor Armor Multiplier
 1	Melkor Attacks Per Combo
 1	Melkor Damage Multiplier
@@ -4273,6 +4375,8 @@
 1	Melkor Settings
 1	Melkor Speed Multiplier
 1	Melkor was cursed with the ability to open temporary cracks into another dimension, a realm of endless flame and grotesque inhabitants.
+1	Melkor, Eraser of Time
+1	Melkor: no port for function {}
 3	MelkorClock
 2	MelkorIntroPlayed
 3	MelkorPhase
@@ -4307,6 +4411,7 @@
 1	Mine's looked like that since birth.
 1	Mine's looked like that since the Nether.
 1	Mine's the better 
+1	Minecraft caps max health at 1024 (more with mods like AttributeFix); above that he gets the cap.
 1	Minecraft normally only sends an entity within the view distance, so
 1	Minecraft? It's a good world. Lots of dark. Good for glowing in.
 1	Mini
@@ -4329,8 +4434,10 @@
 1	Minutes between the Wisp's friendly visits (it drops by to chat when nothing is wrong; twice as often for a player who likes it, never for one who sent it away). 0: it only comes with a warning.
 1	Minutes, at the least, between one Seeker Drone and the next on a Marked player in the End (the drones' own ground; the Hunt's other worlds keep their own gaps).
 1	Minutes, at the most, between one Seeker Drone and the next in the End (a random time between the least and this).
+1	Missing boss atlas: 
 1	Missing lore file {}
 1	Missing model 
+1	Missing original item: 
 1	Mm.
 1	Mm. Ask again, politely.
 1	Mm. Doing it.
@@ -4387,7 +4494,11 @@
 1	Multiplies his outgoing damage in phase 2, covering the bite, body
 1	Multiplies movement speed of Melkor.
 1	Multiplies movement speed of the Nightlord.
+1	Multiplies the armor of the 
+1	Multiplies the damage dealt by the 
 1	Multiplies the gap between Seeker Drones in every world: 2 is half as many drones, 0.5 twice as many.
+1	Multiplies the health of the 
+1	Multiplies the magic damage the 
 1	Mushroom island. No hostiles, and I do not trust it.
 1	Mutant Soul Zombie: could not lock its slam to the ground
 1	My 
@@ -4478,6 +4589,7 @@
 1	Night Lord Speed Multiplier
 1	Night night. I'll keep the creepers company.
 1	Night. %s until the sun's back.
+1	Nightlord
 2	No
 7	No 
 1	No Abyssal Corrupter found nearby.
@@ -4857,6 +4969,7 @@
 6	OwnerId
 2	OwnerUUID
 4	OwnerUuid
+4	P
 1	PARTIAL
 12	PASS
 1	PATTERN MATCH ... WITHER 0%
@@ -4908,6 +5021,7 @@
 1	Passage
 1	Passengers
 1	Patched. Mostly.
+1	Patches
 1	Path Found
 1	Pathfinder-Cache-Updater
 1	Pathfinder-Worker
@@ -5345,6 +5459,7 @@
 1	Slot:
 1	Snap. Have a spare? Please say you have a spare.
 1	Sneak + Right-Click: Face mob to summon Fire Pillar
+1	Sneak to link the Fire or extinguish the flame
 1	Sneak-use: difficulty
 1	Sneaking. Who from?
 1	Snipers: find them.
@@ -5391,6 +5506,9 @@
 1	Soul Rider: hit it from the side. The front is armour and spite.
 1	Soul Spin
 2	Soul clones
+3	Soul of Cinder
+1	Soul of Cinder: no port for function {}
+1	Soul of Cinder: unhandled cue {}
 2	Soul riders and heat
 1	Souls
 1	Souls: Soul Blades
@@ -5425,11 +5543,13 @@
 1	SphereCount
 1	SphereDataSampler
 1	Spikes are most of the body's rendering cost, and most of a 340 block
+1	Spinning Strike Miracle Cooldown
 1	Splash
 2	Splat
 1	SplitY
 1	Splits in two when it dies.
 1	Splitting
+2	Spots
 1	Stage 
 5	Stages
 2	StaggerCount
@@ -5466,6 +5586,7 @@
 1	Stop what? I'm idle. Enjoy it.
 1	Stopped the Abyssal Corrupter and exited manual test mode.
 1	Stopped. Dropping everything. Figuratively.
+1	Stops sniping him from outside the arena. 0 means no limit.
 1	Storm of the Throne
 1	Storm overhead. It lasts %s. Be less tall.
 2	Streak
@@ -5488,6 +5609,10 @@
 1	Summons a banner-bearer keeps raised around it at once (0: it raises none).
 1	Sums and numbers
 1	Sun's up for another %s.
+1	Sunlight Spear Charges
+1	Sunlight Spear Cooldown
+1	Sunlight Spear Damage
+1	Sunlight Spear Settings
 1	Sunny and staying that way, I think.
 1	Sunrise. The zombies are smoking, as they do.
 1	Sure.
@@ -5551,9 +5676,17 @@
 2	Taunted25
 2	Taunted75
 2	TauntedP2Hit
+2	TeClock
+3	TeCowGone
+2	TeFightRunning
+3	TeThroneX
+2	TeThroneY
+2	TeThroneYaw
+2	TeThroneZ
 1	Tear down every banner first: the Standard is warded till then. Don't fight on his ground.
 1	Tear down his banners, then the Standard
 2	TelegraphOnly
+1	Teleport Miracle Cooldown
 1	Tell me about you: 'my name is ...', 'my favourite food is ...', 'I love building', 'I have a dog named Rex'.
 1	Tell me what to get out of your chests: 'get my sword'.
 1	Tell them to say sorry. Loudly.
@@ -5709,6 +5842,7 @@
 1	The Fetching is on: hounds are loose. Put walls round you.
 1	The Fetching: now and then on a night in the Overworld Helvar sends the world dark and a pack of Soul Hounds after the players, until enough are slain or the dawn.
 1	The Fire King is dead. His revenants and berserkers will wake now. Watch your back.
+1	The First Flame
 1	The Gathering is finished.
 1	The Gathering is finished; run again in a second.
 1	The Gilded Occultore
@@ -5901,6 +6035,7 @@
 1	The mind is broken. His body still sleeps beneath the Overworld, though.
 1	The moon's up. So are the dead, usually.
 1	The most a move's damage can be multiplied by.
+1	The most damage a single hit can deal to the 
 1	The most health ONE blow can take, after armor, Resistance and protection are counted: a 100,000 hit that armor brings down to 2,000 costs a boss capped at 1,000 exactly 1,000. 0 = no limit.
 1	The most health the boss can lose inside one window, however many blows land. 0 = no limit.
 1	The opening is already playing (/groid scene stop).
@@ -5952,6 +6087,7 @@
 1	There are shamans and druids and hydras out there, if you're thorough.
 1	There are three husks. They're not what they were.
 1	There goes your 
+1	There is also a chance per attack to cut the chain short, so the average is below this number.
 1	There is also a one in three chance per attack to cut the chain short,
 1	There it is. Right on schedule.
 1	There it is. Thank you. That wasn't so hard.
@@ -6098,7 +6234,7 @@
 1	Ultimate move
 1	Ultra phase (half health); the Kaiju Rises (it joining the world), Ultra, and the Kaiju Falls (death).
 2	Un-Doozy
-2	Unbreakable
+3	Unbreakable
 1	Unclaimed
 1	Uncommon
 1	Understandable. Humans, honestly.
@@ -6226,7 +6362,7 @@
 2	Weapom
 2	Weapom2
 1	Weapon
-5	Weapon modifier
+7	Weapon modifier
 1	Weapon path
 1	Weapon: 
 1	Weight of a ManagedAction cannot be 0 or below.
@@ -6352,10 +6488,10 @@
 1	Wrenna
 1	Write one line to the log for every player death: what killed them, what it was holding, what its attack damage really was, and the victim's health and armour going into the blow. It is what tells a one-shot apart from the mod's own army (whose blows are capped) and points at whatever outside hand did it. Off: a quiet log.
 1	Write what players say to the Wisp that it does not understand (words only, no names) to config/groidcinematics_wisp_unknown.log, so its phrasebook can be grown from real play.
-12	X
+14	X
 1	X9v3mQzT
 1	Xi
-11	Y
+13	Y
 2	YES
 1	YES/ACK
 1	YES/THANKS
@@ -6364,6 +6500,7 @@
 1	YOU'VE GOT IT, 
 2	YOUR RECORD FELL
 1	YOUR RUN
+2	Yaw
 1	Yeah, yeah. I heard you the first time.
 1	Yellow! Sunshine mode.
 1	Yellow. I look like a torch with ambitions.
@@ -6551,7 +6688,7 @@
 1	Your weapon becomes 
 1	Yours is the better listener, then.
 1	Yours looks tired.
-11	Z
+13	Z
 1	Zamtrios
 8	ZamtriosAttackTimer
 1	ZamtriosEntity
@@ -7042,6 +7179,13 @@
 1	[lab] shot {}
 1	[m3hall] 
 1	[mech] {} (target {} blocks)
+1	[melkor clock] discarded: boss {}
+1	[melkor clock] gone ({}), summoned again
+1	[melkor clock] missing in the fight, summoned
+1	[melkor clock] removed with the fight, clips {}
+1	[melkor clock] {} at {} (clock {})
+1	[melkor timeskip] {} from {} to {}
+1	[melkor] invisible for 100 ticks at {}, clips {}: shown again
 1	[memory-test] INFO the Cave Dweller on the client: legs {}, moved {}
 1	[memory-test] INFO the first hunter has walked {} of {} cells
 1	[memory-test] INFO the hunter moved {} blocks in 5 seconds ({} blocks a second)
@@ -7210,6 +7354,9 @@
 1	\\u03a9
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
 1	\\ue001
+6	\\ue611
+3	\\ue612
+1	\\ue613
 11	]
 1	]  surfaceY=
 1	] 4 -60 12 180 0
@@ -7318,6 +7465,7 @@
 5	_a.png
 1	_ahead
 1	_armor.tooltip
+1	_atlas.json
 1	_axe
 3	_b
 4	_b.png
@@ -7357,6 +7505,7 @@
 1	_hold_side.png
 1	_inner
 1	_iron_
+1	_kamehameha
 3	_leggings
 1	_m_
 1	_open.png
@@ -7375,6 +7524,7 @@
 3	_side.png
 2	_summoner_scroll
 1	_sword
+3	_target
 4	_teleport_in
 1	_trophy
 1	_upgrade
@@ -7468,6 +7618,9 @@
 1	about us
 1	about yourself
 2	above
+10	above_attack
+3	above_attack/leaf_0_effects_0
+2	above_attack/leaf_15_effects_0
 1	abs_20
 1	abs_4
 1	absorb
@@ -7475,10 +7628,35 @@
 2	absorption
 1	absorption gapple gapples golden
 1	abt
-2	abyss
-6	abyss_recovery
-2	abyss_teleport_in
-2	abyss_teleport_out
+51	abyss
+1	abyss/leaf_29_effects_0
+10	abyss2
+3	abyss3
+3	abyss4
+5	abyss5
+5	abyss6
+1	abyss@28
+3	abyss_off
+6	abyss_old_movement
+25	abyss_recovery
+5	abyss_recovery_to_walking
+1	abyss_team
+6	abyss_teleport_in
+7	abyss_teleport_out
+18	abyss_to_gael
+15	abyss_to_heavy
+23	abyss_to_jump_back
+15	abyss_to_light
+13	abyss_to_lightning_jump
+12	abyss_to_lightning_smash
+15	abyss_to_nameless
+15	abyss_to_running
+3	abyss_to_stab
+5	abyss_watcher
+3	abyss_watcher_
+143	abyss_watcher_number
+1	abyss_watcher_spawn_egg
+3	abyss_watcher_to_running
 2	abyssal
 2	abyssal_corrupter
 1	abyssal_corrupter_spawn_egg
@@ -7509,10 +7687,12 @@
 1	additive_glow_triangles
 3	adds
 1	adios
+1	adjust_config/set_boss_damage_hardcore
 1	adore you
 1	adore_act
 1	adore_gift
 1	adores
+12	adventure
 1	advice_eat
 1	advice_full
 1	advice_heal
@@ -7575,6 +7755,7 @@
 1	aggressiveSpeed
 1	aggressiveTurnRateDeg
 1	aggro
+6	aggro_meter
 2	agro
 3	ah
 3	ahead
@@ -7628,6 +7809,11 @@
 3	air_wing_break_right
 3	airflow
 1	aisle
+2	aj.lothran_boss_test_1.disable_command_keyframes
+1	aj.slb_aw.disable_command_keyframes
+3	aj.slb_soc.disable_command_keyframes
+1	aj.slb_te.disable_command_keyframes
+1	aj_rigs/cinder/
 1	alarm
 1	alert
 1	alerting
@@ -7678,6 +7864,7 @@
 1	all that and a piece of gear
 1	all_bosses
 1	all_goals
+2	all_invisible
 1	allium
 1	allowTerrainChanges
 2	along
@@ -7703,6 +7890,18 @@
 1	altarRitualRadius
 1	altarSummonTicks
 1	altar_statue
+3	alternate_above_attack
+4	alternate_above_attack/leaf_0_effects_0
+2	alternate_above_attack/leaf_20_effects_0
+3	alternate_cutscene_part2
+5	alternate_cutscene_part2/leaf_192_effects_0
+5	alternate_direct_attack
+4	alternate_direct_attack/leaf_0_effects_0
+2	alternate_direct_attack/leaf_15_effects_0
+3	alternative_fast_tp_in_above_attack
+2	alternative_fast_tp_in_above_attack/leaf_0_effects_0
+3	alternative_tp_in_above_attack
+3	alternative_tp_in_above_attack/leaf_0_effects_0
 2	alternatives
 3	always
 1	always being there
@@ -7727,6 +7926,7 @@
 1	amphibianambient
 14	an
 2	an 
+1	an Abyss Watcher
 1	an Echo of Paimon
 2	an explosion
 1	anable
@@ -7801,7 +8001,7 @@
 1	anim_bosses_rise/entity/knight_boss.animation.json
 1	animal
 1	animals
-4	animation
+5	animation
 14	animation.
 1	animation.SCP-096.aggressiv
 1	animation.SCP-096.idle
@@ -7837,9 +8037,13 @@
 2	animation.roaring_knight.ultra_slash_prepare
 1	animation.thurst
 3	animation.walk
+4	animation2
 6	animation_length
+1	animation_number
+1	animation_timer
 1	animationprocedure
 5	animations
+1	animations/
 1	animations/abyssal/abyssal_corrupter.animation.json
 2	animations/antarchy/
 1	animations/antarchy/basilisk.animation.json
@@ -8003,6 +8207,7 @@
 1	aptrgangr
 3	aqua
 1	aqua_affinity
+1	arbitrary
 1	arc
 1	arch_brave
 1	arch_grimoray
@@ -8064,6 +8269,7 @@
 1	arm_r3
 1	arm_r4
 1	arm_right1
+2	arm_test
 1	armer
 32	arml
 2	armleft
@@ -8194,7 +8400,7 @@
 1	as written
 3	asap
 1	ascend
-3	ash
+34	ash
 1	ash (the Mansion's door is open)
 1	ash over
 1	ash_form
@@ -8227,7 +8433,9 @@
 2	at %.2f %.2f %.2f yaw %.1f
 1	at 10 hits; this is about 3x that.
 1	at 6 hits; this is about 3x that, since a Minecraft boss is hit more
+1	at most as much again as the hit itself. Keeps him dangerous for targets with a lot of health. 0 turns it off.
 1	at the time above. It is restored when he dies or leaves.
+1	atlas_size
 1	atm
 1	atomic
 2	atomic_breath
@@ -8282,7 +8490,7 @@
 1	audioCtx
 1	audit/
 1	audit_test
-1	aura
+7	aura
 1	aura_farm
 1	auras
 1	author
@@ -8306,35 +8514,250 @@
 1	autopsy_repeat
 1	autopsy_share
 1	avaritia
-4	aw_abyss
+10	aw
+1	aw/advancement_tag
+6	aw/after_attack_close_range
+2	aw/after_attack_far_range
+2	aw/after_attack_mid_range
+1	aw/attack_decider/abyss
+3	aw/attack_type_decider
+3	aw/boss_death
+1	aw/boss_died
+3	aw/boss_reset
+4	aw/boss_start
+2	aw/close_range_attack/abyss
+2	aw/close_range_attack/backwards
+1	aw/close_range_attack/decider
+2	aw/close_range_attack/gael
+2	aw/close_range_attack/heavy
+2	aw/close_range_attack/jump_back
+2	aw/close_range_attack/kamehameha
+2	aw/close_range_attack/light
+2	aw/close_range_attack/lightning_jump
+2	aw/close_range_attack/lightning_smash
+2	aw/close_range_attack/nameless
+2	aw/close_range_attack/running
+3	aw/close_range_attack_decider
+2	aw/close_range_decider
+30	aw/combo_meter_check
+1	aw/damage/abyss
+2	aw/damage/gael
+5	aw/damage/heavy
+3	aw/damage/light
+2	aw/damage/lightning_jump
+1	aw/damage/thrust
+1	aw/facing_target
+2	aw/far_range_decider
+1	aw/fire_effect/main
+2	aw/idle
+7	aw/jump_back_attack_decider
+1	aw/lightning/main
+1	aw/lightning_rain
+4	aw/lightning_rain_start
+3	aw/mid_range_attack_decider
+3	aw/mid_range_decider
+1	aw/orb/main
+1	aw/orb/player_stay
+1	aw/orb/stay
+3	aw/orb/summon
+1	aw/orb/target_mob
+1	aw/orb/target_player
+2	aw/running_close_range_decider
+1	aw/summon
+4	aw/summon_delayed_lightning
+2	aw/summon_instant_lightning
+1	aw/summon_small_lightning
+2	aw/transition_to/to_abyss
+3	aw/transition_to/to_gael
+2	aw/transition_to/to_heavy
+1	aw/transition_to/to_jump_back
+2	aw/transition_to/to_jump_back_kamehameha
+2	aw/transition_to/to_light
+4	aw/transition_to/to_lightning_jump
+3	aw/transition_to/to_lightning_smash
+2	aw/transition_to/to_nameless
+4	aw/transition_to/to_recovery
+4	aw/transition_to/to_running
+19	aw_abyss
+4	aw_abyss2
+3	aw_abyss3
+3	aw_abyss4
+6	aw_abyss5
+6	aw_abyss6
+6	aw_abyss6_teleport_out
 4	aw_abyss_combo
-2	aw_abyss_recovery
-4	aw_abyss_teleport_in
-2	aw_abyss_teleport_out
-1	aw_backwards
-2	aw_death
-4	aw_gael
-4	aw_gael2
-1	aw_gael2_teleport_out
-3	aw_gael4
-1	aw_gael4_teleport_out
-1	aw_gael_recovery
-3	aw_gael_teleport_in
-1	aw_gael_teleport_out
-3	aw_heavy
-2	aw_heavy_backflip
-1	aw_heavy_backflip2
-2	aw_heavy_recovery
-3	aw_heavy_teleport_in
-1	aw_heavy_teleport_out
-1	aw_jump_back
+3	aw_abyss_old_movement
+7	aw_abyss_recovery
+4	aw_abyss_recovery_to_walking
+9	aw_abyss_teleport_in
+6	aw_abyss_teleport_out
+6	aw_abyss_to_gael
+5	aw_abyss_to_heavy
+5	aw_abyss_to_jump_back
+5	aw_abyss_to_light
+4	aw_abyss_to_lightning_jump
+4	aw_abyss_to_lightning_smash
+5	aw_abyss_to_nameless
+5	aw_abyss_to_running
+1	aw_abyss_to_stab
+6	aw_arena_center
+31	aw_backwards
+4	aw_backwards_to_abyss
+4	aw_backwards_to_gael
+4	aw_backwards_to_heavy
+3	aw_backwards_to_idle
+3	aw_backwards_to_jump_back
+4	aw_backwards_to_light
+4	aw_backwards_to_lightning_jump
+4	aw_backwards_to_lightning_smash
+4	aw_backwards_to_nameless
+4	aw_backwards_to_running
+2	aw_boss_spawn
+1	aw_combo_length
+8	aw_death
+2	aw_death/leaf_76_effects_0
+2	aw_death@110
+16	aw_gael
+9	aw_gael2
+6	aw_gael2_teleport_out
+3	aw_gael3
+9	aw_gael4
+6	aw_gael4_teleport_out
+5	aw_gael_off
+4	aw_gael_recovery
+4	aw_gael_recovery_to_walking
+9	aw_gael_teleport_in
+9	aw_gael_teleport_out
+4	aw_gael_to_abyss
+4	aw_gael_to_heavy
+3	aw_gael_to_jump_back
+4	aw_gael_to_light
+4	aw_gael_to_lightning_jump
+4	aw_gael_to_lightning_smash
+4	aw_gael_to_nameless
+4	aw_gael_to_running
+4	aw_health
+20	aw_heavy
+9	aw_heavy2
+9	aw_heavy2_teleport_out
+5	aw_heavy_backflip
+4	aw_heavy_backflip2
+6	aw_heavy_recovery
+4	aw_heavy_recovery_to_walking
+7	aw_heavy_teleport_in
+7	aw_heavy_teleport_out
+4	aw_heavy_to_abyss
+4	aw_heavy_to_gael
+3	aw_heavy_to_jump_back
+4	aw_heavy_to_light
+4	aw_heavy_to_lightning_jump
+4	aw_heavy_to_lightning_smash
+4	aw_heavy_to_nameless
+4	aw_heavy_to_running
+6	aw_idle
+2	aw_idle/leaf_50_effects_0
+4	aw_idle_to_running
+10	aw_jump_back
+3	aw_jump_back2
+4	aw_jump_back_kamehameha
 1	aw_jump_back_kamehameha_into_aw_kamehameha
-3	aw_light
-1	aw_light_recovery
-3	aw_lightning_jump_recovery
-1	aw_running
+3	aw_jump_back_off
+2	aw_jump_back_running
+4	aw_jump_back_to_abyss
+3	aw_jump_back_to_back
+8	aw_jump_back_to_back_kamehameha
+4	aw_jump_back_to_gael
+4	aw_jump_back_to_lightning_jump
+4	aw_jump_back_to_nameless
+4	aw_jump_back_to_thrust
+3	aw_kamehameha
+20	aw_light
+11	aw_light2
+11	aw_light2_teleport_out
+4	aw_light_recovery
+4	aw_light_recovery_to_walking
+5	aw_light_to_abyss
+5	aw_light_to_gael
+1	aw_light_to_heavy
+4	aw_light_to_jump_back
+4	aw_light_to_lightning_jump
+4	aw_light_to_lightning_smash
+4	aw_light_to_nameless
+4	aw_light_to_running
+13	aw_lightning_jump
+3	aw_lightning_jump2
+3	aw_lightning_jump_off
+2	aw_lightning_jump_og
+6	aw_lightning_jump_recovery
+4	aw_lightning_jump_recovery_to_walking
+4	aw_lightning_jump_teleport_in
+4	aw_lightning_jump_teleport_out
+5	aw_lightning_jump_to_abyss
+5	aw_lightning_jump_to_gael
+5	aw_lightning_jump_to_heavy
+4	aw_lightning_jump_to_jump_back
+5	aw_lightning_jump_to_light
+4	aw_lightning_jump_to_lightning_smash
+4	aw_lightning_jump_to_nameless
+4	aw_lightning_jump_to_running
+10	aw_lightning_smash
+1	aw_lightning_smash_recovery_to_walking
+2	aw_lightning_smash_to_abyss
+2	aw_lightning_smash_to_gael
+2	aw_lightning_smash_to_heavy
+1	aw_lightning_smash_to_jump_back
+2	aw_lightning_smash_to_light
+1	aw_lightning_smash_to_lightning_jump
+1	aw_lightning_smash_to_nameless
+1	aw_lightning_smash_to_running
+10	aw_nameless
+3	aw_nameless2
+3	aw_nameless_off
+3	aw_nameless_old_tp_commands
+3	aw_nameless_recovery
+4	aw_nameless_recovery_to_walking
+6	aw_nameless_to_abyss
+6	aw_nameless_to_gael
+6	aw_nameless_to_heavy
+5	aw_nameless_to_jump_back
+1	aw_nameless_to_kamehameha_jump_back
+6	aw_nameless_to_light
+4	aw_nameless_to_lightning_jump
+4	aw_nameless_to_lightning_smash
+4	aw_nameless_to_running
+3	aw_og_abyss_watchers
+3	aw_og_gael_jump
+2	aw_old_running_to_heavy_swing
+3	aw_phase_change
+3	aw_phase_change/leaf_284_effects_0
+3	aw_phase_change2
+2	aw_phase_change_part_2
+2	aw_phase_change_part_3
+9	aw_recovery_to_backwards
+3	aw_recovery_to_idle
+3	aw_recovery_to_running
+9	aw_recovery_to_walking
+39	aw_running
+1	aw_running@10
+5	aw_running_to_abyss
+3	aw_running_to_backwards
+5	aw_running_to_gael
+5	aw_running_to_heavy
+4	aw_running_to_jump_back
+5	aw_running_to_light
+4	aw_running_to_lightning_jump
+4	aw_running_to_lightning_smash
+4	aw_running_to_nameless
+3	aw_running_to_thrust
 1	aw_scream
-1	aw_walking
+3	aw_spawning
+2	aw_spawning/leaf_80_effects_0
+3	aw_spawning2
+2	aw_spawning2/leaf_80_effects_0
+5	aw_thrust
+3	aw_thrust2
+3	aw_thrust3
+32	aw_walking
 3	awake
 4	awaken
 1	awakening_four
@@ -8468,10 +8891,23 @@
 1	backstory
 1	backup
 3	backups
-4	backwards
-3	backwards_to_idle
-1	backwards_to_lightning_throw
-1	backwards_to_malkor_fire_cracks
+82	backwards
+2	backwards/leaf_35_effects_0
+3	backwards_teleport_out
+12	backwards_to_abyss
+12	backwards_to_gael
+12	backwards_to_heavy
+21	backwards_to_idle
+17	backwards_to_jump_back
+12	backwards_to_light
+13	backwards_to_lightning_jump
+12	backwards_to_lightning_smash
+10	backwards_to_lightning_throw
+5	backwards_to_malkor_fire_cracks
+2	backwards_to_malkor_fire_cracks/leaf_13_effects_0
+2	backwards_to_malkor_fire_cracks/leaf_33_effects_0
+12	backwards_to_nameless
+12	backwards_to_running
 3	bad
 1	bad guy
 1	bad wisp
@@ -8634,8 +9070,10 @@
 1	be silent
 1	beacon
 1	bead
-15	beam
+17	beam
 1	beam (TremorAttacks)
+1	beam2_behind
+1	beam2_front
 4	beamEnd
 1	beamSearchBeamSize
 1	beamSearchPatience
@@ -8646,10 +9084,12 @@
 1	beam_anchor_center
 1	beam_anchor_left
 1	beam_anchor_right
+1	beam_behind
 1	beam_burst
 4	beam_charge
 2	beam_end
 4	beam_fire
+1	beam_front
 2	beam_hum
 2	beam_left
 1	beam_middle
@@ -8758,7 +9198,7 @@
 4	bielggBladePreviousX
 3	bielggBladePreviousY
 3	bielggBladePreviousZ
-1	big
+8	big
 1	big bad
 1	big boss
 1	big hug
@@ -8804,6 +9244,7 @@
 1	black_hole_controller
 1	black_star_cascade
 3	black_sun_collapse
+4	blackflame_wave
 1	blackout
 1	blackstone
 1	blackstone_pillar
@@ -8857,6 +9298,9 @@
 4	block/rune
 2	block/skeleton
 1	block/wall_torch
+1	block:
+10	block:cracked_deepslate_bricks
+8	block:deepslate_bricks
 1	blockVanillaEffects
 44	block_factorys_bosses
 2	block_factorys_bosses:
@@ -8931,7 +9375,7 @@
 1	bone_block_side
 1	bone_block_top
 1	bone_meal
-9	bones
+10	bones
 1	boogie
 2	bookmark
 1	bookmark this
@@ -8944,6 +9388,7 @@
 3	boots
 3	bored
 1	bored boring
+1	bored_face
 2	born
 9	boros
 1	boros_
@@ -8971,18 +9416,34 @@
 1	bossRadarOpacity
 1	bossRadarRange
 1	bossRadarSize
+9	boss_active
+3	boss_damage_hitbox
+49	boss_difficulty
 3	boss_fights.json
+60	boss_health
 3	boss_kills.json
+148	boss_mode
+13	boss_number
+788	boss_phase
+9	boss_phase_2
+18	boss_phase_change
 1	boss_phases
+11	boss_previous_health
 1	boss_quote
 1	boss_radar
 2	boss_rewards.js
 2	boss_room
 1	boss_stand
+3	boss_start_initialized
+20	boss_target
 1	boss_telegraph
 1	boss_time
 1	boss_untracked
+6	boss_waiting
+6	boss_waiting_timer
 1	boss_weapon
+9	bossbar_timer
+5	bossbars_enabled
 1	bossdmg.
 28	bosses
 1	bosses beaten
@@ -9015,7 +9476,7 @@
 2	bounties
 1	bouquet
 1	bout
-12	bow
+15	bow
 1	bow_sub
 1	bows
 5	box
@@ -9238,7 +9699,7 @@
 1	campMaxStrength
 1	campPatrolSeconds
 1	campSpacing
-1	campfire_cosy_smoke
+10	campfire_cosy_smoke
 2	camps
 16	can
 1	can i craft
@@ -9375,11 +9836,14 @@
 1	cataclysm:wither_assualt_shoulder_weapon|cataclysm:the_annihilator|minecraft:firework_rocket
 1	cataclysm:witherite_ingot|minecraft:netherite_ingot
 1	catacomb
+2	catacombs
 1	catacombs/arena_part
+2	catacombs_of_carthus
 2	catch
 1	catch me
 1	catch ya
 1	catch you later
+5	catched_lightning
 1	caterpillar_foods
 1	catmull
 2	catmullrom
@@ -9513,6 +9977,14 @@
 1	chunk
 1	church
 1	ciao
+3	cinder
+5	cinder/
+1	cinder/effective_for_bosses
+1	cinder/magic_damage
+3	cinder/original_bosses
+3	cinder/voids
+3	cinder/voids_except_light
+2	cinder_rig
 2	cine.groidcinematics.azazel.
 1	cine.groidcinematics.azazel.title
 1	cine.groidcinematics.azazel.true_
@@ -9640,6 +10112,7 @@
 1	cine_station_
 2	cinematic
 1	circle
+7	circle_invisible
 1	ck
 2	clash_detonation
 4	class_
@@ -9672,11 +10145,13 @@
 2	client_stunned
 1	clinging
 1	clip
-2	clips
+3	clips
 1	cloaked
 1	cloaked_cooldown
-1	clock_appearing_slower
-2	clock_spinning_loop_slower2
+1	clock
+3	clock_appearing_slower
+22	clock_mode
+5	clock_spinning_loop_slower2
 10	clone
 1	clone_1_seal.png
 1	clone_2_emerge.png
@@ -9738,6 +10213,8 @@
 1	combet
 4	combo
 2	combo_attack
+202	combo_meter
+4	combo_test_rotation_fixed
 6	come
 1	come around more
 2	come back
@@ -10120,6 +10597,7 @@
 8	curios
 1	curios replace feet 0 @s with cataclysm:sturdy_boots
 1	curios replace hands 0 @s with cataclysm:blazing_grips
+820	current_animation
 6	curse
 1	curse_power
 1	cursed
@@ -10131,7 +10609,15 @@
 1	custom
 12	cut
 1	cutie
-4	cutscene
+5	cutscene
+4	cutscene_part1
+4	cutscene_part1/leaf_0_effects_0
+4	cutscene_part2
+5	cutscene_part2/leaf_192_effects_0
+5	cutscene_part3
+3	cutscene_part3/leaf_33_effects_0
+3	cutscene_swing_attack
+63	cutscene_timer
 1	cuz
 1	cya
 6	cyan
@@ -10184,6 +10670,8 @@
 2	damageCaps
 1	damageShift
 1	damage_audit.txt
+97	damage_mode
+15	damage_taken
 2	damageaudit
 1	damn
 1	danc
@@ -10254,7 +10742,7 @@
 1	dbg_
 1	dboss_%d.png
 1	deactivate
-11	dead
+12	dead
 1	dead, respawning
 1	dead_bush
 1	dead_sun_strike
@@ -10264,11 +10752,16 @@
 1	dead_wood_stairs
 1	deal
 1	dear
-78	death
+109	death
 1	death count
 1	death.sub
+4	death/leaf_0_effects_0
+7	death/leaf_145_effects_0
+1	death/leaf_52_effects_0
+2	death/leaf_62_effects_0
+2	death/leaf_80_effects_0
 1	death1
-1	death2
+10	death2
 1	death3
 1	deathBudgetMinimum
 1	deathBudgetMultiplier
@@ -10322,15 +10815,22 @@
 2	deepslate_sentinel
 1	deepslate_teleporter
 1	deepslatesentinelmodel
-3	default
+145	default
+1	default.new2
 1	defeat it
-2	defeat_melkor
+1	defeat_aw
+1	defeat_lothric
+3	defeat_melkor
 1	defeat_night_lord
 1	defeat_nl
+1	defeat_soc
 2	defeated
+2	defeated_abyss_watchers
+1	defeated_lothric
 3	defence
 1	defend
 1	defense
+5	delayed_lightning
 2	delete
 1	delete spot
 1	delete that spot
@@ -10394,6 +10894,9 @@
 1	despawnMode
 1	despawnRadius
 1	detectLanguage
+3	detection
+297	detection_number
+7	detection_timer
 8	detonationDelay
 4	detonationHitEntity
 8	detonationPending
@@ -10477,6 +10980,9 @@
 1	dir_skeleton
 1	dir_spawner
 1	dir_trade
+10	direct_attack
+4	direct_attack/leaf_0_effects_0
+2	direct_attack/leaf_10_effects_0
 4	direction
 3	dirge_drummer
 1	dirt
@@ -10498,7 +11004,7 @@
 3	disk2
 1	dismiss
 1	dispelling
-2	display
+3	display
 1	dissable
 2	distance
 1	distortion_entity
@@ -10808,6 +11314,8 @@
 2	dusk
 5	dust
 1	dust:
+1	dust_color_transition:
+5	dust_color_transition:0.25,0.25,0.25,1,0.75,0.75,0.75
 1	dust_particle
 1	dust_rise
 1	dwarven
@@ -10947,6 +11455,7 @@
 1	elaborate
 1	elastic
 1	elder_guardian
+3	electric_spark
 2	element
 1	elemental_projectile
 1	elemental_sword_sci-fi_attack_01
@@ -10995,6 +11504,7 @@
 1	emperor_scorpion_roar
 1	emperor_scorpion_sting
 163	empty
+17	empty_hand
 1	en
 1	enabel
 4	enable
@@ -11023,13 +11533,20 @@
 1	end_dragon
 3	end_fire
 3	end_gate
+6	end_heavy_swing
+2	end_heavy_swing/leaf_20_effects_0
 1	end_highlands
 2	end_ledger
 1	end_midlands
+1	end_of_fire
 1	end_of_harden_state
 2	end_return
+29	end_rod
 2	end_sea
 1	end_sit
+9	end_swing_attack
+2	end_swing_attack/leaf_12_effects_0
+3	end_swing_attack2
 3	end_weight
 1	ender guardian
 4	ender pearl
@@ -11193,6 +11710,9 @@
 1	entityBasedHpDamage
 1	entityId
 1	entity_refraction
+1	entity_translucent_cull
+1	entity_translucent_emissive_cull
+1	entity_translucent_emissive_cull_depth
 2	entrance
 1	entranceDarknessStrength
 1	entranceInvulnerableTicks
@@ -11469,15 +11989,24 @@
 6	f_strike
 8	f_summon
 3	f_thanks
+1	fa.lothran.swing
 1	fa233e1c-4180-4865-b01b-bcce9785aca3
 4	face
 3	facet
 2	facet_cut
 3	facing
+49	facing_target
 10	fact
 2	fact2
 1	factory
 1	facts
+1	fade_1
+1	fade_2
+1	fade_3
+1	fade_4
+6	fade_away_1
+5	fade_away_2
+5	fade_away_3
 1	fail
 1	failed (?:a|the|my) (?:test|exam|class)
 1	failed my test
@@ -11504,6 +12033,8 @@
 1	fallen_warrior
 3	falling
 1	fallingStalactite
+1	falling_dust:
+55	falling_dust:red_concrete
 1	falling_star
 1	fallingstar
 1	fallow
@@ -11518,7 +12049,54 @@
 2	farewell
 1	farm farming crops wheat
 2	farmer
+3	farron_fire_sword
+3	farron_greatsword
+1	farron_sword_hit_warden
 10	fast
+9	fast_above_attack
+3	fast_above_attack/leaf_0_effects_0
+2	fast_above_attack/leaf_15_effects_0
+10	fast_direct_attack
+4	fast_direct_attack/leaf_0_effects_0
+2	fast_direct_attack/leaf_10_effects_0
+7	fast_end_heavy_swing
+2	fast_end_heavy_swing/leaf_13_effects_0
+10	fast_end_swing_attack
+2	fast_end_swing_attack/leaf_8_effects_0
+7	fast_heavy_swing
+5	fast_idle_loop
+5	fast_idle_tp_in
+5	fast_light_above_attack
+4	fast_light_above_attack/leaf_0_effects_0
+2	fast_light_above_attack/leaf_16_effects_0
+8	fast_light_slam_down
+2	fast_light_slam_down/leaf_15_effects_0
+4	fast_light_slam_down/leaf_1_effects_0
+4	fast_light_slam_down/leaf_2_effects_0
+5	fast_light_swing_attack
+7	fast_light_wave
+2	fast_light_wave/leaf_0_effects_0
+6	fast_over_head
+9	fast_slam_down
+2	fast_slam_down/leaf_15_effects_0
+9	fast_spinning
+2	fast_spinning/leaf_0_effects_0
+2	fast_spinning/leaf_4_effects_0
+6	fast_swing_attack
+7	fast_tp_in_above_attack
+2	fast_tp_in_above_attack/leaf_0_effects_0
+7	fast_tp_in_direct_attack
+2	fast_tp_in_direct_attack/leaf_0_effects_0
+7	fast_tp_in_heavy_swing
+3	fast_tp_in_heavy_swing/leaf_0_effects_0
+7	fast_tp_in_over_head
+3	fast_tp_in_over_head/leaf_0_effects_0
+9	fast_tp_in_slam_down
+3	fast_tp_in_slam_down/leaf_0_effects_0
+2	fast_tp_in_slam_down/leaf_22_effects_0
+2	fast_tp_in_slam_down/leaf_29_effects_0
+7	fast_tp_in_swing_attack
+3	fast_tp_in_swing_attack/leaf_0_effects_0
 1	faster
 1	fat
 4	fav
@@ -11599,6 +12177,7 @@
 2	filter
 2	final
 1	finalThemeStarted
+5	final_boss_attack_health
 4	final_dive
 2	final_sentence
 1	final_state
@@ -11621,7 +12200,7 @@
 93	finger_6
 1	finisher
 1	finisherWeapon
-13	fire
+19	fire
 1	fire king
 1	fireToNextGapTicks
 1	fire_aspect
@@ -11634,14 +12213,22 @@
 3	fire_cracks_combo
 5	fire_fly
 1	fire_key2
+3	fire_linked
 1	fire_protection
-2	fire_wave
+18	fire_slash
+4	fire_slash_mirrored
+26	fire_strike
+9	fire_sweep
+21	fire_sword
+7	fire_sword_mirrored
+3	fire_wave
 11	fireball
 1	fireballDamage
 1	fireballHealthThreshold
 1	fireballIntervalTicks
 1	fireballSpeed
 3	firefly
+3	firelink_greatsword
 1	fires all three gravity beams
 1	fires the blue gravity beam (grab and throw)
 1	fires the purple gravity beam (grab, throw and burn)
@@ -11667,9 +12254,10 @@
 1	fixstats
 9	flag
 2	flags
-1	flame
+29	flame
 1	flame_ball_particle
 1	flame_glob_particle
+4	flame_wave
 1	flamed_upgrade_smithing_template
 3	flapping
 2	flare
@@ -11717,10 +12305,16 @@
 1	foes_%s_%d.png
 3	foes_lineup
 1	foes_lineup_
+1	fog_wall
 3	follow
 1	follow me
 1	followin
 1	following
+1	followup
+4	followup_fast_light_slam_down
+4	followup_fast_light_slam_down/leaf_0_effects_0
+2	followup_fast_light_slam_down/leaf_15_effects_0
+4	followup_fast_light_wave
 1	fond
 12	food
 1	food's
@@ -11738,6 +12332,8 @@
 1	for me
 2	for now
 1	for phase 2. At 1.0 that is 500 per phase, 1000 over the whole fight.
+1	for the whole fight; matches Ignis
+1	for the whole fight; matches Scylla
 4	force
 2	forcedYaw
 14	forceload add 
@@ -11797,6 +12393,7 @@
 2	fragment_cluster
 2	fragment_hoard
 8	fragments
+1	frames
 2	frd_hound
 2	frd_scout
 1	freakager
@@ -11862,6 +12459,7 @@
 2	funeral_constellation
 1	fungal_reserve
 2	funny
+1	furthest
 1	fury
 1	fwoosh
 9	fx
@@ -11908,13 +12506,27 @@
 5	g_harvest
 3	g_lookup
 1	g_near
+1	g_o_t
 5	g_present
 6	g_read
 7	g_toward
-9	gael
-5	gael_recovery
-1	gael_teleport_in
-1	gael_teleport_out
+49	gael
+8	gael2
+3	gael3
+5	gael4
+8	gael_off
+22	gael_recovery
+5	gael_recovery_to_walking
+7	gael_teleport_in
+7	gael_teleport_out
+12	gael_to_abyss
+12	gael_to_heavy
+17	gael_to_jump_back
+12	gael_to_light
+13	gael_to_lightning_jump
+12	gael_to_lightning_smash
+12	gael_to_nameless
+12	gael_to_running
 2	gain
 1	gained.1
 1	gained.2
@@ -11997,7 +12609,7 @@
 1	genius
 1	genuine multi-hit weapons with it.
 1	geo
-1	geo/
+2	geo/
 1	geo/abyssal/abyssal_corrupter.geo.json
 2	geo/antarchy/
 1	geo/antarchy/basilisk.geo.json
@@ -12125,7 +12737,18 @@
 1	gifft
 10	gift
 1	gifts
-3	gigant_lightning_bolt
+27	gigant_lightning
+17	gigant_lightning_bolt
+3	gigant_lightning_bolt/leaf_243_effects_0
+5	gigant_lightning_bolt/leaf_43_effects_0
+3	gigant_lightning_bolt/leaf_81_effects_0
+3	gigant_lightning_bolt/leaf_82_effects_0
+2	gigant_lightning_bolt/leaf_84_effects_0
+6	gigant_lightning_bolt2
+3	gigant_lightning_bolt_off
+2	gigant_lightning_bolt_off/leaf_243_effects_0
+4	gigant_lightning_bolt_off/leaf_43_effects_0
+3	gigant_lightning_meter
 2	gilded
 6	gilded_occultore
 1	gills
@@ -12174,7 +12797,10 @@
 16	glow
 2	glow_berries
 2	glow_ink_sac
-3	glowing
+66	glowing
+27	glowing_blackflame
+27	glowing_flame
+28	glowing_ice
 1	glowing_translucent
 1	glowstick
 1	glowstone
@@ -12544,10 +13170,17 @@
 1	groid scylla lab
 2	groid scylla seek
 1	groid slopstrocity arena
+1	groid soulslike abyss_watcher spawn
+1	groid soulslike arena catacombs
 1	groid soulslike arena keep
+1	groid soulslike arena kiln
+1	groid soulslike arena lothric
 1	groid soulslike arena tree
+1	groid soulslike lothric spawn
 1	groid soulslike melkor spawn
 1	groid soulslike nightlord spawn
+1	groid soulslike soul_of_cinder spawn
+1	groid soulslike time_eraser spawn
 1	groid tremor death
 1	groid tremor hp 30
 2	groid tremor hp 60
@@ -12668,10 +13301,11 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-412	groidcinematics
+437	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
+1	groidcinematics-cinder.toml
 1	groidcinematics-damagecaps.json
 1	groidcinematics-devourer-client.toml
 1	groidcinematics-devourer.toml
@@ -12680,6 +13314,7 @@
 1	groidcinematics/memory
 2	groidcinematics/memory/
 11	groidcinematics:
+1	groidcinematics:abyss_watcher
 2	groidcinematics:abyssal_corrupter
 1	groidcinematics:altar_statue
 2	groidcinematics:ancient_wraith
@@ -12751,6 +13386,7 @@
 1	groidcinematics:leivekilth_part
 1	groidcinematics:leivekilth_tail
 1	groidcinematics:lord_of_gehinnom
+1	groidcinematics:lothric
 1	groidcinematics:m3h_
 6	groidcinematics:m3h_amphibianambient
 6	groidcinematics:m3h_arzu_damage
@@ -12846,12 +13482,16 @@
 1	groidcinematics:skrythe_part
 1	groidcinematics:skrythe_tail
 2	groidcinematics:slated
+1	groidcinematics:slb.soc.music.1
+1	groidcinematics:slb.soc.music.2
+1	groidcinematics:slb.te.music.
 1	groidcinematics:slopstrocity
 1	groidcinematics:smashed_ground_effect
 1	groidcinematics:soul_clerk
 1	groidcinematics:soul_clone
 1	groidcinematics:soul_fx
 1	groidcinematics:soul_hound
+1	groidcinematics:soul_of_cinder
 2	groidcinematics:soul_rider
 1	groidcinematics:soul_rider_knight
 1	groidcinematics:soul_skeleton
@@ -12864,6 +13504,7 @@
 2	groidcinematics:textures/entity/infinitygolem/nothing.png
 9	groidcinematics:textures/m3h/entities/wildassault.png
 1	groidcinematics:textures/mechmonstrosity/entities/mba03.png
+1	groidcinematics:time_eraser
 1	groidcinematics:treacherous_candle
 1	groidcinematics:veilkeeper
 2	groidcinematics:viewdummy
@@ -12883,6 +13524,7 @@
 1	groidcinematics_boss_gates
 1	groidcinematics_bossfix
 1	groidcinematics_brain
+2	groidcinematics_cinder_arenas
 1	groidcinematics_ears
 1	groidcinematics_hunt
 1	groidcinematics_seal_veil_
@@ -13204,16 +13846,31 @@
 2	heavenbreaker_rush
 2	heavenfall_arsenal
 1	heaving_ground_effect
-16	heavy
-4	heavy_alternative
+63	heavy
+5	heavy2
+8	heavy_alternative
 1	heavy_attack
-3	heavy_backflip
-2	heavy_backflip2
-2	heavy_backflip_teleport_out
+11	heavy_backflip
+11	heavy_backflip2
+6	heavy_backflip_teleport_out
 3	heavy_combo2
-5	heavy_recovery
-1	heavy_teleport_in
-1	heavy_teleport_out
+6	heavy_end
+3	heavy_off
+18	heavy_recovery
+5	heavy_recovery_to_walking
+8	heavy_swing
+4	heavy_swing2
+7	heavy_swing_end_tp_away
+5	heavy_teleport_in
+5	heavy_teleport_out
+12	heavy_to_abyss
+12	heavy_to_gael
+17	heavy_to_jump_back
+12	heavy_to_light
+13	heavy_to_lightning_jump
+12	heavy_to_lightning_smash
+12	heavy_to_nameless
+12	heavy_to_running
 1	heavymonsterambient
 1	heavyshot
 3	heel
@@ -13390,6 +14047,7 @@
 1	hit, so changes apply immediately.
 1	hit_effect
 1	hit_fire
+5	hitbox/mount
 2	hits
 1	hits knock things further back.
 1	hits set things on fire.
@@ -13417,7 +14075,7 @@
 1	hollow
 1	holm
 1	hologram
-11	holy
+16	holy
 1	holyCult
 2	holycult
 1	holycult_land.png
@@ -13483,7 +14141,7 @@
 2	host_test
 3	host_u
 2	hostfx
-3	hostile
+668	hostile
 1	hostile mob
 1	hostile mobs
 2	hostiles
@@ -13759,7 +14417,7 @@
 4	i_roar
 2	i_there
 2	iam
-4	ice
+6	ice
 3	ice_ball
 1	ice_cream
 1	ice_key2
@@ -13767,6 +14425,7 @@
 3	ice_spike
 1	ice_spike_marker
 2	ice_spikes
+6	ice_wave
 5	iceball
 1	icecream
 1	icespikemarkermodel
@@ -13779,19 +14438,28 @@
 1	identify this item
 3	idiot
 1	idk
-91	idle
+115	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
 1	idle_P2
 1	idle_controller
+3	idle_end_jump
+4	idle_end_tp_away
+3	idle_end_tp_away/leaf_32_effects_0
+5	idle_end_tp_away/leaf_37_effects_0
+7	idle_loop
+2	idle_loop/leaf_90_effects_0
 1	idle_to_knocked_down
+14	idle_to_running
+7	idle_tp_in
+4	idle_tp_in/leaf_0_effects_0
 2	idx
 5	ies
 1	if
 1	ight
 1	ignathos
-23	ignis
+27	ignis
 3	ignis_berserk
 3	ignis_death
 3	ignis_intro
@@ -13849,7 +14517,7 @@
 2	imperial_halo_barrage
 1	impersonate
 2	impression
-8	in
+79	in
 1	in 
 1	in for you. He is 340 blocks long, so which end is near you matters
 1	in the 
@@ -13858,12 +14526,24 @@
 1	in the memory: full health, food, no experience, no effects, no absorption (hp 
 1	in the memory: max health is the body's (
 1	in the memory: no marked sword, the kit sword
+1	in the tag groidcinematics:cinder/magic_damage, e.g. Iron's Spells 'n Spellbooks). 1.0 changes nothing, 0.5 halves it.
 1	in the water
 1	in this group
 1	in vent ory
 1	in ventory
+120	in1
 3	inFire
 3	inWall
+64	in_boss_fight
+1	inc_all_invisible
+1	inc_axe
+1	inc_axe_handle
+2	inc_glowing
+2	incantation_end_heavy_swing
+2	incantation_heavy_swing
+3	incantation_light_slam_down
+3	incantation_light_wave
+3	incantation_spinning
 1	incarnation
 1	index
 2	index-
@@ -13899,6 +14579,7 @@
 1	input_ids
 1	inspect this
 1	inspect this item
+5	instant_lightning
 1	instead
 1	instructions
 1	interesting
@@ -13912,7 +14593,12 @@
 9	intro_animation
 2	intro_ashes
 3	intro_burn
-1	intro_cutscene
+7	intro_cutscene
+5	intro_cutscene/leaf_40_effects_0
+3	intro_cutscene_old
+4	intro_cutscene_old/leaf_220_effects_0
+3	intro_cutscene_old2
+4	intro_cutscene_old2/leaf_0_effects_0
 2	intro_dark
 3	intro_domain
 2	intro_helvar
@@ -13928,6 +14614,7 @@
 1	inverted_immune
 3	invisibility_attack
 3	invisibility_start
+27	invisible
 1	invo
 1	invoker
 7	invulnerability_window
@@ -13938,6 +14625,7 @@
 4	iron
 1	iron_
 1	iron_ingot
+1	iron_sword
 1	ironforged
 1	irons_spellbooks
 1	irony
@@ -14082,6 +14770,7 @@
 1	item/weapon/soul_great_sword
 1	item/weapon/soul_great_sword_omen
 1	itemGroup.groidcinematics.abyssal_corrupter
+1	itemGroup.groidcinematics.cinder
 1	itemGroup.groidcinematics.devourer
 1	itemGroup.groidcinematics.soulslike
 2	item_display
@@ -14117,16 +14806,34 @@
 1	juggl
 3	juggle
 6	jump
+132	jump_animation
 2	jump_attack
 2	jump_attack_2
-12	jump_back
-1	jump_back_to_malkor_fire_cracks_combo
-1	jump_back_to_running_sideways_part1
-1	jump_back_to_thrust
+4	jump_attack_to_running
+51	jump_back
+9	jump_back2
+12	jump_back_kamehameha
+4	jump_back_light_swing
+3	jump_back_off
+4	jump_back_running
+12	jump_back_to_abyss
+9	jump_back_to_back
+22	jump_back_to_back_kamehameha
+12	jump_back_to_gael
+13	jump_back_to_lightning_jump
+5	jump_back_to_malkor_fire_cracks_combo
+2	jump_back_to_malkor_fire_cracks_combo/leaf_14_effects_0
+2	jump_back_to_malkor_fire_cracks_combo/leaf_34_effects_0
+12	jump_back_to_nameless
+5	jump_back_to_running_sideways_part1
+2	jump_back_to_running_sideways_part1@29
+13	jump_back_to_thrust
 3	jump_end
 1	jump_loop
+13	jump_meter
 1	jump_smash
 1	jump_start
+139	jump_to_marker
 1	jungle
 1	jungle_sapling
 6	junk
@@ -14236,10 +14943,23 @@
 1	kaizo_roaring_knife
 1	kaizo_slash
 2	kall_
-1	kamehameha
+23	kamehameha
+9	kamehameha2
 2	kamehameha_beam
+33	kamehameha_meter
 2	kamehameha_orb
-2	kamehameha_recovery
+2	kamehameha_orbs
+17	kamehameha_recovery
+6	kamehameha_recovery_to_walking
+17	kamehameha_to_abyss
+17	kamehameha_to_gael
+17	kamehameha_to_heavy
+21	kamehameha_to_jump_back
+17	kamehameha_to_light
+1	kamehameha_to_lightning_jump
+1	kamehameha_to_lightning_smash
+13	kamehameha_to_nameless
+13	kamehameha_to_running
 1	katana
 54	kc
 3	kc_hit
@@ -14358,6 +15078,8 @@
 1	kill_heal
 8	killer
 12	kills
+2	kiln
+2	kiln_of_the_first_flame
 7	kind
 1	kind_
 1	kind_cure
@@ -14405,7 +15127,7 @@
 1	kneel_broken
 2	knifeDanceActive
 2	knifeDanceTimer
-6	knight
+7	knight
 1	knight blow (KaizoCombat)
 1	knight/flame_%02d
 1	knight/gust_%02d
@@ -14495,6 +15217,7 @@
 1	l8r
 1	l_beam
 2	l_saber2
+4	l_w_i
 5	la_1
 6	la_2
 5	la_3
@@ -14824,37 +15547,92 @@
 1	lifesaver
 2	lifesteal
 9	lifetime
-10	light
+54	light
 1	light me up
 1	light the way
+5	light2
 2	lightBall
-4	light_alternative
-2	light_circle
+8	light_alternative
+3	light_alternative_old
+4	light_circle
 3	light_combo2
 1	light_heavy_attack
+3	light_off
 1	light_purple
-3	light_recovery
-1	light_teleport_out
+16	light_recovery
+5	light_recovery_to_walking
+6	light_slam_down
+3	light_slam_down/leaf_0_effects_0
+2	light_slam_down/leaf_13_effects_0
+12	light_slam_meter
+4	light_swing2
+4	light_swing3
+4	light_swing_to_running
+5	light_teleport_out
+15	light_to_abyss
+15	light_to_gael
+3	light_to_heavy
+20	light_to_jump_back
+13	light_to_lightning_jump
+12	light_to_lightning_smash
+12	light_to_nameless
+12	light_to_running
+6	light_to_running2
+12	light_wave
+2	light_wave/leaf_0_effects_0
+3	light_wave2
+1	light_wave_meter
+2	light_wave_miracle
 1	lighting
 1	lighting.frag
-10	lightning
+30	lightning
 1	lightning/impact
 1	lightning/strike
 1	lightning/warn
 2	lightningBolt
-1	lightning_catch
-1	lightning_jump
-5	lightning_jump_recovery
+13	lightning_catch
+9	lightning_catch2
+9	lightning_catch3
+9	lightning_catch5
+5	lightning_catch_teleport_out
+39	lightning_jump
+9	lightning_jump2
+3	lightning_jump_off
+4	lightning_jump_og
+18	lightning_jump_recovery
+1	lightning_jump_recovery/leaf_20_effects_0
+5	lightning_jump_recovery_to_walking
+15	lightning_jump_to_abyss
+15	lightning_jump_to_gael
+15	lightning_jump_to_heavy
+20	lightning_jump_to_jump_back
+15	lightning_jump_to_light
+5	lightning_jump_to_lightning_jump
+12	lightning_jump_to_lightning_smash
+12	lightning_jump_to_nameless
+12	lightning_jump_to_running
+57	lightning_meter
 1	lightning_rod
 1	lightning_shockwave
-2	lightning_smash
-1	lightning_smash_recovery
-1	lightning_smash_teleport_out
-1	lightning_spear
+44	lightning_smash
+9	lightning_smash2
+11	lightning_smash3
+13	lightning_smash_recovery
+5	lightning_smash_recovery_to_walking
+5	lightning_smash_teleport_out
+15	lightning_smash_to_abyss
+15	lightning_smash_to_gael
+15	lightning_smash_to_heavy
+20	lightning_smash_to_jump_back
+15	lightning_smash_to_light
+13	lightning_smash_to_lightning_jump
+12	lightning_smash_to_nameless
+12	lightning_smash_to_running
+26	lightning_spear
 1	lightning_storm
 1	lightning_storm,gum_wall,toss,crush,eagledrop,kicklaugh
 1	lightning_strike
-3	lightning_sword
+76	lightning_sword
 3	lightning_sword2
 1	lights
 7	like
@@ -14869,6 +15647,7 @@
 2	linger
 2	link_max
 2	link_min
+1	link_the_flame
 1	linux
 1	linux-
 1	linux-x86-64
@@ -14883,6 +15662,7 @@
 2	little
 2	lmao
 1	lmfao
+1	lo
 1	loadLibrary
 5	locate
 1	location
@@ -14947,8 +15727,9 @@
 1	looking
 1	looks
 9	loom
-11	loop
+15	loop
 1	loop the loop
+3	loop2
 2	loops
 10	loot
 2	loot give @s loot groid:gated
@@ -15079,6 +15860,96 @@
 1	lost without you
 1	lost=%-3d pool=%d e.g. %s
 2	lot
+1	lothran/advancement_tag
+2	lothran/attack_decider/close
+2	lothran/attack_decider/far
+2	lothran/attacks/above_attack/run
+2	lothran/attacks/direct_attack/run
+2	lothran/attacks/heavy_end
+2	lothran/attacks/heavy_swing/run
+6	lothran/attacks/heavy_swing_tp/run
+4	lothran/attacks/light_wave/run
+6	lothran/attacks/slam_down_tp/run
+2	lothran/attacks/swing/run
+2	lothran/attacks/swing_end
+6	lothran/attacks/swing_tp/run
+2	lothran/boss_bar
+2	lothran/boss_died
+9	lothran/boss_reset
+2	lothran/boss_start
+11	lothran/epicfight_stamina
+1	lothran/epicfight_staminaexecute
+3	lothran/idle_end_decider
+1	lothran/init
+1	lothran/jump_to_marker
+1	lothran/jump_to_marker_end
+1	lothran/left_followup_swing_attack_decider
+1	lothran/light_slam
+1	lothran/light_wave
+1	lothran/main
+1	lothran/obtain_random_incantation
+1	lothran/outdated_attacks/swing/run
+1	lothran/outdated_slam_attack_decider/attack_decider
+1	lothran/outdated_slam_attack_decider/both
+1	lothran/outdated_slam_attack_decider/close
+1	lothran/outdated_slam_attack_decider/far
+1	lothran/outdated_slam_attack_decider/rng_close
+1	lothran/outdated_slam_attack_decider/rng_far
+1	lothran/outdated_swing_attack_decider/attack_decider
+1	lothran/outdated_swing_attack_decider/both
+1	lothran/outdated_swing_attack_decider/close
+1	lothran/outdated_swing_attack_decider/far
+1	lothran/outdated_swing_attack_decider/rng_close
+1	lothran/outdated_swing_attack_decider/rng_far
+1	lothran/player_advancement
+1	lothran/player_entering_fight
+1	lothran/player_start
+23	lothran/range_decider
+7	lothran/rng_plus_1
+4	lothran/rng_plus_2
+1	lothran/second_phase_cutscene
+6	lothran/slam_attack_decider
+1	lothran/slam_down_dmg/
+6	lothran/slam_down_dmg/difficult
+6	lothran/slam_down_dmg/easy
+7	lothran/slam_down_dmg/hard
+7	lothran/slam_down_dmg/hardcore
+7	lothran/slam_down_dmg/normal
+1	lothran/spinning
+1	lothran/spinning_change_direction
+1	lothran/start_range_decider
+12	lothran/swing_attack_decider
+1	lothran/swing_attack_dmg/
+2	lothran/swing_attack_dmg/difficult
+2	lothran/swing_attack_dmg/easy
+2	lothran/swing_attack_dmg/hard
+2	lothran/swing_attack_dmg/hardcore
+2	lothran/swing_attack_dmg/normal
+1	lothran/teleport
+1	lothran/third_phase_cutscene
+1	lothran/third_phase_cutscene/init
+1	lothran/third_phase_cutscene/main
+1	lothran_archer
+1	lothran_black_knight
+2	lothran_boss_test_1
+2	lothran_cutscene
+1	lothran_deserter
+1	lothran_deserter_2
+1	lothran_deserter_3
+1	lothran_detect
+2	lothran_door
+1	lothran_door_facing
+1	lothran_fog_wall
+1	lothran_fog_wall_facing
+3	lothran_health
+1	lothran_incantations
+1	lothran_knight
+1	lothran_player_tp
+1	lothran_spawn
+656	lothran_weapon_element
+6	lothric
+7	lothric_castle
+1	lothric_spawn_egg
 6	love
 1	love u
 1	love ya
@@ -15205,7 +16076,7 @@
 2	mah
 2	mai
 3	mail
-49	main
+50	main
 1	mainBooster
 21	main_controller
 1	main_path
@@ -15238,10 +16109,26 @@
 1	maledictus_rise_short
 1	maledictuscard
 1	maledictusdeath
-2	malkor_heavy_combo2_part2
-1	malkor_jump_attack_2
-2	malkor_light_combo_part2
-1	malkor_running_sideways_part2
+3	malkor_fire_cracks_combo
+3	malkor_heavy_combo2_part1
+8	malkor_heavy_combo2_part2
+4	malkor_heavy_combo2_part3
+3	malkor_heavy_combo2_part4
+3	malkor_jump
+3	malkor_jump2
+6	malkor_jump_attack_2
+2	malkor_jump_attack_2@30
+4	malkor_light_combo_part1
+10	malkor_light_combo_part2
+3	malkor_running_sideways_loop
+6	malkor_running_sideways_part2
+2	malkor_running_sideways_part2/leaf_0_effects_0
+3	malkor_running_sideways_part2/leaf_1_effects_0
+2	malkor_running_sideways_part2/leaf_3_effects_0
+2	malkor_running_sideways_part2@23
+2	malkor_running_sideways_part2@4
+3	malkor_time_erase_part1
+2	malkor_time_erase_part2
 1	malkuth
 5	man
 1	mana_ray
@@ -15307,12 +16194,13 @@
 1	mask_on
 1	massage
 1	massive w
-2	master
+3	master
 3	mastery
 3	mastery_
 1	mat.
 3	mate
 2	material
+1	materials
 1	math
 1	mats
 2	maul
@@ -15409,7 +16297,7 @@
 1	medkit
 4	melee
 1	melee builds, since the body is about 335 blocks long and passes
-4	melkor
+7	melkor
 2	melkor_clock
 2	melkor_fire_pillar
 2	melkor_fire_wave
@@ -15467,7 +16355,7 @@
 1	min_health must not be above max_health
 2	mind
 5	mine
-42	minecraft
+48	minecraft
 3	minecraft:
 9	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
@@ -15785,12 +16673,15 @@
 1	missile_squid_death
 1	missile_squid_hurt
 1	missing
+1	missing model file
 9	mknight
 2	mm
 2	moad
 2	moat
 19	mob
 1	mob drops
+5	mob_battle
+1	mob_battle/set_bossbar_max
 1	mob_death
 2	mobs
 2	mock
@@ -15804,7 +16695,8 @@
 4	model.onnx
 1	model.tmp
 2	model.txt
-1	models
+2	models
+1	models/
 1	modes
 1	modid
 2	modifier
@@ -15862,6 +16754,8 @@
 1	move.forwards
 3	movehornattack
 31	movement
+1322	movement_active
+341	movement_mode
 3	moves
 2	moves.
 6	moves.*
@@ -15901,6 +16795,7 @@
 1	musicReactiveIntensity
 1	musicReactiveVfx
 1	music_disc_cat
+19	music_timer
 9	muster
 12	mutant
 1	mutant_blaze
@@ -16007,7 +16902,8 @@
 5	nah
 87	name
 1	named
-11	nameless
+57	nameless
+9	nameless2
 1	nameless_chamber
 1	nameless_cleave
 1	nameless_death
@@ -16017,11 +16913,24 @@
 2	nameless_laser
 1	nameless_madness
 1	nameless_move_
+3	nameless_off
+9	nameless_old_tp_commands
 1	nameless_pounce
 1	nameless_quake
-6	nameless_recovery
-2	nameless_teleport_in
-2	nameless_teleport_out
+22	nameless_recovery
+1	nameless_recovery/leaf_20_effects_0
+6	nameless_recovery_to_walking
+6	nameless_teleport_in
+7	nameless_teleport_out
+18	nameless_to_abyss
+18	nameless_to_gael
+18	nameless_to_heavy
+23	nameless_to_jump_back
+3	nameless_to_kamehameha_jump_back
+18	nameless_to_light
+13	nameless_to_lightning_jump
+12	nameless_to_lightning_smash
+12	nameless_to_running
 1	nameless_wake
 2	names
 1	nap time
@@ -16048,9 +16957,11 @@
 6	near
 1	near by
 1	near me
+8	near_structure_detection_number
+5	near_structure_detection_timer
 6	nearby
 1	nearer
-3	nearest
+5	nearest
 1	nearly
 1	nearly all
 336	neck
@@ -16122,6 +17033,7 @@
 4	netherite_
 1	netherite_ingot
 4	netherite_monstrosity
+1	netherite_sword
 26	netherman
 5	netherman:azazel
 2	netherman:azazel_damage
@@ -16183,6 +17095,54 @@
 1	nevermind that
 2	new
 1	new waypoint
+11	new_variant1
+11	new_variant10
+5	new_variant11
+11	new_variant12
+4	new_variant13
+11	new_variant14
+5	new_variant15
+10	new_variant16
+5	new_variant17
+11	new_variant18
+5	new_variant19
+5	new_variant2
+11	new_variant21
+5	new_variant22
+11	new_variant23
+5	new_variant24
+11	new_variant25
+4	new_variant26
+11	new_variant27
+5	new_variant28
+10	new_variant29
+10	new_variant3
+5	new_variant30
+11	new_variant31
+5	new_variant32
+11	new_variant34
+5	new_variant35
+11	new_variant36
+5	new_variant37
+11	new_variant38
+4	new_variant39
+5	new_variant4
+11	new_variant40
+5	new_variant41
+10	new_variant42
+5	new_variant43
+11	new_variant44
+5	new_variant45
+11	new_variant47
+5	new_variant48
+11	new_variant49
+11	new_variant5
+5	new_variant50
+11	new_variant51
+4	new_variant52
+5	new_variant6
+11	new_variant8
+5	new_variant9
 1	news
 1	news_
 6	next
@@ -16221,9 +17181,11 @@
 1	night_lord_slowness_orb
 1	night_lord_teleport_light_circle
 1	night_lord_weakness_orb
+1	night_orb_attack
 1	nightlight
 4	nightlord
 2	nightlord_effect
+1	nightlord_spawn
 1	nightlord_spawn_egg
 1	nightlord_tuning
 2	nightmare
@@ -16240,6 +17202,9 @@
 1	nimble
 5	nine
 1	nini
+1	nl_light_wave
+1	nl_play_phase_3_ost
+24	nl_special_attack_element
 17	no
 2	no 
 1	no Helvar in the arena: stopping
@@ -16279,6 +17244,7 @@
 1	no solo yet
 1	no starting boon; unlocked starting Fragments halved
 1	no such move
+1	no target
 1	no testable sealed piece -> FAIL
 1	no thank you
 1	no thanks
@@ -16301,7 +17267,7 @@
 1	nobody likes me
 2	nobody likes you
 1	nocine
-20	none
+22	none
 1	none loaded
 1	nonesuch
 1	noo
@@ -16368,6 +17334,7 @@
 3	null
 1	null_eye
 1	nullification
+7	number
 2	nvm
 1	nyxium
 2	o
@@ -16406,6 +17373,7 @@
 1	obliteratorlook
 1	obliteratorstationdoor
 1	obliteratorstationlook
+218	obstacle_detection
 12	occultore
 1	ocean
 2	ocean_monument
@@ -16427,7 +17395,12 @@
 4	offering
 1	offf
 2	offhand
+1	offsets_per_tick
 1	often. Under INTERVAL each taunt counts as one hit instead.
+6	og_abyss_watchers
+6	og_gael_jump
+4	og_heavy_swing
+4	og_light_swing
 3	oh
 1	oh no
 1	ohl_Head_lower_jaw
@@ -16440,8 +17413,19 @@
 1	oke
 1	okey
 1	okie
+2	olaf
 5	old
+3	old_backwards_to_idle
 2	old_coin
+4	old_combo_test_rotation_fixed
+3	old_fast_light_slam_down
+3	old_fast_slam_down
+4	old_heavy_swing_rotation_fixed
+3	old_idle
+3	old_light_slam_down
+4	old_light_swing_rotation_fixed
+4	old_running_to_heavy_swing
+3	old_slam_down
 1	omega_key
 3	omega_lock
 2	omen
@@ -16551,8 +17535,13 @@
 1	orbRatingMax
 1	orbRatingStep
 1	orbUnquietChance
+2	orb_
+1	orb_behind
 3	orb_fly
+13	orb_invisible
 1	orb_loot
+1	orb_middle
+16	orb_number
 1	orbit
 1	organ eyes
 2	organise
@@ -16593,10 +17582,11 @@
 5	over
 1	over here
 1	over its mod's own attack, times this. 1 = that rule, 0.5 = half, 2 = double. A share of the victim's health is never changed.
+7	over_head
 1	overgrown_colossus
 2	overhand
 1	overlapped segment deal damage, multiplying melee damage by the number
-1	overlay
+5	overlay
 1	override
 1	overrun
 2	overworld
@@ -16766,6 +17756,7 @@
 2	pause
 1	pause healing
 1	pause pickup
+4	pause_all_as_root.mcfunction
 1	pawn
 1	paws
 3	pays
@@ -16783,6 +17774,8 @@
 4	penitent
 1	peony
 1	people
+1	per phase; 420 total matches Maledictus
+1	per phase; 450 total matches Ignis
 1	per_curse
 10	percent
 1	perform
@@ -16811,9 +17804,18 @@
 1	phase2_awaken
 1	phaseTwoCooldownMultiplier
 1	phaseTwoHudTint
-1	phase_change_walking
+10	phase_2_health
+7	phase_3_health
+14	phase_change
+2	phase_change/leaf_202_effects_0
+10	phase_change/leaf_284_effects_0
+9	phase_change2
+4	phase_change_part_2
+4	phase_change_part_3
+2	phase_change_walking
 1	phase_controller
 2	phase_take
+4	phase_two_music
 4	phases
 1	phases may only contain 1 and 2
 1	phases must not be empty
@@ -16926,11 +17928,12 @@
 1	platform not initialized
 1	play
 1	play time
-15	player
+16	player
 1	player 
 1	player hp 
 1	player.
 1	playerDamageMultiplier
+1	player_invisible
 3	player_shake_set
 1	player_stun
 4	playeranimator
@@ -16968,7 +17971,7 @@
 1	point that out
 1	pointed_dripstone
 1	pointer
-5	poison
+10	poison
 1	poison_area
 1	poison_spit_pr
 2	poisoned
@@ -17011,6 +18014,7 @@
 4	portedarch
 3	portedarenas
 5	portedast
+4	portedcinder
 4	portedkotm
 5	portedme
 5	portedmech
@@ -17064,12 +18068,14 @@
 1	precision
 1	prefix
 4	preparingStarWave
+1	present
 3	pressure_breath_front
 3	pressure_breath_left
 3	pressure_breath_right
 1	pressure_button
 1	preview
 1	previous
+164	previous_attack_animation
 1	prices and rerolls cost a third more
 2	primary
 1	printProgress
@@ -17244,10 +18250,12 @@
 1	rambling
 2	rampage
 1	rancor_storm
-1	random
+16	random
 2	random_phase
 1	randomly
 3	range
+289	range_decider_mode
+305	range_type
 3	ranged
 1	rank
 1	rapier
@@ -17334,11 +18342,16 @@
 3	recipes
 2	reclaim
 3	recoil
-5	record
+37	record
 1	records
 1	recovering
 1	recovery
-1	recovery_to_backwards
+13	recovery_health
+27	recovery_meter
+36	recovery_to_backwards
+7	recovery_to_idle
+3	recovery_to_running
+11	recovery_to_walking
 9	red
 1	red_ant_activation_items
 1	red_ant_breeding_foods
@@ -17438,6 +18451,7 @@
 1	remove spot
 1	remove that spot
 1	remove waypoint
+2	removed
 2	removed_parts
 1	render(Ltwilightforest/block/entity/TrophyBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V
 1	renderBeam
@@ -17456,17 +18470,20 @@
 1	requireAzazelDead
 1	requireOpenSky
 8	requires
-4	reset
+6	reset
 1	reset -> reference 
 1	reset_real
 1	reset_test
-1	reset_to_idle
+5	reset_to_idle
+3	reset_to_idle/leaf_0_effects_0
+6	reset_to_idle/leaf_1_effects_0
+2	reset_to_idle/leaf_3_effects_0
 4	respawn
 2	respawner
 1	respect
 1	respiration
 1	response
-3	rest
+4	rest
 1	rest in peace
 3	restock
 1	restock me
@@ -17678,6 +18695,7 @@
 1	rk_kaizo_ultra_%02d.png
 1	rk_lookb_%02d.png
 2	rn
+632	rng_number
 87	roar
 1	roar wave (TremorBoss)
 1	roarCooldown
@@ -17873,11 +18891,25 @@
 3	runic
 1	runic_power
 1	runic_tablet
-7	running
+111	running
 1	running out of air
+3	running_long_sword
 3	running_sideways
 2	running_sideways_2
-1	running_to_lightning_throw
+4	running_staff
+4	running_sword
+3	running_teleport_out
+15	running_to_abyss
+15	running_to_backwards
+15	running_to_gael
+15	running_to_heavy
+20	running_to_jump_back
+15	running_to_light
+13	running_to_lightning_jump
+12	running_to_lightning_smash
+13	running_to_lightning_throw
+12	running_to_nameless
+9	running_to_thrust
 3	runs
 1	rupture
 20	rush
@@ -17995,7 +19027,9 @@
 2	scrap
 4	scratch
 1	scratch,sting,spin,cloud,roar
-1	scream
+5	scream
+1	scream/leaf_126_effects_0
+3	scream/leaf_12_effects_0
 1	screen 
 1	screen.groidcinematics.ledger
 1	screen.groidcinematics.ledger.count
@@ -18173,6 +19207,7 @@
 1	shalker
 2	shardfall
 2	share
+1	shared per encounter phase; one third of the Netherite Monstrosity's 600
 11	sharp
 1	sharpness
 1	shawty
@@ -18299,7 +19334,7 @@
 1	sits down / gets up
 5	six
 3	sixty
-5	size
+6	size
 1	size_changing_immune
 4	skarrier_mobs
 1	skedaddle
@@ -18352,6 +19387,13 @@
 2	slab_flip
 21	slam
 1	slam_charge
+9	slam_down
+2	slam_down/leaf_13_effects_0
+2	slam_down_tp_away_v1
+2	slam_down_tp_away_v2
+3	slam_down_tp_away_v3
+3	slam_down_tp_in
+3	slam_down_tp_in_and_away
 15	slash
 5	slashTimer
 16	slash_end
@@ -18361,79 +19403,144 @@
 1	slate
 4	slated
 4	slay
-5	slb.aw.abyss
-2	slb.aw.armor
-2	slb.aw.breathing
-3	slb.aw.death
-1	slb.aw.fighting
-2	slb.aw.fire
-3	slb.aw.gael.1
-4	slb.aw.gael.2
-7	slb.aw.heavy
-2	slb.aw.hurt
-5	slb.aw.jump.1
-5	slb.aw.jump.2
-8	slb.aw.light
-3	slb.aw.roll.1
-3	slb.aw.roll.2
-1	slb.aw.running
-1	slb.aw.thrust.1
-2	slb.aw.thrust.2
-7	slb.aw.voice
-1	slb.aw.walking
-3	slb.boss_slain
-1	slb.killing_blow
-5	slb.lothran.followup_light_wave
-5	slb.lothran.player_light_wave
+1	slb.
+10	slb.aw.abyss
+7	slb.aw.abyss.1
+2	slb.aw.abyss.2
+8	slb.aw.armor
+8	slb.aw.breathing
+5	slb.aw.death
+1	slb.aw.death.1
+1	slb.aw.death.2
+1	slb.aw.death.3
+2	slb.aw.fighting
+4	slb.aw.fire
+9	slb.aw.gael.1
+13	slb.aw.gael.2
+18	slb.aw.heavy
+2	slb.aw.heavy.2
+6	slb.aw.hurt
+15	slb.aw.jump.1
+15	slb.aw.jump.2
+2	slb.aw.jump_back
+1	slb.aw.kamehameha.1
+1	slb.aw.kamehameha.2
+21	slb.aw.light
+1	slb.aw.lightning_jump.1
+8	slb.aw.lightning_jump.2
+3	slb.aw.lightning_jump.3
+3	slb.aw.lightning_jump.4
+2	slb.aw.lightning_throw.1
+7	slb.aw.music.1
+6	slb.aw.music.2
+1	slb.aw.orb.1
+2	slb.aw.phase_change.1
+2	slb.aw.phase_change.2
+4	slb.aw.phase_change.3
+2	slb.aw.phase_change.4
+1	slb.aw.phase_change.5
+2	slb.aw.phase_change.6
+8	slb.aw.roll.1
+8	slb.aw.roll.2
+6	slb.aw.running
+5	slb.aw.thrust.1
+14	slb.aw.thrust.2
+19	slb.aw.voice
+4	slb.aw.walking
+7	slb.boss_slain
+1	slb.firekeeper
+2	slb.killing_blow
+1	slb.lothran.death
+1	slb.lothran.followup_light_above_attack
+11	slb.lothran.followup_light_wave
+7	slb.lothran.heavy_slam
+6	slb.lothran.jump
+6	slb.lothran.land
+2	slb.lothran.light_wave
+1	slb.lothran.music.1
+1	slb.lothran.music.3
+10	slb.lothran.player_light_wave
 2	slb.lothran.player_light_wave2
-9	slb.lothran.teleport.in
-3	slb.lothran.teleport.out
-5	slb.soc.abyss.1
-3	slb.soc.abyss.2
-21	slb.soc.armor
-7	slb.soc.breathing
-3	slb.soc.death.1
-3	slb.soc.death.2
-2	slb.soc.death.3
-2	slb.soc.death.4
-3	slb.soc.fire
-3	slb.soc.gael.1
-3	slb.soc.gael.2
-5	slb.soc.heavy.1
-8	slb.soc.heavy.2
-5	slb.soc.jump_back
-2	slb.soc.kamehameha.1
-2	slb.soc.kamehameha.2
-2	slb.soc.light.1
-2	slb.soc.light.2
-3	slb.soc.lightning_charge.1
-5	slb.soc.lightning_jump.1
-7	slb.soc.lightning_jump.2
-4	slb.soc.lightning_jump.3
-2	slb.soc.lightning_jump.4
-2	slb.soc.lightning_jump.5
-3	slb.soc.lightning_strike
-3	slb.soc.lightning_throw.1
-1	slb.soc.lightning_throw.2
-2	slb.soc.orb.1
-1	slb.soc.orb.2
+2	slb.lothran.slam
+1	slb.lothran.spinning_jump
+8	slb.lothran.swing
+37	slb.lothran.teleport.in
+17	slb.lothran.teleport.out
+12	slb.lothran.voice
+1	slb.nl.music.2
+1	slb.rekindle
+1	slb.rubeus.open_door
+13	slb.soc.abyss.1
+8	slb.soc.abyss.2
+110	slb.soc.armor
+21	slb.soc.breathing
+7	slb.soc.death.1
+8	slb.soc.death.2
+6	slb.soc.death.3
+6	slb.soc.death.4
+9	slb.soc.fire
+9	slb.soc.gael.1
+7	slb.soc.gael.2
+6	slb.soc.heavy.1
+19	slb.soc.heavy.2
+17	slb.soc.jump_back
+5	slb.soc.kamehameha.1
+5	slb.soc.kamehameha.2
+3	slb.soc.light.1
+5	slb.soc.light.2
+7	slb.soc.lightning_charge.1
+24	slb.soc.lightning_jump.1
+27	slb.soc.lightning_jump.2
+20	slb.soc.lightning_jump.3
+9	slb.soc.lightning_jump.4
+3	slb.soc.lightning_jump.5
+6	slb.soc.lightning_strike
+8	slb.soc.lightning_throw.1
+2	slb.soc.lightning_throw.2
+6	slb.soc.music.1
+4	slb.soc.music.2
+5	slb.soc.orb.1
+6	slb.soc.orb.2
 1	slb.soc.orb.3
-2	slb.soc.phase_change.1
-1	slb.soc.phase_change.2
-4	slb.soc.phase_change.3
-2	slb.soc.phase_change.4
-1	slb.soc.phase_change.5
-1	slb.soc.phase_change.6
-14	slb.soc.running
-2	slb.soc.switch_mode
-3	slb.soc.thrust.1
-5	slb.soc.thrust.2
-5	slb.soc.walking
-2	slb.te.big_fire_burst
-2	slb.te.fire_cracks
-2	slb.te.fire_pillar
-2	slb.te.skip
-4	slb.te.small_fire_burst
+6	slb.soc.phase_change.1
+3	slb.soc.phase_change.2
+19	slb.soc.phase_change.3
+6	slb.soc.phase_change.4
+10	slb.soc.phase_change.5
+3	slb.soc.phase_change.6
+41	slb.soc.running
+4	slb.soc.switch_mode
+7	slb.soc.thrust.1
+12	slb.soc.thrust.2
+1	slb.soc.voice
+62	slb.soc.walking
+3	slb.te.big_fire_burst
+3	slb.te.fire_cracks
+4	slb.te.fire_pillar
+3	slb.te.music.1
+5	slb.te.music.2
+5	slb.te.music.3
+3	slb.te.music.4
+4	slb.te.skip
+89	slb.te.small_fire_burst
+42	slb_aw_fire_effect
+5	slb_boss_active
+4	slb_first_flame
+43	slb_lightning
+3	slb_lightning_spear_meter
+5	slb_lightning_spear_until
+9	slb_mob_fighter
+1	slb_nl_fire_effect
+15	slb_nl_lightning
+1	slb_nl_lightning_spear
+1	slb_nl_orb
+1	slb_soc_kamehameha
+1	slb_soc_orb
+1	slb_te_fire_burst
+96	slb_te_fire_effect
+1	slb_te_fire_wave
+26	slb_te_lightning
+2	slb_te_lightning_spear
 29	sleep
 1	sleep 
 1	sleep tired bed night
@@ -18486,11 +19593,12 @@
 1	slow danc
 1	slow fall
 1	slowed
-1	slowness
+6	slowness
 10	smack
-7	small
+14	small
 1	small_aoe
 1	small_end_islands
+4	small_lightning
 18	smash
 1	smash,crush,shove,roar,atomic,sprint
 1	smash,uppercut,push,sweep,launch,drive,jump,block,beam
@@ -18500,7 +19608,7 @@
 1	smell you later
 5	smite
 1	smithing_table
-10	smoke
+15	smoke
 1	smoke_particle
 1	smth
 1	snack
@@ -18539,13 +19647,92 @@
 1	so who is {k}
 2	soared
 1	soaring
+11	soc
+6	soc/after_attack_close_range
+2	soc/after_attack_far_range
+2	soc/after_attack_mid_range
+1	soc/attack_decider/abyss
+2	soc/attack_decider/lightning_jump
+2	soc/attack_type_decider
+3	soc/boss_death
+2	soc/boss_died
+1	soc/boss_remove
+4	soc/boss_reset
+2	soc/boss_start
+2	soc/close_range_attack/abyss
+2	soc/close_range_attack/backwards
+1	soc/close_range_attack/decider
+2	soc/close_range_attack/gael
+2	soc/close_range_attack/heavy
+2	soc/close_range_attack/jump_back
+2	soc/close_range_attack/kamehameha
+2	soc/close_range_attack/light
+2	soc/close_range_attack/lightning_jump
+2	soc/close_range_attack/lightning_smash
+2	soc/close_range_attack/nameless
+2	soc/close_range_attack/running
+3	soc/close_range_attack_decider
+2	soc/close_range_decider
+26	soc/combo_meter_check
+2	soc/damage/abyss
+3	soc/damage/gael
+4	soc/damage/heavy
+2	soc/damage/light
+1	soc/damage/lightning_jump
+2	soc/damage/thrust
+2	soc/facing_target
+2	soc/far_range_decider
+3	soc/idle
+9	soc/jump_back_attack_decider
+2	soc/jump_to_marker
+2	soc/jump_to_marker_end
+1	soc/kamehameha_beam
+1	soc/lightning/main
+2	soc/lightning_rain
+5	soc/lightning_rain_start
+2	soc/main
+8	soc/mid_range_attack_decider
+2	soc/mid_range_decider
+1	soc/orb/main
+1	soc/orb/player_stay
+1	soc/orb/stay
+3	soc/orb/summon
+1	soc/orb/target_mob
+1	soc/orb/target_player
+2	soc/phase_change
+2	soc/phase_change_shockwave
+1	soc/running_close_range_decider
+2	soc/running_to_target
+2	soc/shooting_kamehameha
+2	soc/summon
+5	soc/summon_delayed_lightning
+2	soc/summon_instant_lightning
+1	soc/summon_small_lightning
+2	soc/transition_to/to_abyss
+2	soc/transition_to/to_gael
+2	soc/transition_to/to_heavy
+3	soc/transition_to/to_jump_back
+3	soc/transition_to/to_jump_back_kamehameha
+2	soc/transition_to/to_light
+3	soc/transition_to/to_lightning_jump
+3	soc/transition_to/to_lightning_smash
+3	soc/transition_to/to_nameless
+4	soc/transition_to/to_recovery
+4	soc/transition_to/to_running
+2	soc/update_bossbar
+2	soc/walking_backwards
 2	soc_abyss
 2	soc_abyss_teleport_in
+10	soc_arena_center
 1	soc_backwards_lightning_throw
+2	soc_beam
 1	soc_beam_bone2
+1	soc_combo_length
+5	soc_fog_wall
 3	soc_gael
 2	soc_gael_teleport_in
 2	soc_gigant_lightning_bolt
+5	soc_health
 2	soc_heavy
 1	soc_heavy_backflip
 1	soc_heavy_backflip2
@@ -18557,8 +19744,10 @@
 3	soc_lightning_catch
 3	soc_lightning_jump
 2	soc_lightning_smash
+5	soc_lightning_spear
 2	soc_nameless
 2	soc_nameless_teleport_in
+2	soc_orb
 1	soc_orb_bone
 1	soc_running_lightning_throw
 4	soc_special_attack
@@ -18627,12 +19816,15 @@
 2	soul_executioner
 2	soul_explosion
 2	soul_explosion_red
+1	soul_fire_flame
 1	soul_fx
 2	soul_gladiator
 4	soul_great_sword
 2	soul_hound
 1	soul_lamp
 1	soul_lantern
+5	soul_of_cinder
+1	soul_of_cinder_spawn_egg
 7	soul_rider
 5	soul_rider_knight
 2	soul_sand
@@ -18660,6 +19852,7 @@
 6	souls
 2	soulslike
 6	soulslike/
+1	soulslike/melkors_keep
 1	soulslike_logo
 1	soulsword
 3	sound
@@ -18682,13 +19875,18 @@
 1	spare
 1	spared
 1	spark
-28	spawn
+32	spawn
 1	spawn must be \\"target\\" or \\"caster\\"
 1	spawn's
+1	spawn/te/fog_wall_end
+1	spawn/te/fog_wall_start
 1	spawn_idle
 1	spawnall
 2	spawned
 1	spawned boss: one already in the world keeps its current health and
+4	spawning
+4	spawning2
+3	spawning_slow
 1	spawnpoint @s 8 -60 -140
 1	spawns
 2	spct
@@ -18698,6 +19896,16 @@
 1	spec_attack1
 1	spec_attack2
 1	specialAbilityGapTicks
+16	special_attack
+1	special_attack/leaf_0_effects_0
+2	special_attack/leaf_18_effects_0
+1	special_attack@60
+4	special_attack_follow_up
+2	special_attack_follow_up/leaf_1_effects_0
+4	special_attack_follow_up2
+2	special_attack_follow_up2/leaf_1_effects_0
+1	special_attack_follow_up2@25
+1	special_attack_follow_up@25
 1	special_attack_full
 3	special_controller
 10	speed
@@ -18715,6 +19923,16 @@
 2	spin_y
 2	spin_z
 1	spine_recall
+21	spinning
+3	spinning/leaf_5_effects_0
+11	spinning_active
+5	spinning_blackflame
+5	spinning_flame
+5	spinning_ice
+5	spinning_light
+35	spinning_meter
+2	spinning_strike_miracle
+1	spinning_trail
 1	spinning_trail_rotation
 1	spirit
 1	spiritcaller
@@ -18757,6 +19975,7 @@
 3	sqrt
 2	squad:
 2	squads
+4	squatting
 1	src/main/resources/data/groidcinematics/structures
 3	ss
 1	stache
@@ -18872,15 +20091,15 @@
 3	stomp_end
 3	stomp_start
 4	stone
-1	stone_axe
+2	stone_axe
 1	stone_brick_stairs
 2	stone_bricks
 4	stone_crack
-1	stone_hoe
+2	stone_hoe
 1	stone_labyrinth
 1	stone_pickaxe
 1	stone_shovel
-1	stone_sword
+2	stone_sword
 1	stoned
 1	stoop
 1	stoopid
@@ -18969,7 +20188,7 @@
 1	stronger sweeping attacks.
 1	struck
 1	struct_
-1	structure
+2	structure
 1	structure did not generate a start -> FAIL
 2	stuck
 10	stuff
@@ -18995,7 +20214,7 @@
 1	suffocating
 1	sugar_cane
 1	sum
-18	summon
+20	summon
 7	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
@@ -19097,6 +20316,7 @@
 1	sundae
 1	sunder
 1	sunflower
+2	sunlight_spear_miracle
 1	sunny
 1	sunrise
 1	sunset
@@ -19112,6 +20332,7 @@
 1	sure thing
 1	surgeSpeedMultiplier
 1	surrounded
+12	survival
 4	sustain
 1	sux
 1	swallow
@@ -19140,8 +20361,26 @@
 1	swing,roar,fling,ferral,bellow,beat,punch,charge
 1	swing1
 3	swing2
+7	swing_attack
+3	swing_attack_end
+7	swing_attack_end_v2_tp_away
 1	swing_axe_horizontal
 2	swing_axe_vertical
+4	swing_combo_test
+6	swing_end
+19	swing_end_0
+19	swing_end_10
+11	swing_end_11
+19	swing_end_13
+11	swing_end_14
+19	swing_end_15
+11	swing_end_16
+19	swing_end_17
+10	swing_end_18
+18	swing_end_6
+11	swing_end_7
+18	swing_end_8
+11	swing_end_9
 1	swing_left
 1	swing_right
 2	swing_swords_combo
@@ -19292,6 +20531,171 @@
 1	taunt
 2	taunts
 1	tbh
+3	te
+4	te/aw/after_attack_close_range
+2	te/aw/after_attack_far_range
+2	te/aw/after_attack_mid_range
+1	te/aw/attack_decider/abyss
+1	te/aw/attack_decider/lightning_jump
+12	te/aw/attack_type_decider
+2	te/aw/close_range_attack/abyss
+2	te/aw/close_range_attack/backwards
+1	te/aw/close_range_attack/decider
+2	te/aw/close_range_attack/gael
+2	te/aw/close_range_attack/heavy
+2	te/aw/close_range_attack/jump_back
+2	te/aw/close_range_attack/kamehameha
+2	te/aw/close_range_attack/light
+2	te/aw/close_range_attack/lightning_jump
+2	te/aw/close_range_attack/lightning_smash
+2	te/aw/close_range_attack/nameless
+2	te/aw/close_range_attack/running
+12	te/aw/close_range_attack_decider
+2	te/aw/close_range_decider
+32	te/aw/combo_meter_check
+1	te/aw/damage/gael
+7	te/aw/damage/heavy
+12	te/aw/damage/light
+4	te/aw/damage/lightning_jump
+2	te/aw/far_range_decider
+1	te/aw/fire_effect/main
+1	te/aw/idle
+7	te/aw/jump_back_attack_decider
+1	te/aw/lightning/main
+3	te/aw/lightning_rain_start
+3	te/aw/mid_range_attack_decider
+12	te/aw/mid_range_decider
+1	te/aw/orb/main
+1	te/aw/orb/player_stay
+1	te/aw/orb/stay
+1	te/aw/orb/target_mob
+1	te/aw/orb/target_player
+11	te/aw/running_close_range_decider
+1	te/aw/summon
+3	te/aw/summon_delayed_lightning
+1	te/aw/summon_instant_lightning
+5	te/aw/transition/to_recovery
+2	te/aw/transition_to/to_abyss
+3	te/aw/transition_to/to_gael
+2	te/aw/transition_to/to_heavy
+1	te/aw/transition_to/to_jump_back
+2	te/aw/transition_to/to_jump_back_kamehameha
+2	te/aw/transition_to/to_light
+4	te/aw/transition_to/to_lightning_jump
+3	te/aw/transition_to/to_lightning_smash
+2	te/aw/transition_to/to_nameless
+1	te/aw/transition_to/to_recovery
+3	te/aw/transition_to/to_running
+3	te/boss_death
+2	te/boss_died
+1	te/boss_init
+1	te/boss_remove
+15	te/boss_reset
+5	te/boss_start
+1	te/fire_pillar/main
+1	te/fire_wave/main
+1	te/ignis
+1	te/main
+1	te/night_orbs/random_height
+1	te/night_orbs/start
+9	te/pause_all_recovery
+2	te/phase_change
+2	te/recursive_timeskip
+7	te/soc/after_attack_close_range
+2	te/soc/after_attack_far_range
+2	te/soc/after_attack_mid_range
+1	te/soc/attack_decider/lightning_jump
+24	te/soc/attack_type_decider
+1	te/soc/boss_death
+2	te/soc/close_range_attack/abyss
+2	te/soc/close_range_attack/backwards
+1	te/soc/close_range_attack/decider
+2	te/soc/close_range_attack/gael
+2	te/soc/close_range_attack/heavy
+2	te/soc/close_range_attack/jump_back
+2	te/soc/close_range_attack/kamehameha
+2	te/soc/close_range_attack/light
+2	te/soc/close_range_attack/lightning_jump
+2	te/soc/close_range_attack/lightning_smash
+2	te/soc/close_range_attack/nameless
+2	te/soc/close_range_attack/running
+25	te/soc/close_range_attack_decider
+2	te/soc/close_range_decider
+46	te/soc/combo_meter_check
+2	te/soc/damage/abyss
+5	te/soc/damage/gael
+16	te/soc/damage/heavy
+6	te/soc/damage/light
+1	te/soc/damage/lightning_jump
+2	te/soc/damage/spinning
+2	te/soc/damage/thrust
+2	te/soc/facing_target
+2	te/soc/facing_target_backwards
+2	te/soc/far_range_decider
+2	te/soc/idle
+2	te/soc/intro_cutscene
+8	te/soc/jump_back_attack_decider
+2	te/soc/jump_to_marker
+2	te/soc/jump_to_marker_end
+1	te/soc/kamehameha_beam
+1	te/soc/lightning/main
+2	te/soc/lightning_rain
+6	te/soc/lightning_rain_start
+1	te/soc/lightning_spear/target_player
+3	te/soc/mid_range_attack_decider
+24	te/soc/mid_range_decider
+1	te/soc/orb/main
+1	te/soc/orb/player_stay
+1	te/soc/orb/stay
+2	te/soc/orb/summon
+1	te/soc/orb/target_mob
+1	te/soc/orb/target_player
+2	te/soc/phase_change_shockwave
+2	te/soc/rolling_to_target
+23	te/soc/running_close_range_decider
+2	te/soc/running_sideways
+2	te/soc/running_to_target
+2	te/soc/shooting_kamehameha
+1	te/soc/spinning
+2	te/soc/spinning_wheel
+1	te/soc/summon
+12	te/soc/summon_delayed_lightning
+5	te/soc/summon_instant_lightning
+1	te/soc/transition_to/to_abyss
+3	te/soc/transition_to/to_gael
+2	te/soc/transition_to/to_heavy
+2	te/soc/transition_to/to_jump_back
+1	te/soc/transition_to/to_jump_back_kamehameha
+2	te/soc/transition_to/to_light
+1	te/soc/transition_to/to_lightning_jump
+1	te/soc/transition_to/to_lightning_smash
+1	te/soc/transition_to/to_nameless
+10	te/soc/transition_to/to_recovery
+3	te/soc/transition_to/to_running
+2	te/soc/transition_to/to_special_attack
+2	te/soc/walking_backwards
+1	te/special_attack_light_wave
+2	te/summon_big_fire_pillar
+1	te/summon_death_fire_pillar
+2	te/summon_small_fire_pillar
+1	te/switch_boss_mode
+19	te/teleport
+2	te/teleport/aw_abyss_teleport_in
+2	te/teleport/aw_gael_teleport_in
+2	te/teleport/aw_heavy_teleport_in
+2	te/teleport/aw_lightning_jump_teleport_in
+2	te/teleport/soc_abyss_teleport_in
+2	te/teleport/soc_gael_teleport_in
+2	te/teleport/soc_heavy_teleport_in
+2	te/teleport/soc_nameless_teleport_in
+6	te/timeskip
+1	te/timeskip/end
+1	te/timeskip/main
+1	te/timeskip/run
+1	te/update_bossbar
+1	te_combo_length
+1	te_fog_wall
+4	te_health
 2	teal
 1	team list groid_wisp
 2	tear
@@ -19302,6 +20706,16 @@
 1	telegraph_fill
 1	telegraph_ring
 2	teleport
+45	teleport_boolean
+28	teleport_circle_fire_sword
+28	teleport_circle_lightning_sword
+29	teleport_circle_no_sword_effect
+27	teleport_fire_sword
+27	teleport_lightning_sword
+47	teleport_meter
+2	teleport_miracle
+30	teleport_no_sword_effect
+1	teleport_timer
 1	teleported in at 
 2	teleporter
 2	teleporter_teleport
@@ -19361,7 +20775,7 @@
 5	tetsutheme
 17	text
 2	textures
-3	textures/
+4	textures/
 1	textures/abyssal/entity/abyssal_corrupter.png
 1	textures/abyssal/gui/boss_bar_background.png
 1	textures/abyssal/gui/boss_bar_core.png
@@ -19450,7 +20864,7 @@
 1	textures/entities/dagonzilla_glow.png
 1	textures/entities/kaizo_knight_emissive.png
 1	textures/entities/roaring_knight_power_glow.png
-2	textures/entity/
+3	textures/entity/
 2	textures/entity/%s/%02d.png
 1	textures/entity/angel.png
 1	textures/entity/azazel_emissive.png
@@ -19587,6 +21001,7 @@
 1	textures/gui/timeskip/frame_2.png
 1	textures/gui/widgets.png
 1	textures/item/
+2	textures/item/light_gray_dye.png
 1	textures/kotm/
 1	textures/kotm/fx/
 1	textures/kotm/fx/tide.png
@@ -19731,6 +21146,8 @@
 4	the Overworld
 1	the Pursuer
 1	the Soul Rider, the Pale Rider, Groid, the Soul Clerk, the Standard-Bearer, netherite, enderite, diamonds, the Nether, the End, the Ender Dragon, the Warden. 
+1	the Soul of Cinder
+1	the Time Eraser
 1	the Warden's scream
 1	the arena floor is built
 1	the attack damage attribute when he spawns.
@@ -19872,6 +21289,7 @@
 1	thoughts on {k}
 4	threat
 5	three
+6	threw_lightning
 3	throne
 2	throne_breaker
 2	throne_grasp
@@ -19885,13 +21303,16 @@
 1	throwflame
 1	throwing the trident in water or rain launches you with it.
 1	thru
-12	thrust
+27	thrust
+9	thrust2
+3	thrust3
 1	thrust_attack
 7	thrust_windup
 1	thunder
 1	thunderstruck
 4	thx
 2	tick
+4	tick.mcfunction
 3	tickMultipart
 3	ticks
 4	tide
@@ -19926,17 +21347,57 @@
 37	time set noon
 1	timeWithoutTarget
 1	time_dilation_immune
+4	time_eraser
 1	time_field
 1	timed_trap
-6	timer
+18	timer
 2	timers
 1	times
 1	timeskip
-3	timeskip_gael
-3	timeskip_heavy
-7	timeskip_jump
-4	timeskip_jump3
-3	timeskip_light
+10	timeskip_gael
+3	timeskip_gael/leaf_0_effects_0
+4	timeskip_gael/leaf_1_effects_0
+3	timeskip_gael/leaf_3_effects_0
+2	timeskip_gael@37
+7	timeskip_heavy
+3	timeskip_heavy/leaf_0_effects_0
+4	timeskip_heavy/leaf_1_effects_0
+3	timeskip_heavy/leaf_3_effects_0
+19	timeskip_jump
+3	timeskip_jump/leaf_0_effects_0
+2	timeskip_jump/leaf_18_effects_0
+4	timeskip_jump/leaf_3_effects_0
+3	timeskip_jump/leaf_5_effects_0
+2	timeskip_jump/leaf_60_effects_0
+2	timeskip_jump/leaf_61_effects_0
+10	timeskip_jump2
+2	timeskip_jump2/leaf_0_effects_0
+1	timeskip_jump2/leaf_18_effects_0
+3	timeskip_jump2/leaf_3_effects_0
+2	timeskip_jump2/leaf_5_effects_0
+1	timeskip_jump2/leaf_60_effects_0
+1	timeskip_jump2/leaf_61_effects_0
+1	timeskip_jump2@72
+9	timeskip_jump3
+2	timeskip_jump3/leaf_0_effects_0
+2	timeskip_jump3/leaf_129_effects_0
+2	timeskip_jump3/leaf_16_effects_0
+4	timeskip_jump3/leaf_1_effects_0
+3	timeskip_jump3/leaf_3_effects_0
+2	timeskip_jump3@142
+2	timeskip_jump@72
+3	timeskip_jump_off
+1	timeskip_jump_off/leaf_18_effects_0
+1	timeskip_jump_off/leaf_33_effects_0
+2	timeskip_jump_off/leaf_3_effects_0
+3	timeskip_jump_off/leaf_4_effects_0
+2	timeskip_jump_off/leaf_6_effects_0
+7	timeskip_light
+3	timeskip_light/leaf_0_effects_0
+4	timeskip_light/leaf_1_effects_0
+3	timeskip_light/leaf_3_effects_0
+1	timeskip_meter
+25	timeskip_timer
 1	tip
 5	tip7
 1	tip_prepare
@@ -20060,7 +21521,7 @@
 1	totally
 6	totem
 1	totem totems
-1	totem_of_undying
+2	totem_of_undying
 1	totems
 1	toten
 1	totum
@@ -20227,6 +21688,23 @@
 1	tp @s ~ ~ ~ facing entity @e[type=block_factorys_bosses:underworld_knight,limit=1,sort=nearest] feet
 1	tp @s ~ ~ ~ facing entity @e[type=roaring:roaring_knight,limit=1] eyes
 1	tp ViewDummy ~400 ~ ~
+3	tp_away_swing_attack
+1	tp_in
+6	tp_in_above_attack
+2	tp_in_above_attack/leaf_0_effects_0
+7	tp_in_direct_attack
+2	tp_in_direct_attack/leaf_0_effects_0
+10	tp_in_heavy_swing
+3	tp_in_heavy_swing/leaf_0_effects_0
+10	tp_in_over_head
+3	tp_in_over_head/leaf_0_effects_0
+12	tp_in_slam_down
+2	tp_in_slam_down/leaf_0_effects_0
+2	tp_in_slam_down/leaf_36_effects_0
+8	tp_in_swing_attack
+3	tp_in_swing_attack/leaf_0_effects_0
+2	tp_out
+2	tpose
 1	tr_reborn
 1	trace
 1	trackfly_particle
@@ -20234,6 +21712,7 @@
 1	trackingDelayTime
 1	trade
 1	trader
+1	trail_
 1	trail_2
 1	trail_3
 1	trail_4
@@ -20257,6 +21736,7 @@
 1	treat_hint_soft
 1	treat_unprompted
 3	tree
+1	tree_of_light
 1	tree_of_light_top/1
 1	tree_of_light_top/2
 1	tree_of_light_top/3
@@ -20329,6 +21809,7 @@
 1	tricks
 6	trident
 2	trigger
+3	triggered_enemy_spawn
 1	triple
 3	trophies
 1	trophies_all.png
@@ -20509,6 +21990,7 @@
 1	unglow
 1	uninstall
 1	unit
+1	unknown
 1	unknown emitter type \\"
 3	unleash
 2	unlock
@@ -20527,7 +22009,7 @@
 1	unseal
 1	until you say otherwise
 1	untouched
-1	unused
+2	unused
 11	up
 3	upAt
 1	up_p
@@ -20575,6 +22057,8 @@
 8	us
 4	use
 1	used
+3	used_fire_cracks
+4	used_swing_pose
 1	useful when a pack's weapons outscale him. Above 1 makes him softer.
 3	useless
 1	useless wisp
@@ -20605,7 +22089,7 @@
 1	var BOSSES = {\\n  'minecraft:wither': 4, // Wither\\n}\\n
 3	variant
 1	variant of 
-4	variants
+7	variants
 3	vector
 2	veil
 1	veil 
@@ -20649,6 +22133,7 @@
 1	violent
 2	violet
 1	visible
+1	visible_bones_per_tick
 1	vision
 1	visit me
 1	visit more
@@ -20668,7 +22153,7 @@
 3	visuals
 1	vitality
 3	vocab.txt
-1	voice
+79	voice
 1	voice activation
 1	voice1
 1	voice2
@@ -20685,6 +22170,8 @@
 1	void_vignette
 4	void_worm
 2	voidrake
+1103	voids
+16	voids_except_light
 1	volatile_glob
 1	volatile_glob_particle
 12	volley
@@ -20693,6 +22180,7 @@
 4	vomitEnd
 1	vortex
 1	vosk
+1	vs
 1	vwisp
 7	vx
 7	vy
@@ -20761,8 +22249,13 @@
 1	walk_bite_end
 3	walk_new
 3	walk_up
-3	walking
+35	walking
+1	walking/leaf_0_effects_0
+3	walking2
+1	walking2/leaf_0_effects_0
 2	walking_phase2
+9	walking_teleport_out
+6	walking_to_running
 1	walkto
 1	wall
 5	waltz
@@ -20839,7 +22332,7 @@
 1	we had to put my dog down
 1	we made it
 1	we're
-2	weakness
+7	weakness
 4	weapon
 3	weapon.
 2	weapon.ember.0.0
@@ -21554,6 +23047,7 @@
 1	withered_abomination
 2	withered_beast
 1	withered_sentinel
+1	witherflame
 1	withering
 1	witherite_ingot
 2	wits
@@ -21636,6 +23130,7 @@
 2	xpLevel
 2	xpProgress
 2	xpTotal
+1	xy
 16	y
 2	yRot
 4	ya

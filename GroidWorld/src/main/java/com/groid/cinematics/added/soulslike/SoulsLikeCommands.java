@@ -23,6 +23,10 @@ public final class SoulsLikeCommands {
         var d = Commands.literal("soulslike");
         d.then(Commands.literal("nightlord").then(Commands.literal("spawn").executes(ctx -> spawn(ctx.getSource(), ModEntities.NIGHT_LORD.get(), "the Nightlord"))));
         d.then(Commands.literal("melkor").then(Commands.literal("spawn").executes(ctx -> spawn(ctx.getSource(), MelkorRegistry.MELKOR.get(), "Melkor"))));
+        d.then(Commands.literal("soul_of_cinder").then(Commands.literal("spawn").executes(ctx -> spawn(ctx.getSource(), com.groid.cinematics.added.soulslike.cinder.CinderRegistry.SOUL_OF_CINDER.get(), "the Soul of Cinder"))));
+        d.then(Commands.literal("abyss_watcher").then(Commands.literal("spawn").executes(ctx -> spawn(ctx.getSource(), com.groid.cinematics.added.soulslike.cinder.CinderRegistry.ABYSS_WATCHER.get(), "an Abyss Watcher"))));
+        d.then(Commands.literal("lothric").then(Commands.literal("spawn").executes(ctx -> spawn(ctx.getSource(), com.groid.cinematics.added.soulslike.cinder.CinderRegistry.LOTHRIC.get(), "Lothric"))));
+        d.then(Commands.literal("time_eraser").then(Commands.literal("spawn").executes(ctx -> spawn(ctx.getSource(), com.groid.cinematics.added.soulslike.cinder.CinderRegistry.MELKOR.get(), "the Time Eraser"))));
         SoulsLikeArenas.commands(d);
         root.then(d);
     }

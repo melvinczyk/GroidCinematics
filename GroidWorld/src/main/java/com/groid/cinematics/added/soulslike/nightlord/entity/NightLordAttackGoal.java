@@ -136,7 +136,7 @@ extends Goal {
             this.boss.getNavigation().stop();
             this.boss.setDeltaMovement(0.0, this.boss.getDeltaMovement().y, 0.0);
             this.recoveryTimeSeconds += 0.05;
-            if (this.recoveryTimeSeconds >= 1.0) {
+            if (this.recoveryTimeSeconds >= 0.6) {
                 this.inRecovery = false;
                 this.recoveryTimeSeconds = 0.0;
                 this.evaluator().resetCombo();
@@ -146,7 +146,7 @@ extends Goal {
         }
         if (this.breathing) {
             this.breatherTimeSeconds += 0.05;
-            if (this.breatherTimeSeconds >= 3.0) {
+            if (this.breatherTimeSeconds >= 1.5) {
                 this.breathing = false;
                 this.retreatingBreather = false;
                 this.boss.getNavigation().stop();
@@ -343,7 +343,7 @@ extends Goal {
         if (this.breatherCooldownTicks <= 0 && !this.justJumpedBack && !this.evaluator().hasForcedAttack()) {
             this.breathing = true;
             this.breatherTimeSeconds = 0.0;
-            this.breatherCooldownTicks = 300;
+            this.breatherCooldownTicks = 500;
             this.pathRecalculateCooldown = 0;
             boolean bl = this.retreatingBreather = this.boss.getPhase() == 2;
             if (this.retreatingBreather) {

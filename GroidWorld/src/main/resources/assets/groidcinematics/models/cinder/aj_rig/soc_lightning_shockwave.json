@@ -1,0 +1,1 @@
+{"textures":{"2":"groidcinematics:cinder/aj_rig/lightning_sword_invisible"},"elements":[{"from":[-4,8.1875,-4],"to":[20,8.1875,20],"rotation":{"angle":0,"axis":"y","origin":[8,8.1875,8]},"faces":{"up":{"uv":[2.5,2.5,13.5,13.5],"texture":"#2"},"down":{"uv":[2.5,13.5,13.5,2.5],"texture":"#2"}}}],"display":{"head":{"rotation":[0,180,0]}}}

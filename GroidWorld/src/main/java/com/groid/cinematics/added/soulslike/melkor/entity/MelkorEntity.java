@@ -183,7 +183,7 @@ implements GeoAnimatable {
             armor.setBaseValue(10.0 * (Double)MelkorConfig.ARMOR_MULTIPLIER.get());
         }
         if ((speed = this.getAttribute(Attributes.MOVEMENT_SPEED)) != null) {
-            speed.setBaseValue(0.25 * (Double)MelkorConfig.SPEED_MULTIPLIER.get());
+            speed.setBaseValue(0.25 * 1.3 * (Double)MelkorConfig.SPEED_MULTIPLIER.get());
         }
     }
 
