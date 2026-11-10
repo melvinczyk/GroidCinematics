@@ -55,6 +55,7 @@ public class KinghogEntity extends KotmBeast {
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
         moves.put("swing", this::swing);
+        moves.put("club", () -> { LivingEntity t = getTarget(); if (t != null) club(t); });
         moves.put("roar", this::roar);
         moves.put("fling", this::fling);
         moves.put("ferral", this::ferral);
@@ -82,6 +83,7 @@ public class KinghogEntity extends KotmBeast {
         a.add(Attack.melee("ferral", 10, 1, 200, 60, t -> ferral()));
         a.add(Attack.melee("chest_beat", 26, 3, 240, 44, t -> chestBeat()).when(t -> stacks < 4));
         a.add(Attack.ranged("bull_rush", 6, 48, 7, 110, 56, this::bullRush));
+        a.add(Attack.melee("club", 11, 4, 260, 70, this::club));
         a.add(Attack.ranged("pillar_toss", 9, 52, 5, 130, 38, this::pillarToss));
         a.add(Attack.ranged("rampage", 6, 48, 8, 320, 150, t -> { rampage = 2; bullRush(t); }).rage());
     }
@@ -292,6 +294,111 @@ public class KinghogEntity extends KotmBeast {
                     });
             sound(KinghogReg.HIT.get(), 2F);
         });
+    }
+
+    // ---- the club ------------------------------------------------------------------------------------------------------------------------------
+
+    /** The club's path through k_club, in ticks: {tick, yaw off the body (+ to its right), pitch (+ up)}. Struck at 11, 27 and 45; thrown at 60. */
+    private static final double[][] CLUB_PATH = {{0, 120, -40}, {8, 150, 60}, {11, -40, -30}, {20, -60, 0}, {24, -150, 60}, {27, 40, -30}, {36, 10, 40},
+            {42, 0, 85}, {45, 0, -55}, {54, 0, -50}, {58, 160, 60}, {60, 0, 20}};
+
+    private static double[] clubAt(int tick) {
+        for (int i = 1; i < CLUB_PATH.length; i++) {
+            double[] a = CLUB_PATH[i - 1], b = CLUB_PATH[i];
+            if (tick <= b[0]) {
+                double u = (tick - a[0]) / (b[0] - a[0]), k = u * u * (3 - 2 * u);
+                return new double[] {a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k};
+            }
+        }
+        double[] l = CLUB_PATH[CLUB_PATH.length - 1];
+        return new double[] {l[1], l[2]};
+    }
+
+    /** The club's direction in the world for a yaw off the body and a pitch. */
+    private Vec3 clubDir(double yawOff, double pitch) {
+        float r = yBodyRot * Mth.DEG_TO_RAD;
+        Vec3 f = new Vec3(-Mth.sin(r), 0, Mth.cos(r)), right = new Vec3(-Mth.cos(r), 0, -Mth.sin(r));
+        double a = Math.toRadians(yawOff), p = Math.toRadians(pitch), h = Math.cos(p);
+        return f.scale(Math.cos(a) * h).add(right.scale(Math.sin(a) * h)).add(0, Math.sin(p), 0);
+    }
+
+    /**
+     * The club (k_club): it tears a club of gilded blackstone up out of the ground and swings it three times, the club itself the weapon, its
+     * whole length striking: a forehand across, a backhand back, an overhead that splits the ground ahead of it in a line and bursts any pillar on
+     * that line; then throws it, end over end, at the target. Reach is twice its fists'. Under it, between the swings, is the safe place.
+     */
+    private void club(LivingEntity t) {
+        faceNow(t);
+        play("k_club", 68);
+        root(68);
+        KotmFx.crater(server(), ahead(2.5, 0, 2), 1.5, 8);
+        sound(net.minecraft.sounds.SoundEvents.ROOTED_DIRT_BREAK, 4F, 0.5F);
+        java.util.Set<Integer> struck = new java.util.HashSet<>();
+        var club = KotmFx.prop(this, "kinghog_club", ahead(1.2, 5.2, 1.4), 2.2F, 200).fixedFacing(0, 0);
+        int[] k = {0};
+        club.tick(p -> {
+            int i = k[0]++;
+            if (i <= 60) {
+                LivingEntity tt = getTarget();
+                if (tt != null && (i < 8 || (i > 13 && i < 22) || (i > 29 && i < 40))) faceSlow(tt, 8);
+                double[] ya = clubAt(i);
+                Vec3 dir = clubDir(ya[0], ya[1]), grip = ahead(1.0, 5.0, ya[0] > 0 ? 1.2 : -1.2);
+                p.setPos(grip);
+                p.setYRot((float) (Mth.atan2(dir.x, dir.z) * Mth.RAD_TO_DEG));
+                p.setXRot((float) (Mth.atan2(dir.y, dir.horizontalDistance()) * Mth.RAD_TO_DEG));
+                if (i == 9 || i == 25 || i == 43) struck.clear();
+                if ((i >= 9 && i <= 12) || (i >= 25 && i <= 28) || (i >= 43 && i <= 46)) clubHit(grip, dir, struck, i >= 43 ? 26 : 20);
+                if (i == 45) clubSplit(grip.add(dir.scale(5)));
+                if (i == 11 || i == 27) sound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 4F, 0.4F);
+                if (i == 60) {                   // thrown, end over end
+                    LivingEntity at = getTarget();
+                    Vec3 aim = at != null ? at.getBoundingBox().getCenter() : ahead(20, 0, 0), d = aim.subtract(grip);
+                    double flight = Mth.clamp(d.horizontalDistance() / 1.4, 6, 24), g = 0.05;
+                    p.falling(g).relaunch(new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight));
+                    sound(KinghogReg.HIT.get(), 2F);
+                }
+                return;
+            }
+            if (!p.landed()) p.setXRot(p.getXRot() + 36);
+            else if (p.rested() == 0) {
+                for (LivingEntity v : KotmFx.around(level(), this, p.position(), 3.5)) if (KotmFx.hit(this, v, dmg(26), false)) KotmFx.fling(v, p.position(), 1.2, 0.5);
+                KotmFx.crater(server(), p.position(), 1.8, 8);
+                KotmFx.shake(server(), p.position(), 20, 0.7F, 8);
+                level().playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.5F);
+            } else if (p.rested() > 60) p.discard();
+        }).hit(1.6, (p, v) -> {
+            if (k[0] <= 61 || !struck.add(v.getId() + 100000)) return;
+            if (KotmFx.hit(this, v, dmg(30), false)) KotmFx.fling(v, p.position().subtract(p.getDeltaMovement()), 1.5, 0.5);
+        });
+    }
+
+    /** One tick of a swing: everyone near the club's length, from a block and a half out to its head, is struck once a swing. */
+    private void clubHit(Vec3 grip, Vec3 dir, java.util.Set<Integer> struck, float damage) {
+        Vec3 a = grip.add(dir.scale(1.2)), b = grip.add(dir.scale(5.2));
+        for (LivingEntity v : level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(a, b).inflate(1.8), KotmFx.foe(this))) {
+            Vec3 c = v.getBoundingBox().getCenter(), ab = b.subtract(a);
+            double u = Mth.clamp(c.subtract(a).dot(ab) / ab.lengthSqr(), 0, 1);
+            if (c.distanceTo(a.add(ab.scale(u))) > 1.6 + v.getBbWidth() / 2 || !struck.add(v.getId())) continue;
+            if (KotmFx.hit(this, v, dmg(damage), false)) KotmFx.fling(v, position(), 1.6, 0.6);
+            level().playSound(null, v.blockPosition(), net.minecraft.sounds.SoundEvents.ZOMBIE_ATTACK_IRON_DOOR, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 0.6F);
+        }
+    }
+
+    /** The overhead's split: a line of upheaval eleven blocks on from where the club came down, bursting any pillar on it. */
+    private void clubSplit(Vec3 from) {
+        float r = yBodyRot * Mth.DEG_TO_RAD;
+        Vec3 f = new Vec3(-Mth.sin(r), 0, Mth.cos(r));
+        KotmFx.shake(server(), from, 30, 1.2F, 12);
+        sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 3F, 0.6F);
+        for (int i = 0; i < 6; i++) {
+            Vec3 at = from.add(f.scale(i * 2.0));
+            after(i * 2, () -> {
+                Vec3 g = new Vec3(at.x, KotmFx.groundY(level(), at.x, at.y + 3, at.z), at.z);
+                KotmFx.crater(server(), g, 1.3, 4);
+                for (LivingEntity v : KotmFx.around(level(), this, g, 2.2)) if (KotmFx.hit(this, v, dmg(14), false)) KotmFx.fling(v, g, 0.3, 0.9);
+                shatterNear(g, 3);
+            });
+        }
     }
 
     /** A standing pillar within {@code r} of one of its blows bursts: stone thrown all round, shrapnel for whoever sheltered by it. */

@@ -114,17 +114,17 @@ final class PortShots {
     private static final String[][] KOTMFX = {
             {"groidcinematics:kotm_grugantuar", "execute positioned ~ ~ ~18 run groid kotm summon grugantuar", "fx_grugantuar", "20", "tesla_burst,homing_missiles,grab_slam,energy_shield"},
             {"groidcinematics:kotm_grumpzilla", "execute positioned ~ ~ ~30 run groid kotm summon grumpzilla", "fx_grumpzilla", "20", "atomic_sweep,sculk_fissure,marching_quake,grab_crush"},
-            {"groidcinematics:kotm_vissiyah", "execute positioned ~ ~ ~32 run groid kotm summon vissiyah", "fx_vissiyah", "20", "brood,fire_tornadoes,inferno_sweep,wing_buffet"},
-            {"groidcinematics:kotm_jet_oxuwar", "execute positioned ~ ~ ~18 run groid kotm summon jet_oxuwar", "fx_jet_oxuwar", "20", "missile_swarm,drill_spin,grab_throw,sonic_boom"},
+            {"groidcinematics:kotm_vissiyah", "execute positioned ~ ~ ~32 run groid kotm summon vissiyah", "fx_vissiyah", "20", "strafing_run,tail_spines,spine_recall,wing_buffet"},
+            {"groidcinematics:kotm_jet_oxuwar", "execute positioned ~ ~ ~18 run groid kotm summon jet_oxuwar", "fx_jet_oxuwar", "20", "rocket_fist,gun_run,sentry,lightning_rod"},
             {"groidcinematics:kotm_kinghog", "execute positioned ~ ~ ~22 run groid kotm summon kinghog", "fx_kinghog", "20", "bull_rush,grab_throw,magma_fissure,marching_fists"},
-            {"groidcinematics:kotm_dragan", "execute positioned ~ ~ ~20 run groid kotm summon dragan", "fx_dragan", "20", "portal_strike,pink_sweep,pink_storm,saber_guard"},
-            {"groidcinematics:kotm_anglopine", "execute positioned ~ ~ ~18 run groid kotm summon anglopine", "fx_anglopine", "20", "quill_tornado,spike_rows,grab_slam,sand_fissure"},
-            {"groidcinematics:kotm_titanosalmon", "execute positioned ~ ~ ~20 run groid kotm summon titanosalmon", "fx_titanosalmon", "20", "water_spouts,frost_breath,grab_dunk,tidal_charge"},
-            {"groidcinematics:kotm_nostarion", "execute positioned ~ ~ ~20 run groid kotm summon nostarion", "fx_nostarion", "20", "stampede,black_hole,gate_blink,petal_shield"},
-            {"groidcinematics:kotm_anguirus", "execute positioned ~ ~ ~16 run groid kotm summon anguirus", "fx_anguirus", "20", "shell_shield,amethyst_fissure,marching_quake,crystal_tornado"},
-            {"groidcinematics:kotm_fish_nectra", "execute positioned ~ ~ ~16 run groid kotm summon fish_nectra", "fx_fish_nectra", "20", "mana_tornado,antenna_arcs,dive_chain,royal_guard"},
-            {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~16 run groid kotm summon nectra", "fx_nectra", "20", "honey_tornado,antenna_arcs,dive_chain,royal_guard"},
-            {"groidcinematics:kotm_lucimus", "execute positioned ~ ~ ~24 run groid kotm summon lucimus", "fx_lucimus", "20", "holy_lightning,holy_sweep,light_blink,celestial_shield,light_vortex"},
+            {"groidcinematics:kotm_dragan", "execute positioned ~ ~ ~20 run groid kotm summon dragan", "fx_dragan", "20", "string_impale,saw_disc,saber_boomerang,parry"},
+            {"groidcinematics:kotm_anglopine", "execute positioned ~ ~ ~18 run groid kotm summon anglopine", "fx_anglopine", "20", "roll,quill_call,lure,burrow"},
+            {"groidcinematics:kotm_titanosalmon", "execute positioned ~ ~ ~20 run groid kotm summon titanosalmon", "fx_titanosalmon", "20", "flood,breach,tail_slap,spawn"},
+            {"groidcinematics:kotm_nostarion", "execute positioned ~ ~ ~20 run groid kotm summon nostarion", "fx_nostarion", "20", "sapling,antler_toss,root_snare,petal_drift"},
+            {"groidcinematics:kotm_anguirus", "execute positioned ~ ~ ~16 run groid kotm summon anguirus", "fx_anguirus", "20", "spoil,sniff_and_dig,back_spines,pit"},
+            {"groidcinematics:kotm_fish_nectra", "execute positioned ~ ~ ~16 run groid kotm summon fish_nectra", "fx_fish_nectra", "20", "sigils,antenna_rays,mirror,hex"},
+            {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~16 run groid kotm summon nectra", "fx_nectra", "20", "drone_ring,drone_column,comb_cell,sting_dive"},
+            {"groidcinematics:kotm_lucimus", "execute positioned ~ ~ ~24 run groid kotm summon lucimus", "fx_lucimus", "20", "constellation,tentacles,gate,eclipse"},
             {"groidcinematics:kotm_king_gumborah", "execute positioned ~ ~ ~34 run groid kotm summon king_gumborah", "fx_king_gumborah", "60", "lightning_storm,gum_wall,toss,crush,eagledrop,kicklaugh"},
     };
 
@@ -136,6 +136,9 @@ final class PortShots {
     }
 
     private PortShots() {}
+
+    /** {@code -Pkotmcam}: kotmall films a stand-in husk taking each move, from high up to one side, instead of the player from behind. */
+    private static final boolean CAM = Boolean.getBoolean("kotm.cam");
 
     /** Each named move of the mob in front, with a frame just after its wind-up; the player is healed and put back between. */
     private static void kotmMoves(String[] b) {
@@ -172,7 +175,10 @@ final class PortShots {
      */
     private static void kotmAll(String[] b) {
         AutoShot.step((mc, p) -> { AutoShot.cmd(p, "gamerule mobGriefing true"); AutoShot.cmd(p, "gamerule sendCommandFeedback false");
-            AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); return true; });
+            com.groid.cinematics.added.kotm.KotmBeast.brainOff = true;          // only the forced moves: the beasts' own picking would muddy the frames
+            AutoShot.cmd(p, "gamerule doInsomnia false"); AutoShot.cmd(p, "kill @e[type=phantom]");      // phantoms flew into every frame
+            AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true");
+            mc.options.setCameraType(CAM ? net.minecraft.client.CameraType.FIRST_PERSON : net.minecraft.client.CameraType.THIRD_PERSON_BACK); return true; });
         // King Gumborah's own moves are long (the eagle drop climbs, swoops, grabs and drops) and refuse while another plays: filmed longer, asked till it takes them
         boolean gum = b[0].endsWith("king_gumborah");
         int[] frames = gum ? new int[] {10, 30, 55, 85, 120, 170} : new int[] {8, 18, 30, 46, 70, 96};     // the last two for the long ones (a vent, the Annihilator at 88)
@@ -184,13 +190,15 @@ final class PortShots {
                 var beast = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.added.kotm.KotmBeast.class, p.getBoundingBox().inflate(96)).stream().findFirst();
                 if (beast.isPresent()) list.addAll(beast.get().moveNames());
                 else if (!b[4].isEmpty()) list.addAll(java.util.List.of(b[4].split(",")));
+                String only = System.getProperty("kotm.moves", "");          // -Pkotmmoves=a,b: only these of each beast's moves
+                if (!only.isEmpty()) list.retainAll(java.util.List.of(only.split(",")));
                 log("kotmall " + b[2] + " moves " + list);
                 if (list.isEmpty()) return true;
             }
             if (st[0] >= list.size()) return true;
             String move = list.get(st[0]);
             if (st[1] == -1) {
-                AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 8");
+                if (!CAM) AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 8");
                 if (gum) {
                     if (st[2]++ % 10 != 0) return false;     // asked every half second
                     // on the server's thread (this runs on the client's): the mod's own way to force a move, stop what it is doing and come down first;
@@ -209,6 +217,25 @@ final class PortShots {
                     st[2] = 0;
                     log("move " + b[2] + " " + move + (err == null ? "" : " refused: " + err));
                 } else {
+                    if (CAM) {                     // -Pkotmcam: a stand-in takes the move and the camera watches from above
+                        AutoShot.cmd(p, "gamemode spectator");          // hangs where it is put, and no beast's foe
+                        AutoShot.cmd(p, "tp @s -13.5 -47 -32.5 -30 24");
+                        p.getServer().submit(() -> {
+                            var lvl = p.serverLevel();
+                            lvl.getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, p.getBoundingBox().inflate(200)).forEach(net.minecraft.world.entity.Entity::discard);
+                            var d = net.minecraft.world.entity.EntityType.HUSK.create(lvl);
+                            if (d == null) return;
+                            d.setNoAi(true);
+                            d.setPersistenceRequired();
+                            var hp = d.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+                            if (hp != null) hp.setBaseValue(1000);
+                            d.setHealth(1000);
+                            d.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, -1, 3, false, false));
+                            d.moveTo(0.5, -60, -14.5, 0, 0);
+                            lvl.addFreshEntity(d);
+                            lvl.getEntitiesOfClass(com.groid.cinematics.added.kotm.KotmBeast.class, p.getBoundingBox().inflate(200)).forEach(k -> k.setTarget(d));
+                        }).join();
+                    }
                     AutoShot.cmd(p, "groid kotm move " + move);
                     log("move " + b[2] + " " + move);
                 }

@@ -59,9 +59,13 @@ public class KotmZoneEntity extends KotmFxEntity {
                     v.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 60, 2, false, false));
                     v.setTicksFrozen(Math.min(v.getTicksRequiredToFreeze() + 40, v.getTicksFrozen() + 6));
                 }
+                case 5 -> {                                    // the tide: wading
+                    v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 1, false, false));
+                    v.clearFire();
+                }
                 default -> v.setSecondsOnFire(4);
             }
-            if (tickCount % 20 == 0 && owner != null) KotmFx.hit(owner, v, dps, true);
+            if (dps > 0 && tickCount % 20 == 0 && owner != null) KotmFx.hit(owner, v, dps, true);
         }
     }
 }

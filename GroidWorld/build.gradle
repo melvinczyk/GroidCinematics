@@ -49,6 +49,8 @@ minecraft {
                 if (project.hasProperty('roomname')) property 'groidcine.roomname', project.property('roomname').toString()  // -Pautoshot=roomtool: which room it edits
                 if (project.hasProperty('delvetheme')) property 'groidcine.delvetheme', project.property('delvetheme').toString()  // and of which set
                 if (project.hasProperty('kotmonly')) property 'kotm.only', project.property('kotmonly').toString()                          // -Pautoshot=kotmfx: which beasts
+                if (project.hasProperty('kotmcam')) property 'kotm.cam', 'true'                                                              // -Pautoshot=kotmall: filmed from above, a husk the target
+                if (project.hasProperty('kotmmoves')) property 'kotm.moves', project.property('kotmmoves').toString()                       // -Pautoshot=kotmall: which moves
                 if (project.hasProperty('m3honly')) property 'm3h.only', project.property('m3honly').toString()                              // -Pautoshot=m3hall: which M3H monsters
                 if (project.hasProperty('m3htimeout')) property 'm3h.timeout', project.property('m3htimeout').toString()                     // -Pautoshot=m3hall: ticks per monster
                 if (project.hasProperty('refrooms')) property 'groidcine.refrooms', project.property('refrooms').toString()        // -Pautoshot=refrooms: template files to shoot
