@@ -98,7 +98,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
-public class KingEntity extends RoyalBossEntity {
+public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final DustParticleOptions KING_GOLD_DUST = new DustParticleOptions(new Vector3f(1.0F, 0.72F, 0.12F), 1.25F);
    private static final DustParticleOptions KING_WHITE_DUST = new DustParticleOptions(new Vector3f(1.0F, 1.0F, 1.0F), 1.35F);
    private static final int STOMP_COOLDOWN_TICKS = 220;
@@ -221,7 +221,9 @@ public class KingEntity extends RoyalBossEntity {
    private final List<RoyalDecree> decrees = List.of(new SkyIsMineDecree(), new DoNotRunDecree(), new KneelDecree(), new CloseQuartersDecree(), new ComeNoCloserDecree(), new FightMeCowardDecree(), new NoRespiteDecree(), new StandTallDecree(), new StandYourGroundDecree(), new HandsOffTheCrownDecree(), new ShowNoMercyDecree());
    private Vec3 iceSpikeAimPoint = Vec3.ZERO;
    private int projectilePressure;
-   private int groundAssaultCooldownTicks = 400;
+   // GROID: the overhaul (docs/ANTARCHY_OVERHAUL.md): he comes down to fight on foot within seconds (was 20 s), and his brain picks his body moves
+   private int groundAssaultCooldownTicks = 80;
+   final KingBrain brain = new KingBrain(this);
    private KingEntity.KingLandingStage kingLandingStage = KingEntity.KingLandingStage.AERIAL;
    private int kingLandingStageTicks;
    private @Nullable Vec3 kingLandingWaypoint;
@@ -719,6 +721,7 @@ public class KingEntity extends RoyalBossEntity {
                if (var5 instanceof ServerLevel) {
                   ServerLevel level = (ServerLevel)var5;
                   this.trackBehavior(target);
+                  this.brain.tick(target);
                   this.tickPendingJudgments(level);
                   this.tickDecree(level, target);
                   this.tickKingCombatMovement(target);
@@ -728,6 +731,7 @@ public class KingEntity extends RoyalBossEntity {
 
                   this.applyRoyalBoundaryPull();
                   this.stabilizeKingRotation();
+                  this.brain.face();
                   return;
                }
             }
@@ -1021,6 +1025,10 @@ public class KingEntity extends RoyalBossEntity {
 
          switch (this.kingLandingStage) {
             case GROUND_COMBAT:
+               if (this.brain.charging()) {
+                  return;
+               }
+
                if (closeQuarters) {
                   this.kingLandingStageTicks = Math.max(this.kingLandingStageTicks, this.activeDecreeTicks + 20);
                }
@@ -1033,7 +1041,7 @@ public class KingEntity extends RoyalBossEntity {
                   this.getMoveControl().setWantedPosition(this.kingGroundCombatWaypoint.x, this.kingGroundCombatWaypoint.y, this.kingGroundCombatWaypoint.z, 1.25D);
                }
 
-               boolean targetOutOfReach = this.royalElevatedTargetTicks() >= 40;
+               boolean targetOutOfReach = this.royalElevatedTargetTicks() >= 40 || this.brain.read.distance() > 36.0D && this.brain.read.fleeing();   // GROID: a runner is cut off from the air
                if (--this.kingLandingStageTicks <= 0 && !closeQuarters || targetOutOfReach) {
                   this.beginKingTakeoff(target);
                   if (targetOutOfReach) {
@@ -1144,7 +1152,7 @@ public class KingEntity extends RoyalBossEntity {
 
                if (--this.kingLandingStageTicks <= 0) {
                   this.kingLandingStage = KingEntity.KingLandingStage.AERIAL;
-                  this.groundAssaultCooldownTicks = this.scaledRoyalCooldown(600 + this.random.nextInt(301));
+                  this.groundAssaultCooldownTicks = this.scaledRoyalCooldown(80 + this.random.nextInt(61));   // GROID: was 600 to 900: he lived in the air
                   this.kingCombatWaypoint = null;
                }
 
@@ -1741,6 +1749,11 @@ public class KingEntity extends RoyalBossEntity {
 
    private void tickKingWholeBody(final ServerLevel level, final LivingEntity target) {
       if (!this.isRoyalRecoveryActive()) {
+         if (this.activeDecree == null && !this.decreeRetreatPressure && this.brain.act()) {
+            this.tickKingElementalProjectiles(level, target);
+            return;
+         }
+
          boolean skyIsMine = this.activeDecree instanceof SkyIsMineDecree;
          boolean forceFar = this.decreeRetreatPressure || this.activeDecree instanceof ComeNoCloserDecree;
          if (forceFar || this.activeDecree != null || !this.tryStartRoyalCharge(level, target)) {
@@ -1921,13 +1934,13 @@ public class KingEntity extends RoyalBossEntity {
       short var10000;
       switch (this.phase()) {
          case ONE:
-            var10000 = 200;
+            var10000 = 400;
             break;
          case TWO:
-            var10000 = 240;
+            var10000 = 480;
             break;
          case THREE:
-            var10000 = 280;
+            var10000 = 560;
             break;
          default:
             throw new IncompatibleClassChangeError();
@@ -2798,6 +2811,10 @@ public class KingEntity extends RoyalBossEntity {
    }
 
    public boolean hurt(DamageSource source, float amount) {
+      if (!this.level().isClientSide && this.brain.exposed()) {
+         amount *= 1.5F;   // GROID: winded after a charge, or his pin broken
+      }
+
       if (!this.level().isClientSide) {
          Entity projectile$t = source.getEntity();
          if (projectile$t instanceof LivingEntity) {
@@ -2865,6 +2882,41 @@ public class KingEntity extends RoyalBossEntity {
       HUGGING,
       RANGED,
       KEEPING_FAR;
+   }
+
+   // ---- GROID: the brain (docs/ANTARCHY_OVERHAUL.md)
+
+   @Override
+   protected void actuallyHurt(DamageSource source, float amount) {
+      float pre = this.getHealth();
+      super.actuallyHurt(source, amount);
+      if (!this.level().isClientSide) this.brain.hurt(source, Math.max(0.0F, pre - this.getHealth()));
+   }
+
+   @Override
+   public void registerControllers(software.bernie.geckolib.core.animation.AnimatableManager.ControllerRegistrar controllers) {
+      super.registerControllers(controllers);
+      controllers.add(new software.bernie.geckolib.core.animation.AnimationController<>(this, "brain_action", KingBrain.LAG, s -> software.bernie.geckolib.core.object.PlayState.STOP)
+            .triggerableAnim("pincer", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("pincer"))
+            .triggerableAnim("tail_flail_l", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("tail_flail_l"))
+            .triggerableAnim("tail_flail_r", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("tail_flail_r"))
+            .triggerableAnim("pin", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("pin"))
+            .triggerableAnim("charge", software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("charge"))
+            .triggerableAnim("skid", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("skid")));
+   }
+
+   boolean groundedForBrain() {
+      return !this.isRoyalFlying() && this.kingLandingStage == KingEntity.KingLandingStage.GROUND_COMBAT;
+   }
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
    }
 
    private static enum KingLandingStage {

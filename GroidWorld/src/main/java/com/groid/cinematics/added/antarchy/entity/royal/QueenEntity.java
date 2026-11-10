@@ -76,7 +76,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
-public class QueenEntity extends RoyalBossEntity {
+public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics.added.antarchy.brain.BrainBoss {
+   // GROID: the overhaul (docs/ANTARCHY_OVERHAUL.md): her own mind and moves
+   final QueenBrain brain = new QueenBrain(this);
    private static final EntityDataAccessor<Boolean> QUEEN_MUSIC_ACTIVE = SynchedEntityData.defineId(QueenEntity.class, EntityDataSerializers.BOOLEAN);
    static final double TIME_FIELD_RADIUS_SCALE = 3.0D;
    private static final String SUMMON_COOLDOWN_KEY = "ManticoreSummonCooldownTicks";
@@ -583,6 +585,7 @@ public class QueenEntity extends RoyalBossEntity {
             this.royalEffects.tick();
          } else {
             LivingEntity target = this.getTarget();
+            this.brain.tick(target != null && target.isAlive() && this.canAttack(target) ? target : null);
             if (target != null && target.isAlive() && this.canAttack(target)) {
                this.tickQueenAttackDirector(target);
                this.tickQueenLandingSequence(target);
@@ -593,11 +596,12 @@ public class QueenEntity extends RoyalBossEntity {
             }
 
             this.tickQueenAbilityTelegraphs();
-            if (this.blocksRoyalAttacksForMovement()) {
+            if (this.blocksRoyalAttacksForMovement() || this.brain.outOfPhase()) {
                this.royalEffects.tick();
             } else {
                this.tickManticoreSummon();
                this.tickPendingManticoreAnimation();
+               if (this.getTarget() != null) this.brain.act();
                this.tickQueenAbilities();
                if (this.isQueenAbilityTelegraphActive()) {
                   this.royalEffects.tick();
@@ -1226,7 +1230,7 @@ public class QueenEntity extends RoyalBossEntity {
                   String[] var10000;
                   switch (phase) {
                      case ONE:
-                        var10000 = new String[]{"gravity_stomp", "black_hole"};
+                        var10000 = new String[]{"gravity_stomp", "black_hole", "crushing_gravity", "debris_cyclone"};   // GROID: five moves from the start (with her brain's), not two
                         break;
                      case TWO:
                         var10000 = new String[]{"gravity_stomp", "black_hole", "momentum_lock", "crushing_gravity", "debris_cyclone", "gravitic_upheaval"};
@@ -1247,31 +1251,31 @@ public class QueenEntity extends RoyalBossEntity {
                   final String chosen = chosen$v;   // GROID: the decompiler made it final before its last assignment
 
                   if (chosen != null) {
-                     short var17;
+                     short var17;   // GROID: halved: she waited 9 to 25 s between abilities
                      switch (chosen) {
                         case "gravity_stomp":
-                           var17 = 180;
+                           var17 = 90;
                            break;
                         case "black_hole":
-                           var17 = 340;
+                           var17 = 170;
                            break;
                         case "momentum_lock":
-                           var17 = 420;
+                           var17 = 210;
                            break;
                         case "crushing_gravity":
-                           var17 = 360;
+                           var17 = 180;
                            break;
                         case "queen_chronosphere":
-                           var17 = 500;
+                           var17 = 250;
                            break;
                         case "debris_cyclone":
-                           var17 = 260;
+                           var17 = 130;
                            break;
                         case "gravitic_upheaval":
-                           var17 = 420;
+                           var17 = 210;
                            break;
                         default:
-                           var17 = 500;
+                           var17 = 250;
                      }
 
                      final int cooldown = var17;
@@ -2622,4 +2626,41 @@ public class QueenEntity extends RoyalBossEntity {
       GROUND_COMBAT,
       TAKEOFF;
    }
+
+   // ---- GROID: the brain (docs/ANTARCHY_OVERHAUL.md)
+
+   @Override
+   public boolean hurt(DamageSource source, float amount) {
+      if (!this.level().isClientSide && this.brain.exposed()) {
+         amount *= 1.5F;   // out of phase after a blink, or spent after an orbit
+      }
+      return super.hurt(source, amount);
+   }
+
+   @Override
+   protected void actuallyHurt(DamageSource source, float amount) {
+      float pre = this.getHealth();
+      super.actuallyHurt(source, amount);
+      if (!this.level().isClientSide) this.brain.hurt(source, Math.max(0.0F, pre - this.getHealth()));
+   }
+
+   @Override
+   public void registerControllers(software.bernie.geckolib.core.animation.AnimatableManager.ControllerRegistrar controllers) {
+      super.registerControllers(controllers);
+      controllers.add(new software.bernie.geckolib.core.animation.AnimationController<>(this, "brain_action", QueenBrain.LAG, s -> software.bernie.geckolib.core.object.PlayState.STOP)
+            .triggerableAnim("hover_cast", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("hover_cast"))
+            .triggerableAnim("blink", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("blink"))
+            .triggerableAnim("orbit_cast", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("orbit_cast")));
+   }
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
+   }
+
 }

@@ -1,0 +1,185 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "rise": {
+   "animation_length": 0.6,
+   "bones": {
+    "ring0": {
+     "position": {
+      "0": {
+       "post": {
+        "vector": [
+         0,
+         -8,
+         0
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      },
+      "0.35": {
+       "post": {
+        "vector": [
+         0,
+         1.5,
+         0
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      },
+      "0.6": {
+       "post": {
+        "vector": [
+         0,
+         0,
+         0
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      }
+     },
+     "scale": {
+      "0": {
+       "post": {
+        "vector": [
+         0.6,
+         1,
+         0.6
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      },
+      "0.4": {
+       "post": {
+        "vector": [
+         1.04,
+         1,
+         1.04
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      },
+      "0.6": {
+       "post": {
+        "vector": [
+         1,
+         1,
+         1
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "ring1": {
+     "position": {
+      "0": {
+       "post": {
+        "vector": [
+         0,
+         -8,
+         0
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      },
+      "0.45": {
+       "post": {
+        "vector": [
+         0,
+         1.5,
+         0
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      },
+      "0.6": {
+       "post": {
+        "vector": [
+         0,
+         0,
+         0
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      }
+     },
+     "scale": {
+      "0": {
+       "post": {
+        "vector": [
+         0.6,
+         1,
+         0.6
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      },
+      "0.4": {
+       "post": {
+        "vector": [
+         1.04,
+         1,
+         1.04
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      },
+      "0.6": {
+       "post": {
+        "vector": [
+         1,
+         1,
+         1
+        ]
+       },
+       "lerp_mode": "catmullrom"
+      }
+     }
+    }
+   },
+   "loop": "hold_on_last_frame"
+  },
+  "turn": {
+   "animation_length": 4.0,
+   "bones": {
+    "ring0": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "4": {
+       "vector": [
+        0,
+        360,
+        0
+       ]
+      }
+     }
+    },
+    "ring1": {
+     "rotation": {
+      "0": {
+       "vector": [
+        0,
+        0,
+        0
+       ]
+      },
+      "4": {
+       "vector": [
+        0,
+        -720,
+        0
+       ]
+      }
+     }
+    }
+   },
+   "loop": true
+  }
+ }
+}

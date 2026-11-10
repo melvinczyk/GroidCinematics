@@ -70,6 +70,8 @@ public final class AntarchyObjects {
     public static final RegistryObject<EntityType<RoyalElementalProjectileEntity>> ROYAL_ELEMENTAL_PROJECTILE = misc("royal_elemental_projectile", RoyalElementalProjectileEntity::new, 1.0F, 1.0F, 16, 1, true);
     public static final RegistryObject<EntityType<RoyalIceSpikeEntity>> ROYAL_ICE_SPIKE = misc("royal_ice_spike", RoyalIceSpikeEntity::new, 2.0F, 4.0F, 16, 1, true);
     /** GROID: ours, the stand-in for Anthology's time-dilation field (a slowing dome; lib/time). */
+    /** GROID: ours, the modelled pieces of the bosses' attacks (fx/AntarchyProp, docs/ANTARCHY_OVERHAUL.md). */
+    public static final RegistryObject<EntityType<com.groid.cinematics.added.antarchy.fx.AntarchyProp>> PROP = misc("prop", com.groid.cinematics.added.antarchy.fx.AntarchyProp::new, 0.5F, 0.5F, 16, 1, true);
     public static final RegistryObject<EntityType<TimeDilationFieldEntity>> TIME_FIELD = misc("time_field", TimeDilationFieldEntity::new, 0.5F, 0.5F, 16, 5, true);
 
     // effects (ours: effect/AntarchyEffects)

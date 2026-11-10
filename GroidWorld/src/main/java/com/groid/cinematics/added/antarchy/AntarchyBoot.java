@@ -146,6 +146,27 @@ public final class AntarchyBoot {
             ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " Antarchy entities from this dimension."), true);
             return n;
         }));
+        // the bosses on the brain (docs/ANTARCHY_OVERHAUL.md): force a move by name on the nearest one; "list" names them
+        d.then(Commands.literal("move").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+            CommandSourceStack src = ctx.getSource();
+            String name = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name");
+            Entity best = null;
+            for (Entity e : src.getLevel().getEntities((Entity) null, new net.minecraft.world.phys.AABB(src.getPosition(), src.getPosition()).inflate(160), e -> e instanceof com.groid.cinematics.added.antarchy.brain.BrainBoss))
+                if (best == null || e.distanceToSqr(src.getPosition()) < best.distanceToSqr(src.getPosition())) best = e;
+            if (!(best instanceof com.groid.cinematics.added.antarchy.brain.BrainBoss boss)) {
+                src.sendFailure(Component.literal("No Antarchy boss within 160 blocks."));
+                return 0;
+            }
+            if (name.equals("list")) {
+                src.sendSuccess(() -> Component.literal(String.join(", ", boss.moveNames())), false);
+                return 1;
+            }
+            if (!boss.forceMove(name)) {
+                src.sendFailure(Component.literal("It cannot " + name + " now (no target, or no such move: " + String.join(", ", boss.moveNames()) + ")."));
+                return 0;
+            }
+            return 1;
+        })));
         root.then(d);
     }
 
@@ -186,6 +207,7 @@ public final class AntarchyBoot {
             e.registerEntityRenderer(AntarchyObjects.SPIT_BUG.get(), SpitBugRenderer::new);
             e.registerEntityRenderer(AntarchyObjects.SPIT_BUG_PROJECTILE.get(), SpitBugProjectileRenderer::new);
             e.registerEntityRenderer(AntarchyObjects.TIME_FIELD.get(), NoopRenderer::new);
+            e.registerEntityRenderer(AntarchyObjects.PROP.get(), com.groid.cinematics.added.antarchy.client.renderer.AntarchyPropRenderer::new);
         }
 
         static void overlays(RegisterGuiOverlaysEvent e) {

@@ -18,4 +18,13 @@ public class KrakenModel extends GeoModel<KrakenEntity> {
    public ResourceLocation getAnimationResource(KrakenEntity animatable) {
       return new ResourceLocation("groidcinematics", "animations/antarchy/kraken.animation.json");
    }
+
+   // GROID: the reel's aim (docs/ANTARCHY_OVERHAUL.md): the driven arm pitched at the target, as KrakenBrain poses it on the server (file degrees, +x down)
+   @Override
+   public void setCustomAnimations(KrakenEntity kraken, long instanceId, software.bernie.geckolib.core.animation.AnimationState<KrakenEntity> state) {
+      float aim = kraken.reelAim();
+      if (aim == 0F || kraken.getAnimationState() != 7) return;
+      var shoulder = this.getAnimationProcessor().getBone("r_shoulder");
+      if (shoulder != null) shoulder.setRotX(shoulder.getRotX() - aim * net.minecraft.util.Mth.DEG_TO_RAD);
+   }
 }
