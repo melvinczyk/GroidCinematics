@@ -17,6 +17,7 @@ public class KotmModel<T extends KotmBeast> extends GeoModel<T> {
     private final ResourceLocation animation;
     private final String modkey;
     private final String headBone;
+    private String hidden = "";
 
     public KotmModel(String modkey, String name, String headBone) {
         this(modkey, name, name, headBone);
@@ -49,8 +50,22 @@ public class KotmModel<T extends KotmBeast> extends GeoModel<T> {
         return animation;
     }
 
+    private void hide(String bones, boolean on) {
+        for (String b : bones.split(",")) {
+            CoreGeoBone g = b.isEmpty() ? null : getAnimationProcessor().getBone(b);
+            if (g != null) g.setHidden(on);
+        }
+    }
+
     @Override
     public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> state) {
+        // the bones are shared by every beast of this model: what the last one hid is shown again before this one's are hidden
+        String hide = animatable.hiddenBones();
+        if (!hide.equals(hidden)) {
+            hide(hidden, false);
+            hide(hide, true);
+            hidden = hide;
+        }
         if (headBone == null) return;
         CoreGeoBone head = getAnimationProcessor().getBone(headBone);
         if (head != null) {

@@ -231,17 +231,36 @@ Each: what it is, what it has, what goes, what it becomes. "Keeps" are the origi
 ### Vissiyah's young
 Left as they are apart from what Brood guard needs.
 
+## Round two (2026-11-10): one more signature move each
+
+Each a mechanic no other beast has, with its own prop (`tools/gen_kotm_props.py`, `round_two()`) and, where the beast had no fitting pose, its own pose
+(`tools/gen_kotm_anims.py`). `-Pautoshot=kotmall -Pkotmmoves=<names>` films only these.
+
+| Beast | Move | Prop | Pose | What the player does about it |
+|---|---|---|---|---|
+| Grugantuar | `spotter_flare`: a parachute flare drifts after the target for 10 s; a shell lands under it every 1.5 s | `grug_flare` | `k_mortar` | keep moving, or shoot it down (any projectile) |
+| Grumpzilla | `sculk_bells`: three bells round the target shriek at whoever runs, jumps or swings near them | `sculk_bell` | `k_sow` | sneak past, or break them (3 blows) |
+| Vissiyah | `pyre_snatch`: spits a pyre of stakes, snatches the target, carries it over the pyre and drops it in | `vissiyah_pyre` | `k_breath`, `k_snatch` | dodge the swoop, or deal 40 harm while carried |
+| Jet Oxuwar | `grapple_claw`: claw on a cable; a caught target is swung twice round and hurled; a wall hit reels the mech there | `oxuwar_claw` | `k_hook` | sidestep the straight shot |
+| Kinghog | `club`: gilded club torn from the ground, forehand, backhand, overhead (splits the ground, bursts pillars), then thrown | `kinghog_club` | `k_club` | stay under its reach between swings |
+| Dragan | `guillotine`: X scar under the target, rises, drops on it, then cuts run out along the X | `dragan_cross` | `k_guillotine` | stand in a quarter between the arms |
+| Anglopine | `antlion_pit`: funnel drags everything to a toothed maw that snaps; it erupts out of it | `anglopine_maw` | `k_burrow`, `k_emerge` | sprint up the slope |
+| Titanosalmon | `bubble_net`: a ring of bubble walls closes round the target, then it rises jaws first through the middle | `salmon_bubble` | `k_dive`, `k_breach` | leave by the gap, or break a column (2 blows) |
+| Nostarion | `bramble_wall`: rears; a thorn hedge rises behind the target; it follows with the antler toss | `bramble` | `k_rear` | cut through (axe: 2 strokes) |
+| Anguirus | `slab_flip`: crack to the target, the slab under it is heaved and throws it to the beast's feet (then bash) | `earth_slab` | `k_heave` | step off sideways |
+| Nectra | `hive_mound`: a hive that looses darting drones and mends her nearby, 30 s | `hive_mound` | `k_build` | break it (6 blows) |
+| Fish Nectra | `doom`: a closing rune over the target bursts in 3 s unless it stands in one of her sigils (which pin it for the rays) | `doom_rune` | `k_doom` | choose: the doom or the rays |
+| Lucimus | `orrery`: three worlds turn round the target's spot at 5/10/15 blocks, then meet in the middle | `lucimus_planet` | `k_orrery` | cross the rings between worlds; be out before they meet |
+
 ## Order and status
 
-One beast at a time, each finished in game before the next, so the bar is set by a real fight and not by a table.
+All thirteen brain-driven beasts are rebuilt to the designs above (Grugantuar, Kinghog, Grumpzilla in 0.188.0; the other ten and round two in
+0.189.0). Round two was filmed in game (`-Pautoshot=kotmall -Pkotmcam -Pkotmmoves=...`, 2026-11-10): every move fires; the grapple (catch, swing,
+release) and the pyre snatch (pyre, snatch, carry, drop onto it) were followed through in the log as well. Not yet judged: damage numbers and pacing
+in a real fight, and the round-one moves of the ten later beasts beyond compiling and their poses in Blockbench.
 
-| Beast | Status |
-|---|---|
-| Grugantuar | built (2026-11-10), filmed once in game: mortar and duds, piston fist, heat and vent, siege stance, guard counter, Annihilator; added after: the **overrun** (runs the target down a lane, ends in the smash) and the **dud punt** (drives a dud at its feet at the target). Shells flew tail first in that film: fixed in `KotmPropRenderer`, not filmed since |
-| Kinghog | built (2026-11-10), compiled only, not yet watched in game: jab, cross, overhand chain; grab and beat; bull rush with the wall stun; pillar toss (`blackstone_pillar` prop) and its shattering; chest-beat stacks; rampage. The club swung in the hand is not built (the pillar is thrown instead) |
-| Grumpzilla | built (2026-11-10), compiled only, poses checked in Blockbench, not yet watched in game: tail by flank (`k_tail_l`/`k_tail_r`), tongue lash (`k_tongue`), breakable breath charge (`k_stagger`), blackout, listening (sonic boom to noise). The sculk floor and bell prop are not built: it hears anywhere within 40 blocks; the dorsal plates do not light |
-| Dragan | next |
-| the rest | designed above, not started |
+`-Pkotmcam` films a stand-in husk from high to one side; `-Pkotmmoves` narrows the moves. A heavily loaded machine starves the integrated server
+and the frames then land early in each move (the client keeps time, the server does not).
 
 The brain is quicker for every beast (gap between moves 22 to 10 ticks, first move after 20). `-Pautoshot=kotmall` films with the beasts' own picking off
 (`KotmBeast.brainOff`), six frames a move. Run Gradle on Java 17 (`JAVA_HOME=$(/usr/libexec/java_home -v 17)`): on a newer JDK the compile is forked into a

@@ -22,7 +22,7 @@ RES = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'groidcinematics'
 TEXNAME = {'kc/gumpzilla': 'grumpzilla', 'kc/kinghog': 'kinghog', 'kc/oxuwar': 'jet_jag', 'kc/anguirus_fish': 'snifferous', 'kc/fish_nectra': 'nectra_queen',
            'kc/nostarioncompletecherry': 'nostarion', 'kc/lucimus': 'lucitex_fixed', 'kc/vissiyah': 'des_four', 'kc/vissiyah_one': 'des_one',
            'kc/vissiyah_two': 'des_twotex', 'kc/vissiyah_three': 'des_three', 'sharp/thedragan': 'dragan', 'sharp/nectra': 'nectra', 'grug/grugantuar': 'grugantuar',
-           'earth/anglopine': 'anglopine', 'earth/titanosalmon': 'titansalmon'}
+           'earth/anglopine': 'the_anglopine', 'earth/titanosalmon': 'titansalmon'}
 
 
 def ev(js):

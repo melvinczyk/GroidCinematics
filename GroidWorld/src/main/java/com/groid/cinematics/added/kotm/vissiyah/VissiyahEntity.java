@@ -31,8 +31,16 @@ import net.minecraft.world.phys.Vec3;
  * target (it had a rider's look). Not ported: taming, riding, flight (only a rider flew it), the red fog (it read a flag no client ever had), the camera shake, the drops, the theme.
  */
 public class VissiyahEntity extends KotmBeast {
-    private int clock;
-    private int regen;
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> CARRYING = net.minecraft.network.syncher.SynchedEntityData.defineId(VissiyahEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> STRAFING = net.minecraft.network.syncher.SynchedEntityData.defineId(VissiyahEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(STRAFING, false);
+        entityData.define(CARRYING, false);
+    }
+
     private int beam;
 
     public VissiyahEntity(EntityType<? extends VissiyahEntity> type, Level level) {
@@ -50,6 +58,7 @@ public class VissiyahEntity extends KotmBeast {
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
         moves.put("sweep", this::sweep);
+        moves.put("pyre_snatch", () -> { LivingEntity t = getTarget(); if (t != null) pyreSnatch(t); });
         moves.put("roar", this::roar);
         moves.put("skyblasts", this::skyBlasts);
         moves.put("slam", this::slam);
@@ -58,31 +67,362 @@ public class VissiyahEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): her own sweep, slam, quake and sky blasts; a titan slam, a tail whip of crescents, an eruption of spikes round her and a meteor leap up close; the atomic breath (Alex's Caves' tectonic beam) and a firestorm of lobbed fire at range; below half health, an inferno called down as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     * GROID: the last of her line (docs/KOTM_OVERHAUL.md): a fight on the ground and in the air by turns, and a mother. The strafing run: she takes
+     * off, crosses the field over the target breathing straight down, banks, crosses it again and lands hard, and the lanes she burned stay. Her tail
+     * spines are loosed in a fan, stand where they land, and are called back through whatever is between. Her wing buffet throws everything toward the
+     * nearest burning ground. Her young fight beside her, and whoever kills one has her at once. She mends herself behind her wings: break it (60 harm)
+     * and she reels: the opening. Enraged, scorched earth: three passes.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: hatchlings called from her brood, fire tornadoes, the breath swept round, a wing buffet that hurls everything back.
-        a.add(Attack.ranged("brood", 0, 50, 3, 500, 40, t -> { play("roar", 40); for (int i = 0; i < 3; i++) after(10 + i * 5, () -> { var h = VissiyahReg.ONE.get().create(level()); if (h != null) { h.moveTo(ahead(3, 0, (random.nextDouble() - 0.5) * 8)); h.setTarget(t); level().addFreshEntity(h); KotmFx.blast(this, h.position(), 2, 0, false, palette()); } }); }));
-        a.add(Attack.ranged("fire_tornadoes", 6, 56, 5, 240, 50, t -> { play("k_rise", 50); after(16, () -> tornadoes(2, 2.5F, 16, 160, 28)); }));
-        a.add(Attack.ranged("inferno_sweep", 0, 40, 4, 260, 92, t -> { play("k_breath", 92); spinBeam(3.6, 9.4, 18, 92, 1.6F, 40, 60, 5F); }));
-        a.add(Attack.melee("wing_buffet", 14, 4, 140, 40, t -> { play("k_brace", 40); after(30, () -> { for (LivingEntity v : KotmFx.around(level(), this, position(), 16)) { KotmFx.hit(this, v, dmg(20), false); KotmFx.fling(v, position(), 3.0, 1.0); } KotmFx.wave(this, position(), 20, 1.4, 3, dmg(14), palette()); }); }));
-        // signature: fire from the sky. She rises on her wings and beams of fire fall round the target; she spits lava that pools; walls of flame roll out.
-        a.add(Attack.ranged("sky_fire", 6, 60, 6, 200, 60, t -> { play("k_rise", 60); root(60); skyBeams(t, 7, 9, 6, 1.4F, 50, 40); }));
-        a.add(Attack.ranged("lava_spit", 8, 56, 5, 150, 50, t -> { play("k_breath", 50); root(50); for (int i = 0; i < 5; i++) after(14 + i * 6, () -> { var o = KotmFx.orb(this, ahead(3.6, 9.4, 0), Vec3.ZERO, 1.2F, dmg(18), 3.5F, palette()); lobOrb(o, t, 8); o.pool(3); }); }));
-        a.add(Attack.melee("flame_walls", 22, 5, 120, 36, t -> { play("k_swipe", 24); walls(t, 3, 7, 14, 1.0F, 30); }));
         a.add(Attack.melee("sweep", 10, 4, 60, 40, t -> { faceNow(t); sweep(); }));
-        a.add(Attack.melee("slam", 10, 3, 80, 26, t -> { faceNow(t); slam(); after(12, () -> KotmFx.wave(this, ahead(5, 0, 0), 14, 0.9, 2.4, dmg(24), palette())); }));
-        a.add(Attack.melee("quake", 14, 3, 140, 40, t -> quake()));
-        a.add(Attack.melee("titan_slam", 13, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(7, 0, 0), 15, 6.5, 40, 18); }));
-        a.add(Attack.melee("tail_whip", 9, 4, 90, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 2.5, 8, 26); KotmFx.wave(this, position(), 12, 1.0, 2.2, dmg(22), palette()); }); }));
-        a.add(Attack.melee("eruption", 16, 3, 150, 30, t -> move("k_stomp", 30, 13, () -> { spikeStar(6, 5, 2.6, 7, 26); KotmFx.wave(this, position(), 18, 1.0, 2.6, dmg(20), palette()); })));
-        a.add(Attack.ranged("atomic_breath", 6, 64, 6, 220, 92, t -> { play("k_breath", 92); beamAt(3.6, 9.4, 18, 92, 2.0F, 72, 80, 1.3F); sound(VissiyahReg.ROAR.get(), 5F, 0.8F); }));
-        a.add(Attack.ranged("sky_blasts", 10, 50, 2, 240, 120, t -> skyBlasts()));
-        a.add(Attack.ranged("firestorm", 10, 60, 4, 170, 70, t -> { play("k_cast", 70); for (int i = 0; i < 3; i++) after(14 + i * 14, () -> lob(t, ahead(2, 12, 0), 4, 12, 1.4F, 22, 4.5F)); }));
-        a.add(Attack.ranged("meteor_leap", 16, 48, 4, 200, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 11, 7.5, 46))));
-        a.add(Attack.ranged("roar", 0, 64, 1, 400, 40, t -> roar()));
-        a.add(Attack.ranged("inferno", 0, 72, 7, 400, 72, t -> { play("k_cast", 70); after(26, () -> nukeAt(t, ahead(2, 14, 0), 14, 66)); }).rage());
+        a.add(Attack.melee("slam", 10, 3, 80, 26, t -> { faceNow(t); slam(); }));
+        a.add(Attack.melee("quake", 14, 2, 140, 40, t -> quake()));
+        a.add(Attack.melee("wing_buffet", 16, 4, 130, 30, t -> { faceNow(t); wingBuffet(); }));
+        a.add(Attack.ranged("tail_spines", 8, 60, 6, 140, 30, this::tailSpines));
+        a.add(Attack.ranged("spine_recall", 0, 64, 9, 60, 24, t -> spineRecall()).when(t -> standing() >= 2));
+        a.add(Attack.ranged("strafing_run", 6, 70, 6, 260, 40, t -> strafingRun(t, 2)));
+        a.add(Attack.ranged("atomic_breath", 10, 64, 4, 240, 92, t -> { play("k_breath", 92); beamAt(3.6, 9.4, 18, 92, 2.0F, 72, 80, 1.3F); sound(VissiyahReg.ROAR.get(), 5F, 0.8F); }));
+        a.add(Attack.ranged("pyre_snatch", 6, 50, 5, 420, 40, this::pyreSnatch));
+        a.add(Attack.ranged("brood", 0, 50, 3, 500, 40, t -> brood(t)).when(t -> young.size() < 3));
+        a.add(Attack.ranged("mending", 0, 70, 8, 600, 104, t -> mending()).when(t -> getHealth() < getMaxHealth() * 0.75F));
+        a.add(Attack.ranged("scorched_earth", 0, 70, 8, 420, 40, t -> strafingRun(t, 3)).rage());
+    }
+
+    private final List<com.groid.cinematics.added.kotm.fx.KotmPropEntity> spines = new java.util.ArrayList<>();
+    private final List<LivingEntity> young = new java.util.ArrayList<>();
+    private final List<Vec3> lanes = new java.util.ArrayList<>();
+    private int run, runTicks, passes, mend, reeling;
+    private float mendHarm;
+    private Vec3 runFrom = Vec3.ZERO, runTo = Vec3.ZERO;
+
+    @Override
+    protected boolean brainFree() {
+        return run == 0 && mend <= 0 && reeling <= 0;
+    }
+
+    @Override
+    protected boolean ownMovement() {
+        return run != 0;
+    }
+
+    private int standing() {
+        spines.removeIf(net.minecraft.world.entity.Entity::isRemoved);
+        return (int) spines.stream().filter(com.groid.cinematics.added.kotm.fx.KotmPropEntity::landed).count();
+    }
+
+    /**
+     * The tail spines (k_spines: they leave the tail at 14): five in a fan, lobbed over her head. Each strikes what it meets on the way and stands
+     * in the ground where it lands for fifteen seconds, humming, until {@link #spineRecall}.
+     */
+    private void tailSpines(LivingEntity t) {
+        faceNow(t);
+        play("k_spines", 30);
+        root(26);
+        after(14, () -> {
+            sound(net.minecraft.sounds.SoundEvents.TRIDENT_THROW, 5F, 0.4F);
+            Vec3 from = ahead(2, 15, 0);
+            double dist = Math.max(10, distanceTo(t));
+            for (int i = -2; i <= 2; i++) {
+                Vec3 f = Vec3.directionFromRotation(0, getYRot() + i * 13);
+                Vec3 aim = position().add(f.scale(dist + (i % 2 == 0 ? 0 : 4)));
+                Vec3 d = new Vec3(aim.x, KotmFx.groundY(level(), aim.x, t.getY(), aim.z), aim.z).subtract(from);
+                double flight = Mth.clamp(d.horizontalDistance() / 1.5, 12, 34), g = 0.06;
+                KotmFx.ring(this, from.add(d), 2, (int) flight, palette());
+                spines.add(KotmFx.prop(this, "vissiyah_spine", from, 2.6F, (int) flight + 300).anim("fly").falling(g)
+                        .motion(new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight))
+                        .hit(1.6, (p, v) -> { if (KotmFx.hit(this, v, dmg(20), false)) KotmFx.fling(v, p.position(), 0.6, 0.3); })
+                        .land(p -> {
+                            p.anim("hum");
+                            for (LivingEntity v : KotmFx.around(level(), this, p.position(), 2.4)) KotmFx.hit(this, v, dmg(18), false);
+                            KotmFx.shake(server(), p.position(), 14, 0.5F, 6);
+                            level().playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.TRIDENT_HIT_GROUND, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.5F);
+                        }));
+            }
+        });
+    }
+
+    /** Calls the standing spines home (k_recall: they tear free at 10): each flies straight to her, through walls, through whoever stands between. */
+    private void spineRecall() {
+        play("k_recall", 24);
+        root(20);
+        after(10, () -> {
+            sound(net.minecraft.sounds.SoundEvents.TRIDENT_RETURN, 5F, 0.5F);
+            for (var p : new java.util.ArrayList<>(spines)) {
+                if (p.isRemoved() || !p.landed()) continue;
+                spines.remove(p);
+                Vec3 start = p.position();
+                int[] t0 = {p.tickCount};
+                java.util.Set<Integer> struck = new java.util.HashSet<>();
+                p.anim("fly").tick(q -> {
+                    Vec3 home = position().add(0, 9, 0), d = home.subtract(q.position());
+                    if (d.lengthSqr() < 20 || q.tickCount - t0[0] > 60) { q.discard(); return; }
+                    Vec3 v = d.normalize().scale(1.8);
+                    q.setPos(q.position().add(v));
+                    q.setYRot((float) (Mth.atan2(-v.x, -v.z) * Mth.RAD_TO_DEG));      // it comes back butt first, as it stood
+                    q.setXRot((float) (Mth.atan2(-v.y, v.horizontalDistance()) * Mth.RAD_TO_DEG));
+                    for (LivingEntity e : KotmFx.around(level(), this, q.position(), 2.2)) {
+                        if (!struck.add(e.getId()) || !KotmFx.hit(this, e, dmg(24), true)) continue;
+                        fling(e, v.x * 0.9, 0.4, v.z * 0.9);
+                    }
+                });
+                KotmFx.debris(server(), start, KotmFx.ground(level(), start), new Vec3(0, 0.4, 0));
+            }
+        });
+    }
+
+    /**
+     * The strafing run: she climbs, flies a line through where the target stood breathing straight down (the ground under her burns and stays
+     * burning), banks beyond it, and comes back across; after the last pass she drops where she is and lands hard.
+     */
+    private void strafingRun(LivingEntity t, int n) {
+        passes = n;
+        run = 1;
+        runTicks = 0;
+        Vec3 dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+        runFrom = position();
+        runTo = t.position().add(dir.scale(24));
+        setNoGravity(true);
+        play("roar", 20);
+        sound(VissiyahReg.ROAR.get(), 4F, 1.1F);
+    }
+
+    private void runTick(LivingEntity t) {
+        runTicks++;
+        fallDistance = 0;
+        double ground = KotmFx.groundY(level(), getX(), getY(), getZ());
+        if (run == 1) {                                   // climb
+            setDeltaMovement(0, 0.75, 0);
+            if (runTicks >= 20) { run = 2; runTicks = 0; }
+        } else if (run == 2) {                            // a pass
+            Vec3 d = new Vec3(runTo.x - getX(), 0, runTo.z - getZ());
+            Vec3 v = d.normalize().scale(1.15);
+            setDeltaMovement(v.x, Mth.clamp((ground + 15 - getY()) * 0.2, -0.5, 0.5), v.z);
+            faceNow(runTo.x, runTo.z);
+            Vec3 mouth = ahead(6, 6, 0);
+            double gy = KotmFx.groundY(level(), mouth.x, mouth.y - 8, mouth.z);
+            Vec3 burn = new Vec3(mouth.x, gy, mouth.z);
+            if (runTicks % 3 == 0) KotmFx.beam(this, 0, 0, 0, 9, 1.8F, (float) Math.max(4, mouth.y - gy), 0, 0, palette()).fixed(mouth, getYRot(), 90);
+            for (LivingEntity e : KotmFx.around(level(), this, burn, 3.4)) if (KotmFx.hit(this, e, dmg(8), true)) e.setSecondsOnFire(5);
+            if (runTicks % 3 == 0) {
+                KotmFx.zone(this, burn, 3.2, 260, 3, 6, palette());
+                lanes.add(burn);
+                if (lanes.size() > 60) lanes.remove(0);
+                level().playSound(null, burn.x, burn.y, burn.z, net.minecraft.sounds.SoundEvents.BLAZE_SHOOT, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.5F);
+            }
+            if (d.lengthSqr() < 9 || runTicks > 70 || horizontalCollision) {
+                if (--passes > 0) {                       // bank: the next pass goes back over where the target is now
+                    Vec3 over = t != null ? t.position() : runFrom, back = new Vec3(over.x - getX(), 0, over.z - getZ()).normalize();
+                    runTo = over.add(back.scale(22));
+                    runTicks = 0;
+                } else { run = 3; runTicks = 0; }
+            }
+        } else {                                          // down
+            setDeltaMovement(0, -1.3, 0);
+            if (onGround() || getY() - ground < 0.6 || runTicks > 40) {
+                run = 0;
+                setNoGravity(false);
+                play("k_slam", 20);
+                for (LivingEntity e : KotmFx.around(level(), this, position(), 8)) if (KotmFx.hit(this, e, dmg(30), false)) KotmFx.fling(e, position(), 1.6, 0.8);
+                KotmFx.crater(server(), position(), 4, 18);
+                KotmFx.shake(server(), position(), 44, 1.6F, 18);
+                sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 4F, 0.5F);
+            }
+        }
+        hasImpulse = true;
+    }
+
+    // ---- the pyre snatch ----------------------------------------------------------------------------------------------------------------------
+
+    private LivingEntity carried;
+    private Vec3 pyreAt = Vec3.ZERO;
+    private float carryHarm;
+
+    /**
+     * The pyre snatch: she spits a molten core well past the target, where it lands and drives up a ring of obsidian stakes over a burning crust
+     * (the pyre stands fifteen seconds). Then she takes off, comes in low, takes the target in her feet, climbs and carries it out over the pyre and
+     * lets go. Forty harm while she carries makes her drop it where she is; getting out from under her as she comes in is the other way out.
+     */
+    private void pyreSnatch(LivingEntity t) {
+        faceNow(t);
+        play("k_breath", 24);
+        root(20);
+        Vec3 away = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+        double px = t.getX() + away.x * 14, pz = t.getZ() + away.z * 14;
+        pyreAt = new Vec3(px, KotmFx.groundY(level(), px, t.getY() + 4, pz), pz);
+        KotmFx.ring(this, pyreAt, 5, 30, palette());
+        after(10, () -> {
+            Vec3 mouth = ahead(5, 9, 0), d = pyreAt.subtract(mouth);
+            double flight = 24, g = 0.06;
+            sound(net.minecraft.sounds.SoundEvents.BLAZE_SHOOT, 5F, 0.4F);
+            KotmFx.prop(this, "vissiyah_pyre", mouth, 0.6F, 30).falling(g).fixedFacing(0, 0)
+                    .motion(new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight))
+                    .tick(p -> server().sendParticles(ParticleTypes.LAVA, p.getX(), p.getY(), p.getZ(), 1, 0.2, 0.2, 0.2, 0))
+                    .land(p -> { p.discard(); pyre(); });
+            after(16, () -> {
+                run = 10;
+                runTicks = 0;
+                carryHarm = 0;
+                setNoGravity(true);
+                sound(VissiyahReg.ROAR.get(), 4F, 1.2F);
+            });
+        });
+    }
+
+    private void pyre() {
+        KotmFx.blast(this, pyreAt, 3, dmg(12), false, palette());
+        KotmFx.shake(server(), pyreAt, 30, 0.8F, 10);
+        level().playSound(null, pyreAt.x, pyreAt.y, pyreAt.z, net.minecraft.sounds.SoundEvents.BASALT_PLACE, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.5F);
+        Vec3 at = pyreAt;
+        lanes.add(at);
+        KotmFx.prop(this, "vissiyah_pyre", at, 3.2F, 300).anim("rise").fixedFacing(random.nextFloat() * 360, 0).tick(p -> {
+            if (p.tickCount == 16) p.anim("burn");
+            if (p.tickCount % 4 == 0) server().sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.4, at.z, 6, 2.2, 0.2, 2.2, 0.02);
+            if (p.tickCount % 10 != 0) return;
+            for (LivingEntity v : KotmFx.around(level(), this, at, 4.2)) {
+                if (v.getY() > at.y + 4) continue;
+                boolean fell = v.fallDistance > 4 || v.getDeltaMovement().y < -0.8;
+                if (KotmFx.hit(this, v, dmg(fell ? 34 : 6), fell)) {
+                    v.setSecondsOnFire(fell ? 10 : 4);
+                    if (fell) { v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 3)); KotmFx.shake(server(), at, 20, 0.8F, 8); }
+                }
+            }
+        }).end(p -> { lanes.remove(at); p.discard(); });
+    }
+
+    private void snatchTick(LivingEntity t) {
+        runTicks++;
+        fallDistance = 0;
+        double ground = KotmFx.groundY(level(), getX(), getY(), getZ());
+        if (run == 10) {                                   // up
+            setDeltaMovement(0, 0.8, 0);
+            if (runTicks >= 14) { run = 11; runTicks = 0; }
+        } else if (run == 11) {                            // in low at the target
+            if (t == null || runTicks > 70) { run = 3; runTicks = 0; return; }
+            Vec3 d = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ());
+            Vec3 v = d.lengthSqr() > 1e-4 ? d.normalize().scale(1.1) : Vec3.ZERO;
+            setDeltaMovement(v.x, Mth.clamp((t.getY() + 1.5 - getY()) * 0.25, -0.9, 0.6), v.z);
+            faceNow(t.getX(), t.getZ());
+            if (d.lengthSqr() < 6.5 && Math.abs(t.getY() - getY()) < 4) {
+                carried = t;
+                run = 12;
+                runTicks = 0;
+                KotmFx.hit(this, t, dmg(10), false);
+                sound(net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP, 6F, 0.6F);
+            }
+        } else if (run == 12) {                            // carry it out over the pyre and climb
+            if (carried == null || !carried.isAlive() || runTicks > 120) { drop(false); return; }
+            Vec3 d = new Vec3(pyreAt.x - getX(), 0, pyreAt.z - getZ());
+            Vec3 v = d.lengthSqr() > 1e-4 ? d.normalize().scale(Math.min(0.9, d.length() * 0.2 + 0.2)) : Vec3.ZERO;
+            setDeltaMovement(v.x, Mth.clamp((pyreAt.y + 16 - getY()) * 0.12, -0.4, 0.6), v.z);
+            if (d.lengthSqr() > 1) faceNow(pyreAt.x, pyreAt.z);
+            if (carried instanceof net.minecraft.server.level.ServerPlayer sp) sp.connection.teleport(getX(), getY() - 2.2, getZ(), sp.getYRot(), sp.getXRot());
+            else carried.setPos(getX(), getY() - 2.2, getZ());
+            carried.setDeltaMovement(Vec3.ZERO);
+            carried.fallDistance = 0;
+            carried.hurtMarked = true;
+            if (runTicks % 8 == 0) server().sendParticles(ParticleTypes.FLAME, getX(), getY() - 1, getZ(), 6, 0.5, 0.5, 0.5, 0.02);
+            if (d.lengthSqr() < 2.5 && getY() > pyreAt.y + 12) drop(true);
+        }
+        hasImpulse = true;
+    }
+
+    /** Lets go of what she carries: over the pyre it is thrown straight down into it; otherwise it simply falls. Then she comes down. */
+    private void drop(boolean onPyre) {
+        LivingEntity v = carried;
+        carried = null;
+        run = 3;
+        runTicks = 0;
+        if (v == null) return;
+        v.setDeltaMovement(0, onPyre ? -1.6 : 0, 0);
+        v.hurtMarked = true;
+        sound(VissiyahReg.ROAR.get(), 5F, onPyre ? 0.9F : 1.4F);
+    }
+
+    /** The wing buffet (k_buffet: the gust goes at 14): everything before her is thrown toward the nearest ground she has set burning, or straight away from her if none burns. */
+    private void wingBuffet() {
+        play("k_buffet", 30);
+        root(26);
+        after(14, () -> {
+            sound(net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP, 6F, 0.5F);
+            for (LivingEntity v : KotmFx.around(level(), this, position(), 20)) {
+                if (Math.abs(bearing(v)) > 75) continue;
+                KotmFx.hit(this, v, dmg(14), false);
+                Vec3 to = lanes.stream().filter(l -> l.distanceToSqr(v.position()) < 30 * 30).min(java.util.Comparator.comparingDouble(l -> l.distanceToSqr(v.position()))).orElse(null);
+                Vec3 d = to != null && to.distanceToSqr(v.position()) > 4 ? to.subtract(v.position()).multiply(1, 0, 1).normalize() : v.position().subtract(position()).multiply(1, 0, 1).normalize();
+                fling(v, d.x * 2.6, 0.7, d.z * 2.6);
+            }
+            Vec3 f = Vec3.directionFromRotation(0, yBodyRot);
+            for (int i = 0; i < 40; i++) {
+                Vec3 at = position().add(f.scale(3 + random.nextDouble() * 14)).add((random.nextDouble() - 0.5) * 12, 1 + random.nextDouble() * 6, (random.nextDouble() - 0.5) * 12);
+                server().sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 0, f.x, 0.05, f.z, 1.6);
+            }
+        });
+    }
+
+    /** Two of her young hatch beside her. */
+    private void brood(LivingEntity t) {
+        play("roar", 40);
+        for (int i = 0; i < 2; i++) after(10 + i * 5, () -> {
+            var h = VissiyahReg.ONE.get().create(level());
+            if (h == null) return;
+            h.moveTo(ahead(3, 0, (random.nextDouble() - 0.5) * 8));
+            h.setTarget(t);
+            level().addFreshEntity(h);
+            young.add(h);
+            server().sendParticles(ParticleTypes.FLAME, h.getX(), h.getY() + 0.5, h.getZ(), 30, 0.5, 0.5, 0.5, 0.05);
+        });
+    }
+
+    /** One of her young killed before her: she turns on the killer and is on them in a rush that ends in the slam. */
+    private void broodGuard() {
+        for (var it = young.iterator(); it.hasNext(); ) {
+            LivingEntity y = it.next();
+            if (y.isAlive()) continue;
+            it.remove();
+            if (y.isRemoved() && y.getRemovalReason() != net.minecraft.world.entity.Entity.RemovalReason.KILLED) continue;     // it grew into its next form
+            LivingEntity killer = y.getKillCredit();
+            if (killer == null || !killer.isAlive() || run != 0 || mend > 0 || reeling > 0) continue;
+            setTarget(killer);
+            faceNow(killer);
+            sound(VissiyahReg.ROAR.get(), 6F, 1.3F);
+            Vec3 d = new Vec3(killer.getX() - getX(), 0, killer.getZ() - getZ());
+            double len = Math.max(0, d.length() - 6);
+            KotmFx.lane(this, position(), getYRot(), len + 8, 7, 8, palette());
+            root(8);
+            after(8, () -> { setDeltaMovement(d.normalize().scale(Math.min(3.2, len / 6)).add(0, 0.3, 0)); hasImpulse = true; });
+            after(15, this::slam);
+        }
+    }
+
+    /**
+     * Mending (k_mend): five seconds behind her folded wings, a hundredth of her health back every half second. Sixty harm done to her in that
+     * time breaks it: nothing more is healed and she reels for three seconds, every blow counting half again.
+     */
+    private void mending() {
+        mend = 100;
+        mendHarm = 0;
+        play("k_mend", 104);
+        root(100);
+        sound(net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, 4F, 0.5F);
+    }
+
+    @Override
+    public boolean hurt(DamageSource s, float amount) {
+        boolean r = super.hurt(s, reeling > 0 ? amount * 1.5F : amount);
+        if (r && carried != null && !level().isClientSide && (carryHarm += amount) >= 40) drop(false);
+        if (r && mend > 0 && !level().isClientSide) {
+            mendHarm += amount;
+            if (mendHarm >= 60) {
+                mend = 0;
+                reeling = 60;
+                play("k_broken", 60);
+                root(60);
+                sound(VissiyahReg.HURT.get(), 5F, 0.6F);
+                KotmFx.shake(server(), position(), 30, 1.0F, 10);
+            }
+        }
+        return r;
     }
 
     @Override
@@ -102,6 +442,8 @@ public class VissiyahEntity extends KotmBeast {
 
     @Override
     protected String loopAnim(boolean moving) {
+        if (entityData.get(STRAFING)) return "k_strafe";
+        if (entityData.get(CARRYING)) return "k_snatch";
         if (!onGround()) return "fly";
         if (moving) return isAggressive() ? "run" : "walk";
         return "idle";
@@ -125,27 +467,21 @@ public class VissiyahEntity extends KotmBeast {
     @Override
     protected void combatTick(LivingEntity target) {
         if (tickCount % 10 == 0 && level().getFluidState(blockPosition()).isEmpty()) carve(4, 11, 3.0F);
-        if (++regen == 80) {
-            addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 3));
-            addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 1));
-        } else if (regen == 240) {
-            regen = 0;
-        }
         if (beam > 0) beamTick();
-        if (!isAggressive()) return;
-        clock++;
-        if (legacyClock()) switch (clock) {
-            case 144 -> sweep();
-            case 192 -> roar();
-            case 288 -> slam();
-            case 340 -> skyBlasts();
-            case 440 -> startBeam();
-            case 500 -> {
-                quake();
-                clock = 0;
+        if (run >= 10) snatchTick(target != null && target.isAlive() ? target : null);
+        else if (run != 0) runTick(target != null && target.isAlive() ? target : null);
+        if (entityData.get(CARRYING) != (carried != null)) entityData.set(CARRYING, carried != null);
+        if (entityData.get(STRAFING) != (run == 2)) entityData.set(STRAFING, run == 2);
+        if (reeling > 0) reeling--;
+        if (mend > 0) {
+            mend--;
+            if (mend % 10 == 0) {
+                heal(getMaxHealth() * 0.01F);
+                server().sendParticles(ParticleTypes.HEART, getX(), getY() + 9, getZ(), 6, 3, 3, 3, 0);
+                server().sendParticles(ParticleTypes.FLAME, getX(), getY() + 5, getZ(), 20, 3, 4, 3, 0.02);
             }
-            default -> {}
         }
+        broodGuard();
     }
 
     private void throwFrom(LivingEntity t, double horizontal, double vertical) {
