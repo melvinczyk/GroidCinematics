@@ -10,6 +10,8 @@ repositories {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    // javac runs in a forked worker (the toolchain's JDK, not the daemon's) whose default heap is 512 MB: Groid World outgrew it (0.190.0, the Antarchy port)
+    options.forkOptions.memoryMaximumSize = '3g'
 }
 
 // The project lives in a synced folder, whose client drops numbered conflict copies ("assets/groidcinematics 2") into build/. A resource namespace with

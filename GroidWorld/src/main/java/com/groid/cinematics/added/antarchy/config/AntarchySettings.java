@@ -1,4 +1,4 @@
-package com.craisinlord.antarchy.config;
+package com.groid.cinematics.added.antarchy.config;
 
 import java.util.ArrayList;
 import java.util.List;

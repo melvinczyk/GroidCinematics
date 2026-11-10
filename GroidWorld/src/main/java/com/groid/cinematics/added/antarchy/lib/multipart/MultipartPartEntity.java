@@ -1,4 +1,4 @@
-package com.groid.cinematics.added.antarchy.lib.forge.multipart;
+package com.groid.cinematics.added.antarchy.lib.multipart;
 
 import com.groid.cinematics.added.antarchy.lib.gravity.GravityApi;
 import com.groid.cinematics.added.antarchy.lib.gravity.GravityRotationUtil;
@@ -71,7 +71,6 @@ public class MultipartPartEntity extends PartEntity<Entity> implements OwnableEn
    public void anthology$syncFromParent() {
       Entity parent = this.getParent();
       if (parent != null && !parent.isRemoved()) {
-         GravityApi.applySyncedState(this, GravityApi.getGravityDirection(parent), GravityApi.getPrevGravityDirection(parent), GravityApi.isGravityForced(parent), GravityApi.getTransitionDuration(parent), GravityApi.getTransitionRemaining(parent));
          double oldX = this.getX();
          double oldY = this.getY();
          double oldZ = this.getZ();

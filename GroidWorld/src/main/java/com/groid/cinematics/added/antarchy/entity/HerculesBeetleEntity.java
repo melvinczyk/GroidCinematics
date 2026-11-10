@@ -2,7 +2,6 @@ package com.groid.cinematics.added.antarchy.entity;
 
 import com.groid.cinematics.added.antarchy.AntarchyPort;
 import com.groid.cinematics.added.antarchy.config.AntarchySettings;
-import com.groid.cinematics.added.antarchy.AntarchyGameRules;
 import com.groid.cinematics.added.antarchy.AntarchySoundEvents;
 import com.groid.cinematics.added.antarchy.AntarchyTags;
 import com.groid.cinematics.added.antarchy.boss.BossCombatUtil;
@@ -257,7 +256,7 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
       this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 16.0F));
       this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
       this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, 10, true, false, (entity) -> {
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (entity) -> {
          if (entity instanceof Player player) {
             if (!this.isTame() && !this.isKnockedDown() && !player.isCreative() && !player.isSpectator()) {
                return true;
@@ -596,8 +595,8 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    }
 
    private void tickMountedMotion() {
-      LivingEntity motion = this.getControllingPassenger();
-      if (motion instanceof Player rider) {
+      LivingEntity motion$t = this.getControllingPassenger();
+      if (motion$t instanceof Player rider) {
          if (!this.isKnockedDown()) {
             if (this.chargeTicksRemaining <= 0 && this.getAnimationState() != 6 && this.getAnimationState() != 11) {
                this.setYRot(rider.getYHeadRot());
@@ -631,9 +630,9 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
          this.setAnimationState(9);
       } else if (!this.isFlying() && this.airborneTicks <= 4) {
          if (this.onGround()) {
-            LivingEntity moving = this.getControllingPassenger();
-            if (moving instanceof Player) {
-               Player rider = (Player)moving;
+            LivingEntity moving$t = this.getControllingPassenger();
+            if (moving$t instanceof Player) {
+               Player rider = (Player)moving$t;
                boolean riderMoving = Math.abs(rider.zza) > 0.05F || Math.abs(rider.xxa) > 0.05F;
                if (riderMoving) {
                   this.setAnimationState(1);
@@ -763,9 +762,9 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
 
    private void tickGlimmerTrail() {
       if (!this.glimmerTrail.isEmpty()) {
-         Level damage = this.level();
-         if (damage instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)damage;
+         Level damage$t = this.level();
+         if (damage$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)damage$t;
             if (this.isEmpoweredGlimmer() && this.glimmerTrailTicks > 0) {
                if (this.chargeTicksRemaining <= 0) {
                   --this.glimmerTrailTicks;
@@ -913,72 +912,10 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    }
 
    public InteractionResult mobInteract(Player player, InteractionHand hand) {
-      ItemStack stack = player.getItemInHand(hand);
-      if (this.isKnockedDown() && this.isFood(stack)) {
-         if (!this.level().isClientSide) {
-            if (!player.getAbilities().instabuild) {
-               stack.shrink(1);
-            }
-
-            if (this.random.nextInt(3) == 0) {
-               this.setTame(true);
-               this.setOwnerUUID(player.getUUID());
-               this.xpReward = 50;
-               if (player instanceof ServerPlayer) {
-                  ServerPlayer serverPlayer = (ServerPlayer)player;
-                  CriteriaTriggers.TAME_ANIMAL.trigger(serverPlayer, this);
-               }
-
-               this.setKnockedDown(false);
-               this.heal(this.getMaxHealth());
-               this.setTarget((LivingEntity)null);
-               this.actionTicks = 20;
-               this.setAnimationState(10);
-               this.level().broadcastEntityEvent(this, (byte)7);
-               this.bossEvent.removeAllPlayers();
-            } else {
-               this.level().broadcastEntityEvent(this, (byte)6);
-            }
-         }
-
-         return InteractionResult.sidedSuccess(this.level().isClientSide);
-      } else {
-         if (this.isTame()) {
-            if (!this.hasSaddle() && stack.is(Items.SADDLE) && this.isOwnedBy(player)) {
-               if (!this.level().isClientSide) {
-                  this.setSaddled(true);
-                  if (!player.getAbilities().instabuild) {
-                     stack.shrink(1);
-                  }
-
-                  this.playSound(SoundEvents.HORSE_SADDLE, 1.0F, 1.0F);
-               }
-
-               return InteractionResult.sidedSuccess(this.level().isClientSide);
-            }
-
-            if (this.hasSaddle() && stack.isEmpty() && player.isShiftKeyDown() && this.isOwnedBy(player) && !player.isPassengerOfSameVehicle(this)) {
-               if (!this.level().isClientSide) {
-                  this.setSaddled(false);
-                  this.spawnAtLocation(new ItemStack(Items.SADDLE));
-                  this.playSound(SoundEvents.HORSE_SADDLE, 1.0F, 0.8F);
-               }
-
-               return InteractionResult.sidedSuccess(this.level().isClientSide);
-            }
-
-            if (this.hasSaddle() && stack.isEmpty() && !player.isPassengerOfSameVehicle(this) && !this.isKnockedDown()) {
-               if (!this.level().isClientSide) {
-                  player.startRiding(this);
-               }
-
-               return InteractionResult.sidedSuccess(this.level().isClientSide);
-            }
-         }
-
-         return super.mobInteract(player, hand);
-      }
+      // GROID: the original was tamed by feeding it while knocked down, then saddled and ridden; taming and riding are not ported (a Beast stays hostile)
+      return InteractionResult.PASS;
    }
+
 
    public boolean isFood(ItemStack stack) {
       return stack.is(AntarchyTags.Items.HERCULES_BEETLE_FOOD);
@@ -1121,10 +1058,10 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
       if (!this.canHarm(target)) {
          return false;
       } else {
-         Level worldPush = this.level();
+         Level worldPush$t = this.level();
          boolean var10000;
-         if (worldPush instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)worldPush;
+         if (worldPush$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)worldPush$t;
             var10000 = target.hurt(AntarchyDamageSources.herculesBeetleObliteration(serverLevel, this), damage);
          } else {
             var10000 = target.hurt(this.damageSources().mobAttack(this), damage);
@@ -1277,8 +1214,8 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    }
 
    private void breakBlocksForChargePath(Vec3 nextPosition) {
-      Level pathBox = this.level();
-      if (pathBox instanceof ServerLevel serverLevel) {
+      Level pathBox$t = this.level();
+      if (pathBox$t instanceof ServerLevel serverLevel) {
          if (this.isHerculesBeetleGriefingEnabled(serverLevel)) {
             AABB pathBox = this.getBoundingBox().expandTowards(nextPosition.subtract(this.position())).inflate(1.25D, 1.25D, 1.25D);
             int broken = 0;
@@ -1301,8 +1238,8 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    }
 
    private void breakBlocksForSuffocation() {
-      Level box = this.level();
-      if (box instanceof ServerLevel serverLevel) {
+      Level box$t = this.level();
+      if (box$t instanceof ServerLevel serverLevel) {
          if (this.isHerculesBeetleGriefingEnabled(serverLevel)) {
             AABB box = this.getBoundingBox().inflate(0.15D, 0.15D, 0.15D);
             int broken = 0;
@@ -1325,8 +1262,8 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    }
 
    private boolean blocksChargePath(Vec3 nextPosition) {
-      Level pathBox = this.level();
-      if (!(pathBox instanceof ServerLevel serverLevel)) {
+      Level pathBox$t = this.level();
+      if (!(pathBox$t instanceof ServerLevel serverLevel)) {
          return false;
       } else {
          AABB pathBox = this.getBoundingBox().expandTowards(nextPosition.subtract(this.position())).inflate(1.25D, 1.25D, 1.25D);
@@ -1343,7 +1280,7 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    }
 
    private boolean isHerculesBeetleGriefingEnabled(ServerLevel level) {
-      return level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) && level.getGameRules().getBoolean(AntarchyGameRules.RULE_DO_HERCULES_BEETLE_GREIFING);
+      return level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)   /* GROID: and Antarchy's own beetle-griefing rule, not ported */;
    }
 
    private void broadcastImpactShake(ServerLevel level) {
@@ -1454,8 +1391,8 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    }
 
    public void travel(Vec3 travelVector) {
-      LivingEntity riddenInput = this.getControllingPassenger();
-      if (riddenInput instanceof Player rider) {
+      LivingEntity riddenInput$t = this.getControllingPassenger();
+      if (riddenInput$t instanceof Player rider) {
          if (this.isVehicle() && !this.isKnockedDown()) {
             this.setYRot(rider.getYHeadRot());
             this.yBodyRot = this.getYRot();
@@ -1566,8 +1503,8 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    }
 
    private @Nullable LivingEntity findNearbyLivingEntity(UUID uuid) {
-      Level entity = this.level();
-      if (entity instanceof ServerLevel serverLevel) {
+      Level entity$t = this.level();
+      if (entity$t instanceof ServerLevel serverLevel) {
          Entity entity = serverLevel.getEntity(uuid);
          LivingEntity var10000;
          if (entity instanceof LivingEntity living) {

@@ -159,9 +159,9 @@ public class MissileSquidEntity extends Monster implements GeoEntity, GlimmerEch
 
    private boolean tickKrakenOwner() {
       if (this.krakenOwner != null && this.tickCount % 20 == 0) {
-         Level owner = this.level();
-         if (owner instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)owner;
+         Level owner$t = this.level();
+         if (owner$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)owner$t;
             Entity owner = serverLevel.getEntity(this.krakenOwner);
             if (owner != null && owner.isAlive()) {
                this.krakenOwnerMissingTicks = 0;
@@ -202,7 +202,7 @@ public class MissileSquidEntity extends Monster implements GeoEntity, GlimmerEch
       HurtByTargetGoal hurtByTargetGoal = new HurtByTargetGoal(this, new Class[0]);
       hurtByTargetGoal.setAlertOthers(new Class[]{MissileSquidEntity.class});
       this.targetSelector.addGoal(1, hurtByTargetGoal);
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {

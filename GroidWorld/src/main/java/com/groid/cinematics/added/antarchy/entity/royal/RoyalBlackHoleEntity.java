@@ -170,8 +170,8 @@ public class RoyalBlackHoleEntity extends Entity implements GeoEntity, TimeDilat
    }
 
    public void dismiss() {
-      Level center = this.level();
-      if (center instanceof ServerLevel level) {
+      Level center$t = this.level();
+      if (center$t instanceof ServerLevel level) {
          Vec3 center = this.effectCenter();
          level.sendParticles(GlimmerEchoes.particle(this, ParticleTypes.REVERSE_PORTAL), center.x, center.y, center.z, 60, 3.0D, 3.0D, 3.0D, 0.3D);
       }
@@ -473,9 +473,8 @@ public class RoyalBlackHoleEntity extends Entity implements GeoEntity, TimeDilat
    }
 
    private void ensureAttachedDilationField() {
-      Level field = this.level();
-      if (field instanceof ServerLevel level) {
-         ServerLevel level;
+      Level field$t = this.level();
+      if (field$t instanceof ServerLevel level) {
          TimeDilationFieldEntity var10000;
          label25: {
             if (this.dilationFieldId != null) {
@@ -675,9 +674,9 @@ public class RoyalBlackHoleEntity extends Entity implements GeoEntity, TimeDilat
 
    private @Nullable LivingEntity ownerEntity() {
       if (this.ownerId != null) {
-         Level living = this.level();
-         if (living instanceof ServerLevel) {
-            ServerLevel level = (ServerLevel)living;
+         Level living$t = this.level();
+         if (living$t instanceof ServerLevel) {
+            ServerLevel level = (ServerLevel)living$t;
             Entity var3 = level.getEntity(this.ownerId);
             LivingEntity var10000;
             if (var3 instanceof LivingEntity) {

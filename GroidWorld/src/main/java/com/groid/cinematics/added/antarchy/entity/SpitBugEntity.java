@@ -98,7 +98,7 @@ public class SpitBugEntity extends Monster implements GeoEntity {
       this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 12.0F));
       this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
       this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
@@ -194,11 +194,11 @@ public class SpitBugEntity extends Monster implements GeoEntity {
    }
 
    private void fireSpitProjectile() {
-      Level target = this.level();
-      if (target instanceof ServerLevel serverLevel) {
+      Level target$t = this.level();
+      if (target$t instanceof ServerLevel serverLevel) {
          LivingEntity target = this.getTarget();
          if (target != null && target.isAlive()) {
-            EntityType<SpitBugProjectileEntity> projectileType = (EntityType)BuiltInRegistries.ENTITY_TYPE.getOptional(AntarchyPort.id("spit_bug_projectile")).orElse((Object)null);
+            EntityType<SpitBugProjectileEntity> projectileType = (EntityType)BuiltInRegistries.ENTITY_TYPE.getOptional(AntarchyPort.id("spit_bug_projectile")).orElse(null);
             if (projectileType != null) {
                SpitBugProjectileEntity projectile = new SpitBugProjectileEntity(projectileType, this, serverLevel);
                Vec3 origin = this.position().add(this.toWorld(0.0D, (double)this.getBbHeight() * 0.55D, 0.0D)).add(this.getViewVector(0.0F).scale(1.35D));

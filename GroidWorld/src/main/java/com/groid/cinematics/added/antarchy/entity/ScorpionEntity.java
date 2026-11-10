@@ -150,7 +150,7 @@ public class ScorpionEntity extends Monster implements GeoEntity, GlimmerEcho {
       this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
       this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
       this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
    }
 
    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData, @Nullable CompoundTag dataTag) {
@@ -198,9 +198,9 @@ public class ScorpionEntity extends Monster implements GeoEntity, GlimmerEcho {
 
    private boolean tickSummonOwner() {
       if (this.summonOwner != null && !this.isGlimmerEcho() && this.tickCount % 20 == 0) {
-         Level owner = this.level();
-         if (owner instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)owner;
+         Level owner$t = this.level();
+         if (owner$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)owner$t;
             Entity owner = serverLevel.getEntity(this.summonOwner);
             if (owner != null) {
                this.summonOwnerMissingTicks = 0;

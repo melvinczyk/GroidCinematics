@@ -61,7 +61,7 @@ public final class BossCombatUtil {
       if (source.is(AntarchyTags.DamageType.ANTARCHY_MAGIC_BURST)) {
          return true;
       } else {
-         ResourceLocation typeId = (ResourceLocation)source.typeHolder().unwrapKey().map(ResourceKey::location).orElse((Object)null);
+         ResourceLocation typeId = (ResourceLocation)source.typeHolder().unwrapKey().map(ResourceKey::location).orElse(null);
          if (typeId == null) {
             return false;
          } else {

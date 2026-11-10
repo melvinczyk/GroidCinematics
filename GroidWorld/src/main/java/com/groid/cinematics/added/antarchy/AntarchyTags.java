@@ -1,7 +1,6 @@
-package com.craisinlord.antarchy.content;
+package com.groid.cinematics.added.antarchy;
 
 import com.groid.cinematics.added.antarchy.AntarchyPort;
-import com.groid.cinematics.added.antarchy.lib.time.TimeDilationTags;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -106,7 +105,7 @@ public final class AntarchyTags {
       public static final TagKey<EntityType<?>> LUCID_ANCHOR_IMMUNE = TagKey.create(Registries.ENTITY_TYPE, AntarchyTags.id("lucid_anchor_immune"));
       public static final TagKey<EntityType<?>> DIMENSIONAL_TEAR_COMMON_SPAWNS = TagKey.create(Registries.ENTITY_TYPE, AntarchyTags.id("dimensional_tear_common_spawns"));
       public static final TagKey<EntityType<?>> DIMENSIONAL_TEAR_RARE_SPAWNS = TagKey.create(Registries.ENTITY_TYPE, AntarchyTags.id("dimensional_tear_rare_spawns"));
-      public static final TagKey<EntityType<?>> TIME_DILATION_IMMUNE = TimeDilationTags.TIME_DILATION_IMMUNE;
+      public static final TagKey<EntityType<?>> TIME_DILATION_IMMUNE = TagKey.create(Registries.ENTITY_TYPE, AntarchyTags.id("time_dilation_immune"));   // GROID: Anthology's tag, ours
       public static final TagKey<EntityType<?>> QUEEN_DOES_NOT_ATTACK = TagKey.create(Registries.ENTITY_TYPE, AntarchyTags.id("queen_does_not_attack"));
       public static final TagKey<EntityType<?>> COMMANDED_BLACKLIST = TagKey.create(Registries.ENTITY_TYPE, AntarchyTags.id("commanded_blacklist"));
       public static final TagKey<EntityType<?>> DILATED_BLACKLIST = TagKey.create(Registries.ENTITY_TYPE, AntarchyTags.id("dilated_blacklist"));

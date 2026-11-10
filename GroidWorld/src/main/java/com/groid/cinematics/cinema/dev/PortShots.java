@@ -86,6 +86,22 @@ final class PortShots {
             {"groidcinematics:leivekilth", "execute positioned ~ ~ ~26 run groid monsterexpansion summon leivekilth", "me_leivekilth", "300"},
     };
 
+    /** {@code -Pautoshot=portedant}: the twelve Antarchy Beasts, one after another (a long second frame: they fight). */
+    private static final String[][] ANT = {
+            {"groidcinematics:antarchy_basilisk", "execute positioned ~ ~ ~14 run groid antarchy summon basilisk", "ant_basilisk", "100"},
+            {"groidcinematics:antarchy_hercules_beetle", "execute positioned ~ ~ ~14 run groid antarchy summon hercules_beetle", "ant_hercules", "100"},
+            {"groidcinematics:antarchy_mantis", "execute positioned ~ ~ ~12 run groid antarchy summon mantis", "ant_mantis", "100"},
+            {"groidcinematics:antarchy_manticore", "execute positioned ~ ~ ~10 run groid antarchy summon manticore", "ant_manticore", "100"},
+            {"groidcinematics:antarchy_spit_bug", "execute positioned ~ ~ ~12 run groid antarchy summon spit_bug", "ant_spitbug", "100"},
+            {"groidcinematics:antarchy_springbug", "execute positioned ~ ~ ~14 run groid antarchy summon springbug", "ant_springbug", "100"},
+            {"groidcinematics:antarchy_stratoshark", "execute positioned ~ ~3 ~12 run groid antarchy summon stratoshark", "ant_stratoshark", "100"},
+            {"groidcinematics:antarchy_emperor_scorpion", "execute positioned ~ ~ ~16 run groid antarchy summon emperor_scorpion", "ant_emperor", "100"},
+            {"groidcinematics:antarchy_nightmare", "execute positioned ~ ~ ~16 run groid antarchy summon nightmare", "ant_nightmare", "100"},
+            {"groidcinematics:antarchy_kraken", "execute positioned ~ ~ ~40 run groid antarchy summon kraken", "ant_kraken", "100"},
+            {"groidcinematics:antarchy_king", "execute positioned ~ ~ ~45 run groid antarchy summon king", "ant_king", "100"},
+            {"groidcinematics:antarchy_queen", "execute positioned ~ ~ ~45 run groid antarchy summon queen", "ant_queen", "100"},
+    };
+
     /** {@code -Pautoshot=portedkotm}: the KOTM mobs, one after another, each move forced in turn with a frame: type, summon, label, wait, moves ("" for none), frames per move at 10 ticks. */
     private static final String[][] KOTM = {
             {"groidcinematics:kotm_grugantuar", "execute positioned ~ ~ ~14 run groid kotm summon grugantuar", "kotm_grugantuar", "20", "smash,uppercut,push,sweep,launch,drive,jump,block,beam"},
@@ -376,7 +392,7 @@ final class PortShots {
         String mode = AutoShot.mode();
         if (mode.equals("portedmech")) mech();
         if (mode.equals("portedast")) asterion();
-        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
+        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedant") ? ANT : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); if (b[2].equals("arch_lod")) AutoShot.cmd(p, "groid archaion wake"); return true; });

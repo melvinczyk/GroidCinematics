@@ -36,7 +36,7 @@ public class RoyalBossModel extends GeoModel<RoyalBossEntity> {
    }
 
    public @Nullable Vec3 getTrackedBeamAnchor(RoyalHead.Slot slot) {
-      GeoBone bone = (GeoBone)this.getBone(BEAM_ANCHORS[slot.ordinal()]).orElse((Object)null);
+      GeoBone bone = (GeoBone)this.getBone(BEAM_ANCHORS[slot.ordinal()]).orElse(null);
       if (bone != null && bone.isTrackingMatrices()) {
          Vector3d position = bone.getWorldPosition();
          return new Vec3(position.x, position.y, position.z);

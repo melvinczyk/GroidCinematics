@@ -176,7 +176,7 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
       this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 10.0F));
       this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
       this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, 10, true, false, this::canTargetEntity));
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::canTargetEntity));
    }
 
    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnReason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag dataTag) {
@@ -285,9 +285,9 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
 
    private void tickPlayerSummonTarget() {
       if (this.playerSummonerId != null) {
-         Level entity = this.level();
-         if (entity instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)entity;
+         Level entity$t = this.level();
+         if (entity$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)entity$t;
             Entity entity = serverLevel.getEntity(this.playerSummonerId);
             if (entity instanceof Player) {
                Player player = (Player)entity;
@@ -317,9 +317,9 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
 
    private void tickQueenSummonTarget() {
       if (this.summonerId != null) {
-         Level entity = this.level();
-         if (entity instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)entity;
+         Level entity$t = this.level();
+         if (entity$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)entity$t;
             Entity entity = serverLevel.getEntity(this.summonerId);
             if (entity instanceof QueenEntity) {
                QueenEntity queen = (QueenEntity)entity;
@@ -357,9 +357,9 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
          if (this.playerSummonerId == null) {
             return true;
          } else {
-            Level entity = this.level();
-            if (entity instanceof ServerLevel) {
-               ServerLevel serverLevel = (ServerLevel)entity;
+            Level entity$t = this.level();
+            if (entity$t instanceof ServerLevel) {
+               ServerLevel serverLevel = (ServerLevel)entity$t;
                Entity entity = serverLevel.getEntity(this.playerSummonerId);
                if (!(entity instanceof Player)) {
                   return false;
@@ -382,9 +382,9 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
 
    private void tickQueenSummonCleanup() {
       if (this.summonerId != null) {
-         Level summoner = this.level();
-         if (summoner instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)summoner;
+         Level summoner$t = this.level();
+         if (summoner$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)summoner$t;
             Entity summoner = serverLevel.getEntity(this.summonerId);
             if (summoner instanceof QueenEntity) {
                QueenEntity queen = (QueenEntity)summoner;
@@ -411,9 +411,9 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
 
    private void tickPlayerSummonCleanup() {
       if (this.playerSummonerId != null) {
-         Level summoner = this.level();
-         if (summoner instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)summoner;
+         Level summoner$t = this.level();
+         if (summoner$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)summoner$t;
             Entity summoner = serverLevel.getEntity(this.playerSummonerId);
             if (summoner instanceof Player) {
                Player player = (Player)summoner;

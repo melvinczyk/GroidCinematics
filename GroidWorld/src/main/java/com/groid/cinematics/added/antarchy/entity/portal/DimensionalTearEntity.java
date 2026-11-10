@@ -322,7 +322,7 @@ public class DimensionalTearEntity extends Entity implements GeoEntity, GlimmerE
    }
 
    private @Nullable Mob createTaggedMob(ServerLevel level, TagKey<EntityType<?>> tag) {
-      return (Mob)BuiltInRegistries.ENTITY_TYPE.getTag(tag).flatMap((entityTypes) -> entityTypes.getRandomElement(this.random)).map(Holder::value).map((entityType) -> entityType.create(level)).filter((entity) -> entity instanceof Mob).map((entity) -> (Mob)entity).orElse((Object)null);
+      return (Mob)BuiltInRegistries.ENTITY_TYPE.getTag(tag).flatMap((entityTypes) -> entityTypes.getRandomElement(this.random)).map(Holder::value).map((entityType) -> entityType.create(level)).filter((entity) -> entity instanceof Mob).map((entity) -> (Mob)entity).orElse(null);
    }
 
    private void tickTeleport(DimensionalTearEntity linked) {
@@ -397,9 +397,9 @@ public class DimensionalTearEntity extends Entity implements GeoEntity, GlimmerE
       if (this.linkedTear != null && this.linkedTear.isAlive()) {
          return this.linkedTear;
       } else {
-         Level entity = this.level();
-         if (entity instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)entity;
+         Level entity$t = this.level();
+         if (entity$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)entity$t;
             if (this.linkedTearId != null) {
                Entity entity = serverLevel.getEntity(this.linkedTearId);
                DimensionalTearEntity var10001;

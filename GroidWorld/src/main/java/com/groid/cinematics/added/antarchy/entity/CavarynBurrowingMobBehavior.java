@@ -13,8 +13,8 @@ public final class CavarynBurrowingMobBehavior {
    }
 
    public static void moveOutOfBlocks(Mob mob) {
-      Level box = mob.level();
-      if (box instanceof ServerLevel level) {
+      Level box$t = mob.level();
+      if (box$t instanceof ServerLevel level) {
          if (mob.isAlive()) {
             AABB box = mob.getBoundingBox();
             if (level.noCollision(mob, box)) {

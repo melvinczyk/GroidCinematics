@@ -112,13 +112,6 @@ public class RoyalBoltEntity extends AbstractHurtingProjectile implements Glimme
    }
 
    protected boolean canHitEntity(Entity target) {
-      Entity var3 = this.getOwner();
-      if (var3 instanceof RoyalMountEntity mount) {
-         if (mount.isFriendlyTo(target)) {
-            return false;
-         }
-      }
-
       return super.canHitEntity(target);
    }
 
@@ -128,28 +121,7 @@ public class RoyalBoltEntity extends AbstractHurtingProjectile implements Glimme
          Entity target = result.getEntity();
          Entity owner = this.getOwner();
          if (target != owner && (owner == null || target != owner.getVehicle())) {
-            if (owner instanceof RoyalMountEntity) {
-               RoyalMountEntity royal = (RoyalMountEntity)owner;
-               if (target instanceof RoyalMountEntity) {
-                  RoyalMountEntity other = (RoyalMountEntity)target;
-                  if (royal.isTame() && other.isTame()) {
-                     return;
-                  }
-               }
-            }
-
-            if (owner instanceof RoyalMountEntity) {
-               RoyalMountEntity mount = (RoyalMountEntity)owner;
-               if (mount.isFriendlyTo(target)) {
-                  return;
-               }
-            }
-
             float damage = (float)AntarchySettings.royalBoltDamage();
-            if (owner instanceof RoyalMountEntity) {
-               RoyalMountEntity mount = (RoyalMountEntity)owner;
-               damage *= mount.projectileDamageMultiplier();
-            }
 
             damage *= GlimmerEchoes.damageMultiplier(owner);
             DamageSources var10001 = this.damageSources();
@@ -170,18 +142,18 @@ public class RoyalBoltEntity extends AbstractHurtingProjectile implements Glimme
                      living.setRemainingFireTicks(Math.max(living.getRemainingFireTicks(), 80));
                      break;
                   case LIGHTNING:
-                     Level bolt = this.level();
-                     if (bolt instanceof ServerLevel) {
-                        ServerLevel glimmerLevel = (ServerLevel)bolt;
+                     Level bolt$t = this.level();
+                     if (bolt$t instanceof ServerLevel) {
+                        ServerLevel glimmerLevel = (ServerLevel)bolt$t;
                         if (this.isGlimmerEcho()) {
                            RoyalBossEntity.sendGlimmerLightning(glimmerLevel, target.getX(), target.getY(), target.getZ());
                            break;
                         }
                      }
 
-                     bolt = this.level();
-                     if (bolt instanceof ServerLevel) {
-                        ServerLevel serverLevel = (ServerLevel)bolt;
+                     bolt$t = this.level();
+                     if (bolt$t instanceof ServerLevel) {
+                        ServerLevel serverLevel = (ServerLevel)bolt$t;
                         LightningBolt bolt = (LightningBolt)EntityType.LIGHTNING_BOLT.create(serverLevel);
                         if (bolt != null) {
                            bolt.moveTo(target.getX(), target.getY(), target.getZ());
@@ -202,7 +174,7 @@ public class RoyalBoltEntity extends AbstractHurtingProjectile implements Glimme
                   default:
                      break;
                   case GENERIC:
-                     if (owner instanceof PrincessEntity) {
+                     if (false) {   // GROID: the Princess (who slowed with it) is not ported
                         living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), owner);
                      }
                }

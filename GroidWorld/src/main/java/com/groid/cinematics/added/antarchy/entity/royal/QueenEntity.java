@@ -410,10 +410,10 @@ public class QueenEntity extends RoyalBossEntity {
    }
 
    protected void registerRoyalTargetGoals() {
-      this.targetSelector.addGoal(1, new NearestAttackableTargetGoal(this, KingEntity.class, true));
+      this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, KingEntity.class, true));
       this.targetSelector.addGoal(2, (new RoyalBossEntity.RoyalRetaliationTargetGoal()).setUnseenMemoryTicks(400));
-      this.targetSelector.addGoal(3, (new NearestAttackableTargetGoal(this, Player.class, true)).setUnseenMemoryTicks(400));
-      this.targetSelector.addGoal(4, new NearestFirstTargetGoal(this, Mob.class, 10, true, false, (living) -> !(living instanceof AmbientCreature) && !(living instanceof WaterAnimal) && this.canAttack(living)));
+      this.targetSelector.addGoal(3, (new NearestAttackableTargetGoal<>(this, Player.class, true)).setUnseenMemoryTicks(400));
+      this.targetSelector.addGoal(4, new NearestFirstTargetGoal<>(this, Mob.class, 10, true, false, (living) -> !(living instanceof AmbientCreature) && !(living instanceof WaterAnimal) && this.canAttack(living)));
    }
 
    protected int selectBeamVolleyLimit(RoyalBossEntity.Phase phase) {
@@ -726,8 +726,8 @@ public class QueenEntity extends RoyalBossEntity {
    }
 
    private void tickQueenLandingIndicator() {
-      Level progress = this.level();
-      if (progress instanceof ServerLevel level) {
+      Level progress$t = this.level();
+      if (progress$t instanceof ServerLevel level) {
          if (this.queenLandingWaypoint != null && this.tickCount % 2 == 0) {
             double progress = this.queenLandingStage == QueenEntity.QueenLandingStage.TELEGRAPH ? 1.0D - (double)this.queenLandingStageTicks / 30.0D : 1.0D;
             double radius = Mth.lerp(progress, 4.0D, 24.0D);
@@ -898,9 +898,9 @@ public class QueenEntity extends RoyalBossEntity {
 
    private void tickDreamFireballs() {
       if (!this.isRoyalRecoveryActive()) {
-         Level target = this.level();
-         if (target instanceof ServerLevel) {
-            final ServerLevel level = (ServerLevel)target;
+         Level target$t = this.level();
+         if (target$t instanceof ServerLevel) {
+            final ServerLevel level = (ServerLevel)target$t;
             LivingEntity target = this.getTarget();
             if (target != null && target.isAlive() && this.canAttack(target)) {
                for(final RoyalHead head : new RoyalHead[]{this.royalHead(RoyalHead.Slot.LEFT), this.royalHead(RoyalHead.Slot.CENTER), this.royalHead(RoyalHead.Slot.RIGHT)}) {
@@ -913,13 +913,14 @@ public class QueenEntity extends RoyalBossEntity {
                      if (head.readyToAttack() && !((double)this.distanceTo(target) < minimumRange) && !((double)this.distanceTo(target) > maximumRange)) {
                         int cooldown = this.cooldown(180);
                         final RoyalHead.Slot slot = head.slot();
-                        final LivingEntity fireballTarget = target;
+                        LivingEntity fireballTarget$v = target;
                         if (this.directedFireballVolleyTicks > 0) {
                            LivingEntity assignedTarget = head.target(level);
                            if (assignedTarget != null && this.canAttack(assignedTarget)) {
-                              fireballTarget = assignedTarget;
+                              fireballTarget$v = assignedTarget;
                            }
                         }
+                        final LivingEntity fireballTarget = fireballTarget$v;   // GROID: the decompiler made it final before its last assignment
 
                         if (!this.beginRoyalAttack("dream_fireball_" + slot.name(), this.headLane(head), cooldown, 12, 1, 5, new RoyalAttackScheduler.Action() {
                            public void onStart() {
@@ -1095,9 +1096,9 @@ public class QueenEntity extends RoyalBossEntity {
          if (this.manticoreSummonCooldownTicks > 0) {
             --this.manticoreSummonCooldownTicks;
          } else {
-            Level target = this.level();
-            if (target instanceof ServerLevel) {
-               ServerLevel serverLevel = (ServerLevel)target;
+            Level target$t = this.level();
+            if (target$t instanceof ServerLevel) {
+               ServerLevel serverLevel = (ServerLevel)target$t;
                LivingEntity target = this.getTarget();
                if (target != null && target.isAlive() && this.canAttack(target)) {
                   int currentCount = ManticoreEntity.countSummonedBy(serverLevel, this.getUUID());
@@ -1213,9 +1214,9 @@ public class QueenEntity extends RoyalBossEntity {
             --this.graviticUpheavalCooldownTicks;
          }
 
-         Level target = this.level();
-         if (target instanceof ServerLevel) {
-            final ServerLevel level = (ServerLevel)target;
+         Level target$t = this.level();
+         if (target$t instanceof ServerLevel) {
+            final ServerLevel level = (ServerLevel)target$t;
             final LivingEntity target = this.getTarget();
             if (target != null && target.isAlive()) {
                if (this.queuedQueenFollowUp == QueenEntity.QueenFollowUp.NONE && this.directedFireballVolleyTicks <= 0) {
@@ -1239,10 +1240,11 @@ public class QueenEntity extends RoyalBossEntity {
 
                   String[] candidates = var10000;
                   String forcedAttack = this.pendingPhaseSignature == RoyalBossEntity.Phase.TWO ? "momentum_lock" : (this.pendingPhaseSignature == RoyalBossEntity.Phase.THREE ? "acceleration" : (phase == RoyalBossEntity.Phase.TWO && this.pendingPhaseTwoCrushingGravity ? "crushing_gravity" : (phase == RoyalBossEntity.Phase.THREE && this.pendingPhaseThreeChronosphere ? "queen_chronosphere" : null)));
-                  final String chosen = forcedAttack != null && this.queenAttackReady(forcedAttack, phase, majorBusy) ? forcedAttack : this.attackScheduler.chooseWeighted(candidates, (id) -> this.queenAttackReady(id, phase, majorBusy) && !id.equals(this.lastQueenMajorAttack) ? this.queenAttackWeight(id, phase) : 0, this.random);
-                  if (chosen == null && this.lastQueenMajorAttack != null && this.queenAttackReady(this.lastQueenMajorAttack, phase, majorBusy) && Arrays.asList(candidates).contains(this.lastQueenMajorAttack) && this.queenAttackWeight(this.lastQueenMajorAttack, phase) > 0) {
-                     chosen = this.lastQueenMajorAttack;
+                  String chosen$v = forcedAttack != null && this.queenAttackReady(forcedAttack, phase, majorBusy) ? forcedAttack : this.attackScheduler.chooseWeighted(candidates, (id) -> this.queenAttackReady(id, phase, majorBusy) && !id.equals(this.lastQueenMajorAttack) ? this.queenAttackWeight(id, phase) : 0, this.random);
+                  if (chosen$v == null && this.lastQueenMajorAttack != null && this.queenAttackReady(this.lastQueenMajorAttack, phase, majorBusy) && Arrays.asList(candidates).contains(this.lastQueenMajorAttack) && this.queenAttackWeight(this.lastQueenMajorAttack, phase) > 0) {
+                     chosen$v = this.lastQueenMajorAttack;
                   }
+                  final String chosen = chosen$v;   // GROID: the decompiler made it final before its last assignment
 
                   if (chosen != null) {
                      short var17;
@@ -1274,7 +1276,7 @@ public class QueenEntity extends RoyalBossEntity {
 
                      final int cooldown = var17;
                      RoyalAttackLane lane = "black_hole".equals(chosen) ? RoyalAttackLane.CENTER_HEAD : RoyalAttackLane.HAZARD;
-                     actionWindup = this.queenAbilityWindup(chosen);
+                     int actionWindup = this.queenAbilityWindup(chosen);   // GROID: the decompiler left out its declaration
                      int actionAnimationTicks = !"momentum_lock".equals(chosen) && !"crushing_gravity".equals(chosen) && !"acceleration".equals(chosen) && !"queen_chronosphere".equals(chosen) && !"debris_cyclone".equals(chosen) && !"gravitic_upheaval".equals(chosen) ? 25 : 55;
                      int actionRecovery = this.animationRecovery(actionAnimationTicks, actionWindup, 1, 14);
                      if (this.beginRoyalAttack(chosen, lane, this.cooldown(cooldown), actionWindup, 1, actionRecovery, new RoyalAttackScheduler.Action() {
@@ -2034,7 +2036,7 @@ public class QueenEntity extends RoyalBossEntity {
          Level candidates = this.level();
          if (candidates instanceof ServerLevel) {
             ServerLevel level = (ServerLevel)candidates;
-            List var11 = level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(96.0D), this::canDamageWithRoyalAttack);
+            List<LivingEntity> var11 = level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(96.0D), this::canDamageWithRoyalAttack);
             DamageSource source = this.damageSources().mobAttack(this);
             boolean griefing = level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
             Iterator iterator = this.trackedDebris.entrySet().iterator();

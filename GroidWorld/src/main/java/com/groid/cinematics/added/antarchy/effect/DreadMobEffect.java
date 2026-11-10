@@ -16,8 +16,8 @@ public final class DreadMobEffect extends MobEffect {
 
    public void applyEffectTick(LivingEntity entity, int amplifier) {
       if (AntarchySettings.dreadHallucinationMobsEnabled() && entity instanceof Player player) {
-         Level minTicks = entity.level();
-         if (minTicks instanceof ServerLevel serverLevel) {
+         Level minTicks$t = entity.level();
+         if (minTicks$t instanceof ServerLevel serverLevel) {
             int minTicks = Math.max(1, (int)Math.round(AntarchySettings.dreadHallucinationMobMinInterval() * 20.0D));
             int maxTicks = Math.max(minTicks, (int)Math.round(AntarchySettings.dreadHallucinationMobMaxInterval() * 20.0D));
             int averageTicks = (minTicks + maxTicks) / 2;

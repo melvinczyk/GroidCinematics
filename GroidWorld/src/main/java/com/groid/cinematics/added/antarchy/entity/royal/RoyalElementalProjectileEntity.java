@@ -210,10 +210,10 @@ public class RoyalElementalProjectileEntity extends ThrowableProjectile implemen
 
    private void impactFire(ServerLevel level, Vec3 center) {
       DamageSources var10000 = this.damageSources();
-      Entity living = this.getOwner();
+      Entity owner$t = this.getOwner();
       LivingEntity var10002;
-      if (living instanceof LivingEntity living) {
-         var10002 = living;
+      if (owner$t instanceof LivingEntity living$t) {
+         var10002 = living$t;
       } else {
          var10002 = null;
       }
@@ -267,10 +267,10 @@ public class RoyalElementalProjectileEntity extends ThrowableProjectile implemen
 
    private void impactIce(ServerLevel level, Vec3 center) {
       DamageSources var10000 = this.damageSources();
-      Entity living = this.getOwner();
+      Entity owner$t = this.getOwner();
       LivingEntity var10002;
-      if (living instanceof LivingEntity living) {
-         var10002 = living;
+      if (owner$t instanceof LivingEntity living$t) {
+         var10002 = living$t;
       } else {
          var10002 = null;
       }

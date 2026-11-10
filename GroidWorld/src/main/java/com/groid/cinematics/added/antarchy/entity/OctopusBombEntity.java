@@ -162,9 +162,9 @@ public class OctopusBombEntity extends Monster implements GeoEntity, GlimmerEcho
 
    private boolean tickKrakenOwner() {
       if (this.krakenOwner != null && this.tickCount % 20 == 0) {
-         Level owner = this.level();
-         if (owner instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)owner;
+         Level owner$t = this.level();
+         if (owner$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)owner$t;
             Entity owner = serverLevel.getEntity(this.krakenOwner);
             if (owner != null && owner.isAlive()) {
                this.krakenOwnerMissingTicks = 0;
@@ -520,9 +520,9 @@ public class OctopusBombEntity extends Monster implements GeoEntity, GlimmerEcho
 
    private void tickInkSpray() {
       if (this.inkSprayCooldown <= 0) {
-         Level nearbyPlayer = this.level();
-         if (nearbyPlayer instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)nearbyPlayer;
+         Level nearbyPlayer$t = this.level();
+         if (nearbyPlayer$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)nearbyPlayer$t;
             Player nearbyPlayer = this.level().getNearestPlayer(this, 8.0D);
             if (nearbyPlayer != null && !nearbyPlayer.isCreative() && !nearbyPlayer.isSpectator()) {
                this.inkSprayCooldown = this.glimmerCooldown(80);
@@ -665,8 +665,8 @@ public class OctopusBombEntity extends Monster implements GeoEntity, GlimmerEcho
       float damage = (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE) * GlimmerEchoes.ownerDamageMultiplier(this, this.glimmerEchoOwner);
 
       for(Player player : players) {
-         Level dir = this.level();
-         if (dir instanceof ServerLevel serverLevel) {
+         Level dir$t = this.level();
+         if (dir$t instanceof ServerLevel serverLevel) {
             player.hurt(AntarchyDamageSources.krakenMauling(serverLevel, this), damage);
             Vec3 dir = player.position().subtract(this.position());
             Vec3 horizontal = (new Vec3(dir.x, 0.0D, dir.z)).normalize().scale(1.75D);

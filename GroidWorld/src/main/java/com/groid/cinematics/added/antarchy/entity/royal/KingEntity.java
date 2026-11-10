@@ -22,11 +22,8 @@ import com.groid.cinematics.added.antarchy.entity.royal.decree.StandTallDecree;
 import com.groid.cinematics.added.antarchy.entity.royal.decree.StandYourGroundDecree;
 import com.groid.cinematics.added.antarchy.glimmerecho.GlimmerEchoes;
 import com.groid.cinematics.added.antarchy.glimmerecho.GlimmerSite;
-import com.groid.cinematics.added.antarchy.menu.RoyalJudgmentMenu;
-import com.groid.cinematics.added.antarchy.menu.RoyalJudgmentState;
 import com.groid.cinematics.added.antarchy.network.AntarchyNetwork;
 import com.groid.cinematics.added.antarchy.network.KingJudgmentFlashPayload;
-import com.groid.cinematics.added.antarchy.worldgen.elythia.KingsTreeGridFeature;
 import com.groid.cinematics.added.antarchy.lib.beam.BeamSettings;
 import com.groid.cinematics.added.antarchy.lib.beam.BeamTerrainMode;
 import com.groid.cinematics.added.antarchy.lib.gravity.GravityApi;
@@ -284,7 +281,7 @@ public class KingEntity extends RoyalBossEntity {
    public void onGlimmerSummoned(ServerLevel level, GlimmerSite.Match site, ServerPlayer summoner) {
       if (site.is("kings_tree")) {
          BlockPos anchor = site.anchor();
-         int baseY = KingsTreeGridFeature.treeBaseY(level, anchor.getX(), anchor.getZ());
+         int baseY = anchor.getY();   // GROID: KingsTreeGridFeature (Antarchy worldgen) is not ported
          Vec3 center = new Vec3((double)anchor.getX() + 0.5D, 0.0D, (double)anchor.getZ() + 0.5D);
          double angle = Math.atan2(this.getZ() - center.z, this.getX() - center.x);
          this.setTreePatrolHome(center, (double)baseY + 24.0D, (double)baseY + 304.0D, Double.isFinite(angle) ? angle : 0.0D);
@@ -359,8 +356,8 @@ public class KingEntity extends RoyalBossEntity {
       this.getNavigation().stop();
       this.setDeltaMovement(this.getDeltaMovement().scale(0.35D));
       this.playRoyalSound((SoundEvent)AntarchySoundEvents.KING_ROAR.get(), nextPhase == RoyalBossEntity.Phase.THREE ? 0.72F : 0.88F);
-      Level title = this.level();
-      if (title instanceof ServerLevel level) {
+      Level title$t = this.level();
+      if (title$t instanceof ServerLevel level) {
          Component title = Component.translatable(nextPhase == RoyalBossEntity.Phase.TWO ? "boss.antarchy.king.phase_two" : "boss.antarchy.king.phase_three").withStyle((style) -> style.withColor(nextPhase == RoyalBossEntity.Phase.TWO ? ChatFormatting.GOLD : ChatFormatting.YELLOW).withBold(true));
 
          for(ServerPlayer player : this.royalEncounterPlayers(level)) {
@@ -519,9 +516,9 @@ public class KingEntity extends RoyalBossEntity {
    }
 
    protected void tickRoyalBeamEffects(RoyalHead head, Vec3 start, Vec3 end) {
-      Level particle = this.level();
-      if (particle instanceof ServerLevel) {
-         ServerLevel level = (ServerLevel)particle;
+      Level particle$t = this.level();
+      if (particle$t instanceof ServerLevel) {
+         ServerLevel level = (ServerLevel)particle$t;
          SimpleParticleType var10000;
          switch (head.slot()) {
             case LEFT:
@@ -624,8 +621,8 @@ public class KingEntity extends RoyalBossEntity {
 
    private static boolean isConductive(LivingEntity entity) {
       for(ItemStack stack : entity.getArmorSlots()) {
-         Item material = stack.getItem();
-         if (material instanceof ArmorItem armor) {
+         Item material$t = stack.getItem();
+         if (material$t instanceof ArmorItem armor) {
             ArmorMaterial material = armor.getMaterial();
             if (material == ArmorMaterials.IRON || material == ArmorMaterials.NETHERITE || material == ArmorMaterials.CHAIN) {
                return true;
@@ -773,9 +770,9 @@ public class KingEntity extends RoyalBossEntity {
       boolean keepOut = this.activeDecree instanceof ComeNoCloserDecree;
       boolean closeQuarters = this.activeDecree instanceof CloseQuartersDecree;
       if ((keepOut || closeQuarters) && this.tickCount % 4 == 0) {
-         Level radius = this.level();
-         if (radius instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)radius;
+         Level radius$t = this.level();
+         if (radius$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)radius$t;
             double radius = keepOut ? 16.0D : 16.0D;
 
             for(int index = 0; index < 40; ++index) {
@@ -1066,9 +1063,9 @@ public class KingEntity extends RoyalBossEntity {
                this.setRoyalFlying(true);
                this.getMoveControl().setWantedPosition(landing.x, landing.y, landing.z, 1.35D);
                this.tickKingLandingIndicator();
-               Vec3 localLandingDelta = GravityRotationUtil.vecWorldToPlayer(this.position().subtract(landing), GravityApi.getGravityDirection(this));
+               Vec3 localLandingDelta$t = GravityRotationUtil.vecWorldToPlayer(this.position().subtract(landing), GravityApi.getGravityDirection(this));
                double horizontalDistanceSquared = this.position().subtract(landing).multiply(1.0D, 0.0D, 1.0D).lengthSqr();
-               boolean reachedLanding = this.onGround() || this.position().distanceToSqr(landing) <= 2.25D || Math.abs(localLandingDelta.y) <= 1.25D && horizontalDistanceSquared <= 4.0D;
+               boolean reachedLanding = this.onGround() || this.position().distanceToSqr(landing) <= 2.25D || Math.abs(localLandingDelta$t.y) <= 1.25D && horizontalDistanceSquared <= 4.0D;
                if (reachedLanding) {
                   this.setRoyalFlying(false);
                   AABB snapped = this.getBoundingBox().move(0.0D, landing.y - this.getY(), 0.0D);
@@ -1195,8 +1192,8 @@ public class KingEntity extends RoyalBossEntity {
    }
 
    private void tickKingLandingIndicator() {
-      Level progress = this.level();
-      if (progress instanceof ServerLevel level) {
+      Level progress$t = this.level();
+      if (progress$t instanceof ServerLevel level) {
          if (this.kingLandingWaypoint != null && this.tickCount % 2 == 0) {
             double progress = this.kingLandingStage == KingEntity.KingLandingStage.TELEGRAPH ? 1.0D - (double)this.kingLandingStageTicks / 24.0D : 1.0D;
             double radius = Mth.lerp(progress, 4.0D, 22.0D);
@@ -1535,7 +1532,7 @@ public class KingEntity extends RoyalBossEntity {
    }
 
    private void tickRoyalTithe() {
-      if (this.titheTarget.isAlive() && this.titheTarget.level() == this.level() && !this.isDeadOrDying() && this.titheTarget.containerMenu instanceof RoyalJudgmentMenu) {
+      if (this.titheTarget.isAlive() && this.titheTarget.level() == this.level() && !this.isDeadOrDying()) {   // GROID: the judgment menu (which held the screen meanwhile) is not ported
          if (--this.titheTicks <= 0) {
             for(int slot = 0; slot < this.titheTarget.getInventory().getContainerSize(); ++slot) {
                ItemStack stack = this.titheTarget.getInventory().getItem(slot);
@@ -1557,7 +1554,7 @@ public class KingEntity extends RoyalBossEntity {
    }
 
    private void tickRoyalTargetShot() {
-      if (this.targetShotPlayer.isAlive() && this.targetShotVictim != null && this.targetShotVictim.isAlive() && this.targetShotPlayer.level() == this.level() && !this.isDeadOrDying() && this.targetShotPlayer.containerMenu instanceof RoyalJudgmentMenu) {
+      if (this.targetShotPlayer.isAlive() && this.targetShotVictim != null && this.targetShotVictim.isAlive() && this.targetShotPlayer.level() == this.level() && !this.isDeadOrDying()) {   // GROID: no judgment menu
          this.targetShotPlayer.lookAt(Anchor.EYES, this.targetShotVictim.getEyePosition());
          if (--this.targetShotTicks <= 0) {
             ItemStack ranged = findRoyalRangedItem(this.targetShotPlayer);
@@ -1581,7 +1578,7 @@ public class KingEntity extends RoyalBossEntity {
    }
 
    private void tickRoyalSeal() {
-      if (!this.sealedTarget.isAlive() || this.sealedTarget.level() != this.level() || this.isDeadOrDying() || !(this.sealedTarget.containerMenu instanceof RoyalJudgmentMenu) || --this.sealedTicks <= 0) {
+      if (!this.sealedTarget.isAlive() || this.sealedTarget.level() != this.level() || this.isDeadOrDying() || --this.sealedTicks <= 0) {   // GROID: no judgment menu
          this.clearSeal();
       }
 
@@ -1599,7 +1596,7 @@ public class KingEntity extends RoyalBossEntity {
    }
 
    private void clearTithe() {
-      if (this.titheTarget != null && this.titheTarget.containerMenu instanceof RoyalJudgmentMenu) {
+      if (this.titheTarget != null) {   // GROID: the judgment menu (which held the screen meanwhile) is not ported
          this.titheTarget.closeContainer();
       }
 
@@ -1608,7 +1605,7 @@ public class KingEntity extends RoyalBossEntity {
    }
 
    private void clearTargetShot() {
-      if (this.targetShotPlayer != null && this.targetShotPlayer.containerMenu instanceof RoyalJudgmentMenu) {
+      if (this.targetShotPlayer != null) {   // GROID: no judgment menu
          this.targetShotPlayer.closeContainer();
       }
 
@@ -1618,13 +1615,6 @@ public class KingEntity extends RoyalBossEntity {
    }
 
    private void clearSeal() {
-      if (this.sealedTarget != null) {
-         RoyalJudgmentState.clear(this.sealedTarget.getUUID());
-         if (this.sealedTarget.containerMenu instanceof RoyalJudgmentMenu) {
-            this.sealedTarget.closeContainer();
-         }
-      }
-
       this.sealedTarget = null;
       this.sealedTicks = 0;
    }
@@ -1633,15 +1623,6 @@ public class KingEntity extends RoyalBossEntity {
       this.clearTithe();
       this.titheTarget = target;
       this.titheTicks = 20;
-      target.openMenu(new MenuProvider() {
-         public Component getDisplayName() {
-            return Component.translatable("menu.antarchy.royal_judgment");
-         }
-
-         public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
-            return new RoyalJudgmentMenu(containerId, inventory);
-         }
-      });
    }
 
    private void startTargetShot(ServerPlayer target, ServerPlayer victim) {
@@ -1649,37 +1630,15 @@ public class KingEntity extends RoyalBossEntity {
       this.targetShotPlayer = target;
       this.targetShotVictim = victim;
       this.targetShotTicks = 20;
-      target.openMenu(new MenuProvider() {
-         public Component getDisplayName() {
-            return Component.translatable("menu.antarchy.royal_judgment");
-         }
-
-         public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
-            return new RoyalJudgmentMenu(containerId, inventory);
-         }
-      });
    }
 
    private void startSeal(ServerPlayer target) {
       this.clearSeal();
-      Set<Integer> slots = new HashSet();
-
-      for(int slot = 9; slot < 18; ++slot) {
-         slots.add(slot);
-      }
-
-      RoyalJudgmentState.seal(target.getUUID(), slots);
+      // GROID: the seal locked the hotbar through the judgment menu (not ported): here the sealed hands are weak and slow for its five seconds
+      target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 100, 2), this);
+      target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1), this);
       this.sealedTarget = target;
       this.sealedTicks = 100;
-      target.openMenu(new MenuProvider() {
-         public Component getDisplayName() {
-            return Component.translatable("menu.antarchy.royal_judgment");
-         }
-
-         public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
-            return new RoyalJudgmentMenu(containerId, inventory);
-         }
-      });
    }
 
    public boolean debugActivateDecree(String id, ServerPlayer target) {
@@ -1703,8 +1662,8 @@ public class KingEntity extends RoyalBossEntity {
    }
 
    public boolean debugTriggerPunishment(RoyalPunishmentType type, ServerPlayer target) {
-      Level victim = this.level();
-      if (victim instanceof ServerLevel level) {
+      Level victim$t = this.level();
+      if (victim$t instanceof ServerLevel level) {
          if (target.isAlive() && target.level() == level) {
             switch (type) {
                case ROYAL_EXILE:
@@ -1716,7 +1675,7 @@ public class KingEntity extends RoyalBossEntity {
                   this.startTithe(target);
                   return true;
                case KINGS_TARGET:
-                  ServerPlayer victim = (ServerPlayer)level.players().stream().filter((candidate) -> candidate != target && candidate.isAlive() && candidate.distanceToSqr(target) <= 4096.0D).min((left, right) -> Double.compare(left.distanceToSqr(target), right.distanceToSqr(target))).orElse((Object)null);
+                  ServerPlayer victim = (ServerPlayer)level.players().stream().filter((candidate) -> candidate != target && candidate.isAlive() && candidate.distanceToSqr(target) <= 4096.0D).min((left, right) -> Double.compare(left.distanceToSqr(target), right.distanceToSqr(target))).orElse(null);
                   if (victim == null) {
                      return false;
                   }
@@ -2160,18 +2119,19 @@ public class KingEntity extends RoyalBossEntity {
             if (!ready) {
                return 0;
             } else {
+               int weight$v;   // GROID: the decompiler reused the boolean above for this int
                switch (id) {
                   case "fireball":
-                     var10000 = this.behaviorScore(KingEntity.Behavior.KEEPING_FAR) + 4;
+                     weight$v = this.behaviorScore(KingEntity.Behavior.KEEPING_FAR) + 4;
                      break;
                   case "iceball":
-                     var10000 = this.behaviorScore(KingEntity.Behavior.RETREATING) + 4;
+                     weight$v = this.behaviorScore(KingEntity.Behavior.RETREATING) + 4;
                      break;
                   default:
-                     var10000 = this.behaviorScore(KingEntity.Behavior.HUGGING) + 3;
+                     weight$v = this.behaviorScore(KingEntity.Behavior.HUGGING) + 3;
                }
 
-               return var10000;
+               return weight$v;
             }
          }, this.random);
          if (selected != null) {
@@ -2839,9 +2799,9 @@ public class KingEntity extends RoyalBossEntity {
 
    public boolean hurt(DamageSource source, float amount) {
       if (!this.level().isClientSide) {
-         Entity projectile = source.getEntity();
-         if (projectile instanceof LivingEntity) {
-            LivingEntity attacker = (LivingEntity)projectile;
+         Entity projectile$t = source.getEntity();
+         if (projectile$t instanceof LivingEntity) {
+            LivingEntity attacker = (LivingEntity)projectile$t;
             this.lastPlayerDamageTime.put(attacker.getUUID(), this.level().getGameTime());
             boolean projectile = source.getDirectEntity() instanceof Projectile || (double)attacker.distanceTo(this) > (double)this.getBbWidth() * 0.5D + 12.0D;
             this.bumpBehavior(projectile ? KingEntity.Behavior.RANGED : KingEntity.Behavior.HUGGING, 2);

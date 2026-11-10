@@ -440,7 +440,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
 
    protected void registerRoyalTargetGoals() {
       this.targetSelector.addGoal(1, (new RoyalBossEntity.RoyalRetaliationTargetGoal()).setUnseenMemoryTicks(400));
-      this.targetSelector.addGoal(2, (new NearestAttackableTargetGoal(this, Player.class, true)).setUnseenMemoryTicks(400));
+      this.targetSelector.addGoal(2, (new NearestAttackableTargetGoal<>(this, Player.class, true)).setUnseenMemoryTicks(400));
    }
 
    public boolean canAttack(LivingEntity target) {
@@ -471,8 +471,8 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
    }
 
    private void tickRoyalDistantReprisal(LivingEntity target) {
-      Level distantAttacker = this.level();
-      if (distantAttacker instanceof ServerLevel level) {
+      Level distantAttacker$t = this.level();
+      if (distantAttacker$t instanceof ServerLevel level) {
          boolean distantAttacker = target instanceof Player && this.retaliationHitWasDistant && target.distanceToSqr(this) > 9216.0D && this.ticksSinceRetaliationHit(target) <= 200L;
          if (this.royalReprisalTelegraphTicks <= 0) {
             this.royalReprisalPressureTicks = distantAttacker ? this.royalReprisalPressureTicks + 1 : 0;
@@ -1122,9 +1122,9 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
 
    private void initializeMultiplayerScaling(LivingEntity target) {
       if (!this.multiplayerScalingInitialized) {
-         Level maxPlayers = this.level();
-         if (maxPlayers instanceof ServerLevel) {
-            ServerLevel level = (ServerLevel)maxPlayers;
+         Level maxPlayers$t = this.level();
+         if (maxPlayers$t instanceof ServerLevel) {
+            ServerLevel level = (ServerLevel)maxPlayers$t;
             this.multiplayerScalingInitialized = true;
             if (!AntarchySettings.royalBossMultiplayerScalingEnabled()) {
                return;
@@ -1409,8 +1409,8 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
    }
 
    private boolean tryRoyalRecoveryTeleport(LivingEntity target) {
-      Level inverted = this.level();
-      if (inverted instanceof ServerLevel level) {
+      Level inverted$t = this.level();
+      if (inverted$t instanceof ServerLevel level) {
          if (this.allowsRoyalTeleport()) {
             boolean inverted = GravityApi.isGravityInverted(this);
 
@@ -1571,8 +1571,8 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
    }
 
    private void tickRoyalConcealedTarget(final LivingEntity target) {
-      Level head = this.level();
-      if (head instanceof final ServerLevel level) {
+      Level head$t = this.level();
+      if (head$t instanceof final ServerLevel level) {
          if (this.tickCount % 10 == 0) {
             if (!(this.distanceToSqr(target) > 5184.0D) && !this.royalCanSeeTarget(target)) {
                this.royalConcealedTicks += 10;
@@ -1864,9 +1864,9 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
 
    private void tickBodyCrush() {
       if (!this.isGlimmerEcho()) {
-         Level horizontalMovement = this.level();
-         if (horizontalMovement instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)horizontalMovement;
+         Level horizontalMovement$t = this.level();
+         if (horizontalMovement$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)horizontalMovement$t;
             if (this.tickCount % (this.isFightingRoyalRival() ? 20 : 10) == 0) {
                Vec3 horizontalMovement = this.getDeltaMovement().multiply(1.0D, 0.0D, 1.0D);
                boolean moving = horizontalMovement.lengthSqr() >= 0.0016D;
@@ -2120,7 +2120,6 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
          ItemEntity itemEntity = new ItemEntity(this.level(), this.getX() + (this.random.nextDouble() - 0.5D) * spread, this.getY() + height, this.getZ() + (this.random.nextDouble() - 0.5D) * spread, stack);
          itemEntity.setDeltaMovement((this.random.nextDouble() - 0.5D) * 0.12D, -0.2D - this.random.nextDouble() * 0.15D, (this.random.nextDouble() - 0.5D) * 0.12D);
          itemEntity.setDefaultPickUpDelay();
-         RoyalLootDropGlow.start(itemEntity);
          this.level().addFreshEntity(itemEntity);
          return itemEntity;
       } else {

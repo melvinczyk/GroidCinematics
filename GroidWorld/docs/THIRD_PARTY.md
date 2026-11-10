@@ -98,6 +98,20 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   the target to be under water (armed, it blocked every other attack). Measured with `-Pautoshot=m3hall`: 15-19 moves a minute each (the Plesioth, ten blocks long, ~10) (Bulldrome and Popo swing
   32-36), longest wait 4-9 s, where the port as it was gave a move every 10-75 s.
 
+- **Antarchy** by CraisinLord (`antarchy-forge-1.20.1-2.4.0.jar` with its library **Anthology** 1.0.5, both All Rights Reserved, **with permission recorded 2026-11-10**): the owner's
+  eleven Beast picks and the Emperor Scorpion (a Maybe), ported with their own AI in `added/antarchy` by `tools/port_antarchy.py` (ForgeFlower, package renamed, SRG remapped, ids
+  moved to `groidcinematics:antarchy_*`, `--assets` copies models, animations, textures, sounds, tags, damage types; `--renames <javac errors>` fixes the decompiler's clashing
+  locals): **Basilisk, Hercules Beetle, King, Queen, Kraken, Manticore, Mantis, Nightmare, Spit Bug, Springbug, Stratoshark, Emperor Scorpion**, and what they spawn (Kraken's
+  tentacles, missile squids and octopus bombs, the Emperor's scorpions, the Queen's dimensional tears and black hole, the Nightmare's portals and bites, the royal bolts, fire
+  and ice balls and ice spikes). From Anthology: the multipart hitboxes (on Forge's own part entities, no mixins), the beams and the camera shake. The King's **decrees**
+  (KNEEL, DO NOT RUN, NO RESPITE ...) and his judgment barrage are kept (owner's call, 2026-11-10: "combat + decrees").
+  **Not ported:** items (so no drops), taming and riding (the Hercules Beetle can not be tamed), the Prince, Princess and royal mounts, the Alpha Mantis, the glimmer variants
+  (`GlimmerEchoes`: nothing is one), Antarchy's dimensions and worldgen, natural spawns, the boss music, the custom boss bars, the King's **Royal Judgment menu** (its
+  punishments run without it; the Seal, which locked the hotbar through it, is Mining Fatigue III and Weakness II for its five seconds) and **Royal Muster** (needs the
+  commanded-mob mixins), Anthology's **gravity** system (gravity is always down: `lib/gravity/GravityApi`; the tear's inversion is Slow Falling) and **time dilation**
+  (`lib/time/TimeDilationFieldEntity` instead: a dome that slows the living and projectiles inside it, for the Queen's black hole and chronosphere).
+  Vanilla particles stand in for its nightmare flame and lucid bolt impacts. `/groid antarchy summon <mob>|cleanup`; dev frames `-Pautoshot=portedant`.
+
 - **Saint's Dragons** by Leon Saint (MIT, 0.9.88): the Draconian Swarm (Latcher, Winged, Whettled) only, in `added/saintsdragons`, as the post-Azazel null mobs.
   Their async dragon pathfinder is replaced by the vanilla flying path; no Nucleus, armour, config. **TODO (post-Azazel): no spawns yet** (docs/proposals/POST_AZAZEL.md).
   `/groid null summon latcher|winged|whettled [count]|cleanup`.

@@ -70,7 +70,6 @@ public class RoyalBossRenderer extends GeoEntityRenderer<RoyalBossEntity> {
       super(context, new RoyalBossModel());
       this.shadowRadius = 8.0F;
       this.addRenderLayer(new RoyalBossRenderer.RoyalAfterimageLayer(this));
-      this.addRenderLayer(new TemporalContractionGeoLayer(this));
       this.addRenderLayer(new RoyalBossRenderer.RoyalGlimmerEmissiveLayer(this));
    }
 

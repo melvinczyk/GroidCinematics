@@ -141,7 +141,7 @@ public class StratosharkEntity extends Monster implements GeoEntity {
       HurtByTargetGoal hurtByTargetGoal = new HurtByTargetGoal(this, new Class[0]);
       hurtByTargetGoal.setAlertOthers(new Class[]{StratosharkEntity.class});
       this.targetSelector.addGoal(1, hurtByTargetGoal);
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, 10, true, false, StratosharkEntity::isTargetablePlayer));
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, StratosharkEntity::isTargetablePlayer));
    }
 
    private static boolean isTargetablePlayer(LivingEntity target) {
@@ -298,9 +298,9 @@ public class StratosharkEntity extends Monster implements GeoEntity {
 
    private void tickRejoin() {
       if (this.sharknadoId != null) {
-         Level orbitTarget = this.level();
-         if (orbitTarget instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)orbitTarget;
+         Level orbitTarget$t = this.level();
+         if (orbitTarget$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)orbitTarget$t;
             Vec3 orbitTarget = SharknadoManager.get(serverLevel).getOrbitTarget(this.sharknadoId, this.sharknadoTier, this.sharknadoSlotIndex);
             if (orbitTarget == null) {
                this.forceResetToSolo();
@@ -674,9 +674,9 @@ public class StratosharkEntity extends Monster implements GeoEntity {
 
       public void tick() {
          if (this.shark.sharknadoId != null) {
-            Level manager = this.shark.level();
-            if (manager instanceof ServerLevel) {
-               ServerLevel serverLevel = (ServerLevel)manager;
+            Level manager$t = this.shark.level();
+            if (manager$t instanceof ServerLevel) {
+               ServerLevel serverLevel = (ServerLevel)manager$t;
                SharknadoManager manager = SharknadoManager.get(serverLevel);
                Vec3 orbitTarget = manager.getOrbitTarget(this.shark.sharknadoId, this.shark.sharknadoTier, this.shark.sharknadoSlotIndex);
                if (orbitTarget != null) {

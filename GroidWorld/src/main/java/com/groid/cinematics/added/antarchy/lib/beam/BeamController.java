@@ -86,7 +86,7 @@ public final class BeamController {
 
    public void tick(Vec3 shootFrom, Vec3 shootDirection, @Nullable LivingEntity target, BeamSettings settings, BeamTerrainMode terrainMode, Consumer<@Nullable Vec3> syncedEndPosition, boolean useTrackedTargetAim) {
       if (this.beamTicks <= 0) {
-         syncedEndPosition.accept((Object)null);
+         syncedEndPosition.accept(null);
       } else {
          --this.beamTicks;
          ++this.beamAgeTicks;
@@ -100,7 +100,7 @@ public final class BeamController {
 
          if (this.serverTarget == null) {
             this.stop();
-            syncedEndPosition.accept((Object)null);
+            syncedEndPosition.accept(null);
          } else {
             Vec3 trackedDirection = this.serverTarget.subtract(shootFrom);
             Vec3 direction = useTrackedTargetAim && trackedDirection.lengthSqr() >= 1.0E-7D ? trackedDirection.normalize() : (shootDirection.lengthSqr() < 1.0E-7D ? this.owner.getLookAngle().normalize() : shootDirection.normalize());
@@ -118,7 +118,7 @@ public final class BeamController {
 
             if (this.beamTicks <= 0) {
                this.stop();
-               syncedEndPosition.accept((Object)null);
+               syncedEndPosition.accept(null);
             }
 
          }
@@ -128,9 +128,9 @@ public final class BeamController {
    private void marchDamageAndTerrain(Vec3 shootFrom, Vec3 beamEnd, BeamSettings settings, BeamTerrainMode terrainMode, boolean impactedBlock) {
       Vec3 direction = beamEnd.subtract(shootFrom).normalize();
       double distance = shootFrom.distanceTo(beamEnd);
-      LivingEntity walked = this.owner;
+      LivingEntity walked$t = this.owner;
       DamageSource var10000;
-      if (walked instanceof Player player) {
+      if (walked$t instanceof Player player) {
          var10000 = player.damageSources().playerAttack(player);
       } else {
          var10000 = this.owner.damageSources().mobAttack(this.owner);

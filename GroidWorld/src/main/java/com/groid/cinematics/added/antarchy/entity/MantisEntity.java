@@ -113,7 +113,7 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
    private int configSyncTicks;
    private @Nullable UUID glimmerEchoOwner;
    private @Nullable UUID alphaOwner;
-   private @Nullable AlphaMantisEntity cachedAlpha;
+   private @Nullable Entity cachedAlpha;   // GROID: the Alpha Mantis (its leader) is not ported: never set
    private int airborneTicks;
    private int lastControllerState = 0;
    private int missingOwnerTicks;
@@ -187,7 +187,7 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
       HurtByTargetGoal hurtByTargetGoal = new HurtByTargetGoal(this, new Class[0]);
       hurtByTargetGoal.setUnseenMemoryTicks(this.targetUnseenMemoryTicks());
       this.targetSelector.addGoal(1, hurtByTargetGoal);
-      NearestAttackableTargetGoal<Player> playerTargetGoal = new NearestAttackableTargetGoal(this, Player.class, 5, true, false, (Predicate)null);
+      NearestAttackableTargetGoal<Player> playerTargetGoal = new NearestAttackableTargetGoal<>(this, Player.class, 5, true, false, (Predicate)null);
       playerTargetGoal.setUnseenMemoryTicks(this.targetUnseenMemoryTicks());
       this.targetSelector.addGoal(2, playerTargetGoal);
    }
@@ -264,7 +264,7 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
       this.glimmerEchoOwner = owner;
    }
 
-   public void setAlphaOwner(AlphaMantisEntity owner) {
+   public void setAlphaOwner(Entity owner) {
       this.alphaOwner = owner.getUUID();
       this.cachedAlpha = owner;
       this.xpReward = 0;
@@ -444,9 +444,9 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
 
    private boolean tickAlphaOwner() {
       if (this.alphaOwner != null) {
-         Level owner = this.level();
-         if (owner instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)owner;
+         Level owner$t = this.level();
+         if (owner$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)owner$t;
             Entity owner = serverLevel.getEntity(this.alphaOwner);
             if (owner == null) {
                this.cachedAlpha = null;
@@ -460,13 +460,6 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
             }
 
             this.missingOwnerTicks = 0;
-            if (owner instanceof AlphaMantisEntity) {
-               AlphaMantisEntity alpha = (AlphaMantisEntity)owner;
-               if (alpha.isAlive() && alpha.isEncounterActive() && this.distanceToSqr(alpha) <= 9216.0D) {
-                  this.cachedAlpha = alpha;
-                  return false;
-               }
-            }
 
             this.cachedAlpha = null;
             this.dismissFromAlpha();
@@ -478,7 +471,7 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
    }
 
    private boolean mayPressAttack() {
-      return this.cachedAlpha == null || this.cachedAlpha.allowsMinionAttack(this);
+      return true;   // GROID: no Alpha Mantis to hold its minions back
    }
 
    protected double configuredMaxHealth() {

@@ -4,7 +4,6 @@ import com.groid.cinematics.added.antarchy.config.AntarchySettings;
 import com.groid.cinematics.added.antarchy.AntarchyObjects;
 import com.groid.cinematics.added.antarchy.AntarchySoundEvents;
 import com.groid.cinematics.added.antarchy.AntarchyTags;
-import com.groid.cinematics.added.antarchy.block.entity.UndertrialSpawnContext;
 import com.groid.cinematics.added.antarchy.boss.BossCombatUtil;
 import com.groid.cinematics.added.antarchy.damage.AntarchyDamageSources;
 import com.groid.cinematics.added.antarchy.entity.ConfiguredMobSpawnUtil;
@@ -54,7 +53,6 @@ import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.control.MoveControl.Operation;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -341,7 +339,7 @@ public class NightmareEntity extends Monster implements GeoEntity {
    }
 
    public static boolean canSpawn(EntityType<NightmareEntity> entityType, ServerLevelAccessor level, MobSpawnType spawnReason, BlockPos pos, RandomSource random) {
-      if (UndertrialSpawnContext.isTrialSpawn(spawnReason)) {
+      if (false /* GROID: Antarchy's trial spawners are not ported */) {
          return level.getDifficulty() != Difficulty.PEACEFUL;
       } else {
          boolean posEmpty = level.isEmptyBlock(pos);
@@ -372,8 +370,8 @@ public class NightmareEntity extends Monster implements GeoEntity {
       this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
       this.goalSelector.addGoal(9, new NightmareEntity.NightmareWanderGoal());
       this.targetSelector.addGoal(1, (new NightmareEntity.NightmareHurtByTargetGoal()).setAlertOthers(new Class[0]).setUnseenMemoryTicks(240));
-      this.targetSelector.addGoal(2, (new NearestAttackableTargetGoal(this, Player.class, 10, true, false, this::canTargetEntity)).setUnseenMemoryTicks(240));
-      this.targetSelector.addGoal(3, (new NearestFirstTargetGoal(this, Mob.class, 10, true, false, this::canTargetEntity)).setUnseenMemoryTicks(240));
+      this.targetSelector.addGoal(2, (new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::canTargetEntity)).setUnseenMemoryTicks(240));
+      this.targetSelector.addGoal(3, (new NearestFirstTargetGoal<>(this, Mob.class, 10, true, false, this::canTargetEntity)).setUnseenMemoryTicks(240));
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
@@ -2246,8 +2244,8 @@ public class NightmareEntity extends Monster implements GeoEntity {
          nightmare.setXxa(0.0F);
          nightmare.setYya(0.0F);
          nightmare.setZza(0.0F);
-         if (this.operation == Operation.MOVE_TO) {
-            this.operation = Operation.WAIT;
+         if (this.operation == MoveControl.Operation.MOVE_TO) {
+            this.operation = MoveControl.Operation.WAIT;
             Vec3 toWanted = new Vec3(this.wantedX - nightmare.getX(), this.wantedY - nightmare.getY(), this.wantedZ - nightmare.getZ());
             double distance = toWanted.length();
             if (!(distance < 0.001D) && !(this.speedModifier <= 0.0D)) {
@@ -2267,10 +2265,10 @@ public class NightmareEntity extends Monster implements GeoEntity {
       }
 
       private void tickGround(NightmareEntity nightmare) {
-         if (this.operation != Operation.MOVE_TO) {
+         if (this.operation != MoveControl.Operation.MOVE_TO) {
             nightmare.setZza(0.0F);
          } else {
-            this.operation = Operation.WAIT;
+            this.operation = MoveControl.Operation.WAIT;
             Vec3 local = nightmare.localDeltaTo(new Vec3(this.wantedX, this.wantedY, this.wantedZ));
             double horizontalSqr = local.x * local.x + local.z * local.z;
             if (horizontalSqr < 0.0625D) {

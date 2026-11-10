@@ -90,6 +90,11 @@ public final class AntarchySoundEvents {
     public static final RegistryObject<SoundEvent> STRATOSHARK_DEATH = register("stratoshark_death");
     public static final RegistryObject<SoundEvent> STRATOSHARK_FLY = register("stratoshark_fly");
     public static final RegistryObject<SoundEvent> STRATOSHARK_HURT = register("stratoshark_hurt");
+    // played only by the animations' sound keyframes
+    public static final RegistryObject<SoundEvent> BASILISK_BITE = register("basilisk_bite");
+    public static final RegistryObject<SoundEvent> BASILISK_IDLE_LOOP = register("basilisk_idle_loop");
+    public static final RegistryObject<SoundEvent> BASILISK_SLITHER_LOOP = register("basilisk_slither_loop");
+    public static final RegistryObject<SoundEvent> KRAKEN_FLYING_SIDEWAYS_LOOP = register("kraken_flying_sideways_loop");
 
     private AntarchySoundEvents() {}
 

@@ -153,8 +153,8 @@ public class NightmareBiteEntity extends Entity implements GeoEntity {
    }
 
    private @Nullable LivingEntity resolveTarget() {
-      Level entity = this.level();
-      if (entity instanceof ServerLevel serverLevel) {
+      Level entity$t = this.level();
+      if (entity$t instanceof ServerLevel serverLevel) {
          if (this.targetId != null) {
             Entity entity = serverLevel.getEntity(this.targetId);
             LivingEntity var10000;

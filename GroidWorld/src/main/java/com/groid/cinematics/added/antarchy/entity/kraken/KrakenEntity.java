@@ -346,7 +346,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       hurtByTargetGoal.setAlertOthers(new Class[]{MissileSquidEntity.class});
       hurtByTargetGoal.setUnseenMemoryTicks(200);
       this.targetSelector.addGoal(1, hurtByTargetGoal);
-      NearestAttackableTargetGoal<Player> playerGoal = new NearestAttackableTargetGoal(this, Player.class, 10, true, false, this::isWithinAcquireLeash);
+      NearestAttackableTargetGoal<Player> playerGoal = new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::isWithinAcquireLeash);
       playerGoal.setUnseenMemoryTicks(200);
       this.targetSelector.addGoal(2, playerGoal);
    }
@@ -672,9 +672,9 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
    private float damageRangeMultiplier(DamageSource source) {
       double fullRange = AntarchySettings.krakenDamageRange();
       if (!(fullRange <= 0.0D)) {
-         Entity distance = source.getEntity();
-         if (distance instanceof LivingEntity) {
-            LivingEntity attacker = (LivingEntity)distance;
+         Entity distance$t = source.getEntity();
+         if (distance$t instanceof LivingEntity) {
+            LivingEntity attacker = (LivingEntity)distance$t;
             double distance = this.distanceToHitbox(attacker);
             if (distance <= fullRange) {
                return 1.0F;
@@ -697,9 +697,9 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
 
    private void playRangeFeedback(DamageSource source) {
       if (this.tickCount - this.rangeFeedbackTick >= 20) {
-         Level attacker = this.level();
-         if (attacker instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)attacker;
+         Level attacker$t = this.level();
+         if (attacker$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)attacker$t;
             this.rangeFeedbackTick = this.tickCount;
             Entity attacker = source.getEntity();
             if (attacker != null) {
@@ -854,9 +854,9 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          LivingEntity target = this.getTarget();
          double centerY = target != null ? target.getY() : this.getY() + (double)this.getBbHeight() * 0.3D;
          Vec3 center = new Vec3(this.getX(), centerY, this.getZ());
-         Level progress = this.level();
-         if (progress instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)progress;
+         Level progress$t = this.level();
+         if (progress$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)progress$t;
             if (this.glimmerRingTicks % 5 == 0) {
                double progress = 1.0D - (double)this.glimmerRingTicks / 15.0D;
                GlimmerEchoes.ring(serverLevel, center, 2.0D + 20.0D * progress, 40);
@@ -875,7 +875,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       if (rangeSqr instanceof ServerLevel serverLevel) {
          double var10 = 400.0D;
          AABB ringArea = this.getBoundingBox().inflate(20.0D);
-         List players = serverLevel.getEntitiesOfClass(Player.class, ringArea, (playerx) -> playerx.isAlive() && !playerx.isSpectator() && this.isWithinStrikeBand(playerx, 22.0D) && this.horizontalDistanceToSqr(playerx) <= var10);
+         List<Player> players = serverLevel.getEntitiesOfClass(Player.class, ringArea, (playerx) -> playerx.isAlive() && !playerx.isSpectator() && this.isWithinStrikeBand(playerx, 22.0D) && this.horizontalDistanceToSqr(playerx) <= var10);
          float damage = (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5F;
 
          for(Player player : players) {
@@ -1889,8 +1889,8 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
    }
 
    private void tickLightning(@Nullable LivingEntity target) {
-      Level ambientBolts = this.level();
-      if (ambientBolts instanceof ServerLevel serverLevel) {
+      Level ambientBolts$t = this.level();
+      if (ambientBolts$t instanceof ServerLevel serverLevel) {
          if (this.stormActive && --this.lightningAmbientCooldown <= 0) {
             this.lightningAmbientCooldown = this.scaledCooldown(this.isPhaseTwo() ? 35 + this.random.nextInt(35) : 80 + this.random.nextInt(80));
             int ambientBolts = this.isPhaseTwo() ? 4 : 2;
@@ -1988,8 +1988,8 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
    }
 
    private void setKrakenStormActive(boolean active) {
-      Level holders = this.level();
-      if (holders instanceof ServerLevel serverLevel) {
+      Level holders$t = this.level();
+      if (holders$t instanceof ServerLevel serverLevel) {
          if (active) {
             this.stormActive = true;
             ((Set)STORM_HOLDERS.computeIfAbsent(serverLevel, (level) -> new HashSet())).add(this.getUUID());
@@ -2022,7 +2022,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
             ServerLevel serverLevel = (ServerLevel)bossBarRange;
             double var9 = this.getBossBarRange();
             AABB bossBarArea = this.getBoundingBox().inflate(var9, 192.0D, var9);
-            ArrayList nearbyPlayers = new ArrayList();
+            ArrayList<ServerPlayer> nearbyPlayers = new ArrayList<>();
 
             for(ServerPlayer player : serverLevel.players()) {
                boolean inRange = bossBarArea.intersects(player.getBoundingBox()) && this.isWithinBossBarRange(player);

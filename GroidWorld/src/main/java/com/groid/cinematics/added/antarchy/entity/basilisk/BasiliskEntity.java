@@ -40,7 +40,6 @@ import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.control.MoveControl.Operation;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -136,7 +135,7 @@ public class BasiliskEntity extends Monster implements GeoEntity {
       this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
       this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
       this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
-      this.targetSelector.addGoal(2, new BasiliskEntity.PersistentNearestAttackableTargetGoal(Player.class, 5, (entity) -> {
+      this.targetSelector.addGoal(2, new BasiliskEntity.PersistentNearestAttackableTargetGoal<>(Player.class, 5, (entity) -> {
          if (entity instanceof Player player) {
             if (this.canTargetPlayer(player)) {
                return true;
@@ -145,7 +144,7 @@ public class BasiliskEntity extends Monster implements GeoEntity {
 
          return false;
       }));
-      this.targetSelector.addGoal(3, new BasiliskEntity.PersistentNearestAttackableTargetGoal(LivingEntity.class, 20, (entity) -> entity != this && entity.getType().is(AntarchyTags.Entities.BASILISK_PREY)));
+      this.targetSelector.addGoal(3, new BasiliskEntity.PersistentNearestAttackableTargetGoal<>(LivingEntity.class, 20, (entity) -> entity != this && entity.getType().is(AntarchyTags.Entities.BASILISK_PREY)));
    }
 
    public boolean doHurtTarget(Entity target) {
@@ -179,9 +178,9 @@ public class BasiliskEntity extends Monster implements GeoEntity {
    private void tickAoeDamage() {
       if (this.attackDamagePending) {
          if (this.attackAnimTicks <= AntarchySettings.basiliskAttackDamageTick()) {
-            Level attackYaw = this.level();
-            if (attackYaw instanceof ServerLevel) {
-               ServerLevel serverLevel = (ServerLevel)attackYaw;
+            Level attackYaw$t = this.level();
+            if (attackYaw$t instanceof ServerLevel) {
+               ServerLevel serverLevel = (ServerLevel)attackYaw$t;
                this.attackDamagePending = false;
                float attackYaw = Float.isNaN(this.committedAttackYaw) ? this.yBodyRot : this.committedAttackYaw;
                Vec3 forward = Vec3.directionFromRotation(0.0F, attackYaw);
@@ -663,15 +662,15 @@ public class BasiliskEntity extends Monster implements GeoEntity {
       }
 
       public void halt() {
-         this.operation = Operation.WAIT;
+         this.operation = MoveControl.Operation.WAIT;
       }
 
       public void tick() {
          if (((BasiliskEntity)this.mob).isBusyWithAction()) {
             this.mob.setZza(0.0F);
          } else {
-            if (this.operation == Operation.MOVE_TO) {
-               this.operation = Operation.WAIT;
+            if (this.operation == MoveControl.Operation.MOVE_TO) {
+               this.operation = MoveControl.Operation.WAIT;
                double dx = this.wantedX - this.mob.getX();
                double dz = this.wantedZ - this.mob.getZ();
                double dy = this.wantedY - this.mob.getY();

@@ -325,8 +325,8 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
       }
 
       --this.glimmerPulseTicks;
-      Level progress = this.level();
-      if (progress instanceof ServerLevel serverLevel) {
+      Level progress$t = this.level();
+      if (progress$t instanceof ServerLevel serverLevel) {
          if (this.glimmerPulseTicks > 0 && this.glimmerPulseTicks <= 15 && this.glimmerPulseTicks % 5 == 0) {
             double progress = 1.0D - (double)this.glimmerPulseTicks / 15.0D;
             GlimmerEchoes.ring(serverLevel, this.position(), 1.5D + 6.0D * progress, 32);
@@ -375,7 +375,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
          }
       });
       this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
    }
 
    public boolean fireImmune() {
@@ -647,9 +647,9 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
    }
 
    private boolean doStingAttack(LivingEntity target) {
-      Level weaknessDuration = this.level();
+      Level weaknessDuration$t = this.level();
       boolean hurt;
-      if (weaknessDuration instanceof ServerLevel serverLevel) {
+      if (weaknessDuration$t instanceof ServerLevel serverLevel) {
          hurt = target.hurt(AntarchyDamageSources.emperorScorpionSting(serverLevel, this), (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE));
       } else {
          hurt = target.hurt(this.damageSources().mobAttack(this), (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE));
@@ -767,7 +767,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
    }
 
    private void fireVenom(ServerLevel serverLevel, Vec3 origin, Vec3 aimPoint) {
-      EntityType<SpitBugProjectileEntity> projectileType = (EntityType)BuiltInRegistries.ENTITY_TYPE.getOptional(AntarchyPort.id("spit_bug_projectile")).orElse((Object)null);
+      EntityType<SpitBugProjectileEntity> projectileType = (EntityType)BuiltInRegistries.ENTITY_TYPE.getOptional(AntarchyPort.id("spit_bug_projectile")).orElse(null);
       if (projectileType != null) {
          SpitBugProjectileEntity projectile = new SpitBugProjectileEntity(projectileType, this, serverLevel);
          double flightTicks = aimPoint.distanceTo(origin) / (double)1.4F;
@@ -852,9 +852,9 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
                   }
                   break;
                case ACTIVE:
-                  GravityDirection direction = GravityApi.getGravityDirection(this);
-                  Vec3 motion = GravityRotationUtil.vecWorldToPlayer(this.getDeltaMovement(), direction);
-                  this.setDeltaMovement(GravityRotationUtil.vecPlayerToWorld(0.0D, motion.y, 0.0D, direction));
+                  GravityDirection direction$t = GravityApi.getGravityDirection(this);
+                  Vec3 motion$t = GravityRotationUtil.vecWorldToPlayer(this.getDeltaMovement(), direction$t);
+                  this.setDeltaMovement(GravityRotationUtil.vecPlayerToWorld(0.0D, motion$t.y, 0.0D, direction$t));
                   if (--this.hardenDurationTicks <= 0) {
                      this.beginHardeningEnd();
                      return;
@@ -886,9 +886,9 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
 
    private void tickHardenEndBurst() {
       if (this.phaseTwo) {
-         Level damage = this.level();
-         if (damage instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)damage;
+         Level damage$t = this.level();
+         if (damage$t instanceof ServerLevel) {
+            ServerLevel serverLevel = (ServerLevel)damage$t;
             if (this.hardenStateTicks > 1 && this.hardenStateTicks % 5 == 0) {
                double progress = 1.0D - (double)this.hardenStateTicks / 20.0D;
                this.sendRing(serverLevel, ParticleTypes.CRIT, 1.5D + 5.5D * progress);
@@ -956,8 +956,8 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
    }
 
    private boolean summonScorpionMinion() {
-      Level scorpion = this.level();
-      if (scorpion instanceof ServerLevel serverLevel) {
+      Level scorpion$t = this.level();
+      if (scorpion$t instanceof ServerLevel serverLevel) {
          ScorpionEntity scorpion = (ScorpionEntity)((EntityType)AntarchyObjects.SCORPION.get()).create(serverLevel);
          if (scorpion == null) {
             return false;

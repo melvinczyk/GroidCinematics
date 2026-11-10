@@ -4,7 +4,6 @@ import com.groid.cinematics.added.antarchy.config.AntarchySettings;
 import com.groid.cinematics.added.antarchy.AntarchyObjects;
 import com.groid.cinematics.added.antarchy.glimmerecho.GlimmerEcho;
 import com.groid.cinematics.added.antarchy.glimmerecho.GlimmerEchoes;
-import com.groid.cinematics.added.antarchy.item.RoyalGuardianSwordAbilities;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -123,20 +122,8 @@ public class RoyalIceSpikeEntity extends Entity implements GeoEntity, GlimmerEch
                var10000 = (float)AntarchySettings.kingIceSpikeDamage();
             }
 
-            label43: {
-               float damage = var10000;
-               if (owner instanceof Player) {
-                  Player player = (Player)owner;
-                  if (this.customImpactDamage >= 0.0F) {
-                     var10 = RoyalGuardianSwordAbilities.applySecondaryDamage(player, living, damage);
-                     break label43;
-                  }
-               }
-
-               var10 = living.hurt(source, damage);
-            }
-
-            boolean hit = var10;
+            float damage = var10000;
+            boolean hit = living.hurt(source, damage);   // GROID: a player-owned spike (the Royal Guardian sword, not ported) took another path
             if (hit) {
                living.setTicksFrozen(Math.min(living.getTicksRequiredToFreeze() + 60, living.getTicksFrozen() + this.customFreezeTicks));
                if (this.customSlowTicks > 0) {
@@ -161,7 +148,7 @@ public class RoyalIceSpikeEntity extends Entity implements GeoEntity, GlimmerEch
             return royalBoss.canDamageWithRoyalAttack(target);
          } else if (owner instanceof Player) {
             Player player = (Player)owner;
-            return RoyalGuardianSwordAbilities.canDamageTarget(player, target, false);
+            return true;   // GROID: the Royal Guardian sword is not ported
          } else {
             return true;
          }

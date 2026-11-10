@@ -1,4 +1,4 @@
-package com.craisinlord.antarchy.compat.geckolib;
+package com.groid.cinematics.added.antarchy.compat;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
