@@ -68,6 +68,7 @@ public class GrumpzillaEntity extends KotmBeast {
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
         moves.put("smash", this::smash);
+        moves.put("sculk_bells", () -> { LivingEntity t = getTarget(); if (t != null) sowBells(t); });
         moves.put("crush", this::crush);
         moves.put("shove", this::shove);
         moves.put("roar", this::roar);
@@ -92,6 +93,7 @@ public class GrumpzillaEntity extends KotmBeast {
         a.add(Attack.melee("tail_left", 17, 12, 50, 30, t -> tail(-1)).when(t -> bearing(t) < -65));
         a.add(Attack.ranged("tongue_lash", 7, 19, 7, 110, 36, this::tongue).when(this::ahead));
         a.add(Attack.ranged("atomic_breath", 6, 60, 6, 200, 98, this::breathAttack));
+        a.add(Attack.ranged("sculk_bells", 5, 40, 5, 360, 40, this::sowBells).when(t -> { bells.removeIf(b -> b.isRemoved()); return bells.size() < 2; }));
         a.add(Attack.ranged("blackout", 0, 48, 3, 420, 60, t -> blackout()).when(t -> blackout <= 0));
         a.add(Attack.ranged("echo_breath", 0, 64, 6, 380, 120, t -> { faceNow(t); atomic(); }).rage());
     }
@@ -252,6 +254,85 @@ public class GrumpzillaEntity extends KotmBeast {
         });
     }
 
+    private final List<com.groid.cinematics.added.kotm.fx.KotmPropEntity> bells = new java.util.ArrayList<>();
+
+    /**
+     * Sculk bells: it drives its fists into the ground (k_sow) and three bells of sculk come up round the target, one between them. Each listens
+     * for twenty seconds: whoever runs, jumps or swings within seven blocks of one sets it ringing, and a moment later it shrieks at them
+     * itself, and the Grumpzilla turns to the sound. Three blows beside a bell break it; sneaking past one is safe.
+     */
+    private void sowBells(LivingEntity t) {
+        faceNow(t);
+        play("k_sow", 36);
+        root(36);
+        sound(net.minecraft.sounds.SoundEvents.SCULK_SHRIEKER_SHRIEK, 5F, 0.5F);
+        after(13, () -> {
+            KotmFx.shake(server(), position(), 24, 0.6F, 10);
+            Vec3 c = t.position();
+            double base = Math.atan2(getZ() - c.z, getX() - c.x);
+            for (int i = 0; i < 3; i++) {
+                double an = base + Math.PI * 2 * i / 3 + (random.nextDouble() - 0.5) * 0.5, r = i == 0 ? 5 : 8;
+                double x = c.x + Math.cos(an) * r, z = c.z + Math.sin(an) * r;
+                bell(new Vec3(x, KotmFx.groundY(level(), x, c.y + 2, z), z), i * 4);
+            }
+        });
+    }
+
+    private void bell(Vec3 at, int delay) {
+        after(delay, () -> {
+            server().sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y + 0.5, at.z, 20, 0.8, 0.4, 0.8, 0.05);
+            level().playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.SCULK_CATALYST_BLOOM, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.6F);
+            int[] st = {3, 0, 0};          // blows left, ringing (ticks to the shriek), rest
+            LivingEntity[] heard = {null};
+            var b = KotmFx.prop(this, "sculk_bell", at, 2.4F, 400).anim("listen").fixedFacing(random.nextFloat() * 360, 0);
+            b.tick(p -> {
+                if (p.tickCount % 10 == 0) server().sendParticles(ParticleTypes.SCULK_CHARGE_POP, p.getX(), p.getY() + 0.3, p.getZ(), 4, 1.2, 0.1, 1.2, 0.01);
+                for (LivingEntity v : KotmFx.around(level(), this, p.position(), 2.6)) {
+                    if (!(v.swinging && v.swingTime == 1)) continue;
+                    level().playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.SCULK_SENSOR_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.8F);
+                    if (--st[0] <= 0) {
+                        server().sendParticles(ParticleTypes.SCULK_SOUL, p.getX(), p.getY() + 1, p.getZ(), 30, 0.5, 0.8, 0.5, 0.1);
+                        bells.remove(p);
+                        p.discard();
+                        return;
+                    }
+                    st[1] = 0;
+                    p.anim("listen");
+                }
+                if (st[2] > 0) st[2]--;
+                if (st[1] > 0) {
+                    if (--st[1] == 0 && heard[0] != null) shriek(p, heard[0]);
+                    return;
+                }
+                if (st[2] > 0) return;
+                for (LivingEntity v : KotmFx.around(level(), this, p.position(), 7)) {
+                    if (v.isShiftKeyDown() || !(v.isSprinting() || (!v.onGround() && v.getDeltaMovement().y > 0.1) || (v.swinging && v.swingTime == 1))) continue;
+                    heard[0] = v;
+                    st[1] = 14;
+                    st[2] = 50;
+                    p.anim("ring");
+                    level().playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.SCULK_SHRIEKER_SHRIEK, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 1.2F);
+                    if (!isActing()) lookAt(v, 180, 90);
+                    break;
+                }
+            }).end(p -> { bells.remove(p); server().sendParticles(ParticleTypes.SCULK_SOUL, p.getX(), p.getY() + 1, p.getZ(), 12, 0.4, 0.6, 0.4, 0.05); p.discard(); });
+            bells.add(b);
+        });
+    }
+
+    /** A bell's shriek: a line of sonic rings from its mouth to where the sound was, harming whoever is on it. */
+    private void shriek(com.groid.cinematics.added.kotm.fx.KotmPropEntity p, LivingEntity v) {
+        p.anim("listen");
+        Vec3 from = p.position().add(0, 2.4, 0), to = v.getBoundingBox().getCenter(), d = to.subtract(from);
+        int n = Math.max(1, (int) Math.ceil(d.length() / 1.2));
+        for (int i = 1; i <= n; i++) {
+            Vec3 at = from.add(d.scale(i / (double) n));
+            server().sendParticles(ParticleTypes.SONIC_BOOM, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+        }
+        level().playSound(null, from.x, from.y, from.z, net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 1.3F);
+        for (LivingEntity e : KotmFx.around(level(), this, to, 1.8)) if (KotmFx.hit(this, e, dmg(16), true)) KotmFx.fling(e, from, 1.0, 0.4);
+    }
+
     @Override
     public boolean hurt(DamageSource s, float amount) {
         boolean r = super.hurt(s, staggered > 0 ? amount * 1.5F : amount);
@@ -391,7 +472,9 @@ public class GrumpzillaEntity extends KotmBeast {
             BlockPos p = base.offset(random.nextInt(17) - 8, random.nextInt(3) - 1, random.nextInt(17) - 8);
             BlockState state = s.getBlockState(p);
             if (hardened(state) || !state.getFluidState().isEmpty() || state.is(Blocks.SCULK) || state.is(Blocks.SCULK_CATALYST)) continue;
-            s.setBlock(p, random.nextInt(100) < 70 ? Blocks.SCULK.defaultBlockState() : Blocks.SCULK_CATALYST.defaultBlockState(), 3);
+            // GROID: catalysts kept rare (2 in 100): each one runs vanilla sculk spreading on every death near it, and at the original's 30 in 100 a
+            // fought-over field stalled the server for seconds at a time (seen in the kotmall films, 2026-11-10)
+            s.setBlock(p, random.nextInt(100) < 98 ? Blocks.SCULK.defaultBlockState() : Blocks.SCULK_CATALYST.defaultBlockState(), 3);
             double px = p.getX() + 0.5D + (random.nextDouble() - 0.5D), py = p.getY() + 0.5D + (random.nextDouble() - 0.5D), pz = p.getZ() + 0.5D + (random.nextDouble() - 0.5D);
             s.sendParticles(ParticleTypes.SCULK_SOUL, px, py, pz, 4, 0.2D, 0.2D, 0.2D, 0.02D);
             s.sendParticles(ParticleTypes.SOUL, px, py, pz, 3, 0.15D, 0.15D, 0.15D, 0.03D);
@@ -494,7 +577,7 @@ public class GrumpzillaEntity extends KotmBeast {
                 BlockPos p = here.offset(random.nextInt(9) - 4, random.nextInt(5) - 2, random.nextInt(9) - 4);
                 if (hardened(s.getBlockState(p))) continue;
                 int pick = random.nextInt(100);
-                s.setBlock(p, (pick < 50 ? Blocks.SCULK : pick < 75 ? Blocks.SCULK_VEIN : pick < 90 ? Blocks.SCULK_SENSOR : Blocks.SCULK_CATALYST).defaultBlockState(), 3);
+                s.setBlock(p, (pick < 55 ? Blocks.SCULK : pick < 88 ? Blocks.SCULK_VEIN : pick < 98 ? Blocks.SCULK_SENSOR : Blocks.SCULK_CATALYST).defaultBlockState(), 3);
             }
         }
     }

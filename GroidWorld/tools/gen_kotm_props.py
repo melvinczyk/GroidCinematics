@@ -516,7 +516,440 @@ def nostarion_parts():
           {'hold': {'loop': True, 'animation_length': 0.6, 'bones': hold}, 'rise': {'loop': 'hold_on_last_frame', 'animation_length': 0.35, 'bones': rise}})
 
 
+def nectra_parts():
+    """The bee queen's props.
+    `nectra_stinger`: her own stinger (her texture) with a barbed root, point toward -z: planted, it stands point down and `seep` shivers it.
+    `bee_drone`: one of her drones: a banded body, a dark head, two pale wings (`buzz` beats them), a sting; nose toward -z.
+    `honey_cell`: a cell of comb big enough to hold a man: six wax walls round an amber fill; `set` shudders as what is inside it strikes."""
+    g, skin, glow = _beast('sharp', 'nectra', 'nectra')
+    t = Tex(64, 64)
+    hide = _mean(skin, (348, 413, 382, 430))
+    sting = t.lift([-2, -2, -9], [4, 4, 13], [0, 0], skin, [348, 413], glow)
+    root = [t.cube([-3, -3, 4], [6, 6, 3], [0, 20], metal(hide, 81, rivets=False)), t.cube([-4, -1, 5], [8, 2, 2], [0, 30], metal(tuple(int(c * 0.7) for c in hide), 82, rivets=False))]
+    write('nectra_stinger', geo('nectra_stinger', 64, 64, [{'name': 'stinger', 'pivot': [0, 0, 0], 'cubes': [sting] + root}]), t,
+          {'seep': {'loop': True, 'animation_length': 0.4, 'bones': {'stinger': {'rotation': {'0.0': [0, 0, -3], '0.2': [0, 0, 3], '0.4': [0, 0, -3]}}}}})
+
+    YEL, BLK, WING = (246, 196, 40), (40, 30, 24), (236, 240, 250)
+
+    def band(f, x, y, w, h):
+        long = y if f in ('up', 'down') else x if f in ('east', 'west') else 0
+        return shade(BLK if (long // 2) % 2 else YEL, FACE_LIGHT[f])
+    wing = lambda f, x, y, w, h: WING + (255,) if (x + y) % 2 == 0 or x in (0, w - 1) else (0, 0, 0, 0)
+    eye = lambda f, x, y, w, h: (255, 60, 40, 255) if f == 'north' and x in (0, w - 1) and y == 1 else shade(BLK, FACE_LIGHT[f])
+    t = Tex(32, 32)
+    body = [t.cube([-2, -2, -2], [4, 4, 7], [0, 0], band), t.cube([-1.5, -1.5, -4], [3, 3, 2], [0, 12], eye), t.cube([-0.5, -0.5, 5], [1, 1, 2], [12, 12], metal(BLK, 83, rivets=False))]
+    wl = t.cube([2, 2, -1], [5, 0, 4], [0, 18], wing)
+    wr = t.cube([-7, 2, -1], [5, 0, 4], [0, 24], wing)
+    beat = lambda s: {'0.0': [0, 0, s * 30], '0.05': [0, 0, -s * 30], '0.1': [0, 0, s * 30]}
+    write('bee_drone', geo('bee_drone', 32, 32, [{'name': 'drone', 'pivot': [0, 0, 0], 'cubes': body}, {'name': 'wl', 'parent': 'drone', 'pivot': [2, 2, 0], 'cubes': [wl]},
+                                                 {'name': 'wr', 'parent': 'drone', 'pivot': [-2, 2, 0], 'cubes': [wr]}]), t,
+          {'buzz': {'loop': True, 'animation_length': 0.1, 'bones': {'wl': {'rotation': beat(1)}, 'wr': {'rotation': beat(-1)}}}})
+
+    WAX, AMB = (214, 150, 40), (250, 190, 60)
+
+    def wax(f, x, y, w, h):
+        edge = x in (0, w - 1) or y in (0, h - 1)
+        hexy = ((x + (y // 3) * 2) % 4 == 0) or y % 3 == 0
+        return shade(WAX if edge or hexy else AMB, FACE_LIGHT[f])
+    amber = lambda f, x, y, w, h: (255, 200, 80, 255) if not (x in (0, w - 1) or y in (0, h - 1)) and not (((x + (y // 3) * 2) % 4 == 0) or y % 3 == 0) else None
+    t = Tex(128, 64)
+    walls = [{'name': 'cell', 'pivot': [0, 0, 0]}]
+    for i in range(3):
+        c = t.cube([-5, 0, -9], [10, 22, 18], [0, 0], wax, glow=amber)
+        walls.append({'name': 'w%d' % i, 'parent': 'cell', 'pivot': [0, 0, 0], 'rotation': [0, i * 60, 0], 'cubes': [c]})
+    write('honey_cell', geo('honey_cell', 128, 64, walls), t,
+          {'set': {'loop': True, 'animation_length': 0.5, 'bones': {'cell': {'scale': {'0.0': [1, 1, 1], '0.1': [1.04, 0.97, 1.04], '0.25': [1, 1, 1], '0.5': [1, 1, 1]}}}}})
+
+
+def hexer_parts():
+    """`hex_sigil`: the hexer's sigil: a thin disc lying on the ground, a ring of marks round a six-pointed figure, lit from within; `turn` turns
+    it slowly and beats it."""
+    VIO, CY = (190, 110, 255), (120, 240, 255)
+
+    def glyph(f, x, y, w, h):
+        if f != 'up':
+            return (0, 0, 0, 0)
+        cx, cy = x - (w - 1) / 2, y - (h - 1) / 2
+        r = math.hypot(cx, cy)
+        an = math.degrees(math.atan2(cy, cx)) % 360
+        if 13.2 <= r <= 15.2:
+            return CY + (255,)
+        if 10.5 <= r <= 12 and int(an / 15) % 2 == 0:
+            return VIO + (255,)
+        for k in range(6):                                  # the six-pointed figure: two triangles' edges
+            a0, a1 = math.radians(k * 60 + 30), math.radians(k * 60 + 150)
+            x0, y0, x1, y1 = 9.5 * math.cos(a0), 9.5 * math.sin(a0), 9.5 * math.cos(a1), 9.5 * math.sin(a1)
+            den = math.hypot(x1 - x0, y1 - y0)
+            if abs((x1 - x0) * (y0 - cy) - (x0 - cx) * (y1 - y0)) / den < 0.6:
+                return VIO + (255,)
+        if r < 2:
+            return CY + (255,)
+        return (0, 0, 0, 0)
+    t = Tex(128, 64)
+    plate = t.cube([-16, 0, -16], [32, 0, 32], [0, 0], glyph, glow=lambda f, x, y, w, h: glyph(f, x, y, w, h) if glyph(f, x, y, w, h)[3] else None)
+    write('hex_sigil', geo('hex_sigil', 128, 64, [{'name': 'sigil', 'pivot': [0, 0, 0], 'cubes': [plate]}]), t,
+          {'turn': {'loop': True, 'animation_length': 4.0, 'bones': {'sigil': {'rotation': {'0.0': [0, 0, 0], '4.0': [0, 360, 0]},
+                    'scale': {'0.0': [1, 1, 1], '0.5': [1.08, 1, 1.08], '1.0': [1, 1, 1], '2.0': [1, 1, 1], '2.5': [1.08, 1, 1.08], '3.0': [1, 1, 1], '4.0': [1, 1, 1]}}}}})
+
+
+def lucimus_parts():
+    """`star_node`: a fallen star of the Lucimus: a white-gold core with four long points and four short, hanging over the ground; `shine` turns it
+    and beats it, `fall` spins it fast as it comes down."""
+    GOLD2, WHITE = (255, 214, 90), (255, 250, 225)
+    core_p = lambda f, x, y, w, h: WHITE + (255,) if 0 < x < w - 1 and 0 < y < h - 1 else GOLD2 + (255,)
+    ray_p = lambda f, x, y, w, h: (WHITE if (x + y) % 3 == 0 else GOLD2) + (255,)
+    t = Tex(64, 64)
+    cubes = [t.cube([-3, -3, -3], [6, 6, 6], [0, 0], core_p, glow=core_p),
+             t.cube([-1, 3, -1], [2, 9, 2], [0, 14], ray_p, glow=ray_p), t.cube([-1, -12, -1], [2, 9, 2], [10, 14], ray_p, glow=ray_p),
+             t.cube([3, -1, -1], [9, 2, 2], [0, 28], ray_p, glow=ray_p), t.cube([-12, -1, -1], [9, 2, 2], [0, 34], ray_p, glow=ray_p),
+             t.cube([-1, -1, 3], [2, 2, 6], [0, 40], ray_p, glow=ray_p), t.cube([-1, -1, -9], [2, 2, 6], [18, 40], ray_p, glow=ray_p)]
+    beat = {'0.0': [1, 1, 1], '0.5': [1.25, 1.25, 1.25], '1.0': [1, 1, 1]}
+    write('star_node', geo('star_node', 64, 64, [{'name': 'star', 'pivot': [0, 0, 0], 'cubes': cubes}]), t,
+          {'shine': {'loop': True, 'animation_length': 4.0, 'bones': {'star': {'rotation': {'0.0': [0, 0, 0], '4.0': [0, 360, 0]}, 'scale': {'0.0': [1, 1, 1], '2.0': [1.25, 1.25, 1.25], '4.0': [1, 1, 1]}}}},
+           'fall': {'loop': True, 'animation_length': 0.5, 'bones': {'star': {'rotation': {'0.0': [0, 0, 0], '0.5': [360, 360, 0]}}}}})
+
+
+# ---- round two (2026-11-10): one new signature move per beast, each with its own prop -------------------------------------------------------------
+
+class Pack(Tex):
+    """A Tex that lays its cubes out itself (shelf packing), so a prop with many cubes needs no hand-placed UVs. `rot`/`pivot` turn a cube."""
+
+    def __init__(self, w, h):
+        super().__init__(w, h)
+        self.cx, self.cy, self.row = 0, 0, 0
+
+    def put(self, origin, size, paint, glow=None, rot=None, pivot=None, inflate=0.0):
+        w, h, d = (int(math.ceil(v)) for v in size)
+        fw, fh = 2 * (w + d), d + h
+        if self.cx + fw > self.w:
+            self.cx, self.cy, self.row = 0, self.cy + self.row, 0
+        if self.cy + fh > self.h:
+            raise ValueError('texture full')
+        uv = [self.cx, self.cy]
+        self.cx += fw
+        self.row = max(self.row, fh)
+        c = self.cube(origin, [w, h, d], uv, paint, inflate=inflate, glow=glow)
+        c['size'] = [v if not float(v).is_integer() else int(v) for v in size]      # painted on the whole pixels, drawn at the true size
+        if rot:
+            c['rotation'] = list(rot)
+            c['pivot'] = list(pivot if pivot else [origin[0] + size[0] / 2, origin[1], origin[2] + size[2] / 2])
+        return c
+
+
+def mottle(cols, seed, edge=0.8, scale=1):
+    """A face-lit mottle over a few colours (the noise picks among them), its rim darkened."""
+    rnd = random.Random(seed)
+    n = [[rnd.random() for _ in range(64)] for _ in range(64)]
+
+    def paint(f, x, y, w, h):
+        v = n[(y // scale) % 64][(x // scale) % 64]
+        c = cols[min(len(cols) - 1, int(v * len(cols)))]
+        k = FACE_LIGHT[f] * (0.92 + 0.16 * n[(x * 7) % 64][(y * 3) % 64])
+        if x == 0 or y == 0 or x == w - 1 or y == h - 1:
+            k *= edge
+        return shade(c, k)
+    return paint
+
+
+def solid(c):
+    return lambda f, x, y, w, h: tuple(c[:3]) + (255,)
+
+
+def bone(name, cubes, parent=None, pivot=(0, 0, 0)):
+    b = {'name': name, 'pivot': list(pivot), 'cubes': cubes}
+    if parent:
+        b['parent'] = parent
+    return b
+
+
+def keys(fn, length, step=0.05):
+    return {('%.2f' % (i * step)): [round(v, 3) for v in fn(i * step)] for i in range(int(round(length / step)) + 1)}
+
+
+def grug_flare():
+    """`grug_flare`: the Grugantuar's spotter flare: an orange and white striped canopy with four cords down to a steel canister whose red head burns.
+    `drift` sways it under its canopy; the burning head flickers."""
+    t = Pack(128, 128)
+    OR, WH = (236, 112, 28), (236, 232, 222)
+    stripe = lambda f, x, y, w, h: shade(OR if (x // 3) % 2 == 0 else WH, FACE_LIGHT[f] * (0.82 if y == h - 1 or x in (0, w - 1) else 1))
+    canopy = [t.put([-9, 22, -9], [18, 2, 18], stripe), t.put([-7, 24, -7], [14, 2, 14], stripe), t.put([-4, 26, -4], [8, 1, 8], stripe)]
+    cord = solid((70, 64, 58))
+    cords = [t.put([sx * 7.5 - 0.5, 9, sz * 7.5 - 0.5], [1, 14, 1], cord, rot=[sz * -24, 0, sx * 24], pivot=[sx * 7.5, 22, sz * 7.5])
+             for sx in (-1, 1) for sz in (-1, 1)]
+    can = t.put([-2, 0, -2], [4, 9, 4], metal(STEEL, 41, rivets=False, bands=[(0, 1, DARK)]))
+    fire = lambda f, x, y, w, h: (255, 60 + (x * 37 + y * 11) % 90, 30, 255)
+    head = t.put([-2.5, -3, -2.5], [5, 3, 5], fire, glow=fire)
+    sway = lambda s: [6 * math.sin(s * math.pi), 0, 8 * math.sin(s * math.pi * 0.7 + 1)]
+    flick = lambda s: [1 + 0.25 * math.sin(s * 40) + 0.15 * math.sin(s * 23), 1 + 0.3 * abs(math.sin(s * 31)), 1 + 0.25 * math.sin(s * 37)]
+    write('grug_flare', geo('grug_flare', 128, 128, [bone('flare', canopy + cords + [can], pivot=(0, 24, 0)), bone('burn', [head], 'flare', (0, -1, 0))]), t,
+          {'drift': {'loop': True, 'animation_length': 4.0, 'bones': {'flare': {'rotation': keys(sway, 4.0, 0.1)}, 'burn': {'scale': keys(flick, 4.0)}}}})
+
+
+def sculk_bell():
+    """`sculk_bell`: the Grumpzilla's listener: a mound of sculk with soul-lit pores, a bone stalk ringed with ribs, and a bell mouth open to the sky
+    with a cyan throat. `listen` turns it slowly, mouth hunting; `ring` shakes it and swells the mouth."""
+    t = Pack(128, 128)
+    SC, SC2, TEAL, BONE = (16, 38, 48), (8, 22, 30), (40, 220, 220), (214, 206, 176)
+    pores = lambda f, x, y, w, h: TEAL + (255,) if (x * 5 + y * 3) % 11 == 0 and f == 'up' else None
+    mound = [t.put([-7, 0, -7], [14, 3, 14], mottle([SC, SC2, SC, (20, 60, 70)], 51), glow=pores),
+             t.put([-5, 3, -5], [10, 2, 10], mottle([SC, SC2, (20, 60, 70)], 52), glow=pores)]
+    stalk = [t.put([-1.5, 5, -1.5], [3, 12, 3], mottle([BONE, (190, 180, 150), BONE], 53))]
+    ribs = [t.put([-2.5, 7 + 3 * i, -2.5], [5, 1, 5], mottle([SC, SC2], 54 + i)) for i in range(3)]
+    throat = lambda f, x, y, w, h: (TEAL + (255,)) if f == 'up' and 0 < x < w - 1 and 0 < y < h - 1 else shade(SC2, FACE_LIGHT[f])
+    bellm = [t.put([-4, 17, -4], [8, 5, 8], throat, glow=lambda f, x, y, w, h: TEAL + (255,) if f == 'up' and 0 < x < w - 1 and 0 < y < h - 1 else None),
+             t.put([-5, 21, -5], [10, 1, 10], lambda f, x, y, w, h: (0, 0, 0, 0) if f in ('up', 'down') and 0 < x < w - 1 and 0 < y < h - 1 else shade(SC, FACE_LIGHT[f]))]
+    tend = [t.put([sx * 4, 3, -0.5], [1, 9, 1], solid(TEAL), glow=solid(TEAL), rot=[0, 0, sx * -28], pivot=[sx * 4.5, 3, 0]) for sx in (-1, 1)]
+    write('sculk_bell', geo('sculk_bell', 128, 128, [bone('base', mound + stalk + ribs + tend), bone('bell', bellm, 'base', (0, 17, 0))]), t,
+          {'listen': {'loop': True, 'animation_length': 6.0, 'bones': {'bell': {'rotation': keys(lambda s: [8 * math.sin(s * 1.05), 60 * math.sin(s * 0.52), 8 * math.cos(s * 1.05)], 6.0, 0.1)}}},
+           'ring': {'loop': True, 'animation_length': 0.75, 'bones': {'bell': {'rotation': keys(lambda s: [14 * math.sin(s * 50) * (1 - s / 0.75), 0, 14 * math.cos(s * 47) * (1 - s / 0.75)], 0.75),
+                                                                                 'scale': keys(lambda s: [1 + 0.4 * math.sin(s / 0.75 * math.pi)] * 3, 0.75)}}}})
+
+
+def vissiyah_pyre():
+    """`vissiyah_pyre`: what the Vissiyah spits down to drop her prey into: a crust of cooling lava cracked with glowing seams, and six obsidian stakes
+    leaning out round it, their tips red hot. `rise` drives the stakes up out of the crust; `burn` beats the seams."""
+    t = Pack(256, 128)
+    CRUST, CRUST2, LAVA, OBS, OBS2 = (52, 30, 24), (34, 20, 18), (255, 120, 20), (26, 16, 40), (52, 30, 74)
+    seams = lambda f, x, y, w, h: (255, 150 + (x * 13) % 80, 30, 255) if (abs((x - y) % 9) < 1 or abs((x + y) % 13) < 1) else None
+    crust_p = lambda f, x, y, w, h: seams(f, x, y, w, h) or shade(CRUST if (x * 3 + y * 7) % 5 else CRUST2, FACE_LIGHT[f])
+    base = [t.put([-14, 0, -14], [28, 1, 28], crust_p, glow=seams), t.put([-9, 1, -9], [18, 1, 18], crust_p, glow=seams)]
+    stakes = []
+    for i in range(6):
+        an = math.pi * 2 * i / 6
+        x, z = math.cos(an) * 11, math.sin(an) * 11
+        tip = lambda f, x_, y, w, h: (255, 80 + 20 * y, 20, 255) if y < 3 or f == 'up' else None
+        stakes.append(t.put([x - 1.5, 0, z - 1.5], [3, 16, 3], lambda f, x_, y, w, h, tip=tip: tip(f, x_, y, w, h) or shade(OBS if (x_ + y) % 4 else OBS2, FACE_LIGHT[f]),
+                            glow=tip, rot=[math.sin(an) * 18, 0, -math.cos(an) * 18], pivot=[x, 0, z]))
+        stakes.append(t.put([x - 1, 0, z - 1], [2, 6, 2], solid(OBS2), rot=[math.sin(an + 0.5) * 30, 0, -math.cos(an + 0.5) * 30], pivot=[x, 0, z]))
+    rise = lambda s: [1, max(0.02, min(1.0, s / 0.5) * (1 + 0.2 * math.sin(min(1.0, s / 0.5) * math.pi))), 1]
+    write('vissiyah_pyre', geo('vissiyah_pyre', 256, 128, [bone('crust', base), bone('stakes', stakes, 'crust')]), t,
+          {'rise': {'loop': 'hold_on_last_frame', 'animation_length': 0.8, 'bones': {'stakes': {'scale': keys(rise, 0.8)}}},
+           'burn': {'loop': True, 'animation_length': 1.0, 'bones': {'crust': {'scale': keys(lambda s: [1, 1 + 0.6 * math.sin(s * math.pi * 2) ** 2, 1], 1.0)}}}})
+
+
+def oxuwar_claw():
+    """`oxuwar_claw`: the Jet Oxuwar's grapple: a copper palm with a dark cable socket behind and three jointed talons, nose toward -z. `open` spreads
+    the talons for flight; `shut` closes them on what they caught."""
+    t = Pack(128, 64)
+    CU, CU2, VERD = (196, 112, 70), (150, 80, 48), (80, 170, 140)
+    cu = metal(CU, 61, bands=[(0, 1, CU2)])
+    palm = [t.put([-3, -3, -2], [6, 6, 5], cu), t.put([-1, -1, 3], [2, 2, 5], solid((40, 36, 34))),
+            t.put([-2, -2, -3], [4, 4, 1], lambda f, x, y, w, h: (120, 255, 230, 255), glow=lambda f, x, y, w, h: (120, 255, 230, 255))]
+    bones_ = [bone('claw', palm)]
+    for i in range(3):
+        an = math.pi * 2 * i / 3 + math.pi / 2
+        x, y = math.cos(an) * 2.5, math.sin(an) * 2.5
+        name = 'talon_%d' % i
+        seg1 = t.put([x - 1, y - 1, -9], [2, 2, 7], metal(CU, 62 + i, rivets=False, bands=[(0, 1, VERD)]))
+        seg2 = t.put([x - 0.75, y - 0.75, -13], [1.5, 1.5, 4], solid(CU2), rot=[-math.sin(an) * -40, math.cos(an) * -40, 0], pivot=[x, y, -9])
+        bones_.append(bone(name, [seg1, seg2], 'claw', (x, y, -2)))
+    spread = lambda k: {('talon_%d' % i): {'rotation': {'0.0': [math.sin(math.pi * 2 * i / 3 + math.pi / 2) * -k, math.cos(math.pi * 2 * i / 3 + math.pi / 2) * k, 0]}} for i in range(3)}
+    write('oxuwar_claw', geo('oxuwar_claw', 128, 64, bones_), t,
+          {'open': {'loop': True, 'animation_length': 0.1, 'bones': spread(30)}, 'shut': {'loop': True, 'animation_length': 0.1, 'bones': spread(-14)}})
+
+
+def kinghog_club():
+    """`kinghog_club`: the club Kinghog tears out of the ground: a crimson stem trunk for a haft, a head of gilded blackstone bound with gold bands and
+    studded with gold spikes; nose (the head) toward -z, gripped at its origin."""
+    t = Pack(256, 128)
+    STEM, STEM2, BS, BS2, GLD = (120, 28, 42), (84, 22, 54), (42, 36, 44), (28, 24, 30), (236, 186, 40)
+    bark = lambda f, x, y, w, h: shade(STEM if (x + (y // 3)) % 3 else STEM2, FACE_LIGHT[f] * (0.85 if x in (0, w - 1) else 1))
+    haft = [t.put([-2, -2, -22], [4, 4, 26], bark), t.put([-2.5, -2.5, 0], [5, 5, 3], solid((60, 40, 30)))]
+    gilt = lambda f, x, y, w, h: shade(GLD if (x * 7 + y * 5) % 17 == 0 else (BS if (x + y) % 3 else BS2), FACE_LIGHT[f])
+    head = [t.put([-5, -5, -34], [10, 10, 12], gilt), t.put([-5.5, -5.5, -31], [11, 11, 2], metal(GLD, 71, rivets=False)),
+            t.put([-5.5, -5.5, -26], [11, 11, 2], metal(GLD, 72, rivets=False)), t.put([-4, -4, -36], [8, 8, 2], gilt)]
+    spikes = [t.put([sx * 5 - 1 + (1 if sx > 0 else -1), sy * 5 - 1 + (1 if sy > 0 else -1), -30], [2, 2, 2], metal(GLD, 73, rivets=False), inflate=0.2) for sx in (-1, 1) for sy in (-1, 1)]
+    spikes += [t.put([-1, 5, -33], [2, 3, 2], metal(GLD, 74, rivets=False)), t.put([-1, -8, -33], [2, 3, 2], metal(GLD, 75, rivets=False)),
+               t.put([5, -1, -33], [3, 2, 2], metal(GLD, 76, rivets=False)), t.put([-8, -1, -33], [3, 2, 2], metal(GLD, 77, rivets=False))]
+    write('kinghog_club', geo('kinghog_club', 256, 128, [bone('club', haft + head + spikes)]), t, {})
+
+
+def dragan_cross():
+    """`dragan_cross`: the scar the Dragan cuts where it means to fall: two long gashes crossed, black at the bottom and pink fire at the lips.
+    `mark` beats it; `cut` throws the gashes open as the cuts run out along them."""
+    t = Pack(256, 64)
+    PINK, HOT = (255, 70, 190), (255, 200, 240)
+    lip = lambda f, x, y, w, h: (HOT if (x + y) % 5 == 0 else PINK) + (255,) if f == 'up' and (y in (0, h - 1) or x in (0, w - 1)) else None
+    gash = lambda f, x, y, w, h: lip(f, x, y, w, h) or ((20, 6, 18, 255) if f == 'up' else shade((60, 20, 50), FACE_LIGHT[f]))
+    arms = [t.put([-22, 0, -2], [44, 1, 4], gash, glow=lip, rot=[0, 45, 0], pivot=[0, 0, 0]), t.put([-22, 0, -2], [44, 1, 4], gash, glow=lip, rot=[0, -45, 0], pivot=[0, 0, 0])]
+    core = [t.put([-3, 0, -3], [6, 1, 6], solid(HOT), glow=solid(HOT), rot=[0, 45, 0], pivot=[0, 0, 0])]
+    write('dragan_cross', geo('dragan_cross', 256, 64, [bone('cross', arms), bone('core', core, 'cross')]), t,
+          {'mark': {'loop': True, 'animation_length': 0.5, 'bones': {'core': {'scale': keys(lambda s: [1 + 0.8 * math.sin(s * math.pi * 2) ** 2] * 3, 0.5)},
+                                                                       'cross': {'scale': keys(lambda s: [1, 1 + 2 * math.sin(s * math.pi * 2) ** 2, 1], 0.5)}}},
+           'cut': {'loop': 'hold_on_last_frame', 'animation_length': 0.4, 'bones': {'cross': {'scale': keys(lambda s: [1 + 0.5 * s / 0.4, 4 * (1 - s / 0.4) + 1, 1 + 0.5 * s / 0.4], 0.4)}}}})
+
+
+def anglopine_maw():
+    """`anglopine_maw`: the Anglopine's pit mouth, open in the sand: a sunken rim of sand round a black throat, two crescents of bone fangs, and the
+    lure's own light hung low in the middle. `lurk` breathes; `snap` shuts the two jaws over the middle and opens them again."""
+    t = Pack(256, 128)
+    SAND, SAND2, BONE_, GUM = (219, 200, 150), (196, 176, 124), (236, 228, 200), (110, 30, 40)
+    s = mottle([SAND, SAND2, SAND, (206, 186, 136)], 81)
+    rim = [t.put([-16, 0, -16], [32, 2, 6], s), t.put([-16, 0, 10], [32, 2, 6], s), t.put([-16, 0, -10], [6, 2, 20], s), t.put([10, 0, -10], [6, 2, 20], s),
+           t.put([-10, -2, -10], [20, 1, 20], lambda f, x, y, w, h: (8, 4, 6, 255))]
+    LURE = (180, 255, 200)
+    lure = [t.put([-1.5, 1, -1.5], [3, 3, 3], solid(LURE), glow=solid(LURE)), t.put([-0.5, 4, -0.5], [1, 4, 1], solid((90, 70, 50)))]
+    jaws = []
+    for name, sz in (('jaw_a', -1), ('jaw_b', 1)):
+        gum = [t.put([-9, -1, sz * 9 - (2 if sz > 0 else 0)], [18, 3, 2], mottle([GUM, (80, 20, 30)], 82 + sz))]
+        fangs = [t.put([-8 + 2.3 * i, 1, sz * 9 - (1.5 if sz > 0 else 0.5)], [1.5, 6 - abs(i - 3), 1.5], solid(BONE_), rot=[sz * 22, 0, 0], pivot=[-7 + 2.3 * i, 1, sz * 9])
+                 for i in range(7)]
+        jaws.append(bone(name, gum + fangs, 'rim', (0, 0, sz * 9)))
+    snap = lambda sz: (lambda u: [sz * 70 * math.sin(min(1.0, u / 0.3) * math.pi / 2) * (1 if u < 0.6 else max(0.0, 1 - (u - 0.6) / 0.4)), 0, 0])
+    write('anglopine_maw', geo('anglopine_maw', 256, 128, [bone('rim', rim), bone('lure', lure, 'rim', (0, 1, 0))] + jaws), t,
+          {'lurk': {'loop': True, 'animation_length': 2.0, 'bones': {'jaw_a': {'rotation': keys(lambda u: [-6 * math.sin(u * math.pi), 0, 0], 2.0)},
+                                                                       'jaw_b': {'rotation': keys(lambda u: [6 * math.sin(u * math.pi), 0, 0], 2.0)},
+                                                                       'lure': {'position': keys(lambda u: [0, 1.5 * math.sin(u * math.pi), 0], 2.0)}}},
+           'snap': {'loop': True, 'animation_length': 1.0, 'bones': {'jaw_a': {'rotation': keys(snap(1), 1.0)}, 'jaw_b': {'rotation': keys(snap(-1), 1.0)}}}})
+
+
+def salmon_bubble():
+    """`salmon_bubble`: one column of the Titanosalmon's bubble net: five rounded bubbles of pale water, white at the rim and lit inside, rising
+    up the column and starting again at its foot (`rise`)."""
+    t = Pack(128, 128)
+    rim = (230, 250, 255)
+
+    def bub(f, x, y, w, h):
+        if x in (0, w - 1) or y in (0, h - 1):
+            return rim + (255,)
+        if x == 1 and y == 1:
+            return (255, 255, 255, 255)
+        return (120, 200, 230, 255)
+    glow = lambda f, x, y, w, h: (150, 230, 255, 255) if 1 < x < w - 2 and 1 < y < h - 2 else None
+    bones_ = [bone('column', [])]
+    for i in range(5):
+        s = 6 - (i % 3)
+        c = [t.put([-s / 2, -s / 2, -s / 2], [s, s, s], bub, glow=glow), t.put([-s / 2 + 1, -s / 2 - 1, -s / 2 + 1], [s - 2, s + 2, s - 2], bub)]
+        bones_.append(bone('b%d' % i, c, 'column', (0, 0, 0)))
+    anim = {}
+    for i in range(5):
+        ph = i / 5
+        anim['b%d' % i] = {'position': keys(lambda u, ph=ph: [2.5 * math.sin((u + ph) * 9), ((u / 2 + ph) % 1) * 40, 2.5 * math.cos((u + ph) * 7)], 2.0),
+                           'scale': keys(lambda u, ph=ph: [0.6 + 0.6 * ((u / 2 + ph) % 1)] * 3, 2.0)}
+    write('salmon_bubble', geo('salmon_bubble', 128, 128, bones_), t, {'rise': {'loop': True, 'animation_length': 2.0, 'bones': anim}})
+
+
+def bramble():
+    """`bramble`: a length of the Nostarion's hedge: woven cherry wood, thorns out of both faces, clusters of blossom on it. `grow` drives it up
+    out of the ground with an overshoot; it then stirs (`stir`)."""
+    t = Pack(256, 128)
+    WOOD, WOOD2, PINK, PINK2, THORN = (92, 52, 52), (62, 34, 38), (246, 168, 206), (226, 120, 172), (200, 180, 150)
+    weave = lambda f, x, y, w, h: shade(WOOD if ((x + y) // 2) % 2 == 0 or ((x - y) // 2) % 2 == 0 else WOOD2, FACE_LIGHT[f])
+    body = [t.put([-12, 0, -3], [24, 14, 6], weave), t.put([-10, 14, -2], [20, 4, 4], weave), t.put([-6, 18, -1.5], [12, 3, 3], weave)]
+    rnd = random.Random(91)
+    thorns, blooms = [], []
+    for i in range(14):
+        x, y, side = rnd.uniform(-11, 10), rnd.uniform(1, 16), rnd.choice((-1, 1))
+        thorns.append(t.put([x, y, side * 3 - (3 if side < 0 else 0)], [1, 1, 3], solid(THORN), rot=[0, rnd.uniform(-25, 25), 0], pivot=[x, y, side * 3]))
+    for i in range(7):
+        x, y, side = rnd.uniform(-11, 8), rnd.uniform(2, 17), rnd.choice((-1, 1))
+        blooms.append(t.put([x, y, side * 3 - (1.5 if side > 0 else 1.5)], [3, 3, 3], mottle([PINK, PINK2, (255, 220, 236)], 92 + i, edge=0.9), inflate=0.3))
+    grow = lambda u: [1, max(0.02, min(1.0, u / 0.45) * (1 + 0.18 * math.sin(min(1.0, u / 0.45) * math.pi))), 1]
+    write('bramble', geo('bramble', 256, 128, [bone('hedge', body + thorns + blooms)]), t,
+          {'grow': {'loop': 'hold_on_last_frame', 'animation_length': 0.6, 'bones': {'hedge': {'scale': keys(grow, 0.6)}}},
+           'stir': {'loop': True, 'animation_length': 3.0, 'bones': {'hedge': {'rotation': keys(lambda u: [0, 0, 1.5 * math.sin(u * math.pi * 2 / 3)], 3.0, 0.1)}}}})
+
+
+def earth_slab():
+    """`earth_slab`: the ground the Anguirus heaves up: a two-block square of turf with dirt and stones under it and roots hanging below, hinged along
+    its +z edge. `heave` throws it up on its hinge (to 105 degrees) and lets it fall back."""
+    t = Pack(256, 256)
+    GR, GR2, DIRT, DIRT2, STONE, ROOT = (96, 158, 64), (74, 128, 48), (122, 86, 58), (98, 68, 44), (128, 128, 128), (150, 116, 80)
+
+    def turf(f, x, y, w, h):
+        if f == 'up':
+            return shade(GR if (x * 31 + y * 17) % 7 else GR2, 1.1)
+        if f == 'down':
+            return shade(DIRT2, 0.7)
+        if y < 2:
+            return shade(GR2, FACE_LIGHT[f])
+        return shade(STONE if (x * 13 + y * 7) % 19 == 0 else (DIRT if (x + y * 3) % 4 else DIRT2), FACE_LIGHT[f])
+    slab = [t.put([-16, -6, -32], [32, 6, 32], turf)]
+    rnd = random.Random(101)
+    roots = [t.put([rnd.uniform(-14, 13), -6 - (L := rnd.uniform(2, 6)), rnd.uniform(-30, -2)], [1, L, 1], solid(ROOT)) for _ in range(10)]
+    heave = lambda u: [-105 * math.sin(min(1.0, u / 0.35) * math.pi / 2) if u < 0.9 else -105 * max(0.0, 1 - (u - 0.9) / 0.5) ** 2, 0, 0]
+    write('earth_slab', geo('earth_slab', 256, 256, [bone('slab', slab + roots, pivot=(0, 0, 0))]), t,
+          {'heave': {'loop': 'hold_on_last_frame', 'animation_length': 1.4, 'bones': {'slab': {'rotation': keys(heave, 1.4)}}}})
+
+
+def hive_mound():
+    """`hive_mound`: the Nectra's hive: a dome of comb in three tiers, its cells dark, its doors glowing with honey, honey running down its sides.
+    `breathe` swells it as the drones stir inside; `burst` when a drone leaves."""
+    t = Pack(256, 128)
+    WAX, WAX2, DARK_, HONEY = (226, 168, 54), (186, 124, 30), (70, 40, 16), (255, 200, 60)
+
+    def comb(f, x, y, w, h):
+        cx, cy = x % 4, (y + (x // 4) * 2) % 4
+        if f != 'down' and cx in (1, 2) and cy in (1, 2):
+            return shade(DARK_, 1.0)
+        return shade(WAX if (x + y) % 5 else WAX2, FACE_LIGHT[f])
+    drip = lambda f, x, y, w, h: HONEY + (255,) if f in ('north', 'south', 'east', 'west') and x % 5 == 2 and y < (x * 7) % 5 + 2 else None
+    tiers = [t.put([-10, 0, -10], [20, 6, 20], comb, glow=drip), t.put([-7, 6, -7], [14, 5, 14], comb, glow=drip), t.put([-4, 11, -4], [8, 3, 8], comb)]
+    door = lambda f, x, y, w, h: HONEY + (255,)
+    doors = [t.put([-2, 0, -10.5], [4, 4, 1], door, glow=door), t.put([-2, 0, 9.5], [4, 4, 1], door, glow=door), t.put([-1.5, 6, -7.5], [3, 3, 1], door, glow=door)]
+    write('hive_mound', geo('hive_mound', 256, 128, [bone('mound', tiers + doors)]), t,
+          {'breathe': {'loop': True, 'animation_length': 1.6, 'bones': {'mound': {'scale': keys(lambda u: [1 + 0.04 * math.sin(u / 1.6 * math.pi * 2), 1 + 0.07 * math.sin(u / 1.6 * math.pi * 2), 1 + 0.04 * math.sin(u / 1.6 * math.pi * 2)], 1.6)}}},
+           'burst': {'loop': True, 'animation_length': 0.4, 'bones': {'mound': {'scale': keys(lambda u: [1 + 0.15 * math.sin(u / 0.4 * math.pi), 1 - 0.1 * math.sin(u / 0.4 * math.pi), 1 + 0.15 * math.sin(u / 0.4 * math.pi)], 0.4)}}}})
+
+
+def doom_rune():
+    """`doom_rune`: the hexer's doom: three square rings of violet light, one inside the other, and an eye between them. `count` spins each ring on
+    its own axis and draws them in over three seconds; the eye opens wider as they close."""
+    t = Pack(256, 64)
+    VI, VI2, EYE = (190, 80, 255), (120, 30, 200), (255, 230, 255)
+    lit = lambda f, x, y, w, h: (VI if (x + y) % 4 else VI2) + (255,)
+    bones_ = []
+    for i, r in enumerate((14, 10, 6)):
+        cubes = [t.put([-r, -0.5, -r], [2 * r, 1, 1], lit, glow=lit), t.put([-r, -0.5, r - 1], [2 * r, 1, 1], lit, glow=lit),
+                 t.put([-r, -0.5, -r + 1], [1, 1, 2 * r - 2], lit, glow=lit), t.put([r - 1, -0.5, -r + 1], [1, 1, 2 * r - 2], lit, glow=lit)]
+        bones_.append(bone('ring%d' % i, cubes, 'rune', (0, 0, 0)))
+    eye = [t.put([-2, -2, -2], [4, 4, 4], solid(EYE), glow=solid(EYE), rot=[45, 0, 45], pivot=[0, 0, 0])]
+    bones_ = [bone('rune', [])] + bones_ + [bone('eye', eye, 'rune')]
+    close = lambda u: max(0.15, 1 - 0.85 * u / 3)
+    write('doom_rune', geo('doom_rune', 256, 64, bones_), t,
+          {'count': {'loop': 'hold_on_last_frame', 'animation_length': 3.0, 'bones': {
+              'ring0': {'rotation': keys(lambda u: [0, u * 120, 0], 3.0), 'scale': keys(lambda u: [close(u)] * 3, 3.0)},
+              'ring1': {'rotation': keys(lambda u: [u * 160, 45, 0], 3.0), 'scale': keys(lambda u: [close(u) * 1.1] * 3, 3.0)},
+              'ring2': {'rotation': keys(lambda u: [0, 0, u * 220], 3.0), 'scale': keys(lambda u: [close(u) * 1.2] * 3, 3.0)},
+              'eye': {'scale': keys(lambda u: [1 + u * 0.5 + 0.2 * math.sin(u * 20)] * 3, 3.0)}}}})
+
+
+def lucimus_planet():
+    """`lucimus_planet`: one world of the Lucimus's orrery: a rounded indigo globe banded in gold with a bright pole, inside a flat ring of white-gold
+    light. `orbit` turns the globe and tilts its ring."""
+    t = Pack(256, 128)
+    IND, IND2, GLD2, WHITE = (60, 50, 150), (40, 30, 110), (255, 210, 90), (255, 248, 220)
+    band = lambda f, x, y, w, h: shade(GLD2 if f in ('north', 'south', 'east', 'west') and h // 2 - 1 <= y <= h // 2 else (IND if (x * 3 + y) % 5 else IND2), FACE_LIGHT[f])
+    pole = lambda f, x, y, w, h: WHITE + (255,) if f == 'up' and 1 < x < w - 2 and 1 < y < h - 2 else None
+    globe = [t.put([-5, -5, -5], [10, 10, 10], band, glow=pole), t.put([-6, -4, -4], [12, 8, 8], band), t.put([-4, -6, -4], [8, 12, 8], band, glow=pole), t.put([-4, -4, -6], [8, 8, 12], band)]
+    ringp = lambda f, x, y, w, h: (0, 0, 0, 0) if f in ('up', 'down') and 2 < x < w - 3 and 2 < y < h - 3 else WHITE + (255,)
+    ring = [t.put([-11, -0.5, -11], [22, 1, 22], ringp, glow=lambda f, x, y, w, h: None if f in ('up', 'down') and 2 < x < w - 3 and 2 < y < h - 3 else GLD2 + (255,))]
+    write('lucimus_planet', geo('lucimus_planet', 256, 128, [bone('globe', globe), bone('ring', ring, pivot=(0, 0, 0))]), t,
+          {'orbit': {'loop': True, 'animation_length': 4.0, 'bones': {'globe': {'rotation': keys(lambda u: [0, u * 90, 0], 4.0, 0.1)},
+                                                                         'ring': {'rotation': keys(lambda u: [22 + 6 * math.sin(u * math.pi / 2), u * -45, 10], 4.0, 0.1)}}}})
+
+
+def round_two():
+    grug_flare()
+    sculk_bell()
+    vissiyah_pyre()
+    oxuwar_claw()
+    kinghog_club()
+    dragan_cross()
+    anglopine_maw()
+    salmon_bubble()
+    bramble()
+    earth_slab()
+    hive_mound()
+    doom_rune()
+    lucimus_planet()
+
+
 if __name__ == '__main__':
+    round_two()
+    lucimus_parts()
+    hexer_parts()
+    nectra_parts()
     nostarion_parts()
     anguirus_parts()
     salmon_parts()

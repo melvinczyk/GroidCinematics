@@ -83,6 +83,7 @@ public class TitanosalmonEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("bubble_net", () -> { LivingEntity t = getTarget(); if (t != null) bubbleNet(t); });
         moves.put("lash", this::lash);
         moves.put("gust", this::gust);
         moves.put("slam", this::slam);
@@ -106,6 +107,7 @@ public class TitanosalmonEntity extends KotmBeast {
         a.add(Attack.ranged("flood", 0, 60, 9, 520, 40, t -> flood()).when(t -> tide == null));
         a.add(Attack.ranged("breach", 5, 50, 7, 140, 86, this::breach).when(t -> inTide()));
         a.add(Attack.ranged("spawn", 0, 50, 4, 300, 40, t -> spawn()).when(t -> inTide()));
+        a.add(Attack.ranged("bubble_net", 4, 36, 6, 300, 96, this::bubbleNet));
         a.add(Attack.ranged("jet", 6, 34, 4, 160, 60, this::jet));
         a.add(Attack.ranged("geysers", 6, 44, 4, 140, 34, this::geysers));
     }
@@ -172,6 +174,68 @@ public class TitanosalmonEntity extends KotmBeast {
         breachOnce(t, enraged());
     }
 
+    /**
+     * The bubble net: it dives and swims a closing ring round the target, and where it has passed a column of bubbles stands, twelve of them, one
+     * every three ticks, ending where it began. A column is a wall: walking into it throws you back inside and slows you; two blows break one.
+     * When the ring is shut it rises through the middle with its jaws open, swallowing and throwing up whoever is still inside. Get out through
+     * the gap before it closes, or break a way through.
+     */
+    private void bubbleNet(LivingEntity t) {
+        play("k_dive", 24);
+        root(96);
+        sound(SoundEvents.GENERIC_SPLASH, 5F, 0.6F);
+        Vec3 c = new Vec3(t.getX(), KotmFx.groundY(level(), t.getX(), t.getY() + 2, t.getZ()), t.getZ());
+        double a0 = Math.atan2(getZ() - c.z, getX() - c.x);
+        after(18, () -> { under = true; setInvisible(true); });
+        List<com.groid.cinematics.added.kotm.fx.KotmPropEntity> columns = new java.util.ArrayList<>();
+        for (int i = 0; i < 12; i++) {
+            int k = i;
+            after(22 + i * 3, () -> {
+                double an = a0 + Math.PI * 2 * k / 12, r = 7;
+                Vec3 at = new Vec3(c.x + Math.cos(an) * r, 0, c.z + Math.sin(an) * r);
+                at = new Vec3(at.x, KotmFx.groundY(level(), at.x, c.y + 3, at.z), at.z);
+                Vec3 col = at;
+                server().sendParticles(ParticleTypes.SPLASH, col.x, col.y + 0.5, col.z, 30, 0.6, 0.2, 0.6, 0.2);
+                level().playSound(null, col.x, col.y, col.z, SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.7F);
+                int[] hp = {2};
+                var b = KotmFx.prop(this, "salmon_bubble", col, 2.4F, 90 - k * 3).anim("rise").fixedFacing(0, 0);
+                b.tick(p -> {
+                    if (p.tickCount % 3 == 0) server().sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, col.x, col.y + 1, col.z, 6, 0.5, 2, 0.5, 0.1);
+                    for (LivingEntity v : KotmFx.around(level(), this, col.add(0, 1.5, 0), 1.9)) {
+                        if (v.swinging && v.swingTime == 1 && --hp[0] <= 0) {
+                            server().sendParticles(ParticleTypes.BUBBLE_POP, col.x, col.y + 2, col.z, 40, 0.6, 1.5, 0.6, 0.1);
+                            level().playSound(null, col.x, col.y, col.z, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.6F);
+                            p.discard();
+                            return;
+                        }
+                        Vec3 in = new Vec3(c.x - v.getX(), 0, c.z - v.getZ()).normalize();
+                        v.setDeltaMovement(in.x * 0.6, 0.2, in.z * 0.6);
+                        v.hurtMarked = true;
+                        v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 20, 2));
+                    }
+                });
+                columns.add(b);
+            });
+        }
+        after(60, () -> KotmFx.ring(this, c, 4, 18, palette()));
+        after(76, () -> {                                                 // up through the middle, jaws first
+            teleportTo(c.x, c.y, c.z);
+            under = false;
+            setInvisible(false);
+            play("k_breach", 36);
+            setDeltaMovement(0, 1.4, 0);
+            hasImpulse = true;
+            sound(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 6F, 0.5F);
+            sound(SoundEvents.EVOKER_FANGS_ATTACK, 5F, 0.4F);
+            server().sendParticles(ParticleTypes.SPLASH, c.x, c.y + 1, c.z, 300, 3, 2, 3, 0.6);
+            for (LivingEntity v : KotmFx.around(level(), this, c, 6.6)) {
+                boolean mid = v.position().distanceToSqr(c) < 4.5 * 4.5;
+                if (KotmFx.hit(this, v, dmg(mid ? 34 : 18), mid)) shove(v, 0, mid ? 1.6 : 0.9, 0);
+            }
+            for (var b : columns) if (!b.isRemoved()) { server().sendParticles(ParticleTypes.BUBBLE_POP, b.getX(), b.getY() + 2, b.getZ(), 30, 0.5, 1.5, 0.5, 0.1); b.discard(); }
+        });
+    }
+
     private void breachOnce(LivingEntity t, boolean again) {
         play("k_dive", 24);
         root(84);
@@ -227,7 +291,7 @@ public class TitanosalmonEntity extends KotmBeast {
             for (LivingEntity v : KotmFx.around(level(), this, ahead(4, 1, 0), 6)) if (KotmFx.hit(this, v, dmg(22), true)) KotmFx.fling(v, position(), 1.2, 0.5);
             Vec3 dir = Vec3.directionFromRotation(0, getYRot()), from = ahead(5, 0, 0);
             java.util.Set<Integer> struck = new java.util.HashSet<>();
-            KotmFx.prop(this, "salmon_wave", new Vec3(from.x, KotmFx.groundY(level(), from.x, getY(), from.z), from.z), 5.5F, 34).anim("roll").fixedFacing((float) (Mth.atan2(dir.x, dir.z) * Mth.RAD_TO_DEG), 0).tick(p -> {
+            KotmFx.prop(this, "salmon_wave", new Vec3(from.x, KotmFx.groundY(level(), from.x, getY(), from.z), from.z), 3.8F, 34).anim("roll").fixedFacing((float) (Mth.atan2(dir.x, dir.z) * Mth.RAD_TO_DEG), 0).tick(p -> {
                 Vec3 next = p.position().add(dir.scale(0.9));
                 p.setPos(next.x, KotmFx.groundY(level(), next.x, p.getY() + 1, next.z), next.z);
                 Vec3 side = new Vec3(-dir.z, 0, dir.x);

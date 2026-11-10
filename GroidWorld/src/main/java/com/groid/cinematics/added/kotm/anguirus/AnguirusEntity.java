@@ -75,6 +75,7 @@ public class AnguirusEntity extends KotmBeast {
     protected void registerMoves(Map<String, Runnable> moves) {
         moves.put("wake", this::wake);
         moves.put("stomp", this::stomp);
+        moves.put("slab_flip", () -> { LivingEntity t = getTarget(); if (t != null) slabFlip(t); });
         moves.put("roar", this::roar);
         moves.put("bash", this::bash);
         moves.put("pit", this::pit);
@@ -95,6 +96,7 @@ public class AnguirusEntity extends KotmBeast {
         a.add(Attack.melee("back_spines", 10, 12, 50, 24, t -> backSpines()).when(t -> Math.abs(bearing(t)) > 115));
         a.add(Attack.ranged("pit", 0, 40, 4, 160, 31, t -> pit()));
         a.add(Attack.ranged("pits", 4, 30, 2, 260, 30, t -> pits()).rage());
+        a.add(Attack.ranged("slab_flip", 7, 26, 6, 200, 34, this::slabFlip).then("bash"));
         a.add(Attack.ranged("spoil", 8, 56, 6, 110, 36, this::spoil));
         a.add(Attack.ranged("sniff_and_dig", 8, 60, 6, 220, 120, this::sniffAndDig));
     }
@@ -119,6 +121,42 @@ public class AnguirusEntity extends KotmBeast {
     }
 
     /** The spoil (k_spoil: the geode leaves its nose at 22): a boulder dug out and lobbed at the target; where it lands it bursts and eight shards go out all round, low. */
+    /**
+     * The slab flip (k_heave): it shoves its nose under the ground and a crack runs out from it to the target; then the ground the target stands on,
+     * a slab five blocks long hinged on the side nearer the beast, is heaved over, and everyone on it is thrown up and over the hinge to land at
+     * its feet, where its bash is waiting. Stepping off the slab sideways before it goes is the answer.
+     */
+    private void slabFlip(LivingEntity t) {
+        faceNow(t);
+        play("k_heave", 32);
+        root(30);
+        sound(SoundEvents.ROOTED_DIRT_BREAK, 4F, 0.5F);
+        Vec3 away = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+        Vec3 hinge = t.position().subtract(away.scale(2.5));
+        hinge = new Vec3(hinge.x, KotmFx.groundY(level(), hinge.x, t.getY() + 2, hinge.z), hinge.z);
+        Vec3 mid = hinge.add(away.scale(2.5));
+        Vec3 h = hinge;
+        for (int i = 0; i < 10; i++) {             // the crack running out to it
+            Vec3 at = position().lerp(h, i / 10.0);
+            after(i, () -> server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, KotmFx.ground(level(), at)), at.x, KotmFx.groundY(level(), at.x, at.y + 3, at.z) + 0.2, at.z, 10, 0.4, 0.1, 0.4, 0.1));
+        }
+        KotmFx.ring(this, mid, 3, 12, palette());
+        after(12, () -> {
+            KotmFx.prop(this, "earth_slab", h, 2.5F, 40).anim("heave").fixedFacing((float) (Mth.atan2(away.x, away.z) * Mth.RAD_TO_DEG), 0);
+            KotmFx.shake(server(), mid, 24, 0.9F, 8);
+            level().playSound(null, mid.x, mid.y, mid.z, SoundEvents.GRASS_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.5F);
+            level().playSound(null, mid.x, mid.y, mid.z, SoundEvents.GENERIC_EXPLODE, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 0.6F);
+            Vec3 land = ahead(5, 0, 0);
+            for (LivingEntity v : KotmFx.around(level(), this, mid, 3.4)) {
+                if (!KotmFx.hit(this, v, dmg(12), false)) continue;
+                Vec3 d = new Vec3(land.x - v.getX(), 0, land.z - v.getZ());
+                v.setDeltaMovement(d.x / 20, 1.15, d.z / 20);
+                v.hurtMarked = true;
+            }
+            server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, KotmFx.ground(level(), mid)), mid.x, mid.y + 0.5, mid.z, 60, 2, 0.5, 2, 0.2);
+        });
+    }
+
     private void spoil(LivingEntity t) {
         faceNow(t);
         play("k_spoil", 36);

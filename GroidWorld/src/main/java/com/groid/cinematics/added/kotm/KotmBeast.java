@@ -317,15 +317,6 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         yHeadRot = yaw;
     }
 
-    /** Sends an orb already made on a lobbed arc onto the target, landing within {@code spread}. */
-    public void lobOrb(com.groid.cinematics.added.kotm.fx.KotmOrbEntity o, LivingEntity t, double spread) {
-        Vec3 aim = t.position().add((random.nextDouble() - 0.5) * spread, 0, (random.nextDouble() - 0.5) * spread);
-        Vec3 d = aim.subtract(o.position());
-        double flight = Mth.clamp(d.horizontalDistance() / 1.1, 14, 40), g = 0.05;
-        o.setDeltaMovement(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight);
-        o.falling(g);
-    }
-
     /** Faces a point at once. */
     public void faceNow(double x, double z) {
         float yaw = (float) (Mth.atan2(z - getZ(), x - getX()) * Mth.RAD_TO_DEG) - 90F;
@@ -343,41 +334,6 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         yHeadRot = yaw;
     }
 
-    /**
-     * A blow that comes down at {@code at} after a warning ring of {@code warn} ticks: a blast of {@code radius}, a shockwave out to
-     * {@code waveRadius} (0 for none), the ground blown out.
-     */
-    public void slamAt(Vec3 at, int warn, double radius, float damage, double waveRadius) {
-        KotmFx.ring(this, at, radius, warn, palette());
-        after(warn, () -> {
-            Vec3 g = new Vec3(at.x, KotmFx.groundY(level(), at.x, at.y, at.z), at.z);
-            KotmFx.blast(this, g, radius, dmg(damage), false, palette());
-            if (waveRadius > 0) KotmFx.wave(this, g, waveRadius, 0.85, 2.2, dmg(damage * 0.45F), palette());
-            KotmFx.crater(server(), g, Math.min(4, radius * 0.5), 10);
-            KotmFx.shake(server(), g, (float) radius * 4 + 10, 1.0F, 14);
-        });
-    }
-
-    /** A line of spikes from its feet to the target and past, one after another ({@code every} ticks apart), {@code count} of them. */
-    public void spikeLine(LivingEntity t, int count, double spacing, int every, float height, float damage) {
-        Vec3 from = position(), dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
-        double start = getBbWidth() * 0.6 + 1;
-        for (int i = 0; i < count; i++) {
-            Vec3 at = from.add(dir.scale(start + i * spacing));
-            KotmFx.pillar(this, at, height * (0.8F + 0.4F * i / count), 1.0F + 0.6F * i / count, 8 + i * every, dmg(damage));
-        }
-    }
-
-    /** Spikes round the target where it stands, a ring of {@code count} closing on it, and one under it. */
-    public void spikeCage(LivingEntity t, int count, double radius, float height, float damage) {
-        Vec3 c = t.position();
-        for (int i = 0; i < count; i++) {
-            double a = Math.PI * 2 * i / count;
-            KotmFx.pillar(this, c.add(Math.cos(a) * radius, 0, Math.sin(a) * radius), height, 1.2F, 14, dmg(damage));
-        }
-        KotmFx.pillar(this, c, height * 1.3F, 1.6F, 22, dmg(damage * 1.3F));
-    }
-
     /** {@code n} balls of power from {@code from}, spread {@code spread} degrees, at {@code speed}, falling onto the target (lobbed). */
     public void lob(LivingEntity t, Vec3 from, int n, float spread, float size, float damage, float blastRadius) {
         for (int i = 0; i < n; i++) {
@@ -388,37 +344,6 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
             Vec3 v = new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight);
             KotmFx.orb(this, from, v, size, dmg(damage), blastRadius, palette()).falling(g);
         }
-    }
-
-    /** One ball of power straight at the target, turning after it a little. */
-    public void shoot(LivingEntity t, Vec3 from, float speed, float size, float damage, float blastRadius, double homing) {
-        Vec3 v = t.getBoundingBox().getCenter().subtract(from).normalize().scale(speed);
-        KotmFx.orb(this, from, v, size, dmg(damage), blastRadius, palette()).homing(homing);
-    }
-
-    /** A crescent from in front of it at chest height toward the target. */
-    public void slashAt(LivingEntity t, double up, float span, float roll, float damage) {
-        faceNow(t);
-        KotmFx.slash(this, ahead(getBbWidth() * 0.4, up, 0), getYRot(), span, roll, 1.4F, 40, dmg(damage), palette());
-    }
-
-    /**
-     * A leap that lands on the target: up in a {@code apex}-high arc, a warning ring where it will land, and a slam there (blast and shockwave) when it
-     * comes down.
-     */
-    public void leapAt(LivingEntity t, double apex, double radius, float damage) {
-        Vec3 land = t.position();
-        Vec3 d = land.subtract(position());
-        double g = 0.08, vy = Math.sqrt(2 * g * apex);
-        double flight = (vy + Math.sqrt(Math.max(0, vy * vy + 2 * g * (d.y)))) / g;
-        flight = Math.max(10, flight);
-        faceNow(t);
-        KotmFx.ring(this, land, radius, (int) flight, palette());
-        setDeltaMovement(d.x / flight, vy, d.z / flight);
-        hasImpulse = true;
-        leapLanding = (int) flight + 1;
-        leapRadius = radius;
-        leapDamage = damage;
     }
 
     /** Whether the original mod's fixed attack clock still runs (false: the combat brain picks the moves; a mob's combatTick checks it before its switch). */
@@ -461,254 +386,6 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         });
     }
 
-    /** Crescents fanned out ahead: {@code n} of them across {@code fan} degrees, at chest height {@code up}. */
-    public void slashFan(LivingEntity t, int n, float fan, double up, float span, float damage) {
-        faceNow(t);
-        for (int i = 0; i < n; i++) {
-            float yaw = getYRot() + (n == 1 ? 0 : -fan / 2 + fan * i / (n - 1));
-            KotmFx.slash(this, ahead(getBbWidth() * 0.4, up, 0), yaw, span, (i % 2 == 0 ? 15 : -15) + (i - n / 2) * 10, 1.3F, 40, dmg(damage), palette());
-        }
-    }
-
-    /** Crescents flung out all round it (a spin's edge). */
-    public void slashRing(int n, double up, float span, float damage) {
-        for (int i = 0; i < n; i++)
-            KotmFx.slash(this, ahead(0, up, 0), getYRot() + 360F * i / n, span, 0, 1.1F, 26, dmg(damage), palette());
-    }
-
-    /** Spike lines from its feet in {@code n} directions round it. */
-    public void spikeStar(int n, int count, double spacing, float height, float damage) {
-        for (int k = 0; k < n; k++) {
-            double a = Math.PI * 2 * k / n + random.nextDouble() * 0.3;
-            Vec3 dir = new Vec3(Math.cos(a), 0, Math.sin(a));
-            for (int i = 0; i < count; i++) {
-                Vec3 at = position().add(dir.scale(getBbWidth() * 0.6 + 1.5 + i * spacing));
-                KotmFx.pillar(this, at, height * (0.7F + 0.5F * i / count), 1.0F + 0.5F * i / count, 8 + i * 2, dmg(damage));
-            }
-        }
-    }
-
-    /** {@code n} beams straight down from the sky onto and round the target, {@code every} ticks apart, each warned by a ring first. */
-    public void skyBeams(LivingEntity t, int n, double spread, int every, float width, float dps, int ticks) {
-        for (int i = 0; i < n; i++) {
-            int k = i;
-            after(i * every, () -> {
-                Vec3 at = k == 0 ? t.position() : t.position().add((random.nextDouble() - 0.5) * spread * 2, 0, (random.nextDouble() - 0.5) * spread * 2);
-                KotmFx.skyBeam(this, at, 30, 18, ticks, width, dps, palette());
-            });
-        }
-    }
-
-    /**
-     * {@code n} things falling from the sky round the target over {@code over} ticks: balls of power, or boulders of {@code block} (null for none), leaving
-     * a pool of {@code pool} (-1 for none) where they land. Each is warned by a ring.
-     */
-    public void skyRain(LivingEntity t, int n, double spread, int over, float size, float damage, float blastRadius, net.minecraft.world.level.block.state.BlockState block, int pool) {
-        for (int i = 0; i < n; i++) {
-            after(random.nextInt(Math.max(1, over)), () -> {
-                Vec3 at = t.position().add((random.nextDouble() - 0.5) * spread * 2, 0, (random.nextDouble() - 0.5) * spread * 2);
-                double gy = KotmFx.groundY(level(), at.x, at.y, at.z);
-                KotmFx.ring(this, new Vec3(at.x, gy, at.z), blastRadius, 24, palette());
-                var o = KotmFx.orb(this, new Vec3(at.x, gy + 34, at.z), new Vec3(0, -1.4, 0), size, dmg(damage), blastRadius, palette()).falling(0.0);
-                if (block != null) o.boulder(block);
-                if (pool >= 0) o.pool(pool);
-            });
-        }
-    }
-
-    /** A wall of force: a crescent stood on its edge, {@code span} wide, rolling out at the target; {@code n} of them, {@code gap} ticks apart. */
-    public void walls(LivingEntity t, int n, int gap, float span, float speed, float damage) {
-        for (int i = 0; i < n; i++)
-            after(i * gap, () -> {
-                faceNow(t);
-                KotmFx.slash(this, ahead(getBbWidth() * 0.5 + 1, span * 0.35, 0), getYRot(), span, 90, speed, 44, dmg(damage), palette());
-            });
-    }
-
-    /** Tears a boulder of {@code block} from the ground and hurls it at the target after {@code at} ticks (its arm's throw). */
-    public void boulderAt(LivingEntity t, int at, double up, float size, float damage, float radius, net.minecraft.world.level.block.state.BlockState block) {
-        after(at, () -> {
-            Vec3 from = ahead(1, up, 0);
-            Vec3 d = t.position().subtract(from);
-            double flight = Mth.clamp(d.horizontalDistance() / 1.3, 10, 30), g = 0.06;
-            Vec3 v = new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight);
-            KotmFx.orb(this, from, v, size, dmg(damage), radius, palette()).falling(g).boulder(block);
-            KotmFx.ring(this, t.position(), radius, (int) flight, palette());
-            sound(net.minecraft.sounds.SoundEvents.ANVIL_LAND, 3F, 0.4F);
-        });
-    }
-
-    /** Draws everything within {@code radius} in toward it for {@code ticks} (a whirlpool, a vacuum), then lets go with a shockwave. */
-    public void pullIn(double radius, int ticks, float damage) {
-        for (int i = 0; i < ticks; i += 2)
-            after(i, () -> {
-                for (LivingEntity v : KotmFx.around(level(), this, position(), radius)) {
-                    Vec3 d = position().subtract(v.position());
-                    if (d.lengthSqr() < 4) continue;
-                    v.setDeltaMovement(v.getDeltaMovement().scale(0.6).add(d.normalize().scale(0.22)));
-                    v.hurtMarked = true;
-                }
-            });
-        after(ticks, () -> {
-            KotmFx.blast(this, position(), getBbWidth() + 3, dmg(damage), false, palette());
-            KotmFx.wave(this, position(), radius, 1.0, 2.6, dmg(damage * 0.5F), palette());
-        });
-    }
-
-    /** A line of spikes of {@code block} from its feet to the target. */
-    public void spikeLineOf(LivingEntity t, int count, double spacing, int every, float height, float damage, net.minecraft.world.level.block.state.BlockState block) {
-        Vec3 from = position(), dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
-        for (int i = 0; i < count; i++) {
-            Vec3 at = from.add(dir.scale(getBbWidth() * 0.6 + 1 + i * spacing));
-            KotmFx.pillarOf(this, at, height * (0.8F + 0.4F * i / count), 1.0F + 0.6F * i / count, 8 + i * every, dmg(damage), block);
-        }
-    }
-
-    /** A ring of spikes of {@code block} closing on the target, and one under it. */
-    public void spikeCageOf(LivingEntity t, int count, double radius, float height, float damage, net.minecraft.world.level.block.state.BlockState block) {
-        Vec3 c = t.position();
-        for (int i = 0; i < count; i++) {
-            double a = Math.PI * 2 * i / count;
-            KotmFx.pillarOf(this, c.add(Math.cos(a) * radius, 0, Math.sin(a) * radius), height, 1.2F, 14, dmg(damage), block);
-        }
-        KotmFx.pillarOf(this, c, height * 1.3F, 1.6F, 22, dmg(damage * 1.3F), block);
-    }
-
-    /** Calls {@code n} bees, angry at the target (vanilla bees: they sting and die). */
-    public void swarm(LivingEntity t, int n) {
-        for (int i = 0; i < n; i++) {
-            var b = net.minecraft.world.entity.EntityType.BEE.create(level());
-            if (b == null) continue;
-            b.moveTo(getX() + random.nextGaussian(), getY() + getBbHeight() * 0.6, getZ() + random.nextGaussian(), random.nextFloat() * 360, 0);
-            b.setPersistentAngerTarget(t.getUUID());
-            b.setRemainingPersistentAngerTime(400);
-            b.setTarget(t);
-            level().addFreshEntity(b);
-        }
-        sound(net.minecraft.sounds.SoundEvents.BEEHIVE_EXIT, 3F, 0.6F);
-    }
-
-    /** A beam swept round a full circle from the mouth, {@code degPerTick} a tick, pitched {@code pitch} down to rake the ground. */
-    public void spinBeam(double fwd, double up, int charge, int ticks, float width, float range, float dps, float degPerTick) {
-        KotmFx.beam(this, fwd, up, charge, ticks, width, range, dmg(dps), 0, palette()).spinning(degPerTick);
-        root(ticks);
-    }
-
-    /** {@code n} tornadoes born round it, drifting after the target. */
-    public void tornadoes(int n, float radius, float height, int ticks, float dps) {
-        for (int i = 0; i < n; i++) {
-            double a = Math.PI * 2 * i / n + random.nextDouble();
-            KotmFx.vortex(this, position().add(Math.cos(a) * (getBbWidth() + 4), 0, Math.sin(a) * (getBbWidth() + 4)), radius, height, 0.22F, ticks, dmg(dps), palette());
-        }
-    }
-
-    /** {@code n} lightning strikes from the sky onto and round the target, {@code every} ticks apart, each chaining on {@code chains} times. */
-    public void lightning(LivingEntity t, int n, double spread, int every, float damage, int chains) {
-        for (int i = 0; i < n; i++) {
-            int k = i;
-            after(i * every, () -> {
-                Vec3 at = k == 0 ? t.position() : t.position().add((random.nextDouble() - 0.5) * spread * 2, 0, (random.nextDouble() - 0.5) * spread * 2);
-                double gy = KotmFx.groundY(level(), at.x, at.y, at.z);
-                KotmFx.ring(this, new Vec3(at.x, gy, at.z), 2, 10, palette());
-                after(10, () -> {
-                    KotmFx.arc(this, new Vec3(at.x, gy + 28, at.z), new Vec3(at.x, gy + 0.5, at.z), dmg(damage), chains, palette(), null);
-                    KotmFx.blast(this, new Vec3(at.x, gy, at.z), 2.5, dmg(damage * 0.5F), false, palette());
-                });
-            });
-        }
-    }
-
-    /** Arcs from {@code from} to every foe within {@code radius} (a tesla burst), each chaining on once. */
-    public void teslaBurst(Vec3 from, double radius, float damage) {
-        for (LivingEntity v : KotmFx.around(level(), this, from, radius)) KotmFx.arc(this, from, v.getBoundingBox().getCenter(), dmg(damage), 1, palette(), null);
-        sound(net.minecraft.sounds.SoundEvents.LIGHTNING_BOLT_THUNDER, 3F, 1.4F);
-    }
-
-    /**
-     * Grabs the target if it is within {@code reach} ahead: holds it up before it ({@code up} blocks) for {@code hold} ticks, then hurls it forward and up
-     * for {@code damage}. Returns false (and does nothing) if it is out of reach.
-     */
-    public boolean grab(LivingEntity t, double reach, double up, int hold, float damage) {
-        if (distanceTo(t) - getBbWidth() * 0.5 > reach) return false;
-        faceNow(t);
-        root(hold + 10);
-        for (int i = 0; i < hold; i++) {
-            int k = i;
-            after(i, () -> {
-                if (!t.isAlive()) return;
-                Vec3 at = ahead(getBbWidth() * 0.6 + 1, up + Math.sin(k * 0.3) * 0.3, 0);
-                if (t instanceof net.minecraft.server.level.ServerPlayer sp) sp.connection.teleport(at.x, at.y, at.z, sp.getYRot(), sp.getXRot());
-                else t.setPos(at);
-                t.setDeltaMovement(Vec3.ZERO);
-                t.fallDistance = 0;
-                if (k % 8 == 0) KotmFx.hit(this, t, dmg(damage * 0.15F), true);
-            });
-        }
-        after(hold, () -> {
-            if (!t.isAlive()) return;
-            KotmFx.hit(this, t, dmg(damage), true);
-            Vec3 d = ahead(1, 0, 0).subtract(position()).normalize();
-            t.setDeltaMovement(d.x * 2.6, 1.1, d.z * 2.6);
-            t.hurtMarked = true;
-            sound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_KNOCKBACK, 3F, 0.5F);
-        });
-        return true;
-    }
-
-    /** Steps through a gate: a portal opens where it stands and another behind the target; it comes out there {@code delay} ticks later facing it. */
-    public void blink(LivingEntity t, int delay, Runnable then) {
-        KotmFx.portal(this, position(), getBbHeight() * 1.1F, delay + 14, false);
-        Vec3 behind = t.position().add(t.getLookAngle().multiply(1, 0, 1).normalize().scale(-(getBbWidth() + 3)));
-        Vec3 out = new Vec3(behind.x, KotmFx.groundY(level(), behind.x, t.getY(), behind.z), behind.z);
-        KotmFx.portal(this, out, getBbHeight() * 1.1F, delay + 14, false);
-        after(delay, () -> {
-            teleportTo(out.x, out.y, out.z);
-            faceNow(t);
-            sound(net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT, 3F, 0.5F);
-            if (then != null) then.run();
-        });
-    }
-
-    /** A fissure: a lane cracks from it to the target and {@code warn} ticks later the ground along it erupts, spike after spike. */
-    public void fissure(LivingEntity t, double len, int warn, float damage, net.minecraft.world.level.block.state.BlockState block) {
-        faceNow(t);
-        Vec3 dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
-        KotmFx.lane(this, position(), getYRot(), len, 3, warn, palette());
-        for (int i = 0; i * 1.6 < len; i++) {
-            Vec3 at = position().add(dir.scale(getBbWidth() * 0.5 + 1 + i * 1.6)).add(new Vec3(-dir.z, 0, dir.x).scale((random.nextDouble() - 0.5) * 1.6));
-            var p = block == null ? KotmFx.pillar(this, at, 3.5F + random.nextFloat() * 2, 0.9F, warn + i, dmg(damage)) : KotmFx.pillarOf(this, at, 3.5F + random.nextFloat() * 2, 0.9F, warn + i, dmg(damage), block);
-        }
-    }
-
-    /** Slams marching from it to the target and on: {@code n} of them, {@code spacing} apart, each {@code every} ticks after the last. */
-    public void march(LivingEntity t, int n, double spacing, int every, double radius, float damage) {
-        Vec3 dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
-        for (int i = 0; i < n; i++) {
-            Vec3 at = position().add(dir.scale(getBbWidth() * 0.5 + 3 + i * spacing));
-            int k = i;
-            after(k * every, () -> slamAt(at, 12, radius, damage, radius * 2));
-        }
-    }
-
-    private int spinLeft;
-    private float spinStep;
-
-    /** Turns the whole body one full circle over {@code ticks} (a spin attack's turn; its animation holds the pose). */
-    public void spinFor(int ticks) {
-        spinLeft = ticks;
-        spinStep = 360F / ticks;
-        root(ticks);
-    }
-
-    private void spinTick() {
-        if (spinLeft <= 0) return;
-        spinLeft--;
-        float y = getYRot() + spinStep;
-        setYRot(y);
-        yBodyRot = y;
-        yBodyRotO = y - spinStep;
-        yHeadRot = y;
-    }
 
     /** {@code play} and the hit {@code at} ticks in, in one: the usual shape of an attack. */
     public void move(String anim, int ticks, int at, Runnable hit) {
@@ -716,36 +393,11 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         if (at >= 0) after(at, hit);
     }
 
-    private int leapLanding;
-    private double leapRadius;
-    private float leapDamage;
-
-    private void leapTick() {
-        if (leapLanding <= 0) return;
-        leapLanding--;
-        if ((onGround() && leapLanding < 40) || leapLanding == 0) {
-            leapLanding = 0;
-            KotmFx.blast(this, position(), leapRadius, dmg(leapDamage), false, palette());
-            KotmFx.wave(this, position(), leapRadius * 2.5, 0.9, 2.4, dmg(leapDamage * 0.5F), palette());
-            KotmFx.crater(server(), position(), Math.min(4, leapRadius * 0.5), 12);
-            KotmFx.shake(server(), position(), (float) leapRadius * 5, 1.4F, 18);
-        }
-    }
 
     /** A breath beam from the mouth ({@code fwd} ahead, {@code up} above its feet) after the target. */
     public void beamAt(double fwd, double up, int charge, int ticks, float width, float range, float dps, float turn) {
         KotmFx.beam(this, fwd, up, charge, ticks, width, range, dmg(dps), turn, palette());
         root(ticks);
-    }
-
-    /** The great blast: a ball of power that goes off as a mushroom cloud where it lands. */
-    public void nukeAt(LivingEntity t, Vec3 from, float radius, float damage) {
-        Vec3 aim = t.position();
-        Vec3 d = aim.subtract(from);
-        double flight = Mth.clamp(d.horizontalDistance() / 0.9, 24, 50), g = 0.04;
-        Vec3 v = new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight);
-        KotmFx.ring(this, aim, radius, (int) flight, palette());
-        KotmFx.orb(this, from, v, 2.2F, dmg(damage), radius, palette()).falling(g).nuke();
     }
 
     // ---- goals: hostile to players, nothing owned ---------------------------------------------------------------------------------------
@@ -834,8 +486,6 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
                     l.work.run();
                 }
             }
-            leapTick();
-            spinTick();
             brainTick(getTarget());
             combatTick(getTarget());
         }

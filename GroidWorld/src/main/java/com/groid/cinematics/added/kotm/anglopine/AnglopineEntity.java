@@ -58,6 +58,7 @@ public class AnglopineEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("antlion_pit", () -> { LivingEntity t = getTarget(); if (t != null) antlionPit(t); });
         moves.put("burst", this::burst);
         moves.put("flurry", this::flurry);
         moves.put("roll", this::startRoll);
@@ -80,6 +81,7 @@ public class AnglopineEntity extends KotmBeast {
         a.add(Attack.ranged("quill_call", 0, 60, 9, 80, 50, t -> quillCall()).when(t -> standing() >= 3));
         a.add(Attack.ranged("lure", 6, 40, 4, 320, 110, this::lure));
         a.add(Attack.ranged("burrow", 6, 44, 5, 200, 84, this::burrow));
+        a.add(Attack.ranged("antlion_pit", 0, 30, 5, 360, 160, this::antlionPit));
     }
 
     private final List<com.groid.cinematics.added.kotm.fx.KotmPropEntity> quills = new java.util.ArrayList<>();
@@ -233,6 +235,67 @@ public class AnglopineEntity extends KotmBeast {
             sound(SoundEvents.GENERIC_EXPLODE, 3F, 0.6F);
             for (int i = 0; i < 4; i++) shed(at.add(random.nextGaussian() * 4, 1, random.nextGaussian() * 4));
         });
+    }
+
+    /**
+     * The antlion pit: it goes under where it stands and the ground round the target falls in: a funnel nine blocks across that drags everything
+     * on it down toward the middle, where its mouth waits open with the lure hung over it (the `anglopine_maw`). The mouth snaps every second and
+     * a half on whatever has slid into it. Six seconds, or the second bite, and the Anglopine comes up out of the mouth throwing everyone off.
+     * Sprinting up the slope gets you out; standing still does not.
+     */
+    private void antlionPit(LivingEntity t) {
+        play("k_burrow", 26);
+        root(160);
+        sound(SoundEvents.SAND_BREAK, 4F, 0.5F);
+        Vec3 c = new Vec3(t.getX(), KotmFx.groundY(level(), t.getX(), t.getY() + 2, t.getZ()), t.getZ());
+        KotmFx.ring(this, c, 9, 24, palette());
+        after(22, () -> { under = true; setInvisible(true); });
+        after(24, () -> {
+            int[] bites = {0};
+            KotmFx.shake(server(), c, 30, 1.0F, 12);
+            level().playSound(null, c.x, c.y, c.z, SoundEvents.GRAVEL_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 5F, 0.4F);
+            var sand = new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.SAND.defaultBlockState());
+            KotmFx.prop(this, "anglopine_maw", c.add(0, 0.1, 0), 2.6F, 140).anim("lurk").fixedFacing(random.nextFloat() * 360, 0).tick(p -> {
+                int i = p.tickCount;
+                if (i % 2 == 0) for (int k = 0; k < 6; k++) {          // sand running in
+                    double an = random.nextDouble() * Math.PI * 2, r = 3 + random.nextDouble() * 6;
+                    server().sendParticles(sand, c.x + Math.cos(an) * r, c.y + 0.2, c.z + Math.sin(an) * r, 0, -Math.cos(an), 0, -Math.sin(an), 0.25);
+                }
+                for (LivingEntity v : KotmFx.around(level(), this, c, 9)) {
+                    if (Math.abs(v.getY() - c.y) > 3 || !v.onGround()) continue;
+                    Vec3 d = new Vec3(c.x - v.getX(), 0, c.z - v.getZ());
+                    double dist = d.length();
+                    if (dist < 0.6) continue;
+                    v.setDeltaMovement(v.getDeltaMovement().add(d.scale(1 / dist).scale(0.05 + 0.05 * (1 - dist / 9))));
+                    v.hurtMarked = true;
+                }
+                if (i % 30 == 20) p.anim("snap");
+                if (i % 30 == 26) {
+                    level().playSound(null, c.x, c.y, c.z, SoundEvents.EVOKER_FANGS_ATTACK, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.5F);
+                    boolean bit = false;
+                    for (LivingEntity v : KotmFx.around(level(), this, c, 2.6)) {
+                        if (!KotmFx.hit(this, v, dmg(18), true)) continue;
+                        bit = true;
+                        v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 30, 4));
+                    }
+                    if (bit && ++bites[0] >= 2) { p.discard(); pitEmerge(c); return; }
+                }
+                if (i % 30 == 29) p.anim("lurk");
+            }).end(p -> { p.discard(); pitEmerge(c); });
+        });
+    }
+
+    private void pitEmerge(Vec3 c) {
+        if (!under) return;
+        teleportTo(c.x, c.y, c.z);
+        under = false;
+        setInvisible(false);
+        root(28);
+        play("k_emerge", 28);
+        for (LivingEntity v : KotmFx.around(level(), this, c, 6)) if (KotmFx.hit(this, v, dmg(26), true)) fling(v, (v.getX() - c.x) * 0.25, 1.2, (v.getZ() - c.z) * 0.25);
+        KotmFx.crater(server(), c, 3, 16);
+        KotmFx.shake(server(), c, 30, 1.3F, 12);
+        sound(SoundEvents.GENERIC_EXPLODE, 3F, 0.6F);
     }
 
     @Override

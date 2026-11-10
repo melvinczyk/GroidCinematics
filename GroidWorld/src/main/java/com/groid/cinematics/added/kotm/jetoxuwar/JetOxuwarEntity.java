@@ -54,6 +54,7 @@ public class JetOxuwarEntity extends KotmBeast {
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
         moves.put("kick", () -> kick(12));
+        moves.put("grapple_claw", () -> { LivingEntity t = getTarget(); if (t != null && !fistOut[0]) grapple(t); });
         moves.put("kick_late", () -> kick(15));
         moves.put("flurry", this::flurry);
         moves.put("launch", this::launch);
@@ -82,6 +83,7 @@ public class JetOxuwarEntity extends KotmBeast {
         a.add(Attack.melee("launch", 8, 2, 100, 30, t -> { faceNow(t); launch(); }));
         a.add(Attack.ranged("afterburner", 5, 30, 7, 90, 22, this::afterburner).then("kick"));
         a.add(Attack.ranged("rocket_fist", 6, 46, 6, 70, 22, this::rocketFist).when(t -> !dumb && (!fistOut[0] || !fistOut[1])));
+        a.add(Attack.ranged("grapple_claw", 7, 30, 6, 160, 30, this::grapple).when(t -> !dumb && !fistOut[0]));
         a.add(Attack.ranged("gun_run", 6, 50, 4, 260, 104, this::gunRun).when(t -> !dumb));
         a.add(Attack.ranged("sentry", 16, 64, 3, 320, 134, this::sentry).when(t -> !dumb));
         a.add(Attack.ranged("lightning_rod", 0, 40, 3, 300, 34, t -> lightningRod()).when(t -> charge == 0));
@@ -97,12 +99,12 @@ public class JetOxuwarEntity extends KotmBeast {
 
     @Override
     protected boolean brainFree() {
-        return hover <= 0 && sentry <= 0 && dash <= 0;
+        return hover <= 0 && sentry <= 0 && dash <= 0 && zip <= 0 && swung == null;
     }
 
     @Override
     protected boolean ownMovement() {
-        return orbiting || hover > 0 || dash > 0;
+        return orbiting || hover > 0 || dash > 0 || zip > 0 || swung != null;
     }
 
     @Override
@@ -182,6 +184,112 @@ public class JetOxuwarEntity extends KotmBeast {
                 server().sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE, tail.x, tail.y, tail.z, 1, 0.1, 0.1, 0.1, 0.01);
             });
         });
+    }
+
+    // ---- the grapple claw ----------------------------------------------------------------------------------------------------------------------
+
+    private int zip;
+    private Vec3 zipTo = Vec3.ZERO;
+    private LivingEntity swung;
+    private static final net.minecraft.core.particles.DustParticleOptions CABLE = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.75F, 0.45F, 0.28F), 1.2F);
+
+    /**
+     * The grapple claw (k_hook): the right hand is a claw on a cable. Shot at the target, it flies straight (it does not turn as the fist does):
+     * if it takes the target, the mech winds round twice with it on the end of the line and lets go, hurling it away; if it meets the ground or a
+     * wall first, the mech reels itself in to that point on its jets and comes out of it with a kick. Either way, it is somewhere else after.
+     */
+    private void grapple(LivingEntity t) {
+        faceNow(t);
+        play("k_hook", 52);
+        root(10);
+        fistOut[0] = true;
+        after(8, () -> {
+            hideBone("right_wrist", true);
+            sound(SoundEvents.CROSSBOW_SHOOT, 5F, 0.5F);
+            Vec3 from = ahead(3.2, 5.6, 2.1);
+            Vec3 vel = t.getBoundingBox().getCenter().subtract(from).normalize().scale(1.6);
+            KotmFx.prop(this, "oxuwar_claw", from, 2.0F, 90).anim("open").motion(vel)
+                    .tick(p -> { cable(p.position()); if (p.tickCount > 18 && swung == null && zip <= 0) clawHome(p); })
+                    .hit(1.4, (p, v) -> catchWith(p, v))
+                    .land(p -> {
+                        p.anim("shut");
+                        level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2F, 1.3F);
+                        zipTo = p.position();
+                        zip = 26;
+                        setNoGravity(true);
+                        sound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 4F, 0.8F);
+                        p.tick(q -> { cable(q.position()); if (zip <= 0) clawHome(q); });
+                    })
+                    .end(this::clawHome);
+        });
+    }
+
+    private void cable(Vec3 to) {
+        Vec3 from = ahead(2.6, 5.6, 2.1), d = to.subtract(from);
+        int n = (int) Math.min(40, d.length() / 0.7);
+        for (int i = 1; i < n; i++) {
+            Vec3 at = from.add(d.scale(i / (double) n)).add(0, -Math.sin(Math.PI * i / n) * 0.4, 0);
+            server().sendParticles(CABLE, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+        }
+    }
+
+    private void clawHome(com.groid.cinematics.added.kotm.fx.KotmPropEntity p) {
+        if (!p.isRemoved()) p.discard();
+        fistHome(0, "right_wrist");
+    }
+
+    /** Caught: wound round twice on the line, eight blocks out and rising, then thrown off the way it was going. */
+    private void catchWith(com.groid.cinematics.added.kotm.fx.KotmPropEntity p, LivingEntity v) {
+        if (swung != null) return;
+        swung = v;
+        p.anim("shut");
+        p.setDeltaMovement(Vec3.ZERO);
+        p.falling(0);
+        KotmFx.hit(this, v, dmg(12), false);
+        sound(SoundEvents.CHAIN_BREAK, 4F, 0.6F);
+        double a0 = Math.atan2(v.getZ() - getZ(), v.getX() - getX());
+        int[] k = {0};
+        p.tick(q -> {
+            LivingEntity w = swung;
+            if (w == null || !w.isAlive()) { swung = null; clawHome(q); return; }
+            int i = ++k[0];
+            double an = a0 + (i < 6 ? 0 : (i - 6) / 32.0 * Math.PI * 4 * Math.min(1, (i - 6) / 8.0 + 0.4)), r = 8, y = getY() + 2 + Math.min(4, i * 0.15);
+            Vec3 at = new Vec3(getX() + Math.cos(an) * r, y, getZ() + Math.sin(an) * r);
+            if (w instanceof net.minecraft.server.level.ServerPlayer sp) sp.connection.teleport(at.x, at.y, at.z, sp.getYRot(), sp.getXRot());
+            else w.setPos(at);
+            w.setDeltaMovement(Vec3.ZERO);
+            w.fallDistance = 0;
+            q.setPos(at.add(0, 1, 0));
+            cable(q.position());
+            faceNow(at.x, at.z);
+            if (i % 6 == 0) server().sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, at.x, at.y + 1, at.z, 3, 0.2, 0.2, 0.2, 0.05);
+            if (i >= 38) {                 // let go along the swing
+                Vec3 tan = new Vec3(-Math.sin(an), 0, Math.cos(an));
+                swung = null;
+                KotmFx.hit(this, w, dmg(12), false);
+                fling(w, tan.x * 2.6, 0.7, tan.z * 2.6);
+                sound(SoundEvents.FIREWORK_ROCKET_BLAST, 4F, 0.6F);
+                clawHome(q);
+            }
+        });
+    }
+
+    /** Reeled in to where the claw holds, on its jets; a kick if it comes out of it next to the target. */
+    private void zipTick() {
+        zip--;
+        fallDistance = 0;
+        Vec3 d = zipTo.subtract(position().add(0, 1, 0));
+        if (d.lengthSqr() < 6 || zip <= 0 || horizontalCollision && d.lengthSqr() < 16) {
+            zip = 0;
+            setNoGravity(false);
+            setDeltaMovement(getDeltaMovement().scale(0.3));
+            LivingEntity t = getTarget();
+            if (t != null && distanceTo(t) < 10) { faceNow(t); kick(6); }
+            return;
+        }
+        setDeltaMovement(d.normalize().scale(1.4));
+        hasImpulse = true;
+        if (tickCount % 2 == 0) server().sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, getX(), getY() + 1, getZ(), 6, 0.6, 0.3, 0.6, 0.02);
     }
 
     private void fistHome(int k, String wrist) {
@@ -436,8 +544,9 @@ public class JetOxuwarEntity extends KotmBeast {
         if (hover > 0) hoverTick(t);
         if (sentry > 0) sentryTick(t);
         if (dash > 0) dashTick();
+        if (zip > 0) zipTick();
         // its stance: round the target on its jets at kicking distance, never still
-        orbiting = t != null && !dumb && hover <= 0 && sentry <= 0 && dash <= 0 && !isActing() && !isRooted() && !inWater && onGround() && distanceTo(t) < 22;
+        orbiting = t != null && !dumb && hover <= 0 && sentry <= 0 && dash <= 0 && zip <= 0 && swung == null && !isActing() && !isRooted() && !inWater && onGround() && distanceTo(t) < 22;
         if (orbiting) {
             orbit(t, 8.5, enraged() ? 0.4 : 0.32);
             faceSlow(t, 14);

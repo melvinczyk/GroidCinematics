@@ -78,6 +78,7 @@ public class NostarionEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("bramble_wall", () -> { LivingEntity t = getTarget(); if (t != null) brambleWall(t); });
         moves.put("gore", this::gore);
         moves.put("roar", this::roar);
         moves.put("ability", this::ability);
@@ -101,6 +102,7 @@ public class NostarionEntity extends KotmBeast {
         a.add(Attack.melee("antler_toss", 9, 6, 60, 24, this::antlerToss));
         a.add(Attack.ranged("sapling", 0, 60, 7, 160, 32, t -> plant(1)).when(t -> trees() < 5));
         a.add(Attack.ranged("root_snare", 5, 44, 5, 180, 24, this::rootSnare));
+        a.add(Attack.ranged("bramble_wall", 4, 30, 5, 320, 36, this::brambleWall).then("antler_toss"));
         a.add(Attack.ranged("petal_drift", 8, 60, 3, 300, 30, this::petalDrift));
         a.add(Attack.ranged("bellow", 0, 40, 1, 360, 80, t -> bellow()));
         a.add(Attack.ranged("grove", 0, 60, 8, 300, 32, t -> plant(3)).when(t -> trees() < 4).rage());
@@ -194,6 +196,57 @@ public class NostarionEntity extends KotmBeast {
      * The root snare (k_snare: the hoof lands at 10): roots come up round the target and hold it for five seconds. Four strokes of anything in
      * the held one's hand, or one stroke of an axe by anyone beside them, break them.
      */
+    /**
+     * The bramble wall (k_rear): it rears and comes down on its forefeet, and a hedge of thorned cherry wood bursts up in an arc behind the target,
+     * nine lengths of it round the far side, cutting off the way back. Walking into it tears and throws you back toward the stag, which comes on
+     * with its antlers. It stands twelve seconds; an axe cuts a length down in two strokes, anything else in six.
+     */
+    private void brambleWall(LivingEntity t) {
+        faceNow(t);
+        play("k_rear", 36);
+        root(30);
+        sound(SoundEvents.RAVAGER_ROAR, 3F, 1.4F);
+        after(16, () -> {
+            KotmFx.shake(server(), position(), 30, 0.9F, 10);
+            Vec3 c = t.position();
+            double back = Math.atan2(c.z - getZ(), c.x - getX());
+            for (int i = 0; i < 9; i++) {
+                double an = back + Math.toRadians(-100 + 25 * i), r = 6;
+                double x = c.x + Math.cos(an) * r, z = c.z + Math.sin(an) * r;
+                Vec3 at = new Vec3(x, KotmFx.groundY(level(), x, c.y + 3, z), z);
+                after(Math.abs(i - 4) * 2, () -> bramble(at, c));
+            }
+        });
+    }
+
+    private void bramble(Vec3 at, Vec3 c) {
+        Vec3 in = new Vec3(c.x - at.x, 0, c.z - at.z).normalize();
+        int[] hp = {6};
+        level().playSound(null, at.x, at.y, at.z, SoundEvents.ROOTS_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.5F);
+        server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, Blocks.CHERRY_LEAVES.defaultBlockState()), at.x, at.y + 1, at.z, 20, 1.2, 0.8, 1.2, 0.1);
+        for (LivingEntity v : KotmFx.around(level(), this, at, 2)) if (KotmFx.hit(this, v, dmg(14), false)) v.setDeltaMovement(in.x * 0.8, 0.9, in.z * 0.8);
+        KotmFx.prop(this, "bramble", at, 2.2F, 240).anim("grow").fixedFacing((float) (Mth.atan2(in.x, in.z) * Mth.RAD_TO_DEG), 0).tick(p -> {
+            if (p.tickCount == 14) p.anim("stir");
+            for (LivingEntity v : KotmFx.around(level(), this, at.add(0, 1, 0), 2.2)) {
+                if (v.swinging && v.swingTime == 1) {
+                    hp[0] -= v.getMainHandItem().is(ItemTags.AXES) ? 3 : 1;
+                    level().playSound(null, at.x, at.y, at.z, SoundEvents.CHERRY_WOOD_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 0.8F);
+                    if (hp[0] <= 0) {
+                        server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, Blocks.CHERRY_LOG.defaultBlockState()), at.x, at.y + 1.5, at.z, 40, 1.2, 1, 1.2, 0.1);
+                        p.discard();
+                        return;
+                    }
+                }
+                if (p.tickCount % 10 == 0) KotmFx.hit(this, v, dmg(6), true);
+                Vec3 d = new Vec3(v.getX() - at.x, 0, v.getZ() - at.z);
+                Vec3 push = d.dot(in) >= 0 ? in : in.scale(-1);     // thrown back to the side it came from
+                v.setDeltaMovement(push.x * 0.7, 0.25, push.z * 0.7);
+                v.hurtMarked = true;
+                v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 30, 2));
+            }
+        });
+    }
+
     private void rootSnare(LivingEntity t) {
         faceNow(t);
         play("k_snare", 24);

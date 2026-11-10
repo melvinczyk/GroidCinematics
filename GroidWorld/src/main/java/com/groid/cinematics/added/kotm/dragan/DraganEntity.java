@@ -65,6 +65,7 @@ public class DraganEntity extends KotmBeast {
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
         moves.put("swipe", this::swipe);
+        moves.put("guillotine", () -> { LivingEntity t = getTarget(); if (t != null) guillotine(t); });
         moves.put("impale", this::impale);
         moves.put("buzzsaw", this::buzzsaw);
         moves.put("whirl", this::whirl);
@@ -90,6 +91,7 @@ public class DraganEntity extends KotmBeast {
         a.add(Attack.melee("parry", 12, 3, 170, 50, t -> parry = 50).when(t -> saw == null && !sabersOut));
         a.add(Attack.ranged("saw_disc", 5, 40, 6, 200, 34, this::sawThrow).when(t -> saw == null));
         a.add(Attack.ranged("saber_boomerang", 8, 44, 6, 150, 30, this::saberThrow).when(t -> !sabersOut));
+        a.add(Attack.ranged("guillotine", 7, 30, 5, 240, 46, this::guillotine).when(t -> !sabersOut));
         a.add(Attack.ranged("laser", 16, 60, 2, 260, 80, t -> laser()));
         a.add(Attack.ranged("charge", 20, 70, 2, 240, 40, t -> startCharge()));
         a.add(Attack.melee("onslaught", 10, 7, 300, 150, this::onslaught).when(t -> !sabersOut).rage());
@@ -101,12 +103,12 @@ public class DraganEntity extends KotmBeast {
 
     @Override
     protected boolean brainFree() {
-        return winded <= 0 && chargeTicks <= 0;
+        return winded <= 0 && chargeTicks <= 0 && guill <= 0;
     }
 
     @Override
     protected boolean ownMovement() {
-        return circling;
+        return circling || guill > 0;
     }
 
     private boolean circling;
@@ -404,6 +406,76 @@ public class DraganEntity extends KotmBeast {
         return r;
     }
 
+    // ---- the guillotine -------------------------------------------------------------------------------------------------------------------------
+
+    private int guill;
+    private Vec3 guillFrom = Vec3.ZERO, guillAt = Vec3.ZERO;
+    private float guillYaw;
+    private com.groid.cinematics.added.kotm.fx.KotmPropEntity cross;
+
+    /**
+     * The guillotine (k_guillotine): it cuts an X into the ground under the target, rises on its wings with all four sabers crossed over its head,
+     * hangs over the mark, and drops onto it (at 28 ticks) with the four blades. A moment after it lands the cuts run out along the four arms of
+     * the X, twelve blocks each: the quarters between the arms are safe, the arms are not. Its wings are spread wide over the mark the whole time,
+     * so its shadow says where it will fall.
+     */
+    private void guillotine(LivingEntity t) {
+        faceNow(t);
+        play("k_guillotine", 44);
+        guill = 44;
+        guillFrom = position();
+        guillYaw = getYRot();
+        guillAt = new Vec3(t.getX(), KotmFx.groundY(level(), t.getX(), t.getY() + 2, t.getZ()), t.getZ());
+        setNoGravity(true);
+        sound(net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP, 5F, 1.3F);
+        cross = KotmFx.prop(this, "dragan_cross", guillAt.add(0, 0.05, 0), 3.0F, 70).anim("mark").fixedFacing(-guillYaw, 0);     // a prop's yaw turns the other way to an entity's
+        KotmFx.ring(this, guillAt, 4, 28, palette());
+        level().playSound(null, guillAt.x, guillAt.y, guillAt.z, net.minecraft.sounds.SoundEvents.TRIDENT_RIPTIDE_1, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 1.6F);
+    }
+
+    private void guillotineTick() {
+        int i = 44 - guill--;
+        fallDistance = 0;
+        if (i < 26) {                                  // up and over the mark
+            double u = Math.min(1, i / 20.0), k = u * u * (3 - 2 * u);
+            Vec3 want = guillFrom.lerp(guillAt, k).add(0, 10 * Math.sin(Math.min(1, i / 12.0) * Math.PI / 2), 0);
+            setDeltaMovement(want.subtract(position()).scale(0.5));
+            if (i % 3 == 0) server().sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 4, 1, 0.2, 1, 0.02);
+        } else if (i < 28) {                           // the drop
+            setDeltaMovement(guillAt.subtract(position()).scale(0.55).add(0, -1.5, 0));
+        } else if (i == 28) {
+            setPos(guillAt.x, guillAt.y, guillAt.z);
+            setDeltaMovement(Vec3.ZERO);
+            setNoGravity(false);
+            for (LivingEntity v : KotmFx.around(level(), this, guillAt, 4.5)) if (KotmFx.hit(this, v, dmg(32), true)) KotmFx.fling(v, guillAt, 1.4, 0.6);
+            KotmFx.crater(server(), guillAt, 3, 14);
+            KotmFx.shake(server(), guillAt, 40, 1.4F, 14);
+            sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 4F, 0.7F);
+            sound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 5F, 0.5F);
+        } else if (i == 34) {                          // the cuts run out along the X
+            if (cross != null && !cross.isRemoved()) cross.anim("cut");
+            java.util.Set<Integer> struck = new java.util.HashSet<>();
+            for (int arm = 0; arm < 4; arm++) {
+                double a = Math.toRadians(guillYaw + 45 + arm * 90);
+                Vec3 d = new Vec3(-Math.sin(a), 0, Math.cos(a));
+                for (int k = 1; k <= 6; k++) {
+                    int kk = k;
+                    after(k, () -> {
+                        Vec3 at = guillAt.add(d.scale(kk * 2.0));
+                        double gy = KotmFx.groundY(level(), at.x, at.y + 3, at.z);
+                        server().sendParticles(ParticleTypes.SWEEP_ATTACK, at.x, gy + 1, at.z, 2, 0.6, 0.2, 0.6, 0);
+                        server().sendParticles(ParticleTypes.END_ROD, at.x, gy + 0.5, at.z, 6, 0.4, 0.4, 0.4, 0.05);
+                        for (LivingEntity v : KotmFx.around(level(), this, new Vec3(at.x, gy, at.z), 1.8))
+                            if (struck.add(v.getId()) && KotmFx.hit(this, v, dmg(24), true)) v.setDeltaMovement(v.getDeltaMovement().add(d.scale(0.8)).add(0, 0.4, 0));
+                    });
+                }
+            }
+            sound(net.minecraft.sounds.SoundEvents.TRIDENT_THROW, 5F, 0.6F);
+        }
+        hasImpulse = true;
+        if (guill <= 0) setNoGravity(false);
+    }
+
     @Override
     protected void combatTick(LivingEntity target) {
         updateSkin();
@@ -417,6 +489,7 @@ public class DraganEntity extends KotmBeast {
         if (winded <= 0) lockOn(alive ? target : null);
         guard(alive ? target : null);
         if (chargeTicks > 0) chargeTick(alive ? target : null);
+        if (guill > 0) guillotineTick();
         circle(alive ? target : null);
     }
 
