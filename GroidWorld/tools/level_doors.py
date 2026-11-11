@@ -34,6 +34,10 @@ SETS = {
     "sanctum": (r"^netherexp:.*$", N + "soul_slate", N + "soul_slate_bricks", N + "soul_slate_brick_stairs", N + "soul_slate_brick_slab", N + "soul_slate_brick_wall"),
     "copper": (r"^minecraft:(tuff|deepslate.*|polished_deepslate.*|cracked_deepslate.*|chiseled_deepslate|cobbled_deepslate.*|waxed_.*copper.*|redstone_lamp)$", "minecraft:tuff", "minecraft:deepslate_tiles", "minecraft:deepslate_tile_stairs", "minecraft:deepslate_tile_slab", "minecraft:deepslate_tile_wall"),
     "archaion": (r"^minecraft:(deepslate.*|polished_deepslate.*|cracked_deepslate.*|chiseled_deepslate|cobbled_deepslate.*|sculk.*)$", "minecraft:deepslate", "minecraft:deepslate_bricks", "minecraft:deepslate_brick_stairs", "minecraft:deepslate_brick_slab", "minecraft:deepslate_brick_wall"),
+    "dwemer": (r"^(groidcinematics:mb_.*|minecraft:(stone|stone_bricks|cracked_stone_bricks|mossy_stone_bricks|chiseled_stone_bricks|smooth_stone.*|stone_brick_.*|stone_slab|stone_stairs|polished_andesite.*|andesite.*|cobblestone.*))$",
+               "minecraft:stone", "minecraft:stone_bricks", "minecraft:stone_brick_stairs", "minecraft:stone_brick_slab", "minecraft:stone_brick_wall"),
+    "draugr": (r"^(groidcinematics:mb_.*|minecraft:(stone|stone_bricks|cracked_stone_bricks|mossy_stone_bricks|chiseled_stone_bricks|cobblestone.*|mossy_cobblestone.*|stone_brick_.*|stone_stairs|stone_slab|smooth_stone.*|packed_ice|snow.*|spruce_.*))$",
+               "minecraft:stone", "minecraft:stone_bricks", "minecraft:stone_brick_stairs", "minecraft:stone_brick_slab", "minecraft:stone_brick_wall"),
     "asterion": (r"^groidcinematics:asterion_.*$", A + "ancient_stone", A + "ancient_bricks", A + "ancient_stone_stairs", A + "ancient_stone_slab", A + "ancient_brick_wall"),
 }
 ODD = ("bush", "fire", "pressure_plate", "sign", "flower", "fern", "grass", "web", "button", "lever", "carpet", "candle", "pot", "banner", "vine", "leaves", "sapling", "mushroom", "torch", "hopper")

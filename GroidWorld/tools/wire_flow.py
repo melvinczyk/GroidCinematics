@@ -26,6 +26,8 @@ FLOW = {
     "copper": dict(link_min=1, link_max=2, branch_share=0.4, branch_link=1, loops=1, hall_every=3),
     "archaion": dict(link_min=1, link_max=2, branch_share=0.4, branch_link=1, loops=1, hall_every=2),
     "asterion": dict(link_min=1, link_max=2, branch_share=0.5, branch_link=2, loops=2, hall_every=3),
+    "dwemer": dict(link_min=1, link_max=2, branch_share=0.4, branch_link=1, loops=1, hall_every=2),
+    "draugr": dict(link_min=1, link_max=2, branch_share=0.45, branch_link=2, loops=1, hall_every=3),
 }
 X = "alexscaves:"
 N = "netherexp:"
@@ -38,6 +40,8 @@ CORRIDOR = {
     "sanctum": dict(wall=N + "soul_slate_bricks", floor=N + "soul_slate_tiles", post=N + "soul_slate_brick_pillar", light="soul_lantern", stairs=N + "soul_slate_tile_stairs"),
     "copper": dict(wall="deepslate_bricks", floor="polished_deepslate", post="waxed_cut_copper", light="lantern", stairs="polished_deepslate_stairs"),
     "archaion": dict(wall="deepslate_bricks", floor="polished_deepslate", post="chiseled_deepslate", light="soul_lantern", stairs="polished_deepslate_stairs"),
+    "dwemer": dict(wall="stone_bricks", floor="smooth_stone", post="groidcinematics:mb_dwemer_metal_block", light="lantern", stairs="stone_brick_stairs"),
+    "draugr": dict(wall="stone_bricks", floor="cobblestone", post="chiseled_stone_bricks", light="soul_lantern", stairs="stone_brick_stairs"),
     "asterion": dict(wall="groidcinematics:asterion_ancient_bricks", floor="groidcinematics:asterion_ancient_stone", post="groidcinematics:asterion_polished_mazesteel", light="lantern", stairs="groidcinematics:asterion_ancient_stone_stairs"),
 }
 

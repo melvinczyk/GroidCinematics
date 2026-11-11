@@ -1,0 +1,7 @@
+{
+  "parent": "mebahelcreaturesdwarven:block/template_pipe_back_smooth",
+  "textures": {
+    "1": "mebahelcreaturesdwarven:block/dwemer_metal_pipe",
+    "particle": "mebahelcreaturesdwarven:block/dwemer_metal_pipe"
+  }
+}

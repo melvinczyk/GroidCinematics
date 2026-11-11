@@ -13,7 +13,38 @@ import java.util.function.Predicate;
  */
 public final class Flow {
     /** A main stop on the way: a landmark hall, a room that may be fought in, a quiet room, a miniboss's arena. */
-    public enum Beat { HALL, ROOM, QUIET, ARENA }
+    public enum Beat { HALL, ROOM, QUIET, ARENA, GRAND }
+
+    /** A room of Raldbthar's size (85x64): a footprint this big makes a floor feel like a sprawling ruin, so a floor is sure of one or two ({@link #withGrand}). */
+    static final int GRAND_AREA = 4400;
+
+    static boolean grand(Layout.Shape s) {
+        return !s.passage() && s.conns().size() >= 2 && s.size().getX() * s.size().getZ() >= GRAND_AREA
+                && (s.kinds().contains(RoomKind.HALL) || s.kinds().contains(RoomKind.COMBAT) || s.kinds().contains(RoomKind.EXPLORE));
+    }
+
+    /**
+     * {@code script} with up to two of its halls (rooms when it has too few halls) made {@link Beat#GRAND}, one in the first half and one past the middle,
+     * as many as {@code pool} has huge rooms for (each stands once a floor).
+     */
+    static Script withGrand(Script script, List<Layout.Shape> pool) {
+        int have = 0;
+        for (Layout.Shape s : pool) if (grand(s)) have += Math.max(1, s.max());
+        int want = Math.min(2, have);
+        if (want == 0) return script;
+        List<Beat> beats = new ArrayList<>(script.beats());
+        int n = beats.size();
+        int[] aims = want == 1 ? new int[]{n / 3} : new int[]{n / 4, n * 2 / 3};
+        for (int aim : aims) {
+            int best = -1;
+            for (Beat kind : new Beat[]{Beat.HALL, Beat.ROOM})
+                if (best < 0)
+                    for (int i = 0; i < n - 1; i++)
+                        if (beats.get(i) == kind && (best < 0 || Math.abs(i - aim) < Math.abs(best - aim))) best = i;
+            if (best >= 0) beats.set(best, Beat.GRAND);
+        }
+        return new Script(beats, script.linkMin(), script.linkMax(), script.branches(), script.branchLink(), script.loops(), script.nemesis());
+    }
 
     /**
      * A set's way of building floors. {@code linkMin}-{@code linkMax}: connectors between two stops. {@code branchShare}: of a floor's rooms, the part off the main
@@ -59,6 +90,7 @@ public final class Flow {
             case ROOM -> s -> s.kinds().contains(RoomKind.COMBAT);
             case QUIET -> s -> !s.passage() && (s.kinds().contains(RoomKind.EXPLORE) || quiet(s));
             case ARENA -> s -> s.kinds().contains(RoomKind.MINIBOSS);
+            case GRAND -> Flow::grand;
         };
     }
 

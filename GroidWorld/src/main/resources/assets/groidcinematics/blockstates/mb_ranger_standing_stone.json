@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "half=lower": { "model": "mebahelelderscrollscore:block/ranger_standing_stone" },
+    "half=upper": { "model": "mebahelelderscrollscore:block/ranger_standing_stone_upper" }
+  }
+}

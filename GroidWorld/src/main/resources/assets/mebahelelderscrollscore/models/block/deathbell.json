@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "mebahelelderscrollscore:block/deathbell_texture"
+  },
+  "render_type": "cutout"
+}
