@@ -8679,5 +8679,67 @@
         "stream": false
       }
     ]
+  },
+  "dodo/ender_dragon_flap3": {
+    "subtitle": "ender_dragon_flap3",
+    "sounds": [
+      {
+        "name": "dodosmobs:entity/ender_dragon_flap3"
+      }
+    ]
+  },
+  "dodo/ender_dragon_flap4": {
+    "subtitle": "ender_dragon_flap4",
+    "sounds": [
+      {
+        "name": "dodosmobs:entity/ender_dragon_flap4"
+      }
+    ]
+  },
+  "dodo/ender_dragon_flap2": {
+    "subtitle": "ender_dragon_flap2",
+    "sounds": [
+      {
+        "name": "dodosmobs:entity/ender_dragon_flap2"
+      }
+    ]
+  },
+  "dodo/elytra_loop": {
+    "subtitle": "elytra_loop",
+    "sounds": [
+      {
+        "name": "dodosmobs:entity/elytra_loop"
+      }
+    ]
+  },
+  "dodo/skeleton_horse_death": {
+    "subtitle": "skeleton_horse_death.sub",
+    "sounds": [
+      {
+        "name": "dodosmobs:entity/skeleton_horse_death"
+      }
+    ]
+  },
+  "dodo/skeleton_hurt1": {
+    "subtitle": "skeleton_hurt1.sub",
+    "sounds": [
+      {
+        "name": "dodosmobs:entity/skeleton_hurt1"
+      }
+    ]
+  },
+  "dodo/dead_horn_roar": {
+    "subtitle": "dead_horn_roar.sub",
+    "sounds": [
+      {
+        "name": "dodosmobs:entity/dead_horn_roar"
+      }
+    ]
+  },
+  "myth/robotic_voice": {
+    "subtitle": "subtitles.groidcinematics.myth_robotic_voice",
+    "sounds": [
+      "mobs_of_mythology:entity/automaton/robotic_voice"
+    ]
   }
 }

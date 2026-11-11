@@ -2314,5 +2314,11 @@
   "block.groidcinematics.mb_hanging_moss_plant": "Hanging Moss",
   "block.groidcinematics.mb_glowing_wall_mushroom": "Glowing Wall Mushroom",
   "item.groidcinematics.mb_dwarven_arrow": "Dwarven Arrow",
-  "item.groidcinematics.mb_ebony_arrow": "Ebony Arrow"
+  "item.groidcinematics.mb_ebony_arrow": "Ebony Arrow",
+  "entity.groidcinematics.myth_automaton": "Automaton",
+  "entity.groidcinematics.dodo_dead_horn": "Dead Horn",
+  "subtitles.groidcinematics.myth_robotic_voice": "Automaton speaks",
+  "entity.groidcinematics.dodo_screen_shake": "Screen Shake",
+  "entity.groidcinematics.dodo_cm_falling_block": "Cm Falling Block",
+  "entity.groidcinematics.dodo_witherbreath": "Witherbreath"
 }
