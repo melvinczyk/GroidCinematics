@@ -271,6 +271,7 @@
 1	 They vanish in about 
 1	 Trophy
 1	 True Azazel(s).
+1	 Unnamed Monster entities from this dimension.
 1	 Wisp exchanges
 1	 You won't get it at a table: books from loot or trades only.
 2	 [
@@ -313,7 +314,7 @@
 1	 are yours. Call it a tip.
 1	 arent junk
 1	 armour
-4	 arrives.
+5	 arrives.
 2	 as 
 5	 at 
 1	 awake 
@@ -698,7 +699,7 @@
 1	 rotated 0 0 run groid helvar opening enforcer here
 1	 rotated 180 0 run groid helvar opening paladin here
 1	 ruin at 
-1	 run groid m3h summon 
+1	 run groid 
 1	 run say Test passed
 3	 run tp @s 
 1	 run tp @s ^ ^-13 ^14 facing entity 
@@ -752,6 +753,7 @@
 2	 still there=
 1	 stopped
 1	 sub boss 
+1	 summon 
 1	 t=
 1	 taken anyway
 1	 takes (vanilla magic, and every damage type
@@ -1217,7 +1219,7 @@
 1	-8
 1	-=
 1	->
-176	.
+177	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1343,7 +1345,7 @@
 1	.part
 4	.passive
 1	.pdb
-160	.png
+170	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1504,7 +1506,7 @@
 2	110
 1	11_advice
 1	11_mending
-2	12
+7	12
 1	12.5 -60 21
 1	12000
 1	125 = a quarter more than a swing. -1 leaves the move's own written numbers.
@@ -1516,7 +1518,7 @@
 1	13_here
 1	13_warden
 1	13s
-5	14
+9	14
 2	140
 1	14_slime
 2	150
@@ -1537,6 +1539,7 @@
 2	22
 1	24
 1	26
+1	260e8172-4da2-3777-82a2-395195fefbb2
 6	27
 1	2D image dimensions
 1	2beam
@@ -1549,6 +1552,8 @@
 1	34
 1	34 78 22
 1	36
+1	38c5a5c4-3cea-393a-a2d5-95cb556ad783
+1	393f9cb8-bbcf-3682-b55e-5432b5f43a83
 1	3D field dimensions
 1	3c5e8a10-9b47-4d21-a6f3-2e8d1c4b7f55
 1	3lunge
@@ -1562,6 +1567,7 @@
 1	40 ticks later (both should be full)
 1	41
 1	44
+1	45908bde-ad7b-3160-9b44-b7655303b042
 1	460
 3	48
 1	4leap
@@ -1605,6 +1611,7 @@
 1	5sweep
 1	5x3
 4	60
+1	622da77b-9f05-36ad-bbd6-364444ba58aa
 1	64
 1	65
 1	6694d52c-0985-4a24-9789-05df23c45059
@@ -1622,6 +1629,7 @@
 1	6f3a2b9e-7f0d-4f7e-9b7a-3b3e2f6c8a51
 1	70
 3	7107DE5E-7CE8-4030-940E-514C1F160890
+1	7945f735-5eb0-3582-aa71-4f81184c4a22
 1	7beam_red
 1	7c1d3b52-8a44-4f0e-9b6a-3e0f5d2c8a31
 1	7c1d3b52-8a44-4f0e-9b6a-3e0f5d2c8a32
@@ -1632,7 +1640,9 @@
 1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a03
 1	7c1d4a52-90b3-4f0e-a8c2-3b6e1d9f4a10
 1	7c2f5b41-9a3e-4d68-8f10-2b6c9d4e7a31
+1	7ca63932-5401-3559-a629-da891a88d265
 1	7d0c6e44-2f1a-4c0b-8f51-3b6a9e2d7c10
+1	7f1f66b2-5e9a-3adf-ad9d-917a7cef3c3d
 1	7f3f0d4e-5b0a-4f57-9a43-0a1c3b6e0001
 1	7f3f0d4e-5b0a-4f57-9a43-0a1c3b6e0002
 1	7storm
@@ -1642,6 +1652,7 @@
 2	8 8 7
 1	8 degrees at speed 1.4 is roughly a 10 block radius.
 1	8.0
+1	8b594799-8074-3c06-9c51-69edfc7a6bb8
 1	8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40
 1	8c7d1e2a-4b3f-4a51-9e60-1f2a3b4c5d61
 1	8c7d1e2a-4b3f-4a51-9e60-1f2a3b4c5d62
@@ -2292,6 +2303,7 @@
 1	Breathe. Everything's fine. Mostly.
 1	Breathe. I've got air. Somehow.
 1	Brighter than yesterday. Slightly. How about you?
+1	Brilliant
 3	BrokenParts
 1	Buffer size: 1..256 MiB
 1	Build the portal there and they'll link. Mostly. Portals have opinions.
@@ -2416,6 +2428,7 @@
 2	CloneSupplies
 1	Close
 1	Close. When he falls, his revenants rise.
+1	Cluster
 1	Cold out. I'd shiver, if I had anything to shiver with.
 3	Collapsing
 1	Collecting everything.
@@ -2468,7 +2481,7 @@
 1	Could not read model 
 1	Could not set the phase: 
 1	Could not spawn it.
-4	Could not spawn the 
+5	Could not spawn the 
 1	Could not spawn the Infinity Golem.
 1	Could not spawn the Mech Monstrosity.
 1	Couldn't find any 
@@ -2515,6 +2528,7 @@
 1	DEATH_COUNTDOWN only. Minimum total budget, whatever the player count
 1	DEATH_COUNTDOWN only. Multiplies the whole budget, for a softer or
 1	DEATH_COUNTDOWN: the party shares a budget of deaths, sized from the
+1	DEV
 1	DISTORTION_PARTICLE
 1	DON'T YOU DARE, 
 2	DORMANT
@@ -2582,8 +2596,28 @@
 3	Databasariosstrength
 3	Databasaroarparticles
 3	Databasartheme
+27	DatachooseSkill
+3	DatachooseSkillMuddy
+6	DataenragedDuration
+9	DataenragedIsTrue
+3	DatafireBreath
+3	DatahasEnraged
+3	DataheadRamTrue
+3	DataisAirCharge
+3	DataisAirSlam
+3	DataisAirStrike
+12	DataisAlbino
+6	DataisEnraged
+12	DataisMelanistic
+3	DataisMuddy
+9	DataisTempered
+3	DatajawEat
 3	DatalifeTime
 3	DatamaxLifeTime
+9	DatamidSkill
+3	DatamudCharge
+3	DatamudSplash
+3	DatamuddyHits
 3	DatanargaWA
 3	Datanargaattack
 3	Datanargarage
@@ -2592,6 +2626,9 @@
 3	Datanargaroarparticles
 3	Datanargastrength
 3	Datanargatheme
+3	DataonAir
+3	DataparalysisMeter
+6	DatapersecutionIsTrue
 3	DataplesWA
 3	Dataplesattacks
 3	Dataplesiroarparticles
@@ -2610,6 +2647,7 @@
 3	Datarhenoroarpartices
 3	Datarhenostrength
 3	Datarhenotheme
+27	Datasleep
 3	DatatetsuWA
 3	Datatetsuattack
 3	Datatetsurage
@@ -4089,6 +4127,7 @@
 1	Jaden's Nether Expansion is not installed.
 1	Jailer
 18	Jaw
+1	Joly
 1	Jump. I've got you.
 1	Jungle. Loud for a place so full of leaves.
 1	Junk
@@ -4105,6 +4144,7 @@
 1	KING
 1	KING_GUMBORAH_GLOW
 1	KNEEL
+1	Kaiju
 1	Kappa
 1	Keep a totem in your off hand. He drinks souls, not totems. ...I think.
 1	Keep at him. The apotheosis is slipping.
@@ -4806,6 +4846,7 @@
 6	Objective
 1	Obsidian is a friend. Lava is not.
 1	Obviously. We're helpful.
+1	Ocean
 1	Of course it is.
 1	Of course.
 1	Of everything I know to look for, you've felled 
@@ -5092,6 +5133,7 @@
 3	PounceCooldown
 3	PounceTicks
 2	Powered
+1	Prehistoric
 1	Present and glowing.
 1	Pretty here. Don't tell the zombies.
 1	Pretty well. You're one of the good ones.
@@ -5190,7 +5232,7 @@
 1	Remembering you
 1	Remnant at 
 1	Remove
-15	Removed 
+16	Removed 
 1	Renamed from dragonDropsCosmicLarva, so an older config reverts to the default.
 1	Renamed from headGlow; an older config reverts to the default.
 1	Render graph dependency cycle
@@ -5268,6 +5310,7 @@
 3	RoyalScalingParticipants
 1	Rude. Noted.
 1	Rude. Quiet it is.
+1	Rudolph
 1	Rumour. It's all rumour. And glow.
 1	Run as the server at permission 4, positioned on him: @s is him and ~ ~ ~ is
 2	Run cleared.
@@ -5702,7 +5745,7 @@
 5	TetsucabraLeapTimerATK
 7	TetsucabraWATimer
 3	Text
-42	Texture
+72	Texture
 4	TextureVariant
 1	Thank you for saying it. I mean that.
 1	Thank you, really. Keep the 
@@ -5784,7 +5827,7 @@
 1	That's you. Wearing your stuff. Rude.
 1	That's... fair.
 1	That's... not what I heard.
-7	The 
+8	The 
 1	The Abyss is open. The reef's Coral Golems are free.
 1	The Aether has a king.
 1	The Aether has queens and sliders and other old things that guard it.
@@ -6701,7 +6744,7 @@
 1	Zeta
 1	Zombies never say sorry. Have you noticed?
 2	Zone
-1	[
+2	[
 1	[%.1f s of audio, %.1f s to read] nothing it could read%n
 1	[%.1f s of audio, %.1f s to read]%n  heard : %s%n  fixed : %s%n  wisp  : %s%s%n%n
 1	[%.1f s of audio] ignored: not speech (%s)%n%n
@@ -7177,7 +7220,6 @@
 1	[hunt] {} sent for {} at {} ({} blocks)
 1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
 1	[lab] shot {}
-1	[m3hall] 
 1	[mech] {} (target {} blocks)
 1	[melkor clock] discarded: boss {}
 1	[melkor clock] gone ({}), summoned again
@@ -7358,6 +7400,7 @@
 3	\\ue612
 1	\\ue613
 11	]
+1	] 
 1	]  surfaceY=
 1	] 4 -60 12 180 0
 1	] angle, /view stop
@@ -7436,7 +7479,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-50	_
+52	_
 1	_%s
 1	_1
 3	_1.png
@@ -7579,10 +7622,12 @@
 2	a05
 1	a06
 1	a09
+1	a115b7d2-9b18-3b4d-9985-ec95b432def6
 1	a12
 1	a13
 1	a16
 1	a17
+1	a2e4d621-d1b5-356c-905b-dc82c5b6b864
 1	a41f0c7e-3b9d-4e2a-8f61-5c7d2e9b0a33
 1	aNormal
 2	aPosition
@@ -7661,6 +7706,7 @@
 2	abyssal_corrupter
 1	abyssal_corrupter_spawn_egg
 3	abyssal_summoning_altar
+1	ac24cb96-2d59-3a4b-ab42-5d9cdf3041c7
 2	ac_damage
 1	acacia_sapling
 15	acceleration
@@ -7815,6 +7861,11 @@
 1	aj.slb_te.disable_command_keyframes
 1	aj_rigs/cinder/
 1	alarm
+1	albino_anjanath
+1	albino_anjanath_no_nostril
+1	albino_barroth
+1	albino_great_girros
+1	albino_rathalos
 1	alert
 1	alerting
 1	alerts
@@ -7919,6 +7970,7 @@
 2	ambient.soul_sand_valley.additions
 3	amd64
 2	amethyst_shard
+1	amethyst_shell_barroth
 2	amigo
 4	ammo
 2	amount
@@ -8008,9 +8060,45 @@
 1	animation.SCP-096.walk
 1	animation.alpha_laser.charge
 1	animation.alpha_laser.fire
+1	animation.anjanath.hit
+1	animation.anjanath.hit,animation.anjanath.hit2,animation.anjanath.hit3,animation.anjanath.roar
+1	animation.anjanath.hit2
+1	animation.anjanath.hit3
+1	animation.anjanath.idle
+1	animation.anjanath.roar
+1	animation.anjanath.sleep
+1	animation.anjanath.sprint
+1	animation.anjanath.walk
+2	animation.barroth.hit1
+1	animation.barroth.hit1,animation.barroth.hit2,animation.barroth.hit3
+1	animation.barroth.hit1,animation.barroth.hit2,animation.barroth.hit3,animation.barroth.hit4,animation.barroth.hit5
+2	animation.barroth.hit2
+2	animation.barroth.hit3
+1	animation.barroth.hit4
+1	animation.barroth.hit5
+2	animation.barroth.idle
+4	animation.barroth.run
+2	animation.barroth.sleep
+2	animation.barroth.walk
 1	animation.believer.pray_loop
 1	animation.fire_ball
 1	animation.general_stuck
+1	animation.great_girros.hit1
+1	animation.great_girros.hit1,animation.great_girros.hit2,animation.great_girros.hit3,animation.great_girros.roar
+1	animation.great_girros.hit2
+1	animation.great_girros.hit3
+2	animation.great_girros.idle
+1	animation.great_girros.roar
+1	animation.great_girros.sleep
+2	animation.great_girros.walk
+1	animation.great_jagras.hit1
+1	animation.great_jagras.hit1,animation.great_jagras.hit2,animation.great_jagras.hit3
+1	animation.great_jagras.hit2
+1	animation.great_jagras.hit3
+1	animation.great_jagras.idle
+1	animation.great_jagras.run
+1	animation.great_jagras.sleep
+1	animation.great_jagras.walk
 1	animation.heavy_attack_idle_1
 1	animation.hierophant.attack
 1	animation.hierophant.attack_loop
@@ -8022,6 +8110,23 @@
 1	animation.idle2
 1	animation.intro_animation_pose
 1	animation.introduction_attack
+1	animation.jyuratodus.hit1
+1	animation.jyuratodus.hit1,animation.jyuratodus.hit2,animation.jyuratodus.hit3
+1	animation.jyuratodus.hit2
+1	animation.jyuratodus.hit3
+1	animation.jyuratodus.idle
+1	animation.jyuratodus.sleep
+1	animation.jyuratodus.sprint
+1	animation.jyuratodus.walk
+1	animation.rathalos.hit1
+1	animation.rathalos.hit1,animation.rathalos.hit2,animation.rathalos.hit3,animation.rathalos.hit4
+1	animation.rathalos.hit2
+1	animation.rathalos.hit3
+1	animation.rathalos.hit4
+1	animation.rathalos.idle
+1	animation.rathalos.sleep
+1	animation.rathalos.sprint
+1	animation.rathalos.walk
 2	animation.roaring_knight.
 1	animation.roaring_knight.finale
 2	animation.roaring_knight.idle
@@ -8037,6 +8142,17 @@
 2	animation.roaring_knight.ultra_slash_prepare
 1	animation.thurst
 3	animation.walk
+2	animation.zinogre.hit1
+1	animation.zinogre.hit1,animation.zinogre.hit2,animation.zinogre.hit3,animation.zinogre.roar
+1	animation.zinogre.hit1,animation.zinogre.hit2,animation.zinogre.hit5,animation.zinogre.roar
+2	animation.zinogre.hit2
+1	animation.zinogre.hit3
+1	animation.zinogre.hit5
+2	animation.zinogre.idle
+2	animation.zinogre.roar
+2	animation.zinogre.sleep
+2	animation.zinogre.sprint
+2	animation.zinogre.walk
 4	animation2
 6	animation_length
 1	animation_number
@@ -8105,8 +8221,17 @@
 1	animations/saintsdragons/latcher.animation.json
 1	animations/saintsdragons/whettled.animation.json
 1	animations/saintsdragons/winged.animation.json
+1	animations/um/anjanath.animation.json
+2	animations/um/barroth.animation.json
+2	animations/um/great_girros.animation.json
+1	animations/um/great_jagras.animation.json
+1	animations/um/jyuratodus.animation.json
+1	animations/um/rathalos.animation.json
+2	animations/um/zinogre.animation.json
 1	animations/weapon/empty.animation.json
 1	anims
+4	anjanath
+1	anjanath_no_nostril
 2	anka.
 2	annihilate
 1	annihilating
@@ -8863,6 +8988,7 @@
 1	azaztruescout
 1	azure_bluet
 6	b
+1	b911c015-5a39-32fc-8369-6a8537dd35e1
 1	b:
 1	b\\",\\"finisher\\":\\"melvin0czyk\\",\\"durationMs\\":184007,\\"participants\\":{\\"
 1	b\\",\\"finisher\\":\\"melvin0czyk\\",\\"durationMs\\":95000,\\"participants\\":{\\"
@@ -8977,6 +9103,7 @@
 1	barrel_door_close
 1	barrel_door_open
 2	barrels
+4	barroth
 1	barrow
 1	bars
 1	bartle
@@ -10123,7 +10250,7 @@
 1	clean
 1	clean/
 3	cleanse
-12	cleanup
+13	cleanup
 10	clear
 20	clear @s
 2	clear @s minecraft:diamond 0
@@ -10906,6 +11033,7 @@
 1	dev.shadowsoffire.apotheosis.adventure.loot.LootController
 1	dev.shadowsoffire.apotheosis.adventure.loot.LootRarity
 1	dev.shadowsoffire.apotheosis.adventure.loot.RarityRegistry
+1	dev_barroth
 1	devoured_vitality
 3	devourer
 2	devourer.
@@ -11329,6 +11457,7 @@
 1	dynamic/projector_screen
 1	dynamic/soft_glow
 2	dz
+1	e7379e4c-dc14-324b-8eb6-adde1fdb5f93
 1	e83c1f50-2a9d-4b76-8d04-71f6c5b2a9e3
 1	e:
 3	each
@@ -11443,6 +11572,7 @@
 1	effect give @s resistance 30 4 true
 5	effect give @s resistance infinite 255 true
 2	effect give @s saturation infinite 255 true
+1	effect.ground_hit.1
 1	effectQuality
 1	effect_amp
 1	effect_ticks
@@ -11503,7 +11633,7 @@
 1	emperor_scorpion_hurt
 1	emperor_scorpion_roar
 1	emperor_scorpion_sting
-163	empty
+252	empty
 17	empty_hand
 1	en
 1	enabel
@@ -11608,6 +11738,14 @@
 37	entity
 1	entity has any. Restored when the effect ends. 0 disables it.
 1	entity.
+1	entity.anjanath.bite
+1	entity.anjanath.charge
+1	entity.anjanath.die
+1	entity.anjanath.fire
+1	entity.anjanath.hurt
+1	entity.anjanath.living
+1	entity.anjanath.miniroar
+1	entity.anjanath.roar
 1	entity.antarchy.emperor_scorpion.glimmer
 1	entity.antarchy.hercules_beetle
 1	entity.antarchy.hercules_beetle.glimmer
@@ -11619,7 +11757,14 @@
 1	entity.antarchy.octopus_bomb.glimmer
 1	entity.antarchy.scorpion.glimmer
 2	entity.arrow.shoot
+1	entity.barroth.die
+1	entity.barroth.hit
+1	entity.barroth.living
+1	entity.barroth.persecution
+1	entity.barroth.small_roar
 5	entity.blaze.shoot
+1	entity.cod.death
+1	entity.cod.hurt
 1	entity.cow.ambient
 1	entity.cow.death
 1	entity.cow.hurt
@@ -11633,8 +11778,21 @@
 8	entity.evoker_fangs.attack
 4	entity.firework_rocket.shoot
 3	entity.generic.death
-14	entity.generic.explode
+24	entity.generic.explode
 3	entity.generic.hurt
+1	entity.great_girros.aggressive_roar
+1	entity.great_girros.die
+1	entity.great_girros.hurt
+1	entity.great_girros.idle
+1	entity.great_girros.prepare_spit
+1	entity.great_girros.spit
+1	entity.great_girros.summon
+1	entity.great_jagras.attack
+1	entity.great_jagras.bloat
+1	entity.great_jagras.die
+1	entity.great_jagras.hurt
+1	entity.great_jagras.idle
+1	entity.great_jagras.special
 1	entity.groidcinematics.
 2	entity.groidcinematics.abyssal_corrupter
 1	entity.groidcinematics.devourer_head
@@ -11652,6 +11810,13 @@
 2	entity.iron_golem.hurt
 2	entity.iron_golem.repair
 2	entity.iron_golem.step
+1	entity.jyuratodus.die
+1	entity.jyuratodus.hurt
+1	entity.jyuratodus.idle
+1	entity.jyuratodus.mud
+1	entity.jyuratodus.scream
+1	entity.jyuratodus.small
+1	entity.jyuratodus.special
 1	entity.king_gumborah.king_gumborah
 1	entity.knight.death
 1	entity.knight.draw_strong_power
@@ -11681,6 +11846,13 @@
 18	entity.player.splash.high_speed
 1	entity.polar_bear.death
 2	entity.polar_bear.warning
+1	entity.rathalos.airborne
+1	entity.rathalos.die
+1	entity.rathalos.fireball
+1	entity.rathalos.hiss
+1	entity.rathalos.hurt
+1	entity.rathalos.idle
+1	entity.rathalos.roar
 1	entity.ravager.roar
 2	entity.ravager.step
 1	entity.relicron.active
@@ -11692,14 +11864,21 @@
 1	entity.sandworm.poison_spit
 1	entity.slime.squish
 1	entity.warden.angry
-2	entity.warden.attack_impact
+6	entity.warden.attack_impact
 1	entity.warden.emerge
 1	entity.warden.heartbeat
 53	entity.warden.sonic_boom
 3	entity.warden.sonic_charge
 6	entity.wither.break_block
 2	entity.wither.death
+1	entity.zinogre.attack
+1	entity.zinogre.die
+1	entity.zinogre.fulgurhowl
+1	entity.zinogre.heavy
+1	entity.zinogre.hurt
+1	entity.zinogre.idle
 2	entity.zombie.attack_iron_door
+6	entity.zombie.break_wooden_door
 1	entity.zombie_villager.converted
 2	entity.zombie_villager.cure
 1	entity/azazel_gold.png
@@ -12106,6 +12285,7 @@
 2	favour
 4	favourite
 1	favours
+1	fb0b5eeb-1752-3a19-aa92-1d1fe92133e5
 3	fear
 1	feat_what
 8	feather
@@ -12130,6 +12310,8 @@
 1	ferocity
 5	ferral
 1	festive
+1	festive_anjanath
+1	festive_great_girros
 10	fetch
 1	fetch me
 1	fetch that
@@ -12670,6 +12852,13 @@
 1	geo/saintsdragons/latcher.geo.json
 1	geo/saintsdragons/whettled.geo.json
 1	geo/saintsdragons/winged.geo.json
+1	geo/um/anjanath.geo.json
+2	geo/um/barroth.geo.json
+2	geo/um/great_girros.geo.json
+1	geo/um/great_jagras.geo.json
+1	geo/um/jyuratodus.geo.json
+1	geo/um/rathalos.geo.json
+2	geo/um/zinogre.geo.json
 1	geo/weapon/helvar_sword.geo.json
 1	geode
 13	get
@@ -12754,6 +12943,7 @@
 1	gills
 3	gimme
 1	gimmie
+2	girros
 1	giv
 14	give
 1	give @s minecraft:bread 3
@@ -12844,6 +13034,7 @@
 2	going
 1	going to die
 5	gold
+1	gold_barroth
 3	golden
 3	golden apple
 3	golden_apple
@@ -12941,6 +13132,9 @@
 1	great job
 1	great news
 1	great work
+4	great_girros
+1	great_girros_spit
+4	great_jagras
 1	greater
 2	greater_
 1	greedyBestOf
@@ -13301,7 +13495,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-437	groidcinematics
+472	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -13313,7 +13507,7 @@
 1	groidcinematics-soulslike.toml
 1	groidcinematics/memory
 2	groidcinematics/memory/
-11	groidcinematics:
+12	groidcinematics:
 1	groidcinematics:abyss_watcher
 2	groidcinematics:abyssal_corrupter
 1	groidcinematics:altar_statue
@@ -13387,7 +13581,6 @@
 1	groidcinematics:leivekilth_tail
 1	groidcinematics:lord_of_gehinnom
 1	groidcinematics:lothric
-1	groidcinematics:m3h_
 6	groidcinematics:m3h_amphibianambient
 6	groidcinematics:m3h_arzu_damage
 6	groidcinematics:m3h_arzuroar
@@ -13506,6 +13699,53 @@
 1	groidcinematics:textures/mechmonstrosity/entities/mba03.png
 1	groidcinematics:time_eraser
 1	groidcinematics:treacherous_candle
+2	groidcinematics:um_effect.ground_hit.1
+2	groidcinematics:um_entity.anjanath.bite
+2	groidcinematics:um_entity.anjanath.charge
+1	groidcinematics:um_entity.anjanath.die
+4	groidcinematics:um_entity.anjanath.fire
+1	groidcinematics:um_entity.anjanath.hurt
+1	groidcinematics:um_entity.anjanath.living
+4	groidcinematics:um_entity.anjanath.miniroar
+2	groidcinematics:um_entity.anjanath.roar
+2	groidcinematics:um_entity.barroth.die
+2	groidcinematics:um_entity.barroth.hit
+2	groidcinematics:um_entity.barroth.living
+4	groidcinematics:um_entity.barroth.persecution
+16	groidcinematics:um_entity.barroth.small_roar
+4	groidcinematics:um_entity.great_girros.aggressive_roar
+1	groidcinematics:um_entity.great_girros.die
+1	groidcinematics:um_entity.great_girros.hurt
+1	groidcinematics:um_entity.great_girros.idle
+6	groidcinematics:um_entity.great_girros.prepare_spit
+2	groidcinematics:um_entity.great_girros.spit
+2	groidcinematics:um_entity.great_girros.summon
+4	groidcinematics:um_entity.great_jagras.attack
+2	groidcinematics:um_entity.great_jagras.bloat
+1	groidcinematics:um_entity.great_jagras.die
+1	groidcinematics:um_entity.great_jagras.hurt
+1	groidcinematics:um_entity.great_jagras.idle
+2	groidcinematics:um_entity.great_jagras.special
+1	groidcinematics:um_entity.jyuratodus.die
+1	groidcinematics:um_entity.jyuratodus.hurt
+1	groidcinematics:um_entity.jyuratodus.idle
+4	groidcinematics:um_entity.jyuratodus.mud
+4	groidcinematics:um_entity.jyuratodus.scream
+2	groidcinematics:um_entity.jyuratodus.small
+6	groidcinematics:um_entity.jyuratodus.special
+2	groidcinematics:um_entity.rathalos.airborne
+1	groidcinematics:um_entity.rathalos.die
+6	groidcinematics:um_entity.rathalos.fireball
+4	groidcinematics:um_entity.rathalos.hiss
+1	groidcinematics:um_entity.rathalos.hurt
+1	groidcinematics:um_entity.rathalos.idle
+4	groidcinematics:um_entity.rathalos.roar
+8	groidcinematics:um_entity.zinogre.attack
+2	groidcinematics:um_entity.zinogre.die
+4	groidcinematics:um_entity.zinogre.fulgurhowl
+6	groidcinematics:um_entity.zinogre.heavy
+2	groidcinematics:um_entity.zinogre.hurt
+8	groidcinematics:um_entity.zinogre.idle
 1	groidcinematics:veilkeeper
 2	groidcinematics:viewdummy
 1	groidcinematics:voice.azazel.blip
@@ -13787,7 +14027,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-732	head
+742	head
 1	head_
 30	head_anchor
 33	head_break
@@ -14759,6 +14999,8 @@
 1	item.groidcinematics.helvar_ledger.use
 1	item.pie.heal
 1	item.roaring_blade.strong_shoot
+18	item.shield.block
+40	item.shield.break
 2	item.simplyswords.
 1	item.simplyswords.greater_runic_power
 3	item.simplyswords.uniquesworditem.runefused_power.
@@ -14786,6 +15028,8 @@
 1	it|that|this|him|her|them|those|these|that thing|this thing|that guy|this guy|that one|this one|the boss|that boss|this boss|that mob|this mob|he|she|they
 1	jab
 2	jackass
+4	jade_barroth
+1	jade_barroth_snowball
 336	jaw
 1	jelly
 1	jest
@@ -14852,6 +15096,8 @@
 2	junk_removed
 11	just
 1	just now
+5	jyuratodus
+1	jyuratodus_muddy
 11	k
 2	k:
 1	k_antler
@@ -14929,6 +15175,7 @@
 1	k_upper
 1	k_vent
 1	k_winded
+1	kaiju_great_jagras
 6	kaiju_walking
 12	kaizo
 1	kaizo.music
@@ -16018,7 +16265,7 @@
 1	luxtructosaurus_ash
 1	lvl:
 3	m
-1	m3h
+3	m3h
 1	m3h.only
 1	m3h.timeout
 5	m3h_
@@ -16029,8 +16276,7 @@
 1	m3h_stun_particle
 1	m3h_terrified
 1	m3h_themeless
-2	m3hall
-1	m3hall_
+4	m3hall
 1	m_108829_
 1	m_109120_
 1	m_140497_
@@ -16295,6 +16541,11 @@
 2	medic
 5	medium
 1	medkit
+1	melanistic_anjanath
+1	melanistic_anjanath_no_nostril
+1	melanistic_barroth
+1	melanistic_great_girros
+1	melanistic_rathalos
 4	melee
 1	melee builds, since the body is about 335 blocks long and passes
 7	melkor
@@ -16753,7 +17004,7 @@
 5	move 
 1	move.forwards
 3	movehornattack
-31	movement
+41	movement
 1322	movement_active
 341	movement_mode
 3	moves
@@ -17376,6 +17627,7 @@
 218	obstacle_detection
 12	occultore
 1	ocean
+1	ocean_jyuratodus
 2	ocean_monument
 3	octopus_bomb
 1	oddaccessories
@@ -18067,6 +18319,7 @@
 3	preacher
 1	precision
 1	prefix
+1	prehistoric_anjanath
 4	preparingStarWave
 1	present
 3	pressure_breath_front
@@ -18090,7 +18343,7 @@
 2	prisoners
 1	pro
 1	proc
-18	procedure
+28	procedure
 2	progress
 1	progression
 1	progression and closer to how Terraria treats boss summons.
@@ -18266,12 +18519,13 @@
 1	rare_material
 1	rarely
 17	rarity
+4	rathalos
 1	rather
 2	ratio
 3	rattle
 1	ravager
 1	rave
-7	rawtypes
+8	rawtypes
 1	ray
 1	rays
 1	rc_bone
@@ -20206,6 +20460,7 @@
 1	stupid light
 1	stupid thing
 1	stupid wisp
+4	stygian_zinogre
 1	sub
 2	subsonic
 1	subtitles by the amara.org community
@@ -20214,7 +20469,7 @@
 1	suffocating
 1	sugar_cane
 1	sum
-20	summon
+21	summon
 7	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
@@ -21081,6 +21336,7 @@
 1	textures/slopstrocity/entity/projectile/slopstrocity_spit/slopstrocity_spit.png
 1	textures/slopstrocity/entity/slopstrocity/slopstrocity.png
 1	textures/slopstrocity/gui/bossbar/
+10	textures/um/entities/
 1	tf
 1	tha
 2	than
@@ -21960,7 +22216,24 @@
 1	ultraTicks
 1	ultraUsed
 1	ultra_slash_prepare
-6	um
+8	um
+5	um_
+1	um_circle_hit
+1	um_dragon_flame
+1	um_dragonblight
+1	um_fireblight
+1	um_iceblight
+1	um_mud_particle
+1	um_muddy
+1	um_paralysis
+1	um_paralysis_hit
+1	um_snowman
+1	um_spike_hit
+1	um_temper_state
+1	um_tempered_smoke
+1	um_thunderblight
+1	um_waterblight
+3	umall
 1	umbral_moss_replaceable
 2	umm
 1	unasked help
@@ -21969,10 +22242,10 @@
 3	unbreakable
 1	unbreaking
 1	unchanged  
-33	unchecked
+34	unchecked
 4	uncommon
 1	uncommon_material
-35	undefined
+47	undefined
 1	under a minute
 1	underside
 1	underside_ceiling_short_gap
@@ -23312,6 +23585,8 @@
 1	zamtrioswildassault
 4	zealot
 1	zilla
+5	zinogre
+1	zinogre_enraged
 1	zip it
 20	zombie
 1	zombie zombies skeleton skeletons spider spiders

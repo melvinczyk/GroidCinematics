@@ -6410,20 +6410,92 @@
       }
     ]
   },
-  "slb.lothran.heavy_slam": {"sounds": ["groidcinematics:soulslike/lothran/heavy_slam/1", "groidcinematics:soulslike/lothran/heavy_slam/2"]},
-  "slb.cast_incantation": {"sounds": ["groidcinematics:soulslike/cast_incantation"]},
-  "slb.firekeeper": {"sounds": ["groidcinematics:soulslike/firekeeper"]},
-  "slb.rekindle": {"sounds": ["groidcinematics:soulslike/rekindle"]},
-  "slb.lothran.voice": {"sounds": ["groidcinematics:soulslike/lothran/voice/1", "groidcinematics:soulslike/lothran/voice/2", "groidcinematics:soulslike/lothran/voice/3", "groidcinematics:soulslike/lothran/voice/4"]},
-  "slb.lothran.death": {"sounds": ["groidcinematics:soulslike/lothran/voice/5"]},
-  "slb.lothran.light_wave": {"sounds": ["groidcinematics:soulslike/lothran/light_wave/boss"]},
-  "slb.lothran.player_light_wave_2": {"sounds": ["groidcinematics:soulslike/lothran/light_wave/player2"]},
-  "slb.lothran.followup_light_above_attack": {"sounds": ["groidcinematics:soulslike/lothran/light_wave/boss_ultra_fast"]},
-  "slb.lothran.jump": {"sounds": ["groidcinematics:soulslike/lothran/jump/1", "groidcinematics:soulslike/lothran/jump/2"]},
-  "slb.lothran.spinning_jump": {"sounds": ["groidcinematics:soulslike/lothran/jump/3"]},
-  "slb.lothran.land": {"sounds": ["groidcinematics:soulslike/lothran/land/1", "groidcinematics:soulslike/lothran/land/2", "groidcinematics:soulslike/lothran/land/3"]},
-  "slb.lothran.slam": {"sounds": ["groidcinematics:soulslike/lothran/slam/1", "groidcinematics:soulslike/lothran/slam/2", "groidcinematics:soulslike/lothran/slam/3", "groidcinematics:soulslike/lothran/slam/4"]},
-  "slb.lothran.swing": {"sounds": ["groidcinematics:soulslike/lothran/swing/1", "groidcinematics:soulslike/lothran/swing/2", "groidcinematics:soulslike/lothran/swing/3", "groidcinematics:soulslike/lothran/swing/4", "groidcinematics:soulslike/lothran/swing/5", "groidcinematics:soulslike/lothran/swing/6", "groidcinematics:soulslike/lothran/swing/7"]},
+  "slb.lothran.heavy_slam": {
+    "sounds": [
+      "groidcinematics:soulslike/lothran/heavy_slam/1",
+      "groidcinematics:soulslike/lothran/heavy_slam/2"
+    ]
+  },
+  "slb.cast_incantation": {
+    "sounds": [
+      "groidcinematics:soulslike/cast_incantation"
+    ]
+  },
+  "slb.firekeeper": {
+    "sounds": [
+      "groidcinematics:soulslike/firekeeper"
+    ]
+  },
+  "slb.rekindle": {
+    "sounds": [
+      "groidcinematics:soulslike/rekindle"
+    ]
+  },
+  "slb.lothran.voice": {
+    "sounds": [
+      "groidcinematics:soulslike/lothran/voice/1",
+      "groidcinematics:soulslike/lothran/voice/2",
+      "groidcinematics:soulslike/lothran/voice/3",
+      "groidcinematics:soulslike/lothran/voice/4"
+    ]
+  },
+  "slb.lothran.death": {
+    "sounds": [
+      "groidcinematics:soulslike/lothran/voice/5"
+    ]
+  },
+  "slb.lothran.light_wave": {
+    "sounds": [
+      "groidcinematics:soulslike/lothran/light_wave/boss"
+    ]
+  },
+  "slb.lothran.player_light_wave_2": {
+    "sounds": [
+      "groidcinematics:soulslike/lothran/light_wave/player2"
+    ]
+  },
+  "slb.lothran.followup_light_above_attack": {
+    "sounds": [
+      "groidcinematics:soulslike/lothran/light_wave/boss_ultra_fast"
+    ]
+  },
+  "slb.lothran.jump": {
+    "sounds": [
+      "groidcinematics:soulslike/lothran/jump/1",
+      "groidcinematics:soulslike/lothran/jump/2"
+    ]
+  },
+  "slb.lothran.spinning_jump": {
+    "sounds": [
+      "groidcinematics:soulslike/lothran/jump/3"
+    ]
+  },
+  "slb.lothran.land": {
+    "sounds": [
+      "groidcinematics:soulslike/lothran/land/1",
+      "groidcinematics:soulslike/lothran/land/2",
+      "groidcinematics:soulslike/lothran/land/3"
+    ]
+  },
+  "slb.lothran.slam": {
+    "sounds": [
+      "groidcinematics:soulslike/lothran/slam/1",
+      "groidcinematics:soulslike/lothran/slam/2",
+      "groidcinematics:soulslike/lothran/slam/3",
+      "groidcinematics:soulslike/lothran/slam/4"
+    ]
+  },
+  "slb.lothran.swing": {
+    "sounds": [
+      "groidcinematics:soulslike/lothran/swing/1",
+      "groidcinematics:soulslike/lothran/swing/2",
+      "groidcinematics:soulslike/lothran/swing/3",
+      "groidcinematics:soulslike/lothran/swing/4",
+      "groidcinematics:soulslike/lothran/swing/5",
+      "groidcinematics:soulslike/lothran/swing/6",
+      "groidcinematics:soulslike/lothran/swing/7"
+    ]
+  },
   "antarchy_basilisk_death": {
     "subtitle": "subtitles.groidcinematics.antarchy_basilisk_death",
     "sounds": [
@@ -7281,6 +7353,682 @@
       },
       {
         "name": "groidcinematics:antarchy/mob/kraken/kraken_flying_sideways_loop2"
+      }
+    ]
+  },
+  "um_effect.ground_hit.1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/ground_hit1",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.anjanath.bite": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/anjanath_bite",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_bite2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.anjanath.charge": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/anjanath_charge1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_charge2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.anjanath.die": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/anjanath_die1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_die2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.anjanath.fire": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/anjanath_fire",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.anjanath.hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/anjanath_hurt1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_hurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_hurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_hurt4",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.anjanath.living": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/anjanath_living1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_living2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_living3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_living4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_living5",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.anjanath.miniroar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/anjanath_miniroar1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_miniroar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/anjanath_miniroar3",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.anjanath.roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/anjanath_roar",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.barroth.die": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/barroth_die1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/barroth_die2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.barroth.hit": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/barroth_hit1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/barroth_hit2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/barroth_hit3",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.barroth.living": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/barroth_living1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/barroth_living2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.barroth.persecution": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/barroth_persecution_start",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.barroth.small_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/barroth_roar1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/barroth_roar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/barroth_roar3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/barroth_roar4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/barroth_roar5",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_girros.aggressive_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_girros_aggresiveroar1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_girros_aggressiveroar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_girros_aggressiveroar3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_girros_aggressiveroar4",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_girros.die": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_girros_die",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_girros.hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_girros_hurt1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_girros_hurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_girros_hurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_girros_hurt4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_girros_hurt5",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_girros.idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_girros_idle1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_girros_idle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_girros_idle3",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_girros.prepare_spit": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_girros_preparespit",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_girros_preparespit2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_girros.spit": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_girros_spit1",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_girros.summon": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_girros_summon",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_jagras.attack": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_jagras_attack1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_jagras_attack2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_jagras.bloat": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_jagras_bloat1",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_jagras.die": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_jagras_die1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_jagras_die2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_jagras.hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_jagras_hurt1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_jagras_hurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_jagras_hurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_jagras_hurt4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_jagras_hurt5",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_jagras.idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_jagras_idle1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_jagras_idle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_jagras_idle3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/great_jagras_idle5",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.great_jagras.special": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/great_jagras_special1",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.jyuratodus.die": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/jyuratodus_die1",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.jyuratodus.hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/jyuratodus_hurt1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/jyuratodus_hurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/jyuratodus_hurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/jyuratodus_hurt4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/jyuratodus_hurt5",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.jyuratodus.idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/jyuratodus_idle1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/jyuratodus_idle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/jyuratodus_idle3",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.jyuratodus.mud": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/jyuratodus_mud",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.jyuratodus.scream": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/jyuratodus_scream1",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.jyuratodus.small": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/jyuratodus_small1",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.jyuratodus.special": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/jyuratodus_special1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/jyuratodus_special2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.rathalos.airborne": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/rathalos_airborne1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_airborne2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_airborne3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_airborne4",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.rathalos.die": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/rathalos_die",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_die2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_die3",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.rathalos.fireball": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/rathalos_fireball1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_fireball2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.rathalos.hiss": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/rathalos_hiss",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_hiss2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_hiss3",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.rathalos.hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/rathalos_hurt1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_hurt2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.rathalos.idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/rathalos_idle1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_idle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_idle3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_idle4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_idle5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_idle6",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.rathalos.roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/rathalos_roar1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_roar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_roar3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/rathalos_roar4",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.zinogre.attack": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/zinogre_attack1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_attack2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.zinogre.die": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/zinogre_die",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.zinogre.fulgurhowl": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/zinogre_fulgurhowl1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_fulgurhowl2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.zinogre.heavy": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/zinogre_heavy1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_heavy2",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.zinogre.hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/zinogre_hurt1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_hurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_hurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_hurt4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_hurt5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_hurt6",
+        "stream": false
+      }
+    ]
+  },
+  "um_entity.zinogre.idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:um/zinogre_idle1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_idle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_idle3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_idle4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:um/zinogre_idle5",
+        "stream": false
       }
     ]
   }

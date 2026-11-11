@@ -16,7 +16,8 @@ import org.slf4j.Logger;
  * timer, a landed hit, a roar on taking a target), so nothing is forced: the player stands as an unkillable target, provokes the monster and turns to face it,
  * and each attack animation the monster starts (read off the client's animationprocedure, or the swing for Bulldrome and Popo, which only swing) is shot four times as it
  * plays: {@code m3hall_<mob>_<animation>_<1-4>.png}. Each monster fights for {@link #TIMEOUT} ticks ({@code -Pm3htimeout}); the log names
- * what was not seen ({@code [m3hall]}). {@code -Pm3honly=arzuros,barioth} films a few.
+ * what was not seen ({@code [m3hall]}). {@code -Pm3honly=arzuros,barioth} films a few. {@code -Pautoshot=umall} does the same for the Unnamed Monster ports
+ * (added/unnamed): {@code umall_<mob>_<animation>_<1-4>.png}, log {@code [umall]}.
  */
 final class M3hShots {
     private static final Logger LOG = LogUtils.getLogger();
@@ -38,16 +39,42 @@ final class M3hShots {
             {"zamtrios", "16", "zamtriosattack1,zamtriosattack2,zamtriosattack3,zamtriosattack4,zamtriosattack5,zamtriosroar,zamtrioswildassault,leap"},
     };
 
+    /** The Unnamed Monster ports: their skills' animations (what the procedures setAnimation). */
+    private static final String[][] UM_MOBS = {
+            {"anjanath", "14", "animation.anjanath.hit,animation.anjanath.hit2,animation.anjanath.hit3,animation.anjanath.roar"},
+            {"barroth", "12", "animation.barroth.hit1,animation.barroth.hit2,animation.barroth.hit3"},
+            {"jade_barroth", "12", "animation.barroth.hit1,animation.barroth.hit2,animation.barroth.hit3,animation.barroth.hit4,animation.barroth.hit5"},
+            {"great_girros", "12", "animation.great_girros.hit1,animation.great_girros.hit2,animation.great_girros.hit3,animation.great_girros.roar"},
+            {"great_jagras", "12", "animation.great_jagras.hit1,animation.great_jagras.hit2,animation.great_jagras.hit3"},
+            {"jyuratodus", "12", "animation.jyuratodus.hit1,animation.jyuratodus.hit2,animation.jyuratodus.hit3"},
+            {"rathalos", "14", "animation.rathalos.hit1,animation.rathalos.hit2,animation.rathalos.hit3,animation.rathalos.hit4"},
+            {"zinogre", "14", "animation.zinogre.hit1,animation.zinogre.hit2,animation.zinogre.hit3,animation.zinogre.roar"},
+            {"stygian_zinogre", "14", "animation.zinogre.hit1,animation.zinogre.hit2,animation.zinogre.hit5,animation.zinogre.roar"},
+    };
+
+    /** The run: its frame and log prefix, and the registry and command namespace of its mobs. */
+    private static String TAG = "m3hall", NS = "m3h";
+
     /** Whether the arena is the Plesioth's pool. */
     private static final boolean[] pool = {false};
 
     private M3hShots() {}
 
     private static void log(String s) {
-        LOG.info("[m3hall] " + s);
+        LOG.info("[" + TAG + "] " + s);
     }
 
     static void plan() {
+        plan("m3hall", "m3h", MOBS);
+    }
+
+    static void umPlan() {
+        plan("umall", "um", UM_MOBS);
+    }
+
+    private static void plan(String tag, String ns, String[][] mobs) {
+        TAG = tag;
+        NS = ns;
         String only = System.getProperty("m3h.only", "");
         List<String> want = only.isEmpty() ? null : List.of(only.split(","));
         AutoShot.step((mc, p) -> {
@@ -63,12 +90,12 @@ final class M3hShots {
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             return true;
         });
-        for (String[] m : MOBS) if (want == null || want.contains(m[0])) mob(m);
+        for (String[] m : mobs) if (want == null || want.contains(m[0])) mob(m);
         AutoShot.step((mc, p) -> { log("done"); return true; });
     }
 
     private static void mob(String[] m) {
-        String name = m[0], type = "groidcinematics:m3h_" + name;
+        String name = m[0], type = "groidcinematics:" + NS + "_" + name;
         Set<String> expect = new LinkedHashSet<>(List.of(m[2].split(",")));
         Set<String> seen = new LinkedHashSet<>();
         List<int[]> pending = new ArrayList<>();          // {ticks left to frame 1.., index into names}
@@ -92,7 +119,7 @@ final class M3hShots {
         AutoShot.wait(20);
         AutoShot.step((mc, p) -> {
             log("summon " + name);
-            AutoShot.cmd(p, "execute positioned 0.5 -60 " + (0.5 + Integer.parseInt(m[1])) + " run groid m3h summon " + name);
+            AutoShot.cmd(p, "execute positioned 0.5 -60 " + (0.5 + Integer.parseInt(m[1])) + " run groid " + NS + " summon " + name);
             return true;
         });
         AutoShot.wait(10);
@@ -130,7 +157,7 @@ final class M3hShots {
             for (int[] s : new ArrayList<>(pending)) {
                 s[0]++;
                 for (int i = 0; i < FRAMES.length; i++)
-                    if (s[0] == FRAMES[i]) AutoShot.grab(mc, "m3hall_" + name + "_" + names.get(s[1]) + "_" + (i + 1) + ".png");
+                    if (s[0] == FRAMES[i]) AutoShot.grab(mc, TAG + "_" + name + "_" + names.get(s[1]) + "_" + (i + 1) + ".png");
                 if (s[0] >= FRAMES[FRAMES.length - 1]) pending.remove(s);
             }
             boolean all = seen.containsAll(expect) && pending.isEmpty();
