@@ -444,14 +444,16 @@ final class PortShots {
             case "queen" -> new String[] {"echo_volley", "heavy_light", "orbit", "reversal", "blink"};
             case "nightmare" -> new String[] {"bite", "tail_spike", "eclipse", "swoop", "hag_ride", "night_terror"};
             case "basilisk" -> new String[] {"gaze", "bite", "strike", "coil", "shed"};
+            case "emperor_scorpion" -> new String[] {"snap", "sting", "venom", "pin", "tail_sweep", "burrow"};
             default -> new String[0];
         };
         for (String move : moves) {
-            boolean swim = move.equals("maelstrom"), hut = move.equals("uproot"), close = move.equals("coil") || move.equals("tail_spike");     // close: 3 blocks behind it
+            boolean swim = move.equals("maelstrom"), hut = move.equals("uproot"), close = move.equals("coil") || move.equals("tail_spike") || move.equals("tail_sweep"), front = move.equals("pin");     // close: 3 blocks behind it
             AutoShot.step((mc, p) -> {
                 // within its reach (12 blocks off its centre on the shore), in the pool, or in the hut
                 AutoShot.cmd(p, hut ? "tp @s 0.5 -60 -16 0 10" : swim ? "tp @s 0.5 -61.5 18 0 10"
                         : close ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^-3 run tp @p ~ -60 ~"
+                        : front ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^4 run tp @p ~ -60 ~"
                         : "execute at @e[type=" + type + ",limit=1,sort=nearest] positioned ~4 -60 ~-9 run tp @s ~ ~ ~");     // off its shoulder, ten blocks: in frame, inside a basilisk's gaze
                 AutoShot.cmd(p, "execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=" + type + ",limit=1,sort=nearest] feet");
                 if (!move.equals("gaze")) AutoShot.cmd(p, "execute as @s at @s run tp @s ~ ~ ~ ~-25 ~");     // the boss off to one side of the player, not behind it
