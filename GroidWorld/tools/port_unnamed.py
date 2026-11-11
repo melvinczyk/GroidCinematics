@@ -109,7 +109,7 @@ def post(s):
 
 
 def tune(s):
-    """Our tuning (0.193.0; the Java side is UmCombat): the skill animations at UmCombat.TEMPO, and the freezes (slowness 10 and up) that hold a monster
+    """Our tuning (0.194.0; the Java side is UmCombat): the skill animations at UmCombat.TEMPO, and the freezes (slowness 10 and up) that hold a monster
     still through one shortened with them. Idempotent."""
     s = re.sub(r'new AnimationController\(this, "procedure", (\d+), this::procedurePredicate\)(?!\.setAnimationSpeed)',
                r'new AnimationController(this, "procedure", \1, this::procedurePredicate).setAnimationSpeed(UmCombat.TEMPO)', s)
