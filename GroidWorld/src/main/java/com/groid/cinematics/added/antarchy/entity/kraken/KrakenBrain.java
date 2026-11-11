@@ -91,11 +91,12 @@ final class KrakenBrain {
         this.k = kraken;
         this.read = new TargetRead(kraken);
         this.mind = new Mind(kraken.getRandom(), 1.4);
-        mind.runs(2, 4);
+        mind.runs(3, 5);
+        mind.breaks(20, 20);
         mind.add("swing_left", r -> limbFit("swing_left", LEFT_ARM, 0.45, 0.95, 3.2) ? 5 : 0, r -> start(2, r)).cooldown(26).then("swing_right", 0.45);
         mind.add("swing_right", r -> limbFit("swing_right", RIGHT_ARM, 0.45, 0.95, 3.2) ? 5 : 0, r -> start(3, r)).cooldown(26).then("swing_left", 0.45);
         mind.add("grab", r -> limbFit("grab", LEFT_ARM, 0.45, 0.95, 3.0) ? 4 + (r.shielding() ? 4 : 0) + (r.standingStill() ? 2 : 0) : 0, r -> start(1, r)).cooldown(100);
-        mind.add("slam", r -> limbFit("attack", LEFT_ARM, 0.85, 1.2, 4.5) || limbFit("attack", RIGHT_ARM, 0.85, 1.2, 4.5) ? 3 : 0, r -> start(4, r)).cooldown(50);
+        mind.add("slam", r -> limbFit("slam", LEFT_ARM, 0.95, 1.2, 4.5) || limbFit("slam", RIGHT_ARM, 0.95, 1.2, 4.5) ? 4 : 0, r -> start(4, r)).cooldown(50);
         mind.add("breach", r -> r.edge() >= 14 && r.edge() <= 32 && (k.kiteTicks() >= 40 || r.fleeing() || r.ranged()) && k.breachLaneClear() ? 7 : 0,
                 r -> start(5, r)).cooldown(160);
         mind.add("reel", r -> r.edge() >= 10 && r.edge() <= 34 && Math.abs(r.height() - 20) < 30 && k.clearStrike(r.target())
@@ -128,13 +129,15 @@ final class KrakenBrain {
             tickCloud(level);
             tickArcs(level);
             if (Mind.devRig && k.tickCount % 2 == 0) showRig(level);
+            if (Mind.devRig && !Mind.devHold && k.tickCount % 10 == 0)
+                org.slf4j.LoggerFactory.getLogger("antarchy-brain").info("[antbrain] state {} left {} intent {} roar {} edge {}", k.getAttackState(), k.actionTicksLeft(), mind.intent(), k.isRoaring(), (int) read.edge());
         }
     }
 
     /** Dev: the server's idea of both arms now, as end rods (they should sit on the arms the client draws). */
     private void showRig(ServerLevel level) {
         int st = k.getAttackState();
-        String clip = switch (st) { case 1 -> "grab"; case 2 -> "swing_left"; case 3 -> "swing_right"; case 4, 5 -> "attack"; case REEL -> "reel"; default -> null; };
+        String clip = switch (st) { case 1 -> "grab"; case 2 -> "swing_left"; case 3 -> "swing_right"; case 4 -> "slam"; case 5 -> "attack"; case REEL -> "reel"; default -> null; };
         int elapsed = clip == null ? 0 : actionLength(st) - k.actionTicksLeft();
         if (st == 1) elapsed = 64 + LAG - k.actionTicksLeft();
         Map<String, double[]> extra = st == REEL ? reelExtra() : Map.of();
@@ -204,7 +207,7 @@ final class KrakenBrain {
             case 1 -> { aimLimb("grab", LEFT_ARM, 0.45, 0.95); read.tell(k.position()); }
             case 2 -> aimLimb("swing_left", LEFT_ARM, 0.45, 0.95);
             case 3 -> aimLimb("swing_right", RIGHT_ARM, 0.45, 0.95);
-            case 4 -> { if (!aimLimb("attack", LEFT_ARM, 0.85, 1.2)) aimLimb("attack", RIGHT_ARM, 0.85, 1.2); }
+            case 4 -> { if (!aimLimb("slam", LEFT_ARM, 0.95, 1.2)) aimLimb("slam", RIGHT_ARM, 0.95, 1.2); }
             case REEL -> {
                 k.setReelAim(reelAim(target));
                 read.tell(k.position());
@@ -364,20 +367,20 @@ final class KrakenBrain {
     }
 
     List<LivingEntity> swingHits(boolean right, int elapsed) {
-        if (elapsed < LAG + 9 || elapsed > LAG + 19) return List.of();
+        if (elapsed < LAG + 10 || elapsed > LAG + 18) return List.of();
         return sweep(right ? "swing_right" : "swing_left", right ? RIGHT_ARM : LEFT_ARM, elapsed, 2.2, Map.of());
     }
 
     List<LivingEntity> slamHits(int elapsed) {
-        if (elapsed < LAG + 17 || elapsed > LAG + 24) return List.of();
-        List<LivingEntity> out = new ArrayList<>(sweep("attack", LEFT_ARM, elapsed, 3.0, Map.of()));
-        out.addAll(sweep("attack", RIGHT_ARM, elapsed, 3.0, Map.of()));
+        if (elapsed < LAG + 18 || elapsed > LAG + 24) return List.of();
+        List<LivingEntity> out = new ArrayList<>(sweep("slam", LEFT_ARM, elapsed, 3.0, Map.of()));
+        out.addAll(sweep("slam", RIGHT_ARM, elapsed, 3.0, Map.of()));
         return out;
     }
 
     /** Where the slam's hands come down now (for its splash). */
     Vec3[] slamHands(int elapsed) {
-        Vec3[] l = limbNow("attack", LEFT_ARM, elapsed, Map.of()), r = limbNow("attack", RIGHT_ARM, elapsed, Map.of());
+        Vec3[] l = limbNow("slam", LEFT_ARM, elapsed, Map.of()), r = limbNow("slam", RIGHT_ARM, elapsed, Map.of());
         return new Vec3[] {l[l.length - 2], r[r.length - 2]};
     }
 

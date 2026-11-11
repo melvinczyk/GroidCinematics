@@ -62,6 +62,10 @@ public final class Mind {
     private @Nullable String queued;
     private int queuedFor, recover, reposition, runLength, run;
     private Intent intent = Intent.PRESS;
+    private int repositionMin = 40, repositionSpread = 30;
+
+    /** How long it breaks off after a run of moves: {@code min} to {@code min + spread} ticks. */
+    public void breaks(int min, int spread) { repositionMin = min; repositionSpread = spread; }
 
     public Mind(RandomSource random, double temperature) {
         this.random = random;
@@ -143,6 +147,11 @@ public final class Mind {
             pool.add(m);
             scores.add(s);
         }
+        if (devRig && read.target() != null && (!pool.isEmpty() || read.boss().tickCount % 20 == 0)) {
+            StringBuilder sb = new StringBuilder();
+            for (Move m : moves.values()) sb.append(' ').append(m.name).append('=').append(cooling.containsKey(m.name) ? "cd" : String.format("%.1f", m.fit.applyAsDouble(read)));
+            LOG.info("[antbrain] fits{} | edge {} dist {} h {} bearing {}", sb, (int) read.edge(), (int) read.distance(), (int) read.height(), read.bearing());
+        }
         if (pool.isEmpty()) return null;
         // the best three, drawn by score^(1/temperature)
         List<Integer> order = new ArrayList<>();
@@ -181,7 +190,7 @@ public final class Mind {
         if (queued == null && runLength > 0 && ++run >= runLength) {
             run = 0;
             runs(Math.max(1, runLength - 1), runLength + 1);
-            reposition(40 + random.nextInt(30));
+            reposition(repositionMin + random.nextInt(Math.max(1, repositionSpread)));
         }
         m.start.accept(read);
     }

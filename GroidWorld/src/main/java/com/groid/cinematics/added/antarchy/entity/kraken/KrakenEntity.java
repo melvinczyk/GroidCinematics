@@ -231,7 +231,8 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
    private static final RawAnimation GRAB_ANIM = RawAnimation.begin().thenPlay("grab");
    private static final RawAnimation SWING_LEFT_ANIM = RawAnimation.begin().thenPlay("swing_left");
    private static final RawAnimation SWING_RIGHT_ANIM = RawAnimation.begin().thenPlay("swing_right");
-   private static final RawAnimation SLAM_ANIM = RawAnimation.begin().thenPlay("attack");
+   private static final RawAnimation SLAM_ANIM = RawAnimation.begin().thenPlay("slam");     // GROID: the slam has its own clip; the breach keeps Antarchy's "attack"
+   private static final RawAnimation BREACH_ANIM = RawAnimation.begin().thenPlay("attack");
    private static final RawAnimation DEATH_ANIM = RawAnimation.begin().thenPlay("death");
    private static final Vec3 GRAB_ANCHOR_LOCAL = new Vec3(1.375D, 13.96875D, -0.78125D);
    private final ServerBossEvent bossEvent = new EntityLinkedServerBossEvent(this, Component.translatable("entity.antarchy.kraken"), BossBarColor.BLUE, BossBarOverlay.PROGRESS);
@@ -388,6 +389,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          case 9 -> SPIN_ANIM;
          case 10 -> SPEW_ANIM;
          case 11 -> FLINCH_ANIM;
+         case 12 -> BREACH_ANIM;
          default -> IDLE_ANIM;
       };
       return state.setAndContinue(anim);
@@ -1216,7 +1218,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
                this.knockAway(victim, 2.4D, 0.75D);
             }
          }
-         if (elapsed == KrakenBrain.LAG + 19) {
+         if (elapsed == KrakenBrain.LAG + 20) {
             for (Vec3 hand : this.brain.slamHands(elapsed)) {
                serverLevel.sendParticles(GlimmerEchoes.particle(this, ParticleTypes.SPLASH), hand.x, hand.y, hand.z, 50, 2.5D, 0.6D, 2.5D, 0.2D);
                serverLevel.sendParticles(ParticleTypes.EXPLOSION, hand.x, hand.y, hand.z, 2, 1.0D, 0.3D, 1.0D, 0.0D);
@@ -1372,7 +1374,9 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          this.trackMovementProgress(destination, target);
       }
 
-      this.getMoveControl().setWantedPosition(destination.x, destination.y, destination.z, this.isPhaseTwo() ? 1.2D : 1.1D);
+      // GROID: it does not drift after a target that gets away: past 14 blocks it surges (up to 2.6x), so thrown or fleeing prey is back in its arms' reach in a second or two
+      double surge = 1.0D + Mth.clamp((this.edgeDistance(target) - 14.0D) / 10.0D, 0.0D, 1.6D);
+      this.getMoveControl().setWantedPosition(destination.x, destination.y, destination.z, (this.isPhaseTwo() ? 1.2D : 1.1D) * surge);
    }
 
    private void tickPatrolMovement() {
@@ -2260,7 +2264,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
                this.setAnimationState(5);
                return;
             case 5:
-               this.setAnimationState(5);
+               this.setAnimationState(12);
                return;
             case 0:
                this.setAnimationState(0);

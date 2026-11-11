@@ -97,6 +97,9 @@ def chain(root, n=6):
     return [root] + ['%s%d' % (root, i) for i in range(2, n + 1)]
 
 
+GRAB_TILT, GRAB_PHI, GRAB_CURL = float(os.environ.get('GT', 40)), float(os.environ.get('GP', 15)), float(os.environ.get('GC', -3))
+
+
 def kraken():
     d = load('kraken')
     A = d['animations']
@@ -200,6 +203,73 @@ def kraken():
         c.key(0.15, t + '3', rot=[22, 0, 0])
         c.key(0.5, t, rot=[-4 * (1 if FRONT[t] < 0 else -1), 0, 0])
     A['flinch'] = c.build()
+
+    # The arm moves, re-made to strike where the target stands. Antarchy's swings, slam and grab waved the arms 10 to 30 blocks over the ground
+    # (the hits were discs round the body, so nobody saw); with the hits on the limb itself they must come down. The shoulder hangs 26 blocks up
+    # and the arm is 30 long: tilted `theta` from straight down toward the bearing `phi` (0 the front, 90 its own side, negative across the body)
+    # the hand rakes the ground about 15 blocks out.
+    def tilt(side, theta, phi):
+        return [-theta * math.cos(math.radians(phi)), 0, -side * theta * math.sin(math.radians(phi)) + side * 17.5]
+
+    # swing: the arm hauls up and back (the tell, 0.4 s), drops, and scythes low from its own side right across the front (contact 0.5-0.85 s),
+    # the segments trailing then whipping through; the body leans into it and follows the arm round; a long heavy recovery.
+    for name, side, L in (('swing_left', 1, 'l'), ('swing_right', -1, 'r')):
+        c = Clip(idle, 2.0)
+        sh = L + '_shoulder'
+        for t, th, ph in ((0.2, 52, 125), (0.4, 78, 140), (0.5, 42, 112), (0.62, 44, 60), (0.74, 44, 5), (0.85, 45, -42), (1.0, 64, -62), (1.35, 30, -10), (1.7, 8, 40)):
+            c.key(t, sh, rot=tilt(side, th, ph))
+        segs = [L + '_arm', L + '_arm2', L + '_arm3', L + '_arm4', L + '_hand']
+        for i, b in enumerate(segs):
+            c.key(0.4, b, rot=[10 + 3 * i, 0, -side * (6 + 2 * i)])               # cocked, curled back
+            c.key(0.55 + 0.02 * i, b, rot=[4, 0, side * (5 + 2 * i)])              # trailing the shoulder
+            c.key(0.8 + 0.03 * i, b, rot=[-3 - 2 * i, 0, -side * (4 + 3 * i)])     # whipping through
+            c.key(1.1 + 0.04 * i, b, rot=[-6 - 3 * i, 0, -side * (8 + 2 * i)])     # carried on past
+            c.key(1.6, b, rot=[0, 0, 0])
+        c.key(0.4, 'body', rot=[-5, 14 * side, -4 * side], pos=[0, 14, 6])
+        c.key(0.62, 'body', rot=[7, -4 * side, 3 * side], pos=[0, -30, -8])
+        c.key(0.85, 'body', rot=[8, -20 * side, 5 * side], pos=[0, -34, -10])
+        c.key(1.3, 'body', rot=[3, -10 * side, 2 * side], pos=[0, -10, -3])
+        c.key(0.4, 'jaw', rot=[-18, 0, 0])
+        c.key(0.9, 'jaw', rot=[2, 0, 0])
+        A[name] = c.build()
+
+    # slam: it rears, both arms thrown up and back over its head (0.75 s: a long tell), then the whole body drops and the arms come down together
+    # on the ground in front (contact 0.95-1.15 s); they lie there a moment before it drags them back.
+    c = Clip(idle, 2.0)
+    for side, L in ((1, 'l'), (-1, 'r')):
+        sh = L + '_shoulder'
+        for t, th, ph in ((0.3, 60, 150), (0.75, 150, 172), (0.95, 60, 14), (1.02, 41, 10), (1.3, 40, 10), (1.6, 22, 30)):
+            c.key(t, sh, rot=tilt(side, th, ph))
+        for i, b in enumerate([L + '_arm', L + '_arm2', L + '_arm3', L + '_arm4', L + '_hand']):
+            c.key(0.75, b, rot=[14 + 3 * i, 0, 0])
+            c.key(0.93 + 0.015 * i, b, rot=[8 + 2 * i, 0, 0])
+            c.key(1.04 + 0.015 * i, b, rot=[-4 - i, 0, 0], scale=[1, 1.06, 1])
+            c.key(1.3, b, rot=[-2, 0, 0], scale=[1, 1, 1])
+    c.key(0.3, 'body', rot=[-8, 0, 0], pos=[0, 12, 8])
+    c.key(0.75, 'body', rot=[-20, 0, 0], pos=[0, 40, 22], scale=[0.96, 1.1, 0.96])
+    c.key(1.02, 'body', rot=[16, 0, 0], pos=[0, -60, -16], scale=[1.1, 0.86, 1.1])
+    c.key(1.3, 'body', rot=[10, 0, 0], pos=[0, -44, -10], scale=[1, 1, 1])
+    c.key(1.7, 'body', rot=[2, 0, 0], pos=[0, -8, 0])
+    c.key(0.7, 'jaw', rot=[-34, 0, 0])
+    c.key(1.05, 'jaw', rot=[4, 0, 0])
+    A['slam'] = c.build()
+
+    # grab: Antarchy's reach passed 15 to 24 blocks up. The reach (0.5-0.875 s) now goes out low in front, the hooked hand at the target's height;
+    # the lift, the hold overhead and the throw are theirs.
+    g = A['grab']['bones']['l_shoulder']['rotation']
+    for k in list(g):
+        if 0.45 <= float(k) <= 0.9:
+            g[k] = {'vector': [-GRAB_TILT * math.cos(math.radians(GRAB_PHI)), 0, -GRAB_TILT * math.sin(math.radians(GRAB_PHI))]}
+    for b in ('l_arm', 'l_arm2', 'l_arm3'):
+        g = A['grab']['bones'][b]['rotation']
+        for k in list(g):
+            if 0.35 <= float(k) <= 0.9:
+                v = first({k: g[k]})
+                g[k] = {'vector': [GRAB_CURL, v[1], v[2]]}
+    kf = lambda keys: {('%g' % t): {'post': {'vector': v}, 'lerp_mode': 'catmullrom'} for t, v in keys}
+    A['grab']['bones']['body'] = {       # it had none: the whole body now stoops on the reach, seven blocks, and heaves back up with its catch
+        'position': kf([(0, [0, 218.48, 0]), (0.3, [0, 236, 8]), (0.55, [0, 140, -16]), (0.875, [0, 144, -14]), (1.35, [0, 232, 4]), (3.0, [0, 218.48, 0])]),
+        'rotation': kf([(0, [1.3, 0, 0]), (0.3, [-7, 0, 0]), (0.55, [13, 0, 0]), (0.875, [12, 0, 0]), (1.35, [-4, 0, 0]), (3.0, [1.3, 0, 0])])}
     save('kraken', d)
 
 
