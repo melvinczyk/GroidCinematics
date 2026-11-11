@@ -79,3 +79,6 @@ pushed into the trunk pushes back a little (a Bullfango a lot, an Uragaan barely
   hitboxes), `BeastBody` profiles, `BeastParts` zones, kit move reach/areas (dashes 1.3x faster), the reach gate's swing, Unnamed skill reach
   clocks, Anjanath's breath. One constant, `beast/BeastScale.java`. The originals' own fixed-size procedure effects (some Unnamed skills' radii) are
   not scaled.
+- **No custom pushing, no centre spray (0.198.0)**: `BeastBody.separate` is off (it shoved the player ahead of a beast that walks up to touch,
+  so it chased forever and never attacked: Anjanath stayed 12.6 blocks off for 700 ticks). Kit telegraphs no longer spray the move's particles at the
+  beast's middle (looked like the ground breaking under it); a dash marks its lane ahead and trails dust behind, a ring starts out from the middle.

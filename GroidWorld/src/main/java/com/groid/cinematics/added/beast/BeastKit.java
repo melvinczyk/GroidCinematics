@@ -303,17 +303,19 @@ public final class BeastKit {
             return;
         }
         if (r.t % 2 != 0) return;
-        Vec3 o = switch (d.kind) {
-            case SPIN, COMBO -> tail(mob);
-            case DASH, LEAP, SHOCK -> mob.position().add(0, 0.2, 0);
-            default -> origin(mob, d.origin);
-        };
-        level.sendParticles(d.fx, o.x, o.y, o.z, 4, 0.3, 0.2, 0.3, 0.02);
+        // the part that will strike glows; nothing at the beast's middle (a dash, leap or body slam has no part to show: the animation is its telegraph,
+        // and a dash marks the lane it will run), or the ground seemed to crack under its feet for the whole windup
+        if (d.kind != Kind.DASH && d.kind != Kind.LEAP && d.kind != Kind.SHOCK) {
+            Vec3 o = d.kind == Kind.SPIN || d.kind == Kind.COMBO ? tail(mob) : origin(mob, d.origin);
+            level.sendParticles(d.fx, o.x, o.y, o.z, 4, 0.3, 0.2, 0.3, 0.02);
+        }
         if (d.kind == Kind.DASH) {   // the lane it will run
             LivingEntity t = mob.getTarget();
             if (t != null) {
                 Vec3 dir = new Vec3(t.getX() - mob.getX(), 0, t.getZ() - mob.getZ()).normalize();
-                for (int i = 2; i < 10; i += 2) level.sendParticles(ParticleTypes.SMOKE, mob.getX() + dir.x * i, mob.getY() + 0.1, mob.getZ() + dir.z * i, 1, 0.2, 0, 0.2, 0);
+                BeastBody.Profile bp = BeastBody.of(mob);
+                double from = bp == null ? 2 : bp.front();
+                for (int i = 0; i < 8; i += 2) level.sendParticles(ParticleTypes.SMOKE, mob.getX() + dir.x * (from + i), mob.getY() + 0.1, mob.getZ() + dir.z * (from + i), 1, 0.2, 0, 0.2, 0);
             }
         }
         if (r.t == 2) level.playSound(null, mob.blockPosition(), SoundEvents.RAVAGER_STUNNED, SoundSource.HOSTILE, 1.4F, 0.7F + mob.getRandom().nextFloat() * 0.2F);
@@ -368,7 +370,7 @@ public final class BeastKit {
                     mob.yBodyRot = mob.getYRot();
                     BeastBody.Profile p = BeastBody.of(mob);
                     Vec3 c = mob.position().add(r.dir.scale(p == null ? 1.5 : p.front() * 0.6));
-                    level.sendParticles(ParticleTypes.CLOUD, mob.getX(), mob.getY() + 0.1, mob.getZ(), 3, 0.5, 0.1, 0.5, 0.02);
+                    level.sendParticles(ParticleTypes.CLOUD, mob.getX() - r.dir.x * (p == null ? 2 : p.radius()), mob.getY() + 0.1, mob.getZ() - r.dir.z * (p == null ? 2 : p.radius()), 3, 0.5, 0.1, 0.5, 0.02);
                     sweepHit(level, mob, r, new AABB(c, c).inflate(d.b, 1.2, d.b), 1.1, 0.35);
                     if (mob.horizontalCollision && k > 3) {   // ran into something: it ends here, shaken
                         level.playSound(null, mob.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1F, 0.6F);
@@ -535,7 +537,7 @@ public final class BeastKit {
             }
             if (ring) {
                 int step = d.n - life + 1;
-                double r1 = d.a * step / d.n;
+                double r1 = d.a * (0.35 + 0.65 * step / d.n);   // starts out from the middle, not at it
                 for (int i = 0; i < 24; i++) level.sendParticles(d.fx, x + Math.cos(i * Math.PI / 12) * r1, y + 0.15, z + Math.sin(i * Math.PI / 12) * r1, 1, 0.1, 0.05, 0.1, 0.02);
                 for (LivingEntity v : victims(level, owner, new AABB(x - d.a - 1, y - 1, z - d.a - 1, x + d.a + 1, y + 3, z + d.a + 1))) {
                     double dx = v.getX() - x, dz = v.getZ() - z, hd = Math.sqrt(dx * dx + dz * dz);
