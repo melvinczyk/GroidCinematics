@@ -63,3 +63,11 @@ pushed into the trunk pushes back a little (a Bullfango a lot, an Uragaan barely
   flames and hits are the same cone, so a victim is hit where the flames are. Other fire/spit moves can call `BeastBreath.tick`.
 - Not done: per-attack windup keyframe edits in Blockbench, new attack repertoires, per-beast tempo (TEMPO is one constant per family).
   Not played in game: check `-Pautoshot=umall -Pm3honly=<mob>`.
+
+## Extra moves and walking up (0.198.0)
+- `BeastKit` (engine) + `BeastKits` (the 18 kits, 2-3 moves each, chosen by what the beast lacked): dash, leap, ground ring, tail sweep, volley,
+  breath cone, eruption line, delayed strikes, combo. Each plays an existing clip of the beast, impact at the clip's own limb-speed peak, damage =
+  attack attribute x `BeastDamage.Move` share. Victims: players and the beast's target only (never the Wisp or a tornado). Dev log: lines
+  `[beastkit]` in the autoshot runs (`-Pautoshot=m3hall -Pm3honly=<mob>`). Seen firing: Barioth (all 3), Arzuros (all 3). Not yet seen: the rest.
+- **Stalling fixed**: `BeastBody.standoff` is now the trunk's edge (radius + 0.35), not the jaws, and the goal no longer leans in then backs off
+  in reach (it paced 3-5 blocks out with its walk animation on). It walks up like any mob, then stands and fights.

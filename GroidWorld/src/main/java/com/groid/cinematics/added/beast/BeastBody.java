@@ -88,7 +88,9 @@ public final class BeastBody {
     /** Distance from its middle to the target's middle when the target stands at its jaws. */
     public static double standoff(Entity mob, LivingEntity target) {
         Profile p = of(mob);
-        double front = p == null ? mob.getBbWidth() / 2.0 : p.front();
+        // GROID 0.198: like any mob it walks up until it is touching: the trunk's edge, not its jaws (parking at the jaws left the big ones pacing
+        // 3-5 blocks out, walking in place); a beast whose jaws are nearer than its trunk (none now) stops at them
+        double front = p == null ? mob.getBbWidth() / 2.0 : Math.min(p.front(), p.radius() + 0.35);
         return front + target.getBbWidth() / 2.0 + 0.2;
     }
 

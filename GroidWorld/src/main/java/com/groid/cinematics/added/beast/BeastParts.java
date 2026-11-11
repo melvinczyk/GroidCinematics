@@ -277,6 +277,12 @@ public final class BeastParts {
         }
     }
 
+    /** Length in seconds of one of this beast's clips (its geo's animation file), 0 if it has none or no zones. */
+    public static float clipSeconds(Entity e, String clip) {
+        BeastParts bp = get(e);
+        return bp == null ? 0F : bp.rig.length(clip);
+    }
+
     /** One of the ported beasts with zones. */
     public static boolean isBeast(Entity e) {
         return e != null && LAYOUTS.containsKey(e.getClass());

@@ -50,6 +50,9 @@ public final class UmBoot {
         MinecraftForge.EVENT_BUS.addListener(UmCombat::hurt);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastBody::separate);   // M3H and Unnamed beasts alike
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastParts::tick);
+        com.groid.cinematics.added.beast.BeastKits.init();   // the beasts' own extra moves
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastKit::tick);
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastKit::levelTick);
         SUMMONABLE.put("anjanath", UmEntities.ANJANATH);
         SUMMONABLE.put("barroth", UmEntities.BARROTH);
         SUMMONABLE.put("jade_barroth", UmEntities.JADE_BARROTH);

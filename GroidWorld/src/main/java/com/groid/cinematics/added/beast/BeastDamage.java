@@ -30,7 +30,9 @@ public final class BeastDamage {
     private BeastDamage() {}
 
     public enum Move {
-        BITE(1.00F), CLAW(0.85F), TAIL(0.75F), SLAM(1.10F), CHARGE(1.20F), POUNCE(1.40F), GRAB(1.30F), BREATH(0.25F), SHOT(0.80F), ROAR(0.30F);
+        BITE(1.00F), CLAW(0.85F), TAIL(0.75F), SLAM(1.10F), CHARGE(1.20F), POUNCE(1.40F), GRAB(1.30F), BREATH(0.25F), SHOT(0.80F), ROAR(0.30F),
+        /** The new kit moves (BeastKit): a quick hit of a combo, a ring or burst on the ground, an eruption, a falling strike. */
+        COMBO(0.50F), WAVE(0.95F), SPIKE(0.95F), STRIKE(1.15F);
         public final float share;
 
         Move(float share) {

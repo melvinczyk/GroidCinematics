@@ -131,8 +131,7 @@ public class BeastEngageGoal extends MeleeAttackGoal {
             // breadth off it like a wall; only right in under its head does it give ground
             this.mob.getNavigation().stop();
             face(dx, dz, turn);
-            if (d < stop - 2.0) this.mob.getMoveControl().strafe(-0.5F, 0.0F);
-            else this.mob.getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), this.speed * 0.45);
+            if (d < stop - 1.2) this.mob.getMoveControl().strafe(-0.4F, 0.0F);   // only right in under it does it give ground; otherwise it stands and fights
         }
         this.checkAndPerformAttack(t, this.mob.distanceToSqr(t));
     }
