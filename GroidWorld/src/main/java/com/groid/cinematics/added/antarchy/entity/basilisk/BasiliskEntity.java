@@ -65,7 +65,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class BasiliskEntity extends Monster implements GeoEntity {
+public class BasiliskEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(BasiliskEntity.class, EntityDataSerializers.INT);
    private static final byte ATTACK_ENTITY_EVENT = 4;
    private static final ResourceKey<Biome> FUNGAL_RESERVE = ResourceKey.create(Registries.BIOME, AntarchyPort.id("fungal_reserve"));
@@ -87,10 +87,14 @@ public class BasiliskEntity extends Monster implements GeoEntity {
    private boolean attackDamagePending = false;
    private int attackCooldown = 0;
    private float committedAttackYaw = Float.NaN;
-   private int hissCooldown = AntarchySettings.basiliskHissCooldownTicks();
+   private int hissCooldown = 80;     // GROID: the first gaze comes early in a fight (was a full cooldown)
    private int hissChargeTimer = 0;
    private @Nullable UUID pendingTargetId;
    private int preyPetrifyCooldown = AntarchySettings.basiliskPreyPetrifyCooldownTicks();
+   final BasiliskBrain brain = new BasiliskBrain(this);     // GROID: docs/ANTARCHY_OVERHAUL.md
+   private static final RawAnimation STRIKE_ANIM = RawAnimation.begin().thenPlay("strike");
+   private static final RawAnimation COIL_ANIM = RawAnimation.begin().thenPlay("coil");
+   private static final RawAnimation SHED_ANIM = RawAnimation.begin().thenPlay("shed");
 
    public BasiliskEntity(EntityType<? extends BasiliskEntity> entityType, Level level) {
       super(entityType, level);
@@ -112,7 +116,11 @@ public class BasiliskEntity extends Monster implements GeoEntity {
          amount *= 1.0F - (float)AntarchySettings.bossMagicWardReductionFraction();
       }
 
-      return super.hurt(source, amount);
+      if (!this.level().isClientSide && this.brain.exposed()) amount *= 1.5F;     // GROID: hung out after a strike, or let go of a coil
+      float pre = this.getHealth();
+      boolean hurt = super.hurt(source, amount);
+      if (!this.level().isClientSide) this.brain.hurt(source, Math.max(0.0F, pre - this.getHealth()));
+      return hurt;
    }
 
    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnReason, SpawnGroupData spawnData, @Nullable CompoundTag dataTag) {
@@ -231,6 +239,8 @@ public class BasiliskEntity extends Monster implements GeoEntity {
             --this.attackCooldown;
          }
 
+         this.brain.tick(this.getTarget());
+         if (this.brain.busy()) this.brain.tickMove(this.getTarget());
          this.tickPlayerPetrification();
          this.tickPreyPetrification();
          this.tickAoeDamage();
@@ -245,13 +255,16 @@ public class BasiliskEntity extends Monster implements GeoEntity {
             if (!this.canMaintainGazeOn(target)) {
                this.pendingTargetId = null;
                this.hissChargeTimer = 0;
+               this.brain.gazeStopped();
             } else {
+               this.brain.gazeCharging(target, this.hissChargeTimer);
                this.stopActiveMovement();
                this.getLookControl().setLookAt(target, 30.0F, 30.0F);
                --this.hissChargeTimer;
                if (this.hissChargeTimer == 0) {
                   this.pendingTargetId = null;
                   target.addEffect(new MobEffectInstance((MobEffect)AntarchyObjects.PARALYZED_EFFECT.get(), AntarchySettings.basiliskPlayerParalyzeTicks(), 0, false, true, true));
+                  this.brain.gazeLanded(target);
                }
 
             }
@@ -372,8 +385,68 @@ public class BasiliskEntity extends Monster implements GeoEntity {
       return nearest;
    }
 
+   // ---- GROID: the brain's hands (BasiliskBrain)
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
+   }
+
+   boolean brainCanBite(@Nullable LivingEntity t) {
+      return t != null && this.attackCooldown <= 0 && this.attackAnimTicks <= 0 && this.isWithinMeleeAttackRange(t) && this.getSensing().hasLineOfSight(t);
+   }
+
+   /** Dev: the gaze is checked next tick (cooldown cleared). */
+   void brainGazeNow() {
+      this.hissCooldown = 0;
+   }
+
+   void brainBite() {
+      this.attackCooldown = 20;
+      this.performAoeAttack();
+   }
+
+   void brainClip(String name) {
+      this.stopActiveMovement();
+      this.triggerAnim("brain_action", name);
+   }
+
+   void brainYaw(float yaw) {
+      this.lockBodyYaw(yaw);
+   }
+
+   boolean brainFoe(LivingEntity e) {
+      return e != this && e.isAlive() && this.canAttack(e) && !this.isAlliedTo(e);
+   }
+
+   DamageSource brainDamage() {
+      return AntarchyDamageSources.basiliskBite((ServerLevel)this.level(), this);
+   }
+
+   float brainAttackDamage() {
+      return (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+   }
+
+   void brainKnock(LivingEntity v, double strength) {
+      Vec3 d = v.position().subtract(this.position()).multiply(1.0D, 0.0D, 1.0D);
+      if (d.lengthSqr() < 1.0E-4D) d = new Vec3(0.0D, 0.0D, 1.0D);
+      v.setDeltaMovement(d.normalize().scale(strength).add(0.0D, 0.35D, 0.0D));
+      v.hurtMarked = true;
+   }
+
+   /** Its eyes, roughly: the raised head two and a half blocks ahead and three up. */
+   Vec3 brainEye() {
+      return this.position().add(Vec3.directionFromRotation(0.0F, this.yBodyRot).scale(2.6D)).add(0.0D, 3.2D, 0.0D);
+   }
+
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{(new AnimationController(this, "main", 3, this::mainController)).setSoundKeyframeHandler(AutoPlayingSoundKeyframeHandlerCompat.create()).triggerableAnim("attack", ATTACK_ANIM)});
+      controllers.add(new AnimationController<>(this, "brain_action", 3, state -> PlayState.STOP).triggerableAnim("strike", STRIKE_ANIM).triggerableAnim("coil", COIL_ANIM).triggerableAnim("shed", SHED_ANIM));
    }
 
    private PlayState mainController(AnimationState<BasiliskEntity> state) {
@@ -401,6 +474,7 @@ public class BasiliskEntity extends Monster implements GeoEntity {
 
    public void die(DamageSource damageSource) {
       if (!this.level().isClientSide) {
+         this.brain.restoreAll();
          this.setAnimationState(3);
          this.resetTransientCombatState();
          this.hissCooldown = AntarchySettings.basiliskHissCooldownTicks();
@@ -522,7 +596,7 @@ public class BasiliskEntity extends Monster implements GeoEntity {
    }
 
    private boolean isBusyWithAction() {
-      return this.hissChargeTimer > 0 || this.isCommittedAttackActive();
+      return this.hissChargeTimer > 0 || this.isCommittedAttackActive() || this.brain.busy();
    }
 
    private float resolveCommittedAttackYaw() {
@@ -643,15 +717,8 @@ public class BasiliskEntity extends Monster implements GeoEntity {
       }
 
       protected void checkAndPerformAttack(LivingEntity target, double distToEnemySqr) {
-         if (BasiliskEntity.this.attackAnimTicks <= 0) {
-            if (BasiliskEntity.this.attackCooldown <= 0) {
-               if (BasiliskEntity.this.isWithinMeleeAttackRange(target)) {
-                  if (BasiliskEntity.this.getSensing().hasLineOfSight(target)) {
-                     BasiliskEntity.this.attackCooldown = 20;
-                     BasiliskEntity.this.performAoeAttack();
-                  }
-               }
-            }
+         if (BasiliskEntity.this.attackAnimTicks <= 0 && BasiliskEntity.this.hissChargeTimer <= 0) {
+            BasiliskEntity.this.brain.act(target);      // GROID: the brain picks (bite, strike, coil)
          }
       }
    }

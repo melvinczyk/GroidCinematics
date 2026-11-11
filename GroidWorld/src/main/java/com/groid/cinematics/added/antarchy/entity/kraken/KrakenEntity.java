@@ -91,12 +91,22 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityOwner, GlimmerEcho {
+public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityOwner, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final EntityDataAccessor<Boolean> GLIMMER_ECHO = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Integer> ATTACK_STATE = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> ROARING = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Boolean> PHASE_TWO = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.INT);
+   // GROID: the overhaul (docs/ANTARCHY_OVERHAUL.md): a clip restarts when this changes; the reel's aim pitch on the right shoulder
+   private static final EntityDataAccessor<Integer> ANIM_SERIAL = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.INT);
+   private static final EntityDataAccessor<Float> REEL_AIM = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.FLOAT);
+   private static final RawAnimation REEL_ANIM = RawAnimation.begin().thenPlay("reel");
+   private static final RawAnimation UNDERTOW_ANIM = RawAnimation.begin().thenPlay("undertow");
+   private static final RawAnimation SPIN_ANIM = RawAnimation.begin().thenLoop("spin");
+   private static final RawAnimation SPEW_ANIM = RawAnimation.begin().thenPlay("spew");
+   private static final RawAnimation FLINCH_ANIM = RawAnimation.begin().thenPlay("flinch");
+   final KrakenBrain brain = new KrakenBrain(this);
+   private int seenAnimSerial = -1;
    private static final String ATTACK_COOLDOWN_KEY = "AttackCooldown";
    private static final String PHASE_TRANSITION_TICKS_KEY = "PhaseTransitionTicks";
    private static final String PHASE_SUMMON_COOLDOWN_KEY = "PhaseSummonCooldown";
@@ -314,6 +324,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
 
    public void onRemovedFromWorld() {
       super.onRemovedFromWorld();
+      if (!this.level().isClientSide) this.brain.clear();
       this.anthology$discardMultipartParts();
       this.groid$forgeParts = null;
    }
@@ -333,6 +344,8 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       this.entityData.define(PHASE_TWO, false);
       this.entityData.define(ANIMATION_STATE, 0);
       this.entityData.define(GLIMMER_ECHO, false);
+      this.entityData.define(ANIM_SERIAL, 0);
+      this.entityData.define(REEL_AIM, 0F);
    }
 
    protected void registerGoals() {
@@ -352,44 +365,32 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-      controllers.add(new AnimationController[]{(new AnimationController(this, "idle_controller", 0, (state) -> {
-         if (this.getAnimationState() == 6) {
-            return PlayState.STOP;
-         } else {
-            state.setAndContinue(IDLE_ANIM);
-            return PlayState.CONTINUE;
-         }
-      })).setSoundKeyframeHandler(AutoPlayingSoundKeyframeHandlerCompat.create())});
-      controllers.add(new AnimationController[]{(new AnimationController(this, "action_controller", 0, this::actionAnimController)).setSoundKeyframeHandler(AutoPlayingSoundKeyframeHandlerCompat.create())});
+      // GROID: one controller for idle and actions with a 4-tick blend (docs/ANTARCHY_OVERHAUL.md): the original's idle and action controllers had no
+      // blend, so every attack snapped the body from the idle's height to the clip's and back
+      controllers.add(new AnimationController[]{(new AnimationController(this, "main", KrakenBrain.LAG, this::mainAnimController)).setSoundKeyframeHandler(AutoPlayingSoundKeyframeHandlerCompat.create())});
    }
 
-   private PlayState actionAnimController(AnimationState<KrakenEntity> state) {
-      PlayState var10000;
-      switch (this.getAnimationState()) {
-         case 1:
-            var10000 = state.setAndContinue(CRY_ANIM);
-            break;
-         case 2:
-            var10000 = state.setAndContinue(GRAB_ANIM);
-            break;
-         case 3:
-            var10000 = state.setAndContinue(SWING_LEFT_ANIM);
-            break;
-         case 4:
-            var10000 = state.setAndContinue(SWING_RIGHT_ANIM);
-            break;
-         case 5:
-            var10000 = state.setAndContinue(SLAM_ANIM);
-            break;
-         case 6:
-            var10000 = state.setAndContinue(DEATH_ANIM);
-            break;
-         default:
-            state.getController().forceAnimationReset();
-            var10000 = PlayState.STOP;
+   private PlayState mainAnimController(AnimationState<KrakenEntity> state) {
+      int serial = this.entityData.get(ANIM_SERIAL);
+      if (serial != this.seenAnimSerial) {
+         this.seenAnimSerial = serial;
+         if (this.getAnimationState() != 0) state.getController().forceAnimationReset();
       }
-
-      return var10000;
+      RawAnimation anim = switch (this.getAnimationState()) {
+         case 1 -> CRY_ANIM;
+         case 2 -> GRAB_ANIM;
+         case 3 -> SWING_LEFT_ANIM;
+         case 4 -> SWING_RIGHT_ANIM;
+         case 5 -> SLAM_ANIM;
+         case 6 -> DEATH_ANIM;
+         case 7 -> REEL_ANIM;
+         case 8 -> UNDERTOW_ANIM;
+         case 9 -> SPIN_ANIM;
+         case 10 -> SPEW_ANIM;
+         case 11 -> FLINCH_ANIM;
+         default -> IDLE_ANIM;
+      };
+      return state.setAndContinue(anim);
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {
@@ -464,6 +465,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
             }
 
             LivingEntity target = this.resolveCombatTarget();
+            this.brain.tick(target);
             this.tickLightning(target);
             if (!this.isPhaseTwo() && this.phaseTransitionTicks <= 0 && this.getHealth() <= this.getMaxHealth() * 0.5F) {
                this.startPhaseTransition();
@@ -489,13 +491,8 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
                } else {
                   this.tickPhaseTwoPressure(target);
                   this.tickPursuitMovement(target);
-                  if (this.attackCooldown <= 0) {
-                     int nextAttack = this.chooseNextAttack(target);
-                     if (nextAttack != 0) {
-                        this.startAttack(nextAttack, target);
-                     } else {
-                        this.attackCooldown = 5;
-                     }
+                  if (this.attackCooldown <= 0 && !this.brain.act(target)) {
+                     this.attackCooldown = 4;
                   }
 
                   this.finishServerTick(target);
@@ -643,8 +640,15 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
                amount *= rangeMultiplier;
             }
 
+            if (this.brain.exposed()) {
+               amount *= 1.5F;
+            }
+
             float preHealth = this.getHealth();
             boolean hurt = super.hurt(source, amount);
+            if (hurt && !this.level().isClientSide && this.brain.onHurt(source, Math.max(0.0F, preHealth - this.getHealth())) && this.getTarget() != null && !this.isRoaring() && this.phaseTransitionTicks <= 0) {
+               this.startAttack(KrakenBrain.FLINCH, this.getTarget());
+            }
             if (hurt && this.grabbedTargetId >= 0) {
                this.grabBreakDamage += Math.max(0.0F, preHealth - this.getHealth());
                if (this.grabBreakDamage >= this.getMaxHealth() * 0.04F) {
@@ -1014,6 +1018,15 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          case 5:
             this.tickBreachAttack(target);
             break;
+         case KrakenBrain.REEL, KrakenBrain.UNDERTOW, KrakenBrain.STORMRODS, KrakenBrain.MAELSTROM, KrakenBrain.INK, KrakenBrain.UPROOT, KrakenBrain.FLINCH: {
+            this.dampMovement();
+            int elapsed = this.brain.actionLength(this.getAttackState()) - this.actionTicks;
+            this.brain.tickAttack(this.getAttackState(), elapsed, target);
+            if (--this.actionTicks <= 0) {
+               this.finishAttack(target);
+            }
+            break;
+         }
          default:
             this.finishAttack(target);
       }
@@ -1024,8 +1037,10 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       this.setDeltaMovement(this.getDeltaMovement().scale(0.8D));
    }
 
-   private void startAttack(int attackState, LivingEntity target) {
+   void startAttack(int attackState, LivingEntity target) {
       this.setAttackState(attackState);
+      this.entityData.set(ANIM_SERIAL, this.entityData.get(ANIM_SERIAL) + 1);
+      this.actionTicks = this.brain.actionLength(attackState);
       this.grabbedTargetId = -1;
       this.yawLocked = false;
       if (attackState == 1) {
@@ -1045,35 +1060,42 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
             this.lungeHitIds.clear();
             this.playSound((SoundEvent)AntarchySoundEvents.KRAKEN_FLYING_LOOP.get(), 2.5F, 0.7F);
          }
-      } else {
+      } else if (attackState == 2 || attackState == 3) {
          this.actionTicks = 40;
          this.playSound((SoundEvent)AntarchySoundEvents.KRAKEN_SPIN.get(), 1.3F, 0.95F);
       }
 
+      if (attackState == 1) this.actionTicks = 64 + KrakenBrain.LAG;
+      this.brain.onStart(attackState, target);
+      this.updateAnimationState();
    }
 
    private void tickGrabAttack(LivingEntity target) {
-      int elapsed = 64 - this.actionTicks;
-      if (elapsed == 8) {
+      int elapsed = 64 + KrakenBrain.LAG - this.actionTicks;
+      if (elapsed == 8 + KrakenBrain.LAG) {
          this.yawLocked = true;
       }
 
-      if (elapsed < 12 && elapsed % 3 == 0) {
-         this.sendGrabTelegraph();
+      if (!this.grabCaptured && this.canBeGrabbed(target) && this.brain.grabReaches(target, elapsed)) {
+         this.grabbedTargetId = target.getId();
+         this.grabCaptured = true;
+         this.grabBreakDamage = 0.0F;
+         target.stopRiding();
+         this.playSound(SoundEvents.TRIDENT_HIT, 3F, 0.5F);
       }
 
-      if (elapsed == 12) {
-         this.tryCaptureGrab(target);
+      if (elapsed == 14 + KrakenBrain.LAG) {
+         this.brain.read.resolve();
       }
 
       LivingEntity grabbedTarget = this.getGrabbedTarget();
       if (grabbedTarget != null) {
          if (!this.canHoldGrabbedTarget(grabbedTarget)) {
             this.releaseGrab(false);
-         } else if (elapsed >= 43) {
+         } else if (elapsed >= 43 + KrakenBrain.LAG) {
             this.releaseGrab(true);
          } else {
-            this.holdGrabbedTarget(grabbedTarget);
+            KrakenBrain.hold(grabbedTarget, this.brain.grabAnchor(elapsed));
             if (elapsed > 12 && elapsed % 10 == 0) {
                Level var5 = this.level();
                if (var5 instanceof ServerLevel) {
@@ -1148,6 +1170,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
 
    private void breakGrab() {
       this.releaseGrab(false);
+      this.brain.broken();
       this.actionTicks = Math.min(this.actionTicks, 15);
       this.playSound((SoundEvent)AntarchySoundEvents.KRAKEN_HURT.get(), 2.0F, 0.7F);
    }
@@ -1157,8 +1180,22 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          this.yawLocked = true;
       }
 
-      if (this.actionTicks == 24) {
-         this.performSwing(swingRight);
+      int elapsed = 40 - this.actionTicks;
+      List<LivingEntity> struck = this.brain.swingHits(swingRight, elapsed);
+      if (!struck.isEmpty() && this.level() instanceof ServerLevel serverLevel) {
+         Vec3 knockDir = this.bodyRight().scale(swingRight ? -1.0D : 1.0D);
+         for (LivingEntity victim : struck) {
+            if (victim.hurt(AntarchyDamageSources.krakenMauling(serverLevel, this), (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE))) {
+               victim.push(knockDir.x * 1.75D, 0.4D, knockDir.z * 1.75D);
+               victim.hurtMarked = true;
+            }
+            serverLevel.sendParticles(GlimmerEchoes.particle(this, ParticleTypes.SPLASH), victim.getX(), victim.getY() + 1.0D, victim.getZ(), 24, 1.2D, 0.6D, 1.2D, 0.1D);
+         }
+         this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2.2F, 0.5F);
+      }
+      if (elapsed == KrakenBrain.LAG + 12) {
+         this.brain.read.resolve();
+         this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2.2F, 0.45F);
       }
 
       if (--this.actionTicks <= 0) {
@@ -1172,8 +1209,24 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          this.yawLocked = true;
       }
 
-      if (this.actionTicks == 20) {
-         this.performSlam();
+      int elapsed = 40 - this.actionTicks;
+      if (this.level() instanceof ServerLevel serverLevel) {
+         for (LivingEntity victim : this.brain.slamHits(elapsed)) {
+            if (victim.hurt(AntarchyDamageSources.krakenMauling(serverLevel, this), (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.4F)) {
+               this.knockAway(victim, 2.4D, 0.75D);
+            }
+         }
+         if (elapsed == KrakenBrain.LAG + 19) {
+            for (Vec3 hand : this.brain.slamHands(elapsed)) {
+               serverLevel.sendParticles(GlimmerEchoes.particle(this, ParticleTypes.SPLASH), hand.x, hand.y, hand.z, 50, 2.5D, 0.6D, 2.5D, 0.2D);
+               serverLevel.sendParticles(ParticleTypes.EXPLOSION, hand.x, hand.y, hand.z, 2, 1.0D, 0.3D, 1.0D, 0.0D);
+            }
+            this.playSound(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 3.0F, 0.5F);
+            this.playSound(SoundEvents.GENERIC_EXPLODE, 2.0F, 0.6F);
+            if (this.isGlimmerEcho()) {
+               this.glimmerRingTicks = 15;
+            }
+         }
       }
 
       if (--this.actionTicks <= 0) {
@@ -1259,26 +1312,22 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       this.yawLocked = false;
       this.actionTicks = 0;
       this.lastAttackState = finished;
-      if (this.isSwingAttack(finished) && !this.chainedSwing && this.isPhaseTwo() && target != null && this.random.nextBoolean() && this.edgeDistance(target) <= 13.0D && this.isWithinStrikeBand(target, 30.0D)) {
-         this.chainedSwing = true;
-         this.startAttack(finished == 2 ? 3 : 2, target);
-      } else {
-         this.chainedSwing = false;
-         this.setAttackState(0);
-         int cooldown = this.isPhaseTwo() ? 12 : 18;
-         if (finished == 1 && !this.grabCaptured) {
-            cooldown += 20;
-         }
-
-         if (finished == 5) {
-            cooldown = 30 + (this.lungeBlocked ? 40 : 0);
-            this.lungeCooldown = this.scaledCooldown(300);
-            this.kiteTicks = 0;
-         }
-
-         this.attackCooldown = this.scaledCooldown(cooldown);
-         this.updateAnimationState();
+      this.brain.cancel();
+      this.chainedSwing = false;
+      this.setAttackState(0);
+      int cooldown = this.isPhaseTwo() ? 4 : 9;
+      if (finished == 1 && !this.grabCaptured) {
+         cooldown += 20;
       }
+
+      if (finished == 5) {
+         cooldown = 14 + (this.lungeBlocked ? 40 : 0);
+         this.lungeCooldown = this.scaledCooldown(140);
+         this.kiteTicks = 0;
+      }
+
+      this.attackCooldown = this.scaledCooldown(cooldown);
+      this.updateAnimationState();
    }
 
    private void tickPursuitMovement(LivingEntity target) {
@@ -1297,8 +1346,15 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          }
       }
 
-      float wantedRate = this.orbitDirection * (this.isPhaseTwo() ? 0.026F : 0.018F);
-      this.orbitRate += Mth.clamp(wantedRate - this.orbitRate, -0.0012F, 0.0012F);
+      float wantedRate = this.orbitDirection * (this.isPhaseTwo() ? 0.042F : 0.03F);
+      if (this.brain.intent() == com.groid.cinematics.added.antarchy.brain.Mind.Intent.REPOSITION) {
+         // round to where the target is not looking, fast
+         Vec3 blind = this.brain.read.blindSide(12.0D);
+         float wantAngle = (float)Mth.atan2(blind.z - target.getZ(), blind.x - target.getX());
+         float diff = Mth.wrapDegrees((wantAngle - this.orbitAngle) * Mth.RAD_TO_DEG) * Mth.DEG_TO_RAD;
+         wantedRate = Mth.clamp(diff * 0.08F, -0.075F, 0.075F);
+      }
+      this.orbitRate += Mth.clamp(wantedRate - this.orbitRate, -0.004F, 0.004F);
       this.orbitAngle += this.orbitRate;
       if (this.edgeDistance(target) > 16.0D && this.getSensing().hasLineOfSight(target)) {
          ++this.kiteTicks;
@@ -1389,7 +1445,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       return relativeY >= -4.0D && relativeY <= above;
    }
 
-   private boolean isStrikeCandidate(LivingEntity entity) {
+   boolean isStrikeCandidate(LivingEntity entity) {
       if (entity != this && entity.isAlive() && !(entity instanceof MissileSquidEntity) && !(entity instanceof OctopusBombEntity)) {
          if (!(entity instanceof Player)) {
             return entity == this.getTarget();
@@ -1860,8 +1916,8 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       if (--this.destinationRefreshTicks > 0 && this.combatDestination != null) {
          return this.combatDestination;
       } else {
-         this.destinationRefreshTicks = 6;
-         double radius = this.isPhaseTwo() ? 11.0D : 14.0D;
+         this.destinationRefreshTicks = 3;
+         double radius = this.brain.intent() == com.groid.cinematics.added.antarchy.brain.Mind.Intent.REPOSITION ? 15.0D : (this.isPhaseTwo() ? 9.5D : 12.0D);
          double x = target.getX() + Math.cos((double)this.orbitAngle) * radius;
          double z = target.getZ() + Math.sin((double)this.orbitAngle) * radius;
          if (!this.isWaterColumn(x, z) && this.waterAnchor != null) {
@@ -2117,7 +2173,10 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
 
    private void updateBodyRotation(@Nullable LivingEntity target) {
       float yaw = this.getYRot();
-      if (!this.yawLocked) {
+      float aim = this.brain.aimYaw();
+      if (!this.yawLocked && this.getAttackState() != 0 && !Float.isNaN(aim)) {
+         yaw = Mth.approachDegrees(yaw, aim, 9.0F);
+      } else if (!this.yawLocked) {
          if (target != null) {
             double dx = target.getX() - this.getX();
             double dz = target.getZ() - this.getZ();
@@ -2148,6 +2207,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
 
    public void die(DamageSource damageSource) {
       if (!this.level().isClientSide) {
+         this.brain.clear();
          this.setAnimationState(6);
          this.actionTicks = 0;
          this.attackCooldown = 0;
@@ -2188,7 +2248,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       } else {
          switch (this.getAttackState()) {
             case 1:
-               this.setAnimationState(64 - this.actionTicks >= 4 ? 2 : 0);
+               this.setAnimationState(2);
                return;
             case 2:
                this.setAnimationState(3);
@@ -2202,10 +2262,66 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
             case 5:
                this.setAnimationState(5);
                return;
-            default:
+            case 0:
                this.setAnimationState(0);
+               return;
+            default:
+               this.setAnimationState(this.brain.animFor(this.getAttackState()));
          }
       }
+   }
+
+   // ---- GROID: for KrakenBrain and the dev tools (docs/ANTARCHY_OVERHAUL.md)
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
+   }
+
+   void cancelForForce() {
+      this.cancelCurrentAction();
+      this.attackCooldown = 0;
+   }
+
+   int actionTicksLeft() {
+      return this.actionTicks;
+   }
+
+   int kiteTicks() {
+      return this.kiteTicks;
+   }
+
+   boolean breachLaneClear() {
+      return this.getTarget() != null && this.lungeCooldown <= 0 && this.isBreachLaneClear(this.getTarget());
+   }
+
+   boolean clearStrike(@Nullable LivingEntity target) {
+      return target != null && this.hasClearStrike(target);
+   }
+
+   boolean canGrab(LivingEntity target) {
+      return this.canBeGrabbed(target);
+   }
+
+   void knockAwayPublic(LivingEntity target, double horizontal, double vertical) {
+      this.knockAway(target, horizontal, vertical);
+   }
+
+   void boltAt(ServerLevel level, Vec3 at) {
+      this.spawnVisualLightning(level, at);
+   }
+
+   public float reelAim() {
+      return this.entityData.get(REEL_AIM);
+   }
+
+   void setReelAim(float aim) {
+      this.entityData.set(REEL_AIM, aim);
    }
 
    private static final class MarkedStrike {

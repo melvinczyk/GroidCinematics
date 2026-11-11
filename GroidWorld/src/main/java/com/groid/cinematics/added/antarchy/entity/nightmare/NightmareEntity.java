@@ -84,7 +84,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class NightmareEntity extends Monster implements GeoEntity {
+public class NightmareEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(NightmareEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> ACTIVE_SPECIAL_ANIMATION = SynchedEntityData.defineId(NightmareEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> ROARING = SynchedEntityData.defineId(NightmareEntity.class, EntityDataSerializers.BOOLEAN);
@@ -265,6 +265,11 @@ public class NightmareEntity extends Monster implements GeoEntity {
    private static final RawAnimation PORTAL_ENTER_ANIM = RawAnimation.begin().thenPlay("portal_enter");
    private static final RawAnimation PORTAL_EXIT_ANIM = RawAnimation.begin().thenPlay("portal_out");
    private static final RawAnimation DEATH_ANIM = RawAnimation.begin().thenPlayAndHold("death");
+   // GROID: the brain's moves (NightmareBrain, docs/ANTARCHY_OVERHAUL.md)
+   private static final RawAnimation HAG_RIDE_ANIM = RawAnimation.begin().thenPlay("hag_ride");
+   private static final RawAnimation ECLIPSE_ANIM = RawAnimation.begin().thenPlay("eclipse");
+   private static final RawAnimation TAIL_L_ANIM = RawAnimation.begin().thenPlay("tail_spike_l");
+   private static final RawAnimation TAIL_R_ANIM = RawAnimation.begin().thenPlay("tail_spike_r");
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
    private int attackCooldown;
    private int attackAnimationTicks;
@@ -299,6 +304,7 @@ public class NightmareEntity extends Monster implements GeoEntity {
    private float clientBodyPitch;
    private float clientBodyPitchO;
    private int roarTicks;
+   final NightmareBrain brain = new NightmareBrain(this);
    private boolean roarPulsePending;
    private int roarCooldown;
    private int targetlessTicks;
@@ -374,9 +380,121 @@ public class NightmareEntity extends Monster implements GeoEntity {
       this.targetSelector.addGoal(3, (new NearestFirstTargetGoal<>(this, Mob.class, 10, true, false, this::canTargetEntity)).setUnseenMemoryTicks(240));
    }
 
+   // ---- GROID: the brain's hands (NightmareBrain)
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
+   }
+
+   boolean brainCanBite(@Nullable LivingEntity t) {
+      return t != null && this.attackCooldown <= 0 && this.attackRecoveryTicks <= 0 && this.canStartAttackOn(t);
+   }
+
+   void brainBite(@Nullable LivingEntity t) {
+      if (t != null) this.startAttack(t);
+   }
+
+   boolean brainCanSwoop(@Nullable LivingEntity t) {
+      return t != null && this.canStartSwoop(t);
+   }
+
+   void brainSwoop() {
+      this.startSwoop();
+   }
+
+   /** Night terror: the portal from phase one on, whether it is seen or not (the exit is in its blind side). */
+   boolean brainCanPortal(@Nullable LivingEntity t) {
+      if (t == null || this.isCombatLocked() || this.portalAttackTicks > 0 || this.portalSearchRetryTicks > 0 || this.roarTicks > 0) return false;
+      if (this.distanceToSqr(t) > 5184.0D || this.horizontalDistanceToSqr(t) < 36.0D) return false;
+      if (this.findPortalExitPos(t, this.getPortalEntryPosition()) == null) {
+         this.portalSearchRetryTicks = 10;
+         return false;
+      }
+      return true;
+   }
+
+   void brainPortal(@Nullable LivingEntity t) {
+      if (t != null) this.startPortalAttack(t);
+   }
+
+   void brainCancel() {
+      this.attackAnimationTicks = 0;
+      this.attackRecoveryTicks = 0;
+      if (this.swoopPhase != 0) this.cancelSwoop();
+      if (this.portalAttackTicks > 0) this.cancelPortalAttack();
+      this.clearActiveSpecialAnimation();
+   }
+
+   void brainClip(int id) {
+      this.clearActiveSpecialAnimation();
+      this.lastTriggeredSpecialAnimation = 0;
+      this.selectSpecialAnimation(id);
+   }
+
+   void brainClearClip() {
+      this.clearActiveSpecialAnimation();
+   }
+
+   boolean brainFlying() {
+      return this.shouldUseFlyingLocomotion();
+   }
+
+   void brainFlap(float pitch) {
+      this.playSound((SoundEvent)AntarchySoundEvents.NIGHTMARE_FLAP.get(), 1.6F, pitch * 0.5F);
+   }
+
+   void brainFace(LivingEntity t, float max) {
+      this.faceTowardTarget(t, max);
+   }
+
+   void brainFaceAt(Vec3 at, float max) {
+      Vec3 d = this.localDeltaTo(at);
+      if (d.horizontalDistanceSqr() > 1.0E-4D) this.brainYaw(Mth.approachDegrees(this.getYRot(), (float)(Mth.atan2(d.z, d.x) * (180D / Math.PI)) - 90.0F, max));
+   }
+
+   void brainYaw(float yaw) {
+      this.setYRot(yaw);
+      this.yBodyRot = yaw;
+      this.yHeadRot = yaw;
+   }
+
+   boolean brainCanHit(LivingEntity t) {
+      return this.canTargetEntity(t) && this.hasLineOfSight(t);
+   }
+
+   boolean brainFoe(LivingEntity e) {
+      return this.canTargetEntity(e);
+   }
+
+   DamageSource brainDamage() {
+      return this.nightmareDamageSource();
+   }
+
+   float brainAttackDamage() {
+      return (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+   }
+
+   void brainStrikeEffects(LivingEntity v) {
+      this.applyNightmareStrikeEffects(v);
+   }
+
+   void brainBiteSound() {
+      this.playNightmareBiteSound();
+   }
+
+   void brainKnock(LivingEntity v, double h, double up) {
+      this.knockAway(v, h, up);
+   }
+
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{new AnimationController(this, "main_controller", 5, this::mainAnimController)});
-      controllers.add(new AnimationController[]{(new AnimationController(this, "special_controller", 0, (state) -> PlayState.STOP)).triggerableAnim("attack", ATTACK_ANIM).triggerableAnim("attack_P2", ATTACK_P2_ANIM).triggerableAnim("attack2", FLY_ATTACK_ANIM).triggerableAnim("attack2_P2", FLY_ATTACK_P2_ANIM).triggerableAnim("roar", ROAR_ANIM).triggerableAnim("roar_P2", ROAR_P2_ANIM).triggerableAnim("phase2", PHASE_TWO_TRANSITION_ANIM).triggerableAnim("portal_enter", PORTAL_ENTER_ANIM).triggerableAnim("portal_out", PORTAL_EXIT_ANIM).triggerableAnim("death", DEATH_ANIM)});
+      controllers.add(new AnimationController[]{(new AnimationController(this, "special_controller", 0, (state) -> PlayState.STOP)).triggerableAnim("attack", ATTACK_ANIM).triggerableAnim("attack_P2", ATTACK_P2_ANIM).triggerableAnim("attack2", FLY_ATTACK_ANIM).triggerableAnim("attack2_P2", FLY_ATTACK_P2_ANIM).triggerableAnim("roar", ROAR_ANIM).triggerableAnim("roar_P2", ROAR_P2_ANIM).triggerableAnim("phase2", PHASE_TWO_TRANSITION_ANIM).triggerableAnim("portal_enter", PORTAL_ENTER_ANIM).triggerableAnim("portal_out", PORTAL_EXIT_ANIM).triggerableAnim("death", DEATH_ANIM).triggerableAnim("hag_ride", HAG_RIDE_ANIM).triggerableAnim("eclipse", ECLIPSE_ANIM).triggerableAnim("tail_spike_l", TAIL_L_ANIM).triggerableAnim("tail_spike_r", TAIL_R_ANIM)});
    }
 
    private PlayState mainAnimController(AnimationState<NightmareEntity> state) {
@@ -435,7 +553,7 @@ public class NightmareEntity extends Monster implements GeoEntity {
             this.flyingToTarget = false;
          }
 
-         this.setNoGravity(!this.pendingPhaseTransition && !this.isPhaseTransitioning() && (this.flyingToTarget && !this.isTooCloseToCeiling() || this.portalAttackTicks > 0 || this.portalTravelTicks > 0 || this.swoopPhase != 0));
+         this.setNoGravity(!this.pendingPhaseTransition && !this.isPhaseTransitioning() && (this.flyingToTarget && !this.isTooCloseToCeiling() || this.portalAttackTicks > 0 || this.portalTravelTicks > 0 || this.swoopPhase != 0 || this.brain.holdsAir()));
          int prevAirborneTicks = this.airborneTicks;
          this.airborneTicks = this.onGround() ? 0 : this.airborneTicks + 1;
          if (this.onGround() && prevAirborneTicks > 5) {
@@ -513,6 +631,12 @@ public class NightmareEntity extends Monster implements GeoEntity {
 
          this.tickTargetMemory(target);
          this.tickUnreachableTarget(target);
+         if (!this.isDeadOrDying()) this.brain.tick(target);
+         if (com.groid.cinematics.added.antarchy.brain.Mind.devRig && this.tickCount % 20 == 0)
+            org.slf4j.LoggerFactory.getLogger("antarchy-brain").info("[antbrain] nightmare: target {}, busy {}, intent {}, fly {}, noGrav {}, portal {}, swoop {}, atk {}/{}/{}, roar {}, landCd {}, forcedGround {}, unseen {}, pos {} / {}",
+                  target == null ? "none" : target.getName().getString(), this.brain.busy(), this.brain.mind.intent(), this.flyingToTarget, this.isNoGravity(), this.portalAttackTicks, this.swoopPhase,
+                  this.attackAnimationTicks, this.attackRecoveryTicks, this.attackCooldown, this.roarTicks, this.landingCooldown, this.forcedGroundTicks, this.unseenTargetTicks,
+                  this.blockPosition().toShortString(), target == null ? "-" : target.blockPosition().toShortString());
          if (this.isDeadOrDying()) {
             this.clearNightmarePortals();
             this.setBodyPitch(0.0F);
@@ -527,6 +651,8 @@ public class NightmareEntity extends Monster implements GeoEntity {
                this.tickPortalAttack(target);
             } else if (this.swoopPhase != 0) {
                this.tickSwoop(target);
+            } else if (this.brain.busy()) {
+               this.brain.tickMove(target);
             } else if (this.attackAnimationTicks > 0) {
                this.tickAttack(target);
             }
@@ -608,7 +734,7 @@ public class NightmareEntity extends Monster implements GeoEntity {
    }
 
    private boolean isAttackBusy() {
-      return this.attackAnimationTicks > 0 || this.attackRecoveryTicks > 0 || this.swoopPhase != 0;
+      return this.attackAnimationTicks > 0 || this.attackRecoveryTicks > 0 || this.swoopPhase != 0 || this.brain.busy();
    }
 
    private boolean isCombatLocked() {
@@ -625,6 +751,16 @@ public class NightmareEntity extends Monster implements GeoEntity {
    }
 
    public boolean hurt(DamageSource source, float amount) {
+      if (!this.level().isClientSide && this.brain.exposed()) {
+         amount *= 1.5F;    // GROID: thrown off, or its Eclipse shut on nothing
+      }
+      float preHealth = this.getHealth();
+      boolean result = this.hurtInner(source, amount);
+      if (!this.level().isClientSide) this.brain.hurt(source, Math.max(0.0F, preHealth - this.getHealth()));
+      return result;
+   }
+
+   private boolean hurtInner(DamageSource source, float amount) {
       if (BossCombatUtil.isMagicWarded(this) && BossCombatUtil.isMagicBurstSource(source)) {
          amount *= 1.0F - (float)AntarchySettings.bossMagicWardReductionFraction();
       }
@@ -1329,6 +1465,11 @@ public class NightmareEntity extends Monster implements GeoEntity {
             ServerLevel serverLevel = (ServerLevel)var4;
             this.portalExitPos = exitPos;
             this.exitPortal = NightmarePortalEntity.spawnAt(serverLevel, exitPos, this, this.position(), 55);
+            if (this.isPhaseTwo() && target != null) {
+               // GROID: phase two, a feint: a second exit opens across the target from the real one (it never comes out of it)
+               Vec3 mirror = this.findValidPortalPosition(target.position().scale(2.0D).subtract(exitPos));
+               if (mirror != null && mirror.distanceToSqr(exitPos) > 36.0D) NightmarePortalEntity.spawnAt(serverLevel, mirror, this, this.position(), 55);
+            }
             serverLevel.playSound((Player)null, exitPos.x, exitPos.y, exitPos.z, SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 0.6F, 1.1F);
             if (this.entryPortal != null) {
                this.entryPortal.linkTo(this.exitPortal);
@@ -1842,7 +1983,8 @@ public class NightmareEntity extends Monster implements GeoEntity {
       forward = forward.normalize();
       Vec3 right = this.getLocalRight(forward);
       Vec3 airOffset = this.toWorld(new Vec3(0.0D, 2.5D, 0.0D));
-      Vec3[] candidates = new Vec3[]{target.position().subtract(forward.scale(6.0D)), target.position().subtract(forward.scale(6.0D)).add(airOffset), target.position().subtract(forward.scale(6.0D)).add(right.scale(4.0D)), target.position().subtract(forward.scale(6.0D)).subtract(right.scale(4.0D)), target.position().subtract(forward.scale(6.0D)).add(right.scale(4.0D)).add(airOffset), target.position().subtract(forward.scale(6.0D)).subtract(right.scale(4.0D)).add(airOffset)};
+      Vec3 at = this.brain.read.target() == target ? this.brain.read.aim(this.position(), 20, 2.0D) : target.position();   // GROID: ahead of where it goes
+      Vec3[] candidates = new Vec3[]{at.subtract(forward.scale(6.0D)), at.subtract(forward.scale(6.0D)).add(airOffset), at.subtract(forward.scale(6.0D)).add(right.scale(4.0D)), at.subtract(forward.scale(6.0D)).subtract(right.scale(4.0D)), at.subtract(forward.scale(6.0D)).add(right.scale(4.0D)).add(airOffset), at.subtract(forward.scale(6.0D)).subtract(right.scale(4.0D)).add(airOffset)};
 
       for(Vec3 candidate : candidates) {
          Vec3 adjusted = this.findValidPortalPosition(candidate);
@@ -1895,7 +2037,7 @@ public class NightmareEntity extends Monster implements GeoEntity {
    }
 
    private void updateFacing(@Nullable LivingEntity target) {
-      if (!this.isCombatLocked() && this.portalAttackTicks <= 0 && this.attackAnimationTicks <= 0 && !this.isRoaring() && this.swoopPhase == 0) {
+      if (!this.isCombatLocked() && this.portalAttackTicks <= 0 && this.attackAnimationTicks <= 0 && !this.isRoaring() && this.swoopPhase == 0 && !this.brain.busy()) {
          boolean flying = this.isNoGravity();
          Vec3 direction = null;
          if (target == null || !flying && (!this.getNavigation().isDone() || !(this.horizontalDistanceToSqr(target) <= 64.0D))) {
@@ -2058,6 +2200,18 @@ public class NightmareEntity extends Monster implements GeoEntity {
          case 10:
             var10000 = "death";
             break;
+         case NightmareBrain.ANIM_HAG_RIDE:
+            var10000 = "hag_ride";
+            break;
+         case NightmareBrain.ANIM_ECLIPSE:
+            var10000 = "eclipse";
+            break;
+         case NightmareBrain.ANIM_TAIL_L:
+            var10000 = "tail_spike_l";
+            break;
+         case NightmareBrain.ANIM_TAIL_R:
+            var10000 = "tail_spike_r";
+            break;
          default:
             var10000 = null;
       }
@@ -2120,13 +2274,14 @@ public class NightmareEntity extends Monster implements GeoEntity {
                double horizontalDistanceSqr = nightmare.horizontalDistanceToSqr(target);
                double overheadGap = nightmare.overheadGapTo(target);
                if (!this.detectStuck(target, horizontalDistanceSqr, overheadGap)) {
-                  if (nightmare.canStartSwoop(target)) {
-                     nightmare.startSwoop();
+                  if (nightmare.brain.act(target)) {
+                     // GROID: the brain picked a move (bite, swoop, portal or its own)
+                  } else if (nightmare.brain.mind.intent() == com.groid.cinematics.added.antarchy.brain.Mind.Intent.REPOSITION) {
+                     Vec3 blind = nightmare.brain.read.blindSide(9.0D).add(0.0D, 5.0D, 0.0D);       // circle round behind its eyes
+                     nightmare.getMoveControl().setWantedPosition(blind.x, blind.y, blind.z, 0.85D);
                   } else if (horizontalDistanceSqr <= 17.64D && overheadGap > 1.2D) {
                      Vec3 descentPos = nightmare.getFlightDescentPosition(target);
                      nightmare.getMoveControl().setWantedPosition(descentPos.x, descentPos.y, descentPos.z, 0.783D);
-                  } else if (nightmare.attackCooldown <= 0 && nightmare.canStartAttackOn(target)) {
-                     nightmare.startAttack(target);
                   } else if (nightmare.unseenTargetTicks > 20 && nightmare.lastSeenTargetPos != null && nightmare.distanceToSqr(nightmare.lastSeenTargetPos) > 16.0D) {
                      Vec3 lastSeen = nightmare.lastSeenTargetPos;
                      nightmare.getMoveControl().setWantedPosition(lastSeen.x, lastSeen.y + 1.0D, lastSeen.z, 0.725D);
@@ -2217,9 +2372,7 @@ public class NightmareEntity extends Monster implements GeoEntity {
 
       protected void checkAndPerformAttack(LivingEntity target, double distanceSqr) {
          if (!NightmareEntity.this.shouldUseFlightPressure(target) || !(NightmareEntity.this.distanceToSqr(target) >= 49.0D)) {
-            if (NightmareEntity.this.attackCooldown <= 0 && NightmareEntity.this.canStartAttackOn(target)) {
-               NightmareEntity.this.startAttack(target);
-            }
+            NightmareEntity.this.brain.act(target);     // GROID: the brain picks (bite, tail spike, eclipse...)
 
          }
       }
@@ -2308,19 +2461,11 @@ public class NightmareEntity extends Monster implements GeoEntity {
 
       public boolean canUse() {
          LivingEntity target = NightmareEntity.this.getTarget();
-         return target != null && NightmareEntity.this.canStartPortalAttack(target);
+         return target != null && NightmareEntity.this.portalAttackTicks > 0;     // GROID: started by the brain (Night terror)
       }
 
       public boolean canContinueToUse() {
          return NightmareEntity.this.portalAttackTicks > 0;
-      }
-
-      public void start() {
-         LivingEntity target = NightmareEntity.this.getTarget();
-         if (target != null) {
-            NightmareEntity.this.startPortalAttack(target);
-         }
-
       }
    }
 

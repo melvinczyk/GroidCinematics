@@ -1,0 +1,508 @@
+#!/usr/bin/env python3
+"""The Antarchy bosses' clips (docs/ANTARCHY_OVERHAUL.md): the originals kept as Antarchy made them (saved once to tools/data/antarchy_original/,
+never overwritten; later runs start from those), fixes to them, and the new clips the overhaul's moves play. Every new clip starts and ends on the
+idle's first frame for the bones it moves, so the main controller's blend in and out is clean.
+
+    python3 tools/gen_antarchy_anims.py           # all
+    python3 tools/gen_antarchy_anims.py kraken
+
+Rotations in the file's (Bedrock) sense: -x swings a hanging limb forward (toward -z, the front), +x tips the body's top forward, z rolls.
+Check them: python3 tools/bb_antarchy.py strip <out.png> kraken <clip>.
+"""
+import gzip
+import math
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(HERE, '..', 'src', 'main', 'resources', 'assets', 'groidcinematics', 'animations', 'antarchy')
+ORIG = os.path.join(HERE, 'data', 'antarchy_original')
+
+
+def load(name):
+    os.makedirs(ORIG, exist_ok=True)
+    keep = os.path.join(ORIG, name + '.animation.json.gz')
+    if not os.path.exists(keep):
+        with gzip.open(keep, 'wt') as f:
+            f.write(open(os.path.join(RES, name + '.animation.json')).read())
+    with gzip.open(keep, 'rt') as f:
+        return json.load(f)
+
+
+def save(name, data):
+    json.dump(data, open(os.path.join(RES, name + '.animation.json'), 'w'), indent=1)
+
+
+def first(channel):
+    """The value of a Bedrock channel at t = 0."""
+    if isinstance(channel, list):
+        return channel
+    if 'vector' in channel and not any(k[0].isdigit() for k in channel):
+        return channel['vector']
+    k = sorted(channel, key=float)[0]
+    v = channel[k]
+    if isinstance(v, list):
+        return v
+    for f in ('post', 'pre', 'vector'):
+        if f in v:
+            return v[f]['vector'] if isinstance(v[f], dict) else v[f]
+    return [0, 0, 0]
+
+
+class Clip:
+    """A clip built from poses: key(t, bone, rot=, pos=, scale=), each bone's channel starting and ending at the rest (idle) pose."""
+
+    def __init__(self, idle, length, loop=False):
+        self.idle, self.length, self.loop = idle, length, loop
+        self.ch = {}
+
+    def rest(self, bone, chan):
+        b = self.idle['bones'].get(bone, {})
+        return list(first(b[chan])) if chan in b else ([1, 1, 1] if chan == 'scale' else [0, 0, 0])
+
+    def key(self, t, bone, rot=None, pos=None, scale=None, add=True):
+        """add: rot/pos are offsets from rest (scale multiplies)."""
+        for chan, v in (('rotation', rot), ('position', pos), ('scale', scale)):
+            if v is None:
+                continue
+            r = self.rest(bone, chan)
+            if add:
+                v = [r[i] * v[i] for i in range(3)] if chan == 'scale' else [r[i] + v[i] for i in range(3)]
+            self.ch.setdefault(bone, {}).setdefault(chan, {})[t] = v
+
+    def build(self):
+        bones = {}
+        for b, chans in self.ch.items():
+            for chan, keys in chans.items():
+                r = self.rest(b, chan)
+                if 0 not in keys:
+                    keys[0] = r
+                if not self.loop and self.length not in keys:
+                    keys[self.length] = r
+                bones.setdefault(b, {})[chan] = {('%g' % round(t, 4)): {'post': {'vector': [round(x, 3) for x in keys[t]]}, 'lerp_mode': 'catmullrom'}
+                                                  for t in sorted(keys)}
+        a = {'animation_length': self.length, 'bones': bones}
+        if self.loop:
+            a['loop'] = True
+        return a
+
+
+TENT = ['center_tentacule', 'center_tentacule_back', 'l_back_tentacule', 'r_back_tentacule', 'r_tentacule', 'l_tentacule']
+FRONT = {'center_tentacule': -1, 'r_tentacule': -1, 'l_tentacule': -1, 'center_tentacule_back': 1, 'l_back_tentacule': 1, 'r_back_tentacule': 1}
+SIDE = {'l_tentacule': 1, 'l_back_tentacule': 1, 'r_tentacule': -1, 'r_back_tentacule': -1, 'center_tentacule': 0, 'center_tentacule_back': 0}
+
+
+def chain(root, n=6):
+    return [root] + ['%s%d' % (root, i) for i in range(2, n + 1)]
+
+
+def kraken():
+    d = load('kraken')
+    A = d['animations']
+    idle = A['idle']
+    for n in ('swing_left', 'swing_right'):
+        A[n].pop('loop', None)              # they looped: a held swing replayed itself
+
+    # reel: the right arm cocks back, drives straight out at the target with its segments sliding apart, the hand opens, closes on what it hit and
+    # hauls it in to the beak. Contact 0.5-0.75 s. The entity adds the aim pitch to r_shoulder (KrakenModel).
+    c = Clip(idle, 1.8)
+    c.key(0.35, 'r_shoulder', rot=[34, 0, 6])
+    c.key(0.55, 'r_shoulder', rot=[-96, 0, -8])
+    c.key(0.85, 'r_shoulder', rot=[-92, 0, -10])
+    c.key(1.25, 'r_shoulder', rot=[-58, 0, -4])
+    c.key(1.55, 'r_shoulder', rot=[-18, 0, 0])
+    for i, b in enumerate(['r_arm', 'r_arm2', 'r_arm3', 'r_arm4']):
+        c.key(0.35, b, rot=[18 + 4 * i, 0, 0])
+        c.key(0.55 + 0.02 * i, b, rot=[-2, 0, 0], scale=[1, 1.28, 1])
+        c.key(0.85, b, rot=[0, 0, 0], scale=[1, 1.24, 1])
+        c.key(1.25 + 0.03 * i, b, rot=[-22 - 4 * i, 0, 0], scale=[1, 1.05, 1])
+        c.key(1.55, b, scale=[1, 1, 1])
+    c.key(0.35, 'r_hand2', rot=[0, 0, 10])
+    c.key(0.55, 'r_hand2', rot=[0, 0, -34])
+    c.key(0.72, 'r_hand2', rot=[0, 0, 28])
+    c.key(1.4, 'r_hand2', rot=[0, 0, 24])
+    c.key(0.35, 'body', rot=[-6, 8, 0], pos=[0, 4, 6])
+    c.key(0.55, 'body', rot=[9, -10, 0], pos=[0, -2, -10])
+    c.key(1.2, 'body', rot=[4, -4, 0], pos=[0, 0, -4])
+    c.key(1.25, 'jaw', rot=[0, 0, 0])
+    c.key(1.45, 'jaw', rot=[-30, 0, 0])
+    c.key(1.6, 'jaw', rot=[4, 0, 0])
+    A['reel'] = c.build()
+
+    # undertow: it rears up, every tentacle cocked high, then drives them all straight down into the deep (the tentacles that come up round the
+    # target are these). Contact 0.75 s.
+    c = Clip(idle, 1.8)
+    c.key(0.45, 'body', rot=[-14, 0, 0], pos=[0, 24, 0], scale=[1.04, 1.06, 1.04])
+    c.key(0.75, 'body', rot=[14, 0, 0], pos=[0, -16, 0], scale=[1.06, 0.92, 1.06])
+    c.key(1.1, 'body', rot=[4, 0, 0], pos=[0, -6, 0])
+    for t in TENT:
+        f, s = FRONT[t], SIDE[t]
+        segs = chain(t)
+        c.key(0.45, t, rot=[-60 if f < 0 else 55, 0, 22 * s])
+        c.key(0.75, t, rot=[6 * f, 0, 4 * s])
+        c.key(1.3, t, rot=[-4 * f, 0, 0])
+        for i, b in enumerate(segs[1:]):
+            c.key(0.45, b, rot=[(-14 if f < 0 else 14) * (1 + i * 0.2), 0, 0])
+            c.key(0.72 + 0.02 * i, b, rot=[0, 0, 0], scale=[1, 1.14, 1])
+            c.key(1.0, b, rot=[(6 if f < 0 else -6), 0, 0], scale=[1, 1, 1])
+    for side, sh in ((1, 'l_shoulder'), (-1, 'r_shoulder')):
+        c.key(0.45, sh, rot=[0, 0, -48 * side])
+        c.key(0.75, sh, rot=[0, 0, 12 * side])
+    A['undertow'] = c.build()
+
+    # spin: stirring the maelstrom. The body turns a full circle every two seconds, the arms flung out, the tentacles splayed and trailing.
+    c = Clip(idle, 2.0, loop=True)
+    for tt in (0, 2.0):
+        c.key(tt, 'body', rot=[1.3, -180 * tt, 0], add=False)
+    c.key(1.0, 'body', rot=[1.3, -180, 0], add=False)
+    c.key(0.5, 'body', rot=[1.3, -90, 0], add=False)
+    c.key(1.5, 'body', rot=[1.3, -270, 0], add=False)
+    for side, sh in ((1, 'l_shoulder'), (-1, 'r_shoulder')):
+        for tt in (0, 1.0, 2.0):
+            c.key(tt, sh, rot=[(-8 if tt == 1.0 else 8), 0, -62 * side])
+    for t in TENT:
+        s, f = SIDE[t], FRONT[t]
+        for tt in (0, 0.5, 1.0, 1.5, 2.0):
+            wob = 6 if int(tt * 2) % 2 else -6
+            c.key(tt, t, rot=[22 * f + wob, 0, 34 * s if s else 0])
+            c.key(tt, t + '3', rot=[18 + wob, 0, 0])
+            c.key(tt, t + '5', rot=[24 - wob, 0, 0])
+    A['spin'] = c.build()
+
+    # spew: the mantle swells, it rears and throws its head forward, jaw wide: the ink leaves at 0.75 s.
+    c = Clip(idle, 1.6)
+    c.key(0.5, 'body', rot=[-18, 0, 0], pos=[0, 8, 10], scale=[1.08, 1.04, 1.08])
+    c.key(0.75, 'body', rot=[22, 0, 0], pos=[0, -4, -12], scale=[0.96, 0.98, 0.96])
+    c.key(1.1, 'body', rot=[8, 0, 0], pos=[0, -2, -4])
+    c.key(0.5, 'mouth', scale=[1.12, 1.22, 1.12])
+    c.key(0.78, 'mouth', scale=[0.9, 0.86, 0.9])
+    c.key(1.1, 'mouth', scale=[1, 1, 1])
+    c.key(0.55, 'jaw', rot=[-8, 0, 0])
+    c.key(0.75, 'jaw', rot=[-42, 0, 0])
+    c.key(1.0, 'jaw', rot=[-36, 0, 0])
+    c.key(1.3, 'jaw', rot=[0, 0, 0])
+    for side, sh in ((1, 'l_shoulder'), (-1, 'r_shoulder')):
+        c.key(0.5, sh, rot=[20, 0, 22 * side])
+        c.key(0.75, sh, rot=[-26, 0, -10 * side])
+    A['spew'] = c.build()
+
+    # flinch: struck hard or its grip broken: the body jerks back and up, the arms and tentacles snatch in, and it sags.
+    c = Clip(idle, 0.9)
+    c.key(0.12, 'body', rot=[-13, 0, 4], pos=[0, 10, 12])
+    c.key(0.4, 'body', rot=[6, 0, -2], pos=[0, -6, 2])
+    c.key(0.65, 'body', rot=[2, 0, 0], pos=[0, -2, 0])
+    for side, sh in ((1, 'l_shoulder'), (-1, 'r_shoulder')):
+        c.key(0.12, sh, rot=[26, 0, 16 * side])
+        c.key(0.45, sh, rot=[6, 0, 4 * side])
+    for t in TENT:
+        c.key(0.15, t, rot=[18 * (1 if FRONT[t] < 0 else -1), 0, 0])
+        c.key(0.15, t + '3', rot=[22, 0, 0])
+        c.key(0.5, t, rot=[-4 * (1 if FRONT[t] < 0 else -1), 0, 0])
+    A['flinch'] = c.build()
+    save('kraken', d)
+
+
+def king():
+    d = load('king')
+    A = d['animations']
+    idle = A['idle']
+    NECKS = {'L': ['L_neck', 'L_neck2', 'L_neck3', 'L_head'], 'R': ['R_neck', 'R_neck2', 'R_neck3', 'R_head'], 'C': ['neck', 'neck3', 'neck4', 'head']}
+    TAIL = ['Tail', 'Tail2', 'Tail3', 'Tail4']
+
+    # pincer: the side heads swing wide (closing the sidesteps) and strike in at 0.55 s; the centre head rears and drives down at 0.9 s
+    c = Clip(idle, 1.6)
+    for side, sgn in (('L', -1), ('R', 1)):
+        n = NECKS[side]
+        c.key(0.3, n[0], rot=[-12, 22 * sgn, 0])
+        c.key(0.55, n[0], rot=[18, 22 * sgn, 0])
+        c.key(0.75, n[0], rot=[12, 16 * sgn, 0])
+        c.key(0.3, n[1], rot=[-8, 10 * sgn, 0])
+        c.key(0.55, n[1], rot=[12, -14 * sgn, 0])
+        c.key(0.3, n[3], rot=[-20, 0, 0])
+        c.key(0.55, n[3], rot=[24, -10 * sgn, 0])
+    n = NECKS['C']
+    c.key(0.5, n[0], rot=[-22, 0, 0])
+    c.key(0.9, n[0], rot=[30, 0, 0])
+    c.key(1.15, n[0], rot=[22, 0, 0])
+    c.key(0.5, n[1], rot=[-10, 0, 0])
+    c.key(0.9, n[1], rot=[16, 0, 0])
+    c.key(0.5, n[3], rot=[-30, 0, 0])
+    c.key(0.9, n[3], rot=[20, 0, 0])
+    c.key(0.5, 'jaw', rot=[-30, 0, 0])
+    c.key(0.9, 'jaw', rot=[0, 0, 0])
+    c.key(0.5, 'Torso', rot=[-6, 0, 0])
+    c.key(0.9, 'Torso', rot=[8, 0, 0])
+    A['pincer'] = c.build()
+
+    # tail flail: the tail cocked to one side and raked across behind and round the flank, each joint a beat after the last; the torso counters
+    for name, sgn in (('tail_flail_l', 1), ('tail_flail_r', -1)):
+        c = Clip(idle, 1.6)
+        for i, b in enumerate(TAIL):
+            lag = 0.05 * i
+            c.key(0.4, b, rot=[-6, 34 * sgn, 0])
+            c.key(0.72 + lag, b, rot=[4, -48 * sgn, 0])
+            c.key(1.0 + lag, b, rot=[0, -30 * sgn, 0])
+        c.key(0.4, 'Torso', rot=[0, -10 * sgn, 0])
+        c.key(0.72, 'Torso', rot=[0, 14 * sgn, 0])
+        c.key(0.4, 'body', rot=[0, -6 * sgn, 0])
+        c.key(0.75, 'body', rot=[0, 8 * sgn, 0])
+        A[name] = c.build()
+
+    # pin: he rears, the right foot comes up and down on whatever is before him (0.65 s), holds it there and the centre head bites (1.2 s)
+    c = Clip(idle, 2.0)
+    c.key(0.4, 'body', rot=[-10, 0, 0], pos=[0, 10, 0])
+    c.key(0.65, 'body', rot=[8, 0, 0], pos=[0, -2, -6])
+    c.key(1.5, 'body', rot=[6, 0, 0], pos=[0, -2, -6])
+    c.key(0.42, 'R_tight', rot=[-58, 0, 0])
+    c.key(0.65, 'R_tight', rot=[-34, 0, 0])
+    c.key(1.5, 'R_tight', rot=[-32, 0, 0])
+    c.key(0.42, 'R_leg', rot=[34, 0, 0])
+    c.key(0.65, 'R_leg', rot=[10, 0, 0])
+    c.key(1.5, 'R_leg', rot=[12, 0, 0])
+    c.key(0.65, 'R_foot', rot=[22, 0, 0])
+    n = NECKS['C']
+    c.key(0.9, n[0], rot=[-14, 0, 0])
+    c.key(1.2, n[0], rot=[34, 0, 0])
+    c.key(1.4, n[0], rot=[26, 0, 0])
+    c.key(0.95, n[3], rot=[-16, 0, 0])
+    c.key(1.2, n[3], rot=[22, 0, 0])
+    c.key(1.0, 'jaw', rot=[-34, 0, 0])
+    c.key(1.2, 'jaw', rot=[0, 0, 0])
+    A['pin'] = c.build()
+
+    # charge (loop): head low, necks forward, a pounding run, the tail streaming
+    c = Clip(idle, 0.8, loop=True)
+    for tt in (0, 0.4, 0.8):
+        ph = 1 if tt in (0, 0.8) else -1
+        c.key(tt, 'body', rot=[12, 0, 0], pos=[0, 2 if ph > 0 else -1, 0])
+        c.key(tt, 'L_tight', rot=[-34 * ph, 0, 0])
+        c.key(tt, 'R_tight', rot=[34 * ph, 0, 0])
+        c.key(tt, 'L_leg', rot=[20 if ph > 0 else 4, 0, 0])
+        c.key(tt, 'R_leg', rot=[4 if ph > 0 else 20, 0, 0])
+        for side in 'LRC':
+            c.key(tt, NECKS[side][0], rot=[16, 0, 0])
+        c.key(tt, 'Tail', rot=[-4, 8 * ph, 0])
+        c.key(tt, 'Tail3', rot=[0, -10 * ph, 0])
+    for tt, ph in ((0.2, 0), (0.6, 0)):
+        c.key(tt, 'body', rot=[12, 0, 0], pos=[0, 4, 0])
+    A['charge'] = c.build()
+
+    # skid: brakes hard, the legs braced, then stands winded with the heads hanging (the opening)
+    c = Clip(idle, 1.6)
+    c.key(0.2, 'body', rot=[-14, 0, 0], pos=[0, -3, 0])
+    c.key(0.5, 'body', rot=[6, 0, 0], pos=[0, -4, 0])
+    c.key(1.3, 'body', rot=[4, 0, 0], pos=[0, -3, 0])
+    for side in ('L_tight', 'R_tight'):
+        c.key(0.2, side, rot=[-30, 0, 0])
+        c.key(0.5, side, rot=[-8, 0, 0])
+    for side in 'LRC':
+        c.key(0.5, NECKS[side][0], rot=[30, 0, 0])
+        c.key(1.2, NECKS[side][0], rot=[34, 0, 0])
+        c.key(0.6, NECKS[side][3], rot=[18, 0, 0])
+    A['skid'] = c.build()
+    save('king', d)
+
+
+def queen():
+    d = load('queen')
+    A = d['animations']
+    idle = A['idle']
+    NECKS = {'L': ['L_neck', 'L_neck2', 'L_neck3', 'L_head'], 'R': ['R_neck', 'R_neck2', 'R_neck3', 'R_head'], 'C': ['neck', 'neck3', 'neck4', 'head']}
+
+    # hover cast: she leans back on the air, three heads raised and fanned, jaws wide, then thrown forward together at 0.7 s (the cast)
+    c = Clip(idle, 1.4)
+    c.key(0.45, 'body', rot=[-14, 0, 0], pos=[0, 6, 0])
+    c.key(0.7, 'body', rot=[6, 0, 0], pos=[0, 2, 0])
+    for side, sgn in (('L', -1), ('R', 1), ('C', 0)):
+        n = NECKS[side]
+        c.key(0.45, n[0], rot=[-26, 16 * sgn, 0])
+        c.key(0.7, n[0], rot=[12, 6 * sgn, 0])
+        c.key(0.45, n[3], rot=[-18, 0, 0])
+        c.key(0.7, n[3], rot=[10, 0, 0])
+    for jaw in ('jaw', 'L_jaw', 'R_jaw'):
+        c.key(0.45, jaw, rot=[-28, 0, 0])
+        c.key(0.8, jaw, rot=[-6, 0, 0])
+    A['hover_cast'] = c.build()
+
+    # blink: she folds in on herself (necks back, tail curled, the body drawn small) and is gone at 0.3 s; the same unfolding when she arrives
+    c = Clip(idle, 0.6)
+    c.key(0.3, 'body', scale=[0.82, 0.82, 0.82], rot=[-10, 0, 0])
+    for side in 'LRC':
+        c.key(0.3, NECKS[side][0], rot=[-36, 0, 0])
+    c.key(0.3, 'Tail', rot=[-26, 0, 0])
+    c.key(0.3, 'Tail3', rot=[-30, 0, 0])
+    A['blink'] = c.build()
+
+    # orbit cast: the heads weave round each other, tracing the orbit she bends, the body rolling with them
+    c = Clip(idle, 1.6)
+    for i, tt in enumerate((0.2, 0.5, 0.8, 1.1, 1.35)):
+        ph = math.pi * i / 2
+        c.key(tt, 'L_neck', rot=[-10 + 12 * math.sin(ph), -26 * math.cos(ph), 0])
+        c.key(tt, 'R_neck', rot=[-10 - 12 * math.sin(ph), 26 * math.cos(ph), 0])
+        c.key(tt, 'neck', rot=[-14 + 14 * math.cos(ph), 18 * math.sin(ph), 0])
+        c.key(tt, 'body', rot=[-4, 0, 8 * math.sin(ph)])
+    A['orbit_cast'] = c.build()
+    save('queen', d)
+
+
+def nightmare():
+    """The Nightmare's new clips (docs/ANTARCHY_OVERHAUL.md, the Nightmare). Front -z; wings span x, tail runs +z. Its existing clips are kept."""
+    d = load('nightmare')
+    A = d['animations']
+    idle = A['idle']
+    TAIL = ['Tail', 'Tail2', 'Tail3']
+
+    # tail spike (one per side, sgn +1: the target on its left, +x): it drops a shoulder away, the tail cocks round the far side, then whips across
+    # and drives the hooked spike in at 0.5 s; the body follows through and settles.
+    for name, sgn in (('tail_spike_l', 1), ('tail_spike_r', -1)):
+        c = Clip(idle, 1.1)
+        c.key(0.3, 'torso', rot=[0, 14 * sgn, -8 * sgn])
+        c.key(0.5, 'torso', rot=[4, -22 * sgn, 10 * sgn])
+        c.key(0.8, 'torso', rot=[0, -10 * sgn, 4 * sgn])
+        for i, b in enumerate(TAIL):
+            c.key(0.3, b, rot=[-10 - 6 * i, -40 * sgn, 0])
+            c.key(0.5 - 0.04 * (2 - i), b, rot=[6, 58 * sgn, 0])
+            c.key(0.62, b, rot=[2, 46 * sgn, 0])
+            c.key(0.9, b, rot=[0, 10 * sgn, 0])
+        c.key(0.3, 'neck', rot=[-8, -18 * sgn, 0])
+        c.key(0.55, 'neck', rot=[4, 12 * sgn, 0])
+        A[name] = c.build()
+
+    # hag ride: it lands on the target, hind claws gripping, wings mantled and beating for balance, and the head drives down to bite twice
+    # (contact 0.75 and 1.55 s); the jaw gapes before each.
+    c = Clip(idle, 2.4)
+    for tt in (0.2, 2.1):
+        c.key(tt, 'torso', rot=[22, 0, 0], pos=[0, -2, -4])
+    for leg, tg, ft in (('R_Tight', 'R_leg', 'R_foot'), ('L_Tight', 'L_leg', 'L_foot')):
+        c.key(0.2, leg, rot=[-34, 0, 0])
+        c.key(2.1, leg, rot=[-34, 0, 0])
+        c.key(0.2, tg, rot=[26, 0, 0])
+        c.key(2.1, tg, rot=[26, 0, 0])
+        c.key(0.2, ft, rot=[30, 0, 0])
+        c.key(2.1, ft, rot=[30, 0, 0])
+    for side in (1, -1):
+        w = 'L_Wing' if side > 0 else 'R_Wing'
+        for i, tt in enumerate((0.2, 0.55, 0.9, 1.25, 1.6, 1.95)):
+            up = i % 2 == 0
+            c.key(tt, w, rot=[-10, 0, (-38 if up else 6) * side])
+            c.key(tt, w + '3', rot=[0, 0, (-20 if up else 14) * side])
+    for bite in (0.75, 1.55):
+        c.key(bite - 0.25, 'neck', rot=[-24, 0, 0])
+        c.key(bite - 0.25, 'head', rot=[-14, 0, 0])
+        c.key(bite - 0.2, 'jaw', rot=[34, 0, 0])
+        c.key(bite, 'neck', rot=[34, 0, 0])
+        c.key(bite, 'head', rot=[24, 0, 0])
+        c.key(bite + 0.04, 'jaw', rot=[-6, 0, 0])
+        c.key(bite + 0.3, 'neck', rot=[10, 0, 0])
+    for i, b in enumerate(TAIL):
+        for k, tt in enumerate((0.4, 1.0, 1.6, 2.1)):
+            c.key(tt, b, rot=[-8, (14 if k % 2 else -14) * (1 + 0.3 * i), 0])
+    A['hag_ride'] = c.build()
+
+    # eclipse: it rears, wings thrown wide, then sweeps them forward and down round what is in front of it until the tips meet (closed 0.8 to
+    # 1.25 s); the head lunges into the dark it has made at 1.3 s.
+    c = Clip(idle, 1.8)
+    c.key(0.35, 'torso', rot=[-26, 0, 0], pos=[0, 4, 2])
+    c.key(0.8, 'torso', rot=[18, 0, 0], pos=[0, -2, -6])
+    c.key(1.3, 'torso', rot=[24, 0, 0], pos=[0, -3, -8])
+    c.key(1.6, 'torso', rot=[6, 0, 0])
+    for side in (1, -1):
+        w = 'L_Wing' if side > 0 else 'R_Wing'
+        c.key(0.35, w, rot=[-20, -10 * side, -50 * side])
+        c.key(0.8, w, rot=[20, 70 * side, 30 * side])
+        c.key(1.25, w, rot=[22, 74 * side, 34 * side])
+        c.key(1.55, w, rot=[0, 20 * side, 0])
+        c.key(0.35, w + '2', rot=[0, 0, -10 * side])
+        c.key(0.8, w + '2', rot=[0, 40 * side, 20 * side])
+        c.key(1.25, w + '2', rot=[0, 44 * side, 22 * side])
+        c.key(0.8, w + '3', rot=[0, 50 * side, 30 * side])
+        c.key(1.25, w + '3', rot=[0, 54 * side, 30 * side])
+    c.key(0.35, 'neck', rot=[-30, 0, 0])
+    c.key(1.1, 'neck', rot=[-10, 0, 0])
+    c.key(1.3, 'neck', rot=[38, 0, 0])
+    c.key(1.1, 'jaw', rot=[36, 0, 0])
+    c.key(1.33, 'jaw', rot=[-6, 0, 0])
+    A['eclipse'] = c.build()
+    save('nightmare', d)
+
+
+def basilisk():
+    """The Basilisk's new clips (docs/ANTARCHY_OVERHAUL.md, the Basilisk). Front -z, the neck rises from upper_body to the head; the tail (five
+    segments) already lies curled to one side in its idle: the Coil closes that ring."""
+    d = load('basilisk')
+    A = d['animations']
+    idle = A['idle']
+    NECK = ['neck', 'neck_1', 'neck_2', 'neck_3']
+    TAIL = ['tail', 'tail_2', 'tail_3', 'tail_4', 'tail_5']
+
+    # strike: it draws the neck back into an S (0.2 to 0.55 s), then shoots it straight at the target, jaw wide, contact 0.75 s; it hangs
+    # extended (the opening) and draws back.
+    c = Clip(idle, 1.4)
+    for i, b in enumerate(NECK):
+        c.key(0.2, b, rot=[(-22, 30, -28, 24)[i] * 0.5, 0, 0])
+        c.key(0.55, b, rot=[(-22, 30, -28, 24)[i], 0, 0])
+        c.key(0.75, b, rot=[(26, -8, 12, -6)[i], 0, 0])
+        c.key(1.0, b, rot=[(24, -6, 10, -4)[i], 0, 0])
+    c.key(0.55, 'head', rot=[-18, 0, 0])
+    c.key(0.75, 'head', rot=[-8, 0, 0])
+    c.key(0.55, 'jaw', rot=[-10, 0, 0])
+    c.key(0.7, 'jaw', rot=[28, 0, 0])
+    c.key(0.8, 'jaw', rot=[-24, 0, 0])
+    c.key(0.55, 'upper_body', rot=[-8, 0, 0], pos=[0, 0, 6])
+    c.key(0.75, 'upper_body', rot=[10, 0, 0], pos=[0, 0, -12])
+    c.key(1.0, 'upper_body', rot=[8, 0, 0], pos=[0, 0, -10])
+    for i, b in enumerate(TAIL):
+        c.key(0.55, b, rot=[0, -10, 0])
+        c.key(0.8, b, rot=[0, 8, 0])
+    for side in ('eye_brow_l', 'eye_brow_r'):
+        c.key(0.5, side, rot=[-25, 0, 0])
+    A['strike'] = c.build()
+
+    # coil: the tail swings round and closes its ring tight and high (what it holds is pinned inside), the neck arching over it and the head
+    # looking down into the ring; the squeeze pulses (0.9, 1.5, 2.1 s) and lets go at 2.6 s.
+    c = Clip(idle, 3.0)
+    for i, b in enumerate(TAIL):
+        c.key(0.35, b, rot=[-6, 18, 0])
+        for k, tt in enumerate((0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4)):
+            tight = 1.0 if k % 2 else 0.85
+            c.key(tt, b, rot=[-10 * tight, (22, 18, 16, 20, 22)[i] * tight, 0], pos=[0, 2 if i else 0, 0])
+        c.key(2.6, b, rot=[0, -6, 0])
+    c.key(0.6, 'upper_body', rot=[0, -26, 0])
+    c.key(2.4, 'upper_body', rot=[0, -26, 0])
+    for i, b in enumerate(NECK):
+        c.key(0.6, b, rot=[(-6, 18, -10, 20)[i], (-12, -10, -8, 0)[i], 0])
+        c.key(2.4, b, rot=[(-6, 18, -10, 20)[i], (-12, -10, -8, 0)[i], 0])
+    c.key(0.6, 'head', rot=[24, -10, 0])
+    for tt in (0.9, 1.5, 2.1):
+        c.key(tt - 0.1, 'jaw', rot=[10, 0, 0])
+        c.key(tt, 'jaw', rot=[-20, 0, 0])
+    A['coil'] = c.build()
+
+    # shed: a shudder down its length (the skin splits); it goes from head to tail in a wave
+    c = Clip(idle, 0.8)
+    for i, b in enumerate(['head'] + NECK[::-1] + ['upper_body'] + TAIL):
+        t0 = 0.08 + 0.06 * i
+        c.key(t0, b, rot=[0, 0, 8 if i % 2 else -8], scale=[1.06, 1.06, 1.06])
+        c.key(t0 + 0.12, b, rot=[0, 0, 0], scale=[1, 1, 1])
+    A['shed'] = c.build()
+    save('basilisk', d)
+
+
+if __name__ == '__main__':
+    which = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    if which in ('all', 'kraken'):
+        kraken()
+        print('kraken')
+    if which in ('all', 'queen'):
+        queen()
+        print('queen')
+    if which in ('all', 'king'):
+        king()
+        print('king')
+    if which in ('all', 'basilisk'):
+        basilisk()
+        print('basilisk')
+    if which in ('all', 'nightmare'):
+        nightmare()
+        print('nightmare')

@@ -262,7 +262,6 @@ final class PortShots {
                     AutoShot.cmd(p, "groid kotm move " + move);
                     log("move " + b[2] + " " + move);
                 }
-                mc.gui.getChat().clearMessages(false);
                 st[1] = 0;
                 return false;
             }
@@ -411,6 +410,82 @@ final class PortShots {
         });
     }
 
+    /**
+     * {@code -Pautoshot=antkraken|antking|antqueen} (docs/ANTARCHY_OVERHAUL.md): the boss over a pool, every move of its brain forced in turn (the
+     * boss's own picking held off), third person behind the player, six frames each with the server's rig points shown as end rods; then a free
+     * fight of 40 s, a frame every two seconds, the brain's picks in the log ({@code [antbrain]}). {@code -Dant.only=reel,undertow} narrows the moves.
+     */
+    private static void antBoss(String boss) {
+        String type = "groidcinematics:antarchy_" + boss;
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "gamerule mobGriefing true");
+            AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+            AutoShot.cmd(p, "tp @s 0.5 -60 4.5 0 10");                          // load the arena's chunks before filling it
+            com.groid.cinematics.added.antarchy.brain.Mind.devHold = true;
+            com.groid.cinematics.added.antarchy.brain.Mind.devRig = true;
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            if (boss.equals("kraken")) {
+                AutoShot.cmd(p, "fill -40 -63 14 40 -61 70 water");
+                AutoShot.cmd(p, "fill -5 -60 -19 5 -57 -13 oak_planks hollow");      // a hut: the Uproot's answer to cover
+            }
+            AutoShot.cmd(p, "execute positioned 0.5 -60 34 run groid antarchy summon " + boss);
+            log("summon " + boss);
+            return true;
+        });
+        AutoShot.wait(140);                   // the aggro roar
+        String only = System.getProperty("ant.only", "");
+        String[] moves = !only.isEmpty() ? only.split(",") : switch (boss) {
+            case "kraken" -> new String[] {"swing_left", "swing_right", "grab", "slam", "reel", "undertow", "stormrods", "ink", "breach", "maelstrom", "uproot"};
+            case "king" -> new String[] {"pincer", "tail_flail_l", "tail_flail_r", "pin", "steam_rupture", "rampart", "ground_charge"};
+            case "queen" -> new String[] {"echo_volley", "heavy_light", "orbit", "reversal", "blink"};
+            case "nightmare" -> new String[] {"bite", "tail_spike", "eclipse", "swoop", "hag_ride", "night_terror"};
+            case "basilisk" -> new String[] {"gaze", "bite", "strike", "coil", "shed"};
+            default -> new String[0];
+        };
+        for (String move : moves) {
+            boolean swim = move.equals("maelstrom"), hut = move.equals("uproot"), close = move.equals("coil") || move.equals("tail_spike");     // close: 3 blocks behind it
+            AutoShot.step((mc, p) -> {
+                // within its reach (12 blocks off its centre on the shore), in the pool, or in the hut
+                AutoShot.cmd(p, hut ? "tp @s 0.5 -60 -16 0 10" : swim ? "tp @s 0.5 -61.5 18 0 10"
+                        : close ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^-3 run tp @p ~ -60 ~"
+                        : "execute at @e[type=" + type + ",limit=1,sort=nearest] positioned ~4 -60 ~-9 run tp @s ~ ~ ~");     // off its shoulder, ten blocks: in frame, inside a basilisk's gaze
+                AutoShot.cmd(p, "execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=" + type + ",limit=1,sort=nearest] feet");
+                if (!move.equals("gaze")) AutoShot.cmd(p, "execute as @s at @s run tp @s ~ ~ ~ ~-25 ~");     // the boss off to one side of the player, not behind it
+                AutoShot.cmd(p, "groid antarchy move " + move);
+                log("move " + boss + " " + move);
+                return true;
+            });
+            for (int f : new int[] {8, 16, 24, 34, 48, 70}) {
+                AutoShot.wait(f == 8 ? 8 : f - (f == 16 ? 8 : f == 24 ? 16 : f == 34 ? 24 : f == 48 ? 34 : 48));
+                String n = "ant_" + boss + "_" + move + "_" + f;
+                AutoShot.step((mc, p) -> { mc.gui.getChat().clearMessages(false); AutoShot.grab(mc, n + ".png"); return true; });
+            }
+            AutoShot.wait(40);
+            AutoShot.step((mc, p) -> { AutoShot.cmd(p, "effect give @s instant_health 1 10 true"); hp(p, type, "3s"); return true; });
+        }
+        // the forced moves drag the fight down the field: start the free fight 12 blocks off the boss, not back at spawn (out of its follow range)
+        AutoShot.step((mc, p) -> { com.groid.cinematics.added.antarchy.brain.Mind.devHold = false;
+            AutoShot.cmd(p, "execute at @e[type=" + type + ",limit=1,sort=nearest] positioned ~ -60 ~-12 run tp @s ~ ~ ~"); log("free fight " + boss); return true; });
+        for (int i = 0; i < 20; i++) {
+            int n = i;
+            AutoShot.wait(40);
+            AutoShot.step((mc, p) -> {
+                // a sidestep every frame, left twice then right (a dodging habit for its memory to learn), facing the boss
+                AutoShot.cmd(p, "execute as @s at @s run tp @s ^" + (n % 3 == 2 ? "-3" : "3") + " ^ ^");
+                AutoShot.cmd(p, "execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=" + type + ",limit=1,sort=nearest] feet");
+                mc.gui.getChat().clearMessages(false);
+                AutoShot.grab(mc, "ant_" + boss + "_free_" + n + ".png");
+                hp(p, type, "f" + n);
+                return true;
+            });
+        }
+        AutoShot.step((mc, p) -> { com.groid.cinematics.added.antarchy.brain.Mind.devRig = false; return true; });
+    }
+
     static void plan() {
         AutoShot.wait(100);
         AutoShot.step((mc, p) -> {
@@ -424,6 +499,7 @@ final class PortShots {
             return true;
         });
         String mode = AutoShot.mode();
+        if (mode.startsWith("ant") && !mode.equals("portedant")) { antBoss(mode.substring(3)); return; }
         if (mode.equals("portedmech")) mech();
         if (mode.equals("portedast")) asterion();
         for (String[] b : mode.equals("portedcinder") ? CINDER : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedant") ? ANT : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
