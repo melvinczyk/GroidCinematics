@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class AnjanathRenderer extends GeoEntityRenderer<AnjanathEntity> {
    public AnjanathRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new AnjanathModel());
-      this.shadowRadius = 0.9F;
+      this.shadowRadius = 0.9F * com.groid.cinematics.added.beast.BeastScale.K;
    }
 
    public RenderType getRenderType(AnjanathEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
@@ -22,7 +22,7 @@ public class AnjanathRenderer extends GeoEntityRenderer<AnjanathEntity> {
    }
 
    public void preRender(PoseStack poseStack, AnjanathEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      float scale = 1.3F;
+      float scale = 1.3F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: BeastScale
       this.scaleHeight = scale;
       this.scaleWidth = scale;
       super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);

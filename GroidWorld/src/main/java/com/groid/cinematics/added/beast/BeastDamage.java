@@ -173,9 +173,9 @@ public final class BeastDamage {
         BeastBody.Profile p = BeastBody.of(mob);
         if (p == null) return true;
         double reach = switch (m) {
-            case BITE, CLAW, SLAM, GRAB, COMBO -> p.radius() + 2.6;
+            case BITE, CLAW, SLAM, GRAB, COMBO -> p.radius() + 2.6 * BeastScale.K;
             case TAIL -> p.radius() + p.back() * 0.55;
-            case CHARGE -> p.radius() + 3.2;
+            case CHARGE -> p.radius() + 3.2 * BeastScale.K;
             default -> -1;
         };
         if (reach < 0) return true;

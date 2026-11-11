@@ -57,7 +57,8 @@ public final class BeastKit {
     public static final class Def {
         final String id, clip;
         final Kind kind;
-        final double min, max, hit;
+        double min, max;
+        final double hit;
         final int cooldown;
         BeastDamage.Move m = BeastDamage.Move.CLAW;
         double a, b;
@@ -71,6 +72,19 @@ public final class BeastKit {
         Def(String id, Kind kind, String clip, double min, double max, int cooldown, double hit) {
             this.id = id; this.kind = kind; this.clip = clip; this.min = min; this.max = max; this.cooldown = cooldown; this.hit = hit;
             this.ranged = kind == Kind.VOLLEY || kind == Kind.BREATH || kind == Kind.RAIN || kind == Kind.ERUPT;
+        }
+
+        /** Everything that is a length grows with the beast (a dash also runs a third faster: bigger strides). */
+        void scale(float k) {
+            min *= k;
+            max *= k;
+            switch (kind) {
+                case DASH -> { a *= 1.3; b *= k; }
+                case LEAP, COMBO -> b *= k;
+                case SHOCK, SPIN -> a *= k;
+                case BREATH, ERUPT, RAIN -> { a *= k; b *= k; }
+                case VOLLEY -> {}
+            }
         }
 
         public Def dmg(BeastDamage.Move v) { this.m = v; return this; }
@@ -90,6 +104,7 @@ public final class BeastKit {
     private static final Map<Class<?>, List<Def>> KITS = new IdentityHashMap<>();
 
     static void kit(Class<?> c, Def... defs) {
+        for (Def d : defs) d.scale(BeastScale.K);
         KITS.put(c, List.of(defs));
     }
 

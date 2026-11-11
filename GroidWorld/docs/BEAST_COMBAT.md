@@ -75,3 +75,7 @@ pushed into the trunk pushes back a little (a Bullfango a lot, an Uragaan barely
   stopped, pushed and hit, was far off the model. Widths are now the trunk (`BeastBody` radius x2, `M3hEntities`), vanilla pushing is back on
   (`isPushable`, no `doPush`/`pushEntities` overrides), and an M3H beast's contact blows (`BITE CLAW SLAM GRAB COMBO TAIL CHARGE`) only land
   within a swing of its trunk (`BeastDamage.reaches`); kit moves test their own geometry (`hurtDirect`). Slam kit moves land on the player's spot.
+- **Huge (0.198.0)**: every ported beast is `BeastScale.K` (1.75x) the original: renderer scale and shadow, entity boxes (and the wild-assault
+  hitboxes), `BeastBody` profiles, `BeastParts` zones, kit move reach/areas (dashes 1.3x faster), the reach gate's swing, Unnamed skill reach
+  clocks, Anjanath's breath. One constant, `beast/BeastScale.java`. The originals' own fixed-size procedure effects (some Unnamed skills' radii) are
+  not scaled.

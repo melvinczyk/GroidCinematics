@@ -66,7 +66,8 @@ public final class BeastParts {
         return new Spec(name, zone, breakAt, List.of(bones));
     }
 
-    private static void put(Class<?> c, String geo, String anim, float scale, Spec... specs) {
+    private static void put(Class<?> c, String geo, String anim, float scale0, Spec... specs) {
+        float scale = scale0 * BeastScale.K;
         LAYOUTS.put(c, new Layout(geo, anim, scale, List.of(specs)));
     }
 

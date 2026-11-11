@@ -72,7 +72,7 @@ public final class BeastBody {
     }
 
     private static void put(Class<?> c, double front, double back, double radius, Style style) {
-        PROFILES.put(c, new Profile(front, back, radius, style));
+        PROFILES.put(c, new Profile(front * BeastScale.K, back * BeastScale.K, radius * BeastScale.K, style));
     }
 
     public static Profile of(Entity e) {
@@ -106,6 +106,10 @@ public final class BeastBody {
 
     /** Server tick: eases out of its trunk whoever stands in it. */
     public static void separate(LivingEvent.LivingTickEvent event) {
+        // GROID 0.198.0: off. It treated the whole neck and tail as solid and shoved anyone at the snout along with it, which, once the beasts walk up to
+        // touch their target, carried the player ahead of the beast at its own speed (it never got to attack). The box (the model's trunk, vanilla
+        // pushing) is the only body now, like any mob.
+        if (true) return;
         LivingEntity mob = event.getEntity();
         if (mob.level().isClientSide() || !mob.isAlive()) return;
         Profile p = of(mob);

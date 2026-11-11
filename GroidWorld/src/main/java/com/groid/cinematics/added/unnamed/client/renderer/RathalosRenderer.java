@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class RathalosRenderer extends GeoEntityRenderer<RathalosEntity> {
    public RathalosRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new RathalosModel());
-      this.shadowRadius = 0.9F;
+      this.shadowRadius = 0.9F * com.groid.cinematics.added.beast.BeastScale.K;
    }
 
    public RenderType getRenderType(RathalosEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
@@ -22,7 +22,7 @@ public class RathalosRenderer extends GeoEntityRenderer<RathalosEntity> {
    }
 
    public void preRender(PoseStack poseStack, RathalosEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      float scale = 1.5F;
+      float scale = 1.5F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: BeastScale
       this.scaleHeight = scale;
       this.scaleWidth = scale;
       super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);

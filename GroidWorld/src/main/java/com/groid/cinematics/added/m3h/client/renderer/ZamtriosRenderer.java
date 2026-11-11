@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class ZamtriosRenderer extends GeoEntityRenderer<ZamtriosEntity> {
    public ZamtriosRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new ZamtriosModel());
-      this.shadowRadius = 2.5F;   // GROID: its trunk's width (was the whole wingspan and tail)
+      this.shadowRadius = 2.5F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(ZamtriosEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
@@ -22,7 +22,7 @@ public class ZamtriosRenderer extends GeoEntityRenderer<ZamtriosEntity> {
    }
 
    public void preRender(PoseStack poseStack, ZamtriosEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      float scale = 1.0F;
+      float scale = 1.0F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: BeastScale
       this.scaleHeight = scale;
       this.scaleWidth = scale;
       super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);
