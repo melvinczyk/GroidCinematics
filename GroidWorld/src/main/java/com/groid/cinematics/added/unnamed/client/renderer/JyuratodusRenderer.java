@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class JyuratodusRenderer extends GeoEntityRenderer<JyuratodusEntity> {
    public JyuratodusRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new JyuratodusModel());
-      this.shadowRadius = 1.2F;
+      this.shadowRadius = 1.2F * com.groid.cinematics.added.beast.BeastScale.K;
    }
 
    public RenderType getRenderType(JyuratodusEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
@@ -22,7 +22,7 @@ public class JyuratodusRenderer extends GeoEntityRenderer<JyuratodusEntity> {
    }
 
    public void preRender(PoseStack poseStack, JyuratodusEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      float scale = 1.1F;
+      float scale = 1.1F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: BeastScale
       this.scaleHeight = scale;
       this.scaleWidth = scale;
       super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);

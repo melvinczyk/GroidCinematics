@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class JadeBarrothRenderer extends GeoEntityRenderer<JadeBarrothEntity> {
    public JadeBarrothRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new JadeBarrothModel());
-      this.shadowRadius = 1.2F;
+      this.shadowRadius = 1.2F * com.groid.cinematics.added.beast.BeastScale.K;
    }
 
    public RenderType getRenderType(JadeBarrothEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
@@ -22,7 +22,7 @@ public class JadeBarrothRenderer extends GeoEntityRenderer<JadeBarrothEntity> {
    }
 
    public void preRender(PoseStack poseStack, JadeBarrothEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      float scale = 1.3F;
+      float scale = 1.3F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: BeastScale
       this.scaleHeight = scale;
       this.scaleWidth = scale;
       super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);

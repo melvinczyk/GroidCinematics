@@ -334,14 +334,10 @@ public class PlesiothEntity extends Monster implements GeoEntity, com.groid.cine
    }
 
    public boolean isPushable() {
-      return false;
+      return false;   // GROID: a giant: it pushes players out of its box, a player does not shove it (it slid)
    }
 
-   protected void doPush(Entity entityIn) {
-   }
 
-   protected void pushEntities() {
-   }
 
    public static void init() {
    }
@@ -349,9 +345,9 @@ public class PlesiothEntity extends Monster implements GeoEntity, com.groid.cine
    public static AttributeSupplier.Builder createAttributes() {
       AttributeSupplier.Builder builder = Mob.createMobAttributes();
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.35D);
-      builder = builder.add(Attributes.MAX_HEALTH, 530.0D);
+      builder = builder.add(Attributes.MAX_HEALTH, 1000.0D);   // GROID 0.199: on the pack scale beside the Unnamed beasts
       builder = builder.add(Attributes.ARMOR, 20.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 11.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 22.0D);
       builder = builder.add(Attributes.FOLLOW_RANGE, 40.0D);
       builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
       return builder.add((Attribute)ForgeMod.SWIM_SPEED.get(), 3.2D);

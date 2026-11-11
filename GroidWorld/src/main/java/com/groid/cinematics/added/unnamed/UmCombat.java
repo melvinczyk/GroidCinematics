@@ -25,7 +25,7 @@ public final class UmCombat {
     private UmCombat() {}
 
     public static final double TEMPO = 1.7;   // 0.198: was 1.3 (same as M3hCombat: moves, delayed hits and freezes all derive from it)
-    public static final float DAMAGE = 1.6F;
+    public static final float DAMAGE = 1.0F;   // 0.198: was 1.6; the attributes are now the pack scale (BeastDamage)
     /** Ticks from a move's end to the next one's start. */
     static final int GAP = 8;   // 0.198: was 15; per beast below ({@link #gap})
     /** Ticks after the fire tick before the clock may go back: the move's freeze is on by then. */
@@ -73,9 +73,13 @@ public final class UmCombat {
      * clock is pinned while the move plays: the original's reset at {@code reset} would otherwise come first after a long move and start it from 0.
      */
     private static void clock(Mob m, EntityDataAccessor<Integer> skill, int fire, int reset, float reach, EntityDataAccessor<Boolean> mid) {
+        if (com.groid.cinematics.added.beast.BeastKit.kitOf(m) != null) {   // BeastKit chooses and runs the moves: pin the originals' clock so it never fires
+            m.getEntityData().set(skill, 0);
+            return;
+        }
         int c = m.getEntityData().get(skill);
         boolean busy = busy(m) || (mid != null && m.getEntityData().get(mid));
-        if (c == fire - 1 && (busy || m.distanceTo(m.getTarget()) > reach)) m.getEntityData().set(skill, fire - 2);   // hold: it fires the tick it can
+        if (c == fire - 1 && (busy || m.distanceTo(m.getTarget()) > reach * com.groid.cinematics.added.beast.BeastScale.K)) m.getEntityData().set(skill, fire - 2);   // hold: it fires the tick it can
         else if (c >= fire + SETTLE && c < reset) m.getEntityData().set(skill, busy ? fire + SETTLE - 1 : fire - (com.groid.cinematics.added.beast.BeastParts.enraged(m) ? gap(m) / 3 : gap(m)) - 1);   // enraged: next move sooner   // pinned, then the next one soon
     }
 

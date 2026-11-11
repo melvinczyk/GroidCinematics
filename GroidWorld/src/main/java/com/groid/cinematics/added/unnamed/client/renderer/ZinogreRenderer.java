@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class ZinogreRenderer extends GeoEntityRenderer<ZinogreEntity> {
    public ZinogreRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new ZinogreModel());
-      this.shadowRadius = 1.1F;
+      this.shadowRadius = 1.1F * com.groid.cinematics.added.beast.BeastScale.K;
    }
 
    public RenderType getRenderType(ZinogreEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
@@ -22,7 +22,7 @@ public class ZinogreRenderer extends GeoEntityRenderer<ZinogreEntity> {
    }
 
    public void preRender(PoseStack poseStack, ZinogreEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      float scale = 1.4F;
+      float scale = 1.4F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: BeastScale
       this.scaleHeight = scale;
       this.scaleWidth = scale;
       super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);

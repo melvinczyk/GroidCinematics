@@ -22,7 +22,8 @@ import net.minecraftforge.event.entity.living.LivingEvent;
  * the trunk's half width (wings and fins left out: one stands under a wing, not in a chest). {@code front} is never past the reach its skills check
  * (UmCombat's clock reach, the procedures' own distance test).
  * <ul>
- * <li>{@link #standoff}: where its fight goal stops, the target at its jaws.</li>
+ * <li>{@link #standoff}: where its fight goal stops, the target in under its head and in reach of its close moves; {@link #under}: one in under its
+ * trunk, which its body moves answer.</li>
  * <li>{@link #separate}: anyone standing in the trunk (a capsule along the spine) is eased out sideways, the beast never moved: the box is unchanged.</li>
  * <li>{@link #head}: the point a head attack (bite, head slam, ram) hits, ahead of the middle along the way it faces.</li>
  * </ul>
@@ -72,11 +73,15 @@ public final class BeastBody {
     }
 
     private static void put(Class<?> c, double front, double back, double radius, Style style) {
-        PROFILES.put(c, new Profile(front, back, radius, style));
+        PROFILES.put(c, new Profile(front * BeastScale.K, back * BeastScale.K, radius * BeastScale.K, style));
     }
 
     public static Profile of(Entity e) {
         return e == null ? null : PROFILES.get(e.getClass());
+    }
+
+    static Profile ofClass(Class<?> c) {
+        return PROFILES.get(c);
     }
 
     /** The way its body faces (body yaw, not head). */
@@ -85,11 +90,54 @@ public final class BeastBody {
         return Vec3.directionFromRotation(0, yaw);
     }
 
-    /** Distance from its middle to the target's middle when the target stands at its jaws. */
+    /** Distance from its middle to the target's middle when their boxes touch. */
+    public static double contact(Entity mob, LivingEntity target) {
+        return (mob.getBbWidth() + target.getBbWidth()) / 2.0 + 0.1;
+    }
+
+    /**
+     * Distance from its middle to the target's middle where its fight goal stops: the target in under its head, inside the reach of its close moves
+     * ({@link BeastKit#engage}), never further out than its boxes touching. GROID 0.199: 0.198's trunk edge left the long-necked ones standing with their
+     * jaws 9-11 blocks off a player who was out of reach of their close moves, and the moves that were in reach fired from there: a bite that stopped
+     * 2-3 blocks short of the player, every time.
+     */
     public static double standoff(Entity mob, LivingEntity target) {
         Profile p = of(mob);
-        double front = p == null ? mob.getBbWidth() / 2.0 : p.front();
-        return front + target.getBbWidth() / 2.0 + 0.2;
+        double touch = contact(mob, target);
+        if (p == null) return touch;
+        double head = p.front() * 0.8;
+        if (mob.getClass().getName().contains(".m3h.")) head = Math.min(head, p.radius() + 3.5);   // its swings' reach (BeastDamage.reaches)
+        double kit = BeastKit.engage(mob);
+        if (kit > 0) head = Math.min(head, kit);
+        return Math.max(touch, head);
+    }
+
+    /**
+     * Where {@code o} stands against its trunk: {x, z} the flat way out from under it (square off the spine, on o's side; ahead or behind past the
+     * chest and hips), and how deep in it is (blocks inside the trunk's edge; 0 or less: clear of it). Null with no profile.
+     */
+    public static double[] outOf(Entity mob, Entity o) {
+        Profile p = of(mob);
+        if (p == null) return null;
+        Vec3 f = forward(mob);
+        double dx = o.getX() - mob.getX(), dz = o.getZ() - mob.getZ();
+        double along = dx * f.x + dz * f.z, side = dx * -f.z + dz * f.x;
+        double front = p.front() * 0.35, back = p.back() * 0.5, r = p.radius() + o.getBbWidth() / 2.0;
+        double deepSide = r - Math.abs(side), deepAlong = Math.min(front - along, along + back);
+        double sx = side >= 0 ? -f.z : f.z, sz = side >= 0 ? f.x : -f.x;   // square off the spine, its side (dead on it: its left)
+        if (deepAlong < deepSide)   // nearer an end than a flank: out that end
+            return along > 0 ? new double[] {f.x, f.z, Math.min(deepAlong, deepSide)} : new double[] {-f.x, -f.z, Math.min(deepAlong, deepSide)};
+        return new double[] {sx, sz, Math.min(deepAlong, deepSide)};
+    }
+
+    /** The target is in under it: within its trunk, from the hips to the chest, give or take a block. */
+    public static boolean under(Entity mob, Entity target) {
+        Profile p = of(mob);
+        if (p == null) return false;
+        Vec3 f = forward(mob);
+        double dx = target.getX() - mob.getX(), dz = target.getZ() - mob.getZ();
+        double along = dx * f.x + dz * f.z, side = Math.abs(dx * -f.z + dz * f.x);
+        return along > -p.back() * 0.45 && along < p.front() * 0.45 && side < p.radius() + 1.0 && target.getY() < mob.getY() + mob.getBbHeight();
     }
 
     /**
@@ -104,6 +152,10 @@ public final class BeastBody {
 
     /** Server tick: eases out of its trunk whoever stands in it. */
     public static void separate(LivingEvent.LivingTickEvent event) {
+        // GROID 0.198.0: off. It treated the whole neck and tail as solid and shoved anyone at the snout along with it, which, once the beasts walk up to
+        // touch their target, carried the player ahead of the beast at its own speed (it never got to attack). The box (the model's trunk, vanilla
+        // pushing) is the only body now, like any mob.
+        if (true) return;
         LivingEntity mob = event.getEntity();
         if (mob.level().isClientSide() || !mob.isAlive()) return;
         Profile p = of(mob);

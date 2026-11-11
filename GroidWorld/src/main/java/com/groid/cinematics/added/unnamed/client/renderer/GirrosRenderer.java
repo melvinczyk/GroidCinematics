@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class GirrosRenderer extends GeoEntityRenderer<GirrosEntity> {
    public GirrosRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new GirrosModel());
-      this.shadowRadius = 0.5F;
+      this.shadowRadius = 0.5F * com.groid.cinematics.added.beast.BeastScale.K;
    }
 
    public RenderType getRenderType(GirrosEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
@@ -22,7 +22,7 @@ public class GirrosRenderer extends GeoEntityRenderer<GirrosEntity> {
    }
 
    public void preRender(PoseStack poseStack, GirrosEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      float scale = 0.5F;
+      float scale = 0.5F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: BeastScale
       this.scaleHeight = scale;
       this.scaleWidth = scale;
       super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);

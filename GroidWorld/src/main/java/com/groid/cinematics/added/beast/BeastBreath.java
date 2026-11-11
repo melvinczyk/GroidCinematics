@@ -58,6 +58,12 @@ public final class BeastBreath {
      */
     public static void tick(ServerLevel level, Entity mob, ParticleOptions flame, double length, double radius, BeastDamage.Move move, int interval,
                             Consumer<LivingEntity> onHit) {
+        tick(level, mob, flame, length, radius, move, interval, onHit, level.damageSources().onFire());
+    }
+
+    /** As above with the damage's own source (a frost or water breath is not fire). */
+    public static void tick(ServerLevel level, Entity mob, ParticleOptions flame, double length, double radius, BeastDamage.Move move, int interval,
+                            Consumer<LivingEntity> onHit, DamageSource src) {
         Vec3 o = mouth(mob), d = aim(mob, o);
         for (int i = 0; i < 14; i++) {   // flames leave the mouth at speed, spreading with the cone
             double t = level.random.nextDouble();
@@ -79,7 +85,7 @@ public final class BeastBreath {
             if (v.tickCount - tag.getInt(key) < interval && tag.contains(key)) continue;   // hit once per interval, however the cones overlap
             tag.putInt(key, v.tickCount);
             onHit.accept(v);
-            BeastDamage.hurt(v, level.damageSources().onFire(), mob, move);
+            BeastDamage.hurt(v, src, mob, move);
             if (v.isBlocking()) {   // a breath is not blocked: it breaks the guard
                 if (v instanceof Player p) {
                     var item = p.getUseItem();

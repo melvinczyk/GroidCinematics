@@ -50,6 +50,12 @@ public final class UmBoot {
         MinecraftForge.EVENT_BUS.addListener(UmCombat::hurt);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastBody::separate);   // M3H and Unnamed beasts alike
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastParts::tick);
+        com.groid.cinematics.added.beast.BeastKits.init();   // the beasts' own extra moves
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastKit::tick);
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastKit::levelTick);
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastFeel::tick);
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastGait::tick);   // client: walk/run clip and its rate (M3H too)
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastContact::tick);   // its zones strike what they swing through
         SUMMONABLE.put("anjanath", UmEntities.ANJANATH);
         SUMMONABLE.put("barroth", UmEntities.BARROTH);
         SUMMONABLE.put("jade_barroth", UmEntities.JADE_BARROTH);
@@ -63,6 +69,7 @@ public final class UmBoot {
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
             modBus.addListener(Client::renderers);
             modBus.addListener(UmParticles::providers);
+            MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastSolidClient::tick);   // the trunk is solid (M3H too)
         });
     }
 

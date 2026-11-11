@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class ArzurosRenderer extends GeoEntityRenderer<ArzurosEntity> {
    public ArzurosRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new ArzurosModel());
-      this.shadowRadius = 1.5F;   // GROID: its trunk's width (was the whole wingspan and tail)
+      this.shadowRadius = 1.5F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(ArzurosEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
@@ -22,7 +22,7 @@ public class ArzurosRenderer extends GeoEntityRenderer<ArzurosEntity> {
    }
 
    public void preRender(PoseStack poseStack, ArzurosEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      float scale = 1.0F;
+      float scale = 1.0F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: BeastScale
       this.scaleHeight = scale;
       this.scaleWidth = scale;
       super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);

@@ -1,0 +1,302 @@
+package com.groid.cinematics.added.beast;
+
+import static com.groid.cinematics.added.beast.BeastKit.Kind.*;
+import static com.groid.cinematics.added.beast.BeastKit.Origin.*;
+import static com.groid.cinematics.added.beast.BeastKit.kit;
+import static com.groid.cinematics.added.beast.BeastKit.move;
+
+import com.groid.cinematics.added.m3h.entity.*;
+import com.groid.cinematics.added.unnamed.UmMobEffects;
+import com.groid.cinematics.added.unnamed.entity.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.block.Blocks;
+import org.joml.Vector3f;
+
+/**
+ * GROID: each ported beast's own extra moves (engine: {@link BeastKit}). Chosen from what each one lacked, so no two kits are alike:
+ * <pre>
+ *               lacked                  closer             ranged / area                     other
+ * Arzuros       a way in, ground        Bruiser Rush       Ground Pound (ring)               Rend Combo (3 blows)
+ * Barioth       mobility, ice at range  Ice Pounce         Frost Spike Line (eruption)       Tail Lash (sweep)
+ * Basarios      area denial             Rolling Crush      Quake Cry (rock rain)             Wing Slam (ring)
+ * Nargacuga     vanishing, ranged tail  Shadow Dash        Tail Spike Fan (volley)           Razor Flurry (combo)
+ * Plesioth      reach                   Belly Flop         Water Jet (cone)                  Tail Cyclone (sweep)
+ * Rhenokaika    a charge, ranged        Horn Rush          Quill Barrage (volley)            Tail Whip (sweep)
+ * Tetsucabra    range                   Tusk Charge        Mud Spit (lobbed volley)          Slam Quake (ring)
+ * Uragaan       range, line control     Rock Bash (ring)   Chin Quake (eruption), Boulder Toss (lob)
+ * Zamtrios      close pressure          Slide Charge       Ice Shard Barrage, Freezing Breath
+ * Anjanath      a closer, ranged fire   Lunge              Fireball Spit (volley)            Scorching Roar (ring)
+ * Barroth       ranged, ground          Quake Stomp        Mud Fling (lob), Mud Wave (line)
+ * Jade Barroth  as Barroth, in frost
+ * Great Girros  mobility                Fang Rush          Venom Lob (volley)                Tail Whirl (sweep)
+ * Great Jagras  ranged, wide            Belly Charge       Gunk Spit (lob)                   Tail Cyclone (sweep)
+ * Jyuratodus    ranged mud              Mud Dive           Mud Ball Barrage, Mud Wave Line
+ * Rathalos      ranged fire, area       Wingbeat Gale      Fire Breath (cone), Meteor Rain
+ * Zinogre       ranged, mobility        Static Leap        Thunder Orbs (volley), Lightning Strike (rain)
+ * Stygian       as Zinogre, in soulfire
+ * </pre>
+ * Damage is each move's share of the beast's attack (see {@link BeastDamage.Move}); distances are blocks from the beast's middle (see
+ * {@link BeastBody} for each one's jaws): close moves sit within its reach, distance moves start where it would otherwise have to walk in, so
+ * backing off from a beast is answered. Impact fractions are each clip's own peak (limb rotation speed over the animation file).
+ */
+public final class BeastKits {
+    private BeastKits() {}
+
+    private static final ParticleOptions FLAME = ParticleTypes.FLAME, FROST = ParticleTypes.SNOWFLAKE, SPARK = ParticleTypes.ELECTRIC_SPARK,
+            WATER = ParticleTypes.SPLASH, SOUL = ParticleTypes.SOUL_FIRE_FLAME, CLOUD = ParticleTypes.CLOUD;
+    private static final ParticleOptions MUD = new DustParticleOptions(new Vector3f(0.36F, 0.25F, 0.14F), 1.5F),
+            ROCK = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState()),
+            SNOWROCK = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
+            VENOM = new DustParticleOptions(new Vector3f(0.55F, 0.2F, 0.7F), 1.3F),
+            BONE = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BONE_BLOCK.defaultBlockState());
+
+    private static Consumer<LivingEntity> slow(int sec, int amp) {
+        return v -> v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, sec * 20, amp));
+    }
+
+    private static Consumer<LivingEntity> freeze(int sec) {
+        return v -> {
+            v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, sec * 20, 1));
+            v.setTicksFrozen(v.getTicksRequiredToFreeze() + sec * 20);
+        };
+    }
+
+    private static Consumer<LivingEntity> burn(int sec) {
+        return v -> v.setSecondsOnFire(sec);
+    }
+
+    private static Consumer<LivingEntity> poison(int sec) {
+        return v -> v.addEffect(new MobEffectInstance(MobEffects.POISON, sec * 20, 0));
+    }
+
+    private static Consumer<LivingEntity> weak(int sec) {
+        return v -> v.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, sec * 20, 0));
+    }
+
+    private static Consumer<LivingEntity> daze(int sec) {
+        return v -> v.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, sec * 20, 0));
+    }
+
+    private static Consumer<LivingEntity> shock(int sec) {
+        return v -> {
+            v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, sec * 20, 0));
+            v.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, sec * 20, 0));
+        };
+    }
+
+    /** Registers every kit; once, at boot. */
+    public static void init() {
+        // ---- M3H. Clips are the beast's own ("arzurosattack2"); impact = the fraction of the clip where its limbs peak.
+        kit(ArzurosEntity.class,
+                move("Bruiser Rush", DASH, "arzurosattack2", 5.0, 14, 240, 0.40).dmg(BeastDamage.Move.CHARGE).a(0.85).n(14).b(1.6).fx(ROCK),
+                move("Ground Pound", SHOCK, "arzurosattack3", 0, 6, 260, 0.69).dmg(BeastDamage.Move.WAVE).a(6.5*0.55).from(TARGET).fx(ROCK),
+                move("Rend Combo", COMBO, "arzurosattack1", 0, 5.5, 200, 0.50).dmg(BeastDamage.Move.COMBO).n(3).b(2.4).weight(14));
+        kit(BariothEntity.class,
+                move("Ice Pounce", LEAP, "leap", 8.5, 20, 300, 0.38).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(FROST).hits(freeze(3)),
+                move("Frost Spike Line", ERUPT, "bariothattack6", 6.5, 18, 280, 0.30).dmg(BeastDamage.Move.SPIKE).a(15).n(6).b(2.2).fx(SNOWROCK).hits(freeze(2)),
+                move("Tail Lash", SPIN, "bariothattack4", 0, 8, 220, 0.40).dmg(BeastDamage.Move.TAIL).a(9).n(14).fx(FROST).hits(slow(2, 1)));
+        kit(BasariosEntity.class,
+                move("Rolling Crush", DASH, "basariosattack2", 7, 18, 300, 0.30).dmg(BeastDamage.Move.CHARGE).a(0.7).n(20).b(2.8).fx(ROCK).hits(slow(2, 1)),
+                move("Quake Cry", RAIN, "basariosroar", 4, 22, 340, 0.28).dmg(BeastDamage.Move.STRIKE).n(7).a(6.5).b(2.6).fx(ROCK),
+                move("Wing Slam", SHOCK, "basariosattack3", 0, 7.5, 240, 0.66).dmg(BeastDamage.Move.WAVE).a(8*0.55).from(TARGET).fx(ROCK));
+        kit(NargacugaEntity.class,
+                move("Shadow Dash", DASH, "nargaattack5", 7, 18, 260, 0.50).dmg(BeastDamage.Move.CHARGE).a(1.25).n(16).b(1.8).fx(ParticleTypes.LARGE_SMOKE),
+                move("Tail Spike Fan", VOLLEY, "nargaattack4", 7.5, 24, 220, 0.50).dmg(BeastDamage.Move.SHOT).n(7).a(1.6).b(26).from(TAIL).fx(BONE),
+                move("Razor Flurry", COMBO, "nargaattack1", 0, 7.5, 180, 0.48).dmg(BeastDamage.Move.COMBO).n(4).b(2.6).weight(14),
+                move("Tail Sweep", SPIN, "nargaattack4", 0, 9, 200, 0.50).dmg(BeastDamage.Move.TAIL).a(9).n(14).fx(ParticleTypes.LARGE_SMOKE).weight(10));
+        kit(PlesiothEntity.class,
+                move("Water Jet", BREATH, "plesiothattack1", 11, 24, 280, 0.55).dmg(BeastDamage.Move.BREATH).n(34).a(20).b(2.4).fx(WATER).hits(slow(2, 1)).weight(14),
+                move("Tail Cyclone", SPIN, "plesiothattack4", 0, 13, 220, 0.36).dmg(BeastDamage.Move.TAIL).a(13).n(16).fx(WATER),
+                move("Belly Flop", LEAP, "plesiothattack3", 11, 22, 320, 0.50).dmg(BeastDamage.Move.POUNCE).b(6).fx(WATER));
+        kit(RhenokaikaEntity.class,
+                move("Horn Rush", DASH, "rhenokaikaattack2", 6, 16, 240, 0.58).dmg(BeastDamage.Move.CHARGE).a(0.95).n(13).b(1.9).fx(ParticleTypes.CRIT),
+                move("Quill Barrage", VOLLEY, "rhenokaikaattack1", 7, 22, 260, 0.78).dmg(BeastDamage.Move.SHOT).n(5).a(1.5).b(14).from(BODY).fx(BONE),
+                move("Tail Whip", SPIN, "rhenokaikaattack3", 0, 8.5, 200, 0.80).dmg(BeastDamage.Move.TAIL).a(9.5).n(12).fx(ParticleTypes.CRIT));
+        kit(TetsucabraEntity.class,
+                move("Tusk Charge", DASH, "tetsucabraattack3", 7, 18, 260, 0.58).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(2.0).fx(ROCK),
+                move("Mud Spit", VOLLEY, "tetsucabraattack4", 7, 22, 230, 0.30).dmg(BeastDamage.Move.SHOT).n(4).a(1.1).b(8).flag().fx(MUD).hits(slow(3, 1)),
+                move("Slam Quake", SHOCK, "tetsucabraattack2", 0, 7, 240, 0.54).dmg(BeastDamage.Move.WAVE).a(7*0.55).from(TARGET).fx(MUD));
+        kit(UragaanEntity.class,
+                move("Chin Quake", ERUPT, "uragaanattack1", 7, 18, 260, 0.53).dmg(BeastDamage.Move.SPIKE).a(15).n(7).b(2.4).fx(ROCK),
+                move("Rock Bash", SHOCK, "uragaanattack4", 0, 8.5, 240, 0.60).dmg(BeastDamage.Move.WAVE).a(9*0.55).from(TARGET).fx(ROCK),
+                move("Boulder Toss", VOLLEY, "uragaanattack3", 9, 24, 260, 0.59).dmg(BeastDamage.Move.SHOT).n(3).a(1.1).b(9).flag().from(MOUTH).fx(ROCK));
+        kit(ZamtriosEntity.class,
+                move("Slide Charge", DASH, "zamtriosattack1", 8, 18, 250, 0.60).dmg(BeastDamage.Move.CHARGE).a(1.1).n(14).b(2.0).fx(FROST).hits(slow(2, 1)),
+                move("Ice Shard Barrage", VOLLEY, "zamtriosattack5", 8, 24, 220, 0.68).dmg(BeastDamage.Move.SHOT).n(6).a(1.5).b(18).fx(FROST).hits(freeze(2)),
+                move("Freezing Breath", BREATH, "zamtriosattack2", 8.5, 20, 300, 0.50).dmg(BeastDamage.Move.BREATH).n(30).a(15).b(2.4).fx(FROST).hits(freeze(3)),
+                move("Belly Crush", SHOCK, "zamtriosattack4", 0, 7, 200, 0.55).dmg(BeastDamage.Move.WAVE).a(6.5).n(7).from(BODY).fx(FROST).hits(freeze(2)).shake(1.0F));
+        // ---- Unnamed Monster: the whole moveset (the originals' random clock is off: BeastKit chooses and runs every move). Full clip names.
+        // Close moves STRIKE with the beast's own zones plus an arc (so a head 12 blocks out cannot whiff on someone at its chest); a slam is marked on the
+        // player's spot and lands there; a tail move needs the target beside or behind it; distance moves start where it would otherwise have to walk in.
+        BeastKit.pace(AnjanathEntity.class, 20, 45);
+        kit(AnjanathEntity.class,
+                move("Bite", STRIKE, "animation.anjanath.hit", 0, 5.8, 130, 0.43).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(5.5, 50).front().turn(10).n(5).weight(16).shake(0.6F)
+                        .knock(1.1, 0.35).hits(um(UmMobEffects.FIREBLIGHT, 20)).then("Fire Breath", 0.25),
+                move("Tail Sweep", SPIN, "animation.anjanath.hit", 0, 7.5, 180, 0.30).dmg(BeastDamage.Move.TAIL).a(7.5).n(14).fx(FLAME).weight(14),
+                move("Stomp", SHOCK, "animation.anjanath.hit", 0, 6, 100, 0.43).dmg(BeastDamage.Move.WAVE).a(6).n(7).from(BODY).fx(FLAME).weight(14).shake(1.0F),
+                move("Fire Breath", BREATH, "animation.anjanath.hit3", 4.5, 15, 260, 0.30).dmg(BeastDamage.Move.BREATH).n(26).a(12).b(2.4).fx(FLAME).hits(um(UmMobEffects.FIREBLIGHT, 20)).weight(12),
+                move("Lunge", DASH, "animation.anjanath.hit", 8.5, 20, 220, 0.30).dmg(BeastDamage.Move.CHARGE).a(1.1).n(10).b(2.4).fx(FLAME).hits(burn(3)),
+                move("Fireball Spit", VOLLEY, "animation.anjanath.hit3", 8.5, 26, 240, 0.64).dmg(BeastDamage.Move.SHOT).n(3).a(1.3).b(10).fx(FLAME).hits(burn(4)),
+                move("Scorching Roar", SHOCK, "animation.anjanath.roar", 0, 6, 320, 0.30).dmg(BeastDamage.Move.WAVE).a(10).n(8).from(BODY).fx(FLAME).hits(burn(3)).weight(8));
+        BeastKit.pace(BarrothEntity.class, 25, 50);
+        kit(BarrothEntity.class,
+                move("Uppercut", STRIKE, "animation.barroth.hit5", 0, 4.6, 120, 0.53).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(4.4, 55).front().n(5).weight(16).shake(0.6F).knock(0.5, 1.0),
+                move("Head Slam", SHOCK, "animation.barroth.hit1", 0, 7, 200, 0.31).dmg(BeastDamage.Move.SLAM).a(4.2).from(TARGET).fx(MUD).hits(um(UmMobEffects.MUDDY, 15)).front().weight(14),
+                move("Tail Slam", STRIKE, "animation.barroth.hit2", 0, 6, 180, 0.57).dmg(BeastDamage.Move.TAIL).zones("tail").a(0.8).arc(5.8, 70).behind().n(8).weight(14).knock(2.0, 0.4).shake(0.7F),
+                move("Persecution", DASH, "animation.barroth.hit3", 8, 26, 300, 0.25).dmg(BeastDamage.Move.CHARGE).a(0.85).n(26).b(2.4).fx(MUD).hits(um(UmMobEffects.WATERBLIGHT, 15)),
+                move("Mud Fling", VOLLEY, "animation.barroth.hit4", 7, 22, 220, 0.52).dmg(BeastDamage.Move.SHOT).n(4).a(1.2).b(9).flag().fx(MUD).hits(slow(3, 1)),
+                move("Mud Wave", ERUPT, "animation.barroth.hit2", 7, 18, 270, 0.50).dmg(BeastDamage.Move.SPIKE).a(14).n(6).b(2.3).fx(MUD),
+                move("Body Press", SHOCK, "animation.barroth.hit1", 0, 6, 160, 0.31).dmg(BeastDamage.Move.WAVE).a(5.5).n(7).from(BODY).fx(MUD).hits(um(UmMobEffects.MUDDY, 10)).weight(10).shake(1.0F));
+        BeastKit.pace(JadeBarrothEntity.class, 22, 45);
+        kit(JadeBarrothEntity.class,
+                move("Uppercut", STRIKE, "animation.barroth.hit5", 0, 4.8, 120, 0.53).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(4.6, 55).front().n(5).weight(16).shake(0.6F).knock(0.5, 1.0).hits(um(UmMobEffects.SNOWMAN, 10)),
+                move("Frost Slam", SHOCK, "animation.barroth.hit1", 0, 7.5, 200, 0.31).dmg(BeastDamage.Move.SLAM).a(4.6).from(TARGET).fx(SNOWROCK).hits(freeze(2)).front().weight(14),
+                move("Tail Slam", STRIKE, "animation.barroth.hit2", 0, 6.5, 180, 0.57).dmg(BeastDamage.Move.TAIL).zones("tail").a(0.8).arc(6.2, 70).behind().n(8).weight(14).knock(2.0, 0.4).shake(0.7F),
+                move("Persecution", DASH, "animation.barroth.hit3", 8, 26, 300, 0.25).dmg(BeastDamage.Move.CHARGE).a(0.9).n(26).b(2.5).fx(SNOWROCK).hits(um(UmMobEffects.ICEBLIGHT, 15)),
+                move("Snowball Fling", VOLLEY, "animation.barroth.hit4", 7, 22, 220, 0.52).dmg(BeastDamage.Move.SHOT).n(4).a(1.2).b(9).flag().fx(SNOWROCK).hits(freeze(3)),
+                move("Ice Wave", ERUPT, "animation.barroth.hit2", 7, 18, 270, 0.50).dmg(BeastDamage.Move.SPIKE).a(14).n(6).b(2.3).fx(SNOWROCK).hits(freeze(2)),
+                move("Body Press", SHOCK, "animation.barroth.hit1", 0, 6.5, 160, 0.31).dmg(BeastDamage.Move.WAVE).a(5.8).n(7).from(BODY).fx(SNOWROCK).hits(freeze(2)).weight(10).shake(1.0F));
+        BeastKit.pace(GreatGirrosEntity.class, 8, 22);
+        kit(GreatGirrosEntity.class,
+                move("Bite", STRIKE, "animation.great_girros.hit1", 0, 5, 80, 0.55).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(4.2, 55).front().turn(12).n(5).weight(16).hits(um(UmMobEffects.PARALYSIS, 4)).then("Bite", 0.3),
+                move("Fang Rush", DASH, "animation.great_girros.hit1", 6, 16, 200, 0.40).dmg(BeastDamage.Move.CHARGE).a(1.15).n(11).b(1.5).fx(VENOM).hits(poison(4)),
+                move("Venom Lob", VOLLEY, "animation.great_girros.hit2", 6, 20, 190, 0.40).dmg(BeastDamage.Move.SHOT).n(3).a(1.2).b(10).flag().fx(VENOM).hits(poison(5)),
+                move("Rampage", DASH, "animation.great_girros.hit3", 9, 32, 340, 0.10).dmg(BeastDamage.Move.CHARGE).a(0.8).n(34).b(1.9).fx(VENOM).hits(um(UmMobEffects.PARALYSIS, 3)).weight(8),
+                move("Tail Whirl", SPIN, "animation.great_girros.hit2", 0, 6.5, 150, 0.40).dmg(BeastDamage.Move.TAIL).a(6).n(12).fx(VENOM).hits(poison(3)).weight(10),
+                move("Call the Pack", CUSTOM, "animation.great_girros.roar", 0, 30, 800, 0.35).weight(4).run(summonGirros()));
+        BeastKit.pace(GreatJagrasEntity.class, 18, 36);
+        kit(GreatJagrasEntity.class,
+                move("Hand Swipe", STRIKE, "animation.great_jagras.hit2", 0, 5.2, 110, 0.50).dmg(BeastDamage.Move.CLAW).zones("front").a(0.7).arc(4.8, 60).front().n(5).weight(16).knock(1.2, 0.35),
+                move("Belly Slam", SHOCK, "animation.great_jagras.hit1", 0, 5.5, 220, 0.29).dmg(BeastDamage.Move.SLAM).a(5.2).from(BODY).fx(CLOUD).weight(10),
+                move("Tail Slam", STRIKE, "animation.great_jagras.hit3", 0, 7.5, 170, 0.50).dmg(BeastDamage.Move.TAIL).zones("tail").a(0.8).arc(7, 70).behind().n(8).weight(14).knock(1.8, 0.4).shake(0.7F),
+                move("Belly Charge", DASH, "animation.great_jagras.hit1", 7, 17, 250, 0.29).dmg(BeastDamage.Move.CHARGE).a(0.9).n(14).b(2.4).fx(CLOUD),
+                move("Gunk Spit", VOLLEY, "animation.great_jagras.hit2", 7, 20, 210, 0.50).dmg(BeastDamage.Move.SHOT).n(4).a(1.2).b(14).flag().fx(MUD).hits(weak(4)));
+        BeastKit.pace(JyuratodusEntity.class, 20, 40);
+        kit(JyuratodusEntity.class,
+                move("Mud Bite", STRIKE, "animation.jyuratodus.hit2", 0, 5.4, 120, 0.42).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(4.9, 55).front().n(18).weight(16).knock(0.9, 0.3).then("Mud Bite", 0.25),
+                move("Tail Slam", STRIKE, "animation.jyuratodus.hit1", 0, 7, 170, 0.25).dmg(BeastDamage.Move.TAIL).zones("tail").a(0.8).arc(6.5, 70).behind().n(8).weight(14).knock(2.0, 0.4).shake(0.7F),
+                move("Mud Splash", SHOCK, "animation.jyuratodus.hit3", 0, 6, 230, 0.35).dmg(BeastDamage.Move.WAVE).a(6).n(7).from(BODY).fx(MUD).hits(um(UmMobEffects.MUDDY, 15)).weight(10),
+                move("Mud Ball Barrage", VOLLEY, "animation.jyuratodus.mud_hit1", 7, 24, 230, 0.21).dmg(BeastDamage.Move.SHOT).n(5).a(1.15).b(18).flag().fx(MUD).hits(slow(3, 1)),
+                move("Mud Wave Line", ERUPT, "animation.jyuratodus.mud_hit2", 7, 18, 270, 0.45).dmg(BeastDamage.Move.SPIKE).a(14).n(6).b(2.3).fx(MUD),
+                move("Mud Dive", DASH, "animation.jyuratodus.hit2", 8, 17, 260, 0.54).dmg(BeastDamage.Move.CHARGE).a(1.0).n(13).b(2.0).fx(MUD).hits(slow(2, 1)));
+        BeastKit.pace(RathalosEntity.class, 18, 40);
+        kit(RathalosEntity.class,
+                move("Claw Rake", STRIKE, "animation.rathalos.hit1", 0, 5.8, 110, 0.38).dmg(BeastDamage.Move.CLAW).zones("leg", "wing").a(0.8).arc(5.5, 60).front().n(6).weight(16).knock(1.2, 0.4).hits(um(UmMobEffects.FIREBLIGHT, 8)),
+                move("Tail Flip", STRIKE, "animation.rathalos.hit1", 0, 8, 190, 0.28).dmg(BeastDamage.Move.TAIL).zones("tail").a(0.8).arc(7.5, 70).behind().n(8).weight(14).knock(1.6, 0.5).hits(v -> v.addEffect(new MobEffectInstance(MobEffects.POISON, 200, 0))),
+                move("Fireball", VOLLEY, "animation.rathalos.hit2", 6, 30, 130, 0.41).dmg(BeastDamage.Move.SHOT).n(2).a(1.25).b(8).fx(FLAME).hits(burn(5)).weight(12),
+                move("Fire Breath", BREATH, "animation.rathalos.hit2", 7, 24, 270, 0.41).dmg(BeastDamage.Move.BREATH).n(32).a(18).b(2.6).fx(FLAME).hits(burn(4)).weight(12),
+                move("Meteor Rain", RAIN, "animation.rathalos.hit4", 5, 26, 340, 0.48).dmg(BeastDamage.Move.STRIKE).n(6).a(7).b(2.8).fx(FLAME).hits(burn(4)),
+                move("Wingbeat Gale", SHOCK, "animation.rathalos.hit3", 0, 6, 250, 0.34).dmg(BeastDamage.Move.WAVE).a(11).n(7).from(BODY).fx(CLOUD).weight(8),
+                move("Dive Charge", DASH, "animation.rathalos.hit4", 9, 28, 280, 0.30).dmg(BeastDamage.Move.CHARGE).a(1.0).n(20).b(2.4).fx(FLAME).hits(um(UmMobEffects.FIREBLIGHT, 12)));
+        BeastKit.pace(ZinogreEntity.class, 8, 22);
+        kit(ZinogreEntity.class,
+                move("Bite", STRIKE, "animation.zinogre.hit2", 0, 5.4, 80, 0.50).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(4.8, 55).front().turn(12).n(5).weight(16).hits(um(UmMobEffects.THUNDERBLIGHT, 15)),
+                move("Claw Slash", STRIKE, "animation.zinogre.hit5", 0, 5.2, 70, 0.45).dmg(BeastDamage.Move.CLAW).zones("front").a(0.7).arc(4.6, 60).front().turn(12).n(5).weight(16).knock(1.1, 0.4).then("Bite", 0.4),
+                move("Ground Smash", SHOCK, "animation.zinogre.hit1", 0, 7.5, 210, 0.30).dmg(BeastDamage.Move.SLAM).a(5).from(TARGET).fx(SPARK).hits(um(UmMobEffects.THUNDERBLIGHT, 15)).front().weight(12),
+                move("Tail Thrash", STRIKE, "animation.zinogre.hit4", 0, 8, 160, 0.80).dmg(BeastDamage.Move.TAIL).zones("tail").a(0.8).arc(7.5, 70).behind().n(7).weight(14).knock(1.6, 0.4),
+                move("Shoulder Dash", DASH, "animation.zinogre.hit3", 8, 24, 220, 0.30).dmg(BeastDamage.Move.CHARGE).a(1.1).n(18).b(2.0).fx(SPARK).hits(um(UmMobEffects.THUNDERBLIGHT, 10)),
+                move("Static Leap", LEAP, "animation.zinogre.hit1", 8, 20, 280, 0.30).dmg(BeastDamage.Move.POUNCE).b(4.2).fx(SPARK).hits(shock(3)),
+                move("Thunder Orbs", VOLLEY, "animation.zinogre.hit2", 7.5, 24, 230, 0.62).dmg(BeastDamage.Move.SHOT).n(3).a(1.0).b(12).fx(SPARK).hits(shock(3)),
+                move("Lightning Strike", RAIN, "animation.zinogre.hit4", 4, 22, 330, 0.45).dmg(BeastDamage.Move.STRIKE).n(5).a(6).b(2.4).fx(SPARK).hits(shock(2)));
+        BeastKit.pace(StygianZinogreEntity.class, 6, 18);
+        kit(StygianZinogreEntity.class,
+                move("Bite", STRIKE, "animation.zinogre.hit2", 0, 5.6, 70, 0.50).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(5, 55).front().turn(12).n(5).weight(16).hits(um(UmMobEffects.DRAGONBLIGHT, 15)),
+                move("Claw Slash", STRIKE, "animation.zinogre.hit5", 0, 5.4, 60, 0.45).dmg(BeastDamage.Move.CLAW).zones("front").a(0.7).arc(4.8, 60).front().turn(12).n(5).weight(16).knock(1.1, 0.4).then("Bite", 0.45),
+                move("Ground Smash", SHOCK, "animation.zinogre.hit1", 0, 7.5, 200, 0.30).dmg(BeastDamage.Move.SLAM).a(5.2).from(TARGET).fx(SOUL).hits(um(UmMobEffects.DRAGONBLIGHT, 15)).front().weight(12),
+                move("Tail Thrash", STRIKE, "animation.zinogre.hit4", 0, 8, 150, 0.80).dmg(BeastDamage.Move.TAIL).zones("tail").a(0.8).arc(7.5, 70).behind().n(7).weight(14).knock(1.6, 0.4),
+                move("Shoulder Dash", DASH, "animation.zinogre.hit3", 8, 24, 210, 0.30).dmg(BeastDamage.Move.CHARGE).a(1.15).n(18).b(2.0).fx(SOUL).hits(um(UmMobEffects.DRAGONBLIGHT, 10)),
+                move("Wraith Leap", LEAP, "animation.zinogre.hit1", 8, 20, 270, 0.30).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(SOUL).hits(weak(4)),
+                move("Soul Orbs", VOLLEY, "animation.zinogre.hit2", 7.5, 24, 220, 0.62).dmg(BeastDamage.Move.SHOT).n(4).a(1.0).b(16).fx(SOUL).hits(weak(4)),
+                move("Cursed Strike", RAIN, "animation.zinogre.hit4", 4, 22, 320, 0.45).dmg(BeastDamage.Move.STRIKE).n(6).a(7).b(2.6).fx(SOUL).hits(daze(2)));
+        // ---- 0.199: everyone's close fighting (brawl), 13-15 moves more each
+        BeastKit.pace(ArzurosEntity.class, 24, 60);
+        BeastKit.pace(BariothEntity.class, 24, 60);
+        BeastKit.pace(BasariosEntity.class, 30, 70);
+        BeastKit.pace(NargacugaEntity.class, 16, 50);
+        BeastKit.pace(PlesiothEntity.class, 30, 70);
+        BeastKit.pace(RhenokaikaEntity.class, 24, 60);
+        BeastKit.pace(TetsucabraEntity.class, 24, 60);
+        BeastKit.pace(UragaanEntity.class, 30, 70);
+        BeastKit.pace(ZamtriosEntity.class, 24, 60);
+        BeastKit.extend(ArzurosEntity.class, brawl(ArzurosEntity.class, null, false, false, ROCK));
+        BeastKit.extend(BariothEntity.class, brawl(BariothEntity.class, null, false, true, FROST));
+        BeastKit.extend(BasariosEntity.class, brawl(BasariosEntity.class, null, false, true, ROCK));
+        BeastKit.extend(NargacugaEntity.class, brawl(NargacugaEntity.class, null, false, true, ParticleTypes.LARGE_SMOKE));
+        BeastKit.extend(PlesiothEntity.class, brawl(PlesiothEntity.class, null, true, true, WATER));
+        BeastKit.extend(RhenokaikaEntity.class, brawl(RhenokaikaEntity.class, null, false, true, ParticleTypes.CRIT));
+        BeastKit.extend(TetsucabraEntity.class, brawl(TetsucabraEntity.class, null, false, true, MUD));
+        BeastKit.extend(UragaanEntity.class, brawl(UragaanEntity.class, null, false, true, ROCK));
+        BeastKit.extend(ZamtriosEntity.class, brawl(ZamtriosEntity.class, null, false, true, FROST));
+        BeastKit.extend(AnjanathEntity.class, brawl(AnjanathEntity.class, "anjanath", true, true, FLAME));
+        BeastKit.extend(BarrothEntity.class, brawl(BarrothEntity.class, "barroth", false, true, MUD));
+        BeastKit.extend(JadeBarrothEntity.class, brawl(JadeBarrothEntity.class, "barroth", false, true, SNOWROCK));
+        BeastKit.extend(GreatGirrosEntity.class, brawl(GreatGirrosEntity.class, "great_girros", false, true, VENOM));
+        BeastKit.extend(GreatJagrasEntity.class, brawl(GreatJagrasEntity.class, "great_jagras", false, true, CLOUD));
+        BeastKit.extend(JyuratodusEntity.class, brawl(JyuratodusEntity.class, "jyuratodus", true, true, MUD));
+        BeastKit.extend(RathalosEntity.class, brawl(RathalosEntity.class, "rathalos", false, true, FLAME));
+        BeastKit.extend(ZinogreEntity.class, brawl(ZinogreEntity.class, "zinogre", false, true, SPARK));
+        BeastKit.extend(StygianZinogreEntity.class, brawl(StygianZinogreEntity.class, "zinogre", false, true, SOUL));
+    }
+
+    /**
+     * GROID 0.199: the close fighting every beast gets on top of its own kit, on clips written over its own bones (tools/gen_beast_anims.py; each impact
+     * at that template's fraction): rakes with each forelimb (a wyvern its wings, a stub-armed biped its feet), a low bite at the ground, a headbutt with a
+     * lunge, a hind kick each side, a tail whip each side, a hip check each side, a stomp, a rear-up slam on the player's spot, a spinning sweep, a pounce
+     * from range, and sidesteps. Blows chain (a rake into the other, a bite into a headbutt, a hip check into a tail whip). Distances are blocks at the
+     * original size (the kit scales them); close blows are fitted to the part that strikes ({@code Def.fit}).
+     */
+    private static List<BeastKit.Def> brawl(Class<?> c, String um, boolean stubArms, boolean tail, ParticleOptions fx) {
+        String p = um == null ? "" : "animation." + um + ".";
+        BeastBody.Profile pr = BeastBody.ofClass(c);
+        double k = BeastScale.K, front = pr.front() / k, back = pr.back() / k, rad = pr.radius() / k;
+        String[] clawR = stubArms ? new String[] {"right_leg", "right_fin"} : new String[] {"right_arm", "right_claw", "right_blade", "right_fin", "right_wing", "front_right", "front_legs"};
+        String[] clawL = stubArms ? new String[] {"left_leg", "left_fin"} : new String[] {"left_arm", "left_claw", "left_blade", "left_fin", "left_wing", "front_left", "front_legs"};
+        String[] trunk = {"body", "hips", "back", "belly", "shell", "mud_body", "body_ice"};
+        List<BeastKit.Def> l = new ArrayList<>(List.of(
+                move("Rake R", STRIKE, p + "g_claw_r", 0, 40, 60, 0.40).dmg(BeastDamage.Move.CLAW).zones(clawR).a(0.8).arc(40, 65).front().turn(12).n(4).weight(16).knock(1.0, 0.4).then("Rake L", 0.5),
+                move("Rake L", STRIKE, p + "g_claw_l", 0, 40, 60, 0.40).dmg(BeastDamage.Move.CLAW).zones(clawL).a(0.8).arc(40, 65).front().turn(12).n(4).weight(16).knock(1.0, 0.4).then("Rake R", 0.35),
+                move("Low Bite", STRIKE, p + "g_bite_low", 0, 40, 70, 0.42).dmg(BeastDamage.Move.BITE).zones("head").a(0.7).arc(40, 40).front().turn(12).n(4).weight(14).knock(0.9, 0.4).then("Headbutt", 0.35),
+                move("Headbutt", STRIKE, p + "g_headbutt", 0, 40, 90, 0.44).dmg(BeastDamage.Move.CHARGE).zones("head", "neck", "chin", "tusks").a(0.8).arc(40, 45).front().n(4).b(0.6).weight(12).knock(1.5, 0.55).then("Low Bite", 0.25),
+                move("Hind Kick R", STRIKE, p + "g_kick_r", 0, back * 0.6 + rad + 2.5, 80, 0.43).dmg(BeastDamage.Move.CLAW).zones("right_leg", "hind_right", "hind_legs", "legs").a(0.8).arc(back * 0.6 + rad + 2.5, 80).behind().n(4).weight(12).knock(1.6, 0.5),
+                move("Hind Kick L", STRIKE, p + "g_kick_l", 0, back * 0.6 + rad + 2.5, 80, 0.43).dmg(BeastDamage.Move.CLAW).zones("left_leg", "hind_left", "hind_legs", "legs").a(0.8).arc(back * 0.6 + rad + 2.5, 80).behind().n(4).weight(12).knock(1.6, 0.5),
+                move("Hip Check R", STRIKE, p + "g_hip_r", 0, rad + 3, 80, 0.41).dmg(BeastDamage.Move.WAVE).zones(trunk).a(1.0).arc(rad + 2.5, 180).trunk().n(4).weight(12).knock(1.4, 0.5).then(tail ? "Tail Whip L" : "Stomp", 0.35),
+                move("Hip Check L", STRIKE, p + "g_hip_l", 0, rad + 3, 80, 0.41).dmg(BeastDamage.Move.WAVE).zones(trunk).a(1.0).arc(rad + 2.5, 180).trunk().n(4).weight(12).knock(1.4, 0.5).then(tail ? "Tail Whip R" : "Stomp", 0.35),
+                move("Stomp", SHOCK, p + "g_stomp", 0, rad + 3, 90, 0.50).dmg(BeastDamage.Move.WAVE).a(rad + 3).n(6).from(BODY).fx(fx).weight(12).shake(0.9F),
+                move("Rear Slam", SHOCK, p + "g_rear_slam", 0, front + 3, 160, 0.51).dmg(BeastDamage.Move.SLAM).a(4.5).from(TARGET).fx(fx).front().weight(10).shake(1.1F),
+                move("Spinning Sweep", SPIN, p + "g_spin", 0, Math.max(back, front) + 1, 150, 0.21).dmg(BeastDamage.Move.TAIL).a(Math.max(back, front) + 1).n(12).fx(fx).weight(10),
+                move("Pounce", LEAP, p + "g_pounce", front + 2, front + 16, 200, 0.33).dmg(BeastDamage.Move.POUNCE).b(rad + 1).fx(fx).weight(10),
+                move("Sidestep L", HOP, p + "g_hop_l", 0, front + 2, 110, 0.32).n(-1).a(0.75).weight(6).then("Rake R", 0.5),
+                move("Sidestep R", HOP, p + "g_hop_r", 0, front + 2, 110, 0.32).n(1).a(0.75).weight(6).then("Rake L", 0.5)));
+        if (tail) {
+            l.add(move("Tail Whip R", STRIKE, p + "g_tail_r", 0, back + 1, 80, 0.50).dmg(BeastDamage.Move.TAIL).zones("tail").a(1.0).arc(back + 1, 115).behind().n(6).weight(14).knock(1.7, 0.45).then("Hip Check L", 0.3));
+            l.add(move("Tail Whip L", STRIKE, p + "g_tail_l", 0, back + 1, 80, 0.50).dmg(BeastDamage.Move.TAIL).zones("tail").a(1.0).arc(back + 1, 115).behind().n(6).weight(14).knock(1.7, 0.45).then("Hip Check R", 0.3));
+        }
+        return l;
+    }
+
+    private static Consumer<LivingEntity> um(net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> e, int sec) {
+        return v -> v.addEffect(new MobEffectInstance(e.get(), sec * 20, 0));
+    }
+
+    /** The Great Girros' roar calls two Girros out of the grass round it, already hunting its target. */
+    private static Consumer<net.minecraft.world.entity.Mob> summonGirros() {
+        return m -> {
+            if (!(m.level() instanceof net.minecraft.server.level.ServerLevel sl)) return;
+            for (int i = 0; i < 2; i++) {
+                double ang = m.getRandom().nextDouble() * Math.PI * 2;
+                Object g = ((net.minecraft.world.entity.EntityType<?>) com.groid.cinematics.added.unnamed.UmEntities.GIRROS.get()).spawn(sl,
+                        net.minecraft.core.BlockPos.containing(m.getX() + Math.cos(ang) * 9, m.getY(), m.getZ() + Math.sin(ang) * 9), net.minecraft.world.entity.MobSpawnType.MOB_SUMMONED);
+                if (g instanceof net.minecraft.world.entity.Mob gm) gm.setTarget(m.getTarget());
+            }
+        };
+    }
+}

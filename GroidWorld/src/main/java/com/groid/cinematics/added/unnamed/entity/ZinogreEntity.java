@@ -71,9 +71,10 @@ public class ZinogreEntity extends Monster implements GeoEntity, com.groid.cinem
 
    public ZinogreEntity(EntityType<ZinogreEntity> type, Level world) {
       super(type, world);
+      this.moveControl = new com.groid.cinematics.added.beast.BeastMoveControl(this);   // GROID: it swings round, it does not snap
       this.xpReward = 20;
       this.setNoAi(false);
-      this.setMaxUpStep(1.2F);
+      this.setMaxUpStep(2.0F);
       this.setPersistenceRequired();
    }
 
@@ -200,22 +201,16 @@ public class ZinogreEntity extends Monster implements GeoEntity, com.groid.cinem
    public static AttributeSupplier.Builder createAttributes() {
       AttributeSupplier.Builder builder = Mob.createMobAttributes();
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3D);
-      builder = builder.add(Attributes.MAX_HEALTH, 575.0D);
+      builder = builder.add(Attributes.MAX_HEALTH, 1000.0D);
       builder = builder.add(Attributes.ARMOR, 35.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 6.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 22.0D);
       builder = builder.add(Attributes.FOLLOW_RANGE, 32.0D);
       builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 1.0D);
       return builder.add(Attributes.ATTACK_KNOCKBACK, 0.5D);
    }
 
    private PlayState movementPredicate(AnimationState event) {
-      if (!this.animationprocedure.equals("empty")) {
-         return PlayState.STOP;
-      } else if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F) || !(event.getLimbSwingAmount() < 0.15F)) && !this.isAggressive()) {
-         return event.setAndContinue(RawAnimation.begin().thenLoop("animation.zinogre.walk"));
-      } else {
-         return this.isAggressive() && event.isMoving() ? event.setAndContinue(RawAnimation.begin().thenLoop("animation.zinogre.sprint")) : event.setAndContinue(RawAnimation.begin().thenLoop("animation.zinogre.idle"));
-      }
+      return com.groid.cinematics.added.beast.BeastGait.movement(this, event);   // GROID: idle, walk or run by its real speed (BeastGait)
    }
 
    private PlayState procedurePredicate(AnimationState event) {
@@ -256,7 +251,7 @@ public class ZinogreEntity extends Monster implements GeoEntity, com.groid.cinem
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate)});
+      data.add(new AnimationController[]{new com.groid.cinematics.added.beast.BeastGait.Controller(this, "movement", 4, this::movementPredicate)});
       data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate).setAnimationSpeed(UmCombat.TEMPO)});
    }
 
@@ -290,5 +285,10 @@ public class ZinogreEntity extends Monster implements GeoEntity, com.groid.cinem
    @Override
    public boolean isPickable() {
       return this.groidParts == null && super.isPickable();   // the zones take the hits
+   }
+
+   @Override
+   public boolean isPushable() {
+      return false;   // GROID: a giant: it pushes players out of its box, a player does not shove it (it slid)
    }
 }

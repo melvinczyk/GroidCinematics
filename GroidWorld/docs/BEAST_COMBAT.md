@@ -63,3 +63,44 @@ pushed into the trunk pushes back a little (a Bullfango a lot, an Uragaan barely
   flames and hits are the same cone, so a victim is hit where the flames are. Other fire/spit moves can call `BeastBreath.tick`.
 - Not done: per-attack windup keyframe edits in Blockbench, new attack repertoires, per-beast tempo (TEMPO is one constant per family).
   Not played in game: check `-Pautoshot=umall -Pm3honly=<mob>`.
+
+## Extra moves and walking up (0.198.0)
+- `BeastKit` (engine) + `BeastKits` (the 18 kits, 2-3 moves each, chosen by what the beast lacked): dash, leap, ground ring, tail sweep, volley,
+  breath cone, eruption line, delayed strikes, combo. Each plays an existing clip of the beast, impact at the clip's own limb-speed peak, damage =
+  attack attribute x `BeastDamage.Move` share. Victims: players and the beast's target only (never the Wisp or a tornado). Dev log: lines
+  `[beastkit]` in the autoshot runs (`-Pautoshot=m3hall -Pm3honly=<mob>`). Seen firing: Barioth (all 3), Arzuros (all 3). Not yet seen: the rest.
+- **Stalling fixed**: `BeastBody.standoff` is now the trunk's edge (radius + 0.35), not the jaws, and the goal no longer leans in then backs off
+  in reach (it paced 3-5 blocks out with its walk animation on). It walks up like any mob, then stands and fights.
+- **Like real mobs (0.198.0)**: the nine M3H beasts' boxes were the originals' (Arzuros 5 wide on a 2.8 body), so the box edge, where they
+  stopped, pushed and hit, was far off the model. Widths are now the trunk (`BeastBody` radius x2, `M3hEntities`), vanilla pushing is back on
+  (`isPushable`, no `doPush`/`pushEntities` overrides), and an M3H beast's contact blows (`BITE CLAW SLAM GRAB COMBO TAIL CHARGE`) only land
+  within a swing of its trunk (`BeastDamage.reaches`); kit moves test their own geometry (`hurtDirect`). Slam kit moves land on the player's spot.
+- **Huge (0.198.0)**: every ported beast is `BeastScale.K` (1.75x) the original: renderer scale and shadow, entity boxes (and the wild-assault
+  hitboxes), `BeastBody` profiles, `BeastParts` zones, kit move reach/areas (dashes 1.3x faster), the reach gate's swing, Unnamed skill reach
+  clocks, Anjanath's breath. One constant, `beast/BeastScale.java`. The originals' own fixed-size procedure effects (some Unnamed skills' radii) are
+  not scaled.
+- **No custom pushing, no centre spray (0.198.0)**: `BeastBody.separate` is off (it shoved the player ahead of a beast that walks up to touch,
+  so it chased forever and never attacked: Anjanath stayed 12.6 blocks off for 700 ticks). Kit telegraphs no longer spray the move's particles at the
+  beast's middle (looked like the ground breaking under it); a dash marks its lane ahead and trails dust behind, a ring starts out from the middle.
+
+## Feet, bodies, aggression (0.199.0)
+- **Legs move with the body** (`BeastGait`): each walk/run clip's own ground speed is measured (the planted foot's speed, `tools/beast_gait.py`
+  numbers in the table); the "movement" controller picks idle / walk / trot / run / strafe / back-step / turn-in-place from how the body really moves
+  against its facing, and plays it at body speed over clip speed, integrated per tick (`BeastGait.Controller`: GeckoLib's speed handler rescaled the
+  whole elapsed time and jerked the pose). Its last position is its own: Minecraft sets `xo` to the current position just before each entity's tick.
+  Chase speed is per beast (blocks/s): the M3H ones chased at 9-21 b/s before.
+- **No sliding**: no strafing on forward clips, no back-pedalling, no lurch, dashes run on the run clip, a player cannot shove a beast (`isPushable`
+  false on the big ones), turning on the spot steps.
+- **30 generated clips each** (`tools/gen_beast_anims.py`, view: `tools/bb_beast.py`): attacks (rakes L/R, low bite, headbutt, hind kicks L/R, tail
+  whips L/R, hip checks L/R, stomp, rear slam, spin, pounce, sidesteps L/R), locomotion (trot, strafe L/R, back, turn L/R), idles (look, sniff,
+  shake; in a fight breathe, paw, lash), alert (on a new target) and flinch (a part broken). Catmull-Rom keys (no stop at each key), head and tail
+  lag. Each attack has a kit move (`BeastKits.brawl`), with chains.
+- **Aggression**: pace a quarter of 0.198's, 92% pick chance, free at 78% of a clip (the next blends over), no recovery stand, stalkers and sweepers
+  circle in reach. Measured: Anjanath 38-42 moves a minute (was 18), Zinogre 55.
+- **Contact**: the goal stops with the target in under its head, within its close moves' reach (`BeastKit.engage`); close blows fitted to the part
+  that strikes. The trunk and every hit zone are solid to the player (`BeastSolidClient`), a zone swinging through a player hits and throws them
+  (`BeastContact`). Under the body: body moves only (x4), rings hit their middle, spins hit the centre, and a body move throws the player clear out the
+  side, slowed 1.5 s. All throws set motion (players wear 100% knockback resistance, which only damps vanilla `knockback()`).
+- **Numbers**: M3H on the pack scale (650-1150 health, 16-26 attack). Animation requests are held 3 ticks on the server (`BeastAnimSync`).
+- Test: `-Pautoshot=umall|m3hall -Pm3honly=<mob> [-Pm3hunder]` (drops the player under the beast every 5 s and logs time inside the trunk; the
+  state line shows the client's gait; a frame every 2.5 s of how it moves).

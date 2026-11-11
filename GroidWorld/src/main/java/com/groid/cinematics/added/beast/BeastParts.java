@@ -66,7 +66,8 @@ public final class BeastParts {
         return new Spec(name, zone, breakAt, List.of(bones));
     }
 
-    private static void put(Class<?> c, String geo, String anim, float scale, Spec... specs) {
+    private static void put(Class<?> c, String geo, String anim, float scale0, Spec... specs) {
+        float scale = scale0 * BeastScale.K;
         LAYOUTS.put(c, new Layout(geo, anim, scale, List.of(specs)));
     }
 
@@ -277,6 +278,12 @@ public final class BeastParts {
         }
     }
 
+    /** Length in seconds of one of this beast's clips (its geo's animation file), 0 if it has none or no zones. */
+    public static float clipSeconds(Entity e, String clip) {
+        BeastParts bp = get(e);
+        return bp == null ? 0F : bp.rig.length(clip);
+    }
+
     /** One of the ported beasts with zones. */
     public static boolean isBeast(Entity e) {
         return e != null && LAYOUTS.containsKey(e.getClass());
@@ -364,6 +371,8 @@ public final class BeastParts {
         // the flinch: held still, its next move put off (both families' clocks wait while it is held)
         this.mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, FLINCH, 12, false, false));
         this.mob.getPersistentData().putInt("BeastRage", RAGE);
+        String flinch = this.layout.geo().startsWith("geo/um/") ? "animation." + this.layout.geo().replaceAll(".*/|\\.geo\\.json", "") + ".g_flinch" : "g_flinch";
+        if (this.rig.has(flinch) && !BeastKit.active(this.mob)) BeastKit.play(this.mob, flinch);   // GROID 0.199: and it shows it (tools/gen_beast_anims.py)
     }
 
     /** Enraged: a zone broken lately, or under 40% health. */

@@ -64,9 +64,10 @@ public class JadeBarrothEntity extends Monster implements GeoEntity, com.groid.c
 
    public JadeBarrothEntity(EntityType<JadeBarrothEntity> type, Level world) {
       super(type, world);
+      this.moveControl = new com.groid.cinematics.added.beast.BeastMoveControl(this);   // GROID: it swings round, it does not snap
       this.xpReward = 10;
       this.setNoAi(false);
-      this.setMaxUpStep(1.2F);
+      this.setMaxUpStep(2.0F);
       this.setPersistenceRequired();
    }
 
@@ -170,24 +171,16 @@ public class JadeBarrothEntity extends Monster implements GeoEntity, com.groid.c
    public static AttributeSupplier.Builder createAttributes() {
       AttributeSupplier.Builder builder = Mob.createMobAttributes();
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3D);
-      builder = builder.add(Attributes.MAX_HEALTH, 437.0D);
+      builder = builder.add(Attributes.MAX_HEALTH, 950.0D);
       builder = builder.add(Attributes.ARMOR, 20.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 8.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 23.0D);
       builder = builder.add(Attributes.FOLLOW_RANGE, 32.0D);
       builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 1.0D);
       return builder.add(Attributes.ATTACK_KNOCKBACK, 0.86D);
    }
 
    private PlayState movementPredicate(AnimationState event) {
-      if (!this.animationprocedure.equals("empty")) {
-         return PlayState.STOP;
-      } else if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F) || !(event.getLimbSwingAmount() < 0.15F)) && !this.isAggressive() && !this.isSprinting()) {
-         return event.setAndContinue(RawAnimation.begin().thenLoop("animation.barroth.walk"));
-      } else if (this.isSprinting()) {
-         return event.setAndContinue(RawAnimation.begin().thenLoop("animation.barroth.run"));
-      } else {
-         return this.isAggressive() && event.isMoving() ? event.setAndContinue(RawAnimation.begin().thenLoop("animation.barroth.run")) : event.setAndContinue(RawAnimation.begin().thenLoop("animation.barroth.idle"));
-      }
+      return com.groid.cinematics.added.beast.BeastGait.movement(this, event);   // GROID: idle, walk or run by its real speed (BeastGait)
    }
 
    private PlayState procedurePredicate(AnimationState event) {
@@ -228,7 +221,7 @@ public class JadeBarrothEntity extends Monster implements GeoEntity, com.groid.c
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 7, this::movementPredicate)});
+      data.add(new AnimationController[]{new com.groid.cinematics.added.beast.BeastGait.Controller(this, "movement", 7, this::movementPredicate)});
       data.add(new AnimationController[]{new AnimationController(this, "procedure", 7, this::procedurePredicate).setAnimationSpeed(UmCombat.TEMPO)});
    }
 
@@ -262,5 +255,10 @@ public class JadeBarrothEntity extends Monster implements GeoEntity, com.groid.c
    @Override
    public boolean isPickable() {
       return this.groidParts == null && super.isPickable();   // the zones take the hits
+   }
+
+   @Override
+   public boolean isPushable() {
+      return false;   // GROID: a giant: it pushes players out of its box, a player does not shove it (it slid)
    }
 }
