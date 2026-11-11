@@ -159,8 +159,14 @@ animations driven by synced state, so a second client sees the same frame.
 
 ## Status
 
-| Boss | Brain | Moves | Assets | Animations | Watched in game |
-|---|---|---|---|---|---|
-| Kraken | done | done | tentacle, rupture, arc, ink, ink glob, maelstrom | reel, undertow, spin, spew, flinch; swings fixed | not yet |
-| King | done | done | cinder lane, frost lane, steam geyser | pincer, tail flail l/r, pin, charge, skid | not yet |
-| Queen | done | done | echo, hourglass shards, heavy/light halos, lens | hover cast, blink, orbit cast | not yet |
+First watched in game 2026-11-10 (`-Pautoshot=antkraken|antking|antqueen`, `-Pantonly=<moves>|none` for the free fight alone; the brain logs every
+decision's fits and the boss's state as `[antbrain]`).
+
+| Boss | Watched | Found and fixed | Still open |
+|---|---|---|---|
+| Kraken | every move forced, free fights | Server crash on sourceless damage (`TargetRead.hurtBy`). Antarchy's swing, slam and grab clips passed 10 to 30 blocks over the ground, so with limb-true hits the arm moves never fitted and it used only Undertow every 5.5 s: the three clips re-made to strike at ground level (`gen_antarchy_anims.py`), the slam on its own clip (the breach keeps `attack`). It did not follow thrown prey: pursuit surge past 14 blocks. Now a move every 2 to 3 s across the whole kit. | The dev camera sits inside the fight: the props (ink, maelstrom, arcs, rupture) have not been judged for looks. Phase two not watched. |
+| King | every move forced, free fights | The ground stage ran out on a timer and he spent 20 s in the air: he stays down while prey is within 30 blocks. On the ground he never walked (no clear standing box, so his waypoint was his own feet): he walks at the target, faster beyond head reach. | The faster stride is not re-watched. Pin, tail flail and rampart not seen to fit in a free fight (the dummy stands in front). Props not judged for looks. |
+| Queen | every move forced, one free fight | Nothing broken: a brain move every 2 to 4 s (echo volley, heavy/light, blink, orbit), holding 14 to 28 blocks. | Gravity and time moves on our own motion effects not reviewed. Props not judged for looks. |
+
+The other nine Antarchy mobs (Stratoshark, Nightmare, Basilisk, Manticore, Emperor Scorpion, Scorpion, Hercules Beetle, Mantis, Spit Bug, Springbug and the Kraken's two
+minions) are as ported: no design or work yet.
