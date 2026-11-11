@@ -196,6 +196,25 @@ public final class BeastKit {
         return new Def(id, kind, clip, min, max, cooldownTicks, hit);
     }
 
+    /** A beast that runs phases of its own (Rathalos in the air): while {@link #kitPaused} the engine picks nothing for it; it starts its moves with {@link #force}. */
+    public interface Phased {
+        boolean kitPaused();
+    }
+
+    /** Starts the move of {@code mob}'s kit named {@code id} now, whatever the range (a phase's own move); false if a move is playing or it has no such move. */
+    public static boolean force(Mob mob, String id) {
+        List<Def> kit = kitOf(mob);
+        if (kit == null || mob.level().isClientSide()) return false;
+        State s = STATES.computeIfAbsent(mob, k -> new State());
+        if (s.run != null) return false;
+        for (Def d : kit)
+            if (d.id.equals(id)) {
+                begin(mob, s, d);
+                return true;
+            }
+        return false;
+    }
+
     public static List<Def> kitOf(Entity e) {
         return e == null ? null : KITS.get(e.getClass());
     }
@@ -271,6 +290,7 @@ public final class BeastKit {
             run(level, mob, s);
             return;
         }
+        if (e instanceof Phased ph && ph.kitPaused()) return;   // it runs a phase of its own (Rathalos in the air): it starts its moves itself (force)
         LivingEntity t = mob.getTarget();
         if (t == null || !t.isAlive()) return;
         if (s.seen != t) {   // GROID 0.199: a new quarry: it snaps round to it with a snarl (g_alert, half a second), then comes on

@@ -1,0 +1,485 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 1024,
+				"texture_height": 1024,
+				"visible_bounds_width": 35,
+				"visible_bounds_height": 9,
+				"visible_bounds_offset": [0, 3.5, 0]
+			},
+			"bones": [
+				{
+					"name": "Rathalos",
+					"pivot": [0, 28, 0]
+				},
+				{
+					"name": "Fly_ctrl_chest",
+					"parent": "Rathalos",
+					"pivot": [0, 61, 2]
+				},
+				{
+					"name": "legcore",
+					"parent": "Fly_ctrl_chest",
+					"pivot": [0, 66, 18]
+				},
+				{
+					"name": "legleft",
+					"parent": "legcore",
+					"pivot": [23, 66, 22],
+					"cubes": [
+						{"origin": [10, 34, 7], "size": [19, 34, 27], "uv": [355.032, 243.032]},
+						{"origin": [11, 22, 18], "size": [17, 18, 21], "pivot": [23, 66, 22], "rotation": [-25, 0, 0], "uv": [83.032, 587.032]}
+					]
+				},
+				{
+					"name": "kneeleft",
+					"parent": "legleft",
+					"pivot": [20, 31, 31],
+					"rotation": [-12.5, 0, 0],
+					"cubes": [
+						{"origin": [12, 3, 20], "size": [15, 42, 17], "uv": [328.032, 363.032]}
+					]
+				},
+				{
+					"name": "feetleft",
+					"parent": "kneeleft",
+					"pivot": [20, 3.95259, 30.56712],
+					"rotation": [12.5, 0, 0],
+					"cubes": [
+						{"origin": [19, -2.25, -7.5], "size": [7, 7, 14], "pivot": [22, 3.75, 21.5], "rotation": [-180, 10, 180], "uv": [0.032, 90.032]},
+						{"origin": [10, -2, 14.5], "size": [19, 8, 24], "uv": [392.032, 396.032]}
+					]
+				},
+				{
+					"name": "lfttoeleft",
+					"parent": "feetleft",
+					"pivot": [27.5, 2, 18.5],
+					"rotation": [0, -25, 0],
+					"cubes": [
+						{"origin": [24, -2.25, 4.5], "size": [7, 8, 14], "uv": [0.032, 22.032]}
+					]
+				},
+				{
+					"name": "rhttoeleft",
+					"parent": "feetleft",
+					"pivot": [12.5, 2, 18.5],
+					"rotation": [0, 25, 0],
+					"cubes": [
+						{"origin": [9, -2.25, 4.5], "size": [7, 8, 14], "uv": [0.032, 22.032], "mirror": true}
+					]
+				},
+				{
+					"name": "midtoeleft",
+					"parent": "feetleft",
+					"pivot": [20, 1.95, 14.5],
+					"cubes": [
+						{"origin": [16, -3, 1.5], "size": [8, 9, 13], "uv": [0.032, 44.032]}
+					]
+				},
+				{
+					"name": "legright",
+					"parent": "legcore",
+					"pivot": [-23, 66, 22],
+					"cubes": [
+						{"origin": [-29, 34, 7], "size": [19, 34, 27], "uv": [355.032, 243.032], "mirror": true},
+						{"origin": [-28, 22, 18], "size": [17, 18, 21], "pivot": [-23, 66, 22], "rotation": [-25, 0, 0], "uv": [83.032, 587.032], "mirror": true}
+					]
+				},
+				{
+					"name": "kneeright",
+					"parent": "legright",
+					"pivot": [-20, 31, 31],
+					"rotation": [-12.5, 0, 0],
+					"cubes": [
+						{"origin": [-27, 3.00068, 20.02889], "size": [15, 42, 17], "uv": [328.032, 363.032], "mirror": true}
+					]
+				},
+				{
+					"name": "feetright",
+					"parent": "kneeright",
+					"pivot": [-20, 3.9526, 30.5671],
+					"rotation": [12.5, 0, 0],
+					"cubes": [
+						{"origin": [-29, -2, 14.5], "size": [19, 8, 24], "uv": [392.032, 396.032], "mirror": true},
+						{"origin": [-26, -2.25, -7.5], "size": [7, 7, 14], "pivot": [-22, 3.75, 21.5], "rotation": [-180, -10, -180], "uv": [0.032, 90.032], "mirror": true}
+					]
+				},
+				{
+					"name": "midtoeright",
+					"parent": "feetright",
+					"pivot": [-20, 1.31292, 14.29065]
+				},
+				{
+					"name": "midtoeleft2",
+					"parent": "midtoeright",
+					"pivot": [-20, 1.95, 14.5],
+					"cubes": [
+						{"origin": [-24, -3, 1.5], "size": [8, 9, 13], "uv": [0.032, 44.032], "mirror": true}
+					]
+				},
+				{
+					"name": "rhttoeright",
+					"parent": "feetright",
+					"pivot": [-12.5, 1.36292, 18.29065],
+					"rotation": [0, -25, 0],
+					"cubes": [
+						{"origin": [-16, -2.25, 4.5], "size": [7, 8, 14], "uv": [0.032, 22.032]}
+					]
+				},
+				{
+					"name": "lfttoeright",
+					"parent": "feetright",
+					"pivot": [-27.5, 1.36292, 18.29065],
+					"rotation": [0, 25, 0],
+					"cubes": [
+						{"origin": [-31, -2.25, 4.5], "size": [7, 8, 14], "uv": [0.032, 22.032], "mirror": true}
+					]
+				},
+				{
+					"name": "body",
+					"parent": "Fly_ctrl_chest",
+					"pivot": [0, 66, 22],
+					"rotation": [2.5, 0, 0],
+					"cubes": [
+						{"origin": [-17, 42, -36], "size": [34, 39, 75], "uv": [212.032, 249.032]},
+						{"origin": [0, 81, -36], "size": [0, 8, 75], "uv": [26.032, 649.032]}
+					]
+				},
+				{
+					"name": "tail1vertical",
+					"parent": "body",
+					"pivot": [0, 72, 39],
+					"rotation": [-7.5, 0, 0]
+				},
+				{
+					"name": "tail1horizontal",
+					"parent": "tail1vertical",
+					"pivot": [0, 72, 39],
+					"cubes": [
+						{"origin": [-11.5, 52, 38], "size": [23, 29, 42], "uv": [353.032, 49.032]}
+					]
+				},
+				{
+					"name": "tail2",
+					"parent": "tail1horizontal",
+					"pivot": [-0.5, 71.9, 77.7],
+					"rotation": [-5, 0, 0],
+					"cubes": [
+						{"origin": [-9, 59, 78.75], "size": [18, 22, 34], "uv": [140.032, 350.032]}
+					]
+				},
+				{
+					"name": "tail3",
+					"parent": "tail2",
+					"pivot": [0, 70.9, 105.7],
+					"rotation": [-7.5, 0, 0],
+					"cubes": [
+						{"origin": [-14.5, 58, 106.75], "size": [29, 22, 41], "uv": [0.032, 350.032]},
+						{"origin": [6, 69, 114.75], "size": [21, 9, 10], "pivot": [-6, 76, 102.75], "rotation": [0, 25, 15], "uv": [397.032, 30.032]},
+						{"origin": [4, 69, 130.75], "size": [21, 9, 10], "pivot": [-8, 76, 149.75], "rotation": [0, -25, 15], "uv": [210.032, 363.032]},
+						{"origin": [14, 69, 122.75], "size": [31, 9, 12], "pivot": [2, 76, 143.75], "rotation": [0, 0, 15], "uv": [0.032, 413.032]},
+						{"origin": [-27, 69, 114.75], "size": [21, 9, 10], "pivot": [6, 76, 102.75], "rotation": [0, -25, -15], "uv": [397.032, 30.032], "mirror": true},
+						{"origin": [-45, 69, 122.75], "size": [31, 9, 12], "pivot": [-2, 76, 143.75], "rotation": [0, 0, -15], "uv": [0.032, 413.032], "mirror": true},
+						{"origin": [-25, 69, 130.75], "size": [21, 9, 10], "pivot": [8, 76, 149.75], "rotation": [0, 25, -15], "uv": [210.032, 363.032], "mirror": true},
+						{"origin": [-10.5, 62.25, 146.25], "size": [21, 14, 14], "uv": [99.032, 350.032]},
+						{"origin": [-5, 65, 151.75], "size": [10, 9, 32], "pivot": [0, 71, 152.75], "rotation": [7.5, 0, 0], "uv": [244.032, 363.032]}
+					]
+				},
+				{
+					"name": "Neck",
+					"parent": "body",
+					"pivot": [0, 70.77659, -34.88297],
+					"rotation": [10, 0, 0],
+					"cubes": [
+						{"origin": [-9.5, 54.75, -73], "size": [19, 25, 39], "uv": [353.032, 146.032]},
+						{"origin": [0, 79.75, -73], "size": [0, 8, 39], "uv": [0.032, 741.032]}
+					]
+				},
+				{
+					"name": "head",
+					"parent": "Neck",
+					"pivot": [0, 67.58921, -73.59579],
+					"rotation": [-5, 0, 0],
+					"cubes": [
+						{"origin": [-11, 65.5, -89.5], "size": [22, 12, 21], "uv": [392.032, 363.032]},
+						{"origin": [8.25, 65.5, -80], "size": [7, 9, 0], "pivot": [11, 69.75, -78.5], "rotation": [0, -50, 0], "uv": [0.032, -0.1]},
+						{"origin": [-8, 65.5, -100.5], "size": [16, 11, 11], "uv": [327.032, 422.032]},
+						{"origin": [-7, 62.5, -98.5], "size": [14, 3, 16], "uv": [278.032, 406.032]},
+						{"origin": [-4.5, 58.25, -104.25], "size": [9, 16, 6], "pivot": [3.5, 67.5, -73.5], "rotation": [-5, 0, 0], "uv": [0.032, 162.032]},
+						{"origin": [-5.5, 72.75, -100], "size": [11, 5, 27], "pivot": [0.5, 76.25, -95.75], "rotation": [17.5, 0, 0], "uv": [113.032, 406.032]},
+						{"origin": [-5, 77.75, -100], "size": [10, 0, 27], "pivot": [1, 76.25, -95.75], "rotation": [20, 0, 0], "uv": [253.032, 595.032]},
+						{"origin": [-7, 76.75, -100], "size": [14, 0, 32], "pivot": [0.5, 76.25, -95.75], "rotation": [17.5, 0, 0], "uv": [150.032, 318.032]},
+						{"origin": [-4.25, 73.5, -97.75], "size": [11, 5, 27], "pivot": [1.5, 71.25, -91.75], "rotation": [15.25, 12, 3.25], "uv": [113.032, 406.032], "mirror": true},
+						{"origin": [-5.75, 77.5, -97.75], "size": [14, 0, 32], "pivot": [1.5, 71.25, -91.75], "rotation": [15.25, 12, 3.25], "uv": [150.032, 318.032], "mirror": true},
+						{"origin": [-6.75, 73.5, -97.75], "size": [11, 5, 27], "pivot": [-1.5, 71.25, -91.75], "rotation": [15.25, -12, -3.25], "uv": [113.032, 406.032]},
+						{"origin": [-8.25, 77.5, -97.75], "size": [14, 0, 32], "pivot": [-1.5, 71.25, -91.75], "rotation": [15.25, -12, -3.25], "uv": [150.032, 318.032]},
+						{"origin": [5.25, 74.5, -93.5], "size": [6, 5, 15], "pivot": [10.5, 76.5, -89.75], "rotation": [7.75, 12.5, 1.75], "uv": [0.032, 111.032]},
+						{"origin": [8.25, 71, -78.25], "size": [5, 9, 15], "pivot": [11.5, 77, -73.5], "rotation": [17.5, 20, 0], "uv": [0.032, 66.032]},
+						{"origin": [10.25, 72, -68.25], "size": [0, 9, 12], "pivot": [11.5, 77, -73.5], "rotation": [17.5, 20, 0], "uv": [0.032, 713.032]},
+						{"origin": [-10.25, 72, -68.25], "size": [0, 9, 12], "pivot": [-11.5, 77, -73.5], "rotation": [17.5, -20, 0], "uv": [0.032, 713.032], "mirror": true},
+						{"origin": [7.25, 46.5, -79.5], "size": [2, 20, 11], "pivot": [14, 65.5, -74.5], "rotation": [44.75, 29, -10.75], "uv": [0.032, 131.032]},
+						{"origin": [-11.25, 74.5, -93.5], "size": [6, 5, 15], "pivot": [-10.5, 76.5, -89.75], "rotation": [7.75, -12.5, -1.75], "uv": [0.032, 111.032], "mirror": true},
+						{"origin": [-15.25, 65.5, -80], "size": [7, 9, 0], "pivot": [-11, 69.75, -78.5], "rotation": [0, 50, 0], "uv": [-0.1, -0.1], "mirror": true},
+						{"origin": [-13.25, 71, -78.25], "size": [5, 9, 15], "pivot": [-11.5, 77, -73.5], "rotation": [17.5, -20, 0], "uv": [0.032, 66.032], "mirror": true},
+						{"origin": [-9.25, 46.5, -79.5], "size": [2, 20, 11], "pivot": [-14, 65.5, -74.5], "rotation": [44.75, -29, 10.75], "uv": [0.032, 131.032], "mirror": true}
+					],
+					"locators": {
+						"locator": [0, 65, -74]
+					}
+				},
+				{
+					"name": "jaw",
+					"parent": "head",
+					"pivot": [0, 63.58921, -71.59579],
+					"rotation": [10, 0, 0],
+					"cubes": [
+						{"origin": [-11, 56.5, -89.5], "size": [22, 9, 21], "uv": [397.032, 0.032]},
+						{"origin": [-10, 64.25, -79.5], "size": [20, 9, 9], "pivot": [0, 63.5, -69.5], "rotation": [-7.5, 0, 0], "uv": [420.032, 243.032]},
+						{"origin": [-8, 57.5, -100.5], "size": [16, 8, 11], "uv": [86.032, 413.032]},
+						{"origin": [-7, 65.5, -99.5], "size": [14, 3, 19], "uv": [170.032, 419.032]},
+						{"origin": [-3.5, 56.75, -105.5], "size": [7, 4, 6], "pivot": [0.5, 63.5, -69.5], "rotation": [-2.5, 0, 0], "uv": [25.032, 66.032]}
+					]
+				},
+				{
+					"name": "earleft",
+					"parent": "jaw",
+					"pivot": [10.8, 64.32132, -71.39176],
+					"rotation": [5, 0, 0],
+					"cubes": [
+						{"origin": [8.75, 58.25, -76.5], "size": [16, 10, 0], "pivot": [9.75, 64.25, -75.5], "rotation": [0, -60, 0], "uv": [0.032, 183.9]}
+					]
+				},
+				{
+					"name": "earright",
+					"parent": "jaw",
+					"pivot": [-10.8, 64.32132, -71.39176],
+					"rotation": [5, 0, 0],
+					"cubes": [
+						{"origin": [-24.75, 58.25, -76.5], "size": [16, 10, 0], "pivot": [-9.75, 64.25, -75.5], "rotation": [0, 60, 0], "uv": [-0.1, 183.9], "mirror": true}
+					]
+				},
+				{
+					"name": "armcore",
+					"parent": "body",
+					"pivot": [0, 76, -24]
+				},
+				{
+					"name": "leftarm_ctrl",
+					"parent": "armcore",
+					"pivot": [16, 73, -20]
+				},
+				{
+					"name": "leftarm",
+					"parent": "leftarm_ctrl",
+					"pivot": [16, 73, -20],
+					"cubes": [
+						{"origin": [11, 65.5, -29.5], "size": [50, 15, 18], "uv": [353.032, 210.032]}
+					]
+				},
+				{
+					"name": "lefteibow",
+					"parent": "leftarm",
+					"pivot": [61, 73, -22.5],
+					"rotation": [0, 33.6, 0],
+					"cubes": [
+						{"origin": [54, 68.5, -30], "size": [67, 11, 15], "uv": [353.032, 120.032]}
+					]
+				},
+				{
+					"name": "leftwingfinger",
+					"parent": "lefteibow",
+					"pivot": [116, 72, -21.5],
+					"rotation": [0, -33.86, 0],
+					"cubes": [
+						{"origin": [120, 74.5, -48.5], "size": [75, 0, 32], "uv": [0.032, 318.032]},
+						{"origin": [240, 74.5, -27.5], "size": [27, 0, 12], "uv": [-12.968, 498.032]},
+						{"origin": [111, 70.5, -27.5], "size": [129, 8, 12], "uv": [0.032, 298.032]}
+					]
+				},
+				{
+					"name": "leftwingmembrane1",
+					"parent": "leftwingfinger",
+					"pivot": [116, 72, -21.5],
+					"cubes": [
+						{"origin": [115.25, 74.75, -28.5], "size": [119, 0, 49], "uv": [0.032, 249.032]}
+					]
+				},
+				{
+					"name": "leftwingmembrane2",
+					"parent": "leftwingmembrane1",
+					"pivot": [116, 72, -21.5],
+					"rotation": [0, -25, 0],
+					"cubes": [
+						{"origin": [113, 75.25, -31.25], "size": [174, 0, 49], "uv": [0.032, 0.032]}
+					]
+				},
+				{
+					"name": "leftwingmembrane3",
+					"parent": "leftwingmembrane2",
+					"pivot": [116, 72, -21.5],
+					"rotation": [0, -25, 0],
+					"cubes": [
+						{"origin": [111.25, 75, -30], "size": [152, 0, 49], "uv": [0.032, 200.032]}
+					]
+				},
+				{
+					"name": "leftwingmembrane4",
+					"parent": "leftwingmembrane3",
+					"pivot": [116, 72, -21.5],
+					"rotation": [0, -22.5, 0],
+					"cubes": [
+						{"origin": [110.25, 74.25, -28.25], "size": [152, 0, 49], "uv": [0.032, 151.032]}
+					]
+				},
+				{
+					"name": "leftwingmembrane5",
+					"parent": "leftwingmembrane4",
+					"pivot": [116, 75.1, -21.5],
+					"rotation": [0, -20, 0],
+					"cubes": [
+						{"origin": [110, 74, -26.5], "size": [151, 0, 51], "uv": [575, 6], "mirror": true}
+					]
+				},
+				{
+					"name": "leftwingmembrane6",
+					"parent": "leftwingmembrane5",
+					"pivot": [116, 72.1, -21.5],
+					"rotation": [0, -40, 0],
+					"cubes": [
+						{"origin": [110.01609, 73.39962, -26.50675], "size": [151, 0, 51], "pivot": [116, 75, -21.5], "rotation": [0, 17.5, 0], "uv": [589, 103], "mirror": true}
+					]
+				},
+				{
+					"name": "leftwingtalon",
+					"parent": "lefteibow",
+					"pivot": [117, 74.5, -27.5],
+					"rotation": [0, 42.56, 0],
+					"cubes": [
+						{"origin": [116, 71.5, 34.5], "size": [29, 6, 8], "pivot": [2, 13, 9], "rotation": [0, 30, 0], "uv": [359.032, 308.032]}
+					]
+				},
+				{
+					"name": "leftwingmembrane7",
+					"parent": "leftarm",
+					"pivot": [17, 73, -11.5],
+					"cubes": [
+						{"origin": [-45.88032, 72.53467, -18.5], "size": [151, 0, 51], "pivot": [16, 68, 32.5], "rotation": [0, -90, 0], "uv": [0.032, 49.032]},
+						{"origin": [-45.8367, 74.53372, -18.5], "size": [151, 0, 51], "pivot": [16, 69, 32.5], "rotation": [0, -90, 0], "uv": [0.032, 49.032]}
+					]
+				},
+				{
+					"name": "rightarm_ctrl",
+					"parent": "armcore",
+					"pivot": [-16, 73, -20]
+				},
+				{
+					"name": "rightarm",
+					"parent": "rightarm_ctrl",
+					"pivot": [-16, 73, -20],
+					"cubes": [
+						{"origin": [-61, 65.5, -29.5], "size": [50, 15, 18], "uv": [353.032, 210.032], "mirror": true}
+					]
+				},
+				{
+					"name": "righteibow",
+					"parent": "rightarm",
+					"pivot": [-61, 73, -22.5],
+					"rotation": [0, -33.6, 0],
+					"cubes": [
+						{"origin": [-121, 68.5, -30], "size": [67, 11, 15], "uv": [353.032, 120.032], "mirror": true}
+					]
+				},
+				{
+					"name": "rightwingfinger",
+					"parent": "righteibow",
+					"pivot": [-116, 72, -21.5],
+					"rotation": [0, 33.86, 0],
+					"cubes": [
+						{"origin": [-195, 74.5, -48.5], "size": [75, 0, 32], "uv": [0.032, 318.032], "mirror": true},
+						{"origin": [-267, 74.5, -27.5], "size": [27, 0, 12], "uv": [-12.968, 498.032], "mirror": true},
+						{"origin": [-240, 70.5, -27.5], "size": [129, 8, 12], "uv": [0.032, 298.032], "mirror": true}
+					]
+				},
+				{
+					"name": "bone",
+					"parent": "rightwingfinger",
+					"pivot": [-240, 75, -24]
+				},
+				{
+					"name": "rightwingmembrane1",
+					"parent": "rightwingfinger",
+					"pivot": [-116, 72, -21.5],
+					"cubes": [
+						{"origin": [-234.25, 74.75, -28.5], "size": [119, 0, 49], "uv": [0.032, 249.032], "mirror": true}
+					]
+				},
+				{
+					"name": "rightwingmembrane2",
+					"parent": "rightwingmembrane1",
+					"pivot": [-116, 72, -21.5],
+					"rotation": [0, 25, 0],
+					"cubes": [
+						{"origin": [-287, 75.25, -31.25], "size": [174, 0, 49], "uv": [0.032, 0.032], "mirror": true}
+					]
+				},
+				{
+					"name": "rightwingmembrane3",
+					"parent": "rightwingmembrane2",
+					"pivot": [-116, 72, -21.5],
+					"rotation": [0, 25, 0],
+					"cubes": [
+						{"origin": [-263.25, 75, -30], "size": [152, 0, 49], "uv": [0.032, 200.032], "mirror": true}
+					]
+				},
+				{
+					"name": "rightwingmembrane4",
+					"parent": "rightwingmembrane3",
+					"pivot": [-116, 72, -21.5],
+					"rotation": [0, 22.5, 0],
+					"cubes": [
+						{"origin": [-262.25, 74.25, -28.25], "size": [152, 0, 49], "uv": [0.032, 151.032], "mirror": true}
+					]
+				},
+				{
+					"name": "rightwingmembrane5",
+					"parent": "rightwingmembrane4",
+					"pivot": [-116, 75.1, -21.5],
+					"rotation": [0, 20, 0],
+					"cubes": [
+						{"origin": [-261, 74, -26.5], "size": [151, 0, 51], "uv": [575, 6]}
+					]
+				},
+				{
+					"name": "rightwingmembrane6",
+					"parent": "rightwingmembrane5",
+					"pivot": [-116, 72.1, -21.5],
+					"rotation": [0, 40, 0],
+					"cubes": [
+						{"origin": [-261.01609, 73.39962, -26.50675], "size": [151, 0, 51], "pivot": [-116, 75, -21.5], "rotation": [0, -17.5, 0], "uv": [589, 103]}
+					]
+				},
+				{
+					"name": "rightwingtalon",
+					"parent": "righteibow",
+					"pivot": [-117, 74.5, -27.5],
+					"rotation": [0, -42.56, 0],
+					"cubes": [
+						{"origin": [-145, 71.5, 34.5], "size": [29, 6, 8], "pivot": [-2, 13, 9], "rotation": [0, -30, 0], "uv": [359.032, 308.032], "mirror": true}
+					]
+				},
+				{
+					"name": "rightwingmembrane7",
+					"parent": "rightarm",
+					"pivot": [-17, 73, -11.5],
+					"cubes": [
+						{"origin": [-105.11968, 72.53467, -18.5], "size": [151, 0, 51], "pivot": [-16, 68, 32.5], "rotation": [0, 90, 0], "uv": [0.032, 49.032], "mirror": true},
+						{"origin": [-105.1633, 74.53372, -18.5], "size": [151, 0, 51], "pivot": [-16, 69, 32.5], "rotation": [0, 90, 0], "uv": [0.032, 49.032], "mirror": true}
+					]
+				}
+			]
+		}
+	]
+}

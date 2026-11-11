@@ -8427,5 +8427,12 @@
         "stream": false
       }
     ]
-  }
+  },
+  "dino.torvo_angryroar": {"subtitle": "subtitles.groidcinematics.torvosaurus", "sounds": [{"name": "groidcinematics:dino/torvo_angryroar", "attenuation_distance": 48}]},
+  "dino.torvo_bite1": {"subtitle": "subtitles.groidcinematics.torvosaurus", "sounds": [{"name": "groidcinematics:dino/torvo_bite1", "attenuation_distance": 48}]},
+  "dino.torvo_death1": {"subtitle": "subtitles.groidcinematics.torvosaurus", "sounds": [{"name": "groidcinematics:dino/torvo_death1", "attenuation_distance": 48}]},
+  "dino.torvo_hurt1": {"subtitle": "subtitles.groidcinematics.torvosaurus", "sounds": [{"name": "groidcinematics:dino/torvo_hurt1", "attenuation_distance": 48}]},
+  "dino.torvo_hurt2": {"subtitle": "subtitles.groidcinematics.torvosaurus", "sounds": [{"name": "groidcinematics:dino/torvo_hurt2", "attenuation_distance": 48}]},
+  "dino.torvo_idle1": {"subtitle": "subtitles.groidcinematics.torvosaurus", "sounds": [{"name": "groidcinematics:dino/torvo_idle1", "attenuation_distance": 48}]},
+  "dino.torvo_roar": {"subtitle": "subtitles.groidcinematics.torvosaurus", "sounds": [{"name": "groidcinematics:dino/torvo_roar", "attenuation_distance": 48}]}
 }

@@ -2286,5 +2286,9 @@
   "effect.groidcinematics.um_snowman": "Snowman",
   "effect.groidcinematics.um_iceblight": "Iceblight",
   "effect.groidcinematics.um_dragonblight": "Dragonblight",
-  "effect.groidcinematics.um_temper_state": "Temper State"
+  "effect.groidcinematics.um_temper_state": "Temper State",
+  "entity.groidcinematics.mhef_anjanath": "Anjanath",
+  "entity.groidcinematics.mhef_rathalos": "Rathalos",
+  "entity.groidcinematics.dino_torvosaurus": "Torvosaurus",
+  "subtitles.groidcinematics.torvosaurus": "Torvosaurus growls"
 }

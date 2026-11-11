@@ -47,6 +47,8 @@ public final class BeastGait {
     public record Gait(String idle, String walk, double walkSpeed, double walkLen, String run, double runSpeed, double runLen, String death, double chase, String pre) {}
 
     private static final Map<Class<?>, Gait> GAITS = new IdentityHashMap<>();
+    /** A beast's own idle and walk for when it is in a fight (null: its calm one), where its model has them (Rathalos' aggro stance). */
+    private static final Map<Class<?>, String[]> FIGHT_LOOKS = new IdentityHashMap<>();
 
     private static void m3h(Class<?> c, double walk, double walkLen, double run, double runLen, double chase, boolean gen) {
         GAITS.put(c, new Gait("idle", "walk", walk, walkLen, run > 0 ? "run" : null, run, runLen, "death", chase, gen ? "" : null));
@@ -79,6 +81,35 @@ public final class BeastGait {
         um(RathalosEntity.class, "rathalos", 4.3, 2.0, "sprint", 8.6, 1.0, 6.0);
         um(ZinogreEntity.class, "zinogre", 3.1, 2.0, "sprint", 18.0, 0.5, 8.5);
         um(StygianZinogreEntity.class, "zinogre", 3.2, 2.0, "sprint", 18.6, 0.5, 9.0);
+        // MHEF and Dinosauria (added/mhef): their own walk and run, the generated trot, turns, steps and idles (prefix "")
+        GAITS.put(com.groid.cinematics.added.mhef.MhefAnjanath.class, new Gait("idle", "walk", 6.3, 4.0, null, 0, 0, "death", 6.5, ""));
+        GAITS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new Gait("idle_normal", "walk_normal", 3.1, 3.0, "charge_running", 11.6, 1.5, "death", 6.0, ""));
+        FIGHT_LOOKS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new String[] {"idle_aggro", "walk_aggro"});
+        GAITS.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, new Gait("misc.idle", "move.walk", 4.6, 2.0, "move.run", 14.6, 0.75, "death", 8.0, ""));
+        FIGHT_LOOKS.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, new String[] {"misc.idle.alt", null});
+        // KOTM (added/kotm): their own walk, played at the body's speed (the originals glided at 2-4x their feet), and the generated trot, turns,
+        // steps and idles (tools/gen_beast_anims.py; KotmBeast.movement)
+        GAITS.put(com.groid.cinematics.added.kotm.caligan.CaliganEntity.class, new Gait("idle", "walking", 2.4, 3.0, null, 0, 0, null, 0, ""));
+        GAITS.put(com.groid.cinematics.added.kotm.skewdan.SkewdanEntity.class, new Gait("idle", "walking", 1.2, 4.0, null, 0, 0, null, 0, ""));
+        GAITS.put(com.groid.cinematics.added.kotm.titanoserpant.TitanoserpantEntity.class, new Gait("idle", "walk", 1.4, 3.0, null, 0, 0, null, 0, ""));
+        // measured (tools/beast_gait.py at the renderer's scale); Kinghog, Anguirus, Nostarion and Dragan plant no foot the tool can follow: from
+        // their run clips and size
+        GAITS.put(com.groid.cinematics.added.kotm.grugantuar.GrugantuarEntity.class, new Gait("idle", "walk", 2.9, 1.5, "run", 6.75, 0.93, null, 0, ""));
+        GAITS.put(com.groid.cinematics.added.kotm.grumpzilla.GrumpzillaEntity.class, new Gait("idle", "walk", 4.4, 2.0, "run", 13.5, 1.24, null, 0, ""));
+        GAITS.put(com.groid.cinematics.added.kotm.kinghog.KinghogEntity.class, new Gait("idle", "walk2", 3.0, 1.0, "run", 6.8, 0.62, null, 0, ""));
+        GAITS.put(com.groid.cinematics.added.kotm.anguirus.AnguirusEntity.class, new Gait("idle", "walk", 2.5, 2.0, "run", 6.0, 1.24, null, 0, ""));
+        GAITS.put(com.groid.cinematics.added.kotm.nostarion.NostarionEntity.class, new Gait("idle", "walk", 3.0, 4.0, "run", 8.0, 2.48, null, 0, ""));
+        GAITS.put(com.groid.cinematics.added.kotm.jetoxuwar.JetOxuwarEntity.class, new Gait("idle", "walk", 5.5, 2.0, "run", 12.1, 1.24, null, 0, ""));
+        GAITS.put(com.groid.cinematics.added.kotm.dragan.DraganEntity.class, new Gait("idle", "walk", 3.5, 5.6, "run", 9.0, 3.47, null, 0, ""));
+        GAITS.put(com.groid.cinematics.added.kotm.vissiyah.VissiyahEntity.class, new Gait("idle", "walk", 6.6, 2.0, "run", 15.2, 1.24, null, 0, ""));
+        GAITS.put(com.groid.cinematics.added.kotm.anglopine.AnglopineEntity.class, new Gait("idle", "walk", 1.2, 2.0, "run", 3.0, 1.24, null, 0, ""));
+        GAITS.put(com.groid.cinematics.added.kotm.titanosalmon.TitanosalmonEntity.class, new Gait("idle", "walk", 1.65, 4.8, "run", 4.0, 2.98, null, 0, ""));
+    }
+
+
+    private static String look(Mob e, String calm, int i) {
+        String[] f = e.isAggressive() ? FIGHT_LOOKS.get(e.getClass()) : null;
+        return f != null && f[i] != null ? f[i] : calm;
     }
 
     public static Gait of(Entity e) {
@@ -196,9 +227,19 @@ public final class BeastGait {
         return event.setAndContinue(LOOPS.computeIfAbsent(clip, c -> RawAnimation.begin().thenLoop(c)));
     }
 
+    /** A beast with loops of its own (flight, swimming) that stand in for the gait while it returns one: played at its own speed. */
+    public interface OwnLoop {
+        String ownLoop();
+    }
+
     /** The "movement" controller of a beast with a gait: nothing while a move plays, else its clip for how it moves. */
     public static PlayState movement(Mob e, AnimationState<?> event) {
         if (!"empty".equals(BeastParts.playing(e))) return PlayState.STOP;
+        return gait(e, event);
+    }
+
+    /** Its clip for how it moves, for a beast that knows itself whether a move is playing (the KOTM beasts). */
+    public static PlayState gait(Mob e, AnimationState<?> event) {
         Gait g = of(e);
         if (g == null) return PlayState.STOP;
         if (e.isDeadOrDying() && g.death() != null) return event.setAndContinue(RawAnimation.begin().thenPlay(g.death()));
@@ -212,11 +253,11 @@ public final class BeastGait {
             case BACKSTEP -> p + "g_back";
             case TURN_L -> p + "g_turn_l";
             case TURN_R -> p + "g_turn_r";
-            case WALK -> g.walk();
+            case WALK -> look(e, g.walk(), 1);
             default -> {
                 String[] set = e.isAggressive() ? FIGHT : CALM;
                 String v = p == null ? null : set[(int) st[8] % set.length];
-                yield v == null ? g.idle() : p + v;
+                yield v == null ? look(e, g.idle(), 0) : p + v;
             }
         });
     }
@@ -235,6 +276,8 @@ public final class BeastGait {
         if (!(animatable instanceof Entity e)) return 1.0;
         Gait g = of(e);
         if (g == null || g.walkSpeed() <= 0) return 1.0;
+        if (e instanceof OwnLoop o && o.ownLoop() != null) return 1.0;
+        if (e instanceof com.groid.cinematics.added.kotm.KotmBeast kb && kb.ownLoopPlaying() != null) return 1.0;
         double[] st = state(e);
         double walk = g.walkSpeed(), r;
         switch ((int) st[3]) {

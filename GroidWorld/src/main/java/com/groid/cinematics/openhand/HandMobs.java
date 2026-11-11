@@ -85,6 +85,7 @@ public final class HandMobs {
         com.groid.cinematics.added.kotm.KotmBoot.init(modBus);                       // the KOTM mobs: gem-fed beast picks (ported, added/kotm; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.m3h.M3hBoot.init(modBus);                         // the M3H monsters, 1:1 (added/m3h; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.unnamed.UmBoot.init(modBus);                      // the Unnamed Monster Beasts, 1:1 (added/unnamed; docs/THIRD_PARTY.md)
+        com.groid.cinematics.added.mhef.MhefBoot.init(modBus);                       // Anjanath, Rathalos (MHEF, CC0) and Torvosaurus (Dinosauria): gem-fed beasts (added/mhef; docs/MHEF_BEASTS.md)
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());
             e.put(CHARIOT.get(), com.groid.cinematics.openhand.caravan.CaravanChariot.attributes().build());

@@ -60,7 +60,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * is a plain {@link Monster} hostile to players, with no owner, taming, riding, items or drops. A mob supplies its numbers, {@link #registerMoves} and {@link #combatTick}; this holds
  * what all of them share: a synced one-shot animation, delayed hits tied to this entity, the boss bar, target goals and damage helpers.
  */
-public abstract class KotmBeast extends Monster implements GeoEntity {
+public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.cinematics.added.beast.BeastGait.OwnLoop {
     private static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(KotmBeast.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> ANIMATION_SEQ = SynchedEntityData.defineId(KotmBeast.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(KotmBeast.class, EntityDataSerializers.STRING);
@@ -109,6 +109,11 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     protected String walkAnim() { return "walk"; }
     /** The looping animation to play while no one-shot runs; override for flight, swimming, a sprint. */
     protected String loopAnim(boolean moving) { return moving ? walkAnim() : idleAnim(); }
+    /**
+     * A loop that stands in for the gait (flight, swimming), or null: with a gait ({@code BeastGait}, a beast given generated clips) the gait chooses
+     * walk, trot, run, turns, steps and idles by how the body really moves; this wins over it while it returns a clip.
+     */
+    public String ownLoop() { return null; }
     /** Played while dying, or null for the vanilla fall over. */
     protected String deathAnim() { return null; }
     /** How long the body stays before it goes: the length of {@link #deathAnim}. */
@@ -537,7 +542,30 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
             return false;
         }
         if (source.is(DamageTypeTags.IS_EXPLOSION) && source.getEntity() == this) return false;  // its own blasts
-        return super.hurt(source, amount);
+        boolean hit = super.hurt(source, amount);
+        // GROID: a heavy blow (a twentieth of its health) between moves staggers it: its flinch, a second rooted (an opening), not more than every 5 s
+        if (hit && !level().isClientSide && isAlive() && !isActing() && amount >= getMaxHealth() * 0.05F && age >= flinchReady
+                && com.groid.cinematics.added.beast.BeastGait.of(this) != null) {
+            flinchReady = age + 100;
+            play("g_flinch", 18);
+            root(18);
+        }
+        return hit;
+    }
+
+    private int flinchReady;
+    private LivingEntity alerted;
+
+    /** GROID: a new quarry: it snaps round to it with a snarl first (its generated g_alert), then comes on. */
+    @Override
+    public void setTarget(LivingEntity t) {
+        super.setTarget(t);
+        if (t != null && t != alerted && !level().isClientSide && isAlive() && !isActing() && ownLoop() == null
+                && com.groid.cinematics.added.beast.BeastGait.of(this) != null) {
+            play("g_alert", 14);
+            root(10);
+        }
+        alerted = t;
     }
 
     @Override
@@ -670,7 +698,25 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         if (isDeadOrDying() && deathAnim() != null) return e.setAndContinue(RawAnimation.begin().thenPlayAndHold(deathAnim()));
         if (actionPlaying) return PlayState.STOP;
         boolean moving = e.isMoving() || Mth.abs(e.getLimbSwingAmount()) > 0.15F;
+        var gait = com.groid.cinematics.added.beast.BeastGait.of(this);
+        String own = ownLoop();
+        if (own == null && gait != null) {   // GROID: its own loop choice (flight, a siege stance, a roll...) wins; its plain walk, run or idle go to the gait
+            String l = loopAnim(moving);
+            lastOwn = l.equals(walkAnim()) || l.equals(idleAnim()) || l.equals("run") || l.equals(gait.walk()) || l.equals(gait.idle()) ? null : l;
+            own = lastOwn;
+        }
+        if (own != null) return e.setAndContinue(RawAnimation.begin().thenLoop(own));
+        if (gait != null) return com.groid.cinematics.added.beast.BeastGait.gait(this, e);   // it moves as it walks
         return e.setAndContinue(RawAnimation.begin().thenLoop(loopAnim(moving)));
+    }
+
+    /** Client: the loop of its own it chose last (null while the gait has it), so the gait's rate leaves that loop at its own speed. */
+    private String lastOwn;
+
+    /** For the gait's rate: a loop of its own it is playing (see {@link #ownLoop}). */
+    public String ownLoopPlaying() {
+        String o = ownLoop();
+        return o != null ? o : lastOwn;
     }
 
     private PlayState action(AnimationState<KotmBeast> e) {
@@ -694,7 +740,9 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-        data.add(new AnimationController<>(this, "movement", 7, this::movement));
+        if (com.groid.cinematics.added.beast.BeastGait.of(this) != null)   // GROID: its legs at its body's speed, integrated tick by tick
+            data.add(new com.groid.cinematics.added.beast.BeastGait.Controller<>(this, "movement", 7, this::movement));
+        else data.add(new AnimationController<>(this, "movement", 7, this::movement));
         data.add(new AnimationController<>(this, "action", 4, this::action));
     }
 

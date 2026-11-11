@@ -245,6 +245,78 @@ public final class BeastKits {
         BeastKit.extend(RathalosEntity.class, brawl(RathalosEntity.class, "rathalos", false, true, FLAME));
         BeastKit.extend(ZinogreEntity.class, brawl(ZinogreEntity.class, "zinogre", false, true, SPARK));
         BeastKit.extend(StygianZinogreEntity.class, brawl(StygianZinogreEntity.class, "zinogre", false, true, SOUL));
+        mhef();
+    }
+
+    /**
+     * The gem-fed beasts from MHEF and Dinosauria (added/mhef): every move is one of the model's own hand-made clips (impact fractions measured from the
+     * clips' keyframes: the fastest swing of the bones, by hand where a clip starts from a snap). No generated attack clips: only their reactions and
+     * ways of moving are generated ({@code tools/gen_beast_anims.py}, {@code only}). Distances are blocks at the renderer's scale (the kit scales them).
+     * <pre>
+     *               close                                             mid / range                          its own
+     * Anjanath      bites L/R, headbutts L/R, hip check, kicks,       fire breath, ember sneeze line,      sails up when enraged, scorching
+     *               tail swipes L/R, tail sweep                       body slam (leap)                      roar, nose blast
+     * Rathalos      bites L/R, tail spin into a second spin            fireball, the charge, roar           flight: air fireballs, blaze sweep,
+     *                                                                                                       back-wing shot, talon dive (poison)
+     * Torvosaurus   bite into jaw grab, claw clutch, tail swing,     the charge, smoke spit (darkness)     jaw grab: held and shaken, flung
+     *               stomp
+     * </pre>
+     */
+    private static void mhef() {
+        Class<?> anj = com.groid.cinematics.added.mhef.MhefAnjanath.class, rath = com.groid.cinematics.added.mhef.MhefRathalos.class,
+                torvo = com.groid.cinematics.added.mhef.DinoTorvosaurus.class;
+        Consumer<LivingEntity> blight = um(UmMobEffects.FIREBLIGHT, 15);
+        kit(anj,
+                move("Bite R", STRIKE, "right_bite", 0, 7, 90, 0.42).dmg(BeastDamage.Move.BITE).zones("head").a(0.7).arc(6.5, 50).front().turn(10).n(5).weight(16).shake(0.5F).then("Bite L", 0.45),
+                move("Bite L", STRIKE, "left_bite", 0, 7, 90, 0.42).dmg(BeastDamage.Move.BITE).zones("head").a(0.7).arc(6.5, 50).front().turn(10).n(5).weight(16).shake(0.5F).then("Headbutt R", 0.3),
+                move("Headbutt L", STRIKE, "headbutt_left", 0, 7.5, 140, 0.27).dmg(BeastDamage.Move.CHARGE).zones("head", "neck").a(0.8).b(0.6).arc(7, 45).front().n(5).weight(10).knock(1.6, 0.55),
+                move("Headbutt R", STRIKE, "headbutt_right", 0, 7.5, 140, 0.27).dmg(BeastDamage.Move.CHARGE).zones("head", "neck").a(0.8).b(0.6).arc(7, 45).front().n(5).weight(10).knock(1.6, 0.55),
+                move("Hip Check", STRIKE, "hip_check", 0, 4.5, 100, 0.46).dmg(BeastDamage.Move.WAVE).zones("body", "hips").a(1.0).arc(4.0, 180).trunk().n(4).weight(12).knock(1.4, 0.5).then("Tail Swipe L", 0.35),
+                move("Back Kick L", STRIKE, "left_back_kick", 0, 9, 100, 0.33).dmg(BeastDamage.Move.CLAW).zones("left_leg").a(0.8).arc(9, 80).behind().n(4).weight(12).knock(1.6, 0.5),
+                move("Back Kick R", STRIKE, "right_back_kick", 0, 9, 100, 0.34).dmg(BeastDamage.Move.CLAW).zones("right_leg").a(0.8).arc(9, 80).behind().n(4).weight(12).knock(1.6, 0.5),
+                move("Tail Swipe L", STRIKE, "left_tail_swipe", 0, 10, 90, 0.54).dmg(BeastDamage.Move.TAIL).zones("tail").a(1.0).arc(10, 115).behind().n(6).weight(14).knock(1.7, 0.45),
+                move("Tail Swipe R", STRIKE, "right_tail_swipe", 0, 10, 90, 0.56).dmg(BeastDamage.Move.TAIL).zones("tail").a(1.0).arc(10, 115).behind().n(6).weight(14).knock(1.7, 0.45),
+                move("Tail Sweep", SPIN, "tail_sweep", 0, 10, 200, 0.62).dmg(BeastDamage.Move.TAIL).a(10).n(14).fx(FLAME).weight(10),
+                move("Body Slam", LEAP, "jump_attack", 8, 22, 260, 0.45).dmg(BeastDamage.Move.POUNCE).b(2.6).fx(FLAME).weight(10),
+                move("Fire Breath", BREATH, "fire", 5, 18, 280, 0.52).dmg(BeastDamage.Move.BREATH).n(30).a(14).b(2.6).fx(FLAME).hits(blight).weight(12),
+                move("Ember Sneeze", ERUPT, "sneeze", 6, 17, 240, 0.30).dmg(BeastDamage.Move.SPIKE).a(15).n(6).b(2.2).fx(FLAME).hits(burn(4)).weight(10),
+                move("Nose Blast", SHOCK, "slime_sneeze", 0, 9, 200, 0.80).dmg(BeastDamage.Move.WAVE).a(6).n(7).from(MOUTH).fx(FLAME).hits(burn(4)).weight(8),
+                move("Scorching Roar", SHOCK, "enraged_roar", 0, 6, 400, 0.34).dmg(BeastDamage.Move.WAVE).a(10).n(8).from(BODY).fx(FLAME).hits(burn(3)).weight(6).shake(1.0F),
+                move("Roar", SHOCK, "roar", 0, 8, 500, 0.51).dmg(BeastDamage.Move.ROAR).a(12).n(6).from(BODY).fx(CLOUD).knock(2.0, 0.4).weight(4));
+        BeastKit.pace(anj, 20, 50);
+        kit(rath,
+                move("Bite L", STRIKE, "bite_left", 0, 6.6, 90, 0.32).dmg(BeastDamage.Move.BITE).zones("head").a(0.7).arc(6, 50).front().turn(10).n(5).weight(16).then("Bite R", 0.4),
+                move("Bite R", STRIKE, "bite_right", 0, 6.6, 90, 0.32).dmg(BeastDamage.Move.BITE).zones("head").a(0.7).arc(6, 50).front().turn(10).n(5).weight(16).then("Tail Spin", 0.3),
+                move("Tail Spin", SPIN, "tailspin_first", 0, 10.8, 160, 0.50).dmg(BeastDamage.Move.TAIL).a(10.8).n(12).fx(FLAME).hits(poison(4)).weight(12).then("Tail Spin II", 0.6),
+                move("Tail Spin II", SPIN, "tailspin_first2", 0, 10.8, 160, 0.50).dmg(BeastDamage.Move.TAIL).a(10.8).n(12).fx(FLAME).hits(poison(4)).weight(1),
+                move("Fireball", VOLLEY, "Fire_ball", 9, 30, 120, 0.25).dmg(BeastDamage.Move.SHOT).n(1).a(1.3).fx(FLAME).hits(burn(5)).weight(7),
+                move("Charge", DASH, "charge_running", 9, 28, 240, 0.20).dmg(BeastDamage.Move.CHARGE).a(1.0).n(20).b(2.4).fx(FLAME).weight(10),
+                move("Roar", SHOCK, "roar", 0, 8, 500, 0.33).dmg(BeastDamage.Move.ROAR).a(12).n(6).from(BODY).fx(CLOUD).knock(2.0, 0.4).weight(4),
+                // the air's moves: only ever started by its flight (MhefRathalos, BeastKit.force); no range picks them on the ground
+                move("Air Fireballs", VOLLEY, "Fire_ball", 500, 600, 0, 0.25).dmg(BeastDamage.Move.SHOT).n(3).a(1.4).b(12).fx(FLAME).hits(burn(5)),
+                move("Blaze Sweep", BREATH, "flying_blaze_around", 500, 600, 0, 0.40).dmg(BeastDamage.Move.BREATH).n(26).a(18).b(3.0).fx(FLAME).hits(blight),
+                move("Backwing Shot", VOLLEY, "fly_backwards", 500, 600, 0, 0.51).dmg(BeastDamage.Move.SHOT).n(1).a(1.5).fx(FLAME).hits(burn(5)),
+                move("Talon Dive", SHOCK, "fly_stomp", 500, 600, 0, 0.32).dmg(BeastDamage.Move.SLAM).a(6).n(7).from(BODY).fx(CLOUD).hits(poison(6)).shake(1.2F));
+        BeastKit.pace(rath, 24, 60);
+        kit(torvo,
+                move("Bite", STRIKE, "attack.bite", 0, 6.5, 70, 0.41).dmg(BeastDamage.Move.BITE).zones("head").a(0.7).arc(6, 45).front().turn(12).n(4).weight(16).then("Jaw Grab", 0.25),
+                move("Jaw Grab", CUSTOM, "misc.grab_mouth", 0, 7, 220, 0.55).front().turn(12).weight(10).run(com.groid.cinematics.added.mhef.DinoTorvosaurus::bite),
+                move("Claw Clutch", STRIKE, "misc.grab_arms", 0, 5, 80, 0.45).dmg(BeastDamage.Move.CLAW).zones("arm").a(0.8).arc(5, 60).front().n(4).weight(10).then("Bite", 0.4),
+                move("Tail Swing", STRIKE, "attack.tail_swing", 0, 8.9, 80, 0.47).dmg(BeastDamage.Move.TAIL).zones("tail").a(1.0).arc(8.9, 115).behind().n(6).weight(14).knock(1.6, 0.45),
+                move("Stomp", SHOCK, "attack.feet_stomp", 0, 4.5, 100, 0.45).dmg(BeastDamage.Move.WAVE).a(4.2).n(6).from(BODY).fx(ROCK).weight(10).shake(0.9F),
+                move("Charge", DASH, "move.charge", 8, 26, 200, 0.20).dmg(BeastDamage.Move.CHARGE).a(1.15).n(18).b(2.0).fx(ROCK).weight(10),
+                move("Smoke Spit", BREATH, "attack.spit_smoke", 4, 14, 260, 0.45).dmg(BeastDamage.Move.BREATH).n(20).a(11).b(2.4).fx(ParticleTypes.LARGE_SMOKE).hits(smother()).weight(10),
+                move("Roar", SHOCK, "misc.roar", 0, 8, 500, 0.30).dmg(BeastDamage.Move.ROAR).a(10).n(6).from(BODY).fx(CLOUD).knock(1.8, 0.4).weight(4),
+                move("Angry Roar", SHOCK, "misc.angry_roar", 500, 600, 0, 0.30).dmg(BeastDamage.Move.ROAR).a(12).n(6).from(BODY).fx(CLOUD).knock(2.2, 0.5));
+        BeastKit.pace(torvo, 16, 44);
+    }
+
+    /** Torvosaurus' smoke: darkness and a stagger. */
+    private static Consumer<LivingEntity> smother() {
+        return v -> {
+            v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 50, 0));
+            v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
+        };
     }
 
     /**
