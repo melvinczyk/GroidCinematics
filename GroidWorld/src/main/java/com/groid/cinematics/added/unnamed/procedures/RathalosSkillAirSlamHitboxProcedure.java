@@ -46,7 +46,7 @@ public class RathalosSkillAirSlamHitboxProcedure {
 
             Vec3 _center0 = new Vec3(x, y, z);
 
-            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center0, _center0)).inflate(5.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
+            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center0, 5.0D, com.groid.cinematics.added.beast.BeastDamage.Move.POUNCE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
                if (entityiterator != entity) {
                   if (entityiterator instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)entityiterator;
@@ -55,7 +55,7 @@ public class RathalosSkillAirSlamHitboxProcedure {
                      }
                   }
 
-                  entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 15.0F);
+                  com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.POUNCE);   // GROID: was 15.0 flat
                   entityiterator.setDeltaMovement(new Vec3(entity.getLookAngle().x * 0.35D, 1.0D, entity.getLookAngle().z * 0.35D));
                   if (entityiterator instanceof LivingEntity) {
                      LivingEntity _livEnt10 = (LivingEntity)entityiterator;
@@ -163,7 +163,7 @@ public class RathalosSkillAirSlamHitboxProcedure {
 
             Vec3 _center1 = new Vec3(x, y, z);
 
-            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center1, _center1)).inflate(3.5D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
+            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center1, 3.5D, com.groid.cinematics.added.beast.BeastDamage.Move.POUNCE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
                if (entityiterator != entity) {
                   if (entityiterator instanceof LivingEntity) {
                      LivingEntity _livEnt29 = (LivingEntity)entityiterator;
@@ -232,7 +232,7 @@ public class RathalosSkillAirSlamHitboxProcedure {
                      }
                   }
 
-                  entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 6.0F);
+                  com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.POUNCE);   // GROID: was 6.0 flat
                   entityiterator.setDeltaMovement(new Vec3(entity.getLookAngle().x * 0.35D, 0.15D, entity.getLookAngle().z * 0.35D));
                }
             }

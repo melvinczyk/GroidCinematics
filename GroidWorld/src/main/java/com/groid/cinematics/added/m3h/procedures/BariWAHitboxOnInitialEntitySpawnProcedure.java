@@ -38,9 +38,9 @@ public class BariWAHitboxOnInitialEntitySpawnProcedure {
 
          Vec3 _center = new Vec3(x, y, z);
 
-         for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(3.5D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+         for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(com.groid.cinematics.added.beast.BeastDamage.owner(entity), _center, 3.5D, com.groid.cinematics.added.beast.BeastDamage.Move.POUNCE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
             if (!(entityiterator instanceof BariothEntity)) {
-               entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_bari_damage")))), 70.0F);
+               com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_bari_damage")))), com.groid.cinematics.added.beast.BeastDamage.owner(entity), com.groid.cinematics.added.beast.BeastDamage.Move.POUNCE);   // GROID: was 70.0 flat
             }
          }
 

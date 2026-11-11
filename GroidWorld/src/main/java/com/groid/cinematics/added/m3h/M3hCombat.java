@@ -26,7 +26,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 public final class M3hCombat {
     private M3hCombat() {}
 
-    public static final double TEMPO = 1.3;
+    public static final double TEMPO = 1.7;   // 0.198: was 1.3, which left every windup long enough to walk out of
 
     /**
      * Mid-move: every attack, roar, leap and wild assault holds its monster still with slowness 10 for as long as its animation plays. Nothing new starts

@@ -43,7 +43,7 @@ public class JyuratodusSkillMudSplashHitboxProcedure {
 
          Vec3 _center = new Vec3(x, y, z);
 
-         for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+         for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center, 3.0D, com.groid.cinematics.added.beast.BeastDamage.Move.SHOT), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
             if (entityiterator != entity) {
                if (entityiterator instanceof LivingEntity) {
                   LivingEntity _livEnt3 = (LivingEntity)entityiterator;
@@ -157,7 +157,7 @@ public class JyuratodusSkillMudSplashHitboxProcedure {
                   }
                }
 
-               entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 6.0F);
+               com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.SHOT);   // GROID: was 6.0 flat
                entityiterator.setDeltaMovement(new Vec3(entity.getLookAngle().x * 0.35D, 0.55D, entity.getLookAngle().z * 0.35D));
             }
          }

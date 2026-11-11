@@ -103,9 +103,9 @@ public class BeastEngageGoal extends MeleeAttackGoal {
             this.wasBusy = false;
             this.side = this.mob.getRandom().nextBoolean() ? 1 : -1;
             this.recover = switch (style) {
-                case STALKER -> 18 + this.mob.getRandom().nextInt(16);
-                case CHARGER -> 12 + this.mob.getRandom().nextInt(6);
-                case SWEEPER -> 10;
+                case STALKER -> 6 + this.mob.getRandom().nextInt(8);
+                case CHARGER -> 9 + this.mob.getRandom().nextInt(5);
+                case SWEEPER -> 5;
                 case BRUTE -> 0;
             };
             if (rage) this.recover /= 2;   // enraged: straight back in
@@ -169,7 +169,7 @@ public class BeastEngageGoal extends MeleeAttackGoal {
         if (!this.swings || this.cooldown > 0 || this.recover > 0 || busy(this.mob)) return;
         double reach = Math.max(this.getAttackReachSqr(t), Mth.square(BeastBody.standoff(this.mob, t) + 1.0));
         if (d2 > reach) return;
-        this.cooldown = 20;
+        this.cooldown = 12;
         this.mob.swing(InteractionHand.MAIN_HAND);
         this.mob.doHurtTarget(t);
     }

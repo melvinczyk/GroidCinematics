@@ -74,7 +74,7 @@ public class ZinogreSkillGroundSmashProcedure {
 
             Vec3 _center = new Vec3(x, y, z);
 
-            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(7.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center, 7.0D, com.groid.cinematics.added.beast.BeastDamage.Move.SLAM), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                if (entityiterator != entity) {
                   if (entityiterator instanceof LivingEntity) {
                      LivingEntity _livEnt8 = (LivingEntity)entityiterator;
@@ -96,7 +96,7 @@ public class ZinogreSkillGroundSmashProcedure {
 
                   boolean var10000;
                   label61: {
-                     entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 14.0F);
+                     com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.SLAM);   // GROID: was 14.0 flat
                      entityiterator.setDeltaMovement(new Vec3(entityiterator.getDeltaMovement().x() - entityiterator.getLookAngle().x * 0.0D, entityiterator.getDeltaMovement().y() + 1.0D - entityiterator.getLookAngle().y * 1.45D, entityiterator.getDeltaMovement().z() - entityiterator.getLookAngle().z * 0.0D));
                      if (entity instanceof ZinogreEntity) {
                         ZinogreEntity _datEntL18 = (ZinogreEntity)entity;

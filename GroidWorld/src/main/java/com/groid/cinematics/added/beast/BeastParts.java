@@ -60,7 +60,7 @@ public final class BeastParts {
 
     public static final int FLINCH = 30, RAGE = 600;
     private static final Map<Class<?>, Layout> LAYOUTS = new IdentityHashMap<>();
-    private static final Map<Class<?>, Field> ANIM_FIELD = new IdentityHashMap<>();
+    private static final Map<Class<?>, Field> ANIM_FIELD = new java.util.concurrent.ConcurrentHashMap<>();   // both sides, both threads
 
     private static Spec p(String name, Zone zone, float breakAt, String... bones) {
         return new Spec(name, zone, breakAt, List.of(bones));
@@ -256,19 +256,30 @@ public final class BeastParts {
     }
 
     private String playing() {
-        Field f = ANIM_FIELD.computeIfAbsent(this.mob.getClass(), c -> {
+        return playing(this.mob);
+    }
+
+    /** The move animation an M3H or Unnamed beast is playing ({@code animationprocedure}: "empty" or "" between moves). */
+    public static String playing(Entity e) {
+        if (e == null) return "";
+        Field f = ANIM_FIELD.computeIfAbsent(e.getClass(), c -> {
             try {
                 return c.getField("animationprocedure");
-            } catch (NoSuchFieldException e) {
+            } catch (NoSuchFieldException ex) {
                 return null;
             }
         });
         try {
-            Object v = f == null ? null : f.get(this.mob);
+            Object v = f == null ? null : f.get(e);
             return v == null ? "" : v.toString();
-        } catch (IllegalAccessException e) {
+        } catch (IllegalAccessException ex) {
             return "";
         }
+    }
+
+    /** One of the ported beasts with zones. */
+    public static boolean isBeast(Entity e) {
+        return e != null && LAYOUTS.containsKey(e.getClass());
     }
 
     private String loop(String base) {

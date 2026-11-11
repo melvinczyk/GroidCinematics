@@ -284,7 +284,7 @@ public class BasariosEntity extends Monster implements GeoEntity, com.groid.cine
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3D);
       builder = builder.add(Attributes.MAX_HEALTH, 560.0D);
       builder = builder.add(Attributes.ARMOR, 40.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 0.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 12.0D);
       builder = builder.add(Attributes.FOLLOW_RANGE, 40.0D);
       return builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
    }

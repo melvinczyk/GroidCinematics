@@ -83,7 +83,7 @@ public class JadeBarrothHeadSlamProcedure {
 
             Vec3 _center = com.groid.cinematics.added.beast.BeastBody.head(entity, x, y, z, 0.65);   // GROID: at its head, not its middle
 
-            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(4.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center, 4.0D, com.groid.cinematics.added.beast.BeastDamage.Move.SLAM), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                if (entityiterator != entity) {
                   if (entityiterator instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)entityiterator;
@@ -92,7 +92,7 @@ public class JadeBarrothHeadSlamProcedure {
                      }
                   }
 
-                  entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 12.0F);
+                  com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.SLAM);   // GROID: was 12.0 flat
                   entityiterator.setDeltaMovement(new Vec3(entityiterator.getDeltaMovement().x() - entityiterator.getLookAngle().x * 2.0D, entityiterator.getDeltaMovement().y() + 0.0D - entityiterator.getLookAngle().y * 0.125D, entityiterator.getDeltaMovement().z() - entityiterator.getLookAngle().z * 2.0D));
                   if (entityiterator instanceof LivingEntity) {
                      LivingEntity _livEnt19 = (LivingEntity)entityiterator;
