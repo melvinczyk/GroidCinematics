@@ -148,6 +148,9 @@ final class PortShots {
             {"groidcinematics:kotm_fish_nectra", "execute positioned ~ ~ ~16 run groid kotm summon fish_nectra", "fx_fish_nectra", "20", "sigils,antenna_rays,mirror,hex"},
             {"groidcinematics:kotm_nectra", "execute positioned ~ ~ ~16 run groid kotm summon nectra", "fx_nectra", "20", "drone_ring,drone_column,comb_cell,sting_dive"},
             {"groidcinematics:kotm_lucimus", "execute positioned ~ ~ ~24 run groid kotm summon lucimus", "fx_lucimus", "20", "constellation,tentacles,gate,eclipse"},
+            {"groidcinematics:kotm_caligan", "execute positioned ~ ~ ~30 run groid kotm summon caligan", "fx_caligan", "90", "claw,slash,double_slash,buzz_saw,twister,flying_saw,lazer,shotgun,roar"},
+            {"groidcinematics:kotm_skewdan", "execute positioned ~ ~ ~20 run groid kotm summon skewdan", "fx_skewdan", "20", "claw,swipe,rend,wing_sweep,fire_breath,roar_slam"},
+            {"groidcinematics:kotm_titanoserpant", "execute positioned ~ ~ ~18 run groid kotm summon titanoserpant", "fx_titanoserpant", "60", "bite,claw,tail_whip,spin,sonar,roar_shove"},
             {"groidcinematics:kotm_king_gumborah", "execute positioned ~ ~ ~34 run groid kotm summon king_gumborah", "fx_king_gumborah", "60", "lightning_storm,gum_wall,toss,crush,eagledrop,kicklaugh"},
     };
 

@@ -1,6 +1,7 @@
 KOTM-family mobs ported into Groid World (com.groid.cinematics.added.kotm; resources under */kotm/<mod>/, made by tools/port_kotm_assets.py):
   KOTM Grugantuar 2.0.0, KOTM Sharp Sweet 1.1.0, KOTM Earth and Water 1.1.0 (Kody P), Kaiju Calamity 1.0.0 (kodyd), all Forge 1.20.1, licence "Not specified";
   King Gumborah 1.5.48 by Slavien (updated from 1.5.24, 2026-11-09), licence "Personal use - King Gumborah design, model, textures and particles from Project King Gumborah by Slavien".
+  King Of The Mobsters (Caligan Beta Update, modid kom) by kodyd (made with MCreator), licence "Academic Free License v3.0" (its mods.toml): the Caligan, Skewdan and Titanoserpant models, animations, textures and sounds (2026-11-11).
 All rights in the originals remain their authors'. No author permission is recorded here yet (2026-11-06): the Groid Pack owner is to obtain and record it.
 Only the mobs are ported: no items, taming, owners, riding, altars, blocks, spawn eggs or music.
 

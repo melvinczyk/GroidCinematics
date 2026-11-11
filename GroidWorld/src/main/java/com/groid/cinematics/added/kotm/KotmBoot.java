@@ -1,6 +1,9 @@
 package com.groid.cinematics.added.kotm;
 
+import com.groid.cinematics.added.kotm.caligan.CaliganReg;
 import com.groid.cinematics.added.kotm.dragan.DraganReg;
+import com.groid.cinematics.added.kotm.skewdan.SkewdanReg;
+import com.groid.cinematics.added.kotm.titanoserpant.TitanoserpantReg;
 import com.groid.cinematics.added.kotm.nectra.NectraReg;
 import com.groid.cinematics.added.kotm.anglopine.AnglopineReg;
 import com.groid.cinematics.added.kotm.titanosalmon.TitanosalmonReg;
@@ -56,6 +59,9 @@ public final class KotmBoot {
         JetOxuwarReg.init();
         VissiyahReg.init();
         GumborahReg.init(modBus);
+        CaliganReg.init();
+        SkewdanReg.init();
+        TitanoserpantReg.init();
         com.groid.cinematics.added.kotm.fx.KotmFx.init();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.kotm.fx.KotmArmor::onHurt);   // 75% through armour
         KotmRegistry.register(modBus);
@@ -157,6 +163,9 @@ public final class KotmBoot {
             JetOxuwarReg.Client.renderers(e);
             VissiyahReg.Client.renderers(e);
             GumborahReg.Client.renderers(e);
+            CaliganReg.Client.renderers(e);
+            SkewdanReg.Client.renderers(e);
+            TitanoserpantReg.Client.renderers(e);
             com.groid.cinematics.added.kotm.client.fx.KotmFxRenderers.register(e);
         }
     }

@@ -8031,5 +8031,401 @@
         "stream": false
       }
     ]
+  },
+  "kotm_kom_caliganbeam": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/calibeam",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_caligandead": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/cali_dead",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/cali_dead2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/cali_dead3",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_caliganidle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/cali_idle",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/cali_idle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/cali_idle3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/cali_idle4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/cali_idle5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/cali_idle6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/cali_idle7",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_caliganroar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/cali_roar",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/cali_roar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/cali_roar3",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_caligansaw": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/calisaw",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_caligun": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/caligun",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_dan_dead": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/skewdeath1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewdeath2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewdeath3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewdeath4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewdeath5",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_dan_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/skewhurt1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewhurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewhurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewhurt4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewhurt5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewhurt6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewhurt7",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_dan_idle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/skewidol1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidol2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidol3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidol4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidol5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidle1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidle2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidle3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidle4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidle5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidle6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidle7",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewidle8",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_dan_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/skewroar1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewroar2",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_editskewdanattack": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/skewattack1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewattack2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewattack3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewattack4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewattack5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewattack6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewattack7",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewattack8",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewattack9",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewattack10",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/skewattack11",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_monstersteps": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/step",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/step2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/step3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/step4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/step5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/step6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/step7",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/step8",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_sonarblast": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/titanosonar",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_titanodead": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/titanodead",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_titanohurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/titanohurt",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanohurt2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanohurt3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanohurt4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanohurt5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanohurt6",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanohurt7",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanohurt8",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanohurt9",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_titanoidle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/titanoidle",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanoidle2",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_titanolongflap": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/titanolongflap",
+        "stream": false
+      }
+    ]
+  },
+  "kotm_kom_titanoroar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:kotm/kom/titanoroar",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanoroar2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanoroar3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanoroar4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:kotm/kom/titanoroar6",
+        "stream": false
+      }
+    ]
   }
 }
