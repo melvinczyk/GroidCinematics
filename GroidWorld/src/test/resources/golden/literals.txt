@@ -1354,6 +1354,7 @@
 1	.ingredients
 2	.jar
 8	.json
+1	.m3h.
 11	.nbt
 1	.nbt from 
 2	.orig.nbt

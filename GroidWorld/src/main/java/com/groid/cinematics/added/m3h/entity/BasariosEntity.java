@@ -267,14 +267,10 @@ public class BasariosEntity extends Monster implements GeoEntity, com.groid.cine
    }
 
    public boolean isPushable() {
-      return false;
+      return true;   // GROID: pushed and pushing like any mob (the box is now the model's trunk)
    }
 
-   protected void doPush(Entity entityIn) {
-   }
 
-   protected void pushEntities() {
-   }
 
    public static void init() {
    }

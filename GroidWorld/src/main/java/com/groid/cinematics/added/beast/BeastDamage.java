@@ -158,8 +158,36 @@ public final class BeastDamage {
         if (mob == null) return victim.hurt(source, 0F);
         Move m = move != null ? move : playing(mob);
         if (m == null) m = Move.CLAW;
+        if (!reaches(victim, mob, m)) return false;
         DamageSource src = source.getEntity() == null ? new DamageSource(source.typeHolder(), mob) : source;
         return victim.hurt(src, amount(mob, m) * (float) (1.0 + 0.03 * Math.max(0, strength)));
+    }
+
+    /**
+     * A blow of an M3H beast only lands on someone within the swing of its body, like any mob's melee: the originals' areas were round the point where the
+     * target stood when the move began (and the beast's box was a sea wider than its model), so they hurt from a long way off. Shots, breath, roars and
+     * the pounce (it lands on the target) are not gated.
+     */
+    static boolean reaches(Entity victim, Entity mob, Move m) {
+        if (!(mob.getClass().getName().contains(".m3h."))) return true;
+        BeastBody.Profile p = BeastBody.of(mob);
+        if (p == null) return true;
+        double reach = switch (m) {
+            case BITE, CLAW, SLAM, GRAB, COMBO -> p.radius() + 2.6;
+            case TAIL -> p.radius() + p.back() * 0.55;
+            case CHARGE -> p.radius() + 3.2;
+            default -> -1;
+        };
+        if (reach < 0) return true;
+        double dx = victim.getX() - mob.getX(), dz = victim.getZ() - mob.getZ();
+        return Math.sqrt(dx * dx + dz * dz) <= reach + victim.getBbWidth() / 2.0;
+    }
+
+    /** The kit moves ({@link BeastKit}) test their own geometry: no reach gate on top. */
+    public static boolean hurtDirect(Entity victim, DamageSource source, Entity mob, Move move) {
+        if (mob == null) return victim.hurt(source, 0F);
+        DamageSource src = source.getEntity() == null ? new DamageSource(source.typeHolder(), mob) : source;
+        return victim.hurt(src, amount(mob, move) * 1F);
     }
 
     public static boolean hurt(Entity victim, DamageSource source, Entity mob, Move move) {

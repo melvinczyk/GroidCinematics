@@ -71,3 +71,7 @@ pushed into the trunk pushes back a little (a Bullfango a lot, an Uragaan barely
   `[beastkit]` in the autoshot runs (`-Pautoshot=m3hall -Pm3honly=<mob>`). Seen firing: Barioth (all 3), Arzuros (all 3). Not yet seen: the rest.
 - **Stalling fixed**: `BeastBody.standoff` is now the trunk's edge (radius + 0.35), not the jaws, and the goal no longer leans in then backs off
   in reach (it paced 3-5 blocks out with its walk animation on). It walks up like any mob, then stands and fights.
+- **Like real mobs (0.198.0)**: the nine M3H beasts' boxes were the originals' (Arzuros 5 wide on a 2.8 body), so the box edge, where they
+  stopped, pushed and hit, was far off the model. Widths are now the trunk (`BeastBody` radius x2, `M3hEntities`), vanilla pushing is back on
+  (`isPushable`, no `doPush`/`pushEntities` overrides), and an M3H beast's contact blows (`BITE CLAW SLAM GRAB COMBO TAIL CHARGE`) only land
+  within a swing of its trunk (`BeastDamage.reaches`); kit moves test their own geometry (`hurtDirect`). Slam kit moves land on the player's spot.

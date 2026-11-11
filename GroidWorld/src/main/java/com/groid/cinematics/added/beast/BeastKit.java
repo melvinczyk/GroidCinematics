@@ -443,7 +443,7 @@ public final class BeastKit {
     /** One hit: the beast's attribute times the move's share, the effect, and the throw. */
     static void strike(Entity mob, LivingEntity v, Def d, double dx, double dz, double knock, double up) {
         DamageSource src = v.level().damageSources().mobAttack((LivingEntity) mob);
-        if (BeastDamage.hurt(v, src, mob, d.m)) d.effect.accept(v);
+        if (BeastDamage.hurtDirect(v, src, mob, d.m)) d.effect.accept(v);
         if (LOG) org.apache.logging.log4j.LogManager.getLogger("beastkit").info("[beastkit]   hit {} by {} ({})", v.getName().getString(), d.id, d.m);
         v.setDeltaMovement(v.getDeltaMovement().x * 0.3 + dx * knock, Math.max(v.getDeltaMovement().y, up), v.getDeltaMovement().z * 0.3 + dz * knock);
         v.hurtMarked = true;
