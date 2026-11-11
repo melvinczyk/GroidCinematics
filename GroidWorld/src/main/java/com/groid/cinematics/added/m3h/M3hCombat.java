@@ -94,8 +94,8 @@ public final class M3hCombat {
     public static void knock(Entity victim, Entity from, double h, double v) {
         Vec3 d = new Vec3(victim.getX() - from.getX(), 0, victim.getZ() - from.getZ());
         if (d.lengthSqr() < 1.0E-4) d = Vec3.directionFromRotation(0, from.getYRot());
-        d = d.normalize().scale(h);
-        victim.setDeltaMovement(d.x, v, d.z);
+        d = d.normalize().scale(h * 1.5);   // GROID 0.199: half again: motion set directly, so the players' full knockback resistance does not damp it
+        victim.setDeltaMovement(d.x, Math.max(v * 1.3, 0.4), d.z);
         victim.hurtMarked = true;   // a player's motion is the client's: this sends it
     }
 

@@ -155,24 +155,16 @@ public class BulldromeEntity extends Monster implements GeoEntity, com.groid.cin
    public static AttributeSupplier.Builder createAttributes() {
       AttributeSupplier.Builder builder = Mob.createMobAttributes();
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.4D);
-      builder = builder.add(Attributes.MAX_HEALTH, 80.0D);
+      builder = builder.add(Attributes.MAX_HEALTH, 240.0D);   // GROID 0.199: on the pack scale beside the Unnamed beasts
       builder = builder.add(Attributes.ARMOR, 8.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 6.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 12.0D);
       builder = builder.add(Attributes.FOLLOW_RANGE, 16.0D);
       builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 100.0D);
       return builder.add(Attributes.ATTACK_KNOCKBACK, 0.8D);
    }
 
    private PlayState movementPredicate(AnimationState event) {
-      if (this.animationprocedure.equals("empty")) {
-         if (!event.isMoving() && event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F) {
-            return this.isDeadOrDying() ? event.setAndContinue(RawAnimation.begin().thenPlay("death")) : event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
-         } else {
-            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-         }
-      } else {
-         return PlayState.STOP;
-      }
+      return com.groid.cinematics.added.beast.BeastGait.movement(this, event);   // GROID: idle, walk or run by its real speed (BeastGait)
    }
 
    private PlayState attackingPredicate(AnimationState event) {
@@ -234,7 +226,7 @@ public class BulldromeEntity extends Monster implements GeoEntity, com.groid.cin
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate)});
+      data.add(new AnimationController[]{new com.groid.cinematics.added.beast.BeastGait.Controller(this, "movement", 4, this::movementPredicate)});
       data.add(new AnimationController[]{new AnimationController(this, "attacking", 4, this::attackingPredicate)});
       data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)});
    }

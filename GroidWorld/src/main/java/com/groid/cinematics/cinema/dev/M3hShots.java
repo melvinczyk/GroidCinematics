@@ -105,6 +105,7 @@ final class M3hShots {
         String[] last = {""};
         int[] t = {0};
         int[] pace = {0, 0, 0};                             // moves started, longest gap, tick of the last
+        int[] under = {0, 0, 0, 0};                         // -Pm3hunder: ticks under it, drops, this stay, longest stay
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "kill @e[type=!player]");
             // the Plesioth is aquatic (water-bound pathing, a crawl on land): it is filmed in a pool, the rest on dry grass
@@ -121,11 +122,11 @@ final class M3hShots {
         AutoShot.wait(20);
         AutoShot.step((mc, p) -> {
             log("summon " + name);
-            AutoShot.cmd(p, "execute positioned 0.5 -60 " + (0.5 + Integer.parseInt(m[1])) + " run groid " + NS + " summon " + name);
+            AutoShot.cmd(p, "execute positioned 0.5 -60 " + (0.5 + Integer.getInteger("m3h.dist", Integer.parseInt(m[1]))) + " run groid " + NS + " summon " + name);
             return true;
         });
         AutoShot.wait(10);
-        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "damage @e[type=" + type + ",limit=1] 1 minecraft:player_attack by @p"); return true; });   // provoked: Popo only fights back
+        if (!Boolean.getBoolean("m3h.unprovoked")) AutoShot.step((mc, p) -> { AutoShot.cmd(p, "damage @e[type=" + type + ",limit=1] 1 minecraft:player_attack by @p"); return true; });   // provoked: Popo only fights back
         AutoShot.step((mc, p) -> {
             t[0]++;
             Entity e = p.serverLevel().getEntities((Entity) null, p.getBoundingBox().inflate(160), x -> x.getType().builtInRegistryHolder().key().location().toString().equals(type))
@@ -136,11 +137,23 @@ final class M3hShots {
                 return true;
             }
             // keep the player in reach and looking at it: the camera sits behind the player
-            if (t[0] % 4 == 0) AutoShot.cmd(p, "tp @s ~ ~ ~ facing entity @e[type=" + type + ",limit=1] feet");
+            boolean underRun = Boolean.getBoolean("m3h.under");
+            if (underRun && t[0] > 60 && t[0] % 100 == 61) {   // -Pm3hunder: every 5 s the player is dropped in under its middle: how long does it stay?
+                AutoShot.cmd(p, String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f", e.getX(), e.getY(), e.getZ()));
+                under[1]++;
+            }
+            double[] in = com.groid.cinematics.added.beast.BeastBody.outOf(e, p);
+            if (underRun && t[0] > 62 && in != null && in[2] > 0 && p.getY() < e.getY() + e.getBbHeight() * 0.75) {   // inside its trunk
+                under[0]++;
+                under[2]++;
+                under[3] = Math.max(under[3], under[2]);
+            } else under[2] = 0;
+            if (!underRun && t[0] % 4 == 0) AutoShot.cmd(p, "tp @s ~ ~ ~ facing entity @e[type=" + type + ",limit=1] feet");
             if (t[0] % 100 == 0 && p.distanceTo(e) > 40) AutoShot.cmd(p, "tp @s " + e.getX() + " " + e.getY() + " " + (e.getZ() - 14) + " 0 0");
             Entity seenBy = mc.level == null ? null : mc.level.getEntity(e.getId());   // what the client plays, not what the server asked for
             String anim = anim(seenBy == null ? e : seenBy, expect.contains("attack"));
-            if (t[0] % 100 == 0) log(name + " state at " + t[0] + ": " + state(e, p));
+            if (t[0] % 50 == 25) AutoShot.grab(mc, TAG + "_" + name + "_gait_" + t[0] + "_" + com.groid.cinematics.added.beast.BeastGait.describe(seenBy).replaceAll("[^a-zA-Z]", "").replaceAll("bsdegt", "") + ".png");   // how it moves between blows
+            if (t[0] % 100 == 0) log(name + " state at " + t[0] + ": " + state(e, p) + " gait=" + com.groid.cinematics.added.beast.BeastGait.describe(seenBy));
             var zones = com.groid.cinematics.added.beast.BeastParts.get(e);
             if (zones != null && t[0] == 40) log(name + " zones: " + zones.describe());
             if (zones != null && t[0] == 60 && e instanceof LivingEntity le) {   // one strike on each zone: what it takes
@@ -156,13 +169,13 @@ final class M3hShots {
             }
             if (!anim.equals(last[0])) {
                 last[0] = anim;
-                if (expect.contains(anim)) {   // the pace: every move it starts, and the longest wait between two
+                if ((expect.contains(anim) || anim.contains("g_"))) {   // the pace: every move it starts, and the longest wait between two
                     pace[0]++;
                     pace[1] = Math.max(pace[1], t[0] - pace[2]);
                     pace[2] = t[0];
                     log(name + " move " + anim + " at " + t[0]);
                 }
-                if (expect.contains(anim) && seen.add(anim)) {
+                if ((expect.contains(anim) || anim.contains("g_")) && seen.add(anim)) {
                     // how far the player is from the monster's centre, against its half-width: under it means the player stands inside the monster
                     log(name + " " + anim + " at " + t[0] + String.format(" (player %.1f from centre, half-width %.1f, jaws at %.1f)", Math.sqrt(Math.pow(p.getX() - e.getX(), 2) + Math.pow(p.getZ() - e.getZ(), 2)), e.getBbWidth() / 2, com.groid.cinematics.added.beast.BeastBody.standoff(e, p)));
                     names.add(anim);
@@ -180,7 +193,8 @@ final class M3hShots {
                 Set<String> missing = new LinkedHashSet<>(expect);
                 missing.removeAll(seen);
                 log(name + (all ? ": every attack seen" : ": timed out") + " after " + t[0] + " ticks; not seen " + missing
-                        + String.format("; %d moves, %.1f a minute, longest wait %d ticks", pace[0], pace[0] * 1200.0 / t[0], Math.max(pace[1], t[0] - pace[2])));
+                        + String.format("; %d moves, %.1f a minute, longest wait %d ticks", pace[0], pace[0] * 1200.0 / t[0], Math.max(pace[1], t[0] - pace[2]))
+                        + (under[1] > 0 ? String.format("; inside its trunk %d ticks over %d drops (%.0f a drop), longest %d", under[0], under[1], under[0] / (double) under[1], under[3]) : ""));
                 return true;
             }
             return false;

@@ -371,6 +371,8 @@ public final class BeastParts {
         // the flinch: held still, its next move put off (both families' clocks wait while it is held)
         this.mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, FLINCH, 12, false, false));
         this.mob.getPersistentData().putInt("BeastRage", RAGE);
+        String flinch = this.layout.geo().startsWith("geo/um/") ? "animation." + this.layout.geo().replaceAll(".*/|\\.geo\\.json", "") + ".g_flinch" : "g_flinch";
+        if (this.rig.has(flinch) && !BeastKit.active(this.mob)) BeastKit.play(this.mob, flinch);   // GROID 0.199: and it shows it (tools/gen_beast_anims.py)
     }
 
     /** Enraged: a zone broken lately, or under 40% health. */

@@ -262,7 +262,7 @@ public class NargacugaEntity extends Monster implements GeoEntity, com.groid.cin
    }
 
    public boolean isPushable() {
-      return true;   // GROID: pushed and pushing like any mob (the box is now the model's trunk)
+      return false;   // GROID: a giant: it pushes players out of its box, a player does not shove it (it slid)
    }
 
 
@@ -273,23 +273,15 @@ public class NargacugaEntity extends Monster implements GeoEntity, com.groid.cin
    public static AttributeSupplier.Builder createAttributes() {
       AttributeSupplier.Builder builder = Mob.createMobAttributes();
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.45D);
-      builder = builder.add(Attributes.MAX_HEALTH, 420.0D);
+      builder = builder.add(Attributes.MAX_HEALTH, 950.0D);   // GROID 0.199: on the pack scale beside the Unnamed beasts
       builder = builder.add(Attributes.ARMOR, 25.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 12.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 24.0D);
       builder = builder.add(Attributes.FOLLOW_RANGE, 40.0D);
       return builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
    }
 
    private PlayState movementPredicate(AnimationState event) {
-      if (!this.animationprocedure.equals("empty")) {
-         return PlayState.STOP;
-      } else if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F) || !(event.getLimbSwingAmount() < 0.15F)) && !this.isAggressive()) {
-         return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-      } else if (this.isDeadOrDying()) {
-         return event.setAndContinue(RawAnimation.begin().thenPlay("death"));
-      } else {
-         return this.isAggressive() && event.isMoving() ? event.setAndContinue(RawAnimation.begin().thenLoop("run")) : event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
-      }
+      return com.groid.cinematics.added.beast.BeastGait.movement(this, event);   // GROID: idle, walk or run by its real speed (BeastGait)
    }
 
    private PlayState procedurePredicate(AnimationState event) {
@@ -330,7 +322,7 @@ public class NargacugaEntity extends Monster implements GeoEntity, com.groid.cin
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 5, this::movementPredicate)});
+      data.add(new AnimationController[]{new com.groid.cinematics.added.beast.BeastGait.Controller(this, "movement", 5, this::movementPredicate)});
       data.add(new AnimationController[]{new AnimationController(this, "procedure", 3, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)});
    }
 

@@ -16,11 +16,11 @@ import net.minecraft.world.phys.Vec3;
  * often fail (a tree, a ledge, a player on a block), and then it stood still with a target till it lost it. This one runs for as long as it has a live
  * target; with no path it steers straight at it, and if it has not moved for a second it hops.</li>
  * <li>Standing in its target: vanilla walks on until the target is inside its reach from the box's middle, which for these beasts is inside their necks.
- * This one stops with the target at its jaws ({@link BeastBody#standoff}), turns to face it at a rate its length allows, and backs off if the target is
- * in under its head ({@link BeastBody#separate} eases it out of the trunk).</li>
- * <li>No in-between: after each move (a move holds its beast with slowness 10+, {@link #busy}) it recovers its way ({@link BeastBody.Style}):
- * a stalker paces sideways at the edge of its reach, a charger backs off for a run-up, a sweeper side-steps to bring its flank round, a brute just
- * squares up. Then it closes in again. Never a freeze: every branch moves or turns.</li>
+ * This one stops with the target in under its head, within reach of its close moves ({@link BeastBody#standoff}), and turns to face it at a rate its
+ * length allows. It never backs off: a target in under its trunk is met with its body moves ({@link BeastKit}).</li>
+ * <li>After each move (a move holds its beast with slowness 10+, {@link #busy}) it recovers its way ({@link BeastBody.Style}): a stalker walks round to
+ * a flank, the others square up where they stand. Then it closes in again. All of it on its feet, at its gait's speed ({@link BeastGait}): no
+ * strafing (sideways and backward steps played its forward clips, and it slid).</li>
  * </ul>
  * {@code swings}: whether reaching the target throws a swing ({@code doHurtTarget}). The M3H beasts' armed attacks fire on it; the Unnamed beasts' do not
  * (their vanilla bite dealt damage with no animation: their skills, on {@code UmCombat}'s clock, are their whole attack).
@@ -95,31 +95,29 @@ public class BeastEngageGoal extends MeleeAttackGoal {
         boolean busy = busy(this.mob);
         if (busy) {   // committed to its move: it only tracks a little
             this.mob.getNavigation().stop();
-            face(dx, dz, turn * 0.3F);
+            if (!BeastKit.active(this.mob)) face(dx, dz, turn * 0.3F);   // (a kit move tracks and locks by itself)
             this.wasBusy = true;
             return;
         }
         if (this.wasBusy) {   // a move just ended: recover its way
             this.wasBusy = false;
             this.side = this.mob.getRandom().nextBoolean() ? 1 : -1;
-            this.recover = switch (style) {
-                case STALKER -> 6 + this.mob.getRandom().nextInt(8);
-                case CHARGER -> 9 + this.mob.getRandom().nextInt(5);
-                case SWEEPER -> 5;
-                case BRUTE -> 0;
-            };
+            // GROID 0.199: no standing about after a blow: only a stalker, now and then, walks round to a flank (its next move comes as it goes)
+            this.recover = style == BeastBody.Style.STALKER && this.mob.getRandom().nextInt(3) == 0 ? 6 + this.mob.getRandom().nextInt(6) : 0;
             if (rage) this.recover /= 2;   // enraged: straight back in
         }
 
         if (this.recover > 0) {
+            // GROID 0.199: no strafing. A giant sidestepping or backing up on its forward walk clip slid over the ground; it recovers on its feet:
+            // a stalker walks round to a flank of its target, the rest square up to it where they stand
             this.recover--;
             this.mob.getNavigation().stop();
-            face(dx, dz, turn);
-            switch (style) {
-                case STALKER -> this.mob.getMoveControl().strafe(d < stop + 1.5 ? -0.3F : 0.15F, 0.6F * this.side);
-                case CHARGER -> this.mob.getMoveControl().strafe(d < stop + 5.0 ? -0.6F : 0.0F, 0.0F);
-                case SWEEPER -> this.mob.getMoveControl().strafe(0.0F, 0.5F * this.side);
-                default -> {}
+            if (style == BeastBody.Style.STALKER && !BeastBody.under(this.mob, t)) {
+                double a = Math.atan2(this.mob.getZ() - t.getZ(), this.mob.getX() - t.getX()) + this.side * 0.9;
+                double r = Math.max(stop + 1.5, Math.min(d, stop + 4.0));
+                this.mob.getMoveControl().setWantedPosition(t.getX() + Math.cos(a) * r, t.getY(), t.getZ() + Math.sin(a) * r, BeastGait.chase(this.mob, this.speed) * 0.75);
+            } else if (!BeastBody.under(this.mob, t)) {
+                face(dx, dz, turn);
             }
             return;
         }
@@ -127,18 +125,24 @@ public class BeastEngageGoal extends MeleeAttackGoal {
         if (d > stop) {
             approach(t, d, stop, style, rage);
         } else {
-            // in reach: it keeps leaning in at a walk, so its snout shoves the target ({@link BeastBody#separate}) rather than parking a hand's
-            // breadth off it like a wall; only right in under its head does it give ground
+            // in reach, the target in under its head: it stands and fights (its close moves reach here, BeastKit). It never backs off: one in under
+            // its trunk gets its body moves (stomps, sweeps), not a beast walking backwards over the ground
             this.mob.getNavigation().stop();
-            face(dx, dz, turn);
-            if (d < stop - 1.2) this.mob.getMoveControl().strafe(-0.4F, 0.0F);   // only right in under it does it give ground; otherwise it stands and fights
+            boolean under = BeastBody.under(this.mob, t);
+            if (!under || d > (p == null ? 1.0 : p.radius())) face(dx, dz, turn);
+            // GROID 0.199: the hunters circle their prey between blows (on their sidestep clips, BeastGait: the legs step it), changing way now and then
+            if (!under && (style == BeastBody.Style.STALKER || style == BeastBody.Style.SWEEPER) && !BeastKit.active(this.mob)) {
+                if (this.mob.tickCount % 50 == 0 && this.mob.getRandom().nextInt(3) == 0) this.side = -this.side;
+                this.mob.getMoveControl().strafe(d < stop - 1.0 ? -0.2F : 0.0F, 0.55F * this.side);
+            }
         }
         this.checkAndPerformAttack(t, this.mob.distanceToSqr(t));
     }
 
     private void approach(LivingEntity t, double d, double stop, BeastBody.Style style, boolean rage) {
         // a charger's run-up comes in fast; everyone else at its chase speed
-        double sp = (style == BeastBody.Style.CHARGER && d < stop + 7.0 ? this.speed * 1.35 : this.speed) * (rage ? 1.15 : 1.0);
+        double base = BeastGait.chase(this.mob, this.speed);   // its gait's chase speed: the body keeps pace with its run clip (BeastGait)
+        double sp = (style == BeastBody.Style.CHARGER && d < stop + 7.0 ? base * 1.15 : base) * (rage ? 1.1 : 1.0);
         boolean sight = this.mob.getSensing().hasLineOfSight(t);
         if (d < 24.0 && sight && Math.abs(t.getY() - this.mob.getY()) < 3.0) {
             // in the open and close: straight at its jaws' spot, not the target's middle

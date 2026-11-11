@@ -18,19 +18,19 @@ public final class M3hAnimationSync {
     /** On both sides, like the original: the server's copy is what the timers read back ({@code animationprocedure.equals("sleep")}). */
     public static void tick(LivingEvent.LivingTickEvent event) {
         LivingEntity e = event.getEntity();
-        if (e instanceof ArzurosEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof BariothEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof BasariosEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof BulldromeEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof BullfangoEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof NargacugaEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof PlesiothEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof PopoEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof RhenokaikaEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof TetsucabraEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof UragaanEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof ZamtriosEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
-        else if (e instanceof TornadoEntity m) sync(m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        if (e instanceof ArzurosEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof BariothEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof BasariosEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof BulldromeEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof BullfangoEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof NargacugaEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof PlesiothEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof PopoEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof RhenokaikaEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof TetsucabraEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof UragaanEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof ZamtriosEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof TornadoEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
     }
 
     /** Each monster's leap timers, as its timer sets them while it is calm (after our pacing): entity class, timer prefix, first count. */
@@ -53,11 +53,7 @@ public final class M3hAnimationSync {
             }
     }
 
-    private static void sync(Supplier<String> synced, Consumer<String> set, Consumer<String> play) {
-        String a = synced.get();
-        if (!a.equals("undefined")) {
-            set.accept("undefined");
-            play.accept(a);
-        }
+    private static void sync(net.minecraft.world.entity.Entity e, Supplier<String> synced, Consumer<String> set, Consumer<String> play) {
+        com.groid.cinematics.added.beast.BeastAnimSync.sync(e, synced, set, play);   // GROID 0.199: the request is held 3 ticks (a jittery client lost it)
     }
 }

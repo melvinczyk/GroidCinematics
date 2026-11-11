@@ -48,7 +48,13 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 public final class BeastKit {
     private BeastKit() {}
 
-    public enum Kind { DASH, LEAP, SHOCK, SPIN, VOLLEY, BREATH, ERUPT, RAIN, COMBO }
+    public enum Kind { DASH, LEAP, SHOCK, SPIN, VOLLEY, BREATH, ERUPT, RAIN, COMBO,
+        /** A blow with the beast's own posed zones (bite = head, swipe = a leg, slam = head+neck): a box round each zone for a window of ticks, once per target. */
+        STRIKE,
+        /** Runs a callback at the impact (a summon, a buff). */
+        CUSTOM,
+        /** A hop to reposition, no blow: {@code n} -1 its left, 1 its right, 0 back; {@code a} its speed. */
+        HOP }
 
     /** TARGET (a SHOCK only): the slam lands on the player's spot, marked on the ground and locked a few ticks before the blow, not round the beast. */
     public enum Origin { MOUTH, TAIL, BODY, TARGET }
@@ -66,12 +72,43 @@ public final class BeastKit {
         Origin origin = Origin.MOUTH;
         ParticleOptions fx = ParticleTypes.CRIT;
         Consumer<LivingEntity> effect = v -> {};
-        boolean flag, ranged;
+        boolean flag, ranged, trunk;
         int weight = 10;
+        String[] zones = {};
+        /** 1: only with the target in front of it; -1: only with it beside or behind (a tail move). */
+        int bearing;
+        /** Degrees a tick it tracks the target through the first 70% of the windup; then it is locked and the blow can be sidestepped. */
+        int turn;
+        String then;
+        double thenChance;
+        java.util.function.Consumer<Mob> run = m -> {};
+        float shake = 0.5F;
+        double knock = 0.9, knockUp = 0.35;
+        /** A swing also lands on anyone within {@code reach} blocks of its middle inside {@code arcCos} of its facing (behind it for a tail move): a head 12 blocks out cannot whiff on someone at its chest. */
+        double reach, arcCos = -2;
 
         Def(String id, Kind kind, String clip, double min, double max, int cooldown, double hit) {
-            this.id = id; this.kind = kind; this.clip = clip; this.min = min; this.max = max; this.cooldown = cooldown; this.hit = hit;
+            this.id = id; this.kind = kind; this.clip = clip; this.min = min; this.max = max; this.cooldown = kind == Kind.STRIKE ? Math.min(cooldown, 55) : cooldown; this.hit = hit;
+            this.turn = kind == Kind.DASH || kind == Kind.LEAP ? 14 : 8;
             this.ranged = kind == Kind.VOLLEY || kind == Kind.BREATH || kind == Kind.RAIN || kind == Kind.ERUPT;
+        }
+
+        /**
+         * A close blow reaches no further than the part it strikes with: a bite to the jaws, a claw to the forelimbs, a tail to its tip (and a block).
+         * GROID 0.199: Zinogre's claw swiped at 9 blocks with forelegs 4 blocks out, and hit: a blow that both whiffed by eye and landed.
+         */
+        void fit(BeastBody.Profile p) {
+            if (this.kind != Kind.STRIKE || this.zones.length == 0) return;
+            double lim = 0;
+            for (String z : this.zones)
+                lim = Math.max(lim, z.contains("head") ? p.front() + 1.0 : z.startsWith("tail") ? p.back() + 1.0 : Math.max(p.radius() + 2.5, p.front() * 0.6) + 1.0);
+            this.max = Math.min(this.max, lim);
+            if (this.reach > 0) this.reach = Math.min(this.reach, lim);
+        }
+
+        /** A move that meets one standing in under the body: a stomp, a ground ring or slam on the spot, a sweep of the tail round. */
+        boolean body() {
+            return this.trunk || this.kind == Kind.SPIN || this.kind == Kind.SHOCK && (this.origin == Origin.BODY || this.origin == Origin.TARGET);
         }
 
         /** Everything that is a length grows with the beast (a dash also runs a third faster: bigger strides). */
@@ -81,9 +118,10 @@ public final class BeastKit {
             switch (kind) {
                 case DASH -> { a *= 1.3; b *= k; }
                 case LEAP, COMBO -> b *= k;
+                case STRIKE -> { a *= k; reach *= k; }
                 case SHOCK, SPIN -> a *= k;
                 case BREATH, ERUPT, RAIN -> { a *= k; b *= k; }
-                case VOLLEY -> {}
+                case VOLLEY, CUSTOM, HOP -> {}
             }
         }
 
@@ -95,17 +133,63 @@ public final class BeastKit {
         public Def fx(ParticleOptions p) { this.fx = p; return this; }
         public Def hits(Consumer<LivingEntity> e) { this.effect = e; return this; }
         public Def flag() { this.flag = true; return this; }
+        /** Struck with its trunk (a hip check): a body move, it throws one in under or against it clear. */
+        public Def trunk() { this.trunk = true; return this; }
         public Def weight(int w) { this.weight = w; return this; }
+        public Def zones(String... z) { this.zones = z; return this; }
+        public Def front() { this.bearing = 1; return this; }
+        public Def behind() { this.bearing = -1; return this; }
+        public Def turn(int deg) { this.turn = deg; return this; }
+        public Def then(String id, double chance) { this.then = id; this.thenChance = chance; return this; }
+        public Def run(java.util.function.Consumer<Mob> r) { this.run = r; return this; }
+        public Def shake(float s) { this.shake = s; return this; }
+        public Def arc(double reach, double halfDegrees) { this.reach = reach; this.arcCos = Math.cos(Math.toRadians(halfDegrees)); return this; }
+        public Def knock(double h, double v) { this.knock = h; this.knockUp = v; return this; }
     }
 
     /** Logs each move and hit (dev: -Dgroid.beastkit.log=true). */
-    private static final boolean LOG = Boolean.getBoolean("groid.beastkit.log") || System.getProperty("groidcine.autoshot") != null;
+    static final boolean LOG = Boolean.getBoolean("groid.beastkit.log") || System.getProperty("groidcine.autoshot") != null;
 
     private static final Map<Class<?>, List<Def>> KITS = new IdentityHashMap<>();
 
     static void kit(Class<?> c, Def... defs) {
-        for (Def d : defs) d.scale(BeastScale.K);
+        BeastBody.Profile p = BeastBody.ofClass(c);
+        for (Def d : defs) {
+            d.scale(BeastScale.K);
+            if (p != null) d.fit(p);
+        }
         KITS.put(c, List.of(defs));
+    }
+
+    /** More moves for a beast's kit (scaled and fitted like the rest). */
+    static void extend(Class<?> c, List<Def> more) {
+        BeastBody.Profile p = BeastBody.ofClass(c);
+        List<Def> all = new ArrayList<>(KITS.getOrDefault(c, List.of()));
+        for (Def d : more) {
+            d.scale(BeastScale.K);
+            if (p != null) d.fit(p);
+            all.add(d);
+        }
+        KITS.put(c, List.copyOf(all));
+    }
+
+    private static final Map<Class<?>, Double> ENGAGE = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * How close (from its middle) the beast walks in before it stands and fights: a block inside the reach of its shortest close move that strikes
+     * ahead, so the moment it stops, its bite or claws reach; 0 for a beast with no such move (its body decides, {@link BeastBody#standoff}).
+     */
+    public static double engage(Entity e) {
+        if (e == null) return 0;
+        return ENGAGE.computeIfAbsent(e.getClass(), c -> {
+            List<Def> kit = KITS.get(c);
+            double best = 0;
+            if (kit != null)
+                for (Def d : kit)
+                    if ((d.kind == Kind.STRIKE || d.kind == Kind.COMBO) && d.bearing != -1 && d.min < 0.5 && d.max > 1.0)
+                        best = best == 0 ? d.max - 1.0 : Math.min(best, d.max - 1.0);
+            return best;
+        });
     }
 
     public static Def move(String id, Kind kind, String clip, double min, double max, int cooldownTicks, double hit) {
@@ -129,15 +213,36 @@ public final class BeastKit {
 
     private static final class State {
         Run run;
-        int gcd = 60;
-        Def last;
+        int gcd = 20;
+        Def last, last2;
+        LivingEntity seen;   // the target it last alerted on
+        int idle;   // selection ticks with a target and no move: past a point it stops being picky
         final Map<Def, Integer> ready = new IdentityHashMap<>();
+    }
+
+    private static final Map<Class<?>, int[]> PACE = new IdentityHashMap<>();
+
+    /** Ticks a beast waits after a move before it may pick the next (min, max): the aggressive ones come again at once. */
+    static void pace(Class<?> c, int min, int max) {
+        PACE.put(c, new int[] {Math.max(1, min / 4), Math.max(3, max / 4)});   // GROID 0.199: a quarter of 0.198's waits: it presses, move after move
+    }
+
+    /** True while one of this engine's moves is playing: the fight goal then leaves its facing and feet alone. */
+    public static boolean active(Entity e) {
+        State s = STATES.get(e);
+        return s != null && s.run != null;
+    }
+
+    public static void shake(ServerLevel level, Vec3 at, float magnitude) {
+        com.groid.cinematics.added.kotm.fx.KotmFx.shake(level, at, 40F, magnitude, 10);
     }
 
     private static final Map<Entity, State> STATES = new WeakHashMap<>();
     private static final Map<Class<?>, Method> SET_ANIM = new java.util.concurrent.ConcurrentHashMap<>();
 
-    private static void play(Entity e, String clip) {
+    private static final Map<Class<?>, Def> ALERT = new java.util.concurrent.ConcurrentHashMap<>();
+
+    static void play(Entity e, String clip) {
         try {
             Method m = SET_ANIM.computeIfAbsent(e.getClass(), c -> {
                 try {
@@ -161,32 +266,50 @@ public final class BeastKit {
         List<Def> kit = kitOf(e);
         if (kit == null || !(e instanceof Mob mob)) return;
         State s = STATES.computeIfAbsent(e, k -> new State());
+        aggro(level, mob);
         if (s.run != null) {
             run(level, mob, s);
             return;
         }
         LivingEntity t = mob.getTarget();
         if (t == null || !t.isAlive()) return;
+        if (s.seen != t) {   // GROID 0.199: a new quarry: it snaps round to it with a snarl (g_alert, half a second), then comes on
+            s.seen = t;
+            BeastGait.Gait g = BeastGait.of(e);
+            if (g != null && g.pre() != null && !BeastEngageGoal.busy(e)) {
+                begin(mob, s, ALERT.computeIfAbsent(e.getClass(), c -> new Def("Alert", Kind.CUSTOM, g.pre() + "g_alert", 0, 999, 0, 0.5)));
+                return;
+            }
+        }
         if (s.gcd > 0) {
             s.gcd -= BeastParts.enraged(e) && e.tickCount % 2 == 0 ? 2 : 1;
             return;
         }
-        if (BeastEngageGoal.busy(e) || BeastParts.pivoting(e) || e.tickCount % 4 != 0) return;   // a move of the originals is playing: wait for it
+        if (BeastEngageGoal.busy(e) || BeastParts.pivoting(e) || e.tickCount % 2 != 0) return;   // a move of the originals is playing: wait for it
         Vec3 off = t.position().subtract(e.position());
         double d = Math.sqrt(off.x * off.x + off.z * off.z);
         boolean sight = mob.getSensing().hasLineOfSight(t);
+        Vec3 fwd = BeastBody.forward(e);
+        double dot = d < 0.01 ? 1 : (off.x * fwd.x + off.z * fwd.z) / d;   // 1: dead ahead, -1: behind
+        // in under its trunk (where its head and claws cannot reach, and a player stood hitting its legs for free): its body moves only, four times as
+        // likely, whichever way it faces; it loses patience twice as fast
+        boolean under = BeastBody.under(e, t);
+        boolean desperate = ++s.idle > (under ? 10 : 20);   // ~1-2 s with a target in range and nothing played: any move in range will do
         List<Def> ok = new ArrayList<>();
         int sum = 0;
         for (Def def : kit) {
-            if (d < def.min || d > def.max || Math.abs(off.y) > 6 || (def.ranged && !sight) || def == s.last && kit.size() > 1) continue;
-            if (s.ready.getOrDefault(def, 0) > e.tickCount) continue;
+            if (d < def.min || d > def.max || Math.abs(off.y) > 6 || (def.ranged && !sight)) continue;
+            if (!desperate && ((def == s.last || def == s.last2) && kit.size() > 3 || s.ready.getOrDefault(def, 0) > e.tickCount)) continue;
+            boolean body = under && def.body();
+            if (under && !body && (!desperate || def.kind == Kind.DASH || def.kind == Kind.LEAP || def.ranged)) continue;
+            if (!body && (def.bearing == 1 && dot < (desperate ? -0.2 : 0.35) || def.bearing == -1 && dot > (desperate ? 0.8 : 0.5))) continue;
             ok.add(def);
-            sum += def.weight;
+            sum += body ? def.weight * 4 : def.weight;
         }
-        if (ok.isEmpty() || e.getRandom().nextInt(100) >= 55) return;
+        if (ok.isEmpty() || e.getRandom().nextInt(100) >= 92) return;
         int roll = e.getRandom().nextInt(sum);
         for (Def def : ok) {
-            roll -= def.weight;
+            roll -= under && def.body() ? def.weight * 4 : def.weight;
             if (roll < 0) {
                 begin(mob, s, def);
                 return;
@@ -194,19 +317,43 @@ public final class BeastKit {
         }
     }
 
+    /**
+     * The beast's own aggro, so it never depends on vanilla's target goal alone (it needs line of sight from the beast's eye, 8 blocks up, and was only ever
+     * set by being hit): with no target, the nearest survival player either close enough to touch it (its trunk and jaws and 8 blocks, seen or not) or in
+     * view within 28 blocks of that, becomes its target. Standing under a giant is not a way to be ignored.
+     */
+    private static void aggro(ServerLevel level, Mob mob) {
+        LivingEntity cur = mob.getTarget();
+        if ((cur != null && cur.isAlive()) || mob.tickCount % 10 != 0) return;
+        BeastBody.Profile pr = BeastBody.of(mob);
+        double near = (pr == null ? 4 : pr.radius() + pr.front()) + 8, far = near + 28;
+        net.minecraft.world.entity.player.Player best = null;
+        double bd = far * far;
+        for (net.minecraft.world.entity.player.Player pl : level.players()) {
+            if (!pl.isAlive() || pl.isCreative() || pl.isSpectator()) continue;
+            double dd = pl.distanceToSqr(mob);
+            if (dd > bd || (dd > near * near && !mob.getSensing().hasLineOfSight(pl))) continue;
+            bd = dd;
+            best = pl;
+        }
+        if (best != null) mob.setTarget(best);
+    }
+
     private static void begin(Mob mob, State s, Def def) {
         Run r = new Run();
+        s.idle = 0;
         r.d = def;
         float secs = BeastParts.clipSeconds(mob, def.clip);
         r.total = Mth.clamp(Math.round((secs > 0 ? secs : 3F) * 20F / (float) com.groid.cinematics.added.m3h.M3hCombat.TEMPO) + 2, 16, 90);
         r.hitTick = Math.max(4, Math.round(r.total * (float) def.hit));
         r.yaw0 = mob.getYRot();
         s.run = r;
+        s.last2 = s.last;
         s.last = def;
         s.ready.put(def, mob.tickCount + def.cooldown);
         play(mob, def.clip);
         if (LOG) org.apache.logging.log4j.LogManager.getLogger("beastkit").info("[beastkit] {} {} total={} hit={} target={}", mob.getType().builtInRegistryHolder().key().location().getPath(), def.id, r.total, r.hitTick, mob.getTarget() == null ? "-" : String.format("%.1f", Math.sqrt(mob.distanceToSqr(mob.getTarget()))));
-        mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, r.total + 6, 10, false, false));   // held like the originals' moves
+        mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, r.total, 10, false, false));   // held like the originals' moves (no longer)
         mob.getNavigation().stop();
     }
 
@@ -216,12 +363,13 @@ public final class BeastKit {
         LivingEntity t = mob.getTarget();
         r.t++;
         if (r.t < r.hitTick) {
-            if (t != null && t.isAlive()) face(mob, t, d.kind == Kind.DASH || d.kind == Kind.LEAP ? 14F : 9F);
+            if (t != null && t.isAlive() && r.t < Math.round(r.hitTick * 0.7F)) face(mob, t, turnRate(mob, d.turn));   // then it is committed: a sidestep beats it
             telegraph(level, mob, r);
         } else if (r.t == r.hitTick) {
             if (t != null) {
                 Vec3 to = t.position().subtract(mob.position());
                 r.dir = new Vec3(to.x, 0, to.z).normalize();
+                if (d.kind == Kind.DASH) r.dir = within(BeastBody.forward(mob), r.dir, 25.0);   // it runs the way it faces, not snapped round
                 r.spot = t.position().add(t.getDeltaMovement().scale(18));   // (a target slam resets it to its marked spot below)
             } else {
                 r.dir = BeastBody.forward(mob);
@@ -235,10 +383,48 @@ public final class BeastKit {
             sustain(level, mob, r);
         }
         boolean airborne = d.kind == Kind.LEAP && r.launched && !r.landed && r.t < r.total + 40;
-        if (r.t >= r.total && !airborne) {
+        // GROID 0.199: it is free once the blow and what follows it are done and most of the clip has played: the next move's clip blends over this
+        // one's recovery (the controller's transition) instead of the beast standing out the rest of it, then 6 ticks more
+        int follow = switch (d.kind) {
+            case STRIKE, SPIN, BREATH, DASH -> d.n + 1;
+            case COMBO -> d.n * 5 + 1;
+            case VOLLEY -> d.n * 2 + 1;
+            default -> 1;
+        };
+        int free = Math.max(r.hitTick + follow, Math.round(r.total * 0.78F));
+        if (r.t >= free && !airborne) {
             s.run = null;
-            s.gcd = 40 + mob.getRandom().nextInt(50);
+            clearAnim(mob);
+            var slow = mob.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
+            if (slow != null && slow.getAmplifier() == 10) mob.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);   // (a flinch, 12, is kept)
+            int[] pc = PACE.get(mob.getClass());
+            s.gcd = pc != null ? pc[0] + mob.getRandom().nextInt(pc[1] - pc[0] + 1) : 4 + mob.getRandom().nextInt(10);
+            if (d.then != null && mob.getRandom().nextDouble() < d.thenChance && mob.getTarget() != null)
+                for (Def nx : kitOf(mob)) if (nx.id.equals(d.then)) { begin(mob, s, nx); s.gcd = 0; break; }
         }
+    }
+
+    /** {@code to} turned toward {@code from} until it is within {@code deg} degrees of it (both flat, unit). */
+    private static Vec3 within(Vec3 from, Vec3 to, double deg) {
+        double a0 = Math.atan2(from.z, from.x), a1 = Math.atan2(to.z, to.x);
+        double diff = Mth.wrapDegrees(Math.toDegrees(a1 - a0));
+        double a = a0 + Math.toRadians(Mth.clamp(diff, -deg, deg));
+        return new Vec3(Math.cos(a), 0, Math.sin(a));
+    }
+
+    /** The server's copy of the playing clip is only ever set (by the animation sync), never cleared: without this a clip played twice in a row never restarts its zones. */
+    private static void clearAnim(Entity e) {
+        try {
+            e.getClass().getField("animationprocedure").set(e, "empty");
+        } catch (ReflectiveOperationException ignored) {
+            // no such field: nothing to clear
+        }
+    }
+
+    /** A move's tracking turn, no faster than its body comes round: 105 / length degrees a tick (4-14). GROID 0.199: a 27-block beast swung 14. */
+    private static float turnRate(Entity mob, float want) {
+        BeastBody.Profile p = BeastBody.of(mob);
+        return p == null ? want : Math.min(want, (float) Mth.clamp(105.0 / (p.front() + p.back()), 4.0, 14.0));
     }
 
     private static void face(Mob mob, LivingEntity t, float rate) {
@@ -325,6 +511,7 @@ public final class BeastKit {
         Def d = r.d;
         switch (d.kind) {
             case SHOCK -> {
+                shake(level, d.origin == Origin.TARGET ? r.spot : mob.position(), Math.max(d.shake, 0.9F));
                 if (d.origin == Origin.TARGET) {
                     bursts.add(Burst.blast(level, mob, r.spot.x, r.spot.y, r.spot.z, d, 0));
                     level.playSound(null, BlockPos.containing(r.spot), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 1.3F, 0.6F);
@@ -354,7 +541,52 @@ public final class BeastKit {
                 com.groid.cinematics.added.m3h.M3hCombat.leap(mob, 0.9);
                 mob.setOnGround(false);
             }
-            case VOLLEY, BREATH, SPIN, DASH, COMBO -> {}
+            case STRIKE -> {
+                if (d.b > 0) {
+                    Vec3 v = mob.getDeltaMovement();
+                    mob.setDeltaMovement(r.dir.x * d.b, v.y, r.dir.z * d.b);   // a lunge into the blow
+                }
+                shake(level, mob.position(), d.shake);
+                zoneHits(level, mob, r);
+            }
+            case CUSTOM -> d.run.accept(mob);
+            case DASH -> play(mob, "empty");
+            case HOP -> {
+                Vec3 f = BeastBody.forward(mob);
+                Vec3 dir = d.n == 0 ? f.scale(-1) : new Vec3(-f.z * d.n, 0, f.x * d.n);
+                mob.setDeltaMovement(dir.x * d.a, 0.42, dir.z * d.a);
+                mob.hasImpulse = true;
+            }   // the windup ends and it runs: its legs on the run clip at the dash's speed (BeastGait), not a bite gliding
+            case VOLLEY, BREATH, SPIN, COMBO -> {}
+        }
+    }
+
+    /** A box round each of the move's zones (as the rig poses them this tick); each target once per move. */
+    private static void zoneHits(ServerLevel level, Mob mob, Run r) {
+        BeastParts bp = BeastParts.get(mob);
+        if (bp == null) return;
+        for (var p : bp.parts()) {
+            if (!(p instanceof BeastPart bpart)) continue;
+            boolean ok = false;
+            for (String z : r.d.zones) if (bpart.partName().contains(z)) ok = true;
+            if (!ok) continue;
+            for (LivingEntity v : victims(level, mob, bpart.getBoundingBox().inflate(r.d.a))) {
+                if (!r.hit.add(v.getUUID())) continue;
+                Vec3 out = new Vec3(v.getX() - mob.getX(), 0, v.getZ() - mob.getZ()).normalize();
+                strike(mob, v, r.d, out.x, out.z, r.d.knock, r.d.knockUp);
+            }
+        }
+        if (r.d.reach > 0) {
+            Vec3 f = BeastBody.forward(mob);
+            if (r.d.bearing == -1) f = f.scale(-1);
+            double rr = r.d.reach;
+            for (LivingEntity v : victims(level, mob, mob.getBoundingBox().inflate(rr, 2, rr))) {
+                double dx = v.getX() - mob.getX(), dz = v.getZ() - mob.getZ(), hd = Math.sqrt(dx * dx + dz * dz);
+                if (hd > rr + v.getBbWidth() * 0.5 || hd < 0.01 || (dx * f.x + dz * f.z) / hd < r.d.arcCos) continue;
+                if (v.getY() > mob.getY() + mob.getBbHeight() + 2 || v.getY() + v.getBbHeight() < mob.getY() - 2) continue;
+                if (!r.hit.add(v.getUUID())) continue;
+                strike(mob, v, r.d, dx / hd, dz / hd, r.d.knock, r.d.knockUp);
+            }
         }
     }
 
@@ -382,6 +614,7 @@ public final class BeastKit {
                 if (k > 5 && mob.onGround() && !r.landed) {
                     r.landed = true;
                     bursts.add(Burst.blast(level, mob, mob.getX(), mob.getY(), mob.getZ(), d, 0));
+                    shake(level, mob.position(), 1.1F);
                 }
             }
             case SPIN -> {
@@ -396,9 +629,10 @@ public final class BeastKit {
                     for (LivingEntity v : victims(level, mob, box)) {
                         double dx = v.getX() - mob.getX(), dz = v.getZ() - mob.getZ();
                         double hd = Math.sqrt(dx * dx + dz * dz);
-                        if (hd > reach + v.getBbWidth() * 0.5 || hd < 0.8) continue;
+                        if (hd > reach + v.getBbWidth() * 0.5) continue;   // (0.198 skipped anyone within 0.8 of its middle: under it was safe)
                         if (!r.hit.add(v.getUUID()) && k % 10 != 0) continue;   // once per sweep, the tail may catch it again a lap later
-                        strike(mob, v, d, dx / hd, dz / hd, 0.9, 0.35);
+                        Vec3 out = hd < 0.3 ? BeastBody.forward(mob) : new Vec3(dx / hd, 0, dz / hd);
+                        strike(mob, v, d, out.x, out.z, 0.9, 0.35);
                     }
                 }
             }
@@ -426,7 +660,7 @@ public final class BeastKit {
                 int gap = 5;
                 if (k % gap == 0 && k / gap < d.n) {
                     LivingEntity t = mob.getTarget();
-                    if (t != null) face(mob, t, 60F);
+                    if (t != null) face(mob, t, turnRate(mob, 20F) * gap);
                     Vec3 f = BeastBody.forward(mob);
                     BeastBody.Profile p = BeastBody.of(mob);
                     Vec3 c = mob.position().add(f.scale(p == null ? 1.5 : p.front() * 0.7));
@@ -437,7 +671,10 @@ public final class BeastKit {
                     level.sendParticles(ParticleTypes.SWEEP_ATTACK, c.x, c.y + 1, c.z, 1, 0, 0, 0, 0);
                 }
             }
-            case SHOCK, ERUPT, RAIN -> {}
+            case STRIKE -> {
+                if (k <= d.n) zoneHits(level, mob, r);
+            }
+            case SHOCK, ERUPT, RAIN, CUSTOM -> {}
         }
     }
 
@@ -462,7 +699,21 @@ public final class BeastKit {
         DamageSource src = v.level().damageSources().mobAttack((LivingEntity) mob);
         if (BeastDamage.hurtDirect(v, src, mob, d.m)) d.effect.accept(v);
         if (LOG) org.apache.logging.log4j.LogManager.getLogger("beastkit").info("[beastkit]   hit {} by {} ({})", v.getName().getString(), d.id, d.m);
-        v.setDeltaMovement(v.getDeltaMovement().x * 0.3 + dx * knock, Math.max(v.getDeltaMovement().y, up), v.getDeltaMovement().z * 0.3 + dz * knock);
+        double[] out = d.body() ? BeastBody.outOf(mob, v) : null;
+        if (out != null && out[2] > -2.5) {
+            // GROID 0.199: a body move throws whoever it catches in under or against the trunk clear of it, out the nearer side, and staggers them a
+            // second: a player could take the stomps and stand there hitting its legs (the knock went out from the blow's middle, which under the
+            // beast is where they stood: no way at all)
+            BeastBody.Profile p = BeastBody.of(mob);
+            double clear = (p == null ? 2.0 : p.radius()) + 3.0;
+            double h = Mth.clamp(1.0 + clear * 0.12, 1.3, 2.4);   // ~20 ticks aloft at 0.8 up, air drag 0.91: lands well clear
+            v.setDeltaMovement(out[0] * h, 0.8, out[1] * h);
+            v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2, false, true));
+            if (LOG) org.apache.logging.log4j.LogManager.getLogger("beastkit").info("[beastkit]   thrown clear {} ({} deep)", v.getName().getString(), String.format("%.1f", out[2]));
+        } else {
+            // the throw is motion set directly: knockback resistance (every player wears 100%) only damps vanilla's knockback(), never this
+            v.setDeltaMovement(v.getDeltaMovement().x * 0.2 + dx * knock * 1.5, Math.max(v.getDeltaMovement().y, Math.max(up * 1.3, 0.45)), v.getDeltaMovement().z * 0.2 + dz * knock * 1.5);
+        }
         v.hurtMarked = true;
     }
 
@@ -541,7 +792,8 @@ public final class BeastKit {
                 for (int i = 0; i < 24; i++) level.sendParticles(d.fx, x + Math.cos(i * Math.PI / 12) * r1, y + 0.15, z + Math.sin(i * Math.PI / 12) * r1, 1, 0.1, 0.05, 0.1, 0.02);
                 for (LivingEntity v : victims(level, owner, new AABB(x - d.a - 1, y - 1, z - d.a - 1, x + d.a + 1, y + 3, z + d.a + 1))) {
                     double dx = v.getX() - x, dz = v.getZ() - z, hd = Math.sqrt(dx * dx + dz * dz);
-                    if (Math.abs(hd - r1) > 1.4 + v.getBbWidth() * 0.5 || v.getY() > y + 2.5 || hit.contains(v.getUUID())) continue;
+                    // the first step is a disc, the rest a spreading ring (0.198 began the ring a third of the way out: in under the beast was safe)
+                    if ((step > 1 || hd > r1 + 1.4) && Math.abs(hd - r1) > 1.4 + v.getBbWidth() * 0.5 || v.getY() > y + 2.5 || hit.contains(v.getUUID())) continue;
                     hit.add(v.getUUID());
                     strike(owner, v, d, hd < 0.1 ? 0 : dx / hd, hd < 0.1 ? 0 : dz / hd, 0.7, 0.5);   // thrown up and out: a jump clears it
                 }
