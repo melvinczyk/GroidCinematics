@@ -182,6 +182,7 @@ final class M3hShots {
                 try {
                     Object v = e.getEntityData().get((net.minecraft.network.syncher.EntityDataAccessor<?>) f.get(null));
                     if (Boolean.TRUE.equals(v)) b.append(f.getName().substring(5)).append(' ');
+                    else if (v instanceof Integer i) b.append(f.getName().substring(5)).append('=').append(i).append(' ');
                 } catch (ReflectiveOperationException ignored) {}
             }
         for (String k : e.getPersistentData().getAllKeys()) if (k.contains("Timer")) b.append(k).append('=').append((int) e.getPersistentData().getDouble(k)).append(' ');

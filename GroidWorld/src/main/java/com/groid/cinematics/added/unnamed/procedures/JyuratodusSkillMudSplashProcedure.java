@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.unnamed.procedures;
 
+import com.groid.cinematics.added.unnamed.UmCombat;
 import com.groid.cinematics.added.unnamed.UmBoot;
 import com.groid.cinematics.added.unnamed.entity.JyuratodusEntity;
 import net.minecraft.core.BlockPos;
@@ -35,7 +36,7 @@ public class JyuratodusSkillMudSplashProcedure {
          if (entity instanceof LivingEntity) {
             LivingEntity _entity = (LivingEntity)entity;
             if (!_entity.level().isClientSide()) {
-               _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 18, 16, false, false));
+               _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, UmCombat.beat(18), 16, false, false));
             }
          }
 
@@ -44,7 +45,7 @@ public class JyuratodusSkillMudSplashProcedure {
             entity.setDeltaMovement(new Vec3(entity.getDeltaMovement().x() + entity.getLookAngle().x * 1.35D, entity.getDeltaMovement().y() + 0.0D + entity.getLookAngle().y * 0.125D, entity.getDeltaMovement().z() + entity.getLookAngle().z * 1.35D));
             if (entity instanceof LivingEntity _entity) {
                if (!_entity.level().isClientSide()) {
-                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 35, 16, false, false));
+                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, UmCombat.beat(35), 16, false, false));
                }
             }
 
@@ -82,7 +83,7 @@ public class JyuratodusSkillMudSplashProcedure {
          UmBoot.queueServerWork(45, () -> {
             if (entity instanceof LivingEntity _entity) {
                if (!_entity.level().isClientSide()) {
-                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 16, false, false));
+                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, UmCombat.beat(40), 16, false, false));
                }
             }
 

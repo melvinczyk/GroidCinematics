@@ -107,6 +107,12 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   Zinogres' roars dropped are cut), the paralysis-protection enchantment (nobody has it: paralysis always lands), villagers, structures. Decompiler fixes in the script: JVM
   slots used as both int and boolean (`int_bools`), reassigned hit boxes in a lambda (each its own `_center`). Credit BitZero in the pack's credits (the licence's attribution);
   the pack is non-commercial. `/groid um summon <mob>|cleanup`; dev frames `-Pautoshot=umall [-Pm3honly=...] [-Pm3htimeout=<ticks>]` (M3hShots, `umall_<mob>_<anim>_<n>.png`, `[umall]`).
+  **Tuned in 0.193.0** (no longer 1:1; `UmCombat`, `port_unnamed.py` `tune()`): the originals threw one skill per 5-7 s cycle, only if the target was in reach on
+  the one tick it came up (missed, it waited a whole cycle), and between skills stood beside their target biting with the vanilla melee goal, which plays nothing.
+  Now the skill clock waits at its fire tick until the target is in reach and no move is playing (a slowness-10+ freeze, or the `midSkill` flag of Anjanath's jaw grab
+  and the Zinogres' moves), is pinned while a move plays (a long one used to run into the original's reset and start the cycle from 0), and comes back
+  `UmCombat.GAP` (15) ticks after the move ends. Skills play at `UmCombat.TEMPO` (1.3x; delayed hits and freezes scale with them); everything they deal is
+  `UmCombat.DAMAGE` (1.6x).
 
 - **Antarchy** by CraisinLord (`antarchy-forge-1.20.1-2.4.0.jar` with its library **Anthology** 1.0.5, both All Rights Reserved, **with permission recorded 2026-11-10**): the owner's
   eleven Beast picks and the Emperor Scorpion (a Maybe), ported with their own AI in `added/antarchy` by `tools/port_antarchy.py` (ForgeFlower, package renamed, SRG remapped, ids

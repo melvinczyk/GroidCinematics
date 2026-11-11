@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.unnamed.entity;
 
+import com.groid.cinematics.added.unnamed.UmCombat;
 import com.groid.cinematics.added.unnamed.UmEntities;
 import com.groid.cinematics.added.unnamed.procedures.GreatJagrasTickUpdateProcedure;
 import net.minecraft.nbt.CompoundTag;
@@ -235,7 +236,7 @@ public class GreatJagrasEntity extends Monster implements GeoEntity {
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
       data.add(new AnimationController[]{new AnimationController(this, "movement", 5, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 5, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController(this, "procedure", 5, this::procedurePredicate).setAnimationSpeed(UmCombat.TEMPO)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.unnamed.procedures;
 
+import com.groid.cinematics.added.unnamed.UmCombat;
 import com.groid.cinematics.added.unnamed.UmBoot;
 import com.groid.cinematics.added.unnamed.entity.RathalosEntity;
 import net.minecraft.core.BlockPos;
@@ -35,7 +36,7 @@ public class RathalosSkillAirChargeProcedure {
          if (entity instanceof LivingEntity) {
             LivingEntity _entity = (LivingEntity)entity;
             if (!_entity.level().isClientSide()) {
-               _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 55, 16, false, false));
+               _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, UmCombat.beat(55), 16, false, false));
             }
          }
 
@@ -89,7 +90,7 @@ public class RathalosSkillAirChargeProcedure {
          UmBoot.queueServerWork(35, () -> {
             if (entity instanceof LivingEntity _entity) {
                if (!_entity.level().isClientSide()) {
-                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 16, false, false));
+                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, UmCombat.beat(5), 16, false, false));
                }
             }
 

@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.unnamed.procedures;
 
+import com.groid.cinematics.added.unnamed.UmCombat;
 import java.util.Comparator;
 import com.groid.cinematics.added.unnamed.UmBoot;
 import com.groid.cinematics.added.unnamed.entity.ZinogreEntity;
@@ -44,14 +45,14 @@ public class ZinogreSkillGroundSmashProcedure {
          if (entity instanceof LivingEntity) {
             LivingEntity _entity = (LivingEntity)entity;
             if (!_entity.level().isClientSide()) {
-               _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 35, 30, false, false));
+               _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, UmCombat.beat(35), 30, false, false));
             }
          }
 
          UmBoot.queueServerWork(30, () -> {
             if (entity instanceof LivingEntity _entity) {
                if (!_entity.level().isClientSide()) {
-                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 30, false, false));
+                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, UmCombat.beat(50), 30, false, false));
                }
             }
 
