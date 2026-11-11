@@ -70,6 +70,10 @@ public final class BeastBody {
         put(RathalosEntity.class, 7.0, 8.7, 2.0, Style.BRUTE);
         put(ZinogreEntity.class, 4.6, 7.7, 2.0, Style.STALKER);
         put(StygianZinogreEntity.class, 4.7, 8.0, 2.1, Style.STALKER);
+        // MHEF and Dinosauria (added/mhef), at their renderer scale
+        put(com.groid.cinematics.added.mhef.MhefAnjanath.class, 6.0, 9.0, 1.4, Style.BRUTE);
+        put(com.groid.cinematics.added.mhef.MhefRathalos.class, 5.6, 9.8, 1.8, Style.BRUTE);
+        put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, 5.5, 7.9, 1.2, Style.STALKER);
     }
 
     private static void put(Class<?> c, double front, double back, double radius, Style style) {

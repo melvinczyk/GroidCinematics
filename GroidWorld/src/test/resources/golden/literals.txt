@@ -1,4 +1,4 @@
-785	
+801	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -315,7 +315,7 @@
 1	 are yours. Call it a tip.
 1	 arent junk
 1	 armour
-5	 arrives.
+6	 arrives.
 2	 as 
 5	 at 
 1	 awake 
@@ -769,7 +769,7 @@
 1	 that I can feel.
 1	 thing
 1	 tick error (the game keeps running): 
-1	 ticks
+2	 ticks
 1	 ticks  
 1	 ticks, cover 
 1	 ticks; not seen 
@@ -1235,7 +1235,7 @@
 1	-8
 1	-=
 1	->
-180	.
+181	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1340,7 +1340,7 @@
 1	.YellTime
 1	.ZillaYell
 1	.additions_slot
-9	.animation.json
+10	.animation.json
 1	.applies_to
 1	.base_slot
 2	.bin
@@ -1352,7 +1352,7 @@
 1	.fourth
 1	.fsh
 1	.g_flinch
-10	.geo.json
+11	.geo.json
 1	.glimmer
 2	.groid_whisper
 2	.idle
@@ -1366,7 +1366,7 @@
 1	.part
 4	.passive
 1	.pdb
-174	.png
+175	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1541,12 +1541,12 @@
 1	13_here
 1	13_warden
 1	13s
-9	14
+10	14
 2	140
 1	14_slime
 2	150
 2	155
-4	16
+6	16
 7	18
 1	190
 1	1dash
@@ -2021,7 +2021,9 @@
 1	Ah, a rival light. I'm better.
 1	Ahem. Here's my %s:
 4	Air
+2	Air Fireballs
 1	Air. Some more air. You wanted more than air?
+5	AirClock
 2	AirborneTicks
 1	Alert
 1	Alive enough to be annoying. That's the dream.
@@ -2085,6 +2087,7 @@
 1	And the hounds are out. Stay in.
 1	And... out. Still shiny?
 1	And?
+2	Angry Roar
 1	Animation index {} is missing.
 4	AnimationAge
 4	AnimationState
@@ -2119,6 +2122,8 @@
 1	Arena 
 2	Arm1
 2	Arm2
+1	Arm_left
+1	Arm_right
 3	ArmedAfterLanding
 1	Armor
 4	Armor & weapons
@@ -2211,6 +2216,8 @@
 1	BOSS GONE
 1	BREATHE
 1	Back
+1	Back Kick L
+1	Back Kick R
 1	Back again. What do you need?
 1	Back in the chests it goes.
 1	Back in your body
@@ -2224,6 +2231,7 @@
 1	Back. That was the void's idea, not mine.
 1	Back. What did I miss?
 30	Backupperleg
+2	Backwing Shot
 1	Bad lore tooltip file in {}
 1	Badly. Ask me about the insult count.
 1	Banner-boy's right there. I've marked him. You're welcome.
@@ -2276,7 +2284,9 @@
 1	Big, loud, and lethal. I'll hover at the back, glowing in encouragement.
 1	Binder. Paper cuts are very effective on those.
 1	Bing! That's my laugh. Bing.
-7	Bite
+9	Bite
+3	Bite L
+3	Bite R
 3	BiteCooldown
 2	BiteDamageApplied
 2	BiteSoundPlayed
@@ -2287,6 +2297,7 @@
 1	Black. I'm a very small shadow now.
 2	BlackHoleCooldownTicks
 1	BlackSunCollapseHandler
+2	Blaze Sweep
 1	Blazing Edict
 1	Blazing. Past the point where a plain rider comes. If he sends one now, it's the Pale Rider.
 1	BlazingEdictHandler
@@ -2305,8 +2316,9 @@
 1	Board: 
 32	Body
 2	Body Press
+1	Body Slam
 1	Body segments behind the head. Applies to a newly summoned boss only.
-53	Body2
+54	Body2
 1	Bold of you to call it that.
 1	Bold. {you} uses one and calls it a base.
 1	Bomber 
@@ -2427,6 +2439,7 @@
 1	Chance each attempt heals him, 0 to 1.
 1	Chance from 0 to 1 that a volley mixes two firing patterns instead
 1	Chance that a natural undead spawn carries Helvar's banner (it empowers undead near it and raises more; 0 turns it off).
+2	Charge
 2	ChargeCooldown
 1	Charger
 1	Charges down a line it marks on the floor.
@@ -2452,6 +2465,7 @@
 3	CinderVariant
 5	Cinematics
 4	Class
+1	Claw Clutch
 1	Claw Rake
 2	Claw Slash
 1	Clean. Mostly. Don't make a habit of it.
@@ -2536,7 +2550,7 @@
 1	Could not read model 
 1	Could not set the phase: 
 1	Could not spawn it.
-5	Could not spawn the 
+6	Could not spawn the 
 1	Could not spawn the Infinity Golem.
 1	Could not spawn the Mech Monstrosity.
 1	Couldn't find any 
@@ -2897,6 +2911,7 @@
 1	Elite Boss
 1	Ember
 1	Ember Rupture
+1	Ember Sneeze
 1	Empty collider 
 1	Empty mesh
 1	Empty, as far as I can feel. Peaceful.
@@ -3045,12 +3060,13 @@
 1	Fine. You could say sorry, you know.
 1	Finish what is left
 1	Fire
-3	Fire Breath
+4	Fire Breath
 1	Fire falls across the room; watch the rings.
 1	Fire! Out of it. I've put a ward on you.
 1	FireFall2
 1	FireFallMega2
-1	Fireball
+3	Fire_ball
+2	Fireball
 1	Fireball Spit
 1	Fireball incoming! Hit it back or hide!
 1	Fireball speed in blocks per tick. 2.5 is 50 blocks per second.
@@ -3639,7 +3655,10 @@
 1	Head Slam
 2	HeadIceBroken
 3	HeadUUID
+2	Head_Main
 2	Headbutt
+1	Headbutt L
+2	Headbutt R
 1	Heads up. I've marked it.
 2	HealF
 1	Healing
@@ -3763,6 +3782,7 @@
 1	Highlighting is back on. Ordinary mobs near you only; never bosses.
 1	Hind Kick L
 1	Hind Kick R
+1	Hip Check
 2	Hip Check L
 2	Hip Check R
 1	His army is 
@@ -4224,7 +4244,8 @@
 1	JUNK: click to keep picking it up
 1	Jaden's Nether Expansion is not installed.
 1	Jailer
-18	Jaw
+19	Jaw
+2	Jaw Grab
 1	Joly
 1	Jump. I've got you.
 1	Jungle. Loud for a place so full of leaves.
@@ -4332,6 +4353,8 @@
 2	LeftUpperIceBroken
 1	LeftWing
 1	LeftWingEdge
+1	LegLeft
+1	LegRight
 1	Legs
 11	Leivekilth
 1	Less Healing
@@ -4709,7 +4732,7 @@
 1	Nearly through. Remember: the body is still asleep in the Maze.
 1	Nearly. Finish it before it re-forms around you.
 1	Nearly. Then there's what it was locking.
-25	Neck
+26	Neck
 25	Neck2
 27	Neck3
 1	Needs 
@@ -4873,6 +4896,8 @@
 1	Nope. And not even a little sorry.
 1	Nope. Not today. Cleared.
 1	Normal. I warn you, drop by now and then, and don't overstay.
+1	Nose Blast
+1	Nose_Main
 1	Not a single %s near you. Enjoy it.
 1	Not a single death. You must be good, or careful, or both.
 1	Not a single one. No 
@@ -5425,6 +5450,7 @@
 1	Rings and tears thrown off by his charge.
 1	Rise and shine. I'm already shining.
 2	RitualTotalTicks
+3	Roar
 1	Roar clip does not reach frame 66
 3	RoarAt
 3	RoarCooldown
@@ -5534,7 +5560,7 @@
 1	Scared? Only of him. And creepers. And being written down.
 2	Scene
 1	Scorched
-1	Scorching Roar
+2	Scorching Roar
 1	Score
 1	Scylla
 2	Scylla at 
@@ -5648,6 +5674,7 @@
 2	Sloppy Cleanup Attack (Right)
 5	Slot
 1	Slot:
+1	Smoke Spit
 1	Snap. Have a spare? Please say you have a spare.
 1	Sneak + Right-Click: Face mob to summon Fire Pillar
 1	Sneak to link the Fire or extinguish the flame
@@ -5778,7 +5805,7 @@
 1	Still thinking about what you said.
 2	StoleWeather
 1	Stomach's rumbling. 
-4	Stomp
+5	Stomp
 1	Stone cold. He hasn't heard of you. Embarrassing, honestly.
 1	Stop what? I'm idle. Enjoy it.
 1	Stopped the Abyssal Corrupter and exited manual test mode.
@@ -5863,21 +5890,30 @@
 1	Tail Lash
 4	Tail Slam
 1	Tail Spike Fan
-2	Tail Sweep
+2	Tail Spin
+2	Tail Spin II
+3	Tail Sweep
+1	Tail Swing
+2	Tail Swipe L
+1	Tail Swipe R
 2	Tail Thrash
 1	Tail Whip
 2	Tail Whip L
 2	Tail Whip R
 1	Tail Whirl
-23	Tail2
+1	Tail1
+24	Tail2
 24	Tail3
 2	Tail4
 6	TailCut
+1	Tail_2
+1	Tail_3
 1	Take reward\\n
 1	Take the banners first, and fight off its ground.
 1	Takes 
 1	Talk to the wall. It has better manners.
 2	Talking to me
+2	Talon Dive
 1	Target dimensions/attachments
 1	Target entity is not an Abyssal Corrupter.
 1	Target range min cannot equal max
@@ -5995,7 +6031,7 @@
 1	That's you. Wearing your stuff. Rude.
 1	That's... fair.
 1	That's... not what I heard.
-8	The 
+9	The 
 1	The Abyss is open. The reef's Coral Golems are free.
 1	The Aether has a king.
 1	The Aether has queens and sliders and other old things that guard it.
@@ -6499,7 +6535,7 @@
 1	VII
 1	VIII
 1	VITALITY ......... 
-16	Variant
+19	Variant
 1	Veiled 
 1	Veiled for a minute.
 1	Venom Lob
@@ -7415,6 +7451,7 @@
 1	[hunt] rift-step {} -> {} ({} blocks off)
 1	[hunt] {} sent for {} at {} ({} blocks)
 1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
+1	[kotm] skewdan 
 1	[lab] shot {}
 1	[mech] {} (target {} blocks)
 1	[melkor clock] discarded: boss {}
@@ -8052,6 +8089,7 @@
 6	air_topple_start
 3	air_wing_break_left
 3	air_wing_break_right
+1	airborne
 3	airflow
 1	aisle
 2	aj.lothran_boss_test_1.disable_command_keyframes
@@ -8060,6 +8098,7 @@
 1	aj.slb_te.disable_command_keyframes
 1	aj_rigs/cinder/
 1	alarm
+1	albino
 1	albino_anjanath
 1	albino_anjanath_no_nostril
 1	albino_barroth
@@ -8244,7 +8283,7 @@
 1	anglopine_maw
 2	anglopine_quill
 1	anglopine_roar
-1	angry
+2	angry
 1	anguirus
 1	anguirus_fish
 2	anim
@@ -8343,7 +8382,7 @@
 1	animation_timer
 3	animationprocedure
 7	animations
-20	animations/
+21	animations/
 1	animations/abyssal/abyssal_corrupter.animation.json
 2	animations/antarchy/
 2	animations/antarchy/basilisk.animation.json
@@ -8373,6 +8412,7 @@
 1	animations/azazel_human_cine.json
 1	animations/devourer/devourer_head.animation.json
 1	animations/devourer/devourer_segment.animation.json
+1	animations/dino/torvosaurus.animation.json
 4	animations/draugr.animation.json
 1	animations/draugr_overlord.animation.json
 1	animations/dwarven_centurion.animation.json
@@ -8413,6 +8453,8 @@
 1	animations/mechmonstrosity/rocket.animation.json
 1	animations/melkor.animation.json
 1	animations/melkor_clock.animation.json
+1	animations/mhef/anjanath.animation.json
+1	animations/mhef/rathalos.animation.json
 1	animations/night_lord.animation.json
 1	animations/paimon.animation.json
 1	animations/saintsdragons/latcher.animation.json
@@ -8430,7 +8472,7 @@
 5	animations/venom_entity.animation.json
 1	animations/weapon/empty.animation.json
 1	anims
-6	anjanath
+9	anjanath
 1	anjanath.animation.json
 1	anjanath.geo.json
 1	anjanath_no_nostril
@@ -8600,6 +8642,7 @@
 1	arena_pillar_break
 1	arent
 1	arkane_domains:curse_of_the_pharaoh
+1	arm
 1	arm or
 2	arm1
 1	arm2
@@ -8616,8 +8659,8 @@
 2	arm_test
 1	armer
 32	arml
-2	armleft
-16	armor
+3	armleft
+17	armor
 1	armor armour netherite
 10	armor.
 1	armor.<set>.<primary|ultimate|third|fourth>, weapon.<item>.<form>.<move>. /groid moves reload applies changes.
@@ -8700,13 +8743,15 @@
 1	armor_spare
 3	armor_test
 1	armor_variant
+1	armorhead
 2	armormoves
+1	armorneck
 2	armorpowers
 3	armory
 3	armour
 1	armoury_key
 31	armr
-2	armright
+3	armright
 24	arms
 4	army
 1	armyHardness
@@ -8792,7 +8837,12 @@
 1	attack 2
 1	attack 3
 1	attack. 0 disables knockback.
+2	attack.bite
+1	attack.bite,misc.grab_mouth,misc.grab_arms,attack.tail_swing,attack.feet_stomp,move.charge,attack.spit_smoke
+1	attack.feet_stomp
 1	attack.frag
+2	attack.spit_smoke
+1	attack.tail_swing
 1	attack.vert
 18	attack1
 53	attack2
@@ -9599,7 +9649,7 @@
 1	birch_sapling
 4	bit
 2	bitch
-59	bite
+60	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -9613,10 +9663,11 @@
 2	bite_grab_fail
 2	bite_grab_fail2
 2	bite_grab_start
-4	bite_left
+6	bite_left
+1	bite_left,bite_right,tailspin_first,Fire_ball,charge_running,flying_blaze_around,fly_backwards,fly_stomp
 1	bite_middle
 3	bite_move
-4	bite_right
+6	bite_right
 5	bite_windup
 1	bites
 1	bites with his left head
@@ -9733,14 +9784,14 @@
 1	blow
 2	blows
 2	blud
-5	blue
+6	blue
 1	blue_lightning
 1	blue_orchid
 1	bluestone_components
 1	bluestone_connectable
 1	blush_moss_replaceable
 23	bod
-241	body
+248	body
 1	body.
 6	body2
 1	bodyDetailDistanceScale
@@ -9947,7 +9998,7 @@
 2	brosky
 2	brotha
 2	brother
-1	brown
+2	brown
 1	brown_ant_activation_items
 1	brown_ant_breeding_foods
 1	brown_mushroom
@@ -10307,12 +10358,13 @@
 1	channeling
 1	chaos
 4	chaos_spawner
-36	charge
+37	charge
 1	charge surge multiplier is applied.
 1	chargeEffectsEnabled
 2	chargeHit
 3	chargeLeft
 6	charge_end
+3	charge_running
 7	charge_start
 1	chargebiped
 1	charged
@@ -10358,7 +10410,7 @@
 1	ches
 1	chesed
 2	chess
-40	chest
+41	chest
 2	chest_beat
 1	chest_r1
 3	chestplate
@@ -11037,7 +11089,7 @@
 63	cutscene_timer
 1	cuz
 1	cya
-6	cyan
+7	cyan
 1	cyan, green, red, yellow, orange, black, white or purple
 1	d
 1	d27a6b94-1e03-48c5-b9d8-6a4f0e3c1a77
@@ -11115,6 +11167,7 @@
 1	dark_sword_attack_01
 1	dark_sword_attack_02
 3	dark_sword_attack_03
+1	darkblue
 1	darkprism
 1	darwin
 5	dash
@@ -11176,7 +11229,7 @@
 1	dead_wood_stairs
 1	deal
 1	dear
-101	death
+107	death
 1	death count
 1	death.sub
 4	death/leaf_0_effects_0
@@ -11367,7 +11420,7 @@
 1	didn
 3	didnt
 1	didnt mean it
-12	die
+14	die
 1	died
 1	died dead dying death
 1	dies
@@ -11390,6 +11443,10 @@
 1	dimensional_tear_creature_leaves
 1	dimensional_tear_open
 1	dimensional_tear_rare_spawns
+1	dino.
+1	dino/entities/torvosaurus_
+1	dino/torvosaurus
+1	dino_torvosaurus
 1	diorite
 1	dipshit
 1	dir_alone
@@ -11440,6 +11497,7 @@
 2	distortion_orb
 18	dive
 4	dive_bomb
+1	dive_rake
 1	dk
 3	dm
 4	dmg
@@ -11981,6 +12039,8 @@
 1	either
 1	elaborate
 1	elastic
+1	elbowleft
+1	elbowright
 1	elder_guardian
 3	electric_spark
 2	element
@@ -12031,7 +12091,7 @@
 1	emperor_scorpion_hurt
 1	emperor_scorpion_roar
 1	emperor_scorpion_sting
-236	empty
+247	empty
 17	empty_hand
 1	en
 1	enabel
@@ -12124,6 +12184,7 @@
 1	enraged_front_bite_fail
 1	enraged_front_bite_success
 3	enraged_head_swipe
+2	enraged_roar
 3	enraged_rush_base
 3	enraged_rush_end
 3	enraged_rush_rerush
@@ -12330,6 +12391,7 @@
 1	erupt>hold
 1	erupt>~vent
 7	eruption
+1	erythrism
 1	es
 1	escalation, so the tiers below still advance.
 2	escort
@@ -12720,6 +12782,8 @@
 1	feeling
 7	feelings
 3	feet
+2	feetleft
+2	feetright
 6	feint
 3	fell
 1	fell or left
@@ -12806,7 +12870,7 @@
 93	finger_6
 1	finisher
 1	finisherWeapon
-21	fire
+24	fire
 1	fire king
 1	fireToNextGapTicks
 1	fire_aspect
@@ -12830,7 +12894,7 @@
 21	fire_sword
 7	fire_sword_mirrored
 3	fire_wave
-11	fireball
+12	fireball
 1	fireballDamage
 1	fireballHealthThreshold
 1	fireballIntervalTicks
@@ -12881,6 +12945,7 @@
 1	flame_glob_particle
 4	flame_wave
 1	flamed_upgrade_smithing_template
+1	flap(fly_overlay)
 3	flapping
 2	flare
 1	flarevein
@@ -12911,12 +12976,19 @@
 2	flyIntoWall
 1	fly_P2
 1	fly_attack
+2	fly_backwards
 3	fly_bite
+1	fly_idle
 3	fly_land
 3	fly_start
+2	fly_stomp
 1	flyattack
-4	flying
+5	flying
 1	flying-buzz-saw
+1	flying2
+1	flying3
+1	flying_attack
+2	flying_blaze_around
 1	flying_charge_controller
 1	flying_saw
 1	flying_squirrel_nuts
@@ -13153,14 +13225,14 @@
 5	g
 1	g2g
 2	g_
-1	g_alert
+2	g_alert
 1	g_back
 1	g_bite_low
 1	g_claw_l
 1	g_claw_r
 1	g_done
 2	g_fist
-1	g_flinch
+2	g_flinch
 1	g_god
 5	g_harvest
 1	g_headbutt
@@ -13292,7 +13364,7 @@
 1	genius
 1	genuine multi-hit weapons with it.
 1	geo
-21	geo/
+22	geo/
 1	geo/abyssal/abyssal_corrupter.geo.json
 2	geo/antarchy/
 2	geo/antarchy/basilisk.geo.json
@@ -13321,6 +13393,7 @@
 1	geo/devourer/devourer_head.geo.json
 1	geo/devourer/devourer_segment.geo.json
 1	geo/devourer/devourer_tail.geo.json
+1	geo/dino/torvosaurus.geo.json
 1	geo/draugr.geo.json
 1	geo/draugr_archer.geo.json
 1	geo/draugr_overlord.geo.json
@@ -13367,6 +13440,8 @@
 1	geo/mechmonstrosity/rocket.geo.json
 1	geo/melkor.geo.json
 1	geo/melkor_clock.geo.json
+1	geo/mhef/anjanath.geo.json
+1	geo/mhef/rathalos.geo.json
 1	geo/night_lord.geo.json
 1	geo/paimon.geo.json
 1	geo/saintsdragons/latcher.geo.json
@@ -13560,7 +13635,7 @@
 1	going to die
 5	gold
 1	gold_barroth
-3	golden
+4	golden
 3	golden apple
 3	golden_apple
 1	golden_axe
@@ -13569,6 +13644,7 @@
 1	golden_pickaxe
 1	golden_shovel
 1	golden_sword
+1	goldenblack
 2	golem
 2	golems2
 4	gone
@@ -13674,7 +13750,7 @@
 1	greek_fire_soot
 1	greek_fire_torch
 1	greek_fire_wall_torch
-3	green
+4	green
 2	greeting
 1	greetings
 1	grey
@@ -14010,7 +14086,7 @@
 1	groid_wisp_owned
 1	groid_world_apex
 1	groid_wrath
-6	groidcine.autoshot
+7	groidcine.autoshot
 1	groidcine.autoshotgui
 5	groidcine.debug
 1	groidcine.delvesteps
@@ -14028,7 +14104,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-486	groidcinematics
+494	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -14077,6 +14153,7 @@
 1	groidcinematics:cosmic_flame
 2	groidcinematics:deepslate_sentinel
 1	groidcinematics:devourer_head
+2	groidcinematics:dino_torvosaurus
 3	groidcinematics:dirge_drummer
 1	groidcinematics:distortion_orb
 1	groidcinematics:gem_copy
@@ -14169,6 +14246,8 @@
 3	groidcinematics:mech_monstrosity
 18	groidcinematics:mech_walk
 1	groidcinematics:melkor
+2	groidcinematics:mhef_anjanath
+2	groidcinematics:mhef_rathalos
 1	groidcinematics:mirror_chariot
 5	groidcinematics:mutant_soul_knight
 3	groidcinematics:mutant_soul_skeleton
@@ -14573,7 +14652,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-816	head
+830	head
 1	head_
 30	head_anchor
 33	head_break
@@ -14595,6 +14674,8 @@
 2	head_stomp
 2	head_stomp2
 3	head_swipe
+2	headbutt_left
+2	headbutt_right
 1	heading out
 2	heads
 1	headspin
@@ -14832,13 +14913,15 @@
 3	hint
 1	hints
 158	hip
+1	hip_check
 1	hip_r1
 1	hip_r2
-9	hips
+11	hips
 2	his
 1	his attacks or their damage.
 1	his maximum.
 1	his maximum. Calamity uses 0.75.
+1	hiss
 4	history
 1	hit
 1	hit 
@@ -15102,7 +15185,7 @@
 2	hurlArchaicsIntended
 2	hurry
 1	hurry up
-16	hurt
+19	hurt
 1	hurt dying low health
 1	hurt(Ljava/util/List;)V
 1	hurt(Lnet/minecraft/world/entity/boss/EnderDragonPart;Lnet/minecraft/world/damagesource/DamageSource;F)Z
@@ -15239,11 +15322,12 @@
 1	identify this item
 3	idiot
 1	idk
-152	idle
+167	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
 1	idle_P2
+1	idle_aggro
 2	idle_combat
 3	idle_end_jump
 4	idle_end_tp_away
@@ -15251,6 +15335,7 @@
 5	idle_end_tp_away/leaf_37_effects_0
 7	idle_loop
 2	idle_loop/leaf_90_effects_0
+1	idle_normal
 1	idle_to_knocked_down
 14	idle_to_running
 7	idle_tp_in
@@ -15594,7 +15679,7 @@
 2	jackass
 4	jade_barroth
 1	jade_barroth_snowball
-357	jaw
+359	jaw
 1	jelly
 1	jest
 1	jet
@@ -15615,7 +15700,7 @@
 3	juggle
 7	jump
 132	jump_animation
-5	jump_attack
+7	jump_attack
 2	jump_attack_2
 4	jump_attack_to_running
 51	jump_back
@@ -15942,6 +16027,8 @@
 3	kk
 11	kneel
 1	kneel_broken
+3	kneeleft
+3	kneeright
 2	knifeDanceActive
 2	knifeDanceTimer
 7	knight
@@ -15973,7 +16060,7 @@
 1	knockdown_to_idle_1
 1	knocked_down
 1	knocked_down_idle
-1	knockout
+3	knockout
 7	know
 1	know 
 1	know any secrets
@@ -16088,6 +16175,7 @@
 1	landed
 1	landing
 2	lands
+1	lands after 
 2	lanes
 1	language
 15	lantern
@@ -16185,7 +16273,7 @@
 1	leftPauldron
 1	leftUpperArm
 8	left_antenna
-443	left_arm
+445	left_arm
 67	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
@@ -16193,7 +16281,9 @@
 115	left_arm_tip
 109	left_armtip_membrane1
 37	left_armtip_membrane2
+1	left_back_kick
 2	left_big_guantlet
+2	left_bite
 2	left_blade
 3	left_breath
 118	left_claw
@@ -16230,7 +16320,7 @@
 8	left_item
 1	left_jaw
 345	left_knee
-417	left_leg
+421	left_leg
 15	left_leg2
 12	left_leg3
 2	left_lib1
@@ -16254,6 +16344,7 @@
 96	left_tail_2
 96	left_tail_3
 95	left_tail_4
+1	left_tail_swipe
 5	left_thumb
 2	left_toe
 5	left_toe1
@@ -16275,7 +16366,7 @@
 5	left_upper_ice2
 2	left_uppercut
 2	left_uppercut_end
-190	left_wing
+191	left_wing
 193	left_wing1
 114	left_wing2
 2	left_wing3
@@ -16292,17 +16383,22 @@
 115	left_wing_part4
 9	left_wing_stagger
 1	left_wrist
-10	leftarm
-1	leftarm2
+11	leftarm
+2	leftarm2
+1	lefteibow
 1	leftfin
 9	leftfoot
 6	lefthand
-12	leftleg
+13	leftleg
+1	leftleg2
 1	leftshoulder
 2	leftwing
 1	leftwing2
 1	leftwingblade1
 1	leftwingblade2
+1	leftwingfinger
+1	leftwingmembrane1
+1	leftwingmembrane3
 1	leg
 3	leg_stomp
 3	legacy
@@ -16351,9 +16447,9 @@
 5	legion
 28	legionary
 16	legl
-21	legleft
+23	legleft
 16	legr
-20	legright
+22	legright
 7	legs
 4	leivekilth
 2	leivekilth_belly_flop
@@ -16400,6 +16496,7 @@
 1	lets out his alpha roar
 1	lets out his laughing roar
 1	letter
+1	leucistic
 1	lever after effectQuality.
 12	leviathan
 1	leviathan_death
@@ -16540,6 +16637,7 @@
 8	lit
 2	literally
 2	little
+1	living
 2	lmao
 1	lmfao
 1	lo
@@ -17211,6 +17309,7 @@
 2	medic
 5	medium
 1	medkit
+1	melanistic
 1	melanistic_anjanath
 1	melanistic_anjanath_no_nostril
 1	melanistic_barroth
@@ -17262,6 +17361,14 @@
 1	metal_hit
 1	metal_hit_sound
 2	meteors
+2	mh
+3	mhall
+1	mhef/anjanath
+1	mhef/entities/anjanath
+1	mhef/entities/rathalos
+1	mhef/rathalos
+1	mhef_anjanath
+1	mhef_rathalos
 3	mhm
 2	mid
 3	middle1
@@ -17540,6 +17647,7 @@
 1	miningLevel
 1	miningSpeed
 5	minion_spawn
+2	miniroar
 1	minoshroom
 2	minotaur
 1	minotaur_aggro
@@ -17585,7 +17693,14 @@
 1	mirror
 2	mirror_chariot
 3	mirrors
+2	misc.angry_roar
 1	misc.archaion.last_of_deepslate.phase_%s_notifier
+1	misc.grab_arms
+2	misc.grab_mouth
+1	misc.grabbing_mouth_shake_around
+1	misc.idle
+1	misc.idle.alt
+2	misc.roar
 1	miss me
 1	miss you
 1	missed you
@@ -17677,10 +17792,13 @@
 7	mouth
 19	move
 6	move 
+1	move.charge
 1	move.forwards
+1	move.run
+1	move.walk
 2	move_forward
 3	movehornattack
-41	movement
+43	movement
 1322	movement_active
 341	movement_mode
 3	moves
@@ -17900,7 +18018,7 @@
 5	nearest
 1	nearly
 1	nearly all
-364	neck
+371	neck
 279	neck1
 102	neck2
 101	neck3
@@ -18219,6 +18337,7 @@
 1	noo
 2	noob
 2	nope
+1	normal
 5	north
 5	north-east
 4	north-west
@@ -18230,6 +18349,7 @@
 2	northwest_to_southeast_quick_slash
 1	northwest_to_southeast_slash
 1	northwest_to_west
+1	nose
 2	nostarion
 1	nostarion_ability
 1	nostarion_e
@@ -18374,6 +18494,7 @@
 4	old_light_swing_rotation_fixed
 4	old_running_to_heavy_swing
 3	old_slam_down
+1	olive
 1	omega_key
 3	omega_lock
 2	omen
@@ -18467,7 +18588,7 @@
 1	opinion
 2	options
 2	or
-3	orange
+4	orange
 1	orange_fire_floor_torch
 1	orange_fire_wall_torch
 1	orange_tulip
@@ -18835,7 +18956,7 @@
 9	ping
 1	ping me in
 1	pinging
-1	pink
+2	pink
 1	pink_petals
 1	pink_tulip
 1	pinned to the edge rather than dropped.
@@ -19043,7 +19164,7 @@
 2	prisoners
 1	pro
 1	proc
-28	procedure
+29	procedure
 2	progress
 1	progression
 1	progression and closer to how Terraria treats boss summons.
@@ -19087,7 +19208,7 @@
 3	purge
 1	purify
 1	purl
-4	purple
+5	purple
 1	purple_lightning
 1	purse
 8	pursuer
@@ -19238,7 +19359,7 @@
 1	rare_material
 1	rarely
 17	rarity
-6	rathalos
+8	rathalos
 1	rathalos.animation.json
 1	rathalos.geo.json
 1	rather
@@ -19328,7 +19449,7 @@
 7	recovery_to_idle
 3	recovery_to_running
 11	recovery_to_walking
-9	red
+10	red
 1	red_ant_activation_items
 1	red_ant_breeding_foods
 1	red_fire_floor_torch
@@ -19576,7 +19697,7 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-449	right_arm
+451	right_arm
 72	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
@@ -19584,7 +19705,10 @@
 117	right_arm_tip
 105	right_armtip_membrane1
 35	right_armtip_membrane2
+1	right_back_kick
 1	right_beam
+2	right_bite
+1	right_bite,left_bite,headbutt_left,headbutt_right,hip_check,left_back_kick,right_back_kick,left_tail_swipe,right_tail_swipe,tail_sweep,jump_attack,fire,sneeze,slime_sneeze,roar
 2	right_blade
 3	right_breath
 121	right_claw
@@ -19623,7 +19747,7 @@
 43	right_item
 1	right_jaw
 345	right_knee
-404	right_leg
+408	right_leg
 15	right_leg1
 19	right_leg2
 15	right_leg3
@@ -19651,6 +19775,7 @@
 96	right_tail_2
 102	right_tail_3
 98	right_tail_4
+1	right_tail_swipe
 5	right_thumb
 2	right_toe
 5	right_toe1
@@ -19672,7 +19797,7 @@
 5	right_upper_ice2
 3	right_uppercut
 2	right_uppercut_end
-190	right_wing
+191	right_wing
 192	right_wing1
 113	right_wing2
 2	right_wing3
@@ -19689,17 +19814,22 @@
 117	right_wing_part4
 9	right_wing_stagger
 3	right_wrist
-10	rightarm
-1	rightarm2
+11	rightarm
+2	rightarm2
+1	righteibow
 1	rightfin
 9	rightfoot
 6	righthand
-12	rightleg
+13	rightleg
+1	rightleg2
 1	rightshoulder
 2	rightwing
 1	rightwing2
 1	rightwingblade1
 1	rightwingblade2
+1	rightwingfinger
+1	rightwingmembrane1
+1	rightwingmembrane3
 10	ring
 1	ring (x power)
 1	ring_%d
@@ -19726,7 +19856,7 @@
 1	rk_lookb_%02d.png
 2	rn
 632	rng_number
-101	roar
+110	roar
 1	roar wave (TremorBoss)
 1	roarCooldown
 4	roar_P2
@@ -19907,7 +20037,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-23	run
+34	run
 1	run along
 2	run charge attack
 1	run_end
@@ -19973,7 +20103,12 @@
 1	sack
 1	sacrifice
 2	sad
+1	saddle
+1	saddle2
+1	saddlehead
 1	safe
+1	sails
+1	sails_hidden
 1	saintsdragons.
 2	salmon
 1	salmon_bubble
@@ -20438,6 +20573,7 @@
 1	skrythetailmodel
 1	sky
 1	skyWheel
+1	sky_breath
 7	sky_lance
 1	skyblasts
 1	skyfall
@@ -20616,6 +20752,7 @@
 2	slider
 1	slider, and scaled by Master volume only. 0 disables boss music.
 6	slim
+2	slime_sneeze
 2	slipstream
 1	slop
 1	slopping_arena_mossifier
@@ -20686,6 +20823,7 @@
 1	sneak
 1	sneak + right-click
 1	sned
+2	sneeze
 1	snet
 4	sniff
 1	sniff_and_dig
@@ -21018,7 +21156,7 @@
 1	spinning_trail_rotation
 1	spirit
 1	spiritcaller
-7	spit
+8	spit
 3	spit_bug
 1	spit_bug_disrespect
 1	spit_bug_hurt
@@ -21315,7 +21453,7 @@
 1	suffocating
 1	sugar_cane
 1	sum
-24	summon
+25	summon
 8	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
@@ -21458,7 +21596,7 @@
 10	swim
 1	swim bite
 3	swim_idle
-1	swiming
+2	swiming
 1	swimming
 5	swing
 1	swing frame 
@@ -21552,17 +21690,19 @@
 1	tag that
 1	tagging
 4	tags
-393	tail
+400	tail
 1	tail0_r1
-389	tail1
+390	tail1
 10	tail1_anchor
 1	tail1_r1
+1	tail1horizontal
 1	tail1rot
-402	tail2
+1	tail1vertical
+404	tail2
 10	tail2_anchor
 1	tail2_r1
 1	tail2rot
-389	tail3
+391	tail3
 10	tail3_anchor
 1	tail3_r1
 1	tail3rot
@@ -21601,12 +21741,14 @@
 6	tail_spike_r
 6	tail_spin
 1	tail_spines
-8	tail_sweep
+10	tail_sweep
 6	tail_sweep_l
 6	tail_sweep_r
-9	tail_tip
+12	tail_tip
 2	tail_whip
 11	tails
+1	tailspin_first
+1	tailspin_first2
 12	tailswipe
 1	tailwhip
 8	take
@@ -21625,6 +21767,7 @@
 1	take out
 1	taken_mult
 4	takeoff
+1	takes off
 1	takes to the sky
 1	taking the goal sends the hunter to the noise (mode 
 2	talk
@@ -21906,7 +22049,7 @@
 5	tetsutheme
 17	text
 2	textures
-4	textures/
+5	textures/
 1	textures/abyssal/entity/abyssal_corrupter.png
 1	textures/abyssal/gui/boss_bar_background.png
 1	textures/abyssal/gui/boss_bar_core.png
@@ -22697,6 +22840,14 @@
 1	torso_r7
 1	torso_r8
 1	torso_r9
+2	torvo_angryroar
+2	torvo_bite1
+1	torvo_death1
+1	torvo_hurt1
+1	torvo_hurt2
+1	torvo_idle1
+1	torvo_roar
+2	torvosaurus
 9	toss
 1	toss me
 1	tosss
@@ -23166,6 +23317,9 @@
 1	um_circle_hit
 1	um_dragon_flame
 1	um_dragonblight
+1	um_entity.anjanath.
+1	um_entity.rathalos.
+1	um_entity.rathalos.idle
 1	um_fireblight
 1	um_iceblight
 1	um_mud_particle
@@ -23190,7 +23344,7 @@
 34	unchecked
 4	uncommon
 1	uncommon_material
-46	undefined
+47	undefined
 1	under a minute
 1	underside
 1	underside_ceiling_short_gap
@@ -23468,15 +23622,17 @@
 3	wake_up
 1	wakes
 1	wakes up
-51	walk
+62	walk
 1	walk1
-2	walk2
+3	walk2
 1	walk_P2
+1	walk_aggro
 3	walk_bite
 1	walk_bite_end
 3	walk_new
+1	walk_normal
 3	walk_up
-37	walking
+39	walking
 1	walking/leaf_0_effects_0
 3	walking2
 1	walking2/leaf_0_effects_0
@@ -23901,7 +24057,7 @@
 1	winged.animation.spawn
 2	winged_attack
 1	winged_attack2
-1	wings
+2	wings
 1	winning_raid_1
 4	wins
 4	wip
@@ -24384,7 +24540,7 @@
 1	yeah sure
 1	yeh
 1	yell
-3	yellow
+4	yellow
 1	yellow_lightning_marker
 2	yep
 10	yes

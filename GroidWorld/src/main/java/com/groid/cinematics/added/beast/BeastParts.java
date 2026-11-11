@@ -60,6 +60,8 @@ public final class BeastParts {
 
     public static final int FLINCH = 30, RAGE = 600;
     private static final Map<Class<?>, Layout> LAYOUTS = new IdentityHashMap<>();
+    /** A beast's own flinch clip where its model has one (else the generated g_flinch). */
+    private static final Map<Class<?>, String> FLINCH_CLIP = new IdentityHashMap<>();
     private static final Map<Class<?>, Field> ANIM_FIELD = new java.util.concurrent.ConcurrentHashMap<>();   // both sides, both threads
 
     private static Spec p(String name, Zone zone, float breakAt, String... bones) {
@@ -157,6 +159,25 @@ public final class BeastParts {
                 p("left_wing", N, 0.08F, "left_wing", "left_wing2", "left_membrane", "left_membrane2"),
                 p("right_leg", N, 0, "right_leg", "right_leg2"), p("left_leg", N, 0, "left_leg", "left_leg2"),
                 p("tail", N, 0, "tail"), p("tail_tip", W, 0.06F, "tail2", "tail3"));
+        // MHEF (CC0) and Dinosauria (added/mhef)
+        put(com.groid.cinematics.added.mhef.MhefAnjanath.class, "geo/mhef/anjanath.geo.json", "animations/mhef/anjanath.animation.json", 1.0F,
+                p("head", W, 0.10F, "Head_Main", "head", "nose", "Nose_Main", "Jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "Body2"), p("hips", N, 0, "body"),
+                p("right_arm", N, 0, "Arm_right", "rightarm2"), p("left_arm", N, 0, "Arm_left", "leftarm2"),
+                p("right_leg", N, 0, "LegRight", "rightleg", "kneeright", "rightleg2"), p("left_leg", N, 0, "LegLeft", "leftleg", "kneeleft", "leftleg2"),
+                p("tail", N, 0, "Tail1", "tail", "Tail_2", "Tail2"), p("tail_tip", W, 0.06F, "Tail_3", "tail3"));
+        put(com.groid.cinematics.added.mhef.MhefRathalos.class, "geo/mhef/rathalos.geo.json", "animations/mhef/rathalos.animation.json", 0.85F,
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "Neck"), p("body", N, 0, "body"),
+                p("right_wing", N, 0.08F, "rightarm", "righteibow", "rightwingfinger", "rightwingmembrane1", "rightwingmembrane3"),
+                p("left_wing", N, 0.08F, "leftarm", "lefteibow", "leftwingfinger", "leftwingmembrane1", "leftwingmembrane3"),
+                p("right_leg", N, 0, "legright", "kneeright", "feetright"), p("left_leg", N, 0, "legleft", "kneeleft", "feetleft"),
+                p("tail", N, 0, "tail1vertical", "tail1horizontal"), p("tail_tip", W, 0.06F, "tail2", "tail3"));
+        put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, "geo/dino/torvosaurus.geo.json", "animations/dino/torvosaurus.animation.json", 1.1F,
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body"),
+                p("right_arm", N, 0, "armright", "elbowright"), p("left_arm", N, 0, "armleft", "elbowleft"),
+                p("right_leg", N, 0, "legright", "kneeright", "feetright"), p("left_leg", N, 0, "legleft", "kneeleft", "feetleft"),
+                p("tail", N, 0, "tail1"), p("tail_tip", W, 0.06F, "tail2"));
+        FLINCH_CLIP.put(com.groid.cinematics.added.mhef.MhefAnjanath.class, "knockout");   // their own stagger, hand-made, over the generated one
+        FLINCH_CLIP.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, "knockout");
         Spec[] zinogre = {p("head", W, 0.10F, "head", "upperjaw", "lowerjaw", "ear", "ear2"), p("neck", N, 0, "neck"),
                 p("back", A, 0.10F, "bone"), p("hips", N, 0, "body2"),   // "body" is an empty pivot: the back's cubes hang off "bone"
                 p("front_right_leg", W, 0, "front_right_leg", "front_right_leg2", "front_right_foot"),
@@ -372,6 +393,7 @@ public final class BeastParts {
         this.mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, FLINCH, 12, false, false));
         this.mob.getPersistentData().putInt("BeastRage", RAGE);
         String flinch = this.layout.geo().startsWith("geo/um/") ? "animation." + this.layout.geo().replaceAll(".*/|\\.geo\\.json", "") + ".g_flinch" : "g_flinch";
+        flinch = FLINCH_CLIP.getOrDefault(this.mob.getClass(), flinch);
         if (this.rig.has(flinch) && !BeastKit.active(this.mob)) BeastKit.play(this.mob, flinch);   // GROID 0.199: and it shows it (tools/gen_beast_anims.py)
     }
 

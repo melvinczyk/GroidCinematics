@@ -180,6 +180,11 @@ public class TitanoserpantEntity extends KotmBeast {
     }
 
     @Override
+    public String ownLoop() {
+        return isInWaterOrBubble() ? "swiming" : null;
+    }
+
+    @Override
     protected String loopAnim(boolean moving) {
         return isInWaterOrBubble() ? "swiming" : moving ? "walk" : "idle";
     }

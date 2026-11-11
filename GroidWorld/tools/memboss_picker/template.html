@@ -1,0 +1,153 @@
+<title>Memory Boss Picker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky filter bar over a grid of model cards; click a card for a live turntable. */
+:root{--bg:#f3f4f7;--panel:#ffffff;--ink:#1c1f2b;--dim:#646a7d;--line:#d9dce6;--stage:#e4e7ef;--accent:#4b5bd6;
+--boss:#c2410c;--enemy:#0f766e;--no:#6b7280;--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--panel:#1b1e28;--ink:#e8eaf2;--dim:#9aa0b4;--line:#2d3140;--stage:#262a37;--accent:#8e9bff;--boss:#fb923c;--enemy:#2dd4bf;--no:#8b91a3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141b;--panel:#1b1e28;--ink:#e8eaf2;--dim:#9aa0b4;--line:#2d3140;--stage:#262a37;--accent:#8e9bff;--boss:#fb923c;--enemy:#2dd4bf;--no:#8b91a3;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;margin:0;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font:700 26px/1.1 var(--display);margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--dim);max-width:70ch;margin:0 0 16px;line-height:1.5}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+select,input[type=search],button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=search]{flex:1 1 160px;min-width:0}
+.tally{margin-left:auto;display:flex;gap:12px;font-variant-numeric:tabular-nums;color:var(--dim)}
+.tally b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card[data-s=boss]{border-color:var(--boss)}.card[data-s=enemy]{border-color:var(--enemy)}.card[data-s=no]{opacity:.55}
+.thumb{aspect-ratio:1;background:var(--stage);display:grid;place-items:center;cursor:pointer;position:relative;border:0;border-radius:0;padding:0;width:100%}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb .tag{position:absolute;left:8px;top:8px;font-size:11px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--dim)}
+.info{padding:10px 12px 8px;min-width:0}
+.name{font:700 15px/1.2 var(--display);overflow-wrap:anywhere}
+.mod{color:var(--dim);font-size:12px;margin-top:2px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px 12px;margin-top:auto}
+.pick button{padding:6px 0;font-weight:600;font-size:13px}
+.pick button[aria-pressed=true]{color:#fff;border-color:transparent}
+.pick [data-s=boss][aria-pressed=true]{background:var(--boss)}.pick [data-s=enemy][aria-pressed=true]{background:var(--enemy)}.pick [data-s=no][aria-pressed=true]{background:var(--no)}
+.modal{position:fixed;inset:0;background:rgba(10,12,18,.72);display:none;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) 16px 16px}
+.modal.open{display:grid;place-items:center}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:min(760px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column}
+.stage{aspect-ratio:4/3;background:var(--stage);touch-action:none}
+.stage canvas{width:100%;height:100%;display:block}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px}
+.mrow .pick{padding:0;margin:0;flex:1 1 220px}
+.hint{color:var(--dim);font-size:12px;padding:0 14px 12px}
+.out{display:none;margin-top:16px}.out.open{display:block}
+textarea{width:100%;height:220px;font:12px/1.5 ui-monospace,Consolas,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px}
+.empty{color:var(--dim);padding:40px 0;text-align:center}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.tally{margin-left:0;width:100%}}
+</style>
+
+<div class="wrap">
+  <h1>Memory Boss Picker</h1>
+  <p class="sub">__COUNT__ mobs from Thunder Relics, Call From The Depth, Bosses Unleashed, Corundum Guardian, More Bosses, Legendary Bosses and Ember and Icicle. Pick each as a boss, an enemy, or no. Click a model to turn it around. Models show in their rest pose; textures marked "guess" can be flipped in the viewer.</p>
+  <div class="bar">
+    <select id="fmod" aria-label="Mod"></select>
+    <select id="fst" aria-label="Pick"><option value="">Every pick</option><option value="none">Undecided</option><option value="boss">Boss</option><option value="enemy">Enemy</option><option value="no">No</option></select>
+    <input id="q" type="search" placeholder="Search by name" aria-label="Search by name">
+    <button id="exp" type="button">Copy my picks</button>
+    <div class="tally"><span>Boss <b id="nb">0</b></span><span>Enemy <b id="ne">0</b></span><span>No <b id="nn">0</b></span><span>Left <b id="nu">0</b></span></div>
+  </div>
+  <div id="grid" class="grid"></div>
+  <div id="out" class="out"><p class="sub">Copy this and paste it back into the chat.</p><textarea id="ta" readonly></textarea></div>
+</div>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mname">
+  <div class="sheet">
+    <div class="stage" id="stage"></div>
+    <div class="mrow"><div style="flex:1 1 200px;min-width:0"><div class="name" id="mname"></div><div class="mod" id="mmod"></div></div>
+      <button id="skin" type="button">Next texture</button><button id="close" type="button">Close</button></div>
+    <div class="mrow" style="padding-top:0"><div class="pick" id="mpick"></div></div>
+    <div class="hint" id="tinfo"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const DATA=__DATA__;
+const $=s=>document.querySelector(s),DEG=Math.PI/180,ROT=[-1,-1,1];
+let picks={};try{picks=JSON.parse(localStorage.getItem('memboss_picks')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('memboss_picks',JSON.stringify(picks))}catch(e){}};
+const skinOf={};const thumbs={};
+
+function faceUV(c){const [sx,sy,sz]=c.size,f={};const U=c.uv;
+ if(Array.isArray(U)){const [u,v]=U;f.east=[u,v+sz,sz,sy];f.north=[u+sz,v+sz,sx,sy];f.west=[u+sz+sx,v+sz,sz,sy];f.south=[u+sz+sx+sz,v+sz,sx,sy];f.up=[u+sz,v,sx,sz];f.down=[u+sz+sx,v,sx,sz];
+  if(c.mirror){[f.east,f.west]=[f.west,f.east];for(const k in f)f[k]=[f[k][0]+f[k][2],f[k][1],-f[k][2],f[k][3]]}}
+ else if(U){for(const k of ['north','south','east','west','up','down']){const o=U[k];if(o&&o.uv){const s=o.uv_size||[0,0];f[k]=[o.uv[0],o.uv[1],s[0],s[1]]}}}
+ return f}
+function boxMesh(c,tw,th,mat){const inf=c.inflate||0,[ox,oy,oz]=c.origin,[sx,sy,sz]=c.size;
+ const x0=(ox-inf)/16,y0=(oy-inf)/16,z0=(oz-inf)/16,x1=(ox+sx+inf)/16,y1=(oy+sy+inf)/16,z1=(oz+sz+inf)/16;
+ const F={north:[[x1,y1,z0],[x0,y1,z0],[x1,y0,z0],[x0,y0,z0]],south:[[x0,y1,z1],[x1,y1,z1],[x0,y0,z1],[x1,y0,z1]],east:[[x1,y1,z1],[x1,y1,z0],[x1,y0,z1],[x1,y0,z0]],west:[[x0,y1,z0],[x0,y1,z1],[x0,y0,z0],[x0,y0,z1]],up:[[x0,y1,z0],[x1,y1,z0],[x0,y1,z1],[x1,y1,z1]],down:[[x0,y0,z1],[x1,y0,z1],[x0,y0,z0],[x1,y0,z0]]};
+ const uv=faceUV(c),pos=[],uvs=[],idx=[];
+ for(const k in F){const r=uv[k];if(!r)continue;const [u,v,w,h]=r,b=pos.length/3;for(const p of F[k])pos.push(...p);
+  const U0=u/tw,U1=(u+w)/tw,V0=1-v/th,V1=1-(v+h)/th;uvs.push(U0,V0,U1,V0,U0,V1,U1,V1);idx.push(b,b+2,b+1,b+1,b+2,b+3)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(idx);g.computeVertexNormals();return new THREE.Mesh(g,mat)}
+function buildModel(json,mat){let geo,tw=64,th=64;
+ if(json['minecraft:geometry']){geo=json['minecraft:geometry'][0];const d=geo.description||{};tw=d.texture_width||64;th=d.texture_height||64}
+ else{const k=Object.keys(json).find(k=>k.startsWith('geometry.'));geo=json[k];tw=geo.texturewidth||64;th=geo.textureheight||64}
+ const bones=geo.bones||[],root=new THREE.Group(),by={},piv={};
+ for(const b of bones){by[b.name]=new THREE.Group();piv[b.name]=(b.pivot||[0,0,0]).map(v=>v/16)}
+ const FX=/(fx|special|hitbox|shadow|aura|particle|effect|trail|laser|beam|breath)/i;
+ for(const b of bones){const g=by[b.name],p=piv[b.name],par=b.parent&&by[b.parent];if(FX.test(b.name))continue;
+  const pp=par?piv[b.parent]:[0,0,0];g.position.set(p[0]-pp[0],p[1]-pp[1],p[2]-pp[2]);
+  const r=b.rotation||[0,0,0];g.rotation.set(ROT[0]*r[0]*DEG,ROT[1]*r[1]*DEG,ROT[2]*r[2]*DEG,'ZYX');(par||root).add(g);
+  for(const c of b.cubes||[]){const m=boxMesh(c,tw,th,mat);
+   if(c.rotation){const cp=(c.pivot||[0,0,0]).map(v=>v/16),h=new THREE.Group();h.position.set(cp[0]-p[0],cp[1]-p[1],cp[2]-p[2]);const cr=c.rotation;h.rotation.set(ROT[0]*cr[0]*DEG,ROT[1]*cr[1]*DEG,ROT[2]*cr[2]*DEG,'ZYX');m.position.set(-cp[0],-cp[1],-cp[2]);h.add(m);g.add(h)}
+   else{m.position.set(-p[0],-p[1],-p[2]);g.add(m)}}}
+ return root}
+
+const texCache={};
+function loadTex(uri){return texCache[uri]||(texCache[uri]=new Promise(res=>{new THREE.TextureLoader().load(uri,t=>{t.magFilter=t.minFilter=THREE.NearestFilter;t.encoding=THREE.sRGBEncoding;res(t)},undefined,()=>res(null))}))}
+async function makeScene(e){const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xffffff,.8));const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(-2,4,-3);sc.add(dl);
+ const t=e.tex.length?await loadTex(e.tex[skinOf[e.id]||0].uri):null;
+ const mat=new THREE.MeshLambertMaterial({map:t,color:t?0xffffff:0x9aa0ad,alphaTest:.1,side:THREE.DoubleSide});
+ let m;try{m=buildModel(e.geo,mat)}catch(err){m=new THREE.Group()}sc.add(m);
+ const box=new THREE.Box3().setFromObject(m),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
+ return {sc,c,r:Math.max(s.x,s.y,s.z)*.5||1}}
+function placeCam(cam,c,r,yaw,pitch){const d=r*3.6;cam.position.set(c.x+d*Math.sin(yaw)*Math.cos(pitch),c.y+d*Math.sin(pitch),c.z-d*Math.cos(yaw)*Math.cos(pitch));cam.lookAt(c)}
+
+const TR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});TR.outputEncoding=THREE.sRGBEncoding;TR.setSize(320,320);
+const tcam=new THREE.PerspectiveCamera(35,1,.05,500);
+async function thumb(e){const o=await makeScene(e);placeCam(tcam,o.c,o.r,.55,.25);TR.render(o.sc,tcam);return TR.domElement.toDataURL('image/png')}
+const key=e=>e.id+':'+(skinOf[e.id]||0);
+async function makeThumbs(){for(const e of DATA){if(!thumbs[key(e)]){try{thumbs[key(e)]=await thumb(e)}catch(err){}}
+  const img=document.querySelector('[data-id="'+e.id+'"] .thumb img');if(img&&thumbs[key(e)])img.src=thumbs[key(e)];await new Promise(r=>setTimeout(r,0))}}
+
+const state=e=>(picks[e.id]||{}).s||'';
+function filtered(){const m=$('#fmod').value,st=$('#fst').value,q=$('#q').value.toLowerCase();
+ return DATA.filter(e=>(!m||e.mod===m)&&(!q||e.name.toLowerCase().includes(q))&&(!st||(st==='none'?!state(e):state(e)===st)))}
+function pickBtns(e){return [['boss','Boss'],['enemy','Enemy'],['no','No']].map(([s,l])=>`<button type="button" data-s="${s}" data-id="${e.id}" aria-pressed="${state(e)===s}">${l}</button>`).join('')}
+function tally(){const c={boss:0,enemy:0,no:0};DATA.forEach(e=>{if(c[state(e)]!==undefined)c[state(e)]++});$('#nb').textContent=c.boss;$('#ne').textContent=c.enemy;$('#nn').textContent=c.no;$('#nu').textContent=DATA.length-c.boss-c.enemy-c.no}
+function render(){const list=filtered();$('#grid').innerHTML=list.length?list.map(e=>`<div class="card" data-id="${e.id}" data-s="${state(e)}">
+ <button class="thumb" type="button" data-open="${e.id}" aria-label="Turn ${e.name} around"><img alt="${e.name}" ${thumbs[key(e)]?`src="${thumbs[key(e)]}"`:''}>${e.tex.length>1?'<span class="tag">texture guess</span>':''}</button>
+ <div class="info"><div class="name">${e.name}</div><div class="mod">${e.mod}</div></div><div class="pick">${pickBtns(e)}</div></div>`).join(''):'<div class="empty">Nothing matches these filters.</div>';tally()}
+function setPick(id,s){const p=picks[id]=picks[id]||{};p.s=p.s===s?'':s;save();render();if(cur)$('#mpick').innerHTML=pickBtns(cur)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-s]');if(b){setPick(b.dataset.id,b.dataset.s);return}const o=ev.target.closest('[data-open]');if(o)openModal(DATA.find(e=>e.id===o.dataset.open))});
+
+let cur=null,VR,vcam,vsc,vinfo,vraf,vyaw=.55,vpitch=.25,drag=null;
+async function loadV(){vinfo=await makeScene(cur);vsc=vinfo.sc;const t=cur.tex[skinOf[cur.id]||0];$('#tinfo').textContent=t?`Texture ${(skinOf[cur.id]||0)+1} of ${cur.tex.length}: ${t.name}${cur.tex.length>1?' (the right one is a guess)':''}`:'No texture found';$('#skin').hidden=cur.tex.length<2}
+async function openModal(e){cur=e;$('#mname').textContent=e.name;$('#mmod').textContent=e.mod;$('#mpick').innerHTML=pickBtns(e);$('#modal').classList.add('open');
+ const st=$('#stage');if(!VR){VR=new THREE.WebGLRenderer({antialias:true,alpha:true});VR.outputEncoding=THREE.sRGBEncoding;vcam=new THREE.PerspectiveCamera(35,4/3,.05,500);st.appendChild(VR.domElement);
+  const cv=VR.domElement;cv.onpointerdown=ev=>{drag=[ev.clientX,ev.clientY];cv.setPointerCapture(ev.pointerId)};cv.onpointerup=()=>drag=null;
+  cv.onpointermove=ev=>{if(!drag)return;vyaw-=(ev.clientX-drag[0])*.01;vpitch=Math.max(-1.3,Math.min(1.3,vpitch+(ev.clientY-drag[1])*.01));drag=[ev.clientX,ev.clientY]}}
+ VR.setSize(st.clientWidth,st.clientHeight,false);await loadV();cancelAnimationFrame(vraf);
+ (function loop(){vraf=requestAnimationFrame(loop);if(!drag)vyaw+=.006;placeCam(vcam,vinfo.c,vinfo.r,vyaw,vpitch);VR.render(vsc,vcam)})()}
+function closeModal(){cancelAnimationFrame(vraf);$('#modal').classList.remove('open');cur=null;render()}
+$('#close').onclick=closeModal;$('#modal').onclick=ev=>{if(ev.target.id==='modal')closeModal()};addEventListener('keydown',ev=>{if(ev.key==='Escape'&&cur)closeModal()});
+$('#skin').onclick=async()=>{skinOf[cur.id]=((skinOf[cur.id]||0)+1)%cur.tex.length;await loadV();if(!thumbs[key(cur)])thumbs[key(cur)]=await thumb(cur);render()};
+
+const mods=[...new Set(DATA.map(e=>e.mod))];$('#fmod').innerHTML='<option value="">Every mod</option>'+mods.map(m=>`<option>${m}</option>`).join('');
+['#fmod','#fst'].forEach(s=>$(s).onchange=render);$('#q').oninput=render;
+$('#exp').onclick=async()=>{const sec=(t,k)=>t+':\n'+(DATA.filter(e=>state(e)===k).map(e=>'- '+e.name+' ('+e.mod+', texture '+(e.tex[skinOf[e.id]||0]||{}).name+')').join('\n')||'- none');
+ const txt=sec('Boss','boss')+'\n\n'+sec('Enemy','enemy')+'\n\n'+sec('No','no')+'\n\nUndecided: '+(DATA.filter(e=>!state(e)).map(e=>e.name).join(', ')||'none');
+ $('#ta').value=txt;$('#out').classList.add('open');$('#ta').select();try{await navigator.clipboard.writeText(txt)}catch(e){}};
+render();makeThumbs();
+</script>

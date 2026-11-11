@@ -132,6 +132,12 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
 - **Saint's Dragons** by Leon Saint (MIT, 0.9.88): the Draconian Swarm (Latcher, Winged, Whettled) only, in `added/saintsdragons`, as the post-Azazel null mobs.
   Their async dragon pathfinder is replaced by the vanilla flying path; no Nucleus, armour, config. **TODO (post-Azazel): no spawns yet** (docs/proposals/POST_AZAZEL.md).
   `/groid null summon latcher|winged|whettled [count]|cleanup`.
+- **MHEF (Monster Hunter Endless Frontier)** (`mhef-forge-1.20.1-0.0.4-SNAPSHOT.jar`, by Nyfaria; **CC0 1.0**, its `LICENSE` file; 2026-11-11): the
+  Anjanath and Rathalos models, animations and textures (`geo|animations|textures/mhef/`), driven by our beast engine (`added/mhef`,
+  `docs/MHEF_BEASTS.md`). No code copied.
+- **Dinosauria** (`dinosauria-forge-1.20.1-0.0.2-indev-all.jar`, by Nyfaria; All Rights Reserved, used with the owner's permission in this private mod as the
+  pack's other mods' art; 2026-11-11): the Torvosaurus model, animations, 17 hides and seven sounds (re-encoded to mono Vorbis: six were WAV files
+  named .ogg). No code copied.
 
 ## Delve expansion: Mebahel's Creatures, the Automaton, the Dead Horn (2026-11-11)
 

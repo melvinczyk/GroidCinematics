@@ -63,6 +63,8 @@ def env(t, keys):
 ROOT = os.path.join(HERE, '..', 'src', 'main', 'resources', 'assets', 'groidcinematics')
 
 # kind: quad (four legs: arm = foreleg), biped (stub or no arms: claws are foot rakes), wyvern (wings are its arms)
+REACT = ('g_alert', 'g_flinch', 'g_hop_l', 'g_hop_r')   # with `only`: these clips and every loop (trot, strafe, back, turn, the idles)
+
 ROLES = {
     'um/anjanath': dict(kind='biped', body='body', hips='body2', neck='neck', head='head', jaw='down_jaw', armL='left_arm', armR='right_arm',
                         legL='left_leg', legR='right_leg', kneeL='left_leg2', kneeR='right_leg2', tail=['tail', 'tail2']),
@@ -75,6 +77,43 @@ ROLES = {
                             kneeR='back_right_leg2', tail=['tail', 'tail2', 'tail3']),
     'um/jyuratodus': dict(kind='biped', body='body', neck='neck', head='head', jaw='downjaw', armL='left_arm', armR='right_arm', legL='left_leg', legR='right_leg',
                           kneeL='left_leg2', kneeR='right_leg2', tail=['tail', 'tail2']),
+    # MHEF (CC0) and Dinosauria: their attacks are their own, hand-made; only the reactions and the ways of moving between them are generated (`only`)
+    'mhef/anjanath': dict(kind='biped', body='body', neck='neck', head='Head_Main', jaw='Jaw', armL='Arm_left', armR='Arm_right',
+                          legL='LegLeft', legR='LegRight', kneeL='kneeleft', kneeR='kneeright', tail=['Tail1', 'Tail_2', 'Tail_3'], only=REACT),
+    'mhef/rathalos': dict(kind='wyvern', body='body', neck='Neck', head='head', jaw='jaw', armL='leftarm', armR='rightarm', foreL='lefteibow',
+                          foreR='righteibow', legL='legleft', legR='legright', kneeL='kneeleft', kneeR='kneeright', tail=['tail1vertical', 'tail2', 'tail3'], only=REACT),
+    'dino/torvosaurus': dict(kind='biped', body='body', neck='neck', head='head', jaw='jaw', armL='armleft', armR='armright', legL='legleft',
+                             legR='legright', kneeL='kneeleft', kneeR='kneeright', tail=['tail1', 'tail2'], only=REACT),
+    # KOTM (added/kotm): the same reactions and ways of moving for the brain-driven beasts, over their own attack clips (KotmBeast.movement plays them)
+    'kotm/kom/caligan': dict(kind='biped', body='upper_body', hips='lower_body', neck='neck', head='head', jaw='jaw', armL='left_arm', armR='right_arm',
+                             foreL='lower_left_arm', foreR='lower_right_arm', legL='left_leg', legR='right_leg', kneeL='left_calf', kneeR='right_calf',
+                             tail=['tail', 'tail2', 'tail3'], only=REACT),
+    'kotm/kom/edit_skewdan': dict(kind='biped', body='upperbody', hips='lowerbody', neck='neck', head='head', jaw='jaw', armL='left_arm', armR='right_arm',
+                                  foreL='left_bow', foreR='right_bow', legL='left_leg', legR='right_leg', kneeL='left_calf', kneeR='right_calf',
+                                  tail=['tail', 'tail1', 'tail2', 'tail4'], only=REACT),
+    'kotm/kom/titanoserpant': dict(kind='quad', body='upperbody', hips='lowerbody', neck='neck', head='head', jaw='lowerjaw', armL='left_arm', armR='right_arm',
+                                   foreL='llowerarm', foreR='rlowerarm', legL='left_leg', legR='right_leg', kneeL='llowerfoot', kneeR='rlowerleg',
+                                   tail=['tail', 'tail2', 'tail3', 'tail4', 'tail5'], only=REACT),
+    'kotm/grug/grugantuar': dict(kind='biped', body='upper_body', head='head', armL='left_arm', armR='right_arm', foreL='left_middle_arm',
+                                 foreR='right_middle_arm', legL='left_leg', legR='right_leg', tail=[], only=REACT),
+    'kotm/kc/gumpzilla': dict(kind='biped', body='upper_body', hips='body', neck='neck', head='head', jaw='lower_jaw', armL='left_arm', armR='right_arm',
+                              legL='left_leg', legR='right_leg', kneeL='left_knee', kneeR='right_knee', tail=['tail', 'tail2', 'tail3', 'tail4'], only=REACT),
+    'kotm/kc/kinghog': dict(kind='quad', body='body', head='head', armL='left_arm', armR='right_arm', legL='left_leg', legR='right_leg', tail=[], only=REACT),
+    'kotm/kc/anguirus_fish': dict(kind='quad', body='body', head='head', armL='left_leg', armR='right_leg', legL='left_leg3', legR='right_leg3',
+                                  tail=['tail', 'tail_2'], only=REACT),
+    'kotm/kc/nostarioncompletecherry': dict(kind='quad', body='Torso', neck='neck', head='head', armL='left_leg', armR='right_leg', foreL='left_knee',
+                                            foreR='right_knee', legL='back_left_leg', legR='back_right_leg', kneeL='back_leg_knee', kneeR='back_right_knee',
+                                            tail=['tail'], only=REACT),
+    'kotm/kc/oxuwar': dict(kind='biped', body='upper_torso', hips='tower_torso', head='head', jaw='jaw', armL='left_arm', armR='right_arm', legL='left_leg',
+                           legR='right_leg', kneeL='left_knee', kneeR='right_knee', tail=[], only=REACT),
+    'kotm/sharp/thedragan': dict(kind='biped', body='upper_body', hips='lower_body', neck='neck', head='head', jaw='jaw', armL='left_arm', armR='right_arm',
+                                 legL='left_leg', legR='right_leg', kneeL='lower_left_leg', kneeR='lower_right_leg', tail=['tail3', 'tail2', 'tail', 'tail_tip'], only=REACT),
+    'kotm/kc/vissiyah': dict(kind='biped', body='upper_body', hips='lower_body', neck='neck', head='head', jaw='jaw', armL='left_arm', armR='right_arm',
+                             legL='left_leg', legR='right_leg', tail=['tail', 'tail_2', 'tail_3', 'tail_4', 'tail_5'], only=REACT),
+    'kotm/earth/anglopine': dict(kind='quad', body='body', head='head', jaw='jaw', armL='left_arm', armR='right_arm', legL='left_leg', legR='right_leg',
+                                 tail=['tail', 'lower_tail'], only=REACT),
+    'kotm/earth/titanosalmon': dict(kind='biped', body='body', neck='neck', head='head', jaw='jaw', armL='left_arm', armR='right_arm', legL='left_leg',
+                                    legR='right_leg', tail=['tail', 'tail2', 'tail3', 'tail4'], only=REACT),
     'um/rathalos': dict(kind='wyvern', body='body', hips='body2', neck='neck', head='head', jaw='down_jaw', armL='left_wing', armR='right_wing',
                         foreL='left_wing2', foreR='right_wing2', legL='left_leg', legR='right_leg', kneeL='left_leg2', kneeR='right_leg2', tail=['tail', 'tail2', 'tail3']),
     'um/zinogre': dict(kind='quad', body='body', hips='body2', neck='neck', head='head', jaw='lowerjaw', armL='front_left_leg', armR='front_right_leg',
@@ -477,7 +516,8 @@ END = '\n\t},\n\t"geckolib_format_version"'
 
 def generate(model):
     r = dict(ROLES[model])
-    fam, name = model.split('/')
+    only = r.pop('only', None)
+    fam, name = model.rsplit('/', 1)
     geo = json.load(open(os.path.join(ROOT, 'geo', fam, name + '.geo.json')))['minecraft:geometry'][0]
     r['S'] = geo['description'].get('visible_bounds_height', 4) * 16 / 48.0
     bones = {b['name'] for b in geo['bones']}
@@ -496,7 +536,14 @@ def generate(model):
     walk = [k for k in anims if k.endswith('walk') or k.endswith('swim')]
     r['WL'] = float(anims[walk[0]].get('animation_length', 2.0)) if walk else 2.0
     # the last run's: each one line, its comma before it (the comma at its end is the next one's)
-    text = re.sub(r',\n\t\t"(?:animation\.[a-z_]+\.)?g_[a-z_0-9]+": [^\n]*?(?=,\n|\n)', '', text)
+    # (each value is cut by parsing it, so a closing brace that follows on the same line, as in the KOTM files, stays)
+    dec = json.JSONDecoder()
+    while True:
+        m = re.search(r',\n\t\t"(?:animation\.[a-z_]+\.)?g_[a-z_0-9]+": ', text)
+        if not m:
+            break
+        _, end = dec.raw_decode(text, m.end())
+        text = text[:m.start()] + text[end:]
     # how far the trunk itself may pitch, roll and shift: where the legs hang off the model's root and not the body, a body that moves leaves its legs
     # behind (it lifted clean off them, the tail swinging up like a scorpion's); where they are the body's, the whole beast tips with it (feet off the ground)
     parent = {b['name']: b.get('parent') for b in geo['bones']}
@@ -510,7 +557,7 @@ def generate(model):
     gain = 0.6 if r.get('legR') and r.get('body') and under(r['legR'], r['body']) else 0.3
     lines = []
     for clip, fn in CLIPS.items():
-        if not r['tail'] and clip in ('g_tail_l', 'g_tail_r'):
+        if not r['tail'] and clip in ('g_tail_l', 'g_tail_r') or only is not None and clip not in only:
             continue
         a = fn(r)
         lag = {r.get('head'): 0.03, r.get('jaw'): 0.03}   # follow-through: the head a beat behind the neck, each tail joint behind the one before
@@ -524,13 +571,20 @@ def generate(model):
         lines.append(',\n\t\t' + json.dumps(prefix + clip) + ': ' + json.dumps(a.build(), separators=(',', ':')))
     for clip, fn in LOOPS.items():
         if not r['tail'] and clip == 'g_idle_lash':
-            continue
+            if only is None:
+                continue
+            fn = lambda r: g_idle(r, 2.4, 'breathe')   # no tail to lash: a fight idle all the same (BeastGait picks this name)
         a = fn(r)
         for key in list(a.ch):
             g = gain if key[0] in (r.get('body'), r.get('hips')) else 1.0
             a.ch[key] = lambda t, f=a.ch[key], g=g: [x * g for x in f(t)]
         lines.append(',\n\t\t' + json.dumps(prefix + clip) + ': ' + json.dumps(a.build(), separators=(',', ':')))
-    i = text.rindex(END) if END in text else text.rindex('\n\t}\n}')   # (Great Jagras' file has no format version line)
+    if END in text:
+        i = text.rindex(END)
+    elif '\n\t}\n}' in text:
+        i = text.rindex('\n\t}\n}')   # (Great Jagras' file has no format version line)
+    else:   # any other layout (the KOTM files): the brace that closes "animations", before the format version if there is one
+        i = list(re.finditer(r'\}(\s*,\s*"geckolib_format_version"\s*:\s*[^,}\s]+)?\s*\}\s*$', text))[-1].start()
     text = text[:i] + ''.join(lines) + text[i:]
     json.loads(text)   # still JSON
     open(path, 'w', encoding='utf-8', newline='').write(text)

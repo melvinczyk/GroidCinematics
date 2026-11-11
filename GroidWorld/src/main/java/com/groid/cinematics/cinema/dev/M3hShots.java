@@ -52,6 +52,13 @@ final class M3hShots {
             {"stygian_zinogre", "14", "animation.zinogre.hit1,animation.zinogre.hit2,animation.zinogre.hit5,animation.zinogre.roar"},
     };
 
+    /** The gem-fed beasts of MHEF and Dinosauria (added/mhef): every move clip of their kits; the 4th field is the full entity id. */
+    private static final String[][] MH_MOBS = {
+            {"anjanath", "16", "right_bite,left_bite,headbutt_left,headbutt_right,hip_check,left_back_kick,right_back_kick,left_tail_swipe,right_tail_swipe,tail_sweep,jump_attack,fire,sneeze,slime_sneeze,roar", "groidcinematics:mhef_anjanath"},
+            {"rathalos", "16", "bite_left,bite_right,tailspin_first,Fire_ball,charge_running,flying_blaze_around,fly_backwards,fly_stomp", "groidcinematics:mhef_rathalos"},
+            {"torvosaurus", "14", "attack.bite,misc.grab_mouth,misc.grab_arms,attack.tail_swing,attack.feet_stomp,move.charge,attack.spit_smoke", "groidcinematics:dino_torvosaurus"},
+    };
+
     /** The run: its frame and log prefix, and the registry and command namespace of its mobs. */
     private static String TAG = "m3hall", NS = "m3h";
 
@@ -70,6 +77,10 @@ final class M3hShots {
 
     static void umPlan() {
         plan("umall", "um", UM_MOBS);
+    }
+
+    static void mhPlan() {
+        plan("mhall", "mh", MH_MOBS);
     }
 
     private static void plan(String tag, String ns, String[][] mobs) {
@@ -97,7 +108,7 @@ final class M3hShots {
     }
 
     private static void mob(String[] m) {
-        String name = m[0], type = "groidcinematics:" + NS + "_" + name;
+        String name = m[0], type = m.length > 3 ? m[3] : "groidcinematics:" + NS + "_" + name;
         Set<String> expect = new LinkedHashSet<>(List.of(m[2].split(",")));
         Set<String> seen = new LinkedHashSet<>();
         List<int[]> pending = new ArrayList<>();          // {ticks left to frame 1.., index into names}
