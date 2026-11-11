@@ -25,9 +25,7 @@ class AntarchyRigTest {
     void handsWhereBlockbenchPutsThem() {
         near("l_hand2", "idle", 0.0, -101.633, 25.975, -6.975);
         near("r_hand2", "idle", 0.0, 101.633, 25.975, -6.975);
-        near("r_hand2", "swing_left", 0.6, 29.75, -203, -12.5);
-        near("l_hand2", "swing_left", 0.375, -58.599, 101.493, 201.811);
-        near("l_hand2", "swing_left", 0.8333, -27.708, 148.83, -254.003);
+        // the swing cases went with Antarchy's swing clips (re-made to strike at ground level, tools/gen_antarchy_anims.py)
         near("r_hand2", "reel", 0.55, -62.293, 246.623, -495.891);
     }
 }

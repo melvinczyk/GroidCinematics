@@ -109,6 +109,10 @@ final class KingBrain {
         mind.tick();
         if (exposed > 0) exposed--;
         if (king.level() instanceof ServerLevel level) tickLanes(level);
+        if (Mind.devRig && !Mind.devHold && king.tickCount % 10 == 0)
+            org.slf4j.LoggerFactory.getLogger("antarchy-brain").info("[antbrain] king {} flying {} body {} L {} R {} C {} intent {} edge {}", king.landingStageName(), king.isRoyalFlying(),
+                    king.attackScheduler.laneBusy(RoyalAttackLane.BODY), king.attackScheduler.laneBusy(RoyalAttackLane.LEFT_HEAD), king.attackScheduler.laneBusy(RoyalAttackLane.RIGHT_HEAD),
+                    king.attackScheduler.laneBusy(RoyalAttackLane.CENTER_HEAD), mind.intent(), (int) read.edge() + " k " + (int) king.getX() + "," + (int) king.getZ() + " t " + (target == null ? "-" : (int) target.getX() + "," + (int) target.getZ()) + " wp " + king.groundWaypointForLog());
     }
 
     /** Called from the King's whole-body tick (BODY lane free, no decree holding him): true if a brain move started. */

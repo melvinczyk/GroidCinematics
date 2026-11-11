@@ -421,7 +421,7 @@ final class PortShots {
         AutoShot.step((mc, p) -> {
             AutoShot.cmd(p, "gamerule mobGriefing true");
             AutoShot.cmd(p, "gamerule sendCommandFeedback false");
-            AutoShot.cmd(p, "fill -40 -63 14 40 -61 70 water");
+            AutoShot.cmd(p, boss.equals("kraken") ? "fill -40 -63 14 40 -61 70 water" : "fill -40 -63 14 40 -61 70 grass_block");      // the pool is the Kraken's; the royals fight on land
             AutoShot.cmd(p, "fill -5 -60 -19 5 -57 -13 oak_planks hollow");      // a hut: the Uproot's answer to cover
             com.groid.cinematics.added.antarchy.brain.Mind.devHold = true;
             com.groid.cinematics.added.antarchy.brain.Mind.devRig = true;

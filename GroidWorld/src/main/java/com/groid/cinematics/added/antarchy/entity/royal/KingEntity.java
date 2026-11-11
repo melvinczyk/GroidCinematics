@@ -1038,10 +1038,14 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
                }
 
                if (this.kingGroundCombatWaypoint != null) {
-                  this.getMoveControl().setWantedPosition(this.kingGroundCombatWaypoint.x, this.kingGroundCombatWaypoint.y, this.kingGroundCombatWaypoint.z, 1.25D);
+                  this.getMoveControl().setWantedPosition(this.kingGroundCombatWaypoint.x, this.kingGroundCombatWaypoint.y, this.kingGroundCombatWaypoint.z, this.brain.read.edge() > 12.0D ? 1.9D : 1.25D);   // GROID: he strides out when his prey is beyond his heads
                }
 
                boolean targetOutOfReach = this.royalElevatedTargetTicks() >= 40 || this.brain.read.distance() > 36.0D && this.brain.read.fleeing();   // GROID: a runner is cut off from the air
+               if (this.kingLandingStageTicks <= 1 && !targetOutOfReach && this.brain.read.distance() <= 30.0D) {
+                  this.kingLandingStageTicks = 200;   // GROID: he stays down while his prey is in reach; only a runner or a climber sends him up
+               }
+
                if (--this.kingLandingStageTicks <= 0 && !closeQuarters || targetOutOfReach) {
                   this.beginKingTakeoff(target);
                   if (targetOutOfReach) {
@@ -1152,7 +1156,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
 
                if (--this.kingLandingStageTicks <= 0) {
                   this.kingLandingStage = KingEntity.KingLandingStage.AERIAL;
-                  this.groundAssaultCooldownTicks = this.scaledRoyalCooldown(80 + this.random.nextInt(61));   // GROID: was 600 to 900: he lived in the air
+                  this.groundAssaultCooldownTicks = this.scaledRoyalCooldown(30 + this.random.nextInt(31));   // GROID: was 600 to 900: he lived in the air
                   this.kingCombatWaypoint = null;
                }
 
@@ -1434,7 +1438,14 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
          box = this.getBoundingBox().move(waypoint.x - this.getX(), waypoint.y - this.getY(), waypoint.z - this.getZ());
       }
 
-      this.kingGroundCombatWaypoint = this.royalBoxClear(box) ? waypoint : this.position();
+      if (this.royalBoxClear(box)) {
+         this.kingGroundCombatWaypoint = waypoint;
+      } else {
+         // GROID: no clear standing room at his range (trees, walls, a hill): he used to stand where he was for good. He walks at his prey anyway,
+         // a few strides at a time; his own collision and block breaking deal with what is in the way.
+         Vec3 toward = waypoint.subtract(this.position()).multiply(1.0D, 0.0D, 1.0D);
+         this.kingGroundCombatWaypoint = toward.lengthSqr() < 4.0D ? this.position() : this.position().add(toward.normalize().scale(Math.min(16.0D, toward.length())));
+      }
       this.kingGroundCombatWaypointTicks = 18 + this.random.nextInt(13);
       if (this.random.nextInt(4) == 0) {
          this.kingStrafeDirection *= -1;
@@ -2903,6 +2914,14 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
             .triggerableAnim("pin", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("pin"))
             .triggerableAnim("charge", software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("charge"))
             .triggerableAnim("skid", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("skid")));
+   }
+
+   String groundWaypointForLog() {
+      return this.kingGroundCombatWaypoint == null ? "-" : (int) this.kingGroundCombatWaypoint.x + "," + (int) this.kingGroundCombatWaypoint.z;
+   }
+
+   String landingStageName() {
+      return this.kingLandingStage.name();
    }
 
    boolean groundedForBrain() {
