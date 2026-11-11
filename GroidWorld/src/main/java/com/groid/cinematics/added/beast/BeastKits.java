@@ -95,7 +95,7 @@ public final class BeastKits {
         // ---- M3H. Clips are the beast's own ("arzurosattack2"); impact = the fraction of the clip where its limbs peak.
         kit(ArzurosEntity.class,
                 move("Bruiser Rush", DASH, "arzurosattack2", 5.0, 14, 240, 0.40).dmg(BeastDamage.Move.CHARGE).a(0.85).n(14).b(1.6).fx(ROCK),
-                move("Ground Pound", SHOCK, "arzurosattack3", 0, 6, 260, 0.69).dmg(BeastDamage.Move.WAVE).a(6.5).n(7).from(BODY).fx(ROCK),
+                move("Ground Pound", SHOCK, "arzurosattack3", 0, 6, 260, 0.69).dmg(BeastDamage.Move.WAVE).a(6.5*0.55).from(TARGET).fx(ROCK),
                 move("Rend Combo", COMBO, "arzurosattack1", 0, 5.5, 200, 0.50).dmg(BeastDamage.Move.COMBO).n(3).b(2.4).weight(14));
         kit(BariothEntity.class,
                 move("Ice Pounce", LEAP, "leap", 8.5, 20, 300, 0.38).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(FROST).hits(freeze(3)),
@@ -104,7 +104,7 @@ public final class BeastKits {
         kit(BasariosEntity.class,
                 move("Rolling Crush", DASH, "basariosattack2", 7, 18, 300, 0.30).dmg(BeastDamage.Move.CHARGE).a(0.7).n(20).b(2.8).fx(ROCK).hits(slow(2, 1)),
                 move("Quake Cry", RAIN, "basariosroar", 4, 22, 340, 0.28).dmg(BeastDamage.Move.STRIKE).n(7).a(6.5).b(2.6).fx(ROCK),
-                move("Wing Slam", SHOCK, "basariosattack3", 0, 7.5, 240, 0.66).dmg(BeastDamage.Move.WAVE).a(8).n(8).from(BODY).fx(ROCK));
+                move("Wing Slam", SHOCK, "basariosattack3", 0, 7.5, 240, 0.66).dmg(BeastDamage.Move.WAVE).a(8*0.55).from(TARGET).fx(ROCK));
         kit(NargacugaEntity.class,
                 move("Shadow Dash", DASH, "nargaattack5", 7, 18, 260, 0.50).dmg(BeastDamage.Move.CHARGE).a(1.25).n(16).b(1.8).fx(ParticleTypes.LARGE_SMOKE),
                 move("Tail Spike Fan", VOLLEY, "nargaattack4", 7.5, 24, 220, 0.50).dmg(BeastDamage.Move.SHOT).n(7).a(1.6).b(26).from(TAIL).fx(BONE),
@@ -120,10 +120,10 @@ public final class BeastKits {
         kit(TetsucabraEntity.class,
                 move("Tusk Charge", DASH, "tetsucabraattack3", 7, 18, 260, 0.58).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(2.0).fx(ROCK),
                 move("Mud Spit", VOLLEY, "tetsucabraattack4", 7, 22, 230, 0.30).dmg(BeastDamage.Move.SHOT).n(4).a(1.1).b(8).flag().fx(MUD).hits(slow(3, 1)),
-                move("Slam Quake", SHOCK, "tetsucabraattack2", 0, 7, 240, 0.54).dmg(BeastDamage.Move.WAVE).a(7).n(7).from(BODY).fx(MUD));
+                move("Slam Quake", SHOCK, "tetsucabraattack2", 0, 7, 240, 0.54).dmg(BeastDamage.Move.WAVE).a(7*0.55).from(TARGET).fx(MUD));
         kit(UragaanEntity.class,
                 move("Chin Quake", ERUPT, "uragaanattack1", 7, 18, 260, 0.53).dmg(BeastDamage.Move.SPIKE).a(15).n(7).b(2.4).fx(ROCK),
-                move("Rock Bash", SHOCK, "uragaanattack4", 0, 8.5, 240, 0.60).dmg(BeastDamage.Move.WAVE).a(9).n(8).from(MOUTH).fx(ROCK),
+                move("Rock Bash", SHOCK, "uragaanattack4", 0, 8.5, 240, 0.60).dmg(BeastDamage.Move.WAVE).a(9*0.55).from(TARGET).fx(ROCK),
                 move("Boulder Toss", VOLLEY, "uragaanattack3", 9, 24, 260, 0.59).dmg(BeastDamage.Move.SHOT).n(3).a(1.1).b(9).flag().from(MOUTH).fx(ROCK));
         kit(ZamtriosEntity.class,
                 move("Slide Charge", DASH, "zamtriosattack1", 8, 18, 250, 0.60).dmg(BeastDamage.Move.CHARGE).a(1.1).n(14).b(2.0).fx(FROST).hits(slow(2, 1)),
@@ -135,11 +135,11 @@ public final class BeastKits {
                 move("Fireball Spit", VOLLEY, "animation.anjanath.hit3", 10, 26, 250, 0.64).dmg(BeastDamage.Move.SHOT).n(3).a(1.3).b(10).fx(FLAME).hits(burn(4)),
                 move("Scorching Roar", SHOCK, "animation.anjanath.roar", 0, 9.5, 300, 0.30).dmg(BeastDamage.Move.WAVE).a(10).n(8).from(BODY).fx(FLAME).hits(burn(3)));
         kit(BarrothEntity.class,
-                move("Quake Stomp", SHOCK, "animation.barroth.hit5", 0, 7.5, 230, 0.53).dmg(BeastDamage.Move.WAVE).a(7.5).n(7).from(BODY).fx(MUD).hits(slow(3, 1)),
+                move("Quake Stomp", SHOCK, "animation.barroth.hit5", 0, 7.5, 230, 0.53).dmg(BeastDamage.Move.WAVE).a(7.5*0.55).from(TARGET).fx(MUD).hits(slow(3, 1)),
                 move("Mud Fling", VOLLEY, "animation.barroth.hit4", 8, 22, 220, 0.52).dmg(BeastDamage.Move.SHOT).n(4).a(1.2).b(9).flag().fx(MUD).hits(slow(3, 1)),
                 move("Mud Wave", ERUPT, "animation.barroth.hit2", 8, 18, 270, 0.50).dmg(BeastDamage.Move.SPIKE).a(14).n(6).b(2.3).fx(MUD));
         kit(JadeBarrothEntity.class,
-                move("Frost Stomp", SHOCK, "animation.barroth.hit5", 0, 8, 230, 0.53).dmg(BeastDamage.Move.WAVE).a(8).n(7).from(BODY).fx(SNOWROCK).hits(freeze(2)),
+                move("Frost Stomp", SHOCK, "animation.barroth.hit5", 0, 8, 230, 0.53).dmg(BeastDamage.Move.WAVE).a(8*0.55).from(TARGET).fx(SNOWROCK).hits(freeze(2)),
                 move("Snowball Fling", VOLLEY, "animation.barroth.hit4", 8, 22, 220, 0.52).dmg(BeastDamage.Move.SHOT).n(4).a(1.2).b(9).flag().fx(SNOWROCK).hits(freeze(3)),
                 move("Ice Wave", ERUPT, "animation.barroth.hit2", 8, 18, 270, 0.50).dmg(BeastDamage.Move.SPIKE).a(14).n(6).b(2.3).fx(SNOWROCK).hits(freeze(2)));
         kit(GreatGirrosEntity.class,

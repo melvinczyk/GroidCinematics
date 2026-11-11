@@ -50,7 +50,8 @@ public final class BeastKit {
 
     public enum Kind { DASH, LEAP, SHOCK, SPIN, VOLLEY, BREATH, ERUPT, RAIN, COMBO }
 
-    public enum Origin { MOUTH, TAIL, BODY }
+    /** TARGET (a SHOCK only): the slam lands on the player's spot, marked on the ground and locked a few ticks before the blow, not round the beast. */
+    public enum Origin { MOUTH, TAIL, BODY, TARGET }
 
     /** One move. Params by kind: see {@link BeastKits}. */
     public static final class Def {
@@ -105,7 +106,7 @@ public final class BeastKit {
     private static final class Run {
         Def d;
         int t, total, hitTick, left;
-        Vec3 dir = Vec3.ZERO, spot = Vec3.ZERO, start = Vec3.ZERO;
+        Vec3 dir = Vec3.ZERO, spot = Vec3.ZERO, start = Vec3.ZERO, lock = Vec3.ZERO;
         final Set<UUID> hit = new HashSet<>();
         boolean launched, landed;
         float yaw0;
@@ -206,11 +207,12 @@ public final class BeastKit {
             if (t != null) {
                 Vec3 to = t.position().subtract(mob.position());
                 r.dir = new Vec3(to.x, 0, to.z).normalize();
-                r.spot = t.position().add(t.getDeltaMovement().scale(18));
+                r.spot = t.position().add(t.getDeltaMovement().scale(18));   // (a target slam resets it to its marked spot below)
             } else {
                 r.dir = BeastBody.forward(mob);
                 r.spot = mob.position().add(r.dir.scale(8));
             }
+            if (d.kind == Kind.SHOCK && d.origin == Origin.TARGET) r.spot = r.lock;   // the slam lands where it was marked
             r.start = mob.position();
             r.left = d.n;
             impact(level, mob, r);
@@ -250,7 +252,7 @@ public final class BeastKit {
         return switch (o) {
             case MOUTH -> BeastBreath.mouth(mob);
             case TAIL -> tail(mob);
-            case BODY -> mob.position().add(0, mob.getBbHeight() * 0.5, 0);
+            case BODY, TARGET -> mob.position().add(0, mob.getBbHeight() * 0.5, 0);
         };
     }
 
@@ -274,6 +276,17 @@ public final class BeastKit {
     /** Before the impact: the part that will strike glows, the ground it will hit is marked. */
     private static void telegraph(ServerLevel level, Mob mob, Run r) {
         Def d = r.d;
+        if (d.kind == Kind.SHOCK && d.origin == Origin.TARGET) {   // a ring closes on the player's spot; it stops following 8 ticks before the blow
+            LivingEntity t = mob.getTarget();
+            if (t != null && (r.t < r.hitTick - 8 || r.lock == Vec3.ZERO)) r.lock = new Vec3(t.getX(), groundY(level, t.getX(), t.getY(), t.getZ()), t.getZ());
+            if (r.lock != Vec3.ZERO && r.t % 2 == 0) {
+                double rad = d.a * (0.4 + 0.6 * Math.max(0, (r.hitTick - r.t) / (double) r.hitTick));
+                for (int i = 0; i < 18; i++) level.sendParticles(d.fx, r.lock.x + Math.cos(i * Math.PI / 9) * rad, r.lock.y + 0.1, r.lock.z + Math.sin(i * Math.PI / 9) * rad, 1, 0, 0, 0, 0);
+                level.sendParticles(d.fx, r.lock.x, r.lock.y + 0.1, r.lock.z, 2, 0.3, 0.05, 0.3, 0);
+            }
+            if (r.t == 2) level.playSound(null, mob.blockPosition(), SoundEvents.RAVAGER_STUNNED, SoundSource.HOSTILE, 1.4F, 0.7F);
+            return;
+        }
         if (r.t % 2 != 0) return;
         Vec3 o = switch (d.kind) {
             case SPIN, COMBO -> tail(mob);
@@ -295,6 +308,11 @@ public final class BeastKit {
         Def d = r.d;
         switch (d.kind) {
             case SHOCK -> {
+                if (d.origin == Origin.TARGET) {
+                    bursts.add(Burst.blast(level, mob, r.spot.x, r.spot.y, r.spot.z, d, 0));
+                    level.playSound(null, BlockPos.containing(r.spot), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 1.3F, 0.6F);
+                    break;
+                }
                 Vec3 c = d.origin == Origin.BODY ? mob.position() : front(mob);
                 bursts.add(Burst.ring(level, mob, c.x, groundY(level, c.x, c.y, c.z), c.z, d));
                 level.playSound(null, BlockPos.containing(c), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 1.3F, 0.6F);
@@ -491,7 +509,7 @@ public final class BeastKit {
 
         boolean tick() {
             if (owner.isRemoved()) return false;
-            double rad = d.b;
+            double rad = d.origin == Origin.TARGET ? d.a : d.b;
             if (delay > 0) {   // telegraph: a ring on the ground that closes
                 delay--;
                 if (delay % 3 == 0) {
