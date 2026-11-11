@@ -68,7 +68,7 @@ public class BarrothSkillTailSlamProcedure {
 
             Vec3 _center = new Vec3(x, y, z);
 
-            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(5.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center, 5.0D, com.groid.cinematics.added.beast.BeastDamage.Move.TAIL), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                if (entityiterator != entity) {
                   if (entityiterator instanceof LivingEntity) {
                      LivingEntity _livEnt7 = (LivingEntity)entityiterator;
@@ -88,7 +88,7 @@ public class BarrothSkillTailSlamProcedure {
                      }
                   }
 
-                  entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 6.0F);
+                  com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.TAIL);   // GROID: was 6.0 flat
                   entityiterator.push(entityiterator.getLookAngle().x * 0.25D, 0.35D, entityiterator.getLookAngle().z * 0.25D);
                }
             }

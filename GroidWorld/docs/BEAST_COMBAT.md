@@ -51,3 +51,15 @@ they follow walk or idle. The beast's own box no longer takes hits: the crosshai
 ## Contact (0.197.0)
 In reach, a beast keeps leaning in at a walk instead of parking at its jaws, and its snout shoves the target. A body
 pushed into the trunk pushes back a little (a Bullfango a lot, an Uragaan barely). M3H shadows are the trunk's width.
+
+## Faster, attribute-scaled, mouth-fired (0.198.0)
+- **Damage** is the beast's `ATTACK_DAMAGE` attribute times the move's share (`BeastDamage.Move`); no hit carries a flat number. The nine main M3H
+  beasts had that attribute at 0.0 (their flat hits ignored it): now 8-12 on their entities. The wild-assault hitbox entity and Uragaan's roll hit
+  resolve their beast through `BeastDamage.owner`. `BREATH` is a per-hit share (0.25), hit every 5 ticks per victim.
+- **Pace**: `TEMPO` 1.3 -> 1.7 in both `M3hCombat` and `UmCombat` (animation speed, delayed hits and freezes all derive from it, so hits stay on
+  their frames). Unnamed gap between moves 15 -> 5-11 by beast (`UmCombat.gap`); M3H recovery after a move: stalkers 6-13 ticks (was 18-33),
+  chargers 9-13 (was 12-17), sweepers 5 (was 10); swing cooldown 20 -> 12.
+- **Anjanath breath** (`BeastBreath`): leaves the posed head zone, aimed along its facing tilted to the target's chest, a 12-block cone;
+  flames and hits are the same cone, so a victim is hit where the flames are. Other fire/spit moves can call `BeastBreath.tick`.
+- Not done: per-attack windup keyframe edits in Blockbench, new attack repertoires, per-beast tempo (TEMPO is one constant per family).
+  Not played in game: check `-Pautoshot=umall -Pm3honly=<mob>`.

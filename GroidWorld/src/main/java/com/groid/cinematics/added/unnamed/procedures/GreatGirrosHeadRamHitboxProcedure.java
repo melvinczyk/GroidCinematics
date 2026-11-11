@@ -25,7 +25,7 @@ public class GreatGirrosHeadRamHitboxProcedure {
       if (entity != null) {
          Vec3 _center = com.groid.cinematics.added.beast.BeastBody.head(entity, x, y, z, 0.65);   // GROID: at its head, not its middle
 
-         for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(2.5D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+         for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center, 2.5D, com.groid.cinematics.added.beast.BeastDamage.Move.CHARGE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
             if (entityiterator != entity) {
                int var10000;
                if (entity instanceof GreatGirrosEntity) {
@@ -107,7 +107,7 @@ public class GreatGirrosHeadRamHitboxProcedure {
                   }
                }
 
-               entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 1.0F);
+               com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.CHARGE);   // GROID: was 1.0 flat
                if (entity instanceof GreatGirrosEntity) {
                   GreatGirrosEntity _datEntSetI = (GreatGirrosEntity)entity;
                   SynchedEntityData var25 = _datEntSetI.getEntityData();

@@ -52,7 +52,7 @@ public class RathalosSkillAirStrikeHitboxProcedure {
 
          Vec3 _center = new Vec3((double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(2.25D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getX(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(2.25D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getY(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(2.25D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getZ());
 
-         for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(2.5D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+         for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center, 2.5D, com.groid.cinematics.added.beast.BeastDamage.Move.CLAW), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
             if (entityiterator != entity) {
                if (entityiterator instanceof LivingEntity) {
                   LivingEntity _livEnt23 = (LivingEntity)entityiterator;
@@ -161,7 +161,7 @@ public class RathalosSkillAirStrikeHitboxProcedure {
                   }
                }
 
-               entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 7.0F);
+               com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.CLAW);   // GROID: was 7.0 flat
                entityiterator.setDeltaMovement(new Vec3(entity.getDeltaMovement().x() + entity.getLookAngle().x * 0.5D, entity.getDeltaMovement().y() + 0.5D + entity.getLookAngle().y * 0.125D, entity.getDeltaMovement().z() + entity.getLookAngle().z * 0.5D));
             }
          }

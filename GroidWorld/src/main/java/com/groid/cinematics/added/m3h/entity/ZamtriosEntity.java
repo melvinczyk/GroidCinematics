@@ -279,7 +279,7 @@ public class ZamtriosEntity extends Monster implements GeoEntity, com.groid.cine
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.35D);
       builder = builder.add(Attributes.MAX_HEALTH, 450.0D);
       builder = builder.add(Attributes.ARMOR, 20.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 0.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 10.0D);
       builder = builder.add(Attributes.FOLLOW_RANGE, 40.0D);
       return builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
    }

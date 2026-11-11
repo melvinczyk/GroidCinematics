@@ -24,12 +24,19 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 public final class UmCombat {
     private UmCombat() {}
 
-    public static final double TEMPO = 1.3;
+    public static final double TEMPO = 1.7;   // 0.198: was 1.3 (same as M3hCombat: moves, delayed hits and freezes all derive from it)
     public static final float DAMAGE = 1.6F;
     /** Ticks from a move's end to the next one's start. */
-    static final int GAP = 15;
+    static final int GAP = 8;   // 0.198: was 15; per beast below ({@link #gap})
     /** Ticks after the fire tick before the clock may go back: the move's freeze is on by then. */
     private static final int SETTLE = 4;
+
+    /** Ticks between one move's end and the next, by the beast: fast hunters come again at once, the heavy ones take a breath (a window to hit back). */
+    static int gap(Mob m) {
+        if (m instanceof ZinogreEntity || m instanceof StygianZinogreEntity || m instanceof GreatGirrosEntity) return 5;
+        if (m instanceof AnjanathEntity || m instanceof RathalosEntity || m instanceof GreatJagrasEntity) return 8;
+        return 11;   // Barroths, Jyuratodus: charge, rest, charge
+    }
 
     /** A duration in ticks at {@link #TEMPO}. */
     public static int beat(int ticks) {
@@ -69,7 +76,7 @@ public final class UmCombat {
         int c = m.getEntityData().get(skill);
         boolean busy = busy(m) || (mid != null && m.getEntityData().get(mid));
         if (c == fire - 1 && (busy || m.distanceTo(m.getTarget()) > reach)) m.getEntityData().set(skill, fire - 2);   // hold: it fires the tick it can
-        else if (c >= fire + SETTLE && c < reset) m.getEntityData().set(skill, busy ? fire + SETTLE - 1 : fire - (com.groid.cinematics.added.beast.BeastParts.enraged(m) ? GAP / 3 : GAP) - 1);   // enraged: next move sooner   // pinned, then the next one soon
+        else if (c >= fire + SETTLE && c < reset) m.getEntityData().set(skill, busy ? fire + SETTLE - 1 : fire - (com.groid.cinematics.added.beast.BeastParts.enraged(m) ? gap(m) / 3 : gap(m)) - 1);   // enraged: next move sooner   // pinned, then the next one soon
     }
 
     /** Their skills' damage sources name the monster as the attacker, as do their bites. */

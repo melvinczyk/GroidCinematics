@@ -279,7 +279,7 @@ public class NargacugaEntity extends Monster implements GeoEntity, com.groid.cin
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.45D);
       builder = builder.add(Attributes.MAX_HEALTH, 420.0D);
       builder = builder.add(Attributes.ARMOR, 25.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 0.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 12.0D);
       builder = builder.add(Attributes.FOLLOW_RANGE, 40.0D);
       return builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
    }

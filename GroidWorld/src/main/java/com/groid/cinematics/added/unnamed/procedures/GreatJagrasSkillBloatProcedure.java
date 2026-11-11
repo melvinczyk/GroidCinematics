@@ -70,7 +70,7 @@ public class GreatJagrasSkillBloatProcedure {
 
             Vec3 _center = new Vec3(x, y, z);
 
-            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(5.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center, 5.0D, com.groid.cinematics.added.beast.BeastDamage.Move.SLAM), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                if (entityiterator != entity) {
                   if (entityiterator instanceof LivingEntity) {
                      LivingEntity _livEnt8 = (LivingEntity)entityiterator;
@@ -90,7 +90,7 @@ public class GreatJagrasSkillBloatProcedure {
                      }
                   }
 
-                  entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 10.0F);
+                  com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.SLAM);   // GROID: was 10.0 flat
                   entityiterator.setDeltaMovement(new Vec3(entityiterator.getDeltaMovement().x() - entityiterator.getLookAngle().x * 0.15D, entityiterator.getDeltaMovement().y() + 0.95D - entityiterator.getLookAngle().y * 0.15D, entityiterator.getDeltaMovement().z() - entityiterator.getLookAngle().z * 0.15D));
                }
             }

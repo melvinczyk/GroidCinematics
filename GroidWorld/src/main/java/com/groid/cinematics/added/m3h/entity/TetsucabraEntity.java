@@ -279,7 +279,7 @@ public class TetsucabraEntity extends Monster implements GeoEntity, com.groid.ci
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3D);
       builder = builder.add(Attributes.MAX_HEALTH, 250.0D);
       builder = builder.add(Attributes.ARMOR, 25.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 0.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 8.0D);
       builder = builder.add(Attributes.FOLLOW_RANGE, 40.0D);
       return builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
    }

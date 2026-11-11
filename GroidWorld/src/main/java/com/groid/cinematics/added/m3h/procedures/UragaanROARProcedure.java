@@ -83,7 +83,7 @@ public class UragaanROARProcedure {
 
                   Vec3 _center0 = new Vec3(x, y, z);
 
-                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center0, _center0)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
+                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center0, 10.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
                      if (entityiterator instanceof LivingEntity _entity) {
                         if (!_entity.level().isClientSide()) {
                            _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 35, 10, false, false));
@@ -120,7 +120,7 @@ public class UragaanROARProcedure {
 
                      Vec3 _center1 = new Vec3(x, y, z);
 
-                     for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center1, _center1)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
+                     for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center1, 10.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
                         if (entityiterator instanceof LivingEntity _entity) {
                            if (!_entity.level().isClientSide()) {
                               _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 10, 10, true, false));
@@ -147,7 +147,7 @@ public class UragaanROARProcedure {
 
                         Vec3 _center2 = new Vec3(x, y, z);
 
-                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center2, _center2)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center2))).toList()) {
+                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center2, 10.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center2))).toList()) {
                            if (entityiterator instanceof LivingEntity _entity) {
                               if (!_entity.level().isClientSide()) {
                                  _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 10, 10, true, false));
@@ -174,7 +174,7 @@ public class UragaanROARProcedure {
 
                            Vec3 _center3 = new Vec3(x, y, z);
 
-                           for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center3, _center3)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center3))).toList()) {
+                           for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center3, 10.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center3))).toList()) {
                               if (entityiterator instanceof LivingEntity _entity) {
                                  if (!_entity.level().isClientSide()) {
                                     _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 10, 10, true, false));
@@ -263,7 +263,7 @@ public class UragaanROARProcedure {
 
                      Vec3 _center4 = new Vec3(x, y, z);
 
-                     for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center4, _center4)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center4))).toList()) {
+                     for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center4, 10.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center4))).toList()) {
                         if (entityiterator instanceof LivingEntity _entity) {
                            if (!_entity.level().isClientSide()) {
                               _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 35, 10, false, false));
@@ -300,7 +300,7 @@ public class UragaanROARProcedure {
 
                         Vec3 _center5 = new Vec3(x, y, z);
 
-                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center5, _center5)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center5))).toList()) {
+                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center5, 10.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center5))).toList()) {
                            if (entityiterator instanceof LivingEntity _entity) {
                               if (!_entity.level().isClientSide()) {
                                  _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 10, 10, false, false));
@@ -327,7 +327,7 @@ public class UragaanROARProcedure {
 
                            Vec3 _center6 = new Vec3(x, y, z);
 
-                           for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center6, _center6)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center6))).toList()) {
+                           for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center6, 10.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center6))).toList()) {
                               if (entityiterator instanceof LivingEntity _entity) {
                                  if (!_entity.level().isClientSide()) {
                                     _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 10, 10, false, false));
@@ -354,7 +354,7 @@ public class UragaanROARProcedure {
 
                               Vec3 _center7 = new Vec3(x, y, z);
 
-                              for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center7, _center7)).inflate(10.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center7))).toList()) {
+                              for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center7, 10.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center7))).toList()) {
                                  if (entityiterator instanceof LivingEntity _entity) {
                                     if (!_entity.level().isClientSide()) {
                                        _entity.addEffect(new MobEffectInstance((MobEffect)M3hMobEffects.TERRIFIED.get(), 10, 10, false, false));
@@ -483,7 +483,7 @@ public class UragaanROARProcedure {
 
                Vec3 _center8 = new Vec3(x, y, z);
 
-               for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center8, _center8)).inflate(4.5D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center8))).toList()) {
+               for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center8, 4.5D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center8))).toList()) {
                   if (entityiterator != sourceentity && sourceentity.getPersistentData().getDouble("UragRollTimer") == 0.0D) {
                      DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_uragaan_damage"))));
                      int var10002;
@@ -494,7 +494,7 @@ public class UragaanROARProcedure {
                         var10002 = 0;
                      }
 
-                     entityiterator.hurt(var10001, (float)(var10002 + 8));
+                     com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, com.groid.cinematics.added.beast.BeastDamage.Move.SLAM, var10002);   // GROID: was 8 + strength flat
                   }
                }
             }

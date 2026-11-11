@@ -71,7 +71,7 @@ public class JyuratodusSkillMudBiteProcedure {
 
             Vec3 _center0 = new Vec3((double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(1.0D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getX(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(1.0D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getY(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(1.0D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getZ());
 
-            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center0, _center0)).inflate(3.5D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
+            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center0, 3.5D, com.groid.cinematics.added.beast.BeastDamage.Move.BITE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
                if (entityiterator != entity) {
                   if (entityiterator instanceof LivingEntity) {
                      LivingEntity _livEnt16 = (LivingEntity)entityiterator;
@@ -91,7 +91,7 @@ public class JyuratodusSkillMudBiteProcedure {
                      }
                   }
 
-                  entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 3.0F);
+                  com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.BITE);   // GROID: was 3.0 flat
                   entityiterator.push(entityiterator.getLookAngle().x * 0.45D, 0.75D, entityiterator.getLookAngle().z * 0.45D);
                }
             }
@@ -116,7 +116,7 @@ public class JyuratodusSkillMudBiteProcedure {
 
             Vec3 _center1 = new Vec3((double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(2.0D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getX(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(2.0D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getY(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(2.0D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getZ());
 
-            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center1, _center1)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
+            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center1, 3.0D, com.groid.cinematics.added.beast.BeastDamage.Move.BITE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
                if (entityiterator != entity) {
                   if (entityiterator instanceof LivingEntity) {
                      LivingEntity _livEnt39 = (LivingEntity)entityiterator;
@@ -136,7 +136,7 @@ public class JyuratodusSkillMudBiteProcedure {
                      }
                   }
 
-                  entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 5.0F);
+                  com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.BITE);   // GROID: was 5.0 flat
                   entityiterator.push(entityiterator.getLookAngle().x * 0.45D, 1.15D, entityiterator.getLookAngle().z * 0.45D);
                }
             }
@@ -153,7 +153,7 @@ public class JyuratodusSkillMudBiteProcedure {
 
             Vec3 _center2 = new Vec3((double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(5.0D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getX(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(1.0D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getY(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(5.0D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getZ());
 
-            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center2, _center2)).inflate(2.5D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center2))).toList()) {
+            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(entity, _center2, 2.5D, com.groid.cinematics.added.beast.BeastDamage.Move.BITE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center2))).toList()) {
                if (entityiterator != entity) {
                   if (entityiterator instanceof LivingEntity) {
                      LivingEntity _livEnt61 = (LivingEntity)entityiterator;
@@ -173,7 +173,7 @@ public class JyuratodusSkillMudBiteProcedure {
                      }
                   }
 
-                  entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 3.0F);
+                  com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), entity, com.groid.cinematics.added.beast.BeastDamage.Move.BITE);   // GROID: was 3.0 flat
                   entityiterator.push(entityiterator.getLookAngle().x * 0.45D, 0.75D, entityiterator.getLookAngle().z * 0.45D);
                }
             }

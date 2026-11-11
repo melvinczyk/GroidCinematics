@@ -104,7 +104,7 @@ public class RhenokaikaAttacksProcedure {
 
                         Vec3 _center0 = new Vec3(x, y, z);
 
-                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center0, _center0)).inflate(4.5D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
+                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center0, 4.5D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center0))).toList()) {
                            if (entityiterator != sourceentity && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groidcinematics:m3h_wildmhmonstersnatural")))) {
                               DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_rhenokaika_damage"))));
                               int var10003;
@@ -115,7 +115,7 @@ public class RhenokaikaAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(22 + var10003));
+                              com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, null, var10003);   // GROID: was 22 flat
                               M3hCombat.knock(entityiterator, sourceentity, 1.2, 0.5);
                            }
                         }
@@ -163,7 +163,7 @@ public class RhenokaikaAttacksProcedure {
 
                         Vec3 _center1 = new Vec3(x, y, z);
 
-                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center1, _center1)).inflate(2.5D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
+                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center1, 2.5D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center1))).toList()) {
                            if (entityiterator != sourceentity && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groidcinematics:m3h_wildmhmonstersnatural")))) {
                               DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_rhenokaika_damage"))));
                               int var10003;
@@ -174,7 +174,7 @@ public class RhenokaikaAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(24 + var10003));
+                              com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, null, var10003);   // GROID: was 24 flat
                               entityiterator.setDeltaMovement(new Vec3(0.0D, 1.0D, 0.0D));
                            }
                         }
@@ -234,7 +234,7 @@ public class RhenokaikaAttacksProcedure {
 
                         Vec3 _center2 = new Vec3(x, y, z);
 
-                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center2, _center2)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center2))).toList()) {
+                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center2, 3.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center2))).toList()) {
                            if (entityiterator != sourceentity && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groidcinematics:m3h_wildmhmonstersnatural")))) {
                               DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_rhenokaika_damage"))));
                               int var10003;
@@ -245,7 +245,7 @@ public class RhenokaikaAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(25 + var10003));
+                              com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, null, var10003);   // GROID: was 25 flat
                               M3hCombat.knock(entityiterator, sourceentity, 1.2, 1.2);
                            }
                         }
@@ -312,7 +312,7 @@ public class RhenokaikaAttacksProcedure {
 
                         Vec3 _center3 = new Vec3(x, y, z);
 
-                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center3, _center3)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center3))).toList()) {
+                        for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center3, 3.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center3))).toList()) {
                            if (entityiterator != sourceentity && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groidcinematics:m3h_wildmhmonstersnatural")))) {
                               DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_rhenokaika_damage"))));
                               int var10003;
@@ -323,7 +323,7 @@ public class RhenokaikaAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(25 + var10003));
+                              com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, null, var10003);   // GROID: was 25 flat
                            }
                         }
 
@@ -349,7 +349,7 @@ public class RhenokaikaAttacksProcedure {
 
                               Vec3 _center4 = new Vec3(x, y, z);
 
-                              for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center4, _center4)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center4))).toList()) {
+                              for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center4, 3.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center4))).toList()) {
                                  if (entityiterator != sourceentity && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groidcinematics:m3h_wildmhmonstersnatural")))) {
                                     DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_rhenokaika_damage"))));
                                     int var10003;
@@ -360,7 +360,7 @@ public class RhenokaikaAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(25 + var10003));
+                                    com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, null, var10003);   // GROID: was 25 flat
                                  }
                               }
 
@@ -375,7 +375,7 @@ public class RhenokaikaAttacksProcedure {
 
                                     Vec3 _center5 = new Vec3(x, y, z);
 
-                                    for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center5, _center5)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center5))).toList()) {
+                                    for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center5, 3.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center5))).toList()) {
                                        if (entityiterator != sourceentity && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groidcinematics:m3h_wildmhmonstersnatural")))) {
                                           DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_rhenokaika_damage"))));
                                           int var10003;
@@ -386,7 +386,7 @@ public class RhenokaikaAttacksProcedure {
                                              var10003 = 0;
                                           }
 
-                                          entityiterator.hurt(var10001, (float)(25 + var10003));
+                                          com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, null, var10003);   // GROID: was 25 flat
                                        }
                                     }
 
@@ -401,7 +401,7 @@ public class RhenokaikaAttacksProcedure {
 
                                           Vec3 _center6 = new Vec3(x, y, z);
 
-                                          for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center6, _center6)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center6))).toList()) {
+                                          for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center6, 3.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center6))).toList()) {
                                              if (entityiterator != sourceentity && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groidcinematics:m3h_wildmhmonstersnatural")))) {
                                                 DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_rhenokaika_damage"))));
                                                 int var10003;
@@ -412,7 +412,7 @@ public class RhenokaikaAttacksProcedure {
                                                    var10003 = 0;
                                                 }
 
-                                                entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, null, var10003);   // GROID: was 25 flat
                                              }
                                           }
 
@@ -427,7 +427,7 @@ public class RhenokaikaAttacksProcedure {
 
                                                 Vec3 _center7 = new Vec3(x, y, z);
 
-                                                for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center7, _center7)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center7))).toList()) {
+                                                for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center7, 3.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center7))).toList()) {
                                                    if (entityiterator != sourceentity && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groidcinematics:m3h_wildmhmonstersnatural")))) {
                                                       DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_rhenokaika_damage"))));
                                                       int var10003;
@@ -438,7 +438,7 @@ public class RhenokaikaAttacksProcedure {
                                                          var10003 = 0;
                                                       }
 
-                                                      entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                      com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, null, var10003);   // GROID: was 25 flat
                                                    }
                                                 }
 
@@ -453,7 +453,7 @@ public class RhenokaikaAttacksProcedure {
 
                                                       Vec3 _center8 = new Vec3(x, y, z);
 
-                                                      for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center8, _center8)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center8))).toList()) {
+                                                      for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center8, 3.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center8))).toList()) {
                                                          if (entityiterator != sourceentity && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groidcinematics:m3h_wildmhmonstersnatural")))) {
                                                             DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_rhenokaika_damage"))));
                                                             int var10003;
@@ -464,7 +464,7 @@ public class RhenokaikaAttacksProcedure {
                                                                var10003 = 0;
                                                             }
 
-                                                            entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                            com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, null, var10003);   // GROID: was 25 flat
                                                          }
                                                       }
 
@@ -479,7 +479,7 @@ public class RhenokaikaAttacksProcedure {
 
                                                             Vec3 _center9 = new Vec3(x, y, z);
 
-                                                            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center9, _center9)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center9))).toList()) {
+                                                            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center9, 3.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center9))).toList()) {
                                                                if (entityiterator != sourceentity && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groidcinematics:m3h_wildmhmonstersnatural")))) {
                                                                   DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_rhenokaika_damage"))));
                                                                   int var10003;
@@ -490,7 +490,7 @@ public class RhenokaikaAttacksProcedure {
                                                                      var10003 = 0;
                                                                   }
 
-                                                                  entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                                  com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, null, var10003);   // GROID: was 25 flat
                                                                }
                                                             }
 
@@ -505,7 +505,7 @@ public class RhenokaikaAttacksProcedure {
 
                                                                   Vec3 _center10 = new Vec3(x, y, z);
 
-                                                                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center10, _center10)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center10))).toList()) {
+                                                                  for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center10, 3.0D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center10))).toList()) {
                                                                      if (entityiterator != sourceentity && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("groidcinematics:m3h_wildmhmonstersnatural")))) {
                                                                         DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_rhenokaika_damage"))));
                                                                         int var10003;
@@ -516,7 +516,7 @@ public class RhenokaikaAttacksProcedure {
                                                                            var10003 = 0;
                                                                         }
 
-                                                                        entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                                        com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, null, var10003);   // GROID: was 25 flat
                                                                         M3hCombat.knock(entityiterator, sourceentity, 1.2, 1.2);
                                                                      }
                                                                   }

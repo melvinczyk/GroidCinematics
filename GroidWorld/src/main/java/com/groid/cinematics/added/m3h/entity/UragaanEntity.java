@@ -281,7 +281,7 @@ public class UragaanEntity extends Monster implements GeoEntity, com.groid.cinem
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3D);
       builder = builder.add(Attributes.MAX_HEALTH, 420.0D);
       builder = builder.add(Attributes.ARMOR, 30.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 0.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 11.0D);
       builder = builder.add(Attributes.FOLLOW_RANGE, 40.0D);
       return builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
    }

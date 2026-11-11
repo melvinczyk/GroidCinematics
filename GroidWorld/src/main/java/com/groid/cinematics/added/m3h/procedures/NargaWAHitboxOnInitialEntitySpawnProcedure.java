@@ -42,9 +42,9 @@ public class NargaWAHitboxOnInitialEntitySpawnProcedure {
 
          Vec3 _center = new Vec3(x, y, z);
 
-         for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+         for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(com.groid.cinematics.added.beast.BeastDamage.owner(entity), _center, 3.0D, com.groid.cinematics.added.beast.BeastDamage.Move.POUNCE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
             if (!(entityiterator instanceof NargacugaEntity)) {
-               entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_narga_damage")))), 60.0F);
+               com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_narga_damage")))), com.groid.cinematics.added.beast.BeastDamage.owner(entity), com.groid.cinematics.added.beast.BeastDamage.Move.POUNCE);   // GROID: was 60.0 flat
                if (entity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entity;
                   if (!_entity.level().isClientSide()) {
