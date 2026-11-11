@@ -445,10 +445,11 @@ final class PortShots {
             case "nightmare" -> new String[] {"bite", "tail_spike", "eclipse", "swoop", "hag_ride", "night_terror"};
             case "basilisk" -> new String[] {"gaze", "bite", "strike", "coil", "shed"};
             case "emperor_scorpion" -> new String[] {"snap", "sting", "venom", "pin", "tail_sweep", "burrow"};
+            case "hercules_beetle" -> new String[] {"bite", "horn_lift", "gale", "drop", "charge"};
             default -> new String[0];
         };
         for (String move : moves) {
-            boolean swim = move.equals("maelstrom"), hut = move.equals("uproot"), close = move.equals("coil") || move.equals("tail_spike") || move.equals("tail_sweep"), front = move.equals("pin");     // close: 3 blocks behind it
+            boolean swim = move.equals("maelstrom"), hut = move.equals("uproot"), close = move.equals("coil") || move.equals("tail_spike") || move.equals("tail_sweep"), front = move.equals("pin") || move.equals("horn_lift");     // close: 3 blocks behind it
             AutoShot.step((mc, p) -> {
                 // within its reach (12 blocks off its centre on the shore), in the pool, or in the hut
                 AutoShot.cmd(p, hut ? "tp @s 0.5 -60 -16 0 10" : swim ? "tp @s 0.5 -61.5 18 0 10"
