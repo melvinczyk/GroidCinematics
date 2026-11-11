@@ -655,7 +655,7 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho, 
    }
 
    boolean brainCanSting(@Nullable LivingEntity t) {
-      return this.brainCanBite(t) && this.onGround() && this.stingReady();
+      return this.brainCanBite(t) && this.stingReady();     // in the air too: it is mostly on the wing
    }
 
    void brainSting(@Nullable LivingEntity t) {
@@ -701,6 +701,17 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho, 
       ManticoreAttackGoal(ManticoreEntity manticore) {
          super(manticore, 1.6D, true);
          this.manticore = manticore;
+      }
+
+      @Override
+      public void tick() {
+         // GROID: after a run of moves it breaks off to the target's blind side (then a pounce or a volley fits)
+         if (this.manticore.brain.mind.intent() == com.groid.cinematics.added.antarchy.brain.Mind.Intent.REPOSITION && this.manticore.getTarget() != null) {
+            net.minecraft.world.phys.Vec3 side = this.manticore.brain.read.blindSide(8.0D);
+            this.manticore.getNavigation().moveTo(side.x, side.y, side.z, 1.5D);
+            return;
+         }
+         super.tick();
       }
 
       protected void checkAndPerformAttack(LivingEntity enemy, double distance) {
