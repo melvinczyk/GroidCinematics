@@ -13,7 +13,7 @@ import delve_kit as K
 import room_edit
 
 THEMES = "src/main/resources/data/groidcinematics/memory/delve/themes.json"
-LANTERN = {"frozen": "minecraft:soul_lantern", "tomb": "minecraft:soul_lantern", "sanctum": "minecraft:soul_lantern", "archaion": "minecraft:soul_lantern", "asterion": "groidcinematics:asterion_greek_fire_lantern"}
+LANTERN = {"frozen": "minecraft:soul_lantern", "tomb": "minecraft:soul_lantern", "sanctum": "minecraft:soul_lantern", "draugr": "minecraft:soul_lantern", "archaion": "minecraft:soul_lantern", "asterion": "groidcinematics:asterion_greek_fire_lantern"}
 EMIT = ("lantern", "torch", "lamp", "glowstone", "froglight", "campfire", "sea_lantern", "shroomlight", "candle", "brazier", "lava", "magma", "light", "soul_glass", "uranium", "energized", "fire", "catalyst")
 
 

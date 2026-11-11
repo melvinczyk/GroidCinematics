@@ -1,0 +1,7 @@
+{
+  "parent": "mebahelelderscrollscore:block/standing_stone",
+  "textures": {
+    "4": "mebahelelderscrollscore:block/traveler_standing_stone_texture",
+    "particle": "mebahelelderscrollscore:block/traveler_standing_stone_texture"
+  }
+}

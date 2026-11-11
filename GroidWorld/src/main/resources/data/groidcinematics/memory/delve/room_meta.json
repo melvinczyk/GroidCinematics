@@ -35,6 +35,18 @@
 "sz": 22,
 "w": 33
 },
+"groidcinematics:archaion/ancient_keep/fallen_castle": {
+"clear": 32,
+"d": 150,
+"doors": 8,
+"floor": 16867,
+"h": 92,
+"head": 12,
+"sx": 19,
+"sy": 3,
+"sz": 93,
+"w": 83
+},
 "groidcinematics:archaion/ancient_keep/map_room": {
 "clear": 7,
 "d": 25,
@@ -58,6 +70,18 @@
 "sy": 1,
 "sz": 6,
 "w": 31
+},
+"groidcinematics:archaion/ancient_keep/prison_cavern": {
+"clear": 33,
+"d": 159,
+"doors": 8,
+"floor": 26241,
+"h": 101,
+"head": 4,
+"sx": 130,
+"sy": 3,
+"sz": 50,
+"w": 151
 },
 "groidcinematics:archaion/ancient_keep/room_down": {
 "clear": 5,
@@ -1139,6 +1163,18 @@
 "sz": 10,
 "w": 31
 },
+"groidcinematics:asterion/delve/basilisk_lair": {
+"clear": 23,
+"d": 89,
+"doors": 8,
+"floor": 9229,
+"h": 43,
+"head": 4,
+"sx": 14,
+"sy": 3,
+"sz": 15,
+"w": 89
+},
 "groidcinematics:asterion/delve/bone_climb": {
 "clear": 3,
 "d": 19,
@@ -1799,6 +1835,18 @@
 "sz": 14,
 "w": 29
 },
+"groidcinematics:asterion/delve/toreterror_arena": {
+"clear": 22,
+"d": 101,
+"doors": 8,
+"floor": 10581,
+"h": 42,
+"head": 36,
+"sx": 55,
+"sy": 4,
+"sz": 49,
+"w": 100
+},
 "groidcinematics:asterion/delve/vine_cistern": {
 "clear": 4,
 "d": 29,
@@ -2098,6 +2146,18 @@
 "sy": 3,
 "sz": 11,
 "w": 17
+},
+"groidcinematics:copper/delve/copper_workshop": {
+"clear": 85,
+"d": 167,
+"doors": 8,
+"floor": 30501,
+"h": 32,
+"head": 4,
+"sx": 57,
+"sy": 23,
+"sz": 71,
+"w": 116
 },
 "groidcinematics:copper/delve/corner_chamber": {
 "clear": 8,
@@ -2723,6 +2783,18 @@
 "sz": 6,
 "w": 15
 },
+"groidcinematics:copper/delve/thunder_court": {
+"clear": 35,
+"d": 93,
+"doors": 8,
+"floor": 8265,
+"h": 46,
+"head": 34,
+"sx": 40,
+"sy": 7,
+"sz": 46,
+"w": 85
+},
 "groidcinematics:copper/delve/tower_chamber": {
 "clear": 2,
 "d": 15,
@@ -3059,6 +3131,702 @@
 "sz": 0,
 "w": 31
 },
+"groidcinematics:draugr/delve/barrow_cell": {
+"clear": 7,
+"d": 17,
+"doors": 4,
+"floor": 224,
+"h": 8,
+"head": 4,
+"sx": 8,
+"sy": 1,
+"sz": 8,
+"w": 17
+},
+"groidcinematics:draugr/delve/barrow_cell_small": {
+"clear": 5,
+"d": 17,
+"doors": 2,
+"floor": 196,
+"h": 8,
+"head": 4,
+"sx": 8,
+"sy": 1,
+"sz": 2,
+"w": 17
+},
+"groidcinematics:draugr/delve/barrow_churchyard": {
+"clear": 17,
+"d": 60,
+"doors": 6,
+"floor": 3887,
+"h": 39,
+"head": 4,
+"sx": 61,
+"sy": 5,
+"sz": 47,
+"w": 75
+},
+"groidcinematics:draugr/delve/barrow_corner": {
+"clear": 5,
+"d": 22,
+"doors": 4,
+"floor": 200,
+"h": 8,
+"head": 4,
+"sx": 2,
+"sy": 1,
+"sz": 17,
+"w": 22
+},
+"groidcinematics:draugr/delve/barrow_court": {
+"clear": 5,
+"d": 31,
+"doors": 2,
+"floor": 2145,
+"h": 18,
+"head": 4,
+"sx": 2,
+"sy": 1,
+"sz": 15,
+"w": 31
+},
+"groidcinematics:draugr/delve/barrow_court_deep": {
+"clear": 5,
+"d": 42,
+"doors": 2,
+"floor": 2188,
+"h": 18,
+"head": 4,
+"sx": 2,
+"sy": 1,
+"sz": 26,
+"w": 31
+},
+"groidcinematics:draugr/delve/barrow_court_hidden": {
+"clear": 5,
+"d": 39,
+"doors": 2,
+"floor": 2165,
+"h": 18,
+"head": 4,
+"sx": 2,
+"sy": 1,
+"sz": 15,
+"w": 31
+},
+"groidcinematics:draugr/delve/barrow_crossing": {
+"clear": 5,
+"d": 25,
+"doors": 4,
+"floor": 215,
+"h": 12,
+"head": 4,
+"sx": 11,
+"sy": 5,
+"sz": 2,
+"w": 23
+},
+"groidcinematics:draugr/delve/barrow_deep": {
+"clear": 5,
+"d": 33,
+"doors": 3,
+"floor": 826,
+"h": 26,
+"head": 4,
+"sx": 5,
+"sy": 9,
+"sz": 13,
+"w": 40
+},
+"groidcinematics:draugr/delve/barrow_dragon": {
+"clear": 9,
+"d": 40,
+"doors": 2,
+"floor": 1054,
+"h": 15,
+"head": 8,
+"sx": 13,
+"sy": 2,
+"sz": 30,
+"w": 31
+},
+"groidcinematics:draugr/delve/barrow_hall": {
+"clear": 8,
+"d": 32,
+"doors": 2,
+"floor": 725,
+"h": 15,
+"head": 6,
+"sx": 16,
+"sy": 1,
+"sz": 22,
+"w": 23
+},
+"groidcinematics:draugr/delve/barrow_hall_wide": {
+"clear": 7,
+"d": 32,
+"doors": 3,
+"floor": 844,
+"h": 15,
+"head": 6,
+"sx": 4,
+"sy": 1,
+"sz": 27,
+"w": 23
+},
+"groidcinematics:draugr/delve/barrow_landing": {
+"clear": 5,
+"d": 28,
+"doors": 3,
+"floor": 238,
+"h": 17,
+"head": 4,
+"sx": 11,
+"sy": 10,
+"sz": 2,
+"w": 23
+},
+"groidcinematics:draugr/delve/barrow_landing_long": {
+"clear": 5,
+"d": 28,
+"doors": 3,
+"floor": 445,
+"h": 17,
+"head": 4,
+"sx": 22,
+"sy": 10,
+"sz": 2,
+"w": 34
+},
+"groidcinematics:draugr/delve/barrow_lodge": {
+"clear": 5,
+"d": 23,
+"doors": 4,
+"floor": 579,
+"h": 16,
+"head": 4,
+"sx": 11,
+"sy": 1,
+"sz": 2,
+"w": 23
+},
+"groidcinematics:draugr/delve/barrow_lodge_low": {
+"clear": 3,
+"d": 23,
+"doors": 2,
+"floor": 347,
+"h": 9,
+"head": 4,
+"sx": 1,
+"sy": 2,
+"sz": 12,
+"w": 23
+},
+"groidcinematics:draugr/delve/barrow_nave": {
+"clear": 7,
+"d": 45,
+"doors": 3,
+"floor": 781,
+"h": 18,
+"head": 11,
+"sx": 18,
+"sy": 3,
+"sz": 18,
+"w": 33
+},
+"groidcinematics:draugr/delve/barrow_passage_1": {
+"clear": 5,
+"d": 13,
+"doors": 2,
+"floor": 65,
+"h": 8,
+"head": 4,
+"sx": 4,
+"sy": 1,
+"sz": 2,
+"w": 9
+},
+"groidcinematics:draugr/delve/barrow_passage_up": {
+"clear": 4,
+"d": 13,
+"doors": 2,
+"floor": 65,
+"h": 8,
+"head": 4,
+"sx": 3,
+"sy": 1,
+"sz": 1,
+"w": 9
+},
+"groidcinematics:draugr/delve/barrow_shaft": {
+"clear": 5,
+"d": 17,
+"doors": 3,
+"floor": 466,
+"h": 22,
+"head": 4,
+"sx": 8,
+"sy": 1,
+"sz": 14,
+"w": 17
+},
+"groidcinematics:draugr/delve/barrow_spire": {
+"clear": 3,
+"d": 9,
+"doors": 4,
+"floor": 134,
+"h": 47,
+"head": 4,
+"sx": 4,
+"sy": 2,
+"sz": 7,
+"w": 9
+},
+"groidcinematics:draugr/delve/barrow_stairwell": {
+"clear": 5,
+"d": 25,
+"doors": 4,
+"floor": 462,
+"h": 29,
+"head": 4,
+"sx": 11,
+"sy": 22,
+"sz": 2,
+"w": 23
+},
+"groidcinematics:draugr/delve/barrow_stone_circle": {
+"clear": 21,
+"d": 79,
+"doors": 8,
+"floor": 5179,
+"h": 34,
+"head": 4,
+"sx": 13,
+"sy": 3,
+"sz": 65,
+"w": 76
+},
+"groidcinematics:draugr/delve/barrow_tombs": {
+"clear": 6,
+"d": 27,
+"doors": 4,
+"floor": 790,
+"h": 13,
+"head": 8,
+"sx": 18,
+"sy": 2,
+"sz": 11,
+"w": 37
+},
+"groidcinematics:draugr/delve/barrow_watchtower": {
+"clear": 23,
+"d": 51,
+"doors": 6,
+"floor": 3629,
+"h": 72,
+"head": 4,
+"sx": 39,
+"sy": 3,
+"sz": 15,
+"w": 75
+},
+"groidcinematics:draugr/delve/draugr_bastion": {
+"clear": 34,
+"d": 153,
+"doors": 8,
+"floor": 41720,
+"h": 110,
+"head": 4,
+"sx": 20,
+"sy": 14,
+"sz": 131,
+"w": 236
+},
+"groidcinematics:draugr/delve/draugr_fort": {
+"clear": 21,
+"d": 101,
+"doors": 8,
+"floor": 13952,
+"h": 54,
+"head": 4,
+"sx": 13,
+"sy": 4,
+"sz": 88,
+"w": 124
+},
+"groidcinematics:draugr/delve/flow_boss": {
+"clear": 47,
+"d": 69,
+"doors": 1,
+"floor": 3565,
+"h": 28,
+"head": 24,
+"sx": 34,
+"sy": 2,
+"sz": 34,
+"w": 69
+},
+"groidcinematics:draugr/delve/flow_court": {
+"clear": 25,
+"d": 39,
+"doors": 2,
+"floor": 1027,
+"h": 14,
+"head": 10,
+"sx": 19,
+"sy": 2,
+"sz": 19,
+"w": 39
+},
+"groidcinematics:draugr/delve/flow_court_b": {
+"clear": 21,
+"d": 35,
+"doors": 2,
+"floor": 732,
+"h": 13,
+"head": 9,
+"sx": 16,
+"sy": 2,
+"sz": 17,
+"w": 35
+},
+"groidcinematics:draugr/delve/flow_court_c": {
+"clear": 41,
+"d": 45,
+"doors": 3,
+"floor": 1717,
+"h": 12,
+"head": 7,
+"sx": 22,
+"sy": 2,
+"sz": 22,
+"w": 45
+},
+"groidcinematics:draugr/delve/flow_entrance": {
+"clear": 17,
+"d": 29,
+"doors": 4,
+"floor": 549,
+"h": 12,
+"head": 8,
+"sx": 13,
+"sy": 2,
+"sz": 14,
+"w": 29
+},
+"groidcinematics:draugr/delve/flow_guardian": {
+"clear": 29,
+"d": 45,
+"doors": 1,
+"floor": 1434,
+"h": 17,
+"head": 13,
+"sx": 21,
+"sy": 2,
+"sz": 22,
+"w": 45
+},
+"groidcinematics:dwemer/delve/blackreach": {
+"clear": 15,
+"d": 234,
+"doors": 8,
+"floor": 33439,
+"h": 89,
+"head": 82,
+"sx": 62,
+"sy": 1,
+"sz": 162,
+"w": 143
+},
+"groidcinematics:dwemer/delve/dwemer_cistern": {
+"clear": 5,
+"d": 40,
+"doors": 3,
+"floor": 603,
+"h": 14,
+"head": 10,
+"sx": 12,
+"sy": 1,
+"sz": 35,
+"w": 27
+},
+"groidcinematics:dwemer/delve/dwemer_cross": {
+"clear": 8,
+"d": 26,
+"doors": 3,
+"floor": 445,
+"h": 7,
+"head": 5,
+"sx": 13,
+"sy": 1,
+"sz": 10,
+"w": 22
+},
+"groidcinematics:dwemer/delve/dwemer_forge": {
+"clear": 9,
+"d": 48,
+"doors": 3,
+"floor": 1235,
+"h": 20,
+"head": 6,
+"sx": 11,
+"sy": 2,
+"sz": 17,
+"w": 38
+},
+"groidcinematics:dwemer/delve/dwemer_gallery": {
+"clear": 9,
+"d": 45,
+"doors": 3,
+"floor": 1435,
+"h": 18,
+"head": 9,
+"sx": 17,
+"sy": 8,
+"sz": 10,
+"w": 35
+},
+"groidcinematics:dwemer/delve/dwemer_hall": {
+"clear": 6,
+"d": 24,
+"doors": 2,
+"floor": 629,
+"h": 19,
+"head": 7,
+"sx": 18,
+"sy": 4,
+"sz": 6,
+"w": 47
+},
+"groidcinematics:dwemer/delve/dwemer_lift_shaft": {
+"clear": 4,
+"d": 18,
+"doors": 1,
+"floor": 428,
+"h": 48,
+"head": 40,
+"sx": 16,
+"sy": 8,
+"sz": 1,
+"w": 20
+},
+"groidcinematics:dwemer/delve/dwemer_observatory": {
+"clear": 22,
+"d": 103,
+"doors": 8,
+"floor": 8482,
+"h": 52,
+"head": 4,
+"sx": 14,
+"sy": 3,
+"sz": 87,
+"w": 72
+},
+"groidcinematics:dwemer/delve/dwemer_passage_1": {
+"clear": 6,
+"d": 33,
+"doors": 2,
+"floor": 586,
+"h": 14,
+"head": 4,
+"sx": 19,
+"sy": 7,
+"sz": 26,
+"w": 40
+},
+"groidcinematics:dwemer/delve/dwemer_passage_2": {
+"clear": 4,
+"d": 12,
+"doors": 2,
+"floor": 198,
+"h": 14,
+"head": 4,
+"sx": 17,
+"sy": 7,
+"sz": 4,
+"w": 22
+},
+"groidcinematics:dwemer/delve/dwemer_passage_3": {
+"clear": 4,
+"d": 21,
+"doors": 2,
+"floor": 249,
+"h": 13,
+"head": 4,
+"sx": 24,
+"sy": 7,
+"sz": 6,
+"w": 32
+},
+"groidcinematics:dwemer/delve/dwemer_passage_4": {
+"clear": 6,
+"d": 22,
+"doors": 2,
+"floor": 328,
+"h": 8,
+"head": 4,
+"sx": 3,
+"sy": 1,
+"sz": 10,
+"w": 29
+},
+"groidcinematics:dwemer/delve/dwemer_passage_5": {
+"clear": 6,
+"d": 46,
+"doors": 2,
+"floor": 976,
+"h": 11,
+"head": 4,
+"sx": 16,
+"sy": 4,
+"sz": 39,
+"w": 35
+},
+"groidcinematics:dwemer/delve/dwemer_spires": {
+"clear": 26,
+"d": 69,
+"doors": 4,
+"floor": 4600,
+"h": 43,
+"head": 35,
+"sx": 32,
+"sy": 3,
+"sz": 33,
+"w": 69
+},
+"groidcinematics:dwemer/delve/dwemer_stair_down": {
+"clear": 4,
+"d": 8,
+"doors": 1,
+"floor": 171,
+"h": 18,
+"head": 9,
+"sx": 5,
+"sy": 7,
+"sz": 3,
+"w": 37
+},
+"groidcinematics:dwemer/delve/dwemer_stair_up": {
+"clear": 3,
+"d": 8,
+"doors": 1,
+"floor": 140,
+"h": 23,
+"head": 9,
+"sx": 5,
+"sy": 12,
+"sz": 3,
+"w": 32
+},
+"groidcinematics:dwemer/delve/dwemer_start": {
+"clear": 10,
+"d": 48,
+"doors": 4,
+"floor": 1236,
+"h": 14,
+"head": 4,
+"sx": 23,
+"sy": 1,
+"sz": 21,
+"w": 48
+},
+"groidcinematics:dwemer/delve/dwemer_works": {
+"clear": 10,
+"d": 31,
+"doors": 2,
+"floor": 543,
+"h": 7,
+"head": 4,
+"sx": 14,
+"sy": 1,
+"sz": 9,
+"w": 26
+},
+"groidcinematics:dwemer/delve/flow_boss": {
+"clear": 67,
+"d": 71,
+"doors": 1,
+"floor": 4497,
+"h": 28,
+"head": 23,
+"sx": 35,
+"sy": 2,
+"sz": 35,
+"w": 71
+},
+"groidcinematics:dwemer/delve/flow_court": {
+"clear": 35,
+"d": 39,
+"doors": 2,
+"floor": 1241,
+"h": 14,
+"head": 9,
+"sx": 19,
+"sy": 2,
+"sz": 19,
+"w": 39
+},
+"groidcinematics:dwemer/delve/flow_court_b": {
+"clear": 21,
+"d": 35,
+"doors": 2,
+"floor": 725,
+"h": 13,
+"head": 9,
+"sx": 16,
+"sy": 2,
+"sz": 17,
+"w": 35
+},
+"groidcinematics:dwemer/delve/flow_court_c": {
+"clear": 41,
+"d": 45,
+"doors": 3,
+"floor": 1705,
+"h": 12,
+"head": 7,
+"sx": 22,
+"sy": 2,
+"sz": 22,
+"w": 45
+},
+"groidcinematics:dwemer/delve/flow_entrance": {
+"clear": 25,
+"d": 29,
+"doors": 4,
+"floor": 657,
+"h": 12,
+"head": 7,
+"sx": 14,
+"sy": 2,
+"sz": 14,
+"w": 29
+},
+"groidcinematics:dwemer/delve/flow_guardian": {
+"clear": 41,
+"d": 45,
+"doors": 1,
+"floor": 1689,
+"h": 17,
+"head": 12,
+"sx": 22,
+"sy": 2,
+"sz": 22,
+"w": 45
+},
+"groidcinematics:dwemer/delve/raldbthar": {
+"clear": 9,
+"d": 64,
+"doors": 4,
+"floor": 5168,
+"h": 41,
+"head": 14,
+"sx": 36,
+"sy": 4,
+"sz": 18,
+"w": 85
+},
 "groidcinematics:frozen/delve/axe_hall": {
 "clear": 3,
 "d": 19,
@@ -3371,6 +4139,18 @@
 "sz": 7,
 "w": 48
 },
+"groidcinematics:frozen/delve/frost_pits": {
+"clear": 19,
+"d": 102,
+"doors": 8,
+"floor": 14920,
+"h": 55,
+"head": 18,
+"sx": 19,
+"sy": 14,
+"sz": 19,
+"w": 109
+},
 "groidcinematics:frozen/delve/frozen_corridor": {
 "clear": 3,
 "d": 13,
@@ -3454,6 +4234,18 @@
 "sy": 4,
 "sz": 2,
 "w": 19
+},
+"groidcinematics:frozen/delve/glacier_halls": {
+"clear": 21,
+"d": 128,
+"doors": 8,
+"floor": 21906,
+"h": 56,
+"head": 5,
+"sx": 14,
+"sy": 2,
+"sz": 67,
+"w": 128
 },
 "groidcinematics:frozen/delve/glacier_heart": {
 "clear": 5,
@@ -4067,6 +4859,18 @@
 "sz": 2,
 "w": 31
 },
+"groidcinematics:magnetic/delve/artificer_works": {
+"clear": 31,
+"d": 101,
+"doors": 8,
+"floor": 15864,
+"h": 67,
+"head": 4,
+"sx": 19,
+"sy": 3,
+"sz": 70,
+"w": 85
+},
 "groidcinematics:magnetic/delve/boss_arena": {
 "clear": 17,
 "d": 77,
@@ -4462,6 +5266,18 @@
 "sy": 9,
 "sz": 8,
 "w": 27
+},
+"groidcinematics:magnetic/delve/marble_forge": {
+"clear": 17,
+"d": 81,
+"doors": 8,
+"floor": 7997,
+"h": 99,
+"head": 9,
+"sx": 40,
+"sy": 3,
+"sz": 40,
+"w": 81
 },
 "groidcinematics:magnetic/delve/nest_heart": {
 "clear": 13,
@@ -5086,6 +5902,18 @@
 "sy": 1,
 "sz": 3,
 "w": 13
+},
+"groidcinematics:sanctum/delve/darkest_altar": {
+"clear": 24,
+"d": 166,
+"doors": 8,
+"floor": 13033,
+"h": 99,
+"head": 38,
+"sx": 30,
+"sy": 3,
+"sz": 128,
+"w": 86
 },
 "groidcinematics:sanctum/delve/dormitory": {
 "clear": 13,
@@ -5770,6 +6598,18 @@
 "sy": 3,
 "sz": 9,
 "w": 31
+},
+"groidcinematics:sanctum/delve/void_cathedral": {
+"clear": 19,
+"d": 111,
+"doors": 6,
+"floor": 13615,
+"h": 73,
+"head": 14,
+"sx": 34,
+"sy": 3,
+"sz": 39,
+"w": 69
 },
 "groidcinematics:sanctum/delve/warren": {
 "clear": 5,
@@ -6659,6 +7499,18 @@
 "sz": 2,
 "w": 7
 },
+"groidcinematics:stone_labyrinth/delve/ruined_prison": {
+"clear": 27,
+"d": 121,
+"doors": 6,
+"floor": 11821,
+"h": 30,
+"head": 6,
+"sx": 30,
+"sy": 19,
+"sz": 83,
+"w": 70
+},
 "groidcinematics:stone_labyrinth/delve/sealed_archive": {
 "clear": 8,
 "d": 17,
@@ -6766,6 +7618,18 @@
 "sy": 1,
 "sz": 9,
 "w": 19
+},
+"groidcinematics:stone_labyrinth/delve/tower_ruins": {
+"clear": 30,
+"d": 84,
+"doors": 6,
+"floor": 6202,
+"h": 50,
+"head": 4,
+"sx": 17,
+"sy": 3,
+"sz": 36,
+"w": 70
 },
 "groidcinematics:stone_labyrinth/delve/vault": {
 "clear": 7,
@@ -7090,6 +7954,18 @@
 "sy": 2,
 "sz": 7,
 "w": 13
+},
+"groidcinematics:tomb/delve/catacomb_maze": {
+"clear": 6,
+"d": 133,
+"doors": 8,
+"floor": 17610,
+"h": 22,
+"head": 4,
+"sx": 4,
+"sy": 3,
+"sz": 6,
+"w": 133
 },
 "groidcinematics:tomb/delve/catacombs": {
 "clear": 1,
@@ -7678,6 +8554,18 @@
 "sy": 1,
 "sz": 7,
 "w": 48
+},
+"groidcinematics:tomb/delve/sunken_library": {
+"clear": 51,
+"d": 81,
+"doors": 8,
+"floor": 9232,
+"h": 28,
+"head": 4,
+"sx": 40,
+"sy": 18,
+"sz": 40,
+"w": 91
 },
 "groidcinematics:tomb/delve/tomb_bend": {
 "clear": 3,
@@ -8315,6 +9203,18 @@
 "sz": 13,
 "w": 35
 },
+"groidcinematics:toxic/delve/ancient_lab": {
+"clear": 20,
+"d": 119,
+"doors": 8,
+"floor": 26325,
+"h": 61,
+"head": 4,
+"sx": 13,
+"sy": 3,
+"sz": 105,
+"w": 119
+},
 "groidcinematics:toxic/delve/apartment_chasm": {
 "clear": 6,
 "d": 19,
@@ -8758,6 +9658,18 @@
 "sy": 2,
 "sz": 14,
 "w": 37
+},
+"groidcinematics:toxic/delve/radiation_lab": {
+"clear": 26,
+"d": 73,
+"doors": 8,
+"floor": 7396,
+"h": 34,
+"head": 4,
+"sx": 38,
+"sy": 26,
+"sz": 28,
+"w": 73
 },
 "groidcinematics:toxic/delve/reactor_pit": {
 "clear": 4,

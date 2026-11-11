@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mebahelelderscrollscore:block/crimson_nirnroot_texture"
+  }
+}

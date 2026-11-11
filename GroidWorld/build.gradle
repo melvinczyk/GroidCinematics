@@ -48,6 +48,7 @@ minecraft {
                 if (project.hasProperty('roomset')) property 'groidcine.roomset', project.property('roomset').toString()     // -Pautoshot=roomtool: which set
                 if (project.hasProperty('roomname')) property 'groidcine.roomname', project.property('roomname').toString()  // -Pautoshot=roomtool: which room it edits
                 if (project.hasProperty('delvetheme')) property 'groidcine.delvetheme', project.property('delvetheme').toString()  // and of which set
+                if (project.hasProperty('foesmatch')) property 'groidcine.foesmatch', project.property('foesmatch').toString()     // -Pautoshot=delvefoes: only foes matching this
                 if (project.hasProperty('kotmonly')) property 'kotm.only', project.property('kotmonly').toString()                          // -Pautoshot=kotmfx: which beasts
                 if (project.hasProperty('kotmcam')) property 'kotm.cam', 'true'                                                              // -Pautoshot=kotmall: filmed from above, a husk the target
                 if (project.hasProperty('antonly')) property 'ant.only', project.property('antonly').toString()                             // -Pautoshot=antkraken: which moves
@@ -225,6 +226,8 @@ tasks.named('test', Test).configure {
     useJUnitPlatform()
     // test classes run in parallel JVMs (the Wisp golden tests are the long ones and are split into classes for this)
     maxParallelForks = 4
+    // the delve floor tests load every set's rooms (860, the huge cave rooms among them): the default 512 MB heap runs out
+    maxHeapSize = '2g'
     // the snapshots and the Wisp's case files are read from this mod's folder (tools/, src/test/resources/golden)
     workingDir = projectDir
     if (project.hasProperty('golden.update')) systemProperty 'golden.update', 'true'
