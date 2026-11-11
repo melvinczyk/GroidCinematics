@@ -751,6 +751,52 @@ def mantis():
     save('mantis', d)
 
 
+def manticore():
+    """The Manticore's new clips (docs/ANTARCHY_OVERHAUL.md). Front -z; the scorpion tail (tail, tail2, tail3, sting) curls up over its back
+    (+x on each segment curls it forward); its own `sting` swings tail 77.5 and the sting -90."""
+    d = load('manticore')
+    A = d['animations']
+    idle = A['idle']
+
+    # quill volley: it plants its feet, cocks the tail far back (0.25 s) and whips it forward over its head (0.45 s: the quills leave) twice
+    c = Clip(idle, 1.1)
+    for t0 in (0.0, 0.45):
+        c.key(t0 + 0.2, 'tail', rot=[-30, 0, 0])
+        c.key(t0 + 0.2, 'tail2', rot=[-20, 0, 0])
+        c.key(t0 + 0.2, 'tail3', rot=[-15, 0, 0])
+        c.key(t0 + 0.35, 'tail', rot=[40, 0, 0])
+        c.key(t0 + 0.35, 'tail2', rot=[10, 0, 0])
+        c.key(t0 + 0.35, 'tail3', rot=[-25, 0, 0])
+        c.key(t0 + 0.35, 'sting', rot=[-40, 0, 0])
+    c.key(0.2, 'torso', rot=[-6, 0, 0])
+    c.key(0.35, 'torso', rot=[8, 0, 0])
+    for leg in ('left_leg', 'right_leg'):
+        c.key(0.15, leg, rot=[-14, 0, 0])
+        c.key(0.95, leg, rot=[-14, 0, 0])
+    A['volley'] = c.build()
+
+    # pounce: a crouch (0.2 s), the wings beat down once (0.35 s) and it springs, forelegs reaching (0.4 to 0.7 s), landing on what it hit
+    c = Clip(idle, 1.0)
+    c.key(0.2, 'torso', rot=[8, 0, 0], pos=[0, -4, 2])
+    c.key(0.4, 'torso', rot=[-16, 0, 0], pos=[0, 2, -2])
+    c.key(0.75, 'torso', rot=[10, 0, 0], pos=[0, -2, 0])
+    for w, sgn in (('left_wing', 1), ('right_wing', -1)):
+        c.key(0.2, w, rot=[0, 0, -60 * sgn])
+        c.key(0.35, w, rot=[0, 0, 40 * sgn])
+        c.key(0.6, w, rot=[0, 0, -20 * sgn])
+    for leg in ('left_leg', 'right_leg'):
+        c.key(0.2, leg, rot=[20, 0, 0])
+        c.key(0.45, leg, rot=[-70, 0, 0])
+        c.key(0.75, leg, rot=[-10, 0, 0])
+    for leg in ('back_leg_left', 'back_leg_right'):
+        c.key(0.2, leg, rot=[-20, 0, 0])
+        c.key(0.45, leg, rot=[50, 0, 0])
+    c.key(0.45, 'jaw', rot=[30, 0, 0])
+    c.key(0.75, 'jaw', rot=[-4, 0, 0])
+    A['pounce'] = c.build()
+    save('manticore', d)
+
+
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if which in ('all', 'kraken'):
@@ -762,6 +808,9 @@ if __name__ == '__main__':
     if which in ('all', 'king'):
         king()
         print('king')
+    if which in ('all', 'manticore'):
+        manticore()
+        print('manticore')
     if which in ('all', 'mantis'):
         mantis()
         print('mantis')

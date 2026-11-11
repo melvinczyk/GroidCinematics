@@ -49,7 +49,8 @@ final class StratosharkBrain {
         mind.runs(2, 3);
         mind.add("dive", r -> s.brainCanDive(r.target()) ? (role == 0 && packSize > 1 ? 1 : 4) + (onBlindSide() ? 4 : 0) : 0, r -> s.brainDive(r.target())).cooldown(30);
         mind.add("snap", r -> r.distance() <= 4.5 && r.target() != null && s.hasLineOfSight(r.target()) ? 3 + (role == 0 ? 3 : 0) : 0, r -> startSnap()).cooldown(26);
-        mind.add("halo_throw", r -> canHalo(r) ? 2 + (role == 0 ? 3 : 0) + (r.ranged() ? 3 : 0) + (r.fleeing() ? 2 : 0) : 0, r -> startHalo(r.target())).cooldown(120);
+        // the halo is the bait's (or a lone shark's): four sharks all throwing halos was a firing line, not a pack (in game, 2026-11-11)
+        mind.add("halo_throw", r -> canHalo(r) && (role == 0 || packSize == 1) ? 3 + (r.ranged() ? 3 : 0) + (r.fleeing() ? 2 : 0) : 0, r -> startHalo(r.target())).cooldown(140);
         mind.add("breach", r -> canBreach(r) ? 6 + (r.aloft() ? 3 : 0) : 0, r -> startBreach()).cooldown(100);
         mind.add("feeding_spiral", r -> role == 0 && packSize >= 3 && r.distance() < 16 ? 3 : 0, r -> callSpiral(r.target())).cooldown(400);
     }

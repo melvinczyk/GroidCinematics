@@ -930,6 +930,25 @@ def mantis_bloom():
 MANTIS = [mantis_bloom]
 
 
+# ------------------------------------------------------------------------------------------------ the Manticore
+
+def manticore_quill():
+    """`manticore_quill`: one of the spines its tail throws: a long black barb, red at the root like the tail it came from, a pale point and two
+    small barbs near the tip. Points along +z. `wobble` shivers it (stuck in a block); `stuck` holds."""
+    t = Pack(64, 64)
+    shaft = lambda f, x, y, w, h: shade((40, 30, 40) if y < h * 0.7 else (150, 60, 60), FACE_LIGHT[f])
+    tip = lambda f, x, y, w, h: shade((230, 220, 200), FACE_LIGHT[f])
+    cubes = [t.put([-0.5, -0.5, -10], [1, 1, 16], shaft), t.put([-0.35, -0.35, 6], [0.7, 0.7, 3], tip),
+             t.put([-1.5, -0.25, 3], [1, 0.5, 2], shaft, rot=[0, -30, 0], pivot=[0, 0, 4]), t.put([0.5, -0.25, 3], [1, 0.5, 2], shaft, rot=[0, 30, 0], pivot=[0, 0, 4])]
+    bones = [bone('root', []), {'name': 'q', 'parent': 'root', 'pivot': [0, 0, -10], 'cubes': cubes}]
+    write('manticore_quill', geo('manticore_quill', 64, 64, bones), t,
+          {'wobble': clip(0.4, {'q': {'rotation': sampled(lambda u: [6 * math.exp(-u * 8) * math.sin(u * 60), 0, 0], 0.4, 0.02)}}, hold=True),
+           'stuck': clip(0.05, {'q': {'rotation': smooth([(0, [0, 0, 0])])}}, hold=True)})
+
+
+MANTICORE = [manticore_quill]
+
+
 NIGHTMARE = [nightmare_cocoon]
 
 
@@ -939,7 +958,7 @@ KRAKEN = [kraken_tentacle, kraken_rupture, kraken_arc, kraken_ink, kraken_ink_gl
 
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
-    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN), ('nightmare', NIGHTMARE), ('basilisk', BASILISK), ('scorpion', SCORPION), ('hercules', HERCULES), ('stratoshark', STRATOSHARK), ('mantis', MANTIS)):
+    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN), ('nightmare', NIGHTMARE), ('basilisk', BASILISK), ('scorpion', SCORPION), ('hercules', HERCULES), ('stratoshark', STRATOSHARK), ('mantis', MANTIS), ('manticore', MANTICORE)):
         for f in fs:
             if which in ('all', group):
                 f()

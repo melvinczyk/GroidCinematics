@@ -63,7 +63,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
+public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
    private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("walk");
    private static final RawAnimation FLY_ANIM = RawAnimation.begin().thenLoop("fly");
@@ -117,6 +117,12 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
    private int airborneTicks;
    private int lastControllerState = 0;
    private int missingOwnerTicks;
+
+   // GROID: its mind (MantisBrain, docs/ANTARCHY_OVERHAUL.md) and its clips, on their own controller
+   final MantisBrain brain = new MantisBrain(this);
+   private static final software.bernie.geckolib.core.animation.RawAnimation FEINT_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("feint");
+   private static final software.bernie.geckolib.core.animation.RawAnimation CATCH_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("catch");
+   private static final software.bernie.geckolib.core.animation.RawAnimation DISPLAY_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("display");
 
    public MantisEntity(EntityType<? extends MantisEntity> entityType, Level level) {
       super(entityType, level);
@@ -212,7 +218,64 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
       return navigation;
    }
 
+   // ---- GROID: the brain's hands (MantisBrain)
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
+   }
+
+   @Override
+   public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+      float pre = this.getHealth();
+      boolean hurt = super.hurt(source, amount);
+      if (hurt && !this.level().isClientSide) this.brain.hurt(source, Math.max(0.0F, pre - this.getHealth()));
+      return hurt;
+   }
+
+   boolean brainCanStrike(@Nullable LivingEntity t) {
+      return t != null && this.attackAnimationTicks <= 0 && this.canBeginCommittedAttack(t);
+   }
+
+   void brainStrike(@Nullable LivingEntity t) {
+      if (t != null) this.beginCommittedAttack(t);
+   }
+
+   void brainClip(String name) {
+      this.triggerAnim("brain_action", name);
+   }
+
+   void brainStop() {
+      this.getNavigation().stop();
+   }
+
+   void brainYaw(float yaw) {
+      this.setYRot(yaw);
+      this.setYHeadRot(yaw);
+      this.yBodyRot = yaw;
+   }
+
+   void brainFace(Vec3 at, float max) {
+      Vec3 d = at.subtract(this.position());
+      if (d.horizontalDistanceSqr() > 1.0E-4D) this.brainYaw(this.approachYaw(this.getYRot(), (float)(Mth.atan2(d.z, d.x) * (180D / Math.PI)) - 90.0F, max));
+   }
+
+   net.minecraft.world.damagesource.DamageSource brainDamage() {
+      return this.damageSources().mobAttack(this);
+   }
+
+   float brainAttackDamage() {
+      return (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+   }
+
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+      controllers.add(new AnimationController<>(this, "brain_action", 2, state -> software.bernie.geckolib.core.object.PlayState.STOP).triggerableAnim("feint", FEINT_ANIM)
+            .triggerableAnim("catch", CATCH_ANIM).triggerableAnim("display", DISPLAY_ANIM));
       controllers.add(new AnimationController[]{new AnimationController(this, "main_controller", 3, this::mainAnimController)});
    }
 
@@ -372,6 +435,8 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
          }
 
          LivingEntity target = this.getTarget();
+         this.brain.tick(target);
+         if (this.brain.busy()) this.brain.tickMove(target);     // GROID: a brain move has the body
          if (target != null && target.isAlive()) {
             this.onActiveTarget(target);
             this.getLookControl().setLookAt(target, 30.0F, 30.0F);
@@ -504,7 +569,7 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
    }
 
    protected boolean isAttackLocked() {
-      return this.attackAnimationTicks > 0;
+      return this.attackAnimationTicks > 0 || this.brain.busy();
    }
 
    protected boolean canBeginCommittedAttack(LivingEntity target) {
@@ -748,8 +813,16 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
          if (!MantisEntity.this.isAttackLocked()) {
             LivingEntity target = MantisEntity.this.getTarget();
             if (target != null && target.isAlive()) {
-               if (MantisEntity.this.mayPressAttack() && MantisEntity.this.canBeginCommittedAttack(target)) {
-                  MantisEntity.this.beginCommittedAttack(target);
+               Boolean watched = MantisEntity.this.brain.watched();
+               if (MantisEntity.this.mayPressAttack() && MantisEntity.this.brain.act(target)) {
+                  // GROID: the brain picked (strike, feint, catch, display)
+               } else if (watched != null && watched && MantisEntity.this.mayPressAttack()) {
+                  // GROID: watched, it holds still
+                  MantisEntity.this.getNavigation().stop();
+                  MantisEntity.this.getLookControl().setLookAt(target, 30.0F, 30.0F);
+               } else if (watched != null && !watched && MantisEntity.this.mayPressAttack()) {
+                  // GROID: not watched, it darts in
+                  MantisEntity.this.getNavigation().moveTo(target, MantisEntity.this.getCombatSpeed() * 1.6D);
                } else {
                   MantisEntity.this.getLookControl().setLookAt(target, 30.0F, 30.0F);
                   if (--this.repathTicks <= 0) {
