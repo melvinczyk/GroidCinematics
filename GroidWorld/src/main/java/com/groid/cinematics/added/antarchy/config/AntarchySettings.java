@@ -343,7 +343,7 @@ public final class AntarchySettings {
    private static int basiliskXpReward = 50;
    private static int basiliskAttackAnimTicks = 18;
    private static int basiliskAttackDamageTick = 9;
-   private static int basiliskHissCooldownTicks = 600;
+   private static int basiliskHissCooldownTicks = 240;     // GROID: was 600; the gaze is now telegraphed (basilisk_glare) and part of the fight
    private static double basiliskAttackReach = 3.0D;
    private static double basiliskGazeRange = 12.0D;
    private static double basiliskGazeDotThreshold = 0.64D;

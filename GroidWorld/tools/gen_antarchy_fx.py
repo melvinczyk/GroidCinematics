@@ -583,6 +583,85 @@ def nightmare_cocoon():
           {'close': clip(0.8, close, hold=True), 'open': clip(0.5, opening, hold=True)})
 
 
+# ------------------------------------------------------------------------------------------------ the Basilisk
+
+BASILISK_TEX = os.path.join(RES, 'textures', 'antarchy', 'entity', 'basilisk.png')
+
+
+def basilisk_shed():
+    """`basilisk_shed`: the skin it sheds: its own model and idle pose, its texture bleached to the dry grey-ivory of a cast skin, the scale
+    pattern kept as darker seams (drawn translucent). Plays its idle frozen (`still`), then `slump`: the empty skin sags flat."""
+    g = json.load(open(os.path.join(RES, 'geo', 'antarchy', 'basilisk.geo.json')))
+    a = json.load(open(os.path.join(RES, 'animations', 'antarchy', 'basilisk.animation.json')))
+    src = Image.open(BASILISK_TEX).convert('RGBA')
+    out = Image.new('RGBA', src.size)
+    px, po = src.load(), out.load()
+    for y in range(src.size[1]):
+        for x in range(src.size[0]):
+            r, gg, b, al = px[x, y]
+            if al == 0:
+                continue
+            lum = (r * 0.3 + gg * 0.59 + b * 0.11) / 255
+            v = int(150 + 95 * lum)
+            po[x, y] = (v, int(v * 0.97), int(v * 0.86), 170 if lum > 0.25 else 120)
+    idle = a['animations']['idle']
+    still = {'animation_length': 0.05, 'loop': 'hold_on_last_frame', 'bones': {}}
+    for b, ch in idle['bones'].items():
+        still['bones'][b] = {}
+        for c, v in ch.items():
+            k = sorted(v, key=float)[0] if isinstance(v, dict) and 'vector' not in v else None
+            val = v[k] if k else v
+            vec = val if isinstance(val, list) else (val.get('post', val).get('vector') if isinstance(val, dict) else val)
+            still['bones'][b][c] = {'0': {'post': {'vector': vec}}}
+    slump = json.loads(json.dumps(still))
+    slump['animation_length'] = 1.5
+    slump['bones'].setdefault('Basilisk', {})['scale'] = smooth([(0, [1, 1, 1]), (1.5, [1.08, 0.25, 1.04])])
+    for b in ('neck_1', 'neck_2', 'neck_3'):
+        slump['bones'].setdefault(b, {})['rotation'] = smooth([(0, [0, 0, 0]), (1.2, [28, 0, 0])])
+    d = os.path.join(RES, 'geo', 'antarchy', 'prop')
+    json.dump(g, open(os.path.join(d, 'basilisk_shed.geo.json'), 'w'))
+    d = os.path.join(RES, 'animations', 'antarchy', 'prop')
+    json.dump({'format_version': '1.8.0', 'animations': {'still': still, 'slump': slump}}, open(os.path.join(d, 'basilisk_shed.animation.json'), 'w'))
+    out.save(os.path.join(RES, 'textures', 'antarchy', 'prop', 'basilisk_shed.png'))
+
+
+def basilisk_glare():
+    """`basilisk_glare`: the gaze made visible: from the eyes, a cone of eight thin rings of sickly yellow-green light widening and fading
+    toward the target, a hot core of two slit pupils at the mouth of the cone. Drawn translucent and full bright; +z toward the target.
+    `charge` grows the cone out along its length while the rings turn; `flash` swells and drops it (the gaze lands)."""
+    t = Pack(256, 128)
+    bones = [bone('root', [])]
+    charge, flash = {}, {}
+    for i in range(8):
+        r = 2 + i * 2.2
+        z = 4 + i * 9
+        a = int(230 - i * 22)
+        col = (int(200 - i * 8), 255, int(90 + i * 10), 255)
+        glow_col = (210, 255, 120, max(40, a))
+        cubes = []
+        for k in range(8):
+            ang = 2 * math.pi * k / 8
+            w = 2 * r * math.tan(math.pi / 8) + 0.6
+            cx, cy = math.sin(ang) * r, math.cos(ang) * r
+            cubes.append(t.put([cx - w / 2, cy - 0.3, z], [w, 0.6, 0.6], lambda f, x, y, w_, h_, c=col: shade(c, 1.0), glow=lambda f, x, y, w_, h_, g=glow_col: g,
+                               rot=[0, 0, math.degrees(ang)], pivot=[cx, cy, z]))
+        name = 'ring%d' % i
+        bones.append({'name': name, 'parent': 'root', 'pivot': [0, 0, z], 'cubes': cubes})
+        d0 = 0.04 * i
+        charge[name] = {'scale': smooth([(0, [0, 0, 0]), (d0, [0, 0, 0]), (d0 + 0.25, [1.1, 1.1, 1]), (d0 + 0.35, [1, 1, 1])]),
+                        'rotation': linear([(0, [0, 0, 0]), (1.2, [0, 0, 180 * (1 if i % 2 else -1)])])}
+        flash[name] = {'scale': smooth([(0, [1, 1, 1]), (0.08, [1.5, 1.5, 1]), (0.3, [0.05, 0.05, 1])])}
+    pupil = lambda f, x, y, w_, h_: (255, 250, 150, 255)
+    bones.append({'name': 'pupils', 'parent': 'root', 'pivot': [0, 0, 1],
+                  'cubes': [t.put([-3.5, -1.5, 0], [1, 3, 1], pupil, glow=pupil), t.put([2.5, -1.5, 0], [1, 3, 1], pupil, glow=pupil)]})
+    charge['pupils'] = {'scale': sampled(lambda u: [1, 1 + 0.4 * math.sin(u * 30), 1], 1.2, 0.05)}
+    flash['pupils'] = {'scale': smooth([(0, [1, 1, 1]), (0.08, [2, 2.4, 1]), (0.3, [0, 0, 0])])}
+    write('basilisk_glare', geo('basilisk_glare', 256, 128, bones), t, {'charge': clip(1.2, charge, loop=True), 'flash': clip(0.3, flash, hold=True)})
+
+
+BASILISK = [basilisk_shed, basilisk_glare]
+
+
 NIGHTMARE = [nightmare_cocoon]
 
 
@@ -592,7 +671,7 @@ KRAKEN = [kraken_tentacle, kraken_rupture, kraken_arc, kraken_ink, kraken_ink_gl
 
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
-    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN), ('nightmare', NIGHTMARE)):
+    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN), ('nightmare', NIGHTMARE), ('basilisk', BASILISK)):
         for f in fs:
             if which in ('all', group):
                 f()

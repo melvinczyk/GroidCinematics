@@ -253,3 +253,12 @@ shut on nothing, it is open 1.2 s), Tail spike (`tail_spike_l/_r`, it spins up t
 Close in with nothing that fits, it squares up to the target (it had stood beside players). Hits throw `antarchy_black_spark` (Cursed Fate's black
 flash frames). In game (free fight, the player sidestepping): 12 picks in 40 s, all six moves. Not done: Eclipse leaving a biting portal fragment
 in phase two.
+
+### Basilisk: built (2026-11-11), stopped mid-test
+
+`BasiliskBrain`: bite (its cone), Strike (`strike` clip, leads the target, poison, hangs open 1.1 s), Coil (`coil` clip, the tail ring pins a target
+at its back or flank, three squeezes; 5 % of its health makes it let go), Shed (below half health once: `basilisk_shed` skin left behind, it goes
+invisible and comes round the flank into a Strike), the gaze readable (`basilisk_glare` cone while the hiss charges; when it lands the ground under
+the victim crusts to stone for 12 s, restored after, mobGriefing only). Gaze cooldown 600 -> 240, the first one 4 s into a fight. Watched: strike,
+coil, shed, free fight (bite/strike/coil picked). Not yet watched: the glare (the dev shots stood the player just outside the 12-block gaze range;
+moved to 10).

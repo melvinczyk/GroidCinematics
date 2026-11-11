@@ -427,6 +427,68 @@ def nightmare():
     save('nightmare', d)
 
 
+def basilisk():
+    """The Basilisk's new clips (docs/ANTARCHY_OVERHAUL.md, the Basilisk). Front -z, the neck rises from upper_body to the head; the tail (five
+    segments) already lies curled to one side in its idle: the Coil closes that ring."""
+    d = load('basilisk')
+    A = d['animations']
+    idle = A['idle']
+    NECK = ['neck', 'neck_1', 'neck_2', 'neck_3']
+    TAIL = ['tail', 'tail_2', 'tail_3', 'tail_4', 'tail_5']
+
+    # strike: it draws the neck back into an S (0.2 to 0.55 s), then shoots it straight at the target, jaw wide, contact 0.75 s; it hangs
+    # extended (the opening) and draws back.
+    c = Clip(idle, 1.4)
+    for i, b in enumerate(NECK):
+        c.key(0.2, b, rot=[(-22, 30, -28, 24)[i] * 0.5, 0, 0])
+        c.key(0.55, b, rot=[(-22, 30, -28, 24)[i], 0, 0])
+        c.key(0.75, b, rot=[(26, -8, 12, -6)[i], 0, 0])
+        c.key(1.0, b, rot=[(24, -6, 10, -4)[i], 0, 0])
+    c.key(0.55, 'head', rot=[-18, 0, 0])
+    c.key(0.75, 'head', rot=[-8, 0, 0])
+    c.key(0.55, 'jaw', rot=[-10, 0, 0])
+    c.key(0.7, 'jaw', rot=[28, 0, 0])
+    c.key(0.8, 'jaw', rot=[-24, 0, 0])
+    c.key(0.55, 'upper_body', rot=[-8, 0, 0], pos=[0, 0, 6])
+    c.key(0.75, 'upper_body', rot=[10, 0, 0], pos=[0, 0, -12])
+    c.key(1.0, 'upper_body', rot=[8, 0, 0], pos=[0, 0, -10])
+    for i, b in enumerate(TAIL):
+        c.key(0.55, b, rot=[0, -10, 0])
+        c.key(0.8, b, rot=[0, 8, 0])
+    for side in ('eye_brow_l', 'eye_brow_r'):
+        c.key(0.5, side, rot=[-25, 0, 0])
+    A['strike'] = c.build()
+
+    # coil: the tail swings round and closes its ring tight and high (what it holds is pinned inside), the neck arching over it and the head
+    # looking down into the ring; the squeeze pulses (0.9, 1.5, 2.1 s) and lets go at 2.6 s.
+    c = Clip(idle, 3.0)
+    for i, b in enumerate(TAIL):
+        c.key(0.35, b, rot=[-6, 18, 0])
+        for k, tt in enumerate((0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4)):
+            tight = 1.0 if k % 2 else 0.85
+            c.key(tt, b, rot=[-10 * tight, (22, 18, 16, 20, 22)[i] * tight, 0], pos=[0, 2 if i else 0, 0])
+        c.key(2.6, b, rot=[0, -6, 0])
+    c.key(0.6, 'upper_body', rot=[0, -26, 0])
+    c.key(2.4, 'upper_body', rot=[0, -26, 0])
+    for i, b in enumerate(NECK):
+        c.key(0.6, b, rot=[(-6, 18, -10, 20)[i], (-12, -10, -8, 0)[i], 0])
+        c.key(2.4, b, rot=[(-6, 18, -10, 20)[i], (-12, -10, -8, 0)[i], 0])
+    c.key(0.6, 'head', rot=[24, -10, 0])
+    for tt in (0.9, 1.5, 2.1):
+        c.key(tt - 0.1, 'jaw', rot=[10, 0, 0])
+        c.key(tt, 'jaw', rot=[-20, 0, 0])
+    A['coil'] = c.build()
+
+    # shed: a shudder down its length (the skin splits); it goes from head to tail in a wave
+    c = Clip(idle, 0.8)
+    for i, b in enumerate(['head'] + NECK[::-1] + ['upper_body'] + TAIL):
+        t0 = 0.08 + 0.06 * i
+        c.key(t0, b, rot=[0, 0, 8 if i % 2 else -8], scale=[1.06, 1.06, 1.06])
+        c.key(t0 + 0.12, b, rot=[0, 0, 0], scale=[1, 1, 1])
+    A['shed'] = c.build()
+    save('basilisk', d)
+
+
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if which in ('all', 'kraken'):
@@ -438,6 +500,9 @@ if __name__ == '__main__':
     if which in ('all', 'king'):
         king()
         print('king')
+    if which in ('all', 'basilisk'):
+        basilisk()
+        print('basilisk')
     if which in ('all', 'nightmare'):
         nightmare()
         print('nightmare')
