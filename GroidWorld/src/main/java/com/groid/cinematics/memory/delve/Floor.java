@@ -211,7 +211,7 @@ final class Floor {
         for (Theme.Piece p : theme.pieces())
             if (shapes.containsKey(p.id()) && !p.id().equals(theme.start()) && !p.id().equals(theme.guardian()) && !p.id().equals(theme.bossRoom())) pool.add(shapes.get(p.id()));
         BoundingBox bounds = new BoundingBox(origin.getX() - REACH, origin.getY() - BELOW, origin.getZ() - REACH, origin.getX() + REACH, origin.getY() + ABOVE, origin.getZ() + REACH);
-        Layout l = Layout.flow(start, guardian, pool, script, origin, bounds, r);
+        Layout l = Layout.flow(start, guardian, pool, Flow.withGrand(script, pool), origin, bounds, r);
         if (l == null) return null;
         f.stitches.addAll(l.stitches);
         for (int i = 0; i < l.rooms.size(); i++) {

@@ -131,3 +131,21 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
 - **Saint's Dragons** by Leon Saint (MIT, 0.9.88): the Draconian Swarm (Latcher, Winged, Whettled) only, in `added/saintsdragons`, as the post-Azazel null mobs.
   Their async dragon pathfinder is replaced by the vanilla flying path; no Nucleus, armour, config. **TODO (post-Azazel): no spawns yet** (docs/proposals/POST_AZAZEL.md).
   `/groid null summon latcher|winged|whettled [count]|cleanup`.
+
+## Delve expansion: Mebahel's Creatures, the Automaton, the Dead Horn (2026-11-11)
+
+- **Mebahel's Creatures: Dwarven Automatons** 1.4.0 and **Draugr Invasion** 2.2.1 by Mebahel (Fabric, **CC0-1.0**), with the parts of **Mebahel's API** 1.1.5
+  and **Elder Scrolls Core** 1.4.0 (CC0) they use: ported from Fabric to Forge into `added/mebahel` by `tools/port_mebahel.py` (decompiled, Fabric intermediary
+  names mapped to Mojang's by `tools/intermediary_to_moj.py`; Fabric registries, events and networking rewritten for Forge, marked `GROID`; bug fixes
+  marked `GROID FIX`). Every mob, its projectiles, particles and sounds; the building blocks of their dungeons. Their dungeon pieces are the Dwemer Ruin and
+  Draugr Barrow delve sets (`docs/delve/MEBAHEL.md`, `tools/make_mebahel_rooms.py`). Groid World needs none of the four mods.
+- **Mobs of Mythology** 3.1.0 by Pixel Dream Studios et al. (**MIT**): the **Automaton** (`added/mythology`), moved from AzureLib to GeckoLib.
+- **Dodo's Mobs** 1.0.1 beta by dodo3737 (no licence stated: All Rights Reserved by default; ported on the owner's instruction for the private pack, like the
+  other ARR ports): the **Dead Horn** and the machinery it fights with (`added/dodo`, `tools/port_dodo.py`). Its other bosses, items and structures are not ported.
+- **Cave rooms** (2026-11-11, `tools/make_cave_ports.py`, `tools/cave_wrap.py`): whole structures of mods in the Test modpack, kept block for block inside a
+  delve cave, their own blocks replaced by vanilla ones (the mods are not in the pack and are not needed): **Call From The Depth** (ancient prison, catacombs,
+  ancient library, ancient tower ruins, marble forge, sacrificial bastion, deep darkest altar), **More Bosses** (workshop), **Ember and Icicle** (ice sentinel
+  dungeon), **Travel Optics** (ancient laboratory, lava pit, radiation room, void cathedral), **Antarchy** (fallen kingdom castle, toreterror arena, basilisk
+  lair, ruined prison; permission as above), **Lost Architects** (artificer's workshop), **Thunder Relics** (thunder court). Structures only, used on the
+  owner's instruction for the private pack, like the other reference ports (`tools/port_reference.py`). Elder Scrolls Core's six **standing stones** are
+  ported as blocks (`mb_<stone>_standing_stone`, CC0) without their blessing.

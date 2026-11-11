@@ -5,6 +5,7 @@ import com.groid.cinematics.added.mebahel.core.block.block.GlowingWallMushroomBl
 import com.groid.cinematics.added.mebahel.core.block.block.HangingMossBlock;
 import com.groid.cinematics.added.mebahel.core.block.block.HangingMossPlantBlock;
 import com.groid.cinematics.added.mebahel.core.block.block.NirnrootBlock;
+import com.groid.cinematics.added.mebahel.core.block.block.StandingStoneBlock;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
 /**
  * GROID: the plants of Elder Scrolls Core the Mebahel dungeons are dressed with (nirnroot, crimson nirnroot, deathbell, hanging moss, glowing wall
- * mushrooms), as groidcinematics:mb_&lt;original id&gt;. Its standing stones, alchemy, lockpicking and soul gems are not ported.
+ * mushrooms), as groidcinematics:mb_&lt;original id&gt;. Its standing stones are ported as stones (StandingStoneBlock); its alchemy, lockpicking and soul gems are not.
  */
 public final class ModBlocks {
    public static Block GLOWING_WALL_MUSHROOM;
@@ -34,5 +35,9 @@ public final class ModBlocks {
       DEATHBELL = r.add("deathbell", new FlowerBlock(MobEffects.POISON, 8, Properties.copy(Blocks.POPPY).noCollission().instabreak().sound(SoundType.GRASS)));
       HANGING_MOSS_PLANT = r.add("hanging_moss_plant", new HangingMossPlantBlock(Properties.copy(Blocks.CAVE_VINES_PLANT).noCollission().instabreak().sound(SoundType.CAVE_VINES).lightLevel((state) -> 0)));
       HANGING_MOSS = r.add("hanging_moss", new HangingMossBlock(Properties.copy(Blocks.CAVE_VINES).noCollission().instabreak().sound(SoundType.CAVE_VINES).lightLevel((state) -> 0)));
+      for (String s : STONES) r.add(s + "_standing_stone", new StandingStoneBlock(Properties.copy(Blocks.STONE).strength(-1.0F, 3600000.0F).noOcclusion()));
    }
+
+   /** The standing stones (docs/delve/MEBAHEL.md): the stone only, unbreakable as in the original, without its blessing. */
+   public static final String[] STONES = {"lover", "ranger", "strider", "thief", "traveler", "warrior"};
 }

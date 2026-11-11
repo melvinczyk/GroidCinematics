@@ -493,7 +493,14 @@ final class MemoryShots {
      */
     static void planDelveFoes() {
         System.setProperty("groidcine.fightlog", "true");
-        java.util.List<net.minecraft.resources.ResourceLocation> types = com.groid.cinematics.memory.delve.VariantTypes.ids();
+        java.util.List<net.minecraft.resources.ResourceLocation> picked = new java.util.ArrayList<>(com.groid.cinematics.memory.delve.VariantTypes.ids());
+        String match = System.getProperty("groidcine.foesmatch");                      // -Pfoesmatch=<regex>: only these foes (e.g. "mb_|myth_|dodo_")
+        if (match != null) {
+            picked = new java.util.ArrayList<>(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKeys());
+            picked.removeIf(t -> !java.util.regex.Pattern.compile(match).matcher(t.toString()).find());
+            picked.sort(java.util.Comparator.comparing(Object::toString));
+        }
+        final java.util.List<net.minecraft.resources.ResourceLocation> types = picked;
         for (int i = 0; i < types.size(); i += 3) {
             final int from = i;
             AutoShot.step((mc, p) -> {

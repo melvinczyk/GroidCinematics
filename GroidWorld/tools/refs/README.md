@@ -15,3 +15,6 @@ here, under their names inside the jar; never run anything from a jar.
 
 The jars are in the test instance (`~/curseforge/minecraft/Instances/Test modpack/mods/`). `docs/delve/REFERENCES.md` lists every mod's
 structure library and what each piece is good for.
+
+Also here (2026-11-11, the Mebahel sets and every set's huge cave rooms): `mebahel_dw/`, `mebahel_dr/`, `mebahel_es/` (Mebahel, CC0), `antarchy/`, `cftd/`, `eai/`, `la/`,
+`morebosses/`, `thunder/`, `travel/`: read by `tools/make_mebahel_rooms.py` and `tools/make_cave_ports.py`; which piece became which room is in `docs/delve/MEBAHEL.md`.

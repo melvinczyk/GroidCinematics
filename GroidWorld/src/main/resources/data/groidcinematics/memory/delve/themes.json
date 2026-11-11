@@ -1038,6 +1038,34 @@
           "kinds": [
             "miniboss"
           ]
+        },
+        {
+          "id": "prison_cavern",
+          "template": "groidcinematics:archaion/ancient_keep/prison_cavern",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "fallen_castle",
+          "template": "groidcinematics:archaion/ancient_keep/fallen_castle",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "miniboss",
+            "nemesis",
+            "hall",
+            "explore"
+          ]
         }
       ],
       "families": [
@@ -1955,6 +1983,33 @@
           "max": 1,
           "kinds": [
             "miniboss"
+          ]
+        },
+        {
+          "id": "toreterror_arena",
+          "template": "groidcinematics:asterion/delve/toreterror_arena",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "miniboss",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "basilisk_lair",
+          "template": "groidcinematics:asterion/delve/basilisk_lair",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
           ]
         }
       ],
@@ -3052,6 +3107,32 @@
           "max": 1,
           "kinds": [
             "miniboss"
+          ]
+        },
+        {
+          "id": "ancient_lab",
+          "template": "groidcinematics:toxic/delve/ancient_lab",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "radiation_lab",
+          "template": "groidcinematics:toxic/delve/radiation_lab",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
           ]
         }
       ],
@@ -4261,6 +4342,32 @@
           "kinds": [
             "miniboss"
           ]
+        },
+        {
+          "id": "catacomb_maze",
+          "template": "groidcinematics:tomb/delve/catacomb_maze",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "sunken_library",
+          "template": "groidcinematics:tomb/delve/sunken_library",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
         }
       ],
       "families": [
@@ -5292,6 +5399,34 @@
           "kinds": [
             "miniboss"
           ]
+        },
+        {
+          "id": "copper_workshop",
+          "template": "groidcinematics:copper/delve/copper_workshop",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "thunder_court",
+          "template": "groidcinematics:copper/delve/thunder_court",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "miniboss",
+            "nemesis",
+            "hall",
+            "explore"
+          ]
         }
       ],
       "families": [
@@ -5377,6 +5512,13 @@
           "role": "summoner",
           "cost": 6,
           "min": 2,
+          "weight": 3
+        },
+        {
+          "entity": "groidcinematics:myth_automaton",
+          "role": "brute",
+          "cost": 7,
+          "min": 1,
           "weight": 3
         }
       ],
@@ -6359,6 +6501,33 @@
           "kinds": [
             "miniboss"
           ]
+        },
+        {
+          "id": "glacier_halls",
+          "template": "groidcinematics:frozen/delve/glacier_halls",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "frost_pits",
+          "template": "groidcinematics:frozen/delve/frost_pits",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "miniboss",
+            "hall",
+            "explore"
+          ]
         }
       ],
       "families": [
@@ -6442,6 +6611,27 @@
         {
           "entity": "twilightforest:unstable_ice_core",
           "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 3
+        },
+        {
+          "entity": "groidcinematics:mb_draugr",
+          "role": "melee",
+          "cost": 2,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "groidcinematics:mb_draugr_archer",
+          "role": "ranged",
+          "cost": 2,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:mb_draugr_wight",
+          "role": "melee",
           "cost": 4,
           "min": 1,
           "weight": 3
@@ -7279,6 +7469,32 @@
           "kinds": [
             "miniboss"
           ]
+        },
+        {
+          "id": "ruined_prison",
+          "template": "groidcinematics:stone_labyrinth/delve/ruined_prison",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "tower_ruins",
+          "template": "groidcinematics:stone_labyrinth/delve/tower_ruins",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
         }
       ],
       "families": [
@@ -8043,6 +8259,33 @@
           "max": 1,
           "kinds": [
             "miniboss"
+          ]
+        },
+        {
+          "id": "artificer_works",
+          "template": "groidcinematics:magnetic/delve/artificer_works",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "marble_forge",
+          "template": "groidcinematics:magnetic/delve/marble_forge",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "miniboss",
+            "hall",
+            "explore"
           ]
         }
       ],
@@ -9454,6 +9697,35 @@
           "kinds": [
             "miniboss"
           ]
+        },
+        {
+          "id": "void_cathedral",
+          "template": "groidcinematics:sanctum/delve/void_cathedral",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "miniboss",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "darkest_altar",
+          "template": "groidcinematics:sanctum/delve/darkest_altar",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "miniboss",
+            "nemesis",
+            "hall",
+            "explore"
+          ]
         }
       ],
       "flow": {
@@ -9470,6 +9742,813 @@
         "post": "netherexp:soul_slate_brick_pillar",
         "light": "soul_lantern",
         "stairs": "netherexp:soul_slate_tile_stairs"
+      }
+    },
+    {
+      "id": "dwemer",
+      "name": "The Dwemer Ruin",
+      "start": "flow_entrance",
+      "guardian": "flow_guardian",
+      "boss_room": "flow_boss",
+      "size": 11,
+      "seal": "minecraft:stone_bricks",
+      "bars": "minecraft:iron_bars",
+      "boss": "groidcinematics:mb_dwarven_centurion",
+      "rooms": [
+        {
+          "id": "dwemer_start",
+          "template": "groidcinematics:dwemer/delve/dwemer_start",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "dwemer_hall",
+          "template": "groidcinematics:dwemer/delve/dwemer_hall",
+          "weight": 10,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "dwemer_works",
+          "template": "groidcinematics:dwemer/delve/dwemer_works",
+          "weight": 10,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "treasure",
+            "explore"
+          ]
+        },
+        {
+          "id": "dwemer_cross",
+          "template": "groidcinematics:dwemer/delve/dwemer_cross",
+          "weight": 10,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "rest",
+            "explore"
+          ]
+        },
+        {
+          "id": "dwemer_gallery",
+          "template": "groidcinematics:dwemer/delve/dwemer_gallery",
+          "weight": 10,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "dwemer_forge",
+          "template": "groidcinematics:dwemer/delve/dwemer_forge",
+          "weight": 10,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "dwemer_cistern",
+          "template": "groidcinematics:dwemer/delve/dwemer_cistern",
+          "weight": 10,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "boon",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "dwemer_passage_1",
+          "template": "groidcinematics:dwemer/delve/dwemer_passage_1",
+          "weight": 10,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "dwemer_passage_2",
+          "template": "groidcinematics:dwemer/delve/dwemer_passage_2",
+          "weight": 10,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "dwemer_passage_3",
+          "template": "groidcinematics:dwemer/delve/dwemer_passage_3",
+          "weight": 10,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "dwemer_passage_4",
+          "template": "groidcinematics:dwemer/delve/dwemer_passage_4",
+          "weight": 8,
+          "max": 2,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "dwemer_passage_5",
+          "template": "groidcinematics:dwemer/delve/dwemer_passage_5",
+          "weight": 8,
+          "max": 2,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "dwemer_stair_down",
+          "template": "groidcinematics:dwemer/delve/dwemer_stair_down",
+          "weight": 8,
+          "max": 2,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "dwemer_stair_up",
+          "template": "groidcinematics:dwemer/delve/dwemer_stair_up",
+          "weight": 8,
+          "max": 2,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "dwemer_lift_shaft",
+          "template": "groidcinematics:dwemer/delve/dwemer_lift_shaft",
+          "weight": 3,
+          "max": 1,
+          "kinds": [
+            "explore"
+          ]
+        },
+        {
+          "id": "raldbthar",
+          "template": "groidcinematics:dwemer/delve/raldbthar",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "blackreach",
+          "template": "groidcinematics:dwemer/delve/blackreach",
+          "weight": 3,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "flow_court",
+          "template": "groidcinematics:dwemer/delve/flow_court",
+          "weight": 14,
+          "max": 2,
+          "kinds": [
+            "miniboss",
+            "nemesis"
+          ]
+        },
+        {
+          "id": "flow_guardian",
+          "template": "groidcinematics:dwemer/delve/flow_guardian",
+          "weight": 0,
+          "max": 0,
+          "kinds": []
+        },
+        {
+          "id": "flow_boss",
+          "template": "groidcinematics:dwemer/delve/flow_boss",
+          "weight": 0,
+          "max": 0,
+          "kinds": []
+        },
+        {
+          "id": "flow_entrance",
+          "template": "groidcinematics:dwemer/delve/flow_entrance",
+          "weight": 0,
+          "max": 0,
+          "kinds": []
+        },
+        {
+          "id": "flow_court_b",
+          "template": "groidcinematics:dwemer/delve/flow_court_b",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "flow_court_c",
+          "template": "groidcinematics:dwemer/delve/flow_court_c",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "dwemer_observatory",
+          "template": "groidcinematics:dwemer/delve/dwemer_observatory",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "dwemer_spires",
+          "template": "groidcinematics:dwemer/delve/dwemer_spires",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "miniboss",
+            "nemesis",
+            "hall",
+            "explore"
+          ]
+        }
+      ],
+      "families": [
+        {
+          "entity": "groidcinematics:mb_dwarven_spider",
+          "role": "melee",
+          "cost": 2,
+          "min": 0,
+          "weight": 12
+        },
+        {
+          "entity": "groidcinematics:mb_dwarven_sphere",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 10
+        },
+        {
+          "entity": "groidcinematics:mb_dwarven_spider_guardian",
+          "role": "skirmisher",
+          "cost": 4,
+          "min": 1,
+          "weight": 6
+        },
+        {
+          "entity": "groidcinematics:myth_automaton",
+          "role": "brute",
+          "cost": 7,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:mb_dwarven_centurion",
+          "role": "brute",
+          "cost": 9,
+          "min": 2,
+          "weight": 3
+        }
+      ],
+      "elites": [
+        "groidcinematics:mb_dwarven_centurion",
+        "groidcinematics:myth_automaton",
+        "groidcinematics:mb_dwarven_spider_guardian"
+      ],
+      "flow": {
+        "link_min": 1,
+        "link_max": 2,
+        "branch_share": 0.4,
+        "branch_link": 1,
+        "loops": 1,
+        "hall_every": 2
+      },
+      "corridor": {
+        "wall": "stone_bricks",
+        "floor": "smooth_stone",
+        "post": "groidcinematics:mb_dwemer_metal_block",
+        "light": "lantern",
+        "stairs": "stone_brick_stairs"
+      }
+    },
+    {
+      "id": "draugr",
+      "name": "The Draugr Barrow",
+      "start": "flow_entrance",
+      "guardian": "flow_guardian",
+      "boss_room": "flow_boss",
+      "size": 11,
+      "seal": "minecraft:stone_bricks",
+      "bars": "minecraft:iron_bars",
+      "boss": "groidcinematics:dodo_dead_horn",
+      "rooms": [
+        {
+          "id": "barrow_hall",
+          "template": "groidcinematics:draugr/delve/barrow_hall",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_hall_wide",
+          "template": "groidcinematics:draugr/delve/barrow_hall_wide",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_shaft",
+          "template": "groidcinematics:draugr/delve/barrow_shaft",
+          "weight": 8,
+          "max": 1,
+          "variants": [
+            "groidcinematics:draugr/delve/barrow_shaft_b"
+          ],
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_court",
+          "template": "groidcinematics:draugr/delve/barrow_court",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_court_hidden",
+          "template": "groidcinematics:draugr/delve/barrow_court_hidden",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_court_deep",
+          "template": "groidcinematics:draugr/delve/barrow_court_deep",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_tombs",
+          "template": "groidcinematics:draugr/delve/barrow_tombs",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_nave",
+          "template": "groidcinematics:draugr/delve/barrow_nave",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_deep",
+          "template": "groidcinematics:draugr/delve/barrow_deep",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_dragon",
+          "template": "groidcinematics:draugr/delve/barrow_dragon",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_lodge",
+          "template": "groidcinematics:draugr/delve/barrow_lodge",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_lodge_low",
+          "template": "groidcinematics:draugr/delve/barrow_lodge_low",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "boon",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_cell",
+          "template": "groidcinematics:draugr/delve/barrow_cell",
+          "weight": 8,
+          "max": 1,
+          "variants": [
+            "groidcinematics:draugr/delve/barrow_cell_b"
+          ],
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "treasure",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_cell_small",
+          "template": "groidcinematics:draugr/delve/barrow_cell_small",
+          "weight": 8,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "rest",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_passage_1",
+          "template": "groidcinematics:draugr/delve/barrow_passage_1",
+          "weight": 10,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "barrow_passage_up",
+          "template": "groidcinematics:draugr/delve/barrow_passage_up",
+          "weight": 8,
+          "max": 2,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "barrow_crossing",
+          "template": "groidcinematics:draugr/delve/barrow_crossing",
+          "weight": 10,
+          "max": 3,
+          "variants": [
+            "groidcinematics:draugr/delve/barrow_crossing_b",
+            "groidcinematics:draugr/delve/barrow_crossing_c"
+          ],
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "barrow_landing",
+          "template": "groidcinematics:draugr/delve/barrow_landing",
+          "weight": 10,
+          "max": 2,
+          "variants": [
+            "groidcinematics:draugr/delve/barrow_landing_b",
+            "groidcinematics:draugr/delve/barrow_landing_c"
+          ],
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "barrow_landing_long",
+          "template": "groidcinematics:draugr/delve/barrow_landing_long",
+          "weight": 8,
+          "max": 2,
+          "variants": [
+            "groidcinematics:draugr/delve/barrow_landing_long_b"
+          ],
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "barrow_corner",
+          "template": "groidcinematics:draugr/delve/barrow_corner",
+          "weight": 10,
+          "max": 3,
+          "variants": [
+            "groidcinematics:draugr/delve/barrow_corner_b"
+          ],
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "barrow_stairwell",
+          "template": "groidcinematics:draugr/delve/barrow_stairwell",
+          "weight": 8,
+          "max": 2,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_spire",
+          "template": "groidcinematics:draugr/delve/barrow_spire",
+          "weight": 3,
+          "max": 1,
+          "kinds": [
+            "explore"
+          ]
+        },
+        {
+          "id": "draugr_fort",
+          "template": "groidcinematics:draugr/delve/draugr_fort",
+          "weight": 4,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "draugr_bastion",
+          "template": "groidcinematics:draugr/delve/draugr_bastion",
+          "weight": 2,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "flow_court",
+          "template": "groidcinematics:draugr/delve/flow_court",
+          "weight": 14,
+          "max": 2,
+          "kinds": [
+            "miniboss",
+            "nemesis"
+          ]
+        },
+        {
+          "id": "flow_guardian",
+          "template": "groidcinematics:draugr/delve/flow_guardian",
+          "weight": 0,
+          "max": 0,
+          "kinds": []
+        },
+        {
+          "id": "flow_boss",
+          "template": "groidcinematics:draugr/delve/flow_boss",
+          "weight": 0,
+          "max": 0,
+          "kinds": []
+        },
+        {
+          "id": "flow_entrance",
+          "template": "groidcinematics:draugr/delve/flow_entrance",
+          "weight": 0,
+          "max": 0,
+          "kinds": []
+        },
+        {
+          "id": "flow_court_b",
+          "template": "groidcinematics:draugr/delve/flow_court_b",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "flow_court_c",
+          "template": "groidcinematics:draugr/delve/flow_court_c",
+          "weight": 10,
+          "max": 1,
+          "kinds": [
+            "miniboss"
+          ]
+        },
+        {
+          "id": "barrow_churchyard",
+          "template": "groidcinematics:draugr/delve/barrow_churchyard",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_stone_circle",
+          "template": "groidcinematics:draugr/delve/barrow_stone_circle",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        },
+        {
+          "id": "barrow_watchtower",
+          "template": "groidcinematics:draugr/delve/barrow_watchtower",
+          "weight": 6,
+          "max": 1,
+          "kinds": [
+            "combat",
+            "elite",
+            "ambush",
+            "hall",
+            "explore"
+          ]
+        }
+      ],
+      "families": [
+        {
+          "entity": "groidcinematics:mb_draugr",
+          "role": "melee",
+          "cost": 2,
+          "min": 0,
+          "weight": 12
+        },
+        {
+          "entity": "groidcinematics:mb_draugr_archer",
+          "role": "ranged",
+          "cost": 2,
+          "min": 0,
+          "weight": 10
+        },
+        {
+          "entity": "groidcinematics:mb_skeleton_warrior",
+          "role": "melee",
+          "cost": 2,
+          "min": 0,
+          "weight": 8
+        },
+        {
+          "entity": "groidcinematics:mb_draugr_scourge",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:mb_draugr_wight",
+          "role": "melee",
+          "cost": 4,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:mb_flame_atronach",
+          "role": "ranged",
+          "cost": 3,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:mb_infernal_draugr",
+          "role": "summoner",
+          "cost": 6,
+          "min": 2,
+          "weight": 3
+        }
+      ],
+      "elites": [
+        "groidcinematics:mb_draugr_overlord",
+        "groidcinematics:mb_infernal_draugr",
+        "groidcinematics:mb_draugr_wight"
+      ],
+      "flow": {
+        "link_min": 1,
+        "link_max": 2,
+        "branch_share": 0.45,
+        "branch_link": 2,
+        "loops": 1,
+        "hall_every": 3
+      },
+      "corridor": {
+        "wall": "stone_bricks",
+        "floor": "cobblestone",
+        "post": "chiseled_stone_bricks",
+        "light": "soul_lantern",
+        "stairs": "stone_brick_stairs"
       }
     }
   ]

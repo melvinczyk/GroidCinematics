@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "half=lower": { "model": "mebahelelderscrollscore:block/strider_standing_stone" },
+    "half=upper": { "model": "mebahelelderscrollscore:block/strider_standing_stone_upper" }
+  }
+}

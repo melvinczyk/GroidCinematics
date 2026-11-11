@@ -95,4 +95,24 @@ class LayoutTest {
         }
         assertTrue(loops >= 40, "too few loops: " + loops);
     }
+
+    /** A huge room (Raldbthar's size) in the pool stands on every floor, not one in a few. */
+    @Test void aHugeRoomStandsOnEveryFloor() {
+        Layout.Shape huge = new Layout.Shape("huge", new Vec3i(85, 41, 64), List.of(c(0, 0, 32, Direction.WEST), c(84, 0, 32, Direction.EAST), c(42, 0, 0, Direction.NORTH)), 2, 1, false, BIG, 20);
+        List<Layout.Shape> pool = new java.util.ArrayList<>(POOL);
+        pool.add(huge);
+        BlockPos o = new BlockPos(0, 64, 0);
+        BoundingBox bounds = new BoundingBox(-Floor.REACH, 64 - Floor.BELOW, -Floor.REACH, Floor.REACH, 64 + Floor.ABOVE, Floor.REACH);
+        int with = 0;
+        for (long seed = 0; seed < 60; seed++) {
+            RandomSource r = RandomSource.create(seed);
+            Flow.Script s = Flow.withGrand(Flow.script(Flow.Style.DEFAULT, 10, (int) (seed % 3), true, true, r), pool);
+            assertTrue(s.beats().contains(Flow.Beat.GRAND), "seed " + seed);
+            Layout l = Layout.flow(HALL, ARENA, pool, s, o, bounds, r);
+            assertNotNull(l, "seed " + seed);
+            if (l.rooms.stream().anyMatch(p -> p.shape.id().equals("huge"))) with++;
+        }
+        assertTrue(with >= 57, "the huge room stood on only " + with + " of 60 floors");
+        assertFalse(Flow.withGrand(Flow.script(Flow.Style.DEFAULT, 10, 0, true, true, RandomSource.create(1)), POOL).beats().contains(Flow.Beat.GRAND), "no huge room, no grand beat");
+    }
 }

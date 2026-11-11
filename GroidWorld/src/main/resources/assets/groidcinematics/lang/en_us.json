@@ -2320,5 +2320,11 @@
   "subtitles.groidcinematics.myth_robotic_voice": "Automaton speaks",
   "entity.groidcinematics.dodo_screen_shake": "Screen Shake",
   "entity.groidcinematics.dodo_cm_falling_block": "Cm Falling Block",
-  "entity.groidcinematics.dodo_witherbreath": "Witherbreath"
+  "entity.groidcinematics.dodo_witherbreath": "Witherbreath",
+  "block.groidcinematics.mb_lover_standing_stone": "The Lover Stone",
+  "block.groidcinematics.mb_ranger_standing_stone": "The Ranger Stone",
+  "block.groidcinematics.mb_strider_standing_stone": "The Strider Stone",
+  "block.groidcinematics.mb_thief_standing_stone": "The Thief Stone",
+  "block.groidcinematics.mb_traveler_standing_stone": "The Traveler Stone",
+  "block.groidcinematics.mb_warrior_standing_stone": "The Warrior Stone"
 }

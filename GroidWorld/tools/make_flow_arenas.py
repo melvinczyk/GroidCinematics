@@ -176,6 +176,25 @@ def _toxic_wall(R, x, z, out, n, tall):
         R.set(x, 3, z, X + "hazmat_warning_block"); R.set(x, 4, z, X + "hazmat_block")
 
 
+MB = "groidcinematics:mb_"
+
+
+def _dwemer_wall(R, x, z, out, n, tall):
+    """Dwemer works: a riser of metal pipe in each rib, a geared housing at its head, Dwemer metal at its foot."""
+    R.set(x, 2, z, MB + "dwemer_metal_block")
+    for y in range(3, min(tall, 11)): R.set(x, y, z, MB + "dwemer_metal_pipe")
+    if n % 2 == 0: R.set(x, min(tall, 11), z, MB + "dwemer_metal_pipe_gear", facing="up")
+
+
+def _draugr_wall(R, x, z, out, n, tall):
+    """A barrow's ribs: burial niches in every other bay, a skull on the slab, deathbell at the foot."""
+    R.set(x, 2, z, "mossy_stone_bricks")
+    if n % 2 == 0:
+        ox, oz = out
+        R.air(x, 4, z); R.air(x, 5, z); R.set(x, 3, z, "stone_brick_slab", type="top"); R.set(x, 4, z, "skeleton_skull", rotation=0)
+        R.set(x + ox, 4, z + oz, "cobblestone"); R.set(x + ox, 5, z + oz, "cobblestone")
+
+
 def _copper_wall(R, x, z, out, n, tall):
     """The furnace ring: a band of copper and a mouth of lava behind bars in every other bay."""
     R.set(x, 3, z, "waxed_cut_copper")
@@ -206,10 +225,12 @@ LOOKS = {
     "copper": (Look("round", "deepslate_bricks", "polished_deepslate", "waxed_cut_copper", "deepslate_tiles", "redstone_lamp", "lantern", _copper_wall, 7, "waxed_exposed_cut_copper", "polished_deepslate", "waxed_weathered_cut_copper"), "make_copper_rooms", "CU", "copper/delve"),
     "sanctum": (Look("octagon", N + "soul_slate_bricks", N + "soul_slate_tiles", N + "chiseled_soul_slate_tiles", N + "soul_slate_brick_pillar", N + "soul_glass", "soul_lantern", _sanctum_wall, 7, N + "soul_slate", N + "soul_slate", N + "soul_slate_bricks"), "make_sanctum_rooms", "SAN", "sanctum/delve"),
     "archaion": (Look("chamfer", "deepslate_bricks", "polished_deepslate", "deepslate_tiles", "chiseled_deepslate", "sculk_catalyst", "soul_lantern", _keep_wall, 7, "cracked_deepslate_bricks", "deepslate_tiles", "chiseled_deepslate"), "make_keep_rooms", "KEEP", "archaion/delve"),
+    "dwemer": (Look("square", "stone_bricks", "smooth_stone", MB + "dwemer_metal_block", "chiseled_stone_bricks", "lantern", "lantern", _dwemer_wall, 7, "polished_andesite", "stone_bricks", "polished_andesite"), "make_mebahel_rooms", "DWEMER", "dwemer/delve"),
+    "draugr": (Look("octagon", "stone_bricks", "cobblestone", "mossy_cobblestone", "chiseled_stone_bricks", "soul_lantern", "soul_lantern", _draugr_wall, 6, "mossy_stone_bricks", "cracked_stone_bricks", "mossy_stone_bricks"), "make_mebahel_rooms", "DRAUGR", "draugr/delve"),
     "asterion": (Look("octagon", A + "ancient_bricks", A + "ancient_stone", A + "polished_mazesteel", A + "mazesteel_bricks", A + "greek_fire_lantern", A + "greek_fire_lantern", _asterion_wall, 7, A + "ancient_mossy_bricks", A + "ancient_bricks", A + "mazesteel_bricks"), "make_asterion_rooms", "AST", "asterion/delve"),
 }
 SIZES = {
-    "frozen": 75, "tomb": 69, "stone_labyrinth": 67, "magnetic": 73, "toxic": 71, "copper": 73,
+    "frozen": 75, "tomb": 69, "stone_labyrinth": 67, "magnetic": 73, "toxic": 71, "copper": 73, "dwemer": 71, "draugr": 69,
 }
 
 

@@ -94,6 +94,7 @@ final class Layout {
      */
     static Layout flow(Shape start, Shape end, List<Shape> pool, Flow.Script script, BlockPos origin, BoundingBox bounds, RandomSource r) {
         List<Flow.Beat> beats = new ArrayList<>(script.beats());
+        int shortened = 0;
         while (true) {
             for (int tries = 0; tries < 2; tries++) {
                 Layout l = new Layout(bounds, r);
@@ -104,7 +105,11 @@ final class Layout {
                 return l;
             }
             if (beats.isEmpty()) return null;
-            beats.remove(r.nextInt(beats.size()));
+            List<Integer> plain = new ArrayList<>();                                                 // a huge room is the last thing a floor gives up:
+            for (int i = 0; i < beats.size(); i++) if (beats.get(i) != Flow.Beat.GRAND) plain.add(i); // plain beats go first, then a grand beat
+            if (++shortened > 3 && plain.size() < beats.size()) beats.set(beats.indexOf(Flow.Beat.GRAND), Flow.Beat.HALL);   // becomes a mere hall
+            else if (!plain.isEmpty()) beats.remove((int) plain.get(r.nextInt(plain.size())));
+            else beats.remove(r.nextInt(beats.size()));
         }
     }
 
