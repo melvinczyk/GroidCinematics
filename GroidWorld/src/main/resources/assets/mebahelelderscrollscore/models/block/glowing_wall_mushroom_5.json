@@ -1,0 +1,35 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "left": "mebahelelderscrollscore:block/glowing_mushroom_texture_5",
+    "center": "mebahelelderscrollscore:block/glowing_mushroom_texture_2",
+    "right": "mebahelelderscrollscore:block/glowing_mushroom_texture_4",
+    "particle": "mebahelelderscrollscore:block/glowing_mushroom_texture_1"
+  },
+  "elements": [
+    {
+      "from": [0, 1, 15.0],
+      "to": [9, 16, 15.0],
+      "shade": false,
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#left" }
+      }
+    },
+    {
+      "from": [4, 0, 14.0],
+      "to": [13, 12, 14.0],
+      "shade": false,
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#center" }
+      }
+    },
+    {
+      "from": [7, 1, 14.5],
+      "to": [16, 16, 14.5],
+      "shade": false,
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#right" }
+      }
+    }
+  ]
+}

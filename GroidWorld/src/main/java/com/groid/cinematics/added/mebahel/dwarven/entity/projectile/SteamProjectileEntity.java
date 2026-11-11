@@ -67,9 +67,9 @@ public class SteamProjectileEntity extends ThrowableItemProjectile implements Ge
 
    protected void onHitEntity(EntityHitResult entityHitResult) {
       if (!(entityHitResult.getEntity() instanceof DwemerEntity)) {
-         Entity effectList = entityHitResult.getEntity();
-         if (effectList instanceof LivingEntity) {
-            LivingEntity target = (LivingEntity)effectList;
+         Entity hit0 = entityHitResult.getEntity();
+         if (hit0 instanceof LivingEntity) {
+            LivingEntity target = (LivingEntity)hit0;
             super.onHitEntity(entityHitResult);
             target.invulnerableTime = 0;
             target.hurtTime = 0;
@@ -85,9 +85,9 @@ public class SteamProjectileEntity extends ThrowableItemProjectile implements Ge
 
             this.discard();
          } else {
-            effectList = entityHitResult.getEntity();
-            if (effectList instanceof ItemFrame) {
-               ItemFrame itemFrame = (ItemFrame)effectList;
+            hit0 = entityHitResult.getEntity();
+            if (hit0 instanceof ItemFrame) {
+               ItemFrame itemFrame = (ItemFrame)hit0;
                itemFrame.spawnAtLocation(itemFrame.getItem().getItem());
                itemFrame.spawnAtLocation((new ItemStack(Items.ITEM_FRAME)).getItem());
                itemFrame.kill();

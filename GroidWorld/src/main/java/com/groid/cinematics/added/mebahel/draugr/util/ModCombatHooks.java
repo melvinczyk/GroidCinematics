@@ -1,6 +1,5 @@
 package com.groid.cinematics.added.mebahel.draugr.util;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import com.groid.cinematics.added.mebahel.draugr.entity.custom.FlameAtronachEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,8 +8,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
 
 public final class ModCombatHooks {
-   public static void init() {
-      ServerLivingEntityEvents.ALLOW_DAMAGE.register((ServerLivingEntityEvents.AllowDamage)(victim, source, amount) -> {
+   /** GROID: was Fabric's ALLOW_DAMAGE, which this only watched (it always allowed): a player's summoned atronachs take up the player's fight. */
+   public static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
+      net.minecraft.world.entity.LivingEntity victim = event.getEntity();
+      net.minecraft.world.damagesource.DamageSource source = event.getSource();
+      boolean unused = new java.util.function.BooleanSupplier() { public boolean getAsBoolean() {
          Entity attacker = source.getEntity();
          if (!(attacker instanceof Player owner)) {
             return true;
@@ -33,6 +35,6 @@ public final class ModCombatHooks {
                return true;
             }
          }
-      });
+      }}.getAsBoolean();
    }
 }

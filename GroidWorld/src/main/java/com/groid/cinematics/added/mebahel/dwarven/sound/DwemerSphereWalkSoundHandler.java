@@ -4,7 +4,6 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import com.groid.cinematics.added.mebahel.dwarven.entity.custom.DwemerSphereEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.client.Minecraft;
 
@@ -15,11 +14,10 @@ public final class DwemerSphereWalkSoundHandler {
    private DwemerSphereWalkSoundHandler() {
    }
 
-   public static void init() {
-      ClientTickEvents.END_CLIENT_TICK.register(DwemerSphereWalkSoundHandler::onClientTick);
-   }
-
-   private static void onClientTick(Minecraft client) {
+   /** GROID: was Fabric's END_CLIENT_TICK. */
+   public static void onClientTick(net.minecraftforge.event.TickEvent.ClientTickEvent event) {
+      if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
+      Minecraft client = Minecraft.getInstance();
       if (client.level != null && client.player != null) {
          ACTIVE.int2ObjectEntrySet().removeIf((e) -> e.getValue() == null || ((DwemerSphereWalkLoopSoundInstance)e.getValue()).isStopped());
 
@@ -35,7 +33,7 @@ public final class DwemerSphereWalkSoundHandler {
             } else {
                DwemerSphereWalkLoopSoundInstance sound = (DwemerSphereWalkLoopSoundInstance)ACTIVE.remove(id);
                if (sound != null) {
-                  sound.stop();
+                  sound.halt();
                }
             }
          }

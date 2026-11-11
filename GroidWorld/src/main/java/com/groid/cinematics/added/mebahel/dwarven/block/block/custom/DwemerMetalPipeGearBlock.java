@@ -93,19 +93,7 @@ public class DwemerMetalPipeGearBlock extends DirectionalBlock implements Entity
       super.onRemove(state, world, pos, newState, moved);
    }
 
-   private static void invokeClientStartSound(BlockPos pos) {
-      if (!started) {
-         started = true;
-
-         try {
-            Class<?> clazz = Class.forName("mebahelcreaturesdwarven.client.sound.DwemerLoopingBlockSounds");
-            Method m = clazz.getMethod("start", BlockPos.class, ResourceLocation.class, Float.TYPE, Float.TYPE);
-            m.invoke((Object)null, pos, ModSounds.DWARVEN_GEAR_MULTIPLE.getLocation(), 0.3F, 1.15F);
-         } catch (Throwable var3) {
-         }
-
-      }
-   }
+   // GROID FIX: dropped invokeClientStartSound, never called and naming a class the mod does not have; the block entity starts the loop.
 
    public BlockState rotate(BlockState state, Rotation rotation) {
       return (BlockState)state.setValue(FACING, rotation.rotate((Direction)state.getValue(FACING)));

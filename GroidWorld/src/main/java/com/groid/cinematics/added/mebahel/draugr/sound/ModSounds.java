@@ -1,12 +1,10 @@
 package com.groid.cinematics.added.mebahel.draugr.sound;
 
-import com.groid.cinematics.added.mebahel.draugr.MebahelCreaturesDraugr;
-import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.core.registries.BuiltInRegistries;
 
 public class ModSounds {
+   public static final java.util.List<SoundEvent> ALL = new java.util.ArrayList<>();
    public static SoundEvent SWING = registerSoundEvent("swing1");
    public static SoundEvent MUMMY_SPAWN = registerSoundEvent("mummy_spawn");
    public static SoundEvent DRAUGR_AMBIENT_1 = registerSoundEvent("draugr_ambient_1");
@@ -55,12 +53,11 @@ public class ModSounds {
    public static SoundEvent SKELETON_WARRIOR_HURT_3 = registerSoundEvent("skeleton_warrior_hurt_3");
    public static SoundEvent SKELETON_WARRIOR_WALK_1 = registerSoundEvent("skeleton_warrior_walk_1");
 
+   /** GROID: groidcinematics:mb/draugr/<name>, registered by MebahelBoot with the rest (ALL). */
    private static SoundEvent registerSoundEvent(String name) {
-      ResourceLocation id = new ResourceLocation("mebahelcreaturesdraugr", name);
-      return (SoundEvent)Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+      SoundEvent e = SoundEvent.createVariableRangeEvent(new ResourceLocation("groidcinematics", "mb/draugr/" + name));
+      ALL.add(e);
+      return e;
    }
 
-   public static void registerSounds() {
-      MebahelCreaturesDraugr.LOGGER.info("[Mebahel's Creatures - Draugr] Registering sounds formebahelcreaturesdraugr.");
-   }
 }

@@ -8031,5 +8031,653 @@
         "stream": false
       }
     ]
+  },
+  "mb/draugr/swing1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.swing1",
+    "sounds": [
+      "mebahelcreaturesdraugr:swing1"
+    ]
+  },
+  "mb/draugr/mummy_spawn": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.mummy_spawn",
+    "sounds": [
+      "mebahelcreaturesdraugr:egyptian/mummy_spawn"
+    ]
+  },
+  "mb/draugr/draugr_ambient_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_ambient",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_ambient_1"
+    ]
+  },
+  "mb/draugr/draugr_ambient_2": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_ambient",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_ambient_2"
+    ]
+  },
+  "mb/draugr/draugr_ambient_3": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_ambient",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_ambient_3"
+    ]
+  },
+  "mb/draugr/draugr_ambient_4": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_ambient",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_ambient_4"
+    ]
+  },
+  "mb/draugr/draugr_ambient_5": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_ambient",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_ambient_5"
+    ]
+  },
+  "mb/draugr/draugr_taunt_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_taunt",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_taunt_1"
+    ]
+  },
+  "mb/draugr/draugr_taunt_2": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_taunt",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_taunt_2"
+    ]
+  },
+  "mb/draugr/draugr_death_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_death",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_death_1"
+    ]
+  },
+  "mb/draugr/draugr_hurt_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_hurt",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_hurt_1"
+    ]
+  },
+  "mb/draugr/draugr_hurt_2": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_hurt",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_hurt_2"
+    ]
+  },
+  "mb/draugr/draugr_hurt_3": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_hurt",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_hurt_3"
+    ]
+  },
+  "mb/draugr/draugr_hurt_4": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_hurt",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_hurt_4"
+    ]
+  },
+  "mb/draugr/draugr_walk_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_walk",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_walk_1"
+    ]
+  },
+  "mb/draugr/draugr_frost_spell": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_frost_spell",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_frost_spell"
+    ]
+  },
+  "mb/draugr/draugr_ice_spike": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.draugr_ice_spike",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/draugr_ice_spike"
+    ]
+  },
+  "mb/draugr/winning_raid_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.winning_raid",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/winning_raid_1"
+    ]
+  },
+  "mb/draugr/starting_raid_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.starting_raid_1",
+    "sounds": [
+      "mebahelcreaturesdraugr:draugr/starting_raid_1"
+    ]
+  },
+  "mb/draugr/frost_charge": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.frost_charge",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:draugr/frost_charge"
+      }
+    ]
+  },
+  "mb/draugr/frost_spike_break": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.frost_spike_break",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:draugr/frost_spike_break"
+      }
+    ]
+  },
+  "mb/draugr/frost_spell_3": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.frost_spell",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:draugr/draugr_frost_spell_3"
+      }
+    ]
+  },
+  "mb/draugr/cracked_ground": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.cracked_ground",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:weapon/cracked_ground"
+      }
+    ]
+  },
+  "mb/draugr/ground_impact": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.ground_impact",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:weapon/ground_impact"
+      }
+    ]
+  },
+  "mb/draugr/sword_impact": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.sword_impact",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:weapon/sword_impact"
+      }
+    ]
+  },
+  "mb/draugr/sword_slash": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.sword_slash",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:weapon/sword_slash"
+      }
+    ]
+  },
+  "mb/draugr/sword_slash_ring": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.sword_slash_ring",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:weapon/sword_slash_ring"
+      }
+    ]
+  },
+  "mb/draugr/sword_block": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.sword_block",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:weapon/sword_block_1"
+      }
+    ]
+  },
+  "mb/draugr/flame_atronach_attack_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.flame_atronach_attack",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:flame_atronach/flame_atronach_attack_1"
+      }
+    ]
+  },
+  "mb/draugr/flame_atronach_injured_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.flame_atronach_injured",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:flame_atronach/flame_atronach_injured_1"
+      }
+    ]
+  },
+  "mb/draugr/flame_atronach_injured_2": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.flame_atronach_injured",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:flame_atronach/flame_atronach_injured_2"
+      }
+    ]
+  },
+  "mb/draugr/flame_atronach_idle_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.flame_atronach_idle",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:flame_atronach/flame_atronach_idle_1"
+      }
+    ]
+  },
+  "mb/draugr/flame_atronach_death_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.flame_atronach_death",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:flame_atronach/flame_atronach_death_1"
+      }
+    ]
+  },
+  "mb/draugr/flame_atronach_walk_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.flame_atronach_walk",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:flame_atronach/flame_atronach_walk_1"
+      }
+    ]
+  },
+  "mb/draugr/flame_atronach_summon": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.flame_atronach_summon",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:flame_atronach/flame_atronach_summon"
+      }
+    ]
+  },
+  "mb/draugr/flame_atronach_summon_charge": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.flame_atronach_summon_charge",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:flame_atronach/flame_atronach_summon_charge"
+      }
+    ]
+  },
+  "mb/draugr/flame_atronach_summon_charged": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.flame_atronach_summon_charged",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:flame_atronach/flame_atronach_summon_charged"
+      }
+    ]
+  },
+  "mb/draugr/firebolt_fire": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.firebolt_fire",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:firebolt/firebolt_fire"
+      }
+    ]
+  },
+  "mb/draugr/firebolt_impact": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.firebolt_impact",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:firebolt/firebolt_impact"
+      }
+    ]
+  },
+  "mb/draugr/ruin_puzzle_claw_turn": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.ruin_puzzle_claw_turn",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:ruin_puzzle_claw_turn"
+      }
+    ]
+  },
+  "mb/draugr/skeleton_warrior_ambient_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.skeleton_warrior_ambient_1",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:skeleton_warrior/skeleton_warrior_ambient_1"
+      }
+    ]
+  },
+  "mb/draugr/skeleton_warrior_ambient_2": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.skeleton_warrior_ambient_2",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:skeleton_warrior/skeleton_warrior_ambient_2"
+      }
+    ]
+  },
+  "mb/draugr/skeleton_warrior_death_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.skeleton_warrior_death_1",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:skeleton_warrior/skeleton_warrior_death_1"
+      }
+    ]
+  },
+  "mb/draugr/skeleton_warrior_death_2": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.skeleton_warrior_death_2",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:skeleton_warrior/skeleton_warrior_death_2"
+      }
+    ]
+  },
+  "mb/draugr/skeleton_warrior_hurt_2": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.skeleton_warrior_hurt_2",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:skeleton_warrior/skeleton_warrior_hurt_2"
+      }
+    ]
+  },
+  "mb/draugr/skeleton_warrior_hurt_3": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.skeleton_warrior_hurt_3",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:skeleton_warrior/skeleton_warrior_hurt_3"
+      }
+    ]
+  },
+  "mb/draugr/skeleton_warrior_walk_1": {
+    "subtitle": "subtitles.mebahelcreaturesdraugr.skeleton_warrior_walk_1",
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdraugr:skeleton_warrior/skeleton_warrior_walk_1"
+      }
+    ]
+  },
+  "mb/dwarven/swing1": {
+    "subtitle": "mebahelcreaturesdwarven:swing1",
+    "sounds": [
+      "mebahelcreaturesdwarven:swing1"
+    ]
+  },
+  "mb/dwarven/dwarven_spider_walk": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_spider/dwarven_spider_walk",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_spider_ambient_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_spider/dwarven_spider_ambient_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_spider_injured_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_spider/dwarven_spider_injured_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_spider_death_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_spider/dwarven_spider_death_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_spider_mining": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_spider/dwarven_spider_mining",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_spider_jump_attack": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_spider/dwarven_spider_jump_attack",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_spider_jump_attack_2": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_spider/dwarven_spider_jump_attack_2",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_spider_attack_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_spider/dwarven_spider_attack_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_spider_attack_2": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_spider/dwarven_spider_attack_2",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_spider_attack_double_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_spider/dwarven_spider_attack_double_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_spider_attack_delay_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_spider/dwarven_spider_attack_delay_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_centurion_attack_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_centurion_attack_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_centurion_attack_2": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_centurion_attack_2",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_centurion_death_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_centurion_death_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_centurion_injured_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_centurion_injured_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_centurion_injured_2": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_centurion_injured_2",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_centurion_walk": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_centurion_walk",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_centurion_ambient_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_centurion_ambient_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_centurion_shooting": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_centurion_shooting",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_centurion_power_attack": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_centurion_power_attack",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_gear_multiple": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_gear_multiple",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_chest_open": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_chest_open",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_chest_close": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_centurion/dwarven_chest_close",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/summon_charge": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:summon/summon_charge",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/summon": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:summon/summon",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_attack_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_attack_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_attack_2": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_attack_2",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_attack_3": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_attack_3",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_injured_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_injured_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_injured_2": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_injured_2",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_ambient_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_ambient_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_open": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_open",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_close": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_close",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_walk": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_walk",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_bow_draw": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_bow_draw",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_bow_release": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_bow_release",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_death_1": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_death_1",
+        "stream": false
+      }
+    ]
+  },
+  "mb/dwarven/dwarven_sphere_death_2": {
+    "sounds": [
+      {
+        "name": "mebahelcreaturesdwarven:dwarven_sphere/dwarven_sphere_death_2",
+        "stream": false
+      }
+    ]
   }
 }

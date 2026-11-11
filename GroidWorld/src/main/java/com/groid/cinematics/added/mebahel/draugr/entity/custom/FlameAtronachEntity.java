@@ -114,7 +114,7 @@ public class FlameAtronachEntity extends Monster implements GeoEntity {
    }
 
    public @Nullable UUID getOwnerUuid() {
-      return (UUID)((Optional)this.entityData.get(OWNER_UUID)).orElse((Object)null);
+      return (UUID)((Optional)this.entityData.get(OWNER_UUID)).orElse(null);
    }
 
    public void setSummonTicks(int ticks) {
@@ -139,9 +139,9 @@ public class FlameAtronachEntity extends Monster implements GeoEntity {
       if (id == null) {
          return null;
       } else {
-         Level e = this.level();
-         if (e instanceof ServerLevel) {
-            ServerLevel sw = (ServerLevel)e;
+         Level lvl0 = this.level();
+         if (lvl0 instanceof ServerLevel) {
+            ServerLevel sw = (ServerLevel)lvl0;
             Entity e = sw.getEntity(id);
             LivingEntity var10000;
             if (e instanceof LivingEntity) {
@@ -325,11 +325,11 @@ public class FlameAtronachEntity extends Monster implements GeoEntity {
       this.targetSelector.addGoal(1, new FlameAtronachEntity.ConditionalTargetGoal<>(new OwnerHurtByTargetGoal(this), this::hasLivingOwner));
       this.targetSelector.addGoal(2, new FlameAtronachEntity.ConditionalTargetGoal<>(new OwnerHurtTargetGoal(this), this::hasLivingOwner));
       this.targetSelector.addGoal(3, new CustomRevengeGoal(this, FlameAtronachEntity.class));
-      this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Player.class, true, (player) -> this.shouldTargetPlayers() && !this.isOwner(player)));
-      this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Raider.class, true, (raider) -> this.shouldTargetOverworldTargets() && !this.isOwner(raider) && !this.isAlliedTo(raider)));
-      this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Villager.class, true, (villager) -> this.shouldTargetOverworldTargets() && !this.isOwner(villager) && !this.isAlliedTo(villager)));
-      this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, IronGolem.class, true, (golem) -> this.shouldTargetOverworldTargets() && !this.isOwner(golem) && !this.isAlliedTo(golem)));
-      this.targetSelector.addGoal(10, new FlameAtronachEntity.ConditionalTargetGoal(new NearestAttackableTargetGoal(this, Monster.class, true, (target) -> {
+      this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Player.class, true, (player) -> this.shouldTargetPlayers() && !this.isOwner(player)));
+      this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Raider.class, true, (raider) -> this.shouldTargetOverworldTargets() && !this.isOwner(raider) && !this.isAlliedTo(raider)));
+      this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Villager.class, true, (villager) -> this.shouldTargetOverworldTargets() && !this.isOwner(villager) && !this.isAlliedTo(villager)));
+      this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, (golem) -> this.shouldTargetOverworldTargets() && !this.isOwner(golem) && !this.isAlliedTo(golem)));
+      this.targetSelector.addGoal(10, new FlameAtronachEntity.ConditionalTargetGoal(new NearestAttackableTargetGoal<>(this, Monster.class, true, (target) -> {
          if (target instanceof Creeper) {
             return false;
          } else if (target instanceof ZombifiedPiglin) {

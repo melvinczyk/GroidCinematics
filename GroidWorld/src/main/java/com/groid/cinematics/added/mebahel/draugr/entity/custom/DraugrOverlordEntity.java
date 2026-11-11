@@ -155,10 +155,10 @@ public class DraugrOverlordEntity extends DraugrEntity implements GeoEntity {
       this.goalSelector.addGoal(9, new ConditionalWanderAroundFarGoal(this, (double)0.85F, 1.0F));
       this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
       this.targetSelector.addGoal(1, new CustomRevengeGoal(this, DraugrEntity.class));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Villager.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Raider.class, true));
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Raider.class, true));
    }
 
    public static AttributeSupplier.Builder setAttributes() {

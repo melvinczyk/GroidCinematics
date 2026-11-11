@@ -152,11 +152,11 @@ public class DwemerCenturionEntity extends DwemerEntity implements GeoEntity {
       this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, (double)0.85F, 1.0F));
       this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
       this.targetSelector.addGoal(1, new CustomRevengeGoal(this, DwemerEntity.class));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Villager.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Raider.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Zombie.class, true));
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Raider.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Zombie.class, true));
    }
 
    public void die(DamageSource source) {

@@ -83,11 +83,15 @@ def code(root, clean):
 
 
 ASSET_NS = ['mebahelcreaturesdwarven', 'mebahelcreaturesdraugr', 'mebahelelderscrollscore']
+SHORT = {'mebahelcreaturesdwarven': 'dwarven', 'mebahelcreaturesdraugr': 'draugr', 'mebahelelderscrollscore': 'core'}
+# the blocks Groid World registers (mobs and structures only: no chests, altars, traps, standing stones)
+BLOCKS = {'dwemer_metal_block', 'dwemer_metal_pipe', 'dwemer_metal_pipe_gear', 'nirnroot', 'crimson_nirnroot', 'deathbell', 'hanging_moss',
+          'hanging_moss_plant', 'glowing_wall_mushroom'}
 
 
 def assets(root):
     """geo, animations, textures, sounds, particles' textures and block models keep their namespace (code names them so); what is keyed by a registry id
-    (blockstates, particle definitions, sounds.json entries, entity loot, damage types) moves to groidcinematics:mb_<name>."""
+    (blockstates, particle definitions, sounds.json entries) moves to groidcinematics:mb_<name>; damage types keep their namespace. No loot tables: the delve pays."""
     import json
     n = 0
     sounds = {}
@@ -99,7 +103,7 @@ def assets(root):
             base = os.path.join(a, ns)
             if not os.path.isdir(base):
                 continue
-            for sub in ('geo', 'animations', 'textures', 'sounds', 'models/block'):
+            for sub in (('models/block', 'textures/block') if ns == 'mebahelelderscrollscore' else ('geo', 'animations', 'textures', 'sounds', 'models/block')):
                 s = os.path.join(base, sub)
                 if not os.path.isdir(s):
                     continue
@@ -113,16 +117,18 @@ def assets(root):
                         shutil.copyfile(os.path.join(dp, fn), out)
                         n += 1
             sj = os.path.join(base, 'sounds.json')
-            if os.path.exists(sj):
+            if os.path.exists(sj) and ns != 'mebahelelderscrollscore':     # Core's sounds are its lockpicks and ambience: not ported
                 for k, v in json.load(open(sj, encoding='utf-8')).items():
                     for e in v.get('sounds', []):
                         if isinstance(e, dict):
                             e['name'] = e['name'] if ':' in e['name'] else ns + ':' + e['name']
                     v['sounds'] = [s if isinstance(s, dict) or ':' in s else ns + ':' + s for s in v.get('sounds', [])]
-                    sounds['mb_' + k] = v
+                    sounds['mb/' + SHORT[ns] + '/' + k] = v
             bs = os.path.join(base, 'blockstates')
             if os.path.isdir(bs):
                 for fn in os.listdir(bs):
+                    if fn[:-5] not in BLOCKS:
+                        continue
                     t = open(os.path.join(bs, fn), encoding='utf-8').read()
                     t = re.sub(r'"model"\s*:\s*"(?!\w+:)', '"model": "' + ns + ':', t)
                     out = os.path.join(RES, 'assets', 'groidcinematics', 'blockstates', 'mb_' + fn)
@@ -139,15 +145,12 @@ def assets(root):
                     n += 1
         d = os.path.join(root, jar, 'data')
         for ns in ASSET_NS:
-            for sub in ('damage_type', 'loot_tables/entities'):
-                s = os.path.join(d, ns, sub)
-                if not os.path.isdir(s):
-                    continue
+            s = os.path.join(d, ns, 'damage_type')          # the code names these in the original namespace: they ship there
+            if os.path.isdir(s):
+                out = os.path.join(RES, 'data', ns, 'damage_type')
+                os.makedirs(out, exist_ok=True)
                 for fn in os.listdir(s):
-                    t = open(os.path.join(s, fn), encoding='utf-8').read()
-                    out = os.path.join(RES, 'data', 'groidcinematics', sub, 'mb_' + fn)
-                    os.makedirs(os.path.dirname(out), exist_ok=True)
-                    open(out, 'w', encoding='utf-8').write(t)
+                    shutil.copyfile(os.path.join(s, fn), os.path.join(out, fn))
                     n += 1
     out = os.path.join(RES, 'assets', 'groidcinematics', 'sounds_mebahel.json')
     json.dump(sounds, open(out, 'w', encoding='utf-8'), indent=2)

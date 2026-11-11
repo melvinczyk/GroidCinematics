@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "facing=north": [
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_1" },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_2" },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_3" },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_4" },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_5" }
+    ],
+    "facing=east": [
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_1", "y": 90 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_2", "y": 90 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_3", "y": 90 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_4", "y": 90 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_5", "y": 90 }
+    ],
+    "facing=south": [
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_1", "y": 180 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_2", "y": 180 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_3", "y": 180 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_4", "y": 180 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_5", "y": 180 }
+    ],
+    "facing=west": [
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_1", "y": 270 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_2", "y": 270 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_3", "y": 270 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_4", "y": 270 },
+      { "model": "mebahelelderscrollscore:block/glowing_wall_mushroom_5", "y": 270 }
+    ]
+  }
+}

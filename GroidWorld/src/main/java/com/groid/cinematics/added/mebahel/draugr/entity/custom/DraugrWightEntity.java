@@ -1,6 +1,5 @@
 package com.groid.cinematics.added.mebahel.draugr.entity.custom;
 
-import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags;
 import com.groid.cinematics.added.mebahel.draugr.config.ModCombatBalancingConfig;
 import com.groid.cinematics.added.mebahel.draugr.config.ModEntityArmorConfig;
 import com.groid.cinematics.added.mebahel.draugr.config.ModEntityDamageConfig;
@@ -113,10 +112,10 @@ public class DraugrWightEntity extends DraugrEntity implements GeoEntity {
       this.goalSelector.addGoal(9, new ConditionalWanderAroundFarGoal(this, (double)0.85F, 1.0F));
       this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
       this.targetSelector.addGoal(1, new CustomRevengeGoal(this, DraugrEntity.class));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Villager.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Raider.class, true));
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Raider.class, true));
    }
 
    public static AttributeSupplier.Builder setAttributes() {
@@ -167,8 +166,8 @@ public class DraugrWightEntity extends DraugrEntity implements GeoEntity {
       Holder<Biome> biome = world.getBiome(this.blockPosition());
       boolean useAxeVariant = this.random.nextBoolean();
       DraugrWightVariant variant;
-      if (!biome.is(ConventionalBiomeTags.DESERT) && !biome.is(ConventionalBiomeTags.BADLANDS)) {
-         if (!biome.is(ConventionalBiomeTags.CLIMATE_COLD) && !biome.is(ConventionalBiomeTags.SNOWY) && !biome.is(ConventionalBiomeTags.ICY) && !biome.is(ConventionalBiomeTags.AQUATIC_ICY) && !biome.is(ConventionalBiomeTags.TAIGA)) {
+      if (!biome.is(net.minecraftforge.common.Tags.Biomes.IS_DESERT) && !biome.is(net.minecraft.tags.BiomeTags.IS_BADLANDS)) {
+         if (!biome.is(net.minecraftforge.common.Tags.Biomes.IS_COLD) && !biome.is(net.minecraftforge.common.Tags.Biomes.IS_SNOWY) && !biome.is(net.minecraftforge.common.Tags.Biomes.IS_SNOWY) && !biome.is(net.minecraftforge.common.Tags.Biomes.IS_SNOWY) && !biome.is(net.minecraft.tags.BiomeTags.IS_TAIGA)) {
             variant = useAxeVariant ? DraugrWightVariant.TEMPERATE_AXE : DraugrWightVariant.TEMPERATE;
          } else {
             variant = useAxeVariant ? DraugrWightVariant.COLD_AXE : DraugrWightVariant.COLD;

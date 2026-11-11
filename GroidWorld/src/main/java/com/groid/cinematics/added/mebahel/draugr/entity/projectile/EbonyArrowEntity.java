@@ -1,6 +1,6 @@
 package com.groid.cinematics.added.mebahel.draugr.entity.projectile;
 
-import com.groid.cinematics.added.mebahel.draugr.item.ModItems;
+import com.groid.cinematics.added.mebahel.item.MbItems;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -60,6 +60,6 @@ public class EbonyArrowEntity extends Arrow implements GeoEntity {
    }
 
    protected ItemStack getPickupItem() {
-      return new ItemStack(ModItems.EBONY_ARROW);
+      return new ItemStack(MbItems.EBONY_ARROW);
    }
 }

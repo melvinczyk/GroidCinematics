@@ -146,11 +146,11 @@ public class DwemerSpiderGuardianEntity extends DwemerEntity implements GeoEntit
       this.goalSelector.addGoal(3, new DwarvenSpiderGuardianMeleeAttackGoal(this, 1.0D, 1));
       this.goalSelector.addGoal(5, new DwarvenSpiderWanderFarGoal(this, 1.0D, 1.0F));
       this.targetSelector.addGoal(1, new CustomRevengeGoal(this, DwemerEntity.class));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Villager.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Raider.class, true));
-      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Zombie.class, true));
+      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Raider.class, true));
+      this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Zombie.class, true));
    }
 
    public void die(DamageSource source) {

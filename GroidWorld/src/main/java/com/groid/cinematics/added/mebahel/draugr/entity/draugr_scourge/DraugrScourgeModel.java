@@ -35,7 +35,7 @@ public class DraugrScourgeModel extends GeoModel<DraugrScourgeEntity> {
    }
 
    public void setCustomAnimations(DraugrScourgeEntity entity, long uniqueID, AnimationState<DraugrScourgeEntity> customPredicate) {
-      CoreGeoBone head = (CoreGeoBone)this.getBone("Head").orElse((Object)null);
+      CoreGeoBone head = (CoreGeoBone)this.getBone("Head").orElse(null);
       EntityModelData extraData = (EntityModelData)customPredicate.getData(DataTickets.ENTITY_MODEL_DATA);
       float yawAngle = 0.125F * extraData.netHeadYaw() * ((float)Math.PI / 180F);
       float pitchAngle = 0.125F * extraData.headPitch() * ((float)Math.PI / 180F);

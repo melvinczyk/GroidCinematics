@@ -25,7 +25,7 @@ public class FlameAtronachModel extends GeoModel<FlameAtronachEntity> {
    }
 
    public void setCustomAnimations(FlameAtronachEntity entity, long uniqueID, AnimationState<FlameAtronachEntity> customPredicate) {
-      CoreGeoBone head = (CoreGeoBone)this.getBone("Head").orElse((Object)null);
+      CoreGeoBone head = (CoreGeoBone)this.getBone("Head").orElse(null);
       EntityModelData extraData = (EntityModelData)customPredicate.getData(DataTickets.ENTITY_MODEL_DATA);
       float yawAngle = 0.125F * extraData.netHeadYaw() * ((float)Math.PI / 180F);
       float pitchAngle = 0.125F * extraData.headPitch() * ((float)Math.PI / 180F);

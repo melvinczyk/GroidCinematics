@@ -134,8 +134,8 @@ public class InfernalDraugrSummonAtronachGoal extends Goal {
    }
 
    private boolean hasLivingAtronach() {
-      Level id = this.draugr.level();
-      if (id instanceof ServerLevel sw) {
+      Level lvl0 = this.draugr.level();
+      if (lvl0 instanceof ServerLevel sw) {
          UUID id = this.draugr.getSummonedAtronachUuid();
          if (id == null) {
             return false;
@@ -162,8 +162,8 @@ public class InfernalDraugrSummonAtronachGoal extends Goal {
    }
 
    private boolean summonAtronach() {
-      Level spawnPos = this.draugr.level();
-      if (spawnPos instanceof ServerLevel sw) {
+      Level lvl0 = this.draugr.level();
+      if (lvl0 instanceof ServerLevel sw) {
          if (this.hasLivingAtronach()) {
             return false;
          } else {

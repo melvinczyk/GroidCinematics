@@ -111,7 +111,7 @@ public class DwemerEntity extends Monster {
    }
 
    public @Nullable UUID getOwnerUuid() {
-      return (UUID)((Optional)this.entityData.get(OWNER_UUID)).orElse((Object)null);
+      return (UUID)((Optional)this.entityData.get(OWNER_UUID)).orElse(null);
    }
 
    public void setSummonTicks(int ticks) {
@@ -139,8 +139,8 @@ public class DwemerEntity extends Monster {
    }
 
    public @Nullable LivingEntity getOwnerEntity() {
-      Level entity = this.level();
-      if (entity instanceof ServerLevel serverWorld) {
+      Level lvl0 = this.level();
+      if (lvl0 instanceof ServerLevel serverWorld) {
          if (this.getOwnerUuid() != null) {
             Entity entity = serverWorld.getEntity(this.getOwnerUuid());
             LivingEntity var10000;

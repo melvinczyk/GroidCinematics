@@ -27,7 +27,7 @@ public class DwarvenSpidersGuardianModel extends GeoModel<DwemerSpiderGuardianEn
    }
 
    public void setCustomAnimations(DwemerSpiderGuardianEntity entity, long uniqueID, AnimationState<DwemerSpiderGuardianEntity> customPredicate) {
-      CoreGeoBone head = (CoreGeoBone)this.getBone("head").orElse((Object)null);
+      CoreGeoBone head = (CoreGeoBone)this.getBone("head").orElse(null);
       EntityModelData extraData = (EntityModelData)customPredicate.getData(DataTickets.ENTITY_MODEL_DATA);
       if (head != null) {
          float yawAngle = 0.125F * extraData.netHeadYaw() * ((float)Math.PI / 180F);

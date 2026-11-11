@@ -76,8 +76,8 @@ public class FrostbiteProjectileEntity extends ThrowableItemProjectile implement
    }
 
    protected void onHitEntity(EntityHitResult entityHitResult) {
-      Entity effectList = entityHitResult.getEntity();
-      if (effectList instanceof LivingEntity target) {
+      Entity hit0 = entityHitResult.getEntity();
+      if (hit0 instanceof LivingEntity target) {
          super.onHitEntity(entityHitResult);
          target.hurt(DraugrDamageTypes.draugrFrost(this.level(), this, this.getOwner()), this.damage);
          if (!target.isBlocking()) {
@@ -92,8 +92,8 @@ public class FrostbiteProjectileEntity extends ThrowableItemProjectile implement
 
          this.discard();
       } else {
-         effectList = entityHitResult.getEntity();
-         if (effectList instanceof ItemFrame itemFrame) {
+         hit0 = entityHitResult.getEntity();
+         if (hit0 instanceof ItemFrame itemFrame) {
             itemFrame.spawnAtLocation(itemFrame.getItem().getItem());
             itemFrame.spawnAtLocation((new ItemStack(Items.ITEM_FRAME)).getItem());
             itemFrame.kill();

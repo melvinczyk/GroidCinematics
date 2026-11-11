@@ -1,12 +1,10 @@
 package com.groid.cinematics.added.mebahel.dwarven.sound;
 
-import com.groid.cinematics.added.mebahel.dwarven.MebahelCreaturesDwarven;
-import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.core.registries.BuiltInRegistries;
 
 public class ModSounds {
+   public static final java.util.List<SoundEvent> ALL = new java.util.ArrayList<>();
    public static SoundEvent DWARVEN_SPHERE_AMBIENT_1 = registerSoundEvent("dwarven_sphere_ambient_1");
    public static SoundEvent DWARVEN_SPHERE_ATTACK_1 = registerSoundEvent("dwarven_sphere_attack_1");
    public static SoundEvent DWARVEN_SPHERE_ATTACK_2 = registerSoundEvent("dwarven_sphere_attack_2");
@@ -47,12 +45,11 @@ public class ModSounds {
    public static SoundEvent SUMMON_CHARGE = registerSoundEvent("summon_charge");
    public static SoundEvent SUMMON = registerSoundEvent("summon");
 
+   /** GROID: groidcinematics:mb/dwarven/<name>, registered by MebahelBoot with the rest (ALL). */
    private static SoundEvent registerSoundEvent(String name) {
-      ResourceLocation id = new ResourceLocation("mebahelcreaturesdwarven", name);
-      return (SoundEvent)Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+      SoundEvent e = SoundEvent.createVariableRangeEvent(new ResourceLocation("groidcinematics", "mb/dwarven/" + name));
+      ALL.add(e);
+      return e;
    }
 
-   public static void registerSounds() {
-      MebahelCreaturesDwarven.LOGGER.info("Registering sounds formebahelcreaturesdwarven.");
-   }
 }

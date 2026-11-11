@@ -165,12 +165,12 @@ public class DwemerSpiderEntity extends DwemerEntity implements GeoEntity {
       this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
       this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
       this.targetSelector.addGoal(3, new CustomRevengeGoal(this, DwemerEntity.class));
-      this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Player.class, true, (player) -> this.shouldTargetPlayers() && !this.isOwner(player)));
-      this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Villager.class, true, (target) -> this.shouldTargetOverworldTargets() && !this.isAlliedTo(target)));
-      this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, IronGolem.class, true, (target) -> this.shouldTargetOverworldTargets() && !this.isAlliedTo(target)));
-      this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Raider.class, true, (target) -> this.shouldTargetOverworldTargets() && !this.isAlliedTo(target)));
-      this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Zombie.class, true, (target) -> this.shouldTargetOverworldTargets() && !this.isAlliedTo(target)));
-      this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Monster.class, true, (target) -> this.isOwnedByPlayer() && !(target instanceof Creeper) && !(target instanceof EnderMan) && !(target instanceof Endermite) && !this.isAlliedTo(target)));
+      this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Player.class, true, (player) -> this.shouldTargetPlayers() && !this.isOwner(player)));
+      this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Villager.class, true, (target) -> this.shouldTargetOverworldTargets() && !this.isAlliedTo(target)));
+      this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, (target) -> this.shouldTargetOverworldTargets() && !this.isAlliedTo(target)));
+      this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Raider.class, true, (target) -> this.shouldTargetOverworldTargets() && !this.isAlliedTo(target)));
+      this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Zombie.class, true, (target) -> this.shouldTargetOverworldTargets() && !this.isAlliedTo(target)));
+      this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Monster.class, true, (target) -> this.isOwnedByPlayer() && !(target instanceof Creeper) && !(target instanceof EnderMan) && !(target instanceof Endermite) && !this.isAlliedTo(target)));
    }
 
    public void collectDroppedItems(BlockPos pos) {

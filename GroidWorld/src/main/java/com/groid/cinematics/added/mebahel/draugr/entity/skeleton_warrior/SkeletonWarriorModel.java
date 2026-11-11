@@ -35,7 +35,7 @@ public class SkeletonWarriorModel extends GeoModel<SkeletonWarriorEntity> {
    }
 
    public void setCustomAnimations(SkeletonWarriorEntity entity, long uniqueID, AnimationState<SkeletonWarriorEntity> customPredicate) {
-      CoreGeoBone head2 = (CoreGeoBone)this.getBone("Head").orElse((Object)null);
+      CoreGeoBone head2 = (CoreGeoBone)this.getBone("Head").orElse(null);
       EntityModelData extraData = (EntityModelData)customPredicate.getData(DataTickets.ENTITY_MODEL_DATA);
       float yawAngle = 0.125F * extraData.netHeadYaw() * ((float)Math.PI / 180F);
       float pitchAngle = 0.125F * extraData.headPitch() * ((float)Math.PI / 180F);

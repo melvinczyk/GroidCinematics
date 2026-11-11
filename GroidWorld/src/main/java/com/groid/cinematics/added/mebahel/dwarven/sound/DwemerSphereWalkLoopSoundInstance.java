@@ -41,7 +41,8 @@ public class DwemerSphereWalkLoopSoundInstance extends AbstractTickableSoundInst
       }
    }
 
-   public void stop() {
+   /** GROID: Fabric exposed the sound's setDone as stop(); in Forge stop() is final, so the handler calls this. */
+   public void halt() {
       this.stop();
    }
 
