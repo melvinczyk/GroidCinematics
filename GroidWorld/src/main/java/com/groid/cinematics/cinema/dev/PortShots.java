@@ -433,6 +433,8 @@ final class PortShots {
                 AutoShot.cmd(p, "fill -5 -60 -19 5 -57 -13 oak_planks hollow");      // a hut: the Uproot's answer to cover
             }
             AutoShot.cmd(p, "execute positioned 0.5 -60 34 run groid antarchy summon " + boss);
+            if (boss.equals("stratoshark"))     // a pack: roles, the spiral
+                for (int i = 0; i < 3; i++) AutoShot.cmd(p, "execute positioned " + (i * 4 - 4) + ".5 -54 30 run groid antarchy summon stratoshark");
             log("summon " + boss);
             return true;
         });
@@ -446,6 +448,7 @@ final class PortShots {
             case "basilisk" -> new String[] {"gaze", "bite", "strike", "coil", "shed"};
             case "emperor_scorpion" -> new String[] {"snap", "sting", "venom", "pin", "tail_sweep", "burrow"};
             case "hercules_beetle" -> new String[] {"bite", "horn_lift", "gale", "drop", "charge"};
+            case "stratoshark" -> new String[] {"snap", "halo_throw", "breach", "dive", "feeding_spiral"};
             default -> new String[0];
         };
         for (String move : moves) {

@@ -53,7 +53,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class StratosharkEntity extends Monster implements GeoEntity {
+public class StratosharkEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final double PATROL_SPEED = 0.95D;
    private static final double STRAFE_SPEED = 1.2D;
    private static final double DIVE_SPEED = 1.9D;
@@ -98,6 +98,12 @@ public class StratosharkEntity extends Monster implements GeoEntity {
    private int nextSharknadoRefreshTick = 0;
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
    private static final int MIN_SPAWN_HEIGHT_ABOVE_TERRAIN = 16;
+   // GROID: the pack's mind (StratosharkBrain, docs/ANTARCHY_OVERHAUL.md) and its clips, on their own controller
+   final StratosharkBrain brain = new StratosharkBrain(this);
+   private static final software.bernie.geckolib.core.animation.RawAnimation SNAP_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("snap");
+   private static final software.bernie.geckolib.core.animation.RawAnimation BREACH_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("breach");
+   private static final software.bernie.geckolib.core.animation.RawAnimation HALO_THROW_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("halo_throw");
+   private static final software.bernie.geckolib.core.animation.RawAnimation HALO_CATCH_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("halo_catch");
 
    public StratosharkEntity(EntityType<? extends Monster> entityType, Level level) {
       super(entityType, level);
@@ -219,7 +225,9 @@ public class StratosharkEntity extends Monster implements GeoEntity {
                }
 
                if (target != null && target.isAlive()) {
-                  this.tickCombatMovement(target);
+                  this.brain.tick(target);
+                  if (this.brain.busy()) this.brain.tickMove(target);     // GROID: a brain move has the body
+                  else this.tickCombatMovement(target);
                } else {
                   this.tickPatrolMovement();
                }
@@ -342,6 +350,7 @@ public class StratosharkEntity extends Monster implements GeoEntity {
          Vec3 worldKnockback = this.toWorld(knockback.x, 0.28D, knockback.z);
          livingTarget.push(worldKnockback.x, worldKnockback.y, worldKnockback.z);
          this.playSound((SoundEvent)AntarchySoundEvents.STRATOSHARK_BITE.get(), 1.0F, 0.85F + this.random.nextFloat() * 0.2F);
+         this.brain.blood();
       }
 
       return hurt;
@@ -386,8 +395,73 @@ public class StratosharkEntity extends Monster implements GeoEntity {
       super.remove(reason);
    }
 
+   // ---- GROID: the brain's hands (StratosharkBrain)
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
+   }
+
+   @Override
+   public boolean hurt(DamageSource source, float amount) {
+      float pre = this.getHealth();
+      boolean hurt = super.hurt(source, amount);
+      if (hurt && !this.level().isClientSide) this.brain.hurt(source, Math.max(0.0F, pre - this.getHealth()));
+      return hurt;
+   }
+
+   boolean brainCanDive(@Nullable LivingEntity t) {
+      if (t == null || this.attackTicks > 0 || this.diveCooldown > 0) return false;
+      double d = this.distanceToSqr(t);
+      return d >= 9.0D && d <= 196.0D && this.hasLineOfSight(t);
+   }
+
+   void brainDive(@Nullable LivingEntity t) {
+      if (t != null) this.startDive(t);
+   }
+
+   void brainClip(String name) {
+      this.triggerAnim("brain_action", name);
+   }
+
+   void brainFlyTo(Vec3 at, double speed) {
+      this.getMoveControl().setWantedPosition(at.x, at.y, at.z, speed);
+   }
+
+   void brainFace(Vec3 at) {
+      Vec3 d = at.subtract(this.position());
+      if (d.horizontalDistanceSqr() < 1.0E-4D) return;
+      float yaw = (float)(Mth.atan2(d.z, d.x) * (180D / Math.PI)) - 90.0F;
+      this.setYRot(Mth.approachDegrees(this.getYRot(), yaw, 15.0F));
+      this.yBodyRot = this.getYRot();
+      this.yHeadRot = this.getYRot();
+   }
+
+   boolean brainFoe(LivingEntity e) {
+      return e != this && e.isAlive() && !(e instanceof StratosharkEntity) && this.canAttack(e) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()));
+   }
+
+   DamageSource brainDamage() {
+      return this.damageSources().mobAttack(this);
+   }
+
+   float brainAttackDamage() {
+      return (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+   }
+
+   void brainJoinSpiral(int slot, int of) {
+      this.brain.joinSpiral(slot, of);
+   }
+
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{(new AnimationController(this, "main_controller", 0, this::mainAnimController)).triggerableAnim("attack", ATTACK_ANIM)});
+      controllers.add(new AnimationController<>(this, "brain_action", 2, state -> software.bernie.geckolib.core.object.PlayState.STOP).triggerableAnim("snap", SNAP_ANIM)
+            .triggerableAnim("breach", BREACH_ANIM).triggerableAnim("halo_throw", HALO_THROW_ANIM).triggerableAnim("halo_catch", HALO_CATCH_ANIM));
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {
@@ -433,7 +507,8 @@ public class StratosharkEntity extends Monster implements GeoEntity {
       if (this.attackTicks > 0) {
          this.tickDive(target);
       } else {
-         this.strafeTarget = this.getStrafePoint(target);
+         Vec3 goal = this.brain.strafeGoal(target);     // GROID: the pack's places (bait in front, flankers on the blind side)
+         this.strafeTarget = goal != null ? goal : this.getStrafePoint(target);
          this.getMoveControl().setWantedPosition(this.strafeTarget.x, this.strafeTarget.y, this.strafeTarget.z, 1.2D);
          if (--this.strafeTicks <= 0) {
             if (this.random.nextFloat() < 0.6F) {
@@ -443,9 +518,7 @@ public class StratosharkEntity extends Monster implements GeoEntity {
             this.startNewStrafeCycle();
          }
 
-         if (this.canStartDive(target)) {
-            this.startDive(target);
-         }
+         this.brain.act(target);     // GROID: the brain picks (dive, snap, halo, breach, spiral)
 
       }
    }

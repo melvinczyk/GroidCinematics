@@ -810,6 +810,126 @@ def hercules_gale():
 HERCULES = [hercules_fracture, hercules_gale]
 
 
+# ------------------------------------------------------------------------------------------------ the Stratoshark
+
+def stratoshark_halo():
+    """`stratoshark_halo`: its halo thrown: the gold ring over its head grown to a blade a block and a half across, an octagon of gilt plates
+    with a cutting edge of pale light outside and eight short teeth. `spin` turns it flat and fast (it flies as a disc)."""
+    t = Pack(128, 128)
+    GOLD = [(236, 190, 60), (220, 170, 44), (250, 210, 90)]
+    edge_glow = lambda f, x, y, w_, h_: (255, 244, 190, 200)
+    cubes = []
+    r = 9
+    for k in range(8):
+        a = 2 * math.pi * k / 8
+        w = 2 * r * math.tan(math.pi / 8) + 0.8
+        cx, cz = math.sin(a) * r, math.cos(a) * r
+        cubes.append(t.put([cx - w / 2, -0.75, cz - 1.25], [w, 1.5, 2.5], mottle(GOLD, k + 2, edge=0.75), rot=[0, math.degrees(a), 0], pivot=[cx, 0, cz]))
+        ex, ez = math.sin(a) * (r + 1.8), math.cos(a) * (r + 1.8)
+        cubes.append(t.put([ex - w / 2, -0.25, ez - 0.35], [w, 0.5, 0.7], lambda f, x, y, w_, h_: (255, 240, 180, 255), glow=edge_glow,
+                           rot=[0, math.degrees(a), 0], pivot=[ex, 0, ez]))
+        ta = a + math.pi / 8
+        tx, tz = math.sin(ta) * (r + 2.6), math.cos(ta) * (r + 2.6)
+        cubes.append(t.put([tx - 0.6, -0.4, tz - 1.5], [1.2, 0.8, 3], mottle(GOLD, k + 20, edge=0.8), rot=[0, math.degrees(ta), 0], pivot=[tx, 0, tz]))
+    bones = [bone('root', []), {'name': 'ring', 'parent': 'root', 'pivot': [0, 0, 0], 'cubes': cubes}]
+    spin = {'ring': {'rotation': linear([(0, [0, 0, 0]), (0.4, [0, -360, 0])])}}
+    write('stratoshark_halo', geo('stratoshark_halo', 128, 128, bones), t, {'spin': clip(0.4, spin, loop=True)})
+
+
+def stratoshark_funnel():
+    """`stratoshark_funnel`: the sharknado's body: a funnel of nine stacked rings of torn grey-blue cloud and spray, narrow at the ground and
+    widening upward to six blocks, each ring turning at its own speed and leaning with the one under it, rain and grit caught in it. `whirl` loops."""
+    t = Pack(512, 512)
+    rnd = random.Random(73)
+    CLOUD = [(176, 186, 196), (150, 162, 176), (196, 204, 212), (126, 140, 156)]
+
+    def streaks(seed):
+        rr = random.Random(seed)
+        bands = [rr.random() for _ in range(64)]
+        def paint(f, x, y, w_, h_):
+            v = bands[y % 64] * 0.7 + 0.3 * bands[(y + x // 6) % 64]          # long horizontal streaks, a little broken along their length
+            c = CLOUD[min(3, int(v * 4))]
+            return shade(c, 0.9 + 0.2 * v)
+        return paint
+    bones = [bone('root', [])]
+    whirl = {}
+    parent = 'root'
+    for i in range(9):
+        y = i * 10
+        r = 4 + i * 4.2
+        segs = 10
+        cubes = []
+        for k in range(segs):
+            if rnd.random() < 0.18:
+                continue                          # torn: gaps in the wall
+            a = 2 * math.pi * k / segs
+            w = 2 * r * math.tan(math.pi / segs) + 1.5
+            cx, cz = math.sin(a) * r, math.cos(a) * r
+            h = rnd.uniform(6, 10)
+            cubes.append(t.put([cx - w / 2, y, cz - 1], [w, h, 2], streaks(i * 11 + k), rot=[rnd.uniform(-8, 8), math.degrees(a), 0], pivot=[cx, y, cz]))
+        name = 'r%d' % i
+        bones.append({'name': name, 'parent': 'root', 'pivot': [0, y, 0], 'cubes': cubes})
+        period = 0.5 + i * 0.12
+        lean = 2 + i * 0.6
+        whirl[name] = {'rotation': linear([(0, [0, 0, 0]), (period, [0, 360 if i % 2 == 0 else 360, 0])]),
+                       'position': sampled(lambda u, i=i, lean=lean: [lean * math.sin(u * 6.28 / 1.5 + i * 0.4), 0, lean * math.cos(u * 6.28 / 1.5 + i * 0.4)], 1.5, 0.1)}
+    # every ring loops at its own speed: one clip as long as all of them line up is too long, so each loops over the clip's own length
+    for name, ch in whirl.items():
+        k = list(ch['rotation'].keys())
+        period = float(k[-1])
+        n = max(1, round(3.0 / period))
+        ch['rotation'] = linear([(0, [0, 0, 0]), (3.0, [0, -360 * n, 0])])
+    for name in list(whirl):
+        whirl[name]['position'] = sampled(lambda u, i=int(name[1:]): [(2 + i * 0.6) * math.sin(u * 6.28 / 1.5 + i * 0.4), 0, (2 + i * 0.6) * math.cos(u * 6.28 / 1.5 + i * 0.4)], 3.0, 0.1)
+    write('stratoshark_funnel', geo('stratoshark_funnel', 512, 512, bones), t, {'whirl': clip(3.0, whirl, loop=True)})
+
+
+STRATOSHARK = [stratoshark_halo, stratoshark_funnel]
+
+
+# ------------------------------------------------------------------------------------------------ the Mantis
+
+def mantis_bloom():
+    """`mantis_bloom`: its threat display: the orchid it is, opened at once: ten broad petals in a fan round it, white flushing to orchid pink
+    at the edges with the mantis's green at the base, each with a dark eyespot ringed in yellow. `open` snaps the petals up and out (0.25 s) and
+    holds them trembling; `fold` drops them. +z is toward what it threatens (the petals face it)."""
+    t = Pack(256, 256)
+    bones = [bone('root', [])]
+    opening, fold = {}, {}
+
+    def petal(f, x, y, w, h):
+        v = y / max(1, h - 1)                         # 0 at the tip, 1 at the base
+        u = abs(x - (w - 1) / 2) / max(1, (w - 1) / 2)
+        if f in ('north', 'south'):
+            cx, cy = (w - 1) / 2, h * 0.38
+            r = math.hypot(x - cx, (y - cy) * 1.1)
+            if r < 2.2:
+                return (30, 20, 34, 255) if r < 1.4 else (250, 220, 60, 255)
+            if r < 3.0:
+                return (60, 36, 70, 255)
+        if v > 0.82:
+            c = (110, 190, 90)
+        else:
+            k = max(u, 1 - v * 1.25)
+            c = (int(250 - 20 * k), int(240 - 110 * k), int(245 - 60 * k))
+        return shade(c, FACE_LIGHT[f])
+    for i in range(10):
+        a = math.radians(-95 + i * 21)              # a fan from one side over the top to the other
+        name = 'p%d' % i
+        w, h = 9, 18 + (i % 3) * 3
+        cube = t.put([-w / 2, 0, 0], [w, h, 1], petal)
+        bones.append({'name': name, 'parent': 'root', 'pivot': [0, 22, 0], 'rotation': [0, 0, math.degrees(a)],
+                      'cubes': [dict(cube, origin=[-w / 2, 22 + 6, 0])]})
+        d = 0.015 * abs(i - 4.5)
+        opening[name] = {'scale': smooth([(0, [0.2, 0.1, 1]), (0.18 + d, [1.15, 1.15, 1]), (0.3 + d, [1, 1, 1])]),
+                         'rotation': sampled(lambda u, i=i: [0, 0, (1.5 * math.sin(u * 40 + i)) if u > 0.3 else 0], 1.2, 0.05)}
+        fold[name] = {'scale': smooth([(0, [1, 1, 1]), (0.3, [0.2, 0.1, 1])])}
+    write('mantis_bloom', geo('mantis_bloom', 256, 256, bones), t, {'open': clip(1.2, opening, hold=True), 'fold': clip(0.3, fold, hold=True)})
+
+
+MANTIS = [mantis_bloom]
+
+
 NIGHTMARE = [nightmare_cocoon]
 
 
@@ -819,7 +939,7 @@ KRAKEN = [kraken_tentacle, kraken_rupture, kraken_arc, kraken_ink, kraken_ink_gl
 
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
-    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN), ('nightmare', NIGHTMARE), ('basilisk', BASILISK), ('scorpion', SCORPION), ('hercules', HERCULES)):
+    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN), ('nightmare', NIGHTMARE), ('basilisk', BASILISK), ('scorpion', SCORPION), ('hercules', HERCULES), ('stratoshark', STRATOSHARK), ('mantis', MANTIS)):
         for f in fs:
             if which in ('all', group):
                 f()

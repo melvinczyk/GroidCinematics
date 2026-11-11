@@ -644,6 +644,113 @@ def hercules_beetle():
     save('hercules_beetle', d)
 
 
+def stratoshark():
+    """The Stratoshark's new clips (docs/ANTARCHY_OVERHAUL.md: a pack of sky sharks). Front -z; the jaw opens on +x; +x on `shark` dips the nose.
+    The golden halo over its head is a weapon: `halo_throw` flicks it off (the halo hidden, held there) until `halo_catch` puts it back."""
+    d = load('stratoshark')
+    A = d['animations']
+    idle = A['idle']
+
+    # snap: two quick bites in the air, a short lunge with each
+    c = Clip(idle, 0.6)
+    c.key(0.1, 'head', rot=[-10, 0, 0])
+    for t0 in (0.15, 0.35):
+        c.key(t0, 'jaw', rot=[55, 0, 0], add=False)
+        c.key(t0 + 0.07, 'jaw', rot=[-4, 0, 0], add=False)
+        c.key(t0, 'shark', pos=[0, 0, 2])
+        c.key(t0 + 0.07, 'shark', pos=[0, 0, -6])
+    A['snap'] = c.build()
+
+    # breach: it rears nose-up (0.2 s), tips over into a vertical dive with a barrel roll, wings folded back, jaw opening as it falls; bite 0.85 s
+    c = Clip(idle, 1.2)
+    c.key(0.2, 'shark', rot=[-30, 0, 0], add=False)
+    c.key(0.45, 'shark', rot=[80, 0, 0], add=False)
+    c.key(0.9, 'shark', rot=[80, 0, 0], add=False)
+    c.key(1.15, 'shark', rot=[0, 0, 0], add=False)
+    c.ch.setdefault('torso', {})['rotation'] = {0: [0, 0, 0], 0.45: [0, 0, 0], 0.65: [0, 0, 180], 0.85: [0, 0, 360], 1.2: [0, 0, 360]}
+    for side, sgn in (('left', 1), ('right', -1)):
+        for b in ('%s_wing' % side, '%s_wing_back' % side):
+            c.key(0.4, b, rot=[0, 0, -80 * sgn], add=False)
+            c.key(0.9, b, rot=[0, 0, -80 * sgn], add=False)
+            c.key(1.15, b, rot=[0, 0, -47.5 * sgn], add=False)
+    c.key(0.7, 'jaw', rot=[65, 0, 0], add=False)
+    c.key(0.85, 'jaw', rot=[-5, 0, 0], add=False)
+    a = c.build()
+    a['bones']['torso']['rotation'] = {('%g' % t): {'vector': v} for t, v in sorted(c.ch['torso']['rotation'].items())}
+    A['breach'] = a
+
+    # halo throw: the head flicks up and over and the halo leaves (hidden from 0.35 s, held so until the catch)
+    c = Clip(idle, 0.6)
+    c.key(0.2, 'head', rot=[-24, 0, 0])
+    c.key(0.35, 'head', rot=[18, 0, 0])
+    c.key(0.55, 'head', rot=[0, 0, 0])
+    c.key(0.3, 'halo', scale=[1.3, 1.3, 1.3], add=False)
+    c.key(0.36, 'halo', scale=[0, 0, 0], add=False)
+    c.key(0.6, 'halo', scale=[0, 0, 0], add=False)
+    a = c.build()
+    a['loop'] = 'hold_on_last_frame'
+    a['bones']['halo']['scale']['0'] = {'post': {'vector': [1, 1, 1]}, 'lerp_mode': 'catmullrom'}
+    A['halo_throw'] = a
+    c = Clip(idle, 0.4)
+    c.key(0.0, 'halo', scale=[0, 0, 0], add=False)
+    c.key(0.1, 'halo', scale=[1.4, 1.4, 1.4], add=False)
+    c.key(0.25, 'halo', scale=[1, 1, 1], add=False)
+    c.key(0.1, 'head', rot=[-12, 0, 0])
+    A['halo_catch'] = c.build()
+    save('stratoshark', d)
+
+
+def mantis():
+    """The Mantis's new clips (docs/ANTARCHY_OVERHAUL.md: a stalker). Front -z; the raptorial arm is rightArm/rightElbow/rightClaw (and left), its
+    rest folded (elbow -115, claw 87.5); its own `attack` throws them out (arm -55, elbow -72.5) and snaps the claw to 145."""
+    d = load('mantis')
+    A = d['animations']
+    idle = A['idle']
+    ARMS = (('right', 1), ('left', -1))
+
+    # feint: half the strike: the arms flick out (0.15 s) and snap back folded (0.3 s): a dodge made for this is the wrong one
+    c = Clip(idle, 0.5)
+    for side, sgn in ARMS:
+        c.key(0.15, side + 'Arm', rot=[-30, 0, 0])
+        c.key(0.15, side + 'Elbow', rot=[30, 0, 0])
+        c.key(0.3, side + 'Arm', rot=[4, 0, 0])
+        c.key(0.3, side + 'Elbow', rot=[-6, 0, 0])
+    c.key(0.15, 'body', rot=[-10, 0, 0])
+    A['feint'] = c.build()
+
+    # catch: both arms shoot straight out at full stretch (0.2 s), the claws snap shut (0.28 s) and haul back in (0.75 s) with what they hold
+    c = Clip(idle, 1.1)
+    for side, sgn in ARMS:
+        for t in (0.2, 0.4):
+            c.key(t, side + 'Arm', rot=[-12, 6 * sgn, -18 * sgn], add=False)
+            c.key(t, side + 'Elbow', rot=[-8, 0, 0], scale=[1, 1, 1.7], add=False)
+        c.key(0.2, side + 'Claw', rot=[20, 0, 0], add=False)
+        c.key(0.28, side + 'Claw', rot=[140, 0, 0], add=False)
+        c.key(0.75, side + 'Arm', rot=[0, 16 * sgn, -16 * sgn], add=False)
+        c.key(0.75, side + 'Elbow', rot=[-95, 0, 0], scale=[1, 1, 1], add=False)
+    c.key(0.2, 'body', rot=[-12, 0, 0])
+    c.key(0.75, 'body', rot=[8, 0, 0])
+    A['catch'] = c.build()
+
+    # display: the threat: it rears upright, both pairs of wings flung wide and the arms raised and spread (held 0.4 to 1.3 s), then folds
+    c = Clip(idle, 1.6)
+    for t0, t1 in ((0.35, 1.3),):
+        c.key(t0, 'body', rot=[-28, 0, 0])
+        c.key(t1, 'body', rot=[-28, 0, 0])
+        c.key(t0, 'neck', rot=[-12, 0, 0])
+        c.key(t1, 'neck', rot=[-12, 0, 0])
+        for side, sgn in ARMS:
+            for b, rot in ((side + 'Arm', [-60, 0, 40 * sgn]), (side + 'Elbow', [40, 0, 0])):
+                c.key(t0, b, rot=rot)
+                c.key(t1, b, rot=rot)
+            for b, rot in ((side + 'UpperWing', [-20, 80 * sgn, 30 * -sgn]), (side + 'LowerWing', [-10, 50 * sgn, 50 * -sgn])):
+                c.key(t0, b, rot=rot)
+                c.key(t0 + 0.08, b, rot=[r * 1.1 for r in rot])
+                c.key(t1, b, rot=rot)
+    A['display'] = c.build()
+    save('mantis', d)
+
+
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if which in ('all', 'kraken'):
@@ -655,6 +762,12 @@ if __name__ == '__main__':
     if which in ('all', 'king'):
         king()
         print('king')
+    if which in ('all', 'mantis'):
+        mantis()
+        print('mantis')
+    if which in ('all', 'stratoshark'):
+        stratoshark()
+        print('stratoshark')
     if which in ('all', 'hercules_beetle'):
         hercules_beetle()
         print('hercules_beetle')

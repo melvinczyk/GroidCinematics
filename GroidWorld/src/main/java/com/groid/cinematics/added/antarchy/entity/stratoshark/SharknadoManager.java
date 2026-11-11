@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -140,6 +141,7 @@ public final class SharknadoManager {
             if (entry.centroid != null) {
                entry.updateOrbitCenter();
                entry.advanceRotation();
+               tickFunnel(entry, level);
                Player nearestPlayer = level.getNearestPlayer(entry.getOrbitCenter().x, entry.getOrbitCenter().y, entry.getOrbitCenter().z, 48.0D, false);
                entry.driftOffset = entry.driftOffset.scale(0.92D);
                if (nearestPlayer != null) {
@@ -165,6 +167,30 @@ public final class SharknadoManager {
                }
             }
          }
+      }
+   }
+
+   /**
+    * GROID: the sharknado's body (docs/ANTARCHY_OVERHAUL.md, the Stratoshark): a funnel model stands on the ground under the orbit and follows it;
+    * whatever stands in its foot (three blocks) is lifted and turned, a little hurt each second.
+    */
+   private static void tickFunnel(SharknadoManager.SharknadoEntry entry, ServerLevel level) {
+      Vec3 c = entry.getOrbitCenter();
+      if (c == null) return;
+      int groundY = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int)Math.floor(c.x), (int)Math.floor(c.z));
+      Vec3 foot = new Vec3(c.x, Math.min(c.y, groundY), c.z);
+      if (entry.funnel == null || entry.funnel.isRemoved()) {
+         entry.funnel = com.groid.cinematics.added.antarchy.fx.AntarchyProp.spawn(level, "stratoshark_funnel", foot, 0.0F, 0.0F, 1.6F, 100000, null).play("~whirl").seeThrough().fade(20);
+      }
+      entry.funnel.setPos(foot.x, foot.y, foot.z);
+      entry.funnel.life(entry.funnel.tickCount + 40);
+      for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(foot, foot).inflate(3.0D, 0.0D, 3.0D).expandTowards(0.0D, 6.0D, 0.0D), e -> !(e instanceof StratosharkEntity) && e.isAlive() && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
+         Vec3 d = v.position().subtract(foot).multiply(1.0D, 0.0D, 1.0D);
+         Vec3 swirl = d.lengthSqr() > 1.0E-4D ? new Vec3(-d.z, 0.0D, d.x).normalize().scale(0.18D).subtract(d.normalize().scale(0.05D)) : Vec3.ZERO;
+         v.setDeltaMovement(v.getDeltaMovement().multiply(0.8D, 1.0D, 0.8D).add(swirl.x, v.getDeltaMovement().y < 0.4D ? 0.14D : 0.0D, swirl.z));
+         v.hurtMarked = true;
+         v.fallDistance = 0.0F;
+         if (level.getGameTime() % 20L == 0L) v.hurt(level.damageSources().generic(), 1.5F);
       }
    }
 
@@ -225,6 +251,7 @@ public final class SharknadoManager {
       SharknadoManager.SharknadoEntry entry = (SharknadoManager.SharknadoEntry)this.tornadoes.remove(sharknadoId);
       if (entry != null) {
          entry.state = SharknadoManager.TornadoState.DISPERSING;
+         if (entry.funnel != null && !entry.funnel.isRemoved()) entry.funnel.life(entry.funnel.tickCount + 20);
 
          for(SharknadoManager.SharkSlot s : entry.slots) {
             this.sharkToTornado.remove(s.shark.getUUID());
@@ -346,6 +373,7 @@ public final class SharknadoManager {
       SharknadoManager.TornadoState state = SharknadoManager.TornadoState.FORMING;
       int attackCooldown;
       long lastTickedGameTime = -1L;
+      @Nullable com.groid.cinematics.added.antarchy.fx.AntarchyProp funnel;     // GROID: the funnel (stratoshark_funnel)
 
       SharknadoEntry(UUID id) {
          this.id = id;
