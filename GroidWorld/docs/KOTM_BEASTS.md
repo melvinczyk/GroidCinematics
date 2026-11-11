@@ -117,3 +117,20 @@ Block damage happens only under `mobGriefing`, never to wither-immune blocks or 
 
 Health went up about 1.75x (Jet Oxuwar, Anguirus and Nectra more, being small), follow range to 112.
 Dev frames: `-Pautoshot=kotmall [-Pkotmonly=kinghog]` films every move each beast has (read off the live entity; frames `kall_<beast>_<move>_<1-4>.png`). `./gradlew runClient -Pautoshot=kotmfx [-Pkotmonly=grumpzilla,vissiyah]` (third person, three frames per attack; the list is the signature moves). `/groid kotm move <name>` forces any attack, King Gumborah's gum moves too.
+
+
+## King Of The Mobsters mobs (0.199.0, 2026-11-11)
+
+Caligan, Skewdan and Titanoserpant from `KOTM-CaliganBetaUpdate.jar` (modid `kom`; the owner's picks from an audit of its twelve mobs: the Nectra family, Skate Swaguar, Pygro Scientist, Shadow Bee,
+Rat Minion, Nectra Baby and Psych Wall were skipped). No taming, owners, sitting, riding, items or drops, as with the others. In the original each answered the blows it took by counting down to one of its
+moves (procedures `CaliganAttack2` ...); the brain picks them here, each on its animation's own tick and with the original's animation, timing and damage as the base.
+
+| Mob | 1.75x-ish stats | Moves (brain names, `/groid kotm move <name>`) |
+|---|---|---|
+| Caligan (5 x 12, fire immune; wakes from the mummy, `mummy-awake`, 72 ticks) | 1050 hp, armour 10, attack 26 | claw (attack), slash (attack2), double_slash (attack3, 22 and 60), buzz_saw, twister (40 at 35), flying_saw (20 at 65, lands on a marked spot), lazer (bolts at 22, 38, 54), shotgun (30), roar_wave (enraged). Plates twice at 66% and 33% (the original's green and dark blue Caligans: new skin, +4 armour, a dome). |
+| Skewdan (4.2 x 5.5; the original's Skewdan Enemy, model `edit_skewdan`) | 900 hp, armour 10, attack 24 | claw (attack), swipe (attack3, 25), rend (attack4, 47 and 53), wing_sweep (attack2, 30), fire_breath (the mounted form's two-by-two fireballs), roar_slam, fire_nova (enraged) |
+| Titanoserpant (2.5 x 3.8; wakes with `awaken`, random colour skin) | 1000 hp, armour 8, attack 22 | bite, claw (34), tail_whip (25), spin (28), sonar (the rider's sonar blast, three pulses), roar_shove, quake_rush (enraged) |
+
+Not ported: Caligan Green, Dark Blue and the sitting and mummy entities as separate mobs (plating and the rise are phases of the one), the flying and chef Skewdans, the sleeping, defeated, water and tamed
+Titanoserpants and their armour set, the player-key powers (radiation, sonar keys). Dev frames: `-Pautoshot=kotmall -Pkotmonly=caligan,skewdan,titanoserpant`. Hit timings are the original's tick numbers read
+against each animation's length; judge them in game.
