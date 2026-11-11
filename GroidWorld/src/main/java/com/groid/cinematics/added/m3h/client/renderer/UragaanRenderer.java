@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class UragaanRenderer extends GeoEntityRenderer<UragaanEntity> {
    public UragaanRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new UragaanModel());
-      this.shadowRadius = 7.0F;
+      this.shadowRadius = 3.0F;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(UragaanEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class BariothRenderer extends GeoEntityRenderer<BariothEntity> {
    public BariothRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new BariothModel());
-      this.shadowRadius = 5.0F;
+      this.shadowRadius = 2.4F;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(BariothEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

@@ -84,6 +84,8 @@ public class BeastEngageGoal extends MeleeAttackGoal {
         BeastBody.Style style = p == null ? BeastBody.Style.BRUTE : p.style();
         double len = p == null ? this.mob.getBbWidth() : p.front() + p.back();
         float turn = (float) Mth.clamp(70.0 / len, 4.0, 15.0);   // a 17-block Anjanath comes round slower than a Bullfango
+        if (BeastParts.pivoting(this.mob)) turn = Math.min(25.0F, turn * 3.0F);   // struck from behind: it wheels round
+        boolean rage = BeastParts.enraged(this.mob);
         this.mob.getLookControl().setLookAt(t, 30.0F, 30.0F);
 
         double dx = t.getX() - this.mob.getX(), dz = t.getZ() - this.mob.getZ();
@@ -106,6 +108,7 @@ public class BeastEngageGoal extends MeleeAttackGoal {
                 case SWEEPER -> 10;
                 case BRUTE -> 0;
             };
+            if (rage) this.recover /= 2;   // enraged: straight back in
         }
 
         if (this.recover > 0) {
@@ -122,18 +125,21 @@ public class BeastEngageGoal extends MeleeAttackGoal {
         }
 
         if (d > stop) {
-            approach(t, d, stop, style);
+            approach(t, d, stop, style, rage);
         } else {
+            // in reach: it keeps leaning in at a walk, so its snout shoves the target ({@link BeastBody#separate}) rather than parking a hand's
+            // breadth off it like a wall; only right in under its head does it give ground
             this.mob.getNavigation().stop();
             face(dx, dz, turn);
-            if (d < stop - 1.2) this.mob.getMoveControl().strafe(-0.6F, 0.0F);   // in under its head: step back, facing it
+            if (d < stop - 2.0) this.mob.getMoveControl().strafe(-0.5F, 0.0F);
+            else this.mob.getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), this.speed * 0.45);
         }
         this.checkAndPerformAttack(t, this.mob.distanceToSqr(t));
     }
 
-    private void approach(LivingEntity t, double d, double stop, BeastBody.Style style) {
+    private void approach(LivingEntity t, double d, double stop, BeastBody.Style style, boolean rage) {
         // a charger's run-up comes in fast; everyone else at its chase speed
-        double sp = style == BeastBody.Style.CHARGER && d < stop + 7.0 ? this.speed * 1.35 : this.speed;
+        double sp = (style == BeastBody.Style.CHARGER && d < stop + 7.0 ? this.speed * 1.35 : this.speed) * (rage ? 1.15 : 1.0);
         boolean sight = this.mob.getSensing().hasLineOfSight(t);
         if (d < 24.0 && sight && Math.abs(t.getY() - this.mob.getY()) < 3.0) {
             // in the open and close: straight at its jaws' spot, not the target's middle

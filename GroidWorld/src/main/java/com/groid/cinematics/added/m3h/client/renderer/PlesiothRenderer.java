@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class PlesiothRenderer extends GeoEntityRenderer<PlesiothEntity> {
    public PlesiothRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new PlesiothModel());
-      this.shadowRadius = 8.0F;
+      this.shadowRadius = 3.8F;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(PlesiothEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

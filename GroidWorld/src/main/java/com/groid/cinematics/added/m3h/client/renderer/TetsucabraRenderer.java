@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class TetsucabraRenderer extends GeoEntityRenderer<TetsucabraEntity> {
    public TetsucabraRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new TetsucabraModel());
-      this.shadowRadius = 6.0F;
+      this.shadowRadius = 2.7F;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(TetsucabraEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

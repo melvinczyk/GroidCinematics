@@ -118,11 +118,27 @@ public final class BeastBody {
             double along = Mth.clamp(dx * f.x + dz * f.z, -spineBack, spineFront);
             double lx = dx - f.x * along, lz = dz - f.z * along;   // from the nearest point of the spine
             double dist = Math.sqrt(lx * lx + lz * lz), min = p.radius() + o.getBbWidth() / 2.0;
-            if (dist >= min - 0.05) continue;
+            if (dist >= min - 0.05) {
+                // at its snout: if it is pressing forward, it shoves the target along with it
+                double fwd = mob.getDeltaMovement().x * f.x + mob.getDeltaMovement().z * f.z;
+                double nose = dx * f.x + dz * f.z;
+                if (fwd > 0.01 && nose > spineFront - 0.5 && nose < p.front() + o.getBbWidth() / 2.0 + 0.6 && dist < p.radius() + 1.0) {
+                    Vec3 v = o.getDeltaMovement();
+                    double shove = Math.min(0.5, fwd * 1.6 + 0.06);
+                    o.setDeltaMovement(v.x * 0.5 + f.x * shove, v.y, v.z * 0.5 + f.z * shove);
+                    if (o instanceof ServerPlayer) o.hurtMarked = true;
+                }
+                continue;
+            }
             if (dist < 1.0E-3) { lx = -f.z; lz = f.x; dist = 1.0; }   // dead on the spine: to its side
             double push = Math.min(0.45, (min - dist) * 0.35 + 0.08);
             Vec3 v = o.getDeltaMovement();
             o.setDeltaMovement(v.x * 0.5 + lx / dist * push, v.y, v.z * 0.5 + lz / dist * push);
+            // and it gives a little the other way, the more the smaller it is (not mid-move: a move holds its ground)
+            if (!BeastEngageGoal.busy(mob)) {
+                double give = push * Mth.clamp(1.6 / (p.front() + p.back()), 0.04, 0.35);
+                mob.setDeltaMovement(mob.getDeltaMovement().add(-lx / dist * give, 0, -lz / dist * give));
+            }
             if (o instanceof ServerPlayer) o.hurtMarked = true;   // a player's motion is its client's: this sends it
         }
     }

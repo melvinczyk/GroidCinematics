@@ -46,6 +46,7 @@ public final class M3hCombat {
     public static void tick(LivingEvent.LivingTickEvent event) {
         LivingEntity e = event.getEntity();
         if (e.level().isClientSide() || !(e instanceof Mob m) || m.getTarget() == null) return;
+        rage(e);
         if (e instanceof ArzurosEntity) wild(e, "ArzurosWATimer", ArzurosEntity.DATA_arzurosattack);
         else if (e instanceof BariothEntity) {
             wild(e, "BariothWATimer", BariothEntity.DATA_bariothattack);
@@ -60,6 +61,19 @@ public final class M3hCombat {
         else if (e instanceof TetsucabraEntity) wild(e, "TetsucabraWATimer", TetsucabraEntity.DATA_tetsuattack);
         else if (e instanceof UragaanEntity) wild(e, "UraWATimer", UragaanEntity.DATA_uragaanattack);
         else if (e instanceof ZamtriosEntity) wild(e, "ZamtriosWATimer", ZamtriosEntity.DATA_zamattacks);
+    }
+
+    private static final java.util.Map<Class<?>, String> ATTACK_CLOCK = java.util.Map.of(ArzurosEntity.class, "ArzurosAttackTimer",
+            BariothEntity.class, "BariothAttackTimer", BasariosEntity.class, "BasariosAttackTimer", NargacugaEntity.class, "NargaAttackTimer",
+            PlesiothEntity.class, "PlesiothAttackTimer", RhenokaikaEntity.class, "RhenoAttackTimer", TetsucabraEntity.class, "TetsucabraAttackTimer",
+            UragaanEntity.class, "UraAttackTimer", ZamtriosEntity.class, "ZamtriosAttackTimer");
+
+    /** Enraged (a zone broken, or low: {@code BeastParts}): its attack clock runs half again as fast, never past 2 (the timer's own 1 and 0 stand). */
+    private static void rage(LivingEntity e) {
+        String k = ATTACK_CLOCK.get(e.getClass());
+        if (k == null || !com.groid.cinematics.added.beast.BeastParts.enraged(e) || e.tickCount % 2 != 0) return;
+        double c = e.getPersistentData().getDouble(k);
+        if (c > 2.0D) e.getPersistentData().putDouble(k, c - 1.0D);
     }
 
     /** The timer runs after this in the tick: at 1 it steps its clock to 0 and looks for an armed attack to turn into the wild assault. */

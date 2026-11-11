@@ -53,6 +53,7 @@ minecraft {
                 if (project.hasProperty('antonly')) property 'ant.only', project.property('antonly').toString()                             // -Pautoshot=antkraken: which moves
                 if (project.hasProperty('kotmmoves')) property 'kotm.moves', project.property('kotmmoves').toString()                       // -Pautoshot=kotmall: which moves
                 if (project.hasProperty('m3honly')) property 'm3h.only', project.property('m3honly').toString()                              // -Pautoshot=m3hall: which M3H monsters
+                if (project.hasProperty('m3hboxes')) property 'm3h.boxes', 'true'                                                              // -Pautoshot=m3hall: hit zones drawn, first person
                 if (project.hasProperty('m3htimeout')) property 'm3h.timeout', project.property('m3htimeout').toString()                     // -Pautoshot=m3hall: ticks per monster
                 if (project.hasProperty('refrooms')) property 'groidcine.refrooms', project.property('refrooms').toString()        // -Pautoshot=refrooms: template files to shoot
                 if (project.hasProperty('reflit')) property 'groidcine.reflit', 'true'                                           // and in their own light (no night vision)

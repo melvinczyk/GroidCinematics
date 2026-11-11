@@ -87,7 +87,9 @@ final class M3hShots {
             AutoShot.cmd(p, "effect give @s regeneration infinite 255 true");
             AutoShot.cmd(p, "effect give @s saturation infinite 255 true");
             AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true");
-            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            boolean boxes = Boolean.getBoolean("m3h.boxes");   // the hit zones drawn, seen from the player's eyes
+            mc.getEntityRenderDispatcher().setRenderHitBoxes(boxes);
+            mc.options.setCameraType(boxes ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK);
             return true;
         });
         for (String[] m : mobs) if (want == null || want.contains(m[0])) mob(m);
@@ -139,6 +141,19 @@ final class M3hShots {
             Entity seenBy = mc.level == null ? null : mc.level.getEntity(e.getId());   // what the client plays, not what the server asked for
             String anim = anim(seenBy == null ? e : seenBy, expect.contains("attack"));
             if (t[0] % 100 == 0) log(name + " state at " + t[0] + ": " + state(e, p));
+            var zones = com.groid.cinematics.added.beast.BeastParts.get(e);
+            if (zones != null && t[0] == 40) log(name + " zones: " + zones.describe());
+            if (zones != null && t[0] == 60 && e instanceof LivingEntity le) {   // one strike on each zone: what it takes
+                StringBuilder b = new StringBuilder();
+                for (var part : zones.parts()) {
+                    le.invulnerableTime = 0;
+                    float hp = le.getHealth();
+                    part.hurt(p.damageSources().playerAttack(p), 10.0F);
+                    b.append(((com.groid.cinematics.added.beast.BeastPart) part).partName()).append(String.format("=%.1f ", hp - le.getHealth()));
+                }
+                le.invulnerableTime = 0;
+                log(name + " strike 10 on each zone: " + b);
+            }
             if (!anim.equals(last[0])) {
                 last[0] = anim;
                 if (expect.contains(anim)) {   // the pace: every move it starts, and the longest wait between two
@@ -194,7 +209,7 @@ final class M3hShots {
             b.append(String.format(" move=%s speed=%.2f v=%.2f yaw=%.0f", m.getMoveControl().hasWanted() ? "wanted" : "idle", m.getSpeed(), m.getDeltaMovement().horizontalDistance(), m.getYRot()));
             m.getActiveEffects().forEach(x -> b.append(" fx=").append(x.getEffect().getDescriptionId().replaceAll(".*\\.", "")).append(x.getAmplifier()));
         }
-        b.append(String.format(" dist=%.1f dy=%.1f", Math.sqrt(Math.pow(p.getX() - e.getX(), 2) + Math.pow(p.getZ() - e.getZ(), 2)), p.getY() - e.getY()));
+        b.append(String.format(" player=%.1f,%.1f", p.getX(), p.getZ())); b.append(String.format(" dist=%.1f dy=%.1f", Math.sqrt(Math.pow(p.getX() - e.getX(), 2) + Math.pow(p.getZ() - e.getZ(), 2)), p.getY() - e.getY()));
         return b.toString();
     }
 
