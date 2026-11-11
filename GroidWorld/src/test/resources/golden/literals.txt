@@ -1192,6 +1192,7 @@
 3	,\\n{\\"time\\":\\"
 1	,limit=1,sort=nearest]
 1	,limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^-3 run tp @p ~ -60 ~
+1	,limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^4 run tp @p ~ -60 ~
 2	,limit=1,sort=nearest] feet
 1	,limit=1,sort=nearest] positioned ~ -60 ~-12 run tp @s ~ ~ ~
 1	,limit=1,sort=nearest] positioned ~4 -60 ~-9 run tp @s ~ ~ ~
@@ -1299,6 +1300,7 @@
 2	.1
 28	.5
 81	.5 
+1	.5 -54 30 run groid antarchy summon stratoshark
 1	.5 -60 20.5
 1	.5 -60 40.5
 1	.5 0 0
@@ -8188,8 +8190,8 @@
 2	animations/antarchy/basilisk.animation.json
 1	animations/antarchy/black_hole.animation.json
 1	animations/antarchy/dimensional_tear.animation.json
-1	animations/antarchy/emperor_scorpion.animation.json
-1	animations/antarchy/hercules_beetle.animation.json
+2	animations/antarchy/emperor_scorpion.animation.json
+2	animations/antarchy/hercules_beetle.animation.json
 1	animations/antarchy/ice_spike.animation.json
 1	animations/antarchy/king.animation.json
 2	animations/antarchy/kraken.animation.json
@@ -8298,8 +8300,10 @@
 1	antarchy_paralyzed
 1	antarchy_royal_vitality_penalty
 2	antbasilisk
+2	antemperor_scorpion
 2	antenna_rays
 6	antennas
+2	anthercules_beetle
 1	anthology_beam
 1	antidote
 1	antimetal_inversion_blocks
@@ -8308,8 +8312,13 @@
 2	antkraken
 2	antler_toss
 2	antlion_pit
+2	antmanticore
+2	antmantis
 2	antnightmare
 2	antqueen
+2	antspit_bug
+2	antspringbug
+2	antstratoshark
 1	anvil
 1	anvil_cannon
 1	anvil_cannon_ammo
@@ -9385,7 +9394,7 @@
 1	birch_sapling
 4	bit
 2	bitch
-48	bite
+54	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,shove,burst,stars
 1	biteDamage
@@ -9650,7 +9659,7 @@
 2	brah
 2	brain
 3	brain.properties
-8	brain_action
+20	brain_action
 1	braindead
 1	brainiac
 1	bramble
@@ -9668,7 +9677,7 @@
 1	brazier_fire
 1	brb
 1	brb afk
-4	breach
+9	breach
 2	breaching
 1	bread
 1	break
@@ -9768,9 +9777,11 @@
 1	bulwark
 1	burn
 2	burning
-11	burrow
+16	burrow
 8	burst
 1	burst,flurry,roll,roar
+1	burst>settle
+1	burst>sink
 1	bus
 1	buses
 1	bust a move
@@ -10004,7 +10015,7 @@
 2	catacombs
 1	catacombs/arena_part
 2	catacombs_of_carthus
-2	catch
+8	catch
 1	catch me
 1	catch ya
 1	catch you later
@@ -10066,7 +10077,7 @@
 1	channeling
 1	chaos
 4	chaos_spawner
-30	charge
+34	charge
 1	charge surge multiplier is applied.
 1	chargeEffectsEnabled
 2	chargeHit
@@ -11172,12 +11183,12 @@
 3	disk2
 1	dismiss
 1	dispelling
-3	display
+9	display
 1	dissable
 2	distance
 1	distortion_entity
 2	distortion_orb
-16	dive
+18	dive
 4	dive_bomb
 1	dk
 3	dm
@@ -11425,7 +11436,7 @@
 1	drone_column
 1	drone_ring
 1	drone_ring,drone_column,comb_cell,sting_dive
-10	drop
+15	drop
 1	drop a waypoint
 1	dropped
 1	dropping lore hints
@@ -11436,7 +11447,7 @@
 2	drum
 1	drumRange
 19	drummer
-2	dry
+4	dry
 1	duct_tape_blacklist
 1	duct_tape_stick_blacklist
 2	dud
@@ -11660,14 +11671,14 @@
 1	ember_rupture
 1	ember_sweep
 2	emerald
-3	emerge
+6	emerge
 2	emergency
 1	emitter
 1	emitter_left
 1	emitter_right
 1	emitters
 3	emp
-4	emperor_scorpion
+5	emperor_scorpion
 1	emperor_scorpion_ambient
 1	emperor_scorpion_attack
 1	emperor_scorpion_harden
@@ -12000,7 +12011,7 @@
 1	excuse
 11	execute
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
-2	execute as @e[type=
+3	execute as @e[type=
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
 1	execute as @e[type=alexscaves:tremorzilla] run data merge entity @s {}
 1	execute as @e[type=groidcinematics:annihilation_alpha] run data merge entity @s {NoAI:1b}
@@ -12060,7 +12071,7 @@
 3	execute in roaring:dark_world run summon roaring:roaring_knight 
 1	execute in roaring:dark_world run summon roaring:roaring_knight_intro 
 1	execute in roaring:dark_world run tp @s 
-1	execute positioned 
+2	execute positioned 
 1	execute positioned 0.5 -60 
 1	execute positioned 0.5 -60 34 run groid antarchy summon 
 1	execute positioned ~ ~ ~10 run groid antarchy summon manticore
@@ -12342,11 +12353,13 @@
 1	features
 1	fed
 1	fed_up
+2	feeding_spiral
 5	feel
 1	feel_
 1	feeling
 7	feelings
 3	feet
+6	feint
 3	fell
 1	fell or left
 2	fella
@@ -12539,6 +12552,7 @@
 3	foes_lineup
 1	foes_lineup_
 1	fog_wall
+1	fold
 3	follow
 1	follow me
 1	followin
@@ -12765,7 +12779,7 @@
 2	gain
 1	gained.1
 1	gained.2
-3	gale
+8	gale
 2	gallop
 1	game
 71	gamemode creative
@@ -12850,8 +12864,8 @@
 2	geo/antarchy/basilisk.geo.json
 1	geo/antarchy/black_hole.geo.json
 1	geo/antarchy/dimensional_tear.geo.json
-1	geo/antarchy/emperor_scorpion.geo.json
-1	geo/antarchy/hercules_beetle.geo.json
+2	geo/antarchy/emperor_scorpion.geo.json
+2	geo/antarchy/hercules_beetle.geo.json
 1	geo/antarchy/ice_spike.geo.json
 1	geo/antarchy/king.geo.json
 2	geo/antarchy/kraken.geo.json
@@ -14008,6 +14022,8 @@
 1	hallowed_relic
 13	halo
 1	halo_cast
+4	halo_catch
+5	halo_throw
 1	halp
 2	halt
 1	halve
@@ -14061,6 +14077,7 @@
 2	hate you
 1	hate your guts
 1	hate|dislike|mean|evil|bad|bad person|terrible|trash|the worst|dumb|stupid
+5	haul
 5	haunt
 4	haunter
 1	haunter_ambient
@@ -14087,7 +14104,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-745	head
+746	head
 1	head_
 30	head_anchor
 33	head_break
@@ -14279,7 +14296,7 @@
 2	herald
 2	heraldChance
 2	heralds
-4	hercules_beetle
+5	hercules_beetle
 1	hercules_beetle_attack
 1	hercules_beetle_charge_immune_blocks
 1	hercules_beetle_charge_start
@@ -14289,6 +14306,8 @@
 1	hercules_beetle_idle
 1	hercules_beetle_knocked_down
 1	hercules_beetle_obliteration
+1	hercules_fracture
+1	hercules_gale
 12	here
 2	hermano
 2	hex
@@ -14409,6 +14428,7 @@
 3	horn2
 2	hornL
 2	hornR
+9	horn_lift
 1	horseman
 16	host
 1	host.boom
@@ -14740,7 +14760,7 @@
 1	identify this item
 3	idiot
 1	idk
-124	idle
+126	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
@@ -15111,7 +15131,7 @@
 1	juggernaut
 1	juggl
 3	juggle
-6	jump
+7	jump
 132	jump_animation
 2	jump_attack
 2	jump_attack_2
@@ -15991,6 +16011,7 @@
 1	lmfao
 1	lo
 1	loadLibrary
+3	lob
 5	locate
 1	location
 2	lock
@@ -16297,6 +16318,7 @@
 2	lower_beak
 1	lower_body
 1	lower_jaw_r1
+1	lower_mandibule
 98	lower_neck
 1	lower_neck_r1
 1	lower_part
@@ -16405,7 +16427,7 @@
 3	mail
 52	main
 1	mainBooster
-21	main_controller
+22	main_controller
 1	main_path
 1	majruszsdifficulty:cerberus
 2	mak
@@ -16476,16 +16498,18 @@
 3	mansionseal
 2	mansionsealdebug
 1	mansionsealplay
-4	manticore
+5	manticore
 1	manticore_bite
 1	manticore_fly
 1	manticore_glimmer_damage
 1	manticore_idle
+1	manticore_quill
 2	manticore_summon_animation
 1	manticore_walk
-4	mantis
+5	mantis
 1	mantis_ambient
 1	mantis_attack
+1	mantis_bloom
 1	mantis_fly_loop
 1	mantis_hurt
 1	mantis_overworld_spawn_biomes
@@ -17840,7 +17864,7 @@
 1	op_why_new
 1	op_why_offence
 1	op_why_time
-15	open
+16	open
 1	open, sections 
 1	open: an Ancient Apotheosis boss killed by a player drops an orb (
 1	open: far chests hold an Artifact orb (
@@ -18219,7 +18243,7 @@
 4	pillar_latch
 1	pillar_toss
 6	pillars
-11	pin
+21	pin
 1	pin this
 1	pin this spot
 10	pincer
@@ -18380,7 +18404,7 @@
 11	potion
 1	potion's
 1	potions
-8	pounce
+13	pounce
 3	pounceSlam
 1	pouncing
 1	pours
@@ -18531,6 +18555,7 @@
 9	quiet
 1	quiet down
 1	quill_call
+2	quill_volley
 1	quip
 1	quipping
 5	quips
@@ -18914,6 +18939,7 @@
 1	rhyzamodel
 1	rhyzatailmodel
 1	rich
+2	ricochet
 1	ride or die
 19	rider
 1	rider coming
@@ -18953,7 +18979,7 @@
 1	rightUpperArm
 8	right_antenna
 407	right_arm
-45	right_arm2
+46	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
 13	right_arm_membrane2
@@ -18962,7 +18988,7 @@
 35	right_armtip_membrane2
 1	right_beam
 3	right_breath
-116	right_claw
+119	right_claw
 6	right_claw_break
 18	right_claw_flinch
 18	right_claw_stagger
@@ -19374,7 +19400,9 @@
 3	scorpion
 1	scorpion_ambient
 1	scorpion_attack
+1	scorpion_burrow_collar
 1	scorpion_hurt
+1	scorpion_venom_pool
 1	scorpion_whip_blacklist
 1	scorpion_whip_immune
 1	scout_back
@@ -19977,7 +20005,7 @@
 1	smth
 1	snack
 2	snag
-8	snap
+20	snap
 1	snap a photo
 1	snap a picture
 9	snatch
@@ -20301,15 +20329,18 @@
 1	spinning_trail_rotation
 1	spirit
 1	spiritcaller
-5	spit
-2	spit_bug
+7	spit
+3	spit_bug
 1	spit_bug_disrespect
 1	spit_bug_hurt
 1	spit_bug_idle
 3	spit_bug_projectile
 1	spit_bug_spit
 1	spit_fire
+1	spit_glob
+1	spit_puddle
 2	splat
+1	splat>~ooze
 2	splendor
 3	splitter
 3	spoil
@@ -20325,11 +20356,13 @@
 1	spot 
 1	spotlight
 2	spotter_flare
+3	spray
 1	spread
 1	spread>~churn
+1	spread>~seethe
 1	spreadplayers 16 0 0 1 false @s
 1	spreadplayers 22 6 0 1 false @s
-2	springbug
+3	springbug
 1	springbug_hurt
 1	springbug_idle
 2	springbug_jump
@@ -20446,13 +20479,13 @@
 2	still
 1	still in the delve or home
 1	still>slump
-8	sting
+14	sting
 2	sting_dive
 3	stinger
 1	stinky_repelled_hostiles
 1	stir
 2	stock me up
-43	stomp
+49	stomp
 1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
@@ -20537,17 +20570,19 @@
 1	strafing_run
 1	strafing_run,tail_spines,spine_recall,wing_buffet
 1	strand
-2	stratoshark
+4	stratoshark
 1	stratoshark_bite
 1	stratoshark_death
 1	stratoshark_fly
+1	stratoshark_funnel
+1	stratoshark_halo
 1	stratoshark_hurt
 1	stratoshark_sky_spawn_biomes
 1	stray_summoner_scroll
 6	streak
 4	strength
 1	stride
-11	strike
+17	strike
 1	string
 1	string_impale
 1	string_impale,saw_disc,saber_boomerang,parry
@@ -20814,13 +20849,13 @@
 1	tag that
 1	tagging
 4	tags
-351	tail
+352	tail
 1	tail0_r1
 388	tail1
 10	tail1_anchor
 1	tail1_r1
 1	tail1rot
-385	tail2
+388	tail2
 10	tail2_anchor
 1	tail2_r1
 1	tail2rot
@@ -20849,6 +20884,7 @@
 1	tail_4
 1	tail_5
 6	tail_anchor
+1	tail_base
 6	tail_cut
 6	tail_flail_l
 6	tail_flail_r
@@ -20861,7 +20897,9 @@
 6	tail_spike_r
 4	tail_spin
 1	tail_spines
-5	tail_sweep
+8	tail_sweep
+6	tail_sweep_l
+6	tail_sweep_r
 1	tail_whip
 11	tails
 12	tailswipe
@@ -22428,6 +22466,7 @@
 1	upperCloud_planes
 2	upperRing
 2	upper_body
+2	upper_mandibule
 6	upper_mouth
 239	upper_neck
 1	upper_neck_r1
@@ -22501,6 +22540,7 @@
 5	veilkeeper
 2	veils
 1	velocity
+2	venom
 1	venomous
 1	vent
 1	verbs
@@ -22578,7 +22618,7 @@
 16	voids_except_light
 1	volatile_glob
 1	volatile_glob_particle
-12	volley
+15	volley
 1	volleyCount
 1	vomitCooldown
 4	vomitEnd
@@ -23458,6 +23498,7 @@
 1	wiz
 2	wizp
 1	wnt
+1	wobble
 1	wolf
 1	wolves
 1	won
@@ -23862,11 +23903,14 @@
 1	~66 ~25 ~0
 2	~70 ~20 ~-10
 1	~75 ~40 ~55
+1	~blow
 1	~charge
 1	~crackle
 1	~idle
-1	~spin
-1	~wobble
+2	~spin
+1	~trail
+1	~whirl
+2	~wobble
 2	«
 1	«[iteml]:(.+?)»
 1	«e:
