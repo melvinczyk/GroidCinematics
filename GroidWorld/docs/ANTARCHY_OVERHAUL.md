@@ -164,6 +164,7 @@ animations driven by synced state, so a second client sees the same frame.
 | Kraken | done | done | tentacle, rupture, arc, ink, ink glob, maelstrom | reel, undertow, spin, spew, flinch; swings fixed | first runs, parked (below) |
 | King | done | done | cinder lane, frost lane, steam geyser | pincer, tail flail l/r, pin, charge, skid | not yet |
 | Queen | done | done | echo, hourglass shards, heavy/light halos, lens | hover cast, blink, orbit cast | not yet |
+| Nightmare | done | done | cocoon, black spark | hag ride, eclipse, tail spike l/r | yes (autoshot) |
 
 ### Kraken: first in-game runs (2026-11-10), parked at Nick's call
 
@@ -177,12 +178,14 @@ animations driven by synced state, so a second client sees the same frame.
   (jstack the Server thread) before any more Kraken work.
 - Not yet watched: the forced moves' frames at reach (the earlier runs fired from 30 blocks or never fired).
 
-## The other nine (design, 2026-11-10; not built)
+## The other nine (design, 2026-11-10; approved as written)
+
+Nick's calls (2026-11-10): build as designed; the small five get the full treatment too (three or four moves, props and clips each, like the
+heavies); order Nightmare, Basilisk, Emperor Scorpion, Hercules Beetle, then the small five.
 
 Read from the code. All nine are one goal or state machine each: distance gates, one or two attacks, a fixed cooldown, `MeleeAttackGoal` or a
 hand-rolled chase. None reads the player beyond distance; none has a combo. They move to the brain (`TargetRead`, `Mind`, `Reach`) with a
-temperament each. The heavies (miniboss health) get a full kit; the five small mobs get a brain and one or two moves that make them a pack or an ambush,
-not a boss's kit.
+temperament each. Each gets a full kit; the small five's kits are built round being a pack or an ambush.
 
 ### Heavies
 
@@ -238,3 +241,15 @@ bite cone.
 `hercules_fracture`, Hercules gale wedge, `scorpion_burrow_collar`, `scorpion_venom_pool`, `nightmare_cocoon`, `basilisk_glare`, `basilisk_shed`,
 the sharknado funnel, `manticore_quill`, the spit glob and puddle. Clips: Hercules `horn_lift`, `drop`; Scorpion `pin`, `tail_sweep`, `burrow`,
 `emerge`; Nightmare `hag_ride`, `eclipse`, `tail_spike`; Basilisk `coil`, `strike`, `shed`; small clips per mob as their moves need.
+
+### Nightmare: built (2026-11-11)
+
+`NightmareBrain` beside the entity: Mind temperature 1.2 (1.6 in phase two), runs of 2 to 4 then it circles to the target's blind side and above.
+Moves: bite and swoop (its own, now picked by the brain), Night terror (the portal from phase one; the exit leads the target by 1 s and its dodge
+habit; phase two opens a decoy exit across the target), Hag ride (from above, or a leap from the target's level; held 2.3 s, bites at 0.75 and
+1.55 s; three jumps or 6 % of its health throw it, then it takes 1.5x for 2 s), Eclipse (`nightmare_cocoon` closes round where the target will
+be, 2.4 blocks; shut from 1 s, Darkness and Blindness inside, the membrane pushes back anyone at its edge, the head lunges through at 1.35 s;
+shut on nothing, it is open 1.2 s), Tail spike (`tail_spike_l/_r`, it spins up to 150 degrees into the lash; hit along the tail's bones).
+Close in with nothing that fits, it squares up to the target (it had stood beside players). Hits throw `antarchy_black_spark` (Cursed Fate's black
+flash frames). In game (free fight, the player sidestepping): 12 picks in 40 s, all six moves. Not done: Eclipse leaving a biting portal fragment
+in phase two.

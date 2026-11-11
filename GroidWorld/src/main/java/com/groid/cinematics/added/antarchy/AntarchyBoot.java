@@ -58,6 +58,7 @@ public final class AntarchyBoot {
         AntarchyObjects.REGISTRY.register(modBus);
         AntarchySoundEvents.REGISTRY.register(modBus);
         AntarchyEffects.REGISTRY.register(modBus);
+        com.groid.cinematics.added.antarchy.fx.AntarchyParticles.init(modBus);
         modBus.addListener(AntarchyObjects::attributes);
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(AntarchyNetwork::register));
         MinecraftForge.EVENT_BUS.addListener(AntarchyBoot::noRespite);
@@ -178,6 +179,8 @@ public final class AntarchyBoot {
         static void init(IEventBus modBus) {
             modBus.addListener(Client::renderers);
             modBus.addListener(Client::overlays);
+            modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) -> e.registerSpriteSet(
+                    com.groid.cinematics.added.antarchy.fx.AntarchyParticles.BLACK_SPARK, com.groid.cinematics.added.antarchy.client.particle.BlackSparkParticle.Provider::new));
             MinecraftForge.EVENT_BUS.addListener(Client::tick);
             MinecraftForge.EVENT_BUS.addListener(Client::camera);
             AntarchyClientState.init();

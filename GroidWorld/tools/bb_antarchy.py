@@ -13,7 +13,8 @@ import sys
 import bb_kotm
 
 RES = bb_kotm.RES
-TEX = {'kraken': 'kraken', 'king': 'king/king', 'queen': 'queen/queen'}
+TEX = {'kraken': 'kraken', 'king': 'king/king', 'queen': 'queen/queen', 'nightmare': 'nightmare/nightmare', 'emperor_scorpion': 'emperor_scorpion/emperor_scorpion',
+       'hercules_beetle': 'hercules_beetle/hercules_beetle', 'stratoshark': 'stratoshark/stratoshark'}
 
 
 def paths(model):

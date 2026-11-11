@@ -526,13 +526,73 @@ def queen_lens():
     write('queen_lens', geo('queen_lens', 256, 128, bones), t, {'spin': clip(2.0, spin, loop=True), 'collapse': clip(0.45, collapse, hold=True)})
 
 
+# ------------------------------------------------------------------------------------------------ the Nightmare
+
+NIGHTMARE_TEX = os.path.join(RES, 'textures', 'antarchy', 'entity', 'nightmare', 'nightmare.png')
+
+
+def nightmare_cocoon():
+    """`nightmare_cocoon`: the Eclipse. Its wing membranes (cut from its own texture, the purple skin with the dark rings) as twelve panels on
+    the wing's finger bones, standing in a ring round the target and curling in over it; two of its red eyes in the dark inside. `close` folds the
+    panels up from the ground and in (0.7 s, held); `open` peels them back out and down."""
+    src = Image.open(NIGHTMARE_TEX).convert('RGBA')
+    mem = src.crop((124, 0, 176, 44))          # the membrane's top face (L_Wing2's 52 x 44 sheet)
+    rib = src.crop((7, 168, 50, 172))          # the finger bone's side (L_Wing2's 43 x 4 strut)
+    mp, rp = mem.load(), rib.load()
+
+    def membrane(seed):
+        def paint(f, x, y, w, h):
+            c = mp[(x + seed * 13) % mem.size[0], (y + seed * 7) % mem.size[1]]
+            if c[3] == 0:
+                c = mp[(x * 3 + 5) % mem.size[0], 20]
+            k = FACE_LIGHT[f] * (0.82 if f in ('north',) else 1.0)        # the inside face (toward the target) darker
+            return shade(c, k)
+        return paint
+
+    def bonepaint(f, x, y, w, h):
+        c = rp[(y * 5 + x) % rib.size[0], (x + y) % rib.size[1]]
+        return shade(c if c[3] else (40, 34, 80, 255), FACE_LIGHT[f])
+
+    t = Pack(256, 256)
+    bones = [bone('root', [])]
+    close, opening = {}, {}
+    n, r, w, h1, h2 = 12, 36, 19, 34, 30
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        cx, cz = math.sin(a) * r, math.cos(a) * r
+        lo = t.put([cx - w / 2, 0, cz - 0.5], [w, h1, 1], membrane(i))
+        st = t.put([cx + w / 2 - 1, 0, cz - 1], [2, h1 + 2, 2], bonepaint)
+        bones.append({'name': 'p%d' % i, 'parent': 'root', 'pivot': [cx, 0, cz], 'rotation': [0, math.degrees(a), 0], 'cubes': [lo, st]})
+        hh = h2 + (i * 7) % 9 - 4                     # ragged: no two tips the same
+        up = t.put([cx - (w - 3) / 2, h1, cz - 0.5], [w - 3, hh, 1], membrane(i + 5))
+        st2 = t.put([cx + (w - 3) / 2 - 1, h1, cz - 1], [2, hh + 3, 2], bonepaint)
+        bones.append({'name': 'u%d' % i, 'parent': 'p%d' % i, 'pivot': [cx, h1, cz], 'cubes': [up, st2]})
+        d = 0.025 * ((i * 5) % n)
+        close['p%d' % i] = {'rotation': smooth([(0, [-100, 0, 0]), (0.18 + d, [-100, 0, 0]), (0.5 + d * 0.5, [14, 0, 0]), (0.7, [8, 0, 0])])}
+        tip = 54 + (i * 5) % 14
+        close['u%d' % i] = {'rotation': smooth([(0, [0, 0, 0]), (0.35 + d, [10, 0, 0]), (0.62, [tip + 6, 0, 3]), (0.7, [tip, 0, (i % 3 - 1) * 4])])}
+        opening['p%d' % i] = {'rotation': smooth([(0, [8, 0, 0]), (0.15, [14, 0, 0]), (0.5, [-96, 0, 0])])}
+        opening['u%d' % i] = {'rotation': smooth([(0, [60, 0, 0]), (0.3, [20, 0, 0]), (0.5, [0, 0, 0])])}
+    red = lambda f, x, y, w_, h_: (255, 40, 40, 255)
+    eyes = [t.put([-5, 34, -6], [3, 2, 1], lambda f, x, y, w_, h_: (120, 10, 16, 255), glow=red),
+            t.put([2, 34, -6], [3, 2, 1], lambda f, x, y, w_, h_: (120, 10, 16, 255), glow=red)]
+    bones.append({'name': 'eyes', 'parent': 'root', 'pivot': [0, 35, -6], 'cubes': eyes})
+    close['eyes'] = {'scale': smooth([(0, [0, 0, 0]), (0.55, [0, 0, 0]), (0.7, [1.4, 0.2, 1]), (0.8, [1, 1, 1])])}
+    opening['eyes'] = {'scale': smooth([(0, [1, 1, 1]), (0.1, [0, 0, 0])])}
+    write('nightmare_cocoon', geo('nightmare_cocoon', 256, 256, bones), t,
+          {'close': clip(0.8, close, hold=True), 'open': clip(0.5, opening, hold=True)})
+
+
+NIGHTMARE = [nightmare_cocoon]
+
+
 QUEEN = [queen_echo, queen_hourglass_shards, queen_rings, queen_lens]
 
 KRAKEN = [kraken_tentacle, kraken_rupture, kraken_arc, kraken_ink, kraken_ink_glob, kraken_maelstrom]
 
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
-    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN)):
+    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN), ('nightmare', NIGHTMARE)):
         for f in fs:
             if which in ('all', group):
                 f()

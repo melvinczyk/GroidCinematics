@@ -346,6 +346,87 @@ def queen():
     save('queen', d)
 
 
+def nightmare():
+    """The Nightmare's new clips (docs/ANTARCHY_OVERHAUL.md, the Nightmare). Front -z; wings span x, tail runs +z. Its existing clips are kept."""
+    d = load('nightmare')
+    A = d['animations']
+    idle = A['idle']
+    TAIL = ['Tail', 'Tail2', 'Tail3']
+
+    # tail spike (one per side, sgn +1: the target on its left, +x): it drops a shoulder away, the tail cocks round the far side, then whips across
+    # and drives the hooked spike in at 0.5 s; the body follows through and settles.
+    for name, sgn in (('tail_spike_l', 1), ('tail_spike_r', -1)):
+        c = Clip(idle, 1.1)
+        c.key(0.3, 'torso', rot=[0, 14 * sgn, -8 * sgn])
+        c.key(0.5, 'torso', rot=[4, -22 * sgn, 10 * sgn])
+        c.key(0.8, 'torso', rot=[0, -10 * sgn, 4 * sgn])
+        for i, b in enumerate(TAIL):
+            c.key(0.3, b, rot=[-10 - 6 * i, -40 * sgn, 0])
+            c.key(0.5 - 0.04 * (2 - i), b, rot=[6, 58 * sgn, 0])
+            c.key(0.62, b, rot=[2, 46 * sgn, 0])
+            c.key(0.9, b, rot=[0, 10 * sgn, 0])
+        c.key(0.3, 'neck', rot=[-8, -18 * sgn, 0])
+        c.key(0.55, 'neck', rot=[4, 12 * sgn, 0])
+        A[name] = c.build()
+
+    # hag ride: it lands on the target, hind claws gripping, wings mantled and beating for balance, and the head drives down to bite twice
+    # (contact 0.75 and 1.55 s); the jaw gapes before each.
+    c = Clip(idle, 2.4)
+    for tt in (0.2, 2.1):
+        c.key(tt, 'torso', rot=[22, 0, 0], pos=[0, -2, -4])
+    for leg, tg, ft in (('R_Tight', 'R_leg', 'R_foot'), ('L_Tight', 'L_leg', 'L_foot')):
+        c.key(0.2, leg, rot=[-34, 0, 0])
+        c.key(2.1, leg, rot=[-34, 0, 0])
+        c.key(0.2, tg, rot=[26, 0, 0])
+        c.key(2.1, tg, rot=[26, 0, 0])
+        c.key(0.2, ft, rot=[30, 0, 0])
+        c.key(2.1, ft, rot=[30, 0, 0])
+    for side in (1, -1):
+        w = 'L_Wing' if side > 0 else 'R_Wing'
+        for i, tt in enumerate((0.2, 0.55, 0.9, 1.25, 1.6, 1.95)):
+            up = i % 2 == 0
+            c.key(tt, w, rot=[-10, 0, (-38 if up else 6) * side])
+            c.key(tt, w + '3', rot=[0, 0, (-20 if up else 14) * side])
+    for bite in (0.75, 1.55):
+        c.key(bite - 0.25, 'neck', rot=[-24, 0, 0])
+        c.key(bite - 0.25, 'head', rot=[-14, 0, 0])
+        c.key(bite - 0.2, 'jaw', rot=[34, 0, 0])
+        c.key(bite, 'neck', rot=[34, 0, 0])
+        c.key(bite, 'head', rot=[24, 0, 0])
+        c.key(bite + 0.04, 'jaw', rot=[-6, 0, 0])
+        c.key(bite + 0.3, 'neck', rot=[10, 0, 0])
+    for i, b in enumerate(TAIL):
+        for k, tt in enumerate((0.4, 1.0, 1.6, 2.1)):
+            c.key(tt, b, rot=[-8, (14 if k % 2 else -14) * (1 + 0.3 * i), 0])
+    A['hag_ride'] = c.build()
+
+    # eclipse: it rears, wings thrown wide, then sweeps them forward and down round what is in front of it until the tips meet (closed 0.8 to
+    # 1.25 s); the head lunges into the dark it has made at 1.3 s.
+    c = Clip(idle, 1.8)
+    c.key(0.35, 'torso', rot=[-26, 0, 0], pos=[0, 4, 2])
+    c.key(0.8, 'torso', rot=[18, 0, 0], pos=[0, -2, -6])
+    c.key(1.3, 'torso', rot=[24, 0, 0], pos=[0, -3, -8])
+    c.key(1.6, 'torso', rot=[6, 0, 0])
+    for side in (1, -1):
+        w = 'L_Wing' if side > 0 else 'R_Wing'
+        c.key(0.35, w, rot=[-20, -10 * side, -50 * side])
+        c.key(0.8, w, rot=[20, 70 * side, 30 * side])
+        c.key(1.25, w, rot=[22, 74 * side, 34 * side])
+        c.key(1.55, w, rot=[0, 20 * side, 0])
+        c.key(0.35, w + '2', rot=[0, 0, -10 * side])
+        c.key(0.8, w + '2', rot=[0, 40 * side, 20 * side])
+        c.key(1.25, w + '2', rot=[0, 44 * side, 22 * side])
+        c.key(0.8, w + '3', rot=[0, 50 * side, 30 * side])
+        c.key(1.25, w + '3', rot=[0, 54 * side, 30 * side])
+    c.key(0.35, 'neck', rot=[-30, 0, 0])
+    c.key(1.1, 'neck', rot=[-10, 0, 0])
+    c.key(1.3, 'neck', rot=[38, 0, 0])
+    c.key(1.1, 'jaw', rot=[36, 0, 0])
+    c.key(1.33, 'jaw', rot=[-6, 0, 0])
+    A['eclipse'] = c.build()
+    save('nightmare', d)
+
+
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if which in ('all', 'kraken'):
@@ -357,3 +438,6 @@ if __name__ == '__main__':
     if which in ('all', 'king'):
         king()
         print('king')
+    if which in ('all', 'nightmare'):
+        nightmare()
+        print('nightmare')
