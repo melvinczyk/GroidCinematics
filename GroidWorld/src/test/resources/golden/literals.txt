@@ -22346,7 +22346,7 @@
 1	ultraUsed
 1	ultra_slash_prepare
 8	um
-5	um_
+6	um_
 1	um_circle_hit
 1	um_dragon_flame
 1	um_dragonblight

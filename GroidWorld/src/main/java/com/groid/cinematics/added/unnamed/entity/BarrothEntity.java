@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.unnamed.entity;
 
+import com.groid.cinematics.added.unnamed.UmCombat;
 import com.groid.cinematics.added.unnamed.UmEntities;
 import com.groid.cinematics.added.unnamed.procedures.BarrothDiesProcedure;
 import com.groid.cinematics.added.unnamed.procedures.BarrothTickUpdateProcedure;
@@ -254,7 +255,7 @@ public class BarrothEntity extends Monster implements GeoEntity {
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
       data.add(new AnimationController[]{new AnimationController(this, "movement", 7, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 7, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController(this, "procedure", 7, this::procedurePredicate).setAnimationSpeed(UmCombat.TEMPO)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

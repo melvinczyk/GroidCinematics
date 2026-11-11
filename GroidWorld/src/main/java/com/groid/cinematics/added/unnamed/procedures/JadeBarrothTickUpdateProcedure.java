@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.unnamed.procedures;
 
+import com.groid.cinematics.added.unnamed.UmCombat;
 import com.groid.cinematics.added.unnamed.entity.JadeBarrothEntity;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -159,7 +160,7 @@ public class JadeBarrothTickUpdateProcedure {
             if (entity instanceof LivingEntity) {
                LivingEntity _entity = (LivingEntity)entity;
                if (!_entity.level().isClientSide()) {
-                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 19, false, false));
+                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, UmCombat.beat(10), 19, false, false));
                }
             }
 

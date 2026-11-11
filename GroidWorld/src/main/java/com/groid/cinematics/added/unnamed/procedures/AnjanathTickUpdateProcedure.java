@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.unnamed.procedures;
 
+import com.groid.cinematics.added.unnamed.UmCombat;
 import com.groid.cinematics.added.unnamed.entity.AnjanathEntity;
 import com.groid.cinematics.added.unnamed.UmMobEffects;
 import com.groid.cinematics.added.unnamed.UmParticles;
@@ -410,7 +411,7 @@ public class AnjanathTickUpdateProcedure {
             if (entity instanceof LivingEntity) {
                LivingEntity _entity = (LivingEntity)entity;
                if (!_entity.level().isClientSide()) {
-                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 19, false, false));
+                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, UmCombat.beat(10), 19, false, false));
                }
             }
 

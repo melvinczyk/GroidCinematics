@@ -35,7 +35,7 @@ EFFECTS = ['Dragonblight', 'Fireblight', 'Iceblight', 'Muddy', 'Paralysis', 'Sno
 PARTICLES = ['CircleHit', 'DragonFlame', 'MudParticle', 'ParalysisHit', 'SpikeHit', 'TemperedSmoke']
 REGISTRIES = ('UnnamedMonsterMod', 'UnnamedMonsterModEntities', 'UnnamedMonsterModItems', 'UnnamedMonsterModMobEffects', 'UnnamedMonsterModSounds',
               'UnnamedMonsterModParticleTypes', 'UnnamedMonsterModVariables', 'UnnamedMonsterModBlocks', 'UnnamedMonsterModEnchantments')
-OURS = ('UmBoot.java', 'UmAnimationSync.java', 'UmEntities.java', 'UmMobEffects.java', 'UmParticles.java', 'UmSounds.java')
+OURS = ('UmBoot.java', 'UmCombat.java', 'UmAnimationSync.java', 'UmEntities.java', 'UmMobEffects.java', 'UmParticles.java', 'UmSounds.java')
 
 
 def files(root):
@@ -105,6 +105,17 @@ def post(s):
     s = re.sub(r'public class (\w+)Model extends GeoModel \{', r'public class \1Model extends GeoModel<\1Entity> {', s)
     s = re.sub(r'public class (\w+)Renderer extends GeoEntityRenderer \{', r'public class \1Renderer extends GeoEntityRenderer<\1Entity> {', s)
     s = s.replace('implements ParticleProvider {', 'implements ParticleProvider<SimpleParticleType> {')
+    return tune(s)
+
+
+def tune(s):
+    """Our tuning (0.193.0; the Java side is UmCombat): the skill animations at UmCombat.TEMPO, and the freezes (slowness 10 and up) that hold a monster
+    still through one shortened with them. Idempotent."""
+    s = re.sub(r'new AnimationController\(this, "procedure", (\d+), this::procedurePredicate\)(?!\.setAnimationSpeed)',
+               r'new AnimationController(this, "procedure", \1, this::procedurePredicate).setAnimationSpeed(UmCombat.TEMPO)', s)
+    s = re.sub(r'MobEffects\.MOVEMENT_SLOWDOWN, (\d+), (\d\d+),', r'MobEffects.MOVEMENT_SLOWDOWN, UmCombat.beat(\1), \2,', s)
+    if 'UmCombat.' in s and 'import %s.UmCombat;' % NEWPKG not in s:
+        s = re.sub(r'\n(import )', r'\nimport %s.UmCombat;\n\1' % NEWPKG, s, count=1)
     return s
 
 

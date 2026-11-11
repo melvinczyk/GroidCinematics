@@ -46,6 +46,8 @@ public final class UmBoot {
         modBus.addListener(UmEntities::attributes);
         MinecraftForge.EVENT_BUS.addListener(UmBoot::tick);
         MinecraftForge.EVENT_BUS.addListener(UmAnimationSync::tick);
+        MinecraftForge.EVENT_BUS.addListener(UmCombat::tick);
+        MinecraftForge.EVENT_BUS.addListener(UmCombat::hurt);
         SUMMONABLE.put("anjanath", UmEntities.ANJANATH);
         SUMMONABLE.put("barroth", UmEntities.BARROTH);
         SUMMONABLE.put("jade_barroth", UmEntities.JADE_BARROTH);
@@ -66,8 +68,9 @@ public final class UmBoot {
 
     private static final Collection<AbstractMap.SimpleEntry<Runnable, Integer>> WORK = new ConcurrentLinkedQueue<>();
 
+    /** The procedures' delays (mostly a hit timed to its animation's frame) run at {@link UmCombat#TEMPO}, as the animations do. */
     public static void queueServerWork(int tick, Runnable action) {
-        if (Thread.currentThread().getThreadGroup() == SidedThreadGroups.SERVER) WORK.add(new AbstractMap.SimpleEntry<>(action, tick));
+        if (Thread.currentThread().getThreadGroup() == SidedThreadGroups.SERVER) WORK.add(new AbstractMap.SimpleEntry<>(action, UmCombat.beat(tick)));
     }
 
     private static void tick(TickEvent.ServerTickEvent event) {

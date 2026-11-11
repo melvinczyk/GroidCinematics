@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.unnamed.procedures;
 
+import com.groid.cinematics.added.unnamed.UmCombat;
 import com.groid.cinematics.added.unnamed.UmBoot;
 import com.groid.cinematics.added.unnamed.entity.JadeBarrothEntity;
 import com.groid.cinematics.added.unnamed.entity.JadeBarrothSnowballEntity;
@@ -41,7 +42,7 @@ public class JadeBarrothSkillSnowthrowProcedure {
          if (entity instanceof LivingEntity) {
             LivingEntity _entity = (LivingEntity)entity;
             if (!_entity.level().isClientSide()) {
-               _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 26, 16, false, false));
+               _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, UmCombat.beat(26), 16, false, false));
             }
          }
 
