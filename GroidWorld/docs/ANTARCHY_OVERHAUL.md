@@ -176,3 +176,65 @@ animations driven by synced state, so a second client sees the same frame.
   tick on its own; the brain 0.2 to 2 ms (22 ms once, building a reach table). The server falls 10 to 55 s behind in the dev shots. Profile it
   (jstack the Server thread) before any more Kraken work.
 - Not yet watched: the forced moves' frames at reach (the earlier runs fired from 30 blocks or never fired).
+
+## The other nine (design, 2026-11-10; not built)
+
+Read from the code. All nine are one goal or state machine each: distance gates, one or two attacks, a fixed cooldown, `MeleeAttackGoal` or a
+hand-rolled chase. None reads the player beyond distance; none has a combo. They move to the brain (`TargetRead`, `Mind`, `Reach`) with a
+temperament each. The heavies (miniboss health) get a full kit; the five small mobs get a brain and one or two moves that make them a pack or an ambush,
+not a boss's kit.
+
+### Heavies
+
+**Hercules Beetle** (650 hp, 3 x 4; charge, bite, flight, knocked down, rideable). *A wrestler: it does not hit you, it moves you.*
+Now: one roll a tick for a 12 to 36 block charge, else a bite at 4.5. Keeps: charge (telegraphed by `charge_start`, now steers for its first second
+and cannot stop), knocked down (its opening, now also earned by making it charge into a wall).
+- **Horn lift**: the horn (`upper_mandibule`/`lower_mandibule`) scoops the target, lifts it overhead and throws it behind, or into a wall it faces.
+- **Wingcase gale**: the cases snap open (`open_wings`), the wings roar; a cone of wind shoves you away and drags loose blocks. Answers a player who
+  backs off to shoot. Asset: a modelled wind wedge with leaf and grit chunks.
+- **Drop**: flies up over you and drops its whole body; the ground cracks in a star round it (`hercules_fracture`: raised slabs that sink). Answers
+  pillaring and fliers.
+- Brain: patient until it commits, then two moves back to back (lift into charge, gale into charge). Mounted behaviour unchanged.
+
+**Emperor Scorpion** (420 hp, 6 x 3; claw snap, sting, venom, harden, summons). *An armoured duelist that holds you still to sting you.*
+Now: snap or sting within 5 to 6 blocks by a weighted coin, venom only after 3 s unreachable.
+- **Claw pin**: one claw closes on the target (`right_claw_open` to `right_claw`) and holds it 1.5 s; the sting comes down on the held target. Hitting
+  the claw breaks the pin.
+- **Tail sweep**: a target behind or at the flank meets the tail swept flat along the ground (jump it).
+- **Burrow**: it digs into sand or dirt and comes up under you; a ring of thrown earth (`scorpion_burrow_collar`, chunks of the block it came from).
+- **Harden** kept, now with a riposte: hit it while hardened and the nearest claw snaps back.
+- **Venom** becomes a modelled glob that leaves a pool (`scorpion_venom_pool`: a puddle with sinking bubbles) denying ground for 6 s.
+
+**Nightmare** (380 hp, 3.2 x 3.8; flies; two bites, swoop, roar, portals in phase two). *A thing from a bad dream: it comes from where you are not
+looking.* Now: bite in reach, swoop at 8 to 20 blocks, portals only in phase two and only when unseen.
+- **Night terror**: the portal attack from phase one, rebuilt on the read: it enters a portal and comes out of a second one in the player's blind side
+  (behind the facing, not behind the position), mid-lunge.
+- **Hag ride**: from the air it drops onto the target's back, holds it down and bites twice; jump or hit the head to throw it.
+- **Eclipse**: the wings close round the target (`nightmare_cocoon`: the wing membranes as a closing shell), Darkness inside, then a bite from the
+  dark. Walk out before it closes.
+- **Tail spike**: a target at its flank is skewered by the tail (`spike`), a short stagger.
+- Phase two: two portals at once (a feint and the real exit), Eclipse leaves a fragment of portal that bites again.
+
+**Basilisk** (320 hp, 3 x 3.5; bite cone, gaze petrify on a hiss). *Looking at it is the mistake.* Now: a hiss when a player looks, then paralysis; a
+bite cone.
+- **Gaze** kept, readable: the eyes (`eye_brow_l/r`) flare as a modelled glare (`basilisk_glare`, a lens of light on the head); turn away in time.
+- **Coil**: the tail (5 segments) wraps a target in front and squeezes; struggle (move keys) or hit the head to slip out.
+- **Strike**: from a coiled crouch the neck (3 segments) shoots out 8 blocks in a straight lunge bite; it leads the target by its dodge memory.
+- **Shed**: below half health it sheds once, leaving its skin (`basilisk_shed`: its own model, pale and translucent) where it was; it slithers off
+  unseen and strikes from the side.
+- Stone: blocks under its gaze crust over (stone and cobble, restored after), so where it has looked is where it was.
+
+### The small five
+
+- **Stratoshark** (40 hp, flies in packs, sharknado): a pack brain. One baits in front while the rest dive from the blind side; blood (a hurt target)
+  sends the pack into a short frenzy. The sharknado gets a modelled funnel (from Antarchy's `vortex`) that lifts what it catches.
+- **Mantis** (50 hp, alpha packs, flight bursts): a stalker. It freezes while watched and moves when you look away; a feint (half a strike) before
+  the real one; the raptorial arms catch and pull in.
+- **Manticore** (60 hp, the Queen's summon): a tail volley of quills (`manticore_quill`, modelled, sticks in blocks) at range, a sting that staggers.
+- **Springbug** (100 hp, ceiling ambush, pounce): ricochet leaps wall to wall before the pounce; from the ceiling it can haul a target up and drop it.
+- **Spit Bug**: keeps its distance, lobs over cover; the spit becomes a modelled glob and a sticky puddle that slows.
+
+### Assets (Blockbench, `tools/gen_antarchy_fx.py`)
+`hercules_fracture`, Hercules gale wedge, `scorpion_burrow_collar`, `scorpion_venom_pool`, `nightmare_cocoon`, `basilisk_glare`, `basilisk_shed`,
+the sharknado funnel, `manticore_quill`, the spit glob and puddle. Clips: Hercules `horn_lift`, `drop`; Scorpion `pin`, `tail_sweep`, `burrow`,
+`emerge`; Nightmare `hag_ride`, `eclipse`, `tail_spike`; Basilisk `coil`, `strike`, `shed`; small clips per mob as their moves need.
