@@ -69,7 +69,7 @@ public final class UmCombat {
         int c = m.getEntityData().get(skill);
         boolean busy = busy(m) || (mid != null && m.getEntityData().get(mid));
         if (c == fire - 1 && (busy || m.distanceTo(m.getTarget()) > reach)) m.getEntityData().set(skill, fire - 2);   // hold: it fires the tick it can
-        else if (c >= fire + SETTLE && c < reset) m.getEntityData().set(skill, busy ? fire + SETTLE - 1 : fire - GAP - 1);   // pinned, then the next one soon
+        else if (c >= fire + SETTLE && c < reset) m.getEntityData().set(skill, busy ? fire + SETTLE - 1 : fire - (com.groid.cinematics.added.beast.BeastParts.enraged(m) ? GAP / 3 : GAP) - 1);   // enraged: next move sooner   // pinned, then the next one soon
     }
 
     /** Their skills' damage sources name the monster as the attacker, as do their bites. */

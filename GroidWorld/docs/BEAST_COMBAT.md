@@ -32,3 +32,22 @@ beast's middle against "jaws at" (where the goal stops it).
 ## Measured (45 s each, player standing still)
 Unnamed: 9-24 moves a minute, every one at the jaws. M3H: 12-16 a minute (Plesioth 8, out of deep water).
 Bulldrome and Popo are unchanged. Not checked: animation keyframes in Blockbench, fights with a moving player.
+
+## Hit zones, weak and armored points (0.197.0)
+`BeastParts` gives each beast Forge parts (like the Ender Dragon, or Tremorzilla's legs and tail) on its own model's
+bones: head, neck, body, hips, legs, wings, fins, tail. `BeastRig` reads the geo and animation files and poses the
+bones on the server with GeckoLib's own maths. During a move the zones follow the swinging tail or lowered head; otherwise
+they follow walk or idle. The beast's own box no longer takes hits: the crosshair and arrows find the zones.
+- WEAK x1.5 (crit sparks), ARMORED x0.45 (a clank and sparks), the rest x1. The layout is in `BeastParts` (Monster
+  Hunter's weak points where the model has the bone: heads, Barroth forelegs, Uragaan and Basarios legs, Tetsucabra
+  tail; armor on Tetsucabra tusks, Uragaan chin and back, Barroth head, Basarios back and wings, Zamtrios ice).
+- Breakable zones break after taking a share of the beast's health: it flinches 1.5 s, armor there is gone for good,
+  and it is enraged for 30 s. It is also enraged for good under 40% health. Enraged: half the recovery between moves,
+  15% faster, attack clocks a third quicker (Unnamed) or half again as fast (M3H).
+- Struck from behind, it wheels round fast for a second.
+- Test: `-Pautoshot=m3hall|umall -Pm3hboxes` draws the zones in first person; the log prints each zone's place and
+  what a 10-damage strike on each one deals.
+
+## Contact (0.197.0)
+In reach, a beast keeps leaning in at a walk instead of parking at its jaws, and its snout shoves the target. A body
+pushed into the trunk pushes back a little (a Bullfango a lot, an Uragaan barely). M3H shadows are the trunk's width.

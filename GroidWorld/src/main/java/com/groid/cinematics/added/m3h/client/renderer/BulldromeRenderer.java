@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class BulldromeRenderer extends GeoEntityRenderer<BulldromeEntity> {
    public BulldromeRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new BulldromeModel());
-      this.shadowRadius = 1.0F;
+      this.shadowRadius = 1.1F;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(BulldromeEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

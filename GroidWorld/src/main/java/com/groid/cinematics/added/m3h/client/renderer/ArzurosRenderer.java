@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class ArzurosRenderer extends GeoEntityRenderer<ArzurosEntity> {
    public ArzurosRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new ArzurosModel());
-      this.shadowRadius = 4.0F;
+      this.shadowRadius = 1.5F;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(ArzurosEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class BullfangoRenderer extends GeoEntityRenderer<BullfangoEntity> {
    public BullfangoRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new BullfangoModel());
-      this.shadowRadius = 1.0F;
+      this.shadowRadius = 0.8F;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(BullfangoEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

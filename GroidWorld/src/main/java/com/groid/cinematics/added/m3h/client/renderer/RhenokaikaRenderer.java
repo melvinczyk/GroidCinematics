@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class RhenokaikaRenderer extends GeoEntityRenderer<RhenokaikaEntity> {
    public RhenokaikaRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new RhenokaikaModel());
-      this.shadowRadius = 5.0F;
+      this.shadowRadius = 2.5F;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(RhenokaikaEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

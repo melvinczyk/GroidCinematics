@@ -1,4 +1,4 @@
-761	
+765	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -668,6 +668,7 @@
 1	 placed untouched, 
 1	 places in my head. Say 'forget <name>' first.
 1	 player(s) seen.
+1	 player=%.1f,%.1f
 1	 points
 1	 pools
 1	 positioned over world_surface run summon cataclysm:maledictus ~ ~ ~ {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:[\\"nocine\\"]}
@@ -754,6 +755,7 @@
 1	 still out there
 2	 still there=
 1	 stopped
+1	 strike 10 on each zone: 
 1	 sub boss 
 1	 summon 
 1	 t=
@@ -808,6 +810,7 @@
 2	 x
 1	 x 
 1	 yet: it has not been saved.
+1	 zones: 
 1	 {ForgeData:{GroidCineWoken:1b}}
 1	 {NoAI:1b,Rotation:[180f,0f]}
 2	 {Tags:[\\"groid_trial_mob\\"]}
@@ -892,6 +895,7 @@
 1	%s %d %d %d %d %d %.2f %s %s
 1	%s: %d sentences. phrasebook alone %d; model alone %d. Together: %d acted on rightly, %d acted on wrongly, %d asked about (%d of them rightly), %d left unknown%n%n
 1	%s:textures/models/armor/%s_layer_%d%s.png
+1	%s[%s %.1fx%.1f @%.1f,%.1f,%.1f] 
 1	%s_%02d.png
 1	&
 31	'
@@ -1227,7 +1231,7 @@
 1	-8
 1	-=
 1	->
-177	.
+178	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1279,6 +1283,7 @@
 1	.#.##.#.
 1	.)
 1	.* (?:here|around|around here|nearby|out there|now|tonight|outside)$
+1	.*/|\\\\.geo\\\\.json
 2	.*\\\\.
 1	.*\\\\.(dll|so|dylib)$
 1	.*\\\\bwhat (have|has) you (told|whispered|taught|said)\\\\b.*
@@ -1376,7 +1381,7 @@
 1	/assets/
 1	/assets/asterion/geckolib/models/physics/
 1	/assets/asterion/textures/physics/
-1	/assets/groidcinematics/
+2	/assets/groidcinematics/
 1	/assets/groidcinematics/animations/dragon_extra.json
 1	/assets/groidcinematics/cinder/item_templates/
 3	/assets/groidcinematics/qa/
@@ -1762,6 +1767,7 @@
 1	<colour>
 1	<n>
 10	=
+1	=%.1f 
 3	== 
 1	=>
 4	>
@@ -2114,7 +2120,7 @@
 1	Armour
 1	Armour doesn't stop what he does. He takes health, not hits.
 1	Arzuros
-8	ArzurosAttackTimer
+9	ArzurosAttackTimer
 1	ArzurosEntity
 7	ArzurosLeapTimer
 5	ArzurosLeapTimerATK
@@ -2207,14 +2213,14 @@
 1	Bare hands. Bold.
 1	Bargain\\n
 1	Barioth
-8	BariothAttackTimer
+9	BariothAttackTimer
 1	BariothEntity
 7	BariothLeapTimer
 5	BariothLeapTimerATK
 8	BariothProjectileTimer
 7	BariothWATimer
 1	Basarios
-8	BasariosAttackTimer
+9	BasariosAttackTimer
 1	BasariosEntity
 7	BasariosLeapTimer
 5	BasariosLeapTimerATK
@@ -2228,6 +2234,9 @@
 1	Be nice to the villagers. They hum at me when I pass.
 1	Be nicer to yours. It helps.
 1	Bearers and envoys keep a piece of your max health with each blow: the Soul-Drawn.
+3	BeastBroken
+5	BeastPivot
+5	BeastRage
 1	Beds are brilliant. I never get one.
 1	Begin with a relic pick. More relic rooms. No boon shrines.
 1	Behind
@@ -4590,7 +4599,7 @@
 1	Nameless Guardian armor
 1	Nameless blow x1 (NamelessFight.strike; adds a share of the target's health)
 2	Names
-8	NargaAttackTimer
+9	NargaAttackTimer
 7	NargaWATimer
 1	Nargacuga
 1	NargacugaEntity
@@ -5128,7 +5137,7 @@
 4	PlayerSummoner
 1	Players within this many blocks of a scene watch it (and are held still and kept from harm through it).
 1	Pleasure's mine. Mostly because I don't pay for anything.
-7	PlesiothAttackTimer
+8	PlesiothAttackTimer
 7	PlesiothWATimer
 1	Poetic.
 1	Point of view
@@ -5278,7 +5287,7 @@
 1	Rewards: material x1.4, no gem dust.
 1	Rewards: three times the sigil chances.
 1	Rheno
-8	RhenoAttackTimer
+9	RhenoAttackTimer
 7	RhenoLeapTimer
 5	RhenoLeapTimerATK
 7	RhenoWATimer
@@ -5762,7 +5771,7 @@
 2	Tempered
 1	Tessellation stages must be paired
 1	Tetsucabra
-8	TetsucabraAttackTimer
+9	TetsucabraAttackTimer
 1	TetsucabraEntity
 7	TetsucabraLeapTimer
 5	TetsucabraLeapTimerATK
@@ -6334,7 +6343,7 @@
 1	Upsilon
 1	Ur-Ghast down.
 1	Ura
-8	UraAttackTimer
+9	UraAttackTimer
 7	UraLeapTimer
 5	UraLeapTimerATK
 7	UraWATimer
@@ -6756,7 +6765,7 @@
 1	Yours looks tired.
 13	Z
 1	Zamtrios
-8	ZamtriosAttackTimer
+9	ZamtriosAttackTimer
 1	ZamtriosEntity
 7	ZamtriosLeapTimer
 5	ZamtriosLeapTimerATK
@@ -7009,6 +7018,7 @@
 1	[azazelfx] after {}: player health {}/{}
 1	[azazelfx] done
 1	[azazelfx] {} p{}
+1	[beast] no rig for {}: {}
 1	[bossdmg] {} could not be read ({}): every boss at 1
 1	[bossdmg] {} could not be written: {}
 7	[bosses] 
@@ -8079,7 +8089,7 @@
 1	animal
 1	animals
 5	animation
-14	animation.
+15	animation.
 1	animation.SCP-096.aggressiv
 1	animation.SCP-096.idle
 1	animation.SCP-096.walk
@@ -8179,12 +8189,12 @@
 2	animation.zinogre.sprint
 2	animation.zinogre.walk
 4	animation2
-8	animation_length
+10	animation_length
 1	animation_number
 1	animation_timer
-1	animationprocedure
-6	animations
-1	animations/
+2	animationprocedure
+7	animations
+20	animations/
 1	animations/abyssal/abyssal_corrupter.animation.json
 2	animations/antarchy/
 2	animations/antarchy/basilisk.animation.json
@@ -8258,6 +8268,8 @@
 1	animations/weapon/empty.animation.json
 1	anims
 4	anjanath
+1	anjanath.animation.json
+1	anjanath.geo.json
 1	anjanath_no_nostril
 2	anka.
 2	annihilate
@@ -8561,6 +8573,8 @@
 1	arzurosattack2
 1	arzurosattack3
 1	arzurosrageremastertexture
+1	arzurosremaster.animation.json
+1	arzurosremaster.geo.json
 1	arzurosremastertexture
 2	arzurosroar
 1	arzuroswildassault
@@ -9043,16 +9057,20 @@
 1	babble
 1	babbling
 2	baby
-10	back
+13	back
 1	back off
 1	back on
 1	back to normal
 1	back_days
 1	back_head
 1	back_hours
-4	back_left_leg
+1	back_left_foot
+7	back_left_leg
+3	back_left_leg2
 1	back_long
-4	back_right_leg
+1	back_right_foot
+7	back_right_leg
+3	back_right_leg2
 1	back_spines
 2	backflip
 3	background
@@ -9133,6 +9151,8 @@
 1	bariothattack6
 1	bariothprojectile
 1	bariothrageremastertexture
+1	bariothremaster.animation.json
+1	bariothremaster.geo.json
 1	bariothremastertexture
 2	bariothroar
 1	bariothwildassault
@@ -9148,6 +9168,8 @@
 1	barrel_door_open
 2	barrels
 4	barroth
+2	barroth.animation.json
+2	barroth.geo.json
 1	barrow
 1	bars
 1	bartle
@@ -9165,6 +9187,8 @@
 1	basariosattack6
 1	basariosprojectile
 1	basariosrageremastertexture
+1	basariosremaster.animation.json
+1	basariosremaster.geo.json
 1	basariosremastertexture
 2	basariosroar
 1	basarioswildassault
@@ -9304,6 +9328,7 @@
 5	believer
 5	bell_ringer
 4	bellow
+1	belly
 3	belly_flop_end
 3	belly_flop_mega_crash
 3	belly_flop_mega_leap
@@ -9527,15 +9552,18 @@
 1	bluestone_connectable
 1	blush_moss_replaceable
 23	bod
-213	body
+240	body
 1	body.
+6	body2
 1	bodyDetailDistanceScale
 1	bodyGlow
 1	bodyGlow in the common config turns the outline off entirely.
 1	bodyGlowColor
 10	body_action
 9	body_flinch
+1	body_ice
 1	body_r1
+1	bodyicearmor
 2	boi
 2	boii
 1	bolstering
@@ -9543,12 +9571,12 @@
 1	bond_
 1	bond_adores
 1	bond_friendly
-25	bone
+26	bone
 2	bone2
 1	bone_block_side
 1	bone_block_top
 1	bone_meal
-13	bones
+16	bones
 1	boogie
 2	bookmark
 1	bookmark this
@@ -9769,6 +9797,8 @@
 1	bull_rush,grab_throw,magma_fissure,marching_fists
 1	bulldrogioth
 3	bulldrome
+1	bulldrome.animation.json
+1	bulldrome.geo.json
 1	bulldromeremastertexture
 1	bullet
 3	bulletin_board
@@ -10139,6 +10169,7 @@
 3	children
 3	chill
 1	chill out
+1	chin
 1	chiseled_stone_bricks
 1	chiseled_tuff
 1	chiseled_tuff_bricks
@@ -10756,7 +10787,7 @@
 2	cube_r97
 2	cube_r98
 2	cube_r99
-2	cubes
+4	cubes
 1	cuck
 2	cuddle
 1	cullBuriedSegments
@@ -10963,6 +10994,9 @@
 1	debug
 1	deceptiveChance
 1	decimating
+2	decoration
+1	decoration2
+1	decorationtail
 1	decree
 2	decree.antarchy.close_quarters
 1	decree.antarchy.come_no_closer
@@ -11352,6 +11386,8 @@
 1	doughnut
 4	down
 1	down bad for you
+4	down_jaw
+2	downjaw
 4	dozen
 1	drab
 1	draconian_swarm_death
@@ -11516,6 +11552,8 @@
 1	eagle_reach
 1	eagle_release
 3	eagledrop
+1	ear
+1	ear2
 17	earth
 1	earth_slab
 2	easing
@@ -12681,8 +12719,13 @@
 1	front_bite_end
 2	front_cloth1
 9	front_flinch
-5	front_left_leg
-5	front_right_leg
+1	front_left_foot
+9	front_left_leg
+2	front_left_leg2
+3	front_legs
+1	front_right_foot
+9	front_right_leg
+2	front_right_leg2
 3	front_slam
 2	frontiers
 1	frost_mote_particle
@@ -12858,7 +12901,7 @@
 1	genius
 1	genuine multi-hit weapons with it.
 1	geo
-2	geo/
+21	geo/
 1	geo/abyssal/abyssal_corrupter.geo.json
 2	geo/antarchy/
 2	geo/antarchy/basilisk.geo.json
@@ -12921,6 +12964,7 @@
 1	geo/saintsdragons/latcher.geo.json
 1	geo/saintsdragons/whettled.geo.json
 1	geo/saintsdragons/winged.geo.json
+1	geo/um/
 1	geo/um/anjanath.geo.json
 2	geo/um/barroth.geo.json
 2	geo/um/great_girros.geo.json
@@ -13202,8 +13246,12 @@
 1	great news
 1	great work
 4	great_girros
+1	great_girros.animation.json
+1	great_girros.geo.json
 1	great_girros_spit
 4	great_jagras
+1	great_jagras.animation.json
+1	great_jagras.geo.json
 1	greater
 2	greater_
 1	greedyBestOf
@@ -14104,13 +14152,13 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-746	head
+778	head
 1	head_
 30	head_anchor
 33	head_break
 3	head_center
 27	head_flinch
-5	head_ice
+6	head_ice
 4	head_left
 3	head_pieces
 1	head_r1
@@ -14351,12 +14399,15 @@
 2	hiii
 2	hill
 5	him
+1	hind_left_leg
+3	hind_legs
+1	hind_right_leg
 3	hint
 1	hints
 158	hip
 1	hip_r1
 1	hip_r2
-2	hips
+8	hips
 2	his
 1	his attacks or their damage.
 1	his maximum.
@@ -14748,6 +14799,7 @@
 1	ice_spike_marker
 2	ice_spikes
 6	ice_wave
+1	icearmor
 5	iceball
 1	icecream
 1	icespikemarkermodel
@@ -14760,7 +14812,7 @@
 1	identify this item
 3	idiot
 1	idk
-126	idle
+128	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
@@ -14884,6 +14936,7 @@
 1	infinitygolem
 1	infinitygolem_layer
 2	inflate
+1	inflation
 1	info on {k}
 2	inform
 2	infrared_ray.target_lock
@@ -15112,7 +15165,7 @@
 2	jackass
 4	jade_barroth
 1	jade_barroth_snowball
-336	jaw
+344	jaw
 1	jelly
 1	jest
 1	jet
@@ -15179,6 +15232,8 @@
 11	just
 1	just now
 5	jyuratodus
+1	jyuratodus.animation.json
+1	jyuratodus.geo.json
 1	jyuratodus_muddy
 11	k
 2	k:
@@ -15695,8 +15750,8 @@
 1	leftPauldron
 1	leftUpperArm
 8	left_antenna
-402	left_arm
-40	left_arm2
+410	left_arm
+41	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
 13	left_arm_membrane2
@@ -15704,35 +15759,41 @@
 109	left_armtip_membrane1
 37	left_armtip_membrane2
 2	left_big_guantlet
+1	left_blade
 3	left_breath
-116	left_claw
+117	left_claw
 6	left_claw_break
 18	left_claw_flinch
 18	left_claw_stagger
+1	left_fin
 5	left_finger1
 5	left_finger2
 5	left_finger3
 9	left_flinch
-252	left_foot
+254	left_foot
 301	left_forearm
 82	left_forearm_membrane1
 13	left_forearm_membrane2
 15	left_front_arm
 9	left_front_leg
-119	left_hand
+120	left_hand
 4	left_head
+1	left_headfin
 123	left_headthing
 103	left_headthing2
 91	left_headthings
 8	left_item
 1	left_jaw
 345	left_knee
-387	left_leg
+403	left_leg
+4	left_leg2
 1	left_lower_feet_r1
 1	left_lower_feet_r2
 98	left_lower_foot
 14	left_lower_ice
 1	left_lower_leg_r1
+1	left_membrane
+1	left_membrane2
 1	left_nail1_r1
 1	left_nail3_r1
 3	left_puncture
@@ -15757,9 +15818,9 @@
 5	left_upper_ice2
 2	left_uppercut
 2	left_uppercut_end
-185	left_wing
+189	left_wing
 171	left_wing1
-110	left_wing2
+111	left_wing2
 4	left_wing_anchor
 9	left_wing_flinch
 115	left_wing_part1
@@ -15768,9 +15829,17 @@
 115	left_wing_part4
 9	left_wing_stagger
 1	left_wrist
-1	leftarm
-2	leftleg
+10	leftarm
+1	leftarm2
+1	leftfin
+9	leftfoot
+6	lefthand
+12	leftleg
 1	leftshoulder
+2	leftwing
+1	leftwing2
+1	leftwingblade1
+1	leftwingblade2
 3	leg_stomp
 3	legacy
 1	legacyTimes
@@ -15821,7 +15890,7 @@
 21	legleft
 16	legr
 20	legright
-4	legs
+5	legs
 4	leivekilth
 2	leivekilth_belly_flop
 2	leivekilth_belly_flop_fast
@@ -16075,7 +16144,7 @@
 1	looking
 1	looks
 9	loom
-19	loop
+23	loop
 1	loop the loop
 3	loop2
 2	loops
@@ -16325,9 +16394,18 @@
 2	lower_shield
 4	lowerarm
 5	lowerarm2
-2	lowerbody
+3	lowerbody
+1	lowerjaw
+7	lowerleftarm
+1	lowerleftfin
+1	lowerleftfin2
+10	lowerleftleg
 1	lowerleg
 1	lowerlegright
+7	lowerrightarm
+1	lowerrightfin
+1	lowerrightfin2
+10	lowerrightleg
 1	lowkey
 1	loyalty
 1	lucid_anchor_base_blocks
@@ -16368,8 +16446,10 @@
 1	lvl:
 3	m
 3	m3h
+1	m3h.boxes
 1	m3h.only
 1	m3h.timeout
+1	m3h/
 5	m3h_
 1	m3h_bleeding
 1	m3h_guard_crush
@@ -16903,7 +16983,7 @@
 40	minecraft:generic_
 1	minecraft:generic_0
 3	minecraft:generic_2
-2	minecraft:geometry
+3	minecraft:geometry
 5	minecraft:glitter_
 6	minecraft:glitter_4
 7	minecraft:glow
@@ -17029,6 +17109,7 @@
 1	missile_squid_death
 1	missile_squid_hurt
 1	missing
+1	missing 
 1	missing model file
 9	mknight
 2	mm
@@ -17104,7 +17185,7 @@
 1	motion
 4	motionStart
 1	mountain
-6	mouth
+7	mouth
 19	move
 6	move 
 1	move.forwards
@@ -17129,6 +17210,7 @@
 1	much
 2	much appreciated
 1	much respect
+1	mud_body
 1	muffin
 1	multiple
 2	multiply_base
@@ -17256,7 +17338,7 @@
 3	naga
 1	nagging
 5	nah
-91	name
+92	name
 1	named
 57	nameless
 9	nameless2
@@ -17301,6 +17383,8 @@
 3	nargacuga
 1	nargacuga_bullet
 1	nargacugaragetextureremaster
+1	nargacugaremaster.animation.json
+1	nargacugaremaster.geo.json
 1	nargacugatextureremaster
 3	nargaroar
 5	nargatheme
@@ -17320,7 +17404,7 @@
 5	nearest
 1	nearly
 1	nearly all
-337	neck
+363	neck
 253	neck1
 76	neck2
 77	neck3
@@ -17328,6 +17412,8 @@
 1	neck_1
 1	neck_2
 1	neck_3
+2	neck_down
+1	neckdown
 3	nectra
 1	nectra_ability
 1	nectra_ability_p
@@ -17651,6 +17737,7 @@
 1	nostarion_e
 1	nostarion_roar
 1	nostarioncompletecherry
+1	nostril
 4	not
 1	not (?:a )?good day
 1	not affected.
@@ -17912,7 +17999,7 @@
 2	organize
 1	organized
 1	orig
-4	origin
+5	origin
 1	original
 12	orion
 2	orrery
@@ -18092,7 +18179,7 @@
 2	papons
 1	paradox
 1	paralysis_immune
-9	parent
+11	parent
 2	park
 1	parry
 1	parryTicks
@@ -18264,7 +18351,7 @@
 2	pitch_steps
 1	pitcher_plant
 2	pits
-3	pivot
+5	pivot
 2	pix
 1	pk
 11	place
@@ -18318,6 +18405,8 @@
 1	plesiothattack5
 1	plesiothattack6
 1	plesiothrageremastertexture
+1	plesiothremaster.animation.json
+1	plesiothremaster.geo.json
 1	plesiothremastertexture
 2	plesiothroar
 1	plesiothwildassault
@@ -18393,9 +18482,9 @@
 3	pose
 1	posessed
 5	posessed_paladin
-7	position
+9	position
 1	possessed_paladin
-12	post
+15	post
 1	postEnforcer
 1	postHitNether
 1	postHitRunic
@@ -18428,7 +18517,7 @@
 1	power_helvar_raise_t
 1	power_test
 1	pp
-7	pre
+9	pre
 3	preacher
 1	precision
 1	prefix
@@ -18648,6 +18737,8 @@
 1	rarely
 17	rarity
 4	rathalos
+1	rathalos.animation.json
+1	rathalos.geo.json
 1	rather
 2	ratio
 3	rattle
@@ -18914,6 +19005,8 @@
 1	rhenokaikaattack3
 1	rhenokaikaattack4
 1	rhenokaikarageremastertexture
+1	rhenokaikaremaster.animation.json
+1	rhenokaikaremaster.geo.json
 1	rhenokaikaremastertexture
 3	rhenokaikaroar
 1	rhenokaikawildassault
@@ -18978,8 +19071,8 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-407	right_arm
-46	right_arm2
+415	right_arm
+47	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
 13	right_arm_membrane2
@@ -18987,36 +19080,42 @@
 105	right_armtip_membrane1
 35	right_armtip_membrane2
 1	right_beam
+1	right_blade
 3	right_breath
-119	right_claw
+120	right_claw
 6	right_claw_break
 18	right_claw_flinch
 18	right_claw_stagger
+1	right_fin
 5	right_finger1
 5	right_finger2
 5	right_finger3
 1	right_fist
 9	right_flinch
-252	right_foot
+254	right_foot
 300	right_forearm
 82	right_forearm_membrane1
 13	right_forearm_membrane2
 16	right_front_arm
 10	right_front_leg
-121	right_hand
+122	right_hand
 4	right_head
+1	right_headfin
 123	right_headthing
 103	right_headthing2
 91	right_headthings
 43	right_item
 1	right_jaw
 345	right_knee
-386	right_leg
+402	right_leg
+4	right_leg2
 1	right_lower_feet_r1
 1	right_lower_feet_r2
 98	right_lower_foot
 14	right_lower_ice
 1	right_lower_leg_r1
+1	right_membrane
+1	right_membrane2
 1	right_nail1_r1
 1	right_nail3_r1
 3	right_puncture
@@ -19043,9 +19142,9 @@
 5	right_upper_ice2
 3	right_uppercut
 2	right_uppercut_end
-185	right_wing
+189	right_wing
 171	right_wing1
-110	right_wing2
+111	right_wing2
 4	right_wing_anchor
 9	right_wing_flinch
 117	right_wing_part1
@@ -19054,9 +19153,17 @@
 117	right_wing_part4
 9	right_wing_stagger
 3	right_wrist
-1	rightarm
-2	rightleg
+10	rightarm
+1	rightarm2
+1	rightfin
+9	rightfoot
+6	righthand
+12	rightleg
 1	rightshoulder
+2	rightwing
+1	rightwing2
+1	rightwingblade1
+1	rightwingblade2
 10	ring
 1	ring (x power)
 1	ring_%d
@@ -19218,7 +19325,7 @@
 2	rosters
 2	rot
 1	rotate_y
-10	rotation
+14	rotation
 1	rotationLead
 1	rotten_flesh
 1	round
@@ -19605,7 +19712,7 @@
 6	shed
 1	sheep
 1	sheild
-1	shell
+2	shell
 2	shell_radius
 1	shelterer
 1	shes
@@ -19725,7 +19832,7 @@
 1	sits down / gets up
 5	six
 3	sixty
-6	size
+7	size
 1	size_changing_immune
 4	skarrier_mobs
 1	skedaddle
@@ -20310,6 +20417,10 @@
 1	spider
 1	spider_eye
 5	spike
+1	spikes1
+1	spikes2
+1	spikes3
+1	spikes4
 21	spin
 1	spinAttackCooldown
 2	spin_x
@@ -20849,17 +20960,17 @@
 1	tag that
 1	tagging
 4	tags
-352	tail
+381	tail
 1	tail0_r1
-388	tail1
+389	tail1
 10	tail1_anchor
 1	tail1_r1
 1	tail1rot
-388	tail2
+402	tail2
 10	tail2_anchor
 1	tail2_r1
 1	tail2rot
-385	tail3
+389	tail3
 10	tail3_anchor
 1	tail3_r1
 1	tail3rot
@@ -20889,6 +21000,7 @@
 6	tail_flail_l
 6	tail_flail_r
 1	tail_left
+1	tail_mid
 1	tail_right
 6	tail_slam
 1	tail_slap
@@ -20900,6 +21012,7 @@
 8	tail_sweep
 6	tail_sweep_l
 6	tail_sweep_r
+9	tail_tip
 1	tail_whip
 11	tails
 12	tailswipe
@@ -21187,6 +21300,8 @@
 1	tetsucabraattack3
 1	tetsucabraattack4
 1	tetsucabrarageremastertexture
+1	tetsucabraremaster.animation.json
+1	tetsucabraremaster.geo.json
 1	tetsucabraremastertexture
 2	tetsucabraroar
 1	tetsuroar
@@ -22286,6 +22401,7 @@
 3	turn_slam_right
 1	turning
 2	turquoise
+1	tusks
 3	twelve
 3	twenty
 2	twilight
@@ -22384,6 +22500,7 @@
 1	ultraUsed
 1	ultra_slash_prepare
 8	um
+1	um/
 6	um_
 1	um_circle_hit
 1	um_dragon_flame
@@ -22466,6 +22583,7 @@
 1	upperCloud_planes
 2	upperRing
 2	upper_body
+4	upper_jaw
 2	upper_mandibule
 6	upper_mouth
 239	upper_neck
@@ -22474,6 +22592,7 @@
 13	upperbod
 47	upperbody
 2	uppercut
+3	upperjaw
 3	uproot
 1	upset
 3	ur
@@ -22489,6 +22608,8 @@
 1	uragaanattack4
 1	uragaanattack5
 1	uragaanrageremastertexture
+1	uragaanremaster.animation.json
+1	uragaanremaster.geo.json
 1	uragaanremastertexture
 2	uragaanroar
 1	uragaanwildassault
@@ -22533,7 +22654,7 @@
 3	variant
 1	variant of 
 7	variants
-9	vector
+12	vector
 2	veil
 1	veil 
 1	veil.frag
@@ -22685,7 +22806,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-40	walk
+41	walk
 1	walk1
 2	walk2
 1	walk_P2
@@ -23752,12 +23873,16 @@
 1	zamtriosattack4
 1	zamtriosattack5
 1	zamtriosrageremastertexture
+1	zamtriosremaster.animation.json
+1	zamtriosremaster.geo.json
 1	zamtriosremastertexture
 2	zamtriosroar
 1	zamtrioswildassault
 4	zealot
 1	zilla
 5	zinogre
+2	zinogre.animation.json
+2	zinogre.geo.json
 1	zinogre_enraged
 1	zip it
 20	zombie
@@ -23829,7 +23954,7 @@
 1	{zone}
 1	{} in {} ({} cells, {} entries): {} nests
 1	{} {}
-38	|
+39	|
 1	|(?:anything|anyone|anybody|something|someone|stuff|things|any) (?:around|nearby|near|close|out there)(?: me| us| here)?
 1	|(?:how )?(?:dangerous|safe) is it
 1	|(?:is there |are there |anything |any )(?:dangerous|hostile|bad|scary|deadly)(?: things| mobs| stuff)?

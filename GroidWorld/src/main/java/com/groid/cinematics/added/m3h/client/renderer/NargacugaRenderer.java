@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class NargacugaRenderer extends GeoEntityRenderer<NargacugaEntity> {
    public NargacugaRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new NargacugaModel());
-      this.shadowRadius = 4.0F;
+      this.shadowRadius = 2.3F;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(NargacugaEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

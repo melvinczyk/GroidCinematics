@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class PopoRenderer extends GeoEntityRenderer<PopoEntity> {
    public PopoRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new PopoModel());
-      this.shadowRadius = 2.0F;
+      this.shadowRadius = 1.2F;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(PopoEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

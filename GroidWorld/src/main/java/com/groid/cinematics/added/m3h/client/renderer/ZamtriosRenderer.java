@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class ZamtriosRenderer extends GeoEntityRenderer<ZamtriosEntity> {
    public ZamtriosRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new ZamtriosModel());
-      this.shadowRadius = 6.0F;
+      this.shadowRadius = 2.5F;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(ZamtriosEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
