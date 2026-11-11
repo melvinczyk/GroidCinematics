@@ -161,6 +161,8 @@ public final class AntarchyBoot {
                 src.sendSuccess(() -> Component.literal(String.join(", ", boss.moveNames())), false);
                 return 1;
             }
+            // dev: a boss that has not picked anyone yet takes whoever forced the move
+            if (best instanceof net.minecraft.world.entity.Mob m && m.getTarget() == null && src.getEntity() instanceof net.minecraft.world.entity.LivingEntity le) m.setTarget(le);
             if (!boss.forceMove(name)) {
                 src.sendFailure(Component.literal("It cannot " + name + " now (no target, or no such move: " + String.join(", ", boss.moveNames()) + ")."));
                 return 0;

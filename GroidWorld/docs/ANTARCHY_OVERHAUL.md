@@ -161,6 +161,18 @@ animations driven by synced state, so a second client sees the same frame.
 
 | Boss | Brain | Moves | Assets | Animations | Watched in game |
 |---|---|---|---|---|---|
-| Kraken | done | done | tentacle, rupture, arc, ink, ink glob, maelstrom | reel, undertow, spin, spew, flinch; swings fixed | not yet |
+| Kraken | done | done | tentacle, rupture, arc, ink, ink glob, maelstrom | reel, undertow, spin, spew, flinch; swings fixed | first runs, parked (below) |
 | King | done | done | cinder lane, frost lane, steam geyser | pincer, tail flail l/r, pin, charge, skid | not yet |
 | Queen | done | done | echo, hourglass shards, heavy/light halos, lens | hover cast, blink, orbit cast | not yet |
+
+### Kraken: first in-game runs (2026-11-10), parked at Nick's call
+
+- Fixed: the arms sweep 10 to 14 blocks off its side, and the brain only tried body turns within 35 degrees, so the swings, grab and slam never fit
+  a target it faced (it used Undertow and little else). It now turns up to 120 degrees into the blow; swings and reels fire in the free fight.
+- Fixed: `Mind.runs` drifted the run length upward without bound (it never broke off to reposition in long fights).
+- Fixed: the dev shots (`-Pautoshot=antkraken`, `-Pantonly=a,b`): the arena's chunks load before the pool is filled, a boss without a target takes
+  whoever forces a move, the player stands 12 blocks off it, chat cleared from frames.
+- **Open: server lag.** The Kraken's vanilla entity tick (`super.tick()`: movement and collisions of the 11 x 39 body, its parts) costs 7 to 78 ms a
+  tick on its own; the brain 0.2 to 2 ms (22 ms once, building a reach table). The server falls 10 to 55 s behind in the dev shots. Profile it
+  (jstack the Server thread) before any more Kraken work.
+- Not yet watched: the forced moves' frames at reach (the earlier runs fired from 30 blocks or never fired).

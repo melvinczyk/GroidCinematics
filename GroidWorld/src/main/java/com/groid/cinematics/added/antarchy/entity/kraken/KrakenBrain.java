@@ -151,7 +151,11 @@ final class KrakenBrain {
         mind.temperature(k.isPhaseTwo() ? 1.9 : 1.4);
         String f = forced;
         forced = null;
-        return mind.act(read, f) != null;
+        boolean acted = mind.act(read, f) != null;
+        if (!acted && Mind.devRig && k.tickCount % 20 == 0)
+            org.slf4j.LoggerFactory.getLogger("antarchy-brain").info("[antbrain] kraken idle: intent {}, dist {}, edge {}, height {}, covered {}, aloft {}",
+                    mind.intent(), (int) read.distance(), (int) read.edge(), (int) read.height(), read.covered(), read.aloft());
+        return acted;
     }
 
     boolean force(String name) {
@@ -274,26 +278,28 @@ final class KrakenBrain {
         });
     }
 
-    /** The turn (degrees) that brings the limb's path through the target, or NaN if no turn within 35 degrees does. */
+    /**
+     * The smallest turn (degrees) that brings the limb's path through the target, or NaN if none does. The arms sweep 10 to 14 blocks off the
+     * Kraken's side, not in front of it, so the body has to swing round into the blow: up to {@link #MAX_TURN} either way, which its 9 degrees a
+     * tick covers within the windup (in-game, 2026-11-10: limited to 35 degrees, the swings never fit a target it faced and it hardly used its arms).
+     */
     private double bestTurn(String clip, List<Pt> limb, double from, double to, double radius) {
         LivingEntity t = read.target();
         if (t == null) return Double.NaN;
         List<Vec3[]> tab = table(clip, limb, from, to);
         Vec3 rel = t.getBoundingBox().getCenter().subtract(k.position());
         double r = radius + t.getBbWidth() / 2;
-        double best = Double.NaN, bestD = Double.MAX_VALUE;
-        for (int turn = -35; turn <= 35; turn += 5) {
-            // the body at yaw (current + turn): bring the target into the yaw-0 frame
-            double yaw = Math.toRadians(k.yBodyRot + turn);
-            Vec3 local = rotY(rel, -yaw);         // the world turned by the renderer's 180 - yaw, back into the table's yaw-0 frame
-            double d = minDist(tab, local);
-            if (d <= r && (d < bestD - 0.5 || Math.abs(turn) < Math.abs(best))) {
-                bestD = Math.min(d, bestD);
-                best = turn;
+        for (int a = 0; a <= MAX_TURN; a += 10)
+            for (int turn : a == 0 ? new int[] {0} : new int[] {a, -a}) {
+                // the body at yaw (current + turn): bring the target into the yaw-0 frame
+                double yaw = Math.toRadians(k.yBodyRot + turn);
+                Vec3 local = rotY(rel, -yaw);         // the world turned by the renderer's 180 - yaw, back into the table's yaw-0 frame
+                if (minDist(tab, local) <= r) return turn;
             }
-        }
-        return best;
+        return Double.NaN;
     }
+
+    private static final int MAX_TURN = 120;
 
     private boolean limbFit(String clip, List<Pt> limb, double from, double to, double radius) {
         return !Double.isNaN(bestTurn(clip, limb, from, to, radius));

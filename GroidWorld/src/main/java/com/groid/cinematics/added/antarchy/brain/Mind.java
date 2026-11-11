@@ -60,7 +60,7 @@ public final class Mind {
     private final Deque<String> recent = new ArrayDeque<>();
     private double temperature;
     private @Nullable String queued;
-    private int queuedFor, recover, reposition, runLength, run;
+    private int queuedFor, recover, reposition, runLength, run, runMin, runMax;
     private Intent intent = Intent.PRESS;
 
     public Mind(RandomSource random, double temperature) {
@@ -78,6 +78,13 @@ public final class Mind {
 
     /** Moves in a row before it breaks off to reposition: {@code min} to {@code max}. */
     public void runs(int min, int max) {
+        this.runMin = min;
+        this.runMax = max;
+        reroll();
+    }
+
+    private void reroll() {
+        int min = runMin, max = runMax;
         this.runLength = min + random.nextInt(Math.max(1, max - min + 1));
     }
 
@@ -180,7 +187,7 @@ public final class Mind {
             }
         if (queued == null && runLength > 0 && ++run >= runLength) {
             run = 0;
-            runs(Math.max(1, runLength - 1), runLength + 1);
+            reroll();
             reposition(40 + random.nextInt(30));
         }
         m.start.accept(read);
