@@ -41,7 +41,7 @@ final class MantisBrain {
         mind.add("strike", r -> m.brainCanStrike(r.target()) ? 4 + (r.lookingAway() ? 3 : 0) : 0, r -> m.brainStrike(r.target())).cooldown(10);
         mind.add("feint", r -> r.target() != null && r.distance() <= 4.5 && m.hasLineOfSight(r.target()) ? 2 + (r.habit() != TargetRead.Dodge.STILL ? 4 : 0)
                 + (r.shielding() ? 3 : 0) : 0, r -> startFeint()).cooldown(90).then("strike", 1.0);
-        mind.add("catch", r -> canCatch(r) ? 3 + (r.fleeing() ? 3 : 0) + (r.ranged() ? 2 : 0) : 0, r -> startCatch(r.target())).cooldown(120).then("strike", 1.0);
+        mind.add("catch", r -> canCatch(r) ? 2 + (r.fleeing() ? 3 : 0) + (r.ranged() ? 2 : 0) : 0, r -> startCatch(r.target())).cooldown(170).then("strike", 1.0);
         mind.add("display", r -> r.target() != null && r.distance() <= 8 && !r.lookingAway() && m.hasLineOfSight(r.target()) ? 2 + (r.shielding() ? 3 : 0) : 0,
                 r -> startDisplay(r.target())).cooldown(320).then("strike", 1.0);
     }

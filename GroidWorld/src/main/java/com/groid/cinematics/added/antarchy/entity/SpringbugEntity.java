@@ -61,7 +61,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class SpringbugEntity extends Monster implements GeoEntity {
+public class SpringbugEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final EntityDataAccessor<Boolean> CAMOUFLAGED = SynchedEntityData.defineId(SpringbugEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Boolean> CLINGING_TO_CEILING = SynchedEntityData.defineId(SpringbugEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Integer> ATTACK_STATE = SynchedEntityData.defineId(SpringbugEntity.class, EntityDataSerializers.INT);
@@ -115,6 +115,11 @@ public class SpringbugEntity extends Monster implements GeoEntity {
    private int nextChaseRepathTick;
    private @Nullable Vec3 lastChaseTargetPos;
 
+   // GROID: its mind (SpringbugBrain, docs/ANTARCHY_OVERHAUL.md) and its clips, on their own controller
+   final SpringbugBrain brain = new SpringbugBrain(this);
+   private static final RawAnimation STOMP_ANIM = RawAnimation.begin().thenPlay("stomp");
+   private static final RawAnimation HAUL_ANIM = RawAnimation.begin().thenPlay("haul");
+
    public SpringbugEntity(EntityType<? extends SpringbugEntity> entityType, Level level) {
       super(entityType, level);
       this.xpReward = 6;
@@ -152,8 +157,58 @@ public class SpringbugEntity extends Monster implements GeoEntity {
       this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
    }
 
+   // ---- GROID: the brain's hands (SpringbugBrain)
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
+   }
+
+   boolean brainOnGround() {
+      return this.onGround() && !this.isClingingToCeiling() && !this.isPouncing() && !this.isLeapingToCeiling();
+   }
+
+   boolean brainClinging() {
+      return this.isClingingToCeiling();
+   }
+
+   void brainPounce(LivingEntity t) {
+      this.beginPounce(t);
+   }
+
+   void brainDropFromCeiling() {
+      this.stopClinging();
+   }
+
+   void brainHopAnim() {
+      this.triggerAnim("main_controller", "jump");
+      this.playSound((SoundEvent)AntarchySoundEvents.SPRINGBUG_JUMP.get(), 0.9F, 1.1F);
+   }
+
+   void brainClip(String name) {
+      this.triggerAnim("brain_action", name);
+   }
+
+   boolean brainFoe(LivingEntity e) {
+      return e != this && e.isAlive() && this.canAttack(e) && !(e instanceof SpringbugEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()));
+   }
+
+   DamageSource brainDamage() {
+      return this.damageSources().mobAttack(this);
+   }
+
+   float brainAttackDamage() {
+      return (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+   }
+
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{(new AnimationController(this, "main_controller", 2, this::mainAnimController)).triggerableAnim("attack", ATTACK_ANIM).triggerableAnim("hanging", HANGING_ANIM).triggerableAnim("jump", JUMP_ANIM).triggerableAnim("jump_end", JUMP_END_ANIM)});
+      controllers.add(new AnimationController<>(this, "brain_action", 2, state -> PlayState.STOP).triggerableAnim("stomp", STOMP_ANIM).triggerableAnim("haul", HAUL_ANIM));
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {
@@ -215,6 +270,15 @@ public class SpringbugEntity extends Monster implements GeoEntity {
             --this.ceilingSearchCooldownTicks;
          }
 
+         LivingEntity brainTarget = this.getTarget();
+         this.brain.tick(brainTarget);
+         if (this.brain.busy()) {
+            this.brain.tickMove(brainTarget);     // GROID: a brain move has the body
+            this.getNavigation().stop();
+         } else if (brainTarget != null && brainTarget.isAlive() && !this.isPouncing() && !this.isLeapingToCeiling() && this.recoveryTicks <= 0) {
+            this.brain.act(brainTarget);     // GROID: ricochet, stomp, haul (its swing, pounce and drop stay its goals')
+         }
+
          if (this.isClingingToCeiling()) {
             this.tickClinging();
          } else if (this.isPouncing()) {
@@ -246,6 +310,7 @@ public class SpringbugEntity extends Monster implements GeoEntity {
    }
 
    public boolean hurt(DamageSource source, float amount) {
+      if (!this.level().isClientSide) this.brain.hurt(source, amount);     // GROID
       boolean hurt = super.hurt(source, amount);
       if (!hurt) {
          return false;

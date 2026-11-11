@@ -949,6 +949,63 @@ def manticore_quill():
 MANTICORE = [manticore_quill]
 
 
+# ------------------------------------------------------------------------------------------------ the Spit Bug
+
+GOO = [(150, 220, 70), (120, 196, 50), (176, 236, 96), (100, 170, 40)]
+
+
+def spit_glob():
+    """`spit_glob`: a gob of its spit in flight: a lumpy green blob (a core and five lobes, a paler sheen on top) with a tail of two drips.
+    `wobble` loops it (it squashes and stretches as it flies)."""
+    t = Pack(128, 64)
+    cubes = [t.put([-2.5, -2.5, -2.5], [5, 5, 5], mottle(GOO, 1, edge=0.85), glow=lambda f, x, y, w, h: (120, 200, 60, 70) if f == 'up' else None)]
+    for i, (x, y, z, sz) in enumerate(((-2.5, 0, 0, 3), (2.5, 0.5, 0, 3), (0, 2.5, 0.5, 3), (0, -2, -1, 3), (0.5, 0, 2.5, 3))):
+        cubes.append(t.put([x - sz / 2, y - sz / 2, z - sz / 2], [sz, sz, sz], mottle(GOO, i + 5, edge=0.9)))
+    drips = [t.put([-0.5, -1, -5.5], [1, 1, 2], mottle(GOO, 11)), t.put([0.5, -0.5, -7.5], [0.8, 0.8, 1.5], mottle(GOO, 12))]
+    bones = [bone('root', []), {'name': 'blob', 'parent': 'root', 'pivot': [0, 0, 0], 'cubes': cubes},
+             {'name': 'drips', 'parent': 'root', 'pivot': [0, 0, -4], 'cubes': drips}]
+    wob = {'blob': {'scale': sampled(lambda u: [1 + 0.15 * math.sin(u * 25), 1 - 0.12 * math.sin(u * 25), 1 + 0.1 * math.cos(u * 25)], 0.5, 0.05)},
+           'drips': {'rotation': sampled(lambda u: [10 * math.sin(u * 20), 0, 0], 0.5, 0.05)}}
+    write('spit_glob', geo('spit_glob', 128, 64, bones), t, {'wobble': clip(0.5, wob, loop=True)})
+
+
+def spit_puddle():
+    """`spit_puddle`: where it lands: a sticky green splat (an uneven puddle of thick goo, raised lumps, strings of slime standing up from it
+    that sag). `splat` throws it out (0.25 s, held); `ooze` sags the strings in a loop; `dry` shrinks it."""
+    t = Pack(256, 128)
+    rnd = random.Random(91)
+    bones = [bone('root', [])]
+    lobes = []
+    for i in range(6):
+        a = 2 * math.pi * i / 6 + rnd.uniform(-0.3, 0.3)
+        r = 0 if i == 0 else rnd.uniform(6, 11)
+        w, d_ = rnd.randint(9, 15), rnd.randint(9, 15)
+        cx, cz = math.sin(a) * r, math.cos(a) * r
+        lobes.append(t.put([cx - w / 2, 0, cz - d_ / 2], [w, 0.6, d_], mottle(GOO, i + 21, edge=0.7)))
+        if i % 2 == 0:
+            lobes.append(t.put([cx - 2, 0.6, cz - 2], [4, 1.5, 4], mottle(GOO, i + 31, edge=0.85)))
+    bones.append({'name': 'goo', 'parent': 'root', 'pivot': [0, 0, 0], 'cubes': lobes})
+    splat = {'goo': {'scale': smooth([(0, [0.2, 2.0, 0.2]), (0.12, [1.25, 0.6, 1.25]), (0.25, [1, 1, 1])])}}
+    ooze, dry = {}, {'goo': {'scale': smooth([(0, [1, 1, 1]), (1.0, [0.1, 0.5, 0.1])])}}
+    for k in range(5):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rnd.uniform(2, 9)
+        x, z = math.sin(a) * r, math.cos(a) * r
+        h = rnd.uniform(4, 8)
+        name = 's%d' % k
+        bones.append({'name': name, 'parent': 'root', 'pivot': [x, 0.6, z], 'cubes': [t.put([x - 0.4, 0.6, z - 0.4], [0.8, h, 0.8], mottle(GOO, k + 41, edge=0.9))]})
+        ph = k * 0.3
+        ooze[name] = {'scale': sampled(lambda u, ph=ph: [1, 0.55 + 0.45 * abs(math.cos((u + ph) * 2.2)), 1], 1.5, 0.1),
+                      'rotation': sampled(lambda u, ph=ph: [8 * math.sin((u + ph) * 3), 0, 8 * math.cos((u + ph) * 2.5)], 1.5, 0.1)}
+        splat[name] = {'scale': smooth([(0, [1, 0, 1]), (0.15, [1, 0, 1]), (0.25, [1, 1, 1])])}
+        dry[name] = {'scale': smooth([(0, [1, 1, 1]), (0.3, [1, 0, 1])])}
+    write('spit_puddle', geo('spit_puddle', 256, 128, bones), t,
+          {'splat': clip(0.25, splat, hold=True), 'ooze': clip(1.5, ooze, loop=True), 'dry': clip(1.0, dry, hold=True)})
+
+
+SPITBUG = [spit_glob, spit_puddle]
+
+
 NIGHTMARE = [nightmare_cocoon]
 
 
@@ -958,7 +1015,7 @@ KRAKEN = [kraken_tentacle, kraken_rupture, kraken_arc, kraken_ink, kraken_ink_gl
 
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
-    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN), ('nightmare', NIGHTMARE), ('basilisk', BASILISK), ('scorpion', SCORPION), ('hercules', HERCULES), ('stratoshark', STRATOSHARK), ('mantis', MANTIS), ('manticore', MANTICORE)):
+    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN), ('nightmare', NIGHTMARE), ('basilisk', BASILISK), ('scorpion', SCORPION), ('hercules', HERCULES), ('stratoshark', STRATOSHARK), ('mantis', MANTIS), ('manticore', MANTICORE), ('spitbug', SPITBUG)):
         for f in fs:
             if which in ('all', group):
                 f()

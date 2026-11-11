@@ -797,6 +797,49 @@ def manticore():
     save('manticore', d)
 
 
+def springbug():
+    """The Springbug's new clips (docs/ANTARCHY_OVERHAUL.md: a leaping ambusher). Front -z; long legs out to the sides (thigh, knee, leg, foot;
+    +z on a right thigh lifts the leg), raptorial arms (rightArm/rightElbow/rightClaw) in front."""
+    d = load('springbug')
+    A = d['animations']
+    idle = A['idle']
+    SIDES = (('Right', 1), ('Left', -1))
+
+    # stomp: it rears its front legs high (0.3 s) and drives them down together (0.42 s): the ground at its front shakes
+    c = Clip(idle, 0.9)
+    for side, sgn in SIDES:
+        c.key(0.3, 'front%sThigh' % side, rot=[0, 0, 45 * sgn])
+        c.key(0.3, 'front%sKnee' % side, rot=[0, 0, 20 * sgn])
+        c.key(0.42, 'front%sThigh' % side, rot=[0, 0, -12 * sgn])
+        c.key(0.42, 'front%sKnee' % side, rot=[0, 0, -8 * sgn])
+        c.key(0.7, 'front%sThigh' % side, rot=[0, 0, 0])
+    c.key(0.3, 'body', pos=[0, 6, 4])
+    c.key(0.42, 'body', pos=[0, -5, -2])
+    c.key(0.7, 'body', pos=[0, 0, 0])
+    A['stomp'] = c.build()
+
+    # haul: from the ceiling, both raptorial arms reach down (0.25 s), shut on what is below (0.35 s) and pull it up against the body (0.9 s);
+    # held so (the drop comes from the entity)
+    c = Clip(idle, 1.0)
+    for side, sgn in SIDES:
+        arm, elbow, claw = side.lower() + 'Arm', side.lower() + 'Elbow', side.lower() + 'Claw'
+        c.key(0.25, arm, rot=[70, 0, 0])
+        c.key(0.25, elbow, rot=[50, 0, 0])
+        c.key(0.25, claw, rot=[-30, 0, 0])
+        c.key(0.35, claw, rot=[25, 0, 0])
+        c.key(0.9, arm, rot=[-15, 0, 0])
+        c.key(0.9, elbow, rot=[-10, 0, 0])
+        c.key(0.9, claw, rot=[25, 0, 0])
+    a = c.build()
+    a['loop'] = 'hold_on_last_frame'
+    for b in a['bones'].values():
+        for ch in b.values():
+            ks = sorted(ch, key=float)
+            ch[ks[-1]] = ch[ks[-2]]           # held at the pulled-in pose, not the rest
+    A['haul'] = a
+    save('springbug', d)
+
+
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if which in ('all', 'kraken'):
@@ -808,6 +851,9 @@ if __name__ == '__main__':
     if which in ('all', 'king'):
         king()
         print('king')
+    if which in ('all', 'springbug'):
+        springbug()
+        print('springbug')
     if which in ('all', 'manticore'):
         manticore()
         print('manticore')
