@@ -109,7 +109,7 @@ public class GreatGirrosEntity extends Monster implements GeoEntity {
       super.registerGoals();
       this.targetSelector.addGoal(1, new NearestAttackableTargetGoal(this, Player.class, false, false));
       this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Animal.class, false, false));
-      this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.0D, false) {
+      this.goalSelector.addGoal(3, new com.groid.cinematics.added.beast.BeastEngageGoal(this, 1.0D, false) {
          protected double getAttackReachSqr(LivingEntity entity) {
             return 6.25D;
          }

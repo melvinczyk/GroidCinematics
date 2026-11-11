@@ -149,7 +149,7 @@ final class M3hShots {
                 }
                 if (expect.contains(anim) && seen.add(anim)) {
                     // how far the player is from the monster's centre, against its half-width: under it means the player stands inside the monster
-                    log(name + " " + anim + " at " + t[0] + String.format(" (player %.1f from centre, half-width %.1f)", Math.sqrt(Math.pow(p.getX() - e.getX(), 2) + Math.pow(p.getZ() - e.getZ(), 2)), e.getBbWidth() / 2));
+                    log(name + " " + anim + " at " + t[0] + String.format(" (player %.1f from centre, half-width %.1f, jaws at %.1f)", Math.sqrt(Math.pow(p.getX() - e.getX(), 2) + Math.pow(p.getZ() - e.getZ(), 2)), e.getBbWidth() / 2, com.groid.cinematics.added.beast.BeastBody.standoff(e, p)));
                     names.add(anim);
                     pending.add(new int[] {0, names.size() - 1});
                 }

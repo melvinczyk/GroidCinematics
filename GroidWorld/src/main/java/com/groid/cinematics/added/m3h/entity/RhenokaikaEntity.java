@@ -114,6 +114,7 @@ public class RhenokaikaEntity extends Monster implements GeoEntity {
 
    protected void registerGoals() {
       super.registerGoals();
+      this.targetSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(this, net.minecraft.world.entity.player.Player.class, true, false));   // GROID: it only fought back once hit
       this.goalSelector.addGoal(1, new M3hMeleeGoal(this, 1.2D, true) {
          protected double getAttackReachSqr(LivingEntity entity) {
             return (double)(this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth());
@@ -329,8 +330,8 @@ public class RhenokaikaEntity extends Monster implements GeoEntity {
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 0, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)});
+      data.add(new AnimationController[]{new AnimationController(this, "movement", 5, this::movementPredicate)});
+      data.add(new AnimationController[]{new AnimationController(this, "procedure", 3, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

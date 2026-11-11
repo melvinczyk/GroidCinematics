@@ -87,7 +87,7 @@ public class AnjanathSkillBiteProcedure {
                _level.sendParticles(ParticleTypes.FLAME, x, y + 2.0D, z, 150, 0.15D, 0.0D, 0.15D, 0.35D);
             }
 
-            Vec3 _center = new Vec3(x, y, z);
+            Vec3 _center = com.groid.cinematics.added.beast.BeastBody.head(entity, x, y, z, 0.65);   // GROID: at its head, not its middle
 
             for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(5.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
                if (entityiterator != entity) {

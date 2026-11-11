@@ -139,7 +139,7 @@
 1	 (or GeckoLib is missing).
 1	 (or similar)
 1	 (ours)
-1	 (player %.1f from centre, half-width %.1f)
+1	 (player %.1f from centre, half-width %.1f, jaws at %.1f)
 1	 (ready in 
 1	 (rewards x
 1	 (song 
