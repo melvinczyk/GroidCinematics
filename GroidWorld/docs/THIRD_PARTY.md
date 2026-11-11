@@ -99,6 +99,15 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   the target to be under water (armed, it blocked every other attack). Measured with `-Pautoshot=m3hall`: 15-19 moves a minute each (the Plesioth, ten blocks long, ~10) (Bulldrome and Popo swing
   32-36), longest wait 4-9 s, where the port as it was gave a move every 10-75 s.
 
+- **Unnamed Monster** by BitZero (`unnamed_monster-1.1.3-forge-1.20.1.jar`, modid `unnamed_monster`, MCreator, **Creative Commons Attribution-NonCommercial 3.0**; 2026-11-11):
+  the owner's seven Beast picks and the two variants on their models, ported **1:1** in `added/unnamed` by `tools/port_unnamed.py` (ForgeFlower, package renamed, SRG
+  remapped, ids moved to `groidcinematics:um_*`; `--assets` copies models, animations, every skin the AI gives them, particles, sounds, names). **Anjanath, Barroth, Jade
+  Barroth, Great Girros** (and the Girros it calls), **Great Jagras, Jyuratodus, Rathalos, Zinogre, Stygian Zinogre**, with their skill procedures, the spit and the snowball,
+  nine effects (paralysis, muddy, the five blights, snowman, temper state) and six particles. Plesioth stays M3H's. Not ported: natural spawning, items (the bugs the two
+  Zinogres' roars dropped are cut), the paralysis-protection enchantment (nobody has it: paralysis always lands), villagers, structures. Decompiler fixes in the script: JVM
+  slots used as both int and boolean (`int_bools`), reassigned hit boxes in a lambda (each its own `_center`). Credit BitZero in the pack's credits (the licence's attribution);
+  the pack is non-commercial. `/groid um summon <mob>|cleanup`; dev frames `-Pautoshot=umall [-Pm3honly=...] [-Pm3htimeout=<ticks>]` (M3hShots, `umall_<mob>_<anim>_<n>.png`, `[umall]`).
+
 - **Antarchy** by CraisinLord (`antarchy-forge-1.20.1-2.4.0.jar` with its library **Anthology** 1.0.5, both All Rights Reserved, **with permission recorded 2026-11-10**): the owner's
   eleven Beast picks and the Emperor Scorpion (a Maybe), ported with their own AI in `added/antarchy` by `tools/port_antarchy.py` (ForgeFlower, package renamed, SRG remapped, ids
   moved to `groidcinematics:antarchy_*`, `--assets` copies models, animations, textures, sounds, tags, damage types; `--renames <javac errors>` fixes the decompiler's clashing

@@ -61,6 +61,8 @@ Duplicates to settle: **Plesioth** (M3H or Unnamed Monster), **Dragan** (Sharp S
   Nargacuga, Plesioth, Popo, Rhenokaika, Tetsucabra, Uragaan, Zamtrios (and the Bullfangos Bulldrome calls). Duplicate settled: **Plesioth is M3H's** (Unnamed Monster's not ported).
 - **Antarchy (2026-11-10):** all 11 Antarchy Beasts and the Emperor Scorpion (a Maybe), with their own AI (`added/antarchy`, `tools/port_antarchy.py`, docs/THIRD_PARTY.md): Basilisk,
   Hercules Beetle, King, Queen, Kraken, Manticore, Mantis, Nightmare, Spit Bug, Springbug, Stratoshark. The King keeps his decrees; no items, taming, riding, glimmer variants, judgment menu.
+- **Unnamed Monster (2026-11-11):** its seven Beasts and its two variants on their models, 1:1 with their own AI (`added/unnamed`, `tools/port_unnamed.py`, docs/THIRD_PARTY.md):
+  Anjanath, Barroth, Jade Barroth, Great Girros (with the Girros it calls), Great Jagras, Jyuratodus, Rathalos, Zinogre, Stygian Zinogre. Hostile, no items or natural spawns.
 
 ## Observations for the design
 

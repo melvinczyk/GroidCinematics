@@ -1,0 +1,102 @@
+package com.groid.cinematics.added.unnamed.procedures;
+
+import java.util.Comparator;
+import com.groid.cinematics.added.unnamed.UmBoot;
+import com.groid.cinematics.added.unnamed.entity.GreatJagrasEntity;
+import com.groid.cinematics.added.unnamed.UmParticles;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ClipContext.Block;
+import net.minecraft.world.level.ClipContext.Fluid;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
+
+public class GreatJagrasSkillHandswipeProcedure {
+   public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
+      if (entity != null) {
+         if (entity instanceof GreatJagrasEntity) {
+            ((GreatJagrasEntity)entity).setAnimation("animation.great_jagras.hit2");
+         }
+
+         if (entity instanceof LivingEntity) {
+            LivingEntity _entity = (LivingEntity)entity;
+            if (!_entity.level().isClientSide()) {
+               _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 45, 16, false, false));
+            }
+         }
+
+         UmBoot.queueServerWork(5, () -> {
+            if (world instanceof Level _level) {
+               if (!_level.isClientSide()) {
+                  _level.playSound((Player)null, BlockPos.containing(x, y, z), (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:um_entity.great_jagras.attack")), SoundSource.NEUTRAL, 1.0F, 1.0F);
+               } else {
+                  _level.playLocalSound(x, y, z, (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:um_entity.great_jagras.attack")), SoundSource.NEUTRAL, 1.0F, 1.0F, false);
+               }
+            }
+
+         });
+         UmBoot.queueServerWork(18, () -> {
+            if (world instanceof Level _level) {
+               if (!_level.isClientSide()) {
+                  _level.playSound((Player)null, BlockPos.containing(x, y, z), (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:um_effect.ground_hit.1")), SoundSource.HOSTILE, 1.0F, 1.0F);
+               } else {
+                  _level.playLocalSound(x, y, z, (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:um_effect.ground_hit.1")), SoundSource.HOSTILE, 1.0F, 1.0F, false);
+               }
+            }
+
+            if (world instanceof ServerLevel _level) {
+               _level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(3.5D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getX(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(3.5D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getY(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(3.5D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getZ(), 80, 0.45D, 0.25D, 0.45D, 0.1D);
+            }
+
+            if (world instanceof ServerLevel _level) {
+               _level.sendParticles((SimpleParticleType)UmParticles.SPIKE_HIT.get(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(3.5D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getX(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(3.5D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getY(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(3.5D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getZ(), 48, 0.45D, 0.25D, 0.45D, 0.1D);
+            }
+
+            Vec3 _center = new Vec3((double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(3.5D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getX(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(3.5D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getY(), (double)entity.level().clip(new ClipContext(entity.getEyePosition(1.0F), entity.getEyePosition(1.0F).add(entity.getViewVector(1.0F).scale(3.5D)), Block.OUTLINE, Fluid.NONE, entity)).getBlockPos().getZ());
+
+            for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(3.0D), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
+               if (entityiterator != entity) {
+                  if (entityiterator instanceof LivingEntity) {
+                     LivingEntity _livEnt17 = (LivingEntity)entityiterator;
+                     if (_livEnt17.isBlocking()) {
+                        if (entityiterator instanceof LivingEntity) {
+                           LivingEntity _livEnt27 = (LivingEntity)entityiterator;
+                           if (_livEnt27.isBlocking() && world instanceof Level) {
+                              Level _level = (Level)world;
+                              if (!_level.isClientSide()) {
+                                 _level.playSound((Player)null, BlockPos.containing(x, y, z), (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.shield.block")), SoundSource.NEUTRAL, 1.0F, 1.0F);
+                              } else {
+                                 _level.playLocalSound(x, y, z, (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.shield.block")), SoundSource.NEUTRAL, 1.0F, 1.0F, false);
+                              }
+                           }
+                        }
+                        continue;
+                     }
+                  }
+
+                  entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC), entity), 8.0F);
+                  entityiterator.setDeltaMovement(new Vec3(entityiterator.getDeltaMovement().x() - entityiterator.getLookAngle().x * 0.35D, entityiterator.getDeltaMovement().y() + 0.0D - entityiterator.getLookAngle().y * 0.0D, entityiterator.getDeltaMovement().z() - entityiterator.getLookAngle().z * 0.35D));
+               }
+            }
+
+         });
+      }
+   }
+}
