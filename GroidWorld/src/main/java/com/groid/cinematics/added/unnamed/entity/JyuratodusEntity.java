@@ -107,7 +107,8 @@ public class JyuratodusEntity extends Monster implements GeoEntity {
 
    protected void registerGoals() {
       super.registerGoals();
-      this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2D, false) {
+      this.targetSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(this, net.minecraft.world.entity.player.Player.class, true, false));   // GROID: they only fought back once hit
+      this.goalSelector.addGoal(1, new com.groid.cinematics.added.beast.BeastEngageGoal(this, 1.2D, false) {
          protected double getAttackReachSqr(LivingEntity entity) {
             return 7.5625D;
          }
