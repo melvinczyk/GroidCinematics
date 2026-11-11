@@ -70,7 +70,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
+public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final String SUMMONER_KEY = "QueenSummoner";
    private static final String PLAYER_SUMMONER_KEY = "PlayerSummoner";
    private static final int LOST_SUMMONER_GRACE_TICKS = 200;
@@ -102,6 +102,11 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
    private static final int QUEEN_SUMMON_PEEL_TICKS = 100;
    private static final String SUMMONER_POS_KEY = "QueenSummonerPos";
    private @Nullable BlockPos lastSummonerPos;
+
+   // GROID: its mind (ManticoreBrain, docs/ANTARCHY_OVERHAUL.md) and its clips, on their own controller
+   final ManticoreBrain brain = new ManticoreBrain(this);
+   private static final RawAnimation VOLLEY_ANIM = RawAnimation.begin().thenPlay("volley");
+   private static final RawAnimation POUNCE_ANIM = RawAnimation.begin().thenPlay("pounce");
 
    public ManticoreEntity(EntityType<? extends ManticoreEntity> type, Level level) {
       super(type, level);
@@ -270,8 +275,10 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
          this.tickPlayerSummonTarget();
          this.tickQueenSummonTarget();
          LivingEntity target = this.getTarget();
-         if (target != null && target.isAlive()) {
-            if (this.onGround() && this.takeoffCooldown <= 0 && this.distanceToSqr(target) > 6.0D) {
+         this.brain.tick(target);
+         if (this.brain.busy()) this.brain.tickMove(target);     // GROID: a brain move has the body
+         if (target != null && target.isAlive() && !this.brain.busy()) {
+            if (this.onGround() && this.takeoffCooldown <= 0 && this.distanceToSqr(target) > 6.0D && this.distanceToSqr(target) > 144.0D) {     // GROID: it takes wing only to cover ground
                this.takeoff();
             }
 
@@ -616,8 +623,64 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
       this.glimmerEchoOwner = tag.hasUUID("GlimmerEchoOwner") ? tag.getUUID("GlimmerEchoOwner") : null;
    }
 
+   // ---- GROID: the brain's hands (ManticoreBrain)
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
+   }
+
+   @Override
+   public boolean hurt(DamageSource source, float amount) {
+      float pre = this.getHealth();
+      boolean hurt = super.hurt(source, amount);
+      if (hurt && !this.level().isClientSide) this.brain.hurt(source, Math.max(0.0F, pre - this.getHealth()));
+      return hurt;
+   }
+
+   boolean brainCanBite(@Nullable LivingEntity t) {
+      return t != null && this.distanceToSqr(t) <= (double)(this.getBbWidth() * 2.0F * this.getBbWidth() * 2.0F + t.getBbWidth()) + 2.0D && this.hasLineOfSight(t);
+   }
+
+   void brainBite(@Nullable LivingEntity t) {
+      if (t != null) {
+         this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+         this.doHurtTarget(t);
+      }
+   }
+
+   boolean brainCanSting(@Nullable LivingEntity t) {
+      return this.brainCanBite(t) && this.stingReady();     // in the air too: it is mostly on the wing
+   }
+
+   void brainSting(@Nullable LivingEntity t) {
+      if (t != null) this.performSting(t);
+   }
+
+   void brainClip(String name) {
+      this.triggerAnim("brain_action", name);
+   }
+
+   boolean brainFoe(LivingEntity e) {
+      return e != this && e.isAlive() && this.canAttack(e) && !this.isAlliedTo(e) && !(e instanceof ManticoreEntity);
+   }
+
+   DamageSource brainDamage() {
+      return this.damageSources().mobAttack(this);
+   }
+
+   float brainAttackDamage() {
+      return (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+   }
+
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{(new AnimationController(this, "controller", 3, this::locomotionPredicate)).triggerableAnim("bite", BITE_ANIM).triggerableAnim("fly_bite", FLY_BITE_ANIM).triggerableAnim("sting", STING_ANIM).triggerableAnim("fly_start", FLY_START_ANIM).triggerableAnim("fly_land", FLY_LAND_ANIM)});
+      controllers.add(new AnimationController<>(this, "brain_action", 2, state -> PlayState.STOP).triggerableAnim("volley", VOLLEY_ANIM).triggerableAnim("pounce", POUNCE_ANIM));
    }
 
    private PlayState locomotionPredicate(AnimationState<ManticoreEntity> state) {
@@ -640,17 +703,20 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
          this.manticore = manticore;
       }
 
+      @Override
+      public void tick() {
+         // GROID: after a run of moves it breaks off to the target's blind side (then a pounce or a volley fits)
+         if (this.manticore.brain.mind.intent() == com.groid.cinematics.added.antarchy.brain.Mind.Intent.REPOSITION && this.manticore.getTarget() != null) {
+            net.minecraft.world.phys.Vec3 side = this.manticore.brain.read.blindSide(8.0D);
+            this.manticore.getNavigation().moveTo(side.x, side.y, side.z, 1.5D);
+            return;
+         }
+         super.tick();
+      }
+
       protected void checkAndPerformAttack(LivingEntity enemy, double distance) {
-         if (distance <= this.getAttackReachSqr(enemy) && this.manticore.getSensing().hasLineOfSight(enemy) && this.isTimeToAttack()) {
-            this.resetAttackCooldown();
-            if (this.manticore.onGround() && this.manticore.stingReady() && this.manticore.getRandom().nextFloat() < 0.35F) {
-               this.manticore.performSting(enemy);
-            } else {
-               this.manticore.swing(InteractionHand.MAIN_HAND);
-               this.manticore.doHurtTarget(enemy);
-            }
-         } else {
-            super.checkAndPerformAttack(enemy, distance);
+         if (this.isTimeToAttack() && this.manticore.brain.act(enemy)) {
+            this.resetAttackCooldown();     // GROID: the brain picks (bite, sting, quills, pounce)
          }
       }
    }

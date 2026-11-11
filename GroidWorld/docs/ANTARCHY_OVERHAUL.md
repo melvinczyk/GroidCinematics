@@ -262,3 +262,34 @@ invisible and comes round the flank into a Strike), the gaze readable (`basilisk
 the victim crusts to stone for 12 s, restored after, mobGriefing only). Gaze cooldown 600 -> 240, the first one 4 s into a fight. Watched: strike,
 coil, shed, free fight (bite/strike/coil picked). Not yet watched: the glare (the dev shots stood the player just outside the 12-block gaze range;
 moved to 10).
+
+### The rest: built (2026-11-11)
+
+Every one now has a brain beside its entity (`<Mob>Brain`: TargetRead + Mind, its own clips on a `brain_action` controller, `/groid antarchy move`
+and `-Pautoshot=ant<mob>`). The Basilisk's gaze was finished first: the hiss starts when a player meets its eyes and it turns to stare back (it had
+needed both facing at once, so it almost never fired); the glare cone and the stone crust were watched.
+
+- **Emperor Scorpion** (`EmperorScorpionBrain`, watched): snap, sting, venom (from range when shot at, fleeing or climbing; leaves
+  `scorpion_venom_pool`, poison and slow, 6 s), Claw pin (`pin`: the claw shuts, the tail stings the held target twice; 4 % of its health frees it),
+  Tail sweep (`tail_sweep_l/_r`, low: jump it), Burrow (`burrow`/`emerge`, invisible and untouchable under a travelling `scorpion_burrow_collar`,
+  up under where the target is going), harden riposte (hit its shell and a claw snaps back).
+- **Hercules Beetle** (`HerculesBeetleBrain`, not yet watched): bite, charge, Horn lift (`horn_lift`: scoop, lift, flick it back over itself),
+  Wingcase gale (`gale` + `hercules_gale`: a cone of wind, 18 blocks, that shoves and turns arrows back), Drop (rises over the target and drops
+  its body; `hercules_fracture` star of slabs, then it is open 1.5 s). Tamed beetles keep no brain.
+- **Stratoshark** (`StratosharkBrain`, watched with a pack of four): roles by age: the bait holds in front and throws its halo
+  (`stratoshark_halo`, out and back, cuts both ways; `halo_throw`/`halo_catch` hide the halo on its head meanwhile), flankers dive from the blind
+  side; Snap, Breach (`breach`, from 5+ above, a barrel-roll dive), Feeding spiral (three or more: a tightening helix and one bite together; hit
+  one out of it), blood frenzy (cooldowns double speed). The sharknado now has a body: `stratoshark_funnel` stands under the orbit and lifts
+  what it catches.
+- **Mantis** (`MantisBrain`, watched): it holds still while watched and darts in while not; strike, Feint (`feint`, the strike follows),
+  Catch (`catch`: arms out 8 blocks, the target hauled in), Display (`display` + `mantis_bloom`: an orchid of eyespotted petals; looking at it
+  dazes).
+- **Manticore** (`ManticoreBrain`): bite, sting, Quill volley (`volley` + `manticore_quill`, two fans of five, they stick in blocks), Pounce
+  (`pounce`). It takes wing only to cover ground (past 12 blocks).
+- **Springbug** (`SpringbugBrain`): its swing, pounce and ceiling drop stay; Ricochet (two hops to alternate sides, the pounce from the third),
+  Stomp (`stomp`, jump it), Haul (`haul`: from the ceiling it lifts the target up and drops it; 8 % of its health makes it let go).
+- **Spit Bug** (`SpitBugBrain`): spit (a modelled `spit_glob` in flight and a `spit_puddle` where it lies; the flat dragon-fireball sprite is
+  gone, for the Emperor's venom too), Lob (behind cover, high over it at where it last saw the target), Spray (three small gobs and a hop back),
+  keeps seven to eleven blocks off.
+
+Dev shots in game (2026-11-11), free fight picks in 40 s: Emperor Scorpion 12 (all six but the sweep), Stratoshark pack 21 (all five), Mantis 7.

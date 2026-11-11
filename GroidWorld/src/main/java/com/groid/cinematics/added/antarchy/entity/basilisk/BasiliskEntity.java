@@ -257,6 +257,8 @@ public class BasiliskEntity extends Monster implements GeoEntity, com.groid.cine
                this.hissChargeTimer = 0;
                this.brain.gazeStopped();
             } else {
+               Vec3 toPlayer = target.position().subtract(this.position());
+               this.lockBodyYaw(Mth.approachDegrees(this.getYRot(), (float)(Mth.atan2(toPlayer.z, toPlayer.x) * (180D / Math.PI)) - 90.0F, 18.0F));     // GROID: it turns to stare
                this.brain.gazeCharging(target, this.hissChargeTimer);
                this.stopActiveMovement();
                this.getLookControl().setLookAt(target, 30.0F, 30.0F);
@@ -345,7 +347,9 @@ public class BasiliskEntity extends Monster implements GeoEntity, com.groid.cine
       } else if (player.distanceToSqr(this) > AntarchySettings.basiliskGazeRange() * AntarchySettings.basiliskGazeRange()) {
          return false;
       } else {
-         return this.isPlayerGazingAtMe(player) && this.isFacingPlayerForGaze(player) && this.hasLineOfSight(player);
+         // GROID: meeting its eyes is enough to start the hiss; it turns to stare back while it charges (the first half second forgiven)
+         boolean turning = this.hissChargeTimer <= 0 || this.hissChargeTimer > AntarchySettings.basiliskHissChargeTicks() - 10;
+         return this.isPlayerGazingAtMe(player) && (turning || this.isFacingPlayerForGaze(player)) && this.hasLineOfSight(player);
       }
    }
 

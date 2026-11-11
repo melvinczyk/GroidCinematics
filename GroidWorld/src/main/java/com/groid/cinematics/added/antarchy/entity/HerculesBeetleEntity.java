@@ -96,7 +96,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, FlyingAnimal, GlimmerEcho {
+public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, FlyingAnimal, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(HerculesBeetleEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> SADDLED = SynchedEntityData.defineId(HerculesBeetleEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(HerculesBeetleEntity.class, EntityDataSerializers.BOOLEAN);
@@ -118,6 +118,11 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    private static final int ANIM_CLOSE_WINGS = 12;
    private static final int ANIM_DEATH = 13;
    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
+   // GROID: the brain's clips (HerculesBeetleBrain, docs/ANTARCHY_OVERHAUL.md), on their own controller
+   private static final RawAnimation HORN_LIFT_ANIM = RawAnimation.begin().thenPlay("horn_lift");
+   private static final RawAnimation GALE_ANIM = RawAnimation.begin().thenPlay("gale");
+   private static final RawAnimation DROP_ANIM = RawAnimation.begin().thenPlay("drop");
+   final HerculesBeetleBrain brain = new HerculesBeetleBrain(this);
    private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("walk");
    private static final RawAnimation FLY_ANIM = RawAnimation.begin().thenLoop("fly");
    private static final RawAnimation CRY_ANIM = RawAnimation.begin().thenPlay("cry");
@@ -279,9 +284,77 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
       this.entityData.define(GLIMMER_ECHO, false);
    }
 
+   // ---- GROID: the brain's hands (HerculesBeetleBrain)
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
+   }
+
+   private boolean brainFree() {
+      return !this.isInBusyAnimation() && this.chargeTicksRemaining <= 0 && !this.isKnockedDown();
+   }
+
+   boolean brainCanBite(@Nullable LivingEntity t) {
+      if (t == null || !this.brainFree() || this.attackCooldown > 0) return false;
+      double range = this.isFlying() ? 5.5D : 4.5D;
+      return this.distanceToSqr(t) <= range * range;
+   }
+
+   void brainBite(@Nullable LivingEntity t) {
+      this.startRegularAttack(this.isFlying(), t);
+   }
+
+   boolean brainCanCharge(@Nullable LivingEntity t) {
+      if (t == null || !this.brainFree() || this.chargeCooldown > 0) return false;
+      double d = this.distanceToSqr(t);
+      return d >= 144.0D && d <= 1296.0D && this.hasLineOfSight(t);
+   }
+
+   void brainCharge(@Nullable LivingEntity t) {
+      if (t != null) this.startCharge(t.position().subtract(this.position()), 200, false);
+   }
+
+   void brainClip(String name) {
+      this.triggerAnim("brain_action", name);
+   }
+
+   void brainStop() {
+      this.getNavigation().stop();
+      this.setDeltaMovement(this.getDeltaMovement().multiply(0.3D, 1.0D, 0.3D));
+   }
+
+   void brainYaw(float yaw) {
+      this.setYRot(yaw);
+      this.yBodyRot = yaw;
+      this.yHeadRot = yaw;
+   }
+
+   void brainSetFlying(boolean flying) {
+      this.setFlying(flying);
+   }
+
+   boolean brainFoe(LivingEntity e) {
+      return e != this && this.canHarm(e);
+   }
+
+   DamageSource brainDamage() {
+      return AntarchyDamageSources.herculesBeetleObliteration((ServerLevel)this.level(), this);
+   }
+
+   float brainAttackDamage() {
+      return (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+   }
+
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{(new AnimationController(this, "main_controller", 0, this::mainAnimController)).triggerableAnim("cry", CRY_ANIM).triggerableAnim("attack", ATTACK_ANIM).triggerableAnim("charge_start", CHARGE_START_ANIM)});
       controllers.add(new AnimationController[]{new AnimationController(this, "flying_charge_controller", 0, this::flyingChargeAnimController)});
+      controllers.add(new AnimationController<>(this, "brain_action", 2, state -> PlayState.STOP).triggerableAnim("horn_lift", HORN_LIFT_ANIM).triggerableAnim("gale", GALE_ANIM).triggerableAnim("drop", DROP_ANIM));
    }
 
    private PlayState mainAnimController(AnimationState<HerculesBeetleEntity> state) {
@@ -426,7 +499,11 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
                this.playSound((SoundEvent)AntarchySoundEvents.MANTIS_FLY_LOOP.get(), 0.5F, 0.85F + this.random.nextFloat() * 0.1F);
             }
 
-            if (this.isKnockedDown()) {
+            if (!this.isTame()) this.brain.tick(this.getTarget());
+            if (this.brain.busy() && !this.isKnockedDown() && !this.isLeashed()) {
+               this.brain.tickMove(this.getTarget());     // GROID: a brain move has the body
+            } else if (this.isKnockedDown()) {
+               if (this.brain.busy()) this.brain.cancel();
                this.tickKnockedDown();
             } else if (this.isLeashed()) {
                if (this.chargeTicksRemaining > 0 || this.isChargeAnimationActive()) {
@@ -453,7 +530,7 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
             }
 
             boolean airborneCharge = this.chargeTicksRemaining > 0 && !this.groundedMountedCharge;
-            this.setNoGravity(this.isFlying() || airborneCharge);
+            this.setNoGravity(this.isFlying() || airborneCharge || this.brain.holdsAir());
             if (this.isFlying() || airborneCharge) {
                this.fallDistance = 0.0F;
             }
@@ -858,6 +935,10 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
       } else {
          if (source.is(DamageTypeTags.IS_PROJECTILE)) {
             amount *= 0.5F;
+         }
+         if (!this.level().isClientSide) {
+            if (this.brain.exposed()) amount *= 1.5F;     // GROID: landed heavy, or the horns shut on air
+            this.brain.hurt(source, amount);
          }
 
          if (!this.level().isClientSide && !this.isTame() && !this.isKnockedDown() && !this.isDeadOrDying()) {
@@ -1738,15 +1819,9 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
                      HerculesBeetleEntity.this.requestFlightStart();
                   }
 
-                  if (HerculesBeetleEntity.this.chargeCooldown <= 0 && distanceSqr >= 144.0D && distanceSqr <= 1296.0D && HerculesBeetleEntity.this.random.nextFloat() < HerculesBeetleEntity.this.chargeRollChance()) {
-                     HerculesBeetleEntity.this.startCharge(target.position().subtract(HerculesBeetleEntity.this.position()), 200, false);
-                  } else {
-                     double attackRange = HerculesBeetleEntity.this.isFlying() ? 5.5D : 4.5D;
-                     if (HerculesBeetleEntity.this.attackCooldown <= 0 && distanceSqr <= attackRange * attackRange) {
-                        HerculesBeetleEntity.this.startRegularAttack(HerculesBeetleEntity.this.isFlying(), target);
-                     } else {
-                        this.repathToTarget(target);
-                     }
+                  // GROID: the brain picks (bite, charge, horn lift, gale, drop); otherwise it closes in
+                  if (HerculesBeetleEntity.this.brain.busy() || !HerculesBeetleEntity.this.brain.act(target)) {
+                     if (!HerculesBeetleEntity.this.brain.busy()) this.repathToTarget(target);
                   }
                } else {
                   this.nextRepathTick = 0L;

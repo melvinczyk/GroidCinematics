@@ -40,6 +40,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -49,7 +50,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class SpitBugEntity extends Monster implements GeoEntity {
+public class SpitBugEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final EntityDataAccessor<Integer> SPIT_ANIM_TICKS = SynchedEntityData.defineId(SpitBugEntity.class, EntityDataSerializers.INT);
    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
    private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("walk");
@@ -68,6 +69,11 @@ public class SpitBugEntity extends Monster implements GeoEntity {
    private int spitReleaseTicks;
    private int nextChaseRepathTick;
    private Vec3 lastChaseTargetPos;
+
+   // GROID: its mind (SpitBugBrain, docs/ANTARCHY_OVERHAUL.md); what the next release throws (a lob's point, a spray's count)
+   final SpitBugBrain brain = new SpitBugBrain(this);
+   private @Nullable Vec3 lobAt;
+   private int spitCount = 1;
 
    public SpitBugEntity(EntityType<? extends SpitBugEntity> entityType, Level level) {
       super(entityType, level);
@@ -101,6 +107,37 @@ public class SpitBugEntity extends Monster implements GeoEntity {
       this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
    }
 
+   // ---- GROID: the brain's hands (SpitBugBrain)
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
+   }
+
+   @Override
+   public boolean hurt(DamageSource source, float amount) {
+      float pre = this.getHealth();
+      boolean hurt = super.hurt(source, amount);
+      if (hurt && !this.level().isClientSide) this.brain.hurt(source, Math.max(0.0F, pre - this.getHealth()));
+      return hurt;
+   }
+
+   boolean brainCanSpit(@Nullable LivingEntity t, boolean blind) {
+      return t != null && this.spitCooldownTicks <= 0 && this.spitAnimationTicks <= 0 && this.distanceToSqr(t) <= 324.0D && (blind || this.getSensing().hasLineOfSight(t));
+   }
+
+   /** A spit: at {@code lob} (over cover) when given, else {@code count} gobs at the target. */
+   void brainSpit(@Nullable Vec3 lob, int count) {
+      this.lobAt = lob;
+      this.spitCount = count;
+      this.startSpitAttack();
+   }
+
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{(new AnimationController(this, "main_controller", 2, this::mainAnimController)).triggerableAnim("spit", SPIT_ANIM)});
    }
@@ -113,6 +150,7 @@ public class SpitBugEntity extends Monster implements GeoEntity {
       super.tick();
       CavarynBurrowingMobBehavior.moveOutOfBlocks(this);
       if (!this.level().isClientSide) {
+         this.brain.tick(this.getTarget());
          if (this.spitCooldownTicks > 0) {
             --this.spitCooldownTicks;
          }
@@ -203,10 +241,33 @@ public class SpitBugEntity extends Monster implements GeoEntity {
                SpitBugProjectileEntity projectile = new SpitBugProjectileEntity(projectileType, this, serverLevel);
                Vec3 origin = this.position().add(this.toWorld(0.0D, (double)this.getBbHeight() * 0.55D, 0.0D)).add(this.getViewVector(0.0F).scale(1.35D));
                Vec3 aimPoint = target.getEyePosition().add(target.getDeltaMovement().scale(0.45D));
-               Vec3 direction = aimPoint.subtract(origin).normalize();
-               projectile.setPos(origin.x, origin.y, origin.z);
-               projectile.shoot(direction.x, direction.y, direction.z, 1.05F, 0.0F);
-               serverLevel.addFreshEntity(projectile);
+               if (this.lobAt != null) {
+                  // GROID: a lob: high over the cover, to where it was last seen
+                  Vec3 to = this.lobAt.subtract(origin);
+                  double h = to.horizontalDistance();
+                  Vec3 v = new Vec3(to.x / Math.max(1.0E-3D, h), 0.0D, to.z / Math.max(1.0E-3D, h)).scale(Math.min(1.1D, 0.18D + h * 0.045D)).add(0.0D, 0.95D, 0.0D);
+                  projectile.setPos(origin.x, origin.y, origin.z);
+                  projectile.setDeltaMovement(v);
+                  serverLevel.addFreshEntity(projectile);
+                  this.lobAt = null;
+               } else {
+                  Vec3 direction = aimPoint.subtract(origin).normalize();
+                  for (int i = 0; i < this.spitCount; i++) {
+                     SpitBugProjectileEntity p = i == 0 ? projectile : new SpitBugProjectileEntity(projectileType, this, serverLevel);
+                     Vec3 d = direction.yRot((float)Math.toRadians(this.spitCount == 1 ? 0 : (i - 1) * 18));
+                     if (this.spitCount > 1) p.setPuddleScale(0.6F);
+                     p.setPos(origin.x, origin.y, origin.z);
+                     p.shoot(d.x, d.y, d.z, 1.05F, 0.0F);
+                     serverLevel.addFreshEntity(p);
+                  }
+                  if (this.spitCount > 1) {
+                     // GROID: a spray: and a hop back
+                     Vec3 back = this.position().subtract(target.position()).multiply(1.0D, 0.0D, 1.0D).normalize().scale(0.7D);
+                     this.setDeltaMovement(back.x, 0.45D, back.z);
+                     this.hasImpulse = true;
+                  }
+                  this.spitCount = 1;
+               }
                this.playSound((SoundEvent)AntarchySoundEvents.SPIT_BUG_SPIT.get(), 1.0F, 0.85F + this.random.nextFloat() * 0.15F);
             }
          }
@@ -241,9 +302,11 @@ public class SpitBugEntity extends Monster implements GeoEntity {
             SpitBugEntity.this.getLookControl().setLookAt(target, 30.0F, 30.0F);
             if (SpitBugEntity.this.spitAnimationTicks > 0) {
                SpitBugEntity.this.getNavigation().stop();
-            } else if (SpitBugEntity.this.canSpitAt(target)) {
-               SpitBugEntity.this.getNavigation().stop();
-               SpitBugEntity.this.startSpitAttack();
+            } else if (SpitBugEntity.this.brain.act(target)) {
+               SpitBugEntity.this.getNavigation().stop();     // GROID: the brain picked (spit, lob, spray)
+            } else if (SpitBugEntity.this.brain.keepAway(target) != null) {
+               Vec3 away = SpitBugEntity.this.brain.keepAway(target);     // GROID: it keeps its distance
+               SpitBugEntity.this.getNavigation().moveTo(away.x, away.y, away.z, 1.15D);
             } else {
                if (!(SpitBugEntity.this.distanceToSqr(target) > 36.0D) && SpitBugEntity.this.getSensing().hasLineOfSight(target)) {
                   SpitBugEntity.this.getNavigation().stop();

@@ -662,6 +662,350 @@ def basilisk_glare():
 BASILISK = [basilisk_shed, basilisk_glare]
 
 
+# ------------------------------------------------------------------------------------------------ the Emperor Scorpion
+
+def scorpion_venom_pool():
+    """`scorpion_venom_pool`: where its venom lands: an uneven puddle of thick yellow-green venom (overlapping flat lobes, a darker rim, a sheen),
+    bubbles that swell and pop on it. `spread` splashes it out (0.35 s, held); `seethe` loops the bubbles; `dry` shrinks it away."""
+    t = Pack(256, 256)
+    rnd = random.Random(31)
+    VEN = [(150, 190, 40), (170, 210, 50), (128, 168, 30)]
+    bones = [bone('root', [])]
+    lobes = []
+    for i in range(7):
+        a = 2 * math.pi * i / 7 + rnd.uniform(-0.3, 0.3)
+        r = 0 if i == 0 else rnd.uniform(10, 16)
+        w, d_ = rnd.randint(14, 22), rnd.randint(14, 22)
+        cx, cz = math.sin(a) * r, math.cos(a) * r
+        lobes.append(t.put([cx - w / 2, 0, cz - d_ / 2], [w, 0.5, d_], mottle(VEN, i + 3, edge=0.6),
+                           glow=lambda f, x, y, w_, h_: (120, 160, 20, 90) if f == 'up' and (x + y) % 5 == 0 else None))
+    bones.append({'name': 'puddle', 'parent': 'root', 'pivot': [0, 0, 0], 'cubes': lobes})
+    spread = {'puddle': {'scale': smooth([(0, [0.1, 1, 0.1]), (0.2, [1.15, 1, 1.15]), (0.35, [1, 1, 1])])}}
+    seethe, dry = {}, {'puddle': {'scale': smooth([(0, [1, 1, 1]), (1.0, [0.05, 1, 0.05])])}}
+    for k in range(6):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rnd.uniform(2, 15)
+        x, z = math.sin(a) * r, math.cos(a) * r
+        sz = rnd.choice([2, 3, 3, 4])
+        name = 'b%d' % k
+        bones.append({'name': name, 'parent': 'root', 'pivot': [x, 0.5, z],
+                      'cubes': [t.put([x - sz / 2, 0.5, z - sz / 2], [sz, sz * 0.8, sz], mottle([(190, 230, 70), (210, 240, 90)], k + 9, edge=0.9))]})
+        ph = k * 0.23
+        seethe[name] = {'scale': sampled(lambda u, ph=ph: [max(0.0, math.sin((u + ph) * math.pi / 0.7)) * 1.1] * 3, 1.4, 0.07),
+                        'position': sampled(lambda u, ph=ph: [0, 0.6 * max(0.0, math.sin((u + ph) * math.pi / 0.7)), 0], 1.4, 0.07)}
+        spread[name] = {'scale': smooth([(0, [0, 0, 0]), (0.35, [0, 0, 0])])}
+        dry[name] = {'scale': smooth([(0, [1, 1, 1]), (0.3, [0, 0, 0])])}
+    write('scorpion_venom_pool', geo('scorpion_venom_pool', 256, 256, bones), t,
+          {'spread': clip(0.35, spread, hold=True), 'seethe': clip(1.4, seethe, loop=True), 'dry': clip(1.0, dry, hold=True)})
+
+
+def scorpion_burrow_collar():
+    """`scorpion_burrow_collar`: the ground over it as it goes under: a ridge of broken earth and sand (a central heave and twelve clods round it)
+    that `trail`s (a rolling heave, looped, while it travels unseen), then `burst`s when it comes up (the clods thrown out and up) and `settle`s."""
+    t = Pack(256, 128)
+    rnd = random.Random(44)
+    EARTH = [(122, 92, 60), (104, 78, 50), (140, 108, 72)]
+    SAND = [(206, 186, 130), (190, 170, 116), (220, 200, 146)]
+    bones = [bone('root', [])]
+    heave = [t.put([-10, 0, -10], [20, 5, 20], mottle(EARTH, 2, edge=0.7)), t.put([-6, 4, -7], [12, 4, 14], mottle(SAND, 4, edge=0.75))]
+    bones.append({'name': 'heave', 'parent': 'root', 'pivot': [0, 0, 0], 'cubes': heave})
+    trail = {'heave': {'scale': sampled(lambda u: [1 + 0.12 * math.sin(u * 2 * math.pi / 0.6), 0.8 + 0.4 * abs(math.sin(u * 2 * math.pi / 0.6)), 1 + 0.12 * math.cos(u * 2 * math.pi / 0.6)], 1.2, 0.1)}}
+    burst = {'heave': {'scale': smooth([(0, [1, 1, 1]), (0.12, [1.25, 1.3, 1.25]), (0.6, [1.3, 0.4, 1.3])])}}
+    settle = {'heave': {'scale': smooth([(0, [1.3, 0.4, 1.3]), (0.8, [1.1, 0.05, 1.1])])}}
+    for i in range(12):
+        a = 2 * math.pi * i / 12 + rnd.uniform(-0.2, 0.2)
+        r = rnd.uniform(9, 14)
+        sz = rnd.randint(3, 6)
+        x, z = math.sin(a) * r, math.cos(a) * r
+        name = 'c%d' % i
+        bones.append({'name': name, 'parent': 'root', 'pivot': [x, 0, z],
+                      'cubes': [t.put([x - sz / 2, 0, z - sz / 2], [sz, sz, sz], mottle(SAND if i % 3 == 0 else EARTH, i + 11, edge=0.7),
+                                      rot=[rnd.uniform(-20, 20), rnd.uniform(0, 90), rnd.uniform(-20, 20)], pivot=[x, sz / 2, z])]})
+        out = rnd.uniform(10, 18)
+        up = rnd.uniform(14, 26)
+        dx, dz = math.sin(a) * out, math.cos(a) * out
+        ph = i * 0.1
+        trail[name] = {'position': sampled(lambda u, ph=ph: [0, 1.5 * max(0.0, math.sin((u + ph) * 2 * math.pi / 0.6)), 0], 1.2, 0.1)}
+        burst[name] = {'position': sampled(lambda u, dx=dx, dz=dz, up=up: [dx * min(1, u / 0.6), up * 4 * (u / 0.6) * (1 - u / 0.6) if u < 0.6 else 0, dz * min(1, u / 0.6)], 0.6, 0.05),
+                       'rotation': linear([(0, [0, 0, 0]), (0.6, [rnd.uniform(-200, 200), rnd.uniform(-90, 90), rnd.uniform(-200, 200)])])}
+        settle[name] = {'position': smooth([(0, [dx, 0, dz]), (0.8, [dx, -6, dz])])}
+    write('scorpion_burrow_collar', geo('scorpion_burrow_collar', 256, 128, bones), t,
+          {'trail': clip(1.2, trail, loop=True), 'burst': clip(0.6, burst, hold=True), 'settle': clip(0.8, settle, hold=True)})
+
+
+SCORPION = [scorpion_venom_pool, scorpion_burrow_collar]
+
+
+# ------------------------------------------------------------------------------------------------ the Hercules Beetle
+
+def hercules_fracture():
+    """`hercules_fracture`: the ground where it drops: the surface split in a star of ten long slabs, each heaved up along the crack (the
+    inner end sunk, the outer end lifted), raw earth showing between. `burst` throws them up outward in a wave (0.5 s, held); `sink` lets them fall
+    back flat into the ground."""
+    t = Pack(256, 256)
+    rnd = random.Random(57)
+    TURF = [(84, 112, 54), (72, 98, 46), (96, 124, 60)]
+    ROCK = [(112, 104, 94), (96, 88, 80), (126, 116, 104)]
+    EARTH = [(92, 66, 44), (80, 58, 38)]
+    bones = [bone('root', []), bone('pit', [t.put([-9, -1.5, -9], [18, 1, 18], mottle(EARTH, 3, edge=0.6))], 'root')]
+    burst, sink = {}, {}
+    for i in range(10):
+        a = 2 * math.pi * i / 10 + rnd.uniform(-0.12, 0.12)
+        L, w, h = rnd.randint(22, 34), rnd.randint(6, 9), rnd.randint(3, 5)
+
+        def slab(f, x, y, fw, fh, i=i):
+            if f == 'up':
+                c = TURF[(x * 3 + y + i) % len(TURF)]
+                return shade(c, FACE_LIGHT[f] * (0.8 if x in (0, fw - 1) else 1))
+            return shade(ROCK[(x + y * 2 + i) % len(ROCK)], FACE_LIGHT[f] * (0.7 if y == fh - 1 else 1))
+        r0 = 6
+        cx, cz = math.sin(a) * r0, math.cos(a) * r0
+        cube = t.put([-w / 2, -h, 0], [w, h, L], slab)
+        name = 's%d' % i
+        bones.append({'name': name, 'parent': 'root', 'pivot': [cx, 0, cz], 'rotation': [0, math.degrees(a), 0],
+                      'cubes': [dict(cube, origin=[cx - w / 2, -h, cz])]})
+        tilt = -rnd.uniform(24, 38)          # the outer end lifted
+        d = 0.025 * i
+        burst[name] = {'rotation': smooth([(0, [0, 0, 0]), (0.12 + d, [tilt * 1.3, 0, rnd.uniform(-6, 6)]), (0.3 + d, [tilt, 0, 0]), (0.5, [tilt, 0, 0])]),
+                       'position': smooth([(0, [0, -5, 0]), (0.1 + d, [0, 2.5, 0]), (0.5, [0, 0.5, 0])])}
+        sink[name] = {'rotation': smooth([(0, [tilt, 0, 0]), (0.8, [0, 0, 0])]), 'position': smooth([(0, [0, 0.5, 0]), (0.8, [0, -6, 0])])}
+    sink['pit'] = {'scale': smooth([(0, [1, 1, 1]), (0.8, [0.1, 1, 0.1])])}
+    write('hercules_fracture', geo('hercules_fracture', 256, 256, bones), t, {'burst': clip(0.5, burst, hold=True), 'sink': clip(0.8, sink, hold=True)})
+
+
+def hercules_gale():
+    """`hercules_gale`: the wind off its wings, made solid: a widening wedge of long pale streaks (curved, overlapping) racing out along +z, with
+    torn leaves and grit carried in it. `blow` loops the streaks forward (each one slides out and fades back in at the root) and tumbles the debris."""
+    t = Pack(512, 256)
+    rnd = random.Random(61)
+    bones = [bone('root', [])]
+    blow = {}
+    pale = lambda f, x, y, w_, h_: (232, 240, 236, 255)
+    for i in range(14):
+        ang = rnd.uniform(-0.45, 0.45)
+        y = rnd.uniform(2, 26)
+        L = rnd.uniform(26, 44)
+        name = 'w%d' % i
+        x0 = math.sin(ang) * 6
+        cube = t.put([x0 - 0.9, y, 4], [1.8, 0.6, L], pale, glow=lambda f, x, yy, w_, h_: (200, 220, 215, 110))
+        bones.append({'name': name, 'parent': 'root', 'pivot': [x0, y, 4], 'rotation': [rnd.uniform(-6, 6), math.degrees(ang), 0], 'cubes': [cube]})
+        ph = rnd.uniform(0, 0.4)
+        blow[name] = {'position': sampled(lambda u, ph=ph: [0, 0, ((u + ph) % 0.4) / 0.4 * 40], 0.8, 0.05, spline=False),
+                      'scale': sampled(lambda u, ph=ph: [1, 1, 0.65 + 0.5 * math.sin(math.pi * ((u + ph) % 0.4) / 0.4)], 0.8, 0.05, spline=False)}
+    LEAF = [(70, 120, 40), (96, 140, 52), (140, 120, 50)]
+    for i in range(10):
+        name = 'd%d' % i
+        sz = rnd.choice([1.5, 2, 2.5])
+        x, y = rnd.uniform(-10, 10), rnd.uniform(3, 22)
+        col = LEAF[i % 3] if i < 7 else (110, 98, 84)
+        bones.append({'name': name, 'parent': 'root', 'pivot': [x, y, 6],
+                      'cubes': [t.put([x - sz / 2, y - sz / 2, 6 - sz / 2], [sz, 0.5 if i < 7 else sz, sz], lambda f, xx, yy, w_, h_, c=col: shade(c, FACE_LIGHT[f]))]})
+        ph = rnd.uniform(0, 0.6)
+        spread = rnd.uniform(-0.6, 0.6)
+        blow[name] = {'position': sampled(lambda u, ph=ph, sp=spread: [sp * 30 * ((u + ph) % 0.6) / 0.6, 4 * math.sin(u * 9 + ph * 5), 50 * ((u + ph) % 0.6) / 0.6], 1.2, 0.05, spline=False),
+                      'rotation': linear([(0, [0, 0, 0]), (1.2, [rnd.choice([-1, 1]) * 720, rnd.uniform(-360, 360), rnd.choice([-1, 1]) * 540])])}
+    write('hercules_gale', geo('hercules_gale', 512, 256, bones), t, {'blow': clip(1.2, blow, loop=True)})
+
+
+HERCULES = [hercules_fracture, hercules_gale]
+
+
+# ------------------------------------------------------------------------------------------------ the Stratoshark
+
+def stratoshark_halo():
+    """`stratoshark_halo`: its halo thrown: the gold ring over its head grown to a blade a block and a half across, an octagon of gilt plates
+    with a cutting edge of pale light outside and eight short teeth. `spin` turns it flat and fast (it flies as a disc)."""
+    t = Pack(128, 128)
+    GOLD = [(236, 190, 60), (220, 170, 44), (250, 210, 90)]
+    edge_glow = lambda f, x, y, w_, h_: (255, 244, 190, 200)
+    cubes = []
+    r = 9
+    for k in range(8):
+        a = 2 * math.pi * k / 8
+        w = 2 * r * math.tan(math.pi / 8) + 0.8
+        cx, cz = math.sin(a) * r, math.cos(a) * r
+        cubes.append(t.put([cx - w / 2, -0.75, cz - 1.25], [w, 1.5, 2.5], mottle(GOLD, k + 2, edge=0.75), rot=[0, math.degrees(a), 0], pivot=[cx, 0, cz]))
+        ex, ez = math.sin(a) * (r + 1.8), math.cos(a) * (r + 1.8)
+        cubes.append(t.put([ex - w / 2, -0.25, ez - 0.35], [w, 0.5, 0.7], lambda f, x, y, w_, h_: (255, 240, 180, 255), glow=edge_glow,
+                           rot=[0, math.degrees(a), 0], pivot=[ex, 0, ez]))
+        ta = a + math.pi / 8
+        tx, tz = math.sin(ta) * (r + 2.6), math.cos(ta) * (r + 2.6)
+        cubes.append(t.put([tx - 0.6, -0.4, tz - 1.5], [1.2, 0.8, 3], mottle(GOLD, k + 20, edge=0.8), rot=[0, math.degrees(ta), 0], pivot=[tx, 0, tz]))
+    bones = [bone('root', []), {'name': 'ring', 'parent': 'root', 'pivot': [0, 0, 0], 'cubes': cubes}]
+    spin = {'ring': {'rotation': linear([(0, [0, 0, 0]), (0.4, [0, -360, 0])])}}
+    write('stratoshark_halo', geo('stratoshark_halo', 128, 128, bones), t, {'spin': clip(0.4, spin, loop=True)})
+
+
+def stratoshark_funnel():
+    """`stratoshark_funnel`: the sharknado's body: a funnel of nine stacked rings of torn grey-blue cloud and spray, narrow at the ground and
+    widening upward to six blocks, each ring turning at its own speed and leaning with the one under it, rain and grit caught in it. `whirl` loops."""
+    t = Pack(512, 512)
+    rnd = random.Random(73)
+    CLOUD = [(176, 186, 196), (150, 162, 176), (196, 204, 212), (126, 140, 156)]
+
+    def streaks(seed):
+        rr = random.Random(seed)
+        bands = [rr.random() for _ in range(64)]
+        def paint(f, x, y, w_, h_):
+            v = bands[y % 64] * 0.7 + 0.3 * bands[(y + x // 6) % 64]          # long horizontal streaks, a little broken along their length
+            c = CLOUD[min(3, int(v * 4))]
+            return shade(c, 0.9 + 0.2 * v)
+        return paint
+    bones = [bone('root', [])]
+    whirl = {}
+    parent = 'root'
+    for i in range(9):
+        y = i * 10
+        r = 4 + i * 4.2
+        segs = 10
+        cubes = []
+        for k in range(segs):
+            if rnd.random() < 0.18:
+                continue                          # torn: gaps in the wall
+            a = 2 * math.pi * k / segs
+            w = 2 * r * math.tan(math.pi / segs) + 1.5
+            cx, cz = math.sin(a) * r, math.cos(a) * r
+            h = rnd.uniform(6, 10)
+            cubes.append(t.put([cx - w / 2, y, cz - 1], [w, h, 2], streaks(i * 11 + k), rot=[rnd.uniform(-8, 8), math.degrees(a), 0], pivot=[cx, y, cz]))
+        name = 'r%d' % i
+        bones.append({'name': name, 'parent': 'root', 'pivot': [0, y, 0], 'cubes': cubes})
+        period = 0.5 + i * 0.12
+        lean = 2 + i * 0.6
+        whirl[name] = {'rotation': linear([(0, [0, 0, 0]), (period, [0, 360 if i % 2 == 0 else 360, 0])]),
+                       'position': sampled(lambda u, i=i, lean=lean: [lean * math.sin(u * 6.28 / 1.5 + i * 0.4), 0, lean * math.cos(u * 6.28 / 1.5 + i * 0.4)], 1.5, 0.1)}
+    # every ring loops at its own speed: one clip as long as all of them line up is too long, so each loops over the clip's own length
+    for name, ch in whirl.items():
+        k = list(ch['rotation'].keys())
+        period = float(k[-1])
+        n = max(1, round(3.0 / period))
+        ch['rotation'] = linear([(0, [0, 0, 0]), (3.0, [0, -360 * n, 0])])
+    for name in list(whirl):
+        whirl[name]['position'] = sampled(lambda u, i=int(name[1:]): [(2 + i * 0.6) * math.sin(u * 6.28 / 1.5 + i * 0.4), 0, (2 + i * 0.6) * math.cos(u * 6.28 / 1.5 + i * 0.4)], 3.0, 0.1)
+    write('stratoshark_funnel', geo('stratoshark_funnel', 512, 512, bones), t, {'whirl': clip(3.0, whirl, loop=True)})
+
+
+STRATOSHARK = [stratoshark_halo, stratoshark_funnel]
+
+
+# ------------------------------------------------------------------------------------------------ the Mantis
+
+def mantis_bloom():
+    """`mantis_bloom`: its threat display: the orchid it is, opened at once: ten broad petals in a fan round it, white flushing to orchid pink
+    at the edges with the mantis's green at the base, each with a dark eyespot ringed in yellow. `open` snaps the petals up and out (0.25 s) and
+    holds them trembling; `fold` drops them. +z is toward what it threatens (the petals face it)."""
+    t = Pack(256, 256)
+    bones = [bone('root', [])]
+    opening, fold = {}, {}
+
+    def petal(f, x, y, w, h):
+        v = y / max(1, h - 1)                         # 0 at the tip, 1 at the base
+        u = abs(x - (w - 1) / 2) / max(1, (w - 1) / 2)
+        if f in ('north', 'south'):
+            cx, cy = (w - 1) / 2, h * 0.38
+            r = math.hypot(x - cx, (y - cy) * 1.1)
+            if r < 2.2:
+                return (30, 20, 34, 255) if r < 1.4 else (250, 220, 60, 255)
+            if r < 3.0:
+                return (60, 36, 70, 255)
+        if v > 0.82:
+            c = (110, 190, 90)
+        else:
+            k = max(u, 1 - v * 1.25)
+            c = (int(250 - 20 * k), int(240 - 110 * k), int(245 - 60 * k))
+        return shade(c, FACE_LIGHT[f])
+    for i in range(10):
+        a = math.radians(-95 + i * 21)              # a fan from one side over the top to the other
+        name = 'p%d' % i
+        w, h = 9, 18 + (i % 3) * 3
+        cube = t.put([-w / 2, 0, 0], [w, h, 1], petal)
+        bones.append({'name': name, 'parent': 'root', 'pivot': [0, 22, 0], 'rotation': [0, 0, math.degrees(a)],
+                      'cubes': [dict(cube, origin=[-w / 2, 22 + 6, 0])]})
+        d = 0.015 * abs(i - 4.5)
+        opening[name] = {'scale': smooth([(0, [0.2, 0.1, 1]), (0.18 + d, [1.15, 1.15, 1]), (0.3 + d, [1, 1, 1])]),
+                         'rotation': sampled(lambda u, i=i: [0, 0, (1.5 * math.sin(u * 40 + i)) if u > 0.3 else 0], 1.2, 0.05)}
+        fold[name] = {'scale': smooth([(0, [1, 1, 1]), (0.3, [0.2, 0.1, 1])])}
+    write('mantis_bloom', geo('mantis_bloom', 256, 256, bones), t, {'open': clip(1.2, opening, hold=True), 'fold': clip(0.3, fold, hold=True)})
+
+
+MANTIS = [mantis_bloom]
+
+
+# ------------------------------------------------------------------------------------------------ the Manticore
+
+def manticore_quill():
+    """`manticore_quill`: one of the spines its tail throws: a long black barb, red at the root like the tail it came from, a pale point and two
+    small barbs near the tip. Points along +z. `wobble` shivers it (stuck in a block); `stuck` holds."""
+    t = Pack(64, 64)
+    shaft = lambda f, x, y, w, h: shade((40, 30, 40) if y < h * 0.7 else (150, 60, 60), FACE_LIGHT[f])
+    tip = lambda f, x, y, w, h: shade((230, 220, 200), FACE_LIGHT[f])
+    cubes = [t.put([-0.5, -0.5, -10], [1, 1, 16], shaft), t.put([-0.35, -0.35, 6], [0.7, 0.7, 3], tip),
+             t.put([-1.5, -0.25, 3], [1, 0.5, 2], shaft, rot=[0, -30, 0], pivot=[0, 0, 4]), t.put([0.5, -0.25, 3], [1, 0.5, 2], shaft, rot=[0, 30, 0], pivot=[0, 0, 4])]
+    bones = [bone('root', []), {'name': 'q', 'parent': 'root', 'pivot': [0, 0, -10], 'cubes': cubes}]
+    write('manticore_quill', geo('manticore_quill', 64, 64, bones), t,
+          {'wobble': clip(0.4, {'q': {'rotation': sampled(lambda u: [6 * math.exp(-u * 8) * math.sin(u * 60), 0, 0], 0.4, 0.02)}}, hold=True),
+           'stuck': clip(0.05, {'q': {'rotation': smooth([(0, [0, 0, 0])])}}, hold=True)})
+
+
+MANTICORE = [manticore_quill]
+
+
+# ------------------------------------------------------------------------------------------------ the Spit Bug
+
+GOO = [(150, 220, 70), (120, 196, 50), (176, 236, 96), (100, 170, 40)]
+
+
+def spit_glob():
+    """`spit_glob`: a gob of its spit in flight: a lumpy green blob (a core and five lobes, a paler sheen on top) with a tail of two drips.
+    `wobble` loops it (it squashes and stretches as it flies)."""
+    t = Pack(128, 64)
+    cubes = [t.put([-2.5, -2.5, -2.5], [5, 5, 5], mottle(GOO, 1, edge=0.85), glow=lambda f, x, y, w, h: (120, 200, 60, 70) if f == 'up' else None)]
+    for i, (x, y, z, sz) in enumerate(((-2.5, 0, 0, 3), (2.5, 0.5, 0, 3), (0, 2.5, 0.5, 3), (0, -2, -1, 3), (0.5, 0, 2.5, 3))):
+        cubes.append(t.put([x - sz / 2, y - sz / 2, z - sz / 2], [sz, sz, sz], mottle(GOO, i + 5, edge=0.9)))
+    drips = [t.put([-0.5, -1, -5.5], [1, 1, 2], mottle(GOO, 11)), t.put([0.5, -0.5, -7.5], [0.8, 0.8, 1.5], mottle(GOO, 12))]
+    bones = [bone('root', []), {'name': 'blob', 'parent': 'root', 'pivot': [0, 0, 0], 'cubes': cubes},
+             {'name': 'drips', 'parent': 'root', 'pivot': [0, 0, -4], 'cubes': drips}]
+    wob = {'blob': {'scale': sampled(lambda u: [1 + 0.15 * math.sin(u * 25), 1 - 0.12 * math.sin(u * 25), 1 + 0.1 * math.cos(u * 25)], 0.5, 0.05)},
+           'drips': {'rotation': sampled(lambda u: [10 * math.sin(u * 20), 0, 0], 0.5, 0.05)}}
+    write('spit_glob', geo('spit_glob', 128, 64, bones), t, {'wobble': clip(0.5, wob, loop=True)})
+
+
+def spit_puddle():
+    """`spit_puddle`: where it lands: a sticky green splat (an uneven puddle of thick goo, raised lumps, strings of slime standing up from it
+    that sag). `splat` throws it out (0.25 s, held); `ooze` sags the strings in a loop; `dry` shrinks it."""
+    t = Pack(256, 128)
+    rnd = random.Random(91)
+    bones = [bone('root', [])]
+    lobes = []
+    for i in range(6):
+        a = 2 * math.pi * i / 6 + rnd.uniform(-0.3, 0.3)
+        r = 0 if i == 0 else rnd.uniform(6, 11)
+        w, d_ = rnd.randint(9, 15), rnd.randint(9, 15)
+        cx, cz = math.sin(a) * r, math.cos(a) * r
+        lobes.append(t.put([cx - w / 2, 0, cz - d_ / 2], [w, 0.6, d_], mottle(GOO, i + 21, edge=0.7)))
+        if i % 2 == 0:
+            lobes.append(t.put([cx - 2, 0.6, cz - 2], [4, 1.5, 4], mottle(GOO, i + 31, edge=0.85)))
+    bones.append({'name': 'goo', 'parent': 'root', 'pivot': [0, 0, 0], 'cubes': lobes})
+    splat = {'goo': {'scale': smooth([(0, [0.2, 2.0, 0.2]), (0.12, [1.25, 0.6, 1.25]), (0.25, [1, 1, 1])])}}
+    ooze, dry = {}, {'goo': {'scale': smooth([(0, [1, 1, 1]), (1.0, [0.1, 0.5, 0.1])])}}
+    for k in range(5):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rnd.uniform(2, 9)
+        x, z = math.sin(a) * r, math.cos(a) * r
+        h = rnd.uniform(4, 8)
+        name = 's%d' % k
+        bones.append({'name': name, 'parent': 'root', 'pivot': [x, 0.6, z], 'cubes': [t.put([x - 0.4, 0.6, z - 0.4], [0.8, h, 0.8], mottle(GOO, k + 41, edge=0.9))]})
+        ph = k * 0.3
+        ooze[name] = {'scale': sampled(lambda u, ph=ph: [1, 0.55 + 0.45 * abs(math.cos((u + ph) * 2.2)), 1], 1.5, 0.1),
+                      'rotation': sampled(lambda u, ph=ph: [8 * math.sin((u + ph) * 3), 0, 8 * math.cos((u + ph) * 2.5)], 1.5, 0.1)}
+        splat[name] = {'scale': smooth([(0, [1, 0, 1]), (0.15, [1, 0, 1]), (0.25, [1, 1, 1])])}
+        dry[name] = {'scale': smooth([(0, [1, 1, 1]), (0.3, [1, 0, 1])])}
+    write('spit_puddle', geo('spit_puddle', 256, 128, bones), t,
+          {'splat': clip(0.25, splat, hold=True), 'ooze': clip(1.5, ooze, loop=True), 'dry': clip(1.0, dry, hold=True)})
+
+
+SPITBUG = [spit_glob, spit_puddle]
+
+
 NIGHTMARE = [nightmare_cocoon]
 
 
@@ -671,7 +1015,7 @@ KRAKEN = [kraken_tentacle, kraken_rupture, kraken_arc, kraken_ink, kraken_ink_gl
 
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
-    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN), ('nightmare', NIGHTMARE), ('basilisk', BASILISK)):
+    for group, fs in (('kraken', KRAKEN), ('king', KING), ('queen', QUEEN), ('nightmare', NIGHTMARE), ('basilisk', BASILISK), ('scorpion', SCORPION), ('hercules', HERCULES), ('stratoshark', STRATOSHARK), ('mantis', MANTIS), ('manticore', MANTICORE), ('spitbug', SPITBUG)):
         for f in fs:
             if which in ('all', group):
                 f()

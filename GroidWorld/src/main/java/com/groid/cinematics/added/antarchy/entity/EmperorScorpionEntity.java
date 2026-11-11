@@ -79,7 +79,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class EmperorScorpionEntity extends Monster implements GeoEntity, GlimmerEcho {
+public class EmperorScorpionEntity extends Monster implements GeoEntity, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(EmperorScorpionEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> HARDEN_PHASE = SynchedEntityData.defineId(EmperorScorpionEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> GLIMMER_ECHO = SynchedEntityData.defineId(EmperorScorpionEntity.class, EntityDataSerializers.BOOLEAN);
@@ -167,6 +167,14 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
    private static final ResourceKey<Level> THORAXIS_KEY = ResourceKey.create(Registries.DIMENSION, AntarchyPort.id("thoraxis"));
    private static final ResourceKey<Biome> DREAM_DUNES = ResourceKey.create(Registries.BIOME, AntarchyPort.id("dream_dunes"));
    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
+   // GROID: the brain's clips (EmperorScorpionBrain, docs/ANTARCHY_OVERHAUL.md), on their own controller
+   private static final RawAnimation PIN_ANIM = RawAnimation.begin().thenPlay("pin");
+   private static final RawAnimation SWEEP_L_ANIM = RawAnimation.begin().thenPlay("tail_sweep_l");
+   private static final RawAnimation SWEEP_R_ANIM = RawAnimation.begin().thenPlay("tail_sweep_r");
+   private static final RawAnimation BURROW_ANIM = RawAnimation.begin().thenPlay("burrow");
+   private static final RawAnimation EMERGE_ANIM = RawAnimation.begin().thenPlay("emerge");
+   private static final RawAnimation RIPOSTE_ANIM = RawAnimation.begin().thenPlay("snap");
+   final EmperorScorpionBrain brain = new EmperorScorpionBrain(this);
    private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("walk");
    private static final RawAnimation CLAW_ATTACK_ANIM = RawAnimation.begin().thenPlay("snap");
    private static final RawAnimation STING_ATTACK_ANIM = RawAnimation.begin().thenPlay("sting");
@@ -388,10 +396,13 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
       }
 
       if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+         if (this.brain.under()) return false;     // GROID: under the ground
          if (this.isHardenedStateActive() || this.phaseTransitionTicks > 0) {
             this.playResistFeedback();
+            if (this.isHardenedStateActive() && source.getEntity() instanceof LivingEntity attacker) this.brain.riposte(attacker);     // GROID: the shell bites back
             return false;
          }
+         if (this.brain.exposed()) amount *= 1.5F;     // GROID: its claw shut on air, or its pin broken
 
          double fullRange = AntarchySettings.emperorScorpionDamageRange();
          float falloff = BossCombatUtil.damageRangeMultiplier(this, source, fullRange, fullRange * 1.6666666666666667D);
@@ -405,7 +416,9 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
          }
       }
 
+      float preBrain = this.getHealth();
       boolean hurt = super.hurt(source, amount);
+      if (hurt) this.brain.hurt(source, Math.max(0.0F, preBrain - this.getHealth()));
       if (hurt) {
          this.hasTakenDamage = true;
          this.tryBeginPhaseTransition();
@@ -445,6 +458,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
    }
 
    public void die(DamageSource damageSource) {
+      if (!this.level().isClientSide) this.brain.clearAll();
       if (!this.level().isClientSide) {
          this.resetAttackState();
          this.setHardenPhase(EmperorScorpionEntity.HardenPhase.NONE);
@@ -500,6 +514,8 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
             }
 
             this.tickEncounterState();
+            this.brain.tick(this.getTarget());
+            if (this.brain.busy()) this.brain.tickMove(this.getTarget());
             this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
             this.bossEvent.setVisible(this.shouldShowBossBar());
             if (this.clawCooldownTicks > 0) {
@@ -776,6 +792,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
          projectile.setPos(origin.x, origin.y, origin.z);
          projectile.shoot(direction.x, direction.y, direction.z, 1.4F, 0.0F);
          serverLevel.addFreshEntity(projectile);
+         this.brain.venomFired(origin, aimPoint);     // GROID: a pool where it lands
          this.playSound((SoundEvent)AntarchySoundEvents.EMPEROR_SCORPION_ATTACK.get(), 1.2F, 0.75F + this.random.nextFloat() * 0.08F);
       }
    }
@@ -1044,8 +1061,100 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
       }
    }
 
+   // ---- GROID: the brain's hands (EmperorScorpionBrain)
+
+   @Override
+   public java.util.Set<String> moveNames() {
+      return this.brain.moveNames();
+   }
+
+   @Override
+   public boolean forceMove(String name) {
+      return this.brain.force(name);
+   }
+
+   private boolean brainFree() {
+      return this.attackAnimTicks <= 0 && !this.isActionBlocked() && this.attackRecoveryTicks <= 0;
+   }
+
+   boolean brainCanSnap(@Nullable LivingEntity t) {
+      return t != null && this.brainFree() && this.clawCooldownTicks <= 0 && this.distanceToSqr(t) <= 25.0D && this.isInFrontArc(t) && this.hasLineOfSight(t);
+   }
+
+   void brainSnap(@Nullable LivingEntity t) {
+      if (t != null) this.beginAttack(t, EmperorScorpionEntity.AttackType.CLAW);
+   }
+
+   boolean brainCanSting(@Nullable LivingEntity t) {
+      return t != null && this.brainFree() && this.stingCooldownTicks <= 0 && this.distanceToSqr(t) <= 36.0D && this.isInFrontArc(t) && this.hasLineOfSight(t);
+   }
+
+   void brainSting(@Nullable LivingEntity t) {
+      if (t != null) this.beginAttack(t, EmperorScorpionEntity.AttackType.STING);
+   }
+
+   boolean brainCanVenom(@Nullable LivingEntity t) {
+      return t != null && this.brainFree() && this.venomCooldownTicks <= 0 && this.distanceToSqr(t) >= 25.0D && this.distanceToSqr(t) <= 1024.0D && this.hasLineOfSight(t);
+   }
+
+   void brainVenom(@Nullable LivingEntity t) {
+      if (t != null) {
+         this.haltHorizontalMovement();
+         this.beginAttack(t, EmperorScorpionEntity.AttackType.VENOM);
+      }
+   }
+
+   boolean brainUnreachable() {
+      return this.venomPressureTicks >= 40;
+   }
+
+   boolean brainInFront(LivingEntity t) {
+      return this.isInFrontArc(t);
+   }
+
+   void brainClip(String name) {
+      this.triggerAnim("brain_action", name);
+   }
+
+   void brainStop() {
+      this.haltHorizontalMovement();
+      this.getNavigation().stop();
+   }
+
+   void brainYaw(float yaw) {
+      this.setYRot(yaw);
+      this.setYHeadRot(yaw);
+      this.yBodyRot = yaw;
+      this.yBodyRotO = yaw;
+   }
+
+   boolean brainFoe(LivingEntity e) {
+      return e != this && e.isAlive() && this.canAttack(e) && !(e instanceof ScorpionEntity) && !(e instanceof net.minecraft.world.entity.player.Player p && (p.isCreative() || p.isSpectator()));
+   }
+
+   DamageSource brainDamage() {
+      return this.damageSources().mobAttack(this);
+   }
+
+   DamageSource brainStingDamage() {
+      return AntarchyDamageSources.emperorScorpionSting((ServerLevel)this.level(), this);
+   }
+
+   float brainAttackDamage() {
+      return (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+   }
+
+   void brainKnock(LivingEntity v, double h, double up) {
+      Vec3 d = v.position().subtract(this.position()).multiply(1.0D, 0.0D, 1.0D);
+      if (d.lengthSqr() < 1.0E-4D) d = new Vec3(0.0D, 0.0D, 1.0D);
+      v.setDeltaMovement(d.normalize().scale(h).add(0.0D, up, 0.0D));
+      v.hurtMarked = true;
+   }
+
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{new AnimationController(this, "main", 3, this::mainController)});
+      controllers.add(new AnimationController<>(this, "brain_action", 3, state -> PlayState.STOP).triggerableAnim("pin", PIN_ANIM).triggerableAnim("tail_sweep_l", SWEEP_L_ANIM)
+            .triggerableAnim("tail_sweep_r", SWEEP_R_ANIM).triggerableAnim("burrow", BURROW_ANIM).triggerableAnim("emerge", EMERGE_ANIM).triggerableAnim("snap", RIPOSTE_ANIM));
    }
 
    private PlayState mainController(AnimationState<EmperorScorpionEntity> state) {
@@ -1281,6 +1390,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
    }
 
    public void remove(Entity.RemovalReason reason) {
+      if (!this.level().isClientSide) this.brain.clearAll();
       if (!this.level().isClientSide) {
          this.discardOwnedScorpions();
       }
@@ -1290,7 +1400,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
    }
 
    private boolean isAttackLocked() {
-      return this.attackAnimTicks > 0;
+      return this.attackAnimTicks > 0 || this.brain.busy();
    }
 
    private void tickEncounterState() {
@@ -1619,21 +1729,16 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
                boolean lineOfSight = EmperorScorpionEntity.this.hasLineOfSight(target);
                boolean strikeRange = EmperorScorpionEntity.this.isWithinStrikeRange(distSqr);
                this.updateVenomPressure(target, distSqr, strikeRange);
-               if (lineOfSight && EmperorScorpionEntity.this.canFireVenom(distSqr)) {
-                  EmperorScorpionEntity.this.haltHorizontalMovement();
-                  EmperorScorpionEntity.this.beginAttack(target, EmperorScorpionEntity.AttackType.VENOM);
-               } else if (strikeRange && lineOfSight) {
+               // GROID: the brain picks every move (snap, sting, venom, pin, sweep, burrow); the goal only moves it
+               if (EmperorScorpionEntity.this.attackRecoveryTicks <= 0 && EmperorScorpionEntity.this.brain.act(target)) {
+                  return;
+               }
+               if (strikeRange && lineOfSight) {
                   this.pathFailed = false;
                   this.pathFallback = false;
                   this.directApproachBlockedTicks = 0;
                   EmperorScorpionEntity.this.haltHorizontalMovement();
                   EmperorScorpionEntity.this.faceTarget(target, 8.0F);
-                  if (EmperorScorpionEntity.this.attackRecoveryTicks <= 0) {
-                     EmperorScorpionEntity.AttackType attackType = EmperorScorpionEntity.this.selectAttack(distSqr);
-                     if (attackType != EmperorScorpionEntity.AttackType.NONE) {
-                        EmperorScorpionEntity.this.beginAttack(target, attackType);
-                     }
-                  }
 
                } else {
                   if (this.pathFallback) {

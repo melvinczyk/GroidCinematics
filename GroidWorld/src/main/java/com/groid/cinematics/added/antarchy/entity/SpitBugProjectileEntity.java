@@ -31,6 +31,14 @@ public class SpitBugProjectileEntity extends ThrowableItemProjectile {
    private boolean lingering;
    private int lingeringTicks;
    private float directHitDamage = 8.0F;
+   // GROID: its body is modelled (docs/ANTARCHY_OVERHAUL.md, the Spit Bug): a glob prop rides it, a puddle prop is where it lies
+   private @org.jetbrains.annotations.Nullable com.groid.cinematics.added.antarchy.fx.AntarchyProp glob, puddle;
+   private float puddleScale = 1.0F;
+
+   /** A bigger or smaller gob (the Spit Bug's spray throws small ones). */
+   public void setPuddleScale(float scale) {
+      this.puddleScale = scale;
+   }
 
    public SpitBugProjectileEntity(EntityType<? extends SpitBugProjectileEntity> entityType, Level level) {
       super(entityType, level);
@@ -98,6 +106,14 @@ public class SpitBugProjectileEntity extends ThrowableItemProjectile {
          this.tickLingering();
       } else {
          super.tick();
+         if (!this.level().isClientSide && this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel && !this.isRemoved()) {
+            if (this.glob == null || this.glob.isRemoved()) {
+               this.glob = com.groid.cinematics.added.antarchy.fx.AntarchyProp.spawn(serverLevel, "spit_glob", this.position(), this.getYRot(), this.getXRot(), 0.9F * this.puddleScale, 120, null).play("~wobble");
+            }
+            this.glob.setPos(this.getX(), this.getY(), this.getZ());
+            Vec3 v = this.getDeltaMovement();
+            if (v.lengthSqr() > 1.0E-4D) this.glob.face((float)(net.minecraft.util.Mth.atan2(v.z, v.x) * (180D / Math.PI)) - 90.0F, (float)(-net.minecraft.util.Mth.atan2(v.y, v.horizontalDistance()) * (180D / Math.PI)));
+         }
          if (this.tickCount > 100) {
             this.discard();
          } else {
@@ -177,7 +193,24 @@ public class SpitBugProjectileEntity extends ThrowableItemProjectile {
       this.beginLingering(result.getLocation());
    }
 
+   @Override
+   public void remove(Entity.RemovalReason reason) {
+      if (this.glob != null && !this.glob.isRemoved()) this.glob.discard();
+      if (this.puddle != null && !this.puddle.isRemoved()) this.puddle.play("dry").life(this.puddle.tickCount + 20);
+      super.remove(reason);
+   }
+
    private void beginLingering(Vec3 location) {
+      if (this.getOwner() instanceof EmperorScorpionEntity) {     // GROID: its venom leaves its own pool (EmperorScorpionBrain)
+         this.discard();
+         return;
+      }
+      if (!this.level().isClientSide && this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+         if (this.glob != null && !this.glob.isRemoved()) this.glob.discard();
+         this.glob = null;
+         this.puddle = com.groid.cinematics.added.antarchy.fx.AntarchyProp.spawn(serverLevel, "spit_puddle", new Vec3(location.x, Math.floor(location.y + 0.05D) + 0.02D, location.z),
+               this.random.nextFloat() * 360.0F, 0.0F, 1.1F * this.puddleScale, 320, null).play("splat>~ooze");
+      }
       if (!this.isLingering()) {
          this.lingering = true;
          this.entityData.set(LINGERING, true);
