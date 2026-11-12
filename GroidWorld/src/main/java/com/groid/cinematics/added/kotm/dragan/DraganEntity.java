@@ -372,6 +372,11 @@ public class DraganEntity extends KotmBeast {
     }
 
     @Override
+    protected String stompAnim() {
+        return "k_stomp";   // GROID 0.205: its body check for whoever is in under it
+    }
+
+    @Override
     protected String meleeAnim() {
         return "attack";
     }
@@ -502,8 +507,9 @@ public class DraganEntity extends KotmBeast {
      * every few seconds or when something is in its path.
      */
     private void circle(LivingEntity t) {
-        circling = t != null && !isActing() && !isRooted() && chargeTicks <= 0 && winded <= 0 && distanceTo(t) < 16 && onGround();
-        if (circling) orbit(t, 9, enraged() ? 0.34 : 0.26);
+        circling = t != null && !isActing() && !isRooted() && chargeTicks <= 0 && winded <= 0 && distanceTo(t) < getBbWidth() * 0.5 + 6 && onGround()
+                && tickCount % 160 < 60;              // GROID 0.205: it circles at sword's reach now and then; mostly it presses in
+        if (circling) orbit(t, getBbWidth() * 0.5 + 2.5, enraged() ? 0.34 : 0.26);
     }
 
     private void updateSkin() {

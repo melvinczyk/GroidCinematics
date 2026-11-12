@@ -419,6 +419,11 @@ public class TitanosalmonEntity extends KotmBeast {
     }
 
     @Override
+    protected String stompAnim() {
+        return "k_stomp";   // GROID 0.205: its body check for whoever is in under it
+    }
+
+    @Override
     protected String meleeAnim() {
         return "attack";
     }

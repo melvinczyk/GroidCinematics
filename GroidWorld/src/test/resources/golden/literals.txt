@@ -9703,7 +9703,7 @@
 3	blade_draw
 9	blades
 2	blank
-30	blast
+31	blast
 1	blast_protection
 1	blazing_edict
 1	blazing_fire_ball
@@ -15852,7 +15852,7 @@
 1	k_spoil
 1	k_stagger
 1	k_stingdive
-1	k_stomp
+11	k_stomp
 1	k_strafe
 2	k_strand
 1	k_surface

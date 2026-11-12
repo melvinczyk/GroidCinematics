@@ -283,3 +283,17 @@ small worker and runs out of heap.
   overshoots slightly and settles; wind-ups and recoveries ease. Key times unchanged, so the hit ticks still match.
 - **Not watched in game yet**: all of the above compiles, the files are validated (`VfxFilesTest`), effects were judged in the editor's filmstrips
   and poses in Blockbench; placement on each body (offsets), sizes against the real models, and the brain's feel in a fight need the in-game pass.
+
+## Round four (2026-11-11): the fight itself
+
+Watched in game after 0.204.0 (the owner): the beasts were not aggressive, slow, hung back (Jet Oxuwar and Dragan never came within 5 blocks),
+could barely keep a target, missed, and nothing stopped a player standing at their legs swinging. 0.205.0, in `KotmBeast` for all of them:
+- **The chase** (`Engage`, in place of vanilla's melee goal, which gave up whenever a whole path failed): always comes on, straight at the target
+  with no path, hops when stuck, stops inside its own reach and turns to face. Chase speed 1.5x its walk, 1.9x from over 10 blocks, more enraged.
+- **Pressure**: in reach, half the gap between moves and its own blows (claws, jaws, fists, tails) favoured four to one over ranged moves.
+- **No free swings**: in under it for a third of a second, or landing three blows from its legs in three seconds, gets a stomp (`k_stomp`,
+  generated for every ground beast): on the stamp everyone within its footprint plus three blocks is struck hard and thrown clear. Telegraphed
+  (13 ticks), every 3.5 s (2.25 s enraged).
+- Jet Oxuwar and Dragan circle only at striking distance and only part of the time; Vissiyah's sweep is a real blow.
+- **Still to do**: every attack that harms through a beam, wave, orb or cloud alone becomes a physical blow or a modelled thing (the list is with
+  the owner for approval first); the fliers (Lucimus, Fish Nectra) still keep their distance by design.

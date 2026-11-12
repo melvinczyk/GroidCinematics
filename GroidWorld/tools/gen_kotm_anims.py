@@ -61,16 +61,16 @@ ROLES = {
 
 # which new animations each mob gets (name: template(args)); lengths in seconds, tied to the attack's busy time in Java
 PLAN = {
-    'kc/gumpzilla': ['k_sow', 'walk', 'run', 'k_breath:4.2', 'k_tail_l', 'k_tail_r', 'k_tongue', 'k_stagger'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'kc/vissiyah': ['k_snatch', 'walk', 'run', 'k_breath:4.6', 'k_slam', 'k_spines', 'k_recall', 'k_mend', 'k_broken', 'k_buffet', 'k_strafe'],   # docs/KOTM_OVERHAUL.md: her own poses; the slam is her landing
-    'grug/grugantuar': ['k_rails:4.0', 'k_mortar:2.4', 'walk', 'run', 'k_piston', 'k_vent', 'k_siege', 'k_siege_fire'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'kc/oxuwar': ['k_hook', 'walk', 'run', 'k_fist_r', 'k_fist_l', 'k_hover', 'k_rod', 'k_eject', 'k_slam', 'k_lunge'],   # docs/KOTM_OVERHAUL.md: its own poses; the slam is its landing, the lunge its dash
+    'kc/gumpzilla': ['k_stomp', 'k_sow', 'walk', 'run', 'k_breath:4.2', 'k_tail_l', 'k_tail_r', 'k_tongue', 'k_stagger'],   # docs/KOTM_OVERHAUL.md: only its own poses
+    'kc/vissiyah': ['k_stomp', 'k_snatch', 'walk', 'run', 'k_breath:4.6', 'k_slam', 'k_spines', 'k_recall', 'k_mend', 'k_broken', 'k_buffet', 'k_strafe'],   # docs/KOTM_OVERHAUL.md: her own poses; the slam is her landing
+    'grug/grugantuar': ['k_stomp', 'k_rails:4.0', 'k_mortar:2.4', 'walk', 'run', 'k_piston', 'k_vent', 'k_siege', 'k_siege_fire'],   # docs/KOTM_OVERHAUL.md: only its own poses
+    'kc/oxuwar': ['k_stomp', 'k_hook', 'walk', 'run', 'k_fist_r', 'k_fist_l', 'k_hover', 'k_rod', 'k_eject', 'k_slam', 'k_lunge'],   # docs/KOTM_OVERHAUL.md: its own poses; the slam is its landing, the lunge its dash
     'kc/kinghog': ['k_club', 'k_grab', 'k_beat', 'k_throw', 'walk', 'run', 'k_slam', 'k_swipe', 'k_stomp', 'k_leap', 'k_cast:2.5', 'k_lunge'],
-    'sharp/thedragan': ['k_guillotine', 'walk', 'run', 'k_upper', 'k_lower', 'k_saw_throw', 'k_saber_throw', 'k_parry', 'k_winded', 'k_catch'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'earth/anglopine': ['walk', 'run', 'k_onback', 'k_lure', 'k_burrow', 'k_emerge', 'k_bristle'],   # docs/KOTM_OVERHAUL.md: only its own poses
+    'sharp/thedragan': ['k_stomp', 'k_guillotine', 'walk', 'run', 'k_upper', 'k_lower', 'k_saw_throw', 'k_saber_throw', 'k_parry', 'k_winded', 'k_catch'],   # docs/KOTM_OVERHAUL.md: only its own poses
+    'earth/anglopine': ['k_stomp', 'walk', 'run', 'k_onback', 'k_lure', 'k_burrow', 'k_emerge', 'k_bristle'],   # docs/KOTM_OVERHAUL.md: only its own poses
     'earth/titanosalmon': ['walk', 'run', 'k_stomp', 'k_tailslap', 'k_dive', 'k_breach', 'k_jet', 'k_strand', 'k_spawn'],   # docs/KOTM_OVERHAUL.md: its own poses; the stomp calls its geysers
-    'kc/nostarioncompletecherry': ['k_rear', 'run', 'k_antler', 'k_plant', 'k_snare', 'k_reel'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'kc/anguirus_fish': ['k_heave', 'run', 'k_sniff', 'k_spoil', 'k_under', 'k_surface', 'k_tipped', 'k_backspines'],   # docs/KOTM_OVERHAUL.md: only its own poses
+    'kc/nostarioncompletecherry': ['k_stomp', 'k_rear', 'run', 'k_antler', 'k_plant', 'k_snare', 'k_reel'],   # docs/KOTM_OVERHAUL.md: only its own poses
+    'kc/anguirus_fish': ['k_stomp', 'k_heave', 'run', 'k_sniff', 'k_spoil', 'k_under', 'k_surface', 'k_tipped', 'k_backspines'],   # docs/KOTM_OVERHAUL.md: only its own poses
     'kc/fish_nectra': ['k_doom', 'k_sigil', 'k_mirror', 'k_rays'],   # docs/KOTM_OVERHAUL.md: the hexer's own poses
     'sharp/nectra': ['k_build', 'k_command', 'k_seal', 'k_stingdive'],   # docs/KOTM_OVERHAUL.md: the queen's own poses
     'kc/lucimus': ['k_orrery', 'k_seize', 'k_gate'],   # docs/KOTM_OVERHAUL.md: only its own poses

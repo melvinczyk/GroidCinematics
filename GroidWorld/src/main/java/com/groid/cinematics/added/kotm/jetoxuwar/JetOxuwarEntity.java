@@ -504,6 +504,11 @@ public class JetOxuwarEntity extends KotmBeast {
     }
 
     @Override
+    protected String stompAnim() {
+        return "k_stomp";   // GROID 0.205: its body check for whoever is in under it
+    }
+
+    @Override
     protected String meleeAnim() {
         return "attack_1";
     }
@@ -555,9 +560,10 @@ public class JetOxuwarEntity extends KotmBeast {
         if (dash > 0) dashTick();
         if (zip > 0) zipTick();
         // its stance: round the target on its jets at kicking distance, never still
-        orbiting = t != null && !dumb && hover <= 0 && sentry <= 0 && dash <= 0 && zip <= 0 && swung == null && !isActing() && !isRooted() && !inWater && onGround() && distanceTo(t) < 22;
+        orbiting = t != null && !dumb && hover <= 0 && sentry <= 0 && dash <= 0 && zip <= 0 && swung == null && !isActing() && !isRooted() && !inWater && onGround() && distanceTo(t) < getBbWidth() * 0.5 + 6
+                && tickCount % 200 < 70;              // GROID 0.205: it circles at kicking distance now and then; the rest of the time it comes on
         if (orbiting) {
-            orbit(t, 8.5, enraged() ? 0.4 : 0.32);
+            orbit(t, getBbWidth() * 0.5 + 2.5, enraged() ? 0.4 : 0.32);
             faceSlow(t, 14);
             if (tickCount % 2 == 0) server().sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, getX(), getY() + 0.2, getZ(), 3, 0.6, 0.1, 0.6, 0.01);
         }

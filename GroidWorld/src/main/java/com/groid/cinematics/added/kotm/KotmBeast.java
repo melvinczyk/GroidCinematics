@@ -302,8 +302,14 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
                     return;
                 }
         }
-        if (age < nextAttackAt) return;
         double d = reachTo(t);
+        // GROID 0.205: in reach it presses: half the breath between blows, its own blows favoured over anything from afar
+        boolean close = d <= meleeRange() + 1.5;
+        if (hugged(t) && age >= reflexReady) {     // in under it or hacking at its legs: it answers with its body, now
+            bodyCheck(t);
+            return;
+        }
+        if (age < nextAttackAt - (close ? attackGap() / 2 : 0)) return;
         boolean stuck = t.getY() - getY() > 5 || (getNavigation().isDone() && d > meleeRange() + 2) || (t.isInWater() && !isInWater());
         // GROID: a read of the fight (docs/KOTM_OVERHAUL.md "Brain, round three"), taken only when a move is picked: is the quarry backing off, up in
         // the air, behind a shield, has it just hurt this badly, are there several foes; each favours the moves tagged for it
@@ -321,6 +327,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
             if (a.when() != null && !a.when().test(t)) continue;
             if (ok.size() > 0 && a.name().equals(lastPick)) continue;           // never the same move twice running while another is ready
             float w = a.weight() * (stuck && a.ranged() ? 4 : 1);
+            if (close) w *= a.ranged() && a.min() > 0 ? 0.25F : 2F;               // up close: claws, jaws, fists, tails; not the long game
             // a move is best near the middle of its reach, not at its very edge
             double mid = (a.min() + a.max()) * 0.5, half = Math.max(1, (a.max() - a.min()) * 0.5);
             w *= 0.7F + 0.6F * (float) Math.max(0, 1 - Math.abs(d - mid) / half);
@@ -351,6 +358,129 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
             }
         }
         fire(pick, t);
+    }
+
+    // ---- GROID 0.205: the chase and the body (docs/KOTM_OVERHAUL.md "Round four") -------------------------------------------------------
+
+    /** Its walk speed's multiple when chasing: it closes like a predator, faster from afar (a charge), faster still enraged. */
+    protected double chaseSpeed(double reach) {
+        return (reach > 10 ? 1.9 : 1.5) * (enraged ? 1.15 : 1.0);
+    }
+
+    /** How near (edge to edge) it walks before it stops to fight: inside its own blows' reach. */
+    protected double engageReach() {
+        return Math.max(0.8, meleeRange() * 0.35);
+    }
+
+    /** Its body-check pose for one in under it (a stomp; its plain blow's pose when it has none). */
+    protected String stompAnim() {
+        String m = meleeAnim();
+        return m != null ? m : idleAnim();
+    }
+
+    private int reflexReady, huggedTicks;
+    private int playerBlowsAt0, playerBlows;
+
+    /** In under it, at its legs, or the one who keeps landing blows from up close (three in three seconds): it will not stand for it. */
+    private boolean hugged(LivingEntity t) {
+        double h = Math.sqrt(Mth.square(t.getX() - getX()) + Mth.square(t.getZ() - getZ()));
+        boolean under = h < getBbWidth() * 0.5 + 1.8;
+        huggedTicks = under ? huggedTicks + 1 : 0;
+        return huggedTicks > 6 || (age - playerBlowsAt0 < 60 && playerBlows >= 3);
+    }
+
+    /**
+     * Its body answers whoever is in under it or hacking at it: a stomp (its pose), and on the stamp everyone within its footprint and three blocks
+     * more is struck hard and thrown clear. Telegraphed (about two thirds of a second) so it can be dodged; on a short clock, shorter enraged.
+     */
+    protected void bodyCheck(LivingEntity t) {
+        reflexReady = age + (enraged ? 45 : 70);
+        playerBlows = 0;
+        huggedTicks = 0;
+        play(stompAnim(), 22);
+        root(20);
+        nextAttackAt = age + 22;
+        float base = (float) getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        after(13, () -> {
+            double r = getBbWidth() * 0.5 + 3.0;
+            for (LivingEntity v : KotmFx.around(level(), this, position(), r)) {
+                if (Math.abs(v.getY() - getY()) > getBbHeight()) continue;
+                KotmFx.hit(this, v, dmg(Math.max(10, base * 0.9F)), false);
+                KotmFx.fling(v, position(), 1.7, 0.65);
+            }
+            KotmFx.shake(server(), position(), 30, 1.0F, 10);
+            sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 2F, 0.6F);
+            fx("blast", position()).scale(fxScale() * 0.8).send();
+        });
+    }
+
+    /**
+     * The chase (in place of vanilla's melee goal, which gave up whenever a whole path could not be found, so a 5-10 block body stood still with a
+     * target it could see): with a target it always comes on; with no path, straight at it; stuck a second, it hops. It stops inside its own reach and
+     * turns to face. While a move plays it stands (the move moves it if it should); while its own stance steers it (a flier, a circle), it lets go.
+     */
+    private class Engage extends net.minecraft.world.entity.ai.goal.Goal {
+        private int repath;
+        private Vec3 lastPos = Vec3.ZERO;
+
+        Engage() {
+            setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private boolean ok() {
+            LivingEntity t = getTarget();
+            return t != null && t.isAlive() && !t.isSpectator() && !(t instanceof Player p && p.isCreative()) && !isRooted() && !ownMovement();
+        }
+
+        @Override
+        public boolean canUse() {
+            return ok();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return ok();
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void stop() {
+            getNavigation().stop();
+        }
+
+        @Override
+        public void tick() {
+            LivingEntity t = getTarget();
+            if (t == null) return;
+            getLookControl().setLookAt(t, 30F, 30F);
+            if (isActing()) {
+                getNavigation().stop();
+                return;
+            }
+            double d = reachTo(t);
+            if (d > engageReach()) {
+                double sp = chaseSpeed(d);
+                boolean sight = getSensing().hasLineOfSight(t);
+                if (d < 30 && sight && Math.abs(t.getY() - getY()) < 4) {
+                    getNavigation().stop();
+                    getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), sp);
+                } else if (--repath <= 0 || getNavigation().isDone()) {
+                    repath = 5 + random.nextInt(6);
+                    if (!getNavigation().moveTo(t, sp)) getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), sp);
+                }
+                if (tickCount % 20 == 0) {
+                    if (position().distanceToSqr(lastPos) < 0.25 && onGround()) getJumpControl().jump();
+                    lastPos = position();
+                }
+            } else {
+                getNavigation().stop();
+                faceSlow(t, 18F);
+            }
+        }
     }
 
     /** The reach to the quarry when the last move was picked; harm taken lately (fades); when it last took a big blow. */
@@ -484,20 +614,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, meleeSpeed(), true) {
-            @Override
-            protected double getAttackReachSqr(LivingEntity target) {
-                return meleeReachSqr(target);
-            }
-            @Override
-            public boolean canUse() {
-                return !isRooted() && !ownMovement() && super.canUse();
-            }
-            @Override
-            public boolean canContinueToUse() {
-                return !isRooted() && !ownMovement() && super.canContinueToUse();
-            }
-        });
+        this.goalSelector.addGoal(2, new Engage());
         this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8D));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
@@ -622,6 +739,13 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         boolean hit = super.hurt(source, amount);
         if (hit && !level().isClientSide) {
             harmLately += amount;
+            if (source.getDirectEntity() instanceof Player pl && pl.distanceTo(this) < getBbWidth() * 0.5 + 5) {   // blows from someone at its legs
+                if (age - playerBlowsAt0 > 60) {
+                    playerBlowsAt0 = age;
+                    playerBlows = 0;
+                }
+                playerBlows++;
+            }
             if (amount >= getMaxHealth() * 0.03F) bigBlowAt = age;
         }
         // GROID: a heavy blow (a twentieth of its health) between moves staggers it: its flinch, a second rooted (an opening), not more than every 5 s
