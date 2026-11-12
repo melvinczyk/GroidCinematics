@@ -114,30 +114,31 @@ SETS = {
                     cave=dict(rock=[("blackstone", 4), ("basalt", 2), ("netherexp:soul_slate", 2)], ground=[("soul_soil", 4), ("soul_sand", 1), ("blackstone", 2)], lamp=None, drip=False)),
 }
 
-# name: (set, [(ref, (x, z))], wrap keywords)
+# name: (set, [(ref, (x, z))], wrap keywords). The ones commented out did not belong to their set: make_grand_caverns.py replaced them
+# (the audit, docs/delve/GRAND_ROOMS.md).
 ROOMS = {
     "prison_cavern": ("archaion", [("cftd/ancient_prison", (0, 0))], dict(pad=8, head=6, outcrops=14)),
-    "fallen_castle": ("archaion", [("antarchy/fallen_kingdom_castle1", (0, 0))], dict(pad=10, head=6)),
+    # "fallen_castle": ("archaion", [("antarchy/fallen_kingdom_castle1", (0, 0))], dict(pad=10, head=6)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
     "toreterror_arena": ("asterion", [("antarchy/toreterror_arena", (0, 0))], dict(pad=10, head=8)),
     "basilisk_lair": ("asterion", [("antarchy/basilisk_lair", (0, 0))], dict(pad=10, head=8)),
-    "ancient_lab": ("toxic", [("travel/ancient_lab_main", (0, 0))], dict(pad=8, head=6)),
-    "radiation_lab": ("toxic", [("travel/lab_radiation_room", (0, 0))], dict(pad=10, head=8)),
+    # "ancient_lab": ("toxic", [("travel/ancient_lab_main", (0, 0))], dict(pad=8, head=6)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
+    # "radiation_lab": ("toxic", [("travel/lab_radiation_room", (0, 0))], dict(pad=10, head=8)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
     "copper_workshop": ("copper", [("morebosses/workshop6", (0, 0))], dict(pad=8, head=8)),
-    "thunder_court": ("copper", [("thunder/thunder_court", (0, 0))], dict(pad=10, head=8)),
+    # "thunder_court": ("copper", [("thunder/thunder_court", (0, 0))], dict(pad=10, head=8)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
     # not built: 28% of its floor is reachable on foot (its tower storeys and cellars are cut off from the cave); frost_pits and glacier_halls instead
     # "ice_sentinel_hold": ("frozen", [("eai/icesentineldungeon", (0, 0))], dict(pad=8, head=5)),
     "frost_pits": ("frozen", [("de/ice_pit__var3", (0, 0)), ("epic/ice_room20", (52, 0)), ("epic/medium_ice_room7", (10, 54)), ("epic/medium_ice_room8", (48, 56))], dict(pad=10, head=8, outcrops=6)),
     "glacier_halls": ("frozen", [("epic/ice_room10", (0, 0)), ("epic/ice_room6", (60, 4)), ("epic/ice_room17", (28, 62))], dict(pad=10, head=6)),
-    "catacomb_maze": ("tomb", [("cftd/catacombs1", (0, 0))], dict(pad=8, head=10)),
-    "sunken_library": ("tomb", [("cftd/ancient_library", (0, 0))], dict(pad=10, head=10)),
+    # "catacomb_maze": ("tomb", [("cftd/catacombs1", (0, 0))], dict(pad=8, head=10)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
+    # "sunken_library": ("tomb", [("cftd/ancient_library", (0, 0))], dict(pad=10, head=10)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
     "ruined_prison": ("stone_labyrinth", [("antarchy/ruined_prison", (0, 0))], dict(pad=10, head=10)),
-    "tower_ruins": ("stone_labyrinth", [("cftd/ancient_tower_ruins", (0, 0))], dict(pad=10, head=8, outcrops=16)),
-    "artificer_works": ("magnetic", [("la/artificers_workshop_main_0", (0, 0))], dict(pad=8, head=6)),
-    "marble_forge": ("magnetic", [("cftd/marble_forge", (0, 0))], dict(pad=10, head=6)),
-    "void_cathedral": ("sanctum", [("travel/void_cathedral", (0, 0))], dict(pad=10, head=6)),
+    # "tower_ruins": ("stone_labyrinth", [("cftd/ancient_tower_ruins", (0, 0))], dict(pad=10, head=8, outcrops=16)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
+    # "artificer_works": ("magnetic", [("la/artificers_workshop_main_0", (0, 0))], dict(pad=8, head=6)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
+    # "marble_forge": ("magnetic", [("cftd/marble_forge", (0, 0))], dict(pad=10, head=6)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
+    # "void_cathedral": ("sanctum", [("travel/void_cathedral", (0, 0))], dict(pad=10, head=6)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
     # not built: 39% of its floor is reachable on foot
     # "sacrificial_bastion": ("sanctum", [("cftd/ancient_sacrificial_bastion", (0, 0))], dict(pad=8, head=6)),
-    "darkest_altar": ("sanctum", [("cftd/deep_darkest_altar", (0, 0))], dict(pad=8, head=6, outcrops=26)),
+    # "darkest_altar": ("sanctum", [("cftd/deep_darkest_altar", (0, 0))], dict(pad=8, head=6, outcrops=26)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
 }
 
 

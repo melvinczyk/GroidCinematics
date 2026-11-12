@@ -112,7 +112,7 @@ def wrap(items, cave, palette, seed=1, pad=10, head=10, min_height=0, outcrops=0
     # what is built: the top of each column a structure fills, to keep the ceiling over it
     built_top = {}
     for T, ox, oz, g in placed:
-        base = G - (g - 1) if g else G + 1                         # world y of source layer 0
+        base = G - (g - 1) if g else G                             # world y of source layer 0: its bottom layer (its floor) replaces the ground block
         for (x, y, z), (n, p) in T.b.items():
             if n.split(":")[-1] in ("air", "cave_air", "structure_void"): continue
             c = (x + ox + pad, z + oz + pad)
@@ -137,8 +137,27 @@ def wrap(items, cave, palette, seed=1, pad=10, head=10, min_height=0, outcrops=0
                 elif y == G: R.set(x, y, z, ground_at(x, y, z))
                 elif y >= c: R.set(x, y, z, rock_at(x, y, z))
     # the structures, block for block (their air too: a building's rooms are its own)
+    # rolling ground: away from what is built and from the doorways the floor rises a block in broad swells, each rise a slab or a stair (no hop)
+    door_at = []
+    for face in ("north", "south", "west", "east"):
+        n = W if face in ("north", "south") else D
+        for a in ([n // 3, 2 * n // 3] if n > 70 else [n // 2]):
+            door_at.append({"north": (a, 0), "south": (a, D - 1), "west": (0, a), "east": (W - 1, a)}[face])
+    swell = _noise(rng, W, D, 8, 1.0)
+    lift = {}
+    for x in range(W):
+        for z in range(D):
+            if R.is_air(x, G + 1, z) and not R.is_air(x, G, z) and swell(x, z) > 0.3 \
+                    and all(built_top.get((x + a, z + b), 0) == 0 for a in range(-3, 4) for b in range(-3, 4)) \
+                    and all(abs(x - dx) + abs(z - dz) > 12 for dx, dz in door_at):
+                lift[(x, z)] = G + 1
+    for (x, z) in lift:
+        R.set(x, G + 1, z, ground_at(x, G + 1, z))
+    cells = {(x, z): lift.get((x, z), G) for x in range(W) for z in range(D) if R.is_air(x, G + 1 + (1 if (x, z) in lift else 0), z)}
+    import delve_big
+    delve_big.soften(R, cells, palette.stairs, palette.slab)
     for T, ox, oz, g in placed:
-        base = G - (g - 1) if g else G + 1
+        base = G - (g - 1) if g else G
         for (x, y, z), v in T.b.items():
             q = (x + ox + pad, base + y, z + oz + pad)
             if v[0].split(":")[-1] == "structure_void": continue

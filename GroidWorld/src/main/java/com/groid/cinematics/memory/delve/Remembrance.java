@@ -36,7 +36,7 @@ public final class Remembrance extends SavedData {
     /** One player's record. Pure, so {@code RemembranceTest} can check buying. */
     public static final class Record {
         public int echoes, pact, runs, wins, bestPact = -1;
-        /** Fragments carried from a lost delve into the next one (a quarter of what was unspent). */
+        /** The Fragment bank: a quarter of what every run ends holding, kept across runs, spent at the starting shop (Bank). */
         public int carried;
         /** The boons ever taken (the codex) and the last runs, newest first (at most {@link #HISTORY}). */
         public final Set<String> found = new LinkedHashSet<>();

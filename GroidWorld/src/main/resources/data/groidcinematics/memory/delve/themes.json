@@ -1048,21 +1048,21 @@
             "combat",
             "elite",
             "ambush",
+            "miniboss",
+            "nemesis",
             "hall",
             "explore"
           ]
         },
         {
-          "id": "fallen_castle",
-          "template": "groidcinematics:archaion/ancient_keep/fallen_castle",
+          "id": "fallen_keep",
+          "template": "groidcinematics:archaion/ancient_keep/fallen_keep",
           "weight": 6,
           "max": 1,
           "kinds": [
             "combat",
             "elite",
             "ambush",
-            "miniboss",
-            "nemesis",
             "hall",
             "explore"
           ]
@@ -1995,6 +1995,7 @@
             "elite",
             "ambush",
             "miniboss",
+            "nemesis",
             "hall",
             "explore"
           ]
@@ -3110,8 +3111,8 @@
           ]
         },
         {
-          "id": "ancient_lab",
-          "template": "groidcinematics:toxic/delve/ancient_lab",
+          "id": "acid_sump",
+          "template": "groidcinematics:toxic/delve/acid_sump",
           "weight": 6,
           "max": 1,
           "kinds": [
@@ -3123,8 +3124,8 @@
           ]
         },
         {
-          "id": "radiation_lab",
-          "template": "groidcinematics:toxic/delve/radiation_lab",
+          "id": "fallout_crater",
+          "template": "groidcinematics:toxic/delve/fallout_crater",
           "weight": 6,
           "max": 1,
           "kinds": [
@@ -4344,8 +4345,8 @@
           ]
         },
         {
-          "id": "catacomb_maze",
-          "template": "groidcinematics:tomb/delve/catacomb_maze",
+          "id": "necropolis_steps",
+          "template": "groidcinematics:tomb/delve/necropolis_steps",
           "weight": 6,
           "max": 1,
           "kinds": [
@@ -4357,8 +4358,8 @@
           ]
         },
         {
-          "id": "sunken_library",
-          "template": "groidcinematics:tomb/delve/sunken_library",
+          "id": "buried_pyramid",
+          "template": "groidcinematics:tomb/delve/buried_pyramid",
           "weight": 6,
           "max": 1,
           "kinds": [
@@ -5414,16 +5415,14 @@
           ]
         },
         {
-          "id": "thunder_court",
-          "template": "groidcinematics:copper/delve/thunder_court",
+          "id": "copper_vein",
+          "template": "groidcinematics:copper/delve/copper_vein",
           "weight": 6,
           "max": 1,
           "kinds": [
             "combat",
             "elite",
             "ambush",
-            "miniboss",
-            "nemesis",
             "hall",
             "explore"
           ]
@@ -7479,13 +7478,14 @@
             "combat",
             "elite",
             "ambush",
+            "miniboss",
             "hall",
             "explore"
           ]
         },
         {
-          "id": "tower_ruins",
-          "template": "groidcinematics:stone_labyrinth/delve/tower_ruins",
+          "id": "broken_maze",
+          "template": "groidcinematics:stone_labyrinth/delve/broken_maze",
           "weight": 6,
           "max": 1,
           "kinds": [
@@ -8262,8 +8262,8 @@
           ]
         },
         {
-          "id": "artificer_works",
-          "template": "groidcinematics:magnetic/delve/artificer_works",
+          "id": "lodestone_chasm",
+          "template": "groidcinematics:magnetic/delve/lodestone_chasm",
           "weight": 6,
           "max": 1,
           "kinds": [
@@ -8275,15 +8275,14 @@
           ]
         },
         {
-          "id": "marble_forge",
-          "template": "groidcinematics:magnetic/delve/marble_forge",
+          "id": "field_hollow_deep",
+          "template": "groidcinematics:magnetic/delve/field_hollow_deep",
           "weight": 6,
           "max": 1,
           "kinds": [
             "combat",
             "elite",
             "ambush",
-            "miniboss",
             "hall",
             "explore"
           ]
@@ -9699,30 +9698,27 @@
           ]
         },
         {
-          "id": "void_cathedral",
-          "template": "groidcinematics:sanctum/delve/void_cathedral",
+          "id": "ossuary_hollow",
+          "template": "groidcinematics:sanctum/delve/ossuary_hollow",
           "weight": 6,
           "max": 1,
           "kinds": [
             "combat",
             "elite",
             "ambush",
-            "miniboss",
             "hall",
             "explore"
           ]
         },
         {
-          "id": "darkest_altar",
-          "template": "groidcinematics:sanctum/delve/darkest_altar",
+          "id": "brazier_terraces",
+          "template": "groidcinematics:sanctum/delve/brazier_terraces",
           "weight": 6,
           "max": 1,
           "kinds": [
             "combat",
             "elite",
             "ambush",
-            "miniboss",
-            "nemesis",
             "hall",
             "explore"
           ]
@@ -10003,6 +9999,7 @@
             "combat",
             "elite",
             "ambush",
+            "miniboss",
             "hall",
             "explore"
           ]
@@ -10016,8 +10013,6 @@
             "combat",
             "elite",
             "ambush",
-            "miniboss",
-            "nemesis",
             "hall",
             "explore"
           ]
@@ -10461,6 +10456,7 @@
             "combat",
             "elite",
             "ambush",
+            "miniboss",
             "hall",
             "explore"
           ]

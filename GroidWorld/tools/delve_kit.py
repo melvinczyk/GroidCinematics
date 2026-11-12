@@ -359,22 +359,39 @@ class Room:
     # -- write
     def write(self, folder, name, path=None):
         declutter(self)
-        pal, idx, blocks = [], {}, []
+        pal, idx = [], {}
+        # the block list is most of the file (a grand room has half a million): each block's bytes are packed directly (GROID 2026-11-11, speed),
+        # in the same order and form as _w writes them (pos, state, nbt)
+        pos_head = b"\x09" + struct.pack(">H", 3) + b"pos" + b"\x03" + struct.pack(">i", 3)
+        st_head = b"\x03" + struct.pack(">H", 5) + b"state"
+        nbt_head = b"\x0a" + struct.pack(">H", 3) + b"nbt"
+        p3i, p1i = struct.Struct(">3i").pack, struct.Struct(">i").pack
+        chunks, count = [], 0
+        get, nbts = self.b.get, self.nbt
+        air = ("minecraft:air", {})
         for x in range(self.sx):
             for y in range(self.sy):
                 for z in range(self.sz):
-                    n, p = self.b.get((x, y, z), ("minecraft:air", {}))
-                    key = (n, tuple(sorted(p.items())))
-                    if key not in idx:
-                        idx[key] = len(pal)
+                    n, p = get((x, y, z), air)
+                    key = (n, tuple(sorted(p.items())) if p else ())
+                    i = idx.get(key)
+                    if i is None:
+                        i = idx[key] = len(pal)
                         e = {"Name": S(n)}
                         if p: e["Properties"] = C({k: S(v) for k, v in p.items()})
                         pal.append(e)
-                    e = {"pos": L(3, [x, y, z]), "state": I(idx[key])}
-                    if (x, y, z) in self.nbt: e["nbt"] = self.nbt[(x, y, z)]
-                    blocks.append(e)
-        root = {"size": L(3, [self.sx, self.sy, self.sz]), "palette": L(10, pal), "blocks": L(10, blocks), "entities": L(10, []), "DataVersion": I(3465)}
-        buf = io.BytesIO(); buf.write(b"\x0a"); _w(buf, 8, ""); _w(buf, 10, root)
+                    chunks.append(pos_head + p3i(x, y, z) + st_head + p1i(i))
+                    if (x, y, z) in nbts:
+                        nb = io.BytesIO(); _w(nb, 10, nbts[(x, y, z)][1]); chunks.append(nbt_head + nb.getvalue())
+                    chunks.append(b"\0")
+                    count += 1
+        buf = io.BytesIO(); buf.write(b"\x0a"); _w(buf, 8, "")
+        for k, (t, v) in (("size", L(3, [self.sx, self.sy, self.sz])), ("palette", L(10, pal))):
+            buf.write(bytes([t])); _w(buf, 8, k); _w(buf, t, v)
+        buf.write(b"\x09"); _w(buf, 8, "blocks"); buf.write(b"\x0a" + struct.pack(">i", count)); buf.write(b"".join(chunks))
+        for k, (t, v) in (("entities", L(10, [])), ("DataVersion", I(3465))):
+            buf.write(bytes([t])); _w(buf, 8, k); _w(buf, t, v)
+        buf.write(b"\0")
         out = os.path.join(STRUCTURES, folder) if path is None else os.path.dirname(path)
         os.makedirs(out, exist_ok=True)
         target = path or os.path.join(out, name + ".nbt")
@@ -385,7 +402,7 @@ class Room:
             except OSError:
                 if attempt == 19: raise
                 time.sleep(1.5)
-        with fo, gzip.GzipFile(fileobj=fo, mode="wb", mtime=0) as g: g.write(buf.getvalue())
+        with fo, gzip.GzipFile(fileobj=fo, mode="wb", mtime=0, compresslevel=6) as g: g.write(buf.getvalue())   # level 6: a third the time of 9
 
     # -- the walk check
     def walk(self):
@@ -436,17 +453,19 @@ def declutter(R):
         if len(cells) <= 1: continue
         cells.sort(key=lambda p: -solid_side(*p))
         for p in cells[1:]: R.air(*p); out[kind] += 1
+    loose = {n for n, _ in R.b.values() if any(k in n for k in LOOSE_STORE)}      # per name, once (a grand room has half a million cells)
     for p, (n, _) in list(R.b.items()):
-        if not any(k in n for k in LOOSE_STORE): continue
+        if n not in loose: continue
         x, y, z = p
         col = [y]
         yy = y - 1
-        while any(k in R.get(x, yy, z) for k in LOOSE_STORE): col.append(yy); yy -= 1
+        while R.get(x, yy, z) in loose: col.append(yy); yy -= 1
         yy = y + 1
-        while any(k in R.get(x, yy, z) for k in LOOSE_STORE): col.append(yy); yy += 1
+        while R.get(x, yy, z) in loose: col.append(yy); yy += 1
         if any(solid_side(x, c, z) for c in col): continue
         for c in col: R.air(x, c, z); out["lone " + n.split(":")[-1]] += 1
-    books = [p for p, (n, _) in R.b.items() if any(k in n for k in BOOKS)]
+    booky = {n for n, _ in R.b.values() if any(k in n for k in BOOKS)}
+    books = [p for p, (n, _) in R.b.items() if n in booky]
     keep = [p for p in books if any(any(k in R.get(p[0] + dx, p[1] + dy, p[2] + dz) for k in BOOK_REST)
                                     for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0)))][:2]
     for p in books:

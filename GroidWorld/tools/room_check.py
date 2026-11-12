@@ -46,17 +46,15 @@ def _rd(f, t):
 
 
 def load(path):
-    raw = open(path, "rb").read()
-    if raw[:2] == b"\x1f\x8b": raw = gzip.decompress(raw)
-    f = io.BytesIO(raw); f.read(1); _rd(f, 8); r = _rd(f, 10)
-    pal = r.get("palette") or r["palettes"][0]
+    import fastnbt
+    size, pal, blocks, ents = fastnbt.structure(path)
     g, props, nbt = {}, {}, {}
-    for b in r["blocks"]:
-        st = pal[b["state"]]; n = st["Name"].split(":", 1)[-1]
-        if n in AIR: continue
-        p = tuple(b["pos"]); g[p] = st["Name"]; props[p] = st.get("Properties", {})
-        if "nbt" in b: nbt[p] = b["nbt"]
-    return tuple(r["size"]), g, props, nbt, r.get("entities", [])
+    for x, y, z, st, bn in blocks:
+        name, pr = pal[st]
+        if name.split(":", 1)[-1] in AIR: continue
+        p = (x, y, z); g[p] = name; props[p] = pr
+        if bn is not None: nbt[p] = bn
+    return size, g, props, nbt, ents
 
 
 def has(name, words): return any(w in name for w in words)
@@ -70,47 +68,65 @@ def _solid_name(n):
     return not has(n, PASS)
 
 
+@functools.lru_cache(maxsize=None)
+def _kind(n):
+    """Everything the walk asks of a block name, worked out once per name: (tall, climb, fluid, low, slab, stairs, lava, teleporter)."""
+    tall = has(n, ("_bars", "fence", "_wall")) and not has(n, ("wall_torch", "wall_sign", "wall_banner", "wall_head", "wall_skull", "wall_fan"))
+    return (tall, has(n, CLIMB), has(n, FLUID) and "lava" not in n, has(n, LOW), "slab" in n, "stairs" in n, "lava" in n, "teleporter" in n)
+
+
+_NONE = _kind("")
+
+
 class Walk:
     def __init__(self, size, g, props, jumps=True, cache=False):
         """{jumps}: a player may hop up onto a full block (a jump). The delve's rooms are checked without (delve_kit): every way up is a
         stair or a slab, the top step flush with the floor it reaches, so climbing a level never needs a jump."""
         self.size, self.g, self.props, self.jumps = size, g, props, jumps
         # {cache}: remember stand() and moves() per cell. Only for a walker whose blocks no longer change (door_audit): the walks repeat the same cells.
-        self._stand = {} if cache else None
+        self._stand = {}                 # stand() per cell is always remembered: a walk never changes its blocks (GROID 2026-11-11, speed)
         self._moves = {} if cache else None
 
     def solid(self, p):
         n = self.g.get(p)
         return False if n is None else _solid_name(n)
 
+    def k(self, p):
+        n = self.g.get(p)
+        return _NONE if n is None else _kind(n)
+
     def tall(self, p):                     # fences, walls and bars are 1.5 high: nothing steps onto them
-        n = self.g.get(p, "")
-        return has(n, ("_bars", "fence", "_wall")) and not has(n, ("wall_torch", "wall_sign", "wall_banner", "wall_head", "wall_skull", "wall_fan"))
+        return self.k(p)[0]
 
     def top_half(self, p):
+        k = self.k(p)
+        if not (k[4] or k[5]): return False
         pr = self.props.get(p, {})
-        return has(self.g.get(p, ""), ("slab", "stairs")) and (pr.get("half") == "top" or pr.get("type") == "top")
+        return pr.get("half") == "top" or pr.get("type") == "top"
 
-    def low(self, p): return has(self.g.get(p, ""), LOW) and self.props.get(p, {}).get("type") != "double" and self.props.get(p, {}).get("half") != "top"
+    def low(self, p):
+        if not self.k(p)[3]: return False
+        pr = self.props.get(p, {})
+        return pr.get("type") != "double" and pr.get("half") != "top"
 
     def surf(self, p, leaving=False):
         """How high a player standing with feet in cell p really stands: half a block lower on a bottom slab; on a stair, half a block lower
         stepping onto it and full height leaving it (its back half is a whole block: a flight is a run of half steps)."""
         x, y, z = p
         u = (x, y - 1, z)
-        n = self.g.get(u, "")
+        k = self.k(u)
+        if not (k[4] or k[5]): return y
         if self.top_half(u) or self.props.get(u, {}).get("type") == "double": return y
-        if has(n, ("slab",)): return y - 0.5
-        if has(n, ("stairs",)): return y if leaving else y - 0.5
-        return y
+        if k[4]: return y - 0.5
+        return y if leaving else y - 0.5
 
     def smooth(self, a, b):
         """Whether b is reached from a without a jump: a rise of a step (0.6) at most."""
         return self.jumps or self.surf(b) - self.surf(a, leaving=True) <= 0.6
 
-    def climb(self, p): return has(self.g.get(p, ""), CLIMB)
+    def climb(self, p): return self.k(p)[1]
 
-    def fluid(self, p): return has(self.g.get(p, ""), FLUID) and "lava" not in self.g.get(p, "")
+    def fluid(self, p): return self.k(p)[2]
 
     def clear(self, p, h=2):
         x, y, z = p
@@ -128,7 +144,7 @@ class Walk:
         if not (0 <= x < self.size[0] and 0 <= z < self.size[2] and 0 <= y < self.size[1]): return False
         under = (x, y - 1, z)
         if self.solid(p): return False
-        if "lava" in self.g.get(p, "") or "lava" in self.g.get(under, ""): return False        # nobody stands in or on lava: a pit of it is a hazard, not floor
+        if self.k(p)[6] or self.k(under)[6]: return False        # nobody stands in or on lava: a pit of it is a hazard, not floor
         if self.solid((x, y + 1, z)) and not (self.low(under) and self.top_half((x, y + 1, z))): return False   # on a slab or step, a top-half block overhead leaves room
         if self.solid(under) and not self.tall(under): return True
         return self.climb(p) or self.climb(under) or self.fluid(p) or self.fluid(under)

@@ -52,7 +52,7 @@ public final class Delve {
     private enum State { ROAM, FIGHT, BOSS }
 
     /** A pedestal: stand on it to choose. {@code group}: the pedestals that go away together. */
-    private record Ped(int group, BlockPos pos, Entity label, @Nullable Entity icon, BooleanSupplier pick, BlockState under) {}
+    private record Ped(int group, BlockPos pos, @Nullable Entity label, @Nullable Entity icon, BooleanSupplier pick, Map<BlockPos, BlockState> restore, Shrines.Tier tier) {}
 
     /** A heap of Fragments or a key lying on the floor: picked up by walking close (a Fragment never enters the inventory; a key does). */
     private record Pick(ItemEntity e, int value, boolean key, long born) {}
@@ -346,8 +346,7 @@ public final class Delve {
         descend(p);
         int coin = (perk("old_coin") ? 20 : 0) + (perk("purse") ? 40 : 0);
         if (Pact.has(pact, 6)) coin /= 2;
-        fragments += coin + mem.carried;
-        mem.carried = 0;
+        fragments += coin;                                                                        // the bank stays banked: the starting shop spends it (Bank)
         Remembrance.changed(p.server);
         altar(p);
     }
@@ -470,7 +469,7 @@ public final class Delve {
                 Remembrance.changed(p.server);
                 build.unlocked.add(u.id());
                 level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
-                say(p, "Unlocked: " + u.name() + ".");
+                say(p, u.name());
                 if (u.id().startsWith("class_") && floorNo == 0 && clearedHere == 0) {
                     Classes.Cls c = Classes.of(u.id().substring(6));
                 }
@@ -503,12 +502,12 @@ public final class Delve {
             if (i < 0 || i >= ev.options().size()) return false;
             Events.Option o = ev.options().get(i);
             if (!affords(p, o)) {
-                say(p, "You cannot pay that.");
+                say(p, "Can't pay");
                 return false;
             }
             pay(p, o);
             boolean hit = o.chance() >= 1 || rnd.nextDouble() < o.chance();
-            if (o.chance() < 1) say(p, hit ? "Fortune smiles." : "Fortune turns away.");
+            if (o.chance() < 1) level.playSound(null, p.blockPosition(), hit ? SoundEvents.PLAYER_LEVELUP : SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.8f, hit ? 1.5f : 0.8f);
             c.cleared = true;
             run(p, c, new ArrayList<>(hit ? o.gain() : o.fail()));
             return true;
@@ -573,7 +572,7 @@ public final class Delve {
                     Boon k = left.get(rnd.nextInt(left.size()));
                     build.curses.add(k);
                     build.apply(p);
-                    say(p, "Cursed: " + k.name() + ". " + k.desc());
+                    say(p, "Cursed: " + k.name());
                 }
                 default -> { }
             }
@@ -639,16 +638,53 @@ public final class Delve {
         });
         ped(entranceGroup, spots.get(1), Component.literal("Class").withStyle(net.minecraft.ChatFormatting.AQUA), DelveItems.key(theme.id()), () -> {
             if (floorNo > 0 || clearedHere > 0) {
-                say(p, "Too late to change class.");
+                say(p, "Too late");
                 return false;
             }
             prepareClass(p);
             return false;
         });
+        startShop(p, s, spots(s, 6, s.center).subList(2, 6));
         Runnable relic = facet == Facet.RELIQUARY ? () -> relicPick(p, () -> { }) : () -> { };
         Runnable gift = perk("first_gift") && !Pact.has(pact, 6) ? () -> draft(p, s, 0, relic) : relic;
         if (perk("armoury_key")) gearPick(p, s, RunLoot.Source.VAULT, gift);
         else gift.run();
+    }
+
+    /**
+     * The starting shop (Bank): beside the entrance altar, what the bank can buy, each priced in banked Fragments and shown only when affordable. A buy
+     * takes its price from the bank first (saved at once), then gives; each is bought once a run. The purse draws banked Fragments into the run.
+     */
+    private void startShop(ServerPlayer p, Floor.Chamber s, List<BlockPos> at) {
+        int i = 0;
+        for (Bank.Offer o : Bank.Offer.values()) {
+            if (!Bank.affords(mem.carried, o) || i >= at.size()) continue;
+            int g = ++groups;
+            int shown = Bank.cost(mem.carried, o);
+            ItemStack icon = switch (o) {
+                case BOON -> DelveItems.rune("Edge");
+                case GEAR -> new ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+                case RELIC -> new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD);
+                case PURSE -> DelveItems.fragment(5);
+            };
+            ped(g, at.get(i++), Component.literal(o.label + "\n").withStyle(net.minecraft.ChatFormatting.GOLD)
+                    .append(Component.literal(shown + " banked").withStyle(net.minecraft.ChatFormatting.WHITE)), icon, Shrines.Tier.UNCOMMON, () -> {
+                int cost = Bank.cost(mem.carried, o);
+                if (cost <= 0) return false;
+                mem.carried -= cost;                                                                   // paid before it is given: no buy twice, no bank below zero
+                Remembrance.changed(p.server);
+                switch (o) {
+                    case BOON -> draft(p, s, 0, () -> { });
+                    case GEAR -> gearPick(p, s, RunLoot.Source.VAULT, () -> { });
+                    case RELIC -> relicPick(p, () -> { });
+                    case PURSE -> {                                                                         // 1:1, never through the run's Fragment multiplier
+                        fragments += cost;
+                        level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1f, 1.2f);
+                    }
+                }
+                return true;
+            });
+        }
     }
 
     /** A card of the column look; {@code icon}: one of the delve's own icons. */
@@ -711,7 +747,7 @@ public final class Delve {
         ItemStack evolved = Classes.evolve(p, cl, evolvePath, step, from, mem.has("trial_" + cl.base() + "_2"), rnd);
         if (!evolved.isEmpty()) {
             discover(p, evolved);
-            say(p, "Your weapon becomes " + evolved.getHoverName().getString() + ".");
+            say(p, evolved.getHoverName().getString());
         }
     }
 
@@ -802,7 +838,8 @@ public final class Delve {
         p.setHealth(p.getMaxHealth() * 0.3f);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 4, false, false));
         level.playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.7f, 1.3f);
-        say(p, "Second Wind: you survive with 30% health.");
+        level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY() + 1, p.getZ(), 40, 0.4, 0.8, 0.4, 0.3);
+        level.playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.8f, 1.2f);
         return true;
     }
 
@@ -847,7 +884,7 @@ public final class Delve {
         p.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), 0f);
         p.fallDistance = 0;
         level.sendParticles(ParticleTypes.PORTAL, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 30, 0.5, 1, 0.5, 0.1);
-        p.displayClientMessage(Component.literal(theme.name() + ". Floor " + (floorNo + 1) + "." + (route.mutator() != null ? " " + route.mutator().label + "." : "")), true);
+        p.displayClientMessage(Component.literal("Floor " + (floorNo + 1) + (route.mutator() != null ? " · " + route.mutator().label : "")), true);
         hold = 60;
         GroidCinematics.LOG.info("[delve] floor {} of {}: {} rooms ({})", floorNo + 1, theme.id(), floor.rooms.size(), describeRooms());
         checkFloor(p);                                                                             // a floor with no fight rooms opens at once
@@ -1036,6 +1073,9 @@ public final class Delve {
             }
         }
         if (hold > 0) hold--;
+        if (age % 10 == 0) for (Ped d : peds) Shrines.breathe(level, d.pos(), d.tier(), age);
+        if (age % 10 == 0) hazards(p);
+        if (age % 5 == 0) secrets(p);
         if (age % 5 == 0) hud(p, true);
         return null;
     }
@@ -1044,7 +1084,7 @@ public final class Delve {
     private void clock(ServerPlayer p) {
         int left = MemoryRealm.DELVE_LIMIT_TICKS - age;
         if (left == 20 * 60 * 10 || left == 20 * 60 * 5 || left == 20 * 60) {
-            say(p, left / 1200 + (left == 1200 ? " minute" : " minutes") + " left in this run.");
+            say(p, left / 1200 + " min left");
             level.playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1f, 0.6f);
         }
     }
@@ -1052,17 +1092,17 @@ public final class Delve {
     /** The Dread (docs/delve/OVERHAUL.md section 4): time on a floor is a budget. A warning, then a hunter every two minutes; between fights they wait for the next one. */
     private void dread(ServerPlayer p) {
         floorAge++;
-        if (floorAge == dreadDue - 1200 && floorAge > 0) say(p, "A hunter comes in a minute if you stay on this floor.");
+        if (floorAge == dreadDue - 1200 && floorAge > 0) level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_NEARBY_CLOSER, SoundSource.HOSTILE, 0.8f, 0.8f);
         if (floorAge < dreadDue) return;
         dreadDue += 2400;
         level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_NEARBY_CLOSER, SoundSource.HOSTILE, 1f, 0.7f);
         if (fight != null && fight.goal != Goal.BOSS) {
             fight.hunter(p);
-            say(p, "You stayed too long: a hunter comes for you.");
+            say(p, "Hunted");
         } else {
             huntersOwed++;
             director.dread = Math.min(1.0, director.dread + 0.15);
-            say(p, "You stayed too long: a hunter joins your next fight.");
+            say(p, "Hunted");
         }
     }
 
@@ -1073,7 +1113,7 @@ public final class Delve {
         p.fallDistance = 0;
         p.setHealth(Math.max(1f, p.getHealth() - p.getMaxHealth() * 0.25f));
         level.playSound(null, s, SoundEvents.PLAYER_HURT, SoundSource.PLAYERS, 1f, 0.8f);
-        say(p, "You fall. The keep sets you back.");
+        level.playSound(null, p.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8f, 0.7f);
     }
 
     // ---- walking into a room ----
@@ -1081,6 +1121,7 @@ public final class Delve {
     private void enter(ServerPlayer p, Floor.Chamber c) {
         c.visited = true;
         dropSigns(c);
+        features(c, !c.kind.fights);
         switch (c.kind) {
             case COMBAT, ELITE -> fightIn(p, c);
             case GUARDIAN -> {
@@ -1161,13 +1202,11 @@ public final class Delve {
         int g = ++groups;
         boolean trapped = rnd.nextInt(3) == 0, rich = rnd.nextInt(6) == 0;
         int pay = (rich ? 20 : 6) + depth();
-        ped(g, spots(c, 1, p.blockPosition()).get(0), Component.literal(rich ? "A sealed cache" : "A cache").withStyle(net.minecraft.ChatFormatting.YELLOW),
-                new ItemStack(rich ? net.minecraft.world.item.Items.ENDER_CHEST : net.minecraft.world.item.Items.CHEST), () -> {
-            level.playSound(null, c.center, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 1f, 1f);
+        ped(g, spots(c, 1, p.blockPosition()).get(0), Component.literal(rich ? "Sealed cache" : "Cache").withStyle(rich ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.YELLOW),
+                new ItemStack(rich ? net.minecraft.world.item.Items.ENDER_CHEST : net.minecraft.world.item.Items.CHEST), rich ? Shrines.Tier.UNCOMMON : Shrines.Tier.COMMON, () -> {
             award(pay, Vec3.atCenterOf(c.center));
             if (trapped) {
                 level.playSound(null, c.center, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, 1.6f);
-                say(p, "It was trapped!");
                 roam(p, c, 3 + depth() / 6);
             }
             if (rich) gearPick(p, c, RunLoot.Source.ELITE, () -> { });
@@ -1199,7 +1238,7 @@ public final class Delve {
         state = State.FIGHT;
         Goal g = fight.goal;
         String what = g == Goal.PURGE ? c.kind.label + "." : g.label + ": " + g.desc;
-        say(p, what + (c.mutator != null ? " " + c.mutator.label + ": " + c.mutator.desc : "") + " The doors are barred.");
+        if (g != Goal.PURGE || c.mutator != null) say(p, (g != Goal.PURGE ? g.label : "") + (c.mutator != null ? (g != Goal.PURGE ? " · " : "") + c.mutator.label : ""));
         for (; huntersOwed > 0; huntersOwed--) fight.hunter(p);
         director.dread = 0;
         DelveEvents.fire(this, p, "room_start", null, build.power, false);
@@ -1216,14 +1255,13 @@ public final class Delve {
         String who = v != null ? v.name() + (v.title().isEmpty() ? "" : ", " + v.title()) : "Something old";
         BlockPos at = spots(c, 1, p.blockPosition()).get(0);
         int g = ++groups;
-        ped(g, at, Component.literal("Challenge" + NL).withStyle(net.minecraft.ChatFormatting.RED).append(Component.literal(who + NL + "Optional. Pays a relic, a gem and Fragments." + NL + "Stand here to begin.")
-                .withStyle(net.minecraft.ChatFormatting.WHITE)), () -> {
+        ped(g, at, Component.literal("Challenge" + NL).withStyle(net.minecraft.ChatFormatting.RED).append(Component.literal(who).withStyle(net.minecraft.ChatFormatting.WHITE)),
+                Shrines.Tier.SPECIAL, () -> {
             if (state != State.ROAM) return false;
             nemesisIn(p, c);
             return true;
         });
         level.playSound(null, at, SoundEvents.SOUL_ESCAPE, SoundSource.BLOCKS, 1.2f, 0.6f);
-        say(p, "An optional boss sleeps here. Stand on the shrine to wake it.");
     }
 
     /**
@@ -1252,7 +1290,6 @@ public final class Delve {
         fight = Fight.variant(level, c, theme, director, depth(), unquiet, rnd, host, p, m, v, strength, List.of(), escort);
         offered = false;
         state = State.FIGHT;
-        say(p, c.kind.label + ": " + v.name() + ". The doors are barred.");
         DelveEvents.fire(this, p, "room_start", null, build.power, false);
     }
 
@@ -1267,7 +1304,6 @@ public final class Delve {
         Entity e = id == null ? null : level.getEntity(id);
         if (!(e instanceof Mob m)) {
             c.cleared = true;
-            say(p, "The room is empty. Whatever waited here has gone.");
             return;
         }
         m.teleportTo(c.center.getX() + 0.5, c.center.getY(), c.center.getZ() + 0.5);
@@ -1279,7 +1315,6 @@ public final class Delve {
         fight = Fight.boss(level, c, theme, director, depth(), unquiet, rnd, host, p, m, List.of(), 1);
         offered = false;
         state = State.FIGHT;
-        say(p, "An optional boss. The doors are barred.");
         DelveEvents.fire(this, p, "room_start", null, build.power, false);
     }
 
@@ -1313,7 +1348,7 @@ public final class Delve {
         floor.lock(c);
         UUID id = null;
         if (MinotaurBout.ID.equals(theme.boss())) {                                             // Asterion's Minotaur fights only in its own arena
-            say(p, "The labyrinth opens onto its heart. Something vast is coming.");
+            level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 0.7f, 0.6f);
             minotaur = MinotaurBout.begin(level, p);
             if (minotaur) {
                 minotaurWake = 40;
@@ -1327,7 +1362,6 @@ public final class Delve {
             if (m != null) {
                 boss = m.getUUID();
                 state = State.BOSS;
-                say(p, "Something waits at the end.");
                 endEvents();
                 fight = Fight.variant(level, c, theme, director, depth(), unquiet, rnd, host, p, m, v, 1.0, bossRules, 0);
                 DelveEvents.fire(this, p, "room_start", null, build.power, false);
@@ -1358,7 +1392,6 @@ public final class Delve {
         }
         boss = id;
         state = State.BOSS;
-        say(p, "Something waits at the end.");
         if (level.getEntity(id == null ? new UUID(0, 0) : id) instanceof Mob m) {                   // the run's rule on top of the mod's own fight
             endEvents();
             fight = Fight.boss(level, c, theme, director, depth(), unquiet, rnd, host, p, m, bossRules, 1 + director.bonusTraits);
@@ -1397,7 +1430,7 @@ public final class Delve {
         int g = ++groups;
         List<BlockPos> spots = spots(c, 2, p.blockPosition());
         pedCooldown = 40;
-        ped(g, spots.get(0), Component.literal("Take reward\n").withStyle(net.minecraft.ChatFormatting.GOLD).append(Component.literal(trialSpoils(c, won)).withStyle(net.minecraft.ChatFormatting.WHITE)), () -> {
+        ped(g, spots.get(0), Component.literal("Take reward\n").withStyle(net.minecraft.ChatFormatting.GOLD).append(Component.literal(trialSpoils(c, won)).withStyle(net.minecraft.ChatFormatting.WHITE)), Shrines.Tier.RARE, () -> {
             claim(p, c, won);
             return true;
         });
@@ -1406,7 +1439,7 @@ public final class Delve {
             fight.nextRound(p);
             return true;
         });
-        say(p, "Round " + won + " won. Take your reward, or fight on.");
+        level.playSound(null, c.center, SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8f, 1.2f);
     }
 
     private static String trialSpoils(Floor.Chamber c, int round) {
@@ -1471,6 +1504,7 @@ public final class Delve {
         }
         clearedHere++;
         c.cleared = true;
+        features(c, true);
         spoils.fight();
         if (route.rich() || c.mutator == Mutator.FRENZY) award(8, p.position());
         restock(p);
@@ -1496,12 +1530,12 @@ public final class Delve {
             case FRAGMENTS -> award(10 + depth(), p.position());
             case HEAL -> {
                 p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.4f * Pact.healMult(pact)));
-                say(p, "The room mends you.");
+                level.sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1.5, p.getZ(), 6, 0.5, 0.4, 0.5, 0);
             }
             case VITALITY -> {
                 build.vitality++;
                 build.apply(p);
-                say(p, "Your vigor grows (+1 heart).");
+                say(p, "+1 heart");
             }
             case RELIC -> relicPick(p, () -> { });
             default -> { }
@@ -1515,7 +1549,7 @@ public final class Delve {
         Remembrance.changed(p.server);
         spoils.firstKill();
         Encounters.Variant v = Encounters.variant(foe);
-        say(p, "First time: " + (v == null ? foe : v.name()) + " felled. +" + Spoils.E_FIRST + " Points.");
+        say(p, "+" + Spoils.E_FIRST + " Points");
     }
 
     /** A bow with few arrows gets eight back when a room is cleared: no run ends for want of ammunition. */
@@ -1554,7 +1588,8 @@ public final class Delve {
         gateOpen = true;
         floor.gate(true);
         level.playSound(null, p.blockPosition(), SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 0.5f, 1.2f);
-        say(p, "Enough is quiet. The way to the " + (floor.rooms.get(1).kind == RoomKind.BOSS ? "end" : "guardian") + " stands open. The other rooms are yours to take or leave.");
+        level.playSound(null, p.blockPosition(), SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 1f, 0.6f);
+        say(p, "The way opens");
     }
 
     /** After the guardian's boon: the ways down, on pedestals in its room. */
@@ -1577,7 +1612,6 @@ public final class Delve {
                 return true;
             });
         }
-        say(p, "Choose the way down.");
     }
 
     // ---- quiet rooms and rewards: the player chooses by standing on a pedestal ----
@@ -1594,7 +1628,7 @@ public final class Delve {
         openPick(p, "Choose a boon", cards, cost, -1, i -> {
             if (i == -2) {
                 if (fragments < cost) {
-                    say(p, "Not enough Fragments (" + cost + ").");
+                    say(p, "Need " + cost);
                     return false;
                 }
                 fragments -= cost;
@@ -1655,7 +1689,7 @@ public final class Delve {
             int fee = Pact.price(pact, 25);
             ped(g, spots.get(n), Component.literal("Cleanse\n" + fee + " Fragments: lift your oldest curse").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
                 if (fragments < fee || build.curses.isEmpty()) {
-                    say(p, "Not enough Fragments (" + fee + ").");
+                    say(p, "Need " + fee);
                     return false;
                 }
                 fragments -= fee;
@@ -1685,7 +1719,7 @@ public final class Delve {
         ped(g, spots.get(1), Component.literal("Full rest\n" + Pact.price(pact, 20) + " Fragments: full heal, lift all curses").withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
             int fee = Pact.price(pact, 20);
             if (fragments < fee) {
-                say(p, "Not enough Fragments (" + fee + ").");
+                say(p, "Need " + fee);
                 return false;
             }
             fragments -= fee;
@@ -1702,9 +1736,9 @@ public final class Delve {
         level.playSound(null, c.center, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 1f, 1f);
         int g = ++groups;
         List<BlockPos> spots = spots(c, 2);
-        ped(g, spots.get(0), Component.literal("The vault\nSpend a key: gear, Fragments, a rare boon").withStyle(net.minecraft.ChatFormatting.GOLD), DelveItems.key(theme.id()), () -> {
+        ped(g, spots.get(0), Component.literal("The vault").withStyle(net.minecraft.ChatFormatting.GOLD), DelveItems.key(theme.id()), Shrines.Tier.MAJOR, () -> {
             if (!spendKey(p)) {
-                say(p, "Locked. A key lies with the elites.");
+                say(p, "Needs a key");
                 return false;
             }
             level.playSound(null, c.center, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 1.3f);
@@ -1712,7 +1746,7 @@ public final class Delve {
             gearPick(p, c, RunLoot.Source.VAULT, () -> draft(p, c, 1, () -> c.cleared = true));
             return false;
         });
-        ped(g, spots.get(1), Component.literal("The coffers\nPrise them open: " + (10 + depth()) + " Fragments").withStyle(net.minecraft.ChatFormatting.YELLOW), DelveItems.fragment(5), () -> {
+        ped(g, spots.get(1), Component.literal("Coffers: " + (10 + depth())).withStyle(net.minecraft.ChatFormatting.GREEN), DelveItems.fragment(5), Shrines.Tier.UNCOMMON, () -> {
             award(10 + depth(), Vec3.atCenterOf(c.center));
             c.cleared = true;
             return true;
@@ -1804,9 +1838,9 @@ public final class Delve {
             if (s.isEmpty()) continue;
             int price = Pact.price(pact, priceOf(s));
             Ped[] self = new Ped[1];
-            self[0] = ped(g, spots.get(i), Component.literal(s.getHoverName().getString() + "\n" + price + " Fragments").withStyle(net.minecraft.ChatFormatting.WHITE), s, () -> {
+            self[0] = ped(g, spots.get(i), Component.literal(s.getHoverName().getString() + "\n" + price + " Fragments").withStyle(net.minecraft.ChatFormatting.WHITE), s, Shrines.Tier.COMMON, () -> {
                 if (fragments < price) {
-                    say(p, "Not enough Fragments (" + price + ").");
+                    say(p, "Need " + price);
                     return false;
                 }
                 fragments -= price;
@@ -1814,7 +1848,7 @@ public final class Delve {
                 gearPicks++;
                 discover(p, s);
                 level.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 0.8f, 1.1f);
-                say(p, "Bought " + s.getHoverName().getString() + ".");
+                level.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.6f, 1.2f);
                 clearOne(self[0]);
                 return false;
             });
@@ -1822,7 +1856,7 @@ public final class Delve {
         int draught = Pact.price(pact, 30);
         if (build.oath == null || !build.oath.noShopHeal()) ped(g, spots.get(kinds.length), Component.literal("Healing draught\n" + draught + " Fragments: heal 40%").withStyle(net.minecraft.ChatFormatting.GREEN), () -> {
             if (fragments < draught) {
-                say(p, "Not enough Fragments (" + draught + ").");
+                say(p, "Need " + draught);
                 return false;
             }
             fragments -= draught;
@@ -1834,7 +1868,7 @@ public final class Delve {
             ItemStack r = rel.get(0);
             int price = Pact.price(pact, 60 + CurioPool.tierOf(r) * 55);
             Ped[] self = new Ped[1];
-            self[0] = ped(g, spots.get(kinds.length + 2), Component.literal(r.getHoverName().getString() + "\nRelic: " + price + " Fragments").withStyle(net.minecraft.ChatFormatting.AQUA), r, () -> {
+            self[0] = ped(g, spots.get(kinds.length + 2), Component.literal(r.getHoverName().getString() + "\n" + price + " Fragments").withStyle(net.minecraft.ChatFormatting.AQUA), r, Shrines.Tier.UNCOMMON, () -> {
                 if (!spend(p, price)) return false;
                 clearOne(self[0]);
                 giveRelic(p, r);
@@ -1844,7 +1878,7 @@ public final class Delve {
         int cost = Pact.price(pact, Math.min(50, 8 + 6 * rolls));
         ped(g, spots.get(kinds.length + 1), Component.literal("New stock\n" + cost + " Fragments").withStyle(net.minecraft.ChatFormatting.GRAY), () -> {
             if (fragments < cost) {
-                say(p, "Not enough Fragments (" + cost + ").");
+                say(p, "Need " + cost);
                 return false;
             }
             fragments -= cost;
@@ -1882,7 +1916,7 @@ public final class Delve {
         boolean worn = CurioPool.equip(p, got);
         if (!worn && !p.getInventory().add(got)) p.drop(got, false);
         build.apply(p);
-        say(p, s.getHoverName().getString() + (worn ? ": equipped." : ": in your pack, no free slot for it."));
+        if (!worn) say(p, "In your pack");
     }
 
     /** A pick of three relics; a skip pays Fragments. With no relics to offer (a pack without those mods), a rare boon instead. */
@@ -1910,7 +1944,7 @@ public final class Delve {
 
     private boolean spend(ServerPlayer p, int cost) {
         if (fragments < cost) {
-            say(p, "Not enough Fragments (" + cost + ").");
+            say(p, "Need " + cost);
             return false;
         }
         fragments -= cost;
@@ -1951,8 +1985,16 @@ public final class Delve {
 
     /** A pedestal: stand on it to choose. {@code icon} floats over it (a rune for a boon's school, the gear itself in a shop). */
     private Ped ped(int g, BlockPos at, Component text, ItemStack icon, BooleanSupplier pick) {
-        BlockState under = level.getBlockState(at.below());
-        level.setBlock(at.below(), Blocks.CHISELED_DEEPSLATE.defaultBlockState(), 2);
+        return ped(g, at, text, icon, Shrines.Tier.CHOICE, pick);
+    }
+
+    private Ped ped(int g, BlockPos at, Component text, Shrines.Tier tier, BooleanSupplier pick) {
+        return ped(g, at, text, ItemStack.EMPTY, tier, pick);
+    }
+
+    /** A reward or a choice standing in the world: a shrine of its {@code tier} (Shrines), what it gives floating over it, a word or two over that. */
+    private Ped ped(int g, BlockPos at, Component text, ItemStack icon, Shrines.Tier tier, BooleanSupplier pick) {
+        Map<BlockPos, BlockState> restore = Shrines.raise(level, at, tier);
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.getX() + 0.5, at.getY() + 0.2, at.getZ() + 0.5, 6, 0.2, 0.1, 0.2, 0.01);
         Entity shown = null;
         if (!icon.isEmpty()) {
@@ -1968,20 +2010,123 @@ public final class Delve {
                 labels.add(shown);
             }
         }
-        Ped d = new Ped(g, at, label(at.above(2), text, 0.5), shown, pick, under);
+        Ped d = new Ped(g, at, text.getString().isBlank() ? null : label(at.above(2), text, 0.5), shown, pick, restore, tier);
         peds.add(d);
         return d;
     }
 
+    // ---- what a room holds besides its fight (docs/delve/GRAND_ROOMS.md): finds and hazards, data markers its builder set ----
+
+    /** A find waiting to be seen: it rises when the player comes near. */
+    private record Secret(BlockPos at, Shrines.Tier tier) {}
+
+    /** A place that hurts to stand in, shown all the time so it is never a surprise. */
+    private record Hazard(BlockPos at, String kind, int r) {}
+
+    private final List<Secret> secrets = new ArrayList<>();
+    private final List<Hazard> hazards = new ArrayList<>();
+
+    /** Room {@code c}'s markers come into play: its hazards when it is first entered, its finds when {@code finds} (a fight room's once it is won). */
+    private void features(Floor.Chamber c, boolean finds) {
+        for (RoomEvents.Mark m : c.events) {
+            if (m.kind().equals("hazard") && !c.visitedHazards) hazards.add(new Hazard(m.pos(), m.s("kind", "fumes"), Math.max(2, Math.min(10, m.i("r", 4)))));
+            if (!finds || !m.kind().equals("find")) continue;
+            Shrines.Tier t = Shrines.Tier.of(m.s("tier", "common"));
+            if (m.i("secret", 0) == 1) secrets.add(new Secret(m.pos(), t));
+            else find(m.pos(), t);
+        }
+        c.visitedHazards = true;
+        if (finds) c.events.removeIf(m -> m.kind().equals("find"));
+    }
+
+    /** A hidden find rises when the player is within five blocks of it, with a sound that turns the head. */
+    private void secrets(ServerPlayer p) {
+        for (var it = secrets.iterator(); it.hasNext(); ) {
+            Secret s = it.next();
+            if (s.at().distSqr(p.blockPosition()) > 25) continue;
+            it.remove();
+            level.playSound(null, s.at(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.5f, 0.5f);
+            find(s.at(), s.tier());
+        }
+    }
+
+    /**
+     * A find: a shrine of its tier, paying by tier. Common and uncommon pay Fragments; rare a pick of gear; special a relic; major a boon and gear.
+     * Fragments are dropped as orbs where it stands (the pickup sound tells how much).
+     */
+    private void find(BlockPos at, Shrines.Tier t) {
+        int g = ++groups;
+        ItemStack icon = switch (t) {
+            case COMMON, CHOICE -> DelveItems.fragment(3);
+            case UNCOMMON -> DelveItems.fragment(8);
+            case RARE -> new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
+            case SPECIAL -> new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD);
+            case MAJOR -> new ItemStack(net.minecraft.world.item.Items.NETHER_STAR);
+        };
+        ped(g, at, Component.empty(), icon, t, () -> {                                              // no words: the shrine says what it is
+            ServerPlayer p = level.getServer().getPlayerList().getPlayer(player);
+            if (p == null) return false;
+            Vec3 v = Vec3.atCenterOf(at);
+            switch (t) {
+                case COMMON, CHOICE -> award(6 + depth(), v);
+                case UNCOMMON -> award(14 + depth() * 2, v);
+                case RARE -> {
+                    award(10 + depth(), v);
+                    gearPick(p, last != null ? last : floor.rooms.get(0), RunLoot.Source.ELITE, () -> { });
+                }
+                case SPECIAL -> {
+                    award(10 + depth(), v);
+                    relicPick(p, () -> { });
+                }
+                case MAJOR -> {
+                    award(25 + depth() * 2, v);
+                    Floor.Chamber c = last != null ? last : floor.rooms.get(0);
+                    draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.VAULT, () -> { }));
+                }
+            }
+            return true;
+        });
+    }
+
+    /** Hazards breathe all the time (seen from afar) and bite while the player stands in them. */
+    private void hazards(ServerPlayer p) {
+        for (Hazard h : hazards) {
+            double x = h.at().getX() + 0.5, y = h.at().getY() + 0.3, z = h.at().getZ() + 0.5;
+            boolean in = p.blockPosition().distSqr(h.at()) <= h.r() * h.r() && Math.abs(p.getY() - h.at().getY()) < 4;
+            switch (h.kind()) {
+                case "soulfire" -> {
+                    level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y, z, 6, h.r() * 0.4, 0.3, h.r() * 0.4, 0.01);
+                    level.sendParticles(ParticleTypes.SOUL, x, y + 0.6, z, 1, h.r() * 0.4, 0.4, h.r() * 0.4, 0.02);
+                    if (in) p.addEffect(new MobEffectInstance(MobEffects.WITHER, 50, 0, false, true));
+                }
+                case "cold" -> {
+                    level.sendParticles(ParticleTypes.SNOWFLAKE, x, y + 0.5, z, 8, h.r() * 0.4, 0.6, h.r() * 0.4, 0.01);
+                    if (in) {
+                        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1, false, true));
+                        p.setTicksFrozen(Math.min(p.getTicksRequiredToFreeze() + 40, p.getTicksFrozen() + 25));
+                    }
+                }
+                default -> {                                                                    // fumes
+                    level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.55f, 0.85f, 0.2f), 2.2f),
+                            x, y + 0.8, z, 10, h.r() * 0.45, 0.8, h.r() * 0.45, 0);
+                    if (age % 40 == 0) level.playSound(null, h.at(), SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 0.6f);
+                    if (in) p.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0, false, true));
+                }
+            }
+        }
+    }
+
     /** One pedestal gone (a shop item bought), the others stay. */
     private void clearOne(Ped d) {
-        d.label().discard();
-        labels.remove(d.label());
+        if (d.label() != null) {
+            d.label().discard();
+            labels.remove(d.label());
+        }
         if (d.icon() != null) {
             d.icon().discard();
             labels.remove(d.icon());
         }
-        level.setBlock(d.pos().below(), d.under(), 2);
+        Shrines.lower(level, d.restore());
         peds.remove(d);
     }
 
@@ -2006,6 +2151,7 @@ public final class Delve {
         pedStoodOn = on.pos();
         pedCooldown = 30;
         if (on.pick().getAsBoolean()) {
+            level.playSound(null, on.pos(), Shrines.taken(on.tier()), SoundSource.BLOCKS, 1f, 1f);
             clearGroup(on.group());
             if (floor != null) checkFloor(p);
         }
@@ -2029,6 +2175,8 @@ public final class Delve {
     }
 
     private void clearLabels() {
+        secrets.clear();
+        hazards.clear();
         for (Wander w : wanderers) w.m().discard();
         wanderers.clear();
         for (Entity e : labels) e.discard();
@@ -2351,9 +2499,18 @@ public final class Delve {
         demo = null;
         clearLabels();
         if (floor != null) floor.clear();
-        floor = Floor.single(level, theme, id, o, rnd);
+        Theme set = theme;
+        if (id.contains(":")) {                                                                     // "toxic:acid_sump": a room of any set, in one run
+            String sid = id.substring(0, id.indexOf(':'));
+            id = id.substring(id.indexOf(':') + 1);
+            for (Theme t : DelveData.themes()) if (t.id().equals(sid)) set = t;
+        }
+        floor = Floor.single(level, set, id, o, rnd);
         if (floor == null) return false;
         Floor.Chamber c = floor.rooms.get(0);
+        features(c, true);                                                                          // its finds and hazards, as a player would meet them
+        for (Secret sc : new ArrayList<>(secrets)) find(sc.at(), sc.tier());
+        secrets.clear();
         BlockPos door = c.at.door(0).above();
         net.minecraft.core.Direction in = c.at.facing(0).getOpposite();
         BlockPos at = high ? door.relative(in, 2).above(Math.max(2, c.box().getYSpan() / 3)) : door.relative(in, 1);

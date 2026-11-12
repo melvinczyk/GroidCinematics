@@ -61,7 +61,7 @@ final class Floor {
         Bounty bounty = Bounty.NONE;
         /** The named foe of a miniboss, guardian, optional boss or boss room: an {@link Encounters} variant id, or null (the set has none). */
         @Nullable String foe;
-        boolean cleared, visited;
+        boolean cleared, visited, visitedHazards;
 
         Chamber(int idx, Layout.Placed at, Theme.Piece piece) {
             this.idx = idx;
@@ -286,6 +286,10 @@ final class Floor {
                     if (!inRoom(q)) level.setBlock(q, st, 2);
                 }
             }
+            if (k.cave() != null) {
+                caveDress(path, k.cave(), wall, floorB);
+                continue;
+            }
             for (int i = 3; i < path.size() - 2; i += 7) {
                 BlockPos c = path.get(i);
                 Direction go = Direction.getNearest(path.get(i + 1).getX() - c.getX(), 0, path.get(i + 1).getZ() - c.getZ());
@@ -296,6 +300,56 @@ final class Floor {
                 if (!inRoom(c.above(H2))) level.setBlock(c.above(H2), light.hasProperty(net.minecraft.world.level.block.LanternBlock.HANGING) ? light.setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true) : light, 2);
             }
         }
+    }
+
+    /**
+     * A loop through rock, not a hall (Theme.Cave): the walkway keeps three cells clear, but its edges bulge in and out, its roof drops in places, the floor
+     * is patched rough; the set's lamp is set in the rock, its growths cling to the walls and its pipe runs along the roof on the straights.
+     */
+    private void caveDress(List<BlockPos> path, Theme.Cave v, BlockState wall, BlockState floorB) {
+        int H = Layout.STITCH_HALF, H2 = Layout.STITCH_HEAD;
+        BlockState rough = state(v.rough()), lamp = state(v.lamp());
+        BlockState growth = v.growth() == null ? null : state(v.growth()), pipe = v.pipe() == null ? null : state(v.pipe());
+        java.util.Set<BlockPos> walk = new java.util.HashSet<>();
+        for (BlockPos c : path) for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) walk.add(c.offset(a, 0, b));
+        for (int i = 1; i < path.size() - 1; i++) {
+            BlockPos c = path.get(i);
+            BlockPos n = path.get(i + 1);
+            Direction go = Direction.getNearest(n.getX() - c.getX(), 0, n.getZ() - c.getZ());
+            if (go.getAxis().isVertical()) continue;
+            Direction across = go.getClockWise();
+            boolean flat = n.getY() == c.getY() && path.get(i - 1).getY() == c.getY();
+            long h = c.asLong() * 0x9E3779B97F4A7C15L;
+            for (int side : new int[]{-H, H}) {
+                BlockPos edge = c.relative(across, side);
+                if (inRoom(edge) || walk.contains(edge)) continue;
+                int bump = (int) ((h >>> (side > 0 ? 7 : 13)) & 7);
+                if (flat && bump < 3) for (int y = 1; y <= (bump == 0 ? 2 : 1); y++) put(edge.above(y), wall);       // the wall bulges in
+                if (bump >= 3) for (int y = 1; y <= 1 + (bump & 1); y++) put(edge.above(H2 - y + 1), wall);              // a lower roof at the edge
+                long g = (h >>> 21) & 15;
+                if (growth != null && g < 2 && level.getBlockState(edge.above(2)).isAir() && growth.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING))
+                    put(edge.above(2), growth.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING, across.getOpposite().getAxisDirection().getStep() * side < 0 ? across : across.getOpposite()));
+            }
+            if (((h >>> 30) & 3) == 0 && !inRoom(c)) put(c, rough);                                       // rough floor in patches
+            if (((h >>> 33) & 3) == 0) for (int s2 = -1; s2 <= 1; s2 += 2) { BlockPos q = c.relative(across, s2); if (!inRoom(q)) put(q, rough); }
+            if (i % 6 == 3) {                                                                                    // light: the set's lamp in the rock face
+                BlockPos q = c.relative(across, (i / 6) % 2 == 0 ? H + 1 : -H - 1).above(2);
+                if (!inRoom(q)) put(q, lamp);
+            }
+            if (pipe != null && flat && !inRoom(c.relative(across, -H + 1).above(H2))) {                       // a pipe along the roof's corner
+                BlockPos q = c.relative(across, -H + 1).above(H2);
+                if (level.getBlockState(q).isAir()) {
+                    BlockState ps = pipe.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING)
+                            ? pipe.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING, go) : pipe;
+                    put(q, ps);
+                }
+            }
+            if (((h >>> 40) & 7) == 0 && level.getBlockState(c.above(H2)).isAir()) put(c.above(H2), wall);     // a hanging knob of rock
+        }
+    }
+
+    private void put(BlockPos q, BlockState s) {
+        level.setBlock(q, s, 2);
     }
 
     private boolean inRoom(BlockPos q) {
