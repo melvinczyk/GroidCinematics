@@ -14,10 +14,16 @@ import java.util.List;
 public record Theme(String id, String name, List<Piece> pieces, String start, String guardian, int rooms, List<Family> families, List<ResourceLocation> elites,
                     @Nullable ResourceLocation boss, ResourceLocation seal, ResourceLocation bars, @Nullable String bossRoom, Flow.Style flow, Corridor corridor) {
     /** A set's stone for the corridors that close loops (docs/delve/FLOW.md): walls, floor, the posts and lights along them, the steps of a flight. */
-    public record Corridor(ResourceLocation wall, ResourceLocation floor, ResourceLocation post, ResourceLocation light, ResourceLocation stairs) {
+    /**
+     * A loop's corridor. {@code cave} (null for a built one): a tunnel through rock instead of a hall: its walls bulge in, its roof drops, its floor is
+     * rough, lit by {@code cave.lamp} set in the rock, {@code cave.growth} on its walls, {@code cave.pipe} run along its roof (docs/delve/GRAND_ROOMS.md, "Toxic").
+     */
+    public record Corridor(ResourceLocation wall, ResourceLocation floor, ResourceLocation post, ResourceLocation light, ResourceLocation stairs, @javax.annotation.Nullable Cave cave) {
         static final Corridor PLAIN = new Corridor(new ResourceLocation("stone_bricks"), new ResourceLocation("stone_bricks"), new ResourceLocation("chiseled_stone_bricks"),
-                new ResourceLocation("lantern"), new ResourceLocation("stone_brick_stairs"));
+                new ResourceLocation("lantern"), new ResourceLocation("stone_brick_stairs"), null);
     }
+
+    public record Cave(ResourceLocation rough, ResourceLocation lamp, @javax.annotation.Nullable ResourceLocation growth, @javax.annotation.Nullable ResourceLocation pipe) {}
 
     public Theme(String id, String name, List<Piece> pieces, String start, String guardian, int rooms, List<Family> families, List<ResourceLocation> elites,
                  @Nullable ResourceLocation boss, ResourceLocation seal, ResourceLocation bars, @Nullable String bossRoom) {

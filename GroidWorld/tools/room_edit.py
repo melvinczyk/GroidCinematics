@@ -7,7 +7,7 @@
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import nbtlib
+import fastnbt
 import delve_kit as K
 
 
@@ -15,21 +15,20 @@ def _path(name): return os.path.join(K.STRUCTURES, name + ".nbt")
 
 
 def load(name, file=None):
-    """A template under structures/ by name, or any .nbt by {file}."""
-    f = nbtlib.load(file or _path(name))
-    sx, sy, sz = (int(v) for v in f["size"])
+    """A template under structures/ by name, or any .nbt by {file} (fastnbt: nbtlib took 24 s for a grand room)."""
+    size, pal, blocks, _ = fastnbt.structure(file or _path(name), typed_nbt=True)
+    sx, sy, sz = size
     R = K.Room(sx, sy, sz, 1)
-    pal = f["palette"]
-    for b in f["blocks"]:
-        x, y, z = (int(v) for v in b["pos"])
-        st = pal[int(b["state"])]
-        props = {str(k): str(v) for k, v in st.get("Properties", {}).items()}
-        R.b[(x, y, z)] = (str(st["Name"]), props)
-        if "nbt" in b: R.nbt[(x, y, z)] = _plain(b["nbt"])
+    pal = [(n, {str(k): str(v) for k, v in p.items()}) for n, p in pal]
+    for x, y, z, st, nbt in blocks:
+        n, props = pal[st]
+        R.b[(x, y, z)] = (n, dict(props))
+        if nbt is not None: R.nbt[(x, y, z)] = nbt
     return R
 
 
 def _plain(t):
+    import nbtlib
     """nbtlib tags -> the (type, value) tuples delve_kit writes."""
     if isinstance(t, nbtlib.Compound): return K.C({k: _plain(v) for k, v in t.items()})
     if isinstance(t, nbtlib.String): return K.S(str(t))

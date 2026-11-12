@@ -258,7 +258,7 @@ public final class MemoryRealm {
         int echoes = sp.echoes(run.pact);
         var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
         int pactBefore = rec.pact;
-        if (end == com.groid.cinematics.memory.delve.Spoils.End.LOST) rec.carried = run.delve.fragments() / 4;
+        rec.carried = com.groid.cinematics.memory.delve.Bank.afterRun(rec.carried, run.delve.fragments());   // a quarter of what is left, every run, into the bank
         rec.ended(echoes, end == com.groid.cinematics.memory.delve.Spoils.End.WON, run.pact);
         com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
         rec.log(run.delve.theme().name() + "|" + run.delve.className() + "|" + run.pact + "|" + end + "|" + run.delve.floorReached() + "|" + paid + "|" + echoes + "|" + run.delve.boonsHeld());

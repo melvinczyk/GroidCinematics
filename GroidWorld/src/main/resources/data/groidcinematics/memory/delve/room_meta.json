@@ -35,17 +35,17 @@
 "sz": 22,
 "w": 33
 },
-"groidcinematics:archaion/ancient_keep/fallen_castle": {
-"clear": 32,
-"d": 150,
-"doors": 8,
-"floor": 16867,
-"h": 92,
-"head": 12,
-"sx": 19,
-"sy": 3,
-"sz": 93,
-"w": 83
+"groidcinematics:archaion/ancient_keep/fallen_keep": {
+"clear": 22,
+"d": 97,
+"doors": 4,
+"floor": 8088,
+"h": 52,
+"head": 6,
+"sx": 70,
+"sy": 20,
+"sz": 80,
+"w": 101
 },
 "groidcinematics:archaion/ancient_keep/map_room": {
 "clear": 7,
@@ -72,15 +72,15 @@
 "w": 31
 },
 "groidcinematics:archaion/ancient_keep/prison_cavern": {
-"clear": 33,
+"clear": 29,
 "d": 159,
 "doors": 8,
 "floor": 26241,
 "h": 101,
-"head": 4,
-"sx": 130,
+"head": 46,
+"sx": 42,
 "sy": 3,
-"sz": 50,
+"sz": 60,
 "w": 151
 },
 "groidcinematics:archaion/ancient_keep/room_down": {
@@ -1164,15 +1164,15 @@
 "w": 31
 },
 "groidcinematics:asterion/delve/basilisk_lair": {
-"clear": 23,
+"clear": 17,
 "d": 89,
 "doors": 8,
-"floor": 9229,
+"floor": 9208,
 "h": 43,
 "head": 4,
-"sx": 14,
+"sx": 77,
 "sy": 3,
-"sz": 15,
+"sz": 13,
 "w": 89
 },
 "groidcinematics:asterion/delve/bone_climb": {
@@ -1836,15 +1836,15 @@
 "w": 29
 },
 "groidcinematics:asterion/delve/toreterror_arena": {
-"clear": 22,
+"clear": 26,
 "d": 101,
 "doors": 8,
 "floor": 10581,
 "h": 42,
 "head": 36,
-"sx": 55,
-"sy": 4,
-"sz": 49,
+"sx": 51,
+"sy": 3,
+"sz": 48,
 "w": 100
 },
 "groidcinematics:asterion/delve/vine_cistern": {
@@ -2146,6 +2146,18 @@
 "sy": 3,
 "sz": 11,
 "w": 17
+},
+"groidcinematics:copper/delve/copper_vein": {
+"clear": 16,
+"d": 95,
+"doors": 4,
+"floor": 7529,
+"h": 50,
+"head": 17,
+"sx": 42,
+"sy": 7,
+"sz": 80,
+"w": 97
 },
 "groidcinematics:copper/delve/copper_workshop": {
 "clear": 85,
@@ -2783,18 +2795,6 @@
 "sz": 6,
 "w": 15
 },
-"groidcinematics:copper/delve/thunder_court": {
-"clear": 35,
-"d": 93,
-"doors": 8,
-"floor": 8265,
-"h": 46,
-"head": 34,
-"sx": 40,
-"sy": 7,
-"sz": 46,
-"w": 85
-},
 "groidcinematics:copper/delve/tower_chamber": {
 "clear": 2,
 "d": 15,
@@ -3156,15 +3156,15 @@
 "w": 17
 },
 "groidcinematics:draugr/delve/barrow_churchyard": {
-"clear": 17,
+"clear": 12,
 "d": 60,
 "doors": 6,
 "floor": 3887,
 "h": 39,
-"head": 4,
-"sx": 61,
+"head": 22,
+"sx": 36,
 "sy": 5,
-"sz": 47,
+"sz": 45,
 "w": 75
 },
 "groidcinematics:draugr/delve/barrow_corner": {
@@ -3396,15 +3396,15 @@
 "w": 23
 },
 "groidcinematics:draugr/delve/barrow_stone_circle": {
-"clear": 21,
+"clear": 22,
 "d": 79,
 "doors": 8,
 "floor": 5179,
 "h": 34,
-"head": 4,
-"sx": 13,
+"head": 26,
+"sx": 36,
 "sy": 3,
-"sz": 65,
+"sz": 42,
 "w": 76
 },
 "groidcinematics:draugr/delve/barrow_tombs": {
@@ -3420,39 +3420,39 @@
 "w": 37
 },
 "groidcinematics:draugr/delve/barrow_watchtower": {
-"clear": 23,
+"clear": 16,
 "d": 51,
 "doors": 6,
-"floor": 3629,
+"floor": 3627,
 "h": 72,
-"head": 4,
-"sx": 39,
+"head": 38,
+"sx": 26,
 "sy": 3,
-"sz": 15,
+"sz": 35,
 "w": 75
 },
 "groidcinematics:draugr/delve/draugr_bastion": {
-"clear": 34,
+"clear": 18,
 "d": 153,
 "doors": 8,
 "floor": 41720,
 "h": 110,
 "head": 4,
-"sx": 20,
+"sx": 11,
 "sy": 14,
-"sz": 131,
+"sz": 53,
 "w": 236
 },
 "groidcinematics:draugr/delve/draugr_fort": {
-"clear": 21,
+"clear": 19,
 "d": 101,
 "doors": 8,
 "floor": 13952,
 "h": 54,
 "head": 4,
-"sx": 13,
+"sx": 12,
 "sy": 4,
-"sz": 88,
+"sz": 85,
 "w": 124
 },
 "groidcinematics:draugr/delve/flow_boss": {
@@ -3612,15 +3612,15 @@
 "w": 20
 },
 "groidcinematics:dwemer/delve/dwemer_observatory": {
-"clear": 22,
+"clear": 20,
 "d": 103,
 "doors": 8,
 "floor": 8482,
 "h": 52,
-"head": 4,
-"sx": 14,
+"head": 20,
+"sx": 21,
 "sy": 3,
-"sz": 87,
+"sz": 89,
 "w": 72
 },
 "groidcinematics:dwemer/delve/dwemer_passage_1": {
@@ -3684,15 +3684,15 @@
 "w": 35
 },
 "groidcinematics:dwemer/delve/dwemer_spires": {
-"clear": 26,
+"clear": 14,
 "d": 69,
 "doors": 4,
-"floor": 4600,
+"floor": 4595,
 "h": 43,
-"head": 35,
-"sx": 32,
-"sy": 3,
-"sz": 33,
+"head": 34,
+"sx": 35,
+"sy": 4,
+"sz": 28,
 "w": 69
 },
 "groidcinematics:dwemer/delve/dwemer_stair_down": {
@@ -4143,7 +4143,7 @@
 "clear": 19,
 "d": 102,
 "doors": 8,
-"floor": 14920,
+"floor": 14899,
 "h": 55,
 "head": 18,
 "sx": 19,
@@ -4236,15 +4236,15 @@
 "w": 19
 },
 "groidcinematics:frozen/delve/glacier_halls": {
-"clear": 21,
+"clear": 15,
 "d": 128,
 "doors": 8,
 "floor": 21906,
 "h": 56,
-"head": 5,
-"sx": 14,
+"head": 19,
+"sx": 116,
 "sy": 2,
-"sz": 67,
+"sz": 90,
 "w": 128
 },
 "groidcinematics:frozen/delve/glacier_heart": {
@@ -4859,18 +4859,6 @@
 "sz": 2,
 "w": 31
 },
-"groidcinematics:magnetic/delve/artificer_works": {
-"clear": 31,
-"d": 101,
-"doors": 8,
-"floor": 15864,
-"h": 67,
-"head": 4,
-"sx": 19,
-"sy": 3,
-"sz": 70,
-"w": 85
-},
 "groidcinematics:magnetic/delve/boss_arena": {
 "clear": 17,
 "d": 77,
@@ -5050,6 +5038,18 @@
 "sy": 2,
 "sz": 18,
 "w": 51
+},
+"groidcinematics:magnetic/delve/field_hollow_deep": {
+"clear": 13,
+"d": 95,
+"doors": 4,
+"floor": 7538,
+"h": 52,
+"head": 27,
+"sx": 47,
+"sy": 21,
+"sz": 47,
+"w": 95
 },
 "groidcinematics:magnetic/delve/field_ring": {
 "clear": 6,
@@ -5231,6 +5231,18 @@
 "sz": 6,
 "w": 17
 },
+"groidcinematics:magnetic/delve/lodestone_chasm": {
+"clear": 12,
+"d": 99,
+"doors": 4,
+"floor": 8773,
+"h": 54,
+"head": 6,
+"sx": 38,
+"sy": 13,
+"sz": 61,
+"w": 101
+},
 "groidcinematics:magnetic/delve/lodestone_geode": {
 "clear": 13,
 "d": 41,
@@ -5266,18 +5278,6 @@
 "sy": 9,
 "sz": 8,
 "w": 27
-},
-"groidcinematics:magnetic/delve/marble_forge": {
-"clear": 17,
-"d": 81,
-"doors": 8,
-"floor": 7997,
-"h": 99,
-"head": 9,
-"sx": 40,
-"sy": 3,
-"sz": 40,
-"w": 81
 },
 "groidcinematics:magnetic/delve/nest_heart": {
 "clear": 13,
@@ -5699,6 +5699,18 @@
 "sz": 4,
 "w": 9
 },
+"groidcinematics:sanctum/delve/brazier_terraces": {
+"clear": 16,
+"d": 101,
+"doors": 4,
+"floor": 8332,
+"h": 56,
+"head": 6,
+"sx": 59,
+"sy": 21,
+"sz": 13,
+"w": 99
+},
 "groidcinematics:sanctum/delve/brazier_vault": {
 "clear": 2,
 "d": 9,
@@ -5902,18 +5914,6 @@
 "sy": 1,
 "sz": 3,
 "w": 13
-},
-"groidcinematics:sanctum/delve/darkest_altar": {
-"clear": 24,
-"d": 166,
-"doors": 8,
-"floor": 13033,
-"h": 99,
-"head": 38,
-"sx": 30,
-"sy": 3,
-"sz": 128,
-"w": 86
 },
 "groidcinematics:sanctum/delve/dormitory": {
 "clear": 13,
@@ -6275,6 +6275,18 @@
 "sz": 22,
 "w": 37
 },
+"groidcinematics:sanctum/delve/ossuary_hollow": {
+"clear": 16,
+"d": 97,
+"doors": 4,
+"floor": 8589,
+"h": 52,
+"head": 4,
+"sx": 65,
+"sy": 16,
+"sz": 12,
+"w": 105
+},
 "groidcinematics:sanctum/delve/ossuary_spire": {
 "clear": 5,
 "d": 17,
@@ -6598,18 +6610,6 @@
 "sy": 3,
 "sz": 9,
 "w": 31
-},
-"groidcinematics:sanctum/delve/void_cathedral": {
-"clear": 19,
-"d": 111,
-"doors": 6,
-"floor": 13615,
-"h": 73,
-"head": 14,
-"sx": 34,
-"sy": 3,
-"sz": 39,
-"w": 69
 },
 "groidcinematics:sanctum/delve/warren": {
 "clear": 5,
@@ -7054,6 +7054,18 @@
 "sy": 2,
 "sz": 54,
 "w": 73
+},
+"groidcinematics:stone_labyrinth/delve/broken_maze": {
+"clear": 13,
+"d": 97,
+"doors": 4,
+"floor": 7840,
+"h": 46,
+"head": 34,
+"sx": 61,
+"sy": 7,
+"sz": 45,
+"w": 99
 },
 "groidcinematics:stone_labyrinth/delve/broken_stair_hall": {
 "clear": 7,
@@ -7503,11 +7515,11 @@
 "clear": 27,
 "d": 121,
 "doors": 6,
-"floor": 11821,
+"floor": 11801,
 "h": 30,
-"head": 6,
+"head": 7,
 "sx": 30,
-"sy": 19,
+"sy": 18,
 "sz": 83,
 "w": 70
 },
@@ -7618,18 +7630,6 @@
 "sy": 1,
 "sz": 9,
 "w": 19
-},
-"groidcinematics:stone_labyrinth/delve/tower_ruins": {
-"clear": 30,
-"d": 84,
-"doors": 6,
-"floor": 6202,
-"h": 50,
-"head": 4,
-"sx": 17,
-"sy": 3,
-"sz": 36,
-"w": 70
 },
 "groidcinematics:stone_labyrinth/delve/vault": {
 "clear": 7,
@@ -7943,6 +7943,18 @@
 "sz": 13,
 "w": 48
 },
+"groidcinematics:tomb/delve/buried_pyramid": {
+"clear": 17,
+"d": 103,
+"doors": 4,
+"floor": 9477,
+"h": 52,
+"head": 4,
+"sx": 14,
+"sy": 14,
+"sz": 28,
+"w": 105
+},
 "groidcinematics:tomb/delve/canopic_store": {
 "clear": 4,
 "d": 13,
@@ -7954,18 +7966,6 @@
 "sy": 2,
 "sz": 7,
 "w": 13
-},
-"groidcinematics:tomb/delve/catacomb_maze": {
-"clear": 6,
-"d": 133,
-"doors": 8,
-"floor": 17610,
-"h": 22,
-"head": 4,
-"sx": 4,
-"sy": 3,
-"sz": 6,
-"w": 133
 },
 "groidcinematics:tomb/delve/catacombs": {
 "clear": 1,
@@ -8339,6 +8339,18 @@
 "sz": 2,
 "w": 12
 },
+"groidcinematics:tomb/delve/necropolis_steps": {
+"clear": 19,
+"d": 97,
+"doors": 4,
+"floor": 7843,
+"h": 58,
+"head": 4,
+"sx": 25,
+"sy": 25,
+"sz": 14,
+"w": 99
+},
 "groidcinematics:tomb/delve/obelisk_court": {
 "clear": 4,
 "d": 21,
@@ -8554,18 +8566,6 @@
 "sy": 1,
 "sz": 7,
 "w": 48
-},
-"groidcinematics:tomb/delve/sunken_library": {
-"clear": 51,
-"d": 81,
-"doors": 8,
-"floor": 9232,
-"h": 28,
-"head": 4,
-"sx": 40,
-"sy": 18,
-"sz": 40,
-"w": 91
 },
 "groidcinematics:tomb/delve/tomb_bend": {
 "clear": 3,
@@ -9203,17 +9203,17 @@
 "sz": 13,
 "w": 35
 },
-"groidcinematics:toxic/delve/ancient_lab": {
-"clear": 20,
-"d": 119,
-"doors": 8,
-"floor": 26325,
-"h": 61,
-"head": 4,
-"sx": 13,
-"sy": 3,
-"sz": 105,
-"w": 119
+"groidcinematics:toxic/delve/acid_sump": {
+"clear": 15,
+"d": 97,
+"doors": 4,
+"floor": 8549,
+"h": 50,
+"head": 14,
+"sx": 66,
+"sy": 20,
+"sz": 17,
+"w": 103
 },
 "groidcinematics:toxic/delve/apartment_chasm": {
 "clear": 6,
@@ -9479,6 +9479,18 @@
 "sz": 15,
 "w": 11
 },
+"groidcinematics:toxic/delve/fallout_crater": {
+"clear": 12,
+"d": 93,
+"doors": 4,
+"floor": 7394,
+"h": 48,
+"head": 4,
+"sx": 11,
+"sy": 20,
+"sz": 81,
+"w": 97
+},
 "groidcinematics:toxic/delve/flame_gallery": {
 "clear": 9,
 "d": 17,
@@ -9658,18 +9670,6 @@
 "sy": 2,
 "sz": 14,
 "w": 37
-},
-"groidcinematics:toxic/delve/radiation_lab": {
-"clear": 26,
-"d": 73,
-"doors": 8,
-"floor": 7396,
-"h": 34,
-"head": 4,
-"sx": 38,
-"sy": 26,
-"sz": 28,
-"w": 73
 },
 "groidcinematics:toxic/delve/reactor_pit": {
 "clear": 4,

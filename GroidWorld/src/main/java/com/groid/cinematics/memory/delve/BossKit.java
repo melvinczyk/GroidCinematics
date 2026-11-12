@@ -267,7 +267,7 @@ final class BossKit {
                 riteFrom = mob.getHealth();
                 mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 90, 9, false, false));
                 mob.setTarget(null);
-                host.say(p, mob.getName().getString() + " is calling for aid. Hurt it to break the chant!");
+                host.say(p, "Break the chant");
                 end = t + 90;
             }
             case STORM -> {
@@ -275,7 +275,7 @@ final class BossKit {
                 for (BlockPos b : spread(3, 8)) safe.add(Vec3.atBottomCenterOf(b));
                 for (Vec3 s : safe) strikes.add(new Strike(Shape.SAFE, s, null, 3, t, t + 60, t + 60, 0, 0));
                 strikes.add(new Strike(Shape.SAFE, Vec3.atBottomCenterOf(c.center), null, -1, t, t + 60, t + 60, dmg * 1.4f, 0.8));
-                host.say(p, "Get into a safe circle!");
+                host.say(p, "Find a safe circle");
                 end = t + 64;
             }
             case CHARGE -> {
@@ -456,7 +456,6 @@ final class BossKit {
         if (riteFrom - mob.getHealth() >= mob.getMaxHealth() * 0.06f) {
             riteUntil = -1;
             mob.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
-            host.say(p, "The chant breaks!");
             expose(STAGGER);
             busyUntil = t + 10;
             return;
@@ -521,7 +520,7 @@ final class BossKit {
         wardUntil = t + WARD_TIME;
         mob.addTag(Spawner.WARDED);
         strikes.clear();
-        host.say(p, "It cannot be hurt. Break the wardstones!");
+        host.say(p, "Break the wardstones");
         level.playSound(null, mob.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 1.6f, 0.6f);
     }
 
@@ -530,13 +529,11 @@ final class BossKit {
         if (t % 6 == 0) for (Stone s : stones) if (s.hp > 0) line(Vec3.atCenterOf(s.pos).add(0, 0.6, 0), mob.position().add(0, mob.getBbHeight() * 0.6, 0), fx.telegraph());
         if (stones.stream().allMatch(s -> s.hp <= 0)) {
             dropWard();
-            host.say(p, "The ward shatters!");
             mob.hurt(level.damageSources().playerAttack(p), mob.getMaxHealth() * 0.04f);
             expose(STAGGER + 30);
         } else if (t >= wardUntil) {                                                               // too slow: the ward drinks back what it can, then lets go
             dropWard();
             mob.heal(mob.getMaxHealth() * 0.08f);
-            host.say(p, "The ward fades, and it is mended.");
             level.sendParticles(ParticleTypes.HEART, mob.getX(), mob.getY() + mob.getBbHeight(), mob.getZ(), 8, 0.6, 0.4, 0.6, 0.1);
         }
     }

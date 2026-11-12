@@ -85,8 +85,14 @@ final class DelveData {
     private static Theme.Corridor corridor(JsonObject o) {
         if (!o.has("corridor")) return Theme.Corridor.PLAIN;
         JsonObject c = o.getAsJsonObject("corridor");
+        Theme.Cave cave = null;
+        if (c.has("cave")) {
+            JsonObject v = c.getAsJsonObject("cave");
+            cave = new Theme.Cave(new ResourceLocation(v.get("rough").getAsString()), new ResourceLocation(v.get("lamp").getAsString()),
+                    v.has("growth") ? new ResourceLocation(v.get("growth").getAsString()) : null, v.has("pipe") ? new ResourceLocation(v.get("pipe").getAsString()) : null);
+        }
         return new Theme.Corridor(new ResourceLocation(c.get("wall").getAsString()), new ResourceLocation(c.get("floor").getAsString()), new ResourceLocation(c.get("post").getAsString()),
-                new ResourceLocation(c.get("light").getAsString()), new ResourceLocation(c.get("stairs").getAsString()));
+                new ResourceLocation(c.get("light").getAsString()), new ResourceLocation(c.get("stairs").getAsString()), cave);
     }
 
     private static List<String> strings(JsonArray a) {

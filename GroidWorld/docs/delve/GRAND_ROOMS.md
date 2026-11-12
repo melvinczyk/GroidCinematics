@@ -1,0 +1,160 @@
+# The dungeon overhaul of 2026-11-11: grand rooms, finds, hazards, shrines, text, the bank
+
+Branch `claude/delve-overhaul-3`. The owner's brief: large rooms first (they had no tie to their set, no reason to exist, flat ground, and stood a block
+over the floor), then rooms that are worth exploring, rewards that look like rewards, no paragraphs over the hotbar, and a bank of Fragments between
+runs with a shop to spend it at the start.
+
+## 1. The audit of the grand rooms (every one viewed with the structure MCP)
+
+A grand room is one of Raldbthar's footprint (`Flow.GRAND_AREA`); every floor has one or two (FLOW.md "Grand rooms"). There were 26.
+
+**The float.** `cave_wrap.wrap` set a structure whose bottom layers are not 80% solid (`ground_of` = 0: most pieces, their footprint is not a
+rectangle) with its layer 0 at `G + 1`, one over the cave's ground: every such building stood on the ground with a block of air under its walls'
+gaps and a step up at every door. 19 of the 26 were built that way. Fixed: layer 0 replaces the ground block (`base = G`). The cave floor round
+them now rolls in swells of a block (each rise a slab or a stair, never a hop), clear of what stands and of the doorways.
+
+| set | room | source | verdict |
+|---|---|---|---|
+| Toxic | ancient_lab | Travel Optics' laboratory dome | **replaced**: a sci-fi deepslate ring on a flat field, nothing of Alex's Caves |
+| Toxic | radiation_lab | Travel Optics | **replaced**: hazard stripes and teal panels (the set's rule is no hazmat stripes); flat |
+| Sanctum | void_cathedral | Travel Optics (purpur, the End) | **replaced**: an End cathedral in a soul cave |
+| Sanctum | darkest_altar | Call From The Depth | **replaced**: a plain deepslate ring, nothing of the Nether Expansion |
+| Copper | thunder_court | Thunder Relics | **replaced**: blackstone and a purple block, no copper |
+| Magnetic | artificer_works | Lost Architects | **replaced**: a pink timber workshop in galena |
+| Magnetic | marble_forge | Call From The Depth | **replaced**: quartz marble cylinders |
+| Tomb | catacomb_maze | Call From The Depth | **replaced**: 133 across of identical one-wide cells (clear 6), one level |
+| Tomb | sunken_library | Call From The Depth | **replaced**: a deepslate library under a flat sandstone lid |
+| Stone Labyrinth | tower_ruins | Call From The Depth | **replaced**: four empty drums on a flat floor |
+| Keep | fallen_castle | Antarchy's castle | **replaced**: a sandstone-and-gold castle of another world |
+| Keep | prison_cavern | Call From The Depth's ancient prison | kept (a keep's deep prison), float fixed, ground rolled |
+| Asterion | toreterror_arena, basilisk_lair | Antarchy | kept (a bull's arena and a beast's pit fit the Minotaur's labyrinth), float fixed |
+| Copper | copper_workshop | More Bosses' copper workshop | kept (copper, the set's own language), float fixed |
+| Frozen | frost_pits, glacier_halls | Dungeons Enhanced, Epic Structures ice rooms | kept (the set's other ports are the same family), float fixed |
+| Stone Labyrinth | ruined_prison | Antarchy | kept (cells and passages: a labyrinth's quarter), float fixed |
+| Dwemer, Draugr | raldbthar, blackreach, observatory, spires, fort, bastion, churchyard, stone circle, watchtower | Mebahel (the sets' own source) | kept: they are the set; the cave ones rebuilt with the float fix |
+
+## 2. The new grand rooms (`tools/grand_caverns.py`, `tools/make_grand_caverns.py`)
+
+The engine draws a cavern as a **height map**: terraces with cliffs, a basin of the set's fluid with a sloping shore, ramps a block a step between
+levels, rolling ground (soft cells never more than a block from a neighbour, every rise softened into a slab or stair). The ceiling domes from head
+height at the walls to well over the middle and never comes within four of anything built. **Landmarks** are structures of the set's own source
+mod, set on a levelled pad so their bottom layer is the floor (nothing floats). **Doorways** open at the height of the ground they meet, so some rooms
+are first seen from an overlook. Every room passes the strict walk check (`delve_kit.check`, no jumps; a landmark's own ledges are its builders').
+
+Every room has, besides its fight: a **find** on its high ground (`find tier=...`), a **grotto** hidden inside a terrace behind a crack a body wide (a
+secret find that only rises when the player comes near), most have **hazards** (`hazard kind=...`), and two or three ways between their levels.
+
+| set | room | landmark (source mod) | what is in it |
+|---|---|---|---|
+| Toxic | acid_sump | Alex's Caves `toxic_ruins_11`, `_9`, `_7` | an acid lake, a ruined block on the west terrace, a pump house on the north overlook (the north door opens onto it), a quonset hut on a mound, a rusted catwalk over the acid with a gap rusted through, fume vents, a drum cache in the mound |
+| Toxic | fallout_crater | `toxic_ruins_10`, `_8`, `_6`, `_2` | a crater 11 deep with acid at its bottom, ruins round its rim at three heights, a scaffold climb, a store under the north-west terrace |
+| Sanctum | ossuary_hollow | Nether Expansion `mega_fossil/camp_1` (ribcage and diggers' camp), `fossil_2..4`, `chapel`, `roof_brazier_fort`, street lamp posts | a soul-sand valley, bones half sunk, an ectoplasm pool with soul fire, the chapel up a lamp-lit ramp, a reliquary in its terrace |
+| Sanctum | brazier_terraces | `staircase`, `roof_brazier_fort_secret`, `roof_brazier`, `devils_bluff`, gazebos | three terraces of a ruined quarter, a soul-slate bridge over ectoplasm, a cache behind the top terrace |
+| Magnetic | lodestone_chasm | Alex's Caves `magnetic_ruins_5..8` | a chasm 9 deep north to south, ruins on terraces each side, two scrap bridges, floating rock, a sunken floor at the chasm's end |
+| Magnetic | field_hollow_deep | `magnetic_ruins_0..3` | rings of terraces rising to a galena mound, a find at its top, floating boulders |
+| Tomb | buried_pyramid | Dungeons Enhanced `desert_temple` (whole), `deep_crypt/tombs` in sandstone | a pyramid in a sand cave, an avenue of obelisks, a sunken court, mastabas on the west terrace, a robbers' cache |
+| Tomb | necropolis_steps | `deep_crypt/large_tomb`, `tombs`, `treasure` in sandstone | four terraces of tombs stepping up, obelisks, the king's cache in the top step |
+| Copper | copper_vein | (built) a smelter tower of brick and waxed copper | ore-crusted walls, a quench pool, the tower on a rise (a ladder to a find), the foremen's terrace |
+| Stone Labyrinth | broken_maze | (built) the maze's walls in pieces | three levels of broken maze, a fallen colonnade, a sunken pool, a sealed cell |
+| Keep | fallen_keep | (built) the keep's broken tower | the tower on a crag, ward walls in pieces, the collapse's chasm (a rare find at its bottom), soul lamps in the rock |
+
+The Copper Works', the Labyrinth's and the Keep's source pieces (Trials' chambers, DNL's labyrinth rooms, the keep's own) are closed rooms with a shell:
+looked at (`chamber_tower`, `chamber_of_honour`), they read as a block in a cave, so their landmarks are built in the set's language instead.
+
+Toxic rules kept: no lanterns, no radon lamps, no stripes; light from uranium ore in the rock; pipes are lightning rods run along the rock; the ruins
+are the mod's own.
+
+## 2b. The sets' language
+
+- **Toxic corridors** are tunnels now, not halls (`themes.json` `corridor.cave`, `Floor.caveDress`): radrock walls that bulge in, a roof that drops
+  and hangs knobs of rock, acidic radrock patches on the floor, uranium ore set in the rock for light (no lanterns), sulfur clusters on the walls, a
+  pipe (lightning rods) run along the roof's corner on the straights. The walkway always keeps three cells clear. The Magnetic Caves' corridors are
+  tunnels the same way (packed galena, energized galena lamps, neodymium nodes).
+- **The Sanctum** was 87% one block (`soul_slate_bricks`, 1.1M of 1.3M Nether Expansion blocks). `tools/sanctum_variety.py` weathers every
+  Sanctum room in broad patches (never speckle): cracked and etched soul slate bricks, gilded basalt bricks low in thick walls, etched tiles and
+  pale soul slate where floors meet walls. Its grand rooms add what the set never used: bone cortical, wither bone, stacked bones, soul swirls,
+  sorroweed, soul torchflowers, nightspores, twilight vines, ancient and soul pyrite lanterns, shroomnight, soul magma, eight kinds of gargoyle,
+  ancient candles, ectoplasm, soul path, the mod's lamp posts, braziers, gazebos, chapel and fossils.
+- **Every other room** got a find where a player has to go out of the way (`tools/add_finds.py`): three rooms in five, on the highest floor reached
+  if it is three or more up (six or more: uncommon), else at the cell furthest on foot from every doorway.
+
+## 3. Finds and hazards (memory/delve/Delve: `features`, `find`, `secrets`, `hazards`)
+
+Data markers any room may carry (delve_kit `Room.event`, or `Cave.find` / `Cave.hazard` in the engine):
+
+- `find tier=<common|uncommon|rare|special|major> [secret=1]`: a reward shrine rises there when the room is first entered (a fight room's when it is
+  won). A secret one rises only when the player comes within five blocks, with a resonance that turns the head. Pays: common 6+depth Fragments,
+  uncommon 14+2·depth, rare Fragments and a pick of gear, special Fragments and a relic, major Fragments, a boon and vault gear.
+- `hazard kind=<fumes|soulfire|cold> r=<n>`: breathes all the time (seen before it is stepped in) and bites while the player stands in it: fumes
+  poison (green haze, a hiss), soul fire withers, cold slows and freezes.
+
+## 4. Rewards in the world (`Shrines`)
+
+The chiseled-deepslate block with an icon is gone. Every pedestal is a small shrine of a **tier**; the four diagonals hold its furniture (the four
+sides stay open, so it is always walked onto), and all it changed is put back when it is taken.
+
+| tier | base | furniture | breath | used for |
+|---|---|---|---|---|
+| choice | polished deepslate | - | enchanting glyphs | boons, routes, services |
+| common | barrel | lit candles | wax glints | a cache, a shop's ware, a common find |
+| uncommon | chiseled polished blackstone | lanterns | green motes | a sealed cache, the coffers, a relic for sale, the starting shop |
+| rare | gilded blackstone, a blackstone inlay | soul lanterns | a blue beam 7 high, a chime | a trial's prize, a rare find |
+| special | crying obsidian | amethyst clusters | reverse portal, a resonance | the optional boss's challenge, secrets |
+| major | gold block, a gilded inlay | end rods | a gold beam 14 high seen across a cavern, a bell and totem burst when it rises | the vault, major finds |
+
+Taking one plays its own sound (barrel, chest, amethyst, ender chest, a challenge fanfare).
+
+## 5. Text over the hotbar
+
+Rule: a word or two, only for what the game cannot show. Removed (a sound or particles instead): the goal's description and "The doors are barred"
+(the doors' sound), squad and leader hints, the optional boss's and the shrine's sentences, "Something waits at the end", "Choose the way down",
+round-won prompts, "The room mends you" (hearts), "It was trapped!" (the wither cry), the hunter's warning (a warden's breath), pylon and circle
+endings, spawner counts, "It learns", "It calls for aid" (a horn), "It can be hurt again" (a shield break), Second Wind (totem). Shortened: the
+floor line ("Floor 2 · Frenzy"), "Need 40" for any price, "Needs a key", "Hunted", "+1 heart", "+5 Points", "Break the chant", "Break the
+wardstones", "Break the spawners", "Find a safe circle", "3 left". Pedestal labels are a name and a number.
+
+## 6. The bank and the starting shop (`Bank`, `BankTest`)
+
+Audited first: a run lost kept a quarter of its unspent Fragments (`Remembrance.carried`), and it was poured into the next run's purse whole; a win or
+a leave kept none. Points (Echoes) were and stay kept whole (`Remembrance.echoes`, only ever added to at the end and spent on unlocks).
+
+Now: **every run, however it ends, adds a quarter of the Fragments it still holds to the bank** (`Bank.afterRun`, rounded down; the other three
+quarters go). The bank adds up across runs and is not poured into the next run. At the entrance, beside the Unlocks and Class pedestals, the
+**starting shop** shows what the bank can afford (uncommon shrines labelled with their price): **Boon** 30, **Gear** 45, **Relic** 70, and the
+**Purse**, which draws up to 50 banked Fragments into the run one for one (never through the run's Fragment multiplier). A buy takes its price from
+the bank and saves it before it gives anything; each is bought once a run; nothing shows that cannot be paid.
+
+## 7. The Delve mechanic: review and what changed
+
+Read: `Delve`, `Flow`, `Layout`, `Plan`, `Floor`, `Fight`, `Director`, `Spoils`, `Remembrance`, OVERHAUL.md, CURSES.md, FLOW.md.
+
+What it is: a run of floors from an orb, each floor a spine of stops (fights never two running, halls, side rooms, a miniboss two-thirds along,
+the guardian or boss at the end) fitted from the set's rooms; the way to the end bars until a quota of fights is won; between floors a route choice
+(mutators, rich routes); a clock and the Dread (a hunter after too long); Fragments are run money, Points permanent.
+
+Weaknesses found, and what this pass does about each:
+
+1. **Exploration paid nothing reliable.** Quiet rooms were a coin flip between a roaming pack and a cache in the middle of the room. Now rooms carry
+   authored finds on their hard ground and secrets inside them; the grand rooms each hold three or four, so leaving the spine pays.
+2. **Rewards were invisible.** A grey block. Now a shrine whose tier reads at a distance (section 4).
+3. **Nothing in the room's ground mattered.** Hazards now make ground a choice (cross the fumes or go round by the catwalk).
+4. **The run economy had no decision at the start.** The carried Fragments were simply added. Now the bank is a choice: spend it on a boon, gear, a
+   relic, or draw it as Fragments, or keep it for a bigger buy later.
+5. **Too much reading.** Section 5.
+
+Proposed, not built (they change the run's balance and want the owner's call):
+
+- **Depth by choice.** At the floor's end, an optional deeper stair (a harder floor, the bank's share for the run raised from 25% to 35%), so risk
+  pays into the bank, not only into the run.
+- **Secrets as keys.** A secret find that is a vault key, so the vault rooms (now major shrines) are reached by exploring, not only by elites.
+- **Hazard rooms as fights.** A room whose fight is to hold a place in a hazard (the fumes rise each wave).
+
+## 8. Re-running
+
+```
+python tools/make_grand_caverns.py [room ...]          # the 11 new rooms
+python tools/make_cave_ports.py                         # the kept cave ports (float fixed)
+python tools/make_mebahel_rooms.py dwemer_observatory dwemer_spires draugr_fort draugr_bastion barrow_churchyard barrow_watchtower barrow_stone_circle
+python tools/sanctum_variety.py                         # after make_sanctum_rooms.py
+python tools/room_meta.py && python tools/wire_flow.py && python tools/room_meta.py
+```
