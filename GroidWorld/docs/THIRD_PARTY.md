@@ -156,3 +156,7 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   lair, ruined prison; permission as above), **Lost Architects** (artificer's workshop), **Thunder Relics** (thunder court). Structures only, used on the
   owner's instruction for the private pack, like the other reference ports (`tools/port_reference.py`). Elder Scrolls Core's six **standing stones** are
   ported as blocks (`mb_<stone>_standing_stone`, CC0) without their blessing.
+- **Cursed Fate** (`cursedfate-1.0.39.jar`, All Rights Reserved) and **Kashimo Cursed Fate Addon** (`cursedfate_kashimo-2.5.4-forge-1.20.1.jar`, licence
+  not specified), used with the owner's permission in this private mod as the pack's other mods' art (2026-11-11): eight particle sprite strips
+  (punchimpact, sliceanim, huring, whitespark, clash, whitesmoke; Kashimo's lightning2 and slash2), cut and whitened by `tools/port_cursedfate_fx.py`
+  into `textures/particle/cfx/`. No code, no Photon effects, no models.

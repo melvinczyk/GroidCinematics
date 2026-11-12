@@ -895,6 +895,7 @@
 1	%s %.1f%s%.1f
 1	%s %.2f %.2f %.2f %.2f %.2f %.2f %.2f %d %b
 1	%s %.2f %.2f %.2f %.2f %d
+1	%s %d %.2f %.1f
 1	%s %d %d %d %d %d %.2f %s %s
 1	%s: %d sentences. phrasebook alone %d; model alone %d. Together: %d acted on rightly, %d acted on wrongly, %d asked about (%d of them rightly), %d left unknown%n%n
 1	%s:textures/models/armor/%s_layer_%d%s.png
@@ -10337,6 +10338,7 @@
 1	cfg_3_moves.png
 1	cfg_4_moves_scrolled.png
 1	cfg_5_legendary.png
+1	cfx_
 2	chain
 1	chain_grapple
 2	chain_owner
@@ -11354,7 +11356,7 @@
 1	departure
 1	departureCommands
 1	deposit
-3	deprecation
+4	deprecation
 2	depth
 1	depth_strider
 1	des_four
@@ -14104,7 +14106,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-494	groidcinematics
+495	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -19622,6 +19624,7 @@
 1	revive
 1	reviving
 1	rewards.json
+1	rgb
 1	rheno_wa_hitbox
 3	rhenokaika
 3	rhenokaikaattack1
@@ -19968,7 +19971,7 @@
 1	rofl
 2	rogue
 2	role
-8	roll
+9	roll
 1	roll,quill_call,lure,burrow
 3	roll_end
 3	roll_start
@@ -20511,7 +20514,7 @@
 1	sits down / gets up
 5	six
 3	sixty
-7	size
+8	size
 1	size_changing_immune
 4	skarrier_mobs
 1	skedaddle

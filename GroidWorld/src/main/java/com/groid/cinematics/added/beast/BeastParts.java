@@ -365,9 +365,11 @@ public final class BeastParts {
         Vec3 at = part.getBoundingBox().getCenter();
         if (z == Zone.WEAK) {
             level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 10, 0.4, 0.4, 0.4, 0.3);
+            com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.SPARK, at, 0xFFD54A, 2.4F, 0);   // a weak point: gold
             level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.HOSTILE, 1.0F, 0.9F);
         } else if (z == Zone.ARMORED) {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 8, 0.3, 0.3, 0.3, 0.15);
+            com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.SPARK, at, 0xC8D8FF, 1.4F, 0);   // armour rings: small, pale
             level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.35F, 1.7F);
         }
         Entity by = source.getEntity();
@@ -387,6 +389,8 @@ public final class BeastParts {
         tag.putBoolean(part.spec.name(), true);
         this.mob.getPersistentData().put("BeastBroken", tag);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DRIPSTONE_BLOCK.defaultBlockState()), at.x, at.y, at.z, 40, 0.6, 0.6, 0.6, 0.2);
+        com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.CROSS, at, 0xFFFFFF, 6F, 0);   // a part broken: an X cut across it
+        com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.CLASH, at, 0xFFE8B0, 5F, 0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_BREAK, SoundSource.HOSTILE, 1.2F, 0.6F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 1.0F, 0.7F);
         // the flinch: held still, its next move put off (both families' clocks wait while it is held)

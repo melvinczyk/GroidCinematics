@@ -74,8 +74,27 @@ of its health taken in one flight, it lands. Filmed: took off, flew 203 ticks, l
 
 ## Not done
 
-- cursedfate (Cursed Fate and its Kashimo addon) as an effects source: their effects are Photon `.fx` files (358) and the Groid pack has no Photon or
-  LDLib, so they cannot be shipped as they are. Usable: ~200 particle sprites (slashes, sparks, rings, lightning, blood, explosions) and ~30 models
-  (black hole, meteor, shrines). Rebuilding chosen effects on vanilla particles with those sprites is its own task.
 - The generated clips are not yet looked at in Blockbench (the Blockbench MCP was not checked this session).
 - Rathalos' "limping" and "sit"/"sleep" clips, Anjanath's "sit", Torvosaurus' "misc.idle.sit" and sleep are not used (no resting state yet).
+
+## Effects (Cursed Fate's sprites, `added/beast/fx/`)
+
+Cursed Fate and its Kashimo addon draw their effects with Photon (.fx files), which the Groid pack does not have. Their sprite strips are plain images:
+`tools/port_cursedfate_fx.py` cuts eight of them into frames and makes them white (brightness kept), and `Cfx` tints each to the beast's colour.
+Eight effects, one sprite for one event, short (8-16 ticks), never a shower:
+
+| effect | from | used for |
+|---|---|---|
+| `IMPACT` | punchimpact (8 frames): a disc breaking into rings | a bite or shot that lands; every KOTM blow that lands (`KotmFx.hit`, not a beam's ticks) |
+| `SLASH` | sliceanim (9): a crescent cut | a claw, tail or combo blow that lands, leaning with the swing |
+| `CLASH` | clash (5): a heavy blow's flash | a charge, slam, pounce or strike that lands; a charge into a wall; a KOTM blast; a part broken |
+| `CROSS` | Kashimo slash2 (4): an X cut | a grab that lands; a part broken |
+| `BOLT` | Kashimo lightning2 (6): a crackle | every blow of a thunder move (Zinogre's), and over its lightning strikes |
+| `RING` | huring, laid flat and grown | a blast's footprint on the ground; a spreading shockwave; a KOTM blast |
+| `SPARK` | whitespark (5) | a weak point struck (gold); armour struck (small, pale) |
+| `PUFF` | whitesmoke (4) | a blast's dust |
+
+Colours (`Cfx.tint`) come from the move's own particle: fire orange, soul fire cyan, frost pale blue, thunder yellow, water blue, venom and mud their dust
+colour, rock its block's colour lifted halfway to white; KOTM beasts use their `FxPalette`. Breath and roars show none (they land every tick).
+The photon `.fx` effects, the models (black hole, meteor, shrines) and the rest of the ~400 sprites are not used.
+
