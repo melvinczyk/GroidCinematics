@@ -459,6 +459,11 @@ public class VissiyahEntity extends KotmBeast {
     }
 
     @Override
+    protected String stompAnim() {
+        return "k_stomp";   // GROID 0.205: its body check for whoever is in under it
+    }
+
+    @Override
     protected String meleeAnim() {
         return "attack_1";
     }
@@ -498,6 +503,8 @@ public class VissiyahEntity extends KotmBeast {
         after(10, () -> {
             LivingEntity t = getTarget();
             if (t == null || !t.isAlive()) return;
+            if (t.distanceTo(this) > getBbWidth() * 0.5 + 9) return;      // GROID 0.205: a real blow, in reach only (it used to only shove)
+            KotmFx.hit(this, t, dmg(28), false);
             throwFrom(t, 3.0D, 0.5D);
         });
     }
