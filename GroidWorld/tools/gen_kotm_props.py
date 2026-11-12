@@ -945,7 +945,51 @@ def round_two():
     lucimus_planet()
 
 
+def grug_slug():
+    """`grug_slug`: a round of the Grugantuar's rails (0.206, in place of their beams): a steel dart 14 long with a hardened gold tip, two green sabot
+    rings that glow with the rail's charge, four fletching vanes and a green-white tail of plasma. Flying it spins about its length (`fly`); it is
+    drawn at 1.6 for the rail slugs and 3.2 for the rail cannon's single round."""
+    t = Pack(64, 64)
+    ring = lambda f, x, y, w, h: LIME + (255,)
+    body = t.put([-1.5, -1.5, -6], [3, 3, 12], metal(STEEL, 51, rivets=False, bands=[(2, 3, DARK), (9, 10, DARK)]))
+    tip = t.put([-1, -1, -9], [2, 2, 3], metal(GOLD, 52, rivets=False))
+    point = t.put([-0.5, -0.5, -10.5], [1, 1, 1.5], metal(GOLD, 53, rivets=False))
+    rings = [t.put([-2, -2, z], [4, 4, 1], ring, glow=ring) for z in (-4, 2)]
+    vanes = [t.put([-0.5, -3, 4], [1, 6, 3], metal(DARK, 54, rivets=False)), t.put([-3, -0.5, 4], [6, 1, 3], metal(DARK, 55, rivets=False))]
+    plasma = lambda f, x, y, w, h: (200, 255, 190, 255) if y < h * 0.4 or x in (0, w - 1) else (90, 255, 80, 255)
+    trail = t.put([-1, -1, 6], [2, 2, 9], plasma, glow=plasma)
+    bones = [bone('slug', [body, tip, point] + rings + vanes, pivot=(0, 0, 0)), bone('trail', [trail], 'slug', (0, 0, 6))]
+    flick = lambda s: [1 + 0.2 * math.sin(s * 50), 1 + 0.2 * math.cos(s * 41), 0.8 + 0.5 * abs(math.sin(s * 37))]
+    write('grug_slug', geo('grug_slug', 64, 64, bones), t,
+          {'fly': {'loop': True, 'animation_length': 0.4, 'bones': {'slug': {'rotation': {'0.0': [0, 0, 0], '0.4': [0, 0, 360]}}, 'trail': {'scale': keys(flick, 0.4)}}}})
+
+
+def caligan_saw():
+    """`caligan_saw`: Caligan's thrown saw (0.206, its own, not the Dragan's): a notched steel disc 20 across with sixteen hooked teeth, its hub
+    bound in grave bandage, a rust-red bloom on the teeth. `spin` turns it flat (it is thrown flat and runs on its edge in flight); `stuck` is still."""
+    t = Pack(128, 128)
+    RUST, BAND = (150, 70, 40), (196, 182, 150)
+    disc = [t.put([-8, -0.5, -4], [16, 1, 8], metal(STEEL, 61, rivets=False)), t.put([-4, -0.5, -8], [8, 1, 16], metal(STEEL, 62, rivets=False)),
+            t.put([-6.5, -0.5, -6.5], [13, 1, 13], metal(STEEL, 63, rivets=False, bands=[(0, 1, DARK), (12, 13, DARK)]))]
+    tooth = metal(RUST, 64, rivets=False)
+    teeth = [t.put([-1, -0.5, -10.5], [2, 1, 3], tooth, rot=[0, i * 22.5, 0], pivot=[0, 0, 0]) for i in range(16)]
+    wrap = lambda f, x, y, w, h: shade(BAND if (x + 2 * y) % 5 else (150, 136, 108), FACE_LIGHT[f])
+    hub = [t.put([-2.5, -1.5, -2.5], [5, 3, 5], wrap), t.put([-1, -2, -1], [2, 4, 2], metal(DARK, 65, rivets=False))]
+    write('caligan_saw', geo('caligan_saw', 128, 128, [bone('saw', disc + teeth + hub, pivot=(0, 0, 0))]), t,
+          {'spin': {'loop': True, 'animation_length': 0.25, 'bones': {'saw': {'rotation': {'0.0': [0, 0, 0], '0.25': [0, -360, 0]}}}},
+           'stuck': {'loop': True, 'animation_length': 1.0, 'bones': {'saw': {'rotation': [0, 0, 0]}}}})
+
+
+def round_five():
+    grug_slug()
+    caligan_saw()
+
+
 if __name__ == '__main__':
+    import sys
+    if sys.argv[1:] == ['round_five']:
+        round_five()
+        sys.exit(0)
     round_two()
     lucimus_parts()
     hexer_parts()

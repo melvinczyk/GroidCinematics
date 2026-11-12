@@ -195,7 +195,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         }
         sound(net.minecraft.sounds.SoundEvents.RAVAGER_ROAR, 5F, 0.5F);
         KotmFx.shake(server(), position(), 40, 1.2F, 30);
-        KotmFx.wave(this, position(), 18, 0.8, 2.5, 12F, palette());
+        KotmFx.wave(this, position(), 18, 0.8, 2.5, 0, palette());       // its rage, shown: a roar is not a blow
         fxOn("enrage", 0, getBbHeight() * 0.5, 0).scale(fxScale()).send();
     }
 
@@ -306,11 +306,21 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         // GROID 0.205: in reach it presses: half the breath between blows, its own blows favoured over anything from afar
         boolean close = d <= meleeRange() + 1.5;
         if (hugged(t) && age >= reflexReady) {     // in under it or hacking at its legs: it answers with its body, now
-            bodyCheck(t);
+            reflexReady = age + (enraged ? 45 : 70);
+            playerBlows = 0;
+            huggedTicks = 0;
+            nextAttackAt = age + 10;
+            answerHug(t, Math.abs(bearing(t)) > 110);
             return;
         }
         if (age < nextAttackAt - (close ? attackGap() / 2 : 0)) return;
-        boolean stuck = t.getY() - getY() > 5 || (getNavigation().isDone() && d > meleeRange() + 2) || (t.isInWater() && !isInWater());
+        // GROID 0.206: "stuck" was "the path is done and it is not in reach", and the chase walks straight at a quarry it can see with no path at
+        // all, so every beast thought itself stuck through every chase and fired its long-range moves four times as often. Now: no headway for two
+        // seconds (Engage measures it), the quarry well above it, or in water it is not in.
+        boolean stuck = t.getY() - getY() > 5 || noHeadway >= 40 || (t.isInWater() && !isInWater());
+        // between its reach and sixteen blocks, with nothing in the way, the chase closes faster than a long-range move lands: its walk and its
+        // gap closers are what it reaches for, not a beam or a lob from where it stands
+        boolean midRange = !close && !stuck && d < 16;
         // GROID: a read of the fight (docs/KOTM_OVERHAUL.md "Brain, round three"), taken only when a move is picked: is the quarry backing off, up in
         // the air, behind a shield, has it just hurt this badly, are there several foes; each favours the moves tagged for it
         boolean fleeing = d > meleeRange() + 1 && d - distWas > 1.5, airborne = !t.onGround() && t.getY() - getY() > 1.5 || t.getY() - getY() > 4;
@@ -328,6 +338,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
             if (ok.size() > 0 && a.name().equals(lastPick)) continue;           // never the same move twice running while another is ready
             float w = a.weight() * (stuck && a.ranged() ? 4 : 1);
             if (close) w *= a.ranged() && a.min() > 0 ? 0.25F : 2F;               // up close: claws, jaws, fists, tails; not the long game
+            if (midRange && a.ranged()) w *= (a.tags() & GAP) != 0 ? 1.8F : 0.2F;
             // a move is best near the middle of its reach, not at its very edge
             double mid = (a.min() + a.max()) * 0.5, half = Math.max(1, (a.max() - a.min()) * 0.5);
             w *= 0.7F + 0.6F * (float) Math.max(0, 1 - Math.abs(d - mid) / half);
@@ -369,8 +380,14 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
 
     /** How near (edge to edge) it walks before it stops to fight: inside its own blows' reach. */
     protected double engageReach() {
-        return Math.max(0.8, meleeRange() * 0.35);
+        if (shortestBlow < 0) {          // GROID 0.206: and never past the shortest of its own blows that can be thrown at any bearing
+            shortestBlow = 99;
+            for (Attack a : attacks) if (!a.ranged() && a.when() == null) shortestBlow = Math.min(shortestBlow, a.max());
+        }
+        return Math.max(0.8, Math.min(meleeRange() * 0.35, shortestBlow * 0.6));
     }
+
+    private double shortestBlow = -1;
 
     /** Its body-check pose for one in under it (a stomp; its plain blow's pose when it has none). */
     protected String stompAnim() {
@@ -389,39 +406,134 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         return huggedTicks > 6 || (age - playerBlowsAt0 < 60 && playerBlows >= 3);
     }
 
-    /**
-     * Its body answers whoever is in under it or hacking at it: a stomp (its pose), and on the stamp everyone within its footprint and three blocks
-     * more is struck hard and thrown clear. Telegraphed (about two thirds of a second) so it can be dodged; on a short clock, shorter enraged.
-     */
-    protected void bodyCheck(LivingEntity t) {
-        reflexReady = age + (enraged ? 45 : 70);
-        playerBlows = 0;
-        huggedTicks = 0;
-        play(stompAnim(), 22);
-        root(20);
-        nextAttackAt = age + 22;
-        float base = (float) getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
-        after(13, () -> {
-            double r = getBbWidth() * 0.5 + 3.0;
-            for (LivingEntity v : KotmFx.around(level(), this, position(), r)) {
-                if (Math.abs(v.getY() - getY()) > getBbHeight()) continue;
-                KotmFx.hit(this, v, dmg(Math.max(10, base * 0.9F)), false);
-                KotmFx.fling(v, position(), 1.7, 0.65);
-            }
-            KotmFx.shake(server(), position(), 30, 1.0F, 10);
-            sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 2F, 0.6F);
-            fx("blast", position()).scale(fxScale() * 0.8).send();
-        });
+    /** Its plain blow's strength: the attack damage it was given. */
+    protected float baseDamage() {
+        return (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
     }
+
+    /**
+     * GROID 0.206: its body's answer to whoever is in under it, at its legs, or hacking at it from up close ({@code behind}: the quarry is at its
+     * back). Each beast answers with its own anatomy (a hip check, a tail, a wing, a coil, its jets); this default is a stomp: everyone in its
+     * footprint and three blocks more struck hard and thrown clear on the stamp (13 ticks: dodgeable, not escapable by standing still).
+     */
+    protected void answerHug(LivingEntity t, boolean behind) {
+        strike(t, KotmStrike.of(stompAnim(), 22, 13).band(-180, 180, 0, getBbWidth() * 0.5 + 3.0, -1, getBbHeight()).track(0, 0)
+                .damage(Math.max(10, baseDamage() * 0.9F)).knock(1.7, 0.65, false).impact("blast", 1.0F)
+                .onContact(b -> sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 2F, 0.6F)));
+    }
+
+    /** The old name of {@link #answerHug} (moves still call it to clear room). */
+    protected void bodyCheck(LivingEntity t) {
+        answerHug(t, Math.abs(bearing(t)) > 110);
+    }
+
+    // ---- GROID 0.206: physical blows (KotmStrike) -----------------------------------------------------------------------------------------
+
+    /** The quarry's pace (blocks a tick, smoothed over its last steps): where it will be is where a blow is aimed. */
+    private Vec3 quarryPace = Vec3.ZERO, quarryWas;
+    private LivingEntity paced;
+
+    private void readPace(LivingEntity t) {
+        if (t == null) { paced = null; return; }
+        Vec3 p = t.position();
+        if (t != paced || quarryWas == null || p.distanceToSqr(quarryWas) > 9) quarryPace = Vec3.ZERO;
+        else quarryPace = quarryPace.scale(0.6).add(p.subtract(quarryWas).scale(0.4));
+        quarryWas = p;
+        paced = t;
+    }
+
+    /** Where {@code t} will be in {@code ticks} at the pace it keeps (a dozen ticks ahead at most: it can always change its mind). */
+    public Vec3 lead(LivingEntity t, int ticks) {
+        Vec3 v = t == paced ? quarryPace : Vec3.ZERO;
+        return t.position().add(v.x * Math.min(12, ticks), 0, v.z * Math.min(12, ticks));
+    }
+
+    /** Turns toward a point at most {@code deg} degrees (body, head and facing together). */
+    public void faceSlow(Vec3 at, float deg) {
+        float want = (float) (Mth.atan2(at.z - getZ(), at.x - getX()) * Mth.RAD_TO_DEG) - 90F;
+        float yaw = getYRot() + Mth.clamp(Mth.wrapDegrees(want - getYRot()), -deg, deg);
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
+    }
+
+    /** One of its blows from the body (see {@link KotmStrike}): plays its pose, tracks in the wind-up, steps, and strikes its band from contact. */
+    public void strike(LivingEntity t, KotmStrike s) {
+        if (t != null && s.track > 0) faceSlow(lead(t, s.contact), Math.max(30, s.track * 3));
+        if (s.anim != null) {           // null: a second blow of a move already playing (the other claw, the follow-up of a combo)
+            play(s.anim, s.length);
+            if (s.rootIt) root(s.length);
+        }
+        java.util.Set<Integer> struck = new java.util.HashSet<>();
+        if (t != null && s.track > 0)
+            for (int i = 1; i < s.contact; i++) {
+                int left = s.contact - i;
+                after(i, () -> { if (t.isAlive()) faceSlow(lead(t, left), s.track); });
+            }
+        if (s.step != 0 && s.stepTicks > 0)
+            for (int i = 0; i < s.stepTicks; i++)
+                after(Math.max(0, s.stepFrom) + i, () -> {
+                    Vec3 f = Vec3.directionFromRotation(0, yBodyRot).scale(s.step);
+                    setDeltaMovement(f.x, getDeltaMovement().y, f.z);
+                    hasImpulse = true;
+                });
+        for (int i = 0; i < s.active; i++) {
+            int k = i;
+            after(s.contact + i, () -> {
+                if (k > 0 && t != null && s.trackActive > 0 && t.isAlive()) faceSlow(lead(t, 2), s.trackActive);
+                if (k == 0) {
+                    if (s.onContact != null) s.onContact.accept(this);
+                    double mb = Math.toRadians((s.a0 + s.a1) * 0.5), mr = s.sweep ? s.r1 * 0.7 : (s.r0 + s.r1) * 0.5;
+                    if (s.fx != null) fx(s.fx, ahead(Math.cos(mb) * mr, 0.1, Math.sin(mb) * mr)).scale(Math.max(0.6, (s.r1 - s.r0) / 4)).send();
+                    if (s.shake > 0) KotmFx.shake(server(), position(), (float) (s.r1 * 4 + 12), s.shake, 10);
+                }
+                strikeBand(s, k, struck);
+            });
+        }
+    }
+
+    /** The band of {@code s} at its active tick {@code i}: everyone in it not yet struck by this blow is struck and thrown. */
+    private void strikeBand(KotmStrike s, int i, java.util.Set<Integer> struck) {
+        float[] w = s.window(i);
+        double feet = getY(), r = s.r1 + 2;
+        AABB box = new AABB(getX() - r, feet + s.y0 - 1, getZ() - r, getX() + r, feet + s.y1 + 1, getZ() + r);
+        for (LivingEntity v : level().getEntitiesOfClass(LivingEntity.class, box, KotmFx.foe(this))) {
+            if (struck.contains(v.getId())) continue;
+            AABB b = v.getBoundingBox();
+            double dx = v.getX() - getX(), dz = v.getZ() - getZ();
+            if (!KotmStrike.inBand(yBodyRot, dx, dz, v.getBbWidth() * 0.5, b.minY - feet, b.maxY - feet, w[0], w[1], s.r0, s.r1, s.y0, s.y1)) continue;
+            struck.add(v.getId());
+            if (!KotmFx.hit(this, v, dmg(s.damage), s.pierce)) continue;
+            Vec3 away = new Vec3(dx, 0, dz);
+            away = away.lengthSqr() < 1e-4 ? Vec3.directionFromRotation(0, yBodyRot) : away.normalize();
+            if (s.alongSweep) {
+                Vec3 tan = s.reversed ? new Vec3(away.z, 0, -away.x) : new Vec3(-away.z, 0, away.x);
+                away = away.scale(0.4).add(tan).normalize();
+            }
+            if (s.out > 0 || s.up > 0) KotmFx.fling(v, v.position().subtract(away), s.out, s.up);
+            if (s.onHit != null) s.onHit.accept(this, v);
+        }
+    }
+
+    /** One of its blows as an attack for the brain: picked while the quarry is within the blow's own reach (with its step) from the body's edge. */
+    protected Attack blow(String name, int weight, int cooldown, KotmStrike s) {
+        return Attack.melee(name, s.reachFromEdge(getBbWidth() * 0.5), weight, cooldown, s.length, t -> strike(t, s));
+    }
+
+    /** Ticks the chase has made no headway (Engage): two seconds of it is "stuck" to the brain. */
+    private int noHeadway;
 
     /**
      * The chase (in place of vanilla's melee goal, which gave up whenever a whole path could not be found, so a 5-10 block body stood still with a
      * target it could see): with a target it always comes on; with no path, straight at it; stuck a second, it hops. It stops inside its own reach and
      * turns to face. While a move plays it stands (the move moves it if it should); while its own stance steers it (a flier, a circle), it lets go.
+     * GROID 0.206: it is aggressive while it chases (the old melee goal set that and the beasts' sprints, charges and run cycles read it: they had all
+     * stopped), it runs at where the quarry is going, and two seconds without headway sends it round whatever is in the way.
      */
     private class Engage extends net.minecraft.world.entity.ai.goal.Goal {
-        private int repath;
-        private Vec3 lastPos = Vec3.ZERO;
+        private int repath, detour;
+        private Vec3 lastPos = Vec3.ZERO, detourTo;
+        private double reachWas = -1;
 
         Engage() {
             setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.LOOK));
@@ -448,8 +560,16 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         }
 
         @Override
+        public void start() {
+            setAggressive(true);
+            reachWas = -1;
+        }
+
+        @Override
         public void stop() {
             getNavigation().stop();
+            setAggressive(false);
+            noHeadway = 0;
         }
 
         @Override
@@ -464,20 +584,38 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
             double d = reachTo(t);
             if (d > engageReach()) {
                 double sp = chaseSpeed(d);
-                boolean sight = getSensing().hasLineOfSight(t);
-                if (d < 30 && sight && Math.abs(t.getY() - getY()) < 4) {
-                    getNavigation().stop();
-                    getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), sp);
-                } else if (--repath <= 0 || getNavigation().isDone()) {
-                    repath = 5 + random.nextInt(6);
-                    if (!getNavigation().moveTo(t, sp)) getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), sp);
+                if (detour > 0 && detourTo != null) {            // going round what blocked it
+                    detour--;
+                    getMoveControl().setWantedPosition(detourTo.x, detourTo.y, detourTo.z, sp);
+                } else {
+                    boolean sight = getSensing().hasLineOfSight(t);
+                    // run at where it is going (up to a second ahead at long range, a few ticks close in), not where it was
+                    Vec3 aim = lead(t, (int) Mth.clamp(d / 1.5, 2, 20));
+                    if (d < 30 && sight && Math.abs(t.getY() - getY()) < 4) {
+                        getNavigation().stop();
+                        getMoveControl().setWantedPosition(aim.x, t.getY(), aim.z, sp);
+                    } else if (--repath <= 0 || getNavigation().isDone()) {
+                        repath = 5 + random.nextInt(6);
+                        if (!getNavigation().moveTo(t, sp)) getMoveControl().setWantedPosition(aim.x, t.getY(), aim.z, sp);
+                    }
                 }
                 if (tickCount % 20 == 0) {
-                    if (position().distanceToSqr(lastPos) < 0.25 && onGround()) getJumpControl().jump();
+                    boolean still = position().distanceToSqr(lastPos) < 0.25;
+                    if (still && onGround()) getJumpControl().jump();
                     lastPos = position();
+                    noHeadway = reachWas >= 0 && d > reachWas - 0.75 ? noHeadway + 20 : 0;
+                    reachWas = d;
+                    if (noHeadway >= 40 && detour <= 0 && (still || horizontalCollision)) {   // two seconds and no nearer: round it, to one side
+                        Vec3 to = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+                        double side = random.nextBoolean() ? 1 : -1, w = getBbWidth() + 4;
+                        detourTo = position().add(-to.z * side * w + to.x * 2, 0, to.x * side * w + to.z * 2);
+                        detour = 15;
+                    }
                 }
             } else {
                 getNavigation().stop();
+                noHeadway = 0;
+                reachWas = d;
                 faceSlow(t, 18F);
             }
         }
@@ -543,18 +681,6 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         yHeadRot = yaw;
     }
 
-    /** {@code n} balls of power from {@code from}, spread {@code spread} degrees, at {@code speed}, falling onto the target (lobbed). */
-    public void lob(LivingEntity t, Vec3 from, int n, float spread, float size, float damage, float blastRadius) {
-        for (int i = 0; i < n; i++) {
-            Vec3 aim = t.position().add((random.nextDouble() - 0.5) * spread, 0, (random.nextDouble() - 0.5) * spread);
-            Vec3 d = aim.subtract(from);
-            double flight = Mth.clamp(d.horizontalDistance() / 1.1, 14, 40);
-            double g = 0.05;
-            Vec3 v = new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight);
-            KotmFx.orb(this, from, v, size, dmg(damage), blastRadius, palette()).falling(g);
-        }
-    }
-
     /** Whether the original mod's fixed attack clock still runs (false: the combat brain picks the moves; a mob's combatTick checks it before its switch). */
     protected boolean legacyClock() {
         return false;
@@ -570,10 +696,9 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
             setDeltaMovement(d.x, 0.25, d.z);
             hasImpulse = true;
         });
-        after(windup + 5, () -> {
-            KotmFx.blast(this, ahead(getBbWidth() * 0.7 + 1, 1, 0), radius, dmg(damage), false, palette());
-            KotmFx.shake(server(), position(), 30, 0.9F, 10);
-        });
+        // GROID 0.206: the blow is its body arriving (a band before it, as it lands), not a sphere of light set off ahead of it
+        strike(t, KotmStrike.of(null, 1, windup + 4).band(-45, 45, 0, getBbWidth() * 0.5 + radius + 1, -1, getBbHeight()).live(3, false).damage(damage)
+                .knock(1.0, 0.4, false).track(0, 0).impact("hit", 0.9F));
     }
 
     /** A flier's dive: straight at the target at {@code speed} blocks a tick, going off where it arrives. */
@@ -586,9 +711,10 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
             int ticks = (int) Math.max(4, Math.min(30, d.length() / speed));
             setDeltaMovement(d.scale(1.0 / ticks));
             hasImpulse = true;
-            after(ticks, () -> {
-                KotmFx.blast(this, position(), radius, dmg(damage), false, palette());
-                KotmFx.wave(this, position(), radius * 2.5, 0.9, 2.0, dmg(damage * 0.4F), palette());
+            after(ticks, () -> {        // GROID 0.206: it lands on what it dived at: its body's band, the ring only shown
+                strike(t, KotmStrike.of(null, 1, 0).band(-180, 180, 0, getBbWidth() * 0.5 + radius, -2, getBbHeight()).live(2, false).damage(damage).pierce()
+                        .knock(1.2, 0.6, false).track(0, 0).impact("hit", 1.0F));
+                KotmFx.wave(this, position(), radius * 2.5, 0.9, 2.0, 0, palette());
                 KotmFx.crater(server(), position(), Math.min(3.5, radius * 0.5), 10);
                 setDeltaMovement(getDeltaMovement().scale(0.2).add(0, 0.6, 0));
             });
@@ -602,12 +728,6 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         if (at >= 0) after(at, hit);
     }
 
-
-    /** A breath beam from the mouth ({@code fwd} ahead, {@code up} above its feet) after the target. */
-    public void beamAt(double fwd, double up, int charge, int ticks, float width, float range, float dps, float turn) {
-        KotmFx.beam(this, fwd, up, charge, ticks, width, range, dmg(dps), turn, palette());
-        root(ticks);
-    }
 
     // ---- goals: hostile to players, nothing owned ---------------------------------------------------------------------------------------
 
@@ -675,6 +795,13 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
             setDeltaMovement(getDeltaMovement().multiply(0.0D, 1.0D, 0.0D));
         }
         harmLately *= 0.985F;                         // about half gone in two seconds
+        readPace(getTarget());
+        // GROID 0.206: several beasts plant themselves for a move with Slowness 6 to 255 lasting up to five seconds, which outlived the move and
+        // left the chase standing still; once no move plays, a slowness that heavy (no player's potion is) is lifted
+        if (!isActing() && !isRooted()) {
+            var slow = getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
+            if (slow != null && slow.getAmplifier() >= 5) removeEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
+        }
         if (isAlive()) {
             for (Iterator<Later> it = new ArrayList<>(later).iterator(); it.hasNext(); ) {
                 Later l = it.next();
@@ -683,6 +810,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
                     l.work.run();
                 }
             }
+            gripTick();
             brainTick(getTarget());
             combatTick(getTarget());
         }
@@ -715,6 +843,61 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         return d;
     }
 
+    // ---- GROID 0.206: holding a foe (a jaw, a claw, a coil, a tentacle, a stinger driven through) -------------------------------------------
+
+    private record Grip(LivingEntity v, int until, java.util.function.IntFunction<Vec3> at, float breakAt, java.util.function.Consumer<Boolean> done, int from) {}
+
+    private final List<Grip> grips = new ArrayList<>();
+    /** All harm it has taken (never fades): a grip breaks on what is done to it while it holds. */
+    private float harmTotal;
+
+    /**
+     * Holds {@code v} for {@code ticks} where {@code at} puts it (given the ticks held so far), so it moves with the part that holds it. It lets go
+     * early if either dies or {@code breakHarm} is done to this beast while it holds (the way out: hit it); {@code done} is then told whether it held
+     * to the end.
+     */
+    public void grip(LivingEntity v, int ticks, java.util.function.IntFunction<Vec3> at, float breakHarm, java.util.function.Consumer<Boolean> done) {
+        grips.removeIf(g -> g.v() == v);
+        grips.add(new Grip(v, age + ticks, at, harmTotal + breakHarm, done, age));
+    }
+
+    public boolean holding(LivingEntity v) {
+        for (Grip g : grips) if (g.v() == v) return true;
+        return false;
+    }
+
+    public boolean holdingAny() {
+        return !grips.isEmpty();
+    }
+
+    /** Lets go of everything at once (it was staggered, it took off). */
+    public void releaseAll() {
+        for (Grip g : new ArrayList<>(grips)) {
+            grips.remove(g);
+            if (g.done() != null) g.done().accept(false);
+        }
+    }
+
+    private void gripTick() {
+        if (grips.isEmpty()) return;
+        for (Grip g : new ArrayList<>(grips)) {
+            boolean broke = !isAlive() || !g.v().isAlive() || harmTotal >= g.breakAt(), full = age >= g.until();
+            if (broke || full) {
+                grips.remove(g);
+                if (broke && g.v().isAlive()) sound(net.minecraft.sounds.SoundEvents.SHIELD_BREAK, 2F, 0.6F);
+                if (g.done() != null) g.done().accept(full && !broke);
+                continue;
+            }
+            Vec3 at = g.at().apply(age - g.from());
+            LivingEntity v = g.v();
+            if (v instanceof ServerPlayer sp) sp.connection.teleport(at.x, at.y, at.z, sp.getYRot(), sp.getXRot());
+            else v.setPos(at.x, at.y, at.z);
+            v.setDeltaMovement(Vec3.ZERO);
+            v.fallDistance = 0;
+            v.hurtMarked = true;
+        }
+    }
+
     private int shieldedUntil;
 
     /** Raises a shield dome for {@code ticks}: no harm comes to it while it stands; it bursts for {@code burst} when it ends. */
@@ -739,6 +922,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         boolean hit = super.hurt(source, amount);
         if (hit && !level().isClientSide) {
             harmLately += amount;
+            harmTotal += amount;
             if (source.getDirectEntity() instanceof Player pl && pl.distanceTo(this) < getBbWidth() * 0.5 + 5) {   // blows from someone at its legs
                 if (age - playerBlowsAt0 > 60) {
                     playerBlowsAt0 = age;

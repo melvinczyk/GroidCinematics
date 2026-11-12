@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.dragan;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
@@ -33,7 +34,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * GROID: the Dragan (KOTM Sharp Sweet by Kody P). Its lock-on, teleport behind whoever hits it hard, buzzsaws, impales and shotgun laser are the
- * original's. The rider's roar and flying charge go to the AI. The custom power particle is an electric spark here. Not ported: taming, riding, the worn Dragan Arms (a player's item), repair items, drops.
+ * original's. The rider's roar goes to the AI (its flying charge and eye laser are gone, 0.206). Not ported: taming, riding, the worn Dragan Arms (a player's item), repair items, drops.
  */
 public class DraganEntity extends KotmBeast {
     // GROID: its own colours for its effects (vfx/kotm/dragan/, tools/gen_kotm_vfx.py)
@@ -45,11 +46,8 @@ public class DraganEntity extends KotmBeast {
 
     private static final EntityDataAccessor<Boolean> GUARDING = SynchedEntityData.defineId(DraganEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(DraganEntity.class, EntityDataSerializers.BOOLEAN);
-    private static final double EYE = 12.5D;
 
     private int teleportCooldown;
-    private boolean charging;
-    private int chargeTicks;
 
     public DraganEntity(EntityType<? extends DraganEntity> type, Level level) {
         super(type, level);
@@ -71,37 +69,98 @@ public class DraganEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
-        moves.put("swipe", this::swipe);
         moves.put("guillotine", () -> { LivingEntity t = getTarget(); if (t != null) guillotine(t); });
-        moves.put("impale", this::impale);
-        moves.put("buzzsaw", this::buzzsaw);
-        moves.put("whirl", this::whirl);
-        moves.put("laser", this::laser);
         moves.put("roar", this::roar);
-        moves.put("charge", this::startCharge);
         moves.put("wind", () -> wind(36));
     }
 
     /**
-     * GROID: the duelist (docs/KOTM_OVERHAUL.md). Everything it does is a blade. Three strings of the four sabers (the upper pair's cross-cut, the lower
-     * pair's scissor that drags the target in, then an impale, the whirl or the saw) that leave it winded: the opening. Its guard is a parry: arrows come
-     * back, a blade is answered from behind. The saw at its waist is thrown and runs the ground, off the walls and home again; the upper sabers are
-     * thrown and return. While either is away it has neither its guard nor its blink. Enraged, the onslaught: a string, a blink, a string.
+     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the duelist, all four blades. It presses (it no longer circles at sword's length) and every
+     * cut is a blade's own band, landing on its pose's contact frame: the upper pair's cross-cut (wide, any height), the lower pair's scissor (low:
+     * jump it, or be dragged in to its feet), the impale; a string of all three leaves it winded (the opening). It dashes through its quarry with all
+     * four sabers out and comes round cutting; spins all four in a whirl; its guard parries and its riposte comes from behind. The saw and the upper
+     * sabers are thrown (modelled, they come home); the guillotine drops it on an X. The eye laser and the flying charge are gone.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        a.add(Attack.melee("string_impale", 9, 6, 90, 74, t -> string(t, 0)).when(t -> !sabersOut));
-        a.add(Attack.melee("string_whirl", 9, 4, 160, 100, t -> string(t, 1)).when(t -> !sabersOut && saw == null).tag(KotmBeast.CROWD));
-        a.add(Attack.melee("string_saw", 9, 4, 130, 92, t -> string(t, 2)).when(t -> !sabersOut && saw == null));
-        a.add(Attack.melee("swipe", 8, 2, 50, 34, t -> { faceNow(t); swipe(); }));
-        a.add(Attack.melee("impale", 8, 2, 60, 30, t -> { faceNow(t); impale(); }).tag(KotmBeast.PUNISH));
-        a.add(Attack.melee("parry", 12, 3, 170, 50, t -> parry = 50).when(t -> saw == null && !sabersOut).tag(KotmBeast.GUARD|KotmBeast.PUNISH));
-        a.add(Attack.ranged("saw_disc", 5, 40, 6, 200, 34, this::sawThrow).when(t -> saw == null));
-        a.add(Attack.ranged("saber_boomerang", 8, 44, 6, 150, 30, this::saberThrow).when(t -> !sabersOut).tag(KotmBeast.ANTI_AIR));
-        a.add(Attack.ranged("guillotine", 7, 30, 5, 240, 46, this::guillotine).when(t -> !sabersOut).tag(KotmBeast.GAP));
-        a.add(Attack.ranged("laser", 16, 60, 2, 260, 80, t -> laser()).tag(KotmBeast.ANTI_AIR));
-        a.add(Attack.ranged("charge", 20, 70, 2, 240, 40, t -> startCharge()).tag(KotmBeast.GAP));
+        a.add(Attack.melee("string_impale", upper().reachFromEdge(getBbWidth() * 0.5), 6, 90, 74, t -> string(t, 0)).when(t -> !sabersOut));
+        a.add(Attack.melee("string_whirl", upper().reachFromEdge(getBbWidth() * 0.5), 4, 160, 92, t -> string(t, 1)).when(t -> !sabersOut).tag(KotmBeast.CROWD));
+        a.add(blow("upper_cross", 5, 30, upper()).when(t -> !sabersOut && Math.abs(bearing(t)) < 80).then("lower_scissor"));
+        a.add(blow("lower_scissor", 4, 40, lower()).when(t -> Math.abs(bearing(t)) < 45));
+        a.add(blow("impale", 4, 60, impaleStrike()).when(t -> Math.abs(bearing(t)) < 30).tag(KotmBeast.PUNISH));
+        a.add(Attack.melee("whirl", 7.5, 3, 140, 32, t -> whirl(t, 6)).tag(KotmBeast.CROWD));
+        a.add(Attack.melee("parry", 12, 2, 170, 50, t -> parry = 50).when(t -> saw == null && !sabersOut).tag(KotmBeast.GUARD | KotmBeast.PUNISH));
+        a.add(Attack.ranged("saber_dash", 4, 26, 7, 110, 36, this::saberDash).when(t -> !sabersOut).then("upper_cross").tag(KotmBeast.GAP));
+        a.add(Attack.ranged("saw_disc", 6, 40, 4, 200, 34, this::sawThrow).when(t -> saw == null));
+        a.add(Attack.ranged("saber_boomerang", 9, 44, 4, 150, 30, this::saberThrow).when(t -> !sabersOut).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("guillotine", 7, 30, 4, 240, 46, this::guillotine).when(t -> !sabersOut).tag(KotmBeast.GAP | KotmBeast.ANTI_AIR));
         a.add(Attack.melee("onslaught", 10, 7, 300, 150, this::onslaught).when(t -> !sabersOut).rage());
+    }
+
+    @Override
+    protected double engageReach() {
+        return 2.0;
+    }
+
+    /** k_upper: the upper pair cross in front of it at tick 9, wide, sweeping down at the quarry from out to in. */
+    private KotmStrike upper() {
+        return KotmStrike.of("k_upper", 20, 9).band(-72, 72, 0, 10.5, -1, 11).live(2, false).damage(20).pierce().knock(0.9, 0.35, false).track(16, 0).step(0.3, 4, 4)
+                .onContact(b -> { sound(SoundEvents.PLAYER_ATTACK_SWEEP, 3F, 0.5F); fx(random.nextBoolean() ? "cut_l" : "cut_r", position()).send(); });
+    }
+
+    /** k_lower: the lower pair's scissor, shut at tick 10, narrow and low (a jump clears it); what it catches is dragged in to its feet. */
+    private KotmStrike lower() {
+        return KotmStrike.of("k_lower", 20, 10).band(-36, 36, 0, 11, -1, 1.3).live(2, false).damage(16).pierce().knock(0, 0, false).track(14, 0)
+                .onContact(b -> { sound(SoundEvents.SHEEP_SHEAR, 4F, 0.4F); fx("cut_low", position()).send(); })
+                .onHit((b, v) -> {
+                    Vec3 d = ahead(4.5, 0.2, 0).subtract(v.position());
+                    fling(v, d.x * 0.3, 0.12, d.z * 0.3);
+                    v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 24, 3, false, false));
+                });
+    }
+
+    /** attack3/attack4 (the original's): one saber driven straight through what is before it at tick 12. */
+    private KotmStrike impaleStrike() {
+        return KotmStrike.of(random.nextBoolean() ? "attack3" : "attack4", 26, 12).band(-20, 20, 0, 11.5, -1, 9).live(2, false).damage(40).pierce().knock(2.4, 0.45, false)
+                .track(10, 0).step(0.35, 6, 5).impact("impale", 0.8F)
+                .onContact(b -> sound(SoundEvents.TRIDENT_HIT, 4F, 0.5F))
+                .onHit((b, v) -> {
+                    v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2, false, true));
+                    v.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1, false, true));
+                    sound(SoundEvents.ANVIL_LAND, 2F, 0.7F);
+                });
+    }
+
+    /** The whirl (attack6): all four sabers round it, a cut every four ticks for {@code cuts}, eight blocks round. */
+    private void whirl(LivingEntity t, int cuts) {
+        play("attack6", cuts * 4 + 10);
+        root(cuts * 4 + 6);
+        sound(SoundEvents.GRINDSTONE_USE, 5.0F, 0.25F);
+        for (int i = 0; i < cuts; i++)
+            strike(t, KotmStrike.of(null, 1, 4 + i * 4).band(-180, 180, 0, 8, -1, 8).live(1, false).damage(12).pierce().knock(1.4, 0.2, true).track(0, 0)
+                    .onContact(b -> fx("whirl", position()).send()));
+        after(cuts * 4 + 4, () -> sound(SoundEvents.ANVIL_LAND, 3.0F, 0.6F));
+    }
+
+    /**
+     * The saber dash (k_dash): it sinks with all four blades swept back (0-0.5 s), then goes through where the quarry is going and on past it, a
+     * blade's band live the whole way, and comes out of it turning; the cross-cut follows.
+     */
+    private void saberDash(LivingEntity t) {
+        Vec3 aim = lead(t, 10);
+        faceNow(aim.x, aim.z);
+        KotmFx.lane(this, position(), getYRot(), Math.min(26, distanceTo(t) + 8), 5, 10, palette());
+        sound(SoundEvents.TRIDENT_RIPTIDE_1, 4F, 0.8F);
+        int ticks = (int) Mth.clamp((position().distanceTo(aim) + 7) / 1.4, 6, 18);
+        strike(t, KotmStrike.of("k_dash", ticks + 16, 10).band(-65, 65, 0, 6.5, -1, 10).live(ticks, false).damage(26).pierce()
+                .knock(1.2, 0.5, false).track(4, 0).step(1.4, 10, ticks)
+                .onContact(b -> sound(SoundEvents.PLAYER_ATTACK_SWEEP, 5F, 0.6F)));
+    }
+
+    /** At its legs or behind it: all four blades spun round it (three cuts). */
+    @Override
+    protected void answerHug(LivingEntity t, boolean behind) {
+        whirl(t, 3);
     }
 
     private com.groid.cinematics.added.kotm.fx.KotmPropEntity saw;
@@ -110,66 +169,24 @@ public class DraganEntity extends KotmBeast {
 
     @Override
     protected boolean brainFree() {
-        return winded <= 0 && chargeTicks <= 0 && guill <= 0;
+        return winded <= 0 && guill <= 0;
     }
 
     @Override
     protected boolean ownMovement() {
-        return circling || guill > 0;
+        return guill > 0;
     }
 
-    private boolean circling;
-
-    /** Foes within {@code reach} of its middle and {@code half} degrees of the way it faces. */
-    private List<LivingEntity> arc(double reach, float half) {
-        return KotmFx.around(level(), this, position().add(0, 3, 0), reach).stream().filter(v -> Math.abs(bearing(v)) <= half).toList();
-    }
-
-    /** The upper pair's cross-cut (k_upper: the blades meet at 8): wide, at chest height, throwing what it cuts aside. */
-    private void upperCut() {
-        fx(random.nextBoolean() ? "cut_l" : "cut_r", position()).send();
-        play("k_upper", 20);
-        after(8, () -> {
-            sound(SoundEvents.PLAYER_ATTACK_SWEEP, 3F, 0.5F);
-            Vec3 f = Vec3.directionFromRotation(0, yBodyRot), right = new Vec3(-f.z, 0, f.x);
-            for (LivingEntity v : arc(12, 70)) {
-                if (!KotmFx.hit(this, v, dmg(18), true)) continue;
-                double side = bearing(v) >= 0 ? 1 : -1;
-                fling(v, right.x * side * 0.9 + f.x * 0.3, 0.35, right.z * side * 0.9 + f.z * 0.3);
-                fx("hit", v.position().add(0, 1.2, 0)).send();
-            }
-        });
-    }
-
-    /** The lower pair's scissor (k_lower: shut at 9): narrow and low, so a jump clears it; what it catches is dragged in to its feet and held a moment. */
-    private void lowerCut() {
-        fx("cut_low", position()).send();
-        play("k_lower", 20);
-        after(9, () -> {
-            sound(SoundEvents.SHEEP_SHEAR, 4F, 0.4F);
-            Vec3 to = ahead(5.5, 0.2, 0);
-            for (LivingEntity v : arc(13, 36)) {
-                if (v.getY() - getY() > 1.6 || !KotmFx.hit(this, v, dmg(14), true)) continue;
-                Vec3 d = to.subtract(v.position());
-                fling(v, d.x * 0.3, 0.12, d.z * 0.3);
-                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 24, 3, false, false));
-            }
-        });
-    }
-
-    /** A string: upper pair, lower pair, an ending (0 the impale, 1 the whirl, 2 the saw), and then it is winded: it cannot guard, blink or strike, and blows count half again. */
+    /** A string: upper pair, lower pair, an ending (0 the impale, 1 the whirl), and then it is winded: it cannot guard, blink or strike, and blows count half again. */
     private void string(LivingEntity t, int ending) {
-        faceNow(t);
-        root(40);
-        upperCut();
-        after(18, this::lowerCut);
-        int end = switch (ending) { case 1 -> 58; case 2 -> 50; default -> 32; };
+        strike(t, upper());
+        after(18, () -> { if (t.isAlive()) strike(t, lower()); });
         after(36, () -> {
-            if (ending == 1) whirl(22);
-            else if (ending == 2) buzzsaw();
-            else impale();
+            if (!t.isAlive()) return;
+            if (ending == 1) whirl(t, 6);
+            else strike(t, impaleStrike());
         });
-        after(36 + end, () -> wind(36));
+        after(36 + (ending == 1 ? 34 : 28), () -> wind(36));
     }
 
     private void wind(int ticks) {
@@ -181,13 +198,11 @@ public class DraganEntity extends KotmBeast {
 
     /** Enraged: a string's two cuts, a step through the dark to behind the target, and an impale from there; then the whirl where it stands. */
     private void onslaught(LivingEntity t) {
-        faceNow(t);
-        root(40);
-        upperCut();
-        after(18, this::lowerCut);
-        after(38, () -> { if (t.isAlive()) { teleportBehind(t, 7); faceNow(t); impale(); } });
-        after(70, () -> whirl(22));
-        after(128, () -> wind(22));
+        strike(t, upper());
+        after(18, () -> { if (t.isAlive()) strike(t, lower()); });
+        after(38, () -> { if (t.isAlive()) { teleportBehind(t, 7); faceNow(t); strike(t, impaleStrike()); } });
+        after(70, () -> whirl(t, 6));
+        after(100, () -> wind(22));
     }
 
     /**
@@ -336,16 +351,8 @@ public class DraganEntity extends KotmBeast {
         sound(SoundEvents.SHIELD_BLOCK, 3F, 0.7F);
         teleportBehind(striker, 7);
         faceNow(striker);
-        play("k_parry", 24);
-        root(24);
-        after(10, () -> {
-            sound(SoundEvents.TRIDENT_HIT, 4F, 0.5F);
-            for (LivingEntity v : arc(13, 30)) {
-                if (!KotmFx.hit(this, v, dmg(30), true)) continue;
-                knock(v, 3.5, 0.4);
-                fx("impale", position()).send();
-            }
-        });
+        strike(striker, KotmStrike.of("k_parry", 24, 10).band(-30, 30, 0, 11, -1, 9).live(2, false).damage(30).pierce().knock(3.5, 0.4, false).track(20, 0)
+                .impact("impale", 0.8F).onContact(b -> sound(SoundEvents.TRIDENT_HIT, 4F, 0.5F)));
     }
 
     @Override
@@ -495,21 +502,9 @@ public class DraganEntity extends KotmBeast {
         if (saw != null && saw.isRemoved()) sawHome(false);
         if (tickCount % 10 == 0 && level().getFluidState(blockPosition()).isEmpty()) carve(5, 10, 3.0F);
         boolean alive = target != null && target.isAlive();
-        if (winded <= 0) lockOn(alive ? target : null);
+        if (winded <= 0 && !isActing() && alive) faceSlow(target, 25F);      // it squares up between cuts; a cut tracks only in its own wind-up
         guard(alive ? target : null);
-        if (chargeTicks > 0) chargeTick(alive ? target : null);
         if (guill > 0) guillotineTick();
-        circle(alive ? target : null);
-    }
-
-    /**
-     * Its stance: within 16 blocks it does not walk at the target, it goes round it at blade's length (about 9), always facing it, changing its way
-     * every few seconds or when something is in its path.
-     */
-    private void circle(LivingEntity t) {
-        circling = t != null && !isActing() && !isRooted() && chargeTicks <= 0 && winded <= 0 && distanceTo(t) < getBbWidth() * 0.5 + 6 && onGround()
-                && tickCount % 160 < 60;              // GROID 0.205: it circles at sword's reach now and then; mostly it presses in
-        if (circling) orbit(t, getBbWidth() * 0.5 + 2.5, enraged() ? 0.34 : 0.26);
     }
 
     private void updateSkin() {
@@ -517,21 +512,9 @@ public class DraganEntity extends KotmBeast {
         setTexture(hp >= 400.0F ? "dragan" : hp >= 201.0F ? "dragan_better_75" : hp >= 101.0F ? "dragan_better_50" : "dragan_better_25");
     }
 
-    /** It always faces what it hunts. */
-    private void lockOn(LivingEntity t) {
-        if (t == null) return;
-        float yaw = (float) (Mth.atan2(t.getZ() - getZ(), t.getX() - getX()) * (180D / Math.PI)) - 90.0F;
-        setYRot(yaw);
-        yRotO = yaw;
-        yBodyRot = yaw;
-        yHeadRot = yaw;
-        setXRot(0.0F);
-        xRotO = 0.0F;
-    }
-
     /** Beyond 15 blocks it walks in with its guard up, and it raises it in the parry; never while a blade is away or it is winded. */
     private void guard(LivingEntity t) {
-        boolean on = t != null && saw == null && !sabersOut && winded <= 0 && chargeTicks <= 0 && (parry > 0 || (distanceTo(t) > 15.0D && !isActing()));
+        boolean on = t != null && saw == null && !sabersOut && winded <= 0 && (parry > 0 || (distanceTo(t) > 15.0D && !isActing()));
         if (on == entityData.get(GUARDING)) return;
         entityData.set(GUARDING, on);
         if (!on && !isActing()) play("blocking_stop", 20);
@@ -547,235 +530,10 @@ public class DraganEntity extends KotmBeast {
         sound(SoundEvents.ENDERMAN_TELEPORT, 3.0F, 1.2F);
     }
 
-    private boolean facing(Entity t, double range, double dot) {
-        return distanceTo(t) <= range && getLookAngle().normalize().dot(t.position().subtract(position()).normalize()) >= dot;
-    }
-
-    private void blocked(LivingEntity t, float volume, float pitch) {
-        level().playSound(null, t.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, volume, pitch);
-        fx("parry", t.position().add(0, -2, 0)).send();
-    }
-
-    private void at(LivingEntity t, SoundEvent s, float volume, float pitch) {
-        level().playSound(null, t.blockPosition(), s, SoundSource.HOSTILE, volume, pitch);
-    }
-
-    private void knock(LivingEntity t, double strength, double lift) {
-        Vec3 push = t.position().subtract(position()).normalize();
-        t.knockback(strength, -push.x, -push.z);
-        t.setDeltaMovement(t.getDeltaMovement().add(0.0D, lift, 0.0D));
-        t.hurtMarked = true;
-    }
-
-    /** attack2: 15 and a heavy shove, 12 ticks in, within 12 and in front. */
-    private void swipe() {
-        play("attack2", 34);
-        after(12, () -> {
-            LivingEntity t = getTarget();
-            if (t == null || !t.isAlive() || !facing(t, 12.0D, 0.5D)) return;
-            if (t.isBlocking()) {
-                blocked(t, 2.0F, 0.8F);
-                return;
-            }
-            t.hurt(hit(), 15.0F);
-            knock(t, 2.5D, 0.35D);
-            at(t, SoundEvents.PLAYER_ATTACK_SWEEP, 3.0F, 0.35F);
-            at(t, SoundEvents.ANVIL_LAND, 1.5F, 0.8F);
-            double y = t.getY() + t.getBbHeight() * 0.6D;
-            fx("cut_l", position()).send();
-        });
-    }
-
-    /** attack3 or attack4: 45, slowness and weakness and a throw, 12 ticks in, within 12 and in front. */
-    private void impale() {
-        play(random.nextBoolean() ? "attack3" : "attack4", 26);
-        after(12, () -> {
-            LivingEntity t = getTarget();
-            if (t == null || !t.isAlive() || !facing(t, 12.0D, 0.5D)) return;
-            if (t.isBlocking()) {
-                blocked(t, 2.0F, 0.8F);
-                return;
-            }
-            t.hurt(hit(), 45.0F);
-            at(t, SoundEvents.PLAYER_ATTACK_CRIT, 3.0F, 0.45F);
-            at(t, SoundEvents.ANVIL_LAND, 2.0F, 0.7F);
-            at(t, SoundEvents.GENERIC_HURT, 2.0F, 0.4F);
-            t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 2, false, true));
-            t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1, false, true));
-            knock(t, 4.0D, 0.45D);
-            double y = t.getY() + t.getBbHeight() * 0.5D;
-            fx("impale", position()).send();
-        });
-    }
-
-    /** attack5: 8 cuts three ticks apart, 10 each, to a target in front within 16. */
-    private void buzzsaw() {
-        play("attack5", 45);
-        sound(SoundEvents.GRINDSTONE_USE, 4.0F, 0.35F);
-        sound(SoundEvents.WITHER_SHOOT, 3.0F, 0.7F);
-        for (int i = 0; i < 8; i++) {
-            after(i * 3, () -> {
-                for (int p = 0; p < 30; p++) {
-                    double a = random.nextDouble() * Math.PI * 2.0D, r = 3.5D + random.nextDouble();
-                    server().sendParticles(ParticleTypes.CRIT, getX() + Math.cos(a) * r, getY() + 6.0D, getZ() + Math.sin(a) * r, 1, 0.0D, 0.0D, 0.0D, 0.0D);
-                    server().sendParticles(ParticleTypes.SMOKE, getX() + Math.cos(a) * r, getY() + 6.0D, getZ() + Math.sin(a) * r, 1, 0.0D, 0.0D, 0.0D, 0.0D);
-                }
-                LivingEntity t = getTarget();
-                if (t == null || !facing(t, 16.0D, 0.35D)) return;
-                if (t.isBlocking()) {
-                    at(t, SoundEvents.SHIELD_BLOCK, 2.5F, 0.6F);
-                    return;
-                }
-                t.invulnerableTime = 0;   // three ticks apart: vanilla's hit timer would swallow most of the cuts
-                t.hurt(hit(), 10.0F);
-                at(t, SoundEvents.PLAYER_ATTACK_CRIT, 3.0F, 0.3F);
-                fx("hit", t.position().add(0, 1, 0)).send();
-            });
-        }
-    }
-
-    /** attack6: the long spin, 35 turns two ticks apart, 16 to all within 6 of its box, each thrown; a blast of flame to end. */
-    private void whirl() {
-        whirl(35);
-    }
-
-    private void whirl(int turns) {
-        play("attack6", turns * 2 + 32);
-        root(turns * 2);
-        sound(SoundEvents.GRINDSTONE_USE, 5.0F, 0.25F);
-        sound(SoundEvents.WITHER_SHOOT, 4.0F, 0.5F);
-        for (int i = 0; i < turns; i++) {
-            int turn = i;
-            after(i * 2, () -> {
-                double rot = turn * 0.8D;
-                for (int p = 0; p < 24; p++) {
-                    double a = rot + p * Math.PI * 2.0D / 24.0D;
-                    server().sendParticles(ParticleTypes.FALLING_OBSIDIAN_TEAR, getX() + Math.cos(a) * 5.0D, getY() + 5.0D + Math.sin(rot * 2.0D + p) * 1.2D, getZ() + Math.sin(a) * 5.0D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
-                }
-                fx("whirl", position()).send();
-                for (LivingEntity t : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(6.0D), e -> e != this && !(e instanceof KotmBeast) && !e.isSpectator() && e.isAlive())) {
-                    if (t.isBlocking()) {
-                        at(t, SoundEvents.SHIELD_BLOCK, 3.0F, 0.5F);
-                        continue;
-                    }
-                    t.hurt(hit(), 16.0F);
-                    knock(t, 3.5D, 0.0D);
-                    at(t, SoundEvents.PLAYER_ATTACK_CRIT, 3.5F, 0.3F);
-                    double y = t.getY() + t.getBbHeight() / 2.0F;
-                    fx("hit", t.position().add(0, 1, 0)).send();
-                }
-            });
-        }
-        after(turns * 2, () -> {
-            sound(SoundEvents.ANVIL_LAND, 5.0F, 0.4F);
-            fx("blast", position()).scale(1.5).send();
-        });
-    }
-
-    /** The shotgun laser: 45 ticks of charge, then three beams from the eye, each landing 24 away with a crater and 24 damage in 8. */
-    private void laser() {
-        charging = true;
-        play("ability", 80);
-        fx("laser", position().add(0, EYE, 0)).dir(getLookAngle()).send();
-        sound(SoundEvents.BEACON_ACTIVATE, 2.0F, 1.5F);
-        sound(DraganReg.BEAM.get(), 1.0F);
-        after(45, () -> {
-            charging = false;
-            LivingEntity t = getTarget();
-            if (t == null || !t.isAlive()) return;
-            Vec3 eye = new Vec3(getX(), getY() + EYE, getZ());
-            Vec3 dir = t.position().subtract(eye).normalize();
-            sound(SoundEvents.WITHER_SHOOT, 4.0F, 0.7F);
-            sound(SoundEvents.ENDER_DRAGON_SHOOT, 3.0F, 0.8F);
-            beam(eye, dir, 0.0D);
-            beam(eye, dir, -0.25D);
-            beam(eye, dir, 0.25D);
-        });
-    }
-
-    private void beam(Vec3 origin, Vec3 direction, double spread) {
-        Vec3 side = direction.cross(new Vec3(0.0D, 1.0D, 0.0D)).normalize();
-        Vec3 d = direction.add(side.scale(spread)).normalize();
-        for (int i = 0; i < 35; i++) {
-            Vec3 p = origin.add(d.scale(i * 0.7D));
-            server().sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 3, 0.08D, 0.08D, 0.08D, 0.02D);
-            server().sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, 0.05D, 0.05D, 0.05D, 0.01D);
-        }
-        Vec3 hit = origin.add(d.scale(24.0D));
-        BlockPos hitPos = BlockPos.containing(hit);
-        level().playSound(null, hitPos, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3.5F, 0.7F);
-        fx("blast", hit).send();
-        crater(hit);
-        for (int ring = 1; ring <= 8; ring++) {
-            double r = ring * 2;
-            for (int p = 0; p < 18; p++) {
-                double a = 0.3490658503988659D * p;
-                server().sendParticles(ParticleTypes.EXPLOSION, hit.x + Math.cos(a) * r, hit.y + 0.2D, hit.z + Math.sin(a) * r, 1, 0.0D, 0.0D, 0.0D, 0.0D);
-                server().sendParticles(ParticleTypes.SMOKE, hit.x + Math.cos(a) * r, hit.y + 0.5D, hit.z + Math.sin(a) * r, 5, 0.3D, 0.3D, 0.3D, 0.02D);
-            }
-        }
-        after(10, () -> {
-            level().playSound(null, hitPos, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 5.0F, 0.45F);
-            fx("blast", hit).scale(1.4).send();
-        });
-        for (LivingEntity t : level().getEntitiesOfClass(LivingEntity.class, new AABB(hit, hit).inflate(8.0D), e -> e != this && !(e instanceof KotmBeast) && e.isAlive())) {
-            if (t.isBlocking()) {
-                at(t, SoundEvents.SHIELD_BLOCK, 2.5F, 0.8F);
-                continue;
-            }
-            t.invulnerableTime = 0;   // three beams land at once
-            t.hurt(hit(), 24.0F);
-            t.knockback(1.8D, hit.x - t.getX(), hit.z - t.getZ());
-            t.hurtMarked = true;
-            at(t, SoundEvents.GENERIC_EXPLODE, 1.8F, 0.9F);
-            server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), t.getY() + 1.0D, t.getZ(), 3, 0.5D, 0.5D, 0.5D, 0.1D);
-        }
-    }
-
-    /** A radius 6 disc 5 deep, gone with its drops; the mobGriefing rule decides. */
-    private void crater(Vec3 c) {
-        if (!level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return;
-        for (int x = -6; x <= 6; x++) {
-            for (int z = -6; z <= 6; z++) {
-                if (Math.sqrt(x * x + z * z) > 6.0D) continue;
-                for (int y = -2; y <= 2; y++) {
-                    BlockPos p = BlockPos.containing(c.x + x, c.y + y, c.z + z);
-                    BlockState s = level().getBlockState(p);
-                    if (!s.isAir() && !s.is(BlockTags.WITHER_IMMUNE)) level().destroyBlock(p, true, this);
-                }
-            }
-        }
-    }
-
     /** The rider's roar. */
     private void roar() {
         play("roar", 80);
         sound(DraganReg.ROAR.get(), 3.0F);
-    }
-
-    /** The rider's flight, given to the AI: four seconds in the air straight at the target, 10 a touch to its sides and under it. */
-    private void startCharge() {
-        chargeTicks = 80;
-        entityData.set(FLYING, true);
-        setNoGravity(true);
-    }
-
-    private void chargeTick(LivingEntity t) {
-        if (t != null) {
-            Vec3 want = t.position().add(0.0D, 3.0D, 0.0D).subtract(position());
-            Vec3 d = want.lengthSqr() > 1.0D ? want.normalize().scale(0.8D) : Vec3.ZERO;
-            setDeltaMovement(d);
-            hasImpulse = true;
-        }
-        AABB sides = getBoundingBox().inflate(2.0D, 0.0D, 2.0D);
-        AABB below = new AABB(getX() - 2.0D, getY() - 10.0D, getZ() - 2.0D, getX() + 2.0D, getY(), getZ() + 2.0D);
-        for (AABB box : new AABB[]{sides, below}) {
-            for (LivingEntity v : level().getEntitiesOfClass(LivingEntity.class, box, e -> e != this && !(e instanceof KotmBeast) && !e.isSpectator())) v.hurt(hit(), 10.0F);
-        }
-        if (--chargeTicks <= 0) {
-            entityData.set(FLYING, false);
-            setNoGravity(false);
-        }
     }
 
     @Override

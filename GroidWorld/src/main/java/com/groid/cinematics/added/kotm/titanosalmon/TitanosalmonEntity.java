@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.titanosalmon;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
@@ -79,55 +80,76 @@ public class TitanosalmonEntity extends KotmBeast {
         // the chassis' stroll walks a swimmer out of the water; the original's does not
         goalSelector.removeAllGoals(g -> g instanceof WaterAvoidingRandomStrollGoal);
         goalSelector.addGoal(6, new RandomStrollGoal(this, 0.8D));
-        // the original's second melee goal: takes over at 6 blocks when no path can be found
-        goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2D, false) {
-            @Override
-            protected double getAttackReachSqr(LivingEntity target) {
-                return 36.0D;
-            }
-        });
+        // GROID 0.206: the original's second melee goal (vanilla's) is gone: it fought the chase for the legs and swung its own blow with no pose
     }
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
         moves.put("bubble_net", () -> { LivingEntity t = getTarget(); if (t != null) bubbleNet(t); });
-        moves.put("lash", this::lash);
-        moves.put("gust", this::gust);
-        moves.put("slam", this::slam);
         moves.put("dance", this::dance);
         moves.put("strand", () -> { stranded = 80; play("k_strand", 80); root(80); });
     }
 
     /**
-     * GROID: the tide (docs/KOTM_OVERHAUL.md): it brings the water with it, and the water is its ground. The flood spreads a tide round it for
-     * twenty seconds: in it the beast is fast and everyone else wades. From the tide it breaches: under, gone, and up beneath the target to fall on
-     * it. Its tail slap sends one wall of water down a lane that carries off whoever it meets. It lays roe in the tide, which ripen in eight seconds
-     * unless trodden on: each that ripens mends it and sets off a geyser. Its jet does no harm: it pushes. When the tide drains with it standing on
-     * dry ground it is stranded: the opening. Enraged, the flood is wider and it breaches twice.
+     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the tide, with its body. Its jaws snap at what is before it; it flops its whole weight down
+     * on what is round it; its tail slaps whoever is beside it and sends a wall of water (a modelled wave that carries what it meets) down a lane;
+     * from its tide it breaches under the quarry and comes down on it; its bubble net closes a ring of bubble columns and it rises through the
+     * middle jaws first. The flood brings the tide (no harm in the water itself: the slam that brings it is the blow). The water jet and the gust
+     * are gone, and so is the vanilla melee goal it kept.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        a.add(Attack.melee("lash", 8, 4, 40, 22, t -> { faceNow(t); lash(); }));
-        a.add(Attack.melee("gust", 10, 2, 60, 30, t -> { faceNow(t); gust(); }));
-        a.add(Attack.melee("slam", 10, 2, 120, 57, t -> { faceNow(t); slam(); }).tag(KotmBeast.PUNISH));
-        a.add(Attack.melee("tail_slap", 26, 6, 90, 28, this::tailSlap).tag(KotmBeast.CROWD));
-        a.add(Attack.ranged("flood", 0, 60, 9, 520, 40, t -> flood()).when(t -> tide == null));
-        a.add(Attack.ranged("breach", 5, 50, 7, 140, 86, this::breach).when(t -> inTide()).tag(KotmBeast.GAP));
-        a.add(Attack.ranged("spawn", 0, 50, 4, 300, 40, t -> spawn()).when(t -> inTide()));
-        a.add(Attack.ranged("bubble_net", 4, 36, 6, 300, 96, this::bubbleNet).tag(KotmBeast.CROWD));
-        a.add(Attack.ranged("jet", 6, 34, 4, 160, 60, this::jet).tag(KotmBeast.GUARD));
-        a.add(Attack.ranged("geysers", 6, 44, 4, 140, 34, this::geysers).tag(KotmBeast.ANTI_AIR));
+        a.add(blow("snap", 6, 18, snapStrike()).when(t -> Math.abs(bearing(t)) < 50));
+        a.add(blow("flop", 4, 70, flopStrike()).tag(KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(Attack.melee("tail_slap", 26, 5, 90, 28, this::tailSlap).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("flood", 0, 60, 7, 520, 57, t -> flood()).when(t -> tide == null));
+        a.add(Attack.ranged("breach", 5, 50, 7, 120, 86, this::breach).when(t -> inTide()).tag(KotmBeast.GAP | KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("spawn", 0, 50, 3, 300, 40, t -> spawn()).when(t -> inTide()));
+        a.add(Attack.ranged("bubble_net", 4, 36, 5, 300, 96, this::bubbleNet).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("geysers", 8, 44, 3, 160, 34, this::geysers).tag(KotmBeast.ANTI_AIR));
+    }
+
+    @Override
+    protected double engageReach() {
+        return 2.0;
+    }
+
+    /** k_snap: the head drawn back with the jaws wide, then the front thrown forward and the jaws slammed shut at tick 10. */
+    private KotmStrike snapStrike() {
+        return KotmStrike.of("k_snap", 22, 10).band(-30, 30, 0, 8.6, -1, 5).live(2, false).damage(26).knock(1.0, 0.3, false).track(14, 0).step(0.4, 6, 4)
+                .onContact(b -> sound(SoundEvents.EVOKER_FANGS_ATTACK, 3F, 0.6F));
+    }
+
+    /** k_stomp (its flop): it heaves up and throws its whole weight down (tick 14): everything round it is crushed and thrown. */
+    private KotmStrike flopStrike() {
+        return KotmStrike.of("k_stomp", 30, 14).band(-180, 180, 0, 8.5, -1, 5).live(2, false).damage(34).knock(1.6, 0.7, false).track(0, 0).impact("blast", 1.2F)
+                .onContact(b -> {
+                    sound(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 5F, 0.5F);
+                    KotmFx.crater(server(), position(), 2.5, 8);
+                });
+    }
+
+    /** In under it or at its tail: the flop. */
+    @Override
+    protected void answerHug(LivingEntity t, boolean behind) {
+        strike(t, flopStrike());
     }
 
     private com.groid.cinematics.added.kotm.fx.KotmZoneEntity tide;
     private Vec3 tideAt = Vec3.ZERO;
     private double tideR;
-    private int stranded, jetting;
+    private int stranded;
     private boolean under;
 
     @Override
     protected boolean brainFree() {
         return stranded <= 0 && !under;
+    }
+
+    /** In water or its tide it swims at the quarry itself (3D); on land the shared chase walks it. */
+    @Override
+    protected boolean ownMovement() {
+        return isInWater() || inTide();
     }
 
     private boolean inTide() {
@@ -140,16 +162,15 @@ public class TitanosalmonEntity extends KotmBeast {
 
     /** The flood (its slam's pose: the water comes at 25): a tide 15 across the radius (20 enraged) where it stands, for twenty seconds. */
     private void flood() {
-        slow(40);
-        play("attack4", 57);
-        after(25, () -> {
-            tideAt = position();
-            tideR = enraged() ? 20 : 15;
-            tide = KotmFx.zone(this, tideAt, tideR, 400, 5, 0, palette());
-            sound(SoundEvents.GENERIC_SPLASH, 6F, 0.4F);
-            KotmFx.wave(this, tideAt, tideR, 1.1, 1.6, dmg(10), palette());
-            KotmFx.shake(server(), tideAt, 40, 1.0F, 14);
-        });
+        LivingEntity t = getTarget();
+        strike(t, KotmStrike.of("k_stomp", 30, 14).band(-180, 180, 0, 9, -1, 5).live(2, false).damage(28).knock(1.8, 0.6, false).track(0, 0).impact("blast", 1.0F)
+                .onContact(b -> {
+                    tideAt = position();
+                    tideR = enraged() ? 20 : 15;
+                    tide = KotmFx.zone(this, tideAt, tideR, 400, 5, 0, palette());
+                    sound(SoundEvents.GENERIC_SPLASH, 6F, 0.4F);
+                    KotmFx.shake(server(), tideAt, 40, 1.0F, 14);
+                }));
     }
 
     private void tideTick() {
@@ -234,10 +255,8 @@ public class TitanosalmonEntity extends KotmBeast {
             sound(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 6F, 0.5F);
             sound(SoundEvents.EVOKER_FANGS_ATTACK, 5F, 0.4F);
             fx("breach", c).send();
-            for (LivingEntity v : KotmFx.around(level(), this, c, 6.6)) {
-                boolean mid = v.position().distanceToSqr(c) < 4.5 * 4.5;
-                if (KotmFx.hit(this, v, dmg(mid ? 34 : 18), mid)) shove(v, 0, mid ? 1.6 : 0.9, 0);
-            }
+            strike(t, KotmStrike.of(null, 1, 0).band(-180, 180, 0, 4.5, -1, 8).live(2, false).damage(34).pierce().knock(0.3, 1.6, false).track(0, 0));
+            strike(t, KotmStrike.of(null, 1, 0).band(-180, 180, 4.5, 6.8, -1, 8).live(2, false).damage(18).knock(0.4, 0.9, false).track(0, 0));
             for (var b : columns) if (!b.isRemoved()) { server().sendParticles(ParticleTypes.BUBBLE_POP, b.getX(), b.getY() + 2, b.getZ(), 30, 0.5, 1.5, 0.5, 0.1); b.discard(); }
         });
     }
@@ -269,12 +288,11 @@ public class TitanosalmonEntity extends KotmBeast {
             hasImpulse = true;
             sound(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 6F, 0.5F);
             fx("breach", position()).send();
-            for (LivingEntity v : hits(4.5)) { v.hurt(hit(), dmg(16)); shove(v, 0, 1.0, 0); }
+            strike(t, KotmStrike.of(null, 1, 0).band(-180, 180, 0, 4.8, -1, 8).live(3, false).damage(18).knock(0.2, 1.2, false).track(0, 0));
         });
         after(66, () -> {                                                 // it comes down
             Vec3 at = position();
-            for (LivingEntity v : KotmFx.around(level(), this, at, 7)) if (KotmFx.hit(this, v, dmg(38), true)) KotmFx.fling(v, at, 1.5, 0.6);
-            KotmFx.wave(this, at, 16, 1.0, 2.2, dmg(12), palette());
+            strike(t, KotmStrike.of(null, 1, 0).band(-180, 180, 0, 7.5, -2, 6).live(2, false).damage(38).pierce().knock(1.5, 0.6, false).track(0, 0));
             KotmFx.crater(server(), at, 3, 10);
             KotmFx.shake(server(), at, 40, 1.5F, 16);
             sound(SoundEvents.GENERIC_EXPLODE, 3F, 0.5F);
@@ -292,9 +310,9 @@ public class TitanosalmonEntity extends KotmBeast {
         play("k_tailslap", 28);
         root(24);
         KotmFx.lane(this, position(), getYRot(), 30, 7, 12, palette());
-        after(12, () -> {
+        strike(t, KotmStrike.of(null, 1, 13).band(-180, 180, 1.5, 12, -1, 5).live(3, false).damage(22).pierce().knock(1.2, 0.5, false).track(0, 0));
+        after(14, () -> {
             sound(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 6F, 0.7F);
-            for (LivingEntity v : KotmFx.around(level(), this, ahead(4, 1, 0), 6)) if (KotmFx.hit(this, v, dmg(22), true)) KotmFx.fling(v, position(), 1.2, 0.5);
             Vec3 dir = Vec3.directionFromRotation(0, getYRot()), from = ahead(5, 0, 0);
             java.util.Set<Integer> struck = new java.util.HashSet<>();
             KotmFx.prop(this, "salmon_wave", new Vec3(from.x, KotmFx.groundY(level(), from.x, getY(), from.z), from.z), 3.8F, 34).anim("roll").fixedFacing((float) (Mth.atan2(dir.x, dir.z) * Mth.RAD_TO_DEG), 0).tick(p -> {
@@ -344,33 +362,6 @@ public class TitanosalmonEntity extends KotmBeast {
                             if (tt != null) KotmFx.pillarOf(this, tt.position(), 7, 1.3F, 12, dmg(24), net.minecraft.world.level.block.Blocks.PRISMARINE.defaultBlockState());
                         });
             });
-        }
-    }
-
-    /** The jet (k_jet): two and a half seconds of water from its mouth down the way it faces, turning slowly after the target. It does no harm; it drives whoever is in it back hard. */
-    private void jet(LivingEntity t) {
-        faceNow(t);
-        play("k_jet", 60);
-        root(56);
-        after(8, () -> jetting = 46);
-    }
-
-    private void jetTick(LivingEntity t) {
-        jetting--;
-        if (t != null) faceSlow(t, 2.2F);
-        Vec3 dir = Vec3.directionFromRotation(0, getYRot()), from = ahead(5, 3.4, 0);
-        for (int i = 0; i < 26; i += 2) {
-            Vec3 p = from.add(dir.scale(i));
-            if (i == 0 && tickCount % 20 == 0) fx("jet", p).dir(dir).send();
-        }
-        if (jetting % 5 == 0) sound(SoundEvents.GENERIC_SPLASH, 4F, 1.4F);
-        for (LivingEntity v : KotmFx.around(level(), this, from.add(dir.scale(13)), 14)) {
-            Vec3 rel = v.position().subtract(from);
-            double along = rel.dot(dir);
-            if (along < 0 || along > 26 || rel.subtract(dir.scale(along)).multiply(1, 0, 1).length() > 2.4) continue;
-            v.setDeltaMovement(dir.x * 0.85, 0.12, dir.z * 0.85);
-            v.hurtMarked = true;
-            v.clearFire();
         }
     }
 
@@ -470,12 +461,11 @@ public class TitanosalmonEntity extends KotmBeast {
         dig();
         tideTick();
         if (stranded > 0) stranded--;
-        if (jetting > 0) jetTick(target);
         boolean swim = inTide() && !under;
         if (entityData.get(SWIMMING) != swim) entityData.set(SWIMMING, swim);
         entityData.set(CHASING, target != null);
-        if (target == null || stranded > 0 || under || isRooted()) return;
-        chase(target);
+        if (target == null || stranded > 0 || under || isRooted() || isActing()) return;
+        if (ownMovement()) chase(target);
     }
 
     /** The damage states, on the original's health lines. */
@@ -498,7 +488,7 @@ public class TitanosalmonEntity extends KotmBeast {
         double speed = water ? 0.35D : inTide() ? 0.42D : 0.18D;
         double dx = target.getX() - getX(), dy = target.getEyeY() - getEyeY(), dz = target.getZ() - getZ();
         double dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        if (dist <= 1.5D) return;
+        if (dist <= getBbWidth() * 0.5 + 2.5) return;           // GROID 0.206: it stops with the quarry before its jaws, not inside it
         dx /= dist; dy /= dist; dz /= dist;
         setDeltaMovement(dx * speed, water ? dy * speed * 0.5D : getDeltaMovement().y, dz * speed);
         hurtMarked = true;
@@ -517,47 +507,6 @@ public class TitanosalmonEntity extends KotmBeast {
     private void shove(LivingEntity t, double x, double y, double z) {
         t.push(x, y, z);
         t.hurtMarked = true;
-    }
-
-    private void lash() {
-        slow(20);
-        play("attack2", 22);
-        after(18, () -> {
-            for (LivingEntity t : hits(14.0D)) {
-                Vec3 d = t.position().subtract(position()).normalize();
-                // damage first: a hit from a named attacker halves the speed the target already has
-                t.hurt(hit(), 20.0F);
-                shove(t, d.x * 2.8D, 0.35D, d.z * 2.8D);
-                fx("hit", t.position().add(0, 1, 0)).send();
-            }
-        });
-    }
-
-    private void gust() {
-        slow(30);
-        play("attack3", 20);
-        for (int i = 0; i < 30; i++) {
-            after(i, () -> {
-                for (LivingEntity t : hits(16.0D)) {
-                    Vec3 d = t.position().subtract(position()).normalize();
-                    shove(t, d.x * 0.15D, 0.03D, d.z * 0.15D);
-                }
-                fx("wave", position()).scale(0.7).send();
-            });
-        }
-    }
-
-    private void slam() {
-        slow(80);
-        play("attack4", 57);
-        after(25, () -> {
-            for (LivingEntity t : hits(16.0D)) {
-                t.hurt(hit(), 40.0F);
-                Vec3 d = t.position().subtract(position()).normalize();
-                shove(t, d.x * 1.8D, 0.8D, d.z * 1.8D);
-            }
-            fx("blast", position()).scale(1.8).send();
-        });
     }
 
     /** A record put in a jukebox close by sets it off ({@link TitanosalmonReg}). */

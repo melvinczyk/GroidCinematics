@@ -33,6 +33,25 @@ public class SlowRotMoveControl extends MoveControl {
         if (additionalRot < 1.0F) additionalRot += 0.1F;
         float before = this.mob.getYRot();
         super.tick();
-        this.mob.setYRot(this.rotlerp(before, want, 5.0F + additionalRot * 5.0F));
+        // GROID 0.206: it only ever walks the way it faces, so at 5-10 degrees a tick a fast beast could not turn tightly enough to reach anyone near
+        // it: at a chase pace Jet Oxuwar's tightest circle was 11 blocks across and it went round its quarry instead of to it. Now it slows as what it
+        // walks to swings off its nose (a big body plants and pivots: turned right round, it all but stops) and turns harder near it, so it arrives.
+        double dist = Math.sqrt(dx * dx + dz * dz);
+        float turn = (5.0F + additionalRot * 5.0F) * (dist < 10 ? 1.8F : 1.0F);
+        float yaw = this.rotlerp(before, want, turn);
+        this.mob.setYRot(yaw);
+        this.mob.setSpeed(this.mob.getSpeed() * pace(Math.abs(Mth.wrapDegrees(want - yaw)), dist));
+    }
+
+    /** How much of its pace it keeps with what it walks to {@code off} degrees off its nose and {@code dist} blocks away. */
+    public static float pace(float off, double dist) {
+        float p = off < 25 ? 1F : Math.max(0.12F, (float) Math.cos(Math.toRadians(Math.min(off, 90F))));
+        if (dist < 6) p *= (float) Math.max(0.45, dist / 6);
+        return p;
+    }
+
+    /** The radius a forward-only walker of {@code speed} blocks a tick turning {@code degPerTick} needs to come round (its turning circle). */
+    public static double turnRadius(double speed, double degPerTick) {
+        return speed / Math.toRadians(Math.max(0.01, degPerTick));
     }
 }

@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.anguirus;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
@@ -98,8 +99,8 @@ public class AnguirusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        a.add(Attack.melee("stomp", 6, 4, 40, 20, t -> { faceNow(t); stomp(); }));
-        a.add(Attack.melee("bash", 7, 4, 60, 30, t -> { faceNow(t); bash(); }).tag(KotmBeast.PUNISH));
+        a.add(blow("stomp", 4, 30, stompStrike()).when(t -> Math.abs(bearing(t)) < 70));      // GROID 0.206: its own bands, on its poses' contact frames
+        a.add(blow("bash", 4, 50, bashStrike()).when(t -> Math.abs(bearing(t)) < 50).tag(KotmBeast.PUNISH));
         a.add(Attack.melee("back_spines", 10, 12, 50, 24, t -> backSpines()).when(t -> Math.abs(bearing(t)) > 115).tag(KotmBeast.CROWD|KotmBeast.GUARD));
         a.add(Attack.ranged("pit", 0, 40, 4, 160, 31, t -> pit()));
         a.add(Attack.ranged("pits", 4, 30, 2, 260, 30, t -> pits()).rage());
@@ -468,5 +469,30 @@ public class AnguirusEntity extends KotmBeast {
     @Override
     protected void playStepSound(BlockPos pos, BlockState block) {
         playSound(AnguirusReg.WALK.get(), 0.15F, 1.0F);
+    }
+
+    // ---- GROID 0.206: its blows from the body (docs/KOTM_OVERHAUL.md "Round five") --------------------------------------------------------------
+
+    /** attack2: a forefoot stamped down before it (tick 9). */
+    private KotmStrike stompStrike() {
+        return KotmStrike.of("attack2", 16, 9).band(-45, 45, 0, 6.5, -1, 4).live(2, false).damage(22).knock(1.0, 0.5, false).track(14, 0)
+                .onContact(b -> { sound(AnguirusReg.WALK.get(), 1.5F, 1.0F); fx("blast", ahead(3, 0, 0)).scale(0.6).send(); });
+    }
+
+    /** attack3: its armoured head driven into what is before it (tick 22). */
+    private KotmStrike bashStrike() {
+        return KotmStrike.of("attack3", 30, 22).band(-30, 30, 0, 7, -1, 5).live(2, false).damage(28).knock(2.2, 0.5, false).track(10, 0).step(0.4, 16, 5)
+                .onContact(b -> sound(SoundEvents.GENERIC_EXPLODE, 1.0F, 1.2F));
+    }
+
+    /** At its back: the spines; in under it: it heaves its spined shell up and round (k_stomp lands at 14). */
+    @Override
+    protected void answerHug(LivingEntity t, boolean behind) {
+        if (behind) {
+            backSpines();
+            return;
+        }
+        strike(t, KotmStrike.of("k_stomp", 26, 13).band(-180, 180, 0, 6, -1, 5).live(2, false).damage(24).knock(1.8, 0.7, false).track(0, 0).impact("blast", 0.8F)
+                .onContact(b -> sound(SoundEvents.GENERIC_EXPLODE, 1.5F, 1.0F)));
     }
 }
