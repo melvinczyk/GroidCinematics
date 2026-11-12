@@ -1640,6 +1640,653 @@
         }
       ],
       "health": 2.0
+    },
+    {
+      "id": "keep_custodian",
+      "name": "Custodian",
+      "title": "Statue of the Deep City",
+      "entity": "more_critters:custodian",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "lance",
+        "nova"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its shell opens wide.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 1.3
+    },
+    {
+      "id": "keep_brave",
+      "name": "Brave Duelist",
+      "title": "Last Blade of the Keep",
+      "entity": "groidcinematics:brave",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "charge",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It will not yield.",
+          "moves": [
+            "slam"
+          ],
+          "speed": 0.15
+        }
+      ],
+      "health": 3.5
+    },
+    {
+      "id": "keep_watcher",
+      "name": "Watcher Prime",
+      "title": "Eyes in the Dark",
+      "entity": "alexscaves:watcher",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "pull",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The dark looks back.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 4.0
+    },
+    {
+      "id": "maze_executioner",
+      "name": "Immortal Executioner",
+      "title": "Headsman of the Legion",
+      "entity": "eeeabsmobs:immortal_executioner",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "charge",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The legion answers.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 1.6,
+      "bar": false
+    },
+    {
+      "id": "maze_shaman",
+      "name": "Immortal Shaman",
+      "title": "Voice of the Legion",
+      "entity": "eeeabsmobs:immortal_shaman",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "rite",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The dead rise in the niches.",
+          "moves": [
+            "field"
+          ],
+          "adds": 3
+        }
+      ],
+      "health": 2.4
+    },
+    {
+      "id": "maze_centipede",
+      "name": "Cave Centipede",
+      "title": "Coiled in the Walls",
+      "entity": "alexsmobs:centipede_head",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It wraps the hall.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true,
+          "speed": 0.15
+        }
+      ],
+      "health": 5.0
+    },
+    {
+      "id": "toxic_viruleon",
+      "name": "Viruleon Alpha",
+      "title": "First of the Strain",
+      "entity": "skarrier_mobs:viruleon",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "charge",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its claws drip.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 1.8
+    },
+    {
+      "id": "magnetic_boundroid",
+      "name": "Boundroid Overseer",
+      "title": "Winch of the Works",
+      "entity": "alexscaves:boundroid",
+      "tier": "miniboss",
+      "element": "magnetic",
+      "moves": [
+        "slam",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The cable sings.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 3.0
+    },
+    {
+      "id": "tomb_guster",
+      "name": "Guster Vortex",
+      "title": "The Breath of the Dunes",
+      "entity": "alexsmobs:guster",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "pull",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The sand rises.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 5.0
+    },
+    {
+      "id": "tomb_manticore",
+      "name": "Manticore",
+      "title": "Quill of the Sealed Sky",
+      "entity": "groidcinematics:antarchy_manticore",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "barrage",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It takes to the air.",
+          "moves": [
+            "lance"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 3.0
+    },
+    {
+      "id": "forge_ripper",
+      "name": "Relic Ripper",
+      "title": "Saw of the Coreforge",
+      "entity": "eeeabsmobs:relic_ripper",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "charge",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its saws spin up.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 2.5
+    },
+    {
+      "id": "forge_boiler",
+      "name": "The Boiler",
+      "title": "Plated Flame of the Works",
+      "entity": "groidcinematics:sm_armoredblaze",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "barrage",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its plates glow.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 4.0
+    },
+    {
+      "id": "forge_factory",
+      "name": "Factory Overseer",
+      "title": "The Line Never Stops",
+      "entity": "illageandspillage:factory",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "rite",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The line runs faster.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 3
+        }
+      ],
+      "health": 6.0
+    },
+    {
+      "id": "frozen_royal",
+      "name": "Royal Draugr Captain",
+      "title": "Shield of the Cells",
+      "entity": "cataclysm:royal_draugr",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The captain calls the watch.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 5.0
+    },
+    {
+      "id": "frozen_icy_enderman",
+      "name": "Icy Stalker",
+      "title": "What Walks Between Cells",
+      "entity": "groidcinematics:sm_icyenderman",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "lance",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The cold thickens.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 4.0
+    },
+    {
+      "id": "frozen_winter_wolf",
+      "name": "Winter Wolf Alpha",
+      "title": "Hunter of the Glacier",
+      "entity": "twilightforest:winter_wolf",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "charge",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The pack howls.",
+          "moves": [
+            "nova"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 5.0
+    },
+    {
+      "id": "stone_ballista",
+      "name": "Ballista Golem",
+      "title": "Siege of the Maze",
+      "entity": "dungeonnowloading:ballista_golem",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "barrage",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It reloads with fire.",
+          "moves": [
+            "lance"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 2.0
+    },
+    {
+      "id": "stone_carrier",
+      "name": "Spawner Carrier",
+      "title": "The Walking Nest",
+      "entity": "dungeonnowloading:spawner_carrier",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "slam",
+        "rite"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The cage burns hotter.",
+          "moves": [
+            "field"
+          ],
+          "adds": 3
+        }
+      ],
+      "health": 2.5
+    },
+    {
+      "id": "stone_carniflore",
+      "name": "Carniflore Bloom",
+      "title": "Root of the Overgrowth",
+      "entity": "skarrier_mobs:carniflore",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "pull",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It flowers.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 3.5
+    },
+    {
+      "id": "soul_mutant_wither",
+      "name": "Mutant Wither Skeleton",
+      "title": "Bones of the Furnace",
+      "entity": "mutantmore:mutant_wither_skeleton",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Soul fire runs in its bones.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "soul_wither_knight",
+      "name": "Wither Knight Captain",
+      "title": "Shield of the Catacombs",
+      "entity": "bygonenether:wither_skeleton_knight",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "charge",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The catacombs stir.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 3.0
+    },
+    {
+      "id": "soul_corpor",
+      "name": "Corpor Hulk",
+      "title": "The Heaped Dead",
+      "entity": "bygonenether:corpor",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "slam",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It sheds souls.",
+          "moves": [
+            "nova"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 3.0
+    },
+    {
+      "id": "soul_mutant_skeleton",
+      "name": "Mutant Soul Skeleton",
+      "title": "The Ribcage of Candles",
+      "entity": "groidcinematics:mutant_soul_skeleton",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "barrage",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its ribs burn blue.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "soul_mutant_knight",
+      "name": "Mutant Soul Knight",
+      "title": "Iron Over Ash",
+      "entity": "groidcinematics:mutant_soul_knight",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its blade takes fire.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "draugr_infernal",
+      "name": "Infernal Draugr",
+      "title": "Fire Under the Barrow",
+      "entity": "groidcinematics:mb_infernal_draugr",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "barrage",
+        "rite"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Atronachs answer.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 2.5
+    },
+    {
+      "id": "draugr_scourge",
+      "name": "Draugr Scourge Lord",
+      "title": "Ice of the Barrow",
+      "entity": "groidcinematics:mb_draugr_scourge",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "lance",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The barrow freezes over.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 3.5
+    },
+    {
+      "id": "dwemer_guardian",
+      "name": "Spider Guardian",
+      "title": "Keeper of the Brass Halls",
+      "entity": "groidcinematics:mb_dwarven_spider_guardian",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its legs lock and steam.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 3.0
     }
   ],
   "rosters": {
@@ -1647,7 +2294,10 @@
       "element": "frost",
       "minibosses": [
         "rime_aptrgangr",
-        "frozen_mutant"
+        "frozen_mutant",
+        "frozen_royal",
+        "frozen_icy_enderman",
+        "frozen_winter_wolf"
       ],
       "guardians": [
         "rime_aptrgangr",
@@ -1838,7 +2488,9 @@
         "tomb_gladiator",
         "tomb_wadjet",
         "tomb_trawler",
-        "tomb_emperor_scorpion"
+        "tomb_emperor_scorpion",
+        "tomb_guster",
+        "tomb_manticore"
       ],
       "guardians": [
         "mummified_aptrgangr",
@@ -2025,7 +2677,10 @@
       "element": "forge",
       "minibosses": [
         "forge_prowler",
-        "forge_wrought"
+        "forge_wrought",
+        "forge_ripper",
+        "forge_boiler",
+        "forge_factory"
       ],
       "guardians": [
         "forge_prowler",
@@ -2212,7 +2867,10 @@
         "petrified_gladiator",
         "labyrinth_garhold",
         "stone_giant",
-        "stone_jungle_zombie"
+        "stone_jungle_zombie",
+        "stone_ballista",
+        "stone_carrier",
+        "stone_carniflore"
       ],
       "guardians": [
         "petrified_gladiator",
@@ -2400,7 +3058,8 @@
       "minibosses": [
         "tesla_executioner",
         "cave_magnetron",
-        "magnetic_amethyst_crab"
+        "magnetic_amethyst_crab",
+        "magnetic_boundroid"
       ],
       "guardians": [
         "cave_magnetron",
@@ -2588,7 +3247,8 @@
         "containment_prowler",
         "cave_brainiac",
         "toxic_tank",
-        "toxic_mutant_zombie"
+        "toxic_mutant_zombie",
+        "toxic_viruleon"
       ],
       "guardians": [
         "containment_prowler",
@@ -2774,7 +3434,10 @@
       "minibosses": [
         "keep_sentinel",
         "keep_forsaken",
-        "keep_wretch"
+        "keep_wretch",
+        "keep_custodian",
+        "keep_brave",
+        "keep_watcher"
       ],
       "guardians": [
         "keep_sentinel"
@@ -2958,7 +3621,10 @@
       "minibosses": [
         "maze_beheaded",
         "maze_mutant_skeleton",
-        "maze_hercules"
+        "maze_hercules",
+        "maze_executioner",
+        "maze_shaman",
+        "maze_centipede"
       ],
       "guardians": [
         "maze_beheaded"
@@ -3140,7 +3806,9 @@
     "draugr": {
       "element": "frost",
       "minibosses": [
-        "draugr_overlord"
+        "draugr_overlord",
+        "draugr_infernal",
+        "draugr_scourge"
       ],
       "guardians": [
         "draugr_overlord"
@@ -3319,7 +3987,8 @@
     "dwemer": {
       "element": "forge",
       "minibosses": [
-        "dwemer_automaton"
+        "dwemer_automaton",
+        "dwemer_guardian"
       ],
       "guardians": [
         "dwemer_automaton"
@@ -3500,7 +4169,12 @@
       "minibosses": [
         "soul_executioner",
         "soul_abomination",
-        "soul_skeletosaurus"
+        "soul_skeletosaurus",
+        "soul_mutant_wither",
+        "soul_wither_knight",
+        "soul_corpor",
+        "soul_mutant_skeleton",
+        "soul_mutant_knight"
       ],
       "guardians": [
         "soul_executioner"
