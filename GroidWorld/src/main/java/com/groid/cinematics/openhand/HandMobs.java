@@ -86,6 +86,8 @@ public final class HandMobs {
         com.groid.cinematics.added.m3h.M3hBoot.init(modBus);                         // the M3H monsters, 1:1 (added/m3h; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.unnamed.UmBoot.init(modBus);                      // the Unnamed Monster Beasts, 1:1 (added/unnamed; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.mhef.MhefBoot.init(modBus);                       // Anjanath, Rathalos (MHEF, CC0) and Torvosaurus (Dinosauria): gem-fed beasts (added/mhef; docs/MHEF_BEASTS.md)
+        com.groid.cinematics.added.morebosses.MbBoot.init(modBus);                   // the Copper Monstrosity (Lu's More Bosses): a memory boss (added/morebosses; docs/THIRD_PARTY.md)
+        com.groid.cinematics.added.cftd.CfBoot.init(modBus);                         // the Agony Soul, Marble Guardian and Deep Darkest Spawn (Call From The Depth): memory bosses (added/cftd; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.mebahel.MebahelBoot.init(modBus);                 // Mebahel's Dwarven Automatons and Draugr, Fabric -> Forge (added/mebahel; docs/delve/MEBAHEL.md)
         com.groid.cinematics.added.dodo.DodoBoot.init(modBus);                       // Dodo's Mobs' Dead Horn (added/dodo; docs/delve/MEBAHEL.md)
         com.groid.cinematics.added.mythology.MythologyBoot.init(modBus);             // Mobs of Mythology's Automaton (added/mythology; docs/delve/MEBAHEL.md)

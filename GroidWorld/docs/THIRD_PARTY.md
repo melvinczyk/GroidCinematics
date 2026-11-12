@@ -42,6 +42,18 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   and axe, the arena's block entities and vanilla-sprite particles; no weapon chains, trails, body poses, boss bar or telegraph rings yet. Sound: only its 948 KB of sound effects (the 90 MB of
   ambience and music is left out). Not ported at all: the infinite labyrinth dimension, catacombs, forge, beetles, centipede, construct, items. Commands:
   `/groid asterion arena|fight|ruins <piece>|cleanup`; dev frames `-Pautoshot=portedast`.
+- **Lu's More Bosses and Mobs** by That LucaTube and JorginhoAMM (1.3.0, MCreator, All Rights Reserved; **permission not recorded yet**, docs/NOTICE-morebosses.txt; 2026-11-11):
+  the **Copper Monstrosity** (a memory boss) with its Wind Burst and the Oil Engineer and Oil Drop it calls, `added/morebosses`, ids `groidcinematics:mb_*`, by
+  `tools/port_memory_mobs.py morebosses` (ForgeFlower, remapped, with its own AI). Hand-rewritten because the decompile did not compile: `WaveEffect`, the two Wind
+  Burst procedures, the Oil Drop's hit (its Engine Boost and Sticky effects are Speed and Mining Fatigue). Not ported: items (its shockwave spared players with the
+  Monstrous Footwear, Copper Glove or Wave Generator; nobody is spared now but entities tagged `lmb:immunetoshockwave`), the rest of the mod, its boss bars.
+  `/groid mb summon copper_monstrosity|oil_engineer`, `/groid mb cleanup`; dev frames `-Pautoshot=portedmem`.
+- **Call From The Depth** by RN6 (1.22.1, MCreator, Academic Free License 3.0, docs/NOTICE-callfromthedepth.txt; 2026-11-11): three memory bosses with their own AI procedures,
+  `added/cftd`, ids `groidcinematics:cf_*`, by `tools/port_memory_mobs.py cftd`: the **Agony Soul**, the **Marble Guardian** (the original's Injured Ancient Guard, on the marble
+  guard model, with its Marble Guard Shield and shield repair; the Citadel Guardian is a different mob and is not ported) and the **Deep Darkest Spawn** (both phases, its Jaws,
+  the venom and despair shelters), plus the four fire blocks they set, four effects and eight particles. Seven procedures FernFlower could not decompile (`new Vec3; .<init>`:
+  the jump and dash moves) were decompiled with CFR instead. Not ported: items (so no drops: loot is Groid's), the Citadel Guardian, the Marble Extruder, the rest of the mod.
+  `/groid cf summon agony_soul|marble_guardian|deep_darkest_spawn|deep_darkest_spawn_two`, `/groid cf cleanup`; dev frames `-Pautoshot=portedmem`.
 - **Anka Mobs** by Lenf, shuixingshow, maple_leaf (2.1, All Rights Reserved, with permission): the Ancient Wraith and his Soul Skeletons, in
   `compat/vzling/wraith` (built on vzling, loaded only with it). No altar, tokens, treasure chest, music, black hole shader or squash mixins. `/groid wraith summon|cleanup`.
 

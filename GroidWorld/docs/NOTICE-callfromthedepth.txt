@@ -1,0 +1,7 @@
+Call From The Depth 1.22.1 (Forge 1.20.1) by RN6 (MCreator), Academic Free License v3.0.
+Ported into Groid World (com.groid.cinematics.added.cftd; assets under geo/, animations/, textures/, sounds/ in a cf/ folder, ids groidcinematics:cf_*),
+decompiled and remapped by tools/port_memory_mobs.py. The licence's notice is kept here: the original code and art remain RN6's.
+Ported: the Agony Soul, the Marble Guardian (the original's Injured Ancient Guard on the marble guard model, with its energy shields and shield repair),
+the Deep Darkest Spawn (both phases, with the Jaws it summons and the venom and despair shelters), their AI procedures, the four fire blocks they set,
+four effects (Abyss, Venom, Despair, Alientation) and eight particles.
+Not ported: items (so the bosses drop nothing: loot is Groid's), the rest of the mod's mobs, blocks, structures, the Citadel Guardian and the Marble Extruder.
