@@ -684,6 +684,65 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         yHeadRot = y;
     }
 
+    // ---- pieces of the rebuilt beasts (docs/KOTM_OVERHAUL.md) ---------------------------------------------------------------------------
+
+    private int exposedUntil;
+
+    /** An opening: for {@code ticks} every blow against it counts half again. */
+    public void expose(int ticks) {
+        exposedUntil = Math.max(exposedUntil, age + ticks);
+    }
+
+    public boolean exposed() {
+        return age < exposedUntil;
+    }
+
+    /** A limb's blow: everyone within {@code r} of {@code at} is hit and thrown from the beast ({@code out} along the ground, {@code up}). Returns how many. */
+    public int strike(Vec3 at, double r, float damage, double out, double up) {
+        int n = 0;
+        for (LivingEntity v : KotmFx.around(level(), this, at, r)) {
+            if (!KotmFx.hit(this, v, dmg(damage), true)) continue;
+            KotmFx.fling(v, position(), out, up);
+            n++;
+        }
+        return n;
+    }
+
+    /** Holds {@code t} at {@code at} this tick (a grip, a cell, a reel). */
+    public void hold(LivingEntity t, Vec3 at) {
+        if (t instanceof ServerPlayer sp) sp.connection.teleport(at.x, at.y, at.z, sp.getYRot(), sp.getXRot());
+        else t.setPos(at);
+        t.setDeltaMovement(Vec3.ZERO);
+        t.fallDistance = 0;
+    }
+
+    /** A prop thrown on an arc from {@code from} to land at {@code to}: {@code pace} blocks a tick along the ground, falling at {@code g}. */
+    public com.groid.cinematics.added.kotm.fx.KotmPropEntity toss(String model, Vec3 from, Vec3 to, double pace, double g, float scale, int rest) {
+        Vec3 d = to.subtract(from);
+        double flight = Mth.clamp(d.horizontalDistance() / pace, 6, 50);
+        return KotmFx.prop(this, model, from, scale, (int) flight + rest).falling(g).motion(new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight));
+    }
+
+    /**
+     * A prop thrown straight that comes back to the hand: out along {@code dir} for {@code outTicks}, then home to the beast, hitting for {@code damage}
+     * both ways; {@code home} runs when it is caught (or lost). {@code spin}: it keeps level and loops its "spin" instead of pointing along its flight.
+     */
+    public com.groid.cinematics.added.kotm.fx.KotmPropEntity boomerang(String model, Vec3 from, Vec3 dir, double speed, int outTicks, float scale, float damage, boolean spin, Runnable home) {
+        var p = KotmFx.prop(this, model, from, scale, outTicks * 4 + 40);
+        if (spin) p.fixedFacing(getYRot(), 0).anim("spin");
+        boolean[] done = {false};
+        Runnable once = () -> { if (!done[0]) { done[0] = true; home.run(); } };
+        return p.motion(dir.normalize().scale(speed))
+                .hit(1.6, (q, e) -> { if (KotmFx.hit(this, e, dmg(damage), false)) KotmFx.fling(e, q.position(), 0.8, 0.3); })
+                .tick(q -> {
+                    if (q.tickCount <= outTicks && !q.landed()) return;
+                    Vec3 back = position().add(0, getBbHeight() * 0.6, 0).subtract(q.position());
+                    if (back.lengthSqr() < 9 || !isAlive()) { q.discard(); once.run(); return; }
+                    q.relaunch(back.normalize().scale(speed * 1.15));
+                })
+                .end(q -> once.run());
+    }
+
     /** {@code play} and the hit {@code at} ticks in, in one: the usual shape of an attack. */
     public void move(String anim, int ticks, int at, Runnable hit) {
         play(anim, ticks);
@@ -861,7 +920,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
             return false;
         }
         if (source.is(DamageTypeTags.IS_EXPLOSION) && source.getEntity() == this) return false;  // its own blasts
-        return super.hurt(source, amount);
+        return super.hurt(source, exposed() ? amount * 1.5F : amount);
     }
 
     @Override

@@ -66,33 +66,84 @@ public class AnglopineEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): its own burst, flurry and boulder roll; a quill slam, a quill spin of crescents and a claw up close; a spike field round the target, a leap and a quill volley at range; below half health, the earth shattered in spike lines all round and a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     * GROID: the lure in the dark (docs/KOTM_OVERHAUL.md). Its own burst and flurry, its tail for whoever is behind; the roll, which now sheds quills that
+     * stand in its track like caltrops, and a roar that fires every one of them at the target; the lure (the light goes out, a false light stands
+     * elsewhere, and the target is drawn to the true one and the burst); a bristle that costs whoever strikes it. When a roll ends it is open.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: a quill tornado, rows of spikes marching out, a grab and a slam, a sand fissure.
-        a.add(Attack.ranged("quill_tornado", 6, 50, 5, 220, 40, t -> { play("k_cast", 44); after(14, () -> tornadoes(1, 2.5F, 14, 160, 26)); }));
-        a.add(Attack.ranged("spike_rows", 6, 40, 5, 150, 30, t -> move("k_stomp", 30, 10, () -> { for (int i = -1; i <= 1; i++) { setYRot(getYRot() + i * 22); spikeLine(t, 8, 2.6, 2, 5, 22); } })));
-        a.add(Attack.melee("grab_slam", 6, 4, 140, 46, t -> { play("k_grab", 44); if (grab(t, 5, 5, 30, 28)) after(31, () -> KotmFx.wave(this, position(), 12, 1.0, 2.2, dmg(16), palette())); }));
-        a.add(Attack.ranged("sand_fissure", 6, 40, 4, 140, 34, t -> move("k_stomp", 30, 6, () -> fissure(t, 30, 12, 26, net.minecraft.world.level.block.Blocks.SANDSTONE.defaultBlockState()))));
-        // signature: the anglerfish lure. A blinding flash from its lure and a lunge on the dazzled; quills rained from the sky; spikes burrowing after the target.
-        a.add(Attack.ranged("lure_flash", 4, 30, 5, 180, 40, t -> {
-            play("k_beat", 40);
-            after(14, () -> { KotmFx.blast(this, ahead(1, 5, 0), 3, 0, false, palette()); for (LivingEntity v : KotmFx.around(level(), this, position(), 26)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 60, 0)); KotmFx.screen.flashNear(position(), 30, palette().rgb, 0.6F, 0.05F); });
-            after(20, () -> { LivingEntity tt = getTarget(); if (tt != null) lungeAt(tt, 4, 2.4, 4, 32); });
-        }));
-        a.add(Attack.ranged("quill_rain", 6, 50, 5, 160, 40, t -> { play("k_cast", 44); skyRain(t, 14, 8, 30, 0.5F, 12, 2.5F, null, -1); }));
-        a.add(Attack.ranged("burrowing_spikes", 4, 40, 5, 150, 40, t -> { play("k_stomp", 30); for (int i = 0; i < 4; i++) after(6 + i * 9, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.pillar(this, tt.position(), 6, 1.6F, 12, dmg(26)); }); }));
-        a.add(Attack.melee("burst", 7, 4, 40, 30, t -> { faceNow(t); burst(); }));
-        a.add(Attack.melee("flurry", 7, 3, 60, 39, t -> { faceNow(t); flurry(); }));
-        a.add(Attack.melee("quill_slam", 11, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4.5, 0, 0), 15, 5, 32, 15); }));
-        a.add(Attack.melee("quill_spin", 9, 4, 90, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 2, 7, 22); KotmFx.wave(this, position(), 11, 1.0, 2.0, dmg(18), palette()); }); }));
-        a.add(Attack.melee("claw", 8, 4, 40, 24, t -> move("k_swipe", 24, 9, () -> slashAt(t, 3, 8, 20, 22))));
-        a.add(Attack.ranged("spike_field", 6, 44, 5, 130, 30, t -> move("k_stomp", 30, 12, () -> spikeCage(t, 7, 3.5, 6, 26))));
-        a.add(Attack.ranged("roll", 10, 50, 3, 200, 40, t -> startRoll()));
-        a.add(Attack.ranged("leap", 14, 44, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 6, 40))));
-        a.add(Attack.ranged("quill_volley", 8, 50, 4, 150, 44, t -> { play("k_cast", 44); for (int i = 0; i < 3; i++) after(8 + i * 9, () -> lob(t, ahead(0, 6, 0), 5, 12, 0.6F, 12, 2.5F)); }));
-        a.add(Attack.ranged("earthshatter", 0, 60, 7, 400, 44, t -> { play("k_cast", 44); after(14, () -> spikeStar(8, 7, 2.6, 7, 28)); after(22, () -> nukeAt(t, ahead(1, 8, 0), 10, 48)); }).rage());
+        a.add(Attack.melee("burst", 7, 5, 40, 30, t -> { faceNow(t); burst(); }).when(this::before).then("flurry"));
+        a.add(Attack.melee("flurry", 7, 4, 60, 39, t -> { faceNow(t); flurry(); }).when(this::before));
+        a.add(Attack.melee("tail_club", 9, 12, 60, 24, t -> { play("attack3", 38); after(12, () -> strike(ahead(-4.5, 1, 0), 5.5, 28, 2.0, 0.6)); }).when(t -> !before(t)));
+        a.add(Attack.melee("bristle", 12, 3, 220, 20, t -> { play("aggressive", 20); bristleUntil = age() + 120; sound(net.minecraft.sounds.SoundEvents.THORNS_HIT, 4F, 0.5F); }));
+        a.add(Attack.ranged("roll", 8, 60, 7, 320, 40, t -> startRoll()));
+        a.add(Attack.ranged("quill_volley", 0, 60, 14, 90, 50, this::quillVolley).when(t -> quills.size() >= 4));
+        a.add(Attack.ranged("lure", 8, 40, 5, 260, 80, this::lure));
+    }
+
+    private final java.util.List<com.groid.cinematics.added.kotm.fx.KotmPropEntity> quills = new java.util.ArrayList<>();
+    private int bristleUntil;
+    private boolean wasRolling;
+
+    private boolean before(LivingEntity t) {
+        return Math.abs(bearing(t)) < 90;
+    }
+
+    /** Its roar, and every quill standing in the ground tears loose at the target. */
+    private void quillVolley(LivingEntity t) {
+        roar();
+        int i = 0;
+        for (var q : quills) {
+            if (q.isRemoved()) continue;
+            after(14 + (i++ % 8) * 2, () -> {
+                if (q.isRemoved() || !t.isAlive()) return;
+                q.setPos(q.getX(), q.getY() + 1.5, q.getZ());
+                q.tick(p -> {}).alongFlight().hit(0.9, (p, e) -> { KotmFx.hit(this, e, dmg(14), true); p.discard(); }).land(net.minecraft.world.entity.Entity::discard)
+                        .relaunch(t.getBoundingBox().getCenter().subtract(q.position()).normalize().scale(1.7));
+                level().playSound(null, q.getX(), q.getY(), q.getZ(), net.minecraft.sounds.SoundEvents.ARROW_SHOOT, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 0.6F);
+            });
+        }
+        after(40, quills::clear);
+    }
+
+    /** Dark for seven seconds; a false light stands off to one side; for three seconds the target is drawn toward the true one, and it bursts when they arrive. */
+    private void lure(LivingEntity t) {
+        faceNow(t);
+        play("roar", 50);
+        root(70);
+        t.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 140, 0, false, false));
+        double an = random.nextDouble() * Math.PI * 2;
+        Vec3 off = t.position().add(Math.cos(an) * 12, 0, Math.sin(an) * 12);
+        KotmFx.prop(this, "lure_light", new Vec3(off.x, KotmFx.groundY(level(), off.x, t.getY(), off.z), off.z), 2.0F, 140).fixedFacing(0, 0).anim("spin");
+        sound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 6F, 0.5F);
+        for (int i = 10; i < 70; i++)
+            after(i, () -> {
+                if (!t.isAlive() || distanceTo(t) > 44 || distanceTo(t) < 6) return;
+                Vec3 d = position().subtract(t.position()).normalize();
+                t.setDeltaMovement(t.getDeltaMovement().scale(0.7).add(d.x * 0.17, 0, d.z * 0.17));
+                t.hurtMarked = true;
+            });
+        after(70, () -> { if (t.isAlive() && distanceTo(t) < 10) { faceNow(t); burst(); } });
+    }
+
+    private void overhaulTick(LivingEntity t) {
+        quills.removeIf(net.minecraft.world.entity.Entity::isRemoved);
+        boolean rolling = entityData.get(ROLLING);
+        if (wasRolling && !rolling) expose(70);           // it comes out of the ball winded
+        wasRolling = rolling;
+        if (rolling && tickCount % 6 == 0 && quills.size() < 18) {
+            Vec3 at = position().add(random.nextGaussian() * 1.4, 0, random.nextGaussian() * 1.4);
+            quills.add(KotmFx.prop(this, "quill", new Vec3(at.x, KotmFx.groundY(level(), at.x, getY() + 1, at.z) + 0.5, at.z), 2.4F, 500)
+                    .fixedFacing(random.nextFloat() * 360, 68 + random.nextFloat() * 18)
+                    .tick(p -> { if (p.tickCount % 10 == 0) for (LivingEntity e : KotmFx.around(level(), this, p.position(), 1.3)) KotmFx.hit(this, e, dmg(6), true); }));
+        }
+    }
+
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource s, float amount) {
+        boolean r = super.hurt(s, amount);
+        if (r && !level().isClientSide && age() < bristleUntil && s.getDirectEntity() instanceof LivingEntity l && distanceTo(l) < 9) l.hurt(damageSources().thorns(this), 8F);
+        return r;
     }
 
     @Override
@@ -144,6 +195,7 @@ public class AnglopineEntity extends KotmBeast {
 
     @Override
     protected void combatTick(LivingEntity target) {
+        overhaulTick(target);
         updateSkin();
         if (tickCount % 10 == 0 && level().getFluidState(blockPosition().below()).isEmpty()) carve(3, entityData.get(ROLLING) ? 6 : 7, 3.0F);
         if (entityData.get(ROLLING)) {

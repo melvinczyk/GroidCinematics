@@ -63,6 +63,11 @@ public class KotmPropEntity extends KotmFxEntity implements GeoEntity {
         return this;
     }
 
+    public KotmPropEntity scale(float s) {
+        entityData.set(A, s);
+        return this;
+    }
+
     /** Loops this animation of its file from now on ("" for none). */
     public KotmPropEntity anim(String name) {
         entityData.set(ANIM, name);
@@ -87,6 +92,12 @@ public class KotmPropEntity extends KotmFxEntity implements GeoEntity {
         setXRot(pitch);
         yRotO = yaw;
         xRotO = pitch;
+        return this;
+    }
+
+    /** Points along its flight again (after {@link #fixedFacing}). */
+    public KotmPropEntity alongFlight() {
+        pointing = true;
         return this;
     }
 

@@ -182,7 +182,98 @@ def blackstone_pillar():
     write('blackstone_pillar', geo('blackstone_pillar', 64, 64, [{'name': 'pillar', 'pivot': [0, 0, 0], 'cubes': cubes}]), t, {})
 
 
+def flat(col, seed, pattern=None):
+    """A plain material: face-lit, grained, a darker rim. pattern 'ring': only a rune ring and a six-pointed star drawn on the up/down faces, the rest clear."""
+    rnd = random.Random(seed)
+    n = [[rnd.uniform(-0.08, 0.08) for _ in range(64)] for _ in range(64)]
+
+    def paint(f, x, y, w, h):
+        if pattern == 'ring':
+            if f not in ('up', 'down'):
+                return (0, 0, 0, 0)
+            cx, cy = x - (w - 1) / 2, y - (h - 1) / 2
+            r = math.hypot(cx, cy) / (w / 2)
+            ang = math.atan2(cy, cx)
+            star = abs(math.cos(ang * 3)) > 0.93 and r < 0.8
+            ring = 0.82 < r < 0.97 or 0.5 < r < 0.56
+            rune = 0.62 < r < 0.76 and int((ang + math.pi) * 6) % 2 == 0
+            return shade(col, 1.0 + n[y % 64][x % 64]) if (star or ring or rune) else (0, 0, 0, 0)
+        k = FACE_LIGHT[f] + n[y % 64][x % 64]
+        if x == 0 or y == 0 or x == w - 1 or y == h - 1:
+            k *= 0.8
+        return shade(col, k)
+    return paint
+
+
+def simple(name, parts, anims=None, bones=None, size=128):
+    """A prop from plain parts: (origin, size, colour, glows[, pattern]); UVs are packed in rows. bones: {bone: [part indices]} (default one bone "main")."""
+    t = Tex(size, size)
+    u = v = rowh = 0
+    cubes = []
+    for i, part in enumerate(parts):
+        o, sz, col, glows = part[:4]
+        pat = part[4] if len(part) > 4 else None
+        w, h, d = [max(1, int(math.ceil(x))) for x in sz]
+        fw, fh = 2 * d + 2 * w, d + h
+        if u + fw > size:
+            u, v, rowh = 0, v + rowh, 0
+        paint = flat(col, i + 1, pat)
+        c = t.cube(o, [w, h, d], [u, v], paint, glow=(paint if glows else None))
+        c['size'] = list(sz)
+        cubes.append(c)
+        u += fw
+        rowh = max(rowh, fh)
+    assert v + rowh <= size, name
+    bl = [{'name': b, 'pivot': [0, 0, 0], 'cubes': [cubes[i] for i in idx]} for b, idx in (bones or {'main': list(range(len(cubes)))}).items()]
+    write(name, geo(name, size, size, bl), t, anims or {})
+
+
+def spin(bone='main', secs=0.4, axis=1):
+    r = [0, 0, 0]
+    r[axis] = 360
+    return {'spin': {'loop': True, 'animation_length': secs, 'bones': {bone: {'rotation': {'0.0': [0, 0, 0], str(secs): r}}}}}
+
+
+PINK, COPPER, BONE, BLOOD, TAN, VIOLET, BARK, BLOSSOM, AMBER, MANA, STARG = ((255, 90, 200), (196, 112, 70), (226, 214, 190), (120, 22, 26), (200, 170, 110),
+                                                                           (170, 96, 240), (92, 58, 40), (250, 170, 205), (232, 160, 30), (70, 150, 255), (255, 226, 120))
+
+
+def overhaul_props():
+    """The rest of docs/KOTM_OVERHAUL.md's props, one per attack that throws, plants or leaves something."""
+    # Dragan: the tail saw thrown flat along the ground; a saber thrown to come back
+    simple('saw_disc', [([-6, -0.5, -6], [12, 1, 12], STEEL, False), ([-8, -0.5, -3], [16, 1, 6], STEEL, False), ([-3, -0.5, -8], [6, 1, 16], STEEL, False),
+                        ([-6.5, -0.5, -1], [13, 1, 2], DARK, False), ([-2, -1, -2], [4, 2, 4], PINK, True)], spin(secs=0.25))
+    simple('saber', [([-0.5, -1.5, -14], [1, 3, 22], PINK, True), ([-2, -2.5, 8], [4, 5, 1], DARK, False), ([-0.5, -1, 9], [1, 2, 5], GOLD, False)], spin(secs=0.35))
+    # Jet Oxuwar: the fist that leaves the wrist on its rocket; a gun's bolt
+    simple('oxuwar_fist', [([-4, -4, -10], [8, 8, 8], COPPER, False), ([-4.5, -1, -10.5], [9, 2, 2], DARK, False), ([-3, -3, -2], [6, 6, 6], DARK, False),
+                           ([-2, -2, 4], [4, 4, 6], (255, 150, 40), True), ([-1, -1, 10], [2, 2, 4], (255, 230, 120), True)])
+    simple('copper_bolt', [([-1, -1, -6], [2, 2, 9], (255, 170, 60), True), ([-0.5, -0.5, 3], [1, 1, 5], (255, 240, 180), True)], size=64)
+    # Vissiyah: a spine off her tail
+    simple('tail_spine', [([-1, -1, -13], [2, 2, 6], BONE, False), ([-2, -2, -7], [4, 4, 10], BLOOD, False), ([-3, -3, 3], [6, 6, 4], (60, 12, 16), False),
+                          ([-1.5, -1.5, -8], [3, 3, 1], (255, 90, 30), True)], size=64)
+    # Anglopine: a shed quill; the false lure
+    simple('quill', [([-0.5, -0.5, -13], [1, 1, 8], BONE, False), ([-1, -1, -5], [2, 2, 11], TAN, False), ([-1.5, -1.5, 0], [3, 3, 1], DARK, False)], size=64)
+    simple('lure_light', [([-3, 20, -3], [6, 6, 6], STARG, True), ([-4, 21, -4], [8, 4, 8], (255, 250, 200), True), ([-0.5, 0, -0.5], [1, 20, 1], TAN, False)],
+           {'spin': {'loop': True, 'animation_length': 2.0, 'bones': {'main': {'rotation': {'0.0': [0, 0, -6], '1.0': [0, 0, 6], '2.0': [0, 0, -6]}}}}}, size=64)
+    # Anguirus: the spoil it digs out
+    simple('geode', [([-5, -5, -5], [10, 10, 10], (96, 92, 100), False), ([-2, 4, -2], [4, 6, 4], VIOLET, True), ([4, -1, -1], [5, 3, 3], VIOLET, True),
+                     ([-8, 0, 1], [4, 2, 2], VIOLET, True), ([-1, -2, 4], [3, 3, 5], (214, 170, 255), True), ([1, -8, -1], [2, 4, 2], VIOLET, True)], spin(secs=0.8, axis=0), size=64)
+    # Nostarion: a cherry tree of its grove (upright; its scale is its growth)
+    simple('cherry_tree', [([-2, 0, -2], [4, 22, 4], BARK, False), ([-9, 16, -9], [18, 9, 18], BLOSSOM, False), ([-6, 25, -6], [12, 6, 12], BLOSSOM, False),
+                           ([-11, 19, -4], [22, 4, 8], (255, 196, 222), False), ([-1, 13, -1], [2, 2, 2], MANA, True)])
+    # Nectra: a comb cell that seals its prey; the stinger she leaves in the ground
+    simple('honey_cell', [([-10, 0, -10], [20, 30, 1], AMBER, False), ([-10, 0, 9], [20, 30, 1], AMBER, False), ([-10, 0, -9], [1, 30, 18], AMBER, False),
+                          ([9, 0, -9], [1, 30, 18], AMBER, False), ([-10, 30, -10], [20, 1, 20], (255, 200, 70), True), ([-11, 13, -11], [22, 2, 22], (150, 92, 16), False)])
+    simple('stinger', [([-1, -1, -14], [2, 2, 8], (20, 18, 16), False), ([-2, -2, -6], [4, 4, 8], (60, 44, 16), False), ([-3, -3, 2], [6, 6, 6], (150, 230, 60), True)], size=64)
+    # Nectra (fish): a hex drawn on the ground
+    simple('hex_sigil', [([-16, 0, -16], [32, 0.2, 32], MANA, True, 'ring')], spin(secs=6.0), size=128)
+    # Lucimus: a fallen star, a node of its constellation
+    simple('star_node', [([-3, -3, -3], [6, 6, 6], STARG, True), ([-1, -8, -1], [2, 16, 2], (255, 250, 210), True), ([-8, -1, -1], [16, 2, 2], (255, 250, 210), True),
+                         ([-1, -1, -8], [2, 2, 16], (255, 250, 210), True)], spin(secs=1.6), size=64)
+
+
 if __name__ == '__main__':
+    overhaul_props()
     blackstone_pillar()
     mortar_shell()
     grugantuar_piston()

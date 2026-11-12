@@ -82,29 +82,87 @@ public class AnguirusEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): its own stomp, bash and pits; a shell spin of crescents and a body slam up close; crystal spike lines fanned at the target, a rolling charge and a crystal volley at range; below half health, a crystal nova as a violet mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     * GROID: the digger (docs/KOTM_OVERHAUL.md). It does not come to you; the ground does: its own stomp and bash, the pit under the target and the pits
+     * all round it; its back spines for whoever is behind it; the tunnel (it sniffs, goes under, a mound runs to behind the target and it comes up
+     * bashing, open for a moment after); and the spoil it digs out, a geode thrown that splits into shards.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: its shell as a shield that bursts in crystal, an amethyst fissure, a marching quake, a crystal tornado.
-        a.add(Attack.ranged("shell_shield", 0, 64, 3, 360, 64, t -> { play("k_brace", 64); root(64); shield(60, 26); after(60, () -> spikeStar(6, 4, 2.4, 5, 20)); }));
-        a.add(Attack.ranged("amethyst_fissure", 6, 40, 5, 140, 34, t -> move("k_stomp", 30, 6, () -> fissure(t, 30, 12, 24, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()))));
-        a.add(Attack.ranged("marching_quake", 8, 44, 4, 170, 50, t -> { play("k_stomp", 30); march(t, 5, 5, 6, 4, 28); }));
-        a.add(Attack.ranged("crystal_tornado", 6, 50, 4, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(1, 2.4F, 12, 160, 24)); }));
-        // signature: the amethyst shell. Crystals rain from the sky, it bowls itself at the target three times, an amethyst prison closes round the target.
-        a.add(Attack.ranged("crystal_rain", 6, 50, 6, 160, 40, t -> { play("k_cast", 40); skyRain(t, 10, 7, 36, 0.8F, 18, 3, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState(), -1); }));
-        a.add(Attack.ranged("shell_bowling", 4, 30, 5, 150, 50, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 15, () -> { LivingEntity tt = getTarget(); if (tt != null) lungeAt(tt, 4, 2.6, 4, 26); }); }));
-        a.add(Attack.ranged("amethyst_prison", 4, 40, 5, 170, 30, t -> move("k_stomp", 30, 12, () -> spikeCageOf(t, 8, 3.2F, 6, 24, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()))));
-        a.add(Attack.melee("stomp", 6, 4, 40, 16, t -> { faceNow(t); stomp(); }));
-        a.add(Attack.melee("bash", 7, 3, 60, 30, t -> { faceNow(t); bash(); }));
-        a.add(Attack.ranged("pits", 4, 30, 2, 160, 30, t -> pits()));
-        a.add(Attack.melee("shell_spin", 9, 5, 80, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> { slashRing(8, 1.5, 7, 22); KotmFx.wave(this, position(), 12, 1.0, 2.0, dmg(18), palette()); }); }));
-        a.add(Attack.ranged("crystal_spikes", 6, 40, 5, 120, 30, t -> move("k_stomp", 30, 13, () -> { spikeLine(t, 9, 2.8, 2, 5.5F, 24); faceNow(t); setYRot(getYRot() + 25); spikeStar(2, 6, 2.8, 5, 20); })));
-        a.add(Attack.ranged("rolling_charge", 4, 26, 4, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 2.4, 4, 30); }));
-        a.add(Attack.ranged("body_slam", 10, 40, 4, 160, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 6, 36))));
-        a.add(Attack.ranged("crystal_volley", 8, 56, 4, 150, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(0, 4, 0), 4, 12, 0.9F, 16, 3.5F)); }));
-        a.add(Attack.ranged("crystal_nova", 0, 60, 7, 400, 50, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 6, 0), 10, 48)); }).rage());
+        a.add(Attack.melee("stomp", 8, 5, 50, 24, t -> { faceNow(t); stomp(); }).when(this::before).then("bash"));
+        a.add(Attack.melee("bash", 8, 4, 50, 24, t -> { faceNow(t); bash(); }).when(this::before));
+        a.add(Attack.melee("back_spines", 9, 12, 60, 22, t -> { play("attack2", 16); after(7, () -> { strike(ahead(-3.5, 1.5, 0), 5.5, 28, 2.0, 0.7); sound(net.minecraft.sounds.SoundEvents.THORNS_HIT, 4F, 0.5F); }); }).when(t -> !before(t)));
+        a.add(Attack.melee("pits", 14, 3, 200, 30, t -> pits()));
+        a.add(Attack.ranged("pit", 4, 30, 6, 110, 24, t -> pit()));
+        a.add(Attack.ranged("tunnel", 8, 44, 7, 170, 64, this::tunnel));
+        a.add(Attack.ranged("spoil", 8, 48, 6, 100, 30, this::spoil));
     }
+
+    private boolean before(LivingEntity t) {
+        return Math.abs(bearing(t)) < 90;
+    }
+
+    private void tunnel(LivingEntity t) {
+        play("no", 64);
+        root(64);
+        sound(net.minecraft.sounds.SoundEvents.SNIFFER_SNIFFING, 5F, 0.6F);
+        after(20, () -> {
+            Vec3 from = position();
+            setInvisible(true);
+            KotmFx.crater(server(), from, 2.5, 10);
+            sound(net.minecraft.sounds.SoundEvents.SNIFFER_DIGGING, 5F, 0.5F);
+            for (int i = 1; i <= 30; i++) {
+                int k = i;
+                after(i, () -> {
+                    Vec3 dest = t.position().subtract(t.getLookAngle().multiply(1, 0, 1).normalize().scale(5));
+                    Vec3 at = from.add(dest.subtract(from).scale(k / 30.0));
+                    double gy = KotmFx.groundY(level(), at.x, at.y + 2, at.z);
+                    var ground = KotmFx.ground(level(), new Vec3(at.x, gy, at.z));
+                    server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, ground), at.x, gy + 0.3, at.z, 30, 1.2, 0.3, 1.2, 0.2);
+                    if (k % 3 == 0) KotmFx.debris(server(), new Vec3(at.x, gy + 0.5, at.z), ground, new Vec3(random.nextGaussian() * 0.15, 0.4, random.nextGaussian() * 0.15));
+                    if (k % 5 == 0) level().playSound(null, at.x, gy, at.z, net.minecraft.sounds.SoundEvents.SNIFFER_DIGGING, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.7F);
+                    if (k == 30) {
+                        teleportTo(dest.x, KotmFx.groundY(level(), dest.x, dest.y + 2, dest.z), dest.z);
+                        setInvisible(false);
+                        if (t.isAlive()) faceNow(t);
+                        bash();
+                        strike(position(), 5.5, 30, 1.5, 0.9);
+                        KotmFx.crater(server(), position(), 3, 14);
+                        KotmFx.shake(server(), position(), 30, 1.2F, 12);
+                        expose(50);
+                    }
+                });
+            }
+        });
+        after(56, () -> setInvisible(false));
+    }
+
+    /** A geode torn out of the ground and thrown (attack3): it breaks where it lands and its shards fly out low, all round. */
+    private void spoil(LivingEntity t) {
+        faceNow(t);
+        play("attack3", 30);
+        after(4, () -> KotmFx.crater(server(), ahead(3, 0, 0), 1.6, 8));
+        after(12, () -> {
+            if (!t.isAlive()) return;
+            KotmFx.ring(this, t.position(), 3.5, 20, palette());
+            toss("geode", ahead(2.5, 3, 0), t.position(), 1.2, 0.06, 2.2F, 5).anim("spin").hit(1.5, (p, e) -> shatter(p)).land(this::shatter);
+            sound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_BREAK, 5F, 0.5F);
+        });
+    }
+
+    private void shatter(com.groid.cinematics.added.kotm.fx.KotmPropEntity g) {
+        if (g.isRemoved()) return;
+        Vec3 c = g.position().add(0, 0.6, 0);
+        g.discard();
+        for (LivingEntity e : KotmFx.around(level(), this, c, 3.2)) if (KotmFx.hit(this, e, dmg(22), false)) KotmFx.fling(e, c, 0.9, 0.5);
+        level().playSound(null, c.x, c.y, c.z, net.minecraft.sounds.SoundEvents.AMETHYST_CLUSTER_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 5F, 0.6F);
+        for (int i = 0; i < 8; i++) {
+            double an = Math.PI * 2 * i / 8 + random.nextDouble() * 0.3;
+            KotmFx.prop(this, "geode", c, 0.8F, 40).anim("spin").falling(0.04).motion(new Vec3(Math.cos(an) * 0.75, 0.3, Math.sin(an) * 0.75))
+                    .hit(0.8, (p, e) -> { KotmFx.hit(this, e, dmg(12), true); p.discard(); }).land(net.minecraft.world.entity.Entity::discard);
+        }
+    }
+
+    private void overhaulTick(LivingEntity t) {}
 
     @Override
     public FxPalette palette() {
@@ -160,6 +218,7 @@ public class AnguirusEntity extends KotmBeast {
 
     @Override
     protected void combatTick(LivingEntity target) {
+        overhaulTick(target);
         if (entityData.get(ASLEEP)) {
             root(5);
             return;

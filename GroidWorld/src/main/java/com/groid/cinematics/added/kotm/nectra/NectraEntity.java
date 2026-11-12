@@ -109,29 +109,84 @@ public class NectraEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): her own scratch, sting, spin, poison cloud and roar; wing gales of crescents up close; a honey beam, a dive strike and homing stingers at range; below half health, a royal nova as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     * GROID: the hive (docs/KOTM_OVERHAUL.md). She does not fight alone or clean: her own scratch, sting, spin and poison cloud, her swarm; a comb cell
+     * that seals the target where it stands until it is struck open from inside (five swings) and the dive that follows; the sting dive itself, which
+     * leaves her stinger in the ground seeping poison. Until she goes back for it she cannot sting, and she is open.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: a honey tornado, chain lightning from her antennae, three dives in a row, a royal guard (shield).
-        a.add(Attack.ranged("honey_tornado", 6, 50, 5, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(1, 2.2F, 12, 150, 22)); }));
-        a.add(Attack.ranged("antenna_arcs", 4, 30, 5, 140, 36, t -> { play("k_cast", 36); for (int i = 0; i < 3; i++) after(8 + i * 8, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.arc(this, ahead(1.5, 3.2, 0), tt.getBoundingBox().getCenter(), dmg(18), 2, palette(), null); }); }));
-        a.add(Attack.ranged("dive_chain", 8, 44, 4, 200, 70, t -> { play("k_dive", 32); for (int i = 0; i < 3; i++) after(i * 22, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_dive", 32); diveAt(tt, 6, 1.7, 4, 28); } }); }));
-        a.add(Attack.ranged("royal_guard", 0, 64, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 22); swarm(t, 3); }).rage());
-        // signature: the hive queen. Her guard swarms out, honey pools rain down and stick, stingers fall from the sky.
-        a.add(Attack.ranged("royal_swarm", 0, 40, 4, 300, 30, t -> { play("k_rise", 30); after(10, () -> swarm(t, 5)); }));
-        a.add(Attack.ranged("honey_pools", 6, 50, 5, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 4; i++) after(10 + i * 8, () -> { var o = KotmFx.orb(this, ahead(1, 2.5, 0), Vec3.ZERO, 1.0F, dmg(12), 3, palette()); lobOrb(o, t, 8); o.pool(1); }); }));
-        a.add(Attack.ranged("stinger_rain", 6, 50, 5, 150, 40, t -> { play("k_rise", 40); skyRain(t, 12, 7, 30, 0.6F, 12, 2.5F, null, -1); }));
-        a.add(Attack.melee("scratch", 8, 4, 40, 31, t -> { faceNow(t); scratch(); }));
-        a.add(Attack.melee("sting", 7, 4, 40, 25, t -> { faceNow(t); sting(); }));
-        a.add(Attack.melee("spin", 7, 3, 60, 16, t -> spin()));
-        a.add(Attack.melee("wing_gale", 10, 4, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 36, 2.5, 7, 22)); }));
-        a.add(Attack.ranged("cloud", 0, 40, 1, 400, 60, t -> cloud()));
-        a.add(Attack.ranged("honey_beam", 6, 56, 5, 200, 60, t -> { play("k_breath", 60); beamAt(2.0, 2.4, 14, 60, 1.0F, 56, 52, 2.4F); }));
-        a.add(Attack.ranged("dive", 10, 44, 4, 150, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.6, 5, 34); }));
-        a.add(Attack.ranged("homing_stingers", 8, 60, 4, 140, 50, t -> { play("k_cast", 50); for (int i = 0; i < 6; i++) { int k = i; after(8 + i * 5, () -> shoot(t, ahead(0.5, 2.2, (k % 3 - 1) * 1.2), 0.85F, 0.6F, 13, 2.5F, 0.07)); } }));
-        a.add(Attack.ranged("roar", 0, 40, 1, 400, 40, t -> roar()));
-        a.add(Attack.ranged("royal_nova", 0, 64, 7, 400, 50, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 4, 0), 10, 48)); }).rage());
+        a.add(Attack.melee("scratch", 7, 5, 40, 20, t -> { faceNow(t); scratch(); }).then("spin"));
+        a.add(Attack.melee("sting", 7, 5, 60, 26, t -> { faceNow(t); sting(); }).when(t -> stinger == null));
+        a.add(Attack.melee("spin", 8, 3, 70, 16, t -> spin()));
+        a.add(Attack.ranged("cloud", 0, 30, 2, 400, 40, t -> cloud()));
+        a.add(Attack.ranged("royal_swarm", 6, 50, 5, 260, 40, t -> { play("k_rise", 50); swarm(t, 5); }));
+        a.add(Attack.ranged("comb_cell", 5, 36, 6, 220, 30, this::combCell).then("sting_dive"));
+        a.add(Attack.ranged("sting_dive", 6, 44, 7, 150, 40, this::stingDive).when(t -> stinger == null));
+    }
+
+    private com.groid.cinematics.added.kotm.fx.KotmPropEntity stinger, cell;
+    private LivingEntity celled;
+    private int cellSwings;
+    private boolean cellSwing;
+
+    private void combCell(LivingEntity t) {
+        faceNow(t);
+        play("k_cast", 30);
+        Vec3 at = new Vec3(t.getX(), KotmFx.groundY(level(), t.getX(), t.getY() + 1, t.getZ()), t.getZ());
+        KotmFx.ring(this, at, 1.8, 10, palette());
+        after(10, () -> {
+            if (!t.isAlive() || t.position().distanceToSqr(at) > 9) return;       // stepped out before it closed
+            cell = KotmFx.prop(this, "honey_cell", at, 1.4F, 90).fixedFacing(0, 0);
+            celled = t;
+            cellSwings = 0;
+            level().playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.HONEY_BLOCK_PLACE, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.5F);
+        });
+    }
+
+    /** Straight down onto the target (k_dive), and the stinger stays where it struck: poison seeps from it for 12 seconds, or until she takes it back. */
+    private void stingDive(LivingEntity t) {
+        faceNow(t);
+        play("k_dive", 32);
+        Vec3 aim = t.position();
+        KotmFx.ring(this, aim, 3.5, 16, palette());
+        after(8, () -> {
+            Vec3 d = aim.subtract(position());
+            int n = (int) Mth.clamp(d.length() / 1.7, 3, 22);
+            for (int i = 0; i < n; i++) after(i, () -> { setDeltaMovement(d.scale(1.0 / n)); hasImpulse = true; });
+            after(n, () -> {
+                for (LivingEntity v : KotmFx.around(level(), this, position(), 3.8)) if (KotmFx.hit(this, v, dmg(32), true)) v.addEffect(new MobEffectInstance(MobEffects.POISON, 160, 1));
+                Vec3 g = new Vec3(getX(), KotmFx.groundY(level(), getX(), getY() + 1, getZ()) + 1.2, getZ());
+                stinger = KotmFx.prop(this, "stinger", g, 2.4F, 240).fixedFacing(getYRot(), -80)
+                        .tick(p -> {
+                            if (p.tickCount % 20 != 0) return;
+                            server().sendParticles(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME, p.getX(), p.getY(), p.getZ(), 30, 2.5, 0.3, 2.5, 0.05);
+                            for (LivingEntity v : KotmFx.around(level(), this, p.position(), 4.5)) v.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 1));
+                        })
+                        .end(p -> stinger = null);
+                expose(120);
+                setDeltaMovement(0, 0.8, 0);
+                sound(net.minecraft.sounds.SoundEvents.TRIDENT_HIT_GROUND, 5F, 0.5F);
+            });
+        });
+    }
+
+    private void overhaulTick(LivingEntity t) {
+        if (stinger != null) {
+            if (stinger.isRemoved()) stinger = null;
+            else if (stinger.tickCount > 90) {                  // she goes back for it
+                if (distanceToSqr(stinger) < 20) { stinger.discard(); stinger = null; sound(net.minecraft.sounds.SoundEvents.ITEM_PICKUP, 4F, 0.5F); }
+                else if (!isActing()) getMoveControl().setWantedPosition(stinger.getX(), stinger.getY() + 1, stinger.getZ(), 1.3);
+            }
+        }
+        if (cell == null) return;
+        if (cell.isRemoved() || celled == null || !celled.isAlive()) { cell = null; celled = null; return; }
+        hold(celled, cell.position().add(0, 0.1, 0));
+        if (celled.swinging && !cellSwing && ++cellSwings >= 5) {       // struck open from inside
+            level().playSound(null, cell.getX(), cell.getY(), cell.getZ(), net.minecraft.sounds.SoundEvents.HONEY_BLOCK_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.6F);
+            server().sendParticles(net.minecraft.core.particles.ParticleTypes.FALLING_HONEY, cell.getX(), cell.getY() + 1.5, cell.getZ(), 60, 0.8, 1, 0.8, 0);
+            cell.discard();
+        }
+        cellSwing = celled.swinging;
     }
 
     @Override
@@ -167,6 +222,7 @@ public class NectraEntity extends KotmBeast {
 
     @Override
     protected void combatTick(LivingEntity target) {
+        overhaulTick(target);
         if (tickCount % 5 == 0 && level().getFluidState(blockPosition()).isEmpty()) carve(3, 6, 1.0F);
         if (cloud > 0) cloudTick();
         if (target == null || !target.isAlive()) {

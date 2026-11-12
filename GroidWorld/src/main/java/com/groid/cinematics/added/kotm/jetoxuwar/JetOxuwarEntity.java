@@ -69,33 +69,119 @@ public class JetOxuwarEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): its own punch, kicks, flurry and launch; a jet slam, a copper quake of spikes and a dash strike up close; the thruster beam, a rocket leap and a flak barrage at range; below half health, its core overloaded as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     * GROID: the pilot (docs/KOTM_OVERHAUL.md). Hit and run: its own punch, kick and flurry chained; a fist that leaves the wrist on its rocket and comes
+     * back (no punches while it is away, and it is open); afterburner dashes that leave the ground burning; a gun run circling overhead; a sentry stance,
+     * plated in front, tracking fast; a lightning bolt called onto its copper, which it then sheds on all near it.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: a missile swarm, a drill spin that bores forward, a grab and throw, a sonic boom across the field.
-        a.add(Attack.ranged("missile_swarm", 8, 64, 5, 170, 40, t -> { play("battle_cry", 40); for (int i = 0; i < 10; i++) { int k = i; after(6 + i * 3, () -> shoot(t, ahead(-1, 5.5, k % 2 == 0 ? 1.4 : -1.4).add(0, k * 0.2, 0), 0.75F, 0.5F, 12, 2.5F, 0.1)); } }));
-        a.add(Attack.ranged("drill_spin", 4, 24, 4, 140, 40, t -> { play("k_spin", 26); faceNow(t); spinFor(30); for (int i = 0; i < 6; i++) after(i * 5, () -> { Vec3 f = ahead(1, 0, 0).subtract(position()).normalize(); LivingEntity tt = getTarget(); if (tt != null) { faceNow(tt); } setDeltaMovement(getLookAngle().multiply(1, 0, 1).normalize().scale(1.4).add(0, 0.05, 0)); slashRing(6, 2, 6, 16); }); }));
-        a.add(Attack.melee("grab_throw", 6, 4, 140, 46, t -> { play("k_grab", 44); grab(t, 5, 5, 30, 28); }));
-        a.add(Attack.ranged("sonic_boom", 10, 50, 4, 170, 34, t -> { play("k_lunge", 24); after(8, () -> { lungeAt(t, 1, 3.2, 4, 30); KotmFx.lane(this, position(), getYRot(), 30, 4, 10, palette()); }); after(14, () -> KotmFx.wave(this, position(), 16, 1.4, 2.6, dmg(18), palette())); }));
-        // signature: the jet mech. Rocket fists flung at the target, an air raid from on high, afterburner dashes that leave burning ground.
-        a.add(Attack.ranged("rocket_fists", 6, 50, 6, 120, 30, t -> { faceNow(t); play("k_lunge", 24); after(10, () -> shoot(t, ahead(1, 3.5, 1.4), 1.6F, 0.9F, 24, 3.5F, 0.03)); after(16, () -> shoot(t, ahead(1, 3.5, -1.4), 1.6F, 0.9F, 24, 3.5F, 0.03)); }));
-        a.add(Attack.ranged("air_raid", 10, 50, 4, 220, 50, t -> { play("k_leap", 32); after(9, () -> leapAt(t, 18, 6, 34)); for (int i = 0; i < 6; i++) after(16 + i * 3, () -> shoot(t, position().add(0, 2, 0), 1.2F, 0.7F, 14, 3, 0.05)); }));
-        a.add(Attack.ranged("afterburner", 4, 30, 4, 130, 46, t -> {
-            play("k_lunge", 24);
-            for (int i = 0; i < 3; i++) after(i * 14, () -> { LivingEntity tt = getTarget(); if (tt != null) { lungeAt(tt, 4, 2.4, 3, 22); KotmFx.zone(this, position(), 3, 100, 3, 4, palette()); } });
-        }));
-        a.add(Attack.melee("punch", 6, 4, 30, 20, t -> { faceNow(t); punch(); }));
-        a.add(Attack.melee("kick", 6, 3, 50, 22, t -> { faceNow(t); kick(12); }));
-        a.add(Attack.melee("flurry", 6, 3, 80, 35, t -> { faceNow(t); flurry(); }));
-        a.add(Attack.melee("launch", 7, 2, 100, 30, t -> { faceNow(t); launch(); }));
-        a.add(Attack.melee("jet_slam", 10, 4, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4, 0, 0), 15, 4.5, 30, 14); }));
-        a.add(Attack.melee("copper_quake", 12, 3, 110, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 16, 1.0, 2.2, dmg(20), palette()); spikeStar(4, 4, 2.4F, 4.5F, 20); })));
-        a.add(Attack.ranged("dash_strike", 4, 22, 4, 80, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 2.1, 3.5, 28); }));
-        a.add(Attack.ranged("thruster_beam", 6, 50, 5, 200, 60, t -> { play("k_breath", 60); beamAt(1.6, 4.8, 12, 60, 1.0F, 48, 48, 2.6F); }));
-        a.add(Attack.ranged("rocket_leap", 12, 44, 4, 160, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 5.5, 34))));
-        a.add(Attack.ranged("flak_barrage", 10, 50, 3, 150, 40, t -> { play("battle_cry", 40); for (int i = 0; i < 4; i++) { int k = i; after(6 + i * 7, () -> shoot(t, ahead(1, 5.5, k % 2 == 0 ? 1.5 : -1.5), 1.1F, 0.7F, 14, 3, 0.04)); } }));
-        a.add(Attack.ranged("core_overload", 0, 60, 7, 400, 40, t -> { play("battle_cry", 40); after(16, () -> nukeAt(t, ahead(1, 7, 0), 10, 50)); }).rage());
+        a.add(Attack.melee("punch", 7, 6, 30, 16, t -> { faceNow(t); punch(); }).when(t -> !fistOut).then("kick"));
+        a.add(Attack.melee("kick", 7, 3, 50, 24, t -> { faceNow(t); kick(12); }).then("flurry"));
+        a.add(Attack.melee("flurry", 7, 3, 80, 36, t -> { faceNow(t); flurry(); }).when(t -> !fistOut));
+        a.add(Attack.melee("launch", 7, 2, 90, 30, t -> { faceNow(t); launch(); }));
+        a.add(Attack.ranged("rocket_fist", 6, 44, 7, 100, 24, this::rocketFist).when(t -> !fistOut));
+        a.add(Attack.ranged("afterburner", 5, 40, 6, 130, 50, this::afterburner));
+        a.add(Attack.ranged("gun_run", 8, 50, 5, 220, 84, t -> { gunRun = 80; orbit = Math.atan2(getZ() - t.getZ(), getX() - t.getX()); sound(net.minecraft.sounds.SoundEvents.FIREWORK_ROCKET_LAUNCH, 5F, 0.5F); }));
+        a.add(Attack.ranged("sentry", 14, 60, 4, 260, 110, t -> { sentry = 100; play("k_brace", 64); after(50, () -> { if (sentry > 0) play("k_brace", 64); }); sound(net.minecraft.sounds.SoundEvents.PISTON_EXTEND, 4F, 0.5F); }));
+        a.add(Attack.ranged("lightning_rod", 0, 30, 3, 300, 30, t -> lightningRod()).when(t -> charged <= 0));
+    }
+
+    private boolean fistOut;
+    private int gunRun, sentry, charged;
+    private double orbit;
+
+    @Override
+    protected boolean brainFree() {
+        return gunRun <= 0 && sentry <= 0;
+    }
+
+    private void rocketFist(LivingEntity t) {
+        faceNow(t);
+        play("k_lunge", 24);
+        after(8, () -> {
+            fistOut = true;
+            expose(50);
+            Vec3 from = ahead(2.5, 4, 1.8);
+            boomerang("oxuwar_fist", from, t.getBoundingBox().getCenter().subtract(from), 1.5, 22, 2.6F, 30, false, () -> { fistOut = false; sound(net.minecraft.sounds.SoundEvents.ANVIL_LAND, 2F, 1.4F); });
+            sound(net.minecraft.sounds.SoundEvents.FIREWORK_ROCKET_LAUNCH, 5F, 0.7F);
+        });
+    }
+
+    /** Three dashes on its jets, each down a warned lane, each leaving the ground it crossed burning. */
+    private void afterburner(LivingEntity t) {
+        for (int i = 0; i < 3; i++)
+            after(i * 16, () -> {
+                LivingEntity tt = getTarget();
+                if (tt == null) return;
+                faceNow(tt);
+                play("k_lunge", 16);
+                Vec3 dir = new Vec3(tt.getX() - getX(), 0, tt.getZ() - getZ()).normalize();
+                KotmFx.lane(this, position(), getYRot(), 14, 3.5, 5, palette());
+                sound(net.minecraft.sounds.SoundEvents.FIRECHARGE_USE, 5F, 0.5F);
+                for (int k = 0; k < 7; k++) {
+                    int n = k;
+                    after(5 + k, () -> {
+                        setDeltaMovement(dir.x * 1.9, 0.05, dir.z * 1.9);
+                        hasImpulse = true;
+                        strike(ahead(1.5, 2, 0), 3.2, 20, 1.2, 0.4);
+                        if (n % 2 == 0) KotmFx.zone(this, position(), 2.6, 100, 3, 6, palette());
+                    });
+                }
+            });
+    }
+
+    private void bolt(LivingEntity t) {
+        Vec3 from = ahead(2, 4, random.nextBoolean() ? 1.6 : -1.6), d = t.getBoundingBox().getCenter().subtract(from);
+        KotmFx.prop(this, "copper_bolt", from, 1.6F, 40).motion(d.normalize().scale(1.8))
+                .hit(0.9, (p, e) -> { KotmFx.hit(this, e, dmg(9), true); p.discard(); })
+                .land(p -> { server().sendParticles(net.minecraft.core.particles.ParticleTypes.LAVA, p.getX(), p.getY(), p.getZ(), 3, 0.1, 0.1, 0.1, 0); p.discard(); });
+        sound(net.minecraft.sounds.SoundEvents.BLAZE_SHOOT, 2F, 1.6F);
+    }
+
+    /** Copper draws the bolt: it calls one onto itself and for ten seconds sheds it in arcs on all within nine blocks, every second and a quarter. */
+    private void lightningRod() {
+        play("battle_cry", 30);
+        root(20);
+        var l = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(level());
+        if (l != null) { l.moveTo(position()); l.setVisualOnly(true); level().addFreshEntity(l); }
+        charged = 200;
+    }
+
+    private void overhaulTick(LivingEntity t) {
+        if (charged > 0 && --charged % 25 == 0) teslaBurst(ahead(0, 4, 0), isInWaterOrBubble() ? 16 : 9, 14);
+        boolean alive = t != null && t.isAlive();
+        if (gunRun > 0) {           // off the ground on its jets, once round the target at height, firing down its line
+            gunRun = alive ? gunRun - 1 : 0;
+            setNoGravity(gunRun > 0);
+            if (!alive) return;
+            orbit += 0.085;
+            Vec3 want = new Vec3(t.getX() + Math.cos(orbit) * 13, t.getY() + 9, t.getZ() + Math.sin(orbit) * 13).subtract(position());
+            double sp = Math.min(1.4, want.length() * 0.35);
+            setDeltaMovement(want.normalize().scale(sp));
+            hasImpulse = true;
+            faceNow(t);
+            fallDistance = 0;
+            if (gunRun % 4 == 0) bolt(t);
+            if (gunRun % 3 == 0) server().sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, getX(), getY(), getZ(), 6, 0.6, 0.1, 0.6, 0.05);
+        }
+        if (sentry > 0) {           // planted: a turret that tracks fast; only its back takes full harm (hurt)
+            sentry = alive ? sentry - 1 : 0;
+            root(2);
+            if (!alive) return;
+            faceSlow(t, 8F);
+            if (sentry % 5 == 0 && sentry < 90) bolt(t);
+            if (distanceTo(t) < 6) sentry = 0;
+        }
+    }
+
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource s, float amount) {
+        if (sentry > 0 && s.getSourcePosition() != null) {
+            Vec3 to = s.getSourcePosition().subtract(position());
+            float off = net.minecraft.util.Mth.wrapDegrees((float) (Math.atan2(to.z, to.x) * 180 / Math.PI) - 90F - yBodyRot);
+            if (Math.abs(off) < 80) amount *= 0.3F;
+        }
+        return super.hurt(s, amount);
     }
 
     @Override
@@ -173,6 +259,7 @@ public class JetOxuwarEntity extends KotmBeast {
 
     @Override
     protected void combatTick(LivingEntity target) {
+        overhaulTick(target);
         boolean inWater = isInWaterOrBubble();
         // the pilot's in water buff
         if (inWater) addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 10, 1, false, false));

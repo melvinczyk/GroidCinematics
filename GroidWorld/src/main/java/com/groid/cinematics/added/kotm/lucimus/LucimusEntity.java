@@ -77,35 +77,125 @@ public class LucimusEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): its own bite, healing shove, burst and falling stars; wing crescents up close; the holy beam (a gold Tremorzilla beam), a dive strike and a starfall of lobbed light at range; below half health, a supernova as a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     * GROID: the constellation (docs/KOTM_OVERHAUL.md). Its own bite, shove, burst and falling stars; the constellation (five stars fall round the target
+     * and stay, lines of light join them into a fence that burns to cross, and after nine seconds the figure closes on its middle); its tentacles, which
+     * lift what they catch and feed on it; a gate (it fires into one and the beam comes out of another, beside the target). Enraged, the eclipse.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: holy lightning, the holy beam swept round, a blink through a gate of light, a celestial shield, a vortex of light.
-        a.add(Attack.ranged("holy_lightning", 6, 64, 5, 170, 44, t -> { play("k_rise", 44); lightning(t, 8, 9, 4, 28, 2); }));
-        a.add(Attack.ranged("holy_sweep", 0, 44, 4, 240, 80, t -> { play("k_breath", 80); spinBeam(4.0, 6.0, 16, 80, 1.4F, 44, 56, 5F); }));
-        a.add(Attack.ranged("light_blink", 8, 64, 4, 180, 40, t -> { play("k_brace", 30); blink(t, 16, () -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 60, 5, 11, 30)); }); }));
-        a.add(Attack.ranged("celestial_shield", 0, 72, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 36); }).rage());
-        a.add(Attack.ranged("light_vortex", 6, 56, 4, 240, 40, t -> { play("k_rise", 40); after(14, () -> tornadoes(2, 2.6F, 18, 160, 26)); }));
-        // signature: the heavens. A constellation of beams falls in a ring and then the middle, a halo of light runs out, meteors fall burning.
-        a.add(Attack.ranged("constellation", 6, 64, 6, 200, 70, t -> {
-            play("k_rise", 70);
-            root(60);
-            Vec3 c = t.position();
-            for (int i = 0; i < 6; i++) { double an = Math.PI * 2 * i / 6; after(i * 4, () -> KotmFx.skyBeam(this, c.add(Math.cos(an) * 6, 0, Math.sin(an) * 6), 30, 16, 40, 1.2F, dmg(44), palette())); }
-            after(28, () -> skyBeams(t, 1, 0, 0, 2.4F, 70, 46));
-        }));
-        a.add(Attack.melee("halo", 20, 5, 140, 40, t -> { play("k_cast", 40); after(14, () -> { KotmFx.wave(this, position(), 30, 1.2, 4, dmg(30), palette()); slashRing(12, 3, 10, 22); }); }));
-        a.add(Attack.ranged("meteor_shower", 8, 64, 5, 200, 50, t -> { play("k_rise", 50); skyRain(t, 9, 9, 40, 1.4F, 26, 4.5F, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState(), 3); }));
-        a.add(Attack.melee("bite", 9, 4, 40, 45, t -> { faceNow(t); bite(); }));
-        a.add(Attack.melee("shove", 9, 2, 140, 80, t -> { faceNow(t); shove(); }));
-        a.add(Attack.melee("burst", 10, 3, 80, 45, t -> burst()));
-        a.add(Attack.melee("wing_crescents", 12, 5, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 50, 5, 11, 26)); }));
-        a.add(Attack.ranged("stars", 6, 50, 2, 260, 120, t -> stars()));
-        a.add(Attack.ranged("holy_beam", 8, 64, 6, 200, 80, t -> { play("k_breath", 80); beamAt(4.0, 6.0, 16, 80, 1.6F, 66, 66, 1.8F); }));
-        a.add(Attack.ranged("dive", 12, 50, 4, 160, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.8, 6.5, 40); }));
-        a.add(Attack.ranged("starfall", 8, 64, 4, 170, 70, t -> { play("k_cast", 70); for (int i = 0; i < 4; i++) after(12 + i * 10, () -> lob(t, ahead(0, 12, 0), 4, 14, 1.1F, 20, 4)); }));
-        a.add(Attack.ranged("supernova", 0, 72, 7, 400, 70, t -> { play("k_cast", 70); after(26, () -> nukeAt(t, ahead(1, 10, 0), 14, 62)); }).rage());
+        a.add(Attack.melee("bite", 8, 5, 50, 20, t -> { faceNow(t); bite(); }).then("shove"));
+        a.add(Attack.melee("shove", 8, 3, 80, 45, t -> { faceNow(t); shove(); }));
+        a.add(Attack.melee("burst", 10, 2, 140, 40, t -> burst()));
+        a.add(Attack.melee("tentacle_grab", 8, 5, 150, 50, this::tentacleGrab));
+        a.add(Attack.ranged("stars", 8, 60, 4, 240, 80, t -> stars()));
+        a.add(Attack.ranged("constellation", 0, 60, 8, 320, 70, this::constellation).when(t -> nodes.isEmpty()));
+        a.add(Attack.ranged("gate", 8, 60, 6, 170, 60, this::gate));
+        a.add(Attack.ranged("eclipse", 0, 60, 8, 420, 70, t -> {
+            play("roar", 70);
+            sound(net.minecraft.sounds.SoundEvents.WITHER_SPAWN, 5F, 0.5F);
+            for (LivingEntity v : KotmFx.around(level(), this, position(), 60)) v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 220, 0, false, false));
+            after(20, () -> skyBeams(t, 9, 12, 6, 1.4F, 40, 30));
+        }).rage());
+    }
+
+    private final java.util.List<com.groid.cinematics.added.kotm.fx.KotmPropEntity> nodes = new java.util.ArrayList<>();
+    private Vec3 figure = Vec3.ZERO;
+    private int figureFor;
+
+    private void constellation(LivingEntity t) {
+        play("k_cast", 70);
+        figure = new Vec3(t.getX(), KotmFx.groundY(level(), t.getX(), t.getY() + 1, t.getZ()), t.getZ());
+        figureFor = 0;
+        double start = random.nextDouble() * Math.PI * 2;
+        for (int i = 0; i < 5; i++) {
+            double an = start + Math.PI * 2 * i / 5;
+            Vec3 g = figure.add(Math.cos(an) * 9.5, 0, Math.sin(an) * 9.5);
+            double gy = KotmFx.groundY(level(), g.x, g.y + 3, g.z);
+            after(8 + i * 5, () -> {
+                KotmFx.ring(this, new Vec3(g.x, gy, g.z), 2.5, 18, palette());
+                nodes.add(KotmFx.prop(this, "star_node", new Vec3(g.x, gy + 28, g.z), 2.4F, 280).fixedFacing(0, 0).anim("spin").motion(new Vec3(0, -1.5, 0))
+                        .land(p -> {
+                            for (LivingEntity v : KotmFx.around(level(), this, p.position(), 2.8)) if (KotmFx.hit(this, v, dmg(18), true)) KotmFx.fling(v, p.position(), 0.8, 0.5);
+                            p.setPos(p.getX(), p.getY() + 1.6, p.getZ());
+                            level().playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, net.minecraft.sounds.SoundSource.HOSTILE, 5F, 0.5F);
+                            KotmFx.shake(server(), p.position(), 16, 0.6F, 6);
+                        }));
+            });
+        }
+    }
+
+    /** The front tentacles (attack2): what they catch is lifted for a second and a half and fed on (it heals a hundredth of itself three times), then dropped away. */
+    private void tentacleGrab(LivingEntity t) {
+        faceNow(t);
+        play("attack2", 45);
+        root(45);
+        after(10, () -> {
+            if (!t.isAlive() || distanceTo(t) - getBbWidth() * 0.5 > 8) return;
+            for (int i = 0; i < 30; i++) {
+                int k = i;
+                after(i, () -> {
+                    if (!t.isAlive()) return;
+                    hold(t, ahead(4.5, 5 + Math.sin(k * 0.4) * 0.5, 0));
+                    if (k % 10 == 5) { KotmFx.hit(this, t, dmg(8), true); heal(getMaxHealth() * 0.01F); server().sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, getX(), getY() + 6, getZ(), 4, 1.5, 1, 1.5, 0); }
+                });
+            }
+            after(30, () -> { if (t.isAlive()) { KotmFx.hit(this, t, dmg(14), true); KotmFx.fling(t, position(), 2.2, 0.8); } });
+        });
+    }
+
+    /** It fires into a gate before it, and the beam comes out of another beside the target, across it, for two seconds. */
+    private void gate(LivingEntity t) {
+        faceNow(t);
+        play("k_rise", 60);
+        root(60);
+        Vec3 in = ahead(6, 4, 0);
+        double an = random.nextDouble() * Math.PI * 2;
+        Vec3 out = t.position().add(Math.cos(an) * 12, 4, Math.sin(an) * 12);
+        KotmFx.portal(this, in, 5, 66, false);
+        KotmFx.portal(this, out, 5, 66, false);
+        sound(net.minecraft.sounds.SoundEvents.END_PORTAL_SPAWN, 3F, 1.4F);
+        after(20, () -> {
+            Vec3 mouth = ahead(2, 5, 0), a0 = in.subtract(mouth), a1 = t.getBoundingBox().getCenter().subtract(out);
+            KotmFx.beam(this, 0, 0, 2, 42, 1.2F, (float) a0.length(), 0, 0, palette()).fixed(mouth, yawOf(a0), pitchOf(a0));
+            KotmFx.beam(this, 0, 0, 2, 42, 1.4F, 34, dmg(50), 0, palette()).fixed(out, yawOf(a1), pitchOf(a1));
+            sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM, 4F, 1.3F);
+        });
+    }
+
+    private static float yawOf(Vec3 d) {
+        return (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90F;
+    }
+
+    private static float pitchOf(Vec3 d) {
+        return (float) -(Mth.atan2(d.y, d.horizontalDistance()) * Mth.RAD_TO_DEG);
+    }
+
+    private void overhaulTick(LivingEntity t) {
+        nodes.removeIf(net.minecraft.world.entity.Entity::isRemoved);
+        if (nodes.isEmpty()) return;
+        figureFor++;
+        if (figureFor % 10 == 0) {                             // the lines of the figure: light from star to star, burning whoever crosses one
+            for (int i = 0; i < nodes.size(); i++) {
+                var n0 = nodes.get(i);
+                var n1 = nodes.get((i + 1) % nodes.size());
+                if (n0 == n1 || !n0.landed() || !n1.landed()) continue;
+                Vec3 p0 = n0.position(), seg = n1.position().subtract(p0);
+                KotmFx.arc(this, p0, n1.position(), 0, 0, palette(), null);
+                for (LivingEntity v : foes(figure.x, figure.y, figure.z, 16)) {
+                    Vec3 r = v.getBoundingBox().getCenter().subtract(p0);
+                    double u = Mth.clamp(r.dot(seg) / seg.lengthSqr(), 0, 1);
+                    if (r.subtract(seg.scale(u)).lengthSqr() < 1.6 * 1.6 + 1) KotmFx.hit(this, v, dmg(12), true);
+                }
+            }
+        }
+        if (figureFor >= 200) {                                // the figure closes on its middle
+            for (var n : nodes) { KotmFx.arc(this, n.position(), figure.add(0, 1, 0), 0, 0, palette(), null); n.discard(); }
+            nodes.clear();
+            KotmFx.skyBeam(this, figure, 30, 0, 20, 3F, 0, palette());
+            for (LivingEntity v : KotmFx.around(level(), this, figure, 7.5)) if (KotmFx.hit(this, v, dmg(38), true)) KotmFx.fling(v, figure, 1.5, 0.8);
+            KotmFx.shake(server(), figure, 40, 1.4F, 16);
+            level().playSound(null, figure.x, figure.y, figure.z, net.minecraft.sounds.SoundEvents.TRIDENT_THUNDER, net.minecraft.sounds.SoundSource.HOSTILE, 6F, 1.2F);
+        }
     }
 
     @Override
@@ -147,6 +237,7 @@ public class LucimusEntity extends KotmBeast {
 
     @Override
     protected void combatTick(LivingEntity target) {
+        overhaulTick(target);
         if (tickCount % 20 == 0) {
             addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 2, false, false));
             addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 2, false, false));

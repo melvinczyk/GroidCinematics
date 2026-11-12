@@ -89,28 +89,76 @@ public class NostarionEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): its own gore, punch and bellow; an antler charge and a rearing stomp of spikes up close; the mana beam, a blossom rain of lobbed petals and a leap at range; below half health, a bloom nova as a pink mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     * GROID: the grove (docs/KOTM_OVERHAUL.md). It plants the fight: cherry trees grow where it wills, and each standing tree heals it and roots whoever
+     * stands under it; an axe swung beside a tree fells it, and every tree felled leaves the Nostarion open. Its own gore, punch, bellow, mana and flying
+     * charge; its antlers scoop and toss; a bank of petals crosses the field and blinds whoever is in it.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: a stampede across the field, a mana black hole, a blink through a gate, a petal shield.
-        a.add(Attack.ranged("stampede", 6, 44, 5, 170, 60, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 18, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_lunge", 24); lungeAt(tt, 6, 2.6, 4, 28); } }); }));
-        a.add(Attack.ranged("black_hole", 6, 44, 4, 260, 70, t -> { play("k_cast", 60); root(60); Vec3 c = t.position(); after(12, () -> KotmFx.vortex(this, c, 1.6F, 7, 0F, 52, dmg(10), palette())); for (int i = 0; i < 50; i += 2) after(12 + i, () -> { for (LivingEntity v : KotmFx.around(level(), this, c, 14)) { Vec3 d = c.subtract(v.position()); if (d.lengthSqr() > 2) { v.setDeltaMovement(v.getDeltaMovement().scale(0.5).add(d.normalize().scale(0.3))); v.hurtMarked = true; } } }); after(62, () -> KotmFx.blast(this, c, 7, dmg(44), false, palette())); }));
-        a.add(Attack.ranged("gate_blink", 8, 60, 4, 180, 40, t -> { play("k_brace", 30); blink(t, 16, () -> { play("k_lunge", 24); lungeAt(t, 4, 1.8, 4, 30); }); }));
-        a.add(Attack.ranged("petal_shield", 0, 64, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 28); }).rage());
-        // signature: the cherry grove. Cherry trunks erupt round the target, petals storm out in rings, mana falls from the sky.
-        a.add(Attack.ranged("cherry_grove", 6, 44, 6, 140, 30, t -> move("k_stomp", 30, 12, () -> spikeCageOf(t, 7, 3.5F, 7, 26, net.minecraft.world.level.block.Blocks.CHERRY_LOG.defaultBlockState()))));
-        a.add(Attack.melee("petal_storm", 14, 5, 130, 40, t -> { play("k_cast", 40); for (int i = 0; i < 3; i++) after(8 + i * 8, () -> { setYRot(getYRot() + 20); slashRing(10, 2, 8, 20); }); }));
-        a.add(Attack.ranged("mana_fall", 8, 60, 5, 180, 50, t -> { play("k_cast", 50); skyBeams(t, 4, 5, 8, 1.2F, 46, 34); }));
-        a.add(Attack.melee("gore", 8, 4, 40, 20, t -> { faceNow(t); gore(); }));
-        a.add(Attack.melee("punch", 8, 3, 40, 20, t -> { faceNow(t); punch(); }));
-        a.add(Attack.melee("rearing_stomp", 12, 5, 80, 30, t -> move("k_stomp", 30, 14, () -> { KotmFx.wave(this, position(), 18, 1.0, 2.4, dmg(24), palette()); spikeStar(5, 4, 2.4, 5, 22); })));
-        a.add(Attack.ranged("antler_charge", 4, 26, 5, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 2.3, 4.5, 34); }));
-        a.add(Attack.ranged("mana_beam", 6, 56, 5, 200, 60, t -> { play("k_breath", 60); beamAt(3.0, 4.5, 14, 60, 1.2F, 56, 55, 2.2F); }));
-        a.add(Attack.ranged("blossom_rain", 10, 60, 4, 160, 60, t -> { play("k_cast", 60); for (int i = 0; i < 4; i++) after(10 + i * 10, () -> lob(t, ahead(0, 8, 0), 3, 14, 0.9F, 16, 3.5F)); }));
-        a.add(Attack.ranged("leap", 14, 44, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 6, 38))));
-        a.add(Attack.ranged("bellow", 0, 40, 1, 360, 80, t -> bellow()));
-        a.add(Attack.ranged("bloom_nova", 0, 66, 7, 400, 60, t -> { play("k_cast", 60); after(24, () -> nukeAt(t, ahead(1, 9, 0), 12, 55)); }).rage());
+        a.add(Attack.melee("gore", 8, 5, 50, 24, t -> { faceNow(t); gore(); }).then("antler_toss"));
+        a.add(Attack.melee("antler_toss", 9, 3, 70, 20, t -> { faceNow(t); play("attack_1", 20); after(8, () -> { strike(ahead(4.5, 2, 0), 5, 30, 0.4, 1.6); sound(net.minecraft.sounds.SoundEvents.RAVAGER_ATTACK, 4F, 0.7F); }); }));
+        a.add(Attack.melee("punch", 10, 4, 40, 20, t -> { faceNow(t); punch(); }));
+        a.add(Attack.melee("bellow", 14, 1, 300, 40, t -> bellow()));
+        a.add(Attack.ranged("mana", 6, 50, 4, 240, 80, t -> ability()));
+        a.add(Attack.ranged("flying_charge", 14, 60, 6, 200, 60, t -> flight = CHARGE).when(t -> flight == GROUND));
+        a.add(Attack.ranged("grove", 0, 50, 9, 260, 40, this::grove).when(t -> trees.size() < 3));
+        a.add(Attack.ranged("petal_drift", 6, 50, 5, 220, 40, this::petalDrift));
+    }
+
+    private final java.util.List<com.groid.cinematics.added.kotm.fx.KotmPropEntity> trees = new java.util.ArrayList<>();
+
+    /** Three saplings round the target. Eight seconds to grow; grown, each heals it a little every second and holds whoever stands beneath. */
+    private void grove(LivingEntity t) {
+        play("ability", 40);
+        root(30);
+        sound(net.minecraft.sounds.SoundEvents.CHERRY_SAPLING_PLACE, 6F, 0.6F);
+        double start = random.nextDouble() * Math.PI * 2;
+        for (int i = 0; i < 3; i++) {
+            double an = start + Math.PI * 2 * i / 3, r = 5 + random.nextDouble() * 4;
+            double x = t.getX() + Math.cos(an) * r, z = t.getZ() + Math.sin(an) * r;
+            Vec3 at = new Vec3(x, KotmFx.groundY(level(), x, t.getY() + 2, z), z);
+            after(8 + i * 6, () -> trees.add(KotmFx.prop(this, "cherry_tree", at, 0.4F, 800).fixedFacing(random.nextFloat() * 360, 0).tick(this::treeTick)));
+        }
+    }
+
+    private void treeTick(com.groid.cinematics.added.kotm.fx.KotmPropEntity p) {
+        p.scale(0.4F + 2.4F * Math.min(1F, p.tickCount / 160F));
+        for (Player pl : level().getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(6)))       // the axe grudge has a reason now
+            if (pl.swinging && pl.getMainHandItem().getItem() instanceof net.minecraft.world.item.AxeItem) {
+                var log = Blocks.CHERRY_LOG.defaultBlockState();
+                for (int i = 0; i < 10; i++) KotmFx.debris(server(), p.position().add(0, 1 + i * 0.4, 0), log, new Vec3(random.nextGaussian() * 0.25, 0.3, random.nextGaussian() * 0.25));
+                level().playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.CHERRY_WOOD_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.6F);
+                p.discard();
+                expose(70);
+                sound(NostarionReg.ROAR.get(), 3F, 1.6F);
+                return;
+            }
+        if (p.tickCount < 160 || p.tickCount % 20 != 0) return;
+        heal(getMaxHealth() * 0.004F);
+        server().sendParticles(net.minecraft.core.particles.ParticleTypes.CHERRY_LEAVES, p.getX(), p.getY() + 5, p.getZ(), 12, 2.5, 1, 2.5, 0);
+        for (LivingEntity v : KotmFx.around(level(), this, p.position(), 4.5)) {
+            v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 5, false, false));
+            KotmFx.hit(this, v, dmg(4), true);
+        }
+    }
+
+    /** A bank of petals from it across the field and past the target, slow, 14 blocks wide: whoever is in it sees nothing. */
+    private void petalDrift(LivingEntity t) {
+        faceNow(t);
+        play("roar", 40);
+        Vec3 from = position(), dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+        for (int i = 0; i < 140; i += 2) {
+            int k = i;
+            after(10 + i, () -> {
+                Vec3 at = from.add(dir.scale(4 + k * 0.32));
+                server().sendParticles(net.minecraft.core.particles.ParticleTypes.CHERRY_LEAVES, at.x, at.y + 4, at.z, 90, 5, 3, 5, 0);
+                for (LivingEntity v : KotmFx.around(level(), this, at, 7)) v.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false));
+            });
+        }
+    }
+
+    private void overhaulTick(LivingEntity t) {
+        trees.removeIf(net.minecraft.world.entity.Entity::isRemoved);
     }
 
     @Override
@@ -186,6 +234,7 @@ public class NostarionEntity extends KotmBeast {
 
     @Override
     protected void combatTick(LivingEntity target) {
+        overhaulTick(target);
         axeGrudge();
         if (tickCount % 100 == 0) giftOfLife();
         flightTick(target);

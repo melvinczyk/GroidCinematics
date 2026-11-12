@@ -77,43 +77,102 @@ public class DraganEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): its own swipe, impale, buzzsaw, whirl, shotgun laser and flying charge; saber crescents, a blade storm of crescents all round and an impaling lunge up close; its pink beam (Ben's Titans' evolved Dagonzilla beam), a dive bomb and homing orbs at range; below half health, a pink mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     * GROID: the duelist (docs/KOTM_OVERHAUL.md). Everything is a blade: its own swipe chained into a cross cut of the lower sabers and the impale; the tail
+     * saw for whoever gets behind it; a parry that answers a swing with the blink and a riposte; the saw thrown as a disc that runs the ground and bounces
+     * off walls; the upper sabers thrown to come back. While the saw is away it is open. Enraged, the blade dance: three blinks, three cuts.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: through a portal to strike from behind, the pink beam swept round, pink lightning, a guard that bursts.
-        a.add(Attack.ranged("portal_strike", 8, 60, 5, 180, 50, t -> { play("k_brace", 30); blink(t, 18, () -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 50, 4, 10, 30)); }); }));
-        a.add(Attack.ranged("pink_sweep", 0, 36, 4, 240, 60, t -> { play("k_breath", 60); spinBeam(2.4, 7.0, 14, 60, 1.1F, 36, 50, 6.5F); }));
-        a.add(Attack.ranged("pink_storm", 8, 60, 4, 180, 40, t -> { play("k_rise", 40); lightning(t, 6, 7, 5, 26, 2); }));
-        a.add(Attack.ranged("saber_guard", 0, 64, 2, 400, 64, t -> { play("k_brace", 64); root(64); shield(60, 32); }).rage());
-        // signature: the saber dragon. Its sabers flung out and back, a fan of beams that grids the ground, and pink beams called down from the sky.
-        a.add(Attack.ranged("saber_boomerang", 6, 40, 6, 120, 40, t -> {
-            play("k_swipe", 24);
-            after(8, () -> slashFan(t, 2, 16, 4, 10, 26));
-            after(30, () -> { LivingEntity tt = getTarget(); if (tt != null) { Vec3 back = tt.position().add(tt.position().subtract(position()).normalize().scale(4)).add(0, 3, 0);
-                float yaw = (float) (Mth.atan2(getZ() - back.z, getX() - back.x) * Mth.RAD_TO_DEG) - 90F;
-                KotmFx.slash(this, back, yaw, 10, 70, 1.4F, 40, dmg(24), palette()); KotmFx.slash(this, back, yaw, 10, -70, 1.4F, 40, dmg(24), palette()); } });
-        }));
-        a.add(Attack.ranged("laser_grid", 6, 50, 5, 180, 46, t -> {
+        a.add(Attack.melee("swipe", 8, 6, 30, 26, t -> { faceNow(t); swipe(); }).then("cross_cut"));
+        a.add(Attack.melee("cross_cut", 9, 2, 60, 24, this::crossCut).then("impale"));
+        a.add(Attack.melee("impale", 8, 3, 60, 26, t -> { faceNow(t); impale(); }));
+        a.add(Attack.melee("whirl", 8, 3, 90, 40, t -> whirl()));
+        a.add(Attack.melee("buzzsaw", 9, 12, 70, 34, t -> buzzsaw()).when(t -> Math.abs(bearing(t)) > 80 && !sawOut));
+        a.add(Attack.melee("parry", 10, 3, 160, 40, t -> { play("blocking", 40); root(40); parryUntil = age() + 40; }));
+        a.add(Attack.ranged("saw_disc", 6, 40, 6, 200, 30, this::sawDisc).when(t -> !sawOut));
+        a.add(Attack.ranged("saber_throw", 6, 36, 6, 120, 30, this::saberThrow).when(t -> sabersOut <= 0));
+        a.add(Attack.ranged("laser", 8, 44, 3, 200, 40, t -> { faceNow(t); laser(); }));
+        a.add(Attack.ranged("charge", 14, 60, 5, 160, 60, t -> startCharge()));
+        a.add(Attack.ranged("blade_dance", 0, 40, 7, 300, 80, t -> {
+            for (int i = 0; i < 3; i++) after(i * 24, () -> { LivingEntity tt = getTarget(); if (tt != null) { teleportBehind(tt); faceNow(tt); swipe(); strike(ahead(4, 3, 0), 5, 24, 0.8, 0.3); } });
+        }).rage());
+    }
+
+    private boolean sawOut;
+    private int sabersOut, parryUntil;
+
+    /** The lower pair, one after the other (k_swipe): each a saber's own cut at its side. */
+    private void crossCut(LivingEntity t) {
+        faceNow(t);
+        play("k_swipe", 24);
+        after(8, () -> { strike(ahead(4.5, 3, 1.6), 4.5, 22, 0.6, 0.2); sound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 3F, 0.7F); });
+        after(13, () -> { strike(ahead(4.5, 3, -1.6), 4.5, 22, 0.6, 0.2); sound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 3F, 0.9F); });
+    }
+
+    /**
+     * The tail saw let go as a disc: it runs the ground after the target, cutting whoever it passes, and comes off walls toward the target again, three
+     * times; then it is spent. Until then the Dragan has no saw, and is open.
+     */
+    private void sawDisc(LivingEntity t) {
+        faceNow(t);
+        play("k_spin", 26);
+        sawOut = true;
+        expose(150);
+        int[] bounces = {0};
+        after(10, () -> {
+            Vec3 dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+            sound(net.minecraft.sounds.SoundEvents.TRIDENT_RIPTIDE_3, 4F, 0.6F);
+            KotmFx.prop(this, "saw_disc", ahead(3, 0.6, 0), 2.4F, 150).fixedFacing(getYRot(), 0).anim("spin").motion(dir.scale(0.85))
+                    .tick(p -> {
+                        LivingEntity tt = getTarget();
+                        Vec3 v = p.getDeltaMovement();
+                        if (tt != null && v.lengthSqr() > 0.01) {
+                            Vec3 want = new Vec3(tt.getX() - p.getX(), 0, tt.getZ() - p.getZ()).normalize().scale(0.85);
+                            p.setDeltaMovement(v.add(want.subtract(v).scale(0.05)).multiply(1, 0, 1).normalize().scale(0.85));
+                        }
+                        p.setPos(p.getX(), KotmFx.groundY(level(), p.getX(), p.getY() + 1, p.getZ()) + 0.5, p.getZ());
+                        if (p.tickCount % 4 == 0) {
+                            for (LivingEntity e : KotmFx.around(level(), this, p.position(), 2.6)) if (KotmFx.hit(this, e, dmg(16), true)) KotmFx.fling(e, p.position(), 0.7, 0.35);
+                            level().playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.GRINDSTONE_USE, net.minecraft.sounds.SoundSource.HOSTILE, 1.5F, 1.6F);
+                            server().sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, p.getX(), p.getY(), p.getZ(), 6, 0.8, 0.1, 0.8, 0.2);
+                        }
+                    })
+                    .land(p -> {
+                        LivingEntity tt = getTarget();
+                        if (++bounces[0] > 3 || tt == null) { sawOut = false; p.discard(); return; }
+                        level().playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 1.6F);
+                        p.setPos(p.getX(), p.getY() + 0.6, p.getZ());
+                        p.relaunch(new Vec3(tt.getX() - p.getX(), 0, tt.getZ() - p.getZ()).normalize().scale(0.85));
+                    })
+                    .end(p -> sawOut = false);
+        });
+    }
+
+    /** The two upper sabers thrown flat, a little apart, to come back to its hands. */
+    private void saberThrow(LivingEntity t) {
+        faceNow(t);
+        play("k_swipe", 24);
+        after(8, () -> {
+            sabersOut = 2;
+            Vec3 aim = t.getBoundingBox().getCenter();
+            for (int s = -1; s <= 1; s += 2) {
+                Vec3 from = ahead(1.5, 4.2, s * 2.2);
+                boomerang("saber", from, aim.add(ahead(0, 0, s * 3).subtract(position())).subtract(from), 1.15, 18, 2.2F, 22, true, () -> sabersOut--);
+            }
+            sound(net.minecraft.sounds.SoundEvents.TRIDENT_THROW, 4F, 0.6F);
+        });
+    }
+
+    /** Runs each tick: in the parry, a swing within its reach is answered at once (the blink behind, the impale). */
+    private void overhaulTick(LivingEntity t) {
+        if (age() >= parryUntil || t == null || !t.isAlive()) return;
+        if (t.swinging && distanceTo(t) < 9) {
+            parryUntil = 0;
+            sound(net.minecraft.sounds.SoundEvents.SHIELD_BLOCK, 4F, 0.7F);
+            teleportBehind(t);
             faceNow(t);
-            play("k_breath", 60);
-            root(46);
-            after(10, () -> { for (int i = -2; i <= 2; i++) KotmFx.beam(this, 2.0, 6.0, 4, 34, 0.55F, 50, dmg(30), 0.4F, palette()).fixed(ahead(2, 6, 0), getYRot() + i * 16, 22); });
-        }));
-        a.add(Attack.ranged("pink_sky", 8, 60, 4, 200, 50, t -> { play("k_rise", 50); skyBeams(t, 5, 7, 7, 1.3F, 48, 36); }));
-        a.add(Attack.melee("swipe", 8, 4, 40, 34, t -> { faceNow(t); swipe(); }));
-        a.add(Attack.melee("impale", 8, 3, 50, 30, t -> { faceNow(t); impale(); }));
-        a.add(Attack.melee("buzzsaw", 8, 2, 100, 45, t -> { faceNow(t); buzzsaw(); }));
-        a.add(Attack.melee("whirl", 10, 1, 220, 102, t -> whirl()));
-        a.add(Attack.melee("saber_crescents", 12, 5, 60, 24, t -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 40, 4, 9, 24)); }));
-        a.add(Attack.melee("blade_storm", 10, 3, 110, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(9, () -> slashRing(10, 3, 8, 24)); }));
-        a.add(Attack.ranged("impale_lunge", 4, 22, 4, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 8, 2.0, 4, 30); }));
-        a.add(Attack.ranged("pink_beam", 8, 56, 5, 200, 60, t -> { play("k_breath", 60); beamAt(2.4, 7.0, 14, 60, 1.3F, 60, 60, 2.0F); }));
-        a.add(Attack.ranged("laser", 14, 60, 2, 260, 80, t -> laser()));
-        a.add(Attack.ranged("dive_bomb", 14, 46, 4, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 12, 6, 40))));
-        a.add(Attack.ranged("homing_orbs", 10, 60, 4, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 5; i++) { int k = i; after(8 + i * 6, () -> shoot(t, ahead(1, 9, (k - 2) * 1.2), 0.8F, 0.8F, 16, 3, 0.06)); } }));
-        a.add(Attack.ranged("charge", 18, 70, 2, 240, 40, t -> startCharge()));
-        a.add(Attack.ranged("pink_nova", 0, 66, 7, 400, 52, t -> { play("k_cast", 50); after(20, () -> nukeAt(t, ahead(1, 10, 0), 12, 58)); }).rage());
+            impale();
+        }
     }
 
     @Override
@@ -167,6 +226,7 @@ public class DraganEntity extends KotmBeast {
 
     @Override
     protected void combatTick(LivingEntity target) {
+        overhaulTick(target);
         updateSkin();
         if (teleportCooldown > 0) teleportCooldown--;
         if (laserCooldown > 0) laserCooldown--;

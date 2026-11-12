@@ -88,30 +88,100 @@ public class TitanosalmonEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the combat brain's moves (KotmBeast.Attack): its own lash, gust and slam; a tidal slam, a jaw swipe, a breaching stomp and a whirlpool spin up close; the hydro beam (Ben's Titans' Dagonzilla beam) and a bubble barrage at range; below half health, three tsunami waves and a mushroom cloud. Animations: tools/gen_kotm_anims.py (k_*); effects: added/kotm/fx.
+     * GROID: the tide (docs/KOTM_OVERHAUL.md). It brings the water with it: a tide spreads from where it stands (others wade, it runs), and it is left
+     * stranded and open when the tide drains. Its own lash, gust and slam; its tail for whoever is behind; the breach (it goes under and comes up beneath
+     * the target); a jet that does no harm but drives everything before it; a wall of water; the whirlpool.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // third wave: water spouts (tornadoes), a frost breath that leaves ice, a grab and a dunk, a tidal charge behind a wall of water.
-        a.add(Attack.ranged("water_spouts", 6, 56, 5, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(2, 2.2F, 14, 150, 24)); }));
-        a.add(Attack.ranged("frost_breath", 6, 44, 5, 200, 64, t -> { play("k_breath", 64); beamAt(3.0, 3.2, 14, 64, 1.0F, 44, 40, 2.4F); for (int i = 0; i < 4; i++) after(20 + i * 10, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.zone(this, tt.position(), 4, 140, 4, 4, palette()); }); }));
-        a.add(Attack.melee("grab_dunk", 6, 4, 140, 46, t -> { play("k_grab", 44); if (grab(t, 5, 4, 30, 30)) after(31, () -> KotmFx.zone(this, position(), 6, 100, 4, 4, palette())); }));
-        a.add(Attack.ranged("tidal_charge", 8, 40, 4, 170, 40, t -> { play("k_lunge", 24); walls(t, 1, 1, 14, 1.4F, 30); after(6, () -> lungeAt(t, 1, 2.6, 4.5, 30)); }));
-        // signature: the tide. Geysers of the deep burst up round the target, a tidal wall rolls out, a whirlpool drags everything in.
-        a.add(Attack.ranged("geysers", 6, 44, 6, 140, 34, t -> move("k_stomp", 30, 12, () -> { for (int i = 0; i < 6; i++) { double an = random.nextDouble() * Math.PI * 2, rr = 2 + random.nextDouble() * 5;
-            KotmFx.pillarOf(this, t.position().add(Math.cos(an) * rr, 0, Math.sin(an) * rr), 7, 1.3F, 8 + i * 4, dmg(24), net.minecraft.world.level.block.Blocks.PRISMARINE.defaultBlockState()); } })));
-        a.add(Attack.ranged("tidal_wall", 4, 36, 5, 150, 30, t -> { play("k_slam", 36); walls(t, 2, 10, 18, 0.8F, 32); }));
-        a.add(Attack.melee("whirlpool_pull", 16, 4, 220, 70, t -> { play("k_spin", 26); spinFor(26); KotmFx.zone(this, position(), 12, 70, 1, 4, palette()); pullIn(18, 60, 34); }));
-        a.add(Attack.melee("lash", 8, 4, 40, 22, t -> { faceNow(t); lash(); }));
-        a.add(Attack.melee("gust", 10, 3, 60, 20, t -> { faceNow(t); gust(); }));
-        a.add(Attack.melee("slam", 10, 2, 120, 57, t -> { faceNow(t); slam(); }));
-        a.add(Attack.melee("tidal_slam", 12, 5, 70, 36, t -> { faceNow(t); play("k_slam", 36); slamAt(ahead(4.5, 0, 0), 15, 5.5, 34, 20); }));
-        a.add(Attack.melee("jaw_swipe", 8, 4, 40, 24, t -> move("k_swipe", 24, 9, () -> slashAt(t, 2.5, 9, 10, 24))));
-        a.add(Attack.melee("breach_stomp", 14, 3, 110, 30, t -> move("k_stomp", 30, 14, () -> KotmFx.wave(this, position(), 22, 1.1, 3.0, dmg(24), palette()))));
-        a.add(Attack.melee("whirlpool", 10, 3, 110, 26, t -> { play("k_spin", 26); after(6, () -> spinFor(14)); after(8, () -> { KotmFx.wave(this, position(), 12, 1.0, 2.0, dmg(20), palette()); KotmFx.wave(this, position(), 20, 0.7, 2.4, dmg(14), palette()); }); }));
-        a.add(Attack.ranged("hydro_beam", 6, 56, 5, 200, 64, t -> { play("k_breath", 64); beamAt(3.0, 3.2, 14, 64, 1.3F, 56, 58, 2.0F); }));
-        a.add(Attack.ranged("bubble_barrage", 10, 56, 4, 150, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(2, 5, 0), 4, 12, 1.0F, 16, 3.5F)); }));
-        a.add(Attack.ranged("tsunami", 0, 60, 7, 400, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 12, () -> KotmFx.wave(this, position(), 30, 1.2, 3.5, dmg(26), palette())); after(24, () -> nukeAt(t, ahead(1, 8, 0), 10, 48)); }).rage());
+        a.add(Attack.melee("lash", 8, 5, 40, 22, t -> { faceNow(t); lash(); }).when(this::before).then("slam"));
+        a.add(Attack.melee("slam", 9, 3, 80, 30, t -> { faceNow(t); slam(); }).when(this::before));
+        a.add(Attack.melee("gust", 9, 3, 70, 26, t -> { faceNow(t); gust(); }));
+        a.add(Attack.melee("tail_slap", 12, 12, 60, 24, t -> { play("attack3", 20); after(9, () -> { strike(ahead(-6, 1, 0), 7, 30, 2.2, 0.7); sound(net.minecraft.sounds.SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 5F, 0.5F); }); }).when(t -> !before(t)));
+        a.add(Attack.melee("whirlpool", 16, 3, 220, 70, t -> { play("k_spin", 26); spinFor(26); pullIn(18, 60, 34); }));
+        a.add(Attack.ranged("tide", 0, 60, 8, 600, 30, t -> { tide = 400; tideAt = position(); play("k_slam", 36); root(24); sound(net.minecraft.sounds.SoundEvents.AMBIENT_UNDERWATER_ENTER, 6F, 0.5F); }).when(t -> tide <= 0));
+        a.add(Attack.ranged("breach", 6, 44, 7, 150, 46, this::breach));
+        a.add(Attack.ranged("jet", 5, 30, 5, 140, 50, this::jet));
+        a.add(Attack.ranged("tidal_wall", 4, 36, 5, 150, 36, t -> { faceNow(t); play("k_slam", 36); walls(t, 2, 10, 18, 0.8F, 32); }));
+    }
+
+    private int tide;
+    private Vec3 tideAt = Vec3.ZERO;
+
+    private boolean before(LivingEntity t) {
+        return Math.abs(bearing(t)) < 90;
+    }
+
+    /** Under, gone for a second and a quarter while the water boils along its way, and up beneath the target (attack4). */
+    private void breach(LivingEntity t) {
+        play("k_lunge", 20);
+        root(40);
+        Vec3 from = position();
+        after(8, () -> { setInvisible(true); sound(net.minecraft.sounds.SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 6F, 0.5F); server().sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, getX(), getY() + 1, getZ(), 200, 2, 1, 2, 0.5); });
+        for (int i = 1; i <= 24; i++) {
+            int k = i;
+            after(8 + i, () -> {
+                Vec3 at = from.add(t.position().subtract(from).scale(k / 24.0));
+                server().sendParticles(net.minecraft.core.particles.ParticleTypes.BUBBLE_POP, at.x, KotmFx.groundY(level(), at.x, at.y + 2, at.z) + 0.2, at.z, 25, 1.5, 0.1, 1.5, 0.05);
+                server().sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, at.x, at.y + 0.3, at.z, 20, 1.5, 0.1, 1.5, 0.2);
+                if (k == 16) KotmFx.ring(this, t.position(), 6, 9, palette());
+            });
+        }
+        after(33, () -> {
+            Vec3 d = t.isAlive() ? t.position() : from;
+            teleportTo(d.x, KotmFx.groundY(level(), d.x, d.y + 2, d.z), d.z);
+            setInvisible(false);
+            play("attack4", 56);
+            setDeltaMovement(0, 0.9, 0);
+            hasImpulse = true;
+            strike(position(), 6.5, 38, 1.0, 1.4);
+            server().sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, getX(), getY() + 1, getZ(), 400, 3, 2, 3, 0.8);
+            KotmFx.crater(server(), position(), 3, 12);
+            KotmFx.shake(server(), position(), 34, 1.3F, 14);
+            sound(net.minecraft.sounds.SoundEvents.GENERIC_SPLASH, 6F, 0.4F);
+        });
+        after(40, () -> setInvisible(false));
+    }
+
+    /** A stream from its mouth for two seconds down the line it faced: no harm in it, but everything in it is driven back. */
+    private void jet(LivingEntity t) {
+        faceNow(t);
+        play("k_breath", 64);
+        root(54);
+        float yaw = getYRot();
+        Vec3 dir = Vec3.directionFromRotation(0, yaw);
+        KotmFx.lane(this, position(), yaw, 24, 4, 12, palette());
+        for (int i = 12; i < 52; i++)
+            after(i, () -> {
+                Vec3 m = ahead(3, 3, 0);
+                for (double d = 0; d < 24; d += 1.5) server().sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, m.x + dir.x * d, m.y - d * 0.1, m.z + dir.z * d, 6, 0.5, 0.4, 0.5, 0.3);
+                server().sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, m.x, m.y, m.z, 0, dir.x, 0, dir.z, 1.6);
+                for (LivingEntity v : foes(27)) {
+                    Vec3 r = v.position().subtract(position());
+                    double fwd = r.x * dir.x + r.z * dir.z, side = Math.abs(r.x * dir.z - r.z * dir.x);
+                    if (fwd < 1 || fwd > 25 || side > 2.4) continue;
+                    v.setDeltaMovement(v.getDeltaMovement().scale(0.5).add(dir.x * 0.5, 0.06, dir.z * 0.5));
+                    v.hurtMarked = true;
+                }
+                if (tickCount % 5 == 0) sound(net.minecraft.sounds.SoundEvents.GENERIC_SPLASH, 4F, 1.2F);
+            });
+    }
+
+    private void overhaulTick(LivingEntity t) {
+        if (tide <= 0) return;
+        tide--;
+        boolean in = position().distanceToSqr(tideAt) < 18 * 18;
+        if (tide == 0) { if (in) expose(80); sound(net.minecraft.sounds.SoundEvents.BUCKET_EMPTY, 6F, 0.4F); return; }        // the water goes and it is a fish on dry ground
+        if (tide % 10 == 0) {
+            KotmFx.ring(this, tideAt, 18, 11, palette());
+            for (int i = 0; i < 40; i++) {
+                double an = random.nextDouble() * Math.PI * 2, r = Math.sqrt(random.nextDouble()) * 18;
+                double x = tideAt.x + Math.cos(an) * r, z = tideAt.z + Math.sin(an) * r;
+                server().sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, x, KotmFx.groundY(level(), x, tideAt.y + 2, z) + 0.15, z, 4, 0.4, 0.05, 0.4, 0.1);
+            }
+            for (LivingEntity v : KotmFx.around(level(), this, tideAt, 18)) if (v.onGround()) v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 1, false, false));
+            if (in) addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 30, 2, false, false));
+        }
     }
 
     @Override
@@ -183,6 +253,7 @@ public class TitanosalmonEntity extends KotmBeast {
 
     @Override
     protected void combatTick(LivingEntity target) {
+        overhaulTick(target);
         updateSkin();
         if (isInWaterOrBubble()) addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 60, 8, false, false));
         dig();
