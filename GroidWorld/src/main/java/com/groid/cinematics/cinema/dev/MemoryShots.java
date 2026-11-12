@@ -800,6 +800,19 @@ final class MemoryShots {
                     net.minecraft.client.Screenshot.grab(mc.gameDirectory, "keep_" + room.replace(':', '_') + (high ? "_b" : "_a") + ".png", mc.getMainRenderTarget(), c -> {});
                     return true;
                 });
+                if (high) for (int k = 0; k < 2; k++) {                                      // its rewards, close: how a find looks (Reliquary)
+                    final int kk = k;
+                    AutoShot.step((mc, p) -> {
+                        var d = MemoryRealm.delve(p);
+                        if (d != null) server(p, () -> d.devFacePed(p, kk));
+                        return true;
+                    });
+                    AutoShot.wait(30);
+                    AutoShot.step((mc, p) -> {
+                        net.minecraft.client.Screenshot.grab(mc.gameDirectory, "keep_" + room.replace(':', '_') + "_r" + kk + ".png", mc.getMainRenderTarget(), c -> {});
+                        return true;
+                    });
+                }
                 if (high) {                                                                    // its events, as if fought: two waves in, a few seconds on
                     AutoShot.step((mc, p) -> {
                         var d = MemoryRealm.delve(p);

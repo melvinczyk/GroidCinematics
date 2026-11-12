@@ -52,7 +52,11 @@ public final class Delve {
     private enum State { ROAM, FIGHT, BOSS }
 
     /** A pedestal: stand on it to choose. {@code group}: the pedestals that go away together. */
-    private record Ped(int group, BlockPos pos, @Nullable Entity label, @Nullable Entity icon, BooleanSupplier pick, Map<BlockPos, BlockState> restore, Shrines.Tier tier) {}
+    private record Ped(int group, BlockPos pos, @Nullable Entity label, @Nullable Entity icon, BooleanSupplier pick, Map<BlockPos, BlockState> restore, Shrines.Tier tier,
+                       Reliquary.Shown shown) {}
+
+    /** The reward the player last right-clicked, taken on the next tick (Reliquary: nothing is taken by walking over it). */
+    @Nullable private Ped clicked;
 
     /** A heap of Fragments or a key lying on the floor: picked up by walking close (a Fragment never enters the inventory; a key does). */
     private record Pick(ItemEntity e, int value, boolean key, long born) {}
@@ -70,7 +74,6 @@ public final class Delve {
     private final Director director = new Director();
     private final Build build = new Build();
     private final List<Ped> peds = new ArrayList<>();
-    @Nullable private BlockPos pedStoodOn;
     private final List<Entity> labels = new ArrayList<>();
     private final List<Pick> pickups = new ArrayList<>();
     private final Map<Integer, List<Entity>> signs = new HashMap<>();
@@ -1083,6 +1086,7 @@ public final class Delve {
         }
         if (hold > 0) hold--;
         if (age % 10 == 0) for (Ped d : peds) Shrines.breathe(level, d.pos(), d.tier(), age);
+        for (Ped d : peds) Reliquary.animate(d.shown(), age);
         if (age % 10 == 0) hazards(p);
         if (age % 5 == 0) secrets(p);
         if (age % 2 == 0) lairs(p);
@@ -1165,6 +1169,12 @@ public final class Delve {
         c.cleared = true;
         if (c.low.isEmpty()) return;
         boolean passage = c.kind == RoomKind.PASSAGE;
+        if (!passage && c.low.size() > 60 && rnd.nextInt(100) < 18) {                             // a lair (Lair): something sleeps on a find at the room's far side
+            BlockPos far = c.low.get(0);
+            for (BlockPos b : c.low) if (b.distSqr(p.blockPosition()) > far.distSqr(p.blockPosition())) far = b;
+            lairs.add(new Lair(far, rnd.nextInt(3) == 0 ? Shrines.Tier.RARE : Shrines.Tier.UNCOMMON, 6));
+            return;
+        }
         if (rnd.nextInt(100) < (passage ? 30 : c.kind == RoomKind.HALL ? 45 : 55)) {
             roam(p, c, 2 + rnd.nextInt(2) + (c.kind == RoomKind.HALL ? 1 : 0) + depth() / 8);
             return;
@@ -1609,7 +1619,7 @@ public final class Delve {
         floor.gate(true);
         level.playSound(null, p.blockPosition(), SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 0.5f, 1.2f);
         level.playSound(null, p.blockPosition(), SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 1f, 0.6f);
-        say(p, "The way opens");
+        level.playSound(null, p.blockPosition(), SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 0.7f);   // the way opens: heard, not read
     }
 
     /** After the guardian's boon: the ways down, on pedestals in its room. */
@@ -2013,25 +2023,13 @@ public final class Delve {
         return ped(g, at, text, ItemStack.EMPTY, tier, pick);
     }
 
-    /** A reward or a choice standing in the world: a shrine of its {@code tier} (Shrines), what it gives floating over it, a word or two over that. */
+    /**
+     * A reward or a choice standing in the world (Reliquary): what it gives hangs turning over a gem of its {@code tier}, shards circling, a word or two over
+     * it. Right-click to take it; walking over it does nothing.
+     */
     private Ped ped(int g, BlockPos at, Component text, ItemStack icon, Shrines.Tier tier, BooleanSupplier pick) {
-        Map<BlockPos, BlockState> restore = Shrines.raise(level, at, tier);
-        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.getX() + 0.5, at.getY() + 0.2, at.getZ() + 0.5, 6, 0.2, 0.1, 0.2, 0.01);
-        Entity shown = null;
-        if (!icon.isEmpty()) {
-            CompoundTag t = new CompoundTag();
-            t.putString("id", "minecraft:item_display");
-            t.put("item", icon.save(new CompoundTag()));
-            t.putString("item_display", "fixed");
-            t.putString("billboard", "center");
-            shown = EntityType.create(t, level).orElse(null);
-            if (shown != null) {
-                shown.setPos(at.getX() + 0.5, at.getY() + 1.1, at.getZ() + 0.5);
-                level.addFreshEntity(shown);
-                labels.add(shown);
-            }
-        }
-        Ped d = new Ped(g, at, text.getString().isBlank() ? null : label(at.above(2), text, 0.5), shown, pick, restore, tier);
+        Reliquary.Shown shown = Reliquary.raise(level, at, tier, icon);
+        Ped d = new Ped(g, at, text.getString().isBlank() ? null : label(at.above(2), text, 0.6), null, pick, Map.of(), tier, shown);
         peds.add(d);
         return d;
     }
@@ -2204,6 +2202,7 @@ public final class Delve {
             labels.remove(d.icon());
         }
         Shrines.lower(level, d.restore());
+        d.shown().discard();
         peds.remove(d);
     }
 
@@ -2212,26 +2211,25 @@ public final class Delve {
      * Remembrance screen, a shop item too dear) would otherwise fire every two seconds, and a screen that reopens itself cannot be left.
      */
     private void pick(ServerPlayer p) {
-        Ped on = null;
-        for (Ped d : peds) {
-            double dx = p.getX() - (d.pos().getX() + 0.5), dz = p.getZ() - (d.pos().getZ() + 0.5);
-            if (dx * dx + dz * dz <= 1.7 && Math.abs(p.getY() - d.pos().getY()) <= 2) {
-                on = d;
-                break;
-            }
-        }
-        if (on == null) {
-            pedStoodOn = null;
-            return;
-        }
-        if (on.pos().equals(pedStoodOn) || pedCooldown > 0) return;
-        pedStoodOn = on.pos();
-        pedCooldown = 30;
+        Ped on = clicked;
+        clicked = null;
+        if (on == null || !peds.contains(on) || pedCooldown > 0) return;
+        pedCooldown = 10;
         if (on.pick().getAsBoolean()) {
             level.playSound(null, on.pos(), Shrines.taken(on.tier()), SoundSource.BLOCKS, 1f, 1f);
+            Reliquary.burst(level, on.shown());
             clearGroup(on.group());
             if (floor != null) checkFloor(p);
         }
+    }
+
+    /** A right-click on one of the run's rewards (DelveEvents): it is taken on the next tick. True when {@code e} was one. */
+    public boolean interact(ServerPlayer p, Entity e) {
+        for (Ped d : peds) if (d.shown().hit == e || d.shown().parts.contains(e)) {
+            clicked = d;
+            return true;
+        }
+        return false;
     }
 
     private void clearGroup(int g) {
@@ -2260,7 +2258,9 @@ public final class Delve {
         wanderers.clear();
         for (Entity e : labels) e.discard();
         labels.clear();
+        for (Ped d : peds) d.shown().discard();
         peds.clear();
+        clicked = null;
         signs.clear();
     }
 
@@ -2362,7 +2362,6 @@ public final class Delve {
             ItemStack s = k.e().getItem().copy();
             if (!p.getInventory().add(s)) p.drop(s, false);
             level.playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.6f, 1.4f);
-            say(p, "A key.");
         } else {
             fragments += k.value();
             if (sound) fragmentSound(p, k.value());
@@ -2538,8 +2537,19 @@ public final class Delve {
         descend(p);
     }
 
+    /** Dev: stand three blocks from reward {@code i}, looking at it; false when there is none. */
+    public boolean devFacePed(ServerPlayer p, int i) {
+        if (i >= peds.size()) return false;
+        BlockPos at = peds.get(i).pos();
+        p.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 3.5, 180f, 15f);
+        return true;
+    }
+
     public void devPedestal(ServerPlayer p, int i) {
-        if (i < peds.size()) go(p, peds.get(i).pos());
+        if (i < peds.size()) {
+            go(p, peds.get(i).pos().relative(net.minecraft.core.Direction.SOUTH, 2));
+            clicked = peds.get(i);                                                               // as a right-click on it would
+        }
     }
 
     /** Dev: moves the run on one step the way a player would: onto a pedestal, into the next room not yet visited, through the guardian gate; or ends a fight. */

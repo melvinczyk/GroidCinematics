@@ -314,12 +314,12 @@ public final class MemoryRealm {
                     run.woke = true;                                             // left at a Wake pedestal: paid as a wake, after the clear delay
                     run.won = true;
                     run.endAt = server.overworld().getGameTime() + 20;
-                    dp.displayClientMessage(Component.literal("You leave with your rewards."), true);
+                    dp.level().playSound(null, dp.blockPosition(), net.minecraft.sounds.SoundEvents.BEACON_DEACTIVATE, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.2f);   // the summary says the rest
                 }
                 else if (r == com.groid.cinematics.memory.delve.Delve.Result.LOST && RUNS.containsKey(run.player)) lose(run, "You died.");
                 else if (r == com.groid.cinematics.memory.delve.Delve.Result.BROKEN && RUNS.containsKey(run.player)) {
                     finish(run, Outcome.ABANDONED, true);                    // not the player's doing: back to the world, the orb returned
-                    dp.displayClientMessage(Component.literal("Something went wrong. Your orb is returned."), true);
+                    dp.displayClientMessage(Component.literal("Orb returned"), true);
                 }
             } else if (run.endAt < 0 && run.lab != null) {
                 ServerPlayer lp = server.getPlayerList().getPlayer(run.player);
@@ -391,7 +391,7 @@ public final class MemoryRealm {
             if (j.getBoolean("refund")) {
                 OrbTier t = OrbTier.valueOf(j.getString("tier").toUpperCase());
                 give(p, Orbs.refund(j, t, j.getBoolean("unquiet")));
-                p.displayClientMessage(Component.literal("Your run was cut short. Your orb is returned."), true);
+                p.displayClientMessage(Component.literal("Orb returned"), true);
             }
             back(p, j);
             p.getPersistentData().remove(RETURN);

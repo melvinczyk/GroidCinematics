@@ -1367,7 +1367,7 @@
 1	.part
 4	.passive
 1	.pdb
-187	.png
+188	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1884,7 +1884,6 @@
 1	A guard of the gate, nine nights
 1	A guardian of the ocean is neutral to you for now. Her soul isn't hers, though.
 1	A handful.
-1	A key.
 1	A knight of the Builders
 1	A knight, kneeling
 1	A little cold, if I'm honest. You know why.
@@ -5119,6 +5118,7 @@
 1	Or tell me what you'd like me to call you: 'call me ...'.
 1	Orange it is. Don't confuse me with a campfire.
 1	Orange. Very autumn. Very lava.
+2	Orb returned
 1	Order
 1	Orion's armor (red)
 2	Orion, the Possessed Paladin
@@ -5719,7 +5719,6 @@
 1	Something huge was sealed in the deep, and the one who sealed it still keeps the water. I'd stay out of the abyss until you're sure.
 1	Something old
 1	Something the Builders made is wearing a coat of moss somewhere.
-1	Something went wrong. Your orb is returned.
 1	Something's climbing out of the ground. Move!
 1	Something's moving out there. Keep an eye open.
 1	Something's onto you. Glowing now, so you can see it.
@@ -6336,7 +6335,6 @@
 1	The village at the river's mouth
 1	The villain is dead. All those souls he kept: they're free of him now.
 1	The way in
-1	The way opens
 1	The whole Nether just shook! That's not Ignis, the Sanctums still hold him. I think the Enforcer's last word got somewhere: 'tell the King the gate held.'
 1	The word's 'sorry'. I'll wait. I'm good at waiting.
 1	The world
@@ -6837,7 +6835,6 @@
 1	You know what you did.
 1	You know, you smell like adventure. Which is mostly dirt.
 1	You know, you're pretty great. For someone who walks into lava.
-1	You leave with your rewards.
 1	You left the dungeon
 1	You left the dungeon.
 1	You look a bit peaky. Eat something?
@@ -6943,7 +6940,6 @@
 1	Your pockets are completely full. Anything you pick up now falls out of the sky. Figuratively.
 1	Your pockets are nearly full. I'd carry some, but I have none.
 1	Your run
-1	Your run was cut short. Your orb is returned.
 1	Your soul's draining. That's your maximum health going. Kill the knight and it all comes back.
 1	Your stomach is filing a complaint. Eat something.
 1	Your stomach is louder than the zombies.
@@ -7812,6 +7808,7 @@
 1	_phase2_emissive.png
 1	_pickaxe
 1	_purple
+1	_r
 1	_red
 1	_rise.png
 1	_sad
@@ -9678,7 +9675,7 @@
 1	big_dust_particle
 1	big_flame_ball_particle
 1	big_laser_hit
-4	billboard
+3	billboard
 2	bin
 15	binder
 1	binding_curse
@@ -9742,7 +9739,7 @@
 2	blindhustler
 1	blindhustler   3:34
 13	blink
-5	block
+6	block
 1	block.
 2	block.anvil.break
 2	block.anvil.place
@@ -9812,7 +9809,7 @@
 1	block_factorys_bosses:soul_trail
 8	block_factorys_bosses:underworld_knight
 2	block_scan_entity
-2	block_state
+3	block_state
 1	block_walk
 1	blockading
 1	blockedEffects
@@ -10012,6 +10009,7 @@
 1	briefly during a charge; the deeper he goes the harder he climbs out.
 1	brig
 1	bright
+2	brightness
 1	brign
 11	bring
 1	bring it
@@ -10379,7 +10377,7 @@
 1	cease
 4	celebrate
 1	cell
-4	center
+3	center
 1	center_head
 11	centeredbod
 1	cerberus
@@ -13694,6 +13692,7 @@
 2	glitch
 18	glow
 2	glow_berries
+1	glow_color_override
 2	glow_ink_sac
 66	glowing
 27	glowing_blackflame
@@ -14889,7 +14888,7 @@
 1	heeling
 1	heh
 1	hehe
-6	height
+7	height
 3	heirloom
 1	heirloom_material
 1	hel
@@ -15454,7 +15453,7 @@
 1	icecream
 1	icespikemarkermodel
 15	icon
-56	id
+58	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -15615,7 +15614,7 @@
 1	instead
 1	instructions
 1	interesting
-1	interpolation_duration
+2	interpolation_duration
 1	interrupt
 1	interrupting
 1	intervalSeconds
@@ -16041,7 +16040,7 @@
 1	keep picking up
 1	keep picking up for me again
 1	keep this spot
-2	keep_
+3	keep_
 3	keeprooms
 1	keeps
 1	kek
@@ -17676,6 +17675,7 @@
 6	minecraft:block.stone.break
 2	minecraft:block.stone.place
 1	minecraft:block.water.ambient
+1	minecraft:block_display
 1	minecraft:boss_event_progress
 1	minecraft:boss_overlay
 1	minecraft:chest[facing=north]{Items:[{Slot:0b,id:\\"minecraft:diamond\\",Count:3b}]}
@@ -17785,7 +17785,7 @@
 2	minecraft:gold_block
 1	minecraft:hopper
 6	minecraft:husk
-1	minecraft:interaction
+2	minecraft:interaction
 1	minecraft:iron_block
 5	minecraft:item.armor.equip_chain
 1	minecraft:item.armor.equip_gold
@@ -19800,7 +19800,7 @@
 2	respawning
 1	respect
 1	respiration
-1	response
+2	response
 4	rest
 1	rest in peace
 3	restock
@@ -20804,7 +20804,7 @@
 2	skrythe_wing_break
 1	skrythemodel
 1	skrythetailmodel
-1	sky
+2	sky
 1	skyWheel
 1	sky_crush
 7	sky_lance
@@ -21527,6 +21527,7 @@
 4	startAngle
 3	start_fly_fail
 3	start_flying
+1	start_interpolation
 1	start_sit
 1	started
 6	startedAt
@@ -23349,7 +23350,7 @@
 3	transform_backward
 2	transform_monster
 1	transform_roll
-1	transformation
+2	transformation
 1	transforming
 5	transition_walk
 4	translate
@@ -24308,7 +24309,7 @@
 1	why does {k} matter
 1	wick
 1	wid
-4	width
+5	width
 1	wield
 4	wight
 1	wiki

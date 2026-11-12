@@ -88,7 +88,25 @@ Data markers any room may carry (delve_kit `Room.event`, or `Cave.find` / `Cave.
 - `hazard kind=<fumes|soulfire|cold> r=<n>`: breathes all the time (seen before it is stepped in) and bites while the player stands in it: fumes
   poison (green haze, a hiss), soul fire withers, cold slows and freezes.
 
-## 4. Rewards in the world (`Shrines`)
+## 4. Rewards in the world (`Reliquary`, 2026-11-12; supersedes the shrine blocks below)
+
+The owner's call: a reward is opened on purpose, never by walking over it, and must look fun to find, not a barrel or a block of deepslate. Now no block
+is placed at all. What a reward gives hangs in the air over the spot, turning and bobbing, glowing in its tier's colour; under it a gem of its tier
+turns on its point; shards of the tier circle it; rare, special and major ones stand in a slowly turning cage of stained light. **Right-click (or hit)
+it to take it**: an interaction box round it answers; it bursts (end rods, fireworks, a flash for rare and up) and the pick menu opens as before.
+Everything is display entities (`Reliquary.raise`, animated by `Reliquary.animate` every 10 ticks with client-side interpolation), so the room's blocks
+are never touched. The tier particles and beams of `Shrines.breathe` stay, so a rare find is still seen across a cavern.
+
+| tier | gem | shards | cage | glow |
+|---|---|---|---|---|
+| choice (boons, routes, services) | amethyst | - | - | lilac |
+| common | raw gold | 2 gold | - | pale gold |
+| uncommon | emerald | 3 | - | green |
+| rare | diamond | 4 prismarine | light blue | sky |
+| special | crying obsidian | 6 amethyst | purple | violet |
+| major | gold | 8 gold | yellow | gold, the reward hangs larger |
+
+### The old shrines (`Shrines`, before 2026-11-12)
 
 The chiseled-deepslate block with an icon is gone. Every pedestal is a small shrine of a **tier**; the four diagonals hold its furniture (the four
 sides stay open, so it is always walked onto), and all it changed is put back when it is taken.
@@ -158,3 +176,19 @@ python tools/make_mebahel_rooms.py dwemer_observatory dwemer_spires draugr_fort 
 python tools/sanctum_variety.py                         # after make_sanctum_rooms.py
 python tools/room_meta.py && python tools/wire_flow.py && python tools/room_meta.py
 ```
+
+## 9. Round 4 (2026-11-12, 0.206.0)
+
+- **Arenas** (`tools/make_flow_arenas.py`): the entrance, guardian, boss and miniboss rooms of every set were one flat floor (the audit's worst: every
+  run meets them). Now a terrace two to four blocks up rings the open middle, outside the square the room's boss needs (`Arena` clear squares, held by
+  `RoomMetaTest`); stairs climb it on every side (top step flush); broken pillars and the set's rubble stand on it. Toxic and Magnetic arenas are rock
+  caves, their walls wandering as far as the boss's square allows; Toxic lost its stone bricks and hazmat blocks for radrock, uranium in the rock,
+  sulfur growth and pipes run up through it.
+- **Lairs** (marker `lair tier= r=`): an elite of the set sleeps (smoke and its element's aura, a warden's breath) out of the way; come near and it wakes;
+  kill it and a find of its tier rises where it fell. One per grand room.
+- **Camps** (`Cave.camp`): a delver's last camp in each grand room, a cold fire, a bedroll, a light, a skull, the set's junk, sometimes a find.
+- **Endure** (`Goal.SURGE`): hold one circle in the set's own bad ground until it fills; it bites while you stand in it, harder each wave, the haze rising
+  to show it. Leaving drains it slowly.
+- **The deep stair** (a route before the last floor): foes three depths harder, one more elite; once taken, the run banks 35% of its Fragments instead of 25%.
+- **Secrets as keys**: the first secret found on a floor with a vault drops the vault's key.
+- **A crash refunds the starting shop**: a run cut short (disconnect, crash) gives the bank back what its shop took, as the orb is refunded.
