@@ -29,6 +29,13 @@ import net.minecraft.world.phys.Vec3;
  * sinks to the ground when it has nothing to fight. Not ported: taming, riding and the rider's buffs, pollinating crops, the honey block drop, the theme.
  */
 public class FishNectraEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/fishnectra/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0x9D6BFF; }
+
+    @Override
+    public int vfxTint2() { return 0x6BE8FF; }
+
 
     public FishNectraEntity(EntityType<? extends FishNectraEntity> type, Level level) {
         super(type, level);
@@ -69,11 +76,11 @@ public class FishNectraEntity extends KotmBeast {
         if (decoy) return;
         a.add(Attack.melee("sting", 7, 3, 60, 25, t -> { faceNow(t); sting(); }));
         a.add(Attack.melee("double", 7, 3, 60, 16, t -> { faceNow(t); doubleHit(); }));
-        a.add(Attack.ranged("sigils", 6, 50, 6, 180, 62, this::sigils));
-        a.add(Attack.ranged("antenna_rays", 8, 60, 5, 200, 60, this::antennaRays));
-        a.add(Attack.ranged("mirror", 0, 60, 5, 400, 32, this::mirror).when(t -> mirrored <= 0));
-        a.add(Attack.ranged("hex", 0, 40, 2, 160, 31, t -> hex()));
-        a.add(Attack.ranged("doom", 4, 48, 5, 300, 40, this::doom).then("antenna_rays"));
+        a.add(Attack.ranged("sigils", 6, 50, 6, 180, 62, this::sigils).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("antenna_rays", 8, 60, 5, 200, 60, this::antennaRays).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("mirror", 0, 60, 5, 400, 32, this::mirror).when(t -> mirrored <= 0).tag(KotmBeast.GUARD));
+        a.add(Attack.ranged("hex", 0, 40, 2, 160, 31, t -> hex()).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("doom", 4, 48, 5, 300, 40, this::doom).then("antenna_rays").tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("grand_hex", 6, 60, 7, 320, 62, t -> { sigils(t); after(34, () -> { LivingEntity tt = getTarget(); if (tt != null) sigilsAt(tt, 90); }); }).rage());
     }
 
@@ -136,12 +143,11 @@ public class FishNectraEntity extends KotmBeast {
                 if (!t.isAlive()) return;
                 Vec3 at = t.position().add(0, t.getBbHeight() + 1.4, 0);
                 if (inSigil(t)) {
-                    server().sendParticles(ParticleTypes.ENCHANT, at.x, at.y, at.z, 40, 0.5, 0.5, 0.5, 0.6);
+                    fx("doom", at).send();
                     level().playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_VILLAGER_CURE, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 1.6F);
                     return;
                 }
-                server().sendParticles(ParticleTypes.DRAGON_BREATH, at.x, at.y - 1, at.z, 80, 0.6, 1, 0.6, 0.1);
-                server().sendParticles(ParticleTypes.FLASH, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+                fx("blast", at).send();
                 level().playSound(null, at.x, at.y, at.z, SoundEvents.WITHER_SHOOT, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.5F);
                 t.hurt(damageSources().indirectMagic(this, this), dmg(30));
                 t.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 1));
@@ -161,7 +167,7 @@ public class FishNectraEntity extends KotmBeast {
                 v.addEffect(new MobEffectInstance(MobEffects.JUMP, 12, 128, false, false));
                 v.setDeltaMovement(0, Math.min(0, v.getDeltaMovement().y), 0);
                 v.hurtMarked = true;
-                if (p.tickCount % 10 == 0) server().sendParticles(ParticleTypes.WITCH, v.getX(), v.getY() + 0.5, v.getZ(), 8, 0.3, 0.5, 0.3, 0.02);
+                if (p.tickCount % 60 == 0) fxOn(v, "hexed", 0, 0, 0).send();
             }
         }));
     }
@@ -226,7 +232,7 @@ public class FishNectraEntity extends KotmBeast {
             mirrored = 200;
             ringAngle = Math.atan2(getZ() - t.getZ(), getX() - t.getX());
             sound(SoundEvents.ILLUSIONER_MIRROR_MOVE, 4F, 0.6F);
-            server().sendParticles(ParticleTypes.FLASH, getX(), getY() + 3, getZ(), 1, 0, 0, 0, 0);
+            fx("mirror", position()).send();
             for (int i = 0; i < 3; i++) {
                 FishNectraEntity img = FishNectraReg.FISH_NECTRA.get().create(level());
                 if (img == null) continue;
@@ -265,7 +271,7 @@ public class FishNectraEntity extends KotmBeast {
     }
 
     private void puff() {
-        server().sendParticles(ParticleTypes.WITCH, getX(), getY() + 3, getZ(), 60, 1.5, 1.5, 1.5, 0.1);
+        fx("mirror", position()).send();
         sound(SoundEvents.ILLUSIONER_MIRROR_MOVE, 2F, 1.4F);
         discard();
     }
@@ -299,7 +305,7 @@ public class FishNectraEntity extends KotmBeast {
         stepCooldown = 120;
         double an = random.nextDouble() * Math.PI * 2;
         Vec3 to = from.position().add(Math.cos(an) * 14, 5, Math.sin(an) * 14);
-        server().sendParticles(ParticleTypes.WITCH, getX(), getY() + 3, getZ(), 50, 1.5, 1.5, 1.5, 0.1);
+        fx("mirror", position()).send();
         teleportTo(to.x, to.y, to.z);
         sound(SoundEvents.ILLUSIONER_MIRROR_MOVE, 3F, 1.0F);
         faceNow(from);
@@ -377,13 +383,12 @@ public class FishNectraEntity extends KotmBeast {
         LivingEntity t = getTarget();
         after(10, () -> {
             sound(SoundEvents.BEACON_ACTIVATE, 0.6F, 1.0F);
-            server().sendParticles(ParticleTypes.ENCHANTED_HIT, getX(), getY(), getZ(), 5, 0.2D, 0.2D, 0.2D, 0.5D);
         });
         after(25, () -> {
             if (t == null) return;
             t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6, false, false));
             level().playSound(null, t.blockPosition(), SoundEvents.BEACON_ACTIVATE, net.minecraft.sounds.SoundSource.HOSTILE, 0.6F, 0.6F);
-            server().sendParticles(ParticleTypes.WHITE_ASH, t.getX(), t.getY(), t.getZ(), 20, 0.2D, 0.2D, 0.2D, 0.5D);
+            fx("hit", t.position()).send();
         });
     }
 

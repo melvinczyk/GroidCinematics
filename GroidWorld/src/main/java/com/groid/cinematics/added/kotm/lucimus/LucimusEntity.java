@@ -37,6 +37,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * and resistance are the original's; the rider's roar is the same i_roar its stars open with. Not ported: taming, riding, the Holy Gate (only the Luna Shield item opened it), the theme.
  */
 public class LucimusEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/lucimus/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xFFF2B0; }
+
+    @Override
+    public int vfxTint2() { return 0x6A7BFF; }
+
     private int frozen;
 
     public LucimusEntity(EntityType<? extends LucimusEntity> type, Level level) {
@@ -85,13 +92,13 @@ public class LucimusEntity extends KotmBeast {
     @Override
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("bite", 9, 3, 60, 54, t -> { faceNow(t); bite(); }));
-        a.add(Attack.melee("shove", 9, 2, 120, 96, t -> shove()));
+        a.add(Attack.melee("shove", 9, 2, 120, 96, t -> shove()).tag(KotmBeast.GUARD));
         a.add(Attack.melee("burst", 9, 2, 80, 54, t -> burst()));
-        a.add(Attack.melee("tentacles", 10, 6, 150, 68, this::tentacles));
-        a.add(Attack.ranged("constellation", 6, 70, 7, 320, 60, this::constellation).when(t -> nodes.isEmpty()));
-        a.add(Attack.ranged("gate", 10, 70, 6, 180, 64, this::gate));
-        a.add(Attack.ranged("stars", 6, 60, 3, 240, 60, t -> stars()));
-        a.add(Attack.ranged("orrery", 0, 60, 5, 420, 60, this::orrery));
+        a.add(Attack.melee("tentacles", 10, 6, 150, 68, this::tentacles).tag(KotmBeast.PUNISH));
+        a.add(Attack.ranged("constellation", 6, 70, 7, 320, 60, this::constellation).when(t -> nodes.isEmpty()).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("gate", 10, 70, 6, 180, 64, this::gate).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("stars", 6, 60, 3, 240, 60, t -> stars()).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("orrery", 0, 60, 5, 420, 60, this::orrery).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("eclipse", 0, 70, 8, 500, 60, this::eclipse).when(t -> nodes.isEmpty()).rage());
     }
 
@@ -153,8 +160,7 @@ public class LucimusEntity extends KotmBeast {
                     if (r0 != 5) return;                // one burst, from the inner world's end
                     KotmFx.blast(this, c.add(0, 1, 0), 7, dmg(40), false, palette());
                     KotmFx.shake(server(), c, 40, 1.4F, 14);
-                    server().sendParticles(ParticleTypes.FLASH, c.x, c.y + 2, c.z, 2, 0, 0, 0, 0);
-                    server().sendParticles(ParticleTypes.END_ROD, c.x, c.y + 2, c.z, 120, 1, 1, 1, 0.6);
+                    fx("blast", c.add(0, 2, 0)).scale(1.5).send();
                     level().playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE, net.minecraft.sounds.SoundSource.HOSTILE, 5F, 0.5F);
                 });
             });
@@ -174,7 +180,7 @@ public class LucimusEntity extends KotmBeast {
                     p.anim("shine");
                     for (LivingEntity v : KotmFx.around(level(), this, p.position(), 3)) if (KotmFx.hit(this, v, dmg(18), false)) KotmFx.fling(v, p.position(), 0.8, 0.4);
                     level().playSound(null, at.x, gy, at.z, SoundEvents.AMETHYST_BLOCK_CHIME, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.5F);
-                    server().sendParticles(ParticleTypes.END_ROD, at.x, gy + 1.8, at.z, 30, 0.5, 0.5, 0.5, 0.2);
+                    fx("hit", new Vec3(at.x, gy + 1.8, at.z)).send();
                 }
                 return;
             }
@@ -190,7 +196,7 @@ public class LucimusEntity extends KotmBeast {
 
     /** A node broken: the figure goes out, and the Lucimus falls to the ground and lies there four seconds, every blow counting half again. */
     private void shatter(com.groid.cinematics.added.kotm.fx.KotmPropEntity n) {
-        server().sendParticles(ParticleTypes.END_ROD, n.getX(), n.getY(), n.getZ(), 60, 0.6, 0.6, 0.6, 0.4);
+        fx("blast", n.position()).scale(0.6).send();
         level().playSound(null, n.getX(), n.getY(), n.getZ(), SoundEvents.GLASS_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.6F);
         clearFigure();
         if (!isAlive()) return;
@@ -271,8 +277,6 @@ public class LucimusEntity extends KotmBeast {
                     t.fallDistance = 0;
                     if (k % 10 == 5 && KotmFx.hit(this, t, dmg(5), true)) {
                         heal(dmg(5) * 3);
-                        server().sendParticles(ParticleTypes.DAMAGE_INDICATOR, t.getX(), t.getY() + 1, t.getZ(), 6, 0.3, 0.3, 0.3, 0.1);
-                        server().sendParticles(ParticleTypes.HEART, getX(), getY() + 8, getZ(), 2, 1, 1, 1, 0);
                     }
                     if (--feeding == 0) fling(t, 0, 0.3, 0);
                 });
@@ -293,6 +297,7 @@ public class LucimusEntity extends KotmBeast {
         Vec3 out = t.position().add(Math.cos(an) * 10, 5, Math.sin(an) * 10);
         KotmFx.portal(this, in, 5, 62, false);
         KotmFx.portal(this, out, 5, 62, true);
+        fx("gate", in).send();
         sound(SoundEvents.END_PORTAL_SPAWN, 2F, 1.4F);
         Vec3 mouth = ahead(getBbWidth() * 0.5 + 1, 7, 0);
         for (int i = 0; i < 3; i++) after(14 + i * 15, () -> {
@@ -312,6 +317,7 @@ public class LucimusEntity extends KotmBeast {
      * standing within four and a half blocks of a star burns, once a second.
      */
     private void eclipse(LivingEntity t) {
+        fx("eclipse", position()).send();
         play("roar", 60);
         sound(LucimusReg.ROAR.get(), 2F, 0.4F);
         for (LivingEntity v : KotmFx.around(level(), this, t.position(), 60)) v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 220, 0, false, false));
@@ -441,7 +447,6 @@ public class LucimusEntity extends KotmBeast {
                 }
             }
             if (best == null) return;
-            server().sendParticles(ParticleTypes.CRIT, best.getX(), best.getY() + 1.0D, best.getZ(), 20, 0.5D, 1.0D, 0.5D, 0.1D);
             best.hurt(hit(), 30.0F);
         });
     }
@@ -467,7 +472,7 @@ public class LucimusEntity extends KotmBeast {
         frozen = 54;
         for (LivingEntity t : inBox()) {
             t.hurt(hit(), 20.0F);
-            server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), t.getY(), t.getZ(), 1, 0.3D, 0.3D, 0.3D, 0.01D);
+            fx("blast", t.position()).scale(0.8).send();
         }
     }
 

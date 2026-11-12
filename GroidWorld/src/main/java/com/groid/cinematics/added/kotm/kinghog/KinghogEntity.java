@@ -31,6 +31,13 @@ import net.minecraft.world.phys.AABB;
  * rider or owner could start goes to the AI: the feral beat, the roar key, the mount punch, the sprint, the trample. Not ported: taming, riding, sitting, the netherite skin (an item), the gauntlet drop.
  */
 public class KinghogEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/kinghog/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xFF3B2E; }
+
+    @Override
+    public int vfxTint2() { return 0xFFB13B; }
+
     private static final int CYCLE = 381;
     /** The rider's bar filled by 0.1 a tick to 100: the beat waits as long. */
     private static final int RAGE_READY = 1000;
@@ -76,15 +83,15 @@ public class KinghogEntity extends KotmBeast {
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("jab", 8, 7, 30, 13, this::jab).then("cross"));
         a.add(Attack.melee("cross", 9, 2, 50, 15, this::cross).then("overhand"));
-        a.add(Attack.melee("overhand", 10, 3, 70, 36, this::overhand));
-        a.add(Attack.melee("grab_beat", 7, 4, 150, 62, this::grabBeat));
-        a.add(Attack.melee("fling", 7, 2, 80, 16, t -> { faceNow(t); fling(); }).then("bull_rush"));     // it throws you, then comes after you
+        a.add(Attack.melee("overhand", 10, 3, 70, 36, this::overhand).tag(KotmBeast.PUNISH));
+        a.add(Attack.melee("grab_beat", 7, 4, 150, 62, this::grabBeat).tag(KotmBeast.PUNISH));
+        a.add(Attack.melee("fling", 7, 2, 80, 16, t -> { faceNow(t); fling(); }).then("bull_rush").tag(KotmBeast.GUARD));     // it throws you, then comes after you
         a.add(Attack.melee("swing", 8, 2, 50, 30, t -> { faceNow(t); swing(); }));
-        a.add(Attack.melee("ferral", 10, 1, 200, 60, t -> ferral()));
+        a.add(Attack.melee("ferral", 10, 1, 200, 60, t -> ferral()).tag(KotmBeast.CROWD));
         a.add(Attack.melee("chest_beat", 26, 3, 240, 44, t -> chestBeat()).when(t -> stacks < 4));
-        a.add(Attack.ranged("bull_rush", 6, 48, 7, 110, 56, this::bullRush));
-        a.add(Attack.melee("club", 11, 4, 260, 70, this::club));
-        a.add(Attack.ranged("pillar_toss", 9, 52, 5, 130, 38, this::pillarToss));
+        a.add(Attack.ranged("bull_rush", 6, 48, 7, 110, 56, this::bullRush).tag(KotmBeast.GAP));
+        a.add(Attack.melee("club", 11, 4, 260, 70, this::club).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("pillar_toss", 9, 52, 5, 130, 38, this::pillarToss).tag(KotmBeast.ANTI_AIR));
         a.add(Attack.ranged("rampage", 6, 48, 8, 320, 150, t -> { rampage = 2; bullRush(t); }).rage());
     }
 
@@ -110,7 +117,7 @@ public class KinghogEntity extends KotmBeast {
         for (LivingEntity v : KotmFx.around(level(), this, at, r)) {
             if (!KotmFx.hit(this, v, dmg(damage), true)) continue;
             fling(v, dir.x * out + right.x * across, up, dir.z * out + right.z * across);
-            server().sendParticles(ParticleTypes.CRIT, v.getX(), v.getY() + 1, v.getZ(), 14, 0.4, 0.5, 0.4, 0.3);
+            fx("punch", v.position().add(0, 1, 0)).dir(v.position().subtract(position())).send();
             any = true;
         }
         sound(KinghogReg.HIT.get(), 1.5F);
@@ -143,6 +150,7 @@ public class KinghogEntity extends KotmBeast {
                 v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 4, false, false));     // knocked flat
             }
             KotmFx.crater(server(), at, 3.5, 16);
+            fx("quake", at).send();      // the third blow breaks the ground
             KotmFx.shake(server(), at, 34, 1.4F, 16);
             sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 3F, 0.5F);
             shatterNear(at, 7);
@@ -193,6 +201,7 @@ public class KinghogEntity extends KotmBeast {
 
     /** A stack of rage: heavier blows (dmg), a faster stride, and a shove to all who stand near. Four at most. */
     private void chestBeat() {
+        fxOn("beat", 1, 0, 0).send();
         play("k_beat", 44);
         root(44);
         sound(KinghogReg.ROAR.get(), 2F);
@@ -212,6 +221,7 @@ public class KinghogEntity extends KotmBeast {
      * meets is struck and thrown aside; a wall it cannot break stops it, and it sits stunned for four seconds, every blow against it half again.
      */
     private void bullRush(LivingEntity t) {
+        fxOn("rush_dust", 0, 0, 0).send();
         faceNow(t);
         rushDir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
         play("k_lunge", 24);
@@ -225,7 +235,7 @@ public class KinghogEntity extends KotmBeast {
         if (stunned > 0) {
             stunned--;
             root(2);
-            if (stunned % 10 == 0) server().sendParticles(ParticleTypes.CRIT, getX(), getY() + getBbHeight() + 0.5, getZ(), 12, 1.2, 0.3, 1.2, 0.1);
+            if (stunned % 50 == 0) fxOn("stun", 0, 0, 0).send();
             return;
         }
         if (rush <= 0) return;

@@ -36,6 +36,13 @@ import net.minecraft.world.phys.Vec3;
  * original's. The rider's roar and flying charge go to the AI. The custom power particle is an electric spark here. Not ported: taming, riding, the worn Dragan Arms (a player's item), repair items, drops.
  */
 public class DraganEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/dragan/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xFF4FD8; }
+
+    @Override
+    public int vfxTint2() { return 0xE8D0FF; }
+
     private static final EntityDataAccessor<Boolean> GUARDING = SynchedEntityData.defineId(DraganEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(DraganEntity.class, EntityDataSerializers.BOOLEAN);
     private static final double EYE = 12.5D;
@@ -84,16 +91,16 @@ public class DraganEntity extends KotmBeast {
     @Override
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("string_impale", 9, 6, 90, 74, t -> string(t, 0)).when(t -> !sabersOut));
-        a.add(Attack.melee("string_whirl", 9, 4, 160, 100, t -> string(t, 1)).when(t -> !sabersOut && saw == null));
+        a.add(Attack.melee("string_whirl", 9, 4, 160, 100, t -> string(t, 1)).when(t -> !sabersOut && saw == null).tag(KotmBeast.CROWD));
         a.add(Attack.melee("string_saw", 9, 4, 130, 92, t -> string(t, 2)).when(t -> !sabersOut && saw == null));
         a.add(Attack.melee("swipe", 8, 2, 50, 34, t -> { faceNow(t); swipe(); }));
-        a.add(Attack.melee("impale", 8, 2, 60, 30, t -> { faceNow(t); impale(); }));
-        a.add(Attack.melee("parry", 12, 3, 170, 50, t -> parry = 50).when(t -> saw == null && !sabersOut));
+        a.add(Attack.melee("impale", 8, 2, 60, 30, t -> { faceNow(t); impale(); }).tag(KotmBeast.PUNISH));
+        a.add(Attack.melee("parry", 12, 3, 170, 50, t -> parry = 50).when(t -> saw == null && !sabersOut).tag(KotmBeast.GUARD|KotmBeast.PUNISH));
         a.add(Attack.ranged("saw_disc", 5, 40, 6, 200, 34, this::sawThrow).when(t -> saw == null));
-        a.add(Attack.ranged("saber_boomerang", 8, 44, 6, 150, 30, this::saberThrow).when(t -> !sabersOut));
-        a.add(Attack.ranged("guillotine", 7, 30, 5, 240, 46, this::guillotine).when(t -> !sabersOut));
-        a.add(Attack.ranged("laser", 16, 60, 2, 260, 80, t -> laser()));
-        a.add(Attack.ranged("charge", 20, 70, 2, 240, 40, t -> startCharge()));
+        a.add(Attack.ranged("saber_boomerang", 8, 44, 6, 150, 30, this::saberThrow).when(t -> !sabersOut).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("guillotine", 7, 30, 5, 240, 46, this::guillotine).when(t -> !sabersOut).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("laser", 16, 60, 2, 260, 80, t -> laser()).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("charge", 20, 70, 2, 240, 40, t -> startCharge()).tag(KotmBeast.GAP));
         a.add(Attack.melee("onslaught", 10, 7, 300, 150, this::onslaught).when(t -> !sabersOut).rage());
     }
 
@@ -120,6 +127,7 @@ public class DraganEntity extends KotmBeast {
 
     /** The upper pair's cross-cut (k_upper: the blades meet at 8): wide, at chest height, throwing what it cuts aside. */
     private void upperCut() {
+        fx(random.nextBoolean() ? "cut_l" : "cut_r", position()).send();
         play("k_upper", 20);
         after(8, () -> {
             sound(SoundEvents.PLAYER_ATTACK_SWEEP, 3F, 0.5F);
@@ -128,13 +136,14 @@ public class DraganEntity extends KotmBeast {
                 if (!KotmFx.hit(this, v, dmg(18), true)) continue;
                 double side = bearing(v) >= 0 ? 1 : -1;
                 fling(v, right.x * side * 0.9 + f.x * 0.3, 0.35, right.z * side * 0.9 + f.z * 0.3);
-                server().sendParticles(ParticleTypes.SWEEP_ATTACK, v.getX(), v.getY() + 1.2, v.getZ(), 2, 0.4, 0.3, 0.4, 0);
+                fx("hit", v.position().add(0, 1.2, 0)).send();
             }
         });
     }
 
     /** The lower pair's scissor (k_lower: shut at 9): narrow and low, so a jump clears it; what it catches is dragged in to its feet and held a moment. */
     private void lowerCut() {
+        fx("cut_low", position()).send();
         play("k_lower", 20);
         after(9, () -> {
             sound(SoundEvents.SHEEP_SHEAR, 4F, 0.4F);
@@ -144,7 +153,6 @@ public class DraganEntity extends KotmBeast {
                 Vec3 d = to.subtract(v.position());
                 fling(v, d.x * 0.3, 0.12, d.z * 0.3);
                 v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 24, 3, false, false));
-                server().sendParticles(ParticleTypes.CRIT, v.getX(), v.getY() + 0.6, v.getZ(), 16, 0.4, 0.3, 0.4, 0.2);
             }
         });
     }
@@ -218,14 +226,12 @@ public class DraganEntity extends KotmBeast {
                         if (n.getX() == 0 && n.getZ() == 0) vel[0] = v.scale(-1);
                         st[0]++;
                         level().playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_PLACE, SoundSource.HOSTILE, 2.5F, 1.6F);
-                        server().sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 0.5, at.z, 30, 0.6, 0.4, 0.6, 0.4);
+                        fx("hit", at.add(0, 0.5, 0)).send();
                     } else {
                         p.setPos(next.x, gy - at.y < -1.5 ? at.y - 0.5 : gy, next.z);
                     }
                     if (p.tickCount % 2 == 0) {
                         BlockState g = KotmFx.ground(level(), at);
-                        server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, g), at.x, at.y, at.z, 10, 1.2, 0.1, 1.2, 0.2);
-                        server().sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 0.2, at.z, 4, 1.2, 0.1, 1.2, 0.3);
                     }
                     if (p.tickCount % 6 == 0) level().playSound(null, at.x, at.y, at.z, SoundEvents.GRINDSTONE_USE, SoundSource.HOSTILE, 2F, 1.5F);
                 }
@@ -234,7 +240,7 @@ public class DraganEntity extends KotmBeast {
                     bitten.put(v.getId(), p.tickCount);
                     if (!KotmFx.hit(this, v, dmg(9), true)) continue;
                     fling(v, vel[0].x * 0.7, 0.3, vel[0].z * 0.7);
-                    server().sendParticles(ParticleTypes.CRIMSON_SPORE, v.getX(), v.getY() + 1, v.getZ(), 20, 0.5, 0.6, 0.5, 0.1);
+                    fx("hit", v.position().add(0, 1, 0)).send();
                     level().playSound(null, v.getX(), v.getY(), v.getZ(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.HOSTILE, 2F, 0.4F);
                 }
             });
@@ -289,7 +295,6 @@ public class DraganEntity extends KotmBeast {
                         cut.put(v.getId(), p.tickCount);
                         if (!KotmFx.hit(this, v, dmg(16), true)) continue;
                         KotmFx.fling(v, at, 0.8, 0.3);
-                        server().sendParticles(ParticleTypes.SWEEP_ATTACK, v.getX(), v.getY() + 1.2, v.getZ(), 2, 0.3, 0.3, 0.3, 0);
                     }
                 });
             }
@@ -313,7 +318,7 @@ public class DraganEntity extends KotmBeast {
     private void deflect(LivingEntity shooter) {
         sound(SoundEvents.SHIELD_BLOCK, 3F, 1.4F);
         Vec3 from = position().add(0, 8, 0).add(Vec3.directionFromRotation(0, yBodyRot).scale(3));
-        server().sendParticles(ParticleTypes.ELECTRIC_SPARK, from.x, from.y, from.z, 14, 0.5, 0.5, 0.5, 0.3);
+        fx("parry", from.add(0, -3, 0)).send();
         after(1, () -> {
             var arrow = new net.minecraft.world.entity.projectile.Arrow(level(), this);
             arrow.setPos(from);
@@ -338,7 +343,7 @@ public class DraganEntity extends KotmBeast {
             for (LivingEntity v : arc(13, 30)) {
                 if (!KotmFx.hit(this, v, dmg(30), true)) continue;
                 knock(v, 3.5, 0.4);
-                server().sendParticles(ParticleTypes.CRIT, v.getX(), v.getY() + 1, v.getZ(), 30, 0.5, 0.5, 0.5, 0.3);
+                fx("impale", position()).send();
             }
         });
     }
@@ -463,8 +468,7 @@ public class DraganEntity extends KotmBeast {
                     after(k, () -> {
                         Vec3 at = guillAt.add(d.scale(kk * 2.0));
                         double gy = KotmFx.groundY(level(), at.x, at.y + 3, at.z);
-                        server().sendParticles(ParticleTypes.SWEEP_ATTACK, at.x, gy + 1, at.z, 2, 0.6, 0.2, 0.6, 0);
-                        server().sendParticles(ParticleTypes.END_ROD, at.x, gy + 0.5, at.z, 6, 0.4, 0.4, 0.4, 0.05);
+                        fx("hit", new Vec3(at.x, gy + 1, at.z)).send();
                         for (LivingEntity v : KotmFx.around(level(), this, new Vec3(at.x, gy, at.z), 1.8))
                             if (struck.add(v.getId()) && KotmFx.hit(this, v, dmg(24), true)) v.setDeltaMovement(v.getDeltaMovement().add(d.scale(0.8)).add(0, 0.4, 0));
                     });
@@ -530,12 +534,10 @@ public class DraganEntity extends KotmBeast {
     private void teleportBehind(Entity attacker, double back) {
         Vec3 look = attacker.getLookAngle().multiply(1, 0, 1);
         Vec3 p = attacker.position().subtract((look.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : look.normalize()).scale(back));
-        server().sendParticles(ParticleTypes.PORTAL, getX(), getY() + 1.0D, getZ(), 80, 1.0D, 1.0D, 1.0D, 0.5D);
-        server().sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.0D, getZ(), 30, 1.0D, 1.0D, 1.0D, 0.2D);
+        fx("blink", position()).send();
         sound(SoundEvents.ENDERMAN_TELEPORT, 3.0F, 0.8F);
         teleportTo(p.x, KotmFx.groundY(level(), p.x, attacker.getY() + 2, p.z), p.z);
-        server().sendParticles(ParticleTypes.PORTAL, getX(), getY() + 1.0D, getZ(), 120, 1.5D, 1.5D, 1.5D, 0.5D);
-        server().sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.0D, getZ(), 50, 1.0D, 1.0D, 1.0D, 0.3D);
+        fx("blink", position()).send();
         sound(SoundEvents.ENDERMAN_TELEPORT, 3.0F, 1.2F);
     }
 
@@ -545,7 +547,7 @@ public class DraganEntity extends KotmBeast {
 
     private void blocked(LivingEntity t, float volume, float pitch) {
         level().playSound(null, t.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, volume, pitch);
-        server().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + t.getBbHeight() * 0.6D, t.getZ(), 20, 0.4D, 0.4D, 0.4D, 0.1D);
+        fx("parry", t.position().add(0, -2, 0)).send();
     }
 
     private void at(LivingEntity t, SoundEvent s, float volume, float pitch) {
@@ -574,10 +576,7 @@ public class DraganEntity extends KotmBeast {
             at(t, SoundEvents.PLAYER_ATTACK_SWEEP, 3.0F, 0.35F);
             at(t, SoundEvents.ANVIL_LAND, 1.5F, 0.8F);
             double y = t.getY() + t.getBbHeight() * 0.6D;
-            server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), y, t.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
-            server().sendParticles(ParticleTypes.CRIT, t.getX(), y, t.getZ(), 35, 0.5D, 0.5D, 0.5D, 0.2D);
-            server().sendParticles(ParticleTypes.DAMAGE_INDICATOR, t.getX(), y, t.getZ(), 10, 0.4D, 0.4D, 0.4D, 0.1D);
-            server().sendParticles(ParticleTypes.POOF, t.getX(), y, t.getZ(), 15, 0.5D, 0.5D, 0.5D, 0.05D);
+            fx("cut_l", position()).send();
         });
     }
 
@@ -599,10 +598,7 @@ public class DraganEntity extends KotmBeast {
             t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1, false, true));
             knock(t, 4.0D, 0.45D);
             double y = t.getY() + t.getBbHeight() * 0.5D;
-            server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), y, t.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
-            server().sendParticles(ParticleTypes.CRIMSON_SPORE, t.getX(), y, t.getZ(), 35, 0.5D, 0.5D, 0.5D, 0.1D);
-            server().sendParticles(ParticleTypes.CRIT, t.getX(), y, t.getZ(), 30, 0.5D, 0.5D, 0.5D, 0.2D);
-            server().sendParticles(ParticleTypes.DAMAGE_INDICATOR, t.getX(), y, t.getZ(), 10, 0.4D, 0.4D, 0.4D, 0.1D);
+            fx("impale", position()).send();
         });
     }
 
@@ -627,8 +623,7 @@ public class DraganEntity extends KotmBeast {
                 t.invulnerableTime = 0;   // three ticks apart: vanilla's hit timer would swallow most of the cuts
                 t.hurt(hit(), 10.0F);
                 at(t, SoundEvents.PLAYER_ATTACK_CRIT, 3.0F, 0.3F);
-                server().sendParticles(ParticleTypes.CRIMSON_SPORE, t.getX(), t.getY() + 1.0D, t.getZ(), 35, 0.6D, 0.8D, 0.6D, 0.1D);
-                server().sendParticles(ParticleTypes.DAMAGE_INDICATOR, t.getX(), t.getY() + 1.0D, t.getZ(), 12, 0.4D, 0.5D, 0.4D, 0.1D);
+                fx("hit", t.position().add(0, 1, 0)).send();
             });
         }
     }
@@ -651,7 +646,7 @@ public class DraganEntity extends KotmBeast {
                     double a = rot + p * Math.PI * 2.0D / 24.0D;
                     server().sendParticles(ParticleTypes.FALLING_OBSIDIAN_TEAR, getX() + Math.cos(a) * 5.0D, getY() + 5.0D + Math.sin(rot * 2.0D + p) * 1.2D, getZ() + Math.sin(a) * 5.0D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
                 }
-                server().sendParticles(ParticleTypes.SMOKE, getX(), getY() + 3.0D, getZ(), 60, 5.0D, 2.0D, 5.0D, 0.08D);
+                fx("whirl", position()).send();
                 for (LivingEntity t : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(6.0D), e -> e != this && !(e instanceof KotmBeast) && !e.isSpectator() && e.isAlive())) {
                     if (t.isBlocking()) {
                         at(t, SoundEvents.SHIELD_BLOCK, 3.0F, 0.5F);
@@ -661,17 +656,13 @@ public class DraganEntity extends KotmBeast {
                     knock(t, 3.5D, 0.0D);
                     at(t, SoundEvents.PLAYER_ATTACK_CRIT, 3.5F, 0.3F);
                     double y = t.getY() + t.getBbHeight() / 2.0F;
-                    server().sendParticles(ParticleTypes.CRIMSON_SPORE, t.getX(), y, t.getZ(), 30, 0.5D, 0.5D, 0.5D, 0.1D);
-                    server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), y, t.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
-                    server().sendParticles(ParticleTypes.CRIT, t.getX(), y, t.getZ(), 20, 0.5D, 0.5D, 0.5D, 0.2D);
+                    fx("hit", t.position().add(0, 1, 0)).send();
                 }
             });
         }
         after(turns * 2, () -> {
             sound(SoundEvents.ANVIL_LAND, 5.0F, 0.4F);
-            server().sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 2.0D, getZ(), 15, 3.0D, 2.0D, 3.0D, 0.2D);
-            server().sendParticles(ParticleTypes.FLAME, getX(), getY() + 3.0D, getZ(), 100, 4.0D, 3.0D, 4.0D, 0.1D);
-            server().sendParticles(ParticleTypes.SMOKE, getX(), getY() + 4.0D, getZ(), 80, 4.0D, 3.0D, 4.0D, 0.08D);
+            fx("blast", position()).scale(1.5).send();
         });
     }
 
@@ -679,8 +670,7 @@ public class DraganEntity extends KotmBeast {
     private void laser() {
         charging = true;
         play("ability", 80);
-        server().sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY() + EYE, getZ(), 12, 0.15D, 0.15D, 0.15D, 0.05D);
-        server().sendParticles(ParticleTypes.END_ROD, getX(), getY() + EYE, getZ(), 8, 0.1D, 0.1D, 0.1D, 0.01D);
+        fx("laser", position().add(0, EYE, 0)).dir(getLookAngle()).send();
         sound(SoundEvents.BEACON_ACTIVATE, 2.0F, 1.5F);
         sound(DraganReg.BEAM.get(), 1.0F);
         after(45, () -> {
@@ -708,8 +698,7 @@ public class DraganEntity extends KotmBeast {
         Vec3 hit = origin.add(d.scale(24.0D));
         BlockPos hitPos = BlockPos.containing(hit);
         level().playSound(null, hitPos, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 3.5F, 0.7F);
-        server().sendParticles(ParticleTypes.EXPLOSION, hit.x, hit.y, hit.z, 8, 1.0D, 1.0D, 1.0D, 0.1D);
-        server().sendParticles(ParticleTypes.ELECTRIC_SPARK, hit.x, hit.y, hit.z, 50, 1.5D, 1.5D, 1.5D, 0.15D);
+        fx("blast", hit).send();
         crater(hit);
         for (int ring = 1; ring <= 8; ring++) {
             double r = ring * 2;
@@ -721,8 +710,7 @@ public class DraganEntity extends KotmBeast {
         }
         after(10, () -> {
             level().playSound(null, hitPos, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 5.0F, 0.45F);
-            server().sendParticles(ParticleTypes.EXPLOSION, hit.x, hit.y + 1.0D, hit.z, 12, 2.0D, 1.0D, 2.0D, 0.2D);
-            server().sendParticles(ParticleTypes.FLAME, hit.x, hit.y + 1.0D, hit.z, 60, 2.0D, 1.0D, 2.0D, 0.05D);
+            fx("blast", hit).scale(1.4).send();
         });
         for (LivingEntity t : level().getEntitiesOfClass(LivingEntity.class, new AABB(hit, hit).inflate(8.0D), e -> e != this && !(e instanceof KotmBeast) && e.isAlive())) {
             if (t.isBlocking()) {

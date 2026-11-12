@@ -42,6 +42,13 @@ import net.minecraft.world.phys.Vec3;
  * taming and riding with their effects and swim control, the kelp healing, the Titanoscale drops, the Tidal Armor set bonus (a player's armour, nothing to do with this body).
  */
 public class TitanosalmonEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/titanosalmon/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0x4FB8FF; }
+
+    @Override
+    public int vfxTint2() { return 0xE6F7FF; }
+
     /** The original never sets sprinting, so its sprint loop never played: this gives it to the chase, without the speed bonus real sprinting would add. */
     private static final EntityDataAccessor<Boolean> CHASING = SynchedEntityData.defineId(TitanosalmonEntity.class, EntityDataSerializers.BOOLEAN);
     /** In its own tide: the swim loop. */
@@ -102,14 +109,14 @@ public class TitanosalmonEntity extends KotmBeast {
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("lash", 8, 4, 40, 22, t -> { faceNow(t); lash(); }));
         a.add(Attack.melee("gust", 10, 2, 60, 30, t -> { faceNow(t); gust(); }));
-        a.add(Attack.melee("slam", 10, 2, 120, 57, t -> { faceNow(t); slam(); }));
-        a.add(Attack.melee("tail_slap", 26, 6, 90, 28, this::tailSlap));
+        a.add(Attack.melee("slam", 10, 2, 120, 57, t -> { faceNow(t); slam(); }).tag(KotmBeast.PUNISH));
+        a.add(Attack.melee("tail_slap", 26, 6, 90, 28, this::tailSlap).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("flood", 0, 60, 9, 520, 40, t -> flood()).when(t -> tide == null));
-        a.add(Attack.ranged("breach", 5, 50, 7, 140, 86, this::breach).when(t -> inTide()));
+        a.add(Attack.ranged("breach", 5, 50, 7, 140, 86, this::breach).when(t -> inTide()).tag(KotmBeast.GAP));
         a.add(Attack.ranged("spawn", 0, 50, 4, 300, 40, t -> spawn()).when(t -> inTide()));
-        a.add(Attack.ranged("bubble_net", 4, 36, 6, 300, 96, this::bubbleNet));
-        a.add(Attack.ranged("jet", 6, 34, 4, 160, 60, this::jet));
-        a.add(Attack.ranged("geysers", 6, 44, 4, 140, 34, this::geysers));
+        a.add(Attack.ranged("bubble_net", 4, 36, 6, 300, 96, this::bubbleNet).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("jet", 6, 34, 4, 160, 60, this::jet).tag(KotmBeast.GUARD));
+        a.add(Attack.ranged("geysers", 6, 44, 4, 140, 34, this::geysers).tag(KotmBeast.ANTI_AIR));
     }
 
     private com.groid.cinematics.added.kotm.fx.KotmZoneEntity tide;
@@ -195,7 +202,7 @@ public class TitanosalmonEntity extends KotmBeast {
                 Vec3 at = new Vec3(c.x + Math.cos(an) * r, 0, c.z + Math.sin(an) * r);
                 at = new Vec3(at.x, KotmFx.groundY(level(), at.x, c.y + 3, at.z), at.z);
                 Vec3 col = at;
-                server().sendParticles(ParticleTypes.SPLASH, col.x, col.y + 0.5, col.z, 30, 0.6, 0.2, 0.6, 0.2);
+                fx("bubbles", col).send();
                 level().playSound(null, col.x, col.y, col.z, SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.7F);
                 int[] hp = {2};
                 var b = KotmFx.prop(this, "salmon_bubble", col, 2.4F, 90 - k * 3).anim("rise").fixedFacing(0, 0);
@@ -203,7 +210,6 @@ public class TitanosalmonEntity extends KotmBeast {
                     if (p.tickCount % 3 == 0) server().sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, col.x, col.y + 1, col.z, 6, 0.5, 2, 0.5, 0.1);
                     for (LivingEntity v : KotmFx.around(level(), this, col.add(0, 1.5, 0), 1.9)) {
                         if (v.swinging && v.swingTime == 1 && --hp[0] <= 0) {
-                            server().sendParticles(ParticleTypes.BUBBLE_POP, col.x, col.y + 2, col.z, 40, 0.6, 1.5, 0.6, 0.1);
                             level().playSound(null, col.x, col.y, col.z, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.6F);
                             p.discard();
                             return;
@@ -227,7 +233,7 @@ public class TitanosalmonEntity extends KotmBeast {
             hasImpulse = true;
             sound(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 6F, 0.5F);
             sound(SoundEvents.EVOKER_FANGS_ATTACK, 5F, 0.4F);
-            server().sendParticles(ParticleTypes.SPLASH, c.x, c.y + 1, c.z, 300, 3, 2, 3, 0.6);
+            fx("breach", c).send();
             for (LivingEntity v : KotmFx.around(level(), this, c, 6.6)) {
                 boolean mid = v.position().distanceToSqr(c) < 4.5 * 4.5;
                 if (KotmFx.hit(this, v, dmg(mid ? 34 : 18), mid)) shove(v, 0, mid ? 1.6 : 0.9, 0);
@@ -262,7 +268,7 @@ public class TitanosalmonEntity extends KotmBeast {
             setDeltaMovement(0, 1.25, 0);
             hasImpulse = true;
             sound(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 6F, 0.5F);
-            server().sendParticles(ParticleTypes.SPLASH, getX(), getY() + 1, getZ(), 200, 3, 2, 3, 0.5);
+            fx("breach", position()).send();
             for (LivingEntity v : hits(4.5)) { v.hurt(hit(), dmg(16)); shove(v, 0, 1.0, 0); }
         });
         after(66, () -> {                                                 // it comes down
@@ -334,7 +340,6 @@ public class TitanosalmonEntity extends KotmBeast {
                         .end(p -> {
                             if (!isAlive()) return;
                             heal(getMaxHealth() / 30F);
-                            server().sendParticles(ParticleTypes.HEART, getX(), getY() + 4, getZ(), 4, 2, 1, 2, 0);
                             LivingEntity tt = getTarget();
                             if (tt != null) KotmFx.pillarOf(this, tt.position(), 7, 1.3F, 12, dmg(24), net.minecraft.world.level.block.Blocks.PRISMARINE.defaultBlockState());
                         });
@@ -356,8 +361,7 @@ public class TitanosalmonEntity extends KotmBeast {
         Vec3 dir = Vec3.directionFromRotation(0, getYRot()), from = ahead(5, 3.4, 0);
         for (int i = 0; i < 26; i += 2) {
             Vec3 p = from.add(dir.scale(i));
-            server().sendParticles(ParticleTypes.SPLASH, p.x, p.y - i * 0.08, p.z, 6, 0.5, 0.5, 0.5, 0.2);
-            server().sendParticles(ParticleTypes.CLOUD, p.x, p.y - i * 0.08, p.z, 0, dir.x, 0, dir.z, 1.2);
+            if (i == 0 && tickCount % 20 == 0) fx("jet", p).dir(dir).send();
         }
         if (jetting % 5 == 0) sound(SoundEvents.GENERIC_SPLASH, 4F, 1.4F);
         for (LivingEntity v : KotmFx.around(level(), this, from.add(dir.scale(13)), 14)) {
@@ -519,7 +523,7 @@ public class TitanosalmonEntity extends KotmBeast {
                 // damage first: a hit from a named attacker halves the speed the target already has
                 t.hurt(hit(), 20.0F);
                 shove(t, d.x * 2.8D, 0.35D, d.z * 2.8D);
-                server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), t.getY(), t.getZ(), 8, 1.0D, 1.0D, 1.0D, 0.1D);
+                fx("hit", t.position().add(0, 1, 0)).send();
             }
         });
     }
@@ -533,7 +537,7 @@ public class TitanosalmonEntity extends KotmBeast {
                     Vec3 d = t.position().subtract(position()).normalize();
                     shove(t, d.x * 0.15D, 0.03D, d.z * 0.15D);
                 }
-                server().sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1.0D, getZ(), 10, 1.0D, 0.3D, 1.0D, 0.05D);
+                fx("wave", position()).scale(0.7).send();
             });
         }
     }
@@ -547,7 +551,7 @@ public class TitanosalmonEntity extends KotmBeast {
                 Vec3 d = t.position().subtract(position()).normalize();
                 shove(t, d.x * 1.8D, 0.8D, d.z * 1.8D);
             }
-            server().sendParticles(ParticleTypes.EXPLOSION, getX(), getY(), getZ(), 35, 3.0D, 1.0D, 3.0D, 0.2D);
+            fx("blast", position()).scale(1.8).send();
         });
     }
 

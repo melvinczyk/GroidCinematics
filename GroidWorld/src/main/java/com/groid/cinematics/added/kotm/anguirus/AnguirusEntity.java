@@ -36,6 +36,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * the original's, with the pit it opens under the target. The tameable form's ability (pits under all around it) and the rider's ball roll go to the AI. Not ported: taming, riding, the saddle, the scale drops.
  */
 public class AnguirusEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/anguirus/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xA07850; }
+
+    @Override
+    public int vfxTint2() { return 0xC08CFF; }
+
     private static final EntityDataAccessor<Boolean> ASLEEP = SynchedEntityData.defineId(AnguirusEntity.class, EntityDataSerializers.BOOLEAN);
 
     private int clock;
@@ -92,13 +99,13 @@ public class AnguirusEntity extends KotmBeast {
     @Override
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("stomp", 6, 4, 40, 20, t -> { faceNow(t); stomp(); }));
-        a.add(Attack.melee("bash", 7, 4, 60, 30, t -> { faceNow(t); bash(); }));
-        a.add(Attack.melee("back_spines", 10, 12, 50, 24, t -> backSpines()).when(t -> Math.abs(bearing(t)) > 115));
+        a.add(Attack.melee("bash", 7, 4, 60, 30, t -> { faceNow(t); bash(); }).tag(KotmBeast.PUNISH));
+        a.add(Attack.melee("back_spines", 10, 12, 50, 24, t -> backSpines()).when(t -> Math.abs(bearing(t)) > 115).tag(KotmBeast.CROWD|KotmBeast.GUARD));
         a.add(Attack.ranged("pit", 0, 40, 4, 160, 31, t -> pit()));
         a.add(Attack.ranged("pits", 4, 30, 2, 260, 30, t -> pits()).rage());
-        a.add(Attack.ranged("slab_flip", 7, 26, 6, 200, 34, this::slabFlip).then("bash"));
-        a.add(Attack.ranged("spoil", 8, 56, 6, 110, 36, this::spoil));
-        a.add(Attack.ranged("sniff_and_dig", 8, 60, 6, 220, 120, this::sniffAndDig));
+        a.add(Attack.ranged("slab_flip", 7, 26, 6, 200, 34, this::slabFlip).then("bash").tag(KotmBeast.GAP));
+        a.add(Attack.ranged("spoil", 8, 56, 6, 110, 36, this::spoil).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("sniff_and_dig", 8, 60, 6, 220, 120, this::sniffAndDig).tag(KotmBeast.GAP));
     }
 
     private int tipped;
@@ -183,6 +190,7 @@ public class AnguirusEntity extends KotmBeast {
 
     /** The back spines (k_backspines: they go at 9): for whoever stands behind it, five shards thrown backward in a fan. */
     private void backSpines() {
+        fxOn("spines", 0, 0, 0).fixedDir().yaw(yBodyRot + 180).send();
         play("k_backspines", 24);
         root(20);
         after(9, () -> {
@@ -196,6 +204,7 @@ public class AnguirusEntity extends KotmBeast {
      * in along its way. It comes up behind where they are looking and brings both front feet down.
      */
     private void sniffAndDig(LivingEntity t) {
+        fx("sniff", ahead(3, 1, 0)).send();
         faceNow(t);
         play("k_sniff", 32);
         root(116);
@@ -215,7 +224,7 @@ public class AnguirusEntity extends KotmBeast {
                 }
                 double gy = KotmFx.groundY(level(), at[0].x, getY() + 1, at[0].z);
                 Vec3 m = new Vec3(at[0].x, gy, at[0].z);
-                server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, KotmFx.ground(level(), m)), m.x, m.y + 0.2, m.z, 12, 1.0, 0.2, 1.0, 0.3);
+                fx("dig", position()).send();
                 if (k % 3 == 0) { KotmFx.crater(server(), m, 1.4, 3); level().playSound(null, m.x, m.y, m.z, SoundEvents.GRAVEL_STEP, SoundSource.HOSTILE, 3F, 0.5F); KotmFx.shake(server(), m, 12, 0.4F, 4); }
             });
         }
@@ -367,7 +376,7 @@ public class AnguirusEntity extends KotmBeast {
         after(15, () -> {
             LivingEntity t = near(4.0D);
             if (t != null) t.hurt(hit(), 12.0F);
-            server().sendParticles(ParticleTypes.ASH, getX(), getY(), getZ(), 20, 1.0D, 1.0D, 1.0D, 1.0D);
+            fx("blast", position()).send();
         });
     }
 
@@ -391,7 +400,7 @@ public class AnguirusEntity extends KotmBeast {
         after(22, () -> {
             LivingEntity t = near(4.0D);
             if (t != null) t.hurt(hit(), 15.0F);
-            server().sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, getX(), getY(), getZ(), 20, 0.5D, 0.5D, 0.5D, 1.0D);
+            fx("hit", ahead(3, 1, 0)).send();
         });
     }
 
@@ -404,7 +413,7 @@ public class AnguirusEntity extends KotmBeast {
             LivingEntity t = getTarget();
             if (t == null) return;
             level().playSound(null, t.blockPosition(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 1.0F, 1.0F);
-            server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), t.getY(), t.getZ(), 20, 0.5D, 0.5D, 0.5D, 1.0D);
+            fx("pit", t.position()).send();
             boolean own = distanceTo(t) - getBbWidth() * 0.5 < 3.5;      // opened against its own body: it takes its feet
             hole(t);
             if (own) tip();
@@ -419,7 +428,7 @@ public class AnguirusEntity extends KotmBeast {
             sound(SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, 1.0F);
             for (LivingEntity t : foes(20.0D)) {
                 after(5, () -> {
-                    server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), t.getY() + 2.0D, t.getZ(), 20, 0.5D, 0.5D, 0.5D, 0.2D);
+                    fx("pit", t.position()).send();
                     hole(t);
                 });
             }

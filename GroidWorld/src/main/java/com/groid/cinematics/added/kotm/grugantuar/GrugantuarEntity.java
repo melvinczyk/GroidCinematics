@@ -34,6 +34,13 @@ import net.minecraft.world.phys.Vec3;
  * off; a piston fist down a lane; guns that make heat, and a vent at full heat in which it is hurt half again; a siege stance at range, plated in front.
  */
 public class GrugantuarEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/grugantuar/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0x9CFF5A; }
+
+    @Override
+    public int vfxTint2() { return 0xFF8A2E; }
+
     private static final int CYCLE = 519;
     private static final float MAX_HEALTH = 900.0F;
 
@@ -84,16 +91,16 @@ public class GrugantuarEntity extends KotmBeast {
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("sweep", 7, 4, 50, 16, t -> { faceNow(t); sweep(40, false, false, false, "attack5"); }).when(this::inFront).then("launch"));
         a.add(Attack.melee("launch", 8, 2, 90, 30, t -> { faceNow(t); sweep(30, true, false, false, "attack6"); }).when(this::inFront).then("piston_fist"));
-        a.add(Attack.melee("smash", 7, 4, 60, 16, t -> { faceNow(t); smash(); }).when(this::inFront));
-        a.add(Attack.melee("rear_smash", 8, 14, 50, 16, t -> smash()).when(t -> !inFront(t)));     // it turns slowly: getting behind it is answered, not followed
-        a.add(Attack.melee("uppercut", 7, 3, 70, 36, t -> { faceNow(t); uppercut(); }).when(this::inFront));
-        a.add(Attack.melee("push", 7, 2, 70, 31, t -> { faceNow(t); push(); }).when(this::inFront));
-        a.add(Attack.ranged("piston_fist", 4, 12, 6, 90, 32, this::pistonFist));
-        a.add(Attack.ranged("overrun", 7, 26, 6, 130, 46, this::overrun).when(this::inFront).then("smash"));
+        a.add(Attack.melee("smash", 7, 4, 60, 16, t -> { faceNow(t); smash(); }).when(this::inFront).tag(KotmBeast.CROWD|KotmBeast.PUNISH));
+        a.add(Attack.melee("rear_smash", 8, 14, 50, 16, t -> smash()).when(t -> !inFront(t)).tag(KotmBeast.CROWD));     // it turns slowly: getting behind it is answered, not followed
+        a.add(Attack.melee("uppercut", 7, 3, 70, 36, t -> { faceNow(t); uppercut(); }).when(this::inFront).tag(KotmBeast.PUNISH));
+        a.add(Attack.melee("push", 7, 2, 70, 31, t -> { faceNow(t); push(); }).when(this::inFront).tag(KotmBeast.GUARD|KotmBeast.PUNISH));
+        a.add(Attack.ranged("piston_fist", 4, 12, 6, 90, 32, this::pistonFist).tag(KotmBeast.PUNISH|KotmBeast.GAP));
+        a.add(Attack.ranged("overrun", 7, 26, 6, 130, 46, this::overrun).when(this::inFront).then("smash").tag(KotmBeast.GAP));
         a.add(Attack.ranged("dud_punt", 6, 40, 9, 60, 31, this::dudPunt).when(t -> nearDud() != null));
-        a.add(Attack.ranged("rail_lasers", 9, 60, 6, 220, 80, this::railLasers).when(t -> heat < 60));
+        a.add(Attack.ranged("rail_lasers", 9, 60, 6, 220, 80, this::railLasers).when(t -> heat < 60).tag(KotmBeast.ANTI_AIR));
         a.add(Attack.ranged("rail_mortar", 12, 56, 6, 140, 48, t -> { faceNow(t); play("k_mortar", 48); root(48); volley(t, 8, 9); }).when(t -> heat < 75));
-        a.add(Attack.ranged("spotter_flare", 14, 64, 5, 360, 40, this::spotterFlare).when(t -> (flare == null || flare.isRemoved()) && heat < 70));
+        a.add(Attack.ranged("spotter_flare", 14, 64, 5, 360, 40, this::spotterFlare).when(t -> (flare == null || flare.isRemoved()) && heat < 70).tag(KotmBeast.GAP));
         a.add(Attack.ranged("annihilator", 8, 60, 7, 500, 122, this::annihilator).rage().when(t -> heat < 45));
     }
 
@@ -140,10 +147,8 @@ public class GrugantuarEntity extends KotmBeast {
                 if (!KotmFx.hit(this, v, dmg(34), true)) continue;
                 double carry = Mth.clamp((PISTON_REACH + 2 - fwd) * 0.32, 0.8, 3.2);     // to the end of the stroke, wherever it was caught
                 fling(v, dir.x * carry, 0.42, dir.z * carry);
-                server().sendParticles(ParticleTypes.CRIT, v.getX(), v.getY() + 1, v.getZ(), 20, 0.4, 0.5, 0.4, 0.3);
             }
-            Vec3 fist = ahead(PISTON_REACH, 5, 1.6);
-            server().sendParticles(ParticleTypes.EXPLOSION, fist.x, fist.y, fist.z, 3, 0.6, 0.6, 0.6, 0);
+            fx("piston", ahead(2, 5, 1.6)).send();         // the stroke's recoil and the pressure wake down the lane
         });
         after(22, () -> sound(SoundEvents.PISTON_CONTRACT, 3F, 0.6F));
     }
@@ -217,7 +222,7 @@ public class GrugantuarEntity extends KotmBeast {
                     if (duds.size() < 6 && (allDuds || random.nextInt(3) == 0)) {
                         duds.add(p.anim("dud"));
                         level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 0.5F);
-                        server().sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, KotmFx.ground(level(), p.position())), p.getX(), p.getY() + 0.3, p.getZ(), 30, 0.6, 0.3, 0.6, 0.1);
+                        fx("hit", p.position().add(0, 0.3, 0)).dir(new Vec3(0, 1, 0)).send();   // a dud slams nose-down: sparks off its casing
                     } else burst(p);
                 })
                 .tick(p -> {
@@ -226,7 +231,7 @@ public class GrugantuarEntity extends KotmBeast {
                     else if (p.rested() % (p.rested() > 180 ? 5 : 20) == 0)
                         level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.NOTE_BLOCK_HAT.get(), net.minecraft.sounds.SoundSource.HOSTILE, 2F, 1.8F);
                 });
-        server().sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, from.x, from.y + 1, from.z, 6, 0.3, 0.3, 0.3, 0.02);
+        fx("muzzle", from).dir(d).send();
         sound(SoundEvents.FIREWORK_ROCKET_BLAST, 4F, 0.5F);
     }
 
@@ -249,13 +254,13 @@ public class GrugantuarEntity extends KotmBeast {
             sound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 5F, 0.5F);
             int[] shots = {0};
             flare = KotmFx.prop(this, "grug_flare", from, 3.0F, 240).anim("drift").fixedFacing(0, 0);
+            fxOn(flare, "flare", 0, -0.6, 0).send();      // its red burn and the sparks it sheds, riding it
             flare.tick(p -> {
                 int a = p.tickCount;
                 if (a <= 26) {                  // up and over, then the canopy catches
                     double u = a / 26.0;
                     Vec3 at = from.lerp(top, u).add(0, Math.sin(u * Math.PI) * 10, 0);
                     p.setPos(at);
-                    server().sendParticles(ParticleTypes.FLAME, at.x, at.y - 0.6, at.z, 2, 0.05, 0.05, 0.05, 0.01);
                     if (a == 26) level().playSound(null, at.x, at.y, at.z, SoundEvents.WOOL_PLACE, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.6F);
                     return;
                 }
@@ -353,6 +358,7 @@ public class GrugantuarEntity extends KotmBeast {
         root(80);
         heat += 45;
         firingUntil = age() + 80;
+        for (int side = -1; side <= 1; side += 2) fxOn("rail_charge", 1.7, 5.6, side * 1.3).send();   // green light running in along both guns
         after(12, () -> {
             railBeams.clear();
             railBeams.add(KotmFx.beam(this, 1.7, 5.6, 6, 66, 0.9F, 60, dmg(45), 1.8F, palette()).side(1.3));
@@ -392,9 +398,11 @@ public class GrugantuarEntity extends KotmBeast {
             Vec3 from = ahead(2.2, 6.4, 0), to = tt.getBoundingBox().getCenter().subtract(from);
             float pitch = (float) -(Mth.atan2(to.y, Math.max(6, to.horizontalDistance())) * Mth.RAD_TO_DEG);
             KotmFx.lane(this, position(), yaw, 60, 5, 28, palette());
+            fxOn("annihilator_charge", 2.2, 6.4, 0).send();
             sound(SoundEvents.BEACON_POWER_SELECT, 5F, 0.5F);
             after(28, () -> {
                 KotmFx.beam(this, 2.2, 6.4, 0, 30, 2.6F, 64, dmg(90), 0, palette()).fixed(ahead(2.2, 6.4, 0), yaw, pitch);
+                fx("annihilator", ahead(2.2, 6.4, 0)).dir(Vec3.directionFromRotation(pitch, yaw)).send();
                 sound(SoundEvents.WARDEN_SONIC_BOOM, 6F, 0.6F);
                 KotmFx.shake(server(), position(), 60, 1.6F, 30);
                 setOff(position(), 200);
@@ -412,14 +420,6 @@ public class GrugantuarEntity extends KotmBeast {
             ServerLevel s = server();
             Vec3 back = Vec3.directionFromRotation(0, yBodyRot).scale(-1);
             if (venting > 10 && venting < 72) {
-                for (int side = -1; side <= 1; side += 2) {
-                    Vec3 at = ahead(-2.6, 7.2, side * 1.4), right = new Vec3(-back.z, 0, back.x).scale(-side);
-                    for (int i = 0; i < 3; i++)     // a jet straight back out of each open rail, and one up and outward that can be seen from in front
-                        s.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 0, back.x + random.nextGaussian() * 0.15, 0.25 + random.nextDouble() * 0.3, back.z + random.nextGaussian() * 0.15, 0.7);
-                    for (int i = 0; i < 3; i++)
-                        s.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 1.5, at.z, 0, right.x * 0.7 + random.nextGaussian() * 0.12, 0.9 + random.nextDouble() * 0.4, right.z * 0.7 + random.nextGaussian() * 0.12, 0.6);
-                    s.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, at.x, at.y + 1, at.z, 0, right.x * 0.2, 0.6, right.z * 0.2, 0.3);
-                }
                 if (venting % 6 == 0) sound(SoundEvents.FIRE_EXTINGUISH, 3F, 0.5F + random.nextFloat() * 0.2F);
                 if (venting % 10 == 0)
                     for (LivingEntity v : KotmFx.around(level(), this, ahead(-5, 3, 0), 4.5)) {     // the steam scalds whoever stands in it behind
@@ -453,6 +453,7 @@ public class GrugantuarEntity extends KotmBeast {
         root(80);
         sound(SoundEvents.LAVA_EXTINGUISH, 5F, 0.5F);
         sound(SoundEvents.IRON_GOLEM_DAMAGE, 4F, 0.5F);
+        for (int side = -1; side <= 1; side += 2) fxOn("vent", -2.6, 7.2, side * 1.4).send();   // a sheet of steam out of each open rail
     }
 
     /**
@@ -642,17 +643,12 @@ public class GrugantuarEntity extends KotmBeast {
             sound(SoundEvents.GENERIC_EXPLODE, 1.5F);
             setOff(position(), 10);
             ServerLevel s = server();
-            s.sendParticles(ParticleTypes.EXPLOSION, x, y + 0.1D, z, 80, 2.5D, 0.2D, 2.5D, 0.05D);
-            s.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState()), x, y + 0.1D, z, 120, 3.0D, 0.4D, 3.0D, 0.15D);
-            for (int i = 0; i < 40; i++) {
-                double a = Math.toRadians(i * 9);
-                s.sendParticles(ParticleTypes.CLOUD, x + Math.cos(a) * 6.0D, y + 0.1D, z + Math.sin(a) * 6.0D, 2, 0.1D, 0.05D, 0.1D, 0.01D);
-            }
+            fx("smash", position()).send();
             for (LivingEntity t : foes(6.0D)) {
                 t.hurt(hit(), 40.0F);
                 double dx = t.getX() - x, dz = t.getZ() - z, dist = Math.sqrt(dx * dx + dz * dz);
                 if (dist > 0.0D) fling(t, dx / dist * 1.8D, 0.6D, dz / dist * 1.8D);
-                s.sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + 1.0D, t.getZ(), 10, 0.4D, 0.4D, 0.4D, 0.1D);
+                fx("hit", t.position().add(0, 1, 0)).send();
             }
         });
     }

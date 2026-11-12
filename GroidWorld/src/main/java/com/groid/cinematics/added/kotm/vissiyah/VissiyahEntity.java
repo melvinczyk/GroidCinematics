@@ -31,6 +31,13 @@ import net.minecraft.world.phys.Vec3;
  * target (it had a rider's look). Not ported: taming, riding, flight (only a rider flew it), the red fog (it read a flag no client ever had), the camera shake, the drops, the theme.
  */
 public class VissiyahEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/vissiyah/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xFF4A1C; }
+
+    @Override
+    public int vfxTint2() { return 0xFFC24A; }
+
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> CARRYING = net.minecraft.network.syncher.SynchedEntityData.defineId(VissiyahEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> STRAFING = net.minecraft.network.syncher.SynchedEntityData.defineId(VissiyahEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
 
@@ -77,15 +84,15 @@ public class VissiyahEntity extends KotmBeast {
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("sweep", 10, 4, 60, 40, t -> { faceNow(t); sweep(); }));
         a.add(Attack.melee("slam", 10, 3, 80, 26, t -> { faceNow(t); slam(); }));
-        a.add(Attack.melee("quake", 14, 2, 140, 40, t -> quake()));
-        a.add(Attack.melee("wing_buffet", 16, 4, 130, 30, t -> { faceNow(t); wingBuffet(); }));
-        a.add(Attack.ranged("tail_spines", 8, 60, 6, 140, 30, this::tailSpines));
+        a.add(Attack.melee("quake", 14, 2, 140, 40, t -> quake()).tag(KotmBeast.CROWD));
+        a.add(Attack.melee("wing_buffet", 16, 4, 130, 30, t -> { faceNow(t); wingBuffet(); }).tag(KotmBeast.GUARD));
+        a.add(Attack.ranged("tail_spines", 8, 60, 6, 140, 30, this::tailSpines).tag(KotmBeast.ANTI_AIR));
         a.add(Attack.ranged("spine_recall", 0, 64, 9, 60, 24, t -> spineRecall()).when(t -> standing() >= 2));
-        a.add(Attack.ranged("strafing_run", 6, 70, 6, 260, 40, t -> strafingRun(t, 2)));
-        a.add(Attack.ranged("atomic_breath", 10, 64, 4, 240, 92, t -> { play("k_breath", 92); beamAt(3.6, 9.4, 18, 92, 2.0F, 72, 80, 1.3F); sound(VissiyahReg.ROAR.get(), 5F, 0.8F); }));
-        a.add(Attack.ranged("pyre_snatch", 6, 50, 5, 420, 40, this::pyreSnatch));
+        a.add(Attack.ranged("strafing_run", 6, 70, 6, 260, 40, t -> strafingRun(t, 2)).tag(KotmBeast.ANTI_AIR|KotmBeast.GAP));
+        a.add(Attack.ranged("atomic_breath", 10, 64, 4, 240, 92, t -> { play("k_breath", 92); fxOn("breath_charge", 3.6, 9.4, 0).send(); beamAt(3.6, 9.4, 18, 92, 2.0F, 72, 80, 1.3F); sound(VissiyahReg.ROAR.get(), 5F, 0.8F); }).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("pyre_snatch", 6, 50, 5, 420, 40, this::pyreSnatch).tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("brood", 0, 50, 3, 500, 40, t -> brood(t)).when(t -> young.size() < 3));
-        a.add(Attack.ranged("mending", 0, 70, 8, 600, 104, t -> mending()).when(t -> getHealth() < getMaxHealth() * 0.75F));
+        a.add(Attack.ranged("mending", 0, 70, 8, 600, 104, t -> mending()).when(t -> getHealth() < getMaxHealth() * 0.75F).tag(KotmBeast.GUARD));
         a.add(Attack.ranged("scorched_earth", 0, 70, 8, 420, 40, t -> strafingRun(t, 3)).rage());
     }
 
@@ -203,6 +210,7 @@ public class VissiyahEntity extends KotmBeast {
             double gy = KotmFx.groundY(level(), mouth.x, mouth.y - 8, mouth.z);
             Vec3 burn = new Vec3(mouth.x, gy, mouth.z);
             if (runTicks % 3 == 0) KotmFx.beam(this, 0, 0, 0, 9, 1.8F, (float) Math.max(4, mouth.y - gy), 0, 0, palette()).fixed(mouth, getYRot(), 90);
+            if (runTicks % 6 == 0) fx("burn", burn).send();     // a burning lane where the breath came down
             for (LivingEntity e : KotmFx.around(level(), this, burn, 3.4)) if (KotmFx.hit(this, e, dmg(8), true)) e.setSecondsOnFire(5);
             if (runTicks % 3 == 0) {
                 KotmFx.zone(this, burn, 3.2, 260, 3, 6, palette());
@@ -277,7 +285,7 @@ public class VissiyahEntity extends KotmBeast {
         lanes.add(at);
         KotmFx.prop(this, "vissiyah_pyre", at, 3.2F, 300).anim("rise").fixedFacing(random.nextFloat() * 360, 0).tick(p -> {
             if (p.tickCount == 16) p.anim("burn");
-            if (p.tickCount % 4 == 0) server().sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.4, at.z, 6, 2.2, 0.2, 2.2, 0.02);
+            if (p.tickCount % 80 == 1) fx("burn", at).send();
             if (p.tickCount % 10 != 0) return;
             for (LivingEntity v : KotmFx.around(level(), this, at, 4.2)) {
                 if (v.getY() > at.y + 4) continue;
@@ -352,11 +360,7 @@ public class VissiyahEntity extends KotmBeast {
                 Vec3 d = to != null && to.distanceToSqr(v.position()) > 4 ? to.subtract(v.position()).multiply(1, 0, 1).normalize() : v.position().subtract(position()).multiply(1, 0, 1).normalize();
                 fling(v, d.x * 2.6, 0.7, d.z * 2.6);
             }
-            Vec3 f = Vec3.directionFromRotation(0, yBodyRot);
-            for (int i = 0; i < 40; i++) {
-                Vec3 at = position().add(f.scale(3 + random.nextDouble() * 14)).add((random.nextDouble() - 0.5) * 12, 1 + random.nextDouble() * 6, (random.nextDouble() - 0.5) * 12);
-                server().sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 0, f.x, 0.05, f.z, 1.6);
-            }
+            fx("buffet", position()).send();      // a wall of wind thrown off the wings
         });
     }
 
@@ -370,7 +374,7 @@ public class VissiyahEntity extends KotmBeast {
             h.setTarget(t);
             level().addFreshEntity(h);
             young.add(h);
-            server().sendParticles(ParticleTypes.FLAME, h.getX(), h.getY() + 0.5, h.getZ(), 30, 0.5, 0.5, 0.5, 0.05);
+            fx("blast", h.position()).scale(0.5).send();
         });
     }
 
@@ -477,8 +481,7 @@ public class VissiyahEntity extends KotmBeast {
             mend--;
             if (mend % 10 == 0) {
                 heal(getMaxHealth() * 0.01F);
-                server().sendParticles(ParticleTypes.HEART, getX(), getY() + 9, getZ(), 6, 3, 3, 3, 0);
-                server().sendParticles(ParticleTypes.FLAME, getX(), getY() + 5, getZ(), 20, 3, 4, 3, 0.02);
+                if (mend % 100 == 0) fxOn("mend", 0, 0, 0).send();
             }
         }
         broodGuard();
@@ -496,7 +499,6 @@ public class VissiyahEntity extends KotmBeast {
             LivingEntity t = getTarget();
             if (t == null || !t.isAlive()) return;
             throwFrom(t, 3.0D, 0.5D);
-            server().sendParticles(ParticleTypes.ENCHANTED_HIT, t.getX(), t.getY() + 1.0D, t.getZ(), 20, 1.0D, 1.0D, 1.0D, 1.0D);
         });
     }
 
@@ -519,7 +521,7 @@ public class VissiyahEntity extends KotmBeast {
                 t.hurt(hit(), 12.0F);
                 throwFrom(t, 3.0D, 3.0D);
             }
-            server().sendParticles(ParticleTypes.EXPLOSION, getX(), getY(), getZ(), 20, 1.0D, 1.0D, 1.0D, 1.0D);
+            fx("blast", position()).scale(1.5).send();
         });
     }
 

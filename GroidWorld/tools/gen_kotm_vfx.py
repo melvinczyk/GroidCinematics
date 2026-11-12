@@ -110,7 +110,7 @@ def arc(span=150, r=3.5, w=1.4, dur=7, tilt=0, color=None, tex='arc', up=1.5, ta
 
 def column(tex='windlines', r=(1, 1.4), h=(0, 6), dur=20, color='tint:0.6', scroll=0.08, twist=0, top=None, **k):
     d = dict(type='column', tex=tex, dur=dur, radius=[[0, r[0]], [1, r[1]]], height=[[0, h[0]], [0.25, h[1], 'out'], [1, h[1]]], color=color, scroll=scroll,
-             repeat=2, alpha=[[0, 0], [0.15, 1], [0.8, 1], [1, 0]])
+             repeat=2, alpha=[[0, 0], [0.15, 0.55], [0.8, 0.45], [1, 0]])
     _m(d, k)
     if twist:
         d['twist'] = twist

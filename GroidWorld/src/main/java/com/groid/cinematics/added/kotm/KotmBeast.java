@@ -225,6 +225,11 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         return com.groid.cinematics.vfx.Vfx.on(this, "kotm/" + vfxKey() + "/" + name, fwd, up, right).tint(vfxTint(), vfxTint2());
     }
 
+    /** One of its effects riding another entity (a prop it threw, a shell, a spine): follows it, turns with it. */
+    public com.groid.cinematics.vfx.Vfx.Play fxOn(net.minecraft.world.entity.Entity on, String name, double fwd, double up, double right) {
+        return com.groid.cinematics.vfx.Vfx.on(on, "kotm/" + vfxKey() + "/" + name, fwd, up, right).tint(vfxTint(), vfxTint2());
+    }
+
     /** Its size for effects: about its width in blocks over 4 (a 4-block beast plays them at their authored size). */
     public float fxScale() { return Math.max(0.6F, getBbWidth() / 4F); }
 
