@@ -79,8 +79,32 @@ final class Director {
         return cells < Plan.ROOMY ? "SMALL" : cells < Plan.ARENA ? "MEDIUM" : "LARGE";
     }
 
+    /**
+     * A fight's worth of foes at {@code depth} (2026-11-12: was 6 + 1.6 a depth, two or three foes a room; the owner asked for real fights). A normal room
+     * now buys six to nine of the cheap ones on the first floor, more and dearer deeper down; {@link #sizeMult} scales it to the room.
+     */
     static double budget(int depth, boolean unquiet) {
-        return (6 + depth * 1.6) * (unquiet ? 1.3 : 1.0);
+        return (19 + depth * 2.3) * (unquiet ? 1.3 : 1.0);
+    }
+
+    /** More foes for more floor: a small room a little over half, a great hall nearly half again. */
+    static double sizeMult(@Nullable String room) {
+        return room == null ? 1 : switch (room) {
+            case "SMALL" -> 0.6;
+            case "LARGE" -> 1.45;
+            case "VERTICAL" -> 1.3;
+            default -> 1;
+        };
+    }
+
+    /** One foe of {@code role} from the table (a set piece's shooters), or any when the set has none of that role. */
+    @Nullable
+    Spawn ofRole(Theme t, int depth, Theme.Role role, RandomSource r) {
+        List<Theme.Family> pool = new ArrayList<>();
+        for (Theme.Family f : t.families()) if (f.role() == role && f.min() <= unlock(depth) && f.weight() > 0) pool.add(f);
+        if (pool.isEmpty()) return one(t, depth, 4, r);
+        Theme.Family f = pool.get(r.nextInt(pool.size()));
+        return new Spawn(f.entity(), f.role(), knack(f.role(), depth, r), List.of(), false, false, false);
     }
 
     /**
@@ -89,7 +113,7 @@ final class Director {
      */
     List<List<Spawn>> purge(Theme t, int depth, boolean elite, boolean guardian, boolean unquiet, double scale, RandomSource r) {
         squad = squad(depth, r);
-        double budget = budget(depth, unquiet) * scale * 1.15 * budgetMult * (1 + dread) * (squad == Squad.SWARM ? 1.2 : 1) * ("SMALL".equals(room) ? 0.65 : 1);                                  // waves overlap: a little more in all than one wave held
+        double budget = budget(depth, unquiet) * scale * 1.15 * budgetMult * (1 + dread) * (squad == Squad.SWARM ? 1.2 : 1) * sizeMult(room);                                  // waves overlap: a little more in all than one wave held
         named = null;
         List<Spawn> escorts = r.nextInt(10) < 6 ? authored(t, depth, elite || guardian ? budget * 0.55 : budget, elite, r) : null;
         if (escorts == null) escorts = fresh(t, depth, elite || guardian ? budget * 0.55 : budget, r);
@@ -104,7 +128,7 @@ final class Director {
             w.get(1).add(0, elite(t, depth, r, eliteTraits(depth) + bonusTraits, false, false, false));
             for (List<Spawn> l : w) if (!l.isEmpty()) out.add(l);
         } else {
-            out.addAll(split(escorts, escorts.size() >= 9 ? 3 : escorts.size() >= 5 ? 2 : 1));
+            out.addAll(split(escorts, escorts.size() >= 13 ? 4 : escorts.size() >= 8 ? 3 : escorts.size() >= 4 ? 2 : 1));
         }
         return out;
     }

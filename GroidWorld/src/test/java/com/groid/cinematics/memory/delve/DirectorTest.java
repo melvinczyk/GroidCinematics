@@ -31,7 +31,7 @@ class DirectorTest {
             int depth = (int) (seed % 18);
             List<List<Director.Spawn>> purge = d.purge(T, depth, false, false, false, 1, r);
             assertFalse(purge.isEmpty());
-            assertTrue(purge.size() <= 3);
+            assertTrue(purge.size() <= 4);                                                        // bigger fights (2026-11-12) come in up to four waves
             int last = -1;
             for (List<Director.Spawn> w : purge) {
                 assertFalse(w.isEmpty());
