@@ -170,6 +170,12 @@ public class PopoEntity extends Animal implements GeoEntity {
       this.updateSwingTime();
    }
 
+
+   /** GROID: drawn while any of its moves can be on screen (M3hBoot.cullBox). */
+   public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
+      return M3hBoot.cullBox(this);
+   }
+
    public static void init() {
       SpawnPlacements.register((EntityType)M3hEntities.POPO.get(), Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, (entityType, world, reason, pos, random) -> world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8);
    }
@@ -255,7 +261,7 @@ public class PopoEntity extends Animal implements GeoEntity {
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate).setAnimationSpeed(M3hBoot.SPEED)});
+      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate).setAnimationSpeed(M3hBoot.SPEED / M3hBoot.SCALE)});
       data.add(new AnimationController[]{new AnimationController(this, "attacking", 4, this::attackingPredicate).setAnimationSpeed(M3hBoot.SPEED)});
       data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate).setAnimationSpeed(M3hBoot.SPEED)});
    }

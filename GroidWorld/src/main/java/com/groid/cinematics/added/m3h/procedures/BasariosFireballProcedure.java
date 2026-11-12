@@ -47,7 +47,7 @@ public class BasariosFireballProcedure {
                if (sourceentity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)sourceentity;
                   if (!_entity.level().isClientSide()) {
-                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 10, false, false));
+                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(70 / M3hBoot.SPEED), 10, false, false));
                   }
                }
 
@@ -67,7 +67,7 @@ public class BasariosFireballProcedure {
                         public Projectile getArrow(Level level, Entity shooter, float damage, int knockback) {
                            AbstractArrow entityToSpawn = new StrongFireballEntity((EntityType)M3hEntities.STRONG_FIREBALL.get(), level);
                            entityToSpawn.setOwner(shooter);
-                           entityToSpawn.setBaseDamage((double)damage);
+                           entityToSpawn.setBaseDamage((double)damage * M3hBoot.power(sourceentity));
                            entityToSpawn.setKnockback(knockback);
                            entityToSpawn.setSilent(true);
                            entityToSpawn.setSecondsOnFire(100);

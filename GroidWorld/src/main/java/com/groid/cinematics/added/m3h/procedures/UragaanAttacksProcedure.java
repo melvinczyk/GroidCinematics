@@ -68,7 +68,7 @@ public class UragaanAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 90, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(90 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -119,7 +119,7 @@ public class UragaanAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(35 + var10003));
+                              entityiterator.hurt(var10001, (float)((35 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator.getX() > 0.0D) {
                                  entityiterator.setDeltaMovement(new Vec3(-0.5D, 1.2D, 0.0D));
                               } else {
@@ -157,7 +157,7 @@ public class UragaanAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 85, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(85 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -210,7 +210,7 @@ public class UragaanAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(30 + var10003));
+                              entityiterator.hurt(var10001, (float)((30 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator.getX() > 0.0D) {
                                  entityiterator.setDeltaMovement(new Vec3(-2.0D, 1.0D, 0.0D));
                               } else {
@@ -229,7 +229,7 @@ public class UragaanAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(80 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -291,7 +291,7 @@ public class UragaanAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(28 + var10003));
+                              entityiterator.hurt(var10001, (float)((28 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator.getX() > 0.0D) {
                                  entityiterator.setDeltaMovement(new Vec3(-2.0D, 1.2D, 0.0D));
                               } else {
@@ -322,7 +322,7 @@ public class UragaanAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 90, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(90 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -373,7 +373,7 @@ public class UragaanAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(22 + var10003));
+                              entityiterator.hurt(var10001, (float)((22 + var10003) * M3hBoot.power(sourceentity)));
                               entityiterator.setDeltaMovement(new Vec3(0.0D, 0.5D, 0.0D));
                            }
                         }
@@ -425,7 +425,7 @@ public class UragaanAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(22 + var10003));
+                                    entityiterator.hurt(var10001, (float)((22 + var10003) * M3hBoot.power(sourceentity)));
                                     entityiterator.setDeltaMovement(new Vec3(0.0D, 0.5D, 0.0D));
                                  }
                               }
@@ -477,7 +477,7 @@ public class UragaanAttacksProcedure {
                                              var10003 = 0;
                                           }
 
-                                          entityiterator.hurt(var10001, (float)(25 + var10003));
+                                          entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                           entityiterator.setDeltaMovement(new Vec3(0.0D, 0.5D, 0.0D));
                                           if (entityiterator instanceof LivingEntity) {
                                              LivingEntity _entity = (LivingEntity)entityiterator;
@@ -504,7 +504,7 @@ public class UragaanAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(110 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -555,7 +555,7 @@ public class UragaanAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(25 + var10003));
+                              entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                               entityiterator.setDeltaMovement(new Vec3(0.0D, 0.5D, 0.0D));
                            }
                         }
@@ -636,7 +636,7 @@ public class UragaanAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(32 + var10003));
+                                    entityiterator.hurt(var10001, (float)((32 + var10003) * M3hBoot.power(sourceentity)));
                                     entityiterator.setDeltaMovement(new Vec3(0.0D, 0.5D, 0.0D));
                                  }
                               }
@@ -717,7 +717,7 @@ public class UragaanAttacksProcedure {
                                              var10003 = 0;
                                           }
 
-                                          entityiterator.hurt(var10001, (float)(38 + var10003));
+                                          entityiterator.hurt(var10001, (float)((38 + var10003) * M3hBoot.power(sourceentity)));
                                           entityiterator.setDeltaMovement(new Vec3(0.0D, 0.5D, 0.0D));
                                           if (entityiterator.getX() > 0.0D) {
                                              entityiterator.setDeltaMovement(new Vec3(-2.5D, 1.2D, 0.0D));

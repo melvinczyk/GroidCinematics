@@ -70,7 +70,7 @@ public class ArzurosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(80 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -105,7 +105,7 @@ public class ArzurosAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(10 + var10003));
+                              entityiterator.hurt(var10001, (float)((10 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator.getX() > 0.0D) {
                                  entityiterator.setDeltaMovement(new Vec3(-1.0D, 0.5D, 0.0D));
                               } else {
@@ -124,7 +124,7 @@ public class ArzurosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(80 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -159,7 +159,7 @@ public class ArzurosAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(6 + var10003));
+                              entityiterator.hurt(var10001, (float)((6 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator instanceof LivingEntity) {
                                  LivingEntity _entity = (LivingEntity)entityiterator;
                                  if (!_entity.level().isClientSide()) {
@@ -191,7 +191,7 @@ public class ArzurosAttacksProcedure {
                                     var10003 = 0;
                                  }
 
-                                 entityiterator.hurt(var10001, (float)(8 + var10003));
+                                 entityiterator.hurt(var10001, (float)((8 + var10003) * M3hBoot.power(sourceentity)));
                                  if (entityiterator instanceof LivingEntity) {
                                     LivingEntity _entity = (LivingEntity)entityiterator;
                                     if (!_entity.level().isClientSide()) {
@@ -223,7 +223,7 @@ public class ArzurosAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(12 + var10003));
+                                    entityiterator.hurt(var10001, (float)((12 + var10003) * M3hBoot.power(sourceentity)));
                                     if (entityiterator instanceof LivingEntity) {
                                        LivingEntity _entity = (LivingEntity)entityiterator;
                                        if (!_entity.level().isClientSide()) {
@@ -252,7 +252,7 @@ public class ArzurosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(80 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -305,7 +305,7 @@ public class ArzurosAttacksProcedure {
                                     var10003 = 0;
                                  }
 
-                                 entityiterator.hurt(var10001, (float)(15 + var10003));
+                                 entityiterator.hurt(var10001, (float)((15 + var10003) * M3hBoot.power(sourceentity)));
                                  if (entityiterator instanceof LivingEntity) {
                                     LivingEntity _entity = (LivingEntity)entityiterator;
                                     if (!_entity.level().isClientSide()) {

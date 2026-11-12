@@ -70,7 +70,7 @@ public class RhenokaikaAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 90, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(90 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -114,7 +114,7 @@ public class RhenokaikaAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(22 + var10003));
+                              entityiterator.hurt(var10001, (float)((22 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator.getX() > 0.0D) {
                                  entityiterator.setDeltaMovement(new Vec3(-1.2D, 0.5D, 0.0D));
                               } else {
@@ -133,7 +133,7 @@ public class RhenokaikaAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(80 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -177,7 +177,7 @@ public class RhenokaikaAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(24 + var10003));
+                              entityiterator.hurt(var10001, (float)((24 + var10003) * M3hBoot.power(sourceentity)));
                               entityiterator.setDeltaMovement(new Vec3(0.0D, 1.0D, 0.0D));
                            }
                         }
@@ -204,7 +204,7 @@ public class RhenokaikaAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 90, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(90 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -248,7 +248,7 @@ public class RhenokaikaAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(25 + var10003));
+                              entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator.getX() > 0.0D) {
                                  entityiterator.setDeltaMovement(new Vec3(-1.2D, 1.2D, 0.0D));
                               } else {
@@ -279,7 +279,7 @@ public class RhenokaikaAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 27, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(27 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -330,7 +330,7 @@ public class RhenokaikaAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(25 + var10003));
+                              entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                            }
                         }
 
@@ -367,7 +367,7 @@ public class RhenokaikaAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(25 + var10003));
+                                    entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                  }
                               }
 
@@ -393,7 +393,7 @@ public class RhenokaikaAttacksProcedure {
                                              var10003 = 0;
                                           }
 
-                                          entityiterator.hurt(var10001, (float)(25 + var10003));
+                                          entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                        }
                                     }
 
@@ -419,7 +419,7 @@ public class RhenokaikaAttacksProcedure {
                                                    var10003 = 0;
                                                 }
 
-                                                entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                              }
                                           }
 
@@ -445,7 +445,7 @@ public class RhenokaikaAttacksProcedure {
                                                          var10003 = 0;
                                                       }
 
-                                                      entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                      entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                                    }
                                                 }
 
@@ -471,7 +471,7 @@ public class RhenokaikaAttacksProcedure {
                                                                var10003 = 0;
                                                             }
 
-                                                            entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                            entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                                          }
                                                       }
 
@@ -497,7 +497,7 @@ public class RhenokaikaAttacksProcedure {
                                                                      var10003 = 0;
                                                                   }
 
-                                                                  entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                                  entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                                                }
                                                             }
 
@@ -523,7 +523,7 @@ public class RhenokaikaAttacksProcedure {
                                                                            var10003 = 0;
                                                                         }
 
-                                                                        entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                                        entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                                                         if (entityiterator.getX() > 0.0D) {
                                                                            entityiterator.setDeltaMovement(new Vec3(-1.2D, 1.2D, 0.0D));
                                                                         } else {

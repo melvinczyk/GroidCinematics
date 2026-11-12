@@ -22,7 +22,7 @@ import net.minecraft.world.level.LevelAccessor;
  * the original's own clocks and odds), and the attack one as soon as an attack is armed and the target is in reach. The procedures, flags and odds are the
  * original's; only what calls them is new.
  */
-final class M3hDirector {
+public final class M3hDirector {
     private M3hDirector() {}
 
     /** Per monster class: its attack and wild-assault flags, and its attacks and target-change procedures. */
@@ -72,6 +72,7 @@ final class M3hDirector {
 
     static void tick(LivingEntity e) {
         if (!(e instanceof Mob mob)) return;
+        hold(e, mob);
         Brain b = brain(e.getClass());
         if (b == null) {                     // Bulldrome, Popo: no original procedures, only their brutal moves
             LivingEntity t0 = mob.getTarget();
@@ -113,8 +114,29 @@ final class M3hDirector {
 
     /** In a move: the original freezes a monster with Slowness X for each attack, roar and leap, and a stun holds it. */
     private static boolean busy(LivingEntity e) {
-        MobEffectInstance slow = e.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
-        return (slow != null && slow.getAmplifier() >= 10) || e.hasEffect(M3hMobEffects.STUN.get());
+        return M3hBoot.busy(e);
+    }
+
+    /** The facing a move holds (frozen in a move it still turned: the move-control and look goals kept at it, and its lunges curved). */
+    private static final Map<LivingEntity, Float> LOCK = new java.util.WeakHashMap<>();
+
+    /** A move faced its target on purpose: hold this facing now. */
+    public static void relock(LivingEntity e) {
+        if (LOCK.containsKey(e)) LOCK.put(e, e.getYRot());
+    }
+
+    /** Each tick, target or not: in a move it holds its facing and does not walk; out of one it is never left invisible (a vanish or a dive cut short). */
+    private static void hold(LivingEntity e, Mob mob) {
+        if (busy(e)) {
+            Float yaw = LOCK.computeIfAbsent(e, k -> e.yBodyRot);
+            e.setYRot(yaw);
+            e.yBodyRot = yaw;
+            e.yHeadRot = yaw;
+            mob.getNavigation().stop();
+        } else {
+            LOCK.remove(e);
+            if (e.isInvisible()) e.setInvisible(false);
+        }
     }
 
     private static void run(Method m, Entity monster, Entity victim, double x, double y, double z) {

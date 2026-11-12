@@ -40,7 +40,7 @@ public class NargaWildAssaultProcedure {
             if (sourceentity instanceof LivingEntity) {
                LivingEntity _entity = (LivingEntity)sourceentity;
                if (!_entity.level().isClientSide()) {
-                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                  _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(110 / M3hBoot.SPEED), 10, false, false));
                }
             }
 

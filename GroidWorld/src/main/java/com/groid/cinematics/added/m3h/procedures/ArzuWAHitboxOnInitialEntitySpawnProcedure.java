@@ -44,7 +44,7 @@ public class ArzuWAHitboxOnInitialEntitySpawnProcedure {
 
          for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, (new AABB(_center, _center)).inflate(3.0D * M3hBoot.SCALE), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center))).toList()) {
             if (!(entityiterator instanceof ArzurosEntity)) {
-               entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_arzu_damage")))), 24.0F);
+               entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_arzu_damage")))), 24.0F * M3hBoot.powerNear(world, x, y, z));
                if (entityiterator instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)entityiterator;
                   if (!_entity.level().isClientSide()) {

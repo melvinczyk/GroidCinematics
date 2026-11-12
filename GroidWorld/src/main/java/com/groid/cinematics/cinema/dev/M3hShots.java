@@ -63,7 +63,8 @@ final class M3hShots {
         });
         boolean brutal = AutoShot.mode().equals("m3hbrutal");
         for (String[] m : MOBS) if (want == null || want.contains(m[0])) {
-            if (brutal) brutal(m);
+            if (AutoShot.mode().equals("m3htrace")) trace(m);
+            else if (brutal) brutal(m);
             else mob(m);
         }
         AutoShot.step((mc, p) -> { log("done"); return true; });
@@ -187,6 +188,47 @@ final class M3hShots {
                 st[1] = -1;
             }
             return false;
+        });
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "kill @e[type=!player]"); return true; });
+        AutoShot.wait(20);
+    }
+
+    /**
+     * {@code -Pautoshot=m3htrace}: a fixed camera on one fight for 600 ticks, a frame every 4 ({@code m3htrace_<mob>_<tick>.png}), and a line a tick of what the
+     * monster did ({@code [m3htrace]}: position, step, horizontal speed, the one-shot it plays, its root-motion run, busy, invisible, on ground), to find where
+     * it slides, jumps or vanishes.
+     */
+    private static void trace(String[] m) {
+        String name = m[0], type = "groidcinematics:m3h_" + name;
+        int[] t = {0};
+        double[] last = {Double.NaN, 0, 0};
+        AutoShot.step((mc, p) -> {
+            AutoShot.cmd(p, "kill @e[type=!player]");
+            AutoShot.cmd(p, "gamemode spectator");
+            AutoShot.cmd(p, "summon minecraft:iron_golem 0.5 -60 0.5 {NoAI:1b,Tags:[\"m3hdummy\"],PersistenceRequired:1b}");
+            AutoShot.cmd(p, "effect give @e[tag=m3hdummy] resistance infinite 255 true");
+            AutoShot.cmd(p, "effect give @e[tag=m3hdummy] regeneration infinite 255 true");
+            AutoShot.cmd(p, "tp @s 30.5 -52 0.5 90 15");
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "execute positioned 0.5 -60 " + (0.5 + Integer.parseInt(m[1])) + " run groid m3h summon " + name); return true; });
+        AutoShot.wait(5);
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "damage @e[type=" + type + ",limit=1] 1 minecraft:mob_attack by @e[tag=m3hdummy,limit=1]"); return true; });
+        AutoShot.step((mc, p) -> {
+            t[0]++;
+            Entity e = p.serverLevel().getEntities((Entity) null, new net.minecraft.world.phys.AABB(-200, -100, -200, 200, 100, 200), x -> x.getType().builtInRegistryHolder().key().location().toString().equals(type)).stream().findFirst().orElse(null);
+            if (e == null) { log(name + " trace: gone at " + t[0]); return true; }
+            double step = Double.isNaN(last[0]) ? 0 : Math.sqrt(Math.pow(e.getX() - last[0], 2) + Math.pow(e.getZ() - last[2], 2));
+            last[0] = e.getX(); last[1] = e.getY(); last[2] = e.getZ();
+            String anim = anim(e);
+            Entity ce = mc.level == null ? null : mc.level.getEntity(e.getId());      // what the player sees: the client's copy
+            String canim = ce == null ? "?" : anim(ce);
+            LOG.info(String.format("[m3htrace] %s t=%d pos=%.2f,%.2f,%.2f step=%.3f v=%.3f anim=%s client=%s busy=%s inv=%s ground=%s yaw=%.0f", name, t[0], e.getX(), e.getY(), e.getZ(), step,
+                    e.getDeltaMovement().horizontalDistance(), anim, canim, com.groid.cinematics.added.m3h.M3hBoot.busy((LivingEntity) e), e.isInvisible(), e.onGround(), ((LivingEntity) e).yBodyRot));
+            mc.gui.getChat().clearMessages(false);
+            if (t[0] % 4 == 0) AutoShot.grab(mc, String.format("m3htrace_%s_%04d.png", name, t[0]));
+            return t[0] >= 600;
         });
         AutoShot.step((mc, p) -> { AutoShot.cmd(p, "kill @e[type=!player]"); return true; });
         AutoShot.wait(20);

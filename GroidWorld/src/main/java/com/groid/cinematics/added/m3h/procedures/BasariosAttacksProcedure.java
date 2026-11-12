@@ -70,7 +70,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(110 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -114,7 +114,7 @@ public class BasariosAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(32 + var10003));
+                              entityiterator.hurt(var10001, (float)((32 + var10003) * M3hBoot.power(sourceentity)));
                               entityiterator.setDeltaMovement(new Vec3(0.0D, 0.5D, 0.0D));
                            }
                         }
@@ -170,7 +170,7 @@ public class BasariosAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(35 + var10003));
+                                    entityiterator.hurt(var10001, (float)((35 + var10003) * M3hBoot.power(sourceentity)));
                                     if (entityiterator.getX() > 0.0D) {
                                        entityiterator.setDeltaMovement(new Vec3(-1.5D, 0.75D, 0.0D));
                                     } else {
@@ -204,7 +204,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(120 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -248,7 +248,7 @@ public class BasariosAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(42 + var10003));
+                              entityiterator.hurt(var10001, (float)((42 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator.getX() > 0.0D) {
                                  entityiterator.setDeltaMovement(new Vec3(-2.0D, 1.0D, 0.0D));
                               } else {
@@ -279,7 +279,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(20 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -330,7 +330,7 @@ public class BasariosAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(25 + var10003));
+                              entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                            }
                         }
 
@@ -367,7 +367,7 @@ public class BasariosAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(25 + var10003));
+                                    entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                  }
                               }
 
@@ -393,7 +393,7 @@ public class BasariosAttacksProcedure {
                                              var10003 = 0;
                                           }
 
-                                          entityiterator.hurt(var10001, (float)(25 + var10003));
+                                          entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                        }
                                     }
 
@@ -419,7 +419,7 @@ public class BasariosAttacksProcedure {
                                                    var10003 = 0;
                                                 }
 
-                                                entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                              }
                                           }
 
@@ -444,7 +444,7 @@ public class BasariosAttacksProcedure {
                                                 if (sourceentity instanceof LivingEntity) {
                                                    LivingEntity _entity = (LivingEntity)sourceentity;
                                                    if (!_entity.level().isClientSide()) {
-                                                      _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 10, false, false));
+                                                      _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(30 / M3hBoot.SPEED), 10, false, false));
                                                    }
                                                 }
 
@@ -461,7 +461,7 @@ public class BasariosAttacksProcedure {
                                                          var10003 = 0;
                                                       }
 
-                                                      entityiterator.hurt(var10001, (float)(30 + var10003));
+                                                      entityiterator.hurt(var10001, (float)((30 + var10003) * M3hBoot.power(sourceentity)));
                                                       if (entityiterator.getX() > 0.0D) {
                                                          entityiterator.setDeltaMovement(new Vec3(-2.0D, 0.5D, 0.0D));
                                                       } else {
@@ -492,7 +492,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 90, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(90 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -536,7 +536,7 @@ public class BasariosAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(35 + var10003));
+                              entityiterator.hurt(var10001, (float)((35 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator.getX() > 0.0D) {
                                  entityiterator.setDeltaMovement(new Vec3(-2.0D, 0.4D, 0.0D));
                               } else {
@@ -555,7 +555,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(40 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -606,7 +606,7 @@ public class BasariosAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(25 + var10003));
+                              entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                               entityiterator.setDeltaMovement(new Vec3(0.0D, 1.0D, 0.0D));
                            }
                         }
@@ -662,7 +662,7 @@ public class BasariosAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(25 + var10003));
+                                    entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                     entityiterator.setDeltaMovement(new Vec3(0.0D, 1.0D, 0.0D));
                                  }
                               }
@@ -718,7 +718,7 @@ public class BasariosAttacksProcedure {
                                              var10003 = 0;
                                           }
 
-                                          entityiterator.hurt(var10001, (float)(25 + var10003));
+                                          entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                           entityiterator.setDeltaMovement(new Vec3(0.0D, 1.0D, 0.0D));
                                        }
                                     }
@@ -747,7 +747,7 @@ public class BasariosAttacksProcedure {
                                              if (sourceentity instanceof LivingEntity) {
                                                 LivingEntity _entity = (LivingEntity)sourceentity;
                                                 if (!_entity.level().isClientSide()) {
-                                                   _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 10, false, false));
+                                                   _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(20 / M3hBoot.SPEED), 10, false, false));
                                                 }
                                              }
 
@@ -782,7 +782,7 @@ public class BasariosAttacksProcedure {
                                                       var10003 = 0;
                                                    }
 
-                                                   entityiterator.hurt(var10001, (float)(25 + var10003));
+                                                   entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                                                    entityiterator.setDeltaMovement(new Vec3(0.0D, 1.0D, 0.0D));
                                                 }
                                              }
@@ -817,7 +817,7 @@ public class BasariosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(100 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -879,7 +879,7 @@ public class BasariosAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(42 + var10003));
+                              entityiterator.hurt(var10001, (float)((42 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator.getX() > 0.0D) {
                                  entityiterator.setDeltaMovement(new Vec3(-3.0D, 1.0D, 0.0D));
                               } else {

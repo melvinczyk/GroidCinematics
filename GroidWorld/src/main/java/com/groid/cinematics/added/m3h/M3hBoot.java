@@ -90,6 +90,18 @@ public final class M3hBoot {
         e.hurtMarked = true;
     }
 
+    /** GROID: in a move: the originals freeze a monster with Slowness X for each attack, roar and leap (the brutal moves too), or a stun holds it. */
+    public static boolean busy(net.minecraft.world.entity.LivingEntity e) {
+        var slow = e.getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
+        return (slow != null && slow.getAmplifier() >= 10) || e.hasEffect(M3hMobEffects.STUN.get());
+    }
+
+    /** GROID: the box the game culls by: the body's, grown by what the moves throw the model through (leaps up, lunges along). */
+    public static net.minecraft.world.phys.AABB cullBox(net.minecraft.world.entity.Entity e) {
+        double w = e.getBbWidth() + 6, h = e.getBbHeight() * 2 + 10;
+        return e.getBoundingBox().inflate(w, h, w);
+    }
+
     /** What {@code /groid m3h summon} can name. */
     private static final Map<String, RegistryObject<? extends EntityType<?>>> SUMMONABLE = new LinkedHashMap<>();
 

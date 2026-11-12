@@ -35,6 +35,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 public class UragaanROARProcedure {
    @SubscribeEvent
    public static void onEntitySetsAttackTarget(LivingChangeTargetEvent event) {
+      if (M3hBoot.busy(event.getEntity())) return;   // GROID: one move at a time
       execute(event, event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getOriginalTarget(), event.getEntity());
    }
 
@@ -62,7 +63,7 @@ public class UragaanROARProcedure {
                if (sourceentity instanceof LivingEntity) {
                   LivingEntity _entity = (LivingEntity)sourceentity;
                   if (!_entity.level().isClientSide()) {
-                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(110 / M3hBoot.SPEED), 10, false, false));
                   }
                }
 
@@ -235,7 +236,7 @@ public class UragaanROARProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(110 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -405,7 +406,7 @@ public class UragaanROARProcedure {
                         if (sourceentity instanceof LivingEntity) {
                            LivingEntity _entity = (LivingEntity)sourceentity;
                            if (!_entity.level().isClientSide()) {
-                              _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 140, 10, false, false));
+                              _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(140 / M3hBoot.SPEED), 10, false, false));
                            }
                         }
 
@@ -492,7 +493,7 @@ public class UragaanROARProcedure {
                         var10002 = 0;
                      }
 
-                     entityiterator.hurt(var10001, (float)(var10002 + 8));
+                     entityiterator.hurt(var10001, (float)((var10002 + 8) * M3hBoot.power(sourceentity)));
                   }
                }
             }

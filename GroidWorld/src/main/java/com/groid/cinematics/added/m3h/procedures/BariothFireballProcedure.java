@@ -60,7 +60,7 @@ public class BariothFireballProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(50 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -80,7 +80,7 @@ public class BariothFireballProcedure {
                            public Projectile getArrow(Level level, Entity shooter, float damage, int knockback) {
                               AbstractArrow entityToSpawn = new WindBallEntity((EntityType)M3hEntities.WIND_BALL.get(), level);
                               entityToSpawn.setOwner(shooter);
-                              entityToSpawn.setBaseDamage((double)damage);
+                              entityToSpawn.setBaseDamage((double)damage * M3hBoot.power(sourceentity));
                               entityToSpawn.setKnockback(knockback);
                               entityToSpawn.setSilent(true);
                               entityToSpawn.setCritArrow(true);

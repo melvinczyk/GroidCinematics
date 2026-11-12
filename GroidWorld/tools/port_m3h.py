@@ -285,6 +285,8 @@ def post(s):
 # GROID tuning (owner's call, 2026-11-08): the originals' boxes and shadows did not fit their models, and every attack held the monster still at Slowness X
 # for its whole 3-7 s animation. Shadows follow M3hEntities' fitted boxes; movement, animations, the attacks' queued blows and their slowness run at
 # M3hBoot.SPEED, so each blow still lands on its frame of the animation.
+BUMP = "\n\n   /** GROID: the body bump stays the original's 0 (the attack-damage attribute is the blows' multiplier now, M3hBoot.power), and lands not at all in a move. */\n   public boolean doHurtTarget(Entity target) {\n      if (M3hBoot.busy(this)) return false;   // GROID: one move at a time\n      boolean hit = target.hurt(this.damageSources().mobAttack(this), 0.0F);\n      if (hit) this.setLastHurtMob(target);\n      return hit;\n   }\n\n   public static void init() {"
+CULL = '\n\n   /** GROID: drawn while any of its moves can be on screen (M3hBoot.cullBox). */\n   public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {\n      return M3hBoot.cullBox(this);\n   }\n\n   public static void init() {'
 SPEED = 2.0   # M3hBoot.SPEED: the clocks are written in at port time
 AGGRO = 1.6   # GROID (owner's call, 2026-11-09, "bigger and more aggressive"): the waits between attacks shrink by this on top of SPEED
 SHADOW = {'Arzuros': 1.75, 'Barioth': 2.5, 'Basarios': 3.0, 'Bulldrome': 1.25, 'Bullfango': 0.75, 'Nargacuga': 2.5, 'Plesioth': 4.0, 'Popo': 1.5,
@@ -304,6 +306,18 @@ def tune(s):
                    lambda m: '%s.getPersistentData().putDouble("%s", Math.max(1.0D, Math.min(%s.getPersistentData().getDouble("%s"), %sD)))' % (m.group(1), m.group(2), m.group(1), m.group(2), m.group(3)), s)
     # (the wild assault, their ultimate, keeps the original's place in the cycle: only SPEED. With AGGRO too it came every 4 s, and each one disarms the attacks)
     s = re.sub(r'putDouble\("(\w+Timer)", ([\d.]+)D\)', lambda m: 'putDouble("%s", %d.0D)' % (m.group(1), max(1, round(float(m.group(2)) / SPEED / (1 if m.group(1).endswith('WATimer') else AGGRO)))), s)
+    # each attack's Slowness X freeze lasts its animation: at SPEED the animation is shorter, so the freeze is too (left at the original's length it held them
+    # still twice as long as the move, standing doing nothing)
+    s = re.sub(r'MobEffects\.MOVEMENT_SLOWDOWN, (\d+), 10,', r'MobEffects.MOVEMENT_SLOWDOWN, Math.round(\1 / M3hBoot.SPEED), 10,', s)
+    # every blow scales with the monster's attack-damage attribute (M3hBoot.power): the originals wrote their damage into each attack and left the attribute
+    # at 0, so a pack's damage scaling (or /attribute) moved only the body bump. The attribute's base is 1 now and the bump stays 0, as it was.
+    s = re.sub(r'entityiterator\.hurt\(var10001, \(float\)\(([^()]+)\)\);', r'entityiterator.hurt(var10001, (float)((\1) * M3hBoot.power(sourceentity)));', s)
+    if 'WAHitboxOnInitialEntitySpawnProcedure' in s:     # the wild assault's hitbox: the nearest monster is its owner
+        s = re.sub(r'(entityiterator\.hurt\(new DamageSource\(.*?\)\)\)\)), ([\d.]+F)\);', r'\1, \2 * M3hBoot.powerNear(world, x, y, z));', s)
+    s = s.replace('entityToSpawn.setBaseDamage((double)damage);', 'entityToSpawn.setBaseDamage((double)damage * M3hBoot.power(sourceentity));')
+    if re.search(r'public class \w+Entity extends Monster implements GeoEntity', s) and 'add(Attributes.ATTACK_DAMAGE, 0.0D)' in s:
+        s = s.replace('add(Attributes.ATTACK_DAMAGE, 0.0D)', "add(Attributes.ATTACK_DAMAGE, 1.0D)   /* GROID: the blows' multiplier (M3hBoot.power) */")
+        s = s.replace('\n   public static void init() {', BUMP, 1)
     # bigger (M3hBoot.SCALE): the models drawn larger, every blow's reach round its target with them (M3hEntities scales the boxes)
     s = re.sub(r'(\n\s*)float scale = 1\.0F;', r'\1float scale = M3hBoot.SCALE;   // GROID: bigger', s)
     if 'Procedure' in s:
@@ -322,6 +336,15 @@ def tune(s):
                r'\1\n      M3hRootMotion.cancel(this, animatable, animatable.animationprocedure);   // GROID: the entity walks the root track (M3hRootMotion)', s)
     if 'M3hRootMotion.' in s and 'import ' + NEWPKG + '.M3hRootMotion;' not in s:
         s = s.replace('\nimport ', '\nimport ' + NEWPKG + '.M3hRootMotion;\nimport ', 1)
+    # the walk and run: their stride is SCALE longer now, so the cycle runs at SPEED / SCALE (at SPEED the feet skated: the ground went by slower than the steps)
+    s = re.sub(r'("movement", \d+, this::movementPredicate\))\.setAnimationSpeed\(M3hBoot\.SPEED\)', r'\1.setAnimationSpeed(M3hBoot.SPEED / M3hBoot.SCALE)', s)
+    m2 = re.search(r'public class (\w+)Entity extends (?:Monster|Animal) implements GeoEntity', s)
+    if m2 and m2.group(1) in SHADOW:
+        # culling: the moves throw the drawn model far outside the box (a wild assault's leap), and the game stopped drawing it when the box left the screen
+        s = s.replace('\n   public static void init() {', CULL, 1)
+    # one move at a time: a change of target does not start a roar, leap or wild assault in the middle of a move (the director runs them when it is free)
+    s = s.replace('   public static void onEntitySetsAttackTarget(LivingChangeTargetEvent event) {\n      execute(',
+                  '   public static void onEntitySetsAttackTarget(LivingChangeTargetEvent event) {\n      if (M3hBoot.busy(event.getEntity())) return;   // GROID: one move at a time\n      execute(')
     # Plesioth: a water monster in the original (water-only paths, 5% speed on land), so on dry ground it never closed in and, never aggressive, its clocks
     # reset each tick: it only roared. Amphibious here: it paths on land and in water and walks at full speed (the far lands are mostly dry)
     if 'public class PlesiothEntity' in s:

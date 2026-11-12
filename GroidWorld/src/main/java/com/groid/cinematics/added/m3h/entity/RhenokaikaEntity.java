@@ -269,6 +269,21 @@ public class RhenokaikaEntity extends Monster implements GeoEntity {
    protected void pushEntities() {
    }
 
+
+   /** GROID: the body bump stays the original's 0 (the attack-damage attribute is the blows' multiplier now, M3hBoot.power), and lands not at all in a move. */
+   public boolean doHurtTarget(Entity target) {
+      if (M3hBoot.busy(this)) return false;   // GROID: one move at a time
+      boolean hit = target.hurt(this.damageSources().mobAttack(this), 0.0F);
+      if (hit) this.setLastHurtMob(target);
+      return hit;
+   }
+
+
+   /** GROID: drawn while any of its moves can be on screen (M3hBoot.cullBox). */
+   public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
+      return M3hBoot.cullBox(this);
+   }
+
    public static void init() {
    }
 
@@ -277,7 +292,7 @@ public class RhenokaikaEntity extends Monster implements GeoEntity {
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3D * M3hBoot.SPEED);
       builder = builder.add(Attributes.MAX_HEALTH, 380.0D);
       builder = builder.add(Attributes.ARMOR, 28.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 0.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 1.0D)   /* GROID: the blows' multiplier (M3hBoot.power) */;
       builder = builder.add(Attributes.FOLLOW_RANGE, 64.0D)   /* GROID: was 40.0 */;
       return builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
    }
@@ -332,7 +347,7 @@ public class RhenokaikaEntity extends Monster implements GeoEntity {
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 0, this::movementPredicate).setAnimationSpeed(M3hBoot.SPEED)});
+      data.add(new AnimationController[]{new AnimationController(this, "movement", 0, this::movementPredicate).setAnimationSpeed(M3hBoot.SPEED / M3hBoot.SCALE)});
       data.add(new AnimationController[]{new AnimationController(this, "procedure", 0, this::procedurePredicate).setAnimationSpeed(M3hBoot.SPEED)});
    }
 

@@ -257,7 +257,7 @@ public class TornadoEntity extends Monster implements GeoEntity {
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate).setAnimationSpeed(M3hBoot.SPEED)});
+      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate).setAnimationSpeed(M3hBoot.SPEED / M3hBoot.SCALE)});
       data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate).setAnimationSpeed(M3hBoot.SPEED)});
    }
 

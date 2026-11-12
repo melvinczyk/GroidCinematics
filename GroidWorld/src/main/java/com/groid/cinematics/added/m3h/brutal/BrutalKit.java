@@ -101,6 +101,7 @@ public final class BrutalKit {
         e.setYRot(yaw);
         e.yBodyRot = yaw;
         e.yHeadRot = yaw;
+        com.groid.cinematics.added.m3h.M3hDirector.relock(e);
     }
 
     public static double ground(ServerLevel l, double x, double z) {

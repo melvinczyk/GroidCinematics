@@ -91,7 +91,7 @@ public class BariothAttacksProcedure {
                         if (sourceentity instanceof LivingEntity) {
                            LivingEntity _entity = (LivingEntity)sourceentity;
                            if (!_entity.level().isClientSide()) {
-                              _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 10, false, false));
+                              _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(110 / M3hBoot.SPEED), 10, false, false));
                            }
                         }
 
@@ -135,7 +135,7 @@ public class BariothAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(34 + var10003));
+                                    entityiterator.hurt(var10001, (float)((34 + var10003) * M3hBoot.power(sourceentity)));
                                     entityiterator.setDeltaMovement(new Vec3(0.0D, 0.5D, 0.0D));
                                  }
                               }
@@ -180,7 +180,7 @@ public class BariothAttacksProcedure {
                                              var10003 = 0;
                                           }
 
-                                          entityiterator.hurt(var10001, (float)(37 + var10003));
+                                          entityiterator.hurt(var10001, (float)((37 + var10003) * M3hBoot.power(sourceentity)));
                                           if (entityiterator.getX() > 0.0D) {
                                              entityiterator.setDeltaMovement(new Vec3(-1.5D, 1.0D, 0.0D));
                                           } else {
@@ -214,7 +214,7 @@ public class BariothAttacksProcedure {
                         if (sourceentity instanceof LivingEntity) {
                            LivingEntity _entity = (LivingEntity)sourceentity;
                            if (!_entity.level().isClientSide()) {
-                              _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
+                              _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(80 / M3hBoot.SPEED), 10, false, false));
                            }
                         }
 
@@ -258,7 +258,7 @@ public class BariothAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(30 + var10003));
+                                    entityiterator.hurt(var10001, (float)((30 + var10003) * M3hBoot.power(sourceentity)));
                                  }
                               }
 
@@ -302,7 +302,7 @@ public class BariothAttacksProcedure {
                                              var10003 = 0;
                                           }
 
-                                          entityiterator.hurt(var10001, (float)(32 + var10003));
+                                          entityiterator.hurt(var10001, (float)((32 + var10003) * M3hBoot.power(sourceentity)));
                                           if (entityiterator instanceof LivingEntity) {
                                              LivingEntity _entity = (LivingEntity)entityiterator;
                                              if (!_entity.level().isClientSide()) {
@@ -352,7 +352,7 @@ public class BariothAttacksProcedure {
                                                    var10003 = 0;
                                                 }
 
-                                                entityiterator.hurt(var10001, (float)(40 + var10003));
+                                                entityiterator.hurt(var10001, (float)((40 + var10003) * M3hBoot.power(sourceentity)));
                                                 if (entityiterator instanceof LivingEntity) {
                                                    LivingEntity _entity = (LivingEntity)entityiterator;
                                                    if (!_entity.level().isClientSide()) {
@@ -378,7 +378,7 @@ public class BariothAttacksProcedure {
                         if (sourceentity instanceof LivingEntity) {
                            LivingEntity _entity = (LivingEntity)sourceentity;
                            if (!_entity.level().isClientSide()) {
-                              _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 85, 10, false, false));
+                              _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(85 / M3hBoot.SPEED), 10, false, false));
                            }
                         }
 
@@ -431,7 +431,7 @@ public class BariothAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(45 + var10003));
+                                    entityiterator.hurt(var10001, (float)((45 + var10003) * M3hBoot.power(sourceentity)));
                                     if (entityiterator.getX() > 0.0D) {
                                        entityiterator.setDeltaMovement(new Vec3(-1.5D, 1.5D, 0.0D));
                                     } else {
@@ -571,7 +571,7 @@ public class BariothAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(39 + var10003));
+                                    entityiterator.hurt(var10001, (float)((39 + var10003) * M3hBoot.power(sourceentity)));
                                     if (entityiterator.getX() > 0.0D) {
                                        entityiterator.setDeltaMovement(new Vec3(-1.5D, 1.5D, 0.0D));
                                     } else {
@@ -650,7 +650,7 @@ public class BariothAttacksProcedure {
                                  Projectile _entityToSpawn = ((new Object() {
                                     public Projectile getArrow(Level level, float damage, int knockback) {
                                        AbstractArrow entityToSpawn = new WindBallEntity((EntityType)M3hEntities.WIND_BALL.get(), level);
-                                       entityToSpawn.setBaseDamage((double)damage);
+                                       entityToSpawn.setBaseDamage((double)damage * M3hBoot.power(sourceentity));
                                        entityToSpawn.setKnockback(knockback);
                                        entityToSpawn.setSilent(true);
                                        entityToSpawn.setCritArrow(true);
@@ -700,7 +700,7 @@ public class BariothAttacksProcedure {
                                  if (sourceentity instanceof LivingEntity) {
                                     LivingEntity _entity = (LivingEntity)sourceentity;
                                     if (!_entity.level().isClientSide()) {
-                                       _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 10, false, false));
+                                       _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(50 / M3hBoot.SPEED), 10, false, false));
                                     }
                                  }
 
@@ -753,7 +753,7 @@ public class BariothAttacksProcedure {
                                           var10003 = 0;
                                        }
 
-                                       entityiterator.hurt(var10001, (float)(50 + var10003));
+                                       entityiterator.hurt(var10001, (float)((50 + var10003) * M3hBoot.power(sourceentity)));
                                        if (entityiterator.getX() > 0.0D) {
                                           entityiterator.setDeltaMovement(new Vec3(-2.0D, 1.5D, 0.0D));
                                        } else {

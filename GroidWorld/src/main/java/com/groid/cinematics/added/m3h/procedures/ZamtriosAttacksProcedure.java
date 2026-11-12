@@ -70,7 +70,7 @@ public class ZamtriosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(70 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -105,7 +105,7 @@ public class ZamtriosAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(32 + var10003));
+                              entityiterator.hurt(var10001, (float)((32 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator instanceof LivingEntity) {
                                  LivingEntity _entity = (LivingEntity)entityiterator;
                                  if (!_entity.level().isClientSide()) {
@@ -131,7 +131,7 @@ public class ZamtriosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(70 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -193,7 +193,7 @@ public class ZamtriosAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(25 + var10003));
+                              entityiterator.hurt(var10001, (float)((25 + var10003) * M3hBoot.power(sourceentity)));
                            }
                         }
 
@@ -247,7 +247,7 @@ public class ZamtriosAttacksProcedure {
                                           var10003 = 0;
                                        }
 
-                                       entityiterator.hurt(var10001, (float)(32 + var10003));
+                                       entityiterator.hurt(var10001, (float)((32 + var10003) * M3hBoot.power(sourceentity)));
                                        if (entity.getX() > 0.0D) {
                                           entity.setDeltaMovement(new Vec3(-2.0D, 1.0D, 0.0D));
                                        } else {
@@ -280,7 +280,7 @@ public class ZamtriosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(70 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -324,7 +324,7 @@ public class ZamtriosAttacksProcedure {
                                  var10003 = 0;
                               }
 
-                              entityiterator.hurt(var10001, (float)(38 + var10003));
+                              entityiterator.hurt(var10001, (float)((38 + var10003) * M3hBoot.power(sourceentity)));
                               if (entityiterator instanceof LivingEntity) {
                                  LivingEntity _entity = (LivingEntity)entityiterator;
                                  if (!_entity.level().isClientSide()) {
@@ -362,7 +362,7 @@ public class ZamtriosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 85, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(85 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -405,7 +405,7 @@ public class ZamtriosAttacksProcedure {
                                     var10003 = 0;
                                  }
 
-                                 entityiterator.hurt(var10001, (float)(30 + var10003));
+                                 entityiterator.hurt(var10001, (float)((30 + var10003) * M3hBoot.power(sourceentity)));
                                  entityiterator.setDeltaMovement(new Vec3(0.0D, 1.2D, 0.0D));
                               }
                            }
@@ -433,7 +433,7 @@ public class ZamtriosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(20 / M3hBoot.SPEED), 10, false, false));
                      }
                   }
 
@@ -521,7 +521,7 @@ public class ZamtriosAttacksProcedure {
                               if (sourceentity instanceof LivingEntity) {
                                  LivingEntity _entity = (LivingEntity)sourceentity;
                                  if (!_entity.level().isClientSide()) {
-                                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 45, 10, false, false));
+                                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.round(45 / M3hBoot.SPEED), 10, false, false));
                                  }
                               }
 
@@ -547,7 +547,7 @@ public class ZamtriosAttacksProcedure {
                                        var10003 = 0;
                                     }
 
-                                    entityiterator.hurt(var10001, (float)(30 + var10003));
+                                    entityiterator.hurt(var10001, (float)((30 + var10003) * M3hBoot.power(sourceentity)));
                                     entityiterator.setDeltaMovement(new Vec3(0.0D, 0.5D, 0.0D));
                                  }
                               }
@@ -637,7 +637,7 @@ public class ZamtriosAttacksProcedure {
                                              var10003 = 0;
                                           }
 
-                                          entityiterator.hurt(var10001, (float)(45 + var10003));
+                                          entityiterator.hurt(var10001, (float)((45 + var10003) * M3hBoot.power(sourceentity)));
                                           entityiterator.setDeltaMovement(new Vec3(0.0D, 2.5D, 0.0D));
                                        }
                                     }
