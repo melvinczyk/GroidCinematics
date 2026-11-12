@@ -526,7 +526,45 @@ def queen_lens():
     write('queen_lens', geo('queen_lens', 256, 128, bones), t, {'spin': clip(2.0, spin, loop=True), 'collapse': clip(0.45, collapse, hold=True)})
 
 
-QUEEN = [queen_echo, queen_hourglass_shards, queen_rings, queen_lens]
+def queen_chronosphere():
+    """`queen_chronosphere`: the face of her slowed hour, laid on the ground under a time field, 6 blocks across at size 1: twelve hour stones (the
+    quarters taller and lit), a ring of minute pips, a hub and two lit hands. `rise` brings it up; `tick` (loop): the long hand jerks round a
+    twelfth at a time, overshooting and settling, now and then slipping back one (time held), the short hand creeping the other way."""
+    t = Pack(256, 128)
+    stone = lambda f, x, y, w, h: shade((58, 46, 78), FACE_LIGHT[f] * (0.82 if x in (0, w - 1) or y in (0, h - 1) else 1))
+    lit = lambda f, x, y, w, h: (236, 204, 132, 255) if f == 'up' and 0 < x < w - 1 else shade((58, 46, 78), FACE_LIGHT[f])
+    litg = lambda f, x, y, w, h: (236, 204, 132, 255) if f == 'up' and 0 < x < w - 1 else None
+    hand = lambda f, x, y, w, h: (246, 224, 160, 255)
+    bones = [bone('root', [])]
+    hours = []
+    for i in range(12):
+        a = 2 * math.pi * i / 12
+        cx, cz = math.sin(a) * 43, math.cos(a) * 43
+        q = i % 3 == 0
+        hours.append(t.put([cx - 4, 0, cz - 3], [8, 5 if q else 2, 6], lit if q else stone, glow=litg if q else None, rot=[0, math.degrees(a), 0], pivot=[cx, 0, cz]))
+    bones.append(bone('hours', hours, 'root'))
+    pips = []
+    for i in range(24):
+        a = 2 * math.pi * (i + 0.5) / 24
+        cx, cz = math.sin(a) * 34, math.cos(a) * 34
+        pips.append(t.put([cx - 1, 0, cz - 1.5], [2, 1, 3], lit, glow=litg, rot=[0, math.degrees(a), 0], pivot=[cx, 0, cz]))
+    bones.append(bone('pips', pips, 'root'))
+    bones.append(bone('hub', [t.put([-4, 0, -4], [8, 4, 8], stone), t.put([-2, 4, -2], [4, 2, 4], lit, glow=litg)], 'root'))
+    bones.append(bone('long', [t.put([-1, 3, 0], [2, 1, 38], hand, glow=hand), t.put([-2, 3, 30], [4, 1, 4], hand, glow=hand)], 'root'))
+    bones.append(bone('short', [t.put([-1.5, 2, 0], [3, 1, 24], hand, glow=hand)], 'root'))
+    steps, ang, tt = [], 0, 0.0
+    for i in range(12):
+        nxt = ang - (30 if i != 7 else -30)          # the eighth beat slips back
+        steps += [(tt, [0, ang, 0]), (tt + 0.12, [0, nxt - 5 * (1 if nxt < ang else -1), 0]), (tt + 0.22, [0, nxt, 0])]
+        ang, tt = nxt, tt + 0.5
+    steps.append((6.0, [0, ang, 0]))
+    tick = {'long': {'rotation': linear(steps)}, 'short': {'rotation': linear([(0, [0, 40, 0]), (6.0, [0, 100, 0])])},
+            'pips': {'rotation': linear([(0, [0, 0, 0]), (6.0, [0, 30, 0])])}}
+    rise = {'root': {'scale': smooth([(0, [0.15, 1, 0.15]), (0.4, [1.05, 1, 1.05]), (0.6, [1, 1, 1])]), 'position': smooth([(0, [0, -6, 0]), (0.45, [0, 1, 0]), (0.6, [0, 0, 0])])}}
+    write('queen_chronosphere', geo('queen_chronosphere', 256, 128, bones), t, {'rise': clip(0.6, rise, hold=True), 'tick': clip(6.0, tick, loop=True)})
+
+
+QUEEN = [queen_echo, queen_hourglass_shards, queen_rings, queen_lens, queen_chronosphere]
 
 KRAKEN = [kraken_tentacle, kraken_rupture, kraken_arc, kraken_ink, kraken_ink_glob, kraken_maelstrom]
 

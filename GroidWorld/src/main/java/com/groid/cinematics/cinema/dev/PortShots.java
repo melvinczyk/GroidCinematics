@@ -416,6 +416,38 @@ final class PortShots {
      * boss's own picking held off), third person behind the player, six frames each with the server's rig points shown as end rods; then a free
      * fight of 40 s, a frame every two seconds, the brain's picks in the log ({@code [antbrain]}). {@code -Dant.only=reel,undertow} narrows the moves.
      */
+    /** {@code -Pantcam}: a husk stands in for the player and the camera watches from the side (the props and the limbs can be seen whole). */
+    private static final boolean ANT_CAM = Boolean.getBoolean("ant.cam");
+
+    /** Puts the stand-in husk at x, y, z (a new one if it is gone) and turns every Antarchy boss on it. */
+    private static void antStandIn(net.minecraft.server.level.ServerPlayer p, double x, double y, double z) {
+        p.getServer().submit(() -> {
+            var lvl = p.serverLevel();
+            var husks = lvl.getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, p.getBoundingBox().inflate(300));
+            net.minecraft.world.entity.monster.Husk d = husks.isEmpty() ? null : husks.get(0);
+            if (d == null || !d.isAlive()) {
+                d = net.minecraft.world.entity.EntityType.HUSK.create(lvl);
+                if (d == null) return;
+                d.setNoAi(true);
+                d.setPersistenceRequired();
+                var hp = d.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+                if (hp != null) hp.setBaseValue(1000);
+                d.setHealth(1000);
+                d.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, -1, 3, false, false));
+                d.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, -1, 0, false, false));
+                d.moveTo(x, y, z, 0, 0);
+                lvl.addFreshEntity(d);
+            } else {
+                d.setHealth(1000);
+                d.teleportTo(x, y, z);
+                d.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            }
+            var stand = d;
+            lvl.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(300), m -> m instanceof com.groid.cinematics.added.antarchy.brain.BrainBoss)
+                    .forEach(m -> m.setTarget(stand));
+        }).join();
+    }
+
     private static void antBoss(String boss) {
         String type = "groidcinematics:antarchy_" + boss;
         AutoShot.step((mc, p) -> {
@@ -440,8 +472,16 @@ final class PortShots {
         for (String move : moves) {
             boolean swim = move.equals("maelstrom"), hut = move.equals("uproot");
             AutoShot.step((mc, p) -> {
+                if (ANT_CAM) {
+                    AutoShot.cmd(p, "gamemode spectator");
+                    AutoShot.cmd(p, System.getProperty("ant.campos", "tp @s -46 -44 16 -90 16"));
+                    AutoShot.cmd(p, "execute as @e[type=" + type + "] run tp @s 0.5 ~ 34 180 0");
+                    boolean behind = move.startsWith("tail_flail"), near = move.equals("pin") || move.equals("pincer");       // the King's flank and foot moves want their prey there
+                    antStandIn(p, behind ? (move.endsWith("_l") ? 8.5 : -7.5) : 0.5, hut ? -60 : swim ? -61.5 : -60, hut ? -16 : swim ? 18 : behind ? 58 : near ? 12 : 4.5);
+                } else {
                 AutoShot.cmd(p, hut ? "tp @s 0.5 -60 -16 0 10" : swim ? "tp @s 0.5 -61.5 18 0 10" : "tp @s 0.5 -60 4.5 0 10");
                 AutoShot.cmd(p, "execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=" + type + ",limit=1,sort=nearest] feet");
+                }
                 AutoShot.cmd(p, "groid antarchy move " + move);
                 log("move " + boss + " " + move);
                 return true;
@@ -459,7 +499,7 @@ final class PortShots {
             int n = i;
             AutoShot.wait(40);
             AutoShot.step((mc, p) -> {
-                AutoShot.cmd(p, "execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=" + type + ",limit=1,sort=nearest] feet");
+                if (!ANT_CAM) AutoShot.cmd(p, "execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=" + type + ",limit=1,sort=nearest] feet");
                 AutoShot.grab(mc, "ant_" + boss + "_free_" + n + ".png");
                 hp(p, type, "f" + n);
                 return true;

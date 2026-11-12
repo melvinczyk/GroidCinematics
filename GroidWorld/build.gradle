@@ -48,6 +48,8 @@ minecraft {
                 if (project.hasProperty('roomset')) property 'groidcine.roomset', project.property('roomset').toString()     // -Pautoshot=roomtool: which set
                 if (project.hasProperty('roomname')) property 'groidcine.roomname', project.property('roomname').toString()  // -Pautoshot=roomtool: which room it edits
                 if (project.hasProperty('delvetheme')) property 'groidcine.delvetheme', project.property('delvetheme').toString()  // and of which set
+                if (project.hasProperty('antcam')) property 'ant.cam', 'true'                                                               // -Pautoshot=ant*: a husk takes the moves, filmed from the side
+                if (project.hasProperty('antcampos')) property 'ant.campos', project.property('antcampos').toString()
                 if (project.hasProperty('antonly')) property 'ant.only', project.property('antonly').toString()                            // -Pautoshot=antkraken|antking|antqueen: which moves (none: only the free fight)
                 if (project.hasProperty('kotmonly')) property 'kotm.only', project.property('kotmonly').toString()                          // -Pautoshot=kotmfx: which beasts
                 if (project.hasProperty('kotmcam')) property 'kotm.cam', 'true'                                                              // -Pautoshot=kotmall: filmed from above, a husk the target

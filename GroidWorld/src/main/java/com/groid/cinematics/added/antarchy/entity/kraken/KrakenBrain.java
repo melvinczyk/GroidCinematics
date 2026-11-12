@@ -222,8 +222,8 @@ final class KrakenBrain {
             case MAELSTROM -> {
                 pool = poolSpot(target);
                 if (pool != null && k.level() instanceof ServerLevel level)
-                    AntarchyProp.spawn(level, "kraken_maelstrom", pool, 0, 0, 2.2F, 90, k).play("form>~churn").seeThrough()
-                            .end(p -> AntarchyProp.spawn(level, "kraken_maelstrom", p.position(), 0, 0, 2.2F, 12, k).play("collapse").seeThrough());
+                    AntarchyProp.spawn(level, "kraken_maelstrom", pool, 0, 0, 4.5F, 90, k).play("form>~churn").seeThrough()
+                            .end(p -> AntarchyProp.spawn(level, "kraken_maelstrom", p.position(), 0, 0, 4.5F, 12, k).play("collapse").seeThrough());
                 k.playSound(SoundEvents.CONDUIT_ACTIVATE, 3F, 0.5F);
             }
             case INK -> k.playSound(SoundEvents.SQUID_SQUIRT, 3F, 0.4F);
@@ -517,8 +517,8 @@ final class KrakenBrain {
             Vec3 d = t.position().subtract(p.at);
             if (d.horizontalDistanceSqr() > 0.01) yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
         }
-        AntarchyProp rupture = AntarchyProp.spawn(level, "kraken_rupture", p.at, yaw, 0, 1.0F, 150, k).play("burst");
-        AntarchyProp tent = AntarchyProp.spawn(level, "kraken_tentacle", p.at.subtract(0, 0.4, 0), yaw, 0, 0.6F, 150, k).play("erupt>hold");
+        AntarchyProp rupture = AntarchyProp.spawn(level, "kraken_rupture", p.at, yaw, 0, 1.6F, 150, k).play("burst");
+        AntarchyProp tent = AntarchyProp.spawn(level, "kraken_tentacle", p.at.subtract(0, 0.4, 0), yaw, 0, 1.0F, 150, k).play("erupt>hold");
         rods.add(new Rod(tent, rupture, p.at, k.tickCount + 130));
         level.playSound(null, p.at.x, p.at.y, p.at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 1.2F, 0.5F);
         level.playSound(null, p.at.x, p.at.y, p.at.z, SoundEvents.ELDER_GUARDIAN_FLOP, SoundSource.HOSTILE, 2F, 0.5F);
@@ -642,7 +642,7 @@ final class KrakenBrain {
                 for (int j = i + 1; j < live.size() && n < 6; j++) {
                     Vec3 a = live.get(i).foot, b = live.get(j).foot;
                     if (a.distanceTo(b) > 16) continue;
-                    for (double h : new double[] {0.9, 3.2}) {
+                    for (double h : new double[] {0.9, 3.4, 6.2}) {
                         Vec3 from = a.add(0, h, 0), to = b.add(0, h, 0);
                         AntarchyProp arc = AntarchyProp.spawn(level, "kraken_arc", from, 0, 0, charge ? 0.35F : 1.3F, charge ? 24 : 24, k).play("~crackle");
                         arc.spanTo(to);
@@ -731,7 +731,7 @@ final class KrakenBrain {
         int flight = 16;
         double g = 0.06;
         Vec3 v = new Vec3((aim.x - mouth.x) / flight, (aim.y - mouth.y) / flight + 0.5 * g * flight, (aim.z - mouth.z) / flight);
-        AntarchyProp glob = AntarchyProp.spawn(level, "kraken_ink_glob", mouth, 0, 0, 2.2F, 60, k).play("~wobble");
+        AntarchyProp glob = AntarchyProp.spawn(level, "kraken_ink_glob", mouth, 0, 0, 3.6F, 60, k).play("~wobble");
         glob.setDeltaMovement(v);
         glob.tick(p -> {
             Vec3 m = p.getDeltaMovement().add(0, -g, 0);
@@ -750,7 +750,7 @@ final class KrakenBrain {
 
     private void burstInk(ServerLevel level, Vec3 at) {
         Vec3 c = ground(level, at.x, at.z, at.y);
-        AntarchyProp.spawn(level, "kraken_ink", c, k.getRandom().nextFloat() * 360, 0, 1.15F, 150, k).play("spread>~churn").fade(30);
+        AntarchyProp.spawn(level, "kraken_ink", c, k.getRandom().nextFloat() * 360, 0, 3.6F, 150, k).play("spread>~churn").fade(30);
         level.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y + 1, c.z, 120, 3, 1.2, 3, 0.05);
         level.playSound(null, c.x, c.y, c.z, SoundEvents.SLIME_SQUISH, SoundSource.HOSTILE, 3F, 0.5F);
         cloud = c;
