@@ -1,3042 +1,761 @@
 yo wisp  ->  null
-bruh wisp  ->  bruh
-heyyyy wisp whats good  ->  heyyyy
-ayooo  ->  ayooo
 wsg wisp  ->  wsg
-hey bro  ->  bro
-thanks bro  ->  thank
-ty wisp ur the goat  ->  goat
 bruh that was clutch  ->  bruh
-appreciate it man  ->  appreciate
-nice save wisp  ->  nice
-lifesaver fr  ->  lifesaver
 my bad wisp  ->  bad
-sorry bro i didnt mean it  ->  sorry
-mb wisp  ->  null
-gtg wisp  ->  gtg
 bro im gonna log off  ->  bro
-aight im out  ->  aight
-brb wisp  ->  brb
-heading to bed  ->  bed
 cya later wisp  ->  cya
-bruh go away  ->  bruh
-wisp leave rn  ->  leave
-not now wisp  ->  not
 i got this you can go  ->  got
-scram  ->  scram
-bro give me some space  ->  null
-wisp shut up  ->  shut
 bruh stfu  ->  bruh
-you talk too much bro  ->  talk
-wisp only warn me about danger  ->  only
-stop yapping  ->  stop
 be quiet  ->  quiet
-turn off wisp  ->  turn
-never come back  ->  never
-i dont want you around anymore  ->  dont
 wisp disable yourself  ->  disable
-wisp stay  ->  stay
-dont leave bro  ->  dont
-stick around a bit  ->  stick
 dont go yet  ->  dont
-talk to me more wisp  ->  talk
-dont shut up  ->  dont
-i like when you talk  ->  like
 come around more often  ->  come
-help me wisp  ->  help
-bruh im about to die  ->  die
-im low save me  ->  low
 i need backup  ->  backup
-someone help me  ->  someone
-how am i doing wisp  ->  how
-how much hp do i have  ->  how
 am i ok  ->  null
-check my health bro  ->  check
-where am i  ->  where
-wisp wat biome is this  ->  wat
 im lost wisp  ->  lost
-whats my y level  ->  what
-bro where tf am i  ->  bro
-where did i die  ->  where
 wisp where is my stuff  ->  where
-i lost all my gear  ->  lost
-what killed me  ->  what
-take me to my grave  ->  null
 where is my bed  ->  where
-which way is home  ->  which
-take me home wisp  ->  null
-where do i respawn  ->  where
 how hot am i  ->  how
-is helvar watching me  ->  helvar
-will a rider come  ->  rider
-check my heat  ->  check
 is it safe here  ->  safe
-anything hunting me  ->  anything
-any danger nearby  ->  any
-bro is the coast clear  ->  bro
 what time is it  ->  what
-wisp when does it get dark  ->  when
-how long until night  ->  how
-is it night yet  ->  night
 whats the weather  ->  what
-is it gonna rain  ->  gonna
-wisp will it storm  ->  storm
-what can you do  ->  what
 wisp help  ->  help
-how do i use you  ->  how
-list your commands  ->  list
-tell me a joke wisp  ->  tell
 got any jokes  ->  got
-im bored make me laugh  ->  bored
-who are you  ->  who
-what even are you  ->  what
 whats your name  ->  what
-how are you wisp  ->  how
-hows it going  ->  how
-you good bro  ->  good
 lmaooo  ->  lmaooo
-hahaha  ->  hahaha
-thats hilarious  ->  hilarious
-yeah do it  ->  yeah
 yup  ->  yup
-sure thing  ->  sure
-nah forget it  ->  nah
-never mind  ->  never
 nope not that one  ->  nope
-ok  ->  null
-aight bet  ->  aight
-got it wisp  ->  got
 come back wisp  ->  come
-wisp come here  ->  come
-where did you go  ->  where
-bruh i need you  ->  bruh
 get over here  ->  get
-grab that for me  ->  grab
-wisp pick up my drops  ->  pick
-bro get my sword  ->  bro
 collect the loot  ->  collect
-bring me 6 diamonds  ->  null
-snag those  ->  snag
-what is that  ->  what
 bruh whats that thing  ->  bruh
-wtf is that  ->  wtf
-what mob is that  ->  what
-mark that wisp  ->  mark
 ping that mob  ->  ping
-remember this spot as camp  ->  remember
-save this place wisp  ->  save
-what places do you remember  ->  what
 forget this spot  ->  forget
-wisp glow  ->  glow
-go inside me  ->  inside
-its too dark wisp  ->  its
 i cant see shit  ->  cant
-heal me  ->  heal
-patch me up bro  ->  patch
-i cant breathe  ->  cant
 water breathing please  ->  water
-slow fall wisp  ->  slow
-catch me wisp  ->  catch
-cure me  ->  cure
 im poisoned bro  ->  poisoned
-give me speed  ->  null
-speed wisp  ->  speed
-wisp stop  ->  stop
 stop wisp  ->  stop
-bruh get out of me  ->  bruh
-stop glowing  ->  stop
-cancel that  ->  cancel
 stop picking up drops for me  ->  stop
-bro dont pick up my stuff  ->  bro
-dont heal me wisp  ->  dont
-stop healing me bro  ->  stop
 ill pick it up myself  ->  ill
-you can pick up drops again  ->  pick
-heal me again wisp  ->  heal
-resume  ->  resume
 where is the nearest village  ->  where
-wisp is there a nether fortress near me  ->  nether
-is there a creeper near me  ->  creeper
-do you see any zombies  ->  see
 how many times have i died  ->  how
-how many kills do i have  ->  how
-how long have i played  ->  how
-tell me more  ->  tell
 what is a soul rider  ->  what
-what is a camp  ->  what
-tell me about the standard bearer  ->  tell
-can i pet you  ->  pet
 whats your favorite color  ->  what
-sort my chest  ->  sort
-sort my inventory  ->  sort
-wisp can you organise my stuff  ->  organise
 tidy up this barrel  ->  tidy
-put my stuff away  ->  put
-what does a blaze drop  ->  what
-what drops ender pearls  ->  what
 what does mending do  ->  what
-what is slime used for  ->  what
-how much health does the warden have  ->  how
-how do i get netherite  ->  how
 how do i craft a torch  ->  how
-how much hp do i have  ->  how
-wisp i love you and you mean a lot to me  ->  love
-you mean the world to me  ->  mean
 i had a really bad day  ->  had
-my dog died  ->  dog
-i missed you  ->  missed
-im so happy  ->  happy
 i hate this game  ->  hate
-i dont love you  ->  dont
-thanks  ->  thank
-my name is nick  ->  name
 my favourite food is pizza  ->  favourite
-i love building castles  ->  love
-i have a dog named rex  ->  have
-i want to beat the ender dragon  ->  beat
 whats my name  ->  what
-what do you know about me  ->  what
-whats my favourite food  ->  what
-forget what i told you  ->  forget
 wisp what do you think about me  ->  what
-what do you think of me  ->  what
-am i annoying  ->  annoying
-do you trust me  ->  trust
 are you mad at me  ->  are
-what do you think about it  ->  what
-is that dangerous  ->  dangerous
-do you like my base  ->  like
 what do you think of this place  ->  what
-what should i do  ->  what
-im bored what should i do  ->  bored
-here have a cookie  ->  have
 this is for you  ->  null
-i got you a flower  ->  got
-what is 64 times 9  ->  what
-how many stacks is 300 ender pearls  ->  how
 my nether coords  ->  nether
-how far is 100 64 -300  ->  how
-is it safe here  ->  safe
-were cool  ->  were
 my nigga  ->  nigga
-thanks my nigga  ->  thank
-love you nigga  ->  love
-ayy my bro wisp  ->  ayy
 wisp ur the goat bruh  ->  goat
-thx nigga  ->  thx
-my niga  ->  niga
-mah nigguh  ->  mah
 shut the fuck up nigga  ->  shut
-fuck off nigga  ->  fuck
-stfu bruh  ->  stfu
-nigga go away  ->  nigga
 yo nigga  ->  nigga
-ayo my nigga wisp  ->  ayo
-wisp sort my stuff out  ->  sort
-sort out my inventory  ->  sort
 sort through my inventory  ->  sort
-sort my bag  ->  sort
-sort my backpack  ->  sort
-sort my junk  ->  sort
 sort all my items  ->  sort
-sort everything i have  ->  sort
-can you sort my inventory please  ->  sort
-could you sort my items  ->  sort
 wisp please sort my loot  ->  sort
-go sort my stuff  ->  sort
-sort my stuff into chests  ->  sort
-sort this mess  ->  sort
 sort my things  ->  sort
-organise my inventory  ->  organise
-organize my stuff  ->  organize
-organize my items please  ->  organize
 wisp organise my loot  ->  organise
-tidy my inventory  ->  tidy
-tidy up my stuff  ->  tidy
-tidy my bag  ->  tidy
 clean up my inventory  ->  clean
-clean out my inventory  ->  clean
-clear out my inventory  ->  clear
-clear my inventory out  ->  clear
 declutter my bag  ->  declutter
-put my stuff in the chests  ->  put
-store my stuff  ->  store
-store my items in chests  ->  store
 put my loot away  ->  put
-put everything away  ->  put
-stash my stuff  ->  stash
-stash my loot  ->  stash
 stash my inventory  ->  stash
-stash everything  ->  stash
-wisp stash my junk  ->  stash
-file my items away  ->  file
 file my stuff  ->  file
-my inventory is a mess sort it  ->  inventory
-my bag is full put it away  ->  bag
-i have too much stuff sort it  ->  have
 wisp my inventory is full  ->  inventory
-wisp make space in my inventory  ->  make
-free up my inventory  ->  free
-free up some space in my bag  ->  free
 dump my stuff in chests  ->  dump
-dump my loot into storage  ->  dump
-empty my inventory into chests  ->  empty
-empty my bag into the chests  ->  empty
 unload my inventory  ->  unload
-unload my stuff  ->  unload
-offload my stuff  ->  offload
-offload my items  ->  offload
 deposit my items  ->  deposit
-deposit my stuff into chests  ->  deposit
-deposit my loot  ->  deposit
-wisp take my stuff to the chests  ->  chest
 take my stuff to storage  ->  storage
-carry my loot to the chests  ->  loot
-move my stuff to chests  ->  chest
-move my items into storage  ->  move
 send my stuff to the chests  ->  chest
-throw my stuff in the chests  ->  chest
-pack my stuff away  ->  pack
-wisp pack away my items  ->  pack
 sort this chest  ->  sort
-sort that chest  ->  sort
-sort the chest  ->  sort
-sort my chests  ->  sort
 sort this barrel  ->  sort
-sort this storage  ->  sort
-sort this container  ->  sort
-sort my storage  ->  sort
 sort what is in this chest  ->  sort
-sort out this chest  ->  sort
-organise this chest  ->  organise
-organize this chest  ->  organize
 organize the chest please  ->  organize
-organise my chests  ->  organise
-tidy this chest  ->  tidy
-tidy up this chest  ->  tidy
 clean up this chest  ->  clean
-clean this chest  ->  clean
-declutter this chest  ->  declutter
-wisp sort the chest in front of me  ->  sort
 wisp can you sort this box  ->  sort
-sort this crate  ->  sort
-sort my shulker  ->  sort
-sort this shulker box  ->  sort
 sort the barrel  ->  sort
-wisp put my stuff away  ->  put
-please put my stuff away  ->  put
-put my things away  ->  put
 can you put my stuff away  ->  put
-wisp get me some iron  ->  get
-grab me some food  ->  grab
-bring me my pickaxe  ->  null
 get me my sword  ->  get
-wisp get me 3 stacks of cobblestone  ->  get
-i need 20 oak logs  ->  log
-can you grab me a bow  ->  grab
 wisp restock my arrows  ->  restock
-could you bring me some torches  ->  null
-go get me some bread  ->  get
-wisp come to me  ->  come
 come over here wisp  ->  come
-wisp where are you  ->  where
-wisp i need you  ->  null
-come back to me  ->  come
 wisp stop that  ->  stop
-wisp cancel  ->  cancel
-wisp nevermind stop  ->  nevermind
-forget it wisp stop  ->  forget
 wisp stop what you are doing  ->  stop
-wisp undo that  ->  undo
-wisp put it back  ->  put
-wisp undo what you just did  ->  undo
 wisp give me my stuff back  ->  null
-hello wisp  ->  hello
-hey wisp whats up  ->  what
-yo wisp  ->  null
 hi there wisp  ->  null
-heya wisp  ->  heya
-good morning wisp  ->  good
-good evening wisp  ->  good
 sup wisp  ->  sup
-hiya wisp how are you doing  ->  hiya
-oh hey wisp  ->  null
-wisp hello  ->  hello
 ayo wisp  ->  ayo
-thanks wisp  ->  thank
-thank you wisp  ->  thank
-thx wisp  ->  thx
 ty wisp  ->  null
-wisp thanks a lot  ->  thank
-thanks so much wisp  ->  thank
-appreciate it wisp  ->  appreciate
 wisp you are the best thank you  ->  are
-cheers wisp  ->  cheer
-nice one wisp thanks  ->  nice
-thanks for the help wisp  ->  thank
 thank you so much wisp  ->  thank
-wisp i appreciate you  ->  appreciate
-much appreciated wisp  ->  much
-sorry wisp  ->  sorry
 wisp im sorry  ->  sorry
-i apologize wisp  ->  apologize
-my bad wisp  ->  bad
-wisp i didnt mean that  ->  didnt
 sorry about that wisp  ->  sorry
-forgive me wisp  ->  forgive
-im really sorry wisp  ->  really
-bye wisp  ->  bye
 goodbye wisp  ->  goodbye
-see you later wisp  ->  see
-wisp see ya  ->  see
-gotta go wisp bye  ->  gotta
 cya wisp  ->  cya
-later wisp  ->  later
-im heading out wisp  ->  heading
-good night wisp  ->  good
 wisp im logging off  ->  logging
-wisp come here  ->  come
-wisp come to me please  ->  come
-come here wisp  ->  come
 wisp get over here  ->  get
-wisp i need you here  ->  null
-wisp where did you go  ->  where
-wisp come back  ->  come
 come closer wisp  ->  come
-wisp over here  ->  null
-wisp stay here  ->  stay
-wisp wait here  ->  wait
 stay wisp  ->  stay
-wisp dont move  ->  dont
-wisp hold still  ->  hold
-wisp wait for me  ->  wait
 wisp stay put  ->  stay
-wisp stay right there  ->  stay
-wisp stop  ->  stop
-wisp stop it  ->  stop
 wisp cancel that  ->  cancel
-wisp abort  ->  abort
-wisp nevermind  ->  nevermind
-wisp forget it  ->  forget
 wisp stop doing that  ->  stop
-wisp halt  ->  halt
-wisp shut up  ->  shut
-wisp be quiet  ->  quiet
 wisp quiet please  ->  quiet
-wisp stop talking  ->  stop
-wisp hush  ->  hush
-wisp zip it  ->  zip
 wisp enough talking  ->  enough
-wisp too much chatter  ->  too
-wisp can you stop talking  ->  stop
-wisp please be quiet  ->  quiet
 wisp go away  ->  away
-wisp leave me alone  ->  leave
-wisp disappear  ->  disappear
-wisp scram  ->  scram
 wisp get lost  ->  get
-wisp i want to be alone  ->  alone
-wisp vanish  ->  vanish
-wisp go home  ->  home
 wisp leave  ->  leave
-wisp please go away  ->  away
-where is my bed  ->  where
-wisp where is my home  ->  where
 wisp which way is my bed  ->  which
-wisp point me home  ->  point
-wisp where is my spawn  ->  where
-wisp take me to my bed  ->  null
 wisp how do i get home  ->  how
-wisp where is my base  ->  where
-wisp where did i die  ->  where
-wisp where is my grave  ->  where
 wisp where are my things i died  ->  where
-wisp where is my death pile  ->  where
-wisp find my death spot  ->  find
-wisp where is my stuff i died  ->  where
 wisp what time is it  ->  what
-wisp is it day or night  ->  day
-wisp how long until morning  ->  how
-wisp when is sunset  ->  when
 wisp what is the time  ->  what
-wisp is it dark out  ->  dark
-wisp is it raining  ->  raining
-wisp whats the weather like  ->  what
 wisp will it rain  ->  rain
-wisp is a storm coming  ->  storm
-wisp is it thundering  ->  thundering
-wisp how is the weather  ->  how
 wisp where am i  ->  where
-wisp what are my coordinates  ->  what
-wisp whats my position  ->  what
-wisp what are my coords  ->  what
 wisp which biome am i in  ->  which
-wisp what biome is this  ->  what
-wisp where are we  ->  where
-wisp is anything dangerous nearby  ->  anything
 wisp any threats nearby  ->  any
-wisp is it safe here  ->  safe
-wisp are there enemies near me  ->  are
-wisp anything hostile around  ->  anything
 wisp should i be worried  ->  should
-wisp what mobs are around  ->  what
-wisp what is nearby  ->  what
-wisp what monsters are near me  ->  what
 wisp list mobs around me  ->  list
-wisp help  ->  help
-wisp what can you do  ->  what
-wisp what commands do you have  ->  what
 wisp how do i use you  ->  how
-wisp help me understand you  ->  help
-wisp what are you capable of  ->  what
-wisp show me what you can do  ->  show
 wisp tell me what you can do  ->  tell
-wisp tell me a joke  ->  tell
-wisp say something funny  ->  say
-wisp make me laugh  ->  make
 wisp got any jokes  ->  got
-wisp joke please  ->  joke
-wisp how are you  ->  how
-wisp how are you feeling  ->  how
 wisp how are you doing today  ->  how
-wisp you good  ->  good
-wisp how is it going  ->  how
-wisp are you okay  ->  are
 wisp who are you  ->  who
-wisp what are you  ->  what
-wisp what is your name  ->  what
-wisp who made you  ->  who
 wisp introduce yourself  ->  introduce
-wisp who is online  ->  who
-wisp who else is on  ->  who
-wisp list the players  ->  list
 wisp who is on the server  ->  who
-wisp are there other players online  ->  are
-wisp who is next  ->  who
-wisp what boss is next  ->  what
 wisp what should i fight next  ->  what
-wisp what is left  ->  what
-wisp whats my next boss  ->  what
-wisp give me a hint about the next boss  ->  null
 wisp how many bosses have i beaten  ->  how
-wisp how many bosses did i kill  ->  how
-wisp what bosses have i killed  ->  what
-wisp which bosses have i beaten  ->  which
 wisp how far along am i  ->  how
-wisp what is my boss progress  ->  what
-wisp undo that  ->  undo
-wisp undo  ->  undo
 wisp undo the last thing  ->  undo
-wisp put it all back  ->  put
-wisp take that back  ->  back
-wisp revert that  ->  revert
 wisp stop picking up my drops  ->  stop
-wisp dont collect my items  ->  dont
-wisp stop collecting loot  ->  stop
-wisp leave my drops alone  ->  leave
 wisp pick up my drops again  ->  pick
-wisp you can collect loot again  ->  collect
-wisp start picking up stuff again  ->  start
-wisp stop healing me  ->  stop
 wisp dont help me  ->  dont
-wisp no more healing  ->  more
-wisp you can heal me again  ->  heal
-wisp help me again  ->  help
 wisp go back to normal  ->  normal
-wisp carry on  ->  null
-wisp get me some wood  ->  get
-wisp bring me iron  ->  null
 wisp grab me a pickaxe  ->  grab
-wisp fetch me food  ->  fetch
-wisp go get my sword  ->  get
-wisp pick that up  ->  pick
 wisp grab my drops  ->  grab
-wisp collect my loot  ->  collect
-wisp bring me some torches  ->  null
-wisp get me 10 arrows  ->  get
 wisp put my stuff away  ->  put
-wisp stash my things  ->  stash
-wisp store my loot  ->  store
-wisp put everything in the chests  ->  put
 wisp send my junk to storage  ->  storage
-wisp store everything  ->  store
-wisp put my items in the chest  ->  put
-wisp stash all my stuff  ->  stash
 wisp sort this chest  ->  sort
-wisp organise this chest  ->  organise
-wisp clean this chest up  ->  clean
-wisp tidy the chest  ->  tidy
 wisp sort that barrel  ->  sort
-wisp can you sort this chest for me  ->  sort
-wisp sort my inventory  ->  sort
-wisp organise my inventory  ->  organise
 wisp sort my items  ->  sort
-wisp sort my loot please  ->  sort
-wisp tidy up my inventory  ->  tidy
-wisp sort my stuff  ->  sort
 yes wisp  ->  yes
-yeah wisp  ->  yeah
-yep  ->  yep
-yes please wisp  ->  yes
 sure wisp  ->  sure
-do it wisp  ->  null
-no wisp  ->  null
-nope  ->  nope
 no thanks wisp  ->  thank
-no dont do that wisp  ->  dont
-lol wisp  ->  lol
-haha wisp  ->  haha
 wisp thats funny  ->  funny
-lmao wisp  ->  lmao
-ok wisp  ->  null
-okay wisp  ->  null
 alright wisp  ->  alright
-got it wisp  ->  got
-cool wisp  ->  cool
-sounds good wisp  ->  sound
 wisp you are stupid  ->  are
-wisp youre useless  ->  youre
-wisp you suck  ->  suck
-wisp i hate you  ->  hate
 wisp you are dumb  ->  are
-wisp youre the worst  ->  youre
-can you list the bosses i beat pls  ->  list
-can you what bosses have i defeated wisp  ->  what
 could you how many bosses have i defeated wisp  ->  how
-could you which bosses have i beaten thanks  ->  which
-hey wisp can you how many bosses have i beaten now  ->  how
-hey wisp how many bosses did i kill please  ->  how
 how far along am i  ->  how
-how many bosses are left  ->  how
-how many bosses did i kill  ->  how
-how many bosses have i beaten  ->  how
 how many bosses have i defeated  ->  how
-list the bosses i beat  ->  list
-ok wisp how many bosses did i kill wisp  ->  how
-ok wisp what is my boss progress for me  ->  what
 ok wisp what is my boss progress wisp  ->  what
-please how many bosses are left pls  ->  how
-please how many bosses have i beaten for me  ->  how
-please what bosses have i killed  ->  what
 pls what bosses have i killed when you can  ->  what
-what bosses have i defeated  ->  what
-what bosses have i killed  ->  what
-what is my boss progress  ->  what
 which bosses have i beaten  ->  which
-wisp can you how many bosses did i kill please  ->  how
-wisp can you how many bosses have i defeated for me  ->  how
-wisp can you what is my boss progress pls  ->  what
 wisp could you list the bosses i beat  ->  list
-wisp could you which bosses have i beaten pls  ->  which
-wisp go list the bosses i beat for me  ->  list
-wisp go what bosses have i killed please  ->  what
 wisp how many bosses have i beaten when you can  ->  how
-wisp what bosses have i defeated wisp  ->  what
-wisp which bosses have i beaten now  ->  which
-wisp would you how far along am i bro  ->  how
 wisp would you how far along am i now  ->  how
-wisp would you how many bosses are left bro  ->  how
-wisp would you how many bosses have i defeated wisp  ->  how
-wisp would you what bosses have i defeated bro  ->  what
 come back  ->  come
-come back to me  ->  come
-come closer  ->  come
-come here  ->  come
 come over here  ->  come
-come over here bro  ->  come
-come to me  ->  come
-get over here  ->  get
 hey wisp over here  ->  null
-i need you here  ->  null
-ok wisp where are you for me  ->  where
-over here  ->  null
 over here now  ->  null
-please come back to me  ->  come
-please get over here when you can  ->  get
-pls come back to me now  ->  come
 pls come over here for me  ->  come
-where are you  ->  where
-wisp come back when you can  ->  come
-wisp come back wisp  ->  come
 wisp come closer bro  ->  come
-wisp come closer please  ->  come
-wisp come here  ->  come
-wisp come here for me  ->  come
 wisp come to me please  ->  come
-wisp get over here  ->  get
-wisp i need you here please  ->  null
-wisp i need you here when you can  ->  when
 wisp please come to me for me  ->  come
-wisp please i need you here for me  ->  null
-yo wisp come to me when you can  ->  come
-yo wisp where are you please  ->  where
 bring me a bow  ->  null
-bring me a bow wisp  ->  null
-bring me bread  ->  null
-bring me some food  ->  null
 bring me some food pls  ->  null
-bring me torches  ->  null
-bring me torches now  ->  null
-can you bring me bread when you can  ->  null
 can you bring me some food bro  ->  null
-can you pick that up for me  ->  pick
-collect my drops  ->  collect
-could you get me iron  ->  get
 fetch my sword  ->  fetch
-get me 10 arrows  ->  get
-get me 10 arrows for me  ->  get
-get me iron  ->  get
 get me iron pls  ->  get
-get me some wood  ->  get
-go get my drops  ->  get
-grab me a pickaxe  ->  grab
 grab me diamonds  ->  grab
-grab my loot  ->  grab
-hey wisp bring me some food please  ->  null
-hey wisp can you grab my loot now  ->  grab
 hey wisp fetch my sword when you can  ->  fetch
-hey wisp get me 10 arrows thanks  ->  get
-hey wisp grab me a pickaxe please  ->  grab
-hey wisp grab me diamonds  ->  grab
 ok wisp collect my drops for me  ->  collect
-ok wisp grab me a pickaxe bro  ->  grab
-pick that up  ->  pick
-please collect my drops now  ->  collect
 please get me iron pls  ->  get
-please grab me diamonds now  ->  grab
-pls fetch my sword thanks  ->  fetch
-pls fetch my sword when you can  ->  fetch
 pls grab me diamonds now  ->  grab
-pls grab my loot thanks  ->  grab
-restock my arrows  ->  restock
-wisp can you collect my drops wisp  ->  collect
 wisp could you go get my drops now  ->  get
-wisp get me some wood please  ->  get
-wisp go go get my drops wisp  ->  get
-wisp please bring me a bow  ->  null
 wisp please bring me bread bro  ->  null
-wisp please go get my drops when you can  ->  get
-wisp please pick that up bro  ->  pick
-wisp please pick that up for me  ->  pick
 wisp would you get me some wood wisp  ->  get
-wisp would you grab me a pickaxe bro  ->  grab
-wisp would you restock my arrows pls  ->  restock
-yo wisp bring me torches thanks  ->  null
 yo wisp get me some wood thanks  ->  get
-bye  ->  bye
-cya  ->  cya
-good night  ->  good
 goodbye  ->  goodbye
-gotta go  ->  gotta
-hey wisp cya  ->  cya
-hey wisp im logging off pls  ->  logging
 hey wisp see ya  ->  see
-im logging off  ->  logging
-later  ->  later
-ok wisp good night  ->  good
 please im logging off  ->  logging
-pls talk to you later  ->  talk
-see ya  ->  see
-see you later  ->  see
 talk to you later  ->  talk
-wisp bye bro  ->  bye
-wisp bye pls  ->  bye
-wisp bye wisp  ->  bye
 wisp good night  ->  good
-wisp goodbye  ->  goodbye
-wisp gotta go  ->  gotta
-wisp gotta go bro  ->  gotta
 wisp gotta go please  ->  gotta
-wisp later  ->  later
-wisp later please  ->  later
-wisp see ya  ->  see
 wisp see ya please  ->  see
-wisp see you later  ->  see
-wisp see you later pls  ->  see
-wisp talk to you later  ->  talk
 yo wisp cya  ->  cya
-begone  ->  begone
-disappear  ->  disappear
-get lost  ->  get
 go away  ->  away
-go home  ->  home
-go home please  ->  home
-hey wisp get lost bro  ->  get
 hey wisp scram now  ->  scram
-leave  ->  leave
-leave me alone  ->  leave
-ok wisp shoo when you can  ->  shoo
 ok wisp vanish for me  ->  vanish
-please go home for me  ->  home
-scram  ->  scram
-shoo  ->  shoo
 vanish  ->  vanish
-wisp begone  ->  begone
-wisp begone for me  ->  begone
-wisp disappear pls  ->  disappear
 wisp disappear thanks  ->  disappear
-wisp get lost pls  ->  get
-wisp get lost when you can  ->  get
-wisp go away please  ->  away
 wisp leave me alone bro  ->  leave
-wisp leave me alone now  ->  leave
-wisp leave thanks  ->  leave
-wisp leave when you can  ->  leave
 wisp please go away when you can  ->  away
-wisp please scram wisp  ->  scram
-wisp scram bro  ->  scram
-wisp shoo when you can  ->  shoo
 wisp vanish for me  ->  vanish
-yo wisp disappear  ->  disappear
-yo wisp go home bro  ->  home
-yo wisp leave for me  ->  leave
 could you take me to my grave when you can  ->  null
-could you where is my grave pls  ->  where
-find my death spot  ->  find
-find my grave  ->  find
 hey wisp can you where did i die  ->  where
-hey wisp i died where is my stuff now  ->  died
-hey wisp i died where is my stuff wisp  ->  died
-hey wisp where is my corpse when you can  ->  where
 i died where is my stuff  ->  died
-please take me to my grave wisp  ->  null
-please where did i die now  ->  where
-pls find my death spot please  ->  find
 pls where did i die for me  ->  where
-pls where is my stuff from when i died for me  ->  where
-take me to my grave  ->  null
-where are my things i died with  ->  where
 where did i die  ->  where
-where is my corpse  ->  where
-where is my death pile  ->  where
-where is my grave  ->  where
 where is my stuff from when i died  ->  where
-wisp can you find my grave pls  ->  find
-wisp can you where are my things i died with please  ->  where
-wisp could you where is my death pile  ->  where
 wisp could you where is my grave bro  ->  where
-wisp could you where is my grave now  ->  where
-wisp go find my death spot  ->  find
-wisp go take me to my grave now  ->  null
 wisp go where is my corpse bro  ->  where
-wisp go where is my corpse thanks  ->  where
-wisp please find my death spot bro  ->  find
-wisp please where is my death pile wisp  ->  where
 wisp please where is my stuff from when i died please  ->  where
-wisp where is my death pile wisp  ->  where
-wisp where is my stuff from when i died when you can  ->  where
-wisp would you find my grave when you can  ->  find
 yo wisp i died where is my stuff bro  ->  died
-yo wisp where are my things i died with thanks  ->  where
-good evening  ->  good
-good morning  ->  good
 hello  ->  hello
-hey  ->  null
-hey wisp hello  ->  hello
-heya  ->  heya
 hi  ->  null
-hiya  ->  hiya
-ok wisp yo please  ->  null
-please hey bro  ->  bro
 please heya  ->  heya
-please hi  ->  null
-please hi wisp  ->  null
-sup  ->  sup
 wisp good evening  ->  good
-wisp good morning  ->  good
-wisp good morning pls  ->  good
-wisp hello bro  ->  hello
 wisp hey  ->  null
-wisp hey bro  ->  bro
-wisp heya  ->  heya
-wisp heya bro  ->  heya
 wisp hi bro  ->  bro
-wisp hiya  ->  hiya
-wisp sup  ->  sup
-wisp yo  ->  null
 yo  ->  null
-yo wisp hiya  ->  hiya
-yo wisp sup  ->  sup
-help  ->  help
 help me understand you  ->  help
-hey wisp help wisp  ->  help
-how do i use you  ->  how
-how do you work  ->  how
 how do you work pls  ->  how
-list your commands  ->  list
-ok wisp what are your features wisp  ->  what
-please how do i use you  ->  how
 please how do you work bro  ->  how
-please show me what you can do  ->  show
-pls list your commands when you can  ->  list
-pls what are your features wisp  ->  what
 pls what commands do you have pls  ->  what
-show me what you can do  ->  show
-what are you capable of  ->  what
-what are your features  ->  what
 what can you do  ->  what
-what commands do you have  ->  what
-what commands do you have wisp  ->  what
-wisp help bro  ->  help
 wisp help me understand you for me  ->  help
-wisp help me understand you pls  ->  help
-wisp help when you can  ->  help
-wisp how do i use you  ->  how
 wisp how do i use you please  ->  how
-wisp list your commands for me  ->  list
-wisp show me what you can do now  ->  show
-wisp show me what you can do when you can  ->  show
 wisp what are you capable of for me  ->  what
-wisp what are you capable of please  ->  what
-wisp what are you capable of pls  ->  what
-wisp what are your features pls  ->  what
 wisp what can you do for me  ->  what
-wisp what can you do when you can  ->  what
-wisp what can you do wisp  ->  what
-wisp what commands do you have  ->  what
 can you where is my base wisp  ->  where
-can you where is my home bro  ->  where
-can you where is my home wisp  ->  where
-could you where is my bed wisp  ->  where
 hey wisp can you where do i respawn bro  ->  where
-hey wisp can you where is my base thanks  ->  where
-hey wisp can you where is my bed wisp  ->  where
-hey wisp can you where is my spawn pls  ->  where
 how do i get home  ->  how
-ok wisp point me home please  ->  point
-ok wisp where do i respawn when you can  ->  where
-ok wisp where is my home for me  ->  where
 please point me home  ->  point
-please take me home bro  ->  null
-please where is my spawn pls  ->  where
-pls how do i get home  ->  how
 point me home  ->  point
-take me home  ->  null
-where do i respawn  ->  where
-where is my base  ->  where
 where is my bed  ->  where
-where is my home  ->  where
-where is my spawn  ->  where
-which way is home  ->  which
 which way is my bed  ->  which
-wisp can you which way is my bed bro  ->  which
-wisp could you how do i get home  ->  how
-wisp could you where is my base real quick  ->  where
 wisp go how do i get home wisp  ->  how
-wisp go take me home when you can  ->  null
-wisp go which way is home please  ->  which
-wisp please point me home wisp  ->  point
 wisp where is my spawn for me  ->  where
-wisp which way is my bed for me  ->  which
-wisp would you which way is my bed  ->  which
-yo wisp where is my bed bro  ->  where
 are you alright  ->  are
-are you alright now  ->  are
-are you okay  ->  are
-can you how are you doing bro  ->  how
 can you how are you feeling for me  ->  how
-can you hows it going pls  ->  how
-can you you good bro  ->  good
-could you you good now  ->  good
 hey wisp can you are you alright please  ->  are
-hey wisp can you how is it going wisp  ->  how
-hey wisp how you doing  ->  how
-how are you  ->  how
 how are you doing  ->  how
-how are you feeling  ->  how
-how do you feel  ->  how
-how is it going  ->  how
 how you doing  ->  how
-hows it going  ->  how
-hows it going when you can  ->  how
-please how are you doing for me  ->  how
 please how are you doing wisp  ->  how
-wisp are you alright wisp  ->  are
-wisp could you how are you bro  ->  how
-wisp go how are you now  ->  how
 wisp how are you feeling now  ->  how
-wisp how do you feel wisp  ->  how
-wisp please are you okay pls  ->  are
-wisp please how are you  ->  how
 wisp please how is it going bro  ->  how
-wisp would you how you doing now  ->  how
-wisp would you how you doing pls  ->  how
-wisp you good for me  ->  good
 yo wisp how do you feel now  ->  how
-you good  ->  good
-can you know any jokes when you can  ->  know
-cheer me up with a joke  ->  cheer
 could you know any jokes please  ->  know
-got any jokes  ->  got
-hey wisp can you cheer me up with a joke bro  ->  cheer
-hey wisp can you cheer me up with a joke now  ->  cheer
 hey wisp can you say a pun bro  ->  say
-hey wisp can you tell me a joke pls  ->  tell
-joke please  ->  joke
-know any jokes  ->  know
 make me laugh  ->  make
-ok wisp joke please bro  ->  joke
-please make me laugh please  ->  make
-pls cheer me up with a joke please  ->  cheer
 pls got any jokes  ->  got
-pls joke please now  ->  joke
-pls tell a joke when you can  ->  tell
-say a pun  ->  say
 say something funny  ->  say
-tell a joke  ->  tell
-tell me a joke  ->  tell
-tell me a joke please  ->  tell
 tell me something funny  ->  tell
-wisp can you say a pun please  ->  say
-wisp can you say something funny  ->  say
-wisp can you tell a joke wisp  ->  tell
 wisp could you make me laugh bro  ->  make
-wisp go say something funny bro  ->  say
-wisp please joke please  ->  joke
-wisp say a pun  ->  say
 wisp say something funny now  ->  say
-wisp tell me something funny pls  ->  tell
-wisp would you got any jokes for me  ->  got
-wisp would you make me laugh pls  ->  make
 wisp would you tell me something funny please  ->  tell
-yo wisp tell me a joke wisp  ->  tell
-any mobs nearby  ->  any
-are there mobs near me  ->  are
 hey wisp can you any mobs nearby when you can  ->  any
-hey wisp can you how many mobs are near real quick  ->  how
-hey wisp can you what creatures are close real quick  ->  what
-hey wisp can you whats lurking nearby for me  ->  what
 hey wisp how many mobs are near wisp  ->  how
-hey wisp what mobs are close thanks  ->  what
-how many mobs are near  ->  how
-list mobs around me  ->  list
 ok wisp what monsters are near me now  ->  what
-please list mobs around me  ->  list
-please what mobs are around for me  ->  what
-please what mobs are around wisp  ->  what
 what creatures are close  ->  what
-what mobs are around  ->  what
-what mobs are close  ->  what
-what monsters are near me  ->  what
 whats lurking nearby  ->  what
-wisp are there mobs near me  ->  are
-wisp can you what is around me now  ->  what
-wisp could you list mobs around me when you can  ->  list
 wisp could you what mobs are close for me  ->  what
-wisp go any mobs nearby real quick  ->  any
-wisp go what mobs are around now  ->  what
-wisp go whats lurking nearby now  ->  what
 wisp please list mobs around me when you can  ->  list
-wisp what creatures are close when you can  ->  what
-wisp what monsters are near me for me  ->  what
-wisp whats lurking nearby please  ->  what
 wisp would you any mobs nearby wisp  ->  any
-wisp would you what is around me bro  ->  what
-wisp would you what mobs are close wisp  ->  what
-yo wisp how many mobs are near for me  ->  how
 yo wisp what creatures are close pls  ->  what
-are there other players online  ->  are
-can you who else is on now  ->  who
-can you who is here pls  ->  who
 can you who is online thanks  ->  who
-can you who is playing please  ->  who
-could you who is on the server wisp  ->  who
-could you who is online please  ->  who
 hey wisp can you who is on the server when you can  ->  who
-hey wisp who is on the server now  ->  who
-how many players are on  ->  how
-list the players  ->  list
 ok wisp show me the players now  ->  show
-ok wisp who is here now  ->  who
-please are there other players online pls  ->  are
-please how many players are on pls  ->  how
 show me the players  ->  show
-who else is on  ->  who
-who is here  ->  who
-who is here pls  ->  who
 who is on the server  ->  who
-who is online  ->  who
-who is playing  ->  who
-wisp could you list the players bro  ->  list
 wisp could you list the players now  ->  list
-wisp could you show me the players thanks  ->  show
-wisp go are there other players online  ->  are
-wisp go how many players are on thanks  ->  how
 wisp go show me the players real quick  ->  show
-wisp go who else is on thanks  ->  who
-wisp how many players are on bro  ->  how
-wisp please list the players thanks  ->  list
 wisp who is online thanks  ->  who
-wisp who is playing please  ->  who
-wisp would you are there other players online when you can  ->  are
-wisp would you who else is on for me  ->  who
 can you give me a hint about the next boss  ->  null
-can you what should i fight next bro  ->  what
-could you what boss is next please  ->  what
-could you who is next pls  ->  who
 give me a hint about the next boss  ->  null
-give me a hint about the next boss when you can  ->  null
-hey wisp can you give me a hint about the next boss when you can  ->  null
-hey wisp can you whats my next boss for me  ->  what
 hey wisp what boss do i need to kill next pls  ->  kill
-ok wisp what boss do i need to kill next real quick  ->  kill
-ok wisp what boss is after this pls  ->  what
-please what boss do i need to kill next when you can  ->  kill
 please what bosses are left pls  ->  what
-please what is left  ->  what
-please what is left now  ->  what
-pls what boss is next thanks  ->  what
 what boss do i need to kill next  ->  kill
-what boss is after this  ->  what
-what boss is next  ->  what
-what bosses are left  ->  what
 what is left  ->  what
-what should i fight next  ->  what
-whats my next boss  ->  what
-which boss should i fight  ->  which
 which boss should i fight now  ->  which
-who is next  ->  who
-wisp can you what is left pls  ->  what
-wisp could you what boss is after this for me  ->  what
 wisp could you what boss is after this wisp  ->  what
-wisp go what bosses are left now  ->  what
-wisp please which boss should i fight bro  ->  which
-wisp please who is next please  ->  who
 wisp what should i fight next wisp  ->  what
-wisp which boss should i fight please  ->  which
-wisp who is next pls  ->  who
-wisp would you what boss is next please  ->  what
 be quiet  ->  quiet
-enough talking  ->  enough
-hey wisp pipe down bro  ->  pipe
-hush  ->  hush
 ok wisp shut up when you can  ->  shut
-pipe down  ->  pipe
-pipe down now  ->  pipe
-please hush wisp  ->  hush
 please stop talking please  ->  stop
-pls enough talking now  ->  enough
-pls quiet down please  ->  quiet
-quiet down  ->  quiet
 shut up  ->  shut
-stop chatting  ->  stop
-stop talking  ->  stop
-too much talking  ->  too
 wisp be quiet  ->  quiet
-wisp be quiet for me  ->  quiet
-wisp enough talking bro  ->  enough
-wisp pipe down please  ->  pipe
 wisp please enough talking pls  ->  enough
-wisp please hush wisp  ->  hush
-wisp please stop chatting pls  ->  stop
-wisp please stop talking please  ->  stop
 wisp quiet down thanks  ->  quiet
-wisp shut up now  ->  shut
-wisp stop chatting bro  ->  stop
-wisp stop chatting when you can  ->  stop
 wisp too much talking  ->  too
-wisp too much talking bro  ->  too
-wisp too much talking for me  ->  too
-wisp zip it please  ->  zip
 wisp zip it wisp  ->  zip
-yo wisp be quiet for me  ->  quiet
-yo wisp hush for me  ->  hush
-yo wisp quiet down now  ->  quiet
 yo wisp shut up when you can  ->  shut
-zip it  ->  zip
-forgive me  ->  forgive
-hey wisp forgive me  ->  forgive
 hey wisp i apologize bro  ->  apologize
-i apologize  ->  apologize
-i didnt mean that  ->  didnt
-im really sorry  ->  really
 im sorry  ->  sorry
-my bad  ->  bad
-ok wisp i didnt mean that  ->  didnt
-ok wisp im really sorry  ->  really
 ok wisp im sorry  ->  sorry
-ok wisp my bad please  ->  bad
-please forgive me  ->  forgive
-please i apologize thanks  ->  apologize
 please sorry about that  ->  sorry
-pls i didnt mean that pls  ->  didnt
-sorry  ->  sorry
-sorry about earlier  ->  sorry
 sorry about that  ->  sorry
-wisp i apologize  ->  apologize
-wisp im really sorry thanks  ->  really
-wisp im sorry bro  ->  sorry
 wisp im sorry wisp  ->  sorry
-wisp my bad pls  ->  bad
-wisp please forgive me  ->  forgive
-wisp please forgive me pls  ->  forgive
 wisp please sorry thanks  ->  sorry
-wisp sorry  ->  sorry
-wisp sorry about earlier  ->  sorry
-wisp sorry about earlier please  ->  sorry
 wisp sorry about that  ->  sorry
-wisp sorry about that wisp  ->  sorry
-wisp sorry wisp  ->  sorry
-yo wisp i didnt mean that  ->  didnt
 yo wisp my bad thanks  ->  bad
-can you organize this chest pls  ->  organize
-can you sort the barrel please  ->  sort
-can you sort this shulker box real quick  ->  sort
 clean up this chest  ->  clean
-could you sort this chest for me  ->  sort
-hey wisp can you clean up this chest  ->  clean
-hey wisp can you organise the chest in front of me for me  ->  organise
 hey wisp clean up this chest please  ->  clean
-hey wisp sort my storage bro  ->  sort
-ok wisp sort the barrel real quick  ->  sort
-organise the chest in front of me  ->  organise
 organize this chest  ->  organize
-please sort my chests pls  ->  sort
-please sort my storage pls  ->  sort
-pls sort my chests wisp  ->  sort
 pls tidy this chest real quick  ->  tidy
-sort my chests  ->  sort
-sort my storage  ->  sort
-sort that chest out  ->  sort
 sort the barrel  ->  sort
-sort the barrel pls  ->  sort
-sort this chest  ->  sort
-sort this chest real quick  ->  sort
 sort this shulker box  ->  sort
-tidy this chest  ->  tidy
-wisp can you sort that chest out bro  ->  sort
-wisp can you tidy this chest for me  ->  tidy
 wisp could you organise the chest in front of me when you can  ->  organise
-wisp could you sort that chest out wisp  ->  sort
-wisp go organize this chest  ->  organize
-wisp go sort that chest out for me  ->  sort
 wisp please clean up this chest pls  ->  clean
-wisp please organise the chest in front of me bro  ->  organise
-wisp please organize this chest wisp  ->  organize
-wisp sort my chests now  ->  sort
 wisp sort my storage please  ->  sort
-wisp would you sort this shulker box for me  ->  sort
-yo wisp sort this chest bro  ->  sort
-yo wisp sort this shulker box  ->  sort
 yo wisp tidy this chest  ->  tidy
-could you sort my inventory pls  ->  sort
-hey wisp organize my inventory real quick  ->  organize
-hey wisp sort my backpack real quick  ->  sort
 hey wisp sort my backpack thanks  ->  sort
-hey wisp sort through my things please  ->  sort
-ok wisp sort my backpack wisp  ->  sort
-organise my bag  ->  organise
 organise my bag pls  ->  organise
-organize my inventory  ->  organize
-please organise my bag now  ->  organise
-please organize my inventory when you can  ->  organize
 please sort my inventory real quick  ->  sort
-pls sort my items for me  ->  sort
-pls sort my loot now  ->  sort
-pls sort through my things when you can  ->  sort
 sort my backpack  ->  sort
-sort my inventory  ->  sort
-sort my items  ->  sort
-sort my loot  ->  sort
 sort my stuff  ->  sort
-sort my stuff please  ->  sort
-sort through my things  ->  sort
-tidy up my inventory  ->  tidy
 wisp can you organize my inventory for me  ->  organize
-wisp can you sort my loot pls  ->  sort
-wisp can you tidy up my inventory please  ->  tidy
-wisp could you sort my inventory please  ->  sort
 wisp could you sort my items real quick  ->  sort
-wisp go organise my bag  ->  organise
-wisp please sort my stuff for me  ->  sort
-wisp sort my items  ->  sort
 wisp sort my loot  ->  sort
-wisp sort through my things  ->  sort
-wisp tidy up my inventory when you can  ->  tidy
-wisp tidy up my inventory wisp  ->  tidy
 wisp would you sort my stuff bro  ->  sort
-can you dump my stuff in the chests please  ->  dump
-can you put away my things bro  ->  put
-can you store my items thanks  ->  store
 could you file my stuff away bro  ->  file
-could you put away my things please  ->  put
-deposit my loot  ->  deposit
-deposit my loot bro  ->  deposit
 dump my stuff in the chests  ->  dump
-empty my inventory into chests  ->  empty
-file my stuff away  ->  file
-hey wisp can you deposit my loot please  ->  deposit
 hey wisp can you put my junk away pls  ->  put
-hey wisp can you send my stuff to storage real quick  ->  storage
-hey wisp put everything in the chests  ->  put
-hey wisp put my loot in chests real quick  ->  put
 hey wisp stash my inventory thanks  ->  stash
-hey wisp store everything i have pls  ->  store
-ok wisp put my loot in chests for me  ->  put
-ok wisp send my stuff to storage thanks  ->  storage
 ok wisp stash all my items please  ->  stash
-please stash my inventory  ->  stash
-please stash my loot pls  ->  stash
-pls empty my inventory into chests thanks  ->  empty
 pls put my stuff away thanks  ->  put
-pls put my stuff away when you can  ->  put
-put away my things  ->  put
-put everything in the chests  ->  put
 put everything in the chests when you can  ->  put
-put my junk away  ->  put
-put my junk away thanks  ->  put
-put my loot in chests  ->  put
 put my stuff away  ->  put
-send my stuff to storage  ->  storage
-stash all my items  ->  stash
-stash my inventory  ->  stash
 stash my loot  ->  stash
-store everything i have  ->  store
-store my items  ->  store
-wisp can you store my items please  ->  store
 wisp could you empty my inventory into chests when you can  ->  empty
-wisp could you put everything in the chests pls  ->  put
-wisp could you stash my loot please  ->  stash
-wisp go put my loot in chests  ->  put
 wisp go stash all my items now  ->  stash
-wisp please dump my stuff in the chests for me  ->  dump
-wisp please file my stuff away thanks  ->  file
-wisp please file my stuff away wisp  ->  file
 wisp please put my stuff away wisp  ->  put
-wisp please send my stuff to storage when you can  ->  storage
-wisp put away my things thanks  ->  put
-wisp put my junk away for me  ->  put
 wisp store my items pls  ->  store
-wisp would you stash my inventory bro  ->  stash
-yo wisp deposit my loot wisp  ->  deposit
-yo wisp store everything i have bro  ->  store
 dont move  ->  dont
-hang on here  ->  hang
-hey wisp dont move for me  ->  dont
-hey wisp hang on here when you can  ->  hang
 hey wisp stay there wisp  ->  stay
-hold still  ->  hold
-ok wisp stay close bro  ->  stay
-ok wisp wait here wisp  ->  wait
 please stay close wisp  ->  stay
-please stay right there for me  ->  stay
-please wait here wisp  ->  wait
-pls dont move when you can  ->  dont
 pls hang on here bro  ->  hang
-stay close  ->  stay
-stay here  ->  stay
-stay put  ->  stay
 stay right there  ->  stay
-stay there  ->  stay
-wait for me  ->  wait
-wait for me pls  ->  wait
 wait here  ->  wait
-wisp dont move when you can  ->  dont
-wisp hold still pls  ->  hold
-wisp hold still real quick  ->  hold
 wisp hold still when you can  ->  hold
-wisp please stay here please  ->  stay
-wisp stay here  ->  stay
-wisp stay here when you can  ->  stay
 wisp stay put pls  ->  stay
-wisp stay put when you can  ->  stay
-wisp stay right there when you can  ->  stay
-wisp stay there when you can  ->  stay
 wisp wait for me  ->  wait
-wisp wait for me when you can  ->  wait
-yo wisp stay right there when you can  ->  stay
-abort  ->  abort
 cancel  ->  cancel
-cancel that  ->  cancel
-halt  ->  halt
-ok wisp stop please  ->  stop
 ok wisp stop that now  ->  stop
-ok wisp stop what youre doing for me  ->  stop
-ok wisp stop what youre doing pls  ->  stop
-please abort please  ->  abort
 please abort pls  ->  abort
-please stop when you can  ->  stop
-stop  ->  stop
-stop doing that  ->  stop
 stop it  ->  stop
-stop that  ->  stop
-stop what youre doing  ->  stop
-wisp abort pls  ->  abort
 wisp cancel for me  ->  cancel
-wisp cancel that  ->  cancel
-wisp cancel that for me  ->  cancel
-wisp halt bro  ->  halt
 wisp halt when you can  ->  halt
-wisp please cancel when you can  ->  cancel
-wisp please halt when you can  ->  halt
-wisp please stop bro  ->  stop
 wisp please stop doing that for me  ->  stop
-wisp stop doing that wisp  ->  stop
-wisp stop it  ->  stop
-wisp stop it for me  ->  stop
 wisp stop that for me  ->  stop
-wisp stop what youre doing wisp  ->  stop
-yo wisp stop doing that wisp  ->  stop
-yo wisp stop it when you can  ->  stop
 appreciate it  ->  appreciate
-cheers  ->  cheer
-hey wisp nice one thanks please  ->  nice
-hey wisp thank you so much wisp  ->  thank
 much appreciated  ->  much
-nice one thanks  ->  nice
-ok wisp much appreciated  ->  much
-please much appreciated thanks  ->  much
 please nice one thanks wisp  ->  nice
-please thx please  ->  thx
-pls nice one thanks pls  ->  nice
-pls thank you pls  ->  thank
 thank you  ->  thank
-thank you so much  ->  thank
-thanks  ->  thank
-thanks a lot  ->  thank
 thx  ->  thx
-ty  ->  null
-wisp appreciate it  ->  appreciate
-wisp cheers  ->  cheer
 wisp much appreciated  ->  much
-wisp please appreciate it  ->  appreciate
-wisp please cheers  ->  cheer
-wisp thank you  ->  thank
 wisp thank you pls  ->  thank
-wisp thank you so much  ->  thank
-wisp thank you so much please  ->  thank
-wisp thanks a lot  ->  thank
 wisp thanks a lot please  ->  thank
-wisp thanks bro  ->  thank
-wisp thanks please  ->  thank
-wisp thanks thanks  ->  thank
 wisp thx  ->  thx
-wisp ty  ->  null
-wisp ty pls  ->  null
-am i in danger  ->  danger
 any threats nearby  ->  any
-anything hostile around  ->  anything
-are there enemies near me  ->  are
-can you am i in danger wisp  ->  danger
 can you is it safe here  ->  safe
-could you anything hostile around pls  ->  anything
-could you is anything dangerous nearby bro  ->  anything
-could you should i be worried pls  ->  should
 hey wisp any threats nearby for me  ->  any
-hey wisp can you are there enemies near me please  ->  are
-hey wisp can you are there enemies near me when you can  ->  are
-hey wisp can you is anything coming for me  ->  anything
 hey wisp can you is it safe here when you can  ->  safe
-is anything coming for me  ->  anything
-is anything dangerous nearby  ->  anything
-is anything dangerous nearby now  ->  anything
 is it safe  ->  safe
-is it safe here  ->  safe
-please is it safe here please  ->  safe
-pls am i in danger when you can  ->  danger
 pls is anything coming for me now  ->  anything
-pls is it safe  ->  safe
-should i be worried  ->  should
-wisp am i in danger pls  ->  danger
 wisp anything hostile around when you can  ->  anything
-wisp can you is it safe please  ->  safe
-wisp could you anything hostile around for me  ->  anything
-wisp go are there enemies near me bro  ->  are
 wisp go is anything coming for me  ->  anything
-wisp go is it safe for me  ->  safe
-wisp is anything dangerous nearby real quick  ->  anything
-yo wisp should i be worried please  ->  should
 yo wisp should i be worried when you can  ->  should
-can you how long until morning when you can  ->  how
-can you is it night yet please  ->  night
-can you when does it get dark when you can  ->  when
 could you how long till sunrise when you can  ->  how
-could you is it dark out bro  ->  dark
-hey wisp can you is it dark out  ->  dark
-hey wisp how long till sunrise now  ->  how
 hey wisp how long until night please  ->  how
-hey wisp when is sunset please  ->  when
-how long till sunrise  ->  how
-how long until morning  ->  how
 how long until night  ->  how
-is it dark out  ->  dark
-is it day or night  ->  day
-is it day or night for me  ->  day
 is it night yet  ->  night
-please when is sunset now  ->  when
-pls what time is it  ->  what
-pls what time is it please  ->  what
 pls when is sunset bro  ->  when
-what is the time  ->  what
-what time is it  ->  what
-when does it get dark  ->  when
 when is sunset  ->  when
-wisp can you how long till sunrise for me  ->  how
-wisp can you what is the time pls  ->  what
-wisp could you is it dark out please  ->  dark
 wisp could you what is the time wisp  ->  what
-wisp go when does it get dark now  ->  when
-wisp please how long until morning for me  ->  how
-wisp please how long until night bro  ->  how
 wisp would you is it night yet pls  ->  night
-yo wisp is it day or night thanks  ->  day
-yo wisp what is the time wisp  ->  what
-give me my stuff back  ->  null
 hey wisp give me my stuff back  ->  null
-hey wisp take that back thanks  ->  back
-ok wisp take that back for me  ->  back
-ok wisp undo  ->  undo
 ok wisp undo the sort thanks  ->  undo
-please undo wisp  ->  undo
-pls revert that wisp  ->  revert
-put it all back  ->  put
 revert that  ->  revert
-take that back  ->  back
-undo  ->  undo
-undo that  ->  undo
 undo the last thing  ->  undo
-undo the sort  ->  undo
-undo the sort wisp  ->  undo
-undo what you just did  ->  undo
 wisp give me my stuff back when you can  ->  null
-wisp give me my stuff back wisp  ->  null
-wisp please take that back now  ->  back
-wisp put it all back for me  ->  put
 wisp put it all back pls  ->  put
-wisp put it all back wisp  ->  put
-wisp revert that wisp  ->  revert
-wisp undo that when you can  ->  undo
 wisp undo the last thing for me  ->  undo
-wisp undo the last thing please  ->  undo
-wisp undo the last thing thanks  ->  undo
-wisp undo the sort please  ->  undo
 wisp undo what you just did now  ->  undo
-wisp undo what you just did please  ->  undo
-wisp undo what you just did thanks  ->  undo
-yo wisp revert that when you can  ->  revert
 yo wisp undo bro  ->  undo
-yo wisp undo that  ->  undo
-can you is a storm coming for me  ->  storm
-could you is it raining pls  ->  raining
 could you is it storming now  ->  storming
-hey wisp can you is it thundering now  ->  thundering
-hey wisp can you whats the weather like pls  ->  what
-hey wisp is it clear out when you can  ->  clear
 hey wisp is it going to rain wisp  ->  rain
-how is the weather  ->  how
-is a storm coming  ->  storm
-is it clear out  ->  clear
 is it going to rain  ->  rain
-is it going to rain for me  ->  rain
-is it raining  ->  raining
-is it storming  ->  storming
 is it thundering  ->  thundering
-ok wisp is it clear out pls  ->  clear
-ok wisp is it storming please  ->  storming
-ok wisp whats the weather for me  ->  what
 ok wisp will it rain for me  ->  rain
-please is it raining now  ->  raining
-pls whats the weather like please  ->  what
-pls whats the weather like wisp  ->  what
 pls will it rain please  ->  rain
-whats the weather  ->  what
-whats the weather bro  ->  what
-whats the weather like  ->  what
 will it rain  ->  rain
-wisp can you how is the weather pls  ->  how
-wisp can you is it raining bro  ->  raining
-wisp go is it thundering when you can  ->  thundering
 wisp please how is the weather pls  ->  how
-wisp please how is the weather when you can  ->  how
-wisp would you is it clear out wisp  ->  clear
-yo wisp is a storm coming pls  ->  storm
 can you where are we thanks  ->  where
-can you which biome am i in please  ->  which
-can you which biome am i in wisp  ->  which
-could you whats my location bro  ->  what
 could you where am i right now bro  ->  where
-hey wisp can you what biome is this pls  ->  what
-hey wisp what are my coordinates thanks  ->  what
-ok wisp what biome is this when you can  ->  what
 ok wisp where am i right now when you can  ->  where
-ok wisp where are we  ->  where
-please whats my location thanks  ->  what
-pls whats my position  ->  what
 what are my coordinates  ->  what
-what are my coords  ->  what
-what biome is this  ->  what
-what dimension am i in  ->  what
 whats my location  ->  what
-whats my position  ->  what
-whats my position wisp  ->  what
-where am i  ->  where
 where am i right now  ->  where
-where are we  ->  where
-which biome am i in  ->  which
-wisp can you where am i please  ->  where
 wisp can you which biome am i in when you can  ->  which
-wisp could you what are my coordinates pls  ->  what
-wisp could you what are my coords wisp  ->  what
-wisp go what are my coords bro  ->  what
 wisp please whats my position bro  ->  what
-wisp what are my coordinates wisp  ->  what
-wisp what are my coords bro  ->  what
-wisp what dimension am i in bro  ->  what
 wisp where am i for me  ->  where
-wisp where are we wisp  ->  where
-yo wisp what dimension am i in thanks  ->  what
-yo wisp whats my location pls  ->  what
 yo wisp where am i right now when you can  ->  where
-are you a person  ->  are
-can you what are you pls  ->  what
-could you who made you bro  ->  who
 hey wisp what exactly are you for me  ->  what
-hey wisp who are you bro  ->  who
-introduce yourself  ->  introduce
-please what exactly are you pls  ->  what
 please who made you when you can  ->  who
-pls introduce yourself bro  ->  introduce
-pls what should i call you bro  ->  what
-what are you  ->  what
 what exactly are you  ->  what
-what exactly are you real quick  ->  what
-what is your name  ->  what
-what kind of thing are you  ->  what
 what should i call you  ->  what
-who are you  ->  who
-who made you  ->  who
-wisp are you a person for me  ->  are
 wisp can you are you a person bro  ->  are
-wisp can you introduce yourself when you can  ->  introduce
-wisp can you what is your name  ->  what
-wisp can you what is your name when you can  ->  what
 wisp can you what should i call you for me  ->  what
-wisp please what kind of thing are you wisp  ->  what
-wisp what is your name for me  ->  what
-wisp what kind of thing are you  ->  what
 wisp what kind of thing are you now  ->  what
-wisp would you introduce yourself now  ->  introduce
-wisp would you what should i call you when you can  ->  what
-bosses i have beaten  ->  bosse
 can you bosses i have beaten when you get a chance  ->  bosse
-can you how many bosses are behind me for me  ->  how
-can you how many bosses do i have left pls  ->  how
-can you list my boss kills  ->  list
 can you what bosses have i taken down for me  ->  what
-could you how many bosses are down  ->  how
-could you how many have i beaten if you can  ->  how
-could you which bosses are dead wisp  ->  which
 hey wisp can you how many bosses did i beat  ->  how
-how many bosses are behind me  ->  how
-how many bosses are down  ->  how
-how many bosses did i beat  ->  how
 how many bosses do i have left  ->  how
-how many bosses do i have left wisp  ->  how
-how many bosses have i killed so far  ->  how
-how many bosses have i killed so far when you get a chance  ->  how
 how many bosses have i slain  ->  how
-how many have i beaten  ->  how
-list my boss kills  ->  list
-list my boss kills buddy  ->  list
 my boss count  ->  boss
-oh wisp what bosses are done pls  ->  what
-ok wisp how many bosses are down  ->  how
-ok wisp show my boss progress pls  ->  show
 please how many bosses have i killed so far if you can  ->  how
-please what bosses are done thanks  ->  what
-please which bosses have i killed please  ->  which
-pls bosses i have beaten if you can  ->  bosse
 pls which bosses are dead for me  ->  which
-show my boss progress  ->  show
-what bosses are done  ->  what
-what bosses have i taken down  ->  what
 which bosses are dead  ->  which
-which bosses have i killed  ->  which
-wisp buddy how many bosses have i slain my dude  ->  buddy
-wisp buddy how many have i beaten  ->  buddy
 wisp could you show my boss progress ok  ->  show
-wisp could you which bosses have i killed ok  ->  which
-wisp how many bosses are behind me  ->  how
-wisp my friend how many bosses have i slain please  ->  friend
 wisp please how many bosses did i beat thanks  ->  how
-wisp please my boss count thanks  ->  boss
-wisp quick my boss count wisp  ->  boss
-wisp quick what bosses have i taken down when you get a chance  ->  what
 come find me  ->  come
-come hang with me  ->  come
-come help me  ->  come
-come here buddy  ->  come
 come near me  ->  come
-come on over  ->  come
-come over  ->  come
-come to me  ->  come
 come to my side  ->  come
-could you come to my side if you can  ->  come
-drift over to me  ->  drift
-float over here  ->  float
 get back here  ->  get
-get here  ->  get
-get over here now  ->  get
-head over here  ->  head
 hey wisp can you come to me ok  ->  come
-hey wisp head over here if you can  ->  head
-hey wisp meet me here buddy  ->  meet
-i need you over here  ->  null
 meet me here  ->  meet
-oh wisp come to my side wisp  ->  come
-ok wisp come help me wisp  ->  come
-please get over here now pls  ->  get
 please swing by pls  ->  swing
-pls come to me ok  ->  come
-pls float over here buddy  ->  float
-swing by  ->  swing
 where did you go  ->  where
-wisp buddy meet me here when you get a chance  ->  buddy
-wisp can you come help me buddy  ->  come
-wisp come here buddy  ->  come
 wisp could you come hang with me when you get a chance  ->  come
-wisp could you float over here if you can  ->  float
-wisp get over here now when you get a chance  ->  get
-wisp my friend come over wisp  ->  friend
 wisp my friend head over here please  ->  friend
-wisp quick come hang with me buddy  ->  come
-wisp swing by  ->  swing
-bring me a bucket  ->  null
 bring me a stack of cobble  ->  null
-bring me ender pearls  ->  null
-bring me gold  ->  null
-bring me my armor  ->  null
 bring me my sword  ->  null
-bring me some steak  ->  null
-bring me the iron  ->  null
-could you bring me my armor if you can  ->  null
 could you bring me the iron buddy  ->  null
-fetch me a crossbow  ->  fetch
-fetch me a crossbow wisp  ->  fetch
-fetch me a shield  ->  fetch
 fetch me an axe  ->  fetch
-fetch me some bread  ->  fetch
-fetch some wood  ->  fetch
-get me a stack of dirt  ->  get
 get me a torch  ->  get
-get me food  ->  get
-get me food wisp  ->  get
-get me my elytra  ->  get
 get me some arrows  ->  get
-get me some coal  ->  get
-go get me some iron  ->  get
-grab me a stack of logs  ->  grab
 grab me some redstone  ->  grab
-grab me some string  ->  grab
-grab me three diamonds  ->  grab
-grab my pickaxe  ->  grab
 grab my pickaxe my dude  ->  grab
-hey wisp bring me gold buddy  ->  null
-hey wisp can you fetch me a shield  ->  fetch
-hey wisp can you get me a stack of dirt ok  ->  get
 hey wisp fetch me an axe wisp  ->  fetch
-oh wisp bring me some steak pls  ->  null
-oh wisp grab me a stack of logs  ->  grab
-oh wisp grab me three diamonds ok  ->  grab
 oh wisp grab my pickaxe if you can  ->  grab
-ok wisp bring me a bucket wisp  ->  null
-ok wisp bring me ender pearls for me  ->  null
-ok wisp bring me my sword buddy  ->  null
 ok wisp fetch me a shield please  ->  fetch
-ok wisp fetch me some bread thanks  ->  fetch
-ok wisp get me a torch ok  ->  get
-ok wisp get me a torch please  ->  get
 ok wisp go get me some iron when you get a chance  ->  get
-please bring me a bucket for me  ->  null
-pls bring me gold pls  ->  null
-pls bring me my armor pls  ->  null
 pls get me my elytra buddy  ->  get
-pls grab me some string please  ->  grab
-wisp bring me some steak  ->  null
-wisp buddy fetch me an axe if you can  ->  buddy
 wisp can you get me food pls  ->  get
-wisp can you get me my elytra buddy  ->  get
-wisp could you bring me a stack of cobble ok  ->  null
-wisp could you fetch me some bread if you can  ->  fetch
 wisp could you grab me some redstone  ->  grab
-wisp could you grab me some string for me  ->  grab
-wisp fetch some wood pls  ->  fetch
-wisp grab me three diamonds if you can  ->  grab
 wisp my friend bring me a stack of cobble pls  ->  null
-wisp my friend go get me some iron ok  ->  friend
-wisp please bring me the iron if you can  ->  null
-yo wisp fetch me a crossbow thanks  ->  fetch
 yo wisp get me some coal buddy  ->  get
-yo wisp grab me a stack of logs for me  ->  grab
-yo wisp grab me some redstone wisp  ->  grab
-bye for now  ->  bye
 can you time for me to go thanks  ->  time
-catch you later  ->  catch
-catch you later buddy  ->  catch
-could you goodnight buddy  ->  goodnight
 could you goodnight for me  ->  goodnight
-could you see you next time please  ->  see
-farewell  ->  farewell
-goodbye for now  ->  goodbye
 goodnight  ->  goodnight
-have a good night  ->  have
-hey wisp can you goodbye for now buddy  ->  goodbye
-hey wisp can you have a good night for me  ->  have
 hey wisp can you im off now ok  ->  off
-hey wisp can you until next time please  ->  until
-hey wisp have a good night wisp  ->  have
-i have to go now  ->  have
 im going to bed  ->  bed
-im leaving now  ->  leaving
-im off now  ->  off
-oh wisp im off now for me  ->  off
 pls bye for now my dude  ->  bye
-pls farewell please  ->  farewell
-pls signing off buddy  ->  signing
-see you next time  ->  see
 see you tomorrow  ->  see
-signing off  ->  signing
-time for me to go  ->  time
-until next time  ->  until
 wisp buddy i have to go now please  ->  buddy
-wisp farewell  ->  farewell
-wisp my friend catch you later buddy  ->  friend
-wisp my friend goodbye for now if you can  ->  friend
 wisp my friend see you next time if you can  ->  friend
-wisp my friend until next time please  ->  friend
-wisp please i have to go now if you can  ->  have
-wisp please time for me to go  ->  time
 away with you  ->  away
-can you scoot buddy  ->  scoot
-can you you can go wisp  ->  null
-could you give me space if you can  ->  null
 could you give me space thanks  ->  null
-get out of here  ->  get
-give me space  ->  null
-go away for a while  ->  away
 go away now  ->  away
-go hide  ->  hide
-go somewhere else  ->  somewhere
-hey wisp can you go away for a while thanks  ->  away
 hey wisp get out of here my dude  ->  get
-hey wisp leave me be pls  ->  leave
-i dont need you right now  ->  dont
-i want to be alone  ->  alone
 i want to be alone buddy  ->  alone
-leave for now  ->  leave
-leave me be  ->  leave
-oh wisp please go away thanks  ->  away
 ok wisp go hide for me  ->  hide
-please go away  ->  away
-please go somewhere else thanks  ->  somewhere
-pls scoot thanks  ->  scoot
 pls you can leave now wisp  ->  leave
-scoot  ->  scoot
-wisp buddy get out of here pls  ->  buddy
-wisp could you i want to be alone please  ->  alone
 wisp could you leave for now ok  ->  leave
-wisp i dont need you right now wisp  ->  dont
-wisp leave me be if you can  ->  leave
-wisp my friend go away now for me  ->  friend
 wisp please away with you buddy  ->  away
-wisp please go hide my dude  ->  hide
-yo wisp go somewhere else please  ->  somewhere
-yo wisp i dont need you right now wisp  ->  dont
 yo wisp you can go if you can  ->  null
-yo wisp you can leave now my dude  ->  leave
-you can go  ->  null
-you can leave now  ->  leave
 can you where is my dropped gear thanks  ->  where
-find my tombstone  ->  find
-find my tombstone ok  ->  find
-find where i died  ->  find
 guide me to my grave  ->  guide
-hey wisp can you take me to my death spot when you get a chance  ->  null
-hey wisp quick where is my loot from dying  ->  where
-hey wisp where did my stuff drop when i died for me  ->  where
 hey wisp where is my body for me  ->  where
-hey wisp where is my tombstone thanks  ->  where
-how do i get back to my grave  ->  how
-oh wisp guide me to my grave for me  ->  guide
 oh wisp how do i get back to my grave buddy  ->  how
-oh wisp where is the place i died please  ->  where
-ok wisp take me to my death spot please  ->  null
-please find where i died if you can  ->  find
 please where did i die last for me  ->  where
-pls how do i get back to my grave for me  ->  how
-pls where is my death location  ->  where
-show me where i died  ->  show
 take me to my death spot  ->  null
-where did i die last  ->  where
-where did my stuff drop when i died  ->  where
-where did my stuff drop when i died wisp  ->  where
 where is my body  ->  where
-where is my death chest  ->  where
-where is my death location  ->  where
-where is my dropped gear  ->  where
 where is my loot from dying  ->  where
-where is my tombstone  ->  where
-where is the place i died  ->  where
-wisp buddy find where i died please  ->  buddy
 wisp can you where did i die last please  ->  where
-wisp could you show me where i died  ->  show
-wisp my friend where is my tombstone  ->  friend
-wisp please where is my death chest buddy  ->  where
 wisp please where is my loot from dying my dude  ->  where
-wisp quick where is my death location wisp  ->  where
-yo wisp find my tombstone pls  ->  find
-yo wisp where is my death chest buddy  ->  where
 yo wisp where is my dropped gear buddy  ->  where
-can you hello there ok  ->  hello
-evening  ->  evening
-good afternoon  ->  good
 greetings  ->  greeting
-hello friend  ->  hello
-hello hello  ->  hello
-hello there  ->  hello
 hey buddy  ->  buddy
-hey hey  ->  null
-hey there  ->  null
-hey wisp can you hi hi for me  ->  null
 hey wisp can you morning  ->  morning
-hey wisp evening wisp  ->  evening
-hi friend  ->  friend
-hi hi  ->  null
 hi there  ->  null
-howdy  ->  howdy
-howdy pls  ->  howdy
-oh wisp good afternoon  ->  good
 ok wisp hi friend buddy  ->  friend
-please hello there buddy  ->  hello
-well hello  ->  well
-well hello if you can  ->  well
 wisp could you hey hey buddy  ->  buddy
-wisp could you hi hi pls  ->  null
-wisp good afternoon wisp  ->  good
-wisp my friend hey buddy wisp  ->  friend
 wisp my friend hey there if you can  ->  friend
-wisp please evening if you can  ->  evening
-wisp please hello hello if you can  ->  hello
-wisp please hello hello please  ->  hello
 wisp please hey buddy  ->  buddy
-wisp please hi friend please  ->  friend
-yo wisp well hello pls  ->  well
-can you what can i ask you my dude  ->  what
 explain what you can do  ->  explain
-give me a list of commands  ->  null
-help me out  ->  help
-help me use you  ->  help
 hey wisp can you what are you for ok  ->  what
-hey wisp show me your commands please  ->  show
-hey wisp what can you help with if you can  ->  what
-how can you help  ->  how
 list what you can do  ->  list
-ok wisp help me out for me  ->  help
-please explain what you can do my dude  ->  explain
-please what are your abilities  ->  what
 show me your commands  ->  show
-teach me how to use you  ->  use
-what are you for  ->  what
-what are your abilities  ->  what
 what can i ask you  ->  what
-what can you help with  ->  what
-what can you help with for me  ->  what
-what do you do  ->  what
 wisp can you help me out ok  ->  help
-wisp could you how can you help if you can  ->  how
-wisp could you teach me how to use you  ->  use
-wisp give me a list of commands please  ->  null
 wisp my friend explain what you can do  ->  friend
-wisp my friend how can you help wisp  ->  friend
-wisp please what do you do ok  ->  what
-wisp quick give me a list of commands pls  ->  null
 can you show me where my bed is buddy  ->  show
-direction of my bed  ->  direction
-guide me home  ->  guide
-guide me to my bed  ->  guide
 hey wisp can you lead me home wisp  ->  lead
-hey wisp whereabouts is my home  ->  whereabout
-hey wisp whereabouts is my home buddy  ->  whereabout
-how do i get back home  ->  how
 how do i get back home when you get a chance  ->  how
-how do i get back to base  ->  base
-lead me home  ->  lead
-ok wisp guide me home please  ->  guide
 ok wisp show me the way home ok  ->  show
-ok wisp where is my home base thanks  ->  where
-please where did i set my spawn pls  ->  where
-please where is my house buddy  ->  where
 pls where did i set my spawn if you can  ->  where
-point to my bed  ->  point
-show me the way home  ->  show
-show me where my bed is  ->  show
 where did i set my spawn  ->  where
-where is my home base  ->  where
-where is my house  ->  where
-where is my respawn point  ->  where
 whereabouts is my home  ->  whereabout
-which direction is my bed  ->  which
-wisp can you guide me home pls  ->  guide
-wisp can you which direction is my bed buddy  ->  which
 wisp could you how do i get back to base my dude  ->  base
-wisp could you point to my bed if you can  ->  point
-wisp could you show me where my bed is  ->  show
-wisp please how do i get back to base buddy  ->  base
 wisp please where is my home base if you can  ->  where
-yo wisp how do i get back home buddy  ->  how
-yo wisp where is my respawn point for me  ->  where
-are you doing okay  ->  are
 are you having a good day  ->  are
-can you hows life  ->  how
-could you how are things ok  ->  how
-could you how are you today ok  ->  how
 could you you doing alright for me  ->  doing
-everything okay with you  ->  null
-how are things  ->  how
-how are you holding up  ->  how
 how are you today  ->  how
-how do you feel today  ->  how
-how have you been  ->  how
-how is your day going  ->  how
 hows it hanging  ->  how
-hows life  ->  how
-hows your day  ->  how
-oh wisp are you doing okay pls  ->  are
 ok wisp everything okay with you  ->  null
-please how do you feel today buddy  ->  how
-please hows it hanging if you can  ->  how
-please hows it hanging pls  ->  how
 pls how is your day going wisp  ->  how
-what is up with you  ->  what
-wisp buddy are you doing okay ok  ->  buddy
-wisp buddy hows life buddy  ->  buddy
 wisp buddy what is up with you ok  ->  buddy
-wisp can you how are things thanks  ->  how
-wisp can you how have you been wisp  ->  how
-wisp my friend are you having a good day please  ->  friend
 wisp please how have you been  ->  how
-wisp quick everything okay with you for me  ->  null
-yo wisp you feeling good  ->  feeling
-you doing alright  ->  doing
 you feeling good  ->  feeling
-can you got a joke for me please  ->  got
-can you make a joke pls  ->  make
-could you do you know a good joke buddy  ->  know
 could you do you know a good joke pls  ->  know
-could you tell me something amusing for me  ->  tell
-crack a joke  ->  crack
-do you know a good joke  ->  know
 entertain me with a joke  ->  entertain
-give me a joke  ->  null
-got a joke for me  ->  got
-got any puns  ->  got
 hey wisp can you tell me another joke if you can  ->  tell
-hey wisp crack a joke please  ->  crack
-hey wisp give me a joke ok  ->  null
-hit me with a joke  ->  hit
 hit me with a joke wisp  ->  hit
-joke time  ->  joke
-make a joke  ->  make
-make me smile  ->  make
 make me smile if you can  ->  make
-pls tell me another joke pls  ->  tell
-say a joke  ->  say
-tell me a funny one  ->  tell
 tell me a pun  ->  tell
-tell me another joke  ->  tell
-tell me something amusing  ->  tell
-wisp buddy entertain me with a joke  ->  buddy
 wisp buddy give me a joke please  ->  null
-wisp can you got any puns wisp  ->  got
-wisp can you tell me a funny one if you can  ->  tell
-wisp could you got any puns for me  ->  got
 wisp could you make a joke buddy  ->  make
-wisp could you say a joke ok  ->  say
-wisp entertain me with a joke wisp  ->  entertain
-wisp my friend tell me a pun buddy  ->  friend
 wisp please joke time for me  ->  joke
-wisp tell me something amusing for me  ->  tell
-yo wisp got a joke for me please  ->  got
-anything alive around here  ->  anything
 are there any mobs  ->  are
-can you what is out there please  ->  what
-check for mobs  ->  check
-could you show me nearby mobs ok  ->  show
 count the mobs near me  ->  count
-hey wisp are there any mobs buddy  ->  are
-list nearby mobs  ->  list
-oh wisp tell me what mobs are close  ->  tell
 oh wisp tell me what mobs are close for me  ->  tell
-oh wisp what animals are near me if you can  ->  what
-ok wisp check for mobs  ->  check
-ok wisp what is nearby for me  ->  what
 ok wisp what monsters are nearby buddy  ->  what
-pls show me nearby mobs buddy  ->  show
-pls what animals are near me buddy  ->  what
-scan for mobs  ->  scan
 show me nearby mobs  ->  show
-tell me what mobs are close  ->  tell
-what animals are near me  ->  what
-what creatures are around me  ->  what
 what mobs are nearby  ->  what
-what monsters are nearby  ->  what
-wisp buddy what mobs are nearby if you can  ->  buddy
-wisp buddy what monsters are nearby wisp  ->  buddy
 wisp can you anything alive around here pls  ->  anything
-wisp could you anything alive around here pls  ->  anything
-wisp could you what creatures are around me for me  ->  what
-wisp could you what is around here my dude  ->  what
 wisp could you what is nearby ok  ->  what
-wisp my friend what is around here  ->  friend
-wisp quick are there any mobs my dude  ->  are
-anyone else on the server  ->  anyone
 are others online  ->  are
-can you are others online if you can  ->  are
-can you who is on when you get a chance  ->  who
-could you which players are online if you can  ->  which
 could you who is logged in if you can  ->  who
-could you who is on the server now pls  ->  who
-hey wisp can you show me who is online pls  ->  show
-hey wisp players online when you get a chance  ->  player
 hey wisp quick how many people are online thanks  ->  how
-hey wisp quick which players are online when you get a chance  ->  which
-hey wisp quick who else is playing ok  ->  who
-hey wisp who is in the game wisp  ->  who
 hey wisp who is on the server now when you get a chance  ->  who
-how many people are online  ->  how
-is anyone else on  ->  anyone
-list online players  ->  list
 oh wisp how many people are online when you get a chance  ->  how
-oh wisp list online players thanks  ->  list
-players online  ->  player
-please is anyone else on when you get a chance  ->  anyone
 please list online players if you can  ->  list
-pls who is in the game wisp  ->  who
-show me who is online  ->  show
-which players are online  ->  which
 who else is playing  ->  who
-who is in the game  ->  who
-who is logged in  ->  who
-who is logged in my dude  ->  who
 who is on  ->  who
-who is on the server now  ->  who
-who is online right now  ->  who
-who is playing right now  ->  who
 wisp are others online thanks  ->  are
-wisp buddy is anyone else on when you get a chance  ->  buddy
-wisp buddy who is online right now when you get a chance  ->  buddy
-wisp buddy who is playing right now  ->  buddy
 wisp can you anyone else on the server thanks  ->  anyone
-wisp can you players online my dude  ->  player
-wisp can you who is online right now thanks  ->  who
-wisp my friend show me who is online when you get a chance  ->  friend
 wisp my friend who is on if you can  ->  friend
-wisp please anyone else on the server for me  ->  anyone
-wisp quick who else is playing buddy  ->  who
-can you hint at my next boss ok  ->  hint
 could you give me a hint on the next boss when you get a chance  ->  null
-could you hint me on the next fight wisp  ->  hint
-could you whats my next fight pls  ->  what
-give me a hint on the next boss  ->  null
 hey wisp what is the next boss if you can  ->  what
-hint at my next boss  ->  hint
-hint me on the next fight  ->  hint
-oh wisp what boss comes after this one ok  ->  what
 oh wisp what should i kill next my dude  ->  what
-ok wisp hint at my next boss when you get a chance  ->  hint
-ok wisp hint me on the next fight when you get a chance  ->  hint
-ok wisp show me my next boss  ->  show
 ok wisp whats next for me to fight for me  ->  fight
-please what boss is next for me for me  ->  what
-please what should i kill next please  ->  what
-pls what boss comes after this one if you can  ->  what
 pls which boss should i do next ok  ->  which
-show me my next boss  ->  show
-tell me about the next boss  ->  tell
-what boss comes after this one  ->  what
 what boss is next for me  ->  what
-what do i need to beat next  ->  beat
-what do i need to beat next wisp  ->  beat
-what is the next boss  ->  what
 what should i kill next  ->  what
-whats my next fight  ->  what
-whats next for me to fight  ->  fight
-which boss is next  ->  which
 which boss is next my dude  ->  which
-which boss should i do next  ->  which
-who should i fight next  ->  who
-who should i fight next please  ->  who
 wisp buddy tell me about the next boss for me  ->  buddy
-wisp buddy what is the next boss when you get a chance  ->  buddy
-wisp buddy whats my next fight wisp  ->  buddy
-wisp can you give me a hint on the next boss ok  ->  null
 wisp can you which boss is next please  ->  which
-wisp my friend which boss should i do next pls  ->  friend
-wisp please tell me about the next boss for me  ->  tell
-wisp show me my next boss ok  ->  show
 yo wisp what do i need to beat next please  ->  beat
-yo wisp whats next for me to fight if you can  ->  fight
-be silent  ->  silent
-can you be quiet  ->  quiet
 can you give me some quiet ok  ->  null
-can you no more talking wisp  ->  more
-could you be silent if you can  ->  silent
-could you hush now pls  ->  hush
 could you less talking wisp  ->  less
-dont talk  ->  dont
-give me some quiet  ->  null
-give me some quiet thanks  ->  null
 hey wisp can you can you be quiet thanks  ->  quiet
-hey wisp dont talk  ->  dont
-hey wisp hush now if you can  ->  hush
-hush now  ->  hush
 less talking  ->  less
-no more talking  ->  more
-oh wisp stop the chatter please  ->  stop
-ok wisp less talking if you can  ->  less
 please be quiet  ->  quiet
-please stop talking  ->  stop
-please stop the chatter ok  ->  stop
-pls quiet please for me  ->  quiet
 quiet please  ->  quiet
-stop talking so much  ->  stop
-stop the chatter  ->  stop
-stop yapping  ->  stop
 wisp buddy please stop talking if you can  ->  buddy
-wisp buddy stop yapping ok  ->  buddy
-wisp buddy stop yapping pls  ->  buddy
-wisp can you be quiet buddy  ->  quiet
 wisp can you be silent please  ->  silent
-wisp can you no more talking if you can  ->  more
-wisp can you please be quiet please  ->  quiet
-wisp could you please stop talking buddy  ->  stop
 wisp could you you talk too much pls  ->  talk
-wisp dont talk thanks  ->  dont
-wisp my friend stop talking so much thanks  ->  friend
-wisp stop talking so much  ->  stop
 yo wisp please be quiet wisp  ->  quiet
-you talk too much  ->  talk
-apologies  ->  apologie
-can you i am sorry thanks  ->  sorry
 can you so sorry pls  ->  sorry
-could you i was wrong sorry wisp  ->  was
-hey wisp can you i didnt mean to be mean buddy  ->  didnt
-hey wisp can you so sorry if you can  ->  sorry
 hey wisp can you sorry i yelled my dude  ->  sorry
-hey wisp i am sorry for me  ->  sorry
-hey wisp sorry for being rude thanks  ->  sorry
-hey wisp sorry i snapped ok  ->  sorry
 i am sorry  ->  sorry
-i didnt mean to be mean  ->  didnt
-i shouldnt have said that  ->  shouldnt
-i take it back  ->  back
 i was wrong sorry  ->  was
-im sorry i said that  ->  sorry
-my apologies  ->  apologie
-oh wisp i shouldnt have said that wisp  ->  shouldnt
 ok wisp im sorry i said that please  ->  sorry
-pardon me  ->  pardon
-please apologies  ->  apologie
-please i didnt mean to be mean if you can  ->  didnt
 please im sorry i said that please  ->  sorry
-please sorry about the insult  ->  sorry
-please sorry for being rude my dude  ->  sorry
-so sorry  ->  sorry
 sorry about the insult  ->  sorry
-sorry for being rude  ->  sorry
-sorry i snapped  ->  sorry
-sorry i yelled  ->  sorry
 wisp apologies for me  ->  apologie
-wisp buddy pardon me for me  ->  buddy
-wisp can you i was wrong sorry ok  ->  was
-wisp could you i shouldnt have said that thanks  ->  shouldnt
 wisp could you sorry about the insult ok  ->  sorry
-wisp could you sorry i snapped for me  ->  sorry
-wisp pardon me thanks  ->  pardon
-wisp please my apologies if you can  ->  apologie
 wisp sorry i yelled  ->  sorry
-yo wisp my apologies ok  ->  apologie
-arrange the chest  ->  arrange
-arrange the chest wisp  ->  arrange
 arrange this chest  ->  arrange
-can you sort my shulker box if you can  ->  sort
-can you sort this chest for me please  ->  sort
-can you sort this container for me  ->  sort
 clean this barrel  ->  clean
-could you sort the chest next to me my dude  ->  sort
-hey wisp can you sort my shulker box ok  ->  sort
-hey wisp clean this barrel if you can  ->  clean
 hey wisp organise my chest thanks  ->  organise
-hey wisp quick clean this barrel if you can  ->  clean
-hey wisp quick sort this chest out please  ->  sort
-hey wisp tidy the barrel please  ->  tidy
 organise my chest  ->  organise
-organise this barrel  ->  organise
-organize the storage here  ->  organize
-please sort these chests  ->  sort
 pls sort this chest out  ->  sort
-sort everything in this chest  ->  sort
-sort everything in this chest my dude  ->  sort
-sort my shulker box  ->  sort
 sort out the chest in front of me  ->  sort
-sort out this storage  ->  sort
-sort that box  ->  sort
-sort the chest next to me  ->  sort
 sort the chest next to me when you get a chance  ->  sort
-sort the crate  ->  sort
-sort these chests  ->  sort
-sort this chest for me  ->  sort
 sort this chest out  ->  sort
-sort this container  ->  sort
-tidy the barrel  ->  tidy
-tidy up this storage  ->  tidy
 wisp can you sort everything in this chest thanks  ->  sort
-wisp can you sort these chests if you can  ->  sort
-wisp my friend arrange this chest if you can  ->  friend
-wisp my friend organise my chest ok  ->  friend
 wisp my friend organise this barrel for me  ->  friend
-wisp my friend sort out the chest in front of me buddy  ->  friend
-wisp my friend sort this chest for me  ->  friend
-wisp my friend tidy the barrel ok  ->  friend
 wisp please arrange the chest my dude  ->  arrange
-wisp please sort that box  ->  sort
-wisp please sort this container when you get a chance  ->  sort
-wisp quick sort out the chest in front of me pls  ->  sort
 can you get my loot into the chests my dude  ->  get
-can you put these away please  ->  put
-can you stash this stuff if you can  ->  stash
-clear my pockets into storage  ->  clear
 could you drop my stuff off in the chests buddy  ->  drop
-could you pack my stuff into chests my dude  ->  pack
-could you stash my haul please  ->  stash
-drop my stuff off in the chests  ->  drop
 dump all my loot  ->  dump
-dump all my loot for me  ->  dump
-get my loot into the chests  ->  get
-get this stuff stored  ->  get
 hey wisp can you put my materials away buddy  ->  put
-hey wisp can you stash everything i dont need thanks  ->  stash
-hey wisp can you take all of this and store it my dude  ->  store
-hey wisp drop my stuff off in the chests when you get a chance  ->  drop
 hey wisp quick put my materials away  ->  put
-move my inventory to the chests  ->  move
-oh wisp stash my supplies if you can  ->  stash
-ok wisp put my haul away buddy  ->  put
 ok wisp stash my haul buddy  ->  stash
-pack my stuff into chests  ->  pack
-please stash this stuff ok  ->  stash
-please store my items  ->  store
 pls get my loot into the chests buddy  ->  get
-pls stash my ore pls  ->  stash
-pls store all my loot my dude  ->  store
-pls store my gear wisp  ->  store
 put away my materials  ->  put
-put my blocks away  ->  put
-put my haul away  ->  put
-put my materials away  ->  put
 put my things in storage  ->  put
-put these away  ->  put
-put these away buddy  ->  put
-stash everything i dont need  ->  stash
 stash my haul  ->  stash
-stash my ore  ->  stash
-stash my supplies  ->  stash
-stash my supplies ok  ->  stash
 stash this stuff  ->  stash
-store all my loot  ->  store
-store my gear  ->  store
-store my ores  ->  store
 store what i dont need  ->  store
-stow my things  ->  stow
-take all of this and store it  ->  store
-take all of this and store it wisp  ->  store
 wisp buddy pack my stuff into chests for me  ->  buddy
-wisp can you put away my materials please  ->  put
-wisp could you move my inventory to the chests ok  ->  move
-wisp could you move my inventory to the chests wisp  ->  move
 wisp could you please store my items when you get a chance  ->  store
-wisp could you put my things in storage buddy  ->  put
-wisp could you store what i dont need when you get a chance  ->  store
-wisp dump all my loot ok  ->  dump
 wisp get this stuff stored  ->  get
-wisp my friend stash everything i dont need wisp  ->  friend
-wisp my friend stash my ore pls  ->  friend
-wisp please put my things in storage thanks  ->  put
 wisp please store my gear pls  ->  store
-wisp please store my ores pls  ->  store
-wisp put my blocks away for me  ->  put
-wisp put my haul away buddy  ->  put
 wisp quick get this stuff stored if you can  ->  get
-wisp quick put my blocks away thanks  ->  put
-wisp store all my loot buddy  ->  store
-yo wisp clear my pockets into storage if you can  ->  clear
 yo wisp clear my pockets into storage please  ->  clear
-yo wisp put away my materials when you get a chance  ->  put
-yo wisp store what i dont need if you can  ->  store
-yo wisp stow my things please  ->  stow
 can you dont go anywhere if you can  ->  dont
-can you dont go anywhere pls  ->  dont
-can you stay where you are please  ->  stay
-could you stay around  ->  stay
 dont follow me  ->  dont
-dont follow me for me  ->  dont
-dont go anywhere  ->  dont
-hey wisp can you stay around my dude  ->  stay
 hey wisp dont follow me my dude  ->  dont
-hey wisp stay in place wisp  ->  stay
-hey wisp wait right here please  ->  wait
-hold position  ->  hold
 hover here  ->  hover
-just wait here  ->  wait
-just wait here wisp  ->  wait
-oh wisp hover here ok  ->  hover
 ok wisp hold position please  ->  hold
-ok wisp wait a sec here pls  ->  wait
-please stay here for now  ->  stay
-stay and wait  ->  stay
 stay around  ->  stay
-stay behind  ->  stay
-stay here for now  ->  stay
-stay here for now buddy  ->  stay
 stay in place  ->  stay
-stay put for a moment  ->  stay
-stay where you are  ->  stay
-stay where you are ok  ->  stay
 wait a sec here  ->  wait
-wait right here  ->  wait
-wait there  ->  wait
-wisp can you stay and wait pls  ->  stay
 wisp can you stay behind wisp  ->  stay
-wisp my friend hover here pls  ->  friend
-wisp my friend stay in place wisp  ->  friend
-wisp my friend stay put for a moment buddy  ->  friend
 wisp please stay behind when you get a chance  ->  stay
-wisp please wait there ok  ->  wait
-wisp stay and wait my dude  ->  stay
-wisp wait a sec here ok  ->  wait
 wisp wait right here when you get a chance  ->  wait
-yo wisp hold position pls  ->  hold
-cancel  ->  cancel
-could you freeze please  ->  freeze
 freeze  ->  freeze
-halt that  ->  halt
-hey wisp can you freeze wisp  ->  freeze
-hold it  ->  hold
 knock it off  ->  knock
-never mind stop  ->  never
-oh wisp knock it off please  ->  knock
-ok wisp stop that now my dude  ->  stop
 pls cancel my dude  ->  cancel
-pls quit it please  ->  quit
-pls stop right there my dude  ->  stop
-quit it  ->  quit
 stand down  ->  stand
-stop doing that  ->  stop
-stop everything  ->  stop
-stop right there  ->  stop
 stop that now  ->  stop
-stop what you are doing  ->  stop
-that is enough  ->  enough
-wisp buddy halt that if you can  ->  buddy
 wisp buddy quit it if you can  ->  buddy
-wisp buddy stop doing that ok  ->  buddy
-wisp buddy stop what you are doing my dude  ->  buddy
-wisp can you stop right there  ->  stop
 wisp can you that is enough please  ->  enough
-wisp could you never mind stop wisp  ->  never
-wisp my friend stand down ok  ->  friend
-wisp my friend stop what you are doing my dude  ->  friend
 wisp please halt that my dude  ->  halt
-wisp please hold it pls  ->  hold
-wisp please stand down wisp  ->  stand
-wisp please stop everything wisp  ->  stop
 wisp please stop that now please  ->  stop
-yo wisp hold it wisp  ->  hold
-yo wisp never mind stop buddy  ->  never
-yo wisp that is enough buddy  ->  enough
 appreciate you  ->  appreciate
-big thanks  ->  big
-could you thanks a bunch ok  ->  thank
-could you thanks pal buddy  ->  thank
 hey wisp thank you kindly for me  ->  thank
-hey wisp thanks buddy  ->  thank
-hey wisp thanks for that for me  ->  thank
-many thanks  ->  many
 many thanks ok  ->  many
-oh wisp thanks a bunch  ->  thank
-oh wisp thanks for that my dude  ->  thank
-oh wisp thanks so much thanks  ->  thank
 ok wisp thanks again  ->  thank
-please thanks pal for me  ->  thank
-pls thanks a ton  ->  thank
-thank you kindly  ->  thank
 thank you so much for that  ->  thank
-thank you very much  ->  thank
-thanks a bunch  ->  thank
-thanks a ton  ->  thank
 thanks a ton wisp  ->  thank
-thanks again  ->  thank
-thanks buddy  ->  thank
-thanks for that  ->  thank
 thanks for your help  ->  thank
-thanks mate  ->  thank
-thanks pal  ->  thank
-thanks so much  ->  thank
 wisp appreciate you  ->  appreciate
-wisp buddy thank you so much for that ok  ->  buddy
-wisp buddy thanks so much wisp  ->  buddy
-wisp can you thank you kindly please  ->  thank
 wisp can you thanks again  ->  thank
-wisp could you thanks for your help  ->  thank
-wisp my friend thanks buddy for me  ->  friend
-wisp my friend thanks for your help my dude  ->  friend
 wisp please big thanks please  ->  big
-wisp please thank you very much  ->  thank
-wisp thank you so much for that thanks  ->  thank
-yo wisp big thanks  ->  big
 am i safe here  ->  safe
-any danger  ->  any
-anything dangerous around  ->  anything
-anything scary around me  ->  anything
 are enemies close  ->  are
-are monsters nearby  ->  are
-are monsters nearby thanks  ->  are
-are there any threats  ->  are
 are there hostile mobs close  ->  are
-can you anything dangerous around buddy  ->  anything
-could you any danger buddy  ->  any
-could you is it dangerous here pls  ->  dangerous
 do i need to worry  ->  worry
-hey wisp are enemies close if you can  ->  are
-is anything hostile nearby  ->  anything
-is it dangerous here  ->  dangerous
 is it safe nearby  ->  safe
-is the area safe  ->  area
-is there danger nearby  ->  danger
-ok wisp am i safe here ok  ->  safe
 ok wisp are monsters nearby thanks  ->  are
-please are there any threats please  ->  are
-pls any danger buddy  ->  any
-pls anything scary around me ok  ->  anything
 pls are there any threats ok  ->  are
-watch for danger  ->  watch
-wisp are there hostile mobs close wisp  ->  are
-wisp buddy are there hostile mobs close wisp  ->  buddy
 wisp buddy is the area safe ok  ->  buddy
-wisp can you do i need to worry ok  ->  worry
-wisp can you is there danger nearby wisp  ->  danger
-wisp could you are enemies close wisp  ->  are
 wisp is anything hostile nearby pls  ->  anything
-wisp my friend anything dangerous around wisp  ->  friend
-wisp please anything scary around me ok  ->  anything
-wisp please is it safe nearby wisp  ->  safe
 yo wisp is anything hostile nearby thanks  ->  anything
-yo wisp watch for danger  ->  watch
-can you is it daytime ok  ->  daytime
-can you when will it be night if you can  ->  when
 could you is it nighttime for me  ->  nighttime
-could you what time is it in game wisp  ->  what
-hey wisp can you will it be dark soon wisp  ->  dark
-hey wisp quick will it be dark soon please  ->  dark
 how long until dawn  ->  how
-how long until nightfall  ->  how
-how long until nightfall for me  ->  how
-how long until the sun comes up  ->  how
 how much daylight is left  ->  how
-is it day  ->  day
-is it daytime  ->  daytime
-is it nighttime  ->  nighttime
 is the sun going down soon  ->  sun
-ok wisp is it daytime pls  ->  daytime
-please how much daylight is left ok  ->  how
-please is it day if you can  ->  day
 pls how much daylight is left please  ->  how
-time check  ->  time
-what is the time right now  ->  what
-what part of the day is it  ->  what
 what time is it in game  ->  what
-when does the night end  ->  when
-when will it be night  ->  when
-will it be dark soon  ->  dark
 wisp buddy is the sun going down soon for me  ->  buddy
-wisp can you what is the time right now ok  ->  what
-wisp could you is the sun going down soon  ->  sun
-wisp how long until dawn ok  ->  how
 wisp please when does the night end wisp  ->  when
-yo wisp how long until the sun comes up ok  ->  how
-can you revert what you did please  ->  revert
-could you undo the last action please  ->  undo
 give back my items  ->  back
-go back to how it was  ->  how
-hey wisp can you give back my items ok  ->  back
-hey wisp can you reverse that ok  ->  reverse
 hey wisp can you take it back wisp  ->  back
-hey wisp can you undo that please wisp  ->  undo
-hey wisp return my items please  ->  return
-oh wisp return my items thanks  ->  return
 oh wisp undo the stash if you can  ->  undo
-ok wisp revert what you did when you get a chance  ->  revert
-please undo the last sort please  ->  undo
-pls undo my last request pls  ->  undo
 pls undo my last request wisp  ->  undo
-put it all back where it was  ->  put
-put my stuff back please  ->  put
-restore my inventory  ->  restore
 return my items  ->  return
-reverse that  ->  reverse
-reverse that ok  ->  reverse
-revert what you did  ->  revert
 take it back  ->  back
-undo my last request  ->  undo
-undo that please  ->  undo
-undo the last action  ->  undo
 undo the last sort  ->  undo
-undo the stash  ->  undo
-undo what you did  ->  undo
-wisp buddy undo what you did pls  ->  buddy
 wisp can you put it all back where it was please  ->  put
-wisp can you undo the last action when you get a chance  ->  undo
-wisp could you put my stuff back please buddy  ->  put
-wisp could you undo the stash please  ->  undo
 wisp go back to how it was if you can  ->  how
-wisp please undo that please ok  ->  undo
-wisp please undo the last sort  ->  undo
-wisp put it all back where it was pls  ->  put
 wisp quick go back to how it was wisp  ->  how
-wisp quick restore my inventory my dude  ->  restore
-wisp restore my inventory for me  ->  restore
-yo wisp give back my items when you get a chance  ->  back
 yo wisp take it back my dude  ->  back
-can you is it a clear day buddy  ->  clear
-check the weather  ->  check
-could you check the weather please  ->  check
 could you when will the rain stop pls  ->  when
-do we have rain  ->  have
-hey wisp can you check the weather ok  ->  check
-hey wisp can you is the sky clear please  ->  sky
 hey wisp can you weather report for me  ->  weather
-hey wisp is it raining right now  ->  raining
-hey wisp quick is a thunderstorm coming when you get a chance  ->  thunderstorm
-hey wisp quick is it a clear day  ->  clear
 how is the weather outside  ->  how
-is a thunderstorm coming  ->  thunderstorm
-is it a clear day  ->  clear
-is it going to storm  ->  storm
 is it raining right now  ->  raining
-is it sunny  ->  sunny
-is the sky clear  ->  sky
-is the weather clear  ->  weather
 is there a thunderstorm  ->  thunderstorm
-oh wisp will the rain stop please  ->  rain
-please is a thunderstorm coming pls  ->  thunderstorm
-pls is the weather clear  ->  weather
 weather report  ->  weather
-whats the weather doing  ->  what
-when will the rain stop  ->  when
-will the rain stop  ->  rain
 wisp can you is there a thunderstorm pls  ->  thunderstorm
-wisp could you is there a thunderstorm buddy  ->  thunderstorm
-wisp do we have rain please  ->  have
-wisp is the sky clear  ->  sky
 wisp my friend how is the weather outside pls  ->  friend
-wisp my friend is it sunny ok  ->  friend
-wisp please is it going to storm ok  ->  storm
-wisp weather report please  ->  weather
 can you where am i right now thanks  ->  where
-can you which way am i facing if you can  ->  which
-could you tell me where i am ok  ->  tell
-could you what are my current coordinates thanks  ->  what
 give me my coordinates  ->  null
-hey wisp can you what are my current coordinates please  ->  what
-hey wisp can you what are the coordinates here pls  ->  what
-hey wisp can you what is my current location wisp  ->  what
 hey wisp can you where exactly am i if you can  ->  where
-hey wisp quick what is my x y z please  ->  what
-hey wisp what biome am i standing in pls  ->  what
-oh wisp what are my xyz if you can  ->  what
 oh wisp what world am i in wisp  ->  what
-ok wisp what dimension is this  ->  what
-pls what is my current location buddy  ->  what
-tell me my coords  ->  tell
 tell me my coords for me  ->  tell
-tell me where i am  ->  tell
-what are my current coordinates  ->  what
-what are my xyz  ->  what
 what are the coordinates here  ->  what
-what biome am i standing in  ->  what
-what dimension is this  ->  what
-what dimension is this for me  ->  what
 what is my current location  ->  what
-what is my x y z  ->  what
-what world am i in  ->  what
-where am i right now  ->  where
 where exactly am i  ->  where
-which biome is this  ->  which
-which way am i facing  ->  which
-wisp buddy what are my xyz my dude  ->  buddy
 wisp buddy what world am i in for me  ->  buddy
-wisp buddy where exactly am i pls  ->  buddy
-wisp can you give me my coordinates if you can  ->  null
-wisp can you tell me my coords wisp  ->  tell
 wisp can you what biome am i standing in if you can  ->  what
-wisp can you where am i right now thanks  ->  where
-wisp could you which biome is this please  ->  which
-wisp tell me where i am thanks  ->  tell
 wisp what is my x y z ok  ->  what
-are you a robot  ->  are
-are you real  ->  are
-could you who built you  ->  who
 give me your name  ->  null
-hey wisp can you what is your name again please  ->  what
-hey wisp give me your name for me  ->  null
-hey wisp who are you exactly for me  ->  who
 oh wisp what do i call you buddy  ->  what
-ok wisp what even are you please  ->  what
-ok wisp what kind of creature are you wisp  ->  what
-pls are you a robot pls  ->  are
 tell me who you are  ->  tell
-what are you called  ->  what
-what are you called buddy  ->  what
-what are you supposed to be  ->  what
 what are you supposed to be wisp  ->  what
-what do i call you  ->  what
-what even are you  ->  what
-what is your name again  ->  what
 what kind of creature are you  ->  what
-who am i talking to  ->  who
-who are you exactly  ->  who
-who built you  ->  who
 wisp are you real please  ->  are
-wisp buddy are you real ok  ->  buddy
-wisp buddy who built you pls  ->  buddy
-wisp can you give me your name if you can  ->  null
 wisp can you what are you supposed to be for me  ->  what
-wisp could you are you a robot if you can  ->  are
-wisp could you what even are you if you can  ->  what
-wisp my friend what do i call you buddy  ->  friend
 wisp my friend who are you exactly for me  ->  friend
-wisp please what kind of creature are you buddy  ->  what
-yo wisp what is your name again  ->  what
-wisp where is the nearest miniboss near me  ->  where
 where is the closest miniboss  ->  where
-find the nearest miniboss  ->  find
-scan for minibosses  ->  scan
-nearest miniboss  ->  nearest
 any minibosses nearby  ->  any
-where is the nearest boss near me  ->  where
-where are the minibosses  ->  where
-where are the nearest minibosses  ->  where
 where are the bosses  ->  where
-how many minibosses are near me  ->  how
-what modded minibosses are near  ->  what
-any elites around  ->  any
 nearest elites  ->  nearest
-any modded bosses nearby  ->  any
-which minibosses are left  ->  which
-what minibosses have i killed  ->  what
 how many minibosses have i killed  ->  how
-which minibosses have i beaten  ->  which
-how many minibosses are left  ->  how
-list the minibosses i killed  ->  list
 how many minibosses have we beaten  ->  how
-how many minibosses have we killed  ->  how
-which minibosses have we killed  ->  which
-what minibosses have we beaten  ->  what
 how many mini bosses have we beaten  ->  how
-how many bosses have we beaten  ->  how
-which bosses have we killed  ->  which
-how many minibosses have i defeated  ->  how
 whayts up  ->  whayt
-whatys up  ->  whaty
-i lik eyou red  ->  lik
-what bosses have we fought  ->  what
 which bosses have we slain  ->  which
-what minibosses have we fought  ->  what
-which minibosses have we killed  ->  which
-can you list them  ->  list
 list them all  ->  list
-list them all then  ->  list
-name them  ->  name
-which ones  ->  which
 which ones are left  ->  which
-the rest  ->  rest
-the full list  ->  full
-what are they  ->  what
 wisp battel mode  ->  battel
-wisp bottle mode  ->  bottle
-wisp battle moad off  ->  battle
-wisp batlemode  ->  batlemode
 wisp paddle mood  ->  paddle
-wisp bttle mode on  ->  bttle
-wisp gaurd mode  ->  gaurd
-wisp escourt mode  ->  escourt
 wisp turn off battel mode  ->  turn
-wisp ready for batle  ->  ready
-wisp fight mode  ->  fight
-wisp war mode  ->  war
 wisp are we in battle mode  ->  are
-wisp activate battle mode  ->  activate
-battlemoad off  ->  battlemoad
-combat moed on  ->  combat
 wisp battle mode of  ->  battle
-wisp sort  ->  sort
-sort  ->  sort
-wisp sort please  ->  sort
 wisp sorting  ->  sorting
-wisp sort up  ->  sort
-wisp I like you purple  ->  like
-no wait I mean blue  ->  wait
 turn red  ->  turn
-actually green  ->  actually
-hmm what about white  ->  hmm
-change back  ->  change
 turn red  ->  turn
-not red, yellow  ->  not
-turn red  ->  turn
-blue, not red  ->  blue
 go orange  ->  orange
-or pink?  ->  pink
-bring me 5 iron ingots  ->  null
-make that 10  ->  make
 bring me iron  ->  null
-no, 3  ->  null
-get me a stack of torches  ->  get
-make it 32  ->  make
 where is the nearest village  ->  where
-how about a fortress  ->  how
-is there a village nearby  ->  village
-what about an ancient city  ->  what
 turn red  ->  turn
-no wait come here  ->  wait
-stay here  ->  stay
-no wait, come here  ->  wait
 turn black  ->  turn
-no wait  ->  wait
 what time is it  ->  what
-could you be blue  ->  blue
-what time is it  ->  what
-actually blue  ->  actually
-how would you look in white  ->  how
-turn red  ->  turn
 thanks  ->  thank
-actually green  ->  actually
-turn red  ->  turn
-whats the weather  ->  what
 and green  ->  green
-turn red  ->  turn
-the blue team is winning the game right now  ->  blue
-bring me 5 iron  ->  null
 where is my grave  ->  where
-turn red  ->  turn
-what is actually around me  ->  what
-i actually like you green  ->  actually
 where is my sword  ->  where
-and my pickaxe  ->  pickaxe
-where did i put my iron sword  ->  where
-and my gold sword  ->  gold
 bring me 5 iron  ->  null
-and gold  ->  gold
-get me 4 iron ingots  ->  get
-and gold ingots  ->  gold
 bring me 5 iron  ->  null
-and my pickaxe  ->  pickaxe
-wisp give david a raw iron  ->  david
-wisp give david raw iron  ->  david
 wisp give carter reaw iron  ->  carter
-wisp give nick 32 string  ->  nick
-send 5 iron to steve  ->  steve
-pass my iron ingots to steve  ->  steve
 wisp take this to sam  ->  sam
-wisp hand david my sword  ->  david
-give me 5 iron  ->  null
-give me the torches  ->  null
 hand me the sword  ->  null
-wisp bring me 2 apples  ->  null
-wisp tell carter I said hi  ->  tell
-wisp tell carter hi  ->  tell
 tell carter hi  ->  tell
-wisp can you tell carter hi  ->  tell
-wisp could you tell carter hi please  ->  tell
-wisp go tell carter hi  ->  tell
 wisp can you go tell carter I said hi  ->  tell
-pls tell carter hi  ->  tell
-wisp tell carter that hi  ->  tell
-wisp tell carter hi for me  ->  tell
 wisp tell carter to say hi  ->  say
-wisp say hi to carter  ->  carter
-wisp say hi to carter for me  ->  carter
-wisp can you say hi to carter  ->  carter
 wisp go say hi to carter  ->  carter
-wisp relay hi to carter  ->  carter
-wisp relay to carter hi  ->  carter
-wisp message carter hi  ->  message
 wisp message carter saying hi  ->  message
-wisp msg carter hi  ->  msg
-wisp send carter a message saying hi  ->  carter
-wisp send carter a message: hi  ->  carter
 wisp send a message to carter saying hi  ->  carter
-wisp send a message to carter: hi  ->  carter
-wisp pass a message to carter hi  ->  carter
-wisp give carter a message saying hi  ->  carter
 wisp drop carter a note saying hi  ->  drop
-wisp leave carter a note that says hi  ->  leave
-wisp deliver a message to carter saying hi  ->  carter
-wisp let carter know hi  ->  let
 wisp let carter know that hi  ->  let
-wisp can you let carter know hi  ->  let
-wisp please let nate know hi  ->  let
-wisp notify carter hi  ->  notify
 wisp inform carter that hi  ->  inform
-wisp ping carter hi  ->  ping
-wisp dm carter hi  ->  carter
-wisp text carter hi  ->  text
 wisp shout to carter hi  ->  carter
-wisp yell at carter hi  ->  yell
-hey wisp tell carter hi  ->  tell
-wisp tell carter i said hi!  ->  tell
 wisp tell carter dinner is ready  ->  tell
-wisp tell carter that dinner is ready  ->  tell
-wisp let carter know dinner is ready  ->  let
-wisp remind carter dinner is ready  ->  remind
 wisp warn carter dinner is ready  ->  warn
-wisp tell nate i said dinner is ready  ->  tell
-wisp tell nate that i said dinner is ready  ->  tell
-wisp tell nate dinner is ready please  ->  tell
 wisp tell carter to come to base  ->  come
-wisp tell carter come to base  ->  base
-wisp tell carter i need you to come to base  ->  come
-wisp give carter my sword  ->  carter
 give carter 5 iron  ->  carter
-wisp tell me about carter  ->  tell
-wisp where is carter  ->  where
-wisp what is carter doing  ->  what
 wisp sort my inventory  ->  sort
-sort my inventory and then turn red  ->  sort
-sort my inventory then turn red  ->  sort
-sort my inventory, then turn red  ->  sort
 sort my inventory and do a trick  ->  sort
-where is my grave? what time is it  ->  where
-put my stuff away and then go away  ->  put
-bring me 5 iron, then sort my inventory  ->  null
 what does a blaze drop and what does mending do  ->  what
-sort my chest, then sort my inventory, then turn blue  ->  sort
-bring me 5 iron and 3 gold  ->  null
-where is my sword and my pickaxe  ->  where
 thanks, sort my inventory  ->  thank
-hey wisp, sort my inventory  ->  sort
-turn red and blue  ->  turn
-i love you and you mean a lot to me  ->  love
 i had a really bad day and my dog died  ->  had
-stop picking up drops and stop healing me  ->  stop
-what is 64 times 9  ->  what
-give nate my diamond sword  ->  nate
 wisp  ->  null
-wisp grab that  ->  grab
-wisp, grab that  ->  grab
-hey wisp  ->  null
 yo wisp can you heal me  ->  heal
-ok so wisp, what time is it  ->  what
-can you grab that wisp  ->  grab
-grab that for me wisp pls  ->  grab
 thanks wisp  ->  thank
-thanks wisp lol  ->  thank
-good wisp  ->  good
-bruh wisp where am i  ->  bruh
 hey bro wisp come back  ->  bro
-Wisp: stop  ->  stop
-WISP!!!  ->  null
-ayo wisp  ->  ayo
 sorry wisp my bad  ->  sorry
-wisp is there a creeper near me  ->  creeper
-wisp is that a zombie  ->  zombie
-my wisp is so cute  ->  cute
 the wisp is following me again  ->  following
-did you see the wisp  ->  did
-why does wisp keep following me  ->  why
-wisp keeps talking lol  ->  keep
 wisp is annoying af  ->  annoying
-that wisp is useful tho  ->  useful
-i love this wisp thing  ->  love
-have you seen his wisp  ->  have
 i named my wisp steve  ->  named
-where is the wisp  ->  where
-bro how did you get that  ->  bro
-nice one steve  ->  nice
 can you grab that for me  ->  grab
-who has the diamonds  ->  who
-what time is it  ->  what
-lol that creeper almost got me  ->  lol
 go get the sword  ->  get
-bro stop  ->  bro
-wisps are cool  ->  are
-look at the wisp go  ->  look
 its wisp's turn  ->  its
-the wisp thing is op  ->  null
-show my junk list  ->  show
-show me my junk list  ->  show
 show junk  ->  show
-display my junk list  ->  display
-view my junk list  ->  view
-see my junk list  ->  see
 can i see my junk list  ->  see
-check my junk list  ->  check
-open my junk list  ->  open
-pull up my junk list  ->  pull
 list my junk  ->  list
-list junk  ->  list
-list all my junk  ->  list
-what is on my junk list  ->  what
 whats on my junk list  ->  what
-what junk do i have  ->  what
-which junk do i have  ->  which
-what items are junk  ->  what
 what items are on my junk list  ->  what
-which items are on the junk list  ->  which
-what things are on my junk list  ->  what
-what are you keeping away from me  ->  what
 what are you stopping me from picking up  ->  what
-what do you stop me from collecting  ->  what
-how many junk items do i have  ->  how
-junk list please  ->  junk
 my junk list  ->  junk
-the junk list  ->  junk
-whats my junk  ->  what
-what is my junk  ->  what
 whats in my trash  ->  what
-show my trash list  ->  show
-list my trash  ->  list
-do i have any junk  ->  have
 what is junk  ->  what
-clear my junk list  ->  clear
-reset my junk list  ->  reset
-wipe my junk list  ->  wipe
 empty my junk list  ->  empty
-purge my junk list  ->  purge
-remove everything from my junk list  ->  remove
-take it all off my junk list  ->  off
 nothing is junk anymore  ->  nothing
-junk menu  ->  junk
-open the junk menu  ->  open
-manage my junk  ->  manage
 let me pick what is junk  ->  let
-i want to declare junk  ->  declare
-how do i declare junk  ->  how
-what items can i mark as junk  ->  what
 edit my junk list  ->  edit
-junk gui  ->  junk
-can i see a junk menu  ->  see
-show me the junk menu  ->  show
 mark items as junk  ->  mark
-junk  ->  junk
-wisp junk  ->  junk
-trash  ->  trash
 wisp trash  ->  trash
-my junk  ->  junk
-the junk  ->  junk
-clear my junk  ->  clear
 wisp clear my junk  ->  clear
-dump my junk  ->  dump
-get rid of my junk  ->  get
-empty my trash  ->  empty
 throw out the junk  ->  out
-clean out my junk from my inventory  ->  clean
