@@ -361,6 +361,25 @@ public final class DelveEvents {
         if (d != null && d.strike(p, e.getPos())) e.setCanceled(true);
     }
 
+    /** A right-click on a reward takes it (Reliquary): rewards are opened on purpose, never by walking over them. */
+    @SubscribeEvent
+    public static void open(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
+        if (e.getLevel().isClientSide() || !(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+        Delve d = Delve.of(p);
+        if (d != null && d.interact(p, e.getTarget())) {
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        }
+    }
+
+    /** A punch on a reward takes it too (the interaction box answers both buttons). */
+    @SubscribeEvent
+    public static void openByHit(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
+        if (e.getEntity().level().isClientSide() || !(e.getEntity() instanceof ServerPlayer p)) return;
+        Delve d = Delve.of(p);
+        if (d != null && d.interact(p, e.getTarget())) e.setCanceled(true);
+    }
+
     /** A shot that lands on a nest strikes it too. */
     @SubscribeEvent
     public static void shot(ProjectileImpactEvent e) {
