@@ -1,0 +1,98 @@
+{
+ "layers": [
+  {
+   "tex": "rune",
+   "emit": {
+    "burst": 1
+   },
+   "life": 60,
+   "size": 4,
+   "orient": "flat",
+   "rot": 0,
+   "spin": -8,
+   "color": "tint",
+   "sizeLife": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0.4,
+     "in"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "tex": "ember",
+   "emit": {
+    "rate": 6
+   },
+   "dur": 60,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 3,
+    "surface": true
+   },
+   "pull": 0.04,
+   "drag": 0.9,
+   "life": [
+    10,
+    16
+   ],
+   "size": [
+    0.15,
+    0.3
+   ],
+   "stretch": 1.5,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     0.4,
+     "tint2"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.3,
+     1
+    ],
+    [
+     1,
+     0.6
+    ]
+   ],
+   "local": true
+  }
+ ]
+}

@@ -253,15 +253,33 @@ def sm(x):
     return x * x * (3 - 2 * x)
 
 
+FAST = 0.2      # a segment this short (s) that moves this far (of the envelope's -1..1) is a strike, not a pose change
+FAST_MOVE = 0.6
+
+
+def _fast(keys, i):
+    return keys[i][0] - keys[i - 1][0] <= FAST and abs(keys[i][1] - keys[i - 1][1]) >= FAST_MOVE
+
+
 def env(t, keys):
-    """A smooth envelope through [(time, value)] (smoothstep between, held at the ends)."""
+    """An envelope through [(time, value)], held at the ends. A slow segment (a wind-up, a recovery) eases in and out; a strike (a short, large
+    segment) accelerates all the way into its key, so the blow lands at full speed instead of easing to a stop, and the hold after it carries a
+    small overshoot that settles (the follow-through of a heavy limb). Key times are unchanged, so the Java hit ticks still match the poses."""
     if t <= keys[0][0]:
         return keys[0][1]
     for i in range(1, len(keys)):
         t0, v0 = keys[i - 1]
         t1, v1 = keys[i]
         if t <= t1:
-            return v0 + (v1 - v0) * sm((t - t0) / max(1e-6, t1 - t0))
+            u = (t - t0) / max(1e-6, t1 - t0)
+            if _fast(keys, i):
+                return v0 + (v1 - v0) * u * u
+            v = v0 + (v1 - v0) * sm(u)
+            if i >= 2 and _fast(keys, i - 1):
+                d = keys[i - 1][1] - keys[i - 2][1]
+                w = min(1.0, (t - t0) / 0.35)
+                v += d * 0.14 * math.sin(math.pi * w) * (1 - w)
+            return v
     return keys[-1][1]
 
 

@@ -1,0 +1,62 @@
+{
+ "layers": [
+  {
+   "tex": "cf_star4",
+   "emit": {
+    "burst": 6
+   },
+   "life": [
+    8,
+    14
+   ],
+   "size": [
+    1.5,
+    2.5
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 2
+   },
+   "offset": [
+    0,
+    2,
+    0
+   ],
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "cf_ringbreak",
+   "emit": {
+    "burst": 1
+   },
+   "life": 8,
+   "size": 5,
+   "offset": [
+    0,
+    2,
+    0
+   ],
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

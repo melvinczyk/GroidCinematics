@@ -35,6 +35,13 @@ import net.minecraft.world.phys.Vec3;
  * riding, the hive and honey blocks, healing items, the Royal Nectar drops, the theme. Its "invincible" flag was never read by anything in the original, so the cloud grants no invincibility.
  */
 public class NectraEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/nectra/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xFFC23A; }
+
+    @Override
+    public int vfxTint2() { return 0xB6FF3A; }
+
     private static final int CYCLE = 800;
     private static final int CLOUD_TICKS = 240;
 
@@ -117,14 +124,14 @@ public class NectraEntity extends KotmBeast {
     @Override
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("scratch", 8, 4, 40, 31, t -> { faceNow(t); scratch(); }));
-        a.add(Attack.melee("spin", 8, 3, 60, 16, t -> { faceNow(t); spin(); }));
+        a.add(Attack.melee("spin", 8, 3, 60, 16, t -> { faceNow(t); spin(); }).tag(KotmBeast.CROWD));
         a.add(Attack.melee("sting", 8, 4, 50, 25, t -> { faceNow(t); sting(); }).when(t -> stinger == null));
-        a.add(Attack.ranged("comb_cell", 4, 40, 5, 200, 28, this::combCell).then("sting_dive"));
-        a.add(Attack.ranged("sting_dive", 5, 44, 5, 160, 40, this::stingDive).when(t -> stinger == null));
-        a.add(Attack.ranged("drone_ring", 4, 50, 5, 220, 40, t -> { command(); after(12, () -> droneRing(t)); }));
+        a.add(Attack.ranged("comb_cell", 4, 40, 5, 200, 28, this::combCell).then("sting_dive").tag(KotmBeast.PUNISH));
+        a.add(Attack.ranged("sting_dive", 5, 44, 5, 160, 40, this::stingDive).when(t -> stinger == null).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("drone_ring", 4, 50, 5, 220, 40, t -> { command(); after(12, () -> droneRing(t)); }).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("drone_column", 6, 60, 5, 220, 40, t -> { command(); after(12, () -> droneColumn(t)); }));
-        a.add(Attack.ranged("cloud", 0, 30, 1, 500, 60, t -> cloud()));
-        a.add(Attack.ranged("hive_mound", 0, 50, 4, 500, 48, this::hiveMound).when(t -> hive == null || hive.isRemoved()));
+        a.add(Attack.ranged("cloud", 0, 30, 1, 500, 60, t -> cloud()).tag(KotmBeast.CROWD|KotmBeast.GUARD));
+        a.add(Attack.ranged("hive_mound", 0, 50, 4, 500, 48, this::hiveMound).when(t -> hive == null || hive.isRemoved()).tag(KotmBeast.GUARD));
         a.add(Attack.ranged("royal_guard", 4, 60, 8, 320, 40, t -> { command(); after(12, () -> { droneRing(t); droneColumn(t); }); }).rage());
     }
 
@@ -172,7 +179,7 @@ public class NectraEntity extends KotmBeast {
         after(30, () -> {
             Vec3 at = new Vec3(getX(), KotmFx.groundY(level(), getX(), getY(), getZ()), getZ());
             level().playSound(null, at.x, at.y, at.z, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.HOSTILE, 4F, 0.5F);
-            server().sendParticles(ParticleTypes.DRIPPING_HONEY, at.x, at.y + 2, at.z, 30, 1.5, 1, 1.5, 0);
+            fx("blast", at).scale(0.6).send();
             int[] hp = {6};
             hive = KotmFx.prop(this, "hive_mound", at, 2.6F, 600).anim("breathe").fixedFacing(random.nextFloat() * 360, 0);
             hive.tick(p -> {
@@ -180,7 +187,6 @@ public class NectraEntity extends KotmBeast {
                 if (i % 10 == 0) server().sendParticles(ParticleTypes.FALLING_HONEY, at.x, at.y + 2.5, at.z, 3, 1.2, 0.6, 1.2, 0);
                 if (i % 40 == 0 && distanceToSqr(at) < 8 * 8 && getHealth() < getMaxHealth()) {
                     heal(getMaxHealth() * 0.012F);
-                    server().sendParticles(ParticleTypes.HEART, getX(), getY() + 2, getZ(), 2, 0.6, 0.6, 0.6, 0);
                 }
                 for (LivingEntity v : KotmFx.around(level(), this, at.add(0, 1, 0), 3.2)) {
                     if (!(v.swinging && v.swingTime == 1)) continue;
@@ -219,6 +225,7 @@ public class NectraEntity extends KotmBeast {
 
     /** The ring: twelve places round where the target stands, eleven drones (one place is left open). It turns and closes for three and a half seconds; then they sting inward and are spent. */
     private void droneRing(LivingEntity t) {
+        fxOn("drones", 0, 2, 0).send();
         Vec3 c = t.position().add(0, 1, 0);
         int gap = random.nextInt(12);
         Map<Integer, Integer> stung = new java.util.HashMap<>();
@@ -267,6 +274,7 @@ public class NectraEntity extends KotmBeast {
      * smothering. Five strokes from inside, or two from anyone beside it, break it.
      */
     private void combCell(LivingEntity t) {
+        fx("cell", t.position()).send();
         faceNow(t);
         play("k_seal", 28);
         root(20);
@@ -414,12 +422,10 @@ public class NectraEntity extends KotmBeast {
     private void scratch() {
         play("attack2", 31);
         sound(SoundEvents.ENDER_DRAGON_GROWL, 3.0F, 1.2F);
-        server().sendParticles(ParticleTypes.ENCHANT, getX(), getY() + 2.0D, getZ(), 40, 2.0D, 1.0D, 2.0D, 0.2D);
         after(8, () -> {
             LivingEntity t = getTarget();
             if (t == null) return;
             t.hurt(hit(), 12.0F);
-            server().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + 1.0D, t.getZ(), 40, 1.0D, 1.0D, 1.0D, 0.3D);
             level().playSound(null, t.blockPosition(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.HOSTILE, 4.0F, 0.5F);
             lift(t, 20.0D, 0.3D, 1.2D);
         });
@@ -427,15 +433,13 @@ public class NectraEntity extends KotmBeast {
 
     private void sting() {
         play("attack3", 25);
-        server().sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, getX(), getY() + 2.0D, getZ(), 40, 1.0D, 1.0D, 1.0D, 0.1D);
         sound(SoundEvents.SPIDER_AMBIENT, 3.0F, 0.6F);
         after(16, () -> {
             LivingEntity t = getTarget();
             if (t == null) return;
             t.hurt(hit(), 18.0F);
             t.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 2, false, true));
-            server().sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, t.getX(), t.getY() + 1.0D, t.getZ(), 60, 1.0D, 1.0D, 1.0D, 0.2D);
-            server().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + 1.0D, t.getZ(), 25, 0.5D, 0.5D, 0.5D, 0.2D);
+            fx("sting", t.position().add(0, 1, 0)).send();
             level().playSound(null, t.blockPosition(), SoundEvents.GENERIC_HURT, SoundSource.HOSTILE, 4.0F, 0.5F);
             lift(t, 18.0D, 0.25D, 1.0D);
         });
@@ -444,7 +448,7 @@ public class NectraEntity extends KotmBeast {
     private void spin() {
         play("attack4", 16);
         sound(SoundEvents.ENDER_DRAGON_FLAP, 5.0F, 0.6F);
-        server().sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1.0D, getZ(), 80, 3.0D, 1.0D, 3.0D, 0.2D);
+        fx("blast", position()).scale(1.2).send();
         after(6, () -> {
             LivingEntity t = getTarget();
             if (t == null) return;
@@ -452,8 +456,6 @@ public class NectraEntity extends KotmBeast {
             Vec3 d = t.position().subtract(position()).normalize();
             fling(t, d.x * 2.5D, 0.8D, d.z * 2.5D);
             t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 3));
-            server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), t.getY() + 1.0D, t.getZ(), 5, 1.0D, 1.0D, 1.0D, 0.0D);
-            server().sendParticles(ParticleTypes.CLOUD, t.getX(), t.getY(), t.getZ(), 60, 2.0D, 1.0D, 2.0D, 0.2D);
             level().playSound(null, t.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 4.0F, 0.8F);
             lift(t, 25.0D, 0.35D, 1.0D);
             addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 2));
@@ -462,6 +464,7 @@ public class NectraEntity extends KotmBeast {
 
     /** The ability: a 25 block poison cloud for 12 seconds; strength, resistance, regeneration to itself. */
     private void cloud() {
+        fxOn("poison", 0, 1, 0).send();
         play("ability", 201);
         sound(SoundEvents.BEACON_ACTIVATE, 5.0F, 0.6F);
         sound(SoundEvents.ENDER_DRAGON_FLAP, 5.0F, 0.5F);

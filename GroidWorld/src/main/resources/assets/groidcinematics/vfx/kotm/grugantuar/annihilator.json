@@ -1,0 +1,185 @@
+{
+ "layers": [
+  {
+   "type": "beam",
+   "tex": "energy",
+   "len": 64,
+   "dur": 30,
+   "width": [
+    [
+     0,
+     4.5
+    ],
+    [
+     0.15,
+     4.5
+    ],
+    [
+     0.85,
+     4.5
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint:0.6"
+    ]
+   ],
+   "scroll": 0.8,
+   "repeat": 3,
+   "segments": 12,
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "beam",
+   "tex": "beamcore",
+   "len": 64,
+   "dur": 30,
+   "width": [
+    [
+     0,
+     1.8
+    ],
+    [
+     0.15,
+     1.8
+    ],
+    [
+     0.85,
+     1.8
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "color": "white",
+   "scroll": 0,
+   "repeat": 3,
+   "segments": 12,
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "streak",
+   "emit": {
+    "rate": 6
+   },
+   "dur": 30,
+   "shape": {
+    "type": "path",
+    "r": 2.5,
+    "len": 64
+   },
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.6,
+     1.2
+    ],
+    "spread": 10
+   },
+   "life": [
+    5,
+    9
+   ],
+   "size": [
+    0.3,
+    0.5
+   ],
+   "stretch": 4,
+   "color": "tint:0.5",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "cf_star4",
+   "emit": {
+    "rate": 4
+   },
+   "dur": 30,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 0.4
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0,
+     0.01
+    ],
+    "spread": 30
+   },
+   "life": [
+    3,
+    5
+   ],
+   "size": [
+    2,
+    3.5
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "at": "target"
+  }
+ ]
+}

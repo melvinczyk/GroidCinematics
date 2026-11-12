@@ -265,3 +265,21 @@ and the frames then land early in each move (the client keeps time, the server d
 The brain is quicker for every beast (gap between moves 22 to 10 ticks, first move after 20). `-Pautoshot=kotmall` films with the beasts' own picking off
 (`KotmBeast.brainOff`), six frames a move. Run Gradle on Java 17 (`JAVA_HOME=$(/usr/libexec/java_home -v 17)`): on a newer JDK the compile is forked into a
 small worker and runs out of heap.
+
+## Round three (2026-11-11): effects, colours, the brain's read, strikes
+
+- **Effects**: every beast's blows, blasts, deaths, rages and signature moves are its own effect files (docs/VFX.md; `tools/gen_kotm_vfx.py`), in its
+  own visual language instead of vanilla particle sprays and one tinted impact disc: Grugantuar sparks off iron, shell smoke, steam and green rail
+  light; Grumpzilla sound made visible (nested arcs, ripples) and sculk; Vissiyah licks of flame, rising embers, scorched lanes; Jet Oxuwar jet
+  exhaust and forked lightning; Kinghog dust, ground cracks and rage haze; Dragan swept saber crescents, X cuts and glints; Anglopine sand plumes,
+  quills and a cold lure; Titanosalmon droplets that fall and splash, ripples, columns of water; Nostarion petals and leaves, roots and soil;
+  Anguirus rock chips and ringing amethyst; Nectra honey, comb hexes and green poison; Fish Nectra runes and mana rays; Lucimus crisp star glints
+  with trails; Caligan saw sparks and bandage dust; Skewdan wing gusts and soot-black fireballs (riding its orbs); Titanoserpant clean sonar pings.
+- **Colours**: each beast has its own two (`vfxTint`, `vfxTint2`); five beasts no longer share the same blue.
+- **Brain**: moves carry tags (`GAP`, `ANTI_AIR`, `CROWD`, `PUNISH`, `GUARD`); at each pick the brain reads the fight (backing off, airborne, behind a
+  shield, just struck it hard, several foes, harm taken lately) and favours the moves made for it; a move is best in the middle of its reach; the
+  move before last is less likely (no A-B-A-B). Still a weighted pick, read only when a move is chosen.
+- **Strikes** (`tools/gen_kotm_anims.py` `env`): a short, large segment accelerates into its key (the blow lands at speed), the hold after it
+  overshoots slightly and settles; wind-ups and recoveries ease. Key times unchanged, so the hit ticks still match.
+- **Not watched in game yet**: all of the above compiles, the files are validated (`VfxFilesTest`), effects were judged in the editor's filmstrips
+  and poses in Blockbench; placement on each body (offsets), sizes against the real models, and the brain's feel in a fight need the in-game pass.

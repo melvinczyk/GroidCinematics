@@ -51,6 +51,13 @@ import net.minecraft.world.phys.Vec3;
  * punch and flight are given to the AI. Not ported: taming, riding, sitting, the Royal Nectar summon itself, the rider's buffs, the twig, the rival target goals, natural spawns.
  */
 public class NostarionEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/nostarion/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xFF9AD5; }
+
+    @Override
+    public int vfxTint2() { return 0x8CFF9A; }
+
     private static final int GROUND = 0, CHARGE = 1, HOVER = 2;
     private static final double FLY_SPEED = 0.8D;
     private static final double CLIMB_PER_PITCH = -0.03D;
@@ -99,12 +106,12 @@ public class NostarionEntity extends KotmBeast {
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("gore", 8, 3, 40, 20, t -> { faceNow(t); gore(); }));
         a.add(Attack.melee("punch", 8, 3, 40, 20, t -> { faceNow(t); punch(); }));
-        a.add(Attack.melee("antler_toss", 9, 6, 60, 24, this::antlerToss));
-        a.add(Attack.ranged("sapling", 0, 60, 7, 160, 32, t -> plant(1)).when(t -> trees() < 5));
-        a.add(Attack.ranged("root_snare", 5, 44, 5, 180, 24, this::rootSnare));
-        a.add(Attack.ranged("bramble_wall", 4, 30, 5, 320, 36, this::brambleWall).then("antler_toss"));
+        a.add(Attack.melee("antler_toss", 9, 6, 60, 24, this::antlerToss).tag(KotmBeast.PUNISH|KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("sapling", 0, 60, 7, 160, 32, t -> plant(1)).when(t -> trees() < 5).tag(KotmBeast.GUARD));
+        a.add(Attack.ranged("root_snare", 5, 44, 5, 180, 24, this::rootSnare).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("bramble_wall", 4, 30, 5, 320, 36, this::brambleWall).then("antler_toss").tag(KotmBeast.GAP));
         a.add(Attack.ranged("petal_drift", 8, 60, 3, 300, 30, this::petalDrift));
-        a.add(Attack.ranged("bellow", 0, 40, 1, 360, 80, t -> bellow()));
+        a.add(Attack.ranged("bellow", 0, 40, 1, 360, 80, t -> bellow()).tag(KotmBeast.GUARD|KotmBeast.CROWD));
         a.add(Attack.ranged("grove", 0, 60, 8, 300, 32, t -> plant(3)).when(t -> trees() < 4).rage());
     }
 
@@ -148,7 +155,7 @@ public class NostarionEntity extends KotmBeast {
                             boolean axe = v.getMainHandItem().is(ItemTags.AXES);
                             hp[0] -= axe ? 10 : 3;
                             level().playSound(null, p.getX(), p.getY(), p.getZ(), axe ? SoundEvents.AXE_STRIP : SoundEvents.WOOD_HIT, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 0.8F);
-                            server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, Blocks.CHERRY_LOG.defaultBlockState()), p.getX(), p.getY() + 1.5, p.getZ(), 12, 0.3, 0.6, 0.3, 0.1);
+                            fx("roots", on).send();
                             if (hp[0] <= 0) { fell(p); return; }
                         }
                         if (grown[0] && p.tickCount % 10 == 0) {
@@ -179,6 +186,7 @@ public class NostarionEntity extends KotmBeast {
 
     /** The antler toss (k_antler: the scoop lands at 10): whoever is before it within seven blocks is caught on the antlers and thrown straight up. */
     private void antlerToss(LivingEntity t) {
+        fx("gore", position()).send();
         faceNow(t);
         play("k_antler", 24);
         root(20);
@@ -223,7 +231,7 @@ public class NostarionEntity extends KotmBeast {
         Vec3 in = new Vec3(c.x - at.x, 0, c.z - at.z).normalize();
         int[] hp = {6};
         level().playSound(null, at.x, at.y, at.z, SoundEvents.ROOTS_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.5F);
-        server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, Blocks.CHERRY_LEAVES.defaultBlockState()), at.x, at.y + 1, at.z, 20, 1.2, 0.8, 1.2, 0.1);
+        fx("roots", at).send();
         for (LivingEntity v : KotmFx.around(level(), this, at, 2)) if (KotmFx.hit(this, v, dmg(14), false)) v.setDeltaMovement(in.x * 0.8, 0.9, in.z * 0.8);
         KotmFx.prop(this, "bramble", at, 2.2F, 240).anim("grow").fixedFacing((float) (Mth.atan2(in.x, in.z) * Mth.RAD_TO_DEG), 0).tick(p -> {
             if (p.tickCount == 14) p.anim("stir");
@@ -280,6 +288,7 @@ public class NostarionEntity extends KotmBeast {
 
     /** The petal drift: a bank of petals 14 wide rolls from it through the target and on for eight seconds; inside it nothing can be seen. */
     private void petalDrift(LivingEntity t) {
+        fx("petals", position()).send();
         play("roar", 30);
         sound(SoundEvents.CHERRY_LEAVES_BREAK, 5F, 0.5F);
         Vec3 dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize(), side = new Vec3(-dir.z, 0, dir.x);
@@ -438,6 +447,7 @@ public class NostarionEntity extends KotmBeast {
 
     /** Tick 96: the target takes it at once, however far off (the original has no range check), and the sound lands with the blow. */
     private void gore() {
+        fx("gore", position()).send();
         play("attack_2", 20);
         slowSelf(24, 6);
         LivingEntity t = getTarget();
@@ -555,7 +565,7 @@ public class NostarionEntity extends KotmBeast {
     }
 
     private void witch(LivingEntity e) {
-        server().sendParticles(ParticleTypes.WITCH, e.getX(), e.getY(), e.getZ(), 20, 1.0D, 1.0D, 1.0D, 0.6D);
+        fx("heal", e.position()).send();
     }
 
     /** The original's bare thorns source: no attacker on it. */

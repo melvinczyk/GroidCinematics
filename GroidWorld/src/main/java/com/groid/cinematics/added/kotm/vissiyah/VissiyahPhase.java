@@ -30,6 +30,13 @@ import net.minecraft.world.phys.Vec3;
  * the next, and the third into the boss. Not ported: FishToViss (a silverfish hit by a player's poison item was the original's way to start the chain).
  */
 public abstract class VissiyahPhase extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/vissiyahphase/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xFF7A3C; }
+
+    @Override
+    public int vfxTint2() { return 0xFFD08A; }
+
     private int kills;
 
     protected VissiyahPhase(EntityType<? extends VissiyahPhase> type, Level level) {

@@ -41,6 +41,13 @@ import net.minecraft.world.phys.Vec3;
  * every block change under mobGriefing. The rider's roar and sprint are given to the AI. Not ported: taming, riding, sitting, rival targeting, the Grumpy baby and its growth, the hide drop.
  */
 public class GrumpzillaEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/grumpzilla/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0x2FE6D8; }
+
+    @Override
+    public int vfxTint2() { return 0xA8FFF4; }
+
     // the original reset at 430, so its attack_4 on 477 never ran: the clock now reaches it, one tick after the beam ends
     private static final int CYCLE = 478;
     private static final int BEAM_TICKS = 95;
@@ -87,14 +94,14 @@ public class GrumpzillaEntity extends KotmBeast {
     @Override
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("smash", 8, 4, 40, 20, t -> { faceNow(t); smash(); bite(t, 10, 30, 7.5); }).when(this::ahead).then("crush"));
-        a.add(Attack.melee("crush", 8, 3, 60, 25, t -> { faceNow(t); crush(); bite(t, 12, 36, 7.5); }).when(this::ahead).then("shove"));
-        a.add(Attack.melee("shove", 8, 3, 70, 25, t -> { faceNow(t); shove(); }).when(this::ahead));
-        a.add(Attack.melee("tail_right", 17, 12, 50, 30, t -> tail(1)).when(t -> bearing(t) > 65));
-        a.add(Attack.melee("tail_left", 17, 12, 50, 30, t -> tail(-1)).when(t -> bearing(t) < -65));
-        a.add(Attack.ranged("tongue_lash", 7, 19, 7, 110, 36, this::tongue).when(this::ahead));
-        a.add(Attack.ranged("atomic_breath", 6, 60, 6, 200, 98, this::breathAttack));
+        a.add(Attack.melee("crush", 8, 3, 60, 25, t -> { faceNow(t); crush(); bite(t, 12, 36, 7.5); }).when(this::ahead).then("shove").tag(KotmBeast.PUNISH));
+        a.add(Attack.melee("shove", 8, 3, 70, 25, t -> { faceNow(t); shove(); }).when(this::ahead).tag(KotmBeast.GUARD));
+        a.add(Attack.melee("tail_right", 17, 12, 50, 30, t -> tail(1)).when(t -> bearing(t) > 65).tag(KotmBeast.CROWD));
+        a.add(Attack.melee("tail_left", 17, 12, 50, 30, t -> tail(-1)).when(t -> bearing(t) < -65).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("tongue_lash", 7, 19, 7, 110, 36, this::tongue).when(this::ahead).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("atomic_breath", 6, 60, 6, 200, 98, this::breathAttack).tag(KotmBeast.ANTI_AIR));
         a.add(Attack.ranged("sculk_bells", 5, 40, 5, 360, 40, this::sowBells).when(t -> { bells.removeIf(b -> b.isRemoved()); return bells.size() < 2; }));
-        a.add(Attack.ranged("blackout", 0, 48, 3, 420, 60, t -> blackout()).when(t -> blackout <= 0));
+        a.add(Attack.ranged("blackout", 0, 48, 3, 420, 60, t -> blackout()).when(t -> blackout <= 0).tag(KotmBeast.GUARD));
         a.add(Attack.ranged("echo_breath", 0, 64, 6, 380, 120, t -> { faceNow(t); atomic(); }).rage());
     }
 
@@ -176,7 +183,7 @@ public class GrumpzillaEntity extends KotmBeast {
                 KotmFx.hit(this, t, dmg(40), true);
                 KotmFx.fling(t, position(), 1.6, 0.6);
                 sound(net.minecraft.sounds.SoundEvents.EVOKER_FANGS_ATTACK, 5F, 0.4F);
-                server().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + 1, t.getZ(), 30, 0.6, 0.6, 0.6, 0.3);
+                fx("tongue", ahead(4, 7, 0)).to(t).send();
             });
         });
     }
@@ -193,6 +200,7 @@ public class GrumpzillaEntity extends KotmBeast {
         chargeHurt = 0;
         sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_CHARGE, 6F, 0.5F);
         breathBeam = KotmFx.beam(this, 4.2, 7.6, 30, 98, 1.6F, 64, dmg(70), 1.7F, palette());
+        fxOn("dorsal", -2, 6, 0).send();      // the plates light front to back
         after(30, () -> { if (staggered <= 0) sound(GrumpzillaReg.ROAR.get(), 4F, 0.8F); });
     }
 
@@ -206,12 +214,12 @@ public class GrumpzillaEntity extends KotmBeast {
         sound(GrumpzillaReg.HURT.get(), 4F, 0.5F);
         sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 3F, 1.4F);
         Vec3 m = ahead(4.2, 8, 0);
-        server().sendParticles(ParticleTypes.SCULK_SOUL, m.x, m.y, m.z, 60, 1.2, 1.2, 1.2, 0.2);
-        server().sendParticles(ParticleTypes.EXPLOSION, m.x, m.y, m.z, 4, 0.8, 0.8, 0.8, 0);
+        fx("blast", m).scale(1.2).send();
     }
 
     /** The light goes out for all within 40 for 12 seconds, and for that long it hears twice as well. */
     private void blackout() {
+        fxOn("blackout", 0, 4, 0).send();
         play("roar", 60);
         root(40);
         blackout = 240;
@@ -244,7 +252,7 @@ public class GrumpzillaEntity extends KotmBeast {
             int n = (int) Math.ceil(d.length() / 1.5);
             for (int i = 1; i <= n; i++) {
                 Vec3 at = from.add(d.scale(i / (double) n));
-                server().sendParticles(ParticleTypes.SONIC_BOOM, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+                fx("echo", at).send();
             }
             sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM, 6F, 0.8F);
             for (LivingEntity v : KotmFx.around(level(), this, heard, 3.5)) {
@@ -280,7 +288,7 @@ public class GrumpzillaEntity extends KotmBeast {
 
     private void bell(Vec3 at, int delay) {
         after(delay, () -> {
-            server().sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y + 0.5, at.z, 20, 0.8, 0.4, 0.8, 0.05);
+            fx("hit", at.add(0, 0.5, 0)).dir(new Vec3(0, 1, 0)).send();
             level().playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.SCULK_CATALYST_BLOOM, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.6F);
             int[] st = {3, 0, 0};          // blows left, ringing (ticks to the shriek), rest
             LivingEntity[] heard = {null};
@@ -327,7 +335,7 @@ public class GrumpzillaEntity extends KotmBeast {
         int n = Math.max(1, (int) Math.ceil(d.length() / 1.2));
         for (int i = 1; i <= n; i++) {
             Vec3 at = from.add(d.scale(i / (double) n));
-            server().sendParticles(ParticleTypes.SONIC_BOOM, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+            fx("echo", at).send();
         }
         level().playSound(null, from.x, from.y, from.z, net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 1.3F);
         for (LivingEntity e : KotmFx.around(level(), this, to, 1.8)) if (KotmFx.hit(this, e, dmg(16), true)) KotmFx.fling(e, from, 1.0, 0.4);
@@ -501,14 +509,14 @@ public class GrumpzillaEntity extends KotmBeast {
     private void smash() {
         play("attack_2", 20);
         slowed(24, 6);
-        server().sendParticles(ParticleTypes.ASH, getX(), getY(), getZ(), 20, 1.0D, 1.0D, 1.0D, 1.0D);
+        fx("blast", position()).scale(0.9).send();
         sound(GrumpzillaReg.HIT.get(), 1.0F, 0.5F);
     }
 
     private void crush() {
         play("attack_3", 25);
         slowed(30, 1);
-        server().sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, getX(), getY(), getZ(), 20, 0.5D, 0.5D, 0.5D, 1.0D);
+        fx("blast", position()).scale(1.1).send();
         sound(SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, 1.0F, 0.5F);
     }
 
@@ -516,7 +524,7 @@ public class GrumpzillaEntity extends KotmBeast {
         play("attack_4", 25);
         slowed(24, 6);
         double x = getX(), y = getY(), z = getZ();
-        server().sendParticles(ParticleTypes.ASH, x, y, z, 20, 1.0D, 1.0D, 1.0D, 1.0D);
+        fx("blast", position()).scale(0.8).send();
         sound(GrumpzillaReg.HIT.get(), 1.0F, 0.5F);
         AABB box = new AABB(x - 6.0D, y, z - 6.0D, x + 6.0D, y + 3.0D, z + 6.0D);
         for (LivingEntity t : foes(6.0D)) {

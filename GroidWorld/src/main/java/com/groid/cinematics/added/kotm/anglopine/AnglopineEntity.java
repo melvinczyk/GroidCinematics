@@ -31,6 +31,13 @@ import net.minecraft.world.phys.Vec3;
  * is what reaches a player at range. Not ported: taming, riding, the rider's own roll key (its momentum roll is the same roll), sand healing, the spike drops, rival targets.
  */
 public class AnglopineEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/anglopine/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xE8C77A; }
+
+    @Override
+    public int vfxTint2() { return 0x9CFFC8; }
+
     private static final EntityDataAccessor<Boolean> ROLLING = SynchedEntityData.defineId(AnglopineEntity.class, EntityDataSerializers.BOOLEAN);
     private static final int ROLL_TICKS = 120;
     private static final double ROLL_SPEED = 0.62D;
@@ -76,12 +83,12 @@ public class AnglopineEntity extends KotmBeast {
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("burst", 7, 4, 40, 30, t -> { faceNow(t); burst(); }));
         a.add(Attack.melee("flurry", 7, 3, 60, 71, t -> { faceNow(t); flurry(); }));
-        a.add(Attack.melee("bristle", 9, 3, 200, 64, t -> bristle()));
-        a.add(Attack.ranged("roll", 8, 50, 6, 180, 30, t -> startRoll()));
-        a.add(Attack.ranged("quill_call", 0, 60, 9, 80, 50, t -> quillCall()).when(t -> standing() >= 3));
-        a.add(Attack.ranged("lure", 6, 40, 4, 320, 110, this::lure));
-        a.add(Attack.ranged("burrow", 6, 44, 5, 200, 84, this::burrow));
-        a.add(Attack.ranged("antlion_pit", 0, 30, 5, 360, 160, this::antlionPit));
+        a.add(Attack.melee("bristle", 9, 3, 200, 64, t -> bristle()).tag(KotmBeast.GUARD|KotmBeast.CROWD));
+        a.add(Attack.ranged("roll", 8, 50, 6, 180, 30, t -> startRoll()).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("quill_call", 0, 60, 9, 80, 50, t -> quillCall()).when(t -> standing() >= 3).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("lure", 6, 40, 4, 320, 110, this::lure).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("burrow", 6, 44, 5, 200, 84, this::burrow).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("antlion_pit", 0, 30, 5, 360, 160, this::antlionPit).tag(KotmBeast.CROWD));
     }
 
     private final List<com.groid.cinematics.added.kotm.fx.KotmPropEntity> quills = new java.util.ArrayList<>();
@@ -124,6 +131,7 @@ public class AnglopineEntity extends KotmBeast {
 
     /** The call (its roar: they go at 20): every quill standing in the field tears free and flies at the target, a tick apart. */
     private void quillCall() {
+        fxOn("quills", 0, 0, 0).send();
         roar();
         root(40);
         after(20, () -> {
@@ -138,6 +146,7 @@ public class AnglopineEntity extends KotmBeast {
 
     /** Bristling (k_bristle, three seconds): half of every blow struck at it from close by is lost and the striker is pricked for 8. Enraged, it ends with twelve quills thrown all round. */
     private void bristle() {
+        fxOn("bristle", 0, 0, 0).send();
         bristling = 60;
         play("k_bristle", 64);
         root(60);
@@ -157,6 +166,7 @@ public class AnglopineEntity extends KotmBeast {
      * target from it, and both drift in. After four seconds it pounces from the true one. The false light beats quicker.
      */
     private void lure(LivingEntity t) {
+        fx("lure", position().add(0, 5, 0)).send();
         hidden = 100;
         play("k_lure", 100);
         setInvisible(true);
@@ -218,7 +228,7 @@ public class AnglopineEntity extends KotmBeast {
             }
             double gy = KotmFx.groundY(level(), mound[0].x, getY(), mound[0].z);
             Vec3 m = new Vec3(mound[0].x, gy, mound[0].z);
-            server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, KotmFx.ground(level(), m)), m.x, m.y + 0.2, m.z, 14, 1.2, 0.2, 1.2, 0.3);
+            fx("burrow", position()).send();
             if (tickCount % 4 == 0) { level().playSound(null, m.x, m.y, m.z, SoundEvents.GRAVEL_STEP, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.5F); KotmFx.shake(server(), m, 12, 0.4F, 4); }
         });
         after(56, () -> KotmFx.ring(this, mound[0], 5, 8, palette()));
@@ -398,7 +408,7 @@ public class AnglopineEntity extends KotmBeast {
         after(26, () -> {
             for (LivingEntity t : foes(6.0D + getBbWidth() / 2)) {
                 t.hurt(hit(), 25.0F);
-                server().sendParticles(ParticleTypes.EXPLOSION, t.getX(), t.getY(), t.getZ(), 20, 1.0D, 1.0D, 1.0D, 0.3D);
+                fx("blast", t.position()).scale(0.8).send();
                 level().playSound(null, t.blockPosition(), SoundEvents.GENERIC_EXPLODE, net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 0.8F);
             }
             busy = false;
@@ -421,11 +431,12 @@ public class AnglopineEntity extends KotmBeast {
         if (t == null || distanceTo(t) > 7.0F + getBbWidth() / 2 || t.isBlocking()) return;
         t.invulnerableTime = 0;   // the original's 5 a stab, which vanilla's hit timer would turn into two stabs out of 15
         t.hurt(hit(), 5.0F);
-        server().sendParticles(ParticleTypes.ENCHANTED_HIT, t.getX(), t.getY() + 1.0D, t.getZ(), 5, 0.3D, 0.3D, 0.3D, 0.1D);
         level().playSound(null, t.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, net.minecraft.sounds.SoundSource.HOSTILE, 0.8F, 0.7F + random.nextFloat() * 0.3F);
     }
 
     private void startRoll() {
+
+        fxOn("roll", 0, 0, 0).send();
         rollTime = 0;
         getNavigation().stop();
         play("transform_roll", 27);

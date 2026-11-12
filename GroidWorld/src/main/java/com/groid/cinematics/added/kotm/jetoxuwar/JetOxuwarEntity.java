@@ -35,6 +35,13 @@ import net.minecraft.world.phys.Vec3;
  * buffs, the copper golem build, the copper drops, the Mutated Oxygen throw (a player's item, never the mob's), the captain's voice.
  */
 public class JetOxuwarEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/jetoxuwar/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xFF9A4A; }
+
+    @Override
+    public int vfxTint2() { return 0x7FE8FF; }
+
     private static final EntityDataAccessor<Integer> MODE = SynchedEntityData.defineId(JetOxuwarEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> RUNNING = SynchedEntityData.defineId(JetOxuwarEntity.class, EntityDataSerializers.BOOLEAN);
     private static final double SPRINT_FROM = 16.0D;
@@ -79,13 +86,13 @@ public class JetOxuwarEntity extends KotmBeast {
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.melee("punch", 8, 4, 30, 20, t -> { faceNow(t); punch(); }).when(t -> !fistOut[0] && !fistOut[1]));
         a.add(Attack.melee("kick", 8, 4, 50, 22, t -> { faceNow(t); kick(12); }));
-        a.add(Attack.melee("flurry", 8, 3, 80, 35, t -> { faceNow(t); flurry(); }).when(t -> !fistOut[0] && !fistOut[1]));
-        a.add(Attack.melee("launch", 8, 2, 100, 30, t -> { faceNow(t); launch(); }));
-        a.add(Attack.ranged("afterburner", 5, 30, 7, 90, 22, this::afterburner).then("kick"));
-        a.add(Attack.ranged("rocket_fist", 6, 46, 6, 70, 22, this::rocketFist).when(t -> !dumb && (!fistOut[0] || !fistOut[1])));
-        a.add(Attack.ranged("grapple_claw", 7, 30, 6, 160, 30, this::grapple).when(t -> !dumb && !fistOut[0]));
-        a.add(Attack.ranged("gun_run", 6, 50, 4, 260, 104, this::gunRun).when(t -> !dumb));
-        a.add(Attack.ranged("sentry", 16, 64, 3, 320, 134, this::sentry).when(t -> !dumb));
+        a.add(Attack.melee("flurry", 8, 3, 80, 35, t -> { faceNow(t); flurry(); }).when(t -> !fistOut[0] && !fistOut[1]).tag(KotmBeast.PUNISH));
+        a.add(Attack.melee("launch", 8, 2, 100, 30, t -> { faceNow(t); launch(); }).tag(KotmBeast.PUNISH));
+        a.add(Attack.ranged("afterburner", 5, 30, 7, 90, 22, this::afterburner).then("kick").tag(KotmBeast.GAP));
+        a.add(Attack.ranged("rocket_fist", 6, 46, 6, 70, 22, this::rocketFist).when(t -> !dumb && (!fistOut[0] || !fistOut[1])).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("grapple_claw", 7, 30, 6, 160, 30, this::grapple).when(t -> !dumb && !fistOut[0]).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("gun_run", 6, 50, 4, 260, 104, this::gunRun).when(t -> !dumb).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("sentry", 16, 64, 3, 320, 134, this::sentry).when(t -> !dumb).tag(KotmBeast.GUARD));
         a.add(Attack.ranged("lightning_rod", 0, 40, 3, 300, 34, t -> lightningRod()).when(t -> charge == 0));
         a.add(Attack.ranged("both_fists", 8, 46, 6, 200, 40, t -> { rocketFist(t); after(16, () -> { if (t.isAlive()) rocketFist(t); }); }).when(t -> !dumb && !fistOut[0] && !fistOut[1]).rage());
     }
@@ -181,7 +188,7 @@ public class JetOxuwarEntity extends KotmBeast {
                 p.setYRot((float) (Mth.atan2(vel[0].x, vel[0].z) * Mth.RAD_TO_DEG));
                 p.setXRot((float) (Mth.atan2(vel[0].y, vel[0].horizontalDistance()) * Mth.RAD_TO_DEG));
                 Vec3 tail = p.position().subtract(vel[0].normalize().scale(1.8));
-                server().sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE, tail.x, tail.y, tail.z, 1, 0.1, 0.1, 0.1, 0.01);
+                if (p.tickCount == 1) fxOn(p, "fist_trail", 0, 0, 0).send();
             });
         });
     }
@@ -289,7 +296,7 @@ public class JetOxuwarEntity extends KotmBeast {
         }
         setDeltaMovement(d.normalize().scale(1.4));
         hasImpulse = true;
-        if (tickCount % 2 == 0) server().sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, getX(), getY() + 1, getZ(), 6, 0.6, 0.3, 0.6, 0.02);
+        if (tickCount % 10 == 0) fxOn("jet", 0, 1, 0).dir(getDeltaMovement().scale(-1)).fixedDir().send();
     }
 
     private void fistHome(int k, String wrist) {
@@ -304,8 +311,7 @@ public class JetOxuwarEntity extends KotmBeast {
         KotmFx.prop(this, "oxuwar_slug", from, 1.6F, 50).motion(at.subtract(from).normalize().scale(2.0))
                 .hit(0.9, (p, v) -> { if (KotmFx.hit(this, v, dmg(damage), true)) p.discard(); })
                 .land(p -> {
-                    server().sendParticles(net.minecraft.core.particles.ParticleTypes.LAVA, p.getX(), p.getY(), p.getZ(), 3, 0.1, 0.1, 0.1, 0);
-                    server().sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, KotmFx.ground(level(), p.position())), p.getX(), p.getY() + 0.2, p.getZ(), 6, 0.3, 0.2, 0.3, 0.2);
+                    fx("hit", p.position()).send();
                     p.discard();
                 });
         level().playSound(null, from.x, from.y, from.z, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.HOSTILE, 2F, 1.8F);
@@ -336,7 +342,7 @@ public class JetOxuwarEntity extends KotmBeast {
         hasImpulse = true;
         for (int i = -1; i <= 1; i += 2) {
             Vec3 j = ahead(-0.5, 0.2, i * 0.8);
-            server().sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, j.x, j.y, j.z, 3, 0.2, 0.3, 0.2, 0.02);
+            if (tickCount % 10 == 0) fx("jet", j).dir(new Vec3(0, -1, 0)).send();
         }
         if (hover <= 0 || (hover <= 8 && onGround())) {
             hover = 0;
@@ -357,6 +363,7 @@ public class JetOxuwarEntity extends KotmBeast {
      * on it. Folded, its front is plate: blows from before it are cut to a quarter, blows from behind count a third again.
      */
     private void sentry(LivingEntity t) {
+        fx("sentry", position()).send();
         sentry = 130;
         entityData.set(MODE, 2);
         sound(SoundEvents.PISTON_CONTRACT, 4F, 0.5F);
@@ -381,6 +388,7 @@ public class JetOxuwarEntity extends KotmBeast {
 
     /** The lightning rod (k_rod: the bolt lands at 14): it calls a bolt onto its own raised fist. Whoever is touching it takes the bolt too; its next three blows carry it. */
     private void lightningRod() {
+        fx("bolt", position().add(0, 30, 0)).to(position().add(0, 4, 0)).send(); fxOn("charged", 0, 0, 0).send();
         play("k_rod", 32);
         root(30);
         after(14, () -> {
@@ -398,6 +406,7 @@ public class JetOxuwarEntity extends KotmBeast {
 
     /** The afterburner: a lane is warned for 6 ticks, then it is through it on its jets, striking whatever is in the way and leaving the ground burning. */
     private void afterburner(LivingEntity t) {
+        fxOn("dash", 0, 2, 0).send();
         faceNow(t);
         dashDir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
         play("k_lunge", 24);

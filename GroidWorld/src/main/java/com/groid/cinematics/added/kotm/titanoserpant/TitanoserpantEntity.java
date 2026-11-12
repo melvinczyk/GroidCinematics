@@ -34,6 +34,13 @@ import net.minecraft.world.phys.Vec3;
  * absorb and defeated chain, the water forms, the sleeping and sitting.
  */
 public class TitanoserpantEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/titanoserpant/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0x3AF2B8; }
+
+    @Override
+    public int vfxTint2() { return 0x1A6BFF; }
+
     private static final String[] SKINS = {"titanoserpant", "titanoserpant", "titanoserpant_blue", "titanoserpant_purple", "titanoserpant_green", "titanoserpant_orange", "titanoserpant_gray"};
     /** awaken is 2.25 seconds. */
     private static final int RISE = 45;
@@ -59,10 +66,10 @@ public class TitanoserpantEntity extends KotmBeast {
         a.add(Attack.melee("bite", 5, 6, 16, 18, t -> { faceNow(t); move("bite", 14, 7, () -> bite(2.6, 1.6, 0, 2.4, 14)); }).then("claw"));
         a.add(Attack.melee("claw", 6, 5, 30, 40, t -> { faceNow(t); move("claw", 38, 22, () -> bite(2.8, 1.8, 0, 3.0, 24)); }));
         a.add(Attack.melee("tail_whip", 8, 5, 40, 44, this::tailWhip));
-        a.add(Attack.melee("spin", 8, 4, 100, 42, this::spin));
-        a.add(Attack.ranged("sonar", 4, 44, 5, 220, 140, this::sonar));
-        a.add(Attack.ranged("roar_shove", 0, 14, 2, 300, 66, t -> roar()));
-        a.add(Attack.ranged("quake_rush", 0, 40, 3, 300, 90, this::rush).rage());
+        a.add(Attack.melee("spin", 8, 4, 100, 42, this::spin).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("sonar", 4, 44, 5, 220, 140, this::sonar).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("roar_shove", 0, 14, 2, 300, 66, t -> roar()).tag(KotmBeast.GUARD));
+        a.add(Attack.ranged("quake_rush", 0, 40, 3, 300, 90, this::rush).rage().tag(KotmBeast.GAP));
     }
 
     /** Whoever is within {@code r} of the jaws or claws ({@code fwd} ahead, {@code up} high, {@code side} to its right) is struck. */
@@ -72,7 +79,6 @@ public class TitanoserpantEntity extends KotmBeast {
         for (LivingEntity v : KotmFx.around(level(), this, at, r)) {
             if (!KotmFx.hit(this, v, dmg(damage), true)) continue;
             KotmFx.fling(v, position(), 0.5, 0.2);
-            server().sendParticles(ParticleTypes.CRIT, v.getX(), v.getY() + 1, v.getZ(), 8, 0.4, 0.5, 0.4, 0.3);
             any = true;
         }
         sound(SoundEvents.RAVAGER_ATTACK, 2F, 0.8F);
@@ -90,7 +96,7 @@ public class TitanoserpantEntity extends KotmBeast {
                 if (!KotmFx.hit(this, v, dmg(26), true)) continue;
                 KotmFx.fling(v, position(), 1.5, 0.4);
             }
-            server().sendParticles(ParticleTypes.SWEEP_ATTACK, tail.x, tail.y + 1, tail.z, 6, 2.0, 0.4, 2.0, 0);
+            fx("hit", tail.add(0, 1, 0)).send();
             sound(SoundEvents.RAVAGER_STEP, 3F, 0.6F);
         });
     }
@@ -107,6 +113,7 @@ public class TitanoserpantEntity extends KotmBeast {
                 KotmFx.fling(v, position(), 1.8, 0.5);
             }
             KotmFx.wave(this, position(), 10, 0.8, 1.4, dmg(8), FxPalette.BLUE);
+            fx("blast", position()).send();
             sound(SoundEvents.GENERIC_EXPLODE, 2F, 0.8F);
         });
     }
@@ -121,6 +128,7 @@ public class TitanoserpantEntity extends KotmBeast {
             faceNow(t);
             sound(TitanoserpantReg.SONAR.get(), 4F, 1F);
             KotmFx.wave(this, position(), 30, 1.1, 2.0, dmg(16), FxPalette.BLUE);
+            fxOn("sonar", 0, 2, 0).send();
             KotmFx.shake(server(), position(), 30, 0.8F, 10);
             for (LivingEntity v : KotmFx.around(level(), this, position(), 24)) {
                 KotmFx.fling(v, position(), 0.7, 0.15);
@@ -140,11 +148,13 @@ public class TitanoserpantEntity extends KotmBeast {
                 v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1, false, false));
             }
             KotmFx.wave(this, position(), 18, 0.8, 1.6, dmg(8), FxPalette.BLUE);
+            fx("enrage", position()).send();
         });
     }
 
     /** Enraged: it roars, then comes at the target twice in a row, crawling. */
     private void rush(LivingEntity t) {
+        fxOn("rush", 0, 0, 0).send();
         roar();
         for (int k : new int[] {64, 96}) after(k, () -> {
             LivingEntity v = getTarget() != null ? getTarget() : t;

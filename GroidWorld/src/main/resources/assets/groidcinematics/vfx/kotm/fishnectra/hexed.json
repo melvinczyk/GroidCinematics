@@ -1,0 +1,31 @@
+{
+ "layers": [
+  {
+   "tex": "cf_ringbreak",
+   "emit": {
+    "rate": 0.5
+   },
+   "dur": 60,
+   "life": 10,
+   "size": 3,
+   "orient": "flat",
+   "offset": [
+    0,
+    0.1,
+    0
+   ],
+   "local": true,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

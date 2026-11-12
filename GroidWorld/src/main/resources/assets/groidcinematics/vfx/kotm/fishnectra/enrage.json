@@ -1,0 +1,96 @@
+{
+ "layers": [
+  {
+   "tex": "rune",
+   "emit": {
+    "burst": 1
+   },
+   "orient": "flat",
+   "life": 30,
+   "size": 12,
+   "rot": 0,
+   "spin": 5,
+   "offset": [
+    0,
+    0.08,
+    0
+   ],
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "streak",
+   "emit": {
+    "rate": 10
+   },
+   "dur": 30,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "shape": {
+    "type": "ring",
+    "r": 5
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.2,
+     0.4
+    ],
+    "spread": 30
+   },
+   "life": [
+    10,
+    16
+   ],
+   "size": [
+    0.2,
+    0.3
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     0.4,
+     "tint2"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "stretch": 3
+  }
+ ]
+}

@@ -30,6 +30,13 @@ import net.minecraft.world.phys.Vec3;
  * saw drop, the item menus, the Caligan Green and Dark Blue as separate entities.
  */
 public class CaliganEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/caligan/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xFF7A2A; }
+
+    @Override
+    public int vfxTint2() { return 0xF2E6C8; }
+
     /** The original's mummy rise takes 72 ticks. */
     private static final int RISE = 72;
 
@@ -62,11 +69,11 @@ public class CaliganEntity extends KotmBeast {
         a.add(Attack.melee("claw", 8, 6, 20, 24, t -> { faceNow(t); move("attack", 30, 12, () -> arm(5.5, 5, 0, 5, 22, 0.9, 0.3)); }).then("slash"));
         a.add(Attack.melee("slash", 9, 5, 30, 34, t -> { faceNow(t); move("attack2", 30, 14, () -> arm(6, 6, 1.5, 5.5, 30, 1.2, 0.4)); }));
         a.add(Attack.melee("double_slash", 9, 4, 80, 64, this::doubleSlash));
-        a.add(Attack.melee("buzz_saw", 8, 4, 160, 88, this::buzzSaw));
-        a.add(Attack.melee("twister", 9, 3, 200, 90, this::twister));
-        a.add(Attack.ranged("flying_saw", 6, 40, 4, 220, 110, this::flyingSaw));
-        a.add(Attack.ranged("lazer", 8, 70, 6, 120, 76, this::lazer));
-        a.add(Attack.ranged("shotgun", 5, 36, 6, 90, 58, this::shotgun));
+        a.add(Attack.melee("buzz_saw", 8, 4, 160, 88, this::buzzSaw).tag(KotmBeast.PUNISH));
+        a.add(Attack.melee("twister", 9, 3, 200, 90, this::twister).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("flying_saw", 6, 40, 4, 220, 110, this::flyingSaw).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("lazer", 8, 70, 6, 120, 76, this::lazer).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("shotgun", 5, 36, 6, 90, 58, this::shotgun).tag(KotmBeast.ANTI_AIR));
         a.add(Attack.ranged("roar_wave", 0, 22, 2, 400, 70, t -> roar()).rage());
     }
 
@@ -87,7 +94,6 @@ public class CaliganEntity extends KotmBeast {
         for (LivingEntity v : KotmFx.around(level(), this, at, r)) {
             if (!KotmFx.hit(this, v, dmg(damage), true)) continue;
             KotmFx.fling(v, position(), out, lift);
-            server().sendParticles(ParticleTypes.CRIT, v.getX(), v.getY() + 1, v.getZ(), 12, 0.4, 0.5, 0.4, 0.3);
             any = true;
         }
         sound(SoundEvents.PLAYER_ATTACK_STRONG, 2F, 0.5F);
@@ -104,6 +110,7 @@ public class CaliganEntity extends KotmBeast {
 
     /** The saw out in front (buzz-saw, the original's one damage point a tick for a second): it grinds whoever stands in the arc and chews the ground. */
     private void buzzSaw(LivingEntity t) {
+        fxOn("saw", 2, 5, 0).send();
         faceNow(t);
         play("buzz-saw", 84);
         root(84);
@@ -118,8 +125,7 @@ public class CaliganEntity extends KotmBeast {
         for (LivingEntity v : KotmFx.around(level(), this, at, 4.5)) {
             if (KotmFx.hit(this, v, dmg(damage), true)) KotmFx.fling(v, position(), 0.35, 0.1);
         }
-        server().sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 18, 1.5, 1, 1.5, 0.5);
-        server().sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 12, 1.2, 0.8, 1.2, 0.4);
+        fx("hit", at).send();
         sound(SoundEvents.GRINDSTONE_USE, 3F, 0.7F);
     }
 
@@ -135,6 +141,7 @@ public class CaliganEntity extends KotmBeast {
                 KotmFx.fling(v, position(), 2.0, 0.55);
             }
             KotmFx.wave(this, position(), 14, 0.8, 1.8, dmg(14), FxPalette.ORANGE);
+            fx("twister", position()).send();
             KotmFx.shake(server(), position(), 30, 1.0F, 14);
             sound(SoundEvents.GENERIC_EXPLODE, 3F, 0.6F);
         });
@@ -183,6 +190,7 @@ public class CaliganEntity extends KotmBeast {
             Vec3 from = ahead(3.5, 9.5, 0), to = v.position().add(0, v.getBbHeight() * 0.5, 0);
             Vec3 dir = to.subtract(from).normalize().scale(2.2);
             KotmFx.orb(this, from, dir, 1.3F, dmg(24), 2.6F, FxPalette.RED);
+            fx("hit", from).dir(dir).send();
             sound(CaliganReg.BEAM.get(), 4F, 1F);
         });
     }
@@ -202,7 +210,7 @@ public class CaliganEntity extends KotmBeast {
                 KotmFx.orb(this, from, d, 0.55F, dmg(9), 1.0F, FxPalette.GOLD);
             }
             sound(CaliganReg.GUN.get(), 4F, 0.9F);
-            server().sendParticles(ParticleTypes.FLAME, from.x, from.y, from.z, 20, 0.3, 0.3, 0.3, 0.2);
+            fx("hit", from).send();
             fling(this, -aim.x * 0.3, 0.1, -aim.z * 0.3);
         });
     }
@@ -214,6 +222,7 @@ public class CaliganEntity extends KotmBeast {
         KotmFx.shake(server(), position(), 40, 1.1F, 30);
         after(20, () -> {
             KotmFx.wave(this, position(), 20, 0.8, 2.2, dmg(10), FxPalette.ORANGE);
+            fx("enrage", position()).send();
             for (LivingEntity v : KotmFx.around(level(), this, position(), 18)) {
                 KotmFx.fling(v, position(), 0.9, 0.2);
                 v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1, false, false));
@@ -232,7 +241,7 @@ public class CaliganEntity extends KotmBeast {
         shield(50, 0F);
         sound(CaliganReg.ROAR.get(), 5F, 0.6F);
         sound(SoundEvents.ANVIL_PLACE, 4F, 0.5F);
-        server().sendParticles(ParticleTypes.CRIT, getX(), getY() + 6, getZ(), 60, 2.5, 4, 2.5, 0.4);
+        fx("enrage", position().add(0, 6, 0)).send();
     }
 
     @Override

@@ -1,4 +1,4 @@
-801	
+802	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -834,7 +834,7 @@
 2	!abyss_team
 24	!creative
 24	!spectator
-27	#
+28	#
 1	# What the Wisp learned from 'did you mean...?' answers. INTENT|yeses|words, or !INTENT|words for a no. Safe to edit or delete (server restart to reload).
 1	##
 2	########
@@ -903,7 +903,7 @@
 1	%s[%s %.1fx%.1f @%.1f,%.1f,%.1f] 
 1	%s_%02d.png
 1	&
-31	'
+32	'
 1	' 
 1	' (its mod is missing).
 1	' (looked in 
@@ -914,6 +914,7 @@
 1	' in manual test mode.
 3	' in the 
 1	' in this pack
+1	' is not a sprite layer
 1	' is not allowed for 
 2	' is not registered
 1	' means 
@@ -1105,7 +1106,7 @@
 1	)|(?<equip>(?:
 1	)|(?<mob>
 1	)|(?<thing>
-4	*
+5	*
 1	*=
 1	*bobs happily* ...I didn't do that. Nobody saw that.
 1	*dims a little*
@@ -1359,7 +1360,7 @@
 2	.idle
 1	.ingredients
 2	.jar
-10	.json
+12	.json
 2	.m3h.
 11	.nbt
 1	.nbt from 
@@ -1367,7 +1368,7 @@
 1	.part
 4	.passive
 1	.pdb
-175	.png
+176	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1382,11 +1383,12 @@
 1	.walk
 1	.wav
 1	.zip
-42	/
+45	/
 1	/=
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Nether Attributes.zip
+1	/_
 1	/assets/
 1	/assets/asterion/geckolib/models/physics/
 1	/assets/asterion/textures/physics/
@@ -1693,7 +1695,7 @@
 1	9nova_red
 1	9sweep_mad
 1	9x5
-29	:
+31	:
 48	: 
 1	: +
 1	: 3D field attachment must be 0
@@ -1701,6 +1703,7 @@
 1	: LEFT THE WORLD  reason 
 1	: NO BOSS came with the structure
 1	: \\"
+1	: a particle's life is a number or a range, not a curve
 1	: absorption (
 1	: after the idle reset 
 1	: as summoned          
@@ -1721,6 +1724,8 @@
 1	: in your pack, no free slot for it.
 1	: max health (
 1	: no boss from the structure alone, placing its mob piece  
+1	: no layer named '
+1	: no layers
 1	: not a living entity
 1	: not in this game (mod absent or id different)
 1	: placing  
@@ -1733,6 +1738,7 @@
 1	: selected slot (
 1	: sound '
 1	: sound cue at 
+1	: sub-emitter '
 1	: summon 
 1	: the arena is cleared
 1	: the marked sword is back, no kit sword
@@ -2934,6 +2940,7 @@
 1	Enough. I'm gone. You know where the 'sorry' is.
 2	EnrageTicks
 1	Enter, clicking away or closing applies a change at once (damage caps as you type); the server saves it
+1	Entity
 1	Entity being rendered
 4	EntityHIT
 3	EntityScale
@@ -7016,6 +7023,7 @@
 1	[SEP]
 1	[UNK]
 1	[Wisp] 
+1	[[0,0],[0.1,1],[1,0]]
 1	[\\\\r\\\\n\\\\t|]+
 1	[^0-9]
 2	[^a-z ]
@@ -7542,6 +7550,10 @@
 1	[trophy] groid_trophies.json unreadable: {}
 1	[twisted] could not begin its intro: {}
 1	[twisted] could not reach its cooldowns (its skills keep their own pace): {}
+1	[vfx] no effect '{}'
+1	[vfx] sprites manifest
+1	[vfx] {} effects, {} sprites
+1	[vfx] {}: {}
 1	[view] ending {}'s view after an error
 1	[viewtest] {}
 1	[weapons] could not draw {} ourselves
@@ -8158,7 +8170,7 @@
 1	allium
 1	allowTerrainChanges
 2	along
-2	alpha
+3	alpha
 1	alpha life
 1	alpha pace
 1	alpha_0_pair.png
@@ -8276,6 +8288,7 @@
 1	and the column will walk until it finds a village.
 1	and ventory
 1	andesite
+1	angle
 2	anglopine
 1	anglopine_dead
 1	anglopine_hurt
@@ -8287,7 +8300,7 @@
 2	angry
 1	anguirus
 1	anguirus_fish
-2	anim
+3	anim
 3	animID
 1	anim_bosses_rise/entity/knight_boss.animation.json
 1	animal
@@ -8486,7 +8499,8 @@
 1	annihilation_laser_charge
 5	annihilation_pursuer
 1	annihilation_team
-1	annihilator
+2	annihilator
+1	annihilator_charge
 1	announce
 1	annoyed
 2	annoying
@@ -8821,7 +8835,7 @@
 1	asterion_sheathe_axe
 1	asterion_sheathe_swords
 1	asterion_smoke_belch
-25	at
+26	at
 2	at %.2f %.2f %.2f yaw %.1f
 1	at 10 hits; this is about 3x that.
 1	at 6 hits; this is about 3x that, since a Minecraft boss is hit more
@@ -9183,6 +9197,7 @@
 2	axe_scale
 1	axe_throw
 1	axes
+1	axisDir
 2	ay
 1	ay my bro
 1	aye
@@ -9282,7 +9297,7 @@
 1	babble
 1	babbling
 2	baby
-15	back
+16	back
 1	back off
 1	back on
 1	back to normal
@@ -9354,6 +9369,7 @@
 1	ban_pet
 1	ban_rec_
 1	ban_trash_fall
+1	band
 1	bandage
 1	bane_of_arthropods
 11	banner
@@ -9527,7 +9543,7 @@
 15	beast
 4	beastkit
 1	beasts
-3	beat
+4	beat
 1	beat in
 1	beat it
 2	beaten
@@ -9674,26 +9690,26 @@
 1	bites with his left head
 1	bites with his middle head
 1	bites with his right head
-10	black
+11	black
 16	black_hole
 1	black_hole_controller
 1	black_star_cascade
 3	black_sun_collapse
 4	blackflame_wave
-1	blackout
+2	blackout
 1	blackstone
 1	blackstone_pillar
 7	blade
 3	blade_draw
 9	blades
 2	blank
-9	blast
+30	blast
 1	blast_protection
 1	blazing_edict
 1	blazing_fire_ball
 7	bleed
 2	bleeding
-1	blend
+2	blend
 2	bless
 1	bless up
 1	bless you
@@ -9701,7 +9717,7 @@
 1	blinded
 2	blindhustler
 1	blindhustler   3:34
-11	blink
+13	blink
 5	block
 1	block.
 2	block.anvil.break
@@ -9807,7 +9823,7 @@
 2	boi
 2	boii
 1	bolstering
-1	bolt
+2	bolt
 1	bond_
 1	bond_adores
 1	bond_friendly
@@ -9914,14 +9930,14 @@
 1	both_sides
 3	bottle
 1	boulderroll
-2	bounce
+3	bounce
 2	bounties
 1	bouquet
 1	bout
 15	bow
 1	bow_sub
 1	bows
-5	box
+7	box
 2	boxes
 1	boyo
 1	bozo
@@ -9935,7 +9951,7 @@
 2	bramble_wall
 2	branch_link
 2	branch_share
-2	branches
+3	branches
 10	brand
 6	brave
 1	brave_ambient
@@ -9946,7 +9962,7 @@
 1	brazier_fire
 1	brb
 1	brb afk
-9	breach
+11	breach
 2	breaching
 1	bread
 1	break
@@ -9957,6 +9973,7 @@
 16	breath
 4	breathEnd
 1	breath_azazel
+1	breath_charge
 3	breath_forward
 5	breath_mid
 1	breath_particle
@@ -9968,6 +9985,7 @@
 2	breh
 1	briefly during a charge; the deeper he goes the harder he climbs out.
 1	brig
+1	bright
 1	brign
 11	bring
 1	bring it
@@ -9976,7 +9994,7 @@
 2	bringing
 1	brings
 1	brink
-1	bristle
+2	bristle
 6	bro
 1	bro is goated
 1	broad_cant_boost
@@ -10018,6 +10036,7 @@
 1	bruvva
 1	bsdegt
 2	bubble_net
+1	bubbles
 5	bucket
 1	bucket's
 1	buckets
@@ -10025,6 +10044,7 @@
 4	buddy
 1	buff
 1	buff_fading
+1	buffet
 7	build
 1	builder
 1	builder_catacombs
@@ -10047,10 +10067,10 @@
 1	bullfango
 1	bullfangotexture
 1	bulwark
-2	burn
+4	burn
 2	burning
-16	burrow
-8	burst
+17	burrow
+10	burst
 1	burst,flurry,roll,roar
 1	burst>settle
 1	burst>sink
@@ -10329,6 +10349,7 @@
 1	cd
 1	cease
 4	celebrate
+1	cell
 4	center
 1	center_head
 11	centeredbod
@@ -10369,7 +10390,7 @@
 3	charge_running
 7	charge_start
 1	chargebiped
-1	charged
+2	charged
 1	chargedbrave
 1	chargedlastofdeepslate
 1	chargequad
@@ -10659,7 +10680,8 @@
 1	collect the loot
 1	collectin
 2	collecting
-7	color
+1	collide
+8	color
 1	colored_entity_glow
 1	colossus
 3	colour
@@ -10806,7 +10828,7 @@
 1	couldnt do (?:this|it) without you
 1	council
 1	counsel
-21	count
+22	count
 1	count as fighting, in blocks. Large by default, since he covers ground
 1	countdown
 1	counter_
@@ -11079,6 +11101,9 @@
 4	curses
 1	custom
 12	cut
+2	cut_l
+1	cut_low
+1	cut_r
 1	cutie
 5	cutscene
 4	cutscene_part1
@@ -11172,7 +11197,7 @@
 1	darkblue
 1	darkprism
 1	darwin
-5	dash
+6	dash
 7	dashTargetX
 7	dashTargetY
 7	dashTargetZ
@@ -11231,7 +11256,7 @@
 1	dead_wood_stairs
 1	deal
 1	dear
-107	death
+109	death
 1	death count
 1	death.sub
 4	death/leaf_0_effects_0
@@ -11313,6 +11338,7 @@
 3	defence
 1	defend
 1	defense
+1	delay
 5	delayed_lightning
 2	delete
 1	delete spot
@@ -11429,6 +11455,7 @@
 1	dies or leaves.
 1	difficulty hard
 1	difficulty normal
+1	dig
 1	dilated_blacklist
 1	diliver
 9	dim
@@ -11649,7 +11676,7 @@
 1	dont talk
 1	dont vanish
 1	donut
-2	doom
+3	doom
 1	doom_rune
 3	door
 1	door began
@@ -11665,6 +11692,7 @@
 1	door_smoke
 1	doors_remembrance.png
 1	doors_start.png
+1	dorsal
 3	double
 1	double_slash
 1	doughnut
@@ -11681,6 +11709,7 @@
 1	draconian_swarm_idle2
 3	draconic_soul_fragment
 2	draft
+1	drag
 3	dragan
 1	dragan_beam
 1	dragan_better_25
@@ -11777,6 +11806,7 @@
 1	drone_column
 1	drone_ring
 1	drone_ring,drone_column,comb_cell,sting_dive
+1	drones
 15	drop
 1	drop a waypoint
 1	dropped
@@ -11827,7 +11857,7 @@
 1	dunno
 1	duplicate attack id '
 1	duplicator_tree_blacklist
-1	dur
+3	dur
 2	durability
 3	duration
 6	durationMs
@@ -11924,7 +11954,7 @@
 1	easter_bunny_spawn_egg_blacklist
 6	eat
 2	ebony_arrow
-12	echo
+14	echo
 1	echo:
 2	echoChargesFed
 3	echo_blast
@@ -11936,7 +11966,7 @@
 1	echo_star_blast
 3	echo_volley
 13	echoes
-6	eclipse
+7	eclipse
 1	ecsort
 1	ecto
 1	edge
@@ -12081,6 +12111,7 @@
 2	emerald
 6	emerge
 2	emergency
+2	emit
 1	emitter
 1	emitter_left
 1	emitter_right
@@ -12180,7 +12211,7 @@
 1	enough glowing
 1	enough that an empty one means a wipe rather than someone briefly
 1	enough, because dragon overhaul datapacks play their own death audio
-10	enrage
+14	enrage
 3	enraged_air_orb
 1	enraged_front_bite_base
 1	enraged_front_bite_fail
@@ -12896,7 +12927,7 @@
 21	fire_sword
 7	fire_sword_mirrored
 3	fire_wave
-12	fireball
+14	fireball
 1	fireballDamage
 1	fireballHealthThreshold
 1	fireballIntervalTicks
@@ -12924,6 +12955,7 @@
 5	fissure
 1	fissure_ring
 1	fist bump
+1	fist_trail
 1	fitch
 5	five
 1	fix_test
@@ -12949,7 +12981,7 @@
 1	flamed_upgrade_smithing_template
 1	flap(fly_overlay)
 3	flapping
-2	flare
+3	flare
 1	flarevein
 1	flash
 3	flash_left
@@ -13094,7 +13126,7 @@
 2	fragment_cluster
 2	fragment_hoard
 8	fragments
-1	frames
+2	frames
 2	frd_hound
 2	frd_scout
 1	freakager
@@ -13313,7 +13345,7 @@
 3	garbage
 1	gard
 1	garrison
-6	gate
+7	gate
 1	gate_
 1	gate_hall,threshing_floor,bull_gate
 3	gated
@@ -13585,7 +13617,7 @@
 1	glimmer_augment_frog
 1	glimmer_augment_ouranwood_deer
 2	glitch
-16	glow
+18	glow
 2	glow_berries
 2	glow_ink_sac
 66	glowing
@@ -13673,7 +13705,7 @@
 1	good|cool|smart|funny|good player|bad player|noob|pro|good at this|bad at this|awesome|great|the best|skilled|strong|rate|enough|fun|helpful|kind|nice|good person|a good person|how good am i|doing
 1	gooped_attack_speed
 1	gooped_movement_speed
-2	gore
+4	gore
 1	gore,roar,ability,bellow,punch,fly,gift
 1	gossip_bad
 1	gossip_good
@@ -13725,6 +13757,7 @@
 1	gravel
 1	graves
 15	gravitic_upheaval
+1	gravity
 1	gravityAuraEnabled
 1	gravityAuraRange
 2	gravity_gun_blacklist
@@ -14106,7 +14139,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-495	groidcinematics
+498	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -14420,7 +14453,7 @@
 1	group_a
 1	group_b
 1	grove
-4	grow
+5	grow
 5	growl
 1	grub
 8	grug
@@ -14515,7 +14548,7 @@
 1	gun_damage
 1	gun_run
 1	gunpowder
-2	gust
+4	gust
 2	guy
 1	gve
 1	gvie
@@ -14684,7 +14717,7 @@
 1	headsup
 1	head|neck|chin|tusks|head_ice
 1	head|neck|chin|tusks|head_ice|body|back|shell|belly|mud_body|body_ice|front.*
-15	heal
+16	heal
 1	heal me again
 1	heal me automatically
 1	heal me when i need it
@@ -14751,7 +14784,7 @@
 1	heeling
 1	heh
 1	hehe
-5	height
+6	height
 3	heirloom
 1	heirloom_material
 1	hel
@@ -14869,6 +14902,7 @@
 2	hex
 1	hex,sting,double,rays
 1	hex_sigil
+1	hexed
 11	hey
 1	hey buddy
 1	hey pal
@@ -14925,7 +14959,7 @@
 1	his maximum. Calamity uses 0.75.
 1	hiss
 4	history
-1	hit
+21	hit
 1	hit 
 1	hit, so changes apply immediately.
 1	hit_effect
@@ -15400,12 +15434,12 @@
 3	immortal_wake
 1	imo
 14	impact
-2	impale
+4	impale
 1	impaling
 2	imperial_halo_barrage
 1	impersonate
 2	impression
-79	in
+80	in
 1	in 
 1	in for you. He is 340 blocks long, so which end is near you matters
 1	in the 
@@ -15420,6 +15454,7 @@
 1	in vent ory
 1	in ventory
 120	in1
+1	in3
 3	inFire
 3	inWall
 64	in_boss_fight
@@ -15459,6 +15494,7 @@
 1	ingot
 2	ingredients
 1	ingredients for
+1	inherit
 1	init
 1	initialPrompt
 1	initializeFullyAwakened
@@ -15684,13 +15720,14 @@
 359	jaw
 1	jelly
 1	jest
-1	jet
+4	jet
 1	jet_jag
 1	jet_jag_e
 1	jet_oxuwar
 1	jetpack_thrust
 5	jig
 1	jira
+1	jitter
 1	jock
 2	joke
 1	journal
@@ -16081,6 +16118,7 @@
 1	kotm.cam
 1	kotm.moves
 1	kotm.only
+3	kotm/
 6	kotm_
 1	kotm_anglopine
 1	kotm_anguirus
@@ -16185,7 +16223,7 @@
 1	large
 2	large_smoke
 1	lark
-17	laser
+18	laser
 1	laserDamage
 4	laserEnd
 1	laserR
@@ -16226,6 +16264,7 @@
 1	lava_eater
 1	lavender
 1	lay>~smoulder
+1	layers
 2	lazer
 3	lead
 1	leader down; {} crumble
@@ -16473,7 +16512,7 @@
 1	leivekilthtailmodel
 1	lel
 2	lemme
-1	len
+4	len
 3	lend
 5	length
 8	lerp_mode
@@ -16515,7 +16554,7 @@
 1	libvosk.so
 3	lich
 1	lich_trespasser
-10	life
+14	life
 1	life %d move %-10s %-36s via %-40s %8.2f  = %.3f x attack %.2f
 1	life %d phase %d state %s hp %.0f/%.0f last %s next %d candles %d bound %d adds %d pending %d banners %d souls %d open %s ward %.2f
 1	life is good right now
@@ -16621,7 +16660,7 @@
 1	lily_pad
 1	lime
 1	line_width
-4	linear
+5	linear
 2	lines
 2	linger
 2	link_max
@@ -16645,6 +16684,7 @@
 1	lo
 1	loadLibrary
 3	lob
+1	local
 5	locate
 1	location
 2	lock
@@ -16708,7 +16748,7 @@
 1	looking
 1	looks
 9	loom
-23	loop
+24	loop
 1	loop the loop
 3	loop2
 2	loops
@@ -16990,7 +17030,7 @@
 2	lumen
 4	lunar
 5	lunge
-2	lure
+3	lure
 2	lurk
 1	lute
 2	luv u
@@ -17205,7 +17245,7 @@
 1	math
 1	mats
 2	maul
-9	max
+10	max
 1	maxBeamTime
 1	maxBeamsPerVolley
 1	maxConcurrentFireballs
@@ -17336,7 +17376,7 @@
 1	memory_orb_esoteric
 1	memory_orb_heirloom
 1	memory_test
-9	mend
+10	mend
 1	mended_mind
 3	mending
 1	mentor
@@ -17692,7 +17732,7 @@
 2	minute
 2	minutes
 1	mirage
-1	mirror
+4	mirror
 2	mirror_chariot
 3	mirrors
 2	misc.angry_roar
@@ -17731,7 +17771,7 @@
 2	mod
 2	modMobGriefing
 1	modd
-9	mode
+10	mode
 5	model
 4	model.bin
 4	model.onnx
@@ -17881,6 +17921,7 @@
 1	mutantmore:mutant_wither_skeleton=4
 1	mute
 1	mute yourself
+1	muzzle
 18	my
 3	my 
 1	my (?:best friend|bestie|buddy)
@@ -17954,7 +17995,7 @@
 3	naga
 1	nagging
 5	nah
-92	name
+93	name
 1	named
 57	nameless
 9	nameless2
@@ -18333,6 +18374,7 @@
 1	nobody likes me
 2	nobody likes you
 1	nocine
+1	noise
 25	none
 1	none loaded
 1	nonesuch
@@ -18360,6 +18402,7 @@
 1	nostril
 4	not
 1	not (?:a )?good day
+1	not a colour: 
 1	not affected.
 1	not for it: '%s' (%s %.1f, convo %s)
 1	not green, yellow
@@ -18465,6 +18508,7 @@
 4	offering
 1	offf
 2	offhand
+2	offset
 1	offsets_per_tick
 1	often. Under INTERVAL each taunt counts as one hit instead.
 6	og_abyss_watchers
@@ -18512,6 +18556,7 @@
 1	on god
 1	on my way
 1	on your own
+1	onDir
 3	onFire
 1	onFlap
 1	onWeaponSwing
@@ -18619,6 +18664,7 @@
 2	organise
 2	organize
 1	organized
+1	orient
 1	orig
 5	origin
 1	original
@@ -18640,9 +18686,10 @@
 1	ouros_
 2	ouros_cast
 2	ouros_storm
-4	out
+5	out
 1	out of air
 1	out of me
+1	out3
 3	outOfWorld
 1	outer
 1	outer.png
@@ -18802,7 +18849,7 @@
 1	paralysis_immune
 11	parent
 2	park
-1	parry
+3	parry
 1	parryTicks
 1	part
 2	participants
@@ -18860,7 +18907,7 @@
 10	pet
 1	petal
 1	petal_drift
-1	petals
+2	petals
 2	petrified_gladiator
 2	ph
 7	phantom
@@ -18965,8 +19012,9 @@
 1	pioneer
 1	pipe down
 1	piss off
+1	piston
 2	piston_fist
-2	pit
+4	pit
 5	pitch
 1	pitch_span
 2	pitch_steps
@@ -19046,7 +19094,7 @@
 1	point that out
 1	pointed_dripstone
 1	pointer
-10	poison
+11	poison
 1	poison_area
 1	poison_spit_pr
 2	poisoned
@@ -19193,7 +19241,7 @@
 1	psychic
 1	pudding
 1	pufferfish
-2	pull
+3	pull
 1	pull out
 3	pullTimer
 1	pull_axe_from_back
@@ -19203,7 +19251,7 @@
 1	pulse_
 1	pumpkin_pie
 1	pumpkin_seeds
-6	punch
+7	punch
 1	punch combo
 2	punch_hard_hit
 1	punch_single
@@ -19227,7 +19275,7 @@
 2	pyre_snatch
 1	q
 1	quads
-9	quake
+10	quake
 1	quake_rush
 8	queen
 1	queen_beam_end
@@ -19267,6 +19315,7 @@
 1	quiet down
 1	quill_call
 2	quill_volley
+1	quills
 1	quip
 1	quipping
 5	quips
@@ -19276,7 +19325,8 @@
 2	qx
 2	qy
 2	qz
-11	r
+12	r
+1	r0
 1	r_arm
 1	r_arm2
 1	r_arm3
@@ -19299,8 +19349,9 @@
 1	rabbit_hide
 1	race
 1	radiance
-10	radius
+11	radius
 1	radius is speed / radians(rate), so lower values give wider arcs and
+1	radiusTop
 1	radius_blocks
 1	ragdoll_explosion
 1	ragdoll_impulse
@@ -19313,6 +19364,7 @@
 1	raid raiders pillager pillagers
 2	raidSpawnIntro
 1	raiders
+1	rail_charge
 1	rail_lasers
 1	rail_mortar
 7	rain
@@ -19344,7 +19396,7 @@
 2	rampage
 3	rampart
 1	rancor_storm
-16	random
+17	random
 2	random_phase
 1	randomly
 4	range
@@ -19361,6 +19413,7 @@
 1	rare_material
 1	rarely
 17	rarity
+1	rate
 8	rathalos
 1	rathalos.animation.json
 1	rathalos.geo.json
@@ -19510,6 +19563,7 @@
 1	reinforced_polished_deepslate_slab
 1	reinforced_polished_deepslate_stairs
 1	reinforced_polished_deepslate_wall
+1	rejitter
 1	relax
 2	relay
 5	relic
@@ -19565,7 +19619,7 @@
 1	rendertype_entity_refraction
 1	rending
 1	repair
-1	repeat
+2	repeat
 1	replace
 1	require
 1	requireAzazelDead
@@ -19971,7 +20025,7 @@
 1	rofl
 2	rogue
 2	role
-9	roll
+10	roll
 1	roll,quill_call,lure,burrow
 3	roll_end
 3	roll_start
@@ -19990,11 +20044,11 @@
 4	root_skeleton
 3	root_skeleton2
 2	root_snare
-1	roots
+3	roots
 1	rose_bush
 2	roster
 2	rosters
-2	rot
+3	rot
 1	rotate_y
 14	rotation
 1	rotationLead
@@ -20078,8 +20132,9 @@
 9	running_to_thrust
 3	runs
 1	rupture
-20	rush
+21	rush
 1	rush_charge
+1	rush_dust
 2	rx
 2	ry
 2	rz
@@ -20157,6 +20212,7 @@
 1	saved_thanked
 1	saved_what
 1	saving
+1	saw
 1	saw_disc
 7	say
 3	say CHECK 
@@ -20213,6 +20269,7 @@
 1	screenShakeStrength
 1	screw you
 1	scripted_death
+1	scroll
 2	scrollBlacklist
 2	scroll_binder
 1	sculk_bell
@@ -20276,6 +20333,7 @@
 1	segmentDamageToHeadRatio
 1	segmentSpacing
 1	segment_break
+1	segments
 1	segments still counts once, so this only scales damage.
 1	seismicWaveList
 3	seismic_roar
@@ -20290,7 +20348,7 @@
 1	sentinel_death
 1	sentinel_hurt
 1	sentinel_start_charging
-2	sentry
+3	sentry
 5	seraph
 2	seraphic_comet
 3	server
@@ -20380,6 +20438,7 @@
 1	shale_bricks
 1	shale_slab
 1	shalker
+2	shape
 2	shardfall
 2	share
 1	shared per encounter phase; one third of the Netherite Monstrosity's 600
@@ -20514,7 +20573,8 @@
 1	sits down / gets up
 5	six
 3	sixty
-8	size
+10	size
+1	sizeLife
 1	size_changing_immune
 4	skarrier_mobs
 1	skedaddle
@@ -20803,7 +20863,7 @@
 1	small_aoe
 1	small_end_islands
 4	small_lightning
-18	smash
+19	smash
 1	smash,crush,shove,roar,atomic,sprint
 1	smash,uppercut,push,sweep,launch,drive,jump,block,beam
 2	smashAt
@@ -20814,7 +20874,7 @@
 1	smithing_table
 15	smoke
 1	smoke_particle
-1	smooth
+2	smooth
 1	smth
 1	snack
 2	snag
@@ -20828,7 +20888,7 @@
 1	sned
 2	sneeze
 1	snet
-4	sniff
+5	sniff
 1	sniff_and_dig
 1	snifferous
 1	snifferous_e
@@ -20985,7 +21045,7 @@
 1	something great happened
 1	sometimes
 4	somewhere
-1	sonar
+2	sonar
 1	sonarblast
 1	song
 1	sonicBoomCooldown
@@ -21081,7 +21141,7 @@
 1	space_fracture
 1	spacing
 1	spade
-1	span
+2	span
 1	spare
 1	spared
 1	spark
@@ -21093,7 +21153,7 @@
 1	spawn_idle
 3	spawn_rate_config.json
 1	spawnall
-2	spawned
+3	spawned
 1	spawned boss: one already in the world keeps its current health and
 16	spawning
 4	spawning2
@@ -21121,7 +21181,7 @@
 1	special_attack_follow_up@25
 1	special_attack_full
 3	special_controller
-10	speed
+11	speed
 1	speedTenths
 8	spellLevel
 3	spell_caster_trap_config.json
@@ -21137,7 +21197,7 @@
 1	spikes2
 1	spikes3
 1	spikes4
-23	spin
+24	spin
 1	spinAttackCooldown
 2	spin_x
 2	spin_y
@@ -21146,6 +21206,7 @@
 23	spine2
 2	spine3
 1	spine_recall
+1	spines
 24	spinning
 3	spinning/leaf_5_effects_0
 11	spinning_active
@@ -21187,7 +21248,7 @@
 1	spotlight
 2	spotter_flare
 3	spray
-1	spread
+2	spread
 1	spread>~churn
 1	spread>~seethe
 1	spreadplayers 16 0 0 1 false @s
@@ -21297,7 +21358,7 @@
 1	steam_projectile
 3	steam_rupture
 1	steel_touched
-5	step
+6	step
 2	step threw 
 1	stepped off, nothing opens
 1	stepping away.
@@ -21313,7 +21374,7 @@
 2	still
 1	still in the delve or home
 1	still>slump
-14	sting
+15	sting
 2	sting_dive
 3	stinger
 1	stinky_repelled_hostiles
@@ -21417,6 +21478,7 @@
 1	stray_summoner_scroll
 6	streak
 4	strength
+1	stretch
 1	stride
 1	strider
 17	strike
@@ -21436,7 +21498,7 @@
 1	stuff you brought
 1	stuffed
 1	stuffs
-6	stun
+7	stun
 5	stunCOUNTER
 1	stun_star
 1	stunned
@@ -21448,7 +21510,7 @@
 1	stupid thing
 1	stupid wisp
 4	stygian_zinogre
-1	sub
+3	sub
 2	subsonic
 1	subtitles by the amara.org community
 1	suck
@@ -21574,6 +21636,7 @@
 1	suppressNonSpeechTokens
 1	sure
 1	sure thing
+1	surface
 1	surgeSpeedMultiplier
 1	surrounded
 12	survival
@@ -21586,7 +21649,7 @@
 2	swap_none
 1	swap_ok
 1	swarm
-16	sweep
+17	sweep
 1	sweep up
 1	sweep,slam,skyblasts,beam,quake
 1	sweeping
@@ -21634,6 +21697,7 @@
 1	swipeCooldown
 3	swipe_left
 3	swipe_right
+1	swirl
 2	switch
 1	switch off
 2	swoop
@@ -21693,7 +21757,7 @@
 1	tag that
 1	tagging
 4	tags
-400	tail
+401	tail
 1	tail0_r1
 390	tail1
 10	tail1_anchor
@@ -22050,6 +22114,7 @@
 3	tetsucabraroar
 1	tetsuroar
 5	tetsutheme
+1	tex
 17	text
 2	textures
 5	textures/
@@ -22397,6 +22462,7 @@
 1	textures/slopstrocity/entity/slopstrocity/slopstrocity.png
 1	textures/slopstrocity/gui/bossbar/
 10	textures/um/entities/
+1	textures/vfx/
 1	tf
 1	tha
 2	than
@@ -22655,6 +22721,7 @@
 1	tiger_eye_camouflage_blacklist
 1	tiger_eye_detection_immune
 1	tigers_eye_armor
+1	tilt
 1	tilt_
 10	time
 1	time in the floor, lower for more willingness to dive.
@@ -22717,6 +22784,8 @@
 3	timeskip_light/leaf_3_effects_0
 1	timeskip_meter
 25	timeskip_timer
+1	tint
+1	tint2
 1	tip
 5	tip7
 1	tip_prepare
@@ -22785,6 +22854,7 @@
 2	tomorrow
 1	tomorrow's
 1	tone
+1	tongue
 1	tongue_lash
 1	too
 1	too chatty
@@ -23055,6 +23125,7 @@
 1	trackingDelayTime
 1	trade
 1	trader
+2	trail
 1	trail_
 1	trail_2
 1	trail_3
@@ -23223,6 +23294,7 @@
 1	twilightforest:twilight_forest
 2	twin
 2	twirl
+1	twist
 9	twisted
 1	twisted_move_
 1	twisted_pull
@@ -23233,14 +23305,14 @@
 5	twisted_warden
 1	twisted_warden_attack
 1	twisted_warden_fight
-2	twister
+3	twister
 6	two
 2	two_bite
 2	tx
 6	ty
 1	ty bro
 1	ty fam
-3	type
+5	type
 3	tyrannical
 3	tysm
 1	tysm bro
@@ -23386,7 +23458,7 @@
 1	until you say otherwise
 1	untouched
 2	unused
-11	up
+12	up
 3	upAt
 1	up_p
 1	update
@@ -23478,10 +23550,11 @@
 1	veil.frag
 5	veilkeeper
 2	veils
+2	vel
 1	velocity
 2	venom
 1	venomous
-1	vent
+2	vent
 1	verbs
 1	verbs_%s_%d.png
 1	verbs_boss.png
@@ -23490,6 +23563,9 @@
 1	verbs_nemesis.png
 2	verdict
 2	very
+1	vfx
+1	vfx/
+1	vfx/_sprites.json
 3	victory
 3	view
 2	view stop
@@ -23690,7 +23766,7 @@
 3	water bucket
 1	water freezes into ice under your feet.
 1	water_soaked
-5	wave
+6	wave
 1	wave at me
 1	wave hello
 1	wave {}: {} ({} standing)
@@ -23967,7 +24043,7 @@
 3	while
 1	whip
 1	whips
-1	whirl
+2	whirl
 1	whisk
 1	whiskey
 4	whisp
@@ -23979,7 +24055,7 @@
 1	whisperer
 1	whispers
 1	whispy
-4	white
+5	white
 1	white_tulip
 10	who
 1	who am i
@@ -24017,7 +24093,7 @@
 1	why does {k} matter
 1	wick
 1	wid
-2	width
+4	width
 1	wield
 4	wight
 1	wiki

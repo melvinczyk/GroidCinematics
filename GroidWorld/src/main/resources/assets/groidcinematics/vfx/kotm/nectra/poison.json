@@ -1,0 +1,115 @@
+{
+ "layers": [
+  {
+   "tex": "smoke",
+   "blend": "alpha",
+   "emit": {
+    "rate": 3
+   },
+   "offset": [
+    0,
+    0.5,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 3
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.02,
+     0.05
+    ],
+    "spread": 40
+   },
+   "life": [
+    40,
+    60
+   ],
+   "size": [
+    2.5,
+    3.5
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     2,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.5
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "dur": 100
+  },
+  {
+   "tex": "spore",
+   "emit": {
+    "rate": 3
+   },
+   "dur": 100,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 3
+   },
+   "vel": {
+    "mode": "rand",
+    "speed": [
+     0.01,
+     0.03
+    ],
+    "spread": 30
+   },
+   "life": [
+    20,
+    34
+   ],
+   "size": [
+    0.12,
+    0.25
+   ],
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

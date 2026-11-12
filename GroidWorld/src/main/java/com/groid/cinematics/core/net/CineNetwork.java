@@ -407,6 +407,11 @@ public final class CineNetwork {
             b.writeByte(m.page());
             b.writeUtf(m.json(), 262144);
         }, b -> new OpenDelveBook(b.readByte(), b.readUtf(262144)), OpenDelveBook::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        // GROID: the effect library (vfx/Vfx, docs/VFX.md); ids from 70 so branches adding messages after 61 do not collide
+        CHANNEL.registerMessage(70, com.groid.cinematics.vfx.Vfx.Msg.class, com.groid.cinematics.vfx.Vfx.Msg::encode, com.groid.cinematics.vfx.Vfx.Msg::decode,
+                com.groid.cinematics.vfx.Vfx.Msg::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(71, com.groid.cinematics.vfx.Vfx.Stop.class, com.groid.cinematics.vfx.Vfx.Stop::encode, com.groid.cinematics.vfx.Vfx.Stop::decode,
+                com.groid.cinematics.vfx.Vfx.Stop::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(56, DelveHud.class, (m, b) -> {
             b.writeBoolean(m.active());
             b.writeUtf(m.theme());

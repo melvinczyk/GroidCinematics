@@ -34,6 +34,13 @@ import net.minecraft.world.phys.Vec3;
  * moves. Its walk is played at its body's speed and it turns, steps and looks round on its generated clips (BeastGait).
  */
 public class SkewdanEntity extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/skewdan/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xFF9A2E; }
+
+    @Override
+    public int vfxTint2() { return 0xFFD08A; }
+
     public SkewdanEntity(EntityType<? extends SkewdanEntity> type, Level level) {
         super(type, level);
         this.xpReward = 0;
@@ -55,13 +62,13 @@ public class SkewdanEntity extends KotmBeast {
         java.util.function.Predicate<LivingEntity> ground = t -> !flying(), air = t -> flying();
         a.add(Attack.melee("claw", 6, 6, 20, 24, t -> { faceNow(t); move("attack", 30, 12, () -> claw(3.5, 2.2, 0, 3.2, 18, 0.7)); }).then("swipe").when(ground));
         a.add(Attack.melee("swipe", 7, 5, 30, 34, t -> { faceNow(t); move("attack3", 30, 14, () -> claw(3.8, 2.4, 0, 3.6, 26, 1.0)); }).when(ground));
-        a.add(Attack.melee("rend", 7, 4, 80, 62, this::rend).when(ground));
-        a.add(Attack.melee("wing_sweep", 8, 4, 100, 40, this::wingSweep).when(ground));
-        a.add(Attack.ranged("fire_breath", 5, 46, 6, 130, 88, this::fireBreath).when(ground));
+        a.add(Attack.melee("rend", 7, 4, 80, 62, this::rend).when(ground).tag(KotmBeast.PUNISH));
+        a.add(Attack.melee("wing_sweep", 8, 4, 100, 40, this::wingSweep).when(ground).tag(KotmBeast.CROWD|KotmBeast.GUARD));
+        a.add(Attack.ranged("fire_breath", 5, 46, 6, 130, 88, this::fireBreath).when(ground).tag(KotmBeast.ANTI_AIR));
         a.add(Attack.ranged("roar_slam", 0, 16, 2, 300, 90, t -> roar()).when(ground));
         a.add(Attack.ranged("fire_nova", 0, 24, 3, 320, 96, this::fireNova).rage().when(ground));
-        a.add(Attack.ranged("sky_breath", 0, 40, 6, 70, 34, this::skyBreath).when(air));
-        a.add(Attack.ranged("dive_rake", 0, 40, 5, 90, 30, this::diveRake).when(air));
+        a.add(Attack.ranged("sky_breath", 0, 40, 6, 70, 34, this::skyBreath).when(air).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("dive_rake", 0, 40, 5, 90, 30, this::diveRake).when(air).tag(KotmBeast.GAP));
     }
 
     // ---- flight ---------------------------------------------------------------------------------------------------------------------
@@ -113,7 +120,7 @@ public class SkewdanEntity extends KotmBeast {
         sound(SkewdanReg.ROAR.get(), 4F, 1.1F);
         KotmFx.ring(this, position(), 8, 12, FxPalette.ORANGE);
         for (LivingEntity v : KotmFx.around(level(), this, position(), 9)) KotmFx.fling(v, position(), 1.4, 0.5);
-        server().sendParticles(ParticleTypes.CLOUD, getX(), getY() + 0.3, getZ(), 60, 5, 0.2, 5, 0.08);
+        fx("gust", position()).send();
     }
 
     private void land() {
@@ -160,8 +167,7 @@ public class SkewdanEntity extends KotmBeast {
             after(10 + i * 5, () -> {
                 LivingEntity v = getTarget() != null ? getTarget() : t;
                 Vec3 from = ahead(3.0, 3.6, 0), aim = v.position().add(0, 0.5, 0).subtract(from).normalize();
-                KotmFx.orb(this, from, aim.scale(1.6), 1.2F, dmg(16), 2.5F, FxPalette.ORANGE);
-                server().sendParticles(ParticleTypes.FLAME, from.x, from.y, from.z, 20, 0.4, 0.3, 0.4, 0.12);
+                fxOn(KotmFx.orb(this, from, aim.scale(1.6), 1.2F, dmg(16), 2.5F, FxPalette.ORANGE), "fireball", 0, 0, 0).send();
                 sound(SoundEvents.BLAZE_SHOOT, 4F, 0.6F);
             });
         }
@@ -210,7 +216,6 @@ public class SkewdanEntity extends KotmBeast {
         for (LivingEntity v : KotmFx.around(level(), this, at, r)) {
             if (!KotmFx.hit(this, v, dmg(damage), true)) continue;
             KotmFx.fling(v, position(), out, 0.3);
-            server().sendParticles(ParticleTypes.CRIT, v.getX(), v.getY() + 1, v.getZ(), 10, 0.4, 0.5, 0.4, 0.3);
             any = true;
         }
         sound(SkewdanReg.ATTACK.get(), 1.5F);
@@ -238,6 +243,7 @@ public class SkewdanEntity extends KotmBeast {
                 KotmFx.fling(v, position(), 1.6, 0.45);
             }
             KotmFx.wave(this, position(), 11, 0.8, 1.6, dmg(8), FxPalette.ORANGE);
+            fx("gust", position()).send();
             sound(SoundEvents.PHANTOM_FLAP, 4F, 0.5F);
         });
     }
@@ -256,10 +262,9 @@ public class SkewdanEntity extends KotmBeast {
                 Vec3 aim = to.subtract(from).normalize();
                 for (int i = 0; i < 2; i++) {
                     Vec3 d = aim.add((random.nextDouble() - 0.5) * 0.12, (random.nextDouble() - 0.5) * 0.08, (random.nextDouble() - 0.5) * 0.12).normalize().scale(1.8);
-                    KotmFx.orb(this, from, d, 1.1F, dmg(18), 3.0F, FxPalette.ORANGE);
+                    fxOn(KotmFx.orb(this, from, d, 1.1F, dmg(18), 3.0F, FxPalette.ORANGE), "fireball", 0, 0, 0).send();
                 }
                 sound(SoundEvents.BLAZE_SHOOT, 4F, 0.7F);
-                server().sendParticles(ParticleTypes.FLAME, from.x, from.y, from.z, 24, 0.4, 0.3, 0.4, 0.15);
             });
         }
     }
@@ -288,6 +293,7 @@ public class SkewdanEntity extends KotmBeast {
         after(50, () -> {
             KotmFx.blast(this, position(), 13, dmg(30), false, FxPalette.RED);
             KotmFx.wave(this, position(), 22, 0.9, 2.2, dmg(14), FxPalette.RED);
+            fx("blast", position()).scale(2).send();
             KotmFx.shake(server(), position(), 40, 1.3F, 20);
         });
     }

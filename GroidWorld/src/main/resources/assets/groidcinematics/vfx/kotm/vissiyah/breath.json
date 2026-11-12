@@ -1,0 +1,178 @@
+{
+ "layers": [
+  {
+   "tex": "cf_flame",
+   "emit": {
+    "rate": 10
+   },
+   "dur": 40,
+   "shape": {
+    "type": "cone",
+    "angle": 8,
+    "r": 0.3
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.9,
+     1.3
+    ]
+   },
+   "drag": 0.97,
+   "life": [
+    12,
+    18
+   ],
+   "size": [
+    1.2,
+    2
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.3
+    ],
+    [
+     1,
+     3.5,
+     "out"
+    ]
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "collide": true
+  },
+  {
+   "tex": "smoke",
+   "blend": "alpha",
+   "emit": {
+    "rate": 4
+   },
+   "dur": 40,
+   "shape": {
+    "type": "cone",
+    "angle": 12,
+    "r": 0.3
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.6,
+     1
+    ]
+   },
+   "drag": 0.95,
+   "life": [
+    20,
+    34
+   ],
+   "size": [
+    2,
+    3
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.3
+    ],
+    [
+     1,
+     3,
+     "out"
+    ]
+   ],
+   "color": "#2a1a14",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.4,
+     0.5
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "ember",
+   "emit": {
+    "rate": 6
+   },
+   "dur": 40,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 0.5
+   },
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.6,
+     1.0
+    ],
+    "spread": 30
+   },
+   "life": [
+    14,
+    24
+   ],
+   "size": [
+    0.12,
+    0.2
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     0.25,
+     "tint2"
+    ],
+    [
+     0.7,
+     "tint"
+    ],
+    [
+     1,
+     "#3a0a04"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

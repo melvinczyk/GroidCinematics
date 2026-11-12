@@ -18,6 +18,13 @@ import net.minecraft.world.level.Level;
 
 /** GROID: a star the Lucimus calls down (Kaiju Calamity by kodyd): it drifts down and bursts on landing, or far harder if shot out of the air or after 25 seconds. */
 public class FallingStar extends KotmBeast {
+    // GROID: its own colours for its effects (vfx/kotm/fallingstar/, tools/gen_kotm_vfx.py)
+    @Override
+    public int vfxTint() { return 0xFFF2B0; }
+
+    @Override
+    public int vfxTint2() { return 0x6A7BFF; }
+
     private int age;
 
     public FallingStar(EntityType<? extends FallingStar> type, Level level) {

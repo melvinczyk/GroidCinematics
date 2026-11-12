@@ -159,4 +159,6 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
 - **Cursed Fate** (`cursedfate-1.0.39.jar`, All Rights Reserved) and **Kashimo Cursed Fate Addon** (`cursedfate_kashimo-2.5.4-forge-1.20.1.jar`, licence
   not specified), used with the owner's permission in this private mod as the pack's other mods' art (2026-11-11): eight particle sprite strips
   (punchimpact, sliceanim, huring, whitespark, clash, whitesmoke; Kashimo's lightning2 and slash2), cut and whitened by `tools/port_cursedfate_fx.py`
-  into `textures/particle/cfx/`. No code, no Photon effects, no models.
+  into `textures/particle/cfx/`. No code, no Photon effects, no models. The effect library (docs/VFX.md) adds fourteen more of their sprites
+  (whitesmoke, whitespark, sliceanim, slide1, brush, windtexture1, hufspot, hucross, huspark, fire2; Kashimo's kashimo_fx1, lightning1,
+  groundspark, kashimocloud) as `textures/vfx/cf_*.png`, cut and whitened by `tools/gen_vfx_textures.py`. Photon itself is not used or copied.

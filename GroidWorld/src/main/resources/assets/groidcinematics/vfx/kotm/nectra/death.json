@@ -1,0 +1,171 @@
+{
+ "layers": [
+  {
+   "tex": "honey",
+   "emit": {
+    "burst": 40
+   },
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    0.4,
+    0.6
+   ],
+   "offset": [
+    0,
+    2,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 2
+   },
+   "vel": {
+    "mode": "rand",
+    "speed": [
+     0.1,
+     0.3
+    ]
+   },
+   "gravity": 0.04,
+   "collide": true,
+   "color": [
+    [
+     0,
+     "#fff0b0"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "blend": "alpha"
+  },
+  {
+   "tex": "smoke",
+   "blend": "alpha",
+   "emit": {
+    "burst": 24
+   },
+   "offset": [
+    0,
+    1,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 3
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.04,
+     0.1
+    ],
+    "spread": 40
+   },
+   "life": [
+    60,
+    100
+   ],
+   "size": [
+    3,
+    4.5
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     2.5,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.5
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "spore",
+   "emit": {
+    "rate": 8
+   },
+   "dur": 60,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 3
+   },
+   "vel": {
+    "mode": "rand",
+    "speed": [
+     0.02,
+     0.06
+    ],
+    "spread": 30
+   },
+   "life": [
+    20,
+    34
+   ],
+   "size": [
+    0.12,
+    0.25
+   ],
+   "color": "#fff0a0",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

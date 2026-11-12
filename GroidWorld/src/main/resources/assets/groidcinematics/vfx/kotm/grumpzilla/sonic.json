@@ -1,0 +1,281 @@
+{
+ "layers": [
+  {
+   "type": "beam",
+   "tex": "energy",
+   "len": 20,
+   "dur": 10,
+   "width": [
+    [
+     0,
+     1.0
+    ],
+    [
+     0.15,
+     1.4
+    ],
+    [
+     0.85,
+     1.4
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "scroll": 1.4,
+   "repeat": 3,
+   "segments": 12,
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "grow": [
+    [
+     0,
+     0
+    ],
+    [
+     0.3,
+     1,
+     "out"
+    ]
+   ]
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "delay": 0,
+   "at": "origin",
+   "shape": {
+    "type": "point"
+   },
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     1.6,
+     1.6
+    ]
+   },
+   "life": 12,
+   "size": 3,
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     1.5
+    ]
+   ]
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "delay": 2,
+   "at": "origin",
+   "shape": {
+    "type": "point"
+   },
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     1.6,
+     1.6
+    ]
+   },
+   "life": 12,
+   "size": 3,
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     1.5
+    ]
+   ]
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "delay": 4,
+   "at": "origin",
+   "shape": {
+    "type": "point"
+   },
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     1.6,
+     1.6
+    ]
+   },
+   "life": 12,
+   "size": 3,
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     1.5
+    ]
+   ]
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "delay": 6,
+   "at": "origin",
+   "shape": {
+    "type": "point"
+   },
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     1.6,
+     1.6
+    ]
+   },
+   "life": 12,
+   "size": 3,
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     1.5
+    ]
+   ]
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "delay": 8,
+   "at": "origin",
+   "shape": {
+    "type": "point"
+   },
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     1.6,
+     1.6
+    ]
+   },
+   "life": 12,
+   "size": 3,
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     1.5
+    ]
+   ]
+  }
+ ]
+}
