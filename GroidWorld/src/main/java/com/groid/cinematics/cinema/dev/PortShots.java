@@ -86,6 +86,15 @@ final class PortShots {
     };
 
     /** {@code -Pautoshot=portedme}: the four ported Monster Expansion mobs, one after another (a long second and third frame: they fight). */
+    /** {@code -Pautoshot=portedmem}: the memory bosses ported from Lu's More Bosses and Call From The Depth (added/morebosses, added/cftd): each summoned 20 blocks ahead, a frame early and a frame late. */
+    private static final String[][] MEM = {
+            {"groidcinematics:mb_copper_monstrosity", "execute positioned ~ ~ ~20 run groid mb summon copper_monstrosity", "mb_copper", "100"},
+            {"groidcinematics:cf_agonysoul", "execute positioned ~ ~ ~16 run groid cf summon agony_soul", "cf_agony", "100"},
+            {"groidcinematics:cf_injured_ancient_guard", "execute positioned ~ ~ ~16 run groid cf summon marble_guardian", "cf_marble", "100"},
+            {"groidcinematics:cf_deepdarkestspawn", "execute positioned ~ ~ ~20 run groid cf summon deep_darkest_spawn", "cf_spawn1", "100"},
+            {"groidcinematics:cf_deepdarkestspwansecondphase", "execute positioned ~ ~ ~20 run groid cf summon deep_darkest_spawn_two", "cf_spawn2", "100"},
+    };
+
     private static final String[][] ME = {
             {"groidcinematics:skrythe", "execute positioned ~ ~ ~22 run groid monsterexpansion summon skrythe", "me_skrythe", "300"},
             {"groidcinematics:rhyza", "execute positioned ~ ~ ~16 run groid monsterexpansion summon rhyza", "me_rhyza", "300"},
@@ -515,7 +524,7 @@ final class PortShots {
         if (mode.startsWith("ant") && !mode.equals("portedant")) { antBoss(mode.substring(3)); return; }
         if (mode.equals("portedmech")) mech();
         if (mode.equals("portedast")) asterion();
-        for (String[] b : mode.equals("portedcinder") ? CINDER : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedant") ? ANT : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
+        for (String[] b : mode.equals("portedcinder") ? CINDER : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedmem") ? MEM : mode.equals("portedant") ? ANT : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); if (b[2].equals("arch_lod")) AutoShot.cmd(p, "groid archaion wake"); return true; });
@@ -533,7 +542,7 @@ final class PortShots {
             });
             AutoShot.wait(60);
         }
-        String[][] arenas = mode.equals("portedcinder") ? new String[][] {{"groid soulslike arena catacombs", "catacombs"}, {"groid soulslike arena kiln", "kiln"}, {"groid soulslike arena lothric", "lothric_castle"}} : mode.equals("portedast") || mode.equals("portedme") || mode.equals("portedkotm") || mode.equals("kotmfx") || mode.equals("kotmall") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
+        String[][] arenas = mode.equals("portedcinder") ? new String[][] {{"groid soulslike arena catacombs", "catacombs"}, {"groid soulslike arena kiln", "kiln"}, {"groid soulslike arena lothric", "lothric_castle"}} : mode.equals("portedast") || mode.equals("portedme") || mode.equals("portedmem") || mode.equals("portedkotm") || mode.equals("kotmfx") || mode.equals("kotmall") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
         int x = 400;
         for (String[] a : arenas) {
             int ax = x;

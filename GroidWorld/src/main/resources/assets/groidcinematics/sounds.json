@@ -9200,5 +9200,189 @@
     "sounds": [
       "mobs_of_mythology:entity/automaton/robotic_voice"
     ]
+  },
+  "cf_agony_flames": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/flames",
+        "stream": false
+      }
+    ]
+  },
+  "cf_agony_large_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/agony_large_roar",
+        "stream": false
+      }
+    ]
+  },
+  "cf_agony_soul_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/agony_soul_hurt",
+        "stream": false
+      }
+    ]
+  },
+  "cf_agony_soul_stomp": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/stomp",
+        "stream": false
+      }
+    ]
+  },
+  "cf_agony_soul_summon_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/ryk3",
+        "stream": false
+      }
+    ]
+  },
+  "cf_cs_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/stalker_hurt",
+        "stream": false
+      }
+    ]
+  },
+  "cf_cs_stomp1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/stomp",
+        "stream": false
+      }
+    ]
+  },
+  "cf_marble_ambient": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/marble_idle",
+        "stream": false
+      }
+    ]
+  },
+  "cf_marble_death": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/marble_death",
+        "stream": false
+      }
+    ]
+  },
+  "cf_marble_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/marble_hurt",
+        "stream": false
+      }
+    ]
+  },
+  "cf_sbm2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/sbm2",
+        "stream": true
+      }
+    ]
+  },
+  "cf_spawnfx_ambient": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_ambient",
+        "stream": false
+      }
+    ]
+  },
+  "cf_spawnfx_angry2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_angry2",
+        "stream": false
+      }
+    ]
+  },
+  "cf_spawnfx_angry3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_angry3",
+        "stream": false
+      }
+    ]
+  },
+  "cf_spawnfx_charge": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_charge1",
+        "stream": false
+      }
+    ]
+  },
+  "cf_spawnfx_click": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_click",
+        "stream": false
+      }
+    ]
+  },
+  "cf_spawnfx_dig": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_dig",
+        "stream": false
+      }
+    ]
+  },
+  "cf_spawnfx_hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_hurt",
+        "stream": false
+      }
+    ]
+  },
+  "cf_spawnfx_jaw": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_jaw",
+        "stream": false
+      }
+    ]
+  },
+  "cf_spawnfx_kick3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_kick3",
+        "stream": false
+      }
+    ]
+  },
+  "cf_spawnfx_kick4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_kick4",
+        "stream": false
+      }
+    ]
+  },
+  "cf_spawnfx_roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_roar",
+        "stream": false
+      }
+    ]
+  },
+  "cf_spawnfx_summon": {
+    "sounds": [
+      {
+        "name": "groidcinematics:cf/spawnfx_summon",
+        "stream": false
+      }
+    ]
   }
 }
