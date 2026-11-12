@@ -626,6 +626,7 @@ public final class BeastKit {
                     sweepHit(level, mob, r, new AABB(c, c).inflate(d.b, 1.2, d.b), 1.1, 0.35);
                     if (mob.horizontalCollision && k > 3) {   // ran into something: it ends here, shaken
                         level.playSound(null, mob.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1F, 0.6F);
+                        com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.CLASH, c.add(0, 1.5, 0), 0xFFF2D0, 5F, 0);
                         r.left = 0;
                     }
                 }
@@ -714,10 +715,35 @@ public final class BeastKit {
         }
     }
 
+    /**
+     * The effect of a blow that landed ({@code fx.Cfx}, tinted by the move's own particle): a cut for claws and tails (at the angle of the swing), the flash
+     * of a heavy blow for charges, slams and pounces, a crackle for thunder, a breaking disc for the rest. One sprite: never for breath or a roar (they
+     * land every tick).
+     */
+    private static void hitFx(LivingEntity v, Def d, double dx, double dz) {
+        if (!(v.level() instanceof ServerLevel sl) || d.m == BeastDamage.Move.BREATH || d.m == BeastDamage.Move.ROAR) return;
+        int c = com.groid.cinematics.added.beast.fx.Cfx.tint(sl, d.fx);
+        Vec3 at = v.position().add(0, v.getBbHeight() * 0.6, 0);
+        if (com.groid.cinematics.added.beast.fx.Cfx.thunder(d.fx)) {
+            com.groid.cinematics.added.beast.fx.Cfx.spawn(sl, com.groid.cinematics.added.beast.fx.Cfx.Kind.BOLT, at, c, 3.2F, 0);
+            return;
+        }
+        float swing = (float) Math.toDegrees(Math.atan2(dz, dx)) % 90F;   // the cut leans with the blow
+        switch (d.m) {
+            case CLAW, TAIL, COMBO -> com.groid.cinematics.added.beast.fx.Cfx.spawn(sl, com.groid.cinematics.added.beast.fx.Cfx.Kind.SLASH, at, c, 3.4F, swing + (d.m == BeastDamage.Move.TAIL ? 90F : 0F));
+            case CHARGE, SLAM, POUNCE, STRIKE -> com.groid.cinematics.added.beast.fx.Cfx.spawn(sl, com.groid.cinematics.added.beast.fx.Cfx.Kind.CLASH, at, c, 3.6F, 0);
+            case GRAB -> com.groid.cinematics.added.beast.fx.Cfx.spawn(sl, com.groid.cinematics.added.beast.fx.Cfx.Kind.CROSS, at, c, 3.0F, 0);
+            default -> com.groid.cinematics.added.beast.fx.Cfx.spawn(sl, com.groid.cinematics.added.beast.fx.Cfx.Kind.IMPACT, at, c, 2.6F, 0);
+        }
+    }
+
     /** One hit: the beast's attribute times the move's share, the effect, and the throw. */
     static void strike(Entity mob, LivingEntity v, Def d, double dx, double dz, double knock, double up) {
         DamageSource src = v.level().damageSources().mobAttack((LivingEntity) mob);
-        if (BeastDamage.hurtDirect(v, src, mob, d.m)) d.effect.accept(v);
+        if (BeastDamage.hurtDirect(v, src, mob, d.m)) {
+            d.effect.accept(v);
+            hitFx(v, d, dx, dz);
+        }
         if (LOG) org.apache.logging.log4j.LogManager.getLogger("beastkit").info("[beastkit]   hit {} by {} ({})", v.getName().getString(), d.id, d.m);
         double[] out = d.body() ? BeastBody.outOf(mob, v) : null;
         if (out != null && out[2] > -2.5) {
@@ -809,6 +835,8 @@ public final class BeastKit {
             if (ring) {
                 int step = d.n - life + 1;
                 double r1 = d.a * (0.35 + 0.65 * step / d.n);   // starts out from the middle, not at it
+                if (step == 1)
+                    com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.RING, new Vec3(x, y, z), com.groid.cinematics.added.beast.fx.Cfx.tint(level, d.fx), (float) d.a * 2F, 0);
                 for (int i = 0; i < 24; i++) level.sendParticles(d.fx, x + Math.cos(i * Math.PI / 12) * r1, y + 0.15, z + Math.sin(i * Math.PI / 12) * r1, 1, 0.1, 0.05, 0.1, 0.02);
                 for (LivingEntity v : victims(level, owner, new AABB(x - d.a - 1, y - 1, z - d.a - 1, x + d.a + 1, y + 3, z + d.a + 1))) {
                     double dx = v.getX() - x, dz = v.getZ() - z, hd = Math.sqrt(dx * dx + dz * dz);
@@ -821,6 +849,11 @@ public final class BeastKit {
             }
             level.sendParticles(d.fx, x, y + 0.4, z, 30, rad * 0.4, 0.6, rad * 0.4, 0.12);
             level.sendParticles(ParticleTypes.POOF, x, y + 0.2, z, 12, rad * 0.5, 0.1, rad * 0.5, 0.05);
+            int tint = com.groid.cinematics.added.beast.fx.Cfx.tint(level, d.fx);
+            com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.RING, new Vec3(x, y, z), tint, (float) rad * 2.2F, 0);
+            com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.PUFF, new Vec3(x, y + 0.8, z), 0xD8D0C4, (float) Math.max(2.0, rad), 0);
+            if (com.groid.cinematics.added.beast.fx.Cfx.thunder(d.fx))   // a lightning strike stands over it
+                com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.BOLT, new Vec3(x, y + rad * 1.2, z), tint, (float) rad * 2.4F, 0);
             level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 0.8F, 1.1F);
             for (LivingEntity v : victims(level, owner, new AABB(x - rad, y - 1, z - rad, x + rad, y + 3, z + rad))) {
                 double dx = v.getX() - x, dz = v.getZ() - z, hd = Math.sqrt(dx * dx + dz * dz);

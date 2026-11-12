@@ -51,6 +51,7 @@ public final class UmBoot {
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastBody::separate);   // M3H and Unnamed beasts alike
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastParts::tick);
         com.groid.cinematics.added.beast.BeastKits.init();   // the beasts' own extra moves
+        com.groid.cinematics.added.beast.fx.Cfx.init(modBus);   // their hit effects (Cursed Fate's sprites, tinted)
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastKit::tick);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastKit::levelTick);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastFeel::tick);
@@ -69,6 +70,7 @@ public final class UmBoot {
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
             modBus.addListener(Client::renderers);
             modBus.addListener(UmParticles::providers);
+            modBus.addListener(com.groid.cinematics.added.beast.fx.Cfx::providers);
             MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastSolidClient::tick);   // the trunk is solid (M3H too)
         });
     }

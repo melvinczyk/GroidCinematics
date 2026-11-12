@@ -85,6 +85,10 @@ public final class KotmFx {
         if (pierce) v.invulnerableTime = 0;      // a beam's tick is not swallowed by the last melee blow's grace
         boolean done = v.hurt(s, amount);
         if (!done) v.invulnerableTime = iframes;
+        // GROID: a blow that lands shows (a beam's every tick does not): a breaking disc in the beast's colour (beast/fx/Cfx)
+        if (done && !pierce && v.level() instanceof net.minecraft.server.level.ServerLevel sl)
+            com.groid.cinematics.added.beast.fx.Cfx.spawn(sl, com.groid.cinematics.added.beast.fx.Cfx.Kind.IMPACT, v.position().add(0, v.getBbHeight() * 0.6, 0),
+                    by instanceof com.groid.cinematics.added.kotm.KotmBeast kb ? kb.palette().rgb : 0xFFFFFF, 2.8F, 0);
         return done;
     }
 
@@ -208,6 +212,10 @@ public final class KotmFx {
         b.set((float) radius, damage, nuke);
         b.owner(by).palette(p).life(nuke ? 140 : 24);
         by.level().addFreshEntity(b);
+        if (by.level() instanceof net.minecraft.server.level.ServerLevel sl && !nuke) {   // GROID: its flash and the ring it leaves on the ground
+            com.groid.cinematics.added.beast.fx.Cfx.spawn(sl, com.groid.cinematics.added.beast.fx.Cfx.Kind.CLASH, at.add(0, 1, 0), p.rgb, (float) Math.min(8, radius), 0);
+            com.groid.cinematics.added.beast.fx.Cfx.spawn(sl, com.groid.cinematics.added.beast.fx.Cfx.Kind.RING, new Vec3(at.x, groundY(by.level(), at.x, at.y, at.z), at.z), p.rgb, (float) radius * 2.2F, 0);
+        }
         return b;
     }
 
