@@ -51,4 +51,13 @@ class BankTest {
         assertTrue(bank >= 0);
         assertEquals(0, bank);                                   // 30 + 45, relic unaffordable at 45, purse takes the last 45
     }
+
+    @Test
+    void theDeepStairBanksMore() {
+        assertEquals(35, Bank.carry(100, true));
+        assertEquals(25, Bank.carry(100, false));
+        assertEquals(0, Bank.carry(-10, true));
+        assertEquals(45, Bank.afterRun(10, 100, true));
+        assertTrue(Bank.carry(1000, true) > Bank.carry(1000));
+    }
 }

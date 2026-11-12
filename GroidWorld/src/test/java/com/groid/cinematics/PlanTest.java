@@ -51,12 +51,14 @@ class PlanTest {
         }
     }
 
-    /** Every cleared floor offers a plain way down and a perilous one with a mutator. */
+    /** Every cleared floor offers a plain way down and a perilous one with a mutator, and before the last a deep stair. */
     @Test void routesOfferAChoice() {
         for (long seed = 0; seed < 200; seed++) {
             List<Plan.Route> r = Plan.routes((int) (seed % 3), RandomSource.create(seed));
-            assertTrue(r.size() >= 2 && r.size() <= 3);
+            int floor = (int) (seed % 3);
+            assertTrue(r.size() >= 2 && r.size() <= 4);
             assertTrue(r.get(0).mutator() == null && r.get(1).mutator() != null && r.get(1).rich());
+            assertEquals(floor < Plan.FLOORS - 1, r.stream().anyMatch(Plan.Route::deep), "the deep stair is offered before the last floor only");
         }
     }
 

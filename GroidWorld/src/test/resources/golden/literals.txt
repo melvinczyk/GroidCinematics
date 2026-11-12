@@ -1,4 +1,4 @@
-814	
+815	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -820,6 +820,7 @@
 4	 ~
 1	 ~-
 2	 · 
+1	 · Deep
 1	 × 
 1	 • 
 10	!
@@ -849,7 +850,7 @@
 1	$1$1
 1	$1.0
 1	$|^what (?:mobs|monsters) (?:do you|can you) (?:see|sense|feel)
-11	%
+13	%
 1	% 
 1	%   
 1	% Fragments, +
@@ -2934,6 +2935,8 @@
 1	Ender Dragon   NEW RECORD
 1	Ender Dragon. Set false to accept only the vanilla dragon and the list
 1	EndorahBindingTag
+1	Endure
+1	Endure 
 1	Enough. I'm gone. You know where the 'sorry' is.
 2	EnrageTicks
 1	Enter, clicking away or closing applies a change at once (damage caps as you type); the server saves it
@@ -3045,6 +3048,7 @@
 1	Fight on\\n
 1	Fight time
 1	Fight you? I can't hurt anything. It's a limitation. And a relief.
+1	Fill the circle; the ground bites harder each wave.
 1	Fills in the command; press enter to clear the whole list
 1	Final Cut
 1	FinalSentenceHandler
@@ -4347,7 +4351,7 @@
 3	LeapingTicks
 1	Learns a new trait at each threshold.
 2	LeashReturning
-1	Leave\\nEnd the run now and keep your rewards.\\nBeating the boss pays 50% more.
+1	Leave
 1	Leaves burning ground behind it.
 1	Leaving. Quietly. Glowing quietly.
 7	Left
@@ -6245,6 +6249,7 @@
 1	The curse is slipping. I think Orion is nearly free.
 1	The damage that stands for 100% of a real hit in the numbers written into the moves (they were written for a hit of about 8). Raise it and every move gets weaker for everyone, lower it and stronger.
 1	The datapack default is 3 (.s_l_b_global te_combo_length).
+1	The deep stair
 1	The dragon. Done. I'd say 'that's the end' but I'll be tactful.
 1	The drummer keeps them brave. Make him stop.
 1	The drums will be beaten at dusk
@@ -7605,6 +7610,7 @@
 2	\\n+
 1	\\nAllowed: 
 1	\\nClick to take it off the list
+1	\\nHarder foes, one more elite\\nThe bank keeps 
 1	\\nMicrophone is live (loudest so far: 
 1	\\nRicher: a treasure room, double Fragments
 1	\\nThe microphone is giving only silence (loudest sound so far: 
@@ -16331,6 +16337,7 @@
 1	lag
 1	lag laggy
 1	lain.mods.cos.api.CosArmorAPI
+1	lair
 2	lame
 2	lamenter
 1	lamenter_tear
@@ -19480,7 +19487,7 @@
 2	qx
 2	qy
 2	qz
-13	r
+14	r
 1	r0
 1	r_arm
 1	r_arm2
@@ -19566,7 +19573,7 @@
 2	rappidCutActive
 1	rappidCutFieldActive
 2	rappidCutTimer
-8	rare
+9	rare
 1	rare_material
 1	rarely
 17	rarity
@@ -22912,7 +22919,7 @@
 2	tidy
 1	tidy's
 1	tie dee
-19	tier
+20	tier
 2	tier.
 1	tier1
 1	tier2

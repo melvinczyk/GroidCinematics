@@ -14,6 +14,8 @@ public final class Bank {
 
     /** The share of a run's Fragments the bank keeps. */
     public static final double SHARE = 0.25;
+    /** The share kept by a run that took the deep stair at least once (Plan.Route#deep). */
+    public static final double DEEP_SHARE = 0.35;
 
     /** What the starting shop sells, its price in banked Fragments. {@code PURSE} draws Fragments out of the bank into the run, up to its price. */
     public enum Offer {
@@ -30,12 +32,21 @@ public final class Bank {
 
     /** What a run holding {@code fragments} adds to the bank when it ends. */
     public static int carry(int fragments) {
-        return fragments <= 0 ? 0 : (int) Math.floor(fragments * SHARE);
+        return carry(fragments, false);
+    }
+
+    /** As {@link #carry(int)}; {@code deep}: the run took the deep stair, the bank keeps {@link #DEEP_SHARE}. */
+    public static int carry(int fragments, boolean deep) {
+        return fragments <= 0 ? 0 : (int) Math.floor(fragments * (deep ? DEEP_SHARE : SHARE));
     }
 
     /** The bank after a run that ends holding {@code fragments}. */
     public static int afterRun(int bank, int fragments) {
-        return Math.max(0, bank) + carry(fragments);
+        return afterRun(bank, fragments, false);
+    }
+
+    public static int afterRun(int bank, int fragments, boolean deep) {
+        return Math.max(0, bank) + carry(fragments, deep);
     }
 
     /** Whether {@code o} is on offer to a bank of {@code bank}: the whole price for a buy, anything at all for the purse. */

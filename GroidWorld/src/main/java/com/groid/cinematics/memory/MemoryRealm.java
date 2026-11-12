@@ -223,6 +223,10 @@ public final class MemoryRealm {
                 if (run.delve != null && how != Outcome.ABANDONED) payDelve(p, run, how);
                 else if (how == Outcome.WON) pay(p, run);
                 else if (how == Outcome.ABANDONED && j.getBoolean("refund")) give(p, Orbs.refund(j, run.tier, run.unquiet));
+                if (run.delve != null && how == Outcome.ABANDONED && run.delve.bankSpent() > 0) {      // a run cut short gives back what its starting shop took
+                    com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID()).carried += run.delve.bankSpent();
+                    com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
+                }
             }
         }
         ServerLevel mem = server == null ? null : server.getLevel(DIM);
@@ -258,7 +262,7 @@ public final class MemoryRealm {
         int echoes = sp.echoes(run.pact);
         var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
         int pactBefore = rec.pact;
-        rec.carried = com.groid.cinematics.memory.delve.Bank.afterRun(rec.carried, run.delve.fragments());   // a quarter of what is left, every run, into the bank
+        rec.carried = com.groid.cinematics.memory.delve.Bank.afterRun(rec.carried, run.delve.fragments(), run.delve.deep());   // a quarter of what is left, every run, into the bank
         rec.ended(echoes, end == com.groid.cinematics.memory.delve.Spoils.End.WON, run.pact);
         com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
         rec.log(run.delve.theme().name() + "|" + run.delve.className() + "|" + run.pact + "|" + end + "|" + run.delve.floorReached() + "|" + paid + "|" + echoes + "|" + run.delve.boonsHeld());

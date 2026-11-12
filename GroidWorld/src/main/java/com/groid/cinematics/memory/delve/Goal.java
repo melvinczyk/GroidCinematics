@@ -14,6 +14,8 @@ public enum Goal {
     HOLD("Survive", "Stay alive until the time is up."),
     /** Charge every circle by standing in it while foes press in. */
     RITUAL("Capture", "Stand in each circle until it is full."),
+    /** Hold one circle inside the set's hazard until it is full: it bites while you stand in it, harder each wave, so you step out to breathe and lose ground. */
+    SURGE("Endure", "Fill the circle; the ground bites harder each wave."),
     /** Keep a pylon standing until the time is up; if it falls the fight goes on and the room pays nothing. */
     WARD("Defend", "Keep the pylon standing until the time is up."),
     /** A boss: its rule and phases on top of its own fight (never chosen for a room by {@link Plan}). */
