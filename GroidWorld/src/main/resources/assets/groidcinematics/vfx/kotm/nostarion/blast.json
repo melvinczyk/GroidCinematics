@@ -1,0 +1,167 @@
+{
+ "layers": [
+  {
+   "tex": "petal",
+   "emit": {
+    "burst": 40
+   },
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    0.4,
+    0.6
+   ],
+   "shape": {
+    "type": "disc",
+    "r": 1.5
+   },
+   "offset": [
+    0,
+    0.5,
+    0
+   ],
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.2,
+     0.45
+    ],
+    "up": [
+     0.1,
+     0.3
+    ]
+   },
+   "gravity": 0.008,
+   "drag": 0.94,
+   "noise": 0.02,
+   "spin": [
+    -10,
+    10
+   ],
+   "color": [
+    [
+     0,
+     "#ffe0f0"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "blend": "alpha"
+  },
+  {
+   "tex": "dust",
+   "blend": "alpha",
+   "anim": "random",
+   "emit": {
+    "burst": 14
+   },
+   "offset": [
+    0,
+    0.4,
+    0
+   ],
+   "shape": {
+    "type": "disc",
+    "r": 1.4
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.2,
+     0.5
+    ],
+    "spread": 55
+   },
+   "gravity": 0.06,
+   "collide": true,
+   "bounce": 0.25,
+   "life": [
+    24,
+    40
+   ],
+   "size": [
+    0.3,
+    0.6
+   ],
+   "spin": [
+    -25,
+    25
+   ],
+   "color": "#5a4030",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "ring",
+   "tex": "ripple",
+   "dur": 12,
+   "offset": [
+    0,
+    0.08,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     5,
+     "out3"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     1.2
+    ],
+    [
+     1,
+     1.2
+    ]
+   ],
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

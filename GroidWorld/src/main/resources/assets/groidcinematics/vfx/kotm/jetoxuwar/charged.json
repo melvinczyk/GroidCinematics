@@ -1,0 +1,41 @@
+{
+ "layers": [
+  {
+   "tex": "cf_lightning",
+   "emit": {
+    "rate": 1.5
+   },
+   "dur": 200,
+   "anim": "life",
+   "shape": {
+    "type": "sphere",
+    "r": 1.5
+   },
+   "offset": [
+    0,
+    2.5,
+    0
+   ],
+   "local": true,
+   "life": [
+    4,
+    6
+   ],
+   "size": [
+    2,
+    3
+   ],
+   "color": "tint2:0.4",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

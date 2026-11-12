@@ -1,0 +1,111 @@
+{
+ "layers": [
+  {
+   "tex": "dust",
+   "blend": "alpha",
+   "emit": {
+    "burst": 8
+   },
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 0.6
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.08,
+     0.18
+    ],
+    "spread": 40
+   },
+   "life": [
+    12,
+    20
+   ],
+   "size": [
+    1.2,
+    1.8
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     1.8,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "#d8c08a",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.55
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "anim": "random"
+  },
+  {
+   "tex": "shard",
+   "emit": {
+    "burst": 6
+   },
+   "life": [
+    10,
+    16
+   ],
+   "size": [
+    0.5,
+    0.8
+   ],
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.3,
+     0.6
+    ],
+    "spread": 50
+   },
+   "gravity": 0.04,
+   "spin": [
+    -20,
+    20
+   ],
+   "color": "#f2e6c8",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "blend": "alpha"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "layers": [
+  {
+   "type": "ring",
+   "tex": "ripple",
+   "dur": 16,
+   "offset": [
+    0,
+    1.5,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     14,
+     "out3"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     0.5
+    ]
+   ],
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "delay": 0,
+   "axisDir": true
+  },
+  {
+   "type": "ring",
+   "tex": "ripple",
+   "dur": 16,
+   "offset": [
+    0,
+    1.5,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     14,
+     "out3"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     0.5
+    ]
+   ],
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "delay": 4,
+   "axisDir": true
+  },
+  {
+   "type": "ring",
+   "tex": "ripple",
+   "dur": 16,
+   "offset": [
+    0,
+    1.5,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     14,
+     "out3"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     0.5
+    ]
+   ],
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "delay": 8,
+   "axisDir": true
+  }
+ ]
+}

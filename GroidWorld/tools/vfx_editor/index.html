@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VFX Editor</title>
+<style>
+  :root { --bg: #14151c; --panel: #1d1f29; --line: #2c2f3d; --text: #d9dbe6; --dim: #8a8fa6; --accent: #ffb257; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, sans-serif; display: grid; grid-template-columns: 240px 1fr 420px; height: 100vh; overflow: hidden; }
+  #list { overflow: auto; border-right: 1px solid var(--line); background: var(--panel); }
+  #list input { width: calc(100% - 16px); margin: 8px; padding: 6px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; }
+  #list div.item { padding: 3px 10px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #list div.item:hover { background: #262938; }
+  #list div.item.sel { background: #3a2f22; color: var(--accent); }
+  #list div.group { padding: 6px 10px 2px; color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  #view { position: relative; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  #hud { position: absolute; left: 10px; top: 8px; color: var(--dim); pointer-events: none; font: 12px ui-monospace, monospace; }
+  #side { border-left: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-width: 0; }
+  #ctl { padding: 8px; display: grid; grid-template-columns: 90px 1fr 46px; gap: 4px 8px; align-items: center; border-bottom: 1px solid var(--line); }
+  #ctl label { color: var(--dim); }
+  #ctl input[type=range] { width: 100%; }
+  #ctl .row { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
+  button { background: #2b2e3d; color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  textarea { flex: 1; width: 100%; resize: none; background: #101118; color: #cfe3ff; border: 0; padding: 8px; font: 12px/1.45 ui-monospace, monospace; }
+  #err { color: #ff7a7a; padding: 4px 8px; min-height: 20px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="list"><input id="filter" placeholder="filter"><div id="items"></div></div>
+<div id="view"><div id="hud"></div></div>
+<div id="side">
+  <div id="ctl">
+    <label>tint</label><input id="tint" type="color" value="#ff8a3d"><span></span>
+    <label>tint 2</label><input id="tint2" type="color" value="#ffe2a8"><span></span>
+    <label>scale</label><input id="scale" type="range" min="0.25" max="4" step="0.05" value="1"><span id="scaleV">1</span>
+    <label>yaw</label><input id="yaw" type="range" min="-180" max="180" step="1" value="0"><span id="yawV">0</span>
+    <label>pitch</label><input id="pitch" type="range" min="-89" max="89" step="1" value="0"><span id="pitchV">0</span>
+    <label>target</label><input id="tdist" type="range" min="0" max="30" step="0.5" value="10"><span id="tdistV">10</span>
+    <label>speed</label><input id="speed" type="range" min="0.05" max="2" step="0.05" value="1"><span id="speedV">1</span>
+    <label>height</label><input id="oup" type="range" min="0" max="10" step="0.25" value="0"><span id="oupV">0</span>
+    <div class="row">
+      <button id="play">play</button><label><input id="loop" type="checkbox" checked> loop</label>
+      <label><input id="move" type="checkbox"> moving origin</label>
+      <label><input id="useTarget" type="checkbox"> target</label>
+      <label><input id="dummy" type="checkbox" checked> figures</label>
+      <button id="stripB">strip</button><button id="apply">apply</button><button id="save">save</button>
+    </div>
+  </div>
+  <div id="err"></div>
+  <textarea id="src" spellcheck="false"></textarea>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+// The game's rules (vfx/VfxCurve, VfxGradient, VfxDef, vfx/client/*), in JavaScript. Keep the two in step.
+const N = 33, GN = 33;
+const EASE = {
+  in: u => u * u, out: u => 1 - (1 - u) * (1 - u), in3: u => u * u * u, out3: u => 1 - (1 - u) ** 3,
+  smooth: u => u * u * (3 - 2 * u), step: u => (u < 1 ? 0 : 1),
+  back: u => { const c = 1.70158, v = u - 1; return 1 + (c + 1) * v * v * v + c * v * v; }, linear: u => u,
+};
+function curve(e, dflt) {
+  if (e === undefined || e === null) return dflt;
+  if (typeof e === 'number') return { min: e, max: e, lut: null };
+  if (!e.length) return dflt;
+  if (typeof e[0] === 'number') return e.length === 1 ? { min: e[0], max: e[0], lut: null } : { min: e[0], max: e[1], lut: null };
+  const lut = new Float32Array(N);
+  let lo = 1e9, hi = -1e9;
+  for (let s = 0; s < N; s++) {
+    const t = s / (N - 1);
+    let v = e[e.length - 1][1];
+    if (t <= e[0][0]) v = e[0][1];
+    else for (let i = 1; i < e.length; i++) if (t <= e[i][0]) {
+      const u = (t - e[i - 1][0]) / Math.max(1e-6, e[i][0] - e[i - 1][0]);
+      v = e[i - 1][1] + (e[i][1] - e[i - 1][1]) * (EASE[e[i][2] || 'linear'] || EASE.linear)(u); break;
+    }
+    lut[s] = v; lo = Math.min(lo, v); hi = Math.max(hi, v);
+  }
+  return { min: lo, max: hi, lut };
+}
+const pick = (c, r) => (c.lut ? c.lut[0] : c.min + (c.max - c.min) * r);
+function at(c, t, r = 0.5) {
+  if (!c.lut) return c.min + (c.max - c.min) * r;
+  if (t <= 0) return c.lut[0];
+  if (t >= 1) return c.lut[N - 1];
+  const f = t * (N - 1), i = f | 0;
+  return c.lut[i] + (c.lut[i + 1] - c.lut[i]) * (f - i);
+}
+const ONE = curve(1), ZERO = curve(0);
+function hex(n) { return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function lerpC(a, b, u) { const A = hex(a), B = hex(b); return (Math.round(A[0] + (B[0] - A[0]) * u) << 16) | (Math.round(A[1] + (B[1] - A[1]) * u) << 8) | Math.round(A[2] + (B[2] - A[2]) * u); }
+function mulC(c, m) { const A = hex(c).map(x => Math.max(0, Math.min(255, Math.floor(x * m)))); return (A[0] << 16) | (A[1] << 8) | A[2]; }
+function colourKey(s) {
+  s = s.trim().toLowerCase();
+  if (s.startsWith('tint')) {
+    const src = s.startsWith('tint2') ? 2 : 1, rest = s.slice(src === 2 ? 5 : 4);
+    let k = 1; if (rest.startsWith(':')) k = parseFloat(rest.slice(1)); else if (rest.startsWith('*')) k = -parseFloat(rest.slice(1));
+    return { src, k, rgb: 0xffffff };
+  }
+  if (s === 'white') return { src: 0, rgb: 0xffffff };
+  if (s === 'black') return { src: 0, rgb: 0 };
+  if (s.startsWith('#')) return { src: 0, rgb: parseInt(s.slice(1), 16) };
+  throw new Error('not a colour: ' + s);
+}
+function gradient(e) {
+  if (e === undefined) return [{ t: 0, src: 0, rgb: 0xffffff }];
+  if (typeof e === 'string') return [{ t: 0, ...colourKey(e) }];
+  return e.map(k => ({ t: k[0], ...colourKey(k[1]) }));
+}
+function bake(g, tint, tint2) {
+  const c = g.map(k => (k.src === 0 ? k.rgb : (k.k >= 0 ? lerpC(0xffffff, k.src === 1 ? tint : tint2, k.k) : mulC(k.src === 1 ? tint : tint2, -k.k))));
+  const out = new Array(GN);
+  for (let s = 0; s < GN; s++) {
+    const t = s / (GN - 1);
+    if (t <= g[0].t || g.length === 1) { out[s] = c[0]; continue; }
+    if (t >= g[g.length - 1].t) { out[s] = c[g.length - 1]; continue; }
+    let j = 1; while (j < g.length - 1 && t > g[j].t) j++;
+    out[s] = lerpC(c[j - 1], c[j], (t - g[j - 1].t) / Math.max(1e-6, g[j].t - g[j - 1].t));
+  }
+  return out;
+}
+function parse(id, o) {
+  if (!o.layers) throw new Error(id + ': no layers');
+  const layers = o.layers.map(j => {
+    const L = { name: j.name, type: (j.type || 'sprite').toUpperCase(), tex: j.tex || (j.type && j.type !== 'sprite' ? 'band' : 'glow'), frames: j.frames || 0,
+      blend: (j.blend || 'add').toUpperCase(), delay: j.delay || 0, color: gradient(j.color), bright: j.bright ?? 1, at: (j.at || 'origin').toUpperCase(),
+      off: j.offset || [0, 0, 0], local: !!j.local };
+    const anim = j.anim || 'life';
+    L.anim = anim.startsWith('loop') ? 2 : anim === 'random' ? 1 : 0; L.fps = anim.includes(':') ? parseFloat(anim.split(':')[1]) : 20;
+    L.alpha = curve(j.alpha, L.type === 'SPRITE' ? curve([[0, 0], [0.1, 1], [1, 0]]) : ONE);
+    if (L.type === 'SPRITE') {
+      const em = j.emit || {};
+      L.rate = em.rate || 0;
+      L.bursts = em.burst === undefined ? [] : typeof em.burst === 'number' ? [[0, em.burst]] : em.burst;
+      L.spawned = !!j.spawned;
+      const last = L.bursts.reduce((m, b) => Math.max(m, b[0] + 1), 0);
+      L.dur = j.dur ?? (L.rate > 0 ? 20 : Math.max(1, last));
+      L.max = j.max ?? 48;
+      const sh = j.shape || {};
+      L.shape = (sh.type || 'point').toUpperCase(); L.r = sh.r ?? (j.shape ? 1 : 0); L.r0 = sh.r0 || 0; L.angle = sh.angle ?? 25; L.len = sh.len ?? 1;
+      L.box = sh.box || [1, 1, 1]; L.surface = !!sh.surface; L.onDir = !!sh.onDir;
+      const v = j.vel; L.vel = v ? (v.mode || 'out').toUpperCase() : 'NONE';
+      L.speed = curve(v && v.speed, ZERO); L.up = curve(v && v.up, ZERO); L.spread = (v && v.spread) || 0; L.inherit = (v && v.inherit) || 0;
+      L.life = curve(j.life, curve(20)); L.size = curve(j.size, ONE); L.sizeLife = curve(j.sizeLife, ONE);
+      L.rot = curve(j.rot, curve([0, 360])); L.spin = curve(j.spin, ZERO); L.stretch = j.stretch || 0;
+      L.orient = (j.orient || (L.stretch > 0 ? 'vel' : 'camera')).toUpperCase();
+      L.gravity = j.gravity || 0; L.drag = j.drag ?? 1; L.swirl = j.swirl || 0; L.pull = j.pull || 0; L.noise = j.noise || 0;
+      L.collide = !!j.collide; L.bounce = j.bounce || 0;
+      L.trail = j.trail ? Math.max(2, Math.min(16, j.trail.len || 6)) : 0; L.trailWidth = j.trail ? j.trail.width ?? 1 : 1;
+      L.subDeath = j.sub && j.sub.death; L.subHit = j.sub && j.sub.hit; L.subCount = (j.sub && j.sub.count) || 1;
+    } else {
+      L.dur = j.dur ?? 20; L.radius = curve(j.radius, ONE); L.radiusTop = curve(j.radiusTop, null); L.width = curve(j.width, ONE); L.height = curve(j.height, ZERO);
+      L.segments = Math.max(3, Math.min(96, j.segments || (L.type === 'SPHERE' ? 16 : 32))); L.repeat = j.repeat ?? 1; L.scroll = j.scroll || 0; L.tilt = j.tilt || 0;
+      L.twist = j.twist || 0; L.axisDir = !!j.axisDir; L.jitter = j.jitter || 0; L.rejitter = Math.max(1, j.rejitter || 2); L.branches = j.branches || 0;
+      L.grow = curve(j.grow, ONE); L.beamLen = j.len ?? 8; L.span = j.span ?? 150; L.tailDeg = j.tail ?? 90; L.sweep = curve(j.sweep, null);
+    }
+    return L;
+  });
+  for (const L of layers) for (const k of ['subDeath', 'subHit']) if (L[k]) {
+    const i = layers.findIndex(x => x.name === L[k]);
+    if (i < 0) throw new Error(id + ": no layer named '" + L[k] + "'");
+    if (layers[i].type !== 'SPRITE') throw new Error(id + ": sub-emitter '" + L[k] + "' is not a sprite layer");
+    L[k + 'Idx'] = i;
+  }
+  let end = 0, longest = 0;
+  for (const L of layers) { end = Math.max(end, L.delay + L.dur); longest = Math.max(longest, L.delay + L.dur + (L.type === 'SPRITE' ? Math.ceil(L.life.max) + 2 : 0)); }
+  return { id, layers, emitEnd: end, life: o.life > 0 ? o.life : longest + 2 };
+}
+
+// ---- simulation -----------------------------------------------------------------------------------------------------------------
+let SPRITES = {}, live = 0;
+const MAX_LIVE = 6000;
+class Inst {
+  constructor(def, p) {
+    Object.assign(this, { def, p, age: 0, stopped: false, seed: (Math.random() * 2 ** 31) | 1 });
+    this.scale = p.scale; this.setDir(p.dir); this.dy0 = this.f[1];
+    this.c = [0, p.oup, 0]; this.pc = [...this.c]; this.t = p.target ? [...p.target] : null; this.pt = this.t && [...this.t];
+    this.ev = [0, 0, 0];
+    this.em = def.layers.map((L, i) => (L.type === 'SPRITE' ? { L, i, p: [], acc: 0 } : null));
+    this.col = def.layers.map(L => bake(L.color, p.tint, p.tint2));
+  }
+  rand() { let x = this.seed; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; this.seed = x; return ((x >>> 0) % 16777216) / 16777216; }
+  unit() { const z = this.rand() * 2 - 1, a = this.rand() * Math.PI * 2, r = Math.sqrt(Math.max(0, 1 - z * z)); return [r * Math.cos(a), z, r * Math.sin(a)]; }
+  cone(d, deg) {
+    if (deg <= 0) return [...d];
+    const cosMax = Math.cos(Math.min(180, deg) * Math.PI / 180), c = 1 - this.rand() * (1 - cosMax), s = Math.sqrt(Math.max(0, 1 - c * c)), a = this.rand() * Math.PI * 2;
+    let p = Math.abs(d[1]) < 0.9 ? [-d[2], 0, d[0]] : [1, 0, 0]; const n = Math.hypot(...p); p = p.map(x => x / n);
+    const q = [d[1] * p[2] - d[2] * p[1], d[2] * p[0] - d[0] * p[2], d[0] * p[1] - d[1] * p[0]];
+    const ca = Math.cos(a) * s, sa = Math.sin(a) * s;
+    return [0, 1, 2].map(i => d[i] * c + p[i] * ca + q[i] * sa);
+  }
+  setDir(d) {
+    let n = Math.hypot(...d); if (n < 1e-5) { d = [0, 0, 1]; n = 1; }
+    this.f = d.map(x => x / n);
+    const ax = -this.f[2], az = this.f[0], an = Math.hypot(ax, az);
+    this.r = an < 1e-4 ? [1, 0, 0] : [ax / an, 0, az / an];
+    const r = this.r, f = this.f;
+    this.u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  }
+  anchor(L, pt) {
+    let o = [0, 1, 2].map(i => this.pc[i] + (this.c[i] - this.pc[i]) * pt);
+    if (L.at !== 'ORIGIN') {
+      const e = this.t ? [0, 1, 2].map(i => this.pt[i] + (this.t[i] - this.pt[i]) * pt) : o.map((x, i) => x + this.f[i] * L.beamLen * this.scale);
+      o = L.at === 'TARGET' ? e : o.map((x, i) => (x + e[i]) / 2);
+    }
+    const s = this.scale;
+    return o.map((x, i) => x + (this.f[i] * L.off[0] + this.u[i] * L.off[1] + this.r[i] * (L.off[2] || 0)) * s);
+  }
+  shapePoint(L) {
+    const a = this.anchor(L, 1); if (L.local) for (let i = 0; i < 3; i++) a[i] -= this.c[i];
+    const s = this.scale; let P = [0, 0, 0], O = [0, 0, 0];
+    let A = [1, 0, 0], B = [0, 0, 1]; if (L.onDir) { A = this.r; B = this.u; }
+    switch (L.shape) {
+      case 'POINT': O = this.unit(); break;
+      case 'SPHERE': { O = this.unit(); const r = L.surface ? L.r : L.r0 + (L.r - L.r0) * Math.cbrt(this.rand()); P = O.map(x => x * r * s); break; }
+      case 'DISC': case 'RING': {
+        const an = this.rand() * Math.PI * 2, r = L.shape === 'RING' || L.surface ? L.r : Math.sqrt(L.r0 * L.r0 + (L.r * L.r - L.r0 * L.r0) * this.rand());
+        O = [0, 1, 2].map(i => A[i] * Math.cos(an) + B[i] * Math.sin(an)); P = O.map(x => x * r * s); break;
+      }
+      case 'CONE': { O = this.cone(this.f, L.angle); const r = L.r * this.rand() * s; P = O.map(x => x * r); break; }
+      case 'LINE': { const k = this.rand() * L.len * s; P = this.f.map(x => x * k); O = this.unit(); break; }
+      case 'BOX': {
+        const x = (this.rand() - 0.5) * L.box[0] * s, y = (this.rand() - 0.5) * L.box[1] * s, z = (this.rand() - 0.5) * L.box[2] * s;
+        P = [this.r[0] * x + z * this.f[0], y + z * this.f[1], this.r[2] * x + z * this.f[2]]; const n = Math.hypot(...P) + 1e-4; O = P.map(v => v / n); break;
+      }
+      case 'PATH': {
+        const e = this.t ? this.t : this.c.map((x, i) => x + this.f[i] * L.len * s); const k = this.rand(), d = this.unit(), r = L.r * this.rand() * s;
+        P = [0, 1, 2].map(i => (e[i] - a[i]) * k + d[i] * r); O = d; break;
+      }
+    }
+    return { pos: [a[0] + P[0], a[1] + P[1], a[2] + P[2]], out: O, centre: a };
+  }
+  spawn(e, at, iv) {
+    const L = e.L; if (e.p.length >= L.max || live >= MAX_LIVE) return;
+    const s = this.scale, sp = this.shapePoint(L); let pos = sp.pos;
+    if (at) pos = [0, 1, 2].map(i => at[i] + (pos[i] - sp.centre[i]));
+    const speed = pick(L.speed, this.rand()) * s; let v = [0, 0, 0];
+    if (L.vel === 'OUT') v = sp.out.map(x => x * speed);
+    else if (L.vel === 'DIR') v = this.cone(this.f, L.spread).map(x => x * speed);
+    else if (L.vel === 'UP') v = this.cone([0, 1, 0], L.spread).map(x => x * speed);
+    else if (L.vel === 'RAND') v = this.unit().map(x => x * speed);
+    v[1] += pick(L.up, this.rand()) * s;
+    if (L.inherit) v = v.map((x, i) => x + this.ev[i] * L.inherit);
+    if (iv) v = v.map((x, i) => x + iv[i]);
+    const q = { x: pos, px: [...pos], v, age: 0, life: Math.max(1, pick(L.life, this.rand())), size: pick(L.size, this.rand()), rot: 0, prot: 0, spin: pick(L.spin, this.rand()), rnd: this.rand(), frame: this.rand(), hit: false, trail: [] };
+    q.rot = q.prot = pick(L.rot, this.rand());
+    if (L.trail) for (let k = 0; k < L.trail; k++) q.trail.push([...pos]);
+    e.p.push(q); live++;
+  }
+  sub(idx, n, from, q) {
+    const to = this.em[idx]; let x = [...q.x];
+    if (from.L.local) x = x.map((v, i) => v + this.c[i]); if (to.L.local) x = x.map((v, i) => v - this.c[i]);
+    for (let i = 0; i < n; i++) this.spawn(to, x, q.v.map(v => v * 0.3));
+  }
+  tickEmitter(e, t) {
+    const L = e.L;
+    if (!L.spawned && !this.stopped && t >= 0 && t < L.dur) {
+      for (const b of L.bursts) if (b[0] === t) for (let j = 0; j < b[1]; j++) this.spawn(e);
+      if (L.rate > 0) { e.acc += L.rate; while (e.acc >= 1) { e.acc -= 1; this.spawn(e); } }
+    }
+    const s = this.scale, g = L.gravity * s;
+    for (let i = 0; i < e.p.length;) {
+      const q = e.p[i];
+      q.age++;
+      if (q.age >= q.life) { if (L.subDeathIdx !== undefined) this.sub(L.subDeathIdx, L.subCount, e, q); e.p[i] = e.p[e.p.length - 1]; e.p.pop(); live--; continue; }
+      q.px = [...q.x]; q.prot = q.rot; q.rot += q.spin;
+      if (!q.hit) {
+        let [vx, vy, vz] = q.v; vy -= g;
+        if (L.swirl || L.pull) {
+          const rx = L.local ? q.x[0] : q.x[0] - this.c[0], rz = L.local ? q.x[2] : q.x[2] - this.c[2], ry = L.local ? q.x[1] : q.x[1] - this.c[1];
+          const d = Math.hypot(rx, rz) + 1e-4;
+          vx += (-rz / d) * L.swirl * s - rx / d * L.pull * s; vz += (rx / d) * L.swirl * s - rz / d * L.pull * s; vy -= ry * L.pull * 0.15;
+        }
+        if (L.noise) { const n = L.noise * s; vx += (this.rand() - 0.5) * n; vy += (this.rand() - 0.5) * n; vz += (this.rand() - 0.5) * n; }
+        vx *= L.drag; vy *= L.drag; vz *= L.drag; q.v = [vx, vy, vz];
+        q.x = [q.x[0] + vx, q.x[1] + vy, q.x[2] + vz];
+        if (L.collide && !L.local && q.x[1] < 0) {
+          if (L.bounce > 0 && Math.abs(vy) > 0.02) { q.x[1] = q.px[1]; q.v[1] = -vy * L.bounce; q.v[0] *= 0.7; q.v[2] *= 0.7; }
+          else { q.x = [...q.px]; q.v = [0, 0, 0]; q.hit = true; if (L.subHitIdx !== undefined) this.sub(L.subHitIdx, L.subCount, e, q); }
+        }
+      }
+      if (L.trail) { q.trail.unshift([...q.x]); q.trail.length = L.trail; }
+      i++;
+    }
+  }
+  tick() {
+    this.pc = [...this.c]; if (this.t) this.pt = [...this.t];
+    if (this.p.move) {
+      const a = (this.age + 1) * 0.08, r = 5, nc = [Math.cos(a) * r, this.p.oup, Math.sin(a) * r];
+      this.ev = nc.map((x, i) => x - this.c[i]); this.c = nc; const h = [-Math.sin(a), 0, Math.cos(a)];
+      const lv = Math.sqrt(Math.max(0, 1 - this.dy0 * this.dy0)); this.setDir([h[0] * lv, this.dy0, h[2] * lv]);
+    }
+    let alive = false;
+    for (const e of this.em) if (e) { this.tickEmitter(e, this.age - e.L.delay); if (e.p.length) alive = true; }
+    this.age++;
+    if (this.age > this.def.life) return false;
+    return alive || this.age < this.def.emitEnd;
+  }
+}
+
+// ---- drawing (three.js) ----------------------------------------------------------------------------------------------------------
+const view = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0e1016);
+const camera = new THREE.PerspectiveCamera(60, 1, 0.05, 500);
+let orbit = { yaw: 0.7, pitch: 0.35, dist: 16, target: new THREE.Vector3(0, 2, 0) };
+function placeCam() {
+  const o = orbit, c = Math.cos(o.pitch);
+  camera.position.set(o.target.x + Math.sin(o.yaw) * c * o.dist, o.target.y + Math.sin(o.pitch) * o.dist, o.target.z + Math.cos(o.yaw) * c * o.dist);
+  camera.lookAt(o.target);
+}
+let drag = null;
+renderer.domElement.addEventListener('mousedown', e => (drag = { x: e.clientX, y: e.clientY, b: e.button }));
+window.addEventListener('mouseup', () => (drag = null));
+window.addEventListener('mousemove', e => {
+  if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+  if (drag.b === 0) { orbit.yaw -= dx * 0.008; orbit.pitch = Math.max(-1.4, Math.min(1.5, orbit.pitch + dy * 0.008)); }
+  else { const r = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0); orbit.target.addScaledVector(r, -dx * 0.02 * orbit.dist / 16); orbit.target.y += dy * 0.02 * orbit.dist / 16; }
+});
+renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
+renderer.domElement.addEventListener('wheel', e => { orbit.dist = Math.max(2, Math.min(120, orbit.dist * Math.exp(e.deltaY * 0.001))); e.preventDefault(); }, { passive: false });
+// the ground: one block squares, and figures to judge size by (a player, 1.8; a beast's bulk, 6)
+const grid = new THREE.GridHelper(64, 64, 0x3a3f52, 0x23263a); scene.add(grid);
+const figures = new THREE.Group();
+const fmat = new THREE.MeshBasicMaterial({ color: 0x2f3550, wireframe: true });
+const player = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.8, 0.6), fmat); player.position.set(0, 0.9, 10); figures.add(player);
+const beast = new THREE.Mesh(new THREE.BoxGeometry(4, 6, 6), fmat); beast.position.set(0, 3, -3.2); figures.add(beast);
+scene.add(figures);
+const texCache = {};
+function tex(name) {
+  if (!texCache[name]) { const t = new THREE.TextureLoader().load('/tex/' + name + '.png'); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; texCache[name] = t; }
+  return texCache[name];
+}
+const mats = {};
+function material(texName, blend) {
+  const k = texName + '|' + blend;
+  if (!mats[k]) mats[k] = new THREE.ShaderMaterial({
+    uniforms: { map: { value: tex(texName) } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    blending: blend === 'ADD' ? THREE.CustomBlending : THREE.NormalBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor,
+    vertexShader: 'attribute vec4 rgba; varying vec4 vc; varying vec2 vu; void main(){ vc = rgba; vu = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform sampler2D map; varying vec4 vc; varying vec2 vu; void main(){ vec4 t = texture2D(map, vec2(vu.x, 1.0 - vu.y)); gl_FragColor = t * vc; if (gl_FragColor.a < 0.004) discard; }',
+  });
+  return mats[k];
+}
+// one reusable mesh per draw (texture, blend): quads gathered each frame
+const batches = {};
+let Q; // current quad sink
+function batch(texName, blend) {
+  const k = texName + '|' + blend;
+  if (!batches[k]) {
+    const g = new THREE.BufferGeometry(); const m = new THREE.Mesh(g, material(texName, blend)); m.frustumCulled = false; m.renderOrder = blend === 'ADD' ? 2 : 1;
+    scene.add(m); batches[k] = { g, m, pos: [], uv: [], col: [] };
+  }
+  return batches[k];
+}
+function vtx(x, y, z, rgb, a, u, v) { Q.pos.push(x, y, z); Q.uv.push(u, v); Q.col.push(((rgb >> 16) & 255) / 255, ((rgb >> 8) & 255) / 255, (rgb & 255) / 255, Math.max(0, Math.min(1, a))); }
+function quad(a, b, c, d) { // vertices as [x,y,z,rgb,alpha,u,v]
+  for (const p of [a, b, c, a, c, d]) vtx(...p);
+}
+function bright(rgb, b) { return b === 1 ? rgb : mulC(rgb, b); }
+let CAM, LEFT, UP;
+function sprites(inst, e, pt) {
+  const L = e.L, col = inst.col[e.i], s = inst.scale, frames = Math.max(1, L.frames || SPRITES[L.tex] || 1);
+  const o = L.local ? [0, 1, 2].map(i => inst.pc[i] + (inst.c[i] - inst.pc[i]) * pt) : [0, 0, 0];
+  for (const q of e.p) {
+    const age = q.age + pt, tn = Math.min(1, age / q.life);
+    let a = at(L.alpha, tn, q.rnd); if (a <= 0.004) continue;
+    const x = o[0] + q.px[0] + (q.x[0] - q.px[0]) * pt, y = o[1] + q.px[1] + (q.x[1] - q.px[1]) * pt, z = o[2] + q.px[2] + (q.x[2] - q.px[2]) * pt;
+    const size = q.size * at(L.sizeLife, tn, q.rnd) * s; if (size <= 0.001) continue;
+    const dx = x - CAM.x, dy = y - CAM.y, dz = z - CAM.z, dist = Math.hypot(dx, dy, dz);
+    a *= Math.max(0, Math.min(1, (dist - 0.3) / (size * 1.5 + 0.4)));
+    const rgb = bright(col[Math.min(GN - 1, Math.floor(tn * (GN - 1) + 0.5))], L.bright);
+    let f = frames === 1 ? 0 : L.anim === 1 ? Math.floor(q.frame * frames) : L.anim === 2 ? Math.floor(age * L.fps / 20) % frames : Math.floor(tn * frames);
+    f = Math.min(frames - 1, Math.max(0, f)); const u0 = f / frames, u1 = (f + 1) / frames, h = size / 2;
+    if (L.orient === 'VEL') {
+      let v = [q.x[0] - q.px[0], q.x[1] - q.px[1], q.x[2] - q.px[2]], sp = Math.hypot(...v);
+      if (sp < 1e-4) { v = [0, 1, 0]; sp = 1; }
+      const len = h + sp * L.stretch; v = v.map(c => c / sp);
+      let S = [v[1] * dz - v[2] * dy, v[2] * dx - v[0] * dz, v[0] * dy - v[1] * dx]; const sn = Math.hypot(...S); if (sn < 1e-5) continue; S = S.map(c => c / sn * h);
+      const H = [x + v[0] * h / 2, y + v[1] * h / 2, z + v[2] * h / 2], T = [x - v[0] * len, y - v[1] * len, z - v[2] * len];
+      quad([T[0] - S[0], T[1] - S[1], T[2] - S[2], rgb, a, u0, 1], [T[0] + S[0], T[1] + S[1], T[2] + S[2], rgb, a, u0, 0], [H[0] + S[0], H[1] + S[1], H[2] + S[2], rgb, a, u1, 0], [H[0] - S[0], H[1] - S[1], H[2] - S[2], rgb, a, u1, 1]);
+    } else {
+      const rot = (q.prot + (q.rot - q.prot) * pt) * Math.PI / 180, c = Math.cos(rot) * h, sn = Math.sin(rot) * h;
+      let A, B;
+      if (L.orient === 'FLAT') { A = [c, 0, sn]; B = [-sn, 0, c]; }
+      else if (L.orient === 'DIR') { A = [0, 1, 2].map(i => inst.r[i] * c + inst.u[i] * sn); B = [0, 1, 2].map(i => -inst.r[i] * sn + inst.u[i] * c); }
+      else { A = [0, 1, 2].map(i => LEFT[i] * c + UP[i] * sn); B = [0, 1, 2].map(i => -LEFT[i] * sn + UP[i] * c); }
+      quad([x - A[0] - B[0], y - A[1] - B[1], z - A[2] - B[2], rgb, a, u1, 1], [x - A[0] + B[0], y - A[1] + B[1], z - A[2] + B[2], rgb, a, u1, 0],
+        [x + A[0] + B[0], y + A[1] + B[1], z + A[2] + B[2], rgb, a, u0, 0], [x + A[0] - B[0], y + A[1] - B[1], z + A[2] - B[2], rgb, a, u0, 1]);
+    }
+    if (L.trail) {
+      const w = q.size * at(L.sizeLife, tn, q.rnd) * s * L.trailWidth * 0.5; let P = [x, y, z];
+      for (let k = 1; k < L.trail; k++) {
+        const t = q.trail[k]; const Qp = [o[0] + t[0], o[1] + t[1], o[2] + t[2]];
+        const f0 = 1 - (k - 1) / (L.trail - 1), f1 = 1 - k / (L.trail - 1);
+        ribbon(P, Qp, w * f0, w * f1, rgb, a * f0, a * f1, f0, f1); P = Qp;
+      }
+    }
+  }
+}
+function ribbon(A, B, wa, wb, rgb, aa, ab, ua, ub) {
+  const d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], c = [(A[0] + B[0]) / 2 - CAM.x, (A[1] + B[1]) / 2 - CAM.y, (A[2] + B[2]) / 2 - CAM.z];
+  let S = [d[1] * c[2] - d[2] * c[1], d[2] * c[0] - d[0] * c[2], d[0] * c[1] - d[1] * c[0]]; const n = Math.hypot(...S); if (n < 1e-6) return; S = S.map(x => x / n);
+  quad([A[0] - S[0] * wa, A[1] - S[1] * wa, A[2] - S[2] * wa, rgb, aa, ua, 1], [A[0] + S[0] * wa, A[1] + S[1] * wa, A[2] + S[2] * wa, rgb, aa, ua, 0],
+    [B[0] + S[0] * wb, B[1] + S[1] * wb, B[2] + S[2] * wb, rgb, ab, ub, 0], [B[0] - S[0] * wb, B[1] - S[1] * wb, B[2] - S[2] * wb, rgb, ab, ub, 1]);
+}
+function hash(x) { x |= 0; x ^= x >>> 16; x = Math.imul(x, 0x7feb352d); x ^= x >>> 15; x = Math.imul(x, 0x846ca68b | 0); x ^= x >>> 16; return (x >>> 8) / 16777216; }
+function plane(inst, L) {
+  let A, B;
+  if (L.axisDir) { A = [...inst.r]; B = [...inst.u]; }
+  else { let ax = inst.r[0], az = inst.r[2], n = Math.hypot(ax, az); if (n < 1e-4) { ax = 1; az = 0; n = 1; } A = [ax / n, 0, az / n]; B = [-A[2], 0, A[0]]; }
+  if (L.tilt) { const t = L.tilt * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); const Nn = [A[1] * B[2] - A[2] * B[1], A[2] * B[0] - A[0] * B[2], A[0] * B[1] - A[1] * B[0]]; B = [0, 1, 2].map(i => B[i] * c + Nn[i] * s); }
+  return [A, B];
+}
+function mesh(inst, idx, tl, age, pt) {
+  const L = inst.def.layers[idx]; const a = at(L.alpha, tl); if (a <= 0.004) return;
+  const rgb = bright(inst.col[idx][Math.min(GN - 1, Math.floor(tl * (GN - 1) + 0.5))], L.bright);
+  const C = inst.anchor(L, pt), s = inst.scale;
+  if (L.type === 'RING') {
+    const r = at(L.radius, tl) * s, w = at(L.width, tl) * s, h = at(L.height, tl) * s, [A, B] = plane(inst, L), n = L.segments, sc = L.scroll * age;
+    const Nn = [A[1] * B[2] - A[2] * B[1], A[2] * B[0] - A[0] * B[2], A[0] * B[1] - A[1] * B[0]];
+    for (let i = 0; i < n; i++) {
+      const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2, d0 = [0, 1, 2].map(k => A[k] * Math.cos(a0) + B[k] * Math.sin(a0)), d1 = [0, 1, 2].map(k => A[k] * Math.cos(a1) + B[k] * Math.sin(a1));
+      const u0 = i / n * L.repeat + sc, u1 = (i + 1) / n * L.repeat + sc, P = (d, rr, hh) => [0, 1, 2].map(k => C[k] + d[k] * rr + Nn[k] * hh);
+      if (h > 0.001) { const rt = r + w; quad([...P(d0, r, 0), rgb, a, u0, 1], [...P(d1, r, 0), rgb, a, u1, 1], [...P(d1, rt, h), rgb, a, u1, 0], [...P(d0, rt, h), rgb, a, u0, 0]); }
+      else { const ri = Math.max(0, r - w / 2), ro = r + w / 2; quad([...P(d0, ri, 0), rgb, a, u0, 0], [...P(d1, ri, 0), rgb, a, u1, 0], [...P(d1, ro, 0), rgb, a, u1, 1], [...P(d0, ro, 0), rgb, a, u0, 1]); }
+    }
+  } else if (L.type === 'COLUMN') {
+    const r0 = at(L.radius, tl) * s, r1 = (L.radiusTop ? at(L.radiusTop, tl) : at(L.radius, tl)) * s, h = at(L.height, tl) * s; if (h <= 0.001) return;
+    const Nn = L.axisDir ? inst.f : [0, 1, 0], A = L.axisDir ? inst.r : [1, 0, 0], B = L.axisDir ? inst.u : [0, 0, 1];
+    const n = L.segments, rings = L.twist ? 6 : 1, v0 = -L.scroll * age;
+    for (let k = 0; k < rings; k++) {
+      const h0 = k / rings, h1 = (k + 1) / rings, ra = r0 + (r1 - r0) * h0, rb = r0 + (r1 - r0) * h1, ta = L.twist * h0 * Math.PI / 180, tb = L.twist * h1 * Math.PI / 180;
+      for (let i = 0; i < n; i++) {
+        const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2, u0 = i / n * L.repeat, u1 = (i + 1) / n * L.repeat;
+        const P = (ang, rr, hh) => [0, 1, 2].map(j => C[j] + (A[j] * Math.cos(ang) + B[j] * Math.sin(ang)) * rr + Nn[j] * hh);
+        quad([...P(a0 + ta, ra, h0 * h), rgb, a, u0, v0 + 1 - h0], [...P(a1 + ta, ra, h0 * h), rgb, a, u1, v0 + 1 - h0], [...P(a1 + tb, rb, h1 * h), rgb, a, u1, v0 + 1 - h1], [...P(a0 + tb, rb, h1 * h), rgb, a, u0, v0 + 1 - h1]);
+      }
+    }
+  } else if (L.type === 'SPHERE') {
+    const r = at(L.radius, tl) * s; if (r <= 0.001) return; const seg = L.segments, rings = Math.max(4, seg >> 1), sc = L.scroll * age;
+    for (let j = 0; j < rings; j++) for (let i = 0; i < seg; i++) {
+      const t0 = j / rings * Math.PI, t1 = (j + 1) / rings * Math.PI, a0 = i / seg * Math.PI * 2, a1 = (i + 1) / seg * Math.PI * 2;
+      const P = (t, an) => [C[0] + Math.cos(an) * Math.sin(t) * r, C[1] + Math.cos(t) * r, C[2] + Math.sin(an) * Math.sin(t) * r];
+      const u0 = i / seg * L.repeat + sc, u1 = (i + 1) / seg * L.repeat + sc;
+      quad([...P(t0, a0), rgb, a, u0, j / rings], [...P(t0, a1), rgb, a, u1, j / rings], [...P(t1, a1), rgb, a, u1, (j + 1) / rings], [...P(t1, a0), rgb, a, u0, (j + 1) / rings]);
+    }
+  } else if (L.type === 'BEAM') {
+    let E = inst.t ? [0, 1, 2].map(i => inst.pt[i] + (inst.t[i] - inst.pt[i]) * pt) : C.map((x, i) => x + inst.f[i] * L.beamLen * s);
+    const g = Math.max(0, Math.min(1, at(L.grow, tl))); E = C.map((x, i) => x + (E[i] - x) * g);
+    const w = at(L.width, tl) * s / 2; if (w <= 0.001) return;
+    const seed = Math.floor(age / L.rejitter) * 7919 + inst.hid * 31;
+    bolt(L, C, E, w, L.jitter * s, L.segments, seed, rgb, a, age);
+    for (let b = 0; b < L.branches; b++) {
+      const bs = seed * 13 + b * 101, atk = 0.2 + 0.6 * hash(bs), len = 0.25 + 0.3 * hash(bs + 1);
+      const S = C.map((x, i) => x + (E[i] - x) * atk), Ln = Math.hypot(E[0] - C[0], E[1] - C[1], E[2] - C[2]) * len;
+      let d = [E[0] - C[0], E[1] - C[1], E[2] - C[2]]; let dn = Math.hypot(...d) + 1e-4; d = d.map((x, i) => x / dn + (hash(bs + 2 + i) - 0.5) * 1.6); dn = Math.hypot(...d) + 1e-4;
+      bolt(L, S, S.map((x, i) => x + d[i] / dn * Ln), w / 2, L.jitter * s * 0.6, Math.max(3, L.segments >> 1), bs, rgb, a * 0.8, age);
+    }
+  } else if (L.type === 'ARC') {
+    const r = at(L.radius, tl) * s, w = at(L.width, tl) * s / 2; if (w <= 0.001 || r <= 0.001) return;
+    const t = L.tilt * Math.PI / 180, sd = [0, 1, 2].map(i => inst.r[i] * Math.cos(t) + inst.u[i] * Math.sin(t));
+    const sw = L.sweep ? at(L.sweep, tl) : 1 - (1 - Math.min(1, tl * 1.6)) ** 3, half = L.span / 2, head = -half + L.span * sw, tail = Math.max(-half, head - L.tailDeg);
+    if (head - tail < 0.5) return; const n = Math.max(4, Math.floor((head - tail) / 6));
+    for (let i = 0; i < n; i++) {
+      const k0 = i / n, k1 = (i + 1) / n, a0 = (tail + (head - tail) * k0) * Math.PI / 180, a1 = (tail + (head - tail) * k1) * Math.PI / 180;
+      const d0 = [0, 1, 2].map(j => inst.f[j] * Math.cos(a0) - sd[j] * Math.sin(a0)), d1 = [0, 1, 2].map(j => inst.f[j] * Math.cos(a1) - sd[j] * Math.sin(a1));
+      const w0 = w * (0.25 + 0.75 * k0), w1 = w * (0.25 + 0.75 * k1), P = (d, rr) => [0, 1, 2].map(j => C[j] + d[j] * rr);
+      quad([...P(d0, r - w0), rgb, a * k0 * k0, k0, 0], [...P(d1, r - w1), rgb, a * k1 * k1, k1, 0], [...P(d1, r + w1), rgb, a * k1 * k1, k1, 1], [...P(d0, r + w0), rgb, a * k0 * k0, k0, 1]);
+    }
+  }
+}
+function bolt(L, S, E, w, jitter, segs, seed, rgb, a, age) {
+  const n = Math.min(96, Math.max(1, segs)), d = [E[0] - S[0], E[1] - S[1], E[2] - S[2]], len = Math.hypot(...d); if (len < 1e-3) return;
+  const f = d.map(x => x / len); let p = [-f[2], 0, f[0]], pn = Math.hypot(p[0], p[2]); if (pn < 1e-3) { p = [1, 0, 0]; pn = 1; } p = p.map(x => x / pn);
+  const q = [f[1] * p[2] - f[2] * p[1], f[2] * p[0] - f[0] * p[2], f[0] * p[1] - f[1] * p[0]];
+  const P = [];
+  for (let i = 0; i <= n; i++) {
+    const k = i / n, taper = Math.sin(k * Math.PI), j1 = jitter > 0 ? (hash(seed + i * 2) - 0.5) * 2 * jitter * taper : 0, j2 = jitter > 0 ? (hash(seed + i * 2 + 1) - 0.5) * 2 * jitter * taper : 0;
+    P.push([0, 1, 2].map(j => S[j] + d[j] * k + p[j] * j1 + q[j] * j2));
+  }
+  const rep = Math.max(0.05, L.repeat), sc = -L.scroll * age;
+  for (let i = 0; i < n; i++) {
+    const k0 = i / n, k1 = (i + 1) / n, w0 = w * (0.55 + 0.45 * Math.min(1, Math.min(k0, 1 - k0) * 6)), w1 = w * (0.55 + 0.45 * Math.min(1, Math.min(k1, 1 - k1) * 6));
+    ribbon(P[i], P[i + 1], w0, w1, rgb, a, a, k0 * len / rep + sc, k1 * len / rep + sc);
+  }
+}
+
+// ---- the app ---------------------------------------------------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+let current = null, def = null, insts = [], hid = 1, acc = 0, last = performance.now(), loopAt = 0;
+function params() {
+  const yaw = +$('yaw').value * Math.PI / 180, pitch = +$('pitch').value * Math.PI / 180;
+  const dir = [-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
+  const oup = +$('oup').value, td = +$('tdist').value;
+  return { tint: parseInt($('tint').value.slice(1), 16), tint2: parseInt($('tint2').value.slice(1), 16), scale: +$('scale').value, dir, oup, move: $('move').checked,
+    target: $('useTarget').checked ? [dir[0] * td, oup + dir[1] * td, dir[2] * td] : null };
+}
+function play() { if (!def) return; const i = new Inst(def, params()); i.hid = hid++; insts.push(i); loopAt = def.life + 10; }
+function loadList() {
+  fetch('/api/list').then(r => r.json()).then(ids => {
+    const box = $('items'); box.innerHTML = ''; let grp = null; const f = $('filter').value.toLowerCase();
+    for (const id of ids) {
+      if (f && !id.includes(f)) continue;
+      const g = id.includes('/') ? id.slice(0, id.lastIndexOf('/')) : '';
+      if (g !== grp) { grp = g; const d = document.createElement('div'); d.className = 'group'; d.textContent = g || '(root)'; box.appendChild(d); }
+      const d = document.createElement('div'); d.className = 'item' + (id === current ? ' sel' : ''); d.textContent = id.slice(id.lastIndexOf('/') + 1); d.title = id;
+      d.onclick = () => open(id); box.appendChild(d);
+    }
+  });
+}
+function compile() {
+  try { def = parse(current, JSON.parse($('src').value)); $('err').textContent = ''; return true; }
+  catch (e) { $('err').textContent = String(e.message || e); return false; }
+}
+function open(id) {
+  current = id; location.hash = id; loadList();
+  fetch('/api/effect?id=' + encodeURIComponent(id)).then(r => r.text()).then(t => { $('src').value = t; insts = []; if (compile()) play(); });
+}
+$('filter').oninput = loadList;
+$('stripB').onclick = () => { if (compile()) window.vfx.strip(); };
+$('play').onclick = () => { if (compile()) play(); };
+$('apply').onclick = () => { if (compile()) { insts = []; play(); } };
+$('save').onclick = () => { if (!compile()) return; fetch('/api/effect?id=' + encodeURIComponent(current), { method: 'POST', body: $('src').value }).then(() => ($('err').textContent = 'saved ' + current)); };
+for (const k of ['scale', 'yaw', 'pitch', 'tdist', 'speed', 'oup']) $(k).oninput = () => ($(k + 'V').textContent = $(k).value);
+$('dummy').onchange = () => (figures.visible = $('dummy').checked);
+document.addEventListener('keydown', e => { if (e.target.tagName !== 'TEXTAREA' && e.key === ' ') { e.preventDefault(); $('play').click(); } if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); $('save').click(); } });
+window.addEventListener('resize', size);
+function size() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+// test hooks: step the clock by hand (so a frame at a given tick can be looked at)
+window.vfx = { open, play, step(n) { for (let i = 0; i < n; i++) tick(); }, pause: false, insts: () => insts, live: () => live, freeze(t) { this.pause = true; insts = []; play(); this.step(t); } };
+// a filmstrip: the effect frozen at each of these ticks, side by side (short stages a running preview hides): shown over the view; click to close
+window.vfx.strip = async function (ticks = [1, 3, 6, 10, 16, 25, 40, 60]) {
+  await ready;
+  const was = this.pause; this.pause = true;
+  const c = renderer.domElement, cols = Math.min(4, ticks.length), rows = Math.ceil(ticks.length / cols), w = c.width / 2, h = c.height / 2;
+  const out = document.createElement('canvas'); out.width = w * cols; out.height = h * rows; const g = out.getContext('2d');
+  let done = 0;
+  for (const t of ticks) {
+    insts = []; play(); this.step(t); drawFrame(0);
+    g.drawImage(c, (done % cols) * w, Math.floor(done / cols) * h, w, h);
+    g.fillStyle = '#ffb257'; g.font = '14px monospace'; g.fillText('t=' + t, (done % cols) * w + 8, Math.floor(done / cols) * h + 18); done++;
+  }
+  let ov = document.getElementById('strip'); if (!ov) { ov = document.createElement('img'); ov.id = 'strip'; ov.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0c11;z-index:5'; ov.onclick = () => ov.remove(); view.appendChild(ov); }
+  ov.src = out.toDataURL(); this.pause = was;
+  await fetch('/api/shot?name=' + encodeURIComponent(current), { method: 'POST', body: ov.src });
+  return out.width + 'x' + out.height;
+};
+function tick() { for (let i = 0; i < insts.length;) { if (insts[i].tick()) i++; else { for (const e of insts[i].em) if (e) live -= e.p.length; insts.splice(i, 1); } } if (loopAt > 0 && --loopAt === 0 && $('loop').checked) play(); }
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.25, (now - last) / 1000) * +$('speed').value; last = now;
+  if (!window.vfx.pause) { acc += dt * 20; while (acc >= 1) { acc -= 1; tick(); } }
+  drawFrame(window.vfx.pause ? 0 : acc);
+}
+function drawFrame(pt) {
+  placeCam(); camera.updateMatrixWorld();
+  CAM = camera.position; const m = camera.matrixWorld.elements; LEFT = [-m[0], -m[1], -m[2]]; UP = [m[4], m[5], m[6]];
+  for (const k in batches) { batches[k].pos.length = 0; batches[k].uv.length = 0; batches[k].col.length = 0; }
+  for (const inst of insts) inst.def.layers.forEach((L, i) => {
+    Q = batch(L.tex, L.blend);
+    if (L.type === 'SPRITE') { if (inst.em[i].p.length) sprites(inst, inst.em[i], pt); }
+    else { const age = inst.age - 1 + pt, t = age - L.delay; if (t >= 0 && t < L.dur) mesh(inst, i, Math.min(1, Math.max(0, t / Math.max(1, L.dur))), age, pt); }
+  });
+  for (const k in batches) {
+    const b = batches[k], g = b.g;
+    g.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2)); g.setAttribute('rgba', new THREE.Float32BufferAttribute(b.col, 4));
+    b.m.visible = b.pos.length > 0;
+  }
+  $('hud').textContent = (current || '') + '   particles ' + live + '   effects ' + insts.length;
+  renderer.render(scene, camera);
+}
+let ready;
+fetch('/api/sprites').then(r => r.json()).then(s => { SPRITES = s; size();
+  ready = Promise.all(Object.keys(s).map(n => new Promise(res => { const t = new THREE.TextureLoader().load('/tex/' + n + '.png', res, undefined, res);
+    t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; texCache[n] = t; }))); loadList(); if (location.hash.length > 1) open(decodeURIComponent(location.hash.slice(1))); requestAnimationFrame(frame); });
+</script>
+</body>
+</html>

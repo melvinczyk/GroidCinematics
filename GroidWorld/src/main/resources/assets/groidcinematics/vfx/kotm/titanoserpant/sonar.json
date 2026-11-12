@@ -1,0 +1,168 @@
+{
+ "layers": [
+  {
+   "type": "ring",
+   "tex": "ripple",
+   "dur": 18,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     16,
+     "out"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     0.4
+    ],
+    [
+     1,
+     0.4
+    ]
+   ],
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "delay": 0,
+   "axisDir": true
+  },
+  {
+   "type": "ring",
+   "tex": "ripple",
+   "dur": 18,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     16,
+     "out"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     0.4
+    ],
+    [
+     1,
+     0.4
+    ]
+   ],
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "delay": 3,
+   "axisDir": true
+  },
+  {
+   "type": "ring",
+   "tex": "ripple",
+   "dur": 18,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     16,
+     "out"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     0.4
+    ],
+    [
+     1,
+     0.4
+    ]
+   ],
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "delay": 6,
+   "axisDir": true
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "life": 12,
+   "size": 5,
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.4
+    ],
+    [
+     1,
+     2.4,
+     "out"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "layers": [
+  {
+   "tex": "cf_starburst",
+   "emit": {
+    "burst": 1
+   },
+   "life": 5,
+   "size": 4,
+   "offset": [
+    2,
+    3,
+    0
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "streak",
+   "emit": {
+    "burst": 14
+   },
+   "life": [
+    6,
+    13
+   ],
+   "size": [
+    0.12,
+    0.26
+   ],
+   "stretch": 3.0,
+   "offset": [
+    0,
+    3,
+    0
+   ],
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.4,
+     0.8
+    ],
+    "spread": 60
+   },
+   "gravity": 0.05,
+   "drag": 0.9,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

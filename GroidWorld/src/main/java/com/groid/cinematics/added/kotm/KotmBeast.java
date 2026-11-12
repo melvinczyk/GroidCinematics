@@ -140,29 +140,45 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
      * cannot be reached (up a tower, over water, behind walls); {@code enraged} ones only come once it is below half health.
      */
     public record Attack(String name, double min, double max, int weight, int cooldown, int busy, boolean ranged, boolean enraged, Consumer<LivingEntity> run,
-                         java.util.function.Predicate<LivingEntity> when, String then) {
+                         java.util.function.Predicate<LivingEntity> when, String then, int tags) {
         public static Attack melee(String name, double max, int weight, int cooldown, int busy, Consumer<LivingEntity> run) {
-            return new Attack(name, 0, max, weight, cooldown, busy, false, false, run, null, null);
+            return new Attack(name, 0, max, weight, cooldown, busy, false, false, run, null, null, 0);
         }
 
         public static Attack ranged(String name, double min, double max, int weight, int cooldown, int busy, Consumer<LivingEntity> run) {
-            return new Attack(name, min, max, weight, cooldown, busy, true, false, run, null, null);
+            return new Attack(name, min, max, weight, cooldown, busy, true, false, run, null, null, 0);
         }
 
         public Attack rage() {
-            return new Attack(name, min, max, weight, cooldown, busy, ranged, true, run, when, then);
+            return new Attack(name, min, max, weight, cooldown, busy, ranged, true, run, when, then, tags);
         }
 
         /** Only picked while this holds for the target (it is behind, at the flank, in the air; the beast is in some state of its own). */
         public Attack when(java.util.function.Predicate<LivingEntity> p) {
-            return new Attack(name, min, max, weight, cooldown, busy, ranged, enraged, run, p, then);
+            return new Attack(name, min, max, weight, cooldown, busy, ranged, enraged, run, p, then, tags);
         }
 
         /** A combo: when this ends, the attack of that name follows at once if the target is still in its reach (its cooldown does not count). */
         public Attack then(String next) {
-            return new Attack(name, min, max, weight, cooldown, busy, ranged, enraged, run, when, next);
+            return new Attack(name, min, max, weight, cooldown, busy, ranged, enraged, run, when, next, tags);
+        }
+
+        /** What the move is good for ({@link #GAP}, {@link #ANTI_AIR}, {@link #CROWD}, {@link #PUNISH}, {@link #GUARD}): the brain favours it when that fits. */
+        public Attack tag(int t) {
+            return new Attack(name, min, max, weight, cooldown, busy, ranged, enraged, run, when, then, tags | t);
         }
     }
+
+    /** Closes distance (a charge, a leap, a dive, a pull): favoured when the quarry backs off or keeps out of reach. */
+    public static final int GAP = 1;
+    /** Reaches what is up in the air or on a ledge: favoured when the quarry jumps, flies or stands above. */
+    public static final int ANTI_AIR = 2;
+    /** Hits all round: favoured when several foes are near. */
+    public static final int CROWD = 4;
+    /** Breaks a guard or catches a heavy swing: favoured against a raised shield, or right after the quarry landed a big blow. */
+    public static final int PUNISH = 8;
+    /** Protects it or makes room (a guard, a vent, a retreat, a heal): favoured after it has taken a lot in a short time. */
+    public static final int GUARD = 16;
 
     /** The beast's attacks (the brain picks among them); none keeps the old clock in {@link #combatTick}. */
     protected void registerAttacks(List<Attack> attacks) {}
@@ -180,6 +196,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         sound(net.minecraft.sounds.SoundEvents.RAVAGER_ROAR, 5F, 0.5F);
         KotmFx.shake(server(), position(), 40, 1.2F, 30);
         KotmFx.wave(this, position(), 18, 0.8, 2.5, 12F, palette());
+        fxOn("enrage", 0, getBbHeight() * 0.5, 0).scale(fxScale()).send();
     }
 
     /** Its roar's animation, or null. */
@@ -187,6 +204,29 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
 
     /** The colour of its power (its beams, waves, blasts). */
     public FxPalette palette() { return FxPalette.RED; }
+
+    // ---- its effects (vfx/Vfx, docs/VFX.md; files under assets/groidcinematics/vfx/kotm/<key>/) -------------------------------------------
+
+    /** Its folder of effects: {@code kotm/<key>/hit}, {@code /blast}, {@code /death}, {@code /enrage} and its moves' own. */
+    public String vfxKey() { return getClass().getSimpleName().replace("Entity", "").toLowerCase(java.util.Locale.ROOT); }
+
+    /** Its two colours (the {@code tint} and {@code tint2} of its effect files): its own, never another beast's. */
+    public int vfxTint() { return palette().rgb; }
+
+    public int vfxTint2() { return 0xFFFFFF; }
+
+    /** One of its effects at {@code at}, facing the way it faces, in its colours. */
+    public com.groid.cinematics.vfx.Vfx.Play fx(String name, Vec3 at) {
+        return com.groid.cinematics.vfx.Vfx.at(server(), "kotm/" + vfxKey() + "/" + name, at).yaw(yBodyRot).tint(vfxTint(), vfxTint2());
+    }
+
+    /** One of its effects on its body ({@code fwd} ahead, {@code up} above its feet, {@code right} to its right), turning with it. */
+    public com.groid.cinematics.vfx.Vfx.Play fxOn(String name, double fwd, double up, double right) {
+        return com.groid.cinematics.vfx.Vfx.on(this, "kotm/" + vfxKey() + "/" + name, fwd, up, right).tint(vfxTint(), vfxTint2());
+    }
+
+    /** Its size for effects: about its width in blocks over 4 (a 4-block beast plays them at their authored size). */
+    public float fxScale() { return Math.max(0.6F, getBbWidth() / 4F); }
 
     public boolean enraged() { return enraged; }
 
@@ -260,35 +300,64 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         if (age < nextAttackAt) return;
         double d = reachTo(t);
         boolean stuck = t.getY() - getY() > 5 || (getNavigation().isDone() && d > meleeRange() + 2) || (t.isInWater() && !isInWater());
-        int total = 0;
+        // GROID: a read of the fight (docs/KOTM_OVERHAUL.md "Brain, round three"), taken only when a move is picked: is the quarry backing off, up in
+        // the air, behind a shield, has it just hurt this badly, are there several foes; each favours the moves tagged for it
+        boolean fleeing = d > meleeRange() + 1 && d - distWas > 1.5, airborne = !t.onGround() && t.getY() - getY() > 1.5 || t.getY() - getY() > 4;
+        boolean guarded = t.isBlocking(), hurtBad = harmLately > getMaxHealth() * 0.08F, punish = guarded || age - bigBlowAt < 30;
+        int crowd = 0;
+        if (d < 14) for (LivingEntity e : KotmFx.around(level(), this, position(), getBbWidth() + 10)) if (e instanceof Player || e instanceof net.minecraft.world.entity.Mob) crowd++;
+        float total = 0;
         List<Attack> ok = new ArrayList<>();
+        List<Float> score = new ArrayList<>();
         for (Attack a : attacks) {
             if (a.enraged() && !enraged) continue;
             if (d < a.min() || d > a.max()) continue;
             if (readyAt.getOrDefault(a.name(), 0) > age) continue;
             if (a.when() != null && !a.when().test(t)) continue;
+            if (ok.size() > 0 && a.name().equals(lastPick)) continue;           // never the same move twice running while another is ready
+            float w = a.weight() * (stuck && a.ranged() ? 4 : 1);
+            // a move is best near the middle of its reach, not at its very edge
+            double mid = (a.min() + a.max()) * 0.5, half = Math.max(1, (a.max() - a.min()) * 0.5);
+            w *= 0.7F + 0.6F * (float) Math.max(0, 1 - Math.abs(d - mid) / half);
+            if (a.name().equals(pickedBefore)) w *= 0.55F;                       // and seldom the one before that: no A-B-A-B
+            int g = a.tags();
+            if ((g & GAP) != 0 && (fleeing || stuck)) w *= 2.5F;
+            if ((g & ANTI_AIR) != 0 && airborne) w *= 3F;
+            if ((g & CROWD) != 0 && crowd >= 2) w *= 1.5F + 0.5F * Math.min(4, crowd);
+            if ((g & PUNISH) != 0 && punish) w *= 2.2F;
+            if ((g & GUARD) != 0) w *= hurtBad ? 2.6F : 0.6F;
             ok.add(a);
-            total += a.weight() * (stuck && a.ranged() ? 4 : 1);
+            score.add(w);
+            total += w;
         }
-        if (ok.size() > 1 && ok.removeIf(a -> a.name().equals(lastPick))) {   // never the same move twice running while another is ready
-            total = 0;
-            for (Attack a : ok) total += a.weight() * (stuck && a.ranged() ? 4 : 1);
+        if (ok.size() > 1 && ok.get(0).name().equals(lastPick)) {                 // the first was the last pick: drop it (the rest skipped it)
+            total -= score.get(0);
+            ok.remove(0);
+            score.remove(0);
         }
-        if (ok.isEmpty()) return;
-        int roll = random.nextInt(total);
-        Attack pick = ok.get(0);
-        for (Attack a : ok) {
-            roll -= a.weight() * (stuck && a.ranged() ? 4 : 1);
+        if (ok.isEmpty() || total <= 0) return;
+        float roll = random.nextFloat() * total;
+        Attack pick = ok.get(ok.size() - 1);
+        for (int i = 0; i < ok.size(); i++) {
+            roll -= score.get(i);
             if (roll < 0) {
-                pick = a;
+                pick = ok.get(i);
                 break;
             }
         }
         fire(pick, t);
     }
 
+    /** The reach to the quarry when the last move was picked; harm taken lately (fades); when it last took a big blow. */
+    private double distWas;
+    private float harmLately;
+    private int bigBlowAt = -1000;
+    private String pickedBefore;
+
     private void fire(Attack pick, LivingEntity t) {
         lookAt(t, 180, 90);
+        pickedBefore = lastPick;
+        distWas = reachTo(t);
         lastPick = pick.name();
         chained = pick.then();
         pick.run().accept(t);
@@ -483,6 +552,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
             getNavigation().stop();
             setDeltaMovement(getDeltaMovement().multiply(0.0D, 1.0D, 0.0D));
         }
+        harmLately *= 0.985F;                         // about half gone in two seconds
         if (isAlive()) {
             for (Iterator<Later> it = new ArrayList<>(later).iterator(); it.hasNext(); ) {
                 Later l = it.next();
@@ -505,6 +575,8 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
     @Override
     protected void tickDeath() {
         deathTime++;
+        if (deathTime == 1 && !level().isClientSide)          // its own end: what it was made of goes out of it
+            fx("death", position().add(0, getBbHeight() * 0.4, 0)).scale(fxScale()).send();
         if (deathTime >= deathTicks() && !isRemoved() && !level().isClientSide()) {
             level().broadcastEntityEvent(this, (byte) 60);
             remove(RemovalReason.KILLED);
@@ -543,6 +615,10 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         }
         if (source.is(DamageTypeTags.IS_EXPLOSION) && source.getEntity() == this) return false;  // its own blasts
         boolean hit = super.hurt(source, amount);
+        if (hit && !level().isClientSide) {
+            harmLately += amount;
+            if (amount >= getMaxHealth() * 0.03F) bigBlowAt = age;
+        }
         // GROID: a heavy blow (a twentieth of its health) between moves staggers it: its flinch, a second rooted (an opening), not more than every 5 s
         if (hit && !level().isClientSide && isAlive() && !isActing() && amount >= getMaxHealth() * 0.05F && age >= flinchReady
                 && com.groid.cinematics.added.beast.BeastGait.of(this) != null) {

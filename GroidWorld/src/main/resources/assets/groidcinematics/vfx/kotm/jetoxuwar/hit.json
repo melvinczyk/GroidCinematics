@@ -1,0 +1,126 @@
+{
+ "layers": [
+  {
+   "tex": "cfx_spark",
+   "emit": {
+    "burst": 1
+   },
+   "life": 6,
+   "size": 2.6,
+   "rot": [
+    0,
+    360
+   ],
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "streak",
+   "emit": {
+    "burst": 12
+   },
+   "life": [
+    6,
+    13
+   ],
+   "size": [
+    0.12,
+    0.26
+   ],
+   "stretch": 3.0,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.35,
+     0.9
+    ],
+    "spread": 75
+   },
+   "gravity": 0.05,
+   "drag": 0.9,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "beam",
+   "tex": "energy",
+   "len": 2.5,
+   "dur": 4,
+   "width": [
+    [
+     0,
+     0.25
+    ],
+    [
+     0.15,
+     0.25
+    ],
+    [
+     0.85,
+     0.25
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "color": "tint2:0.5",
+   "scroll": 0,
+   "repeat": 3,
+   "segments": 8,
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "jitter": 0.6,
+   "rejitter": 2,
+   "branches": 2
+  }
+ ]
+}

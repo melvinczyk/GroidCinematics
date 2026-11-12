@@ -1,0 +1,96 @@
+{
+ "layers": [
+  {
+   "tex": "cf_streak",
+   "emit": {
+    "burst": 6
+   },
+   "life": [
+    5,
+    8
+   ],
+   "size": [
+    5,
+    7
+   ],
+   "orient": "dir",
+   "rot": [
+    -8,
+    8
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "offset": [
+    3,
+    2,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 0.6
+   }
+  },
+  {
+   "type": "ring",
+   "tex": "shock",
+   "dur": 6,
+   "offset": [
+    0,
+    2,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.3
+    ],
+    [
+     1,
+     2.2,
+     "out"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     0.8
+    ],
+    [
+     1,
+     0.1
+    ]
+   ],
+   "color": "tint:0.5",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "delay": 2,
+   "axisDir": true
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "layers": [
+  {
+   "tex": "hex",
+   "emit": {
+    "burst": 18
+   },
+   "life": [
+    12,
+    20
+   ],
+   "size": [
+    1.4,
+    2
+   ],
+   "shape": {
+    "type": "ring",
+    "r": 3
+   },
+   "offset": [
+    0,
+    1.5,
+    0
+   ],
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.15,
+     0.3
+    ]
+   }
+  },
+  {
+   "tex": "spore",
+   "emit": {
+    "rate": 10
+   },
+   "dur": 40,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 4
+   },
+   "vel": {
+    "mode": "rand",
+    "speed": [
+     0.03,
+     0.08
+    ],
+    "spread": 30
+   },
+   "life": [
+    20,
+    34
+   ],
+   "size": [
+    0.12,
+    0.25
+   ],
+   "color": "#fff0a0",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

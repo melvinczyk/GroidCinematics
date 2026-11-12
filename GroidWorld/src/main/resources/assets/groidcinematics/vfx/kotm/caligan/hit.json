@@ -1,0 +1,126 @@
+{
+ "layers": [
+  {
+   "tex": "streak",
+   "emit": {
+    "burst": 18
+   },
+   "life": [
+    6,
+    13
+   ],
+   "size": [
+    0.12,
+    0.26
+   ],
+   "stretch": 4,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.4,
+     0.9
+    ],
+    "spread": 40
+   },
+   "gravity": 0.05,
+   "drag": 0.9,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     0.3,
+     "tint"
+    ],
+    [
+     1,
+     "tint*0.3"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "dust",
+   "blend": "alpha",
+   "emit": {
+    "burst": 4
+   },
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 0.5
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.04,
+     0.1
+    ],
+    "spread": 40
+   },
+   "life": [
+    12,
+    18
+   ],
+   "size": [
+    1,
+    1.4
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     1.8,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "#d8ccb0",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.55
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "anim": "random"
+  }
+ ]
+}

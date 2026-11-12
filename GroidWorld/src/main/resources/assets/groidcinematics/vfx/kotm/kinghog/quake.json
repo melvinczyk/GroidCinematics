@@ -1,0 +1,198 @@
+{
+ "layers": [
+  {
+   "type": "ring",
+   "tex": "shock",
+   "dur": 14,
+   "offset": [
+    0,
+    0.12,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     9,
+     "out3"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0.3
+    ]
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "smoke",
+   "blend": "alpha",
+   "emit": {
+    "burst": 26
+   },
+   "offset": [
+    0,
+    0.3,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 3
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.2,
+     0.4
+    ],
+    "spread": 10
+   },
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    3,
+    4.2
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     2.2,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "#8a7660",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.75
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "rock",
+   "blend": "alpha",
+   "anim": "random",
+   "emit": {
+    "burst": 26
+   },
+   "offset": [
+    0,
+    0.4,
+    0
+   ],
+   "shape": {
+    "type": "disc",
+    "r": 3
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.5,
+     1.0
+    ],
+    "spread": 55
+   },
+   "gravity": 0.06,
+   "collide": true,
+   "bounce": 0.25,
+   "life": [
+    24,
+    40
+   ],
+   "size": [
+    0.3,
+    0.6
+   ],
+   "spin": [
+    -25,
+    25
+   ],
+   "color": "#7d7770",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "crack",
+   "blend": "alpha",
+   "orient": "flat",
+   "emit": {
+    "burst": 1
+   },
+   "offset": [
+    0,
+    0.06,
+    0
+   ],
+   "life": 160,
+   "size": 10,
+   "color": "#1a1410",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.03,
+     0.9
+    ],
+    [
+     0.75,
+     0.855
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

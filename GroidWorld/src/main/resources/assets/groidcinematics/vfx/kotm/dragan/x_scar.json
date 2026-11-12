@@ -1,0 +1,69 @@
+{
+ "layers": [
+  {
+   "tex": "cfx_cross",
+   "emit": {
+    "burst": 1
+   },
+   "orient": "flat",
+   "life": 40,
+   "size": 10,
+   "rot": 45,
+   "offset": [
+    0,
+    0.08,
+    0
+   ],
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     0.8,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "crack",
+   "emit": {
+    "burst": 1
+   },
+   "blend": "alpha",
+   "orient": "flat",
+   "life": 40,
+   "size": 9,
+   "rot": 0,
+   "offset": [
+    0,
+    0.06,
+    0
+   ],
+   "color": "#200818",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     0.8
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

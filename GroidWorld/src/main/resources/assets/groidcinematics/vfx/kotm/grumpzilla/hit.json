@@ -1,0 +1,125 @@
+{
+ "layers": [
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "life": 7,
+   "size": 3.2,
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.4
+    ],
+    [
+     1,
+     1.4,
+     "out"
+    ]
+   ]
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "delay": 2,
+   "life": 7,
+   "size": 3.0,
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint:0.5",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.4
+    ],
+    [
+     1,
+     1.6,
+     "out"
+    ]
+   ]
+  },
+  {
+   "tex": "spore",
+   "emit": {
+    "burst": 8
+   },
+   "dur": 1,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 0.5
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.04,
+     0.1
+    ],
+    "spread": 30
+   },
+   "life": [
+    14,
+    24
+   ],
+   "size": [
+    0.25,
+    0.4
+   ],
+   "color": [
+    [
+     0,
+     "tint"
+    ],
+    [
+     1,
+     "#0b2f3a"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}
