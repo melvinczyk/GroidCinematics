@@ -52,7 +52,7 @@ public final class Delve {
     private enum State { ROAM, FIGHT, BOSS }
 
     /** A pedestal: stand on it to choose. {@code group}: the pedestals that go away together. */
-    private record Ped(int group, BlockPos pos, Entity label, @Nullable Entity icon, BooleanSupplier pick, Map<BlockPos, BlockState> restore, Shrines.Tier tier) {}
+    private record Ped(int group, BlockPos pos, @Nullable Entity label, @Nullable Entity icon, BooleanSupplier pick, Map<BlockPos, BlockState> restore, Shrines.Tier tier) {}
 
     /** A heap of Fragments or a key lying on the floor: picked up by walking close (a Fragment never enters the inventory; a key does). */
     private record Pick(ItemEntity e, int value, boolean key, long born) {}
@@ -2010,7 +2010,7 @@ public final class Delve {
                 labels.add(shown);
             }
         }
-        Ped d = new Ped(g, at, label(at.above(2), text, 0.5), shown, pick, restore, tier);
+        Ped d = new Ped(g, at, text.getString().isBlank() ? null : label(at.above(2), text, 0.5), shown, pick, restore, tier);
         peds.add(d);
         return d;
     }
@@ -2063,7 +2063,7 @@ public final class Delve {
             case SPECIAL -> new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD);
             case MAJOR -> new ItemStack(net.minecraft.world.item.Items.NETHER_STAR);
         };
-        ped(g, at, Component.empty(), icon, t, () -> {
+        ped(g, at, Component.empty(), icon, t, () -> {                                              // no words: the shrine says what it is
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(player);
             if (p == null) return false;
             Vec3 v = Vec3.atCenterOf(at);
@@ -2118,8 +2118,10 @@ public final class Delve {
 
     /** One pedestal gone (a shop item bought), the others stay. */
     private void clearOne(Ped d) {
-        d.label().discard();
-        labels.remove(d.label());
+        if (d.label() != null) {
+            d.label().discard();
+            labels.remove(d.label());
+        }
         if (d.icon() != null) {
             d.icon().discard();
             labels.remove(d.icon());
@@ -2497,9 +2499,18 @@ public final class Delve {
         demo = null;
         clearLabels();
         if (floor != null) floor.clear();
-        floor = Floor.single(level, theme, id, o, rnd);
+        Theme set = theme;
+        if (id.contains(":")) {                                                                     // "toxic:acid_sump": a room of any set, in one run
+            String sid = id.substring(0, id.indexOf(':'));
+            id = id.substring(id.indexOf(':') + 1);
+            for (Theme t : DelveData.themes()) if (t.id().equals(sid)) set = t;
+        }
+        floor = Floor.single(level, set, id, o, rnd);
         if (floor == null) return false;
         Floor.Chamber c = floor.rooms.get(0);
+        features(c, true);                                                                          // its finds and hazards, as a player would meet them
+        for (Secret sc : new ArrayList<>(secrets)) find(sc.at(), sc.tier());
+        secrets.clear();
         BlockPos door = c.at.door(0).above();
         net.minecraft.core.Direction in = c.at.facing(0).getOpposite();
         BlockPos at = high ? door.relative(in, 2).above(Math.max(2, c.box().getYSpan() / 3)) : door.relative(in, 1);

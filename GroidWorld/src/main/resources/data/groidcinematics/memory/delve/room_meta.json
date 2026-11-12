@@ -5700,15 +5700,15 @@
 "w": 9
 },
 "groidcinematics:sanctum/delve/brazier_terraces": {
-"clear": 16,
+"clear": 14,
 "d": 101,
 "doors": 4,
-"floor": 8332,
+"floor": 8331,
 "h": 56,
-"head": 6,
-"sx": 59,
+"head": 4,
+"sx": 60,
 "sy": 21,
-"sz": 13,
+"sz": 11,
 "w": 99
 },
 "groidcinematics:sanctum/delve/brazier_vault": {
@@ -6276,15 +6276,15 @@
 "w": 37
 },
 "groidcinematics:sanctum/delve/ossuary_hollow": {
-"clear": 16,
+"clear": 15,
 "d": 97,
 "doors": 4,
-"floor": 8589,
+"floor": 8596,
 "h": 52,
 "head": 4,
-"sx": 65,
+"sx": 75,
 "sy": 16,
-"sz": 12,
+"sz": 13,
 "w": 105
 },
 "groidcinematics:sanctum/delve/ossuary_spire": {
@@ -9204,15 +9204,15 @@
 "w": 35
 },
 "groidcinematics:toxic/delve/acid_sump": {
-"clear": 15,
+"clear": 13,
 "d": 97,
 "doors": 4,
-"floor": 8549,
+"floor": 8560,
 "h": 50,
-"head": 14,
-"sx": 66,
+"head": 4,
+"sx": 67,
 "sy": 20,
-"sz": 17,
+"sz": 11,
 "w": 103
 },
 "groidcinematics:toxic/delve/apartment_chasm": {

@@ -779,13 +779,21 @@ final class MemoryShots {
             for (boolean high : new boolean[]{false, true}) {
                 AutoShot.step((mc, p) -> {
                     var d = MemoryRealm.delve(p);
-                    if (d != null) task(p, () -> check("room " + room + " placed", d.showcase(p, room, high)));
+                    com.groid.cinematics.GroidCinematics.LOG.info("[autoshot] keeprooms {} {} (delve {})", room, high ? "high" : "door", d != null);
+                    if (d == null) return true;
+                    task(p, () -> {
+                        try {
+                            check("room " + room + " placed", d.showcase(p, room, high));
+                        } catch (RuntimeException e) {
+                            com.groid.cinematics.GroidCinematics.LOG.error("[autoshot] keeprooms {} failed", room, e);
+                        }
+                    });
                     return true;
                 });
                 await();
                 AutoShot.wait(50);
                 AutoShot.step((mc, p) -> {
-                    net.minecraft.client.Screenshot.grab(mc.gameDirectory, "keep_" + room + (high ? "_b" : "_a") + ".png", mc.getMainRenderTarget(), c -> {});
+                    net.minecraft.client.Screenshot.grab(mc.gameDirectory, "keep_" + room.replace(':', '_') + (high ? "_b" : "_a") + ".png", mc.getMainRenderTarget(), c -> {});
                     return true;
                 });
                 if (high) {                                                                    // its events, as if fought: two waves in, a few seconds on
@@ -800,7 +808,7 @@ final class MemoryShots {
                     await();
                     AutoShot.wait(140);
                     AutoShot.step((mc, p) -> {
-                        net.minecraft.client.Screenshot.grab(mc.gameDirectory, "keep_" + room + "_c.png", mc.getMainRenderTarget(), c -> {});
+                        net.minecraft.client.Screenshot.grab(mc.gameDirectory, "keep_" + room.replace(':', '_') + "_c.png", mc.getMainRenderTarget(), c -> {});
                         return true;
                     });
                 }

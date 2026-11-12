@@ -79,6 +79,13 @@ class Cave:
             self.soft.discard(c)
 
     def rect(self, x0, z0, x1, z1, top, soft=False):
+        """A terrace box; a side within the wall's thickness of the cave's edge runs on to the wall (no sunken strip between, where a doorway
+        would open under a cliff)."""
+        x0, x1, z0, z1 = min(x0, x1), max(x0, x1), min(z0, z1), max(z0, z1)
+        if x0 <= 7: x0 = 0
+        if z0 <= 7: z0 = 0
+        if x1 >= self.W - 8: x1 = self.W - 1
+        if z1 >= self.D - 8: z1 = self.D - 1
         for x in range(min(x0, x1), max(x0, x1) + 1):
             for z in range(min(z0, z1), max(z0, z1) + 1):
                 if self.interior(x, z):
@@ -379,12 +386,31 @@ class _Src:
         return (x, y, z) not in self.g
 
 
+def dry_doors(R):
+    """Doorways joined without swimming (memory/delve/Floor.walk swims water only: acid and ectoplasm are walls to it). Returns the faces of any doorway
+    not reached from the first, or [] when every doorway meets every other on foot."""
+    g = {p: n for p, (n, _) in R.b.items() if n.split(":")[-1] not in rc.AIR}
+    for p, n in list(g.items()):
+        if "ectoplasm" in n or "acid" in n: g[p] = "minecraft:lava"
+    props = {p: pr for p, (n, pr) in R.b.items()}
+    w = rc.Walk((R.sx, R.sy, R.sz), g, props, jumps=True)
+    doors = [p for p, n in g.items() if n.endswith("jigsaw")]
+    if not doors: return []
+    def starts(d):
+        dx, dz = K.INWARD[props[d]["orientation"].split("_")[0]]
+        return [(d[0] + dx * k, d[1] + 1, d[2] + dz * k) for k in (0, 1, 2)]
+    seen = w.reach(starts(doors[0]))
+    return [(props[e]["orientation"], e) for e in doors if not any((e[0] + a, e[1] + 1, e[2] + b) in seen for a in (-1, 0, 1) for b in (-1, 0, 1))]
+
+
 def finish(cave, name, min_reach=0.6, max_open=0.6, dry=False, markers=8):
     R = cave.build()
     DP.fix_hops(R)
     K.reach_lofts(R, label=name)
     K.auto_markers(R, n=markers)
     K.check(R, name, min_reach=min_reach, max_open=max_open, show=("hops",) if cave.sites else ())   # a landmark's own ledges are its builders'
+    cut = dry_doors(R)
+    if cut: raise SystemExit(f"{name}: doorways reached only by swimming acid or ectoplasm (the game's floor walk does not swim them): {cut}")
     out = os.environ.get("GRAND_OUT")
     if out: R.write(cave.folder, name, path=os.path.join(out, name + ".nbt"))
     elif not dry: R.write(cave.folder, name)
