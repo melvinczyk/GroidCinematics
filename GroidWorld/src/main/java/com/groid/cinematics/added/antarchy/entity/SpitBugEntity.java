@@ -186,7 +186,7 @@ public class SpitBugEntity extends Monster implements GeoEntity {
    }
 
    private void startSpitAttack() {
-      this.spitCooldownTicks = 55;
+      this.spitCooldownTicks = 32;   // GROID: was 55
       this.spitAnimationTicks = 18;
       this.spitReleaseTicks = 8;
       this.entityData.set(SPIT_ANIM_TICKS, this.spitAnimationTicks);

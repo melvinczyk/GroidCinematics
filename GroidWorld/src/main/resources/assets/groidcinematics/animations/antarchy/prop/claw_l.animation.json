@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"open":{"animation_length":0.3,"bones":{"left_claw_open":{"rotation":{"0":[0,0,0],"0.3":[0,-34,0]}}}},"clamp":{"animation_length":0.4,"bones":{"left_claw_open":{"rotation":{"0":[0,-34,0],"0.22":{"vector":[0,3,0],"easing":"easeInCubic"},"0.3":[0,-3,0],"0.4":[0,0,0]}}}}}}

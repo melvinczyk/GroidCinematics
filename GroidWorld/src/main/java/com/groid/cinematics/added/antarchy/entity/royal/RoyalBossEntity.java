@@ -104,7 +104,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public abstract class RoyalBossEntity extends Monster implements GeoEntity, MultipartEntityOwner, BeamOwner, GlimmerEcho {
+public abstract class RoyalBossEntity extends Monster implements GeoEntity, MultipartEntityOwner, BeamOwner, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.AntBrain.Host {
    public static final float MODEL_RENDER_SCALE = 2.0F;
    public static final float GAMEPLAY_WIDTH = 28.0F;
    public static final float GAMEPLAY_HEIGHT = 15.0F;
@@ -636,6 +636,10 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
    }
 
    protected final int scaledRoyalCooldown(int ticks) {
+      if (!this.isGlimmerEcho() && ticks > 20) {
+         return Math.max(20, (int)Math.round((double)ticks * ROYAL_TEMPO));   // GROID
+      }
+
       return this.isGlimmerEcho() && ticks > 10 ? Math.max(10, (int)Math.round((double)ticks * Math.max(0.0D, this.glimmerCooldownMultiplier()))) : ticks;
    }
 
@@ -798,6 +802,8 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
          this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
          if (!this.isDeadOrDying()) {
             this.attackScheduler.tick();
+            LivingEntity brainTarget = this.getTarget();
+            this.brain().tick(brainTarget, brainTarget != null && this.phaseTransitionTicks <= 0 && this.canAttack(brainTarget) && !this.blocksRoyalAttacksForMovement() && this.recoveryWindowTicks <= 0);
          }
 
          if (this.recoveryWindowTicks > 0) {
@@ -1083,7 +1089,41 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
    }
 
    protected void startRoyalRecovery(int ticks) {
-      this.recoveryWindowTicks = Math.max(this.recoveryWindowTicks, ticks);
+      this.recoveryWindowTicks = Math.max(this.recoveryWindowTicks, ticks / 2);   // GROID: half the breathing space
+   }
+
+   // ---- GROID: our combat brain (docs/ANTARCHY_BEASTS.md) ----
+   /** Every cooldown of the royal bosses is cut to this (the scheduler's and the ones they count themselves). */
+   public static final double ROYAL_TEMPO = 0.55D;
+   private com.groid.cinematics.added.antarchy.brain.AntBrain brain;
+
+   public com.groid.cinematics.added.antarchy.brain.AntBrain brain() {
+      if (this.brain == null) {
+         this.brain = com.groid.cinematics.added.antarchy.brain.RoyalMoves.brain(this);
+      }
+
+      return this.brain;
+   }
+
+   /** Where a head is now (0 left, 1 centre, 2 right): its moves leave from there. */
+   public Vec3 brainHead(int slot) {
+      return this.headAnchor(this.heads[slot]);
+   }
+
+   public void brainPlay(String anim, int ticks) {
+      switch (anim) {
+         case "wing_gust" -> this.triggerAnim("wing_action", "wing_gust");
+         case "stomp", "minion_spawn" -> this.triggerAnim("body_action", anim);
+         default -> {
+            for (RoyalHead head : this.heads) {
+               this.triggerAnim(head.slot().controllerName(), anim);
+            }
+         }
+      }
+   }
+
+   public void brainEnrage() {
+      this.playRoyalSound(this.getAmbientSound(), 0.6F);
    }
 
    protected final void addGravityAwareImpulse(Entity entity, Vec3 worldImpulse) {

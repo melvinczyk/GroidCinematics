@@ -647,7 +647,7 @@ public class BasiliskEntity extends Monster implements GeoEntity {
             if (BasiliskEntity.this.attackCooldown <= 0) {
                if (BasiliskEntity.this.isWithinMeleeAttackRange(target)) {
                   if (BasiliskEntity.this.getSensing().hasLineOfSight(target)) {
-                     BasiliskEntity.this.attackCooldown = 20;
+                     BasiliskEntity.this.attackCooldown = 11;   // GROID: was 20
                      BasiliskEntity.this.performAoeAttack();
                   }
                }

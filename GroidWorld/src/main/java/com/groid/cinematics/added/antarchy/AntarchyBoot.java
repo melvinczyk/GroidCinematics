@@ -60,6 +60,11 @@ public final class AntarchyBoot {
         AntarchyEffects.REGISTRY.register(modBus);
         modBus.addListener(AntarchyObjects::attributes);
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(AntarchyNetwork::register));
+        // the five with our combat brain (docs/ANTARCHY_BEASTS.md): their blows go 75% through armour, as the KOTM beasts' do
+        modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
+            for (var t : List.of(AntarchyObjects.KRAKEN, AntarchyObjects.KING, AntarchyObjects.QUEEN, AntarchyObjects.NIGHTMARE, AntarchyObjects.EMPEROR_SCORPION))
+                com.groid.cinematics.added.kotm.fx.KotmArmor.pierces(t.get());
+        }));
         MinecraftForge.EVENT_BUS.addListener(AntarchyBoot::noRespite);
         MinecraftForge.EVENT_BUS.addListener(AntarchyBoot::magicBurst);
         MinecraftForge.EVENT_BUS.addListener(AntarchyBoot::paralyzedAttack);
@@ -122,6 +127,27 @@ public final class AntarchyBoot {
 
     // ---- /groid antarchy summon <mob> | cleanup ---------------------------------------------------------------------------------------------
 
+    private static int brainMove(CommandSourceStack src, String name) {
+        net.minecraft.world.phys.Vec3 at = src.getPosition();
+        Mob boss = src.getLevel().getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(at, at).inflate(160), m -> m instanceof com.groid.cinematics.added.antarchy.brain.AntBrain.Host && m.isAlive())
+                .stream().min(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(at))).orElse(null);
+        if (boss == null) {
+            src.sendFailure(Component.literal("No Antarchy boss near."));
+            return 0;
+        }
+        var brain = ((com.groid.cinematics.added.antarchy.brain.AntBrain.Host) boss).brain();
+        if (name == null) {
+            src.sendSuccess(() -> Component.literal(String.join(", ", brain.moveNames())), false);
+            return 1;
+        }
+        if (boss.getTarget() == null && src.getEntity() instanceof net.minecraft.world.entity.LivingEntity l) boss.setTarget(l);
+        if (!brain.runMove(name)) {
+            src.sendFailure(Component.literal("No such move, or it has no target: " + String.join(", ", brain.moveNames())));
+            return 0;
+        }
+        return 1;
+    }
+
     private static void command(LiteralArgumentBuilder<CommandSourceStack> root) {
         var d = Commands.literal("antarchy");
         var summon = Commands.literal("summon");
@@ -137,6 +163,9 @@ public final class AntarchyBoot {
             return 1;
         })));
         d.then(summon);
+        // move <name>: the nearest boss runs that brain move now (docs/ANTARCHY_BEASTS.md); no name lists them
+        d.then(Commands.literal("move").executes(ctx -> brainMove(ctx.getSource(), null))
+                .then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> brainMove(ctx.getSource(), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name")))));
         d.then(Commands.literal("cleanup").executes(ctx -> {
             List<Entity> found = new ArrayList<>();
             for (Entity e : ctx.getSource().getLevel().getAllEntities())
@@ -163,6 +192,7 @@ public final class AntarchyBoot {
         static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             e.registerEntityRenderer(AntarchyObjects.STRATOSHARK.get(), StratosharkRenderer::new);
             e.registerEntityRenderer(AntarchyObjects.KRAKEN.get(), KrakenRenderer::new);
+            e.registerEntityRenderer(AntarchyObjects.PROP.get(), com.groid.cinematics.added.antarchy.client.renderer.AntPropRenderer::new);
             e.registerEntityRenderer(AntarchyObjects.TENTACLE.get(), TentacleRenderer::new);
             e.registerEntityRenderer(AntarchyObjects.MISSILE_SQUID.get(), MissileSquidRenderer::new);
             e.registerEntityRenderer(AntarchyObjects.OCTOPUS_BOMB.get(), OctopusBombRenderer::new);

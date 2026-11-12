@@ -111,6 +111,7 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   commanded-mob mixins), Anthology's **gravity** system (gravity is always down: `lib/gravity/GravityApi`; the tear's inversion is Slow Falling) and **time dilation**
   (`lib/time/TimeDilationFieldEntity` instead: a dome that slows the living and projectiles inside it, for the Queen's black hole and chronosphere).
   Vanilla particles stand in for its nightmare flame and lucid bolt impacts. `/groid antarchy summon <mob>|cleanup`; dev frames `-Pautoshot=portedant`.
+  Since 0.191.0 the five bosses have our combat brain and every mob a faster tempo: docs/ANTARCHY_BEASTS.md.
 
 - **Saint's Dragons** by Leon Saint (MIT, 0.9.88): the Draconian Swarm (Latcher, Winged, Whettled) only, in `added/saintsdragons`, as the post-Azazel null mobs.
   Their async dragon pathfinder is replaced by the vanilla flying path; no Nucleus, armour, config. **TODO (post-Azazel): no spawns yet** (docs/proposals/POST_AZAZEL.md).

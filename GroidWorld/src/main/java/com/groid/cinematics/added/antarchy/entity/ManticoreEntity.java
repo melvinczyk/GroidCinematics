@@ -452,7 +452,7 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho {
    }
 
    private void takeoff() {
-      this.takeoffCooldown = 40;
+      this.takeoffCooldown = 24;   // GROID: was 40
       this.setDeltaMovement(this.getDeltaMovement().add(oppositeGravity(this).scale(0.55D)));
       this.hasImpulse = true;
       LivingEntity target = this.getTarget();

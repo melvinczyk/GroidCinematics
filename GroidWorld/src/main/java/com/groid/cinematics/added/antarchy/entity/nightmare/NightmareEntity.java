@@ -84,7 +84,18 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class NightmareEntity extends Monster implements GeoEntity {
+public class NightmareEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.AntBrain.Host {
+   // GROID: our combat brain (docs/ANTARCHY_BEASTS.md)
+   private final com.groid.cinematics.added.antarchy.brain.AntBrain brain = com.groid.cinematics.added.antarchy.brain.NightmareMoves.brain(this);
+
+   public com.groid.cinematics.added.antarchy.brain.AntBrain brain() {
+      return this.brain;
+   }
+
+   public void brainPlay(String anim, int ticks) {
+      this.triggerAnim("special_controller", this.isPhaseTwo() ? anim + "_P2" : anim);
+   }
+
    private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(NightmareEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> ACTIVE_SPECIAL_ANIMATION = SynchedEntityData.defineId(NightmareEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> ROARING = SynchedEntityData.defineId(NightmareEntity.class, EntityDataSerializers.BOOLEAN);
@@ -531,6 +542,7 @@ public class NightmareEntity extends Monster implements GeoEntity {
                this.tickAttack(target);
             }
 
+            this.brain.tick(target, target != null && !this.isAttackBusy() && !this.isCombatLocked() && !this.isRoaring() && this.portalAttackTicks <= 0);
             this.updateAnimationState();
             this.syncSpecialAnimationTrigger();
             this.updateFacing(target);
@@ -933,7 +945,7 @@ public class NightmareEntity extends Monster implements GeoEntity {
       this.attackConnected = false;
       this.ambushAttack = ambush;
       this.lastAttackWasSwoop = false;
-      this.attackCooldown = 38;
+      this.attackCooldown = this.isPhaseTwo() ? 14 : 20;   // GROID: was 38
       this.selectSpecialAnimation(this.selectAttackSpecialAnimation());
       this.getNavigation().stop();
       this.faceTowardTarget(target, ambush ? 180.0F : 30.0F);
@@ -1132,7 +1144,7 @@ public class NightmareEntity extends Monster implements GeoEntity {
          this.attackRecoveryTicks = recoveryTicks;
          this.attackCooldown = Math.max(this.attackCooldown, recoveryTicks + 10);
          this.swoopRepeatAllowed = this.random.nextInt(4) == 0;
-         int baseCooldown = 140 + this.random.nextInt(80);
+         int baseCooldown = 80 + this.random.nextInt(50);   // GROID: was 140-220
          this.swoopCooldown = this.isPhaseTwo() ? baseCooldown * 3 / 4 : baseCooldown;
          this.setDeltaMovement(this.getDeltaMovement().scale(crashed ? 0.1D : 0.5D));
          if (crashed) {
@@ -1313,7 +1325,7 @@ public class NightmareEntity extends Monster implements GeoEntity {
          this.attackAnimationTicks = 0;
          this.attackHitApplied = false;
          this.attackCooldown = 24;
-         this.portalCooldown = 180 + this.random.nextInt(100);
+         this.portalCooldown = 100 + this.random.nextInt(60);   // GROID: was 180-280
          this.setInvisible(false);
          this.clearActiveSpecialAnimation();
          this.getNavigation().stop();
@@ -1672,6 +1684,10 @@ public class NightmareEntity extends Monster implements GeoEntity {
    }
 
    private boolean canStartAttackOn(LivingEntity target) {
+      if (this.brain.acting()) {
+         return false;   // GROID: a brain move is running
+      }
+
       if (this.distanceToSqr(target) > 42.25D) {
          return false;
       } else if (this.horizontalDistanceToSqr(target) > 17.64D) {
@@ -1935,8 +1951,8 @@ public class NightmareEntity extends Monster implements GeoEntity {
          this.tickWingFlapSound();
       } else {
          Vec3 horizontalVelocity = this.toLocalPlane(this.getDeltaMovement());
-         if (horizontalVelocity.lengthSqr() > 0.01D) {
-            this.groundMoveTicks = 6;
+         if (horizontalVelocity.lengthSqr() > 0.0012D) {   // GROID: was 0.01, over its own walking speed whenever it turned or slowed: it slid in its idle pose
+            this.groundMoveTicks = 10;
          }
 
          if (this.groundMoveTicks > 0) {

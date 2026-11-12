@@ -72,6 +72,9 @@ public final class AntarchyObjects {
     /** GROID: ours, the stand-in for Anthology's time-dilation field (a slowing dome; lib/time). */
     public static final RegistryObject<EntityType<TimeDilationFieldEntity>> TIME_FIELD = misc("time_field", TimeDilationFieldEntity::new, 0.5F, 0.5F, 16, 5, true);
 
+    /** GROID: ours, a modelled piece of a boss's brain move (brain/AntPropEntity, docs/ANTARCHY_BEASTS.md). */
+    public static final RegistryObject<EntityType<com.groid.cinematics.added.antarchy.brain.AntPropEntity>> PROP = misc("prop", com.groid.cinematics.added.antarchy.brain.AntPropEntity::new, 0.5F, 0.5F, 16, 1, true);
+
     // effects (ours: effect/AntarchyEffects)
     public static final Supplier<MobEffect> DREAD = AntarchyEffects.DREAD;
     public static final Supplier<MobEffect> PARALYZED_EFFECT = AntarchyEffects.PARALYZED;

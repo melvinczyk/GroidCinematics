@@ -153,12 +153,81 @@ final class PortShots {
 
     private PortShots() {}
 
+    /**
+     * {@code -Pautoshot=antbrain}: the five Antarchy bosses with our combat brain (docs/ANTARCHY_BEASTS.md), each brain move forced in turn with four
+     * frames ({@code ant_<boss>_<move>_<n>.png}), then fifteen seconds of it fighting on its own ({@code ant_<boss>_free_<n>.png}; the log counts the
+     * blows it lands). {@code -Dkotm.only=kraken,king} narrows the bosses.
+     */
+    private static String[][] antBrain() {
+        String only = System.getProperty("kotm.only", "");
+        java.util.List<String[]> out = new java.util.ArrayList<>();
+        for (String[] b : new String[][] {{"emperor_scorpion", "16"}, {"nightmare", "16"}, {"kraken", "34"}, {"king", "45"}, {"queen", "45"}})
+            if (only.isEmpty() || java.util.List.of(only.split(",")).contains(b[0]))
+                out.add(new String[] {"groidcinematics:antarchy_" + b[0], "execute positioned ~ ~ ~" + b[1] + " run groid antarchy summon " + b[0], "ant_" + b[0], "60", "brain"});
+        return out.toArray(new String[0][]);
+    }
+
+    private static void antMoves(String[] b) {
+        AutoShot.step((mc, p) -> { AutoShot.cmd(p, "gamerule mobGriefing true"); AutoShot.cmd(p, "gamerule sendCommandFeedback false");
+            com.groid.cinematics.added.antarchy.brain.AntBrain.off = true;
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); return true; });
+        int[] frames = {12, 22, 32, 44, 58, 76};
+        int[] st = {0, -1};
+        java.util.List<String> list = new java.util.ArrayList<>();
+        AutoShot.step((mc, p) -> {
+            if (st[1] == -1 && list.isEmpty()) {
+                p.getServer().submit(() -> p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(160), m -> m instanceof com.groid.cinematics.added.antarchy.brain.AntBrain.Host)
+                        .stream().findFirst().ifPresent(m -> list.addAll(((com.groid.cinematics.added.antarchy.brain.AntBrain.Host) m).brain().moveNames()))).join();
+                log("antbrain " + b[2] + " moves " + list);
+                if (list.isEmpty()) return true;
+            }
+            if (st[0] >= list.size()) return true;
+            String move = list.get(st[0]);
+            if (st[1] == -1) {
+                AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 4");
+                AutoShot.cmd(p, "kill @e[type=groidcinematics:antarchy_prop]");
+                AutoShot.cmd(p, "groid antarchy move " + move);
+                mc.gui.getChat().clearMessages(false);
+                st[1] = 0;
+                return false;
+            }
+            st[1]++;
+            for (int i = 0; i < frames.length; i++)
+                if (st[1] == frames[i]) AutoShot.grab(mc, b[2] + "_" + move + "_" + (i + 1) + ".png");
+            if (st[1] >= 100) {
+                AutoShot.cmd(p, "effect give @s instant_health 1 10 true");
+                hp(p, b[0], move);
+                st[0]++;
+                st[1] = -1;
+            }
+            return false;
+        });
+        int[] t = {0};
+        float[] took = {0, 0};
+        AutoShot.step((mc, p) -> {
+            if (t[0] == 0) {
+                com.groid.cinematics.added.antarchy.brain.AntBrain.off = false;
+                AutoShot.cmd(p, "effect clear @s resistance");
+                AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 4");
+                took[1] = p.getStats().getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.DAMAGE_TAKEN));
+            }
+            if (t[0] % 10 == 0) AutoShot.cmd(p, "effect give @s instant_health 1 10 true");
+            if (t[0] % 100 == 60) AutoShot.grab(mc, b[2] + "_free_" + (t[0] / 100 + 1) + ".png");
+            if (++t[0] < 300) return false;
+            log(String.format("antbrain %s free fight: %.0f damage taken in 15 s standing still", b[2], (p.getStats().getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.DAMAGE_TAKEN)) - took[1]) / 10F));
+            AutoShot.cmd(p, "effect give @s resistance infinite 255 true");
+            com.groid.cinematics.added.antarchy.brain.AntBrain.off = true;
+            return true;
+        });
+    }
+
     /** {@code -Pkotmcam}: kotmall films a stand-in husk taking each move, from high up to one side, instead of the player from behind. */
     private static final boolean CAM = Boolean.getBoolean("kotm.cam");
 
     /** Each named move of the mob in front, with a frame just after its wind-up; the player is healed and put back between. */
     private static void kotmMoves(String[] b) {
         if (AutoShot.mode().equals("kotmall")) { kotmAll(b); return; }
+        if (AutoShot.mode().equals("antbrain")) { antMoves(b); return; }
         if (AutoShot.mode().equals("kotmfx")) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "gamerule mobGriefing true"); AutoShot.cmd(p, "gamerule sendCommandFeedback false");
                 AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true"); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); return true; });
@@ -419,7 +488,7 @@ final class PortShots {
         String mode = AutoShot.mode();
         if (mode.equals("portedmech")) mech();
         if (mode.equals("portedast")) asterion();
-        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedant") ? ANT : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
+        for (String[] b : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedant") ? ANT : mode.equals("antbrain") ? antBrain() : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
             AutoShot.step((mc, p) -> { log("summon " + b[2]); AutoShot.cmd(p, b[1]); if (b[2].equals("arch_lod")) AutoShot.cmd(p, "groid archaion wake"); return true; });
@@ -437,7 +506,7 @@ final class PortShots {
             });
             AutoShot.wait(60);
         }
-        String[][] arenas = mode.equals("portedast") || mode.equals("portedme") || mode.equals("portedkotm") || mode.equals("kotmfx") || mode.equals("kotmall") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
+        String[][] arenas = mode.equals("portedast") || mode.equals("antbrain") || mode.equals("portedme") || mode.equals("portedkotm") || mode.equals("kotmfx") || mode.equals("kotmall") ? new String[0][] : mode.equals("portedarch") ? new String[][] {{"groid archaion keep", "archkeep"}} : mode.equals("portednew") || mode.equals("portedmech") ? new String[0][] : new String[][] {{"groid slopstrocity arena", "slop"}, {"groid soulslike arena keep", "keep"}, {"groid soulslike arena tree", "tree"}};
         int x = 400;
         for (String[] a : arenas) {
             int ax = x;

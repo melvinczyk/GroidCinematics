@@ -91,7 +91,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityOwner, GlimmerEcho {
+public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityOwner, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.AntBrain.Host {
    private static final EntityDataAccessor<Boolean> GLIMMER_ECHO = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Integer> ATTACK_STATE = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> ROARING = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.BOOLEAN);
@@ -271,6 +271,45 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
    private int glimmerRingTicks;
    private int glimmerAbandonTicks;
    private @Nullable Entity[] multipartParts;
+   // GROID: our combat brain (docs/ANTARCHY_BEASTS.md): moves of ours between its own, and the pose it holds for one
+   private final com.groid.cinematics.added.antarchy.brain.AntBrain brain = com.groid.cinematics.added.antarchy.brain.KrakenMoves.brain(this);
+   private int brainAnim;
+   private int brainAnimUntil;
+
+   public com.groid.cinematics.added.antarchy.brain.AntBrain brain() {
+      return this.brain;
+   }
+
+   public void brainPlay(String anim, int ticks) {
+      this.brainAnim = switch (anim) {
+         case "cry" -> 1;
+         case "grab" -> 2;
+         case "swing_left" -> 3;
+         case "swing_right" -> 4;
+         default -> 5;
+      };
+      this.brainAnimUntil = this.tickCount + ticks;
+      this.setAnimationState(0);   // the same pose twice running starts again
+   }
+
+   /** GROID: a missile squid of its own at {@code at} (the ink cloud spits them), as its phase two summons them. */
+   public void brainSquid(Vec3 at) {
+      if (this.level() instanceof ServerLevel serverLevel && this.minionRoom() > 0) {
+         MissileSquidEntity squid = (MissileSquidEntity)((EntityType)AntarchyObjects.MISSILE_SQUID.get()).create(serverLevel);
+         if (squid != null) {
+            squid.moveTo(at.x, at.y, at.z, this.getYRot(), 0.0F);
+            GlimmerEchoes.markSummon(this, squid);
+            squid.setKrakenOwner(this.getUUID());
+            squid.setSpawnedByKraken(true);
+            squid.setCanFly(true);
+            serverLevel.addFreshEntity(squid);
+         }
+      }
+   }
+
+   public void brainEnrage() {
+      this.playSound((SoundEvent)AntarchySoundEvents.KRAKEN_ROAR.get(), 3.0F, 0.7F);
+   }
 
    public KrakenEntity(EntityType<? extends Monster> entityType, Level level) {
       super(entityType, level);
@@ -360,7 +399,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
             return PlayState.CONTINUE;
          }
       })).setSoundKeyframeHandler(AutoPlayingSoundKeyframeHandlerCompat.create())});
-      controllers.add(new AnimationController[]{(new AnimationController(this, "action_controller", 0, this::actionAnimController)).setSoundKeyframeHandler(AutoPlayingSoundKeyframeHandlerCompat.create())});
+      controllers.add(new AnimationController[]{(new AnimationController<KrakenEntity>(this, "action_controller", 3, this::actionAnimController)).setAnimationSpeedHandler((k) -> k.getAttackState() >= 1 && k.getAttackState() <= 4 ? (k.isPhaseTwo() ? 1.5D : 1.3333D) : 1.0D).setSoundKeyframeHandler(AutoPlayingSoundKeyframeHandlerCompat.create())});
    }
 
    private PlayState actionAnimController(AnimationState<KrakenEntity> state) {
@@ -465,6 +504,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
 
             LivingEntity target = this.resolveCombatTarget();
             this.tickLightning(target);
+            this.brain.tick(target, target != null && this.aggroTriggered && this.phaseTransitionTicks <= 0 && !this.isRoaring() && this.getAttackState() == 0);
             if (!this.isPhaseTwo() && this.phaseTransitionTicks <= 0 && this.getHealth() <= this.getMaxHealth() * 0.5F) {
                this.startPhaseTransition();
             }
@@ -489,7 +529,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
                } else {
                   this.tickPhaseTwoPressure(target);
                   this.tickPursuitMovement(target);
-                  if (this.attackCooldown <= 0) {
+                  if (this.attackCooldown <= 0 && !this.brain.acting()) {
                      int nextAttack = this.chooseNextAttack(target);
                      if (nextAttack != 0) {
                         this.startAttack(nextAttack, target);
@@ -991,7 +1031,16 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
 
    }
 
+   /** GROID: its swings, slam and grab run a third faster (half again in phase two): a second step of the same attack every third (second) tick; the animation keeps pace (registerControllers). */
    private void tickCurrentAttack(LivingEntity target) {
+      this.tickCurrentAttackStep(target);
+      int state = this.getAttackState();
+      if (state >= 1 && state <= 4 && this.tickCount % (this.isPhaseTwo() ? 2 : 3) == 0) {
+         this.tickCurrentAttackStep(target);
+      }
+   }
+
+   private void tickCurrentAttackStep(LivingEntity target) {
       this.getNavigation().stop();
       this.getLookControl().setLookAt(target, 30.0F, 25.0F);
       switch (this.getAttackState()) {
@@ -1140,7 +1189,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       }
 
       if (this.grabbedTargetId >= 0) {
-         this.grabCooldown = this.scaledCooldown(100);
+         this.grabCooldown = this.scaledCooldown(60);   // GROID: was 100
       }
 
       this.grabbedTargetId = -1;
@@ -1265,14 +1314,14 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       } else {
          this.chainedSwing = false;
          this.setAttackState(0);
-         int cooldown = this.isPhaseTwo() ? 12 : 18;
+         int cooldown = this.isPhaseTwo() ? 4 : 8;   // GROID: was 12 : 18
          if (finished == 1 && !this.grabCaptured) {
             cooldown += 20;
          }
 
          if (finished == 5) {
             cooldown = 30 + (this.lungeBlocked ? 40 : 0);
-            this.lungeCooldown = this.scaledCooldown(300);
+            this.lungeCooldown = this.scaledCooldown(140);   // GROID: was 300
             this.kiteTicks = 0;
          }
 
@@ -1291,14 +1340,14 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       }
 
       if (this.strafeRetargetTicks-- <= 0) {
-         this.strafeRetargetTicks = 100 + this.random.nextInt(100);
-         if (this.random.nextFloat() < 0.4F) {
+         this.strafeRetargetTicks = 40 + this.random.nextInt(70);   // GROID: turns about more often
+         if (this.random.nextFloat() < 0.5F) {
             this.orbitDirection *= -1.0F;
          }
       }
 
-      float wantedRate = this.orbitDirection * (this.isPhaseTwo() ? 0.026F : 0.018F);
-      this.orbitRate += Mth.clamp(wantedRate - this.orbitRate, -0.0012F, 0.0012F);
+      float wantedRate = this.orbitDirection * (this.isPhaseTwo() ? 0.045F : 0.032F);   // GROID: was 0.026 : 0.018
+      this.orbitRate += Mth.clamp(wantedRate - this.orbitRate, -0.004F, 0.004F);
       this.orbitAngle += this.orbitRate;
       if (this.edgeDistance(target) > 16.0D && this.getSensing().hasLineOfSight(target)) {
          ++this.kiteTicks;
@@ -1316,7 +1365,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          this.trackMovementProgress(destination, target);
       }
 
-      this.getMoveControl().setWantedPosition(destination.x, destination.y, destination.z, this.isPhaseTwo() ? 1.2D : 1.1D);
+      this.getMoveControl().setWantedPosition(destination.x, destination.y, destination.z, this.isPhaseTwo() ? 1.9D : 1.55D);   // GROID: was 1.2 : 1.1
    }
 
    private void tickPatrolMovement() {
@@ -1428,7 +1477,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
 
    private int chooseNextAttack(LivingEntity target) {
       double edge = this.edgeDistance(target);
-      if (this.lungeCooldown <= 0 && this.kiteTicks >= 60 && edge >= 14.0D && edge <= 30.0D) {
+      if (this.lungeCooldown <= 0 && this.kiteTicks >= 25 && edge >= 14.0D && edge <= 30.0D) {
          if (this.isBreachLaneClear(target)) {
             return 5;
          }
@@ -1861,7 +1910,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          return this.combatDestination;
       } else {
          this.destinationRefreshTicks = 6;
-         double radius = this.isPhaseTwo() ? 11.0D : 14.0D;
+         double radius = this.isPhaseTwo() ? 7.0D : 9.0D;   // GROID: was 11 : 14, outside its own swing and grab
          double x = target.getX() + Math.cos((double)this.orbitAngle) * radius;
          double z = target.getZ() + Math.sin((double)this.orbitAngle) * radius;
          if (!this.isWaterColumn(x, z) && this.waterAnchor != null) {
@@ -1907,7 +1956,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          if (target != null) {
             if (--this.lightningStrikeCooldown <= 0) {
                if (serverLevel.canSeeSky(target.blockPosition().above())) {
-                  this.lightningStrikeCooldown = this.scaledCooldown(this.isPhaseTwo() ? 40 + this.random.nextInt(30) : 60 + this.random.nextInt(80));
+                  this.lightningStrikeCooldown = this.scaledCooldown(this.isPhaseTwo() ? 22 + this.random.nextInt(18) : 34 + this.random.nextInt(40));   // GROID: was 40-70 : 60-140
                   this.markStrikes(serverLevel, target);
                } else {
                   this.lightningStrikeCooldown = 20;
@@ -2203,7 +2252,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
                this.setAnimationState(5);
                return;
             default:
-               this.setAnimationState(0);
+               this.setAnimationState(this.tickCount < this.brainAnimUntil ? this.brainAnim : 0);
          }
       }
    }

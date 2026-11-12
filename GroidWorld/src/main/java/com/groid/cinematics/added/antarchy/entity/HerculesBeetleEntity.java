@@ -1021,7 +1021,7 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    private void startCry() {
       this.setAnimationState(3);
       this.actionTicks = 30;
-      this.cryCooldown = this.scaledCooldown(120);
+      this.cryCooldown = this.scaledCooldown(70);   // GROID: was 120
       this.combatCryDone = true;
       this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, this.isEmpoweredGlimmer() ? 2 : 1));
       this.playSound((SoundEvent)AntarchySoundEvents.HERCULES_BEETLE_CRY.get(), 1.5F, 0.7F);
@@ -1033,7 +1033,7 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
       this.actionHitTick = flyingAttack ? 5 : 5;
       this.attackDamageApplied = false;
       this.attackTargetId = target == null ? null : target.getUUID();
-      this.attackCooldown = this.scaledCooldown(18);
+      this.attackCooldown = this.scaledCooldown(10);   // GROID: was 18
    }
 
    private void performRegularAttack(boolean flyingAttack) {
@@ -1119,7 +1119,7 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
       this.chargeTicksRemaining = this.pendingChargeDuration;
       this.chargeDistanceTravelled = 0.0D;
       this.chargeDistanceTarget = 10.0D;
-      this.chargeCooldown = this.scaledCooldown(200);
+      this.chargeCooldown = this.scaledCooldown(110);   // GROID: was 200
       this.pendingChargeDuration = 0;
       this.groundedMountedCharge = this.pendingMountedCharge && !this.isFlying();
       this.pendingMountedCharge = false;

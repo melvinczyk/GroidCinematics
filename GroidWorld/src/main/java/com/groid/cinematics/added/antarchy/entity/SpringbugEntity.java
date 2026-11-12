@@ -594,7 +594,7 @@ public class SpringbugEntity extends Monster implements GeoEntity {
       this.setAttackState(SpringbugEntity.AttackState.POUNCING);
       this.setCamouflaged(false);
       this.getNavigation().stop();
-      this.pounceCooldownTicks = 60;
+      this.pounceCooldownTicks = 34;   // GROID: was 60
       this.pounceTicks = 0;
       Vec3 to = this.toLocal(target.getEyePosition().subtract(this.position()));
       Vec3 horizontal = new Vec3(to.x, 0.0D, to.z);
@@ -612,7 +612,7 @@ public class SpringbugEntity extends Monster implements GeoEntity {
       this.setCamouflaged(false);
       this.camouflageWarmupTicks = 0;
       this.getNavigation().stop();
-      this.pounceCooldownTicks = 60;
+      this.pounceCooldownTicks = 34;   // GROID: was 60
       this.pounceTicks = 0;
       Vec3 to = this.toLocal(target.position().add(this.toWorld(0.0D, (double)target.getBbHeight() * 0.35D, 0.0D)).subtract(this.position()));
       Vec3 horizontal = new Vec3(to.x, 0.0D, to.z);
@@ -715,7 +715,7 @@ public class SpringbugEntity extends Monster implements GeoEntity {
                   Vec3 dir = SpringbugEntity.this.toLocalPlane(target.position().subtract(SpringbugEntity.this.position())).normalize();
                   SpringbugEntity.this.setDeltaMovement(SpringbugEntity.this.toWorld(dir.x * 1.5D, 0.55D, dir.z * 1.5D));
                   SpringbugEntity.this.hasImpulse = true;
-                  SpringbugEntity.this.chaseJumpCooldownTicks = 25;
+                  SpringbugEntity.this.chaseJumpCooldownTicks = 14;   // GROID: was 25
                }
 
                SpringbugEntity.this.getNavigation().stop();
@@ -785,7 +785,7 @@ public class SpringbugEntity extends Monster implements GeoEntity {
                SpringbugEntity.this.chaseTarget(target, 1.1D);
                if (this.attackCooldown <= 0 && SpringbugEntity.this.distanceToSqr(target) <= 25.0D && SpringbugEntity.this.hasLineOfSight(target)) {
                   this.swingTicks = 10;
-                  this.attackCooldown = 40;
+                  this.attackCooldown = 22;   // GROID: was 40
                   SpringbugEntity.this.getNavigation().stop();
                   SpringbugEntity.this.triggerAnim("main_controller", "attack");
                }

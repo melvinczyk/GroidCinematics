@@ -79,7 +79,31 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class EmperorScorpionEntity extends Monster implements GeoEntity, GlimmerEcho {
+public class EmperorScorpionEntity extends Monster implements GeoEntity, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.AntBrain.Host {
+   // GROID: our combat brain (docs/ANTARCHY_BEASTS.md), and the pose it holds for a move
+   private final com.groid.cinematics.added.antarchy.brain.AntBrain brain = com.groid.cinematics.added.antarchy.brain.EmperorMoves.brain(this);
+   private int brainAnim;
+   private int brainAnimUntil;
+
+   public com.groid.cinematics.added.antarchy.brain.AntBrain brain() {
+      return this.brain;
+   }
+
+   public boolean brainPhaseTwo() {
+      return this.phaseTwo;
+   }
+
+   public void brainPlay(String anim, int ticks) {
+      this.brainAnim = switch (anim) {
+         case "snap" -> 2;
+         case "sting" -> 3;
+         case "agro" -> 8;
+         default -> 9;
+      };
+      this.brainAnimUntil = this.tickCount + ticks;
+      this.setAnimationState(0);   // the same pose twice running starts again
+   }
+
    private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(EmperorScorpionEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> HARDEN_PHASE = SynchedEntityData.defineId(EmperorScorpionEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> GLIMMER_ECHO = SynchedEntityData.defineId(EmperorScorpionEntity.class, EntityDataSerializers.BOOLEAN);
@@ -529,6 +553,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
             this.tryBeginPhaseTransition();
             this.tickPhaseTransition();
             this.tickHardenState();
+            this.brain.tick(this.getTarget(), this.attackAnimTicks <= 0 && this.attackRecoveryTicks <= 0 && !this.isActionBlocked());
             this.updateAnimationState();
          }
       }
@@ -689,7 +714,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
             this.stingCooldownTicks = this.attackCooldown(AntarchySettings.emperorScorpionStingCooldownTicks());
             this.commitLunge(target, 0.08D, 0.01D);
          } else if (attackType == EmperorScorpionEntity.AttackType.VENOM) {
-            this.venomCooldownTicks = this.attackCooldown(140);
+            this.venomCooldownTicks = this.attackCooldown(70);   // GROID: was 140
             this.venomPressureTicks = 0;
             this.playSound((SoundEvent)AntarchySoundEvents.EMPEROR_SCORPION_ROAR.get(), 1.4F, 1.2F);
          }
@@ -1136,7 +1161,9 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
          } else if (currentHardenPhase == EmperorScorpionEntity.HardenPhase.CASTING) {
             this.setAnimationState(9);
          } else if (this.attackAnimTicks <= 0) {
-            if (this.getDeltaMovement().horizontalDistanceSqr() > 0.001D) {
+            if (this.tickCount < this.brainAnimUntil) {
+               this.setAnimationState(this.brainAnim);
+            } else if (this.getDeltaMovement().horizontalDistanceSqr() > 0.001D) {
                this.setAnimationState(1);
             } else {
                this.setAnimationState(0);
@@ -1290,7 +1317,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
    }
 
    private boolean isAttackLocked() {
-      return this.attackAnimTicks > 0;
+      return this.attackAnimTicks > 0 || this.brain.acting();   // GROID: or a brain move
    }
 
    private void tickEncounterState() {
@@ -1507,7 +1534,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
    }
 
    private boolean canFireVenom(double distSqr) {
-      return this.venomPressureTicks >= 60 && this.venomCooldownTicks <= 0 && this.attackRecoveryTicks <= 0 && distSqr <= 1024.0D;
+      return this.venomPressureTicks >= 25 && this.venomCooldownTicks <= 0 && this.attackRecoveryTicks <= 0 && distSqr <= 1024.0D;
    }
 
    public boolean isWithinMeleeAttackRange(LivingEntity target) {

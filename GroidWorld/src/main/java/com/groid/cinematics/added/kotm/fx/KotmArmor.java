@@ -38,6 +38,15 @@ public final class KotmArmor {
     }
 
     private static boolean fromBeast(Entity e) {
-        return e != null && e.getClass().getName().startsWith("com.groid.cinematics.added.kotm.");
+        if (e == null) return false;
+        String n = e.getClass().getName();
+        return n.startsWith("com.groid.cinematics.added.kotm.") || BOSSES.contains(e.getType());
+    }
+
+    /** The Antarchy bosses with our combat brain (docs/ANTARCHY_BEASTS.md): their blows go through armour as the KOTM beasts' do. */
+    private static final java.util.Set<net.minecraft.world.entity.EntityType<?>> BOSSES = new java.util.HashSet<>();
+
+    public static void pierces(net.minecraft.world.entity.EntityType<?> type) {
+        BOSSES.add(type);
     }
 }

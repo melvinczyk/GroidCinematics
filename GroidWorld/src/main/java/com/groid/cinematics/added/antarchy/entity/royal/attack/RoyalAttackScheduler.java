@@ -56,7 +56,7 @@ public final class RoyalAttackScheduler {
       if (!this.ready(id, lane)) {
          return false;
       } else {
-         this.cooldowns.put(id, Math.max(1, cooldownTicks));
+         this.cooldowns.put(id, Math.max(1, cooldownTicks > 20 ? (int)Math.round((double)cooldownTicks * com.groid.cinematics.added.antarchy.entity.royal.RoyalBossEntity.ROYAL_TEMPO) : cooldownTicks));   // GROID: the royal tempo
          this.active.put(lane, new RoyalAttackScheduler.RunningAction(action, windupTicks, activeTicks, recoveryTicks));
          action.onStart();
          this.recent.remove(id);

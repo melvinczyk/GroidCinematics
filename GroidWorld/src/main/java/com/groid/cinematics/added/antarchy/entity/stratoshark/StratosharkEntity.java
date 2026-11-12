@@ -468,7 +468,7 @@ public class StratosharkEntity extends Monster implements GeoEntity {
 
       if (--this.attackTicks <= 0) {
          this.resetCombatFlightState();
-         this.diveCooldown = 18 + this.random.nextInt(16);
+         this.diveCooldown = 9 + this.random.nextInt(10);   // GROID: was 18-34
          if (this.sharknadoMobState == StratosharkEntity.SharknadoMobState.LAUNCHED) {
             this.sharknadoMobState = StratosharkEntity.SharknadoMobState.REJOINING;
             this.setTarget((LivingEntity)null);

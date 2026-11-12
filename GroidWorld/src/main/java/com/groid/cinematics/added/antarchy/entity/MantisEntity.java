@@ -612,7 +612,7 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho {
 
    private void startFlightBurst() {
       this.flyBurstTicks = 40 + this.random.nextInt(30);
-      this.flyCooldownTicks = 160 + this.random.nextInt(80);
+      this.flyCooldownTicks = 90 + this.random.nextInt(50);   // GROID: was 160-240
       Vec3 lift = Vec3.directionFromRotation(0.0F, this.random.nextFloat() * 360.0F).scale(0.18D);
       this.setNoGravity(true);
       this.setDeltaMovement(this.getDeltaMovement().add(lift.x, 0.28D, lift.z));
