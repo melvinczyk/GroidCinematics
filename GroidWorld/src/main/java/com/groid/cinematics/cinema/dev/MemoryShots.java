@@ -775,12 +775,16 @@ final class MemoryShots {
             return true;
         });
         AutoShot.wait(200);
+        AutoShot.step((mc, p) -> MemoryRealm.delve(p) != null);                                  // a floor can take longer than 200 ticks to place
         for (String room : System.getProperty("groidcine.keeprooms", "barracks,cell_block,archive,cistern,smeltery,chapel").split(","))
             for (boolean high : new boolean[]{false, true}) {
                 AutoShot.step((mc, p) -> {
                     var d = MemoryRealm.delve(p);
                     com.groid.cinematics.GroidCinematics.LOG.info("[autoshot] keeprooms {} {} (delve {})", room, high ? "high" : "door", d != null);
-                    if (d == null) return true;
+                    if (d == null) {
+                        done = true;
+                        return true;
+                    }
                     task(p, () -> {
                         try {
                             check("room " + room + " placed", d.showcase(p, room, high));

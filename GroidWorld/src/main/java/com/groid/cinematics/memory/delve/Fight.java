@@ -137,6 +137,7 @@ final class Fight {
         }
     }
 
+    private static final int SURGE_CHARGE = 360;
     private static final int RITUAL_CHARGE = 180, STALE_GLOW = 600, STALE_PULL = 1200, STALE_GONE = 2400;
 
     private final ServerLevel level;
@@ -207,6 +208,11 @@ final class Fight {
             case RITUAL -> {
                 for (BlockPos b : openSpots(p, 2 + (c.low.size() + c.high.size()) / 400, 7, 100)) circles.add(new Circle(b));
                 waves.addAll(director.purge(theme, depth, false, false, unquiet, 0.6, r));
+            }
+            case SURGE -> {
+                List<BlockPos> spots = openSpots(p, 1, 6, 0);
+                circles.add(new Circle(spots.isEmpty() ? c.center : spots.get(0)));
+                waves.addAll(director.purge(theme, depth, false, false, unquiet, 0.7, r));
             }
             case WARD -> {
                 endsAt = delay + 900;
@@ -365,6 +371,7 @@ final class Fight {
                 }
                 yield "Capture " + left + " " + Math.round(best * 100 / RITUAL_CHARGE) + "%";
             }
+            case SURGE -> "Endure " + (circles.isEmpty() ? 100 : Math.round(circles.get(0).charge * 100 / SURGE_CHARGE)) + "%";
             case WARD -> wardFell ? "Pylon lost: finish them" : "Defend " + (pylon == null ? 0 : pylon.percent()) + "% " + Math.max(0, (endsAt - t + 19) / 20) + "s";
             case BOSS -> kit != null ? kit.label() : rules.isEmpty() ? "Boss" : rules.get(0).label + " boss";
         };
@@ -395,6 +402,10 @@ final class Fight {
             case RITUAL -> {
                 ritual(p);
                 if (t >= start) press(p, 150);
+            }
+            case SURGE -> {
+                surge(p);
+                if (t >= start) press(p, 140);
             }
             case WARD -> {
                 if (pylon != null && !wardFell && t >= start && t < endsAt) {
@@ -430,7 +441,7 @@ final class Fight {
         }
         if (t % 10 == 0) knacks(p);
         if (!waves.isEmpty() && t >= start && t - lastRelease >= GAP && incoming.isEmpty() && (waveNo == 0 || foes.size() <= lastSize / 4)) release(p);
-        if (goal == Goal.RITUAL && circlesLeft() == 0) {
+        if ((goal == Goal.RITUAL || goal == Goal.SURGE) && circlesLeft() == 0) {
             if (!bossDone) {
                 bossDone = true;
                 level.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1f);
@@ -457,7 +468,7 @@ final class Fight {
             }
             case HOLD -> bossDone ? Status.DONE : Status.RUNNING;
             case WARD -> bossDone ? Status.DONE : Status.RUNNING;
-            case RITUAL -> circlesLeft() == 0 ? Status.DONE : Status.RUNNING;
+            case RITUAL, SURGE -> circlesLeft() == 0 ? Status.DONE : Status.RUNNING;
             case BOSS -> Status.RUNNING;
         };
     }
@@ -795,6 +806,42 @@ final class Fight {
                     if (events != null) events.wave(2);
                 }
             }
+        }
+    }
+
+    /**
+     * Endure (docs/delve/GRAND_ROOMS.md, "Hazard fights"): one circle in the set's own bad ground. Standing in it fills it and hurts, more with every wave
+     * released; out of it the circle drains slowly. The ground's rise is shown by the haze climbing higher each wave, never by words.
+     */
+    private void surge(ServerPlayer p) {
+        if (circles.isEmpty()) return;
+        Circle x = circles.get(0);
+        if (x.done) return;
+        double dx = p.getX() - (x.pos.getX() + 0.5), dz = p.getZ() - (x.pos.getZ() + 0.5);
+        boolean in = dx * dx + dz * dz <= 12.25 && Math.abs(p.getY() - x.pos.getY()) < 3;
+        x.charge = Mth.clamp(x.charge + (in ? 1f : -0.4f), 0, SURGE_CHARGE);
+        int rise = Math.max(0, waveNo - 1);
+        if (t % 3 == 0) {
+            float share = x.charge / SURGE_CHARGE;
+            for (int k = 0; k < 20; k++) {
+                double a = k * Math.PI * 2 / 20 - t * 0.02;
+                level.sendParticles(k / 20f <= share ? ParticleTypes.END_ROD : fx.telegraph(), x.pos.getX() + 0.5 + Math.cos(a) * 3.5, x.pos.getY() + 0.15,
+                        x.pos.getZ() + 0.5 + Math.sin(a) * 3.5, 1, 0, 0, 0, 0);
+            }
+            level.sendParticles(fx.linger(), x.pos.getX() + 0.5, x.pos.getY() + 0.3 + rise * 0.6, x.pos.getZ() + 0.5, 6 + rise * 4, 2, 0.3 + rise * 0.5, 2, 0.01);
+        }
+        if (t % 50 == 0) level.playSound(null, x.pos, fx.hazard(), SoundSource.BLOCKS, 0.5f + rise * 0.2f, 0.7f);
+        if (in && t >= start && t % 20 == 0) {
+            int amp = Math.min(2, rise);
+            if (fx.effect() != null) p.addEffect(new MobEffectInstance(fx.effect(), 40, amp, false, true));
+            else p.addEffect(new MobEffectInstance(MobEffects.POISON, 40, amp, false, true));
+            if (fx.freeze() > 0) p.setTicksFrozen(Math.min(p.getTicksRequiredToFreeze() + 40, p.getTicksFrozen() + 10 + rise * 6));
+            if (rise >= 2) p.hurt(level.damageSources().magic(), 1f + rise * 0.5f);
+        }
+        if (x.charge >= SURGE_CHARGE) {
+            x.done = true;
+            level.playSound(null, x.pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.2f);
+            level.sendParticles(ParticleTypes.END_ROD, x.pos.getX() + 0.5, x.pos.getY() + 1, x.pos.getZ() + 0.5, 50, 1.5, 1, 1.5, 0.05);
         }
     }
 

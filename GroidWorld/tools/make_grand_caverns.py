@@ -135,6 +135,8 @@ def acid_sump(dry=False):
     fumes(c, 40, 66); fumes(c, 70, 44); fumes(c, 30, 82, 3)
     c.columns(4, 2, 3, avoid=[(56, 58)])
     _toxic_dress(c)
+    c.lair(14, 22, "special", 9)                                    # behind the ruined block on the west terrace: something nests in the drums
+    c.camp(20, 88, "lightning_rod", [AC + "waste_drum", AC + "rusty_scrap_metal", "iron_bars"])  # the last survey party, by the south shore
     return GC.finish(c, "acid_sump", dry=dry)
 
 
@@ -171,6 +173,8 @@ def fallout_crater(dry=False):
     fumes(c, 46, 66); fumes(c, 60, 36); fumes(c, 34, 72, 3)
     c.columns(3, 2, 3, avoid=[(48, 50)])
     _toxic_dress(c)
+    c.lair(88, 40, "rare", 8)                                       # the east ruin's back yard
+    c.camp(56, 30, "lightning_rod", [AC + "waste_drum", AC + "rusty_scrap_metal"], tier="common")   # on the crater's lip, looking in
     return GC.finish(c, "fallout_crater", dry=dry)
 
 
@@ -265,6 +269,8 @@ def ossuary_hollow(dry=False):
     c.hazard(82, 72, "soulfire", 6)
     c.columns(4, 2, 3, avoid=[(52, 50)])
     _sanctum_dress(c)
+    c.lair(60, 88, "rare", 8)                                       # among the half-sunk bones by the south hill
+    c.camp(86, 30, NX + "ancient_candle", [NX + "stacked_bones", NX + "wither_bone_block"])   # a pilgrim who did not reach the chapel
     return GC.finish(c, "ossuary_hollow", dry=dry)
 
 
@@ -302,6 +308,8 @@ def brazier_terraces(dry=False):
     c.hazard(76, 58, "soulfire", 6)
     c.columns(3, 2, 3)
     _sanctum_dress(c)
+    c.lair(86, 12, "special", 9)                                    # the top terrace's far end, past the brazier fort
+    c.camp(20, 50, NX + "ancient_candle", [NX + "stacked_bones", "soul_lantern"], tier="common")
     return GC.finish(c, "brazier_terraces", dry=dry)
 
 
@@ -376,6 +384,8 @@ def lodestone_chasm(dry=False):
     c.grotto(82, 28, 7, 7, "west", tier="rare")
     c.columns(3, 2, 3)
     _magnetic_dress(c)
+    c.lair(51, 12, "rare", 8)                                       # the chasm's floor at its north end, under the bridge
+    c.camp(14, 58, "lantern", [AC + "scrap_metal", "iron_bars", AC + "galena_iron_ore"])
     return GC.finish(c, "lodestone_chasm", dry=dry)
 
 
@@ -405,6 +415,8 @@ def field_hollow_deep(dry=False):
     c.find(80, 20, "common")
     c.grotto(60, 40, 5, 5, "east", tier="special")
     _magnetic_dress(c)
+    c.lair(20, 75, "rare", 8)                                       # the outer ring's south-west, in the shadow of the shelf
+    c.camp(76, 30, "lantern", [AC + "scrap_metal", "iron_bars"], tier="common")
     return GC.finish(c, "field_hollow_deep", dry=dry)
 
 
@@ -478,6 +490,8 @@ def buried_pyramid(dry=False):
     c.grotto(12, 58, 7, 7, "east", tier="rare")
     c.columns(4, 2, 3, avoid=[(62, 46)])
     _tomb_dress(c)
+    c.lair(86, 22, "special", 9)                                    # on the north-east dune: the robbers' killer sleeps on their spoils
+    c.camp(40, 90, "lantern", ["decorated_pot", "suspicious_sand", "candle"])   # the robbers' camp, before the avenue
     return GC.finish(c, "buried_pyramid", dry=dry)
 
 
@@ -507,6 +521,8 @@ def necropolis_steps(dry=False):
     c.grotto(70, 12, 7, 5, "south", tier="special")
     c.columns(3, 2, 3)
     _tomb_dress(c)
+    c.lair(20, 30, "rare", 8)                                       # the second step's west end, among the tombs
+    c.camp(70, 60, "lantern", ["decorated_pot", "candle"], tier="common")
     return GC.finish(c, "necropolis_steps", dry=dry)
 
 
@@ -589,6 +605,8 @@ def copper_vein(dry=False):
     c.grotto(26, 22, 6, 6, "south", tier="rare")
     c.columns(4, 2, 3, avoid=[(60, 36)])
     _copper_dress(c)
+    c.lair(86, 70, "rare", 8)                                       # the foremen's terrace, south end
+    c.camp(30, 70, "lantern", ["barrel", "exposed_copper", "chain"])  # a crew's break, never finished
     return GC.finish(c, "copper_vein", dry=dry)
 
 
@@ -652,6 +670,8 @@ def broken_maze(dry=False):
         for i in range(n - 1): cave.R.set(x, y - i, z, "chain", axis="y")
         cave.R.set(x, y - n + 1, z, "lantern", hanging="true")
     c.hung(30, lantern)
+    c.lair(40, 28, "special", 9)                                    # deep in the high maze's broken walls
+    c.camp(30, 70, "lantern", ["cobblestone_slab", "cobweb", "chain"], tier="common")
     return GC.finish(c, "broken_maze", dry=dry)
 
 
@@ -701,6 +721,8 @@ def fallen_keep(dry=False):
         for i in range(n - 1): cave.R.set(x, y - i, z, "chain", axis="y")
         cave.R.set(x, y - n + 1, z, "soul_lantern", hanging="true")
     c.hung(24, chain_lantern)
+    c.lair(78, 82, "rare", 8)                                       # the south-east terrace behind the ward wall
+    c.camp(20, 76, "soul_lantern", ["cobweb", "chain", "polished_deepslate_slab"], tier="common")
     return GC.finish(c, "fallen_keep", dry=dry)
 
 

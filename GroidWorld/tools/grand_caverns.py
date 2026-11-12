@@ -183,6 +183,38 @@ class Cave:
         """A place that hurts to stand in (fumes, cold, soul fire): Delve shows it and applies it while the player is within {r}."""
         self.events.append((x, y, z, f"hazard kind={kind} r={r}"))
 
+    def lair(self, x, z, tier="rare", r=8, y=None):
+        """An optional fight out of the way: an elite of the set sleeps here (its breath shows) and wakes when the player comes within {r};
+        a find of {tier} rises where it falls (memory/delve/Delve.Lair)."""
+        self.events.append((x, y, z, f"lair tier={tier} r={r}"))
+
+    def camp(self, x, z, light, junk, bed="white_carpet", tier=None):
+        """A delver's last camp, for the story and a reason to look: a cold fire, a bedroll, a light set down, a skull, the set's junk round it
+        ({junk}: block names), and a find of {tier} beside it when given. Nothing is placed where it would block the walk (only on open ground)."""
+        cells = [(x, z), (x + 2, z), (x + 2, z + 1), (x - 1, z + 1), (x + 1, z - 2)]
+        for c in cells: self.keep.add(c)
+
+        def go(cave):
+            R = cave.R
+            def put(cx, cz, name, **props):
+                g = cave.h.get((cx, cz))
+                if g is None or (cx, cz) in cave.fluid or not R.is_air(cx, g + 1, cz) or R._near_door(cx, cz): return
+                R.set(cx, g + 1, cz, name, **props)
+            put(x, z, "campfire", lit="false")
+            put(x + 2, z, bed); put(x + 2, z + 1, bed)
+            put(x - 1, z + 1, light)
+            put(x + 1, z - 2, "skeleton_skull", rotation=str(cave.rng.randrange(16)))
+            for name in junk:
+                for _ in range(12):
+                    a, b = cave.rng.randint(-3, 3), cave.rng.randint(-3, 3)
+                    if (x + a, z + b) in cells or abs(a) + abs(b) < 2: continue
+                    g = cave.h.get((x + a, z + b))
+                    if g is not None and R.is_air(x + a, g + 1, z + b):
+                        put(x + a, z + b, name)
+                        break
+        self.after.append(go)
+        if tier: self.find(x - 1, z - 1, tier)
+
     # ---- building ----
     def build(self):
         R, G = self.R, self.G

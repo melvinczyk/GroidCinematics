@@ -616,6 +616,13 @@ public final class Delve {
         return fragments;
     }
 
+    /** What the starting shop took from the bank this run: given back if the run is cut short (a crash or a disconnect refunds the orb too). */
+    private int bankSpent;
+
+    public int bankSpent() {
+        return bankSpent;
+    }
+
     public Spoils spoils() {
         return spoils;
     }
@@ -672,6 +679,7 @@ public final class Delve {
                 int cost = Bank.cost(mem.carried, o);
                 if (cost <= 0) return false;
                 mem.carried -= cost;                                                                   // paid before it is given: no buy twice, no bank below zero
+                bankSpent += cost;
                 Remembrance.changed(p.server);
                 switch (o) {
                     case BOON -> draft(p, s, 0, () -> { });
@@ -873,6 +881,7 @@ public final class Delve {
         if (floor == null) throw new IllegalStateException("the floor could not be laid out");
         plan();
         clearedHere = 0;
+        secretKeyGiven = false;
         gateOpen = false;
         fighting = null;
         state = State.ROAM;
@@ -884,7 +893,7 @@ public final class Delve {
         p.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), 0f);
         p.fallDistance = 0;
         level.sendParticles(ParticleTypes.PORTAL, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 30, 0.5, 1, 0.5, 0.1);
-        p.displayClientMessage(Component.literal("Floor " + (floorNo + 1) + (route.mutator() != null ? " · " + route.mutator().label : "")), true);
+        p.displayClientMessage(Component.literal("Floor " + (floorNo + 1) + (route.mutator() != null ? " · " + route.mutator().label : "") + (route.deep() ? " · Deep" : "")), true);
         hold = 60;
         GroidCinematics.LOG.info("[delve] floor {} of {}: {} rooms ({})", floorNo + 1, theme.id(), floor.rooms.size(), describeRooms());
         checkFloor(p);                                                                             // a floor with no fight rooms opens at once
@@ -914,7 +923,7 @@ public final class Delve {
         }
         boolean sure = facet == Facet.HAUNTED || Pact.has(pact, 10) || build.oath != null && build.oath.nemesis();
         boolean nemesisFoe = !Encounters.roster(theme.id()).nemeses().isEmpty() || trial() != null;
-        Plan.Mods mods = new Plan.Mods(facet == Facet.WARLIKE ? 1 : 0, facet == Facet.MERCANTILE, facet == Facet.HALLOWED, facet == Facet.RELIQUARY,
+        Plan.Mods mods = new Plan.Mods((facet == Facet.WARLIKE ? 1 : 0) + (route.deep() ? 1 : 0), facet == Facet.MERCANTILE, facet == Facet.HALLOWED, facet == Facet.RELIQUARY,
                 facet == Facet.RELIQUARY || build.oath != null && build.oath.relics(), facet == Facet.MERCANTILE, !nemesisFoe ? 0 : sure ? 2 : 1);
         int[] spine = new int[n];
         for (Floor.Chamber c : floor.rooms) spine[c.idx] = c.at.order;
@@ -1076,6 +1085,7 @@ public final class Delve {
         if (age % 10 == 0) for (Ped d : peds) Shrines.breathe(level, d.pos(), d.tier(), age);
         if (age % 10 == 0) hazards(p);
         if (age % 5 == 0) secrets(p);
+        if (age % 2 == 0) lairs(p);
         if (age % 5 == 0) hud(p, true);
         return null;
     }
@@ -1460,8 +1470,18 @@ public final class Delve {
     }
 
     private int depth() {
-        return floorNo * 6 + Math.min(5, clearedHere);
+        return floorNo * 6 + Math.min(5, clearedHere) + deepFloors * 3;
     }
+
+    /** Floors reached by the deep stair: each makes foes three depths harder and, once taken, the bank keeps more of the run (Bank.DEEP_SHARE). */
+    private int deepFloors;
+
+    public boolean deep() {
+        return deepFloors > 0;
+    }
+
+    /** Whether a secret on this floor has already given up a vault key (docs/delve/GRAND_ROOMS.md §7, "Secrets as keys"). */
+    private boolean secretKeyGiven;
 
     private Fight fightWon;
 
@@ -1598,7 +1618,7 @@ public final class Delve {
         int g = ++groups;
         List<BlockPos> spots = spots(c, rs.size() + 1);
         int bank = spoils.paid(Spoils.End.WOKE, pact, unquiet);
-        ped(g, spots.get(rs.size()), Component.literal("Leave\nEnd the run now and keep your rewards.\nBeating the boss pays 50% more.").withStyle(net.minecraft.ChatFormatting.GOLD), () -> {
+        ped(g, spots.get(rs.size()), Component.literal("Leave").withStyle(net.minecraft.ChatFormatting.GOLD), () -> {
             woke = true;
             return true;
         });
@@ -1606,6 +1626,7 @@ public final class Delve {
             Plan.Route r = rs.get(i);
             ped(g, spots.get(i), Component.literal(r.text()).withStyle(net.minecraft.ChatFormatting.AQUA), () -> {
                 route = r;
+                if (r.deep()) deepFloors++;
                 floorNo++;
                 p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
                 descend(p);
@@ -2026,10 +2047,30 @@ public final class Delve {
     private final List<Secret> secrets = new ArrayList<>();
     private final List<Hazard> hazards = new ArrayList<>();
 
+    /**
+     * A lair (marker {@code lair tier=<t> r=<n>}): an optional fight out of the way. Something sleeps on a find; its breath shows where. Come within
+     * {@code r} and it wakes (an elite of the set); the find rises where it fell. Leave it be and nothing happens.
+     */
+    private static final class Lair {
+        final BlockPos at;
+        final Shrines.Tier tier;
+        final int r;
+        @Nullable Mob guard;
+
+        Lair(BlockPos at, Shrines.Tier tier, int r) {
+            this.at = at;
+            this.tier = tier;
+            this.r = r;
+        }
+    }
+
+    private final List<Lair> lairs = new ArrayList<>();
+
     /** Room {@code c}'s markers come into play: its hazards when it is first entered, its finds when {@code finds} (a fight room's once it is won). */
     private void features(Floor.Chamber c, boolean finds) {
         for (RoomEvents.Mark m : c.events) {
             if (m.kind().equals("hazard") && !c.visitedHazards) hazards.add(new Hazard(m.pos(), m.s("kind", "fumes"), Math.max(2, Math.min(10, m.i("r", 4)))));
+            if (m.kind().equals("lair") && !c.visitedHazards) lairs.add(new Lair(m.pos(), Shrines.Tier.of(m.s("tier", "rare")), Math.max(4, Math.min(14, m.i("r", 8)))));
             if (!finds || !m.kind().equals("find")) continue;
             Shrines.Tier t = Shrines.Tier.of(m.s("tier", "common"));
             if (m.i("secret", 0) == 1) secrets.add(new Secret(m.pos(), t));
@@ -2047,6 +2088,10 @@ public final class Delve {
             it.remove();
             level.playSound(null, s.at(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.5f, 0.5f);
             find(s.at(), s.tier());
+            if (!secretKeyGiven && floor.rooms.stream().anyMatch(c -> c.kind == RoomKind.TREASURE && !c.cleared)) {   // the first secret of a floor with a vault keeps its key
+                secretKeyGiven = true;
+                dropKey(Vec3.atCenterOf(s.at()).add(0, 0.5, 0));
+            }
         }
     }
 
@@ -2086,6 +2131,38 @@ public final class Delve {
             }
             return true;
         });
+    }
+
+    /** Lairs: asleep they breathe; near, they wake; their guard dead, the find rises where it fell. */
+    private void lairs(ServerPlayer p) {
+        for (var it = lairs.iterator(); it.hasNext(); ) {
+            Lair l = it.next();
+            double x = l.at.getX() + 0.5, y = l.at.getY() + 0.5, z = l.at.getZ() + 0.5;
+            if (l.guard == null) {
+                if (age % 10 == 0) {
+                    level.sendParticles(ParticleTypes.SMOKE, x, y + 0.4, z, 3, 0.6, 0.2, 0.6, 0.01);
+                    level.sendParticles(Encounters.element(Encounters.roster(theme.id()).element()).aura(), x, y + 0.2, z, 2, 0.8, 0.1, 0.8, 0.0);
+                }
+                if (age % 80 == 0) level.playSound(null, l.at, SoundEvents.WARDEN_NEARBY_CLOSE, SoundSource.HOSTILE, 0.5f, 0.6f);
+                if (p.blockPosition().distSqr(l.at) > l.r * l.r || Math.abs(p.getY() - y) > 6) continue;
+                Director.Spawn sp = director.hunter(theme, depth(), rnd);
+                l.guard = Spawner.spawn(level, l.at, sp, depth(), null, unquiet, p, director.mobLevel(depth()));
+                level.playSound(null, l.at, SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1f, 0.9f);
+                level.sendParticles(ParticleTypes.LARGE_SMOKE, x, y + 0.5, z, 30, 1, 0.6, 1, 0.03);
+                if (l.guard == null) {                                                           // nothing of the set could wake: the find is simply there
+                    find(l.at, l.tier);
+                    it.remove();
+                } else l.guard.setTarget(p);
+                continue;
+            }
+            if (l.guard.isAlive()) {
+                if (age % 40 == 0 && l.guard.getTarget() == null) l.guard.setTarget(p);
+                if (l.guard.blockPosition().distSqr(l.at) > 30 * 30) l.guard.teleportTo(x, y, z);   // it does not leave its lair for good
+                continue;
+            }
+            it.remove();
+            if (l.guard.getRemovalReason() == Entity.RemovalReason.KILLED || l.guard.deathTime > 0) find(l.at, l.tier);
+        }
     }
 
     /** Hazards breathe all the time (seen from afar) and bite while the player stands in them. */
@@ -2177,6 +2254,8 @@ public final class Delve {
     private void clearLabels() {
         secrets.clear();
         hazards.clear();
+        for (Lair l : lairs) if (l.guard != null) l.guard.discard();
+        lairs.clear();
         for (Wander w : wanderers) w.m().discard();
         wanderers.clear();
         for (Entity e : labels) e.discard();

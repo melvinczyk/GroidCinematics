@@ -1,5 +1,7 @@
-"""The sets' arenas (docs/delve/FLOW.md), on the model of Archaion's final room: one great open floor, nothing on it to catch a boss or trap a player, no galleries and no second
-level; what a room has to say it says on its walls, its floor's inlay and high overhead. Three sizes for each set, each drawn for that set:
+"""The sets' arenas (docs/delve/FLOW.md), on the model of Archaion's final room: one great open floor in the middle, nothing on it to catch a boss or trap a player.
+Since 2026-11-12 (docs/delve/GRAND_ROOMS.md, "Arenas") the floor no longer runs flat to the wall: a terrace rings it, two to four blocks up, reached by stair
+ramps (top step flush), with broken pillars and the set's rubble on it, so a fight has high ground, cover and a way round. The cave sets (Toxic, Magnetic) have
+rough rock for walls instead of masonry. What a room has to say it says on its walls, its floor's inlay and high overhead. Sizes for each set:
 
     <set>/delve/flow_entrance.nbt  where a floor begins: 29 across, four ways out, a flat floor with nothing on it and no climb
     <set>/delve/flow_boss.nbt      the last floor's end room: 67 across or more, one way in
@@ -25,12 +27,15 @@ FACE = {"north": (0, -1), "south": (0, 1), "west": (-1, 0), "east": (1, 0)}
 
 class Look:
     """A set's arena in words: its shape, its stone, and what stands in its walls. {wall_at}: called for each cell of the wall band's face, every {bay}th cell."""
-    def __init__(self, shape, mass, floor, inlay, rib, lamp, hang, wall_at=None, bay=6, band=None, ceiling=None, inlay2=None, over=None):
+    def __init__(self, shape, mass, floor, inlay, rib, lamp, hang, wall_at=None, bay=6, band=None, ceiling=None, inlay2=None, over=None,
+                 stair=None, rubble=(), pillar=None, patch=None, rough=False):
         self.shape, self.mass, self.floor, self.inlay, self.rib, self.lamp, self.hang = shape, mass, floor, inlay, rib, lamp, hang
         self.wall_at, self.bay, self.band, self.ceiling, self.inlay2, self.over = wall_at, bay, band or mass, ceiling or mass, inlay2 or inlay, over
+        self.stair, self.rubble, self.pillar, self.patch, self.rough = stair, rubble, pillar or rib, patch, rough
 
 
 def inside(shape, x, z, m, r):
+    if callable(shape): return shape(x, z)
     dx, dz = abs(x - m), abs(z - m)
     if shape == "round": return math.hypot(dx, dz) <= r
     if shape == "octagon": return dx <= r and dz <= r and dx + dz <= r * 1.45
@@ -38,8 +43,24 @@ def inside(shape, x, z, m, r):
     return dx <= r and dz <= r
 
 
-def arena(look, palette, S, H, doors, seed, set_):
-    """A hall {S} across and {H} high: floor block at y=1. {doors}: the faces with a way in; the first is the main one when there is only one."""
+def _cave_shape(m, r, seed, half=0):
+    """Rock, not masonry: the wall's line wanders in and out up to three blocks, never past the round {r}."""
+    rng = __import__("random").Random(seed)
+    waves = [(rng.uniform(0, 6.3), k, rng.uniform(0.6, 1.4)) for k in (3, 5, 8)]
+    def f(x, z):
+        a = math.atan2(z - m, x - m)
+        bump = sum(w * (0.5 + 0.5 * math.sin(k * a + ph)) for ph, k, w in waves) / 3.4 * amp
+        return math.hypot(x - m, z - m) <= r - bump
+    amp = max(0.0, min(3.0, r - half * math.sqrt(2) - 0.5))                                      # rough only as far as the boss's square leaves room
+    return f
+
+
+def arena(look, palette, S, H, doors, seed, set_, rise=3, need=0):
+    """A hall {S} across and {H} high: floor block at y=1. {doors}: the faces with a way in; the first is the main one when there is only one.
+    {rise}: the terrace round the open middle, in blocks (0: none)."""
+    if look.rough:
+        look = copy.copy(look)
+        look.shape = _cave_shape(S // 2, S // 2 - 2, seed, (need + 2) / 2 if need else 0)
     R = Room(S, H, S, seed, 0, palette)
     for x in range(S):
         for y in range(H):
@@ -59,6 +80,16 @@ def arena(look, palette, S, H, doors, seed, set_):
             if abs(d - r * 0.72) < 0.6: R.set(x, 1, z, look.inlay)
             elif abs(d - r * 0.36) < 0.6: R.set(x, 1, z, look.inlay2)
             elif (x == m or z == m) and d > r * 0.36 and d < r * 0.72: R.set(x, 1, z, look.inlay2)
+    if look.patch:                                                                                # the set's own ground breaking through the floor in patches
+        import random as _r
+        rng = _r.Random(seed * 7)
+        for _ in range(S // 3):
+            cx, cz, rr = rng.randrange(S), rng.randrange(S), rng.uniform(1.2, 2.8)
+            for x in range(int(cx - rr), int(cx + rr) + 1):
+                for z in range(int(cz - rr), int(cz + rr) + 1):
+                    if math.hypot(x - cx, z - cz) <= rr and R.inside(x, 1, z) and inside(look.shape, x, z, m, r) and max(abs(x - m), abs(z - m)) > (need + 2) / 2:
+                        R.set(x, 1, z, look.patch)                                                 # bad ground only off the open middle
+    if rise: terrace(R, look, S, H, m, r, doors, rise, seed, need)
     edge = []                                                                                     # the wall's face, walked round: cells of the floor with wall behind them
     for x in range(S):
         for z in range(S):
@@ -81,7 +112,7 @@ def arena(look, palette, S, H, doors, seed, set_):
             for (x, z) in ((m + k * r // 2, t), (t, m + k * r // 2)):
                 if inside(look.shape, x, z, m, r): R.set(x, H - 3, z, look.ceiling)
     hang_len = 2 if H < 18 else 4
-    for a in range(8):
+    for a in range(8 if look.hang else 0):
         lx, lz = round(m + r * 0.5 * math.cos(math.radians(45 * a))), round(m + r * 0.5 * math.sin(math.radians(45 * a)))
         if not inside(look.shape, lx, lz, m, r): continue
         top = H - 3
@@ -103,6 +134,95 @@ def arena(look, palette, S, H, doors, seed, set_):
                 for y in range(2, 6): R.air(x + sx * w, y, z + sz * w)
         R.door(f, m, 1, main=main)
     return R
+
+
+STAIR_FACE = {"north": "north", "south": "south", "west": "west", "east": "east"}
+
+
+def terrace(R, look, S, H, m, r, doors, rise, seed, need=0):
+    """The ring of high ground: every floor cell further out than about two thirds of the way to the wall is raised {rise}; a channel at each doorway keeps
+    the way in level with the middle; two stair ramps a side climb to it (the top step flush with the terrace); broken pillars and the set's rubble on it."""
+    import random as _r
+    rng = _r.Random(seed * 13 + 5)
+    ri = r * 0.64
+    half = (need + 2) / 2 if need else 0                                                        # the square the room's boss needs stays level (Arena, RoomMetaTest)
+    def ring(x, z):
+        return inside(look.shape, x, z, m, r) and math.hypot(x - m, z - m) > (ri if not need else 0) and max(abs(x - m), abs(z - m)) > half
+    chan = set()
+    for f in doors:                                                                              # the way in stays at the middle's level
+        dx, dz = FACE[f]
+        sx, sz = (1, 0) if dz else (0, 1)
+        for k in range(S):
+            for w in range(-3, 4): chan.add((m + dx * k + sx * w, m + dz * k + sz * w))
+    top = 1 + rise
+    for x in range(S):
+        for z in range(S):
+            if ring(x, z) and (x, z) not in chan:
+                for y in range(2, top): R.set(x, y, z, look.mass)
+                R.set(x, top, z, look.floor)
+    stair = look.stair
+    # stairs on every side (beside the doorway's channel where there is one), climbing outward: they stand in the ring, never in the open middle
+    for f in FACE:
+        dx, dz = FACE[f]
+        sx, sz = (1, 0) if dz else (0, 1)
+        for w in (-3, 3):
+            k_in = None
+            for k in range(S):
+                x, z = m + dx * k + sx * w, m + dz * k + sz * w
+                if not R.inside(x, 1, z): break
+                if ring(x, z):
+                    k_in = k
+                    break
+            if k_in is None: continue
+            for k in range(k_in, S):
+                x, z = m + dx * k + sx * w, m + dz * k + sz * w
+                if not R.inside(x, 1, z) or not inside(look.shape, x, z, m, r): break
+                h = k - k_in + 1
+                if h <= rise:
+                    for y in range(2, 1 + h): R.set(x, y, z, look.mass)
+                    if stair: R.set(x, 1 + h, z, stair, facing=f, half="bottom", shape="straight")
+                    else: R.set(x, 1 + h, z, look.floor)
+                    for y in range(2 + h, top + 4): R.air(x, y, z)                                  # cut into the terrace where there was no channel
+                else:
+                    for y in range(2, top): R.set(x, y, z, look.mass)
+                    R.set(x, top, z, look.floor)
+    # ramps: on each side, two, beside the axis; each climbs outward to the terrace (only where the open middle has room to spare)
+    for f, (dx, dz) in (FACE.items() if not need else ()):
+        sx, sz = (1, 0) if dz else (0, 1)
+        for side in (-1, 1):
+            off = side * max(5, round(ri * 0.55))
+            # the first terrace cell going out along this line
+            k0 = None
+            for k in range(1, S):
+                x, z = m + dx * k + sx * off, m + dz * k + sz * off
+                if not R.inside(x, 1, z): break
+                if ring(x, z) and (x, z) not in chan:
+                    k0 = k
+                    break
+            if k0 is None or k0 - rise < 3: continue
+            for w in (-1, 0, 1):
+                for h in range(1, rise + 1):
+                    k = k0 - (rise - h) - 1
+                    x, z = m + dx * k + sx * (off + w), m + dz * k + sz * (off + w)
+                    for y in range(2, 1 + h): R.set(x, y, z, look.mass)
+                    if stair: R.set(x, 1 + h, z, stair, facing=f, half="bottom", shape="straight")
+                    else: R.set(x, 1 + h, z, look.floor)
+    # broken pillars and rubble on the terrace, clear of the ramps' heads and the channels
+    mid = (ri + r) / 2
+    n = max(6, int(2 * math.pi * mid / 9))
+    for i in range(n):
+        a = 2 * math.pi * (i + 0.5) / n
+        x, z = round(m + mid * math.cos(a)), round(m + mid * math.sin(a))
+        if not all(ring(x + u, z + v) and (x + u, z + v) not in chan for u in (0, 1) for v in (0, 1)): continue
+        tall = H - 3 - top if rng.random() < 0.4 else rng.randint(2, 5)
+        for u in (0, 1):
+            for v in (0, 1):
+                for y in range(top + 1, top + 1 + max(1, tall - (rng.random() < 0.3))): R.set(x + u, y, z + v, look.pillar, **({"axis": "y"} if "pillar" in look.pillar else {}))
+        if tall < H - 3 - top and look.rubble:                                                  # what fell of it lies round its foot
+            for _ in range(4):
+                a2, d2 = rng.uniform(0, 6.3), rng.uniform(1.5, 3)
+                xx, zz = round(x + 0.5 + d2 * math.cos(a2)), round(z + 0.5 + d2 * math.sin(a2))
+                if ring(xx, zz) and (xx, zz) not in chan and R.is_air(xx, top + 1, zz): R.set(xx, top + 1, zz, rng.choice(look.rubble))
 
 
 def bays_niche(block, top=None):
@@ -132,7 +252,7 @@ def _frozen_over(R, m, H):
     """A crown of ice over the middle, hung from the roof, well above anything's reach."""
     for a in range(16):
         x, z = round(m + 7 * math.cos(math.radians(22.5 * a))), round(m + 7 * math.sin(math.radians(22.5 * a)))
-        for y in range(H - 3, H - 5, -1): R.set(x, y, z, "blue_ice")
+        for y in range(H - 3, H - 5 if H >= 14 else H - 4, -1): R.set(x, y, z, "blue_ice")
 
 
 def _tomb_wall(R, x, z, out, n, tall):
@@ -170,10 +290,21 @@ def _magnet_over(R, m, H):
 
 
 def _toxic_wall(R, x, z, out, n, tall):
-    """The plant's bays: scaffold up the rib, a waste drum and warning plate every third."""
-    for y in range(2, min(tall, 12)): R.set(x, y, z, X + "rusty_scrap_metal")
+    """A cave, not a plant (docs/delve/GRAND_ROOMS.md, "Toxic"): the rock itself, uranium glowing in it, sulfur growing out of it, and now and then a pipe
+    (a lightning rod) run up through the rock where the works once drained the cave."""
+    ox, oz = out
+    inward = {(1, 0): "west", (-1, 0): "east", (0, 1): "north", (0, -1): "south"}[(ox, oz)]
+    for y in range(2, min(tall, 12)): R.set(x, y, z, X + "radrock")
     if n % 3 == 0:
-        R.set(x, 3, z, X + "hazmat_warning_block"); R.set(x, 4, z, X + "hazmat_block")
+        for y in range(2, min(tall, 11)): R.set(x, y, z, "lightning_rod", facing="up")
+    else:
+        fy = 2                                                                                     # the first air at the wall's foot (the terrace may stand there)
+        while fy < tall and not R.is_air(x - ox, fy, z - oz): fy += 1
+        if n % 3 == 1:
+            R.set(x, fy + 2 + n % 3, z, X + "radrock_uranium_ore")
+            R.set(x - ox, fy + 1, z - oz, X + "sulfur_cluster", facing=inward)
+        else:
+            R.set(x - ox, fy, z - oz, X + "sulfur_bud_large", facing="up")
 
 
 MB = "groidcinematics:mb_"
@@ -220,8 +351,11 @@ LOOKS = {
     "frozen": (Look("round", "stone_bricks", CA + "stone_tiles", "packed_ice", CA + "chiseled_stone_brick_pillar", "soul_lantern", "soul_lantern", _frozen_wall, 7, "packed_ice", "packed_ice", "blue_ice", _frozen_over), "make_frozen_rooms", "FRZ", "frozen/delve"),
     "tomb": (Look("square", "cut_sandstone", "smooth_sandstone", "cut_red_sandstone", "chiseled_sandstone", "ochre_froglight", "soul_lantern", _tomb_wall, 6, "gold_block", "cut_sandstone", "gold_block", _tomb_over), "make_tomb_rooms", "TOMB", "tomb/delve"),
     "stone_labyrinth": (Look("octagon", "stone_bricks", "cobblestone", "chiseled_stone_bricks", "stone_bricks", "lantern", "lantern", _stone_wall, 6, "cracked_stone_bricks", "mossy_stone_bricks", "polished_andesite"), "make_stone_labyrinth_rooms", "SL", "stone_labyrinth/delve"),
-    "magnetic": (Look("round", X + "galena", X + "galena_bricks", X + "scrap_metal_plate", X + "packed_galena", X + "energized_galena_neutral", "lantern", _magnet_wall, 8, X + "scrap_metal", X + "scrap_metal_plate", X + "energized_galena_azure", _magnet_over), "make_magnetic_rooms", "MAG", "magnetic/delve"),
-    "toxic": (Look("chamfer", "stone_bricks", X + "cinder_block", X + "rusty_scrap_metal_plate", X + "rusty_scrap_metal", X + "radrock_uranium_ore", "lantern", _toxic_wall, 6, "cracked_stone_bricks", X + "radrock", X + "hazmat_warning_block"), "make_toxic_rooms", "TOX", "toxic/delve"),
+    "magnetic": (Look("round", X + "galena", X + "galena", X + "scrap_metal_plate", X + "packed_galena", X + "energized_galena_neutral", "lantern", _magnet_wall, 8, X + "scrap_metal", X + "scrap_metal_plate", X + "energized_galena_azure", _magnet_over,
+                      stair=X + "galena_stairs", rubble=[X + "scrap_metal", X + "galena_iron_ore", X + "galena_slab"], pillar=X + "packed_galena", patch=X + "galena_bricks", rough=True), "make_magnetic_rooms", "MAG", "magnetic/delve"),
+    "toxic": (Look("round", X + "radrock", X + "radrock", X + "radrock_bricks", X + "radrock", X + "radrock_uranium_ore", None, _toxic_wall, 6, X + "radrock", X + "radrock", X + "radrock_bricks",
+                   stair=X + "radrock_stairs", rubble=[X + "waste_drum", X + "rusty_scrap_metal", X + "sulfur_cluster", X + "radrock_slab"], pillar=X + "radrock_bricks", patch=X + "acidic_radrock", rough=True),
+              "make_toxic_rooms", "TOX", "toxic/delve"),
     "copper": (Look("round", "deepslate_bricks", "polished_deepslate", "waxed_cut_copper", "deepslate_tiles", "redstone_lamp", "lantern", _copper_wall, 7, "waxed_exposed_cut_copper", "polished_deepslate", "waxed_weathered_cut_copper"), "make_copper_rooms", "CU", "copper/delve"),
     "sanctum": (Look("octagon", N + "soul_slate_bricks", N + "soul_slate_tiles", N + "chiseled_soul_slate_tiles", N + "soul_slate_brick_pillar", N + "soul_glass", "soul_lantern", _sanctum_wall, 7, N + "soul_slate", N + "soul_slate", N + "soul_slate_bricks"), "make_sanctum_rooms", "SAN", "sanctum/delve"),
     "archaion": (Look("chamfer", "deepslate_bricks", "polished_deepslate", "deepslate_tiles", "chiseled_deepslate", "sculk_catalyst", "soul_lantern", _keep_wall, 7, "cracked_deepslate_bricks", "deepslate_tiles", "chiseled_deepslate"), "make_keep_rooms", "KEEP", "archaion/delve"),
@@ -229,6 +363,20 @@ LOOKS = {
     "draugr": (Look("octagon", "stone_bricks", "cobblestone", "mossy_cobblestone", "chiseled_stone_bricks", "soul_lantern", "soul_lantern", _draugr_wall, 6, "mossy_stone_bricks", "cracked_stone_bricks", "mossy_stone_bricks"), "make_mebahel_rooms", "DRAUGR", "draugr/delve"),
     "asterion": (Look("octagon", A + "ancient_bricks", A + "ancient_stone", A + "polished_mazesteel", A + "mazesteel_bricks", A + "greek_fire_lantern", A + "greek_fire_lantern", _asterion_wall, 7, A + "ancient_mossy_bricks", A + "ancient_bricks", A + "mazesteel_bricks"), "make_asterion_rooms", "AST", "asterion/delve"),
 }
+# the terrace's stairs and what lies on it, per masonry set (the cave sets give theirs above)
+for _set, _stair, _rubble in [
+    ("frozen", "stone_brick_stairs", ["packed_ice", "snow_block", "stone_brick_slab", "blue_ice"]),
+    ("tomb", "smooth_sandstone_stairs", ["decorated_pot", "sandstone_slab", "chiseled_sandstone", "skeleton_skull"]),
+    ("stone_labyrinth", "cobblestone_stairs", ["cobblestone_slab", "mossy_cobblestone", "cobweb", "mossy_stone_brick_slab"]),
+    ("copper", "polished_deepslate_stairs", ["waxed_exposed_cut_copper_slab", "barrel", "chain", "waxed_cut_copper"]),
+    ("sanctum", N + "soul_slate_tile_stairs", [N + "stacked_bones", N + "soul_slate_brick_slab", N + "wither_bone_block", "skeleton_skull"]),
+    ("archaion", "polished_deepslate_stairs", ["cobbled_deepslate_slab", "sculk", "skeleton_skull", "cracked_deepslate_bricks"]),
+    ("dwemer", "stone_brick_stairs", ["polished_andesite_slab", "chain", MB + "dwemer_metal_block", "stone_brick_slab"]),
+    ("draugr", "cobblestone_stairs", ["mossy_cobblestone_slab", "cobweb", "skeleton_skull", "mossy_cobblestone"]),
+    ("asterion", A + "ancient_stone_stairs", [A + "ancient_mossy_bricks", "cobweb", A + "ancient_bricks"]),
+]:
+    LOOKS[_set][0].stair, LOOKS[_set][0].rubble = _stair, _rubble
+
 SIZES = {
     "frozen": 75, "tomb": 69, "stone_labyrinth": 67, "magnetic": 73, "toxic": 71, "copper": 73, "dwemer": 71, "draugr": 69,
 }
@@ -241,12 +389,13 @@ def build(set_):
     plans = [("flow_entrance", 29, 12, ["south", "north", "west", "east"], 10), ("flow_guardian", 45, 17, ["south"], 11), ("flow_court", 39, 14, ["south", "north"], 12),
              ("flow_court_b", 35, 13, ["west", "east"], 14, "round"), ("flow_court_c", 45, 12, ["south", "north", "west"], 15, "square")]
     if set_ in SIZES: plans.insert(0, ("flow_boss", SIZES[set_], 28, ["south"], 13))
+    NEED = {"flow_entrance": 0, "flow_guardian": 24, "flow_court": 24, "flow_court_b": 17, "flow_court_c": 24, "flow_boss": 36}   # Arena's clear squares
     for name, S, H, doors, seed, *shape in plans:
         lk = look
         if shape:                                                                                  # the same set's stone, another floor plan
             lk = copy.copy(look)
             lk.shape = shape[0]
-        R = arena(lk, palette, S, H, doors, seed, set_)
+        R = arena(lk, palette, S, H, doors, seed, set_, rise=2 if H <= 12 else 4 if H >= 24 else 3, need=NEED[name])
         K.auto_markers(R, n=8)
         K.check(R, f"{set_}/{name}", min_reach=0.85, max_open=1.0, show=("flat", "quiet"))
         port_flow.glow(R, level=14, step=8)

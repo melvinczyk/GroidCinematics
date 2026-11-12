@@ -15,9 +15,14 @@ public final class Plan {
     public static final int FLOORS = 3;
 
     /** A way down after a floor: its name, the mutator every fight on the next floor carries, rooms added, and whether it pays more. */
-    public record Route(String name, @Nullable Mutator mutator, int extra, boolean rich) {
+    public record Route(String name, @Nullable Mutator mutator, int extra, boolean rich, boolean deep) {
+        public Route(String name, @Nullable Mutator mutator, int extra, boolean rich) {
+            this(name, mutator, extra, rich, false);
+        }
+
         public String text() {
             StringBuilder s = new StringBuilder(name);
+            if (deep) s.append("\nHarder foes, one more elite\nThe bank keeps ").append(Math.round(Bank.DEEP_SHARE * 100)).append("%");
             if (mutator != null) s.append("\n").append(mutator.label).append(": ").append(mutator.desc);
             if (extra > 0) s.append("\n+").append(extra).append(" rooms");
             if (rich) s.append("\nRicher: a treasure room, double Fragments");
@@ -200,7 +205,7 @@ public final class Plan {
                 int x = r.nextInt(100);
                 if (cells >= ARENA && !trial && x < 18) yield Goal.TRIAL;
                 if (cells < ROOMY) yield Goal.PURGE;
-                yield x < 22 ? Goal.NEST : x < 36 ? Goal.HUNT : x < 48 ? Goal.HOLD : x < 60 ? Goal.RITUAL : x < 70 ? Goal.WARD : Goal.PURGE;
+                yield x < 20 ? Goal.NEST : x < 33 ? Goal.HUNT : x < 44 ? Goal.HOLD : x < 54 ? Goal.RITUAL : x < 62 ? Goal.SURGE : x < 70 ? Goal.WARD : Goal.PURGE;
             }
             case ELITE -> cells >= ROOMY && r.nextBoolean() ? Goal.HUNT : Goal.PURGE;
             case MINIBOSS, NEMESIS -> Goal.BOSS;
@@ -220,6 +225,7 @@ public final class Plan {
         Mutator m = Mutator.values()[r.nextInt(Mutator.values().length)];
         out.add(new Route("The perilous way", m, 0, true));
         if (r.nextInt(2) == 0 || floor == 0 || longWay) out.add(new Route("The long way round", null, 3, false));
+        if (floor < FLOORS - 1) out.add(new Route("The deep stair", null, 0, false, true));   // depth by choice (docs/delve/GRAND_ROOMS.md §7): risk that pays into the bank
         return out;
     }
 
