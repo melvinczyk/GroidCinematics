@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.skewdan;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
@@ -57,18 +58,68 @@ public class SkewdanEntity extends KotmBeast {
         moves.put("roar", this::roar);
     }
 
+    /**
+     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the wyvern, with claws, wings and tail. On the ground: the claw, the swipe, the rend (its
+     * pose's two strokes), the wing sweep all round, the tail whip for whoever is at its flank or behind. In the air it no longer hangs back: it
+     * holds a short circle and drops on its quarry, a dive that rakes as it arrives, or a swoop that takes the quarry in its feet and wing-hands,
+     * climbs with it and throws it down. The fireballs, the sky breath, the fire nova and the roar's shockwave are gone.
+     */
     @Override
     protected void registerAttacks(List<Attack> a) {
         java.util.function.Predicate<LivingEntity> ground = t -> !flying(), air = t -> flying();
-        a.add(Attack.melee("claw", 6, 6, 20, 24, t -> { faceNow(t); move("attack", 30, 12, () -> claw(3.5, 2.2, 0, 3.2, 18, 0.7)); }).then("swipe").when(ground));
-        a.add(Attack.melee("swipe", 7, 5, 30, 34, t -> { faceNow(t); move("attack3", 30, 14, () -> claw(3.8, 2.4, 0, 3.6, 26, 1.0)); }).when(ground));
-        a.add(Attack.melee("rend", 7, 4, 80, 62, this::rend).when(ground).tag(KotmBeast.PUNISH));
-        a.add(Attack.melee("wing_sweep", 8, 4, 100, 40, this::wingSweep).when(ground).tag(KotmBeast.CROWD|KotmBeast.GUARD));
-        a.add(Attack.ranged("fire_breath", 5, 46, 6, 130, 88, this::fireBreath).when(ground).tag(KotmBeast.ANTI_AIR));
-        a.add(Attack.ranged("roar_slam", 0, 16, 2, 300, 90, t -> roar()).when(ground));
-        a.add(Attack.ranged("fire_nova", 0, 24, 3, 320, 96, this::fireNova).rage().when(ground));
-        a.add(Attack.ranged("sky_breath", 0, 40, 6, 70, 34, this::skyBreath).when(air).tag(KotmBeast.ANTI_AIR));
-        a.add(Attack.ranged("dive_rake", 0, 40, 5, 90, 30, this::diveRake).when(air).tag(KotmBeast.GAP));
+        a.add(blow("claw", 6, 20, clawStrike()).then("swipe").when(ground.and(t -> Math.abs(bearing(t)) < 70)));
+        a.add(blow("swipe", 5, 30, swipeStrike()).when(ground.and(t -> Math.abs(bearing(t)) < 70)));
+        a.add(Attack.melee("rend", 6.5, 4, 80, 56, this::rend).when(ground.and(t -> Math.abs(bearing(t)) < 50)).tag(KotmBeast.PUNISH));
+        a.add(blow("wing_sweep", 3, 100, wingSweep()).when(ground).tag(KotmBeast.CROWD | KotmBeast.GUARD));
+        a.add(blow("tail_right", 5, 40, tailWhip(1)).when(ground.and(t -> bearing(t) > 60)).tag(KotmBeast.CROWD));
+        a.add(blow("tail_left", 5, 40, tailWhip(-1)).when(ground.and(t -> bearing(t) < -60)).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("dive_rake", 0, 40, 6, 50, 24, this::diveRake).when(air).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("wing_grab", 0, 30, 4, 140, 30, this::wingGrab).when(air).tag(KotmBeast.PUNISH));
+        a.add(Attack.ranged("pounce_takeoff", 8, 30, 3, 300, 10, t -> takeoff()).when(ground.and(t -> airClock < 150)).tag(KotmBeast.GAP));
+    }
+
+    @Override
+    protected double engageReach() {
+        return 1.5;
+    }
+
+    /** attack: the right claw (its quick stroke: live 4 to 7). */
+    private KotmStrike clawStrike() {
+        return KotmStrike.of("attack", 22, 4).band(40, -30, 0, 6.2, -1, 6).live(4, true).damage(20).knock(0.7, 0.3, true).track(18, 4)
+                .onContact(b -> sound(SkewdanReg.ATTACK.get(), 1.5F));
+    }
+
+    /** attack3: the swipe across (its stroke ends at 29). */
+    private KotmStrike swipeStrike() {
+        return KotmStrike.of("attack3", 30, 26).band(-45, 45, 0, 6.6, -1, 6).live(4, true).damage(26).knock(1.1, 0.35, true).track(10, 0)
+                .onContact(b -> sound(SkewdanReg.ATTACK.get(), 1.5F));
+    }
+
+    /** attack4: two strokes at its pose's contact (40 and 46), the second heavier: the quarry caught between them. */
+    private void rend(LivingEntity t) {
+        strike(t, KotmStrike.of("attack4", 60, 40).band(-30, 40, 0, 6.5, -1, 6).live(2, false).damage(20).knock(0.2, 0.1, false).track(10, 0));
+        strike(t, KotmStrike.of(null, 60, 46).band(-40, 30, 0, 6.5, -1, 6).live(2, false).damage(30).pierce().knock(1.6, 0.4, false).track(6, 0)
+                .onContact(b -> sound(SkewdanReg.ATTACK.get(), 2F)));
+    }
+
+    /** attack2: both wings swept out round it (its stroke, 26 to 29): everything round it is struck and thrown off. */
+    private KotmStrike wingSweep() {
+        return KotmStrike.of("attack2", 34, 26).band(-180, 180, 0, 8.5, -1, 6).live(4, false).damage(24).knock(1.6, 0.45, true).track(0, 0)
+                .onContact(b -> { fx("gust", position()).send(); sound(SoundEvents.PHANTOM_FLAP, 4F, 0.5F); });
+    }
+
+    /** k_stail_r / k_stail_l: the tail cracked round one flank to behind (live 9 to 13). */
+    private KotmStrike tailWhip(int side) {
+        return KotmStrike.of(side > 0 ? "k_stail_r" : "k_stail_l", 24, 9).band(side * 55F, side * 180F, 2, 11, -1, 4).live(5, true).damage(26).pierce()
+                .knock(1.9, 0.5, true).track(0, 0).onContact(b -> sound(SoundEvents.PLAYER_ATTACK_SWEEP, 4F, 0.6F));
+    }
+
+    /** At its legs or behind it: the tail cracked round the side it is on, low and all the way round. */
+    @Override
+    protected void answerHug(LivingEntity t, boolean behind) {
+        int side = bearing(t) >= 0 ? 1 : -1;
+        strike(t, KotmStrike.of(side > 0 ? "k_stail_r" : "k_stail_l", 24, 8).band(-180, 180, 0, 9, -1, 4).live(4, false).damage(26).pierce()
+                .knock(1.9, 0.5, true).track(0, 0).onContact(b -> sound(SoundEvents.PLAYER_ATTACK_SWEEP, 4F, 0.6F)));
     }
 
     // ---- flight ---------------------------------------------------------------------------------------------------------------------
@@ -103,6 +154,11 @@ public class SkewdanEntity extends KotmBeast {
         return flying();
     }
 
+    @Override
+    protected boolean brainFree() {
+        return diving <= 0 && carrying == null;
+    }
+
     private static void devLog(String s) {
         if (System.getProperty("groidcine.autoshot") != null) com.mojang.logging.LogUtils.getLogger().info("[kotm] skewdan " + s);
     }
@@ -129,6 +185,7 @@ public class SkewdanEntity extends KotmBeast {
         this.entityData.set(FLYING, false);
         airClock = 300 + random.nextInt(140);
         diving = 0;
+        if (carrying != null) { releaseAll(); carrying = null; }
     }
 
     /** Each server tick in the air: circles 12 out and 8 up, faces its quarry, holds still while a move plays; the dive drives itself. */
@@ -136,20 +193,31 @@ public class SkewdanEntity extends KotmBeast {
         flightTicks++;
         if (diving > 0) {
             diving--;
-            Vec3 to = diveTo.subtract(position());
-            double k = Math.max(1, diving - 8);
-            setDeltaMovement(to.x / k, to.y / k, to.z / k);
-            if (diving == 8) claw(2.5, 1.0, 0, 4.0, 24, 1.2);                 // the rake, at the bottom of the dive
-            if (diving < 8) setDeltaMovement(getDeltaMovement().add(0, 0.25, 0));   // and up again
+            if (diving > 8) {
+                if (t != null && diving % 3 == 0) diveTo = diveTo.lerp(lead(t, diving - 8).add(0, 1.2, 0), 0.4);
+                Vec3 to = diveTo.subtract(position());
+                setDeltaMovement(to.scale(1.0 / Math.max(1, diving - 8)));
+                if (t != null) faceNow(diveTo.x, diveTo.z);
+            }
+            if (diving == 8) {                                                    // the rake, at the bottom of the dive
+                setDeltaMovement(Vec3.ZERO);
+                strike(t, KotmStrike.of(null, 1, 0).band(-70, 70, 0, 6.5, -4, 4).live(3, true).damage(28).pierce().knock(1.4, 0.5, true).track(0, 0)
+                        .onContact(b -> sound(SkewdanReg.ATTACK.get(), 3F, 0.8F)));
+            }
+            if (diving < 8) setDeltaMovement(getDeltaMovement().scale(0.5).add(0, 0.35, 0));   // and up again
+            return;
+        }
+        if (carrying != null) {
+            carryTick();
             return;
         }
         if (t == null || flightTicks > flightLength) {
             land();
             return;
         }
-        orbit += 1.6;
+        orbit += 2.2;
         double a = Math.toRadians(orbit);
-        Vec3 want = new Vec3(t.getX() + Math.cos(a) * 12, t.getY() + 8, t.getZ() + Math.sin(a) * 12);
+        Vec3 want = new Vec3(t.getX() + Math.cos(a) * 8, t.getY() + 6, t.getZ() + Math.sin(a) * 8);     // GROID 0.206: a short, low circle (it was 12 out, 8 up)
         Vec3 to = want.subtract(position());
         double max = isActing() ? 0.04 : 0.42;
         Vec3 v = to.length() > max ? to.normalize().scale(max) : to;
@@ -158,28 +226,56 @@ public class SkewdanEntity extends KotmBeast {
         if (flightTicks % 16 == 0) sound(SoundEvents.PHANTOM_FLAP, 3F, 0.5F);
     }
 
-    /** flying3: it hangs back and pours fire down through its breath bone onto its quarry's spot, three gouts. */
-    private void skyBreath(LivingEntity t) {
-        faceNow(t);
-        play("flying3", 31);
-        sound(SkewdanReg.ROAR.get(), 4F, 1.2F);
-        for (int i = 0; i < 3; i++) {
-            after(10 + i * 5, () -> {
-                LivingEntity v = getTarget() != null ? getTarget() : t;
-                Vec3 from = ahead(3.0, 3.6, 0), aim = v.position().add(0, 0.5, 0).subtract(from).normalize();
-                fxOn(KotmFx.orb(this, from, aim.scale(1.6), 1.2F, dmg(16), 2.5F, FxPalette.ORANGE), "fireball", 0, 0, 0).send();
-                sound(SoundEvents.BLAZE_SHOOT, 4F, 0.6F);
-            });
-        }
-    }
-
     /** flying_attack: it folds its wings and drops on its quarry, rakes, and climbs again. */
     private void diveRake(LivingEntity t) {
         faceNow(t);
         play("flying_attack", 22);
-        diveTo = t.position().add(0, 1.5, 0);
+        diveTo = lead(t, 14).add(0, 1.2, 0);
+        KotmFx.ring(this, diveTo, 4, 14, FxPalette.ORANGE);
         diving = 22;
         sound(SkewdanReg.ATTACK.get(), 4F, 0.8F);
+    }
+
+    private LivingEntity carrying;
+    private int carryTicks;
+
+    /**
+     * The wing grab (k_wgrab: its feet and wing-hands shut at 12): it swoops low over the quarry; caught, it is carried up eleven blocks in a second
+     * and a half and thrown down. Thirty harm done to it while it carries makes it drop the quarry where it is.
+     */
+    private void wingGrab(LivingEntity t) {
+        faceNow(t);
+        play("k_wgrab", 32);
+        Vec3 over = lead(t, 12).add(0, 2.2, 0);
+        KotmFx.ring(this, over.add(0, -2.2, 0), 3, 12, FxPalette.ORANGE);
+        for (int i = 1; i <= 12; i++) {
+            int k = i;
+            after(i, () -> { setDeltaMovement(over.subtract(position()).scale(1.0 / Math.max(1, 13 - k))); hasImpulse = true; });
+        }
+        after(12, () -> {
+            if (!t.isAlive() || t.position().distanceToSqr(getX(), t.getY(), getZ()) > 4.5 * 4.5 || Math.abs(t.getY() - (getY() - 2)) > 4) return;
+            KotmFx.hit(this, t, dmg(14), true);
+            sound(SoundEvents.PHANTOM_BITE, 4F, 0.5F);
+            carrying = t;
+            carryTicks = 0;
+            grip(t, 30, k -> position().add(0, -2.4, 0), 30, held -> {
+                carrying = null;
+                if (!t.isAlive()) return;
+                if (held) {
+                    fling(t, getLookAngle().x * 0.6, -1.6, getLookAngle().z * 0.6);       // thrown down from on high
+                    KotmFx.hit(this, t, dmg(12), true);
+                    sound(SkewdanReg.ROAR.get(), 4F, 1.2F);
+                }
+            });
+        });
+    }
+
+    private void carryTick() {
+        carryTicks++;
+        fallDistance = 0;
+        setDeltaMovement(getDeltaMovement().scale(0.5).add(0, carryTicks < 26 ? 0.42 : 0, 0));
+        if (carryTicks % 6 == 0) sound(SoundEvents.PHANTOM_FLAP, 4F, 0.5F);
+        if (!holding(carrying)) carrying = null;
     }
 
     @Override
@@ -209,93 +305,13 @@ public class SkewdanEntity extends KotmBeast {
         return hit;
     }
 
-    /** Whoever is within {@code r} of a claw ({@code fwd} ahead, {@code up} high, {@code side} to its right) is struck and thrown. */
-    private boolean claw(double fwd, double up, double side, double r, float damage, double out) {
-        Vec3 at = ahead(fwd, up, side);
-        boolean any = false;
-        for (LivingEntity v : KotmFx.around(level(), this, at, r)) {
-            if (!KotmFx.hit(this, v, dmg(damage), true)) continue;
-            KotmFx.fling(v, position(), out, 0.3);
-            any = true;
-        }
-        sound(SkewdanReg.ATTACK.get(), 1.5F);
-        return any;
-    }
-
-    /** attack4: two blows at 47 and 53, the second heavier, the target caught between them. */
-    private void rend(LivingEntity t) {
-        faceNow(t);
-        play("attack4", 62);
-        root(56);
-        after(47, () -> { faceNow(t); claw(3.8, 2.4, -1.2, 3.6, 20, 0.3); });
-        after(53, () -> { faceNow(t); claw(3.8, 2.4, 1.2, 3.8, 30, 1.6); });
-    }
-
-    /** attack2, the area swipe (10 at 30): both wings out, everything round it is thrown off. */
-    private void wingSweep(LivingEntity t) {
-        faceNow(t);
-        KotmFx.ring(this, position(), 7.5, 30, FxPalette.ORANGE);
-        play("attack2", 40);
-        root(36);
-        after(30, () -> {
-            for (LivingEntity v : KotmFx.around(level(), this, position(), 7.5)) {
-                if (!KotmFx.hit(this, v, dmg(24), true)) continue;
-                KotmFx.fling(v, position(), 1.6, 0.45);
-            }
-            KotmFx.wave(this, position(), 11, 0.8, 1.6, dmg(8), FxPalette.ORANGE);
-            fx("gust", position()).send();
-            sound(SoundEvents.PHANTOM_FLAP, 4F, 0.5F);
-        });
-    }
-
-    /** The mounted form's two by two fireballs, here its own: the roar pose with the mouth open, four fire balls straight at the target in two salvos. */
-    private void fireBreath(LivingEntity t) {
-        faceNow(t);
-        play("roar", 90);
-        root(90);
-        sound(SkewdanReg.ROAR.get(), 4F);
-        for (int salvo = 0; salvo < 2; salvo++) {
-            after(34 + salvo * 18, () -> {
-                LivingEntity v = getTarget() != null ? getTarget() : t;
-                faceNow(v);
-                Vec3 from = ahead(3.2, 4.6, 0), to = v.position().add(0, v.getBbHeight() * 0.5, 0);
-                Vec3 aim = to.subtract(from).normalize();
-                for (int i = 0; i < 2; i++) {
-                    Vec3 d = aim.add((random.nextDouble() - 0.5) * 0.12, (random.nextDouble() - 0.5) * 0.08, (random.nextDouble() - 0.5) * 0.12).normalize().scale(1.8);
-                    fxOn(KotmFx.orb(this, from, d, 1.1F, dmg(18), 3.0F, FxPalette.ORANGE), "fireball", 0, 0, 0).send();
-                }
-                sound(SoundEvents.BLAZE_SHOOT, 4F, 0.7F);
-            });
-        }
-    }
-
-    /** The roar (4 seconds): the ground shakes and everything near it is slowed and shoved. */
+    /** The roar (4 seconds): the ground shakes and those near are slowed (a roar is not a blow: no harm in it). */
     private void roar() {
         play("roar", 80);
         root(70);
         sound(SkewdanReg.ROAR.get(), 5F);
         KotmFx.shake(server(), position(), 36, 1.0F, 40);
-        after(24, () -> {
-            KotmFx.wave(this, position(), 16, 0.8, 1.8, dmg(10), FxPalette.ORANGE);
-            for (LivingEntity v : KotmFx.around(level(), this, position(), 14)) {
-                KotmFx.fling(v, position(), 0.8, 0.15);
-                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1, false, false));
-            }
-        });
-    }
-
-    /** Enraged: it roars and ringed fire breaks out round it, all the way out. */
-    private void fireNova(LivingEntity t) {
-        play("roar", 90);
-        root(90);
-        sound(SkewdanReg.ROAR.get(), 5F, 0.7F);
-        KotmFx.ring(this, position(), 14, 50, FxPalette.RED);
-        after(50, () -> {
-            KotmFx.blast(this, position(), 13, dmg(30), false, FxPalette.RED);
-            KotmFx.wave(this, position(), 22, 0.9, 2.2, dmg(14), FxPalette.RED);
-            fx("blast", position()).scale(2).send();
-            KotmFx.shake(server(), position(), 40, 1.3F, 20);
-        });
+        after(24, () -> { for (LivingEntity v : KotmFx.around(level(), this, position(), 14)) v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1, false, false)); });
     }
 
     @Override
@@ -307,7 +323,7 @@ public class SkewdanEntity extends KotmBeast {
         if (target != null && tickCount % 8 == 0 && !isActing()) carve(3, 7, 2.5F);
         if (target == null) return;
         airClock -= enraged() ? 2 : 1;
-        boolean out = distanceTo(target) > 30 || target.getY() - getY() > 6;   // out of its reach on foot: it takes to the air
+        boolean out = distanceTo(target) > 24 || target.getY() - getY() > 5;   // out of its reach on foot: it takes to the air
         if ((airClock <= 0 || out && airClock < 200) && onGround() && !isActing() && !isRooted()) takeoff();
     }
 

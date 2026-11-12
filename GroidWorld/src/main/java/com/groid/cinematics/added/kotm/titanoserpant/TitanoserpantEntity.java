@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.titanoserpant;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
@@ -61,106 +62,96 @@ public class TitanoserpantEntity extends KotmBeast {
         moves.put("roar", this::roar);
     }
 
+    /**
+     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the serpent, all body. Its jaws are seven blocks before its middle (its old bite struck at
+     * two and a half and missed whoever stood before its head): a quick bite, a striking lunge from a drawn-back neck, the claws; it coils round
+     * what it catches and crushes it (hit it to break free); its thirty-block tail lashes round its flanks; it spins its whole length. The sonar and
+     * the roar's shockwave are gone.
+     */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        a.add(Attack.melee("bite", 5, 6, 16, 18, t -> { faceNow(t); move("bite", 14, 7, () -> bite(2.6, 1.6, 0, 2.4, 14)); }).then("claw"));
-        a.add(Attack.melee("claw", 6, 5, 30, 40, t -> { faceNow(t); move("claw", 38, 22, () -> bite(2.8, 1.8, 0, 3.0, 24)); }));
-        a.add(Attack.melee("tail_whip", 8, 5, 40, 44, this::tailWhip));
-        a.add(Attack.melee("spin", 8, 4, 100, 42, this::spin).tag(KotmBeast.CROWD));
-        a.add(Attack.ranged("sonar", 4, 44, 5, 220, 140, this::sonar).tag(KotmBeast.ANTI_AIR));
-        a.add(Attack.ranged("roar_shove", 0, 14, 2, 300, 66, t -> roar()).tag(KotmBeast.GUARD));
-        a.add(Attack.ranged("quake_rush", 0, 40, 3, 300, 90, this::rush).rage().tag(KotmBeast.GAP));
+        a.add(blow("bite", 6, 16, biteStrike()).when(t -> Math.abs(bearing(t)) < 50).then("claw"));
+        a.add(blow("claw", 4, 30, clawStrike()).when(t -> Math.abs(bearing(t)) < 60));
+        a.add(blow("strike", 5, 50, lungeBite()).when(t -> Math.abs(bearing(t)) < 35).tag(KotmBeast.GAP));
+        a.add(Attack.melee("coil", 8, 4, 160, 60, this::coil).when(t -> Math.abs(bearing(t)) < 50 && !holdingAny()).tag(KotmBeast.PUNISH));
+        a.add(blow("tail_right", 5, 40, lash(1)).when(t -> bearing(t) > 60).tag(KotmBeast.CROWD));
+        a.add(blow("tail_left", 5, 40, lash(-1)).when(t -> bearing(t) < -60).tag(KotmBeast.CROWD));
+        a.add(blow("spin", 3, 100, spinStrike()).tag(KotmBeast.CROWD | KotmBeast.GUARD));
+        a.add(Attack.ranged("strike_rush", 4, 30, 6, 240, 60, t -> { strike(t, lungeBite()); after(30, () -> { LivingEntity tt = getTarget(); if (tt != null && tt.isAlive()) strike(tt, lungeBite()); }); }).rage().tag(KotmBeast.GAP));
     }
 
-    /** Whoever is within {@code r} of the jaws or claws ({@code fwd} ahead, {@code up} high, {@code side} to its right) is struck. */
-    private boolean bite(double fwd, double up, double side, double r, float damage) {
-        Vec3 at = ahead(fwd, up, side);
-        boolean any = false;
-        for (LivingEntity v : KotmFx.around(level(), this, at, r)) {
-            if (!KotmFx.hit(this, v, dmg(damage), true)) continue;
-            KotmFx.fling(v, position(), 0.5, 0.2);
-            any = true;
-        }
-        sound(SoundEvents.RAVAGER_ATTACK, 2F, 0.8F);
-        return any;
+    @Override
+    protected double engageReach() {
+        return 2.5;
     }
 
-    /** The tail whip (tailwhip, 15 at 25): the tail comes round from behind, so it hits wide on both flanks and behind it. */
-    private void tailWhip(LivingEntity t) {
+    /** bite: a quick snap of the jaws at the end of its neck (live 3 to 5). */
+    private KotmStrike biteStrike() {
+        return KotmStrike.of("bite", 14, 3).band(-30, 30, 0, 8.8, -1, 5).live(3, false).damage(16).knock(0.5, 0.2, false).track(20, 6)
+                .onContact(b -> sound(SoundEvents.RAVAGER_ATTACK, 2F, 0.9F));
+    }
+
+    /** claw: both forelimbs raked down before it (its stroke at 19-21). */
+    private KotmStrike clawStrike() {
+        return KotmStrike.of("claw", 36, 19).band(40, -40, 0, 5.8, -1, 5).live(3, true).damage(24).knock(0.8, 0.3, true).track(10, 0)
+                .onContact(b -> sound(SoundEvents.RAVAGER_ATTACK, 2F, 0.7F));
+    }
+
+    /** k_lungebite: the neck drawn back into an S (0.45 s), then the forebody thrown out and the jaws shut at full stretch (tick 12). */
+    private KotmStrike lungeBite() {
+        return KotmStrike.of("k_lungebite", 26, 12).band(-22, 22, 0, 11, -1, 5).live(2, false).damage(30).pierce().knock(1.0, 0.3, false).track(12, 0).step(0.55, 8, 5)
+                .onContact(b -> sound(SoundEvents.EVOKER_FANGS_ATTACK, 3F, 0.7F));
+    }
+
+    /**
+     * The coil (k_coil): it lunges low (tick 8 it has the quarry) and throws its length round it, then crushes it in slow heaves for two seconds, a
+     * squeeze every half second; forty harm done to it makes it let go. At the end it uncoils and flings the quarry off.
+     */
+    private void coil(LivingEntity t) {
         faceNow(t);
-        play("tailwhip", 46);
-        root(40);
-        after(25, () -> {
-            Vec3 tail = ahead(-4.5, 1.2, 0);
-            for (LivingEntity v : KotmFx.around(level(), this, tail, 5.5)) {
-                if (!KotmFx.hit(this, v, dmg(26), true)) continue;
-                KotmFx.fling(v, position(), 1.5, 0.4);
-            }
-            fx("hit", tail.add(0, 1, 0)).send();
-            sound(SoundEvents.RAVAGER_STEP, 3F, 0.6F);
+        play("k_coil", 60);
+        root(56);
+        sound(SoundEvents.RAVAGER_ROAR, 2F, 1.4F);
+        after(8, () -> {
+            if (!t.isAlive() || distanceTo(t) - getBbWidth() * 0.5 > 7.5 || Math.abs(bearing(t)) > 60) return;
+            KotmFx.hit(this, t, dmg(10), true);
+            Vec3 at = ahead(5.5, 0.4, 1.2);
+            grip(t, 44, k -> at.add(0, Math.sin(k * 0.35) * 0.15, 0), 40, held -> { if (t.isAlive()) KotmFx.fling(t, position(), held ? 2.0 : 1.0, 0.6); });
+            for (int i = 0; i < 4; i++) after(10 + i * 10, () -> {
+                if (!holding(t)) return;
+                KotmFx.hit(this, t, dmg(9), true);
+                t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 3, false, false));
+                sound(SoundEvents.RAVAGER_STEP, 2F, 0.5F);
+            });
         });
     }
 
-    /** The spin (spin, 20 at 28): the whole body comes round and everything near it goes flying. */
-    private void spin(LivingEntity t) {
-        faceNow(t);
-        KotmFx.ring(this, position(), 7, 28, FxPalette.BLUE);
-        play("spin", 44);
-        root(40);
-        after(28, () -> {
-            for (LivingEntity v : KotmFx.around(level(), this, position(), 7)) {
-                if (!KotmFx.hit(this, v, dmg(34), true)) continue;
-                KotmFx.fling(v, position(), 1.8, 0.5);
-            }
-            KotmFx.wave(this, position(), 10, 0.8, 1.4, dmg(8), FxPalette.BLUE);
-            fx("blast", position()).send();
-            sound(SoundEvents.GENERIC_EXPLODE, 2F, 0.8F);
-        });
+    /** k_tlash_r / k_tlash_l: its tail, thirty blocks of it, cracked round one flank to behind (live 9 to 13). */
+    private KotmStrike lash(int side) {
+        return KotmStrike.of(side > 0 ? "k_tlash_r" : "k_tlash_l", 26, 9).band(side * 60F, side * 180F, 3, 26, -1, 5).live(5, true).damage(26).pierce()
+                .knock(2.0, 0.6, true).track(0, 0).onContact(b -> { sound(SoundEvents.PLAYER_ATTACK_SWEEP, 4F, 0.5F); KotmFx.shake(server(), position(), 30, 0.8F, 8); });
     }
 
-    /** The sonar blast (range, 6.5 seconds): three pulses out of its jaws, each a ring that spreads over the ground and shoves, deafens and slows. */
-    private void sonar(LivingEntity t) {
-        faceNow(t);
-        play("range", 130);
-        root(130);
-        sound(TitanoserpantReg.ROAR.get(), 4F, 0.8F);
-        for (int k : new int[] {48, 78, 108}) after(k, () -> {
-            faceNow(t);
-            sound(TitanoserpantReg.SONAR.get(), 4F, 1F);
-            KotmFx.wave(this, position(), 30, 1.1, 2.0, dmg(16), FxPalette.BLUE);
-            fxOn("sonar", 0, 2, 0).send();
-            KotmFx.shake(server(), position(), 30, 0.8F, 10);
-            for (LivingEntity v : KotmFx.around(level(), this, position(), 24)) {
-                KotmFx.fling(v, position(), 0.7, 0.15);
-                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1, false, false));
-            }
-        });
+    /** spin: its whole length comes round at once (its pose spins hardest at 10-12): everything round it out to its tail goes flying. */
+    private KotmStrike spinStrike() {
+        return KotmStrike.of("spin", 34, 9).band(-180, 180, 0, 18, -1, 5).live(4, false).damage(30).pierce().knock(1.8, 0.5, true).track(0, 0)
+                .impact("blast", 0.8F).onContact(b -> sound(SoundEvents.GENERIC_EXPLODE, 2F, 0.8F));
     }
 
+    /** Behind it: the tail on that side. Under or beside it: the spin. */
+    @Override
+    protected void answerHug(LivingEntity t, boolean behind) {
+        if (behind) strike(t, lash(bearing(t) > 0 ? 1 : -1));
+        else strike(t, spinStrike());
+    }
+
+    /** The roar: the ground shakes and those near are slowed (a roar is not a blow: no harm in it). */
     private void roar() {
         play("roar", 66);
         root(60);
         sound(TitanoserpantReg.ROAR.get(), 5F);
         KotmFx.shake(server(), position(), 36, 1.0F, 30);
-        after(14, () -> {
-            for (LivingEntity v : KotmFx.around(level(), this, position(), 16)) {
-                KotmFx.fling(v, position(), 0.9, 0.2);
-                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1, false, false));
-            }
-            KotmFx.wave(this, position(), 18, 0.8, 1.6, dmg(8), FxPalette.BLUE);
-            fx("enrage", position()).send();
-        });
-    }
-
-    /** Enraged: it roars, then comes at the target twice in a row, crawling. */
-    private void rush(LivingEntity t) {
-        fxOn("rush", 0, 0, 0).send();
-        roar();
-        for (int k : new int[] {64, 96}) after(k, () -> {
-            LivingEntity v = getTarget() != null ? getTarget() : t;
-            lungeAt(v, 10, 1.4, 4.5, 30);
-        });
-        root(60);
+        after(14, () -> { for (LivingEntity v : KotmFx.around(level(), this, position(), 16)) v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1, false, false)); });
     }
 
     @Override

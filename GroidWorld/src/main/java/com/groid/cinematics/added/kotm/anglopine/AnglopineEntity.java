@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.anglopine;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
@@ -81,8 +82,8 @@ public class AnglopineEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        a.add(Attack.melee("burst", 7, 4, 40, 30, t -> { faceNow(t); burst(); }));
-        a.add(Attack.melee("flurry", 7, 3, 60, 71, t -> { faceNow(t); flurry(); }));
+        a.add(blow("burst", 4, 40, burstStrike()));           // GROID 0.206: its quills thrown out all round it, a band of its own (it struck all within reach with no pose of its own)
+        a.add(Attack.melee("flurry", 7, 3, 60, 71, this::stabs).when(t -> Math.abs(bearing(t)) < 50));
         a.add(Attack.melee("bristle", 9, 3, 200, 64, t -> bristle()).tag(KotmBeast.GUARD|KotmBeast.CROWD));
         a.add(Attack.ranged("roll", 8, 50, 6, 180, 30, t -> startRoll()).tag(KotmBeast.GAP));
         a.add(Attack.ranged("quill_call", 0, 60, 9, 80, 50, t -> quillCall()).when(t -> standing() >= 3).tag(KotmBeast.ANTI_AIR));
@@ -508,5 +509,31 @@ public class AnglopineEntity extends KotmBeast {
     @Override
     protected void playStepSound(BlockPos pos, BlockState block) {
         playSound(AnglopineReg.WALK.get(), 10.0F, 1.0F);
+    }
+
+    // ---- GROID 0.206: its blows from the body (docs/KOTM_OVERHAUL.md "Round five") --------------------------------------------------------------
+
+    /** attack2: its quills thrown out round it at 26, the original's tick. */
+    private KotmStrike burstStrike() {
+        return KotmStrike.of("attack2", 30, 26).band(-180, 180, 0, 7, -1, 6).live(2, false).damage(25).knock(1.4, 0.5, false).track(0, 0)
+                .onContact(b -> level().playSound(null, getX(), getY(), getZ(), SoundEvents.THORNS_HIT, net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 0.6F));
+    }
+
+    /** attack3: fifteen stabs before it from 26, two ticks apart, each its own blow (a shield stops each). */
+    private void stabs(LivingEntity t) {
+        play("attack3", 39);
+        root(60);
+        busy = true;
+        for (int i = 0; i < 15; i++)
+            strike(t, KotmStrike.of(null, 1, 26 + i * 2).band(-35, 35, 0, 7.5, -1, 6).live(1, false).damage(5).pierce().knock(0.15, 0.05, false).track(4, 0)
+                    .onContact(b -> level().playSound(null, getX(), getY(), getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, net.minecraft.sounds.SoundSource.HOSTILE, 0.8F, 0.7F + random.nextFloat() * 0.3F)));
+        after(58, () -> busy = false);
+    }
+
+    /** In under it or at it: its quills thrown out all round at once (its burst, quick). */
+    @Override
+    protected void answerHug(LivingEntity t, boolean behind) {
+        strike(t, KotmStrike.of("k_stomp", 26, 13).band(-180, 180, 0, 6.5, -1, 6).live(2, false).damage(24).knock(1.8, 0.6, false).track(0, 0)
+                .onContact(b -> level().playSound(null, getX(), getY(), getZ(), SoundEvents.THORNS_HIT, net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 0.5F)));
     }
 }

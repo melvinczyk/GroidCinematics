@@ -71,6 +71,19 @@ public class KotmPillarEntity extends KotmFxEntity {
     @Override
     protected void serverTick() {
         int t = tickCount - delay();
+        // GROID 0.206: while it stands it is solid: whoever is in it is shoved out (a line of them is a wall to go round, not a picture)
+        if (t > RISE && t < RISE + HOLD && t % 2 == 0) {
+            Vec3 c = position();
+            double r = radius() + 0.4;
+            for (LivingEntity v : level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c.x - r - 1, c.y - 0.5, c.z - r - 1, c.x + r + 1, c.y + height(), c.z + r + 1),
+                    e -> !KotmFx.spared(e))) {
+                double dx = v.getX() - c.x, dz = v.getZ() - c.z, d = Math.sqrt(dx * dx + dz * dz), reach = r + v.getBbWidth() * 0.5;
+                if (d >= reach) continue;
+                if (d < 1e-3) { dx = 1; d = 1; }
+                v.setDeltaMovement(dx / d * 0.35, Math.max(v.getDeltaMovement().y, 0), dz / d * 0.35);
+                v.hurtMarked = true;
+            }
+        }
         if (t == 0) {
             ServerLevel s = (ServerLevel) level();
             Vec3 c = position();

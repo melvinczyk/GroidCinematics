@@ -54,6 +54,7 @@ public class KotmWaveEntity extends KotmFxEntity {
         float r = radius(0), front = b() + 1.2F;
         if (r >= maxRadius()) return;
         Vec3 c = position();
+        if (damage <= 0) return;      // GROID 0.206: a shock shown with a blow (a stomp, a landing): the blow did the harm, the ring is only seen
         for (LivingEntity v : level().getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r + 2, height() + 1, r + 2), KotmFx.foe(owner))) {
             if (struck.contains(v.getId())) continue;
             double d = Math.sqrt(v.distanceToSqr(c.x, v.getY(), c.z));

@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.lucimus;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
@@ -44,7 +45,7 @@ public class LucimusEntity extends KotmBeast {
     @Override
     public int vfxTint2() { return 0x6A7BFF; }
 
-    private int frozen;
+
 
     public LucimusEntity(EntityType<? extends LucimusEntity> type, Level level) {
         super(type, level);
@@ -77,45 +78,132 @@ public class LucimusEntity extends KotmBeast {
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
         moves.put("orrery", () -> { LivingEntity t = getTarget(); if (t != null) orrery(t); });
-        moves.put("bite", this::bite);
-        moves.put("shove", this::shove);
-        moves.put("burst", this::burst);
-        moves.put("stars", this::stars);
     }
 
     /**
-     * GROID: the constellation (docs/KOTM_OVERHAUL.md): high and far, and the stars fall for it. Five stars come down round the target and stay
-     * as nodes; lines of light join them into a fence, then the figure closes on its middle. Break a node (three strokes beside it) and the figure
-     * breaks and the Lucimus drops out of the sky: the opening. Its front tentacles seize, lift and feed. It fires into one gate and the beam
-     * leaves another, beside the target. Enraged, the eclipse: the dark comes down, and only the ground a star lights does not burn.
+     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the constellation, hunting. It no longer hangs high and far: it holds a short, low circle round
+     * its quarry and comes in. A diving bite, all of it behind its jaws, that leaves it on the ground a moment (the opening); its front tentacles
+     * seize, lift and slam the quarry into the ground; lashed all round it, they clear anyone under it. Stars fall for it: each a modelled star
+     * that comes down on a warned spot, strikes what it meets and craters where it lands. The worlds of its orrery roll on the ground. The gate
+     * beams, the burning fence of the constellation and the eclipse's burn are gone.
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        a.add(Attack.melee("bite", 9, 3, 60, 54, t -> { faceNow(t); bite(); }));
-        a.add(Attack.melee("shove", 9, 2, 120, 96, t -> shove()).tag(KotmBeast.GUARD));
-        a.add(Attack.melee("burst", 9, 2, 80, 54, t -> burst()));
-        a.add(Attack.melee("tentacles", 10, 6, 150, 68, this::tentacles).tag(KotmBeast.PUNISH));
-        a.add(Attack.ranged("constellation", 6, 70, 7, 320, 60, this::constellation).when(t -> nodes.isEmpty()).tag(KotmBeast.GAP));
-        a.add(Attack.ranged("gate", 10, 70, 6, 180, 64, this::gate).tag(KotmBeast.ANTI_AIR));
-        a.add(Attack.ranged("stars", 6, 60, 3, 240, 60, t -> stars()).tag(KotmBeast.CROWD));
-        a.add(Attack.ranged("orrery", 0, 60, 5, 420, 60, this::orrery).tag(KotmBeast.CROWD));
-        a.add(Attack.ranged("eclipse", 0, 70, 8, 500, 60, this::eclipse).when(t -> nodes.isEmpty()).rage());
+        a.add(blow("bite", 6, 30, biteStrike()).when(t -> Math.abs(bearing(t)) < 50));
+        a.add(blow("tentacle_lash", 4, 70, lash()).tag(KotmBeast.CROWD | KotmBeast.GUARD));
+        a.add(Attack.melee("tentacles", 9, 5, 140, 50, this::tentacles).when(t -> Math.abs(bearing(t)) < 60).tag(KotmBeast.PUNISH));
+        a.add(Attack.ranged("dive_bite", 5, 34, 7, 100, 40, this::diveBite).tag(KotmBeast.GAP | KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("starfall", 6, 60, 4, 200, 50, t -> starfall(t, 7, 6)).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("orrery", 0, 60, 3, 420, 60, this::orrery).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("meteor_storm", 0, 70, 8, 400, 80, t -> { for (LivingEntity v : KotmFx.around(level(), this, t.position(), 50)) v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 140, 0, false, false)); starfall(t, 14, 9); }).rage());
     }
 
-    private final List<com.groid.cinematics.added.kotm.fx.KotmPropEntity> nodes = new java.util.ArrayList<>();
-    private final List<net.minecraft.world.entity.Entity> fence = new java.util.ArrayList<>();
-    private int fallen, feeding;
-    private float feedHarm;
-    private double drift;
+    @Override
+    protected double engageReach() {
+        return 2.5;
+    }
+
+    /** attack: its jaws snapped down and forward from where it hangs (contact 3-5: it is quick). */
+    private KotmStrike biteStrike() {
+        return KotmStrike.of("attack", 20, 3).band(-35, 35, 0, 9.5, -8, 10).live(3, false).damage(30).knock(1.0, 0.4, false).track(18, 6)
+                .onContact(b -> sound(SoundEvents.EVOKER_FANGS_ATTACK, 4F, 0.6F));
+    }
+
+    /** attack3: its tentacles lashed out all round it (live 58 to 62, its pose's sweep), ten blocks round and down to the ground below it. */
+    private KotmStrike lash() {
+        return KotmStrike.of("attack3", 70, 58).band(-180, 180, 0, 10, -9, 8).live(5, false).damage(20).knock(2.2, 0.6, false).track(4, 0)
+                .onContact(b -> sound(SoundEvents.SQUID_SQUIRT, 4F, 0.4F));
+    }
+
+    /** Under it or at it from behind: the tentacles lash all round at once (a short lash: its bite pose, the tentacles thrown wide). */
+    @Override
+    protected void answerHug(LivingEntity t, boolean behind) {
+        strike(t, KotmStrike.of("attack", 20, 4).band(-180, 180, 0, 9, -10, 8).live(2, false).damage(20).knock(2.2, 0.7, false).track(0, 0)
+                .onContact(b -> sound(SoundEvents.SQUID_SQUIRT, 4F, 0.5F)));
+    }
+
+    private int dive, grounded;
+    private Vec3 diveTo = Vec3.ZERO;
+
+    /**
+     * The diving bite (k_divebite): it rears up and back (0.5 s), then throws itself down at where the quarry is going, jaws first, and bites as it
+     * arrives (the jaws shut at 0.8, tick 16); it hits the ground with the bite and lies there a second and a half before it can rise.
+     */
+    private void diveBite(LivingEntity t) {
+        faceNow(t);
+        diveTo = lead(t, 16);
+        KotmFx.ring(this, diveTo, 5, 16, palette());
+        play("k_divebite", 40);
+        sound(LucimusReg.ROAR.get(), 2F, 1.2F);
+        dive = 16;
+    }
+
+    private void diveTick(LivingEntity t) {
+        dive--;
+        fallDistance = 0;
+        if (dive > 6) {                               // the rear
+            setDeltaMovement(0, 0.15, 0);
+            if (t != null) { diveTo = diveTo.lerp(lead(t, dive), 0.3); faceNow(diveTo.x, diveTo.z); }
+        } else {                                      // the dive: arrives on 0
+            Vec3 d = diveTo.add(0, 1, 0).subtract(position());
+            setDeltaMovement(d.scale(1.0 / Math.max(1, dive + 1)));
+        }
+        hasImpulse = true;
+        if (dive <= 0) {
+            setDeltaMovement(Vec3.ZERO);
+            strike(t, KotmStrike.of(null, 1, 0).band(-60, 60, 0, 8, -3, 8).live(2, false).damage(38).pierce().knock(1.6, 0.6, false).track(0, 0).impact("blast", 1.2F));
+            KotmFx.crater(server(), position(), 2.5, 10);
+            sound(SoundEvents.GENERIC_EXPLODE, 3F, 0.7F);
+            grounded = 30;
+            setNoGravity(false);
+            root(30);
+        }
+    }
+
+    /**
+     * Stars fall for it: {@code n} of them over about two seconds, each on a spot near where the quarry will be ({@code spread} round it), warned by
+     * a ring a second before. A star is a modelled thing with a real fall: it strikes whatever it meets on the way down and craters where it lands,
+     * striking all within three.
+     */
+    private void starfall(LivingEntity t, int n, double spread) {
+        play("i_roar", 50);
+        root(40);
+        sound(LucimusReg.ROAR.get(), 1.0F, 0.5F);
+        for (int i = 0; i < n; i++) {
+            after(10 + i * 4, () -> {
+                LivingEntity tt = getTarget() != null ? getTarget() : t;
+                if (!tt.isAlive()) return;
+                Vec3 c = lead(tt, 24).add((random.nextDouble() - 0.5) * spread * 2, 0, (random.nextDouble() - 0.5) * spread * 2);
+                double gy = KotmFx.groundY(level(), c.x, tt.getY() + 2, c.z);
+                Vec3 ground = new Vec3(c.x, gy, c.z);
+                KotmFx.ring(this, ground, 3.2, 24, palette());
+                java.util.Set<Integer> struck = new java.util.HashSet<>();
+                KotmFx.prop(this, "star_node", ground.add(0, 36, 0), 2.2F, 80).anim("fall").fixedFacing(random.nextFloat() * 360, 0).motion(new Vec3(0, -1.5, 0))
+                        .hit(1.4, (p, v) -> { if (struck.add(v.getId()) && KotmFx.hit(this, v, dmg(22), false)) KotmFx.fling(v, p.position(), 0.6, -0.4); })
+                        .land(p -> {
+                            for (LivingEntity v : KotmFx.around(level(), this, p.position(), 3.2))
+                                if (struck.add(v.getId()) && KotmFx.hit(this, v, dmg(26), false)) KotmFx.fling(v, p.position(), 1.1, 0.6);
+                            KotmFx.crater(server(), p.position(), 1.8, 6);
+                            fx("hit", p.position().add(0, 0.5, 0)).send();
+                            level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.5F);
+                            level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.GENERIC_EXPLODE, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 1.2F);
+                            p.anim("shine");
+                            after(30, p::discard);
+                        });
+            });
+        }
+    }
+
+
 
     @Override
     protected boolean brainFree() {
-        return fallen <= 0 && feeding <= 0;
+        return grounded <= 0 && dive <= 0 && !holdingAny();
     }
 
     @Override
     protected boolean ownMovement() {
-        return true;
+        return true;          // it flies its own circle; its moves move it
     }
 
     /**
@@ -157,8 +245,9 @@ public class LucimusEntity extends KotmBeast {
                     }
                 }).end(p -> {
                     p.discard();
-                    if (r0 != 5) return;                // one burst, from the inner world's end
-                    KotmFx.blast(this, c.add(0, 1, 0), 7, dmg(40), false, palette());
+                    if (r0 != 5) return;                // where the three worlds meet: all within seven struck, the ground broken
+                    for (LivingEntity v : KotmFx.around(level(), this, c.add(0, 1, 0), 7)) if (KotmFx.hit(this, v, dmg(40), false)) KotmFx.fling(v, c, 1.8, 0.8);
+                    KotmFx.crater(server(), c, 3.5, 14);
                     KotmFx.shake(server(), c, 40, 1.4F, 14);
                     fx("blast", c.add(0, 2, 0)).scale(1.5).send();
                     level().playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE, net.minecraft.sounds.SoundSource.HOSTILE, 5F, 0.5F);
@@ -167,187 +256,41 @@ public class LucimusEntity extends KotmBeast {
         }
     }
 
-    /** A star brought down onto {@code at}: it falls for a second and a half and hangs there as a node. Three strokes beside a node break it, and with it whatever figure it is part of. */
-    private com.groid.cinematics.added.kotm.fx.KotmPropEntity node(Vec3 at, int life) {
-        double gy = KotmFx.groundY(level(), at.x, at.y + 1, at.z);
-        int[] hp = {3};
-        KotmFx.ring(this, new Vec3(at.x, gy, at.z), 2, 30, palette());
-        var n = KotmFx.prop(this, "star_node", new Vec3(at.x, gy + 34, at.z), 2.6F, life).anim("fall").fixedFacing(0, 0);
-        n.tick(p -> {
-            if (p.tickCount <= 30) {
-                p.setPos(at.x, gy + 1.8 + 32.2 * (1 - p.tickCount / 30.0) * (1 - p.tickCount / 30.0), at.z);
-                if (p.tickCount == 30) {
-                    p.anim("shine");
-                    for (LivingEntity v : KotmFx.around(level(), this, p.position(), 3)) if (KotmFx.hit(this, v, dmg(18), false)) KotmFx.fling(v, p.position(), 0.8, 0.4);
-                    level().playSound(null, at.x, gy, at.z, SoundEvents.AMETHYST_BLOCK_CHIME, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.5F);
-                    fx("hit", new Vec3(at.x, gy + 1.8, at.z)).send();
-                }
-                return;
-            }
-            for (LivingEntity v : KotmFx.around(level(), this, p.position(), 3)) {
-                if (!(v.swinging && v.swingTime == 1)) continue;
-                level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_HIT, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 1.4F);
-                if (--hp[0] <= 0) { shatter(p); return; }
-            }
-        });
-        nodes.add(n);
-        return n;
-    }
-
-    /** A node broken: the figure goes out, and the Lucimus falls to the ground and lies there four seconds, every blow counting half again. */
-    private void shatter(com.groid.cinematics.added.kotm.fx.KotmPropEntity n) {
-        fx("blast", n.position()).scale(0.6).send();
-        level().playSound(null, n.getX(), n.getY(), n.getZ(), SoundEvents.GLASS_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.6F);
-        clearFigure();
-        if (!isAlive()) return;
-        fallen = 80;
-        play("sleep", 80);
-        setNoGravity(false);
-        sound(LucimusReg.ROAR.get(), 2F, 1.6F);
-    }
-
-    private void clearFigure() {
-        for (var n : nodes) n.discard();
-        nodes.clear();
-        for (var f : fence) f.discard();
-        fence.clear();
-    }
-
-    private void line(Vec3 a, Vec3 b, int ticks, float dps) {
-        Vec3 d = b.subtract(a);
-        float yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90F, pitch = (float) -(Mth.atan2(d.y, d.horizontalDistance()) * Mth.RAD_TO_DEG);
-        fence.add(KotmFx.beam(this, 0, 0, 6, ticks, 0.5F, (float) d.length(), dmg(dps), 0, palette()).fixed(a, yaw, pitch));
-    }
-
     /**
-     * The constellation (its star roar): five stars fall in a ring nine blocks round the target. Two seconds on, light joins each to the next: a
-     * fence that burns to cross. Five seconds after that the figure is drawn inside it, star to star, and its middle goes off.
-     */
-    private void constellation(LivingEntity t) {
-        play("i_roar", 60);
-        sound(LucimusReg.ROAR.get(), 1.0F, 0.5F);
-        Vec3 c = t.position();
-        double a0 = random.nextDouble() * Math.PI * 2;
-        Vec3[] at = new Vec3[5];
-        for (int i = 0; i < 5; i++) {
-            double an = a0 + Math.PI * 2 * i / 5;
-            at[i] = c.add(Math.cos(an) * 9, 0, Math.sin(an) * 9);
-            int k = i;
-            after(10 + i * 4, () -> node(at[k], 260));
-        }
-        after(66, () -> {
-            if (nodes.size() < 5) return;
-            for (int i = 0; i < 5; i++) line(nodes.get(i).position(), nodes.get((i + 1) % 5).position(), 190, 20);
-            level().playSound(null, c.x, c.y, c.z, SoundEvents.BEACON_ACTIVATE, net.minecraft.sounds.SoundSource.HOSTILE, 5F, 1.4F);
-        });
-        after(170, () -> {
-            if (nodes.size() < 5) return;
-            for (int i = 0; i < 5; i++) line(nodes.get(i).position(), nodes.get((i + 2) % 5).position(), 60, 30);
-            KotmFx.ring(this, c, 6, 40, palette());
-        });
-        after(210, () -> {
-            if (nodes.size() < 5) return;
-            KotmFx.blast(this, c, 6.5, dmg(44), false, palette());
-            KotmFx.shake(server(), c, 40, 1.5F, 16);
-        });
-        after(256, this::clearFigure);
-    }
-
-    /**
-     * The tentacles (k_seize: they close at 8): whoever is before it within nine blocks is seized, lifted before its jaws and fed on for two and a
-     * half seconds: what it takes, it heals threefold. Thirty harm done to it while it feeds makes it let go.
+     * The tentacles (k_seize: they close at 9): whoever is before it within nine blocks is seized, lifted high before its jaws (a second), and
+     * slammed down into the ground before it. Thirty harm done to it while it holds makes it let go.
      */
     private void tentacles(LivingEntity t) {
         faceNow(t);
         play("k_seize", 68);
-        root(64);
-        after(8, () -> {
+        root(50);
+        after(9, () -> {
             if (!t.isAlive() || distanceTo(t) - getBbWidth() * 0.5 > 9.5 || Math.abs(bearing(t)) > 70) return;
-            feeding = 50;
-            feedHarm = 0;
             sound(SoundEvents.SQUID_SQUIRT, 4F, 0.5F);
-            for (int i = 0; i < 50; i++) {
-                int k = i;
-                after(i, () -> {
-                    if (feeding <= 0 || !t.isAlive()) return;
-                    Vec3 at = ahead(getBbWidth() * 0.5 + 3, 5 + Math.sin(k * 0.3) * 0.3, 0);
-                    if (t instanceof net.minecraft.server.level.ServerPlayer sp) sp.connection.teleport(at.x, at.y, at.z, sp.getYRot(), sp.getXRot());
-                    else t.setPos(at);
-                    t.setDeltaMovement(Vec3.ZERO);
-                    t.fallDistance = 0;
-                    if (k % 10 == 5 && KotmFx.hit(this, t, dmg(5), true)) {
-                        heal(dmg(5) * 3);
-                    }
-                    if (--feeding == 0) fling(t, 0, 0.3, 0);
-                });
-            }
+            KotmFx.hit(this, t, dmg(10), true);
+            Vec3 from = t.position();
+            grip(t, 22, k -> {
+                Vec3 hold = ahead(getBbWidth() * 0.5 + 3, 6, 0);
+                double u = Math.min(1, k / 12.0);
+                return from.lerp(hold, u * u * (3 - 2 * u));
+            }, 30, held -> {
+                if (!held || !t.isAlive()) return;
+                Vec3 down = ahead(getBbWidth() * 0.5 + 4, 0, 0);
+                double gy = KotmFx.groundY(level(), down.x, getY() + 2, down.z);
+                if (t instanceof net.minecraft.server.level.ServerPlayer sp) sp.connection.teleport(down.x, gy + 0.1, down.z, sp.getYRot(), sp.getXRot());
+                else t.setPos(down.x, gy + 0.1, down.z);
+                KotmFx.hit(this, t, dmg(34), true);
+                t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 3));
+                KotmFx.crater(server(), new Vec3(down.x, gy, down.z), 2.2, 8);
+                KotmFx.shake(server(), position(), 30, 1.2F, 10);
+                sound(SoundEvents.GENERIC_EXPLODE, 3F, 0.6F);
+            });
         });
-    }
-
-    /**
-     * The gate (k_gate): a gate opens before its jaws and another ten blocks from the target, to one side and above. It fires into the first;
-     * the beam comes out of the second at the target, three times, each aimed afresh.
-     */
-    private void gate(LivingEntity t) {
-        faceNow(t);
-        play("k_gate", 64);
-        root(60);
-        Vec3 in = ahead(getBbWidth() * 0.5 + 5, 7, 0);
-        double an = random.nextDouble() * Math.PI * 2;
-        Vec3 out = t.position().add(Math.cos(an) * 10, 5, Math.sin(an) * 10);
-        KotmFx.portal(this, in, 5, 62, false);
-        KotmFx.portal(this, out, 5, 62, true);
-        fx("gate", in).send();
-        sound(SoundEvents.END_PORTAL_SPAWN, 2F, 1.4F);
-        Vec3 mouth = ahead(getBbWidth() * 0.5 + 1, 7, 0);
-        for (int i = 0; i < 3; i++) after(14 + i * 15, () -> {
-            LivingEntity tt = getTarget();
-            if (tt == null) return;
-            Vec3 d = in.subtract(mouth);
-            KotmFx.beam(this, 0, 0, 2, 12, 1.2F, (float) d.length(), 0, 0, palette()).fixed(mouth, (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90F, 0);
-            Vec3 aim = tt.getBoundingBox().getCenter().subtract(out);
-            KotmFx.beam(this, 0, 0, 4, 12, 1.2F, (float) aim.length() + 6, dmg(60), 0, palette())
-                    .fixed(out, (float) (Mth.atan2(aim.z, aim.x) * Mth.RAD_TO_DEG) - 90F, (float) -(Mth.atan2(aim.y, aim.horizontalDistance()) * Mth.RAD_TO_DEG));
-            level().playSound(null, out.x, out.y, out.z, SoundEvents.ENDER_DRAGON_SHOOT, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.6F);
-        });
-    }
-
-    /**
-     * The eclipse (its roar): the dark comes down for ten seconds and four stars fall round the target. From three seconds in, everyone not
-     * standing within four and a half blocks of a star burns, once a second.
-     */
-    private void eclipse(LivingEntity t) {
-        fx("eclipse", position()).send();
-        play("roar", 60);
-        sound(LucimusReg.ROAR.get(), 2F, 0.4F);
-        for (LivingEntity v : KotmFx.around(level(), this, t.position(), 60)) v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 220, 0, false, false));
-        double a0 = random.nextDouble() * Math.PI * 2;
-        for (int i = 0; i < 4; i++) {
-            double an = a0 + Math.PI / 2 * i, rr = 6 + random.nextDouble() * 6;
-            Vec3 at = t.position().add(Math.cos(an) * rr, 0, Math.sin(an) * rr);
-            after(6 + i * 5, () -> { var n = node(at, 210); KotmFx.ring(this, new Vec3(at.x, KotmFx.groundY(level(), at.x, at.y + 1, at.z), at.z), 4.5, 204, FxPalette.GOLD); });
-        }
-        for (int k = 60; k <= 200; k += 20) after(k, () -> {
-            for (LivingEntity v : KotmFx.around(level(), this, t.position(), 60)) {
-                boolean lit = nodes.stream().anyMatch(n -> n.position().subtract(v.position()).horizontalDistanceSqr() < 4.5 * 4.5);
-                if (lit) continue;
-                KotmFx.hit(this, v, dmg(8), true);
-                v.setSecondsOnFire(2);
-                server().sendParticles(ParticleTypes.SOUL_FIRE_FLAME, v.getX(), v.getY() + 1, v.getZ(), 10, 0.3, 0.5, 0.3, 0.02);
-            }
-        });
-        after(214, this::clearFigure);
     }
 
     @Override
     public boolean hurt(DamageSource s, float amount) {
-        boolean r = super.hurt(s, fallen > 0 ? amount * 1.5F : amount);
-        if (r && feeding > 0 && !level().isClientSide && (feedHarm += amount) >= 30) {
-            feeding = 0;
-            play("no", 30);
-            sound(SoundEvents.ENDER_DRAGON_HURT, 3F, 0.7F);
-        }
-        return r;
+        return super.hurt(s, grounded > 0 ? amount * 1.5F : amount);
     }
 
     @Override
@@ -394,15 +337,14 @@ public class LucimusEntity extends KotmBeast {
             addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 2, false, false));
         }
         if (tickCount % 10 == 0 && !isInWaterOrBubble()) carve(4, 7, 3.0F);
-        nodes.removeIf(net.minecraft.world.entity.Entity::isRemoved);
-        if (fallen > 0) {
-            if (--fallen == 0) setNoGravity(true);
-            root(1);
+        LivingEntity tt = target != null && target.isAlive() ? target : null;
+        setAggressive(tt != null);          // it steers itself (no chase goal to set it): its hunting flight reads it
+        if (dive > 0) {
+            diveTick(tt);
             return;
         }
-        if (frozen > 0) {
-            frozen--;
-            root(1);
+        if (grounded > 0) {           // down after its dive: the opening
+            if (--grounded == 0) setNoGravity(true);
             return;
         }
         LivingEntity t = target != null && target.isAlive() ? target : null;
@@ -411,82 +353,16 @@ public class LucimusEntity extends KotmBeast {
             setDeltaMovement(v.x * 0.8, isAggressive() ? 0 : -0.3D, v.z * 0.8);
             return;
         }
-        if (isRooted() || feeding > 0) return;
-        // its stance: high and far, drifting slowly round the target; it comes down to nine blocks only for its jaws and tentacles
-        boolean close = (tickCount / 200) % 3 == 2;
-        double want = close ? 8 : 18, up = close ? 2 : 9;
+        if (isRooted() || holdingAny()) return;
+        // GROID 0.206: its stance: low and close, a slow circle round the quarry at its jaws' reach (it used to hang at eighteen blocks and nine up)
+        double want = getBbWidth() * 0.5 + 5, up = 3;
         double d = Math.sqrt(distanceToSqr(t.getX(), getY(), t.getZ()));
         Vec3 away = new Vec3(getX() - t.getX(), 0, getZ() - t.getZ()).normalize(), side = new Vec3(-away.z, 0, away.x);
-        Vec3 v = side.scale(0.08).add(away.scale(d < want - 2 ? 0.25 : d > want + 2 ? -0.35 : 0)).add(0, Mth.clamp((t.getY() + up - getY()) * 0.12, -0.3, 0.3), 0);
+        double in = d > want + 12 ? -0.75 : d > want + 2 ? -0.45 : d < want - 2 ? 0.25 : 0;      // far off it comes on hard
+        Vec3 v = side.scale(d < want + 4 ? 0.1 : 0).add(away.scale(in)).add(0, Mth.clamp((t.getY() + up - getY()) * 0.12, -0.35, 0.35), 0);
         getNavigation().stop();
         setDeltaMovement(v);
         faceSlow(t, 8);
-    }
-
-    private AABB around() {
-        return new AABB(getX() - 10.0D, getY() - 5.0D, getZ() - 10.0D, getX() + 10.0D, getY() + 5.0D, getZ() + 10.0D);
-    }
-
-    private java.util.List<LivingEntity> inBox() {
-        return level().getEntitiesOfClass(LivingEntity.class, around(), e -> e != this && !(e instanceof KotmBeast) && !(e instanceof LucimusPart) && !e.isSpectator() && e.isAlive());
-    }
-
-    /** attack2: 30 to the nearest within 12, 24 ticks in. */
-    private void bite() {
-        play("attack2", 45);
-        frozen = 54;
-        after(24, () -> {
-            LivingEntity best = null;
-            double bestD = Double.MAX_VALUE;
-            for (LivingEntity l : foes(12.0D)) {
-                if (l instanceof LucimusPart) continue;
-                double d = l.distanceToSqr(this);
-                if (d < bestD) {
-                    bestD = d;
-                    best = l;
-                }
-            }
-            if (best == null) return;
-            best.hurt(hit(), 30.0F);
-        });
-    }
-
-    /** attack3: throws all around it, 10 each, then springs back and heals 12. */
-    private void shove() {
-        play("attack3", 80);
-        frozen = 96;
-        for (LivingEntity t : inBox()) {
-            double dx = t.getX() - getX(), dz = t.getZ() - getZ(), dist = Math.sqrt(dx * dx + dz * dz);
-            if (dist == 0.0D) continue;
-            t.hurt(hit(), 10.0F);
-            fling(t, dx / dist * 2.5D, 0.6D, dz / dist * 2.5D);
-        }
-        setDeltaMovement(-getLookAngle().x * 1.2D, 0.4D, -getLookAngle().z * 1.2D);
-        hurtMarked = true;
-        setHealth(Math.min(getMaxHealth(), getHealth() + 12.0F));
-    }
-
-    /** attack2: 20 to all around it. */
-    private void burst() {
-        play("attack2", 45);
-        frozen = 54;
-        for (LivingEntity t : inBox()) {
-            t.hurt(hit(), 20.0F);
-            fx("blast", t.position()).scale(0.8).send();
-        }
-    }
-
-    /** i_roar: three stars over each thing within 15, each falling from 36 to 40 up, within the next four seconds. */
-    private void stars() {
-        play("i_roar", 120);
-        sound(LucimusReg.ROAR.get(), 1.0F, 0.5F);
-        after(20, () -> server().sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 20, 3.0D, 3.0D, 3.0D, 1.0D));
-        for (LivingEntity t : foes(15.0D)) {
-            if (t instanceof LucimusPart || t instanceof FallingStar) continue;
-            for (int i = 0; i < 3; i++) {
-                after(20 + random.nextInt(60), () -> LucimusReg.STAR.get().spawn(server(), BlockPos.containing(t.getX(), t.getY() + 36.0D + random.nextDouble() * 4.0D, t.getZ()), MobSpawnType.MOB_SUMMONED));
-            }
-        }
     }
 
     @Override

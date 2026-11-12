@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.kinghog;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import java.util.List;
@@ -86,8 +87,7 @@ public class KinghogEntity extends KotmBeast {
         a.add(Attack.melee("overhand", 10, 3, 70, 36, this::overhand).tag(KotmBeast.PUNISH));
         a.add(Attack.melee("grab_beat", 7, 4, 150, 62, this::grabBeat).tag(KotmBeast.PUNISH));
         a.add(Attack.melee("fling", 7, 2, 80, 16, t -> { faceNow(t); fling(); }).then("bull_rush").tag(KotmBeast.GUARD));     // it throws you, then comes after you
-        a.add(Attack.melee("swing", 8, 2, 50, 30, t -> { faceNow(t); swing(); }));
-        a.add(Attack.melee("ferral", 10, 1, 200, 60, t -> ferral()).tag(KotmBeast.CROWD));
+        a.add(blow("backhand", 3, 50, backhand()).when(t -> Math.abs(bearing(t)) < 80));      // GROID 0.206: its second swing hits (it used to wait on a melee goal it no longer has)
         a.add(Attack.melee("chest_beat", 26, 3, 240, 44, t -> chestBeat()).when(t -> stacks < 4));
         a.add(Attack.ranged("bull_rush", 6, 48, 7, 110, 56, this::bullRush).tag(KotmBeast.GAP));
         a.add(Attack.melee("club", 11, 4, 260, 70, this::club).tag(KotmBeast.CROWD));
@@ -651,5 +651,20 @@ public class KinghogEntity extends KotmBeast {
     /** The original measures from the body's box, not from its feet as {@link #foes} does. */
     private List<LivingEntity> around(double grow) {
         return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(grow), e -> e != this && !(e instanceof KotmBeast) && !e.isSpectator() && e.isAlive());
+    }
+
+    // ---- GROID 0.206: its blows from the body (docs/KOTM_OVERHAUL.md "Round five") --------------------------------------------------------------
+
+    /** attack_2: a backhand swept across its front, left to right (its stroke at 15-18). */
+    private KotmStrike backhand() {
+        return KotmStrike.of("attack_2", 30, 15).band(-60, 50, 0, 7.5, -1, 7).live(4, true).damage(26).knock(1.6, 0.4, true).track(10, 0)
+                .onContact(b -> sound(KinghogReg.HIT.get(), 1.5F));
+    }
+
+    /** In under it or at its back: both fists hammered into the ground all round it (k_slam lands at 16). */
+    @Override
+    protected void answerHug(LivingEntity t, boolean behind) {
+        strike(t, KotmStrike.of("k_slam", 36, 15).band(-180, 180, 0, 7, -1, 6).live(2, false).damage(Math.max(28, baseDamage())).knock(1.8, 0.7, false).track(0, 0)
+                .impact("blast", 1.0F).onContact(b -> { sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 2F, 0.7F); KotmFx.crater(server(), position(), 2.0, 6); }));
     }
 }

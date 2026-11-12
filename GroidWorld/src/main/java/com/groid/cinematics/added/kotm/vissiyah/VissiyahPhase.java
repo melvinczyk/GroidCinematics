@@ -1,6 +1,8 @@
 package com.groid.cinematics.added.kotm.vissiyah;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.fx.KotmFx;
+import net.minecraft.util.Mth;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
@@ -89,6 +91,25 @@ public abstract class VissiyahPhase extends KotmBeast {
     }
 
     /** A small thing: spider steps and silverfish sounds. */
+    /** GROID 0.206: three molten cores spat in a spread at where the quarry is going: modelled (her own pyre core, small), each a blow where it lands. */
+    protected void spitCores(LivingEntity t) {
+        Vec3 from = ahead(1, 4, 0);
+        for (int i = 0; i < 3; i++) {
+            Vec3 aim = lead(t, 20).add((random.nextDouble() - 0.5) * 6, 0, (random.nextDouble() - 0.5) * 6), d = aim.subtract(from);
+            double flight = Mth.clamp(d.horizontalDistance() / 1.1, 12, 34), g = 0.06;
+            KotmFx.ring(this, aim, 2.2, (int) flight, palette());
+            KotmFx.prop(this, "vissiyah_pyre", from, 0.35F, (int) flight + 20).falling(g).fixedFacing(random.nextFloat() * 360, 0)
+                    .motion(new Vec3(d.x / flight, (d.y + 0.5 * g * flight * flight) / flight, d.z / flight))
+                    .hit(0.8, (p, v) -> { if (KotmFx.hit(this, v, dmg(12), false)) v.setSecondsOnFire(3); p.discard(); })
+                    .land(p -> {
+                        for (LivingEntity v : KotmFx.around(level(), this, p.position(), 2.2)) if (KotmFx.hit(this, v, dmg(10), false)) v.setSecondsOnFire(3);
+                        fx("hit", p.position()).send();
+                        p.discard();
+                    });
+        }
+        sound(net.minecraft.sounds.SoundEvents.BLAZE_SHOOT, 3F, 0.8F);
+    }
+
     public static class One extends VissiyahPhase {
         public One(EntityType<? extends One> type, Level level) {
             super(type, level);
@@ -168,7 +189,7 @@ public abstract class VissiyahPhase extends KotmBeast {
         @Override
         protected void registerAttacks(List<Attack> a) {
             a.add(Attack.ranged("pounce", 3, 18, 4, 70, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 1.7, 3, 16); }));
-            a.add(Attack.ranged("spit_fire", 8, 40, 3, 120, 40, t -> { play("k_cast", 40); after(14, () -> lob(t, ahead(1, 4, 0), 3, 8, 0.8F, 12, 3)); }));
+            a.add(Attack.ranged("spit_fire", 8, 40, 3, 120, 40, t -> { play("k_cast", 40); after(14, () -> spitCores(t)); }));     // GROID 0.206: molten cores (modelled), not balls of light
         }
 
         @Override
@@ -231,7 +252,7 @@ public abstract class VissiyahPhase extends KotmBeast {
         @Override
         protected void registerAttacks(List<Attack> a) {
             a.add(Attack.ranged("dive", 6, 40, 4, 90, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.5, 4, 24); }));
-            a.add(Attack.ranged("breath", 6, 44, 4, 160, 50, t -> { play("k_breath", 50); beamAt(2.4, 1.6, 12, 50, 0.8F, 44, 36, 2.6F); }));
+            a.add(Attack.ranged("rake_dive", 4, 30, 4, 100, 32, t -> { play("k_dive", 32); diveAt(t, 6, 1.7, 2.5, 20); }));      // GROID 0.206: in place of its breath beam
         }
 
         @Override

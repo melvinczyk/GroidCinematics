@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.nostarion;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
 import com.groid.cinematics.added.kotm.SlowRotMoveControl;
@@ -104,13 +105,12 @@ public class NostarionEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        a.add(Attack.melee("gore", 8, 3, 40, 20, t -> { faceNow(t); gore(); }));
-        a.add(Attack.melee("punch", 8, 3, 40, 20, t -> { faceNow(t); punch(); }));
+        a.add(blow("gore", 3, 40, goreStrike()).when(t -> Math.abs(bearing(t)) < 45));       // GROID 0.206: its antlers' own band, on its pose's contact (it struck any range at once)
+        a.add(blow("punch", 3, 30, hoofStrike()).when(t -> Math.abs(bearing(t)) < 60));
         a.add(Attack.melee("antler_toss", 9, 6, 60, 24, this::antlerToss).tag(KotmBeast.PUNISH|KotmBeast.ANTI_AIR));
         a.add(Attack.ranged("sapling", 0, 60, 7, 160, 32, t -> plant(1)).when(t -> trees() < 5).tag(KotmBeast.GUARD));
         a.add(Attack.ranged("root_snare", 5, 44, 5, 180, 24, this::rootSnare).tag(KotmBeast.GAP));
         a.add(Attack.ranged("bramble_wall", 4, 30, 5, 320, 36, this::brambleWall).then("antler_toss").tag(KotmBeast.GAP));
-        a.add(Attack.ranged("petal_drift", 8, 60, 3, 300, 30, this::petalDrift));
         a.add(Attack.ranged("bellow", 0, 40, 1, 360, 80, t -> bellow()).tag(KotmBeast.GUARD|KotmBeast.CROWD));
         a.add(Attack.ranged("grove", 0, 60, 8, 300, 32, t -> plant(3)).when(t -> trees() < 4).rage());
     }
@@ -576,5 +576,26 @@ public class NostarionEntity extends KotmBeast {
     /** The original's bare thorns source: no attacker on it. */
     private DamageSource thorns() {
         return new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.THORNS));
+    }
+
+    // ---- GROID 0.206: its blows from the body (docs/KOTM_OVERHAUL.md "Round five") --------------------------------------------------------------
+
+    /** attack_2: the antlers driven into what is before it (its contact, tick 7). */
+    private KotmStrike goreStrike() {
+        return KotmStrike.of("attack_2", 20, 7).band(-35, 35, 0, 8.5, -1, 7).live(2, false).damage(36).pierce().knock(1.6, 0.6, false).track(14, 0).step(0.35, 3, 4)
+                .onContact(b -> sound(NostarionReg.HIT.get(), 1.0F));
+    }
+
+    /** attack_1: a forehoof struck down before it (tick 8). */
+    private KotmStrike hoofStrike() {
+        return KotmStrike.of("attack_1", 20, 8).band(-45, 45, 0, 7.5, -1, 5).live(2, false).damage(22).knock(1.0, 0.3, false).track(14, 0)
+                .onContact(b -> sound(NostarionReg.HIT.get(), 1.0F, 1.2F));
+    }
+
+    /** In under it or at it: it rears and brings both forehooves down all round it (k_rear lands at 16). */
+    @Override
+    protected void answerHug(LivingEntity t, boolean behind) {
+        strike(t, KotmStrike.of("k_rear", 36, 15).band(-180, 180, 0, 7, -1, 6).live(2, false).damage(30).knock(1.8, 0.7, false).track(0, 0).impact("blast", 1.0F)
+                .onContact(b -> sound(SoundEvents.GENERIC_EXPLODE, 2F, 0.8F)));
     }
 }
