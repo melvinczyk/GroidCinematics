@@ -1084,6 +1084,13 @@
           "weight": 10
         },
         {
+          "entity": "alexscaves:corrodent",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
+        },
+        {
           "entity": "groidcinematics:haunter",
           "role": "support",
           "cost": 3,
@@ -1096,20 +1103,6 @@
           "cost": 3,
           "min": 1,
           "weight": 6
-        },
-        {
-          "entity": "groidcinematics:brave",
-          "role": "skirmisher",
-          "cost": 5,
-          "min": 1,
-          "weight": 6
-        },
-        {
-          "entity": "groidcinematics:deepslate_sentinel",
-          "role": "brute",
-          "cost": 8,
-          "min": 3,
-          "weight": 4
         },
         {
           "entity": "alexscaves:underzealot",
@@ -1126,15 +1119,44 @@
           "weight": 3
         },
         {
-          "entity": "legendary_monsters:haunted_guard",
-          "role": "defender",
+          "entity": "groidcinematics:sm_darkcreeper",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:brave",
+          "role": "skirmisher",
           "cost": 5,
+          "min": 1,
+          "weight": 6
+        },
+        {
+          "entity": "more_critters:custodian",
+          "role": "defender",
+          "cost": 6,
+          "min": 2,
+          "weight": 3
+        },
+        {
+          "entity": "groidcinematics:deepslate_sentinel",
+          "role": "brute",
+          "cost": 8,
+          "min": 3,
+          "weight": 4
+        },
+        {
+          "entity": "alexscaves:vesper",
+          "role": "flyer",
+          "cost": 3,
           "min": 1,
           "weight": 4
         }
       ],
       "elites": [
         "groidcinematics:brave",
+        "more_critters:custodian",
         "groidcinematics:deepslate_sentinel"
       ],
       "boss_room": "arena",
@@ -2016,13 +2038,6 @@
       ],
       "families": [
         {
-          "entity": "graveyard:ghoul",
-          "role": "melee",
-          "cost": 3,
-          "min": 0,
-          "weight": 12
-        },
-        {
           "entity": "eeeabsmobs:immortal_skeleton",
           "role": "melee",
           "cost": 3,
@@ -2037,32 +2052,32 @@
           "weight": 10
         },
         {
-          "entity": "graveyard:acolyte",
-          "role": "summoner",
+          "entity": "graveyard:ghoul",
+          "role": "melee",
           "cost": 3,
-          "min": 1,
-          "weight": 6
+          "min": 0,
+          "weight": 12
         },
         {
-          "entity": "eeeabsmobs:immortal_shaman",
-          "role": "support",
-          "cost": 4,
-          "min": 1,
-          "weight": 6
-        },
-        {
-          "entity": "graveyard:wraith",
-          "role": "flyer",
-          "cost": 3,
-          "min": 1,
-          "weight": 6
-        },
-        {
-          "entity": "graveyard:revenant",
+          "entity": "groidcinematics:antarchy_springbug",
           "role": "skirmisher",
           "cost": 5,
           "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:antarchy_spit_bug",
+          "role": "ranged",
+          "cost": 4,
+          "min": 0,
           "weight": 6
+        },
+        {
+          "entity": "twilightforest:fire_beetle",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
         },
         {
           "entity": "twilightforest:minotaur",
@@ -2079,23 +2094,53 @@
           "weight": 4
         },
         {
-          "entity": "twilightforest:blockchain_goblin",
+          "entity": "groidcinematics:sm_ninjaskeleton",
           "role": "disruptor",
           "cost": 4,
           "min": 1,
           "weight": 4
         },
         {
-          "entity": "twilightforest:upper_goblin_knight",
-          "role": "defender",
-          "cost": 5,
+          "entity": "eeeabsmobs:immortal_shaman",
+          "role": "support",
+          "cost": 4,
+          "min": 1,
+          "weight": 6
+        },
+        {
+          "entity": "eeeabsmobs:immortal_executioner",
+          "role": "brute",
+          "cost": 8,
+          "min": 2,
+          "weight": 3
+        },
+        {
+          "entity": "alexsmobs:centipede_head",
+          "role": "brute",
+          "cost": 7,
+          "min": 2,
+          "weight": 3
+        },
+        {
+          "entity": "twilightforest:pinch_beetle",
+          "role": "skirmisher",
+          "cost": 4,
           "min": 1,
           "weight": 4
+        },
+        {
+          "entity": "twilightforest:maze_slime",
+          "role": "melee",
+          "cost": 2,
+          "min": 0,
+          "weight": 5
         }
       ],
       "elites": [
+        "eeeabsmobs:immortal_shaman",
+        "eeeabsmobs:immortal_executioner",
+        "alexsmobs:centipede_head",
         "twilightforest:minotaur",
-        "eeeabsmobs:immortal_warrior",
         "eeeabsmobs:immortal_knight"
       ],
       "boss_room": "bull_gate",
@@ -3146,11 +3191,46 @@
           "weight": 12
         },
         {
+          "entity": "opposing_force:slug",
+          "role": "melee",
+          "cost": 3,
+          "min": 0,
+          "weight": 8
+        },
+        {
+          "entity": "more_critters:amalgam",
+          "role": "melee",
+          "cost": 3,
+          "min": 0,
+          "weight": 8
+        },
+        {
           "entity": "alexscaves:nucleeper",
           "role": "disruptor",
           "cost": 5,
           "min": 0,
           "weight": 7
+        },
+        {
+          "entity": "skarrier_mobs:gadlisk",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:sm_potionslime",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "skarrier_mobs:viruleon",
+          "role": "brute",
+          "cost": 7,
+          "min": 2,
+          "weight": 3
         },
         {
           "entity": "alexscaves:brainiac",
@@ -3160,28 +3240,15 @@
           "weight": 5
         },
         {
-          "entity": "alexscaves:raycat",
-          "role": "ranged",
-          "cost": 3,
-          "min": 0,
-          "weight": 8
-        },
-        {
           "entity": "dungeonsdelight:rotten_zombie",
           "role": "melee",
           "cost": 2,
           "min": 0,
-          "weight": 10
-        },
-        {
-          "entity": "skarrier_mobs:gadlisk",
-          "role": "disruptor",
-          "cost": 4,
-          "min": 1,
-          "weight": 5
+          "weight": 6
         }
       ],
       "elites": [
+        "skarrier_mobs:viruleon",
         "alexscaves:brainiac",
         "alexscaves:nucleeper"
       ],
@@ -4380,18 +4447,46 @@
           "weight": 12
         },
         {
-          "entity": "minecraft:husk",
-          "role": "melee",
-          "cost": 2,
+          "entity": "enemyexpansion:scorpion",
+          "role": "skirmisher",
+          "cost": 3,
           "min": 0,
           "weight": 8
         },
         {
-          "entity": "legendary_monsters:skeloraptor",
-          "role": "skirmisher",
-          "cost": 4,
+          "entity": "crypticfoes:petrified",
+          "role": "ranged",
+          "cost": 3,
           "min": 0,
           "weight": 8
+        },
+        {
+          "entity": "alexsmobs:guster",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "legendary_monsters:bomber",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "skarrier_mobs:snap",
+          "role": "disruptor",
+          "cost": 3,
+          "min": 0,
+          "weight": 3
+        },
+        {
+          "entity": "groidcinematics:sm_desertspider",
+          "role": "skirmisher",
+          "cost": 4,
+          "min": 1,
+          "weight": 5
         },
         {
           "entity": "cataclysm:kobolediator",
@@ -4408,52 +4503,37 @@
           "weight": 6
         },
         {
-          "entity": "graveyard:ghoul",
-          "role": "melee",
-          "cost": 3,
-          "min": 1,
-          "weight": 6
-        },
-        {
-          "entity": "graveyard:wraith",
+          "entity": "groidcinematics:antarchy_manticore",
           "role": "flyer",
-          "cost": 4,
-          "min": 1,
-          "weight": 5
-        },
-        {
-          "entity": "legendary_monsters:dune_sentinel",
-          "role": "brute",
-          "cost": 8,
-          "min": 2,
-          "weight": 4
-        },
-        {
-          "entity": "arkane_domains:resurrected_guard",
-          "role": "defender",
           "cost": 5,
-          "min": 1,
-          "weight": 4
-        },
-        {
-          "entity": "arkane_domains:gargoyle_entity",
-          "role": "flyer",
-          "cost": 4,
-          "min": 1,
+          "min": 2,
           "weight": 3
         },
         {
-          "entity": "graveyard:acolyte",
-          "role": "summoner",
-          "cost": 4,
-          "min": 1,
+          "entity": "arkane_domains:reanimated",
+          "role": "melee",
+          "cost": 2,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "arkane_domains:mummy_cat_entity",
+          "role": "skirmisher",
+          "cost": 2,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:sm_desiccatedsilverfish",
+          "role": "melee",
+          "cost": 2,
+          "min": 0,
           "weight": 4
         }
       ],
       "elites": [
         "cataclysm:kobolediator",
-        "cataclysm:wadjet",
-        "legendary_monsters:dune_sentinel"
+        "cataclysm:wadjet"
       ],
       "flow": {
         "link_min": 1,
@@ -5430,39 +5510,25 @@
       ],
       "families": [
         {
-          "entity": "eeeabsmobs:immortal_skeleton",
-          "role": "melee",
-          "cost": 2,
-          "min": 0,
-          "weight": 12
-        },
-        {
-          "entity": "eeeabsmobs:immortal_warrior",
-          "role": "melee",
+          "entity": "dungeonnowloading:copper_creep",
+          "role": "disruptor",
           "cost": 3,
-          "min": 0,
-          "weight": 9
+          "min": 1,
+          "weight": 4
         },
         {
-          "entity": "eeeabsmobs:immortal_archer",
-          "role": "ranged",
-          "cost": 3,
+          "entity": "ydtwo:flame_construct",
+          "role": "melee",
+          "cost": 4,
           "min": 0,
-          "weight": 9
+          "weight": 8
         },
         {
-          "entity": "ancient_forgemastery:wardling",
+          "entity": "illageandspillage:beeper",
           "role": "skirmisher",
           "cost": 3,
           "min": 0,
-          "weight": 7
-        },
-        {
-          "entity": "eeeabsmobs:immortal_shaman",
-          "role": "support",
-          "cost": 4,
-          "min": 1,
-          "weight": 5
+          "weight": 6
         },
         {
           "entity": "cataclysm:the_watcher",
@@ -5472,18 +5538,25 @@
           "weight": 5
         },
         {
-          "entity": "eeeabsmobs:immortal_knight",
-          "role": "defender",
-          "cost": 6,
+          "entity": "illageandspillage:chagrin_sentry",
+          "role": "ranged",
+          "cost": 5,
           "min": 1,
-          "weight": 5
+          "weight": 4
         },
         {
-          "entity": "eeeabsmobs:immortal_golem",
-          "role": "brute",
-          "cost": 7,
+          "entity": "illageandspillage:factory",
+          "role": "summoner",
+          "cost": 6,
           "min": 2,
-          "weight": 4
+          "weight": 3
+        },
+        {
+          "entity": "eeeabsmobs:relic_ripper",
+          "role": "brute",
+          "cost": 8,
+          "min": 2,
+          "weight": 3
         },
         {
           "entity": "cataclysm:the_prowler",
@@ -5493,37 +5566,30 @@
           "weight": 3
         },
         {
-          "entity": "eeeabsmobs:immortal_mage",
-          "role": "ranged",
-          "cost": 4,
-          "min": 1,
+          "entity": "illageandspillage:poker",
+          "role": "melee",
+          "cost": 2,
+          "min": 0,
           "weight": 5
         },
         {
-          "entity": "dungeonnowloading:copper_creep",
-          "role": "disruptor",
+          "entity": "illageandspillage:sniper",
+          "role": "ranged",
+          "cost": 2,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:mb_oil_engineer",
+          "role": "ranged",
           "cost": 3,
-          "min": 1,
+          "min": 0,
           "weight": 4
-        },
-        {
-          "entity": "dungeonnowloading:spawner_carrier",
-          "role": "summoner",
-          "cost": 6,
-          "min": 2,
-          "weight": 3
-        },
-        {
-          "entity": "groidcinematics:myth_automaton",
-          "role": "brute",
-          "cost": 7,
-          "min": 1,
-          "weight": 3
         }
       ],
       "elites": [
-        "eeeabsmobs:immortal_knight",
-        "eeeabsmobs:immortal_executioner",
+        "illageandspillage:factory",
+        "eeeabsmobs:relic_ripper",
         "cataclysm:the_prowler"
       ],
       "flow": {
@@ -6538,11 +6604,18 @@
           "weight": 12
         },
         {
-          "entity": "minecraft:stray",
-          "role": "ranged",
-          "cost": 2,
+          "entity": "aquamirae:tortured_soul",
+          "role": "melee",
+          "cost": 3,
           "min": 0,
-          "weight": 10
+          "weight": 8
+        },
+        {
+          "entity": "aquamirae:maw",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 8
         },
         {
           "entity": "cataclysm:elite_draugr",
@@ -6552,6 +6625,27 @@
           "weight": 7
         },
         {
+          "entity": "skarrier_mobs:freeze",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:sm_snowcreeper",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:sm_icewitch",
+          "role": "support",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
+        },
+        {
           "entity": "cataclysm:royal_draugr",
           "role": "melee",
           "cost": 4,
@@ -6559,11 +6653,11 @@
           "weight": 7
         },
         {
-          "entity": "minecraft:vex",
-          "role": "flyer",
-          "cost": 3,
-          "min": 1,
-          "weight": 4
+          "entity": "groidcinematics:sm_icyenderman",
+          "role": "skirmisher",
+          "cost": 6,
+          "min": 2,
+          "weight": 3
         },
         {
           "entity": "cataclysm:aptrgangr",
@@ -6573,73 +6667,17 @@
           "weight": 4
         },
         {
-          "entity": "legendary_monsters:frostbitten_golem",
-          "role": "brute",
-          "cost": 8,
-          "min": 2,
-          "weight": 3
-        },
-        {
-          "entity": "block_factorys_bosses:frozen_skeleton",
-          "role": "melee",
-          "cost": 3,
-          "min": 0,
-          "weight": 8
-        },
-        {
           "entity": "twilightforest:winter_wolf",
           "role": "skirmisher",
-          "cost": 3,
-          "min": 0,
-          "weight": 6
-        },
-        {
-          "entity": "twilightforest:snow_guardian",
-          "role": "defender",
           "cost": 4,
           "min": 1,
           "weight": 4
-        },
-        {
-          "entity": "twilightforest:stable_ice_core",
-          "role": "ranged",
-          "cost": 3,
-          "min": 1,
-          "weight": 4
-        },
-        {
-          "entity": "twilightforest:unstable_ice_core",
-          "role": "disruptor",
-          "cost": 4,
-          "min": 1,
-          "weight": 3
-        },
-        {
-          "entity": "groidcinematics:mb_draugr",
-          "role": "melee",
-          "cost": 2,
-          "min": 0,
-          "weight": 6
-        },
-        {
-          "entity": "groidcinematics:mb_draugr_archer",
-          "role": "ranged",
-          "cost": 2,
-          "min": 0,
-          "weight": 5
-        },
-        {
-          "entity": "groidcinematics:mb_draugr_wight",
-          "role": "melee",
-          "cost": 4,
-          "min": 1,
-          "weight": 3
         }
       ],
       "elites": [
-        "cataclysm:aptrgangr",
         "cataclysm:royal_draugr",
-        "legendary_monsters:frostbitten_golem"
+        "groidcinematics:sm_icyenderman",
+        "cataclysm:aptrgangr"
       ],
       "flow": {
         "link_min": 1,
@@ -7499,25 +7537,32 @@
       ],
       "families": [
         {
-          "entity": "minecraft:zombie",
-          "role": "melee",
-          "cost": 2,
-          "min": 0,
-          "weight": 10
-        },
-        {
-          "entity": "minecraft:skeleton",
-          "role": "ranged",
-          "cost": 2,
-          "min": 0,
-          "weight": 10
-        },
-        {
           "entity": "dungeonnowloading:hollow",
           "role": "melee",
           "cost": 3,
           "min": 0,
           "weight": 10
+        },
+        {
+          "entity": "dungeonnowloading:whimper",
+          "role": "flyer",
+          "cost": 3,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "opposing_force:hanging_spider",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "skarrier_mobs:zombiflore",
+          "role": "melee",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
         },
         {
           "entity": "dungeonnowloading:scuttle",
@@ -7527,11 +7572,39 @@
           "weight": 8
         },
         {
-          "entity": "dungeonnowloading:whimper",
-          "role": "flyer",
-          "cost": 3,
+          "entity": "dungeonnowloading:sealed_chaos",
+          "role": "ranged",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "legendary_monsters:ambusher",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:antarchy_mantis",
+          "role": "skirmisher",
+          "cost": 5,
           "min": 1,
           "weight": 5
+        },
+        {
+          "entity": "groidcinematics:sm_gravelcreeper",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "dungeonnowloading:garhold",
+          "role": "brute",
+          "cost": 8,
+          "min": 2,
+          "weight": 3
         },
         {
           "entity": "dungeonnowloading:ballista_golem",
@@ -7548,39 +7621,18 @@
           "weight": 3
         },
         {
-          "entity": "dungeonnowloading:garhold",
-          "role": "brute",
-          "cost": 8,
-          "min": 2,
-          "weight": 3
-        },
-        {
-          "entity": "twilightforest:kobold",
-          "role": "skirmisher",
-          "cost": 2,
-          "min": 0,
-          "weight": 6
-        },
-        {
-          "entity": "twilightforest:blockchain_goblin",
-          "role": "disruptor",
-          "cost": 4,
-          "min": 1,
-          "weight": 4
-        },
-        {
-          "entity": "twilightforest:upper_goblin_knight",
+          "entity": "skarrier_mobs:carniflore",
           "role": "defender",
           "cost": 5,
           "min": 1,
-          "weight": 4
+          "weight": 3
         },
         {
-          "entity": "skarrier_mobs:stone_golem",
-          "role": "brute",
-          "cost": 7,
-          "min": 2,
-          "weight": 3
+          "entity": "twilightforest:skeleton_druid",
+          "role": "support",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
         }
       ],
       "elites": [
@@ -8304,9 +8356,16 @@
           "weight": 10
         },
         {
-          "entity": "alexscaves:notor",
-          "role": "flyer",
-          "cost": 2,
+          "entity": "opposing_force:volt",
+          "role": "ranged",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "alexsmobs:rocky_roller",
+          "role": "melee",
+          "cost": 3,
           "min": 0,
           "weight": 6
         },
@@ -8318,25 +8377,18 @@
           "weight": 7
         },
         {
-          "entity": "alexscaves:magnetron",
-          "role": "brute",
-          "cost": 7,
+          "entity": "groidcinematics:sm_lightningcreeper",
+          "role": "disruptor",
+          "cost": 4,
           "min": 1,
           "weight": 4
         },
         {
-          "entity": "opposing_force:volt",
-          "role": "ranged",
-          "cost": 3,
-          "min": 0,
-          "weight": 6
-        },
-        {
-          "entity": "more_critters:shock_cube",
+          "entity": "groidcinematics:sm_implodingcreeper",
           "role": "disruptor",
-          "cost": 3,
+          "cost": 4,
           "min": 1,
-          "weight": 5
+          "weight": 4
         },
         {
           "entity": "eeeabsmobs:relic_observer",
@@ -8346,11 +8398,25 @@
           "weight": 4
         },
         {
-          "entity": "cataclysm:the_watcher",
-          "role": "flyer",
+          "entity": "alexscaves:magnetron",
+          "role": "brute",
+          "cost": 7,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "opposing_force:dicer",
+          "role": "ranged",
           "cost": 4,
           "min": 1,
-          "weight": 3
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:sm_joltblaze",
+          "role": "skirmisher",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
         }
       ],
       "elites": [
@@ -8387,11 +8453,11 @@
       "bars": "minecraft:iron_bars",
       "families": [
         {
-          "entity": "minecraft:skeleton",
+          "entity": "netherexp:vessel",
           "role": "ranged",
-          "cost": 2,
+          "cost": 4,
           "min": 0,
-          "weight": 10
+          "weight": 8
         },
         {
           "entity": "netherexp:ecto_slab",
@@ -8401,25 +8467,32 @@
           "weight": 8
         },
         {
-          "entity": "netherexp:vessel",
-          "role": "ranged",
-          "cost": 4,
+          "entity": "netherexp:carcass",
+          "role": "melee",
+          "cost": 3,
           "min": 0,
           "weight": 8
         },
         {
-          "entity": "netherexp:warphopper",
-          "role": "skirmisher",
+          "entity": "bygonenether:wex",
+          "role": "flyer",
+          "cost": 2,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "bygonenether:wraither",
+          "role": "melee",
           "cost": 3,
           "min": 0,
           "weight": 6
         },
         {
-          "entity": "minecraft:wither_skeleton",
-          "role": "melee",
-          "cost": 4,
+          "entity": "netherexp:apparition",
+          "role": "support",
+          "cost": 5,
           "min": 1,
-          "weight": 6
+          "weight": 4
         },
         {
           "entity": "netherexp:banshee",
@@ -8429,11 +8502,25 @@
           "weight": 5
         },
         {
-          "entity": "netherexp:apparition",
-          "role": "support",
+          "entity": "bygonenether:corpor",
+          "role": "brute",
+          "cost": 6,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "bygonenether:wither_skeleton_knight",
+          "role": "defender",
           "cost": 5,
           "min": 1,
           "weight": 4
+        },
+        {
+          "entity": "skarrier_mobs:wisper",
+          "role": "flyer",
+          "cost": 4,
+          "min": 1,
+          "weight": 3
         },
         {
           "entity": "netherexp:stampede",
@@ -8444,9 +8531,8 @@
         }
       ],
       "elites": [
-        "netherexp:stampede",
-        "netherexp:apparition",
-        "minecraft:wither_skeleton"
+        "bygonenether:wither_skeleton_knight",
+        "netherexp:apparition"
       ],
       "rooms": [
         {
@@ -10046,17 +10132,9 @@
           "cost": 7,
           "min": 1,
           "weight": 4
-        },
-        {
-          "entity": "groidcinematics:mb_dwarven_centurion",
-          "role": "brute",
-          "cost": 9,
-          "min": 2,
-          "weight": 3
         }
       ],
       "elites": [
-        "groidcinematics:mb_dwarven_centurion",
         "groidcinematics:myth_automaton",
         "groidcinematics:mb_dwarven_spider_guardian"
       ],
@@ -10498,15 +10576,22 @@
           "weight": 8
         },
         {
-          "entity": "groidcinematics:mb_draugr_scourge",
-          "role": "disruptor",
-          "cost": 4,
-          "min": 1,
+          "entity": "graveyard:wraith",
+          "role": "flyer",
+          "cost": 3,
+          "min": 0,
           "weight": 5
         },
         {
           "entity": "groidcinematics:mb_draugr_wight",
           "role": "melee",
+          "cost": 4,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:mb_draugr_scourge",
+          "role": "disruptor",
           "cost": 4,
           "min": 1,
           "weight": 5
@@ -10524,10 +10609,16 @@
           "cost": 6,
           "min": 2,
           "weight": 3
+        },
+        {
+          "entity": "majruszsdifficulty:cursed_armor",
+          "role": "defender",
+          "cost": 5,
+          "min": 1,
+          "weight": 4
         }
       ],
       "elites": [
-        "groidcinematics:mb_draugr_overlord",
         "groidcinematics:mb_infernal_draugr",
         "groidcinematics:mb_draugr_wight"
       ],

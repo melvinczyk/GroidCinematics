@@ -173,3 +173,12 @@ comes, and the room is an ordinary fight to finish that pays nothing.
 `./gradlew runClient -Pautoshot=delvefoes -Pdelvetheme=<set> -Pautoshotgui`: every variant type of ours lined up (`foes_lineup_<n>.png`), then a
 miniboss arena, the optional boss's shrine (shown, then stood on) and a Defend room (`foes_<what>_<n>.png`). `Delve.devRoom(p, kind, variant)` stages
 a named one. Tests: `EncountersTest` (rosters, skins, tiers, dead ends, squads).
+
+## Rosters from FINAL_MOB_EVALUATION (2026-11-12)
+
+`themes.json` families and elites, and `make_encounters.py` minibosses, now follow `research/FINAL_MOB_EVALUATION.md`: its Strong Include and Include
+rows are each set's families; rejects are gone (Dwemer only loses its boss from the families). New minibosses: Wretch (Keep), Mutant Skeleton
+(Asterion), Mutant Zombie (Toxic), Amethyst Crab (Magnetic), Wrought (Copper), Mutant Jungle Zombie (Stone), Withered Abomination and Skeletosaurus
+(Sanctum). Removed from miniboss lists: Kobolediator and Ignited Berserker (Asterion), Immortal Executioner and Golem (Copper), Frostbitten Golem and
+Mutant Snow Golem (Frozen; the Golem stays a nemesis), Resurrected Knight (Sanctum). Conditional rows are not wired. Draugr and Dwemer have no encounters
+roster yet (the Overlord is not a miniboss there).
