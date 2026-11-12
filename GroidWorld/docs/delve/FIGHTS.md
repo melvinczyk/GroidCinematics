@@ -52,3 +52,30 @@ Warding leaves out foes that fight alone (guardians).
 `./gradlew runClient -Pautoshot=delvefight -Pdelvetheme=<set> -Pautoshotgui`: stages a nest, a hunt, an arena trial (fought on to round 2,
 then claimed) and an elite purge in the floor's roomiest rooms; frames `run/screenshots/fight_<goal>_<n>.png`; the log's `[delve-fight]`
 and `[memory-test]` lines say what each did. Tests: `PlanTest.goalsFitTheRoom`, `DirectorTest`.
+
+## Bigger fights and set pieces (2026-11-12, the owner's call)
+
+A fight was one or two foes at a time (a budget of 6 + 1.6 a depth bought two or three of the cheapest, split into waves). Now `Director.budget` is
+19 + 2.3 a depth, scaled by the room (`sizeMult`: small 0.6, large 1.45, vertical 1.3): six to nine foes in a first-floor room, in up to four
+overlapping waves; quiet rooms' roaming packs are three to five.
+
+**Set pieces** (`Fight.Piece`), chosen from the room's shape (seven fights in ten where one fits):
+
+| piece | needs | plays |
+|---|---|---|
+| Crossfire | 30+ cells of high ground | two to four extra shooters take the balconies while the rest press on the floor |
+| Pincer | two or more doors | every wave comes through the doors, from all sides at once |
+| Horde | an arena's floor | a horn, then a flood of the set's cheapest foes all at once |
+| Gauntlet | a long room (2.2 to 1, 24+ long) | each wave stands further along the hall, between the player and the far door |
+
+## Between the fights (`FloorLife`)
+
+Laid out with each floor; one non-fight room in five is left calm (nothing but the room).
+
+- **Breakables**: the set's urns, drums, barrels and bones against the walls (two to five a room, one or two a passage). Hit one: it breaks for a few Fragments. One in twelve is a **mimic**: an elite wakes, worth three times as much.
+- **Traps** (four passages and halls in ten): a blackstone pressure plate is the tell. Darts from both walls, or a burst of fire.
+- **Patrols**: one pack a floor, plus one a floor deeper, walking a round of three quiet rooms; they fight what they meet.
+- **Cracked walls** (three to five a floor): a cracked block in a wall, dust falling from it. Strike it and a nook opens behind, with a candle and an uncommon or rare find.
+- **Challenges** (up to two a floor, in roomy quiet rooms): four unlit braziers to light (right-click) within 30 s of the first, or a bell that, rung, calls a wave on the ringer; either pays a rare find.
+- **A locked room**: a dead end barred with iron; its key lies in one cracked wall's nook (else a breakable). Right-click the bars with a key: a major find inside.
+- **The tally**: the HUD's set name reads "· Found 2/5" (cracked walls, challenges, the locked room); finding all of them raises a major find in the guardian's room.

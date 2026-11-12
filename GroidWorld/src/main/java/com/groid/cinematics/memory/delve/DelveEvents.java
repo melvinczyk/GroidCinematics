@@ -361,6 +361,17 @@ public final class DelveEvents {
         if (d != null && d.strike(p, e.getPos())) e.setCanceled(true);
     }
 
+    /** A right-click on one of the floor's blocks: a brazier lit, a lock opened, a bell rung (FloorLife). */
+    @SubscribeEvent
+    public static void use(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getLevel().isClientSide() || !(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+        Delve d = Delve.of(p);
+        if (d != null && d.use(p, e.getPos())) {
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        }
+    }
+
     /** A right-click on a reward takes it (Reliquary): rewards are opened on purpose, never by walking over them. */
     @SubscribeEvent
     public static void open(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {

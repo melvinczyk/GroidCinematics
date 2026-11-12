@@ -175,6 +175,21 @@ final class Fight {
     private Element fx = Element.PLAIN;
     boolean struck;
 
+    /**
+     * A fight's set piece (docs/delve/FIGHTS.md, "Set pieces", 2026-11-12), chosen from the room's shape so the room itself is part of the fight:
+     * <ul>
+     * <li>{@code CROSSFIRE}: a room with balconies; extra shooters take the high ground while the rest press on the floor.</li>
+     * <li>{@code PINCER}: a room of two or more doors; every wave comes in through the doors, from both sides at once.</li>
+     * <li>{@code HORDE}: a great floor; a flood of the set's cheapest foes all at once (a horn calls it).</li>
+     * <li>{@code GAUNTLET}: a long room; each wave stands further along it, between the player and the far door.</li>
+     * </ul>
+     */
+    enum Piece { NONE, CROSSFIRE, PINCER, HORDE, GAUNTLET }
+
+    Piece piece = Piece.NONE;
+    /** The gauntlet's axis: the far end, and the near end where the player came in. */
+    @Nullable private BlockPos farEnd, nearEnd;
+
     Fight(ServerLevel level, Floor.Chamber c, Goal goal, Theme theme, Director director, int depth, boolean unquiet, RoomKind kind, int delay, RandomSource r, Host host, ServerPlayer p) {
         this.level = level;
         this.c = c;
@@ -222,6 +237,7 @@ final class Fight {
             }
             case BOSS -> { }
         }
+        if ((g == Goal.PURGE || g == Goal.HOLD) && (kind == RoomKind.COMBAT || kind == RoomKind.ELITE)) setPiece(p);
         if (kind == RoomKind.AMBUSH && waves.size() > 1) {                                          // an ambush is sprung all at once, from every side
             List<Director.Spawn> all = new ArrayList<>();
             for (List<Director.Spawn> w : waves) all.addAll(w);
@@ -229,6 +245,49 @@ final class Fight {
             waves.add(all);
         }
         // the squad and its leader show themselves: no line over the hotbar (docs/delve/GRAND_ROOMS.md, "Text")
+    }
+
+    /** Chooses and stages the room's set piece (see {@link Piece}). */
+    private void setPiece(ServerPlayer p) {
+        net.minecraft.world.level.levelgen.structure.BoundingBox b = c.box();
+        int lx = b.getXSpan(), lz = b.getZSpan();
+        int cells = c.low.size() + c.high.size();
+        List<Piece> fits = new ArrayList<>();
+        if (c.high.size() >= 30) fits.add(Piece.CROSSFIRE);
+        if (c.entries.size() >= 2) fits.add(Piece.PINCER);
+        if (cells >= Plan.ARENA) fits.add(Piece.HORDE);
+        if (Math.max(lx, lz) >= 2.2 * Math.min(lx, lz) && Math.max(lx, lz) >= 24) fits.add(Piece.GAUNTLET);
+        if (fits.isEmpty() || r.nextInt(100) < 30) return;                                         // some fights are just a fight
+        piece = fits.get(r.nextInt(fits.size()));
+        switch (piece) {
+            case CROSSFIRE -> {
+                List<Director.Spawn> w = waves.isEmpty() ? new ArrayList<>() : waves.peekFirst();
+                for (int i = 0, n = 2 + r.nextInt(2) + depth / 6; i < n; i++) {
+                    Director.Spawn s = director.ofRole(theme, depth, Theme.Role.RANGED, r);
+                    if (s != null) w.add(s);
+                }
+                if (waves.isEmpty() && !w.isEmpty()) waves.add(w);
+            }
+            case HORDE -> {
+                List<Director.Spawn> flood = new ArrayList<>();
+                for (int i = 0, n = 6 + r.nextInt(4) + depth / 3; i < n; i++) {
+                    Director.Spawn s = director.one(theme, depth, 3, r);
+                    if (s != null) flood.add(s);
+                }
+                if (!flood.isEmpty()) waves.add(flood);
+                level.playSound(null, c.center, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 2f, 1.2f);
+            }
+            case GAUNTLET -> {
+                boolean alongX = lx >= lz;
+                BlockPos lo = alongX ? new BlockPos(b.minX() + 3, c.center.getY(), c.center.getZ()) : new BlockPos(c.center.getX(), c.center.getY(), b.minZ() + 3);
+                BlockPos hi = alongX ? new BlockPos(b.maxX() - 3, c.center.getY(), c.center.getZ()) : new BlockPos(c.center.getX(), c.center.getY(), b.maxZ() - 3);
+                boolean nearLo = p.blockPosition().distSqr(lo) <= p.blockPosition().distSqr(hi);
+                nearEnd = nearLo ? lo : hi;
+                farEnd = nearLo ? hi : lo;
+            }
+            default -> { }
+        }
+        log("set piece {}", piece);
     }
 
     /** A boss fight: the mod's boss, its traits and the run's rules. {@link Delve} still decides when the boss is dead. */
@@ -565,6 +624,26 @@ final class Fight {
     /** Where a foe stands: shooters up high, quick ones through a far doorway (after the first wave), the room's own markers, else open floor away from the player. */
     private BlockPos place(Director.Spawn s, ServerPlayer p, Set<BlockPos> taken) {
         BlockPos me = p.blockPosition();
+        if (piece == Piece.GAUNTLET && farEnd != null && nearEnd != null && !s.elite()) {           // each wave further along the hall, ahead of the player
+            double along = Math.min(1, 0.35 + 0.25 * waveNo);
+            BlockPos aim = new BlockPos((int) Mth.lerp(along, nearEnd.getX(), farEnd.getX()), nearEnd.getY(), (int) Mth.lerp(along, nearEnd.getZ(), farEnd.getZ()));
+            BlockPos best = null;
+            for (int i = 0; i < 24; i++) {
+                BlockPos b = c.low.get(r.nextInt(c.low.size()));
+                if (taken.contains(b) || b.distSqr(me) < 36) continue;
+                if (best == null || b.distSqr(aim) < best.distSqr(aim)) best = b;
+            }
+            if (best != null) {
+                taken.add(best);
+                return best;
+            }
+        }
+        if (piece == Piece.PINCER && !s.elite() && s.role() != Theme.Role.RANGED && !c.entries.isEmpty()) {   // through the doors, all sides at once
+            List<Integer> doors = new ArrayList<>(c.entries.keySet());
+            int d = doors.get(taken.size() % doors.size());
+            BlockPos b = pick(c.entries.get(d), me, 16, taken);
+            if (b != null) return b;
+        }
         boolean shooter = s.role() == Theme.Role.RANGED || s.role() == Theme.Role.SUPPORT;
         if (shooter && !c.high.isEmpty()) {
             BlockPos b = pick(c.high, me, 16, taken);

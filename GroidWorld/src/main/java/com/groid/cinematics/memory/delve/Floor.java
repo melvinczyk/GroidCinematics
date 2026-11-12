@@ -62,6 +62,8 @@ final class Floor {
         /** The named foe of a miniboss, guardian, optional boss or boss room: an {@link Encounters} variant id, or null (the set has none). */
         @Nullable String foe;
         boolean cleared, visited, visitedHazards;
+        /** Left calm on purpose (FloorLife): nothing but the room, a breather. */
+        boolean calm;
 
         Chamber(int idx, Layout.Placed at, Theme.Piece piece) {
             this.idx = idx;

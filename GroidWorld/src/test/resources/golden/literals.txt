@@ -1,4 +1,4 @@
-815	
+817	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -819,7 +819,7 @@
 1	 |%s (%.1f %.1f %.1f) %.1fx%.1f
 4	 ~
 1	 ~-
-2	 · 
+3	 · 
 1	 · Deep
 1	 × 
 1	 • 
@@ -1382,7 +1382,7 @@
 1	.walk
 1	.wav
 1	.zip
-44	/
+45	/
 1	/=
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
@@ -1801,7 +1801,7 @@
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
 1	><
-45	?
+46	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 6	???
@@ -3123,7 +3123,7 @@
 1	Forgotten: 
 1	Form 
 1	Found
-1	Found 
+2	Found 
 1	Fourth move
 1	Fraction of damage dealt to a body segment that is passed on to his
 1	Fractured Heaven — Cathedral Rupture
@@ -4307,7 +4307,7 @@
 3	L
 1	LANCE
 1	LANTERN
-1	LARGE
+2	LARGE
 1	LAUGH/JOKE
 1	LAVA. Out. Now. Please.
 1	LEVEL
@@ -6537,7 +6537,7 @@
 1	Use: enter the dungeon
 1	Usual junk
 4	V
-1	VERTICAL
+2	VERTICAL
 1	VI
 1	VII
 1	VIII
@@ -7387,6 +7387,7 @@
 1	[delve-flow] could not write the report
 1	[delve-flow] floor {} room {}
 1	[delve-flow] {}
+1	[delve-life] floor {}: {} breakables, {} traps, {} cracked walls, {} challenges, locked {}, {} patrols, {} calm of {} rooms
 1	[delve]   not reached: {}
 1	[delve] Apotheosis loot unavailable ({}): gear stays plain
 1	[delve] cannot read classes.json
@@ -7418,6 +7419,7 @@
 1	[delve] set {}: seal {} is not a block here, using stone bricks
 1	[delve] the Minotaur could not be woken; the run is called off and the orb given back
 1	[delve] the Minotaur is gone ({})
+1	[delve] the floor's life could not be laid out
 1	[delve] the run broke
 1	[delve] {}
 1	[delve] {} cells walled where the floor showed the outside
@@ -8148,6 +8150,7 @@
 1	alexscaves:luxtructosaurus_roar
 1	alexscaves:luxtructosaurus_stomp
 2	alexscaves:luxtructosaurus_summon
+2	alexscaves:metal_barrel
 1	alexscaves:mine_guardian_scan
 1	alexscaves:nuclear_explosion_ringing
 1	alexscaves:nuclear_explosion_rumble
@@ -8171,6 +8174,7 @@
 3	alexscaves:tremorzilla_stomp
 1	alexscaves:tremorzilla_stomp_attack
 1	alexscaves:tremorzilla_tail_attack
+1	alexscaves:waste_drum
 1	alexsmobs
 2	alexsmobs:void_worm
 5	alive
@@ -8642,7 +8646,7 @@
 2	archaicPhase
 2	archaicRaidAlive
 2	archaicRaidTotal
-4	archaion
+5	archaion
 1	archaion Path: [length=
 1	archaion/ancient_keep/main_path
 1	archaion/arena_mainhall
@@ -10825,7 +10829,7 @@
 1	coopScaling
 2	coordinates
 1	coords
-4	copper
+5	copper
 3	copper_monstrosity
 1	copy
 1	coral_golem
@@ -10892,6 +10896,7 @@
 1	coz
 1	crab
 1	crack
+1	cracked_
 1	cracked_ground
 2	craft
 1	crafting
@@ -11376,6 +11381,7 @@
 2	deep_no
 1	deepdarkestspawn
 1	deepdarkestspwansecondphase
+1	deepslate
 1	deepslate_hologram
 1	deepslate_pillar
 2	deepslate_sentinel
@@ -11974,6 +11980,7 @@
 1	dwarven_spider_mining
 1	dwarven_spider_summoning_staff
 1	dwarven_spider_walk
+1	dwemer
 1	dwemer_axe
 1	dwemer_dagger
 1	dwemer_mace
@@ -13064,6 +13071,7 @@
 2	floor 
 1	flop
 2	flow
+1	flow_
 1	flow_%d_%02d.png
 1	flow_boss_%d.png
 1	flower
@@ -17241,7 +17249,7 @@
 1	magma_block
 1	magma_surge
 2	magma_wave
-1	magnetic
+2	magnetic
 3	magnetic_ring2
 2	magnetic_ring3
 2	magnitude
@@ -17599,6 +17607,7 @@
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
 3	minecraft:ash
+1	minecraft:barrel
 20	minecraft:big_smoke_
 7	minecraft:block.amethyst_block.break
 17	minecraft:block.amethyst_block.chime
@@ -17680,6 +17689,7 @@
 1	minecraft:boss_overlay
 1	minecraft:chest[facing=north]{Items:[{Slot:0b,id:\\"minecraft:diamond\\",Count:3b}]}
 1	minecraft:chests/simple_dungeon
+4	minecraft:decorated_pot
 1	minecraft:elder_guardian
 1	minecraft:empty
 2	minecraft:end_rod
@@ -18291,6 +18301,7 @@
 1	netherexp:red_smoke
 3	netherexp:small_soul_fire_flame
 1	netherexp:soul_ember
+1	netherexp:stacked_bones
 1	netherfused_gem
 5	netherite
 1	netherite monstrosity
@@ -18536,7 +18547,7 @@
 2	nobody likes you
 1	nocine
 1	noise
-25	none
+26	none
 1	none loaded
 1	nonesuch
 1	noo
@@ -20338,7 +20349,7 @@
 1	salute
 3	salvo
 1	samurai
-5	sanctum
+7	sanctum
 1	sanctumEnvoy
 1	sanctumEnvoyChanceMultiplier
 1	sanctumEnvoyCooldownMinutes
@@ -20523,6 +20534,7 @@
 1	set a timer
 1	set a waypoint
 1	set an alarm
+1	set piece {}
 1	set timer
 1	set waypoint
 1	setAnimation
@@ -23151,7 +23163,7 @@
 6	tower
 2	tower_attack
 1	town
-1	toxic
+2	toxic
 4	tp 
 1	tp @e[tag=fxcam,limit=1] %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	tp @e[type=alexscaves:luxtructosaurus,limit=1] 

@@ -55,6 +55,39 @@ public final class Delve {
     private record Ped(int group, BlockPos pos, @Nullable Entity label, @Nullable Entity icon, BooleanSupplier pick, Map<BlockPos, BlockState> restore, Shrines.Tier tier,
                        Reliquary.Shown shown) {}
 
+    /** What the floor holds between its fights (FloorLife): breakables, traps, patrols, cracked walls, challenges, a locked room, the tally. */
+    @Nullable private FloorLife life;
+
+    private FloorLife.Host lifeHost() {
+        return new FloorLife.Host() {
+            public void award(int n, Vec3 at) {
+                Delve.this.award(n, at);
+            }
+
+            public void find(BlockPos at, Shrines.Tier t) {
+                Delve.this.find(at, t);
+            }
+
+            public void dropKey(Vec3 at) {
+                Delve.this.dropKey(at);
+            }
+
+            public boolean spendKey(ServerPlayer p) {
+                return Delve.this.spendKey(p);
+            }
+
+            @Nullable
+            public Mob spawn(BlockPos at, boolean elite, ServerPlayer p) {
+                Director.Spawn sp = elite ? director.hunter(theme, depth(), rnd) : director.one(theme, depth(), 5, rnd);
+                return sp == null ? null : Spawner.spawn(level, at, sp, depth(), null, unquiet, p, director.mobLevel(depth()));
+            }
+
+            public int depth() {
+                return Delve.this.depth();
+            }
+        };
+    }
+
     /** The reward the player last right-clicked, taken on the next tick (Reliquary: nothing is taken by walking over it). */
     @Nullable private Ped clicked;
 
@@ -883,6 +916,13 @@ public final class Delve {
         floor = Floor.build(level, theme, o, Flow.script(theme.flow(), size, floorNo, floorNo > 0 || rnd.nextBoolean(), floorNo > 0 && (sureNemesis || rnd.nextInt(2) == 0), rnd), floorNo == Plan.FLOORS - 1, rnd);
         if (floor == null) throw new IllegalStateException("the floor could not be laid out");
         plan();
+        if (life != null) life.clear();
+        life = new FloorLife(level, lifeHost(), theme, rnd);
+        try {
+            life.setup(floor, floorNo, p);
+        } catch (RuntimeException e) {
+            GroidCinematics.LOG.error("[delve] the floor's life could not be laid out", e);
+        }
         clearedHere = 0;
         secretKeyGiven = false;
         gateOpen = false;
@@ -1025,6 +1065,7 @@ public final class Delve {
         try {
             collect(p);
             wander(p);
+            if (life != null && floor != null) life.tick(p);
             return step(p);
         } catch (RuntimeException e) {
             GroidCinematics.LOG.error("[delve] the run broke", e);
@@ -1167,6 +1208,7 @@ public final class Delve {
      */
     private void quietRoom(ServerPlayer p, Floor.Chamber c) {
         c.cleared = true;
+        if (c.calm) return;                                                                         // a breather (FloorLife)
         if (c.low.isEmpty()) return;
         boolean passage = c.kind == RoomKind.PASSAGE;
         if (!passage && c.low.size() > 60 && rnd.nextInt(100) < 18) {                             // a lair (Lair): something sleeps on a find at the room's far side
@@ -1176,7 +1218,7 @@ public final class Delve {
             return;
         }
         if (rnd.nextInt(100) < (passage ? 30 : c.kind == RoomKind.HALL ? 45 : 55)) {
-            roam(p, c, 2 + rnd.nextInt(2) + (c.kind == RoomKind.HALL ? 1 : 0) + depth() / 8);
+            roam(p, c, 3 + rnd.nextInt(3) + (c.kind == RoomKind.HALL ? 1 : 0) + depth() / 6);
             return;
         }
         if (rnd.nextInt(100) < (passage ? 15 : 50)) cache(p, c);
@@ -1360,7 +1402,12 @@ public final class Delve {
 
     /** The player struck {@code pos} (from {@link DelveEvents}): true when it was a nest of the fight, and the blow is spent on it. */
     boolean strike(ServerPlayer p, BlockPos pos) {
-        return fight != null && fight.strike(p, pos);
+        return fight != null && fight.strike(p, pos) || life != null && life.strike(p, pos);
+    }
+
+    /** A right-click on a block of the floor's (a brazier, a lock, a bell). */
+    boolean use(ServerPlayer p, BlockPos pos) {
+        return life != null && life.use(p, pos);
     }
 
     private void bossIn(ServerPlayer p, Floor.Chamber c) {
@@ -2253,6 +2300,7 @@ public final class Delve {
         secrets.clear();
         hazards.clear();
         for (Lair l : lairs) if (l.guard != null) l.guard.discard();
+        if (life != null) life.clear();
         lairs.clear();
         for (Wander w : wanderers) w.m().discard();
         wanderers.clear();
@@ -2422,7 +2470,7 @@ public final class Delve {
             Floor.Chamber c = fighting != null ? fighting : last;
             int boons = 0;
             for (int n : build.stacks.values()) boons += n;
-            m = new CineNetwork.DelveHud(true, theme.name(), c == null ? "" : fight != null && c == fighting ? fight.label() : c.kind.label, c != null && c.mutator != null ? c.mutator.label : "", floorNo + 1, Plan.FLOORS, fragments, f[1], quota(), f[0],
+            m = new CineNetwork.DelveHud(true, theme.name() + (life == null || life.tally().isEmpty() ? "" : " · " + life.tally()), c == null ? "" : fight != null && c == fighting ? fight.label() : c.kind.label, c != null && c.mutator != null ? c.mutator.label : "", floorNo + 1, Plan.FLOORS, fragments, f[1], quota(), f[0],
                     fight == null ? 0 : fight.alive(), boons, build.curses.size(), gateOpen, state != State.ROAM);
         }
         if (!m.equals(lastHud)) {
