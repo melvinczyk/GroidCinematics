@@ -42,6 +42,7 @@ public final class KotmFx {
     public static final RegistryObject<EntityType<KotmVortexEntity>> VORTEX = KotmRegistry.projectile("fx_vortex", KotmVortexEntity::new, 2.0F, 4.0F);
     public static final RegistryObject<EntityType<KotmArcEntity>> ARC = KotmRegistry.projectile("fx_arc", KotmArcEntity::new, 0.5F, 0.5F);
     public static final RegistryObject<EntityType<KotmShieldEntity>> SHIELD = KotmRegistry.projectile("fx_shield", KotmShieldEntity::new, 1.0F, 1.0F);
+    public static final RegistryObject<EntityType<KotmPropEntity>> PROP = KotmRegistry.projectile("fx_prop", KotmPropEntity::new, 1.0F, 1.0F);
     public static final RegistryObject<EntityType<KotmPortalEntity>> PORTAL = KotmRegistry.projectile("fx_portal", KotmPortalEntity::new, 1.0F, 1.0F);
 
     /** What the kit does on a client's screen (set by the client's init; nothing on a server). */
@@ -315,6 +316,18 @@ public final class KotmFx {
         s.owner(by).palette(p).life(ticks);
         by.level().addFreshEntity(s);
         return s;
+    }
+
+    /** A beast's own piece of attack art (see {@link KotmPropEntity}): kind, its animation, scale, facing, glow, life in ticks. */
+    public static KotmPropEntity prop(LivingEntity by, String kind, Vec3 at, float scale, float yaw, float pitch, boolean glow, int ticks) {
+        KotmPropEntity e = PROP.get().create(by.level());
+        if (e == null) return null;
+        e.setPos(at);
+        e.set(kind, "play", scale, yaw, pitch, glow);
+        e.owner(by);
+        e.life(ticks);
+        by.level().addFreshEntity(e);
+        return e;
     }
 
     public static KotmPortalEntity portal(LivingEntity by, Vec3 at, float size, int ticks, boolean blue) {

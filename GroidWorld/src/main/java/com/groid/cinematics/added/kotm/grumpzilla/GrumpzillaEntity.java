@@ -85,12 +85,13 @@ public class GrumpzillaEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // the Warden's kit (2026-11-08): the jaw, the sonic boom, hunting by sound, the sculk; the older moves below stay as rare fillers
+        // its own kit (2026-11-08): its own art (KotmPropEntity, tools/port_kotm_props.py); the shared moves below are rare fillers
         a.add(Attack.ranged("sonic_boom", 4, 48, 9, 110, 44, t -> sonicBoom(t)));
         a.add(Attack.melee("jaw_crunch", 10, 8, 90, 50, t -> jawCrunch(t)));
         a.add(Attack.ranged("blind_hunt", 0, 60, 4, 400, 30, t -> blindHunt()));
-        a.add(Attack.ranged("sculk_bloom", 0, 40, 5, 220, 56, t -> sculkBloom(t)));
+        a.add(Attack.ranged("sculk_bloom", 0, 40, 6, 200, 50, t -> sculkBloom(t)));
         a.add(Attack.melee("tail_scythe", 12, 6, 80, 30, t -> tailScythe()));
+        a.add(Attack.ranged("deep_dark_collapse", 0, 70, 7, 420, 96, t -> deepDarkCollapse()).rage());
         // third wave: the atomic breath swept a full circle, a sculk fissure, slams marching on the target, a grab and a body slam.
         a.add(Attack.ranged("atomic_sweep", 0, 40, 1, 260, 84, t -> { play("k_breath", 84); spinBeam(4.2, 7.6, 16, 84, 1.4F, 40, 56, 5.5F); }));
         a.add(Attack.ranged("sculk_fissure", 6, 40, 1, 140, 34, t -> move("k_stomp", 30, 6, () -> fissure(t, 32, 12, 26, net.minecraft.world.level.block.Blocks.SCULK.defaultBlockState()))));
@@ -136,115 +137,6 @@ public class GrumpzillaEntity extends KotmBeast {
         }));
         a.add(Attack.ranged("crushing_leap", 16, 44, 1, 200, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 7, 44))));
         a.add(Attack.ranged("roar", 0, 64, 1, 360, 40, t -> roar()));
-        a.add(Attack.ranged("deep_dark_collapse", 0, 70, 7, 420, 96, t -> deepDarkCollapse()).rage());
-    }
-
-    // ---- the Warden's kit -------------------------------------------------------------------------------------------------------------
-
-    private Vec3 mouth() {
-        return ahead(getBbWidth() * 0.55 + 1.5, getBbHeight() * 0.72, 0);
-    }
-
-    /** The jaw drops, the chest charges, then a ray of sound: rings of force burst one after another down the line, through walls and armour. */
-    private void sonicBoom(LivingEntity t) {
-        faceNow(t);
-        play("k_breath", 44);
-        root(40);
-        sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_CHARGE, 6F, 0.6F);
-        Vec3 from = mouth();
-        Vec3 dir = t.getEyePosition().subtract(from).normalize();
-        KotmFx.lane(this, position(), getYRot(), 40, 3.5, 22, palette());
-        after(22, () -> {
-            sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM, 8F, 0.55F);
-            KotmFx.shake(server(), position(), 40, 1.4F, 12);
-            for (int i = 0; i < 12; i++) {
-                int n = i;
-                after(i / 2, () -> {
-                    Vec3 at = from.add(dir.scale(3 + n * 3.2));
-                    KotmFx.blast(this, at, 2.2 + n * 0.12, dmg(26), false, palette());
-                    for (LivingEntity v : KotmFx.around(level(), this, at, 3.0)) {
-                        v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 80, 0));
-                        KotmFx.fling(v, from, 1.6, 0.5);
-                    }
-                });
-            }
-        });
-    }
-
-    /** Lunges jaw-first; if the bite lands it holds the victim in its mouth, shakes it and spits it away. */
-    private void jawCrunch(LivingEntity t) {
-        faceNow(t);
-        play("k_lunge", 24);
-        lungeAt(t, 10, 1.8, 3.5, 20);
-        after(16, () -> {
-            if (t.isAlive() && distanceTo(t) < getBbWidth() * 0.5 + 5) {
-                play("k_grab", 30);
-                sound(net.minecraft.sounds.SoundEvents.WARDEN_ATTACK_IMPACT, 4F, 0.6F);
-                grab(t, 8, getBbHeight() * 0.7, 22, 34);
-            }
-        });
-    }
-
-    /** Darkness falls on everyone near; for eight seconds it hunts by sound: whoever moves gets a sonic burst under their feet. */
-    private void blindHunt() {
-        play("roar", 30);
-        sound(net.minecraft.sounds.SoundEvents.WARDEN_ROAR, 6F, 0.5F);
-        for (LivingEntity v : KotmFx.around(level(), this, position(), 48))
-            v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 180, 0));
-        addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 160, 1, false, false));
-        for (int i = 1; i <= 8; i++) after(20 * i, () -> {
-            for (LivingEntity v : KotmFx.around(level(), this, position(), 48)) {
-                if (Math.hypot(v.getX() - v.xo, v.getZ() - v.zo) < 0.08 || v.isCrouching()) continue;    // still or sneaking: unheard
-                sound(net.minecraft.sounds.SoundEvents.WARDEN_TENDRIL_CLICKS, 4F, 0.7F);
-                Vec3 at = v.position();
-                KotmFx.ring(this, at, 3.5, 12, palette());
-                after(12, () -> KotmFx.blast(this, at.add(0, 1, 0), 3.5, dmg(22), false, palette()));
-            }
-        });
-    }
-
-    /** Sculk floods out from its feet in rings; shriekers' tendrils burst up round the target. */
-    private void sculkBloom(LivingEntity t) {
-        play("k_stomp", 30);
-        sound(net.minecraft.sounds.SoundEvents.SCULK_SHRIEKER_SHRIEK, 6F, 0.5F);
-        for (int ring = 0; ring < 3; ring++) {
-            int r = ring;
-            after(8 + r * 10, () -> {
-                int n = 6 + r * 4;
-                for (int i = 0; i < n; i++) {
-                    double a = 2 * Math.PI * i / n + r;
-                    KotmFx.zone(this, position().add(Math.cos(a) * (6 + r * 7), 0, Math.sin(a) * (6 + r * 7)), 3.5, 160, 2, dmg(3), palette());
-                }
-            });
-        }
-        after(30, () -> { LivingEntity tt = getTarget(); if (tt != null) spikeCageOf(tt, 7, 4.5, 7.5F, dmg(26), net.minecraft.world.level.block.Blocks.SCULK.defaultBlockState()); });
-    }
-
-    /** A full turn on the spot, the tail low as a scythe: crescents fly out all round at shin height, a ring follows. */
-    private void tailScythe() {
-        play("k_spin", 30);
-        after(6, () -> spinFor(16));
-        after(10, () -> { slashRing(10, 1.2, 9, dmg(24)); KotmFx.wave(this, position(), 16, 1.2, 1.6, dmg(18), palette()); });
-    }
-
-    /** The ultimate: everything goes dark, it roots and draws in sound (everyone near pulled toward it), then one sonic shockwave over the whole arena. */
-    private void deepDarkCollapse() {
-        play("k_cast", 90);
-        root(90);
-        sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_CHARGE, 8F, 0.4F);
-        for (LivingEntity v : KotmFx.around(level(), this, position(), 64))
-            v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 160, 0));
-        KotmFx.ring(this, position(), 30, 60, palette());
-        pullIn(30, 50, 0);
-        for (int i = 0; i < 5; i++) after(10 + i * 10, () -> KotmFx.blast(this, position().add(0, getBbHeight() * 0.6, 0), 3 + random.nextInt(3), 0, false, palette()));
-        after(62, () -> {
-            sound(net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM, 10F, 0.35F);
-            KotmFx.blast(this, position().add(0, 2, 0), 12, dmg(70), false, palette());
-            KotmFx.wave(this, position(), 42, 1.3, 4.0, dmg(40), palette());
-            KotmFx.wave(this, position(), 30, 0.9, 2.5, dmg(25), palette());
-            KotmFx.crater(server(), position(), 6, 40);
-            KotmFx.shake(server(), position(), 70, 2.5F, 40);
-        });
     }
 
     @Override
@@ -544,5 +436,132 @@ public class GrumpzillaEntity extends KotmBeast {
             if (hardened(b) || b.is(Blocks.SCULK_SENSOR) || b.is(Blocks.SCULK_SHRIEKER)) continue;
             s.setBlock(p, random.nextInt(3) == 1 ? Blocks.SCULK_VEIN.defaultBlockState() : Blocks.SCULK.defaultBlockState(), 3);
         }
+    }
+
+    // ---- its own kit --------------------------------------------------------------------------------------------------------------------
+
+    private Vec3 mouth() {
+        return ahead(getBbWidth() * 0.55 + 1.5, getBbHeight() * 0.72, 0);
+    }
+
+    /** The jaw drops and sound gathers in it (rings shrinking into the mouth), then the boom: rings of sound fly down the line, widening, through walls and armour. */
+    private void sonicBoom(LivingEntity t) {
+        faceNow(t);
+        play("k_breath", 44);
+        root(40);
+        sound(SoundEvents.WARDEN_SONIC_CHARGE, 6F, 0.6F);
+        for (int i = 0; i < 4; i++) after(i * 5, () -> { var r = KotmFx.prop(this, "grump/sonic_ring", mouth(), 3.0F - 0.5F, getYRot(), 90, true, 12); if (r != null) r.ride(new Vec3(0, getBbHeight() * 0.72, getBbWidth() * 0.55 + 1.5)); });
+        after(22, () -> {
+            faceNow(t);
+            Vec3 from = mouth();
+            Vec3 dir = t.getEyePosition().subtract(from).normalize();
+            float yaw = (float) (Math.atan2(-dir.x, dir.z) * 180 / Math.PI);
+            sound(SoundEvents.WARDEN_SONIC_BOOM, 8F, 0.55F);
+            KotmFx.shake(server(), position(), 40, 1.4F, 12);
+            for (int i = 0; i < 12; i++) {
+                int n = i;
+                after(n / 2, () -> {
+                    Vec3 at = from.add(dir.scale(3 + n * 3.4));
+                    KotmFx.prop(this, "grump/sonic_ring", at, 1.6F + n * 0.25F, yaw, 90, true, 16);
+                    for (LivingEntity v : KotmFx.around(level(), this, at, 2.6 + n * 0.15)) {
+                        KotmFx.hit(this, v, dmg(26), true);
+                        v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 80, 0));
+                        KotmFx.fling(v, from, 1.6, 0.5);
+                    }
+                });
+            }
+        });
+    }
+
+    /** Lunges jaw-first; if the bite lands it holds the victim in its mouth, shakes it and spits it away. */
+    private void jawCrunch(LivingEntity t) {
+        faceNow(t);
+        play("k_lunge", 24);
+        lungeAt(t, 10, 1.8, 3.5, 20);
+        after(16, () -> {
+            if (t.isAlive() && distanceTo(t) < getBbWidth() * 0.5 + 5) {
+                play("k_grab", 30);
+                sound(SoundEvents.WARDEN_ATTACK_IMPACT, 4F, 0.6F);
+                grab(t, 8, getBbHeight() * 0.7, 22, 34);
+            }
+        });
+    }
+
+    /** Darkness on everyone near; for eight seconds it hunts by sound: whoever moves (not sneaking) has a sculk tentacle burst up under them. */
+    private void blindHunt() {
+        play("roar", 30);
+        sound(SoundEvents.WARDEN_ROAR, 6F, 0.5F);
+        for (LivingEntity v : KotmFx.around(level(), this, position(), 48))
+            v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 180, 0));
+        addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 160, 1, false, false));
+        for (int i = 1; i <= 8; i++) after(20 * i, () -> {
+            for (LivingEntity v : KotmFx.around(level(), this, position(), 48)) {
+                if (Math.hypot(v.getX() - v.xo, v.getZ() - v.zo) < 0.08 || v.isCrouching()) continue;
+                sound(SoundEvents.WARDEN_TENDRIL_CLICKS, 4F, 0.7F);
+                Vec3 at = onGround(v.position());
+                prop("grump/sculk_tentacle", at, 2.4F, random.nextFloat() * 360, 40, false);
+                after(6, () -> hitAt(at, 2.2, dmg(22), 0.2, 1.4));
+            }
+        });
+    }
+
+    /** Sculk floods out (pools) and a ring of sculk tentacles whips up round the target, closing in. */
+    private void sculkBloom(LivingEntity t) {
+        play("k_stomp", 30);
+        sound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 6F, 0.5F);
+        for (int ring = 0; ring < 2; ring++) {
+            int r = ring;
+            after(6 + r * 10, () -> { int n = 8 + r * 4; for (int i = 0; i < n; i++) { double a2 = 2 * Math.PI * i / n + r; KotmFx.zone(this, position().add(Math.cos(a2) * (6 + r * 7), 0, Math.sin(a2) * (6 + r * 7)), 3.5, 160, 2, dmg(3), palette()); } });
+        }
+        Vec3 c = t.position();
+        for (int i = 0; i < 8; i++) {
+            double a2 = Math.PI / 4 * i;
+            int n = i;
+            after(14 + n * 2, () -> {
+                Vec3 at = onGround(c.add(Math.cos(a2) * 4.5, 0, Math.sin(a2) * 4.5));
+                prop("grump/sculk_tentacle", at, 2.8F, (float) (-a2 * 180 / Math.PI) + 90, 40, false);
+                hitAt(at, 2.0, dmg(14), 0.4, 1.0);
+            });
+        }
+        after(34, () -> hitAt(c, 4.5, dmg(26), 0, 1.6));
+    }
+
+    /** A full turn with the tail low: sculk tentacles burst up in a ring where it sweeps, everyone close thrown out. */
+    private void tailScythe() {
+        play("k_spin", 30);
+        after(6, () -> spinFor(16));
+        for (int i = 0; i < 10; i++) {
+            double a2 = 2 * Math.PI * i / 10;
+            after(8 + i, () -> prop("grump/sculk_tentacle", onGround(position().add(Math.cos(a2) * (getBbWidth() * 0.5 + 5), 0, Math.sin(a2) * (getBbWidth() * 0.5 + 5))), 2.6F, (float) (-a2 * 180 / Math.PI), 36, false));
+        }
+        after(10, () -> hitAt(position(), getBbWidth() * 0.5 + 7, dmg(26), 1.8, 0.6));
+    }
+
+    /** The ultimate: dark, everything pulled in, a forest of sculk tentacles rising in rings, then three rings of sound across the arena. */
+    private void deepDarkCollapse() {
+        play("k_cast", 90);
+        root(90);
+        sound(SoundEvents.WARDEN_SONIC_CHARGE, 8F, 0.4F);
+        for (LivingEntity v : KotmFx.around(level(), this, position(), 64))
+            v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 160, 0));
+        pullIn(30, 50, 0);
+        for (int r = 0; r < 3; r++) { int rr = r; after(rr * 14, () -> { int n = 10 + rr * 4; for (int i = 0; i < n; i++) { double a2 = 2 * Math.PI * i / n; prop("grump/sculk_tentacle", onGround(position().add(Math.cos(a2) * (9 + rr * 7), 0, Math.sin(a2) * (9 + rr * 7))), 3.2F, (float) (-a2 * 180 / Math.PI), 60, false); } }); }
+        after(62, () -> {
+            sound(SoundEvents.WARDEN_SONIC_BOOM, 10F, 0.35F);
+            for (int i = 0; i < 3; i++) { int n = i; after(n * 5, () -> KotmFx.prop(this, "grump/sonic_ring", position().add(0, 1 + n * 2, 0), 6F + n * 2, 0, 0, true, 16)); }
+            hitAt(position(), 30, dmg(55), 2.4, 1.0);
+            KotmFx.crater(server(), position(), 6, 40);
+            KotmFx.shake(server(), position(), 70, 2.5F, 40);
+        });
+    }
+
+    @Override
+    protected String[][] bodyBlows() {
+        return new String[][] {
+                {"chomp", "attack_1", "1.2", "0.5", "bite"},
+                {"claw_rake", "attack_2", "1.0", "0.5", "swipe"},
+                {"skull_bash", "attack_3", "1.2", "0.55", "slam"},
+                {"tail_lash", "attack_4", "1.2", "0.5", "around"}
+        };
     }
 }

@@ -81,9 +81,10 @@ public class LucimusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
-        a.add(Attack.ranged("judgement", 6, 60, 8, 140, 40, t -> { play("k_cast", 40); Vec3 c = t.position(); for (int i = 0; i < 6; i++) { double a2 = Math.PI / 3 * i; KotmFx.skyBeam(this, c.add(Math.cos(a2) * 5, 0, Math.sin(a2) * 5), 40, 18, 20, 2F, dmg(24), palette()); } KotmFx.skyBeam(this, c, 40, 30, 24, 3.5F, dmg(40), palette()); }));
-        a.add(Attack.ranged("radiance", 0, 30, 5, 180, 40, t -> { play("k_brace", 40); after(16, () -> { for (LivingEntity v : KotmFx.around(level(), this, position(), 30)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 50, 0)); KotmFx.blast(this, position().add(0, getBbHeight() * 0.5, 0), 9, dmg(30), false, palette()); }); }));
+        // its own kit (2026-11-08): its own art (KotmPropEntity, tools/port_kotm_props.py); the shared moves below are rare fillers
+        a.add(Attack.ranged("judgement", 6, 60, 8, 140, 44, t -> judgement(t)));
+        a.add(Attack.ranged("radiance", 0, 30, 5, 180, 40, t -> radiance()));
+        a.add(Attack.ranged("dawnbreaker", 0, 72, 7, 420, 90, t -> dawnbreaker(t)).rage());
         // third wave: holy lightning, the holy beam swept round, a blink through a gate of light, a celestial shield, a vortex of light.
         a.add(Attack.ranged("holy_lightning", 6, 64, 1, 170, 44, t -> { play("k_rise", 44); lightning(t, 8, 9, 4, 28, 2); }));
         a.add(Attack.ranged("holy_sweep", 0, 44, 1, 240, 80, t -> { play("k_breath", 80); spinBeam(4.0, 6.0, 16, 80, 1.4F, 44, 56, 5F); }));
@@ -108,7 +109,6 @@ public class LucimusEntity extends KotmBeast {
         a.add(Attack.ranged("holy_beam", 8, 64, 1, 200, 80, t -> { play("k_breath", 80); beamAt(4.0, 6.0, 16, 80, 1.6F, 66, 66, 1.8F); }));
         a.add(Attack.ranged("dive", 12, 50, 1, 160, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.8, 6.5, 40); }));
         a.add(Attack.ranged("starfall", 8, 64, 1, 170, 70, t -> { play("k_cast", 70); for (int i = 0; i < 4; i++) after(12 + i * 10, () -> lob(t, ahead(0, 12, 0), 4, 14, 1.1F, 20, 4)); }));
-        a.add(Attack.ranged("dawnbreaker", 0, 72, 7, 420, 90, t -> dawnbreaker(t)).rage());
     }
 
     @Override
@@ -263,13 +263,43 @@ public class LucimusEntity extends KotmBeast {
         playSound(LucimusReg.WALK.get(), 0.15F, 1.0F);
     }
 
-    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+    // ---- its own kit --------------------------------------------------------------------------------------------------------------------
 
-    /** Gathers the dawn above itself, then brings it down: one vast beam of light onto the target, rings of light running out from it. */
+    /** Small suns kindle in the sky round the target, then each brings down a beam; the last and biggest on the target. */
+    private void judgement(LivingEntity t) {
+        play("k_cast", 44);
+        Vec3 c = onGround(t.position());
+        for (int i = 0; i < 6; i++) { double a2 = Math.PI / 3 * i; Vec3 at = c.add(Math.cos(a2) * 5, 0, Math.sin(a2) * 5);
+            prop("luci/sun", at.add(0, 18, 0), 2F, 0, 40, true);
+            after(18 + i * 2, () -> KotmFx.skyBeam(this, at, 18, 0, 16, 2F, dmg(24), palette())); }
+        prop("luci/sun", c.add(0, 20, 0), 4F, 0, 50, true);
+        after(34, () -> KotmFx.skyBeam(this, c, 20, 0, 20, 3.5F, dmg(40), palette()));
+    }
+
+    /** A sun blazes up in its chest: everyone near is blinded and burned. */
+    private void radiance() {
+        play("k_brace", 40);
+        var s = prop("luci/sun", position().add(0, getBbHeight() * 0.5, 0), 3F, 0, 40, true);
+        if (s != null) s.ride(new Vec3(0, getBbHeight() * 0.5, 1));
+        after(16, () -> { for (LivingEntity v : KotmFx.around(level(), this, position(), 30)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 50, 0));
+            hitAt(position(), 10, dmg(30), 1.4, 0.6); });
+    }
+
+    /** Gathers the dawn: a sun swelling above it, then one vast beam of light onto the target. */
     private void dawnbreaker(LivingEntity t) {
         play("k_rise", 90); root(90);
-        for (int i = 0; i < 6; i++) after(i * 8, () -> KotmFx.blast(this, position().add(0, getBbHeight() + 6, 0), 2 + random.nextInt(3), 0, false, palette()));
+        var s = prop("luci/sun", position().add(0, getBbHeight() + 8, 0), 10F, 0, 80, true);
+        if (s != null) s.ride(new Vec3(0, getBbHeight() + 8, 0));
         after(50, () -> { LivingEntity tt = getTarget(); if (tt == null) return; Vec3 c = tt.position(); KotmFx.skyBeam(this, c, 80, 20, 40, 9F, dmg(60), palette());
-            for (int i = 0; i < 3; i++) after(22 + i * 8, () -> KotmFx.wave(this, c, 26, 1.1, 2.5, dmg(24), palette())); });
+            after(22, () -> hitAt(c, 14, dmg(30), 1.6, 0.8)); });
+    }
+
+    @Override
+    protected String[][] bodyBlows() {
+        return new String[][] {
+                {"holy_bite", "attack", "1.0", "0.5", "bite"},
+                {"wing_cleave", "attack2", "2.2", "0.5", "swipe"},
+                {"tail_smite", "k_swipe", "1.2", "0.5", "around"}
+        };
     }
 }

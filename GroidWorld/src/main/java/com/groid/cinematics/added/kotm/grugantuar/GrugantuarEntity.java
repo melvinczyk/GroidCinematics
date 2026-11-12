@@ -66,10 +66,11 @@ public class GrugantuarEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        // its own kit (2026-11-08): its own art (KotmPropEntity, tools/port_kotm_props.py); the shared moves below are rare fillers
         a.add(Attack.melee("piston_uppercut", 9, 8, 80, 30, t -> move("k_swipe", 28, 12, () -> { if (distanceTo(t) < getBbWidth() * 0.5 + 6) { KotmFx.hit(this, t, dmg(30), true); KotmFx.fling(t, position(), 0.6, 2.4); KotmFx.blast(this, t.position().add(0, 1, 0), 3.5, 0, false, palette()); sound(net.minecraft.sounds.SoundEvents.PISTON_EXTEND, 6F, 0.5F); } })));
         a.add(Attack.ranged("tesla_cage", 6, 40, 6, 160, 40, t -> { play("k_cast", 40); Vec3 c = t.position(); for (int i = 0; i < 4; i++) { double a2 = Math.PI / 2 * i; Vec3 p = c.add(Math.cos(a2) * 6, 0, Math.sin(a2) * 6); KotmFx.pillar(this, p, 6, 1.2F, 10, dmg(10)); after(14 + i * 3, () -> teslaBurst(p.add(0, 5, 0), 7, dmg(18))); } }));
         a.add(Attack.ranged("reactor_vent", 0, 24, 5, 200, 50, t -> { play("k_brace", 50); root(40); for (int i = 0; i < 6; i++) after(6 + i * 6, () -> { double a2 = random.nextDouble() * Math.PI * 2; KotmFx.zone(this, position().add(Math.cos(a2) * 8, 0, Math.sin(a2) * 8), 4, 140, 1, dmg(4), palette()); KotmFx.blast(this, position().add(0, getBbHeight(), 0), 3, dmg(10), false, palette()); }); }));
+        a.add(Attack.ranged("missile_storm", 10, 64, 7, 160, 56, t -> missileStorm(t)));
         // third wave: tesla arcs off its reactor, homing missiles out of the rails, a grab-and-slam, an energy shield that bursts.
         a.add(Attack.melee("tesla_burst", 16, 1, 120, 30, t -> { play("k_cast", 30); after(10, () -> teslaBurst(ahead(0, 5, 0), 18, 22)); after(18, () -> teslaBurst(ahead(0, 5, 0), 18, 16)); }));
         a.add(Attack.ranged("homing_missiles", 8, 64, 1, 160, 48, t -> { play("k_mortar", 48); root(48); for (int i = 0; i < 8; i++) { int k = i; after(10 + i * 4, () -> shoot(t, ahead(-1.5, 9.5, k % 2 == 0 ? 1.3 : -1.3), 0.7F, 0.55F, 14, 2.5F, 0.09)); } }));
@@ -384,5 +385,41 @@ public class GrugantuarEntity extends KotmBeast {
             s.sendParticles(ParticleTypes.END_ROD, tx, ty, tz, 250, 4.0D, 4.0D, 4.0D, 0.04D);
             s.sendParticles(ParticleTypes.LAVA, tx, ty, tz, 250, 3.0D, 3.0D, 3.0D, 0.05D);
         });
+    }
+
+    // ---- its own kit --------------------------------------------------------------------------------------------------------------------
+
+    /** The rails open: eight missiles climb out of its back, turn over and dive onto the target in a ripple of blasts. */
+    private void missileStorm(LivingEntity t) {
+        faceNow(t);
+        play("k_mortar", 56);
+        root(50);
+        for (int i = 0; i < 8; i++) {
+            int n = i;
+            after(6 + n * 4, () -> {
+                Vec3 from = ahead(-1, getBbHeight() + 1, (n % 2 == 0 ? -1 : 1) * 1.8);
+                var m = KotmFx.prop(this, "grug/missile", from, 1.6F, getYRot(), -90, false, 12);
+                if (m != null) m.drift(new Vec3(0, 0.9, 0));
+                sound(net.minecraft.sounds.SoundEvents.FIREWORK_ROCKET_LAUNCH, 4F, 0.6F);
+                after(12, () -> { LivingEntity tt = getTarget(); if (tt == null) return;
+                    Vec3 top = from.add(0, 10.8, 0);
+                    Vec3 aim = tt.position().add((random.nextDouble() - 0.5) * 6, 0, (random.nextDouble() - 0.5) * 6);
+                    Vec3 d = aim.subtract(top); int ticks = (int) Math.max(6, d.length() / 1.6);
+                    var m2 = KotmFx.prop(this, "grug/missile", top, 1.6F, (float) (Math.atan2(-d.x, d.z) * 180 / Math.PI), 60, false, ticks + 1);
+                    if (m2 != null) m2.drift(d.scale(1.0 / ticks));
+                    after(ticks, () -> { KotmFx.blast(this, aim.add(0, 1, 0), 4, dmg(22), false, palette()); KotmFx.crater(server(), aim, 2, 10); }); });
+            });
+        }
+    }
+
+    @Override
+    protected String[][] bodyBlows() {
+        return new String[][] {
+                {"piston_jab", "attack", "0.5", "0.5", "bite"},
+                {"cross", "attack2", "0.8", "0.5", "swipe"},
+                {"hammer_fist", "attack3", "1.5", "0.55", "slam"},
+                {"backhand", "attack5", "0.8", "0.5", "swipe"},
+                {"quake_stomp", "attack6", "1.5", "0.55", "around"}
+        };
     }
 }

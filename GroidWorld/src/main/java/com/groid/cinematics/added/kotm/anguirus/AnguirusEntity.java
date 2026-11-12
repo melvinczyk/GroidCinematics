@@ -86,9 +86,11 @@ public class AnguirusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        // its own kit (2026-11-08): its own art (KotmPropEntity, tools/port_kotm_props.py); the shared moves below are rare fillers
         a.add(Attack.ranged("ball_rush", 6, 44, 8, 120, 50, t -> { setSprinting(true); for (int i = 0; i < 3; i++) after(i * 15, () -> { LivingEntity tt = getTarget(); if (tt != null) lungeAt(tt, 4, 2.6, 4, 28); }); after(48, () -> setSprinting(false)); }));
-        a.add(Attack.ranged("geode_burst", 0, 20, 6, 160, 40, t -> { play("k_brace", 40); for (int i = 0; i < 8; i++) { double a2 = Math.PI / 4 * i; KotmFx.pillarOf(this, position().add(Math.cos(a2) * 5, 0, Math.sin(a2) * 5), 5F, 1.2F, 8, dmg(16), net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()); } after(26, () -> { sound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_BREAK, 6F, 0.5F); slashRing(12, 1.5, 7, dmg(22)); }); }));
+        a.add(Attack.ranged("geode_burst", 0, 20, 6, 160, 40, t -> geodeBurst()));
+        a.add(Attack.ranged("crystal_march", 6, 44, 7, 130, 36, t -> crystalMarch(t)));
+        a.add(Attack.ranged("geode_heart", 0, 60, 7, 420, 80, t -> geodeHeart(t)).rage());
         // third wave: its shell as a shield that bursts in crystal, an amethyst fissure, a marching quake, a crystal tornado.
         a.add(Attack.ranged("shell_shield", 0, 64, 3, 360, 64, t -> { play("k_brace", 64); root(64); shield(60, 26); after(60, () -> spikeStar(6, 4, 2.4, 5, 20)); }));
         a.add(Attack.ranged("amethyst_fissure", 6, 40, 1, 140, 34, t -> move("k_stomp", 30, 6, () -> fissure(t, 30, 12, 24, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()))));
@@ -106,7 +108,6 @@ public class AnguirusEntity extends KotmBeast {
         a.add(Attack.ranged("rolling_charge", 4, 26, 1, 90, 24, t -> { play("k_lunge", 24); lungeAt(t, 7, 2.4, 4, 30); }));
         a.add(Attack.ranged("body_slam", 10, 40, 1, 160, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 6, 36))));
         a.add(Attack.ranged("crystal_volley", 8, 56, 1, 150, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(0, 4, 0), 4, 12, 0.9F, 16, 3.5F)); }));
-        a.add(Attack.ranged("geode_heart", 0, 60, 7, 420, 80, t -> geodeHeart(t)).rage());
     }
 
     @Override
@@ -304,13 +305,38 @@ public class AnguirusEntity extends KotmBeast {
         playSound(AnguirusReg.WALK.get(), 0.15F, 1.0F);
     }
 
-    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+    // ---- its own kit --------------------------------------------------------------------------------------------------------------------
 
-    /** Curls into a geode: a crystal dome, the ground ringed with amethyst, a rising chime, then the whole geode bursts outward. */
+    /** Amethyst clusters erupt round it in two rings. */
+    private void geodeBurst() {
+        play("k_brace", 40);
+        for (int r = 0; r < 2; r++) { int rr = r; after(8 + rr * 8, () -> { int n = 8 + rr * 4; for (int i = 0; i < n; i++) { double a2 = 2 * Math.PI * i / n + rr; Vec3 at = onGround(position().add(Math.cos(a2) * (getBbWidth() * 0.5 + 2 + rr * 4), 0, Math.sin(a2) * (getBbWidth() * 0.5 + 2 + rr * 4))); prop("angu/crystal", at, 2.2F, random.nextFloat() * 360, 50, false); }
+            sound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_BREAK, 6F, 0.5F); hitAt(position(), getBbWidth() * 0.5 + 3 + rr * 4, dmg(22), 1.0, 1.2); }); }
+    }
+
+    /** A line of amethyst clusters marches out at the target, each bigger than the last. */
+    private void crystalMarch(LivingEntity t) {
+        faceNow(t);
+        play("k_stomp", 30);
+        Vec3 d = t.position().subtract(position()).multiply(1, 0, 1).normalize();
+        for (int i = 0; i < 8; i++) { int n = i; after(8 + n * 3, () -> { Vec3 at = onGround(position().add(d.scale(getBbWidth() * 0.5 + 2 + n * 3))); prop("angu/crystal", at, 1.6F + n * 0.25F, random.nextFloat() * 360, 50, false); hitAt(at, 2.2, dmg(20), 0.3, 1.3); sound(net.minecraft.sounds.SoundEvents.AMETHYST_CLUSTER_BREAK, 3F, 0.6F); }); }
+    }
+
+    /** Curls into a geode: a crystal dome, clusters caging the target, a rising chime, then rings of clusters bursting outward. */
     private void geodeHeart(LivingEntity t) {
         play("k_brace", 80); root(80); shield(60, dmg(40));
         for (int i = 0; i < 6; i++) after(i * 10, () -> sound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, 6F, 0.5F + 0.15F * (tickCount % 6)));
-        spikeCageOf(t, 10, 5, 7F, dmg(20), net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState());
-        after(62, () -> { spikeStar(12, 6, 2.4, 6F, dmg(26)); KotmFx.wave(this, position(), 30, 1.2, 3, dmg(30), palette()); });
+        Vec3 c = onGround(t.position());
+        for (int i = 0; i < 8; i++) { double a2 = Math.PI / 4 * i; prop("angu/crystal", onGround(c.add(Math.cos(a2) * 4, 0, Math.sin(a2) * 4)), 2.6F, (float) (-a2 * 180 / Math.PI), 70, false); }
+        for (int r = 0; r < 3; r++) { int rr = r; after(62 + rr * 5, () -> { int n = 10 + rr * 4; for (int i = 0; i < n; i++) { double a2 = 2 * Math.PI * i / n; prop("angu/crystal", onGround(position().add(Math.cos(a2) * (6 + rr * 6), 0, Math.sin(a2) * (6 + rr * 6))), 2.4F, random.nextFloat() * 360, 40, false); } hitAt(position(), 6 + rr * 6, dmg(26), 1.2, 1.2); }); }
+    }
+
+    @Override
+    protected String[][] bodyBlows() {
+        return new String[][] {
+                {"shell_bite", "attack", "0.7", "0.5", "bite"},
+                {"claw_swipe", "attack2", "0.8", "0.5", "swipe"},
+                {"shell_slam", "attack3", "1.5", "0.55", "slam"}
+        };
     }
 }

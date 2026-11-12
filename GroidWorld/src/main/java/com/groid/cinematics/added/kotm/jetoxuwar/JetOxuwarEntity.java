@@ -73,10 +73,11 @@ public class JetOxuwarEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        // its own kit (2026-11-08): its own art (KotmPropEntity, tools/port_kotm_props.py); the shared moves below are rare fillers
         a.add(Attack.ranged("afterburner_charge", 6, 44, 7, 120, 30, t -> { play("k_lunge", 24); lungeAt(t, 8, 3.0, 4.5, 30); for (int i = 0; i < 10; i++) after(8 + i, () -> KotmFx.zone(this, position(), 2.5, 100, 3, dmg(4), palette())); }));
-        a.add(Attack.ranged("lightning_rod", 6, 56, 6, 160, 40, t -> { play("k_cast", 40); sound(net.minecraft.sounds.SoundEvents.TRIDENT_THUNDER, 5F, 1F); lightning(t, 6, 6, 5, dmg(20), 3); }));
-        a.add(Attack.ranged("turbine_vortex", 0, 30, 5, 200, 50, t -> { play("k_spin", 50); tornadoes(1, 6, 16, 120, dmg(5)); pullIn(20, 40, 0); }));
+        a.add(Attack.ranged("lightning_rod", 6, 56, 7, 140, 40, t -> lightningRod(t)));
+        a.add(Attack.ranged("turbine_vortex", 0, 30, 5, 200, 60, t -> turbineVortex()));
+        a.add(Attack.ranged("supersonic", 0, 60, 7, 400, 80, t -> supersonic(t)).rage());
         // third wave: a missile swarm, a drill spin that bores forward, a grab and throw, a sonic boom across the field.
         a.add(Attack.ranged("missile_swarm", 8, 64, 1, 170, 40, t -> { play("battle_cry", 40); for (int i = 0; i < 10; i++) { int k = i; after(6 + i * 3, () -> shoot(t, ahead(-1, 5.5, k % 2 == 0 ? 1.4 : -1.4).add(0, k * 0.2, 0), 0.75F, 0.5F, 12, 2.5F, 0.1)); } }));
         a.add(Attack.ranged("drill_spin", 4, 24, 1, 140, 40, t -> { play("k_spin", 26); faceNow(t); spinFor(30); for (int i = 0; i < 6; i++) after(i * 5, () -> { Vec3 f = ahead(1, 0, 0).subtract(position()).normalize(); LivingEntity tt = getTarget(); if (tt != null) { faceNow(tt); } setDeltaMovement(getLookAngle().multiply(1, 0, 1).normalize().scale(1.4).add(0, 0.05, 0)); slashRing(6, 2, 6, 16); }); }));
@@ -99,7 +100,6 @@ public class JetOxuwarEntity extends KotmBeast {
         a.add(Attack.ranged("thruster_beam", 6, 50, 1, 200, 60, t -> { play("k_breath", 60); beamAt(1.6, 4.8, 12, 60, 1.0F, 48, 48, 2.6F); }));
         a.add(Attack.ranged("rocket_leap", 12, 44, 1, 160, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 9, 5.5, 34))));
         a.add(Attack.ranged("flak_barrage", 10, 50, 1, 150, 40, t -> { play("battle_cry", 40); for (int i = 0; i < 4; i++) { int k = i; after(6 + i * 7, () -> shoot(t, ahead(1, 5.5, k % 2 == 0 ? 1.5 : -1.5), 1.1F, 0.7F, 14, 3, 0.04)); } }));
-        a.add(Attack.ranged("supersonic", 0, 60, 7, 400, 80, t -> supersonic(t)).rage());
     }
 
     @Override
@@ -261,12 +261,46 @@ public class JetOxuwarEntity extends KotmBeast {
         }
     }
 
-    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+    // ---- its own kit --------------------------------------------------------------------------------------------------------------------
 
-    /** Breaks the sound barrier: five passes straight through the target, a boom and a ring at each. */
+    /** Its copper body draws the storm: bolts strike round the target one after another, then one on it, a shockwave where it hits. */
+    private void lightningRod(LivingEntity t) {
+        play("k_cast", 40);
+        sound(SoundEvents.TRIDENT_THUNDER, 5F, 1.2F);
+        Vec3 c = t.position();
+        for (int i = 0; i < 5; i++) {
+            double a2 = 2 * Math.PI * i / 5;
+            Vec3 at = onGround(c.add(Math.cos(a2) * 5, 0, Math.sin(a2) * 5));
+            after(6 + i * 4, () -> { prop("jet/lightning_strike", at, 2.5F, 0, 20, true); hitAt(at, 2.5, dmg(16), 0.3, 0.8); sound(SoundEvents.LIGHTNING_BOLT_THUNDER, 3F, 1.4F); });
+        }
+        after(32, () -> { LivingEntity tt = getTarget(); Vec3 at = onGround(tt != null ? tt.position() : c);
+            prop("jet/lightning_strike", at, 4F, 0, 20, true); prop("jet/lightning_shockwave", at, 3F, 0, 20, true); hitAt(at, 5, dmg(30), 1.2, 0.8); });
+    }
+
+    /** Its turbines spin up: a whirlwind round it drags everyone in, then throws them out. */
+    private void turbineVortex() {
+        play("k_spin", 60);
+        root(60);
+        var v = prop("jet/turbine", position(), 4.5F, 0, 60, false);
+        if (v != null) v.ride(Vec3.ZERO);
+        pullIn(22, 50, dmg(1));
+        after(52, () -> hitAt(position(), 9, dmg(28), 2.2, 1.2));
+    }
+
+    /** Breaks the sound barrier: five passes straight through the target, a boom of lightning at each. */
     private void supersonic(LivingEntity t) {
         play("battle_cry", 20);
         for (int i = 0; i < 5; i++) after(16 + i * 12, () -> { LivingEntity tt = getTarget(); if (tt == null) return; play("k_lunge", 12); lungeAt(tt, 2, 3.6, 4, 24);
-            after(6, () -> { sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 5F, 1.6F); KotmFx.wave(this, position(), 14, 1.4, 2, dmg(16), palette()); }); });
+            after(6, () -> { sound(SoundEvents.GENERIC_EXPLODE, 5F, 1.6F); prop("jet/lightning_shockwave", onGround(position()), 3.5F, 0, 20, true); hitAt(position(), 7, dmg(16), 1.2, 0.5); }); });
+    }
+
+    @Override
+    protected String[][] bodyBlows() {
+        return new String[][] {
+                {"rocket_jab", "attack_1", "1.0", "0.5", "bite"},
+                {"jet_kick", "attack_2", "1.8", "0.5", "around"},
+                {"uppercut", "attack_3", "1.0", "0.5", "slam"},
+                {"elbow_sweep", "attack_4", "1.5", "0.5", "swipe"}
+        };
     }
 }

@@ -62,6 +62,7 @@ public final class KotmFxRenderers {
         e.registerEntityRenderer(KotmFx.TELEGRAPH.get(), Telegraph::new);
         e.registerEntityRenderer(KotmFx.DEBRIS.get(), Debris::new);
         e.registerEntityRenderer(KotmFx.PORTAL.get(), Portal::new);
+        e.registerEntityRenderer(KotmFx.PROP.get(), PropRenderer::new);
         e.registerEntityRenderer(KotmFx.ZONE.get(), Zone::new);
         e.registerEntityRenderer(KotmFx.VORTEX.get(), Vortex::new);
         e.registerEntityRenderer(KotmFx.ARC.get(), Arc::new);

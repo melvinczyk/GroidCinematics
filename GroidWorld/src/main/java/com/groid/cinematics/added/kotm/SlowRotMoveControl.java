@@ -32,7 +32,13 @@ public class SlowRotMoveControl extends MoveControl {
         float want = (float) (Mth.atan2(dz, dx) * (180F / (float) Math.PI)) - 90.0F;
         if (additionalRot < 1.0F) additionalRot += 0.1F;
         float before = this.mob.getYRot();
+        float err = Math.abs(Mth.wrapDegrees(want - before));
         super.tick();
-        this.mob.setYRot(this.rotlerp(before, want, 5.0F + additionalRot * 5.0F));
+        this.mob.setYRot(this.rotlerp(before, want, 9.0F + additionalRot * 9.0F));
+        this.mob.yBodyRot = this.mob.getYRot();
+        // turn first: little headway while it faces away, full once it faces its way (no wide arcs round the target)
+        float go = err > 100 ? 0.1F : err > 45 ? 0.45F : 1.0F;
+        this.mob.setSpeed(this.mob.getSpeed() * go);
+        this.mob.setZza(this.mob.getSpeed());
     }
 }

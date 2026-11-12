@@ -63,10 +63,11 @@ public class FishNectraEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        // its own kit (2026-11-08): its own art (KotmPropEntity, tools/port_kotm_props.py); the shared moves below are rare fillers
         a.add(Attack.ranged("stinger_lance", 6, 40, 8, 100, 30, t -> { play("k_dive", 30); diveAt(t, 10, 1.6, 3, 26); after(16, () -> { if (t.isAlive() && distanceTo(t) < 6) t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 100, 2)); }); }));
-        a.add(Attack.ranged("honey_trap", 6, 44, 6, 160, 30, t -> { play("k_cast", 30); after(10, () -> { KotmFx.zone(this, t.position(), 4, 160, 0, dmg(3), palette()); spikeCageOf(t, 6, 3.5, 4F, dmg(12), net.minecraft.world.level.block.Blocks.HONEYCOMB_BLOCK.defaultBlockState()); }); }));
+        a.add(Attack.ranged("honey_trap", 6, 44, 7, 150, 30, t -> honeyTrap(t)));
         a.add(Attack.ranged("hive_call", 0, 60, 4, 300, 30, t -> { play("k_cast", 30); swarm(t, 6); }));
+        a.add(Attack.ranged("queens_wrath", 0, 64, 7, 420, 70, t -> queensWrath(t)).rage());
         // third wave: a mana tornado, chain lightning from her antennae, three dives in a row, a royal guard (shield).
         a.add(Attack.ranged("mana_tornado", 6, 50, 1, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(1, 2.2F, 12, 150, 22)); }));
         a.add(Attack.ranged("antenna_arcs", 4, 30, 1, 140, 36, t -> { play("k_cast", 36); for (int i = 0; i < 3; i++) after(8 + i * 8, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.arc(this, ahead(1.5, 3.5, 0), tt.getBoundingBox().getCenter(), dmg(18), 2, palette(), null); }); }));
@@ -84,7 +85,6 @@ public class FishNectraEntity extends KotmBeast {
         a.add(Attack.ranged("mana_beam", 6, 56, 1, 200, 60, t -> { play("k_breath", 60); beamAt(2.0, 2.6, 14, 60, 1.0F, 56, 50, 2.4F); }));
         a.add(Attack.ranged("dive", 10, 44, 1, 150, 32, t -> { play("k_dive", 32); diveAt(t, 8, 1.6, 5, 32); }));
         a.add(Attack.ranged("homing_stingers", 8, 60, 1, 140, 50, t -> { play("k_cast", 50); for (int i = 0; i < 6; i++) { int k = i; after(8 + i * 5, () -> shoot(t, ahead(0.5, 2.5, (k % 3 - 1) * 1.2), 0.85F, 0.6F, 12, 2.5F, 0.07)); } }));
-        a.add(Attack.ranged("queens_wrath", 0, 64, 7, 420, 70, t -> queensWrath(t)).rage());
     }
 
     @Override
@@ -233,13 +233,32 @@ public class FishNectraEntity extends KotmBeast {
         return FishNectraReg.ROAR.get();
     }
 
-    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+    // ---- its own kit --------------------------------------------------------------------------------------------------------------------
 
-    /** The queen's wrath: the hive pours out, honey floods the ground round the target and stingers rain on it. */
+    /** Honey floods under the target and crystals of honey burst up round it, holding it fast. */
+    private void honeyTrap(LivingEntity t) {
+        play("k_cast", 30);
+        Vec3 c = onGround(t.position());
+        KotmFx.zone(this, c, 4, 160, 0, dmg(3), palette());
+        for (int i = 0; i < 6; i++) { double a2 = Math.PI / 3 * i; Vec3 at = onGround(c.add(Math.cos(a2) * 3.2, 0, Math.sin(a2) * 3.2)); after(10 + i, () -> prop("nectra/honey_spike", at, 1.8F, (float) (-a2 * 180 / Math.PI), 50, false)); }
+        after(12, () -> hitAt(c, 3.5, dmg(16), 0, 0.6));
+    }
+
+    /** The hive pours out; rings of honey crystals burst up round the target, closing in. */
     private void queensWrath(LivingEntity t) {
         play("k_rise", 60);
         swarm(t, 8);
-        for (int i = 0; i < 6; i++) { double a2 = Math.PI / 3 * i; KotmFx.zone(this, t.position().add(Math.cos(a2) * 5, 0, Math.sin(a2) * 5), 3.5, 200, 0, dmg(3), palette()); }
-        after(20, () -> skyRain(t, 16, 9, 40, 1.0F, dmg(18), 2.5F, net.minecraft.world.level.block.Blocks.HONEYCOMB_BLOCK.defaultBlockState(), 1));
+        Vec3 c = onGround(t.position());
+        for (int r = 2; r >= 0; r--) { int rr = r; after((2 - rr) * 12, () -> { int n = 6 + rr * 4; for (int i = 0; i < n; i++) { double a2 = 2 * Math.PI * i / n; prop("nectra/honey_spike", onGround(c.add(Math.cos(a2) * (3 + rr * 4), 0, Math.sin(a2) * (3 + rr * 4))), 2F, random.nextFloat() * 360, 40, false); } hitAt(c, 3 + rr * 4, dmg(20), 0.2, 1.0); }); }
+    }
+
+    @Override
+    protected String[][] bodyBlows() {
+        return new String[][] {
+                {"mandible", "attack", "0.8", "0.5", "bite"},
+                {"sting", "attack2", "1.5", "0.55", "slam"},
+                {"wing_swat", "attack3", "1.2", "0.5", "swipe"},
+                {"fin_spin", "attack4", "0.8", "0.5", "around"}
+        };
     }
 }

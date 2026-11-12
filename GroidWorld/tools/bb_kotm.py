@@ -33,6 +33,10 @@ def ev(js):
 
 
 def paths(model):
+    if model.startswith('fx:'):      # a beast's attack prop (tools/port_kotm_props.py)
+        kind = model[3:]
+        return (os.path.join(RES, 'geo', 'kotm_fx', kind + '.geo.json'), os.path.join(RES, 'animations', 'kotm_fx', kind + '.animation.json'),
+                os.path.join(RES, 'textures', 'kotm', 'fx', kind + '.png'))
     sub, name = model.split('/')
     geo = os.path.join(RES, 'geo', 'kotm', sub, name + '.geo.json')
     anim = os.path.join(RES, 'animations', 'kotm', sub, os.environ.get('ANIM', name) + '.animation.json')

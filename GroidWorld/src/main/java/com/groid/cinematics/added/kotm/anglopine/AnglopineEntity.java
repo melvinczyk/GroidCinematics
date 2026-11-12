@@ -70,10 +70,11 @@ public class AnglopineEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
-        a.add(Attack.ranged("abyss_maw", 0, 26, 7, 140, 44, t -> { play("k_cast", 20); pullIn(22, 24, 0); after(24, () -> { play("k_lunge", 20); lungeAt(t, 2, 1.6, 4, 34); }); }));
-        a.add(Attack.ranged("quill_barrage", 6, 50, 7, 110, 34, t -> { faceNow(t); play("k_spin", 30); for (int i = 0; i < 12; i++) after(6 + i * 2, () -> shoot(t, ahead(1, 3, (random.nextDouble() - 0.5) * 4), 1.8F, 0.5F, dmg(10), 1.5F, 0.02)); }));
-        a.add(Attack.ranged("sand_ambush", 8, 48, 6, 200, 50, t -> sandAmbush(t)));
+        // its own kit (2026-11-08): its own art (KotmPropEntity, tools/port_kotm_props.py); the shared moves below are rare fillers
+        a.add(Attack.ranged("abyss_maw", 0, 26, 7, 140, 50, t -> abyssMaw(t)));
+        a.add(Attack.ranged("quill_line", 6, 40, 7, 110, 34, t -> quillLine(t)));
+        a.add(Attack.ranged("sand_ambush", 8, 48, 6, 200, 56, t -> sandAmbush(t)));
+        a.add(Attack.ranged("anglers_abyss", 0, 60, 7, 420, 90, t -> anglersAbyss(t)).rage());
         // third wave: a quill tornado, rows of spikes marching out, a grab and a slam, a sand fissure.
         a.add(Attack.ranged("quill_tornado", 6, 50, 1, 220, 40, t -> { play("k_cast", 44); after(14, () -> tornadoes(1, 2.5F, 14, 160, 26)); }));
         a.add(Attack.ranged("spike_rows", 6, 40, 1, 150, 30, t -> move("k_stomp", 30, 10, () -> { for (int i = -1; i <= 1; i++) { setYRot(getYRot() + i * 22); spikeLine(t, 8, 2.6, 2, 5, 22); } })));
@@ -96,7 +97,6 @@ public class AnglopineEntity extends KotmBeast {
         a.add(Attack.ranged("roll", 10, 50, 1, 200, 40, t -> startRoll()));
         a.add(Attack.ranged("leap", 14, 44, 1, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 6, 40))));
         a.add(Attack.ranged("quill_volley", 8, 50, 1, 150, 44, t -> { play("k_cast", 44); for (int i = 0; i < 3; i++) after(8 + i * 9, () -> lob(t, ahead(0, 6, 0), 5, 12, 0.6F, 12, 2.5F)); }));
-        a.add(Attack.ranged("anglers_abyss", 0, 60, 7, 420, 80, t -> anglersAbyss(t)).rage());
     }
 
     @Override
@@ -279,22 +279,51 @@ public class AnglopineEntity extends KotmBeast {
         playSound(AnglopineReg.WALK.get(), 10.0F, 1.0F);
     }
 
-    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+    // ---- its own kit --------------------------------------------------------------------------------------------------------------------
 
-    /** Sinks into the sand, gone; a ring of cracks under the target, then it bursts up through them in a column of sand and quills. */
-    private void sandAmbush(LivingEntity t) {
-        play("k_stomp", 20); root(46);
-        after(10, () -> { addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.INVISIBILITY, 30, 0, false, false)); KotmFx.crater(server(), position(), 3, 16); });
-        after(18, () -> { LivingEntity tt = getTarget(); if (tt == null) return; Vec3 at = tt.position(); KotmFx.ring(this, at, 4, 18, palette());
-            after(18, () -> { teleportTo(at.x, at.y, at.z); KotmFx.blast(this, at.add(0, 1, 0), 5, dmg(38), false, palette()); spikeCageOf(tt, 8, 3.5, 6F, dmg(20), net.minecraft.world.level.block.Blocks.SANDSTONE.defaultBlockState()); KotmFx.crater(server(), at, 3, 20); }); });
+    /** A sandstorm whirls up round it, pulling everyone toward its jaws, then it lunges. */
+    private void abyssMaw(LivingEntity t) {
+        play("k_cast", 24);
+        var s = prop("angl/sandstorm", position(), 4F, 0, 40, false);
+        if (s != null) s.ride(Vec3.ZERO);
+        pullIn(22, 30, 0);
+        after(28, () -> { play("k_lunge", 20); lungeAt(t, 2, 1.6, 4, 34); });
     }
 
-    /** Its lure lights in the dark: everything goes black but the lure, the sand drains toward it, then quills burst out all round. */
+    /** Quills burst up out of the sand in a line racing at the target. */
+    private void quillLine(LivingEntity t) {
+        faceNow(t);
+        play("k_stomp", 30);
+        Vec3 d = t.position().subtract(position()).multiply(1, 0, 1).normalize();
+        for (int i = 0; i < 10; i++) { int n = i; after(8 + n * 2, () -> { Vec3 at = onGround(position().add(d.scale(getBbWidth() * 0.5 + 2 + n * 2.6))); prop("angl/quills", at, 1.8F, random.nextFloat() * 360, 30, false); hitAt(at, 2, dmg(18), 0.2, 1.4); }); }
+    }
+
+    /** Sinks into the sand; sand columns erupt round the target and it bursts up through the middle in a crown of quills. */
+    private void sandAmbush(LivingEntity t) {
+        play("k_stomp", 20); root(52);
+        after(8, () -> addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.INVISIBILITY, 36, 0, false, false)));
+        after(16, () -> { LivingEntity tt = getTarget(); if (tt == null) return; Vec3 at = onGround(tt.position());
+            for (int i = 0; i < 6; i++) { double a2 = Math.PI / 3 * i; Vec3 p = onGround(at.add(Math.cos(a2) * 4, 0, Math.sin(a2) * 4)); after(i * 2, () -> { prop("angl/sand_column", p, 2.2F, 0, 40, false); hitAt(p, 2, dmg(12), 0.4, 1.0); }); }
+            after(22, () -> { teleportTo(at.x, at.y, at.z); prop("angl/quills", at, 3F, 0, 40, false); hitAt(at, 5, dmg(38), 1.2, 1.4); KotmFx.crater(server(), at, 3, 20); }); });
+    }
+
+    /** Everything dark but its lure; a great sandstorm drags all toward it, then quills burst up in rings all round. */
     private void anglersAbyss(LivingEntity t) {
-        play("k_cast", 80); root(80);
+        play("k_cast", 90); root(90);
         for (LivingEntity v : KotmFx.around(level(), this, position(), 48)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 120, 0));
         addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 100, 0, false, false));
+        var s = prop("angl/sandstorm", position(), 9F, 0, 70, false);
+        if (s != null) s.ride(Vec3.ZERO);
         pullIn(28, 60, 0);
-        after(60, () -> { spikeStar(10, 7, 2.6, 7F, dmg(30)); KotmFx.wave(this, position(), 30, 1.1, 3, dmg(30), palette()); });
+        for (int r = 0; r < 3; r++) { int rr = r; after(62 + rr * 6, () -> { int n = 10 + rr * 6; for (int i = 0; i < n; i++) { double a2 = 2 * Math.PI * i / n; Vec3 at = onGround(position().add(Math.cos(a2) * (5 + rr * 6), 0, Math.sin(a2) * (5 + rr * 6))); prop("angl/quills", at, 2F, random.nextFloat() * 360, 30, false); } hitAt(position(), 6 + rr * 6, dmg(24), 1.0, 1.2); }); }
+    }
+
+    @Override
+    protected String[][] bodyBlows() {
+        return new String[][] {
+                {"maw_snap", "attack", "0.8", "0.5", "bite"},
+                {"quill_swat", "attack2", "1.5", "0.5", "swipe"},
+                {"body_crush", "attack3", "1.9", "0.55", "slam"}
+        };
     }
 }

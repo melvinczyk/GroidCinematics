@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.kotm.titanosalmon;
 
+import net.minecraft.sounds.SoundEvents;
 import com.groid.cinematics.added.kotm.KotmBeast;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -70,13 +71,6 @@ public class TitanosalmonEntity extends KotmBeast {
         // the chassis' stroll walks a swimmer out of the water; the original's does not
         goalSelector.removeAllGoals(g -> g instanceof WaterAvoidingRandomStrollGoal);
         goalSelector.addGoal(6, new RandomStrollGoal(this, 0.8D));
-        // the original's second melee goal: takes over at 6 blocks when no path can be found
-        goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.0D, false) {
-            @Override
-            protected double getAttackReachSqr(LivingEntity target) {
-                return 36.0D;
-            }
-        });
     }
 
     @Override
@@ -92,11 +86,11 @@ public class TitanosalmonEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
-        a.add(Attack.ranged("upstream_leap", 10, 48, 7, 150, 36, t -> move("k_lunge", 30, 6, () -> { leapAt(t, 14, 7, 40); after(20, () -> { KotmFx.wave(this, position(), 22, 1.0, 3.5, dmg(24), palette()); for (int i = 0; i < 6; i++) { double a2 = Math.PI / 3 * i; KotmFx.zone(this, position().add(Math.cos(a2) * 6, 0, Math.sin(a2) * 6), 3, 120, 4, dmg(3), palette()); } }); })));
-        a.add(Attack.ranged("riptide", 0, 30, 6, 180, 60, t -> { play("k_spin", 60); KotmFx.vortex(this, position(), 10, 8, 0.0F, 60, dmg(6), palette()); pullIn(26, 50, dmg(2)); after(52, () -> KotmFx.blast(this, position().add(0, 2, 0), 8, dmg(36), false, palette())); }));
-        a.add(Attack.ranged("bubble_prison", 6, 44, 5, 180, 40, t -> { play("k_cast", 40); after(10, () -> { t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.LEVITATION, 30, 2)); KotmFx.blast(this, t.position().add(0, 1, 0), 2.5, 0, false, palette()); });
-            after(40, () -> { if (t.isAlive()) { KotmFx.fling(t, t.position().add(0, 3, 0), 0, -3); KotmFx.blast(this, t.position(), 4, dmg(30), false, palette()); } }); }));
+        // its own kit (2026-11-08): its own art (KotmPropEntity, tools/port_kotm_props.py); the shared moves below are rare fillers
+        a.add(Attack.ranged("kraken_slam", 6, 44, 8, 140, 50, t -> krakenSlam(t)));
+        a.add(Attack.ranged("riptide", 0, 30, 6, 180, 60, t -> riptide()));
+        a.add(Attack.ranged("bubble_prison", 6, 44, 5, 180, 40, t -> { play("k_cast", 40); after(10, () -> { t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.LEVITATION, 30, 2)); });
+            after(40, () -> { if (t.isAlive()) { KotmFx.fling(t, t.position().add(0, 3, 0), 0, -3); hitAt(t.position(), 4, dmg(30), 0, 0); prop("salmon/whirlpool", onGround(t.position()), 1.5F, 0, 20, false); } }); }));
         // third wave: water spouts (tornadoes), a frost breath that leaves ice, a grab and a dunk, a tidal charge behind a wall of water.
         a.add(Attack.ranged("water_spouts", 6, 56, 1, 220, 40, t -> { play("k_cast", 40); after(14, () -> tornadoes(2, 2.2F, 14, 150, 24)); }));
         a.add(Attack.ranged("frost_breath", 6, 44, 1, 200, 64, t -> { play("k_breath", 64); beamAt(3.0, 3.2, 14, 64, 1.0F, 44, 40, 2.4F); for (int i = 0; i < 4; i++) after(20 + i * 10, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.zone(this, tt.position(), 4, 140, 4, 4, palette()); }); }));
@@ -292,5 +286,40 @@ public class TitanosalmonEntity extends KotmBeast {
     /** A record put in a jukebox close by sets it off ({@link TitanosalmonReg}). */
     private void dance() {
         play("dance", 81);
+    }
+
+    // ---- its own kit --------------------------------------------------------------------------------------------------------------------
+
+    /** Kraken tentacles rise out of the ground round the target and slam down on it one after another. */
+    private void krakenSlam(LivingEntity t) {
+        play("k_cast", 40);
+        Vec3 c = t.position();
+        for (int i = 0; i < 3; i++) {
+            double a2 = 2 * Math.PI * i / 3 + random.nextDouble();
+            Vec3 at = onGround(c.add(Math.cos(a2) * 6, 0, Math.sin(a2) * 6));
+            float yaw = (float) (Math.atan2(-(c.x - at.x), c.z - at.z) * 180 / Math.PI);
+            after(i * 8, () -> { prop("salmon/tentacle", at, 1.2F, yaw, 60, false); sound(net.minecraft.sounds.SoundEvents.ELDER_GUARDIAN_CURSE, 3F, 0.5F); });
+            after(i * 8 + 24, () -> { Vec3 hit = at.add(c.subtract(at).scale(0.8)); hitAt(hit, 4, dmg(30), 0.6, 1.2); KotmFx.shake(server(), hit, 30, 1.4F, 10); KotmFx.crater(server(), hit, 2, 10); });
+        }
+    }
+
+    /** A whirlpool opens round it, everyone dragged into the turn, then thrown out. */
+    private void riptide() {
+        play("k_spin", 60);
+        root(60);
+        var w = prop("salmon/whirlpool", position(), 5F, 0, 60, false);
+        if (w != null) w.ride(Vec3.ZERO);
+        pullIn(26, 50, dmg(2));
+        after(52, () -> hitAt(position(), 10, dmg(36), 2.0, 1.0));
+    }
+
+    @Override
+    protected String[][] bodyBlows() {
+        return new String[][] {
+                {"jaw_snap", "attack", "0.5", "0.5", "bite"},
+                {"fin_slap", "attack2", "1.1", "0.5", "swipe"},
+                {"headbutt", "attack3", "1.0", "0.5", "slam"},
+                {"thrash", "attack4", "2.8", "0.45", "around"}
+        };
     }
 }

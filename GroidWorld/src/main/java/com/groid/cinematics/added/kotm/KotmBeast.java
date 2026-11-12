@@ -79,6 +79,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     private final List<Attack> attacks = new ArrayList<>();
     private final Map<String, Integer> readyAt = new java.util.HashMap<>();
     private int nextAttackAt = 40;
+    private int rangedReadyAt = 0;
     private boolean enraged;
     private static final java.util.UUID ENRAGE_SPEED = java.util.UUID.fromString("6c1f2b7e-6a0e-4c8f-9f63-1a7a2d0c4e11");
 
@@ -90,6 +91,10 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         this.bossBar = new ServerBossEvent(getDisplayName(), barColor(), BossEvent.BossBarOverlay.PROGRESS);
         registerMoves(moves);
         registerAttacks(attacks);
+        for (String[] b : bodyBlows()) {
+            int ticks = Math.round(Float.parseFloat(b[2]) * 20), at = Math.round(ticks * Float.parseFloat(b[3]));
+            attacks.add(Attack.melee(b[0], meleeRange() + 2, 10, 20 + ticks, ticks, t -> bodyBlow(b[1], ticks, at, b[4], t)));
+        }
         for (Attack a : attacks) moves.putIfAbsent(a.name(), () -> { LivingEntity t = getTarget(); if (t != null) a.run().accept(t); });
     }
 
@@ -132,6 +137,9 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     /** False for a helper or a small phase: no bar on the screen. */
     protected boolean hasBossBar() { return true; }
     protected double meleeSpeed() { return 1.0D; }
+
+    /** Its pace closing on a target (the speed attribute times this): quicker than it was, the gait loop speeds up to match. */
+    public double chaseSpeed() { return meleeSpeed() * 1.7D; }
     /** Squared reach of the melee goal; big bodies need much more than vanilla's. */
     protected double meleeReachSqr(LivingEntity target) { return getBbWidth() * getBbWidth() * 2.0D + target.getBbWidth(); }
     /** Damage this body ignores (the original's {@code hurt} filter). */
@@ -162,7 +170,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     protected void registerAttacks(List<Attack> attacks) {}
 
     /** Ticks of breath between two attacks (shorter once enraged). */
-    protected int attackGap() { return 22; }
+    protected int attackGap() { return 14; }
 
     /** What it does on falling below half health, once (a roar by default). */
     protected void onEnrage() {
@@ -187,6 +195,36 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     /** A multiplier for its blows: up a fifth once enraged. */
     public float dmg(float base) { return base * (enraged ? 1.2F : 1F); }
 
+    // ---- a beast's own art ---------------------------------------------------------------------------------------------------------------
+
+    /** One of its own props (tools/port_kotm_props.py): kind, where, size, facing, life; glowing ones fullbright. */
+    public com.groid.cinematics.added.kotm.fx.KotmPropEntity prop(String kind, Vec3 at, float scale, float yaw, int ticks, boolean glow) {
+        return KotmFx.prop(this, kind, at, scale, yaw, 0, glow, ticks);
+    }
+
+    /** Harm (through armour, as all its blows) and throw everyone of its foes within r of a point. */
+    public void hitAt(Vec3 at, double r, float damage, double out, double up) {
+        for (LivingEntity v : KotmFx.around(level(), this, at, r)) {
+            KotmFx.hit(this, v, damage, true);
+            if (out != 0 || up != 0) KotmFx.fling(v, at, out, up);
+        }
+    }
+
+    /** A prop flown from a point to where the target stands now, at speed blocks a tick; then the hit, at the spot it lands. */
+    public void propShot(String kind, Vec3 from, LivingEntity t, double speed, float scale, boolean glow, java.util.function.Consumer<Vec3> land) {
+        Vec3 to = t.position().add(0, 0.5, 0);
+        Vec3 d = to.subtract(from);
+        int ticks = (int) Math.max(4, Math.min(60, d.length() / speed));
+        var e = KotmFx.prop(this, kind, from, scale, (float) (Math.atan2(-d.x, d.z) * 180 / Math.PI), 0, glow, ticks + 1);
+        if (e != null) e.drift(d.scale(1.0 / ticks));
+        after(ticks, () -> land.accept(to));
+    }
+
+    /** The ground's height under a point (props stand on it). */
+    public Vec3 onGround(Vec3 at) {
+        return new Vec3(at.x, KotmFx.groundY(level(), at.x, at.y + 4, at.z), at.z);
+    }
+
     /** Dev only (-Pautoshot=kotmwalk): the brain picks no attacks, so the beasts just chase and their gaits can be watched. */
     public static boolean devNoAttacks;
 
@@ -210,24 +248,55 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
             if (a.enraged() && !enraged) continue;
             if (d < a.min() || d > a.max()) continue;
             if (readyAt.getOrDefault(a.name(), 0) > age) continue;
+            if (a.ranged() && !a.enraged() && age < rangedReadyAt && !stuck) continue;    // between ranged moves it closes in on foot
             ok.add(a);
-            total += a.weight() * (stuck && a.ranged() ? 4 : 1);
+            total += weightNow(a, d, stuck);
         }
         if (ok.isEmpty()) return;
         int roll = random.nextInt(total);
         Attack pick = ok.get(0);
         for (Attack a : ok) {
-            roll -= a.weight() * (stuck && a.ranged() ? 4 : 1);
+            roll -= weightNow(a, d, stuck);
             if (roll < 0) {
                 pick = a;
                 break;
             }
         }
         lookAt(t, 180, 90);
+        if (devNoAttacks || System.getProperty("kotm.logmoves") != null) com.groid.cinematics.GroidCinematics.LOG.info("[kotm] {} uses {} at {}", getType().getDescriptionId(), pick.name(), String.format("%.1f", d));
         pick.run().accept(t);
         readyAt.put(pick.name(), age + (int) (pick.cooldown() * (enraged ? 0.7F : 1F)));
+        if (pick.ranged()) rangedReadyAt = age + pick.busy() + (enraged ? 70 : 120);
         nextAttackAt = age + pick.busy() + (int) (attackGap() * (enraged ? 0.55F : 1F));
         actingUntil = Math.max(actingUntil, age + pick.busy());
+    }
+
+    /** A move's weight now: far-off targets it cannot reach favour ranged moves; up close its body blows win most of the time. */
+    private int weightNow(Attack a, double d, boolean stuck) {
+        if (stuck && a.ranged()) return a.weight() * 4;
+        if (d <= meleeRange() + 1.5) return a.ranged() ? a.weight() : a.weight() * 5;
+        return a.weight();
+    }
+
+    /**
+     * Its own body blows, each one of the original model's attack animations: {name, animation, length (s), hit at (0..1 of it), kind}; kind is
+     * "bite" (a narrow hit straight ahead), "swipe" (a wide arc ahead), "slam" (heavy, ahead, knocks up and shakes), "around" (all round it: tail, spin, stomp).
+     */
+    protected String[][] bodyBlows() { return new String[0][]; }
+
+    private void bodyBlow(String anim, int ticks, int at, String kind, LivingEntity t) {
+        faceNow(t);
+        play(anim, ticks);
+        float base = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
+        after(at, () -> {
+            double w = getBbWidth() * 0.5;
+            switch (kind) {
+                case "bite" -> { hitAt(ahead(w + 1.5, 1, 0), Math.max(2.5, w * 0.5), dmg(base * 0.9F), 0.8, 0.3); sound(net.minecraft.sounds.SoundEvents.RAVAGER_ATTACK, 3F, 0.6F); }
+                case "swipe" -> { for (int s = -1; s <= 1; s++) hitAt(ahead(w + 1.5, 1, s * (w * 0.6 + 1.5)), Math.max(2.5, w * 0.5), dmg(base * 0.75F), 1.2, 0.4); sound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 3F, 0.5F); }
+                case "slam" -> { hitAt(ahead(w + 2, 0.5, 0), Math.max(3.5, w * 0.7), dmg(base * 1.25F), 0.6, 1.4); KotmFx.shake(server(), position(), 30, 1.4F, 10); KotmFx.crater(server(), ahead(w + 2, 0, 0), 2, 10); sound(net.minecraft.sounds.SoundEvents.IRON_GOLEM_ATTACK, 4F, 0.5F); }
+                default -> { hitAt(position(), w + 4, dmg(base * 0.8F), 1.6, 0.6); KotmFx.shake(server(), position(), 24, 1.0F, 8); sound(net.minecraft.sounds.SoundEvents.RAVAGER_STEP, 4F, 0.5F); }
+            }
+        });
     }
 
     /** About how far its plain blows reach (from its edge). */
@@ -701,20 +770,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, meleeSpeed(), true) {
-            @Override
-            protected double getAttackReachSqr(LivingEntity target) {
-                return meleeReachSqr(target);
-            }
-            @Override
-            public boolean canUse() {
-                return !isRooted() && super.canUse();
-            }
-            @Override
-            public boolean canContinueToUse() {
-                return !isRooted() && super.canContinueToUse();
-            }
-        });
+        this.goalSelector.addGoal(2, new KotmChaseGoal(this));
         this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8D));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
@@ -963,7 +1019,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity {
         if (loop.equals("run") && moving && v < strideSpeed() * 1.3) loop = walkAnim();   // a run loop at walking pace reads as a treadmill: walk
         double ref = strideSpeed() * (loop.contains("run") ? runStride() : 1.0);
         boolean gait = loop.contains("walk") || loop.contains("run") || loop.equals("sneak");
-        double want = !moving || !gait ? 1.0 : Mth.clamp(v / ref, 0.55, 2.2);
+        double want = !moving || !gait ? 1.0 : Mth.clamp(v / ref, 0.55, 2.6);
         animRate += (want - animRate) * 0.25;
         e.getController().setAnimationSpeed(animRate);
         return e.setAndContinue(RawAnimation.begin().thenLoop(loop));

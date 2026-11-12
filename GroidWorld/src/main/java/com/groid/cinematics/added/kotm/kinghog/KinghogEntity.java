@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.kotm.kinghog;
 
+import net.minecraft.sounds.SoundEvents;
 import com.groid.cinematics.added.kotm.KotmBeast;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -69,11 +70,11 @@ public class KinghogEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        // its own kit (2026-11-08): its own art (KotmPropEntity, tools/port_kotm_props.py); the shared moves below are rare fillers
         a.add(Attack.ranged("royal_decree", 0, 60, 4, 500, 40, t -> { play("ferral", 40); sound(net.minecraft.sounds.SoundEvents.PIGLIN_BRUTE_ANGRY, 6F, 0.6F); after(20, () -> brutes(t, 3)); }));
         a.add(Attack.ranged("gold_hurl", 8, 44, 6, 140, 38, t -> { faceNow(t); play("k_throw", 38); boulderAt(t, 22, 6, 1.8F, dmg(30), 5, net.minecraft.world.level.block.Blocks.GOLD_BLOCK.defaultBlockState()); }));
-        a.add(Attack.melee("twin_fists", 10, 9, 60, 34, t -> { faceNow(t); play("k_slam", 34); for (int s = -1; s <= 1; s += 2) { int side = s; after(12 + (side + 1) * 3, () -> { Vec3 p = ahead(5, 0, side * 2.5); KotmFx.blast(this, p, 4, dmg(30), false, palette()); KotmFx.zone(this, p, 3, 100, 3, dmg(4), palette()); KotmFx.crater(server(), p, 2, 8); }); } }));
-        a.add(Attack.ranged("barter_bomb", 6, 40, 5, 160, 30, t -> { play("k_throw", 30); after(12, () -> { var o = KotmFx.orb(this, ahead(2, 5, 0), Vec3.ZERO, 1.4F, dmg(20), 5F, palette()); lobOrb(o, t, 4); o.pool(3); }); }));
+        a.add(Attack.melee("twin_fists", 10, 9, 60, 34, t -> twinFists(t)));
+        a.add(Attack.ranged("nether_throne", 0, 66, 7, 420, 80, t -> netherThrone(t)).rage());
         // third wave: a bull rush across the field three times, a grab and throw, a magma fissure, slams marching on the target.
         a.add(Attack.ranged("bull_rush", 6, 44, 1, 170, 60, t -> { play("k_lunge", 24); for (int i = 0; i < 3; i++) after(i * 18, () -> { LivingEntity tt = getTarget(); if (tt != null) { play("k_lunge", 24); lungeAt(tt, 6, 2.8, 4.5, 32); } }); }));
         a.add(Attack.melee("grab_throw", 7, 1, 140, 46, t -> { play("k_grab", 44); grab(t, 6, 7, 30, 34); }));
@@ -99,7 +100,6 @@ public class KinghogEntity extends KotmBeast {
         a.add(Attack.ranged("leap", 14, 44, 1, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 10, 7, 42))));
         a.add(Attack.ranged("fireball_barrage", 10, 56, 1, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 3; i++) after(10 + i * 10, () -> lob(t, ahead(1, 8, 0), 3, 10, 1.2F, 20, 4)); }));
         a.add(Attack.ranged("roar", 0, 64, 1, 400, 40, t -> roar()));
-        a.add(Attack.ranged("nether_throne", 0, 66, 7, 420, 70, t -> netherThrone(t)).rage());
     }
 
     @Override
@@ -318,29 +318,61 @@ public class KinghogEntity extends KotmBeast {
         return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(grow), e -> e != this && !(e instanceof KotmBeast) && !e.isSpectator() && e.isAlive());
     }
 
-    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+    // ---- its own kit --------------------------------------------------------------------------------------------------------------------
 
-    /** Brutes of his court, sworn to him: they do not turn to zombies here and go for his target. */
+    /** Brutes of his court: each steps out of a soul-flame sigil, sworn to him (they do not turn to zombies here). */
     private void brutes(LivingEntity t, int n) {
         for (int i = 0; i < n; i++) {
-            var b = net.minecraft.world.entity.EntityType.PIGLIN_BRUTE.create(level());
-            if (b == null) continue;
             double a2 = 2 * Math.PI * i / n;
-            b.moveTo(getX() + Math.cos(a2) * 4, getY(), getZ() + Math.sin(a2) * 4, getYRot(), 0);
-            b.setImmuneToZombification(true);
-            b.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_AXE));
-            b.setTarget(t);
-            level().addFreshEntity(b);
-            KotmFx.blast(this, b.position(), 2, 0, false, palette());
+            Vec3 at = onGround(position().add(Math.cos(a2) * 5, 0, Math.sin(a2) * 5));
+            prop("king/soul_sigil", at, 2F, 0, 40, true);
+            after(14, () -> {
+                var b = net.minecraft.world.entity.EntityType.PIGLIN_BRUTE.create(level());
+                if (b == null) return;
+                b.moveTo(at.x, at.y, at.z, getYRot(), 0);
+                b.setImmuneToZombification(true);
+                b.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_AXE));
+                b.setTarget(t);
+                level().addFreshEntity(b);
+            });
         }
     }
 
-    /** The king's throne: the ground round him turns to lava in rings, his court comes, and he pounds the earth four times. */
+    /** Both fists down, left then right: each sends a fire wave rolling out ahead. */
+    private void twinFists(LivingEntity t) {
+        faceNow(t);
+        play("k_slam", 34);
+        for (int s = -1; s <= 1; s += 2) {
+            int side = s;
+            after(12 + (side + 1) * 3, () -> {
+                for (int i = 0; i < 4; i++) { int ii = i; after(ii * 2, () -> { Vec3 at = onGround(ahead(4 + ii * 3.5, 0, side * 2.5)); prop("king/fire_wave", at, 1.6F, getYRot(), 20, true); hitAt(at, 2.6, dmg(ii == 0 ? 30 : 14), 0.6, 0.6); }); }
+                KotmFx.crater(server(), ahead(4, 0, side * 2.5), 2, 8);
+                KotmFx.shake(server(), position(), 30, 1.2F, 8);
+            });
+        }
+    }
+
+    /** His throne: a great soul sigil under him, blackstone columns rising round the arena as walls, his court, and four pounds that send fire waves out in a ring. */
     private void netherThrone(LivingEntity t) {
-        play("k_beat", 44); root(60);
+        play("k_beat", 44); root(70);
         sound(net.minecraft.sounds.SoundEvents.PIGLIN_BRUTE_ANGRY, 8F, 0.4F);
-        for (int r = 0; r < 3; r++) { int rr = r; after(rr * 10, () -> { int n = 8 + rr * 4; for (int i = 0; i < n; i++) { double a2 = 2 * Math.PI * i / n; KotmFx.zone(this, position().add(Math.cos(a2) * (8 + rr * 6), 0, Math.sin(a2) * (8 + rr * 6)), 3.5, 200, 3, dmg(6), palette()); } }); }
+        prop("king/soul_sigil", onGround(position()), 9F, 0, 80, true);
+        for (int i = 0; i < 12; i++) { double a2 = 2 * Math.PI * i / 12; Vec3 at = onGround(position().add(Math.cos(a2) * 18, 0, Math.sin(a2) * 18)); after(i * 2, () -> prop("king/column", at, 2.5F, 0, 160, false)); }
         after(20, () -> brutes(t, 4));
-        for (int i = 0; i < 4; i++) after(30 + i * 10, () -> { KotmFx.wave(this, position(), 26, 1.2, 3, dmg(26), palette()); KotmFx.shake(server(), position(), 50, 1.8F, 10); });
+        for (int p = 0; p < 4; p++) after(30 + p * 10, () -> {
+            for (int i = 0; i < 16; i++) { float yaw = i * 22.5F; double r = Math.toRadians(yaw); prop("king/fire_wave", onGround(position().add(-Math.sin(r) * 7, 0, Math.cos(r) * 7)), 1.8F, yaw, 20, true); }
+            hitAt(position(), 12, dmg(24), 1.4, 0.6);
+            KotmFx.shake(server(), position(), 50, 1.8F, 10);
+        });
+    }
+
+    @Override
+    protected String[][] bodyBlows() {
+        return new String[][] {
+                {"jab", "attack_1", "0.6", "0.5", "bite"},
+                {"haymaker", "attack_2", "1.5", "0.55", "slam"},
+                {"hook", "attack_3", "0.8", "0.5", "swipe"},
+                {"stomp_down", "k_stomp", "1.5", "0.5", "around"}
+        };
     }
 }

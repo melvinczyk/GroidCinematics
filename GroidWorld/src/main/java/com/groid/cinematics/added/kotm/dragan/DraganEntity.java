@@ -81,9 +81,10 @@ public class DraganEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        // themed kit (2026-11-08): its own moves first; the shared ones below are rare fillers (weight 1)
+        // its own kit (2026-11-08): its own art (KotmPropEntity, tools/port_kotm_props.py); the shared moves below are rare fillers
         a.add(Attack.melee("saber_dance", 10, 9, 70, 40, t -> { for (int i = 0; i < 3; i++) { int n = i; after(n * 10, () -> { faceNow(t); play("k_swipe", 12); slashFan(t, 3, 40, 2.5, 7, 22); if (n == 2) lungeAt(t, 2, 1.6, 3, 20); }); } }));
-        a.add(Attack.ranged("rift_cut", 8, 48, 6, 160, 40, t -> blink(t, 10, () -> { faceNow(t); play("k_slam", 30); after(8, () -> { KotmFx.slash(this, ahead(1, 3, 0), getYRot(), 14, 90, 1.5F, 40, dmg(40), palette()); KotmFx.lane(this, position(), getYRot(), 36, 2, 6, palette()); }); })));
+        a.add(Attack.ranged("rift_cut", 8, 48, 7, 150, 40, t -> riftCut(t)));
+        a.add(Attack.ranged("thousand_cuts", 0, 66, 7, 420, 90, t -> thousandCuts(t)).rage());
         // third wave: through a portal to strike from behind, the pink beam swept round, pink lightning, a guard that bursts.
         a.add(Attack.ranged("portal_strike", 8, 60, 1, 180, 50, t -> { play("k_brace", 30); blink(t, 18, () -> { play("k_swipe", 24); after(8, () -> slashFan(t, 3, 50, 4, 10, 30)); }); }));
         a.add(Attack.ranged("pink_sweep", 0, 36, 1, 240, 60, t -> { play("k_breath", 60); spinBeam(2.4, 7.0, 14, 60, 1.1F, 36, 50, 6.5F); }));
@@ -116,7 +117,6 @@ public class DraganEntity extends KotmBeast {
         a.add(Attack.ranged("dive_bomb", 14, 46, 1, 180, 34, t -> move("k_leap", 32, 9, () -> leapAt(t, 12, 6, 40))));
         a.add(Attack.ranged("homing_orbs", 10, 60, 1, 160, 50, t -> { play("k_cast", 50); for (int i = 0; i < 5; i++) { int k = i; after(8 + i * 6, () -> shoot(t, ahead(1, 9, (k - 2) * 1.2), 0.8F, 0.8F, 16, 3, 0.06)); } }));
         a.add(Attack.ranged("charge", 18, 70, 1, 240, 40, t -> startCharge()));
-        a.add(Attack.ranged("thousand_cuts", 0, 66, 7, 420, 90, t -> thousandCuts(t)).rage());
     }
 
     @Override
@@ -503,11 +503,40 @@ public class DraganEntity extends KotmBeast {
         return DraganReg.ROAR.get();
     }
 
-    // ---- themed kit ----------------------------------------------------------------------------------------------------------------------
+    // ---- its own kit --------------------------------------------------------------------------------------------------------------------
 
-    /** Four portal-steps round the target, a fan of sabers from each, then a pink beam straight down onto it. */
+    /** An annihilation gate opens on it and another behind the target; it steps through and cuts down. */
+    private void riftCut(LivingEntity t) {
+        prop("dragan/portal", position().add(0, getBbHeight() * 0.5, 0), getBbHeight() * 0.7F, getYRot(), 30, true);
+        Vec3 behind = t.position().add(t.getLookAngle().multiply(-1, 0, -1).normalize().scale(4));
+        prop("dragan/portal", behind.add(0, getBbHeight() * 0.5, 0), getBbHeight() * 0.7F, t.getYRot(), 30, true);
+        after(10, () -> { teleportTo(behind.x, behind.y, behind.z); faceNow(t); play("k_slam", 30);
+            after(8, () -> { KotmFx.slash(this, ahead(1, 3, 0), getYRot(), 14, 90, 1.5F, 40, dmg(40), palette()); hitAt(ahead(3, 1, 0), 4, dmg(30), 1.2, 0.8); }); });
+    }
+
+    /** Four gate-steps round the target, a fan of sabers from each, then it falls on it from a gate above. */
     private void thousandCuts(LivingEntity t) {
-        for (int i = 0; i < 4; i++) after(i * 16, () -> { LivingEntity tt = getTarget(); if (tt != null) blink(tt, 6, () -> { faceNow(tt); play("k_swipe", 12); slashFan(tt, 5, 80, 2.5, 8, 24); }); });
-        after(70, () -> { LivingEntity tt = getTarget(); if (tt != null) KotmFx.skyBeam(this, tt.position(), 50, 16, 24, 5F, dmg(60), palette()); });
+        for (int i = 0; i < 4; i++) {
+            int n = i;
+            after(n * 16, () -> { LivingEntity tt = getTarget(); if (tt == null) return;
+                double a2 = Math.PI / 2 * n; Vec3 at = tt.position().add(Math.cos(a2) * 7, 0, Math.sin(a2) * 7);
+                prop("dragan/portal", at.add(0, getBbHeight() * 0.5, 0), getBbHeight() * 0.7F, 0, 20, true);
+                after(4, () -> { teleportTo(at.x, at.y, at.z); faceNow(tt); play("k_swipe", 12); slashFan(tt, 5, 80, 2.5, 8, 24); }); });
+        }
+        after(68, () -> { LivingEntity tt = getTarget(); if (tt == null) return; Vec3 top = tt.position().add(0, 14, 0);
+            prop("dragan/portal", top, getBbHeight(), 0, 30, true);
+            after(6, () -> { teleportTo(top.x, top.y, top.z); setDeltaMovement(0, -3, 0); hasImpulse = true; });
+            after(14, () -> { hitAt(position(), 8, dmg(55), 1.6, 1.2); KotmFx.crater(server(), position(), 4, 24); KotmFx.shake(server(), position(), 60, 2F, 20); }); });
+    }
+
+    @Override
+    protected String[][] bodyBlows() {
+        return new String[][] {
+                {"saber_thrust", "attack", "1.3", "0.5", "bite"},
+                {"saber_cleave", "attack2", "1.7", "0.55", "slam"},
+                {"saber_sweep", "attack3", "1.3", "0.5", "swipe"},
+                {"twin_slash", "attack4", "1.3", "0.5", "swipe"},
+                {"whirl", "attack5", "2.2", "0.5", "around"}
+        };
     }
 }

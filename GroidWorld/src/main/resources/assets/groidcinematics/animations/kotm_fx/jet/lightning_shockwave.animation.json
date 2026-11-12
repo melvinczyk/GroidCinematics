@@ -1,0 +1,21 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "play": {
+   "animation_length": 1.0,
+   "bones": {
+    "lightning_shockwave": {
+     "scale": {
+      "vector": [
+       2.5,
+       1,
+       2.5
+      ]
+     }
+    },
+    "prop": {}
+   }
+  }
+ },
+ "groid_frames": 15
+}
