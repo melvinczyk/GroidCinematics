@@ -354,29 +354,6 @@
       ]
     },
     {
-      "id": "snow_golem_mutant",
-      "name": "Mutant Snow Golem",
-      "title": "The Prison's Engine",
-      "entity": "mutantmonsters:mutant_snow_golem",
-      "tier": "miniboss",
-      "element": "frost",
-      "moves": [
-        "barrage",
-        "lance"
-      ],
-      "every": 80,
-      "phases": [
-        {
-          "at": 0.5,
-          "say": "Snow pours from the ceiling.",
-          "moves": [
-            "field"
-          ],
-          "hazard": true
-        }
-      ]
-    },
-    {
       "id": "dune_sentinel_tomb",
       "name": "Dune Sentinel",
       "title": "The Pyramid's Guard",
@@ -531,29 +508,6 @@
       "bar": false
     },
     {
-      "id": "tomb_skeletosaurus",
-      "name": "Skeletosaurus",
-      "title": "Bones of the Old Beast",
-      "entity": "legendary_monsters:skeletosaurus",
-      "tier": "miniboss",
-      "element": "curse",
-      "moves": [
-        "charge",
-        "slam"
-      ],
-      "every": 80,
-      "phases": [
-        {
-          "at": 0.5,
-          "say": "Dust pours from its ribs.",
-          "moves": [
-            "field"
-          ],
-          "hazard": true
-        }
-      ]
-    },
-    {
       "id": "sand_husk",
       "name": "Sand-Cursed Husk",
       "title": "What the Dig Woke",
@@ -620,30 +574,6 @@
       "bar": false
     },
     {
-      "id": "forge_executioner",
-      "name": "Immortal Executioner",
-      "title": "Headsman of the Works",
-      "entity": "eeeabsmobs:immortal_executioner",
-      "tier": "miniboss",
-      "element": "forge",
-      "moves": [
-        "charge",
-        "field"
-      ],
-      "every": 80,
-      "phases": [
-        {
-          "at": 0.5,
-          "say": "The furnaces roar.",
-          "moves": [
-            "barrage"
-          ],
-          "hazard": true
-        }
-      ],
-      "bar": false
-    },
-    {
       "id": "forge_prowler",
       "name": "The Prowler",
       "title": "Engine of the Lower Shafts",
@@ -669,28 +599,28 @@
       "bar": false
     },
     {
-      "id": "forge_golem",
-      "name": "Immortal Golem",
-      "title": "The Foundry's Guard",
-      "entity": "eeeabsmobs:immortal_golem",
+      "id": "forge_wrought",
+      "name": "Wrought",
+      "title": "Iron Hulk of the Works",
+      "entity": "skarrier_mobs:wrought",
       "tier": "miniboss",
       "element": "forge",
       "moves": [
         "slam",
-        "nova"
+        "nova",
+        "field"
       ],
       "every": 80,
       "phases": [
         {
           "at": 0.5,
-          "say": "It calls the works.",
+          "say": "The floor shudders.",
           "moves": [
-            "rite"
+            "barrage"
           ],
-          "adds": 3
+          "hazard": true
         }
-      ],
-      "bar": false
+      ]
     },
     {
       "id": "forge_earthshaker",
@@ -876,6 +806,29 @@
       ]
     },
     {
+      "id": "stone_jungle_zombie",
+      "name": "Mutant Jungle Zombie",
+      "title": "Grown Into the Walls",
+      "entity": "mutantmore:mutant_jungle_zombie",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "charge",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The vines tighten.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "overgrown_colossus",
       "name": "Overgrown Colossus",
       "title": "Moss over Old Stone",
@@ -1011,6 +964,29 @@
       "bar": false
     },
     {
+      "id": "magnetic_amethyst_crab",
+      "name": "Amethyst Crab",
+      "title": "Burrower in the Galena",
+      "entity": "cataclysm:amethyst_crab",
+      "tier": "miniboss",
+      "element": "magnetic",
+      "moves": [
+        "slam",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It burrows.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "lodestone_golem",
       "name": "Lodestone Golem",
       "title": "Drawn from the Deep Ore",
@@ -1118,6 +1094,29 @@
       "bar": false
     },
     {
+      "id": "toxic_mutant_zombie",
+      "name": "Mutant Zombie",
+      "title": "It Rises Again",
+      "entity": "mutantmonsters:mutant_zombie",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "slam",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The waste feeds it.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "toxic_tank",
       "name": "Hazmat Brute",
       "title": "Subject Twelve",
@@ -1215,21 +1214,21 @@
       "bar": false
     },
     {
-      "id": "keep_abomination",
-      "name": "Withered Abomination",
-      "title": "Kept Below the Keep",
-      "entity": "legendary_monsters:withered_abomination",
+      "id": "keep_wretch",
+      "name": "Wretch",
+      "title": "Blind, and Hunting",
+      "entity": "skarrier_mobs:wretch",
       "tier": "miniboss",
       "element": "sculk",
       "moves": [
-        "charge",
-        "slam"
+        "nova",
+        "pull"
       ],
       "every": 80,
       "phases": [
         {
           "at": 0.5,
-          "say": "The sculk feeds it.",
+          "say": "It has your scent.",
           "moves": [
             "field"
           ],
@@ -1292,54 +1291,6 @@
       "hard": true
     },
     {
-      "id": "arena_gladiator",
-      "name": "Kobolediator",
-      "title": "Champion of the Bull's Games",
-      "entity": "cataclysm:kobolediator",
-      "tier": "miniboss",
-      "element": "bronze",
-      "moves": [
-        "charge",
-        "slam"
-      ],
-      "every": 80,
-      "phases": [
-        {
-          "at": 0.5,
-          "say": "The stands roar.",
-          "moves": [
-            "barrage"
-          ],
-          "adds": 2
-        }
-      ],
-      "bar": false
-    },
-    {
-      "id": "labyrinth_berserker",
-      "name": "Ignited Berserker",
-      "title": "Fire-Keeper of the Maze",
-      "entity": "cataclysm:ignited_berserker",
-      "tier": "miniboss",
-      "element": "bronze",
-      "moves": [
-        "charge",
-        "field"
-      ],
-      "every": 80,
-      "phases": [
-        {
-          "at": 0.5,
-          "say": "Greek fire spills.",
-          "moves": [
-            "barrage"
-          ],
-          "hazard": true
-        }
-      ],
-      "bar": false
-    },
-    {
       "id": "maze_beheaded",
       "name": "Beheaded Knight",
       "title": "Who Lost the Maze's Duel",
@@ -1359,6 +1310,29 @@
             "slam"
           ],
           "speed": 0.15
+        }
+      ]
+    },
+    {
+      "id": "maze_mutant_skeleton",
+      "name": "Mutant Skeleton",
+      "title": "Keeper of the Ossuary",
+      "entity": "mutantmonsters:mutant_skeleton",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "barrage",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The niches rattle.",
+          "moves": [
+            "slam"
+          ],
+          "adds": 2
         }
       ]
     },
@@ -1498,10 +1472,10 @@
       ]
     },
     {
-      "id": "sanctum_knight",
-      "name": "Resurrected Knight",
-      "title": "Sworn to the Slate",
-      "entity": "legendary_monsters:resurrected_knight",
+      "id": "soul_abomination",
+      "name": "Withered Abomination",
+      "title": "Kept in the Slate",
+      "entity": "legendary_monsters:withered_abomination",
       "tier": "miniboss",
       "element": "soul",
       "moves": [
@@ -1512,7 +1486,30 @@
       "phases": [
         {
           "at": 0.5,
-          "say": "Soul fire wreathes it.",
+          "say": "The souls feed it.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "soul_skeletosaurus",
+      "name": "Skeletosaurus",
+      "title": "Bones of the Old Beast",
+      "entity": "legendary_monsters:skeletosaurus",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Soul fire fills its ribs.",
           "moves": [
             "field"
           ],
@@ -1526,9 +1523,7 @@
       "element": "frost",
       "minibosses": [
         "rime_aptrgangr",
-        "frostbitten_warden",
-        "frozen_mutant",
-        "snow_golem_mutant"
+        "frozen_mutant"
       ],
       "guardians": [
         "rime_aptrgangr",
@@ -1717,8 +1712,7 @@
       "minibosses": [
         "mummified_aptrgangr",
         "tomb_gladiator",
-        "tomb_wadjet",
-        "tomb_skeletosaurus"
+        "tomb_wadjet"
       ],
       "guardians": [
         "mummified_aptrgangr",
@@ -1904,13 +1898,12 @@
     "copper": {
       "element": "forge",
       "minibosses": [
-        "forge_executioner",
         "forge_prowler",
-        "forge_golem"
+        "forge_wrought"
       ],
       "guardians": [
-        "forge_golem",
-        "forge_executioner"
+        "forge_prowler",
+        "forge_wrought"
       ],
       "bosses": [
         "forge_annihilator"
@@ -2092,7 +2085,8 @@
       "minibosses": [
         "petrified_gladiator",
         "labyrinth_garhold",
-        "stone_giant"
+        "stone_giant",
+        "stone_jungle_zombie"
       ],
       "guardians": [
         "petrified_gladiator",
@@ -2279,7 +2273,8 @@
       "element": "magnetic",
       "minibosses": [
         "tesla_executioner",
-        "cave_magnetron"
+        "cave_magnetron",
+        "magnetic_amethyst_crab"
       ],
       "guardians": [
         "cave_magnetron",
@@ -2466,7 +2461,8 @@
       "minibosses": [
         "containment_prowler",
         "cave_brainiac",
-        "toxic_tank"
+        "toxic_tank",
+        "toxic_mutant_zombie"
       ],
       "guardians": [
         "containment_prowler",
@@ -2652,7 +2648,7 @@
       "minibosses": [
         "keep_sentinel",
         "keep_forsaken",
-        "keep_abomination"
+        "keep_wretch"
       ],
       "guardians": [
         "keep_sentinel"
@@ -2834,12 +2830,11 @@
     "asterion": {
       "element": "bronze",
       "minibosses": [
-        "arena_gladiator",
-        "labyrinth_berserker",
-        "maze_beheaded"
+        "maze_beheaded",
+        "maze_mutant_skeleton"
       ],
       "guardians": [
-        "arena_gladiator"
+        "maze_beheaded"
       ],
       "bosses": [],
       "nemeses": [
@@ -3019,7 +3014,8 @@
       "element": "soul",
       "minibosses": [
         "soul_executioner",
-        "sanctum_knight"
+        "soul_abomination",
+        "soul_skeletosaurus"
       ],
       "guardians": [
         "soul_executioner"
