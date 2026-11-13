@@ -79,7 +79,7 @@ public final class Delve {
             @Nullable
             public Mob spawn(BlockPos at, boolean elite, ServerPlayer p) {
                 Director.Spawn sp = elite ? director.hunter(theme, depth(), rnd) : director.one(theme, depth(), 5, rnd);
-                return sp == null ? null : Spawner.spawn(level, at, sp, depth(), null, unquiet, p, director.mobLevel(depth()));
+                return sp == null ? null : Spawner.spawn(level, at, sp, depth(), null, unquiet, p, director.boost());
             }
 
             public int depth() {
@@ -1023,6 +1023,16 @@ public final class Delve {
         return null;
     }
 
+    /** Forms taken this run: a form is not seen twice in one delve until the element's four are spent. */
+    private final Set<String> formsUsed = new HashSet<>();
+
+    /** A big room's foe as it will fight: its variant in its form; null when there is none. */
+    @Nullable
+    private Encounters.Variant foeOf(Floor.Chamber c) {
+        Encounters.Variant v = c.foe == null ? null : Encounters.variant(c.foe);
+        return v == null ? null : Encounters.formed(v, Encounters.form(v.element(), c.form));
+    }
+
     private void foes() {
         Set<String> used = new HashSet<>();
         for (Floor.Chamber c : floor.rooms) assignFoe(c, used);
@@ -1046,7 +1056,17 @@ public final class Delve {
             Encounters.Variant v = Encounters.pick(fresh, hard(), room, rnd);                       // only a foe this room was measured to hold (docs/delve/FLOW.md)
             if (v == null && fresh.size() < pool.size()) v = Encounters.pick(pool, hard(), room, rnd);
             c.foe = v == null ? null : v.id();
+            c.form = null;
             if (v != null) used.add(v.id());
+            // a form for the arena foes, not the last boss: half the time on the first floor, mostly after (docs/delve/ENCOUNTERS.md, "Forms")
+            if (v != null && c.kind != RoomKind.BOSS && rnd.nextDouble() < (floorNo == 0 ? 0.5 : 0.85)) {
+                if (formsUsed.containsAll(Encounters.forms(v.element()).stream().map(Encounters.Form::id).toList())) formsUsed.clear();
+                Encounters.Form f = Encounters.pickForm(v, room, formsUsed, rnd);
+                if (f != null) {
+                    c.form = f.id();
+                    formsUsed.add(f.id());
+                }
+            }
             if (v == null && !pool.isEmpty()) GroidCinematics.LOG.warn("[delve] {}: no {} of {} fits {} (clear {}, head {})", theme.id(), c.kind, pool, c.piece == null ? "?" : c.piece.id(), room.clear(), room.head());
             if (c.kind == RoomKind.MINIBOSS && v == null) {
                 c.kind = RoomKind.ELITE;
@@ -1234,7 +1254,7 @@ public final class Delve {
         if (cells.isEmpty()) return;
         int made = 0;
         for (Director.Spawn sp : pack) {
-            Mob m = Spawner.spawn(level, cells.get(rnd.nextInt(cells.size())), sp, depth(), null, unquiet, p, director.mobLevel(depth()));
+            Mob m = Spawner.spawn(level, cells.get(rnd.nextInt(cells.size())), sp, depth(), null, unquiet, p, director.boost());
             if (m == null) continue;
             wanderers.add(new Wander(m, 3 + depth() / 2 + (sp.elite() ? 6 : 0)));
             made++;
@@ -1313,7 +1333,7 @@ public final class Delve {
     private static final String NL = "\n";
 
     private void shrine(ServerPlayer p, Floor.Chamber c) {
-        Encounters.Variant v = c.foe == null ? null : Encounters.variant(c.foe);
+        Encounters.Variant v = foeOf(c);
         String who = v != null ? v.name() + (v.title().isEmpty() ? "" : ", " + v.title()) : "Something old";
         BlockPos at = spots(c, 1, p.blockPosition()).get(0);
         int g = ++groups;
@@ -1331,8 +1351,8 @@ public final class Delve {
      * and {@code escort} of a fight's budget with it. {@code strength}: its share of its health (an optional boss is lighter).
      */
     private void foeIn(ServerPlayer p, Floor.Chamber c, double strength, double escort) {
-        Encounters.Variant v = c.foe == null ? null : Encounters.variant(c.foe);
-        Mob m = v == null ? null : Spawner.foe(level, floor.arenaSpot(c, spots(c, 1, p.blockPosition()).get(0), v.entity()), v.entity(), p, director.mobLevel(depth()));
+        Encounters.Variant v = foeOf(c);
+        Mob m = v == null ? null : Spawner.foe(level, floor.arenaSpot(c, spots(c, 1, p.blockPosition()).get(0), v.entity()), v.entity(), p);
         if (m == null) {                                                                            // its mod is gone: a plain fight in its place
             GroidCinematics.LOG.warn("[delve] {} could not be made; {} is an elite fight", c.foe, c.piece == null ? "?" : c.piece.id());
             c.foe = null;
@@ -1368,7 +1388,8 @@ public final class Delve {
             c.cleared = true;
             return;
         }
-        m.teleportTo(c.center.getX() + 0.5, c.center.getY(), c.center.getZ() + 0.5);
+        BlockPos stand = Spawner.fit(level, m, floor.arenaSpot(c, spots(c, 1, p.blockPosition()).get(0), ForgeRegistries.ENTITY_TYPES.getKey(m.getType())));
+        m.teleportTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5);                          // never into a wall of the room's middle (a trial boss is big)
         m.setTarget(p);
         fighting = c;
         floor.lock(c);
@@ -1427,7 +1448,7 @@ public final class Delve {
             }
         } else if (c.foe != null && Encounters.variant(c.foe) != null) {                           // the set's own boss, with its kit (docs/delve/ENCOUNTERS.md)
             Encounters.Variant v = Encounters.variant(c.foe);
-            Mob m = Spawner.foe(level, floor.arenaSpot(c, spots(c, 1, p.blockPosition()).get(0), v.entity()), v.entity(), p, duel ? 0 : director.mobLevel(depth()));
+            Mob m = Spawner.foe(level, floor.arenaSpot(c, spots(c, 1, p.blockPosition()).get(0), v.entity()), v.entity(), p);
             if (m != null) {
                 boss = m.getUUID();
                 state = State.BOSS;
@@ -1445,7 +1466,8 @@ public final class Delve {
             EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(theme.boss());
             Entity e = type == null ? null : type.create(level);
             if (e instanceof Mob m) {
-                m.moveTo(c.center.getX() + 0.5, c.center.getY(), c.center.getZ() + 0.5, rnd.nextFloat() * 360f, 0f);
+                BlockPos stand = Spawner.fit(level, m, floor.arenaSpot(c, spots(c, 1, p.blockPosition()).get(0), theme.boss()));
+                m.moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, rnd.nextFloat() * 360f, 0f);
                 m.addTag(MemoryRealm.TAG);
                 m.setPersistenceRequired();
                 m.finalizeSpawn(level, level.getCurrentDifficultyAt(c.center), net.minecraft.world.entity.MobSpawnType.EVENT, null, null);
@@ -2205,7 +2227,7 @@ public final class Delve {
                 if (age % 80 == 0) level.playSound(null, l.at, SoundEvents.WARDEN_NEARBY_CLOSE, SoundSource.HOSTILE, 0.5f, 0.6f);
                 if (p.blockPosition().distSqr(l.at) > l.r * l.r || Math.abs(p.getY() - y) > 6) continue;
                 Director.Spawn sp = director.hunter(theme, depth(), rnd);
-                l.guard = Spawner.spawn(level, l.at, sp, depth(), null, unquiet, p, director.mobLevel(depth()));
+                l.guard = Spawner.spawn(level, l.at, sp, depth(), null, unquiet, p, director.boost());
                 level.playSound(null, l.at, SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1f, 0.9f);
                 level.sendParticles(ParticleTypes.LARGE_SMOKE, x, y + 0.5, z, 30, 1, 0.6, 1, 0.03);
                 if (l.guard == null) {                                                           // nothing of the set could wake: the find is simply there

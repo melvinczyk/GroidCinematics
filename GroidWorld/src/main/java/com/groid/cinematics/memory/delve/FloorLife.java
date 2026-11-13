@@ -184,6 +184,7 @@ final class FloorLife {
     }
 
     private void traps(Floor.Chamber c, int n) {
+        if (c.low.isEmpty()) return;                                                                 // a room with no open floor (a shaft) holds no plate; it threw and lost the whole floor's life
         for (int i = 0; i < n; i++) {
             BlockPos b = c.low.get(r.nextInt(c.low.size()));
             if (nearDoor(c, b) || !level.getBlockState(b).isAir() || breakables.containsKey(b)) continue;

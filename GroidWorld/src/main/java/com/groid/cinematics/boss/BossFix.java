@@ -89,7 +89,8 @@ public final class BossFix {
         List<String> fx = new ArrayList<>();
         BossFights.quietly(() -> {
             BossStats.reapply(e);                                                                      // AttributeSetter's values, Auto Leveling's bonus
-            if (!e.getType().is(BossRoster.MINIBOSSES)) lv[0] = level(e);
+            com.groid.cinematics.memory.delve.Levels.strip(e);                                         // none in the memory realm
+            if (!e.getType().is(BossRoster.MINIBOSSES) && !com.groid.cinematics.memory.delve.Levels.barred(e)) lv[0] = level(e);
             fx.addAll(effects(e, false));
             float after = e.getMaxHealth();
             if (heal == Heal.FULL) e.setHealth(after);

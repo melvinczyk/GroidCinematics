@@ -2377,6 +2377,345 @@
       ]
     },
     {
+      "id": "rime_executioner",
+      "name": "Rimeclad Executioner",
+      "title": "Headsman of the Cells",
+      "entity": "groidcinematics:rime_executioner",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "charge",
+        "lance",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its axe grows a rime edge.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true,
+          "speed": 0.1
+        }
+      ]
+    },
+    {
+      "id": "gilded_gladiator",
+      "name": "Gilded Gladiator",
+      "title": "Favoured of the Pharaoh",
+      "entity": "groidcinematics:gilded_gladiator",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "charge",
+        "barrage",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "Gold dust fills the air.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "It raises its shield to the sun.",
+          "ward": true
+        }
+      ]
+    },
+    {
+      "id": "verdigris_prowler",
+      "name": "Verdigris Prowler",
+      "title": "Rusted in the Lower Shafts",
+      "entity": "groidcinematics:verdigris_prowler",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "lance",
+        "slam",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Green steam bursts from its seams.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ],
+      "health": 1.2
+    },
+    {
+      "id": "mossbound_aptrgangr",
+      "name": "Moss-Bound Aptrgangr",
+      "title": "Sleeper in the Walls",
+      "entity": "groidcinematics:mossbound_aptrgangr",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "slam",
+        "pull",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The walls let go of it.",
+          "moves": [
+            "charge"
+          ],
+          "hazard": true,
+          "speed": 0.15
+        }
+      ]
+    },
+    {
+      "id": "lodestone_gladiator",
+      "name": "Lodestone Gladiator",
+      "title": "Champion of the Pull",
+      "entity": "groidcinematics:lodestone_gladiator",
+      "tier": "miniboss",
+      "element": "magnetic",
+      "moves": [
+        "pull",
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "Iron flies to its shield.",
+          "moves": [
+            "barrage"
+          ],
+          "ward": true
+        },
+        {
+          "at": 0.3,
+          "say": "The field turns on you.",
+          "moves": [
+            "storm"
+          ],
+          "every": 60,
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "blighted_executioner",
+      "name": "Blighted Executioner",
+      "title": "Headsman of the Quarantine",
+      "entity": "groidcinematics:blighted_executioner",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "charge",
+        "field",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its plates leak.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "sculkbound_gladiator",
+      "name": "Sculk-Bound Gladiator",
+      "title": "Champion of the Silent Keep",
+      "entity": "groidcinematics:sculkbound_gladiator",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "charge",
+        "nova",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The sculk hums with it.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "brazen_prowler",
+      "name": "Brazen Prowler",
+      "title": "Engine of the Maze",
+      "entity": "groidcinematics:brazen_prowler",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "charge",
+        "barrage",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "Fire spills from its vents.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "It locks its plates.",
+          "moves": [
+            "nova"
+          ],
+          "every": 60,
+          "ward": true
+        }
+      ]
+    },
+    {
+      "id": "barrow_aptrgangr",
+      "name": "Barrow Aptrgangr",
+      "title": "Oath-Sworn of the Barrow",
+      "entity": "groidcinematics:barrow_aptrgangr",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "slam",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It calls its oath-kin.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2
+        }
+      ]
+    },
+    {
+      "id": "barrow_king",
+      "name": "Barrow-King Aptrgangr",
+      "title": "First of the Barrow",
+      "entity": "groidcinematics:barrow_aptrgangr",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [
+        "slam",
+        "lance",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "The barrow wakes around it.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2,
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "Frost seals its wounds.",
+          "moves": [
+            "storm"
+          ],
+          "every": 60,
+          "ward": true
+        }
+      ],
+      "health": 1.2
+    },
+    {
+      "id": "dwemer_brass_prowler",
+      "name": "Brass Prowler",
+      "title": "Engine of the Deep Halls",
+      "entity": "groidcinematics:brass_prowler",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "lance",
+        "barrage",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its boilers scream.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "dwemer_prime_prowler",
+      "name": "Brass Prowler Prime",
+      "title": "Heart of the Deep Halls",
+      "entity": "groidcinematics:brass_prowler",
+      "tier": "boss",
+      "element": "forge",
+      "moves": [
+        "lance",
+        "barrage",
+        "slam",
+        "nova"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "The halls' pipes open.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2,
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "Its plates lock shut.",
+          "moves": [
+            "storm"
+          ],
+          "every": 60,
+          "ward": true
+        }
+      ],
+      "health": 1.2
+    },
+    {
       "id": "draugr_jarl",
       "name": "Draugr Jarl",
       "title": "King Under the Cairn",
@@ -2465,10 +2804,571 @@
       ]
     }
   ],
+  "forms": {
+    "frost": [
+      {
+        "id": "frost_bulwark",
+        "prefix": "Glacial",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Ice locks over its hide.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "frost_frenzy",
+        "prefix": "Ravening",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "The cold drives it mad.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "frost_caller",
+        "prefix": "Wight-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "It calls the frozen dead.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "frost_storm",
+        "prefix": "Hailborn",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Hail fills the room.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "curse": [
+      {
+        "id": "curse_bulwark",
+        "prefix": "Gilded",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Its seals flare gold.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "curse_frenzy",
+        "prefix": "Scarab-Mad",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "Scarabs pour from its wounds.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "curse_caller",
+        "prefix": "Grave-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The buried answer.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "curse_storm",
+        "prefix": "Sandstorm",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The sand rises.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "forge": [
+      {
+        "id": "forge_bulwark",
+        "prefix": "Riveted",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Its plates bolt shut.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "forge_frenzy",
+        "prefix": "Overdriven",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "Its engine redlines.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "forge_caller",
+        "prefix": "Foreman",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "It calls the line.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "forge_storm",
+        "prefix": "Sparkstorm",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Sparks rain from the vents.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "stone": [
+      {
+        "id": "stone_bulwark",
+        "prefix": "Granite",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Stone grows over it.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "stone_frenzy",
+        "prefix": "Shattering",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "It cracks, and quickens.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "stone_caller",
+        "prefix": "Moss-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The walls give up their dead.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "stone_storm",
+        "prefix": "Rockfall",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The ceiling gives.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "magnetic": [
+      {
+        "id": "magnetic_bulwark",
+        "prefix": "Plated",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Iron sheathes it.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "magnetic_frenzy",
+        "prefix": "Overcharged",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "It crackles and quickens.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "magnetic_caller",
+        "prefix": "Coil-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The coils answer it.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "magnetic_storm",
+        "prefix": "Polestorm",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The poles break loose.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "toxic": [
+      {
+        "id": "toxic_bulwark",
+        "prefix": "Lead-Lined",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Its shielding seals.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "toxic_frenzy",
+        "prefix": "Mutagenic",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "It mutates, and quickens.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "toxic_caller",
+        "prefix": "Hive-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The vats burst open.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "toxic_storm",
+        "prefix": "Fallout",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Fallout fills the air.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "sculk": [
+      {
+        "id": "sculk_bulwark",
+        "prefix": "Slate-Bound",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Deepslate closes over it.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "sculk_frenzy",
+        "prefix": "Shrieking",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "It shrieks, and quickens.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "sculk_caller",
+        "prefix": "Echo-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Echoes take shape.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "sculk_storm",
+        "prefix": "Deepdark",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The dark itself strikes.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "bronze": [
+      {
+        "id": "bronze_bulwark",
+        "prefix": "Bronze-Clad",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "It raises its bronze.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "bronze_frenzy",
+        "prefix": "Bloodmad",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "Blood drives it on.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "bronze_caller",
+        "prefix": "Legion-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The legion marches in.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "bronze_storm",
+        "prefix": "Greek-Fire",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Fire runs over the floor.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "soul": [
+      {
+        "id": "soul_bulwark",
+        "prefix": "Ash-Clad",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Ash hardens over it.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "soul_frenzy",
+        "prefix": "Soul-Starved",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "It hungers, and quickens.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "soul_caller",
+        "prefix": "Candle-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The candles call the dead.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "soul_storm",
+        "prefix": "Soulstorm",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Souls storm the room.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ]
+  },
   "rosters": {
     "frozen": {
       "element": "frost",
       "minibosses": [
+        "rime_executioner",
         "rime_aptrgangr",
         "frozen_mutant",
         "frozen_royal",
@@ -2476,6 +3376,7 @@
         "frozen_winter_wolf"
       ],
       "guardians": [
+        "rime_executioner",
         "rime_aptrgangr",
         "frozen_mutant"
       ],
@@ -2660,6 +3561,7 @@
     "tomb": {
       "element": "curse",
       "minibosses": [
+        "gilded_gladiator",
         "mummified_aptrgangr",
         "tomb_gladiator",
         "tomb_wadjet",
@@ -2669,6 +3571,7 @@
         "tomb_manticore"
       ],
       "guardians": [
+        "gilded_gladiator",
         "mummified_aptrgangr",
         "tomb_gladiator"
       ],
@@ -2852,6 +3755,7 @@
     "copper": {
       "element": "forge",
       "minibosses": [
+        "verdigris_prowler",
         "forge_prowler",
         "forge_wrought",
         "forge_ripper",
@@ -2859,6 +3763,7 @@
         "forge_factory"
       ],
       "guardians": [
+        "verdigris_prowler",
         "forge_prowler",
         "forge_wrought"
       ],
@@ -3040,6 +3945,7 @@
     "stone_labyrinth": {
       "element": "stone",
       "minibosses": [
+        "mossbound_aptrgangr",
         "petrified_gladiator",
         "labyrinth_garhold",
         "stone_giant",
@@ -3049,6 +3955,7 @@
         "stone_carniflore"
       ],
       "guardians": [
+        "mossbound_aptrgangr",
         "petrified_gladiator",
         "stone_giant"
       ],
@@ -3232,12 +4139,14 @@
     "magnetic": {
       "element": "magnetic",
       "minibosses": [
+        "lodestone_gladiator",
         "tesla_executioner",
         "cave_magnetron",
         "magnetic_amethyst_crab",
         "magnetic_boundroid"
       ],
       "guardians": [
+        "lodestone_gladiator",
         "cave_magnetron",
         "tesla_executioner"
       ],
@@ -3420,6 +4329,7 @@
     "toxic": {
       "element": "toxic",
       "minibosses": [
+        "blighted_executioner",
         "containment_prowler",
         "cave_brainiac",
         "toxic_tank",
@@ -3427,6 +4337,7 @@
         "toxic_viruleon"
       ],
       "guardians": [
+        "blighted_executioner",
         "containment_prowler",
         "cave_brainiac"
       ],
@@ -3608,6 +4519,7 @@
     "archaion": {
       "element": "sculk",
       "minibosses": [
+        "sculkbound_gladiator",
         "keep_sentinel",
         "keep_forsaken",
         "keep_wretch",
@@ -3616,6 +4528,7 @@
         "keep_watcher"
       ],
       "guardians": [
+        "sculkbound_gladiator",
         "keep_sentinel"
       ],
       "bosses": [],
@@ -3795,6 +4708,7 @@
     "asterion": {
       "element": "bronze",
       "minibosses": [
+        "brazen_prowler",
         "maze_beheaded",
         "maze_mutant_skeleton",
         "maze_hercules",
@@ -3803,6 +4717,7 @@
         "maze_centipede"
       ],
       "guardians": [
+        "brazen_prowler",
         "maze_beheaded"
       ],
       "bosses": [],
@@ -3982,6 +4897,7 @@
     "draugr": {
       "element": "frost",
       "minibosses": [
+        "barrow_aptrgangr",
         "draugr_overlord",
         "draugr_infernal",
         "draugr_scourge",
@@ -3991,10 +4907,13 @@
         "draugr_skull_herald"
       ],
       "guardians": [
+        "barrow_aptrgangr",
         "draugr_overlord"
       ],
       "bosses": [],
-      "nemeses": [],
+      "nemeses": [
+        "barrow_king"
+      ],
       "squads": [
         {
           "name": "Shield Line",
@@ -4167,6 +5086,7 @@
     "dwemer": {
       "element": "forge",
       "minibosses": [
+        "dwemer_brass_prowler",
         "dwemer_automaton",
         "dwemer_guardian",
         "dwemer_sphere_prime",
@@ -4175,10 +5095,13 @@
         "dwemer_arbiter"
       ],
       "guardians": [
+        "dwemer_brass_prowler",
         "dwemer_automaton"
       ],
       "bosses": [],
-      "nemeses": [],
+      "nemeses": [
+        "dwemer_prime_prowler"
+      ],
       "squads": [
         {
           "name": "Brass Line",

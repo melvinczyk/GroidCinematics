@@ -7,12 +7,12 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * An orb's rating (docs/delve/RATING.md): how far out it was found, measured against the configured "far" distance for its tier (orbFarOverworld and the like). Each
- * {@code orbRatingStep} (a share of that distance) beyond it adds one point, to {@code orbRatingMax}. The rating raises the delve's Fragments and rewards; the mob level the delve
- * stamps follows the distance itself, the way Auto Leveling's own levels follow the distance from spawn. An orb with no distance is a rating 0.
+ * {@code orbRatingStep} (a share of that distance) beyond it adds one point, to {@code orbRatingMax}. The rating raises the delve's Fragments and rewards and, a little, its foes'
+ * health and damage ({@link #boost}). An orb with no distance is a rating 0.
  */
 public final class Rating {
     private static final String TAG = "groid_found";
-    public static final double FRAGMENTS = 0.12, REWARDS = 0.08, LEVEL_PER_DEPTH = 0.04, LEVEL_PER_PACT = 0.04;
+    public static final double FRAGMENTS = 0.12, REWARDS = 0.08, HP_PER_POINT = 0.05, DMG_PER_POINT = 0.03, HP_PER_PACT = 0.03, DMG_PER_PACT = 0.02;
 
     private Rating() {}
 
@@ -46,25 +46,18 @@ public final class Rating {
         return Math.min(max, (int) Math.floor(over / step));
     }
 
-    /** The distance that counts: capped where the top rating ends, so a very far orb is not a spike. An orb with none is taken as found at the minimum. */
-    static double counted(double far, double step, int max, int blocks) {
-        if (blocks <= 0) return far;
-        return Math.min(blocks, far * (1 + step * max));
+
+    /** The orb's rating and the Pact on top of the delve's own depth ramp: health and damage multipliers for every foe. Auto Leveling has no say in the memory realm. */
+    public static Boost boost(OrbTier tier, int blocks, int pact) {
+        return boost(tier == null ? 0 : of(tier, blocks), pact);
     }
 
-    /** Level of a depth-0 foe, and levels gained per depth step (0-17): floor 1 foes are level 1-7, floor 3's 15-21, which the run's gear (tiers 1-4) can answer. */
-    static final double LEVEL_BASE = 1, LEVEL_STEP = 1.2, LEVEL_PER_RATING = 0.05;
-
-    /**
-     * The Auto Leveling level the delve gives its foes: set by depth, not by where the orb was found (the old find-distance formula put floor 1 at level 71, about
-     * 7x health: unwinnable). A far orb adds {@link #LEVEL_PER_RATING} a rating point, a Pact {@link #LEVEL_PER_PACT}; {@code scale} (delveLevelScale) multiplies the lot. 0: leave levels alone.
-     */
-    public static int level(OrbTier tier, int blocks, int depth, int pact) {
-        return level(of(tier, blocks), CineConfig.DELVE_LEVEL_SCALE.get(), depth, pact);
+    static Boost boost(int rating, int pact) {
+        return new Boost(1 + HP_PER_POINT * rating + HP_PER_PACT * pact, 1 + DMG_PER_POINT * rating + DMG_PER_PACT * pact);
     }
 
-    static int level(int rating, double scale, int depth, int pact) {
-        if (scale <= 0) return 0;
-        return (int) Math.max(1, Math.round((LEVEL_BASE + LEVEL_STEP * depth) * scale * (1 + LEVEL_PER_RATING * rating) * (1 + LEVEL_PER_PACT * pact)));
+    /** Health and damage multipliers ({@link #boost}). */
+    public record Boost(double hp, double dmg) {
+        public static final Boost NONE = new Boost(1, 1);
     }
 }

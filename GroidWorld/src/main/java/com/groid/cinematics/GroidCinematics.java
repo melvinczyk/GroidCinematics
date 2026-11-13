@@ -92,6 +92,8 @@ public final class GroidCinematics {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.memory.OrbBossDrops.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.memory.MemoryEvents.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.memory.delve.DelveEvents.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.memory.delve.Levels.class);                 // no Auto Leveling in the memory realm
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.memory.delve.SkillHold.class);              // the skill tree sleeps in a delve
         // the Void Worm's bite is a written number (its attack is never read); its shot is a projectile
         if (ModList.get().isLoaded("alexsmobs")) com.groid.cinematics.boss.BossScale.register("alexsmobs:void_worm", 0F, com.groid.cinematics.boss.BossScale.ALL);
         if (ModList.get().isLoaded("betterendisland"))com.groid.cinematics.compat.betterendisland.EndIslandCompat.init();
