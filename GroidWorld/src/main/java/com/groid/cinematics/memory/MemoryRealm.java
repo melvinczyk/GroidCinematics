@@ -28,9 +28,10 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The way into a memory (docs/proposals/POST_AZAZEL.md). One void dimension; each run gets its own {@link Plots plot}, a {@link Arena room}, a
- * {@link Kit} in place of the player's own gear (kept in the {@link Journal}), and one boss. Win: the boss dies, the gear comes back, the reward is paid.
- * Lose or leave: the gear comes back, nothing is paid, the orb is gone. Disconnect or crash: the gear comes back and the orb is refunded.
+ * The way into a memory (docs/proposals/POST_AZAZEL.md). One void dimension; each run gets its own {@link Plots plot}. A memory boss ({@link Kind#TRIAL}) is a
+ * {@link Duel}: an {@link Arena room}, one boss, the player in their own gear with their stats capped. A Delve or the Labyrinth puts a {@link Kit} in place of the
+ * player's own gear (kept in the {@link Journal}). Win: the boss dies, the gear comes back, the reward is paid. Lose or leave: the gear comes back, nothing is
+ * paid, the orb is gone. Disconnect or crash: the gear comes back and the orb is refunded.
  */
 public final class MemoryRealm {
     public static final ResourceKey<Level> DIM = ResourceKey.create(Registries.DIMENSION, GroidCinematics.id("memory"));
@@ -137,7 +138,8 @@ public final class MemoryRealm {
         if (what == Kind.TRIAL && trial == null) return no(p, "This orb cannot open anything right now.");
         int slot = Plots.take();
         if (slot < 0) return no(p, "The memories are all taken. Try again in a moment.");
-        if (!Journal.save(p, tier, unquiet, orb.isEmpty() || orb.getTag() == null ? null : orb.getTag())) {
+        boolean own = what == Kind.TRIAL;                                                       // a memory boss: one on one in your own gear, capped (docs/delve/DUEL.md)
+        if (!Journal.save(p, tier, unquiet, orb.isEmpty() || orb.getTag() == null ? null : orb.getTag(), own)) {
             Plots.free(slot);
             return no(p, "Your gear could not be set aside. Nothing was taken.");
         }
@@ -145,7 +147,7 @@ public final class MemoryRealm {
         GroidCinematics.LOG.info("[memory] {} enters a{} {} memory: {} (plot {})", p.getGameProfile().getName(), unquiet ? "n unquiet" : "", tier.id, what == Kind.DELVE ? "a delve" : what == Kind.LABYRINTH ? "the labyrinth" : trial.boss(), slot);
         Run run = new Run(p.getUUID(), slot, o, tier, unquiet, server.overworld().getGameTime());
         try {
-            Journal.strip(p);
+            if (!own) Journal.strip(p);
             if (what == Kind.DELVE) {
                 run.delve = new com.groid.cinematics.memory.delve.Delve(mem, o, tier, unquiet, p.getRandom(), p.getUUID());
                 run.pact = pact;
@@ -162,7 +164,6 @@ public final class MemoryRealm {
                 p.teleportTo(mem, s.x, s.y, s.z, -90f, 0f);
             } else {
                 Arena.build(mem, o);
-                Kit.give(p);
                 p.teleportTo(mem, o.getX() + 0.5, o.getY() + 1, o.getZ() + Arena.R - 4 + 0.5, 180f, 0f);
                 run.boss = spawn(mem, o, trial, unquiet);
                 if (run.boss != null && mem.getEntity(run.boss) instanceof Mob m) Duel.begin(p, m, trial.health(), trial.damage(), 0);   // the same fight every time
