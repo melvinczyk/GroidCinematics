@@ -131,3 +131,68 @@ Rendered: `run/review/king/*.gif`. Every clip starts and ends on the idle's firs
 | Props | 8 rebuilt from source effect art (`tools/fx_kit.py`), symmetric, rendered |
 | Effects | 15 files (`tools/gen_king_vfx.py`) |
 | In game | filmed 2026-11-12 (`-Pautoshot=antking`, all 17 moves then a free fight): every move fires and lands, the player is thrown 0.2 to 1.7 b/t. Fixed: `bite_combo` and `head_sweep` gated and timed on the wrong head (never picked; see MOB_ART pitfall 8, `KingReachTest`); now picked in the free fight. The test turns griefing off for him (his fireballs set the field alight) |
+
+---
+
+# The Queen (Antarchy) — built, filmed 2026-11-13
+
+*Identity: the sovereign of gravity and the hours. Fire-side head (L) purple gravity, crown head black void, frost-side head (R) red dream fire.
+Temperament (new): she still bends where you are, but now she bends it **toward her**. She pulls you into reach, cuts off your escape and
+strikes with her body; her blink takes her to your back, never away from you.*
+
+## Audit: what is wrong now (read from the code, 2026-11-12)
+
+- **She holds 28 blocks off.** Her standoff is the beam range (22) + 6 (`QueenEntity.combatStandoffDistance`), hovering and strafing. Her heads,
+  wings and tail never reach anyone: every hit she has is a projectile, a ring or a field.
+- **Her blink runs away.** `QueenBrain` blinks 16 to 22 blocks *from* the target whenever it gets inside 9 blocks or lands two hits. Closing on
+  her is punished by her leaving, so the fight is a long-range chase.
+- **The ground is timed.** She lands on a cooldown (`queenLandingCooldownTicks`) and takes off on a timer, not because of the fight.
+- **Particles do the work.** Gravity stomp, the rings' telegraphs, reversal and the landing marker are particle effects; there is no body blow.
+- **One die for the old kit.** Her original abilities roll on their own director (one HAZARD at a time, 180 to 500 tick cooldowns) beside the brain's
+  five moves; the two do not know about each other.
+- **Animation:** 16 clips, all Antarchy's originals (the bites are 2-bone nods, `orbit_cast` keys 4 bones); no turns, banks, takeoff, landing,
+  reactions or death of her own. The Echo prop plays `shoot_1`.
+
+## The brain after (the King's order: CORE, REACT, ATTACK, APPROACH)
+
+1. **CORE**: keep the target (hunt its last place 30 s); fly **low and close**: 6 to 10 blocks over the target's ground, 12 to 18 from her
+   centre (inside her necks' and wings' reach); banking turns (`bank_l`/`bank_r`) above 30 degrees; on foot only when she chooses to.
+2. **REACT**: under her → **Wing Gust** downbeat (a body blow, shoved out and pinned down); at her back or flank → **Tidal Lock**; arrows or tridents
+   on her → **Reversal** (kept); closed on or hit twice → **Blink Strike** (she skips through time to the target's back at 8 to 10 blocks and
+   bites on arrival). The old flee-blink is gone.
+3. **ATTACK**: the picker with commit ticks and reach gates measured from her clips (the King's lesson: `KingReachTest` per melee clip).
+4. **APPROACH**: always closing to the band the next wanted move needs; she lands only to fight on foot (target grounded and within 20 for 3 s)
+   and lifts off when it climbs or runs past 30.
+
+Old kit kept on her director, thinned so it does not drown the body moves: black hole, crushing gravity, momentum lock, acceleration, chronosphere,
+debris cyclone, gravitic upheaval, dream fireballs, manticore summon. The gravity stomp and the flee-blink are replaced.
+
+## New attacks (each its own mechanic; every one a body blow or a modelled thing)
+
+| Move | What happens | Counter | Look | Clips |
+|---|---|---|---|---|
+| **Event Horizon** | She blinks above the target, and falls on it like a stone pulled down (wings in a high V, necks curled down). On the way the ground under the target caves into a ring (blocks lifted as debris) and anyone inside is pulled to the centre; she lands belly first in it. | Sprint out of the ring at the chime of the blink; the pull is weak at the rim. | `queen_ring_heavy` grows under the target; lifted blocks (her debris system); impact crater. | `horizon_dive`, `horizon_impact` |
+| **Void Maw** | The black head rears, its jaw unhinges, and it lunges down; where the bite lands it leaves a **bite-sized black hole** (the black hole entity, small) that drags for 2 s and pops. | Step aside from the lunge, then away from the hole. | Small `RoyalBlackHoleEntity`. | `void_maw` |
+| **Tidal Lock** | Her tail winds round and sweeps the whole way behind her; whatever it touches is carried round with it (held to the tail tip for the sweep) and flung out on the far side. | Leave her back when the tail winds up. | Tail only: a body blow. | `tidal_lock` |
+| **Twelve Hours** | From a hover she rings the target with twelve hourglass shards on a clock face 9 blocks out; a hand (the heads, then the tail) sweeps round and each shard fires inward as the hand passes it. The safe place moves round the clock. | Run with the hand, just behind it. | `queen_hourglass_shards` (one per hour), a hand of dream fire across the face. | `twelve_hours_cast` |
+| **Wing Shear** | A low pass: she banks onto her side and her fire-side wing comes down like a blade across the ground ahead of her. | Duck under her (jump the wing) or get out of her line. | Wing only; a cut scored in the ground. | `wing_shear` |
+| **Rewind** | She marks the target (an hourglass over its head); 3 s later it is pulled back in time to where it stood when marked, which is where her Echo has aimed. | Break the hourglass (hit it), or stand on your mark. | `queen_hourglass` (new prop from the shards' art). | `rewind_mark` |
+| **Blink Strike** (REACT) | The blink moved to the target's back, a bite on arrival (frost-side head first). | Turn around at the shatter. | Hourglass shards where she was. | `blink_out`, `blink_strike` |
+| **The Hour Falls** (signature, phase two on) | She climbs high; a vast hourglass forms over the field and its sand (falling blocks) pours in a spiral that closes on the target over 5 s; when it runs out she drops in Event Horizon on the last open ground. | Keep to the open lane of the spiral; the dive is the last beat. | Hourglass prop at scale, debris sand, Event Horizon. | `hour_falls_cast`, `horizon_dive`, `horizon_impact` |
+
+Openings: 1.5 s after `horizon_impact` (she heaves herself up), after Twelve Hours (2 s, wings frozen), stagger when a held Tidal Lock is broken.
+
+## Clips (20+ new; signatures rendered first)
+
+Rendered for review: `run/review/queen/` (GIFs and strips): `horizon_dive`, `horizon_impact`, `void_maw`, `tidal_lock`, `twelve_hours_cast`,
+`wing_shear` (`tools/gen_queen_anims.py`). To come after approval: locomotion (`glide`, `bank_l`, `bank_r`, `hover_turn_l`, `hover_turn_r`,
+`brake`, `takeoff`, `land`, `prowl` on foot), idles (`idle_hover_watch`, `idle_coil`, `roar_queen`, `threat_hourglass`), attacks (`rewind_mark`,
+`blink_out`, `blink_strike`, `hour_falls_cast`, `wing_gust`), reactions (`flinch_front`, `flinch_left`, `flinch_right`, `stagger_air`,
+`fall_recover`, `death_eclipse`).
+
+## The Queen in game (filmed 2026-11-13, `-Pautoshot=antqueen`: all 13 moves, then a free fight)
+
+Every move fires and lands on the player. Fixed: `tidal_lock` and `wing_shear` swept 6 to 10 blocks over a grounded player because she hovers
+(MOB_ART pitfall 14): her body blows from the air now stoop (`QueenBrain.stoop`, gated from that height by `Reach.bestTurn(..., drop)`); the tail
+sweeps at radius 4 (its girth at scale 2). The dev `/groid antarchy move` picked her nearest manticore; it now takes the nearest boss that knows
+the move.

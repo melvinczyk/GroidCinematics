@@ -42,6 +42,11 @@ SOURCES = {
     'royal_sword': ('ant', None, A + 'textures/item/royal_guardian/royal_guardian_sword.png', None),
     'smoke': ('cf', None, C + 'textures/particle/whitesmoke.png', None),
     'fire2': ('cf', None, C + 'textures/particle/fire2.png', None),             # 60 upright flame frames, 64 x 64
+    # the Queen's: Antarchy's dream sand and sandstone (her desert), its blood crystal (her glass)
+    'dream_sand': ('ant', None, A + 'textures/block/dream_sand.png', None),
+    'dream_sandstone': ('ant', None, A + 'textures/block/cut_dream_sandstone.png', None),
+    'dream_chiseled': ('ant', None, A + 'textures/block/chiseled_dream_sandstone.png', None),
+    'blood_crystal': ('ant', None, A + 'textures/block/blood_crystal_block.png', None),
 }
 for _i in range(7):     # the King's fire ball is a 7-frame strip; each frame is a source of its own
     SOURCES['fire_ball%d' % _i] = ('ant', A + 'geo/fire_ball.geo.json', A + 'textures/entity/king/fire_ball.png', (0, 128 * _i, 128, 128 * _i + 128))
@@ -101,6 +106,9 @@ MATERIALS = {
     'ice': (['ice_spike'], lambda f: _mean(f, _lum) < 235),                     # the painted ice, not the white impact flash
     'gold': (['royal_sword'], lambda f: _mean(f, _sat) > 70 and _frac(f, lambda p: _sat(p) < 70 or not p[0] >= p[1] >= p[2]) < 0.04),                   # the Royal Guardian's painted gold
     'flame': (['fire_ball%d' % i for i in range(7)], lambda f: f.width >= 30),  # the fire ball's flame sheets, not its white core
+    'sand': (['dream_sand'], lambda f: True),
+    'sandstone': (['dream_sandstone', 'dream_chiseled'], lambda f: True),
+    'crystal': (['blood_crystal'], lambda f: True),
 }
 
 
@@ -244,7 +252,7 @@ def pick(mat, w, h, salt, mirror=True):
 
 
 INTERIOR = {'magma', 'gold'}
-GLOW = {'magma': 0, 'rock_lava': 150, 'flame': 0, 'ice': 215, 'gold': None, 'silver': None, 'rock': None, 'smoke': None}
+GLOW = {'sand': None, 'sandstone': None, 'crystal': 120, 'magma': 0, 'rock_lava': 150, 'flame': 0, 'ice': 215, 'gold': None, 'silver': None, 'rock': None, 'smoke': None}
 
 
 def sprites(key, frame_w, frame_h=None):

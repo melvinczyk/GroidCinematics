@@ -143,6 +143,11 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
    one held half a block up (no gravity) plans paths and stands still. *Hit:* the Wraith Lord (2026-11-13): it floated where it was summoned
    for the whole autoshot fight. *Fix:* its own `createNavigation` with `canUpdatePath` true while hovering. *Check:* in `-Pautoshot`, a
    melee mob is next to the player within a few seconds.
+14. **A flyer's reach test measures from its feet; in the fight it hovers.** A clip whose limb reaches the ground from the boss's feet misses
+    a grounded target by the hover height. *Hit:* the Queen (2026-11-13): `tidal_lock` and `wing_shear` passed `QueenReachTest` and fired in
+    game, but swept 6 to 10 blocks over the player (no `struck by` line). *Fix:* a body blow from the air stoops (`QueenBrain.stoop`: she
+    sinks to just over the target's ground and holds through the hit window), and the gate measures reach from that height
+    (`Reach.bestTurn(..., drop)`, refused past `MAX_STOOP`). *Check:* film the move with the boss airborne, not only on foot.
 
 ## Using Blockbench safely
 

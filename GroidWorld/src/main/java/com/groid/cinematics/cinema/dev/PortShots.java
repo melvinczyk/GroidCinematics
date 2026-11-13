@@ -430,7 +430,7 @@ final class PortShots {
     private static void antBoss(String boss) {
         String type = "groidcinematics:antarchy_" + boss;
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "gamerule mobGriefing " + !boss.equals("king"));     // the King's fireballs set the grass alight: the field burns and the moves cannot be read
+            AutoShot.cmd(p, "gamerule mobGriefing " + !(boss.equals("king") || boss.equals("queen")));     // their fireballs set the grass alight: the field burns and the moves cannot be read
             AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true");
             AutoShot.cmd(p, "gamerule sendCommandFeedback false");
             AutoShot.cmd(p, "tp @s 0.5 -60 4.5 0 10");                          // load the arena's chunks before filling it
@@ -457,7 +457,8 @@ final class PortShots {
             case "kraken" -> new String[] {"swing_left", "swing_right", "grab", "slam", "reel", "undertow", "stormrods", "ink", "breach", "maelstrom", "uproot"};
             case "king" -> new String[] {"bite_combo", "head_sweep", "wing_buffet", "tail_hammer", "gilded_scales", "regal_cross", "succession_wall", "triune_sweep", "sovereign_dive", "coronation",
                     "pincer", "tail_flail_l", "tail_flail_r", "pin", "steam_rupture", "rampart", "ground_charge"};
-            case "queen" -> new String[] {"echo_volley", "heavy_light", "orbit", "reversal", "blink"};
+            case "queen" -> new String[] {"void_maw", "gravity_downbeat", "tidal_lock", "wing_shear", "blink_strike", "event_horizon", "twelve_hours", "rewind",
+                    "hour_falls", "echo_volley", "heavy_light", "orbit", "reversal"};
             case "nightmare" -> new String[] {"bite", "tail_spike", "eclipse", "swoop", "hag_ride", "night_terror"};
             case "basilisk" -> new String[] {"gaze", "bite", "strike", "coil", "shed"};
             case "emperor_scorpion" -> new String[] {"snap", "sting", "venom", "pin", "tail_sweep", "burrow"};
@@ -470,10 +471,11 @@ final class PortShots {
             default -> new String[0];
         };
         for (String move : moves) {
-            boolean swim = move.equals("maelstrom"), hut = move.equals("uproot"), close = move.equals("coil") || move.equals("tail_hammer") || move.equals("tail_spike") || move.equals("tail_sweep"), front = move.equals("pin") || move.equals("bite_combo") || move.equals("head_sweep") || move.equals("wing_buffet") || move.equals("stomp") || move.equals("spray") || move.equals("bite") || move.equals("sting") || move.equals("horn_lift") || move.equals("catch") || move.equals("feint") || move.equals("display") || move.equals("strike");     // close: 3 blocks behind it
+            boolean swim = move.equals("maelstrom"), hut = move.equals("uproot"), under = move.equals("gravity_downbeat"), headReach = move.equals("void_maw") || move.equals("wing_shear"), tailReach = move.equals("tidal_lock"), close = move.equals("coil") || move.equals("tail_hammer") || move.equals("tail_spike") || move.equals("tail_sweep"), front = move.equals("pin") || move.equals("bite_combo") || move.equals("head_sweep") || move.equals("wing_buffet") || move.equals("stomp") || move.equals("spray") || move.equals("bite") || move.equals("sting") || move.equals("horn_lift") || move.equals("catch") || move.equals("feint") || move.equals("display") || move.equals("strike");     // close: 3 blocks behind it
             AutoShot.step((mc, p) -> {
                 // within its reach (12 blocks off its centre on the shore), in the pool, or in the hut
                 AutoShot.cmd(p, hut ? "tp @s 0.5 -60 -16 0 10" : swim ? "tp @s 0.5 -61.5 18 0 10"
+                        : under || headReach || tailReach ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^" + (under ? "1" : headReach ? "18" : "-31") + " run tp @p ~ -60 ~"
                         : close ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^-3 run tp @p ~ -60 ~"
                         : front ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^4 run tp @p ~ -60 ~"
                         : "execute at @e[type=" + type + ",limit=1,sort=nearest] positioned ~4 -60 ~-9 run tp @s ~ ~ ~");     // off its shoulder, ten blocks: in frame, inside a basilisk's gaze
