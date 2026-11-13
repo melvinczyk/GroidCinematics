@@ -16,9 +16,10 @@ from variant_kit import Variant
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAT = os.path.join(HERE, 'refs', 'cataclysm')
-ICE = 'glacier/calm@head'   # the helm's calmest faces re-shaded light onto pale glacier ice: ice, not the host's ribs in blue
+ICE = 'glacier/still@leg'   # the helm's calmest faces re-shaded light onto pale glacier ice: ice, not the host's ribs in blue
 K.SWATCHES.update({
     'cat_frost': (os.path.join(CAT, 'frost_hem.png'), 0, 0, 16, 6, 4),          # white frost, icicle drips below it (the hem, gaps kept)
+    'cat_frost_soft': (os.path.join(CAT, 'frost_hem_soft.png'), 0, 0, 16, 6, 4),  # the same frost, toned to the glacier ice it sits on
     'cat_steel': (os.path.join(CAT, 'black_steel_block.png'), 1, 1, 14, 14, 0),   # black steel plate, its rivet border trimmed
 })
 
@@ -52,6 +53,13 @@ def _eyes(v, layer):
                         v.p.gx[int(x * sx) + dx, int(y * sy) + dy] = q
 
 
+def _no_skirt(v):
+    """The host's wrapping skirt is one rigid box on the body down to the knees: every stride cuts the legs through it. Gone; the legs keep
+    their own wrappings (and the Cellmaster's coat tails ride the legs)."""
+    body = v.bones()['body']
+    body['cubes'] = [c for c in body['cubes'] if c in v.added or c['size'] != [8.0, 11.0, 4.0]]
+
+
 def _antlers(v):
     """The host's antler planes are unequal (10 wide on one side, 6 on the other): the larger one, mirrored, on both sides (rule 10)."""
     head = v.bones()['head']
@@ -72,26 +80,26 @@ def frostbound_prisoner():
     _antlers(v)
     v.skin([('head', 'host'), ('maw', 'host'), ('arm', 'host'), ('leg', 'host'), ('body', 'host')])
     _eyes(v, 'draugr_layer.png')
-    # the ice block: its own bone under the body (hidden when it shatters), pivot at the hips
+    _no_skirt(v)
+    v.bones()['right_arm_r1']['cubes'] = []                                          # a one-sided rag plane left floating by the neutral pose
+    # the ice block: one mass on its own bone under the body (hidden when it shatters). Every piece sits on or in the core; nothing floats, and
+    # the head rises out of its top. One calm ice ramp everywhere (rule 6): the frost is the same ice, lighter, with the artist's drips.
     ice = v.bone('ice_block', 'body', [0, 12, 0])
-    v.cube(ice, [-7, 12, -5], [14, 12, 10], ICE)                                    # the core
-    v.cube(ice, [-8, 17, -5.5], [16, 8, 11], ICE)                                   # wider at the shoulders, where it froze round the arms
-    v.cube(ice, [-6, 10.5, -4.5], [12, 6, 9], ICE)                                  # narrower at the hips
-    v.pair(ice, ice, [5.5, 19.5, -4], [3, 5, 8], ICE)                               # chunks over the shoulders
-    v.pair(ice, ice, [0.6, 12.5, -6.6], [6, 10, 1.4], ICE, rotation=[0, -14, 0])      # facets turned off the front and back faces
-    v.pair(ice, ice, [0.6, 13.5, 5.2], [5, 8, 1.4], ICE, rotation=[0, 14, 0])
-    v.pair(ice, ice, [7.6, 13, -3], [2.6, 6, 6], ICE, rotation=[0, 0, -18])           # crystals off the sides, low
-    v.pair(ice, ice, [8.4, 18, -2], [2.2, 5, 4], ICE, rotation=[0, 0, 22])            # and high, leaning out
-    v.cube(ice, [-6.8, 24.2, -4.6], [13.6, 1.4, 9.2], ICE)                             # a bevelled top round the neck
-    v.cube(ice, [-8.2, 23.4, -5.7], [16.4, 3, 11.4], 'sw/cat_frost')                # the frost cap, its drips running down
-    for x, h in ((5, 3), (2, 2), (-1, 3)):                                          # icicle teeth along the front and back bottom edges
-        v.pair(ice, ice, [x, 9.5 - (h - 2), -5.5], [1, h, 1], 'frost/soft@head')
-        v.pair(ice, ice, [x, 9.5 - (h - 2), 4.5], [1, h, 1], 'frost/soft@head')
-    v.pair(ice, ice, [6.5, 24, -1.5], [2, 5, 3], 'frost/soft@head', rotation=[0, 0, -28])   # shards jutting from the shoulders
-    v.pair(ice, ice, [4.5, 25, 0], [1.5, 3.5, 2], 'frost/soft@head', rotation=[0, 0, -12])
-    # ice still clinging once it is out: forearms and shins
-    v.pair('right_arm', 'left_arm', [3.7, 10, -1.3], [2.6, 4, 2.6], ICE)
-    v.pair('right_leg', 'left_leg', [0.7, 0, -1.3], [2.6, 4, 2.6], ICE)
+    v.cube(ice, [-7, 10.5, -5], [14, 13.5, 10], ICE)                                # the core, hips to shoulders
+    v.cube(ice, [-8, 17, -5.5], [16, 7, 11], ICE)                                   # wider at the shoulders, where it froze round the arms
+    v.cube(ice, [-6, 9.5, -4.5], [12, 2, 9], ICE)                                   # the hips, narrower
+    v.cube(ice, [-6.5, 24, -4.5], [13, 1.5, 9], ICE)                                # a bevel round the neck: the head rises out of it
+    v.cube(ice, [-3.5, 20.5, -6.6], [7, 4.5, 1.2], ICE)                              # ice frozen over its jutting jaw
+    v.cube(ice, [-8.05, 22.5, -5.55], [16.1, 2, 11.1], 'sw/cat_frost_soft')         # frost on the shoulder slab's upper edge, drips on its sides
+    for x, h in ((5.5, 2.5), (2.5, 1.5), (0.0, 2.0)):                               # icicles hanging from the shoulder slab's front and back
+        if x == 0.0:
+            v.cube(ice, [-0.5, 17 - h, -5.5], [1, h, 1], ICE)
+            v.cube(ice, [-0.5, 17 - h, 4.5], [1, h, 1], ICE)
+        else:
+            v.pair(ice, ice, [x, 17 - h, -5.5], [1, h, 1], ICE)
+            v.pair(ice, ice, [x, 17 - h, 4.5], [1, h, 1], ICE)
+    v.pair(ice, ice, [6.5, 24, -3], [2, 3, 6], ICE)                                 # the slab's shoulders, rising toward the head
+    v.pair(ice, ice, [7.6, 11.5, -2.5], [1.5, 5.5, 5], ICE)                         # a ridge down each side
     return v
 
 
@@ -127,7 +135,7 @@ def cellmaster():
     """The Cellmaster, Keeper of the Kept (Cataclysm Royal Draugr, render scale 1.5): the gaoler chained to the prisoners he guards. A black
     steel coat closed at the front but for a gold-edged strip of the Royal Draugr's own wrappings, a high collar behind the head with a frosted hem, a collar yoke
     with three chains down his back (a centre one and a mirrored pair: in the fight they run to the prisoners), the Royal's gold pauldron on
-    both shoulders, a ring of keys at each hip (Cataclysm's strange key), a soul lantern at the centre of his belt, a black steel crest on the
+    both shoulders, keys at the belt's front corners (Cataclysm's strange key), a soul lantern on a chain at his chest; the coat's tails ride his legs, a black steel crest on the
     antlered helm. Lit: the lantern and his eyes."""
     v = Variant('royal_draugr', rows=160)
     v.neutral(*POSED)
@@ -138,22 +146,18 @@ def cellmaster():
     v.skin([('head', 'host'), ('maw', 'host'), ('arm', 'host'), ('leg', 'host'), ('body', 'host')])
     _eyes(v, 'draugr_layer.png')                                                      # the Royal shares the Draugr's layout and eyes
 
-    # the coat: black steel over his back and sides, open at the front; the long tails on their own bones (they sway, never cut the legs)
+    _no_skirt(v)
+    # the coat: black steel over his back and chest (his arms cover his sides), closed at the front but for a gold-edged strip of the
+    # family's wrappings; below the belt its tails ride the legs, front, back and outside, so a stride swings them and never cuts through
     v.cube('body', [-4.7, 12, 2.0], [9.4, 12.4, 0.8], 'sw/cat_steel')                # back
-    v.pair('body', 'body', [4.0, 12, -2.2], [0.8, 12.4, 4.2], 'sw/cat_steel')         # sides
-    v.pair('body', 'body', [1.1, 12, -2.8], [3.7, 11.6, 0.8], 'sw/cat_steel')         # the fronts, closed but for a strip of the family's wrappings
+    v.pair('body', 'body', [1.1, 12, -2.8], [2.9, 11.6, 0.8], 'sw/cat_steel')         # the fronts
     v.pair('body', 'body', [1.0, 12, -2.95], [0.5, 11.6, 0.9], 'gold/soft@body')      # gold edging down the opening
-    v.cube('body', [-5.2, 24.4, 1.4], [10.4, 5.6, 1.2], 'sw/cat_steel')               # the high collar behind his head
-    v.pair('body', 'body', [4.0, 24.4, -1.8], [1.2, 4.6, 3.4], 'sw/cat_steel')        # its sides, round the jaw
-    front_r, front_l = v.bone('coat_front_r', 'body', [2.4, 12, -2.4]), v.bone('coat_front_l', 'body', [-2.4, 12, -2.4])
-    v.pair(front_r, front_l, [0.9, 2.2, -2.9], [3.9, 9.8, 0.8], 'sw/cat_steel')        # the front tails, over the legs, on their own bones
-    v.pair(front_r, front_l, [0.8, 0.2, -3.0], [4.1, 3, 1.0], 'sw/cat_frost')
-    back = v.bone('coat_back', 'body', [0, 12, 2.4])
-    v.cube(back, [-4.7, 1.2, 2.0], [9.4, 10.8, 0.8], 'sw/cat_steel')
-    v.cube(back, [-4.9, 0.2, 1.9], [9.8, 3, 1.0], 'sw/cat_frost')                      # the frosted hem
-    tail_r, tail_l = v.bone('coat_side_r', 'body', [4.4, 12, 0]), v.bone('coat_side_l', 'body', [-4.4, 12, 0])
-    v.pair(tail_r, tail_l, [4.0, 2.2, -2.2], [0.8, 9.8, 4.2], 'sw/cat_steel')
-    v.pair(tail_r, tail_l, [3.9, 0.2, -2.3], [1.0, 3, 4.4], 'sw/cat_frost')
+    v.cube('body', [-4.6, 24.4, 1.4], [9.2, 5.0, 1.2], 'sw/cat_steel')                # the high collar behind his head
+    for leg_r, leg_l in (('right_leg', 'left_leg'),):
+        v.pair(leg_r, leg_l, [0.6, 2.0, -2.1], [2.8, 10.4, 0.8], 'sw/cat_steel')     # front tail
+        v.pair(leg_r, leg_l, [0.6, 2.0, 1.3], [2.8, 10.4, 0.8], 'sw/cat_steel')      # back tail
+        v.pair(leg_r, leg_l, [3.2, 2.0, -2.1], [0.8, 10.4, 4.2], 'sw/cat_steel')     # outside
+        v.pair(leg_r, leg_l, [0.5, 0.3, -2.2], [3.6, 2.4, 4.4], 'sw/cat_frost_soft')  # the frosted hem round each tail
     v.cube('body', [-4.8, 11.2, -2.4], [9.6, 1.4, 4.8], 'gold/soft@body')              # the belt, the Royal's gold
     # the mantle and collar yoke over his shoulders, pauldrons on both arms
     v.cube('body', [-7, 23, -3], [14, 2.2, 6.2], 'sw/cat_steel')
@@ -170,17 +174,19 @@ def cellmaster():
                     v.cube(ch, part[0], part[1], 'iron/calm@head')                  # bright iron: the chains are his focal part (rule 22)
                 else:
                     v.pair(chains[1], chains[2], part[0], part[1], 'iron/calm@head')
-    # keys at both hips: the strange key sprite as sprite-row cubes on an iron ring
-    v.pair('body', 'body', [4.4, 9.6, -1.2], [0.6, 1.4, 1.4], 'iron/soft@head')
-    kr, kl = v.sprite_weapon(os.path.join(CAT, 'strange_key_iron.png'), ('body', 'body'), grip=(3, 3), px=0.26, depth=0.4,
-                             hand=(4.9, 9.8, -0.5), tilt=60)
+    # keys on the belt's front corners, hanging clear of the arms and the stride: the strange key sprite as sprite-row cubes on an iron ring
+    v.pair('body', 'body', [3.0, 9.6, -3.2], [0.8, 2.0, 0.8], 'iron/soft@head')
+    kr, kl = v.sprite_weapon(os.path.join(CAT, 'strange_key_iron.png'), ('body', 'body'), grip=(13, 3), px=0.2, depth=0.4,
+                             hand=(3.4, 10.8, -2.9), tilt=135)
     kr['name'], kl['name'] = 'keys_r', 'keys_l'
-    # the soul lantern at the centre of the belt
-    lan = v.bone('lantern', 'body', [0, 11.2, -2.6])
-    v.cube(lan, [-0.5, 10.2, -3.4], [1, 1, 1], 'iron/soft@head')
-    v.cube(lan, [-1.5, 6.6, -4.6], [3, 0.8, 3], 'sw/cat_steel')
-    v.cube(lan, [-1.5, 9.4, -4.6], [3, 0.8, 3], 'sw/cat_steel')
-    v.cube(lan, [-1.1, 7.4, -4.2], [2.2, 2, 2.2], 'soulfire/lens')
+    # the soul lantern on a hook at the coat's front, below his jutting jaw and above any stride
+    lan = v.bone('lantern', 'body', [0, 18, -3.2])
+    for part in link(True, 0, 15.8, -3.25):
+        v.cube(lan, part[0], part[1], 'iron/calm@head')
+    v.cube(lan, [-1.5, 15.2, -4.7], [3, 0.8, 3], 'sw/cat_steel')
+    v.cube(lan, [-1.1, 12.8, -4.3], [2.2, 2.4, 2.2], 'soulfire/lens')
+    v.cube(lan, [-1.5, 12.0, -4.7], [3, 0.8, 3], 'sw/cat_steel')
+    v.cube(lan, [-1.5, 12.8, -3.3], [3, 2.4, 0.4], 'sw/cat_steel')                    # its back plate, against the coat
     # a black steel crest along the helm
     v.cube('head', [-0.6, 32, -5.6], [1.2, 1.6, 9.2], 'sw/cat_steel')
     v.cube('head', [-0.4, 33.6, -4.6], [0.8, 1.0, 7.0], 'sw/cat_steel')

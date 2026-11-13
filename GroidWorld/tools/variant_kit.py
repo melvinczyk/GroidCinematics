@@ -378,8 +378,8 @@ class Painter(P.Painter):
                 self.img.paste(face, (fx, fy))
                 continue
             m = 'iron' if mat in GLOWS else mat
-            steps = {'soft': (2, 5), 'cloth': (1, 4), 'dark': (1, 4), 'calm': (3, 6)}.get(style, (1, 6))   # cloth: dark, calm faces for big areas; calm: light ones (ice)
-            face = reshade(pick(self.lib, fw, fh, salt, tag, smooth=style in ('cloth', 'calm')), m, steps=steps)
+            steps = {'soft': (2, 5), 'cloth': (1, 4), 'dark': (1, 4), 'calm': (3, 5), 'still': (4, 5)}.get(style, (1, 6))   # cloth: dark, calm faces for big areas; calm: light ones (ice)
+            face = reshade(pick(self.lib, fw, fh, salt, tag, smooth=style in ('cloth', 'calm', 'still')), m, steps=steps)
             half = face.crop((0, 0, (fw + 1) // 2, fh))                  # symmetric about its centre line
             face.paste(half.transpose(Image.FLIP_LEFT_RIGHT), (fw - half.width, 0))
             self.img.paste(face, (fx, fy))

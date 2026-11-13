@@ -62,7 +62,7 @@ def four(name, gp, tp, out, face=-1):
     D.close()
 
 
-ANIM_MODULES = ('draugr_anims',)
+ANIM_MODULES = ('draugr_anims', 'frozen_anims')
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src', 'main', 'resources', 'assets', 'groidcinematics')
 
 
