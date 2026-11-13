@@ -43,3 +43,8 @@ lobster among them). Branch `claude/delve-miniboss-wave`.
 2. Kits and rosters: a `v(...)` line each in `tools/make_encounters.py`, ids in the sets' `minibosses`; `EncountersTest` (`OURS`).
 3. Credits for each host mod's art in `docs/THIRD_PARTY.md`.
 4. In game: a lineup and a fight per mob (`-Pautoshot=delvefoes -Pfoesmatch=...`), screenshots, then build, version, merge, tag.
+
+## Review (2026-11-13)
+
+Judged against the miniboss bar in `docs/proposals/DELVE_MOB_ECOSYSTEM.md` (section 3): seven stay minibosses, one is on hold, twelve are
+reclassified (elite, advanced or normal), and every kept one has art fixes listed there before it is wired.
