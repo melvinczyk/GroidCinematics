@@ -19,14 +19,13 @@ class RatingTest {
     }
 
     @Test
-    void levelRisesWithDistanceDepthAndPactAndIsCapped() {
-        double at = Rating.counted(25000, 0.25, 10, 25000), far = Rating.counted(25000, 0.25, 10, 60000);
-        int base = Rating.level(at, 0.02375, 0.12, 0, 0);
-        assertTrue(Rating.level(far, 0.02375, 0.12, 0, 0) > base, "further out is tougher");
-        assertTrue(Rating.level(at, 0.02375, 0.12, 17, 0) > base);
-        assertTrue(Rating.level(at, 0.02375, 0.12, 0, 10) > base);
-        assertEquals(Rating.level(Rating.counted(25000, 0.25, 10, 2_000_000), 0.02375, 0.12, 0, 0), Rating.level(Rating.counted(25000, 0.25, 10, 3_000_000), 0.02375, 0.12, 0, 0), "capped");
-        assertEquals(0, Rating.level(at, 0.02375, 0, 5, 5), "share 0 leaves Auto Leveling alone");
-        assertEquals(71, base, "25000 blocks x 0.02375 x 0.12");
+    void levelFollowsDepthAndStaysPlayable() {
+        assertEquals(1, Rating.level(0, 1.0, 0, 0));
+        assertTrue(Rating.level(0, 1.0, 5, 0) <= 8, "floor 1 is gentle");
+        assertTrue(Rating.level(0, 1.0, 17, 0) <= 25, "the last floor is not a wall");
+        assertTrue(Rating.level(0, 1.0, 17, 0) > Rating.level(0, 1.0, 5, 0));
+        assertTrue(Rating.level(10, 1.0, 6, 0) > Rating.level(0, 1.0, 6, 0), "a far orb is tougher");
+        assertTrue(Rating.level(0, 1.0, 6, 10) > Rating.level(0, 1.0, 6, 0), "Pact is tougher");
+        assertEquals(0, Rating.level(0, 0, 5, 5), "scale 0 leaves Auto Leveling alone");
     }
 }
