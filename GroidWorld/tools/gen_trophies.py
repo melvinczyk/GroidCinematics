@@ -380,6 +380,10 @@ def load_java(jar, cls, tid):
     """A vanilla LayerDefinition model (createBodyLayer), rebuilt as bb_obliterator.py does."""
     import bb_obliterator as bo
     src = decompiled(jar, cls, tid)
+    import re                                                         # a layer built with a CubeDeformation argument (Archaion's): the plain one
+    src = re.sub(r'(createBodyLayer)\(CubeDeformation \w+\)', r'\1()', src)
+    src = re.sub(r',\s*deform\)', ', new CubeDeformation(0.0F))', src)
+    src = re.sub(r'\((int|float|double|MeshDefinition|PartDefinition)\)\s*', '', src)   # the decompiler's casts: (int)512, (float)-44.0f
     for k, v in bo.NAMES.items():
         src = src.replace(k, v)
     bo.model_source = lambda: src

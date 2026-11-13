@@ -52,7 +52,14 @@ public final class Hall {
     private static final String[] TIERS = {"I", "II", "III", "IV", "W"};
 
     /** A boss's shrine: {@code at} is where the player stands to use it (its lodestone), structure-relative in the file. */
-    public record Shrine(String tier, @Nullable ResourceLocation boss, String name, BlockPos at, String summon) {
+    /**
+     * A boss's own arena (its mod's structure, placed piece by piece as its jigsaw joins them): {@code pieces} templates at offsets from the plot's corner,
+     * {@code processors} its processor list, {@code player} where the player starts (x, z: the floor is found), {@code size} the box cleared after.
+     * {@code bossInside}: the structure brings the boss itself (Slopstrocity's piece 2 holds him).
+     */
+    record Ground(List<ResourceLocation> templates, List<BlockPos> offsets, @Nullable ResourceLocation processors, int px, int pz, BlockPos size, boolean bossInside, int bx, int bz) {}
+
+    public record Shrine(String tier, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground) {
         boolean sealed() {
             return boss == null || !ForgeRegistries.ENTITY_TYPES.containsKey(boss);
         }
@@ -72,6 +79,7 @@ public final class Hall {
         boolean paidFromCredit;
         int slot = -1, gone;
         BlockPos arena;
+        @Nullable Ground ground;
         UUID boss;
 
         Visit(UUID player, OrbTier credit, boolean unquiet) {
@@ -101,11 +109,27 @@ public final class Hall {
                 JsonObject s = e.getAsJsonObject();
                 String boss = s.get("boss").getAsString();
                 shrines.add(new Shrine(s.get("tier").getAsString(), boss.isEmpty() ? null : new ResourceLocation(boss), s.get("name").getAsString(), rel(s.getAsJsonArray("pos")),
-                        s.has("summon") ? s.get("summon").getAsString() : ""));
+                        s.has("summon") ? s.get("summon").getAsString() : "", s.has("arena") ? ground(s.getAsJsonObject("arena")) : null));
             }
         } catch (Exception ex) {
             GroidCinematics.LOG.error("[hall] cannot read memory/hall.json", ex);
         }
+    }
+
+    private static Ground ground(JsonObject a) {
+        List<ResourceLocation> t = new ArrayList<>();
+        List<BlockPos> o = new ArrayList<>();
+        for (var e : a.getAsJsonArray("pieces")) {
+            var p = e.getAsJsonArray();
+            t.add(new ResourceLocation(p.get(0).getAsString()));
+            o.add(new BlockPos(p.get(1).getAsInt(), p.get(2).getAsInt(), p.get(3).getAsInt()));
+        }
+        var pl = a.getAsJsonArray("player");
+        var bo = a.has("boss") ? a.getAsJsonArray("boss") : pl;
+        var sz = a.getAsJsonArray("size");
+        return new Ground(t, o, a.has("processors") ? new ResourceLocation(a.get("processors").getAsString()) : null, pl.get(0).getAsInt(), pl.get(1).getAsInt(),
+                new BlockPos(sz.get(0).getAsInt(), sz.get(1).getAsInt(), sz.get(2).getAsInt()), a.has("boss_inside") && a.get("boss_inside").getAsBoolean(),
+                bo.get(0).getAsInt(), bo.get(1).getAsInt());
     }
 
     private static BlockPos rel(com.google.gson.JsonArray a) {
@@ -124,46 +148,96 @@ public final class Hall {
 
     // ---- placing the hall ----
 
-    /** Places the hall once per world (and its labels). */
+    /** The hall's version: a new one is placed over a cleared box (the old shrines would linger, as a structure never places air). */
+    private static final int VERSION = 2;
+
+    /** Places the hall once per world (and again when it changes), with a floating head over every shrine. */
     static void ensure(ServerLevel mem) {
         data();
         Placed st = mem.getDataStorage().computeIfAbsent(Placed::load, Placed::new, "groidcinematics_memory_hall");
-        if (st.version >= 1) return;
+        if (st.version >= VERSION) return;
         var template = mem.getStructureManager().get(GroidCinematics.id("memory/hall"));
         if (template.isEmpty()) {
             GroidCinematics.LOG.error("[hall] the structure memory/hall is missing");
             return;
         }
+        AABB box = new AABB(ORIGIN, ORIGIN.offset(template.get().getSize())).inflate(2);
+        for (Entity e : mem.getEntities((Entity) null, box.inflate(40), e -> e.getTags().contains(LABEL_TAG))) e.discard();
+        if (st.version > 0) clearBox(mem, BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ));
         template.get().placeInWorld(mem, ORIGIN, ORIGIN, new StructurePlaceSettings(), mem.random, 2);
-        for (Entity e : mem.getEntities((Entity) null, new AABB(ORIGIN).inflate(200), e -> e.getTags().contains(LABEL_TAG))) e.discard();
-        for (Shrine s : shrines) label(mem, s);
-        st.version = 1;
+        for (Shrine s : shrines) head(mem, s);
+        HEADS.clear();
+        st.version = VERSION;
         st.setDirty();
-        GroidCinematics.LOG.info("[hall] the Memory Hall is placed at {}", ORIGIN);
+        GroidCinematics.LOG.info("[hall] the Memory Hall (v{}) is placed at {}", VERSION, ORIGIN);
     }
 
-    private static void label(ServerLevel mem, Shrine s) {
-        int color = switch (s.tier) {
-            case "I" -> 0x9FC5E8;
-            case "II" -> 0x7FD08A;
-            case "III" -> 0xC39BD3;
-            case "IV" -> 0xF2C14E;
-            case "W" -> 0xE06666;
-            default -> 0x888888;
-        };
-        Component text = Component.literal(s.name).withStyle(st -> st.withColor(color).withBold(true))
-                .append(Component.literal("\n" + (s.sealed() ? "Sealed: still forming" : s.tier.equals("W") ? "World memory" : "Tier " + s.tier)).withStyle(ChatFormatting.GRAY));
+    /** Each shrine's floating head: its boss's trophy (the head cut from its own model), turning slowly over the stone; a sealed one, a chain. */
+    private static void head(ServerLevel mem, Shrine s) {
+        var row = s.boss == null ? null : com.groid.cinematics.trophy.Trophies.of(s.boss);
+        ItemStack item = row != null ? row.stack(null) : new ItemStack(net.minecraft.world.item.Items.CHAIN);
         CompoundTag t = new CompoundTag();
-        t.putString("id", "minecraft:text_display");
-        t.putString("text", Component.Serializer.toJson(text));
-        t.putString("billboard", "center");
-        t.putInt("background", 0x66000000);
-        t.putInt("line_width", 200);
+        t.putString("id", "minecraft:item_display");
+        t.put("item", item.save(new CompoundTag()));
+        t.putString("item_display", "fixed");
+        t.putString("billboard", "fixed");
+        t.putFloat("view_range", 2.5f);
+        t.putFloat("shadow_radius", 0.4f);
+        t.putFloat("shadow_strength", 0.6f);
+        t.put("transformation", transform(0, 0, s.sealed()));
         EntityType.create(t, mem).ifPresent(e -> {
-            e.setPos(s.at.getX() + 0.5, s.at.getY() + 1.6, s.at.getZ() + 0.5);
+            e.setPos(s.at.getX() + 0.5, s.at.getY() + HEAD_Y, s.at.getZ() + 0.5);
             e.addTag(LABEL_TAG);
             mem.addFreshEntity(e);
         });
+    }
+
+    private static final double HEAD_Y = 2.2;
+    private static final Map<BlockPos, UUID> HEADS = new HashMap<>();
+
+    /** A head's pose: turned {@code turn} radians, lifted {@code bob} blocks; a trophy at 1.6 blocks wide, a sealed shrine's chain smaller. */
+    private static CompoundTag transform(float turn, float bob, boolean sealed) {
+        float k = sealed ? 1.2f : 3.2f;
+        CompoundTag t = new CompoundTag();
+        net.minecraft.nbt.ListTag tr = new net.minecraft.nbt.ListTag(), sc = new net.minecraft.nbt.ListTag(), l = new net.minecraft.nbt.ListTag(), r = new net.minecraft.nbt.ListTag();
+        tr.add(net.minecraft.nbt.FloatTag.valueOf(0));
+        tr.add(net.minecraft.nbt.FloatTag.valueOf(bob));
+        tr.add(net.minecraft.nbt.FloatTag.valueOf(0));
+        for (int i = 0; i < 3; i++) sc.add(net.minecraft.nbt.FloatTag.valueOf(k));
+        float h = turn / 2;                                                          // a quaternion about y
+        for (float f : new float[]{0, (float) Math.sin(h), 0, (float) Math.cos(h)}) l.add(net.minecraft.nbt.FloatTag.valueOf(f));
+        for (float f : new float[]{0, 0, 0, 1}) r.add(net.minecraft.nbt.FloatTag.valueOf(f));
+        t.put("translation", tr);
+        t.put("scale", sc);
+        t.put("left_rotation", l);
+        t.put("right_rotation", r);
+        return t;
+    }
+
+    /** Turns every head a quarter more and bobs it, eased over the next second by the client (the display's interpolation). */
+    private static void spin(ServerLevel mem, long now) {
+        float turn = (float) ((now / 20 % 16) * Math.PI / 8);
+        float bob = (float) (0.12 * Math.sin(now / 20.0 * 0.9));
+        for (Shrine s : shrines()) {
+            UUID id = HEADS.get(s.at);
+            Entity e = id == null ? null : mem.getEntity(id);
+            if (e == null) {
+                var found = mem.getEntities((Entity) null, new AABB(s.at).inflate(0.5, 3, 0.5), x -> x.getTags().contains(LABEL_TAG) && x instanceof net.minecraft.world.entity.Display.ItemDisplay);
+                if (found.isEmpty()) continue;
+                e = found.get(0);
+                HEADS.put(s.at, e.getUUID());
+            }
+            CompoundTag t = e.saveWithoutId(new CompoundTag());
+            t.put("transformation", transform(turn, bob, s.sealed()));
+            t.putInt("interpolation_duration", 20);
+            t.putInt("start_interpolation", 0);
+            e.load(t);
+        }
+    }
+
+    private static void clearBox(ServerLevel mem, BlockPos a, BlockPos b) {
+        BlockState air = Blocks.AIR.defaultBlockState();
+        for (BlockPos q : BlockPos.betweenClosed(a, b)) if (!mem.getBlockState(q).isAir()) mem.setBlock(q, air, 2 | 16);
     }
 
     // ---- coming and going ----
@@ -328,12 +402,24 @@ public final class Hall {
         }
         BlockPos o = Plots.origin(slot);
         boolean world = s.tier.equals("W");
-        if (world) platform(mem, o, Blocks.DEEPSLATE_TILES.defaultBlockState());
-        else Arena.build(mem, o);
         v.slot = slot;
         v.arena = o;
-        p.teleportTo(mem, o.getX() + 0.5, o.getY() + 1, o.getZ() + (world ? 20 : Arena.R - 4) + 0.5, 180f, 0f);
-        LivingEntity boss = summon(mem, s, o.offset(0, 1, world ? -20 : -8));
+        v.ground = s.ground;
+        LivingEntity boss;
+        if (s.ground != null) {                                                   // the boss's own arena
+            BlockPos c = o.offset(-s.ground.size().getX() / 2, 0, -s.ground.size().getZ() / 2);
+            v.arena = c;
+            placeGround(mem, c, s.ground);
+            BlockPos start = floor(mem, c.offset(s.ground.px(), 0, s.ground.pz()), s.ground.size().getY());
+            p.teleportTo(mem, start.getX() + 0.5, start.getY(), start.getZ() + 0.5, 180f, 0f);
+            boss = s.ground.bossInside() ? found(mem, s, new AABB(c, c.offset(s.ground.size()))) : null;
+            if (boss == null) boss = summon(mem, s, floor(mem, c.offset(s.ground.bx(), 0, s.ground.bz()), s.ground.size().getY()));
+        } else {
+            if (world) platform(mem, o, Blocks.DEEPSLATE_TILES.defaultBlockState());
+            else Arena.build(mem, o);
+            p.teleportTo(mem, o.getX() + 0.5, o.getY() + 1, o.getZ() + (world ? 20 : Arena.R - 4) + 0.5, 180f, 0f);
+            boss = summon(mem, s, o.offset(0, 1, world ? -20 : -8));
+        }
         if (boss == null) {
             GroidCinematics.LOG.warn("[hall] {} could not be summoned; the orb is given back", s.boss);
             clear(mem, v, world);
@@ -367,9 +453,9 @@ public final class Hall {
     @Nullable
     private static LivingEntity summon(ServerLevel mem, Shrine s, BlockPos at) {
         Vec3 c = Vec3.atBottomCenterOf(at);
-        if (!s.summon.isEmpty()) {
+        if (!s.summon.isEmpty()) {                                                 // one command, or several joined by ";" (Archaion's: summon, then wake)
             var src = mem.getServer().createCommandSourceStack().withLevel(mem).withPosition(c).withPermission(4).withSuppressedOutput();
-            mem.getServer().getCommands().performPrefixedCommand(src, s.summon);
+            for (String cmd : s.summon.split(";")) mem.getServer().getCommands().performPrefixedCommand(src, cmd.trim());
         } else {
             Entity e = ForgeRegistries.ENTITY_TYPES.getValue(s.boss).create(mem);
             if (e != null) {
@@ -378,8 +464,15 @@ public final class Hall {
                 mem.addFreshEntity(e);
             }
         }
+        return found(mem, s, new AABB(at).inflate(64));
+    }
+
+    /** The boss in {@code box} not yet taken by a memory, tagged as the memory's own. */
+    @Nullable
+    private static LivingEntity found(ServerLevel mem, Shrine s, AABB box) {
+        Vec3 c = box.getCenter();
         LivingEntity best = null;
-        for (LivingEntity e : mem.getEntitiesOfClass(LivingEntity.class, new AABB(at).inflate(64), e -> s.boss.equals(ForgeRegistries.ENTITY_TYPES.getKey(e.getType())) && !e.getTags().contains(MemoryRealm.TAG)))
+        for (LivingEntity e : mem.getEntitiesOfClass(LivingEntity.class, box, e -> s.boss.equals(ForgeRegistries.ENTITY_TYPES.getKey(e.getType())) && !e.getTags().contains(MemoryRealm.TAG)))
             if (best == null || e.distanceToSqr(c) < best.distanceToSqr(c)) best = e;
         if (best != null) {
             best.addTag(MemoryRealm.TAG);
@@ -444,14 +537,46 @@ public final class Hall {
     }
 
     private static void clear(ServerLevel mem, Visit v, boolean world) {
-        if (v.arena != null) {
+        if (v.arena != null && v.ground != null) {
+            AABB box = new AABB(v.arena, v.arena.offset(v.ground.size())).inflate(4);
+            for (Entity e : mem.getEntities((Entity) null, box.inflate(16), e -> !(e instanceof ServerPlayer))) e.discard();
+            clearBox(mem, BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ));
+        } else if (v.arena != null) {
             for (Entity e : mem.getEntities((Entity) null, new AABB(v.arena).inflate(world ? 96 : 48), e -> !(e instanceof ServerPlayer))) e.discard();
             if (world) platform(mem, v.arena, Blocks.AIR.defaultBlockState());
             else Arena.clear(mem, v.arena);
         }
+        v.ground = null;
         if (v.slot >= 0) Plots.free(v.slot);
         v.slot = -1;
         v.arena = null;
+    }
+
+    /** The boss's own arena, each piece where its jigsaw puts it, through the arena's own processors. */
+    private static void placeGround(ServerLevel mem, BlockPos c, Ground g) {
+        var settings = new StructurePlaceSettings().addProcessor(net.minecraft.world.level.levelgen.structure.templatesystem.JigsawReplacementProcessor.INSTANCE);
+        if (g.processors() != null) {
+            var list = mem.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.PROCESSOR_LIST).get(g.processors());
+            if (list != null) list.list().forEach(settings::addProcessor);
+        }
+        for (int i = 0; i < g.templates().size(); i++) {
+            var t = mem.getStructureManager().get(g.templates().get(i));
+            if (t.isEmpty()) {
+                GroidCinematics.LOG.warn("[hall] arena piece {} is missing", g.templates().get(i));
+                continue;
+            }
+            BlockPos at = c.offset(g.offsets().get(i));
+            t.get().placeInWorld(mem, at, at, settings, mem.random, 2);
+        }
+    }
+
+    /** Where a player stands in the column at {@code at}: the arena's floor, the lowest solid block with room over it (never a wall's top). */
+    private static BlockPos floor(ServerLevel mem, BlockPos at, int h) {
+        for (int y = 0; y <= h; y++) {
+            BlockPos q = at.offset(0, y, 0);
+            if (mem.getBlockState(q).isSolid() && mem.getBlockState(q.above()).isAir() && mem.getBlockState(q.above(2)).isAir()) return q.above();
+        }
+        return at.above();
     }
 
     /** A world memory's ground: a wide disc in open sky (the Devourer needs room), nothing around it. */
@@ -469,6 +594,7 @@ public final class Hall {
         clock++;
         ServerLevel mem = server.getLevel(MemoryRealm.DIM);
         long now = server.overworld().getGameTime();
+        if (mem != null && clock % 20 == 0) spin(mem, now);                     // the heads turn while anyone is in the hall
         for (Visit v : new ArrayList<>(VISITS.values())) {
             ServerPlayer p = server.getPlayerList().getPlayer(v.player);
             if (p == null || mem == null) continue;
@@ -481,11 +607,30 @@ public final class Hall {
                 for (Shrine s : shrines())                                   // the shrines you have beaten burn for you
                     if (!s.sealed() && Records.of(server, p.getUUID(), s.boss).wins > 0)
                         mem.sendParticles(p, ParticleTypes.SOUL_FIRE_FLAME, true, s.at.getX() + 0.5, s.at.getY() + 1.1, s.at.getZ() + 0.5, 6, 0.25, 0.3, 0.25, 0.01);
+                for (Shrine s : shrines())                                   // near a shrine: whose it is, in the action bar (no text hangs in the hall)
+                    if (p.blockPosition().distSqr(s.at) <= 12) {
+                        String lock = s.sealed() ? "still forming" : locked(p, s) != null ? "sealed" : "use the stone";
+                        p.displayClientMessage(Component.literal(s.name).withStyle(ChatFormatting.GOLD).append(Component.literal(" · " + (s.tier.equals("W") ? "World" : s.tier.equals("S") ? "Sealed" : "Tier " + s.tier) + " · " + lock).withStyle(ChatFormatting.GRAY)), true);
+                        break;
+                    }
                 BlockPos f = flame();
                 mem.sendParticles(ParticleTypes.SOUL, f.getX() + 0.5, f.getY() + 0.8, f.getZ() + 0.5, 2, 0.3, 0.4, 0.3, 0.01);
                 if (p.getY() < ORIGIN.getY() - 20) toFlame(p, mem);           // fell off the cliff: the Flame takes you back
             }
         }
+    }
+
+    /** Dev ({@code -Pautoshot=duel}): {@code boss} counted as beaten once. */
+    public static void devWin(ServerPlayer p, ResourceLocation boss) {
+        Records.of(p.server, p.getUUID(), boss).wins++;
+        Records.changed(p.server);
+    }
+
+    /** Dev: the corner of {@code p}'s fight's arena, or null. */
+    @Nullable
+    public static BlockPos devArena(ServerPlayer p) {
+        Visit v = VISITS.get(p.getUUID());
+        return v == null ? null : v.arena;
     }
 
     /** How many times {@code p} has beaten {@code boss} (dev checks). */
