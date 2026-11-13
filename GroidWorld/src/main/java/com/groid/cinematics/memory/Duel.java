@@ -155,7 +155,7 @@ public final class Duel {
      * Starts a duel: {@code boss} is fixed ({@code health}/{@code damage}: its table's multipliers, {@code armor} its table's extra armor, used when the file
      * names no numbers for it), the player is clamped, their summons sent off.
      */
-    public static void begin(ServerPlayer p, Mob boss, double health, double damage, double armor) {
+    public static void begin(ServerPlayer p, LivingEntity boss, double health, double damage, double armor) {
         Rules r = load();
         end(p);
         fix(boss, r, health, damage, armor);
@@ -194,7 +194,7 @@ public final class Duel {
         return new CapRules.Rule("duel", true, r.maxPerHit(), r.maxPerSecond() > 0, 20, r.maxPerSecond());
     }
 
-    private static void fix(Mob boss, Rules r, double health, double damage, double armor) {
+    private static void fix(LivingEntity boss, Rules r, double health, double damage, double armor) {
         Stats s = r.bosses().get(ForgeRegistries.ENTITY_TYPES.getKey(boss.getType()));
         boss.getPersistentData().remove("LEVEL");                                                     // Auto Leveling's level: its bonus is one of the modifiers below
         for (Attribute a : FIXED_STATS) {
@@ -210,7 +210,7 @@ public final class Duel {
     }
 
     /** {@code fixed} at or above 0: the base becomes it. Otherwise the base stays and {@code table} goes on top (a multiplier, or extra armor). */
-    private static void set(Mob boss, Attribute a, double fixed, double table, AttributeModifier.Operation op) {
+    private static void set(LivingEntity boss, Attribute a, double fixed, double table, AttributeModifier.Operation op) {
         AttributeInstance in = boss.getAttribute(a);
         if (in == null) return;
         if (fixed >= 0) {

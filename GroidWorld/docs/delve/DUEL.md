@@ -5,7 +5,7 @@ It is its own mechanic, apart from the Delve (the roguelike, which keeps its Kit
 
 ## Where
 
-A memory boss: the orb memory that opens a boss room (`MemoryRealm.Kind.TRIAL`, `trials.json`). Not the Delve, not the Labyrinth.
+A memory boss, chosen at its shrine in the Memory Hall (`MEMORY_HALL.md`). Not the Delve, not the Labyrinth.
 
 ## The player: their own body
 
@@ -54,4 +54,4 @@ Default ceiling: 60 max health, 24 armor, 12 toughness, 24 attack damage, crit 5
 fire and cold damage 4, no overheal, ghost health or current-health damage. These are starting values: tune them and each boss in play.
 
 Code: `memory/Duel.java` (rules, boss fix, clamp, summons), `memory/DuelMath.java` (unit tested), `MemoryRealm.enter` and `Journal` (own gear),
-`core/caps/DamageCaps` (backstop). In game: `./gradlew runClient -Pautoshot=duel` (own gear in, the cap, the fixed boss, the backstop, the win, nothing doubled).
+`core/caps/DamageCaps` (backstop). In game: `./gradlew runClient -Pautoshot=duel` (the hall's whole loop).
