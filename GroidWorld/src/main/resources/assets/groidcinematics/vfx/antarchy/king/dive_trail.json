@@ -1,0 +1,109 @@
+{
+ "layers": [
+  {
+   "tex": "windlines",
+   "emit": {
+    "rate": 1.2
+   },
+   "dur": 40,
+   "shape": {
+    "type": "sphere",
+    "r": 3
+   },
+   "offset": [
+    0,
+    2,
+    0
+   ],
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     -0.6,
+     -0.3
+    ],
+    "spread": 20
+   },
+   "life": [
+    6,
+    10
+   ],
+   "size": [
+    3,
+    5
+   ],
+   "stretch": 2.0,
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     0.7
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "ember",
+   "emit": {
+    "rate": 1.0
+   },
+   "shape": {
+    "type": "sphere",
+    "r": 2.5
+   },
+   "offset": [
+    0,
+    0.4,
+    0
+   ],
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.04,
+     0.14
+    ],
+    "spread": 30
+   },
+   "noise": 0.04,
+   "life": [
+    10,
+    18
+   ],
+   "size": [
+    0.15,
+    0.32
+   ],
+   "color": [
+    [
+     0,
+     "#fff0b0"
+    ],
+    [
+     0.4,
+     "tint2"
+    ],
+    [
+     1,
+     "tint2*0.4"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.8,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "dur": 40
+  }
+ ]
+}

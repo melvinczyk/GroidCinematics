@@ -158,7 +158,12 @@ def gif(out, model, anims, fps=12, loops=1):
     cs, mid = cams(extent())
     os.makedirs(out, exist_ok=True)
     for anim in anims:
-        length = float(json.loads(ev('Animation.all.find(a => a.name == %s).length' % json.dumps(anim))))
+        for tries in range(5):          # the file loads asynchronously now and then: wait for the clip
+            got = json.loads(ev('var a = Animation.all.find(a => a.name == %s); a ? a.length : -1' % json.dumps(anim)))
+            if float(got) >= 0:
+                break
+            time.sleep(1.0)
+        length = float(got)
         n = max(2, int(round(length * fps)))
         frames = []
         for i in range(n + 1):
