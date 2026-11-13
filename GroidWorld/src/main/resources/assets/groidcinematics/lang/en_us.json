@@ -2312,5 +2312,12 @@
   "entity.groidcinematics.spider_queen": "Spider Queen",
   "entity.groidcinematics.steam_ballista": "Steam Ballista",
   "entity.groidcinematics.arbiter": "Arbiter",
+  "entity.groidcinematics.draugr_jarl": "Draugr Jarl",
+  "entity.groidcinematics.wraith_lord": "Wraith Lord",
+  "entity.groidcinematics.frost_volva": "Frost V\u00f6lva",
+  "entity.groidcinematics.skull_herald": "Skull Herald",
+  "entity.groidcinematics.herald_head": "Herald's Head",
+  "entity.groidcinematics.cairnbearer": "Cairnbearer",
+  "entity.groidcinematics.cairn_chest": "Cairn Chest",
   "entity.groidcinematics.brass_roller": "Brass Roller"
 }

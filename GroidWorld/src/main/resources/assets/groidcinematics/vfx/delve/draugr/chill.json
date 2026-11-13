@@ -1,0 +1,90 @@
+{
+ "life": 40,
+ "layers": [
+  {
+   "tex": "windlines",
+   "emit": {
+    "rate": 1.5
+   },
+   "dur": 40,
+   "offset": [
+    0,
+    1.2,
+    0
+   ],
+   "shape": {
+    "type": "ring",
+    "r": 2.2
+   },
+   "vel": {
+    "mode": "rand",
+    "speed": 0.04
+   },
+   "swirl": 0.2,
+   "life": [
+    14,
+    22
+   ],
+   "size": [
+    0.8,
+    1.4
+   ],
+   "color": "tint:0.5",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.3,
+     0.7
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "smoke",
+   "emit": {
+    "rate": 1
+   },
+   "dur": 40,
+   "offset": [
+    0,
+    1.4,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 0.8
+   },
+   "vel": {
+    "mode": "out",
+    "speed": 0.05
+   },
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    1.0,
+    1.6
+   ],
+   "blend": "alpha",
+   "color": "tint*0.6",
+   "gravity": 0.004,
+   "alpha": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

@@ -254,6 +254,15 @@ variants = [
    [ph(0.5, "Its boiler screams.", ["barrage"], hazard=True)], every=160),
  v("dwemer_arbiter", "Arbiter", "Judge of the Brass Halls", G + "arbiter", "miniboss", "forge", ["field"],
    [ph(0.5, "Steam pours from its grille.", ["barrage"], hazard=True)], every=160),
+ # ---- the Draugr Barrow's own (docs/proposals/DUNGEON_ROSTER_EXPANSION.md, the Draugr wave); a light kit on top, rarely ----
+ v("draugr_jarl", "Draugr Jarl", "King Under the Cairn", G + "draugr_jarl", "miniboss", "frost", ["field"],
+   [ph(0.5, "His horn sounds through the barrow.", ["barrage"], hazard=True)], every=160),
+ v("draugr_wraith_lord", "Wraith Lord", "Mist in the Walls", G + "wraith_lord", "miniboss", "frost", ["field"],
+   [ph(0.5, "Frost creeps over every wall.", ["barrage"], hazard=True)], every=160),
+ v("draugr_frost_volva", "Frost V\u00f6lva", "Seeress of the Barrow", G + "frost_volva", "miniboss", "frost", ["field"],
+   [ph(0.5, "The runes on the floor wake.", ["barrage"], hazard=True)], every=160),
+ v("draugr_skull_herald", "Skull Herald", "Champion of the Dead", G + "skull_herald", "miniboss", "frost", ["field"],
+   [ph(0.5, "Its head looks on from above.", ["barrage"], hazard=True)], every=160),
 ]
 
 def sq(name, say, slots, rooms=(), elite=False):
@@ -301,7 +310,7 @@ rosters = {
  "asterion": {"element": "bronze", "minibosses": ["maze_beheaded", "maze_mutant_skeleton", "maze_hercules", "maze_executioner", "maze_shaman", "maze_centipede"], "guardians": ["maze_beheaded"], "bosses": [],
               "nemeses": ["maze_minoshroom", "maze_minoshroomtaur"],
               "squads": common(["Goblin Line", "Acolyte's Rite", "Revenant Raid", "Shaman's Host", "Chain Snare", "Ghoul Pack", "Archer Lofts", "Knight's Guard"])},
- "draugr": {"element": "frost", "minibosses": ["draugr_overlord", "draugr_infernal", "draugr_scourge"], "guardians": ["draugr_overlord"], "bosses": [], "nemeses": [],
+ "draugr": {"element": "frost", "minibosses": ["draugr_overlord", "draugr_infernal", "draugr_scourge", "draugr_jarl", "draugr_wraith_lord", "draugr_frost_volva", "draugr_skull_herald"], "guardians": ["draugr_overlord"], "bosses": [], "nemeses": [],
             "squads": common(["Shield Line", "Barrow Rite", "Hunting Pack", "Mended Dead", "Frost Snare", "Barrow Guard", "Crypt Archers", "Overlord's Guard"])},
  "dwemer": {"element": "forge", "minibosses": ["dwemer_automaton", "dwemer_guardian", "dwemer_sphere_prime", "dwemer_spider_queen", "dwemer_steam_ballista", "dwemer_arbiter"], "guardians": ["dwemer_automaton"], "bosses": [], "nemeses": [],
             "squads": common(["Brass Line", "Forge Rite", "Spider Swarm", "Tinker Crew", "Steam Snare", "Worker Gang", "Gallery Guns", "Automaton's Guard"])},

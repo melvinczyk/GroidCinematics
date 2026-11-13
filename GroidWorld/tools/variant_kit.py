@@ -51,6 +51,8 @@ HOSTS = {
     'mzombie': ('java', 'MutantMonsters*.jar', 'fuzs.mutantmonsters.client.model.MutantZombieModel',
                 'assets/mutantmonsters/textures/entity/mutant_zombie.png'),
     'draugr': ('repo', 'mebahelcreaturesdraugr/geo/draugr.geo.json', 'mebahelcreaturesdraugr/textures/entity/draugr/draugr_cold.png'),
+    'wight_axe': ('repo', 'mebahelcreaturesdraugr/geo/draugr_wight.geo.json',
+                  'mebahelcreaturesdraugr/textures/entity/draugr/draugr_wight_cold_axe.png'),
     'wight': ('repo', 'mebahelcreaturesdraugr/geo/draugr_wight.geo.json',
               'mebahelcreaturesdraugr/textures/entity/draugr/draugr_wight_cold.png'),
     'overlord': ('repo', 'mebahelcreaturesdraugr/geo/draugr_overlord.geo.json',
@@ -120,6 +122,11 @@ RAMPS.update({
     'bone': ramp((70, 64, 54), (150, 142, 124), (226, 220, 200)),
     'ice': ramp((40, 70, 104), (110, 168, 210), (220, 244, 255)),
     'obsidian': ramp((12, 8, 20), (40, 26, 58), (98, 76, 124)),
+    'fur': ramp((34, 28, 22), (96, 84, 70), (184, 172, 152)),
+    'wood': ramp((40, 24, 14), (104, 70, 40), (172, 128, 82)),
+    'shroud': ramp((14, 18, 24), (46, 56, 66), (118, 134, 146)),
+    'rime': ramp((14, 20, 32), (40, 56, 80), (112, 136, 160)),
+    'cairn': ramp((30, 34, 38), (84, 90, 96), (156, 162, 164)),
     # glows: painted lenses re-lit on these (the upper steps light up)
     'tesla': ramp((40, 70, 130), (120, 190, 250), (242, 252, 255)),
     'soulfire': ramp((10, 60, 66), (40, 190, 196), (220, 255, 250)),
@@ -185,13 +192,14 @@ def library(sources):
     return lib
 
 
-def pick(lib, w, h, salt, tag=None):
+def pick(lib, w, h, salt, tag=None, smooth=False):
+    """A host face for a w x h slot: among the eight smallest that fit, the most detailed (or, smooth, the calmest: cloth, big panels)."""
     pool = [f for f, n in lib if not tag or tag.lower() in n.lower()] or [f for f, _ in lib]
     fits = [f for f in pool if f.width >= w and f.height >= h]
     if fits:
         fits.sort(key=lambda f: f.width * f.height)
         near = fits[:8]
-        near.sort(key=P._detail, reverse=True)
+        near.sort(key=P._detail, reverse=not smooth)
         return P._slice(near[salt % min(3, len(near))], w, h)
     big = max(pool, key=lambda f: f.width * f.height)               # bigger than any face: the biggest, tiled mirrored
     out = Image.new('RGBA', (w, h))
@@ -203,6 +211,104 @@ def pick(lib, w, h, salt, tag=None):
             if (ty // big.height) % 2:
                 t = t.transpose(Image.FLIP_TOP_BOTTOM)
             out.paste(t, (tx, ty))
+    return out
+
+
+# ------------------------------------------------------------------ swatches: an artist's own cloth and armour, ragged hems and all ------------------------------------------------------------------
+# A swatch is a strip of a source texture chosen by eye (x, y, w, h, hem rows at its bottom). A face painted from it is cropped from the strip
+# (mirror-tiled when wider, never scaled); a side face keeps the strip's hem along its bottom edge, ragged teeth and see-through gaps
+# included, the way Mebahel ends every plate and cloth. 'sw/<name>[+<tone>]': tone re-colours rank for rank onto another of the artist's
+# own ranges (TONES), so a cloak can be rime-dark or shroud-black and still be his paint.
+MEB = 'mebahelcreaturesdraugr/textures/entity/'
+SWATCHES = {
+    'ov_leather': (MEB + 'draugr/draugr_overlord.png', 24, 44, 48, 8, 3),     # dark leather, frost creeping up from its edge
+    'ov_iron': (MEB + 'draugr/draugr_overlord.png', 0, 42, 24, 8, 2),          # dark iron plate, a ragged see-through hem
+    'ov_mail': (MEB + 'draugr/draugr_overlord.png', 0, 40, 24, 6, 0),           # the same iron with its frosted upper rim
+    'ar_leather': (MEB + 'draugr_archer/draugr_archer_cold.png', 32, 4, 16, 10, 5),   # brown leather rotting into frost
+    'sc_leather': (MEB + 'draugr_scourge/draugr_scourge_cold.png', 24, 38, 28, 10, 4),
+    'dr_iron': (MEB + 'draugr/draugr_cold.png', 28, 34, 24, 8, 2),             # the Draugr's breastplate, pale flecks, ragged
+    'skin': (MEB + 'draugr/draugr_cold.png', 0, 24, 32, 8, 0),
+    'chest_stone': ('mebahelcreaturesdraugr/textures/block/draugr_chest_texture.png', 8, 35, 24, 5, 0),   # the chest's grey stone rim
+}
+
+
+def _tones(path, box, k=1.0, tint=(1, 1, 1)):
+    im = Image.open(os.path.join(RES, path)).convert('RGBA').crop(box)
+    px = sorted({p[:3] for p in im.getdata() if p[3] > 0}, key=lambda c: 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2])
+    step = max(1, len(px) // 8)
+    return [tuple(min(255, int(c[i] * k * tint[i])) for i in range(3)) for c in px[::step]][:8]
+
+
+TONES = {}
+
+
+def tones(name):
+    """The artist's own tone ranges, dark to light, for re-colouring a swatch: iron, skin, and darker or tinted versions of them."""
+    if not TONES:
+        iron = (MEB + 'draugr/draugr_overlord.png', (0, 40, 24, 48))
+        skin = (MEB + 'draugr/draugr_cold.png', (0, 24, 32, 32))
+        TONES.update({
+            'shroud': _tones(*iron, k=0.72, tint=(0.92, 1.0, 1.12)),           # the overlord's iron, darker and colder: grave cloth
+            'rime': _tones(*skin, k=0.55, tint=(0.8, 0.95, 1.15)),             # frost skin sunk to a deep blue-teal: a seeress's cloak
+            'fur': _tones(*iron, k=1.0, tint=(1.12, 1.02, 0.9)),               # warm grey: an old pelt
+            'iron': _tones(*iron),
+            'wood': _tones(MEB + 'draugr/draugr_overlord.png', (24, 40, 72, 44), k=1.15, tint=(1.1, 1.0, 0.9)),
+        })
+    return TONES[name]
+
+
+_SW = {}
+
+
+def swatch(name):
+    if name not in _SW:
+        path, x, y, w, h, hem = SWATCHES[name]
+        _SW[name] = (Image.open(os.path.join(RES, path)).convert('RGBA').crop((x, y, x + w, y + h)), hem)
+    return _SW[name]
+
+
+def _tile(src, w, h, ox):
+    """src mirror-tiled to w x h starting ox pixels in (never scaled)."""
+    out = Image.new('RGBA', (w, h))
+    for ty in range(0, h, src.height):
+        for tx in range(-ox, w, src.width):
+            t = src
+            if ((tx + ox) // src.width) % 2:
+                t = t.transpose(Image.FLIP_LEFT_RIGHT)
+            if (ty // src.height) % 2:
+                t = t.transpose(Image.FLIP_TOP_BOTTOM)
+            out.paste(t, (tx, ty))
+    return out
+
+
+def swatch_face(name, w, h, side, salt):
+    img, hem = swatch(name)
+    body = img.crop((0, 0, img.width, img.height - hem)) if hem else img
+    ox = salt % max(1, img.width - min(w, img.width) + 1)
+    if not side or not hem or h < 3:
+        by = (salt // 7) % max(1, body.height - min(h, body.height) + 1)
+        return _tile(body.crop((0, by, body.width, body.height)) if h <= body.height - by else body, w, h, ox)
+    hh = min(hem, max(2, h // 2))
+    out = Image.new('RGBA', (w, h))
+    top = _tile(body.crop((0, max(0, body.height - (h - hh)), body.width, body.height)) if h - hh <= body.height else body, w, h - hh, ox)
+    out.paste(top, (0, 0))
+    out.paste(_tile(img.crop((0, img.height - hem, img.width, img.height - hem + hh)), w, hh, ox), (0, h - hh))
+    return out
+
+
+def retone(img, name):
+    """Re-colours a painted face rank for rank (its own light order) onto one of the artist's tone ranges; alpha kept."""
+    r = tones(name)
+    px = list(img.getdata())
+    lum = [0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2] for p in px]
+    vis = sorted(l for l, p in zip(lum, px) if p[3] > 0)
+    if not vis:
+        return img
+    lo, hi = vis[len(vis) // 40], vis[-1 - len(vis) // 40]
+    a, n = 2, len(r) - 5                              # four middle steps only: no near-black blotches, no glare (owner 2026-11-13: too contrasty)
+    out = Image.new('RGBA', img.size)
+    out.putdata([(r[a + min(n, max(0, int((l - lo) / max(1, hi - lo) * n + 0.5)))] + (p[3],)) if p[3] else (0, 0, 0, 0)
+                 for l, p in zip(lum, px)])
     return out
 
 
@@ -241,12 +347,33 @@ class Painter(P.Painter):
             if mat in GLOWS and (style == 'lens' or name in ('north', 'south')):
                 self.lens_face(fx, fy, fw, fh, mat, tag)
                 continue
+            if mat == 'sw':                                         # an artist's swatch (hems kept on side faces), optionally re-toned
+                sname, _, tone = style.partition('+')
+                face = swatch_face(sname, fw, fh, name in ('north', 'south', 'east', 'west'), salt)
+                if tone:
+                    face = retone(face, tone)
+                half = face.crop((0, 0, (fw + 1) // 2, fh))
+                face.paste(half.transpose(Image.FLIP_LEFT_RIGHT), (fw - half.width, 0))
+                self.img.paste(face, (fx, fy))
+                continue
             m = 'iron' if mat in GLOWS else mat
-            face = reshade(pick(self.lib, fw, fh, salt, tag), m, steps=(2, 5) if style == 'soft' else (1, 6))
+            steps = {'soft': (2, 5), 'cloth': (1, 4), 'dark': (1, 4)}.get(style, (1, 6))   # cloth: dark, calm faces for big areas
+            face = reshade(pick(self.lib, fw, fh, salt, tag, smooth=style == 'cloth'), m, steps=steps)
             half = face.crop((0, 0, (fw + 1) // 2, fh))                  # symmetric about its centre line
             face.paste(half.transpose(Image.FLIP_LEFT_RIGHT), (fw - half.width, 0))
             self.img.paste(face, (fx, fy))
         return [u, v]
+
+    def region(self, w, h):
+        """A free w x h rectangle in the added rows (a grafted model's whole texture)."""
+        if self.x + w > self.w:
+            self.x, self.y, self.row_h = 0, self.y + self.row_h, 0
+        u, v = self.x, self.y
+        if v + h > self.img.height:
+            raise RuntimeError('texture full (region %dx%d): add rows' % (w, h))
+        self.x += w
+        self.row_h = max(self.row_h, h)
+        return u, v
 
     def lens_face(self, x0, y0, w, h, mat, tag=None):
         """A painted face re-lit onto the glow ramp's upper steps, brightest in the middle, in a dark painted rim when it has room; only lit
@@ -284,8 +411,13 @@ class Variant:
         self.geo = json.load(open(gp))
         self.g = self.geo['minecraft:geometry'][0]
         self.added = []
+        self.cloned = set()
         self.p = Painter(tp, rows, width, library([(gp, tp)] + list(extra_sources)))
         self.host_png = tp
+        hg = tp[:-4] + '_glowmask.png'                     # the host's own lit pixels (Mebahel's eyes) stay lit
+        if os.path.exists(hg):
+            self.p.glow.paste(Image.open(hg).convert('RGBA'), (0, 0))
+            self.p.gx = self.p.glow.load()
 
     # -- bones --
     def bones(self):
@@ -307,6 +439,101 @@ class Variant:
         for b in self.g['bones']:
             if b['name'] in names:
                 b['cubes'] = []
+
+    def drop(self, *names):
+        """Removes bones (and their cubes) the variant has no use for (a host's empty spare bones)."""
+        self.g['bones'] = [b for b in self.g['bones'] if b['name'] not in names]
+
+    def neutral(self, *names):
+        """Clears a host bone's rest rotation (Mebahel poses its arms and head at rest): our animations key every pose, and a mirrored pair
+        only reads as one at a neutral rest."""
+        for b in self.g['bones']:
+            if b['name'] in names:
+                b.pop('rotation', None)
+
+    def clone_mirror(self, src, name, parent):
+        """A host bone and its cubes copied across x = 0 onto another parent (a weapon for the other hand): positions and pivots mirrored,
+        y and z rotations negated, box UVs flagged mirror, per-face UVs with east and west swapped."""
+        s = self.bones()[src]
+        b = self.bone(name, parent, [-s['pivot'][0], s['pivot'][1], s['pivot'][2]],
+                      [s['rotation'][0], -s['rotation'][1], -s['rotation'][2]] if s.get('rotation') else None)
+        for c0 in s.get('cubes', []):
+            c = json.loads(json.dumps(c0))
+            c['origin'][0] = -(c0['origin'][0] + c0['size'][0])
+            if isinstance(c['uv'], dict):
+                if 'east' in c['uv'] or 'west' in c['uv']:
+                    c['uv']['east'], c['uv']['west'] = c0['uv'].get('west'), c0['uv'].get('east')
+                    c['uv'] = {k: v for k, v in c['uv'].items() if v}
+            else:
+                c['mirror'] = not c0.get('mirror', False)
+            if 'rotation' in c:
+                c['rotation'] = [c0['rotation'][0], -c0['rotation'][1], -c0['rotation'][2]]
+                c['pivot'] = [-c0['pivot'][0], c0['pivot'][1], c0['pivot'][2]]
+            self.cloned.add(id(self._add(b, c)))
+        return b
+
+    def sprite_weapon(self, png_path, side_bones, grip, px=0.7, depth=0.7, hand=(5.5, 12.5, -0.5), tilt=0):
+        """A weapon built from the mod's own item sprite the way Mebahel builds them in its models: one thin cube per run of opaque pixels
+        in each sprite row, its broad faces painted with exactly those pixels (the sprite pasted into the added rows), never scaled. The
+        sprite lies in the side (y-z) plane: its right goes forward (-z), its top goes up; grip is the sprite pixel the fist closes on.
+        side_bones: (left arm, right arm); the left weapon sits at +x, the right one is its mirror at -x (same paint).
+        tilt is a geo (file) rotation about x: negative raises the tip (the sprite's diagonal is 45° up), positive lowers it.
+        Returns the two weapon bones (pivot at the fist, for animations)."""
+        im = Image.open(png_path).convert('RGBA')
+        u0, v0 = self.p.region(im.width, im.height)
+        self.p.img.paste(im, (u0, v0))
+        gx, gy = grip
+        out = []
+        for k, (arm, sx) in enumerate(((side_bones[0], 1), (side_bones[1], -1))):
+            hx, hy, hz = hand[0] * sx, hand[1], hand[2]
+            b = self.bone(('weapon_l', 'weapon_r')[k], arm, [hx, hy, hz], [tilt, 0, 0] if tilt else None)
+            for r in range(im.height):
+                c = 0
+                while c < im.width:
+                    if im.getpixel((c, r))[3] == 0:
+                        c += 1
+                        continue
+                    c0 = c
+                    while c < im.width and im.getpixel((c, r))[3] > 0:
+                        c += 1
+                    n = c - c0
+                    z = hz - (c - gx) * px                   # sprite right is forward (-z)
+                    y = hy + (gy - r - 1) * px               # sprite top is up
+                    uv = {'east': {'uv': [u0 + c0 + n, v0 + r], 'uv_size': [-n, 1]}, 'west': {'uv': [u0 + c0, v0 + r], 'uv_size': [n, 1]},
+                          'up': {'uv': [u0 + c0, v0 + r], 'uv_size': [1, 1]}, 'down': {'uv': [u0 + c0, v0 + r], 'uv_size': [1, 1]},
+                          'north': {'uv': [u0 + c - 1, v0 + r], 'uv_size': [1, 1]}, 'south': {'uv': [u0 + c0, v0 + r], 'uv_size': [1, 1]}}
+                    cube = {'origin': [round(hx - depth / 2, 4), round(y, 4), round(z, 4)], 'size': [depth, px, round(n * px, 4)], 'uv': uv}
+                    self._add(b, cube)
+            out.append(b)
+        return out
+
+    def graft(self, geo_path, png_path, parent, offset, prefix, rotation=None):
+        """Another model of the same artist placed whole (its cubes with their own painting): its texture is pasted into the added rows and its
+        UVs moved there. offset moves every cube and pivot; bones are renamed prefix + name, the root parented to parent."""
+        g = json.load(open(geo_path))['minecraft:geometry'][0]
+        im = Image.open(png_path).convert('RGBA')
+        u0, v0 = self.p.region(im.width, im.height)
+        self.p.img.paste(im, (u0, v0))
+        names = {b['name'] for b in g['bones']}
+        out = []
+        for b0 in g['bones']:
+            par = prefix + b0['parent'] if b0.get('parent') in names else parent
+            pv = [b0['pivot'][k] + offset[k] for k in range(3)]
+            rot = b0.get('rotation') if b0.get('parent') in names else rotation
+            b = self.bone(prefix + b0['name'], par, pv, rot)
+            for c0 in b0.get('cubes', []):
+                c = json.loads(json.dumps(c0))
+                c['origin'] = [c0['origin'][k] + offset[k] for k in range(3)]
+                if 'pivot' in c:
+                    c['pivot'] = [c0['pivot'][k] + offset[k] for k in range(3)]
+                if isinstance(c['uv'], dict):
+                    for f in c['uv'].values():
+                        f['uv'] = [f['uv'][0] + u0, f['uv'][1] + v0]
+                else:
+                    c['uv'] = [c['uv'][0] + u0, c['uv'][1] + v0]
+                self._add(b, c)
+            out.append(b)
+        return out
 
     # -- added parts, painted from the host's faces --
     def _add(self, bone, c):
@@ -434,7 +661,7 @@ def asymmetric(v):
     bad = []
     for c in v.added:
         o, s = c['origin'], c['size']
-        if abs(o[0] + s[0] / 2) < 0.01:
+        if id(c) in getattr(v, 'cloned', ()) or abs(o[0] + s[0] / 2) < 0.01:          # clones mirror a host bone whole
             continue
         if key([-(o[0] + s[0]), o[1], o[2]], s) not in have:
             bad.append((o, s))
