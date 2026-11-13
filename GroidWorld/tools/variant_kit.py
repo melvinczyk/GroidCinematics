@@ -214,6 +214,104 @@ def pick(lib, w, h, salt, tag=None, smooth=False):
     return out
 
 
+# ------------------------------------------------------------------ swatches: an artist's own cloth and armour, ragged hems and all ------------------------------------------------------------------
+# A swatch is a strip of a source texture chosen by eye (x, y, w, h, hem rows at its bottom). A face painted from it is cropped from the strip
+# (mirror-tiled when wider, never scaled); a side face keeps the strip's hem along its bottom edge, ragged teeth and see-through gaps
+# included, the way Mebahel ends every plate and cloth. 'sw/<name>[+<tone>]': tone re-colours rank for rank onto another of the artist's
+# own ranges (TONES), so a cloak can be rime-dark or shroud-black and still be his paint.
+MEB = 'mebahelcreaturesdraugr/textures/entity/'
+SWATCHES = {
+    'ov_leather': (MEB + 'draugr/draugr_overlord.png', 24, 44, 48, 8, 3),     # dark leather, frost creeping up from its edge
+    'ov_iron': (MEB + 'draugr/draugr_overlord.png', 0, 42, 24, 8, 2),          # dark iron plate, a ragged see-through hem
+    'ov_mail': (MEB + 'draugr/draugr_overlord.png', 0, 40, 24, 6, 0),           # the same iron with its frosted upper rim
+    'ar_leather': (MEB + 'draugr_archer/draugr_archer_cold.png', 32, 4, 16, 10, 5),   # brown leather rotting into frost
+    'sc_leather': (MEB + 'draugr_scourge/draugr_scourge_cold.png', 24, 38, 28, 10, 4),
+    'dr_iron': (MEB + 'draugr/draugr_cold.png', 28, 34, 24, 8, 2),             # the Draugr's breastplate, pale flecks, ragged
+    'skin': (MEB + 'draugr/draugr_cold.png', 0, 24, 32, 8, 0),
+    'chest_stone': ('mebahelcreaturesdraugr/textures/block/draugr_chest_texture.png', 8, 35, 24, 5, 0),   # the chest's grey stone rim
+}
+
+
+def _tones(path, box, k=1.0, tint=(1, 1, 1)):
+    im = Image.open(os.path.join(RES, path)).convert('RGBA').crop(box)
+    px = sorted({p[:3] for p in im.getdata() if p[3] > 0}, key=lambda c: 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2])
+    step = max(1, len(px) // 8)
+    return [tuple(min(255, int(c[i] * k * tint[i])) for i in range(3)) for c in px[::step]][:8]
+
+
+TONES = {}
+
+
+def tones(name):
+    """The artist's own tone ranges, dark to light, for re-colouring a swatch: iron, skin, and darker or tinted versions of them."""
+    if not TONES:
+        iron = (MEB + 'draugr/draugr_overlord.png', (0, 40, 24, 48))
+        skin = (MEB + 'draugr/draugr_cold.png', (0, 24, 32, 32))
+        TONES.update({
+            'shroud': _tones(*iron, k=0.72, tint=(0.92, 1.0, 1.12)),           # the overlord's iron, darker and colder: grave cloth
+            'rime': _tones(*skin, k=0.55, tint=(0.8, 0.95, 1.15)),             # frost skin sunk to a deep blue-teal: a seeress's cloak
+            'fur': _tones(*iron, k=1.0, tint=(1.12, 1.02, 0.9)),               # warm grey: an old pelt
+            'iron': _tones(*iron),
+            'wood': _tones(MEB + 'draugr/draugr_overlord.png', (24, 40, 72, 44), k=1.15, tint=(1.1, 1.0, 0.9)),
+        })
+    return TONES[name]
+
+
+_SW = {}
+
+
+def swatch(name):
+    if name not in _SW:
+        path, x, y, w, h, hem = SWATCHES[name]
+        _SW[name] = (Image.open(os.path.join(RES, path)).convert('RGBA').crop((x, y, x + w, y + h)), hem)
+    return _SW[name]
+
+
+def _tile(src, w, h, ox):
+    """src mirror-tiled to w x h starting ox pixels in (never scaled)."""
+    out = Image.new('RGBA', (w, h))
+    for ty in range(0, h, src.height):
+        for tx in range(-ox, w, src.width):
+            t = src
+            if ((tx + ox) // src.width) % 2:
+                t = t.transpose(Image.FLIP_LEFT_RIGHT)
+            if (ty // src.height) % 2:
+                t = t.transpose(Image.FLIP_TOP_BOTTOM)
+            out.paste(t, (tx, ty))
+    return out
+
+
+def swatch_face(name, w, h, side, salt):
+    img, hem = swatch(name)
+    body = img.crop((0, 0, img.width, img.height - hem)) if hem else img
+    ox = salt % max(1, img.width - min(w, img.width) + 1)
+    if not side or not hem or h < 3:
+        by = (salt // 7) % max(1, body.height - min(h, body.height) + 1)
+        return _tile(body.crop((0, by, body.width, body.height)) if h <= body.height - by else body, w, h, ox)
+    hh = min(hem, max(2, h // 2))
+    out = Image.new('RGBA', (w, h))
+    top = _tile(body.crop((0, max(0, body.height - (h - hh)), body.width, body.height)) if h - hh <= body.height else body, w, h - hh, ox)
+    out.paste(top, (0, 0))
+    out.paste(_tile(img.crop((0, img.height - hem, img.width, img.height - hem + hh)), w, hh, ox), (0, h - hh))
+    return out
+
+
+def retone(img, name):
+    """Re-colours a painted face rank for rank (its own light order) onto one of the artist's tone ranges; alpha kept."""
+    r = tones(name)
+    px = list(img.getdata())
+    lum = [0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2] for p in px]
+    vis = sorted(l for l, p in zip(lum, px) if p[3] > 0)
+    if not vis:
+        return img
+    lo, hi = vis[len(vis) // 40], vis[-1 - len(vis) // 40]
+    a, n = 1, len(r) - 3                              # the middle steps only (MOB_ART rule 5): no near-black blotches, no glare
+    out = Image.new('RGBA', img.size)
+    out.putdata([(r[a + min(n, max(0, int((l - lo) / max(1, hi - lo) * n + 0.5)))] + (p[3],)) if p[3] else (0, 0, 0, 0)
+                 for l, p in zip(lum, px)])
+    return out
+
+
 class Painter(P.Painter):
     """The host texture at the top, unchanged in size and place; added parts' slots in new rows under it."""
 
@@ -248,6 +346,15 @@ class Painter(P.Painter):
                 continue
             if mat in GLOWS and (style == 'lens' or name in ('north', 'south')):
                 self.lens_face(fx, fy, fw, fh, mat, tag)
+                continue
+            if mat == 'sw':                                         # an artist's swatch (hems kept on side faces), optionally re-toned
+                sname, _, tone = style.partition('+')
+                face = swatch_face(sname, fw, fh, name in ('north', 'south', 'east', 'west'), salt)
+                if tone:
+                    face = retone(face, tone)
+                half = face.crop((0, 0, (fw + 1) // 2, fh))
+                face.paste(half.transpose(Image.FLIP_LEFT_RIGHT), (fw - half.width, 0))
+                self.img.paste(face, (fx, fy))
                 continue
             m = 'iron' if mat in GLOWS else mat
             steps = {'soft': (2, 5), 'cloth': (1, 4), 'dark': (1, 4)}.get(style, (1, 6))   # cloth: dark, calm faces for big areas

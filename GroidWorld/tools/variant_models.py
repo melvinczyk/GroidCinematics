@@ -127,44 +127,44 @@ def draugr_jarl():
     v.clone_mirror('axe', 'axe_l', 'LeftArm')
 
     m = v.bone('jarl_mantle', 'Body', [0, 24, 0])
-    v.cube(m, [-5, 22.5, -3], [10, 2.5, 6], 'fur/soft@Leg')                  # the fur collar
-    v.cube(m, [-4.5, 21.5, -3.2], [9, 1, 1], 'fur/soft@Leg')
+    v.cube(m, [-5, 22.5, -3], [10, 2.5, 6], 'sw/ov_leather+fur')                  # the fur collar
+    v.cube(m, [-4.5, 21.5, -3.2], [9, 1, 1], 'sw/ov_leather+fur')
     v.pair(m, m, [2.25, 22.6, -3.6], [1.75, 1.75, 0.6], 'gold/soft@Body')    # oval brooches
     v.cube(m, [-2.25, 22.9, -3.5], [4.5, 0.5, 0.5], 'gold/soft@Body')        # the chain between them
-    v.cube(m, [-4.5, 8, 2.1], [9, 14.5, 1], 'fur/cloth@Leg')                 # the mantle down the back, a ragged hem
-    v.pair(m, m, [2.5, 6.5, 2.1], [2, 1.5, 1], 'fur/cloth@Leg')
-    v.pair(m, m, [0.5, 6, 2.1], [1.5, 2, 1], 'fur/cloth@Leg')
-    v.cube(m, [-0.5, 7, 2.1], [1, 1, 1], 'fur/cloth@Leg')
+    v.cube(m, [-4.5, 8, 2.1], [9, 14.5, 1], 'sw/ar_leather+fur')                 # the mantle down the back, a ragged hem
+    v.pair(m, m, [2.5, 6.5, 2.1], [2, 1.5, 1], 'sw/ar_leather+fur')
+    v.pair(m, m, [0.5, 6, 2.1], [1.5, 2, 1], 'sw/ar_leather+fur')
+    v.cube(m, [-0.5, 7, 2.1], [1, 1, 1], 'sw/ar_leather+fur')
 
     sh = v.bone('jarl_shield', 'Body', [0, 18, 3.6])                        # the round shield: three crossing boards, iron bands, a boss
-    v.cube(sh, [-4, 12.5, 3.1], [8, 11, 1], 'wood/soft@Leg')
-    v.cube(sh, [-5, 13.5, 3.1], [10, 9, 1], 'wood/soft@Leg')
-    v.cube(sh, [-3, 11.5, 3.1], [6, 13, 1], 'wood/soft@Leg')
-    v.cube(sh, [-0.5, 11.5, 4.1], [1, 13, 0.4], 'iron/soft@Body')
-    v.cube(sh, [-5, 17.5, 4.1], [10, 1, 0.4], 'iron/soft@Body')
-    v.cube(sh, [-1.25, 16.75, 4.3], [2.5, 2.5, 1], 'iron@Body')
-    v.cube(sh, [-0.75, 17.25, 5.3], [1.5, 1.5, 0.5], 'iron@Body')
+    v.cube(sh, [-4, 12.5, 3.1], [8, 11, 1], 'sw/sc_leather+wood')
+    v.cube(sh, [-5, 13.5, 3.1], [10, 9, 1], 'sw/sc_leather+wood')
+    v.cube(sh, [-3, 11.5, 3.1], [6, 13, 1], 'sw/sc_leather+wood')
+    v.cube(sh, [-0.5, 11.5, 4.1], [1, 13, 0.4], 'sw/ov_iron')
+    v.cube(sh, [-5, 17.5, 4.1], [10, 1, 0.4], 'sw/ov_iron')
+    v.cube(sh, [-1.25, 16.75, 4.3], [2.5, 2.5, 1], 'sw/ov_mail')
+    v.cube(sh, [-0.75, 17.25, 5.3], [1.5, 1.5, 0.5], 'sw/ov_mail')
 
-    v.cube('Body', [-4.5, 11.25, -2.5], [9, 1.5, 5], 'leather/soft@Leg')        # belt and buckle
+    v.cube('Body', [-4.5, 11.25, -2.5], [9, 1.5, 5], 'sw/sc_leather')        # belt and buckle
     v.cube('Body', [-1, 11, -2.9], [2, 2, 0.5], 'gold/soft@Body')
     hn = v.bone('jarl_horn', 'Body', [0, 11.5, -3])                         # the war horn, hung at the belt, curling down to its tip
-    v.cube(hn, [-1.25, 10, -3.9], [2.5, 0.75, 1.5], 'iron/soft@Body')
+    v.cube(hn, [-1.25, 10, -3.9], [2.5, 0.75, 1.5], 'sw/ov_iron')
     v.cube(hn, [-1, 7.5, -3.85], [2, 2.5, 1.4], 'bone/soft@Head')
     v.cube(hn, [-0.75, 5.75, -3.75], [1.5, 1.75, 1.2], 'bone/soft@Head')
     v.cube(hn, [-0.5, 4.5, -3.5], [1, 1.25, 1], 'bone/soft@Head')
-    v.cube(hn, [-0.25, 3.75, -3.25], [0.5, 0.75, 0.5], 'iron/soft@Body')
+    v.cube(hn, [-0.25, 3.75, -3.25], [0.5, 0.75, 0.5], 'sw/ov_iron')
 
-    v.cube('Head', [-4.6, 28.5, -4.6], [9.2, 1.25, 9.2], 'iron/soft@Body')     # the helm's brow band and nasal
-    v.cube('Head', [-0.5, 25.5, -4.95], [1, 3, 0.45], 'iron/soft@Body')
-    v.cube('Head', [-0.6, 29.75, -4.6], [1.2, 2.5, 9.2], 'iron/soft@Body')     # the ridge over the crown
+    v.cube('Head', [-4.6, 28.5, -4.6], [9.2, 1.25, 9.2], 'sw/ov_iron')     # the helm's brow band and nasal
+    v.cube('Head', [-0.5, 25.5, -4.95], [1, 3, 0.45], 'sw/ov_iron')
+    v.cube('Head', [-0.6, 29.75, -4.6], [1.2, 2.5, 9.2], 'sw/ov_iron')     # the ridge over the crown
 
-    v.pair('LeftArm', 'RightArm', [3.6, 22, -2.6], [4, 2.5, 5.2], 'iron/soft@Body')     # pauldrons, a lame, a fur trim
-    v.pair('LeftArm', 'RightArm', [3.8, 20.6, -2.4], [3.6, 1.4, 4.8], 'iron/soft@Body')
-    v.pair('LeftArm', 'RightArm', [3.4, 24.4, -2.4], [4.2, 0.8, 4.8], 'fur/soft@Leg')
-    v.pair('LeftArm', 'RightArm', [3.8, 12, -2.3], [3.4, 3.5, 4.6], 'iron/soft@Body')   # bracers
-    v.pair('LeftArm', 'RightArm', [3.7, 15.5, -2.4], [3.6, 0.6, 4.8], 'leather/soft@Leg')
-    v.pair('LeftLeg', 'RightLeg', [-0.25, 0.5, -2.3], [4.3, 5, 4.6], 'iron/soft@Body')  # greaves, fur at the top
-    v.pair('LeftLeg', 'RightLeg', [-0.35, 5.5, -2.45], [4.5, 1, 4.9], 'fur/soft@Leg')
+    v.pair('LeftArm', 'RightArm', [3.6, 22, -2.6], [4, 2.5, 5.2], 'sw/ov_iron')     # pauldrons, a lame, a fur trim
+    v.pair('LeftArm', 'RightArm', [3.8, 20.6, -2.4], [3.6, 1.4, 4.8], 'sw/ov_iron')
+    v.pair('LeftArm', 'RightArm', [3.4, 24.4, -2.4], [4.2, 0.8, 4.8], 'sw/ov_leather+fur')
+    v.pair('LeftArm', 'RightArm', [3.8, 12, -2.3], [3.4, 3.5, 4.6], 'sw/ov_iron')   # bracers
+    v.pair('LeftArm', 'RightArm', [3.7, 15.5, -2.4], [3.6, 0.6, 4.8], 'sw/sc_leather')
+    v.pair('LeftLeg', 'RightLeg', [-0.25, 0.5, -2.3], [4.3, 5, 4.6], 'sw/ov_iron')  # greaves, fur at the top
+    v.pair('LeftLeg', 'RightLeg', [-0.35, 5.5, -2.45], [4.5, 1, 4.9], 'sw/ov_leather+fur')
     return v
 
 
@@ -177,33 +177,33 @@ def wraith_lord():
     v.drop('all', 'Head2', 'RightLeg2', 'LeftLeg2')
 
     h = v.bone('wraith_hood', 'Head', [0, 24, 0])
-    v.cube(h, [-5, 23.5, 1.5], [10, 9.5, 3.5], 'shroud/cloth@Body')
-    v.pair(h, h, [4.6, 23.5, -4.4], [0.9, 9.5, 5.9], 'shroud/cloth@Body')
-    v.cube(h, [-5, 33, -4.6], [10, 0.75, 9.6], 'shroud/cloth@Body')
-    v.pair(h, h, [3.6, 31.5, -4.9], [1.5, 1.5, 1], 'shroud/cloth@Body')       # the hood's front lip
+    v.cube(h, [-5, 23.5, 1.5], [10, 9.5, 3.5], 'sw/ar_leather+shroud')
+    v.pair(h, h, [4.6, 23.5, -4.4], [0.9, 9.5, 5.9], 'sw/ar_leather+shroud')
+    v.cube(h, [-5, 33, -4.6], [10, 0.75, 9.6], 'sw/ar_leather+shroud')
+    v.pair(h, h, [3.6, 31.5, -4.9], [1.5, 1.5, 1], 'sw/ar_leather+shroud')       # the hood's front lip
     c = v.bone('wraith_crown', 'Head', [0, 34, 0])
-    v.cube(c, [-4.25, 33.75, -4.25], [8.5, 1, 8.5], 'iron/soft@Body')
-    v.cube(c, [-0.5, 34.75, -4.45], [1, 3, 0.6], 'iron/soft@Body')
+    v.cube(c, [-4.25, 33.75, -4.25], [8.5, 1, 8.5], 'sw/ov_mail')
+    v.cube(c, [-0.5, 34.75, -4.45], [1, 3, 0.6], 'sw/ov_mail')
     v.cube(c, [-0.75, 35.25, -4.95], [1.5, 1.5, 0.5], 'rune/lens')          # the soul gem
-    v.pair(c, c, [2, 34.75, -4.45], [1, 2, 0.6], 'iron/soft@Body')
-    v.pair(c, c, [3.65, 34.75, -1], [0.6, 2.25, 2], 'iron/soft@Body')
-    v.pair(c, c, [2.25, 34.75, 3.85], [1, 1.5, 0.6], 'iron/soft@Body')
+    v.pair(c, c, [2, 34.75, -4.45], [1, 2, 0.6], 'sw/ov_mail')
+    v.pair(c, c, [3.65, 34.75, -1], [0.6, 2.25, 2], 'sw/ov_mail')
+    v.pair(c, c, [2.25, 34.75, 3.85], [1, 1.5, 0.6], 'sw/ov_mail')
 
-    v.pair('LeftArm', 'RightArm', [3.6, 21.5, -2.6], [4, 3, 5.2], 'shroud/cloth@Body')    # the mantle at the shoulder
-    v.pair('LeftArm', 'RightArm', [3.8, 13, -2.2], [3.4, 8.5, 4.4], 'shroud/cloth@Body')  # sleeves, torn at the cuff
-    v.pair('LeftArm', 'RightArm', [3.8, 11, -2.2], [1.5, 2, 4.4], 'shroud/cloth@Body')
-    v.pair('LeftArm', 'RightArm', [5.7, 10, -2.2], [1.5, 3, 4.4], 'shroud/cloth@Body')
+    v.pair('LeftArm', 'RightArm', [3.6, 21.5, -2.6], [4, 3, 5.2], 'sw/ar_leather+shroud')    # the mantle at the shoulder
+    v.pair('LeftArm', 'RightArm', [3.8, 13, -2.2], [3.4, 8.5, 4.4], 'sw/ar_leather+shroud')  # sleeves, torn at the cuff
+    v.pair('LeftArm', 'RightArm', [3.8, 11, -2.2], [1.5, 2, 4.4], 'sw/ar_leather+shroud')
+    v.pair('LeftArm', 'RightArm', [5.7, 10, -2.2], [1.5, 3, 4.4], 'sw/ar_leather+shroud')
     for x, z, ln in ((4.2, -0.9, 3), (5.2, -0.9, 3.5), (6.2, -0.9, 3)):        # claws, each tapering in two
         v.pair('LeftArm', 'RightArm', [x, 11.825 - ln, z], [0.6, ln, 0.6], 'bone@Leg')
         v.pair('LeftArm', 'RightArm', [x + 0.1, 11.825 - ln - 1.25, z - 0.4], [0.4, 1.25, 0.4], 'bone@Leg')
 
-    v.cube('Body', [-4.6, 13, 2.2], [9.2, 10.5, 0.8], 'shroud/cloth@Body')    # cape in two lengths (no host face is as tall), ragged hem
-    v.cube('Body', [-4.6, 4, 2.2], [9.2, 9, 0.8], 'shroud/cloth@Body')
-    v.pair('Body', 'Body', [2.6, 2.5, 2.2], [2, 1.5, 0.8], 'shroud/cloth@Body')
-    v.pair('Body', 'Body', [0.25, 1.5, 2.2], [1.5, 2.5, 0.8], 'shroud/cloth@Body')
-    v.pair('LeftLeg', 'RightLeg', [-0.4, 1, -2.5], [4.4, 11, 5], 'shroud/cloth@Body')   # the robe on each leg
-    v.pair('LeftLeg', 'RightLeg', [-0.4, 0, -2.5], [1.5, 1, 5], 'shroud/cloth@Body')
-    v.pair('LeftLeg', 'RightLeg', [2.5, -0.5, -2.5], [1.5, 1.5, 5], 'shroud/cloth@Body')
+    v.cube('Body', [-4.6, 13, 2.2], [9.2, 10.5, 0.8], 'sw/ar_leather+shroud')    # cape in two lengths (no host face is as tall), ragged hem
+    v.cube('Body', [-4.6, 4, 2.2], [9.2, 9, 0.8], 'sw/ar_leather+shroud')
+    v.pair('Body', 'Body', [2.6, 2.5, 2.2], [2, 1.5, 0.8], 'sw/ar_leather+shroud')
+    v.pair('Body', 'Body', [0.25, 1.5, 2.2], [1.5, 2.5, 0.8], 'sw/ar_leather+shroud')
+    v.pair('LeftLeg', 'RightLeg', [-0.4, 1, -2.5], [4.4, 11, 5], 'sw/ar_leather+shroud')   # the robe on each leg
+    v.pair('LeftLeg', 'RightLeg', [-0.4, 0, -2.5], [1.5, 1, 5], 'sw/ar_leather+shroud')
+    v.pair('LeftLeg', 'RightLeg', [2.5, -0.5, -2.5], [1.5, 1.5, 5], 'sw/ar_leather+shroud')
     return v
 
 
@@ -216,40 +216,40 @@ def frost_volva():
     v.drop('rightItem')
 
     h = v.bone('volva_hood', 'Head', [0, 24, 0])
-    v.cube(h, [-5, 23.5, 1.5], [10, 10, 3.5], 'rime/cloth@Leg')
-    v.cube(h, [-5.25, 23.25, -4.8], [10.5, 1, 9.75], 'fur/cloth@Leg')       # fur round the hood's mouth
-    v.pair(h, h, [4.6, 23.5, -4.4], [0.9, 10, 5.9], 'rime/cloth@Leg')
-    v.cube(h, [-5, 33, -4.6], [10, 1, 9.6], 'rime/cloth@Leg')
-    v.cube(h, [-1, 34, -2], [2, 1.5, 4], 'rime/cloth@Leg')                  # the hood's peak
-    v.cube(h, [-4.6, 29.5, -4.9], [9.2, 0.6, 0.6], 'leather/soft@Leg')       # the veil's cord and its charms
+    v.cube(h, [-5, 23.5, 1.5], [10, 10, 3.5], 'sw/ar_leather+rime')
+    v.cube(h, [-5.25, 23.25, -4.8], [10.5, 1, 9.75], 'sw/ov_leather+fur')       # fur round the hood's mouth
+    v.pair(h, h, [4.6, 23.5, -4.4], [0.9, 10, 5.9], 'sw/ar_leather+rime')
+    v.cube(h, [-5, 33, -4.6], [10, 1, 9.6], 'sw/ar_leather+rime')
+    v.cube(h, [-1, 34, -2], [2, 1.5, 4], 'sw/ar_leather+rime')                  # the hood's peak
+    v.cube(h, [-4.6, 29.5, -4.9], [9.2, 0.6, 0.6], 'sw/sc_leather')       # the veil's cord and its charms
     for x, ln in ((3.2, 2.5), (1.6, 3)):
         v.pair(h, h, [x, 29.5 - ln, -4.85], [0.6, ln, 0.5], 'bone/soft@Head')
     v.cube(h, [-0.3, 26.25, -4.85], [0.6, 3.25, 0.5], 'bone/soft@Head')
 
-    v.cube('Body', [-5, 22.5, -3], [10, 2.5, 6], 'fur/soft@Leg')               # fur collar, necklace
-    v.cube('Body', [-2.5, 19.5, -2.45], [5, 0.5, 0.5], 'leather/soft@Leg')
+    v.cube('Body', [-5, 22.5, -3], [10, 2.5, 6], 'sw/ov_leather+fur')               # fur collar, necklace
+    v.cube('Body', [-2.5, 19.5, -2.45], [5, 0.5, 0.5], 'sw/sc_leather')
     v.pair('Body', 'Body', [1.5, 18.5, -2.7], [1, 1.25, 0.6], 'bone/soft@Head')
     v.cube('Body', [-0.5, 18, -2.75], [1, 1.5, 0.7], 'bone/soft@Head')
-    v.cube('Body', [-4.6, 12.5, 2.2], [9.2, 10.5, 0.8], 'rime/cloth@Leg')     # cloak in two lengths, rimed hem
-    v.cube('Body', [-4.6, 2, 2.2], [9.2, 10.5, 0.8], 'rime/cloth@Leg')
-    v.pair('Body', 'Body', [2.6, 0.75, 2.2], [2, 1.25, 0.8], 'ice/soft@Leg')
-    v.cube('Body', [-4.5, 11.25, -2.5], [9, 1.25, 5], 'leather/soft@Leg')
-    v.pair('LeftLeg', 'RightLeg', [-0.4, 0.5, -2.5], [4.4, 11, 5], 'rime/cloth@Leg')    # dress panels
-    v.pair('LeftLeg', 'RightLeg', [-0.4, 0, -2.6], [4.4, 0.75, 5.2], 'ice/soft@Leg')
+    v.cube('Body', [-4.6, 12.5, 2.2], [9.2, 10.5, 0.8], 'sw/ar_leather+rime')     # cloak in two lengths, rimed hem
+    v.cube('Body', [-4.6, 2, 2.2], [9.2, 10.5, 0.8], 'sw/ar_leather+rime')
+    v.pair('Body', 'Body', [2.6, 0.75, 2.2], [2, 1.25, 0.8], 'sw/ov_leather+rime')
+    v.cube('Body', [-4.5, 11.25, -2.5], [9, 1.25, 5], 'sw/sc_leather')
+    v.pair('LeftLeg', 'RightLeg', [-0.4, 0.5, -2.5], [4.4, 11, 5], 'sw/ar_leather+rime')    # dress panels
+    v.pair('LeftLeg', 'RightLeg', [-0.4, 0, -2.6], [4.4, 0.75, 5.2], 'sw/ov_leather+rime')
 
     sl = v.bone('volva_stave_l', 'LeftArm', [5.5, 12, -2.5])               # the staves, held before the hands
     sr = v.bone('volva_stave_r', 'RightArm', [-5.5, 12, -2.5])
-    v.pair(sl, sr, [5, 2.5, -3], [1, 19, 1], 'wood/soft@Leg')
-    v.pair(sl, sr, [4.75, 11, -3.25], [1.5, 2, 1.5], 'leather/soft@Leg')       # the grip
-    v.pair(sl, sr, [4.75, 1.5, -3.25], [1.5, 1, 1.5], 'iron/soft@Body')        # the ferrule
-    v.pair(sl, sr, [4.5, 21.5, -3.5], [2, 1, 2], 'iron/soft@Body')            # the cage and its crystal
+    v.pair(sl, sr, [5, 2.5, -3], [1, 19, 1], 'sw/sc_leather+wood')
+    v.pair(sl, sr, [4.75, 11, -3.25], [1.5, 2, 1.5], 'sw/sc_leather')       # the grip
+    v.pair(sl, sr, [4.75, 1.5, -3.25], [1.5, 1, 1.5], 'sw/ov_mail')        # the ferrule
+    v.pair(sl, sr, [4.5, 21.5, -3.5], [2, 1, 2], 'sw/ov_mail')            # the cage and its crystal
     v.pair(sl, sr, [4.75, 22.5, -3.25], [1.5, 3, 1.5], 'rune/lens')
-    v.pair(sl, sr, [4.25, 22.5, -3.75], [0.5, 3, 0.5], 'iron/soft@Body')
-    v.pair(sl, sr, [6.25, 22.5, -3.75], [0.5, 3, 0.5], 'iron/soft@Body')
-    v.pair(sl, sr, [4.25, 22.5, -1.75], [0.5, 3, 0.5], 'iron/soft@Body')
-    v.pair(sl, sr, [6.25, 22.5, -1.75], [0.5, 3, 0.5], 'iron/soft@Body')
-    v.pair(sl, sr, [5.25, 25.5, -2.75], [0.5, 1, 0.5], 'iron/soft@Body')
-    v.pair('LeftArm', 'RightArm', [3.8, 12, -2.3], [3.4, 2, 4.6], 'fur/soft@Leg')   # fur cuffs
+    v.pair(sl, sr, [4.25, 22.5, -3.75], [0.5, 3, 0.5], 'sw/ov_mail')
+    v.pair(sl, sr, [6.25, 22.5, -3.75], [0.5, 3, 0.5], 'sw/ov_mail')
+    v.pair(sl, sr, [4.25, 22.5, -1.75], [0.5, 3, 0.5], 'sw/ov_mail')
+    v.pair(sl, sr, [6.25, 22.5, -1.75], [0.5, 3, 0.5], 'sw/ov_mail')
+    v.pair(sl, sr, [5.25, 25.5, -2.75], [0.5, 1, 0.5], 'sw/ov_mail')
+    v.pair('LeftArm', 'RightArm', [3.8, 12, -2.3], [3.4, 2, 4.6], 'sw/ov_leather+fur')   # fur cuffs
     return v
 
 
@@ -262,32 +262,32 @@ def skull_herald():
     v.drop('all', 'Head2', 'RightLeg2', 'LeftLeg2')
     v.clone_mirror('sword', 'sword_l', 'LeftArm')
 
-    v.cube('Head', [-0.5, 32.4, -4.4], [1, 2.5, 8.8], 'iron/soft@Body')        # crest
-    v.cube('Head', [-4.6, 28.5, -4.6], [9.2, 1, 9.2], 'iron/soft@Body')        # brow band
-    v.pair('Head', 'Head', [3.6, 24.5, -4.6], [1, 4, 3], 'iron/soft@Body')      # cheek guards
+    v.cube('Head', [-0.5, 32.4, -4.4], [1, 2.5, 8.8], 'sw/dr_iron')        # crest
+    v.cube('Head', [-4.6, 28.5, -4.6], [9.2, 1, 9.2], 'sw/dr_iron')        # brow band
+    v.pair('Head', 'Head', [3.6, 24.5, -4.6], [1, 4, 3], 'sw/dr_iron')      # cheek guards
     v.pair('Head', 'Head', [4.5, 29, -1], [1.5, 1.5, 2], 'bone/soft@Leg')      # horns, sweeping up and out in four tapering pieces
     v.pair('Head', 'Head', [5.6, 29.75, -0.75], [1.5, 1.5, 1.5], 'bone/soft@Leg', rotation=[0, 0, 20])
     v.pair('Head', 'Head', [6.4, 31, -0.5], [1, 2, 1], 'bone/soft@Leg', rotation=[0, 0, 10])
     v.pair('Head', 'Head', [6.6, 32.75, -0.3], [0.6, 1.5, 0.6], 'bone/soft@Leg')
 
     v.pair('LeftArm', 'RightArm', [3.6, 21.8, -2.4], [4, 2.5, 4.8], 'bone/soft@Leg')     # bone pauldrons, spiked
-    v.pair('LeftArm', 'RightArm', [3.8, 20.5, -2.2], [3.6, 1.3, 4.4], 'iron/soft@Body')
+    v.pair('LeftArm', 'RightArm', [3.8, 20.5, -2.2], [3.6, 1.3, 4.4], 'sw/dr_iron')
     v.pair('LeftArm', 'RightArm', [5, 24.3, -0.5], [1, 1.5, 1], 'bone/soft@Leg')
     v.pair('LeftArm', 'RightArm', [5.2, 25.8, -0.3], [0.6, 1, 0.6], 'bone/soft@Leg')
-    v.pair('LeftArm', 'RightArm', [3.8, 11.8, -1.4], [2.8, 3, 2.8], 'iron/soft@Body')     # vambraces
+    v.pair('LeftArm', 'RightArm', [3.8, 11.8, -1.4], [2.8, 3, 2.8], 'sw/dr_iron')     # vambraces
 
     gs = v.bone('herald_shield', 'Body', [0, 18, 3])                       # the greatshield: a tall heater of iron, a bone rim, a rune-cut boss
-    v.cube(gs, [-4, 11, 2.3], [8, 12, 1], 'iron/soft@Body')
-    v.cube(gs, [-3, 9, 2.3], [6, 2, 1], 'iron/soft@Body')
-    v.cube(gs, [-1.5, 7.5, 2.3], [3, 1.5, 1], 'iron/soft@Body')
+    v.cube(gs, [-4, 11, 2.3], [8, 12, 1], 'sw/dr_iron')
+    v.cube(gs, [-3, 9, 2.3], [6, 2, 1], 'sw/dr_iron')
+    v.cube(gs, [-1.5, 7.5, 2.3], [3, 1.5, 1], 'sw/dr_iron')
     v.cube(gs, [-4.5, 22.5, 2.2], [9, 1, 1.2], 'bone/soft@Leg')
     v.cube(gs, [-1.5, 15, 3.3], [3, 4, 0.6], 'bone/soft@Leg')
     v.cube(gs, [-0.5, 12, 3.3], [1, 10, 0.4], 'bone/soft@Leg')
 
-    v.cube('Body', [-4.5, 11.3, -2.5], [9, 1.2, 5], 'leather/soft@Body')        # belt, war skirt front and back
-    v.cube('Body', [-3.5, 7, -2.6], [7, 4.3, 0.6], 'crimson/cloth@Body')
-    v.cube('Body', [-3.5, 7.5, 2], [7, 3.8, 0.6], 'crimson/cloth@Body')
-    v.pair('LeftLeg', 'RightLeg', [0.6, 0.5, -1.4], [2.8, 4, 2.8], 'iron/soft@Body')     # greaves
+    v.cube('Body', [-4.5, 11.3, -2.5], [9, 1.2, 5], 'sw/sc_leather')        # belt, war skirt front and back
+    v.cube('Body', [-3.5, 7, -2.6], [7, 4.3, 0.6], 'sw/sc_leather')
+    v.cube('Body', [-3.5, 7.5, 2], [7, 3.8, 0.6], 'sw/sc_leather')
+    v.pair('LeftLeg', 'RightLeg', [0.6, 0.5, -1.4], [2.8, 4, 2.8], 'sw/dr_iron')     # greaves
     return v
 
 
@@ -317,18 +317,18 @@ def cairnbearer():
     pack = v.bone('cairn_pack', 'Body', [0, 14, 2])
     v.graft(chest, png, 'cairn_pack', [0, 12, 10.5], 'chest_')
 
-    v.pair('Body', 'Body', [1.5, 12.5, -2.45], [1.25, 11.5, 0.5], 'leather/soft@Leg')    # straps over the shoulders, buckled
-    v.pair('Body', 'Body', [1.5, 23.75, -2.45], [1.25, 0.6, 4.9], 'leather/soft@Leg')
-    v.pair('Body', 'Body', [1.25, 16, -2.7], [1.75, 1.5, 0.5], 'iron/soft@Body')
-    v.cube('Body', [-4.5, 11.25, -2.5], [9, 1.25, 5], 'leather/soft@Leg')
+    v.pair('Body', 'Body', [1.5, 12.5, -2.45], [1.25, 11.5, 0.5], 'sw/sc_leather')    # straps over the shoulders, buckled
+    v.pair('Body', 'Body', [1.5, 23.75, -2.45], [1.25, 0.6, 4.9], 'sw/sc_leather')
+    v.pair('Body', 'Body', [1.25, 16, -2.7], [1.75, 1.5, 0.5], 'sw/ov_iron')
+    v.cube('Body', [-4.5, 11.25, -2.5], [9, 1.25, 5], 'sw/sc_leather')
 
     for L in (('LeftArm', 'RightArm'),):                                   # the cairn fists: crossing stones, knuckles of rock
-        v.pair(*L, [3.4, 8.5, -2.6], [4.2, 4.5, 5.2], 'cairn/soft@Body')
-        v.pair(*L, [3.9, 8, -3.1], [3.2, 5.5, 6.2], 'cairn/soft@Body')
-        v.pair(*L, [3.1, 9, -2.1], [4.8, 3.5, 4.2], 'cairn/soft@Body')
-        v.pair(*L, [3.7, 7.25, -2.85], [3.6, 0.75, 1.5], 'cairn@Body')
-        v.pair(*L, [4.2, 13, -1.8], [2.6, 1.2, 3.6], 'cairn/soft@Body')
-        v.pair(*L, [3.6, 13.6, -2.2], [3.8, 0.6, 4.4], 'leather/soft@Leg')
+        v.pair(*L, [3.4, 8.5, -2.6], [4.2, 4.5, 5.2], 'sw/chest_stone')
+        v.pair(*L, [3.9, 8, -3.1], [3.2, 5.5, 6.2], 'sw/chest_stone')
+        v.pair(*L, [3.1, 9, -2.1], [4.8, 3.5, 4.2], 'sw/chest_stone')
+        v.pair(*L, [3.7, 7.25, -2.85], [3.6, 0.75, 1.5], 'sw/chest_stone')
+        v.pair(*L, [4.2, 13, -1.8], [2.6, 1.2, 3.6], 'sw/chest_stone')
+        v.pair(*L, [3.6, 13.6, -2.2], [3.8, 0.6, 4.4], 'sw/sc_leather')
     return v
 
 
