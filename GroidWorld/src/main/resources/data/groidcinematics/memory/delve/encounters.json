@@ -3369,15 +3369,10 @@
       "element": "frost",
       "minibosses": [
         "rime_executioner",
-        "rime_aptrgangr",
-        "frozen_mutant",
-        "frozen_royal",
-        "frozen_icy_enderman",
-        "frozen_winter_wolf"
+        "frozen_mutant"
       ],
       "guardians": [
         "rime_executioner",
-        "rime_aptrgangr",
         "frozen_mutant"
       ],
       "bosses": [
@@ -3561,19 +3556,16 @@
     "tomb": {
       "element": "curse",
       "minibosses": [
-        "gilded_gladiator",
         "mummified_aptrgangr",
         "tomb_gladiator",
         "tomb_wadjet",
         "tomb_trawler",
-        "tomb_emperor_scorpion",
-        "tomb_guster",
-        "tomb_manticore"
+        "tomb_emperor_scorpion"
       ],
       "guardians": [
-        "gilded_gladiator",
         "mummified_aptrgangr",
-        "tomb_gladiator"
+        "tomb_gladiator",
+        "tomb_wadjet"
       ],
       "bosses": [
         "dune_sentinel_tomb",
@@ -3755,15 +3747,10 @@
     "copper": {
       "element": "forge",
       "minibosses": [
-        "verdigris_prowler",
         "forge_prowler",
-        "forge_wrought",
-        "forge_ripper",
-        "forge_boiler",
-        "forge_factory"
+        "forge_wrought"
       ],
       "guardians": [
-        "verdigris_prowler",
         "forge_prowler",
         "forge_wrought"
       ],
@@ -3948,16 +3935,12 @@
         "mossbound_aptrgangr",
         "petrified_gladiator",
         "labyrinth_garhold",
-        "stone_giant",
-        "stone_jungle_zombie",
-        "stone_ballista",
-        "stone_carrier",
-        "stone_carniflore"
+        "stone_jungle_zombie"
       ],
       "guardians": [
         "mossbound_aptrgangr",
         "petrified_gladiator",
-        "stone_giant"
+        "labyrinth_garhold"
       ],
       "bosses": [
         "ancient_guardian_stone",
@@ -4142,8 +4125,7 @@
         "lodestone_gladiator",
         "tesla_executioner",
         "cave_magnetron",
-        "magnetic_amethyst_crab",
-        "magnetic_boundroid"
+        "magnetic_amethyst_crab"
       ],
       "guardians": [
         "lodestone_gladiator",
@@ -4332,9 +4314,7 @@
         "blighted_executioner",
         "containment_prowler",
         "cave_brainiac",
-        "toxic_tank",
-        "toxic_mutant_zombie",
-        "toxic_viruleon"
+        "toxic_mutant_zombie"
       ],
       "guardians": [
         "blighted_executioner",
@@ -4522,10 +4502,7 @@
         "sculkbound_gladiator",
         "keep_sentinel",
         "keep_forsaken",
-        "keep_wretch",
-        "keep_custodian",
-        "keep_brave",
-        "keep_watcher"
+        "keep_wretch"
       ],
       "guardians": [
         "sculkbound_gladiator",
@@ -4711,10 +4688,7 @@
         "brazen_prowler",
         "maze_beheaded",
         "maze_mutant_skeleton",
-        "maze_hercules",
-        "maze_executioner",
-        "maze_shaman",
-        "maze_centipede"
+        "maze_hercules"
       ],
       "guardians": [
         "brazen_prowler",
@@ -4899,8 +4873,6 @@
       "minibosses": [
         "barrow_aptrgangr",
         "draugr_overlord",
-        "draugr_infernal",
-        "draugr_scourge",
         "draugr_jarl",
         "draugr_wraith_lord",
         "draugr_frost_volva",
@@ -5087,8 +5059,6 @@
       "element": "forge",
       "minibosses": [
         "dwemer_brass_prowler",
-        "dwemer_automaton",
-        "dwemer_guardian",
         "dwemer_sphere_prime",
         "dwemer_spider_queen",
         "dwemer_steam_ballista",
@@ -5096,7 +5066,7 @@
       ],
       "guardians": [
         "dwemer_brass_prowler",
-        "dwemer_automaton"
+        "dwemer_sphere_prime"
       ],
       "bosses": [],
       "nemeses": [
@@ -5278,8 +5248,6 @@
         "soul_abomination",
         "soul_skeletosaurus",
         "soul_mutant_wither",
-        "soul_wither_knight",
-        "soul_corpor",
         "soul_mutant_skeleton",
         "soul_mutant_knight"
       ],

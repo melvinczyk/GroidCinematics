@@ -832,7 +832,7 @@
 1	 |%s (%.1f %.1f %.1f) %.1fx%.1f
 4	 ~
 1	 ~-
-6	 · 
+8	 · 
 1	 · Deep
 1	 · costs 
 1	 · first time
@@ -1094,7 +1094,7 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-73	)
+74	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1234,7 +1234,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-42	-
+43	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1390,7 +1390,7 @@
 1	.part
 4	.passive
 1	.pdb
-192	.png
+193	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1807,7 +1807,7 @@
 1	:guardian_spark_4
 2	:infrared_ray.target_lock
 1	:textures/models/armor/
-2	;
+3	;
 7	; 
 1	; %d moves, %.1f a minute, longest wait %d ticks
 1	; epoch 
@@ -2058,6 +2058,7 @@
 6	AgeTicks
 4	Aggro
 3	AggroTriggered
+1	Agony Soul
 1	Ah, a rival light. I'm better.
 1	Ahem. Here's my %s:
 4	Air
@@ -2572,7 +2573,7 @@
 1	Cooldown of the five Firelink orbs (right-click with the staff in the off hand), in seconds.
 2	CooldownTicks
 1	Cooling. Not cooled. There's a difference. Barely.
-3	Copper Monstrosity
+4	Copper Monstrosity
 1	Cornelia is down, in the Ice Maze where the Deep is bound.
 1	Cosmic Entropy FBO: 0x
 1	Cosmic Flame armor
@@ -4471,7 +4472,7 @@
 1	Lost? Ask me 'where am I'. I only sound smug when I know.
 1	Lost? I could point. In vague directions.
 1	Lot of monsters around. Keep your back to a wall. I'll keep my glow on them.
-2	Lothric
+3	Lothric
 1	Lothric Castle
 1	Lothric Miracle Settings
 1	Lothric, Lord of Cinder
@@ -4569,7 +4570,7 @@
 1	Maledictus_Entity
 1	Manners cost nothing. I'd know, I cost nothing either.
 3	ManticoreSummonCooldownTicks
-1	Marble Guardian
+2	Marble Guardian
 2	Mark 
 1	Mark bursts on a Bleed: pays it out
 1	Marked 
@@ -5560,7 +5561,7 @@
 1	Running on empty, and your pack has nothing to eat. Find something soon.
 1	Runs
 2	Rupture
-8	S
+9	S
 9	SAD
 1	SAME as found
 1	SCALES with attack
@@ -5641,9 +5642,9 @@
 1	Scylla. The ocean's neutral guardian. She sealed the Leviathan, and her soul belongs to Helvar for it.
 1	Scylla: the Tide Wakes, the Tide Rises (2/3 health), the Deep Stirs (1/3 health), Tide Stilled (death).
 1	Scylla_Entity
+1	Sealed
 1	Sealed cache
 1	Sealed: beat 
-1	Sealed: still forming
 1	Search
 1	Search every setting...
 1	Search results from every section
@@ -5749,6 +5750,7 @@
 2	Slop Stomp Attack (Right)
 2	Sloppy Cleanup Attack (Left)
 2	Sloppy Cleanup Attack (Right)
+3	Slopstrocity
 5	Slot
 1	Slot:
 2	SlotAttribute
@@ -5802,7 +5804,7 @@
 1	Soul Rider: hit it from the side. The front is armour and spite.
 1	Soul Spin
 2	Soul clones
-3	Soul of Cinder
+4	Soul of Cinder
 1	Soul of Cinder: no port for function {}
 1	Soul of Cinder: unhandled cue {}
 2	Soul riders and heat
@@ -6472,6 +6474,7 @@
 1	Ticks between regeneration attempts. 20 is once a second.
 1	Ticks per heat while seen
 2	TicksExisted
+1	Tide Sourcer
 1	Tidying you out. Books with books, ores with ores.
 2	Tier 
 1	Tiers: artifact, heirloom, esoteric
@@ -6813,12 +6816,11 @@
 1	WopFallenSnapUsed
 1	WopFallenVictor
 1	Words are cheap. But that's a start.
-1	World
+2	World
 1	World camera hook did not run
 1	World days that pass before camps start to be found out in the world.
 1	World depth framebuffer is incomplete
 12	World events
-1	World memory
 1	Wow indeed. What did I miss?
 1	Wow. Okay.
 1	Wow. That was uncalled for.
@@ -7528,8 +7530,9 @@
 1	[facing=south]
 1	[fixtest] {}
 1	[forge] the champion cannot be drawn with the player renderer; drawing the plain body
+1	[hall] arena piece {} is missing
 1	[hall] cannot read memory/hall.json
-1	[hall] the Memory Hall is placed at {}
+1	[hall] the Memory Hall (v{}) is placed at {}
 1	[hall] the structure memory/hall is missing
 1	[hall] {} could not be summoned; the orb is given back
 1	[heard] '%s' as %s %s (%s) regard %.1f
@@ -7692,7 +7695,7 @@
 30	\\\\s+
 1	\\\\s+$
 12	\\\\|
-16	\\n
+15	\\n
 2	\\n    
 2	\\n+
 1	\\nAllowed: 
@@ -8802,7 +8805,7 @@
 1	are you scared
 1	are you there
 1	area
-4	arena
+6	arena
 1	arena 
 1	arena_pillar_break
 1	arent
@@ -9468,7 +9471,7 @@
 2	back_step_1
 2	back_step_2
 2	backflip
-4	background
+3	background
 4	backhand
 3	backslash
 1	backstory
@@ -9881,7 +9884,7 @@
 9	blink
 3	blink_out
 10	blink_strike
-6	block
+7	block
 1	block.
 2	block.anvil.break
 2	block.anvil.place
@@ -10019,7 +10022,7 @@
 3	boros_breath
 2	boros_volley
 1	bos
-67	boss
+69	boss
 1	boss progress
 1	boss.antarchy.king.boundary_warning
 1	boss.antarchy.king.phase_three
@@ -10045,6 +10048,7 @@
 49	boss_difficulty
 3	boss_fights.json
 60	boss_health
+2	boss_inside
 3	boss_kills.json
 3	boss_max_per_hit
 3	boss_max_per_second
@@ -10156,7 +10160,7 @@
 1	briefly during a charge; the deeper he goes the harder he climbs out.
 1	brig
 1	bright
-2	brightness
+3	brightness
 1	brign
 11	bring
 1	bring it
@@ -10527,7 +10531,7 @@
 1	cease
 4	celebrate
 1	cell
-4	center
+3	center
 1	center_head
 11	centeredbod
 1	cerberus
@@ -13215,7 +13219,7 @@
 1	fitch
 5	five
 1	fix_test
-2	fixed
+4	fixed
 1	fixstats
 9	flag
 2	flags
@@ -14951,7 +14955,10 @@
 2	hall_every
 1	hall_fight.png
 1	hall_flame.png
+1	hall_head_
 1	hall_shrine.png
+1	hall_slop_arena.png
+1	hall_slop_boss.png
 1	hallowed_relic
 13	halo
 1	halo_cast
@@ -15885,7 +15892,7 @@
 1	instead
 1	instructions
 1	interesting
-2	interpolation_duration
+3	interpolation_duration
 1	interrupt
 1	interrupting
 1	intervalSeconds
@@ -15983,7 +15990,7 @@
 1	it up
 1	it walks (moved 
 1	it won't come off until you die.
-47	item
+48	item
 1	item info
 1	item replace entity @s armor.chest with 
 2	item replace entity @s armor.chest with groidcinematics:
@@ -16080,7 +16087,7 @@
 1	itemGroup.groidcinematics.cinder
 1	itemGroup.groidcinematics.devourer
 1	itemGroup.groidcinematics.soulslike
-2	item_display
+3	item_display
 10	items
 2	its
 1	its been forever
@@ -16794,7 +16801,7 @@
 4	left_pelvis
 3	left_puncture
 2	left_puncture_end
-1	left_rotation
+2	left_rotation
 3	left_slam
 1	left_spikes_1
 104	left_tail
@@ -17077,7 +17084,7 @@
 1	lily_of_the_valley
 1	lily_pad
 1	lime
-2	line_width
+1	line_width
 6	linear
 2	lines
 2	linger
@@ -18103,7 +18110,7 @@
 2	minecraft:item.trident.riptide_3
 2	minecraft:item.trident.throw
 2	minecraft:item.trident.thunder
-2	minecraft:item_display
+3	minecraft:item_display
 2	minecraft:jigsaw
 3	minecraft:large_smoke
 14	minecraft:lava
@@ -18121,7 +18128,7 @@
 44	minecraft:soul_fire_flame
 3	minecraft:spark_
 3	minecraft:stray
-4	minecraft:text_display
+3	minecraft:text_display
 1	minecraft:textures/block/magma.png
 4	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
@@ -19442,7 +19449,7 @@
 1	picture time
 1	pie
 3	piece
-1	pieces
+2	pieces
 3	piercing
 1	pig
 1	pig axe
@@ -19512,7 +19519,7 @@
 1	platform not initialized
 1	play
 1	play time
-16	player
+17	player
 1	player 
 1	player hp 
 1	player.
@@ -19684,6 +19691,7 @@
 1	pro
 1	proc
 40	procedure
+2	processors
 2	progress
 1	progression
 1	progression and closer to how Terraria treats boss summons.
@@ -20300,7 +20308,7 @@
 4	right_pelvis
 3	right_puncture
 2	right_puncture_end
-1	right_rotation
+2	right_rotation
 1	right_shoulder
 6	right_slam
 3	right_slash
@@ -20711,7 +20719,7 @@
 1	saying 
 1	says 
 1	sbm2
-6	scale
+7	scale
 2	scales_shed
 4	scan
 1	scan me
@@ -20788,6 +20796,7 @@
 1	seal_test
 1	seal_veil
 1	seal_veil_b
+1	sealed
 1	sealed, 
 2	seals
 1	search
@@ -20925,6 +20934,8 @@
 1	shaders/post/tunnel_blur.json
 2	shaders/program/
 1	shadowRadius
+1	shadow_radius
+1	shadow_strength
 8	shake_ground
 4	shake_off
 1	shale
@@ -21077,7 +21088,7 @@
 1	sits down / gets up
 5	six
 3	sixty
-10	size
+11	size
 1	sizeLife
 1	size_changing_immune
 4	skarrier_mobs
@@ -21144,7 +21155,7 @@
 1	skrythetailmodel
 6	skull_herald
 1	skull_herald: 
-2	sky
+3	sky
 1	skyWheel
 1	sky_crush
 7	sky_lance
@@ -21330,6 +21341,12 @@
 2	slime_sneeze
 2	slipstream
 1	slop
+1	slop: his arena is cleared
+1	slop: the arena is built (
+1	slop: the boss is his own arena's (inside it)
+1	slop: the fight began
+1	slop: the player stands in the arena
+1	slop: won, back at the Flame
 1	slopping_arena_mossifier
 6	slopstrocity
 1	slopstrocity/slopping_arena
@@ -21876,7 +21893,7 @@
 4	startAngle
 3	start_fly_fail
 3	start_flying
-1	start_interpolation
+2	start_interpolation
 1	start_sit
 1	started
 6	startedAt
@@ -21930,6 +21947,7 @@
 1	stick3
 1	sticks
 2	still
+1	still forming
 1	still in the delve or home
 1	still>slump
 14	sting
@@ -22698,7 +22716,7 @@
 1	tetsuroar
 5	tetsutheme
 1	tex
-18	text
+17	text
 2	textures
 5	textures/
 1	textures/abyssal/entity/abyssal_corrupter.png
@@ -23730,11 +23748,11 @@
 3	transform_backward
 2	transform_monster
 1	transform_roll
-2	transformation
+4	transformation
 1	transforming
 5	transition_walk
 4	translate
-1	translation
+2	translation
 3	trash
 1	traveler
 1	travelersbackpack
@@ -24113,6 +24131,7 @@
 2	urself
 8	us
 4	use
+1	use the stone
 1	used
 3	used_fire_cracks
 4	used_swing_pose
@@ -24186,7 +24205,7 @@
 1	view_5_mob.png
 1	view_6_far.png
 1	view_6b_far_behind.png
-1	view_range
+2	view_range
 1	view_test
 1	viewer killed: 
 1	viewing 

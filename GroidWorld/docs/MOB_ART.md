@@ -68,6 +68,49 @@ and **animations** where nothing comes apart. If it would look out of place stan
     attacks and death. Attack lengths in the animation must match the move length in ticks (ticks / 20 = seconds).
 18. **Telegraph, hit, recover.** The windup must read from a distance, the strike frame must line up with the tick the code deals damage.
 
+### Colour and value (added 2026-11-13, after the Delve wave 2 sheets: `docs/proposals/DELVE_MOB_ECOSYSTEM.md`)
+
+Rules 4-9 make each face hand-painted; these make the whole mob read. `python tools/palette_check.py <id> [--sheet <sheet.png>]` measures
+rules 19-21 and 23 (calibrated on the passed Dwemer and Draugr mobs) and writes a greyscale sheet; flat fills, shapes and patterns still
+need the eye.
+
+19. **Three materials.** A dominant (about 60% of the painted area), a secondary (about 30%), an accent (10% or less), plus at most two lit
+    points (rule 7). Never one hue over the whole mob (the tool flags one hue other than the browns over 70%). *Hit:* the Gaol Carnager, Rime Brutehound and Fallout Incarnation, each one colour.
+20. **Saturation follows the source.** A material the source artist painted keeps its own richness (Mebahel's brass is rich and passed).
+    A re-tone onto a new hue stays at chroma 0.25 or under (chroma = max - min of r, g, b) wherever it covers a quarter of the mob or
+    more; green, blue and purple read loudest. *Hit:* the Sludge Purgeraux and Sump Crayfish greens.
+21. **One strong hue.** Two hues that each cover a tenth of the mob at chroma 0.25+ compete; mute one or shrink it to an accent.
+    *Hit:* the Sump Crayfish (saturated orange legs on a saturated green body).
+22. **The signature is the focal point.** The part a mob's mechanic lives in (weak point, bell, tank, rod, eye) holds its highest contrast
+    and its glow, so a player sees where to look and where to hit. *Hit:* the Hush Dragger's bell could not be seen.
+23. **Value check.** The painted luma from the 5th to the 95th percentile spans 0.40 or more (0.45 for a mob that is nearly all
+    neutral): a light area, a dark area and the focal point show in a greyscale render. In a dark set a mob needs lighter values, not
+    darker. *Hit:* eleven wave-2 sheets at 0.28-0.39 (the passed Draugr and Dwemer: 0.45-0.69; the Arbiter, 0.37, is carried by its fretwork).
+24. **A variation differs in silhouette, not only colour.** Put host and variation side by side at 64 px tall: if they read as the same
+    shape, it is a recolour. *Hit:* the Ferrous Matron (Silver Queen) and the nineteen hue-shift types.
+25. **Accents have a cause.** Moss in seams, frost on edges and hems, rust where water runs, soot over vents, gold on trims. *Hit:* moss as a
+    patch on the Arataurus's feet, an ice slab on the Cairn Troll's head.
+26. **Presence by class.** Normal and advanced mobs near player size; elites a head taller or broader; minibosses at least 1.5x player
+    height or 2x width at their render scale. *Hit:* the Soul Lich at 0.6.
+27. **Set palette and family anchor.** A mob's dominant and glow come from its set's table (`docs/proposals/delve_set_palettes.png`); a
+    family keeps one anchor material and one silhouette feature across all its members (Mebahel draugr: leather, iron, frost hems;
+    Dwemer: brass). Draugr and Dwemer use Mebahel's own ramps.
+
+### What a miniboss is (the Delve's bar)
+
+Classes: **normal** (carries fights, one job), **advanced** (the family's silhouette with one visible change and one mechanic you must
+answer), **elite** (dangerous by what it does, never alone), **miniboss** (its own arena). A miniboss passes all five:
+
+1. A **signature** the player learns (a tell and an answer), not a stat and not a generic kit move.
+2. A **state change** the player causes or sees (a weak point broken, a form shifted, a phase with a new rule).
+3. **Presence** (rule 26) and a silhouette nothing in the set's squads has.
+4. Its **own animations** for the signature.
+5. It is **not one of its set's families or elites**.
+
+Before any model, write a **brief** and show it: concept in one sentence, class against this bar, the silhouette change, three materials
+and glow from the set palette, where the signature sits on the body. One owner per signature across the Delve (the register in
+`docs/proposals/DELVE_MOB_ECOSYSTEM.md`, section 6).
+
 ## Never do
 
 | Never | What it looked like | Do instead |
@@ -85,6 +128,9 @@ and **animations** where nothing comes apart. If it would look out of place stan
 | Animating a bone name that is not in the geo | the part never moves in game | check names after export |
 | Big Blockbench payloads, many projects open, frame floods | Blockbench crashed | see "Using Blockbench safely" |
 | Showing a design without rendering it | owner finds the problems | render, check every rule, then show |
+| One ramp over the whole mob, or saturated colour on big areas | a blue blob, a gold block | rules 19-21; `palette_check.py` |
+| A hue shift of a host called a variant | the same Prowler in six colours | a silhouette change (rule 24) |
+| A pack mob made a miniboss by multiplying its health | a wolf at x5 health | the miniboss bar |
 
 ## Known pitfalls (systematic bugs found in practice: add every new one here)
 
