@@ -109,9 +109,14 @@ public abstract class Foe extends Monster implements GeoEntity {
         moveTarget = target;
         t = 0;
         readyAt.put(name, tickCount + m.length() + m.cooldown());
-        entityData.set(ACTION, m.anim());
+        entityData.set(ACTION, clip(m.anim()));
         entityData.set(SERIAL, entityData.get(SERIAL) + 1);
         if (m.roots()) getNavigation().stop();
+    }
+
+    /** The clip a move plays now (a mob in another form can swap one: the headless Skull Herald's flinch). */
+    protected String clip(String anim) {
+        return anim;
     }
 
     protected void stopMove() {
@@ -264,7 +269,7 @@ public abstract class Foe extends Monster implements GeoEntity {
     /** Everything hostile to it in a box round a point. */
     protected List<LivingEntity> foes(Vec3 at, double r) {
         return level().getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r),
-                e -> e != this && e.isAlive() && !kin().isInstance(e) && !isAlliedTo(e) && e.distanceToSqr(at) <= r * r + 1);
+                e -> e != this && e.isAlive() && !friend(e) && !isAlliedTo(e) && e.distanceToSqr(at) <= r * r + 1);
     }
 
     /** Hits what is within range in front of it, inside a cone of the given half-angle. Returns how many it hit. */
@@ -420,6 +425,11 @@ public abstract class Foe extends Monster implements GeoEntity {
 
     /** Its own kind: they never hurt each other and alert each other when one is hit. */
     protected abstract Class<? extends Foe> kin();
+
+    /** Who its blows spare (its kin; a family can widen it, the Barrow's dead spare all the undead). */
+    protected boolean friend(Entity e) {
+        return kin().isInstance(e);
+    }
 
     protected static boolean always(Entity e) {
         return true;

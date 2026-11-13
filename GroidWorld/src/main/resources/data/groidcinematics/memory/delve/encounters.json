@@ -2375,6 +2375,94 @@
           "hazard": true
         }
       ]
+    },
+    {
+      "id": "draugr_jarl",
+      "name": "Draugr Jarl",
+      "title": "King Under the Cairn",
+      "entity": "groidcinematics:draugr_jarl",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "His horn sounds through the barrow.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "draugr_wraith_lord",
+      "name": "Wraith Lord",
+      "title": "Mist in the Walls",
+      "entity": "groidcinematics:wraith_lord",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Frost creeps over every wall.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "draugr_frost_volva",
+      "name": "Frost Völva",
+      "title": "Seeress of the Barrow",
+      "entity": "groidcinematics:frost_volva",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The runes on the floor wake.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "draugr_skull_herald",
+      "name": "Skull Herald",
+      "title": "Champion of the Dead",
+      "entity": "groidcinematics:skull_herald",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its head looks on from above.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
     }
   ],
   "rosters": {
@@ -3896,7 +3984,11 @@
       "minibosses": [
         "draugr_overlord",
         "draugr_infernal",
-        "draugr_scourge"
+        "draugr_scourge",
+        "draugr_jarl",
+        "draugr_wraith_lord",
+        "draugr_frost_volva",
+        "draugr_skull_herald"
       ],
       "guardians": [
         "draugr_overlord"

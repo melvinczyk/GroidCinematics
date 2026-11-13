@@ -10611,6 +10611,13 @@
           "weight": 4
         },
         {
+          "entity": "groidcinematics:cairnbearer",
+          "role": "support",
+          "cost": 5,
+          "min": 1,
+          "weight": 4
+        },
+        {
           "entity": "groidcinematics:mb_infernal_draugr",
           "role": "summoner",
           "cost": 6,
