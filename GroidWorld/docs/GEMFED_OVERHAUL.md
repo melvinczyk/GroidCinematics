@@ -18,6 +18,16 @@ Earlier passes this builds on: `docs/ANTARCHY_OVERHAUL.md` (the Antarchy brain: 
   **Blockbench crashes on big payloads**: the tools make Blockbench read the geo and animation files from disk, send only the clips shown,
   render small views and pause between frames. Crash reports: `~/Library/Logs/DiagnosticReports/Blockbench Helper (Renderer)-*.ips`.
 - Review reels: `run/review/<beast>/` (gitignored), `index.html` there.
+- `tools/fx_kit.py`: attack props built to the mob art rules (`docs/MOB_ART.md`, from the Dwemer work). **An attack's effect comes from the
+  source mods' effect art, never from the beast's own skin and never from a generated painter** (owner, 2026-11-12). It reads the pack jars
+  (`FX_MODS`, the test instance's mods): source parts keep their own cubes and UVs (`part`, `group`); a new cube's faces are cut, cropped and
+  nine-sliced, never scaled, from that material's source faces (`cube`: magma from Cursed Fate's meteor and lava hand, rock and lava seams from
+  its flame-pillar rock, ice from Antarchy's ice spike, gold from the Royal Guardian sword); flames and smoke are the sources' sprites on flat
+  sheets (`plane`: the King's fire ball sheets, Cursed Fate's `fire2` flames and `whitesmoke`), drawn smaller by a bone's animated scale, not a
+  smaller cube. `pair` mirrors across x = 0; `python tools/king_props.py check` fails on any cube that is neither centred nor twinned.
+- `tools/king_props.py`: the King's eight props on that kit (frost lane: Antarchy's own ice spikes; crown halo: the Fallen King crown walls set
+  in a ring with lucid bolts on the points; cross orb: lucid bolts and rings; fire wall: fire ball sheets stood on end over rock; cinder lane,
+  crater: rock, meteor magma, `fire2` licks; steam geyser: `whitesmoke` puffs in rings; scale: Royal Guardian gold with a magma fuse).
 
 ## What SmartBrainLib taught (concepts only; it is not in the pack)
 
@@ -116,6 +126,8 @@ Rendered: `run/review/king/*.gif`. Every clip starts and ends on the idle's firs
 |---|---|
 | Audit | done (above) |
 | Clips | 34 authored, rendered for review; not yet wired |
-| Brain (CORE/REACT/ATTACK/APPROACH, commit ticks, band approach) | designed, awaiting approval |
-| New attacks + props + effects | designed, awaiting approval |
+| Brain (CORE/REACT/ATTACK/APPROACH, commit ticks, band approach) | approved; Java in progress |
+| New attacks | approved ("Build it"); Java in progress |
+| Props | 8 rebuilt from source effect art (`tools/fx_kit.py`), symmetric, rendered |
+| Effects | 15 files (`tools/gen_king_vfx.py`) |
 | In game | not run (owner: review from renders first) |

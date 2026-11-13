@@ -318,7 +318,7 @@ def kraken_maelstrom():
 
 # ------------------------------------------------------------------------------------------------ the King
 
-import king_props  # noqa: E402  (the King's props: hand-painted, tools/handpaint.py)
+import king_props  # noqa: E402  (the King's props: kit-bashed from the source mods' effect art, tools/fx_kit.py)
 
 KING = king_props.ALL
 
