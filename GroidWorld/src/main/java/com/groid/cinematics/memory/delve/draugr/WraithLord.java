@@ -140,6 +140,17 @@ public class WraithLord extends Barrow {
         return super.hurt(src, amount);
     }
 
+    /** Ground paths, followed while it hovers: vanilla's ground navigation only advances a path on the ground, so it never came for you. */
+    @Override
+    protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
+        return new net.minecraft.world.entity.ai.navigation.GroundPathNavigation(this, level) {
+            @Override
+            protected boolean canUpdatePath() {
+                return !noPhysics;
+            }
+        };
+    }
+
     @Override
     public boolean causeFallDamage(float d, float m, DamageSource s) {
         return false;

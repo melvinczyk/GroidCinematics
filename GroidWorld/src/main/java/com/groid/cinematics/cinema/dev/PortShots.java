@@ -509,7 +509,7 @@ final class PortShots {
     }
 
     /** The Draugr Barrow's own (docs/proposals/DUNGEON_ROSTER_EXPANSION.md): each fights the player for 12 s with two Draugr beside it (the Jarl's
-     *  wall, the Völva's bond and the chest's mending need them), a frame every 0.75 s; the Herald is struck to half to take its head off. */
+     *  wall, the Völva's bond and the chest's mending need them), a frame every 0.75 s; the Herald is set just under half health to take its head off. */
     private static void draugr() {
         String[][] mobs = {{"draugr_jarl", "summon groidcinematics:draugr_jarl ~ ~ ~8", "summon groidcinematics:mb_draugr ~-3 ~ ~10", "summon groidcinematics:mb_draugr ~3 ~ ~10"},
                 {"wraith_lord", "summon groidcinematics:wraith_lord ~ ~ ~8"},
@@ -524,7 +524,17 @@ final class PortShots {
                 int n = f;
                 AutoShot.wait(15);
                 AutoShot.step((mc, p) -> {
-                    if (n == 8 && m[0].equals("skull_herald")) AutoShot.cmd(p, "damage @e[type=groidcinematics:skull_herald,limit=1] 140 minecraft:player_attack by @s");
+                    if (n == 8 && m[0].equals("skull_herald")) AutoShot.cmd(p, "execute store result entity @e[type=groidcinematics:skull_herald,limit=1] Health float 0.45 run attribute @e[type=groidcinematics:skull_herald,limit=1] minecraft:generic.max_health get");     // to just under half, whatever the pack made its health
+                    if (n == 15 && m[0].equals("skull_herald") && mc.getSingleplayerServer() != null) {
+                        var lvl = mc.getSingleplayerServer().overworld();
+                        long heads = 0, headless = 0;
+                        for (var e : lvl.getAllEntities()) {
+                            if (e instanceof com.groid.cinematics.memory.delve.draugr.HeraldHead) heads++;
+                            if (e instanceof com.groid.cinematics.memory.delve.draugr.SkullHerald h && h.headless()) headless++;
+                        }
+                        log("skull_herald: " + headless + " headless, " + heads + " heads flying");
+                    }
+                    mc.gui.getChat().clearMessages(false);
                     AutoShot.grab(mc, "draugr_" + m[0] + "_" + (n < 10 ? "0" : "") + n + ".png");
                     return true;
                 });

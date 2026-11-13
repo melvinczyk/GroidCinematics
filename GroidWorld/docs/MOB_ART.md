@@ -132,6 +132,10 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
     tools/draugr_anims.py) and check the last frame against a floor (`side.py`-style render with a floor plane).
 11. **Small glowing cubes render as flat colour blocks** (no room for a painted rim). A flame or wisp is a VFX effect anchored at an empty
     bone, not cubes. *Hit:* the Herald head's neck flame.
+12. **A hovering mob on ground navigation never moves.** Vanilla `GroundPathNavigation` advances a path only while the mob is `onGround()`;
+   one held half a block up (no gravity) plans paths and stands still. *Hit:* the Wraith Lord (2026-11-13): it floated where it was summoned
+   for the whole autoshot fight. *Fix:* its own `createNavigation` with `canUpdatePath` true while hovering. *Check:* in `-Pautoshot`, a
+   melee mob is next to the player within a few seconds.
 
 ## Using Blockbench safely
 
