@@ -46,12 +46,15 @@ public final class DamageCaps {
     /** What {@code boss} may lose from this drop, or {@code asked} unchanged if it is not capped / caps are off / the config is not loaded yet. */
     public static float limit(LivingEntity boss, float asked, DamageCapMath.Window window) {
         ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(boss.getType());
-        CapRules.Rule r = CapRules.rule(key);
-        if (r == null || !r.enabled()) return asked;
-        try {
-            if (!CineConfig.CAPS_ENABLED.get()) return asked;
-        } catch (IllegalStateException notLoaded) {
-            return asked;
+        CapRules.Rule r = com.groid.cinematics.memory.Duel.rule(boss);                                  // a Memory Duel's backstop: its own, whatever the switch says
+        if (r == null) {
+            r = CapRules.rule(key);
+            if (r == null || !r.enabled()) return asked;
+            try {
+                if (!CineConfig.CAPS_ENABLED.get()) return asked;
+            } catch (IllegalStateException notLoaded) {
+                return asked;
+            }
         }
         float health = boss.getHealth();
         double scale = scale(boss);
@@ -82,6 +85,11 @@ public final class DamageCaps {
     /** A capped body whose caps change with what it is doing (the Seraph: shut, its eye takes a fifth). */
     public interface Scaled {
         float capScale();
+    }
+
+    /** A capped type, or a Memory Duel's boss: the mixin's cheap early exit. */
+    public static boolean isCapped(LivingEntity e) {
+        return com.groid.cinematics.memory.Duel.isBoss(e) || isCapped(e.getType());
     }
 
     /** Only the capped entity types, for the mixin's cheap early exit. */

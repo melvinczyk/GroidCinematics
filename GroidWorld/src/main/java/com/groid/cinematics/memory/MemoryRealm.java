@@ -165,6 +165,7 @@ public final class MemoryRealm {
                 Kit.give(p);
                 p.teleportTo(mem, o.getX() + 0.5, o.getY() + 1, o.getZ() + Arena.R - 4 + 0.5, 180f, 0f);
                 run.boss = spawn(mem, o, trial, unquiet);
+                if (run.boss != null && mem.getEntity(run.boss) instanceof Mob m) Duel.begin(p, m, trial.health(), trial.damage(), 0);   // the same fight every time
             }
         } catch (RuntimeException e) {
             GroidCinematics.LOG.error("[memory] the run could not start for {}", p.getGameProfile().getName(), e);
@@ -215,6 +216,7 @@ public final class MemoryRealm {
         MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
         ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(run.player);
         if (p != null) {
+            Duel.end(p);
             if (how != Outcome.ABANDONED) Journal.settle(p);
             CompoundTag j = Journal.restore(p);
             if (j != null) {

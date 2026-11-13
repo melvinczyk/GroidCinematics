@@ -15,7 +15,15 @@ public final class MemoryEvents {
 
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
-        if (e.phase == TickEvent.Phase.END) MemoryRealm.tick(e.getServer());
+        if (e.phase == TickEvent.Phase.END) {
+            MemoryRealm.tick(e.getServer());
+            Duel.tick(e.getServer());
+        }
+    }
+
+    @SubscribeEvent
+    public static void joined(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        Duel.join(e);
     }
 
     @SubscribeEvent
