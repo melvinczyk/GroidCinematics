@@ -1,0 +1,148 @@
+# Mob art: models, textures and animations (read this before any mob work)
+
+**This is the rulebook for every new mob, variant, prop or boss part.** It was written after the Dwemer constructs (2026-11-12) went
+through five rejected rounds before the owner passed them. Everything that was rejected is listed under "Never do"; everything that
+passed is under "Always do". Do not show the owner anything that breaks a rule here.
+
+Tools (from `GroidWorld/`): `tools/bb_mcp.py` (talk to Blockbench), `tools/bb_dwemer.py` (build, render, export), `tools/dwemer_models.py`
+(geometry, symmetry check), `tools/dwemer_paint.py` (hand-painted textures from source faces), `tools/dwemer_anims.py` (animations).
+Use them as the pattern for other families: copy, rename, point at the new source mod.
+
+## The owner's standard, in one paragraph
+
+A new mob must look like the artist of the mod it extends made it. That means **hand-painted** textures with soft, many-step shading and
+purposeful detail (bolts, plate seams, embossed fretwork), never flat fills and never noise; **complex models** built from many small
+layered cubes with real shapes (wheels look like wheels, ends of limbs are shaped); **perfect left/right symmetry** of model and texture;
+and **animations** where nothing comes apart. If it would look out of place standing next to the source mod's own mobs, it is not done.
+
+## Always do
+
+### Before starting
+1. **Check Blockbench is up** (`python tools/bb_mcp.py` or port 3000). If not, ask the owner to open it. Never guess a model blind.
+2. **Study the source mod first.** Open its models and textures. Zoom textures 6x and write down:
+   - palette: how many shades per material and how far apart they are (Mebahel brass: about eight, one small step apart);
+   - how a face is shaded: Mebahel uses soft curved sheen bands, darker rims at the edges, embossed fretwork and glyphs;
+   - how a model is built: many small offset cubes, round silhouettes from plus-shaped crossing stacks, parts layered over parts;
+   - which parts can be reused (wheels, heads, armour plates, lenses, legs).
+3. **Kit-bash from the source.** Build new mobs from the source model's own cubes with their original UVs on a shared atlas
+   (`Kit.part`, `Kit.part_pair`, `kit_group`). A new enemy built from plain boxes was called "junk"; one built from the source's parts passed.
+
+### Textures
+4. **Hand-painted only.** Every face is either a source cube with its own UVs, or a face the source artist painted, **cropped to size
+   (never scaled)** and **nine-sliced** so the painted rims survive (`dwemer_paint._pick` / `_slice`).
+5. **Re-shade, don't repaint.** A part in another material (steel, iron, copper) takes a painted brass face re-mapped onto that material's
+   ramp (`_reshade`). Use only the **middle six steps of an eight-step ramp**: no pure black, no pure white.
+6. **Smooth transitions.** Neighbouring pixels differ by one shade step, never two or three. Few tones in between, close together.
+7. **Glow is painted too.** A lens is a painted face re-lit onto a warm glow ramp, brightest in the centre, framed by a dark painted rim.
+   Only lit pixels go into the `_glowmask`. Keep it in the material's family (warm aether light on brass) and use **one or two lit points
+   per mob**, not one per part.
+8. **Detail with purpose.** Bolts at plate corners, seams where plates meet, fretwork on broad faces. Every mark should read as a part.
+
+### Models
+9. **Symmetric.** Every added cube is centred on x = 0 or has a mirrored twin (`Build.pair`, `Kit.part_pair`). A weapon or shield on one
+   arm gets a twin on the other. Painted faces are mirrored about their centre line. Run `python tools/dwemer_models.py`: it prints any
+   asymmetric cube and must print nothing.
+10. **Real shapes.** A ball is a 10x6x10 with a 12x5x8 and an 8x5x12 crossing it, not one box. A wheel is the source's wheel (the Sphere's
+    `r_wheel` group). A limb tapers in two or three pieces. The ends of things (bow tips, bolt heads, lances) are shaped: an arrowhead, a
+    tapered tip, never a lone block stuck on the end.
+11. **Never scale cubes in the model file.** Box UVs follow cube size; scaling stretches or crops the paint. Draw a smaller or bigger mob at
+    a different scale in its renderer (`ConstructRenderer`: Arbiter 0.68, Ballista 1.3, Roller by size).
+12. **One bone per moving part, pivot at the joint.** Every cube sits in the bone of the part it belongs to (a shield in the forearm bone,
+    a hatch in the hatch bone), and every bone's pivot is where that part hinges. This is what keeps animations from tearing the model apart.
+
+### Animations
+13. **Ten or more per mob**, each tied to a move in the entity's code (idle, walk, every attack, its telegraph, recovery, stagger, death).
+14. **Animate bones that exist.** Every bone name in the animation file must exist in the geo. A misspelt bone is silently ignored in game.
+15. **Mirrored twins get mirrored rotations.** If the left arm rotates (x, y, z), the right arm rotates (x, -y, -z).
+16. **Loop types:** `loop` for idles and locomotion, `hold_on_last_frame` for poses held by code (wall, guard, anchored), `play_once` for
+    attacks and death. Attack lengths in the animation must match the move length in ticks (ticks / 20 = seconds).
+17. **Telegraph, hit, recover.** The windup must read from a distance, the strike frame must line up with the tick the code deals damage.
+
+## Never do
+
+| Never | What it looked like | Do instead |
+|---|---|---|
+| Flat or "procedural" painter (fills, gradients, generated plates and rivets) | flat panels, waffle grids, plastic | sample the source's painted faces |
+| Random speckle or noise for texture | noisy, scattered, no structure | same |
+| Wide shade ramps / big jumps between tones | harsh black and white stripes | middle six of eight steps, one step between neighbours |
+| Solid colour blocks for lights or lenses | "solid blue everywhere" | painted face re-lit on a warm glow ramp, one or two per mob |
+| One-sided parts, one-sided lighting baked in the paint | lopsided mob | mirrored twins, mirrored faces, run the checker |
+| A single box for a round body | a cube, not a ball | crossing stacks, the source's own round parts |
+| A wheel-less roller, a block on the end of a limb | "doesn't have wheels", "weird blocks on the ends" | reuse real wheels; taper and shape every end |
+| New mobs from scratch in plain boxes | "junk" | kit-bash from the source model |
+| Scaling cubes in the geo | smeared, cropped texture | scale in the renderer |
+| Cubes parented to the wrong bone, pivots at the origin | parts float off or pass through the body when animated | bone per part, pivot at the joint |
+| Animating a bone name that is not in the geo | the part never moves in game | check names after export |
+| Big Blockbench payloads, many projects open, frame floods | Blockbench crashed | see "Using Blockbench safely" |
+| Showing a design without rendering it | owner finds the problems | render, check every rule, then show |
+
+## Known pitfalls (systematic bugs found in practice: add every new one here)
+
+Each of these hit a shipped mob. They will hit the next one too unless checked.
+
+1. **Rotation signs: author in Blockbench editor values, never in file values.** Blockbench's Bedrock/GeckoLib export **negates X and Y**
+   rotation (Z unchanged), and GeckoLib negates them back on load, so the game plays what the editor shows. The `.animation.json` therefore
+   reads the opposite way: copying a sign from a file (or reasoning from one) into editor keys flips the move. Editor signs for a
+   biped built like the Mebahel automatons (front at -Z, limbs hanging down): arm or leg forward **+X**, forearm bend **+X**, body lean
+   forward **-X**, head looks up **+X**, left arm (at +X) lifts outward **+Z** (right arm **-Z**), left shoulder comes forward **+Y**.
+   *Hit:* the Arbiter's lance thrusts went backwards (keyed -95 meaning "forward"). *Check:* render the strike frame in Blockbench, and
+   compare with the base mod's own attack, where the arm goes forward at a **negative file** X.
+   **Which way a model faces is not fixed:** most Mebahel models face -Z, but the Sphere faces +Z, and then every forward/back sign
+   above flips (arm forward -X, lean forward +X). Before keying, find the model's front (the face, the lens, the crossbow's tip; the
+   front camera's sign in `bb_dwemer.FRAME`) and read one of the base mod's attacks on that model. *Hit:* nearly "fixed" the Sphere's
+   correct guard into a backwards one by applying the Arbiter's signs to it.
+2. **Spins: never keyframe a continuous roll or turn that loops or that another animation interrupts.** GeckoLib blends 3 ticks between
+   animations (the controller's transition); a bone stopped mid-turn (say at 180°) blends back to 0°, so the part visibly turns backwards.
+   A loop that ends at 180° snaps back. *Hit:* the Brass Roller "rolled halfway and back". *Fix:* drive a roll from the ground the
+   entity covers, in code (`BrassRoller.roll`, `ConstructRenderer.setCustomAnimations`), and key that bone only with constant or small
+   swaying values so the blend never unwinds it. A one-shot spin must end on a whole turn (0, 360, 720).
+3. **A bone the current animation does not key is blended back to rest by GeckoLib.** If code adds to a bone's rotation, every
+   animation that can play at the time must key that bone (a hold at 0 is enough), or the code's value fights the reset.
+4. **Stiff animation = too few bones.** Moving only the arm reads as a robot arm on a post. Every attack keys the wind-up against the
+   strike, the forearm lagging and snapping straight, the body's twist and lean, the other arm counter-swinging, a step or lunge in the
+   legs, the head on its target, and a settle after. The base mod's own attacks are the bar: match their bone count.
+5. **Stale bone names in a base mod's file.** Mebahel's Spider Guardian `attack` names bones its model lacks; GeckoLib ignores them
+   silently. Run the bone-name check after every export, and do not copy keys from a base animation without checking its bones.
+6. **Check the base model's bone tree before animating its torso.** Mebahel's Centurion hangs its arms and pauldrons off `body`, beside
+   `chest`, not under it: lean or twist the chest and the arms stay behind, so the torso passes through them, and the arms swing out
+   from under their own pauldrons. *Hit:* the Arbiter ("its arms clip and move into its body"). *Fix:* reparent in the build
+   (`arbiter()` in tools/dwemer_models.py: arms under `chest`, each pauldron under its arm; Bedrock pivots are absolute, so nothing
+   moves at rest). Then a forward lean adds to the arms' swing: lower the arm keys by the lean. Also keep a body twist small (about 10°)
+   and turn the striking arm out by as much, or a straight-ahead thrust sweeps across the chest.
+7. **Scaling cubes in a geo stretches their box UVs** (see rule 11): scale in the renderer.
+
+## Using Blockbench safely
+
+Blockbench (MCP plugin on port 3000) is shared and fragile. It crashed several times when pushed.
+
+- **One project at a time.** Build, render, export, then close it (`close()` in `bb_dwemer.py` deletes the view and every project) before
+  the next model.
+- **Load from disk, not from huge strings.** Write the geo JSON to a file and import it; keep `risky_eval` scripts short.
+- **Throttle.** Pause between calls (0.15 s after an eval, 0.5 s after `from_geo_json`). Never loop renders without a pause.
+- **Small views.** Offscreen views at 260-380 px, deleted after use. Render a handful of frames, not a flood.
+- If it stops answering (connection refused), stop, ask the owner to reopen it, and resume with smaller steps.
+
+## Verifying in Blockbench (do every step before showing anything)
+
+1. **Turnaround sheet:** `python tools/bb_dwemer.py sheet <id> out.png` renders front, three-quarter, side and three-quarter back. Look for:
+   flat colour areas, harsh tone jumps, lopsided parts, block-shaped ends, missing details. Compare next to the source mob at the same scale.
+2. **Symmetry:** `python tools/dwemer_models.py` prints nothing. Look at the front view: the left and right halves of the paint must match.
+3. **Texture at 6x:** open the png zoomed. Every face is painted (no blank or default UV areas showing on a cube), no two faces share a UV area
+   by accident, no pure black or white, no solid lens blocks. The `_glowmask` has only the lit pixels.
+4. **Bone tree (nothing separated):** in the outliner, every cube is under the bone of the part it belongs to; select each bone and rotate it
+   by hand: the whole part moves together and turns about its joint, nothing stays behind and nothing flies off.
+5. **Animations:** `python tools/bb_dwemer.py anims <id> out.png [names]` renders frames from each animation. Check every one at start,
+   middle, strike and end frames: no part detaches, intersects the body badly or flips sign (an arm swinging backwards, a wheel spinning
+   the wrong way for the roll direction). Loops must join without a jump.
+6. **Export with the GeckoLib plugin** (`python tools/bb_dwemer.py export <id>|all`: `geckolib_export_model`, `geckolib_export_animations`),
+   so the files are what GeckoLib reads. Then confirm the round trip: bone and cube counts in the exported geo match the built model, and
+   every animation is present (the Dwemer set: roller 14, Sphere Prime 22, Spider Queen 16, Ballista 18, Arbiter 20).
+7. **Bone names:** every bone in each `.animation.json` exists in the `.geo.json` (a short Python check; a missing name fails silently in game).
+
+## Verifying in game
+
+- `./gradlew runClient`, summon each mob, look at it from all sides in daylight and in the dark (glowmask).
+- Watch every move fire: the animation plays, its strike frame matches the damage tick, the mob faces its target.
+- Check the hitbox (F3+B) matches the rendered size at the renderer's scale, and changes when the mob changes form (Roller wall).
+- Check rotation signs in game: Blockbench and GeckoLib agree, but a hand-written key with the wrong sign only shows up here.
+- Take screenshots and look at them before calling it done.

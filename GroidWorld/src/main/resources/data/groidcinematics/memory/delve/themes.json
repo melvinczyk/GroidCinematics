@@ -10113,6 +10113,13 @@
           "weight": 12
         },
         {
+          "entity": "groidcinematics:brass_roller",
+          "role": "defender",
+          "cost": 2,
+          "min": 0,
+          "weight": 9
+        },
+        {
           "entity": "groidcinematics:mb_dwarven_sphere",
           "role": "skirmisher",
           "cost": 3,

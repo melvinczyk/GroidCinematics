@@ -2307,5 +2307,10 @@
   "entity.groidcinematics.cf_marbleguardshieldrepair": "Energy shield",
   "entity.groidcinematics.cf_jaws": "Jaws",
   "entity.groidcinematics.cf_shelterdespair": "Shelterdespair",
-  "entity.groidcinematics.cf_sheltervenom": "Shelterdespair"
+  "entity.groidcinematics.cf_sheltervenom": "Shelterdespair",
+  "entity.groidcinematics.sphere_prime": "Sphere Prime",
+  "entity.groidcinematics.spider_queen": "Spider Queen",
+  "entity.groidcinematics.steam_ballista": "Steam Ballista",
+  "entity.groidcinematics.arbiter": "Arbiter",
+  "entity.groidcinematics.brass_roller": "Brass Roller"
 }

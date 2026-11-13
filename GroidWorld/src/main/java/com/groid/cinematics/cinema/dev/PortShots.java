@@ -508,6 +508,26 @@ final class PortShots {
         AutoShot.step((mc, p) -> { com.groid.cinematics.added.antarchy.brain.Mind.devRig = false; return true; });
     }
 
+    /** The Dwemer constructs (docs/delve/DWEMER.md): each fights the player for 12 s, a frame every 0.75 s; then a Roller with a Ballista behind it walls up. */
+    private static void dwemer() {
+        String[][] mobs = {{"sphere_prime", "summon groidcinematics:sphere_prime ~ ~ ~7"}, {"spider_queen", "summon groidcinematics:spider_queen ~ ~ ~8"},
+                {"steam_ballista", "summon groidcinematics:steam_ballista ~ ~ ~12"}, {"arbiter", "summon groidcinematics:arbiter ~ ~ ~8"},
+                {"brass_roller", "summon groidcinematics:brass_roller ~ ~ ~6 {Size:3}"},
+                {"roller_wall", "summon groidcinematics:steam_ballista ~ ~ ~16", "summon groidcinematics:brass_roller ~2 ~ ~8 {Size:3}"}};
+        for (String[] m : mobs) {
+            AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
+            AutoShot.wait(20);
+            AutoShot.step((mc, p) -> { log("summon " + m[0]); for (int i = 1; i < m.length; i++) AutoShot.cmd(p, m[i]); return true; });
+            for (int f = 0; f < 16; f++) {
+                int n = f;
+                AutoShot.wait(15);
+                AutoShot.step((mc, p) -> { AutoShot.grab(mc, "dwemer_" + m[0] + "_" + (n < 10 ? "0" : "") + n + ".png"); return true; });
+            }
+            AutoShot.step((mc, p) -> { AutoShot.cmd(p, "kill @e[type=!player]"); return true; });
+            AutoShot.wait(40);
+        }
+    }
+
     static void plan() {
         AutoShot.wait(100);
         AutoShot.step((mc, p) -> {
@@ -524,6 +544,7 @@ final class PortShots {
         if (mode.startsWith("ant") && !mode.equals("portedant")) { antBoss(mode.substring(3)); return; }
         if (mode.equals("portedmech")) mech();
         if (mode.equals("portedast")) asterion();
+        if (mode.equals("dwemer")) { dwemer(); return; }
         for (String[] b : mode.equals("portedcinder") ? CINDER : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedmem") ? MEM : mode.equals("portedant") ? ANT : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);
