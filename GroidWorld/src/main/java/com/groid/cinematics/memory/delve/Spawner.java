@@ -100,6 +100,7 @@ final class Spawner {
             GroidCinematics.LOG.warn("[delve] {} was not added", s.entity());
             return null;
         }
+        Norm.clamp(m, Norm.cost(s.entity()));                                                       // after it joined: the pack's numbers are on it now; held in its cost's band
         m.setHealth(m.getMaxHealth());                                                               // after it joined: Levels stripped any Auto Leveling bonus at the join
         m.setTarget(p);
         return m;
