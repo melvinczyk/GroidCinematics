@@ -30,7 +30,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 /**
  * GROID: switches on the ported Souls Like Bosses (the Nightlord and Melkor, Eraser of Time; "Souls Like Bosses" by Johann, ported with his permission, ported from his Animated Java
- * datapack; docs/NOTICE-soulslike.txt). His mod registered everything by annotation; here it is registered from {@code HandMobs.init}, which runs only with GeckoLib installed, so
+ * datapack; docs/notices/NOTICE-soulslike.txt). His mod registered everything by annotation; here it is registered from {@code HandMobs.init}, which runs only with GeckoLib installed, so
  * nothing of his is class-loaded without it. His arenas are whole structures, never world-generated (memory bosses: {@code SoulsLikeArenas}).
  */
 public final class SoulsLikeBoot {

@@ -24,7 +24,7 @@ import net.minecraftforge.fml.DistExecutor;
 /**
  * The Ender Dragon remade (config {@code minecraft.dragon}). The real vanilla dragon stays (the End's fight, portal, egg, Better End
  * Island's summoning and the Obliterator waking at its death all keep working); it is drawn as the bbv dragon and flown by
- * {@link DragonBrain}. Docs: {@code docs/DRAGON.md}.
+ * {@link DragonBrain}. Docs: {@code docs/bosses/DRAGON.md}.
  */
 public final class GroidDragon {
     private GroidDragon() {}

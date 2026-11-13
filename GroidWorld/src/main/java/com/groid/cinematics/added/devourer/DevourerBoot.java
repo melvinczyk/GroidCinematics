@@ -18,7 +18,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import java.util.ArrayList;
 
 /**
- * GROID: switches on the ported Devourer of Gods ("DoG" by Yuruni, ported with his permission; models CC BY 4.0 by SCOURGE NERDS; docs/NOTICE-devourer.txt). His own mod
+ * GROID: switches on the ported Devourer of Gods ("DoG" by Yuruni, ported with his permission; models CC BY 4.0 by SCOURGE NERDS; docs/notices/NOTICE-devourer.txt). His own mod
  * registered everything by annotation; here it is registered from {@code HandMobs.init}, which runs only with GeckoLib installed, so nothing of his is class-loaded without it.
  * Not ported: his soundtrack (another composer's), the disc, the config screens and sync, the Ender Dragon devour cameo. His two mixins are {@code mixin/} (groidcinematics.devourer.mixins.json).
  */

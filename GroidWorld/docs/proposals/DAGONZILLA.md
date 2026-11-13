@@ -57,7 +57,7 @@ Titans are forces of nature, never speak, were here first (bible III.2.8). So Da
 - `dagonzilla_size` 3.5 (was `dagonzilla_scale` 6.0; renamed so old configs take the new size).
 - Its tail parts (sized already by `DagonBoss.onSize`, they share its type) are placed at its size by `compat/titanmixin/Dagonzilla(Evolved)PartsMixin`.
 - Its walk cycle is stretched by its size (`Dagonzilla(Evolved)ModelMixin`, through `client/DagonRender.stretch`), so its steps match the ground it covers.
-- The titan rules (`core/titan/Titans`, see `docs/TREMORZILLA_FIGHT.md`): leg hitboxes and footfalls (55, 70 Evolved), the armored hide
+- The titan rules (`core/titan/Titans`, see `docs/bosses/TREMORZILLA_FIGHT.md`): leg hitboxes and footfalls (55, 70 Evolved), the armored hide
   with the spines its soft place (more while it charges or fires), 24 strain to break a leg. Its own Ben's Titans attacks are unchanged.
 - The eyes scene (`tremor_awaken`) has no title, and its sounds are Ben's Titans' own (Dagonzilla's footfalls, charge, idle, roar).
 

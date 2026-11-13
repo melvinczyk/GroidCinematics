@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * GROID: switches on the ported Infinity Golem ("InfinityGolem" by gi050, made with MCreator, ported with the author's permission; docs/NOTICE-infinitygolem.txt).
+ * GROID: switches on the ported Infinity Golem ("InfinityGolem" by gi050, made with MCreator, ported with the author's permission; docs/notices/NOTICE-infinitygolem.txt).
  * The MCreator mod registered everything by annotation from its own {@code @Mod} class; here it is registered from {@code HandMobs.init}, which runs only with
  * GeckoLib installed, so nothing of his is class-loaded without it. Not ported: its creative tab and spawn egg (summon it with {@code /groid infinitygolem summon}).
  */

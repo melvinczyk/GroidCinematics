@@ -23,7 +23,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
 
 /**
- * GROID: switches on the ported Asterion ("Asterion" 1.6.9 by DarkFox and Kronoz, proprietary, ported with the authors' permission; docs/NOTICE-asterion.txt): the Minotaur,
+ * GROID: switches on the ported Asterion ("Asterion" 1.6.9 by DarkFox and Kronoz, proprietary, ported with the authors' permission; docs/notices/NOTICE-asterion.txt): the Minotaur,
  * its arena and the blocks of the labyrinth's arena (docs/THIRD_PARTY.md says what was cut). Registered from {@code HandMobs.init}.
  * {@code /groid asterion arena|fight|summon|cleanup}.
  */

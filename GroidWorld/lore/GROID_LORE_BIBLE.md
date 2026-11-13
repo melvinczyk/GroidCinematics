@@ -223,7 +223,7 @@ He is Papon's Cortés: the god who arrives asking to be let in.
 every Apex walks in while he stands. He does not die. Broken, he falls to **ash**, and the door is open until an altar of the cult is strong enough to raise him again;
 then he is **reborn** and the door shuts. A strong altar in the Overworld can also raise an **Echo** of him, a lesser shape of ash that fights like him; the Paimon at the
 Mansion is the real one. Once the Chariot has fallen there is no mind left to guard, and he is not reborn. His body comes from *Cult of Azazel: Wrath of Paimon* (MIT);
-nothing of that mod's story is canon here. Mechanics: `docs/PAIMON.md`.
+nothing of that mod's story is canon here. Mechanics: `docs/bosses/PAIMON.md`.
 **What he is** ✎ (the pack owner, 2026-10-17): **the ash of gem dust**. The dust is the world's power that Azazel pressed into stone, given back by every gem cut loose
 and every piece of gear broken down; Azazel gathered it, burned it, and made his first guard from the ash. So the altars can raise him: a Calling at full strength
 incarnates a lesser shape of the same ash (an Echo), while the real one stays at the Mansion. A Chariot called while he stands is answered by him instead. He speaks

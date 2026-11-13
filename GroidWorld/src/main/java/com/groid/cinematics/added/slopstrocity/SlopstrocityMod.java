@@ -8,7 +8,7 @@ import java.util.Locale;
 
 /**
  * GROID: the standalone mod's {@code @Mod} class is gone; only its constants stay so the ported code keeps working. Registration is {@link SlopstrocityBoot}.
- * Ported from "Slopstrocity" (NeoForge 1.21.1, MIT) by Meme Man, LaDiamond and Boxknight; see docs/NOTICE-slopstrocity.txt.
+ * Ported from "Slopstrocity" (NeoForge 1.21.1, MIT) by Meme Man, LaDiamond and Boxknight; see docs/notices/NOTICE-slopstrocity.txt.
  */
 public class SlopstrocityMod {
     /** GROID: the boss lives in Groid World's namespace. */

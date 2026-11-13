@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resources for the ported Monster Expansion mobs (Saksolm, All Rights Reserved, ported with the author's permission; docs/NOTICE-monsterexpansion.txt).
+"""Resources for the ported Monster Expansion mobs (Saksolm, All Rights Reserved, ported with the author's permission; docs/notices/NOTICE-monsterexpansion.txt).
 
   python tools/port_monsterexpansion_assets.py <unzipped mod jar> [--clean]      (from GroidWorld/)
 

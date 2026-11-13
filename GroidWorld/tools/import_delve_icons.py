@@ -1,4 +1,4 @@
-"""Imports the Delve's item art from the three Hungry (Hungry22) packs (rune1, key1, reforge1: BY-NC-SA 4.0, credit in docs/NOTICE-hungry.txt).
+"""Imports the Delve's item art from the three Hungry (Hungry22) packs (rune1, key1, reforge1: BY-NC-SA 4.0, credit in docs/notices/NOTICE-hungry.txt).
 
     python tools/import_delve_icons.py <folder holding the unzipped rune1/ key1/ reforge1/>
 

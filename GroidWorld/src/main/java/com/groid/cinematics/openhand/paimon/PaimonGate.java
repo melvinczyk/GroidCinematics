@@ -18,7 +18,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The True Paimon and Azazel's door (docs/PAIMON.md). Saved in the ledger ({@link AzazelLedger}) as {@link #ASH}:
+ * The True Paimon and Azazel's door (docs/bosses/PAIMON.md). Saved in the ledger ({@link AzazelLedger}) as {@link #ASH}:
  * <ul>
  * <li><b>Standing</b> (no flag): he holds the Nether Mansion. A player who has felled every Apex comes to its door and finds him there instead of the way in
  *     ({@code MansionSeal} asks {@link #open}; he is raised before the door by {@link #holdDoor}).</li>

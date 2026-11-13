@@ -5190,7 +5190,7 @@
 1	Paimon is reborn (flag cleared, unless the Chariot has fallen).
 1	Paimon shaders will reload on the next world frame.
 1	Paimon spawn egg is not registered yet
-1	Paimon, Azazel's lieutenant: the True Paimon holds the Nether Mansion's door until he is broken to ash, and a strong Calling raises an Echo of him (docs/PAIMON.md).
+1	Paimon, Azazel's lieutenant: the True Paimon holds the Nether Mansion's door until he is broken to ash, and a strong Calling raises an Echo of him (docs/bosses/PAIMON.md).
 3	Paimon: 
 2	PaimonCoopScale
 3	PaimonDecisionOwner

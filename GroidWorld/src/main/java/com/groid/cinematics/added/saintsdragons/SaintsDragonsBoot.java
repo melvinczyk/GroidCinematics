@@ -19,7 +19,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * GROID: the Latcher, the Winged and the Whettled, the Draconian Swarm from Saint's Dragons by Leon Saint (MIT, 0.9.88; docs/NOTICE-saintsdragons.txt), ported
+ * GROID: the Latcher, the Winged and the Whettled, the Draconian Swarm from Saint's Dragons by Leon Saint (MIT, 0.9.88; docs/notices/NOTICE-saintsdragons.txt), ported
  * alone: none of its dragons, items, the Draconian Nucleus that summoned them in waves, nor its config. They belong to the world after Azazel (the null mobs
  * that come through the cracks: docs/proposals/POST_AZAZEL.md). TODO(post-azazel): nothing spawns them yet. They are registered, rendered and fight, but
  * have no natural spawns, no cracks, no wave logic and no loot; until that mechanic is built they appear only by {@code /groid null summon}.

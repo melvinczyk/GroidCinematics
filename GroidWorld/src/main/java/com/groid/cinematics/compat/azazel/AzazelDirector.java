@@ -76,7 +76,7 @@ public final class AzazelDirector {
             return;
         }
         if (!a.isAlive() || tag.contains(WAITING) || tag.contains(HELD)) return;
-        // Paimon stands: the rite raises him instead (his Door), and the Chariot only comes once he is ash (docs/PAIMON.md)
+        // Paimon stands: the rite raises him instead (his Door), and the Chariot only comes once he is ash (docs/bosses/PAIMON.md)
         if (com.groid.cinematics.openhand.paimon.PaimonGate.summonedInstead(a)) {
             event.setCanceled(true);
             return;

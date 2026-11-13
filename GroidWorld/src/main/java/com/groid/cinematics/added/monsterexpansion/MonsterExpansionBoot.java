@@ -34,7 +34,7 @@ import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * GROID: switches on the ported mobs of Monster Expansion by Saksolm (1.20.1-v0.7.6, All Rights Reserved, ported with the author's permission; docs/NOTICE-monsterexpansion.txt):
+ * GROID: switches on the ported mobs of Monster Expansion by Saksolm (1.20.1-v0.7.6, All Rights Reserved, ported with the author's permission; docs/notices/NOTICE-monsterexpansion.txt):
  * Skrythe, Rhyza, Rakoth and Leivekilth (their tails, parts and attack projectiles). Registered from {@code HandMobs.init}; the original's {@code @Mod} class, its items, armour,
  * weapons, quests, screens, riding, taming and mixins are not ported (docs/THIRD_PARTY.md), so every one is a hostile boss. Its static {@code @EventBusSubscriber}
  * classes carry a modid nothing matches; they are registered here on purpose, so nothing of them loads unless this boot ran.

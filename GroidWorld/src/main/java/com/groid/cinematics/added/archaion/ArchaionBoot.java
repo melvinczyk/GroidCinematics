@@ -47,7 +47,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 /**
  * GROID: switches on the ported Archaion ("Archaion" 1.21.1-1.4.4 by Ratrod, NeoForge, All Rights Reserved, ported to Forge 1.20.1 with the author's permission;
- * docs/NOTICE-archaion.txt): the Last of Deepslate and his Archaics (Slated, Wight, Brave, Deepslate Sentinel, Haunter, Grimoray), the Ancient Keep dungeon and its
+ * docs/notices/NOTICE-archaion.txt): the Last of Deepslate and his Archaics (Slated, Wight, Brave, Deepslate Sentinel, Haunter, Grimoray), the Ancient Keep dungeon and its
  * blocks. Not ported: its items (the Echo Mace, Echo's Grace, Echo Charge, Impact Pearl), trial spawners and vaults, its Effekseer particles (aaa_particles is
  * replaced by vanilla bursts, {@code fx/}), the datagen, the Keep's world generation (it is placed by command or by a Memory) and the structure fog.
  * Registered from {@code HandMobs.init}. Commands: {@code /groid archaion summon|wake|cleanup|keep}.

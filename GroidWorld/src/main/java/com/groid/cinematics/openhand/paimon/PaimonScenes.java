@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Paimon's three scenes (docs/PAIMON.md), the server half; the client half is {@code client/PaimonScripts}. Voiced ({@link PaimonBeats}: the timings come
+ * Paimon's three scenes (docs/bosses/PAIMON.md), the server half; the client half is {@code client/PaimonScripts}. Voiced ({@link PaimonBeats}: the timings come
  * from his recorded lines).
  * <ul>
  * <li><b>The Summoning</b> ({@link #DOOR}): the rite (or the Mansion's door) is answered by the True Paimon: the room goes dark, ash gathers into him in the

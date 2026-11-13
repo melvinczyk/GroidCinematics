@@ -17,7 +17,7 @@ import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 /**
- * GROID: switches on the ported Slopstrocity ("Slopstrocity" by Meme Man, LaDiamond and Boxknight, MIT, NeoForge 1.21.1; docs/NOTICE-slopstrocity.txt). His own mod registered
+ * GROID: switches on the ported Slopstrocity ("Slopstrocity" by Meme Man, LaDiamond and Boxknight, MIT, NeoForge 1.21.1; docs/notices/NOTICE-slopstrocity.txt). His own mod registered
  * everything by annotation and NeoForge events; here it is registered from {@code HandMobs.init}. It uses vanilla model animation, not GeckoLib.
  */
 public final class SlopstrocityBoot {

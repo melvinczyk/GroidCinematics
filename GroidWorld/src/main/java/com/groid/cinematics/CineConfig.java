@@ -246,7 +246,7 @@ public final class CineConfig {
                 .define("pilgrims", true);
         PILGRIM_CHANCE = b.comment("The chance, each minute, that a Pilgrim sets out near a player while an altar stands within 400 blocks.").defineInRange("pilgrimChance", 0.04, 0.0, 1.0);
         SKY_WHEEL = b.comment("The Chariot's red wheel turns in the Nether sky over the Mansion until the Chariot falls; its hub shows how many Apex bosses still stand.").define("skyWheel", true);
-        PAIMON = b.comment("Paimon, Azazel's lieutenant: the True Paimon holds the Nether Mansion's door until he is broken to ash, and a strong Calling raises an Echo of him (docs/PAIMON.md).")
+        PAIMON = b.comment("Paimon, Azazel's lieutenant: the True Paimon holds the Nether Mansion's door until he is broken to ash, and a strong Calling raises an Echo of him (docs/bosses/PAIMON.md).")
                 .define("paimon", true);
         PAIMON_STRENGTH = b.comment("How strong a Calling must be when its rite completes to raise an Echo of Paimon instead of the Hierophant (and rebirth the True Paimon): one point a seal standing, one a Believer praying (10 at most).")
                 .defineInRange("paimonStrength", 10, 0, 11);

@@ -15,7 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * The delve's items (art from the Hungry packs, docs/NOTICE-hungry.txt): Fragments (the currency: heaps dropped by foes and picked up by walking over them, never
+ * The delve's items (art from the Hungry packs, docs/notices/NOTICE-hungry.txt): Fragments (the currency: heaps dropped by foes and picked up by walking over them, never
  * kept in the inventory), keys (an elite carries one: it opens a treasure vault) and runes (the mark of a boon's school over its pedestal). They exist only in a run:
  * the journal puts the player's own inventory back when it ends.
  */

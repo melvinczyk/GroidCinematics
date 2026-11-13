@@ -5,7 +5,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * GROID: stands in for the original mod class of Monster Expansion by Saksolm (ported with the author's permission; docs/NOTICE-monsterexpansion.txt).
+ * GROID: stands in for the original mod class of Monster Expansion by Saksolm (ported with the author's permission; docs/notices/NOTICE-monsterexpansion.txt).
  * Everything the original registered under its own modid is registered under ours; its resource folders sit one level deeper
  * ({@code textures/monsterexpansion/...}, as tools/port_mod_assets.py puts them), which {@link #id} knows.
  */

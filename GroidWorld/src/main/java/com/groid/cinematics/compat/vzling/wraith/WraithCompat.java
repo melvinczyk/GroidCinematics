@@ -33,7 +33,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
 
 /**
- * GROID: the Ancient Wraith from Anka Mobs by Lenf, shuixingshow and maple_leaf (2.1, ported with the authors' permission; docs/NOTICE-ankamobs.txt), with the
+ * GROID: the Ancient Wraith from Anka Mobs by Lenf, shuixingshow and maple_leaf (2.1, ported with the authors' permission; docs/notices/NOTICE-ankamobs.txt), with the
  * Soul Skeletons he raises. He is built on the vzling library (its skills, animation and boss base), so he lives here and is switched on only when vzling is
  * loaded. A memory boss: never spawned by the world, no altar, no tokens, no treasure chest. {@code /groid wraith summon|cleanup}.
  * Not ported: the Purgatorite Flower, the Demagic Skull, their items, armour, altars, music discs, the black hole shader and the squash render mixins.

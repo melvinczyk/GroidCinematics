@@ -8,12 +8,12 @@
 
 Each is ported whole into `com.groid.cinematics.added.<name>` (decompiled, remapped, changes marked `GROID`), registered from `HandMobs.init`
 (GeckoLib only); its resources sit under `*/<name>/` in our namespace, copied by `tools/port_mod_assets.py`. The owner obtained each author's
-permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
+permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.txt`.
 
 - **Infinity Golem** by gi050 (MCreator, InfinityGolem 1.0.0): `added/infinitygolem`. `/groid infinitygolem summon|cleanup`.
 - **Souls Like Bosses** by Johann (1.0.4): the Nightlord, Melkor, Melkor's Keep, the Tree of Light (its crown only: the trunk lagged everything), the Dark Moon Greatsword, the Spear of Melkor:
   `added/soulslike`. `/groid soulslike nightlord|melkor spawn`, `/groid soulslike arena keep|tree`.
-  Souls Like Bosses 1.1.2 adds the Cinder bosses (Abyss Watchers, Soul of Cinder, Lothric, Time Eraser) and their arenas: `added/soulslike/cinder`, `docs/CINDER_BOSSES.md`.
+  Souls Like Bosses 1.1.2 adds the Cinder bosses (Abyss Watchers, Soul of Cinder, Lothric, Time Eraser) and their arenas: `added/soulslike/cinder`, `docs/bosses/CINDER_BOSSES.md`.
 - **Slopstrocity** by Meme Man, LaDiamond, Boxknight (MIT, NeoForge 1.21.1, backported): `added/slopstrocity`, its Slopping Arena.
   `/groid slopstrocity summon|cleanup|arena`.
 - **The Devourer of Gods** by Yuruni (DoG 1.2.0; models CC BY 4.0 by SCOURGE NERDS): `added/devourer`, its mixins in `groidcinematics.devourer.mixins.json`.
@@ -24,7 +24,7 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
 - **Mech Monstrosity** (a memory boss) by bbsdbz / Judica (MCreator, MechMonstrosity 1.19.2 Beta 0.2.1, All Rights Reserved, with permission): `added/mechmonstrosity`, ported from
   1.19.2 / GeckoLib 3 to 1.20.1 / GeckoLib 4 (decompiled, SRG names remapped to Mojang's, damage sources moved to the 1.20 data-driven ones: its "ignore armour" hits are
   plain mob attacks now). The boss, its second form (`mech_monstrosity_02`) and its missile, rocket and MBA-05/14 drones; its attacks run off the
-  `mech_monstrosity_data` attribute (`procedures/`). Groid additions (docs/MECH_MONSTROSITY.md): a brain (`combat/`), a server-driven animation driver, smoothed and new
+  `mech_monstrosity_data` attribute (`procedures/`). Groid additions (docs/bosses/MECH_MONSTROSITY.md): a brain (`combat/`), a server-driven animation driver, smoothed and new
   animations, two gatling guns on the model, and five new attacks (laser, gatling, tesla, missile salvo, EMP) built from real entities (`fx/`, `client/fx/`). Not ported: creative tab, spawn eggs, the MBA-03 hand weapon. Sounds are `mech_*`, resources under `*/mechmonstrosity/`.
   `/groid mechmonstrosity summon|cleanup`; dev frames `-Pautoshot=portedmech`.
 - **Archaion** by Ratrod (1.21.1-1.4.4, NeoForge, All Rights Reserved, with permission recorded 2026-11-02): `added/archaion`, backported to Forge 1.20.1. The Last of Deepslate (the
@@ -42,13 +42,13 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   and axe, the arena's block entities and vanilla-sprite particles; no weapon chains, trails, body poses, boss bar or telegraph rings yet. Sound: only its 948 KB of sound effects (the 90 MB of
   ambience and music is left out). Not ported at all: the infinite labyrinth dimension, catacombs, forge, beetles, centipede, construct, items. Commands:
   `/groid asterion arena|fight|ruins <piece>|cleanup`; dev frames `-Pautoshot=portedast`.
-- **Lu's More Bosses and Mobs** by That LucaTube and JorginhoAMM (1.3.0, MCreator, All Rights Reserved; **permission not recorded yet**, docs/NOTICE-morebosses.txt; 2026-11-11):
+- **Lu's More Bosses and Mobs** by That LucaTube and JorginhoAMM (1.3.0, MCreator, All Rights Reserved; **permission not recorded yet**, docs/notices/NOTICE-morebosses.txt; 2026-11-11):
   the **Copper Monstrosity** (a memory boss) with its Wind Burst and the Oil Engineer and Oil Drop it calls, `added/morebosses`, ids `groidcinematics:mb_*`, by
   `tools/port_memory_mobs.py morebosses` (ForgeFlower, remapped, with its own AI). Hand-rewritten because the decompile did not compile: `WaveEffect`, the two Wind
   Burst procedures, the Oil Drop's hit (its Engine Boost and Sticky effects are Speed and Mining Fatigue). Not ported: items (its shockwave spared players with the
   Monstrous Footwear, Copper Glove or Wave Generator; nobody is spared now but entities tagged `lmb:immunetoshockwave`), the rest of the mod, its boss bars.
   `/groid mb summon copper_monstrosity|oil_engineer`, `/groid mb cleanup`; dev frames `-Pautoshot=portedmem`.
-- **Call From The Depth** by RN6 (1.22.1, MCreator, Academic Free License 3.0, docs/NOTICE-callfromthedepth.txt; 2026-11-11): three memory bosses with their own AI procedures,
+- **Call From The Depth** by RN6 (1.22.1, MCreator, Academic Free License 3.0, docs/notices/NOTICE-callfromthedepth.txt; 2026-11-11): three memory bosses with their own AI procedures,
   `added/cftd`, ids `groidcinematics:cf_*`, by `tools/port_memory_mobs.py cftd`: the **Agony Soul**, the **Marble Guardian** (the original's Injured Ancient Guard, on the marble
   guard model, with its Marble Guard Shield and shield repair; the Citadel Guardian is a different mob and is not ported) and the **Deep Darkest Spawn** (both phases, its Jaws,
   the venom and despair shelters), plus the four fire blocks they set, four effects and eight particles. Seven procedures FernFlower could not decompile (`new Vec3; .<init>`:
@@ -69,7 +69,7 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
 
 - **KOTM mobs** (2026-11-06): the owner's Beast picks from five KOTM-family jars, in `added/kotm` (one package per mob, a shared `KotmBeast` chassis, `KotmRegistry`; registered from
   `HandMobs.init`; resources under `*/kotm/<mod>/`, copied by `tools/port_kotm_assets.py`). **Licences: not specified** (Grugantuar, Sharp Sweet, Earth and Water, Kaiju Calamity) and
-  **"Personal use"** (King Gumborah by Slavien); no author permission is recorded yet (docs/NOTICE-kotm.txt).
+  **"Personal use"** (King Gumborah by Slavien); no author permission is recorded yet (docs/notices/NOTICE-kotm.txt).
   **Grugantuar** (Grugantuar); **Dragan**, **Nectra** (Sharp Sweet); **Anglopine**, **Titanosalmon** (Earth and Water; its Dragan is the same model as Sharp Sweet's, ported once);
   **Anguirus** (Snifferous' boss form), **Nectra (fish)** (`fish_nectra`), **Kinghog** (Hog Kong), **Nostarion**, **Grumpzilla** (from BossGrumpzilla), **Lucimus** (with its hitbox
   parts and falling stars), **Jet Oxuwar**, **Vissiyah** and her three young forms (Kaiju Calamity); **King Gumborah** (ported nearly whole: its own AI, baked model and particles; updated to 1.5.48 on 2026-11-09 with `tools/port_gumborah.py`:
@@ -83,7 +83,7 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   **Tuned 2026-11-07 (docs/KOTM_BEASTS.md):** a combat brain and an attack kit of model-drawn effects (`added/kotm/fx`): beams, shockwaves, blasts with a
   mushroom cloud, orbs, ground spikes, crescents, telegraphs. Its art: **Alex's Caves** by AlexModGuy (LGPL-3.0): the Tremorzilla beam textures and the
   mushroom cloud model and textures; **Ben's Titans** (GPL-3.0): the Dagonzilla beam and pulse textures and the titan portals (`textures/kotm/fx/`,
-  `tools/port_kotm_fx.py`; docs/NOTICE-kotm.txt). Dev frames `-Pautoshot=kotmfx`.
+  `tools/port_kotm_fx.py`; docs/notices/NOTICE-kotm.txt). Dev frames `-Pautoshot=kotmfx`.
 
 - **M3H (Monster Hunter: Heaven and Hell)** (`M3H-1.5.3-1.20.1.jar`, modid `mhheavenandhell`, MCreator; 2026-11-08): the owner's eleven Beast picks, ported **1:1** in `added/m3h`
   by `tools/port_m3h.py` (decompiled with ForgeFlower, package renamed, SRG remapped, ids moved to `groidcinematics:m3h_*`; `--assets` copies the resources). **Licence: not

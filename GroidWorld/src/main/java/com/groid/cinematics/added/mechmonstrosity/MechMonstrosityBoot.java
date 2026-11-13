@@ -48,7 +48,7 @@ import java.util.List;
 
 /**
  * GROID: switches on the ported Mech Monstrosity ("MechMonstrosity" 1.19.2 Beta 0.2.1 by bbsdbz / Judica, made with MCreator, ported to 1.20.1 and GeckoLib 4
- * with the author's permission; docs/NOTICE-mechmonstrosity.txt). Registered from {@code HandMobs.init}, which runs only with GeckoLib installed. Not ported: its
+ * with the author's permission; docs/notices/NOTICE-mechmonstrosity.txt). Registered from {@code HandMobs.init}, which runs only with GeckoLib installed. Not ported: its
  * creative tab, spawn eggs and the MBA-03 hand weapon (the boss still fires the MBA-03 projectile). Summon it with {@code /groid mechmonstrosity summon}.
  */
 public final class MechMonstrosityBoot {

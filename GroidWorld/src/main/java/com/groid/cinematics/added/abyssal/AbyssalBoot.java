@@ -17,7 +17,7 @@ import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.config.ModConfig;
 
 /**
- * GROID: switches on the ported Abyssal Corrupter ("Abyssal Corrupter" by EdDYON, ported with his permission; its model by Black Star Glitters; docs/NOTICE-abyssal.txt).
+ * GROID: switches on the ported Abyssal Corrupter ("Abyssal Corrupter" by EdDYON, ported with his permission; its model by Black Star Glitters; docs/notices/NOTICE-abyssal.txt).
  * His {@code @Mod} class registered everything; here it is registered from {@code HandMobs.init}, which runs only with GeckoLib installed, so nothing of his is class-loaded
  * without it. His summoning altar is registered but has no recipe: he is a memory boss, never summoned in the world.
  */
