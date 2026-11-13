@@ -113,7 +113,7 @@ class Rig:
 
 class Clip:
     def __init__(self, rig, length, loop=False, full=True):
-        """full: every bone the idle animates and this clip does not is held at the idle's first frame (a clip played alone, in place of the
+        """loop: True (a cycle), 'hold' (hold_on_last_frame) or False (play once). full: every bone the idle animates and this clip does not is held at the idle's first frame (a clip played alone, in place of the
         idle, would otherwise drop those bones to the bind pose)."""
         self.rig, self.length, self.loop, self.full = rig, length, loop, full
         self.ch = {}            # bone -> chan -> {t: (vec, ease, arg)}
@@ -189,7 +189,7 @@ class Clip:
         if 0 not in keys:
             keys[0] = (r, 'linear', None)
         if self.length not in keys:
-            keys[self.length] = (keys[0][0] if self.loop else r, 'easeInOutSine', None)
+            keys[self.length] = (keys[0][0] if self.loop is True else r, 'easeInOutSine', None)
         return keys
 
     # ---- planted feet
@@ -296,7 +296,7 @@ class Clip:
                         for t in ts:
                             if t0 - 1e-6 <= t <= t1 + 1e-6:
                                 # faded in and out over a quarter period so the layer never jumps
-                                w = min(1, (t - t0) / (per / 4), (t1 - t) / (per / 4)) if not (self.loop and t0 == 0 and t1 == self.length) else 1
+                                w = min(1, (t - t0) / (per / 4), (t1 - t) / (per / 4)) if not (self.loop is True and t0 == 0 and t1 == self.length) else 1
                                 s = math.sin(2 * math.pi * ((t - t0) / per + ph)) * max(0, w)
                                 base[t] = [base[t][i] + amp[i] * s for i in range(3)]
                     keys = {t: (base[t], 'linear', None) for t in ts}
@@ -311,7 +311,10 @@ class Clip:
                             k['easingArgs'] = [arg]
                     out['%g' % round(t, 4)] = k
                 bones.setdefault(b, {})[chan] = out
+        bones = {b: v for b, v in bones.items() if b in self.rig.pivot}     # only bones the geo has (a missing name fails silently in game)
         a = {'animation_length': self.length, 'bones': bones}
-        if self.loop:
+        if self.loop is True:
             a['loop'] = True
+        elif self.loop == 'hold':          # a pose the code holds (knocked down, dead)
+            a['loop'] = 'hold_on_last_frame'
         return a

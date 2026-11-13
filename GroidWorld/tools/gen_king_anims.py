@@ -726,7 +726,7 @@ def stagger_heavy(rig):
 def knockdown(rig):
     """Felled (the long opening after his ground charge goes into the rampart, or a broken leg zone): he keels over onto his side, the body
     crashing down, the wings crumpling, the three heads hitting the ground one after the other; he lies there."""
-    c = Clip(rig, 1.8)
+    c = Clip(rig, 1.8, loop='hold')
     c.keys('body', [(0.3, [0, 0, -10], 'easeInOutSine'), (0.75, [6, 0, 62], 'easeInQuad'), (0.9, [5, 0, 56], 'easeOutQuad'), (1.05, [6, 0, 60]), (1.8, [6, 0, 60])])
     c.keys('body', [(0.3, [0, 2, 0]), (0.75, [-16, -40, 0], 'easeInQuad'), (0.9, [-15, -36, 0], 'easeOutQuad'), (1.05, [-16, -40, 0]), (1.8, [-16, -40, 0])],
            chan='pos')
@@ -784,7 +784,7 @@ def get_up(rig):
 def death_crown(rig):
     """His death: the frost head sags and falls first, then the fire head; the crown head fights on, rearing up toward the sky with a last roar
     while the body sinks to its knees, then it too falls and the wings fold over him."""
-    c = Clip(rig, 4.5)
+    c = Clip(rig, 4.5, loop='hold')
     neck(c, 'R', [(0.3, [-12, 0, 0]), (0.9, [38, 10, -16], 'easeInQuad'), (1.05, [32, 10, -14], 'easeOutQuad'), (4.5, [36, 10, -16])], lag=0.05, grow=1.1)
     neck(c, 'L', [(0.9, [-8, 0, 0]), (1.6, [38, -10, 16], 'easeInQuad'), (1.75, [32, -10, 14], 'easeOutQuad'), (4.5, [36, -10, 16])], lag=0.05, grow=1.1)
     c.keys(JAW['R'], [(0.3, [30, 0, 0], 'easeOutQuad'), (1.0, [18, 0, 0]), (4.5, [16, 0, 0])])
