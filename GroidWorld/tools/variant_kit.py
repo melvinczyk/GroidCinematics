@@ -64,6 +64,11 @@ HOSTS = {
 
 def host_files(name):
     """The host's geo and texture on disk (a Java model converted once and cached)."""
+    if name not in HOSTS:                                                       # a GeckoLib model read from its mod's jar (tools/jar_hosts.py)
+        import jar_hosts
+        jar_hosts.load_candidates()
+        gp, tp, _ = jar_hosts.files(name)
+        return gp, tp
     kind, a, b, *rest = HOSTS[name]
     if kind == 'repo':
         return os.path.join(RES, a), os.path.join(RES, b)
