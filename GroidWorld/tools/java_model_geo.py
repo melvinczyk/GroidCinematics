@@ -117,6 +117,10 @@ def run(code):
                 d, h, w, z, y, x = (stack.pop() for _ in range(6))
                 b = stack[-1]
                 b['cubes'].append({'box': (x, y, z, w, h, d), 'grow': g, 'uv': (b['u'], b['v']), 'mirror': b['mirror']})
+            elif name.endswith('CubeListBuilder.m_171481_') and args == 'FFFFFF':  # addBox(x, y, z, w, h, d), no deformation
+                d, h, w, z, y, x = (stack.pop() for _ in range(6))
+                b = stack[-1]
+                b['cubes'].append({'box': (x, y, z, w, h, d), 'grow': 0.0, 'uv': (b['u'], b['v']), 'mirror': b['mirror']})
             elif name.endswith('PartPose.m_171419_'):
                 z, y, x = stack.pop(), stack.pop(), stack.pop()
                 stack.append({'pose': (x, y, z, 0, 0, 0)})

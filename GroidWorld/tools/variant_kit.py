@@ -1,0 +1,441 @@
+"""The kit every Delve miniboss variant is built with (docs/MOB_ART.md; the models: tools/variant_models.py; Blockbench: tools/bb_variants.py).
+
+A variant is its host mob's own model (a pack mod's Java model turned into Bedrock geometry by tools/java_model_geo.py, or a GeckoLib geo
+already in the repo) with parts added. Its texture is the host's texture, kept at its size and place (so the host's own renderer can still
+use it in game), with new rows below for the added parts.
+
+- skin(): re-shades the host's own painting bone by bone onto another material's ramp (its middle six of eight steps), never a hue shift
+  over the whole texture.
+- cube()/pair(): an added part painted from the host artist's own faces (cropped, nine-sliced, mirrored, re-shaded: dwemer_paint), so it
+  looks like the same hand made it. "<material>/<style>[@bone]": @bone samples only faces of host bones whose name holds that text.
+- dup()/dup_pair()/dup_group(): a host cube (or a whole host bone) placed again elsewhere with its own UVs: the strongest kit-bash.
+- asymmetric(): every added cube is centred on x = 0 or has a mirror twin.
+"""
+import glob
+import io
+import json
+import os
+import subprocess
+import sys
+import zipfile
+import zlib
+
+from PIL import Image
+
+import dwemer_paint as P
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(TOOLS)
+RES = os.path.join(ROOT, 'src', 'main', 'resources', 'assets')
+CACHE = os.path.join(TOOLS, '.cache', 'hosts')
+MODS = os.environ.get('GROID_MODS', os.path.expanduser('~/Documents/curseforge/minecraft/Instances/Groid Pack OG/mods'))
+
+# name: ('java', jar glob, model class, texture in the jar) | ('repo', geo under assets/, texture under assets/)
+HOSTS = {
+    'executioner': ('java', 'eeeabsmobs*.jar', 'com.eeeab.eeeabsmobs.client.model.entity.ModelImmortalExecutioner',
+                    'assets/eeeabsmobs/textures/entity/immortal_executioner.png'),
+    'shaman': ('java', 'eeeabsmobs*.jar', 'com.eeeab.eeeabsmobs.client.model.entity.ModelImmortalShaman',
+               'assets/eeeabsmobs/textures/entity/immortal_shaman.png'),
+    'ripper': ('java', 'eeeabsmobs*.jar', 'com.eeeab.eeeabsmobs.client.model.entity.ModelRelicRipper',
+               'assets/eeeabsmobs/textures/entity/relic_ripper.png'),
+    'observer': ('java', 'eeeabsmobs*.jar', 'com.eeeab.eeeabsmobs.client.model.entity.ModelRelicObserver',
+                 'assets/eeeabsmobs/textures/entity/relic_observer.png'),
+    'corpse': ('java', 'eeeabsmobs*.jar', 'com.eeeab.eeeabsmobs.client.model.entity.ModelCorpseWarlock',
+               'assets/eeeabsmobs/textures/entity/corpse_warlock.png'),
+    'prowler': ('java', 'L_Enders_Cataclysm*.jar', 'com.github.L_Ender.cataclysm.client.model.entity.The_Prowler_Model',
+                'assets/cataclysm/textures/entity/factory/the_prowler.png'),
+    'aptrgangr': ('java', 'L_Enders_Cataclysm*.jar', 'com.github.L_Ender.cataclysm.client.model.entity.Aptrgangr_Model',
+                  'assets/cataclysm/textures/entity/draugar/aptrgangr.png'),
+    'kobolediator': ('java', 'L_Enders_Cataclysm*.jar', 'com.github.L_Ender.cataclysm.client.model.entity.Kobolediator_Model',
+                     'assets/cataclysm/textures/entity/koboleton/kobolediator.png'),
+    'mzombie': ('java', 'MutantMonsters*.jar', 'fuzs.mutantmonsters.client.model.MutantZombieModel',
+                'assets/mutantmonsters/textures/entity/mutant_zombie.png'),
+    'draugr': ('repo', 'mebahelcreaturesdraugr/geo/draugr.geo.json', 'mebahelcreaturesdraugr/textures/entity/draugr/draugr_cold.png'),
+    'wight': ('repo', 'mebahelcreaturesdraugr/geo/draugr_wight.geo.json',
+              'mebahelcreaturesdraugr/textures/entity/draugr/draugr_wight_cold.png'),
+    'overlord': ('repo', 'mebahelcreaturesdraugr/geo/draugr_overlord.geo.json',
+                 'mebahelcreaturesdraugr/textures/entity/draugr/draugr_overlord.png'),
+    'skeleton_warrior': ('repo', 'mebahelcreaturesdraugr/geo/skeleton_warrior.geo.json',
+                         'mebahelcreaturesdraugr/textures/entity/skeleton_warrior/skeleton_warrior.png'),
+}
+
+
+def host_files(name):
+    """The host's geo and texture on disk (a Java model converted once and cached)."""
+    kind, a, b, *rest = HOSTS[name]
+    if kind == 'repo':
+        return os.path.join(RES, a), os.path.join(RES, b)
+    os.makedirs(CACHE, exist_ok=True)
+    gp, tp = os.path.join(CACHE, name + '.geo.json'), os.path.join(CACHE, name + '.png')
+    jar = sorted(glob.glob(os.path.join(MODS, a)))[-1]
+    if not os.path.exists(gp):
+        subprocess.run([sys.executable, os.path.join(TOOLS, 'java_model_geo.py'), jar, b, gp], check=True, capture_output=True)
+    if not os.path.exists(tp):
+        with zipfile.ZipFile(jar) as z:
+            Image.open(io.BytesIO(z.read(rest[0]))).convert('RGBA').save(tp)
+    return gp, tp
+
+
+def jar_png(jar_glob, path):
+    jar = sorted(glob.glob(os.path.join(MODS, jar_glob)))[-1]
+    with zipfile.ZipFile(jar) as z:
+        return Image.open(io.BytesIO(z.read(path))).convert('RGBA')
+
+
+# ------------------------------------------------------------------ materials ------------------------------------------------------------------
+
+def ramp(*stops, n=8):
+    """n even steps through the given colours, dark to light."""
+    out = []
+    for i in range(n):
+        t = i / (n - 1) * (len(stops) - 1)
+        k = min(len(stops) - 2, int(t))
+        f = t - k
+        out.append(tuple(round(stops[k][c] + (stops[k + 1][c] - stops[k][c]) * f) for c in range(3)))
+    return out
+
+
+RAMPS = dict(P.RAMPS)
+RAMPS.update({
+    'iron': ramp((34, 36, 42), (92, 96, 104), (178, 182, 186)),
+    'slate': ramp((22, 26, 34), (58, 66, 80), (126, 138, 152)),
+    'copper': ramp((70, 30, 16), (164, 82, 46), (236, 164, 108)),
+    'verdigris': ramp((24, 54, 50), (64, 128, 110), (156, 210, 184)),
+    'brass': ramp((70, 42, 10), (178, 120, 34), (250, 214, 120)),
+    'bronze': ramp((52, 30, 14), (140, 84, 38), (224, 168, 92)),
+    'gold': ramp((84, 46, 8), (204, 140, 30), (255, 230, 130)),
+    'soul': ramp((12, 22, 26), (38, 70, 74), (122, 170, 166)),
+    'linen': ramp((70, 58, 42), (150, 132, 100), (226, 212, 176)),
+    'sand': ramp((92, 66, 40), (178, 140, 90), (236, 214, 160)),
+    'stone': ramp((44, 44, 46), (104, 102, 98), (176, 172, 164)),
+    'moss': ramp((26, 40, 18), (66, 98, 38), (140, 168, 76)),
+    'frost': ramp((36, 52, 74), (104, 140, 170), (214, 234, 246)),
+    'magnetite': ramp((16, 18, 26), (52, 58, 74), (122, 132, 152)),
+    'rust': ramp((52, 22, 12), (126, 58, 26), (196, 114, 56)),
+    'hazmat': ramp((74, 54, 10), (176, 140, 26), (240, 220, 96)),
+    'rubber': ramp((18, 20, 18), (48, 52, 46), (100, 104, 94)),
+    'toxic': ramp((20, 40, 12), (72, 128, 30), (178, 232, 90)),
+    'leather': ramp((38, 24, 14), (98, 64, 38), (168, 124, 80)),
+    'crimson': ramp((40, 10, 12), (112, 30, 30), (196, 90, 76)),
+    'bone': ramp((70, 64, 54), (150, 142, 124), (226, 220, 200)),
+    'ice': ramp((40, 70, 104), (110, 168, 210), (220, 244, 255)),
+    'obsidian': ramp((12, 8, 20), (40, 26, 58), (98, 76, 124)),
+    # glows: painted lenses re-lit on these (the upper steps light up)
+    'tesla': ramp((40, 70, 130), (120, 190, 250), (242, 252, 255)),
+    'soulfire': ramp((10, 60, 66), (40, 190, 196), (220, 255, 250)),
+    'acid': ramp((30, 70, 10), (130, 220, 40), (240, 255, 190)),
+    'rune': ramp((20, 70, 110), (90, 190, 240), (230, 252, 255)),
+    'molten': ramp((110, 30, 6), (250, 130, 24), (255, 244, 190)),
+})
+GLOWS = ('glow', 'ember', 'tesla', 'soulfire', 'acid', 'rune', 'molten')
+P.GLOWING = tuple(set(P.GLOWING) | set(GLOWS))
+
+
+def reshade(img, mat, lo=None, hi=None, steps=(1, 6)):
+    """A painted face re-mapped by its own light onto mat's ramp, middle six steps (no black, no white; 'soft' parts: the middle four).
+    'host' keeps the paint."""
+    if mat == 'host':
+        return img
+    r = RAMPS[mat]
+    a, n = steps[0], steps[1] - steps[0]
+    px = list(img.getdata())
+    lum = [0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2] for p in px]
+    lo = min(lum) if lo is None else lo
+    hi = max(lum) if hi is None else hi
+    out = Image.new('RGBA', img.size)
+    out.putdata([r[a + min(n, max(0, int((l - lo) / max(1, hi - lo) * (n + 0.999))))] + (p[3],) for l, p in zip(lum, px)])
+    return out
+
+
+# ------------------------------------------------------------------ the host's painted faces ------------------------------------------------------------------
+
+def cube_faces(c):
+    """Box-UV face rects (x, y, w, h, face name) of a cube; per-face UVs as given."""
+    uv = c.get('uv')
+    if isinstance(uv, dict):
+        out = []
+        for f, d in uv.items():
+            u, v = d['uv']
+            w, h = d.get('uv_size', [0, 0])
+            out.append((int(min(u, u + w)), int(min(v, v + h)), int(abs(w)), int(abs(h)), f))
+        return out
+    if not isinstance(uv, list):
+        return []
+    w, h, d = [max(0, int(round(s))) for s in c['size']]
+    u, v = int(uv[0]), int(uv[1])
+    return [(u + d, v, w, d, 'up'), (u + d + w, v, w, d, 'down'), (u, v + d, d, h, 'east'), (u + d, v + d, w, h, 'north'),
+            (u + d + w, v + d, d, h, 'west'), (u + 2 * d + w, v + d, w, h, 'south')]
+
+
+def library(sources):
+    """Every fully painted face (3 px or more each way) of the sources, tagged by bone: [(image, bone name)]."""
+    lib = []
+    for gp, tp in sources:
+        im = Image.open(tp).convert('RGBA') if isinstance(tp, str) else tp
+        g = json.load(open(gp))['minecraft:geometry'][0]
+        for b in g['bones']:
+            for c in b.get('cubes', []):
+                for x, y, w, h, _ in cube_faces(c):
+                    if w < 3 or h < 3 or x + w > im.width or y + h > im.height:
+                        continue
+                    crop = im.crop((x, y, x + w, y + h))
+                    if min(p[3] for p in crop.getdata()) < 255:
+                        continue
+                    lib.append((crop, b['name']))
+    return lib
+
+
+def pick(lib, w, h, salt, tag=None):
+    pool = [f for f, n in lib if not tag or tag.lower() in n.lower()] or [f for f, _ in lib]
+    fits = [f for f in pool if f.width >= w and f.height >= h]
+    if fits:
+        fits.sort(key=lambda f: f.width * f.height)
+        near = fits[:8]
+        near.sort(key=P._detail, reverse=True)
+        return P._slice(near[salt % min(3, len(near))], w, h)
+    big = max(pool, key=lambda f: f.width * f.height)               # bigger than any face: the biggest, tiled mirrored
+    out = Image.new('RGBA', (w, h))
+    for ty in range(0, h, big.height):
+        for tx in range(0, w, big.width):
+            t = big
+            if (tx // big.width) % 2:
+                t = t.transpose(Image.FLIP_LEFT_RIGHT)
+            if (ty // big.height) % 2:
+                t = t.transpose(Image.FLIP_TOP_BOTTOM)
+            out.paste(t, (tx, ty))
+    return out
+
+
+class Painter(P.Painter):
+    """The host texture at the top, unchanged in size and place; added parts' slots in new rows under it."""
+
+    def __init__(self, base_png, rows, width, lib):
+        b = Image.open(base_png).convert('RGBA')
+        self.w, self.top = max(width, b.width), b.height
+        self.base_size = b.size
+        self.img = Image.new('RGBA', (self.w, b.height + rows), (0, 0, 0, 0))
+        self.img.paste(b, (0, 0))
+        self.glow = Image.new('RGBA', self.img.size, (0, 0, 0, 0))
+        self.px, self.gx = self.img.load(), self.glow.load()
+        self.x, self.y, self.row_h = 0, self.top, 0
+        self.lib = lib
+
+    def slot(self, size, spec):
+        w, h, d = [max(1, int(round(s))) for s in size]
+        bw, bh = 2 * (w + d), d + h
+        if self.x + bw > self.w:
+            self.x, self.y, self.row_h = 0, self.y + self.row_h, 0
+        u, v = self.x, self.y
+        if v + bh > self.img.height or bw > self.w:
+            raise RuntimeError('texture full (%s at %d,%d): add rows' % (size, u, v))
+        self.x += bw
+        self.row_h = max(self.row_h, bh)
+        spec, _, tag = spec.partition('@')
+        mat, _, style = spec.partition('/')
+        faces = [(u + d, v, w, d, 'top'), (u + d + w, v, w, d, 'bottom'), (u, v + d, d, h, 'east'),
+                 (u + d, v + d, w, h, 'north'), (u + d + w, v + d, d, h, 'west'), (u + 2 * d + w, v + d, w, h, 'south')]
+        salt = zlib.crc32(('%s %s %s' % (spec, size, self.y)).encode())
+        for fx, fy, fw, fh, name in faces:
+            if fw <= 0 or fh <= 0:
+                continue
+            if mat in GLOWS and (style == 'lens' or name in ('north', 'south')):
+                self.lens_face(fx, fy, fw, fh, mat, tag)
+                continue
+            m = 'iron' if mat in GLOWS else mat
+            face = reshade(pick(self.lib, fw, fh, salt, tag), m, steps=(2, 5) if style == 'soft' else (1, 6))
+            half = face.crop((0, 0, (fw + 1) // 2, fh))                  # symmetric about its centre line
+            face.paste(half.transpose(Image.FLIP_LEFT_RIGHT), (fw - half.width, 0))
+            self.img.paste(face, (fx, fy))
+        return [u, v]
+
+    def lens_face(self, x0, y0, w, h, mat, tag=None):
+        """A painted face re-lit onto the glow ramp's upper steps, brightest in the middle, in a dark painted rim when it has room; only lit
+        pixels go to the glowmask."""
+        r = RAMPS[mat]
+        f = pick(self.lib, max(w, 3), max(h, 3), w * 31 + h, tag).crop((0, 0, w, h))
+        lum = [0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2] for p in f.getdata()]
+        lo, hi = min(lum), max(lum)
+        cx, cy, rad = (w - 1) / 2, (h - 1) / 2, max(0.5, min(w, h) / 2)
+        rim = w >= 4 and h >= 4
+        for y in range(h):
+            for x in range(w):
+                k0 = int((lum[y * w + x] - lo) / max(1, hi - lo) * 2.999)
+                if rim and (x in (0, w - 1) or y in (0, h - 1)):
+                    self.px[x0 + x, y0 + y] = RAMPS['iron'][1 + k0] + (255,)
+                    continue
+                dd = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 / rad
+                c = r[min(7, 3 + k0 + (1 if dd < 0.5 else 0))]
+                self.px[x0 + x, y0 + y] = c + (255,)
+                self.gx[x0 + x, y0 + y] = c + (255,)
+        for y in range(h):
+            for x in range(w // 2):
+                for img in (self.px, self.gx):
+                    img[x0 + w - 1 - x, y0 + y] = img[x0 + x, y0 + y]
+
+
+# ------------------------------------------------------------------ a variant ------------------------------------------------------------------
+
+class Variant:
+    face = -1                                         # the side the model faces in Blockbench (-z)
+
+    def __init__(self, host, rows=96, width=128, extra_sources=()):
+        self.host = host
+        gp, tp = host_files(host)
+        self.geo = json.load(open(gp))
+        self.g = self.geo['minecraft:geometry'][0]
+        self.added = []
+        self.p = Painter(tp, rows, width, library([(gp, tp)] + list(extra_sources)))
+        self.host_png = tp
+
+    # -- bones --
+    def bones(self):
+        return {b['name']: b for b in self.g['bones']}
+
+    def B(self, bone):
+        return bone if isinstance(bone, dict) else self.bones()[bone]
+
+    def bone(self, name, parent, pivot, rotation=None):
+        b = {'name': name, 'pivot': list(pivot), 'cubes': []}
+        if parent:
+            b['parent'] = parent
+        if rotation:
+            b['rotation'] = list(rotation)
+        self.g['bones'].append(b)
+        return b
+
+    def hide(self, *names):
+        for b in self.g['bones']:
+            if b['name'] in names:
+                b['cubes'] = []
+
+    # -- added parts, painted from the host's faces --
+    def _add(self, bone, c):
+        self.B(bone).setdefault('cubes', []).append(c)
+        self.added.append(c)
+        return c
+
+    def cube(self, bone, origin, size, spec='host', rotation=None, pivot=None, inflate=0):
+        c = {'origin': list(origin), 'size': list(size), 'uv': self.p.slot(size, spec)}
+        if inflate:
+            c['inflate'] = inflate
+        if rotation:
+            c['rotation'] = list(rotation)
+            c['pivot'] = list(pivot or [origin[i] + size[i] / 2 for i in range(3)])
+        return self._add(bone, c)
+
+    def pair(self, bone_l, bone_r, origin, size, spec='host', rotation=None, pivot=None, inflate=0):
+        """A cube on bone_l and its mirror across x = 0 on bone_r, sharing one painted slot (mirrored), so both sides match."""
+        a = self.cube(bone_l, origin, size, spec, rotation, pivot, inflate)
+        o = [-(origin[0] + size[0]), origin[1], origin[2]]
+        c = {'origin': o, 'size': list(size), 'uv': list(a['uv']), 'mirror': True}
+        if inflate:
+            c['inflate'] = inflate
+        if rotation:
+            c['rotation'] = [rotation[0], -rotation[1], -rotation[2]]
+            pv = a['pivot']
+            c['pivot'] = [-pv[0], pv[1], pv[2]]
+        return a, self._add(bone_r, c)
+
+    # -- host parts placed again (their own UVs) --
+    def host_cube(self, sbone, idx=0):
+        return self.bones()[sbone]['cubes'][idx]
+
+    def dup(self, bone, sbone, idx, origin, rotation=None, pivot=None, mirror=None, size=None):
+        c0 = self.host_cube(sbone, idx)
+        c = {'origin': list(origin), 'size': list(size or c0['size']), 'uv': json.loads(json.dumps(c0['uv']))}
+        m = c0.get('mirror', False) if mirror is None else mirror
+        if m:
+            c['mirror'] = True
+        if 'inflate' in c0:
+            c['inflate'] = c0['inflate']
+        if rotation:
+            c['rotation'] = list(rotation)
+            c['pivot'] = list(pivot or [origin[i] + c['size'][i] / 2 for i in range(3)])
+        return self._add(bone, c)
+
+    def dup_pair(self, bone_l, bone_r, sbone, idx, origin, rotation=None, pivot=None):
+        a = self.dup(bone_l, sbone, idx, origin, rotation, pivot)
+        s = a['size']
+        o = [-(origin[0] + s[0]), origin[1], origin[2]]
+        r = [rotation[0], -rotation[1], -rotation[2]] if rotation else None
+        pv = [-a['pivot'][0], a['pivot'][1], a['pivot'][2]] if rotation else None
+        return a, self.dup(bone_r, sbone, idx, o, r, pv, mirror=not a.get('mirror', False))
+
+    # -- the host's own paint, re-shaded by bone --
+    def skin(self, rules, glow_rules=()):
+        """rules: [(bone name text, material[, (low step, high step)])], first match wins (a bone matches when its name or an ancestor's holds the text). The pixels of
+        every face of a matching bone's cubes are re-shaded together (one light range per material, so faces keep their relative light)."""
+        bones = self.bones()
+
+        def chain(n):
+            while n:
+                yield n
+                n = bones[n].get('parent')
+        regions = {}
+        W, H = self.p.base_size
+        for b in self.g['bones']:
+            rule = next((r for r in rules for n in chain(b['name']) if r[0].lower() in n.lower()), None)
+            mat = rule and (rule[1] if len(rule) == 2 else (rule[1],) + tuple(rule[2]))
+            if not mat or mat == 'host':  # a tuple (material, low, high) when the rule gives steps
+                continue
+            for c in b.get('cubes', []):
+                if id(c) in {id(a) for a in self.added}:
+                    continue
+                for x, y, w, h, _ in cube_faces(c):
+                    for yy in range(y, min(H, y + h)):
+                        for xx in range(x, min(W, x + w)):
+                            regions.setdefault(mat, set()).add((xx, yy))
+        src = self.p.img.copy()
+        sp = src.load()
+        for key, pts in regions.items():
+            mat, a, z = (key, 1, 6) if isinstance(key, str) else key
+            pts = [q for q in pts if sp[q][3] > 0]
+            if not pts:
+                continue
+            lum = {q: 0.3 * sp[q][0] + 0.59 * sp[q][1] + 0.11 * sp[q][2] for q in pts}
+            vals = sorted(lum.values())
+            lo, hi = vals[len(vals) // 50], vals[-1 - len(vals) // 50]   # light range without the odd outlier pixel
+            r = RAMPS[mat]
+            for q in pts:
+                if mat in GLOWS:
+                    k = 3 + min(4, max(0, int((lum[q] - lo) / max(1, hi - lo) * 4.999)))
+                    self.p.gx[q] = r[k] + (255,)
+                else:
+                    k = a + min(z - a, max(0, int((lum[q] - lo) / max(1, hi - lo) * (z - a + 0.999))))
+                self.p.px[q] = r[k] + (sp[q][3],)
+
+    def shift(self, dy):
+        for b in self.g['bones']:
+            b['pivot'][1] += dy
+            for c in b.get('cubes', []):
+                c['origin'][1] += dy
+                if 'pivot' in c:
+                    c['pivot'][1] += dy
+
+    def finish(self, vid, out_dir):
+        d = self.g['description']
+        d['identifier'] = 'geometry.' + vid
+        d['texture_width'] = self.p.w
+        d['texture_height'] = self.p.crop()
+        for b in self.g['bones']:
+            if not b.get('cubes'):
+                b.pop('cubes', None)
+        gp, tp = os.path.join(out_dir, vid + '.geo.json'), os.path.join(out_dir, vid + '.png')
+        json.dump(self.geo, open(gp, 'w'), indent=1)
+        self.p.img.save(tp)
+        self.p.glow.save(os.path.join(out_dir, vid + '_glowmask.png'))
+        return gp, tp
+
+
+def asymmetric(v):
+    """Added cubes neither centred on x = 0 nor matched by a mirrored twin of the same size."""
+    key = lambda o, s: (round(o[0], 2), round(o[1], 2), round(o[2], 2), tuple(round(x, 2) for x in s))
+    have = {key(c['origin'], c['size']) for c in v.added}
+    bad = []
+    for c in v.added:
+        o, s = c['origin'], c['size']
+        if abs(o[0] + s[0] / 2) < 0.01:
+            continue
+        if key([-(o[0] + s[0]), o[1], o[2]], s) not in have:
+            bad.append((o, s))
+    return bad
