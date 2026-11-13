@@ -110,6 +110,13 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
    moves at rest). Then a forward lean adds to the arms' swing: lower the arm keys by the lean. Also keep a body twist small (about 10°)
    and turn the striking arm out by as much, or a straight-ahead thrust sweeps across the chest.
 7. **Scaling cubes in a geo stretches their box UVs** (see rule 11): scale in the renderer.
+8. **A move's reach gate and hit ticks must name the limb and time that actually strike in its clip.** The brain picks a body move only if the
+   limb's path in a time window passes the target (`Reach.bestTurn` / `fits`), and hits on the ticks it is given. Written by hand, they drift
+   from the clip. *Hit:* the King (2026-11-12): `bite_combo` was gated on the crown head at 0.4 to 0.75 s (cocked back, 11 blocks up; its
+   strike is at 1.25 s) and `head_sweep` on the fire head (lifted out of the way: the crown head sweeps), so neither was ever picked; the
+   bites hit at 0.45 / 0.85 s against strikes at 0.40 / 0.775 s. *Fix:* measure each strike's low point from the server's own pose
+   (`KingReachTest`: `Rig.pose` at the renderer's scale) and gate, aim and hit on those windows. *Check:* a reach test per melee clip, and
+   in `-Pautoshot` the log's `[autoshot] struck by ... thrown ...` lines (every blow on the player and how far it moved them).
 
 ## Using Blockbench safely
 

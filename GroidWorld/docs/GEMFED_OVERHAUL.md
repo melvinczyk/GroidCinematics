@@ -130,4 +130,4 @@ Rendered: `run/review/king/*.gif`. Every clip starts and ends on the idle's firs
 | New attacks | built in `KingKit` (ten moves; openings: knockdown + get_up off his own rampart, stagger on a broken pin, flinches; the phase roar). `Rig` reads GeckoLib easings so hit ticks match the eased clips |
 | Props | 8 rebuilt from source effect art (`tools/fx_kit.py`), symmetric, rendered |
 | Effects | 15 files (`tools/gen_king_vfx.py`) |
-| In game | not run yet (client runs are costly: owner's call when to watch, `-Pautoshot=antking`) |
+| In game | filmed 2026-11-12 (`-Pautoshot=antking`, all 17 moves then a free fight): every move fires and lands, the player is thrown 0.2 to 1.7 b/t. Fixed: `bite_combo` and `head_sweep` gated and timed on the wrong head (never picked; see MOB_ART pitfall 8, `KingReachTest`); now picked in the free fight. The test turns griefing off for him (his fireballs set the field alight) |

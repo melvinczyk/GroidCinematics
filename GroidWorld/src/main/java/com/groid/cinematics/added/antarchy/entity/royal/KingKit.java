@@ -70,8 +70,8 @@ final class KingKit {
                 ? 3 + (r.fleeing() ? 5 : 0) + (b.grounded() ? 0 : 4) : 0, r -> dive()).cooldown(360);
         m.add("coronation", r -> king.phase() != RoyalBossEntity.Phase.ONE && b.grounded() && sky() && r.distance() <= 40 && !r.covered() ? 3 : 0,
                 r -> coronation()).cooldown(900);
-        m.add("bite_combo", r -> b.grounded() && b.fits("bite_combo", KingBrain.C_HEAD, 0.4, 0.75, 4.0, 30) ? 6 : 0, r -> bite()).cooldown(80);
-        m.add("head_sweep", r -> b.grounded() && b.fits("head_sweep", KingBrain.L_HEAD, 0.45, 0.8, 4.0, 25)
+        m.add("bite_combo", r -> b.grounded() && b.fits("bite_combo", KingBrain.L_HEAD, 0.3, 0.5, 4.0, 30) ? 6 : 0, r -> bite()).cooldown(80);
+        m.add("head_sweep", r -> b.grounded() && b.fits("head_sweep", KingBrain.C_HEAD, 0.4, 0.65, 4.0, 25)
                 ? 5 + (r.habit() == TargetRead.Dodge.LEFT || r.habit() == TargetRead.Dodge.RIGHT ? 3 : 0) : 0, r -> headSweep()).cooldown(90);
         m.add("tail_hammer", r -> b.grounded() && r.bearing() == TargetRead.Bearing.BEHIND && r.distance() <= 30 ? 8 : 0, r -> tailHammer()).cooldown(120);
         m.add("wing_buffet", r -> b.grounded() && r.distance() <= 13 ? 8 : 0, r -> buffet()).cooldown(140);
@@ -535,23 +535,24 @@ final class KingKit {
     // ---------------------------------------------------------------------------------------------- close moves
 
     private void bite() {
-        b.aim("bite_combo", KingBrain.C_HEAD, 0.4, 0.75);
+        // the clip strikes fire head 0.40 s, frost head 0.775 s, crown head 1.25 s (KingReachTest): the first bite must land, so it gates the move
+        b.aim("bite_combo", KingBrain.L_HEAD, 0.3, 0.5);
         king.playRoyalSound(AntarchySoundEvents.KING_BITE.get(), 0.9F);
         b.begin("bite_combo", L + 38, "bite_combo", e -> {
             if (!(king.level() instanceof ServerLevel level)) return;
             int c = e - L;
-            bitesAt(level, e, c, 9, KingBrain.R_HEAD, 0.9F, ICE);
-            bitesAt(level, e, c, 17, KingBrain.L_HEAD, 0.9F, EMBER);
-            bitesAt(level, e, c, 26, KingBrain.C_HEAD, 1.4F, GOLD);
+            bitesAt(level, e, c, 6, KingBrain.L_HEAD, 0.9F, EMBER);
+            bitesAt(level, e, c, 14, KingBrain.R_HEAD, 0.9F, ICE);
+            bitesAt(level, e, c, 23, KingBrain.C_HEAD, 1.4F, GOLD);
         }, () -> {});
     }
 
     private void bitesAt(ServerLevel level, int e, int c, int from, List<Reach.Pt> head, float k, int tint) {
         if (c == from) {
             b.reach.reset();
-            king.playRoyalSound(AntarchySoundEvents.KING_BITE.get(), 1.0F + (from - 9) * 0.01F);
+            king.playRoyalSound(AntarchySoundEvents.KING_BITE.get(), 1.0F + (from - 6) * 0.01F);
         }
-        if (c < from || c > from + 3) return;
+        if (c < from || c > from + 4) return;
         for (LivingEntity v : b.reach.sweep("bite_combo", head, e, 2.6, b::foe)) {
             v.hurt(b.src(), b.dmg(k));
             Vfx.at(level, "antarchy/king/bite", v.position().add(0, v.getBbHeight() * 0.5, 0)).dir(fwd()).tint(tint, GOLD2).send();
@@ -561,12 +562,12 @@ final class KingKit {
     }
 
     private void headSweep() {
-        b.aim("head_sweep", KingBrain.L_HEAD, 0.45, 0.8);
+        b.aim("head_sweep", KingBrain.C_HEAD, 0.4, 0.65);       // the crown head sweeps, lowest at 0.525 s (KingReachTest)
         b.begin("head_sweep", L + 20, "head_sweep", e -> {
             if (!(king.level() instanceof ServerLevel level)) return;
             int c = e - L;
-            if (c == 10) king.playRoyalSound(SoundEvents.PLAYER_ATTACK_SWEEP, 0.4F);
-            if (c < 11 || c > 15) return;
+            if (c == 7) king.playRoyalSound(SoundEvents.PLAYER_ATTACK_SWEEP, 0.4F);
+            if (c < 8 || c > 13) return;
             for (List<Reach.Pt> head : List.of(KingBrain.L_HEAD, KingBrain.C_HEAD, KingBrain.R_HEAD))
                 for (LivingEntity v : b.reach.sweep("head_sweep", head, e, 3.0, b::foe)) {
                     v.hurt(b.src(), b.dmg(1.0F));
