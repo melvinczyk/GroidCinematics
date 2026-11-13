@@ -1,4 +1,4 @@
-817	
+821	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -1341,7 +1341,7 @@
 1	.YellTime
 1	.ZillaYell
 1	.additions_slot
-10	.animation.json
+11	.animation.json
 1	.applies_to
 1	.base_slot
 2	.bin
@@ -1353,7 +1353,7 @@
 1	.fourth
 1	.fsh
 1	.g_flinch
-11	.geo.json
+12	.geo.json
 1	.glimmer
 2	.groid_whisper
 2	.idle
@@ -1367,7 +1367,7 @@
 1	.part
 4	.passive
 1	.pdb
-188	.png
+190	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1449,7 +1449,7 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-34	0
+35	0
 2	0 5 0
 1	0 dawn, 6000 noon, 12000 dusk, 18000 midnight.
 1	0 disables it.
@@ -5669,6 +5669,7 @@
 1	Since you ask, 
 1	Since you asked.
 1	Six! You're on a roll. Please don't make it seven by tripping.
+3	Size
 1	Size of the spectrum analyzer around the phase 2 boss bar.
 1	Skills: 
 1	Skip
@@ -6589,6 +6590,7 @@
 3	WON
 3	WakeUpTimer
 3	WakingUp
+2	Wall
 1	Wander
 1	Wander somewhere you haven't been. I'll come.
 1	Want me to 
@@ -7727,7 +7729,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-56	_
+57	_
 1	_%s
 1	_1
 3	_1.png
@@ -8079,7 +8081,7 @@
 2	aiStep
 5	aid
 4	aight
-2	aim
+5	aim
 3	aim_at
 1	aint
 5	air
@@ -8252,7 +8254,9 @@
 1	an Echo of Paimon
 2	an explosion
 1	anable
-1	anchor
+2	anchor
+1	anchor_down
+1	anchor_up
 1	anchoring
 6	ancient
 1	ancient city
@@ -8450,6 +8454,7 @@
 2	animations/cf/shield.animation.json
 1	animations/cf/spawn2.animation.json
 1	animations/cf/spawn_2.animation.json
+1	animations/delve/
 1	animations/devourer/devourer_head.animation.json
 1	animations/devourer/devourer_segment.animation.json
 1	animations/dino/torvosaurus.animation.json
@@ -8634,6 +8639,7 @@
 1	aptrgangr
 3	aqua
 1	aqua_affinity
+4	arbiter
 1	arbitrary
 1	arc
 1	arch_brave
@@ -8870,7 +8876,7 @@
 1	atlas_size
 1	atm
 1	atomic_sweep,sculk_fissure,marching_quake,grab_crush
-129	attack
+131	attack
 1	attack 
 1	attack 1
 1	attack 2
@@ -8883,7 +8889,7 @@
 2	attack.spit_smoke
 1	attack.tail_swing
 1	attack.vert
-18	attack1
+19	attack1
 52	attack2
 4	attack2_P2
 20	attack3
@@ -8906,7 +8912,7 @@
 17	attack_controller
 2	attack_damage
 3	attack_delay
-11	attack_double
+13	attack_double
 4	attack_dual
 1	attack_stomp
 3	attackarea
@@ -9689,9 +9695,10 @@
 1	biowart_replaceable
 1	biowart_tendrils_plantable
 1	birch_sapling
+3	birth
 4	bit
 2	bitch
-59	bite
+60	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -9726,6 +9733,7 @@
 1	blackstone_pillar
 7	blade
 3	blade_draw
+2	blade_whirl
 9	blades
 2	blank
 35	blast
@@ -9836,7 +9844,7 @@
 1	bluestone_connectable
 1	blush_moss_replaceable
 23	bod
-248	body
+249	body
 1	body.
 6	body2
 1	bodyDetailDistanceScale
@@ -9958,7 +9966,7 @@
 1	both_sides
 3	bottle
 1	boulderroll
-3	bounce
+5	bounce
 2	bounties
 1	bouquet
 1	bout
@@ -9981,6 +9989,7 @@
 2	branch_share
 3	branches
 10	brand
+4	brass_roller
 6	brave
 1	brave_ambient
 1	brave_death
@@ -10948,6 +10957,7 @@
 6	crouch_takeoff
 2	crown
 1	crown_breaker
+2	crown_pulse
 1	crownwheel_pursuit
 1	cruel
 1	crumble
@@ -11315,7 +11325,7 @@
 1	dead_wood_stairs
 1	deal
 1	dear
-111	death
+112	death
 1	death count
 1	death.sub
 4	death/leaf_0_effects_0
@@ -11756,8 +11766,8 @@
 1	door_smoke
 1	doors_remembrance.png
 1	doors_start.png
-2	double
-1	double_slash
+3	double
+2	double_slash
 1	doughnut
 4	down
 1	down bad for you
@@ -11980,7 +11990,8 @@
 1	dwarven_spider_mining
 1	dwarven_spider_summoning_staff
 1	dwarven_spider_walk
-1	dwemer
+4	dwemer
+1	dwemer_
 1	dwemer_axe
 1	dwemer_dagger
 1	dwemer_mace
@@ -12974,7 +12985,7 @@
 93	finger_6
 1	finisher
 1	finisherWeapon
-24	fire
+27	fire
 1	fire king
 1	fireToNextGapTicks
 1	fire_aspect
@@ -13159,6 +13170,7 @@
 4	forest
 2	forever
 1	forge
+2	forge_drop
 3	forget
 1	forget it
 1	forget the place
@@ -13503,6 +13515,7 @@
 2	geo/cf/shield.geo.json
 1	geo/cf/spawn2.geo.json
 1	geo/cf/spawn_2.geo.json
+1	geo/delve/
 1	geo/devourer/devourer_head.geo.json
 1	geo/devourer/devourer_segment.geo.json
 1	geo/devourer/devourer_tail.geo.json
@@ -14589,7 +14602,7 @@
 1	grumpzilla_e
 1	gtfo
 1	gtg
-21	guard
+26	guard
 1	guard_charred
 1	guard_knight
 2	guarded
@@ -15469,13 +15482,13 @@
 1	identify this item
 3	idiot
 1	idk
-169	idle
+173	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
 1	idle_P2
 1	idle_aggro
-2	idle_combat
+3	idle_combat
 3	idle_end_jump
 4	idle_end_tp_away
 3	idle_end_tp_away/leaf_32_effects_0
@@ -15856,7 +15869,7 @@
 3	juggle
 7	jump
 132	jump_animation
-7	jump_attack
+8	jump_attack
 2	jump_attack_2
 4	jump_attack_to_running
 51	jump_back
@@ -16070,7 +16083,7 @@
 1	key.swapOffhand
 1	key.use
 1	kfx_
-10	kick
+11	kick
 1	kick,flurry,launch,punch,battle_cry
 1	kick_end
 4	kick_roar
@@ -16098,7 +16111,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 33	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-36	kill @e[type=!player]
+37	kill @e[type=!player]
 1	kill @e[type=#groidcinematics:dagonzillas]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
@@ -16350,6 +16363,9 @@
 1	lamenter_tear
 1	lamp
 8	lance
+2	lance_charge
+1	lance_thrust_l
+1	lance_thrust_r
 18	land
 1	landed
 1	landing
@@ -17256,7 +17272,7 @@
 2	mah
 2	mai
 3	mail
-57	main
+58	main
 1	mainBooster
 22	main_controller
 1	main_path
@@ -18009,7 +18025,7 @@
 1	move.forwards
 1	move.run
 1	move.walk
-2	move_forward
+3	move_forward
 3	movehornattack
 54	movement
 1322	movement_active
@@ -18876,10 +18892,12 @@
 1	over here
 1	over its mod's own attack, times this. 1 = that rule, 0.5 = half, 2 = double. A share of the victim's health is never changed.
 7	over_head
+2	overdrive
 1	overgrown_colossus
 2	overhand
 1	overlapped segment deal damage, multiplying melee damage by the number
 5	overlay
+4	overpressure
 1	override
 2	overworld
 1	overworld/earth
@@ -19327,7 +19345,7 @@
 5	posessed_paladin
 9	position
 1	possessed_paladin
-15	post
+16	post
 1	postEnforcer
 1	postHitNether
 1	postHitRunic
@@ -19336,7 +19354,7 @@
 11	potion
 1	potion's
 1	potions
-14	pounce
+15	pounce
 3	pounceSlam
 1	pounce_takeoff
 1	pouncing
@@ -19356,6 +19374,7 @@
 1	powerScaling
 1	powerScaling false -> server holds 
 1	power_%s_%d_t%02d.png
+1	power_attack
 1	power_harbinger_jet_t
 1	power_helvar_harvest_t
 1	power_helvar_raise_t
@@ -19567,6 +19586,7 @@
 1	rakothmodel
 1	rakothtailmodel
 5	rally
+4	ram
 1	rambling
 2	rampage
 3	rampart
@@ -19641,6 +19661,7 @@
 1	realm_warden_fight
 2	reap
 4	rear
+2	rear_slam
 5	rebirth
 1	reborn
 2	rebuild
@@ -19745,7 +19766,7 @@
 1	relic_found
 4	relics
 2	relight
-4	reload
+7	reload
 2	remains
 1	remark
 1	remarking
@@ -20196,11 +20217,12 @@
 1	rofl
 2	rogue
 2	role
-10	roll
+12	roll
 1	roll,quill_call,lure,burrow
 3	roll_end
 3	roll_start
 6	rolledDay
+1	roller_wall
 1	rolly_cavern_carveable
 1	rolly_polly_food
 1	roof_collapse
@@ -20405,7 +20427,7 @@
 1	scan_miniboss
 2	scared
 1	scares me
-1	scatter
+3	scatter
 1	scene
 2	scenes
 1	school has been rough lately
@@ -20636,6 +20658,7 @@
 1	sheltervenom
 1	shes
 11	shield
+2	shield_bash
 2	shield_idle
 2	shield_root
 1	shielded
@@ -20780,6 +20803,8 @@
 3	skid
 2	skill
 1	skip
+1	skitter
+1	skitter_back
 1	skor
 4	skrythe
 2	skrythe_aerial_assault_crash
@@ -20838,7 +20863,7 @@
 3	slam_down_tp_in
 3	slam_down_tp_in_and_away
 3	slap
-17	slash
+18	slash
 5	slashTimer
 16	slash_end
 1	slash_prepare
@@ -21039,13 +21064,13 @@
 1	slow fall
 1	slowed
 6	slowness
-2	sm_move_forward
+3	sm_move_forward
 10	smack
 14	small
 1	small_aoe
 1	small_end_islands
 4	small_lightning
-18	smash
+19	smash
 1	smash,crush,shove,roar,atomic,sprint
 1	smash,uppercut,push,sweep,launch,drive,jump,block,beam
 2	smashAt
@@ -21404,15 +21429,17 @@
 1	spewer
 2	sphere
 2	sphere_mode_idle
+4	sphere_prime
 1	spider
 1	spider_eye
+4	spider_queen
 5	spike
 1	spike_line
 1	spikes1
 1	spikes2
 1	spikes3
 1	spikes4
-24	spin
+27	spin
 1	spinAttackCooldown
 2	spin_x
 2	spin_y
@@ -21448,6 +21475,7 @@
 2	splat
 1	splat>~ooze
 2	splendor
+2	split
 3	splitter
 3	spoil
 1	spoil,sniff_and_dig,back_spines,pit
@@ -21490,7 +21518,7 @@
 2	stacks
 1	staff
 1	stage
-18	stagger
+23	stagger
 1	staggered_volley
 1	stahp
 1	stairs
@@ -21572,6 +21600,8 @@
 1	stay with me
 1	stay with me forever
 4	steal
+4	steam_ballista
+2	steam_breath
 1	steam_particle
 1	steam_projectile
 3	steam_rupture
@@ -21720,7 +21750,7 @@
 7	stun
 5	stunCOUNTER
 1	stun_star
-1	stunned
+6	stunned
 1	stupd
 1	stuped
 4	stupid
@@ -21738,7 +21768,7 @@
 1	sugar_cane
 1	sum
 30	summon
-8	summon 
+9	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
 1	summon armor_stand ~ ~ ~ {Marker:1b,Invisible:1b,NoGravity:1b,Tags:[\\"fxcam\\"],CustomName:'\\"fxcam\\"'}
@@ -21755,6 +21785,9 @@
 1	summon eeeabsmobs:immortal 
 4	summon groidcinematics:
 1	summon groidcinematics:abyssal_corrupter 0.5 -60 4.5
+1	summon groidcinematics:arbiter ~ ~ ~8
+1	summon groidcinematics:brass_roller ~ ~ ~6 {Size:3}
+1	summon groidcinematics:brass_roller ~2 ~ ~8 {Size:3}
 1	summon groidcinematics:hierophant 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 1	summon groidcinematics:infinity_golem 0.5 -60 4.5
 1	summon groidcinematics:paimon 0.5 -60 12.5 {NoAI:1b,TruePaimon:1b,Rotation:[180f,0f]}
@@ -21763,6 +21796,10 @@
 1	summon groidcinematics:sky_lance 0.5 -60 12.5 {NoAI:1b,Rotation:[0f,0f]}
 1	summon groidcinematics:slopstrocity 0.5 -60 6.5
 1	summon groidcinematics:soul_hound 0.5 -60 8.5 {NoAI:1b,Rotation:[0f,0f]}
+1	summon groidcinematics:sphere_prime ~ ~ ~7
+1	summon groidcinematics:spider_queen ~ ~ ~8
+1	summon groidcinematics:steam_ballista ~ ~ ~12
+1	summon groidcinematics:steam_ballista ~ ~ ~16
 3	summon hadean_breathe:hadean_enforcer 
 2	summon husk 
 2	summon husk -2.5 -60 3.5 
@@ -21868,7 +21905,7 @@
 2	swap_none
 1	swap_ok
 1	swarm
-14	sweep
+17	sweep
 1	sweep up
 1	sweep,slam,skyblasts,beam,quake
 1	sweeping
@@ -22448,7 +22485,7 @@
 1	textures/entity/danger_zone.png
 1	textures/entity/dead_horn.png
 1	textures/entity/deepslate_sentinel.png
-1	textures/entity/delve/
+2	textures/entity/delve/
 2	textures/entity/distortion_orb.png
 1	textures/entity/draugr/draugr_cold.png
 1	textures/entity/draugr/draugr_cold_axe.png
@@ -22912,10 +22949,11 @@
 1	throwing the trident in water or rain launches you with it.
 1	thrown
 1	thru
-27	thrust
+29	thrust
 9	thrust2
 3	thrust3
 1	thrust_attack
+2	thrust_r
 7	thrust_windup
 1	thunder
 1	thunderstruck
@@ -23217,7 +23255,7 @@
 1	tp @s 0.5 -60 -12.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
 1	tp @s 0.5 -60 -14.5 0 
 1	tp @s 0.5 -60 -14.5 0 0
-3	tp @s 0.5 -60 -14.5 0 10
+4	tp @s 0.5 -60 -14.5 0 10
 2	tp @s 0.5 -60 -14.5 0 5
 2	tp @s 0.5 -60 -14.5 0 8
 1	tp @s 0.5 -60 -16 0 10
@@ -23636,6 +23674,7 @@
 3	umall
 1	umbral_moss_replaceable
 2	umm
+1	unanchor
 1	unasked help
 3	unbinding
 1	unbound
@@ -23782,7 +23821,8 @@
 2	venom
 1	venom_shield
 1	venomous
-2	vent
+8	vent
+2	vent_fog
 1	verbs
 1	verbs_%s_%d.png
 1	verbs_boss.png
@@ -23861,7 +23901,7 @@
 16	voids_except_light
 1	volatile_glob
 1	volatile_glob_particle
-15	volley
+17	volley
 1	volleyCount
 1	vomitCooldown
 4	vomitEnd
@@ -23929,7 +23969,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-64	walk
+67	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -23947,7 +23987,11 @@
 9	walking_teleport_out
 6	walking_to_running
 1	walkto
-1	wall
+2	wall
+3	wall_break
+3	wall_form
+3	wall_hold
+2	wall_shove
 5	waltz
 1	wand
 1	wandering_eye
@@ -24064,6 +24108,7 @@
 1	weigh point
 7	weight
 1	welcome back
+2	weld
 2	well
 2	well done
 1	well fed
@@ -24271,7 +24316,7 @@
 3	while
 1	whip
 1	whips
-2	whirl
+4	whirl
 1	whisk
 1	whiskey
 4	whisp

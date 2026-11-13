@@ -2287,6 +2287,94 @@
         }
       ],
       "health": 3.0
+    },
+    {
+      "id": "dwemer_sphere_prime",
+      "name": "Sphere Prime",
+      "title": "Shield of the Ruin",
+      "entity": "groidcinematics:sphere_prime",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its core runs hot.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "dwemer_spider_queen",
+      "name": "Spider Queen",
+      "title": "Mother of the Works",
+      "entity": "groidcinematics:spider_queen",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The forge on her back roars.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "dwemer_steam_ballista",
+      "name": "Steam Ballista",
+      "title": "Gun of the Gallery",
+      "entity": "groidcinematics:steam_ballista",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its boiler screams.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "dwemer_arbiter",
+      "name": "Arbiter",
+      "title": "Judge of the Brass Halls",
+      "entity": "groidcinematics:arbiter",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Steam pours from its grille.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
     }
   ],
   "rosters": {
@@ -3988,7 +4076,11 @@
       "element": "forge",
       "minibosses": [
         "dwemer_automaton",
-        "dwemer_guardian"
+        "dwemer_guardian",
+        "dwemer_sphere_prime",
+        "dwemer_spider_queen",
+        "dwemer_steam_ballista",
+        "dwemer_arbiter"
       ],
       "guardians": [
         "dwemer_automaton"

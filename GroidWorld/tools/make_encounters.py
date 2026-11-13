@@ -245,6 +245,15 @@ variants = [
    [ph(0.5, "The barrow freezes over.", ["storm"], hazard=True)], health=3.5),
  v("dwemer_guardian", "Spider Guardian", "Keeper of the Brass Halls", G + "mb_dwarven_spider_guardian", "miniboss", "forge", ["charge", "slam"],
    [ph(0.5, "Its legs lock and steam.", ["field"], hazard=True)], health=3.0),
+ # ---- Dwemer constructs (our own mobs with their own fights: docs/delve/DWEMER.md); a light kit on top, rarely ----
+ v("dwemer_sphere_prime", "Sphere Prime", "Shield of the Ruin", G + "sphere_prime", "miniboss", "forge", ["field"],
+   [ph(0.5, "Its core runs hot.", ["barrage"], hazard=True)], every=160),
+ v("dwemer_spider_queen", "Spider Queen", "Mother of the Works", G + "spider_queen", "miniboss", "forge", ["field"],
+   [ph(0.5, "The forge on her back roars.", ["barrage"], hazard=True)], every=160),
+ v("dwemer_steam_ballista", "Steam Ballista", "Gun of the Gallery", G + "steam_ballista", "miniboss", "forge", ["field"],
+   [ph(0.5, "Its boiler screams.", ["barrage"], hazard=True)], every=160),
+ v("dwemer_arbiter", "Arbiter", "Judge of the Brass Halls", G + "arbiter", "miniboss", "forge", ["field"],
+   [ph(0.5, "Steam pours from its grille.", ["barrage"], hazard=True)], every=160),
 ]
 
 def sq(name, say, slots, rooms=(), elite=False):
@@ -294,7 +303,7 @@ rosters = {
               "squads": common(["Goblin Line", "Acolyte's Rite", "Revenant Raid", "Shaman's Host", "Chain Snare", "Ghoul Pack", "Archer Lofts", "Knight's Guard"])},
  "draugr": {"element": "frost", "minibosses": ["draugr_overlord", "draugr_infernal", "draugr_scourge"], "guardians": ["draugr_overlord"], "bosses": [], "nemeses": [],
             "squads": common(["Shield Line", "Barrow Rite", "Hunting Pack", "Mended Dead", "Frost Snare", "Barrow Guard", "Crypt Archers", "Overlord's Guard"])},
- "dwemer": {"element": "forge", "minibosses": ["dwemer_automaton", "dwemer_guardian"], "guardians": ["dwemer_automaton"], "bosses": [], "nemeses": [],
+ "dwemer": {"element": "forge", "minibosses": ["dwemer_automaton", "dwemer_guardian", "dwemer_sphere_prime", "dwemer_spider_queen", "dwemer_steam_ballista", "dwemer_arbiter"], "guardians": ["dwemer_automaton"], "bosses": [], "nemeses": [],
             "squads": common(["Brass Line", "Forge Rite", "Spider Swarm", "Tinker Crew", "Steam Snare", "Worker Gang", "Gallery Guns", "Automaton's Guard"])},
  "sanctum": {"element": "soul", "minibosses": ["soul_executioner", "soul_abomination", "soul_skeletosaurus", "soul_mutant_wither", "soul_wither_knight", "soul_corpor", "soul_mutant_skeleton", "soul_mutant_knight"], "guardians": ["soul_executioner"], "bosses": ["soul_gladiator", "sanctum_spiritcaller"],
              "nemeses": ["sanctum_spiritcaller"], "squads": []},
