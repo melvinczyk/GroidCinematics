@@ -744,7 +744,8 @@ final class MemoryShots {
             server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
             return true;
         });
-        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> MemoryRealm.delve(p) != null);                                        // a big floor can take longer than 10 s to build
+        AutoShot.wait(60);
         AutoShot.step((mc, p) -> {
             var d = MemoryRealm.delve(p);
             check("the delve began", flag && d != null);

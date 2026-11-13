@@ -165,7 +165,7 @@
 1	 -60 0.5 -90 12
 1	 -60 3 
 1	 -96 
-12	 -> 
+13	 -> 
 1	 -> makes 
 1	 -> player 
 1	 -> success=
@@ -533,6 +533,7 @@
 1	 itself gives 
 1	 jigsaws placed, 
 1	 keeps an eye on you. Good. Two eyes, plus my glow.
+1	 keeps its delve numbers after a blow (
 1	 killed 
 1	 kills
 1	 laser pattern(s) loaded:
@@ -876,7 +877,7 @@
 1	%-9s parse=%-9s(%.1f) model=%-9s %.3f  -> %s%-9s %s   [%s]%n
 3	%.0f
 2	%.0f %.0f
-17	%.1f
+18	%.1f
 1	%.1f %.1f %.1f
 1	%.1f%%
 18	%.2f
@@ -1086,7 +1087,7 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-74	)
+75	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1226,7 +1227,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-41	-
+42	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1715,7 +1716,7 @@
 1	9sweep_mad
 1	9x5
 32	:
-48	: 
+49	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -4337,7 +4338,7 @@
 2	LARGE
 1	LAUGH/JOKE
 1	LAVA. Out. Now. Please.
-6	LEVEL
+7	LEVEL
 5	LIKE
 1	LIVING ........... ???
 1	LOCATE/HOME
@@ -7471,8 +7472,10 @@
 1	[delve] {} cells walled where the floor showed the outside
 1	[delve] {} could not be made; {} is an elite fight
 1	[delve] {} ends ({}): {} points banked, {} paid, {} echoes, pact {}
+1	[delve] {} fits the run: {} health, {} damage, {} armour
 1	[delve] {} keeps 1x2: {}
 1	[delve] {} was not added
+1	[delve] {} {} held to its band: {} -> {}
 1	[delve] {}: no {} of {} fits {} (clear {}, head {})
 1	[dragon] 
 1	[dragon] adopted {} ({}, phase {}), home {}
@@ -11558,11 +11561,12 @@
 1	delveChance
 1	delve_%02d.png
 1	delve_anchored
-1	delve_elite
+2	delve_elite
 1	delve_exposed
 1	delve_flow_
 1	delve_hud
 3	delve_key_
+1	delve_norm
 1	delve_reflect
 1	delve_rooms
 1	delve_warded

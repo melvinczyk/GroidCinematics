@@ -34,7 +34,7 @@ public final class Norm {
     public static final String TAG = "delve_norm";
 
     /** Seconds a fight should last for a run's player (owner: miniboss 45-75 s). */
-    static final double MINIBOSS_SECONDS = 60, GUARDIAN_SECONDS = 75, OPTIONAL_SECONDS = 120;
+    static final double MINIBOSS_SECONDS = 60, GUARDIAN_SECONDS = 75, OPTIONAL_SECONDS = 120, BOSS_SECONDS = 150;
     /** Ordinary foes: base health {@code cost x HP_LOW..HP_HIGH}, base damage {@code cost x DMG_LOW..DMG_HIGH}. */
     static final double HP_LOW = 3, HP_HIGH = 9, DMG_LOW = 0.5, DMG_HIGH = 2;
 
@@ -49,6 +49,7 @@ public final class Norm {
         return switch (kind) {
             case GUARDIAN -> GUARDIAN_SECONDS;
             case NEMESIS -> OPTIONAL_SECONDS;
+            case BOSS -> BOSS_SECONDS;
             default -> MINIBOSS_SECONDS;
         };
     }
@@ -91,7 +92,13 @@ public final class Norm {
         m.setAbsorptionAmount(0);
         com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> m.setHealth(m.getMaxHealth()));
         com.groid.cinematics.GroidCinematics.LOG.info("[delve] {} fits the run: {} health, {} damage, {} armour", m.getType().getDescriptionId(),
-                Math.round(m.getMaxHealth()), String.format("%.1f", m.getAttributeValue(Attributes.ATTACK_DAMAGE)), String.format("%.1f", m.getAttributeValue(Attributes.ARMOR)));
+                Math.round(m.getMaxHealth()), value(m, Attributes.ATTACK_DAMAGE), value(m, Attributes.ARMOR));
+    }
+
+    /** An attribute's value for the log, or "-" for a mob that has none (some bosses have no attack damage: their attacks are their own). */
+    private static String value(Mob m, Attribute a) {
+        AttributeInstance in = m.getAttribute(a);
+        return in == null ? "-" : String.format("%.1f", in.getValue());
     }
 
     /** The pack's permanent buffs on a boss (permanenteffects.txt): taken off a delve foe. A method, so the tests need no registries. */

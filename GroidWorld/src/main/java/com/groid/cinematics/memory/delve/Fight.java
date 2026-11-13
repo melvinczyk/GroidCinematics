@@ -312,8 +312,7 @@ final class Fight {
                          Encounters.Variant v, double strength, List<BossRule> rules, double escort) {
         Fight f = boss(level, c, theme, director, depth, unquiet, r, host, p, mob, rules, 0);
         f.kit = new BossKit(level, c, mob, v, depth, r, f.kitHost(), p, strength, director.boost());
-        if (c.kind != RoomKind.BOSS)                                                                 // the last boss is a Memory Duel, fixed by its own rules (docs/delve/DUEL.md)
-            Norm.fight(mob, Norm.stats(c.kind, v, Encounters.form(v.element(), c.form), depth, director.boost(), unquiet));   // docs/delve/NORMALIZE.md
+        Norm.fight(mob, Norm.stats(c.kind, v, Encounters.form(v.element(), c.form), depth, director.boost(), unquiet));   // docs/delve/NORMALIZE.md
         if (escort > 0) {
             List<Director.Spawn> first = director.escorts(theme, depth, Director.budget(depth, unquiet) * escort, r);
             if (!first.isEmpty()) f.waves.add(first);

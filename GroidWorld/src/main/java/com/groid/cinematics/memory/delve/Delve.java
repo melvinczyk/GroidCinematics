@@ -1485,6 +1485,8 @@ public final class Delve {
         if (level.getEntity(id == null ? new UUID(0, 0) : id) instanceof Mob m) {                   // the run's rule on top of the mod's own fight
             endEvents();
             fight = Fight.boss(level, c, theme, director, depth(), unquiet, rnd, host, p, m, bossRules, 1 + director.bonusTraits);
+            if (!MinotaurBout.ID.equals(theme.boss()))                                                 // the last boss fits the run too (docs/delve/NORMALIZE.md)
+                Norm.fight(m, Norm.stats(RoomKind.BOSS, Encounters.Tier.BOSS, null, depth(), director.boost(), unquiet));
             DelveEvents.fire(this, p, "room_start", null, build.power, false);
         }
     }
