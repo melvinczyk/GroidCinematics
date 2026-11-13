@@ -132,28 +132,17 @@ ROSTER = [  # tier, boss entity id, label, shrine theme
     ("S", "", "Thunder King", "sealed"), ("S", "", "Herobrine", "sealed"), ("S", "", "Notch", "sealed"), ("S", "", "Null", "sealed"),
     ("S", "", "Entity 303", "sealed"), ("S", "", "Ice Sentinel", "sealed"),
 ]
-# floor ring, floor corners, core under the stone, the stone (right-clicked), corner posts, corner lights on the posts
-THEMES = {
-    "copper": ("waxed_weathered_cut_copper", "waxed_oxidized_copper", "waxed_copper_block", "waxed_exposed_copper", "lightning_rod[facing=up,powered=false,waterlogged=false]", None),
-    "marble": ("polished_diorite", "chiseled_quartz_block", "quartz_bricks", "chiseled_quartz_block", "quartz_pillar[axis=y]", "white_candle[candles=3,lit=true,waterlogged=false]"),
-    "soul": ("soul_soil", "polished_blackstone_bricks", "crying_obsidian", "crying_obsidian", "polished_blackstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "soul_lantern[hanging=false,waterlogged=false]"),
-    "sculk": ("sculk", "deepslate_tiles", "sculk", "sculk_catalyst[bloom=false]", "deepslate_tile_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "soul_lantern[hanging=false,waterlogged=false]"),
-    "iron": ("iron_block", "polished_deepslate", "iron_block", "smithing_table", "chain[axis=y,waterlogged=false]", "lantern[hanging=false,waterlogged=false]"),
-    "moss": ("moss_block", "mossy_stone_bricks", "mossy_cobblestone", "mossy_stone_bricks", "mossy_stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "green_candle[candles=4,lit=true,waterlogged=false]"),
-    "deepslate": ("deepslate_tiles", "chiseled_deepslate", "reinforced_deepslate", "reinforced_deepslate", "deepslate_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "soul_lantern[hanging=false,waterlogged=false]"),
-    "frost": ("packed_ice", "blue_ice", "packed_ice", "bone_block[axis=y]", "deepslate_tile_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "lantern[hanging=false,waterlogged=false]"),
-    "labyrinth": ("polished_granite", "chiseled_stone_bricks", "mud_bricks", "chiseled_stone_bricks", "mud_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "lantern[hanging=false,waterlogged=false]"),
-    "gilded": ("smooth_quartz", "gold_block", "gold_block", "chiseled_quartz_block", "quartz_pillar[axis=y]", "yellow_candle[candles=4,lit=true,waterlogged=false]"),
-    "ember": ("red_nether_bricks", "magma_block", "magma_block", "chiseled_nether_bricks", "red_nether_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "lantern[hanging=false,waterlogged=false]"),
-    "abyss": ("polished_deepslate", "sculk", "obsidian", "chiseled_polished_blackstone", "cobbled_deepslate_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "soul_lantern[hanging=false,waterlogged=false]"),
-    "bone": ("bone_block[axis=y]", "polished_basalt[axis=y]", "bone_block[axis=y]", "bone_block[axis=y]", "pointed_dripstone[thickness=tip,vertical_direction=up,waterlogged=false]", None),
-    "cinder": ("polished_blackstone_bricks", "gilded_blackstone", "magma_block", "gilded_blackstone", "polished_blackstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "soul_lantern[hanging=false,waterlogged=false]"),
-    "night": ("purpur_block", "amethyst_block", "crying_obsidian", "amethyst_block", "purpur_pillar[axis=y]", "end_rod[facing=up]"),
-    "tide": ("prismarine_bricks", "dark_prismarine", "sea_lantern", "dark_prismarine", "prismarine_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "sea_pickle[pickles=3,waterlogged=false]"),
-    "time": ("obsidian", "crying_obsidian", "crying_obsidian", "chiseled_polished_blackstone", "polished_blackstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "amethyst_cluster[facing=up,waterlogged=false]"),
-    "void": ("end_stone_bricks", "purpur_block", "crying_obsidian", "crying_obsidian", "purpur_pillar[axis=y]", "end_rod[facing=up]"),
-    "sealed": ("cracked_deepslate_bricks", "cracked_polished_blackstone_bricks", "cracked_deepslate_tiles", "chiseled_deepslate", "iron_bars[east=false,north=false,south=false,waterlogged=false,west=false]", "cobweb"),
+# one pedestal per tier, in the hall's own stone with the tier's accent: base, base corners, steps (a stairs block id), the stone (right-clicked),
+# corner posts, the lights on them
+TIERS = {
+    "I": ("stone_bricks", "chiseled_stone_bricks", "stone_brick_stairs", "chiseled_stone_bricks", "stone_brick_wall", "white_candle[candles=3,lit=true,waterlogged=false]"),
+    "II": ("deepslate_bricks", "chiseled_deepslate", "deepslate_brick_stairs", "chiseled_deepslate", "deepslate_brick_wall", "soul_lantern[hanging=false,waterlogged=false]"),
+    "III": ("polished_blackstone_bricks", "gilded_blackstone", "polished_blackstone_brick_stairs", "chiseled_polished_blackstone", "polished_blackstone_brick_wall", "lantern[hanging=false,waterlogged=false]"),
+    "IV": ("polished_blackstone_bricks", "gold_block", "polished_blackstone_brick_stairs", "gilded_blackstone", "polished_blackstone_wall", "yellow_candle[candles=4,lit=true,waterlogged=false]"),
+    "W": ("deepslate_tiles", "crying_obsidian", "deepslate_tile_stairs", "crying_obsidian", "deepslate_tile_wall", "end_rod[facing=up]"),
+    "S": ("cracked_stone_bricks", "mossy_stone_bricks", "stone_brick_stairs", "chiseled_deepslate", "iron_bars[east=false,north=false,south=false,waterlogged=false,west=false]", "cobweb"),
 }
+WALL = "[east=none,north=none,south=none,up=true,waterlogged=false,west=none]"
 TIER_ZONE = {"I": "hall", "II": "gate", "III": "oldtower", "IV": "thrones", "W": "fartower", "S": "path"}
 FLAME = (64, 29, 71)
 
@@ -176,16 +165,21 @@ def pick(cands, n, mind, dy=0):
         if len(got) == n: break
     return got
 
-def shrine(p, theme):
-    ring, corner, core, stone, post, light = THEMES[theme]
+def shrine(p, tier):
+    """A stepped plinth: the base set into the floor, a step on each side climbing to the stone, a post with the tier's light at each corner."""
+    base, corner, step, stone, post, light = TIERS[tier]
+    if post.endswith("_wall"): post += WALL
     x, y, z = p
     for a in (-1, 0, 1):
         for b in (-1, 0, 1):
             c = a != 0 and b != 0
-            put((x + a, y - 1, z + b), core if (a, b) == (0, 0) else corner if c else ring)
+            put((x + a, y - 1, z + b), corner if c else base)
             if c:
                 put((x + a, y, z + b), post)
                 if light: put((x + a, y + 1, z + b), light)
+            elif (a, b) != (0, 0):                    # the step's tall half against the stone
+                facing = {(0, -1): "south", (0, 1): "north", (-1, 0): "east", (1, 0): "west"}[(a, b)]
+                put((x + a, y, z + b), "%s[facing=%s,half=bottom,shape=straight,waterlogged=false]" % (step, facing))
     put((x, y, z), stone)
 
 def flame():
@@ -248,7 +242,7 @@ if __name__ == "__main__":
         print(tier, zone, len(c), "pads ->", got)
         if len(got) < len(who): print("   !! only", len(got), "pads for", len(who), "bosses")
         for (t, boss, label, theme), p in zip(who, got):
-            shrine(p, theme)
+            shrine(p, t)
             placed.append({"tier": t, "boss": boss, "name": label, "pos": list(p)})
     json.dump({"flame": list(FLAME), "shrines": placed}, open(WS + "memory_hall.json", "w"), indent=1)
     save(WS + "memory_hall.nbt")

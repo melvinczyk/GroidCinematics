@@ -30,11 +30,12 @@ Every ported boss with a boss bar is here except the KOTM kaiju and the Antarchy
 
 ## A shrine
 
-Built in its boss's own materials (`THEMES` in `tools/memory_hall/hubedit.py`): copper and lightning rods for the Copper Monstrosity, quartz for the Marble
-Guardian, sculk and a catalyst for the Deepest Spawn, reinforced deepslate for the Last of Deepslate, gilded blackstone over magma for the Soul of Cinder,
-prismarine and sea lanterns for the Tide Sourcer, purpur and end rods for the Devourer; cracked stone, bars and cobwebs for a sealed one. Over each stone floats
-**the boss's head**, turning slowly and bobbing: its trophy (the head cut from its own model, `docs/TROPHIES.md`), shown by an item display. A sealed shrine
-holds a chain. No text hangs in the hall: walk up to a shrine and its name, tier and state (open, sealed, still forming) show in the action bar.
+A stepped plinth in the hall's own stone, one design per tier (`TIERS` in `tools/memory_hall/hubedit.py`): steps on four sides up to the stone, a post with the
+tier's light at each corner. Tier I stone bricks and white candles; II deepslate and soul lanterns; III polished blackstone, gilded corners and lanterns; IV
+blackstone on gold with gold candles; World deepslate tiles, crying obsidian and end rods; sealed cracked stone, bars and cobwebs (owner, 2026-11-13: the
+per-boss materials did not fit the bosses; the tier is what a pedestal says). Above each floats **the boss's head**, high over the stone, turning and bobbing,
+lit as by day, a shimmer in its tier's colour under it (end rod, soul fire, flame, gold wax, portal): its trophy (the head cut from its own model,
+`docs/TROPHIES.md`), shown by an item display. A sealed shrine holds a chain. No text hangs in the hall: walk up to a shrine and its name, tier and state (open, sealed, still forming) show in the action bar.
 
 Heads made for the hall (each also a trophy now): all 18 above, built with `tools/gen_trophies.py add --part <head bone>` from the boss's own geo or Java model;
 Lothric's from his Animated Java rig's `head` model by `tools/trophy_from_block.py` (its six textures packed into one atlas). The Tide Sourcer's id is

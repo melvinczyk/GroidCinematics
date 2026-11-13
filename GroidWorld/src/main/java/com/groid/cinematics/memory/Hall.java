@@ -149,7 +149,7 @@ public final class Hall {
     // ---- placing the hall ----
 
     /** The hall's version: a new one is placed over a cleared box (the old shrines would linger, as a structure never places air). */
-    private static final int VERSION = 2;
+    private static final int VERSION = 3;
 
     /** Places the hall once per world (and again when it changes), with a floating head over every shrine. */
     static void ensure(ServerLevel mem) {
@@ -185,6 +185,10 @@ public final class Hall {
         t.putFloat("shadow_radius", 0.4f);
         t.putFloat("shadow_strength", 0.6f);
         t.put("transformation", transform(0, 0, s.sealed()));
+        CompoundTag light = new CompoundTag();                                        // lit as if by day: a head reads in the dark hall
+        light.putInt("sky", 15);
+        light.putInt("block", 15);
+        if (!s.sealed()) t.put("brightness", light);
         EntityType.create(t, mem).ifPresent(e -> {
             e.setPos(s.at.getX() + 0.5, s.at.getY() + HEAD_Y, s.at.getZ() + 0.5);
             e.addTag(LABEL_TAG);
@@ -192,7 +196,7 @@ public final class Hall {
         });
     }
 
-    private static final double HEAD_Y = 2.2;
+    private static final double HEAD_Y = 2.9;
     private static final Map<BlockPos, UUID> HEADS = new HashMap<>();
 
     /** A head's pose: turned {@code turn} radians, lifted {@code bob} blocks; a trophy at 1.6 blocks wide, a sealed shrine's chain smaller. */
@@ -217,7 +221,7 @@ public final class Hall {
     /** Turns every head a quarter more and bobs it, eased over the next second by the client (the display's interpolation). */
     private static void spin(ServerLevel mem, long now) {
         float turn = (float) ((now / 20 % 16) * Math.PI / 8);
-        float bob = (float) (0.12 * Math.sin(now / 20.0 * 0.9));
+        float bob = (float) (0.22 * Math.sin(now / 20.0 * 0.9));
         for (Shrine s : shrines()) {
             UUID id = HEADS.get(s.at);
             Entity e = id == null ? null : mem.getEntity(id);
@@ -227,12 +231,26 @@ public final class Hall {
                 e = found.get(0);
                 HEADS.put(s.at, e.getUUID());
             }
+            var glow = glow(s);                                                      // what holds it up: a shimmer under the head in its tier's colour
+            if (glow != null) mem.sendParticles(glow, s.at.getX() + 0.5, s.at.getY() + 1.6, s.at.getZ() + 0.5, 5, 0.18, 0.35, 0.18, 0.01);
             CompoundTag t = e.saveWithoutId(new CompoundTag());
             t.put("transformation", transform(turn, bob, s.sealed()));
             t.putInt("interpolation_duration", 20);
             t.putInt("start_interpolation", 0);
             e.load(t);
         }
+    }
+
+    @Nullable
+    private static net.minecraft.core.particles.ParticleOptions glow(Shrine s) {
+        return switch (s.tier) {
+            case "I" -> ParticleTypes.END_ROD;
+            case "II" -> ParticleTypes.SOUL_FIRE_FLAME;
+            case "III" -> ParticleTypes.FLAME;
+            case "IV" -> ParticleTypes.WAX_ON;
+            case "W" -> ParticleTypes.REVERSE_PORTAL;
+            default -> null;
+        };
     }
 
     private static void clearBox(ServerLevel mem, BlockPos a, BlockPos b) {
