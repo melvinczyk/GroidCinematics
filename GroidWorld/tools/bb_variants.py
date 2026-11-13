@@ -67,10 +67,11 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 
 
 def models():
-    """Every variant: the handoff and Draugr waves (variant_models) and the second miniboss wave (wave2_models)."""
+    """Every variant: the handoff and Draugr waves (variant_models), the second miniboss wave (wave2_models), the Frozen Prison's (frozen_models)."""
     import variant_models as V
     import wave2_models as W
-    return {**V.MODELS, **W.MODELS}
+    import frozen_models as F
+    return {**V.MODELS, **W.MODELS, **F.MODELS}
 
 
 def host_anims(vid):
