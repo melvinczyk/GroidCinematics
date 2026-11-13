@@ -745,6 +745,7 @@ final class MemoryShots {
             AutoShot.step((mc, p) -> {
                 var d = MemoryRealm.delve(p);
                 GroidCinematics.LOG.info("[memory-test] delve boss {} at {} {}", n, p.blockPosition(), d == null ? "-" : d.describe());
+                if (n == 0) server(p, () -> duelCheck(p));
                 server(p, () -> {
                     for (var e : p.serverLevel().getEntitiesOfClass(com.groid.cinematics.added.asterion.entity.MinotaurEntity.class, p.getBoundingBox().inflate(120)))
                         GroidCinematics.LOG.info("[memory-test] minotaur at {} alive {} target {} hp {} phase {} ticking {} noai {} age {}", e.blockPosition(), e.isAlive(), e.getTarget() == null ? "-" : e.getTarget().getName().getString(), e.getHealth(), e.behaviorPhase(), p.serverLevel().isPositionEntityTicking(e.blockPosition()), e.isNoAi(), e.tickCount + " door " + e.doorEntryTicks());
@@ -764,6 +765,29 @@ final class MemoryShots {
             GroidCinematics.LOG.info("[memory-test] after the boss: at {} in {}", p.blockPosition(), p.level().dimension().location());
             return true;
         });
+    }
+
+    /** The Memory Duel (docs/delve/DUEL.md) on the room's boss: the player's health over the ceiling comes down to it and back after; the boss loses its level. */
+    private static void duelCheck(ServerPlayer p) {
+        var boss = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(120), m -> m.getTags().contains(MemoryRealm.TAG)).stream().findFirst().orElse(null);
+        if (boss == null) {
+            GroidCinematics.LOG.info("[memory-test] duel: no tagged boss to duel (skipped)");
+            return;
+        }
+        var hp = p.getAttribute(Attributes.MAX_HEALTH);
+        double base = hp.getBaseValue();
+        hp.setBaseValue(100);
+        float raw = p.getMaxHealth();
+        com.groid.cinematics.memory.Duel.begin(p, boss, 1, 1, 0);
+        check("duel: the player's health is held to the ceiling (" + p.getMaxHealth() + ")", Math.abs(p.getMaxHealth() - 60) < 0.01);
+        check("duel: the boss is a duel boss", com.groid.cinematics.memory.Duel.isBoss(boss) && !boss.getPersistentData().contains("LEVEL"));
+        check("duel: the boss is at full health (" + boss.getHealth() + "/" + boss.getMaxHealth() + ")", boss.getHealth() >= boss.getMaxHealth() - 0.01);
+        float lost = boss.getHealth() - com.groid.cinematics.core.caps.DamageCaps.limit(boss, boss.getHealth() - 5000, new com.groid.cinematics.core.caps.DamageCapMath.Window());
+        check("duel: one blow takes at most the backstop (" + lost + ")", lost <= 40.01);
+        com.groid.cinematics.memory.Duel.end(p);
+        check("duel: the clamp comes off (" + p.getMaxHealth() + " of " + raw + ")", Math.abs(p.getMaxHealth() - raw) < 0.01);
+        hp.setBaseValue(base);
+        p.setHealth(p.getMaxHealth());
     }
 
     /** The delve's own keep rooms, one at a time: {@code -Pautoshot=keeprooms}, frames {@code keep_<room>_a|b.png} (from the doorway, from up high). */
