@@ -779,9 +779,24 @@ final class MemoryShots {
         });
     }
 
+    private static com.groid.cinematics.memory.Hall.Shrine shrine(String name) {
+        for (var s : com.groid.cinematics.memory.Hall.shrines()) if (s.name().equals(name)) return s;
+        throw new IllegalStateException(name);
+    }
+
+    private static int orbs(ServerPlayer p) {
+        int n = 0;
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (p.getInventory().getItem(i).getItem() instanceof com.groid.cinematics.memory.MemoryOrb) n += p.getInventory().getItem(i).getCount();
+        return n;
+    }
+
+    private static net.minecraft.world.entity.LivingEntity hallBoss(ServerPlayer p) {
+        return p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(120), m -> m.getTags().contains(MemoryRealm.TAG)).stream().findFirst().orElse(null);
+    }
+
     /**
-     * A memory boss as a Memory Duel (docs/delve/DUEL.md): {@code -Pautoshot=duel}. The player goes in in their own gear and is capped, the boss is fixed and the
-     * backstop holds; after the win their gear is still on them, once, and what they spent stays spent.
+     * The Memory Hall (docs/delve/MEMORY_HALL.md): {@code -Pautoshot=duel}. In by an orb in your own gear; a locked tier refuses; a Tier I boss fought one on one
+     * (capped, fixed, the backstop) and won; a second fight paid with an orb from the bag and lost (no death: back at the Flame); out by the Flame, gear still yours.
      */
     static void planDuel() {
         AutoShot.step((mc, p) -> {
@@ -789,58 +804,97 @@ final class MemoryShots {
             server(p, () -> {
                 p.getInventory().clearContent();
                 p.getInventory().setItem(0, new ItemStack(Items.NETHERITE_SWORD));
-                p.getInventory().setItem(1, new ItemStack(Items.GOLDEN_APPLE, 3));
+                p.getInventory().setItem(1, com.groid.cinematics.memory.Orbs.stack(OrbTier.ARTIFACT, false));
                 p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(Items.NETHERITE_CHESTPLATE));
                 p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);
                 p.setHealth(100);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);                     // orbs are spent as a player spends them
                 flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.TRIAL);
             });
             return true;
         });
-        AutoShot.wait(100);
+        AutoShot.wait(120);
         AutoShot.step((mc, p) -> {
             server(p, () -> {
-                check("duel: the memory boss began", flag && MemoryRealm.in(p) && com.groid.cinematics.memory.Duel.in(p));
-                check("duel: own sword kept", p.getInventory().getItem(0).is(Items.NETHERITE_SWORD));
-                check("duel: own chestplate kept", p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(Items.NETHERITE_CHESTPLATE));
-                check("duel: health held to the ceiling (" + p.getMaxHealth() + ")", Math.abs(p.getMaxHealth() - 60) < 0.01);
-                var boss = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(120), m -> m.getTags().contains(MemoryRealm.TAG)).stream().findFirst().orElse(null);
-                check("duel: the boss is a fixed duel boss", boss != null && com.groid.cinematics.memory.Duel.isBoss(boss) && !boss.getPersistentData().contains("LEVEL") && boss.getHealth() >= boss.getMaxHealth() - 0.01);
-                if (boss != null) {
-                    float lost = boss.getHealth() - com.groid.cinematics.core.caps.DamageCaps.limit(boss, boss.getHealth() - 5000, new com.groid.cinematics.core.caps.DamageCapMath.Window());
-                    check("duel: one blow takes at most the backstop (" + lost + ")", lost <= 40.01);
-                }
-                p.getInventory().getItem(1).shrink(1);                                                  // an apple eaten in the fight
+                check("hall: in the hall", flag && com.groid.cinematics.memory.Hall.in(p) && p.level().dimension().equals(MemoryRealm.DIM));
+                check("hall: at the Flame", p.blockPosition().distSqr(com.groid.cinematics.memory.Hall.flame()) < 36);
+                check("hall: own sword kept", p.getInventory().getItem(0).is(Items.NETHERITE_SWORD));
+                var s = shrine("Deepest Spawn");
+                com.groid.cinematics.memory.Hall.use(p, s.at());
+                com.groid.cinematics.memory.Hall.use(p, s.at());
+                check("hall: Tier II is sealed until Tier I is beaten", !com.groid.cinematics.memory.Hall.fighting(p));
             });
-            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "duel_0.png", mc.getMainRenderTarget(), c -> {});
+            AutoShot.grab(mc, "hall_flame.png");
             return true;
         });
         AutoShot.step((mc, p) -> {
             server(p, () -> {
-                var boss = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(120), m -> m.getTags().contains(MemoryRealm.TAG)).stream().findFirst().orElse(null);
-                if (boss != null) {
-                    com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> boss.setHealth(0));
-                    boss.die(p.damageSources().genericKill());
+                var s = shrine("Copper Monstrosity");
+                p.teleportTo(s.at().getX() + 0.5, s.at().getY(), s.at().getZ() + 2.5);
+                com.groid.cinematics.memory.Hall.use(p, s.at());
+                check("hall: the first use only shows the card", !com.groid.cinematics.memory.Hall.fighting(p));
+            });
+            AutoShot.grab(mc, "hall_shrine.png");
+            return true;
+        });
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                com.groid.cinematics.memory.Hall.use(p, shrine("Copper Monstrosity").at());
+                check("hall: the second use enters the fight", com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Duel.in(p));
+                check("hall: capped (" + p.getMaxHealth() + ")", Math.abs(p.getMaxHealth() - 60) < 0.01);
+                var b = hallBoss(p);
+                check("hall: the boss is there and fixed", b != null && com.groid.cinematics.memory.Duel.isBoss(b));
+                check("hall: the bag's orb is untouched (the hall's own paid)", orbs(p) == 1);
+            });
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "hall_fight.png");
+            server(p, () -> {
+                var b = hallBoss(p);
+                if (b != null) {
+                    com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> b.setHealth(0));
+                    b.die(p.damageSources().genericKill());
                 }
             });
             return true;
         });
-        AutoShot.wait(160);
+        AutoShot.wait(40);
         AutoShot.step((mc, p) -> {
             server(p, () -> {
-                check("duel: the win ends the memory", !MemoryRealm.in(p) && !com.groid.cinematics.memory.Duel.in(p) && !p.level().dimension().equals(MemoryRealm.DIM));
-                check("duel: the clamp is off (" + p.getMaxHealth() + ")", Math.abs(p.getMaxHealth() - 100) < 0.01);
-                int swords = 0, apples = 0;
-                for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-                    ItemStack s = p.getInventory().getItem(i);
-                    if (s.is(Items.NETHERITE_SWORD)) swords += s.getCount();
-                    if (s.is(Items.GOLDEN_APPLE)) apples += s.getCount();
-                }
-                check("duel: the sword is there once (" + swords + ")", swords == 1);
-                check("duel: the eaten apple stays eaten (" + apples + ")", apples == 2);
-                check("duel: still wearing the chestplate", p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(Items.NETHERITE_CHESTPLATE));
+                check("hall: the win brings you back to the Flame", !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.in(p)
+                        && p.blockPosition().distSqr(com.groid.cinematics.memory.Hall.flame()) < 36);
+                check("hall: the win is recorded", com.groid.cinematics.memory.Hall.wins(p, shrine("Copper Monstrosity").boss()) == 1);
+                check("hall: the clamp is off (" + p.getMaxHealth() + ")", Math.abs(p.getMaxHealth() - 100) < 0.01);
+                var s = shrine("Marble Guardian");
+                com.groid.cinematics.memory.Hall.use(p, s.at());
+                com.groid.cinematics.memory.Hall.use(p, s.at());
+                check("hall: a second fight takes the bag's orb", com.groid.cinematics.memory.Hall.fighting(p) && orbs(p) == 0);
+            });
+            return true;
+        });
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> p.hurt(p.damageSources().genericKill(), 10000));
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                check("hall: dying in a memory is no death: back at the Flame", p.isAlive() && !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.in(p));
+                check("hall: no boss left behind", hallBoss(p) == null);
+                var f = com.groid.cinematics.memory.Hall.flame();
+                com.groid.cinematics.memory.Hall.use(p, f);
+                com.groid.cinematics.memory.Hall.use(p, f);
+                check("hall: the Flame lets you out", !com.groid.cinematics.memory.Hall.in(p) && !p.level().dimension().equals(MemoryRealm.DIM));
+                int swords = 0;
+                for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (p.getInventory().getItem(i).is(Items.NETHERITE_SWORD)) swords++;
+                check("hall: the sword is there once (" + swords + ")", swords == 1);
+                check("hall: still wearing the chestplate", p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(Items.NETHERITE_CHESTPLATE));
                 p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
                 p.setHealth(20);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
             });
             return true;
         });

@@ -129,11 +129,14 @@ public final class MemoryRealm {
         com.groid.cinematics.memory.delve.Facet facet = orb.isEmpty() ? null : com.groid.cinematics.memory.delve.Facet.of(orb);
         if (kind == null && (pact > 0 || facet != null) && com.groid.cinematics.memory.delve.Delve.available()) kind = Kind.DELVE;
         if (!force && !Unlock.open(server)) return no(p, "The memories do not stir.");
+        if (Hall.in(p)) return no(p, "Choose a shrine: an orb is spent only when you step through one.");
         if (RUNS.containsKey(p.getUUID()) || p.level().dimension().equals(DIM)) return no(p, "You are already in a memory.");
         if (Journal.exists(p)) return no(p, "Your last run has not finished closing. Log out and back in.");
         ServerLevel mem = server.getLevel(DIM);
         if (mem == null) return no(p, "The dungeon is not in this world.");
         Kind what = kind != null ? kind : roll(p);
+        if (what == Kind.TRIAL)                                                                 // a memory boss: the Memory Hall, where the player chooses which (docs/delve/MEMORY_HALL.md)
+            return Hall.enter(p, tier, unquiet, orb.isEmpty() || orb.getTag() == null ? null : orb.getTag()) || no(p, "The hall could not be opened. Your orb is kept.");
         MemoryData.Trial trial = what == Kind.TRIAL ? MemoryData.trial(tier, p.getRandom()) : null;
         if (what == Kind.TRIAL && trial == null) return no(p, "This orb cannot open anything right now.");
         int slot = Plots.take();
@@ -383,6 +386,7 @@ public final class MemoryRealm {
     }
 
     public static void loggedOut(ServerPlayer p) {
+        Hall.loggedOut(p);
         Run run = RUNS.get(p.getUUID());
         if (run != null) finish(run, Outcome.ABANDONED, false);
     }

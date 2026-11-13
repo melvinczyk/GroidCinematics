@@ -18,6 +18,16 @@ public final class MemoryEvents {
         if (e.phase == TickEvent.Phase.END) {
             MemoryRealm.tick(e.getServer());
             Duel.tick(e.getServer());
+            Hall.tick(e.getServer());
+        }
+    }
+
+    /** The Memory Hall's shrines and Flame: a right-click on their stone. */
+    @SubscribeEvent
+    public static void used(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
+        if (e.getEntity() instanceof ServerPlayer p && e.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND && Hall.use(p, e.getPos())) {
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
         }
     }
 
@@ -30,9 +40,10 @@ public final class MemoryEvents {
     public static void died(LivingDeathEvent e) {
         if (e.getEntity().level().isClientSide) return;
         if (e.getEntity() instanceof ServerPlayer p) {
-            if (MemoryRealm.playerDied(p)) e.setCanceled(true);
+            if (MemoryRealm.playerDied(p) || Hall.playerDied(p)) e.setCanceled(true);
         } else if (e.getEntity().getTags().contains(MemoryRealm.TAG)) {
             MemoryRealm.bossDied(e.getEntity());
+            Hall.bossDied(e.getEntity());
         }
     }
 
