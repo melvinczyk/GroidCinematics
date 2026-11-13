@@ -182,6 +182,25 @@ public final class AutoShot {
 
     private AutoShot() {}
 
+    // dev runs only: every blow a boss lands on the player (what struck, how hard), then how the blow moved the player on the next tick
+    private static String struckBy;
+    private static float struckFor;
+
+    @SubscribeEvent
+    public static void onStruck(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
+        if (!ENABLED || !(event.getEntity() instanceof ServerPlayer) || event.getSource().getEntity() == null) return;
+        struckBy = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(event.getSource().getEntity().getType()) + " (" + event.getSource().getMsgId() + ")";
+        struckFor = event.getAmount();
+    }
+
+    @SubscribeEvent
+    public static void afterStruck(TickEvent.PlayerTickEvent event) {
+        if (struckBy == null || event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p)) return;
+        var v = p.getDeltaMovement();
+        GroidCinematics.LOG.info(String.format("[autoshot] struck by %s for %.1f: thrown %.2f across, %.2f up", struckBy, struckFor, Math.hypot(v.x, v.z), v.y));
+        struckBy = null;
+    }
+
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent event) {
         if (!ENABLED || event.phase != TickEvent.Phase.END) return;

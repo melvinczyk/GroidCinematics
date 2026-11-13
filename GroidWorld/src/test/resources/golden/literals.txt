@@ -73,7 +73,7 @@
 1	 %s scale %s at %s;
 1	 %s=(%.1f %.1f %.1f)
 2	 '
-30	 (
+31	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
@@ -1078,7 +1078,7 @@
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
 1	(words differ)
-63	)
+64	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -7156,6 +7156,7 @@
 1	[autoshot] stamped {}
 1	[autoshot] stood on {} at {}
 1	[autoshot] struck a mirror: removed {}
+1	[autoshot] struck by %s for %.1f: thrown %.2f across, %.2f up
 1	[autoshot] swim frame {} at {} {} {} speed {} swimming {} amount {} pitch {}
 1	[autoshot] the End is ready; the Dragon is {}
 1	[autoshot] the Lair placed: {} pieces, {} jigsaw blocks cleared
@@ -9722,7 +9723,7 @@
 2	bite_1
 2	bite_2
 2	bite_3
-7	bite_combo
+9	bite_combo
 1	bite_controller
 2	bite_grab2
 2	bite_grab_fail
@@ -10882,7 +10883,7 @@
 1	cornea_stalk_prick
 4	cornelia
 1	cornflower
-2	coronation
+3	coronation
 2	coronation_cast
 1	corpse
 2	corpse_warlock
@@ -12119,7 +12120,7 @@
 2	effect give 
 1	effect give @e[tag=abs_20] minecraft:absorption 60 4 true
 1	effect give @e[tag=abs_4] minecraft:absorption 60 0 true
-3	effect give @s fire_resistance infinite 0 true
+4	effect give @s fire_resistance infinite 0 true
 4	effect give @s instant_health 1 10 true
 1	effect give @s levitation infinite 255 true
 3	effect give @s minecraft:absorption 100000 4 true
@@ -13446,8 +13447,9 @@
 91	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 2	gamerule logAdminCommands false
+1	gamerule mobGriefing 
 4	gamerule mobGriefing false
-4	gamerule mobGriefing true
+3	gamerule mobGriefing true
 6	gamerule screenShake false
 37	gamerule sendCommandFeedback false
 5	gamerule sendCommandFeedback true
@@ -13697,7 +13699,7 @@
 3	gigant_lightning_meter
 2	gilded
 6	gilded_occultore
-2	gilded_scales
+3	gilded_scales
 1	gills
 3	gimme
 1	gimmie
@@ -14864,7 +14866,7 @@
 36	head_stagger
 2	head_stomp
 2	head_stomp2
-7	head_sweep
+9	head_sweep
 3	head_swipe
 2	headbutt_left
 2	headbutt_right
@@ -16208,7 +16210,7 @@
 1	kind_tame
 2	kinda
 2	kinds
-7	king
+8	king
 1	kingStir
 1	kingStirMinutes
 2	kingStirs
@@ -19773,7 +19775,7 @@
 1	refuse_heal
 1	refuse_hurt
 1	refuse_sub
-5	regal_cross
+6	regal_cross
 3	regard
 2	regardRequired
 1	regardrequired
@@ -21393,7 +21395,7 @@
 4	south-east
 4	south-west
 1	southwest_to_south
-3	sovereign_dive
+4	sovereign_dive
 1	space_fracture
 1	spacing
 1	spade
@@ -21814,7 +21816,7 @@
 3	sub
 2	subsonic
 1	subtitles by the amara.org community
-4	succession_wall
+5	succession_wall
 1	suck
 1	sucks
 1	suffocating
@@ -22108,7 +22110,7 @@
 6	tail_cut
 6	tail_flail_l
 6	tail_flail_r
-8	tail_hammer
+10	tail_hammer
 1	tail_impale
 4	tail_left
 1	tail_mid
@@ -23547,7 +23549,7 @@
 2	trigger
 3	triggered_enemy_spawn
 1	triple
-5	triune_sweep
+6	triune_sweep
 3	trophies
 1	trophies_all.png
 1	trophies_inventory.png
@@ -24451,7 +24453,7 @@
 3	wing
 1	wing2
 10	wing_action
-6	wing_buffet
+8	wing_buffet
 12	wing_flap
 1	wing_grab
 16	wing_gust

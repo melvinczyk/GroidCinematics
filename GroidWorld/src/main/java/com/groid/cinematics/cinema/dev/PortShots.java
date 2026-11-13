@@ -430,7 +430,8 @@ final class PortShots {
     private static void antBoss(String boss) {
         String type = "groidcinematics:antarchy_" + boss;
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "gamerule mobGriefing true");
+            AutoShot.cmd(p, "gamerule mobGriefing " + !boss.equals("king"));     // the King's fireballs set the grass alight: the field burns and the moves cannot be read
+            AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true");
             AutoShot.cmd(p, "gamerule sendCommandFeedback false");
             AutoShot.cmd(p, "tp @s 0.5 -60 4.5 0 10");                          // load the arena's chunks before filling it
             com.groid.cinematics.added.antarchy.brain.Mind.devHold = true;
@@ -454,7 +455,8 @@ final class PortShots {
         String only = System.getProperty("ant.only", "");
         String[] moves = !only.isEmpty() ? only.split(",") : switch (boss) {
             case "kraken" -> new String[] {"swing_left", "swing_right", "grab", "slam", "reel", "undertow", "stormrods", "ink", "breach", "maelstrom", "uproot"};
-            case "king" -> new String[] {"pincer", "tail_flail_l", "tail_flail_r", "pin", "steam_rupture", "rampart", "ground_charge"};
+            case "king" -> new String[] {"bite_combo", "head_sweep", "wing_buffet", "tail_hammer", "gilded_scales", "regal_cross", "succession_wall", "triune_sweep", "sovereign_dive", "coronation",
+                    "pincer", "tail_flail_l", "tail_flail_r", "pin", "steam_rupture", "rampart", "ground_charge"};
             case "queen" -> new String[] {"echo_volley", "heavy_light", "orbit", "reversal", "blink"};
             case "nightmare" -> new String[] {"bite", "tail_spike", "eclipse", "swoop", "hag_ride", "night_terror"};
             case "basilisk" -> new String[] {"gaze", "bite", "strike", "coil", "shed"};
@@ -468,7 +470,7 @@ final class PortShots {
             default -> new String[0];
         };
         for (String move : moves) {
-            boolean swim = move.equals("maelstrom"), hut = move.equals("uproot"), close = move.equals("coil") || move.equals("tail_spike") || move.equals("tail_sweep"), front = move.equals("pin") || move.equals("stomp") || move.equals("spray") || move.equals("bite") || move.equals("sting") || move.equals("horn_lift") || move.equals("catch") || move.equals("feint") || move.equals("display") || move.equals("strike");     // close: 3 blocks behind it
+            boolean swim = move.equals("maelstrom"), hut = move.equals("uproot"), close = move.equals("coil") || move.equals("tail_hammer") || move.equals("tail_spike") || move.equals("tail_sweep"), front = move.equals("pin") || move.equals("bite_combo") || move.equals("head_sweep") || move.equals("wing_buffet") || move.equals("stomp") || move.equals("spray") || move.equals("bite") || move.equals("sting") || move.equals("horn_lift") || move.equals("catch") || move.equals("feint") || move.equals("display") || move.equals("strike");     // close: 3 blocks behind it
             AutoShot.step((mc, p) -> {
                 // within its reach (12 blocks off its centre on the shore), in the pool, or in the hut
                 AutoShot.cmd(p, hut ? "tp @s 0.5 -60 -16 0 10" : swim ? "tp @s 0.5 -61.5 18 0 10"
