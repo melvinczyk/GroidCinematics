@@ -144,6 +144,7 @@ RAMPS.update({
     'brick': ramp((40, 18, 16), (110, 50, 40), (180, 108, 88)),
     'mazesteel': ramp((20, 18, 20), (54, 50, 52), (122, 114, 110)),
     'hide': ramp((24, 26, 30), (72, 74, 80), (182, 180, 178)),
+    'glacier': ramp((52, 70, 88), (138, 164, 184), (226, 236, 242)),     # pale, grey-blue ice: the Frozen Prison's (rime grey to frost)
     'granite': ramp((34, 34, 36), (102, 100, 96), (200, 196, 186)),       # stone with room for light (MOB_ART rule 23)
     'deepslate': ramp((18, 20, 26), (60, 64, 74), (168, 172, 182)),     # the Keep's slate, its polished edges catching light
     # glows: painted lenses re-lit on these (the upper steps light up)
@@ -377,8 +378,8 @@ class Painter(P.Painter):
                 self.img.paste(face, (fx, fy))
                 continue
             m = 'iron' if mat in GLOWS else mat
-            steps = {'soft': (2, 5), 'cloth': (1, 4), 'dark': (1, 4)}.get(style, (1, 6))   # cloth: dark, calm faces for big areas
-            face = reshade(pick(self.lib, fw, fh, salt, tag, smooth=style == 'cloth'), m, steps=steps)
+            steps = {'soft': (2, 5), 'cloth': (1, 4), 'dark': (1, 4), 'calm': (3, 6)}.get(style, (1, 6))   # cloth: dark, calm faces for big areas; calm: light ones (ice)
+            face = reshade(pick(self.lib, fw, fh, salt, tag, smooth=style in ('cloth', 'calm')), m, steps=steps)
             half = face.crop((0, 0, (fw + 1) // 2, fh))                  # symmetric about its centre line
             face.paste(half.transpose(Image.FLIP_LEFT_RIGHT), (fw - half.width, 0))
             self.img.paste(face, (fx, fy))

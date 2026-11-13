@@ -99,3 +99,19 @@ flail combo, haul, hit, death (he falls to his knees, the lantern rolls).
 3. In game: `-Pautoshot=delvefoes -Pdelvetheme=frozen`, a fight each, screenshots.
 
 Credits: Cataclysm (L_Ender) art for both models and their parts goes in `docs/THIRD_PARTY.md` with the wave.
+
+## Round 1 models (2026-11-13; approved briefs: keeper lore, 75% redirect, Cataclysm frost)
+
+`tools/frozen_models.py` (`frostbound_prisoner`, `frostbound_prisoner_freed`, `cellmaster`), sheets in `frozen_wave/models_v1.png`. Symmetry
+check clean, `palette_check.py` passes both. Not exported, no animations yet: shown first.
+
+- **Prisoner**: block = core, wider shoulder slab, narrower hip slab, shoulder chunks; faces are the helm's calmest faces re-shaded light onto a
+  new pale `glacier` ramp (a new `calm` style: smooth pick, steps 3-6), because Cataclysm paints no ice body; its frost (the frosted bricks'
+  cap with see-through drips) caps the block. Crack stages: Minecraft's breaking overlay (stages 2 and 5) darkened blue on the big faces.
+  Freed: ice cuffs on forearms and shins. The host's antlers are unequal: the larger one mirrored on both sides.
+- **Cellmaster**: Royal Draugr neutral-posed; its one-sided gold pauldron gone, black steel pauldrons with a gold rim on both; black steel
+  mantle, back and side coat panels (tails on their own bones), frosted hems; three chains of bright iron links down his back; strange keys at
+  both hips; a soul lantern at the belt.
+- **Known weak points to judge**: from a distance the chains read as stripes more than links; the keys' teal gem is busy beside the lantern
+  (rule 22); from the front he is still close to the Royal Draugr (the coat is open there to show the family's wrappings); the block is
+  still boxy from straight ahead.
