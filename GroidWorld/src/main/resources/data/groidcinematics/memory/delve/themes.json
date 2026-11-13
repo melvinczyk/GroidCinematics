@@ -1157,8 +1157,8 @@
       "elites": [
         "groidcinematics:brave",
         "more_critters:custodian",
-        "groidcinematics:deepslate_sentinel",
-        "alexscaves:underzealot"
+        "alexscaves:underzealot",
+        "alexscaves:watcher"
       ],
       "boss_room": "arena",
       "flow": {
@@ -3234,13 +3234,6 @@
           "weight": 3
         },
         {
-          "entity": "alexscaves:brainiac",
-          "role": "brute",
-          "cost": 8,
-          "min": 1,
-          "weight": 5
-        },
-        {
           "entity": "dungeonsdelight:rotten_zombie",
           "role": "melee",
           "cost": 2,
@@ -3250,7 +3243,6 @@
       ],
       "elites": [
         "skarrier_mobs:viruleon",
-        "alexscaves:brainiac",
         "alexscaves:nucleeper",
         "more_critters:amalgam"
       ],
@@ -4498,13 +4490,6 @@
           "weight": 5
         },
         {
-          "entity": "cataclysm:wadjet",
-          "role": "ranged",
-          "cost": 5,
-          "min": 1,
-          "weight": 6
-        },
-        {
           "entity": "groidcinematics:antarchy_manticore",
           "role": "flyer",
           "cost": 5,
@@ -4534,10 +4519,9 @@
         }
       ],
       "elites": [
-        "cataclysm:kobolediator",
-        "cataclysm:wadjet",
         "arkane_domains:reanimated",
-        "enemyexpansion:scorpion"
+        "enemyexpansion:scorpion",
+        "groidcinematics:antarchy_manticore"
       ],
       "flow": {
         "link_min": 1,
@@ -5563,13 +5547,6 @@
           "weight": 3
         },
         {
-          "entity": "cataclysm:the_prowler",
-          "role": "brute",
-          "cost": 8,
-          "min": 2,
-          "weight": 3
-        },
-        {
           "entity": "illageandspillage:poker",
           "role": "melee",
           "cost": 2,
@@ -5594,8 +5571,8 @@
       "elites": [
         "illageandspillage:factory",
         "eeeabsmobs:relic_ripper",
-        "cataclysm:the_prowler",
-        "ydtwo:flame_construct"
+        "ydtwo:flame_construct",
+        "groidcinematics:sm_armoredblaze"
       ],
       "flow": {
         "link_min": 1,
@@ -7642,10 +7619,10 @@
         }
       ],
       "elites": [
-        "dungeonnowloading:garhold",
         "dungeonnowloading:ballista_golem",
         "dungeonnowloading:spawner_carrier",
-        "legendary_monsters:ambusher"
+        "legendary_monsters:ambusher",
+        "skarrier_mobs:carniflore"
       ],
       "flow": {
         "link_min": 1,
@@ -8427,7 +8404,6 @@
         }
       ],
       "elites": [
-        "alexscaves:magnetron",
         "alexscaves:boundroid",
         "eeeabsmobs:relic_observer",
         "opposing_force:dicer"

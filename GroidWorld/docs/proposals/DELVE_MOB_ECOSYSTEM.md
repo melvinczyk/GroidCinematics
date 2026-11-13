@@ -54,6 +54,13 @@ Verdicts: **Keep** (passes the bar), **Demote** (to its set's elites; it is alre
 Also: a set's families and elites should drop any entity its minibosses use (Kobolediator, Wadjet, Garhold, Magnetron, Brainiac, Prowler,
 Aptrgangr appear as both today).
 
+**Applied 2026-11-13** (`make_encounters.py`, `themes.json`): the table above, with the Hazmat Brute and the Stone-Skinned Giant dropped
+outright (neither is a family; both classes unresolved). Wadjet, the Prowler and the Brainiac left their sets' families and elites; the
+Kobolediator, Garhold, Magnetron and Deepslate Sentinel left the elites but stay **families** for now, as each is its set's only brute
+(a squad whose required role a set cannot fill is skipped): they leave when the set has another brute (Tomb: none yet; Stone, Magnetic, Keep:
+wave 2's reclassified brutes or a new one). Added as elites: Manticore (Tomb), The Boiler (Copper), Carniflore (Stone), Watcher (Keep).
+Guardians now draw only real minibosses. Frozen and Copper have two minibosses each until their new ones land: the price of the bar.
+
 **The hue shifts are the biggest quality problem in the live game.** Nineteen variant types are `make_delve_skins.py` hue shifts of four
 bases: the Prowler six times, the Kobolediator six, the Aptrgangr four, the Executioner four. Every set fights the same four bodies in
 different paint (`run/screenshots/foes_lineup_*.png`: a purple Prowler, a teal Kobolediator), which breaks MOB_ART rule 4 and makes the
@@ -106,6 +113,10 @@ wave 2 failed. What the sheets show, and the rule each needs:
 | a 0.6-scale lich | **C8 Presence by class.** Normal and advanced near player size; elites a head taller or broader; minibosses at least 1.5x height or 2x width. |
 | sets drifting apart in colour | **C9 Set palettes.** Each set has a dominant / secondary / accent / glow table (`delve_set_palettes.png`); a mob takes its dominant and glow from it, and its family's anchor material (below) from its host. |
 | | **C10 Family anchor.** A family keeps one material and one silhouette feature across every member (Mebahel draugr: leather, iron, frost hems; Dwemer: brass). A variation changes the rest. |
+
+**Adopted 2026-11-13** as MOB_ART rules 19-27 and "What a miniboss is". C2 and C3 were recalibrated against the passed Dwemer and
+Draugr art when `tools/palette_check.py` was written: HSV saturation calls Mebahel's brass loud, so the rules now measure chroma, keep the
+source's own richness, and check value spread (MOB_ART rules 20, 21, 23).
 
 **Process** (each step catches a failure that reached a finished model this time):
 
