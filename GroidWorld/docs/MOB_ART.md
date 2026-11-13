@@ -42,6 +42,10 @@ and **animations** where nothing comes apart. If it would look out of place stan
    someone else's mob. Re-tone (`+shroud`, `+rime`, `+fur`, `+wood`) only onto tone ranges sampled from the same artist, middle steps only.
    Check each strip's coverage row by row before using it (a strip that starts on a transparent fringe paints invisible parts).
    *Hit:* the Draugr wave's first textures (smooth re-shades, straight edges) did not read as draugr.
+   **Weapons are the mod's own item sprites** (`Variant.sprite_weapon`, sprites in `tools/refs/<mod>_items/`): one thin cube per run of
+   opaque pixels in each sprite row, faces painted with exactly those pixels, the way Mebahel builds the swords in its models. Never a
+   weapon from swatches or plain boxes (owner 2026-11-13). Re-tones use four middle steps: a whole mob in one re-toned colour, or teal
+   teeth on near-black, read as jarring; mix the artist's materials (leather, iron, frost at the edges) as the source mob does.
 9. **Detail with purpose.** Bolts at plate corners, seams where plates meet, fretwork on broad faces. Every mark should read as a part.
 
 ### Models

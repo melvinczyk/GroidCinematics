@@ -5,7 +5,7 @@
 			"loop": true,
 			"animation_length": 3.2,
 			"bones": {
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -21,7 +21,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -365,7 +365,7 @@
 			"loop": true,
 			"animation_length": 4,
 			"bones": {
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -413,7 +413,7 @@
 						}
 					}
 				},
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -891,7 +891,7 @@
 						}
 					}
 				},
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -907,7 +907,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -1341,7 +1341,7 @@
 						}
 					}
 				},
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -1357,7 +1357,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -1510,7 +1510,7 @@
 		"rune_carve": {
 			"animation_length": 1.6,
 			"bones": {
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -1526,7 +1526,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -1773,7 +1773,7 @@
 		"rune_wake": {
 			"animation_length": 1.8,
 			"bones": {
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -1789,7 +1789,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -2055,7 +2055,7 @@
 			"loop": true,
 			"animation_length": 2,
 			"bones": {
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -2071,7 +2071,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -2414,7 +2414,7 @@
 		"frost_bolt": {
 			"animation_length": 1,
 			"bones": {
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -2430,7 +2430,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -2849,7 +2849,7 @@
 						}
 					}
 				},
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -2865,7 +2865,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -2886,7 +2886,7 @@
 		"hop_back": {
 			"animation_length": 0.9,
 			"bones": {
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -2902,7 +2902,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -3125,7 +3125,7 @@
 		"intro": {
 			"animation_length": 2.6,
 			"bones": {
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -3141,7 +3141,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -3584,7 +3584,7 @@
 						}
 					}
 				},
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -3600,7 +3600,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -3944,7 +3944,7 @@
 						}
 					}
 				},
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -3960,7 +3960,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -4190,7 +4190,7 @@
 						}
 					}
 				},
-				"volva_stave_l": {
+				"weapon_l": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -4206,7 +4206,7 @@
 						}
 					}
 				},
-				"volva_stave_r": {
+				"weapon_r": {
 					"rotation": {
 						"0.0": {
 							"post": {

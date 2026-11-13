@@ -266,7 +266,7 @@ def wraith_lord():
 
 def frost_volva():
     """A seeress: keeps her distance, works with the staves. Rune circles are carved with the stave tips and woken with both at once."""
-    staves = ('volva_stave_l', 'volva_stave_r')
+    staves = ('weapon_l', 'weapon_r')
 
     def planted(L, x=26, z=6, only=staves):
         """The staves held upright while the arms are forward: each turned back by its arm's own angle."""
@@ -275,7 +275,7 @@ def frost_volva():
         'LeftArm': {'rotation': wave([2, 0, 1], 3.2, base=(26, 0, 6))}, 'RightArm': {'rotation': wave([2, 0, 1], 3.2, phase=0.7, base=(26, 0, -6))},
         'Torso': {'rotation': wave([2, 2, 0], 3.2, base=(-4, 0, 0))}, 'Head': {'rotation': wave([2, 5, 2], 3.2, phase=1.1, base=(-6, 0, 0))},
         'Hip': {'position': wave([0, -0.2, 0], 3.2)}, 'LeftLeg': {'rotation': hold(Z, 3.2)}, 'RightLeg': {'rotation': hold(Z, 3.2)}})
-    gaze = merge(rest('volva_stave_r', 'LeftLeg', 'RightLeg', L=4.0), planted(4.0, only=('volva_stave_l',)), {
+    gaze = merge(rest('weapon_r', 'LeftLeg', 'RightLeg', L=4.0), planted(4.0, only=('weapon_l',)), {
         'RightArm': {'rotation': pose((0, [26, 0, -6]), (0.8, [70, 0, 14]), (2.8, [72, 0, 16]), (3.6, [26, 0, -6]), (4.0, [26, 0, -6]))},
         'LeftArm': {'rotation': wave([2, 0, 1], 4.0, base=(26, 0, 6))},
         'Head': {'rotation': pose((0, [-6, 0, 0]), (0.8, [4, -14, 6]), (2.0, [6, -10, -6]), (2.8, [4, -14, 6]), (3.6, [-6, 0, 0]), (4.0, [-6, 0, 0]))},

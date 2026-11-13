@@ -305,7 +305,7 @@ def retone(img, name):
     if not vis:
         return img
     lo, hi = vis[len(vis) // 40], vis[-1 - len(vis) // 40]
-    a, n = 1, len(r) - 3                              # the middle steps only (MOB_ART rule 5): no near-black blotches, no glare
+    a, n = 2, len(r) - 5                              # four middle steps only: no near-black blotches, no glare (owner 2026-11-13: too contrasty)
     out = Image.new('RGBA', img.size)
     out.putdata([(r[a + min(n, max(0, int((l - lo) / max(1, hi - lo) * n + 0.5)))] + (p[3],)) if p[3] else (0, 0, 0, 0)
                  for l, p in zip(lum, px)])
@@ -471,6 +471,41 @@ class Variant:
                 c['pivot'] = [-c0['pivot'][0], c0['pivot'][1], c0['pivot'][2]]
             self.cloned.add(id(self._add(b, c)))
         return b
+
+    def sprite_weapon(self, png_path, side_bones, grip, px=0.7, depth=0.7, hand=(5.5, 12.5, -0.5), tilt=0):
+        """A weapon built from the mod's own item sprite the way Mebahel builds them in its models: one thin cube per run of opaque pixels
+        in each sprite row, its broad faces painted with exactly those pixels (the sprite pasted into the added rows), never scaled. The
+        sprite lies in the side (y-z) plane: its right goes forward (-z), its top goes up; grip is the sprite pixel the fist closes on.
+        side_bones: (left arm, right arm); the left weapon sits at +x, the right one is its mirror at -x (same paint).
+        tilt is a geo (file) rotation about x: negative raises the tip (the sprite's diagonal is 45° up), positive lowers it.
+        Returns the two weapon bones (pivot at the fist, for animations)."""
+        im = Image.open(png_path).convert('RGBA')
+        u0, v0 = self.p.region(im.width, im.height)
+        self.p.img.paste(im, (u0, v0))
+        gx, gy = grip
+        out = []
+        for k, (arm, sx) in enumerate(((side_bones[0], 1), (side_bones[1], -1))):
+            hx, hy, hz = hand[0] * sx, hand[1], hand[2]
+            b = self.bone(('weapon_l', 'weapon_r')[k], arm, [hx, hy, hz], [tilt, 0, 0] if tilt else None)
+            for r in range(im.height):
+                c = 0
+                while c < im.width:
+                    if im.getpixel((c, r))[3] == 0:
+                        c += 1
+                        continue
+                    c0 = c
+                    while c < im.width and im.getpixel((c, r))[3] > 0:
+                        c += 1
+                    n = c - c0
+                    z = hz - (c - gx) * px                   # sprite right is forward (-z)
+                    y = hy + (gy - r - 1) * px               # sprite top is up
+                    uv = {'east': {'uv': [u0 + c0 + n, v0 + r], 'uv_size': [-n, 1]}, 'west': {'uv': [u0 + c0, v0 + r], 'uv_size': [n, 1]},
+                          'up': {'uv': [u0 + c0, v0 + r], 'uv_size': [1, 1]}, 'down': {'uv': [u0 + c0, v0 + r], 'uv_size': [1, 1]},
+                          'north': {'uv': [u0 + c - 1, v0 + r], 'uv_size': [1, 1]}, 'south': {'uv': [u0 + c0, v0 + r], 'uv_size': [1, 1]}}
+                    cube = {'origin': [round(hx - depth / 2, 4), round(y, 4), round(z, 4)], 'size': [depth, px, round(n * px, 4)], 'uv': uv}
+                    self._add(b, cube)
+            out.append(b)
+        return out
 
     def graft(self, geo_path, png_path, parent, offset, prefix, rotation=None):
         """Another model of the same artist placed whole (its cubes with their own painting): its texture is pasted into the added rows and its

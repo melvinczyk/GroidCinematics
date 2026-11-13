@@ -122,19 +122,19 @@ def draugr_jarl():
     banded helm with a nasal over the Wight's horns, iron pauldrons trimmed with fur, bracers, greaves, a frost axe in each hand."""
     v = Variant('wight_axe', rows=96)
     _biped(v)
-    v.hide('sword')
+    v.hide('sword', 'axe')
     v.drop('rightItem')
-    v.clone_mirror('axe', 'axe_l', 'LeftArm')
+    v.sprite_weapon(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs', 'mebahel_items', 'ebony_axe.png'), ('LeftArm', 'RightArm'), grip=(5, 19), tilt=35)     # Mebahel's ebony axe, one per hand
 
     m = v.bone('jarl_mantle', 'Body', [0, 24, 0])
     v.cube(m, [-5, 22.5, -3], [10, 2.5, 6], 'sw/ov_leather+fur')                  # the fur collar
     v.cube(m, [-4.5, 21.5, -3.2], [9, 1, 1], 'sw/ov_leather+fur')
     v.pair(m, m, [2.25, 22.6, -3.6], [1.75, 1.75, 0.6], 'gold/soft@Body')    # oval brooches
     v.cube(m, [-2.25, 22.9, -3.5], [4.5, 0.5, 0.5], 'gold/soft@Body')        # the chain between them
-    v.cube(m, [-4.5, 8, 2.1], [9, 14.5, 1], 'sw/ar_leather+fur')                 # the mantle down the back, a ragged hem
-    v.pair(m, m, [2.5, 6.5, 2.1], [2, 1.5, 1], 'sw/ar_leather+fur')
-    v.pair(m, m, [0.5, 6, 2.1], [1.5, 2, 1], 'sw/ar_leather+fur')
-    v.cube(m, [-0.5, 7, 2.1], [1, 1, 1], 'sw/ar_leather+fur')
+    v.cube(m, [-4.5, 8, 2.1], [9, 14.5, 1], 'sw/ov_leather')                 # the mantle down the back, a ragged hem
+    v.pair(m, m, [2.5, 6.5, 2.1], [2, 1.5, 1], 'sw/ov_leather')
+    v.pair(m, m, [0.5, 6, 2.1], [1.5, 2, 1], 'sw/ov_leather')
+    v.cube(m, [-0.5, 7, 2.1], [1, 1, 1], 'sw/ov_leather')
 
     sh = v.bone('jarl_shield', 'Body', [0, 18, 3.6])                        # the round shield: three crossing boards, iron bands, a boss
     v.cube(sh, [-4, 12.5, 3.1], [8, 11, 1], 'sw/sc_leather+wood')
@@ -189,7 +189,7 @@ def wraith_lord():
     v.pair(c, c, [3.65, 34.75, -1], [0.6, 2.25, 2], 'sw/ov_mail')
     v.pair(c, c, [2.25, 34.75, 3.85], [1, 1.5, 0.6], 'sw/ov_mail')
 
-    v.pair('LeftArm', 'RightArm', [3.6, 21.5, -2.6], [4, 3, 5.2], 'sw/ar_leather+shroud')    # the mantle at the shoulder
+    v.pair('LeftArm', 'RightArm', [3.6, 21.5, -2.6], [4, 3, 5.2], 'sw/ov_mail')    # iron at the shoulder
     v.pair('LeftArm', 'RightArm', [3.8, 13, -2.2], [3.4, 8.5, 4.4], 'sw/ar_leather+shroud')  # sleeves, torn at the cuff
     v.pair('LeftArm', 'RightArm', [3.8, 11, -2.2], [1.5, 2, 4.4], 'sw/ar_leather+shroud')
     v.pair('LeftArm', 'RightArm', [5.7, 10, -2.2], [1.5, 3, 4.4], 'sw/ar_leather+shroud')
@@ -197,11 +197,11 @@ def wraith_lord():
         v.pair('LeftArm', 'RightArm', [x, 11.825 - ln, z], [0.6, ln, 0.6], 'bone@Leg')
         v.pair('LeftArm', 'RightArm', [x + 0.1, 11.825 - ln - 1.25, z - 0.4], [0.4, 1.25, 0.4], 'bone@Leg')
 
-    v.cube('Body', [-4.6, 13, 2.2], [9.2, 10.5, 0.8], 'sw/ar_leather+shroud')    # cape in two lengths (no host face is as tall), ragged hem
-    v.cube('Body', [-4.6, 4, 2.2], [9.2, 9, 0.8], 'sw/ar_leather+shroud')
-    v.pair('Body', 'Body', [2.6, 2.5, 2.2], [2, 1.5, 0.8], 'sw/ar_leather+shroud')
-    v.pair('Body', 'Body', [0.25, 1.5, 2.2], [1.5, 2.5, 0.8], 'sw/ar_leather+shroud')
-    v.pair('LeftLeg', 'RightLeg', [-0.4, 1, -2.5], [4.4, 11, 5], 'sw/ar_leather+shroud')   # the robe on each leg
+    v.cube('Body', [-4.6, 13, 2.2], [9.2, 10.5, 0.8], 'sw/ov_leather')    # cape in two lengths (no host face is as tall), ragged hem
+    v.cube('Body', [-4.6, 4, 2.2], [9.2, 9, 0.8], 'sw/ov_leather')
+    v.pair('Body', 'Body', [2.6, 2.5, 2.2], [2, 1.5, 0.8], 'sw/sc_leather')
+    v.pair('Body', 'Body', [0.25, 1.5, 2.2], [1.5, 2.5, 0.8], 'sw/sc_leather')
+    v.pair('LeftLeg', 'RightLeg', [-0.4, 1, -2.5], [4.4, 11, 5], 'sw/sc_leather+shroud')   # the robe on each leg
     v.pair('LeftLeg', 'RightLeg', [-0.4, 0, -2.5], [1.5, 1, 5], 'sw/ar_leather+shroud')
     v.pair('LeftLeg', 'RightLeg', [2.5, -0.5, -2.5], [1.5, 1.5, 5], 'sw/ar_leather+shroud')
     return v
@@ -209,18 +209,18 @@ def wraith_lord():
 
 def frost_volva():
     """Frost Völva (Draugr): the barrow's seeress. A deep frost-rimed hood with a fur collar and a veil of bone charms, a long cloak, a dress
-    panel on each leg, a charm necklace, and a rune stave in each hand crowned by an ice crystal in an iron cage (the two lit points)."""
+    panel on each leg, a charm necklace, and a Dragon Priest frost staff in each hand (Mebahel's own item sprite)."""
     v = Variant('draugr', rows=128)
     _biped(v)
     v.hide('sword', 'axe')
     v.drop('rightItem')
 
     h = v.bone('volva_hood', 'Head', [0, 24, 0])
-    v.cube(h, [-5, 23.5, 1.5], [10, 10, 3.5], 'sw/ar_leather+rime')
+    v.cube(h, [-5, 23.5, 1.5], [10, 10, 3.5], 'sw/ov_leather')
     v.cube(h, [-5.25, 23.25, -4.8], [10.5, 1, 9.75], 'sw/ov_leather+fur')       # fur round the hood's mouth
-    v.pair(h, h, [4.6, 23.5, -4.4], [0.9, 10, 5.9], 'sw/ar_leather+rime')
-    v.cube(h, [-5, 33, -4.6], [10, 1, 9.6], 'sw/ar_leather+rime')
-    v.cube(h, [-1, 34, -2], [2, 1.5, 4], 'sw/ar_leather+rime')                  # the hood's peak
+    v.pair(h, h, [4.6, 23.5, -4.4], [0.9, 10, 5.9], 'sw/ov_leather')
+    v.cube(h, [-5, 33, -4.6], [10, 1, 9.6], 'sw/ov_leather')
+    v.cube(h, [-1, 34, -2], [2, 1.5, 4], 'sw/ov_leather')                  # the hood's peak
     v.cube(h, [-4.6, 29.5, -4.9], [9.2, 0.6, 0.6], 'sw/sc_leather')       # the veil's cord and its charms
     for x, ln in ((3.2, 2.5), (1.6, 3)):
         v.pair(h, h, [x, 29.5 - ln, -4.85], [0.6, ln, 0.5], 'bone/soft@Head')
@@ -230,25 +230,14 @@ def frost_volva():
     v.cube('Body', [-2.5, 19.5, -2.45], [5, 0.5, 0.5], 'sw/sc_leather')
     v.pair('Body', 'Body', [1.5, 18.5, -2.7], [1, 1.25, 0.6], 'bone/soft@Head')
     v.cube('Body', [-0.5, 18, -2.75], [1, 1.5, 0.7], 'bone/soft@Head')
-    v.cube('Body', [-4.6, 12.5, 2.2], [9.2, 10.5, 0.8], 'sw/ar_leather+rime')     # cloak in two lengths, rimed hem
-    v.cube('Body', [-4.6, 2, 2.2], [9.2, 10.5, 0.8], 'sw/ar_leather+rime')
+    v.cube('Body', [-4.6, 12.5, 2.2], [9.2, 10.5, 0.8], 'sw/ov_leather')     # cloak in two lengths, rimed hem
+    v.cube('Body', [-4.6, 2, 2.2], [9.2, 10.5, 0.8], 'sw/ov_leather')
     v.pair('Body', 'Body', [2.6, 0.75, 2.2], [2, 1.25, 0.8], 'sw/ov_leather+rime')
     v.cube('Body', [-4.5, 11.25, -2.5], [9, 1.25, 5], 'sw/sc_leather')
     v.pair('LeftLeg', 'RightLeg', [-0.4, 0.5, -2.5], [4.4, 11, 5], 'sw/ar_leather+rime')    # dress panels
     v.pair('LeftLeg', 'RightLeg', [-0.4, 0, -2.6], [4.4, 0.75, 5.2], 'sw/ov_leather+rime')
 
-    sl = v.bone('volva_stave_l', 'LeftArm', [5.5, 12, -2.5])               # the staves, held before the hands
-    sr = v.bone('volva_stave_r', 'RightArm', [-5.5, 12, -2.5])
-    v.pair(sl, sr, [5, 2.5, -3], [1, 19, 1], 'sw/sc_leather+wood')
-    v.pair(sl, sr, [4.75, 11, -3.25], [1.5, 2, 1.5], 'sw/sc_leather')       # the grip
-    v.pair(sl, sr, [4.75, 1.5, -3.25], [1.5, 1, 1.5], 'sw/ov_mail')        # the ferrule
-    v.pair(sl, sr, [4.5, 21.5, -3.5], [2, 1, 2], 'sw/ov_mail')            # the cage and its crystal
-    v.pair(sl, sr, [4.75, 22.5, -3.25], [1.5, 3, 1.5], 'rune/lens')
-    v.pair(sl, sr, [4.25, 22.5, -3.75], [0.5, 3, 0.5], 'sw/ov_mail')
-    v.pair(sl, sr, [6.25, 22.5, -3.75], [0.5, 3, 0.5], 'sw/ov_mail')
-    v.pair(sl, sr, [4.25, 22.5, -1.75], [0.5, 3, 0.5], 'sw/ov_mail')
-    v.pair(sl, sr, [6.25, 22.5, -1.75], [0.5, 3, 0.5], 'sw/ov_mail')
-    v.pair(sl, sr, [5.25, 25.5, -2.75], [0.5, 1, 0.5], 'sw/ov_mail')
+    v.sprite_weapon(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs', 'mebahel_items', 'dragon_priest_frost_staff.png'), ('LeftArm', 'RightArm'), grip=(6, 15), tilt=-45, hand=(5.5, 12.5, -2.5))   # Dragon Priest frost staves
     v.pair('LeftArm', 'RightArm', [3.8, 12, -2.3], [3.4, 2, 4.6], 'sw/ov_leather+fur')   # fur cuffs
     return v
 
@@ -258,9 +247,9 @@ def skull_herald():
     with spikes, a rune-cut greatshield on its back, a war skirt, and a sword in each hand (the host's blade and its mirror)."""
     v = Variant('skeleton_warrior', rows=96)
     _biped(v)
-    v.hide('axe')
+    v.hide('axe', 'sword')
     v.drop('all', 'Head2', 'RightLeg2', 'LeftLeg2')
-    v.clone_mirror('sword', 'sword_l', 'LeftArm')
+    v.sprite_weapon(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs', 'mebahel_items', 'ancient_nord_sword.png'), ('LeftArm', 'RightArm'), grip=(3, 22), tilt=35)     # Mebahel's Ancient Nord sword, one per hand
 
     v.cube('Head', [-0.5, 32.4, -4.4], [1, 2.5, 8.8], 'sw/dr_iron')        # crest
     v.cube('Head', [-4.6, 28.5, -4.6], [9.2, 1, 9.2], 'sw/dr_iron')        # brow band
@@ -270,7 +259,7 @@ def skull_herald():
     v.pair('Head', 'Head', [6.4, 31, -0.5], [1, 2, 1], 'bone/soft@Leg', rotation=[0, 0, 10])
     v.pair('Head', 'Head', [6.6, 32.75, -0.3], [0.6, 1.5, 0.6], 'bone/soft@Leg')
 
-    v.pair('LeftArm', 'RightArm', [3.6, 21.8, -2.4], [4, 2.5, 4.8], 'bone/soft@Leg')     # bone pauldrons, spiked
+    v.pair('LeftArm', 'RightArm', [3.6, 21.8, -2.4], [4, 2.5, 4.8], 'sw/dr_iron')     # iron pauldrons with bone spikes
     v.pair('LeftArm', 'RightArm', [3.8, 20.5, -2.2], [3.6, 1.3, 4.4], 'sw/dr_iron')
     v.pair('LeftArm', 'RightArm', [5, 24.3, -0.5], [1, 1.5, 1], 'bone/soft@Leg')
     v.pair('LeftArm', 'RightArm', [5.2, 25.8, -0.3], [0.6, 1, 0.6], 'bone/soft@Leg')
