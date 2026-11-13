@@ -8134,10 +8134,10 @@
 1	albino_barroth
 1	albino_great_girros
 1	albino_rathalos
-1	alert
+2	alert
 1	alerting
 1	alerts
-24	alexscaves
+26	alexscaves
 1	alexscaves:acid
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:fissile_core|minecraft:magma_cream
@@ -8550,6 +8550,20 @@
 1	ant_stratoshark
 2	antarchy
 3	antarchy-brain
+1	antarchy/king/bite
+2	antarchy/king/buffet
+1	antarchy/king/burn
+3	antarchy/king/cross_mark
+2	antarchy/king/cross_strike
+1	antarchy/king/crown_charge
+2	antarchy/king/dive_shock
+1	antarchy/king/dive_trail
+1	antarchy/king/rime
+1	antarchy/king/scale_blast
+1	antarchy/king/scale_fuse
+1	antarchy/king/sweep_dust
+2	antarchy/king/tail_crack
+1	antarchy/king/wall_embers
 9	antarchy_
 1	antarchy_black_spark
 1	antarchy_dread
@@ -9322,7 +9336,7 @@
 1	babble
 1	babbling
 2	baby
-16	back
+17	back
 1	back off
 1	back on
 1	back to normal
@@ -9338,6 +9352,7 @@
 7	back_right_leg
 3	back_right_leg2
 1	back_spines
+1	back_step
 2	back_step_1
 2	back_step_2
 2	backflip
@@ -9700,6 +9715,7 @@
 2	bite_1
 2	bite_2
 2	bite_3
+7	bite_combo
 1	bite_controller
 2	bite_grab2
 2	bite_grab_fail
@@ -9972,7 +9988,7 @@
 2	brah
 2	brain
 3	brain.properties
-20	brain_action
+31	brain_action
 1	braindead
 1	brainiac
 1	bramble
@@ -10100,7 +10116,7 @@
 3	burn
 2	burning
 17	burrow
-8	burst
+9	burst
 1	burst,flurry,roll,roar
 1	burst>settle
 1	burst>sink
@@ -10436,6 +10452,7 @@
 4	chaos_spawner
 35	charge
 1	charge surge multiplier is applied.
+1	charge>~spin
 1	chargeEffectsEnabled
 2	chargeHit
 3	chargeLeft
@@ -10646,6 +10663,7 @@
 1	cine_shots
 1	cine_station_
 2	cinematic
+1	circ
 1	circle
 7	circle_invisible
 1	ck
@@ -10855,6 +10873,8 @@
 1	cornea_stalk_prick
 4	cornelia
 1	cornflower
+2	coronation
+2	coronation_cast
 1	corpse
 2	corpse_warlock
 1	correct
@@ -11131,6 +11151,7 @@
 2	cube_r98
 2	cube_r99
 4	cubes
+1	cubic
 1	cuck
 2	cuddle
 1	cullBuriedSegments
@@ -11333,6 +11354,7 @@
 3	deathTrace
 1	death_animation
 3	death_burst
+1	death_crown
 1	death_explosion
 1	death_one
 3	death_quiet
@@ -11589,9 +11611,10 @@
 2	distance
 1	distortion_entity
 2	distortion_orb
-18	dive
+20	dive
 1	dive_bite
 4	dive_bomb
+2	dive_impact
 1	dive_rake
 1	dk
 3	dm
@@ -12012,7 +12035,10 @@
 1	ear2
 17	earth
 1	earth_slab
-2	easing
+1	easeInOut
+1	easeOut
+4	easing
+3	easingArgs
 4	east
 1	easter_bunny_spawn_egg_blacklist
 6	eat
@@ -12132,7 +12158,7 @@
 5	eight
 1	either
 1	elaborate
-1	elastic
+2	elastic
 1	elbowleft
 1	elbowright
 1	elder_guardian
@@ -12672,6 +12698,7 @@
 3	explosion.player
 1	explosion_emitter
 1	explosions
+1	expo
 3	exported
 1	extendBossTrackingRange
 1	extra
@@ -13062,6 +13089,9 @@
 5	flightTime
 1	flight_takeoff
 5	flinch
+2	flinch_front
+2	flinch_left
+2	flinch_right
 2	fling
 1	flint
 5	flip
@@ -13617,7 +13647,7 @@
 1	getUpdatePacket
 1	getUpdateTag
 2	getValue
-1	get_up
+3	get_up
 1	gets
 1	gettin
 1	getting
@@ -13654,6 +13684,7 @@
 3	gigant_lightning_meter
 2	gilded
 6	gilded_occultore
+2	gilded_scales
 1	gills
 3	gimme
 1	gimmie
@@ -14820,6 +14851,7 @@
 36	head_stagger
 2	head_stomp
 2	head_stomp2
+7	head_sweep
 3	head_swipe
 2	headbutt_left
 2	headbutt_right
@@ -14861,6 +14893,7 @@
 1	heatPerKill
 1	heatStandard
 1	heave
+1	heave>settle
 2	heavenbreaker_rush
 2	heavenfall_arsenal
 1	heaving_ground_effect
@@ -15191,7 +15224,7 @@
 2	houndwalk
 4	hour
 2	hours
-5	hover
+9	hover
 5	hover_cast
 3	hover_to_flying
 14	how
@@ -15475,7 +15508,7 @@
 1	idle_1_to_knockdown
 1	idle_P2
 1	idle_aggro
-2	idle_combat
+3	idle_combat
 3	idle_end_jump
 4	idle_end_tp_away
 3	idle_end_tp_away/leaf_32_effects_0
@@ -16169,11 +16202,15 @@
 1	king_beam_shoot
 1	king_bite
 1	king_cinder_lane
+1	king_crater
+1	king_cross_orb
+1	king_crown_halo
 1	king_death
 1	king_decree
 1	king_decree_cast
 1	king_fire
 1	king_fire_ball
+1	king_fire_wall
 1	king_fireball_shoot
 1	king_fly_loop
 1	king_frost_lane
@@ -16187,6 +16224,7 @@
 1	king_judgement
 1	king_lightning
 1	king_roar
+2	king_scale
 1	king_steam_geyser
 1	king_stomp
 1	king_success
@@ -16232,8 +16270,10 @@
 2	knockback
 1	knockbackResistance
 1	knockback_resistance
+3	knockdown
 1	knockdown_idle
 1	knockdown_to_idle_1
+1	knocked
 1	knocked_down
 1	knocked_down_idle
 3	knockout
@@ -16799,7 +16839,7 @@
 1	lily_pad
 1	lime
 1	line_width
-5	linear
+6	linear
 2	lines
 2	linger
 2	link_max
@@ -19376,6 +19416,7 @@
 1	previous
 164	previous_attack_animation
 1	prices and rerolls cost a third more
+1	primal_magma
 2	primary
 1	printProgress
 1	printRealtime
@@ -19448,8 +19489,10 @@
 2	pyramid
 2	pyre_snatch
 1	q
+1	quad
 1	quads
 8	quake
+1	quart
 8	queen
 1	queen_beam_end
 1	queen_beam_loop
@@ -19489,6 +19532,7 @@
 1	quill_call
 2	quill_volley
 1	quills
+1	quint
 1	quip
 1	quipping
 5	quips
@@ -19708,6 +19752,7 @@
 1	refuse_heal
 1	refuse_hurt
 1	refuse_sub
+5	regal_cross
 3	regard
 2	regardRequired
 1	regardrequired
@@ -20071,6 +20116,7 @@
 3	riposte
 1	riptide
 12	rise
+1	rise>~roll
 2	rise>~turn
 2	riseAt
 1	risp
@@ -20107,6 +20153,7 @@
 2	roar_slam
 1	roar_start
 1	roar_teleport
+3	roar_triune
 5	roar_volley
 39	roaring
 1	roaring.dark
@@ -20266,7 +20313,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-34	run
+35	run
 1	run along
 2	run charge attack
 1	run_end
@@ -20399,6 +20446,7 @@
 1	says 
 1	sbm2
 6	scale
+2	scales_shed
 4	scan
 1	scan me
 1	scan_boss
@@ -20738,6 +20786,7 @@
 1	simplyswords:pose_chakram_idle
 1	simplyswords:pose_greatsword
 1	simplyswords:watcher_claymore
+1	sine
 5	sing
 1	sing a song
 1	sing me a song
@@ -21319,6 +21368,7 @@
 4	south-east
 4	south-west
 1	southwest_to_south
+3	sovereign_dive
 1	space_fracture
 1	spacing
 1	spade
@@ -21491,6 +21541,7 @@
 1	staff
 1	stage
 18	stagger
+2	stagger_heavy
 1	staggered_volley
 1	stahp
 1	stairs
@@ -21713,6 +21764,7 @@
 2	structure
 1	structure did not generate a start -> FAIL
 3	stuck
+2	stuck>~fuse
 10	stuff
 1	stuff you brought
 1	stuffed
@@ -21732,6 +21784,7 @@
 3	sub
 2	subsonic
 1	subtitles by the amara.org community
+4	succession_wall
 1	suck
 1	sucks
 1	suffocating
@@ -21875,6 +21928,7 @@
 2	sweet
 1	sweetBerryBush
 2	sweet_berries
+1	swell
 7	swift
 1	swift_sneak
 1	swiftcall
@@ -22017,6 +22071,7 @@
 6	tail_cut
 6	tail_flail_l
 6	tail_flail_r
+8	tail_hammer
 1	tail_impale
 4	tail_left
 1	tail_mid
@@ -22052,7 +22107,7 @@
 1	take note of this
 1	take out
 1	taken_mult
-4	takeoff
+8	takeoff
 1	takes off
 1	takes to the sky
 1	taking the goal sends the hunter to the noise (mode 
@@ -22896,6 +22951,7 @@
 1	though
 1	thoughts on {k}
 4	threat
+1	threat_display
 5	three
 6	threw_lightning
 3	throne
@@ -23453,6 +23509,7 @@
 2	trigger
 3	triggered_enemy_spawn
 1	triple
+5	triune_sweep
 3	trophies
 1	trophies_all.png
 1	trophies_inventory.png
@@ -23501,8 +23558,10 @@
 1	turn on pickup
 1	turnL
 1	turnR
+1	turn_l
 12	turn_left
 2	turn_left_end
+1	turn_r
 11	turn_right
 2	turn_right_end
 3	turn_slam_left
@@ -23936,6 +23995,7 @@
 1	walk_aggro
 3	walk_bite
 1	walk_bite_end
+1	walk_heavy
 3	walk_new
 1	walk_normal
 3	walk_up
@@ -24346,6 +24406,7 @@
 3	wing
 1	wing2
 10	wing_action
+6	wing_buffet
 12	wing_flap
 1	wing_grab
 16	wing_gust
@@ -25160,8 +25221,9 @@
 1	~blow
 1	~charge
 1	~crackle
+1	~fly
 1	~idle
-2	~spin
+4	~spin
 1	~trail
 1	~whirl
 2	~wobble

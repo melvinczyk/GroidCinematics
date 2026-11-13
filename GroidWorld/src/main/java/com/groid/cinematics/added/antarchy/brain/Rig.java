@@ -34,7 +34,32 @@ public final class Rig {
     /** One playing clip: its name and time in seconds (looping clips wrap). */
     public record Layer(String clip, double seconds) {}
 
-    private record Key(double time, double[] value, boolean spline) {}
+    private record Key(double time, double[] value, boolean spline, String easing, double arg) {
+        Key(double time, double[] value, boolean spline) {
+            this(time, value, spline, null, Double.NaN);
+        }
+    }
+
+    /** GeckoLib's EasingType on u in [0, 1] (the destination key's easing shapes its segment; linear keys only). */
+    static double ease(String name, double arg, double u) {
+        if (name == null || name.equals("linear")) return u;
+        java.util.function.DoubleUnaryOperator f;
+        String n = name.toLowerCase(java.util.Locale.ROOT);
+        double a = Double.isNaN(arg) ? 1 : arg;
+        if (n.contains("sine")) f = x -> 1 - Math.cos(x * Math.PI / 2);
+        else if (n.contains("quad")) f = x -> x * x;
+        else if (n.contains("cubic")) f = x -> x * x * x;
+        else if (n.contains("quart")) f = x -> x * x * x * x;
+        else if (n.contains("quint")) f = x -> x * x * x * x * x;
+        else if (n.contains("expo")) f = x -> x == 0 ? 0 : Math.pow(2, 10 * x - 10);
+        else if (n.contains("circ")) f = x -> 1 - Math.sqrt(Math.max(0, 1 - x * x));
+        else if (n.contains("back")) { double k = a * 1.70158; f = x -> x * x * ((k + 1) * x - k); }
+        else if (n.contains("elastic")) f = x -> 1 - Math.pow(Math.cos(x * Math.PI / 2), 3) * Math.cos(x * a * Math.PI);
+        else f = x -> x;
+        if (name.startsWith("easeInOut")) return u < 0.5 ? f.applyAsDouble(2 * u) / 2 : 1 - f.applyAsDouble((1 - u) * 2) / 2;
+        if (name.startsWith("easeOut")) return 1 - f.applyAsDouble(1 - u);
+        return f.applyAsDouble(u);
+    }
 
     private record Channel(List<Key> keys) {
         double[] at(double t) {
@@ -50,7 +75,7 @@ public final class Rig {
                     double[] next = i + 1 < keys.size() ? keys.get(i + 1).value : k.value;
                     for (int c = 0; c < 3; c++) {
                         double p1 = prev.value[c], p2 = k.value[c];
-                        out[c] = k.spline ? spline(u, p1, p1, p2, next[c]) : p1 + (p2 - p1) * u;
+                        out[c] = k.spline ? spline(u, p1, p1, p2, next[c]) : p1 + (p2 - p1) * ease(k.easing, k.arg, u);
                     }
                     return out;
                 }
@@ -217,7 +242,8 @@ public final class Rig {
                     boolean spline = kv.has("lerp_mode") && "catmullrom".equals(kv.get("lerp_mode").getAsString());
                     if (kv.has("pre")) keys.add(new Key(t == 0 ? 0 : t - 0.001, vec(unwrap(kv.get("pre"))), false));
                     if (kv.has("post")) keys.add(new Key(t, vec(unwrap(kv.get("post"))), spline));
-                    else if (kv.has("vector")) keys.add(new Key(t, vec(kv.get("vector")), spline));
+                    else if (kv.has("vector")) keys.add(new Key(t, vec(kv.get("vector")), spline, kv.has("easing") ? kv.get("easing").getAsString() : null,
+                            kv.has("easingArgs") && kv.getAsJsonArray("easingArgs").size() > 0 ? kv.getAsJsonArray("easingArgs").get(0).getAsDouble() : Double.NaN));
                 }
             }
         }

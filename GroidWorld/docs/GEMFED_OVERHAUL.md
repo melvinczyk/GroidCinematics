@@ -125,9 +125,9 @@ Rendered: `run/review/king/*.gif`. Every clip starts and ends on the idle's firs
 | Part | State |
 |---|---|
 | Audit | done (above) |
-| Clips | 34 authored, rendered for review; not yet wired |
-| Brain (CORE/REACT/ATTACK/APPROACH, commit ticks, band approach) | approved; Java in progress |
-| New attacks | approved ("Build it"); Java in progress |
+| Clips | 34 authored and wired (`brain_action` triggers, gait from real speed: walk_heavy, run, back_step, turns, guard, hover; death_crown) |
+| Brain (CORE/REACT/ATTACK/APPROACH, commit ticks, band approach) | built: REACT (wing buffet under him, tail hammer at his back) before the pick; approach band at 18 blocks, no strafing, no timed takeoff (only a pillared target sends him up); he turns square on foot |
+| New attacks | built in `KingKit` (ten moves; openings: knockdown + get_up off his own rampart, stagger on a broken pin, flinches; the phase roar). `Rig` reads GeckoLib easings so hit ticks match the eased clips |
 | Props | 8 rebuilt from source effect art (`tools/fx_kit.py`), symmetric, rendered |
 | Effects | 15 files (`tools/gen_king_vfx.py`) |
-| In game | not run (owner: review from renders first) |
+| In game | not run yet (client runs are costly: owner's call when to watch, `-Pautoshot=antking`) |

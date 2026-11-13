@@ -2127,6 +2127,23 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
       }
    }
 
+   /** GROID: how long the body stays after death (its death clip's length). */
+   protected int deathDurationTicks() {
+      return 60;
+   }
+
+   /** GROID: draws a head's beam to {@code end} with {@code element} without a BeamController (a brain move sweeping it by hand); null hides it. */
+   protected final void showRoyalBeam(RoyalHead.Slot slot, RoyalBeamElement element, @Nullable Vec3 end) {
+      int index = slot.ordinal();
+      this.entityData.set(BEAM_ELEMENT[index], (end == null ? RoyalBeamElement.GENERIC : element).ordinal());
+      this.entityData.set(BEAM_ACTIVE[index], end != null);
+      if (end != null) {
+         this.entityData.set(BEAM_END_X[index], (float)end.x);
+         this.entityData.set(BEAM_END_Y[index], (float)end.y);
+         this.entityData.set(BEAM_END_Z[index], (float)end.z);
+      }
+   }
+
    protected void tickDeath() {
       ++this.deathTime;
       this.setNoGravity(false);
@@ -2144,7 +2161,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
          this.level().broadcastEntityEvent(this, (byte)60);
       }
 
-      if (this.deathTime >= 60) {
+      if (this.deathTime >= this.deathDurationTicks()) {   // GROID: was 60 for both
          this.remove(RemovalReason.KILLED);
       }
 
@@ -2281,7 +2298,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
       controllers.add(new AnimationController[]{(new AnimationController(this, "body_action", 0, this::bodyActionPredicate)).triggerableAnim("stomp", RawAnimation.begin().thenPlay("stomp")).triggerableAnim("minion_spawn", RawAnimation.begin().thenPlay("minion_spawn"))});
    }
 
-   private PlayState locomotionPredicate(AnimationState<RoyalBossEntity> state) {
+   protected PlayState locomotionPredicate(AnimationState<RoyalBossEntity> state) {   // GROID: protected (the King's gait)
       if (this.isDeadOrDying()) {
          return PlayState.STOP;
       } else {
@@ -2297,7 +2314,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
       }
    }
 
-   private PlayState bodyActionPredicate(AnimationState<RoyalBossEntity> state) {
+   protected PlayState bodyActionPredicate(AnimationState<RoyalBossEntity> state) {   // GROID: protected (the King's death)
       return this.isDeadOrDying() ? state.setAndContinue(DEATH_ANIM) : PlayState.STOP;
    }
 
