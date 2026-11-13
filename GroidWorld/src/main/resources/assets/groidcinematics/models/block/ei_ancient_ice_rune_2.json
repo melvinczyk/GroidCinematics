@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ei/runeicer2",
+    "up": "groidcinematics:block/ei/runeicer2",
+    "north": "groidcinematics:block/ei/runeicer2",
+    "east": "groidcinematics:block/ei/runeicer2",
+    "south": "groidcinematics:block/ei/runeicer2",
+    "west": "groidcinematics:block/ei/runeicer2",
+    "particle": "groidcinematics:block/ei/runeicer2"
+  },
+  "render_type": "solid"
+}

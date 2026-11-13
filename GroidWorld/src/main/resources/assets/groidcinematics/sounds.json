@@ -9384,5 +9384,269 @@
         "stream": false
       }
     ]
+  },
+  "ei_executionerhurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/executionerhurt",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fgcasting": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fgcastingsfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fgdiveonhitfloor": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fgdiveonhitfloorsfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fgfiretornado": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fgfiretornadosfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fggrowl": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fggrowlsfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fghurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fghurtsfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fgmagmaball": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fgmagmaballsfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fgmagmabeam": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fgmagmabeamsfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fgmeteorexplom": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fgmeteorexplomsfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fgmeteorflying": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fgmeteorflyingsfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fgshieldblock": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fgshieldblocksfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fgwhoosmovement": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fgwhoosmovementsfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_fgwingsflapingsfx": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/fgwingsflapingsfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isaction1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isaction1",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isaction2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isaction2",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isaction3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isaction3",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isbeam": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isbeam",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isblizzardulti": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isblizzardulti",
+        "stream": false
+      }
+    ]
+  },
+  "ei_iscast": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/iscast",
+        "stream": false
+      }
+    ]
+  },
+  "ei_iscastulti": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/iscastulti",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isdeath": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isdeath",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isfallstomp": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isfallstomp",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isfootstepssfx": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isfootstepssfx",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isidle": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isidle",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isimpact1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isimpact1",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isimpact2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isimpact2",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isimpact3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isimpact3",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isimpact4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isimpact4",
+        "stream": false
+      }
+    ]
+  },
+  "ei_ismissileexplosion": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/ismissileexplosion",
+        "stream": false
+      }
+    ]
+  },
+  "ei_ismissileshot": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/ismissileshot",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isshieldhit": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isshieldhit",
+        "stream": false
+      }
+    ]
+  },
+  "ei_isstomp": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/isstomp",
+        "stream": false
+      }
+    ]
+  },
+  "ei_iswoosh": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ei/iswoosh",
+        "stream": false
+      }
+    ]
   }
 }

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ei/istpblock",
+    "up": "groidcinematics:block/ei/istpblock",
+    "north": "groidcinematics:block/ei/istpblock",
+    "east": "groidcinematics:block/ei/istpblock",
+    "south": "groidcinematics:block/ei/istpblock",
+    "west": "groidcinematics:block/ei/istpblock",
+    "particle": "groidcinematics:block/ei/istpblock"
+  },
+  "render_type": "solid"
+}

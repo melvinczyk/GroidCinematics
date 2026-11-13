@@ -2337,5 +2337,16 @@
   "weapon.groidcinematics.soul_great_sword.1.1": "Thrown Daggers: three, four, then three more",
   "weapon.groidcinematics.soul_great_sword.form.0": "Lit with souls",
   "weapon.groidcinematics.soul_great_sword.form.1": "Omen",
-  "weapon.groidcinematics.soul_great_sword.switch": "Turn the blade: souls or omen"
+  "weapon.groidcinematics.soul_great_sword.switch": "Turn the blade: souls or omen",
+  "entity.groidcinematics.ei_magma_gargoyle_ball": "Magma Ball",
+  "entity.groidcinematics.ei_fire_gargoyle": "Fire Gargoyle",
+  "entity.groidcinematics.ei_af_gmeteor": "Meteor",
+  "entity.groidcinematics.ei_fga_magma_beam": "Magma Beam",
+  "entity.groidcinematics.ei_fire_tornado_fga": "Fire Tornado",
+  "entity.groidcinematics.ei_ice_sentinel": "Ice Sentinel",
+  "entity.groidcinematics.ei_is_spike_bomb_projectile": "Ice Spike Bomb",
+  "entity.groidcinematics.ei_is_missile_projectile": "Ice Arcane Missile",
+  "entity.groidcinematics.ei_is_ice_beam_atk": "Ice Beam",
+  "entity.groidcinematics.ei_ancient_flame_circle": "Ancient Flame Circle",
+  "entity.groidcinematics.ei_is_highspikeatk": "Ice Spike"
 }

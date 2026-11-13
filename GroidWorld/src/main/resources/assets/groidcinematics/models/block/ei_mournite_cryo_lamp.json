@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ei/lampice",
+    "up": "groidcinematics:block/ei/lampice",
+    "north": "groidcinematics:block/ei/lampice",
+    "east": "groidcinematics:block/ei/lampice",
+    "south": "groidcinematics:block/ei/lampice",
+    "west": "groidcinematics:block/ei/lampice",
+    "particle": "groidcinematics:block/ei/lampice"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "groidcinematics:block/ei/cryocrystalclustertexture",
+    "particle": "groidcinematics:block/ei/cryocrystalclustertexture"
+  },
+  "render_type": "cutout_mipped"
+}

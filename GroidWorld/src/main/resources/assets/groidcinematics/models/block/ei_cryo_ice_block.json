@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ei/cryoblockice",
+    "up": "groidcinematics:block/ei/cryoblockice",
+    "north": "groidcinematics:block/ei/cryoblockice",
+    "east": "groidcinematics:block/ei/cryoblockice",
+    "south": "groidcinematics:block/ei/cryoblockice",
+    "west": "groidcinematics:block/ei/cryoblockice",
+    "particle": "groidcinematics:block/ei/cryoblockice"
+  },
+  "render_type": "translucent"
+}

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Copies memory-boss mobs from two MCreator mods into com.groid.cinematics.added.<pkg>, the way tools/port_unnamed.py does for the Unnamed Monster:
 
+  ember       Ember and Icicle 0.2.4 (modid ember_and_icicle, All Rights Reserved): the Ice Sentinel and the Fire Gargoyle with their projectiles, the
+              Cryo and Eternal Flame effects, their particles. Its encounter scope (vault rewards, resets) and boss music are cut (HAND stubs).
   morebosses  Lu's More Bosses and Mobs 1.3.0 (modid morebosses, All Rights Reserved): the Copper Monstrosity, its Wind Burst and the Oil Engineer it calls.
   cftd        Call From The Depth 1.22.1 (modid callfromthedepth_, AFL-3.0): the Agony Soul, the Marble Guardian (Injured Marble Guard, with its shields),
               the Deep Darkest Spawn (both phases) and what they spawn.
@@ -47,12 +49,32 @@ MODS = {
         effects=['Abyss', 'Venom', 'Despair', 'Alientation'],
         particles=['soulframe', 'soul_flame_low', 'venomdrops', 'despairdrops', 'energysword', 'screaming', 'venomshield', 'despairshield'],
         blocks=['energyflame', 'witherflame', 'venomfire', 'despairfire']),
+    'ember': dict(
+        src='net/mcreator/emberandicicle', old='net.mcreator.emberandicicle', new='com.groid.cinematics.added.ember', mid='ember_and_icicle', pfx='ei', Pfx='Ei',
+        main='EmberAndIcicleMod', mobs=['IceSentinel', 'FireGargoyle', 'ISHighspikeatk', 'ISIceBeamATK', 'ISIceSpike', 'ISMissileProjectile', 'ISSpikeBombProjectile',
+                                        'MagmaGargoyleBall', 'FGAMagmaBeam', 'FireTornadoFGA', 'AncientFlameCircle', 'AFGmeteor'],
+        extra=['client/renderer/IceSentinelShieldLayer.java', 'client/screens/CryoEffectOverlayOverlay.java'] +
+              ['block/AncientMagmaBlockBlock.java', 'block/CryoPipelineBlock.java', 'block/AncientIceCoreBlockBlock.java', 'block/AncientIceRune1Block.java', 'block/AncientIceRune2Block.java', 'block/AncientIceRune3Block.java', 'block/AncientIceRune4Block.java', 'block/AncientIceRune5Block.java', 'block/CryoCrystalClusterBlockBlock.java', 'block/IronGridBlockBlock.java', 'block/MourniteBlockBlock.java', 'block/CryoiciclebaseBlock.java', 'block/CryoiciclefrustBlock.java', 'block/CryoiciclemidBlock.java', 'block/CryoicicletipBlock.java', 'block/CryoiciclemergetipBlock.java', 'block/CryoIceBlockBlock.java', 'block/MourniteTileBlock.java', 'block/MourniteCryoLampBlock.java'] +   # the two boss arenas' blocks (tools/port_ember_arenas.py)
+              ['client/particle/%sParticle.java' % n for n in ('AgroFireParticle', 'AncientFlameParticlesp', 'CryoParticle', 'Emberparticle', 'Explosiondiferentparticle',
+                                                               'ShieldimpactFG', 'ShieldFGA', 'WhooshFGParticle', 'AgroIceParticle', 'CryoEnergyParticle',
+                                                               'Iceexplomparticlebig', 'Iceexplomparticlesmall', 'SteamParticle')],
+        stop=['CryosCombatScope', 'BossMusicManager', 'CryosVaultSpatialData', 'CryosVaultSpatialService', 'CryoAerialWatcherPatrolHelper', 'SummonEmberStatueItem',
+              'ElementalReactionsHandler', 'FireGargoyleGuardianEntity', 'EmberAttributeRegistration', 'EmberAttributeLimits'],
+        regs=('EmberAndIcicleMod', 'EmberAndIcicleModEntities', 'EmberAndIcicleModItems', 'EmberAndIcicleModBlocks', 'EmberAndIcicleModMobEffects', 'EmberAndIcicleModSounds',
+              'EmberAndIcicleModVariables', 'EmberAndIcicleModParticleTypes', 'EmberAndIcicleModParticles', 'EmberAndIcicleModMenus', 'EmberAndIcicleModTabs',
+              'EmberAndIcicleModBlockEntities', 'EmberAndIcicleModAttributes', 'EmberAndIcicleModEnchantments', 'EmberAndIcicleModPotions', 'EmberAndIcicleModFluids',
+              'EmberAndIcicleModFluidTypes', 'EmberAndIcicleModEntityRenderers', 'EmberAndIcicleModPaintings', 'EmberAndIcicleModKeyMappings', 'EntityAnimationFactory'),
+        effects=['CryoEffect', 'EternalFlame', 'BlizzardBlindnessPotionEffect'],
+        gut=['queuePendingRewardsOnDefeat', 'deliverRewardsForThisBossNow'],   # the Fire Gargoyle's item rewards (its items are not ported; loot is Groid's)
+        particles=['agro_fire_particle', 'ancient_flame_particlesp', 'cryo_particle', 'emberparticle', 'explosiondiferentparticle', 'shieldimpact_fg', 'shield_fga',
+                   'whoosh_fg_particle', 'agro_ice_particle', 'cryo_energy_particle', 'iceexplomparticlebig', 'iceexplomparticlesmall', 'steam_particle'],
+        blocks=['ancient_magma_block', 'cryo_pipeline', 'ancient_ice_core_block', 'ancient_ice_rune_1', 'ancient_ice_rune_2', 'ancient_ice_rune_3', 'ancient_ice_rune_4', 'ancient_ice_rune_5', 'cryo_crystal_cluster_block', 'iron_grid_block', 'mournite_block', 'cryoiciclebase', 'cryoiciclefrust', 'cryoiciclemid', 'cryoicicletip', 'cryoiciclemergetip', 'cryo_ice_block', 'mournite_tile', 'mournite_cryo_lamp', 'istp_block']),
 }
 C = MODS[sys.argv[1]]
 DEST = os.path.join(HERE, '..', 'src', 'main', 'java', *C['new'].split('.'))
 RES = os.path.join(HERE, '..', 'src', 'main', 'resources')
-HAND = {'morebosses': ('WaveEffect.java', 'procedures/CabutoProcedure.java', 'procedures/CargaDeVentoProcedure.java', 'procedures/OilDropProjectileHitsLivingEntityProcedure.java'), 'cftd': ()}[sys.argv[1]]   # rewritten by hand (a decompiled loop that did not compile): never overwritten
-OURS = tuple(C['Pfx'] + n + '.java' for n in ('Boot', 'AnimationSync', 'Entities', 'MobEffects', 'Particles', 'Sounds', 'Blocks'))
+HAND = {'ember': ('utils/CryosCombatScope.java', 'utils/BossMusicManager.java', 'block/ISTPBlockBlock.java'), 'morebosses': ('WaveEffect.java', 'procedures/CabutoProcedure.java', 'procedures/CargaDeVentoProcedure.java', 'procedures/OilDropProjectileHitsLivingEntityProcedure.java'), 'cftd': ()}[sys.argv[1]]   # rewritten by hand (a decompiled loop that did not compile): never overwritten
+OURS = tuple(C['Pfx'] + n + '.java' for n in ('Boot', 'AnimationSync', 'Entities', 'MobEffects', 'Particles', 'Sounds', 'Blocks', 'Attributes'))
 
 
 def files(root):
@@ -66,7 +88,7 @@ def files(root):
     todo, seen = list(seeds), set()
     while todo:
         c = todo.pop()
-        if c in seen or c not in cls or c in C['regs']:
+        if c in seen or c not in cls or c in C['regs'] or c in C.get('stop', ()):
             continue
         seen.add(c)
         for n in set(re.findall(r'\b([A-Z]\w+)\b', open(os.path.join(root, cls[c]), encoding='utf8').read())):
@@ -83,7 +105,7 @@ def rewrite(s):
                r'%sModItems\.\w+\.get\(\)\)\);(?:\s*entityToSpawn\.\w+\([^)]*\);)*\s*_level\.\w+\(entityToSpawn\);\s*\}' % m[:-3],
                '// GROID: the original dropped one of its items here (items are not ported)', s)
     s = re.sub(r'import [\w.]+\.%sModItems;\n' % m[:-3], '', s)
-    for a, b in (('Entities', P + 'Entities'), ('MobEffects', P + 'MobEffects'), ('Blocks', P + 'Blocks'), ('ParticleTypes', P + 'Particles')):
+    for a, b in (('Entities', P + 'Entities'), ('MobEffects', P + 'MobEffects'), ('Blocks', P + 'Blocks'), ('ParticleTypes', P + 'Particles'), ('Attributes', P + 'Attributes'), ('Sounds', P + 'Sounds')):
         s = re.sub(r'\b%s%s\b' % (m, a if m.endswith('Mod') else 'Mod' + a), b, s) if False else re.sub(r'\b%sMod%s\b' % (m[:-3] if m.endswith('Mod') else m, a), b, s)
         s = s.replace(C['new'] + '.init.' + b, C['new'] + '.' + b)
     s = re.sub(r'\b%s\.queueServerWork\b' % m, P + 'Boot.queueServerWork', s)
@@ -95,10 +117,41 @@ def rewrite(s):
     s = re.sub(r'"%s:(geo|animations)/' % mid, r'"groidcinematics:\1/%s/' % p, s)
     s = re.sub(r'new ResourceLocation\("%s", "([\w./]+)"\)' % mid, r'new ResourceLocation("groidcinematics", "%s_\1")' % p, s)
     s = re.sub(r'"%s:([\w.]+)"' % mid, r'"groidcinematics:%s_\1"' % p, s)
+    s = re.sub(r'new ResourceLocation\("%s", (\w+)\)' % mid, r'new ResourceLocation("groidcinematics", "%s_" + \1)' % p, s)   # a name in a variable (playModSound)
     return s
 
 
+def pattern_temps(s):
+    """FernFlower spells `if (x() instanceof T t)` as `U name = x(); if (name instanceof ...)`, borrowing a name the method declares again later
+    ("variable agro is already defined"), or with an undeclared `varN`. The temp gets a name of its own up to the real declaration."""
+    lines = s.split('\n')
+    head = re.compile(r'\s+(public|private|protected)? ?(static )?(final )?\w[\w<>, .?\[\]]* \w+\(.*\) (throws [\w., ]+ )?\{$')
+    n = 0
+    for i, l in enumerate(lines):
+        m = re.match(r'(\s*)(Level|Entity|LivingEntity|Object|Player|LevelAccessor) (\w+) = ', l) or re.match(r'(\s*)()(var\d+) = ', l)
+        if not m:
+            continue
+        name = m.group(3)
+        j = i + 1
+        while j < len(lines) and not head.match(lines[j]) and not re.search(r'(^|[\s(])(?!(?:return|else|new|case|throw|instanceof|yield)\b)[A-Za-z_][\w<>.,?\[\]]* %s\s*(=(?!=)|;|:)' % name, lines[j]):
+            j += 1
+        undeclared = not m.group(2)
+        if j >= len(lines) or head.match(lines[j]):
+            if not undeclared or not re.search(r'\b%s instanceof ' % name, lines[i + 1] if i + 1 < len(lines) else ''):
+                continue
+            j = i + 2                                   # varN = x(); if (varN instanceof T t): those two lines only
+        n += 1
+        t = '_pm%d' % n
+        lines[i] = re.sub(r'\b%s\b' % name, t, lines[i], count=1)
+        if undeclared:
+            lines[i] = lines[i].replace(t + ' = ', 'Object ' + t + ' = ', 1)
+        for k in range(i + 1, j):
+            lines[k] = re.sub(r'(?<![.\w])%s\b' % name, t, lines[k])
+    return '\n'.join(lines)
+
+
 def post(s):
+    s = pattern_temps(s)
     s = s.replace('((<undefinedtype>)(new Object() {', '((new Object() {')
     s = re.sub(r'public static final EntityDataAccessor (\w+) = SynchedEntityData\.defineId\((\w+)\.class, EntityDataSerializers\.(\w+)\)',
                lambda m: 'public static final EntityDataAccessor<%s> %s = SynchedEntityData.defineId(%s.class, EntityDataSerializers.%s)' % (TYPES[m.group(3)], m.group(1), m.group(2), m.group(3)), s)
@@ -112,7 +165,15 @@ def post(s):
         s = re.sub(r'(?<![\w.])Operation\.', 'MoveControl.Operation.', s)
         if 'import net.minecraft.world.entity.ai.control.MoveControl;' not in s:
             s = s.replace('\nimport ', '\nimport net.minecraft.world.entity.ai.control.MoveControl;\nimport ', 1)
-    s = s.replace('.m_129892_()', '.getCommands()')
+    s = s.replace('.m_129892_()', '.getCommands()').replace('.m_129785_()', '.getAllLevels()')
+    s = s.replace('.orElse((Object)null)', '.orElse(null)')
+    s = re.sub(r'new NearestAttackableTargetGoal\(this, (\w+)\.class, (\d+), (true|false), (true|false), this::', r'new NearestAttackableTargetGoal<>(this, \1.class, \2, \3, \4, this::', s)
+    s = re.sub(r'for\(([\w.]+) (\w+) : new ArrayList\(', r'for(\1 \2 : new ArrayList<\1>(', s)
+    for g in C.get('gut', ()):   # a void method the port does not want: returns at once
+        s = re.sub(r'(\n([ \t]+)(?:private |public |protected )?(?:static )?void %s\([^)]*\) \{)' % g, r'\1\n\2   if (true) return;   // GROID: cut (see tools/port_memory_mobs.py)', s)
+    for gone in [g for g in C.get('stop', ()) if not any(h.endswith('/%s.java' % g) for h in HAND)]:   # a cut class named in an instanceof chain (EmberCCManager's list of its own casts)
+        s = re.sub(r'import [\w.]+\.%s;\n' % gone, '', s)
+        s = re.sub(r' && !\(\w+ instanceof %s\)' % gone, '', s)
     s = re.sub(r'(?<![\w)])_level\.sendParticles\(', '((net.minecraft.server.level.ServerLevel)_level).sendParticles(', s)   # CFR reuses one Level variable
     s = re.sub(r'for\(Entity (\w+) : new ArrayList\((\w+)\.(players|m_6907_)\(\)\)\)', r'for(Entity \1 : new ArrayList<Entity>(\2.players()))', s)   # the decompiler's raw list
     s = re.sub(r'\n(\s+)_center = new Vec3', r'\n\1Vec3 _center = new Vec3', s)
@@ -137,6 +198,7 @@ def assets(res):
             copy(os.path.join(a, kind, n + ext), os.path.join(ours, kind, p, n + ext))
     tex = set(re.findall(r'setTexture\("([a-z0-9_]+)"\)', java)) | set(re.findall(r'define\(TEXTURE, "([a-z0-9_]+)"\)', java))
     tex |= set(re.findall(r'(?:Texture|texture)\w*\("([a-z0-9_]+)"\)', java))
+    tex |= set(re.findall(r'textures/%s/entities/([a-z0-9_]+)\.png' % p, java))   # glow layers, shields: named by path
     for n in sorted(tex):
         for ext in ('.png', '.png.mcmeta'):
             src = os.path.join(a, 'textures', 'entities', n + ext)
@@ -155,21 +217,32 @@ def assets(res):
                     copy(os.path.join(a, 'textures', 'particle', n + ext), os.path.join(ours, 'textures', 'particle', p, n + ext))
         os.makedirs(os.path.join(ours, 'particles'), exist_ok=True)
         dump(d, os.path.join(ours, 'particles', '%s_%s.json' % (p, pn)))
-    for bn in C['blocks']:   # blockstates and models cf_<name>, textures under textures/block/<pfx>/
-        bs = json.load(open(os.path.join(a, 'blockstates', bn + '.json'), encoding='utf8'))
-        bs = json.loads(json.dumps(bs).replace('%s:block/%s' % (mid, bn), 'groidcinematics:block/%s_%s' % (p, bn)))
-        dump(bs, os.path.join(ours, 'blockstates', '%s_%s.json' % (p, bn)))
-        md = json.load(open(os.path.join(a, 'models', 'block', bn + '.json'), encoding='utf8'))
-        for k, v in list(md.get('textures', {}).items()):
-            if v.startswith(mid + ':'):
-                n = v.split('/', 1)[1]
-                md['textures'][k] = 'groidcinematics:block/%s/%s' % (p, n)
-                for ext in ('.png', '.png.mcmeta'):
-                    if os.path.exists(os.path.join(a, 'textures', 'block', n + ext)):
-                        copy(os.path.join(a, 'textures', 'block', n + ext), os.path.join(ours, 'textures', 'block', p, n + ext))
-        dump(md, os.path.join(ours, 'models', 'block', '%s_%s.json' % (p, bn)))
-    ids = sorted(set(re.findall(r'"groidcinematics:%s_([a-z0-9_.]+)"' % p, java)))
+    for bn in C['blocks']:   # blockstates and every model they name, as <pfx>_<name>; textures under textures/block/<pfx>/
+        raw = open(os.path.join(a, 'blockstates', bn + '.json'), encoding='utf8').read()
+        models = sorted(set(re.findall(r'"%s:block/([a-z0-9_]+)"' % mid, raw)))
+        raw = re.sub(r'"%s:block/([a-z0-9_]+)"' % mid, r'"groidcinematics:block/%s_\1"' % p, raw)
+        dump(json.loads(raw), os.path.join(ours, 'blockstates', '%s_%s.json' % (p, bn)))
+        for mn in models:
+            md = json.load(open(os.path.join(a, 'models', 'block', mn + '.json'), encoding='utf8'))
+            if md.get('parent', '').startswith(mid + ':block/'):
+                md['parent'] = 'groidcinematics:block/%s_%s' % (p, md['parent'].split('/', 1)[1])
+            for k, v in list(md.get('textures', {}).items()):
+                if v.startswith(mid + ':'):
+                    n = v.split('/', 1)[1]
+                    md['textures'][k] = 'groidcinematics:block/%s/%s' % (p, n)
+                    for ext in ('.png', '.png.mcmeta'):
+                        if os.path.exists(os.path.join(a, 'textures', 'block', n + ext)):
+                            copy(os.path.join(a, 'textures', 'block', n + ext), os.path.join(ours, 'textures', 'block', p, n + ext))
+            dump(md, os.path.join(ours, 'models', 'block', '%s_%s.json' % (p, mn)))
     theirs = json.load(open(os.path.join(a, 'sounds.json'), encoding='utf8'))
+    ids = set(re.findall(r'"groidcinematics:%s_([a-z0-9_.]+)"' % p, java)) | set(re.findall(r'ResourceLocation\("groidcinematics", "%s_([a-z0-9_.]+)"\)' % p, java))
+    ids |= {n for n in re.findall(r'"([a-z0-9_.]+)"', java) if n in theirs and 'music' not in n}   # names passed to a helper (playModSound("isaction1", ...))
+    for kind in ('animations',):                                                                 # GeckoLib sound keyframes
+        for n in set(re.findall(r'"%s/%s/([a-z0-9_]+)\.animation\.json' % (kind, p), java)):
+            f = os.path.join(a, kind, n + '.animation.json')
+            if os.path.exists(f):
+                ids |= {e.split(':')[-1] for e in re.findall(r'"effect"\s*:\s*"([^"]+)"', open(f, encoding='utf8').read()) if e.split(':')[-1] in theirs}
+    ids = sorted(ids)
     path = os.path.join(ours, 'sounds.json')
     snd = json.load(open(path, encoding='utf8'))
     for k in [k for k in snd if k.startswith(p + '_')]:
