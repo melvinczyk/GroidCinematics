@@ -80,6 +80,9 @@ the website (add it to a tier tag for it to be tracked), and the base's own scen
 
 ### Adding a variant
 
+**First:** a variant's art follows `docs/MOB_ART.md` (kit-bashed and painted from the host, never a hue shift), and a miniboss must pass the
+miniboss bar there. The hue-shift pipeline below (`make_delve_skins.py`) made the nineteen placeholder types and is not for new work.
+
 1. **A type of its own** (skip for a pack mob as it is): one line in the base mod's `compat/<mod>/delve/DelveVariants`
    (`VariantTypes.add("<id>", "<base id>", Base::new, Base::attributes)`), one renderer in its `DelveVariantsClient` (the base's renderer returning
    `VariantTypes.skin("<id>")`), and a texture: a line in `tools/make_delve_skins.py` (base texture, light and dark hue and saturation), run it, look at
@@ -221,3 +224,14 @@ Observer and Dicer (Magnetic), Corpor and Banshee (Sanctum), Brass Roller (Dweme
 
 **Placement fixes**: a set's fallback boss (one with no variant) and a trial boss as optional boss were set down at the room's centre with no check;
 both now stand on the arena spot, fitted clear of walls (`Spawner.fit`).
+
+## Minibosses meet a bar (2026-11-13)
+
+Rosters cut to the minibosses that pass the bar in `docs/MOB_ART.md` ("What a miniboss is"); the review and every verdict:
+`docs/proposals/DELVE_MOB_ECOSYSTEM.md`. Pack mobs that are a set's own families (Royal Draugr, Icy Stalker, Winter Wolf, Guster, Manticore,
+Relic Ripper, Boiler, Factory, Ballista Golem, Spawner Carrier, Carniflore, Boundroid, Viruleon, Custodian, Brave, Watcher, Immortal
+Executioner and Shaman, Centipede, Wither Knight, Corpor, Infernal Draugr, Scourge, Automaton, Spider Guardian) and the Frozen Aptrgangr are
+elites or families only; the Hazmat Brute and Stone-Skinned Giant are out; Gilded Gladiator and Verdigris Prowler (a second Kobolediator and
+a second Prowler in their own sets) are off the rosters. A miniboss's entity is no longer one of its set's elites (nor a family, where the set
+has another of its role). Minibosses now: Frozen 2, Tomb 5, Copper 2, Stone 4, Magnetic 4, Toxic 4, Keep 4, Asterion 4, Draugr 6, Dwemer 5,
+Sanctum 6; hue-shift types among them are placeholders until a set has four real ones.
