@@ -117,17 +117,43 @@ def twoway(start):
                 if n in R and n not in back and can(n, c): back.add(n); q.append(n)
     return back
 
-ROSTER = [  # tier, boss entity id, label
-    ("I", "groidcinematics:mb_copper_monstrosity", "Copper Monstrosity"), ("I", "groidcinematics:cf_injured_ancient_guard", "Marble Guardian"),
-    ("I", "groidcinematics:cf_agonysoul", "Agony Soul"),
-    ("II", "groidcinematics:cf_deepdarkestspawn", "Deepest Spawn"), ("II", "groidcinematics:mech_monstrosity", "Mech Monstrosity"),
-    ("II", "groidcinematics:slopstrocity", "Slopstrocity"),
-    ("III", "groidcinematics:asterion_minotaur", "Minotaur of Asterion"), ("III", "groidcinematics:lothric", "Lothric"),
-    ("III", "groidcinematics:melkor", "Melkor"), ("III", "groidcinematics:abyss_watcher", "Abyss Watcher"),
-    ("IV", "groidcinematics:soul_of_cinder", "Soul of Cinder"), ("IV", "groidcinematics:nightlord", "Nightlord"),
-    ("W", "groidcinematics:devourer_head", "Devourer of Gods"),
-    ("S", "", "Thunder King"), ("S", "", "Herobrine"), ("S", "", "Notch"), ("S", "", "Null"), ("S", "", "Entity 303"), ("S", "", "Ice Sentinel"),
+ROSTER = [  # tier, boss entity id, label, shrine theme
+    ("I", "groidcinematics:mb_copper_monstrosity", "Copper Monstrosity", "copper"), ("I", "groidcinematics:cf_injured_ancient_guard", "Marble Guardian", "marble"),
+    ("I", "groidcinematics:cf_agonysoul", "Agony Soul", "soul"),
+    ("II", "groidcinematics:cf_deepdarkestspawn", "Deepest Spawn", "sculk"), ("II", "groidcinematics:mech_monstrosity", "Mech Monstrosity", "iron"),
+    ("II", "groidcinematics:slopstrocity", "Slopstrocity", "moss"), ("II", "groidcinematics:last_of_deepslate", "Last of Deepslate", "deepslate"),
+    ("II", "groidcinematics:mb_draugr_overlord", "Draugr Overlord", "frost"),
+    ("III", "groidcinematics:asterion_minotaur", "Minotaur of Asterion", "labyrinth"), ("III", "groidcinematics:lothric", "Lothric", "gilded"),
+    ("III", "groidcinematics:melkor", "Melkor", "ember"), ("III", "groidcinematics:abyss_watcher", "Abyss Watcher", "abyss"),
+    ("III", "groidcinematics:dodo_dead_horn", "Dead Horn", "bone"),
+    ("IV", "groidcinematics:soul_of_cinder", "Soul of Cinder", "cinder"), ("IV", "groidcinematics:nightlord", "Nightlord", "night"),
+    ("IV", "groidcinematics:abyssal_corrupter", "Tide Sourcer", "tide"), ("IV", "groidcinematics:time_eraser", "Time Eraser", "time"),
+    ("W", "groidcinematics:devourer_head", "Devourer of Gods", "void"),
+    ("S", "", "Thunder King", "sealed"), ("S", "", "Herobrine", "sealed"), ("S", "", "Notch", "sealed"), ("S", "", "Null", "sealed"),
+    ("S", "", "Entity 303", "sealed"), ("S", "", "Ice Sentinel", "sealed"),
 ]
+# floor ring, floor corners, core under the stone, the stone (right-clicked), corner posts, corner lights on the posts
+THEMES = {
+    "copper": ("waxed_weathered_cut_copper", "waxed_oxidized_copper", "waxed_copper_block", "waxed_exposed_copper", "lightning_rod[facing=up,powered=false,waterlogged=false]", None),
+    "marble": ("polished_diorite", "chiseled_quartz_block", "quartz_bricks", "chiseled_quartz_block", "quartz_pillar[axis=y]", "white_candle[candles=3,lit=true,waterlogged=false]"),
+    "soul": ("soul_soil", "polished_blackstone_bricks", "crying_obsidian", "crying_obsidian", "polished_blackstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "soul_lantern[hanging=false,waterlogged=false]"),
+    "sculk": ("sculk", "deepslate_tiles", "sculk", "sculk_catalyst[bloom=false]", "deepslate_tile_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "soul_lantern[hanging=false,waterlogged=false]"),
+    "iron": ("iron_block", "polished_deepslate", "iron_block", "smithing_table", "chain[axis=y,waterlogged=false]", "lantern[hanging=false,waterlogged=false]"),
+    "moss": ("moss_block", "mossy_stone_bricks", "mossy_cobblestone", "mossy_stone_bricks", "mossy_stone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "green_candle[candles=4,lit=true,waterlogged=false]"),
+    "deepslate": ("deepslate_tiles", "chiseled_deepslate", "reinforced_deepslate", "reinforced_deepslate", "deepslate_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "soul_lantern[hanging=false,waterlogged=false]"),
+    "frost": ("packed_ice", "blue_ice", "packed_ice", "bone_block[axis=y]", "deepslate_tile_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "lantern[hanging=false,waterlogged=false]"),
+    "labyrinth": ("polished_granite", "chiseled_stone_bricks", "mud_bricks", "chiseled_stone_bricks", "mud_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "lantern[hanging=false,waterlogged=false]"),
+    "gilded": ("smooth_quartz", "gold_block", "gold_block", "chiseled_quartz_block", "quartz_pillar[axis=y]", "yellow_candle[candles=4,lit=true,waterlogged=false]"),
+    "ember": ("red_nether_bricks", "magma_block", "magma_block", "chiseled_nether_bricks", "red_nether_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "lantern[hanging=false,waterlogged=false]"),
+    "abyss": ("polished_deepslate", "sculk", "obsidian", "chiseled_polished_blackstone", "cobbled_deepslate_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "soul_lantern[hanging=false,waterlogged=false]"),
+    "bone": ("bone_block[axis=y]", "polished_basalt[axis=y]", "bone_block[axis=y]", "bone_block[axis=y]", "pointed_dripstone[thickness=tip,vertical_direction=up,waterlogged=false]", None),
+    "cinder": ("polished_blackstone_bricks", "gilded_blackstone", "magma_block", "gilded_blackstone", "polished_blackstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "soul_lantern[hanging=false,waterlogged=false]"),
+    "night": ("purpur_block", "amethyst_block", "crying_obsidian", "amethyst_block", "purpur_pillar[axis=y]", "end_rod[facing=up]"),
+    "tide": ("prismarine_bricks", "dark_prismarine", "sea_lantern", "dark_prismarine", "prismarine_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "sea_pickle[pickles=3,waterlogged=false]"),
+    "time": ("obsidian", "crying_obsidian", "crying_obsidian", "chiseled_polished_blackstone", "polished_blackstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]", "amethyst_cluster[facing=up,waterlogged=false]"),
+    "void": ("end_stone_bricks", "purpur_block", "crying_obsidian", "crying_obsidian", "purpur_pillar[axis=y]", "end_rod[facing=up]"),
+    "sealed": ("cracked_deepslate_bricks", "cracked_polished_blackstone_bricks", "cracked_deepslate_tiles", "chiseled_deepslate", "iron_bars[east=false,north=false,south=false,waterlogged=false,west=false]", "cobweb"),
+}
 TIER_ZONE = {"I": "hall", "II": "gate", "III": "oldtower", "IV": "thrones", "W": "fartower", "S": "path"}
 FLAME = (64, 29, 71)
 
@@ -150,14 +176,17 @@ def pick(cands, n, mind, dy=0):
         if len(got) == n: break
     return got
 
-def shrine(p, sealed=False):
+def shrine(p, theme):
+    ring, corner, core, stone, post, light = THEMES[theme]
     x, y, z = p
     for a in (-1, 0, 1):
         for b in (-1, 0, 1):
-            corner = a != 0 and b != 0
-            put((x + a, y - 1, z + b), ("chiseled_polished_blackstone" if corner else "polished_blackstone_bricks") if not sealed else ("cracked_polished_blackstone_bricks" if corner else "polished_blackstone_bricks"))
-            if corner: put((x + a, y, z + b), "iron_bars" if sealed else "soul_lantern[hanging=false,waterlogged=false]")
-    put((x, y, z), "chiseled_deepslate" if sealed else "lodestone")
+            c = a != 0 and b != 0
+            put((x + a, y - 1, z + b), core if (a, b) == (0, 0) else corner if c else ring)
+            if c:
+                put((x + a, y, z + b), post)
+                if light: put((x + a, y + 1, z + b), light)
+    put((x, y, z), stone)
 
 def flame():
     x, y, z = FLAME
@@ -177,7 +206,7 @@ if __name__ == "__main__":
         "I": lambda p: 29 <= p[1] <= 30 and 7 <= ((p[0]-FLAME[0])**2 + (p[2]-FLAME[2])**2) ** 0.5 <= 15 and 56 <= p[2] <= 86,
         "II": lambda p: 14 <= p[1] <= 28 and p[2] >= 92,
         "III": lambda p: p[1] >= 30,
-        "IV": lambda p: 58 <= p[0] <= 70 and 40 <= p[2] <= 48 and 29 <= p[1] <= 30,
+        "IV": lambda p: 57 <= p[0] <= 71 and 38 <= p[2] <= 52 and 29 <= p[1] <= 30,
         "W": lambda p: True,
         "S": lambda p: p[2] >= 100 and p[1] <= 28,
     }
@@ -193,15 +222,16 @@ if __name__ == "__main__":
             for y in levels:                      # the lowest landing, then each next one at least 8 higher
                 if not chosen or y - chosen[-1] >= 8: chosen.append(y)
             if len(chosen) > 4: chosen = [chosen[0], chosen[len(chosen) // 3], chosen[2 * len(chosen) // 3], chosen[-1]]
-            for y in chosen:
-                band = [p for o, p in c if p[1] == y and ok(p)]
+            for y in chosen + chosen:                  # a second shrine on the roomiest landings when there are more bosses than landings
+                if len(got) == len(who): break
+                band = [p for o, p in c if p[1] == y and ok(p) and all(abs(p[0]-q[0]) + abs(p[2]-q[2]) >= 6 for q in got)]
                 if band: got.append(band[0]); used.append(band[0])
         elif tier in ("I", "IV"):
             import math
             sectors = {"I": [(-180, -110), (110, 180), (-20, 60)], "IV": None}[tier]
             if tier == "IV":
-                for side in (lambda p: p[0] <= 63, lambda p: p[0] >= 65):
-                    band = [p for o, p in c if side(p) and ok(p)]
+                for side in (lambda p: p[0] <= 63, lambda p: p[0] >= 65, lambda p: p[0] <= 63, lambda p: p[0] >= 65):   # down both sides of the aisle
+                    band = [p for o, p in c if side(p) and ok(p) and all(abs(p[0]-q[0]) + abs(p[2]-q[2]) >= 4 for q in got)]
                     if band: got.append(band[0]); used.append(band[0])
             else:
                 for lo, hi in sectors:            # west, east-south, south-east: around the flame, never in the thrones' way
@@ -216,8 +246,9 @@ if __name__ == "__main__":
                     got.append(p); used.append(p)
                 if len(got) == len(who): break
         print(tier, zone, len(c), "pads ->", got)
-        for (t, boss, label), p in zip(who, got):
-            shrine(p, sealed=(t == "S"))
+        if len(got) < len(who): print("   !! only", len(got), "pads for", len(who), "bosses")
+        for (t, boss, label, theme), p in zip(who, got):
+            shrine(p, theme)
             placed.append({"tier": t, "boss": boss, "name": label, "pos": list(p)})
     json.dump({"flame": list(FLAME), "shrines": placed}, open(WS + "memory_hall.json", "w"), indent=1)
     save(WS + "memory_hall.nbt")

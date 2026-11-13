@@ -779,6 +779,8 @@ final class MemoryShots {
         });
     }
 
+    private static net.minecraft.core.BlockPos slopArena;
+
     private static com.groid.cinematics.memory.Hall.Shrine shrine(String name) {
         for (var s : com.groid.cinematics.memory.Hall.shrines()) if (s.name().equals(name)) return s;
         throw new IllegalStateException(name);
@@ -877,6 +879,79 @@ final class MemoryShots {
         AutoShot.wait(40);
         AutoShot.step((mc, p) -> {
             server(p, () -> p.hurt(p.damageSources().genericKill(), 10000));
+            return true;
+        });
+        AutoShot.wait(20);
+        for (String who : new String[]{"Copper Monstrosity", "Soul of Cinder", "Tide Sourcer", "Slopstrocity", "Lothric"}) {   // the floating heads, close
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {                                                   // an open side of the shrine, looking up at its head
+                    var s = shrine(who);
+                    var lvl = p.serverLevel();
+                    for (int[] d : new int[][]{{0, 3}, {3, 0}, {0, -3}, {-3, 0}, {0, 4}, {4, 0}, {0, -4}, {-4, 0}}) {
+                        var q = s.at().offset(d[0], 0, d[1]);
+                        if (lvl.getBlockState(q).isAir() && lvl.getBlockState(q.above()).isAir() && lvl.getBlockState(q.below()).isSolid()) {
+                            double dx = s.at().getX() - q.getX(), dz = s.at().getZ() - q.getZ();
+                            float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+                            float pitch = (float) -Math.toDegrees(Math.atan2(2.2 + 0.6 - 1.6, Math.sqrt(dx * dx + dz * dz)));
+                            p.connection.teleport(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, yaw, pitch);
+                            break;
+                        }
+                    }
+                });
+                return true;
+            });
+            AutoShot.wait(30);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "hall_head_" + who.toLowerCase().replace(' ', '_') + ".png");
+                return true;
+            });
+        }
+        AutoShot.step((mc, p) -> {                                                  // the Slopstrocity in his own arena (Tier II: Tier I beaten first)
+            server(p, () -> {
+                for (String w : new String[]{"Marble Guardian", "Agony Soul"}) com.groid.cinematics.memory.Hall.devWin(p, shrine(w).boss());
+                p.getInventory().add(com.groid.cinematics.memory.Orbs.stack(OrbTier.ARTIFACT, false));
+                p.connection.teleport(com.groid.cinematics.memory.Hall.flame().getX() + 0.5, com.groid.cinematics.memory.Hall.flame().getY(), com.groid.cinematics.memory.Hall.flame().getZ() + 3.5, 180f, 0f);
+                var s = shrine("Slopstrocity");
+                com.groid.cinematics.memory.Hall.use(p, s.at());
+                com.groid.cinematics.memory.Hall.use(p, s.at());
+                check("slop: the fight began", com.groid.cinematics.memory.Hall.fighting(p));
+                var a = com.groid.cinematics.memory.Hall.devArena(p);
+                var b = hallBoss(p);
+                check("slop: the boss is his own arena's (inside it)", a != null && b != null && b.getBoundingBox().intersects(new net.minecraft.world.phys.AABB(a, a.offset(84, 36, 83))));
+                check("slop: the player stands in the arena", a != null && p.getBoundingBox().intersects(new net.minecraft.world.phys.AABB(a, a.offset(84, 36, 83))));
+                check("slop: the arena is built (" + (a == null ? "-" : p.serverLevel().getBlockState(a.offset(42, 1, 42)).getBlock()) + ")", a != null && !p.serverLevel().getBlockState(a.offset(42, 1, 42)).isAir());
+            });
+            return true;
+        });
+        AutoShot.wait(80);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "hall_slop_arena.png");
+            server(p, () -> {
+                var b = hallBoss(p);
+                if (b != null) p.connection.teleport(p.getX(), p.getY(), p.getZ(), (float) Math.toDegrees(Math.atan2(-(b.getX() - p.getX()), b.getZ() - p.getZ())), 5f);
+            });
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "hall_slop_boss.png");
+            server(p, () -> {
+                var a = com.groid.cinematics.memory.Hall.devArena(p);
+                slopArena = a;
+                var b = hallBoss(p);
+                if (b != null) {
+                    com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> b.setHealth(0));
+                    b.die(p.damageSources().genericKill());
+                }
+            });
+            return true;
+        });
+        AutoShot.wait(80);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                check("slop: won, back at the Flame", !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.wins(p, shrine("Slopstrocity").boss()) == 1);
+                check("slop: his arena is cleared", slopArena != null && p.serverLevel().getBlockState(slopArena.offset(42, 1, 42)).isAir());
+            });
             return true;
         });
         AutoShot.wait(20);

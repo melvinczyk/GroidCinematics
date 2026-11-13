@@ -1,5 +1,5 @@
 {
- "_comment": "The Memory Hall (docs/delve/MEMORY_HALL.md): positions are relative to the structure memory/hall. Made by tools/hub (memory_hall). summon: the command run at the boss's spot (empty: the entity alone).",
+ "_comment": "The Memory Hall (docs/delve/MEMORY_HALL.md): positions relative to the structure memory/hall (tools/memory_hall/hubedit.py). summon: the command(s, ';'-joined) run at the boss's spot (empty: the entity alone). arena: the boss's own arena, its pieces at their jigsaw offsets (boss_inside: the structure brings the boss).",
  "flame": [
   64,
   29,
@@ -70,7 +70,72 @@
     28,
     99
    ],
-   "summon": "groid slopstrocity summon"
+   "summon": "groid slopstrocity summon",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:slopstrocity/slopping_arena/slopping_arena_2",
+      0,
+      0,
+      0
+     ],
+     [
+      "groidcinematics:slopstrocity/slopping_arena/slopping_arena_1",
+      48,
+      0,
+      0
+     ],
+     [
+      "groidcinematics:slopstrocity/slopping_arena/slopping_arena_4",
+      0,
+      0,
+      48
+     ],
+     [
+      "groidcinematics:slopstrocity/slopping_arena/slopping_arena_3",
+      48,
+      0,
+      48
+     ]
+    ],
+    "processors": "groidcinematics:slopstrocity/slopping_arena",
+    "size": [
+     84,
+     36,
+     83
+    ],
+    "player": [
+     42,
+     72
+    ],
+    "boss": [
+     42,
+     42
+    ],
+    "boss_inside": true
+   }
+  },
+  {
+   "tier": "II",
+   "boss": "groidcinematics:last_of_deepslate",
+   "name": "Last of Deepslate",
+   "pos": [
+    67,
+    28,
+    95
+   ],
+   "summon": "groid archaion summon lod; groid archaion wake"
+  },
+  {
+   "tier": "II",
+   "boss": "groidcinematics:mb_draugr_overlord",
+   "name": "Draugr Overlord",
+   "pos": [
+    64,
+    19,
+    110
+   ],
+   "summon": ""
   },
   {
    "tier": "III",
@@ -117,13 +182,24 @@
    "summon": "groid soulslike abyss_watcher spawn"
   },
   {
+   "tier": "III",
+   "boss": "groidcinematics:dodo_dead_horn",
+   "name": "Dead Horn",
+   "pos": [
+    27,
+    36,
+    32
+   ],
+   "summon": ""
+  },
+  {
    "tier": "IV",
    "boss": "groidcinematics:soul_of_cinder",
    "name": "Soul of Cinder",
    "pos": [
     63,
     29,
-    48
+    52
    ],
    "summon": "groid soulslike soul_of_cinder spawn"
   },
@@ -134,9 +210,31 @@
    "pos": [
     67,
     29,
-    46
+    50
    ],
    "summon": "groid soulslike nightlord spawn"
+  },
+  {
+   "tier": "IV",
+   "boss": "groidcinematics:abyssal_corrupter",
+   "name": "Tide Sourcer",
+   "pos": [
+    63,
+    29,
+    46
+   ],
+   "summon": ""
+  },
+  {
+   "tier": "IV",
+   "boss": "groidcinematics:time_eraser",
+   "name": "Time Eraser",
+   "pos": [
+    67,
+    29,
+    44
+   ],
+   "summon": "groid soulslike time_eraser spawn"
   },
   {
    "tier": "W",
@@ -155,16 +253,6 @@
    "name": "Thunder King",
    "pos": [
     64,
-    19,
-    110
-   ]
-  },
-  {
-   "tier": "S",
-   "boss": "",
-   "name": "Herobrine",
-   "pos": [
-    64,
     18,
     118
    ]
@@ -172,7 +260,7 @@
   {
    "tier": "S",
    "boss": "",
-   "name": "Notch",
+   "name": "Herobrine",
    "pos": [
     57,
     19,
@@ -182,7 +270,7 @@
   {
    "tier": "S",
    "boss": "",
-   "name": "Null",
+   "name": "Notch",
    "pos": [
     49,
     20,
@@ -192,7 +280,7 @@
   {
    "tier": "S",
    "boss": "",
-   "name": "Entity 303",
+   "name": "Null",
    "pos": [
     65,
     28,
@@ -202,10 +290,20 @@
   {
    "tier": "S",
    "boss": "",
-   "name": "Ice Sentinel",
+   "name": "Entity 303",
    "pos": [
     58,
     28,
+    100
+   ]
+  },
+  {
+   "tier": "S",
+   "boss": "",
+   "name": "Ice Sentinel",
+   "pos": [
+    51,
+    26,
     100
    ]
   }
