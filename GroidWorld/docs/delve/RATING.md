@@ -16,15 +16,13 @@ The orb tier changed the boss and the payout, nothing else: `Director.budget` is
 
 ## Foe levels (`Levels.java`, `Director.mobLevel`, `Spawner`)
 
-The delve **stamps** an Auto Leveling level on every foe after it joins (reflection, optional, same calls as `BossFix`): the level that the find distance would carry under Auto Leveling's own formula, **a share of it** (`delveLevelShare`, default 0.12), +4% per
-depth step (0-17) and +4% per Pact. The distance counted is capped at the top rating's, so one very far orb is not a spike. At the minimum Overworld distance that is about level 71, at the top rating about 250. When a level is stamped the older flat
-per-depth hp/damage ramp in `Spawner` is skipped (the level carries depth); the Unquiet bonus stays. `delveLevelShare` 0 turns it all off and leaves Auto Leveling alone.
+The delve **stamps** an Auto Leveling level on every foe after it joins (reflection, optional, same calls as `BossFix`). **Rebalanced 2026-11-13**: the old formula (find distance x share) put floor 1 at level ~71 (7x health, 2.8x damage): unwinnable. Now the level follows **depth** (0-17, 3 floors): `1 + 1.2 x depth`, +5% per orb rating point, +4% per Pact, times `delveLevelScale` (default 1.0). Floor 1 foes are level 1-7, floor 2 8-14, floor 3 15-21 (a rating-10 orb about 1.5x that). Gear is tiered by floor (`RunLoot.gear`: tier 1-4, rarity up to epic) to match. When a level is stamped the older flat
+per-depth hp/damage ramp in `Spawner` is skipped (the level carries depth); the Unquiet bonus stays. `delveLevelScale` 0 turns it all off and leaves Auto Leveling alone.
 
-**Tune these in the config, they are a starting point:** `delveLevelShare` and `delveLevelPerBlock` (keep it equal to Auto Leveling's `Level increase per one block distance from spawn`), `orbRatingStep`, `orbRatingMax`.
-I did not play-test the levels against the pack's gear: level 71 is roughly 7x health and 2.8x damage on a plain mob (Auto Leveling's +8.5% health, +2.5% damage per level).
+**Tune in the config:** `delveLevelScale`, `orbRatingStep`, `orbRatingMax`. Not play-tested: Auto Leveling gives roughly +8.5% health, +2.5% damage per level.
 
 ## Not done
 
 - A rating is not carried through the 4-to-1 Unquiet fusion (the result has none).
-- No separate dampening of Auto Leveling's armour bonus (7% of base per level); lower `delveLevelShare` if armoured foes are too sponge-like.
+- No separate dampening of Auto Leveling's armour bonus (7% of base per level); lower `delveLevelScale` if armoured foes are too sponge-like.
 - Tests: `RatingTest` (steps from the configured distance, caps, level rises with distance/depth/Pact, share 0 off). Not verified in the game client.

@@ -2185,7 +2185,6 @@
 1	AttributeSetter
 2	Attributes
 1	Auto Leveling
-1	Auto Leveling's 'Level increase per one block distance from spawn' in this pack's config (autoleveling-common.toml): keep them equal.
 1	Auto Leveling.zip
 1	Avoid
 1	Aw. Stop it. I'll go all bright.
@@ -2767,7 +2766,7 @@
 1	Delay
 1	Delivery.
 2	Delta
-1	Delve foes are given an Auto Leveling level: this share of the level the orb's find distance would carry (distance x delveLevelPerBlock), up with depth and Pact. 0: leave Auto Leveling alone.
+1	Delve foes get an Auto Leveling level of 1 + 1.2 per depth (floor 1: 1-7, floor 3: 15-21), +5% per orb rating, +4% per Pact; this multiplies it. 0: leave Auto Leveling alone.
 1	Depth bias
 2	Descending
 4	DestinationX
@@ -11455,8 +11454,7 @@
 1	delve:kit:speed
 1	delve:mob:
 1	delveChance
-1	delveLevelPerBlock
-1	delveLevelShare
+1	delveLevelScale
 1	delve_%02d.png
 1	delve_anchored
 1	delve_elite

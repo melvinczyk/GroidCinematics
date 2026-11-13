@@ -52,13 +52,19 @@ public final class Rating {
         return Math.min(blocks, far * (1 + step * max));
     }
 
-    /** The Auto Leveling level the delve gives its foes: the level that distance would carry, a share of it (delveLevelShare), up with depth (0-17) and Pact. 0: leave levels alone. */
+    /** Level of a depth-0 foe, and levels gained per depth step (0-17): floor 1 foes are level 1-7, floor 3's 15-21, which the run's gear (tiers 1-4) can answer. */
+    static final double LEVEL_BASE = 1, LEVEL_STEP = 1.2, LEVEL_PER_RATING = 0.05;
+
+    /**
+     * The Auto Leveling level the delve gives its foes: set by depth, not by where the orb was found (the old find-distance formula put floor 1 at level 71, about
+     * 7x health: unwinnable). A far orb adds {@link #LEVEL_PER_RATING} a rating point, a Pact {@link #LEVEL_PER_PACT}; {@code scale} (delveLevelScale) multiplies the lot. 0: leave levels alone.
+     */
     public static int level(OrbTier tier, int blocks, int depth, int pact) {
-        return level(counted(far(tier), CineConfig.ORB_RATING_STEP.get(), CineConfig.ORB_RATING_MAX.get(), blocks), CineConfig.DELVE_LEVEL_PER_BLOCK.get(), CineConfig.DELVE_LEVEL_SHARE.get(), depth, pact);
+        return level(of(tier, blocks), CineConfig.DELVE_LEVEL_SCALE.get(), depth, pact);
     }
 
-    static int level(double counted, double perBlock, double share, int depth, int pact) {
-        if (share <= 0) return 0;
-        return (int) Math.max(1, Math.round(counted * perBlock * share * (1 + LEVEL_PER_DEPTH * depth) * (1 + LEVEL_PER_PACT * pact)));
+    static int level(int rating, double scale, int depth, int pact) {
+        if (scale <= 0) return 0;
+        return (int) Math.max(1, Math.round((LEVEL_BASE + LEVEL_STEP * depth) * scale * (1 + LEVEL_PER_RATING * rating) * (1 + LEVEL_PER_PACT * pact)));
     }
 }
