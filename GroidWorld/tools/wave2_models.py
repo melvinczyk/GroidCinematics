@@ -145,6 +145,27 @@ def top(v, bone, x, z, reach=4.0):
     return best
 
 
+def seams(v, bones, mat, grow):
+    """Moss (or rust, soot...) where it would form: the darkest step of `mat` on these bones' host faces becomes `grow`'s middle steps, so it
+    sits in the crevices the host artist painted (MOB_ART rule 25), never as a patch."""
+    from variant_kit import RAMPS, cube_faces
+    B = v.bones()
+    dark, light = RAMPS[mat][1], RAMPS[mat][2]
+    W, H = v.p.base_size
+    for n in bones:
+        for c in B[n].get('cubes', []):
+            for x, y, w, h, _ in cube_faces(c):
+                for yy in range(y, min(H, y + h)):
+                    for xx in range(x, min(W, x + w)):
+                        q = v.p.px[xx, yy]
+                        if q[3] and q[:3] == dark:
+                            v.p.px[xx, yy] = RAMPS[grow][2] + (q[3],)
+                        elif q[3] and q[:3] == light and (xx + yy) % 3 == 0 and any(
+                                v.p.px[xx + dx, yy + dy][:3] == dark for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                                if 0 <= xx + dx < W and 0 <= yy + dy < H):
+                            v.p.px[xx, yy] = RAMPS[grow][3] + (q[3],)
+
+
 def box(v, bone):
     """The bounds of a host bone's own cubes (unrotated): (lo, hi)."""
     cs = [c for c in v.B(bone).get('cubes', []) if id(c) not in {id(a) for a in v.added}]
@@ -167,26 +188,26 @@ def sarcophagus_crab():
     v.cube(lid, [-24, 27, -15], [48, 3, 28], 'gold/soft@cube')                 # the lid: three crossing slabs, rounded at the corners
     v.cube(lid, [-26, 27, -12], [52, 3, 22], 'gold/soft@cube')
     v.cube(lid, [-20, 27, -17], [40, 3, 32], 'gold/soft@cube')
-    v.cube(lid, [-18, 30, -13], [36, 2, 24], 'obsidian/soft@cube')             # the lapis field inside the border
+    v.cube(lid, [-18, 30, -13], [36, 2, 24], 'lapis/soft@cube')             # the lapis field inside the border
     for z in (-9, -3, 3):
         v.cube(lid, [-18.5, 30.2, z], [37, 2, 2], 'gold/soft@cube')            # bands across it
     # the figure in relief along the lid, head to the front: the mask in its headdress, the chest, crossed arms with crook and flail, the feet
-    v.cube(lid, [-7, 30, -17], [14, 7, 9], 'obsidian/soft@chin')               # the headdress, striped
+    v.cube(lid, [-7, 30, -17], [14, 7, 9], 'lapis/soft@chin')               # the headdress, striped
     v.cube(lid, [-7.5, 31, -15], [15, 1, 6], 'gold/soft@chin')
     v.cube(lid, [-7.5, 33.5, -15], [15, 1, 6], 'gold/soft@chin')
     v.cube(lid, [-5, 30.5, -18], [10, 7, 2], 'gold/soft@chin')                 # the face
     v.cube(lid, [-1, 31, -19], [2, 3, 1], 'gold/soft@chin')                    # the nose and the false beard
     v.cube(lid, [-1.5, 27.5, -19], [3, 3, 1.2], 'gold/soft@chin')
     v.pair(lid, lid, [1.5, 34, -18.4], [2.5, 1, 0.6], 'molten/lens')          # the mask's eyes
-    v.pair(lid, lid, [7, 28, -16], [3, 7, 6], 'obsidian/soft@chin')           # the lappets down each side of the face
+    v.pair(lid, lid, [7, 28, -16], [3, 7, 6], 'lapis/soft@chin')           # the lappets down each side of the face
     v.cube(lid, [-9, 30, -8], [18, 4, 9], 'gold/soft@cube')                    # the chest
     v.pair(lid, lid, [0, 34, -7], [8, 2, 2.5], 'gold/soft@chin', rotation=[0, 30, 0])   # the crossed arms
-    v.pair(lid, lid, [7, 34, -9.5], [1.5, 5, 1.5], 'obsidian/soft@chin')     # crook and flail in the fists
+    v.pair(lid, lid, [7, 34, -9.5], [1.5, 5, 1.5], 'lapis/soft@chin')     # crook and flail in the fists
     v.cube(lid, [-7, 30, 1], [14, 3, 8], 'gold/soft@cube')                     # the legs, narrowing to the feet
     v.cube(lid, [-5, 30, 9], [10, 4, 4], 'gold/soft@cube')
     v.pair('body', 'body', [22, 14, 2], [5, 7, 5], 'sand/soft@chin')          # canopic jars at the sides, a jackal lid on each
     v.pair('body', 'body', [22.5, 21, 2.5], [4, 2, 4], 'gold/soft@chin')
-    v.pair('body', 'body', [23, 23, 3], [3, 2, 3], 'obsidian/soft@chin')
+    v.pair('body', 'body', [23, 23, 3], [3, 2, 3], 'lapis/soft@chin')
     v.pair('body', 'body', [21.5, 17, 1.5], [6, 1, 6], 'linen/cloth@chin')    # the cord it hangs from
     return v
 
@@ -251,17 +272,17 @@ def fallout_incarnation():
     stripes, two glowing fuel rods driven up through its shoulders, a respirator mask over each head with its canisters, a cracked containment
     vent on its back leaking light, its veins re-lit acid green."""
     v = Variant('incarnation', rows=96)
-    v.skin([('body', 'toxic', (1, 4)), ('leg', 'rust', (1, 5)), ('arm', 'toxic', (1, 5)), ('neck', 'rust', (1, 5)), ('head', 'toxic', (2, 6)), ('sphere', 'acid')])
+    v.skin([('sphere', 'acid'), ('head', 'ochre', (2, 6)), ('neck', 'radrock', (2, 6)), ('leg', 'radrock', (2, 6)), ('arm', 'lead', (2, 6)), ('body', 'lead', (2, 6))])     # hazmat hoods over its heads
     at(v, 'body1', [-7.5, 34, -5.2], [15, 9, 1.5], 'iron@body')                     # lead plates
     at(v, 'body1', [-6.5, 22, -5.2], [13, 9, 1.5], 'iron@body')
-    at(v, 'body1', [-7.6, 32.5, -5.4], [15.2, 1.2, 1.2], 'hazmat@body')            # hazard stripes between them
+    at(v, 'body1', [-7.6, 32.5, -5.4], [15.2, 1.2, 1.2], 'ochre@body')             # hazard stripes between them
     at(v, 'body1', [-6.6, 31, -5.6], [1.2, 1.2, 0.6], 'iron@body', pair=True)       # rivets
     at(v, 'body1', [8, 44, 2], [2, 12, 2], 'iron@body', pair=True)                   # fuel rods up through the shoulders
     at(v, 'body1', [8.25, 56, 2.25], [1.5, 3, 1.5], 'acid/lens', pair=True)
     at2(v, 'head1', 'head2', [-8, 36, -19.5], [6, 5, 2], 'rubber@body')            # respirators, a canister on each
-    at2(v, 'head1', 'head2', [-7, 34, -21], [4, 3, 2], 'hazmat@body')
+    at2(v, 'head1', 'head2', [-7, 34, -21], [4, 3, 2], 'ochre@body')
     at(v, 'body1', [-4, 30, 19.5], [8, 10, 2], 'iron@body')                          # the vent on its back
-    at(v, 'body1', [-2.5, 32, 21], [5, 6, 1], 'acid/lens')
+    at(v, 'body1', [-2.5, 32, 21], [5, 6, 1], 'radrock@body')                       # its grille (the core and rods are the lit points)
     return v
 
 
@@ -326,7 +347,7 @@ def gaol_carnager():
     """Gaol Carnager (Skarrier's Carnager): the prison's breaker, chained. A great iron collar on its neck with a broken chain, shackles on its
     limbs, a ring of gaol keys at its hip, a lantern hung from its back, the ice on it gone deep blue."""
     v = Variant('carnager', rows=96, width=256)
-    v.skin([('weapon', 'ice'), ('spawner', 'iron'), ('head', 'frost'), ('jaw', 'frost'), ('neck', 'iron'), ('body', 'frost', (1, 5)), ('arm', 'frost'), ('leg', 'frost', (1, 5))])
+    v.skin([('weapon', 'frost', (2, 6)), ('spawner', 'iron'), ('head', 'hide', (2, 6)), ('jaw', 'hide', (2, 6)), ('neck', 'iron'), ('body', 'hide', (1, 6)), ('arm', 'hide', (2, 6)), ('leg', 'hide', (1, 6))])
     v.cube('body1', [-6, 56, -7], [12, 4, 8], 'iron@spawner')                    # the collar at the top of its back
     for k in range(4):
         v.cube('body1', [-1, 52 - 4 * k, -8 - k], [2, 3, 2], 'iron@spawner')      # its broken chain
@@ -334,7 +355,7 @@ def gaol_carnager():
     v.cube('body2', [-10.5, 16, -12.5], [21, 2, 22], 'iron@spawner')             # the gaoler's belt
     v.pair('body2', 'body2', [7, 10, -13], [3, 5, 1], 'gold/soft@spawner')       # keys at the hips
     v.cube('body1', [-3, 62, 14], [6, 8, 6], 'iron@spawner')                     # the lantern on its back
-    v.cube('body1', [-2, 63, 13.5], [4, 6, 7], 'molten/lens')
+    v.cube('body1', [-2, 63, 13.5], [4, 6, 7], 'soulfire/lens')       # the prison's light is soul-cold
     return v
 
 
@@ -394,16 +415,17 @@ def labyrinth_arataurus():
     """Labyrinth Arataurus (Metus Oblita's Arataurus): the maze's ox-thing gone to stone. Stone horns, a rune slab bound to its brow with the
     maze's light in it, a stone yoke across its shoulders hung with chains, granite plates on its flanks, moss in its beard."""
     v = Variant('arataurus', rows=96)
-    v.skin([('body', 'stone', (1, 5)), ('head', 'stone'), ('jaw', 'moss'), ('arm', 'stone', (1, 5)), ('leg', 'stone', (1, 5))])
-    at(v, 'head1', [4, 30, -18], [3, 3, 3], 'stone@body', pair=True)                 # horns, curving up
-    at(v, 'head1', [5, 33, -18], [2, 4, 2], 'stone@body', pair=True)
+    v.skin([('jaw', 'moss'), ('head', 'granite', (2, 6)), ('arm', 'granite', (1, 6)), ('leg', 'granite', (1, 6)), ('body', 'granite', (1, 6))])
+    at(v, 'head1', [4, 30, -18], [3, 3, 3], 'bone@body', pair=True)                  # horns, curving up: pale horn, the light against the stone
+    at(v, 'head1', [5, 33, -18], [2, 4, 2], 'bone@body', pair=True)
     at(v, 'head1', [5.5, 37, -19], [1, 3, 1], 'iron@body', pair=True)
     at(v, 'head1', [-4, 22, -28], [8, 7, 1.5], 'stone@head')                         # the rune slab on its brow
-    at(v, 'head1', [-1.5, 24, -28.6], [3, 3, 0.6], 'rune/lens')
+    at(v, 'head1', [-1.5, 24, -28.6], [3, 3, 0.6], 'amber/lens')
     at(v, 'body1', [-13, 30, -6], [26, 3, 7], 'stone@body')                          # the yoke and its chains
     at(v, 'body1', [11, 22, -3], [2, 8, 2], 'iron@body', pair=True)
     at(v, 'body1', [11.5, 10, -6], [1.5, 14, 14], 'stone@body', pair=True)            # flank plates
     at(v, 'jaw1', [-3, 4, -20], [6, 3, 4], 'moss@jaw')                               # the moss beard
+    seams(v, ('body1', 'head1', 'armleft1', 'armright1', 'legleft1', 'legright1'), 'granite', 'moss')
     return v
 
 
@@ -431,12 +453,16 @@ def hush_dragger():
     """Hush Dragger (Skarrier's Dragger): the keep's silent hauler. A sculk-grown deepslate hood, a cracked sculk bell on a yoke across its
     shoulders that it rings to deafen, sculk veins down its arms, its mouth lit sculk teal."""
     v = Variant('dragger', rows=64)
-    v.skin([('body', 'slate'), ('head', 'slate', (1, 5)), ('jaw', 'soul'), ('arm', 'slate', (1, 5)), ('leg', 'slate', (1, 5))])
+    v.skin([('jaw', 'soul'), ('head', 'cairn', (2, 6)), ('arm', 'deepslate', (1, 6)), ('leg', 'deepslate', (1, 6)), ('body', 'deepslate', (1, 6))])
     v.cube('body1', [-9, 25, -1], [18, 2, 3], 'wood@body')                       # the yoke
-    v.cube('body1', [-3, 26, 2], [6, 6, 6], 'soul@jaw')                          # the bell on its back, a crack lit
-    v.cube('body1', [-2, 32, 3], [4, 1, 4], 'soul@jaw')
-    v.cube('body1', [-1, 26.5, 7.6], [2, 4, 0.6], 'soulfire/lens')
-    v.cube('head1', [-3.5, 29, -6.5], [7, 3, 9], 'slate@body')                   # the hood
+    # the bell on its back, the signature (it fills with your noise): its focal part (MOB_ART rule 22), flared crown to lip, verdigris bronze,
+    # its crack lit sculk teal
+    v.cube('body1', [-2, 33, 4.5], [4, 1, 4], 'verdigris@jaw')
+    v.cube('body1', [-3, 30, 3.5], [6, 3, 6], 'verdigris@jaw')
+    v.cube('body1', [-4, 25, 2.5], [8, 5, 8], 'verdigris@jaw')
+    v.cube('body1', [-5, 23.5, 1.5], [10, 1.5, 10], 'verdigris@jaw')
+    v.cube('body1', [-1, 25.5, 10.4], [2, 4, 0.6], 'soulfire/lens')
+    v.cube('head1', [-3.5, 29, -6.5], [7, 3, 9], 'slate@body')                   # the hood, dark over its pale polished face
     v.pair('armleft1', 'armright1', [5.5, 10, -3.5], [3, 8, 1], 'soul@jaw')      # sculk veins
     return v
 
@@ -447,12 +473,12 @@ def bronze_gorespawn():
     """Bronze Gorespawn (Metus Oblita's Gorespawn Knight): a hoplite of the maze. A crested bronze helm, a round aegis on its left arm and its
     twin on the right, bronze greaves and a crimson kilt, its claws sheathed in bronze."""
     v = Variant('gorespawn_knight', rows=64)
-    v.skin([('Body', 'bronze', (1, 5)), ('Head', 'bronze'), ('Arm', 'bronze', (1, 5)), ('Claw', 'bronze'), ('Leg', 'crimson')])
-    v.cube('Head_1', [-0.5, 32, -9], [1, 4, 13], 'crimson@Leg')                  # the crest
+    v.skin([('Body', 'bronze', (1, 6)), ('Head', 'bronze', (2, 6)), ('Arm', 'mazesteel', (1, 6)), ('Claw', 'bronze', (2, 6)), ('Leg', 'mazesteel', (1, 6))])
+    v.cube('Head_1', [-0.5, 32, -9], [1, 4, 13], 'brick@Leg')                    # the crest
     v.cube('Head_1', [-0.5, 31, -8.5], [1, 1, 12], 'bronze@Head')
     v.pair('Arm_Left_1', 'Arm_Right_1', [10, 12, -4], [1, 9, 8], 'bronze@Body')  # the aegis pair
     v.pair('Arm_Left_1', 'Arm_Right_1', [11, 15, -1.5], [0.6, 3, 3], 'molten/lens')
-    v.cube('Body_1', [-4.5, 10, -3.5], [9, 3, 7], 'crimson@Leg')                 # the kilt
+    v.cube('Body_1', [-4.5, 10, -3.5], [9, 3, 7], 'brick@Leg')                   # the kilt
     v.pair('Leg_Left_1', 'Leg_Right_1', [-0.5, 1, -4.5], [5, 6, 1], 'bronze@Body')   # greaves
     return v
 

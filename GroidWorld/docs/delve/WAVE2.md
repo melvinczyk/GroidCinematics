@@ -31,7 +31,7 @@ lobster among them). Branch `claude/delve-miniboss-wave`.
 | hush_dragger | Dragger (Skarrier) | Keep | 1.5 / 1.1x3.0 | your noise fills its bell; at full it tolls (darkness, shockwave); drags |
 | bronze_gorespawn | Gorespawn Knight (Metus Oblita) | Asterion | 1.5 / 1.0x3.1 | oracle: a ghost circle shows its next strike; a raised shield then staggers it |
 | candle_curatrix | Curatrix (Metus Oblita) | Sanctum | 0.85 / 1.1x3.6 | candle ward (half damage) snuffed by projectiles; soul bolts |
-| soul_lich | Lich (Graveyard) | Sanctum | 0.6 / 1.1x3.6 | second phase at half health (phase_two clips); summons; corpse spell |
+| soul_lich | Lich (Graveyard) | Sanctum | 1.1 / 1.1x3.6 (0.6 was smaller than a player: MOB_ART rule 26) | second phase at half health (phase_two clips); summons; corpse spell |
 | barrow_reaper | Reaper (Graveyard) | Draugr | 1.9 / 1.0x2.7 | blinks behind you (spawn clip); scythe sweep |
 | cairn_troll | Troll (Enemy Expansion) | Draugr | 1.5 / 1.2x3.2 | stone skin (petrified) regenerating until cracked; roar |
 | brass_bowlder | Bowlder (Skarrier) | Dwemer | 1.2 / 2.2x2.8 | spin, then vents steam and is exposed; rolling charge |
@@ -48,3 +48,16 @@ lobster among them). Branch `claude/delve-miniboss-wave`.
 
 Judged against the miniboss bar in `docs/proposals/DELVE_MOB_ECOSYSTEM.md` (section 3): seven stay minibosses, one is on hold, twelve are
 reclassified (elite, advanced or normal), and every kept one has art fixes listed there before it is wired.
+
+### Repainted (2026-11-13, MOB_ART rules 19-27)
+
+The seven kept minibosses, re-shaded onto the set palettes and checked with `python3 tools/palette_check.py <id>` (all pass), sheets in
+`run/screenshots/wave2/`: Sarcophagus Crab (lapis faience for the purple), Fallout Incarnation (lead and radrock body, ochre hazmat hoods, waste
+green only in its rods and core), Gaol Carnager (dark hide, iron, frost only on its blades and hoar on its arms, a soul-cold lantern), Labyrinth
+Arataurus (granite with moss grown in its darkest seams, pale horn, an amber-lit slab), Hush Dragger (deepslate with a pale polished face; the bell
+rebuilt as its focal part, flared crown to lip in verdigris bronze), Bronze Gorespawn (a full bronze ramp over mazesteel, brick-red crest and kilt),
+Soul Lich (render scale only). New ramps in `variant_kit.RAMPS`: lapis, lead, radrock, ochre, brick, mazesteel, hide, granite, deepslate, amber.
+`wave2_models.seams()` grows moss (or rust, soot) in a material's darkest painted step. **Skin rules match a bone or its ancestors, first rule
+wins: list heads and limbs before `body`**, or the body's rule paints them (it did, on three of these).
+
+Still to do for the twelve reclassified ones: their art fixes (DELVE_MOB_ECOSYSTEM.md, section 3) and their wiring as elites and families.

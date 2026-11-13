@@ -195,6 +195,11 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
     sinks to just over the target's ground and holds through the hit window), and the gate measures reach from that height
     (`Reach.bestTurn(..., drop)`, refused past `MAX_STOOP`). *Check:* film the move with the boss airborne, not only on foot.
 
+15. **`Variant.skin` rules match a bone or any of its ancestors, and the first rule wins.** A `('body', ...)` rule listed first paints
+    every head, arm and leg hung under the body. *Hit:* the wave-2 repaint (2026-11-13): the Fallout Incarnation's hoods, the Arataurus's
+    and the Dragger's heads kept the body's material. *Fix:* list the most specific bones first (heads, jaws, limbs), `body` last.
+    *Check:* `palette_check.py` shows the material you meant in its share list.
+
 ## Using Blockbench safely
 
 Blockbench (MCP plugin on port 3000) is shared and fragile. It crashed several times when pushed.
