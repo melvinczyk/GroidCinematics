@@ -24,7 +24,7 @@ public abstract class LivingEntityCapMixin {
         LivingEntity self = (LivingEntity) (Object) this;
         if (self.level().isClientSide) return asked;
         float to = asked;
-        if (DamageCaps.isCapped(self.getType()) && !DamageCaps.scripted()) {
+        if (DamageCaps.isCapped(self) && !DamageCaps.scripted()) {
             if (groid$window == null) groid$window = new DamageCapMath.Window();
             to = DamageCaps.limit(self, asked, groid$window);
         }

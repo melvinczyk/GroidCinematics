@@ -629,7 +629,7 @@
 1	 now (no target, or no such move: 
 1	 now): add force if that is meant
 1	 null mobs from this dimension.
-21	 of 
+22	 of 
 1	 of 36.
 2	 of 6)
 1	 of his within 40 blocks.
@@ -1084,8 +1084,9 @@
 1	(?is).*\\\\b(then|after that|afterwards|also|plus|next)\\\\b.*|\\\\s*[.;!?]+\\\\s*
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
 1	(empty)
+1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-69	)
+73	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1225,7 +1226,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-40	-
+41	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1395,7 +1396,7 @@
 1	.walk
 1	.wav
 1	.zip
-45	/
+46	/
 1	/=
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
@@ -1597,6 +1598,7 @@
 1	393f9cb8-bbcf-3682-b55e-5432b5f43a83
 1	3D field dimensions
 1	3c5e8a10-9b47-4d21-a6f3-2e8d1c4b7f55
+1	3e8c1f5a-9b27-4d60-a1e4-7c0d52b8f913
 1	3lunge
 1	3rain
 2	3rd
@@ -4335,7 +4337,7 @@
 2	LARGE
 1	LAUGH/JOKE
 1	LAVA. Out. Now. Please.
-4	LEVEL
+6	LEVEL
 5	LIKE
 1	LIVING ........... ???
 1	LOCATE/HOME
@@ -6173,6 +6175,7 @@
 1	The Mark is gone.
 1	The Mark weakens (
 1	The Mech Monstrosity rises.
+1	The Memory Duel (docs/delve/DUEL.md), read at the start of every duel. player_ceiling: attribute id -> the most the player has of it in a duel 
 1	The Minotaur comes through the north gate.
 1	The Minotaur could not be summoned.
 1	The Minotaur's arena stands around the origin (x, z within 61; floor y 54).
@@ -7484,6 +7487,9 @@
 1	[dragon] takes off after {} s on foot
 1	[dragon] the crystal at {} was invulnerable when {}; opening it
 1	[dragon] {}'s blow on the crystal at {} was cancelled by another mod; breaking it anyway
+1	[duel] {} against {}: {} health, {} damage
+1	[duel] {} could not be read ({}): the duel rules stay as they were
+1	[duel] {} could not be written ({})
 1	[facing=south
 1	[facing=south]
 1	[fixtest] {}
@@ -7523,6 +7529,7 @@
 1	[memory-test] delve boss {} at {} {}
 1	[memory-test] delve light: emitters {} ceiling {} above, block light at feet {} sky {}, state {}
 1	[memory-test] delve {} {}
+1	[memory-test] duel: no tagged boss to duel (skipped)
 1	[memory-test] lineup {} {}x{}
 1	[memory-test] minotaur at {} alive {} target {} hp {} phase {} ticking {} noai {} age {}
 1	[memory-test] nemesis slain: {}
@@ -7823,6 +7830,7 @@
 1	_end_1
 1	_end_2
 1	_epic
+1	_example:boss_id
 1	_fight.png
 1	_focus
 2	_free_
@@ -7835,7 +7843,7 @@
 1	_green
 1	_happy
 3	_helmet
-3	_help
+4	_help
 1	_hold_fp.png
 1	_hold_front.png
 1	_hold_side.png
@@ -8779,7 +8787,7 @@
 1	armer
 32	arml
 3	armleft
-18	armor
+20	armor
 1	armor armour netherite
 10	armor.
 1	armor.<set>.<primary|ultimate|third|fourth>, weapon.<item>.<form>.<move>. /groid moves reload applies changes.
@@ -8853,12 +8861,12 @@
 1	armor_break
 1	armor_crit
 1	armor_low
-2	armor_pierce
+3	armor_pierce
 4	armor_powers
 3	armor_powers.powerReference
 2	armor_powers.powerScaling
 1	armor_repair_pack
-1	armor_shred
+2	armor_shred
 1	armor_spare
 3	armor_test
 1	armor_variant
@@ -9009,7 +9017,7 @@
 1	attribute.groidcinematics.mech_mmm
 1	attribute.groidcinematics.mech_monstrosity_data
 1	attributesetter/entity/
-2	attributeslib
+15	attributeslib
 3	attrs
 1	audioCtx
 1	audit/
@@ -9390,6 +9398,7 @@
 1	azaztruescout
 1	azure_bluet
 7	b
+1	b4a6d2c9-1f73-4e85-9a0b-6c3e7d1f2a58
 1	b911c015-5a39-32fc-8369-6a8537dd35e1
 1	b:
 1	b\\",\\"finisher\\":\\"melvin0czyk\\",\\"durationMs\\":184007,\\"participants\\":{\\"
@@ -9999,6 +10008,8 @@
 3	boss_fights.json
 60	boss_health
 3	boss_kills.json
+3	boss_max_per_hit
+3	boss_max_per_second
 148	boss_mode
 13	boss_number
 788	boss_phase
@@ -10022,7 +10033,7 @@
 9	bossbar_timer
 5	bossbars_enabled
 1	bossdmg.
-28	bosses
+31	bosses
 1	bosses beaten
 1	bosses carry two rules
 1	bosses defeated
@@ -10828,6 +10839,7 @@
 8	coil
 1	cold
 1	cold down
+1	cold_damage
 2	collapse
 4	collapsed
 1	collapsed_dwelling
@@ -11038,8 +11050,8 @@
 1	crisp
 7	crit
 1	crit_burst
-2	crit_chance
-2	crit_damage
+3	crit_chance
+3	crit_damage
 1	crit_effect
 1	critter
 1	critter_cage_blacklist
@@ -11259,6 +11271,7 @@
 1	curios replace feet 0 @s with cataclysm:sturdy_boots
 1	curios replace hands 0 @s with cataclysm:blazing_grips
 820	current_animation
+1	current_hp_damage
 6	curse
 1	curse_power
 1	cursed
@@ -11306,7 +11319,7 @@
 1	dagonzilla_spawn_distance
 1	dagonzilla_stomp
 2	dagonzillaevolved
-8	damage
+10	damage
 3	damage 
 1	damage @e[tag=abs_20,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=abs_4,limit=1] 10 minecraft:mob_attack by 
@@ -11766,7 +11779,7 @@
 1	do your voice
 1	doctor
 3	dodge
-2	dodge_chance
+3	dodge_chance
 2	dodo/
 2	dodo_cm_falling_block
 3	dodo_dead_horn
@@ -12012,6 +12025,12 @@
 5	dude
 1	duds
 2	due
+1	duel
+1	duel: one blow takes at most the backstop (
+1	duel: the boss is a duel boss
+1	duel: the boss is at full health (
+1	duel: the clamp comes off (
+1	duel: the player's health is held to the ceiling (
 2	dum
 4	dumb
 1	dumb ghost
@@ -13117,6 +13136,7 @@
 1	fire_charge
 3	fire_cracks_backwards
 3	fire_cracks_combo
+1	fire_damage
 5	fire_fly
 1	fire_key2
 3	fire_linked
@@ -13590,15 +13610,15 @@
 1	gem_idle
 2	gems
 4	generic.
-4	generic.armor
-2	generic.armor_toughness
-12	generic.attack_damage
+5	generic.armor
+3	generic.armor_toughness
+13	generic.attack_damage
 1	generic.attack_knockback
 1	generic.attack_speed
 1	generic.follow_range
 1	generic.knockback_resistance
 1	generic.luck
-5	generic.max_health
+6	generic.max_health
 3	generic.movement_speed
 3	genericKill
 2	generic_drag
@@ -13780,6 +13800,7 @@
 1	gg nice pog poggers clutch yay woo sheesh lets
 1	ghast ghasts blaze blazes piglin piglins
 2	ghost
+1	ghost_health
 1	ghostie
 1	ghostly_soul_red
 1	giant
@@ -14389,6 +14410,7 @@
 1	groidcinematics-damagecaps.json
 1	groidcinematics-devourer-client.toml
 1	groidcinematics-devourer.toml
+1	groidcinematics-duel.json
 1	groidcinematics-moves.json
 1	groidcinematics-soulslike.toml
 1	groidcinematics/memory
@@ -15006,8 +15028,9 @@
 1	healing you when you're hurt
 1	heall
 1	heals
-21	health
+23	health
 1	health potion
+1	health the boss loses to one blow / in one second (0: no limit). kit_depth: the depth a Delve boss's kit fights at in a duel. bosses: entity id -> 
 1	health untouched
 1	health. 1.0 makes the body as vulnerable as the head; lower values
 1	healthThreshold
@@ -16389,6 +16412,7 @@
 1	kings_tree
 1	kiryu
 1	kit
+3	kit_depth
 3	kk
 11	kneel
 1	kneel_broken
@@ -16898,7 +16922,7 @@
 1	life is hard
 1	life sucks
 2	lifeTime
-2	life_steal
+3	life_steal
 1	lifesaver
 2	lifesteal
 9	lifetime
@@ -17738,6 +17762,8 @@
 1	mem_
 2	members
 9	memory
+1	memory duel
+1	memory duel ceiling
 1	memory_orb_
 1	memory_orb_artifact
 1	memory_orb_esoteric
@@ -17793,7 +17819,7 @@
 1	min_health must not be above max_health
 2	mind
 7	mine
-48	minecraft
+52	minecraft
 3	minecraft:
 9	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
@@ -19082,6 +19108,7 @@
 2	overdrive
 1	overgrown_colossus
 2	overhand
+1	overheal
 1	overlapped segment deal damage, multiplying melee damage by the number
 5	overlay
 4	overpressure
@@ -19432,6 +19459,7 @@
 1	player hp 
 1	player.
 1	playerDamageMultiplier
+3	player_ceiling
 1	player_invisible
 3	player_shake_set
 1	player_stun
@@ -19613,8 +19641,8 @@
 1	projector_world_behind.png
 1	projector_world_close.png
 1	prop
-1	prot_pierce
-1	prot_shred
+2	prot_pierce
+2	prot_shred
 1	protection
 2	proud of you
 1	prowl
@@ -23440,7 +23468,7 @@
 1	toten
 1	totum
 1	touch
-1	toughness
+2	toughness
 6	tower
 2	tower_attack
 1	town
@@ -25344,6 +25372,7 @@
 1	{fact2}
 1	{fact}
 1	{from}
+1	{health, damage, armor, toughness}, the boss's fixed numbers (a field left out keeps the boss's base times its table's multiplier).
 1	{item}
 1	{key}
 1	{k}

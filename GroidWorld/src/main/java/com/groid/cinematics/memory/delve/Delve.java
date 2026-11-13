@@ -1435,6 +1435,8 @@ public final class Delve {
         fighting = c;
         floor.lock(c);
         UUID id = null;
+        boolean duel = floorNo == Plan.FLOORS - 1;                                                  // the last boss is a Memory Duel (docs/delve/DUEL.md): fixed, one on one
+        double tableHp = 1, tableDmg = 1;
         if (MinotaurBout.ID.equals(theme.boss())) {                                             // Asterion's Minotaur fights only in its own arena
             level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 0.7f, 0.6f);
             minotaur = MinotaurBout.begin(level, p);
@@ -1451,7 +1453,11 @@ public final class Delve {
                 boss = m.getUUID();
                 state = State.BOSS;
                 endEvents();
-                fight = Fight.variant(level, c, theme, director, depth(), unquiet, rnd, host, p, m, v, 1.0, bossRules, 0);
+                fight = Fight.variant(level, c, theme, director, duel ? com.groid.cinematics.memory.Duel.kitDepth() : depth(), unquiet && !duel, rnd, host, p, m, v, 1.0, bossRules, 0);
+                if (duel) {
+                    fight.duel = true;
+                    com.groid.cinematics.memory.Duel.begin(p, m, v.health(), v.damage(), v.armor());
+                }
                 DelveEvents.fire(this, p, "room_start", null, build.power, false);
                 return;
             }
@@ -1473,7 +1479,11 @@ public final class Delve {
         }
         if (id == null) {
             MemoryData.Trial trial = trial(c);
-            id = trial == null ? null : MemoryRealm.spawn(level, c.center, trial, unquiet);
+            id = trial == null ? null : MemoryRealm.spawn(level, c.center, trial, unquiet && !duel);
+            if (trial != null) {
+                tableHp = trial.health();
+                tableDmg = trial.damage();
+            }
         }
         if (id == null) {
             GroidCinematics.LOG.warn("[delve] no boss could be made for {}; the run is called off and the orb given back", tier.id);
@@ -1483,7 +1493,11 @@ public final class Delve {
         state = State.BOSS;
         if (level.getEntity(id == null ? new UUID(0, 0) : id) instanceof Mob m) {                   // the run's rule on top of the mod's own fight
             endEvents();
-            fight = Fight.boss(level, c, theme, director, depth(), unquiet, rnd, host, p, m, bossRules, 1 + director.bonusTraits);
+            fight = Fight.boss(level, c, theme, director, duel ? com.groid.cinematics.memory.Duel.kitDepth() : depth(), unquiet && !duel, rnd, host, p, m, bossRules, duel ? 0 : 1 + director.bonusTraits);
+            if (duel) {
+                fight.duel = true;
+                com.groid.cinematics.memory.Duel.begin(p, m, tableHp, tableDmg, 0);
+            }
             DelveEvents.fire(this, p, "room_start", null, build.power, false);
         }
     }
