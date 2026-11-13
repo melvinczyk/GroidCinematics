@@ -3936,7 +3936,7 @@
 1	Hurt. And I'm good at holding it. It's the glow, it traps heat.
 2	HurtByTimestamp
 2	HurtTime
-4	I
+5	I
 1	I admire the commitment.
 1	I already brought 
 1	I also warn you of danger, comment on fights and crafts, and drop lore hints unprompted.
@@ -4136,15 +4136,15 @@
 1	I've lost you. Ask me again when you're ready.
 1	I've told you about: 
 132	IA
-4	II
-4	III
+5	II
+5	III
 1	IN CHAINS
 1	INFO
 1	INSTANCE
 1	INSTRUCTION
 1	INSTRUCTION: HOLD
 4	INVOKE
-4	IV
+5	IV
 1	IX
 1	Ice Pounce
 1	Ice Shard Barrage
@@ -6643,7 +6643,7 @@
 1	Vortex
 1	Vosk
 1	Vosk (small, streaming: much less accurate than Whisper; 
-6	W
+7	W
 1	WAKING
 1	WALKED IN AGAIN     
 2	WANTED 
@@ -9884,7 +9884,7 @@
 9	blink
 3	blink_out
 10	blink_strike
-6	block
+7	block
 1	block.
 2	block.anvil.break
 2	block.anvil.place
@@ -10160,7 +10160,7 @@
 1	briefly during a charge; the deeper he goes the harder he climbs out.
 1	brig
 1	bright
-2	brightness
+3	brightness
 1	brign
 11	bring
 1	bring it
@@ -21155,7 +21155,7 @@
 1	skrythetailmodel
 6	skull_herald
 1	skull_herald: 
-2	sky
+3	sky
 1	skyWheel
 1	sky_crush
 7	sky_lance
