@@ -14,17 +14,20 @@ The orb tier changed the boss and the payout, nothing else: `Director.budget` is
   So the configured minimum is rating 0 whatever its value, and a nearer far distance (Nether) rates on the same scale. Orbs with no distance (commands, creative, fusions, older orbs) are rating 0.
 - Each point: **+12% Fragments** (`Delve.fragMult`) and **+8% rewards** (the Spoils payout, via `Spoils.bonus`). The tooltip says it: distance, rating, bonuses.
 
-## Foe levels (`Levels.java`, `Director.mobLevel`, `Spawner`)
+## Foe strength: no Auto Leveling in the realm (2026-11-13)
 
-The delve **stamps** an Auto Leveling level on every foe after it joins (reflection, optional, same calls as `BossFix`): the level that the find distance would carry under Auto Leveling's own formula, **a share of it** (`delveLevelShare`, default 0.12), +4% per
-depth step (0-17) and +4% per Pact. The distance counted is capped at the top rating's, so one very far orb is not a spike. At the minimum Overworld distance that is about level 71, at the top rating about 250. When a level is stamped the older flat
-per-depth hp/damage ramp in `Spawner` is skipped (the level carries depth); the Unquiet bonus stays. `delveLevelShare` 0 turns it all off and leaves Auto Leveling alone.
+Auto Leveling is **barred from the memory realm** (`memory/delve/Levels.java`, the owner's call, for balance). The old stamped level (0.173.0-0.214.0)
+is gone, with its config (`delveLevelShare`, `delveLevelPerBlock`). Two layers keep it out:
 
-**Tune these in the config, they are a starting point:** `delveLevelShare` and `delveLevelPerBlock` (keep it equal to Auto Leveling's `Level increase per one block distance from spawn`), `orbRatingStep`, `orbRatingMax`.
-I did not play-test the levels against the pack's gear: level 71 is roughly 7x health and 2.8x damage on a plain mob (Auto Leveling's +8.5% health, +2.5% damage per level).
+- the datapack `data/groidcinematics/leveling_settings/dimensions/memory.json` pins the realm to level 1 with no distance, depth or random bonus;
+- after Auto Leveling's own join handler, every living thing that joins the realm loses its `LEVEL` tag and Auto Leveling's bonus modifier
+  (`6a102cb4-...`) on every attribute, its health kept within its new maximum. `BossFix` skips its pinned level there too. No level plate shows.
+
+Foes are scaled by the delve alone: the depth ramp (`Spawner`: +6% health, +4% damage a depth step; `BossKit`: +3% health a step for variants),
+times the **boost** (`Rating.boost`): **+5% health and +3% damage per rating point** (so the top rating, 10, is x1.5 / x1.3), **+3% health and
++2% damage per Difficulty (Pact) level**. Unquiet stays x1.5 / x1.4.
 
 ## Not done
 
 - A rating is not carried through the 4-to-1 Unquiet fusion (the result has none).
-- No separate dampening of Auto Leveling's armour bonus (7% of base per level); lower `delveLevelShare` if armoured foes are too sponge-like.
-- Tests: `RatingTest` (steps from the configured distance, caps, level rises with distance/depth/Pact, share 0 off). Not verified in the game client.
+- Tests: `RatingTest` (steps from the configured distance, caps, the boost by rating and Pact).

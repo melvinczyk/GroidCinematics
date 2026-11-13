@@ -11,7 +11,8 @@ import colorsys, glob, io, os, sys, zipfile
 
 from PIL import Image
 
-MODS = r"C:/Users/Nick/curseforge/minecraft/Instances/Groid Pack OG/mods/"
+MODS = next((d for d in (os.environ.get("GROID_MODS", ""), r"C:/Users/Nick/curseforge/minecraft/Instances/Groid Pack OG/mods/",
+                         os.path.expanduser("~/Documents/curseforge/minecraft/Instances/Groid Pack OG/mods/")) if d and os.path.isdir(d)), "")
 OUT = "src/main/resources/assets/groidcinematics/textures/entity/delve/"
 
 # Never a Mythic (tier 5) base: no delve holds one.
@@ -26,6 +27,17 @@ SKINS = {
     "irradiated_creeper": ("mutantmonsters*.jar", "assets/mutantmonsters/textures/entity/mutant_creeper.png", (56, 0.70), (95, 0.20), 0.95, 0.05),
     "tesla_executioner": ("eeeabsmobs*.jar", "assets/eeeabsmobs/textures/entity/immortal_executioner.png", (205, 0.75), (225, 0.60), 1.30, 0.05),
     "soul_executioner": ("eeeabsmobs*.jar", "assets/eeeabsmobs/textures/entity/immortal_executioner.png", (170, 0.40), (185, 0.30), 1.20, 0.05),
+    # 2026-11-13: one more type of our own for every set (ENCOUNTERS.md, "Variant types")
+    "gilded_gladiator": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/koboleton/kobolediator.png", (45, 0.55), (30, 0.50), 1.10, 0.08),
+    "verdigris_prowler": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/factory/the_prowler.png", (160, 0.35), (25, 0.50), 1.0, 0.12),
+    "mossbound_aptrgangr": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/draugar/aptrgangr.png", (95, 0.35), (70, 0.25), 1.10, 0.15),
+    "lodestone_gladiator": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/koboleton/kobolediator.png", (215, 0.25), (230, 0.35), 1.0, 0.08),
+    "sculkbound_gladiator": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/koboleton/kobolediator.png", (180, 0.55), (205, 0.60), 0.85, 0.05),
+    "brazen_prowler": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/factory/the_prowler.png", (22, 0.60), (10, 0.55), 1.05, 0.10),
+    "barrow_aptrgangr": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/draugar/aptrgangr.png", (200, 0.15), (220, 0.25), 1.15, 0.20),
+    "brass_prowler": ("L_Enders_Cataclysm*.jar", "assets/cataclysm/textures/entity/factory/the_prowler.png", (45, 0.60), (35, 0.55), 1.10, 0.10),
+    "rime_executioner": ("eeeabsmobs*.jar", "assets/eeeabsmobs/textures/entity/immortal_executioner.png", (195, 0.35), (210, 0.45), 1.20, 0.05),
+    "blighted_executioner": ("eeeabsmobs*.jar", "assets/eeeabsmobs/textures/entity/immortal_executioner.png", (85, 0.60), (110, 0.40), 1.10, 0.05),
 }
 
 

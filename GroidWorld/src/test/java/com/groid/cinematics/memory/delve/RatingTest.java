@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** docs/delve/RATING.md: the rating counts from the configured far distance, the level follows the find distance and rises with depth and Pact. */
+/** docs/delve/RATING.md: the rating counts from the configured far distance, the foes' boost rises with rating and Pact (no Auto Leveling in the realm). */
 class RatingTest {
     @Test
     void ratingStartsAtTheConfiguredDistance() {
@@ -19,14 +19,10 @@ class RatingTest {
     }
 
     @Test
-    void levelRisesWithDistanceDepthAndPactAndIsCapped() {
-        double at = Rating.counted(25000, 0.25, 10, 25000), far = Rating.counted(25000, 0.25, 10, 60000);
-        int base = Rating.level(at, 0.02375, 0.12, 0, 0);
-        assertTrue(Rating.level(far, 0.02375, 0.12, 0, 0) > base, "further out is tougher");
-        assertTrue(Rating.level(at, 0.02375, 0.12, 17, 0) > base);
-        assertTrue(Rating.level(at, 0.02375, 0.12, 0, 10) > base);
-        assertEquals(Rating.level(Rating.counted(25000, 0.25, 10, 2_000_000), 0.02375, 0.12, 0, 0), Rating.level(Rating.counted(25000, 0.25, 10, 3_000_000), 0.02375, 0.12, 0, 0), "capped");
-        assertEquals(0, Rating.level(at, 0.02375, 0, 5, 5), "share 0 leaves Auto Leveling alone");
-        assertEquals(71, base, "25000 blocks x 0.02375 x 0.12");
+    void boostRisesWithRatingAndPactOnly() {
+        assertEquals(Rating.Boost.NONE, Rating.boost(0, 0), "a plain orb adds nothing on the depth ramp");
+        assertEquals(1.5, Rating.boost(10, 0).hp(), 1e-9);
+        assertEquals(1.3, Rating.boost(10, 0).dmg(), 1e-9);
+        assertTrue(Rating.boost(0, 10).hp() > 1 && Rating.boost(0, 10).dmg() > 1, "Pact is tougher");
     }
 }

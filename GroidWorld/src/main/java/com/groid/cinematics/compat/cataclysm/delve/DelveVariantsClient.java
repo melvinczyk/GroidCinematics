@@ -45,5 +45,53 @@ final class DelveVariantsClient {
                 return VariantTypes.skin("soul_gladiator");
             }
         });
+        e.registerEntityRenderer(DelveVariants.GILDED_GLADIATOR.get(), ctx -> new Kobolediator_Renderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(Kobolediator_Entity entity) {
+                return VariantTypes.skin("gilded_gladiator");
+            }
+        });
+        e.registerEntityRenderer(DelveVariants.VERDIGRIS_PROWLER.get(), ctx -> new The_Prowler_Renderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(The_Prowler_Entity entity) {
+                return VariantTypes.skin("verdigris_prowler");
+            }
+        });
+        e.registerEntityRenderer(DelveVariants.MOSSBOUND_APTRGANGR.get(), ctx -> new Aptrgangr_Renderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(Aptrgangr_Entity entity) {
+                return VariantTypes.skin("mossbound_aptrgangr");
+            }
+        });
+        e.registerEntityRenderer(DelveVariants.LODESTONE_GLADIATOR.get(), ctx -> new Kobolediator_Renderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(Kobolediator_Entity entity) {
+                return VariantTypes.skin("lodestone_gladiator");
+            }
+        });
+        e.registerEntityRenderer(DelveVariants.SCULKBOUND_GLADIATOR.get(), ctx -> new Kobolediator_Renderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(Kobolediator_Entity entity) {
+                return VariantTypes.skin("sculkbound_gladiator");
+            }
+        });
+        e.registerEntityRenderer(DelveVariants.BRAZEN_PROWLER.get(), ctx -> new The_Prowler_Renderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(The_Prowler_Entity entity) {
+                return VariantTypes.skin("brazen_prowler");
+            }
+        });
+        e.registerEntityRenderer(DelveVariants.BARROW_APTRGANGR.get(), ctx -> new Aptrgangr_Renderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(Aptrgangr_Entity entity) {
+                return VariantTypes.skin("barrow_aptrgangr");
+            }
+        });
+        e.registerEntityRenderer(DelveVariants.BRASS_PROWLER.get(), ctx -> new The_Prowler_Renderer(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(The_Prowler_Entity entity) {
+                return VariantTypes.skin("brass_prowler");
+            }
+        });
     }
 }

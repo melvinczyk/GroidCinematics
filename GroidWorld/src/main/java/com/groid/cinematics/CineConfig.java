@@ -49,7 +49,7 @@ public final class CineConfig {
     /** Memory orbs (docs/proposals/POST_AZAZEL.md): where they are found and how often. */
     public static final ForgeConfigSpec.BooleanValue MEMORY_REQUIRE_AZAZEL, ORB_CREATIVE_TAB;
     public static final ForgeConfigSpec.IntValue ORB_FAR_OVERWORLD, ORB_FAR_NETHER, ORB_FAR_END, ORB_RATING_MAX;
-    public static final ForgeConfigSpec.DoubleValue ORB_RATING_STEP, DELVE_LEVEL_SHARE, DELVE_LEVEL_PER_BLOCK;
+    public static final ForgeConfigSpec.DoubleValue ORB_RATING_STEP;
     public static final ForgeConfigSpec.DoubleValue LABYRINTH_CHANCE, DELVE_CHANCE, ORB_CHEST_CHANCE, ORB_UNQUIET_CHANCE, ORB_BOSS_CHANCE_MYTHIC, ORB_BOSS_CHANCE_ANCIENT, ORB_BOSS_CHANCE_ARTIFACT;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
     public static final ForgeConfigSpec.BooleanValue MONSTROSITY;
@@ -379,8 +379,6 @@ public final class CineConfig {
         ORB_FAR_END = b.comment("Blocks from the origin past which End chests can hold an Esoteric Memory Orb.").defineInRange("orbFarEnd", 8000, 500, 1000000);
         ORB_RATING_STEP = b.comment("An orb's rating goes up by one for each this share of the tier's far distance (orbFarOverworld and the like) it was found beyond it: 0.25 = every extra quarter. Rating raises the delve's Fragments (+12% each) and rewards (+8% each).").defineInRange("orbRatingStep", 0.25, 0.01, 10.0);
         ORB_RATING_MAX = b.comment("The highest orb rating.").defineInRange("orbRatingMax", 10, 1, 100);
-        DELVE_LEVEL_SHARE = b.comment("Delve foes are given an Auto Leveling level: this share of the level the orb's find distance would carry (distance x delveLevelPerBlock), up with depth and Pact. 0: leave Auto Leveling alone.").defineInRange("delveLevelShare", 0.12, 0.0, 1.0);
-        DELVE_LEVEL_PER_BLOCK = b.comment("Auto Leveling's 'Level increase per one block distance from spawn' in this pack's config (autoleveling-common.toml): keep them equal.").defineInRange("delveLevelPerBlock", 0.02375, 0.0, 10.0);
         ORB_CHEST_CHANCE = b.comment("Chance a far-out chest also holds an orb of its dimension's tier.").defineInRange("orbChestChance", 0.15, 0.0, 1.0);
         ORB_UNQUIET_CHANCE = b.comment("Chance any orb that drops is the Unquiet version (a harder memory with a richer reward).").defineInRange("orbUnquietChance", 0.1, 0.0, 1.0);
         ORB_BOSS_CHANCE_MYTHIC = b.comment("Chance an Apotheosis boss of Mythic rarity drops its dimension's orb (killed by a player).").defineInRange("orbBossMythic", 0.03, 0.0, 1.0);

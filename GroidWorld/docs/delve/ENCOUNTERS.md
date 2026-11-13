@@ -182,3 +182,42 @@ rows are each set's families; rejects are gone (Dwemer only loses its boss from 
 (Sanctum). Removed from miniboss lists: Kobolediator and Ignited Berserker (Asterion), Immortal Executioner and Golem (Copper), Frostbitten Golem and
 Mutant Snow Golem (Frozen; the Golem stays a nemesis), Resurrected Knight (Sanctum). Conditional rows are not wired. Draugr and Dwemer have no encounters
 roster yet (the Overlord is not a miniboss there).
+
+## Forms, one more type per set, wider elites (2026-11-13)
+
+**Forms** (`encounters.json` "forms", `Encounters.Form`, written by `make_encounters.py`'s `forms4`): every element has four, the same four shapes
+of fight under the set's own words, so one miniboss is four different fights. A miniboss, guardian or optional boss (never the last boss) takes one
+half the time on the first floor and 85% after; a form is not seen twice in a run until its element's four are spent, and only one whose moves the
+room can hold is drawn. Its prefix goes before the name ("Glacial Rime-Bound Aptrgangr"), its moves and phase join the kit:
+
+| form | stats | adds |
+|---|---|---|
+| bulwark (Glacial, Gilded, Riveted, Granite, Plated, Lead-Lined, Slate-Bound, Bronze-Clad, Ash-Clad) | x1.35 health, x0.9 damage, x0.88 speed, +6 armour | slam; a ward at half |
+| frenzy (Ravening, Scarab-Mad, Overdriven, Shattering, Overcharged, Mutagenic, Shrieking, Bloodmad, Soul-Starved) | x0.85 health, x1.2 damage, x1.15 speed, moves 25% sooner | charge; faster still at 40% |
+| caller (Wight-Calling, Grave-Calling, Foreman, Moss-Calling, Coil-Calling, Hive-Calling, Echo-Calling, Legion-Calling, Candle-Calling) | x1.1 health | rite; two adds at two thirds |
+| storm (Hailborn, Sandstorm, Sparkstorm, Rockfall, Polestorm, Fallout, Deepdark, Greek-Fire, Soulstorm) | x1.05 health, moves 10% sooner | storm and barrage; bad ground from two thirds |
+
+**A variant type of our own for every set** (ten, `compat/cataclysm|eeeab/delve/DelveVariants`, skins by `make_delve_skins.py`), each a miniboss
+and a guardian of its set:
+
+| id | base | set | name |
+|---|---|---|---|
+| rime_executioner | eeeabsmobs:immortal_executioner | Frozen | Rimeclad Executioner |
+| gilded_gladiator | cataclysm:kobolediator | Tomb | Gilded Gladiator |
+| verdigris_prowler | cataclysm:the_prowler | Copper | Verdigris Prowler |
+| mossbound_aptrgangr | cataclysm:aptrgangr | Stone Labyrinth | Moss-Bound Aptrgangr |
+| lodestone_gladiator | cataclysm:kobolediator | Magnetic | Lodestone Gladiator |
+| blighted_executioner | eeeabsmobs:immortal_executioner | Toxic | Blighted Executioner |
+| sculkbound_gladiator | cataclysm:kobolediator | Ancient Keep | Sculk-Bound Gladiator |
+| brazen_prowler | cataclysm:the_prowler | Asterion | Brazen Prowler |
+| barrow_aptrgangr | cataclysm:aptrgangr | Draugr | Barrow Aptrgangr; as a boss, the Barrow-King (the set's optional boss) |
+| brass_prowler | cataclysm:the_prowler | Dwemer | Brass Prowler; as a boss, Brass Prowler Prime (the set's optional boss) |
+
+Draugr and Dwemer had no optional boss; now they do.
+
+**Elites** (`themes.json`): every set has three to five (Dwemer three), from its own families: added Reanimated and Scorpion (Tomb), Relic
+Observer and Dicer (Magnetic), Corpor and Banshee (Sanctum), Brass Roller (Dwemer), Draugr Scourge and Cursed Armor (Draugr), Elite Draugr
+(Frozen), Amalgam (Toxic), Flame Construct (Copper), Ambusher (Stone), Underzealot (Keep). The director never draws the same elite twice running.
+
+**Placement fixes**: a set's fallback boss (one with no variant) and a trial boss as optional boss were set down at the room's centre with no check;
+both now stand on the arena spot, fitted clear of walls (`Spawner.fit`).

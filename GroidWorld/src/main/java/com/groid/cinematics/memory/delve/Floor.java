@@ -61,6 +61,8 @@ final class Floor {
         Bounty bounty = Bounty.NONE;
         /** The named foe of a miniboss, guardian, optional boss or boss room: an {@link Encounters} variant id, or null (the set has none). */
         @Nullable String foe;
+        /** The foe's form (docs/delve/ENCOUNTERS.md, "Forms"), or null: it fights as it is. */
+        @Nullable String form;
         boolean cleared, visited, visitedHazards;
         /** Left calm on purpose (FloorLife): nothing but the room, a breather. */
         boolean calm;

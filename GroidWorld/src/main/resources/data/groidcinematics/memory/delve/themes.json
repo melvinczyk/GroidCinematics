@@ -1157,7 +1157,8 @@
       "elites": [
         "groidcinematics:brave",
         "more_critters:custodian",
-        "groidcinematics:deepslate_sentinel"
+        "groidcinematics:deepslate_sentinel",
+        "alexscaves:underzealot"
       ],
       "boss_room": "arena",
       "flow": {
@@ -3250,7 +3251,8 @@
       "elites": [
         "skarrier_mobs:viruleon",
         "alexscaves:brainiac",
-        "alexscaves:nucleeper"
+        "alexscaves:nucleeper",
+        "more_critters:amalgam"
       ],
       "flow": {
         "link_min": 1,
@@ -4533,7 +4535,9 @@
       ],
       "elites": [
         "cataclysm:kobolediator",
-        "cataclysm:wadjet"
+        "cataclysm:wadjet",
+        "arkane_domains:reanimated",
+        "enemyexpansion:scorpion"
       ],
       "flow": {
         "link_min": 1,
@@ -5590,7 +5594,8 @@
       "elites": [
         "illageandspillage:factory",
         "eeeabsmobs:relic_ripper",
-        "cataclysm:the_prowler"
+        "cataclysm:the_prowler",
+        "ydtwo:flame_construct"
       ],
       "flow": {
         "link_min": 1,
@@ -6677,7 +6682,8 @@
       "elites": [
         "cataclysm:royal_draugr",
         "groidcinematics:sm_icyenderman",
-        "cataclysm:aptrgangr"
+        "cataclysm:aptrgangr",
+        "cataclysm:elite_draugr"
       ],
       "flow": {
         "link_min": 1,
@@ -7638,7 +7644,8 @@
       "elites": [
         "dungeonnowloading:garhold",
         "dungeonnowloading:ballista_golem",
-        "dungeonnowloading:spawner_carrier"
+        "dungeonnowloading:spawner_carrier",
+        "legendary_monsters:ambusher"
       ],
       "flow": {
         "link_min": 1,
@@ -8421,7 +8428,9 @@
       ],
       "elites": [
         "alexscaves:magnetron",
-        "alexscaves:boundroid"
+        "alexscaves:boundroid",
+        "eeeabsmobs:relic_observer",
+        "opposing_force:dicer"
       ],
       "flow": {
         "link_min": 1,
@@ -8532,7 +8541,9 @@
       ],
       "elites": [
         "bygonenether:wither_skeleton_knight",
-        "netherexp:apparition"
+        "netherexp:apparition",
+        "bygonenether:corpor",
+        "netherexp:banshee"
       ],
       "rooms": [
         {
@@ -10143,7 +10154,8 @@
       ],
       "elites": [
         "groidcinematics:myth_automaton",
-        "groidcinematics:mb_dwarven_spider_guardian"
+        "groidcinematics:mb_dwarven_spider_guardian",
+        "groidcinematics:brass_roller"
       ],
       "flow": {
         "link_min": 1,
@@ -10627,7 +10639,9 @@
       ],
       "elites": [
         "groidcinematics:mb_infernal_draugr",
-        "groidcinematics:mb_draugr_wight"
+        "groidcinematics:mb_draugr_wight",
+        "groidcinematics:mb_draugr_scourge",
+        "majruszsdifficulty:cursed_armor"
       ],
       "flow": {
         "link_min": 1,

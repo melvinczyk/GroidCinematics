@@ -7,12 +7,12 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * An orb's rating (docs/delve/RATING.md): how far out it was found, measured against the configured "far" distance for its tier (orbFarOverworld and the like). Each
- * {@code orbRatingStep} (a share of that distance) beyond it adds one point, to {@code orbRatingMax}. The rating raises the delve's Fragments and rewards; the mob level the delve
- * stamps follows the distance itself, the way Auto Leveling's own levels follow the distance from spawn. An orb with no distance is a rating 0.
+ * {@code orbRatingStep} (a share of that distance) beyond it adds one point, to {@code orbRatingMax}. The rating raises the delve's Fragments and rewards and, a little, its foes'
+ * health and damage ({@link #boost}). An orb with no distance is a rating 0.
  */
 public final class Rating {
     private static final String TAG = "groid_found";
-    public static final double FRAGMENTS = 0.12, REWARDS = 0.08, LEVEL_PER_DEPTH = 0.04, LEVEL_PER_PACT = 0.04;
+    public static final double FRAGMENTS = 0.12, REWARDS = 0.08, HP_PER_POINT = 0.05, DMG_PER_POINT = 0.03, HP_PER_PACT = 0.03, DMG_PER_PACT = 0.02;
 
     private Rating() {}
 
@@ -46,19 +46,18 @@ public final class Rating {
         return Math.min(max, (int) Math.floor(over / step));
     }
 
-    /** The distance that counts: capped where the top rating ends, so a very far orb is not a spike. An orb with none is taken as found at the minimum. */
-    static double counted(double far, double step, int max, int blocks) {
-        if (blocks <= 0) return far;
-        return Math.min(blocks, far * (1 + step * max));
+
+    /** The orb's rating and the Pact on top of the delve's own depth ramp: health and damage multipliers for every foe. Auto Leveling has no say in the memory realm. */
+    public static Boost boost(OrbTier tier, int blocks, int pact) {
+        return boost(tier == null ? 0 : of(tier, blocks), pact);
     }
 
-    /** The Auto Leveling level the delve gives its foes: the level that distance would carry, a share of it (delveLevelShare), up with depth (0-17) and Pact. 0: leave levels alone. */
-    public static int level(OrbTier tier, int blocks, int depth, int pact) {
-        return level(counted(far(tier), CineConfig.ORB_RATING_STEP.get(), CineConfig.ORB_RATING_MAX.get(), blocks), CineConfig.DELVE_LEVEL_PER_BLOCK.get(), CineConfig.DELVE_LEVEL_SHARE.get(), depth, pact);
+    static Boost boost(int rating, int pact) {
+        return new Boost(1 + HP_PER_POINT * rating + HP_PER_PACT * pact, 1 + DMG_PER_POINT * rating + DMG_PER_PACT * pact);
     }
 
-    static int level(double counted, double perBlock, double share, int depth, int pact) {
-        if (share <= 0) return 0;
-        return (int) Math.max(1, Math.round(counted * perBlock * share * (1 + LEVEL_PER_DEPTH * depth) * (1 + LEVEL_PER_PACT * pact)));
+    /** Health and damage multipliers ({@link #boost}). */
+    public record Boost(double hp, double dmg) {
+        public static final Boost NONE = new Boost(1, 1);
     }
 }
