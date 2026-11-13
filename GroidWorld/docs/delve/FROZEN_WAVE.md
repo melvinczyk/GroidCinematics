@@ -115,3 +115,12 @@ check clean, `palette_check.py` passes both. Not exported, no animations yet: sh
 - **Known weak points to judge**: from a distance the chains read as stripes more than links; the keys' teal gem is busy beside the lantern
   (rule 22); from the front he is still close to the Royal Draugr (the coat is open there to show the family's wrappings); the block is
   still boxy from straight ahead.
+
+## Round 2 (2026-11-13): the weak points fixed
+
+`frozen_wave/models_v2.png`. Chains are open links now (four bars round a hole, front-on and side-on in turn, `link()`), hung clear of the
+coat; the keys' teal gem and glints re-toned onto the sprite's own iron greys (`refs/cataclysm/strange_key_iron.png`), so the lantern is his
+only cyan besides his eyes; the coat is closed at the front but for a gold-edged strip of the family's wrappings, with front tails on their
+own bones and a high collar behind the head; the block has facets turned off its front and back, crystals leaning off its sides low and high,
+and a bevelled top. Both now carry the Draugr's eye layer in the glowmask (Prisoner: eyes; Cellmaster: eyes and lantern). Checks: symmetric,
+`palette_check.py` ok.

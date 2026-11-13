@@ -36,6 +36,22 @@ def host_royal_draugr():
     return Variant('royal_draugr', rows=64)
 
 
+def _eyes(v, layer):
+    """The host's eye layer (Cataclysm draws a draugr's eyes as an emissive layer) copied into our glowmask: its one lit point (rule 7)."""
+    import glob, zipfile
+    jar = sorted(glob.glob(os.path.join(K.MODS, 'L_Enders_Cataclysm*.jar')))[-1]
+    with zipfile.ZipFile(jar) as z, z.open('assets/cataclysm/textures/entity/draugar/' + layer) as f:
+        im = Image.open(f).convert('RGBA')
+    sx, sy = v.p.base_size[0] / im.width, v.p.base_size[1] / im.height
+    for y in range(im.height):
+        for x in range(im.width):
+            q = im.getpixel((x, y))
+            if q[3] > 0:
+                for dy in range(int(sy)):
+                    for dx in range(int(sx)):
+                        v.p.gx[int(x * sx) + dx, int(y * sy) + dy] = q
+
+
 def _antlers(v):
     """The host's antler planes are unequal (10 wide on one side, 6 on the other): the larger one, mirrored, on both sides (rule 10)."""
     head = v.bones()['head']
@@ -55,12 +71,18 @@ def frostbound_prisoner():
     v.neutral(*POSED)
     _antlers(v)
     v.skin([('head', 'host'), ('maw', 'host'), ('arm', 'host'), ('leg', 'host'), ('body', 'host')])
+    _eyes(v, 'draugr_layer.png')
     # the ice block: its own bone under the body (hidden when it shatters), pivot at the hips
     ice = v.bone('ice_block', 'body', [0, 12, 0])
     v.cube(ice, [-7, 12, -5], [14, 12, 10], ICE)                                    # the core
     v.cube(ice, [-8, 17, -5.5], [16, 8, 11], ICE)                                   # wider at the shoulders, where it froze round the arms
     v.cube(ice, [-6, 10.5, -4.5], [12, 6, 9], ICE)                                  # narrower at the hips
     v.pair(ice, ice, [5.5, 19.5, -4], [3, 5, 8], ICE)                               # chunks over the shoulders
+    v.pair(ice, ice, [0.6, 12.5, -6.6], [6, 10, 1.4], ICE, rotation=[0, -14, 0])      # facets turned off the front and back faces
+    v.pair(ice, ice, [0.6, 13.5, 5.2], [5, 8, 1.4], ICE, rotation=[0, 14, 0])
+    v.pair(ice, ice, [7.6, 13, -3], [2.6, 6, 6], ICE, rotation=[0, 0, -18])           # crystals off the sides, low
+    v.pair(ice, ice, [8.4, 18, -2], [2.2, 5, 4], ICE, rotation=[0, 0, 22])            # and high, leaning out
+    v.cube(ice, [-6.8, 24.2, -4.6], [13.6, 1.4, 9.2], ICE)                             # a bevelled top round the neck
     v.cube(ice, [-8.2, 23.4, -5.7], [16.4, 3, 11.4], 'sw/cat_frost')                # the frost cap, its drips running down
     for x, h in ((5, 3), (2, 2), (-1, 3)):                                          # icicle teeth along the front and back bottom edges
         v.pair(ice, ice, [x, 9.5 - (h - 2), -5.5], [1, h, 1], 'frost/soft@head')
@@ -103,7 +125,7 @@ def prisoner_cracks(png_in, geo, out_prefix):
 
 def cellmaster():
     """The Cellmaster, Keeper of the Kept (Cataclysm Royal Draugr, render scale 1.5): the gaoler chained to the prisoners he guards. A black
-    steel coat (back and side panels, open at the front over the Royal Draugr's own gold-trimmed wrappings) with a frosted hem, a collar yoke
+    steel coat closed at the front but for a gold-edged strip of the Royal Draugr's own wrappings, a high collar behind the head with a frosted hem, a collar yoke
     with three chains down his back (a centre one and a mirrored pair: in the fight they run to the prisoners), the Royal's gold pauldron on
     both shoulders, a ring of keys at each hip (Cataclysm's strange key), a soul lantern at the centre of his belt, a black steel crest on the
     antlered helm. Lit: the lantern and his eyes."""
@@ -114,10 +136,18 @@ def cellmaster():
     # the Royal's gold pauldron sits on one shoulder only: gone, black steel pauldrons with a thin gold rim on both (rules 10, 20)
     B['right_arm_r1']['cubes'] = []
     v.skin([('head', 'host'), ('maw', 'host'), ('arm', 'host'), ('leg', 'host'), ('body', 'host')])
+    _eyes(v, 'draugr_layer.png')                                                      # the Royal shares the Draugr's layout and eyes
 
     # the coat: black steel over his back and sides, open at the front; the long tails on their own bones (they sway, never cut the legs)
     v.cube('body', [-4.7, 12, 2.0], [9.4, 12.4, 0.8], 'sw/cat_steel')                # back
     v.pair('body', 'body', [4.0, 12, -2.2], [0.8, 12.4, 4.2], 'sw/cat_steel')         # sides
+    v.pair('body', 'body', [1.1, 12, -2.8], [3.7, 11.6, 0.8], 'sw/cat_steel')         # the fronts, closed but for a strip of the family's wrappings
+    v.pair('body', 'body', [1.0, 12, -2.95], [0.5, 11.6, 0.9], 'gold/soft@body')      # gold edging down the opening
+    v.cube('body', [-5.2, 24.4, 1.4], [10.4, 5.6, 1.2], 'sw/cat_steel')               # the high collar behind his head
+    v.pair('body', 'body', [4.0, 24.4, -1.8], [1.2, 4.6, 3.4], 'sw/cat_steel')        # its sides, round the jaw
+    front_r, front_l = v.bone('coat_front_r', 'body', [2.4, 12, -2.4]), v.bone('coat_front_l', 'body', [-2.4, 12, -2.4])
+    v.pair(front_r, front_l, [0.9, 2.2, -2.9], [3.9, 9.8, 0.8], 'sw/cat_steel')        # the front tails, over the legs, on their own bones
+    v.pair(front_r, front_l, [0.8, 0.2, -3.0], [4.1, 3, 1.0], 'sw/cat_frost')
     back = v.bone('coat_back', 'body', [0, 12, 2.4])
     v.cube(back, [-4.7, 1.2, 2.0], [9.4, 10.8, 0.8], 'sw/cat_steel')
     v.cube(back, [-4.9, 0.2, 1.9], [9.8, 3, 1.0], 'sw/cat_frost')                      # the frosted hem
@@ -133,14 +163,16 @@ def cellmaster():
     # three chains from the yoke down his back (links front-on and side-on in turn: a real chain, not a bar); in the fight they run on to
     # the prisoners (drawn by code from the last link)
     chains = [v.bone('chain_c', 'body', [0, 23, 3.4]), v.bone('chain_r', 'body', [3.6, 23, 3.4]), v.bone('chain_l', 'body', [-3.6, 23, 3.4])]
-    for k, y in enumerate((20.4, 17.6, 14.8, 12.0, 9.2)):
-        size = [2.0, 3.0, 0.7] if k % 2 == 0 else [0.7, 3.0, 2.0]
-        z = 3.4 if k % 2 == 0 else 2.75
-        v.cube(chains[0], [-size[0] / 2, y, z], size, 'iron/calm@head')             # bright iron: the chains are his focal part (rule 22)
-        v.pair(chains[1], chains[2], [3.6 - size[0] / 2, y + 1.4, z], size, 'iron/calm@head')
+    for k, y in enumerate((19.6, 16.6, 13.6, 10.6, 7.6)):
+        for ch, x0, dy in ((chains[0], 0, 0), (chains[1], 3.6, 1.5)):
+            for part in link(k % 2 == 0, x0, y + dy, 3.9):
+                if ch is chains[0]:
+                    v.cube(ch, part[0], part[1], 'iron/calm@head')                  # bright iron: the chains are his focal part (rule 22)
+                else:
+                    v.pair(chains[1], chains[2], part[0], part[1], 'iron/calm@head')
     # keys at both hips: the strange key sprite as sprite-row cubes on an iron ring
     v.pair('body', 'body', [4.4, 9.6, -1.2], [0.6, 1.4, 1.4], 'iron/soft@head')
-    kr, kl = v.sprite_weapon(os.path.join(CAT, 'strange_key.png'), ('body', 'body'), grip=(3, 3), px=0.26, depth=0.4,
+    kr, kl = v.sprite_weapon(os.path.join(CAT, 'strange_key_iron.png'), ('body', 'body'), grip=(3, 3), px=0.26, depth=0.4,
                              hand=(4.9, 9.8, -0.5), tilt=60)
     kr['name'], kl['name'] = 'keys_r', 'keys_l'
     # the soul lantern at the centre of the belt
@@ -153,6 +185,17 @@ def cellmaster():
     v.cube('head', [-0.6, 32, -5.6], [1.2, 1.6, 9.2], 'sw/cat_steel')
     v.cube('head', [-0.4, 33.6, -4.6], [0.8, 1.0, 7.0], 'sw/cat_steel')
     return v
+
+
+def link(front, x, y, z):
+    """One open chain link centred at (x, z), its top at y + 3.2: two side bars and two end bars round a hole, facing front (in the x-y
+    plane) or side (in the z-y plane) so neighbours interlock. Returns [(origin, size)]."""
+    t, w, h = 0.5, 2.2, 3.2
+    if front:
+        return [([x - w / 2, y, z - t / 2], [t, h, t]), ([x + w / 2 - t, y, z - t / 2], [t, h, t]),
+                ([x - w / 2 + t, y + h - t, z - t / 2], [w - 2 * t, t, t]), ([x - w / 2 + t, y, z - t / 2], [w - 2 * t, t, t])]
+    return [([x - t / 2, y, z - w / 2], [t, h, t]), ([x - t / 2, y, z + w / 2 - t], [t, h, t]),
+            ([x - t / 2, y + h - t, z - w / 2 + t], [t, t, w - 2 * t]), ([x - t / 2, y, z - w / 2 + t], [t, t, w - 2 * t])]
 
 
 def frostbound_prisoner_freed():
