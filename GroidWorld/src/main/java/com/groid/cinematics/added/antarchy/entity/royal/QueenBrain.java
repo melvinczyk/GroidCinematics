@@ -1,6 +1,8 @@
 package com.groid.cinematics.added.antarchy.entity.royal;
 
 import com.groid.cinematics.added.antarchy.brain.Mind;
+import com.groid.cinematics.added.antarchy.brain.Reach;
+import com.groid.cinematics.added.antarchy.brain.Rig;
 import com.groid.cinematics.added.antarchy.brain.TargetRead;
 import com.groid.cinematics.added.antarchy.entity.royal.attack.RoyalAttackLane;
 import com.groid.cinematics.added.antarchy.entity.royal.attack.RoyalAttackScheduler;
@@ -41,6 +43,10 @@ final class QueenBrain {
     private final QueenEntity queen;
     final TargetRead read;
     final Mind mind;
+    final Reach reach;
+    final QueenKit kit;
+    private float aimYaw = Float.NaN;
+    private int groundTicks;
     private @Nullable String forced;
     private int exposed, outOfPhase, recentHits, recentHitsAt, blinkCooldown, reversal;
 
@@ -61,8 +67,33 @@ final class QueenBrain {
         mind.add("reversal", r -> r.ranged() && reversal <= 0 ? 8 : 0, r -> reversal()).cooldown(260);
         mind.add("orbit", r -> r.distance() <= 32 && queen.hasLineOfSight(r.target()) ? 4 + (r.fleeing() ? 3 : 0) : 0, r -> orbit()).cooldown(220);
         mind.add("echo_volley", r -> r.distance() >= 8 && r.distance() <= 48 ? 3 + (r.habit() != TargetRead.Dodge.STILL ? 3 : 0) : 0, r -> volley()).cooldown(90);
-        mind.add("blink", r -> blinkCooldown <= 0 ? 1 : 0, r -> blink()).cooldown(100);
+        // GROID (gem-fed, docs/GEMFED_OVERHAUL.md, the Queen): the flee-blink is gone; closed on, she blinks to the target's back and bites
+        // (QueenKit.blinkStrike). Her body blows measure their reach on her own rig at the renderer's scale (QueenReachTest).
+        this.reach = new Reach(queen, Rig.of("geo/antarchy/queen.geo.json", "animations/antarchy/queen.animation.json"), 2.0, LAG, "idle");
+        this.kit = new QueenKit(this, queen);
     }
+
+    boolean fits(String clip, List<Reach.Pt> limb, double from, double to, double radius, int turn) {
+        LivingEntity t = read.target();
+        return t != null && !Double.isNaN(reach.bestTurn(t, clip, limb, from, to, radius, turn));
+    }
+
+    /** Turn her (over the next ticks) by the amount that brings the limb's path through the target. */
+    void aim(String clip, List<Reach.Pt> limb, double from, double to) {
+        LivingEntity t = read.target();
+        double turn = t == null ? Double.NaN : reach.bestTurn(t, clip, limb, from, to, 5.0, 35);
+        aimYaw = Double.isNaN(turn) ? Float.NaN : queen.yBodyRot + (float) turn;
+    }
+
+    /** A move drives her body (a dive, a blink, The Hour Falls). */
+    boolean holdsBody() { return kit.holdsBody(); }
+
+    /** She lands only to fight on foot: the target on the ground within 20 for 3 s. */
+    boolean wantsGround() { return groundTicks >= 60; }
+
+    void expose(int ticks) { exposed = Math.max(exposed, ticks); }
+
+    DamageSource src() { return queen.damageSources().mobAttack(queen); }
 
     Set<String> moveNames() { return mind.names(); }
 
@@ -74,17 +105,29 @@ final class QueenBrain {
     void tick(@Nullable LivingEntity target) {
         read.tick(target);
         mind.tick();
+        groundTicks = target != null && target.onGround() && read.distance() <= 20 ? groundTicks + 1 : 0;
         if (exposed > 0) exposed--;
         if (outOfPhase > 0) outOfPhase--;
         if (blinkCooldown > 0) blinkCooldown--;
         if (!(queen.level() instanceof ServerLevel level)) return;
+        kit.tick(level);
+        if (!Float.isNaN(aimYaw)) {          // turning into a body blow
+            if (!queen.attackScheduler.laneBusy(RoyalAttackLane.BODY)) aimYaw = Float.NaN;
+            else {
+                float d = Mth.clamp(Mth.wrapDegrees(aimYaw - queen.yBodyRot), -10F, 10F);
+                queen.setYRot(queen.yBodyRot + d);
+                queen.yBodyRot += d;
+                queen.yHeadRot = queen.yBodyRot;
+            }
+        }
         tickEchoes(level);
         tickRings(level);
         if (reversal > 0) tickReversal(level);
         // a blink is a reflex, not a choice: when it is closed on or pressed she is gone
-        if (target != null && blinkCooldown <= 0 && outOfPhase <= 0 && (read.distance() < 9 || recentHits >= 2) && !queen.attackScheduler.laneBusy(RoyalAttackLane.BODY)) {
-            blink();
-            mind.cool("blink", 100);
+        if (target != null && blinkCooldown <= 0 && outOfPhase <= 0 && (recentHits >= 2 || read.edge() < 1 && (read.bearing() == TargetRead.Bearing.LEFT || read.bearing() == TargetRead.Bearing.RIGHT)) && !queen.attackScheduler.laneBusy(RoyalAttackLane.BODY)) {
+            blinkCooldown = 140;
+            recentHits = 0;
+            kit.blinkStrike();
         }
     }
 
@@ -93,6 +136,7 @@ final class QueenBrain {
         String f = forced;
         forced = null;
         mind.temperature(queen.phase() == RoyalBossEntity.Phase.THREE ? 1.6 : 1.2);
+        if (f == null) f = kit.react(read);         // REACT before ATTACK: under her, at her back
         return mind.act(read, f) != null;
     }
 
@@ -109,9 +153,11 @@ final class QueenBrain {
         if (queen.tickCount - recentHitsAt > 40) recentHits = 0;
         recentHits++;
         recentHitsAt = queen.tickCount;
+        Entity by = source.getEntity();
+        kit.hurt(by != null ? by.position() : queen.position(), dealt);
     }
 
-    private boolean begin(String id, int ticks, @Nullable String clip, IntConsumer tick, Runnable end) {
+    boolean begin(String id, int ticks, @Nullable String clip, IntConsumer tick, Runnable end) {
         return queen.beginRoyalAttack(id, RoyalAttackLane.BODY, 1, 0, ticks, 0, new RoyalAttackScheduler.Action() {
             public void onStart() {
                 if (clip != null) queen.triggerAnim("brain_action", clip);
@@ -127,12 +173,12 @@ final class QueenBrain {
         });
     }
 
-    private float dmg(float k) {
+    float dmg(float k) {
         return queen.royalAttackDamage() * k;
     }
 
-    private boolean foe(LivingEntity e) {
-        return e != queen && e.isAlive() && queen.canDamageWithRoyalAttack(e) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()));
+    boolean foe(LivingEntity e) {
+        return e != queen && e.isAlive() && !(e instanceof com.groid.cinematics.added.antarchy.entity.ManticoreEntity) && queen.canDamageWithRoyalAttack(e) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()));
     }
 
     // ---- Echo
@@ -177,35 +223,6 @@ final class QueenBrain {
                 level.addFreshEntity(RoyalElementalProjectileEntity.create(level, queen, RoyalBeamElement.DREAM_FIRE, head.add(dir.scale(2)), dir));
             }
         }, () -> {});
-    }
-
-    // ---- Blink
-
-    private void blink() {
-        LivingEntity t = read.target();
-        if (t == null || !(queen.level() instanceof ServerLevel level)) return;
-        blinkCooldown = 100;
-        recentHits = 0;
-        Vec3 from = queen.position();
-        Vec3 away = from.subtract(t.position()).multiply(1, 0, 1);
-        if (away.lengthSqr() < 1e-4) away = new Vec3(1, 0, 0);
-        away = away.normalize();
-        Vec3 dest = null;
-        for (int i = 0; i < 8 && dest == null; i++) {
-            double a = Math.toRadians((i % 2 == 0 ? 1 : -1) * (60 + 15 * (i / 2)));
-            Vec3 d = new Vec3(away.x * Math.cos(a) - away.z * Math.sin(a), 0, away.x * Math.sin(a) + away.z * Math.cos(a));
-            Vec3 p = t.position().add(d.scale(16 + queen.getRandom().nextInt(6))).add(0, 9, 0);
-            if (level.noCollision(queen, queen.getBoundingBox().move(p.subtract(from)))) dest = p;
-        }
-        if (dest == null) return;
-        echo();
-        queen.triggerAnim("brain_action", "blink");
-        AntarchyProp.spawn(level, "queen_hourglass_shards", from.add(0, 8, 0), queen.getRandom().nextFloat() * 360, 0, 2.2F, 20, queen).play("shatter");
-        level.sendParticles(ParticleTypes.REVERSE_PORTAL, from.x, from.y + 8, from.z, 80, 6, 4, 6, 0.2);
-        queen.teleportTo(dest.x, dest.y, dest.z);
-        level.playSound(null, from.x, from.y, from.z, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 4F, 0.5F);
-        level.playSound(null, dest.x, dest.y, dest.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 4F, 0.5F);
-        outOfPhase = 20;
     }
 
     // ---- Heavy and light

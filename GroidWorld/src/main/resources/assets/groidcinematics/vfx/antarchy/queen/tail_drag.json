@@ -1,0 +1,48 @@
+{
+ "layers": [
+  {
+   "tex": "dust",
+   "blend": "alpha",
+   "emit": {
+    "burst": 14
+   },
+   "shape": {
+    "type": "line",
+    "len": 6
+   },
+   "offset": [
+    0,
+    0.4,
+    0
+   ],
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.2,
+     0.5
+    ],
+    "spread": 60
+   },
+   "life": [
+    16,
+    28
+   ],
+   "size": [
+    1.2,
+    2.4
+   ],
+   "drag": 0.9,
+   "color": "#a99a86",
+   "alpha": [
+    [
+     0,
+     0.7
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}
