@@ -59,7 +59,8 @@ public final class Hall {
      */
     record Ground(List<ResourceLocation> templates, List<BlockPos> offsets, @Nullable ResourceLocation processors, int px, int pz, BlockPos size, boolean bossInside, int bx, int bz) {}
 
-    public record Shrine(String tier, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground) {
+    /** {@code legend}: a Legendary Boss's id (added/legend): the fight is its Monument and trial (LegendArena), the legend stepping out of its statue. */
+    public record Shrine(String tier, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend) {
         boolean sealed() {
             return boss == null || !ForgeRegistries.ENTITY_TYPES.containsKey(boss);
         }
@@ -80,6 +81,7 @@ public final class Hall {
         int slot = -1, gone;
         BlockPos arena;
         @Nullable Ground ground;
+        @Nullable com.groid.cinematics.added.legend.arena.LegendArena.Fight legend;   // a legend's Monument: its boss steps out a moment after the start
         UUID boss;
 
         Visit(UUID player, OrbTier credit, boolean unquiet) {
@@ -109,7 +111,8 @@ public final class Hall {
                 JsonObject s = e.getAsJsonObject();
                 String boss = s.get("boss").getAsString();
                 shrines.add(new Shrine(s.get("tier").getAsString(), boss.isEmpty() ? null : new ResourceLocation(boss), s.get("name").getAsString(), rel(s.getAsJsonArray("pos")),
-                        s.has("summon") ? s.get("summon").getAsString() : "", s.has("arena") ? ground(s.getAsJsonObject("arena")) : null));
+                        s.has("summon") ? s.get("summon").getAsString() : "", s.has("arena") && s.getAsJsonObject("arena").has("pieces") ? ground(s.getAsJsonObject("arena")) : null,
+                        s.has("arena") && s.getAsJsonObject("arena").has("legend") ? s.getAsJsonObject("arena").get("legend").getAsString() : null));
             }
         } catch (Exception ex) {
             GroidCinematics.LOG.error("[hall] cannot read memory/hall.json", ex);
@@ -424,6 +427,24 @@ public final class Hall {
         v.arena = o;
         v.ground = s.ground;
         LivingEntity boss;
+        if (s.legend != null) {                                                   // a legend's Monument: built, the trial begun; the legend steps out in ~3 s (tick)
+            var legend = com.groid.cinematics.added.legend.arena.LegendArena.legend(s.legend);
+            if (legend != null) {
+                v.legend = com.groid.cinematics.added.legend.arena.LegendArena.begin(mem, o, legend, p);
+                Vec3 at = v.legend.start();
+                p.teleportTo(mem, at.x, at.y, at.z, 0f, 0f);
+                v.fighting = s;
+                v.paid = paid;
+                v.boss = null;
+                v.start = p.server.overworld().getGameTime();
+                v.gone = 0;
+                Records.of(p.server, p.getUUID(), s.boss).tries++;
+                Records.changed(p.server);
+                title(p, Component.literal(s.name).withStyle(ChatFormatting.DARK_RED), Component.literal("A memory, one on one").withStyle(ChatFormatting.GRAY));
+                mem.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, 0.8f);
+                return;
+            }
+        }
         if (s.ground != null) {                                                   // the boss's own arena
             BlockPos c = o.offset(-s.ground.size().getX() / 2, 0, -s.ground.size().getZ() / 2);
             v.arena = c;
@@ -555,7 +576,14 @@ public final class Hall {
     }
 
     private static void clear(ServerLevel mem, Visit v, boolean world) {
-        if (v.arena != null && v.ground != null) {
+        if (v.legend != null) {                                                   // the legend's Monument: its Domain's blocks back, then the whole footprint
+            var f = v.legend;
+            v.legend = null;
+            ServerPlayer p = mem.getServer().getPlayerList().getPlayer(v.player);
+            com.groid.cinematics.added.legend.arena.LegendArena.end(f, p);
+            AABB box = f.box();
+            clearBox(mem, BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ));
+        } else if (v.arena != null && v.ground != null) {
             AABB box = new AABB(v.arena, v.arena.offset(v.ground.size())).inflate(4);
             for (Entity e : mem.getEntities((Entity) null, box.inflate(16), e -> !(e instanceof ServerPlayer))) e.discard();
             clearBox(mem, BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ));
@@ -616,7 +644,18 @@ public final class Hall {
         for (Visit v : new ArrayList<>(VISITS.values())) {
             ServerPlayer p = server.getPlayerList().getPlayer(v.player);
             if (p == null || mem == null) continue;
-            if (v.fighting != null) {
+            if (v.fighting != null && v.boss == null && v.legend != null) {     // waiting for the legend to step out of its statue
+                LivingEntity b = v.legend.boss();
+                if (b != null) {
+                    b.addTag(MemoryRealm.TAG);
+                    if (b instanceof Mob m) {
+                        m.setPersistenceRequired();
+                        m.setTarget(p);
+                    }
+                    v.boss = b.getUUID();
+                    Duel.begin(p, b, 1, 1, 0);
+                } else if (now - v.start > 20 * 15) lost(p, v, "The memory would not wake.");
+            } else if (v.fighting != null) {
                 Entity b = mem.getEntity(v.boss);
                 v.gone = b == null || !b.isAlive() ? v.gone + 1 : 0;
                 if (v.gone >= 60) won(p, v);                                // a death its event never showed: gone three seconds is a win

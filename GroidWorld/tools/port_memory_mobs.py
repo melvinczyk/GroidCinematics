@@ -25,7 +25,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from port_m3h import declare, centers   # the decompiler fixes the M3H port already needed
+from port_m3h import declare, centers, pattern_temps   # the decompiler fixes the M3H port already needed
 from port_unnamed import int_bools, copy, dump, TYPES
 
 MODS = {
@@ -119,35 +119,6 @@ def rewrite(s):
     s = re.sub(r'"%s:([\w.]+)"' % mid, r'"groidcinematics:%s_\1"' % p, s)
     s = re.sub(r'new ResourceLocation\("%s", (\w+)\)' % mid, r'new ResourceLocation("groidcinematics", "%s_" + \1)' % p, s)   # a name in a variable (playModSound)
     return s
-
-
-def pattern_temps(s):
-    """FernFlower spells `if (x() instanceof T t)` as `U name = x(); if (name instanceof ...)`, borrowing a name the method declares again later
-    ("variable agro is already defined"), or with an undeclared `varN`. The temp gets a name of its own up to the real declaration."""
-    lines = s.split('\n')
-    head = re.compile(r'\s+(public|private|protected)? ?(static )?(final )?\w[\w<>, .?\[\]]* \w+\(.*\) (throws [\w., ]+ )?\{$')
-    n = 0
-    for i, l in enumerate(lines):
-        m = re.match(r'(\s*)(Level|Entity|LivingEntity|Object|Player|LevelAccessor) (\w+) = ', l) or re.match(r'(\s*)()(var\d+) = ', l)
-        if not m:
-            continue
-        name = m.group(3)
-        j = i + 1
-        while j < len(lines) and not head.match(lines[j]) and not re.search(r'(^|[\s(])(?!(?:return|else|new|case|throw|instanceof|yield)\b)[A-Za-z_][\w<>.,?\[\]]* %s\s*(=(?!=)|;|:)' % name, lines[j]):
-            j += 1
-        undeclared = not m.group(2)
-        if j >= len(lines) or head.match(lines[j]):
-            if not undeclared or not re.search(r'\b%s instanceof ' % name, lines[i + 1] if i + 1 < len(lines) else ''):
-                continue
-            j = i + 2                                   # varN = x(); if (varN instanceof T t): those two lines only
-        n += 1
-        t = '_pm%d' % n
-        lines[i] = re.sub(r'\b%s\b' % name, t, lines[i], count=1)
-        if undeclared:
-            lines[i] = lines[i].replace(t + ' = ', 'Object ' + t + ' = ', 1)
-        for k in range(i + 1, j):
-            lines[k] = re.sub(r'(?<![.\w])%s\b' % name, t, lines[k])
-    return '\n'.join(lines)
 
 
 def post(s):

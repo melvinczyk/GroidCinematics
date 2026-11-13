@@ -106,7 +106,7 @@ public class ISIceSpikeEntity extends AbstractArrow implements ItemSupplier {
             if (this.groundTicks >= 80) {
                Object _pm1 = this.level();
                if (_pm1 instanceof ServerLevel) {
-                  ServerLevel sLevel = (ServerLevel)var2;
+                  ServerLevel sLevel = (ServerLevel)_pm1;
                   sLevel.sendParticles(ParticleTypes.ITEM_SNOWBALL, this.getX(), this.getY(), this.getZ(), 10, 0.2D, 0.2D, 0.2D, 0.05D);
                }
 
