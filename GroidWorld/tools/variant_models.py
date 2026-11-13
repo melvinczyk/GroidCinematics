@@ -291,6 +291,20 @@ def skull_herald():
     return v
 
 
+def herald_head():
+    """The Skull Herald's head once it comes off (a mob of its own): the helmed skull with its horns and crest, a soul flame trailing from
+    the neck (a soul-fire effect at the neck_flame bone, not cubes: MOB_ART's no solid-colour lights). Same painting as the body; the head floats with its centre a block up."""
+    v = skull_herald()
+    keep = {'Head'}
+    v.g['bones'] = [b for b in v.g['bones'] if b['name'] in keep]
+    v.added = [c for b in v.g['bones'] for c in b.get('cubes', []) if any(c is a for a in v.added)]
+    hd = v.bones()['Head']
+    hd.pop('parent', None)
+    v.bone('neck_flame', 'Head', [0, 23, 0])      # an anchor only: the flame is a soul-fire effect drawn there in game (docs/VFX.md)
+    v.shift(-12)
+    return v
+
+
 def cairnbearer():
     """Cairnbearer (Draugr): a hunched giant of the barrow carrying its own burial chest on its back (Mebahel's draugr chest, whole, with its
     own painting), held by straps over both shoulders; both forearms bound in cairn stones for fists."""
@@ -325,5 +339,6 @@ MODELS = {
     'wraith_lord': wraith_lord,
     'frost_volva': frost_volva,
     'skull_herald': skull_herald,
+    'herald_head': herald_head,
     'cairnbearer': cairnbearer,
 }

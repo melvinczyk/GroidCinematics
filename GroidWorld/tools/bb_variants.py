@@ -5,6 +5,10 @@ geometry and hand-painted texture on disk, import into Blockbench one project at
   python3 tools/bb_variants.py host <geo.json> <texture.png> <out.png>     four views of a host as it ships (study it first)
   python3 tools/bb_variants.py sheet <id> <out.png>                        four views of a variant
   python3 tools/bb_variants.py sheets <out_dir> [id ...]                   every variant (or those named), one sheet each, Blockbench closed between
+  python3 tools/bb_variants.py anims <id> <out.png> [clip ...]             three frames of each clip (or those named), from the front three-quarter
+  python3 tools/bb_variants.py export <id>|all                              geo, animations (GeckoLib plugin), texture and glowmask into the assets
+
+Animations come from the family's file (ANIM_MODULES: draugr_anims for the Draugr wave), keyed in editor values (docs/MOB_ART.md).
 """
 import json
 import os
@@ -58,6 +62,69 @@ def four(name, gp, tp, out, face=-1):
     D.close()
 
 
+ANIM_MODULES = ('draugr_anims',)
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src', 'main', 'resources', 'assets', 'groidcinematics')
+
+
+def clips(vid):
+    import importlib
+    for m in ANIM_MODULES:
+        mod = importlib.import_module(m)
+        if vid in mod.ANIMS:
+            return mod, mod.ANIMS[vid]()
+    raise KeyError('no animations for ' + vid)
+
+
+def build(vid):
+    import variant_models as V
+    b = V.MODELS[vid]()
+    gp, tp = b.finish(vid, TMP)
+    load_files(vid, gp, tp)
+    mod, cs = clips(vid)
+    for name, length, loop, bones in cs:
+        D.ev('var a = new Animation({name: %s, length: %s, loop: %s, snapping: 20}).add(); var K = %s; '
+             'for (var b in K) { var g = Group.all.find(g => g.name == b); if (!g) continue; var an = a.getBoneAnimator(g); '
+             'K[b].forEach(k => an.addKeyframe(k)); } true' % (json.dumps(name), length, json.dumps(loop), json.dumps(mod.blockbench(bones))))
+    return b, gp, tp, cs
+
+
+def anims(vid, out, names):
+    b, gp, tp, cs = build(vid)
+    lo, hi = bounds(gp)
+    mid = (lo[1] + hi[1]) / 2
+    d = max(hi[1] - lo[1], hi[0] - lo[0], hi[2] - lo[2]) * float(os.environ.get('ZOOM', 1.7)) + 6
+    cam = [0.7 * d, mid + 0.25 * d, b.face * 0.75 * d]
+    D.view('dw', 220, 220)
+    tiles = []
+    for name, length, loop, _ in cs:
+        if names and name not in names:
+            continue
+        for f in (0.3, 0.55, 0.85):
+            t = round(length * f, 3)
+            D.pose(name, t)
+            tiles.append(('%s %.2f' % (name, t), D.shot(cam, [0, mid, 0])))
+            time.sleep(0.25)
+    D.grid(tiles, 9, out, vid)
+    D.close()
+
+
+def export(vid):
+    b, gp, tp, cs = build(vid)
+    paths = {'geo': os.path.join(OUT, 'geo', 'delve'), 'animations': os.path.join(OUT, 'animations', 'delve'),   # the Dwemer constructs' layout
+             'textures': os.path.join(OUT, 'textures', 'entity', 'delve')}
+    for p in paths.values():
+        os.makedirs(p, exist_ok=True)
+    print(vid, bb_mcp.tool('geckolib_export_model', {'mode': 'compile', 'path': os.path.join(paths['geo'], vid + '.geo.json'), 'overwrite': True,
+                                                      'max_content_length': 0})[:100])
+    print(vid, bb_mcp.tool('geckolib_export_animations', {'mode': 'compile', 'path': os.path.join(paths['animations'], vid + '.animation.json'),
+                                                           'overwrite': True, 'max_content_length': 0})[:100])
+    Image.open(tp).save(os.path.join(paths['textures'], vid + '.png'))
+    g = Image.open(os.path.join(TMP, vid + '_glowmask.png'))
+    if g.getbbox():
+        g.save(os.path.join(paths['textures'], vid + '_glowmask.png'))
+    D.close()
+
+
 def main():
     cmd = sys.argv[1]
     if cmd == 'host':
@@ -76,6 +143,13 @@ def main():
             bad = V.asymmetric(b)
             print(vid, 'symmetric' if not bad else 'ASYMMETRIC %s' % bad[:4])
             four(vid, gp, tp, out, b.face)
+            time.sleep(1.0)
+    elif cmd == 'anims':
+        anims(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif cmd == 'export':
+        import variant_models as V
+        for vid in (list(V.MODELS) if sys.argv[2] == 'all' else sys.argv[2:]):
+            export(vid)
             time.sleep(1.0)
 
 

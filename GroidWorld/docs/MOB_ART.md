@@ -110,6 +110,18 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
    moves at rest). Then a forward lean adds to the arms' swing: lower the arm keys by the lean. Also keep a body twist small (about 10°)
    and turn the striking arm out by as much, or a straight-ahead thrust sweeps across the chest.
 7. **Scaling cubes in a geo stretches their box UVs** (see rule 11): scale in the renderer.
+8. **Mebahel's Draugr models are posed at rest** (arms turned 32° and -15°, the head tilted) and their shoulder pivots are not mirrored
+   (-4 and 5). Mirrored parts on such a rest read lopsided, and keys pile on top of the rest pose. *Hit:* the Draugr wave's first sheets.
+   *Fix:* `Variant.neutral()` clears rest rotations and `_biped()` (tools/variant_models.py) sets the shoulders to ±5.5; our clips key every
+   pose. *Check:* the front view of a sheet stands straight and mirrored.
+9. **A part hung from a pivot swings like an arm: forward and up is +X in the editor.** A horn, lantern or flail hanging down from its top
+   turns into the body at -X. *Hit:* the Draugr Jarl's horn went through his chest instead of to his mouth. *Check:* render the key frame
+   from the side.
+10. **Rigid gear follows the bone it rides.** A chest on the back stands straight up when the torso falls face down, and a 180° swing over
+    the head lands it upside down. *Fix:* counter-rotate the gear's own bone (the Cairnbearer's pack: `DEATH_R`, `PACK_R` in
+    tools/draugr_anims.py) and check the last frame against a floor (`side.py`-style render with a floor plane).
+11. **Small glowing cubes render as flat colour blocks** (no room for a painted rim). A flame or wisp is a VFX effect anchored at an empty
+    bone, not cubes. *Hit:* the Herald head's neck flame.
 
 ## Using Blockbench safely
 

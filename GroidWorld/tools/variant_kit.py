@@ -307,6 +307,10 @@ class Variant:
         self.cloned = set()
         self.p = Painter(tp, rows, width, library([(gp, tp)] + list(extra_sources)))
         self.host_png = tp
+        hg = tp[:-4] + '_glowmask.png'                     # the host's own lit pixels (Mebahel's eyes) stay lit
+        if os.path.exists(hg):
+            self.p.glow.paste(Image.open(hg).convert('RGBA'), (0, 0))
+            self.p.gx = self.p.glow.load()
 
     # -- bones --
     def bones(self):
