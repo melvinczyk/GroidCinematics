@@ -1396,6 +1396,7 @@ public final class Delve {
         level.playSound(null, c.center, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.7f, 0.8f);
         endEvents();
         fight = Fight.boss(level, c, theme, director, depth(), unquiet, rnd, host, p, m, List.of(), 1);
+        Norm.fight(m, Norm.stats(RoomKind.NEMESIS, Encounters.Tier.BOSS, null, depth(), director.boost(), unquiet));   // a trial boss in the optional room fits the run too
         offered = false;
         state = State.FIGHT;
         DelveEvents.fire(this, p, "room_start", null, build.power, false);
@@ -1484,6 +1485,8 @@ public final class Delve {
         if (level.getEntity(id == null ? new UUID(0, 0) : id) instanceof Mob m) {                   // the run's rule on top of the mod's own fight
             endEvents();
             fight = Fight.boss(level, c, theme, director, depth(), unquiet, rnd, host, p, m, bossRules, 1 + director.bonusTraits);
+            if (!MinotaurBout.ID.equals(theme.boss()))                                                 // the last boss fits the run too (docs/delve/NORMALIZE.md)
+                Norm.fight(m, Norm.stats(RoomKind.BOSS, Encounters.Tier.BOSS, null, depth(), director.boost(), unquiet));
             DelveEvents.fire(this, p, "room_start", null, build.power, false);
         }
     }
@@ -2752,6 +2755,11 @@ public final class Delve {
         closePick(p);
         Floor.Chamber best = null;
         for (Floor.Chamber c : floor.rooms) if (c.idx > 1 && !c.visited && c.kind != RoomKind.PASSAGE && (best == null || c.low.size() > best.low.size())) best = c;
+        Floor.Chamber arena = null;                                                                  // a room built as that kind of arena first: the roomiest may be too cramped for any foe
+        for (Floor.Chamber c : floor.rooms)
+            if (c.idx > 1 && !c.visited && c.piece != null && (c.piece.kinds().contains(kind) || kind == RoomKind.NEMESIS && c.piece.kinds().contains(RoomKind.MINIBOSS))
+                    && (arena == null || c.piece.space().clear() > arena.piece.space().clear())) arena = c;
+        if (arena != null && (kind == RoomKind.MINIBOSS || kind == RoomKind.NEMESIS)) best = arena;
         if (best == null) return "no room left";
         best.kind = kind;
         best.goal = kind == RoomKind.NEMESIS || kind == RoomKind.MINIBOSS ? Goal.BOSS : Goal.PURGE;

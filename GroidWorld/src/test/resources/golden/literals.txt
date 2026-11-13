@@ -1,4 +1,4 @@
-822	
+824	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -165,7 +165,7 @@
 1	 -60 0.5 -90 12
 1	 -60 3 
 1	 -96 
-12	 -> 
+13	 -> 
 1	 -> makes 
 1	 -> player 
 1	 -> success=
@@ -430,6 +430,7 @@
 1	 fights in the ledger (
 1	 finally down. 
 1	 first
+1	 first.
 1	 foe
 3	 foe 
 1	 foes
@@ -533,6 +534,7 @@
 1	 itself gives 
 1	 jigsaws placed, 
 1	 keeps an eye on you. Good. Two eyes, plus my glow.
+1	 keeps its delve numbers after a blow (
 1	 killed 
 1	 kills
 1	 laser pattern(s) loaded:
@@ -653,6 +655,8 @@
 1	 online, none near you.
 1	 online. Near you: 
 1	 open
+1	 orb
+1	 orb (or higher) for this memory.
 1	 orig
 2	 other
 1	 other chest
@@ -793,6 +797,7 @@
 1	 took 
 1	 topic, 
 1	 tracked; 
+1	 tries, not yet won
 1	 unchanged, 
 1	 units, throne at 
 1	 up.
@@ -811,6 +816,7 @@
 1	 with 
 1	 with effects to change
 2	 within 
+1	 won of 
 1	 won't last. Swap it, or mend it.
 2	 would not load
 1	 would sort that out.
@@ -826,8 +832,10 @@
 1	 |%s (%.1f %.1f %.1f) %.1fx%.1f
 4	 ~
 1	 ~-
-3	 · 
+6	 · 
 1	 · Deep
+1	 · costs 
+1	 · first time
 1	 × 
 1	 • 
 10	!
@@ -876,7 +884,7 @@
 1	%-9s parse=%-9s(%.1f) model=%-9s %.3f  -> %s%-9s %s   [%s]%n
 3	%.0f
 2	%.0f %.0f
-17	%.1f
+18	%.1f
 1	%.1f %.1f %.1f
 1	%.1f%%
 18	%.2f
@@ -884,7 +892,7 @@
 2	%.2f %.2f %.2f %.1f
 1	%.4f
 1	%.5f
-8	%02d
+9	%02d
 1	%02d:%02d:%03d
 1	%02x
 2	%03d
@@ -1086,7 +1094,7 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-74	)
+73	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1129,7 +1137,7 @@
 1	+1 heart
 1	+=
 33	,
-93	, 
+95	, 
 1	, Paladin third (untouched) 
 2	, about 
 1	, above you
@@ -1226,7 +1234,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-41	-
+42	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1293,6 +1301,7 @@
 1	. This world is 
 1	. Time to enchant something, before a creeper spends it for you.
 1	. Turbo is CPU-heavy: for a strong server only
+1	. Use again to enter.
 1	. You hold the crown.
 1	. You told me 
 1	. Your body is safe. /view stop to return
@@ -1441,6 +1450,7 @@
 1	/data/groidcinematics/memory/delve/oaths.json
 1	/data/groidcinematics/memory/delve/remembrance.json
 1	/data/groidcinematics/memory/delve/room_meta.json
+1	/data/groidcinematics/memory/hall.json
 1	/delve/
 1	/entities/
 1	/fights.json, stats.json)
@@ -1714,8 +1724,8 @@
 1	9nova_red
 1	9sweep_mad
 1	9x5
-32	:
-48	: 
+33	:
+49	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1771,6 +1781,7 @@
 1	: the same skills are back (
 1	: the strength effect is back
 1	: the tree is held
+1	: this memory is still forming.
 1	: timed action at 
 1	: timed out
 1	: trigger sound '
@@ -1917,6 +1928,7 @@
 1	A little. It fades. Slowly.
 1	A living target is required for this test.
 1	A mason of the stone cities
+1	A memory, one on one
 1	A merchant, and her mules
 1	A miner, lost below
 1	A minute left on your stuff. It's %s. Go!
@@ -2302,6 +2314,7 @@
 1	Below 1 makes him tankier without changing his health bar, which is
 2	Berserk
 1	Best
+1	Best 
 1	Best light-to-human ratio in the whole pack, this.
 1	Best time
 2	BestLife
@@ -2481,7 +2494,9 @@
 1	Chilled + Shock: rooted
 1	Chin Quake
 1	Choose a boon
+1	Choose a memory at its shrine
 1	Choose a relic
+1	Choose a shrine: an orb is spent only when you step through one.
 1	Choose your reward
 2	CinderBattleKind
 2	CinderClips
@@ -2557,6 +2572,7 @@
 1	Cooldown of the five Firelink orbs (right-click with the staff in the off hand), in seconds.
 2	CooldownTicks
 1	Cooling. Not cooled. There's a difference. Barely.
+3	Copper Monstrosity
 1	Cornelia is down, in the Ice Maze where the Deep is bound.
 1	Cosmic Entropy FBO: 0x
 1	Cosmic Flame armor
@@ -2788,6 +2804,7 @@
 1	Decline
 1	Deep breath. Mine, this time.
 1	Deep-veined
+1	Deepest Spawn
 1	Deepslate. Quiet, and a long way from the sun.
 1	Defend
 1	Defend 
@@ -3918,7 +3935,7 @@
 1	Hurt. And I'm good at holding it. It's the glow, it traps heat.
 2	HurtByTimestamp
 2	HurtTime
-3	I
+5	I
 1	I admire the commitment.
 1	I already brought 
 1	I also warn you of danger, comment on fights and crafts, and drop lore hints unprompted.
@@ -4118,15 +4135,15 @@
 1	I've lost you. Ask me again when you're ready.
 1	I've told you about: 
 132	IA
-3	II
-3	III
+5	II
+5	III
 1	IN CHAINS
 1	INFO
 1	INSTANCE
 1	INSTRUCTION
 1	INSTRUCTION: HOLD
 4	INVOKE
-3	IV
+5	IV
 1	IX
 1	Ice Pounce
 1	Ice Shard Barrage
@@ -4552,6 +4569,7 @@
 1	Maledictus_Entity
 1	Manners cost nothing. I'd know, I cost nothing either.
 3	ManticoreSummonCooldownTicks
+1	Marble Guardian
 2	Mark 
 1	Mark bursts on a Bleed: pays it out
 1	Marked 
@@ -4589,6 +4607,7 @@
 2	MelkorThroneY
 2	MelkorThroneYaw
 2	MelkorThroneZ
+1	Memory reclaimed
 1	Mender 
 1	Mention it when this config still has pre-1.1.0 balance defaults.
 1	Mercantile
@@ -4780,6 +4799,7 @@
 1	Netherite. I'd say shiny, but it's mostly dark. Very smart, though.
 1	Netherite. Shiny. I'm shinier.
 1	Neutral. A long way from done. That's the whole report.
+1	Never faced
 1	Never mind, then.
 1	Never shown if you have tuned any of them.
 1	New place. Same glow.
@@ -5454,8 +5474,10 @@
 1	Reserved/duplicate resource: 
 1	Resistance to knockback, 0 to 1. 1 is Minecraft's ceiling.
 1	Rest
+1	Rest at the Flame
 1	Rest in pieces.
 1	Rest\\nHeal 60%, lift a curse
+1	Rested. Use the Flame again to leave the hall.
 1	Restore failed: 
 2	RestoreDaylightCycle
 2	RestoreWeatherCycle
@@ -5620,6 +5642,8 @@
 1	Scylla: the Tide Wakes, the Tide Rises (2/3 health), the Deep Stirs (1/3 health), Tide Stilled (death).
 1	Scylla_Entity
 1	Sealed cache
+1	Sealed: beat 
+1	Sealed: still forming
 1	Search
 1	Search every setting...
 1	Search results from every section
@@ -6176,6 +6200,7 @@
 1	The Mark weakens (
 1	The Mech Monstrosity rises.
 1	The Memory Duel (docs/delve/DUEL.md), read at the start of every duel. player_ceiling: attribute id -> the most the player has of it in a duel 
+1	The Memory Hall
 1	The Minotaur comes through the north gate.
 1	The Minotaur could not be summoned.
 1	The Minotaur's arena stands around the origin (x, z within 61; floor y 54).
@@ -6313,6 +6338,7 @@
 1	The ground ahead is not loaded.
 1	The ground's pulling! Get out of the ring, or jump when it bursts!
 1	The guardian of the ocean is gone. Her soul was Helvar's all along.
+1	The hall could not be opened. Your orb is kept.
 1	The heaviest single effect; turn off if charges cause frame drops.
 1	The highest orb rating.
 1	The horse is down! The knight's up, and he's worse on foot. Watch his feet.
@@ -6329,8 +6355,9 @@
 1	The long way round
 1	The lunge itself happens either way.
 1	The mask is cracking. He split himself to rule better, and it shows.
-1	The memories are all taken. Try again in a moment.
+2	The memories are all taken. Try again in a moment.
 1	The memories do not stir.
+1	The memory fades.
 1	The memory realm and its orbs do not exist in the world until the True Azazel has fallen: no orb drops or lies in a chest, and none can be used. Off: always open (testing).
 1	The mind is broken. His body still sleeps beneath the Overworld, though.
 1	The moon's up. So are the dead, usually.
@@ -6421,6 +6448,7 @@
 1	This is a long one. Back off and heal if you need to; it isn't going anywhere.
 1	This is his total health, not per phase: the phase change fires at half.
 1	This is the bit where you find out what I do when I'm stumped: this.
+1	This memory would not come. Your orb is kept.
 1	This orb cannot open anything right now.
 1	This server's processor (
 1	This test requires a player target.
@@ -6445,13 +6473,14 @@
 1	Ticks per heat while seen
 2	TicksExisted
 1	Tidying you out. Books with books, ores with ores.
+2	Tier 
 1	Tiers: artifact, heirloom, esoteric
 1	Tiers: legionaries and zombies, then a Drummer and cavalry, then Charred Knights, then revenants and mutants.
 4	Time
 1	Time 
 1	Time of day he arrives at, in vanilla ticks.
 3	Time ran out
-1	Time ran out.
+2	Time ran out.
 1	Time to 
 1	Time's up!
 2	Timer
@@ -6611,7 +6640,7 @@
 1	Vortex
 1	Vosk
 1	Vosk (small, streaming: much less accurate than Whisper; 
-1	W
+7	W
 1	WAKING
 1	WALKED IN AGAIN     
 2	WANTED 
@@ -6784,10 +6813,12 @@
 1	WopFallenSnapUsed
 1	WopFallenVictor
 1	Words are cheap. But that's a start.
+1	World
 1	World camera hook did not run
 1	World days that pass before camps start to be found out in the world.
 1	World depth framebuffer is incomplete
 12	World events
+1	World memory
 1	Wow indeed. What did I miss?
 1	Wow. Okay.
 1	Wow. That was uncalled for.
@@ -6880,6 +6911,7 @@
 1	You look fine to me.
 1	You look terrible. Here, a spark.
 1	You may as well be talking to the wall. I'm just glowing at it.
+1	You need 
 1	You said it so easily. That's the part that stings.
 1	You sleep %s. If you sleep.
 1	You take the pig by its leash.
@@ -7471,8 +7503,10 @@
 1	[delve] {} cells walled where the floor showed the outside
 1	[delve] {} could not be made; {} is an elite fight
 1	[delve] {} ends ({}): {} points banked, {} paid, {} echoes, pact {}
+1	[delve] {} fits the run: {} health, {} damage, {} armour
 1	[delve] {} keeps 1x2: {}
 1	[delve] {} was not added
+1	[delve] {} {} held to its band: {} -> {}
 1	[delve] {}: no {} of {} fits {} (clear {}, head {})
 1	[dragon] 
 1	[dragon] adopted {} ({}, phase {}), home {}
@@ -7494,6 +7528,10 @@
 1	[facing=south]
 1	[fixtest] {}
 1	[forge] the champion cannot be drawn with the player renderer; drawing the plain body
+1	[hall] cannot read memory/hall.json
+1	[hall] the Memory Hall is placed at {}
+1	[hall] the structure memory/hall is missing
+1	[hall] {} could not be summoned; the orb is given back
 1	[heard] '%s' as %s %s (%s) regard %.1f
 1	[helvar] clean texture {}: {}
 1	[helvar] phantom sword: {}
@@ -7553,6 +7591,7 @@
 1	[memory] cannot read {}
 1	[memory] cannot read {}'s journal; kept at {}
 1	[memory] cannot settle {}'s journal
+1	[memory] cannot unsettle {}'s journal
 1	[memory] cannot write {}'s journal
 1	[memory] curios not cleared: {}
 1	[memory] curios not journaled: {}
@@ -7653,7 +7692,7 @@
 30	\\\\s+
 1	\\\\s+$
 12	\\\\|
-15	\\n
+16	\\n
 2	\\n    
 2	\\n+
 1	\\nAllowed: 
@@ -7881,7 +7920,7 @@
 1	_white
 1	_yellow
 18	a
-9	a 
+11	a 
 1	a Cave Dweller is out (
 1	a Pursuer
 1	a Seraph over the nearest village, and raids on players' bases.
@@ -8299,7 +8338,7 @@
 1	amp
 1	amphibianambient
 14	an
-2	an 
+3	an 
 1	an Abyss Watcher
 1	an Echo of Paimon
 2	an explosion
@@ -9429,7 +9468,7 @@
 2	back_step_1
 2	back_step_2
 2	backflip
-3	background
+4	background
 4	backhand
 3	backslash
 1	backstory
@@ -9721,7 +9760,7 @@
 2	berserker
 1	berserking
 1	beryl
-4	best
+6	best
 1	best day
 1	best friend
 1	best ghost
@@ -9770,7 +9809,7 @@
 1	big_dust_particle
 1	big_flame_ball_particle
 1	big_laser_hit
-3	billboard
+4	billboard
 2	bin
 15	binder
 1	binding_curse
@@ -9980,7 +10019,7 @@
 3	boros_breath
 2	boros_volley
 1	bos
-66	boss
+67	boss
 1	boss progress
 1	boss.antarchy.king.boundary_warning
 1	boss.antarchy.king.phase_three
@@ -10488,7 +10527,7 @@
 1	cease
 4	celebrate
 1	cell
-3	center
+4	center
 1	center_head
 11	centeredbod
 1	cerberus
@@ -11558,11 +11597,12 @@
 1	delveChance
 1	delve_%02d.png
 1	delve_anchored
-1	delve_elite
+2	delve_elite
 1	delve_exposed
 1	delve_flow_
 1	delve_hud
 3	delve_key_
+1	delve_norm
 1	delve_reflect
 1	delve_rooms
 1	delve_warded
@@ -12025,18 +12065,6 @@
 1	duds
 2	due
 4	duel
-1	duel: health held to the ceiling (
-1	duel: one blow takes at most the backstop (
-1	duel: own chestplate kept
-1	duel: own sword kept
-1	duel: still wearing the chestplate
-1	duel: the boss is a fixed duel boss
-1	duel: the clamp is off (
-1	duel: the eaten apple stays eaten (
-1	duel: the memory boss began
-1	duel: the sword is there once (
-1	duel: the win ends the memory
-1	duel_0.png
 2	dum
 4	dumb
 1	dumb ghost
@@ -13191,7 +13219,7 @@
 1	fixstats
 9	flag
 2	flags
-30	flame
+31	flame
 1	flame_atronach
 1	flame_atronach_attack_1
 1	flame_atronach_death_1
@@ -14322,6 +14350,7 @@
 1	groid.audit.packs
 1	groid.beastkit.log
 3	groid.damageaudit
+1	groid.hall
 1	groid.memory
 1	groid.rooms.root
 2	groid.whisper.threads
@@ -14717,6 +14746,8 @@
 2	groidcinematics_cinder_arenas
 1	groidcinematics_ears
 1	groidcinematics_hunt
+1	groidcinematics_memory_hall
+1	groidcinematics_memory_records
 1	groidcinematics_seal_veil_
 1	groidcinematics_soulslike_trees
 1	groidcinematics_trophies_owed
@@ -14899,7 +14930,28 @@
 1	hale
 5	half
 1	hall
+1	hall: Tier II is sealed until Tier I is beaten
+1	hall: a second fight takes the bag's orb
+1	hall: at the Flame
+1	hall: capped (
+1	hall: dying in a memory is no death: back at the Flame
+1	hall: in the hall
+1	hall: no boss left behind
+1	hall: own sword kept
+1	hall: still wearing the chestplate
+1	hall: the Flame lets you out
+1	hall: the bag's orb is untouched (the hall's own paid)
+1	hall: the boss is there and fixed
+1	hall: the clamp is off (
+1	hall: the first use only shows the card
+1	hall: the second use enters the fight
+1	hall: the sword is there once (
+1	hall: the win brings you back to the Flame
+1	hall: the win is recorded
 2	hall_every
+1	hall_fight.png
+1	hall_flame.png
+1	hall_shrine.png
 1	hallowed_relic
 13	halo
 1	halo_cast
@@ -15665,7 +15717,7 @@
 1	icecream
 1	icespikemarkermodel
 15	icon
-59	id
+60	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -17025,7 +17077,7 @@
 1	lily_of_the_valley
 1	lily_pad
 1	lime
-1	line_width
+2	line_width
 6	linear
 2	lines
 2	linger
@@ -17769,6 +17821,7 @@
 9	memory
 1	memory duel
 1	memory duel ceiling
+1	memory/hall
 1	memory_orb_
 1	memory_orb_artifact
 1	memory_orb_esoteric
@@ -18068,7 +18121,7 @@
 44	minecraft:soul_fire_flame
 3	minecraft:spark_
 3	minecraft:stray
-3	minecraft:text_display
+4	minecraft:text_display
 1	minecraft:textures/block/magma.png
 4	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
@@ -18398,7 +18451,7 @@
 3	naga
 1	nagging
 5	nah
-93	name
+94	name
 1	named
 57	nameless
 9	nameless2
@@ -19469,7 +19522,7 @@
 3	player_shake_set
 1	player_stun
 4	playeranimator
-8	players
+10	players
 1	players present at the summon. Each death spends one, and he leaves
 1	plays on the master channel.
 1	plays. Only while the disc is playing, nothing else.
@@ -19557,7 +19610,7 @@
 4	portednew
 2	portedshow
 1	portion
-11	pos
+12	pos
 2	posX
 2	posY
 2	posZ
@@ -19950,7 +20003,7 @@
 1	reforge_red_small1
 2	reform
 2	refrooms
-4	refund
+6	refund
 2	refuse
 1	refuse_cool
 1	refuse_fed_up
@@ -20959,6 +21012,7 @@
 1	shred
 1	shriek
 2	shrine
+1	shrines
 1	shroomlight
 1	shrugged off, health set by hand
 1	shul ker
@@ -22025,7 +22079,7 @@
 1	suffocating
 1	sugar_cane
 1	sum
-30	summon
+32	summon
 10	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
@@ -22644,7 +22698,7 @@
 1	tetsuroar
 5	tetsutheme
 1	tex
-17	text
+18	text
 2	textures
 5	textures/
 1	textures/abyssal/entity/abyssal_corrupter.png
@@ -23246,7 +23300,7 @@
 2	tidy
 1	tidy's
 1	tie dee
-20	tier
+21	tier
 2	tier.
 1	tier1
 1	tier2
@@ -23764,6 +23818,7 @@
 1	trick
 1	tricks
 6	trident
+2	tries
 2	trigger
 3	triggered_enemy_spawn
 1	triple
@@ -24113,6 +24168,7 @@
 1	verbs_nemesis.png
 2	verdict
 2	verdigris_prowler
+2	version
 2	very
 1	vfx
 1	vfx/
@@ -24704,7 +24760,7 @@
 1	winged_attack2
 2	wings
 1	winning_raid_1
-4	wins
+6	wins
 4	wip
 1	wipe
 1	wipes
@@ -25147,12 +25203,12 @@
 1	wusp
 1	wut
 1	wyd
-22	x
+23	x
 4	x 
 2	x64
 3	x86_64
 1	xKaelx
-2	xRot
+3	xRot
 4	x_freed
 2	x_kingdom
 2	x_ledger
@@ -25164,8 +25220,8 @@
 2	xpProgress
 2	xpTotal
 1	xy
-16	y
-2	yRot
+17	y
+3	yRot
 4	ya
 1	yapping
 1	yass
@@ -25296,6 +25352,7 @@
 1	your friend
 1	your name
 1	your name is 
+1	your orb
 1	your thoughts on {k}
 1	your thrown trident comes back.
 2	youre
@@ -25328,7 +25385,7 @@
 1	yup
 1	yus
 1	yyyyMMdd-HHmmss
-15	z
+16	z
 1	zam_wa_hitbox
 1	zamroar
 5	zamtheme

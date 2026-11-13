@@ -84,6 +84,8 @@ public final class BossFix {
     }
 
     public static Result fix(LivingEntity e, Heal heal) {
+        if (com.groid.cinematics.memory.delve.Norm.normalized(e) || com.groid.cinematics.memory.Duel.isBoss(e))   // its numbers are the delve's or the duel's: the pack's would undo them
+            return new Result(e.getMaxHealth(), e.getMaxHealth(), false, List.of());
         float before = e.getMaxHealth(), hp = e.getHealth();
         boolean[] lv = {false};
         List<String> fx = new ArrayList<>();

@@ -32,6 +32,7 @@ import java.util.UUID;
  * bases and modifiers) is the same after a clear, a lost run, a disconnect and a server crash.
  */
 final class MemoryShots {
+    private static final java.util.Map<UUID, Float> NORM_HP = new java.util.HashMap<>();
     private static final UUID MOD = UUID.fromString("0c1d2e3f-4a5b-4c6d-8e7f-a1b2c3d4e5f6");
     private static BlockPos origin;
     private static volatile boolean flag, done;
@@ -567,6 +568,17 @@ final class MemoryShots {
                     var d = MemoryRealm.delve(p);
                     if (d != null) GroidCinematics.LOG.info("[memory-test] {} {}: {}", st[0], kk, d.devFightState());
                     if (st[0].equals("shrine") && kk == 1 && d != null) server(p, () -> d.devShrine(p));
+                    if (kk == 2 || kk == 3) server(p, () -> {                                    // docs/delve/NORMALIZE.md: a blow must not put the pack's numbers back (BossFix)
+                        for (var e : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(48),
+                                x -> x.getTags().contains(com.groid.cinematics.memory.delve.Norm.TAG) && x.getTags().contains("delve_elite"))) {
+                            if (kk == 2) {
+                                NORM_HP.put(e.getUUID(), e.getMaxHealth());
+                                e.hurt(p.damageSources().playerAttack(p), 1f);
+                            } else if (NORM_HP.containsKey(e.getUUID()))
+                                check(st[0] + ": " + e.getType().getDescriptionId() + " keeps its delve numbers after a blow (" + NORM_HP.get(e.getUUID()) + " -> " + e.getMaxHealth() + ")",
+                                        Math.abs(NORM_HP.get(e.getUUID()) - e.getMaxHealth()) < 0.01f);
+                        }
+                    });
                     shot(mc, String.format("foes_%s_%d.png", st[0], kk));
                     return true;
                 });
@@ -732,7 +744,8 @@ final class MemoryShots {
             server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
             return true;
         });
-        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> MemoryRealm.delve(p) != null);                                        // a big floor can take longer than 10 s to build
+        AutoShot.wait(60);
         AutoShot.step((mc, p) -> {
             var d = MemoryRealm.delve(p);
             check("the delve began", flag && d != null);
