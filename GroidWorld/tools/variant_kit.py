@@ -51,6 +51,8 @@ HOSTS = {
     'mzombie': ('java', 'MutantMonsters*.jar', 'fuzs.mutantmonsters.client.model.MutantZombieModel',
                 'assets/mutantmonsters/textures/entity/mutant_zombie.png'),
     'draugr': ('repo', 'mebahelcreaturesdraugr/geo/draugr.geo.json', 'mebahelcreaturesdraugr/textures/entity/draugr/draugr_cold.png'),
+    'wight_axe': ('repo', 'mebahelcreaturesdraugr/geo/draugr_wight.geo.json',
+                  'mebahelcreaturesdraugr/textures/entity/draugr/draugr_wight_cold_axe.png'),
     'wight': ('repo', 'mebahelcreaturesdraugr/geo/draugr_wight.geo.json',
               'mebahelcreaturesdraugr/textures/entity/draugr/draugr_wight_cold.png'),
     'overlord': ('repo', 'mebahelcreaturesdraugr/geo/draugr_overlord.geo.json',
@@ -120,6 +122,11 @@ RAMPS.update({
     'bone': ramp((70, 64, 54), (150, 142, 124), (226, 220, 200)),
     'ice': ramp((40, 70, 104), (110, 168, 210), (220, 244, 255)),
     'obsidian': ramp((12, 8, 20), (40, 26, 58), (98, 76, 124)),
+    'fur': ramp((34, 28, 22), (96, 84, 70), (184, 172, 152)),
+    'wood': ramp((40, 24, 14), (104, 70, 40), (172, 128, 82)),
+    'shroud': ramp((14, 18, 24), (46, 56, 66), (118, 134, 146)),
+    'rime': ramp((14, 20, 32), (40, 56, 80), (112, 136, 160)),
+    'cairn': ramp((30, 34, 38), (84, 90, 96), (156, 162, 164)),
     # glows: painted lenses re-lit on these (the upper steps light up)
     'tesla': ramp((40, 70, 130), (120, 190, 250), (242, 252, 255)),
     'soulfire': ramp((10, 60, 66), (40, 190, 196), (220, 255, 250)),
@@ -185,13 +192,14 @@ def library(sources):
     return lib
 
 
-def pick(lib, w, h, salt, tag=None):
+def pick(lib, w, h, salt, tag=None, smooth=False):
+    """A host face for a w x h slot: among the eight smallest that fit, the most detailed (or, smooth, the calmest: cloth, big panels)."""
     pool = [f for f, n in lib if not tag or tag.lower() in n.lower()] or [f for f, _ in lib]
     fits = [f for f in pool if f.width >= w and f.height >= h]
     if fits:
         fits.sort(key=lambda f: f.width * f.height)
         near = fits[:8]
-        near.sort(key=P._detail, reverse=True)
+        near.sort(key=P._detail, reverse=not smooth)
         return P._slice(near[salt % min(3, len(near))], w, h)
     big = max(pool, key=lambda f: f.width * f.height)               # bigger than any face: the biggest, tiled mirrored
     out = Image.new('RGBA', (w, h))
@@ -242,11 +250,23 @@ class Painter(P.Painter):
                 self.lens_face(fx, fy, fw, fh, mat, tag)
                 continue
             m = 'iron' if mat in GLOWS else mat
-            face = reshade(pick(self.lib, fw, fh, salt, tag), m, steps=(2, 5) if style == 'soft' else (1, 6))
+            steps = {'soft': (2, 5), 'cloth': (1, 4), 'dark': (1, 4)}.get(style, (1, 6))   # cloth: dark, calm faces for big areas
+            face = reshade(pick(self.lib, fw, fh, salt, tag, smooth=style == 'cloth'), m, steps=steps)
             half = face.crop((0, 0, (fw + 1) // 2, fh))                  # symmetric about its centre line
             face.paste(half.transpose(Image.FLIP_LEFT_RIGHT), (fw - half.width, 0))
             self.img.paste(face, (fx, fy))
         return [u, v]
+
+    def region(self, w, h):
+        """A free w x h rectangle in the added rows (a grafted model's whole texture)."""
+        if self.x + w > self.w:
+            self.x, self.y, self.row_h = 0, self.y + self.row_h, 0
+        u, v = self.x, self.y
+        if v + h > self.img.height:
+            raise RuntimeError('texture full (region %dx%d): add rows' % (w, h))
+        self.x += w
+        self.row_h = max(self.row_h, h)
+        return u, v
 
     def lens_face(self, x0, y0, w, h, mat, tag=None):
         """A painted face re-lit onto the glow ramp's upper steps, brightest in the middle, in a dark painted rim when it has room; only lit
@@ -284,6 +304,7 @@ class Variant:
         self.geo = json.load(open(gp))
         self.g = self.geo['minecraft:geometry'][0]
         self.added = []
+        self.cloned = set()
         self.p = Painter(tp, rows, width, library([(gp, tp)] + list(extra_sources)))
         self.host_png = tp
 
@@ -307,6 +328,66 @@ class Variant:
         for b in self.g['bones']:
             if b['name'] in names:
                 b['cubes'] = []
+
+    def drop(self, *names):
+        """Removes bones (and their cubes) the variant has no use for (a host's empty spare bones)."""
+        self.g['bones'] = [b for b in self.g['bones'] if b['name'] not in names]
+
+    def neutral(self, *names):
+        """Clears a host bone's rest rotation (Mebahel poses its arms and head at rest): our animations key every pose, and a mirrored pair
+        only reads as one at a neutral rest."""
+        for b in self.g['bones']:
+            if b['name'] in names:
+                b.pop('rotation', None)
+
+    def clone_mirror(self, src, name, parent):
+        """A host bone and its cubes copied across x = 0 onto another parent (a weapon for the other hand): positions and pivots mirrored,
+        y and z rotations negated, box UVs flagged mirror, per-face UVs with east and west swapped."""
+        s = self.bones()[src]
+        b = self.bone(name, parent, [-s['pivot'][0], s['pivot'][1], s['pivot'][2]],
+                      [s['rotation'][0], -s['rotation'][1], -s['rotation'][2]] if s.get('rotation') else None)
+        for c0 in s.get('cubes', []):
+            c = json.loads(json.dumps(c0))
+            c['origin'][0] = -(c0['origin'][0] + c0['size'][0])
+            if isinstance(c['uv'], dict):
+                if 'east' in c['uv'] or 'west' in c['uv']:
+                    c['uv']['east'], c['uv']['west'] = c0['uv'].get('west'), c0['uv'].get('east')
+                    c['uv'] = {k: v for k, v in c['uv'].items() if v}
+            else:
+                c['mirror'] = not c0.get('mirror', False)
+            if 'rotation' in c:
+                c['rotation'] = [c0['rotation'][0], -c0['rotation'][1], -c0['rotation'][2]]
+                c['pivot'] = [-c0['pivot'][0], c0['pivot'][1], c0['pivot'][2]]
+            self.cloned.add(id(self._add(b, c)))
+        return b
+
+    def graft(self, geo_path, png_path, parent, offset, prefix, rotation=None):
+        """Another model of the same artist placed whole (its cubes with their own painting): its texture is pasted into the added rows and its
+        UVs moved there. offset moves every cube and pivot; bones are renamed prefix + name, the root parented to parent."""
+        g = json.load(open(geo_path))['minecraft:geometry'][0]
+        im = Image.open(png_path).convert('RGBA')
+        u0, v0 = self.p.region(im.width, im.height)
+        self.p.img.paste(im, (u0, v0))
+        names = {b['name'] for b in g['bones']}
+        out = []
+        for b0 in g['bones']:
+            par = prefix + b0['parent'] if b0.get('parent') in names else parent
+            pv = [b0['pivot'][k] + offset[k] for k in range(3)]
+            rot = b0.get('rotation') if b0.get('parent') in names else rotation
+            b = self.bone(prefix + b0['name'], par, pv, rot)
+            for c0 in b0.get('cubes', []):
+                c = json.loads(json.dumps(c0))
+                c['origin'] = [c0['origin'][k] + offset[k] for k in range(3)]
+                if 'pivot' in c:
+                    c['pivot'] = [c0['pivot'][k] + offset[k] for k in range(3)]
+                if isinstance(c['uv'], dict):
+                    for f in c['uv'].values():
+                        f['uv'] = [f['uv'][0] + u0, f['uv'][1] + v0]
+                else:
+                    c['uv'] = [c['uv'][0] + u0, c['uv'][1] + v0]
+                self._add(b, c)
+            out.append(b)
+        return out
 
     # -- added parts, painted from the host's faces --
     def _add(self, bone, c):
@@ -434,7 +515,7 @@ def asymmetric(v):
     bad = []
     for c in v.added:
         o, s = c['origin'], c['size']
-        if abs(o[0] + s[0] / 2) < 0.01:
+        if id(c) in getattr(v, 'cloned', ()) or abs(o[0] + s[0] / 2) < 0.01:          # clones mirror a host bone whole
             continue
         if key([-(o[0] + s[0]), o[1], o[2]], s) not in have:
             bad.append((o, s))
