@@ -12,6 +12,7 @@ textures/kotm/<sub>/entities/, default the model's name). Views: VIEW env "x,y,z
 import json
 import os
 import sys
+import time
 
 from PIL import Image, ImageDraw
 
@@ -47,14 +48,24 @@ def open_model(model, anims=True):
     geo, anim, tex = paths(model)
     ev('ModelProject.all.slice().forEach(p => { try { p.close(true); } catch (e) {} }); true')
     bb_mcp.tool('create_project', {'name': model.replace('/', '_'), 'format': 'bedrock'})
-    ev('Codecs.bedrock.parse(%s, %s); Canvas.updateAll(); Cube.all.length' % (open(geo).read(), json.dumps(geo)))
+    # files are read by Blockbench itself from disk: inlining them in the eval string crashed its renderer (Node string handling) on big files
+    ev('Codecs.bedrock.parse(JSON.parse(require("fs").readFileSync(%s, "utf8")), %s); Canvas.updateAll(); Cube.all.length' % (json.dumps(os.path.abspath(geo)), json.dumps(geo)))
     if os.path.exists(tex):
         w, h = Image.open(tex).size
         bb_mcp.tool('create_texture', {'name': os.path.basename(tex), 'data': tex, 'width': w, 'height': h})
         ev('Texture.all.forEach(t => t.use_as_default = true); Canvas.updateAll(); true')
     bb_mcp.tool('set_mode', {'mode_id': 'animate'})
     if anims and os.path.exists(anim):
-        ev('Animator.loadFile({path: %s, content: %s}); Animation.all.length' % (json.dumps(anim), json.dumps(open(anim).read())))
+        if isinstance(anims, (list, tuple, set)):        # only these clips (and idle): a small file in the shots folder
+            data = json.load(open(anim))
+            keep = {k: v for k, v in data['animations'].items() if k in anims or k == 'idle'}
+            anim = os.path.join(bb_mcp.SHOTS, 'bb_clips.animation.json')
+            os.makedirs(bb_mcp.SHOTS, exist_ok=True)
+            json.dump({'format_version': data.get('format_version', '1.8.0'), 'animations': keep}, open(anim, 'w'), separators=(',', ':'))
+        ev('var p = %s; Animator.loadFile({path: p, content: require("fs").readFileSync(p, "utf8")}); Animation.all.length' % json.dumps(os.path.abspath(anim)))
+    if os.environ.get('HIDE'):        # HIDE=bone,bone: those bones' cubes hidden (to see what they cover)
+        ev("""var hide = new Set(); %s.forEach(n => { var g = Group.all.find(g => g.name == n); if (g) (function w(g){ g.children.forEach(c => { if (c instanceof Cube) hide.add(c.uuid); else w(c); }); })(g); });
+Cube.all.forEach(c => { c.visibility = !hide.has(c.uuid); }); Canvas.updateAll(); true""" % json.dumps(os.environ['HIDE'].split(',')))
 
 
 def extent():
@@ -126,7 +137,7 @@ def sheet(out, model, specs):
 
 
 def strip(out, model, anim, frames=8):
-    open_model(model)
+    open_model(model, anims=[anim])
     vid = view(w=int(os.environ.get('W', 300)), h=int(os.environ.get('H', 300)))
     pose('__rest__', 0)
     cs, mid = cams(extent())
@@ -137,6 +148,32 @@ def strip(out, model, anim, frames=8):
         pose(anim, t)
         tiles.append(('%s %.2f' % (anim, t), shot(vid, cs[int(os.environ.get('CAM', 1)) % len(cs)], mid)))
     save_tiles(out, tiles, int(os.environ.get('COLS', 8)))
+
+
+def gif(out, model, anims, fps=12, loops=1):
+    """Each clip played through at fps from one camera (CAM), one GIF per clip: <out>/<clip>.gif. A ground line is drawn at the feet."""
+    open_model(model, anims=list(anims))
+    vid = view(w=int(os.environ.get('W', 360)), h=int(os.environ.get('H', 270)))
+    pose('__rest__', 0)
+    cs, mid = cams(extent())
+    os.makedirs(out, exist_ok=True)
+    for anim in anims:
+        length = float(json.loads(ev('Animation.all.find(a => a.name == %s).length' % json.dumps(anim))))
+        n = max(2, int(round(length * fps)))
+        frames = []
+        for i in range(n + 1):
+            t = round(min(length, i / fps), 3)
+            pose(anim, t)
+            time.sleep(float(os.environ.get('PACE', 0.12)))          # let Blockbench breathe between captures
+            im = shot(vid, cs[int(os.environ.get('CAM', 0)) % len(cs)], mid)
+            bg = Image.new('RGBA', im.size, (28, 28, 34, 255))
+            bg.alpha_composite(im)
+            d = ImageDraw.Draw(bg)
+            d.text((8, 6), '%s  %.2f / %.2f s' % (anim, t, length), fill=(255, 210, 90, 255))
+            frames.append(bg.convert('P', palette=Image.ADAPTIVE, colors=128))
+        p = os.path.join(out, anim + '.gif')
+        frames[0].save(p, save_all=True, append_images=frames[1:] * loops, duration=int(1000 / fps), loop=0, disposal=2)
+        print(p)
 
 
 def bones(out, model, names):
@@ -164,3 +201,5 @@ if __name__ == '__main__':
         strip(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]) if len(sys.argv) > 5 else 8)
     elif cmd == 'bones':
         bones(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif cmd == 'gif':
+        gif(sys.argv[2], sys.argv[3], sys.argv[4:], fps=int(os.environ.get('FPS', 12)))
