@@ -627,7 +627,7 @@
 1	 now (no target, or no such move: 
 1	 now): add force if that is meant
 1	 null mobs from this dimension.
-21	 of 
+20	 of 
 1	 of 36.
 2	 of 6)
 1	 of his within 40 blocks.
@@ -1082,7 +1082,7 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-68	)
+69	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1388,7 +1388,7 @@
 1	.walk
 1	.wav
 1	.zip
-46	/
+45	/
 1	/=
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
@@ -7504,7 +7504,6 @@
 1	[memory-test] delve boss {} at {} {}
 1	[memory-test] delve light: emitters {} ceiling {} above, block light at feet {} sky {}, state {}
 1	[memory-test] delve {} {}
-1	[memory-test] duel: no tagged boss to duel (skipped)
 1	[memory-test] lineup {} {}x{}
 1	[memory-test] minotaur at {} alive {} target {} hp {} phase {} ticking {} noai {} age {}
 1	[memory-test] nemesis slain: {}
@@ -11989,12 +11988,19 @@
 5	dude
 1	duds
 2	due
-1	duel
+4	duel
+1	duel: health held to the ceiling (
 1	duel: one blow takes at most the backstop (
-1	duel: the boss is a duel boss
-1	duel: the boss is at full health (
-1	duel: the clamp comes off (
-1	duel: the player's health is held to the ceiling (
+1	duel: own chestplate kept
+1	duel: own sword kept
+1	duel: still wearing the chestplate
+1	duel: the boss is a fixed duel boss
+1	duel: the clamp is off (
+1	duel: the eaten apple stays eaten (
+1	duel: the memory boss began
+1	duel: the sword is there once (
+1	duel: the win ends the memory
+1	duel_0.png
 2	dum
 4	dumb
 1	dumb ghost
@@ -14981,7 +14987,7 @@
 1	heals
 22	health
 1	health potion
-1	health the boss loses to one blow / in one second (0: no limit). kit_depth: the depth a Delve boss's kit fights at in a duel. bosses: entity id -> 
+1	health the boss loses to one blow / in one second (0: no limit). bosses: entity id -> 
 1	health untouched
 1	health. 1.0 makes the body as vulnerable as the head; lower values
 1	healthThreshold
@@ -16362,7 +16368,6 @@
 1	kings_tree
 1	kiryu
 1	kit
-3	kit_depth
 3	kk
 11	kneel
 1	kneel_broken
@@ -19058,7 +19063,7 @@
 2	overworld
 1	overworld/earth
 1	overworld/royalty
-2	own
+4	own
 1	own Cosmic Flame. Add ids here to block anything that trivialises the
 4	owned
 4	owner

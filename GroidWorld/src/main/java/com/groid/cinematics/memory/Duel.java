@@ -47,7 +47,7 @@ public final class Duel {
     record Stats(double health, double damage, double armor, double toughness) {}
 
     /** The file's contents. */
-    record Rules(Map<ResourceLocation, Double> ceiling, double maxPerHit, double maxPerSecond, int kitDepth, Map<ResourceLocation, Stats> bosses) {}
+    record Rules(Map<ResourceLocation, Double> ceiling, double maxPerHit, double maxPerSecond, Map<ResourceLocation, Stats> bosses) {}
 
     private record Session(UUID player, UUID boss) {}
 
@@ -83,7 +83,7 @@ public final class Duel {
         c.put(new ResourceLocation("attributeslib", "dodge_chance"), 0.25);
         c.put(new ResourceLocation("attributeslib", "fire_damage"), 4.0);
         c.put(new ResourceLocation("attributeslib", "cold_damage"), 4.0);
-        return new Rules(c, 40, 80, 12, Map.of());
+        return new Rules(c, 40, 80, Map.of());
     }
 
     /** Reads the file (writing it with the defaults the first time); a file that cannot be read leaves the rules as they were. */
@@ -112,7 +112,6 @@ public final class Duel {
             rules = new Rules(ceiling,
                     root.has("boss_max_per_hit") ? Math.max(0, root.get("boss_max_per_hit").getAsDouble()) : d.maxPerHit(),
                     root.has("boss_max_per_second") ? Math.max(0, root.get("boss_max_per_second").getAsDouble()) : d.maxPerSecond(),
-                    root.has("kit_depth") ? Math.max(0, root.get("kit_depth").getAsInt()) : d.kitDepth(),
                     bosses);
         } catch (Exception e) {
             GroidCinematics.LOG.warn("[duel] {} could not be read ({}): the duel rules stay as they were", f.getFileName(), e.toString());
@@ -128,14 +127,13 @@ public final class Duel {
         JsonObject root = new JsonObject();
         root.addProperty("_help", "The Memory Duel (docs/delve/DUEL.md), read at the start of every duel. player_ceiling: attribute id -> the most the player has of it in a duel "
                 + "(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most "
-                + "health the boss loses to one blow / in one second (0: no limit). kit_depth: the depth a Delve boss's kit fights at in a duel. bosses: entity id -> "
+                + "health the boss loses to one blow / in one second (0: no limit). bosses: entity id -> "
                 + "{health, damage, armor, toughness}, the boss's fixed numbers (a field left out keeps the boss's base times its table's multiplier).");
         JsonObject c = new JsonObject();
         r.ceiling().forEach((k, v) -> c.addProperty(k.toString(), v));
         root.add("player_ceiling", c);
         root.addProperty("boss_max_per_hit", r.maxPerHit());
         root.addProperty("boss_max_per_second", r.maxPerSecond());
-        root.addProperty("kit_depth", r.kitDepth());
         JsonObject b = new JsonObject();
         JsonObject ex = new JsonObject();
         ex.addProperty("health", 600);
@@ -149,11 +147,6 @@ public final class Duel {
         } catch (Exception e) {
             GroidCinematics.LOG.warn("[duel] {} could not be written ({})", f.getFileName(), e.toString());
         }
-    }
-
-    /** The depth a Delve boss's kit fights at in a duel: the same every run. */
-    public static int kitDepth() {
-        return rules.kitDepth();
     }
 
     // ---- the duel ----

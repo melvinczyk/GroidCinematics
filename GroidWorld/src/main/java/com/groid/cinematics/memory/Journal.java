@@ -51,7 +51,19 @@ final class Journal {
 
     /** Writes the journal. False if it could not be written (then nothing may be taken off the player). */
     static boolean save(ServerPlayer p, OrbTier tier, boolean unquiet, @javax.annotation.Nullable CompoundTag orb) {
+        return save(p, tier, unquiet, orb, false);
+    }
+
+    /**
+     * {@code own}: the player keeps their own body (a memory boss, docs/delve/DUEL.md): only where they stood and the orb are written, and {@link #restore} puts
+     * nothing back, so what they spent in the fight stays spent and nothing is doubled.
+     */
+    static boolean save(ServerPlayer p, OrbTier tier, boolean unquiet, @javax.annotation.Nullable CompoundTag orb, boolean own) {
         CompoundTag t = new CompoundTag();
+        if (own) {
+            t.putBoolean("own", true);
+            return where(p, t, tier, unquiet, orb);
+        }
         t.put("inventory", p.getInventory().save(new ListTag()));
         t.put("curios", Curios.save(p));
         ListTag mods = new ListTag();
@@ -87,6 +99,11 @@ final class Journal {
         t.putInt("xpLevel", p.experienceLevel);
         t.putFloat("xpProgress", p.experienceProgress);
         t.putInt("xpTotal", p.totalExperience);
+        return where(p, t, tier, unquiet, orb);
+    }
+
+    /** Where they stood and what the orb was, then the file. */
+    private static boolean where(ServerPlayer p, CompoundTag t, OrbTier tier, boolean unquiet, @javax.annotation.Nullable CompoundTag orb) {
         t.putString("dim", p.level().dimension().location().toString());
         t.putDouble("x", p.getX());
         t.putDouble("y", p.getY());
@@ -144,6 +161,10 @@ final class Journal {
         } catch (IOException e) {
             GroidCinematics.LOG.error("[memory] cannot read {}'s journal; kept at {}", p.getGameProfile().getName(), f, e);
             return null;
+        }
+        if (t.getBoolean("own")) {                                                          // they kept their own body: nothing to put back
+            f.delete();
+            return t;
         }
         p.getInventory().clearContent();
         p.getInventory().load(t.getList("inventory", Tag.TAG_COMPOUND));
