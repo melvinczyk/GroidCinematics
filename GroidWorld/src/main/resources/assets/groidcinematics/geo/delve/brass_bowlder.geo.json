@@ -1,0 +1,98 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 128,
+				"texture_height": 176,
+				"visible_bounds_width": 5,
+				"visible_bounds_height": 4.5,
+				"visible_bounds_offset": [0, 1.75, 0]
+			},
+			"bones": [
+				{
+					"name": "body_1",
+					"pivot": [0, 23, -2]
+				},
+				{
+					"name": "head_1",
+					"parent": "body_1",
+					"pivot": [0, 23, -2],
+					"cubes": [
+						{"origin": [-10, 23, -10], "size": [20, 18, 19], "uv": [0, 0]},
+						{"origin": [-10.5, 30, -10.5], "size": [21, 2, 20], "uv": [0, 128]},
+						{"origin": [-2, 41, -2], "size": [4, 3, 4], "uv": [82, 128]},
+						{"origin": [-2, 34, -11], "size": [4, 4, 1], "uv": [98, 128]}
+					]
+				},
+				{
+					"name": "rod_Small_Row_1",
+					"parent": "body_1",
+					"pivot": [0, 15, -1]
+				},
+				{
+					"name": "rod_Small_1",
+					"parent": "rod_Small_Row_1",
+					"pivot": [-3, 15, 3],
+					"cubes": [
+						{"origin": [-7, 10, 1], "size": [5, 10, 5], "uv": [66, 2], "mirror": true}
+					]
+				},
+				{
+					"name": "rod_Small_2",
+					"parent": "rod_Small_Row_1",
+					"pivot": [5, 15, -6],
+					"cubes": [
+						{"origin": [2, 10, -8], "size": [5, 10, 5], "uv": [66, 2], "mirror": true}
+					]
+				},
+				{
+					"name": "rod_Small_Row_2",
+					"parent": "body_1",
+					"pivot": [0, 4, -1],
+					"rotation": [0, 90, 0]
+				},
+				{
+					"name": "rod_Small_3",
+					"parent": "rod_Small_Row_2",
+					"pivot": [-4, 7, 4],
+					"cubes": [
+						{"origin": [-6, 4, 2], "size": [3, 5, 3], "uv": [76, 36], "mirror": true}
+					]
+				},
+				{
+					"name": "Rod_Small_4",
+					"parent": "rod_Small_Row_2",
+					"pivot": [4, 6, -6],
+					"cubes": [
+						{"origin": [3, 4, -7], "size": [3, 5, 3], "uv": [76, 36], "mirror": true}
+					]
+				},
+				{
+					"name": "rod_Big_Row_1",
+					"parent": "body_1",
+					"pivot": [0, 23, -2]
+				},
+				{
+					"name": "rod_Big_2",
+					"parent": "rod_Big_Row_1",
+					"pivot": [-17, 24, -5],
+					"cubes": [
+						{"origin": [-22, 7, -10], "size": [8, 24, 8], "uv": [90, 34], "mirror": true},
+						{"origin": [-22.5, 30, -10.5], "size": [9, 2, 9], "uv": [0, 150], "mirror": true}
+					]
+				},
+				{
+					"name": "rod_Big_1",
+					"parent": "rod_Big_Row_1",
+					"pivot": [17, 24, -5],
+					"cubes": [
+						{"origin": [14, 7, -10], "size": [8, 24, 8], "uv": [90, 34]},
+						{"origin": [13.5, 30, -10.5], "size": [9, 2, 9], "uv": [0, 150]}
+					]
+				}
+			]
+		}
+	]
+}
