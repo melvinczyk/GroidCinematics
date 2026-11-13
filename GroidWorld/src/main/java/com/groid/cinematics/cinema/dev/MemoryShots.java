@@ -745,7 +745,6 @@ final class MemoryShots {
             AutoShot.step((mc, p) -> {
                 var d = MemoryRealm.delve(p);
                 GroidCinematics.LOG.info("[memory-test] delve boss {} at {} {}", n, p.blockPosition(), d == null ? "-" : d.describe());
-                if (n == 0) server(p, () -> duelCheck(p));
                 server(p, () -> {
                     for (var e : p.serverLevel().getEntitiesOfClass(com.groid.cinematics.added.asterion.entity.MinotaurEntity.class, p.getBoundingBox().inflate(120)))
                         GroidCinematics.LOG.info("[memory-test] minotaur at {} alive {} target {} hp {} phase {} ticking {} noai {} age {}", e.blockPosition(), e.isAlive(), e.getTarget() == null ? "-" : e.getTarget().getName().getString(), e.getHealth(), e.behaviorPhase(), p.serverLevel().isPositionEntityTicking(e.blockPosition()), e.isNoAi(), e.tickCount + " door " + e.doorEntryTicks());
@@ -767,27 +766,71 @@ final class MemoryShots {
         });
     }
 
-    /** The Memory Duel (docs/delve/DUEL.md) on the room's boss: the player's health over the ceiling comes down to it and back after; the boss loses its level. */
-    private static void duelCheck(ServerPlayer p) {
-        var boss = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(120), m -> m.getTags().contains(MemoryRealm.TAG)).stream().findFirst().orElse(null);
-        if (boss == null) {
-            GroidCinematics.LOG.info("[memory-test] duel: no tagged boss to duel (skipped)");
-            return;
-        }
-        var hp = p.getAttribute(Attributes.MAX_HEALTH);
-        double base = hp.getBaseValue();
-        hp.setBaseValue(100);
-        float raw = p.getMaxHealth();
-        com.groid.cinematics.memory.Duel.begin(p, boss, 1, 1, 0);
-        check("duel: the player's health is held to the ceiling (" + p.getMaxHealth() + ")", Math.abs(p.getMaxHealth() - 60) < 0.01);
-        check("duel: the boss is a duel boss", com.groid.cinematics.memory.Duel.isBoss(boss) && !boss.getPersistentData().contains("LEVEL"));
-        check("duel: the boss is at full health (" + boss.getHealth() + "/" + boss.getMaxHealth() + ")", boss.getHealth() >= boss.getMaxHealth() - 0.01);
-        float lost = boss.getHealth() - com.groid.cinematics.core.caps.DamageCaps.limit(boss, boss.getHealth() - 5000, new com.groid.cinematics.core.caps.DamageCapMath.Window());
-        check("duel: one blow takes at most the backstop (" + lost + ")", lost <= 40.01);
-        com.groid.cinematics.memory.Duel.end(p);
-        check("duel: the clamp comes off (" + p.getMaxHealth() + " of " + raw + ")", Math.abs(p.getMaxHealth() - raw) < 0.01);
-        hp.setBaseValue(base);
-        p.setHealth(p.getMaxHealth());
+    /**
+     * A memory boss as a Memory Duel (docs/delve/DUEL.md): {@code -Pautoshot=duel}. The player goes in in their own gear and is capped, the boss is fixed and the
+     * backstop holds; after the win their gear is still on them, once, and what they spent stays spent.
+     */
+    static void planDuel() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            server(p, () -> {
+                p.getInventory().clearContent();
+                p.getInventory().setItem(0, new ItemStack(Items.NETHERITE_SWORD));
+                p.getInventory().setItem(1, new ItemStack(Items.GOLDEN_APPLE, 3));
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(Items.NETHERITE_CHESTPLATE));
+                p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);
+                p.setHealth(100);
+                flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.TRIAL);
+            });
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                check("duel: the memory boss began", flag && MemoryRealm.in(p) && com.groid.cinematics.memory.Duel.in(p));
+                check("duel: own sword kept", p.getInventory().getItem(0).is(Items.NETHERITE_SWORD));
+                check("duel: own chestplate kept", p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(Items.NETHERITE_CHESTPLATE));
+                check("duel: health held to the ceiling (" + p.getMaxHealth() + ")", Math.abs(p.getMaxHealth() - 60) < 0.01);
+                var boss = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(120), m -> m.getTags().contains(MemoryRealm.TAG)).stream().findFirst().orElse(null);
+                check("duel: the boss is a fixed duel boss", boss != null && com.groid.cinematics.memory.Duel.isBoss(boss) && !boss.getPersistentData().contains("LEVEL") && boss.getHealth() >= boss.getMaxHealth() - 0.01);
+                if (boss != null) {
+                    float lost = boss.getHealth() - com.groid.cinematics.core.caps.DamageCaps.limit(boss, boss.getHealth() - 5000, new com.groid.cinematics.core.caps.DamageCapMath.Window());
+                    check("duel: one blow takes at most the backstop (" + lost + ")", lost <= 40.01);
+                }
+                p.getInventory().getItem(1).shrink(1);                                                  // an apple eaten in the fight
+            });
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "duel_0.png", mc.getMainRenderTarget(), c -> {});
+            return true;
+        });
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                var boss = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(120), m -> m.getTags().contains(MemoryRealm.TAG)).stream().findFirst().orElse(null);
+                if (boss != null) {
+                    com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> boss.setHealth(0));
+                    boss.die(p.damageSources().genericKill());
+                }
+            });
+            return true;
+        });
+        AutoShot.wait(160);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                check("duel: the win ends the memory", !MemoryRealm.in(p) && !com.groid.cinematics.memory.Duel.in(p) && !p.level().dimension().equals(MemoryRealm.DIM));
+                check("duel: the clamp is off (" + p.getMaxHealth() + ")", Math.abs(p.getMaxHealth() - 100) < 0.01);
+                int swords = 0, apples = 0;
+                for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+                    ItemStack s = p.getInventory().getItem(i);
+                    if (s.is(Items.NETHERITE_SWORD)) swords += s.getCount();
+                    if (s.is(Items.GOLDEN_APPLE)) apples += s.getCount();
+                }
+                check("duel: the sword is there once (" + swords + ")", swords == 1);
+                check("duel: the eaten apple stays eaten (" + apples + ")", apples == 2);
+                check("duel: still wearing the chestplate", p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(Items.NETHERITE_CHESTPLATE));
+                p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
+                p.setHealth(20);
+            });
+            return true;
+        });
     }
 
     /** The delve's own keep rooms, one at a time: {@code -Pautoshot=keeprooms}, frames {@code keep_<room>_a|b.png} (from the doorway, from up high). */

@@ -174,8 +174,6 @@ final class Fight {
     /** The set's look (docs/delve/ENCOUNTERS.md): every telegraph, burst and patch of bad ground in its fights is drawn in it. */
     private Element fx = Element.PLAIN;
     boolean struck;
-    /** A Memory Duel (docs/delve/DUEL.md): one on one, so the kit calls in no adds. */
-    boolean duel;
 
     /**
      * A fight's set piece (docs/delve/FIGHTS.md, "Set pieces", 2026-11-12), chosen from the room's shape so the room itself is part of the fight:
@@ -326,7 +324,6 @@ final class Fight {
         return new BossKit.Host() {
             @Override
             public void adds(int n, BlockPos near) {
-                if (duel) return;
                 List<BlockPos> close = new ArrayList<>();
                 for (BlockPos q : c.low) if (q.distSqr(near) <= 64 && q.distSqr(near) >= 9) close.add(q);
                 List<ResourceLocation> own = kit == null ? List.of() : kit.v.adds();
