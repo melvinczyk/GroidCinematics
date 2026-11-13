@@ -308,7 +308,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
    }
 
    protected boolean blocksRoyalAttacksForMovement() {
-      return this.royalChargeActive || this.kingLandingStage == KingEntity.KingLandingStage.TELEGRAPH || this.kingLandingStage == KingEntity.KingLandingStage.DESCENT || this.kingLandingStage == KingEntity.KingLandingStage.IMPACT || this.kingLandingStage == KingEntity.KingLandingStage.TAKEOFF;
+      return this.royalChargeActive || this.brain != null && this.brain.holdsBody() || this.kingLandingStage == KingEntity.KingLandingStage.TELEGRAPH || this.kingLandingStage == KingEntity.KingLandingStage.DESCENT || this.kingLandingStage == KingEntity.KingLandingStage.IMPACT || this.kingLandingStage == KingEntity.KingLandingStage.TAKEOFF;
    }
 
    protected boolean blocksRoyalBeamScheduling() {
@@ -721,6 +721,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
                if (var5 instanceof ServerLevel) {
                   ServerLevel level = (ServerLevel)var5;
                   this.trackBehavior(target);
+                  this.setAggressive(true);
                   this.brain.tick(target);
                   this.tickPendingJudgments(level);
                   this.tickDecree(level, target);
@@ -737,6 +738,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
             }
 
             if (!this.isDeadOrDying() && this.level() instanceof ServerLevel) {
+               this.setAggressive(false);
                this.tickPendingJudgments((ServerLevel)this.level());
                if (this.activeDecree != null) {
                   this.tickDecree((ServerLevel)this.level(), (LivingEntity)null);
@@ -1009,6 +1011,10 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
    }
 
    private void tickKingCombatMovement(LivingEntity target) {
+      if (this.brain.holdsBody()) {     // GROID: the charge, the dive, Coronation move him themselves
+         this.getNavigation().stop();
+         return;
+      }
       if (this.royalChargeActive) {
          this.getNavigation().stop();
       } else {
@@ -1025,28 +1031,16 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
 
          switch (this.kingLandingStage) {
             case GROUND_COMBAT:
-               if (this.brain.charging()) {
-                  return;
-               }
-
                if (closeQuarters) {
                   this.kingLandingStageTicks = Math.max(this.kingLandingStageTicks, this.activeDecreeTicks + 20);
                }
 
-               if (this.kingGroundCombatWaypoint == null || --this.kingGroundCombatWaypointTicks <= 0 || this.position().distanceToSqr(this.kingGroundCombatWaypoint) < 4.0D) {
-                  this.selectKingGroundCombatWaypoint(target);
-               }
-
-               if (this.kingGroundCombatWaypoint != null) {
-                  this.getMoveControl().setWantedPosition(this.kingGroundCombatWaypoint.x, this.kingGroundCombatWaypoint.y, this.kingGroundCombatWaypoint.z, 1.25D);
-               }
-
-               boolean targetOutOfReach = this.royalElevatedTargetTicks() >= 40 || this.brain.read.distance() > 36.0D && this.brain.read.fleeing();   // GROID: a runner is cut off from the air
-               if (--this.kingLandingStageTicks <= 0 && !closeQuarters || targetOutOfReach) {
+               this.tickKingApproach(target, closeQuarters);
+               // GROID (gem-fed): no timed takeoff; he stays on the ground and fights. Only a target he cannot reach on foot (up a pillar for two
+               // seconds) sends him up; a runner is met by the Sovereign Dive (KingKit).
+               if (this.royalElevatedTargetTicks() >= 40) {
                   this.beginKingTakeoff(target);
-                  if (targetOutOfReach) {
-                     this.kingLandingRetryTicks = 100;
-                  }
+                  this.kingLandingRetryTicks = 100;
                }
 
                return;
@@ -1195,6 +1189,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
       this.kingLandingStage = KingEntity.KingLandingStage.TAKEOFF;
       this.kingLandingStageTicks = 30;
       this.triggerAnim("wing_action", "wing_gust");
+      this.triggerAnim("brain_action", "takeoff");
       this.playRoyalSound((SoundEvent)AntarchySoundEvents.KING_WING_FLAP.get(), 0.92F);
       this.setRoyalFlying(true);
    }
@@ -1414,6 +1409,45 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
          this.groundAssaultCooldownTicks = 400;
       }
 
+   }
+
+   /**
+    * GROID (gem-fed): APPROACH. He keeps the target in his heads' band (about 18 blocks from his centre, where the heads reach): walks in when
+    * it is beyond, runs when it is far, steps back when it is under his chest, and otherwise stands squared up (the brain turns him). No strafing.
+    */
+   private void tickKingApproach(LivingEntity target, boolean closeQuarters) {
+      if (this.attackScheduler.laneBusy(RoyalAttackLane.BODY)) {
+         this.getNavigation().stop();
+         this.getMoveControl().setWantedPosition(this.getX(), this.getY(), this.getZ(), 0.0D);
+         return;
+      }
+      double want = closeQuarters ? 13.0D : 18.0D;
+      double d = this.brain.read.distance();
+      Vec3 radial = this.position().subtract(target.position()).multiply(1.0D, 0.0D, 1.0D);
+      radial = radial.lengthSqr() < 1.0E-4D ? new Vec3(1.0D, 0.0D, 0.0D) : radial.normalize();
+      if (d > want + 5.0D || d < want - 8.0D) {
+         Vec3 spot = target.position().add(radial.scale(want));
+         Vec3 waypoint = this.kingGroundPoint(spot.x, spot.z, target);
+         double speed = d > want + 18.0D ? 1.75D : d < want - 8.0D ? 0.8D : 1.25D;
+         this.getMoveControl().setWantedPosition(waypoint.x, waypoint.y, waypoint.z, speed);
+      } else {
+         this.getNavigation().stop();
+         this.getMoveControl().setWantedPosition(this.getX(), this.getY(), this.getZ(), 0.0D);
+      }
+   }
+
+   /** GROID: a brain move lifts him (the dive, Coronation): flying, his ground stage kept so he lands back into it. */
+   void kingLiftOff() {
+      this.getNavigation().stop();
+      this.setRoyalFlying(true);
+   }
+
+   /** GROID: a brain move put him down: on the ground, fighting. */
+   void kingTouchDown() {
+      this.setRoyalFlying(false);
+      this.kingLandingStage = KingEntity.KingLandingStage.GROUND_COMBAT;
+      this.kingLandingWaypoint = null;
+      this.kingCombatWaypoint = null;
    }
 
    private void selectKingGroundCombatWaypoint(LivingEntity target) {
@@ -2797,6 +2831,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
 
    public void die(DamageSource damageSource) {
       if (!this.level().isClientSide) {
+         this.brain.kit.restoreAll();      // GROID: magma back to ground, no move left running
          if (this.activeDecree != null) {
             this.endDecree((LivingEntity)null);
          }
@@ -2896,13 +2931,85 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
    @Override
    public void registerControllers(software.bernie.geckolib.core.animation.AnimatableManager.ControllerRegistrar controllers) {
       super.registerControllers(controllers);
-      controllers.add(new software.bernie.geckolib.core.animation.AnimationController<>(this, "brain_action", KingBrain.LAG, s -> software.bernie.geckolib.core.object.PlayState.STOP)
+      var action = new software.bernie.geckolib.core.animation.AnimationController<>(this, "brain_action", KingBrain.LAG, s -> software.bernie.geckolib.core.object.PlayState.STOP)
             .triggerableAnim("pincer", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("pincer"))
             .triggerableAnim("tail_flail_l", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("tail_flail_l"))
             .triggerableAnim("tail_flail_r", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("tail_flail_r"))
             .triggerableAnim("pin", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("pin"))
             .triggerableAnim("charge", software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("charge"))
-            .triggerableAnim("skid", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("skid")));
+            .triggerableAnim("skid", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("skid"));
+      // GROID (gem-fed): the King's new clips (tools/gen_king_anims.py), played by KingKit and the brain
+      for (String clip : PLAYED)
+         action.triggerableAnim(clip, software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay(clip));
+      for (String clip : LOOPED)
+         action.triggerableAnim(clip, software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop(clip));
+      action.triggerableAnim("knockdown", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlayAndHold("knockdown"));
+      controllers.add(action);
+   }
+
+   private static final String[] PLAYED = {"scales_shed", "regal_cross", "succession_wall", "triune_sweep", "takeoff", "dive_impact", "coronation_cast",
+         "bite_combo", "head_sweep", "tail_hammer", "wing_buffet", "flinch_front", "flinch_left", "flinch_right", "stagger_heavy", "get_up", "roar_triune",
+         "alert", "threat_display"};
+   private static final String[] LOOPED = {"hover", "dive"};
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_WALK = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("walk_heavy");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_RUN = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("run");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_BACK = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("back_step");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_TURN_L = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("turn_l");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_TURN_R = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("turn_r");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_GUARD = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("idle_combat");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_HOVER = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("hover");
+   private static final software.bernie.geckolib.core.animation.RawAnimation DEATH_CROWN = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlayAndHold("death_crown");
+   private float gaitYawO;
+
+   /**
+    * GROID (gem-fed): his gait from how he actually moves (client side, from his position and turn): a heavy walk, a run, a step back, turning on
+    * the spot, a guard stance in a fight, a hover when slow in the air. The walk and run play at the speed he covers ground (clip speeds:
+    * walk_heavy 0.126, run 0.46, back_step 0.1 blocks a tick at render scale).
+    */
+   @Override
+   protected software.bernie.geckolib.core.object.PlayState locomotionPredicate(software.bernie.geckolib.core.animation.AnimationState<RoyalBossEntity> state) {
+      if (this.isDeadOrDying()) return software.bernie.geckolib.core.object.PlayState.STOP;
+      var c = state.getController();
+      double dx = this.getX() - this.xo, dz = this.getZ() - this.zo;
+      double speed = Math.sqrt(dx * dx + dz * dz);
+      float turn = Mth.wrapDegrees(this.yBodyRot - this.gaitYawO);
+      this.gaitYawO = this.yBodyRot;
+      if (this.isRoyalFlying()) {
+         c.setAnimationSpeed(1.0D);
+         return super.locomotionPredicate(state) == software.bernie.geckolib.core.object.PlayState.STOP ? software.bernie.geckolib.core.object.PlayState.STOP
+               : speed < 0.15D ? state.setAndContinue(GAIT_HOVER) : software.bernie.geckolib.core.object.PlayState.CONTINUE;
+      }
+      float yaw = this.yBodyRot * Mth.DEG_TO_RAD;
+      double along = -Mth.sin(yaw) * dx + Mth.cos(yaw) * dz;
+      if (speed > 0.02D) {
+         if (along < -0.01D) {
+            c.setAnimationSpeed(Mth.clamp(speed / 0.1D, 0.6D, 1.8D));
+            return state.setAndContinue(GAIT_BACK);
+         }
+         boolean run = speed > 0.3D;
+         c.setAnimationSpeed(Mth.clamp(speed / (run ? 0.46D : 0.126D), 0.6D, 1.8D));
+         return state.setAndContinue(run ? GAIT_RUN : GAIT_WALK);
+      }
+      c.setAnimationSpeed(1.0D);
+      if (Math.abs(turn) > 1.2F) return state.setAndContinue(turn > 0 ? GAIT_TURN_L : GAIT_TURN_R);
+      return this.isAggressive() ? state.setAndContinue(GAIT_GUARD) : super.locomotionPredicate(state);
+   }
+
+   @Override
+   protected software.bernie.geckolib.core.object.PlayState bodyActionPredicate(software.bernie.geckolib.core.animation.AnimationState<RoyalBossEntity> state) {
+      return this.isDeadOrDying() ? state.setAndContinue(DEATH_CROWN) : software.bernie.geckolib.core.object.PlayState.STOP;
+   }
+
+   /** GROID: his death clip (death_crown, 4.5 s) plays out before the body goes. */
+   @Override
+   protected int deathDurationTicks() {
+      return 95;
+   }
+
+   @Override
+   public void remove(Entity.RemovalReason reason) {
+      if (!this.level().isClientSide) this.brain.kit.restoreAll();
+      super.remove(reason);
    }
 
    boolean groundedForBrain() {

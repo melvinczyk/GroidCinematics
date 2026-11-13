@@ -65,6 +65,7 @@ final class KingBrain {
     private record Lane(Vec3 at, int until, boolean fire) {}
 
     private final List<Lane> lanes = new ArrayList<>();
+    final KingKit kit;
 
     KingBrain(KingEntity king) {
         this.king = king;
@@ -83,16 +84,17 @@ final class KingBrain {
         mind.add("rampart", r -> grounded() && r.distance() >= 14 && r.distance() <= 36 && !r.aloft() && (r.fleeing() || r.ranged()) ? 7 : 0, r -> rampart())
                 .cooldown(300).then("ground_charge", 1.0);
         mind.add("ground_charge", r -> grounded() && r.distance() >= 12 && r.distance() <= 42 && !r.aloft() ? 3 + (r.fleeing() ? 3 : 0) : 0, r -> charge()).cooldown(180);
+        this.kit = new KingKit(this, king);
     }
 
     boolean grounded() { return king.groundedForBrain(); }
 
-    private boolean fits(String clip, List<Reach.Pt> limb, double from, double to, double radius, int turn) {
+    boolean fits(String clip, List<Reach.Pt> limb, double from, double to, double radius, int turn) {
         LivingEntity t = read.target();
         return t != null && !Double.isNaN(reach.bestTurn(t, clip, limb, from, to, radius, turn));
     }
 
-    private void aim(String clip, List<Reach.Pt> limb, double from, double to) {
+    void aim(String clip, List<Reach.Pt> limb, double from, double to) {
         LivingEntity t = read.target();
         double turn = t == null ? Double.NaN : reach.bestTurn(t, clip, limb, from, to, 5.0, 35);
         aimYaw = Double.isNaN(turn) ? Float.NaN : king.yBodyRot + (float) turn;
@@ -104,11 +106,32 @@ final class KingBrain {
 
     boolean charging() { return charging; }
 
+    /** A move drives his body (the charge, the dive, Coronation): his own movement keeps off. */
+    boolean holdsBody() { return charging || kit.holdsBody(); }
+
+    /** Turn to the target for a move that has no limb to aim. */
+    void faceTarget() {
+        LivingEntity t = read.target();
+        if (t != null) faceToward(t.position());
+    }
+
+    void faceToward(Vec3 at) {
+        Vec3 d = at.subtract(king.position());
+        if (d.horizontalDistanceSqr() > 1e-4) aimYaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
+    }
+
+    void addLane(Vec3 at, int ticks, boolean fire) {
+        lanes.add(new Lane(at, king.tickCount + ticks, fire));
+    }
+
     void tick(@Nullable LivingEntity target) {
         read.tick(target);
         mind.tick();
         if (exposed > 0) exposed--;
-        if (king.level() instanceof ServerLevel level) tickLanes(level);
+        if (king.level() instanceof ServerLevel level) {
+            tickLanes(level);
+            kit.tick(level);
+        }
     }
 
     /** Called from the King's whole-body tick (BODY lane free, no decree holding him): true if a brain move started. */
@@ -117,6 +140,7 @@ final class KingBrain {
         String f = forced;
         forced = null;
         mind.temperature(king.phase() == RoyalBossEntity.Phase.THREE ? 1.1 : 0.8);
+        if (f == null) f = kit.react(read);         // REACT before ATTACK: a hugger or someone at his back is answered now
         return mind.act(read, f) != null;
     }
 
@@ -129,14 +153,25 @@ final class KingBrain {
 
     /** After the King's own rotation: turn toward the move's aim. */
     void face() {
-        if (Float.isNaN(aimYaw) || charging) return;
+        if (charging || kit.holdsBody()) return;
+        if (Float.isNaN(aimYaw)) {          // no move aiming: on foot he keeps squared up to the target
+            LivingEntity t = read.target();
+            if (t == null || !grounded() || king.attackScheduler.laneBusy(RoyalAttackLane.BODY)) return;
+            Vec3 d = t.position().subtract(king.position());
+            if (d.horizontalDistanceSqr() < 1e-4) return;
+            float want = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
+            float y = Mth.approachDegrees(king.getYRot(), want, 3.5F);
+            king.setYRot(y);
+            king.yBodyRot = y;
+            return;
+        }
         float y = Mth.approachDegrees(king.getYRot(), aimYaw, 6F);
         king.setYRot(y);
         king.yBodyRot = y;
         king.yHeadRot = y;
     }
 
-    private boolean begin(String id, int ticks, String clip, IntConsumer tick, Runnable end) {
+    boolean begin(String id, int ticks, String clip, IntConsumer tick, Runnable end) {
         reach.reset();
         if (!(king.level() instanceof ServerLevel)) return false;
         return king.beginRoyalAttack(id, RoyalAttackLane.BODY, 1, 0, ticks, 0, new RoyalAttackScheduler.Action() {
@@ -155,15 +190,15 @@ final class KingBrain {
         });
     }
 
-    private float dmg(float k) {
+    float dmg(float k) {
         return king.royalAttackDamage() * k;
     }
 
-    private DamageSource src() {
+    DamageSource src() {
         return king.damageSources().mobAttack(king);
     }
 
-    private boolean foe(LivingEntity e) {
+    boolean foe(LivingEntity e) {
         return e != king && e.isAlive() && king.canDamageWithRoyalAttack(e) && !(e instanceof net.minecraft.world.entity.player.Player p && (p.isCreative() || p.isSpectator()));
     }
 
@@ -253,8 +288,11 @@ final class KingBrain {
         if (pinnedId >= 0 && (pinDamage += dealt) >= king.getMaxHealth() * 0.03F) {
             pinnedId = -1;
             exposed = 40;
-            mind.recover(30);
+            mind.recover(36);
+            kit.stagger();
             king.playRoyalSound(SoundEvents.RAVAGER_STUNNED, 0.6F);
+        } else if (source.getEntity() != null) {
+            kit.flinch(source.getEntity().position(), dealt);
         }
     }
 
@@ -374,8 +412,9 @@ final class KingBrain {
             boolean spike = !level.getEntitiesOfClass(RoyalIceSpikeEntity.class, king.getBoundingBox().inflate(3).move(chargeDir.scale(6))).isEmpty();
             if (king.horizontalCollision || spike || e >= 40) {
                 level.getEntitiesOfClass(RoyalIceSpikeEntity.class, king.getBoundingBox().inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
-                skid(level, spike ? 80 : 45);
+                skid(level, spike ? 124 : 45);
                 king.attackScheduler.cancel(RoyalAttackLane.BODY);
+                if (spike) kit.knockdown();             // into his own rampart: felled, the long opening
             }
         }, () -> charging = false);
     }
@@ -398,12 +437,12 @@ final class KingBrain {
 
     // ---- helpers
 
-    private static Vec3 rot(Vec3 v, double deg) {
+    static Vec3 rot(Vec3 v, double deg) {
         double a = Math.toRadians(deg), c = Math.cos(a), s = Math.sin(a);
         return new Vec3(v.x * c - v.z * s, v.y, v.x * s + v.z * c);
     }
 
-    private static Vec3 ground(ServerLevel level, Vec3 at) {
+    static Vec3 ground(ServerLevel level, Vec3 at) {
         BlockPos p = BlockPos.containing(at);
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getX(), p.getZ());
         if (Math.abs(y - at.y) > 12) y = (int) Math.floor(at.y);

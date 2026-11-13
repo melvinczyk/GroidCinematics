@@ -318,96 +318,9 @@ def kraken_maelstrom():
 
 # ------------------------------------------------------------------------------------------------ the King
 
-def king_cinder_lane():
-    """`king_cinder_lane`: 3 blocks of ground the King's left head has scorched (front +z, laid end to end along the lane): a charred slab split
-    by glowing seams, embers heaped on it. `lay` spreads it forward from its back edge; `smoulder` (loop) breathes the embers."""
-    t = Pack(256, 128)
-    rnd = random.Random(41)
-    seam = lambda x, y: (x * 7 + y * 13) % 23 < 2 or (x + 2 * y) % 17 == 0
+import king_props  # noqa: E402  (the King's props: kit-bashed from the source mods' effect art, tools/fx_kit.py)
 
-    def slab(f, x, y, w, h):
-        if f == 'up' and seam(x, y):
-            return (255, 120 + (x * 5) % 60, 30, 255)
-        c = (44 + (x * 3 + y) % 10, 34 + (x + y) % 8, 30)
-        return shade(c, FACE_LIGHT[f])
-    sglow = lambda f, x, y, w, h: (255, 130, 40, 255) if f == 'up' and seam(x, y) else None
-    ember = lambda f, x, y, w, h: (255, 90 + (x + y * 3) % 120, 20, 255)
-    bones = [bone('root', []), bone('slab', [t.put([-14, -1.5, 0], [28, 2, 48], slab, glow=sglow)], 'root', (0, 0, 0))]
-    anim_s = {}
-    for i in range(9):
-        x, z = rnd.uniform(-11, 11), rnd.uniform(4, 44)
-        sz = rnd.choice([2, 3, 3, 4])
-        n = 'e%d' % i
-        bones.append(bone(n, [t.put([x - sz / 2, 0, z - sz / 2], [sz, sz * 0.8, sz], ember, glow=ember)], 'root', (x, 0, z)))
-        ph = rnd.uniform(0, 6.28)
-        anim_s[n] = {'scale': sampled(lambda u, ph=ph: [1 + 0.35 * math.sin(u * 6.28 / 1.2 + ph)] * 3, 1.2, 0.2),
-                     'position': sampled(lambda u, ph=ph: [0, 0.6 + 0.6 * math.sin(u * 6.28 / 1.2 + ph), 0], 1.2, 0.2)}
-    lay = {'slab': {'scale': smooth([(0, [0.6, 1, 0.05]), (0.25, [1.05, 1, 1.05]), (0.4, [1, 1, 1])])}}
-    write('king_cinder_lane', geo('king_cinder_lane', 256, 128, bones), t, {'lay': clip(0.4, lay, hold=True), 'smoulder': clip(1.2, anim_s, loop=True)})
-
-
-def king_frost_lane():
-    """`king_frost_lane`: 3 blocks of ground the King's right head has frozen: a rimed slab and a crop of blue ice blades leaning out of it.
-    `grow` shoots the blades up (overshoot); they then stand."""
-    t = Pack(256, 128)
-    rnd = random.Random(43)
-    rime = lambda f, x, y, w, h: shade((200 + (x * 3 + y * 5) % 30, 226 + (x + y) % 20, 248), FACE_LIGHT[f])
-
-    def blade(f, x, y, w, h):
-        k = 0.75 + 0.35 * (1 - y / max(1, h - 1)) if f not in ('up', 'down') else 1.1
-        c = (120, 190, 240) if (x + y) % 5 else (210, 240, 255)
-        return shade(c, FACE_LIGHT[f] * k)[:3] + (215,)
-    bglow = lambda f, x, y, w, h: (40, 90, 140, 255) if y < 3 else None
-    bones = [bone('root', []), bone('slab', [t.put([-14, -1.5, 0], [28, 1.6, 48], rime)], 'root')]
-    grow = {}
-    for i in range(8):
-        x, z = rnd.uniform(-10, 10), rnd.uniform(4, 44)
-        h = rnd.randint(12, 26)
-        w = rnd.choice([3, 4, 5])
-        n = 'b%d' % i
-        c = t.put([x - w / 2, 0, z - w / 2], [w, h, w], blade, glow=bglow, rot=[rnd.uniform(-22, 22), rnd.uniform(0, 90), rnd.uniform(-22, 22)], pivot=[x, 0, z])
-        bones.append(bone(n, [c], 'root', (x, 0, z)))
-        d = z / 48 * 0.2
-        grow[n] = {'scale': smooth([(0, [0.4, 0.02, 0.4]), (0.12 + d, [0.8, 0.5, 0.8]), (0.28 + d, [1.05, 1.18, 1.05]), (0.5, [1, 1, 1])])}
-    write('king_frost_lane', geo('king_frost_lane', 256, 128, bones), t, {'grow': clip(0.5, grow, hold=True)})
-
-
-def king_steam_geyser():
-    """`king_steam_geyser`: where fire and frost lanes cross, the ground bursts: a column of billowing steam (rings of grey-white puffs, wider as
-    they rise) with shards of ice flung out of its foot. `erupt` throws it up 10 blocks and the shards out; `vent` (loop) keeps it rolling."""
-    t = Pack(512, 256)
-    rnd = random.Random(47)
-    puff = lambda f, x, y, w, h: shade((232, 236, 240) if (x + y) % 4 else (200, 206, 214), FACE_LIGHT[f] * 1.05)[:3] + (200,)
-    shard = lambda f, x, y, w, h: shade((150, 210, 250), FACE_LIGHT[f])[:3] + (230,)
-    bones = [bone('root', [])]
-    erupt, vent = {}, {}
-    for k in range(7):
-        y = k * 24
-        r = 8 + k * 3
-        cubes = []
-        for i in range(8):
-            a = 2 * math.pi * i / 8 + k * 0.4
-            s = rnd.randint(10, 14) + k
-            cx, cz = math.sin(a) * r, math.cos(a) * r
-            cubes.append(t.put([cx - s / 2, y, cz - s / 2], [s, s * 0.8, s], puff, rot=[0, rnd.uniform(0, 90), 0], pivot=[cx, y, cz]))
-        n = 'ring%d' % k
-        bones.append(bone(n, cubes, 'root', (0, y, 0)))
-        d = k * 0.05
-        erupt[n] = {'position': smooth([(0, [0, -y, 0]), (0.2 + d, [0, 6, 0]), (0.45 + d, [0, 0, 0])]),
-                    'scale': smooth([(0, [0.2, 0.2, 0.2]), (0.25 + d, [1.15, 1.15, 1.15]), (0.5 + d, [1, 1, 1])])}
-        vent[n] = {'rotation': linear([(0, [0, 0, 0]), (1.0, [0, 360 * (1 if k % 2 else -1), 0])]),
-                   'scale': sampled(lambda u, k=k: [1 + 0.08 * math.sin(u * 6.28 + k)] * 3, 1.0, 0.25)}
-    for i in range(8):
-        a = 2 * math.pi * i / 8
-        n = 's%d' % i
-        bones.append(bone(n, [t.put([-1.5, 0, -1.5], [3, 9, 3], shard, rot=[30, math.degrees(a), 0], pivot=[0, 0, 0])], 'root'))
-        out = [math.sin(a) * 60, 40, math.cos(a) * 60]
-        erupt[n] = {'position': smooth([(0, [0, 0, 0]), (0.3, [out[0] * 0.6, out[1], out[2] * 0.6]), (0.6, [out[0], 0, out[2]])]),
-                    'scale': smooth([(0, [1, 1, 1]), (0.5, [1, 1, 1]), (0.6, [0, 0, 0])])}
-    write('king_steam_geyser', geo('king_steam_geyser', 512, 256, bones), t, {'erupt': clip(0.6, erupt, hold=True), 'vent': clip(1.0, vent, loop=True)})
-
-
-KING = [king_cinder_lane, king_frost_lane, king_steam_geyser]
+KING = king_props.ALL
 
 # ------------------------------------------------------------------------------------------------ the Queen
 

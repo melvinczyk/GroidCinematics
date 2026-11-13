@@ -173,4 +173,6 @@ permission (recorded 2026-11-01); the notices are `docs/NOTICE-<name>.txt`.
   (punchimpact, sliceanim, huring, whitespark, clash, whitesmoke; Kashimo's lightning2 and slash2), cut and whitened by `tools/port_cursedfate_fx.py`
   into `textures/particle/cfx/`. No code, no Photon effects, no models. The effect library (docs/VFX.md) adds fourteen more of their sprites
   (whitesmoke, whitespark, sliceanim, slide1, brush, windtexture1, hufspot, hucross, huspark, fire2; Kashimo's kashimo_fx1, lightning1,
-  groundspark, kashimocloud) as `textures/vfx/cf_*.png`, cut and whitened by `tools/gen_vfx_textures.py`. Photon itself is not used or copied.
+  groundspark, kashimocloud) as `textures/vfx/cf_*.png`, cut and whitened by `tools/gen_vfx_textures.py`. Photon itself is not used or copied. The King's attack props
+  (`tools/fx_kit.py`, `tools/king_props.py`, 2026-11-12) cut painted faces and sprites from five more of their textures (maximummeteor,
+  lavahand, disasterflamespillars, whitesmoke, fire2) into `textures/antarchy/prop/king_*.png`; their models are read only to find those faces.
