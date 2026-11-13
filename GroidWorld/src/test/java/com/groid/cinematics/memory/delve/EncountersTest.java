@@ -171,4 +171,26 @@ class EncountersTest {
         }
         assertTrue(named > 50, "the frozen squads are rarely drawn: " + named);
     }
+
+    /** docs/delve/ENCOUNTERS.md, "Forms": every element a roster uses has its four forms; a form names the foe, joins its kit and keeps the phases in order. */
+    @Test
+    void everyElementHasItsForms() throws Exception {
+        JsonObject d = data();
+        JsonObject forms = d.getAsJsonObject("forms");
+        for (var r : d.getAsJsonObject("rosters").entrySet()) {
+            String el = r.getValue().getAsJsonObject().get("element").getAsString();
+            assertTrue(forms.has(el) && forms.getAsJsonArray(el).size() == 4, r.getKey() + ": element " + el + " needs four forms");
+        }
+        Encounters.Variant v = new Encounters.Variant("x", "Foe", "", new ResourceLocation("test", "x"), Encounters.Tier.MINIBOSS, "frost", 1, 1, 1, 0,
+                List.of(Encounters.Move.SLAM), 80, List.of(new Encounters.Phase(0.5f, "", List.of(), 0, 0, false, false, 0)), List.of(), true, false);
+        for (JsonElement e : forms.getAsJsonArray("frost")) {
+            Encounters.Form f = Encounters.form(e.getAsJsonObject());
+            Encounters.Variant w = Encounters.formed(v, f);
+            assertEquals(f.prefix() + " Foe", w.name());
+            assertTrue(w.moves().containsAll(f.moves()) && w.moves().contains(Encounters.Move.SLAM));
+            for (int k = 1; k < w.phases().size(); k++) assertTrue(w.phases().get(k).at() <= w.phases().get(k - 1).at(), f.id() + ": phases out of order");
+            assertTrue(w.every() >= 30 && w.health() > 0.5 && w.health() < 2, f.id());
+        }
+        assertEquals(v, Encounters.formed(v, null));
+    }
 }

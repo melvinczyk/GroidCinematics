@@ -82,7 +82,7 @@ public final class AutoShot {
             world = "fix_test";
             flat = true;
         }
-        if (MODE.equals("memory") || MODE.equals("labyrinth") || MODE.equals("delve") || MODE.equals("keeprooms") || MODE.equals("roomtool") || MODE.equals("delveboss") || MODE.equals("duel") || MODE.equals("delvepick") || MODE.equals("delvefight") || MODE.equals("delveverbs") || MODE.equals("delvedoors") || MODE.equals("delveflow") || MODE.equals("delvefoes")) {         // the memory realm end to end (or only the Labyrinth): a flat world of its own
+        if (MODE.equals("memory") || MODE.equals("labyrinth") || MODE.equals("delve") || MODE.equals("keeprooms") || MODE.equals("roomtool") || MODE.equals("delveboss") || MODE.equals("duel") || MODE.equals("delvepick") || MODE.equals("delvefight") || MODE.equals("delveverbs") || MODE.equals("delvedoors") || MODE.equals("delveflow") || MODE.equals("delvefoes") || MODE.equals("delveskills")) {         // the memory realm end to end (or only the Labyrinth): a flat world of its own
             world = "memory_test";
             flat = true;
         }
@@ -374,13 +374,14 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("memory") || MODE.equals("labyrinth") || MODE.equals("delve") || MODE.equals("keeprooms") || MODE.equals("roomtool") || MODE.equals("delveboss") || MODE.equals("duel") || MODE.equals("delvepick") || MODE.equals("delvefight") || MODE.equals("delveverbs") || MODE.equals("delvedoors") || MODE.equals("delveflow") || MODE.equals("delvefoes")) {
+        if (MODE.equals("memory") || MODE.equals("labyrinth") || MODE.equals("delve") || MODE.equals("keeprooms") || MODE.equals("roomtool") || MODE.equals("delveboss") || MODE.equals("duel") || MODE.equals("delvepick") || MODE.equals("delvefight") || MODE.equals("delveverbs") || MODE.equals("delvedoors") || MODE.equals("delveflow") || MODE.equals("delvefoes") || MODE.equals("delveskills")) {
             if (MODE.equals("memory")) MemoryShots.plan();
             else if (MODE.equals("delveboss")) MemoryShots.planDelveBoss();
             else if (MODE.equals("duel")) MemoryShots.planDuel();
             else if (MODE.equals("delvepick")) MemoryShots.planDelvePick();
             else if (MODE.equals("delvefight")) MemoryShots.planDelveFight();
             else if (MODE.equals("delvefoes")) MemoryShots.planDelveFoes();
+            else if (MODE.equals("delveskills")) SkillHoldShots.plan();
             else if (MODE.equals("delveverbs")) MemoryShots.planDelveVerbs();
             else if (MODE.equals("delve")) MemoryShots.planDelve();
             else if (MODE.equals("delvedoors")) MemoryShots.planDelveDoors();

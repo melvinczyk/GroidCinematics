@@ -2,7 +2,7 @@
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-730	 
+733	 
 19	  
 4	   
 1	    
@@ -319,6 +319,7 @@
 8	 arrives.
 2	 as 
 5	 at 
+1	 attributes changed
 1	 awake 
 1	 away.
 1	 back out of the chests.
@@ -391,6 +392,7 @@
 1	 defeated 
 1	 deliveries named the right one
 1	 depth 
+1	 differ)
 1	 different things.
 1	 dist=%.1f dy=%.1f
 2	 distSq=
@@ -627,7 +629,7 @@
 1	 now (no target, or no such move: 
 1	 now): add force if that is meant
 1	 null mobs from this dimension.
-20	 of 
+21	 of 
 1	 of 36.
 2	 of 6)
 1	 of his within 40 blocks.
@@ -673,6 +675,7 @@
 1	 player(s) seen.
 1	 player=%.1f,%.1f
 1	 points
+1	 points left; 
 1	 pools
 1	 positioned over world_surface run summon cataclysm:maledictus ~ ~ ~ {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:[\\"nocine\\"]}
 1	 positioned over world_surface run tp @s ~ ~ ~
@@ -741,6 +744,7 @@
 3	 showcase is recorded: run rooms place 
 3	 showcase.
 1	 size 
+1	 skills (
 1	 slain 
 1	 slot
 1	 solid=
@@ -1082,10 +1086,11 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-69	)
+74	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
+1	) and no bonus
 1	) door=
 1	) has no speech library to download (Vosk supports x86-64 Linux/Windows, and macOS).
 1	) is taken where it lay
@@ -1094,6 +1099,7 @@
 1	)(?![a-z])
 1	))(?![\\\\p{L}\\\\p{N}_])
 1	))|(?<item>
+1	), 
 1	), and self-resetting bosses are watched
 1	), or place again with force to throw them away.
 6	).
@@ -1243,7 +1249,7 @@
 2	-48
 1	-8
 1	-=
-1	->
+2	->
 178	.
 6	. 
 1	. A person. Not one of his.
@@ -1344,6 +1350,8 @@
 2	.5 {NoAI:1b,Invulnerable:1b}
 1	.5 {NoAI:1b}
 3	.5 {Rotation:[0f,0f]}
+1	.AllAttributesBonus
+3	.AttributeBonus
 1	.YellTime
 1	.ZillaYell
 1	.additions_slot
@@ -1455,7 +1463,7 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-36	0
+38	0
 2	0 5 0
 1	0 dawn, 6000 noon, 12000 dusk, 18000 midnight.
 1	0 disables it.
@@ -1655,6 +1663,7 @@
 1	67
 1	68
 1	6A2FA0
+2	6a102cb4-d735-4cb7-8ab2-3d383219a44e
 1	6c1f2b7e-6a0e-4c8f-9f63-1a7a2d0c4e11
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a02
@@ -1706,7 +1715,7 @@
 1	9sweep_mad
 1	9x5
 32	:
-46	: 
+48	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1722,6 +1731,7 @@
 1	: damage window ends at 
 1	: disturbed            
 1	: every attack seen
+1	: every attribute is back exactly (
 1	: experience level (
 1	: food (
 1	: found 
@@ -1729,13 +1739,18 @@
 1	: hands drawn by Player Animator 
 1	: health (
 2	: history sampler not allocated 
+1	: in a delve
 1	: in the overworld, alive
 1	: max health (
 1	: no boss from the structure alone, placing its mob piece  
 1	: no layer named '
 1	: no layers
+1	: no points while held (
+1	: no skills learned while held (
+1	: no tree modifier left on the player (
 1	: not a living entity
 1	: not in this game (mod absent or id different)
+1	: out of the realm
 1	: placing  
 1	: player hits it (
 1	: player walks in
@@ -1749,9 +1764,13 @@
 1	: sub-emitter '
 1	: summon 
 1	: the arena is cleared
+1	: the hold is gone
 1	: the marked sword is back, no kit sword
 1	: the modifier is on exactly once
+1	: the same points (
+1	: the same skills are back (
 1	: the strength effect is back
+1	: the tree is held
 1	: timed action at 
 1	: timed out
 1	: trigger sound '
@@ -2775,7 +2794,6 @@
 1	Delay
 1	Delivery.
 2	Delta
-1	Delve foes get an Auto Leveling level of 1 + 1.2 per depth (floor 1: 1-7, floor 3: 15-21), +5% per orb rating, +4% per Pact; this multiplies it. 0: leave Auto Leveling alone.
 1	Depth bias
 2	Descending
 4	DestinationX
@@ -4319,7 +4337,7 @@
 2	LARGE
 1	LAUGH/JOKE
 1	LAVA. Out. Now. Please.
-3	LEVEL
+6	LEVEL
 5	LIKE
 1	LIVING ........... ???
 1	LOCATE/HOME
@@ -5225,6 +5243,7 @@
 2	PartOfRaid
 1	Passage
 1	Passengers
+1	Passive Skill Tree is loaded
 1	Patched. Mostly.
 1	Patches
 1	Path Found
@@ -5708,6 +5727,7 @@
 2	Sloppy Cleanup Attack (Right)
 5	Slot
 1	Slot:
+2	SlotAttribute
 1	Smoke Spit
 1	Snap. Have a spare? Please say you have a spare.
 1	Sneak + Right-Click: Face mob to summon Fire Pillar
@@ -6959,6 +6979,8 @@
 1	Your pockets are completely full. Anything you pick up now falls out of the sky. Figuratively.
 1	Your pockets are nearly full. I'd carry some, but I have none.
 1	Your run
+1	Your skill tree sleeps in the memory. It wakes when you leave.
+1	Your skill tree wakes.
 1	Your soul's draining. That's your maximum health going. Kill the knight and it all comes back.
 1	Your stomach is filing a complaint. Eat something.
 1	Your stomach is louder than the zombies.
@@ -7421,13 +7443,16 @@
 1	[delve] cannot read remembrance.json
 1	[delve] cannot read room_meta.json
 1	[delve] cannot read {}
-1	[delve] could not set an Auto Leveling level ({}); levels left alone
+1	[delve] could not give back {}'s skill tree; trying again
+1	[delve] could not {} a skill tree; no more holds until restart
 1	[delve] curio pool: {} items from the mods that are loaded
 1	[delve] door {} of room {} ({}) at {} is wrong ({})
 1	[delve] floor of {} has {} rooms that cannot be walked to; building another (try {})
 1	[delve] floor of {} rooms ({}): {} doors joined, {} sealed, {} wrong
 1	[delve] floor {} of {}: {} rooms ({})
+1	[delve] gave back {}'s skill tree: {} skills, {} points ({} gone from the tree, refunded)
 1	[delve] gear pool: {} items from the mods that are loaded
+1	[delve] held {}'s skill tree: {} skills, {} points
 1	[delve] no boss could be made for {}; the run is called off and the orb given back
 1	[delve] no clear ground for {} near {}
 1	[delve] no floor of {} could be walked after four tries: the last is used
@@ -7511,6 +7536,7 @@
 1	[memory-test] nests broken: {}
 1	[memory-test] pick screen open: {}
 1	[memory-test] pick {} taken: screen {}, inventory {} items, {}
+1	[memory-test] skill hold test done
 3	[memory-test] staged {}
 1	[memory-test] the boss, a while on: {}
 1	[memory-test] the boss: {}
@@ -7892,6 +7918,7 @@
 2	a village
 1	a water creature
 1	a world that never ran a memory has no memory folder
+1	a zombie in the realm has no Auto Leveling level (
 1	a01
 1	a02
 1	a03
@@ -8682,7 +8709,7 @@
 2	appear>run
 1	apple
 1	apply
-3	applyAttributeBonuses
+2	applyAttributeBonuses
 1	applyEntityWeaponHit
 1	appreciate (?:it|you|that|everything|all)
 1	appreciate it
@@ -8759,7 +8786,7 @@
 1	armer
 32	arml
 3	armleft
-19	armor
+20	armor
 1	armor armour netherite
 10	armor.
 1	armor.<set>.<primary|ultimate|third|fourth>, weapon.<item>.<form>.<move>. /groid moves reload applies changes.
@@ -9503,6 +9530,7 @@
 2	barroth.animation.json
 2	barroth.geo.json
 1	barrow
+2	barrow_aptrgangr
 1	bars
 1	bartle
 1	basalt
@@ -9805,6 +9833,7 @@
 1	bless up
 1	bless you
 1	blessed
+2	blighted_executioner
 5	blind_listen
 2	blind_swing
 1	blinded
@@ -10053,6 +10082,7 @@
 2	branch_share
 3	branches
 10	brand
+2	brass_prowler
 4	brass_roller
 6	brave
 1	brave_ambient
@@ -10060,6 +10090,7 @@
 1	brave_hurt
 1	brave_jump
 1	brawlers
+2	brazen_prowler
 1	brazier_fire
 1	brb
 1	brb afk
@@ -10367,7 +10398,7 @@
 1	cataclysm:
 2	cataclysm:abyss_blast_only_charge
 3	cataclysm:ancient_remnant
-2	cataclysm:aptrgangr
+4	cataclysm:aptrgangr
 1	cataclysm:blast_dust_
 1	cataclysm:blood_clot
 2	cataclysm:death_laser
@@ -10387,7 +10418,7 @@
 4	cataclysm:ignis_earthquake
 1	cataclysm:ignis_hurt
 1	cataclysm:ignis_shield_break
-2	cataclysm:kobolediator
+5	cataclysm:kobolediator
 1	cataclysm:laser_gatling|cataclysm:the_incinerator|minecraft:end_rod
 1	cataclysm:leviathan_defeat
 1	cataclysm:leviathan_hurt
@@ -10415,7 +10446,7 @@
 4	cataclysm:scylla_roar
 1	cataclysm:sword_stomp
 2	cataclysm:the_harbinger
-2	cataclysm:the_prowler
+5	cataclysm:the_prowler
 1	cataclysm:wadjet
 1	cataclysm:wadjet_ambient
 1	cataclysm:wither_assualt_shoulder_weapon|cataclysm:the_annihilator|minecraft:firework_rocket
@@ -10962,6 +10993,7 @@
 7	cost
 12	could
 1	could not copy Groid Tags.zip: 
+1	could not learn skills: 
 1	could not write roster stub 
 1	couldn't crush (
 1	couldn't toss (
@@ -10988,7 +11020,7 @@
 1	crafting recipe
 1	cramming
 1	crappy
-1	crash
+2	crash
 3	crate
 1	crave
 1	crayfish
@@ -11286,7 +11318,7 @@
 1	dagonzilla_spawn_distance
 1	dagonzilla_stomp
 2	dagonzillaevolved
-9	damage
+10	damage
 3	damage 
 1	damage @e[tag=abs_20,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=abs_4,limit=1] 10 minecraft:mob_attack by 
@@ -11331,7 +11363,11 @@
 4	danger
 1	daripher.autoleveling.config.Config
 1	daripher.autoleveling.data.EntitiesLevelingSettingsReloader
-6	daripher.autoleveling.event.MobsLevelingEvents
+4	daripher.autoleveling.event.MobsLevelingEvents
+2	daripher.skilltree.capability.skill.PlayerSkillsProvider
+3	daripher.skilltree.data.reloader.SkillsReloader
+1	daripher.skilltree.network.NetworkDispatcher
+1	daripher.skilltree.network.message.SyncPlayerSkillsMessage
 4	dark
 2	dark in here
 1	dark_crystal
@@ -11404,7 +11440,7 @@
 1	dead_wood_stairs
 1	deal
 1	dear
-114	death
+116	death
 1	death count
 1	death.sub
 4	death/leaf_0_effects_0
@@ -11520,7 +11556,6 @@
 1	delve:kit:speed
 1	delve:mob:
 1	delveChance
-1	delveLevelScale
 1	delve_%02d.png
 1	delve_anchored
 1	delve_elite
@@ -11538,6 +11573,7 @@
 3	delvefoes
 3	delvepick
 1	delver
+3	delveskills
 3	delveverbs
 3	dem
 1	departure
@@ -11804,7 +11840,7 @@
 1	doing this
 1	domain
 1	dominion
-9	done
+11	done
 4	dont
 1	dont appear
 1	dont bring
@@ -12181,7 +12217,7 @@
 1	eeeabsmobs:guardian_laser.shoot
 2	eeeabsmobs:immortal
 1	eeeabsmobs:immortal_archer
-2	eeeabsmobs:immortal_executioner
+4	eeeabsmobs:immortal_executioner
 1	eeeabsmobs:immortal_knight
 1	eeeabsmobs:immortal_mage
 1	eeeabsmobs:immortal_warrior
@@ -12622,7 +12658,7 @@
 3	events
 2	ever
 1	everlasting
-13	every
+14	every
 1	every Orion move to 150 -> primary 
 1	every fight room has a twist
 1	every move: its number x dragon_damage config
@@ -13300,6 +13336,7 @@
 2	format
 1	formed
 1	former
+2	forms
 1	forsaken
 1	forthrot
 5	fortress
@@ -13709,7 +13746,7 @@
 2	geo/venom_entity.geo.json
 1	geo/weapon/helvar_sword.geo.json
 1	geode
-13	get
+15	get
 1	get a picture
 1	get back here
 1	get drops
@@ -13734,18 +13771,26 @@
 1	get them
 1	get these
 1	get those
+3	getAttribute
 1	getAttributeBonuses
 1	getBeamShootFrom
+3	getBonuses
 1	getCAStacks
 2	getDamage
 1	getDimensions
 1	getEntriesFor
 1	getEnvironment
+2	getId
 1	getInputNames
 2	getInstance
 3	getLevel
+1	getModifier
 1	getMouthPosition
+3	getPlayerSkills
 1	getSettingsForEntity
+2	getSkillById
+3	getSkillPoints
+1	getSkills
 1	getStackInSlot
 1	getStyle
 1	getUpdatePacket
@@ -13788,6 +13833,7 @@
 4	gigant_lightning_bolt_off/leaf_43_effects_0
 3	gigant_lightning_meter
 2	gilded
+2	gilded_gladiator
 6	gilded_occultore
 3	gilded_scales
 1	gills
@@ -13966,6 +14012,7 @@
 1	grand_hex
 1	granite
 3	grant
+1	grantSkillPoints
 2	grapple_claw
 14	grasp
 1	grasp_controller
@@ -14330,6 +14377,7 @@
 1	groid_pursuer
 1	groid_remembrance
 1	groid_rider
+1	groid_skill_hold
 2	groid_standard
 1	groid_tithe
 1	groid_torch
@@ -14904,6 +14952,7 @@
 1	has to land first
 2	hasChargedArchaics
 4	hasLaunched
+1	hasSkills
 1	hasnt
 1	haste
 1	hat
@@ -14985,7 +15034,7 @@
 1	healing you when you're hurt
 1	heall
 1	heals
-22	health
+23	health
 1	health potion
 1	health the boss loses to one blow / in one second (0: no limit). bosses: entity id -> 
 1	health untouched
@@ -15239,7 +15288,7 @@
 1	hog_idle
 1	hog_roar
 1	hola
-13	hold
+14	hold
 1	hold it
 1	hold on
 1	hold up
@@ -15616,7 +15665,7 @@
 1	icecream
 1	icespikemarkermodel
 15	icon
-58	id
+59	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -15861,6 +15910,7 @@
 1	is {k} strong
 8	isBusy
 10	isCharged
+1	isInvalid
 1	isOpened
 1	isShaderPackInUse
 4	isSlashing
@@ -16584,6 +16634,9 @@
 2	lean_out
 29	leap
 1	leaping_to_ceiling
+2	learn
+1	learnSkill
+1	learned 
 1	learning 
 1	learning phrases: 
 2	leather
@@ -16591,7 +16644,7 @@
 1	leather_chestplate
 1	leather_helmet
 1	leather_leggings
-9	leave
+12	leave
 1	leave for a bit
 1	leave for a while
 1	leave for now
@@ -17041,8 +17094,10 @@
 1	lod_spin
 1	lod_step
 1	lod_warn_archaics
+2	lodestone_gladiator
 1	log
 1	log this spot
+2	logout
 1	logs
 4	lol
 1	lol lmao haha hehe lmfao kek rofl lolol hahaha
@@ -18170,6 +18225,7 @@
 1	mortar_shell
 1	moss
 1	moss_block
+2	mossbound_aptrgangr
 1	mossiness
 1	mossy_ancient_stone
 1	most
@@ -18534,6 +18590,7 @@
 3	netherman:wing
 1	netherrack
 1	nethr
+1	network_channel
 1	nevamind
 6	never
 1	never again
@@ -18723,7 +18780,7 @@
 2	nobody likes you
 1	nocine
 1	noise
-26	none
+27	none
 1	none loaded
 1	nonesuch
 1	noo
@@ -18909,6 +18966,7 @@
 1	onDir
 3	onFire
 1	onFlap
+2	onSkillRemoved
 1	onWeaponSwing
 1	on_back
 11	one
@@ -19266,7 +19324,7 @@
 2	phantom_procession
 3	phantoms
 3	pharaoh
-16	phase
+18	phase
 1	phase trial over
 9	phase2
 1	phase2DamageMultiplier
@@ -19447,6 +19505,7 @@
 1	point that out
 1	pointed_dripstone
 1	pointer
+3	points
 10	poison
 1	poison_area
 1	poison_spit_pr
@@ -19545,7 +19604,7 @@
 9	pre
 3	preacher
 1	precision
-1	prefix
+2	prefix
 1	prehistoric_anjanath
 4	preparingStarWave
 1	present
@@ -20253,6 +20312,7 @@
 1	rightwingfinger
 1	rightwingmembrane1
 1	rightwingmembrane3
+2	rime_executioner
 10	ring
 1	ring (x power)
 1	ring_%d
@@ -20652,6 +20712,7 @@
 1	sculk_bell
 2	sculk_bells
 1	sculk_eruption
+2	sculkbound_gladiator
 1	scum
 17	scylla
 1	scylla_death
@@ -20720,7 +20781,7 @@
 5	self
 2	selfie
 1	sen
-5	send
+6	send
 1	senf
 2	sentinel
 1	sentinel_ambient
@@ -20744,11 +20805,12 @@
 1	setHealth
 1	setInterOpNumThreads
 1	setIntraOpNumThreads
-2	setLevel
+1	setLevel
 2	setOwner
 1	setOwnerEntity
 1	setSecondPhase
 1	setShooter
+2	setSkillPoints
 1	setSleep
 1	setStackInSlot
 1	setTargetEntity
@@ -20985,6 +21047,8 @@
 1	skewdan
 3	skid
 2	skill
+2	skills
+1	skilltree
 1	skip
 1	skitter
 1	skitter_back
@@ -21608,7 +21672,7 @@
 1	special_attack_follow_up@25
 1	special_attack_full
 3	special_controller
-11	speed
+12	speed
 1	speedTenths
 8	spellLevel
 3	spell_caster_trap_config.json
@@ -23899,7 +23963,7 @@
 3	unbreakable
 1	unbreaking
 1	unchanged  
-36	unchecked
+42	unchecked
 4	uncommon
 1	uncommon_material
 58	undefined
@@ -24048,6 +24112,7 @@
 1	verbs_hud_a.png
 1	verbs_nemesis.png
 2	verdict
+2	verdigris_prowler
 2	very
 1	vfx
 1	vfx/

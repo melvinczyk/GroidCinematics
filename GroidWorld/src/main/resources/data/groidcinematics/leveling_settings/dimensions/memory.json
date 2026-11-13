@@ -1,0 +1,10 @@
+{
+  "starting_level": 1,
+  "max_level": 1,
+  "levels_per_distance": 0.0,
+  "levels_per_deepness": 0.0,
+  "random_level_bonus": 0,
+  "levels_per_day": 0.0,
+  "level_power_per_distance": 0.0,
+  "level_power_per_deepness": 0.0
+}

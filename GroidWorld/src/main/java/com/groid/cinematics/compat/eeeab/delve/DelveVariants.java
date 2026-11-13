@@ -16,6 +16,8 @@ public final class DelveVariants {
     public static final RegistryObject<EntityType<EntityImmortalExecutioner>> TESLA_EXECUTIONER = VariantTypes.add("tesla_executioner", "eeeabsmobs:immortal_executioner", EntityImmortalExecutioner::new, EntityImmortalExecutioner::setAttributes);
     public static final RegistryObject<EntityType<EntityImmortalExecutioner>> SOUL_EXECUTIONER = VariantTypes.add("soul_executioner", "eeeabsmobs:immortal_executioner", EntityImmortalExecutioner::new, EntityImmortalExecutioner::setAttributes);
 
+    public static final RegistryObject<EntityType<EntityImmortalExecutioner>> RIME_EXECUTIONER = VariantTypes.add("rime_executioner", "eeeabsmobs:immortal_executioner", EntityImmortalExecutioner::new, EntityImmortalExecutioner::setAttributes);
+    public static final RegistryObject<EntityType<EntityImmortalExecutioner>> BLIGHTED_EXECUTIONER = VariantTypes.add("blighted_executioner", "eeeabsmobs:immortal_executioner", EntityImmortalExecutioner::new, EntityImmortalExecutioner::setAttributes);
     private DelveVariants() {}
 
     /** Loads the fields above (they register themselves) and the renderers on a client. */

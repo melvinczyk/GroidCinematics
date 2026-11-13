@@ -21,6 +21,14 @@ public final class DelveVariants {
     public static final RegistryObject<EntityType<The_Prowler_Entity>> POLARIZED_PROWLER = VariantTypes.add("polarized_prowler", "cataclysm:the_prowler", The_Prowler_Entity::new, The_Prowler_Entity::the_prowler);
     public static final RegistryObject<EntityType<Kobolediator_Entity>> SOUL_GLADIATOR = VariantTypes.add("soul_gladiator", "cataclysm:kobolediator", Kobolediator_Entity::new, Kobolediator_Entity::kobolediator);
 
+    public static final RegistryObject<EntityType<Kobolediator_Entity>> GILDED_GLADIATOR = VariantTypes.add("gilded_gladiator", "cataclysm:kobolediator", Kobolediator_Entity::new, Kobolediator_Entity::kobolediator);
+    public static final RegistryObject<EntityType<The_Prowler_Entity>> VERDIGRIS_PROWLER = VariantTypes.add("verdigris_prowler", "cataclysm:the_prowler", The_Prowler_Entity::new, The_Prowler_Entity::the_prowler);
+    public static final RegistryObject<EntityType<Aptrgangr_Entity>> MOSSBOUND_APTRGANGR = VariantTypes.add("mossbound_aptrgangr", "cataclysm:aptrgangr", Aptrgangr_Entity::new, Aptrgangr_Entity::aptrgangr);
+    public static final RegistryObject<EntityType<Kobolediator_Entity>> LODESTONE_GLADIATOR = VariantTypes.add("lodestone_gladiator", "cataclysm:kobolediator", Kobolediator_Entity::new, Kobolediator_Entity::kobolediator);
+    public static final RegistryObject<EntityType<Kobolediator_Entity>> SCULKBOUND_GLADIATOR = VariantTypes.add("sculkbound_gladiator", "cataclysm:kobolediator", Kobolediator_Entity::new, Kobolediator_Entity::kobolediator);
+    public static final RegistryObject<EntityType<The_Prowler_Entity>> BRAZEN_PROWLER = VariantTypes.add("brazen_prowler", "cataclysm:the_prowler", The_Prowler_Entity::new, The_Prowler_Entity::the_prowler);
+    public static final RegistryObject<EntityType<Aptrgangr_Entity>> BARROW_APTRGANGR = VariantTypes.add("barrow_aptrgangr", "cataclysm:aptrgangr", Aptrgangr_Entity::new, Aptrgangr_Entity::aptrgangr);
+    public static final RegistryObject<EntityType<The_Prowler_Entity>> BRASS_PROWLER = VariantTypes.add("brass_prowler", "cataclysm:the_prowler", The_Prowler_Entity::new, The_Prowler_Entity::the_prowler);
     private DelveVariants() {}
 
     /** Loads the fields above (they register themselves) and the renderers on a client. */

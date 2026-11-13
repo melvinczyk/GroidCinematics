@@ -254,6 +254,31 @@ variants = [
    [ph(0.5, "Its boiler screams.", ["barrage"], hazard=True)], every=160),
  v("dwemer_arbiter", "Arbiter", "Judge of the Brass Halls", G + "arbiter", "miniboss", "forge", ["field"],
    [ph(0.5, "Steam pours from its grille.", ["barrage"], hazard=True)], every=160),
+ # ---- 2026-11-13: one more type of our own for every set (docs/delve/ENCOUNTERS.md, "Variant types") ----
+ v("rime_executioner", "Rimeclad Executioner", "Headsman of the Cells", G + "rime_executioner", "miniboss", "frost", ["charge", "lance", "field"],
+   [ph(0.5, "Its axe grows a rime edge.", ["nova"], hazard=True, speed=0.1)]),
+ v("gilded_gladiator", "Gilded Gladiator", "Favoured of the Pharaoh", G + "gilded_gladiator", "miniboss", "curse", ["charge", "barrage", "lance"],
+   [ph(0.6, "Gold dust fills the air.", ["field"], hazard=True), ph(0.3, "It raises its shield to the sun.", ward=True)]),
+ v("verdigris_prowler", "Verdigris Prowler", "Rusted in the Lower Shafts", G + "verdigris_prowler", "miniboss", "forge", ["lance", "slam", "field"],
+   [ph(0.5, "Green steam bursts from its seams.", ["barrage"], hazard=True, adds=2)], health=1.2),
+ v("mossbound_aptrgangr", "Moss-Bound Aptrgangr", "Sleeper in the Walls", G + "mossbound_aptrgangr", "miniboss", "stone", ["slam", "pull", "field"],
+   [ph(0.5, "The walls let go of it.", ["charge"], hazard=True, speed=0.15)]),
+ v("lodestone_gladiator", "Lodestone Gladiator", "Champion of the Pull", G + "lodestone_gladiator", "miniboss", "magnetic", ["pull", "charge", "slam"],
+   [ph(0.6, "Iron flies to its shield.", ["barrage"], ward=True), ph(0.3, "The field turns on you.", ["storm"], hazard=True, every=60)]),
+ v("blighted_executioner", "Blighted Executioner", "Headsman of the Quarantine", G + "blighted_executioner", "miniboss", "toxic", ["charge", "field", "pull"],
+   [ph(0.5, "Its plates leak.", ["barrage"], hazard=True, adds=2)]),
+ v("sculkbound_gladiator", "Sculk-Bound Gladiator", "Champion of the Silent Keep", G + "sculkbound_gladiator", "miniboss", "sculk", ["charge", "nova", "lance"],
+   [ph(0.5, "The sculk hums with it.", ["field"], hazard=True, adds=2)]),
+ v("brazen_prowler", "Brazen Prowler", "Engine of the Maze", G + "brazen_prowler", "miniboss", "bronze", ["charge", "barrage", "slam"],
+   [ph(0.6, "Fire spills from its vents.", ["field"], hazard=True), ph(0.3, "It locks its plates.", ["nova"], ward=True, every=60)]),
+ v("barrow_aptrgangr", "Barrow Aptrgangr", "Oath-Sworn of the Barrow", G + "barrow_aptrgangr", "miniboss", "frost", ["slam", "charge"],
+   [ph(0.5, "It calls its oath-kin.", ["field"], adds=2)]),
+ v("barrow_king", "Barrow-King Aptrgangr", "First of the Barrow", G + "barrow_aptrgangr", "boss", "frost", ["slam", "lance", "barrage"],
+   [ph(0.6, "The barrow wakes around it.", ["field"], hazard=True, adds=2), ph(0.3, "Frost seals its wounds.", ["storm"], ward=True, every=60)], health=1.2),
+ v("dwemer_brass_prowler", "Brass Prowler", "Engine of the Deep Halls", G + "brass_prowler", "miniboss", "forge", ["lance", "barrage", "slam"],
+   [ph(0.5, "Its boilers scream.", ["field"], hazard=True)]),
+ v("dwemer_prime_prowler", "Brass Prowler Prime", "Heart of the Deep Halls", G + "brass_prowler", "boss", "forge", ["lance", "barrage", "slam", "nova"],
+   [ph(0.6, "The halls' pipes open.", ["field"], hazard=True, adds=2), ph(0.3, "Its plates lock shut.", ["storm"], ward=True, every=60)], health=1.2),
  # ---- the Draugr Barrow's own (docs/proposals/DUNGEON_ROSTER_EXPANSION.md, the Draugr wave); a light kit on top, rarely ----
  v("draugr_jarl", "Draugr Jarl", "King Under the Cairn", G + "draugr_jarl", "miniboss", "frost", ["field"],
    [ph(0.5, "His horn sounds through the barrow.", ["barrage"], hazard=True)], every=160),
@@ -286,41 +311,74 @@ def common(names):
     ]
 
 rosters = {
- "frozen": {"element": "frost", "minibosses": ["rime_aptrgangr", "frozen_mutant", "frozen_royal", "frozen_icy_enderman", "frozen_winter_wolf"], "guardians": ["rime_aptrgangr", "frozen_mutant"],
+ "frozen": {"element": "frost", "minibosses": ["rime_executioner", "rime_aptrgangr", "frozen_mutant", "frozen_royal", "frozen_icy_enderman", "frozen_winter_wolf"], "guardians": ["rime_executioner", "rime_aptrgangr", "frozen_mutant"],
             "bosses": ["frost_sentinel", "rime_yeti", "malkuth_frozen"], "nemeses": ["frostbitten_warden", "rime_yeti"],
             "squads": common(["Ice Wall", "Cell Keeper", "Wolf Pack", "Frost-Mended", "Cold Snare", "Prisoners", "Watch Tower", "Warden's Guard"])},
- "tomb": {"element": "curse", "minibosses": ["mummified_aptrgangr", "tomb_gladiator", "tomb_wadjet", "tomb_trawler", "tomb_emperor_scorpion", "tomb_guster", "tomb_manticore"], "guardians": ["mummified_aptrgangr", "tomb_gladiator"],
+ "tomb": {"element": "curse", "minibosses": ["gilded_gladiator", "mummified_aptrgangr", "tomb_gladiator", "tomb_wadjet", "tomb_trawler", "tomb_emperor_scorpion", "tomb_guster", "tomb_manticore"], "guardians": ["gilded_gladiator", "mummified_aptrgangr", "tomb_gladiator"],
           "bosses": ["dune_sentinel_tomb", "cursed_pharaoh", "sirok_tomb"], "nemeses": ["sand_husk"],
           "squads": common(["Shield Bearers", "Embalmer's Rite", "Raptor Hunt", "Linen-Mended", "Curse Snare", "Grave Robbers", "Gallery Archers", "Pharaoh's Guard"])},
- "copper": {"element": "forge", "minibosses": ["forge_prowler", "forge_wrought", "forge_ripper", "forge_boiler", "forge_factory"], "guardians": ["forge_prowler", "forge_wrought"],
+ "copper": {"element": "forge", "minibosses": ["verdigris_prowler", "forge_prowler", "forge_wrought", "forge_ripper", "forge_boiler", "forge_factory"], "guardians": ["verdigris_prowler", "forge_prowler", "forge_wrought"],
             "bosses": ["forge_annihilator"], "nemeses": ["forge_earthshaker"],
             "squads": common(["Iron Line", "Shaman's Circle", "Flank Crew", "Repair Crew", "Spark Trap", "Work Gang", "Catwalk Guns", "Foreman's Guard"])},
- "stone_labyrinth": {"element": "stone", "minibosses": ["petrified_gladiator", "labyrinth_garhold", "stone_giant", "stone_jungle_zombie", "stone_ballista", "stone_carrier", "stone_carniflore"], "guardians": ["petrified_gladiator", "stone_giant"],
+ "stone_labyrinth": {"element": "stone", "minibosses": ["mossbound_aptrgangr", "petrified_gladiator", "labyrinth_garhold", "stone_giant", "stone_jungle_zombie", "stone_ballista", "stone_carrier", "stone_carniflore"], "guardians": ["mossbound_aptrgangr", "petrified_gladiator", "stone_giant"],
                      "bosses": ["ancient_guardian_stone", "unbreakable_stone", "ouros_hard"], "nemeses": ["overgrown_colossus"],
                      "squads": common(["Goblin Line", "Carrier Swarm", "Kobold Raid", "Mended Dead", "Chain Snare", "Hollow Pack", "Ballista Nest", "Goblin Knight's Guard"])},
- "magnetic": {"element": "magnetic", "minibosses": ["tesla_executioner", "cave_magnetron", "magnetic_amethyst_crab", "magnetic_boundroid"], "guardians": ["cave_magnetron", "tesla_executioner"],
+ "magnetic": {"element": "magnetic", "minibosses": ["lodestone_gladiator", "tesla_executioner", "cave_magnetron", "magnetic_amethyst_crab", "magnetic_boundroid"], "guardians": ["lodestone_gladiator", "cave_magnetron", "tesla_executioner"],
               "bosses": ["polarized_prowler", "chesed_magnetic"], "nemeses": ["lodestone_golem"],
               "squads": common(["Slime Wall", "Coil Caller", "Drone Sweep", "Field-Mended", "Polar Snare", "Ferrous Swarm", "Teletor Perch", "Pole Guard"])},
- "toxic": {"element": "toxic", "minibosses": ["containment_prowler", "cave_brainiac", "toxic_tank", "toxic_mutant_zombie", "toxic_viruleon"], "guardians": ["containment_prowler", "cave_brainiac"],
+ "toxic": {"element": "toxic", "minibosses": ["blighted_executioner", "containment_prowler", "cave_brainiac", "toxic_tank", "toxic_mutant_zombie", "toxic_viruleon"], "guardians": ["blighted_executioner", "containment_prowler", "cave_brainiac"],
            "bosses": ["irradiated_creeper"], "nemeses": ["breached_prowler"],
            "squads": common(["Hazmat Line", "Breeder", "Roach Rush", "Gene-Mended", "Gas Snare", "Swarm", "Raycat Ledge", "Containment Guard"])},
- "archaion": {"element": "sculk", "minibosses": ["keep_sentinel", "keep_forsaken", "keep_wretch", "keep_custodian", "keep_brave", "keep_watcher"], "guardians": ["keep_sentinel"], "bosses": [],
+ "archaion": {"element": "sculk", "minibosses": ["sculkbound_gladiator", "keep_sentinel", "keep_forsaken", "keep_wretch", "keep_custodian", "keep_brave", "keep_watcher"], "guardians": ["sculkbound_gladiator", "keep_sentinel"], "bosses": [],
               "nemeses": ["keep_warden_old", "keep_warden"],
               "squads": common(["Guard Line", "Zealot's Chant", "Brave Raid", "Haunted Host", "Watcher's Snare", "Slated Pack", "Wight Gallery", "Sentinel's Guard"])},
- "asterion": {"element": "bronze", "minibosses": ["maze_beheaded", "maze_mutant_skeleton", "maze_hercules", "maze_executioner", "maze_shaman", "maze_centipede"], "guardians": ["maze_beheaded"], "bosses": [],
+ "asterion": {"element": "bronze", "minibosses": ["brazen_prowler", "maze_beheaded", "maze_mutant_skeleton", "maze_hercules", "maze_executioner", "maze_shaman", "maze_centipede"], "guardians": ["brazen_prowler", "maze_beheaded"], "bosses": [],
               "nemeses": ["maze_minoshroom", "maze_minoshroomtaur"],
               "squads": common(["Goblin Line", "Acolyte's Rite", "Revenant Raid", "Shaman's Host", "Chain Snare", "Ghoul Pack", "Archer Lofts", "Knight's Guard"])},
- "draugr": {"element": "frost", "minibosses": ["draugr_overlord", "draugr_infernal", "draugr_scourge", "draugr_jarl", "draugr_wraith_lord", "draugr_frost_volva", "draugr_skull_herald"], "guardians": ["draugr_overlord"], "bosses": [], "nemeses": [],
+ "draugr": {"element": "frost", "minibosses": ["barrow_aptrgangr", "draugr_overlord", "draugr_infernal", "draugr_scourge", "draugr_jarl", "draugr_wraith_lord", "draugr_frost_volva", "draugr_skull_herald"], "guardians": ["barrow_aptrgangr", "draugr_overlord"], "bosses": [], "nemeses": ["barrow_king"],
             "squads": common(["Shield Line", "Barrow Rite", "Hunting Pack", "Mended Dead", "Frost Snare", "Barrow Guard", "Crypt Archers", "Overlord's Guard"])},
- "dwemer": {"element": "forge", "minibosses": ["dwemer_automaton", "dwemer_guardian", "dwemer_sphere_prime", "dwemer_spider_queen", "dwemer_steam_ballista", "dwemer_arbiter"], "guardians": ["dwemer_automaton"], "bosses": [], "nemeses": [],
+ "dwemer": {"element": "forge", "minibosses": ["dwemer_brass_prowler", "dwemer_automaton", "dwemer_guardian", "dwemer_sphere_prime", "dwemer_spider_queen", "dwemer_steam_ballista", "dwemer_arbiter"], "guardians": ["dwemer_brass_prowler", "dwemer_automaton"], "bosses": [], "nemeses": ["dwemer_prime_prowler"],
             "squads": common(["Brass Line", "Forge Rite", "Spider Swarm", "Tinker Crew", "Steam Snare", "Worker Gang", "Gallery Guns", "Automaton's Guard"])},
  "sanctum": {"element": "soul", "minibosses": ["soul_executioner", "soul_abomination", "soul_skeletosaurus", "soul_mutant_wither", "soul_wither_knight", "soul_corpor", "soul_mutant_skeleton", "soul_mutant_knight"], "guardians": ["soul_executioner"], "bosses": ["soul_gladiator", "sanctum_spiritcaller"],
              "nemeses": ["sanctum_spiritcaller"], "squads": []},
 }
 
+def fm(id, prefix, moves, phase, health=1.0, damage=1.0, speed=1.0, armor=0, every=1.0):
+    o = {"id": id, "prefix": prefix, "moves": list(moves), "phase": phase}
+    if health != 1.0: o["health"] = health
+    if damage != 1.0: o["damage"] = damage
+    if speed != 1.0: o["speed"] = speed
+    if armor: o["armor"] = armor
+    if every != 1.0: o["every"] = every
+    return o
+
+def forms4(el, bulwark, frenzy, caller, storm):
+    """Every element's four forms (docs/delve/ENCOUNTERS.md, "Forms"): the same four shapes of fight under the set's own words.
+    bulwark: tougher and slower, a ward at half; frenzy: frailer, faster, hits harder, acts sooner; caller: calls aid twice and learns the rite;
+    storm: learns the storm and the barrage, bad ground from two thirds. Each is (prefix, the phase line)."""
+    return [
+        fm(el + "_bulwark", bulwark[0], ["slam"], ph(0.5, bulwark[1], ward=True), health=1.35, damage=0.9, speed=0.88, armor=6),
+        fm(el + "_frenzy", frenzy[0], ["charge"], ph(0.4, frenzy[1], speed=0.15), health=0.85, damage=1.2, speed=1.15, every=0.75),
+        fm(el + "_caller", caller[0], ["rite"], ph(0.66, caller[1], adds=2), health=1.1),
+        fm(el + "_storm", storm[0], ["storm", "barrage"], ph(0.66, storm[1], hazard=True), health=1.05, every=0.9),
+    ]
+
+# A miniboss, guardian or optional boss takes one of its element's forms (the last boss never): its name gets the prefix, its kit the moves and phase.
+forms = {
+ "frost": forms4("frost", ("Glacial", "Ice locks over its hide."), ("Ravening", "The cold drives it mad."), ("Wight-Calling", "It calls the frozen dead."), ("Hailborn", "Hail fills the room.")),
+ "curse": forms4("curse", ("Gilded", "Its seals flare gold."), ("Scarab-Mad", "Scarabs pour from its wounds."), ("Grave-Calling", "The buried answer."), ("Sandstorm", "The sand rises.")),
+ "forge": forms4("forge", ("Riveted", "Its plates bolt shut."), ("Overdriven", "Its engine redlines."), ("Foreman", "It calls the line."), ("Sparkstorm", "Sparks rain from the vents.")),
+ "stone": forms4("stone", ("Granite", "Stone grows over it."), ("Shattering", "It cracks, and quickens."), ("Moss-Calling", "The walls give up their dead."), ("Rockfall", "The ceiling gives.")),
+ "magnetic": forms4("magnetic", ("Plated", "Iron sheathes it."), ("Overcharged", "It crackles and quickens."), ("Coil-Calling", "The coils answer it."), ("Polestorm", "The poles break loose.")),
+ "toxic": forms4("toxic", ("Lead-Lined", "Its shielding seals."), ("Mutagenic", "It mutates, and quickens."), ("Hive-Calling", "The vats burst open."), ("Fallout", "Fallout fills the air.")),
+ "sculk": forms4("sculk", ("Slate-Bound", "Deepslate closes over it."), ("Shrieking", "It shrieks, and quickens."), ("Echo-Calling", "Echoes take shape."), ("Deepdark", "The dark itself strikes.")),
+ "bronze": forms4("bronze", ("Bronze-Clad", "It raises its bronze."), ("Bloodmad", "Blood drives it on."), ("Legion-Calling", "The legion marches in."), ("Greek-Fire", "Fire runs over the floor.")),
+ "soul": forms4("soul", ("Ash-Clad", "Ash hardens over it."), ("Soul-Starved", "It hungers, and quickens."), ("Candle-Calling", "The candles call the dead."), ("Soulstorm", "Souls storm the room.")),
+}
+
 out = {
  "_comment": "Who a delve set's big fights are with (docs/delve/ENCOUNTERS.md). elements: how a set's attacks look, sound and bite (particles by id, or dust:#rrggbb[:size]; a missing mod falls back to vanilla). variants: a boss or miniboss, its entity (a variant type of ours, its own id and skin: memory/delve/VariantTypes, or a pack mob as it is), tier (miniboss, boss), hard (only in a hard run: a tier 4 boss; never a tier 5 one), element, moves (nova, lance, barrage, slam, field, pull, rite, storm, charge), every (ticks between moves), phases (at: health share; say; moves learned; every; adds; ward: wardstones; hazard: the room's bad ground; speed), health/damage/speed multipliers, bar (false when the mob shows its own). rosters: per set, the variants for its miniboss arenas, guardian rooms, boss room and optional boss, its element, and its squads (name, what is said, rooms: SMALL MEDIUM LARGE VERTICAL, slots of a role min-max, elite: for an elite room). A variant whose entity is not installed is skipped.",
- "elements": elements, "variants": variants, "rosters": rosters}
+ "elements": elements, "variants": variants, "forms": forms, "rosters": rosters}
 with open(sys.argv[1] if len(sys.argv) > 1 else "src/main/resources/data/groidcinematics/memory/delve/encounters.json", "w", encoding="utf-8", newline="\n") as f:
     json.dump(out, f, indent=2, ensure_ascii=False)
     f.write("\n")

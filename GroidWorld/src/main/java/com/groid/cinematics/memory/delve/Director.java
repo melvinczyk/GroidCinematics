@@ -54,14 +54,15 @@ final class Director {
     /** The run's Pact (docs/delve/ROGUELIKE.md §4): traits added to every elite, a budget multiplier. */
     int bonusTraits;
     double budgetMult = 1;
-    /** The run's orb: its tier and where it was found (docs/delve/RATING.md): the foes' Auto Leveling level. */
+    /** The run's orb: its tier and where it was found (docs/delve/RATING.md): the foes' boost. */
     com.groid.cinematics.memory.OrbTier orbTier;
     int foundBlocks;
 
     int pactLevel;
 
-    int mobLevel(int depth) {
-        return orbTier == null ? 0 : Rating.level(orbTier, foundBlocks, depth, pactLevel);
+    /** The orb's rating and the Pact as health and damage multipliers on every foe (docs/delve/RATING.md). */
+    Rating.Boost boost() {
+        return Rating.boost(orbTier, foundBlocks, pactLevel);
     }
     /** Guardians' extra trait at Pact 10, and the Dread's pressure: each hunter owed adds to the next fight's budget. */
     int guardianBonus;
@@ -293,8 +294,12 @@ final class Director {
         return depth < 12 ? 2 : 3;
     }
 
+    @Nullable private ResourceLocation lastElite;
+
     private Spawn elite(Theme t, int depth, RandomSource r, int traits, boolean guardian, boolean leader, boolean alone) {
         ResourceLocation id = t.elites().get(r.nextInt(t.elites().size()));
+        if (id.equals(lastElite) && t.elites().size() > 1) id = t.elites().get((t.elites().indexOf(id) + 1 + r.nextInt(t.elites().size() - 1)) % t.elites().size());   // never the same elite twice running
+        lastElite = id;
         return new Spawn(id, Theme.Role.BRUTE, Variant.NONE, traits(traits, alone, r), true, guardian, leader);
     }
 

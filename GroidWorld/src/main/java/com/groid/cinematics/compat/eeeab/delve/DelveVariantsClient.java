@@ -23,5 +23,17 @@ final class DelveVariantsClient {
                 return VariantTypes.skin("soul_executioner");
             }
         });
+        e.registerEntityRenderer(DelveVariants.RIME_EXECUTIONER.get(), ctx -> new RenderImmortalExecutioner(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(EntityImmortalExecutioner mob) {
+                return VariantTypes.skin("rime_executioner");
+            }
+        });
+        e.registerEntityRenderer(DelveVariants.BLIGHTED_EXECUTIONER.get(), ctx -> new RenderImmortalExecutioner(ctx) {
+            @Override
+            public ResourceLocation getTextureLocation(EntityImmortalExecutioner mob) {
+                return VariantTypes.skin("blighted_executioner");
+            }
+        });
     }
 }

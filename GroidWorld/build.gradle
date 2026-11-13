@@ -140,6 +140,9 @@ dependencies {
     runtimeOnly fg.deobf("local:ApothicAttributes:1.20.1-1.3.7")
     runtimeOnly fg.deobf("local:Placebo:1.20.1-8.6.3")
     runtimeOnly fg.deobf("local:AttributeFix-Forge:1.20.1-21.0.5")
+    // Passive Skill Tree (and its library), for the delve's skill hold test (-Pautoshot=delveskills): only when their jars are in libs/
+    devOnly('PassiveSkillTree', '1.20.1-BETA-0.6.13a-mergefix-groid2')
+    devOnly('ItemProductionLib', '1.20.1-1.0.2b-all')
     runtimeOnly fg.deobf("local:Jadens-Nether-Expansion:${netherexp_version}")
     runtimeOnly fg.deobf("local:ElysiumAPI-1.20.1:${elysium_version}")
     // Ben's Titans (Dagonzilla): dev client only, found by registry name

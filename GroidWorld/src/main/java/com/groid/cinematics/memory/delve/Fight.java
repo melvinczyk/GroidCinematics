@@ -174,8 +174,6 @@ final class Fight {
     /** The set's look (docs/delve/ENCOUNTERS.md): every telegraph, burst and patch of bad ground in its fights is drawn in it. */
     private Element fx = Element.PLAIN;
     boolean struck;
-    /** A Memory Duel (docs/delve/DUEL.md): one on one, so the kit calls in no adds. */
-    boolean duel;
 
     /**
      * A fight's set piece (docs/delve/FIGHTS.md, "Set pieces", 2026-11-12), chosen from the room's shape so the room itself is part of the fight:
@@ -313,8 +311,7 @@ final class Fight {
     static Fight variant(ServerLevel level, Floor.Chamber c, Theme theme, Director director, int depth, boolean unquiet, RandomSource r, Host host, ServerPlayer p, Mob mob,
                          Encounters.Variant v, double strength, List<BossRule> rules, double escort) {
         Fight f = boss(level, c, theme, director, depth, unquiet, r, host, p, mob, rules, 0);
-        boolean leveled = director.mobLevel(depth) > 0 && Levels.available();                          // Auto Leveling carries the depth: the kit adds no ramp of its own
-        f.kit = new BossKit(level, c, mob, v, depth, r, f.kitHost(), p, strength, leveled);
+        f.kit = new BossKit(level, c, mob, v, depth, r, f.kitHost(), p, strength, director.boost());
         if (escort > 0) {
             List<Director.Spawn> first = director.escorts(theme, depth, Director.budget(depth, unquiet) * escort, r);
             if (!first.isEmpty()) f.waves.add(first);
@@ -327,7 +324,6 @@ final class Fight {
         return new BossKit.Host() {
             @Override
             public void adds(int n, BlockPos near) {
-                if (duel) return;
                 List<BlockPos> close = new ArrayList<>();
                 for (BlockPos q : c.low) if (q.distSqr(near) <= 64 && q.distSqr(near) >= 9) close.add(q);
                 List<ResourceLocation> own = kit == null ? List.of() : kit.v.adds();
@@ -611,7 +607,7 @@ final class Fight {
                 continue;
             }
             it.remove();
-            Mob m = Spawner.spawn(level, in.at(), in.s(), depth, c.mutator, unquiet, p, director.mobLevel(depth));
+            Mob m = Spawner.spawn(level, in.at(), in.s(), depth, c.mutator, unquiet, p, director.boost());
             if (m == null) {
                 if (in.s().leader()) leaderDown = true;                                     // the marked one could not be made: the hunt ends with its escort
                 continue;
@@ -627,7 +623,7 @@ final class Fight {
     /** Where a foe stands: shooters up high, quick ones through a far doorway (after the first wave), the room's own markers, else open floor away from the player. */
     private BlockPos place(Director.Spawn s, ServerPlayer p, Set<BlockPos> taken) {
         BlockPos me = p.blockPosition();
-        if (piece == Piece.GAUNTLET && farEnd != null && nearEnd != null && !s.elite()) {           // each wave further along the hall, ahead of the player
+        if (piece == Piece.GAUNTLET && farEnd != null && nearEnd != null && !s.elite() && !c.low.isEmpty()) {           // each wave further along the hall, ahead of the player
             double along = Math.min(1, 0.35 + 0.25 * waveNo);
             BlockPos aim = new BlockPos((int) Mth.lerp(along, nearEnd.getX(), farEnd.getX()), nearEnd.getY(), (int) Mth.lerp(along, nearEnd.getZ(), farEnd.getZ()));
             BlockPos best = null;

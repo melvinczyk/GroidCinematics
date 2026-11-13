@@ -73,6 +73,12 @@ public final class Encounters {
      */
     public record Squad(String name, String say, List<String> rooms, List<Slot> slots, boolean elite) {}
 
+    /**
+     * A form (docs/delve/ENCOUNTERS.md, "Forms"): one of an element's four variations a miniboss, guardian or optional boss may take, so the same foe is not the
+     * same fight twice. Its {@code prefix} goes before the name; its moves and phase join the kit; its multipliers tilt the stats ({@code every} the move gap).
+     */
+    public record Form(String id, String prefix, List<Move> moves, @Nullable Phase phase, double health, double damage, double speed, double armor, double every) {}
+
     public record Roster(String element, List<String> minibosses, List<String> guardians, List<String> bosses, List<String> nemeses, List<Squad> squads) {
         static final Roster NONE = new Roster("plain", List.of(), List.of(), List.of(), List.of(), List.of());
     }
@@ -80,6 +86,7 @@ public final class Encounters {
     private static Map<String, Element> elements;
     private static Map<String, Variant> variants;
     private static Map<String, Roster> rosters;
+    private static Map<String, List<Form>> forms;
 
     private Encounters() {}
 
@@ -98,6 +105,45 @@ public final class Encounters {
     public static synchronized Roster roster(String theme) {
         loadRosters();
         return rosters.getOrDefault(theme, Roster.NONE);
+    }
+
+    /** An element's forms. Plain data, read without the registries. */
+    public static synchronized List<Form> forms(String element) {
+        loadForms();
+        return forms.getOrDefault(element, List.of());
+    }
+
+    @Nullable
+    public static Form form(String element, @Nullable String id) {
+        if (id == null) return null;
+        for (Form f : forms(element)) if (f.id().equals(id)) return f;
+        return null;
+    }
+
+    /** {@code v} in form {@code f}: the prefix on its name, the form's moves and phase added to its kit, its stats tilted. {@code v} itself when {@code f} is null. */
+    public static Variant formed(Variant v, @Nullable Form f) {
+        if (f == null) return v;
+        List<Move> moves = new ArrayList<>(v.moves());
+        for (Move m : f.moves()) if (!moves.contains(m)) moves.add(m);
+        List<Phase> phases = new ArrayList<>(v.phases());
+        if (f.phase() != null) phases.add(f.phase());
+        phases.sort((a, b) -> Float.compare(b.at(), a.at()));
+        return new Variant(v.id(), f.prefix() + " " + v.name(), v.title(), v.entity(), v.tier(), v.element(), v.health() * f.health(), v.damage() * f.damage(),
+                v.speed() * f.speed(), v.armor() + f.armor(), moves, Math.max(30, (int) Math.round(v.every() * f.every())), phases, v.adds(), v.bar(), v.hard());
+    }
+
+    /** A form of {@code v}'s element not in {@code used} whose moves {@code room} can hold (any when the room is of no known size), or null. */
+    @Nullable
+    static Form pickForm(Variant v, Arena.Space room, java.util.Set<String> used, RandomSource r) {
+        net.minecraft.world.entity.EntityType<?> t = ForgeRegistries.ENTITY_TYPES.getValue(v.entity());
+        List<Form> ok = new ArrayList<>();
+        for (Form f : forms(v.element())) {
+            if (used.contains(f.id())) continue;
+            List<Move> moves = new ArrayList<>(formed(v, f).moves());
+            for (Phase p : formed(v, f).phases()) moves.addAll(p.moves());
+            if (t == null || room.clear() == 0 || Arena.fits(v.tier(), t.getWidth(), t.getHeight(), moves, room)) ok.add(f);
+        }
+        return ok.isEmpty() ? null : ok.get(r.nextInt(ok.size()));
     }
 
     static synchronized Map<String, Variant> variants() {
@@ -167,6 +213,26 @@ public final class Encounters {
         if (root.has("rosters")) for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("rosters").entrySet()) rosters.put(e.getKey(), roster(e.getValue().getAsJsonObject()));
     }
 
+    private static void loadForms() {
+        if (forms != null) return;
+        forms = new HashMap<>();
+        JsonObject root = root();
+        if (root.has("forms")) for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("forms").entrySet()) {
+            List<Form> list = new ArrayList<>();
+            for (JsonElement f : e.getValue().getAsJsonArray()) list.add(form(f.getAsJsonObject()));
+            forms.put(e.getKey(), list);
+        }
+    }
+
+    static Form form(JsonObject o) {
+        return new Form(o.get("id").getAsString(), o.get("prefix").getAsString(), moves(o), o.has("phase") ? phase(o.getAsJsonObject("phase")) : null,
+                dbl(o, "health", 1), dbl(o, "damage", 1), dbl(o, "speed", 1), dbl(o, "armor", 0), dbl(o, "every", 1));
+    }
+
+    private static Phase phase(JsonObject x) {
+        return new Phase(x.get("at").getAsFloat(), str(x, "say", ""), moves(x), num(x, "every", 0), num(x, "adds", 0), bool(x, "ward"), bool(x, "hazard"), dbl(x, "speed", 0));
+    }
+
     private static void load() {
         if (variants != null) return;
         elements = new HashMap<>();
@@ -186,8 +252,7 @@ public final class Encounters {
     static Variant variant(JsonObject o, ResourceLocation base) {
         List<Phase> phases = new ArrayList<>();
         if (o.has("phases")) for (JsonElement f : o.getAsJsonArray("phases")) {
-            JsonObject x = f.getAsJsonObject();
-            phases.add(new Phase(x.get("at").getAsFloat(), str(x, "say", ""), moves(x), num(x, "every", 0), num(x, "adds", 0), bool(x, "ward"), bool(x, "hazard"), dbl(x, "speed", 0)));
+            phases.add(phase(f.getAsJsonObject()));
         }
         phases.sort((a, b) -> Float.compare(b.at(), a.at()));
         List<ResourceLocation> adds = new ArrayList<>();
