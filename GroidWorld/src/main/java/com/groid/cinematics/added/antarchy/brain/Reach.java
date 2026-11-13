@@ -57,8 +57,13 @@ public final class Reach {
 
     /** The turn of the body (degrees, within ±maxTurn) that brings the limb's path in the window [from, to] s through the target, NaN if none. */
     public double bestTurn(LivingEntity target, String clip, List<Pt> limb, double from, double to, double radius, int maxTurn) {
+        return bestTurn(target, clip, limb, from, to, radius, maxTurn, 0);
+    }
+
+    /** As {@link #bestTurn(LivingEntity, String, List, double, double, double, int)}, with the boss {@code drop} blocks lower by then (a flyer stooping into the blow). */
+    public double bestTurn(LivingEntity target, String clip, List<Pt> limb, double from, double to, double radius, int maxTurn, double drop) {
         List<Vec3[]> tab = table(clip, limb, from, to);
-        Vec3 rel = target.getBoundingBox().getCenter().subtract(boss.position());
+        Vec3 rel = target.getBoundingBox().getCenter().subtract(boss.position()).add(0, drop, 0);
         double r = radius + target.getBbWidth() / 2;
         double best = Double.NaN;
         for (int turn = 0; turn <= maxTurn; turn += 5)

@@ -117,6 +117,11 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
    bites hit at 0.45 / 0.85 s against strikes at 0.40 / 0.775 s. *Fix:* measure each strike's low point from the server's own pose
    (`KingReachTest`: `Rig.pose` at the renderer's scale) and gate, aim and hit on those windows. *Check:* a reach test per melee clip, and
    in `-Pautoshot` the log's `[autoshot] struck by ... thrown ...` lines (every blow on the player and how far it moved them).
+9. **A flyer's reach test measures from its feet; in the fight it hovers.** A clip whose limb reaches the ground from the boss's feet misses
+   a grounded target by the hover height. *Hit:* the Queen (2026-11-13): `tidal_lock` and `wing_shear` passed `QueenReachTest` and fired in
+   game, but swept 6 to 10 blocks over the player (no `struck by` line). *Fix:* a body blow from the air stoops (`QueenBrain.stoop`: she
+   sinks to just over the target's ground and holds through the hit window), and the gate measures reach from that height
+   (`Reach.bestTurn(..., drop)`, refused past `MAX_STOOP`). *Check:* film the move with the boss airborne, not only on foot.
 
 ## Using Blockbench safely
 

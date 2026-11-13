@@ -134,7 +134,7 @@ Rendered: `run/review/king/*.gif`. Every clip starts and ends on the idle's firs
 
 ---
 
-# The Queen (Antarchy) — design, awaiting approval
+# The Queen (Antarchy) — built, filmed 2026-11-13
 
 *Identity: the sovereign of gravity and the hours. Fire-side head (L) purple gravity, crown head black void, frost-side head (R) red dream fire.
 Temperament (new): she still bends where you are, but now she bends it **toward her**. She pulls you into reach, cuts off your escape and
@@ -189,3 +189,10 @@ Rendered for review: `run/review/queen/` (GIFs and strips): `horizon_dive`, `hor
 `brake`, `takeoff`, `land`, `prowl` on foot), idles (`idle_hover_watch`, `idle_coil`, `roar_queen`, `threat_hourglass`), attacks (`rewind_mark`,
 `blink_out`, `blink_strike`, `hour_falls_cast`, `wing_gust`), reactions (`flinch_front`, `flinch_left`, `flinch_right`, `stagger_air`,
 `fall_recover`, `death_eclipse`).
+
+## The Queen in game (filmed 2026-11-13, `-Pautoshot=antqueen`: all 13 moves, then a free fight)
+
+Every move fires and lands on the player. Fixed: `tidal_lock` and `wing_shear` swept 6 to 10 blocks over a grounded player because she hovers
+(MOB_ART pitfall 9): her body blows from the air now stoop (`QueenBrain.stoop`, gated from that height by `Reach.bestTurn(..., drop)`); the tail
+sweeps at radius 4 (its girth at scale 2). The dev `/groid antarchy move` picked her nearest manticore; it now takes the nearest boss that knows
+the move.

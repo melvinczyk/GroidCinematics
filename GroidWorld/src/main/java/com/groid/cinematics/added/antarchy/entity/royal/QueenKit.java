@@ -210,6 +210,7 @@ final class QueenKit {
     // ---------------------------------------------------------------------------------------------- Void Maw
 
     private void maw() {
+        b.stoop(L + 20);
         b.aim("void_maw", C_HEAD, 0.75, 1.0);
         queen.playRoyalSound(AntarchySoundEvents.QUEEN_ROAR.get(), 1.3F);
         b.begin("void_maw", L + 34, "void_maw", e -> {
@@ -236,6 +237,7 @@ final class QueenKit {
     // ---------------------------------------------------------------------------------------------- Tidal Lock
 
     private void tidal() {
+        b.stoop(L + 21);
         b.aim("tidal_lock", TAIL, 0.6, 1.05);
         held.clear();
         holdBroken = 0;
@@ -249,7 +251,7 @@ final class QueenKit {
                 level.playSound(null, tip.x, tip.y, tip.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 3F, 0.4F);
             }
             if (c >= 12 && c <= 21) {
-                for (LivingEntity v : b.reach.sweep("tidal_lock", TAIL, e, 3.0, b::foe)) {
+                for (LivingEntity v : b.reach.sweep("tidal_lock", TAIL, e, 4.0, b::foe)) {
                     hit(v, 1.1F, "tidal_lock");
                     held.add(v.getId());
                 }
@@ -324,6 +326,7 @@ final class QueenKit {
     // ---------------------------------------------------------------------------------------------- Wing Shear
 
     private void shear() {
+        b.stoop(L + 14);
         b.aim("wing_shear", L_WING, 0.4, 0.7);
         queen.playRoyalSound(AntarchySoundEvents.QUEEN_FLY_LOOP.get(), 1.2F);
         b.begin("wing_shear", L + 26, "wing_shear", e -> {

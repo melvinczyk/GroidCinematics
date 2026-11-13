@@ -75,14 +75,37 @@ final class QueenBrain {
 
     boolean fits(String clip, List<Reach.Pt> limb, double from, double to, double radius, int turn) {
         LivingEntity t = read.target();
-        return t != null && !Double.isNaN(reach.bestTurn(t, clip, limb, from, to, radius, turn));
+        double drop = drop(t);
+        return t != null && drop <= MAX_STOOP && !Double.isNaN(reach.bestTurn(t, clip, limb, from, to, radius, turn, drop));
     }
 
     /** Turn her (over the next ticks) by the amount that brings the limb's path through the target. */
     void aim(String clip, List<Reach.Pt> limb, double from, double to) {
         LivingEntity t = read.target();
-        double turn = t == null ? Double.NaN : reach.bestTurn(t, clip, limb, from, to, 5.0, 35);
+        double turn = t == null ? Double.NaN : reach.bestTurn(t, clip, limb, from, to, 5.0, 35, drop(t));
         aimYaw = Double.isNaN(turn) ? Float.NaN : queen.yBodyRot + (float) turn;
+    }
+
+    // GROID (gem-fed, filmed 2026-11-13): her clips reach the ground from her feet, but she hovers 6 to 10 over it, so the tail and wing blows
+    // swept over a grounded target. A body blow from the air now stoops: she sinks until her feet are just over the target's ground and holds
+    // there through the hit window (MOB_ART pitfall 9). The gates measure reach from where she will be.
+    static final double MAX_STOOP = 11;
+    private int stoopTicks;
+    private double stoopY;
+
+    /** How far she must sink for a body blow on {@code t}: 0 on foot or already low. */
+    double drop(@Nullable LivingEntity t) {
+        if (t == null || !queen.isRoyalFlying() || !(queen.level() instanceof ServerLevel level)) return 0;
+        return Math.max(0, queen.getY() - (KingBrain.ground(level, t.position()).y + 0.3));
+    }
+
+    /** Sink to just over the target's ground and stay there for {@code ticks}. */
+    void stoop(int ticks) {
+        LivingEntity t = read.target();
+        double d = drop(t);
+        if (d <= 0.2) return;
+        stoopY = queen.getY() - d;
+        stoopTicks = ticks;
     }
 
     /** A move drives her body (a dive, a blink, The Hour Falls). */
@@ -111,6 +134,15 @@ final class QueenBrain {
         if (blinkCooldown > 0) blinkCooldown--;
         if (!(queen.level() instanceof ServerLevel level)) return;
         kit.tick(level);
+        if (stoopTicks > 0) {
+            stoopTicks--;
+            double y = Math.max(stoopY, queen.getY() - 0.8);
+            if (level.noCollision(queen, queen.getBoundingBox().move(0, y - queen.getY(), 0))) {
+                queen.setPos(queen.getX(), y, queen.getZ());
+                Vec3 v = queen.getDeltaMovement();
+                queen.setDeltaMovement(v.x, 0, v.z);
+            }
+        }
         if (!Float.isNaN(aimYaw)) {          // turning into a body blow
             if (!queen.attackScheduler.laneBusy(RoyalAttackLane.BODY)) aimYaw = Float.NaN;
             else {

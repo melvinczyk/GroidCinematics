@@ -153,7 +153,7 @@ public final class AntarchyBoot {
             String name = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name");
             Entity best = null;
             for (Entity e : src.getLevel().getEntities((Entity) null, new net.minecraft.world.phys.AABB(src.getPosition(), src.getPosition()).inflate(160), e -> e instanceof com.groid.cinematics.added.antarchy.brain.BrainBoss))
-                if (best == null || e.distanceToSqr(src.getPosition()) < best.distanceToSqr(src.getPosition())) best = e;
+                if (best == null || knows(e, name) && !knows(best, name) || knows(e, name) == knows(best, name) && e.distanceToSqr(src.getPosition()) < best.distanceToSqr(src.getPosition())) best = e;   // the nearest that knows the move (not her manticore)
             if (!(best instanceof com.groid.cinematics.added.antarchy.brain.BrainBoss boss)) {
                 src.sendFailure(Component.literal("No Antarchy boss within 160 blocks."));
                 return 0;
@@ -238,5 +238,9 @@ public final class AntarchyBoot {
                 e.setRoll(e.getRoll() + a.roll());
             }
         }
+    }
+
+    private static boolean knows(Entity e, String move) {
+        return e instanceof com.groid.cinematics.added.antarchy.brain.BrainBoss b && b.moveNames().contains(move);
     }
 }

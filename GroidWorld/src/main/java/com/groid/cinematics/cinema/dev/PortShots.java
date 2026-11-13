@@ -475,7 +475,7 @@ final class PortShots {
             AutoShot.step((mc, p) -> {
                 // within its reach (12 blocks off its centre on the shore), in the pool, or in the hut
                 AutoShot.cmd(p, hut ? "tp @s 0.5 -60 -16 0 10" : swim ? "tp @s 0.5 -61.5 18 0 10"
-                        : under || headReach || tailReach ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^" + (under ? "1" : headReach ? "18" : "-24") + " run tp @p ~ -60 ~"
+                        : under || headReach || tailReach ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^" + (under ? "1" : headReach ? "18" : "-31") + " run tp @p ~ -60 ~"
                         : close ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^-3 run tp @p ~ -60 ~"
                         : front ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^4 run tp @p ~ -60 ~"
                         : "execute at @e[type=" + type + ",limit=1,sort=nearest] positioned ~4 -60 ~-9 run tp @s ~ ~ ~");     // off its shoulder, ten blocks: in frame, inside a basilisk's gaze
