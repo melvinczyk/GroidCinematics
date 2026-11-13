@@ -36,27 +36,37 @@ and **animations** where nothing comes apart. If it would look out of place stan
 7. **Glow is painted too.** A lens is a painted face re-lit onto a warm glow ramp, brightest in the centre, framed by a dark painted rim.
    Only lit pixels go into the `_glowmask`. Keep it in the material's family (warm aether light on brass) and use **one or two lit points
    per mob**, not one per part.
-8. **Detail with purpose.** Bolts at plate corners, seams where plates meet, fretwork on broad faces. Every mark should read as a part.
+8. **Paint cloth and armour from the artist's own strips, hems kept** (`variant_kit.SWATCHES`, spec `sw/<name>[+<tone>]`). Pick a strip of the
+   source texture by eye (zoom it 6x first), note how many rows at its bottom are the hem, and paint side faces with that hem along their
+   bottom edge, ragged teeth and see-through gaps included: Mebahel ends every plate and cloth that way, and a straight edge reads as
+   someone else's mob. Re-tone (`+shroud`, `+rime`, `+fur`, `+wood`) only onto tone ranges sampled from the same artist, middle steps only.
+   Check each strip's coverage row by row before using it (a strip that starts on a transparent fringe paints invisible parts).
+   *Hit:* the Draugr wave's first textures (smooth re-shades, straight edges) did not read as draugr.
+   **Weapons are the mod's own item sprites** (`Variant.sprite_weapon`, sprites in `tools/refs/<mod>_items/`): one thin cube per run of
+   opaque pixels in each sprite row, faces painted with exactly those pixels, the way Mebahel builds the swords in its models. Never a
+   weapon from swatches or plain boxes (owner 2026-11-13). Re-tones use four middle steps: a whole mob in one re-toned colour, or teal
+   teeth on near-black, read as jarring; mix the artist's materials (leather, iron, frost at the edges) as the source mob does.
+9. **Detail with purpose.** Bolts at plate corners, seams where plates meet, fretwork on broad faces. Every mark should read as a part.
 
 ### Models
-9. **Symmetric.** Every added cube is centred on x = 0 or has a mirrored twin (`Build.pair`, `Kit.part_pair`). A weapon or shield on one
+10. **Symmetric.** Every added cube is centred on x = 0 or has a mirrored twin (`Build.pair`, `Kit.part_pair`). A weapon or shield on one
    arm gets a twin on the other. Painted faces are mirrored about their centre line. Run `python tools/dwemer_models.py`: it prints any
    asymmetric cube and must print nothing.
-10. **Real shapes.** A ball is a 10x6x10 with a 12x5x8 and an 8x5x12 crossing it, not one box. A wheel is the source's wheel (the Sphere's
+11. **Real shapes.** A ball is a 10x6x10 with a 12x5x8 and an 8x5x12 crossing it, not one box. A wheel is the source's wheel (the Sphere's
     `r_wheel` group). A limb tapers in two or three pieces. The ends of things (bow tips, bolt heads, lances) are shaped: an arrowhead, a
     tapered tip, never a lone block stuck on the end.
-11. **Never scale cubes in the model file.** Box UVs follow cube size; scaling stretches or crops the paint. Draw a smaller or bigger mob at
+12. **Never scale cubes in the model file.** Box UVs follow cube size; scaling stretches or crops the paint. Draw a smaller or bigger mob at
     a different scale in its renderer (`ConstructRenderer`: Arbiter 0.68, Ballista 1.3, Roller by size).
-12. **One bone per moving part, pivot at the joint.** Every cube sits in the bone of the part it belongs to (a shield in the forearm bone,
+13. **One bone per moving part, pivot at the joint.** Every cube sits in the bone of the part it belongs to (a shield in the forearm bone,
     a hatch in the hatch bone), and every bone's pivot is where that part hinges. This is what keeps animations from tearing the model apart.
 
 ### Animations
-13. **Ten or more per mob**, each tied to a move in the entity's code (idle, walk, every attack, its telegraph, recovery, stagger, death).
-14. **Animate bones that exist.** Every bone name in the animation file must exist in the geo. A misspelt bone is silently ignored in game.
-15. **Mirrored twins get mirrored rotations.** If the left arm rotates (x, y, z), the right arm rotates (x, -y, -z).
-16. **Loop types:** `loop` for idles and locomotion, `hold_on_last_frame` for poses held by code (wall, guard, anchored), `play_once` for
+14. **Ten or more per mob**, each tied to a move in the entity's code (idle, walk, every attack, its telegraph, recovery, stagger, death).
+15. **Animate bones that exist.** Every bone name in the animation file must exist in the geo. A misspelt bone is silently ignored in game.
+16. **Mirrored twins get mirrored rotations.** If the left arm rotates (x, y, z), the right arm rotates (x, -y, -z).
+17. **Loop types:** `loop` for idles and locomotion, `hold_on_last_frame` for poses held by code (wall, guard, anchored), `play_once` for
     attacks and death. Attack lengths in the animation must match the move length in ticks (ticks / 20 = seconds).
-17. **Telegraph, hit, recover.** The windup must read from a distance, the strike frame must line up with the tick the code deals damage.
+18. **Telegraph, hit, recover.** The windup must read from a distance, the strike frame must line up with the tick the code deals damage.
 
 ## Never do
 
@@ -109,7 +119,7 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
    (`arbiter()` in tools/dwemer_models.py: arms under `chest`, each pauldron under its arm; Bedrock pivots are absolute, so nothing
    moves at rest). Then a forward lean adds to the arms' swing: lower the arm keys by the lean. Also keep a body twist small (about 10°)
    and turn the striking arm out by as much, or a straight-ahead thrust sweeps across the chest.
-7. **Scaling cubes in a geo stretches their box UVs** (see rule 11): scale in the renderer.
+7. **Scaling cubes in a geo stretches their box UVs** (see rule 12): scale in the renderer.
 8. **A move's reach gate and hit ticks must name the limb and time that actually strike in its clip.** The brain picks a body move only if the
    limb's path in a time window passes the target (`Reach.bestTurn` / `fits`), and hits on the ticks it is given. Written by hand, they drift
    from the clip. *Hit:* the King (2026-11-12): `bite_combo` was gated on the crown head at 0.4 to 0.75 s (cocked back, 11 blocks up; its
@@ -117,6 +127,27 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
    bites hit at 0.45 / 0.85 s against strikes at 0.40 / 0.775 s. *Fix:* measure each strike's low point from the server's own pose
    (`KingReachTest`: `Rig.pose` at the renderer's scale) and gate, aim and hit on those windows. *Check:* a reach test per melee clip, and
    in `-Pautoshot` the log's `[autoshot] struck by ... thrown ...` lines (every blow on the player and how far it moved them).
+9. **Mebahel's Draugr models are posed at rest** (arms turned 32° and -15°, the head tilted) and their shoulder pivots are not mirrored
+   (-4 and 5). Mirrored parts on such a rest read lopsided, and keys pile on top of the rest pose. *Hit:* the Draugr wave's first sheets.
+   *Fix:* `Variant.neutral()` clears rest rotations and `_biped()` (tools/variant_models.py) sets the shoulders to ±5.5; our clips key every
+   pose. *Check:* the front view of a sheet stands straight and mirrored.
+10. **A part hung from a pivot swings like an arm: forward and up is +X in the editor.** A horn, lantern or flail hanging down from its top
+   turns into the body at -X. *Hit:* the Draugr Jarl's horn went through his chest instead of to his mouth. *Check:* render the key frame
+   from the side.
+11. **Rigid gear follows the bone it rides.** A chest on the back stands straight up when the torso falls face down, and a 180° swing over
+    the head lands it upside down. *Fix:* counter-rotate the gear's own bone (the Cairnbearer's pack: `DEATH_R`, `PACK_R` in
+    tools/draugr_anims.py) and check the last frame against a floor (`side.py`-style render with a floor plane).
+12. **Small glowing cubes render as flat colour blocks** (no room for a painted rim). A flame or wisp is a VFX effect anchored at an empty
+    bone, not cubes. *Hit:* the Herald head's neck flame.
+13. **A hovering mob on ground navigation never moves.** Vanilla `GroundPathNavigation` advances a path only while the mob is `onGround()`;
+   one held half a block up (no gravity) plans paths and stands still. *Hit:* the Wraith Lord (2026-11-13): it floated where it was summoned
+   for the whole autoshot fight. *Fix:* its own `createNavigation` with `canUpdatePath` true while hovering. *Check:* in `-Pautoshot`, a
+   melee mob is next to the player within a few seconds.
+14. **A flyer's reach test measures from its feet; in the fight it hovers.** A clip whose limb reaches the ground from the boss's feet misses
+    a grounded target by the hover height. *Hit:* the Queen (2026-11-13): `tidal_lock` and `wing_shear` passed `QueenReachTest` and fired in
+    game, but swept 6 to 10 blocks over the player (no `struck by` line). *Fix:* a body blow from the air stoops (`QueenBrain.stoop`: she
+    sinks to just over the target's ground and holds through the hit window), and the gate measures reach from that height
+    (`Reach.bestTurn(..., drop)`, refused past `MAX_STOOP`). *Check:* film the move with the boss airborne, not only on foot.
 
 ## Using Blockbench safely
 

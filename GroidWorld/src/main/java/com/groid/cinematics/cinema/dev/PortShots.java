@@ -430,7 +430,7 @@ final class PortShots {
     private static void antBoss(String boss) {
         String type = "groidcinematics:antarchy_" + boss;
         AutoShot.step((mc, p) -> {
-            AutoShot.cmd(p, "gamerule mobGriefing " + !boss.equals("king"));     // the King's fireballs set the grass alight: the field burns and the moves cannot be read
+            AutoShot.cmd(p, "gamerule mobGriefing " + !(boss.equals("king") || boss.equals("queen")));     // their fireballs set the grass alight: the field burns and the moves cannot be read
             AutoShot.cmd(p, "effect give @s fire_resistance infinite 0 true");
             AutoShot.cmd(p, "gamerule sendCommandFeedback false");
             AutoShot.cmd(p, "tp @s 0.5 -60 4.5 0 10");                          // load the arena's chunks before filling it
@@ -457,7 +457,8 @@ final class PortShots {
             case "kraken" -> new String[] {"swing_left", "swing_right", "grab", "slam", "reel", "undertow", "stormrods", "ink", "breach", "maelstrom", "uproot"};
             case "king" -> new String[] {"bite_combo", "head_sweep", "wing_buffet", "tail_hammer", "gilded_scales", "regal_cross", "succession_wall", "triune_sweep", "sovereign_dive", "coronation",
                     "pincer", "tail_flail_l", "tail_flail_r", "pin", "steam_rupture", "rampart", "ground_charge"};
-            case "queen" -> new String[] {"echo_volley", "heavy_light", "orbit", "reversal", "blink"};
+            case "queen" -> new String[] {"void_maw", "gravity_downbeat", "tidal_lock", "wing_shear", "blink_strike", "event_horizon", "twelve_hours", "rewind",
+                    "hour_falls", "echo_volley", "heavy_light", "orbit", "reversal"};
             case "nightmare" -> new String[] {"bite", "tail_spike", "eclipse", "swoop", "hag_ride", "night_terror"};
             case "basilisk" -> new String[] {"gaze", "bite", "strike", "coil", "shed"};
             case "emperor_scorpion" -> new String[] {"snap", "sting", "venom", "pin", "tail_sweep", "burrow"};
@@ -470,10 +471,11 @@ final class PortShots {
             default -> new String[0];
         };
         for (String move : moves) {
-            boolean swim = move.equals("maelstrom"), hut = move.equals("uproot"), close = move.equals("coil") || move.equals("tail_hammer") || move.equals("tail_spike") || move.equals("tail_sweep"), front = move.equals("pin") || move.equals("bite_combo") || move.equals("head_sweep") || move.equals("wing_buffet") || move.equals("stomp") || move.equals("spray") || move.equals("bite") || move.equals("sting") || move.equals("horn_lift") || move.equals("catch") || move.equals("feint") || move.equals("display") || move.equals("strike");     // close: 3 blocks behind it
+            boolean swim = move.equals("maelstrom"), hut = move.equals("uproot"), under = move.equals("gravity_downbeat"), headReach = move.equals("void_maw") || move.equals("wing_shear"), tailReach = move.equals("tidal_lock"), close = move.equals("coil") || move.equals("tail_hammer") || move.equals("tail_spike") || move.equals("tail_sweep"), front = move.equals("pin") || move.equals("bite_combo") || move.equals("head_sweep") || move.equals("wing_buffet") || move.equals("stomp") || move.equals("spray") || move.equals("bite") || move.equals("sting") || move.equals("horn_lift") || move.equals("catch") || move.equals("feint") || move.equals("display") || move.equals("strike");     // close: 3 blocks behind it
             AutoShot.step((mc, p) -> {
                 // within its reach (12 blocks off its centre on the shore), in the pool, or in the hut
                 AutoShot.cmd(p, hut ? "tp @s 0.5 -60 -16 0 10" : swim ? "tp @s 0.5 -61.5 18 0 10"
+                        : under || headReach || tailReach ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^" + (under ? "1" : headReach ? "18" : "-31") + " run tp @p ~ -60 ~"
                         : close ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^-3 run tp @p ~ -60 ~"
                         : front ? "execute as @e[type=" + type + ",limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^4 run tp @p ~ -60 ~"
                         : "execute at @e[type=" + type + ",limit=1,sort=nearest] positioned ~4 -60 ~-9 run tp @s ~ ~ ~");     // off its shoulder, ten blocks: in frame, inside a basilisk's gaze
@@ -508,6 +510,42 @@ final class PortShots {
             });
         }
         AutoShot.step((mc, p) -> { com.groid.cinematics.added.antarchy.brain.Mind.devRig = false; return true; });
+    }
+
+    /** The Draugr Barrow's own (docs/proposals/DUNGEON_ROSTER_EXPANSION.md): each fights the player for 12 s with two Draugr beside it (the Jarl's
+     *  wall, the Völva's bond and the chest's mending need them), a frame every 0.75 s; the Herald is set just under half health to take its head off. */
+    private static void draugr() {
+        String[][] mobs = {{"draugr_jarl", "summon groidcinematics:draugr_jarl ~ ~ ~8", "summon groidcinematics:mb_draugr ~-3 ~ ~10", "summon groidcinematics:mb_draugr ~3 ~ ~10"},
+                {"wraith_lord", "summon groidcinematics:wraith_lord ~ ~ ~8"},
+                {"frost_volva", "summon groidcinematics:frost_volva ~ ~ ~12", "summon groidcinematics:mb_draugr ~-2 ~ ~7"},
+                {"skull_herald", "summon groidcinematics:skull_herald ~ ~ ~7", "summon groidcinematics:mb_skeleton_warrior ~4 ~ ~12"},
+                {"cairnbearer", "summon groidcinematics:cairnbearer ~ ~ ~7", "summon groidcinematics:mb_draugr ~-3 ~ ~9"}};
+        for (String[] m : mobs) {
+            AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
+            AutoShot.wait(20);
+            AutoShot.step((mc, p) -> { log("summon " + m[0]); for (int i = 1; i < m.length; i++) AutoShot.cmd(p, m[i]); return true; });
+            for (int f = 0; f < 16; f++) {
+                int n = f;
+                AutoShot.wait(15);
+                AutoShot.step((mc, p) -> {
+                    if (n == 8 && m[0].equals("skull_herald")) AutoShot.cmd(p, "execute store result entity @e[type=groidcinematics:skull_herald,limit=1] Health float 0.45 run attribute @e[type=groidcinematics:skull_herald,limit=1] minecraft:generic.max_health get");     // to just under half, whatever the pack made its health
+                    if (n == 15 && m[0].equals("skull_herald") && mc.getSingleplayerServer() != null) {
+                        var lvl = mc.getSingleplayerServer().overworld();
+                        long heads = 0, headless = 0;
+                        for (var e : lvl.getAllEntities()) {
+                            if (e instanceof com.groid.cinematics.memory.delve.draugr.HeraldHead) heads++;
+                            if (e instanceof com.groid.cinematics.memory.delve.draugr.SkullHerald h && h.headless()) headless++;
+                        }
+                        log("skull_herald: " + headless + " headless, " + heads + " heads flying");
+                    }
+                    mc.gui.getChat().clearMessages(false);
+                    AutoShot.grab(mc, "draugr_" + m[0] + "_" + (n < 10 ? "0" : "") + n + ".png");
+                    return true;
+                });
+            }
+            AutoShot.step((mc, p) -> { AutoShot.cmd(p, "kill @e[type=!player]"); return true; });
+            AutoShot.wait(40);
+        }
     }
 
     /** The Dwemer constructs (docs/delve/DWEMER.md): each fights the player for 12 s, a frame every 0.75 s; then a Roller with a Ballista behind it walls up. */
@@ -547,6 +585,7 @@ final class PortShots {
         if (mode.equals("portedmech")) mech();
         if (mode.equals("portedast")) asterion();
         if (mode.equals("dwemer")) { dwemer(); return; }
+        if (mode.equals("draugr")) { draugr(); return; }
         for (String[] b : mode.equals("portedcinder") ? CINDER : mode.equals("portedarenas") || mode.equals("portedmech") || mode.equals("portedast") ? new String[0][] : mode.equals("portedme") ? ME : mode.equals("portedmem") ? MEM : mode.equals("portedant") ? ANT : mode.equals("portedkotm") ? KOTM : mode.equals("kotmfx") || mode.equals("kotmall") ? kotmfx() : mode.equals("portedarch") ? ARCH : mode.equals("portednew") ? NEW : BOSSES) {
             AutoShot.step((mc, p) -> { AutoShot.cmd(p, "tp @s 0.5 -60 -14.5 0 10"); return true; });
             AutoShot.wait(20);

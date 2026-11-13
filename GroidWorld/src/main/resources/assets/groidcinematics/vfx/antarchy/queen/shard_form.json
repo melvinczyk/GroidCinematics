@@ -1,0 +1,28 @@
+{
+ "layers": [
+  {
+   "tex": "glow",
+   "emit": {
+    "burst": 1
+   },
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "life": 10,
+   "size": 2.2,
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     0.8
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

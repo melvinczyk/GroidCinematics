@@ -154,7 +154,8 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
 ## Delve expansion: Mebahel's Creatures, the Automaton, the Dead Horn (2026-11-11)
 
 - **Mebahel's Creatures: Dwarven Automatons** 1.4.0 and **Draugr Invasion** 2.2.1 by Mebahel (Fabric, **CC0-1.0**), with the parts of **Mebahel's API** 1.1.5
-  and **Elder Scrolls Core** 1.4.0 (CC0) they use: ported from Fabric to Forge into `added/mebahel` by `tools/port_mebahel.py` (decompiled, Fabric intermediary
+  and **Elder Scrolls Core** 1.4.0 (CC0) they use (and, for the Draugr Barrow's variants, three of Draugr Invasion's item sprites in
+  `tools/refs/mebahel_items/`: the ebony axe, Ancient Nord sword and Dragon Priest frost staff, built into the models): ported from Fabric to Forge into `added/mebahel` by `tools/port_mebahel.py` (decompiled, Fabric intermediary
   names mapped to Mojang's by `tools/intermediary_to_moj.py`; Fabric registries, events and networking rewritten for Forge, marked `GROID`; bug fixes
   marked `GROID FIX`). Every mob, its projectiles, particles and sounds; the building blocks of their dungeons. Their dungeon pieces are the Dwemer Ruin and
   Draugr Barrow delve sets (`docs/delve/MEBAHEL.md`, `tools/make_mebahel_rooms.py`). Groid World needs none of the four mods.

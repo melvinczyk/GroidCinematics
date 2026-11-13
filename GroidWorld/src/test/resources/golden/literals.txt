@@ -1,4 +1,4 @@
-821	
+822	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -468,6 +468,8 @@
 1	 hadean_breathe:enforcer_altar
 1	 haven t 
 1	 havent 
+1	 headless, 
+1	 heads flying
 2	 health 
 1	 health (
 1	 health, nothing on you. What's up?
@@ -708,6 +710,7 @@
 1	 ruin at 
 1	 run groid 
 1	 run say Test passed
+1	 run tp @p ~ -60 ~
 3	 run tp @s 
 1	 run tp @s ^ ^-13 ^14 facing entity 
 2	 run tp @s ~
@@ -1208,6 +1211,7 @@
 1	,\\"groidcinematics:paimon\\":[{\\"time\\":\\"
 3	,\\n{\\"time\\":\\"
 1	,limit=1,sort=nearest]
+1	,limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^
 1	,limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^-3 run tp @p ~ -60 ~
 1	,limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^4 run tp @p ~ -60 ~
 2	,limit=1,sort=nearest] feet
@@ -1240,6 +1244,7 @@
 1	-1.0
 1	-14.5 -60 0.5
 1	-3
+1	-31
 2	-48
 1	-8
 1	-=
@@ -1349,7 +1354,7 @@
 1	.YellTime
 1	.ZillaYell
 1	.additions_slot
-11	.animation.json
+12	.animation.json
 1	.applies_to
 1	.base_slot
 2	.bin
@@ -1361,7 +1366,7 @@
 1	.fourth
 1	.fsh
 1	.g_flinch
-12	.geo.json
+13	.geo.json
 1	.glimmer
 2	.groid_whisper
 2	.idle
@@ -1375,7 +1380,7 @@
 1	.part
 4	.passive
 1	.pdb
-190	.png
+192	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1457,7 +1462,7 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-37	0
+38	0
 2	0 5 0
 1	0 dawn, 6000 noon, 12000 dusk, 18000 midnight.
 1	0 disables it.
@@ -1523,7 +1528,7 @@
 1	0c4f1d0e-0000-4000-8000-000000000009
 1	0c4f1d0e-0000-4000-8000-00000000000a
 1	0f6b2b8e-4c51-4e7a-9a1d-6d2f3c8e5a41
-19	1
+20	1
 1	1 = as that rule gives, 0.5 = half. In game: /groid config > Boss fights > Boss move strength.
 1	1 stops natural regeneration only, so potions and golden apples still work.
 5	1.0
@@ -1560,7 +1565,7 @@
 2	150
 2	155
 6	16
-7	18
+8	18
 1	190
 1	1dash
 1	1e8d3a97-64b2-4c05-9d7f-3a5e8c1b6042
@@ -1621,6 +1626,7 @@
 1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e02
 1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e03
 1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e10
+1	5b0c7a8e-2f61-4b8e-9a63-0f7c9a1d2e45
 1	5b0e7a3c-6f1d-4c52-9a0e-1f7d3c2b8a01
 1	5b0e7a3c-6f1d-4c52-9a0e-1f7d3c2b8a02
 1	5b0e7c1a-3f7d-4e62-9a8b-2d4c6e8f0a17
@@ -2292,6 +2298,7 @@
 1	Belly Flop
 1	Belly Slam
 1	Below 1 makes him tankier without changing his health bar, which is
+2	Berserk
 1	Best
 1	Best light-to-human ratio in the whole pack, this.
 1	Best time
@@ -3676,7 +3683,7 @@
 2	He's wavering.
 1	He's wavering. The Teacher is being taught something, for once.
 1	He's weakening. Maybe he gets to rest at last.
-28	Head
+29	Head
 1	Head Slam
 2	HeadIceBroken
 3	HeadUUID
@@ -3684,6 +3691,7 @@
 2	Headbutt
 1	Headbutt L
 2	Headbutt R
+2	Headless
 1	Heads up. I've marked it.
 2	HealF
 1	Healing
@@ -4342,6 +4350,9 @@
 1	L_neck
 1	L_neck2
 1	L_neck3
+1	L_wing
+1	L_wing2
+2	L_wing3
 1	Lambda
 1	Lance %s... it fires after the line shows. Sidestep!
 2	LandingCooldown
@@ -5188,6 +5199,7 @@
 1	POWER_SLOTS
 9	PRAISE
 4	PROUD
+3	Packed
 1	Pact 
 1	Page 
 2	Paimon
@@ -5370,6 +5382,9 @@
 1	R_neck
 1	R_neck2
 1	R_neck3
+1	R_wing
+1	R_wing2
+2	R_wing3
 2	Radius
 1	Radius in blocks used to count players for the co-op scaling above.
 1	Radius of the generated abyssal ritual site around the altar.
@@ -7065,6 +7080,7 @@
 3	[a-z]+
 1	[antbrain] kraken idle: intent {}, dist {}, edge {}, height {}, covered {}, aloft {}
 1	[antbrain] nightmare: target {}, busy {}, intent {}, fly {}, noGrav {}, portal {}, swoop {}, atk {}/{}/{}, roar {}, landCd {}, forcedGround {}, unseen {}, pos {} / {}
+1	[antbrain] queen {} hits {} for {}
 1	[antbrain] {} picks {} ({} fit, habit {}, dist {})
 1	[asterion] arena failed
 1	[asterion] fight failed
@@ -7755,7 +7771,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-57	_
+58	_
 1	_%s
 1	_1
 3	_1.png
@@ -8465,6 +8481,7 @@
 1	animations/antarchy/nightmare_portal.animation.json
 1	animations/antarchy/octopus_bomb.animation.json
 1	animations/antarchy/prop/
+1	animations/antarchy/queen.animation.json
 1	animations/antarchy/scorpion.animation.json
 1	animations/antarchy/spit_bug.animation.json
 1	animations/antarchy/springbug.animation.json
@@ -8481,11 +8498,12 @@
 2	animations/cf/shield.animation.json
 1	animations/cf/spawn2.animation.json
 1	animations/cf/spawn_2.animation.json
-1	animations/delve/
+2	animations/delve/
 1	animations/devourer/devourer_head.animation.json
 1	animations/devourer/devourer_segment.animation.json
 1	animations/dino/torvosaurus.animation.json
 4	animations/draugr.animation.json
+1	animations/draugr_chest.animation.json
 1	animations/draugr_overlord.animation.json
 1	animations/dwarven_centurion.animation.json
 1	animations/dwarven_sphere.animation.json
@@ -8581,7 +8599,7 @@
 1	ant_springbug
 1	ant_stratoshark
 2	antarchy
-3	antarchy-brain
+4	antarchy-brain
 1	antarchy/king/bite
 2	antarchy/king/buffet
 1	antarchy/king/burn
@@ -8596,6 +8614,18 @@
 1	antarchy/king/sweep_dust
 2	antarchy/king/tail_crack
 1	antarchy/king/wall_embers
+2	antarchy/queen/blink_burst
+1	antarchy/queen/downbeat
+1	antarchy/queen/horizon_impact
+1	antarchy/queen/horizon_mark
+2	antarchy/queen/maw_snap
+2	antarchy/queen/rewind_snap
+1	antarchy/queen/sand_fall
+1	antarchy/queen/sand_mark
+1	antarchy/queen/shard_form
+1	antarchy/queen/shard_hit
+1	antarchy/queen/shear_cut
+1	antarchy/queen/tail_drag
 9	antarchy_
 1	antarchy_black_spark
 1	antarchy_dread
@@ -8669,6 +8699,7 @@
 1	apotheosis:gem_dust
 2	apotheosis_nova
 1	appear
+2	appear>run
 1	apple
 1	apply
 2	applyAttributeBonuses
@@ -9266,6 +9297,7 @@
 4	ax
 9	axe
 3	axe_back
+2	axe_hook
 2	axe_scale
 1	axe_throw
 1	axes
@@ -9445,6 +9477,8 @@
 1	band
 1	bandage
 1	bane_of_arthropods
+1	bank_l
+1	bank_r
 11	banner
 1	bannerDamageBonus
 1	bannerEscort
@@ -9672,7 +9706,7 @@
 1	berries
 1	berry
 1	berry bushes
-8	berserk
+9	berserk
 3	berserk_burn
 3	berserk_cast
 3	berserk_enough
@@ -9792,10 +9826,14 @@
 1	bless you
 1	blessed
 2	blighted_executioner
+5	blind_listen
+2	blind_swing
 1	blinded
 2	blindhustler
 1	blindhustler   3:34
-13	blink
+9	blink
+3	blink_out
+10	blink_strike
 6	block
 1	block.
 2	block.anvil.break
@@ -9896,7 +9934,7 @@
 1	bodyGlow
 1	bodyGlow in the common config turns the outline off entirely.
 1	bodyGlowColor
-10	body_action
+9	body_action
 9	body_flinch
 2	body_ice
 1	body_r1
@@ -10025,7 +10063,7 @@
 2	brah
 2	brain
 3	brain.properties
-31	brain_action
+38	brain_action
 1	braindead
 1	brainiac
 1	bramble
@@ -10049,7 +10087,7 @@
 11	breach
 2	breaching
 1	bread
-1	break
+4	break
 1	break danc
 1	breakdanc
 4	breakdance
@@ -10205,6 +10243,9 @@
 1	c_win
 1	cabinet
 4	cactus
+2	cairn_chest
+1	cairn_pack
+4	cairnbearer
 2	cake
 1	calcite
 1	calculate
@@ -10219,7 +10260,7 @@
 1	caliganroar
 1	caligansaw
 1	caligun
-3	call
+5	call
 1	callback_
 1	called
 2	calledAt
@@ -10338,7 +10379,7 @@
 1	carry on
 1	carry's
 1	cartographer
-7	cast
+9	cast
 1	cast_heavy
 1	cast_light
 4	caster
@@ -10552,7 +10593,7 @@
 1	chests?|barrels?|furnaces?|anvils?|enchanting tables?|beacons?|portals?|villages?|fortress|bastions?|mansions?|monuments?|strongholds?|ancient cit(?:y|ies)|outposts?|spawners?|graves?|nether|biomes?|caves?|ruins?|temples?|bed
 1	chief
 3	children
-3	chill
+5	chill
 1	chill out
 2	chin
 1	chiseled_stone_bricks
@@ -10564,6 +10605,9 @@
 1	chooseNetherfusedPower
 1	chooseRunefusedPower
 1	chooseRunicPower
+3	chop
+3	chop_l
+1	chop_r
 1	chore
 1	chorusent
 1	chunk
@@ -10713,7 +10757,8 @@
 5	claw
 1	claw,slash,double_slash,buzz_saw,twister,flying_saw,lazer,shotgun,roar
 1	claw,swipe,rend,wing_sweep,fire_breath,roar_slam
-1	claw_rake
+2	claw_lunge
+3	claw_rake
 3	clawattack
 1	clawdian
 1	claws
@@ -10734,7 +10779,7 @@
 1	clears.class.
 1	clears.pact.
 1	clears.theme.
-4	cleave
+13	cleave
 1	cleaver
 1	cleaving
 18	clerk
@@ -11004,6 +11049,7 @@
 4	crossFx
 2	crossStart
 2	crossTrail
+2	cross_cleave
 2	crossbow
 18	crotch
 6	crouch_takeoff
@@ -11382,7 +11428,7 @@
 1	dead_wood_stairs
 1	deal
 1	dear
-114	death
+116	death
 1	death count
 1	death.sub
 4	death/leaf_0_effects_0
@@ -11401,7 +11447,9 @@
 1	death_animation
 3	death_burst
 1	death_crown
+1	death_eclipse
 1	death_explosion
+1	death_headless
 1	death_one
 3	death_quiet
 1	death_sub
@@ -11415,6 +11463,7 @@
 13	debris_cyclone
 1	debris_particle
 1	debug
+4	decapitate
 1	deceptiveChance
 1	decimating
 2	decoration
@@ -11483,6 +11532,11 @@
 1	delivr
 12	delve
 1	delve variant
+1	delve/draugr/
+1	delve/draugr/bind
+1	delve/draugr/grave_mist
+1	delve/draugr/neck_flame
+1	delve/draugr/slam
 1	delve:
 1	delve:kit:armor
 1	delve:kit:dmg
@@ -11890,7 +11944,8 @@
 1	dragonritual
 1	dragonwake
 1	dragonwings
-1	draugr
+4	draugr
+1	draugr_
 1	draugr_ambient_1
 1	draugr_ambient_2
 1	draugr_ambient_3
@@ -11904,6 +11959,7 @@
 1	draugr_hurt_3
 1	draugr_hurt_4
 1	draugr_ice_spike
+4	draugr_jarl
 1	draugr_overlord
 1	draugr_scourge
 1	draugr_taunt_1
@@ -12573,6 +12629,7 @@
 1	evasion
 2	even
 8	event
+4	event_horizon
 3	events
 2	ever
 1	everlasting
@@ -12598,7 +12655,7 @@
 1	excuse
 11	execute
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
-3	execute as @e[type=
+4	execute as @e[type=
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
 1	execute as @e[type=alexscaves:tremorzilla] run data merge entity @s {}
 1	execute as @e[type=groidcinematics:annihilation_alpha] run data merge entity @s {NoAI:1b}
@@ -12728,6 +12785,7 @@
 1	execute positioned ~ ~ ~8 run groid null summon winged 3
 1	execute positioned ~ ~2 ~8 run groid archaion summon grimoray
 1	execute positioned ~ ~3 ~12 run groid antarchy summon stratoshark
+1	execute store result entity @e[type=groidcinematics:skull_herald,limit=1] Health float 0.45 run attribute @e[type=groidcinematics:skull_herald,limit=1] minecraft:generic.max_health get
 1	execute unless block 
 1	executing
 2	exile_wing_animation
@@ -12865,6 +12923,7 @@
 18	fall
 4	fall_asleep
 1	fall_flying
+1	fall_recover
 1	fallen
 1	fallen_caldera
 1	fallen_snap
@@ -13097,6 +13156,7 @@
 5	fissure
 1	fissure_ring
 1	fist bump
+2	fist_slam
 1	fist_trail
 1	fitch
 5	five
@@ -13135,9 +13195,9 @@
 5	flightTime
 1	flight_takeoff
 5	flinch
-2	flinch_front
-2	flinch_left
-2	flinch_right
+4	flinch_front
+4	flinch_left
+4	flinch_right
 2	fling
 1	flint
 5	flip
@@ -13154,7 +13214,7 @@
 1	flowers
 1	fluid
 3	flurry
-40	fly
+41	fly
 2	flyIntoWall
 1	fly_P2
 1	fly_attack
@@ -13246,6 +13306,7 @@
 1	forgive me
 1	forgive_after
 1	form>~churn
+1	form>~spin
 2	format
 1	formed
 1	former
@@ -13328,12 +13389,14 @@
 3	front_slam
 2	frontiers
 2	frost
+2	frost_bolt
 1	frost_charge
 1	frost_mote_particle
 2	frost_sentinel
 1	frost_spell_3
 1	frost_spike_break
 1	frost_spike_projectile
+4	frost_volva
 1	frost_walker
 8	frostbite
 1	frostbite_projectile
@@ -13568,6 +13631,7 @@
 1	geo/antarchy/nightmare_portal.geo.json
 1	geo/antarchy/octopus_bomb.geo.json
 1	geo/antarchy/prop/
+1	geo/antarchy/queen.geo.json
 1	geo/antarchy/scorpion.geo.json
 1	geo/antarchy/spit_bug.geo.json
 1	geo/antarchy/springbug.geo.json
@@ -13582,13 +13646,14 @@
 2	geo/cf/shield.geo.json
 1	geo/cf/spawn2.geo.json
 1	geo/cf/spawn_2.geo.json
-1	geo/delve/
+2	geo/delve/
 1	geo/devourer/devourer_head.geo.json
 1	geo/devourer/devourer_segment.geo.json
 1	geo/devourer/devourer_tail.geo.json
 1	geo/dino/torvosaurus.geo.json
 1	geo/draugr.geo.json
 1	geo/draugr_archer.geo.json
+1	geo/draugr_chest.geo.json
 1	geo/draugr_overlord.geo.json
 1	geo/draugr_scourge.geo.json
 1	geo/draugr_wight.geo.json
@@ -13781,6 +13846,7 @@
 1	glacial_anvil
 1	glad (?:youre|you are|i have you|i met you|youre here|youre with me)
 1	glaive
+1	glide
 1	gliding
 1	glimmer_augment_ant
 1	glimmer_augment_apple_cow
@@ -13926,6 +13992,7 @@
 1	grass
 1	grateful
 5	grave
+2	grave_chill
 4	grave_construct
 1	gravel
 1	graves
@@ -13933,8 +14000,9 @@
 1	gravity
 1	gravityAuraEnabled
 1	gravityAuraRange
+11	gravity_downbeat
 2	gravity_gun_blacklist
-12	gravity_stomp
+9	gravity_stomp
 5	gravity_well
 1	gray
 3	great
@@ -14918,6 +14986,7 @@
 2	headbutt_left
 2	headbutt_right
 1	heading out
+1	headless_walk
 2	heads
 1	headspin
 1	headsup
@@ -15090,7 +15159,9 @@
 1	hep
 6	her
 2	herald
+1	herald fury
 2	heraldChance
+3	herald_head
 2	heralds
 5	hercules_beetle
 1	hercules_beetle_attack
@@ -15225,12 +15296,16 @@
 1	honeycomb
 7	hook
 4	hop
+4	hop_back
 3	horizon
+3	horizon_dive
+2	horizon_impact
 1	horizon_slash
-13	horn
+16	horn
 3	horn2
 2	hornL
 2	hornR
+3	horn_call
 9	horn_lift
 1	horseman
 16	host
@@ -15285,10 +15360,14 @@
 1	hounds
 2	houndwalk
 4	hour
+4	hour_falls
+2	hour_falls_cast
 2	hours
 9	hover
 5	hover_cast
 3	hover_to_flying
+1	hover_turn_l
+1	hover_turn_r
 14	how
 2	how about you
 1	how am i
@@ -15427,12 +15506,13 @@
 2	hurlArchaicsIntended
 2	hurry
 1	hurry up
-19	hurt
+23	hurt
 1	hurt dying low health
 1	hurt(Ljava/util/List;)V
 1	hurt(Lnet/minecraft/world/entity/boss/EnderDragonPart;Lnet/minecraft/world/damagesource/DamageSource;F)Z
 1	hurt1
 1	hurt_effect
+1	hurt_headless
 1	hurt_nova
 1	hurtin
 1	hurting
@@ -15564,20 +15644,27 @@
 1	identify this item
 3	idiot
 1	idk
-173	idle
+176	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
 1	idle_P2
 1	idle_aggro
+1	idle_beckon
+1	idle_coil
 4	idle_combat
 3	idle_end_jump
 4	idle_end_tp_away
 3	idle_end_tp_away/leaf_32_effects_0
 5	idle_end_tp_away/leaf_37_effects_0
+1	idle_gaze
+1	idle_hover_watch
 7	idle_loop
 2	idle_loop/leaf_90_effects_0
 1	idle_normal
+1	idle_shrug
+1	idle_survey
+1	idle_tap
 1	idle_to_knocked_down
 14	idle_to_running
 7	idle_tp_in
@@ -15723,7 +15810,7 @@
 1	intervalSeconds
 2	into
 1	intricate
-18	intro
+29	intro
 9	intro_animation
 2	intro_ashes
 3	intro_burn
@@ -15795,6 +15882,7 @@
 8	isBusy
 10	isCharged
 1	isInvalid
+1	isOpened
 1	isShaderPackInUse
 4	isSlashing
 1	isn't flying
@@ -16194,7 +16282,7 @@
 1	kill @e[type=!minecraft:player,type=!netherman:azazel_human]
 33	kill @e[type=!minecraft:player]
 1	kill @e[type=!player,distance=..120]
-37	kill @e[type=!player]
+38	kill @e[type=!player]
 1	kill @e[type=#groidcinematics:dagonzillas]
 1	kill @e[type=block_factorys_bosses:underworld_knight]
 1	kill @e[type=cataclysm:ignis]
@@ -16456,7 +16544,7 @@
 2	lance_charge
 1	lance_thrust_l
 1	lance_thrust_r
-18	land
+20	land
 1	landed
 1	landing
 2	lands
@@ -16814,6 +16902,7 @@
 1	lifesaver
 2	lifesteal
 9	lifetime
+2	lift_cairn
 54	light
 1	light me up
 1	light the way
@@ -17367,7 +17456,7 @@
 2	mah
 2	mai
 3	mail
-58	main
+59	main
 1	mainBooster
 22	main_controller
 1	main_path
@@ -17580,7 +17669,7 @@
 2	meant
 1	mebahel_draugr_fire
 1	mebahel_draugr_frost
-59	mebahelcreaturesdraugr
+62	mebahelcreaturesdraugr
 1	mebahelcreaturesdraugr/DamageElementUtil
 21	mebahelcreaturesdwarven
 1	mech
@@ -18905,7 +18994,7 @@
 1	op_why_new
 1	op_why_offence
 1	op_why_time
-16	open
+17	open
 1	open, sections 
 1	open: an Ancient Apotheosis boss killed by a player drops an orb (
 1	open: far chests hold an Artifact orb (
@@ -19528,6 +19617,7 @@
 1	prot_shred
 1	protection
 2	proud of you
+1	prowl
 1	psas
 1	pss
 1	pssst
@@ -19571,7 +19661,7 @@
 1	quads
 8	quake
 1	quart
-8	queen
+9	queen
 1	queen_beam_end
 1	queen_beam_loop
 1	queen_beam_shoot
@@ -19580,20 +19670,22 @@
 1	queen_black
 1	queen_black_hole
 12	queen_chronosphere
+1	queen_clock_shard
 1	queen_death
 1	queen_does_not_attack
 1	queen_dream_fire_ball
 1	queen_echo
 1	queen_fly_loop
 1	queen_grabbable_blocks
+2	queen_hourglass
 1	queen_hourglass_shards
 1	queen_hurt
 1	queen_idle
 2	queen_lens
 1	queen_purple
 1	queen_red
-1	queen_ring_heavy
-2	queen_ring_light
+2	queen_ring_heavy
+3	queen_ring_light
 1	queen_roar
 1	queen_royal_acceleration_fly
 1	queen_royal_acceleration_speed
@@ -19976,6 +20068,8 @@
 1	revive
 1	reviving
 1	rewards.json
+3	rewind
+2	rewind_mark
 1	rgb
 1	rheno_wa_hitbox
 3	rhenokaika
@@ -20198,7 +20292,7 @@
 1	riptide
 12	rise
 1	rise>~roll
-2	rise>~turn
+4	rise>~turn
 2	riseAt
 1	risp
 4	rite
@@ -20230,6 +20324,7 @@
 1	roar_bite_right
 3	roar_front
 3	roar_left
+3	roar_queen
 3	roar_right
 2	roar_slam
 1	roar_start
@@ -20395,15 +20490,18 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-35	run
+36	run
 1	run along
 2	run charge attack
 1	run_end
 1	run_start
-1	rune
+3	rune
 3	rune_
 2	rune_blank
+1	rune_burst
+2	rune_carve
 1	rune_normal1
+3	rune_wake
 5	rune_wall
 1	runed
 1	runefused_gem
@@ -20643,6 +20741,7 @@
 1	segment_break
 1	segments
 1	segments still counts once, so this only scales damage.
+2	seidr_bind
 1	seismicWaveList
 3	seismic_roar
 1	select
@@ -20686,6 +20785,7 @@
 1	setThrower
 1	setUser
 1	setWeatherOnSummon
+2	set_cairn
 19	setblock 
 1	setblock -4 -60 0 minecraft:chest{Items:[{Slot:0b,id:\\"minecraft:dirt\\",Count:30b}]}
 1	setblock 0 -55 0 minecraft:air
@@ -20773,6 +20873,7 @@
 2	shield_root
 1	shielded
 1	shields
+3	shieldwall
 1	shiftTimeOnSummon
 1	shiled
 2	shine
@@ -20954,6 +21055,8 @@
 2	skrythe_wing_break
 1	skrythemodel
 1	skrythetailmodel
+6	skull_herald
+1	skull_herald: 
 2	sky
 1	skyWheel
 1	sky_crush
@@ -20966,7 +21069,7 @@
 3	sl_attack_triple
 3	sl_block_spin2
 2	slab_flip
-20	slam
+25	slam
 1	slam_charge
 9	slam_down
 2	slam_down/leaf_13_effects_0
@@ -20976,10 +21079,12 @@
 3	slam_down_tp_in
 3	slam_down_tp_in_and_away
 3	slap
-18	slash
+20	slash
 5	slashTimer
 16	slash_end
+3	slash_l
 1	slash_prepare
+1	slash_r
 12	slash_start
 3	slash_timer
 1	slate
@@ -21555,6 +21660,7 @@
 1	spikes4
 27	spin
 1	spinAttackCooldown
+2	spin_cleave
 2	spin_x
 2	spin_y
 2	spin_z
@@ -21632,7 +21738,8 @@
 2	stacks
 1	staff
 1	stage
-23	stagger
+29	stagger
+2	stagger_air
 2	stagger_heavy
 1	staggered_volley
 1	stahp
@@ -21706,6 +21813,7 @@
 1	statue
 2	statues
 20	status
+2	stave_sweep
 5	stay
 1	stay a while
 1	stay close
@@ -21744,7 +21852,7 @@
 1	stinky_repelled_hostiles
 1	stir
 2	stock me up
-51	stomp
+50	stomp
 1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
@@ -21885,7 +21993,7 @@
 1	sugar_cane
 1	sum
 30	summon
-9	summon 
+10	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
 1	summon armor_stand ~ ~ ~ {Marker:1b,Invisible:1b,NoGravity:1b,Tags:[\\"fxcam\\"],CustomName:'\\"fxcam\\"'}
@@ -21905,11 +22013,20 @@
 1	summon groidcinematics:arbiter ~ ~ ~8
 1	summon groidcinematics:brass_roller ~ ~ ~6 {Size:3}
 1	summon groidcinematics:brass_roller ~2 ~ ~8 {Size:3}
+1	summon groidcinematics:cairnbearer ~ ~ ~7
+1	summon groidcinematics:draugr_jarl ~ ~ ~8
+1	summon groidcinematics:frost_volva ~ ~ ~12
 1	summon groidcinematics:hierophant 0.5 -60 9.5 {NoAI:1b,Rotation:[180f,0f]}
 1	summon groidcinematics:infinity_golem 0.5 -60 4.5
+1	summon groidcinematics:mb_draugr ~-2 ~ ~7
+1	summon groidcinematics:mb_draugr ~-3 ~ ~10
+1	summon groidcinematics:mb_draugr ~-3 ~ ~9
+1	summon groidcinematics:mb_draugr ~3 ~ ~10
+1	summon groidcinematics:mb_skeleton_warrior ~4 ~ ~12
 1	summon groidcinematics:paimon 0.5 -60 12.5 {NoAI:1b,TruePaimon:1b,Rotation:[180f,0f]}
 1	summon groidcinematics:paimon_echo 0.5 -60 12.5 {NoAI:1b,Rotation:[180f,0f]}
 1	summon groidcinematics:seeker_drone 7.5 -58 6.5 {NoAI:1b,Rotation:[0f,0f]}
+1	summon groidcinematics:skull_herald ~ ~ ~7
 1	summon groidcinematics:sky_lance 0.5 -60 12.5 {NoAI:1b,Rotation:[0f,0f]}
 1	summon groidcinematics:slopstrocity 0.5 -60 6.5
 1	summon groidcinematics:soul_hound 0.5 -60 8.5 {NoAI:1b,Rotation:[0f,0f]}
@@ -21917,6 +22034,7 @@
 1	summon groidcinematics:spider_queen ~ ~ ~8
 1	summon groidcinematics:steam_ballista ~ ~ ~12
 1	summon groidcinematics:steam_ballista ~ ~ ~16
+1	summon groidcinematics:wraith_lord ~ ~ ~8
 3	summon hadean_breathe:hadean_enforcer 
 2	summon husk 
 2	summon husk -2.5 -60 3.5 
@@ -22066,10 +22184,12 @@
 9	swing_left
 8	swing_right
 2	swing_swords_combo
-2	swipe
+4	swipe
 1	swipe,impale,buzzsaw,whirl,laser,roar,charge
 1	swipeCooldown
+3	swipe_l
 3	swipe_left
+1	swipe_r
 3	swipe_right
 1	swirl
 2	switch
@@ -22208,7 +22328,7 @@
 1	take note of this
 1	take out
 1	taken_mult
-8	takeoff
+10	takeoff
 1	takes off
 1	takes to the sky
 1	taking the goal sends the hunter to the noise (mode 
@@ -22570,6 +22690,7 @@
 1	textures/asterion/
 2	textures/block/
 1	textures/block/asterion/
+1	textures/block/draugr_chest_texture.png
 1	textures/block/dwemer_metal_pipe.png
 1	textures/block/runes/
 1	textures/block/soul_fire_0.png
@@ -22604,7 +22725,7 @@
 1	textures/entity/danger_zone.png
 1	textures/entity/dead_horn.png
 1	textures/entity/deepslate_sentinel.png
-2	textures/entity/delve/
+3	textures/entity/delve/
 2	textures/entity/distortion_orb.png
 1	textures/entity/draugr/draugr_cold.png
 1	textures/entity/draugr/draugr_cold_axe.png
@@ -23053,6 +23174,7 @@
 1	thoughts on {k}
 4	threat
 1	threat_display
+2	threat_hourglass
 5	three
 6	threw_lightning
 3	throne
@@ -23083,6 +23205,7 @@
 3	tickMultipart
 3	ticks
 2	ticks_existed
+13	tidal_lock
 4	tide
 2	tide_one
 2	tide_two
@@ -23375,7 +23498,7 @@
 1	tp @s 0.5 -60 -12.5 facing entity @e[type=groidcinematics:paimon,limit=1] eyes
 1	tp @s 0.5 -60 -14.5 0 
 1	tp @s 0.5 -60 -14.5 0 0
-4	tp @s 0.5 -60 -14.5 0 10
+5	tp @s 0.5 -60 -14.5 0 10
 2	tp @s 0.5 -60 -14.5 0 5
 2	tp @s 0.5 -60 -14.5 0 8
 1	tp @s 0.5 -60 -16 0 10
@@ -23672,12 +23795,15 @@
 2	turquoise
 2	tusks
 3	twelve
+4	twelve_hours
+2	twelve_hours_cast
 3	twenty
 2	twilight
 2	twilightforest
 1	twilightforest:naga_trophy[rotation=8]
 1	twilightforest:twilight_forest
 2	twin
+2	twin_cross
 1	twin_crush
 1	twin_slam
 2	twirl
@@ -24016,6 +24142,7 @@
 5	void_beam
 1	void_guardian
 1	void_hunter
+11	void_maw
 5	void_meteors
 5	void_nova
 1	void_vignette
@@ -24093,7 +24220,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-67	walk
+68	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -24114,9 +24241,13 @@
 1	walkto
 2	wall
 3	wall_break
+4	wall_emerge
 3	wall_form
+1	wall_frost
 3	wall_hold
 2	wall_shove
+1	wall_sink
+2	wall_walk
 5	waltz
 1	wand
 1	wandering_eye
@@ -24515,15 +24646,16 @@
 1	wine
 3	wing
 1	wing2
-10	wing_action
+9	wing_action
 8	wing_buffet
 12	wing_flap
 1	wing_grab
-16	wing_gust
+15	wing_gust
 1	wing_left2
 1	wing_left3
 1	wing_right2
 1	wing_right3
+11	wing_shear
 1	wing_slam
 3	wing_slap
 3	wing_stretch
@@ -24962,8 +25094,10 @@
 2	wraith
 4	wraithMace
 2	wraith_greatsword
+4	wraith_lord
 2	wraith_mace
 1	wraith_slash_trail
+5	wraith_smoke
 1	write
 1	wrong
 1	wrought

@@ -308,7 +308,7 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
    }
 
    protected boolean blocksRoyalAttacksForMovement() {
-      return this.queenLandingStage == QueenEntity.QueenLandingStage.TELEGRAPH || this.queenLandingStage == QueenEntity.QueenLandingStage.DESCENT || this.queenLandingStage == QueenEntity.QueenLandingStage.IMPACT || this.queenLandingStage == QueenEntity.QueenLandingStage.TAKEOFF || this.queenGroundChargeWindupTicks > 0 || this.queenGroundChargeTicks > 0 || this.royalEffects.active("momentum_lock") || this.isQueenAbilityTelegraphActive();
+      return this.brain != null && this.brain.holdsBody() || this.queenLandingStage == QueenEntity.QueenLandingStage.TELEGRAPH || this.queenLandingStage == QueenEntity.QueenLandingStage.DESCENT || this.queenLandingStage == QueenEntity.QueenLandingStage.IMPACT || this.queenLandingStage == QueenEntity.QueenLandingStage.TAKEOFF || this.queenGroundChargeWindupTicks > 0 || this.queenGroundChargeTicks > 0 || this.royalEffects.active("momentum_lock") || this.isQueenAbilityTelegraphActive();
    }
 
    protected boolean blocksRoyalBeamScheduling() {
@@ -362,7 +362,8 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
    }
 
    protected double combatStandoffDistance() {
-      return this.queenLandingStage == QueenEntity.QueenLandingStage.GROUND_COMBAT && !this.isRoyalFlying() ? super.combatStandoffDistance() : Math.max(super.combatStandoffDistance(), AntarchySettings.queenBeamMinimumRange() + 6.0D);
+      // GROID (gem-fed): she fights close: 17 from her centre puts her heads (18 ahead) and wings over the target, not 28 off out of reach
+      return this.queenLandingStage == QueenEntity.QueenLandingStage.GROUND_COMBAT && !this.isRoyalFlying() ? super.combatStandoffDistance() : 17.0D;
    }
 
    protected SoundEvent royalWingBuffetSound() {
@@ -620,7 +621,7 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
          this.setRoyalFlying(true);
       }
 
-      if (this.queenLandingStage == QueenEntity.QueenLandingStage.AERIAL && this.isRoyalFlying() && !this.isQueenAbilityTelegraphActive() && !this.royalEffects.active("momentum_lock") && this.queenLandingCooldownTicks-- <= 0) {
+      if (this.queenLandingStage == QueenEntity.QueenLandingStage.AERIAL && this.isRoyalFlying() && !this.isQueenAbilityTelegraphActive() && !this.royalEffects.active("momentum_lock") && this.queenLandingCooldownTicks-- <= 0 && this.brain.wantsGround()) {   // GROID: earned: the target on the ground near her for 3 s
          this.beginQueenLanding(target);
       }
 
@@ -630,7 +631,7 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
                this.tickQueenGroundCharge(target);
             }
 
-            if (--this.queenLandingStageTicks <= 0 || this.royalElevatedTargetTicks() >= 40) {
+            if (--this.queenLandingStageTicks <= 0 || this.royalElevatedTargetTicks() >= 40 || this.brain.read.distance() > 30.0D) {
                this.beginQueenTakeoff();
             }
             break;
@@ -659,8 +660,8 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
                this.setRoyalFlying(false);
                this.queenLandingStage = QueenEntity.QueenLandingStage.IMPACT;
                this.queenLandingStageTicks = 18;
-               this.triggerAnim("body_action", "stomp");
-               this.landingStompPending = true;
+               this.triggerAnim("brain_action", "land");      // GROID (gem-fed): she sets down without a sound, no stomp
+               this.landingStompPending = false;
             } else if (--this.queenLandingStageTicks <= 0) {
                this.resetQueenLandingSequence();
                this.queenLandingCooldownTicks = this.scaledRoyalCooldown(160);
@@ -752,7 +753,7 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
       this.clearQueenGroundCharge();
       this.queenLandingStage = QueenEntity.QueenLandingStage.TAKEOFF;
       this.queenLandingStageTicks = 30;
-      this.triggerAnim("wing_action", "wing_gust");
+      this.triggerAnim("brain_action", "takeoff");
       this.playRoyalSound((SoundEvent)AntarchySoundEvents.QUEEN_FLY_LOOP.get(), 0.9F);
       Level var2 = this.level();
       if (var2 instanceof ServerLevel level) {
@@ -1223,20 +1224,20 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
             final ServerLevel level = (ServerLevel)target$t;
             final LivingEntity target = this.getTarget();
             if (target != null && target.isAlive()) {
-               if (this.queuedQueenFollowUp == QueenEntity.QueenFollowUp.NONE && this.directedFireballVolleyTicks <= 0) {
+               if (this.queuedQueenFollowUp == QueenEntity.QueenFollowUp.NONE && this.directedFireballVolleyTicks <= 0 && !this.attackScheduler.laneBusy(RoyalAttackLane.BODY)) {
                   RoyalBossEntity.Phase phase = this.phase();
                   boolean accelerationBlocksMajor = this.accelerationMajorBlockTicks > 0 && !this.pendingPhaseThreeChronosphere;
                   boolean majorBusy = this.royalEffects.active("momentum_lock") || this.royalEffects.active("crushing_gravity") || accelerationBlocksMajor || this.royalEffects.active("gravitic_upheaval");
                   String[] var10000;
                   switch (phase) {
                      case ONE:
-                        var10000 = new String[]{"gravity_stomp", "black_hole", "crushing_gravity", "debris_cyclone"};   // GROID: five moves from the start (with her brain's), not two
+                        var10000 = new String[]{"black_hole", "crushing_gravity", "debris_cyclone"};   // GROID: the gravity stomp is replaced by her body blows (gem-fed)
                         break;
                      case TWO:
-                        var10000 = new String[]{"gravity_stomp", "black_hole", "momentum_lock", "crushing_gravity", "debris_cyclone", "gravitic_upheaval"};
+                        var10000 = new String[]{"black_hole", "momentum_lock", "crushing_gravity", "debris_cyclone", "gravitic_upheaval"};
                         break;
                      case THREE:
-                        var10000 = new String[]{"gravity_stomp", "black_hole", "momentum_lock", "crushing_gravity", "acceleration", "queen_chronosphere", "debris_cyclone", "gravitic_upheaval"};
+                        var10000 = new String[]{"black_hole", "momentum_lock", "crushing_gravity", "acceleration", "queen_chronosphere", "debris_cyclone", "gravitic_upheaval"};
                         break;
                      default:
                         throw new IncompatibleClassChangeError();
@@ -2647,10 +2648,66 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
    @Override
    public void registerControllers(software.bernie.geckolib.core.animation.AnimatableManager.ControllerRegistrar controllers) {
       super.registerControllers(controllers);
-      controllers.add(new software.bernie.geckolib.core.animation.AnimationController<>(this, "brain_action", QueenBrain.LAG, s -> software.bernie.geckolib.core.object.PlayState.STOP)
+      var action = new software.bernie.geckolib.core.animation.AnimationController<>(this, "brain_action", QueenBrain.LAG, s -> software.bernie.geckolib.core.object.PlayState.STOP)
             .triggerableAnim("hover_cast", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("hover_cast"))
             .triggerableAnim("blink", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("blink"))
-            .triggerableAnim("orbit_cast", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("orbit_cast")));
+            .triggerableAnim("orbit_cast", software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("orbit_cast"));
+      // GROID (gem-fed): her own clips (tools/gen_queen_anims.py), played by QueenKit and the brain
+      for (String clip : PLAYED)
+         action.triggerableAnim(clip, software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay(clip));
+      action.triggerableAnim("horizon_dive", software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("horizon_dive"));
+      controllers.add(action);
+   }
+
+   private static final String[] PLAYED = {"horizon_impact", "void_maw", "tidal_lock", "twelve_hours_cast", "wing_shear", "rewind_mark", "blink_out",
+         "blink_strike", "hour_falls_cast", "gravity_downbeat", "takeoff", "land", "roar_queen", "threat_hourglass", "flinch_front", "flinch_left",
+         "flinch_right", "stagger_air", "fall_recover"};
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_GLIDE = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("glide");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_BANK_L = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("bank_l");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_BANK_R = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("bank_r");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_TURN_L = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("hover_turn_l");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_TURN_R = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("hover_turn_r");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_WATCH = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("idle_hover_watch");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_PROWL = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("prowl");
+   private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_COIL = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("idle_coil");
+   private static final software.bernie.geckolib.core.animation.RawAnimation DEATH_ECLIPSE = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlayAndHold("death_eclipse");
+   private float gaitYawO;
+
+   /**
+    * GROID (gem-fed): her gait from how she actually moves (client side): a glide when fast, banking into turns, turning on the spot in a hover,
+    * watching the ground when she has no foe; on foot a prowl, and coiled at rest.
+    */
+   @Override
+   protected software.bernie.geckolib.core.object.PlayState locomotionPredicate(software.bernie.geckolib.core.animation.AnimationState<RoyalBossEntity> state) {
+      if (this.isDeadOrDying()) return software.bernie.geckolib.core.object.PlayState.STOP;
+      var c = state.getController();
+      double dx = this.getX() - this.xo, dz = this.getZ() - this.zo;
+      double speed = Math.sqrt(dx * dx + dz * dz);
+      float turn = Mth.wrapDegrees(this.yBodyRot - this.gaitYawO);
+      this.gaitYawO = this.yBodyRot;
+      c.setAnimationSpeed(1.0D);
+      if (this.isRoyalFlying()) {
+         if (speed > 0.45D) return state.setAndContinue(Math.abs(turn) > 2.5F ? (turn > 0 ? GAIT_BANK_L : GAIT_BANK_R) : GAIT_GLIDE);
+         if (Math.abs(turn) > 2.0F) return state.setAndContinue(turn > 0 ? GAIT_TURN_L : GAIT_TURN_R);
+         if (speed > 0.15D && Math.abs(turn) > 1.2F) return state.setAndContinue(turn > 0 ? GAIT_BANK_L : GAIT_BANK_R);
+         return this.isAggressive() ? super.locomotionPredicate(state) : state.setAndContinue(GAIT_WATCH);
+      }
+      if (speed > 0.02D) {
+         c.setAnimationSpeed(Mth.clamp(speed / 0.12D, 0.6D, 1.8D));
+         return state.setAndContinue(GAIT_PROWL);
+      }
+      return this.isAggressive() ? super.locomotionPredicate(state) : state.setAndContinue(GAIT_COIL);
+   }
+
+   @Override
+   protected software.bernie.geckolib.core.object.PlayState bodyActionPredicate(software.bernie.geckolib.core.animation.AnimationState<RoyalBossEntity> state) {
+      return this.isDeadOrDying() ? state.setAndContinue(DEATH_ECLIPSE) : software.bernie.geckolib.core.object.PlayState.STOP;
+   }
+
+   /** GROID: her death clip (death_eclipse, 4 s) plays out before the body goes. */
+   @Override
+   protected int deathDurationTicks() {
+      return 85;
    }
 
    @Override
