@@ -1,4 +1,4 @@
-887	
+890	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -232,6 +232,7 @@
 1	 Fragments: full heal, lift all curses
 1	 Fragments: heal 40%
 1	 Fragments: lift your oldest curse
+1	 GRAND
 1	 Go for the banner.
 2	 HP
 1	 Health Multiplier
@@ -315,7 +316,7 @@
 1	 armour
 6	 arrives.
 2	 as 
-9	 at 
+11	 at 
 1	 attributes changed
 1	 awake 
 1	 away.
@@ -449,7 +450,7 @@
 1	 gait=
 1	 gate(s)
 1	 gift, 
-1	 goal=
+2	 goal=
 1	 goes into 
 1	 goes on 
 1	 goes where it lives.
@@ -669,6 +670,7 @@
 1	 removed 
 1	 removed=
 1	 rests 
+1	 reward=
 1	 right now, so that's without any item.
 1	 rises
 1	 rises.
@@ -763,6 +765,7 @@
 2	 uses left.
 1	 variant 
 1	 via 
+1	 visited
 1	 voice
 1	 voice @p
 1	 vs 
@@ -1168,6 +1171,7 @@
 1	, read while they were still talking
 1	, real people.
 1	, realm=
+1	, rewards standing 
 1	, right near you
 1	, right near you. Look about.
 1	, rite 
@@ -1804,6 +1808,7 @@
 1	; %d moves, %.1f a minute, longest wait %d ticks
 1	; epoch 
 1	; fixing:
+1	; hidden left 
 1	; inside its trunk %d ticks over %d drops (%.0f a drop), longest %d
 1	; it wasn't addressed: start with 'wisp'
 1	; owned 
@@ -1834,7 +1839,7 @@
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
 1	><
-48	?
+49	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 6	???
@@ -7942,7 +7947,7 @@
 1	\\\\s+$
 1	\\\\u%04x
 12	\\\\|
-20	\\n
+21	\\n
 2	\\n    
 2	\\n+
 1	\\nAllowed: 
@@ -20111,6 +20116,7 @@
 1	no one likes me
 1	no one to (?:talk|play) (?:to|with)
 1	no onnxruntime.jar / model.onnx / vocab.txt in 
+1	no reward standing; hidden left 
 1	no room left
 1	no selectable attack for 
 1	no solo yet
@@ -21872,11 +21878,11 @@
 1	rolly_cavern_carveable
 1	rolly_polly_food
 1	roof_collapse
-7	room
+9	room
 1	room 
 1	room_clear
 5	room_start
-4	rooms
+5	rooms
 1	roomtool
 71	root
 2	root2
@@ -22172,7 +22178,7 @@
 1	second_wind
 1	secondrot
 1	seconds
-4	secret
+6	secret
 1	secrets
 6	secs
 1	sedn
@@ -23830,7 +23836,7 @@
 1	tailspin_first
 1	tailspin_first2
 12	tailswipe
-8	take
+9	take
 1	take a bow
 1	take a break
 1	take a hike
@@ -24979,6 +24985,7 @@
 1	too, though still held to cooldownSeconds. INTERVAL: on a timer instead.
 1	toodles
 2	took
+1	took 
 1	took the crown from 
 3	took2
 1	tool
@@ -25657,6 +25664,7 @@
 1	visible
 1	visible_bones_per_tick
 1	vision
+1	visit
 1	visit me
 1	visit more
 1	visp
@@ -25782,6 +25790,7 @@
 3	walk_new
 1	walk_normal
 3	walk_up
+1	walked onto a hidden 
 39	walking
 1	walking/leaf_0_effects_0
 3	walking2

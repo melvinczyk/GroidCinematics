@@ -31,6 +31,26 @@ public final class MemoryCommands {
                                 .then(Commands.argument("unquiet", BoolArgumentType.bool()).executes(c -> enter(c.getSource(), tier(c.getSource(), StringArgumentType.getString(c, "tier")), BoolArgumentType.getBool(c, "unquiet"), kind(StringArgumentType.getString(c, "kind"))))))))
                 .then(Commands.literal("delve")
                         .then(Commands.literal("next").executes(c -> delve(c.getSource(), d -> d.advance(c.getSource().getPlayer()), "Advanced.")))
+                        .then(Commands.literal("rooms").executes(c -> {
+                            var d = MemoryRealm.delve(c.getSource().getPlayerOrException());
+                            if (d == null) return 0;
+                            for (String l : d.devRoomList().split("\n")) c.getSource().sendSuccess(() -> Component.literal(l), false);
+                            return 1;
+                        }))
+                        .then(Commands.literal("visit").then(Commands.argument("room", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0)).executes(c -> {
+                            var d = MemoryRealm.delve(c.getSource().getPlayerOrException());
+                            if (d == null) return 0;
+                            String r = d.devGoto(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "room"));
+                            c.getSource().sendSuccess(() -> Component.literal(r), false);
+                            return 1;
+                        })))
+                        .then(Commands.literal("take").then(Commands.argument("secret", BoolArgumentType.bool()).executes(c -> {
+                            var d = MemoryRealm.delve(c.getSource().getPlayerOrException());
+                            if (d == null) return 0;
+                            String r = d.devTakeNearest(c.getSource().getPlayerOrException(), BoolArgumentType.getBool(c, "secret"));
+                            c.getSource().sendSuccess(() -> Component.literal(r), false);
+                            return 1;
+                        })))
                         .then(Commands.literal("skip").executes(c -> delve(c.getSource(), d -> d.skip(), "Skipped.")))
                         .then(Commands.literal("state").executes(c -> {
                             var d = MemoryRealm.delve(c.getSource().getPlayerOrException());
