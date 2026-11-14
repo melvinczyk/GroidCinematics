@@ -781,7 +781,8 @@ public final class TimeEraserEntity extends CinderBossEntity {
          for(LivingEntity p : this.playersNear(this.position(), 75.0D)) {
             if (FightScores.get(p, "in_boss_fight") == 13 && p instanceof ServerPlayer sp) {
                sp.connection.send(new ClientboundSetTitlesAnimationPacket(30, 60, 30));
-               sp.connection.send(new ClientboundSetTitleTextPacket(Component.literal("LORD OF TIME FALLEN").withStyle(ChatFormatting.GOLD)));
+               if (sp.level().dimension() != com.groid.cinematics.memory.MemoryRealm.DIM)   // GROID: no words on screen in a memory
+                  sp.connection.send(new ClientboundSetTitleTextPacket(Component.literal("LORD OF TIME FALLEN").withStyle(ChatFormatting.GOLD)));
             }
          }
 

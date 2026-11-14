@@ -4984,7 +4984,7 @@
 1	Melee attack damage of the Farron Greatsword, in half-hearts.
 1	Melee attack damage of the Firelink Greatsword, in half-hearts.
 1	Melee attack damage of the Spear of Melkor, in half-hearts.
-3	Melkor
+2	Melkor
 1	Melkor Armor Multiplier
 1	Melkor Attacks Per Combo
 1	Melkor Damage Multiplier
@@ -8072,6 +8072,7 @@
 1	[duel] {} against {}: {} health, {} damage
 1	[duel] {} could not be read ({}): the duel rules stay as they were
 1	[duel] {} could not be written ({})
+1	[duelnew] {} left: {} hp {}, alive {}, dying {}, removed {}, same kind near {}
 1	[duelnew] {} t{}: hp {}/{}, {} blocks off, target {}
 1	[exo] the death scene took {} ticks
 1	[exo] {} t{}: player hp {} / {}, mechs {}:{}
@@ -8085,6 +8086,7 @@
 1	[hall] the structure memory/hall is missing
 1	[hall] {} could not be summoned; the orb is given back
 1	[hall] {}'s arena {} could not be placed
+1	[hall] {}'s arena: box {}, centre {} (marked {}), start {}
 1	[heard] '%s' as %s %s (%s) regard %.1f
 1	[helvar] clean texture {}: {}
 1	[helvar] phantom sword: {}
@@ -9071,7 +9073,7 @@
 1	an Echo of Paimon
 2	an explosion
 1	anable
-2	anchor
+4	anchor
 1	anchor_down
 1	anchor_up
 1	anchor_x

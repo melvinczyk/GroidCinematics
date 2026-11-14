@@ -68,6 +68,17 @@ The shrine as Dark Souls III's: one cold grey stone, warm only where fire is. Al
   against the walls about ten blocks apart through the whole shrine, never where an altar or a set piece is, each checked reachable (`candelabras`).
   The lightmap (`HallClient.Sky`): a cool blue-grey floor so the stone always reads, the open roof's pale light, firelight steeper and more
   saturated. Checked by `-Pautoshot=firelink` (a twelve-frame tour: graves, doors, both halls, Handmaid, Andre, the bowl, gallery, thrones, Keeper, bridge).
+- **No dark corners** (0.237.0, `dark_candles`): the hall's block light is computed as the game spreads it, and wherever a walkable cell of the halls,
+  galleries, thrones or entrance is under light 6, a cluster of four candles goes on the nearest ledge or tight to a wall that reaches it (never mid-way,
+  never by an altar), the biggest dark patch first: 99 clusters.
+- **The Lords' arenas fixed** (0.237.0, the owner): a start is found on the arena's own floor near its marker (`OwnArenas.stand`), never its roof; the
+  Kiln of the First Flame is placed whole (all ten pieces: two cut its ring in half; `tools/port_cinder_structures.py`); an arena may name an `anchor`, the
+  boss its structure carries: Melkor's Keep brings 1.0.4's Melkor, who is removed and the Time Eraser summoned where he stood, the player on his floor in front
+  of him; the Tree of Light is placed from its crown's floor up only (`OwnArenas.CROWN`) and its own Nightlord is the boss (none summoned). The Cinder arenas'
+  place names are not shown in a memory.
+- **One Melkor** (0.237.0, the owner): the Hall had both Souls Like Bosses Melkors, 1.0.4's Melkor and 1.1.2's Time Eraser (the author's own rewrite
+  of him: two phases, its shockwave turn, fire cracks, the fuller fight). Only the Time Eraser is fought now, on Melkor's throne; 1.0.4's Melkor stays
+  in the mod (his Keep, `/groid soulslike melkor spawn`) but has no altar.
 
 ## Light, sky and music (v2; the hall itself is ashen dusk since 0.231.0, above)
 

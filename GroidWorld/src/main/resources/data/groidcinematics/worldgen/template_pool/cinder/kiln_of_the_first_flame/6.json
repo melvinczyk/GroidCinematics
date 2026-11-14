@@ -1,12 +1,15 @@
 {
+  "name": "groidcinematics:cinder/kiln_of_the_first_flame_6",
   "fallback": "minecraft:empty",
   "elements": [
     {
       "weight": 1,
       "element": {
-        "element_type": "minecraft:empty_pool_element"
+        "location": "groidcinematics:cinder/kiln_of_the_first_flame/6",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "single_pool_element"
       }
     }
-  ],
-  "name": "groidcinematics:cinder/kiln_of_the_first_flame/6"
+  ]
 }

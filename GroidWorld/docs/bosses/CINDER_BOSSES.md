@@ -17,7 +17,7 @@ Not ported: the Nightlord of 1.1.2 (the 1.0.4 one stays), the Bonfire, boss soul
 `/groid soulslike arena catacombs|kiln|lothric|keep` (structures `groidcinematics:cinder/...`, `worldgen/template_pool/cinder`). The pieces left out keep their pool as one
 empty element, so their jigsaw blocks place nothing.
 - Catacombs of Carthus: pieces 1-4 of 8 (the arena marker is in the fourth).
-- Kiln of the First Flame: pieces 1-2 of 10 (arena marker and fog wall in the second).
+- Kiln of the First Flame: all ten pieces (arena marker and fog wall in the second; two pieces cut its ring in half, 2026-11-14).
 - Lothric Castle: tiles t_1_1_0..2 and the foundations t_1_0_0..2 of 40 (the gate, cutscene, boss spawn and fog wall markers).
 - Time Eraser uses the Melkor's Keep already ported (`soulslike/melkors_keep`).
 

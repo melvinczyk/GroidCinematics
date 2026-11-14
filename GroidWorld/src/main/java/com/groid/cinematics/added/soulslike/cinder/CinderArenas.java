@@ -464,6 +464,7 @@ public final class CinderArenas {
          p.setGameMode(GameType.ADVENTURE);
       }
 
+      if (p.level().dimension() == com.groid.cinematics.memory.MemoryRealm.DIM) return;      // GROID: no place names on screen in a memory (the owner: no text)
       p.connection.send(new ClientboundSetTitlesAnimationPacket(30, id == 5 ? 80 : 60, 30));
       p.connection.send(new ClientboundSetTitleTextPacket(Component.literal(title).withStyle(ChatFormatting.WHITE)));
       p.connection.send(new ClientboundSetSubtitleTextPacket(Component.empty()));

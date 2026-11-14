@@ -870,7 +870,7 @@ implements GeoAnimatable {
         for (Object player : serverLevel.players()) {
             if (this.distanceTo((Entity)player) > 75.0f) continue;
             ((ServerPlayer)player).connection.send((Packet)times);
-            ((ServerPlayer)player).connection.send((Packet)title);
+            if (((ServerPlayer)player).level().dimension() != com.groid.cinematics.memory.MemoryRealm.DIM) ((ServerPlayer)player).connection.send((Packet)title);   // GROID: no words on screen in a memory
         }
         ClientboundStopSoundPacket stopHostile = new ClientboundStopSoundPacket(null, SoundSource.HOSTILE);
         for (ServerPlayer player : serverLevel.players()) {
