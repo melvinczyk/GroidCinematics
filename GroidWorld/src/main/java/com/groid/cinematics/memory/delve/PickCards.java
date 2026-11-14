@@ -30,6 +30,12 @@ public final class PickCards {
         return new PickCard("gear", s, s.getHoverName().getString(), COLOR[t], t, NAME[t] + " " + kind, "", List.of(), note);
     }
 
+    /** A piece at the blacksmith: its name in its rarity's colour, the rarity it is now, and what the smith asks (a curio card: no comparison with what you wear). */
+    public static PickCard smith(ItemStack s, String text) {
+        int t = Math.max(0, Smith.rarity(s));
+        return new PickCard("curio", s, s.getHoverName().getString(), COLOR[t], t, "", (Smith.rarity(s) < 0 ? "Plain" : NAME[t]) + ". " + text, List.of(), "");
+    }
+
     /** A boon; {@code owned} how many the build holds. */
     public static PickCard boon(Boon b, int owned, ItemStack icon) {
         int t = switch (b.rarity()) {

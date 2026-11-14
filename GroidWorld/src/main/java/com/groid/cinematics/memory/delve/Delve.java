@@ -2005,28 +2005,14 @@ public final class Delve {
     @Nullable private Entity smithNpc;
 
     /**
-     * A smithy in a quiet room: a villager armourer at his bench (anvil, smithing table, grindstone, a lit furnace, a hanging lantern) in the open middle of the
-     * room. Right-click him: the pieces you carry, each with what it costs to bring up a rarity (or to reforge it at the ceiling). No word floats over him.
+     * His shop (a room of his own, off a side path: {@code smith_shop} of each set): a villager armourer where the room's {@code smith} marker is. Right-click him: the pieces you carry, each with what it costs to bring up a rarity (or to reforge it at the ceiling). No word floats over him.
      */
     private void smith(ServerPlayer p, Floor.Chamber c) {
         c.cleared = true;
         if (smithNpc != null && smithNpc.isAlive()) smithNpc.discard();
-        BlockPos at = spots(c, 1, p.blockPosition()).get(0);
-        int[][] ring = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}};
-        net.minecraft.world.level.block.state.BlockState[] props = {Blocks.ANVIL.defaultBlockState(), Blocks.SMITHING_TABLE.defaultBlockState(), Blocks.GRINDSTONE.defaultBlockState(),
-                Blocks.BLAST_FURNACE.defaultBlockState().setValue(net.minecraft.world.level.block.BlastFurnaceBlock.LIT, true), Blocks.BARREL.defaultBlockState(), Blocks.LANTERN.defaultBlockState()};
-        int placed = 0;
-        for (int i = 0; i < ring.length && placed < 4; i++) {                                         // only on open floor with open floor round it: the way through the room stays
-            BlockPos b = at.offset(ring[i][0], 0, ring[i][1]);
-            if (!c.low.contains(b) && !c.high.contains(b)) continue;
-            int open = 0;
-            for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) if (c.low.contains(b.offset(dx, 0, dz)) || c.high.contains(b.offset(dx, 0, dz))) open++;
-            if (open < 7 || !level.getBlockState(b).isAir()) continue;
-            level.setBlock(b, props[placed], 2 | 16);
-            placed++;
-        }
-        BlockPos top = at.above(3);
-        if (level.getBlockState(top).isAir() && !level.getBlockState(top.above()).isAir()) level.setBlock(top, Blocks.LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true), 2 | 16);
+        BlockPos at = null;
+        for (RoomEvents.Mark m : c.events) if (m.kind().equals("smith")) at = m.pos();                  // his shop is authored: he stands where its marker is
+        if (at == null) at = spots(c, 1, p.blockPosition()).get(0);
         net.minecraft.world.entity.npc.Villager v = EntityType.VILLAGER.create(level);
         if (v == null) return;
         v.setVillagerData(v.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.ARMORER).setLevel(5));
@@ -2043,6 +2029,36 @@ public final class Delve {
         say(p, "A blacksmith works here: right-click him");
     }
 
+    /** Dev: the player stands a few blocks from the smith with a clear view of him (a frame of his shop). */
+    public void devSmithView(ServerPlayer p) {
+        if (smithNpc == null) return;
+        for (int r = 4; r >= 3; r--)
+            for (int[] d : new int[][]{{0, 1}, {0, -1}, {1, 0}, {-1, 0}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}}) {
+                net.minecraft.world.phys.Vec3 from = smithNpc.position().add(d[0] * r, 1.6, d[1] * r);
+                BlockPos feet = BlockPos.containing(from.x, from.y - 1.6, from.z);
+                if (!level.getBlockState(feet).isAir() || !level.getBlockState(feet.above()).isAir() || level.getBlockState(feet.below()).isAir()) continue;
+                var hit = level.clip(new net.minecraft.world.level.ClipContext(from, smithNpc.position().add(0, 1.2, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+                if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS) continue;
+                p.teleportTo(from.x, feet.getY(), from.z);
+                p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, smithNpc.position().add(0, 1.2, 0));
+                return;
+            }
+    }
+
+    /** Dev ({@code -Pautoshot=delvesmith}): some run gear and Fragments, and the smith's screen as a right-click opens it. */
+    public void devSmith(ServerPlayer p) {
+        fragments = 900;
+        for (String k : new String[]{"melee", "armor", "armor", "armor", "ranged"}) {
+            ItemStack s = RunLoot.gear(k, 0, 0, rnd);
+            if (!s.isEmpty()) p.getInventory().add(s);
+        }
+        smithScreen(p);
+    }
+
+    private static String cap(String w) {
+        return Character.toUpperCase(w.charAt(0)) + w.substring(1);
+    }
+
     private void smithScreen(ServerPlayer p) {
         int cap = Smith.cap(tier.ordinal(), pact, hard(), floorNo);
         var inv = p.getInventory();
@@ -2055,14 +2071,14 @@ public final class Delve {
         for (int i : slots) {
             ItemStack s = inv.getItem(i);
             int r = Smith.rarity(s);
-            cards.add(PickCards.gear(s, r < cap ? "To " + RunLoot.RARITY[r + 1] + ": " + Pact.price(pact, Smith.upPrice(s, r + 1)) : "At the ceiling. Reforge: " + Pact.price(pact, Smith.rerollPrice(s))));
+            cards.add(PickCards.smith(s, r < cap ? "To " + cap(RunLoot.RARITY[r + 1]) + " for " + Pact.price(pact, Smith.upPrice(s, r + 1)) + " Fragments." : "Reforge it for " + Pact.price(pact, Smith.rerollPrice(s)) + " Fragments."));
         }
         if (cards.isEmpty()) {
             say(p, "Nothing here to work");
             return;
         }
         List<Integer> chosen = slots;
-        openPick(p, "Blacksmith: up to " + RunLoot.RARITY[cap], cards, 0, 0, i -> {
+        openPick(p, "Blacksmith: up to " + cap(RunLoot.RARITY[cap]), cards, 0, 0, i -> {
             if (i < 0) return true;
             int slot = chosen.get(i);
             ItemStack s = inv.getItem(slot);
@@ -2862,7 +2878,7 @@ public final class Delve {
         for (Floor.Chamber c : floor.rooms)
             if (c.idx > 1 && !c.visited && c.piece != null && (c.piece.kinds().contains(kind) || kind == RoomKind.NEMESIS && c.piece.kinds().contains(RoomKind.MINIBOSS))
                     && (arena == null || c.piece.space().clear() > arena.piece.space().clear())) arena = c;
-        if (arena != null && (kind == RoomKind.MINIBOSS || kind == RoomKind.NEMESIS)) best = arena;
+        if (arena != null && (kind == RoomKind.MINIBOSS || kind == RoomKind.NEMESIS || kind == RoomKind.SMITH)) best = arena;
         if (best == null) return "no room left";
         best.kind = kind;
         best.goal = kind == RoomKind.NEMESIS || kind == RoomKind.MINIBOSS ? Goal.BOSS : Goal.PURGE;

@@ -719,6 +719,18 @@
 "sz": 8,
 "w": 39
 },
+"groidcinematics:archaion/delve/smith_shop": {
+"clear": 4,
+"d": 13,
+"doors": 1,
+"floor": 142,
+"h": 9,
+"head": 7,
+"sx": 2,
+"sy": 1,
+"sz": 4,
+"w": 15
+},
 "groidcinematics:archaion/delve/smithy": {
 "clear": 10,
 "d": 21,
@@ -1763,6 +1775,18 @@
 "sz": 8,
 "w": 25
 },
+"groidcinematics:asterion/delve/smith_shop": {
+"clear": 4,
+"d": 13,
+"doors": 1,
+"floor": 142,
+"h": 9,
+"head": 7,
+"sx": 2,
+"sy": 1,
+"sz": 4,
+"w": 15
+},
 "groidcinematics:asterion/delve/spewer_halls": {
 "clear": 3,
 "d": 21,
@@ -2735,6 +2759,18 @@
 "sz": 4,
 "w": 15
 },
+"groidcinematics:copper/delve/smith_shop": {
+"clear": 4,
+"d": 13,
+"doors": 1,
+"floor": 142,
+"h": 9,
+"head": 7,
+"sx": 2,
+"sy": 1,
+"sz": 4,
+"w": 15
+},
 "groidcinematics:copper/delve/snow_chamber": {
 "clear": 4,
 "d": 15,
@@ -3527,6 +3563,18 @@
 "sz": 22,
 "w": 45
 },
+"groidcinematics:draugr/delve/smith_shop": {
+"clear": 4,
+"d": 13,
+"doors": 1,
+"floor": 142,
+"h": 9,
+"head": 7,
+"sx": 2,
+"sy": 1,
+"sz": 4,
+"w": 15
+},
 "groidcinematics:dwemer/delve/blackreach": {
 "clear": 15,
 "d": 234,
@@ -3826,6 +3874,18 @@
 "sy": 4,
 "sz": 18,
 "w": 85
+},
+"groidcinematics:dwemer/delve/smith_shop": {
+"clear": 4,
+"d": 13,
+"doors": 1,
+"floor": 142,
+"h": 9,
+"head": 7,
+"sx": 2,
+"sy": 1,
+"sz": 4,
+"w": 15
 },
 "groidcinematics:frozen/delve/axe_hall": {
 "clear": 3,
@@ -4450,6 +4510,18 @@
 "sy": 3,
 "sz": 17,
 "w": 13
+},
+"groidcinematics:frozen/delve/smith_shop": {
+"clear": 4,
+"d": 13,
+"doors": 1,
+"floor": 142,
+"h": 9,
+"head": 7,
+"sx": 2,
+"sy": 1,
+"sz": 4,
+"w": 15
 },
 "groidcinematics:frozen/delve/stocks_yard": {
 "clear": 3,
@@ -5362,6 +5434,18 @@
 "sy": 4,
 "sz": 14,
 "w": 19
+},
+"groidcinematics:magnetic/delve/smith_shop": {
+"clear": 4,
+"d": 13,
+"doors": 1,
+"floor": 142,
+"h": 9,
+"head": 7,
+"sx": 2,
+"sy": 1,
+"sz": 4,
+"w": 15
 },
 "groidcinematics:magnetic/delve/sorting_floor": {
 "clear": 7,
@@ -6454,6 +6538,18 @@
 "sy": 1,
 "sz": 7,
 "w": 48
+},
+"groidcinematics:sanctum/delve/smith_shop": {
+"clear": 4,
+"d": 13,
+"doors": 1,
+"floor": 142,
+"h": 9,
+"head": 7,
+"sx": 2,
+"sy": 1,
+"sz": 4,
+"w": 15
 },
 "groidcinematics:sanctum/delve/soul_brewery": {
 "clear": 4,
@@ -7559,6 +7655,18 @@
 "sz": 2,
 "w": 21
 },
+"groidcinematics:stone_labyrinth/delve/smith_shop": {
+"clear": 4,
+"d": 13,
+"doors": 1,
+"floor": 142,
+"h": 9,
+"head": 7,
+"sx": 2,
+"sy": 1,
+"sz": 4,
+"w": 15
+},
 "groidcinematics:stone_labyrinth/delve/spike_checker": {
 "clear": 8,
 "d": 21,
@@ -8518,6 +8626,18 @@
 "sy": 2,
 "sz": 3,
 "w": 19
+},
+"groidcinematics:tomb/delve/smith_shop": {
+"clear": 4,
+"d": 13,
+"doors": 1,
+"floor": 142,
+"h": 9,
+"head": 7,
+"sx": 2,
+"sy": 1,
+"sz": 4,
+"w": 15
 },
 "groidcinematics:tomb/delve/spear_gauntlet": {
 "clear": 7,
@@ -9790,6 +9910,18 @@
 "sy": 3,
 "sz": 15,
 "w": 19
+},
+"groidcinematics:toxic/delve/smith_shop": {
+"clear": 5,
+"d": 13,
+"doors": 1,
+"floor": 146,
+"h": 9,
+"head": 7,
+"sx": 7,
+"sy": 1,
+"sz": 4,
+"w": 15
 },
 "groidcinematics:toxic/delve/split_ward": {
 "clear": 6,

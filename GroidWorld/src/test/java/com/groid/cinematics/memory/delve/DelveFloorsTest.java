@@ -85,7 +85,7 @@ class DelveFloorsTest {
             }
             int size = t.has("size") ? t.get("size").getAsInt() : 9;
             Flow.Style style = DelveData.style(t);
-            long rooms = 0, main = 0, passages = 0, branches = 0, stitches = 0, spineStops = 0, grandFloors = 0, grands = 0;
+            long smiths = 0, rooms = 0, main = 0, passages = 0, branches = 0, stitches = 0, spineStops = 0, grandFloors = 0, grands = 0;
             boolean hasGrand = pool.stream().anyMatch(Flow::grand);
             for (long seed = 0; seed < 40; seed++) {
                 String end = boss != null && seed % 2 == 1 ? boss : guardian;
@@ -96,6 +96,7 @@ class DelveFloorsTest {
                 long g = l.rooms.stream().filter(p -> Flow.grand(p.shape)).count();
                 grands += g;
                 if (g > 0) grandFloors++;
+                if (l.rooms.stream().anyMatch(p -> p.shape.kinds().contains(RoomKind.SMITH))) smiths++;
                 rooms += l.rooms.size();
                 stitches += l.stitches.size();
                 for (Layout.Placed p : l.rooms) {
@@ -106,6 +107,7 @@ class DelveFloorsTest {
                 check(l, set + " seed " + seed);
             }
             System.out.printf("[flow] %s: %.1f rooms a floor: %.1f stops on the way, %.1f connectors, %.1f side rooms, %.1f loops; huge rooms on %d of 40 floors, %.1f a floor%n", set, rooms / 40.0, spineStops / 40.0, passages / 40.0, branches / 40.0, stitches / 40.0, grandFloors, grands / 40.0);
+            assertEquals(40, smiths, set + ": a floor without its blacksmith's shop (" + smiths + " of 40 have one)");
             assertTrue(hasGrand, set + ": no room of Raldbthar's size (Flow.GRAND_AREA): every set needs its huge rooms");
             assertTrue(grandFloors >= 36, set + ": a huge room on only " + grandFloors + " of 40 floors");
             assertTrue(spineStops / 40.0 >= 4, set + ": the way on is too short: " + spineStops / 40.0);

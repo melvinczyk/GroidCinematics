@@ -1,4 +1,4 @@
-831	
+833	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -229,6 +229,7 @@
 1	 Echoes; pact 
 1	 Ember and Icicle entities from this dimension.
 5	 Fragments
+2	 Fragments.
 1	 Fragments: full heal, lift all curses
 1	 Fragments: heal 40%
 1	 Fragments: lift your oldest curse
@@ -441,6 +442,7 @@
 1	 foes
 1	 foes, state 
 1	 following us, or are we following 
+1	 for 
 1	 for a bit.
 1	 for a while. Pace yourself.
 1	 for my 
@@ -1267,7 +1269,7 @@
 1	-=
 2	->
 180	.
-6	. 
+7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
 1	. At 1.0 that is 20.
@@ -1763,7 +1765,7 @@
 1	9sweep_mad
 1	9x5
 33	:
-50	: 
+49	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -2257,7 +2259,6 @@
 9	At
 1	At 1.0 that is 
 1	At dawn after an Eye night, faint blue script drifts across the clouds for a minute (a tally of the kept that night; atmosphere only).
-1	At the ceiling. Reforge: 
 1	At the limit the oldest is retired to make room for the new one.
 1	Atbasic
 4	Attack
@@ -5443,6 +5444,7 @@
 1	Placed the 
 1	Placed, but could not record the rooms: 
 1	Places
+1	Plain
 1	Plains. Flat, quiet, and nowhere to hide.
 2	Planted
 1	Play boss cutscenes at all. Off: every boss behaves exactly as its mod made it.
@@ -5587,6 +5589,7 @@
 1	Red it is. Very dramatic. I approve.
 1	Red. Now I look like I mean it.
 1	Reflecting
+1	Reforge it for 
 1	Regard 
 2	Regen
 1	Relentless
@@ -7744,6 +7747,7 @@
 1	[memory-test] pick screen open: {}
 1	[memory-test] pick {} taken: screen {}, inventory {} items, {}
 1	[memory-test] skill hold test done
+1	[memory-test] smith screen: {}
 3	[memory-test] staged {}
 1	[memory-test] the boss, a while on: {}
 1	[memory-test] the boss: {}
@@ -7751,7 +7755,7 @@
 1	[memory-test] trial round 2: {}
 1	[memory-test] trial round won: {}
 1	[memory-test] verbs at the start: {}
-1	[memory-test] {}
+2	[memory-test] {}
 1	[memory-test] {} a reward was paid (dummy items need Apotheosis, absent from this dev client: {})
 1	[memory-test] {} {}
 3	[memory-test] {} {}: {}
@@ -9097,7 +9101,7 @@
 1	armer
 32	arml
 3	armleft
-20	armor
+23	armor
 1	armor armour netherite
 10	armor.
 1	armor.<set>.<primary|ultimate|third|fourth>, weapon.<item>.<form>.<move>. /groid moves reload applies changes.
@@ -11682,7 +11686,7 @@
 27	cure
 1	cure me
 1	curing
-3	curio
+4	curio
 9	curios
 1	curios replace feet 0 @s with cataclysm:sturdy_boots
 1	curios replace hands 0 @s with cataclysm:blazing_grips
@@ -12007,6 +12011,7 @@
 3	delvepick
 1	delver
 3	delveskills
+3	delvesmith
 3	delveverbs
 3	dem
 2	depart
@@ -17115,7 +17120,7 @@
 1	kind_tame
 2	kinda
 2	kinds
-5	kinfight
+6	kinfight
 1	kinfight done
 1	kinfight_%s_%d.png
 8	king
@@ -18571,7 +18576,7 @@
 1	melanistic_barroth
 1	melanistic_great_girros
 1	melanistic_rathalos
-4	melee
+5	melee
 1	melee builds, since the body is about 335 blocks long and passes
 1	melee_combo
 2	melee_double_spin
@@ -19726,7 +19731,7 @@
 2	nobody likes you
 1	nocine
 1	noise
-39	none
+40	none
 1	none loaded
 1	nonesuch
 1	nonexistent
@@ -20832,7 +20837,7 @@
 3	range
 289	range_decider_mode
 305	range_type
-3	ranged
+4	ranged
 1	ranger
 1	rank
 1	rapier
@@ -22402,6 +22407,10 @@
 1	smashed_ground_effect
 1	smell you later
 5	smite
+1	smith
+1	smith_room_%d.png
+1	smith_screen_a.png
+1	smith_screen_b.png
 1	smithing_table
 15	smoke
 1	smoke_particle

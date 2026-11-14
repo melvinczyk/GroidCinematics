@@ -743,6 +743,57 @@ final class MemoryShots {
         });
     }
 
+    /** The blacksmith ({@code -Pautoshot=delvesmith}): his room, then his screen with some gear and Fragments; frames {@code smith_<n>.png}. */
+    static void planDelveSmith() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            p.getInventory().clearContent();
+            flag = false;
+            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.HEIRLOOM, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(200);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> GroidCinematics.LOG.info("[memory-test] {}", MemoryRealm.delve(p).devRoom(p, com.groid.cinematics.memory.delve.RoomKind.SMITH)));
+            return true;
+        });
+        AutoShot.wait(80);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> MemoryRealm.delve(p).devSmithView(p));
+            return true;
+        });
+        AutoShot.wait(40);
+        for (int i = 0; i < 1; i++) {
+            final int n = i;
+            AutoShot.step((mc, p) -> {
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, String.format("smith_room_%d.png", n), mc.getMainRenderTarget(), c -> {});
+                return true;
+            });
+            AutoShot.wait(30);
+        }
+        AutoShot.step((mc, p) -> {
+            server(p, () -> MemoryRealm.delve(p).devSmith(p));
+            return true;
+        });
+        AutoShot.wait(80);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "smith_screen_a.png", mc.getMainRenderTarget(), c -> {});
+            GroidCinematics.LOG.info("[memory-test] smith screen: {}", mc.screen == null ? "none" : mc.screen.getClass().getSimpleName());
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> MemoryRealm.delve(p).advance(p));                                           // takes the first card: an upgrade, the screen comes back
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "smith_screen_b.png", mc.getMainRenderTarget(), c -> {});
+            return true;
+        });
+        AutoShot.wait(30);
+    }
+
     /** The pick screen ({@code -Pautoshot=delvepick}): a vault's three cards, a boon draft with a reroll; frames {@code pick_<n>.png}, the choices made as a player would. */
     static void planDelvePick() {
         AutoShot.step((mc, p) -> {
