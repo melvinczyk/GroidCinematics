@@ -197,7 +197,7 @@ final class Fight {
 
     /**
      * A twist (2026-11-14, the owner: fights lack challenge): a turn in an ordinary fight room, drawn when it begins (six in ten from the second floor, three in ten before).
-     * BLOODLUST: when the second wave lands, every foe rages (fast, hard-hitting) for twelve seconds; LAST_STAND: the final foes of the room fight desperately
+     * BLOODLUST: when half the room has fallen, the rest rage (fast, hard-hitting) for twelve seconds; LAST_STAND: the final foes of the room fight desperately
      * (fast, hard-hitting, glowing) instead of being a clean-up; SIEGE: when the room is nearly won (two foes left) a second, smaller pack is called in.
      */
     enum Twist { NONE, BLOODLUST, LAST_STAND, SIEGE }
@@ -419,7 +419,7 @@ final class Fight {
 
     /** Dev: the fight's doings in the log ({@code -Pautoshot=delvefight} sets it). */
     private static void log(String f, Object... a) {
-        if (Boolean.getBoolean("groidcine.fightlog")) GroidCinematics.LOG.info("[delve-fight] " + f, a);
+        if (Boolean.getBoolean("groidcine.fightlog") || System.getenv("GROID_TWIST") != null) GroidCinematics.LOG.info("[delve-fight] " + f, a);
     }
 
     int round() {
@@ -614,23 +614,33 @@ final class Fight {
         if (events != null) events.wave(waveNo);
         log("wave {}: {} ({} standing)", waveNo, w.stream().map(x -> x.entity().getPath() + (x.traits().isEmpty() ? "" : x.traits().toString())).toList(), foes.size());
         if (waveNo > 1) level.playSound(null, c.center, SoundEvents.WITHER_AMBIENT, SoundSource.HOSTILE, 0.35f, 1.6f);
-        if (twist == Twist.BLOODLUST && waveNo == 2) rage(240);
     }
 
-    /** Every foe standing rages for {@code ticks}: quick, hard-hitting, a red fume over them and a horn to tell it. */
+    private int rageUntil, peak;
+
+    /** The wave's foes rage for {@code ticks}: quick, hard-hitting, an angry fume over them and a roar to tell it (twists() carries it to foes still arriving). */
     private void rage(int ticks) {
-        int amp = depth >= 12 ? 1 : 0;
-        for (Foe f : foes.values()) {
-            f.mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, ticks, amp, false, false));
-            f.mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks, amp, false, false));
-            level.sendParticles(ParticleTypes.ANGRY_VILLAGER, f.mob.getX(), f.mob.getY() + f.mob.getBbHeight() + 0.3, f.mob.getZ(), 4, 0.3, 0.2, 0.3, 0);
-        }
+        rageUntil = t + ticks;
         level.playSound(null, c.center, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.2f, 0.8f);
     }
 
     /** The twists that watch the fight as it runs. */
     private void twists(ServerPlayer p) {
-        if (twist == Twist.LAST_STAND && !twisted && waveNo >= 2 && waves.isEmpty() && incoming.isEmpty() && !foes.isEmpty() && foes.size() <= 2) {
+        peak = Math.max(peak, foes.size());
+        if (twist == Twist.BLOODLUST && !twisted && peak >= 4 && foes.size() >= 2 && foes.size() * 2 <= peak) {   // half the room has fallen: the rest rage
+            twisted = true;
+            rage(240);
+        }
+        if (t < rageUntil) {
+            int amp = depth >= 12 ? 1 : 0, left = rageUntil - t;
+            for (Foe f : foes.values()) {
+                if (f.mob.hasEffect(MobEffects.DAMAGE_BOOST)) continue;
+                f.mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, left, amp, false, false));
+                f.mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, left, amp, false, false));
+                level.sendParticles(ParticleTypes.ANGRY_VILLAGER, f.mob.getX(), f.mob.getY() + f.mob.getBbHeight() + 0.3, f.mob.getZ(), 4, 0.3, 0.2, 0.3, 0);
+            }
+        }
+        if (twist == Twist.LAST_STAND && !twisted && peak >= 4 && waves.isEmpty() && incoming.isEmpty() && !foes.isEmpty() && foes.size() <= 2) {
             twisted = true;
             for (Foe f : foes.values()) {
                 f.mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1, false, false));
@@ -639,7 +649,7 @@ final class Fight {
             }
             level.playSound(null, c.center, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, 1.8f);
         }
-        if (twist == Twist.SIEGE && !twisted && waveNo >= 2 && waves.isEmpty() && incoming.isEmpty() && !foes.isEmpty() && foes.size() <= 2) {
+        if (twist == Twist.SIEGE && !twisted && peak >= 4 && waves.isEmpty() && incoming.isEmpty() && !foes.isEmpty() && foes.size() <= 2) {
             twisted = true;                                                                              // the room is nearly won: a second pack comes in
             waves.addAll(director.purge(theme, depth, false, false, unquiet, 0.5, r));
             level.playSound(null, c.center, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 1.5f, 1f);
