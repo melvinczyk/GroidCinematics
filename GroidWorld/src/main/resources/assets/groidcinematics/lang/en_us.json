@@ -2974,5 +2974,14 @@
   "entity.groidcinematics.sarcophagus_bearer": "Sarcophagus Bearer",
   "entity.groidcinematics.sarcophagus_crab": "Sarcophagus Crab",
   "entity.groidcinematics.nuclear_slime": "Nuclear Slime",
-  "entity.groidcinematics.patina_warden": "Patina Warden"
+  "entity.groidcinematics.patina_warden": "Patina Warden",
+  "entity.groidcinematics.coppersmith": "Coppersmith",
+  "entity.groidcinematics.coil_wisp": "Coil Wisp",
+  "entity.groidcinematics.verdigris_mite": "Verdigris Mite",
+  "entity.groidcinematics.rod_sentry": "Rod Sentry",
+  "entity.groidcinematics.degausser": "Degausser",
+  "entity.groidcinematics.repulsor": "Repulsor",
+  "entity.groidcinematics.lodestone_shulker": "Lodestone Shulker",
+  "entity.groidcinematics.ferrous_hound": "Ferrous Hound",
+  "entity.groidcinematics.observer_array": "Observer Array"
 }

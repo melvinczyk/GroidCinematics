@@ -1375,6 +1375,28 @@
       ]
     },
     {
+      "id": "magnetic_array",
+      "name": "Observer Array",
+      "title": "The Works' Watch",
+      "entity": "groidcinematics:observer_array",
+      "tier": "miniboss",
+      "element": "magnetic",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "An eye blows out.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "toxic_fallout",
       "name": "Fallout Incarnation",
       "title": "The Waste Given Form",
@@ -4709,12 +4731,14 @@
     "magnetic": {
       "element": "magnetic",
       "minibosses": [
+        "magnetic_array",
         "lodestone_gladiator",
         "tesla_executioner",
         "cave_magnetron",
         "magnetic_amethyst_crab"
       ],
       "guardians": [
+        "magnetic_array",
         "lodestone_gladiator",
         "cave_magnetron",
         "tesla_executioner"

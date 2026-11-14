@@ -109,6 +109,12 @@ BLOCKS = {
     'linen': ('mc', 'assets/minecraft/textures/block/white_wool.png'),
     'dark_oak': ('mc', 'assets/minecraft/textures/block/dark_oak_planks.png'),
     'lightning_rod': ('mc', 'assets/minecraft/textures/block/lightning_rod.png'),
+    'cut_copper': ('mc', 'assets/minecraft/textures/block/cut_copper.png'),
+    'galena': ('alexscaves*.jar', 'assets/alexscaves/textures/block/galena.png'),
+    'packed_galena': ('alexscaves*.jar', 'assets/alexscaves/textures/block/packed_galena.png'),
+    'galena_bricks': ('alexscaves*.jar', 'assets/alexscaves/textures/block/galena_bricks.png'),
+    'energized_azure': ('alexscaves*.jar', 'assets/alexscaves/textures/block/energized_galena_azure.png'),
+    'energized_scarlet': ('alexscaves*.jar', 'assets/alexscaves/textures/block/energized_galena_scarlet.png'),
     'blast_furnace': ('mc', 'assets/minecraft/textures/block/blast_furnace_front_on.png'),
     'radrock': ('alexscaves*.jar', 'assets/alexscaves/textures/block/radrock.png'),
     'acidic_radrock': ('alexscaves*.jar', 'assets/alexscaves/textures/block/acidic_radrock.png'),
@@ -158,6 +164,9 @@ PALETTES = {
     'copper_hs': [(44, 18, 22), (76, 32, 28), (112, 50, 34), (148, 72, 42), (180, 98, 56), (204, 128, 74), (222, 158, 98), (236, 188, 128)],
     'leather_hs': [(24, 14, 18), (42, 24, 24), (62, 38, 30), (84, 52, 36), (106, 68, 44), (128, 86, 54), (150, 106, 68), (170, 128, 86)],
     'ivory_hs': [(38, 30, 36), (64, 52, 54), (94, 80, 72), (124, 108, 90), (152, 136, 110), (178, 162, 130), (198, 184, 150), (214, 202, 170)],
+    'galena_hs': [(18, 16, 26), (30, 28, 42), (46, 42, 60), (64, 60, 80), (86, 80, 100), (110, 104, 122), (138, 130, 146), (166, 158, 170)],
+    'scarlet_hs': [(40, 6, 14), (74, 10, 20), (112, 16, 26), (152, 26, 32), (192, 40, 40), (222, 72, 62), (240, 116, 96), (250, 164, 140)],
+    'azure_hs': [(6, 16, 44), (10, 28, 78), (16, 44, 116), (24, 64, 156), (40, 92, 196), (70, 126, 226), (112, 164, 240), (164, 204, 250)],
     'wood_hs': [(30, 18, 20), (52, 30, 26), (76, 46, 32), (100, 62, 40), (124, 80, 50), (146, 100, 62), (166, 122, 78), (184, 144, 98)],
 }
 
@@ -594,6 +603,8 @@ class Variant:
     def drop(self, *names):
         """Removes bones (and their cubes) the variant has no use for (a host's empty spare bones)."""
         self.g['bones'] = [b for b in self.g['bones'] if b['name'] not in names]
+        live = {id(c) for b in self.g['bones'] for c in b.get('cubes', [])}
+        self.added = [c for c in self.added if id(c) in live]          # a dropped grafted bone's cubes leave the added list too
 
     def neutral(self, *names):
         """Clears a host bone's rest rotation (Mebahel poses its arms and head at rest): our animations key every pose, and a mirrored pair

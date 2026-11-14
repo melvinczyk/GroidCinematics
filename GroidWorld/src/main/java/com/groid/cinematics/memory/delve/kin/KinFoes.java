@@ -68,6 +68,18 @@ public final class KinFoes {
     // ---- the Copper Works ----
     public static final RegistryObject<EntityType<PatinaWarden>> PATINA_WARDEN = add("patina_warden", PatinaWarden::new, 1.6f, 3.0f, PatinaWarden::attributes);
 
+    public static final RegistryObject<EntityType<Coppersmith>> COPPERSMITH = add("coppersmith", Coppersmith::new, 0.6f, 1.95f, Coppersmith::attributes);
+    public static final RegistryObject<EntityType<CoilWisp>> COIL_WISP = add("coil_wisp", CoilWisp::new, 0.6f, 0.9f, CoilWisp::attributes);
+    public static final RegistryObject<EntityType<VerdigrisMite>> VERDIGRIS_MITE = add("verdigris_mite", VerdigrisMite::new, 0.4f, 0.3f, VerdigrisMite::attributes);
+    public static final RegistryObject<EntityType<RodSentry>> ROD_SENTRY = add("rod_sentry", RodSentry::new, 0.9f, 2.0f, RodSentry::attributes);
+
+    // ---- the Magnetic Caves ----
+    public static final RegistryObject<EntityType<Degausser>> DEGAUSSER = add("degausser", Degausser::new, 0.7f, 0.8f, Degausser::attributes);
+    public static final RegistryObject<EntityType<Repulsor>> REPULSOR = add("repulsor", Repulsor::new, 1.2f, 2.1f, Repulsor::attributes);
+    public static final RegistryObject<EntityType<LodestoneShulker>> LODESTONE_SHULKER = add("lodestone_shulker", LodestoneShulker::new, 1.0f, 1.0f, LodestoneShulker::attributes);
+    public static final RegistryObject<EntityType<FerrousHound>> FERROUS_HOUND = add("ferrous_hound", FerrousHound::new, 0.7f, 0.9f, FerrousHound::attributes);
+    public static final RegistryObject<EntityType<ObserverArray>> OBSERVER_ARRAY = add("observer_array", ObserverArray::new, 2.6f, 4.0f, ObserverArray::attributes);
+
     private KinFoes() {}
 
     public static void init(IEventBus modBus) {

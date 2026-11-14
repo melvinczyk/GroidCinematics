@@ -244,6 +244,21 @@ invented gear where the pack already has the thing (a boxy hazmat trooper beside
 10. **Blockbench draws translucent boxes opaque**; check a see-through mob's core with its outer bone hidden, and give it a translucent render
    type in game (`KinRenderer.getRenderType`).
 
+## Modelling that reads as one thing (2026-11-14, after "not connected and not well modelled")
+
+1. **Measure before placing.** Print the drawn bounds of the bones you attach to (`wave2_models.wbox(v, bone)`: rotations applied) and place
+   every added part touching or overlapping them by 0.1-0.25. A part placed by guess floats (the Degausser's coil 0.3 off its body read as
+   loose). A host bone with a rest rotation (the wolf's mane, turned 90°) puts unrotated coordinates somewhere else entirely.
+2. **Things that hold things are joined.** A heavy part on a small body gets its joint modelled (the Repulsor's neck column, shoulder plates);
+   eyes on a ring sit on the ring's line, spokes run hub to eye, a ring is a closed chain of overlapping segments (16 for radius 10, not 8).
+3. **Blockbench's z turn runs clockwise in the front view**: a bar laid along a circle takes `[0, 0, +angle]`; a spoke aimed by `atan2` takes the
+   negated angle. Render the front view and check before trusting a sign.
+4. **A zero-thickness plane with `mirror` set can vanish** (the allay's left wing): leave mirror off on planes and spread twins by rotation.
+5. **A block texture that is mostly transparent cannot paint a part** (the lightning rod's texture: the shaft vanished): paint it from an opaque
+   block of the same material (cut copper) and keep the shape.
+6. **Vanilla models make good hosts** (`kin_models.vanilla_host`: vindicator, allay, silverfish, shulker, wolf, iron golem, slime): write their
+   boxes as Blockbench converts them (x mirrored, y flipped about 24, pivots absolute, x rotations negated).
+
 ## Using Blockbench safely
 
 Blockbench (MCP plugin on port 3000) is shared and fragile. It crashed several times when pushed.

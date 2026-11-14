@@ -736,6 +736,284 @@ def patina_warden(stage=0):
     return v
 
 
+def vanilla_host(name, bones, tex_path, size):
+    """A vanilla model as a host: its boxes written out as Blockbench converts them (x mirrored, y flipped about 24), its texture from the
+    client jar. name: the host's name in variant_kit.HOSTS."""
+    import os
+    import json as _j
+    import zipfile, glob, io
+    from PIL import Image
+    import variant_kit as VK
+    C = J.CACHE
+    geo, png = os.path.join(C, name + '.geo.json'), os.path.join(C, name + '.png')
+    _j.dump({'format_version': '1.12.0', 'minecraft:geometry': [{'description': {'identifier': 'geometry.' + name, 'texture_width': size[0],
+             'texture_height': size[1]}, 'bones': bones}]}, open(geo, 'w'), indent=1)
+    cj = glob.glob(os.path.expanduser('~/.gradle/caches/forge_gradle/minecraft_repo/versions/1.20.1/client-extra.jar'))[0]
+    with zipfile.ZipFile(cj) as z:
+        Image.open(io.BytesIO(z.read('assets/minecraft/textures/' + tex_path))).convert('RGBA').save(png)
+    VK.HOSTS[name] = ('repo', geo, png)
+
+
+def illager_host():
+    vanilla_host('illager_host', [
+        {'name': 'illager', 'pivot': [0, 0, 0]},
+        {'name': 'body', 'parent': 'illager', 'pivot': [0, 24, 0], 'cubes': [{'origin': [-4, 12, -3], 'size': [8, 12, 6], 'uv': [16, 20]},
+                                                                            {'origin': [-4, 4, -3], 'size': [8, 20, 6], 'uv': [0, 38], 'inflate': 0.5}]},
+        {'name': 'head', 'parent': 'body', 'pivot': [0, 24, 0], 'cubes': [{'origin': [-4, 24, -4], 'size': [8, 10, 8], 'uv': [0, 0]}]},
+        {'name': 'nose', 'parent': 'head', 'pivot': [0, 26, 0], 'cubes': [{'origin': [-1, 23, -6], 'size': [2, 4, 2], 'uv': [24, 0]}]},
+        {'name': 'right_arm', 'parent': 'body', 'pivot': [5, 22, 0], 'cubes': [{'origin': [4, 12, -2], 'size': [4, 12, 4], 'uv': [40, 46]}]},
+        {'name': 'left_arm', 'parent': 'body', 'pivot': [-5, 22, 0], 'cubes': [{'origin': [-8, 12, -2], 'size': [4, 12, 4], 'uv': [40, 46], 'mirror': True}]},
+        {'name': 'right_leg', 'parent': 'illager', 'pivot': [2, 12, 0], 'cubes': [{'origin': [0, 0, -2], 'size': [4, 12, 4], 'uv': [0, 22]}]},
+        {'name': 'left_leg', 'parent': 'illager', 'pivot': [-2, 12, 0], 'cubes': [{'origin': [-4, 0, -2], 'size': [4, 12, 4], 'uv': [0, 22], 'mirror': True}]}],
+        'entity/illager/vindicator.png', (64, 64))
+
+
+def allay_host():
+    vanilla_host('allay_host', [
+        {'name': 'root', 'pivot': [0, 0.5, 0]},
+        {'name': 'body', 'parent': 'root', 'pivot': [0, 4.5, 0], 'cubes': [{'origin': [-1.5, 0.5, -1], 'size': [3, 4, 2], 'uv': [0, 10]},
+                                                                          {'origin': [-1.5, -0.5, -1], 'size': [3, 5, 2], 'uv': [0, 16], 'inflate': -0.2}]},
+        {'name': 'head', 'parent': 'root', 'pivot': [0, 4.49, 0], 'cubes': [{'origin': [-2.5, 4.49, -2.5], 'size': [5, 5, 5], 'uv': [0, 0]}]},
+        {'name': 'right_arm', 'parent': 'body', 'pivot': [1.75, 4, 0], 'cubes': [{'origin': [1.5, 0.5, -1], 'size': [1, 4, 2], 'uv': [23, 0], 'inflate': -0.01}]},
+        {'name': 'left_arm', 'parent': 'body', 'pivot': [-1.75, 4, 0], 'cubes': [{'origin': [-2.5, 0.5, -1], 'size': [1, 4, 2], 'uv': [23, 6], 'inflate': -0.01}]},
+        {'name': 'right_wing', 'parent': 'body', 'pivot': [0.5, 4.5, 0.6], 'cubes': [{'origin': [0.5, -1.5, 0.6], 'size': [0, 5, 8], 'uv': [16, 14]}]},
+        {'name': 'left_wing', 'parent': 'body', 'pivot': [-0.5, 4.5, 0.6], 'cubes': [{'origin': [-0.5, -1.5, 0.6], 'size': [0, 5, 8], 'uv': [16, 14]}]}],
+        'entity/allay/allay.png', (32, 32))
+
+
+def silverfish_host():
+    sizes = [(3, 2, 2), (4, 3, 2), (6, 4, 3), (3, 3, 3), (2, 2, 3), (2, 1, 2), (1, 1, 2)]
+    tex = [(0, 0), (0, 4), (0, 9), (0, 16), (0, 22), (11, 0), (13, 4)]
+    zs, f = [], -3.5
+    for i in range(7):
+        zs.append(f)
+        if i < 6:
+            f += (sizes[i][2] + sizes[i + 1][2]) * 0.5
+    bones = [{'name': 'mite', 'pivot': [0, 0, 0]}]
+    for i, (w, h, d) in enumerate(sizes):
+        bones.append({'name': 'segment%d' % i, 'parent': 'mite', 'pivot': [0, h, zs[i]],
+                      'cubes': [{'origin': [-w / 2, 0, zs[i] - d / 2], 'size': [w, h, d], 'uv': list(tex[i])}]})
+    bones.append({'name': 'layer0', 'parent': 'segment2', 'pivot': [0, 8, zs[2]], 'cubes': [{'origin': [-5, 0, zs[2] - 1.5], 'size': [10, 8, 3], 'uv': [20, 0]}]})
+    bones.append({'name': 'layer1', 'parent': 'segment4', 'pivot': [0, 4, zs[4]], 'cubes': [{'origin': [-3, 0, zs[4] - 1.5], 'size': [6, 4, 3], 'uv': [20, 11]}]})
+    bones.append({'name': 'layer2', 'parent': 'segment1', 'pivot': [0, 5, zs[1]], 'cubes': [{'origin': [-3, 0, zs[1] - 1], 'size': [6, 5, 2], 'uv': [20, 18]}]})
+    vanilla_host('silverfish_host', bones, 'entity/silverfish.png', (64, 32))
+
+
+def coppersmith():
+    """Coppersmith (the vanilla vindicator; support): the Works' smith. The illager's own face and paint kept where it is skin; its coat
+    repainted a leather work-coat (brown, cool shadows), a cut-copper apron over it, smith's goggles (iron rims, amber lenses: the lit point
+    is the wax it carries), a copper-headed hammer in its hand. It waxes the Works' constructs."""
+    import variant_kit as VK
+    VK.copper_ramps()
+    illager_host()
+    v = Variant('illager_host', rows=64)
+    v.p.hs = True
+    v.recolor([('head', lambda c: True, None),                                      # the illager's own grey face, as painted
+               ('leg', lambda c: True, 'leather_hs'), (None, lambda c: True, 'leather_hs')], keep=0.3)
+    v.cube('body', [-4.5, 6, -3.8], [9, 16, 0.6], 'cu/soft@body')                    # the copper apron, its straps
+    v.pair('body', 'body', [2.5, 21, -3.7], [1, 3, 0.5], 'leather/soft@body')
+    v.cube('head', [-4.2, 29, -4.4], [8.4, 1, 0.5], 'iron/dark@head')                # the goggles' strap and rims, amber lenses
+    v.pair('head', 'head', [0.75, 28.5, -4.7], [2.5, 2, 0.4], 'iron/soft@head')
+    v.pair('head', 'head', [1.25, 29, -4.9], [1.5, 1, 0.3], 'amber/lens')
+    h = v.bone('hammer', 'right_arm', [6, 12.5, 0])                                  # the hammer: haft, a cut-copper head, its striking face
+    v.cube(h, [5.5, 4, -0.5], [1, 11, 1], 'wood/soft@body')
+    v.cube(h, [4.5, 2, -2], [3, 3, 4], 'blk/cut_copper')
+    v.cube(h, [4.75, 2.25, -2.5], [2.5, 2.5, 0.5], 'blk/copper_block')
+    return v
+
+
+def coil_wisp():
+    """Coil Wisp (the vanilla allay; flyer): a spark of the Works' dynamos given a body. The allay's shape cast in copper (its painting laid on
+    the copper block's colours), its wings a crackle of lit electric blue, a copper coil wound round its middle."""
+    import variant_kit as VK
+    VK.copper_ramps()
+    allay_host()
+    v = Variant('allay_host', rows=32, width=32)
+    v.skin([('wing', 'tesla')])
+    v.recolor([('head', lambda c: max(c) < 60, None), ('wing', lambda c: True, None), (None, lambda c: True, 'cu0')], keep=0.1, span=(1, 7))
+    v.cube('body', [-2, 2, -1.5], [4, 0.75, 3], 'cu/soft@body')
+    v.cube('body', [-2, 3.25, -1.5], [4, 0.75, 3], 'cu/soft@body')
+    return v
+
+
+def verdigris_mite():
+    """Verdigris Mite (the vanilla silverfish; swarm): copper-eating mites from the Works' damp galleries, their plates gone to verdigris
+    (the oxidized copper's own colours on the silverfish's painting). They come in threes; their bites eat at your armour."""
+    import variant_kit as VK
+    VK.copper_ramps()
+    silverfish_host()
+    v = Variant('silverfish_host', rows=8, width=64)
+    v.recolor([(None, lambda c: max(c) < 50, None), (None, lambda c: True, 'cu3')], keep=0.1, span=(0, 7))
+    return v
+
+
+def rod_sentry():
+    """Rod Sentry (a vanilla lightning rod on a pedestal; hazard): the Works' storm-catcher, woken. A pedestal of cut copper on a tuff-dark
+    iron foot, a copper collar, and the vanilla lightning rod's own shape and paint standing out of it, its tip lit when it is charged."""
+    import variant_kit as VK
+    vanilla_host('sentry_host', [{'name': 'sentry', 'pivot': [0, 0, 0]}, {'name': 'rod', 'parent': 'sentry', 'pivot': [0, 12, 0]}],
+                 'block/lightning_rod.png', (16, 16))
+    golem_host()                                                                     # the iron golem's painted iron, for the foot and the lens rims
+    v = Variant('sentry_host', rows=64, width=64, extra_sources=[VK.host_files('golem_host')])
+    s, r = 'sentry', 'rod'
+    v.cube(s, [-6, 0, -6], [12, 2, 12], 'iron/dark')                                 # the iron foot
+    v.cube(s, [-5, 2, -5], [10, 9, 10], 'blk/cut_copper')                           # the cut-copper pedestal, its collar
+    v.cube(s, [-5.5, 10, -5.5], [11, 2, 11], 'blk/copper_block')
+    v.cube(r, [-1, 12, -1], [2, 14, 2], 'blk/cut_copper')                           # the rod, as vanilla shapes it: a shaft and a cap
+    v.cube(r, [-2, 26, -2], [4, 4, 4], 'blk/copper_block')
+    v.cube(r, [-1.5, 26.5, -2.1], [3, 3, 0.2], 'tesla/lens')                        # the cap's charge, lit
+    v.cube(r, [-1.5, 26.5, 1.9], [3, 3, 0.2], 'tesla/lens')
+    return v
+
+
+# ================================================================ The Magnetic Caves ================================================================
+# Galena (violet-grey) dominant, iron secondary, the field's two poles as the accents: scarlet and azure (Alex's Caves' own magnet colours,
+# here on hue-shifted ramps), lit only where the field is.
+
+def ac_host(name):
+    """An Alex's Caves model as a host: its Citadel model converted (tools/citadel_model_geo.py), its own texture."""
+    import os
+    import variant_kit as VK
+    C = J.CACHE
+    VK.HOSTS['ac_' + name] = ('repo', os.path.join(C, 'ac_%s.geo.json' % name), os.path.join(C, 'ac_%s.png' % name))
+
+
+RED = lambda c: c[0] > 120 and c[0] > c[2] + 50                 # Alex's Caves' scarlet pole paint
+BLUE = lambda c: c[2] > 120 and c[2] > c[0] + 50                # its azure
+
+
+def degausser():
+    """Degausser (Alex's Caves' Notor; support): a magnet-works camera drone rewound as a field projector. The Notor's own shape, its body on
+    galena, a copper-wound field coil round its middle, its one eye an azure lens (the field it throws comes from there); its propeller's
+    poles kept scarlet and azure."""
+    ac_host('notor')
+    v = Variant('ac_notor', rows=32, width=64)
+    v.p.hs = True
+    v.recolor([(None, RED, 'scarlet_hs'), (None, BLUE, 'azure_hs'), (None, lambda c: max(c) > 200, None), (None, lambda c: True, 'galena_hs')], keep=0.2)
+    v.cube('body', [-2.25, 2.75, -2.25], [4.5, 0.6, 4.5], 'iron/soft@body')          # the field coil: two iron windings hugging its body
+    v.cube('body', [-2.25, 4.65, -2.25], [4.5, 0.6, 4.5], 'iron/soft@body')
+    v.cube('body', [-2.3, 3.35, -2.3], [4.6, 1.3, 4.6], 'copper/dark@body')         # the copper wound between them
+    v.cube('body', [-1, 3.5, -2.4], [2, 1, 0.4], 'tesla/lens')                     # the field lens, set in the winding on its face
+    v.pair('body', 'body', [2.25, 3.25, -0.5], [0.5, 1.5, 1], 'iron/soft@body')     # the coil's terminals
+    return v
+
+
+def repulsor():
+    """Repulsor (Alex's Caves' Teletor; disruptor): a teletor of the magnet works turned to push. The Teletor's own build, its body on galena,
+    its two great magnets kept to their poles (scarlet and azure, on their own ramps), and on its chest a polarity emitter: an iron dish, its
+    two halves lit scarlet and azure (where the repelling blast leaves)."""
+    ac_host('teletor')
+    v = Variant('ac_teletor', rows=48)
+    v.p.hs = True
+    v.recolor([(None, RED, 'scarlet_hs'), (None, BLUE, 'azure_hs'), (None, lambda c: max(c) > 200, None), (None, lambda c: True, 'galena_hs')], keep=0.2)
+    v.cube('body', [-1.5, 15.5, -1.5], [3, 2, 3], 'iron/soft@head')                 # the neck column joining body to frame
+    v.cube('body', [-2, 15.75, -2], [4, 0.75, 4], 'iron/dark@head')
+    v.pair('body', 'body', [2.75, 14, -2.25], [1.5, 2.5, 4.5], 'iron/soft@head')     # shoulder plates where its arms meet the body
+    v.cube('head', [-3.5, 22, -6.8], [7, 7, 0.8], 'iron/soft@head')                # the emitter dish, its two lit halves
+    v.cube('head', [-2.5, 23, -7.2], [2.5, 5, 0.4], 'tesla/lens')
+    v.cube('head', [0, 23, -7.2], [2.5, 5, 0.4], 'molten/lens')
+    return v
+
+
+def shulker_host():
+    vanilla_host('shulker_host', [
+        {'name': 'shulker', 'pivot': [0, 0, 0]},
+        {'name': 'base', 'parent': 'shulker', 'pivot': [0, 0, 0], 'cubes': [{'origin': [-8, 0, -8], 'size': [16, 8, 16], 'uv': [0, 28]}]},
+        {'name': 'lid', 'parent': 'shulker', 'pivot': [0, 8, 0], 'cubes': [{'origin': [-8, 4, -8], 'size': [16, 12, 16], 'uv': [0, 0]}]},
+        {'name': 'head', 'parent': 'shulker', 'pivot': [0, 6, 0], 'cubes': [{'origin': [-3, 6, -3], 'size': [6, 6, 6], 'uv': [0, 52]}]}],
+        'entity/shulker/shulker.png', (64, 64))
+
+
+def lodestone_shulker():
+    """Lodestone Shulker (the vanilla shulker; ranged): a shulker that grew its shell from the cave's galena. The shulker's own painting on the
+    galena ramp, and inside it a polarity core in place of the head (its lit point: scarlet over azure), seen when the lid lifts to fire."""
+    shulker_host()
+    v = Variant('shulker_host', rows=32)
+    v.p.hs = True
+    v.recolor([('head', lambda c: True, 'azure_hs'), (None, lambda c: True, 'galena_hs')], keep=0.3, span=(2, 5))
+    v.cube('head', [-2, 9, -3.2], [4, 2, 0.4], 'ember/lens')                       # the core's two poles, lit, on its face
+    v.cube('head', [-2, 7, -3.2], [4, 2, 0.4], 'tesla/lens')
+    v.cube('base', [-8.4, 6, -8.4], [16.8, 1.25, 16.8], 'blk/galena_bricks')      # a galena-brick band where shell meets base
+    return v
+
+
+def wolf_host():
+    vanilla_host('wolf_host', [
+        {'name': 'wolf', 'pivot': [0, 0, 0]},
+        {'name': 'body', 'parent': 'wolf', 'pivot': [0, 10, 2], 'rotation': [-90, 0, 0], 'cubes': [{'origin': [-3, 3, -1], 'size': [6, 9, 6], 'uv': [18, 14]}]},
+        {'name': 'mane', 'parent': 'wolf', 'pivot': [1, 10, -3], 'rotation': [-90, 0, 0], 'cubes': [{'origin': [-4, 7, -6], 'size': [8, 6, 7], 'uv': [21, 0]}]},
+        {'name': 'head', 'parent': 'wolf', 'pivot': [1, 10.5, -7], 'cubes': [{'origin': [-3, 7.5, -9], 'size': [6, 6, 4], 'uv': [0, 0]},
+                                                                            {'origin': [1, 13.5, -7], 'size': [2, 2, 1], 'uv': [16, 14]},
+                                                                            {'origin': [-3, 13.5, -7], 'size': [2, 2, 1], 'uv': [16, 14]},
+                                                                            {'origin': [-1.5, 7.5, -12], 'size': [3, 3, 4], 'uv': [0, 10]}]},
+        {'name': 'leg_rh', 'parent': 'wolf', 'pivot': [2.5, 8, 7], 'cubes': [{'origin': [0.5, 0, 6], 'size': [2, 8, 2], 'uv': [0, 18]}]},
+        {'name': 'leg_lh', 'parent': 'wolf', 'pivot': [-0.5, 8, 7], 'cubes': [{'origin': [-2.5, 0, 6], 'size': [2, 8, 2], 'uv': [0, 18]}]},
+        {'name': 'leg_rf', 'parent': 'wolf', 'pivot': [2.5, 8, -4], 'cubes': [{'origin': [0.5, 0, -5], 'size': [2, 8, 2], 'uv': [0, 18]}]},
+        {'name': 'leg_lf', 'parent': 'wolf', 'pivot': [-0.5, 8, -4], 'cubes': [{'origin': [-2.5, 0, -5], 'size': [2, 8, 2], 'uv': [0, 18]}]},
+        {'name': 'tail', 'parent': 'wolf', 'pivot': [1, 12, 8], 'rotation': [-36, 0, 0], 'cubes': [{'origin': [-1, 4, 7], 'size': [2, 8, 2], 'uv': [9, 18]}]}],
+        'entity/wolf/wolf.png', (64, 32))
+
+
+def ferrous_hound():
+    """Ferrous Hound (the vanilla wolf; skirmisher): a cave wolf whose fur has taken up the galena dust and iron filings it sleeps in: its own
+    painting on the galena ramp, darker at the back, a horseshoe magnet for a collar (scarlet arm and azure arm, iron between), iron filings
+    bristling along its spine. Iron armour draws it."""
+    wolf_host()
+    v = Variant('wolf_host', rows=32)
+    v.p.hs = True
+    v.recolor([('head', lambda c: max(c) < 50, None), (None, lambda c: True, 'galena_hs')], keep=0.25)
+    v.cube('wolf', [-4.25, 5.75, -6.5], [8.5, 1, 1.75], 'iron/soft@body')           # the horseshoe collar round the neck: an iron bow under
+    v.cube('wolf', [3.25, 6.75, -6.5], [1, 4.5, 1.75], 'scarlet_hs/soft@body')       # the throat, a scarlet arm and an azure arm up its sides,
+    v.cube('wolf', [-4.25, 6.75, -6.5], [1, 4.5, 1.75], 'azure_hs/soft@body')        # iron caps on the poles
+    v.pair('wolf', 'wolf', [3.15, 11.25, -6.6], [1.2, 0.75, 1.95], 'iron/soft@body')
+    for z in (-2, 1, 4):                                                            # filings bristling along the spine
+        v.cube('body', [-0.5, 12, z], [1, 1.5, 1], 'iron/soft@body')
+    return v
+
+
+def observer_array():
+    """Observer Array (three Alex's Caves Notors on a galena ring; miniboss): the magnet works' watch, three camera eyes on one ring that
+    turns in the air. A continuous ring of galena bricks (sixteen segments, iron-banded at the eyes), an iron hub with three spokes out to
+    the eyes, each eye a Notor's own body seated in an iron mount on the ring (repainted on galena, its face azure-lit), the two lower
+    spokes energized (scarlet left, azure right). Lightning runs out from the side eyes."""
+    import os
+    import math
+    ac_host('notor')
+    v = Variant('ac_notor', rows=192, width=128)
+    v.p.hs = True
+    junk = ('propeller', 'cube_r1', 'blades', 'larm', 'rarm', 'lleg', 'rleg')
+    v.drop(*junk)
+    v.shift(18)                                                                    # the top eye seated on the ring's crown (centre y 22)
+    for pre, x in (('eyeL_', 8.66), ('eyeR_', -8.66)):                             # the side eyes on the ring at 120 degrees round
+        v.graft(os.path.join(J.CACHE, 'ac_notor.geo.json'), os.path.join(J.CACHE, 'ac_notor.png'), None, [x, 3, 0], pre)
+        v.drop(*[pre + n for n in junk])
+    for b in v.g['bones']:
+        b['name'] = {'body': 'eye_top', 'eyeL_body': 'eye_l', 'eyeR_body': 'eye_r'}.get(b['name'], b['name'])
+    v.recolor([(None, lambda c: max(c) > 200, None), (None, lambda c: True, 'galena_hs')], keep=0.2, include_added=True)
+    ring = v.bone('ring', None, [0, 12, 0])
+    n = 16
+    for k in range(n // 2 + 1):                                                    # sixteen overlapping segments: a closed ring, radius 10
+        a = math.pi * 2 * k / n
+        cx, cy = 10 * math.sin(a), 12 + 10 * math.cos(a)
+        rot = [0, 0, math.degrees(a)]
+        if k in (0, n // 2):
+            v.cube(ring, [-2.4, cy - 1, -1.5], [4.8, 2, 3], 'blk/galena_bricks', rotation=rot, pivot=[0, cy, 0])
+        else:
+            v.pair(ring, ring, [cx - 2.4, cy - 1, -1.5], [4.8, 2, 3], 'blk/galena_bricks', rotation=rot, pivot=[cx, cy, 0])
+    hub = v.bone('hub', 'ring', [0, 12, 0])
+    v.cube(hub, [-2, 10, -2], [4, 4, 4], 'iron/soft@eye_top')                       # the hub, round from crossing stacks
+    v.cube(hub, [-2.5, 10.5, -1.5], [5, 3, 3], 'iron/soft@eye_top')
+    v.cube(hub, [-1.5, 10.5, -2.5], [3, 3, 5], 'iron/soft@eye_top')
+    v.cube(hub, [-0.75, 14, -0.75], [1.5, 6, 1.5], 'iron/soft@eye_top')              # the spoke up to the top eye
+    for sx, mat in ((1, 'blk/energized_scarlet'), (-1, 'blk/energized_azure')):     # the lower spokes out to the side eyes, energized
+        ang = -math.degrees(math.atan2(-5, 8.66 * sx))                                # Blockbench's z turn runs clockwise in the front view
+        v.cube(hub, [sx * 4.33 - 4.5, 8.5, -1], [9, 2, 2], mat, rotation=[0, 0, ang], pivot=[sx * 4.33, 9.5, 0])
+    for e, (x, y) in (('eye_top', (0, 22)), ('eye_l', (8.66, 7)), ('eye_r', (-8.66, 7))):   # an iron mount round each eye, its azure lens
+        v.cube(e, [x - 2.5, y - 2.5, 1.9], [5, 5, 0.75], 'iron/dark@eye_top')
+        v.cube(e, [x - 1, y - 0.75, -2.4], [2, 1.5, 0.4], 'tesla/lens')
+    return v
+
+
 # ================================================================ The Cursed Tomb (sandstone and linen) ================================================================
 # Set palette: linen and sandstone dominant, lapis faience secondary, gold on trims; soulfire (the curse) as the one lit point. Family anchor:
 # linen wrappings with gold trims.
@@ -787,6 +1065,15 @@ MODELS = {
     'sulfur_shellback': sulfur_shellback,
     'nuclear_slime': nuclear_slime,
     'patina_warden': patina_warden,
+    'coppersmith': coppersmith,
+    'coil_wisp': coil_wisp,
+    'verdigris_mite': verdigris_mite,
+    'rod_sentry': rod_sentry,
+    'degausser': degausser,
+    'repulsor': repulsor,
+    'lodestone_shulker': lodestone_shulker,
+    'ferrous_hound': ferrous_hound,
+    'observer_array': observer_array,
     'hazmat_trooper': hazmat_trooper,
     'blistered_brute': blistered_brute,
     'sarcophagus_bearer': sarcophagus_bearer,
@@ -797,5 +1084,6 @@ HOST = {'shriekwing': 'shriekbat', 'resonant_custodian': 'ancient_custodian', 'e
         'maze_scorpion': 'scorpion', 'arachne': 'tarantula',
         'arc_spider': 'dw_spider', 'coffer_mimic': 'dw_spider', 'dwarven_bellows': 'dw_sphere', 'crucible_guardian': 'dw_guardian',
         'pressure_junction': 'dw_pipe', 'fallout_fly': 'ee_fly', 'sulfur_shellback': 'mc_dripper',
-        'nuclear_slime': 'nuclear_slime_host', 'patina_warden': 'golem_host', 'hazmat_trooper': 'hazmat_trooper_host', 'blistered_brute': 'mo_devolved',
+        'nuclear_slime': 'nuclear_slime_host', 'patina_warden': 'golem_host', 'coppersmith': 'illager_host', 'coil_wisp': 'allay_host', 'verdigris_mite': 'silverfish_host', 'rod_sentry': 'sentry_host', 'degausser': 'ac_notor', 'repulsor': 'ac_teletor', 'lodestone_shulker': 'shulker_host',
+        'ferrous_hound': 'wolf_host', 'observer_array': 'ac_notor', 'hazmat_trooper': 'hazmat_trooper_host', 'blistered_brute': 'mo_devolved',
         'sarcophagus_bearer': 'ee_petriman'}

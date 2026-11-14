@@ -90,11 +90,33 @@ what it already has (the hazmat suit, the raygun, the vanilla slime). Compare be
 (`kin_models.repaint`, `v.p.hs`), reviewed one mob at a time over three passes (Blockbench sheets twice, then the in-game lineup);
 docs/MOB_ART.md, "Repainting a host".
 
-## The Copper Works — in progress (2026-11-14)
+## The Copper Works — done (2026-11-14)
 
 | id | host (mod) | class / role | scale | signature and answer |
 |---|---|---|---|---|
 | patina_warden | the vanilla iron golem (its model and paint) | **miniboss** (`copper_patina`) | 1.1 | a golem cast in copper, painted on the copper blocks' own four stages (four textures), its vines kept, a vanilla lightning rod on its back, a furnace grate glowing in its chest. Starts bright copper: fast, soft. Every 12 s its plates weather a stage (armour up, speed down; its slams leave patina: slowness by stage). An axe blow scrapes it back a stage (it reels). Oxidized for 6 s, it raises the rod: 2 s of gathering storm (a ring closes), then the strike on and round it (10, fire) and it is bright copper again. |
 
 The Foundry Warden and Rivet Huntsman (wave 2) were judged below the bar on sight (a stacked head, checker mail; a plain skeleton archer) and
-are not wired. Copper's normals are next.
+are not wired.
+
+| id | host | class / role | scale | signature and answer |
+|---|---|---|---|---|
+| coppersmith | the vanilla vindicator (its model; grey face kept, coat repainted leather) | normal support | 1.0 | goggles, a copper apron, a cut-copper hammer. Waxes the hardest-pressed fighting ally (Resistance, 10 s; a waxed Patina Warden stops weathering a while); hammers up close. Kill it first: it is soft. |
+| coil_wisp | the vanilla allay (cast in copper, wings lit electric) | normal flyer | 1.6 | flits round you, crackles a second with its arms raised, then a bolt that jumps on to one more foe close by. Fragile; keep apart. |
+| verdigris_mite | the vanilla silverfish (on the oxidized copper's colours) | normal swarm (skirmisher) | 1.0 | come in threes, fast; each bite also wears every armour piece you wear. Sweep them early. |
+| rod_sentry | a vanilla lightning rod on a cut-copper pedestal | normal hazard (ranged) | 1.0 | never moves: marks your spot (a ring closes for 2 s while the rod shivers), then calls a bolt there (8, fire). Keep moving; break it. |
+
+## The Magnetic Caves (galena, scarlet and azure) — done (2026-11-14)
+
+| id | host | class / role | scale | signature and answer |
+|---|---|---|---|---|
+| observer_array | three Alex's Caves Notors on a galena-brick ring (iron hub and spokes, the lower two energized) | **miniboss** (`magnetic_array`) | 3.0 | turns where it stands; from each side eye a knee-high line of lightning runs 8 blocks out across the floor and sweeps the room (jump it). The top eye aims a second and fires a bolt. Each third of its health blows out an eye (the right sweep, then the left); with one eye left it turns faster and fires twice as often. |
+| degausser | Alex's Caves' Notor (a field coil hugging its body, an azure lens set in it) | normal support (flyer) | 2.5 | throws a field on one fighting ally (an azure line shows it): arrows glance off that ally and nothing knocks it back. Any blow on the drone breaks it. |
+| repulsor | Alex's Caves' Teletor (a neck column joining its body to the magnet frame, a two-pole emitter) | elite disruptor | 0.85 | draws its magnets back (a ring opens round it for a second), then a repelling blast throws everyone within 6 blocks back hard. Step out as the ring opens; close in after. |
+| lodestone_shulker | the vanilla shulker (galena shell, a polarity core) | normal ranged | 1.0 | shut, it turns four fifths of every blow; it lifts its lid to send a slow homing orb (3 s: stung and slowed). Strike while the lid is up. |
+| ferrous_hound | the vanilla wolf (galena fur, a horseshoe-magnet collar round its neck) | normal skirmisher | 1.1 | circles and pounces; iron draws it: against iron or chain armour it runs faster and bites harder. |
+
+Alex's Caves' own magnetic mobs convert with `tools/citadel_model_geo.py` (`kin_models.ac_host`). The owner judged the first Magnetic sheets
+"not connected and not well modelled": parts were placed by guessed coordinates. Every one was then measured (`wave2_models.wbox`) and
+seated: the Array's eyes on the ring line, a continuous sixteen-segment ring, spokes from hub to eye; the Degausser's coil touching its body;
+the Repulsor's frame joined by a neck column; the Hound's collar round its neck.

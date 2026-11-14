@@ -21,6 +21,10 @@ FAMILIES = {
                ('crucible_guardian', 'brute', 6, 1, 4, True), ('pressure_junction', 'ranged', 4, 1, 3, False)],
     'toxic': [('fallout_fly', 'flyer', 2, 0, 7, False), ('sulfur_shellback', 'support', 4, 1, 5, False), ('nuclear_slime', 'melee', 4, 0, 7, False),
               ('hazmat_trooper', 'ranged', 3, 0, 8, False), ('blistered_brute', 'brute', 6, 1, 4, True)],
+    'copper': [('coppersmith', 'support', 3, 0, 5, False), ('coil_wisp', 'flyer', 2, 0, 7, False), ('verdigris_mite', 'skirmisher', 3, 0, 5, False),
+               ('rod_sentry', 'ranged', 4, 1, 4, False)],
+    'magnetic': [('degausser', 'support', 3, 0, 5, False), ('repulsor', 'disruptor', 4, 0, 5, True), ('lodestone_shulker', 'ranged', 4, 0, 5, False),
+                 ('ferrous_hound', 'skirmisher', 2, 0, 8, False)],
     'tomb': [('sarcophagus_bearer', 'defender', 4, 0, 6, False)],
 }
 
@@ -31,7 +35,9 @@ NAMES = {
     'arachne': 'Arachne, the Thread-Weaver',
     'arc_spider': 'Arc Spider', 'coffer_mimic': 'Coffer Mimic', 'dwarven_bellows': 'Dwarven Bellows', 'crucible_guardian': 'Crucible Guardian',
     'pressure_junction': 'Pressure Junction',
-    'fallout_fly': 'Fallout Fly', 'patina_warden': 'Patina Warden', 'sarcophagus_bearer': 'Sarcophagus Bearer',
+    'fallout_fly': 'Fallout Fly', 'patina_warden': 'Patina Warden', 'degausser': 'Degausser', 'repulsor': 'Repulsor', 'lodestone_shulker': 'Lodestone Shulker',
+    'ferrous_hound': 'Ferrous Hound', 'observer_array': 'Observer Array', 'coppersmith': 'Coppersmith', 'coil_wisp': 'Coil Wisp', 'verdigris_mite': 'Verdigris Mite',
+    'rod_sentry': 'Rod Sentry', 'sarcophagus_bearer': 'Sarcophagus Bearer',
     'sarcophagus_crab': 'Sarcophagus Crab', 'nuclear_slime': 'Nuclear Slime', 'hazmat_trooper': 'Hazmat Trooper', 'blistered_brute': 'Blistered Brute', 'sulfur_shellback': 'Sulfur Shellback',
     'fallout_incarnation': 'Fallout Incarnation',
 }

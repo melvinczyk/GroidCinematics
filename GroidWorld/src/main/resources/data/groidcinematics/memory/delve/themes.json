@@ -5660,6 +5660,34 @@
           "cost": 3,
           "min": 0,
           "weight": 4
+        },
+        {
+          "entity": "groidcinematics:coppersmith",
+          "role": "support",
+          "cost": 3,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:coil_wisp",
+          "role": "flyer",
+          "cost": 2,
+          "min": 0,
+          "weight": 7
+        },
+        {
+          "entity": "groidcinematics:verdigris_mite",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:rod_sentry",
+          "role": "ranged",
+          "cost": 4,
+          "min": 1,
+          "weight": 4
         }
       ],
       "elites": [
@@ -8495,12 +8523,41 @@
           "cost": 4,
           "min": 1,
           "weight": 4
+        },
+        {
+          "entity": "groidcinematics:degausser",
+          "role": "support",
+          "cost": 3,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:repulsor",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:lodestone_shulker",
+          "role": "ranged",
+          "cost": 4,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:ferrous_hound",
+          "role": "skirmisher",
+          "cost": 2,
+          "min": 0,
+          "weight": 8
         }
       ],
       "elites": [
         "alexscaves:boundroid",
         "eeeabsmobs:relic_observer",
-        "opposing_force:dicer"
+        "opposing_force:dicer",
+        "groidcinematics:repulsor"
       ],
       "flow": {
         "link_min": 1,

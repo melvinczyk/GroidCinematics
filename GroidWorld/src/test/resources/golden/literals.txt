@@ -10095,7 +10095,7 @@
 3	birth
 4	bit
 2	bitch
-66	bite
+70	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -10274,7 +10274,8 @@
 1	boil_l
 1	boil_r
 1	bolstering
-1	bolt
+2	bolt
+1	bolt_fast
 1	bond_
 1	bond_adores
 1	bond_friendly
@@ -10600,7 +10601,7 @@
 1	caliganroar
 1	caligansaw
 1	caligun
-6	call
+7	call
 2	call_down
 2	call_lightning
 1	callback_
@@ -10883,7 +10884,7 @@
 1	channeling
 1	chaos
 4	chaos_spawner
-38	charge
+43	charge
 1	charge surge multiplier is applied.
 1	charge>~spin
 1	chargeEffectsEnabled
@@ -11184,6 +11185,7 @@
 4	codex
 2	coffer_mimic
 8	coil
+2	coil_wisp
 1	cold
 1	cold down
 1	cold_damage
@@ -11298,6 +11300,7 @@
 1	coords
 6	copper
 3	copper_monstrosity
+2	coppersmith
 1	copy
 1	copy_paste
 1	coral_golem
@@ -11909,6 +11912,7 @@
 3	defence
 1	defend
 1	defense
+2	degausser
 1	delay
 5	delayed_lightning
 2	delete
@@ -13346,6 +13350,8 @@
 1	eye_7_up_left.png
 1	eye_8_status.png
 1	eye_9_covered.png
+1	eye_l
+1	eye_r
 1	eye_test
 2	eyeacts
 1	eyeacts_1.png
@@ -13549,6 +13555,7 @@
 1	fern
 1	ferocity
 4	ferral
+2	ferrous_hound
 1	festive
 1	festive_anjanath
 1	festive_great_girros
@@ -13579,6 +13586,7 @@
 4	fgshieldblock
 7	fgwhoosmovement
 2	fgwingsflapingsfx
+3	field
 3	fifteen
 2	fifty
 11	fight
@@ -13642,7 +13650,7 @@
 93	finger_6
 1	finisher
 1	finisherWeapon
-30	fire
+32	fire
 1	fire king
 1	fireToNextGapTicks
 1	fire_aspect
@@ -15503,7 +15511,7 @@
 1	halp
 2	halt
 1	halve
-5	hammer
+7	hammer
 8	hand
 2	hand me
 1	hand/
@@ -16289,7 +16297,7 @@
 1	identify this item
 3	idiot
 1	idk
-196	idle
+205	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
@@ -17806,6 +17814,7 @@
 1	lod_step
 1	lod_warn_archaics
 2	lodestone_gladiator
+2	lodestone_shulker
 1	log
 1	log this spot
 2	logout
@@ -19755,6 +19764,7 @@
 1	obliteratorlook
 1	obliteratorstationdoor
 1	obliteratorstationlook
+2	observer_array
 218	obstacle_detection
 12	occultore
 1	ocean
@@ -19890,7 +19900,7 @@
 1	op_why_new
 1	op_why_offence
 1	op_why_time
-17	open
+18	open
 1	open, sections 
 1	open: an Ancient Apotheosis boss killed by a player drops an orb (
 1	open: far chests hold an Artifact orb (
@@ -20460,7 +20470,7 @@
 11	potion
 1	potion's
 1	potions
-15	pounce
+17	pounce
 3	pounceSlam
 1	pounce_takeoff
 1	pouncing
@@ -20964,8 +20974,10 @@
 1	rending
 1	repair
 2	repeat
+3	repel
 2	repel_up
 1	replace
+2	repulsor
 1	requiem
 1	require
 1	requireAzazelDead
@@ -21379,6 +21391,7 @@
 2	rod2
 2	rod3
 2	rod4
+2	rod_sentry
 2	rodgroup
 2	rods
 1	rofl
@@ -25171,6 +25184,7 @@
 1	verbs_hud_a.png
 1	verbs_nemesis.png
 2	verdict
+2	verdigris_mite
 2	verdigris_prowler
 2	version
 2	very
@@ -25315,7 +25329,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-82	walk
+85	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -25395,6 +25409,7 @@
 1	wave {}: {} ({} standing)
 1	wave_band
 1	wave_level
+2	wax
 1	waxed_chiseled_copper
 1	waxed_chiseled_copper_oxidized
 1	waxed_copper_door
@@ -26411,6 +26426,7 @@
 1	zamtriosremastertexture
 3	zamtriosroar
 2	zamtrioswildassault
+2	zap
 4	zealot
 1	zilla
 9	zinogre

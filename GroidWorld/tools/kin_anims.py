@@ -462,9 +462,132 @@ def patina_warden():
             clip('death', 1.8, 'hold_on_last_frame', death)]
 
 
+def coppersmith():
+    """No host clips (a vanilla illager): ours. idle, walk, hammer (raised high, down at 0.45 s), wax (both hands out over an ally, 1.0 s),
+    death."""
+    idle = {'body': {'rotation': wave([1, 0, 0], 3.0, 1)}, 'head': {'rotation': wave([2, 5, 0], 3.0, 1, phase=1.0)},
+            'right_arm': {'rotation': wave([3, 0, 0], 3.0, 1)}, 'left_arm': {'rotation': wave([-3, 0, 0], 3.0, 1)}}
+    walk = {'right_leg': {'rotation': wave([30, 0, 0], 1.0, 1)}, 'left_leg': {'rotation': wave([-30, 0, 0], 1.0, 1)},
+            'right_arm': {'rotation': wave([-24, 0, 0], 1.0, 1)}, 'left_arm': {'rotation': wave([24, 0, 0], 1.0, 1)}}
+    hammer = {'right_arm': {'rotation': pose((0, Z), (0.3, [165, 0, -10]), (0.45, [40, 0, 0]), (0.8, Z))},
+              'body': {'rotation': pose((0, Z), (0.3, [8, 10, 0]), (0.45, [-12, -6, 0]), (0.8, Z))},
+              'left_arm': {'rotation': pose((0, Z), (0.3, [30, 0, 10]), (0.45, [-10, 0, 0]), (0.8, Z))},
+              'right_leg': {'rotation': pose((0, Z), (0.45, [12, 0, 0]), (0.8, Z))}, 'left_leg': {'rotation': pose((0, Z), (0.45, [-14, 0, 0]), (0.8, Z))}}
+    wax = {'right_arm': {'rotation': pose((0, Z), (0.3, [70, -20, 0]), (0.7, [80, -15, 0]), (1.0, Z))},
+           'left_arm': {'rotation': pose((0, Z), (0.3, [70, 20, 0]), (0.7, [80, 15, 0]), (1.0, Z))},
+           'body': {'rotation': pose((0, Z), (0.5, [-8, 0, 0]), (1.0, Z))}, 'head': {'rotation': pose((0, Z), (0.5, [-12, 0, 0]), (1.0, Z))}}
+    death = {'illager': {'position': pose((0, Z), (0.5, [0, -2, 0]), (1.1, [0, -12, 6]), (1.5, [0, -12, 6])),
+                         'rotation': pose((0, Z), (0.5, [10, 0, 0]), (1.1, [85, 0, 0]), (1.5, [85, 0, 0]))}}
+    return [clip('idle', 3.0, True, idle), clip('walk', 1.0, True, walk), clip('hammer', 0.8, False, hammer), clip('wax', 1.0, False, wax),
+            clip('death', 1.5, 'hold_on_last_frame', death)]
+
+
+def coil_wisp():
+    """No host clips (a vanilla allay): ours. idle (hovering, the wings beating spread), zap (it draws its arms up and crackles, the bolt at
+    1.0 s), death (it fizzles and drops)."""
+    beat = lambda sg: {'rotation': wave([0, 18 * sg, 0], 0.3, 1, base=(0, 35 * sg, 0))}
+    idle = {'right_wing': beat(1), 'left_wing': beat(-1), 'root': {'position': wave([0, 0.6, 0], 1.5, 1)},
+            'right_arm': {'rotation': wave([6, 0, 4], 1.5, 1)}, 'left_arm': {'rotation': wave([6, 0, -4], 1.5, 1)}}
+    zap = {'right_wing': beat(1), 'left_wing': beat(-1), 'right_arm': {'rotation': pose((0, Z), (0.6, [160, 0, -20]), (1.0, [60, 0, 0]), (1.4, Z))},
+           'left_arm': {'rotation': pose((0, Z), (0.6, [160, 0, 20]), (1.0, [60, 0, 0]), (1.4, Z))},
+           'body': {'rotation': wave([3, 0, 3], 1.4, 7)}, 'head': {'rotation': pose((0, Z), (0.6, [10, 0, 0]), (1.0, [-12, 0, 0]), (1.4, Z))}}
+    death = {'root': {'position': pose((0, Z), (0.4, [0, 2, 0]), (1.2, [0, -6, 0]), (1.5, [0, -6, 0])),
+                      'rotation': pose((0, Z), (1.2, [0, 0, 120]), (1.5, [0, 0, 130]))},
+             'right_wing': {'rotation': hold([0, 70, 0], 1.5)}, 'left_wing': {'rotation': hold([0, -70, 0], 1.5)}}
+    return [clip('idle', 1.5, True, idle), clip('zap', 1.4, False, zap), clip('death', 1.5, 'hold_on_last_frame', death)]
+
+
+def verdigris_mite():
+    """No host clips (a vanilla silverfish): ours. walk (the body ripples nose to tail as the silverfish's does), idle, bite (a lunge, at
+    0.2 s), death (it curls)."""
+    rip = lambda amp, ln: {'segment%d' % i: {'rotation': wave([0, amp * (1 + i * 0.15), 0], ln, 1, phase=i * 0.7)} for i in range(7)}
+    walk = rip(16, 0.5)
+    idle = rip(5, 2.0)
+    bite = {'segment0': {'rotation': pose((0, Z), (0.1, [-14, 0, 0]), (0.2, [10, 0, 0]), (0.4, Z))},
+            'mite': {'position': pose((0, Z), (0.1, [0, 0, 1]), (0.2, [0, 0.5, -3]), (0.4, Z))}}
+    death = {'segment%d' % i: {'rotation': pose((0, Z), (0.8, [0, 25 + i * 6, 0]), (1.0, [0, 25 + i * 6, 0]))} for i in range(7)}
+    death['mite'] = {'rotation': pose((0, Z), (0.8, [0, 0, 170]), (1.0, [0, 0, 180]))}
+    return [clip('walk', 0.5, True, walk), clip('idle', 2.0, True, idle), clip('bite', 0.4, False, bite), clip('death', 1.0, 'hold_on_last_frame', death)]
+
+
+def rod_sentry():
+    """Ours: idle (still), charge (the rod shivering as the storm gathers: held by code), death (the rod snaps and falls)."""
+    idle = {'rod': {'rotation': hold(Z, 2.0)}}
+    charge = {'rod': {'rotation': wave([1.5, 0, 2], 1.0, 8)}}
+    death = {'rod': {'rotation': pose((0, Z), (0.3, [-8, 0, 0]), (1.0, [80, 0, 10]), (1.2, [78, 0, 10]))},
+             'sentry': {'position': pose((0, Z), (1.0, [0, -2, 0]), (1.2, [0, -2, 0]))}}
+    return [clip('idle', 2.0, True, idle), clip('charge', 1.0, True, charge), clip('death', 1.2, 'hold_on_last_frame', death)]
+
+
+# ---------------------------------------------------------------- The Magnetic Caves ----------------------------------------------------------------
+
+def degausser():
+    """No host clips (Alex's Caves animates in code): ours. idle (propeller turning, a bob), field (it holds still and spreads its arms while
+    the field runs: held by code), death."""
+    spin = {'interp': LIN, 'keys': [(0, Z), (0.25, [0, 90, 0]), (0.5, [0, 180, 0]), (0.75, [0, 270, 0]), (1.0, [0, 360, 0])]}
+    idle = {'propeller': {'rotation': spin}, 'body': {'position': wave([0, 0.5, 0], 1.0, 1)},
+            'larm': {'rotation': wave([10, 0, 0], 1.0, 1)}, 'rarm': {'rotation': wave([-10, 0, 0], 1.0, 1)}}
+    field = {'propeller': {'rotation': spin}, 'body': {'rotation': hold([-10, 0, 0], 1.0)},
+             'larm': {'rotation': hold([60, 0, -30], 1.0)}, 'rarm': {'rotation': hold([60, 0, 30], 1.0)}}
+    death = {'body': {'position': pose((0, Z), (0.4, [0, 1, 0]), (1.0, [0, -4, 0]), (1.2, [0, -4, 0])),
+                      'rotation': pose((0, Z), (1.0, [0, 0, 100]), (1.2, [0, 0, 110]))}}
+    return [clip('idle', 1.0, True, idle), clip('field', 1.0, True, field), clip('death', 1.2, 'hold_on_last_frame', death)]
+
+
+def repulsor():
+    """Ours: idle (hovering), charge (the magnets drawn back, shivering, 1.0 s), repel (thrust forward at 0.1 s), death."""
+    idle = {'body': {'position': wave([0, 0.8, 0], 2.0, 1)}, 'head': {'rotation': wave([2, 3, 0], 2.0, 1)}}
+    charge = {'head': {'rotation': pose((0, Z), (0.5, [12, 0, 0]), (1.0, [14, 0, 0])), 'position': wave([0.4, 0, 0.4], 1.0, 8)},
+              'body': {'position': pose((0, Z), (1.0, [0, 1, 2]))}}
+    repel = {'head': {'rotation': pose((0, [14, 0, 0]), (0.1, [-16, 0, 0]), (0.6, Z))}, 'body': {'position': pose((0, [0, 1, 2]), (0.1, [0, 0, -3]), (0.6, Z))}}
+    death = {'body': {'position': pose((0, Z), (0.4, [0, 1, 0]), (1.1, [0, -10, 0]), (1.4, [0, -10, 0])),
+                      'rotation': pose((0, Z), (1.1, [70, 0, 20]), (1.4, [70, 0, 20]))}}
+    return [clip('idle', 2.0, True, idle), clip('charge', 1.0, 'hold_on_last_frame', charge), clip('repel', 0.6, False, repel),
+            clip('death', 1.4, 'hold_on_last_frame', death)]
+
+
+def lodestone_shulker():
+    """Ours: idle (shut), open (the lid lifts, the core looks out: held by code while it fires), fire (a jolt at 0.15 s), death."""
+    idle = {'lid': {'position': hold(Z, 2.0)}, 'head': {'rotation': wave([0, 6, 0], 2.0, 1)}}
+    opn = {'lid': {'position': pose((0, Z), (0.4, [0, 7, 0]))}, 'head': {'position': pose((0, Z), (0.4, [0, 1, 0]))}}
+    fire = {'lid': {'position': pose((0, [0, 7, 0]), (0.15, [0, 8, 0]), (0.5, [0, 7, 0]))}, 'head': {'position': hold([0, 1, 0], 0.5),
+            'rotation': pose((0, Z), (0.15, [-10, 0, 0]), (0.5, Z))}}
+    death = {'lid': {'position': pose((0, Z), (0.6, [0, 9, 0]), (1.0, [0, 2, 0]))}, 'head': {'position': pose((0, Z), (1.0, [0, -3, 0]))}}
+    return [clip('idle', 2.0, True, idle), clip('open', 0.4, 'hold_on_last_frame', opn), clip('fire', 0.5, False, fire),
+            clip('death', 1.0, 'hold_on_last_frame', death)]
+
+
+def ferrous_hound():
+    """Ours: idle, walk (the vanilla wolf's leg swing), pounce (crouch, leap at 0.3 s), bite (0.25 s), death."""
+    leg = lambda a, ph: {'rotation': wave([a, 0, 0], 0.6, 1, phase=ph)}
+    idle = {'tail': {'rotation': wave([0, 10, 0], 1.5, 1)}, 'head': {'rotation': wave([3, 5, 0], 3.0, 1)}}
+    walk = {'leg_rh': leg(32, 0), 'leg_lf': leg(32, 0), 'leg_lh': leg(32, 3.14), 'leg_rf': leg(32, 3.14), 'tail': {'rotation': wave([0, 14, 0], 0.6, 1)}}
+    pounce = {'wolf': {'position': pose((0, Z), (0.25, [0, -1.5, 1]), (0.4, [0, 3, -4]), (0.7, Z)),
+                       'rotation': pose((0, Z), (0.25, [6, 0, 0]), (0.4, [-14, 0, 0]), (0.7, Z))},
+              'leg_rf': {'rotation': pose((0, Z), (0.4, [60, 0, 0]), (0.7, Z))}, 'leg_lf': {'rotation': pose((0, Z), (0.4, [60, 0, 0]), (0.7, Z))},
+              'leg_rh': {'rotation': pose((0, Z), (0.4, [-50, 0, 0]), (0.7, Z))}, 'leg_lh': {'rotation': pose((0, Z), (0.4, [-50, 0, 0]), (0.7, Z))}}
+    bite = {'head': {'rotation': pose((0, Z), (0.12, [14, 0, 0]), (0.25, [-12, 0, 0]), (0.45, Z)), 'position': pose((0, Z), (0.25, [0, 0, -1.5]), (0.45, Z))}}
+    death = {'wolf': {'position': pose((0, Z), (0.8, [0, -3, 0]), (1.0, [0, -3, 0])), 'rotation': pose((0, Z), (0.8, [0, 0, 85]), (1.0, [0, 0, 90]))}}
+    return [clip('idle', 3.0, True, idle), clip('walk', 0.6, True, walk), clip('pounce', 0.7, False, pounce), clip('bite', 0.45, False, bite),
+            clip('death', 1.0, 'hold_on_last_frame', death)]
+
+
+def observer_array():
+    """Ours: idle (a slow bob; the ring's turning is the entity's own yaw, in code), charge (the top eye leans to aim, 1.0 s), death (the ring
+    drops and topples)."""
+    idle = {'ring': {'position': wave([0, 0.6, 0], 3.0, 1)}, 'eye_top': {'position': wave([0, 0.6, 0], 3.0, 1)},
+            'eye_l': {'position': wave([0, 0.6, 0], 3.0, 1)}, 'eye_r': {'position': wave([0, 0.6, 0], 3.0, 1)}}
+    charge = {'eye_top': {'rotation': pose((0, Z), (0.6, [-20, 0, 0]), (1.0, [-24, 0, 0])), 'position': wave([0.3, 0.3, 0], 1.0, 8)}}
+    death = {b: {'position': pose((0, Z), (0.6, [0, -6, 0]), (1.4, [0, -10, 0])), 'rotation': pose((0, Z), (1.4, [70, 0, 0]))}
+             for b in ('ring', 'eye_top', 'eye_l', 'eye_r')}
+    return [clip('idle', 3.0, True, idle), clip('charge', 1.0, 'hold_on_last_frame', charge), clip('death', 1.4, 'hold_on_last_frame', death)]
+
+
 ANIMS = {'shriekwing': shriekwing, 'resonant_custodian': resonant_custodian, 'echo_reliquary': echo_reliquary,
          'hollowmaw': hollowmaw, 'aspis_twin_shield': aspis_twin_shield, 'stymphalian_harpy': stymphalian_harpy, 'bronze_cicada': bronze_cicada,
          'maze_scorpion': maze_scorpion, 'arachne': arachne,
          'arc_spider': arc_spider, 'coffer_mimic': coffer_mimic, 'dwarven_bellows': dwarven_bellows, 'crucible_guardian': crucible_guardian,
          'pressure_junction': pressure_junction, 'fallout_fly': fallout_fly,
-         'sulfur_shellback': sulfur_shellback, 'nuclear_slime': nuclear_slime, 'hazmat_trooper': hazmat_trooper, 'blistered_brute': blistered_brute, 'patina_warden': patina_warden, 'sarcophagus_bearer': sarcophagus_bearer}
+         'sulfur_shellback': sulfur_shellback, 'nuclear_slime': nuclear_slime, 'hazmat_trooper': hazmat_trooper, 'blistered_brute': blistered_brute, 'patina_warden': patina_warden, 'coppersmith': coppersmith, 'coil_wisp': coil_wisp,
+         'verdigris_mite': verdigris_mite, 'rod_sentry': rod_sentry, 'degausser': degausser, 'repulsor': repulsor,
+         'lodestone_shulker': lodestone_shulker, 'ferrous_hound': ferrous_hound, 'observer_array': observer_array, 'sarcophagus_bearer': sarcophagus_bearer}

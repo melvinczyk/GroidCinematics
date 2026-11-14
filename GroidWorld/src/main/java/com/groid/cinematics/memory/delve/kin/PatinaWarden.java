@@ -81,6 +81,13 @@ public class PatinaWarden extends Kin {
                 .add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.FOLLOW_RANGE, 32);
     }
 
+    /** Waxed by a Coppersmith: its plates hold their stage a while (the wax-on shimmer). */
+    public void wax(int ticks) {
+        weatherAt = Math.max(weatherAt, tickCount + ticks);
+        if (oxidizedAt >= 0) oxidizedAt += ticks;
+        particles(ParticleTypes.WAX_ON, position().add(0, 1.6, 0), 16, 0.8, 0.05);
+    }
+
     /** 0 copper, 1 exposed, 2 weathered, 3 oxidized. */
     public int stage() {
         return entityData.get(STAGE);
