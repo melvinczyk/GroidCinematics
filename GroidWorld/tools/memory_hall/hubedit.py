@@ -107,7 +107,7 @@ ROSTER = [  # boss entity id, label, souls (what a fight costs: by how hard it i
     ("groidcinematics:ei_ice_sentinel", "Ice Sentinel", 260), ("groidcinematics:ei_fire_gargoyle", "Fire Gargoyle", 260),
     ("groidcinematics:asterion_minotaur", "Minotaur of Asterion", 400), ("groidcinematics:dodo_dead_horn", "Dead Horn", 400),
     ("groidcinematics:lothric", "Lothric", 420), ("groidcinematics:abyss_watcher", "Abyss Watcher", 420), ("groidcinematics:melkor", "Melkor", 450),
-    ("groidcinematics:bu_celestial_jellyfish", "Celestial Jellyfish", 600), ("groidcinematics:abyssal_corrupter", "Tide Sourcer", 650),
+    ("groidcinematics:abyssal_corrupter", "Tide Sourcer", 650),
     ("groidcinematics:soul_of_cinder", "Soul of Cinder", 700), ("groidcinematics:nightlord", "Nightlord", 700), ("groidcinematics:time_eraser", "Time Eraser", 750),
     ("groidcinematics:lb_herobrine", "Herobrine", 800), ("groidcinematics:lb_null", "Null", 800), ("groidcinematics:lb_entity_303", "Entity 303", 800),
     ("groidcinematics:lb_notch", "Notch", 850), ("groidcinematics:lb_naeus", "Naeus", 850), ("groidcinematics:lb_blackbone", "BlackBone", 850),

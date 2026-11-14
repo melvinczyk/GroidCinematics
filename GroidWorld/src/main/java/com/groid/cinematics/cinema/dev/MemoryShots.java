@@ -976,7 +976,7 @@ final class MemoryShots {
     }
 
     private static net.minecraft.core.BlockPos newArena;
-    private static final String[] ARENA_BOSSES = {"Copper Monstrosity", "Marble Guardian", "Agony Soul", "Deepest Spawn", "Mech Monstrosity", "Last of Deepslate", "Draugr Overlord", "Dead Horn", "Tide Sourcer", "Time Eraser", "Devourer of Gods"};
+    private static final String[] ARENA_BOSSES = {"Last of Deepslate", "Soul of Cinder", "Abyss Watcher", "Lothric", "Melkor", "Time Eraser", "Nightlord", "Minotaur of Asterion", "Devourer of Gods"};
     private static final String[] NEW_BOSSES = System.getProperty("groidcine.duelnew", "Ice Sentinel,Fire Gargoyle,Herobrine,Notch,Null,Entity 303,Naeus,BlackBone").split(",");
 
     /**
@@ -1159,6 +1159,18 @@ final class MemoryShots {
                 return true;
             });
             AutoShot.wait(110);                                                            // a legend steps out of its statue after ~3 s
+            int[] waited = {0};
+            AutoShot.step((mc, p) -> {                                                     // a ritual or an arena's own script can take longer: up to 40 s more
+                if (hallBoss(p) != null || ++waited[0] > 20 * 40) return true;
+                if (waited[0] % 100 == 1) server(p, () -> {                               // step toward the arena's centre, as a player would, so its markers wake
+                    var c = com.groid.cinematics.memory.Hall.devArena(p);
+                    if (c != null && p.distanceToSqr(c.getX(), p.getY(), c.getZ()) > 36) {
+                        double dx = c.getX() - p.getX(), dz = c.getZ() - p.getZ(), l = Math.sqrt(dx * dx + dz * dz);
+                        p.teleportTo(p.getX() + dx / l * 3, p.getY(), p.getZ() + dz / l * 3);
+                    }
+                });
+                return false;
+            });
             AutoShot.step((mc, p) -> {
                 server(p, () -> {
                     var b = hallBoss(p);

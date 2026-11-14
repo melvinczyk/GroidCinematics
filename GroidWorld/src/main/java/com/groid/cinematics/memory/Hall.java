@@ -66,7 +66,14 @@ public final class Hall {
 
     /** {@code legend}: a Legendary Boss's id (added/legend): the fight is its Monument and trial (LegendArena), the legend stepping out of its statue. */
     /** {@code souls}: what a fight costs; {@code world}: a world memory (the Devourer: open sky); {@code daylight}: fought by day (golden hour), unless its arena is a night one. */
-    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend) {
+    /**
+     * A boss's own mod arena built whole (OwnArenas): {@code kind} "structure" (a jigsaw structure {@code id}; its centre the {@code marker} it carries or
+     * {@code local} in its first piece), "tree" (the Tree of Light's crown) or "minotaur" (Asterion's catacomb arena, delve/MinotaurBout). The player starts
+     * {@code px, pz} from the centre, the boss {@code bx, bz}; {@code ownBoss}: the arena's own script brings the boss (the Cinder markers), so none is summoned.
+     */
+    record Own(String kind, @Nullable ResourceLocation id, @Nullable String marker, @Nullable BlockPos local, int px, int pz, int bx, int bz, boolean ownBoss) {}
+
+    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own) {
         boolean sealed() {
             return boss == null || !ForgeRegistries.ENTITY_TYPES.containsKey(boss);
         }
@@ -89,6 +96,8 @@ public final class Hall {
         boolean awaiting;                   // its summon brings it later (the Devourer's ritual): looked for each tick, up to 20 s
         BlockPos arena;
         @Nullable Ground ground;
+        @Nullable net.minecraft.world.level.levelgen.structure.BoundingBox ownBox;   // an own mod arena built whole: cleared after
+        boolean minotaur;
         @Nullable com.groid.cinematics.added.legend.arena.LegendArena.Fight legend;   // a legend's Monument: its boss steps out a moment after the start
         UUID boss;
 
@@ -121,11 +130,21 @@ public final class Hall {
                 int souls = s.has("souls") ? s.get("souls").getAsInt() : 100;
                 shrines.add(new Shrine(souls, s.has("world") && s.get("world").getAsBoolean(), !(s.has("night") && s.get("night").getAsBoolean()), boss.isEmpty() ? null : new ResourceLocation(boss), s.get("name").getAsString(), rel(s.getAsJsonArray("pos")),
                         s.has("summon") ? s.get("summon").getAsString() : "", s.has("arena") && s.getAsJsonObject("arena").has("pieces") ? ground(s.getAsJsonObject("arena")) : null,
-                        s.has("arena") && s.getAsJsonObject("arena").has("legend") ? s.getAsJsonObject("arena").get("legend").getAsString() : null));
+                        s.has("arena") && s.getAsJsonObject("arena").has("legend") ? s.getAsJsonObject("arena").get("legend").getAsString() : null,
+                        s.has("arena") && s.getAsJsonObject("arena").has("kind") ? own(s.getAsJsonObject("arena")) : null));
             }
         } catch (Exception ex) {
             GroidCinematics.LOG.error("[hall] cannot read memory/hall.json", ex);
         }
+    }
+
+    private static Own own(JsonObject a) {
+        var pl = a.has("player") ? a.getAsJsonArray("player") : null;
+        var bo = a.has("boss") ? a.getAsJsonArray("boss") : null;
+        var lo = a.has("local") ? a.getAsJsonArray("local") : null;
+        return new Own(a.get("kind").getAsString(), a.has("id") ? new ResourceLocation(a.get("id").getAsString()) : null, a.has("marker") ? a.get("marker").getAsString() : null,
+                lo == null ? null : new BlockPos(lo.get(0).getAsInt(), lo.get(1).getAsInt(), lo.get(2).getAsInt()), pl == null ? 0 : pl.get(0).getAsInt(), pl == null ? 12 : pl.get(1).getAsInt(),
+                bo == null ? 0 : bo.get(0).getAsInt(), bo == null ? 0 : bo.get(1).getAsInt(), a.has("own_boss") && a.get("own_boss").getAsBoolean());
     }
 
     private static Ground ground(JsonObject a) {
@@ -161,7 +180,7 @@ public final class Hall {
     // ---- placing the hall ----
 
     /** The hall's version: a new one is placed over a cleared box (the old shrines would linger, as a structure never places air). */
-    private static final int VERSION = 5;
+    private static final int VERSION = 6;
 
     /** Places the hall once per world (and again when it changes), with a floating head over every shrine. */
     static void ensure(ServerLevel mem) {
@@ -457,7 +476,51 @@ public final class Hall {
                 return;
             }
         }
-        if (s.ground != null) {                                                   // the boss's own arena
+        if (s.own != null) {                                                      // its own mod's arena, built whole
+            Own a = s.own;
+            if (a.kind().equals("minotaur")) {
+                if (!com.groid.cinematics.memory.delve.MinotaurBout.begin(mem, p)) {
+                    clear(mem, v, false);
+                    addSouls(p, paid);
+                    p.displayClientMessage(Component.literal("The Minotaur's arena is taken. Try again in a moment. Your souls are kept."), true);
+                    return;
+                }
+                v.minotaur = true;
+                boss = com.groid.cinematics.memory.delve.MinotaurBout.wake(mem, p);
+                if (boss != null) {
+                    boss.addTag(MemoryRealm.TAG);
+                    if (boss instanceof Mob m) m.setPersistenceRequired();
+                }
+            } else {
+                OwnArenas.Placed pl = a.kind().equals("tree") ? OwnArenas.tree(mem, o) : OwnArenas.structure(mem, a.id(), o, a.marker(), a.local());
+                if (pl == null) {
+                    GroidCinematics.LOG.warn("[hall] {}'s arena {} could not be placed", s.name, a.id());
+                    clear(mem, v, false);
+                    addSouls(p, paid);
+                    toFlame(p, mem);
+                    p.displayClientMessage(Component.literal("This memory would not come. Your souls are kept."), true);
+                    return;
+                }
+                v.ownBox = pl.box();
+                v.arena = pl.center();
+                int h = pl.box().maxY() - pl.box().minY();
+                BlockPos start = floor(mem, new BlockPos(pl.center().getX() + a.px(), pl.box().minY(), pl.center().getZ() + a.pz()), h);
+                p.teleportTo(mem, start.getX() + 0.5, start.getY(), start.getZ() + 0.5, a.pz() > 0 ? 180f : 0f, 0f);
+                boss = a.ownBoss() ? null : summon(mem, s, floor(mem, new BlockPos(pl.center().getX() + a.bx(), pl.box().minY(), pl.center().getZ() + a.bz()), h));
+            }
+            if (boss == null && (a.ownBoss() || !s.summon.isEmpty())) {           // the arena's own script (or a slow summon) brings it: awaited
+                v.fighting = s;
+                v.paid = paid;
+                v.boss = null;
+                v.awaiting = true;
+                v.start = p.server.overworld().getGameTime();
+                v.gone = 0;
+                Records.of(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss).tries++;
+                Records.changed(p.server);
+                announce(p, mem, s, asc);
+                return;
+            }
+        } else if (s.ground != null) {                                            // the boss's own arena
             BlockPos c = o.offset(-s.ground.size().getX() / 2, 0, -s.ground.size().getZ() / 2);
             v.arena = c;
             placeGround(mem, c, s.ground);
@@ -612,6 +675,18 @@ public final class Hall {
     }
 
     private static void clear(ServerLevel mem, Visit v, boolean world) {
+        if (v.minotaur) {
+            v.minotaur = false;
+            com.groid.cinematics.memory.delve.MinotaurBout.end(mem, v.player);
+        }
+        if (v.ownBox != null) {                                                    // an own mod arena: everything in its box gone
+            var b = v.ownBox;
+            v.ownBox = null;
+            AABB box = AABB.of(b).inflate(4);
+            for (Entity e : mem.getEntities((Entity) null, box.inflate(16), e -> !(e instanceof ServerPlayer))) e.discard();
+            clearBox(mem, BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ));
+            v.arena = null;
+        }
         if (v.legend != null) {                                                   // the legend's Monument: its Domain's blocks back, then the whole footprint
             var f = v.legend;
             v.legend = null;
@@ -681,13 +756,13 @@ public final class Hall {
             ServerPlayer p = server.getPlayerList().getPlayer(v.player);
             if (p == null || mem == null) continue;
             if (v.fighting != null && v.boss == null && v.awaiting) {           // a summon still on its way
-                LivingEntity b = v.arena == null ? null : found(mem, v.fighting, new AABB(v.arena).inflate(160));
+                LivingEntity b = v.ownBox != null ? found(mem, v.fighting, AABB.of(v.ownBox).inflate(24)) : v.arena == null ? null : found(mem, v.fighting, new AABB(v.arena).inflate(160));
                 if (b != null) {
                     v.awaiting = false;
                     v.boss = b.getUUID();
                     if (b instanceof Mob m) m.setTarget(p);
                     start(p, b, v.ascended);
-                } else if (now - v.start > 20 * 20) {
+                } else if (now - v.start > 20 * (v.ownBox != null ? 45 : 20)) {      // an arena's own script waits for the player to step in
                     addSouls(p, v.paid);
                     lost(p, v, "The memory would not come. Your souls are kept.");
                 }

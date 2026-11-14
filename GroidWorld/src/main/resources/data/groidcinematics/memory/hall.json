@@ -15,31 +15,7 @@
     10,
     68
    ],
-   "summon": "groid mb summon copper_monstrosity",
-   "arena": {
-    "pieces": [
-     [
-      "groidcinematics:memory/arenas/copper_foundry",
-      0,
-      0,
-      0
-     ]
-    ],
-    "size": [
-     53,
-     26,
-     53
-    ],
-    "player": [
-     26,
-     44
-    ],
-    "boss": [
-     26,
-     12
-    ],
-    "boss_inside": false
-   }
+   "summon": "groid mb summon copper_monstrosity"
   },
   {
    "boss": "groidcinematics:cf_injured_ancient_guard",
@@ -50,31 +26,7 @@
     10,
     69
    ],
-   "summon": "groid cf summon marble_guardian",
-   "arena": {
-    "pieces": [
-     [
-      "groidcinematics:memory/arenas/marble_temple",
-      0,
-      0,
-      0
-     ]
-    ],
-    "size": [
-     53,
-     26,
-     53
-    ],
-    "player": [
-     26,
-     44
-    ],
-    "boss": [
-     26,
-     12
-    ],
-    "boss_inside": false
-   }
+   "summon": "groid cf summon marble_guardian"
   },
   {
    "boss": "groidcinematics:cf_agonysoul",
@@ -85,31 +37,7 @@
     10,
     74
    ],
-   "summon": "groid cf summon agony_soul",
-   "arena": {
-    "pieces": [
-     [
-      "groidcinematics:memory/arenas/soul_valley",
-      0,
-      0,
-      0
-     ]
-    ],
-    "size": [
-     53,
-     26,
-     53
-    ],
-    "player": [
-     26,
-     44
-    ],
-    "boss": [
-     26,
-     12
-    ],
-    "boss_inside": false
-   }
+   "summon": "groid cf summon agony_soul"
   },
   {
    "boss": "groidcinematics:cf_deepdarkestspawn",
@@ -120,31 +48,7 @@
     10,
     66
    ],
-   "summon": "groid cf summon deep_darkest_spawn",
-   "arena": {
-    "pieces": [
-     [
-      "groidcinematics:memory/arenas/deep_dark",
-      0,
-      0,
-      0
-     ]
-    ],
-    "size": [
-     53,
-     26,
-     53
-    ],
-    "player": [
-     26,
-     44
-    ],
-    "boss": [
-     26,
-     12
-    ],
-    "boss_inside": false
-   }
+   "summon": "groid cf summon deep_darkest_spawn"
   },
   {
    "boss": "groidcinematics:slopstrocity",
@@ -209,31 +113,7 @@
     11,
     71
    ],
-   "summon": "groid mechmonstrosity summon",
-   "arena": {
-    "pieces": [
-     [
-      "groidcinematics:memory/arenas/iron_works",
-      0,
-      0,
-      0
-     ]
-    ],
-    "size": [
-     53,
-     26,
-     53
-    ],
-    "player": [
-     26,
-     44
-    ],
-    "boss": [
-     26,
-     12
-    ],
-    "boss_inside": false
-   }
+   "summon": "groid mechmonstrosity summon"
   },
   {
    "boss": "groidcinematics:last_of_deepslate",
@@ -248,24 +128,24 @@
    "arena": {
     "pieces": [
      [
-      "groidcinematics:memory/arenas/deepslate_ruin",
+      "groidcinematics:archaion/ancient_keep/arena",
       0,
       0,
       0
      ]
     ],
     "size": [
-     53,
-     26,
-     53
+     61,
+     32,
+     61
     ],
     "player": [
-     26,
-     44
+     30,
+     50
     ],
     "boss": [
-     26,
-     12
+     30,
+     14
     ],
     "boss_inside": false
    }
@@ -279,31 +159,7 @@
     11,
     66
    ],
-   "summon": "",
-   "arena": {
-    "pieces": [
-     [
-      "groidcinematics:memory/arenas/frozen_barrow",
-      0,
-      0,
-      0
-     ]
-    ],
-    "size": [
-     53,
-     26,
-     53
-    ],
-    "player": [
-     26,
-     44
-    ],
-    "boss": [
-     26,
-     12
-    ],
-    "boss_inside": false
-   }
+   "summon": ""
   },
   {
    "boss": "groidcinematics:ei_ice_sentinel",
@@ -384,7 +240,10 @@
     12,
     79
    ],
-   "summon": ""
+   "summon": "",
+   "arena": {
+    "kind": "minotaur"
+   }
   },
   {
    "boss": "groidcinematics:dodo_dead_horn",
@@ -395,31 +254,7 @@
     12,
     77
    ],
-   "summon": "",
-   "arena": {
-    "pieces": [
-     [
-      "groidcinematics:memory/arenas/bone_hollow",
-      0,
-      0,
-      0
-     ]
-    ],
-    "size": [
-     53,
-     26,
-     53
-    ],
-    "player": [
-     26,
-     44
-    ],
-    "boss": [
-     26,
-     12
-    ],
-    "boss_inside": false
-   }
+   "summon": ""
   },
   {
    "boss": "groidcinematics:lothric",
@@ -430,7 +265,17 @@
     12,
     64
    ],
-   "summon": "groid soulslike lothric spawn"
+   "summon": "groid soulslike lothric spawn",
+   "arena": {
+    "kind": "structure",
+    "id": "groidcinematics:cinder/lothric_castle",
+    "marker": "lothric_castle",
+    "player": [
+     0,
+     14
+    ],
+    "own_boss": true
+   }
   },
   {
    "boss": "groidcinematics:abyss_watcher",
@@ -441,7 +286,17 @@
     12,
     62
    ],
-   "summon": "groid soulslike abyss_watcher spawn"
+   "summon": "groid soulslike abyss_watcher spawn",
+   "arena": {
+    "kind": "structure",
+    "id": "groidcinematics:cinder/catacombs_of_carthus",
+    "marker": "aw_arena_center",
+    "player": [
+     0,
+     14
+    ],
+    "own_boss": true
+   }
   },
   {
    "boss": "groidcinematics:melkor",
@@ -452,108 +307,105 @@
     12,
     62
    ],
-   "summon": "groid soulslike melkor spawn"
-  },
-  {
-   "boss": "groidcinematics:bu_celestial_jellyfish",
-   "name": "Celestial Jellyfish",
-   "souls": 600,
-   "pos": [
-    54,
-    12,
-    70
-   ]
+   "summon": "groid soulslike melkor spawn",
+   "arena": {
+    "kind": "structure",
+    "id": "groidcinematics:soulslike/melkors_keep",
+    "local": [
+     46,
+     0,
+     44
+    ],
+    "player": [
+     0,
+     14
+    ],
+    "boss": [
+     0,
+     -6
+    ]
+   }
   },
   {
    "boss": "groidcinematics:abyssal_corrupter",
    "name": "Tide Sourcer",
    "souls": 650,
    "pos": [
-    74,
+    54,
     12,
     70
    ],
-   "summon": "",
-   "arena": {
-    "pieces": [
-     [
-      "groidcinematics:memory/arenas/drowned_court",
-      0,
-      0,
-      0
-     ]
-    ],
-    "size": [
-     53,
-     26,
-     53
-    ],
-    "player": [
-     26,
-     44
-    ],
-    "boss": [
-     26,
-     12
-    ],
-    "boss_inside": false
-   }
+   "summon": ""
   },
   {
    "boss": "groidcinematics:soul_of_cinder",
    "name": "Soul of Cinder",
    "souls": 700,
    "pos": [
-    57,
+    74,
     12,
-    63
+    70
    ],
-   "summon": "groid soulslike soul_of_cinder spawn"
+   "summon": "groid soulslike soul_of_cinder spawn",
+   "arena": {
+    "kind": "structure",
+    "id": "groidcinematics:cinder/kiln_of_the_first_flame",
+    "marker": "soc_arena_center",
+    "player": [
+     0,
+     16
+    ],
+    "own_boss": true
+   }
   },
   {
    "boss": "groidcinematics:nightlord",
    "name": "Nightlord",
    "souls": 700,
    "pos": [
-    64,
+    57,
     12,
-    60
+    63
    ],
-   "summon": "groid soulslike nightlord spawn"
+   "summon": "groid soulslike nightlord spawn",
+   "arena": {
+    "kind": "tree",
+    "player": [
+     0,
+     14
+    ],
+    "boss": [
+     0,
+     0
+    ]
+   }
   },
   {
    "boss": "groidcinematics:time_eraser",
    "name": "Time Eraser",
    "souls": 750,
    "pos": [
-    63,
+    64,
     12,
-    82
+    60
    ],
    "summon": "groid soulslike time_eraser spawn",
    "arena": {
-    "pieces": [
-     [
-      "groidcinematics:memory/arenas/shattered_hour",
-      0,
-      0,
-      0
-     ]
-    ],
-    "size": [
-     53,
-     26,
-     53
-    ],
-    "player": [
-     26,
+    "kind": "structure",
+    "id": "groidcinematics:soulslike/melkors_keep",
+    "local": [
+     46,
+     0,
      44
     ],
-    "boss": [
-     26,
-     12
+    "player": [
+     0,
+     14
     ],
-    "boss_inside": false
+    "boss": [
+     0,
+     -6
+    ]
    }
   },
   {
@@ -561,9 +413,9 @@
    "name": "Herobrine",
    "souls": 800,
    "pos": [
-    66,
+    63,
     12,
-    84
+    82
    ],
    "summon": "",
    "arena": {
@@ -575,9 +427,9 @@
    "name": "Null",
    "souls": 800,
    "pos": [
-    61,
+    66,
     12,
-    85
+    84
    ],
    "summon": "",
    "arena": {
@@ -589,9 +441,9 @@
    "name": "Entity 303",
    "souls": 800,
    "pos": [
-    64,
+    61,
     12,
-    87
+    85
    ],
    "summon": "",
    "arena": {
@@ -603,9 +455,9 @@
    "name": "Notch",
    "souls": 850,
    "pos": [
-    54,
-    16,
-    72
+    64,
+    12,
+    87
    ],
    "summon": "",
    "arena": {
@@ -617,7 +469,7 @@
    "name": "Naeus",
    "souls": 850,
    "pos": [
-    74,
+    54,
     16,
     72
    ],
@@ -633,7 +485,7 @@
    "pos": [
     74,
     16,
-    77
+    72
    ],
    "summon": "",
    "arena": {
@@ -645,45 +497,21 @@
    "name": "Devourer of Gods",
    "souls": 1200,
    "pos": [
-    54,
+    74,
     16,
     77
    ],
    "world": true,
-   "summon": "groid devourer summon",
-   "arena": {
-    "pieces": [
-     [
-      "groidcinematics:memory/arenas/void_rim",
-      0,
-      0,
-      0
-     ]
-    ],
-    "size": [
-     81,
-     26,
-     81
-    ],
-    "player": [
-     40,
-     70
-    ],
-    "boss": [
-     40,
-     10
-    ],
-    "boss_inside": false
-   }
+   "summon": "groid devourer summon"
   },
   {
    "boss": "",
    "name": "Thunder King",
    "souls": 0,
    "pos": [
-    55,
-    17,
-    67
+    54,
+    16,
+    77
    ]
   }
  ]

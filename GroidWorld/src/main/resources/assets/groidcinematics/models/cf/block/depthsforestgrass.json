@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "groidcinematics:cf/block/grassforest",
+    "particle": "groidcinematics:cf/block/grassforest"
+  },
+  "render_type": "cutout"
+}

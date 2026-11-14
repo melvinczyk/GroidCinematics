@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "groidcinematics:mb/block/copper_structure_detect"
+    }
+  }
+}

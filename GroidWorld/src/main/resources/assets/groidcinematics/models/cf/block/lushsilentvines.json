@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "groidcinematics:cf/block/lush_silent_vines",
+    "particle": "groidcinematics:cf/block/lush_silent_vines"
+  },
+  "render_type": "cutout"
+}
