@@ -1417,7 +1417,7 @@
 1	.part
 4	.passive
 1	.pdb
-209	.png
+211	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1702,6 +1702,7 @@
 1	5c1e7a2b-3f4d-4b8e-9a61-0b1ac0c4e5d7
 1	5d0a2e41-7c1b-4f6a-9a33-1b8c2d4e6f01
 1	5d0a2e41-7c1b-4f6a-9a33-1b8c2d4e6f02
+1	5d6c1b6e-2f6b-4a3e-9c0b-7b8e2f1c9a41
 1	5stars
 1	5sweep
 1	5x3
@@ -5389,6 +5390,7 @@
 1	Pathfinder-Cache-Updater
 1	Pathfinder-Worker
 75	Patience
+2	Patina
 1	Paused during the entrance, the phase 2 transition, the death and the departure.
 1	Pebblez
 1	Pebblez took The Warden   -16
@@ -7970,7 +7972,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-59	_
+60	_
 1	_%s
 1	_1
 3	_1.png
@@ -16287,7 +16289,7 @@
 1	identify this item
 3	idiot
 1	idk
-195	idle
+196	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
@@ -20146,6 +20148,8 @@
 1	patch me up
 4	path
 2	pathetic
+2	patina
+2	patina_warden
 2	patrols
 3	pattern
 1	patterns
@@ -20699,7 +20703,7 @@
 1	rainbow_ant_breeding_foods
 1	rainbow_portal_frames
 1	raining
-15	raise
+19	raise
 1	raise his health mid-fight.
 5	raise_dead
 3	raise_shield
@@ -22050,7 +22054,7 @@
 3	sl_attack_triple
 3	sl_block_spin2
 2	slab_flip
-30	slam
+32	slam
 1	slam_charge
 13	slam_down
 2	slam_down/leaf_13_effects_0
@@ -22753,7 +22757,7 @@
 2	stacks
 1	staff
 1	stage
-48	stagger
+51	stagger
 2	stagger_air
 2	stagger_heavy
 1	staggered_volley
@@ -23185,7 +23189,7 @@
 3	swim_idle
 2	swiming
 1	swimming
-5	swing
+7	swing
 1	swing frame 
 1	swing,roar,fling,ferral,bellow,beat,punch,charge
 3	swing1
@@ -25311,7 +25315,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-81	walk
+82	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -25448,7 +25452,7 @@
 2	wearing
 1	weasel
 1	weasp
-4	weather
+8	weather
 7	weather clear
 1	weather rain
 6	weaver

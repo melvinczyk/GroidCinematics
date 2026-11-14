@@ -73,6 +73,8 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
 
         @Override
         public ResourceLocation getTextureResource(T a) {
+            if (a instanceof com.groid.cinematics.memory.delve.kin.PatinaWarden w && w.stage() > 0)        // its plates' weathering stage
+                return new ResourceLocation(tex.getNamespace(), tex.getPath().replace(".png", "_" + w.stage() + ".png"));
             return tex;
         }
 
@@ -102,6 +104,7 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         e.registerEntityRenderer(KinFoes.BLISTERED_BRUTE.get(), c -> new KinRenderer<>(c, "blistered_brute", 1.6f, 1.1f, true));
         e.registerEntityRenderer(KinFoes.SARCOPHAGUS_BEARER.get(), c -> new KinRenderer<>(c, "sarcophagus_bearer", 1.1f, 0.6f, false));
         e.registerEntityRenderer(KinFoes.SARCOPHAGUS_CRAB.get(), c -> new KinRenderer<>(c, "sarcophagus_crab", 1.0f, 1.6f, true));
+        e.registerEntityRenderer(KinFoes.PATINA_WARDEN.get(), c -> new KinRenderer<>(c, "patina_warden", 1.1f, 1.4f, true));
         e.registerEntityRenderer(KinFoes.FALLOUT_FLY.get(), c -> new KinRenderer<>(c, "fallout_fly", 1.6f, 0.3f, true));
         e.registerEntityRenderer(KinFoes.SULFUR_SHELLBACK.get(), c -> new KinRenderer<>(c, "sulfur_shellback", 1.0f, 0.7f, true));
         e.registerEntityRenderer(KinFoes.FALLOUT_INCARNATION.get(), c -> new KinRenderer<>(c, "fallout_incarnation", 0.9f, 1.2f, true));

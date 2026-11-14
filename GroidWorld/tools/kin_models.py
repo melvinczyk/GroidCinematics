@@ -676,6 +676,66 @@ def blistered_brute():
     return v
 
 
+# ================================================================ The Copper Works ================================================================
+# The Works' own copper: every copper surface on the four ramps of the vanilla copper blocks (copper, exposed, weathered, oxidized: the block
+# artist's own colours, cu0..cu3), iron and tuff for frames, forge light as the lit point.
+
+def golem_host():
+    """The vanilla iron golem (IronGolemModel, as Blockbench converts it; its 128x128 texture) as a host: head with its nose, the broad chest
+    and waist, the long arms, the legs."""
+    import os
+    import json as _j
+    import zipfile, glob, io
+    from PIL import Image
+    import variant_kit as VK
+    C = J.CACHE
+    geo, png = os.path.join(C, 'golem_host.geo.json'), os.path.join(C, 'golem_host.png')
+    bones = [
+        {'name': 'golem', 'pivot': [0, 0, 0]},
+        {'name': 'body', 'parent': 'golem', 'pivot': [0, 31, 0], 'cubes': [{'origin': [-9, 21, -6], 'size': [18, 12, 11], 'uv': [0, 40]},
+                                                                          {'origin': [-4.5, 16, -3], 'size': [9, 5, 6], 'uv': [0, 70], 'inflate': 0.5}]},
+        {'name': 'head', 'parent': 'body', 'pivot': [0, 31, -2], 'cubes': [{'origin': [-4, 33, -7.5], 'size': [8, 10, 8], 'uv': [0, 0]},
+                                                                          {'origin': [-1, 32, -9.5], 'size': [2, 4, 2], 'uv': [24, 0]}]},
+        {'name': 'right_arm', 'parent': 'body', 'pivot': [11, 31, 0], 'cubes': [{'origin': [9, 3.5, -3], 'size': [4, 30, 6], 'uv': [60, 21]}]},
+        {'name': 'left_arm', 'parent': 'body', 'pivot': [-11, 31, 0], 'cubes': [{'origin': [-13, 3.5, -3], 'size': [4, 30, 6], 'uv': [60, 58]}]},
+        {'name': 'right_leg', 'parent': 'golem', 'pivot': [4, 16, 0], 'cubes': [{'origin': [1.5, 0, -3], 'size': [6, 16, 5], 'uv': [37, 0]}]},
+        {'name': 'left_leg', 'parent': 'golem', 'pivot': [-5, 16, 0], 'cubes': [{'origin': [-7.5, 0, -3], 'size': [6, 16, 5], 'uv': [60, 0], 'mirror': True}]}]
+    _j.dump({'format_version': '1.12.0', 'minecraft:geometry': [{'description': {'identifier': 'geometry.golem', 'texture_width': 128,
+             'texture_height': 128}, 'bones': bones}]}, open(geo, 'w'), indent=1)
+    cj = glob.glob(os.path.expanduser('~/.gradle/caches/forge_gradle/minecraft_repo/versions/1.20.1/client-extra.jar'))[0]
+    with zipfile.ZipFile(cj) as z:
+        Image.open(io.BytesIO(z.read('assets/minecraft/textures/entity/iron_golem/iron_golem.png'))).convert('RGBA').save(png)
+    VK.HOSTS['golem_host'] = ('repo', geo, png)
+
+
+def patina_warden(stage=0):
+    """Patina Warden (the vanilla iron golem; miniboss): the Works' guardian, a golem cast in copper that weathers as it fights. Its body is the
+    iron golem's own painting laid on the copper block's own colours, stage by stage (copper, exposed, weathered, oxidized: four textures,
+    patina_warden.png and _1.._3), its vines kept (they grew while it stood idle). On its back a lightning rod of the vanilla rod's copper (the
+    rod that resets it), in its chest a blast-furnace grate glowing (its lit point), a riveted copper collar and greaves."""
+    import variant_kit as VK
+    VK.copper_ramps()
+    golem_host()
+    v = Variant('golem_host', rows=96)
+    v.p.stage = stage
+    vine = lambda c: c[1] > c[0] + 12 and c[1] > c[2] + 12 or (c[0] > 180 and c[1] > 160 and c[2] < 80)   # vines and their flowers
+    v.recolor([('head', lambda c: c[0] > 120 and c[1] < 60, None),                     # its eyes, as painted
+               (None, vine, None), (None, lambda c: True, 'cu%d' % stage)], keep=0.1, span=(0, 7))
+    b = 'body'
+    v.cube(b, [-3.5, 25, -6.6], [7, 6, 0.6], 'iron/dark@body')                      # the furnace grate in its chest, the fire behind it
+    v.cube(b, [-3, 25.5, -6.8], [6, 5, 0.3], 'molten/lens')
+    v.cube(b, [-0.25, 25.5, -7.1], [0.5, 5, 0.3], 'iron/dark@body')                # its bars, centred
+    v.pair(b, b, [1.25, 25.5, -7.1], [0.5, 5, 0.3], 'iron/dark@body')
+    v.cube(b, [-9.5, 32, -6.5], [19, 1.5, 12], 'cu/soft@body')                      # a riveted copper collar over its shoulders
+    v.pair(b, b, [8, 32.5, -6.9], [1, 1, 0.5], 'steel/soft@body')
+    r = v.bone('rod', 'body', [0, 33, 5])                                            # the lightning rod on its back, the vanilla rod's shape
+    v.cube(r, [-1, 27, 5], [2, 16, 2], 'cu/soft@body')
+    v.cube(r, [-2, 43, 4], [4, 4, 4], 'cu/soft@body')
+    v.cube(r, [-2.5, 26, 4.5], [5, 2, 3], 'iron/soft@body')                        # its clamp
+    v.pair('right_leg', 'left_leg', [1.25, 0, -3.25], [6.5, 4, 5.5], 'cu/soft@body')   # copper greaves
+    return v
+
+
 # ================================================================ The Cursed Tomb (sandstone and linen) ================================================================
 # Set palette: linen and sandstone dominant, lapis faience secondary, gold on trims; soulfire (the curse) as the one lit point. Family anchor:
 # linen wrappings with gold trims.
@@ -726,6 +786,7 @@ MODELS = {
     'fallout_fly': fallout_fly,
     'sulfur_shellback': sulfur_shellback,
     'nuclear_slime': nuclear_slime,
+    'patina_warden': patina_warden,
     'hazmat_trooper': hazmat_trooper,
     'blistered_brute': blistered_brute,
     'sarcophagus_bearer': sarcophagus_bearer,
@@ -736,5 +797,5 @@ HOST = {'shriekwing': 'shriekbat', 'resonant_custodian': 'ancient_custodian', 'e
         'maze_scorpion': 'scorpion', 'arachne': 'tarantula',
         'arc_spider': 'dw_spider', 'coffer_mimic': 'dw_spider', 'dwarven_bellows': 'dw_sphere', 'crucible_guardian': 'dw_guardian',
         'pressure_junction': 'dw_pipe', 'fallout_fly': 'ee_fly', 'sulfur_shellback': 'mc_dripper',
-        'nuclear_slime': 'nuclear_slime_host', 'hazmat_trooper': 'hazmat_trooper_host', 'blistered_brute': 'mo_devolved',
+        'nuclear_slime': 'nuclear_slime_host', 'patina_warden': 'golem_host', 'hazmat_trooper': 'hazmat_trooper_host', 'blistered_brute': 'mo_devolved',
         'sarcophagus_bearer': 'ee_petriman'}

@@ -235,7 +235,13 @@ invented gear where the pack already has the thing (a boxy hazmat trooper beside
    Common fixes found: bone or ivory too bright on big areas (`ivory_hs`), a saturated accent flooding a torso (move it to the bone it belongs
    to), tentacles or straps in a loud accent reading as stray blocks (paint them in the body's material). Pass 3 is in game (`-Pautoshot=delvefoes`,
    daylight): broad flat faces on a ramp's top steps read bleached there though fine in Blockbench (the Crab's shell): take `span=(1, 5)`.
-8. **Blockbench draws translucent boxes opaque**; check a see-through mob's core with its outer bone hidden, and give it a translucent render
+8. **A mob whose paint changes in the fight gets one texture per state, built from the same builder** (the Patina Warden: `patina_warden(stage)`
+   for stages 0..3; identical calls keep every UV identical, so only colour differs). Write `<id>_<n>.png` (and its glowmask) beside the
+   main texture and pick it in `KinRenderer.Model.getTextureResource`. Material ramps can come from a block's own colours
+   (`variant_kit.block_ramp`: the copper blocks' four stages).
+9. **Vanilla models are hosts too.** Write their geometry by hand from the vanilla model's boxes (the iron golem: `kin_models.golem_host`,
+   the slime: `nuclear_slime_host`); textures come from the client jar in the Gradle cache.
+10. **Blockbench draws translucent boxes opaque**; check a see-through mob's core with its outer bone hidden, and give it a translucent render
    type in game (`KinRenderer.getRenderType`).
 
 ## Using Blockbench safely

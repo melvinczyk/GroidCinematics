@@ -31,7 +31,7 @@ NAMES = {
     'arachne': 'Arachne, the Thread-Weaver',
     'arc_spider': 'Arc Spider', 'coffer_mimic': 'Coffer Mimic', 'dwarven_bellows': 'Dwarven Bellows', 'crucible_guardian': 'Crucible Guardian',
     'pressure_junction': 'Pressure Junction',
-    'fallout_fly': 'Fallout Fly', 'sarcophagus_bearer': 'Sarcophagus Bearer',
+    'fallout_fly': 'Fallout Fly', 'patina_warden': 'Patina Warden', 'sarcophagus_bearer': 'Sarcophagus Bearer',
     'sarcophagus_crab': 'Sarcophagus Crab', 'nuclear_slime': 'Nuclear Slime', 'hazmat_trooper': 'Hazmat Trooper', 'blistered_brute': 'Blistered Brute', 'sulfur_shellback': 'Sulfur Shellback',
     'fallout_incarnation': 'Fallout Incarnation',
 }

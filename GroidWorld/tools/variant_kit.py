@@ -108,6 +108,8 @@ BLOCKS = {
     'terracotta': ('mc', 'assets/minecraft/textures/block/terracotta.png'),
     'linen': ('mc', 'assets/minecraft/textures/block/white_wool.png'),
     'dark_oak': ('mc', 'assets/minecraft/textures/block/dark_oak_planks.png'),
+    'lightning_rod': ('mc', 'assets/minecraft/textures/block/lightning_rod.png'),
+    'blast_furnace': ('mc', 'assets/minecraft/textures/block/blast_furnace_front_on.png'),
     'radrock': ('alexscaves*.jar', 'assets/alexscaves/textures/block/radrock.png'),
     'acidic_radrock': ('alexscaves*.jar', 'assets/alexscaves/textures/block/acidic_radrock.png'),
     'uranium_ore': ('alexscaves*.jar', 'assets/alexscaves/textures/block/radrock_uranium_ore.png'),
@@ -252,6 +254,25 @@ RAMPS.update({
     'amber': ramp((90, 44, 10), (228, 150, 62), (255, 238, 184)),
 })
 RAMPS.update(PALETTES)                                     # so a part's spec can name one ('bronze_hs/soft@head')
+
+
+def block_ramp(name, n=8):
+    """A ramp of a block texture's own colours: its distinct colours ranked by light, n picked evenly (the block artist's own hue shift)."""
+    t = block_png(name)
+    lum = lambda c: 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+    cs = sorted({px[:3] for px in t.getdata() if px[3]}, key=lum)
+    return [cs[int(i * (len(cs) - 1) / (n - 1))] for i in range(n)]
+
+
+for _k, _b in enumerate(('copper_block', 'exposed_copper', 'weathered_copper', 'oxidized_copper')):
+    BLOCKS.setdefault(_b, ('mc', 'assets/minecraft/textures/block/%s.png' % _b))
+    PALETTES['cu%d' % _k] = RAMPS['cu%d' % _k] = None          # filled on first use (needs the client jar)
+
+
+def copper_ramps():
+    for k, b in enumerate(('copper_block', 'exposed_copper', 'weathered_copper', 'oxidized_copper')):
+        if RAMPS.get('cu%d' % k) is None:
+            RAMPS['cu%d' % k] = PALETTES['cu%d' % k] = block_ramp(b)
 GLOWS = ('glow', 'ember', 'tesla', 'soulfire', 'acid', 'rune', 'molten', 'amber')
 P.GLOWING = tuple(set(P.GLOWING) | set(GLOWS))
 
@@ -458,6 +479,8 @@ class Painter(P.Painter):
         mat, _, style = spec.partition('/')
         if getattr(self, 'hs', False) and mat + '_hs' in RAMPS:    # a repainted mob: its parts on the hue-shifted twin
             mat = mat + '_hs'
+        if mat == 'cu':                                            # copper at the mob's weathering stage (the Patina Warden: cu0..cu3)
+            mat = 'cu%d' % getattr(self, 'stage', 0)
         faces = [(u + d, v, w, d, 'top'), (u + d + w, v, w, d, 'bottom'), (u, v + d, d, h, 'east'),
                  (u + d, v + d, w, h, 'north'), (u + d + w, v + d, d, h, 'west'), (u + 2 * d + w, v + d, w, h, 'south')]
         salt = zlib.crc32(('%s %s %s' % (spec, size, self.y)).encode())

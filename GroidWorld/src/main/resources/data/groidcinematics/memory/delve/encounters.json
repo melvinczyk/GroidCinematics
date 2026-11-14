@@ -1353,6 +1353,28 @@
       ]
     },
     {
+      "id": "copper_patina",
+      "name": "Patina Warden",
+      "title": "Copper That Weathers",
+      "entity": "groidcinematics:patina_warden",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its plates turn faster.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "toxic_fallout",
       "name": "Fallout Incarnation",
       "title": "The Waste Given Form",
@@ -4074,10 +4096,12 @@
     "copper": {
       "element": "forge",
       "minibosses": [
+        "copper_patina",
         "forge_prowler",
         "forge_wrought"
       ],
       "guardians": [
+        "copper_patina",
         "forge_prowler",
         "forge_wrought"
       ],

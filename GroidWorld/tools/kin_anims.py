@@ -428,9 +428,43 @@ def sarcophagus_bearer():
     return [clip('press', 0.8, False, press), clip('stagger', 2.0, True, stagger), clip('death', 1.5, 'hold_on_last_frame', death)]
 
 
+# ---------------------------------------------------------------- The Copper Works ----------------------------------------------------------------
+
+def patina_warden():
+    """No host clips (the vanilla golem animates in code): ours. idle, walk (arms swinging long, as the iron golem's do), slam (both fists
+    raised, down at 0.6 s), swing (one arm sweeps across at 0.4 s), weather (it stiffens and shudders as its plates turn: 1.0 s), raise (the
+    rod lifted, held 2 s while the storm gathers, then the strike: held by code), stagger (scraped back to bright copper: it reels), death."""
+    idle = {'body': {'rotation': wave([1.2, 0, 0], 4.0, 1)}, 'head': {'rotation': wave([2, 4, 0], 4.0, 1, phase=1.0)},
+            'right_arm': {'rotation': wave([3, 0, 1], 4.0, 1)}, 'left_arm': {'rotation': wave([3, 0, -1], 4.0, 1)}}
+    walk = {'right_leg': {'rotation': wave([24, 0, 0], 1.6, 1)}, 'left_leg': {'rotation': wave([-24, 0, 0], 1.6, 1)},
+            'right_arm': {'rotation': wave([-26, 0, 0], 1.6, 1)}, 'left_arm': {'rotation': wave([26, 0, 0], 1.6, 1)},
+            'body': {'rotation': wave([0, 3, 2], 1.6, 1)}}
+    up = [150, 0, 0]
+    slam = {'right_arm': {'rotation': pose((0, Z), (0.4, up), (0.6, [40, 0, 0]), (0.75, [35, 0, 0]), (1.1, Z))},
+            'left_arm': {'rotation': pose((0, Z), (0.4, up), (0.6, [40, 0, 0]), (0.75, [35, 0, 0]), (1.1, Z))},
+            'body': {'rotation': pose((0, Z), (0.4, [10, 0, 0]), (0.6, [-14, 0, 0]), (1.1, Z))},
+            'head': {'rotation': pose((0, Z), (0.4, [12, 0, 0]), (0.6, [-8, 0, 0]), (1.1, Z))},
+            'golem': {'position': pose((0, Z), (0.4, [0, 1, 0]), (0.6, [0, -1.5, 0]), (1.1, Z))}}
+    swing = {'right_arm': {'rotation': pose((0, Z), (0.25, [60, 30, -20]), (0.4, [60, -50, 10]), (0.8, Z))},
+             'body': {'rotation': pose((0, Z), (0.25, [0, 18, 0]), (0.4, [0, -22, 0]), (0.8, Z))},
+             'left_arm': {'rotation': pose((0, Z), (0.4, [-20, 0, 0]), (0.8, Z))}}
+    weather = {'body': {'rotation': wave([2, 3, 3], 1.0, 4)}, 'head': {'rotation': pose((0, Z), (0.3, [14, 0, 0]), (1.0, Z))},
+               'right_arm': {'rotation': pose((0, Z), (0.3, [0, 0, 18]), (1.0, Z))}, 'left_arm': {'rotation': pose((0, Z), (0.3, [0, 0, -18]), (1.0, Z))}}
+    raise_ = {'right_arm': {'rotation': hold([175, 0, -10], 2.5)}, 'left_arm': {'rotation': hold([175, 0, 10], 2.5)},
+              'head': {'rotation': hold([30, 0, 0], 2.5)}, 'body': {'rotation': wave([1, 0, 1.5], 2.5, 10, base=(8, 0, 0))}}
+    stagger = {'body': {'rotation': wave([4, 5, 6], 2.0, 2, base=(-10, 0, 0))}, 'head': {'rotation': wave([8, 10, 0], 2.0, 3)},
+               'right_arm': {'rotation': wave([10, 0, 8], 2.0, 2)}, 'left_arm': {'rotation': wave([10, 0, -8], 2.0, 2, phase=1)}}
+    death = {'golem': {'position': pose((0, Z), (0.5, [0, -1, 0]), (1.3, [0, -14, 10]), (1.8, [0, -14, 10])),
+                       'rotation': pose((0, Z), (0.5, [6, 0, 0]), (1.3, [88, 0, 0]), (1.8, [88, 0, 0]))},
+             'right_arm': {'rotation': pose((0, Z), (1.3, [-40, 0, 25]), (1.8, [-40, 0, 25]))}, 'left_arm': {'rotation': pose((0, Z), (1.3, [-40, 0, -25]), (1.8, [-40, 0, -25]))}}
+    return [clip('idle', 4.0, True, idle), clip('walk', 1.6, True, walk), clip('slam', 1.1, False, slam), clip('swing', 0.8, False, swing),
+            clip('weather', 1.0, False, weather), clip('raise', 2.5, 'hold_on_last_frame', raise_), clip('stagger', 2.0, True, stagger),
+            clip('death', 1.8, 'hold_on_last_frame', death)]
+
+
 ANIMS = {'shriekwing': shriekwing, 'resonant_custodian': resonant_custodian, 'echo_reliquary': echo_reliquary,
          'hollowmaw': hollowmaw, 'aspis_twin_shield': aspis_twin_shield, 'stymphalian_harpy': stymphalian_harpy, 'bronze_cicada': bronze_cicada,
          'maze_scorpion': maze_scorpion, 'arachne': arachne,
          'arc_spider': arc_spider, 'coffer_mimic': coffer_mimic, 'dwarven_bellows': dwarven_bellows, 'crucible_guardian': crucible_guardian,
          'pressure_junction': pressure_junction, 'fallout_fly': fallout_fly,
-         'sulfur_shellback': sulfur_shellback, 'nuclear_slime': nuclear_slime, 'hazmat_trooper': hazmat_trooper, 'blistered_brute': blistered_brute, 'sarcophagus_bearer': sarcophagus_bearer}
+         'sulfur_shellback': sulfur_shellback, 'nuclear_slime': nuclear_slime, 'hazmat_trooper': hazmat_trooper, 'blistered_brute': blistered_brute, 'patina_warden': patina_warden, 'sarcophagus_bearer': sarcophagus_bearer}

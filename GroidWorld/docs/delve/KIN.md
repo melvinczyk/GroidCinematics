@@ -89,3 +89,12 @@ what it already has (the hazmat suit, the raygun, the vanilla slime). Compare be
 **Every wave-3 mob is repainted the same way (2026-11-14):** the Keep, Asterion and Dwemer sets on their materials' hue-shifted twins
 (`kin_models.repaint`, `v.p.hs`), reviewed one mob at a time over three passes (Blockbench sheets twice, then the in-game lineup);
 docs/MOB_ART.md, "Repainting a host".
+
+## The Copper Works — in progress (2026-11-14)
+
+| id | host (mod) | class / role | scale | signature and answer |
+|---|---|---|---|---|
+| patina_warden | the vanilla iron golem (its model and paint) | **miniboss** (`copper_patina`) | 1.1 | a golem cast in copper, painted on the copper blocks' own four stages (four textures), its vines kept, a vanilla lightning rod on its back, a furnace grate glowing in its chest. Starts bright copper: fast, soft. Every 12 s its plates weather a stage (armour up, speed down; its slams leave patina: slowness by stage). An axe blow scrapes it back a stage (it reels). Oxidized for 6 s, it raises the rod: 2 s of gathering storm (a ring closes), then the strike on and round it (10, fire) and it is bright copper again. |
+
+The Foundry Warden and Rivet Huntsman (wave 2) were judged below the bar on sight (a stacked head, checker mail; a plain skeleton archer) and
+are not wired. Copper's normals are next.

@@ -65,6 +65,9 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<SarcophagusBearer>> SARCOPHAGUS_BEARER = add("sarcophagus_bearer", SarcophagusBearer::new, 0.9f, 2.1f, SarcophagusBearer::attributes);
     public static final RegistryObject<EntityType<SarcophagusCrab>> SARCOPHAGUS_CRAB = add("sarcophagus_crab", SarcophagusCrab::new, 3.0f, 2.2f, SarcophagusCrab::attributes);
 
+    // ---- the Copper Works ----
+    public static final RegistryObject<EntityType<PatinaWarden>> PATINA_WARDEN = add("patina_warden", PatinaWarden::new, 1.6f, 3.0f, PatinaWarden::attributes);
+
     private KinFoes() {}
 
     public static void init(IEventBus modBus) {
