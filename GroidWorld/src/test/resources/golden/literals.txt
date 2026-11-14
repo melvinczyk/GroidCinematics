@@ -1641,6 +1641,7 @@
 1	38c5a5c4-3cea-393a-a2d5-95cb556ad783
 1	393f9cb8-bbcf-3682-b55e-5432b5f43a83
 1	3D field dimensions
+1	3b1f6a5e-0c4d-4b77-9a51-6a1f0e2d9c31
 2	3b6d142e-8054-347e-b933-e9e9dfe72b6f
 1	3c5e8a10-9b47-4d21-a6f3-2e8d1c4b7f55
 1	3e8c1f5a-9b27-4d60-a1e4-7c0d52b8f913
@@ -2964,7 +2965,7 @@
 1	Done. Yellow. Cheerful. Slightly alarming.
 1	Done: I won't make anything glow. 'Highlight again' undoes it.
 2	Doozy
-3	Dormant
+6	Dormant
 1	Double Slash
 1	Down you go. Gently.
 2	Downloaded, but it did not load: see the server log for 'The Wisp will not hear voice chat'.
@@ -7700,6 +7701,8 @@
 1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
 1	[kotm] skewdan 
 1	[lab] shot {}
+1	[lang] checked {} mob types
+1	[lang] missing {} ({})
 1	[mech] {} (target {} blocks)
 1	[melkor clock] discarded: boss {}
 1	[melkor clock] gone ({}), summoned again
@@ -8294,6 +8297,7 @@
 1	age_walk_
 1	age_wheel.png
 3	ageopen
+2	aggression
 5	aggressive
 1	aggressiveSpeed
 1	aggressiveTurnRateDeg
@@ -8661,6 +8665,7 @@
 1	animation.ice_ball
 15	animation.idle1
 1	animation.idle2
+1	animation.incarnation.
 1	animation.intro_animation_pose
 1	animation.introduction_attack
 2	animation.jyuratodus.hit1
@@ -9002,9 +9007,11 @@
 3	aqua
 1	aqua_affinity
 1	aquamirae:
+2	arachne
 4	arbiter
 1	arbitrary
-1	arc
+2	arc
+2	arc_spider
 1	arch_brave
 1	arch_grimoray
 1	arch_haunter
@@ -9218,6 +9225,7 @@
 4	ashlord
 2	ask
 1	ask for
+2	aspis_twin_shield
 1	assets/groidcinematics/kotm_gum_models/
 2	asshole
 2	assists
@@ -9249,7 +9257,7 @@
 1	atlas_size
 1	atm
 1	atomic_sweep,sculk_fissure,marching_quake,grab_crush
-131	attack
+134	attack
 1	attack 
 1	attack 1
 1	attack 2
@@ -9262,7 +9270,7 @@
 2	attack.spit_smoke
 1	attack.tail_swing
 1	attack.vert
-19	attack1
+21	attack1
 52	attack2
 4	attack2_P2
 20	attack3
@@ -9729,6 +9737,7 @@
 4	background
 4	backhand
 3	backslash
+2	backstep
 1	backstory
 1	backup
 3	backups
@@ -9860,7 +9869,7 @@
 1	based
 1	baseline
 2	bases
-11	bash
+13	bash
 1	basic
 1	basically
 3	basilisk
@@ -10085,7 +10094,7 @@
 3	birth
 4	bit
 2	bitch
-61	bite
+66	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -10234,7 +10243,7 @@
 1	bloodletting
 1	bloom.frag
 1	blossom
-1	blow
+5	blow
 2	blows
 2	blud
 6	blue
@@ -10453,6 +10462,7 @@
 1	broken portal
 1	broken: he is open
 1	broken_bone
+2	bronze_cicada
 2	broo
 1	brood
 2	brooo
@@ -10491,7 +10501,7 @@
 3	buff
 1	buff_fading
 2	buffet
-7	build
+11	build
 1	builder
 1	builder_catacombs
 1	builder_ruins
@@ -10516,6 +10526,7 @@
 4	burn
 2	burning
 1	burning_furrow
+1	burnt web
 17	burrow
 11	burst
 1	burst,flurry,roll,roar
@@ -10584,7 +10595,7 @@
 1	caliganroar
 1	caligansaw
 1	caligun
-5	call
+6	call
 2	call_down
 2	call_lightning
 1	callback_
@@ -10867,7 +10878,7 @@
 1	channeling
 1	chaos
 4	chaos_spawner
-35	charge
+38	charge
 1	charge surge multiplier is applied.
 1	charge>~spin
 1	chargeEffectsEnabled
@@ -11092,7 +11103,7 @@
 2	clash_detonation
 4	class_
 2	classes
-5	claw
+6	claw
 1	claw,slash,double_slash,buzz_saw,twister,flying_saw,lazer,shotgun,roar
 1	claw,swipe,rend,wing_sweep,fire_breath,roar_slam
 2	claw_lunge
@@ -11166,6 +11177,7 @@
 2	cod
 1	code_rift
 4	codex
+2	coffer_mimic
 8	coil
 1	cold
 1	cold down
@@ -11352,7 +11364,7 @@
 1	cover
 1	coz
 1	crab
-1	crack
+5	crack
 1	cracked_
 1	cracked_ground
 2	craft
@@ -11410,6 +11422,7 @@
 1	crown_breaker
 2	crown_pulse
 1	crownwheel_pursuit
+2	crucible_guardian
 1	cruel
 1	crumble
 5	crush
@@ -11795,7 +11808,7 @@
 3	deadgargo
 1	deal
 1	dear
-131	death
+132	death
 1	death count
 1	death.attack.mob
 1	death.sub
@@ -12270,6 +12283,7 @@
 1	door_smoke
 1	doors_remembrance.png
 1	doors_start.png
+1	dormant
 3	double
 4	double_palm
 2	double_slash
@@ -12388,7 +12402,7 @@
 1	drone_ring
 1	drone_ring,drone_column,comb_cell,sting_dive
 1	drones
-19	drop
+21	drop
 1	drop a waypoint
 1	dropped
 1	dropping lore hints
@@ -12457,6 +12471,7 @@
 1	dust_rise
 1	dwarven
 3	dwarven_arrow
+2	dwarven_bellows
 1	dwarven_boots
 1	dwarven_centurion
 1	dwarven_centurion_ambient_1
@@ -13271,7 +13286,7 @@
 1	explain {k}
 1	explain {k} to me
 2	explodingCooldown
-7	explosion
+8	explosion
 3	explosion.player
 1	explosion_emitter
 1	explosions
@@ -13426,6 +13441,8 @@
 55	falling_dust:red_concrete
 1	falling_star
 1	fallingstar
+2	fallout_fly
+2	fallout_incarnation
 1	fallow
 7	false
 2	fam
@@ -13732,7 +13749,7 @@
 1	flowers
 1	fluid
 3	flurry
-42	fly
+43	fly
 2	flyIntoWall
 1	fly_P2
 1	fly_angry
@@ -13939,6 +13956,7 @@
 1	fullGetSegmentText
 1	fullNSegments
 5	fullscreen.vert
+4	fume
 1	fumes
 1	fun
 1	fun fact
@@ -14077,6 +14095,7 @@
 5	gamerule sendCommandFeedback true
 2	gang
 3	gap
+4	gape
 1	gaple
 2	gapple
 1	gaps
@@ -15313,9 +15332,10 @@
 1	grumpzilla_e
 1	gtfo
 1	gtg
-32	guard
+34	guard
 1	guard_charred
 1	guard_knight
+1	guard_walk
 2	guarded
 7	guardian
 3	guardian_dive
@@ -15663,7 +15683,7 @@
 3	heirloom
 1	heirloom_material
 1	hel
-1	held
+3	held
 1	hele
 2	hell
 1	hell_ride
@@ -16262,7 +16282,7 @@
 1	identify this item
 3	idiot
 1	idk
-180	idle
+193	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
@@ -16271,7 +16291,7 @@
 1	idle_beckon
 1	idle_close
 1	idle_coil
-4	idle_combat
+5	idle_combat
 3	idle_end_jump
 4	idle_end_tp_away
 3	idle_end_tp_away/leaf_32_effects_0
@@ -16302,7 +16322,7 @@
 3	ignis_death
 3	ignis_intro
 3	ignis_soulfire
-3	ignite
+6	ignite
 1	ill
 1	ill be back
 1	ill get it myself
@@ -16542,6 +16562,7 @@
 1	ismusicbossfight
 1	isn't flying
 3	isnt
+2	isotope_lugger
 3	isshieldhit
 1	isspikebombtexture
 2	isstomp
@@ -16669,7 +16690,7 @@
 1	its source file is gone: 
 1	its too dark
 1	it|that|this|him|her|them|those|these|that thing|this thing|that guy|this guy|that one|this one|the boss|that boss|this boss|that mob|this mob|he|she|they
-2	jab
+3	jab
 2	jackass
 4	jade_barroth
 1	jade_barroth_snowball
@@ -16701,7 +16722,7 @@
 3	juggle
 7	jump
 132	jump_animation
-8	jump_attack
+9	jump_attack
 2	jump_attack_2
 4	jump_attack_to_running
 51	jump_back
@@ -17309,7 +17330,7 @@
 3	lean
 2	lean_in
 2	lean_out
-39	leap
+40	leap
 1	leaping_to_ceiling
 2	learn
 1	learnSkill
@@ -17734,7 +17755,7 @@
 1	lmfao
 1	lo
 1	loadLibrary
-3	lob
+4	lob
 1	local
 5	locate
 1	location
@@ -18348,6 +18369,7 @@
 1	maximum until it is respawned.
 1	may be dropped
 1	mayday
+2	maze_scorpion
 1	maze_shift
 1	maze_zap
 1	mazesteel_bars
@@ -18472,6 +18494,7 @@
 1	melkor_spawn_egg
 2	melkors_keep
 1	melon_seeds
+3	meltdown
 3	melvin0czyk
 1	melvin0czyk, Pebblez +2   4:12
 1	mem_
@@ -19057,7 +19080,7 @@
 1	move.legendarybosses.null.
 1	move.run
 1	move.walk
-3	move_forward
+4	move_forward
 3	movehornattack
 72	movement
 1322	movement_active
@@ -20260,6 +20283,7 @@
 1	pin this
 1	pin this spot
 11	pincer
+2	pinch
 9	ping
 1	ping me in
 1	pinging
@@ -20430,6 +20454,7 @@
 3	pounceSlam
 1	pounce_takeoff
 1	pouncing
+4	pour
 1	pours
 1	power
 1	power 
@@ -20463,6 +20488,7 @@
 3	pressure_breath_left
 3	pressure_breath_right
 1	pressure_button
+2	pressure_junction
 1	preview
 1	previous
 164	previous_attack_animation
@@ -20518,9 +20544,10 @@
 3	pullingBack
 1	pulse
 1	pulse_
+3	pump
 1	pumpkin_pie
 1	pumpkin_seeds
-5	punch
+6	punch
 1	punch combo
 2	punch_hard_hit
 1	punch_single
@@ -21213,7 +21240,7 @@
 1	ripen
 6	riposte
 1	riptide
-12	rise
+14	rise
 1	rise>~roll
 4	rise>~turn
 2	riseAt
@@ -21234,7 +21261,7 @@
 1	rm_rf
 2	rn
 632	rng_number
-113	roar
+116	roar
 1	roar wave (TremorBoss)
 1	roarCooldown
 4	roar_P2
@@ -21341,6 +21368,7 @@
 2	rod2
 2	rod3
 2	rod4
+2	rod_slinger
 2	rodgroup
 2	rods
 1	rofl
@@ -21825,7 +21853,7 @@
 1	shockwave_ring_particle
 1	shoes
 1	shoo
-25	shoot
+26	shoot
 9	shootDelay
 3	shoot_1
 2	shoot_2
@@ -21850,7 +21878,7 @@
 23	shoulderright
 1	shouldnt
 1	shout
-2	shove
+4	shove
 1	shove off
 3	shovel
 5	show
@@ -21916,7 +21944,7 @@
 1	simplyswords:pose_greatsword
 1	simplyswords:watcher_claymore
 1	sine
-5	sing
+7	sing
 1	sing a song
 1	sing me a song
 1	singed_scars
@@ -22539,7 +22567,7 @@
 2	span
 1	spare
 1	spared
-1	spark
+2	spark
 50	spawn
 1	spawn must be \\"target\\" or \\"caster\\"
 1	spawn's
@@ -22632,7 +22660,7 @@
 1	spikes2
 1	spikes3
 1	spikes4
-31	spin
+35	spin
 1	spinAttackCooldown
 1	spin_
 2	spin_cleave
@@ -22698,7 +22726,7 @@
 1	springbug_hurt
 1	springbug_idle
 2	springbug_jump
-8	sprint
+10	sprint
 1	spruce_sapling
 1	spun
 1	spurn
@@ -22716,7 +22744,7 @@
 2	stacks
 1	staff
 1	stage
-38	stagger
+48	stagger
 2	stagger_air
 2	stagger_heavy
 1	staggered_volley
@@ -22726,6 +22754,7 @@
 1	stalagmites
 1	stale: {} crumbles
 1	stalhrim
+4	stall
 1	stalwart
 3	stance
 1	stanch
@@ -22829,14 +22858,14 @@
 1	still forming
 1	still in the delve or home
 1	still>slump
-14	sting
+16	sting
 2	sting_dive
 4	stinger
 1	stinger_dive
 1	stinky_repelled_hostiles
 1	stir
 2	stock me up
-55	stomp
+57	stomp
 1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
@@ -22971,6 +23000,7 @@
 1	stupid thing
 1	stupid wisp
 4	stygian_zinogre
+2	stymphalian_harpy
 3	sub
 2	subsonic
 1	subtitles by the amara.org community
@@ -22979,8 +23009,9 @@
 1	sucks
 1	suffocating
 1	sugar_cane
+2	sulfur_shellback
 1	sum
-38	summon
+39	summon
 10	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
@@ -23173,7 +23204,7 @@
 9	swing_left
 8	swing_right
 2	swing_swords_combo
-6	swipe
+8	swipe
 1	swipe,impale,buzzsaw,whirl,laser,roar,charge
 1	swipeCooldown
 3	swipe_l
@@ -24202,7 +24233,7 @@
 4	through
 1	through by heavy hits. Does nothing while armor is 0.
 1	through the player constantly. Lasers, fireballs and Cosmic Flame are
-8	throw
+10	throw
 4	throw_left
 2	thrower
 1	throwflame
@@ -25117,7 +25148,7 @@
 2	venom
 1	venom_shield
 1	venomous
-8	vent
+9	vent
 2	vent_fog
 1	verbs
 1	verbs_%s_%d.png
@@ -25202,7 +25233,7 @@
 16	voids_except_light
 1	volatile_glob
 1	volatile_glob_particle
-23	volley
+25	volley
 1	volleyCount
 1	vomitCooldown
 4	vomitEnd
@@ -25237,7 +25268,7 @@
 1	wait point
 1	waitin
 1	waiting
-24	wake
+28	wake
 1	wake me
 1	wake up
 1	wake,stomp,bash,pit,pits
@@ -25270,7 +25301,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-69	walk
+80	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -25694,7 +25725,7 @@
 7	window_ticks
 1	window_ticks ticks (20 ticks = 1 second; false: only the per-hit cap). enabled: false turns this boss's caps off. Edits here apply within seconds.
 1	windswept
-5	windup
+6	windup
 1	wine
 3	wing
 1	wing2
@@ -26372,6 +26403,7 @@
 2	zinogre.animation.json
 2	zinogre.geo.json
 1	zinogre_enraged
+1	zip
 1	zip it
 20	zombie
 1	zombie zombies skeleton skeletons spider spiders

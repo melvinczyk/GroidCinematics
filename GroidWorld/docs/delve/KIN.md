@@ -1,4 +1,4 @@
-# Delve wave 3: five new mobs for every dungeon (2026-11-13, in progress)
+# Delve wave 3: five new mobs for every dungeon (2026-11-13, in progress: four sets done)
 
 The owner asked for five new mobs per dungeon (variants of normal mobs and new minibosses), on top of wave 2 and the Frozen pair, built straight
 in Blockbench (no brief round). Each is a pack mob's own GeckoLib model, painting and animations, re-made for its set by `docs/MOB_ART.md`.
@@ -28,3 +28,36 @@ in Blockbench (no brief round). Each is a pack mob's own GeckoLib model, paintin
 | bronze_cicada | Drone (Enemy Expansion) | normal support | 1.2 | a song-engine: while it sings (notes, ringing) every foe within 8 mends. Fragile; kill it first. |
 | maze_scorpion | Scorpion (Enemy Expansion) | normal skirmisher | 1.2 | a lit line on the floor, then the sting comes down it (poison); three stings in 10 s and you are slowed hard. Step off the line. |
 | arachne | Tarantula (Enemy Expansion) | **miniboss** | 2.2 | strings silk strands to the walls (four, 20 s each) that hold whoever walks into them; runs a strand at you when you stand near one; at half health sets the web alight (fire for 5 s) and fights faster. |
+
+## The Dwemer Ruin (brass) — done
+
+Hosts are Mebahel's own models in our assets (`kin_models.REPO`), so every added part is painted from that artist's faces; the Coffer Mimic grafts
+Mebahel's Dwemer coffer whole onto the Dwarven Spider (`Variant.graft`).
+
+| id | host (Mebahel) | class / role | scale | signature and answer |
+|---|---|---|---|---|
+| arc_spider | Dwarven Spider | normal disruptor | 1.0 | a coil mast with an arc ball. Two plant and string a crackling arc between their masts (sparks run the line for a second first); crossing it shocks and slows. Alone it sparks at you up close. Go round, or kill one end. |
+| coffer_mimic | Dwarven Spider + Dwemer coffer | normal ambusher (skirmisher) | 1.3 | sits as a coffer, legs folded, silent (teeth show on the hatch rim). Wakes within 3.5 blocks, or by itself once its squad is gone (never holds a room shut); struck first, it wakes reeling. Bites, then gapes: its lit gut takes x2; shut, its plate turns 40%. Drops gold nuggets, sometimes an emerald. |
+| dwarven_bellows | Dwarven Sphere | normal support | 0.85 | a forge bellows on its back; hangs back and pumps twice: hot steam mends constructs within six blocks (+3) and hastens them. Blows from behind x1.75; a 5+ one punctures it (no pumping for 10 s). Flank it. |
+| crucible_guardian | Spider Guardian | **elite** brute | 1.0 | a crucible of molten brass on its back. Rears and pours a 6-block cone (smoke outlines it first) that leaves the floor burning for 5 s. Strike the crucible while it is tipped (an arrow, or 5+) and it spills on itself: burns, reels. Claws, leaps. |
+| pressure_junction | Dwemer pipe-gear | normal hazard (ranged) | 1.4 | never walks. Builds pressure (shivers, its mains puff), then blows knee-high steam jets out of both mains while turning: the jets sweep the room. Jump them or stand in close. Plating turns a third; a 4+ blow on the gauge (from in front) while it builds or blows bursts its valves: it stalls, x1.5. Vents a ring at you when you hug it. |
+
+## The Toxic Caves (lead and waste) — done
+
+| id | host (mod) | class / role | scale | signature and answer |
+|---|---|---|---|---|
+| isotope_lugger | Ghoul (Graveyard) | **elite** defender | 1.0 | hugs a lead cask before it: from the front a third gets through, arrows stop in it, and every hit charges the cask (its window flares). The third bursts it: a waste pool that burns everything in it, its own side and itself included, and it reels. Shoot the cask when its friends crowd round it. |
+| rod_slinger | Slugger (Enemy Expansion) | normal ranged | 1.0 | keeps 9 blocks off and throws fuel rods (three at most): each pulses every 2 s (a ring tightens first: damage, poison). Walk over a rod between pulses to kick it over. Hops back when you close. |
+| fallout_fly | Fly (Enemy Expansion) | normal flyer | 1.6 | buzzes over you, marks the floor (a tightening ring) and drops a glob there: a splash and a small pool. Keep moving. |
+| sulfur_shellback | Dripper (More Critters) | normal support | 1.0 | crouches among its allies and fumes: Resistance to every foe within 5. Crouched it turns a third, but one 6+ blow cracks the vent (no fuming for 10 s, it reels). |
+| fallout_incarnation | wave 2's model (Incarnation, Metus Oblita) | **miniboss** (`toxic_fallout`) | 0.9 | lobs three globs onto tightening rings (each leaves a pool), calls Fallout Flies (three at most), swipes after a tell. **Meltdown** at 70% and 35%: a ring closes on it from 7 blocks; deal it 8% of its health first and it reels open, else it detonates (16, poison, pools). |
+
+Shared: `kin/Pools` (waste pools on the floor). The nametag rule now covers every `groidcinematics:` mob everywhere (`DelveAmbience.nameTag`; a
+Soul Clone keeps its owner's name). `-Pautoshot=delvefoes` first logs every mob type of ours with no lang name (`[lang] missing ...`); the
+16 it found (the Mebahel ports, the Asterion Minotaur, Azazel's Gem Copy and Mirror Chariot) are named in `tools/wire_kin.py` (`MISSING`).
+
+## Left (wave 3)
+
+Frozen, Copper, Stone Labyrinth, Magnetic, Sanctum, Draugr and the Tomb still need their five. Next by thinness: the Tomb (a support and a
+defender: the Canopic Priest and Sarcophagus Bearer of docs/proposals/DELVE_MOB_ECOSYSTEM.md), Copper (Patina Warden), Magnetic (Degausser,
+Observer Array), Stone (Wallwright).

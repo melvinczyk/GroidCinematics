@@ -238,6 +238,188 @@ def arachne():
             clip('ignite', 1.5, False, ignite), clip('stagger', 2.0, True, stagger), clip('death', 2.0, 'hold_on_last_frame', death)]
 
 
+# ---------------------------------------------------------------- The Dwemer Ruin ----------------------------------------------------------------
+# Mebahel's spiders and the guardian face -z; the Sphere's root is turned 180° (forward/back signs flip on it: docs/MOB_ART.md pitfall 1).
+
+SPIDER_LEGS = (('Leg', 1), ('Leg2', 1), ('Leg3', 1), ('Leg4', -1), ('Leg5', -1), ('Leg6', -1))
+
+
+def arc_spider():
+    """Host clips: idle, walk, attack (a forearm jab), summon. Ours: charge (it braces, the mast shivering while the arc builds: held by code
+    while the arc is strung), death (legs splay, the mast topples)."""
+    charge = {'all': {'position': hold([0, -0.8, 0], 1.0)}, 'mast': {'rotation': wave([3, 0, 4], 1.0, 4)},
+              'body': {'rotation': wave([1.5, 0, 0], 1.0, 2)}}
+    for n, sx in SPIDER_LEGS:
+        charge[n] = {'rotation': hold([0, 0, -8 * sx], 1.0)}
+    death = {'all': {'position': pose((0, Z), (0.4, [0, 1, 0]), (1.0, [0, -5, 0]), (1.4, [0, -5, 0]))},
+             'mast': {'rotation': pose((0, Z), (0.5, [-10, 0, 0]), (1.0, [55, 0, 8]), (1.4, [55, 0, 8]))},
+             'body': {'rotation': pose((0, Z), (1.0, [6, 0, -5]), (1.4, [6, 0, -5]))}}
+    for n, sx in SPIDER_LEGS:
+        death[n] = {'rotation': pose((0, Z), (0.4, [0, 0, 10 * sx]), (1.0, [0, 0, -25 * sx]), (1.4, [0, 0, -25 * sx]))}
+    return [clip('charge', 1.0, True, charge), clip('death', 1.4, 'hold_on_last_frame', death)]
+
+
+def _folded(t=0.0):
+    out = {'all': {'position': [(t, [0, -6, 0])]}}
+    for n, sx in SPIDER_LEGS:
+        out[n] = {'rotation': [(t, [0, 0, -62 * sx])]}
+        out['Foot' + n[3:]] = {'rotation': [(t, [0, 0, 120 * sx])]}
+    return out
+
+
+def coffer_mimic():
+    """Host clips: walk, idle (legs), attack. Ours: dormant (a coffer on the floor, its legs folded up against its sides: held by code), wake
+    (the legs unfold and it rises, the hatch flips open on its lit gut at 0.6 s), bite (it rears, then lunges with the hatch open and snaps it
+    shut on you at 0.35 s), gape (after a bite: the hatch hangs open, the gut exposed: held by code), death."""
+    dormant = {b: {ch: k + [(0.5, k[0][1])] for ch, k in c.items()} for b, c in _folded().items()}
+    wake = {'all': {'position': pose((0, [0, -6, 0]), (0.5, [0, 1, 0]), (0.8, [0, 0, 0]), (1.0, Z))},
+            'coffer_bone2': {'rotation': pose((0, Z), (0.45, Z), (0.6, [80, 0, 0]), (0.8, [70, 0, 0]), (1.0, [75, 0, 0]))},
+            'coffer_bone3': {'rotation': pose((0, Z), (0.45, Z), (0.6, [-80, 0, 0]), (0.8, [-70, 0, 0]), (1.0, [-75, 0, 0]))},
+            'body': {'rotation': pose((0, Z), (0.5, [-8, 0, 0]), (0.75, [6, 0, 0]), (1.0, Z))}}
+    for n, sx in SPIDER_LEGS:
+        f = 'Foot' + n[3:]
+        wake[n] = {'rotation': pose((0, [0, 0, -62 * sx]), (0.5, [0, 0, 12 * sx]), (0.8, [0, 0, 4 * sx]), (1.0, Z))}
+        wake[f] = {'rotation': pose((0, [0, 0, 120 * sx]), (0.5, [0, 0, -10 * sx]), (1.0, Z))}
+    bite = {'all': {'position': pose((0, Z), (0.2, [0, 1.5, 3]), (0.35, [0, -0.5, -6]), (0.7, Z))},
+            'body': {'rotation': pose((0, Z), (0.2, [14, 0, 0]), (0.35, [-12, 0, 0]), (0.7, Z))},
+            'coffer_bone2': {'rotation': pose((0, [75, 0, 0]), (0.2, [95, 0, 0]), (0.35, [0, 0, 0]), (0.5, [0, 0, 0]), (0.7, [75, 0, 0]))},
+            'coffer_bone3': {'rotation': pose((0, [-75, 0, 0]), (0.2, [-95, 0, 0]), (0.35, [0, 0, 0]), (0.5, [0, 0, 0]), (0.7, [-75, 0, 0]))}}
+    for n, sx in SPIDER_LEGS:
+        bite[n] = {'rotation': pose((0, Z), (0.2, [0, 0, -10 * sx]), (0.35, [0, 0, 8 * sx]), (0.7, Z))}
+    gape = {'coffer_bone2': {'rotation': wave([6, 0, 0], 1.5, 3, base=(85, 0, 0))}, 'coffer_bone3': {'rotation': wave([-6, 0, 0], 1.5, 3, base=(-85, 0, 0))},
+            'body': {'rotation': wave([2, 0, 3], 1.5, 3, base=(-6, 0, 0))}, 'all': {'position': hold([0, -1, 0], 1.5)}}
+    death = {'all': {'position': pose((0, Z), (0.3, [0, 1, 0]), (0.9, [0, -6, 0]), (1.4, [0, -6, 0]))},
+             'body': {'rotation': pose((0, Z), (0.9, [10, 0, 12]), (1.4, [10, 0, 12]))},
+             'coffer_bone2': {'rotation': pose((0, [75, 0, 0]), (0.9, [120, 0, 0]), (1.4, [110, 0, 0]))},
+             'coffer_bone3': {'rotation': pose((0, [-75, 0, 0]), (0.9, [-40, 0, 0]), (1.4, [-50, 0, 0]))}}
+    for n, sx in SPIDER_LEGS:
+        death[n] = {'rotation': pose((0, Z), (0.9, [0, 0, -30 * sx]), (1.4, [0, 0, -30 * sx]))}
+    return [clip('dormant', 0.5, 'hold_on_last_frame', dormant), clip('wake', 1.0, False, wake), clip('bite', 0.7, False, bite),
+            clip('gape', 1.5, True, gape), clip('death', 1.4, 'hold_on_last_frame', death)]
+
+
+def dwarven_bellows():
+    """Host clips: idle_combat, move_forward, attack1, attack2 (its fists now). Ours: pump (it plants, and the bellows' top board drives down
+    twice, the steam leaving at 0.35 s and 0.95 s), death."""
+    dn, half = [0, -1.8, 0], [0, -0.9, 0]
+    pump = {'bellows_top': {'position': pose((0, Z), (0.35, dn), (0.65, Z), (0.95, dn), (1.4, Z))},
+            'bellows_mid': {'position': pose((0, Z), (0.35, half), (0.65, Z), (0.95, half), (1.4, Z))},
+            'waist': {'rotation': pose((0, Z), (0.35, [-6, 0, 0]), (0.65, [2, 0, 0]), (0.95, [-6, 0, 0]), (1.4, Z))},
+            'right_arm': {'rotation': pose((0, Z), (0.35, [0, 0, 12]), (0.65, [0, 0, 4]), (0.95, [0, 0, 12]), (1.4, Z))},
+            'left_arm': {'rotation': pose((0, Z), (0.35, [0, 0, -12]), (0.65, [0, 0, -4]), (0.95, [0, 0, -12]), (1.4, Z))},
+            'head': {'rotation': pose((0, Z), (0.35, [8, 0, 0]), (0.95, [8, 0, 0]), (1.4, Z))}}
+    death = {'root': {'position': pose((0, Z), (0.4, [0, 1, 0]), (1.2, [0, -6, 0]), (1.6, [0, -6, 0]))},
+             'waist': {'rotation': pose((0, Z), (0.4, [-10, 0, 0]), (1.2, [40, 0, 15]), (1.6, [40, 0, 15]))},
+             'head': {'rotation': pose((0, Z), (1.2, [20, 0, -10]), (1.6, [20, 0, -10]))},
+             'bellows_top': {'position': pose((0, Z), (0.4, dn), (1.2, [0, -2.2, 0]), (1.6, [0, -2.2, 0]))},
+             'right_arm': {'rotation': pose((0, Z), (1.2, [0, 0, 30]), (1.6, [0, 0, 30]))},
+             'left_arm': {'rotation': pose((0, Z), (1.2, [0, 0, -30]), (1.6, [0, 0, -30]))}}
+    return [clip('pump', 1.4, False, pump), clip('death', 1.6, 'hold_on_last_frame', death)]
+
+
+def crucible_guardian():
+    """Host clips: idle, walk, attack, attack_double, jump_attack. Ours: pour (it rears and tips the crucible forward: the melt goes out at
+    0.85 s and burns the floor ahead), stagger (the melt spilled on itself: shuddering, held by code), death."""
+    pour = {'body': {'rotation': pose((0, Z), (0.5, [14, 0, 0]), (0.85, [-10, 0, 0]), (1.2, [-6, 0, 0]), (1.5, Z))},
+            'crucible': {'rotation': pose((0, Z), (0.5, [12, 0, 0]), (0.85, [-50, 0, 0]), (1.2, [-42, 0, 0]), (1.5, Z))},
+            'all': {'position': pose((0, Z), (0.5, [0, 1.5, 1]), (0.85, [0, -0.5, -1.5]), (1.5, Z))},
+            'right_arm': {'rotation': pose((0, Z), (0.5, [20, 0, 0]), (0.85, [-10, 0, 0]), (1.5, Z))},
+            'left_arm': {'rotation': pose((0, Z), (0.5, [20, 0, 0]), (0.85, [-10, 0, 0]), (1.5, Z))}}
+    stagger = {'body': {'rotation': wave([4, 5, 6], 2.0, 2, base=(-8, 0, 0))}, 'all': {'position': wave([0.6, 0.4, 0], 2.0, 6, base=(0, -1.5, 0))},
+               'crucible': {'rotation': wave([6, 0, 8], 2.0, 3, base=(-20, 0, 0))}}
+    death = {'all': {'position': pose((0, Z), (0.4, [0, 1, 0]), (1.2, [0, -9, 0]), (1.6, [0, -9, 0]))},
+             'body': {'rotation': pose((0, Z), (1.2, [-12, 0, 18]), (1.6, [-12, 0, 18]))},
+             'crucible': {'rotation': pose((0, Z), (0.6, [-30, 0, 0]), (1.2, [-70, 0, 25]), (1.6, [-70, 0, 25]))}}
+    for n, sx in (('leg1', -1), ('leg2', -1), ('leg3', -1), ('leg4', 1), ('leg5', 1), ('leg6', 1)):
+        death[n] = {'rotation': pose((0, Z), (1.2, [0, 0, -25 * sx]), (1.6, [0, 0, -25 * sx]))}
+    return [clip('pour', 1.5, False, pour), clip('stagger', 2.0, True, stagger), clip('death', 1.6, 'hold_on_last_frame', death)]
+
+
+def pressure_junction():
+    """Host clip: idle (its gears turning). Ours: build (the pressure climbing: it shivers harder), blow (the jets running: a steady shudder,
+    held by code), stall (its valves blown: it lurches and rocks, open to blows), death (it cracks and sags)."""
+    build = {'group2': {'position': wave([0.3, 0.2, 0.3], 1.0, 8)}}
+    blow = {'group2': {'position': wave([0.2, 0.4, 0.2], 0.5, 4)}}
+    stall = {'group2': {'rotation': wave([5, 0, 7], 2.0, 2), 'position': pose((0, Z), (0.2, [0, 1.5, 0]), (0.5, Z), (2.0, Z))}}
+    death = {'group2': {'position': pose((0, Z), (0.3, [0, 1, 0]), (1.0, [0, -3, 0]), (1.4, [0, -3, 0])),
+                        'rotation': pose((0, Z), (1.0, [8, 0, -12]), (1.4, [8, 0, -12]))}}
+    return [clip('build', 1.0, True, build), clip('blow', 0.5, True, blow), clip('stall', 2.0, True, stall),
+            clip('death', 1.4, 'hold_on_last_frame', death)]
+
+
+# ---------------------------------------------------------------- The Toxic Caves ----------------------------------------------------------------
+
+def isotope_lugger():
+    """Host clips: spawn, idle, rage, walk, attack, running. Ours: guard (the cask hefted up in front, held by code while it advances), shove
+    (it rams the cask into you at 0.4 s), stagger (the cask overloaded: it reels, held by code), death (replaces the host's looping one)."""
+    guard = {'cask': {'rotation': hold([-8, 0, 0], 1.0), 'position': hold([0, 2, 0], 1.0)},
+             'body': {'rotation': hold([6, 0, 0], 1.0)}, 'head': {'rotation': hold([10, 0, 0], 1.0)},
+             'left_arm': {'rotation': hold([-15, 0, 0], 1.0)}, 'right_arm': {'rotation': hold([-15, 0, 0], 1.0)}}
+    shove = {'cask': {'position': pose((0, [0, 2, 0]), (0.25, [0, 2.5, 3]), (0.4, [0, 1.5, -5]), (0.8, [0, 2, 0])),
+                      'rotation': pose((0, [-8, 0, 0]), (0.25, [6, 0, 0]), (0.4, [-14, 0, 0]), (0.8, [-8, 0, 0]))},
+             'body': {'rotation': pose((0, [6, 0, 0]), (0.25, [14, 0, 0]), (0.4, [-8, 0, 0]), (0.8, [6, 0, 0]))},
+             'left_arm': {'rotation': pose((0, [-15, 0, 0]), (0.25, [10, 0, 0]), (0.4, [-35, 0, 0]), (0.8, [-15, 0, 0]))},
+             'right_arm': {'rotation': pose((0, [-15, 0, 0]), (0.25, [10, 0, 0]), (0.4, [-35, 0, 0]), (0.8, [-15, 0, 0]))},
+             'left_leg': {'rotation': pose((0, Z), (0.4, [-14, 0, 0]), (0.8, Z))}, 'right_leg': {'rotation': pose((0, Z), (0.4, [10, 0, 0]), (0.8, Z))}}
+    stagger = {'body': {'rotation': wave([5, 6, 4], 2.0, 2, base=(16, 0, 0))}, 'cask': {'rotation': wave([8, 6, 10], 2.0, 4), 'position': hold([0, -2, 0], 2.0)},
+               'head': {'rotation': wave([8, 10, 0], 2.0, 3, base=(-10, 0, 0))}}
+    death = {'ghoul': {'position': pose((0, Z), (0.4, [0, 1, 0]), (1.2, [0, -6, 0]), (1.6, [0, -6, 0]))},
+             'body': {'rotation': pose((0, Z), (1.2, [40, 0, 15]), (1.6, [40, 0, 15]))},
+             'cask': {'rotation': pose((0, Z), (0.6, [20, 0, 0]), (1.2, [70, 0, -20]), (1.6, [70, 0, -20])), 'position': pose((0, Z), (1.2, [0, -4, -3]), (1.6, [0, -4, -3]))},
+             'head': {'rotation': pose((0, Z), (1.2, [30, 0, -15]), (1.6, [30, 0, -15]))}}
+    return [clip('guard', 1.0, 'hold_on_last_frame', guard), clip('shove', 0.8, False, shove), clip('stagger', 2.0, True, stagger),
+            clip('death', 1.6, 'hold_on_last_frame', death)]
+
+
+def rod_slinger():
+    """Host clips: idle, walk, sprint, charge_used. Ours: throw (the right hand reaches back over the shoulder to the quiver, comes over and
+    lets go at 0.6 s), backstep (a hop back when you close in), death."""
+    throw = {'rightarm': {'rotation': pose((0, Z), (0.35, [165, 0, -10]), (0.6, [70, 0, -5]), (0.8, [40, 0, 0]), (1.0, Z))},
+             'leftarm': {'rotation': pose((0, Z), (0.35, [40, 0, 10]), (0.6, [-20, 0, 5]), (1.0, Z))},
+             'torso': {'rotation': pose((0, Z), (0.35, [10, 15, 0]), (0.6, [-12, -12, 0]), (1.0, Z))},
+             'head': {'rotation': pose((0, Z), (0.35, [-6, -15, 0]), (0.6, [4, 10, 0]), (1.0, Z))},
+             'leftleg': {'rotation': pose((0, Z), (0.35, [-10, 0, 0]), (0.6, [18, 0, 0]), (1.0, Z))},
+             'rightleg': {'rotation': pose((0, Z), (0.35, [12, 0, 0]), (0.6, [-14, 0, 0]), (1.0, Z))}}
+    backstep = {'all': {'position': pose((0, Z), (0.2, [0, 2, 3]), (0.45, [0, 0, 5]), (0.6, [0, 0, 5]))},
+                'torso': {'rotation': pose((0, Z), (0.2, [-10, 0, 0]), (0.6, Z))},
+                'leftleg': {'rotation': pose((0, Z), (0.2, [25, 0, 0]), (0.6, Z))}, 'rightleg': {'rotation': pose((0, Z), (0.2, [-20, 0, 0]), (0.6, Z))},
+                'leftarm': {'rotation': pose((0, Z), (0.2, [-30, 0, 15]), (0.6, Z))}, 'rightarm': {'rotation': pose((0, Z), (0.2, [-30, 0, -15]), (0.6, Z))}}
+    death = {'all': {'position': pose((0, Z), (0.5, [0, -2, 0]), (1.1, [0, -12, -6]), (1.5, [0, -12, -6])),
+                     'rotation': pose((0, Z), (0.5, [-10, 0, 0]), (1.1, [-85, 0, 0]), (1.5, [-85, 0, 0]))},
+             'leftarm': {'rotation': pose((0, Z), (1.1, [40, 0, 20]), (1.5, [40, 0, 20]))}, 'rightarm': {'rotation': pose((0, Z), (1.1, [40, 0, -20]), (1.5, [40, 0, -20]))}}
+    return [clip('throw', 1.0, False, throw), clip('backstep', 0.6, False, backstep), clip('death', 1.5, 'hold_on_last_frame', death)]
+
+
+def fallout_fly():
+    """Host clips: idle, walk (wings buzzing). Ours: drop (it hangs over its mark, the sac clenching, and lets the glob go at 0.6 s), death
+    (it spins down)."""
+    buzz = lambda n: wave([0, 0, 35], n * 0.1, n)
+    drop = {'body': {'rotation': pose((0, Z), (0.4, [14, 0, 0]), (0.6, [-10, 0, 0]), (0.9, Z)), 'position': pose((0, Z), (0.4, [0, 1.5, 0]), (0.6, [0, -1, 0]), (0.9, Z))},
+            'leftwing': {'rotation': buzz(9)}, 'rightwing': {'rotation': [(t, [v[0], v[1], -v[2]]) for t, v in buzz(9)]}}
+    death = {'all': {'position': pose((0, Z), (0.4, [0, 2, 0]), (1.2, [0, -10, 0]), (1.5, [0, -10, 0])),
+                     'rotation': pose((0, Z), (0.6, [0, 0, 90]), (1.2, [0, 0, 180]), (1.5, [0, 0, 180]))},
+             'leftwing': {'rotation': pose((0, Z), (1.2, [0, 0, 40]), (1.5, [0, 0, 40]))}, 'rightwing': {'rotation': pose((0, Z), (1.2, [0, 0, -40]), (1.5, [0, 0, -40]))}}
+    return [clip('drop', 0.9, False, drop), clip('death', 1.5, 'hold_on_last_frame', death)]
+
+
+def sulfur_shellback():
+    """Host clips: idle, walk, attack (a quick snap), roll. Ours: fume (it crouches and the crust heaves as the vent breathes: held by code),
+    crack (the vent struck through: it rears and shudders, held by code), death."""
+    fume = {'root': {'position': wave([0, 0.4, 0], 2.0, 2, base=(0, -2.5, 0))}, 'body': {'rotation': wave([2, 0, 1.5], 2.0, 2)},
+            'l_arm': {'rotation': hold([-20, 0, -10], 2.0)}, 'r_arm': {'rotation': hold([-20, 0, 10], 2.0)},
+            'l_leg': {'rotation': hold([20, 0, -8], 2.0)}, 'r_leg': {'rotation': hold([20, 0, 8], 2.0)}, 'tail': {'rotation': wave([4, 6, 0], 2.0, 1)}}
+    crack = {'body': {'rotation': wave([4, 5, 6], 2.0, 3, base=(14, 0, 0))}, 'root': {'position': hold([0, 1, 0], 2.0)},
+             'tail': {'rotation': wave([10, 10, 0], 2.0, 4)}}
+    death = {'root': {'position': pose((0, Z), (0.4, [0, 1, 0]), (1.1, [0, -6, 0]), (1.5, [0, -6, 0]))},
+             'body': {'rotation': pose((0, Z), (1.1, [-10, 0, 25]), (1.5, [-10, 0, 25]))},
+             'l_leg': {'rotation': pose((0, Z), (1.1, [0, 0, -50]), (1.5, [0, 0, -50]))}, 'r_leg': {'rotation': pose((0, Z), (1.1, [0, 0, 50]), (1.5, [0, 0, 50]))},
+             'l_arm': {'rotation': pose((0, Z), (1.1, [0, 0, -50]), (1.5, [0, 0, -50]))}, 'r_arm': {'rotation': pose((0, Z), (1.1, [0, 0, 50]), (1.5, [0, 0, 50]))}}
+    return [clip('fume', 2.0, True, fume), clip('crack', 2.0, True, crack), clip('death', 1.5, 'hold_on_last_frame', death)]
+
+
 ANIMS = {'shriekwing': shriekwing, 'resonant_custodian': resonant_custodian, 'gibbeted': gibbeted, 'echo_reliquary': echo_reliquary,
          'hollowmaw': hollowmaw, 'aspis_twin_shield': aspis_twin_shield, 'stymphalian_harpy': stymphalian_harpy, 'bronze_cicada': bronze_cicada,
-         'maze_scorpion': maze_scorpion, 'arachne': arachne}
+         'maze_scorpion': maze_scorpion, 'arachne': arachne,
+         'arc_spider': arc_spider, 'coffer_mimic': coffer_mimic, 'dwarven_bellows': dwarven_bellows, 'crucible_guardian': crucible_guardian,
+         'pressure_junction': pressure_junction, 'isotope_lugger': isotope_lugger, 'rod_slinger': rod_slinger, 'fallout_fly': fallout_fly,
+         'sulfur_shellback': sulfur_shellback}

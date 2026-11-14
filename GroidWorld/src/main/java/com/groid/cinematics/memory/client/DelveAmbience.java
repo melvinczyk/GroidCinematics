@@ -156,9 +156,20 @@ public final class DelveAmbience {
         }
     }
 
-    /** No name over any mob in a delve (owner 2026-11-13: "annoying and unnecessary"): elites, knacks and variants are read by their look, glow and bar. */
+    /** No name over any mob in a delve (owner 2026-11-13: "annoying and unnecessary"): elites, knacks and variants are read by their look, glow and bar.
+     *  Our own mobs never carry one anywhere (owner 2026-11-13: "every single custom mob"), save a Soul Clone (its name is whose soul it is) and the
+     *  dev lineup's labels (still, AI off, name shown on purpose). */
     @SubscribeEvent
     public static void nameTag(net.minecraftforge.client.event.RenderNameTagEvent e) {
-        if (on && !(e.getEntity() instanceof net.minecraft.world.entity.player.Player)) e.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
+        net.minecraft.world.entity.Entity m = e.getEntity();
+        if (m instanceof net.minecraft.world.entity.player.Player) return;
+        if (on || ours(m)) e.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
+    }
+
+    private static boolean ours(net.minecraft.world.entity.Entity m) {
+        if (!(m instanceof net.minecraft.world.entity.Mob) || m instanceof com.groid.cinematics.helvar.clone.SoulClone
+                || ((net.minecraft.world.entity.Mob) m).isNoAi() && m.isCustomNameVisible()) return false;
+        var key = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(m.getType());
+        return key != null && com.groid.cinematics.GroidCinematics.MOD_ID.equals(key.getNamespace());
     }
 }

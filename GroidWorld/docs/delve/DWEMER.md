@@ -39,4 +39,5 @@ Arbiter 20. The Spider Guardian's own `attack` names bones its model lacks (Meba
 ## Not done
 
 The cut regular enemies (gyro copter with a laser, hound, sentry, bellows, arc walker) were rejected as too plain. Redo them one at a time,
-kit-bashed from the Mebahel parts, by docs/MOB_ART.md.
+kit-bashed from the Mebahel parts, by docs/MOB_ART.md. Done in wave 3 (docs/delve/KIN.md): the bellows (Dwarven Bellows) and the arc walker
+(Arc Spider, two to a line), with the Coffer Mimic, Crucible Guardian and Pressure Junction; the gyro copter, hound and sentry remain.

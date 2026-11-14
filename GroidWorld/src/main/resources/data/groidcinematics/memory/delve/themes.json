@@ -3297,12 +3297,41 @@
           "cost": 2,
           "min": 0,
           "weight": 6
+        },
+        {
+          "entity": "groidcinematics:isotope_lugger",
+          "role": "defender",
+          "cost": 4,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "groidcinematics:rod_slinger",
+          "role": "ranged",
+          "cost": 3,
+          "min": 0,
+          "weight": 8
+        },
+        {
+          "entity": "groidcinematics:fallout_fly",
+          "role": "flyer",
+          "cost": 2,
+          "min": 0,
+          "weight": 7
+        },
+        {
+          "entity": "groidcinematics:sulfur_shellback",
+          "role": "support",
+          "cost": 4,
+          "min": 1,
+          "weight": 5
         }
       ],
       "elites": [
         "skarrier_mobs:viruleon",
         "alexscaves:nucleeper",
-        "more_critters:amalgam"
+        "more_critters:amalgam",
+        "groidcinematics:isotope_lugger"
       ],
       "flow": {
         "link_min": 1,
@@ -10184,12 +10213,48 @@
           "cost": 7,
           "min": 1,
           "weight": 4
+        },
+        {
+          "entity": "groidcinematics:arc_spider",
+          "role": "disruptor",
+          "cost": 3,
+          "min": 0,
+          "weight": 7
+        },
+        {
+          "entity": "groidcinematics:coffer_mimic",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 3
+        },
+        {
+          "entity": "groidcinematics:dwarven_bellows",
+          "role": "support",
+          "cost": 3,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:crucible_guardian",
+          "role": "brute",
+          "cost": 6,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:pressure_junction",
+          "role": "ranged",
+          "cost": 4,
+          "min": 1,
+          "weight": 3
         }
       ],
       "elites": [
         "groidcinematics:myth_automaton",
         "groidcinematics:mb_dwarven_spider_guardian",
-        "groidcinematics:brass_roller"
+        "groidcinematics:brass_roller",
+        "groidcinematics:crucible_guardian"
       ],
       "flow": {
         "link_min": 1,

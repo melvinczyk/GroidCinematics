@@ -47,6 +47,20 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<MazeScorpion>> MAZE_SCORPION = add("maze_scorpion", MazeScorpion::new, 1.6f, 1.2f, MazeScorpion::attributes);
     public static final RegistryObject<EntityType<Arachne>> ARACHNE = add("arachne", Arachne::new, 3.0f, 2.4f, Arachne::attributes);
 
+    // ---- the Dwemer Ruin ----
+    public static final RegistryObject<EntityType<ArcSpider>> ARC_SPIDER = add("arc_spider", ArcSpider::new, 1.3f, 0.9f, ArcSpider::attributes);
+    public static final RegistryObject<EntityType<CofferMimic>> COFFER_MIMIC = add("coffer_mimic", CofferMimic::new, 1.0f, 1.6f, CofferMimic::attributes);
+    public static final RegistryObject<EntityType<DwarvenBellows>> DWARVEN_BELLOWS = add("dwarven_bellows", DwarvenBellows::new, 0.8f, 2.3f, DwarvenBellows::attributes);
+    public static final RegistryObject<EntityType<CrucibleGuardian>> CRUCIBLE_GUARDIAN = add("crucible_guardian", CrucibleGuardian::new, 1.6f, 1.9f, CrucibleGuardian::attributes);
+    public static final RegistryObject<EntityType<PressureJunction>> PRESSURE_JUNCTION = add("pressure_junction", PressureJunction::new, 1.4f, 1.6f, PressureJunction::attributes);
+
+    // ---- the Toxic Caves ----
+    public static final RegistryObject<EntityType<IsotopeLugger>> ISOTOPE_LUGGER = add("isotope_lugger", IsotopeLugger::new, 1.1f, 2.0f, IsotopeLugger::attributes);
+    public static final RegistryObject<EntityType<RodSlinger>> ROD_SLINGER = add("rod_slinger", RodSlinger::new, 0.6f, 2.0f, RodSlinger::attributes);
+    public static final RegistryObject<EntityType<FalloutFly>> FALLOUT_FLY = add("fallout_fly", FalloutFly::new, 0.8f, 0.7f, FalloutFly::attributes);
+    public static final RegistryObject<EntityType<SulfurShellback>> SULFUR_SHELLBACK = add("sulfur_shellback", SulfurShellback::new, 1.2f, 1.6f, SulfurShellback::attributes);
+    public static final RegistryObject<EntityType<FalloutIncarnation>> FALLOUT_INCARNATION = add("fallout_incarnation", FalloutIncarnation::new, 1.6f, 4.0f, FalloutIncarnation::attributes);
+
     private KinFoes() {}
 
     public static void init(IEventBus modBus) {

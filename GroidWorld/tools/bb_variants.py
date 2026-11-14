@@ -81,8 +81,7 @@ def host_anims(vid):
     import kin_models as K
     import jar_hosts
     if vid in K.MODELS:
-        K.hosts()
-        return jar_hosts.files(K.HOST[vid])[2]
+        return K.anim_file(vid)
     if vid not in W.MODELS:
         return None
     jar_hosts.load_candidates()

@@ -1331,6 +1331,28 @@
       ]
     },
     {
+      "id": "toxic_fallout",
+      "name": "Fallout Incarnation",
+      "title": "The Waste Given Form",
+      "entity": "groidcinematics:fallout_incarnation",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its core runs hot.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "keep_warden_old",
       "name": "The Keep's Warden",
       "title": "Blind, and Listening",
@@ -4946,12 +4968,14 @@
     "toxic": {
       "element": "toxic",
       "minibosses": [
+        "toxic_fallout",
         "blighted_executioner",
         "containment_prowler",
         "cave_brainiac",
         "toxic_mutant_zombie"
       ],
       "guardians": [
+        "toxic_fallout",
         "blighted_executioner",
         "containment_prowler",
         "cave_brainiac"

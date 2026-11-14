@@ -81,5 +81,15 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         e.registerEntityRenderer(KinFoes.BRONZE_CICADA.get(), c -> new KinRenderer<>(c, "bronze_cicada", 1.2f, 0.4f, true));
         e.registerEntityRenderer(KinFoes.MAZE_SCORPION.get(), c -> new KinRenderer<>(c, "maze_scorpion", 1.2f, 0.8f, true));
         e.registerEntityRenderer(KinFoes.ARACHNE.get(), c -> new KinRenderer<>(c, "arachne", 2.2f, 1.6f, true));
+        e.registerEntityRenderer(KinFoes.ARC_SPIDER.get(), c -> new KinRenderer<>(c, "arc_spider", 1.0f, 0.7f, true));
+        e.registerEntityRenderer(KinFoes.COFFER_MIMIC.get(), c -> new KinRenderer<>(c, "coffer_mimic", 1.3f, 0.6f, true));
+        e.registerEntityRenderer(KinFoes.DWARVEN_BELLOWS.get(), c -> new KinRenderer<>(c, "dwarven_bellows", 0.85f, 0.5f, true));
+        e.registerEntityRenderer(KinFoes.CRUCIBLE_GUARDIAN.get(), c -> new KinRenderer<>(c, "crucible_guardian", 1.0f, 1.0f, true));
+        e.registerEntityRenderer(KinFoes.PRESSURE_JUNCTION.get(), c -> new KinRenderer<>(c, "pressure_junction", 1.4f, 0.8f, true));
+        e.registerEntityRenderer(KinFoes.ISOTOPE_LUGGER.get(), c -> new KinRenderer<>(c, "isotope_lugger", 1.0f, 0.6f, true));
+        e.registerEntityRenderer(KinFoes.ROD_SLINGER.get(), c -> new KinRenderer<>(c, "rod_slinger", 1.0f, 0.4f, true));
+        e.registerEntityRenderer(KinFoes.FALLOUT_FLY.get(), c -> new KinRenderer<>(c, "fallout_fly", 1.6f, 0.3f, true));
+        e.registerEntityRenderer(KinFoes.SULFUR_SHELLBACK.get(), c -> new KinRenderer<>(c, "sulfur_shellback", 1.0f, 0.7f, true));
+        e.registerEntityRenderer(KinFoes.FALLOUT_INCARNATION.get(), c -> new KinRenderer<>(c, "fallout_incarnation", 0.9f, 1.2f, true));
     }
 }
