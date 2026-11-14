@@ -27,7 +27,6 @@ public final class RemnantCommands {
                     if (r == null) return 0;
                     return RemnantDirector.wake(r, ctx.getSource().getPlayer(), true) ? 1 : 0;
                 }))
-                .then(Commands.literal("pyramid").executes(ctx -> pyramid(ctx.getSource())))
                 .then(Commands.literal("death").executes(ctx -> {
                     var r = nearest(ctx.getSource());
                     if (r == null) return 0;
@@ -44,37 +43,4 @@ public final class RemnantCommands {
         return r;
     }
 
-    private static int pyramid(CommandSourceStack src) throws CommandSyntaxException {
-        ServerPlayer p = src.getPlayerOrException();
-        ServerLevel level = p.serverLevel();
-        BlockPos at = p.blockPosition();
-        // the whole Cursed Pyramid, as it generates (the deep superflat of AutoShot is desert, which the structure needs)
-        src.getServer().getCommands().performPrefixedCommand(src, "place structure cataclysm:cursed_pyramid " + at.getX() + " " + at.getY() + " " + at.getZ());
-        var r = nearest(src);
-        if (r == null) return 0;
-        // the structure's data markers stay behind when it is placed by command (purple-and-black cubes): clear them
-        BlockPos rc = r.blockPosition();
-        for (BlockPos q : BlockPos.betweenClosed(rc.offset(-30, -12, -30), rc.offset(30, 14, 30))) {
-            if (level.getBlockState(q).is(net.minecraft.world.level.block.Blocks.STRUCTURE_BLOCK)) level.setBlock(q, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
-        }
-        // before it: the nearest open spot ten or so blocks off, with the floor under it
-        BlockPos rp = r.blockPosition();
-        BlockPos best = null;
-        double bestD = 1e9;
-        for (BlockPos q : BlockPos.betweenClosed(rp.offset(-16, -3, -16), rp.offset(16, 3, 16))) {
-            if (!level.getBlockState(q).isAir() || !level.getBlockState(q.above()).isAir() || level.getBlockState(q.below()).isAir()) continue;
-            double d = Math.abs(Math.sqrt(q.distSqr(rp)) - 11);
-            if (d < bestD) {
-                bestD = d;
-                best = q.immutable();
-            }
-        }
-        if (best == null) best = rp.above(2);
-        double dx = rp.getX() - best.getX(), dz = rp.getZ() - best.getZ();
-        float yaw = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90);
-        p.teleportTo(level, best.getX() + 0.5, best.getY(), best.getZ() + 0.5, yaw, 5F);
-        final BlockPos fr = rp;
-        src.sendSuccess(() -> Component.literal("Remnant at " + fr.toShortString() + " size " + r.getBbWidth() + " x " + r.getBbHeight() + " eye " + r.getEyeHeight()), false);
-        return 1;
-    }
 }

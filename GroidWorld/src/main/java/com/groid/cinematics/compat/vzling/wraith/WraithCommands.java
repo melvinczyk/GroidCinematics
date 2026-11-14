@@ -35,15 +35,6 @@ final class WraithCommands {
                     level.addFreshEntity(boss);
                     src.sendSuccess(() -> Component.literal("The Ancient Wraith rises."), true);
                     return 1;
-                }))
-                .then(Commands.literal("cleanup").executes(ctx -> {
-                    ServerLevel level = ctx.getSource().getLevel();
-                    List<Entity> found = new ArrayList<>();
-                    for (Entity e : level.getAllEntities()) if (e instanceof AncientWraithEntity || e instanceof SoulSkeletonEntity) found.add(e);
-                    found.forEach(Entity::discard);
-                    int n = found.size();
-                    ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " from this dimension."), true);
-                    return n;
                 })));
     }
 }

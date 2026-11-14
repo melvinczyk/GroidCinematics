@@ -57,15 +57,6 @@ public final class InfinityGolemBoot {
             src.sendSuccess(() -> Component.literal("The Infinity Golem rises."), true);
             return 1;
         }));
-        d.then(Commands.literal("cleanup").executes(ctx -> {
-            ServerLevel level = ctx.getSource().getLevel();
-            List<Entity> found = new ArrayList<>();
-            for (Entity e : level.getAllEntities()) if (e instanceof InfinityGolemEntity) found.add(e);
-            for (Entity e : found) e.discard();
-            int n = found.size();
-            ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " Infinity Golem(s) from this dimension."), true);
-            return n;
-        }));
         root.then(d);
     }
 

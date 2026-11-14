@@ -19,10 +19,6 @@ public final class HadeanCommands {
                     var e = nearest(ctx.getSource());
                     return e != null && HadeanDirector.wake(e) ? 1 : 0;
                 }))
-                .then(Commands.literal("look").executes(ctx -> {
-                    var e = nearest(ctx.getSource());
-                    return e != null && HadeanDirector.look(e) ? 1 : 0;
-                }))
                 .then(Commands.literal("death").executes(ctx -> {
                     var e = nearest(ctx.getSource());
                     if (e == null) return 0;

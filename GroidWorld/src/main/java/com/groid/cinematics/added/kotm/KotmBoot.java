@@ -109,15 +109,6 @@ public final class KotmBoot {
             src.sendSuccess(() -> Component.literal(n.getName().getString() + ": " + move), false);
             return 1;
         })));
-        d.then(Commands.literal("cleanup").executes(ctx -> {
-            ServerLevel level = ctx.getSource().getLevel();
-            List<Entity> found = new ArrayList<>();
-            for (Entity e : level.getAllEntities()) if (e instanceof KotmBeast || e instanceof KingGumborahEntity) found.add(e);
-            found.forEach(Entity::discard);
-            int n = found.size();
-            ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " KOTM mobs from this dimension."), true);
-            return n;
-        }));
         root.then(d);
     }
 

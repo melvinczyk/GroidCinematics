@@ -66,28 +66,6 @@ public final class AsterionBoot {
             src.sendSuccess(() -> Component.literal("The Minotaur comes through the north gate."), true);
             return 1;
         } catch (RuntimeException | Error e) { com.groid.cinematics.GroidCinematics.LOG.error("[asterion] fight failed", e); throw e; } }));
-        d.then(Commands.literal("ruins").then(Commands.argument("piece", com.mojang.brigadier.arguments.StringArgumentType.word())
-                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(List.of("courtyard", "gatehouse", "collapsed_dwelling"), b))
-                .executes(ctx -> {
-                    CommandSourceStack src = ctx.getSource();
-                    String piece = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "piece");
-                    var template = src.getLevel().getStructureManager().get(Asterion.res("ruins/" + piece));
-                    if (template.isEmpty()) { src.sendFailure(Component.literal("No such ruin: " + piece)); return 0; }
-                    net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(src.getPosition());
-                    template.get().placeInWorld(src.getLevel(), at, at, new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setIgnoreEntities(true).setKeepLiquids(false), src.getLevel().getRandom(), 2);
-                    src.sendSuccess(() -> Component.literal("Placed the " + piece + " ruin at " + at.toShortString() + "."), true);
-                    return 1;
-                })));
-        d.then(Commands.literal("cleanup").executes(ctx -> {
-            ServerLevel level = ctx.getSource().getLevel();
-            List<Entity> found = new ArrayList<>();
-            for (Entity e : level.getAllEntities()) if (e instanceof MinotaurEntity || e instanceof MinotaurAxeEntity) found.add(e);
-            for (Entity e : found) e.discard();
-            WorldGenerator.disarmBossArena();
-            int n = found.size();
-            ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " Asterion entit" + (n == 1 ? "y" : "ies") + " from this dimension."), true);
-            return n;
-        }));
         root.then(d);
     }
 }

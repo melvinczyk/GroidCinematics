@@ -38,22 +38,7 @@ public final class ObliteratorCommands {
 
     public static void register(LiteralArgumentBuilder<CommandSourceStack> root) {
         root.then(Commands.literal("obliterator")
-                .then(Commands.literal("state").then(Commands.argument("n", IntegerArgumentType.integer(0, 62)).executes(ctx -> {
-                    var m = nearest(ctx.getSource());
-                    if (m == null) return 0;
-                    m.setAttackState(IntegerArgumentType.getInteger(ctx, "n"));
-                    return 1;
-                })))
                 .then(Commands.literal("wake").executes(ctx -> wake(ctx.getSource())))
-                // dev: the real Space Station where you stand, the real summon (the Eye Crystal used on the real machine), a re-formed boss, a look at the machine
-                .then(Commands.literal("station").executes(ctx -> station(ctx.getSource())))
-                .then(Commands.literal("crystal").executes(ctx -> crystal(ctx.getSource())))
-                .then(Commands.literal("bare").executes(ctx -> bare(ctx.getSource())))
-                .then(Commands.literal("look").then(Commands.argument("dx", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg())
-                        .then(Commands.argument("dy", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg())
-                                .then(Commands.argument("dz", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg()).executes(ctx -> look(ctx.getSource(),
-                                        com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(ctx, "dx"), com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(ctx, "dy"),
-                                        com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(ctx, "dz")))))))
                 .then(Commands.literal("p2").executes(ctx -> phase(ctx.getSource(), 2)))
                 .then(Commands.literal("p3").executes(ctx -> phase(ctx.getSource(), 48)))
                 .then(Commands.literal("death").executes(ctx -> {
@@ -67,12 +52,6 @@ public final class ObliteratorCommands {
                     m.addDamage(1.0E9F, m.damageSources().genericKill());
                     ctx.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("hp " + m.getHealth() + " dying " + m.isDeadOrDying() + " state " + m.getAttackState()), false);
                     return 1;
-                }))
-                .then(Commands.literal("clear").executes(ctx -> {
-                    var pos = ctx.getSource().getPosition();
-                    var all = ctx.getSource().getLevel().getEntitiesOfClass(TheObliteratorEntity.class, new AABB(pos, pos).inflate(300));
-                    all.forEach(net.minecraft.world.entity.Entity::discard);
-                    return all.size();
                 })));
     }
 
@@ -126,54 +105,4 @@ public final class ObliteratorCommands {
         return best;
     }
 
-    private static int station(CommandSourceStack src) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        var p = src.getPlayerOrException();
-        ServerLevel level = p.serverLevel();
-        BlockPos at = p.blockPosition();
-        src.getServer().getCommands().performPrefixedCommand(src.withPermission(4).withSuppressedOutput(), "place structure legendary_monsters:space_station " + at.getX() + " " + at.getY() + " " + at.getZ());
-        lastMachine = findMachine(level, at, 24);
-        com.groid.cinematics.GroidCinematics.LOG.info("[obl] station placed at {}, machine {}", at, lastMachine);
-        return lastMachine == null ? 0 : 1;
-    }
-
-    /** Dev: stands {@code d} from the machine, facing it. */
-    private static int look(CommandSourceStack src, double dx, double dy, double dz) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        var p = src.getPlayerOrException();
-        BlockPos m = lastMachine != null ? lastMachine : findMachine(p.serverLevel(), p.blockPosition(), 24);
-        if (m == null) return 0;
-        Vec3 c = Vec3.atCenterOf(m).add(0, 1, 0), eye = c.add(dx, dy, dz), d = c.subtract(eye);
-        float yaw = (float) (Math.toDegrees(Math.atan2(d.z, d.x)) - 90), pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z)));
-        p.teleportTo(p.serverLevel(), eye.x, eye.y - 1.62, eye.z, yaw, pitch);
-        return 1;
-    }
-
-    /** Dev: the real summon: an Eye Crystal in the hand, used on the machine, as a player does it. */
-    private static int crystal(CommandSourceStack src) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        var p = src.getPlayerOrException();
-        ServerLevel level = p.serverLevel();
-        BlockPos m = findMachine(level, p.blockPosition(), 3);
-        if (m == null) m = lastMachine;
-        if (m == null) {
-            src.sendFailure(net.minecraft.network.chat.Component.literal("No Teleport Machine near."));
-            return 0;
-        }
-        ItemStack crystal = new ItemStack(net.miauczel.legendary_monsters.item.ModItems.EYE_CRYSTAL.get(), 2);
-        p.setItemInHand(InteractionHand.MAIN_HAND, crystal);
-        var r = p.gameMode.useItemOn(p, level, crystal, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(m).add(0, 0.4, 0), Direction.UP, m, false));
-        com.groid.cinematics.GroidCinematics.LOG.info("[obl] crystal used on {}: {}", m, r);
-        return 1;
-    }
-
-    /** Dev: a bare re-formed boss at the machine, as the Entity Respawner makes one (no state, no spawn, tagged). */
-    private static int bare(CommandSourceStack src) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        var p = src.getPlayerOrException();
-        ServerLevel level = p.serverLevel();
-        BlockPos m = lastMachine != null ? lastMachine : p.blockPosition();
-        var e = net.miauczel.legendary_monsters.entity.ModEntities.THE_OBLITERATOR.get().create(level);
-        if (e == null) return 0;
-        e.setPos(m.getX() + 0.5, m.getY() + 1, m.getZ() + 0.5);
-        e.addTag("create-from-soul-entity");
-        level.addFreshEntity(e);
-        return 1;
-    }
 }

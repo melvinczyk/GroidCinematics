@@ -138,15 +138,6 @@ public final class AntarchyBoot {
             return 1;
         })));
         d.then(summon);
-        d.then(Commands.literal("cleanup").executes(ctx -> {
-            List<Entity> found = new ArrayList<>();
-            for (Entity e : ctx.getSource().getLevel().getAllEntities())
-                if (e.getType().builtInRegistryHolder().key().location().getPath().startsWith("antarchy_")) found.add(e);
-            found.forEach(Entity::discard);
-            int n = found.size();
-            ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " Antarchy entities from this dimension."), true);
-            return n;
-        }));
         // the bosses on the brain (docs/ANTARCHY_OVERHAUL.md): force a move by name on the nearest one; "list" names them
         d.then(Commands.literal("move").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
             CommandSourceStack src = ctx.getSource();
