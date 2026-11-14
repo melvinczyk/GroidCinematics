@@ -109,7 +109,7 @@ public final class DreadMusic {
     /** Minecraft's own music does not start in the memory dimension. */
     @SubscribeEvent
     public static void silence(PlaySoundEvent e) {
-        if (e.getSound() != null && e.getSound().getSource() == SoundSource.MUSIC && inMemory()) e.setSound(null);
+        if (e.getSound() != null && e.getSound().getSource() == SoundSource.MUSIC && inMemory() && !HallClient.ours(e.getSound())) e.setSound(null);
     }
 
     @SubscribeEvent

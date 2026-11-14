@@ -17,10 +17,21 @@ public final class MemoryEntities {
     public static final RegistryObject<EntityType<ShyGuy>> SHY_GUY = ENTITIES.register("shy_guy", () -> EntityType.Builder.<ShyGuy>of(ShyGuy::new, MobCategory.MONSTER)
             .sized(0.9F, 3.0F).fireImmune().noSave().clientTrackingRange(12).updateInterval(2).build("groidcinematics:shy_guy"));
 
+    private static final DeferredRegister<net.minecraft.world.effect.MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, GroidCinematics.MOD_ID);
+    /** A Memory Hall fight's daylight (docs/delve/MEMORY_HALL.md): no icon, no effect of its own; the client lights the world as by day while it lasts. */
+    public static final RegistryObject<net.minecraft.world.effect.MobEffect> DAYLIGHT = EFFECTS.register("memory_daylight",
+            () -> new net.minecraft.world.effect.MobEffect(net.minecraft.world.effect.MobEffectCategory.NEUTRAL, 0xF2C46D) {
+                @Override
+                public java.util.List<net.minecraft.world.item.ItemStack> getCurativeItems() {
+                    return new java.util.ArrayList<>();
+                }
+            });
+
     private MemoryEntities() {}
 
     static void init(IEventBus bus) {
         ENTITIES.register(bus);
+        EFFECTS.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(SHY_GUY.get(), ShyGuy.attributes().build()));
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ShyGuyRenderer.register(bus));
     }

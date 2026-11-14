@@ -2916,5 +2916,6 @@
   "weapon.groidcinematics.soul_great_sword.1.1": "Thrown Daggers: three, four, then three more",
   "weapon.groidcinematics.soul_great_sword.form.0": "Lit with souls",
   "weapon.groidcinematics.soul_great_sword.form.1": "Omen",
-  "weapon.groidcinematics.soul_great_sword.switch": "Turn the blade: souls or omen"
+  "weapon.groidcinematics.soul_great_sword.switch": "Turn the blade: souls or omen",
+  "effect.groidcinematics.memory_daylight": "Memory Daylight"
 }

@@ -65,8 +65,8 @@ public final class Hall {
     record Ground(List<ResourceLocation> templates, List<BlockPos> offsets, @Nullable ResourceLocation processors, int px, int pz, BlockPos size, boolean bossInside, int bx, int bz) {}
 
     /** {@code legend}: a Legendary Boss's id (added/legend): the fight is its Monument and trial (LegendArena), the legend stepping out of its statue. */
-    /** {@code souls}: what a fight costs; {@code world}: a world memory (the Devourer: open sky, no arena). */
-    public record Shrine(int souls, boolean world, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend) {
+    /** {@code souls}: what a fight costs; {@code world}: a world memory (the Devourer: open sky); {@code daylight}: fought by day (golden hour), unless its arena is a night one. */
+    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend) {
         boolean sealed() {
             return boss == null || !ForgeRegistries.ENTITY_TYPES.containsKey(boss);
         }
@@ -86,6 +86,7 @@ public final class Hall {
         int paid;                           // souls paid for the fight under way
         boolean ascended, pendingAscended;
         int slot = -1, gone;
+        boolean awaiting;                   // its summon brings it later (the Devourer's ritual): looked for each tick, up to 20 s
         BlockPos arena;
         @Nullable Ground ground;
         @Nullable com.groid.cinematics.added.legend.arena.LegendArena.Fight legend;   // a legend's Monument: its boss steps out a moment after the start
@@ -118,7 +119,7 @@ public final class Hall {
                 JsonObject s = e.getAsJsonObject();
                 String boss = s.get("boss").getAsString();
                 int souls = s.has("souls") ? s.get("souls").getAsInt() : 100;
-                shrines.add(new Shrine(souls, s.has("world") && s.get("world").getAsBoolean(), boss.isEmpty() ? null : new ResourceLocation(boss), s.get("name").getAsString(), rel(s.getAsJsonArray("pos")),
+                shrines.add(new Shrine(souls, s.has("world") && s.get("world").getAsBoolean(), !(s.has("night") && s.get("night").getAsBoolean()), boss.isEmpty() ? null : new ResourceLocation(boss), s.get("name").getAsString(), rel(s.getAsJsonArray("pos")),
                         s.has("summon") ? s.get("summon").getAsString() : "", s.has("arena") && s.getAsJsonObject("arena").has("pieces") ? ground(s.getAsJsonObject("arena")) : null,
                         s.has("arena") && s.getAsJsonObject("arena").has("legend") ? s.getAsJsonObject("arena").get("legend").getAsString() : null));
             }
@@ -464,6 +465,18 @@ public final class Hall {
             p.teleportTo(mem, start.getX() + 0.5, start.getY(), start.getZ() + 0.5, 180f, 0f);
             boss = s.ground.bossInside() ? found(mem, s, new AABB(c, c.offset(s.ground.size()))) : null;
             if (boss == null) boss = summon(mem, s, floor(mem, c.offset(s.ground.bx(), 0, s.ground.bz()), s.ground.size().getY()));
+            if (boss == null && !s.summon.isEmpty()) {                            // a summon that takes its time: the fight begins, the boss is awaited
+                v.fighting = s;
+                v.paid = paid;
+                v.boss = null;
+                v.awaiting = true;
+                v.start = p.server.overworld().getGameTime();
+                v.gone = 0;
+                Records.of(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss).tries++;
+                Records.changed(p.server);
+                announce(p, mem, s, asc);
+                return;
+            }
         } else {
             if (world) platform(mem, o, Blocks.DEEPSLATE_TILES.defaultBlockState());
             else Arena.build(mem, o);
@@ -499,6 +512,7 @@ public final class Hall {
     }
 
     private static void announce(ServerPlayer p, ServerLevel mem, Shrine s, boolean asc) {
+        if (s.daylight) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MemoryEntities.DAYLIGHT.get(), FIGHT_LIMIT + 20 * 60, 0, false, false, false));
         title(p, Component.literal((asc ? "Ascended " : "") + s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.DARK_RED),
                 Component.literal("A memory, one on one").withStyle(ChatFormatting.GRAY));
         mem.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, asc ? 0.6f : 0.8f);
@@ -594,6 +608,7 @@ public final class Hall {
         v.boss = null;
         v.paid = 0;
         v.ascended = false;
+        v.awaiting = false;
     }
 
     private static void clear(ServerLevel mem, Visit v, boolean world) {
@@ -665,7 +680,18 @@ public final class Hall {
         for (Visit v : new ArrayList<>(VISITS.values())) {
             ServerPlayer p = server.getPlayerList().getPlayer(v.player);
             if (p == null || mem == null) continue;
-            if (v.fighting != null && v.boss == null && v.legend != null) {     // waiting for the legend to step out of its statue
+            if (v.fighting != null && v.boss == null && v.awaiting) {           // a summon still on its way
+                LivingEntity b = v.arena == null ? null : found(mem, v.fighting, new AABB(v.arena).inflate(160));
+                if (b != null) {
+                    v.awaiting = false;
+                    v.boss = b.getUUID();
+                    if (b instanceof Mob m) m.setTarget(p);
+                    start(p, b, v.ascended);
+                } else if (now - v.start > 20 * 20) {
+                    addSouls(p, v.paid);
+                    lost(p, v, "The memory would not come. Your souls are kept.");
+                }
+            } else if (v.fighting != null && v.boss == null && v.legend != null) {     // waiting for the legend to step out of its statue
                 LivingEntity b = v.legend.boss();
                 if (b != null) {
                     b.addTag(MemoryRealm.TAG);
