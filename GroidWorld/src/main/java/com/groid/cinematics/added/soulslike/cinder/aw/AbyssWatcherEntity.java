@@ -651,7 +651,8 @@ public final class AbyssWatcherEntity extends CinderBossEntity {
          for(Entity e : fighters2) {
             if (e instanceof ServerPlayer sp) {
                sp.connection.send(new ClientboundSetTitlesAnimationPacket(30, 60, 30));
-               sp.connection.send(new ClientboundSetTitleTextPacket(Component.literal("LORD OF CINDER FALLEN").withStyle(ChatFormatting.GOLD)));
+               if (sp.level().dimension() != com.groid.cinematics.memory.MemoryRealm.DIM)   // GROID: no words on screen in a memory
+                  sp.connection.send(new ClientboundSetTitleTextPacket(Component.literal("LORD OF CINDER FALLEN").withStyle(ChatFormatting.GOLD)));
             }
          }
 

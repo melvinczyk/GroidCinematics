@@ -1,5 +1,5 @@
 """The Cinder arenas out of Souls Like Bosses 1.1.2 (an extracted jar folder), cut to the boss room like Melkor's Keep was:
-the Catacombs of Carthus (Abyss Watchers: the first four pieces, the arena is the fourth), the Kiln of the First Flame (Soul of Cinder: its first two pieces,
+the Catacombs of Carthus (Abyss Watchers: the first four pieces, the arena is the fourth), the Kiln of the First Flame (Soul of Cinder: whole, its ten pieces;
 the arena marker and the fog wall are in the second) and Lothric Castle (the three tiles around his gate and their foundations). Pieces we leave out keep
 their template pool, as one empty element, so the jigsaw blocks that point at them place nothing. Never world-generated (no structure set): a memory or
 `/groid soulslike arena` places them. Usage: python tools/port_cinder_structures.py <extracted jar dir>."""
@@ -14,7 +14,7 @@ fix = lambda s: P.rewrite_ref(s, NS, "cinder", NAMES, {})
 # structure -> (all pools in the original, the pieces we keep)
 CUT = {
     "catacombs_of_carthus": ([str(i) for i in range(1, 9)], ["1", "2", "3", "4"]),
-    "kiln_of_the_first_flame": ([str(i) for i in range(1, 11)], ["1", "2"]),
+    "kiln_of_the_first_flame": ([str(i) for i in range(1, 11)], [str(i) for i in range(1, 11)]),   # whole: two pieces cut its ring in half (owner, 2026-11-14)
     "lothric_castle": ([f"t_{a}_{b}_{c}" for a in range(4) for b in range(2) for c in range(5)],
                        ["t_1_1_0", "t_1_1_1", "t_1_1_2", "t_1_0_0", "t_1_0_1", "t_1_0_2"]),
 }

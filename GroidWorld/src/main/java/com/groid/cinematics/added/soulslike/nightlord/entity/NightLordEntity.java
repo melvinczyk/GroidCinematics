@@ -448,7 +448,7 @@ implements GeoEntity {
         for (ServerPlayer player : serverLevel.players()) {
             if (this.distanceTo((Entity)player) > 75.0f) continue;
             player.connection.send((Packet)times);
-            player.connection.send((Packet)title);
+            if (player.level().dimension() != com.groid.cinematics.memory.MemoryRealm.DIM) player.connection.send((Packet)title);   // GROID: no words on screen in a memory
         }
         if (sound != null) {
             serverLevel.playSound(null, this.blockPosition(), sound, SoundSource.VOICE, 0.5f, 0.5f);

@@ -812,7 +812,8 @@ public final class LothricEntity extends CinderBossEntity {
          for(ServerPlayer p : sl.players()) {
             if (!(p.distanceTo(this) > 75.0F) && FightScores.get(p, "in_boss_fight") == 1) {
                p.connection.send(new ClientboundSetTitlesAnimationPacket(30, 60, 30));
-               p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("LORD OF CINDER FALLEN").withStyle(ChatFormatting.GOLD)));
+               if (p.level().dimension() != com.groid.cinematics.memory.MemoryRealm.DIM)   // GROID: no words on screen in a memory
+                  p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("LORD OF CINDER FALLEN").withStyle(ChatFormatting.GOLD)));
                CinderArenas.grant(p, "defeat_lothric");
             }
          }

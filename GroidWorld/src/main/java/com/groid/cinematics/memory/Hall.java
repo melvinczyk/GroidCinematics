@@ -67,9 +67,12 @@ public final class Hall {
      * A boss's own mod arena built whole (OwnArenas): {@code kind} "structure" (a jigsaw structure {@code id}; its centre the {@code marker} it carries or
      * {@code local} in its first piece), "tree" (the Tree of Light's crown) or "minotaur" (Asterion's catacomb arena, delve/MinotaurBout). The player starts
      * {@code px, pz} from the centre, the boss {@code bx, bz}; {@code ownBoss}: the arena's own script brings the boss (the Cinder markers), so none is summoned.
+     * {@code anchor}: an entity the structure carries that marks its fight (2026-11-14): the arena's centre is the floor under it, the player starts {@code pz}
+     * in front of it; with {@code ownBoss} it is the boss (the Tree of Light's Nightlord), else it is removed and the boss summoned where it stood (Melkor's
+     * Keep carries 1.0.4's Melkor; the Time Eraser, his rewrite, is fought there instead).
      * {@code terrain} (on a plain plot): "sand", a deep sand floor a burrower can swim in (the Sand Maw); "water", a deep pool in a stone shore (the Deep Mother).
      */
-    record Own(String kind, @Nullable ResourceLocation id, @Nullable String marker, @Nullable BlockPos local, int px, int pz, int bx, int bz, boolean ownBoss) {}
+    record Own(String kind, @Nullable ResourceLocation id, @Nullable String marker, @Nullable BlockPos local, int px, int pz, int bx, int bz, boolean ownBoss, @Nullable ResourceLocation anchor) {}
 
     public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own, boolean pale, String terrain) {
         public boolean sealed() {
@@ -136,7 +139,8 @@ public final class Hall {
         var lo = a.has("local") ? a.getAsJsonArray("local") : null;
         return new Own(a.get("kind").getAsString(), a.has("id") ? new ResourceLocation(a.get("id").getAsString()) : null, a.has("marker") ? a.get("marker").getAsString() : null,
                 lo == null ? null : new BlockPos(lo.get(0).getAsInt(), lo.get(1).getAsInt(), lo.get(2).getAsInt()), pl == null ? 0 : pl.get(0).getAsInt(), pl == null ? 12 : pl.get(1).getAsInt(),
-                bo == null ? 0 : bo.get(0).getAsInt(), bo == null ? 0 : bo.get(1).getAsInt(), a.has("own_boss") && a.get("own_boss").getAsBoolean());
+                bo == null ? 0 : bo.get(0).getAsInt(), bo == null ? 0 : bo.get(1).getAsInt(), a.has("own_boss") && a.get("own_boss").getAsBoolean(),
+                a.has("anchor") ? new ResourceLocation(a.get("anchor").getAsString()) : null);
     }
 
     private static Ground ground(JsonObject a) {
@@ -511,6 +515,7 @@ public final class Hall {
                 }
             } else {
                 OwnArenas.Placed pl = a.kind().equals("tree") ? OwnArenas.tree(mem, o) : OwnArenas.structure(mem, a.id(), o, a.marker(), a.local());
+                LivingEntity anchor = pl == null || a.anchor() == null ? null : OwnArenas.anchor(mem, pl.box(), a.anchor());
                 if (pl == null) {
                     GroidCinematics.LOG.warn("[hall] {}'s arena {} could not be placed", s.name, a.id());
                     clear(mem, v, false);
@@ -521,9 +526,28 @@ public final class Hall {
                 v.ownBox = pl.box();
                 v.arena = pl.center();
                 int h = pl.box().maxY() - pl.box().minY();
-                BlockPos start = floor(mem, new BlockPos(pl.center().getX() + a.px(), pl.box().minY(), pl.center().getZ() + a.pz()), h);
-                p.teleportTo(mem, start.getX() + 0.5, start.getY(), start.getZ() + 0.5, a.pz() > 0 ? 180f : 0f, 0f);
-                boss = a.ownBoss() ? null : summon(mem, s, floor(mem, new BlockPos(pl.center().getX() + a.bx(), pl.box().minY(), pl.center().getZ() + a.bz()), h));
+                if (anchor != null) {                                              // the fight is where the structure's own boss stands
+                    BlockPos at = OwnArenas.ground(mem, anchor.blockPosition());
+                    v.arena = at;
+                    float yaw = anchor.getYRot();
+                    double fx = -Math.sin(Math.toRadians(yaw)), fz = Math.cos(Math.toRadians(yaw));
+                    BlockPos start = OwnArenas.stand(mem, at, fx * Math.abs(a.pz()), fz * Math.abs(a.pz()));
+                    p.teleportTo(mem, start.getX() + 0.5, start.getY(), start.getZ() + 0.5, yaw + 180f, 0f);
+                    if (a.ownBoss()) {
+                        boss = anchor;
+                        boss.addTag(MemoryRealm.TAG);
+                        if (boss instanceof Mob m) m.setPersistenceRequired();
+                    } else {
+                        anchor.discard();
+                        boss = summon(mem, s, at);
+                    }
+                } else {
+                    BlockPos start = pl.marked() ? OwnArenas.stand(mem, pl.center(), a.px(), a.pz())
+                            : floor(mem, new BlockPos(pl.center().getX() + a.px(), pl.box().minY(), pl.center().getZ() + a.pz()), h);
+                    GroidCinematics.LOG.info("[hall] {}'s arena: box {}, centre {} (marked {}), start {}", s.name, pl.box(), pl.center(), pl.marked(), start);
+                    p.teleportTo(mem, start.getX() + 0.5, start.getY(), start.getZ() + 0.5, a.pz() > 0 ? 180f : 0f, 0f);
+                    boss = a.ownBoss() ? null : summon(mem, s, floor(mem, new BlockPos(pl.center().getX() + a.bx(), pl.box().minY(), pl.center().getZ() + a.bz()), h));
+                }
             }
             if (boss == null && (a.ownBoss() || !s.summon.isEmpty())) {           // the arena's own script (or a slow summon) brings it: awaited
                 v.fighting = s;

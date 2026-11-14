@@ -299,41 +299,13 @@
    }
   },
   {
-   "boss": "groidcinematics:melkor",
-   "name": "Melkor",
-   "souls": 450,
-   "pos": [
-    60,
-    25,
-    41
-   ],
-   "summon": "groid soulslike melkor spawn",
-   "arena": {
-    "kind": "structure",
-    "id": "groidcinematics:soulslike/melkors_keep",
-    "local": [
-     46,
-     0,
-     44
-    ],
-    "player": [
-     0,
-     14
-    ],
-    "boss": [
-     0,
-     -6
-    ]
-   }
-  },
-  {
    "boss": "groidcinematics:abyssal_corrupter",
    "name": "Tide Sourcer",
    "souls": 650,
    "pos": [
-    45,
-    26,
-    96
+    66,
+    21,
+    99
    ],
    "summon": ""
   },
@@ -377,7 +349,9 @@
     "boss": [
      0,
      0
-    ]
+    ],
+    "anchor": "groidcinematics:nightlord",
+    "own_boss": true
    }
   },
   {
@@ -385,9 +359,9 @@
    "name": "Time Eraser",
    "souls": 750,
    "pos": [
-    66,
-    21,
-    99
+    60,
+    25,
+    41
    ],
    "summon": "groid soulslike time_eraser spawn",
    "arena": {
@@ -405,7 +379,8 @@
     "boss": [
      0,
      -6
-    ]
+    ],
+    "anchor": "groidcinematics:melkor"
    }
   },
   {

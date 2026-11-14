@@ -52,9 +52,17 @@ public final class SoulsLikeArenas {
     /** Places the Tree of Light's crown with its first piece's corner at {@code at}; the bounds it fills, or null. */
     @org.jetbrains.annotations.Nullable
     public static net.minecraft.world.level.levelgen.structure.BoundingBox placeTree(net.minecraft.server.level.ServerLevel level, BlockPos at) {
+        return placeTree(level, at, 0);
+    }
+
+    /** The crown from {@code fromY} (of its pieces' height) up only: the memory fight wants its top, not the branches under it (owner, 2026-11-14). */
+    public static net.minecraft.world.level.levelgen.structure.BoundingBox placeTree(net.minecraft.server.level.ServerLevel level, BlockPos at, int fromY) {
         BlockPos base = at;
         var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings()
                 .addProcessor(net.minecraft.world.level.levelgen.structure.templatesystem.JigsawReplacementProcessor.INSTANCE);
+        if (fromY > 0)
+            settings.setBoundingBox(new net.minecraft.world.level.levelgen.structure.BoundingBox(base.getX() - 400, base.getY() + fromY, base.getZ() - 400,
+                    base.getX() + 400, base.getY() + 200, base.getZ() + 400));
         net.minecraft.world.level.levelgen.structure.BoundingBox box = null;
         for (int i = 0; i < TREE_PIECES.length; i++) {
             var template = level.getStructureManager().get(new ResourceLocation("groidcinematics", "soulslike/" + TREE_PIECES[i]));
@@ -62,6 +70,7 @@ public final class SoulsLikeArenas {
             BlockPos corner = base.offset(TREE_OFFSETS[i][0], TREE_OFFSETS[i][1], TREE_OFFSETS[i][2]);
             template.get().placeInWorld(level, corner, corner, settings, level.random, 2);
             var piece = template.get().getBoundingBox(settings, corner);
+            if (fromY > 0) piece = new net.minecraft.world.level.levelgen.structure.BoundingBox(piece.minX(), Math.max(piece.minY(), base.getY() + fromY), piece.minZ(), piece.maxX(), piece.maxY(), piece.maxZ());
             box = box == null ? piece : box.encapsulate(piece);
         }
         Trees.get(level).add(box);

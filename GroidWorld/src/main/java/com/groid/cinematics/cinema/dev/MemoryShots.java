@@ -1111,7 +1111,7 @@ final class MemoryShots {
     }
 
     private static net.minecraft.core.BlockPos newArena;
-    private static final String[] ARENA_BOSSES = {"Last of Deepslate", "Soul of Cinder", "Abyss Watcher", "Lothric", "Melkor", "Time Eraser", "Nightlord", "Minotaur of Asterion", "Devourer of Gods"};
+    private static final String[] ARENA_BOSSES = {"Last of Deepslate", "Soul of Cinder", "Abyss Watcher", "Lothric", "Time Eraser", "Nightlord", "Minotaur of Asterion", "Devourer of Gods"};
     private static final String[] NEW_BOSSES = System.getProperty("groidcine.duelnew", "Ice Sentinel,Fire Gargoyle,Herobrine,Notch,Null,Entity 303,Naeus,BlackBone").split(",");
 
     /**
@@ -1131,7 +1131,7 @@ final class MemoryShots {
             });
             return true;
         });
-        AutoShot.wait(140);
+        AutoShot.wait(400);                                                                 // the hall placed and its chunks lit before the tour
         AutoShot.step((mc, p) -> {
             server(p, () -> p.setGameMode(net.minecraft.world.level.GameType.SPECTATOR));
             return true;
@@ -1399,6 +1399,10 @@ final class MemoryShots {
                     check("new: " + who + ": won, back at the Flame", !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.wins(p, shrine(who).boss()) >= 1);
                     check("new: " + who + ": its arena is cleared", newArena != null && p.serverLevel().getBlockState(newArena.below()).isAir());
                     check("new: " + who + ": no boss left behind", hallBoss(p) == null);
+                    var left = hallBoss(p);
+                    if (left != null) GroidCinematics.LOG.info("[duelnew] {} left: {} hp {}, alive {}, dying {}, removed {}, same kind near {}", who, left.getUUID(),
+                            left.getHealth(), left.isAlive(), left.isDeadOrDying(), left.isRemoved(),
+                            p.serverLevel().getEntities(left.getType(), left.getBoundingBox().inflate(120), e -> true).size());
                     if (com.groid.cinematics.memory.Hall.fighting(p)) {                     // a death that never came: end it so the next one runs
                         var b = hallBoss(p);
                         if (b != null) b.discard();

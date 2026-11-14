@@ -106,7 +106,7 @@ ROSTER = [  # boss entity id, label, souls (what a fight costs: by how hard it i
     ("groidcinematics:last_of_deepslate", "Last of Deepslate", 240), ("groidcinematics:mb_draugr_overlord", "Draugr Overlord", 240),
     ("groidcinematics:ei_ice_sentinel", "Ice Sentinel", 260), ("groidcinematics:ei_fire_gargoyle", "Fire Gargoyle", 260),
     ("groidcinematics:asterion_minotaur", "Minotaur of Asterion", 400), ("groidcinematics:dodo_dead_horn", "Dead Horn", 400),
-    ("groidcinematics:lothric", "Lothric", 420), ("groidcinematics:abyss_watcher", "Abyss Watcher", 420), ("groidcinematics:melkor", "Melkor", 450),
+    ("groidcinematics:lothric", "Lothric", 420), ("groidcinematics:abyss_watcher", "Abyss Watcher", 420),
     ("groidcinematics:abyssal_corrupter", "Tide Sourcer", 650),
     ("groidcinematics:soul_of_cinder", "Soul of Cinder", 700), ("groidcinematics:nightlord", "Nightlord", 700), ("groidcinematics:time_eraser", "Time Eraser", 750),
     ("groidcinematics:lb_herobrine", "Herobrine", 800), ("groidcinematics:lb_null", "Null", 800), ("groidcinematics:lb_entity_303", "Entity 303", 800),
@@ -120,7 +120,8 @@ ROSTER = [  # boss entity id, label, souls (what a fight costs: by how hard it i
 FLAME = (64, 9, 71)       # the bowl's bottom, where Firelink's bonfire is
 ALTAR = "lodestone"       # one block: the stone you use; the boss's head turns over it
 
-THRONED = ("groidcinematics:lothric", "groidcinematics:abyss_watcher", "groidcinematics:soul_of_cinder", "groidcinematics:melkor", "groidcinematics:nightlord")   # the five thrones, Soul of Cinder in the middle
+THRONED = ("groidcinematics:lothric", "groidcinematics:abyss_watcher", "groidcinematics:soul_of_cinder", "groidcinematics:time_eraser", "groidcinematics:nightlord")   # the five thrones, Soul of Cinder in the middle;
+# Melkor is the Time Eraser (Souls Like Bosses 1.1.2: the author's own rewrite of 1.0.4's Melkor, two phases): one fight, never both (owner, 2026-11-14)
 
 def walls(B):
     """Where an altar may stand (2026-11-14, the owner: no altar in a doorway, on stairs or in the bowl): indoors (a roof within 15), on flat floor (no
@@ -176,7 +177,7 @@ def altars(B, roster):
     ranked = sorted((r for r in roster if r[0] not in THRONED), key=lambda r: (r[2] <= 0, r[2]))
     where = dict(zip((r[1] for r in ranked), rest))
     out = []
-    lord = {b: lords[i] for i, b in enumerate(("groidcinematics:soul_of_cinder", "groidcinematics:lothric", "groidcinematics:abyss_watcher", "groidcinematics:melkor", "groidcinematics:nightlord"))}
+    lord = {b: lords[i] for i, b in enumerate(("groidcinematics:soul_of_cinder", "groidcinematics:lothric", "groidcinematics:abyss_watcher", "groidcinematics:time_eraser", "groidcinematics:nightlord"))}
     for b, label, _ in roster:
         out.append(lord[b] if b in lord else where[label])
     return out
@@ -370,7 +371,7 @@ def layout(B):
         want = deck[0][0] + frac * (deck[-1][0] - deck[0][0])
         p = min((q for q in deck if ok(q, 8)), key=lambda q: abs(q[0] - want))
         where[label] = p; used.append(p)
-    lord = {b: lords[i] for i, b in enumerate(("groidcinematics:soul_of_cinder", "groidcinematics:lothric", "groidcinematics:abyss_watcher", "groidcinematics:melkor", "groidcinematics:nightlord"))}
+    lord = {b: lords[i] for i, b in enumerate(("groidcinematics:soul_of_cinder", "groidcinematics:lothric", "groidcinematics:abyss_watcher", "groidcinematics:time_eraser", "groidcinematics:nightlord"))}
     return [lord[b] if b in lord else where[label] for b, label, _ in ROSTER], pieces, (lvl, back), W
 
 def sets(pieces, thrones):
@@ -507,6 +508,76 @@ def candelabras(W, used):
     print(len(got), "candelabras")
     return got
 
+def emits(st):
+    """Block light a state gives off (vanilla values; the ported glowing blocks at their own)."""
+    n = st.split("[")[0].split(":")[1]
+    if n == "candle" and "lit=true" in st: return 3 * int(st.split("candles=")[1][0])
+    if n == "light": return int(st.split("level=")[1].split(",")[0].rstrip("]"))
+    if n in ("campfire", "lantern", "lava_cauldron", "lava", "glowstone", "sea_lantern", "jack_o_lantern"): return 15
+    if n == "blast_furnace" and "lit=true" in st: return 13
+    if n in ("bs_embers",): return 10
+    return 0
+
+def lightmap():
+    """Block light over the whole hall, spread as the game spreads it (one less per step, stopped by solid blocks)."""
+    L = {}
+    q = collections.deque()
+    for p, st in S.items():
+        e = emits(st)
+        if e: L[p] = e; q.append(p)
+    spread(L, q)
+    return L
+
+def spread(L, q):
+    while q:
+        x, y, z = q.popleft(); v = L[(x, y, z)] - 1
+        if v <= 0: continue
+        for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            n = (x + d[0], y + d[1], z + d[2])
+            if not (0 <= n[0] < 117 and 0 <= n[1] < 96 and 0 <= n[2] < 155) or solid(n) or L.get(n, 0) >= v: continue
+            L[n] = v; q.append(n)
+
+def dark_candles(B, keep, low=6):
+    """No corner of the shrine left black (owner, 2026-11-14: "too dark in some areas"): wherever a walkable indoor cell is darker than `low`, a
+    cluster of lit candles goes on the nearest ledge or against the nearest wall (never in the middle of a way, never by an altar), darkest first,
+    until none is left."""
+    import math
+    L = lightmap()
+    walk = [p for p in B if inbox(p) and roofed(p) and (tier(p) or 56 <= p[0] <= 72 and 100 <= p[2] <= 122)]   # the halls, galleries, thrones, entrance
+    def lit(p): return max(L.get(p, 0), L.get((p[0], p[1] + 1, p[2]), 0))
+    def wallside(c): return any(solid((c[0] + a, c[1], c[2] + b)) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    n = 0
+    print(len(walk), "walkable cells in the shrine,", sum(1 for p in walk if lit(p) < low), "under", low)
+    for _ in range(400):
+        dark = [p for p in walk if lit(p) < low]
+        if not dark: break
+        dens = collections.Counter((c[0] // 4, c[1] // 3, c[2] // 4) for c in dark)            # the biggest dark patch first, not a lone nook
+        cell = max(dens, key=lambda k: (dens[k], k))
+        p = min((c for c in dark if (c[0] // 4, c[1] // 3, c[2] // 4) == cell), key=lambda c: (lit(c), c))
+        cands = []
+        for dx in range(-4, 5):
+            for dz in range(-4, 5):
+                for dy in (0, 1, 2, -1):
+                    c = (p[0] + dx, p[1] + dy, p[2] + dz)
+                    if not (empty(c) and solid((c[0], c[1] - 1, c[2]))) or any(math.dist(c, k) < 2.5 for k in keep): continue
+                    below = nm((c[0], c[1] - 1, c[2])) or ""
+                    if any(k in below for k in ("stair", "candle", "lodestone", "campfire", "wall", "fence")): continue
+                    if c in B and not wallside(c): continue                                  # on a way: only tight to a wall
+                    cands.append(((c in B, math.dist(c, p)), c))
+        best = None
+        for _, c in sorted(cands):
+            T = {c: 12}; spread(T, collections.deque([c]))                                 # does a cluster here reach the dark cell?
+            if max(T.get(p, 0), T.get((p[0], p[1] + 1, p[2]), 0)) >= low: best = (0, c); break
+        if not best:
+            walk.remove(p); continue
+        c = best[1]
+        k = 4
+        put(c, "candle[candles=%d,lit=true,waterlogged=false]" % k); n += 1
+        L[c] = 3 * k
+        spread(L, collections.deque([c]))
+    left = [p for p in walk if lit(p) < low]
+    print(n, "candle clusters in the dark;", len(left), "cells still under", low)
+
 
 ENTS = []
 
@@ -532,6 +603,7 @@ if __name__ == "__main__":
     graves(B)
     bonfire_glow(B)
     cands = candelabras(W, spots + [v[0] for v in pieces.values()])
+    dark_candles(B, spots + [v[0] for v in pieces.values()])
     B2 = twoway(FLAME)
     blocked = [c for c in cands if not any((c[0] + dx, c[1], c[2] + dz) in B2 for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
     if blocked: raise SystemExit("candelabras cut off: %s" % blocked)

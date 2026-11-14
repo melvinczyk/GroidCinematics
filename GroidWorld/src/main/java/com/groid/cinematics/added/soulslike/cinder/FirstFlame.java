@@ -34,6 +34,7 @@ public final class FirstFlame {
    }
 
    static void offer(ServerPlayer p) {
+      if (p.level().dimension() == com.groid.cinematics.memory.MemoryRealm.DIM) return;   // GROID: a memory has no First Flame to link (and no words on screen)
       CompoundTag t = state(p);
       if (t.getInt("number") < 1) {
          t.putInt("number", 999);
