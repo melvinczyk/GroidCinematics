@@ -34,6 +34,7 @@ public final class PlayerNotices {
     }
 
     public static void show(Player player, Component message) {
+        if (player.level().dimension() == com.groid.cinematics.memory.MemoryRealm.DIM) return;   // GROID: no words on screen in a memory
         if (player instanceof ServerPlayer) {
             ServerPlayer serverPlayer = (ServerPlayer)player;
             serverPlayer.connection.send((Packet)new ClientboundSetActionBarTextPacket(message));

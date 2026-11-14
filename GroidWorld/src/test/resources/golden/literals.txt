@@ -13944,6 +13944,7 @@
 1	entity.groidcinematics.devourer_head
 2	entity.groidcinematics.hierophant
 2	entity.groidcinematics.kaizo_knight
+1	entity.groidcinematics.mb_draugr_overlord
 4	entity.groidcinematics.paimon
 4	entity.groidcinematics.paimon.phase_two
 5	entity.groidcinematics.paimon.true
@@ -13979,7 +13980,6 @@
 1	entity.knight.summoning_loop
 1	entity.legendarybosses.
 1	entity.lightning_bolt.thunder
-1	entity.mebahelcreaturesdraugr.draugr_overlord
 1	entity.minecraft.
 3	entity.nameless_guardian.accumulating
 3	entity.nameless_guardian.accumulating_end
@@ -20324,10 +20324,10 @@
 2	mirror_chariot
 3	mirrors
 2	misc.angry_roar
-1	misc.archaion.last_of_deepslate.phase_%s_notifier
 1	misc.grab_arms
 2	misc.grab_mouth
 1	misc.grabbing_mouth_shake_around
+1	misc.groidcinematics.last_of_deepslate.phase_%s_notifier
 1	misc.idle
 1	misc.idle.alt
 2	misc.roar

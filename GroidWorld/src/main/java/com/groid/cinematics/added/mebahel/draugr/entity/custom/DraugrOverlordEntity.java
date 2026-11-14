@@ -82,7 +82,7 @@ public class DraugrOverlordEntity extends DraugrEntity implements GeoEntity {
    public DraugrOverlordEntity(EntityType<? extends Monster> entityType, Level world) {
       super(entityType, world);
       this.ambientSoundTime = -this.getAmbientSoundInterval();
-      this.bossBar = new ServerBossEvent(Component.translatable("entity.mebahelcreaturesdraugr.draugr_overlord"), BossBarColor.RED, BossBarOverlay.NOTCHED_10);
+      this.bossBar = new ServerBossEvent(Component.translatable("entity.groidcinematics.mb_draugr_overlord"), BossBarColor.RED, BossBarOverlay.NOTCHED_10);
       this.bossBar.setProgress(1.0F);
       this.setPersistenceRequired();
    }
