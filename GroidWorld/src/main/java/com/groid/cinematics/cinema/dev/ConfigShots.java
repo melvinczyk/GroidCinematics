@@ -36,7 +36,10 @@ final class ConfigShots {
         AutoShot.wait(10);
         AutoShot.step((mc, p) -> {
             var s = screen(mc);
-            if (s != null) s.open("Armor & weapons");
+            if (s != null) {
+                s.open("Armor & weapons");
+                s.unfold();
+            }
             return true;
         });
         AutoShot.wait(15);
@@ -90,7 +93,7 @@ final class ConfigShots {
         AutoShot.step((mc, p) -> {
             p.getServer().execute(() -> log("reset -> reference " + CineConfig.POWER_REFERENCE.get() + ", scaling " + CineConfig.POWER_SCALING.get()));
             var s = screen(mc);
-            if (s != null) s.open("World events");
+            if (s != null) s.open("Helvar's world");
             return true;
         });
         AutoShot.wait(15);
@@ -129,5 +132,29 @@ final class ConfigShots {
             AutoShot.grab(mc, "cfg_5_legendary.png");
             return true;
         });
+        // every tab as it opens (its groups folded where it is long), then unfolded
+        for (String[] t : com.groid.cinematics.core.config.ConfigSync.TABS) {
+            String name = t[0].toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z]+", "_");
+            AutoShot.step((mc, p) -> {
+                var s = screen(mc);
+                if (s != null && s.sections().contains(t[0])) s.open(t[0]);
+                return true;
+            });
+            AutoShot.wait(8);
+            AutoShot.step((mc, p) -> {
+                var s = screen(mc);
+                if (s != null && s.sections().contains(t[0])) {
+                    AutoShot.grab(mc, "cfg_tab_" + name + ".png");
+                    s.unfold();
+                }
+                return true;
+            });
+            AutoShot.wait(8);
+            AutoShot.step((mc, p) -> {
+                var s = screen(mc);
+                if (s != null && s.sections().contains(t[0])) AutoShot.grab(mc, "cfg_tab_" + name + "_open.png");
+                return true;
+            });
+        }
     }
 }
