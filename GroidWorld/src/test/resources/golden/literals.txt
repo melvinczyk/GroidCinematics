@@ -1,4 +1,4 @@
-833	
+860	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -175,7 +175,7 @@
 1	 /
 7	 / 
 1	 / phase 
-2	 0
+6	 0
 5	 0 
 1	 0 0
 1	 0 10
@@ -220,6 +220,7 @@
 1	 Asterion entit
 1	 Attacks Per Combo
 1	 Call From The Depth entities from this dimension.
+1	 Creaking Forest entities from this dimension.
 1	 DAY
 1	 DAYS
 1	 DPS Cap
@@ -296,6 +297,8 @@
 1	 ^ 2 
 1	 ^ 3 
 1	 ^ ^
+4	 ^ ^1000 ^1000000 0.0000
+4	 ^ ^1000 ^1000000 0.00000
 1	 a night).
 1	 a night, open 
 1	 a while back. Want me to start again? Say 
@@ -323,7 +326,7 @@
 1	 are yours. Call it a tip.
 1	 arent junk
 1	 armour
-10	 arrives.
+11	 arrives.
 2	 as 
 5	 at 
 1	 attributes changed
@@ -811,6 +814,7 @@
 1	 variant 
 1	 via 
 1	 voice
+1	 voice @p
 1	 vs 
 1	 waits: 
 1	 walking
@@ -836,7 +840,7 @@
 1	 {Tags:[\\"groidcine_nointro\\"]}
 3	 | 
 1	 |%s (%.1f %.1f %.1f) %.1fx%.1f
-4	 ~
+12	 ~
 1	 ~-
 3	 · 
 1	 · Deep
@@ -859,6 +863,7 @@
 1	# What the Wisp learned from 'did you mean...?' answers. INTENT|yeses|words, or !INTENT|words for a no. Safe to edit or delete (server restart to reload).
 1	##
 2	########
+17	##.##
 1	##.##.##
 1	#%06X
 3	#GIB#
@@ -1268,7 +1273,7 @@
 1	-8
 1	-=
 2	->
-180	.
+182	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1414,7 +1419,7 @@
 1	.part
 4	.passive
 1	.pdb
-214	.png
+221	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1477,6 +1482,9 @@
 1	/data/groidcinematics/memory/hall.json
 1	/delve/
 1	/entities/
+1	/execute as @e[type= minecraft:item , distance= ..1, sort= nearest, limit=1] run kill @s
+2	/execute as @e[type= minecraft:item_display, distance= ..2, tag=caried_item ] run kill @s
+1	/execute as @e[type= minecraft:item_display, tag=caried_item,distance= ..2 ] run data merge entity @s {transformation:{scale:[0.3f,0.3f,0.3f]},interpolation_duration:10}
 1	/fights.json, stats.json)
 1	/fill
 1	/fill ~ ~ ~ ~ ~ ~ air replace
@@ -1485,13 +1493,24 @@
 1	/groid opens the settings screen for a player; /groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene, moves, reset...
 1	/groid reset 
 1	/groid_trophies.json
+1	/kill @e[type= groidcinematics:ck_creaking_bossfight, sort= nearest , limit=1]
+1	/kill @e[type= groidcinematics:ck_the_cruncher]
 1	/lore/
 1	/mid_range_decider
 1	/overlay.png
+1	/particle groidcinematics:ck_creaking_heart_locate ~
+3	/particle groidcinematics:ck_creakinglocate ~
 1	/particle sweep_attack ~ ~ ~ 0 0 0 1 0 normal
+1	/photon fx photon:boss_wave block ~ ~ ~
+1	/photon fx photon:pale_leaves block ~ ~ ~
+1	/photon fx photon:svetlo_locator block ~ ~ ~
+1	/photon fx photon:vybuch block ~ ~ ~
+1	/playsound groidcinematics:ck_halucination_noise voice @p
+1	/playsound groidcinematics:ck_halucination_voice
 1	/running_close_range_decider
 1	/shell.png
 1	/summon falling_block ~ ~1 ~ {BlockState:{Name:\\"
+1	/summon minecraft:item_display ~ ~ ~ {item:{\\"id\\":\\"
 1	/transition_to/to_abyss
 1	/wisp ask '%s' as %s slot='%s' (%.1f)
 1	/wisp junk clear
@@ -1568,7 +1587,7 @@
 1	0c4f1d0e-0000-4000-8000-00000000000a
 1	0f6b2b8e-4c51-4e7a-9a1d-6d2f3c8e5a41
 1	0x303
-22	1
+26	1
 1	1 = as that rule gives, 0.5 = half. In game: /groid config > Boss fights > Boss move strength.
 1	1 stops natural regeneration only, so potions and golden apples still work.
 5	1.0
@@ -2265,6 +2284,7 @@
 1	Attack config multiplier
 10	AttackCooldown
 2	AttackType
+4	Attack_Sound
 3	Attacking
 3	Attempted to construct a Utility Class!
 1	Attempted to play animation for unknown entity: {}
@@ -2530,6 +2550,7 @@
 1	Careful. 
 1	Careful. I'm the one holding the light.
 1	Careful: 
+2	Caried
 1	Carter
 1	Catacombs of Carthus
 1	Catch anything? Besides my attention.
@@ -2571,6 +2592,7 @@
 2	CinderScores
 3	CinderVariant
 5	Cinematics
+2	City
 3	ClaimedRewardKeys
 4	Class
 1	Claw Clutch
@@ -2594,6 +2616,7 @@
 1	Click to declare it junk
 1	Click to show
 1	Click: next mod
+6	ClimbTicks
 1	Clock's ticking on your gear: %s. Hurry.
 3	CloneAmmo
 2	CloneName
@@ -2660,10 +2683,12 @@
 1	Could not read model 
 1	Could not set the phase: 
 1	Could not spawn it.
-9	Could not spawn the 
+10	Could not spawn the 
+1	Could not spawn the Abyssal Warden.
 1	Could not spawn the Infinity Golem.
 1	Could not spawn the Mech Monstrosity.
 1	Couldn't find any 
+2	Count
 1	Counted once, when he is summoned, so players who arrive later do not
 1	Crafting (shapeless): 
 1	Crafting table (shaped): 
@@ -2758,10 +2783,60 @@
 1	Dark. Spawn-friendly dark. Light it up?
 1	DarkMoonCharges
 1	Darkness
+9	DataAnger_Level
+6	DataAnger_Player_Locating
+3	DataAtackning
+3	DataAtrtack_Targeting
+6	DataAttack
+6	DataAttacking
+3	DataBlock_Finding
+6	DataBlock_Locating
+3	DataBoss
+6	DataBoss_Fight
+3	DataBoss_fight
+6	DataCealing
+3	DataCooldown
+3	DataCraried_Item
+9	DataDeath
+3	DataDistance
 3	DataFGAultimateCharge
+9	DataFar
+3	DataFriendli
+9	DataHit_Regulator
+3	DataHold
+9	DataHurt
+3	DataItem_Holding
+3	DataItem_inventory_number
+9	DataLocating
+6	DataLooked
+3	DataNear_Attack
+3	DataNerves_Damage
+6	DataNervs_Damage
+3	DataNot_Look
+9	DataPrum_Radius
+6	DataScaring
 6	DataShield
 3	DataShieldTimer
+3	DataShild_Cooldown
+3	DataShild_Down
+3	DataShok_wawe
+3	DataSpawned
+3	DataSpawnin_Mobs
+12	DataSpawning
+9	DataStoped
+9	DataTarget_entity
+12	DataTargeting
+3	DataTimne
 3	DataUltimateCharge
+3	DataWall_Climb
+9	DataWarches
+6	DataWatching
+9	DataX_Block
+9	DataX_radius
+9	DataY_Block
+3	DataY_radius
+9	DataZ_Block
+9	DataZ_radius
 3	Dataarzuroarparticles
 3	DataarzurosWA
 3	Dataarzurosattack
@@ -2922,6 +2997,7 @@
 1	Dire bargain\\n
 2	DirectedFireballVolleyTicks
 1	Disappointing, I know.
+1	Distance
 1	Distortion field post-effect failed; disabling.
 1	DistortionField applied: count={}/{} registered={} timeSet={} countSet={}
 1	DistortionField post-chain loaded ({} passes, {}-source data texture).
@@ -3040,6 +3116,7 @@
 1	Ember
 1	Ember Rupture
 1	Ember Sneeze
+2	Emerged
 1	Empty collider 
 1	Empty mesh
 1	Empty, as far as I can feel. Peaceful.
@@ -3182,6 +3259,7 @@
 1	Fight on\\n
 1	Fight time
 1	Fight you? I can't hurt anything. It's a limitation. And a relief.
+2	FightStarted
 1	Fill the circle; the ground bites harder each wave.
 1	Fills in the command; press enter to clear the whole list
 1	Final Cut
@@ -3970,6 +4048,7 @@
 1	Hold still. Don't mind me.
 1	Hold still. Have a spark. Don't tell anyone I can do that.
 1	Hold still. This might tingle.
+1	Holded
 1	Hollis
 1	Hollow 
 1	Home is %s.
@@ -4307,6 +4386,7 @@
 1	Invalid start/end
 1	Inventory
 1	Inventory's nearly full. Time for a chest?
+2	InventoryCustom
 10	Invisible
 3	Invocation
 1	Invocation2
@@ -4389,7 +4469,7 @@
 1	It's slow on its feet. Keep moving round it, don't trade blows.
 1	It's the glow. They're jealous.
 1	It's very dark here. A torch wouldn't kill you.
-2	Item
+4	Item
 1	Item Settings
 1	Its banners are down
 1	Its biggest hound. Don't let it bite you, it takes you apart.
@@ -4537,6 +4617,7 @@
 3	Level 
 1	Levels of Resistance removed while Cosmic Flame is active, if the
 2	LifeMin
+3	LifeTicks
 2	Lifetime
 4	LifetimeTicks
 1	Light Wave Miracle Cooldown
@@ -4819,6 +4900,7 @@
 2	Mountains. Good view, and very little cover.
 1	Move damage
 1	Moved '
+2	Moving
 1	Mu
 1	Much better. Thank you.
 1	Mud Ball Barrage
@@ -4903,6 +4985,7 @@
 3	NaturalTrailHome
 2	NaturalTrailSiteId
 1	Near a boss someone has soloed, show \\"Soloed by\\" with their faces and names top left.
+6	Near_Attack
 1	Nearest 
 1	Nearest war camp: 
 1	Nearly done.
@@ -4917,6 +5000,7 @@
 8	Need 
 1	Needs 
 1	Needs a key
+7	Nerves
 2	Nether
 1	Nether Attributes.zip
 1	Nether crowd. Keep moving. Never stand still in the Nether.
@@ -5333,7 +5417,7 @@
 2	Overworld
 1	Ow. Back. Don't ask what happened.
 1	Owned
-27	Owner
+30	Owner
 4	OwnerDamage
 6	OwnerId
 2	OwnerUUID
@@ -5422,6 +5506,7 @@
 2	PeriodSeconds
 2	Persecution
 1	Phantom Procession
+2	Phase
 2	Phase60
 3	PhaseSummonCooldown
 8	PhaseTransitionTicks
@@ -5445,6 +5530,7 @@
 1	Placed, but could not record the rooms: 
 1	Places
 1	Plain
+5	Plaing_noise
 1	Plains. Flat, quiet, and nowhere to hide.
 2	Planted
 1	Play boss cutscenes at all. Off: every boss behaves exactly as its mod made it.
@@ -5603,7 +5689,7 @@
 1	Remembering you
 1	Remnant at 
 1	Remove
-20	Removed 
+22	Removed 
 1	Renamed from dragonDropsCosmicLarva, so an older config reverts to the default.
 1	Renamed from headGlow; an older config reverts to the default.
 1	Rend Combo
@@ -5854,6 +5940,7 @@
 1	Shimmers; blows struck then come back at half.
 1	Shiny! Keep it. No, really. It's yours.
 1	Shiny. I'm shinier, but fine.
+6	ShokWave
 1	Shoot
 1	Shop
 2	Short
@@ -5990,6 +6077,7 @@
 1	Speed multiplier applied during a locked-on charge.
 1	SphereCount
 1	SphereDataSampler
+2	SpikeDamage
 1	Spikes are most of the body's rendering cost, and most of a 340 block
 1	Spinning Strike Miracle Cooldown
 1	Spinning Sweep
@@ -6183,7 +6271,7 @@
 5	TetsucabraLeapTimerATK
 7	TetsucabraWATimer
 3	Text
-120	Texture
+141	Texture
 4	TextureVariant
 1	Thank you for saying it. I mean that.
 1	Thank you, really. Keep the 
@@ -6265,8 +6353,9 @@
 1	That's you. Wearing your stuff. Rude.
 1	That's... fair.
 1	That's... not what I heard.
-12	The 
+13	The 
 1	The Abyss is open. The reef's Coral Golems are free.
+1	The Abyssal Warden rises.
 1	The Aether has a king.
 1	The Aether has queens and sliders and other old things that guard it.
 1	The Alpha comes.
@@ -6618,7 +6707,8 @@
 1	Thunder! Stay low, or at least stay under something.
 1	Thunder, right now. %s more of it.
 1	Thunder. Remember: be less tall.
-2	Tick
+5	Tick
+5	Ticks
 1	Ticks between Cosmic Flame damage ticks. 20 is once per second.
 1	Ticks between a laser telegraph appearing and the laser firing.
 1	Ticks between a volley's last shot and the next telegraph.
@@ -6829,6 +6919,7 @@
 1	Wardstone 
 1	Warlike
 1	Warming. I think he's reading your name aloud.
+2	Warmup
 1	Warn when the server's view distance is too low for him.
 1	Warnings are back on: Helvar's host (heralds, camps, standard-bearers, binders, clerks, drummers), Soul Riders and the Pale Rider, envoys and hounds, the King and the Eye, the Withered Beast, Brand/Wells, clones, MUSTER/CAMP, Warden, and other dangerous events.
 1	Warrior
@@ -7831,6 +7922,7 @@
 1	[wisp] {}
 8	\\"
 1	\\" 
+1	\\",Count:1b},Tags:[\\"caried_item\\"],transformation:{scale:[0.4f,0.4f,0.4f]},interpolation_duration:10}
 3	\\",\\"durationMs\\":75123,\\"participants\\":{\\"
 2	\\":{\\"damage\\":100,\\"share\\":1.0}}}
 1	\\":{\\"damage\\":100,\\"share\\":1.0}}},
@@ -8512,6 +8604,18 @@
 1	am i okay
 1	am i safe
 1	am i your friend
+1	amber_fly
+1	amber_fly_death1
+1	amber_fly_death2
+1	amber_fly_hurt1
+1	amber_fly_hurt2
+1	amber_fly_hurt3
+1	amber_fly_hurt4
+1	amber_fly_item1
+1	amber_fly_item2
+1	amber_fly_item3
+1	amber_fly_item4
+1	amberentity
 3	ambient
 1	ambient.basalt_deltas.additions
 3	ambient.basalt_deltas.loop
@@ -8649,6 +8753,29 @@
 1	animation.blackbone.r_gallop
 1	animation.blackbone.r_idle
 1	animation.blackbone.r_walk
+2	animation.creaking.attack
+1	animation.creaking.hit
+1	animation.creaking.idle
+2	animation.creaking.run
+2	animation.creaking.spawn
+1	animation.creaking_boss.big_hit
+3	animation.creaking_boss.death
+2	animation.creaking_boss.idle
+3	animation.creaking_boss.idle_open
+2	animation.creaking_boss.spawning
+2	animation.creaking_boss.walk
+4	animation.creaking_boss.walk_open
+4	animation.creaking_hold.attack
+1	animation.creaking_hold.climb
+1	animation.creaking_hold.hit
+1	animation.creaking_hold.hold
+1	animation.creaking_hold.idle
+1	animation.creaking_hold.walk
+2	animation.creaking_tall.attack
+1	animation.creaking_tall.hit
+1	animation.creaking_tall.idle
+1	animation.creaking_tall.spawn
+2	animation.creaking_tall.walk
 1	animation.entity_303.
 1	animation.entity_303.dash
 2	animation.entity_303.fly
@@ -8743,6 +8870,10 @@
 1	animation.roaring_knight.teleport
 2	animation.roaring_knight.ultra_slash_prepare
 1	animation.thurst
+1	animation.vaska.attack
+1	animation.vaska.fly
+1	animation.vaska.fly_item
+1	animation.vaska.idle
 3	animation.walk
 6	animation.zinogre.hit1
 1	animation.zinogre.hit1,animation.zinogre.hit2,animation.zinogre.hit3,animation.zinogre.roar
@@ -8795,6 +8926,11 @@
 2	animations/cf/shield.animation.json
 1	animations/cf/spawn2.animation.json
 1	animations/cf/spawn_2.animation.json
+1	animations/ck/creaking.animation.json
+3	animations/ck/creaking_boss3.animation.json
+1	animations/ck/creaking_hold.animation.json
+1	animations/ck/creaking_tall.animation.json
+1	animations/ck/vaska.animation.json
 3	animations/delve/
 1	animations/devourer/devourer_head.animation.json
 1	animations/devourer/devourer_segment.animation.json
@@ -9281,7 +9417,7 @@
 1	atlas_size
 1	atm
 1	atomic_sweep,sculk_fissure,marching_quake,grab_crush
-135	attack
+137	attack
 1	attack 
 1	attack 1
 1	attack 2
@@ -9322,7 +9458,7 @@
 1	attack_stomp
 3	attackarea
 3	attackdual
-45	attacking
+49	attacking
 3	attackrotate
 4	attention
 1	attention_mask
@@ -9636,6 +9772,7 @@
 2	axe_scale
 1	axe_throw
 1	axes
+14	axis
 1	axisDir
 2	ay
 1	ay my bro
@@ -9958,7 +10095,7 @@
 1	be silent
 1	beacon
 1	bead
-16	beam
+17	beam
 1	beam (TremorAttacks)
 1	beam2_behind
 1	beam2_front
@@ -10263,6 +10400,7 @@
 1	blocking_stop
 13	blocks
 1	blocks drop themselves, not what's in them.
+7	blockstate
 2	blood_lord
 1	blood_tyrant
 1	bloodletting
@@ -10354,6 +10492,7 @@
 49	boss_difficulty
 3	boss_fights.json
 60	boss_health
+1	boss_hitentity
 2	boss_inside
 3	boss_kills.json
 3	boss_max_per_hit
@@ -10556,7 +10695,7 @@
 2	burning
 1	burning_furrow
 1	burnt web
-17	burrow
+18	burrow
 11	burst
 1	burst,flurry,roll,roar
 1	burst>settle
@@ -11014,6 +11153,7 @@
 1	chorusent
 1	chunk
 1	church
+1	churn
 1	ciao
 3	cinder
 5	cinder/
@@ -11153,7 +11293,34 @@
 1	circ
 1	circle
 7	circle_invisible
-1	ck
+2	ck
+5	ck_
+1	ck_amber_in_wood
+1	ck_blockof_amber
+1	ck_blockofkeepingparticles
+1	ck_contamination
+1	ck_creaking_heart
+1	ck_creaking_heart_break
+1	ck_creaking_heart_locate
+1	ck_creaking_nerves
+1	ck_creakinglocate
+1	ck_creking_break
+1	ck_eye
+1	ck_halucination
+1	ck_hangingflovers
+1	ck_hangingpalefloversdown
+1	ck_pale_leave
+1	ck_pale_leaves
+1	ck_pale_oak_strippedwood
+1	ck_pale_oak_wood
+1	ck_pale_smooth_stone
+1	ck_pale_stone
+1	ck_pale_vines
+1	ck_pale_vines_down
+1	ck_paleglowmushroom
+1	ck_paleglowmushroomwall
+1	ck_palelog
+1	ck_rotten_pale_log
 8	clap
 2	clash_detonation
 4	class_
@@ -11170,7 +11337,7 @@
 1	clean
 1	clean/
 3	cleanse
-17	cleanup
+19	cleanup
 10	clear
 20	clear @s
 2	clear @s minecraft:diamond 0
@@ -11222,6 +11389,7 @@
 2	clown
 7	cls
 2	club
+2	cluster
 1	clutch
 1	cmon
 1	cnt
@@ -11423,7 +11591,7 @@
 1	cover
 1	coz
 1	crab
-5	crack
+6	crack
 1	cracked_
 1	cracked_ground
 2	craft
@@ -11435,6 +11603,35 @@
 3	crate
 1	crave
 1	crayfish
+2	creaking
+1	creaking_attack
+1	creaking_attack_start
+3	creaking_boss3
+1	creaking_boss_big_hit
+1	creaking_boss_death
+1	creaking_boss_going_for_target
+1	creaking_boss_hit1
+1	creaking_boss_hit2
+1	creaking_boss_hit3
+1	creaking_boss_hit4
+1	creaking_boss_hit5
+1	creaking_boss_idle1
+1	creaking_boss_idle2
+1	creaking_boss_idle3
+1	creaking_boss_jumpscare
+1	creaking_boss_jumpscare_kill
+1	creaking_boss_nerves
+1	creaking_boss_shokwave
+1	creaking_boss_spawn
+1	creaking_boss_teleport1
+1	creaking_boss_teleport2
+1	creaking_boss_walk
+1	creaking_bossfight
+1	creaking_heart_beat
+2	creaking_hold
+1	creaking_tall
+1	creaking_walk
+1	creakingboss
 1	create
 2	create-from-soul-entity
 1	createLootItem
@@ -11446,6 +11643,7 @@
 1	crescent
 1	crest
 1	cretin
+1	criking_tall
 1	crimson
 1	crimson_cross
 1	crimson_fungus
@@ -11483,6 +11681,7 @@
 2	crucible_guardian
 1	cruel
 1	crumble
+1	cruncher
 5	crush
 20	crushing_gravity
 4	cry
@@ -11866,7 +12065,7 @@
 3	deadgargo
 1	deal
 1	dear
-132	death
+135	death
 1	death count
 1	death.attack.mob
 1	death.sub
@@ -12624,12 +12823,13 @@
 1	easter_bunny_spawn_egg_blacklist
 6	eat
 2	ebony_arrow
-12	echo
+13	echo
 1	echo:
 2	echoChargesFed
 3	echo_blast
 3	echo_blast_intercept
 1	echo_mace_throw
+2	echo_pulse
 2	echo_reliquary
 2	echo_spin
 4	echo_star
@@ -12836,7 +13036,8 @@
 1	ember_rupture
 1	ember_sweep
 2	emerald
-8	emerge
+10	emerge
+1	emerge_attack
 2	emergency
 2	emit
 1	emitter
@@ -12851,7 +13052,7 @@
 1	emperor_scorpion_hurt
 1	emperor_scorpion_roar
 1	emperor_scorpion_sting
-408	empty
+464	empty
 17	empty_hand
 1	en
 1	enabel
@@ -12965,6 +13166,27 @@
 37	entity
 1	entity has any. Restored when the effect ends. 0 disables it.
 1	entity.
+1	entity.abyssal_warden.ambient
+1	entity.abyssal_warden.attack
+1	entity.abyssal_warden.beam_charge
+1	entity.abyssal_warden.beam_fire
+1	entity.abyssal_warden.burrow
+1	entity.abyssal_warden.death
+1	entity.abyssal_warden.echo
+1	entity.abyssal_warden.emerge
+1	entity.abyssal_warden.erupt
+1	entity.abyssal_warden.heartbeat
+1	entity.abyssal_warden.hurt
+1	entity.abyssal_warden.land
+1	entity.abyssal_warden.leap
+1	entity.abyssal_warden.phase_change
+1	entity.abyssal_warden.roar
+1	entity.abyssal_warden.slam
+1	entity.abyssal_warden.sonic_boom
+1	entity.abyssal_warden.sonic_charge
+1	entity.abyssal_warden.spikes
+1	entity.abyssal_warden.step
+1	entity.abyssal_warden.summon
 1	entity.anjanath.bite
 1	entity.anjanath.charge
 1	entity.anjanath.die
@@ -13006,9 +13228,9 @@
 1	entity.evoker.prepare_summon
 9	entity.evoker_fangs.attack
 4	entity.firework_rocket.shoot
-8	entity.generic.death
+12	entity.generic.death
 26	entity.generic.explode
-8	entity.generic.hurt
+12	entity.generic.hurt
 1	entity.great_girros.aggressive_roar
 1	entity.great_girros.die
 1	entity.great_girros.hurt
@@ -13031,6 +13253,7 @@
 4	entity.groidcinematics.paimon.phase_two
 5	entity.groidcinematics.paimon.true
 1	entity.groidcinematics.slopstrocity
+3	entity.groidcinematics.wr_abyssal_warden
 2	entity.hoglin.angry
 2	entity.hoglin.death
 2	entity.hoglin.step
@@ -13039,6 +13262,7 @@
 2	entity.iron_golem.hurt
 2	entity.iron_golem.repair
 2	entity.iron_golem.step
+2	entity.item.pickup
 1	entity.jyuratodus.die
 1	entity.jyuratodus.hurt
 1	entity.jyuratodus.idle
@@ -13093,6 +13317,9 @@
 1	entity.sandworm.emerge
 1	entity.sandworm.impact
 1	entity.sandworm.poison_spit
+1	entity.sculk_spawn.ambient
+1	entity.sculk_spawn.death
+1	entity.sculk_spawn.hurt
 1	entity.slime.squish
 1	entity.warden.angry
 6	entity.warden.attack_impact
@@ -13206,6 +13433,7 @@
 1	execute anchored eyes run tp @s 0.5 -60 0.5 facing entity @e[type=minecraft:creeper,limit=1] eyes
 4	execute as @e[type=
 1	execute as @e[type=!minecraft:player,distance=..120] run data get entity @s Pos
+2	execute as @e[type=!minecraft:player,type=!groidcinematics:ck_look_entity] at @s run tp @s ~ ~ ~ facing entity @p[distance=..40]
 1	execute as @e[type=alexscaves:tremorzilla] run data merge entity @s {}
 1	execute as @e[type=groidcinematics:annihilation_alpha] run data merge entity @s {NoAI:1b}
 1	execute as @e[type=groidcinematics:mech_monstrosity] run tp @s 0.5 -60 16.5 180 0
@@ -13463,7 +13691,7 @@
 1	facesCamera
 3	facet
 2	facet_cut
-3	facing
+17	facing
 49	facing_target
 10	fact
 2	fact2
@@ -13795,7 +14023,7 @@
 1	flash_particle
 3	flash_right
 3	flaying
-1	flicker
+2	flicker
 5	flightTime
 1	flight_takeoff
 5	flinch
@@ -13818,7 +14046,7 @@
 1	flowers
 1	fluid
 3	flurry
-43	fly
+44	fly
 2	flyIntoWall
 1	fly_P2
 1	fly_angry
@@ -14265,6 +14493,11 @@
 2	geo/cf/shield.geo.json
 1	geo/cf/spawn2.geo.json
 1	geo/cf/spawn_2.geo.json
+1	geo/ck/creaking.geo.json
+3	geo/ck/creaking_boss3.geo.json
+1	geo/ck/creaking_hold.geo.json
+1	geo/ck/creaking_tall.geo.json
+1	geo/ck/vaska.geo.json
 3	geo/delve/
 1	geo/devourer/devourer_head.geo.json
 1	geo/devourer/devourer_segment.geo.json
@@ -14628,7 +14861,7 @@
 3	grant
 1	grantSkillPoints
 2	grapple_claw
-15	grasp
+16	grasp
 1	grasp_controller
 1	grass
 1	grateful
@@ -15030,7 +15263,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-694	groidcinematics
+743	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -15104,6 +15337,39 @@
 4	groidcinematics:cf_spawnfx_summon
 13	groidcinematics:charred_knight
 3	groidcinematics:charred_revenant
+2	groidcinematics:ck_amber_fly_death1
+2	groidcinematics:ck_amber_fly_death2
+2	groidcinematics:ck_amber_fly_hurt1
+2	groidcinematics:ck_amber_fly_hurt2
+2	groidcinematics:ck_amber_fly_hurt3
+2	groidcinematics:ck_amber_fly_hurt4
+2	groidcinematics:ck_amber_fly_item1
+2	groidcinematics:ck_amber_fly_item2
+2	groidcinematics:ck_amber_fly_item3
+2	groidcinematics:ck_amber_fly_item4
+2	groidcinematics:ck_creaking_attack
+2	groidcinematics:ck_creaking_attack_start
+2	groidcinematics:ck_creaking_boss_big_hit
+2	groidcinematics:ck_creaking_boss_death
+2	groidcinematics:ck_creaking_boss_hit1
+2	groidcinematics:ck_creaking_boss_hit2
+2	groidcinematics:ck_creaking_boss_hit3
+2	groidcinematics:ck_creaking_boss_hit4
+2	groidcinematics:ck_creaking_boss_hit5
+2	groidcinematics:ck_creaking_boss_nerves
+2	groidcinematics:ck_creaking_boss_shokwave
+4	groidcinematics:ck_creaking_boss_spawn
+4	groidcinematics:ck_creaking_boss_teleport1
+2	groidcinematics:ck_creaking_boss_teleport2
+1	groidcinematics:ck_creaking_boss_walk
+3	groidcinematics:ck_creaking_damage
+2	groidcinematics:ck_creaking_walk
+1	groidcinematics:ck_creakings
+3	groidcinematics:ck_cruncger_damage
+6	groidcinematics:ck_heart_locate
+2	groidcinematics:ck_light_locator_locate1
+2	groidcinematics:ck_light_locator_locate2
+1	groidcinematics:ck_pale_deeps
 1	groidcinematics:cosmic_flame
 2	groidcinematics:deepslate_sentinel
 1	groidcinematics:devourer_head
@@ -15269,6 +15535,8 @@
 3	groidcinematics:standard_bearer
 1	groidcinematics:supercooled_orb
 1	groidcinematics:tar_slug_marker
+1	groidcinematics:textures/ck/entities/creaking_eyes.png
+3	groidcinematics:textures/ck/entities/invisible.png
 1	groidcinematics:textures/ei/entities/isicespiketexture.png
 2	groidcinematics:textures/entity/infinitygolem/nothing.png
 9	groidcinematics:textures/m3h/entities/wildassault.png
@@ -15620,6 +15888,7 @@
 6	harmor_
 1	harmor_4_drops.png
 1	harsher run without changing the per-player figure.
+1	harvest
 6	has
 1	has no move 
 1	has no one to grab
@@ -15665,7 +15934,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-834	head
+840	head
 2	head_
 30	head_anchor
 33	head_break
@@ -15721,6 +15990,7 @@
 1	heard \\"
 1	heard nothing it could read (
 12	heart
+1	heart_locate
 1	heart_of_the_sea
 1	heart_of_the_wraith
 2	hearts
@@ -15971,7 +16241,7 @@
 1	hog_idle
 1	hog_roar
 1	hola
-14	hold
+16	hold
 1	hold it
 1	hold on
 1	hold up
@@ -16370,7 +16640,7 @@
 1	identify this item
 3	idiot
 1	idk
-208	idle
+211	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
@@ -17420,7 +17690,9 @@
 3	lean
 2	lean_in
 2	lean_out
-43	leap
+44	leap
+1	leap_land
+2	leap_marker
 1	leaping_to_ceiling
 2	learn
 1	learnSkill
@@ -17688,6 +17960,7 @@
 1	let me
 1	let me know in
 1	let me out
+1	letajici_vec
 1	lethargy
 1	lets go letsgo
 1	lets go+
@@ -17736,6 +18009,8 @@
 4	light_circle
 3	light_combo2
 1	light_heavy_attack
+1	light_locator_locate1
+1	light_locator_locate2
 3	light_off
 1	light_purple
 16	light_recovery
@@ -17849,6 +18124,7 @@
 3	local
 5	locate
 1	location
+1	locatorentity
 2	lock
 2	lockHead
 5	lockOffsetX
@@ -17909,11 +18185,12 @@
 1	look; raise it for more room to read, lower it to keep the view clear.
 4	look_around
 6	look_down
+1	look_entity
 1	lookin
 1	looking
 1	looks
 9	loom
-25	loop
+27	loop
 1	loop the loop
 3	loop2
 1	loopgargoylefirebean
@@ -18198,7 +18475,7 @@
 1	lucky to have you
 2	lumen
 4	lunar
-8	lunge
+11	lunge
 2	lunge_bite
 3	lure
 2	lurk
@@ -18297,7 +18574,7 @@
 2	mah
 2	mai
 3	mail
-60	main
+64	main
 1	mainBooster
 22	main_controller
 1	main_path
@@ -19186,7 +19463,7 @@
 1	move.walk
 4	move_forward
 3	movehornattack
-72	movement
+79	movement
 1322	movement_active
 341	movement_mode
 3	moves
@@ -19808,7 +20085,7 @@
 1	nuclear_explosion_rumble
 1	nuclear_siren
 2	nuclear_slime
-7	null
+10	null
 1	null.erase
 1	null.rewrite
 1	null_eye
@@ -20320,6 +20597,7 @@
 2	phase_general
 1	phase_hellfire_0
 1	phase_hellfire_1
+1	phase_roar
 2	phase_take
 4	phase_two_music
 1	phase_unhorsed
@@ -20619,7 +20897,7 @@
 2	prisoners
 1	pro
 1	proc
-48	procedure
+55	procedure
 2	processors
 2	progress
 1	progression
@@ -20654,7 +20932,7 @@
 1	pull_axe_from_back
 1	pull_sword_out
 3	pullingBack
-1	pulse
+2	pulse
 1	pulse_
 3	pump
 1	pumpkin_pie
@@ -20857,7 +21135,7 @@
 3	rattle
 1	ravager
 1	rave
-10	rawtypes
+11	rawtypes
 1	ray
 1	ray_
 2	ray_end
@@ -21355,7 +21633,7 @@
 1	ripen
 6	riposte
 1	riptide
-14	rise
+16	rise
 1	rise>~roll
 4	rise>~turn
 2	riseAt
@@ -21376,7 +21654,7 @@
 1	rm_rf
 2	rn
 632	rng_number
-116	roar
+117	roar
 1	roar wave (TremorBoss)
 1	roarCooldown
 4	roar_P2
@@ -21561,7 +21839,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-36	run
+37	run
 1	run along
 2	run charge attack
 1	run_end
@@ -21757,6 +22035,8 @@
 1	sculk_bell
 2	sculk_bells
 1	sculk_eruption
+2	sculk_hand
+2	sculk_mound
 2	sculkbound_gladiator
 1	scum
 17	scylla
@@ -21823,6 +22103,7 @@
 2	seidr_bind
 1	seismicWaveList
 3	seismic_roar
+1	seize
 1	select
 5	self
 2	selfie
@@ -21968,7 +22249,7 @@
 7	shock
 2	shock_cube
 1	shocked
-9	shockwave
+11	shockwave
 1	shockwave_ring_particle
 1	shoes
 1	shoo
@@ -22011,7 +22292,7 @@
 1	showa_caligan
 2	shownNight
 1	shred
-3	shriek
+8	shriek
 2	shriekwing
 2	shrine
 1	shrines
@@ -22160,7 +22441,7 @@
 3	sl_attack_triple
 3	sl_block_spin2
 2	slab_flip
-33	slam
+34	slam
 1	slam_charge
 13	slam_down
 2	slam_down/leaf_13_effects_0
@@ -22589,9 +22870,11 @@
 4	somewhere
 1	sonarblast
 1	song
+1	sonic
 1	sonicBoomCooldown
 1	sonicBoomFired
 1	sonic_boom
+2	sonic_wave
 1	sonicboom
 2	sord
 1	sore
@@ -22638,6 +22921,7 @@
 1	soul_lantern
 5	soul_of_cinder
 1	soul_of_cinder_spawn_egg
+2	soul_orb
 1	soul_pearl
 1	soul_prison
 7	soul_rider
@@ -22779,13 +23063,17 @@
 1	spider_eye
 4	spider_queen
 7	spike
+1	spike_four
 1	spike_line
-1	spikes
+1	spike_main
+1	spike_three
+1	spike_two
+2	spikes
 1	spikes1
 1	spikes2
 1	spikes3
 1	spikes4
-37	spin
+38	spin
 1	spinAttackCooldown
 1	spin_
 2	spin_cleave
@@ -22869,7 +23157,7 @@
 2	stacks
 1	staff
 1	stage
-51	stagger
+52	stagger
 2	stagger_air
 2	stagger_heavy
 1	staggered_volley
@@ -23135,7 +23423,7 @@
 1	sugar_cane
 2	sulfur_shellback
 1	sum
-41	summon
+43	summon
 10	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
@@ -23328,7 +23616,7 @@
 9	swing_left
 8	swing_right
 2	swing_swords_combo
-8	swipe
+9	swipe
 1	swipe,impale,buzzsaw,whirl,laser,roar,charge
 1	swipeCooldown
 3	swipe_l
@@ -23844,6 +24132,12 @@
 2	textures/cf/entities/shelter.png
 1	textures/cf/entities/spawn_glow.png
 1	textures/cf/entities/spawn_glow2.png
+7	textures/ck/entities/
+3	textures/ck/entities/creaking_boss_glow.png
+1	textures/ck/entities/creaking_eyes.png
+1	textures/ck/entities/creaking_hold_eyes.png
+1	textures/ck/entities/creaking_tall_eyes.png
+1	textures/ck/entities/fly_eyes.png
 3	textures/devourer/entity/devourer_of_gods.png
 1	textures/devourer/entity/projectile/fireball.png
 1	textures/devourer/gui/cosmic_flame_hud.png
@@ -24015,6 +24309,8 @@
 1	textures/entity/wisp_glow_sad.png
 1	textures/entity/wisp_red_battle.png
 1	textures/entity/wither/wither_armor.png
+1	textures/entity/wr/sculk_spike.png
+1	textures/entity/wr/soul_beam.png
 1	textures/environment/sun.png
 1	textures/fx/azazel/
 1	textures/fx/crack.png
@@ -24036,6 +24332,7 @@
 1	textures/gui/timeskip/frame_1.png
 1	textures/gui/timeskip/frame_2.png
 1	textures/gui/widgets.png
+1	textures/gui/wr/abyssal_bossbar.png
 1	textures/item/
 2	textures/item/light_gray_dye.png
 1	textures/kotm/
@@ -24080,6 +24377,7 @@
 1	textures/misc/soul.png
 1	textures/misc/trophy_gold_glint.png
 3	textures/misc/white.png
+1	textures/misc/wr/sculk_daze.png
 1	textures/mob_effect/
 2	textures/models/armor/
 1	textures/models/armor/kaizo.png
@@ -24278,6 +24576,7 @@
 1	the_anglopine_50
 1	the_anglopine_75
 1	the_anglopine_e
+1	the_cruncher
 2	the_end
 1	the_end/endersurge
 1	the_end/mageslayer
@@ -24625,7 +24924,7 @@
 6	totem
 1	totem totems
 2	totem_of_undying
-1	totems
+2	totems
 1	toten
 1	totum
 2	touch
@@ -25132,10 +25431,10 @@
 3	unbreakable
 1	unbreaking
 1	unchanged  
-42	unchecked
+43	unchecked
 4	uncommon
 1	uncommon_material
-72	undefined
+79	undefined
 1	under a minute
 1	underside
 1	underside_ceiling_short_gap
@@ -25428,7 +25727,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-86	walk
+88	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -26303,6 +26602,20 @@
 1	wounds_report2
 1	wow omg whoa
 1	wp
+1	wr
+2	wr.
+1	wr/
+1	wr/abyssal_warden
+1	wr/sculk_spawn
+1	wr/shrieker_totem
+3	wr_
+2	wr_abyssal_warden
+1	wr_main
+1	wr_sculk_daze
+2	wr_sculk_spawn
+3	wr_sculk_spike
+2	wr_shrieker_totem
+1	wr_soul_wisp
 2	wraith
 4	wraithMace
 2	wraith_greatsword

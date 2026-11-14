@@ -1,0 +1,61 @@
+package com.groid.cinematics.added.creaking.client.particle;
+
+import com.groid.cinematics.added.creaking.procedures.CreakinglocateAdditionalParticleExpiryConditionProcedure;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.Particle;
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+@OnlyIn(Dist.CLIENT)
+public class CreakinglocateParticle extends TextureSheetParticle {
+   private final SpriteSet spriteSet;
+
+   public static CreakinglocateParticle.CreakinglocateParticleProvider provider(SpriteSet spriteSet) {
+      return new CreakinglocateParticle.CreakinglocateParticleProvider(spriteSet);
+   }
+
+   protected CreakinglocateParticle(ClientLevel world, double x, double y, double z, double vx, double vy, double vz, SpriteSet spriteSet) {
+      super(world, x, y, z);
+      this.spriteSet = spriteSet;
+      this.setSize(0.2F, 0.2F);
+      this.quadSize *= 4.5F;
+      this.lifetime = Math.max(1, 60 + (this.random.nextInt(16) - 8));
+      this.gravity = 0.0F;
+      this.hasPhysics = false;
+      this.xd = vx * 0.02D;
+      this.yd = vy * 0.02D;
+      this.zd = vz * 0.02D;
+      this.pickSprite(spriteSet);
+   }
+
+   public ParticleRenderType getRenderType() {
+      return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+   }
+
+   public void tick() {
+      super.tick();
+      Level world = this.level;
+      if (CreakinglocateAdditionalParticleExpiryConditionProcedure.execute(world, this.x, this.y, this.z)) {
+         this.remove();
+      }
+
+   }
+
+   public static class CreakinglocateParticleProvider implements ParticleProvider<SimpleParticleType> {
+      private final SpriteSet spriteSet;
+
+      public CreakinglocateParticleProvider(SpriteSet spriteSet) {
+         this.spriteSet = spriteSet;
+      }
+
+      public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+         return new CreakinglocateParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet);
+      }
+   }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "groidcinematics:block/ck/stripped_pale_oak_log",
+    "particle": "groidcinematics:block/ck/stripped_pale_oak_log"
+  },
+  "render_type": "solid"
+}

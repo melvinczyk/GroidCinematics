@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ck/amber_inwood_top",
+    "up": "groidcinematics:block/ck/amber_inwood_top",
+    "north": "groidcinematics:block/ck/amber_in_wood",
+    "east": "groidcinematics:block/ck/amber_in_wood",
+    "south": "groidcinematics:block/ck/amber_in_wood",
+    "west": "groidcinematics:block/ck/amber_in_wood",
+    "particle": "groidcinematics:block/ck/amber_in_wood"
+  },
+  "render_type": "translucent"
+}

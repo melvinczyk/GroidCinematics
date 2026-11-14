@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "groidcinematics:block/ck_creaking_heart",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "groidcinematics:block/ck_creaking_heart"
+    },
+    "axis=z": {
+      "model": "groidcinematics:block/ck_creaking_heart",
+      "x": 90
+    }
+  }
+}

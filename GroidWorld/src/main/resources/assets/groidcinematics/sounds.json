@@ -9657,5 +9657,537 @@
         "stream": true
       }
     ]
+  },
+  "wr.entity.abyssal_warden.ambient": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/ambient1"
+      },
+      {
+        "name": "groidcinematics:wr/abyssal_warden/ambient2"
+      },
+      {
+        "name": "groidcinematics:wr/abyssal_warden/ambient3"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/hurt1"
+      },
+      {
+        "name": "groidcinematics:wr/abyssal_warden/hurt2"
+      },
+      {
+        "name": "groidcinematics:wr/abyssal_warden/hurt3"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.death": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/death"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.roar": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/roar"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.step": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/step1"
+      },
+      {
+        "name": "groidcinematics:wr/abyssal_warden/step2"
+      },
+      {
+        "name": "groidcinematics:wr/abyssal_warden/step3"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.attack": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/attack"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.slam": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/slam"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.sonic_charge": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/sonic_charge"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.sonic_boom": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/sonic_boom"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.echo": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/echo"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.spikes": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/spikes"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.burrow": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/burrow"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.emerge": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/emerge"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.beam_charge": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/beam_charge"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.beam_fire": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/beam_fire"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.phase_change": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/phase_change"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.heartbeat": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/heartbeat"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.leap": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/leap"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.land": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/land"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.summon": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/summon"
+      }
+    ]
+  },
+  "wr.entity.abyssal_warden.erupt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/abyssal_warden/erupt"
+      }
+    ]
+  },
+  "wr.entity.sculk_spawn.ambient": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/sculk_spawn/ambient1"
+      },
+      {
+        "name": "groidcinematics:wr/sculk_spawn/ambient2"
+      },
+      {
+        "name": "groidcinematics:wr/sculk_spawn/ambient3"
+      }
+    ]
+  },
+  "wr.entity.sculk_spawn.hurt": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/sculk_spawn/hurt"
+      }
+    ]
+  },
+  "wr.entity.sculk_spawn.death": {
+    "sounds": [
+      {
+        "name": "groidcinematics:wr/sculk_spawn/death"
+      }
+    ]
+  },
+  "ck_amber_fly_death1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/amber_fly_death1",
+        "stream": false
+      }
+    ]
+  },
+  "ck_amber_fly_death2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/amber_fly_death2",
+        "stream": false
+      }
+    ]
+  },
+  "ck_amber_fly_hurt1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/amber_fly_hurt1",
+        "stream": false
+      }
+    ]
+  },
+  "ck_amber_fly_hurt2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/amber_fly_hurt2",
+        "stream": false
+      }
+    ]
+  },
+  "ck_amber_fly_hurt3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/amber_fly_hurt3",
+        "stream": false
+      }
+    ]
+  },
+  "ck_amber_fly_hurt4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/amber_fly_hurt4",
+        "stream": false
+      }
+    ]
+  },
+  "ck_amber_fly_item1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/amber_fly_item1",
+        "stream": false
+      }
+    ]
+  },
+  "ck_amber_fly_item2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/amber_fly_item2",
+        "stream": false
+      }
+    ]
+  },
+  "ck_amber_fly_item3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/amber_fly_item3",
+        "stream": false
+      }
+    ]
+  },
+  "ck_amber_fly_item4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/amber_fly_item4",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_attack": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_attack1",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_attack_start": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_attack_start",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_big_hit": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_big_hit",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_death": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_death",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_going_for_target": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_going_for_target",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_hit1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_hit1",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_hit2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_hit2",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_hit3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_hit3",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_hit4": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_hit4",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_hit5": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_hit5",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_idle1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_idle1",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_idle2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_idle2",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_idle3": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_idle3",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_jumpscare": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_jumpscare",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_jumpscare_kill": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_jumpscare_kill",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_nerves": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_nerves",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_shokwave": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_shokwave",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_spawn": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_spawn",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_teleport1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_teleport1",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_teleport2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_teleport2",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_boss_walk": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_boss_step1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/creaking_boss_step2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/creaking_boss_step3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/creaking_boss_step4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/creaking_boss_step5",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_heart_beat": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_heart_beat",
+        "stream": false
+      }
+    ]
+  },
+  "ck_creaking_walk": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/creaking_walk1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/creaking_walk2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/creaking_walk3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/creaking_walk4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/creaking_walk5",
+        "stream": false
+      }
+    ]
+  },
+  "ck_heart_locate": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/heart_activate1",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/heart_activate2",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/heart_activate3",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/heart_activate4",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/heart_activate5",
+        "stream": false
+      },
+      {
+        "name": "groidcinematics:ck/heart_activate6",
+        "stream": false
+      }
+    ]
+  },
+  "ck_light_locator_locate1": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/light_locator_locate1",
+        "stream": false
+      }
+    ]
+  },
+  "ck_light_locator_locate2": {
+    "sounds": [
+      {
+        "name": "groidcinematics:ck/light_locator_locate2",
+        "stream": false
+      }
+    ]
   }
 }

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ck/pale_oak_leaves",
+    "up": "groidcinematics:block/ck/pale_oak_leaves",
+    "north": "groidcinematics:block/ck/pale_oak_leaves",
+    "east": "groidcinematics:block/ck/pale_oak_leaves",
+    "south": "groidcinematics:block/ck/pale_oak_leaves",
+    "west": "groidcinematics:block/ck/pale_oak_leaves",
+    "particle": "groidcinematics:block/ck/pale_oak_leaves"
+  },
+  "render_type": "cutout"
+}

@@ -69,11 +69,29 @@ MODS = {
         particles=['agro_fire_particle', 'ancient_flame_particlesp', 'cryo_particle', 'emberparticle', 'explosiondiferentparticle', 'shieldimpact_fg', 'shield_fga',
                    'whoosh_fg_particle', 'agro_ice_particle', 'cryo_energy_particle', 'iceexplomparticlebig', 'iceexplomparticlesmall', 'steam_particle'],
         blocks=['ancient_magma_block', 'cryo_pipeline', 'ancient_ice_core_block', 'ancient_ice_rune_1', 'ancient_ice_rune_2', 'ancient_ice_rune_3', 'ancient_ice_rune_4', 'ancient_ice_rune_5', 'cryo_crystal_cluster_block', 'iron_grid_block', 'mournite_block', 'cryoiciclebase', 'cryoiciclefrust', 'cryoiciclemid', 'cryoicicletip', 'cryoiciclemergetip', 'cryo_ice_block', 'mournite_tile', 'mournite_cryo_lamp', 'istp_block']),
+    'creaking': dict(   # The Creaking Forest 1.1.0 by Citron (GPLv3): the Cruncher's fight (creaking_bossfight), what it calls, its boss room's blocks
+        src='net/citron/creakingforest', old='net.citron.creakingforest', new='com.groid.cinematics.added.creaking', mid='the_creaking_forest', pfx='ck', Pfx='Ck',
+        main='TheCreakingForestMod', mobs=['CreakingBossfight', 'TheCruncher', 'Creakingboss', 'Creaking', 'CreakingHold', 'CreakingTall', 'BossHitentity',
+                                            'Locatorentity', 'EmberFly', 'Amberentity', 'LookEntity'],
+        extra=['block/%sBlock.java' % b for b in ('CreakingNerves', 'PaleStone', 'Hangingflovers', 'BlockofAmber', 'Paleglowmushroomwall', 'Hangingpalefloversdown',
+                                                   'PaleOakStrippedwood', 'RottenPaleLog', 'Paleglowmushroom', 'PaleLeaves', 'Palelog', 'PaleSmoothStone', 'Pale_OakWood',
+                                                   'PaleVines', 'PaleVinesDown')] +
+              ['client/particle/%sParticle.java' % n for n in ('Creakinglocate', 'CreakingHeartLocate', 'CrekingBreak', 'CreakingHeartBreak', 'Eye', 'PaleLeave', 'Blockofkeepingparticles')],
+        stop=['TheCreakingForestModVariables', 'AmberInWoodBlock', 'CreakingHeartBlock'],   # the heart and the amber log are plain blocks here (CkBlocks): no block entity, no GUI
+        regs=('TheCreakingForestMod', 'TheCreakingForestModEntities', 'TheCreakingForestModItems', 'TheCreakingForestModBlocks', 'TheCreakingForestModMobEffects',
+              'TheCreakingForestModSounds', 'TheCreakingForestModParticleTypes', 'TheCreakingForestModParticles', 'TheCreakingForestModMenus', 'TheCreakingForestModTabs',
+              'TheCreakingForestModBlockEntities', 'TheCreakingForestModBiomes', 'TheCreakingForestModCompostableItems', 'TheCreakingForestModEntityRenderers',
+              'TheCreakingForestModScreens', 'EntityAnimationFactory', 'ArmorAnimationFactory'),
+        effects=['Halucination', 'Contamination'],
+        particles=['creakinglocate', 'creaking_heart_locate', 'creking_break', 'creaking_heart_break', 'eye', 'pale_leave', 'blockofkeepingparticles'],
+        blocks=['creaking_nerves', 'pale_stone', 'hangingflovers', 'blockof_amber', 'paleglowmushroomwall', 'hangingpalefloversdown', 'pale_oak_strippedwood',
+                'rotten_pale_log', 'paleglowmushroom', 'pale_leaves', 'palelog', 'pale_smooth_stone', 'pale_oak_wood', 'amber_in_wood', 'creaking_heart', 'pale_vines', 'pale_vines_down'],
+        plain=['amber_in_wood', 'creaking_heart']),   # plain logs here (CkBlocks): only the axis
 }
 C = MODS[sys.argv[1]]
 DEST = os.path.join(HERE, '..', 'src', 'main', 'java', *C['new'].split('.'))
 RES = os.path.join(HERE, '..', 'src', 'main', 'resources')
-HAND = {'ember': ('utils/CryosCombatScope.java', 'utils/BossMusicManager.java', 'block/ISTPBlockBlock.java'), 'morebosses': ('WaveEffect.java', 'procedures/CabutoProcedure.java', 'procedures/CargaDeVentoProcedure.java', 'procedures/OilDropProjectileHitsLivingEntityProcedure.java'), 'cftd': ()}[sys.argv[1]]   # rewritten by hand (a decompiled loop that did not compile): never overwritten
+HAND = {'ember': ('utils/CryosCombatScope.java', 'utils/BossMusicManager.java', 'block/ISTPBlockBlock.java'), 'morebosses': ('WaveEffect.java', 'procedures/CabutoProcedure.java', 'procedures/CargaDeVentoProcedure.java', 'procedures/OilDropProjectileHitsLivingEntityProcedure.java'), 'cftd': (), 'creaking': ('network/TheCreakingForestModVariables.java', 'procedures/CreakingbossOnEntityTickUpdate2Procedure.java', 'procedures/ContaminationOnEffectActiveTickProcedure.java')}[sys.argv[1]]   # rewritten by hand (a decompiled loop that did not compile): never overwritten
 OURS = tuple(C['Pfx'] + n + '.java' for n in ('Boot', 'AnimationSync', 'Entities', 'MobEffects', 'Particles', 'Sounds', 'Blocks', 'Attributes'))
 
 
@@ -117,8 +135,63 @@ def rewrite(s):
     s = re.sub(r'"%s:(geo|animations)/' % mid, r'"groidcinematics:\1/%s/' % p, s)
     s = re.sub(r'new ResourceLocation\("%s", "([\w./]+)"\)' % mid, r'new ResourceLocation("groidcinematics", "%s_\1")' % p, s)
     s = re.sub(r'"%s:([\w.]+)"' % mid, r'"groidcinematics:%s_\1"' % p, s)
+    s = re.sub(r'(?<=[ =!])%s:([a-z0-9_]+)' % mid, r'groidcinematics:%s_\1' % p, s)   # inside a command string
     s = re.sub(r'new ResourceLocation\("%s", (\w+)\)' % mid, r'new ResourceLocation("groidcinematics", "%s_" + \1)' % p, s)   # a name in a variable (playModSound)
     return s
+
+
+def typed_bools(s):
+    """FernFlower's '(boolean)1': true where the variable is a boolean, 1 where it is an int (the nearest declaration above says which)."""
+    out, last = [], 0
+    for m in re.finditer(r'(\w+) = \(boolean\)([01]);', s):
+        decl = re.findall(r'\b(boolean|int|byte) %s;' % m.group(1), s[:m.start()])
+        v = m.group(2)
+        val = v if decl and decl[-1] != 'boolean' else ('true' if v == '1' else 'false')
+        out.append(s[last:m.start()] + '%s = %s;' % (m.group(1), val))
+        last = m.end()
+    return ''.join(out) + s[last:]
+
+
+def split_init(s):
+    """FernFlower's split constructor ('Vec3 v = new Vec3; ... v.<init>(a, b, c);'): declare it, then construct it where <init> was."""
+    for t, v in set(re.findall(r'(\w+) (\w+) = new \1;', s)):
+        s = s.replace('%s %s = new %s;' % (t, v, t), '%s %s;' % (t, v))
+        s = s.replace('%s.<init>(' % v, '%s = new %s(' % (v, t))
+    return s
+
+
+def setvals(s):
+    """MCreator reuses one '_setval' for each capability write, and each lambda captures it: give every assignment its own final variable."""
+    ms = list(re.finditer(r'(?:(double|boolean|String) )?_setval = ', s))
+    if not ms or all(m.group(1) for m in ms):
+        return s
+    out, types = [s[:ms[0].start()]], []
+    for k, m in enumerate(ms):
+        t = m.group(1) or next((x for x in reversed(types) if x), 'double')
+        types.append(t)
+        end = ms[k + 1].start() if k + 1 < len(ms) else len(s)
+        out.append('%s _setval%d = ' % (t, k) + re.sub(r'\b_setval\b', '_setval%d' % k, s[m.end():end]))
+    return ''.join(out)
+
+
+def final_iterators(s):
+    """A split for-each ('Entity entityiterator;' ... '= (Entity)it.next()') is not effectively final: copy it before each queued lambda that reads it."""
+    if not re.search(r'\n\s*Entity entityiterator;', s):
+        return s
+    out, i = [], 0
+    for m in re.finditer(r'\n(\s*)(\w+Boot\.queueServerWork\([^\n]*?\(\) -> \{)', s):
+        if m.start() < i:
+            continue
+        depth, j = 1, m.end()
+        while depth and j < len(s):
+            depth += {'{': 1, '}': -1}.get(s[j], 0)
+            j += 1
+        body = s[m.end():j]
+        if 'entityiterator' not in body:
+            continue
+        out.append(s[i:m.start()] + '\n%sfinal Entity _ei = entityiterator;\n%s%s%s' % (m.group(1), m.group(1), m.group(2), re.sub(r'\bentityiterator\b', '_ei', body)))
+        i = j
+    return ''.join(out) + s[i:]
 
 
 def post(s):
@@ -138,6 +211,15 @@ def post(s):
             s = s.replace('\nimport ', '\nimport net.minecraft.world.entity.ai.control.MoveControl;\nimport ', 1)
     s = s.replace('.m_129892_()', '.getCommands()').replace('.m_129785_()', '.getAllLevels()')
     s = s.replace('.orElse((Object)null)', '.orElse(null)')
+    s = re.sub(r'\b\w+\.getItem\(\) == \w+ModItems\.\w+\.get\(\)', 'false /* GROID: its items are not ported */', s)
+    s = typed_bools(s)
+    s = split_init(s)
+    s = setvals(s)
+    s = final_iterators(s)
+    s = re.sub(r'Property _level = (.*);\n(\s*)if \(_level instanceof IntegerProperty\) \{\n(\s*)IntegerProperty (\w+) = \(IntegerProperty\)_level;',
+               r'Property _prop = \1;\n\2if (_prop instanceof IntegerProperty) {\n\3IntegerProperty \4 = (IntegerProperty)_prop;', s)   # a block property named like the level
+    s = re.sub(r'UnmodifiableIterator _property = (.*?);\n(\s*)while\(_property\.hasNext\(\)\) \{\n(.*?)_property\.next\(\)',
+               r'UnmodifiableIterator _props = \1;\n\2while(_props.hasNext()) {\n\3_props.next()', s)   # a block state copy loop that reuses the name
     s = re.sub(r'new NearestAttackableTargetGoal\(this, (\w+)\.class, (\d+), (true|false), (true|false), this::', r'new NearestAttackableTargetGoal<>(this, \1.class, \2, \3, \4, this::', s)
     s = re.sub(r'for\(([\w.]+) (\w+) : new ArrayList\(', r'for(\1 \2 : new ArrayList<\1>(', s)
     for g in C.get('gut', ()):   # a void method the port does not want: returns at once
@@ -190,13 +272,31 @@ def assets(res):
         dump(d, os.path.join(ours, 'particles', '%s_%s.json' % (p, pn)))
     for bn in C['blocks']:   # blockstates and every model they name, as <pfx>_<name>; textures under textures/block/<pfx>/
         raw = open(os.path.join(a, 'blockstates', bn + '.json'), encoding='utf8').read()
-        models = sorted(set(re.findall(r'"%s:block/([a-z0-9_]+)"' % mid, raw)))
+        models = sorted(set(re.findall(r'"%s:(block|custom)/([a-z0-9_]+)"' % mid, raw)))   # custom/: the mod's hand-made block models
         raw = re.sub(r'"%s:block/([a-z0-9_]+)"' % mid, r'"groidcinematics:block/%s_\1"' % p, raw)
-        dump(json.loads(raw), os.path.join(ours, 'blockstates', '%s_%s.json' % (p, bn)))
-        for mn in models:
-            md = json.load(open(os.path.join(a, 'models', 'block', mn + '.json'), encoding='utf8'))
+        raw = re.sub(r'"%s:custom/([a-z0-9_]+)"' % mid, r'"groidcinematics:block/%s_custom_\1"' % p, raw)
+        bs = json.loads(raw)
+        if bn in C.get('plain', ()):   # registered as a plain log here: keep the first 'blockstate' variant per axis
+            bs['variants'] = {k.replace(',blockstate=0', ''): v for k, v in bs['variants'].items() if k.endswith(',blockstate=0')}
+        dump(bs, os.path.join(ours, 'blockstates', '%s_%s.json' % (p, bn)))
+        for kd, mn in models:
+            md = json.load(open(os.path.join(a, 'models', kd, mn + '.json'), encoding='utf8'))
+            if kd == 'custom':
+                mn = 'custom_' + mn
             if md.get('parent', '').startswith(mid + ':block/'):
                 md['parent'] = 'groidcinematics:block/%s_%s' % (p, md['parent'].split('/', 1)[1])
+            elif md.get('parent', '').startswith(mid + ':custom/'):   # a hand-made model as parent: copy it too, its textures moved like ours
+                cn = md['parent'].split('/', 1)[1]
+                cm = json.load(open(os.path.join(a, 'models', 'custom', cn + '.json'), encoding='utf8'))
+                for k, v in list(cm.get('textures', {}).items()):
+                    if isinstance(v, str) and v.startswith(mid + ':'):
+                        n = v.split('/', 1)[1]
+                        cm['textures'][k] = 'groidcinematics:block/%s/%s' % (p, n)
+                        for ext in ('.png', '.png.mcmeta'):
+                            if os.path.exists(os.path.join(a, 'textures', 'block', n + ext)):
+                                copy(os.path.join(a, 'textures', 'block', n + ext), os.path.join(ours, 'textures', 'block', p, n + ext))
+                dump(cm, os.path.join(ours, 'models', 'block', '%s_custom_%s.json' % (p, cn)))
+                md['parent'] = 'groidcinematics:block/%s_custom_%s' % (p, cn)
             for k, v in list(md.get('textures', {}).items()):
                 if v.startswith(mid + ':'):
                     n = v.split('/', 1)[1]

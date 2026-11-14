@@ -1,0 +1,8 @@
+The Creaking Forest 1.1.0 (Forge 1.20.1) by Citron, GNU General Public License version 3.
+The Cruncher's fight, what it calls and its boss room are ported into Groid World (com.groid.cinematics.added.creaking; resources under */ck/ and ck_*,
+data/groidcinematics/structures/creaking/; made by tools/port_memory_mobs.py creaking and tools/port_creaking_arena.py). Changes are marked GROID in
+the code or listed in those tools.
+
+GPLv3 is a copyleft licence: a build of Groid World that contains this code may be passed on only under the GPLv3 with its source. The Groid Pack is
+private; before Groid World is published anywhere, take this port out or publish under the GPLv3.
+The full licence text: https://www.gnu.org/licenses/gpl-3.0.txt
