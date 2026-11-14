@@ -43,7 +43,7 @@ public class Banshaa extends Flier {
                 }
                 for (LivingEntity e : foes(position(), REACH + 1)) {
                     if (!inCone(e) || !hasLineOfSight(e)) continue;
-                    e.hurt(damageSources().magic(), 1.5f);
+                    e.hurt(damageSources().indirectMagic(this, this), 1.5f);
                     e.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
                     e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 1));
                 }

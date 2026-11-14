@@ -130,7 +130,7 @@ both instances' mods were surveyed (renders of every candidate as shipped, `buil
 
 | id | source | set, class | signature and answer |
 |---|---|---|---|
-| copper_reanimate | F&F Reanimated | Copper Works, elite brute | charged, it runs at you; in reach it raises its arms (a ring opens, sparks gather) and discharges a slam round it, then sags drained 3 s (x1.5). A bolt falling near it (a Rod Sentry's) recharges it. Step out of the ring, punish the drain, keep it off the rods. |
+| copper_reanimate | F&F Reanimated | Copper Works, elite brute | charged, it runs at you; in reach it raises its arms (a ring opens, sparks gather) and discharges a slam round it, then sags drained 3 s (x1.5) and fights on foot with plain slams for 6 s before it recharges. A bolt falling near it (a Rod Sentry's) recharges it. Step out of the ring, punish the drain, keep it off the rods. |
 | banshaa | F&F Banshaa | Ancient Keep, flyer | rears a second, then wails down a 35° cone for 3 s: darkness, slow, chip damage, only where it can see you. Hide behind stone, or strike it as it rears (4+) to cut the wail. |
 | shackled | F&F Shackled | Frozen Prison, melee | chained to where it rose (7 blocks; the frost chain shows when it strains); claws in reach, hurls its chain down a telegraphed line and hauls you in. Fight from beyond the chain or step off the line. |
 | frost_seer | F&F Seer (snow) | Frozen Prison, ranged | lays a frost rune where you will be in 1.5 s (your velocity), ice bursts there (freeze, slow). Change direction; it is frail and keeps its distance. |
@@ -138,4 +138,6 @@ both instances' mods were surveyed (renders of every candidate as shipped, `buil
 | prison_sentinel | E&I Ice Sentinel (our Memory Hall port's model, 0.55) | Frozen Prison, **miniboss** (`frozen_sentinel`) | hammer, stomp (ring), spin then dizzy 2 s (the opening), ice shield (front immune, back x1.5, turns slowly), under half: spike rain on five rings. |
 | ghastly_general | F&F Ghastly General | Draugr Barrow, **miniboss** (`draugr_ghastly_general`) | raises two draugr (three under half); a ghost (x0.5) while any stands; soul-skull fan; blinks behind you after soul fire gathers there, then cuts. Kill the guard, turn on the soul fire. |
 | magma_watcher | E&I Magma Watcher | Dwemer Ruin, hazard | never moves; heats 1.5 s, vents a fire ring out to 7 blocks (jump it), cools 3 s open (x2). |
-| shock_cube | More Critters Shock Cube | Magnetic Caves, disruptor | 3 s charged (frames crackle; melee blows shock you back, half gets through), bursts round itself, 3 s dull (x1.5). Strike it dull; arrows are safe. |
+| shock_cube | More Critters Shock Cube | Magnetic Caves, disruptor | charged (frames crackle; melee blows shock you back, half gets through) until it drifts into reach, then bursts round itself (ring first), 3 s dull (x1.5). Strike it dull; arrows are safe. |
+
+Filmed with `-Pautoshot=kinfight "-Pfoesmatch=<regex>"` (each mob alone against a still player; `[kinfight]` move lines, `[autoshot] struck by` hits): all nine start their moves and land them (2026-11-14).

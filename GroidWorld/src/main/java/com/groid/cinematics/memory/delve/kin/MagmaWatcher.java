@@ -48,7 +48,7 @@ public class MagmaWatcher extends Kin {
             for (LivingEntity e : foes(position(), MAX_R + 1)) {
                 double d = e.position().subtract(position()).horizontalDistance();
                 if (Math.abs(d - r) < 0.8 && e.onGround() && Math.abs(e.getY() - getY()) < 1.5 && burnt.add(e.getId())) {
-                    e.hurt(damageSources().onFire(), 6);
+                    e.hurt(damageSources().mobAttack(this), 6);
                     e.setSecondsOnFire(3);
                 }
             }

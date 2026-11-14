@@ -20,8 +20,8 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
  * Shock Cube (Magnetic Caves; More Critters' Shock Cube, ported whole): a hollow cell of charged field that drifts after you. It breathes in
- * a rhythm: three seconds charged (its frame crackles bright, a blow on it shocks the striker back and only half gets through), then it
- * dumps the charge in a burst round it (a ring closes first), then three seconds dull (takes half again). Answer: wait out the bright,
+ * a rhythm: at least three seconds charged (its frame crackles bright, a blow on it shocks the striker back and only half gets through), then it
+ * dumps the charge in a burst round it once you are in reach (a ring closes first), then three seconds dull (takes half again). Answer: wait out the bright,
  * step out of the ring, strike it dull; an arrow is safe at any time.
  */
 public class ShockCube extends Flier {
@@ -57,7 +57,7 @@ public class ShockCube extends Flier {
         if (level().isClientSide || isDeadOrDying()) return;
         if (charged()) {
             if (tickCount % 6 == 0) particles(ParticleTypes.ELECTRIC_SPARK, position().add(0, 0.5, 0), 2, 0.5, 0.02);
-            if (tickCount - phaseAt > 60 && !busy()) start("discharge", getTarget());
+            if (tickCount - phaseAt > 60 && !busy() && getTarget() != null && distanceTo(getTarget()) < 3.5) start("discharge", getTarget());   // held until you are in reach
         } else if (tickCount - phaseAt > 60) {
             entityData.set(CHARGED, true);
             phaseAt = tickCount;
@@ -70,7 +70,7 @@ public class ShockCube extends Flier {
         if (level().isClientSide) return super.hurt(src, amount);
         if (charged()) {
             if (!(src.getDirectEntity() instanceof Projectile) && src.getEntity() instanceof LivingEntity by && by.distanceTo(this) < 4) {
-                by.hurt(damageSources().lightningBolt(), 3);                            // the field bites back
+                by.hurt(damageSources().indirectMagic(this, this), 3);                            // the field bites back
                 by.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 1));
                 particles(ParticleTypes.ELECTRIC_SPARK, by.position().add(0, 1, 0), 10, 0.3, 0.1);
             }

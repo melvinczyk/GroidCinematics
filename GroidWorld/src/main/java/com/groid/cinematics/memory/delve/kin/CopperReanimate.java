@@ -22,11 +22,13 @@ import software.bernie.geckolib.core.animation.RawAnimation;
  * Copper Reanimate (Copper Works elite brute; Fights &amp; Frights' Reanimated, ported whole): a copper-cased body the Works brought back with a
  * dynamo's charge. Charged, it runs at you, sparks crawling over its casing, and its first blow in reach is the discharge: arms high (sparks
  * gather and a ring opens round it for most of a second), then a slam that throws everything in three blocks back. Spent, it sags for three
- * seconds, drained (takes half again), then the charge comes back. Any lightning that falls near it (a Rod Sentry's bolt) charges it at once.
+ * seconds, drained (takes half again), then fights on foot with plain slams for six before the charge comes back. Any lightning that falls near it (a Rod Sentry's bolt) charges it at once.
  * Answer: step out of the ring, then punish the drained body; keep it away from the rods.
  */
 public class CopperReanimate extends Kin {
     private static final EntityDataAccessor<Boolean> CHARGED = SynchedEntityData.defineId(CopperReanimate.class, EntityDataSerializers.BOOLEAN);
+
+    private int rechargeAt = Integer.MAX_VALUE;
 
     public CopperReanimate(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -44,7 +46,7 @@ public class CopperReanimate extends Kin {
             }
         }, "drained");
         move("drained", "drained", 60, 0, 0, 99, 0, true, e -> false, (tg, t) -> {
-            if (t == 59) recharge();
+            if (t == 59) rechargeAt = tickCount + 120;                                  // then six seconds on foot, slamming, before the charge returns
         });
         move("slam", "Attack", 10, 14, 0, 2.6, 8, true, e -> !charged(), (tg, t) -> {
             if (t < 3) track(tg);
@@ -80,6 +82,10 @@ public class CopperReanimate extends Kin {
         super.tick();
         if (!level().isClientSide && charged() && tickCount % 10 == 0)
             particles(ParticleTypes.ELECTRIC_SPARK, position().add(0, 1.4, 0), 2, 0.6, 0.02);
+        if (!level().isClientSide && !charged() && !busy() && tickCount >= rechargeAt) {
+            rechargeAt = Integer.MAX_VALUE;
+            recharge();
+        }
         if (!level().isClientSide && !charged() && tickCount % 5 == 0                        // a bolt falling nearby charges it too
                 && !level().getEntitiesOfClass(LightningBolt.class, getBoundingBox().inflate(6)).isEmpty()) {
             stopMove();
@@ -145,5 +151,6 @@ public class CopperReanimate extends Kin {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Charged")) entityData.set(CHARGED, tag.getBoolean("Charged"));
+        if (!charged()) rechargeAt = tickCount + 120;
     }
 }

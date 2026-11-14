@@ -488,6 +488,62 @@ final class MemoryShots {
     }
 
     /**
+     * Each set mob alone against the player ({@code -Pautoshot=kinfight "-Pfoesmatch=<regex>"}): the player in survival (resistance, regeneration)
+     * stands still on open ground, the mob 7 blocks off is set on them for 14 s. The log names every move it starts and its health
+     * ({@code [kinfight]}), every blow on the player ({@code [autoshot] struck by}); frames {@code kinfight_<id>_<n>.png}.
+     */
+    static void planKinFight() {
+        System.setProperty("groidcine.fightlog", "true");
+        String match = System.getProperty("groidcine.foesmatch", "groidcinematics:shock_cube$");
+        java.util.List<net.minecraft.resources.ResourceLocation> types = new java.util.ArrayList<>(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKeys());
+        types.removeIf(t -> !java.util.regex.Pattern.compile(match).matcher(t.toString()).find());
+        types.sort(java.util.Comparator.comparing(Object::toString));
+        for (var id : types) {
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {
+                    var lvl = p.serverLevel();
+                    for (var e : lvl.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(60), m -> m.getTags().contains("kinfight"))) e.discard();
+                    p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                    p.setHealth(p.getMaxHealth());
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 20, 3, false, false));
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 20 * 20, 3, false, false));
+                    var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(id);
+                    var e = type == null ? null : type.create(lvl);
+                    if (!(e instanceof net.minecraft.world.entity.Mob m)) return;
+                    m.moveTo(p.getX(), p.getY(), p.getZ() + 7, 180f, 0f);
+                    m.addTag("kinfight");
+                    m.finalizeSpawn(lvl, lvl.getCurrentDifficultyAt(m.blockPosition()), net.minecraft.world.entity.MobSpawnType.MOB_SUMMONED, null, null);
+                    lvl.addFreshEntity(m);
+                    m.setTarget(p);
+                    p.setYRot(0f);
+                    p.setXRot(10f);
+                    GroidCinematics.LOG.info("[kinfight] {} spawned, {} hp", id, m.getMaxHealth());
+                });
+                return true;
+            });
+            for (int k = 0; k < 28; k++) {
+                final int kk = k;
+                AutoShot.wait(10);
+                AutoShot.step((mc, p) -> {
+                    server(p, () -> {
+                        for (var e : p.serverLevel().getEntitiesOfClass(com.groid.cinematics.memory.delve.foe.Foe.class, p.getBoundingBox().inflate(60), m -> m.getTags().contains("kinfight"))) {
+                            if (e.getTarget() == null) e.setTarget(p);
+                            if (kk == 14) e.hurt(p.damageSources().playerAttack(p), 5f);                        // a blow mid-fight: reactions (cut-offs, staggers, thorns)
+                        }
+                        p.setHealth(Math.max(p.getHealth(), 10f));
+                    });
+                    if (kk % 7 == 3) shot(mc, String.format("kinfight_%s_%d.png", id.getPath(), kk / 7));
+                    return true;
+                });
+            }
+        }
+        AutoShot.step((mc, p) -> {
+            check("kinfight done", true);
+            return true;
+        });
+    }
+
+    /**
      * The delve's named foes (docs/delve/ENCOUNTERS.md; {@code -Pautoshot=delvefoes [-Pdelvetheme=<set>]}): first every variant type of ours in a row on open
      * ground, still, for their skins ({@code foes_lineup_<n>.png}); then in a delve, a miniboss arena (its title, then the fight), the optional boss's
      * shrine (shown, then stood on) and a Defend room with its pylon; frames {@code foes_<what>_<n>.png}, the log's {@code [memory-test]} lines.

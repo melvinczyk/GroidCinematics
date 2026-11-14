@@ -7711,6 +7711,8 @@
 1	[hunt] rift-step {} -> {} ({} blocks off)
 1	[hunt] {} sent for {} at {} ({} blocks)
 1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
+1	[kinfight] {} spawned, {} hp
+1	[kinfight] {} starts {} (hp {})
 1	[kotm] skewdan 
 1	[lab] shot {}
 1	[lang] checked {} mob types
@@ -14977,8 +14979,8 @@
 1	groidcine.delvesteps
 2	groidcine.delvetheme
 1	groidcine.duelnew
-6	groidcine.fightlog
-1	groidcine.foesmatch
+8	groidcine.fightlog
+2	groidcine.foesmatch
 1	groidcine.keeprooms
 1	groidcine.noghost
 1	groidcine.reflit
@@ -15203,6 +15205,7 @@
 1	groidcinematics:seeping
 1	groidcinematics:seraph
 2	groidcinematics:shaders/entropy/
+1	groidcinematics:shock_cube$
 1	groidcinematics:shockwave
 1	groidcinematics:shy_guy
 2	groidcinematics:skrythe
@@ -17068,6 +17071,9 @@
 1	kind_tame
 2	kinda
 2	kinds
+6	kinfight
+1	kinfight done
+1	kinfight_%s_%d.png
 8	king
 1	kingStir
 1	kingStirMinutes
@@ -24872,7 +24878,7 @@
 1	trot
 4	trotting_wagons
 1	trouble
-16	true
+17	true
 1	true_ending:music.dragon_defeat
 1	truebody
 1	trunk
