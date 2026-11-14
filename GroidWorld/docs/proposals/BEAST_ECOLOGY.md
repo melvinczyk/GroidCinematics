@@ -175,4 +175,23 @@ outposts and Philips' ruins for scale), then a massing study like the dens, owne
   a cave; a group or escort with its lead; roamers with no player within 160 blocks (and no target) are removed every 30 s. `/groid roam check` (every
   roamer's entity resolves; are you far out), `/groid roam summon <beast>`.
 - **Den studies**: `tools/dens/dens.py`.
+
+## Built (0.233.0): the three dens in the world
+
+- `ecology/den/Dens.java`: structure type `groidcinematics:den` (one template placed whole; only past the orb distance of its dimension; `ground`:
+  on the median of five surface samples, never over water, at most 22 blocks of slope across it; `nether_floor`: the lowest open floor above the
+  lava sea with 22 blocks of air; `floating`: 14 above whatever End land is below, or at 46 over the void) and its piece, which places the
+  **resident** in the chunk that holds it (persistent, tag `groid_den_resident`, untouched by the roaming sweep).
+- Data: `structures/den/*.nbt` (from `dens.py --nbt`, with real lava and loot tables in every chest), `worldgen/structure/den/*.json` (biomes,
+  resident and its spot), `worldgen/structure_set/den_*.json` (random spread: eyrie every 40 chunks, caldera 56, cherry 48),
+  `loot_tables/chests/den/*.json` (each den's own: the eyrie's gold, feathers and fire; the caldera's gold, scrap, a snout trim; the cherry's amethyst,
+  pearls, rarely an elytra; far out, the orb loot modifier adds orbs as in any chest).
+- | Den | Biomes | Resident |
+  |---|---|---|
+  | Rathalos Eyrie | windswept hills, gravelly hills, windswept forest, meadow, savanna plateau, stony peaks | Rathalos (MHEF) |
+  | Kinghog Caldera | nether wastes, crimson forest, basalt deltas | Kinghog |
+  | Nostarion's Great Cherry | end highlands, midlands, barrens, small islands | Nostarion |
+- Test: `./gradlew runClient -Pautoshot=dens` places each den far out with `/place structure` and shoots it (`grep denstest`). All three placed,
+  each with its resident home. `/place` skips terrain adaptation (`beard_box` for the eyrie and caldera), so a naturally generated one sits a little
+  better on the ground than the test frames show. How often they turn up naturally is set by the spacing above and not yet walked in game.
 - Test: `./gradlew runClient -Pautoshot=wilds` (`grep wildstest GroidWorld/run/logs/latest.log`, frames `wilds_*`).

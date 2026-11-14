@@ -1,0 +1,23 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_forest",
+    "minecraft:meadow",
+    "minecraft:savanna_plateau",
+    "minecraft:stony_peaks"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/rathalos_eyrie",
+  "placement": "ground",
+  "sink": 2,
+  "resident": "groidcinematics:mhef_rathalos",
+  "resident_pos": [
+    24,
+    3,
+    30
+  ]
+}
