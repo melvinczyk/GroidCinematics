@@ -86,11 +86,9 @@ final class Spawner {
             for (Trait a : s.traits()) tag.append(tag.length() == 0 ? "" : ", ").append(a.label);
             m.addTag(ELITE);
             m.setCustomName(Component.literal((s.guardian() ? "Guardian " : s.leader() ? "Marked " : "Elite ") + m.getType().getDescription().getString() + (tag.length() > 0 ? " (" + tag + ")" : "")));
-            m.setCustomNameVisible(true);
             if (s.leader()) m.addEffect(new MobEffectInstance(MobEffects.GLOWING, Integer.MAX_VALUE, 0, false, false));
         } else if (!prefix.isEmpty()) {
             m.setCustomName(Component.literal(prefix + m.getType().getDescription().getString()));
-            if (s.variant().knack()) m.setCustomNameVisible(true);                                  // you must be able to read who to kill first
         }
         if (mut == Mutator.FRENZY) mod(m, Attributes.MOVEMENT_SPEED, MUT, 0.3, AttributeModifier.Operation.MULTIPLY_BASE);
         else if (mut == Mutator.GLASS) mod(m, Attributes.ATTACK_DAMAGE, MUT, 0.5, AttributeModifier.Operation.MULTIPLY_TOTAL);

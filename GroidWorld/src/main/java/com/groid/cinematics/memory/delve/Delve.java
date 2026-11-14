@@ -85,6 +85,10 @@ public final class Delve {
             public int depth() {
                 return Delve.this.depth();
             }
+
+            public boolean fighting() {
+                return state != State.ROAM;
+            }
         };
     }
 

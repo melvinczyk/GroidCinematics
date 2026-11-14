@@ -155,4 +155,10 @@ public final class DelveAmbience {
             extraIn = 140 + mc.player.getRandom().nextInt(260);
         }
     }
+
+    /** No name over any mob in a delve (owner 2026-11-13: "annoying and unnecessary"): elites, knacks and variants are read by their look, glow and bar. */
+    @SubscribeEvent
+    public static void nameTag(net.minecraftforge.client.event.RenderNameTagEvent e) {
+        if (on && !(e.getEntity() instanceof net.minecraft.world.entity.player.Player)) e.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
+    }
 }
