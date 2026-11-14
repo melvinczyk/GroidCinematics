@@ -91,12 +91,8 @@ public class DevourerHeadEntity
 extends Monster
 implements GeoEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache((GeoAnimatable)this);
-    public static final float RENDER_SCALE = 4.0f;
-    public static final int DEFAULT_SEGMENT_COUNT = 102;
-    public static final double DEFAULT_SEGMENT_SPACING = 3.28125;
     private int segmentCount = 102;
     private double segmentSpacing = 3.28125;
-    private static final double MIN_RECORD_DISTANCE = 0.05;
     private static final EntityDataAccessor<Integer> DATA_PHASE = SynchedEntityData.defineId(DevourerHeadEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_ENRAGED = SynchedEntityData.defineId(DevourerHeadEntity.class, (EntityDataSerializer)EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_PHASE2 = SynchedEntityData.defineId(DevourerHeadEntity.class, (EntityDataSerializer)EntityDataSerializers.BOOLEAN);
@@ -105,24 +101,14 @@ implements GeoEntity {
     private static final EntityDataAccessor<Float> DATA_VORTEX_Z = SynchedEntityData.defineId(DevourerHeadEntity.class, (EntityDataSerializer)EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> DATA_DEATH_BUDGET = SynchedEntityData.defineId(DevourerHeadEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_CHARGE_TELL = SynchedEntityData.defineId(DevourerHeadEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
-    private static final int P2_HIT_GRACE_TICKS = 70;
-    public static final float EULOGY_HEALTH_FRACTION = 0.05f;
     private static final ResourceLocation SLAYER_ADVANCEMENT = new ResourceLocation("groidcinematics", "devourer/slayer_of_god");
-    private static final double ACHIEVEMENT_MIN_FRACTION = 0.02;
-    private static final double ACHIEVEMENT_FAIR_SHARE = 0.25;
     private final Map<UUID, Float> damageContribution = new HashMap<UUID, Float>();
     private float playerDamageScale = 1.0f;
     private final List<UUID> segmentUUIDs = new ArrayList<UUID>();
     private final Deque<HistoryEntry> history = new ArrayDeque<HistoryEntry>();
     private boolean segmentsSpawned = false;
-    private static final int CHUNK_TICKET_INTERVAL_TICKS = 5;
-    private static final int CHUNK_LOOKAHEAD_TICKS = 15;
-    private static final int MAX_FORCED_CHUNKS = 96;
-    private static final int FORCED_CHUNK_HARD_CAP = 384;
-    private static final int FORCED_CHUNK_MARGIN = 16;
     private final LongSet forcedChunks = new LongOpenHashSet();
     private final LongSet loadedChunks = new LongOpenHashSet();
-    private static final int HEAD_TICKING_RADIUS = 2;
     private final ServerBossEvent bossEvent = new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
     private boolean configStatsApplied = false;
     private int abandonedTicks = 0;
@@ -136,44 +122,25 @@ implements GeoEntity {
     private static final int CLIENT_LERP_MAX_STEPS = 2;
     private boolean forwardingSegmentDamage = false;
     private long lastServerTickGameTime = Long.MIN_VALUE;
-    private static final int TAUNT_RANGE = 128;
-    private static final int GRAVITY_AURA_INTERVAL_TICKS = 40;
-    private static final int DESPAWN_CHECK_INTERVAL_TICKS = 20;
     private int playerHitTally = 0;
     private int tauntCooldown = 0;
     private boolean taunted75 = false;
     private boolean taunted25 = false;
     private boolean tauntedP2Hit = false;
     private int p2HitGraceTicks = 0;
-    private static final int TAUNT_LOCK_TICKS = 192;
     private int tauntLockTicks = 0;
     private int tauntIntervalTicks = 0;
     private final Map<UUID, Float> threat = new HashMap<UUID, Float>();
     private int targetPickCooldown = 0;
     private int targetDwell = 0;
-    private static final double TARGET_SEARCH_OVERSHOOT = 2.0;
-    private static final float THREAT_DECAY_PER_TICK = 0.997f;
-    private static final int TARGET_REPICK_TICKS = 10;
-    private static final int TARGET_MIN_DWELL_TICKS = 60;
-    private static final double TARGET_SWITCH_MARGIN = 0.35;
-    private static final float DESPERATION_HEALTH_FRACTION = 0.25f;
     private long lastNoPreyReport = Long.MIN_VALUE;
-    private static final int NO_PREY_REPORT_INTERVAL = 100;
     private boolean reportedRejectedTarget = false;
     private boolean restoreDaylightCycle = false;
     private boolean stoleWeather = false;
     private boolean restoreWeatherCycle = false;
     private boolean previousRaining = false;
     private boolean previousThundering = false;
-    private static final int SUMMON_WEATHER_TICKS = 24000;
-    private static final int COMMAND_PERMISSION_LEVEL = 4;
-    private static final double SPAWN_COIL_RADIUS = 12.0;
-    private static final double SPAWN_COIL_STEP = 2.0;
-    private static final double SPAWN_COIL_RISE_PER_LOOP = 3.5;
     private List<LivingEntity> contactCandidates = List.of();
-    private static final double CONTACT_QUERY_PADDING = 12.0;
-    public static final byte EVENT_WARP_BURST = 61;
-    public static final byte EVENT_WARP_TRAIL = 62;
     private boolean funeralStarted = false;
     @Nullable
     private DamageSource deathCause = null;
@@ -184,10 +151,6 @@ implements GeoEntity {
 
     private double chunkWalkStep() {
         return this.segmentSpacing * 0.5;
-    }
-
-    public static double configuredBodyLength() {
-        return (double)((Integer)DogConfig.COMMON.segmentCount.get()).intValue() * (Double)DogConfig.COMMON.segmentSpacing.get();
     }
 
     private int maxForcedChunks() {

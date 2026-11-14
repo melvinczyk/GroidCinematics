@@ -32,7 +32,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 @EventBusSubscriber(modid="bestiary")
 public final class StormStrikes {
-    static final int CLOUD_Y = 192;
 
     private StormStrikes() {
     }

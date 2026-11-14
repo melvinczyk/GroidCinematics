@@ -54,43 +54,6 @@ public class AnimationEvents {
       }
    }
 
-   public static void applyBodyAnimation(AbstractClientPlayer player, PlayerModel<AbstractClientPlayer> model, float partialTicks) {
-      IActionAnimator cap = (IActionAnimator)player.getCapability(ModCapabilities.ACTION_ANIMATOR).orElse(null);
-      if (cap != null && cap.isPlaying()) {
-         ResourceLocation animId = cap.getAnimationID();
-         AnimationSystem.AnimationClip clip = AnimationSystem.getAnimation(animId);
-         if (clip != null) {
-            float maxTicks = (float)cap.getLength();
-            float currentTick = Math.max(0.0F, maxTicks - (float)cap.getTimer() + partialTicks);
-            float timeInSeconds = currentTick / 20.0F;
-            if (clip.length > 0.0F && timeInSeconds > clip.length) {
-               timeInSeconds = clip.length;
-            }
-
-            float blendAlpha = 1.0F;
-            if (cap.getTransitionDuration() > 0) {
-               float transTick = (float)cap.getTransitionTimer() + partialTicks;
-               blendAlpha = Math.min(transTick / (float)cap.getTransitionDuration(), 1.0F);
-            }
-
-            Map<String, TransformData> snap = cap.getSnapshot();
-            if (snap == null || snap.isEmpty()) {
-               Map<String, TransformData> cached = (Map)clientVisualCache.get(player.getId());
-               if (cached != null && !cached.isEmpty()) {
-                  snap = cached;
-               } else {
-                  snap = new HashMap();
-               }
-            }
-
-            Set<String> mask = cap.getBoneMask();
-            PlayerBoneAnimator<AbstractClientPlayer> animator = new PlayerBoneAnimator(model, clip, timeInSeconds, snap, blendAlpha, mask);
-            animator.apply();
-            pendingAnimator = animator;
-         }
-      }
-   }
-
    @SubscribeEvent
    public static void onRenderPlayerPost(RenderLivingEvent.Post<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> event) {
       if (event.getEntity() instanceof AbstractClientPlayer) {

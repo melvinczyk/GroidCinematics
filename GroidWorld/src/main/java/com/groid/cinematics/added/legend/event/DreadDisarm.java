@@ -32,7 +32,6 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
    modid = "groidcinematics"
 )
 public final class DreadDisarm {
-   public static final int RETURN_TICKS = 120;
    private static final List<DreadDisarm.Pending> PENDING = new ArrayList();
 
    public static boolean canDisarm(ServerPlayer player) {

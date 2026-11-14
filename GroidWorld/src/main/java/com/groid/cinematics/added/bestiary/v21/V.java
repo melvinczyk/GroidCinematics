@@ -120,10 +120,6 @@ public final class V {
         a.addPermanentModifier(m);
     }
 
-    public static ItemStack parseOptional(Object registries, CompoundTag tag) {
-        return ItemStack.of((CompoundTag)tag);
-    }
-
     public static <T extends SavedData> T computeIfAbsent(DimensionDataStorage storage, Factory<T> f, String name) {
         return storage.computeIfAbsent(tag -> f.load().apply(tag, (HolderLookup.Provider)null), f.make(), name);
     }
@@ -146,24 +142,8 @@ public final class V {
         return pendingSpeed;
     }
 
-    public static void renderEntity(GuiGraphics g, int x1, int y1, int x2, int y2, int scale, float yOffset, float mx, float my, LivingEntity e) {
-        int cx = (x1 + x2) / 2;
-        int by = y2 - Math.round(yOffset * (float)scale * e.getBbHeight());
-        g.enableScissor(x1, y1, x2, y2);
-        InventoryScreen.renderEntityInInventoryFollowsMouse((GuiGraphics)g, (int)cx, (int)by, (int)scale, (float)((float)cx - mx), (float)((float)by - (float)scale * e.getBbHeight() * 0.8f - my), (LivingEntity)e);
-        g.disableScissor();
-    }
-
-    public static <T> MapCodec<T> mapCodec(Codec<T> c) {
-        return ((MapCodec.MapCodecCodec)c).codec();
-    }
-
     public static EquipmentSlot slotForHand(InteractionHand hand) {
         return hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
-    }
-
-    public static ResourceLocation lootKey(ResourceLocation id) {
-        return id;
     }
 
     public static void ignite(Entity e, float seconds) {
@@ -189,18 +169,6 @@ public final class V {
         return dmg;
     }
 
-    public static boolean effectIs(MobEffect effect, Object what) {
-        if (what instanceof ResourceLocation) {
-            ResourceLocation id = (ResourceLocation)what;
-            return id.equals(ForgeRegistries.MOB_EFFECTS.getKey(effect));
-        }
-        if (what instanceof Supplier) {
-            Supplier s = (Supplier)what;
-            return s.get() == effect;
-        }
-        return what == effect;
-    }
-
     public static MobEffect effect(MobEffect e) {
         return e;
     }
@@ -218,11 +186,6 @@ public final class V {
             }
             stack.shrink(n);
         }
-    }
-
-    public static void updateTransient(AttributeInstance a, AttributeModifier m) {
-        a.removeModifier(m.getId());
-        a.addTransientModifier(m);
     }
 
     static {

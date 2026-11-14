@@ -38,7 +38,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.entity.PartEntity;
 
 public final class SlowMo {
-    private static final float RATE = 3.5f;
     private static long until;
     private static boolean slowed;
     private static LivingEntity foreseen;

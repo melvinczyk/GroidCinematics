@@ -14,7 +14,6 @@ public final class MonsterExpansion {
     public static final String NS = "groidcinematics";
     public static final String SUB = "monsterexpansion";
     public static final Logger LOGGER = LogManager.getLogger("monsterexpansion");
-    public static final boolean DEBUG_MODE = false;
 
     private MonsterExpansion() {}
 

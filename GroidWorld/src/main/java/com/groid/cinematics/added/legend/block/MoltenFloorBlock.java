@@ -28,8 +28,6 @@ public class MoltenFloorBlock extends Block {
    private static final VoxelShape OUTLINE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 14.0D, 16.0D);
    private static final VoxelShape FOOTING = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 10.0D, 16.0D);
    private static final float BURN = 3.0F;
-   private static final double WADE = 0.72D;
-   private static final int WADE_SCORCH_TICKS = 40;
    public static final BooleanProperty COOLED = BooleanProperty.create("cooled");
 
    public MoltenFloorBlock(BlockBehaviour.Properties properties) {

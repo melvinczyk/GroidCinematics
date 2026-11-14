@@ -20,15 +20,6 @@ public final class SharknadoManager {
    public static final double[] TIER_HEIGHT_OFFSETS = new double[]{8.0D, 5.0D, 1.5D};
    public static final int[] TIER_MAX_SLOTS = new int[]{2, 4, 6};
    public static final double[] TIER_ROTATION_SPEEDS = new double[]{0.06D, 0.045D, 0.03D};
-   private static final int MIN_SHARKS_TO_FORM = 3;
-   private static final double FORM_SEARCH_RADIUS = 20.0D;
-   private static final double FORM_SEARCH_RADIUS_SQR = 400.0D;
-   private static final int MIN_SHARKS_TO_PERSIST = 2;
-   private static final int ATTACK_COOLDOWN_MIN = 80;
-   private static final int ATTACK_COOLDOWN_MAX = 160;
-   private static final float VOLLEY_CHANCE = 0.15F;
-   private static final double DRIFT_SPEED = 0.06D;
-   private static final double MAX_DRIFT_DIST = 10.0D;
    private static final WeakHashMap<ServerLevel, SharknadoManager> INSTANCES = new WeakHashMap();
    private final Map<UUID, SharknadoManager.SharknadoEntry> tornadoes = new HashMap();
    private final Map<UUID, UUID> sharkToTornado = new HashMap();

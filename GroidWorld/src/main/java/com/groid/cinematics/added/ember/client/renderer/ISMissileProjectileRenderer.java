@@ -14,9 +14,6 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class ISMissileProjectileRenderer extends GeoEntityRenderer<ISMissileProjectileEntity> {
-   private static final float MISSILE_PIVOT_X_BLOCKS = 0.03125F;
-   private static final float MISSILE_PIVOT_Y_BLOCKS = 0.875F;
-   private static final float MISSILE_PIVOT_Z_BLOCKS = 0.0625F;
 
    public ISMissileProjectileRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new ISMissileProjectileModel());

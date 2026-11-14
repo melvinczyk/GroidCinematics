@@ -12,17 +12,8 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 public final class VoidVignetteOverlay
 implements IGuiOverlay {
     public static final VoidVignetteOverlay INSTANCE = new VoidVignetteOverlay();
-    private static final float BASE_ALPHA = 0.36f;
-    private static final float BREATH_DEPTH = 0.08f;
-    private static final float BEAT_DEPTH = 0.09f;
-    private static final float BEAT_REACH = 0.12f;
     private static final float BREATH_PERIOD_SECONDS = 3.4f;
-    private static final float LASER_BOOST = 0.45f;
-    private static final float LASER_PULSE = 0.06f;
-    private static final float ENRAGE_BOOST = 0.08f;
-    private static final float SWAP_KICK = 0.3f;
     private static final float EDGE_FRACTION = 0.28f;
-    private static final int SIDE_STRIPS = 8;
 
     private VoidVignetteOverlay() {
     }

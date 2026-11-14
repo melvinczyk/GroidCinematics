@@ -6,28 +6,10 @@ package com.groid.cinematics.added.exomech;
 import com.groid.cinematics.added.exomech.MechMotionRules;
 
 public final class SiegeRules {
-    public static final float BODY_MULTIPLIER = 1.5f;
-    public static final float PROJECTILE_MULTIPLIER = 2.0f;
     public static final float BASE_HEALTH = 1800.0f;
-    public static final double ENGAGEMENT_MULTIPLIER = 0.6;
-    public static final double HEIGHT_MULTIPLIER = 0.5;
-    public static final double LASER_RANGE_MULTIPLIER = 1.75;
-    public static final float THANATOS_MULTIPLIER = 1.5f;
-    public static final float ARES_SCALE = 2.6999998f;
-    public static final float TWINS_SCALE = 2.475f;
-    public static final float DRAGON_SCALE = 4.0499997f;
-    public static final int SPINE_SAMPLES = 512;
-    public static final double ARES_SPEED = 0.72;
-    public static final double TWINS_SPEED = 1.12;
     public static final double DIVE_SPEED = 1.85;
-    public static final double DRAGON_SPEED = 1.18;
     public static final int STRIKE_WARNING = 32;
-    public static final int STRIKE_ACTIVE = 10;
-    public static final int WAVE_WARNING = 26;
-    public static final int WAVE_ACTIVE = 32;
     public static final float STRIKE_RADIUS = 2.0f;
-    public static final float WAVE_RADIUS = 16.0f;
-    public static final float WAVE_HALF_WIDTH = 0.45f;
 
     private SiegeRules() {
     }
@@ -46,10 +28,6 @@ public final class SiegeRules {
 
     public static double segmentSpacing(int index) {
         return index == 0 ? 2.6324998140335083 : 2.6324998140335083 * (double)(SiegeRules.tailScale(index) + SiegeRules.tailScale(index - 1)) * 0.5;
-    }
-
-    public static int volleyInterval(int phase, boolean berserk) {
-        return phase == 3 ? 52 : (berserk ? 23 : 32);
     }
 
     public static float waveRadius(int activeTick) {

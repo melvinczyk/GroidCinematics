@@ -8,7 +8,6 @@ import net.minecraft.world.entity.ai.goal.Goal.Flag;
 import net.minecraft.world.phys.Vec3;
 
 public class LatcherPursuitGoal extends Goal {
-    private static final int PATH_REFRESH_TICKS = 8;
     private final Latcher latcher;
     private int waypointTicks;
 

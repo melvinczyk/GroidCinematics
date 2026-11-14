@@ -27,12 +27,7 @@ import com.groid.cinematics.added.monsterexpansion.particles.options.DebrisParti
 import com.groid.cinematics.added.monsterexpansion.particles.options.DustParticleOptions;
 
 public class YellowLightningMarkerEntity extends Entity {
-   public static final int WARN_PHASE_TICKS = 40;
    public static final int FADE_TICKS = 4;
-   public static final int LIGHT_LEVEL = 10;
-   public static final int PHASE_WARN = 0;
-   public static final int PHASE_STRIKE = 1;
-   public static final int PHASE_FADE = 2;
    private int lastLightLevel = 0;
    private BlockPos lightPos = null;
    private LivingEntity owner;

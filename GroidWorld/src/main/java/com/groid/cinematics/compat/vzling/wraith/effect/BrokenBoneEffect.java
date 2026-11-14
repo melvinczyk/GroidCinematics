@@ -7,11 +7,6 @@ import net.minecraft.world.entity.LivingEntity;
 
 public class BrokenBoneEffect extends MobEffect {
     private static final int DAMAGE_INTERVAL = 20;
-    private static final float DAMAGE_PER_LEVEL = 0.5F;
-    private static final double MOVEMENT_THRESHOLD = 1.0E-6D;
-    private static final String LAST_X = "AnkaBrokenBoneX";
-    private static final String LAST_Y = "AnkaBrokenBoneY";
-    private static final String LAST_Z = "AnkaBrokenBoneZ";
 
     public BrokenBoneEffect() {
         super(MobEffectCategory.HARMFUL, 10920837);

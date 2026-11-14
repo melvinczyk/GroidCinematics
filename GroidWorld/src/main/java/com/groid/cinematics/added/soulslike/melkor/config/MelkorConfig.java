@@ -6,7 +6,6 @@ public final class MelkorConfig {
     public static final double BASE_HEALTH = 600.0;
     public static final double BASE_ARMOR = 10.0;
     public static final double BASE_SPEED = 0.25;
-    public static final double PHASE_CHANGE_FRACTION = 0.5;
     public static ForgeConfigSpec.DoubleValue HEALTH_MULTIPLIER;
     public static ForgeConfigSpec.DoubleValue DAMAGE_MULTIPLIER;
     public static ForgeConfigSpec.DoubleValue ARMOR_MULTIPLIER;

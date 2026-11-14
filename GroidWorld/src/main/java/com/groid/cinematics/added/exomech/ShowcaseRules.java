@@ -5,15 +5,7 @@ package com.groid.cinematics.added.exomech;
 
 public final class ShowcaseRules {
     public static final int PRELUDE = 140;
-    public static final int QUOTE_HOLD = 100;
-    public static final int DEPLOY = 70;
-    public static final int ARES_NORMAL = 240;
-    public static final int ARES_WARNING = 60;
     public static final int ARES_SWEEP = 200;
-    public static final int PLASMA_SPLIT = 40;
-    public static final int TESLA_ARM = 24;
-    public static final int NUKE_FUSE = 72;
-    public static final int DRAGON_CHARGE = 60;
     public static final int TRANSFORM = 40;
 
     private ShowcaseRules() {
@@ -34,10 +26,6 @@ public final class ShowcaseRules {
 
     public static double cannonY(int index) {
         return (double)(index < 2 ? 56 : 18) / 16.0;
-    }
-
-    public static double cannonZ() {
-        return -2.25;
     }
 
     public static double recoil(int tick, int phase, boolean berserk, int index) {

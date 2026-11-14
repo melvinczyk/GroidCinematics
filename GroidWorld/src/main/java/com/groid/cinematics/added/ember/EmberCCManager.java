@@ -34,28 +34,10 @@ import net.minecraft.world.entity.projectile.WitherSkull;
 import net.minecraft.world.phys.Vec3;
 
 public final class EmberCCManager {
-   public static final double MAX_CC_RESISTANCE = 1.5D;
-   private static final double MIN_VECTOR_LEN_SQR = 1.0E-6D;
-   public static final String BOSS_IMMUNITY_TAG = "ember_and_icicle_protected_boss";
-   public static final String BOSS_ATTACK_SOURCE_TAG = "ember_and_icicle_boss_attack_source";
    private static final Set<EntityType<?>> PROTECTED_BOSS_TYPES = Collections.newSetFromMap(new ConcurrentHashMap());
    private static final Set<EntityType<?>> BOSS_AUXILIARY_ATTACK_TYPES = Collections.newSetFromMap(new ConcurrentHashMap());
 
    private EmberCCManager() {
-   }
-
-   public static void registerProtectedBossType(@Nullable EntityType<?> entityType) {
-      if (entityType != null) {
-         PROTECTED_BOSS_TYPES.add(entityType);
-      }
-
-   }
-
-   public static void registerBossAuxiliaryAttackType(@Nullable EntityType<?> entityType) {
-      if (entityType != null) {
-         BOSS_AUXILIARY_ATTACK_TYPES.add(entityType);
-      }
-
    }
 
    public static boolean isProtectedBoss(@Nullable Entity entity) {
@@ -270,16 +252,6 @@ public final class EmberCCManager {
       }
    }
 
-   public static boolean applyKnockbackFromSource(@Nullable Entity attacker, @Nullable LivingEntity target, double horizontalStrength, double verticalLift, EmberCCManager.VelocityMode mode, @Nullable EmberCCManager.CCPolicy policy) {
-      if (target == null) {
-         return false;
-      } else {
-         double dx = attacker != null ? target.getX() - attacker.getX() : 0.0D;
-         double dz = attacker != null ? target.getZ() - attacker.getZ() : 0.0D;
-         return applyDirectionalPush(attacker, target, dx, dz, horizontalStrength, verticalLift, mode, policy, 1.0D, false);
-      }
-   }
-
    public static boolean applyPostHurtKnockback(@Nullable Entity attacker, @Nullable LivingEntity target, @Nullable Vec3 preHitVel, double horizontalStrength, double verticalLift, boolean preserveVanillaHurtDelta, @Nullable EmberCCManager.CCPolicy policy) {
       if (!isServerSideValidTarget(target)) {
          return false;
@@ -356,74 +328,6 @@ public final class EmberCCManager {
       return applyRadialPush(attacker, target, originPos, maxRadius, horizontalStrength, verticalLift, scaleByProximity, EmberCCManager.VelocityMode.ADD, policy);
    }
 
-   public static boolean applyRadialPush3D(@Nullable Entity attacker, @Nullable LivingEntity target, @Nullable Vec3 originPos, double maxRadius, double strength3D, double extraVerticalLift, boolean scaleByProximity, EmberCCManager.VelocityMode mode, @Nullable EmberCCManager.CCPolicy policy) {
-      if (isServerSideValidTarget(target) && originPos != null) {
-         double multiplier = getEffectiveMultiplier(attacker, target, policy, 1.0D, false);
-         if (multiplier <= 0.0D) {
-            return false;
-         } else {
-            Vec3 diff = target.position().subtract(originPos);
-            double dist = diff.length();
-            double proximityFactor = 1.0D;
-            if (scaleByProximity && maxRadius > 0.0D) {
-               if (dist >= maxRadius) {
-                  return false;
-               }
-
-               proximityFactor = Mth.clamp(1.0D - dist / maxRadius, 0.0D, 1.0D);
-            }
-
-            double finalScale = proximityFactor * multiplier;
-            if (finalScale <= 0.0D) {
-               return false;
-            } else {
-               Vec3 dir3D = diff.lengthSqr() > 1.0E-6D ? diff.normalize() : new Vec3(0.0D, 1.0D, 0.0D);
-               double vx = dir3D.x * Math.max(0.0D, strength3D) * finalScale;
-               double vy = (dir3D.y * Math.max(0.0D, strength3D) + extraVerticalLift) * finalScale;
-               double vz = dir3D.z * Math.max(0.0D, strength3D) * finalScale;
-               applyVelocityVector(target, vx, vy, vz, mode != null ? mode : EmberCCManager.VelocityMode.ADD);
-               return true;
-            }
-         }
-      } else {
-         return false;
-      }
-   }
-
-   public static boolean applyPullTowards(@Nullable Entity attacker, @Nullable LivingEntity target, @Nullable Vec3 originPos, double horizontalPull, double verticalLift, boolean resetFallDistance, EmberCCManager.VelocityMode mode, @Nullable EmberCCManager.CCPolicy policy) {
-      if (isServerSideValidTarget(target) && originPos != null) {
-         double multiplier = getEffectiveMultiplier(attacker, target, policy, 1.0D, false);
-         if (multiplier <= 0.0D) {
-            return false;
-         } else {
-            double dx = originPos.x - target.getX();
-            double dz = originPos.z - target.getZ();
-            double horizDistSqr = dx * dx + dz * dz;
-            if (horizDistSqr <= 0.05D && verticalLift == 0.0D) {
-               return false;
-            } else {
-               double vx = 0.0D;
-               double vz = 0.0D;
-               if (horizDistSqr > 1.0E-6D && horizontalPull > 0.0D) {
-                  double invLen = 1.0D / Math.sqrt(horizDistSqr);
-                  vx = dx * invLen * horizontalPull * multiplier;
-                  vz = dz * invLen * horizontalPull * multiplier;
-               }
-
-               double vy = verticalLift * multiplier;
-               applyVelocityVector(target, vx, vy, vz, mode != null ? mode : EmberCCManager.VelocityMode.ADD);
-               if (resetFallDistance) {
-                  target.resetFallDistance();
-               }
-
-               return true;
-            }
-         }
-      } else {
-         return false;
-      }
-   }
-
    public static boolean applyPullTowards3D(@Nullable Entity attacker, @Nullable LivingEntity target, @Nullable Vec3 originPos, double pullStrength3D, boolean scaleByDistance, boolean resetFallDistance, EmberCCManager.VelocityMode mode, @Nullable EmberCCManager.CCPolicy policy) {
       if (isServerSideValidTarget(target) && originPos != null) {
          double multiplier = getEffectiveMultiplier(attacker, target, policy, 1.0D, false);
@@ -445,33 +349,6 @@ public final class EmberCCManager {
          }
       } else {
          return false;
-      }
-   }
-
-   public static boolean applyPostHurtVerticalLaunch(@Nullable Entity attacker, @Nullable LivingEntity target, @Nullable Vec3 preHitVel, double verticalBoost, double horizontalDamping, @Nullable EmberCCManager.CCPolicy policy) {
-      if (!isServerSideValidTarget(target)) {
-         return false;
-      } else {
-         Vec3 baseVel = preHitVel != null ? preHitVel : target.getDeltaMovement();
-         double multiplier = getEffectiveMultiplier(attacker, target, policy, 1.0D, false);
-         if (multiplier <= 0.0D) {
-            if (preHitVel != null) {
-               target.setDeltaMovement(baseVel);
-               target.hurtMarked = true;
-            }
-
-            return false;
-         } else {
-            double clampedDamping = Mth.clamp(horizontalDamping, 0.0D, 1.0D);
-            double horizRetain = 1.0D - clampedDamping * multiplier;
-            double keptVx = baseVel.x * horizRetain;
-            double keptVz = baseVel.z * horizRetain;
-            double baseVy = baseVel.y < 0.0D ? baseVel.y * (1.0D - multiplier) : baseVel.y;
-            double newVy = baseVy + verticalBoost * multiplier;
-            target.setDeltaMovement(keptVx, newVy, keptVz);
-            syncMotion(target);
-            return true;
-         }
       }
    }
 

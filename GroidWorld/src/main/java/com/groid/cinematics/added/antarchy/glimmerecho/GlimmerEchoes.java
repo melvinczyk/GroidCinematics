@@ -18,7 +18,6 @@ import org.joml.Vector3f;
  * glimmer effects are no-ops. What the summons share with them stays: a summon whose owner is gone fades ({@link #tickOwnedSummon}), {@link #hasPlayerWithin}.
  */
 public final class GlimmerEchoes {
-   public static final String SAVE_KEY = "GlimmerEcho";
    private static final ParticleOptions AMBIENT = new DustParticleOptions(new Vector3f(0.62F, 0.88F, 1.0F), 1.0F);
 
    private GlimmerEchoes() {
@@ -83,9 +82,6 @@ public final class GlimmerEchoes {
          }
       }
       return false;
-   }
-
-   public static void shareSigilBossKill(LivingEntity boss, DamageSource source) {
    }
 
    public static void fadeAway(LivingEntity entity) {

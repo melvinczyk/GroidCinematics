@@ -161,12 +161,6 @@ implements BeastPart.Host {
     private static final EntityDataAccessor<Byte> BROKEN = SynchedEntityData.defineId(SkarrnEntity.class, (EntityDataSerializer)EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> FIGHTING = SynchedEntityData.defineId(SkarrnEntity.class, (EntityDataSerializer)EntityDataSerializers.BOOLEAN);
     public static final int GAIT_WALK = 0;
-    public static final int GAIT_TROT = 1;
-    public static final int GAIT_GALLOP = 2;
-    public static final double AMBLE_SPEED = 0.72;
-    public static final double WALK_SPEED = 0.85;
-    public static final double TROT_SPEED = 1.35;
-    public static final double GALLOP_SPEED = 1.9;
     public double gaitDist;
     public double gaitDistO;
     public float gaitSpeed;
@@ -183,9 +177,6 @@ implements BeastPart.Host {
     public volatile Vec3[] antlerStumps;
     public final float[] legY = new float[4];
     public final float[] legYO = new float[4];
-    public static final double HOOF_FWD = 0.81;
-    public static final double HOOF_BACK = -1.37;
-    public static final double HOOF_SIDE = 0.34;
     public int dyingTicks;
     public int antlerTipsTick;
     public SkarrnAction prevAction = SkarrnAction.NONE;

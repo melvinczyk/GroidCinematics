@@ -152,10 +152,4 @@ public final class Norm {
         return costs.getOrDefault(entity, 5);
     }
 
-    /** For the docs and the tests: the table's health at each depth for a kind. */
-    static List<Long> healthCurve(RoomKind kind) {
-        List<Long> out = new ArrayList<>();
-        for (int d = 0; d <= 17; d++) out.add(Math.round(table(kind, Encounters.Tier.MINIBOSS, d).health()));
-        return out;
-    }
 }

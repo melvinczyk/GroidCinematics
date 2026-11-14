@@ -9,7 +9,6 @@ import net.minecraft.world.entity.LivingEntity;
 public class DevouredVitalityEffect
 extends MobEffect {
     private static final int COLOR = 10377195;
-    public static final int FULL_BLOCK_LEVEL = 5;
 
     public DevouredVitalityEffect() {
         super(MobEffectCategory.HARMFUL, 10377195);

@@ -24,8 +24,6 @@ public final class CosmicFlameWorldEffects {
     private static final int MAGENTA = 15411400;
     private static final int CYAN = 5954815;
     private static final int CORE = 14809343;
-    private static final float RISE_SPEED = 0.35f;
-    private static final float GOLDEN = 2.399963f;
 
     private CosmicFlameWorldEffects() {
     }

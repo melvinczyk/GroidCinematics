@@ -10,31 +10,8 @@ import java.util.List;
 import java.util.Random;
 
 public final class WrathRules {
-    public static final int CHANGEOVER = 0;
     public static final int RECOVERY = 8;
-    public static final int PROJECTILE_BUDGET = 180;
-    public static final int SPAWN_BUDGET = 24;
-    public static final int DASH_WARNING = 24;
-    public static final int TWIN_SETUP = 12;
-    public static final int TWIN_DASH = 20;
     public static final int TWIN_CYCLE = 72;
-    public static final int CLOSE_CYCLE = 84;
-    public static final int STAGGER_CYCLE = 80;
-    public static final int STAGGER_OFFSET = 40;
-    public static final int CAGE_START = 30;
-    public static final int CAGE_CYCLE = 36;
-    public static final int CAGE_ROUNDS = 6;
-    public static final int TURBO_CHARGE = 40;
-    public static final int TURBO_CYCLE = 68;
-    public static final int TURBO_DASH = 26;
-    public static final int TURBO_ROUNDS = 4;
-    public static final int TRANSFORM_HALF = 24;
-    public static final int CYCLONE_WARNING = 32;
-    public static final int CYCLONE_TURN = 8;
-    public static final int CYCLONE_DASH = 10;
-    public static final int CYCLONE_ROUNDS = 9;
-    public static final int CYCLONE_CYCLE = 18;
-    public static final int CYCLONE_END = 194;
 
     public static int cycloneLocal(int tick) {
         return tick < 32 || tick >= 194 ? -1 : (tick - 32) % 18;
@@ -94,14 +71,6 @@ public final class WrathRules {
             return -1;
         }
         return (tick - (WrathRules.staggeredTwins(attack) && apollo ? 40 : 0)) % WrathRules.twinCycle(attack);
-    }
-
-    public static boolean twinDashing(WrathAttack attack, int tick, boolean apollo) {
-        if (!apollo && attack != WrathAttack.CLOSE_SHOTS && !WrathRules.staggeredTwins(attack)) {
-            return false;
-        }
-        int k = WrathRules.twinLocal(attack, tick, apollo);
-        return k >= 36 && k < 56;
     }
 
     public static boolean twinCoverShot(int tick) {

@@ -40,27 +40,12 @@ import org.slf4j.Logger;
 public final class AttackEffects {
     private static final Logger LOG = LogUtils.getLogger();
     private static final double STRIKE_RADIUS = 4.0;
-    private static final int STRIKE_WARNING_TICKS = 60;
-    private static final int STRIKE_INTERVAL_TICKS = 40;
-    private static final int IMPACT_LINGER_TICKS = 20;
-    private static final double FIRE_WAVE_DISTANCE = 4.0;
-    private static final int FIRE_WAVE_DAMAGE_FRAME = 6;
-    private static final double FIRE_WAVE_RADIUS = 3.0;
-    private static final double AW_JUMP_DAMAGE = 8.0;
     private static final double BEAM_START = 4.0;
-    private static final double BEAM_LENGTH = 50.0;
     private static final double BEAM_RADIUS = 2.0;
     private static final double BEAM_DAMAGE = 4.0;
     private static final double GRAVITY_PER_TICK = 0.08;
-    private static final double SOC_GAEL_DAMAGE = 9.0;
-    private static final double LANDING_STANDOFF = 5.0;
     private static final double MAX_LEAP_SPEED_PER_TICK = 1.5;
     private static final double LEAP_GROUND_OVERSHOOT = 5.0;
-    private static final double ORB_SPEED_PER_TICK = 0.19;
-    private static final int ORB_LIFETIME_TICKS = 180;
-    private static final int ORB_HOVER_TICKS = 20;
-    private static final double ORB_SPREAD = 1.5;
-    private static final double ORB_HIT_RADIUS = 1.6;
     public static final double NON_PLAYER_DAMAGE_FACTOR = 3.0;
 
     public static void teleportNearTarget(NightLordEntity boss, LivingEntity target, double distance, double heightOffset) {
@@ -185,17 +170,6 @@ public final class AttackEffects {
             double x = boss.getX() - (double)Mth.sin((float)rad) * distance;
             double z = boss.getZ() + (double)Mth.cos((float)rad) * distance;
             double y = AttackEffects.groundHeight(sl, x, boss.getY(), z);
-            AttackEffects.telegraphedStrike(sl, boss, x, y, z, damage, 4.0);
-        }
-    }
-
-    public static void spawnDelayedLightningAtTarget(NightLordEntity boss, LivingEntity target, double damage) {
-        Level lvl = boss.level();
-        if (lvl instanceof ServerLevel) {
-            ServerLevel sl = (ServerLevel)lvl;
-            double x = target.getX();
-            double z = target.getZ();
-            double y = AttackEffects.groundHeight(sl, x, target.getY(), z);
             AttackEffects.telegraphedStrike(sl, boss, x, y, z, damage, 4.0);
         }
     }
@@ -679,11 +653,6 @@ public final class AttackEffects {
         boss.yHeadRot = yaw;
         boss.yHeadRotO = yaw;
         boss.yRotO = yaw;
-    }
-
-    private static boolean hasSolidGroundBelow(Level level, Vec3 pos) {
-        BlockPos ground = BlockPos.containing((Position)pos).below();
-        return !level.getBlockState(ground).isAir() && level.getBlockState(ground.above()).isAir();
     }
 
     private AttackEffects() {

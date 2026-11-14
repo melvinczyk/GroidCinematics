@@ -5,10 +5,6 @@ package com.groid.cinematics.added.exomech;
 
 public final class FarViewRules {
     public static final int RANGE = 2048;
-    public static final int TRACKING_CHUNKS = 128;
-    public static final int SYNC_INTERVAL = 2;
-    public static final int LEASE_TICKS = 40;
-    public static final int PACKET_ENTITIES = 32;
 
     public static boolean inRange(double distanceSquared) {
         return Double.isFinite(distanceSquared) && distanceSquared >= 0.0 && distanceSquared <= 4194304.0;

@@ -48,7 +48,6 @@ extends MobRenderer<SandMaw, BeastModel<SandMaw>> {
     static final float[] REAR = new float[]{-8.0f, -7.0f, -5.0f, -2.0f, 3.0f, 9.0f, 14.0f, 18.0f, 20.0f, 20.0f, 18.0f};
     static final float[] BACK = new float[]{-12.0f, -12.0f, -10.0f, -8.0f, -6.0f, -3.0f, 0.0f, 6.0f, 10.0f, 12.0f, 12.0f};
     static final float[] DOWN = new float[]{0.0f, 4.0f, 9.0f, 14.0f, 20.0f, 25.0f, 28.0f, 28.0f, 26.0f, 22.0f, 18.0f};
-    static final float JAW_REST = 12.0f;
     private static final ResourceLocation TEX = BeastModel.texture("sand_maw");
     private static final RenderType GLOW = RenderType.eyes((ResourceLocation)BeastModel.glowTexture("sand_maw"));
 

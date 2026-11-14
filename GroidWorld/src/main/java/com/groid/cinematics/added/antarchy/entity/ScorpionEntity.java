@@ -62,21 +62,13 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class ScorpionEntity extends Monster implements GeoEntity, GlimmerEcho {
    private static final ResourceKey<Biome> DREAM_DUNES = ResourceKey.create(Registries.BIOME, AntarchyPort.id("dream_dunes"));
-   private static final byte ATTACK_ANIM_EVENT = 4;
    private static final EntityDataAccessor<Integer> TEXTURE_VARIANT = SynchedEntityData.defineId(ScorpionEntity.class, EntityDataSerializers.INT);
-   private static final String TEXTURE_VARIANT_KEY = "TextureVariant";
-   private static final String SUMMON_OWNER_KEY = "SummonOwner";
    private static final EntityDataAccessor<Boolean> GLIMMER_ECHO = SynchedEntityData.defineId(ScorpionEntity.class, EntityDataSerializers.BOOLEAN);
    private static final String GLIMMER_ECHO_OWNER_KEY = "GlimmerEchoOwner";
    private static final int BASE_XP_REWARD = 5;
-   public static final int BLUE_VARIANT = 0;
-   public static final int GREEN_VARIANT = 1;
    private static final int ATTACK_ANIM_TICKS = 12;
    private static final int ATTACK_HIT_TICK = 6;
    private static final int ATTACK_COOLDOWN_TICKS = 16;
-   private static final int POISON_DURATION_TICKS = 80;
-   private static final int SUMMON_OWNER_CHECK_TICKS = 20;
-   private static final int SUMMON_OWNER_MISSING_GRACE_TICKS = 600;
    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("Idle");
    private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("walk");
    private static final RawAnimation ATTACK_ANIM = RawAnimation.begin().thenPlay("attack");

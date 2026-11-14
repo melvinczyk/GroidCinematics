@@ -9,9 +9,6 @@ import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.model.data.EntityModelData;
 
 public class NightmareModel extends GeoModel<NightmareEntity> {
-   private static final float LOOK_YAW_LIMIT = 40.0F;
-   private static final float LOOK_PITCH_LIMIT = 30.0F;
-   private static final float NECK_SHARE = 0.4F;
    private static final ResourceLocation PHASE_ONE_TEXTURE = new ResourceLocation("groidcinematics", "textures/antarchy/entity/nightmare/nightmare.png");
    private static final ResourceLocation PHASE_TWO_TEXTURE = new ResourceLocation("groidcinematics", "textures/antarchy/entity/nightmare/nightmare_phase_2.png");
    private static final ResourceLocation PHASE_ONE_EMISSIVE = new ResourceLocation("groidcinematics", "textures/antarchy/entity/nightmare/nightmare_emissive.png");

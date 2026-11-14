@@ -30,7 +30,6 @@ public final class AntarchySettings {
    private static boolean antsStealFromChests = true;
    private static boolean duplicatorTreeEnabled = true;
    private static boolean fossilsEnabled = true;
-   private static final String DEFAULT_FOSSIL_ENTITY_BLACKLIST = "minecraft:ender_dragon,minecraft:wither,minecraft:elder_guardian,minecraft:warden,antarchy:alpha_mantis,antarchy:brutalfly,antarchy:emperor_scorpion,antarchy:hercules_beetle,antarchy:kraken,antarchy:toreterror,antarchy:king,antarchy:queen,antarchy:prince,antarchy:princess";
    private static String fossilEntityBlacklist = "minecraft:ender_dragon,minecraft:wither,minecraft:elder_guardian,minecraft:warden,antarchy:alpha_mantis,antarchy:brutalfly,antarchy:emperor_scorpion,antarchy:hercules_beetle,antarchy:kraken,antarchy:toreterror,antarchy:king,antarchy:queen,antarchy:prince,antarchy:princess";
    private static List<String> fossilEntityBlacklistEntries = parseEntryList("minecraft:ender_dragon,minecraft:wither,minecraft:elder_guardian,minecraft:warden,antarchy:alpha_mantis,antarchy:brutalfly,antarchy:emperor_scorpion,antarchy:hercules_beetle,antarchy:kraken,antarchy:toreterror,antarchy:king,antarchy:queen,antarchy:prince,antarchy:princess");
    private static boolean glowVinesUnderLeaves = true;
@@ -513,11 +512,6 @@ public final class AntarchySettings {
    private static int flytrapSweepHitCooldownTicks = 10;
    private static double molevoreHealth = 140.0D;
    private static double molevoreAttackDamage = 10.0D;
-   private static double molevoreMovementSpeed = 0.27D;
-   private static double molevoreArmor = 6.0D;
-   private static double molevoreKnockbackResistance = 0.65D;
-   private static double molevoreFollowRange = 28.0D;
-   private static int molevoreXpReward = 20;
    private static int molevoreSpinTicks = 12;
    private static int molevoreCooldownTicks = 60;
    private static double molevoreChargeSpeed = 1.15D;
@@ -527,18 +521,6 @@ public final class AntarchySettings {
    private static double nightmareHealth = 380.0D;
    private static double nightmareAttackDamage = 16.0D;
    private static double nightmareMovementSpeed = 0.28D;
-   private static double nightmareFlyingSpeed = 0.3D;
-   private static double nightmareFollowRange = 48.0D;
-   private static double nightmareKnockbackResistance = 0.75D;
-   private static double nightmareArmor = 8.0D;
-   private static int nightmareXpReward = 25;
-   private static int nightmareAttackTotalTicks = 18;
-   private static int nightmareAttackDamageTick = 9;
-   private static int nightmareIntroRoarTicks = 32;
-   private static int nightmareCombatRoarTicks = 24;
-   private static int nightmareDeathTicks = 36;
-   private static int nightmareTargetResetTicks = 60;
-   private static int nightmareBedBugEggSearchInterval = 30;
    private static int nightmareDreadTicks = 160;
    private static int nightmareWeaknessTicks = 100;
    private static double battleAxeAttackSpeed = -3.1D;
@@ -759,32 +741,16 @@ public final class AntarchySettings {
       return brownAntDescent;
    }
 
-   public static void setBrownAntDescent(boolean value) {
-      brownAntDescent = value;
-   }
-
    public static boolean redAntFlip() {
       return redAntFlip;
-   }
-
-   public static void setRedAntFlip(boolean value) {
-      redAntFlip = value;
    }
 
    public static boolean termiteBurrow() {
       return termiteBurrow;
    }
 
-   public static void setTermiteBurrow(boolean value) {
-      termiteBurrow = value;
-   }
-
    public static boolean rainbowAntPrism() {
       return rainbowAntPrism;
-   }
-
-   public static void setRainbowAntPrism(boolean value) {
-      rainbowAntPrism = value;
    }
 
    public static boolean rainbowAntsLeadToInfinityDimensions() {
@@ -849,10 +815,6 @@ public final class AntarchySettings {
 
    public static List<String> fossilEntityBlacklistEntries() {
       return fossilEntityBlacklistEntries;
-   }
-
-   public static String defaultFossilEntityBlacklist() {
-      return "minecraft:ender_dragon,minecraft:wither,minecraft:elder_guardian,minecraft:warden,antarchy:alpha_mantis,antarchy:brutalfly,antarchy:emperor_scorpion,antarchy:hercules_beetle,antarchy:kraken,antarchy:toreterror,antarchy:king,antarchy:queen,antarchy:prince,antarchy:princess";
    }
 
    public static boolean glowVinesUnderLeaves() {
@@ -1043,48 +1005,24 @@ public final class AntarchySettings {
       return dimensionalTearsSpawnNaturally;
    }
 
-   public static void setDimensionalTearsSpawnNaturally(boolean value) {
-      dimensionalTearsSpawnNaturally = value;
-   }
-
    public static int dimensionalTearLifetimeTicks() {
       return dimensionalTearLifetimeTicks;
-   }
-
-   public static void setDimensionalTearLifetimeTicks(int value) {
-      dimensionalTearLifetimeTicks = value;
    }
 
    public static int dimensionalTearInvertedDurationTicks() {
       return dimensionalTearInvertedDurationTicks;
    }
 
-   public static void setDimensionalTearInvertedDurationTicks(int value) {
-      dimensionalTearInvertedDurationTicks = value;
-   }
-
    public static int dimensionalTearEmergenceMinIntervalTicks() {
       return dimensionalTearEmergenceMinIntervalTicks;
-   }
-
-   public static void setDimensionalTearEmergenceMinIntervalTicks(int value) {
-      dimensionalTearEmergenceMinIntervalTicks = value;
    }
 
    public static int dimensionalTearEmergenceMaxIntervalTicks() {
       return dimensionalTearEmergenceMaxIntervalTicks;
    }
 
-   public static void setDimensionalTearEmergenceMaxIntervalTicks(int value) {
-      dimensionalTearEmergenceMaxIntervalTicks = value;
-   }
-
    public static float dimensionalTearLucidEventChance() {
       return dimensionalTearLucidEventChance;
-   }
-
-   public static void setDimensionalTearLucidEventChance(float value) {
-      dimensionalTearLucidEventChance = value;
    }
 
    public static int ultimateToolEnchantability() {
@@ -1223,16 +1161,8 @@ public final class AntarchySettings {
       return octopusBombHealth;
    }
 
-   public static void setOctopusBombHealth(double value) {
-      octopusBombHealth = value;
-   }
-
    public static double octopusBombAttackDamage() {
       return octopusBombAttackDamage;
-   }
-
-   public static void setOctopusBombAttackDamage(double value) {
-      octopusBombAttackDamage = value;
    }
 
    public static double brutalflyHealth() {
@@ -1265,10 +1195,6 @@ public final class AntarchySettings {
 
    public static boolean mantisIgnoreLightLevel() {
       return mantisIgnoreLightLevel;
-   }
-
-   public static void setMantisIgnoreLightLevel(boolean value) {
-      mantisIgnoreLightLevel = value;
    }
 
    public static double alphaMantisHealth() {
@@ -1337,10 +1263,6 @@ public final class AntarchySettings {
 
    public static double waspMovementSpeed() {
       return waspMovementSpeed;
-   }
-
-   public static void setWaspMovementSpeed(double value) {
-      waspMovementSpeed = value;
    }
 
    public static double bomberHealth() {
@@ -1471,114 +1393,6 @@ public final class AntarchySettings {
       return critterCageMaxCapturableHeight;
    }
 
-   public static void setDisableInfinityBookPortalCreation(boolean value) {
-      disableInfinityBookPortalCreation = value;
-   }
-
-   public static void setEasterBunnyEnabled(boolean value) {
-      easterBunnyEnabled = value;
-   }
-
-   public static void setEasterBunnyNaturalSpawnChancePercent(int value) {
-      easterBunnyNaturalSpawnChancePercent = value;
-   }
-
-   public static void setRainbowAntsLeadToInfinityDimensions(boolean value) {
-      rainbowAntsLeadToInfinityDimensions = value;
-   }
-
-   public static void setRainbowAntInfinityEasterEggChance(double value) {
-      rainbowAntInfinityEasterEggChance = value;
-   }
-
-   public static void setBrownAntRightClickDimension(boolean value) {
-      brownAntRightClickDimension = value;
-   }
-
-   public static void setRedAntRightClickDimension(boolean value) {
-      redAntRightClickDimension = value;
-   }
-
-   public static void setRainbowAntRightClickDimension(boolean value) {
-      rainbowAntRightClickDimension = value;
-   }
-
-   public static void setTermiteRightClickDimension(boolean value) {
-      termiteRightClickDimension = value;
-   }
-
-   public static void setPermanentPortalsEnabled(boolean value) {
-      permanentPortalsEnabled = value;
-   }
-
-   public static void setPermanentPortalsFlintAndSteelEnabled(boolean value) {
-      permanentPortalsFlintAndSteelEnabled = value;
-   }
-
-   public static void setElythiaPortalEnabled(boolean value) {
-      elythiaPortalEnabled = value;
-   }
-
-   public static void setThoraxisPortalEnabled(boolean value) {
-      thoraxisPortalEnabled = value;
-   }
-
-   public static void setCavarynPortalEnabled(boolean value) {
-      cavarynPortalEnabled = value;
-   }
-
-   public static void setPortalGunCanFireThroughGlass(boolean value) {
-      portalGunCanFireThroughGlass = value;
-   }
-
-   public static void setPortalGunCanFireThroughLiquid(boolean value) {
-      portalGunCanFireThroughLiquid = value;
-   }
-
-   public static void setPortalGunCanPortalsResizeWhenCreated(boolean value) {
-      portalGunCanPortalsResizeWhenCreated = value;
-   }
-
-   public static void setPortalGunCanPortalProjectilesChunkload(boolean value) {
-      portalGunCanPortalProjectilesChunkload = value;
-   }
-
-   public static void setPortalGunSeeThroughPortals(boolean value) {
-      portalGunSeeThroughPortals = value;
-   }
-
-   public static void setPortalGunFancyPortals(boolean value) {
-      portalGunFancyPortals = value;
-   }
-
-   public static void setPortalGunMaxShootDistance(int value) {
-      portalGunMaxShootDistance = Math.max(1, value);
-   }
-
-   public static void setPortalGunMaxLiveViews(int value) {
-      portalGunMaxLiveViews = Math.max(0, Math.min(32, value));
-   }
-
-   public static void setPortalGunMinFloorExitSpeed(double value) {
-      portalGunMinFloorExitSpeed = Math.max(0.0D, Math.min(4.0D, value));
-   }
-
-   public static void setPortalGunMoonPullsBlocks(boolean value) {
-      portalGunMoonPullsBlocks = value;
-   }
-
-   public static void setPortalGunMoonPortalSeconds(int value) {
-      portalGunMoonPortalSeconds = Math.max(1, Math.min(120, value));
-   }
-
-   public static void setPortalGunMoonBlockCap(int value) {
-      portalGunMoonBlockCap = Math.max(0, Math.min(2000, value));
-   }
-
-   public static void setPortalGunMaxExitSpeed(double value) {
-      portalGunMaxExitSpeed = Math.max(0.0D, Math.min(100.0D, value));
-   }
-
    public static boolean permanentPortalsEnabled() {
       return permanentPortalsEnabled;
    }
@@ -1651,43 +1465,6 @@ public final class AntarchySettings {
       return portalGunMoonBlockCap;
    }
 
-   public static void setBrownAntRequiresReagent(boolean value) {
-      brownAntRequiresReagent = value;
-   }
-
-   public static void setRedAntRequiresReagent(boolean value) {
-      redAntRequiresReagent = value;
-   }
-
-   public static void setRainbowAntRequiresReagent(boolean value) {
-      rainbowAntRequiresReagent = value;
-   }
-
-   public static void setTermiteRequiresReagent(boolean value) {
-      termiteRequiresReagent = value;
-   }
-
-   public static void setTermitesFearBlockLight(boolean value) {
-      termitesFearBlockLight = value;
-   }
-
-   public static void setAntsStealFromChests(boolean value) {
-      antsStealFromChests = value;
-   }
-
-   public static void setDuplicatorTreeEnabled(boolean value) {
-      duplicatorTreeEnabled = value;
-   }
-
-   public static void setFossilsEnabled(boolean value) {
-      fossilsEnabled = value;
-   }
-
-   public static void setFossilEntityBlacklist(String value) {
-      fossilEntityBlacklist = value == null ? "" : value;
-      fossilEntityBlacklistEntries = parseEntryList(fossilEntityBlacklist);
-   }
-
    private static List<String> parseEntryList(String value) {
       List<String> entries = new ArrayList();
 
@@ -1701,704 +1478,84 @@ public final class AntarchySettings {
       return List.copyOf(entries);
    }
 
-   public static void setGlowVinesUnderLeaves(boolean value) {
-      glowVinesUnderLeaves = value;
-   }
-
-   public static void setSwingThroughGrassEnabled(boolean value) {
-      swingThroughGrassEnabled = value;
-   }
-
-   public static void setBoatsClimbWaterSteps(boolean value) {
-      boatsClimbWaterSteps = value;
-   }
-
-   public static void setBoatWaterStepMaxHeight(double value) {
-      boatWaterStepMaxHeight = value;
-   }
-
-   public static void setFabricKeybindingConflictFixEnabled(boolean value) {
-      fabricKeybindingConflictFixEnabled = value;
-   }
-
-   public static void setExperimentalSettingsPopupDisabled(boolean value) {
-      experimentalSettingsPopupDisabled = value;
-   }
-
-   public static void setUnlockAllArchives(boolean value) {
-      unlockAllArchives = value;
-   }
-
-   public static void setSizeChangingRaysEnabled(boolean value) {
-      sizeChangingRaysEnabled = value;
-   }
-
-   public static void setSizeRayMinScale(double value) {
-      sizeRayMinScale = value;
-   }
-
-   public static void setSizeRayMaxScale(double value) {
-      sizeRayMaxScale = value;
-   }
-
-   public static void setSizeRayDeltaPerHit(double value) {
-      sizeRayDeltaPerHit = value;
-   }
-
-   public static void setTemporalTunerMinRate(double value) {
-      temporalTunerMinRate = value;
-   }
-
-   public static void setTemporalTunerMaxRate(double value) {
-      temporalTunerMaxRate = value;
-   }
-
-   public static void setShrinkingPotionDelta(double value) {
-      shrinkingPotionDelta = value;
-   }
-
-   public static void setGrowthPotionDelta(double value) {
-      growthPotionDelta = value;
-   }
-
-   public static void setAntDanceRadius(double value) {
-      antDanceRadius = value;
-   }
-
-   public static void setBrownAntHealth(double value) {
-      brownAntHealth = value;
-   }
-
-   public static void setRedAntHealth(double value) {
-      redAntHealth = value;
-   }
-
-   public static void setRainbowAntHealth(double value) {
-      rainbowAntHealth = value;
-   }
-
-   public static void setTermiteHealth(double value) {
-      termiteHealth = value;
-   }
-
-   public static void setWaspHealth(double value) {
-      waspHealth = value;
-   }
-
-   public static void setWaspAttackDamage(double value) {
-      waspAttackDamage = value;
-   }
-
-   public static void setBomberHealth(double value) {
-      bomberHealth = value;
-   }
-
-   public static void setBomberAttackDamage(double value) {
-      bomberAttackDamage = value;
-   }
-
-   public static void setBomberExplosionDamage(double value) {
-      bomberExplosionDamage = value;
-   }
-
-   public static void setBomberExplosionRadius(double value) {
-      bomberExplosionRadius = value;
-   }
-
-   public static void setRedAntAttackDamage(double value) {
-      redAntAttackDamage = value;
-   }
-
-   public static void setUltimateSwordAttackDamage(double value) {
-      ultimateSwordAttackDamage = value;
-   }
-
-   public static void setUltimatePickaxeAttackDamage(double value) {
-      ultimatePickaxeAttackDamage = value;
-   }
-
-   public static void setUltimateAxeAttackDamage(double value) {
-      ultimateAxeAttackDamage = value;
-   }
-
-   public static void setUltimateShovelAttackDamage(double value) {
-      ultimateShovelAttackDamage = value;
-   }
-
-   public static void setUltimateHoeAttackDamage(double value) {
-      ultimateHoeAttackDamage = value;
-   }
-
-   public static void setUltimateBowAttackDamage(double value) {
-      ultimateBowAttackDamage = value;
-   }
-
-   public static void setUltimateBowPlayerHeal(double value) {
-      ultimateBowPlayerHeal = value;
-   }
-
-   public static void setUltimateBowDrawSpeedMultiplier(double value) {
-      ultimateBowDrawSpeedMultiplier = value;
-   }
-
-   public static void setUltimateBowComesEnchantedWithFlame(boolean value) {
-      ultimateBowComesEnchantedWithFlame = value;
-   }
-
-   public static void setUltimateCrossbowAttackDamage(double value) {
-      ultimateCrossbowAttackDamage = value;
-   }
-
-   public static void setUltimateCrossbowChargeSpeedMultiplier(double value) {
-      ultimateCrossbowChargeSpeedMultiplier = value;
-   }
-
-   public static void setUltimateMaceDamageMultiplier(double value) {
-      ultimateMaceDamageMultiplier = value;
-   }
-
-   public static void setBattleAxeAttackDamage(double value) {
-      battleAxeAttackDamage = value;
-   }
-
-   public static void setBigBerthaAttackDamage(double value) {
-      bigBerthaAttackDamage = value;
-   }
-
-   public static void setBigBerthaReachBonus(double value) {
-      bigBerthaReachBonus = value;
-   }
-
-   public static void setBigBerthaAttackSpeed(double value) {
-      bigBerthaAttackSpeed = value;
-   }
-
-   public static void setAttitudeAdjusterBaseDamage(double value) {
-      attitudeAdjusterBaseDamage = value;
-   }
-
-   public static void setAttitudeAdjusterBreaksBlocks(boolean value) {
-      attitudeAdjusterBreaksBlocks = value;
-   }
-
-   public static void setBigBerthaBasiliskCooldownSeconds(double value) {
-      bigBerthaBasiliskCooldownSeconds = value;
-   }
-
-   public static void setBigBerthaLucidInvertedDurationSeconds(double value) {
-      bigBerthaLucidInvertedDurationSeconds = value;
-   }
-
-   public static void setBigBerthaLucidInvertedDamageBonusPercent(double value) {
-      bigBerthaLucidInvertedDamageBonusPercent = value;
-   }
-
-   public static void setBigBerthaNoneModeDamageBonusPercent(double value) {
-      bigBerthaNoneModeDamageBonusPercent = value;
-   }
-
-   public static void setBigBerthaNightmareDamageBonusPercent(double value) {
-      bigBerthaNightmareDamageBonusPercent = value;
-   }
-
-   public static void setPotentNyxiteInvertedDurationSeconds(double value) {
-      potentNyxiteInvertedDurationSeconds = value;
-   }
-
-   public static void setUltimateToolEnchantability(int value) {
-      ultimateToolEnchantability = value;
-   }
-
-   public static void setUltimateArmorEnchantability(int value) {
-      ultimateArmorEnchantability = value;
-   }
-
-   public static void setUltimateBowEnchantability(int value) {
-      ultimateBowEnchantability = value;
-   }
-
-   public static void setUltimateCrossbowEnchantability(int value) {
-      ultimateCrossbowEnchantability = value;
-   }
-
-   public static void setUltimateMaceEnchantability(int value) {
-      ultimateMaceEnchantability = value;
-   }
-
-   public static void setUltimateToolsThreeByThreeEnabled(boolean value) {
-      ultimateToolsThreeByThreeEnabled = value;
-   }
-
-   public static void setUltimateToolsVeinMiningEnabled(boolean value) {
-      ultimateToolsVeinMiningEnabled = value;
-   }
-
-   public static void setUltimateToolsVeinMiningMaxBlocks(int value) {
-      ultimateToolsVeinMiningMaxBlocks = value;
-   }
-
-   public static void setUltimateToolsTreeFellingMaxLogs(int value) {
-      ultimateToolsTreeFellingMaxLogs = value;
-   }
-
-   public static void setUltimateArmorComesEnchanted(boolean value) {
-      ultimateArmorComesEnchanted = value;
-   }
-
-   public static void setUltimateHelmetArmorValue(int value) {
-      ultimateHelmetArmorValue = value;
-   }
-
-   public static void setUltimateChestplateArmorValue(int value) {
-      ultimateChestplateArmorValue = value;
-   }
-
-   public static void setUltimateLeggingsArmorValue(int value) {
-      ultimateLeggingsArmorValue = value;
-   }
-
-   public static void setUltimateBootsArmorValue(int value) {
-      ultimateBootsArmorValue = value;
-   }
-
-   public static void setUltimateHelmetArmorToughness(double value) {
-      ultimateHelmetArmorToughness = value;
-   }
-
-   public static void setUltimateChestplateArmorToughness(double value) {
-      ultimateChestplateArmorToughness = value;
-   }
-
-   public static void setUltimateLeggingsArmorToughness(double value) {
-      ultimateLeggingsArmorToughness = value;
-   }
-
-   public static void setUltimateBootsArmorToughness(double value) {
-      ultimateBootsArmorToughness = value;
-   }
-
-   public static void setBrownAntDestinationDimension(String value) {
-      brownAntDestinationDimension = dimensionKey(value);
-   }
-
-   public static void setRedAntDestinationDimension(String value) {
-      redAntDestinationDimension = dimensionKey(value);
-   }
-
-   public static void setTermiteDestinationDimension(String value) {
-      termiteDestinationDimension = dimensionKey(value);
-   }
-
-   public static void setRainbowAntNonInfinityFallbackDimension(String value) {
-      rainbowAntNonInfinityFallbackDimension = dimensionKey(value);
-   }
-
-   public static void setKrakenHealth(double value) {
-      krakenHealth = value;
-   }
-
-   public static void setKrakenAttackDamage(double value) {
-      krakenAttackDamage = value;
-   }
-
-   public static void setKrakensGraspAttackDamage(double value) {
-      krakensGraspAttackDamage = value;
-   }
-
-   public static void setKrakensGraspAttackSpeed(double value) {
-      krakensGraspAttackSpeed = value;
-   }
-
-   public static void setKrakensGraspThrownDamage(double value) {
-      krakensGraspThrownDamage = value;
-   }
-
-   public static void setKrakensGraspLightningDamage(double value) {
-      krakensGraspLightningDamage = value;
-   }
-
-   public static void setKrakensGraspInnateLoyalty(boolean value) {
-      krakensGraspInnateLoyalty = value;
-   }
-
-   public static void setKrakensGraspInnateLoyaltyLevel(int value) {
-      krakensGraspInnateLoyaltyLevel = value;
-   }
-
-   public static void setKrakensGraspTentacleDurationTicks(int value) {
-      krakensGraspTentacleDurationTicks = value;
-   }
-
-   public static void setKrakensGraspTentacleRadius(double value) {
-      krakensGraspTentacleRadius = value;
-   }
-
-   public static void setKrakensGraspTentacleSlownessAmplifier(int value) {
-      krakensGraspTentacleSlownessAmplifier = value;
-   }
-
-   public static void setKrakensGraspTentacleSlownessRefreshTicks(int value) {
-      krakensGraspTentacleSlownessRefreshTicks = value;
-   }
-
-   public static void setBrutalflyHealth(double value) {
-      brutalflyHealth = value;
-   }
-
-   public static void setBrutalflySwipeDamage(double value) {
-      brutalflySwipeDamage = value;
-   }
-
-   public static void setBrutalflySpitDamage(double value) {
-      brutalflySpitDamage = value;
-   }
-
-   public static void setMantisHealth(double value) {
-      mantisHealth = value;
-   }
-
-   public static void setMantisAttackDamage(double value) {
-      mantisAttackDamage = value;
-   }
-
-   public static void setMantisMovementSpeed(double value) {
-      mantisMovementSpeed = value;
-   }
-
-   public static void setMantisFlyingSpeed(double value) {
-      mantisFlyingSpeed = value;
-   }
-
-   public static void setAlphaMantisHealth(double value) {
-      alphaMantisHealth = value;
-   }
-
-   public static void setAlphaMantisAttackDamage(double value) {
-      alphaMantisAttackDamage = value;
-   }
-
-   public static void setAlphaMantisMovementSpeed(double value) {
-      alphaMantisMovementSpeed = value;
-   }
-
-   public static void setAlphaMantisFlyingSpeed(double value) {
-      alphaMantisFlyingSpeed = value;
-   }
-
-   public static void setAlphaMantisSummonIntervalTicks(int value) {
-      alphaMantisSummonIntervalTicks = value;
-   }
-
-   public static void setAlphaMantisMaxMinions(int value) {
-      alphaMantisMaxMinions = value;
-   }
-
-   public static void setRollyPollyHealth(double value) {
-      rollyPollyHealth = value;
-   }
-
-   public static void setRollyPollyMovementSpeed(double value) {
-      rollyPollyMovementSpeed = value;
-   }
-
-   public static void setRollyPollyRollSpeedMultiplier(double value) {
-      rollyPollyRollSpeedMultiplier = value;
-   }
-
-   public static void setRollyPollyTameChance(int value) {
-      rollyPollyTameChance = value;
-   }
-
-   public static void setRollyPollyBowlingDamage(double value) {
-      rollyPollyBowlingDamage = value;
-   }
-
-   public static void setRollyPollyBowlingKnockback(double value) {
-      rollyPollyBowlingKnockback = value;
-   }
-
-   public static void setRollyPollyArmor(double value) {
-      rollyPollyArmor = value;
-   }
-
-   public static void setRollyPollyRolledArmorBonus(double value) {
-      rollyPollyRolledArmorBonus = value;
-   }
-
-   public static void setKrakenRitualEnabled(boolean value) {
-      krakenRitualEnabled = value;
-   }
-
-   public static void setKrakenRitualInkCost(int value) {
-      krakenRitualInkCost = value;
-   }
-
-   public static void setKrakenSquidSpawnEnabled(boolean value) {
-      krakenSquidSpawnEnabled = value;
-   }
-
-   public static void setKrakenMassSpawnEnabled(boolean value) {
-      krakenMassSpawnEnabled = value;
-   }
-
-   public static void setKrakenRequireBadOmenToSummon(boolean value) {
-      krakenRequireBadOmenToSummon = value;
-   }
-
-   public static void setSquidzookaCooldownSeconds(double value) {
-      squidzookaCooldownSeconds = value;
-   }
-
-   public static void setSquidzookaLaunchVelocity(double value) {
-      squidzookaLaunchVelocity = value;
-   }
-
-   public static void setRpoLauncherCooldownSeconds(double value) {
-      rpoLauncherCooldownSeconds = value;
-   }
-
-   public static void setRpoLauncherLaunchVelocity(double value) {
-      rpoLauncherLaunchVelocity = value;
-   }
-
-   public static void setRpoLauncherExplosionDamage(double value) {
-      rpoLauncherExplosionDamage = value;
-   }
-
-   public static void setRpoLauncherExplosionRadius(double value) {
-      rpoLauncherExplosionRadius = value;
-   }
-
-   public static void setAnvilCannonCooldownSeconds(double value) {
-      anvilCannonCooldownSeconds = value;
-   }
-
-   public static void setAnvilCannonLaunchVelocity(double value) {
-      anvilCannonLaunchVelocity = value;
-   }
-
-   public static void setAnvilCannonImpactDamage(double value) {
-      anvilCannonImpactDamage = value;
-   }
-
-   public static void setAnvilCannonImpactKnockback(double value) {
-      anvilCannonImpactKnockback = value;
-   }
-
-   public static void setAnvilCannonRecoilStrength(double value) {
-      anvilCannonRecoilStrength = value;
-   }
-
-   public static void setAnvilCannonDegradeOnImpact(boolean value) {
-      anvilCannonDegradeOnImpact = value;
-   }
-
-   public static void setSizeRayCooldownSeconds(double value) {
-      sizeRayCooldownSeconds = value;
-   }
-
-   public static void setGravityGunEnabled(boolean value) {
-      gravityGunEnabled = value;
-   }
-
-   public static void setGravityGunBlocksEnabled(boolean value) {
-      gravityGunBlocksEnabled = value;
-   }
-
-   public static void setGravityGunEntitiesEnabled(boolean value) {
-      gravityGunEntitiesEnabled = value;
-   }
-
-   public static void setGravityGunRange(double value) {
-      gravityGunRange = value;
-   }
-
-   public static void setGravityGunThrowStrength(double value) {
-      gravityGunThrowStrength = value;
-   }
-
-   public static void setGravityGunBlastStrength(double value) {
-      gravityGunBlastStrength = value;
-   }
-
-   public static void setGravityGunCooldownSeconds(double value) {
-      gravityGunCooldownSeconds = value;
-   }
-
-   public static void setGravityGunMaxHoldDistance(double value) {
-      gravityGunMaxHoldDistance = value;
-   }
-
-   public static void setCritterCageMaxCapturableWidth(double value) {
-      critterCageMaxCapturableWidth = value;
-   }
-
-   public static void setCritterCageMaxCapturableHeight(double value) {
-      critterCageMaxCapturableHeight = value;
-   }
-
    public static double lucidAttackRange() {
       return lucidAttackRange;
-   }
-
-   public static void setLucidAttackRange(double value) {
-      lucidAttackRange = value;
    }
 
    public static double lucidPearlInvertedDurationSeconds() {
       return lucidPearlInvertedDurationSeconds;
    }
 
-   public static void setLucidPearlInvertedDurationSeconds(double value) {
-      lucidPearlInvertedDurationSeconds = value;
-   }
-
    public static int corneaEarNightVisionSeconds() {
       return corneaEarNightVisionSeconds;
-   }
-
-   public static void setCorneaEarNightVisionSeconds(int value) {
-      corneaEarNightVisionSeconds = value;
    }
 
    public static boolean americanizingEnabled() {
       return americanizingEnabled;
    }
 
-   public static void setAmericanizingEnabled(boolean value) {
-      americanizingEnabled = value;
-   }
-
    public static int americanBonusNutrition() {
       return americanBonusNutrition;
-   }
-
-   public static void setAmericanBonusNutrition(int value) {
-      americanBonusNutrition = value;
    }
 
    public static double americanBonusSaturation() {
       return americanBonusSaturation;
    }
 
-   public static void setAmericanBonusSaturation(double value) {
-      americanBonusSaturation = value;
-   }
-
    public static int americanRegenerationDurationTicks() {
       return americanRegenerationDurationTicks;
-   }
-
-   public static void setAmericanRegenerationDurationTicks(int value) {
-      americanRegenerationDurationTicks = value;
    }
 
    public static int americanRegenerationAmplifier() {
       return americanRegenerationAmplifier;
    }
 
-   public static void setAmericanRegenerationAmplifier(int value) {
-      americanRegenerationAmplifier = value;
-   }
-
    public static boolean entitySpecificFireOverlayEnabled() {
       return entitySpecificFireOverlayEnabled;
-   }
-
-   public static void setEntitySpecificFireOverlayEnabled(boolean value) {
-      entitySpecificFireOverlayEnabled = value;
    }
 
    public static double giantLilyPadLaunchDistance() {
       return giantLilyPadLaunchDistance;
    }
 
-   public static void setGiantLilyPadLaunchDistance(double value) {
-      giantLilyPadLaunchDistance = value;
-   }
-
    public static double dreamSandFallingBlockGravityMultiplier() {
       return dreamSandFallingBlockGravityMultiplier;
-   }
-
-   public static void setDreamSandFallingBlockGravityMultiplier(double value) {
-      dreamSandFallingBlockGravityMultiplier = value;
    }
 
    public static boolean ichorWitherEnabled() {
       return ichorWitherEnabled;
    }
 
-   public static void setIchorWitherEnabled(boolean value) {
-      ichorWitherEnabled = value;
-   }
-
    public static int nightmareHelmetArmorValue() {
       return nightmareHelmetArmorValue;
-   }
-
-   public static void setNightmareHelmetArmorValue(int v) {
-      nightmareHelmetArmorValue = v;
    }
 
    public static int nightmareChestplateArmorValue() {
       return nightmareChestplateArmorValue;
    }
 
-   public static void setNightmareChestplateArmorValue(int v) {
-      nightmareChestplateArmorValue = v;
-   }
-
    public static int nightmareLeggingsArmorValue() {
       return nightmareLeggingsArmorValue;
-   }
-
-   public static void setNightmareLeggingsArmorValue(int v) {
-      nightmareLeggingsArmorValue = v;
    }
 
    public static int nightmareBootsArmorValue() {
       return nightmareBootsArmorValue;
    }
 
-   public static void setNightmareBootsArmorValue(int v) {
-      nightmareBootsArmorValue = v;
-   }
-
    public static double nightmareHelmetArmorToughness() {
       return nightmareHelmetArmorToughness;
-   }
-
-   public static void setNightmareHelmetArmorToughness(double v) {
-      nightmareHelmetArmorToughness = v;
    }
 
    public static double nightmareChestplateArmorToughness() {
       return nightmareChestplateArmorToughness;
    }
 
-   public static void setNightmareChestplateArmorToughness(double v) {
-      nightmareChestplateArmorToughness = v;
-   }
-
    public static double nightmareLeggingsArmorToughness() {
       return nightmareLeggingsArmorToughness;
    }
 
-   public static void setNightmareLeggingsArmorToughness(double v) {
-      nightmareLeggingsArmorToughness = v;
-   }
-
    public static double nightmareBootsArmorToughness() {
       return nightmareBootsArmorToughness;
-   }
-
-   public static void setNightmareBootsArmorToughness(double v) {
-      nightmareBootsArmorToughness = v;
-   }
-
-   public static void setMogglesVisionRadius(double v) {
-      mogglesVisionRadius = v;
    }
 
    public static double mogglesVisionRadius() {
@@ -2409,1504 +1566,748 @@ public final class AntarchySettings {
       return nightmareHelmetDoubleDamageChance;
    }
 
-   public static void setNightmareHelmetDoubleDamageChance(double v) {
-      nightmareHelmetDoubleDamageChance = v;
-   }
-
    public static double nightmareChestplateDoubleDamageChance() {
       return nightmareChestplateDoubleDamageChance;
-   }
-
-   public static void setNightmareChestplateDoubleDamageChance(double v) {
-      nightmareChestplateDoubleDamageChance = v;
    }
 
    public static double nightmareLeggingsDoubleDamageChance() {
       return nightmareLeggingsDoubleDamageChance;
    }
 
-   public static void setNightmareLeggingsDoubleDamageChance(double v) {
-      nightmareLeggingsDoubleDamageChance = v;
-   }
-
    public static double nightmareBootsDoubleDamageChance() {
       return nightmareBootsDoubleDamageChance;
-   }
-
-   public static void setNightmareBootsDoubleDamageChance(double v) {
-      nightmareBootsDoubleDamageChance = v;
    }
 
    public static boolean royalArmorComesEnchanted() {
       return royalArmorComesEnchanted;
    }
 
-   public static void setRoyalArmorComesEnchanted(boolean v) {
-      royalArmorComesEnchanted = v;
-   }
-
    public static int royalArmorProtectionLevel() {
       return royalArmorProtectionLevel;
-   }
-
-   public static void setRoyalArmorProtectionLevel(int v) {
-      royalArmorProtectionLevel = v;
    }
 
    public static int royalArmorEnchantability() {
       return royalArmorEnchantability;
    }
 
-   public static void setRoyalArmorEnchantability(int v) {
-      royalArmorEnchantability = v;
-   }
-
    public static int royalArmorDurabilityMultiplier() {
       return royalArmorDurabilityMultiplier;
-   }
-
-   public static void setRoyalArmorDurabilityMultiplier(int v) {
-      royalArmorDurabilityMultiplier = v;
    }
 
    public static int royalGuardianHelmetArmorValue() {
       return royalGuardianHelmetArmorValue;
    }
 
-   public static void setRoyalGuardianHelmetArmorValue(int v) {
-      royalGuardianHelmetArmorValue = v;
-   }
-
    public static int royalGuardianChestplateArmorValue() {
       return royalGuardianChestplateArmorValue;
-   }
-
-   public static void setRoyalGuardianChestplateArmorValue(int v) {
-      royalGuardianChestplateArmorValue = v;
    }
 
    public static int royalGuardianLeggingsArmorValue() {
       return royalGuardianLeggingsArmorValue;
    }
 
-   public static void setRoyalGuardianLeggingsArmorValue(int v) {
-      royalGuardianLeggingsArmorValue = v;
-   }
-
    public static int royalGuardianBootsArmorValue() {
       return royalGuardianBootsArmorValue;
-   }
-
-   public static void setRoyalGuardianBootsArmorValue(int v) {
-      royalGuardianBootsArmorValue = v;
    }
 
    public static double royalGuardianArmorToughness() {
       return royalGuardianArmorToughness;
    }
 
-   public static void setRoyalGuardianArmorToughness(double v) {
-      royalGuardianArmorToughness = v;
-   }
-
    public static double royalGuardianArmorKnockbackResistance() {
       return royalGuardianArmorKnockbackResistance;
-   }
-
-   public static void setRoyalGuardianArmorKnockbackResistance(double v) {
-      royalGuardianArmorKnockbackResistance = v;
    }
 
    public static double royalGuardianHelmetJudgmentBonus() {
       return royalGuardianHelmetJudgmentBonus;
    }
 
-   public static void setRoyalGuardianHelmetJudgmentBonus(double v) {
-      royalGuardianHelmetJudgmentBonus = v;
-   }
-
    public static double royalGuardianChestplateJudgmentBonus() {
       return royalGuardianChestplateJudgmentBonus;
-   }
-
-   public static void setRoyalGuardianChestplateJudgmentBonus(double v) {
-      royalGuardianChestplateJudgmentBonus = v;
    }
 
    public static double royalGuardianLeggingsJudgmentBonus() {
       return royalGuardianLeggingsJudgmentBonus;
    }
 
-   public static void setRoyalGuardianLeggingsJudgmentBonus(double v) {
-      royalGuardianLeggingsJudgmentBonus = v;
-   }
-
    public static double royalGuardianBootsJudgmentBonus() {
       return royalGuardianBootsJudgmentBonus;
-   }
-
-   public static void setRoyalGuardianBootsJudgmentBonus(double v) {
-      royalGuardianBootsJudgmentBonus = v;
    }
 
    public static int royalGuardianJudgmentDurationTicks() {
       return royalGuardianJudgmentDurationTicks;
    }
 
-   public static void setRoyalGuardianJudgmentDurationTicks(int v) {
-      royalGuardianJudgmentDurationTicks = v;
-   }
-
    public static int royalAssailantHelmetArmorValue() {
       return royalAssailantHelmetArmorValue;
-   }
-
-   public static void setRoyalAssailantHelmetArmorValue(int v) {
-      royalAssailantHelmetArmorValue = v;
    }
 
    public static int royalAssailantChestplateArmorValue() {
       return royalAssailantChestplateArmorValue;
    }
 
-   public static void setRoyalAssailantChestplateArmorValue(int v) {
-      royalAssailantChestplateArmorValue = v;
-   }
-
    public static int royalAssailantLeggingsArmorValue() {
       return royalAssailantLeggingsArmorValue;
-   }
-
-   public static void setRoyalAssailantLeggingsArmorValue(int v) {
-      royalAssailantLeggingsArmorValue = v;
    }
 
    public static int royalAssailantBootsArmorValue() {
       return royalAssailantBootsArmorValue;
    }
 
-   public static void setRoyalAssailantBootsArmorValue(int v) {
-      royalAssailantBootsArmorValue = v;
-   }
-
    public static double royalAssailantArmorToughness() {
       return royalAssailantArmorToughness;
-   }
-
-   public static void setRoyalAssailantArmorToughness(double v) {
-      royalAssailantArmorToughness = v;
    }
 
    public static double royalAssailantArmorKnockbackResistance() {
       return royalAssailantArmorKnockbackResistance;
    }
 
-   public static void setRoyalAssailantArmorKnockbackResistance(double v) {
-      royalAssailantArmorKnockbackResistance = v;
-   }
-
    public static double royalAssailantHelmetDoubleDamageChance() {
       return royalAssailantHelmetDoubleDamageChance;
-   }
-
-   public static void setRoyalAssailantHelmetDoubleDamageChance(double v) {
-      royalAssailantHelmetDoubleDamageChance = v;
    }
 
    public static double royalAssailantChestplateDoubleDamageChance() {
       return royalAssailantChestplateDoubleDamageChance;
    }
 
-   public static void setRoyalAssailantChestplateDoubleDamageChance(double v) {
-      royalAssailantChestplateDoubleDamageChance = v;
-   }
-
    public static double royalAssailantLeggingsDoubleDamageChance() {
       return royalAssailantLeggingsDoubleDamageChance;
-   }
-
-   public static void setRoyalAssailantLeggingsDoubleDamageChance(double v) {
-      royalAssailantLeggingsDoubleDamageChance = v;
    }
 
    public static double royalAssailantBootsDoubleDamageChance() {
       return royalAssailantBootsDoubleDamageChance;
    }
 
-   public static void setRoyalAssailantBootsDoubleDamageChance(double v) {
-      royalAssailantBootsDoubleDamageChance = v;
-   }
-
    public static double royalGuardianSwordAttackDamage() {
       return royalGuardianSwordAttackDamage;
-   }
-
-   public static void setRoyalGuardianSwordAttackDamage(double v) {
-      royalGuardianSwordAttackDamage = v;
    }
 
    public static double giantFryingPanAttackDamage() {
       return giantFryingPanAttackDamage;
    }
 
-   public static void setGiantFryingPanAttackDamage(double v) {
-      giantFryingPanAttackDamage = v;
-   }
-
    public static int giantFryingPanCookTimeTicks() {
       return giantFryingPanCookTimeTicks;
-   }
-
-   public static void setGiantFryingPanCookTimeTicks(int v) {
-      giantFryingPanCookTimeTicks = v;
    }
 
    public static double royalGuardianSwordAttackSpeed() {
       return royalGuardianSwordAttackSpeed;
    }
 
-   public static void setRoyalGuardianSwordAttackSpeed(double v) {
-      royalGuardianSwordAttackSpeed = v;
-   }
-
    public static int royalGuardianSwordElementalCooldownTicks() {
       return royalGuardianSwordElementalCooldownTicks;
-   }
-
-   public static void setRoyalGuardianSwordElementalCooldownTicks(int v) {
-      royalGuardianSwordElementalCooldownTicks = v;
    }
 
    public static double royalGuardianSwordFirePrimaryDamage() {
       return royalGuardianSwordFirePrimaryDamage;
    }
 
-   public static void setRoyalGuardianSwordFirePrimaryDamage(double v) {
-      royalGuardianSwordFirePrimaryDamage = v;
-   }
-
    public static double royalGuardianSwordFireSplashDamage() {
       return royalGuardianSwordFireSplashDamage;
-   }
-
-   public static void setRoyalGuardianSwordFireSplashDamage(double v) {
-      royalGuardianSwordFireSplashDamage = v;
    }
 
    public static double royalGuardianSwordFrostSpikeDamage() {
       return royalGuardianSwordFrostSpikeDamage;
    }
 
-   public static void setRoyalGuardianSwordFrostSpikeDamage(double v) {
-      royalGuardianSwordFrostSpikeDamage = v;
-   }
-
    public static double royalGuardianSwordStormPrimaryDamage() {
       return royalGuardianSwordStormPrimaryDamage;
-   }
-
-   public static void setRoyalGuardianSwordStormPrimaryDamage(double v) {
-      royalGuardianSwordStormPrimaryDamage = v;
    }
 
    public static double royalGuardianSwordStormJumpDamage() {
       return royalGuardianSwordStormJumpDamage;
    }
 
-   public static void setRoyalGuardianSwordStormJumpDamage(double v) {
-      royalGuardianSwordStormJumpDamage = v;
-   }
-
    public static int royalGuardianSwordStormMaxJumps() {
       return royalGuardianSwordStormMaxJumps;
-   }
-
-   public static void setRoyalGuardianSwordStormMaxJumps(int v) {
-      royalGuardianSwordStormMaxJumps = v;
    }
 
    public static double royalGuardianSwordStormJumpRange() {
       return royalGuardianSwordStormJumpRange;
    }
 
-   public static void setRoyalGuardianSwordStormJumpRange(double v) {
-      royalGuardianSwordStormJumpRange = v;
-   }
-
    public static double royalAssailantBattleAxeAttackDamage() {
       return royalAssailantBattleAxeAttackDamage;
-   }
-
-   public static void setRoyalAssailantBattleAxeAttackDamage(double v) {
-      royalAssailantBattleAxeAttackDamage = v;
    }
 
    public static double royalAssailantBattleAxeAttackSpeed() {
       return royalAssailantBattleAxeAttackSpeed;
    }
 
-   public static void setRoyalAssailantBattleAxeAttackSpeed(double v) {
-      royalAssailantBattleAxeAttackSpeed = v;
-   }
-
    public static double royalWeaponAttackReachBonus() {
       return royalWeaponAttackReachBonus;
-   }
-
-   public static void setRoyalWeaponAttackReachBonus(double v) {
-      royalWeaponAttackReachBonus = v;
    }
 
    public static double royalWeaponAttackKnockbackBonus() {
       return royalWeaponAttackKnockbackBonus;
    }
 
-   public static void setRoyalWeaponAttackKnockbackBonus(double v) {
-      royalWeaponAttackKnockbackBonus = v;
-   }
-
    public static int royalWeaponDurability() {
       return royalWeaponDurability;
-   }
-
-   public static void setRoyalWeaponDurability(int v) {
-      royalWeaponDurability = v;
    }
 
    public static int royalWeaponEnchantability() {
       return royalWeaponEnchantability;
    }
 
-   public static void setRoyalWeaponEnchantability(int v) {
-      royalWeaponEnchantability = v;
-   }
-
    public static int royalGuardianShieldDurability() {
       return royalGuardianShieldDurability;
-   }
-
-   public static void setRoyalGuardianShieldDurability(int v) {
-      royalGuardianShieldDurability = v;
    }
 
    public static double royalGuardianMusterRange() {
       return royalGuardianMusterRange;
    }
 
-   public static void setRoyalGuardianMusterRange(double v) {
-      royalGuardianMusterRange = v;
-   }
-
    public static int royalGuardianMusterDurationTicks() {
       return royalGuardianMusterDurationTicks;
-   }
-
-   public static void setRoyalGuardianMusterDurationTicks(int v) {
-      royalGuardianMusterDurationTicks = v;
    }
 
    public static int royalGuardianMusterCooldownTicks() {
       return royalGuardianMusterCooldownTicks;
    }
 
-   public static void setRoyalGuardianMusterCooldownTicks(int v) {
-      royalGuardianMusterCooldownTicks = v;
-   }
-
    public static int royalGuardianMusterMobCap() {
       return royalGuardianMusterMobCap;
-   }
-
-   public static void setRoyalGuardianMusterMobCap(int v) {
-      royalGuardianMusterMobCap = v;
    }
 
    public static double royalGuardianMusterDamageReduction() {
       return royalGuardianMusterDamageReduction;
    }
 
-   public static void setRoyalGuardianMusterDamageReduction(double v) {
-      royalGuardianMusterDamageReduction = v;
-   }
-
    public static double royalGuardianMusterAttackBonus() {
       return royalGuardianMusterAttackBonus;
-   }
-
-   public static void setRoyalGuardianMusterAttackBonus(double v) {
-      royalGuardianMusterAttackBonus = v;
    }
 
    public static double royalGuardianMusterSpeedBonus() {
       return royalGuardianMusterSpeedBonus;
    }
 
-   public static void setRoyalGuardianMusterSpeedBonus(double v) {
-      royalGuardianMusterSpeedBonus = v;
-   }
-
    public static double royalGuardianMusterPassiveDamageFloor() {
       return royalGuardianMusterPassiveDamageFloor;
-   }
-
-   public static void setRoyalGuardianMusterPassiveDamageFloor(double v) {
-      royalGuardianMusterPassiveDamageFloor = v;
    }
 
    public static double royalGuardianBoundaryRadius() {
       return royalGuardianBoundaryRadius;
    }
 
-   public static void setRoyalGuardianBoundaryRadius(double v) {
-      royalGuardianBoundaryRadius = v;
-   }
-
    public static int royalGuardianBoundaryDurationTicks() {
       return royalGuardianBoundaryDurationTicks;
-   }
-
-   public static void setRoyalGuardianBoundaryDurationTicks(int v) {
-      royalGuardianBoundaryDurationTicks = v;
    }
 
    public static int royalGuardianBoundaryCooldownTicks() {
       return royalGuardianBoundaryCooldownTicks;
    }
 
-   public static void setRoyalGuardianBoundaryCooldownTicks(int v) {
-      royalGuardianBoundaryCooldownTicks = v;
-   }
-
    public static int royalGuardianBoundaryStrengthAmplifier() {
       return royalGuardianBoundaryStrengthAmplifier;
-   }
-
-   public static void setRoyalGuardianBoundaryStrengthAmplifier(int v) {
-      royalGuardianBoundaryStrengthAmplifier = v;
    }
 
    public static int royalGuardianBoundaryArrestTicks() {
       return royalGuardianBoundaryArrestTicks;
    }
 
-   public static void setRoyalGuardianBoundaryArrestTicks(int v) {
-      royalGuardianBoundaryArrestTicks = v;
-   }
-
    public static int royalGuardianBoundaryDropTicks() {
       return royalGuardianBoundaryDropTicks;
-   }
-
-   public static void setRoyalGuardianBoundaryDropTicks(int v) {
-      royalGuardianBoundaryDropTicks = v;
    }
 
    public static int royalGuardianBoundaryProjectileCap() {
       return royalGuardianBoundaryProjectileCap;
    }
 
-   public static void setRoyalGuardianBoundaryProjectileCap(int v) {
-      royalGuardianBoundaryProjectileCap = v;
-   }
-
    public static double royalBoltDamage() {
       return royalBoltDamage;
-   }
-
-   public static void setRoyalBoltDamage(double v) {
-      royalBoltDamage = v;
    }
 
    public static int royalEggHatchChance() {
       return royalEggHatchChance;
    }
 
-   public static void setRoyalEggHatchChance(int v) {
-      royalEggHatchChance = v;
-   }
-
    public static double princeHealth() {
       return princeHealth;
-   }
-
-   public static void setPrinceHealth(double v) {
-      princeHealth = v;
    }
 
    public static double princeAttackDamage() {
       return princeAttackDamage;
    }
 
-   public static void setPrinceAttackDamage(double v) {
-      princeAttackDamage = v;
-   }
-
    public static double princeMovementSpeed() {
       return princeMovementSpeed;
-   }
-
-   public static void setPrinceMovementSpeed(double v) {
-      princeMovementSpeed = v;
    }
 
    public static double princeFlyingSpeed() {
       return princeFlyingSpeed;
    }
 
-   public static void setPrinceFlyingSpeed(double v) {
-      princeFlyingSpeed = v;
-   }
-
    public static double princeArmor() {
       return princeArmor;
-   }
-
-   public static void setPrinceArmor(double v) {
-      princeArmor = v;
    }
 
    public static double princeKnockbackResistance() {
       return princeKnockbackResistance;
    }
 
-   public static void setPrinceKnockbackResistance(double v) {
-      princeKnockbackResistance = v;
-   }
-
    public static double princeFollowRange() {
       return princeFollowRange;
-   }
-
-   public static void setPrinceFollowRange(double v) {
-      princeFollowRange = v;
    }
 
    public static double princessHealth() {
       return princessHealth;
    }
 
-   public static void setPrincessHealth(double v) {
-      princessHealth = v;
-   }
-
    public static double princessAttackDamage() {
       return princessAttackDamage;
-   }
-
-   public static void setPrincessAttackDamage(double v) {
-      princessAttackDamage = v;
    }
 
    public static double princessMovementSpeed() {
       return princessMovementSpeed;
    }
 
-   public static void setPrincessMovementSpeed(double v) {
-      princessMovementSpeed = v;
-   }
-
    public static double princessFlyingSpeed() {
       return princessFlyingSpeed;
-   }
-
-   public static void setPrincessFlyingSpeed(double v) {
-      princessFlyingSpeed = v;
    }
 
    public static double princessArmor() {
       return princessArmor;
    }
 
-   public static void setPrincessArmor(double v) {
-      princessArmor = v;
-   }
-
    public static double princessKnockbackResistance() {
       return princessKnockbackResistance;
-   }
-
-   public static void setPrincessKnockbackResistance(double v) {
-      princessKnockbackResistance = v;
    }
 
    public static double princessFollowRange() {
       return princessFollowRange;
    }
 
-   public static void setPrincessFollowRange(double v) {
-      princessFollowRange = v;
-   }
-
    public static double kingHealth() {
       return kingHealth;
-   }
-
-   public static void setKingHealth(double v) {
-      kingHealth = v;
    }
 
    public static double queenHealth() {
       return queenHealth;
    }
 
-   public static void setQueenHealth(double v) {
-      queenHealth = v;
-   }
-
    public static double kingAttackDamage() {
       return kingAttackDamage;
-   }
-
-   public static void setKingAttackDamage(double v) {
-      kingAttackDamage = v;
    }
 
    public static double queenAttackDamage() {
       return queenAttackDamage;
    }
 
-   public static void setQueenAttackDamage(double v) {
-      queenAttackDamage = v;
-   }
-
    public static double royalBossSoundVolume() {
       return royalBossSoundVolume;
-   }
-
-   public static void setRoyalBossSoundVolume(double v) {
-      royalBossSoundVolume = v;
    }
 
    public static double queenBlackHoleRadius() {
       return queenBlackHoleRadius;
    }
 
-   public static void setQueenBlackHoleRadius(double v) {
-      queenBlackHoleRadius = v;
-   }
-
    public static int queenBlackHoleActiveTicks() {
       return queenBlackHoleActiveTicks;
-   }
-
-   public static void setQueenBlackHoleActiveTicks(int v) {
-      queenBlackHoleActiveTicks = v;
    }
 
    public static double queenBlackHolePullStrength() {
       return queenBlackHolePullStrength;
    }
 
-   public static void setQueenBlackHolePullStrength(double v) {
-      queenBlackHolePullStrength = v;
-   }
-
    public static int queenBlackHoleBlockSuctionCap() {
       return queenBlackHoleBlockSuctionCap;
-   }
-
-   public static void setQueenBlackHoleBlockSuctionCap(int v) {
-      queenBlackHoleBlockSuctionCap = v;
    }
 
    public static double axeBlackHoleRadius() {
       return axeBlackHoleRadius;
    }
 
-   public static void setAxeBlackHoleRadius(double v) {
-      axeBlackHoleRadius = v;
-   }
-
    public static int axeBlackHoleActiveTicks() {
       return axeBlackHoleActiveTicks;
-   }
-
-   public static void setAxeBlackHoleActiveTicks(int v) {
-      axeBlackHoleActiveTicks = v;
    }
 
    public static double axeBlackHolePullStrength() {
       return axeBlackHolePullStrength;
    }
 
-   public static void setAxeBlackHolePullStrength(double v) {
-      axeBlackHolePullStrength = v;
-   }
-
    public static int axeBlackHoleBlockSuctionCap() {
       return axeBlackHoleBlockSuctionCap;
-   }
-
-   public static void setAxeBlackHoleBlockSuctionCap(int v) {
-      axeBlackHoleBlockSuctionCap = v;
    }
 
    public static double kingFireballDamage() {
       return kingFireballDamage;
    }
 
-   public static void setKingFireballDamage(double v) {
-      kingFireballDamage = v;
-   }
-
    public static double kingFireballRadius() {
       return kingFireballRadius;
-   }
-
-   public static void setKingFireballRadius(double v) {
-      kingFireballRadius = v;
    }
 
    public static int kingFireballCooldownTicks() {
       return kingFireballCooldownTicks;
    }
 
-   public static void setKingFireballCooldownTicks(int v) {
-      kingFireballCooldownTicks = v;
-   }
-
    public static double kingIceballDamage() {
       return kingIceballDamage;
-   }
-
-   public static void setKingIceballDamage(double v) {
-      kingIceballDamage = v;
    }
 
    public static double kingIceballRadius() {
       return kingIceballRadius;
    }
 
-   public static void setKingIceballRadius(double v) {
-      kingIceballRadius = v;
-   }
-
    public static int kingIceballCooldownTicks() {
       return kingIceballCooldownTicks;
-   }
-
-   public static void setKingIceballCooldownTicks(int v) {
-      kingIceballCooldownTicks = v;
    }
 
    public static double kingIceSpikeDamage() {
       return kingIceSpikeDamage;
    }
 
-   public static void setKingIceSpikeDamage(double v) {
-      kingIceSpikeDamage = v;
-   }
-
    public static int kingIceSpikeCooldownTicks() {
       return kingIceSpikeCooldownTicks;
-   }
-
-   public static void setKingIceSpikeCooldownTicks(int v) {
-      kingIceSpikeCooldownTicks = v;
    }
 
    public static int kingElementalTerrainCap() {
       return kingElementalTerrainCap;
    }
 
-   public static void setKingElementalTerrainCap(int v) {
-      kingElementalTerrainCap = v;
-   }
-
    public static double royalBossArmor() {
       return royalBossArmor;
-   }
-
-   public static void setRoyalBossArmor(double v) {
-      royalBossArmor = v;
    }
 
    public static double kingArmor() {
       return kingArmor;
    }
 
-   public static void setKingArmor(double v) {
-      kingArmor = v;
-   }
-
    public static double royalBossFollowRange() {
       return royalBossFollowRange;
-   }
-
-   public static void setRoyalBossFollowRange(double v) {
-      royalBossFollowRange = v;
    }
 
    public static double royalBossMovementSpeed() {
       return royalBossMovementSpeed;
    }
 
-   public static void setRoyalBossMovementSpeed(double v) {
-      royalBossMovementSpeed = v;
-   }
-
    public static double royalBossKnockbackResistance() {
       return royalBossKnockbackResistance;
-   }
-
-   public static void setRoyalBossKnockbackResistance(double v) {
-      royalBossKnockbackResistance = v;
    }
 
    public static double royalBossStepHeight() {
       return royalBossStepHeight;
    }
 
-   public static void setRoyalBossStepHeight(double v) {
-      royalBossStepHeight = v;
-   }
-
    public static double royalBossMaxSingleHitDamage() {
       return royalBossMaxSingleHitDamage;
-   }
-
-   public static void setRoyalBossMaxSingleHitDamage(double v) {
-      royalBossMaxSingleHitDamage = v;
    }
 
    public static double royalBossHitOverflowRate() {
       return royalBossHitOverflowRate;
    }
 
-   public static void setRoyalBossHitOverflowRate(double v) {
-      royalBossHitOverflowRate = v;
-   }
-
    public static double royalBossBiteReach() {
       return royalBossBiteReach;
-   }
-
-   public static void setRoyalBossBiteReach(double v) {
-      royalBossBiteReach = v;
    }
 
    public static double royalBossBiteDamageMultiplier() {
       return royalBossBiteDamageMultiplier;
    }
 
-   public static void setRoyalBossBiteDamageMultiplier(double v) {
-      royalBossBiteDamageMultiplier = v;
-   }
-
    public static int royalBossBiteCooldownTicks() {
       return royalBossBiteCooldownTicks;
-   }
-
-   public static void setRoyalBossBiteCooldownTicks(int v) {
-      royalBossBiteCooldownTicks = v;
    }
 
    public static boolean royalBossMultiplayerScalingEnabled() {
       return royalBossMultiplayerScalingEnabled;
    }
 
-   public static void setRoyalBossMultiplayerScalingEnabled(boolean v) {
-      royalBossMultiplayerScalingEnabled = v;
-   }
-
    public static int royalBossScalingMaxPlayers() {
       return royalBossScalingMaxPlayers;
-   }
-
-   public static void setRoyalBossScalingMaxPlayers(int v) {
-      royalBossScalingMaxPlayers = v;
    }
 
    public static double royalBossHealthPerAdditionalPlayer() {
       return royalBossHealthPerAdditionalPlayer;
    }
 
-   public static void setRoyalBossHealthPerAdditionalPlayer(double v) {
-      royalBossHealthPerAdditionalPlayer = v;
-   }
-
    public static double royalBossDamagePerAdditionalPlayer() {
       return royalBossDamagePerAdditionalPlayer;
-   }
-
-   public static void setRoyalBossDamagePerAdditionalPlayer(double v) {
-      royalBossDamagePerAdditionalPlayer = v;
    }
 
    public static double royalBoundaryRadius() {
       return royalBoundaryRadius;
    }
 
-   public static void setRoyalBoundaryRadius(double v) {
-      royalBoundaryRadius = v;
-   }
-
    public static double royalBoundaryWarningRadius() {
       return royalBoundaryWarningRadius;
-   }
-
-   public static void setRoyalBoundaryWarningRadius(double v) {
-      royalBoundaryWarningRadius = v;
    }
 
    public static int royalBoundaryGraceTicks() {
       return royalBoundaryGraceTicks;
    }
 
-   public static void setRoyalBoundaryGraceTicks(int v) {
-      royalBoundaryGraceTicks = v;
-   }
-
    public static double nightmareSwordBaseDamage() {
       return nightmareSwordBaseDamage;
-   }
-
-   public static void setNightmareSwordBaseDamage(double v) {
-      nightmareSwordBaseDamage = v;
    }
 
    public static double nightmareSwordScalingFactor() {
       return nightmareSwordScalingFactor;
    }
 
-   public static void setNightmareSwordScalingFactor(double v) {
-      nightmareSwordScalingFactor = v;
-   }
-
    public static boolean basiliskPetrifyingGazeEnabled() {
       return basiliskPetrifyingGazeEnabled;
-   }
-
-   public static void setBasiliskPetrifyingGazeEnabled(boolean value) {
-      basiliskPetrifyingGazeEnabled = value;
    }
 
    public static int basiliskSpawnMaxLightLevel() {
       return basiliskSpawnMaxLightLevel;
    }
 
-   public static void setBasiliskSpawnMaxLightLevel(int value) {
-      basiliskSpawnMaxLightLevel = value;
-   }
-
    public static double basiliskHealth() {
       return basiliskHealth;
-   }
-
-   public static void setBasiliskHealth(double value) {
-      basiliskHealth = value;
    }
 
    public static double basiliskAttackDamage() {
       return basiliskAttackDamage;
    }
 
-   public static void setBasiliskAttackDamage(double value) {
-      basiliskAttackDamage = value;
-   }
-
    public static double basiliskMovementSpeed() {
       return basiliskMovementSpeed;
-   }
-
-   public static void setBasiliskMovementSpeed(double value) {
-      basiliskMovementSpeed = value;
    }
 
    public static double basiliskArmor() {
       return basiliskArmor;
    }
 
-   public static void setBasiliskArmor(double value) {
-      basiliskArmor = value;
-   }
-
    public static double basiliskKnockbackResistance() {
       return basiliskKnockbackResistance;
-   }
-
-   public static void setBasiliskKnockbackResistance(double value) {
-      basiliskKnockbackResistance = value;
    }
 
    public static double basiliskFollowRange() {
       return basiliskFollowRange;
    }
 
-   public static void setBasiliskFollowRange(double value) {
-      basiliskFollowRange = value;
-   }
-
    public static int basiliskXpReward() {
       return basiliskXpReward;
-   }
-
-   public static void setBasiliskXpReward(int value) {
-      basiliskXpReward = value;
    }
 
    public static int basiliskAttackAnimTicks() {
       return basiliskAttackAnimTicks;
    }
 
-   public static void setBasiliskAttackAnimTicks(int value) {
-      basiliskAttackAnimTicks = value;
-   }
-
    public static int basiliskAttackDamageTick() {
       return basiliskAttackDamageTick;
-   }
-
-   public static void setBasiliskAttackDamageTick(int value) {
-      basiliskAttackDamageTick = value;
    }
 
    public static int basiliskHissCooldownTicks() {
       return basiliskHissCooldownTicks;
    }
 
-   public static void setBasiliskHissCooldownTicks(int value) {
-      basiliskHissCooldownTicks = value;
-   }
-
    public static double basiliskAttackReach() {
       return basiliskAttackReach;
-   }
-
-   public static void setBasiliskAttackReach(double value) {
-      basiliskAttackReach = value;
    }
 
    public static double basiliskGazeRange() {
       return basiliskGazeRange;
    }
 
-   public static void setBasiliskGazeRange(double value) {
-      basiliskGazeRange = value;
-   }
-
    public static double basiliskGazeDotThreshold() {
       return basiliskGazeDotThreshold;
-   }
-
-   public static void setBasiliskGazeDotThreshold(double value) {
-      basiliskGazeDotThreshold = value;
    }
 
    public static double basiliskGazeFacingThreshold() {
       return basiliskGazeFacingThreshold;
    }
 
-   public static void setBasiliskGazeFacingThreshold(double value) {
-      basiliskGazeFacingThreshold = value;
-   }
-
    public static int basiliskHissChargeTicks() {
       return basiliskHissChargeTicks;
-   }
-
-   public static void setBasiliskHissChargeTicks(int value) {
-      basiliskHissChargeTicks = value;
    }
 
    public static int basiliskPlayerParalyzeTicks() {
       return basiliskPlayerParalyzeTicks;
    }
 
-   public static void setBasiliskPlayerParalyzeTicks(int value) {
-      basiliskPlayerParalyzeTicks = value;
-   }
-
    public static int basiliskPreyPetrifyCooldownTicks() {
       return basiliskPreyPetrifyCooldownTicks;
-   }
-
-   public static void setBasiliskPreyPetrifyCooldownTicks(int value) {
-      basiliskPreyPetrifyCooldownTicks = value;
    }
 
    public static double basiliskPreyPetrifyRange() {
       return basiliskPreyPetrifyRange;
    }
 
-   public static void setBasiliskPreyPetrifyRange(double value) {
-      basiliskPreyPetrifyRange = value;
-   }
-
    public static int basiliskPreyPetrifyTicks() {
       return basiliskPreyPetrifyTicks;
-   }
-
-   public static void setBasiliskPreyPetrifyTicks(int value) {
-      basiliskPreyPetrifyTicks = value;
    }
 
    public static boolean diamondMinecartEnabled() {
       return diamondMinecartEnabled;
    }
 
-   public static void setDiamondMinecartEnabled(boolean v) {
-      diamondMinecartEnabled = v;
-   }
-
    public static boolean diamondMinecartPlacesRails() {
       return diamondMinecartPlacesRails;
-   }
-
-   public static void setDiamondMinecartPlacesRails(boolean v) {
-      diamondMinecartPlacesRails = v;
    }
 
    public static double diamondMinecartCruiseSpeed() {
       return diamondMinecartCruiseSpeed;
    }
 
-   public static void setDiamondMinecartCruiseSpeed(double v) {
-      diamondMinecartCruiseSpeed = v;
-   }
-
    public static double diamondMinecartMaxSpeed() {
       return diamondMinecartMaxSpeed;
-   }
-
-   public static void setDiamondMinecartMaxSpeed(double v) {
-      diamondMinecartMaxSpeed = v;
    }
 
    public static double diamondMinecartAcceleration() {
       return diamondMinecartAcceleration;
    }
 
-   public static void setDiamondMinecartAcceleration(double v) {
-      diamondMinecartAcceleration = v;
-   }
-
    public static double diamondMinecartDeceleration() {
       return diamondMinecartDeceleration;
-   }
-
-   public static void setDiamondMinecartDeceleration(double v) {
-      diamondMinecartDeceleration = v;
    }
 
    public static double diamondMinecartCoastDeceleration() {
       return diamondMinecartCoastDeceleration;
    }
 
-   public static void setDiamondMinecartCoastDeceleration(double v) {
-      diamondMinecartCoastDeceleration = v;
-   }
-
    public static boolean diamondMinecartMobDamageEnabled() {
       return diamondMinecartMobDamageEnabled;
-   }
-
-   public static void setDiamondMinecartMobDamageEnabled(boolean v) {
-      diamondMinecartMobDamageEnabled = v;
    }
 
    public static double diamondMinecartMaxMobDamage() {
       return diamondMinecartMaxMobDamage;
    }
 
-   public static void setDiamondMinecartMaxMobDamage(double v) {
-      diamondMinecartMaxMobDamage = v;
-   }
-
    public static double hoverboardMaxSpeed() {
       return hoverboardMaxSpeed;
-   }
-
-   public static void setHoverboardMaxSpeed(double value) {
-      hoverboardMaxSpeed = value;
    }
 
    public static double hoverboardAcceleration() {
       return hoverboardAcceleration;
    }
 
-   public static void setHoverboardAcceleration(double value) {
-      hoverboardAcceleration = value;
-   }
-
    public static boolean dreadHallucinationSoundsEnabled() {
       return dreadHallucinationSoundsEnabled;
-   }
-
-   public static void setDreadHallucinationSoundsEnabled(boolean value) {
-      dreadHallucinationSoundsEnabled = value;
    }
 
    public static double dreadHallucinationSoundMinInterval() {
       return dreadHallucinationSoundMinInterval;
    }
 
-   public static void setDreadHallucinationSoundMinInterval(double value) {
-      dreadHallucinationSoundMinInterval = value;
-   }
-
    public static double dreadHallucinationSoundMaxInterval() {
       return dreadHallucinationSoundMaxInterval;
-   }
-
-   public static void setDreadHallucinationSoundMaxInterval(double value) {
-      dreadHallucinationSoundMaxInterval = value;
    }
 
    public static boolean dreadHallucinationMobsEnabled() {
       return dreadHallucinationMobsEnabled;
    }
 
-   public static void setDreadHallucinationMobsEnabled(boolean value) {
-      dreadHallucinationMobsEnabled = value;
-   }
-
    public static double dreadHallucinationMobMinInterval() {
       return dreadHallucinationMobMinInterval;
-   }
-
-   public static void setDreadHallucinationMobMinInterval(double value) {
-      dreadHallucinationMobMinInterval = value;
    }
 
    public static double dreadHallucinationMobMaxInterval() {
       return dreadHallucinationMobMaxInterval;
    }
 
-   public static void setDreadHallucinationMobMaxInterval(double value) {
-      dreadHallucinationMobMaxInterval = value;
-   }
-
    public static double brownAntMovementSpeed() {
       return brownAntMovementSpeed;
-   }
-
-   public static void setBrownAntMovementSpeed(double value) {
-      brownAntMovementSpeed = value;
    }
 
    public static double redAntMovementSpeed() {
       return redAntMovementSpeed;
    }
 
-   public static void setRedAntMovementSpeed(double value) {
-      redAntMovementSpeed = value;
-   }
-
    public static double rainbowAntMovementSpeed() {
       return rainbowAntMovementSpeed;
-   }
-
-   public static void setRainbowAntMovementSpeed(double value) {
-      rainbowAntMovementSpeed = value;
    }
 
    public static double termiteMovementSpeed() {
       return termiteMovementSpeed;
    }
 
-   public static void setTermiteMovementSpeed(double value) {
-      termiteMovementSpeed = value;
-   }
-
    public static double brownAntAttackDamage() {
       return brownAntAttackDamage;
-   }
-
-   public static void setBrownAntAttackDamage(double value) {
-      brownAntAttackDamage = value;
    }
 
    public static double rainbowAntAttackDamage() {
       return rainbowAntAttackDamage;
    }
 
-   public static void setRainbowAntAttackDamage(double value) {
-      rainbowAntAttackDamage = value;
-   }
-
    public static double termiteAttackDamage() {
       return termiteAttackDamage;
-   }
-
-   public static void setTermiteAttackDamage(double value) {
-      termiteAttackDamage = value;
    }
 
    public static double flyingSquirrelHealth() {
       return flyingSquirrelHealth;
    }
 
-   public static void setFlyingSquirrelHealth(double value) {
-      flyingSquirrelHealth = value;
-   }
-
    public static double flyingSquirrelMovementSpeed() {
       return flyingSquirrelMovementSpeed;
-   }
-
-   public static void setFlyingSquirrelMovementSpeed(double value) {
-      flyingSquirrelMovementSpeed = value;
    }
 
    public static double caterpillarHealth() {
       return caterpillarHealth;
    }
 
-   public static void setCaterpillarHealth(double value) {
-      caterpillarHealth = value;
-   }
-
    public static double caterpillarMovementSpeed() {
       return caterpillarMovementSpeed;
-   }
-
-   public static void setCaterpillarMovementSpeed(double value) {
-      caterpillarMovementSpeed = value;
    }
 
    public static double caterpillarPupationTimeSeconds() {
       return caterpillarPupationTimeSeconds;
    }
 
-   public static void setCaterpillarPupationTimeSeconds(double value) {
-      caterpillarPupationTimeSeconds = value;
-   }
-
-   public static int caterpillarPupationTimeTicks() {
-      return Math.max(1, (int)Math.round(caterpillarPupationTimeSeconds * 20.0D));
-   }
-
    public static double hushweedSporeLifetimeSeconds() {
       return hushweedSporeLifetimeSeconds;
-   }
-
-   public static void setHushweedSporeLifetimeSeconds(double value) {
-      hushweedSporeLifetimeSeconds = value;
-   }
-
-   public static int hushweedSporeLifetimeTicks() {
-      return Math.max(1, (int)Math.round(hushweedSporeLifetimeSeconds * 20.0D));
    }
 
    public static double butterflyHealth() {
       return butterflyHealth;
    }
 
-   public static void setButterflyHealth(double value) {
-      butterflyHealth = value;
-   }
-
    public static double butterflyMovementSpeed() {
       return butterflyMovementSpeed;
-   }
-
-   public static void setButterflyMovementSpeed(double value) {
-      butterflyMovementSpeed = value;
    }
 
    public static double butterflyFlyingSpeed() {
       return butterflyFlyingSpeed;
    }
 
-   public static void setButterflyFlyingSpeed(double value) {
-      butterflyFlyingSpeed = value;
-   }
-
    public static double reverieHealth() {
       return reverieHealth;
-   }
-
-   public static void setReverieHealth(double value) {
-      reverieHealth = value;
    }
 
    public static double reverieInterestRadius() {
       return reverieInterestRadius;
    }
 
-   public static void setReverieInterestRadius(double v) {
-      reverieInterestRadius = v;
-   }
-
    public static double reverieAbandonPlayerDistance() {
       return reverieAbandonPlayerDistance;
-   }
-
-   public static void setReverieAbandonPlayerDistance(double v) {
-      reverieAbandonPlayerDistance = v;
    }
 
    public static int reverieNoticeDurationTicks() {
       return reverieNoticeDurationTicks;
    }
 
-   public static void setReverieNoticeDurationTicks(int v) {
-      reverieNoticeDurationTicks = v;
-   }
-
    public static int reverieInterestDurationTicks() {
       return reverieInterestDurationTicks;
-   }
-
-   public static void setReverieInterestDurationTicks(int v) {
-      reverieInterestDurationTicks = v;
    }
 
    public static int reverieRebindCooldownTicks() {
       return reverieRebindCooldownTicks;
    }
 
-   public static void setReverieRebindCooldownTicks(int v) {
-      reverieRebindCooldownTicks = v;
-   }
-
    public static int reverieDamageReactionDurationTicks() {
       return reverieDamageReactionDurationTicks;
-   }
-
-   public static void setReverieDamageReactionDurationTicks(int v) {
-      reverieDamageReactionDurationTicks = v;
    }
 
    public static double reverieDangerousFallDistance() {
       return reverieDangerousFallDistance;
    }
 
-   public static void setReverieDangerousFallDistance(double v) {
-      reverieDangerousFallDistance = v;
-   }
-
    public static double reverieDangerousFallSpeed() {
       return reverieDangerousFallSpeed;
-   }
-
-   public static void setReverieDangerousFallSpeed(double v) {
-      reverieDangerousFallSpeed = v;
    }
 
    public static double reverieWarningThreatRadius() {
       return reverieWarningThreatRadius;
    }
 
-   public static void setReverieWarningThreatRadius(double v) {
-      reverieWarningThreatRadius = v;
-   }
-
    public static double reverieWarningThreatVerticalRange() {
       return reverieWarningThreatVerticalRange;
    }
 
-   public static void setReverieWarningThreatVerticalRange(double v) {
-      reverieWarningThreatVerticalRange = v;
-   }
-
    public static int reverieDuplicationCooldownTicks() {
       return reverieDuplicationCooldownTicks;
-   }
-
-   public static void setReverieDuplicationCooldownTicks(int v) {
-      reverieDuplicationCooldownTicks = v;
    }
 
    public static double reveriePreferredFollowMinDistance() {
@@ -3965,1984 +2366,992 @@ public final class AntarchySettings {
       return emperorScorpionHealth;
    }
 
-   public static void setEmperorScorpionHealth(double value) {
-      emperorScorpionHealth = value;
-   }
-
    public static double scorpionWhipBaseDamage() {
       return scorpionWhipBaseDamage;
-   }
-
-   public static void setScorpionWhipBaseDamage(double value) {
-      scorpionWhipBaseDamage = value;
    }
 
    public static double scorpionWhipReachBonus() {
       return scorpionWhipReachBonus;
    }
 
-   public static void setScorpionWhipReachBonus(double value) {
-      scorpionWhipReachBonus = value;
-   }
-
    public static int scorpionWhipPoisonDurationTicks() {
       return scorpionWhipPoisonDurationTicks;
-   }
-
-   public static void setScorpionWhipPoisonDurationTicks(int value) {
-      scorpionWhipPoisonDurationTicks = value;
    }
 
    public static double scorpionWhipTetherMaxRange() {
       return scorpionWhipTetherMaxRange;
    }
 
-   public static void setScorpionWhipTetherMaxRange(double value) {
-      scorpionWhipTetherMaxRange = value;
-   }
-
    public static double scorpionWhipSnapBonusDamage() {
       return scorpionWhipSnapBonusDamage;
-   }
-
-   public static void setScorpionWhipSnapBonusDamage(double value) {
-      scorpionWhipSnapBonusDamage = value;
    }
 
    public static double scorpionWhipPullStrength() {
       return scorpionWhipPullStrength;
    }
 
-   public static void setScorpionWhipPullStrength(double value) {
-      scorpionWhipPullStrength = value;
-   }
-
    public static double scorpionWhipHeavyPullMultiplier() {
       return scorpionWhipHeavyPullMultiplier;
-   }
-
-   public static void setScorpionWhipHeavyPullMultiplier(double value) {
-      scorpionWhipHeavyPullMultiplier = value;
    }
 
    public static double scorpionWhipSelfPullMultiplier() {
       return scorpionWhipSelfPullMultiplier;
    }
 
-   public static void setScorpionWhipSelfPullMultiplier(double value) {
-      scorpionWhipSelfPullMultiplier = value;
-   }
-
    public static int bloodCrystalKatanaAttackDamage() {
       return bloodCrystalKatanaAttackDamage;
-   }
-
-   public static void setBloodCrystalKatanaAttackDamage(int value) {
-      bloodCrystalKatanaAttackDamage = value;
    }
 
    public static double bloodCrystalKatanaLaunchStrength() {
       return bloodCrystalKatanaLaunchStrength;
    }
 
-   public static void setBloodCrystalKatanaLaunchStrength(double value) {
-      bloodCrystalKatanaLaunchStrength = value;
-   }
-
    public static int bloodCrystalKatanaTrailDurationTicks() {
       return bloodCrystalKatanaTrailDurationTicks;
-   }
-
-   public static void setBloodCrystalKatanaTrailDurationTicks(int value) {
-      bloodCrystalKatanaTrailDurationTicks = value;
    }
 
    public static double bloodCrystalKatanaReachBonus() {
       return bloodCrystalKatanaReachBonus;
    }
 
-   public static void setBloodCrystalKatanaReachBonus(double value) {
-      bloodCrystalKatanaReachBonus = value;
-   }
-
    public static int bloodCrystalKatanaInvulnTicks() {
       return bloodCrystalKatanaInvulnTicks;
-   }
-
-   public static void setBloodCrystalKatanaInvulnTicks(int value) {
-      bloodCrystalKatanaInvulnTicks = value;
    }
 
    public static int bloodCrystalKatanaDashCooldownTicks() {
       return bloodCrystalKatanaDashCooldownTicks;
    }
 
-   public static void setBloodCrystalKatanaDashCooldownTicks(int value) {
-      bloodCrystalKatanaDashCooldownTicks = value;
-   }
-
    public static double emperorScorpionAttackDamage() {
       return emperorScorpionAttackDamage;
-   }
-
-   public static void setEmperorScorpionAttackDamage(double value) {
-      emperorScorpionAttackDamage = value;
    }
 
    public static double emperorScorpionMovementSpeed() {
       return emperorScorpionMovementSpeed;
    }
 
-   public static void setEmperorScorpionMovementSpeed(double value) {
-      emperorScorpionMovementSpeed = value;
-   }
-
    public static double emperorScorpionArmor() {
       return emperorScorpionArmor;
-   }
-
-   public static void setEmperorScorpionArmor(double value) {
-      emperorScorpionArmor = value;
    }
 
    public static double emperorScorpionKnockbackResistance() {
       return emperorScorpionKnockbackResistance;
    }
 
-   public static void setEmperorScorpionKnockbackResistance(double value) {
-      emperorScorpionKnockbackResistance = value;
-   }
-
    public static double emperorScorpionFollowRange() {
       return emperorScorpionFollowRange;
-   }
-
-   public static void setEmperorScorpionFollowRange(double value) {
-      emperorScorpionFollowRange = value;
    }
 
    public static int emperorScorpionXpReward() {
       return emperorScorpionXpReward;
    }
 
-   public static void setEmperorScorpionXpReward(int value) {
-      emperorScorpionXpReward = value;
-   }
-
    public static int emperorScorpionClawAnimTicks() {
       return emperorScorpionClawAnimTicks;
-   }
-
-   public static void setEmperorScorpionClawAnimTicks(int value) {
-      emperorScorpionClawAnimTicks = value;
    }
 
    public static int emperorScorpionClawHitTick() {
       return emperorScorpionClawHitTick;
    }
 
-   public static void setEmperorScorpionClawHitTick(int value) {
-      emperorScorpionClawHitTick = value;
-   }
-
    public static int emperorScorpionClawCooldownTicks() {
       return emperorScorpionClawCooldownTicks;
-   }
-
-   public static void setEmperorScorpionClawCooldownTicks(int value) {
-      emperorScorpionClawCooldownTicks = value;
    }
 
    public static int emperorScorpionStingAnimTicks() {
       return emperorScorpionStingAnimTicks;
    }
 
-   public static void setEmperorScorpionStingAnimTicks(int value) {
-      emperorScorpionStingAnimTicks = value;
-   }
-
    public static int emperorScorpionStingHitTick() {
       return emperorScorpionStingHitTick;
-   }
-
-   public static void setEmperorScorpionStingHitTick(int value) {
-      emperorScorpionStingHitTick = value;
    }
 
    public static int emperorScorpionStingCooldownTicks() {
       return emperorScorpionStingCooldownTicks;
    }
 
-   public static void setEmperorScorpionStingCooldownTicks(int value) {
-      emperorScorpionStingCooldownTicks = value;
-   }
-
    public static int emperorScorpionPoisonTicks() {
       return emperorScorpionPoisonTicks;
-   }
-
-   public static void setEmperorScorpionPoisonTicks(int value) {
-      emperorScorpionPoisonTicks = value;
    }
 
    public static int emperorScorpionWeaknessTicks() {
       return emperorScorpionWeaknessTicks;
    }
 
-   public static void setEmperorScorpionWeaknessTicks(int value) {
-      emperorScorpionWeaknessTicks = value;
-   }
-
    public static int emperorScorpionSummonIntervalTicks() {
       return emperorScorpionSummonIntervalTicks;
-   }
-
-   public static void setEmperorScorpionSummonIntervalTicks(int value) {
-      emperorScorpionSummonIntervalTicks = value;
    }
 
    public static int emperorScorpionMaxSummonedScorpions() {
       return emperorScorpionMaxSummonedScorpions;
    }
 
-   public static void setEmperorScorpionMaxSummonedScorpions(int value) {
-      emperorScorpionMaxSummonedScorpions = value;
-   }
-
    public static int emperorScorpionMaxNearbyScorpions() {
       return emperorScorpionMaxNearbyScorpions;
-   }
-
-   public static void setEmperorScorpionMaxNearbyScorpions(int value) {
-      emperorScorpionMaxNearbyScorpions = value;
    }
 
    public static int emperorScorpionHardenCooldownTicks() {
       return emperorScorpionHardenCooldownTicks;
    }
 
-   public static void setEmperorScorpionHardenCooldownTicks(int value) {
-      emperorScorpionHardenCooldownTicks = value;
-   }
-
    public static double emperorScorpionDamageRange() {
       return emperorScorpionDamageRange;
-   }
-
-   public static void setEmperorScorpionDamageRange(double value) {
-      emperorScorpionDamageRange = value;
    }
 
    public static int emperorScorpionMinDespawnTicks() {
       return emperorScorpionMinDespawnTicks;
    }
 
-   public static void setEmperorScorpionMinDespawnTicks(int value) {
-      emperorScorpionMinDespawnTicks = value;
-   }
-
    public static double scorpionHealth() {
       return scorpionHealth;
-   }
-
-   public static void setScorpionHealth(double value) {
-      scorpionHealth = value;
    }
 
    public static double scorpionAttackDamage() {
       return scorpionAttackDamage;
    }
 
-   public static void setScorpionAttackDamage(double value) {
-      scorpionAttackDamage = value;
-   }
-
    public static double scorpionMovementSpeed() {
       return scorpionMovementSpeed;
-   }
-
-   public static void setScorpionMovementSpeed(double value) {
-      scorpionMovementSpeed = value;
    }
 
    public static double scorpionArmor() {
       return scorpionArmor;
    }
 
-   public static void setScorpionArmor(double value) {
-      scorpionArmor = value;
-   }
-
    public static double scorpionKnockbackResistance() {
       return scorpionKnockbackResistance;
-   }
-
-   public static void setScorpionKnockbackResistance(double value) {
-      scorpionKnockbackResistance = value;
    }
 
    public static double bedBugHealth() {
       return bedBugHealth;
    }
 
-   public static void setBedBugHealth(double value) {
-      bedBugHealth = value;
-   }
-
    public static double bedBugAttackDamage() {
       return bedBugAttackDamage;
-   }
-
-   public static void setBedBugAttackDamage(double value) {
-      bedBugAttackDamage = value;
    }
 
    public static double bedBugMovementSpeed() {
       return bedBugMovementSpeed;
    }
 
-   public static void setBedBugMovementSpeed(double value) {
-      bedBugMovementSpeed = value;
-   }
-
    public static double bedBugArmor() {
       return bedBugArmor;
-   }
-
-   public static void setBedBugArmor(double value) {
-      bedBugArmor = value;
    }
 
    public static double springbugHealth() {
       return springbugHealth;
    }
 
-   public static void setSpringbugHealth(double value) {
-      springbugHealth = value;
-   }
-
    public static double springbugPounceDamage() {
       return springbugPounceDamage;
-   }
-
-   public static void setSpringbugPounceDamage(double value) {
-      springbugPounceDamage = value;
    }
 
    public static double springbugCamouflageAlpha() {
       return springbugCamouflageAlpha;
    }
 
-   public static void setSpringbugCamouflageAlpha(double value) {
-      springbugCamouflageAlpha = value;
-   }
-
    public static double brutalflyArmor() {
       return brutalflyArmor;
-   }
-
-   public static void setBrutalflyArmor(double value) {
-      brutalflyArmor = value;
    }
 
    public static double brutalflyArmorToughness() {
       return brutalflyArmorToughness;
    }
 
-   public static void setBrutalflyArmorToughness(double value) {
-      brutalflyArmorToughness = value;
-   }
-
    public static double brutalflyKnockbackResistance() {
       return brutalflyKnockbackResistance;
-   }
-
-   public static void setBrutalflyKnockbackResistance(double value) {
-      brutalflyKnockbackResistance = value;
    }
 
    public static double brutalflyMovementSpeed() {
       return brutalflyMovementSpeed;
    }
 
-   public static void setBrutalflyMovementSpeed(double value) {
-      brutalflyMovementSpeed = value;
-   }
-
    public static double brutalflyFlyingSpeed() {
       return brutalflyFlyingSpeed;
-   }
-
-   public static void setBrutalflyFlyingSpeed(double value) {
-      brutalflyFlyingSpeed = value;
    }
 
    public static double stratosharkHealth() {
       return stratosharkHealth;
    }
 
-   public static void setStratosharkHealth(double value) {
-      stratosharkHealth = value;
-   }
-
    public static double stratosharkAttackDamage() {
       return stratosharkAttackDamage;
-   }
-
-   public static void setStratosharkAttackDamage(double value) {
-      stratosharkAttackDamage = value;
    }
 
    public static double stratosharkMovementSpeed() {
       return stratosharkMovementSpeed;
    }
 
-   public static void setStratosharkMovementSpeed(double value) {
-      stratosharkMovementSpeed = value;
-   }
-
    public static double stratosharkFlyingSpeed() {
       return stratosharkFlyingSpeed;
-   }
-
-   public static void setStratosharkFlyingSpeed(double value) {
-      stratosharkFlyingSpeed = value;
    }
 
    public static double stratosharkKnockbackResistance() {
       return stratosharkKnockbackResistance;
    }
 
-   public static void setStratosharkKnockbackResistance(double value) {
-      stratosharkKnockbackResistance = value;
-   }
-
    public static double krakenMovementSpeed() {
       return krakenMovementSpeed;
-   }
-
-   public static void setKrakenMovementSpeed(double value) {
-      krakenMovementSpeed = value;
    }
 
    public static double krakenFlyingSpeed() {
       return krakenFlyingSpeed;
    }
 
-   public static void setKrakenFlyingSpeed(double value) {
-      krakenFlyingSpeed = value;
-   }
-
    public static double krakenKnockbackResistance() {
       return krakenKnockbackResistance;
-   }
-
-   public static void setKrakenKnockbackResistance(double value) {
-      krakenKnockbackResistance = value;
    }
 
    public static double krakenArmor() {
       return krakenArmor;
    }
 
-   public static void setKrakenArmor(double value) {
-      krakenArmor = value;
-   }
-
    public static double krakenBossBarRange() {
       return krakenBossBarRange;
-   }
-
-   public static void setKrakenBossBarRange(double value) {
-      krakenBossBarRange = value;
    }
 
    public static double krakenFollowRange() {
       return krakenFollowRange;
    }
 
-   public static void setKrakenFollowRange(double value) {
-      krakenFollowRange = value;
-   }
-
    public static double krakenDamageRange() {
       return krakenDamageRange;
-   }
-
-   public static void setKrakenDamageRange(double value) {
-      krakenDamageRange = value;
    }
 
    public static double herculesBeetleDamageRange() {
       return herculesBeetleDamageRange;
    }
 
-   public static void setHerculesBeetleDamageRange(double value) {
-      herculesBeetleDamageRange = value;
-   }
-
    public static double toreterrorDamageRange() {
       return toreterrorDamageRange;
-   }
-
-   public static void setToreterrorDamageRange(double value) {
-      toreterrorDamageRange = value;
    }
 
    public static double brutalflyDamageRange() {
       return brutalflyDamageRange;
    }
 
-   public static void setBrutalflyDamageRange(double value) {
-      brutalflyDamageRange = value;
-   }
-
    public static double alphaMantisDamageRange() {
       return alphaMantisDamageRange;
-   }
-
-   public static void setAlphaMantisDamageRange(double value) {
-      alphaMantisDamageRange = value;
    }
 
    public static float krakenLightningDamagePhaseOne() {
       return krakenLightningDamagePhaseOne;
    }
 
-   public static void setKrakenLightningDamagePhaseOne(float value) {
-      krakenLightningDamagePhaseOne = value;
-   }
-
    public static double lucidHealth() {
       return lucidHealth;
-   }
-
-   public static void setLucidHealth(double value) {
-      lucidHealth = value;
    }
 
    public static double lucidAttackDamage() {
       return lucidAttackDamage;
    }
 
-   public static void setLucidAttackDamage(double value) {
-      lucidAttackDamage = value;
-   }
-
    public static double lucidMovementSpeed() {
       return lucidMovementSpeed;
-   }
-
-   public static void setLucidMovementSpeed(double value) {
-      lucidMovementSpeed = value;
    }
 
    public static double lucidFlyingSpeed() {
       return lucidFlyingSpeed;
    }
 
-   public static void setLucidFlyingSpeed(double value) {
-      lucidFlyingSpeed = value;
-   }
-
    public static double lucidKnockbackResistance() {
       return lucidKnockbackResistance;
-   }
-
-   public static void setLucidKnockbackResistance(double value) {
-      lucidKnockbackResistance = value;
    }
 
    public static double vortexHealth() {
       return vortexHealth;
    }
 
-   public static void setVortexHealth(double value) {
-      vortexHealth = value;
-   }
-
    public static double vortexAttackDamage() {
       return vortexAttackDamage;
-   }
-
-   public static void setVortexAttackDamage(double value) {
-      vortexAttackDamage = value;
    }
 
    public static double vortexMovementSpeed() {
       return vortexMovementSpeed;
    }
 
-   public static void setVortexMovementSpeed(double value) {
-      vortexMovementSpeed = value;
-   }
-
    public static double vortexFlyingSpeed() {
       return vortexFlyingSpeed;
-   }
-
-   public static void setVortexFlyingSpeed(double value) {
-      vortexFlyingSpeed = value;
    }
 
    public static int vortexMaxActiveVortexes() {
       return vortexMaxActiveVortexes;
    }
 
-   public static void setVortexMaxActiveVortexes(int value) {
-      vortexMaxActiveVortexes = value;
-   }
-
    public static int windVortexDurationTicks() {
       return windVortexDurationTicks;
-   }
-
-   public static void setWindVortexDurationTicks(int value) {
-      windVortexDurationTicks = value;
    }
 
    public static double windVortexPullStrength() {
       return windVortexPullStrength;
    }
 
-   public static void setWindVortexPullStrength(double value) {
-      windVortexPullStrength = value;
-   }
-
    public static double windVortexLaunchStrength() {
       return windVortexLaunchStrength;
-   }
-
-   public static void setWindVortexLaunchStrength(double value) {
-      windVortexLaunchStrength = value;
    }
 
    public static boolean eyeOfTheStormEnabled() {
       return eyeOfTheStormEnabled;
    }
 
-   public static void setEyeOfTheStormEnabled(boolean value) {
-      eyeOfTheStormEnabled = value;
-   }
-
    public static int eyeOfTheStormUpdraftCooldownTicks() {
       return eyeOfTheStormUpdraftCooldownTicks;
-   }
-
-   public static void setEyeOfTheStormUpdraftCooldownTicks(int value) {
-      eyeOfTheStormUpdraftCooldownTicks = value;
    }
 
    public static double eyeOfTheStormUpdraftLaunchStrength() {
       return eyeOfTheStormUpdraftLaunchStrength;
    }
 
-   public static void setEyeOfTheStormUpdraftLaunchStrength(double value) {
-      eyeOfTheStormUpdraftLaunchStrength = value;
-   }
-
    public static double eyeOfTheStormUpdraftHeight() {
       return eyeOfTheStormUpdraftHeight;
-   }
-
-   public static void setEyeOfTheStormUpdraftHeight(double value) {
-      eyeOfTheStormUpdraftHeight = value;
    }
 
    public static double eyeOfTheStormUpdraftRadius() {
       return eyeOfTheStormUpdraftRadius;
    }
 
-   public static void setEyeOfTheStormUpdraftRadius(double value) {
-      eyeOfTheStormUpdraftRadius = value;
-   }
-
    public static int eyeOfTheStormUpdraftDurationTicks() {
       return eyeOfTheStormUpdraftDurationTicks;
-   }
-
-   public static void setEyeOfTheStormUpdraftDurationTicks(int value) {
-      eyeOfTheStormUpdraftDurationTicks = value;
    }
 
    public static int eyeOfTheStormSurgeCooldownTicks() {
       return eyeOfTheStormSurgeCooldownTicks;
    }
 
-   public static void setEyeOfTheStormSurgeCooldownTicks(int value) {
-      eyeOfTheStormSurgeCooldownTicks = value;
-   }
-
    public static double eyeOfTheStormSurgeRange() {
       return eyeOfTheStormSurgeRange;
-   }
-
-   public static void setEyeOfTheStormSurgeRange(double value) {
-      eyeOfTheStormSurgeRange = value;
    }
 
    public static int eyeOfTheStormSurgeDurationTicks() {
       return eyeOfTheStormSurgeDurationTicks;
    }
 
-   public static void setEyeOfTheStormSurgeDurationTicks(int value) {
-      eyeOfTheStormSurgeDurationTicks = value;
-   }
-
    public static double eyeOfTheStormSurgeRadius() {
       return eyeOfTheStormSurgeRadius;
-   }
-
-   public static void setEyeOfTheStormSurgeRadius(double value) {
-      eyeOfTheStormSurgeRadius = value;
    }
 
    public static double eyeOfTheStormSurgeHeight() {
       return eyeOfTheStormSurgeHeight;
    }
 
-   public static void setEyeOfTheStormSurgeHeight(double value) {
-      eyeOfTheStormSurgeHeight = value;
-   }
-
    public static double eyeOfTheStormSurgePullStrength() {
       return eyeOfTheStormSurgePullStrength;
-   }
-
-   public static void setEyeOfTheStormSurgePullStrength(double value) {
-      eyeOfTheStormSurgePullStrength = value;
    }
 
    public static double eyeOfTheStormSurgeReturnStrength() {
       return eyeOfTheStormSurgeReturnStrength;
    }
 
-   public static void setEyeOfTheStormSurgeReturnStrength(double value) {
-      eyeOfTheStormSurgeReturnStrength = value;
-   }
-
    public static float eyeOfTheStormSurgeDamage() {
       return eyeOfTheStormSurgeDamage;
-   }
-
-   public static void setEyeOfTheStormSurgeDamage(float value) {
-      eyeOfTheStormSurgeDamage = value;
    }
 
    public static double vortexLensMinRadius() {
       return vortexLensMinRadius;
    }
 
-   public static void setVortexLensMinRadius(double value) {
-      vortexLensMinRadius = value;
-   }
-
    public static double vortexLensMaxRadius() {
       return vortexLensMaxRadius;
-   }
-
-   public static void setVortexLensMaxRadius(double value) {
-      vortexLensMaxRadius = value;
    }
 
    public static double vortexLensMinHeight() {
       return vortexLensMinHeight;
    }
 
-   public static void setVortexLensMinHeight(double value) {
-      vortexLensMinHeight = value;
-   }
-
    public static double vortexLensMaxHeight() {
       return vortexLensMaxHeight;
-   }
-
-   public static void setVortexLensMaxHeight(double value) {
-      vortexLensMaxHeight = value;
    }
 
    public static double vortexLensPullStrength() {
       return vortexLensPullStrength;
    }
 
-   public static void setVortexLensPullStrength(double value) {
-      vortexLensPullStrength = value;
-   }
-
    public static double vortexLensPushStrength() {
       return vortexLensPushStrength;
-   }
-
-   public static void setVortexLensPushStrength(double value) {
-      vortexLensPushStrength = value;
    }
 
    public static double vortexLensLaunchStrength() {
       return vortexLensLaunchStrength;
    }
 
-   public static void setVortexLensLaunchStrength(double value) {
-      vortexLensLaunchStrength = value;
-   }
-
    public static double missileSquidHealth() {
       return missileSquidHealth;
-   }
-
-   public static void setMissileSquidHealth(double value) {
-      missileSquidHealth = value;
    }
 
    public static double missileSquidAttackDamage() {
       return missileSquidAttackDamage;
    }
 
-   public static void setMissileSquidAttackDamage(double value) {
-      missileSquidAttackDamage = value;
-   }
-
    public static double missileSquidMovementSpeed() {
       return missileSquidMovementSpeed;
-   }
-
-   public static void setMissileSquidMovementSpeed(double value) {
-      missileSquidMovementSpeed = value;
    }
 
    public static double missileSquidFlyingSpeed() {
       return missileSquidFlyingSpeed;
    }
 
-   public static void setMissileSquidFlyingSpeed(double value) {
-      missileSquidFlyingSpeed = value;
-   }
-
    public static double missileSquidKnockbackResistance() {
       return missileSquidKnockbackResistance;
-   }
-
-   public static void setMissileSquidKnockbackResistance(double value) {
-      missileSquidKnockbackResistance = value;
    }
 
    public static double molewormHealth() {
       return molewormHealth;
    }
 
-   public static void setMolewormHealth(double value) {
-      molewormHealth = value;
-   }
-
    public static double molewormAttackDamage() {
       return molewormAttackDamage;
-   }
-
-   public static void setMolewormAttackDamage(double value) {
-      molewormAttackDamage = value;
    }
 
    public static double molewormMovementSpeed() {
       return molewormMovementSpeed;
    }
 
-   public static void setMolewormMovementSpeed(double value) {
-      molewormMovementSpeed = value;
-   }
-
    public static double flytrapHealth() {
       return flytrapHealth;
-   }
-
-   public static void setFlytrapHealth(double value) {
-      flytrapHealth = value;
    }
 
    public static double flytrapAttackDamage() {
       return flytrapAttackDamage;
    }
 
-   public static void setFlytrapAttackDamage(double value) {
-      flytrapAttackDamage = value;
-   }
-
    public static double flytrapGrabDamage() {
       return flytrapGrabDamage;
-   }
-
-   public static void setFlytrapGrabDamage(double value) {
-      flytrapGrabDamage = value;
    }
 
    public static int flytrapSweepHitCooldownTicks() {
       return flytrapSweepHitCooldownTicks;
    }
 
-   public static void setFlytrapSweepHitCooldownTicks(int value) {
-      flytrapSweepHitCooldownTicks = value;
-   }
-
    public static double molevoreHealth() {
       return molevoreHealth;
-   }
-
-   public static void setMolevoreHealth(double value) {
-      molevoreHealth = value;
    }
 
    public static double molevoreAttackDamage() {
       return molevoreAttackDamage;
    }
 
-   public static void setMolevoreAttackDamage(double value) {
-      molevoreAttackDamage = value;
-   }
-
    public static int molevoreSpinTicks() {
       return molevoreSpinTicks;
-   }
-
-   public static void setMolevoreSpinTicks(int value) {
-      molevoreSpinTicks = value;
    }
 
    public static int molevoreCooldownTicks() {
       return molevoreCooldownTicks;
    }
 
-   public static void setMolevoreCooldownTicks(int value) {
-      molevoreCooldownTicks = value;
-   }
-
    public static double molevoreChargeSpeed() {
       return molevoreChargeSpeed;
-   }
-
-   public static void setMolevoreChargeSpeed(double value) {
-      molevoreChargeSpeed = value;
    }
 
    public static double molevoreBreakRange() {
       return molevoreBreakRange;
    }
 
-   public static void setMolevoreBreakRange(double value) {
-      molevoreBreakRange = value;
-   }
-
    public static double molevoreBreakVerticalRange() {
       return molevoreBreakVerticalRange;
-   }
-
-   public static void setMolevoreBreakVerticalRange(double value) {
-      molevoreBreakVerticalRange = value;
    }
 
    public static double molevoreBreakHalfWidth() {
       return molevoreBreakHalfWidth;
    }
 
-   public static void setMolevoreBreakHalfWidth(double value) {
-      molevoreBreakHalfWidth = value;
-   }
-
    public static double nightmareHealth() {
       return nightmareHealth;
-   }
-
-   public static void setNightmareHealth(double value) {
-      nightmareHealth = value;
    }
 
    public static double nightmareAttackDamage() {
       return nightmareAttackDamage;
    }
 
-   public static void setNightmareAttackDamage(double value) {
-      nightmareAttackDamage = value;
-   }
-
    public static double nightmareMovementSpeed() {
       return nightmareMovementSpeed;
-   }
-
-   public static void setNightmareMovementSpeed(double value) {
-      nightmareMovementSpeed = value;
    }
 
    public static int nightmareDreadTicks() {
       return nightmareDreadTicks;
    }
 
-   public static void setNightmareDreadTicks(int value) {
-      nightmareDreadTicks = value;
-   }
-
    public static int nightmareWeaknessTicks() {
       return nightmareWeaknessTicks;
-   }
-
-   public static void setNightmareWeaknessTicks(int value) {
-      nightmareWeaknessTicks = value;
    }
 
    public static double battleAxeAttackSpeed() {
       return battleAxeAttackSpeed;
    }
 
-   public static void setBattleAxeAttackSpeed(double value) {
-      battleAxeAttackSpeed = value;
-   }
-
    public static double basiliskDaggerAttackDamage() {
       return basiliskDaggerAttackDamage;
-   }
-
-   public static void setBasiliskDaggerAttackDamage(double value) {
-      basiliskDaggerAttackDamage = value;
    }
 
    public static double basiliskDaggerAttackSpeed() {
       return basiliskDaggerAttackSpeed;
    }
 
-   public static void setBasiliskDaggerAttackSpeed(double value) {
-      basiliskDaggerAttackSpeed = value;
-   }
-
    public static int basiliskDaggerPoisonDurationTicks() {
       return basiliskDaggerPoisonDurationTicks;
-   }
-
-   public static void setBasiliskDaggerPoisonDurationTicks(int value) {
-      basiliskDaggerPoisonDurationTicks = value;
    }
 
    public static int basiliskDaggerPoisonAmplifier() {
       return basiliskDaggerPoisonAmplifier;
    }
 
-   public static void setBasiliskDaggerPoisonAmplifier(int value) {
-      basiliskDaggerPoisonAmplifier = value;
-   }
-
    public static double ultimateSwordAttackSpeed() {
       return ultimateSwordAttackSpeed;
-   }
-
-   public static void setUltimateSwordAttackSpeed(double value) {
-      ultimateSwordAttackSpeed = value;
    }
 
    public static double ultimatePickaxeAttackSpeed() {
       return ultimatePickaxeAttackSpeed;
    }
 
-   public static void setUltimatePickaxeAttackSpeed(double value) {
-      ultimatePickaxeAttackSpeed = value;
-   }
-
    public static double ultimateAxeAttackSpeed() {
       return ultimateAxeAttackSpeed;
-   }
-
-   public static void setUltimateAxeAttackSpeed(double value) {
-      ultimateAxeAttackSpeed = value;
    }
 
    public static double ultimateShovelAttackSpeed() {
       return ultimateShovelAttackSpeed;
    }
 
-   public static void setUltimateShovelAttackSpeed(double value) {
-      ultimateShovelAttackSpeed = value;
-   }
-
    public static double ultimateHoeAttackSpeed() {
       return ultimateHoeAttackSpeed;
-   }
-
-   public static void setUltimateHoeAttackSpeed(double value) {
-      ultimateHoeAttackSpeed = value;
    }
 
    public static double ultimateMaceAttackSpeed() {
       return ultimateMaceAttackSpeed;
    }
 
-   public static void setUltimateMaceAttackSpeed(double value) {
-      ultimateMaceAttackSpeed = value;
-   }
-
    public static double nightmareSwordAttackSpeed() {
       return nightmareSwordAttackSpeed;
-   }
-
-   public static void setNightmareSwordAttackSpeed(double value) {
-      nightmareSwordAttackSpeed = value;
    }
 
    public static int bigBerthaBasiliskParalyzeDurationTicks() {
       return bigBerthaBasiliskParalyzeDurationTicks;
    }
 
-   public static void setBigBerthaBasiliskParalyzeDurationTicks(int value) {
-      bigBerthaBasiliskParalyzeDurationTicks = value;
-   }
-
    public static int bigBerthaKrakenSlowTicks() {
       return bigBerthaKrakenSlowTicks;
-   }
-
-   public static void setBigBerthaKrakenSlowTicks(int value) {
-      bigBerthaKrakenSlowTicks = value;
    }
 
    public static double ductTapeRepairPercentPerUse() {
       return ductTapeRepairPercentPerUse;
    }
 
-   public static void setDuctTapeRepairPercentPerUse(double value) {
-      ductTapeRepairPercentPerUse = value;
-   }
-
    public static double ultimateArmorKnockbackResistance() {
       return ultimateArmorKnockbackResistance;
-   }
-
-   public static void setUltimateArmorKnockbackResistance(double value) {
-      ultimateArmorKnockbackResistance = value;
    }
 
    public static double nightmareArmorKnockbackResistance() {
       return nightmareArmorKnockbackResistance;
    }
 
-   public static void setNightmareArmorKnockbackResistance(double value) {
-      nightmareArmorKnockbackResistance = value;
-   }
-
    public static double primordialArmorKnockbackPerPiece() {
       return primordialArmorKnockbackPerPiece;
-   }
-
-   public static void setPrimordialArmorKnockbackPerPiece(double value) {
-      primordialArmorKnockbackPerPiece = value;
    }
 
    public static int fallenKingCrownArmorValue() {
       return fallenKingCrownArmorValue;
    }
 
-   public static void setFallenKingCrownArmorValue(int value) {
-      fallenKingCrownArmorValue = value;
-   }
-
    public static double fallenKingCrownArmorToughness() {
       return fallenKingCrownArmorToughness;
-   }
-
-   public static void setFallenKingCrownArmorToughness(double value) {
-      fallenKingCrownArmorToughness = value;
    }
 
    public static boolean elythiaFireflyParticlesEnabled() {
       return elythiaFireflyParticlesEnabled;
    }
 
-   public static void setElythiaFireflyParticlesEnabled(boolean value) {
-      elythiaFireflyParticlesEnabled = value;
-   }
-
    public static int bloodCrystalArmorShieldRechargeTicks() {
       return bloodCrystalArmorShieldRechargeTicks;
-   }
-
-   public static void setBloodCrystalArmorShieldRechargeTicks(int v) {
-      bloodCrystalArmorShieldRechargeTicks = v;
    }
 
    public static int bloodCrystalAppleShieldCount() {
       return bloodCrystalAppleShieldCount;
    }
 
-   public static void setBloodCrystalAppleShieldCount(int v) {
-      bloodCrystalAppleShieldCount = v;
-   }
-
    public static int bloodCrystalHelmetDefense() {
       return bloodCrystalHelmetDefense;
-   }
-
-   public static void setBloodCrystalHelmetDefense(int v) {
-      bloodCrystalHelmetDefense = v;
    }
 
    public static int bloodCrystalChestplateDefense() {
       return bloodCrystalChestplateDefense;
    }
 
-   public static void setBloodCrystalChestplateDefense(int v) {
-      bloodCrystalChestplateDefense = v;
-   }
-
    public static int bloodCrystalLeggingsDefense() {
       return bloodCrystalLeggingsDefense;
-   }
-
-   public static void setBloodCrystalLeggingsDefense(int v) {
-      bloodCrystalLeggingsDefense = v;
    }
 
    public static int bloodCrystalBootsDefense() {
       return bloodCrystalBootsDefense;
    }
 
-   public static void setBloodCrystalBootsDefense(int v) {
-      bloodCrystalBootsDefense = v;
-   }
-
    public static double bloodCrystalArmorToughness() {
       return bloodCrystalArmorToughness;
-   }
-
-   public static void setBloodCrystalArmorToughness(double v) {
-      bloodCrystalArmorToughness = v;
    }
 
    public static int bloodCrystalHelmetDurability() {
       return bloodCrystalHelmetDurability;
    }
 
-   public static void setBloodCrystalHelmetDurability(int v) {
-      bloodCrystalHelmetDurability = v;
-   }
-
    public static int bloodCrystalChestplateDurability() {
       return bloodCrystalChestplateDurability;
-   }
-
-   public static void setBloodCrystalChestplateDurability(int v) {
-      bloodCrystalChestplateDurability = v;
    }
 
    public static int bloodCrystalLeggingsDurability() {
       return bloodCrystalLeggingsDurability;
    }
 
-   public static void setBloodCrystalLeggingsDurability(int v) {
-      bloodCrystalLeggingsDurability = v;
-   }
-
    public static int bloodCrystalBootsDurability() {
       return bloodCrystalBootsDurability;
-   }
-
-   public static void setBloodCrystalBootsDurability(int v) {
-      bloodCrystalBootsDurability = v;
    }
 
    public static int bloodCrystalAppleDurationTicks() {
       return bloodCrystalAppleDurationTicks;
    }
 
-   public static void setBloodCrystalAppleDurationTicks(int v) {
-      bloodCrystalAppleDurationTicks = v;
-   }
-
    public static int bloodCrystalAppleShieldRechargeTicks() {
       return bloodCrystalAppleShieldRechargeTicks;
-   }
-
-   public static void setBloodCrystalAppleShieldRechargeTicks(int v) {
-      bloodCrystalAppleShieldRechargeTicks = v;
    }
 
    public static int bloodCrystalHardMaxShields() {
       return bloodCrystalHardMaxShields;
    }
 
-   public static void setBloodCrystalHardMaxShields(int v) {
-      bloodCrystalHardMaxShields = v;
-   }
-
    public static double toreterrorHealth() {
       return toreterrorHealth;
-   }
-
-   public static void setToreterrorHealth(double v) {
-      toreterrorHealth = v;
    }
 
    public static double toreterrorJumpAttackDamage() {
       return toreterrorJumpAttackDamage;
    }
 
-   public static void setToreterrorJumpAttackDamage(double v) {
-      toreterrorJumpAttackDamage = v;
-   }
-
    public static double toreterrorJumpAttackKnockback() {
       return toreterrorJumpAttackKnockback;
-   }
-
-   public static void setToreterrorJumpAttackKnockback(double v) {
-      toreterrorJumpAttackKnockback = v;
    }
 
    public static double toreterrorSpinDamage() {
       return toreterrorSpinDamage;
    }
 
-   public static void setToreterrorSpinDamage(double v) {
-      toreterrorSpinDamage = v;
-   }
-
    public static double toreterrorSpinKnockback() {
       return toreterrorSpinKnockback;
-   }
-
-   public static void setToreterrorSpinKnockback(double v) {
-      toreterrorSpinKnockback = v;
    }
 
    public static double toreterrorProjectileDamageMultiplier() {
       return toreterrorProjectileDamageMultiplier;
    }
 
-   public static void setToreterrorProjectileDamageMultiplier(double v) {
-      toreterrorProjectileDamageMultiplier = v;
-   }
-
    public static double glimmerToreterrorHealthMultiplier() {
       return glimmerToreterrorHealthMultiplier;
-   }
-
-   public static void setGlimmerToreterrorHealthMultiplier(double v) {
-      glimmerToreterrorHealthMultiplier = v;
    }
 
    public static double glimmerToreterrorDamageMultiplier() {
       return glimmerToreterrorDamageMultiplier;
    }
 
-   public static void setGlimmerToreterrorDamageMultiplier(double v) {
-      glimmerToreterrorDamageMultiplier = v;
-   }
-
    public static double glimmerToreterrorCooldownMultiplier() {
       return glimmerToreterrorCooldownMultiplier;
-   }
-
-   public static void setGlimmerToreterrorCooldownMultiplier(double v) {
-      glimmerToreterrorCooldownMultiplier = v;
    }
 
    public static double glimmerBrutalflyHealthMultiplier() {
       return glimmerBrutalflyHealthMultiplier;
    }
 
-   public static void setGlimmerBrutalflyHealthMultiplier(double v) {
-      glimmerBrutalflyHealthMultiplier = v;
-   }
-
    public static double glimmerBrutalflyDamageMultiplier() {
       return glimmerBrutalflyDamageMultiplier;
-   }
-
-   public static void setGlimmerBrutalflyDamageMultiplier(double v) {
-      glimmerBrutalflyDamageMultiplier = v;
    }
 
    public static double glimmerBrutalflyCooldownMultiplier() {
       return glimmerBrutalflyCooldownMultiplier;
    }
 
-   public static void setGlimmerBrutalflyCooldownMultiplier(double v) {
-      glimmerBrutalflyCooldownMultiplier = v;
-   }
-
    public static double glimmerKrakenHealthMultiplier() {
       return glimmerKrakenHealthMultiplier;
-   }
-
-   public static void setGlimmerKrakenHealthMultiplier(double v) {
-      glimmerKrakenHealthMultiplier = v;
    }
 
    public static double glimmerKrakenDamageMultiplier() {
       return glimmerKrakenDamageMultiplier;
    }
 
-   public static void setGlimmerKrakenDamageMultiplier(double v) {
-      glimmerKrakenDamageMultiplier = v;
-   }
-
    public static double glimmerKrakenCooldownMultiplier() {
       return glimmerKrakenCooldownMultiplier;
-   }
-
-   public static void setGlimmerKrakenCooldownMultiplier(double v) {
-      glimmerKrakenCooldownMultiplier = v;
    }
 
    public static double glimmerKingHealthMultiplier() {
       return glimmerKingHealthMultiplier;
    }
 
-   public static void setGlimmerKingHealthMultiplier(double v) {
-      glimmerKingHealthMultiplier = v;
-   }
-
    public static double glimmerKingDamageMultiplier() {
       return glimmerKingDamageMultiplier;
-   }
-
-   public static void setGlimmerKingDamageMultiplier(double v) {
-      glimmerKingDamageMultiplier = v;
    }
 
    public static double glimmerKingCooldownMultiplier() {
       return glimmerKingCooldownMultiplier;
    }
 
-   public static void setGlimmerKingCooldownMultiplier(double v) {
-      glimmerKingCooldownMultiplier = v;
-   }
-
    public static double glimmerQueenHealthMultiplier() {
       return glimmerQueenHealthMultiplier;
-   }
-
-   public static void setGlimmerQueenHealthMultiplier(double v) {
-      glimmerQueenHealthMultiplier = v;
    }
 
    public static double glimmerQueenDamageMultiplier() {
       return glimmerQueenDamageMultiplier;
    }
 
-   public static void setGlimmerQueenDamageMultiplier(double v) {
-      glimmerQueenDamageMultiplier = v;
-   }
-
    public static double glimmerQueenCooldownMultiplier() {
       return glimmerQueenCooldownMultiplier;
-   }
-
-   public static void setGlimmerQueenCooldownMultiplier(double v) {
-      glimmerQueenCooldownMultiplier = v;
    }
 
    public static double glimmerAlphaMantisHealthMultiplier() {
       return glimmerAlphaMantisHealthMultiplier;
    }
 
-   public static void setGlimmerAlphaMantisHealthMultiplier(double v) {
-      glimmerAlphaMantisHealthMultiplier = v;
-   }
-
    public static double glimmerAlphaMantisDamageMultiplier() {
       return glimmerAlphaMantisDamageMultiplier;
-   }
-
-   public static void setGlimmerAlphaMantisDamageMultiplier(double v) {
-      glimmerAlphaMantisDamageMultiplier = v;
    }
 
    public static double glimmerAlphaMantisCooldownMultiplier() {
       return glimmerAlphaMantisCooldownMultiplier;
    }
 
-   public static void setGlimmerAlphaMantisCooldownMultiplier(double v) {
-      glimmerAlphaMantisCooldownMultiplier = v;
-   }
-
    public static double glimmerEmperorScorpionHealthMultiplier() {
       return glimmerEmperorScorpionHealthMultiplier;
-   }
-
-   public static void setGlimmerEmperorScorpionHealthMultiplier(double v) {
-      glimmerEmperorScorpionHealthMultiplier = v;
    }
 
    public static double glimmerEmperorScorpionDamageMultiplier() {
       return glimmerEmperorScorpionDamageMultiplier;
    }
 
-   public static void setGlimmerEmperorScorpionDamageMultiplier(double v) {
-      glimmerEmperorScorpionDamageMultiplier = v;
-   }
-
    public static double glimmerEmperorScorpionCooldownMultiplier() {
       return glimmerEmperorScorpionCooldownMultiplier;
-   }
-
-   public static void setGlimmerEmperorScorpionCooldownMultiplier(double v) {
-      glimmerEmperorScorpionCooldownMultiplier = v;
    }
 
    public static double glimmerHerculesBeetleHealthMultiplier() {
       return glimmerHerculesBeetleHealthMultiplier;
    }
 
-   public static void setGlimmerHerculesBeetleHealthMultiplier(double v) {
-      glimmerHerculesBeetleHealthMultiplier = v;
-   }
-
    public static double glimmerHerculesBeetleDamageMultiplier() {
       return glimmerHerculesBeetleDamageMultiplier;
-   }
-
-   public static void setGlimmerHerculesBeetleDamageMultiplier(double v) {
-      glimmerHerculesBeetleDamageMultiplier = v;
    }
 
    public static double glimmerHerculesBeetleCooldownMultiplier() {
       return glimmerHerculesBeetleCooldownMultiplier;
    }
 
-   public static void setGlimmerHerculesBeetleCooldownMultiplier(double v) {
-      glimmerHerculesBeetleCooldownMultiplier = v;
-   }
-
    public static double waterBombDamage() {
       return waterBombDamage;
-   }
-
-   public static void setWaterBombDamage(double v) {
-      waterBombDamage = v;
    }
 
    public static int waterBombLifetimeTicks() {
       return waterBombLifetimeTicks;
    }
 
-   public static void setWaterBombLifetimeTicks(int v) {
-      waterBombLifetimeTicks = v;
-   }
-
    public static double waterBombGravity() {
       return waterBombGravity;
-   }
-
-   public static void setWaterBombGravity(double v) {
-      waterBombGravity = v;
    }
 
    public static double waterBombKnockback() {
       return waterBombKnockback;
    }
 
-   public static void setWaterBombKnockback(double v) {
-      waterBombKnockback = v;
-   }
-
    public static double crawlingBlightHealth() {
       return crawlingBlightHealth;
-   }
-
-   public static void setCrawlingBlightHealth(double v) {
-      crawlingBlightHealth = v;
    }
 
    public static double crawlingBlightAttackDamage() {
       return crawlingBlightAttackDamage;
    }
 
-   public static void setCrawlingBlightAttackDamage(double v) {
-      crawlingBlightAttackDamage = v;
-   }
-
    public static double skulkingFrightHealth() {
       return skulkingFrightHealth;
-   }
-
-   public static void setSkulkingFrightHealth(double v) {
-      skulkingFrightHealth = v;
    }
 
    public static double skulkingFrightAttackDamage() {
       return skulkingFrightAttackDamage;
    }
 
-   public static void setSkulkingFrightAttackDamage(double v) {
-      skulkingFrightAttackDamage = v;
-   }
-
    public static double manticoreHealth() {
       return manticoreHealth;
-   }
-
-   public static void setManticoreHealth(double v) {
-      manticoreHealth = v;
    }
 
    public static double manticoreAttackDamage() {
       return manticoreAttackDamage;
    }
 
-   public static void setManticoreAttackDamage(double v) {
-      manticoreAttackDamage = v;
-   }
-
    public static int manticoreStingPoisonTicks() {
       return manticoreStingPoisonTicks;
-   }
-
-   public static void setManticoreStingPoisonTicks(int v) {
-      manticoreStingPoisonTicks = v;
    }
 
    public static int queenManticoreCap() {
       return queenManticoreCap;
    }
 
-   public static void setQueenManticoreCap(int v) {
-      queenManticoreCap = v;
-   }
-
    public static int queenManticoreSummonCooldownTicks() {
       return queenManticoreSummonCooldownTicks;
-   }
-
-   public static void setQueenManticoreSummonCooldownTicks(int v) {
-      queenManticoreSummonCooldownTicks = v;
    }
 
    public static int queenManticoreSummonCount() {
       return queenManticoreSummonCount;
    }
 
-   public static void setQueenManticoreSummonCount(int v) {
-      queenManticoreSummonCount = v;
-   }
-
    public static double queenManticoreSummonRange() {
       return queenManticoreSummonRange;
-   }
-
-   public static void setQueenManticoreSummonRange(double v) {
-      queenManticoreSummonRange = v;
    }
 
    public static double queenBeamDamage() {
       return queenBeamDamage;
    }
 
-   public static void setQueenBeamDamage(double v) {
-      queenBeamDamage = v;
-   }
-
    public static double queenBeamRange() {
       return queenBeamRange;
-   }
-
-   public static void setQueenBeamRange(double v) {
-      queenBeamRange = v;
    }
 
    public static double queenBeamMinimumRange() {
       return queenBeamMinimumRange;
    }
 
-   public static void setQueenBeamMinimumRange(double v) {
-      queenBeamMinimumRange = v;
-   }
-
    public static int queenBeamDurationTicks() {
       return queenBeamDurationTicks;
-   }
-
-   public static void setQueenBeamDurationTicks(int v) {
-      queenBeamDurationTicks = v;
    }
 
    public static int queenBeamWindupTicks() {
       return queenBeamWindupTicks;
    }
 
-   public static void setQueenBeamWindupTicks(int v) {
-      queenBeamWindupTicks = v;
-   }
-
    public static int queenBeamTravelTicks() {
       return queenBeamTravelTicks;
-   }
-
-   public static void setQueenBeamTravelTicks(int v) {
-      queenBeamTravelTicks = v;
    }
 
    public static int queenBeamCooldownTicks() {
       return queenBeamCooldownTicks;
    }
 
-   public static void setQueenBeamCooldownTicks(int v) {
-      queenBeamCooldownTicks = v;
-   }
-
    public static double queenBeamTracking() {
       return queenBeamTracking;
-   }
-
-   public static void setQueenBeamTracking(double v) {
-      queenBeamTracking = v;
    }
 
    public static double queenBeamTerrainRadius() {
       return queenBeamTerrainRadius;
    }
 
-   public static void setQueenBeamTerrainRadius(double v) {
-      queenBeamTerrainRadius = v;
-   }
-
    public static int queenBeamTerrainCap() {
       return queenBeamTerrainCap;
-   }
-
-   public static void setQueenBeamTerrainCap(int v) {
-      queenBeamTerrainCap = v;
    }
 
    public static int queenBeamPhaseOneCap() {
       return queenBeamPhaseOneCap;
    }
 
-   public static void setQueenBeamPhaseOneCap(int v) {
-      queenBeamPhaseOneCap = v;
-   }
-
    public static int queenBeamPhaseTwoCap() {
       return queenBeamPhaseTwoCap;
-   }
-
-   public static void setQueenBeamPhaseTwoCap(int v) {
-      queenBeamPhaseTwoCap = v;
    }
 
    public static int queenBeamPhaseThreeCap() {
       return queenBeamPhaseThreeCap;
    }
 
-   public static void setQueenBeamPhaseThreeCap(int v) {
-      queenBeamPhaseThreeCap = v;
-   }
-
    public static double queenBeamPhaseThreeMaxVolleyChance() {
       return queenBeamPhaseThreeMaxVolleyChance;
-   }
-
-   public static void setQueenBeamPhaseThreeMaxVolleyChance(double v) {
-      queenBeamPhaseThreeMaxVolleyChance = v;
    }
 
    public static double kingBeamDamage() {
       return kingBeamDamage;
    }
 
-   public static void setKingBeamDamage(double v) {
-      kingBeamDamage = v;
-   }
-
    public static double kingBeamRange() {
       return kingBeamRange;
-   }
-
-   public static void setKingBeamRange(double v) {
-      kingBeamRange = v;
    }
 
    public static double kingBeamMinimumRange() {
       return kingBeamMinimumRange;
    }
 
-   public static void setKingBeamMinimumRange(double v) {
-      kingBeamMinimumRange = v;
-   }
-
    public static int kingBeamDurationTicks() {
       return kingBeamDurationTicks;
-   }
-
-   public static void setKingBeamDurationTicks(int v) {
-      kingBeamDurationTicks = v;
    }
 
    public static int kingBeamWindupTicks() {
       return kingBeamWindupTicks;
    }
 
-   public static void setKingBeamWindupTicks(int v) {
-      kingBeamWindupTicks = v;
-   }
-
    public static int kingBeamTravelTicks() {
       return kingBeamTravelTicks;
-   }
-
-   public static void setKingBeamTravelTicks(int v) {
-      kingBeamTravelTicks = v;
    }
 
    public static int kingBeamCooldownTicks() {
       return kingBeamCooldownTicks;
    }
 
-   public static void setKingBeamCooldownTicks(int v) {
-      kingBeamCooldownTicks = v;
-   }
-
    public static double kingBeamTracking() {
       return kingBeamTracking;
-   }
-
-   public static void setKingBeamTracking(double v) {
-      kingBeamTracking = v;
    }
 
    public static double kingBeamTerrainRadius() {
       return kingBeamTerrainRadius;
    }
 
-   public static void setKingBeamTerrainRadius(double v) {
-      kingBeamTerrainRadius = v;
-   }
-
    public static int kingBeamTerrainCap() {
       return kingBeamTerrainCap;
-   }
-
-   public static void setKingBeamTerrainCap(int v) {
-      kingBeamTerrainCap = v;
    }
 
    public static int royalDecreeCooldownTicks() {
       return royalDecreeCooldownTicks;
    }
 
-   public static void setRoyalDecreeCooldownTicks(int v) {
-      royalDecreeCooldownTicks = v;
-   }
-
    public static int kingRoyalMusterCooldownTicks() {
       return kingRoyalMusterCooldownTicks;
-   }
-
-   public static void setKingRoyalMusterCooldownTicks(int v) {
-      kingRoyalMusterCooldownTicks = v;
    }
 
    public static int kingRoyalMusterWindupTicks() {
       return kingRoyalMusterWindupTicks;
    }
 
-   public static void setKingRoyalMusterWindupTicks(int v) {
-      kingRoyalMusterWindupTicks = v;
-   }
-
    public static int kingRoyalMusterDurationTicks() {
       return kingRoyalMusterDurationTicks;
-   }
-
-   public static void setKingRoyalMusterDurationTicks(int v) {
-      kingRoyalMusterDurationTicks = v;
    }
 
    public static double kingRoyalMusterRadius() {
       return kingRoyalMusterRadius;
    }
 
-   public static void setKingRoyalMusterRadius(double v) {
-      kingRoyalMusterRadius = v;
-   }
-
    public static int kingRoyalMusterCap() {
       return kingRoyalMusterCap;
-   }
-
-   public static void setKingRoyalMusterCap(int v) {
-      kingRoyalMusterCap = v;
    }
 
    public static double jerryInfantHealth() {
       return jerryInfantHealth;
    }
 
-   public static void setJerryInfantHealth(double v) {
-      jerryInfantHealth = v;
-   }
-
    public static double jerryInfantAttackDamage() {
       return jerryInfantAttackDamage;
-   }
-
-   public static void setJerryInfantAttackDamage(double v) {
-      jerryInfantAttackDamage = v;
    }
 
    public static double jerryMatureHealth() {
       return jerryMatureHealth;
    }
 
-   public static void setJerryMatureHealth(double v) {
-      jerryMatureHealth = v;
-   }
-
    public static double jerryMatureAttackDamage() {
       return jerryMatureAttackDamage;
-   }
-
-   public static void setJerryMatureAttackDamage(double v) {
-      jerryMatureAttackDamage = v;
    }
 
    public static double jerryAlphaHealth() {
       return jerryAlphaHealth;
    }
 
-   public static void setJerryAlphaHealth(double v) {
-      jerryAlphaHealth = v;
-   }
-
    public static double jerryAlphaAttackDamage() {
       return jerryAlphaAttackDamage;
-   }
-
-   public static void setJerryAlphaAttackDamage(double v) {
-      jerryAlphaAttackDamage = v;
    }
 
    public static double jerryGammaHealth() {
       return jerryGammaHealth;
    }
 
-   public static void setJerryGammaHealth(double v) {
-      jerryGammaHealth = v;
-   }
-
    public static double jerryGammaAttackDamage() {
       return jerryGammaAttackDamage;
-   }
-
-   public static void setJerryGammaAttackDamage(double v) {
-      jerryGammaAttackDamage = v;
    }
 
    public static double cheepHealth() {
       return cheepHealth;
    }
 
-   public static void setCheepHealth(double v) {
-      cheepHealth = v;
-   }
-
    public static double cheepAttackDamage() {
       return cheepAttackDamage;
-   }
-
-   public static void setCheepAttackDamage(double v) {
-      cheepAttackDamage = v;
    }
 
    public static double dorrieHealth() {
@@ -5953,44 +3362,20 @@ public final class AntarchySettings {
       return herculesBeetleHealth;
    }
 
-   public static void setHerculesBeetleHealth(double v) {
-      herculesBeetleHealth = v;
-   }
-
    public static double herculesBeetleAttackDamage() {
       return herculesBeetleAttackDamage;
-   }
-
-   public static void setHerculesBeetleAttackDamage(double v) {
-      herculesBeetleAttackDamage = v;
    }
 
    public static double herculesBeetleChargeDamage() {
       return herculesBeetleChargeDamage;
    }
 
-   public static void setHerculesBeetleChargeDamage(double v) {
-      herculesBeetleChargeDamage = v;
-   }
-
-   public static void setDorrieHealth(double v) {
-      dorrieHealth = v;
-   }
-
    public static double ouranwoodDeerHealth() {
       return ouranwoodDeerHealth;
    }
 
-   public static void setOuranwoodDeerHealth(double v) {
-      ouranwoodDeerHealth = v;
-   }
-
    public static double glimmerHealth() {
       return glimmerHealth;
-   }
-
-   public static void setGlimmerHealth(double v) {
-      glimmerHealth = v;
    }
 
    public static double lucidArmorToughness() {
@@ -6057,255 +3442,124 @@ public final class AntarchySettings {
       return throwbackWildZoneMinRadius;
    }
 
-   public static void setThrowbackWildZoneMinRadius(int value) {
-      throwbackWildZoneMinRadius = value;
-   }
-
    public static int throwbackWildZoneMaxRadius() {
       return throwbackWildZoneMaxRadius;
-   }
-
-   public static void setThrowbackWildZoneMaxRadius(int value) {
-      throwbackWildZoneMaxRadius = value;
    }
 
    public static double throwbackWildZoneChance() {
       return throwbackWildZoneChance;
    }
 
-   public static void setThrowbackWildZoneChance(double value) {
-      throwbackWildZoneChance = value;
-   }
-
    public static boolean throwbackZonesEnabled() {
       return throwbackZonesEnabled;
-   }
-
-   public static void setThrowbackZonesEnabled(boolean value) {
-      throwbackZonesEnabled = value;
    }
 
    public static int throwbackTorchRadius() {
       return throwbackTorchRadius;
    }
 
-   public static void setThrowbackTorchRadius(int value) {
-      throwbackTorchRadius = value;
-   }
-
    public static boolean elythiaGrassWindEnabled() {
       return elythiaGrassWindEnabled;
-   }
-
-   public static void setElythiaGrassWindEnabled(boolean value) {
-      elythiaGrassWindEnabled = value;
    }
 
    public static boolean elythiaWindSoundsEnabled() {
       return elythiaWindSoundsEnabled;
    }
 
-   public static void setElythiaWindSoundsEnabled(boolean value) {
-      elythiaWindSoundsEnabled = value;
-   }
-
    public static boolean elythiaWindLinesEnabled() {
       return elythiaWindLinesEnabled;
-   }
-
-   public static void setElythiaWindLinesEnabled(boolean value) {
-      elythiaWindLinesEnabled = value;
    }
 
    public static int primordialGrassDrawDistance() {
       return primordialGrassDrawDistance;
    }
 
-   public static void setPrimordialGrassDrawDistance(int value) {
-      primordialGrassDrawDistance = Math.max(32, Math.min(512, value));
-   }
-
    public static boolean primordialGrassDynamic() {
       return primordialGrassDynamic;
-   }
-
-   public static void setPrimordialGrassDynamic(boolean value) {
-      primordialGrassDynamic = value;
    }
 
    public static int primordialGrassQuality() {
       return primordialGrassQuality;
    }
 
-   public static void setPrimordialGrassQuality(int value) {
-      primordialGrassQuality = Math.max(0, Math.min(2, value));
-   }
-
-   public static void setPrimordialGrassSaver(Runnable saver) {
-      primordialGrassSaver = saver;
-   }
-
-   public static void savePrimordialGrass() {
-      primordialGrassSaver.run();
-   }
-
    public static boolean throwbackNoAttackCooldown() {
       return throwbackNoAttackCooldown;
-   }
-
-   public static void setThrowbackNoAttackCooldown(boolean value) {
-      throwbackNoAttackCooldown = value;
    }
 
    public static boolean throwbackClassicHurtSound() {
       return throwbackClassicHurtSound;
    }
 
-   public static void setThrowbackClassicHurtSound(boolean value) {
-      throwbackClassicHurtSound = value;
-   }
-
    public static boolean throwbackClassicFood() {
       return throwbackClassicFood;
-   }
-
-   public static void setThrowbackClassicFood(boolean value) {
-      throwbackClassicFood = value;
    }
 
    public static boolean throwbackClassicMusic() {
       return throwbackClassicMusic;
    }
 
-   public static void setThrowbackClassicMusic(boolean value) {
-      throwbackClassicMusic = value;
-   }
-
    public static boolean throwbackDenseFog() {
       return throwbackDenseFog;
-   }
-
-   public static void setThrowbackDenseFog(boolean value) {
-      throwbackDenseFog = value;
    }
 
    public static boolean throwbackDreamHaze() {
       return throwbackDreamHaze;
    }
 
-   public static void setThrowbackDreamHaze(boolean value) {
-      throwbackDreamHaze = value;
-   }
-
    public static double throwbackDreamStrength() {
       return throwbackDreamStrength;
-   }
-
-   public static void setThrowbackDreamStrength(double value) {
-      throwbackDreamStrength = value;
    }
 
    public static boolean throwbackAfterimages() {
       return throwbackAfterimages;
    }
 
-   public static void setThrowbackAfterimages(boolean value) {
-      throwbackAfterimages = value;
-   }
-
    public static boolean elythiaEvents() {
       return elythiaEvents;
-   }
-
-   public static void setElythiaEvents(boolean value) {
-      elythiaEvents = value;
    }
 
    public static boolean elythiaRainGrowth() {
       return elythiaRainGrowth;
    }
 
-   public static void setElythiaRainGrowth(boolean value) {
-      elythiaRainGrowth = value;
-   }
-
    public static boolean thoraxisEvents() {
       return thoraxisEvents;
-   }
-
-   public static void setThoraxisEvents(boolean value) {
-      thoraxisEvents = value;
    }
 
    public static boolean elythiaFogEnabled() {
       return elythiaFogEnabled;
    }
 
-   public static void setElythiaFogEnabled(boolean value) {
-      elythiaFogEnabled = value;
-   }
-
    public static boolean elythiaGroundMistEnabled() {
       return elythiaGroundMistEnabled;
-   }
-
-   public static void setElythiaGroundMistEnabled(boolean value) {
-      elythiaGroundMistEnabled = value;
    }
 
    public static boolean elythiaSoftCloudsEnabled() {
       return elythiaSoftCloudsEnabled;
    }
 
-   public static void setElythiaSoftCloudsEnabled(boolean value) {
-      elythiaSoftCloudsEnabled = value;
-   }
-
    public static boolean elythiaEchoes() {
       return elythiaEchoes;
-   }
-
-   public static void setElythiaEchoes(boolean value) {
-      elythiaEchoes = value;
    }
 
    public static boolean elythiaClearWater() {
       return elythiaClearWater;
    }
 
-   public static void setElythiaClearWater(boolean value) {
-      elythiaClearWater = value;
-   }
-
    public static boolean elythiaPurpleRain() {
       return elythiaPurpleRain;
-   }
-
-   public static void setElythiaPurpleRain(boolean value) {
-      elythiaPurpleRain = value;
    }
 
    public static boolean elythiaDreamShadowsEnabled() {
       return elythiaDreamShadowsEnabled;
    }
 
-   public static void setElythiaDreamShadowsEnabled(boolean value) {
-      elythiaDreamShadowsEnabled = value;
-   }
-
    public static double elythiaDreamShadowsStrength() {
       return elythiaDreamShadowsStrength;
-   }
-
-   public static void setElythiaDreamShadowsStrength(double value) {
-      elythiaDreamShadowsStrength = value;
    }
 
    public static boolean elythiaAlreadyDreaming() {
       return elythiaAlreadyDreaming;
    }
 
-   public static void setElythiaAlreadyDreaming(boolean value) {
-      elythiaAlreadyDreaming = value;
-   }
 }

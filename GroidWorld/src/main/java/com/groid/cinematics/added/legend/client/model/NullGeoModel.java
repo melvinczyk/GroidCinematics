@@ -11,7 +11,6 @@ public class NullGeoModel extends GeoModel<NullEntity> {
    private static final ResourceLocation TEXTURE = new ResourceLocation("groidcinematics", "textures/lb/entity/null.png");
    private static final ResourceLocation ANIMATIONS = new ResourceLocation("groidcinematics", "animations/lb/null.animation.json");
    private static final String[] VOID_BONES = new String[]{"halo_gap_2", "halo_gap_7", "halo_orb_0", "halo_orb_1", "halo_orb_2", "halo_orb_3", "halo_orb_4", "halo_orb_5"};
-   private static final String ABSENT_BONE = "halo_slash";
 
    public ResourceLocation getModelResource(NullEntity entity) {
       return MODEL;

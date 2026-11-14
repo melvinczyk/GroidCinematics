@@ -11,13 +11,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public final class RoyalCleaveChainHandler extends PaimonMove {
-   private static final int TELEPORT_TICK = 12;
-   private static final int WINDUP_TICK = 13;
-   private static final int HIT_TICK = 34;
    private static final double RANGE = 6.8D;
    private static final double HALF_ANGLE = Math.toRadians(72.0D);
    private static final float DAMAGE = 12.5F;
-   private static final double KNOCKBACK = 7.35D;
    private static final double LIFT = 0.72D;
    private Vec3 cleaveFacing = new Vec3(0.0D, 0.0D, 1.0D);
 

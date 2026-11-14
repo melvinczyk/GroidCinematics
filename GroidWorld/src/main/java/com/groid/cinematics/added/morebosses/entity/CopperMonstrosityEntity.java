@@ -94,12 +94,6 @@ public class CopperMonstrosityEntity extends Monster implements GeoEntity {
    private int slapEffectTimer = 0;
    private int summonEffectTimer = 0;
    private int wakeUpTimer = 0;
-   private static final int WAKE_UP_DURATION = 40;
-   private static final int STRIKE_COOLDOWN_TIME = 100;
-   private static final int RANGED_COOLDOWN_TIME = 80;
-   private static final int AREA_COOLDOWN_TIME = 140;
-   private static final int SLAP_COOLDOWN_TIME = 60;
-   private static final int SUMMON_COOLDOWN_TIME = 400;
    String prevAnim = "empty";
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

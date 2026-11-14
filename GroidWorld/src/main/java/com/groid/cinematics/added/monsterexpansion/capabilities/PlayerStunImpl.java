@@ -5,8 +5,6 @@ import net.minecraft.nbt.CompoundTag;
 public class PlayerStunImpl implements IPlayerStun {
    private int stunValue;
    private int decayTimer;
-   private static final int MAX_STUN = 100;
-   private static final int DECAY_DELAY = 60;
 
    public PlayerStunImpl() {
    }

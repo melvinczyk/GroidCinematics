@@ -45,38 +45,16 @@ extends Goal {
     private boolean approaching;
     private double approachSeconds;
     private double approachUntil = 2.5;
-    private static final double RUN_SPEED = 0.651;
     private static final double MAX_APPROACH_SECONDS = 4.0;
     private static final double TARGET_WEIGHT = 5.0;
     private static final double FACING_LEAD = 5.0;
-    private static final int RECOVERY_BLEND_TICKS = 0;
-    private static final int RECOVERY_CLIP_TICKS = 20;
-    private static final int RECOVERY_TRANSITION_TICKS = 5;
-    private static final int BACKWARDS_LOOP_TICKS = 36;
-    private static final double BACKWARDS_SPEED = 0.13;
-    private static final int STAGE_NONE = 0;
-    private static final int STAGE_CLIP = 1;
-    private static final int STAGE_TRANSITION = 2;
-    private static final int STAGE_BACKWARDS = 3;
-    private static final int STAGE_PHASE_CHANGE = 4;
-    private static final int STAGE_HOLD = 5;
     private int recoveryHoldTicks;
     @Nullable
     private MelkorAttack recoveryPending;
-    private static final int PHASE_CHANGE_TICKS = 120;
-    private static final int PHASE_CHANGE_PILLAR_TICK = 55;
-    private static final int PHASE_CHANGE_SKIP_TICK = 81;
     private int recoveryStage = 0;
     private int recoveryTicks;
     private int recoveryMeter;
     private float recoveryHealth;
-    private static final double STRAFE_SIDEWAYS = 0.7;
-    private static final double STRAFE_FORWARD = 0.5;
-    private static final double STRAFE_PROBE_HEIGHT = 3.0;
-    private static final float MAX_TURN_PER_TICK = 12.0f;
-    private static final double WHEEL_LEAD = 15.0;
-    private static final float WHEEL_DEGREES_PER_TICK = 2.0f;
-    private static final double PROBE_HEIGHT = 1.0;
 
     public MelkorAttackGoal(MelkorEntity boss) {
         this.boss = boss;

@@ -16,9 +16,7 @@ public class MovementUtil {
    private MovementUtil.Mode mode = MovementUtil.Mode.COMBAT;
    private int approachWantedTicks = 0;
    private int combatWantedTicks = 0;
-   private static final int SWITCH_CONFIRM_TICKS = 8;
    private static final double HYST = 1.5D;
-   private static final int MODE_SWITCH_PAUSE_TICKS = 1;
    private int modeSwitchPauseTicks = 0;
    private MovementUtil.Mode pendingMode = null;
    public boolean movingToLeft;
@@ -29,7 +27,6 @@ public class MovementUtil {
    public int jumpDuration = 0;
    private Vec3 lastPosition;
    private int stuckTicks = 0;
-   private static final int MAX_STUCK_TICKS = 20;
    public int targetSeeingTicker;
 
    public MovementUtil(Mob actor, double strafeDistance) {

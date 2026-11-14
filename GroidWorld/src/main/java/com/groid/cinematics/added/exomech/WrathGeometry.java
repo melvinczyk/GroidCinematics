@@ -6,10 +6,6 @@ package com.groid.cinematics.added.exomech;
 import com.groid.cinematics.added.exomech.WrathAttack;
 
 public final class WrathGeometry {
-    public static final double CYCLONE_RADIUS = 12.0;
-    public static final double CYCLONE_INNER = 2.2;
-    public static final double CYCLONE_EDGE = 0.32;
-    public static final double CYCLONE_HEIGHT = 7.0;
 
     private WrathGeometry() {
     }

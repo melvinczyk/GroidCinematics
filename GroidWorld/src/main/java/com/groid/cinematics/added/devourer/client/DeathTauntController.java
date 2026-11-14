@@ -13,8 +13,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 public final class DeathTauntController {
-    private static final long DELAY_MS = 2500L;
-    private static final long FADE_IN_MS = 650L;
     private static long holdUntil = 0L;
     private static Screen pendingDeathScreen = null;
     private static long deathScreenOpenedAt = 0L;

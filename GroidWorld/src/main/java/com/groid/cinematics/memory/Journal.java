@@ -237,18 +237,6 @@ final class Journal {
         }
     }
 
-    /** The orb is owed again (a memory boss that would not come): rewrites the journal's flag. */
-    static void unsettle(ServerPlayer p) {
-        File f = file(p.server, p.getUUID());
-        try {
-            CompoundTag t = NbtIo.readCompressed(f);
-            t.putBoolean("refund", true);
-            NbtIo.writeCompressed(t, f);
-        } catch (IOException e) {
-            GroidCinematics.LOG.warn("[memory] cannot unsettle {}'s journal", p.getGameProfile().getName(), e);
-        }
-    }
-
     static ResourceKey<Level> dim(CompoundTag t) {
         return ResourceKey.create(Registries.DIMENSION, new ResourceLocation(t.getString("dim")));
     }

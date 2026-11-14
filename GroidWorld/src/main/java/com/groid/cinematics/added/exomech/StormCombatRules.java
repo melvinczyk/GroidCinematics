@@ -5,10 +5,6 @@ package com.groid.cinematics.added.exomech;
 
 public final class StormCombatRules {
     public static final int APOLLO_DASH = 0;
-    public static final int ARTEMIS_THERMAL = 1;
-    public static final int ARES_TERMINATION = 2;
-    public static final int GAUSS_EXPLOSION = 3;
-    public static final int THANATOS_GAMMA = 4;
 
     public static double trackingRadians(double configured) {
         return Math.max(0.003, Math.min(0.14, configured * 4.0));

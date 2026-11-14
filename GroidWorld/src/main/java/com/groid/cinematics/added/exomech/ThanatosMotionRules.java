@@ -12,10 +12,6 @@ import com.groid.cinematics.added.exomech.StormCombatRules;
 import net.minecraft.world.phys.Vec3;
 
 public final class ThanatosMotionRules {
-    public static final int SYNC_TICKS = 2;
-    public static final int PORTAL_SETUP = 16;
-    public static final double ACCELERATION = 0.28;
-    public static final double MAX_CORRECTION_STEP = 4.5;
 
     private ThanatosMotionRules() {
     }

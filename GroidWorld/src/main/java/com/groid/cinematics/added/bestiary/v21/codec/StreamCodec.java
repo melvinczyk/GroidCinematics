@@ -27,10 +27,6 @@ StreamEncoder<B, V> {
         };
     }
 
-    public static <B, V> StreamCodec<B, V> ofMember(StreamMemberEncoder<B, V> enc, StreamDecoder<B, V> dec) {
-        return StreamCodec.of((buf, v) -> enc.encode(v, buf), dec);
-    }
-
     public static <B, V> StreamCodec<B, V> unit(V value) {
         return StreamCodec.of((buf, v) -> {}, buf -> value);
     }

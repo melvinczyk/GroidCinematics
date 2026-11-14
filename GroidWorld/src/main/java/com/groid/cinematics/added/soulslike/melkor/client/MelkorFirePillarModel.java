@@ -9,7 +9,6 @@ public class MelkorFirePillarModel
 extends GeoModel<MelkorFirePillarEntity> {
     private static final ResourceLocation MODEL = MelkorFirePillarModel.path("geo/effect/melkor_fire_pillar.geo.json");
     private static final ResourceLocation ANIMATIONS = MelkorFirePillarModel.path("animations/effect/melkor_fire_pillar.animation.json");
-    private static final int BLANK_FRAME = 1;
 
     private static ResourceLocation path(String p) {
         return com.groid.cinematics.added.soulslike.SoulsLikeBoot.res(p);

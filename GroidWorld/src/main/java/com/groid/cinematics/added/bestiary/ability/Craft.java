@@ -185,26 +185,6 @@ public final class Craft {
         });
     }
 
-    static void furrow(ServerLevel l, Vec3 a, Vec3 dir, double length, double width, double speed, double height) {
-        HashSet done = new HashSet();
-        Vec3 d = dir.multiply(1.0, 0.0, 1.0).normalize();
-        Vec3 side = new Vec3(-d.z, 0.0, d.x);
-        Casts.run(l, t -> {
-            double s0 = (double)(t - 1) * speed;
-            double s1 = Math.min(length, (double)t * speed);
-            for (double s = s0; s < s1; s += 0.5) {
-                for (double w = -width / 2.0; w <= width / 2.0 + 0.001; w += 0.5) {
-                    Vec3 at = a.add(d.scale(s)).add(side.scale(w));
-                    BlockPos q = Craft.surface(l, at);
-                    if (q == null || !done.add(q.asLong())) continue;
-                    double k = 1.0 - Math.abs(w) / Math.max(0.5, width / 2.0 + 0.5);
-                    Craft.heave(l, q, l.getBlockState(q), height * (0.5 + 0.5 * k) * (0.8 + l.random.nextDouble() * 0.4), 12.0f, 2, 5);
-                }
-            }
-            return s1 >= length;
-        });
-    }
-
     static final class Gaze {
         Vec3 pos;
         Vec3 eye;

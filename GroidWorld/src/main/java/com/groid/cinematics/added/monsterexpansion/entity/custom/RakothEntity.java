@@ -138,18 +138,11 @@ public class RakothEntity extends AbstractLargeMonster<RakothEntity.Ability, Rak
    private int lastSlam = -1000;
    private int lastSpin = -1000;
    private int lastHeadSwipe = -1000;
-   private final int SMASH_COOLDOWN = 100;
-   private final int SLIDE_COOLDOWN = 100;
    private final int SLAM_COOLDOWN = 100;
    private final int TAILSWIPE_COOLDOWN = 500;
    private final int TAIL_SLAM_COOLDOWN = 500;
-   private final int TAIL_SWEEP_COOLDOWN = 100;
-   private final int ROLL_COOLDOWN = 1500;
    private final int TURN_COOLDOWN = 100;
    private final int CHARGE_COOLDOWN = 700;
-   private final int TEMPER_COOLDOWN = 700;
-   private final int SPIN_COOLDOWN = 700;
-   private final int HEAD_SWIPE_COOLDOWN = 100;
    private final int ROAR_COOLDOWN = 2000;
    private RakothGroundBehaviorTree groundBehaviorTree;
    private static final EntityDataAccessor<Integer> SLAM_STATE = SynchedEntityData.defineId(RakothEntity.class, EntityDataSerializers.INT);

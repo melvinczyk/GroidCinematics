@@ -11,7 +11,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 
 public final class GoopedMobEffect extends MobEffect {
-   private static final double SLOWDOWN_PER_LEVEL = -0.3D;
    public static final UUID ATTACK_SPEED_MODIFIER_ID = UUID.fromString("6f3a2b9e-7f0d-4f7e-9b7a-3b3e2f6c8a51");
    public static final UUID MOVEMENT_SPEED_MODIFIER_ID = UUID.fromString("5a1d4c8f-9e2b-4d6a-8c7f-2e1b9a4d3f60");
 

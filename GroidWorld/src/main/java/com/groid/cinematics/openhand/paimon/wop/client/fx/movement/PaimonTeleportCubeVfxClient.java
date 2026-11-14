@@ -40,7 +40,6 @@ public final class PaimonTeleportCubeVfxClient {
    private static final float LIFE_TICKS = 16.0F;
    private static final int BLACK = 525834;
    private static final int CRIMSON = 14032693;
-   private static final int RED_HOT = 16730706;
    private static final int GOLD = 16760133;
    private static final int WHITE = 16774100;
    private static final int HOT_GOLD = 16770971;
@@ -100,21 +99,6 @@ public final class PaimonTeleportCubeVfxClient {
          long nowMs = Util.getMillis();
          CASTS.removeIf((cast) -> cast.age(nowMs) > 18.0F);
       }
-   }
-
-   public static boolean shouldHideModel(PaimonEntity boss) {
-      long now = Util.getMillis();
-
-      for(PaimonTeleportCubeVfxClient.Cast cast : CASTS) {
-         if (cast.owner.equals(boss.getUUID())) {
-            float age = cast.age(now);
-            if (age >= 0.2F && age < 8.2F) {
-               return true;
-            }
-         }
-      }
-
-      return false;
    }
 
    private static void renderCasts(RenderLevelStageEvent event, List<PaimonTeleportCubeVfxClient.Cast> casts) {
@@ -388,31 +372,12 @@ public final class PaimonTeleportCubeVfxClient {
       CASTS.clear();
    }
 
-   public static void externalTeleport(UUID owner, Vec3 from, Vec3 to, float width, float height, float yaw) {
-      EXTERNAL.add(new PaimonTeleportCubeVfxClient.Cast(owner, from, to, width, height, yaw, owner.getLeastSignificantBits() ^ Util.getMillis(), Util.getMillis()));
-
-      while(EXTERNAL.size() > 8) {
-         EXTERNAL.remove(0);
-      }
-
-   }
-
-   public static void clearExternal() {
-      EXTERNAL.clear();
-   }
-
    /** GROID: this frame, whether his second shape is near (his blinks are then drawn in gem dust). */
    private static boolean gem;
 
    public static void render(RenderLevelStageEvent event) {
       gem = com.groid.cinematics.openhand.paimon.client.PaimonLook.gemNear();
       renderCasts(event, CASTS);
-   }
-
-   public static void renderExternal(RenderLevelStageEvent event) {
-      gem = com.groid.cinematics.openhand.paimon.client.PaimonLook.gemNear();
-      EXTERNAL.removeIf((cast) -> cast.age(Util.getMillis()) > 18.0F);
-      renderCasts(event, EXTERNAL);
    }
 
    private static record Cast(UUID owner, Vec3 from, Vec3 to, float width, float height, float yaw, long seed, long created) {

@@ -17,13 +17,6 @@ import org.joml.Vector3f;
 
 public class CoralTomb {
     private static final int CHARGE_TICKS = 40;
-    private static final int NOVA_TICKS = 60;
-    private static final int HIT_COOLDOWN_TICKS = 20;
-    private static final int WAVE_COUNT = 16;
-    private static final double WAVE_RANGE = 34.0;
-    private static final double WAVE_SPACING = 1.9;
-    private static final double WAVE_WIDTH = 0.9;
-    private static final float WAVE_DAMAGE = 28.0f;
     private static final DustParticleOptions WARNING_RING = new DustParticleOptions(new Vector3f(1.0f, 0.14f, 0.14f), 1.0f);
     private static final DustParticleOptions CHEST_GLOW = new DustParticleOptions(new Vector3f(0.28f, 0.84f, 1.0f), 1.15f);
 

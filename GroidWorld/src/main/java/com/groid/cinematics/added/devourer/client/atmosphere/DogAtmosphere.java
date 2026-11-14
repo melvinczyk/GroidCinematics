@@ -17,30 +17,12 @@ import net.minecraftforge.fml.common.Mod;
 public final class DogAtmosphere {
     private static final int SCAN_INTERVAL_TICKS = 20;
     private static final double BOSS_RANGE = 256.0;
-    private static final float INTENSITY_STEP = 0.016f;
-    private static final float PALETTE_SLEW = 0.11f;
-    private static final float SWAP_FLASH_DECAY = 0.94f;
     private static final float[] FOG_PASSIVE = new float[]{0.015f, 0.055f, 0.105f};
     private static final float[] FOG_AGGRESSIVE = new float[]{0.095f, 0.012f, 0.075f};
     private static final float[] FOG_LASER = new float[]{0.04f, 0.008f, 0.08f};
     private static final float[] FOG_TRANSITION = new float[]{0.008f, 0.004f, 0.018f};
-    private static final int NEBULA_PASSIVE = 4178687;
-    private static final int NEBULA_AGGRESSIVE = 15876052;
-    private static final int NEBULA_LASER = 8004320;
-    private static final int NEBULA_TRANSITION = 14272767;
-    private static final int NEBULA_ENRAGE_TINT = 0xFF2A2A;
     private static final float[] FOG_ENRAGE_TINT = new float[]{0.11f, 0.008f, 0.02f};
-    private static final float ENRAGE_SHIFT = 0.45f;
-    private static final int NEBULA_P2_TINT = 16725432;
-    private static final float P2_NEBULA_SHIFT = 0.45f;
     private static final float[] FOG_P2_TINT = new float[]{0.102f, 0.02f, 0.071f};
-    private static final float P2_FOG_SHIFT = 0.55f;
-    private static final float P2_FOG_FAR_MULT = 0.85f;
-    private static final float FOG_FAR_PASSIVE = 160.0f;
-    private static final float FOG_FAR_AGGRESSIVE = 135.0f;
-    private static final float FOG_FAR_LASER = 100.0f;
-    private static final float FOG_FAR_TRANSITION = 80.0f;
-    private static final float FOG_FAR_SLEW = 0.04f;
     @Nullable
     private static DevourerHeadEntity boss;
     @Nullable

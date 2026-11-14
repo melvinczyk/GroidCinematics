@@ -48,16 +48,6 @@ public class ISMissileProjectileEntity extends PathfinderMob implements GeoEntit
    public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ISMissileProjectileEntity.class, EntityDataSerializers.BOOLEAN);
    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(ISMissileProjectileEntity.class, EntityDataSerializers.STRING);
    public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ISMissileProjectileEntity.class, EntityDataSerializers.STRING);
-   public static final float MAX_MISSILE_PITCH_DEG = 88.0F;
-   public static final float MAX_MISSILE_ROLL_DEG = 24.0F;
-   private static final float MISSILE_ROLL_TURN_GAIN = 2.2F;
-   private static final float MAX_YAW_STEP_PER_TICK = 32.0F;
-   private static final float MAX_PITCH_STEP_PER_TICK = 28.0F;
-   private static final float YAW_FOLLOW_FACTOR = 0.65F;
-   private static final float PITCH_FOLLOW_FACTOR = 0.65F;
-   private static final float ROLL_ACTIVE_LERP = 0.3F;
-   private static final float ROLL_NEUTRAL_RETURN_LERP = 0.22F;
-   private static final double MIN_SPEED_SQR_FOR_ORIENTATION = 1.0E-4D;
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
    public String animationprocedure = "empty";
    String prevAnim = "empty";

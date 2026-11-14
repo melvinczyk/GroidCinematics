@@ -12,8 +12,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public final class SuspendedFloatWanderGoal extends Goal {
-    private static final int HORIZONTAL_RANGE = 16;
-    private static final int VERTICAL_RANGE = 8;
     private final PathfinderMob mob;
     private final SuspendedFloatWanderGoal.Movement movement;
     private final BooleanSupplier canWander;

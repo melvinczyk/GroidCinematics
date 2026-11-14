@@ -20,11 +20,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class SunkenTitanAttack4 {
-    private static final int RAY_CHARGE_TICKS = 20;
-    private static final int RAY_END_TICKS = 80;
-    private static final double RAY_RANGE = 36.0;
-    private static final double RAY_RADIUS = 1.35;
-    private static final float RAY_DAMAGE = 8.0f;
 
     public static void handle(TideSourcerEntity boss, ServerLevel sl) {
         if (boss.attackVariant == 1) {

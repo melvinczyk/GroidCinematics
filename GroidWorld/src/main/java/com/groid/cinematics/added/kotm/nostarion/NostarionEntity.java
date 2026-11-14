@@ -286,29 +286,6 @@ public class NostarionEntity extends KotmBeast {
         });
     }
 
-    /** The petal drift: a bank of petals 14 wide rolls from it through the target and on for eight seconds; inside it nothing can be seen. */
-    private void petalDrift(LivingEntity t) {
-        fx("petals", position()).send();
-        play("roar", 30);
-        sound(SoundEvents.CHERRY_LEAVES_BREAK, 5F, 0.5F);
-        Vec3 dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize(), side = new Vec3(-dir.z, 0, dir.x);
-        Vec3 from = position().add(dir.scale(4));
-        for (int i = 0; i < 160; i++) {
-            int k = i;
-            after(10 + i, () -> {
-                Vec3 c = from.add(dir.scale(k * 0.3));
-                for (int j = 0; j < 26; j++) {
-                    Vec3 p = c.add(side.scale((random.nextDouble() - 0.5) * 14)).add(dir.scale((random.nextDouble() - 0.5) * 5));
-                    server().sendParticles(ParticleTypes.CHERRY_LEAVES, p.x, KotmFx.groundY(level(), p.x, getY() + 1, p.z) + random.nextDouble() * 7, p.z, 1, 0.2, 0.2, 0.2, 0);
-                }
-                if (k % 5 == 0) for (LivingEntity v : KotmFx.around(level(), this, c, 8)) {
-                    Vec3 rel = v.position().subtract(c);
-                    if (Math.abs(rel.dot(dir)) < 3 && Math.abs(rel.dot(side)) < 7) v.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
-                }
-            });
-        }
-    }
-
     @Override
     public boolean hurt(DamageSource s, float amount) {
         return super.hurt(s, reeling > 0 ? amount * 1.5F : amount);

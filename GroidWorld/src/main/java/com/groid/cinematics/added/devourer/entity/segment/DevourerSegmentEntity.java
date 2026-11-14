@@ -48,12 +48,7 @@ public class DevourerSegmentEntity
 extends LivingEntity
 implements GeoEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache((GeoAnimatable)this);
-    protected static final double CONTACT_KNOCKBACK = 1.2;
-    private static final int HEAD_LOST_GRACE_TICKS = 20;
-    private static final double FOLLOW_LERP_FACTOR = 1.0;
-    private static final float CLIENT_ROTATION_SMOOTHING = 0.5f;
     private static final int CLIENT_LERP_MAX_STEPS = 2;
-    private static final byte EVENT_HURT_FLASH = 60;
     private int hurtFlashTicks;
     private static final EntityDataAccessor<Integer> SEGMENT_INDEX = SynchedEntityData.defineId(DevourerSegmentEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     @Nullable

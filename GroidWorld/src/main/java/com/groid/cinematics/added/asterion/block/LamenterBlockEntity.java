@@ -20,8 +20,6 @@ import net.minecraft.world.phys.Vec3;
 
 public final class LamenterBlockEntity
 extends BlockEntity {
-    public static final int EXTINGUISH_TICKS = 160;
-    public static final int TEAR_REACH = 6;
     private static final double[] TEAR_U = new double[]{0.21875, 0.28125, 0.71875, 0.78125};
     private final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
     private BlockPos wetBrazier;

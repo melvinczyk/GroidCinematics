@@ -29,18 +29,8 @@ import net.minecraftforge.network.NetworkHooks;
 
 public class CosmicWormRitualEntity
 extends Entity {
-    private static final int FLOAT_TICKS = 110;
-    private static final int VANISH_AT = 110;
     private boolean vanished = false;
     private static final int[] STAGE_TICKS = new int[]{140, 160, 200, 260, 300};
-    private static final int RIP_AT = 360;
-    private static final int HOLE_OPEN_TICKS = 30;
-    private static final int HOLE_HOLD_TICKS = 20;
-    private static final int HEAD_SPAWN_AT = 410;
-    private static final double SPAWN_HEIGHT = 90.0;
-    private static final double SPAWN_OFFSET = 40.0;
-    private static final double ITEM_FLOAT_HEIGHT = 4.5;
-    private static final long TIME_SLEW_STEP = 120L;
     private static final EntityDataAccessor<Float> DATA_FLOAT = SynchedEntityData.defineId(CosmicWormRitualEntity.class, (EntityDataSerializer)EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> DATA_STAGE = SynchedEntityData.defineId(CosmicWormRitualEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> DATA_HOLE = SynchedEntityData.defineId(CosmicWormRitualEntity.class, (EntityDataSerializer)EntityDataSerializers.FLOAT);

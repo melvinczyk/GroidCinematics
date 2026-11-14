@@ -60,9 +60,7 @@ extends Entity {
     private static final EntityDataAccessor<Byte> STATE = SynchedEntityData.defineId(LightningSpearEntity.class, (EntityDataSerializer)EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Vector3f> DIR = SynchedEntityData.defineId(LightningSpearEntity.class, (EntityDataSerializer)EntityDataSerializers.VECTOR3);
     public static final byte HOVER = 0;
-    public static final byte PRIME = 1;
     public static final byte FLY = 2;
-    public static final int PRIME_TICKS = 9;
     public static final double RADIUS = 2.8;
     private static final double SPEED = 1.7;
     private LivingEntity owner;

@@ -16,8 +16,4 @@ public class ClientKillTracker {
       killCounts.put(entityTypeId, count);
    }
 
-   public static int getKillCount(EntityType<?> entityType) {
-      ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(entityType);
-      return key == null ? 0 : killCounts.getOrDefault(key, 0);
-   }
 }

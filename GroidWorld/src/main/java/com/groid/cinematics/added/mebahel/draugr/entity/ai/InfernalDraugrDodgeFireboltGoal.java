@@ -14,11 +14,7 @@ import net.minecraft.world.entity.ai.goal.Goal.Flag;
 public class InfernalDraugrDodgeFireboltGoal extends Goal {
    private final InfernalDraugrEntity mob;
    private final ProjectileUtil projectileUtil;
-   private static final int DODGE_TOTAL_TICKS = 45;
    private static final int JUMP_TICK = 10;
-   private static final int FIRE_TICK = 32;
-   private static final double BACKSTEP_POWER = 0.7D;
-   private static final double JUMP_Y = 0.25D;
    private int ticks;
    private boolean jumped;
    private boolean fired;

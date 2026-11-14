@@ -32,8 +32,6 @@ import org.joml.Matrix4f;
 
 public final class DogDeathEffects {
     private static final int DEATH_DURATION = 200;
-    private static final float PUFF_LIFE_TICKS = 16.0f;
-    private static final int MAX_PUFFS = 64;
     private static boolean dying = false;
     private static float deathStart = 0.0f;
     private static final List<Puff> PUFFS = new ArrayList<Puff>();

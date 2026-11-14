@@ -38,16 +38,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public class MelkorFirePillarEntity
 extends Entity
 implements GeoAnimatable {
-    public static final int VARIANT_SMALL = 0;
-    public static final int VARIANT_BIG = 1;
-    public static final int VARIANT_DEATH = 2;
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(MelkorFirePillarEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_AGE = SynchedEntityData.defineId(MelkorFirePillarEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final int[] DAMAGE_FROM = new int[]{18, 32, 32};
     private static final int[] DAMAGE_TO = new int[]{155, 172, 87};
     private static final double[] RADIUS = new double[]{2.0, 5.0, 5.0};
-    private static final double PLAYER_DAMAGE = 8.0;
-    private static final double MOB_DAMAGE = 50.0;
     private final AnimatableInstanceCache animatableCache = GeckoLibUtil.createInstanceCache((GeoAnimatable)this);
     @Nullable
     private UUID ownerId;

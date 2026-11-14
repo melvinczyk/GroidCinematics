@@ -159,7 +159,6 @@ Wounded {
     private UUID focus;
     private int focusUntil;
     private final Map<UUID, Float> threat = new HashMap<UUID, Float>();
-    public static final double MAX_THROW = 0.38;
     protected boolean ledgered;
 
     protected Beast(EntityType<? extends Beast> type, Level level, BossEvent.BossBarColor colour) {

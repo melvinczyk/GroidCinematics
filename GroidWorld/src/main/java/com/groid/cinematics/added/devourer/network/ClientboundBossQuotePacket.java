@@ -11,11 +11,6 @@ import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkEvent;
 
 public final class ClientboundBossQuotePacket {
-    public static final byte MODE_SUMMON = 0;
-    public static final byte MODE_TAUNT = 1;
-    public static final byte MODE_IMPACT_TAUNT = 2;
-    public static final byte MODE_DEATH_TAUNT = 3;
-    public static final byte MODE_TITLE_CARD = 4;
     private final byte mode;
     private final String translationKey;
 

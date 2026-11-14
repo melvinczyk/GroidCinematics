@@ -5,7 +5,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 
 public class DragonBodyControl extends BodyRotationControl {
-    private static final double MOVING_EPSILON_SQ = 1.0E-4D;
     private static final int HISTORY_SIZE = 10;
     private final Mob entity;
     private float targetYawHead;

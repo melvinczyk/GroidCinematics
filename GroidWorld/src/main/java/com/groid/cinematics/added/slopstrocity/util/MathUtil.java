@@ -29,10 +29,6 @@ public final class MathUtil {
         return (Math.atan2(z2 - z1, x2 - x1) * 57.29577951308232 - 90.0) % 360.0;
     }
 
-    public static double getRelativeAngleBetweenBlockPositions(BlockPos posA, BlockPos posB) {
-        return MathUtil.getRelativeAngleBetween(posA.getX(), posA.getZ(), posB.getX(), posB.getZ());
-    }
-
     public static double getRelativeAngleBetweenEntities(Entity first, Entity second) {
         return MathUtil.getRelativeAngleBetween(first.getX(), first.getZ(), second.getX(), second.getZ());
     }
@@ -179,30 +175,6 @@ public final class MathUtil {
     public static boolean isOnCircumference(int x, int z, int radius) {
         double euclideanDist = Math.sqrt(x * x + z * z);
         return Math.abs(euclideanDist - (double)radius) < 0.5;
-    }
-
-    public static float smoothQuad(float tick, float startFadeTick, float fadeDuration, float incrementRate) {
-        float normalizedTick = (tick - startFadeTick) / fadeDuration;
-        float peakValue = 1.0f;
-        float result = Mth.clamp((float)(tick <= startFadeTick ? tick / 100.0f * incrementRate : peakValue * (1.0f - normalizedTick * normalizedTick)), (float)0.0f, (float)peakValue);
-        return result;
-    }
-
-    public static OscillationResult oscillate(OscillationResult result, float startValue, float endValue, float delta) {
-        if (result.increasing) {
-            result.value += delta;
-            if (result.value >= endValue) {
-                result.value = endValue;
-                result.increasing = false;
-            }
-        } else {
-            result.value -= delta;
-            if (result.value <= startValue) {
-                result.value = startValue;
-                result.increasing = true;
-            }
-        }
-        return result;
     }
 
     public static class OscillationResult {

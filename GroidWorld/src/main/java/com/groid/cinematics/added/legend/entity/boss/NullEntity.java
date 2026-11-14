@@ -96,26 +96,11 @@ public class NullEntity extends LegendBoss implements GeoEntity {
    private static final EntityDataAccessor<Integer> DATA_PULSE = SynchedEntityData.defineId(NullEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> DATA_CINEMA = SynchedEntityData.defineId(NullEntity.class, EntityDataSerializers.BOOLEAN);
    private static final ResourceLocation SLAYER_ADVANCEMENT = new ResourceLocation("groidcinematics", "lb_null_slayer");
-   private static final float VOID_HEALTH_FRACTION = 0.66F;
-   private static final float ABSENT_HEALTH_FRACTION = 0.33F;
-   private static final float PROJECTILE_PASS_CHANCE = 0.3F;
-   private static final int HAND_DELETE_TICKS = 50;
-   private static final int HAND_DELETE_TICKS_HEAVY = 80;
-   private static final int HAND_DELETE_COOLDOWN = 400;
-   private static final int ARMOR_DELETE_TICKS = 100;
-   private static final int PALM_ERASE_TICKS = 50;
-   private static final int FORMAT_ERASE_TICKS = 120;
-   private static final int SEGFAULT_INTERVAL = 140;
-   private static final int SIGKILL_FIRE = 24;
-   private static final double SIGKILL_RANGE = 48.0D;
-   private static final int SIGKILL_MAX_TICKS = 1200;
    private static final int FLIGHT_SUSPICION_THRESHOLD = 30;
    private static final int FLIGHT_ABILITY_COOLDOWN = 200;
    private static final int GEAR_ABILITY_COOLDOWN = 220;
    private static final int BOUND_DURATION = 160;
    private static final int TAUNT_LINE_COUNT = 3;
-   private static final int MAX_ERASED_BLOCKS = 1200;
-   private static final int ERASE_FLAGS = 18;
    private static final DustParticleOptions BLACK = new DustParticleOptions(new Vector3f(0.02F, 0.02F, 0.02F), 1.6F);
    private static final DustParticleOptions WHITE = new DustParticleOptions(new Vector3f(1.0F, 1.0F, 1.0F), 1.2F);
    private static final DustParticleOptions WHITE_SMALL = new DustParticleOptions(new Vector3f(1.0F, 1.0F, 1.0F), 0.7F);
@@ -126,9 +111,6 @@ public class NullEntity extends LegendBoss implements GeoEntity {
    private static final RawAnimation HALO_IDLE = RawAnimation.begin().thenLoop("animation.null.halo_idle");
    private static final RawAnimation HALO_FAST = RawAnimation.begin().thenLoop("animation.null.halo_fast");
    private static final RawAnimation GUARD = RawAnimation.begin().thenLoop("animation.null.guard");
-   private static final double HALO_UP = 1.8125D;
-   private static final double HALO_BACK = 0.5D;
-   private static final float HALO_RADIUS = 0.8125F;
    private static final String[] ACTION_ANIMS = new String[]{"palm_right", "palm_left", "double_palm", "swipe", "point", "raise", "clap", "channel", "twitch", "vanish", "appear", "phase", "death", "intro", "halo_cast", "broken", "executed"};
    private static final String[] HELD_ANIMS = new String[]{"raise", "channel", "vanish", "broken", "executed"};
    private final EnumMap<NullEntity.Move, Integer> moveCooldowns = new EnumMap(NullEntity.Move.class);
@@ -136,14 +118,6 @@ public class NullEntity extends LegendBoss implements GeoEntity {
    private NullEntity.Move lastMove;
    private NullEntity.Move chainNext;
    private final CombatFlow flow = new CombatFlow();
-   private static final int RMRF_RISE = 16;
-   private static final int RMRF_WAVES = 3;
-   private static final int RMRF_WAVE_TICKS = 24;
-   private static final int RMRF_WARN = 12;
-   private static final double RMRF_RADIUS = 10.5D;
-   private static final double RMRF_TILE = 2.0D;
-   private static final int RMRF_ENTER = 18;
-   private static final double RMRF_BURST_RADIUS = 6.0D;
    private final LegendExecution execution = new LegendExecution(this, LegendExecution.Tier.NULL);
    private final List<Vec3> rmrfTiles = new ArrayList();
    private int moveTick;
@@ -272,7 +246,6 @@ public class NullEntity extends LegendBoss implements GeoEntity {
    public boolean directorBusy() {
       return this.currentMove != null;
    }
-
 
    public int showcasePhase() {
       return this.getPhase().ordinal();

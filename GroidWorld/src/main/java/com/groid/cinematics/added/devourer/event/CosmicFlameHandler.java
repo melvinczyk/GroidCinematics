@@ -14,8 +14,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 public final class CosmicFlameHandler {
-    private static final float RESISTANCE_STEP = 5.0f;
-    private static final float RESISTANCE_SCALE = 25.0f;
 
     private CosmicFlameHandler() {
     }

@@ -6,7 +6,6 @@ import net.minecraft.util.Mth;
 import org.joml.Vector4f;
 
 public class Trail {
-    private static final int CAPACITY = 2048;
     private final List<TrailPoint> points = new ArrayList();
     private final List<TrailPoint> renderPoints = new ArrayList();
     private float length;

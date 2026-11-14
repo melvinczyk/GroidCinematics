@@ -27,11 +27,7 @@ import org.joml.Vector3f;
 
 public class NightLordPhaseChangeGoal
 extends Goal {
-    private static final double CINEMATIC_TOTAL = 12.65;
     private static final double BLEND = 0.4;
-    private static final double RETREAT_DISTANCE = 15.0;
-    private static final double WALK_STEP = 0.15;
-    private static final double WALK_STANDOFF = 4.0;
     private final NightLordEntity boss;
     private double timer = -0.4;
     private boolean firstCryFired;

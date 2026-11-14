@@ -9,7 +9,6 @@ public class WingedPullAttackGoal extends Goal {
     private static final int IMPACT_TICK = 5;
     private static final int ATTACK_INTERVAL = 16;
     private static final double EXTRA_REACH = 1.75D;
-    private static final double PULL_STRENGTH = 0.85D;
     private final Winged winged;
     private int attackTick = -1;
     private int cooldown;

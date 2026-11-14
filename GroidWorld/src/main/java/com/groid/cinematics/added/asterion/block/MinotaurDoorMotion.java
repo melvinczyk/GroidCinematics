@@ -11,7 +11,6 @@ public final class MinotaurDoorMotion {
     public static final int WIDTH = 7;
     public static final int HEIGHT = 5;
     public static final int OPEN_TICKS = 72;
-    public static final int BREAK_TICK = 112;
     public static final float OPEN_ANGLE = (float)Math.toRadians(100.0);
     public static final float BREAK_ANGLE = (float)Math.toRadians(58.0);
     private static final int[] IMPACTS = new int[]{14, 44, 78};
@@ -61,8 +60,5 @@ public final class MinotaurDoorMotion {
         return MinotaurDoorMotion.toWorld(root, facing, MinotaurDoorMotion.leafPoint(side, angle, 0.3125, 0.125));
     }
 
-    public static Vec3 leafCenter(BlockPos root, Direction facing, int side, float angle) {
-        return MinotaurDoorMotion.toWorld(root, facing, MinotaurDoorMotion.leafPoint(side, angle, 1.75, 2.5));
-    }
 }
 

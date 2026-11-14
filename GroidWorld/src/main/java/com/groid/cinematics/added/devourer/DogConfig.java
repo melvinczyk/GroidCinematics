@@ -32,36 +32,6 @@ public final class DogConfig {
         return (T)((Enum)value.getDefault());
     }
 
-    public static Map<String, Object> dumpCommon() {
-        LinkedHashMap<String, Object> out = new LinkedHashMap<String, Object>();
-        for (Field field : Common.class.getDeclaredFields()) {
-            if (!ForgeConfigSpec.ConfigValue.class.isAssignableFrom(field.getType())) continue;
-            try {
-                ForgeConfigSpec.ConfigValue value = (ForgeConfigSpec.ConfigValue)field.get(COMMON);
-                out.put(String.join((CharSequence)".", value.getPath()), value.get());
-            }
-            catch (ReflectiveOperationException | RuntimeException exception) {
-                // empty catch block
-            }
-        }
-        return out;
-    }
-
-    public static ForgeConfigSpec.ConfigValue<?> commonValue(String path) {
-        for (Field field : Common.class.getDeclaredFields()) {
-            if (!ForgeConfigSpec.ConfigValue.class.isAssignableFrom(field.getType())) continue;
-            try {
-                ForgeConfigSpec.ConfigValue value = (ForgeConfigSpec.ConfigValue)field.get(COMMON);
-                if (!String.join((CharSequence)".", value.getPath()).equals(path)) continue;
-                return value;
-            }
-            catch (ReflectiveOperationException | RuntimeException exception) {
-                // empty catch block
-            }
-        }
-        return null;
-    }
-
     private DogConfig() {
     }
 

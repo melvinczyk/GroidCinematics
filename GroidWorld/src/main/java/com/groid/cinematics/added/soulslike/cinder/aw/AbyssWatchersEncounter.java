@@ -36,7 +36,6 @@ import net.minecraft.world.phys.Vec3;
 
 public final class AbyssWatchersEncounter {
    private static final Map<ServerLevel, List<AbyssWatchersEncounter>> BY_LEVEL = new WeakHashMap();
-   static final double FIGHT_RADIUS = 150.0D;
    private final ServerLevel level;
    private Vec3 anchor;
    int phase;
@@ -82,14 +81,6 @@ public final class AbyssWatchersEncounter {
 
          list.removeIf((ex) -> ex.phase < 1 && ex.live.isEmpty());
       }
-   }
-
-   public static void despawnAllIn(ServerLevel level) {
-      for(AbyssWatchersEncounter e : new ArrayList<AbyssWatchersEncounter>((Collection<AbyssWatchersEncounter>)BY_LEVEL.getOrDefault(level, List.of()))) {
-         e.despawnAll();
-      }
-
-      BY_LEVEL.remove(level);
    }
 
    private AbyssWatchersEncounter(ServerLevel level, Vec3 anchor) {

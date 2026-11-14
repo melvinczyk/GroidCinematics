@@ -26,7 +26,6 @@ import org.joml.Vector3fc;
 public final class RootFx {
     public static final int VINE = 3;
     public static final int COIL = 4;
-    public static final int TUFT = 5;
 
     private RootFx() {
     }

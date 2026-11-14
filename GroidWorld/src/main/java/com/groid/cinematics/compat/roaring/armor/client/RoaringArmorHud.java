@@ -15,15 +15,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 public class RoaringArmorHud {
    public static final ResourceLocation BAR_TEXTURE = new ResourceLocation("groidcinematics", "textures/gui/roaring_knight_bar.png");
    public static final ResourceLocation KAIZO_BAR_TEXTURE = new ResourceLocation("groidcinematics", "textures/gui/kaizo_knight_bar.png");
-   private static final int TEXTURE_WIDTH = 241;
-   private static final int TEXTURE_HEIGHT = 115;
    private static final int BAR_WIDTH = 134;
    private static final int BAR_HEIGHT = 21;
-   private static final int FRAME_U = 53;
-   private static final int FRAME_V = 24;
-   private static final int FILL_U = 53;
-   private static final int FILL_V = 55;
-   private static final int Y_OFFSET_FROM_BOTTOM = 90;
 
    @SubscribeEvent
    public static void onRenderGui(RenderGuiOverlayEvent.Post event) {

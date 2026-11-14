@@ -36,36 +36,10 @@ import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 
 public final class Phase2TransitionEffects {
-    private static final float VORTEX_RADIUS = 30.0f;
-    private static final float VORTEX_GROW_TICKS = 30.0f;
-    private static final float VORTEX_COLLAPSE_TICKS = 10.0f;
-    private static final float VORTEX_SPIN_RAD_PER_TICK = 0.045f;
-    private static final int VORTEX_ARMS = 4;
     private static final int ARM_POINTS = 22;
-    private static final double HIDE_RADIUS = 7.0;
-    private static final int SUCTION_STREAKS = 14;
     private static final float[] CRACK_REACH = new float[]{6.0f, 12.0f, 25.0f};
     private static final int[] CRACK_SEAMS = new int[]{4, 6, 9};
     private static final float[] CRACK_LIFE_TICKS = new float[]{50.0f, 60.0f, 400.0f};
-    private static final float CRACK_SHOCKWAVE_RADIUS = 15.0f;
-    private static final float CRACK_SHOCKWAVE_LIFE = 10.0f;
-    private static final float UNLEASH_RING_RADIUS = 80.0f;
-    private static final float UNLEASH_RING_LIFE = 22.0f;
-    private static final int UNLEASH_STREAKS = 26;
-    private static final float UNLEASH_STREAK_LIFE = 18.0f;
-    private static final float UNLEASH_SHAKE_DEG = 3.2f;
-    private static final int UNLEASH_SHAKE_TICKS = 50;
-    private static final int RIPPLE_WAVES = 3;
-    private static final int RIPPLES_PER_WAVE = 10;
-    private static final float RIPPLE_WAVE_DELAY = 7.0f;
-    private static final float RIPPLE_BASE_DISTANCE = 22.0f;
-    private static final float RIPPLE_WAVE_SPACING = 24.0f;
-    private static final float RIPPLE_LIFE_TICKS = 26.0f;
-    private static final int MAX_MINI_RIFTS = 8;
-    private static final float MINI_RIFT_LIFE_TICKS = 32.0f;
-    private static final float MINI_RIFT_BIG_LIFE_TICKS = 55.0f;
-    private static final float MINI_RIFT_RADIUS = 7.0f;
-    private static final float MINI_RIFT_STAGE_TICKS = 6.0f;
     @Nullable
     private static Vec3 vortexPos = null;
     private static float vortexOpenedAt = 0.0f;
@@ -79,7 +53,6 @@ public final class Phase2TransitionEffects {
     private static final List<MiniRift> MINI_RIFTS = new ArrayList<MiniRift>();
     private static int scanCooldown = 0;
     private static int orphanTicks = 0;
-    private static final int VORTEX_ORPHAN_SCANS = 30;
     private static final int SCAN_INTERVAL_TICKS = 20;
     private static final Vec3[] RIPPLE_PTS = new Vec3[3];
     private static final float[] RIPPLE_W = new float[3];

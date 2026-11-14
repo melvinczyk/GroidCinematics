@@ -50,9 +50,6 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public abstract class AbstractDraconianSwarmEntity extends Monster implements TickingGeoEntity {
-    private static final double VISUAL_PITCH_MIN_SPEED_SQ = 0.0025D;
-    private static final double VISUAL_PITCH_VERTICAL_DEADZONE = 0.015D;
-    private static final float VISUAL_PITCH_LERP = 0.28F;
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
     private final AsyncSwarmFlightController swarmFlightController = new AsyncSwarmFlightController(this);
     private float prevFlightPitchRad;

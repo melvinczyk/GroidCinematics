@@ -357,7 +357,4 @@ public final class Maze {
         return wx >= exitWallX() + 2;
     }
 
-    public static Block lightBlock() {
-        return Blocks.LIGHT;
-    }
 }

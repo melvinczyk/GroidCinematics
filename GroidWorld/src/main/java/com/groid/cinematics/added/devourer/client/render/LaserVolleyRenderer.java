@@ -16,14 +16,6 @@ import org.joml.Matrix4f;
 
 public class LaserVolleyRenderer
 extends EntityRenderer<DogLaserVolleyEntity> {
-    private static final float TELEGRAPH_HALF_WIDTH = 0.06f;
-    private static final float FRINGE_HALF_WIDTH = 1.05f;
-    private static final float GLOW_HALF_WIDTH = 0.85f;
-    private static final float VOID_HALF_WIDTH = 0.38f;
-    private static final float FILAMENT_HALF_WIDTH = 0.1f;
-    private static final float FRINGE_OFFSET = 0.55f;
-    private static final float FRINGE_WOBBLE = 0.18f;
-    private static final float FLASH_BOOST = 1.6f;
 
     public LaserVolleyRenderer(EntityRendererProvider.Context context) {
         super(context);

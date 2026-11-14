@@ -10,11 +10,6 @@ import net.minecraft.world.phys.Vec3;
 
 public class LastOfDeepslateLookControl
 extends LookControl {
-    private static final float MAX_YAW_PER_TICK = 60.0f;
-    private static final float MAX_PITCH_PER_TICK = 40.0f;
-    private static final float YAW_EASING = 0.4f;
-    private static final float PITCH_EASING = 0.25f;
-    private static final float IDLE_RETURN_PER_TICK = 40.0f;
 
     public LastOfDeepslateLookControl(Mob mob) {
         super(mob);

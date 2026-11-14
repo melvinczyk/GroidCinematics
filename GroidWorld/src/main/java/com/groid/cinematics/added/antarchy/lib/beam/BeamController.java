@@ -29,7 +29,6 @@ import net.minecraft.world.phys.HitResult.Type;
 import org.jetbrains.annotations.Nullable;
 
 public final class BeamController {
-   private static final int INITIAL_TRACKING_DELAY_TICKS = 8;
    private final LivingEntity owner;
    private Vec3 serverTarget;
    private Vec3 beamEndPosition;
@@ -38,8 +37,6 @@ public final class BeamController {
    private int trackingDelayTicks;
    private int terrainMutationsThisTick;
    private final Set<Integer> damagedThisTick = new HashSet();
-   private static final int ICE_MUTATIONS_PER_TICK = 3;
-   private static final float ICE_IMPACT_RADIUS = 2.0F;
 
    public BeamController(LivingEntity owner) {
       this.owner = owner;

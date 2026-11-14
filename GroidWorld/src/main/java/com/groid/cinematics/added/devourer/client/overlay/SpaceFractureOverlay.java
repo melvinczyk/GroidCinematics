@@ -10,11 +10,6 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 public final class SpaceFractureOverlay
 implements IGuiOverlay {
     public static final SpaceFractureOverlay INSTANCE = new SpaceFractureOverlay();
-    private static final long FLASH_HOLD_MS = 120L;
-    private static final long FLASH_FADE_MS = 900L;
-    private static final float FLASH_PEAK_ALPHA = 0.92f;
-    private static final float EDGE_PULSE_ALPHA = 0.1f;
-    private static final float EDGE_PULSE_PERIOD_SECONDS = 2.2f;
     private static final float EDGE_FRACTION = 0.12f;
     private static volatile long flashStartMillis = 0L;
 

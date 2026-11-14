@@ -34,9 +34,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public final class EnchantDevourHandler {
     private static final String DEVOURED_TAG = "DogDevoured";
-    private static final float RARITY_STEPS = 3.0f;
     private static final Map<UUID, Long> NEXT_DEVOUR = new HashMap<UUID, Long>();
-    private static final int SWEEP_INTERVAL_TICKS = 40;
 
     private EnchantDevourHandler() {
     }

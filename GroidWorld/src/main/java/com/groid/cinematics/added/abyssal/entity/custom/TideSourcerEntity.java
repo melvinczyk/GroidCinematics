@@ -75,15 +75,6 @@ extends Monster
 implements GeoEntity {
     private static final double BASE_MAX_HEALTH = 1800.0;
     private static final double BASE_ATTACK_DAMAGE = 32.0;
-    private static final int RITUAL_DISENGAGE_HEAL_DELAY = 140;
-    private static final int RITUAL_DROP_CLEAR_INTERVAL = 40;
-    private static final double RITUAL_HARD_ESCAPE_MARGIN = 6.0;
-    private static final double RITUAL_EDGE_RECOVERY_INSET = 8.0;
-    public static final int FOLLOW_UP_NONE = 0;
-    public static final int FOLLOW_UP_CLOSE = 1;
-    public static final int FOLLOW_UP_CHASE = 2;
-    public static final int FOLLOW_UP_RANGED = 3;
-    public static final int FOLLOW_UP_EXECUTE = 4;
     private static final EntityDataAccessor<Integer> DATA_ATTACK_STATE = SynchedEntityData.defineId(TideSourcerEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_ATTACK_TICK = SynchedEntityData.defineId(TideSourcerEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_PHASE_TWO = SynchedEntityData.defineId(TideSourcerEntity.class, (EntityDataSerializer)EntityDataSerializers.BOOLEAN);

@@ -28,9 +28,7 @@ import net.minecraft.world.phys.Vec3;
 public class SpearOfMelkorItem
 extends SwordItem {
     private static final float ATTACK_SPEED = -2.8f;
-    private static final int WAVE_COOLDOWN_TICKS = 60;
     private static final String CHARGES_TAG = "SpearWaveCharges";
-    private static final double PILLAR_SEARCH = 30.0;
     private static final String[] LORE = new String[]{"Melkor was cursed with the ability to open temporary cracks into another dimension, a realm of endless flame and grotesque inhabitants.", "", "During an accident, his mother was drawn through one such portal and vanished.", "", "Knowing that time passes there at a much slower pace, Melkor never ceased his search, believing her still alive somewhere beyond."};
 
     public SpearOfMelkorItem() {

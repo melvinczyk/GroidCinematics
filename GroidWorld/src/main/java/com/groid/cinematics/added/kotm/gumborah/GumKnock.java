@@ -18,10 +18,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 public final class GumKnock {
    public static final String TAG = "GumKnock";
    static final int TOSS = 0;
-   static final int EAGLE = 1;
    static final int FALL = 14;
-   static final int LIE = 40;
-   static final int DIP = 3;
    static final int RISE = 9;
    private static final Map<LivingEntity, GumKnock.K> ACTIVE = new WeakHashMap();
    private static boolean hooked;

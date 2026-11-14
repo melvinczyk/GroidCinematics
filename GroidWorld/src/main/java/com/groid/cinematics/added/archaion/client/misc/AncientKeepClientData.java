@@ -14,7 +14,6 @@ public class AncientKeepClientData {
     @Nullable
     public static AABB ANCIENT_KEEP_BOX;
     private static float ANCIENT_KEEP_FOG_MIX;
-    private static final float ANCIENT_KEEP_FOG_RAMP = 0.05f;
 
     private static void spawnAmbientParticles(Level level, AABB box, Vec3 playerPos, RandomSource random) {
         for (int i = 0; i < 12; ++i) {
@@ -42,10 +41,6 @@ public class AncientKeepClientData {
         if (inside) {
             AncientKeepClientData.spawnAmbientParticles(player.level(), ANCIENT_KEEP_BOX, player.position(), player.getRandom());
         }
-    }
-
-    public static float keepFogFactor() {
-        return (float)Mth.smoothstep((double)ANCIENT_KEEP_FOG_MIX);
     }
 
     static {

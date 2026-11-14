@@ -85,7 +85,6 @@ public class IceColossusRenderer
 extends MobRenderer<IceColossus, BeastModel<IceColossus>> {
     private static final String NAME = "ice_colossus";
     private static final int TAIL = 5;
-    private static final int CRYS = 6;
     private static final String[] LEGS = new String[]{"legHL", "legFL", "legHR", "legFR"};
     private static final float[] PHASE = new float[]{0.0f, 0.25f, 0.5f, 0.75f};
     private static final Map<Integer, float[]> REACH = new HashMap<Integer, float[]>();

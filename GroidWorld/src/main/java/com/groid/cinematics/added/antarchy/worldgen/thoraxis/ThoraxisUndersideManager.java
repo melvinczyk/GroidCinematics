@@ -27,10 +27,6 @@ public final class ThoraxisUndersideManager {
       return false;
    }
 
-   public static boolean isInUnderside(Entity entity) {
-      return false;
-   }
-
    public static boolean shouldInvertInUnderside(Entity entity) {
       return false;
    }

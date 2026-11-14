@@ -97,9 +97,6 @@ public class AncientWraithEntity extends BossEntity {
     public static final EntityDataAccessor<Integer> OFFERED_ITEM = SynchedEntityData.defineId(AncientWraithEntity.class, EntityDataSerializers.INT);
     public int retireTick = 0;
     public boolean updateRetire = false;
-    private static final int OFFER_NONE = 0;
-    private static final int OFFER_DIAMOND = 1;
-    private static final int OFFER_IRON = 2;
     public final VzlingAnimation IDLE = VzlingAnimation.register(this, ResourceLocation.fromNamespaceAndPath("groidcinematics", "ancient_wraith_idle"));
     public final VzlingAnimation HOLD_MACE = VzlingAnimation.register(this, ResourceLocation.fromNamespaceAndPath("groidcinematics", "ancient_wraith_hold_mace"));
     public final VzlingAnimation TAKE = VzlingAnimation.register(this, ResourceLocation.fromNamespaceAndPath("groidcinematics", "ancient_wraith_take"));
@@ -124,7 +121,6 @@ public class AncientWraithEntity extends BossEntity {
     private final ServerBossEvent bossEvent;
     private boolean lockActive;
     private float lockYaw;
-    private static final double SUMMON_LIMIT_RADIUS = 12.0D;
     private final SkillManager<AncientWraithEntity> skillManager = new SkillManager(this, List.of(new SmashSkill(), new DoubleAttackSkill(), new SwingSkill(), new SummonSkill(), new SpinSkill(), new RoarSkill(), new GroundShakeSkill(), new JumpGroundShakeSkill(), new JumpSmashSkill()));
 
     public AncientWraithEntity(EntityType<AncientWraithEntity> type, Level world) {

@@ -11,7 +11,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
 public final class DraconianSwarmCoordinator {
-    private static final int ATTACK_RESERVATION_TICKS = 80;
     private static final Map<UUID, DraconianSwarmCoordinator.AttackReservation> ATTACK_RESERVATIONS = new HashMap();
     private static final double MATH_TAU = (Math.PI * 2D);
 

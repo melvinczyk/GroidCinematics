@@ -27,10 +27,7 @@ import net.minecraft.world.phys.HitResult.Type;
 import org.joml.Vector3f;
 
 public final class ThrownScythe {
-   private static final int MAX_AGE = 120;
    private static final double HIT_RADIUS = 1.5D;
-   private static final int PATCH_LIFE = 60;
-   private static final int PATCH_EVERY = 3;
    private final ServerLevel level;
    private final LivingEntity owner;
    private final DisplayFx fx;

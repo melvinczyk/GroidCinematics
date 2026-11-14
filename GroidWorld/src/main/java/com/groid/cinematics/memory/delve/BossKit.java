@@ -673,8 +673,4 @@ final class BossKit {
         if (val != 0) in.addPermanentModifier(new AttributeModifier(id, "delve variant", val, op));
     }
 
-    /** Unused-block guard for {@link Blocks}: keeps the import honest when a set names no wardstone. */
-    static BlockState defaultWard() {
-        return Blocks.CRYING_OBSIDIAN.defaultBlockState();
-    }
 }

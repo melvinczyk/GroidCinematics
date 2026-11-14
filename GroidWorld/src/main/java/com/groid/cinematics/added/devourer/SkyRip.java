@@ -4,7 +4,6 @@ import net.minecraft.world.phys.Vec3;
 
 public final class SkyRip {
     public static final float YAW = 1.9f;
-    public static final float ELEVATION = 0.72f;
 
     private SkyRip() {
     }

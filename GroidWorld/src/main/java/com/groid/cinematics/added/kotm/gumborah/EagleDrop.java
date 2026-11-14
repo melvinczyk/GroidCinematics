@@ -24,9 +24,6 @@ import org.joml.Vector3f;
    bus = Bus.FORGE
 )
 public final class EagleDrop {
-   public static final int A_REACH = 100;
-   public static final int A_HOLD = 101;
-   public static final int A_RELEASE = 102;
    public static final String TAG = "GumEagleDrop";
    static final int TAKEOFF = 0;
    static final int APPROACH = 1;

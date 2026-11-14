@@ -55,7 +55,6 @@ import javax.annotation.Nullable;
 public final class GreekBrazierBlock
 extends Block
 implements SimpleWaterloggedBlock {
-    private static final int RELIGHT_DELAY = 600;
     private static final Map<ServerLevel, Map<Long, Long>> RELIGHT_AT = Collections.synchronizedMap(new WeakHashMap());
     public static final IntegerProperty COLUMN = IntegerProperty.create((String)"column", (int)0, (int)2);
     public static final IntegerProperty ROW = IntegerProperty.create((String)"row", (int)0, (int)2);

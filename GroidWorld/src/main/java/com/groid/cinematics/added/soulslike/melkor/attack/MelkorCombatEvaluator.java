@@ -15,16 +15,12 @@ import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
 public final class MelkorCombatEvaluator {
-    private static final double COMBO_BREAK_CHANCE = 0.33;
     private final MelkorEntity boss;
     private int comboMeter;
     @Nullable
     private String previousAttackId;
     private final Map<String, Integer> cooldowns = new HashMap<String, Integer>();
-    private static final int SKIP_TIMER_AT_FIGHT_START = 460;
     private int timeSkipTimer = 460;
-    private static final int SKIP_COOLDOWN_MIN = 300;
-    private static final int SKIP_COOLDOWN_MAX = 400;
     private boolean forcedJumpSkip;
 
     public MelkorCombatEvaluator(MelkorEntity boss) {

@@ -20,9 +20,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public final class GumCrush {
    public static final int ACTION = 20;
-   static final int ROAR_END = 22;
-   static final int CLIMB_END = 42;
-   static final int DIVE_START = 46;
    static final int IMPACT = 54;
    static final int END = 80;
    private static final Map<KingGumborahEntity, GumCrush.St> STATES = new WeakHashMap();

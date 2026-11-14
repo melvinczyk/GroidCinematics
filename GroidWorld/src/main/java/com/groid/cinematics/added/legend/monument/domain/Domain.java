@@ -19,7 +19,6 @@ import net.minecraft.world.phys.Vec3;
 
 public abstract class Domain {
    protected static final int LIFETIME = 36000;
-   private static final int WAVE_TICKS = 50;
    protected final MonumentTrial trial;
    protected final ServerLevel level;
    protected final BlockPos center;

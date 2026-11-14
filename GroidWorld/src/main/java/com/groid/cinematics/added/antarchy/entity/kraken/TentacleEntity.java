@@ -34,7 +34,6 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class TentacleEntity extends Mob implements GeoEntity {
    private static final RawAnimation GRASP_ANIM = RawAnimation.begin().thenLoop("animation");
-   private static final float SPAWN_SOUND_VOLUME = 0.35F;
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
    private int lifetimeTicks;
    private UUID ownerId;

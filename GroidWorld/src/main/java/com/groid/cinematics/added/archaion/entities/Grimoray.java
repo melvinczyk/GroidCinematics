@@ -41,8 +41,6 @@ public class Grimoray
 extends Monster
 implements ACEntity<Grimoray> {
     public static final EntityDataAccessor<GrimorayType> GRIMORAY_TYPE = SynchedEntityData.defineId(Grimoray.class, (EntityDataSerializer)((EntityDataSerializer)ACEntityDataSerializers.GRIMORAY_TYPE.get()));
-    public static final float SHOOT_RANGE = 16.0f;
-    public static final float MIN_SHOOT_RANGE = 3.0f;
     public final EntityAnimationManager animationManager = new EntityAnimationManager((Entity)this);
     public final ActionManager<Grimoray> attackManager = new ActionManager<Grimoray>(this);
     public final ACAnimation shootAnim = new ACAnimation((Entity)this);

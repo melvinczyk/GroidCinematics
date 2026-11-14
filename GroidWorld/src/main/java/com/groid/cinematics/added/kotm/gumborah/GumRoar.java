@@ -3,8 +3,6 @@ package com.groid.cinematics.added.kotm.gumborah;
 import net.minecraft.world.entity.LivingEntity;
 
 public final class GumRoar {
-   static final double FIGHT_RANGE = 48.0D;
-   static final double BITE_RANGE = 14.0D;
 
    private GumRoar() {
    }

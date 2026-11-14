@@ -27,12 +27,6 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
    modid = "groidcinematics"
 )
 public final class FlightLockHandler {
-   private static final int LOCK_LINGER_TICKS = 100;
-   private static final int CLIENT_LOCK_TICKS = 40;
-   private static final int RESYNC_INTERVAL = 10;
-   private static final int DISPLACED_GRACE_TICKS = 20;
-   private static final double PULL_PER_TICK = 0.6D;
-   private static final double TERMINAL_PULL = -2.0D;
    private static final Map<ServerPlayer, FlightLockHandler.ServerLock> SERVER_LOCKS = new WeakHashMap();
    private static final Map<LivingEntity, FlightLockHandler.Hover> SERVER_HOVER = new WeakHashMap();
    private static final Map<LivingEntity, FlightLockHandler.Hover> CLIENT_HOVER = new WeakHashMap();

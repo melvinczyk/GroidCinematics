@@ -8,15 +8,7 @@ import net.minecraft.world.phys.Vec3;
 
 public final class MonumentLayout {
    public static final int ARENA_RADIUS = 20;
-   public static final int WALL_INNER = 21;
-   public static final int WALL_OUTER = 23;
-   public static final int PEDESTAL_DISTANCE = 25;
-   public static final int ALCOVE_BACK = 28;
-   public static final int ALCOVE_HALF_WIDTH = 3;
-   public static final int HALF_SIZE = 31;
    public static final int HEIGHT = 16;
-   public static final float ENTRANCE_ANGLE = 90.0F;
-   public static final int PIT_DEPTH = 3;
 
    public static int pedestalHeight(Legend legend) {
       return legend == Legend.NOTCH ? 2 : 1;

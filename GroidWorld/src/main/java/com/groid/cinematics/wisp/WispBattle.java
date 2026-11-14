@@ -37,10 +37,6 @@ final class WispBattle {
     private static final float ELITE_HP = 80;
     /** Hostiles this many blocks off, and not after them, are no longer the fight. */
     private static final double HUNT_RANGE = 28;
-    /** The least gap between two calls (so a flickering threat is not a stutter), and how often it repeats itself when nothing has changed (ticks). */
-    private static final int CALL_MIN = 20, CALL_REMIND = 20 * 20;
-    /** How often, mid-fight, it says something that is not a threat call (ticks). */
-    private static final int BANTER_EVERY = 20 * 24;
     /** Told to stand down: how long before it may take the initiative again. */
     private static final long STAND_DOWN = 20L * 60 * 5;
     /** A swarm: this many hostiles inside a 10x10 footprint (and a little above and below) around them. */

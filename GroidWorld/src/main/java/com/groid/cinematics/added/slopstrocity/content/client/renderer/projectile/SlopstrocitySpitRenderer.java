@@ -17,7 +17,6 @@ import org.joml.Vector3fc;
 public class SlopstrocitySpitRenderer
 extends AnimatedProjectileRenderer<SlopstrocitySpit, SlopstrocitySpitModel> {
     private static final ResourceLocation TEXTURE_LOCATION = SlopstrocityMod.prefix("textures/slopstrocity/entity/projectile/slopstrocity_spit/slopstrocity_spit.png");
-    private static final float ROLL_DEGREES_PER_BLOCK = 20.0f;
     private static final Vector3f LOCAL_FORWARD = new Vector3f(0.0f, 1.0f, 0.0f);
 
     public SlopstrocitySpitRenderer(EntityRendererProvider.Context pContext) {

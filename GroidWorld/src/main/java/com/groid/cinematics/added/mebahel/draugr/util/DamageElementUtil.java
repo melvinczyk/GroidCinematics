@@ -15,8 +15,6 @@ import org.jetbrains.annotations.Nullable;
 
 public final class DamageElementUtil {
    private static final Logger LOGGER = LogManager.getLogger("mebahelcreaturesdraugr/DamageElementUtil");
-   private static final int MAX_SIGNATURE_CHARS = 512;
-   private static final boolean DEBUG_LOG = false;
 
    private DamageElementUtil() {
    }

@@ -39,10 +39,6 @@ public final class ByteBufCodecs {
         return b instanceof FriendlyByteBuf ? (f = (FriendlyByteBuf)b) : new FriendlyByteBuf(b);
     }
 
-    public static StreamCodec<ByteBuf, String> stringUtf8(int max) {
-        return StreamCodec.of((b, v) -> ByteBufCodecs.f(b).writeUtf(v, max), b -> ByteBufCodecs.f(b).readUtf(max));
-    }
-
     public static <B extends ByteBuf, V> StreamCodec.CodecOperation<B, V, List<V>> list() {
         return c -> ByteBufCodecs.collection(ArrayList::new, c);
     }

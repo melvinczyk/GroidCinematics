@@ -35,7 +35,6 @@ import org.slf4j.Logger;
 public class NightLordAttackGoal
 extends Goal {
     private static final Logger LOG = LogUtils.getLogger();
-    private static final double RECOVERY_LENGTH = 1.0;
     private static final Map<String, String> RECOVERY_MAP = Map.ofEntries(Map.entry("soc_light", "light_recovery"), Map.entry("aw_light", "aw_light_recovery"), Map.entry("soc_heavy", "heavy_recovery"), Map.entry("soc_heavy_teleport_in", "heavy_recovery"), Map.entry("aw_heavy", "aw_heavy_recovery"), Map.entry("aw_heavy_teleport_in", "aw_heavy_recovery"), Map.entry("soc_abyss", "abyss_recovery"), Map.entry("soc_abyss_teleport_in", "abyss_recovery"), Map.entry("aw_abyss", "aw_abyss_recovery"), Map.entry("aw_abyss_teleport_in", "aw_abyss_recovery"), Map.entry("aw_abyss_combo", "lightning_jump_recovery"), Map.entry("soc_gael", "gael_recovery"), Map.entry("soc_gael_teleport_in", "gael_recovery"), Map.entry("aw_gael", "aw_lightning_jump_recovery"), Map.entry("aw_gael_teleport_in", "aw_lightning_jump_recovery"), Map.entry("soc_nameless", "nameless_recovery"), Map.entry("soc_nameless_teleport_in", "nameless_recovery"), Map.entry("soc_thrust", "nameless_recovery"), Map.entry("soc_jump_back_kamehameha", "kamehameha_recovery"), Map.entry("soc_kamehameha", "kamehameha_recovery"), Map.entry("soc_lightning_jump", "lightning_jump_recovery"), Map.entry("soc_special_attack", "lightning_jump_recovery"), Map.entry("soc_lightning_smash", "lightning_smash_recovery"), Map.entry("soc_lightning_catch", "gael_recovery"), Map.entry("aw_gael2", "aw_gael_recovery"), Map.entry("aw_gael4", "aw_lightning_jump_recovery"));
     private final NightLordEntity boss;
     private Attack currentAttack;
@@ -50,14 +49,8 @@ extends Goal {
     private double approachTimeSeconds;
     private int pathRecalculateCooldown;
     private double lastPathTargetX = Double.MAX_VALUE;
-    private double lastPathTargetY;
-    private double lastPathTargetZ;
-    private static final double APPROACH_UNTIL_CLOSE = 4.0;
-    private static final double APPROACH_UNTIL_MID = 8.5;
-    private static final float STOP_AT_MID_CHANCE = 0.45f;
     private double approachUntil = 4.0;
     private static final double MAX_APPROACH_SECONDS = 4.0;
-    private static final float APPROACH_CHANCE = 0.6f;
     private LivingEntity heldTarget;
     private boolean teleportingOut;
     private boolean justJumpedBack;
@@ -65,15 +58,10 @@ extends Goal {
     private boolean retreatingBreather;
     private double breatherTimeSeconds;
     private int breatherCooldownTicks;
-    private static final double BREATHER_SECONDS = 3.0;
-    private static final int BREATHER_COOLDOWN_TICKS = 300;
     private static final double FACING_LEAD = 5.0;
     private static final double TARGET_WEIGHT = 5.0;
-    private static final double RUN_SPEED_PHASE_1 = 0.15;
-    private static final double RUN_SPEED_PHASE_2 = 0.651;
     private int idleTicks;
     private boolean teleportVisualDone;
-    private static final double DAMAGE_WINDOW_HEIGHT = 1.0;
 
     public NightLordAttackGoal(NightLordEntity boss) {
         this.boss = boss;

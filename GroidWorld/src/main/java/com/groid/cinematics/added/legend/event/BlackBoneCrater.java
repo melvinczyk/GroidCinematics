@@ -51,25 +51,7 @@ import org.jetbrains.annotations.Nullable;
    modid = "groidcinematics"
 )
 public final class BlackBoneCrater extends SavedData {
-   public static final int FLOOR_RADIUS = 48;
-   private static final int RIM_RADIUS = 80;
-   private static final int CREST_RADIUS = 72;
-   private static final int CREST_HEIGHT = 22;
-   private static final int CLEAR_HEIGHT = 30;
-   private static final int FILL_DEPTH = 16;
-   private static final int SETTLE_RADIUS = 12;
-   private static final int SETTLE_SPAN = 8;
-   private static final double RINGS_PER_TICK = 1.5D;
-   private static final long BUDGET_NANOS = 12000000L;
    private static final int RETRY_TICKS = 100;
-   private static final int LIFT_INTERVAL = 4;
-   private static final int SEAMS = 44;
-   private static final int SPIRES = 16;
-   private static final int FIRE_CHANCE = 160;
-   private static final int RIDGE_GRACE = 30;
-   private static final int RIDGE_PULSE = 20;
-   private static final int RIDGE_TICKS = 40;
-   private static final int RIDGE_LEVEL = 4;
    private static final String NAME = "legendarybosses_blackbone_crater";
    private static final int FLAGS = 18;
    private static final Block[] GROUND = new Block[]{Blocks.BLACKSTONE, Blocks.BLACKSTONE, Blocks.BLACKSTONE, Blocks.POLISHED_BLACKSTONE, Blocks.BASALT, Blocks.COBBLED_DEEPSLATE, Blocks.DEEPSLATE};

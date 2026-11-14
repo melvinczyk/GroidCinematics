@@ -8,8 +8,6 @@ import net.minecraft.world.entity.ai.control.BodyRotationControl;
 public class BandaidBodyRotationControl
 extends BodyRotationControl {
     protected final Mob owner;
-    protected static final int ROT_TICK_THRESHOLD = 7;
-    protected static final int ROT_THRESHOLD = 75;
     protected int curRotTime;
     protected float targetHeadRot;
     protected double[] xRotHist = new double[7];
@@ -63,10 +61,6 @@ extends BodyRotationControl {
             d = 2.500000277905201E-7;
         }
         return dxSqr + dzSqr > d;
-    }
-
-    private double meanDelta(double[] rotHist) {
-        return this.mean(rotHist, 0) - this.mean(rotHist, 3);
     }
 
     private double mean(double[] rotHist, int startingIndex) {

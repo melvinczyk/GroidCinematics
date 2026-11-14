@@ -197,7 +197,6 @@ implements IEntityAdditionalSpawnData {
     private boolean aimingArms;
     private final WrathCombat wrath = new WrathCombat(this);
     private final ServerBossEvent bossBar = new ServerBossEvent((Component)Component.translatable((String)"boss.starmech.phase", (Object[])new Object[]{1}), BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.PROGRESS);
-    public static final int BODY_PART = 101;
     private final MechPart[] parts = new MechPart[102];
     private static final TicketType<UUID> BATTLE_TICKET = TicketType.create("starmech_battle", Comparator.<UUID>naturalOrder(), 80);
     private final Set<ChunkPos> heldChunks = new HashSet<ChunkPos>();

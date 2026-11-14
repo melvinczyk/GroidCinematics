@@ -15,11 +15,4 @@ public final class FinishRenderBuffers {
       return (BufferBuilder)((Map)BUFFERS.get()).computeIfAbsent(owner, (ignored) -> new BufferBuilder(2048));
    }
 
-   public static void discardEmptyOrUnused(BufferBuilder builder) {
-      BufferBuilder.RenderedBuffer batch = builder.endOrDiscardIfEmpty();
-      if (batch != null) {
-         batch.release();
-      }
-
-   }
 }

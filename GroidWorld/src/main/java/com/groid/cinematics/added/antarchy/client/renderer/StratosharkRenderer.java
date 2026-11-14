@@ -15,7 +15,6 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 public class StratosharkRenderer extends GeoEntityRenderer<StratosharkEntity> {
-   private static final float SHADOW_RADIUS = 0.6F;
 
    public StratosharkRenderer(EntityRendererProvider.Context context) {
       super(context, new StratosharkModel());

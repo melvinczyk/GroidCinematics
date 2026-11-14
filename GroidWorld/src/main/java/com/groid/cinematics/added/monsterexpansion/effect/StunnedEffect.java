@@ -15,7 +15,6 @@ import com.groid.cinematics.added.monsterexpansion.network.StunFlagPacket;
 import com.groid.cinematics.added.monsterexpansion.particles.ModParticles;
 
 public class StunnedEffect extends MobEffect {
-   private static final String SPEED_MODIFIER_UUID = "7107DE5E-7CE8-4030-940E-514C1F160890";
 
    public StunnedEffect(MobEffectCategory category, int color) {
       super(category, color);

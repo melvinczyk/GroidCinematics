@@ -29,10 +29,8 @@ import net.minecraft.world.level.Level;
 
 public class DarkMoonGreatswordItem
 extends SwordItem {
-    private static final int LANES = 5;
     private static final double REACH = 40.0;
     private static final String CHARGES_USED_TAG = "DarkMoonCharges";
-    private static final int BETWEEN_CHARGES_TICKS = 10;
     private static final float ATTACK_SPEED = -2.8f;
     private static final String[] LORE = new String[]{"The country lay in ruin. The man who once was knight had challenged the hero, but he too was no match.", "He fell, just another body in a great pile. But eventually he awoke, crawling out from underneath the others.", "Though he had failed to protect anything or anyone, he yet lived. And so he cursed the world.", "It was the dead of night, and from the sky poured down a great rain."};
 

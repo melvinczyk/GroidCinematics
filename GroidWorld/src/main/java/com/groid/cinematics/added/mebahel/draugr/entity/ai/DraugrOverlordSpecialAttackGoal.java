@@ -23,7 +23,6 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.util.RandomSource;
 
 public class DraugrOverlordSpecialAttackGoal extends Goal {
-   private static final float GROUND_STRIKE_DAMAGE_MULTIPLIER = 0.85F;
    private final DraugrOverlordEntity overlord;
 
    public DraugrOverlordSpecialAttackGoal(DraugrOverlordEntity overlord) {

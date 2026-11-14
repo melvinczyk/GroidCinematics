@@ -30,11 +30,7 @@ public final class AnimSet {
     public static final int DIST = 1;
     public static final int SPEED = 2;
     public static final int HEAD_YAW = 3;
-    public static final int HEAD_PITCH = 4;
-    public static final int TROTTING = 5;
-    public static final int GALLOPING = 6;
     public static final int TURN = 7;
-    public static final int TURN_DIST = 8;
     private static final String[] BASE_INPUTS = new String[]{"t", "dist", "speed", "head_yaw", "head_pitch", "trotting", "galloping", "turn", "turn_dist"};
     public static final String[] CLIP_FIELDS = new String[]{"_t", "_len", "_w", "_seed", "_p"};
     private static final String[] INPUTS;

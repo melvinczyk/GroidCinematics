@@ -24,8 +24,6 @@ public class DwarvenCenturionMeleeAttackGoal extends Goal {
    private static final double ORIGINAL_SPEED = 0.3D;
    private static final double ATTACK_RANGE = 4.0D;
    private static final double ATTACK_RANGE_SQ = 16.0D;
-   private static final double STOP_MOVING_RANGE = 3.0D;
-   private static final double STOP_MOVING_RANGE_SQ = 9.0D;
    private final double hitRangeSq;
    private static final int RECOVERY_TICKS = 8;
    private static final float TURN_SPEED = 14.0F;
@@ -40,15 +38,11 @@ public class DwarvenCenturionMeleeAttackGoal extends Goal {
    private static final int ATTACK1_DURATION = 40;
    private static final int ATTACK2_DURATION = 40;
    private static final int ATTACK_DOUBLE_DURATION = 45;
-   private static final int ATTACK_DUAL_DURATION = 40;
    private static final int ATTACK1_HIT = 15;
    private static final int ATTACK2_HIT = 18;
    private static final int DOUBLE_HIT_1 = 15;
    private static final int DOUBLE_HIT_2 = 30;
-   private static final int DUAL_HIT = 16;
-   private static final int DASH_BEFORE_HIT_TICKS = 4;
    private static final int SOUND_BEFORE_HIT_TICKS = 4;
-   private static final double BASE_DASH_POWER = 0.75D;
 
    public DwarvenCenturionMeleeAttackGoal(DwemerCenturionEntity mob, double speed, int attackDistance) {
       this.mob = mob;

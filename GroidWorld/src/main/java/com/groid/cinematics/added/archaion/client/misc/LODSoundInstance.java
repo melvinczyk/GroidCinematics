@@ -11,7 +11,6 @@ import org.jetbrains.annotations.Nullable;
 
 public class LODSoundInstance
 extends AbstractTickableSoundInstance {
-    private static final float FADE_STEP = 0.025f;
     @Nullable
     private static LODSoundInstance current;
     @Nullable

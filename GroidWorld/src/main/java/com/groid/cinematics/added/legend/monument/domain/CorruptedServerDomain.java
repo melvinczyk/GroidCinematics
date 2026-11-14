@@ -22,10 +22,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 public class CorruptedServerDomain extends Domain {
-   private static final double NODE_RADIUS = 16.0D;
    private static final int[] NODE_ANGLES = new int[]{18, 162, 234, 306};
-   private static final int GLITCH_WARNING = 24;
-   private static final int GLITCH_OPEN = 80;
    private static final DustParticleOptions RED = new DustParticleOptions(new Vector3f(1.0F, 0.1F, 0.1F), 1.2F);
    private final List<CorruptedServerDomain.Node> nodes = new ArrayList();
    private final List<CorruptedServerDomain.Glitch> glitches = new ArrayList();

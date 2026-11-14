@@ -25,13 +25,8 @@ public class DwarvenSpiderMeleeAttackGoal extends Goal {
    private DwarvenSpiderMeleeAttackGoal.AttackVariant currentAttack = DwarvenSpiderMeleeAttackGoal.AttackVariant.NONE;
    private static final int ATTACK1_DURATION = 30;
    private static final int ATTACK2_DURATION = 40;
-   private static final int ATTACK3_DURATION = 30;
    private static final int ATTACK1_HIT = 16;
    private static final int ATTACK2_HIT = 21;
-   private static final int ATTACK3_HIT = 19;
-   private static final int ATTACK1_SOUND_TICK = 3;
-   private static final int ATTACK2_SOUND_TICK = 8;
-   private static final int ATTACK3_SOUND_TICK = 8;
 
    public DwarvenSpiderMeleeAttackGoal(DwemerSpiderEntity mob, double speed, int attackDistance) {
       this.mob = mob;

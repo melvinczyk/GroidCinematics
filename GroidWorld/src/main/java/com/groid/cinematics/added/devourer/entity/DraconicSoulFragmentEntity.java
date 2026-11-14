@@ -26,12 +26,6 @@ import net.minecraftforge.network.NetworkHooks;
 
 public class DraconicSoulFragmentEntity
 extends Entity {
-    public static final double SPAWN_ABOVE = 14.0;
-    public static final double HOVER_ABOVE = 2.0;
-    private static final double DESCEND_SPEED = 0.1;
-    private static final double ARRIVE_EPS = 0.05;
-    private static final double PICKUP_RADIUS = 1.6;
-    private static final int PICKUP_DELAY = 15;
     private static final EntityDataAccessor<ItemStack> DATA_REWARD = SynchedEntityData.defineId(DraconicSoulFragmentEntity.class, (EntityDataSerializer)EntityDataSerializers.ITEM_STACK);
     private double hoverY;
     private boolean descending = true;

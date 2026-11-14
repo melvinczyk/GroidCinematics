@@ -80,96 +80,15 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
    // GROID: the overhaul (docs/ANTARCHY_OVERHAUL.md): her own mind and moves
    final QueenBrain brain = new QueenBrain(this);
    private static final EntityDataAccessor<Boolean> QUEEN_MUSIC_ACTIVE = SynchedEntityData.defineId(QueenEntity.class, EntityDataSerializers.BOOLEAN);
-   static final double TIME_FIELD_RADIUS_SCALE = 3.0D;
-   private static final String SUMMON_COOLDOWN_KEY = "ManticoreSummonCooldownTicks";
-   private static final int FAILED_SUMMON_RETRY_TICKS = 20;
-   private static final int POSITION_ATTEMPTS_PER_MANTICORE = 8;
    private static final ResourceLocation ACCEL_SPEED_ID = AntarchyPort.id("queen_royal_acceleration_speed");
    private static final ResourceLocation ACCEL_FLY_ID = AntarchyPort.id("queen_royal_acceleration_fly");
    private static final DustParticleOptions ACCEL_DUST = new DustParticleOptions(new Vector3f(1.0F, 0.15F, 0.15F), 2.0F);
-   private static final int GRAVITY_STOMP_COOLDOWN = 180;
-   private static final int MOMENTUM_LOCK_COOLDOWN = 420;
-   private static final int MOMENTUM_LOCK_DURATION = 90;
-   private static final double MOMENTUM_LOCK_RADIUS = 40.0D;
-   private static final int CRUSHING_GRAVITY_COOLDOWN = 360;
-   private static final int CRUSHING_GRAVITY_DURATION = 120;
-   private static final double CRUSHING_GRAVITY_RADIUS = 36.0D;
-   private static final double CRUSHING_GRAVITY_STRENGTH = 0.12D;
-   private static final int ACCELERATION_COOLDOWN = 500;
-   private static final int QUEEN_CHRONOSPHERE_COOLDOWN = 500;
-   private static final int QUEEN_CHRONOSPHERE_DURATION = 200;
-   private static final double QUEEN_CHRONOSPHERE_RADIUS = 40.0D;
-   private static final double QUEEN_CHRONOSPHERE_RATE = 0.14D;
-   private static final int ACCELERATION_DURATION = 360;
-   private static final int BLACK_HOLE_COOLDOWN = 340;
-   private static final double QUEEN_BITE_COOLDOWN_MULTIPLIER = 1.5D;
-   private static final int GRAVITY_STOMP_TELEGRAPH_TICKS = 22;
-   private static final int BLACK_HOLE_TELEGRAPH_TICKS = 24;
-   private static final int MOMENTUM_LOCK_TELEGRAPH_TICKS = 40;
-   private static final int CRUSHING_GRAVITY_TELEGRAPH_TICKS = 28;
-   private static final int ACCELERATION_TELEGRAPH_TICKS = 32;
-   private static final int DEBRIS_CYCLONE_COOLDOWN = 260;
-   private static final int DEBRIS_CYCLONE_TELEGRAPH_TICKS = 45;
-   private static final double DEBRIS_CYCLONE_GATHER_RADIUS = 13.0D;
-   private static final double DEBRIS_CYCLONE_ORBIT_RADIUS = 6.0D;
-   private static final int DEBRIS_CYCLONE_BLOCK_COUNT = 12;
-   private static final int GLIMMER_DEBRIS_CYCLONE_BLOCK_COUNT = 8;
-   private static final double DEBRIS_CYCLONE_LAUNCH_SPEED = 1.35D;
-   private static final int GRAVITIC_UPHEAVAL_COOLDOWN = 420;
-   private static final int GRAVITIC_UPHEAVAL_TELEGRAPH_TICKS = 50;
-   private static final double GRAVITIC_UPHEAVAL_RADIUS = 26.0D;
-   private static final int GRAVITIC_UPHEAVAL_BLOCK_COUNT = 80;
-   private static final int GLIMMER_GRAVITIC_UPHEAVAL_BLOCK_COUNT = 40;
-   private static final int GRAVITIC_UPHEAVAL_RISE_TICKS = 35;
-   private static final int GRAVITIC_UPHEAVAL_HANG_TICKS = 15;
-   private static final int GRAVITIC_UPHEAVAL_DURATION = 50;
-   private static final double GRAVITIC_UPHEAVAL_RISE_SPEED = 0.55D;
    private static final int LANDING_TELEGRAPH_TICKS = 30;
    private static final int LANDING_DESCENT_TIMEOUT_TICKS = 120;
    private static final int LANDING_IMPACT_TICKS = 18;
-   private static final int GROUND_COMBAT_TICKS = 240;
-   private static final int GROUND_CHARGE_WINDUP_TICKS = 28;
-   private static final int GROUND_CHARGE_AIM_LOCK_TICKS = 18;
-   private static final double GROUND_CHARGE_LANE_HALF_WIDTH = 5.5D;
-   private static final double GROUND_CHARGE_LANE_LENGTH = 24.0D;
-   private static final int GROUND_CHARGE_DURATION_TICKS = 14;
-   private static final int GROUND_CHARGE_COOLDOWN_MIN = 80;
-   private static final int GROUND_CHARGE_COOLDOWN_VARIANCE = 40;
-   private static final double GROUND_CHARGE_SPEED = 1.45D;
    private static final int TAKEOFF_TICKS = 30;
-   private static final int LANDING_COOLDOWN_MIN = 220;
-   private static final int LANDING_COOLDOWN_VARIANCE = 80;
-   private static final int BLACK_HOLE_FOLLOW_UP_DELAY = 22;
-   private static final int CRUSHING_LANDING_DELAY = 40;
-   private static final int ACCELERATION_VOLLEY_DELAY = 18;
-   private static final int ACCELERATION_LANDING_DELAY = 55;
-   private static final int DIRECTED_LANDING_RETRY_TICKS = 60;
-   private static final int LANDING_TIMEOUT_COOLDOWN_TICKS = 160;
-   private static final double GROUND_CHARGE_MIN_DISTANCE = 22.0D;
-   private static final double GROUND_CHARGE_HIT_INFLATE = 1.5D;
-   private static final double GROUND_CHARGE_DAMAGE_SCALE = 1.1D;
-   private static final double GROUND_CHARGE_KNOCKBACK = 2.2D;
    private static final int ELEVATED_TARGET_TAKEOFF_TICKS = 40;
-   private static final int GLIMMER_MANTICORE_SUMMON_BONUS = 1;
-   private static final int GLIMMER_MANTICORE_CAP_BONUS = 2;
-   private static final double QUEEN_BITE_SCALE = 1.33D;
-   private static final double GRAVITY_STOMP_DAMAGE = 48.0D;
-   private static final double GRAVITY_STOMP_RADIUS = 24.0D;
-   private static final int STOMP_CLIP_LEAD_TICKS = 6;
-   private static final int SHOOT_CLIP_LEAD_TICKS = 10;
-   private static final int LANDING_STOMP_IMPACT_DELAY_TICKS = 6;
-   private static final int ACCELERATION_MAJOR_BLOCK_TICKS = 100;
-   private static final double CRUSHING_PLAYER_MAX_SPEED = 2.0D;
    private static final int[] FROZEN_VOLLEY_FIRE_TICKS = new int[]{15, 35, 55};
-   private static final int FROZEN_VOLLEY_RELEASE_DELAY_TICKS = 10;
-   private static final float DEBRIS_CYCLONE_HIT_DAMAGE = 40.0F;
-   private static final float GRAVITIC_UPHEAVAL_HIT_DAMAGE = 48.0F;
-   private static final float GRAVITY_SLAM_HIT_DAMAGE = 70.0F;
-   private static final double DEBRIS_HIT_INFLATE = 0.6D;
-   private static final double DEBRIS_HIT_SCAN_RANGE = 96.0D;
-   private static final double INVERTED_DEBRIS_ACCELERATION = 0.04D;
-   private static final double GRAVITY_SLAM_SPEED = 1.3D;
-   private static final double GRAVITY_SLAM_SHOCK_DAMAGE = 60.0D;
    private int manticoreSummonCooldownTicks;
    private int gravityStompCooldownTicks;
    private int momentumLockCooldownTicks;
@@ -2508,38 +2427,6 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
       removeAccelModifier(this.getAttribute(Attributes.MOVEMENT_SPEED), ACCEL_SPEED_ID);
       removeAccelModifier(this.getAttribute(Attributes.FLYING_SPEED), ACCEL_FLY_ID);
       super.die(damageSource);
-   }
-
-   private boolean spawnManticore(ServerLevel serverLevel, LivingEntity target) {
-      double minimumDistance = Math.max(4.0D, (double)this.getBbWidth() * 0.55D);
-      double maximumDistance = Math.max(minimumDistance + 1.0D, AntarchySettings.queenManticoreSummonRange());
-
-      for(int attempt = 0; attempt < 8; ++attempt) {
-         double angle = this.random.nextDouble() * (double)((float)Math.PI * 2F);
-         double distance = Mth.lerp(this.random.nextDouble(), minimumDistance, maximumDistance);
-         double x = this.getX() + Math.cos(angle) * distance;
-         double y = this.getY() + (this.random.nextDouble() - 0.5D) * 2.0D;
-         double z = this.getZ() + Math.sin(angle) * distance;
-         ManticoreEntity manticore = (ManticoreEntity)((EntityType)AntarchyObjects.MANTICORE.get()).create(serverLevel);
-         if (manticore == null) {
-            return false;
-         }
-
-         manticore.moveTo(x, y, z, this.random.nextFloat() * 360.0F, 0.0F);
-         BlockPos spawnPos = manticore.blockPosition();
-         if (serverLevel.noCollision(manticore) && serverLevel.isEmptyBlock(spawnPos) && ManticoreEntity.canSpawn((EntityType)AntarchyObjects.MANTICORE.get(), serverLevel, MobSpawnType.MOB_SUMMONED, spawnPos, this.random)) {
-            manticore.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(spawnPos), MobSpawnType.MOB_SUMMONED, (SpawnGroupData)null, (CompoundTag)null);
-            manticore.markQueenSummoned(this.getUUID());
-            GlimmerEchoes.markSummon(this, manticore);
-            manticore.setTarget(target);
-            serverLevel.addFreshEntity(manticore);
-            return true;
-         }
-
-         manticore.discard();
-      }
-
-      return false;
    }
 
    public void addAdditionalSaveData(CompoundTag tag) {

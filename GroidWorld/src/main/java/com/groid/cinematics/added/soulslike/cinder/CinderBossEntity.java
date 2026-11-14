@@ -72,9 +72,6 @@ public abstract class CinderBossEntity extends Monster implements GeoEntity, Fig
    private boolean initialized;
    protected Vec3 jumpMarker;
    private int battleKind;
-   private static final int BATTLE_UNDECIDED = 0;
-   private static final int BATTLE_PLAYERS = 1;
-   private static final int BATTLE_MOB = 2;
    private final AnimatableInstanceCache animatableCache = GeckoLibUtil.createInstanceCache(this);
    private int lastSeenAnimationGen = -1;
    private static final double SNAP_DISTANCE_SQR = 64.0D;
@@ -92,8 +89,6 @@ public abstract class CinderBossEntity extends Monster implements GeoEntity, Fig
    protected boolean retreating;
    private int retreatTicks;
    private int retreatBackTicks;
-   private static final int RETREAT_BACKWARDS = 100;
-   private static final int RETREAT_GIVE_UP = 600;
    private int snapUntilTick = -1;
    private int snappedAtTick = -1;
 

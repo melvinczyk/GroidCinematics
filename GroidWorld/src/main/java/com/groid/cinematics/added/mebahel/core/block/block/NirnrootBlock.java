@@ -46,8 +46,4 @@ public class NirnrootBlock extends BushBlock {
       clientSoundStarter.accept(pos.immutable());
    }
 
-   public static void setClientSoundCallbacks(Consumer<BlockPos> starter, Consumer<BlockPos> stopper) {
-      clientSoundStarter = starter;
-      clientSoundStopper = stopper;
-   }
 }

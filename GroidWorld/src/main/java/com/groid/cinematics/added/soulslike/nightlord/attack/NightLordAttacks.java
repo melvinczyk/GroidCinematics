@@ -15,8 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 
 public final class NightLordAttacks {
-    private static final String TELEPORT_IN_SOUND = "slb.lothran.teleport.in";
-    public static final String TELEPORT_OUT_SOUND = "slb.lothran.teleport.out";
     public static final List<Attack> ALL = List.of(Attack.builder("soc_light").animation("light", 0.75).movesets(Moveset.SOC).phases(1, 2).ranges(AttackRange.CLOSE).weight(3.0).damageWindow(0.38, 0.42, 6.0, 3.0).triggerSound("slb.soc.light.1").soundCues(new SoundCue(0.0, "slb.soc.light.2")).tail(-0.3).teleportOut("light_teleport_out", 0.75, 0.1).build(), Attack.builder("soc_heavy").animation("heavy", 1.5).movesets(Moveset.SOC).phases(1, 2).ranges(AttackRange.CLOSE).weight(3.0).damageWindow(0.88, 0.92, 10.0, 3.0).triggerSound("slb.soc.heavy.1").soundCues(new SoundCue(0.65, "slb.soc.heavy.2")).tail(0.45).teleportOut("heavy_teleport_out", 1.5, 0.5).build(), Attack.builder("soc_jump_back").animation("jump_back", 0.6).lockFacing().movesets(Moveset.SOC).phases(1, 2).ranges(AttackRange.CLOSE).weight(3.0).triggerSound("slb.soc.jump_back").keepFullLength().cooldown(2.0).build(), Attack.builder("soc_thrust").animation("thrust", 0.65).rotationUntil(0.1).movesets(Moveset.SOC).phases(1, 2).ranges(AttackRange.MID).weight(0.0).damageWindow(0.1, 0.3, 7.0, 4.0).soundCues(new SoundCue(0.0, "slb.soc.thrust.2")).timedActions(new TimedAction(0.3, (boss, t) -> {
         if (boss.getPhase() == 2) {
             AttackEffects.spawnLightningRain(boss, 1, 6.0, 8.0);

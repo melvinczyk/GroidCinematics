@@ -12,8 +12,6 @@ import net.minecraft.world.phys.Vec3;
 
 public class WingedDiveBombGoal extends Goal {
     private static final double MAX_DISTANCE_SQ = 256.0D;
-    private static final int TRACK_TICKS = 8;
-    private static final int DIVE_CURVE_TICKS = 21;
     private final Winged winged;
     private Vec3 horizontalDirection = Vec3.ZERO;
     private Vec3 attackDirection = Vec3.ZERO;

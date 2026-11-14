@@ -27,9 +27,6 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 public final class EqualityHandler {
    public static final Item[] KIT_ARMOR = new Item[]{Items.NETHERITE_BOOTS, Items.NETHERITE_LEGGINGS, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_HELMET};
    public static final Item KIT_SWORD = Items.NETHERITE_SWORD;
-   private static final float KIT_ARMOR_VALUE = 20.0F;
-   private static final float KIT_TOUGHNESS = 12.0F;
-   private static final float MAX_RESISTANCE_REDUCTION = 0.8F;
    private static final Map<Player, EqualityHandler.Swing> SWINGS = new WeakHashMap();
    private static final Map<LivingEntity, Float> INCOMING = new WeakHashMap();
    private static final Map<LivingEntity, Float> FINAL = new WeakHashMap();

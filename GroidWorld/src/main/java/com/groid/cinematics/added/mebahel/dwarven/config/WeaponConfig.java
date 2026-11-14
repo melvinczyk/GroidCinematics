@@ -65,20 +65,6 @@ public final class WeaponConfig {
       return value;
    }
 
-   public static void loadAll(File root) {
-      File directory = new File(root, "weapon");
-      if (directory.exists() || directory.mkdirs()) {
-         ALL.forEach((name, target) -> load(directory, name, target));
-      }
-   }
-
-   public static void saveAll(File root) {
-      File directory = new File(root, "weapon");
-      if (directory.exists() || directory.mkdirs()) {
-         ALL.forEach((name, value) -> save(directory, name, value));
-      }
-   }
-
    private static void load(File directory, String name, WeaponConfig target) {
       File file = new File(directory, name);
       if (!file.exists()) {

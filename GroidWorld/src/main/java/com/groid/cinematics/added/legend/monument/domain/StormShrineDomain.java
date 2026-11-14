@@ -24,12 +24,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 public class StormShrineDomain extends Domain {
-   private static final double PILLAR_RADIUS = 13.0D;
    private static final int[] PILLAR_ANGLES = new int[]{45, 135, 225, 315};
    private static final Direction[] SIDES = new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
    private static final int STRIKE_WARNING = 30;
    private static final double STRIKE_RADIUS = 2.2D;
-   private static final float STRIKE_DAMAGE = 7.0F;
    private final List<StormShrineDomain.Pillar> pillars = new ArrayList();
    private final List<StormShrineDomain.Strike> strikes = new ArrayList();
    private int strikeCooldown = 100;

@@ -109,13 +109,6 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    private static final int ANIM_CRY = 3;
    private static final int ANIM_ATTACK = 4;
    private static final int ANIM_FLY_ATTACK = 5;
-   private static final int ANIM_CHARGE_START = 6;
-   private static final int ANIM_CHARGE = 7;
-   private static final int ANIM_KNOCKED_DOWN = 8;
-   private static final int ANIM_KNOCKED_DOWN_IDLE = 9;
-   private static final int ANIM_GET_UP = 10;
-   private static final int ANIM_OPEN_WINGS = 11;
-   private static final int ANIM_CLOSE_WINGS = 12;
    private static final int ANIM_DEATH = 13;
    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
    // GROID: the brain's clips (HerculesBeetleBrain, docs/ANTARCHY_OVERHAUL.md), on their own controller
@@ -136,49 +129,15 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    private static final RawAnimation OPEN_WINGS_ANIM = RawAnimation.begin().thenPlay("open_wings");
    private static final RawAnimation CLOSE_WINGS_ANIM = RawAnimation.begin().thenPlay("close_wings");
    private static final RawAnimation DEATH_ANIM = RawAnimation.begin().thenPlayAndHold("death");
-   private static final int CRY_TICKS = 30;
-   private static final int ATTACK_TICKS = 10;
    private static final int ATTACK_HIT_TICK = 5;
-   private static final int FLY_ATTACK_TICKS = 10;
-   private static final int FLY_ATTACK_HIT_TICK = 5;
-   private static final int OPEN_WINGS_TICKS = 10;
-   private static final int CLOSE_WINGS_TICKS = 5;
-   private static final int CHARGE_START_TICKS = 15;
-   private static final int KNOCKED_DOWN_TICKS = 16;
-   private static final int GET_UP_TICKS = 20;
-   private static final int MAX_PLAYER_CHARGE_TICKS = 40;
-   private static final int MIN_MOUNTED_CHARGE_TICKS = 40;
    private static final int MAX_CHARGE_TICKS = 200;
-   private static final int CHARGE_COOLDOWN_TICKS = 200;
-   private static final int REGULAR_ATTACK_COOLDOWN_TICKS = 18;
-   private static final int CRY_COOLDOWN_TICKS = 120;
-   private static final int COMBAT_RESET_TICKS = 60;
-   private static final int IMPACT_SHAKE_TICKS = 25;
-   private static final int AIRBORNE_ANIMATION_HYSTERESIS_TICKS = 4;
-   private static final double FLIGHT_SPEED = 1.38D;
-   private static final double GROUND_SPEED = 0.34D;
    private static final double CHARGE_SPEED = 1.5D;
-   private static final double CHARGE_DISTANCE = 10.0D;
    private static final double ATTACK_RANGE = 4.5D;
-   private static final double FLY_ATTACK_RANGE = 5.5D;
-   private static final double CHARGE_TRIGGER_RANGE = 12.0D;
-   private static final int MAX_BROKEN_BLOCKS = 32;
-   private static final int MAX_SUFFOCATION_BLOCKS = 12;
    private static final EntityDimensions DEFAULT_DIMENSIONS = EntityDimensions.scalable(3.0F, 4.0F);
-   private static final double MOUNTED_FLYING_SPEED_MULTIPLIER = 0.052D;
-   private static final double MOUNTED_GROUND_BRAKE = 0.6D;
-   private static final double MOUNTED_FLIGHT_LIFT = 0.36D;
    private static final int BASE_XP_REWARD = 50;
    private static final int GLIMMER_XP_REWARD = 250;
    private static final double GLIMMER_ABANDON_RANGE = 48.0D;
    private static final int GLIMMER_ABANDON_TICKS = 600;
-   private static final int GLIMMER_TRAIL_RECORD_INTERVAL = 2;
-   private static final int GLIMMER_TRAIL_LINGER_TICKS = 40;
-   private static final int GLIMMER_TRAIL_MAX_POINTS = 32;
-   private static final double GLIMMER_TRAIL_RADIUS = 1.5D;
-   private static final float GLIMMER_TRAIL_DAMAGE = 2.0F;
-   private static final int GLIMMER_TRAIL_HIT_INTERVAL = 10;
-   private static final double GLIMMER_FOLLOW_UP_RANGE = 36.0D;
    private static final ResourceLocation GLIMMER_LOOT_TABLE = AntarchyPort.id("entities/hercules_beetle_glimmer");
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
    private final ServerBossEvent bossEvent = new EntityLinkedServerBossEvent(this, Component.translatable("entity.antarchy.hercules_beetle"), BossBarColor.RED, BossBarOverlay.PROGRESS);
@@ -798,15 +757,6 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
       return this.isEmpoweredGlimmer() ? GLIMMER_LOOT_TABLE : super.getDefaultLootTable();
    }
 
-   private float chargeRollChance() {
-      if (!this.isEmpoweredGlimmer()) {
-         return 0.015F;
-      } else {
-         double multiplier = Math.max(0.1D, AntarchySettings.glimmerHerculesBeetleCooldownMultiplier());
-         return (float)(0.015D / multiplier);
-      }
-   }
-
    private int scaledCooldown(int ticks) {
       return !this.isEmpoweredGlimmer() ? ticks : Math.max(10, (int)Math.round((double)ticks * AntarchySettings.glimmerHerculesBeetleCooldownMultiplier()));
    }
@@ -996,7 +946,6 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
       // GROID: the original was tamed by feeding it while knocked down, then saddled and ridden; taming and riding are not ported (a Beast stays hostile)
       return InteractionResult.PASS;
    }
-
 
    public boolean isFood(ItemStack stack) {
       return stack.is(AntarchyTags.Items.HERCULES_BEETLE_FOOD);
@@ -1303,30 +1252,6 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
 
             for(BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(pathBox.minX, pathBox.minY, pathBox.minZ), BlockPos.containing(pathBox.maxX, pathBox.maxY, pathBox.maxZ))) {
                if (broken >= 32) {
-                  break;
-               }
-
-               BlockState state = serverLevel.getBlockState(pos);
-               if (!state.isAir() && !state.is(AntarchyTags.Blocks.HERCULES_BEETLE_CHARGE_IMMUNE_BLOCKS) && serverLevel.getBlockEntity(pos) == null && !(state.getDestroySpeed(serverLevel, pos) < 0.0F) && serverLevel.destroyBlock(pos, true, this)) {
-                  ++broken;
-               }
-            }
-
-            return;
-         }
-      }
-
-   }
-
-   private void breakBlocksForSuffocation() {
-      Level box$t = this.level();
-      if (box$t instanceof ServerLevel serverLevel) {
-         if (this.isHerculesBeetleGriefingEnabled(serverLevel)) {
-            AABB box = this.getBoundingBox().inflate(0.15D, 0.15D, 0.15D);
-            int broken = 0;
-
-            for(BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ))) {
-               if (broken >= 12) {
                   break;
                }
 

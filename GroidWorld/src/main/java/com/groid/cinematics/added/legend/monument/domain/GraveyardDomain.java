@@ -21,9 +21,6 @@ import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraft.world.phys.Vec3;
 
 public class GraveyardDomain extends Domain {
-   private static final double GRAVE_RADIUS = 12.0D;
-   private static final int GRAVES = 6;
-   private static final int RAISE_INTERVAL = 110;
    private static final double DRINK_RANGE = 6.0D;
    private static final float DRINK_SHARE = 0.004F;
    private final List<GraveyardDomain.Grave> graves = new ArrayList();

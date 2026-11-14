@@ -5,7 +5,6 @@ import java.util.WeakHashMap;
 import net.minecraft.world.entity.LivingEntity;
 
 public final class GumKick {
-   static final float LAUGH_CHANCE = 0.3F;
    static final Map<KingGumborahEntity, Integer> FORCE = new WeakHashMap();
 
    private GumKick() {

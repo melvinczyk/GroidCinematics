@@ -48,9 +48,6 @@ import net.minecraft.world.phys.Vec3;
 
 public class AbyssalSummoningAltarBlockEntity
 extends BlockEntity {
-    private static final double BOSS_CHECK_RADIUS = 96.0;
-    private static final int RITUAL_CLEAR_HEIGHT = 30;
-    private static final int RITUAL_COLUMNS_PER_TICK = 64;
     private int summoningTicks;
     private int cooldownTicks;
     private int ritualTotalTicks;

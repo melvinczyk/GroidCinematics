@@ -71,15 +71,7 @@ import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.BrainBoss {
-   private static final String SUMMONER_KEY = "QueenSummoner";
-   private static final String PLAYER_SUMMONER_KEY = "PlayerSummoner";
-   private static final int LOST_SUMMONER_GRACE_TICKS = 200;
-   private static final int TAKEOFF_COOLDOWN_TICKS = 40;
-   private static final int STING_COOLDOWN_TICKS = 60;
-   private static final int GLIMMER_MIN_STING_COOLDOWN_TICKS = 10;
    private static final UUID GLIMMER_DAMAGE_ID = UUID.fromString("6f1d2c3a-8b4e-4d7f-9a21-5c3e7b9d0f42");
-   private static final float STING_CHANCE = 0.35F;
-   private static final int SWARM_RETARGET_INTERVAL = 40;
    private static final int BASE_XP_REWARD = 12;
    private static final String GLIMMER_ECHO_OWNER_KEY = "GlimmerEchoOwner";
    private static final EntityDataAccessor<Boolean> GLIMMER_ECHO = SynchedEntityData.defineId(ManticoreEntity.class, EntityDataSerializers.BOOLEAN);
@@ -99,8 +91,6 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho, 
    private int stingCooldown;
    private boolean wasFlyingLastTick;
    private @Nullable UUID glimmerEchoOwner;
-   private static final int QUEEN_SUMMON_PEEL_TICKS = 100;
-   private static final String SUMMONER_POS_KEY = "QueenSummonerPos";
    private @Nullable BlockPos lastSummonerPos;
 
    // GROID: its mind (ManticoreBrain, docs/ANTARCHY_OVERHAUL.md) and its clips, on their own controller

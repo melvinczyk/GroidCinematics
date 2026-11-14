@@ -21,23 +21,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public final class BlazingEdictHandler extends PaimonMove {
-   private static final int FORM_START = 5;
-   private static final int SLAM_START = 27;
    private static final int IMPACT_TICK = 49;
-   private static final int WALL_GROW_TICKS = 12;
-   private static final int MOVE_DURATION = 100;
-   private static final int WALL_POST_MOVE_TICKS = 100;
-   private static final int WALL_LIFE = 151;
-   private static final double WALL_HALF_LENGTH_PHASE_ONE = 12.5D;
-   private static final double WALL_HALF_LENGTH_PHASE_TWO = 15.5D;
-   private static final double WALL_WIDTH_PHASE_ONE = 1.35D;
-   private static final double WALL_WIDTH_PHASE_TWO = 1.65D;
-   private static final double WALL_HEIGHT_PHASE_ONE = 5.8D;
-   private static final double WALL_HEIGHT_PHASE_TWO = 7.2D;
-   private static final float IMPACT_DAMAGE_PHASE_ONE = 13.0F;
-   private static final float IMPACT_DAMAGE_PHASE_TWO = 16.5F;
-   private static final float WALL_DAMAGE_PHASE_ONE = 5.2F;
-   private static final float WALL_DAMAGE_PHASE_TWO = 6.7F;
    private static final Map<UUID, List<BlazingEdictHandler.Wall>> ACTIVE_WALLS = new ConcurrentHashMap();
    private Vec3 impact = Vec3.ZERO;
    private Vec3 facing = new Vec3(0.0D, 0.0D, 1.0D);

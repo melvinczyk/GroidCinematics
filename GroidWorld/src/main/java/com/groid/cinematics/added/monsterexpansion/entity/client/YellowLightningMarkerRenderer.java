@@ -19,24 +19,6 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 public class YellowLightningMarkerRenderer extends EntityRenderer<YellowLightningMarkerEntity> {
-   private static final float BOLT_HEIGHT = 60.0F;
-   private static final int BRANCH_COUNT = 4;
-   private static final int BRANCH_SEGMENTS = 5;
-   private static final float BRANCH_WIDTH_SCALE = 0.55F;
-   private static final float WIDTH_START = 0.8F;
-   private static final float WIDTH_END = 0.0F;
-   private static final float BOLT_R = 1.0F;
-   private static final float BOLT_G = 1.0F;
-   private static final float BOLT_B = 0.7F;
-   private static final int MAX_CHARGE_ARCS = 2;
-   private static final float CHARGE_WIDTH_MAX = 0.022F;
-   private static final int CHARGE_FLICKER_TICKS = 4;
-   private static final int FLASH_SEGMENTS = 48;
-   private static final float ROUGHNESS_START = 0.58F;
-   private static final int COARSE_DEPTH = 4;
-   private static final int FINE_DEPTH = 2;
-   private static final float FINE_ROUGHNESS_MIN = 0.04F;
-   private static final float FINE_ROUGHNESS_MAX = 0.55F;
 
    public YellowLightningMarkerRenderer(EntityRendererProvider.Context ctx) {
       super(ctx);

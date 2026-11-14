@@ -14,8 +14,6 @@ import java.util.Objects;
 import java.util.Set;
 
 public final class RenderGraph {
-   public static final String SCENE = "cosmicentropy:scene";
-   public static final String OUTPUT = "cosmicentropy:output";
    public final Map<String, RenderGraph.Resource> resources;
    public final Map<String, RenderGraph.Program> programs;
    public final Map<String, RenderGraph.Material> materials;

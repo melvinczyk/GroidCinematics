@@ -19,24 +19,6 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 @OnlyIn(Dist.CLIENT)
 public class InfernalDraugrFlameParticleLayer extends GeoRenderLayer<InfernalDraugrEntity> {
-   private static final String BONE_RIGHT_HAND = "right_hand";
-   private static final String BONE_SUMMON_HAND = "right_hand_summoning";
-   private static final float NORMAL_SPAWN_CHANCE_PER_TICK = 0.12F;
-   private static final double NORMAL_OFFSET_RADIUS_XZ = 0.1D;
-   private static final double NORMAL_OFFSET_RADIUS_Y = 0.03D;
-   private static final int NORMAL_PARTICLE_COUNT_MIN = 1;
-   private static final int NORMAL_PARTICLE_COUNT_MAX = 2;
-   private static final float SUMMON_SPAWN_CHANCE_PER_TICK = 0.75F;
-   private static final double SUMMON_OFFSET_RADIUS_XZ = 0.35D;
-   private static final double SUMMON_OFFSET_RADIUS_Y = 0.35D;
-   private static final int SUMMON_PARTICLE_COUNT_MIN = 1;
-   private static final int SUMMON_PARTICLE_COUNT_MAX = 2;
-   private static final double NORMAL_DRIFT_XZ = 0.0012D;
-   private static final double SUMMON_DRIFT_XZ = 0.0035D;
-   private static final double NORMAL_FALL_MIN = -0.015D;
-   private static final double NORMAL_FALL_VAR = 0.006D;
-   private static final double SUMMON_FALL_MIN = -0.01D;
-   private static final double SUMMON_FALL_VAR = 0.01D;
    private final Map<Long, Integer> lastTickProcessed = new HashMap();
 
    public InfernalDraugrFlameParticleLayer(GeoRenderer<InfernalDraugrEntity> renderer) {

@@ -59,10 +59,6 @@ public class SpitBugEntity extends Monster implements GeoEntity, com.groid.cinem
    private static final double MOVEMENT_SPEED = 0.23D;
    private static final double ATTACK_DAMAGE = 5.0D;
    private static final double FOLLOW_RANGE = 24.0D;
-   private static final double SPIT_RANGE_SQR = 196.0D;
-   private static final int SPIT_COOLDOWN_TICKS = 55;
-   private static final int SPIT_ANIMATION_TICKS = 18;
-   private static final int SPIT_RELEASE_TICKS = 8;
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
    private int spitCooldownTicks;
    private int spitAnimationTicks;
@@ -210,10 +206,6 @@ public class SpitBugEntity extends Monster implements GeoEntity, com.groid.cinem
 
    private PlayState mainAnimController(AnimationState<SpitBugEntity> state) {
       return this.entityData.get(SPIT_ANIM_TICKS) > 0 ? state.setAndContinue(SPIT_ANIM) : state.setAndContinue(state.isMoving() ? WALK_ANIM : IDLE_ANIM);
-   }
-
-   private boolean canSpitAt(LivingEntity target) {
-      return this.spitCooldownTicks <= 0 && this.spitAnimationTicks <= 0 && this.distanceToSqr(target) <= 196.0D && this.getSensing().hasLineOfSight(target);
    }
 
    private void chaseTarget(LivingEntity target, double speed) {

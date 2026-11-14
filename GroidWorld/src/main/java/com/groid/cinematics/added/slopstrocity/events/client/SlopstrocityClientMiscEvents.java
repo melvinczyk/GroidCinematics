@@ -35,14 +35,6 @@ public class SlopstrocityClientMiscEvents {
     private static final String BOSSBAR_OVERLAY_TEXTURE_SUFFIX = "/overlay.png";
     private static final String BOSSBAR_SHELL_TEXTURE_SUFFIX = "/shell.png";
     private static final String BOSSBAR_FILLING_TEXTURE_SUFFIX = "/filling.png";
-    private static final int BOSSBAR_WIDTH = 200;
-    private static final int BOSSBAR_HEIGHT = 64;
-    private static final int BOSSBAR_FRAME_TOP = 2;
-    private static final int BOSSBAR_DRAWN_HEIGHT = 62;
-    private static final int BOSSBAR_FILL_START = 13;
-    private static final int BOSSBAR_FILL_END = 190;
-    private static final int BOSSBAR_VERTICAL_SPACING = -30;
-    private static final int BOSSBAR_VERTICAL_SIZE = 32;
     private static final Object2ObjectOpenHashMap<ResourceLocation, Triple<ResourceLocation, ResourceLocation, ResourceLocation>> MAPPED_BOSSBAR_CACHE = new Object2ObjectOpenHashMap();
 
     @SubscribeEvent

@@ -24,8 +24,6 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 public class NaeusGeoRenderer extends GeoEntityRenderer<NaeusEntity> {
    private static final String RIGHT_HAND_ITEM_BONE = "right_item";
    private static final ResourceLocation WITHER_ARCS = new ResourceLocation("textures/entity/wither/wither_armor.png");
-   private static final float ARC_SHELL_SCALE = 1.05F;
-   private static final float ARC_BRIGHTNESS = 0.5F;
 
    public NaeusGeoRenderer(EntityRendererProvider.Context context) {
       super(context, new NaeusGeoModel());

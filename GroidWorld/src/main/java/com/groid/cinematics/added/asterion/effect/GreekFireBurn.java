@@ -19,11 +19,5 @@ public final class GreekFireBurn {
         }
     }
 
-    public static void clearLegacyScar(LivingEntity entity) {
-        AttributeInstance health = entity.getAttribute(Attributes.MAX_HEALTH);
-        if (health != null) {
-            AttributeCompat.remove(health, Asterion.id("singed_scars"));
-        }
-    }
 }
 

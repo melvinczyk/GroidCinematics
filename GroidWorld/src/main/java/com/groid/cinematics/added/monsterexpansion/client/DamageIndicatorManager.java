@@ -9,7 +9,6 @@ import com.groid.cinematics.added.monsterexpansion.entity.util.DamageTypes;
 
 public class DamageIndicatorManager {
    public static final int LIFETIME_TICKS = 50;
-   private static final int MAX_ENTRIES = 40;
    private static final List<DamageIndicatorManager.DamageIndicatorEntry> ENTRIES = new ArrayList();
    private static final Random RANDOM = new Random();
 

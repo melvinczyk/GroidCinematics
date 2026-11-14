@@ -31,8 +31,6 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 public class DreadSkeletonEntity extends Skeleton {
-   private static final int FOLLOWER_LIFE = 1200;
-   private static final int MASTER_CHECK_INTERVAL = 20;
    private DreadSkeletonEntity.Role role = DreadSkeletonEntity.Role.ARCHER;
    private @Nullable UUID master;
    private int life = -1;

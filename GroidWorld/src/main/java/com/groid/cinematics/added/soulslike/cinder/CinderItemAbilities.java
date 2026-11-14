@@ -33,9 +33,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 
 public final class CinderItemAbilities {
-   private static final int STAFF_MODEL = 1;
-   private static final String SPEAR_THROWS = "slb_lightning_spear_meter";
-   private static final String SPEAR_TAG_UNTIL = "slb_lightning_spear_until";
    private static final ThreadLocal<Boolean> BONUS = ThreadLocal.withInitial(() -> false);
 
    private static int seconds(ForgeConfigSpec.IntValue v) {
@@ -51,10 +48,6 @@ public final class CinderItemAbilities {
 
    public static boolean isFirelinkSword(ItemStack s) {
       return s.is((Item)CinderModItems.FIRELINK_GREATSWORD.get());
-   }
-
-   public static boolean isFirelinkStaff(ItemStack s) {
-      return isFirelinkSword(s) && model(s) == 1;
    }
 
    public static boolean isFarronSword(ItemStack s) {

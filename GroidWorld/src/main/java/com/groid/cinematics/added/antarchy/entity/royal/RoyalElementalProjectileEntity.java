@@ -52,14 +52,6 @@ public class RoyalElementalProjectileEntity extends ThrowableProjectile implemen
    private static final EntityDataAccessor<Integer> ATTACK_TYPE = SynchedEntityData.defineId(RoyalElementalProjectileEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> GLIMMER_ECHO = SynchedEntityData.defineId(RoyalElementalProjectileEntity.class, EntityDataSerializers.BOOLEAN);
    private static final int FIREBALL = 0;
-   private static final int ICEBALL = 1;
-   private static final int DREAM_FIREBALL = 2;
-   private static final int MAX_LIFETIME = 100;
-   private static final float FIREBALL_SPEED = 1.5F;
-   private static final float ICEBALL_SPEED = 1.2F;
-   private static final float DREAM_FIREBALL_SPEED = 1.05F;
-   private static final double PROJECTILE_INERTIA = 0.985D;
-   private static final float DREAM_FIREBALL_INERTIA = 0.96F;
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
    public RoyalElementalProjectileEntity(EntityType<? extends RoyalElementalProjectileEntity> type, Level level) {

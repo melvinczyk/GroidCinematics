@@ -16,7 +16,6 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class PaimonNetwork {
-   private static final String PROTOCOL = "4";
    private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ResourceLocation.fromNamespaceAndPath("groidcinematics", "paimon"), () -> "4", "4"::equals, "4"::equals);
    private static boolean registered;
 

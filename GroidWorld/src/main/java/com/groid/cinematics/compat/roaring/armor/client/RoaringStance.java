@@ -32,8 +32,6 @@ public final class RoaringStance {
    private static final ResourceLocation BOTH_HANDS_ACTION_ANIMATION = new ResourceLocation("groidcinematics", "roaring_knight_both_hands_action");
    private static final ResourceLocation PARRY_ANIMATION = new ResourceLocation("groidcinematics", "roaring_knight_parry");
    private static final ResourceLocation CROUCH_ANIMATION = new ResourceLocation("groidcinematics", "roaring_knight_crouch");
-   private static final int LAYER_PRIORITY = 200;
-   private static final int TRANSITION_TICKS = 5;
    private static final Map<AbstractClientPlayer, RoaringStance.Stance> ACTIVE_STANCES = new WeakHashMap();
 
    private RoaringStance() {

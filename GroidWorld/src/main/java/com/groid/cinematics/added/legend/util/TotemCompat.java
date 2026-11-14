@@ -19,7 +19,6 @@ import net.minecraftforge.items.IItemHandlerModifiable;
 import net.minecraftforge.registries.ForgeRegistries;
 
 public final class TotemCompat {
-   private static final String AMELET = "amelet";
    private static Method getCuriosInventory;
    private static Method getEquippedCurios;
    private static boolean curiosResolved;

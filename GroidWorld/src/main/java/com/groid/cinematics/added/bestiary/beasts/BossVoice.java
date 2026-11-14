@@ -37,8 +37,6 @@ public final class BossVoice {
     private int barkAt = -1000;
     private boolean low;
     boolean mute;
-    public static final double MEET_R = 20.0;
-    public static final int PARLEY = 200;
 
     public BossVoice(LivingEntity who, String name) {
         this.who = who;

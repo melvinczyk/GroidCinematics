@@ -23,11 +23,6 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
    modid = "groidcinematics"
 )
 public final class LegendHitRules {
-   private static final double GUARD_BREAK = 1.25D;
-   private static final int SHIELD_COOLDOWN = 100;
-   private static final float MATTER_PASS = 0.2F;
-   private static final float HIT_CAP_SHARE = 0.05F;
-   private static final float SECOND_CAP_SHARE = 0.06F;
    private static final Map<Player, Float> INCOMING = new WeakHashMap();
    private static final Map<LivingEntity, float[]> WINDOW = new WeakHashMap();
 

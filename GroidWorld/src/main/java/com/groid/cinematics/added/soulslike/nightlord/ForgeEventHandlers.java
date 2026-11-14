@@ -47,8 +47,6 @@ public class ForgeEventHandlers {
     private static final ResourceKey<Structure> MELKORS_KEEP;
     private static final BlockPos ARENA_CENTER_LOCAL;
     private static final int ARENA_RADIUS = 38;
-    private static final int ARENA_BELOW = 8;
-    private static final int ARENA_ABOVE = 56;
     private static final Map<Long, BlockPos> arenaCenters;
 
     @SubscribeEvent

@@ -130,7 +130,6 @@ extends Beast {
     public static final int SINK = 4;
     public static final int RISE = 5;
     public static final int JET = 6;
-    public static final int WHIRL = 7;
     public static final int SWEEP = 8;
     public static final int SPIT = 9;
     public static final int REACH = 10;
@@ -138,38 +137,17 @@ extends Beast {
     public static final int WAVE = 12;
     public static final int LUNGE = 13;
     public static final int LAND = 14;
-    public static final int CLAP = 15;
-    public static final int JET_ON = 18;
-    public static final int JET_T = 46;
-    public static final int WHIRL_T = 90;
     public static final int SLAM_HIT = 26;
     public static final int SLAM_T = 42;
-    public static final int GRAB_ON = 20;
     public static final int GRAB_T = 70;
-    public static final int INK_ON = 16;
-    public static final int INK_T = 36;
     public static final int SINK_T = 26;
     public static final int RISE_T = 26;
     public static final int SWEEP_HIT = 20;
     public static final int SWEEP_T = 36;
     public static final int SPIT_T = 44;
-    public static final int REACH_ON = 14;
-    public static final int REACH_T = 64;
-    public static final int GEYSER_T = 58;
-    public static final int WAVE_HIT = 26;
-    public static final int WAVE_T = 64;
-    public static final int LUNGE_GO = 16;
-    public static final int LUNGE_T = 46;
-    public static final int LAND_HIT = 24;
-    public static final int LAND_T = 44;
-    public static final int CLAP_HIT = 16;
-    public static final int CLAP_T = 34;
     private static final int SEA = 4896968;
     private static final int BLOW = 16738864;
-    private static final int INKY = 3153984;
-    private static final float WAVE_R = 22.0f;
     private static final double CRUISE = 0.14;
-    private static final double DART = 0.5;
     private int blows;
     private int held;
     private int last = -1;
@@ -199,7 +177,6 @@ extends Beast {
     private int whirl;
     private int nextInk;
     private int bites;
-    private static final int WHIRL_ON = 60;
 
     public DeepMother(EntityType<? extends DeepMother> type, Level level) {
         super(type, level, BossEvent.BossBarColor.PURPLE);

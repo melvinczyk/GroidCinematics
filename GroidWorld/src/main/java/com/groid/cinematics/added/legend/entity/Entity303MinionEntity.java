@@ -37,8 +37,6 @@ public class Entity303MinionEntity extends Monster implements GeoEntity {
    private static final ResourceLocation TEXTURE_BASE = new ResourceLocation("groidcinematics", "textures/lb/entity/entity_303.png");
    private static final ResourceLocation TEXTURE_INFERNO = new ResourceLocation("groidcinematics", "textures/lb/entity/entity_303_inferno.png");
    private static final EntityDataAccessor<Boolean> DATA_INFERNO = SynchedEntityData.defineId(Entity303MinionEntity.class, EntityDataSerializers.BOOLEAN);
-   private static final int CLONE_LIFETIME = 260;
-   private static final int MINI_LIFETIME = 400;
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
    private Entity303Entity owner;
    private int life;

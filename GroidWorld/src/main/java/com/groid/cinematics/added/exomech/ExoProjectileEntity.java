@@ -81,14 +81,7 @@ extends Entity {
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(ExoProjectileEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> LENGTH = SynchedEntityData.defineId(ExoProjectileEntity.class, (EntityDataSerializer)EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> WIDTH = SynchedEntityData.defineId(ExoProjectileEntity.class, (EntityDataSerializer)EntityDataSerializers.FLOAT);
-    public static final int PLASMA_ORB = 5;
-    public static final int SPLIT_ORB = 6;
-    public static final int HOMING_ROCKET = 7;
     public static final int MINE = 8;
-    public static final int PLASMA_WAKE = 9;
-    public static final int GROUND_STRIKE = 30;
-    public static final int GROUND_WAVE = 31;
-    public static final int TESLA_SPHERE = 32;
     public static final int PULSE = 33;
     private static final EntityDataAccessor<Integer> LINK = SynchedEntityData.defineId(ExoProjectileEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<BlockPos> TARGET_BLOCK = SynchedEntityData.defineId(ExoProjectileEntity.class, (EntityDataSerializer)EntityDataSerializers.BLOCK_POS);

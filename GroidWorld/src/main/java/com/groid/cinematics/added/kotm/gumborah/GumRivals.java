@@ -7,7 +7,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public final class GumRivals {
    public static final float TAKEN = 0.25F;
-   public static final float DEALT = 3.0F;
 
    private GumRivals() {
    }

@@ -8,15 +8,7 @@ import java.util.Arrays;
 
 public final class FlurryPressureRules {
     public static final int CYCLE = 100;
-    public static final int SEGMENT_CYCLE = 32;
-    public static final int SEGMENT_WARNING = 24;
-    public static final int SEGMENT_LOCK = 16;
-    public static final int EMITTERS = 3;
-    public static final int SEGMENT_SHOTS = 5;
-    public static final int TWIN_SHOTS = 7;
     public static final int TWIN_CYCLE = 16;
-    public static final int TWIN_WARNING = 12;
-    public static final double MIN_RANGE = 12.0;
     public static final double MAX_RANGE = 80.0;
 
     private FlurryPressureRules() {

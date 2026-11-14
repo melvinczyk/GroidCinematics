@@ -377,9 +377,4 @@ public final class Ledger {
         return had;
     }
 
-    /** Hunt now, whatever the hour or the cooldown. */
-    public static boolean huntNow(ServerPlayer p) {
-        Entry en = data(p.getServer()).entries.get(p.getUUID());
-        return en != null && hunt(p.serverLevel(), p, en);
-    }
 }

@@ -29,16 +29,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 public class CrucibleDomain extends Domain {
-   private static final int LAVA_SCORCH = 60;
    public static final Block VENT_STONE = Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS;
    public static final Block VENT_TOP = Blocks.MAGMA_BLOCK;
-   private static final double VENT_RADIUS = 12.0D;
-   private static final int VENTS = 4;
-   private static final int SURGE_INTERVAL = 120;
-   private static final double SURGE_SPEED = 1.25D;
-   private static final double SURGE_LENGTH = 26.0D;
-   private static final int SURGE_LAVA_TICKS = 70;
-   private static final float SURGE_DAMAGE = 7.0F;
    private static final double DRINK_RANGE = 6.0D;
    private static final float DRINK_SHARE = 0.004F;
    private final List<CrucibleDomain.Vent> vents = new ArrayList();

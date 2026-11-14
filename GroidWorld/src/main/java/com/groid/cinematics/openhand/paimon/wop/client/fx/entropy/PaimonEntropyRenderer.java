@@ -25,7 +25,6 @@ import org.lwjgl.opengl.GL33C;
 
 // GROID: registered by WopBoot (only with GeckoLib), not by this annotation
 public final class PaimonEntropyRenderer {
-   private static final int BATCH = 32;
    private static final ArrayList<PaimonEntropyRenderer.WorldObject> objects = new ArrayList();
    private static final float[][] uniforms = new float[6][128];
    private static ClientLevel world;

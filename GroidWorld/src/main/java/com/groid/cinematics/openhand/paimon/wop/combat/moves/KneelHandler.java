@@ -12,7 +12,6 @@ import net.minecraft.world.phys.Vec3;
 
 public final class KneelHandler extends PaimonMove {
    private static final double JUDGMENT_RADIUS = 28.0D;
-   private static final int EXECUTION_TICK = 74;
    private Vec3 center = Vec3.ZERO;
 
    public KneelHandler(PaimonEntity boss) {

@@ -18,18 +18,7 @@ public class DwemerSphereShootingGoal extends Goal {
    private final DwemerSphereEntity actor;
    private final MovementUtil movementUtil;
    private static final double STRAFE_DISTANCE = 6.0D;
-   private static final int ANIM_TICKS = 40;
-   private static final int CYCLE_TICKS = 40;
-   private static final int SHOOT_TICK_IN_ANIM = 28;
-   private static final int SHOOT_CD = 12;
-   private static final int DRAW_TICK_IN_ANIM = 12;
-   private static final int RELEASE_TICK_IN_ANIM = 28;
-   private static final int DRAW_CD = 28;
-   private static final int RELEASE_CD = 12;
-   private static final double LEFT_OFFSET = -0.55D;
-   private static final double FORWARD_OFFSET = 0.25D;
    private static final double Y_OFFSET = 1.55D;
-   private static final int EXIT_TO_MELEE_PAUSE_TICKS = 20;
    private boolean pendingExitToMelee = false;
    private int exitToMeleePauseTicks = 0;
 

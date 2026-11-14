@@ -17,11 +17,7 @@ public final class CosmicFlameHudOverlay
 implements IGuiOverlay {
     public static final CosmicFlameHudOverlay INSTANCE = new CosmicFlameHudOverlay();
     private static final ResourceLocation TEXTURE = new ResourceLocation("groidcinematics", "textures/devourer/gui/cosmic_flame_hud.png");
-    private static final int TEX_W = 384;
-    private static final int FRAME_H = 64;
     private static final int FRAMES = 30;
-    private static final int TEX_H = 1920;
-    private static final float FPS = 30.0f;
 
     private CosmicFlameHudOverlay() {
     }

@@ -87,80 +87,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
    private static final int DEATH_ANIM_TICKS = 40;
    private static final int ANIM_IDLE = 0;
    private static final int ANIM_WALK = 1;
-   private static final int ANIM_CLAW_ATTACK = 2;
-   private static final int ANIM_STING_ATTACK = 3;
    private static final int ANIM_DEATH = 4;
-   private static final int ANIM_HARDEN_START = 5;
-   private static final int ANIM_HARDEN_ACTIVE = 6;
-   private static final int ANIM_HARDEN_END = 7;
-   private static final int ANIM_PHASE_ROAR = 8;
-   private static final int ANIM_HARDEN_CAST = 9;
-   private static final double WALK_ANIM_SPEED_SQR = 0.001D;
-   private static final double CLAW_LUNGE_SPEED = 0.12D;
-   private static final double CLAW_LUNGE_LIFT = 0.02D;
-   private static final double STING_LUNGE_SPEED = 0.08D;
-   private static final double STING_LUNGE_LIFT = 0.01D;
-   private static final double CLAW_REACH = 5.0D;
-   private static final double STING_REACH = 6.0D;
-   private static final double CLAW_HIT_REACH = 6.25D;
-   private static final double STING_HIT_REACH = 7.5D;
-   private static final double DIRECT_APPROACH_RANGE = 12.0D;
-   private static final float DIRECT_APPROACH_TURN_RATE = 7.0F;
-   private static final double DIRECT_APPROACH_SPEED_SCALE = 0.77D;
-   private static final int DIRECT_APPROACH_BLOCKED_TICKS = 20;
-   private static final float MELEE_TURN_RATE = 8.0F;
-   private static final float MELEE_FACING_DEADBAND = 5.0F;
-   private static final int ATTACK_COMMIT_LEAD_TICKS = 6;
-   private static final double ATTACK_ARC_COS = -0.34D;
-   private static final int ATTACK_RECOVERY_TICKS = 6;
-   private static final int PHASE_TWO_ATTACK_RECOVERY_TICKS = 4;
-   private static final double PHASE_TWO_ATTACK_COOLDOWN_MULTIPLIER = 0.8D;
-   private static final double PHASE_TWO_HARDEN_COOLDOWN_MULTIPLIER = 0.7D;
-   private static final int PHASE_TWO_EXTRA_SCORPIONS = 1;
-   private static final int PHASE_TRANSITION_TICKS = 30;
-   private static final int PHASE_TRANSITION_SHOVE_TICK = 18;
-   private static final double PHASE_TRANSITION_SHOVE_RADIUS = 8.0D;
-   private static final int PHASE_TRANSITION_SUMMONS = 2;
-   private static final int PHASE_TRANSITION_HARDEN_COOLDOWN_TICKS = 600;
-   private static final int HARDEN_CAST_WINDUP_TICKS = 20;
-   private static final int HARDEN_CAST_CAPPED_TICKS = 30;
-   private static final double HARDEN_CAST_MAX_RANGE = 32.0D;
-   private static final double HARDEN_END_BURST_RADIUS = 7.0D;
-   private static final float HARDEN_END_BURST_DAMAGE_FRACTION = 0.5F;
-   private static final int VENOM_AIM_TICKS = 15;
-   private static final int VENOM_LOCK_LEAD_TICKS = 8;
-   private static final int VENOM_COOLDOWN_TICKS = 140;
-   private static final int VENOM_PRESSURE_THRESHOLD_TICKS = 60;
-   private static final int VENOM_PRESSURE_MAX_TICKS = 200;
-   private static final double VENOM_ELEVATION_THRESHOLD = 3.0D;
-   private static final double VENOM_MAX_RANGE = 32.0D;
-   private static final float VENOM_SPEED = 1.4F;
-   private static final double VENOM_GRAVITY = 0.03D;
-   private static final double RANGE_FALLOFF_MAX_RATIO = 1.6666666666666667D;
-   private static final int RANGE_FEEDBACK_INTERVAL_TICKS = 20;
-   private static final float DIRECT_APPROACH_ALIGN_THRESHOLD = 45.0F;
-   private static final int HARDEN_START_TICKS = 11;
-   private static final int HARDEN_END_TICKS = 20;
-   private static final int HARDEN_HEAL_INTERVAL_TICKS = 20;
-   private static final float HARDEN_HEAL_AMOUNT = 2.0F;
-   private static final int HARDEN_MIN_DURATION_TICKS = 100;
-   private static final int HARDEN_MAX_DURATION_TICKS = 200;
-   private static final double ENCOUNTER_HOME_RADIUS = 72.0D;
-   private static final double ENCOUNTER_LEASH_RADIUS = 96.0D;
-   private static final double HOME_REACHED_RADIUS = 9.0D;
-   private static final double IDLE_HOME_DRIFT_RADIUS = 16.0D;
-   private static final double RESET_PARTICIPANT_RADIUS = 32.0D;
-   private static final int RESET_DELAY_TICKS = 240;
-   private static final double HOME_RETURN_SPEED = 1.0D;
-   private static final int HOME_REPATH_INTERVAL_TICKS = 20;
-   private static final double NEARBY_SCORPION_CHECK_RADIUS = 32.0D;
-   private static final int GLIMMER_XP_MULTIPLIER = 5;
-   private static final int GLIMMER_EXTRA_SCORPIONS = 2;
-   private static final int GLIMMER_PULSE_INTERVAL_TICKS = 40;
-   private static final int GLIMMER_PULSE_TELEGRAPH_TICKS = 15;
-   private static final double GLIMMER_PULSE_RADIUS = 6.0D;
-   private static final float GLIMMER_PULSE_DAMAGE_FRACTION = 0.4F;
-   private static final double GLIMMER_EFFECT_DURATION_MULTIPLIER = 1.5D;
    private static final double GLIMMER_ABANDON_RANGE = 48.0D;
    private static final int GLIMMER_ABANDON_TICKS = 600;
    private static final ResourceLocation GLIMMER_LOOT_TABLE = AntarchyPort.id("entities/emperor_scorpion_glimmer");
@@ -1616,25 +1543,8 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
       return distSqr <= 25.0D || this.stingCooldownTicks <= 0 && distSqr <= 36.0D;
    }
 
-   private boolean canFireVenom(double distSqr) {
-      return this.venomPressureTicks >= 60 && this.venomCooldownTicks <= 0 && this.attackRecoveryTicks <= 0 && distSqr <= 1024.0D;
-   }
-
    public boolean isWithinMeleeAttackRange(LivingEntity target) {
       return this.distanceToSqr(target) <= 36.0D;
-   }
-
-   private EmperorScorpionEntity.AttackType selectAttack(double distSqr) {
-      boolean canClaw = this.clawCooldownTicks <= 0 && distSqr <= 25.0D;
-      boolean canSting = this.stingCooldownTicks <= 0 && distSqr <= 36.0D;
-      if (canClaw && canSting) {
-         float stingChance = this.previousAttack == EmperorScorpionEntity.AttackType.CLAW ? 0.6F : (this.previousAttack == EmperorScorpionEntity.AttackType.STING ? 0.2F : 0.35F);
-         return this.random.nextFloat() < stingChance ? EmperorScorpionEntity.AttackType.STING : EmperorScorpionEntity.AttackType.CLAW;
-      } else if (canSting) {
-         return EmperorScorpionEntity.AttackType.STING;
-      } else {
-         return canClaw ? EmperorScorpionEntity.AttackType.CLAW : EmperorScorpionEntity.AttackType.NONE;
-      }
    }
 
    private static enum AttackType {

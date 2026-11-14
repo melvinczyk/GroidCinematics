@@ -37,7 +37,6 @@ public class FishNectraEntity extends KotmBeast {
     @Override
     public int vfxTint2() { return 0x6BE8FF; }
 
-
     public FishNectraEntity(EntityType<? extends FishNectraEntity> type, Level level) {
         super(type, level);
         this.xpReward = 0;
@@ -183,12 +182,6 @@ public class FishNectraEntity extends KotmBeast {
     }
 
     private final List<com.groid.cinematics.added.kotm.fx.KotmPropEntity> drawn = new java.util.ArrayList<>();
-
-    private boolean inSigil(LivingEntity v) {
-        drawn.removeIf(net.minecraft.world.entity.Entity::isRemoved);
-        for (var p : drawn) if (p.position().distanceToSqr(v.getX(), p.getY(), v.getZ()) < 2.3 * 2.3 && Math.abs(v.getY() - p.getY()) < 2) return true;
-        return false;
-    }
 
     /** A sigil on the ground at {@code at} for eight seconds: whoever stands in it is pinned there. */
     private void sigil(Vec3 at) {

@@ -5,11 +5,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 
 class AsyncSwarmFlightMovementExecutor {
-    private static final double HORIZONTAL_VELOCITY_LERP = 0.16D;
-    private static final double VERTICAL_VELOCITY_LERP = 0.12D;
-    private static final double IDLE_DRAG = 0.86D;
-    private static final float MAX_YAW_STEP = 7.0F;
-    private static final float MAX_PITCH_STEP = 4.0F;
     private final Mob mob;
     private Vec3 smoothedVelocity = Vec3.ZERO;
     private Vec3 smoothedDirection = Vec3.ZERO;

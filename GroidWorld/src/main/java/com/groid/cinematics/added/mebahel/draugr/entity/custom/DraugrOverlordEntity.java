@@ -71,8 +71,6 @@ public class DraugrOverlordEntity extends DraugrEntity implements GeoEntity {
    private float damageWindowAmount = 0.0F;
    private int damageWindowTicks = 0;
    private int blockReactionCooldownTicks = 0;
-   private static final int DAMAGE_WINDOW_MAX_TICKS = 40;
-   private static final float DAMAGE_WINDOW_THRESHOLD_FRACTION = 0.15F;
    public static final EntityDataAccessor<Integer> SPECIAL_COOLDOWN = SynchedEntityData.defineId(DraugrOverlordEntity.class, EntityDataSerializers.INT);
    public static final EntityDataAccessor<Boolean> SPECIAL = SynchedEntityData.defineId(DraugrOverlordEntity.class, EntityDataSerializers.BOOLEAN);
    public static final EntityDataAccessor<Boolean> SPINNING = SynchedEntityData.defineId(DraugrOverlordEntity.class, EntityDataSerializers.BOOLEAN);

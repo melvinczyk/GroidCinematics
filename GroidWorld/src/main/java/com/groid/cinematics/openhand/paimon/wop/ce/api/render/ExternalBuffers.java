@@ -11,26 +11,6 @@ public final class ExternalBuffers {
    private static final ArrayList<ExternalBuffers.ProviderEntry> PROVIDERS = new ArrayList();
    private static long revision;
 
-   public static synchronized AutoCloseable registerProvider(String id, int priority, ExternalBuffers.Provider provider) {
-      RenderGraph.id(id);
-      if (PROVIDERS.stream().anyMatch((e) -> e.id().equals(id))) {
-         throw new IllegalArgumentException("Duplicate external buffer provider: " + id);
-      } else {
-         ExternalBuffers.ProviderEntry entry = new ExternalBuffers.ProviderEntry(id, priority, provider);
-         PROVIDERS.add(entry);
-         PROVIDERS.sort(Comparator.comparingInt(ExternalBuffers.ProviderEntry::priority).reversed());
-         ++revision;
-         return () -> {
-            synchronized(ExternalBuffers.class) {
-               if (PROVIDERS.remove(entry)) {
-                  ++revision;
-               }
-
-            }
-         };
-      }
-   }
-
    public static synchronized long revision() {
       return revision;
    }
@@ -53,16 +33,6 @@ public final class ExternalBuffers {
       }
 
       return null;
-   }
-
-   public static Set<String> availableIds() {   // GROID: the decompiler lost this body; rebuilt from what it is for
-      java.util.Set<String> out = new java.util.TreeSet<>();
-      synchronized(ExternalBuffers.class) {
-         for(ExternalBuffers.ProviderEntry e : PROVIDERS) {
-            out.add(e.id());
-         }
-      }
-      return out;
    }
 
    public static void declare(RenderGraph.Builder graph, String id, int minBytes, ExternalBuffers.Kind kind) {

@@ -24,10 +24,6 @@ import net.minecraft.world.phys.Vec3;
 
 public class SpitBugProjectileEntity extends ThrowableItemProjectile {
    private static final EntityDataAccessor<Boolean> LINGERING = SynchedEntityData.defineId(SpitBugProjectileEntity.class, EntityDataSerializers.BOOLEAN);
-   private static final int MAX_FLIGHT_TICKS = 100;
-   private static final int LINGER_DURATION_TICKS = 300;
-   public static final float DEFAULT_DIRECT_HIT_DAMAGE = 8.0F;
-   private static final float LINGER_RADIUS = 1.65F;
    private boolean lingering;
    private int lingeringTicks;
    private float directHitDamage = 8.0F;

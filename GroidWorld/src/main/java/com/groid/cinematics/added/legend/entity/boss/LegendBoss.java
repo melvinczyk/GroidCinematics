@@ -65,19 +65,10 @@ import software.bernie.geckolib.animatable.GeoEntity;
  * director tools, the defeat and victory scenes and the departure (a memory just fades: docs/delve/MEMORY_HALL.md).
  */
 public abstract class LegendBoss extends Monster {
-   private static final double FLIGHT_LOCK_RADIUS = 64.0D;
 
    private static final EntityDataAccessor<Boolean> DATA_SHOWCASE_HELD = SynchedEntityData.defineId(LegendBoss.class, EntityDataSerializers.BOOLEAN);
 
    private static final EntityDataAccessor<Boolean> DATA_GUARDING = SynchedEntityData.defineId(LegendBoss.class, EntityDataSerializers.BOOLEAN);
-
-   private static final float GUARD_TURN_SPEED = 40.0F;
-
-   private static final int GUARD_HOLD_TICKS = 16;
-
-   private static final int GUARD_FX_INTERVAL = 3;
-
-   private static final double RANGED_REACH_MARGIN = 2.5D;
 
    private final ServerBossEvent bossEvent;
 
@@ -102,24 +93,6 @@ public abstract class LegendBoss extends Monster {
    private int craterStrayTicks;
 
    private int craterLeapTicks;
-
-   private static final double CRATER_EDGE = 46.5D;
-
-   private static final double CRATER_SOFT = 3.0D;
-
-   private static final double CRATER_STRAY = 3.0D;
-
-   private static final int CRATER_STRAY_TICKS = 40;
-
-   private static final double CRATER_FAR = 10.0D;
-
-   private static final int CRATER_FORCE_TICKS = 120;
-
-   private static final int WITHSTAND_TICKS = 30;
-
-   private static final double WITHSTAND_SURGE_LENGTH = 14.0D;
-
-   protected static final int DEPART_TICKS = 60;
 
    protected LegendBoss(EntityType<? extends LegendBoss> type, Level level) {
       super(type, level);

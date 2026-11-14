@@ -6,7 +6,6 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
 public final class SoftRibbon {
-    public static final SideAxis VIEW_FACING = Vec3::cross;
     private static final double MITRE_LIMIT = 2.5;
 
     public static SideAxis inPlane(Vec3 planeNormal) {

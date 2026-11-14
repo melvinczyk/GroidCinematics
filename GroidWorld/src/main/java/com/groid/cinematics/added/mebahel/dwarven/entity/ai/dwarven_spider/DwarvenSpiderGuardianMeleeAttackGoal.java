@@ -24,18 +24,11 @@ public class DwarvenSpiderGuardianMeleeAttackGoal extends Goal {
    private boolean hitBDone = false;
    private boolean soundDone = false;
    private DwarvenSpiderGuardianMeleeAttackGoal.AttackVariant currentAttack = DwarvenSpiderGuardianMeleeAttackGoal.AttackVariant.NONE;
-   private static final int ATTACK_DURATION = 15;
    private static final int ATTACK1_DURATION = 30;
    private static final int ATTACK_DOUBLE_DURATION = 40;
-   private static final int ATTACK_DELAY_DURATION = 46;
-   private static final int ATTACK_HIT = 8;
    private static final int ATTACK1_HIT = 14;
    private static final int DOUBLE_HIT_1 = 14;
    private static final int DOUBLE_HIT_2 = 26;
-   private static final int ATTACK_DELAY_HIT = 32;
-   private static final int SOUND_ATTACK1_TICK = 4;
-   private static final int SOUND_DOUBLE_TICK = 4;
-   private static final int SOUND_DELAY_TICK = 8;
 
    public DwarvenSpiderGuardianMeleeAttackGoal(DwemerSpiderGuardianEntity mob, double speed, int attackDistance) {
       this.mob = mob;

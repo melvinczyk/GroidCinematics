@@ -29,10 +29,8 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class DevourerSegmentRenderer
 extends GeoEntityRenderer<DevourerSegmentEntity> {
-    private static final int BURIED_PROBE = 2;
     private static final Vec3i[] BURIED_OFFSETS = new Vec3i[]{new Vec3i(0, 0, 0), new Vec3i(2, 0, 0), new Vec3i(-2, 0, 0), new Vec3i(0, 2, 0), new Vec3i(0, -2, 0), new Vec3i(0, 0, 2), new Vec3i(0, 0, -2)};
     private static final String[] SPIKE_BONES = new String[]{"right_spikes_1", "left_spikes_1"};
-    private static final double SPIKE_LOD_DISTANCE = 72.0;
 
     public DevourerSegmentRenderer(EntityRendererProvider.Context context) {
         super(context, (GeoModel)new DevourerSegmentModel());

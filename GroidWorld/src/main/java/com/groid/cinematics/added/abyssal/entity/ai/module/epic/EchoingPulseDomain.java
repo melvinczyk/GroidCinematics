@@ -27,13 +27,9 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 public class EchoingPulseDomain {
-    private static final int DOMAIN_RADIUS = 20;
-    private static final int WALL_RADIUS = 22;
-    private static final int WALL_HEIGHT = 9;
     private static final int CAST_TICKS = 30;
     private static final int ACTIVE_TICKS = 900;
     private static final int FLASH_TICKS = 10;
-    private static final int CONFUSION_TICKS = 12;
     private static final DustParticleOptions PLAYER_RIPPLE = new DustParticleOptions(new Vector3f(0.24f, 0.82f, 1.0f), 1.1f);
     private static final DustParticleOptions BOSS_RIPPLE = new DustParticleOptions(new Vector3f(1.0f, 0.22f, 0.22f), 1.1f);
     private static final DustParticleOptions HORN_GLOW = new DustParticleOptions(new Vector3f(1.0f, 0.18f, 0.18f), 0.9f);

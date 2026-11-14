@@ -21,15 +21,6 @@ import org.jetbrains.annotations.Nullable;
 public class SlopstrocityRollingBlunderAttackGoal
 extends Goal {
     private static final double EPSILON = 1.0E-4;
-    private static final double ROLL_START_TICK = 9.0;
-    private static final double ROLL_END_TICK = 96.0;
-    public static final double ATTACK_END_TICK = 112.0;
-    private static final double RICOCHET_MAX_ARC_DEG = 70.0;
-    private static final double RICOCHET_TARGET_BIAS = 0.3;
-    private static final int RICOCHET_COOLDOWN = 2;
-    private static final double PARABOLIC_TURN_TICKS = 22.0;
-    private static final double PARABOLIC_TURN_STEP = 0.28;
-    private static final double MIN_PROGRESS = 0.05;
     private final Slopstrocity owner;
     private final double rollSpeedMultiplier;
     private final double minInitiationRange;

@@ -14,15 +14,6 @@ import org.jetbrains.annotations.Nullable;
 
 public class SlopstrocityLeapChequeAttackGoal
 extends Goal {
-    private static final double START_ANIM_TICKS = 30.0;
-    private static final double TAKEOFF_TICK = 17.2;
-    private static final double END_ANIM_TICKS = 18.4;
-    private static final double DEFAULT_LEAP_POWER = 1.8;
-    private static final double DEFAULT_LEAP_ARC = 1.05;
-    private static final double DEFAULT_ARC_START_TICK = 0.0;
-    private static final double DEFAULT_COOLDOWN_TICKS = 100.0;
-    private static final double DEFAULT_MIN_INITIATION_RANGE = 28.0;
-    private static final double DEFAULT_MAX_INITIATION_RANGE = 50.0;
     private final Slopstrocity owner;
     private final double leapPower;
     private final double leapArc;

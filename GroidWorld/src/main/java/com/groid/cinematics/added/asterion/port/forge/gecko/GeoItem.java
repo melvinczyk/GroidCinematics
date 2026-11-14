@@ -15,12 +15,5 @@ extends software.bernie.geckolib.animatable.GeoItem {
         this.createGeoRenderer(consumer::accept);
     }
 
-    public static void registerSyncedAnimatable(GeoAnimatable value) {
-        software.bernie.geckolib.animatable.GeoItem.registerSyncedAnimatable((GeoAnimatable)value);
-    }
-
-    public static long getOrAssignId(ItemStack stack, ServerLevel level) {
-        return software.bernie.geckolib.animatable.GeoItem.getOrAssignId((ItemStack)stack, (ServerLevel)level);
-    }
 }
 

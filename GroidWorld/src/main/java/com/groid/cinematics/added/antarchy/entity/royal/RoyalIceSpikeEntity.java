@@ -32,7 +32,6 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class RoyalIceSpikeEntity extends Entity implements GeoEntity, GlimmerEcho {
    private static final RawAnimation SPIKE_ANIMATION = RawAnimation.begin().thenPlay("animation");
-   private static final String ANIMATION_CONTROLLER = "ice_spike";
    private static final EntityDataAccessor<Boolean> GLIMMER_ECHO = SynchedEntityData.defineId(RoyalIceSpikeEntity.class, EntityDataSerializers.BOOLEAN);
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
    private boolean impacted;

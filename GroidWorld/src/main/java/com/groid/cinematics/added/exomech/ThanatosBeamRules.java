@@ -13,7 +13,6 @@ import net.minecraft.world.phys.Vec3;
 
 public final class ThanatosBeamRules {
     public static final int CHANNEL = 37;
-    public static final int WARNING_START = 36;
     public static final int LOCK = 90;
     public static final int FIRE = 110;
     public static final int END = 300;
@@ -60,10 +59,6 @@ public final class ThanatosBeamRules {
 
     public static float[] shellColor(float activeTick) {
         return new float[]{1.0f, 0.035f, 0.09f};
-    }
-
-    public static float[] coreColor(float activeTick) {
-        return new float[]{1.0f, 0.95f, 0.98f};
     }
 
     public static Vec3 aim(Vec3 desired, Vec3 fallback) {

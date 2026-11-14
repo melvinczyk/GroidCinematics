@@ -26,18 +26,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public class MelkorClockEntity
 extends Entity
 implements GeoAnimatable {
-    public static final int MODE_BEHIND_HIGH = 1;
-    public static final int MODE_BEHIND_LOW = 3;
-    public static final int MODE_FRONT_FLIPPED = 4;
-    public static final int VISUAL_IDLE = 0;
-    public static final int VISUAL_APPEARING = 1;
-    public static final int VISUAL_HIDDEN = 2;
     private static final EntityDataAccessor<Integer> DATA_MODE = SynchedEntityData.defineId(MelkorClockEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_VISUAL = SynchedEntityData.defineId(MelkorClockEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_AGE = SynchedEntityData.defineId(MelkorClockEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
-    public static final int APPEAR_TICK = 5;
-    public static final int EFFECT_FADE_TICK = 61;
-    public static final int APPEARING_TICKS = 325;
     private final AnimatableInstanceCache animatableCache = GeckoLibUtil.createInstanceCache((GeoAnimatable)this);
     @Nullable
     private UUID ownerId;

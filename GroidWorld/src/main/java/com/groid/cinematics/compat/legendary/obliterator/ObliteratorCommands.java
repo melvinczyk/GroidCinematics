@@ -89,20 +89,4 @@ public final class ObliteratorCommands {
         return lastMachine;
     }
 
-    /** The Teleport Machine nearest {@code near} among the loaded chunks round it (a Space Station's roof). */
-    static BlockPos findMachine(ServerLevel level, BlockPos near, int chunks) {
-        BlockPos best = null;
-        int cx = near.getX() >> 4, cz = near.getZ() >> 4;
-        for (int x = cx - chunks; x <= cx + chunks; x++) {
-            for (int z = cz - chunks; z <= cz + chunks; z++) {
-                var chunk = level.getChunkSource().getChunkNow(x, z);
-                if (chunk == null) continue;
-                for (var be : chunk.getBlockEntities().values()) {
-                    if (be instanceof net.miauczel.legendary_monsters.block.blockentity.TeleportMachineBlockEntity && (best == null || be.getBlockPos().distSqr(near) < best.distSqr(near))) best = be.getBlockPos();
-                }
-            }
-        }
-        return best;
-    }
-
 }

@@ -16,10 +16,6 @@ public final class AntarchyDamageSources {
       return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.KRAKEN_LIGHTNING), attacker);
    }
 
-   public static DamageSource bedBugBite(ServerLevel level, Entity attacker) {
-      return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.BED_BUG_BITE), attacker);
-   }
-
    public static DamageSource nightmareMauling(ServerLevel level, Entity attacker) {
       return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.NIGHTMARE_MAULING), attacker);
    }
@@ -30,30 +26,6 @@ public final class AntarchyDamageSources {
 
    public static DamageSource emperorScorpionSting(ServerLevel level, Entity attacker) {
       return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.EMPEROR_SCORPION_STING), attacker);
-   }
-
-   public static DamageSource flytrapMauling(ServerLevel level, Entity attacker) {
-      return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.FLYTRAP_MAULING), attacker);
-   }
-
-   public static DamageSource flytrapSwallow(ServerLevel level, Entity attacker) {
-      return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.FLYTRAP_SWALLOW), attacker);
-   }
-
-   public static DamageSource corneaStalkPrick(Level level) {
-      return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.CORNEA_STALK_PRICK));
-   }
-
-   public static DamageSource toreterrorSpin(ServerLevel level, Entity attacker) {
-      return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.TORETERROR_SPIN), attacker);
-   }
-
-   public static DamageSource toreterrorJump(ServerLevel level, Entity attacker) {
-      return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.TORETERROR_JUMP), attacker);
-   }
-
-   public static DamageSource anvilCannon(ServerLevel level, Entity anvil, Entity shooter) {
-      return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.ANVIL_CANNON), anvil, shooter);
    }
 
    public static DamageSource rpoLauncherBlast(ServerLevel level, Entity attacker) {
@@ -70,14 +42,6 @@ public final class AntarchyDamageSources {
 
    public static DamageSource herculesBeetleObliteration(ServerLevel level, Entity attacker) {
       return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.HERCULES_BEETLE_OBLITERATION), attacker);
-   }
-
-   public static DamageSource waterSoaked(Level level, @Nullable Entity directEntity, @Nullable Entity causingEntity) {
-      return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.WATER_SOAKED), directEntity, causingEntity);
-   }
-
-   public static DamageSource moonVacuum(ServerLevel level, @Nullable Entity causingEntity) {
-      return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(AntarchyDamageTypes.MOON_VACUUM), (Entity)null, causingEntity);
    }
 
    private AntarchyDamageSources() {

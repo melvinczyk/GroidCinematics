@@ -33,7 +33,6 @@ public class NaeusGraspRenderer extends EntityRenderer<NaeusGraspEntity> {
    private static final int[] CRACK = new int[]{14199039, 11563263, 9061856};
    private static final Vector3f SUN = (new Vector3f(-0.35F, 0.8F, 0.48F)).normalize();
    private static final float UNIT = 0.053125F;
-   private static final float ARM_TEXEL = 0.1F;
    private VertexConsumer out;
    private Matrix4f pose;
    private float lightLevel;

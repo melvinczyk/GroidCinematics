@@ -48,12 +48,6 @@ import net.minecraft.world.phys.Vec3;
 public class SkarrnRenderer
 extends MobRenderer<SkarrnEntity, SkarrnModel> {
     private static final ResourceLocation TEXTURE;
-    static final int GLOW_FRAMES = 24;
-    static final int BOLT_FRAMES = 12;
-    static final int BOLT_STAGES = 10;
-    static final float SLOT_TICKS = 9.0f;
-    static final float BOLT_SPEED = 0.9f;
-    static final float GLOW_PERIOD = 3.0f;
     private static final ResourceLocation[] GLOW;
     private static final ResourceLocation[][] BOLT;
 

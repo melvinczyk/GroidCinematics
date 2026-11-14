@@ -13,7 +13,6 @@ import vzling.lib.entity.mob.ai.skill.BaseSkill;
 
 public class ShootSkill extends BaseSkill<SoulSkeletonEntity> {
     public static final int ID = 1;
-    private static final float ARROW_INACCURACY = 8.0F;
 
     public ShootSkill() {
         super(1, 40, 9.0F, 0);
