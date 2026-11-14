@@ -42,19 +42,16 @@ import java.util.UUID;
 /**
  * The Memory Hall (docs/delve/MEMORY_HALL.md): the memory bosses' hub. An orb that opens a memory boss brings the player here in their own gear; they walk the
  * hall, pick a boss at its shrine, and fight it one on one ({@link Duel}) in its arena. Win or lose they come back to the Memory Flame; at the Flame they leave.
- * Souls, not tiers: the orb that opens the hall is banked as souls, every fight costs its boss's souls and a win pays more back, so the strong
- * bosses are saved up for. A boss once beaten offers its Ascended form (sneak at the altar): harder, its moves sharpened ({@link Ascend}); it costs
- * and pays more. The hall is one shared structure ({@code memory/hall}), placed once; the fights are on run plots.
+ * No ladder, no currency (2026-11-14): every altar is open and takes one orb rung (its shimmer is that orb's colour). Lay a fitting orb on it, step
+ * onto it, and the fight begins. A boss pays twice at most: its first win, then its first win Ascended (once beaten, every fight there is its Ascended
+ * form, {@link Ascend}). The orb is spent only by a paying win; a loss costs only time. No text tells the player what to do.
+ * The hall is one shared structure ({@code memory/hall}), placed once; the fights are on run plots.
  */
 public final class Hall {
     /** The hall structure's corner in the memory dimension: clear of the run plots (they reach z 2304 + 384). */
     static final BlockPos ORIGIN = new BlockPos(-58, 40, 4600);
     private static final int FIGHT_LIMIT = 20 * 60 * 15, CONFIRM_TICKS = 100;
     static final String LABEL_TAG = "groid.hall";
-    /** An orb banked at the hall's door, in souls: Artifact, Heirloom, Esoteric (an unquiet one half again). */
-    private static final int[] ORB_SOULS = {400, 900, 2000};
-    /** An Ascended fight costs this much more than the boss's souls; a win pays {@link #PAY} (first win {@link #FIRST}) times what was paid. */
-    static final double ASC_COST = 2.5, PAY = 1.4, FIRST = 2.0;
 
     /** A boss's shrine: {@code at} is where the player stands to use it (its lodestone), structure-relative in the file. */
     /**
@@ -65,7 +62,7 @@ public final class Hall {
     record Ground(List<ResourceLocation> templates, List<BlockPos> offsets, @Nullable ResourceLocation processors, int px, int pz, BlockPos size, boolean bossInside, int bx, int bz) {}
 
     /** {@code legend}: a Legendary Boss's id (added/legend): the fight is its Monument and trial (LegendArena), the legend stepping out of its statue. */
-    /** {@code souls}: what a fight costs; {@code world}: a world memory (the Devourer: open sky); {@code daylight}: fought by day (golden hour), unless its arena is a night one. */
+    /** {@code souls}: how hard the boss is (its altar's orb rung, {@link #need}); {@code world}: a world memory (the Devourer: open sky); {@code daylight}: fought by day (golden hour), unless its arena is a night one. */
     /**
      * A boss's own mod arena built whole (OwnArenas): {@code kind} "structure" (a jigsaw structure {@code id}; its centre the {@code marker} it carries or
      * {@code local} in its first piece), "tree" (the Tree of Light's crown) or "minotaur" (Asterion's catacomb arena, delve/MinotaurBout). The player starts
@@ -74,24 +71,19 @@ public final class Hall {
     record Own(String kind, @Nullable ResourceLocation id, @Nullable String marker, @Nullable BlockPos local, int px, int pz, int bx, int bz, boolean ownBoss) {}
 
     public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own) {
-        boolean sealed() {
+        public boolean sealed() {
             return boss == null || !ForgeRegistries.ENTITY_TYPES.containsKey(boss);
-        }
-
-        /** What a fight costs, its Ascended form or not. */
-        public int cost(boolean ascended) {
-            return ascended ? (int) Math.round(souls * ASC_COST) : souls;
         }
     }
 
     private static final class Visit {
         final UUID player;
-        OrbTier credit;                     // the orb that opened the hall, unspent; null once spent
-        final boolean unquiet;
-        @Nullable Shrine fighting, pending;
-        long pendingAt, leaveAt = -1, start;
-        int paid;                           // souls paid for the fight under way
-        boolean ascended, pendingAscended;
+        @Nullable Shrine fighting, staked;   // staked: the altar the player's orb lies on, waiting for them to step onto it
+        ItemStack stake = ItemStack.EMPTY;   // that orb: owed back until a paying win spends it
+        @Nullable UUID stakeShown;           // the orb's display over the altar
+        boolean ascended, pays;              // this fight: the Ascended form; a win pays (its first, or its first Ascended)
+        @Nullable UUID loot;                 // a paying win's boss: its own drops go to the player
+        long leaveAt = -1, start;
         int slot = -1, gone;
         boolean awaiting;                   // its summon brings it later (the Devourer's ritual): looked for each tick, up to 20 s
         BlockPos arena;
@@ -101,10 +93,8 @@ public final class Hall {
         @Nullable com.groid.cinematics.added.legend.arena.LegendArena.Fight legend;   // a legend's Monument: its boss steps out a moment after the start
         UUID boss;
 
-        Visit(UUID player, OrbTier credit, boolean unquiet) {
+        Visit(UUID player) {
             this.player = player;
-            this.credit = credit;
-            this.unquiet = unquiet;
         }
     }
 
@@ -262,21 +252,17 @@ public final class Hall {
                 e = found.get(0);
                 HEADS.put(s.at, e.getUUID());
             }
-            var glow = glow(s);                                                      // what holds it up: a shimmer under the head, its colour how dear it is
-            if (glow != null) mem.sendParticles(glow, s.at.getX() + 0.5, s.at.getY() + 1.3, s.at.getZ() + 0.5, 4, 0.15, 0.25, 0.15, 0.01);
+            float face = turn;
+            for (Visit v : VISITS.values()) {                                        // an orb on its altar: the head turns to the one who laid it
+                ServerPlayer p = v.staked == s && v.fighting == null ? mem.getServer().getPlayerList().getPlayer(v.player) : null;
+                if (p != null) face = (float) Math.atan2(p.getX() - (s.at.getX() + 0.5), p.getZ() - (s.at.getZ() + 0.5));
+            }
             CompoundTag t = e.saveWithoutId(new CompoundTag());
-            t.put("transformation", transform(turn, bob, s.sealed()));
+            t.put("transformation", transform(face, bob, s.sealed()));
             t.putInt("interpolation_duration", 20);
             t.putInt("start_interpolation", 0);
             e.load(t);
         }
-    }
-
-    @Nullable
-    private static net.minecraft.core.particles.ParticleOptions glow(Shrine s) {
-        if (s.sealed()) return null;
-        if (s.world) return ParticleTypes.REVERSE_PORTAL;
-        return s.souls < 200 ? ParticleTypes.END_ROD : s.souls < 400 ? ParticleTypes.SOUL_FIRE_FLAME : s.souls < 700 ? ParticleTypes.FLAME : ParticleTypes.WAX_ON;
     }
 
     private static void clearBox(ServerLevel mem, BlockPos a, BlockPos b) {
@@ -302,27 +288,39 @@ public final class Hall {
         if (mem == null) return false;
         ensure(mem);
         if (!Journal.save(p, tier, unquiet, orb, true)) return false;
-        VISITS.put(p.getUUID(), new Visit(p.getUUID(), null, unquiet));
-        Journal.settle(p);                                                          // the orb is banked as souls: nothing to give back
-        int got = bank(p, tier, unquiet);
+        VISITS.put(p.getUUID(), new Visit(p.getUUID()));
+        Journal.settle(p);                                                          // the orb is kept (MemoryOrb does not spend it here): nothing owed until one lies on an altar
         toFlame(p, mem);
-        p.displayClientMessage(Component.literal("+" + got + " souls · " + souls(p) + " in all").withStyle(ChatFormatting.GOLD), false);
-        title(p, Component.literal("The Memory Hall").withStyle(ChatFormatting.GOLD), Component.literal("Choose a memory at its shrine").withStyle(ChatFormatting.GRAY));
+        title(p, Component.literal("The Memory Hall").withStyle(ChatFormatting.GOLD), Component.empty());
         mem.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8f, 0.7f);
         return true;
     }
 
+    /** Puts {@code p} on solid ground beside the Flame (the bowl's bottom is uneven: the first spot round it, 2 to 4 blocks out, with room to stand), facing it. */
     private static void toFlame(ServerPlayer p, ServerLevel mem) {
-        BlockPos f = flame();
-        p.teleportTo(mem, f.getX() + 0.5, f.getY(), f.getZ() + 3.5, 180f, 10f);
+        BlockPos f = flame(), at = null;
+        search:
+        for (int r = 2; r <= 4; r++)
+            for (int[] d : new int[][]{{0, r}, {r, 0}, {0, -r}, {-r, 0}, {r, r}, {-r, r}, {r, -r}, {-r, -r}})
+                for (int dy = 1; dy >= -2; dy--) {
+                    BlockPos q = f.offset(d[0], dy, d[1]);
+                    if (mem.getBlockState(q.below()).isSolid() && mem.getBlockState(q).isAir() && mem.getBlockState(q.above()).isAir()) {
+                        at = q;
+                        break search;
+                    }
+                }
+        if (at == null) at = f.offset(0, 0, 3);
+        float yaw = (float) Math.toDegrees(Math.atan2(-(f.getX() - at.getX()), f.getZ() - at.getZ()));
+        p.teleportTo(mem, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 10f);
         p.fallDistance = 0;
     }
 
-    /** Leaves the hall: where they stood, the orb back if it was never spent. */
+    /** Leaves the hall: where they stood, an orb still on an altar back in the bag. */
     static void leave(ServerPlayer p) {
         Visit v = VISITS.remove(p.getUUID());
         if (v == null) return;
         if (v.fighting != null) endFight(p, v);
+        unstake(p, v);
         Duel.end(p);
         CompoundTag j = Journal.restore(p);
         if (j == null) return;
@@ -334,108 +332,116 @@ public final class Hall {
     static void loggedOut(ServerPlayer p) {
         Visit v = VISITS.remove(p.getUUID());
         if (v != null && v.fighting != null) endFight(p, v);
+        if (v != null) {
+            hideStake(p.server.getLevel(MemoryRealm.DIM), v);
+            v.stake = ItemStack.EMPTY;                                      // still owed in the journal: the next login gives it back
+        }
         Duel.end(p);
-        // the journal stays: at the next login MemoryRealm.loggedIn takes them back where they stood (with the orb, if it was never spent)
+        // the journal stays: at the next login MemoryRealm.loggedIn takes them back where they stood (with an orb that lay on an altar)
     }
 
     // ---- the shrines and the Flame ----
 
-    /** A right-click on a block in the hall: a shrine's stone or the Flame. True when it was one. */
+    /** A right-click on a block in the hall: an altar or the Flame. True when it was one. */
     public static boolean use(ServerPlayer p, BlockPos pos) {
         Visit v = VISITS.get(p.getUUID());
         if (v == null || v.fighting != null) return false;
         long now = p.server.overworld().getGameTime();
-        if (pos.equals(flame())) {
+        ServerLevel mem = p.serverLevel();
+        if (pos.equals(flame())) {                                            // rest; the Flame flares, and a second touch while it burns high takes you out
             if (v.leaveAt > 0 && now - v.leaveAt < CONFIRM_TICKS) {
+                mem.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_DEPLETE.get(), SoundSource.PLAYERS, 0.8f, 1f);
                 leave(p);
                 return true;
             }
             v.leaveAt = now;
             p.heal(p.getMaxHealth());
-            p.displayClientMessage(Component.literal("Rested. Use the Flame again to leave the hall.").withStyle(ChatFormatting.GOLD), true);
+            mem.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 40, 0.25, 0.9, 0.25, 0.02);
+            mem.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.PLAYERS, 0.8f, 1f);
             return true;
         }
         for (Shrine s : shrines()) {
             if (!s.at.equals(pos)) continue;
-            choose(p, v, s, now);
+            lay(p, v, s);
             return true;
         }
         return false;
     }
 
-    private static void choose(ServerPlayer p, Visit v, Shrine s, long now) {
-        if (s.sealed()) {
-            p.displayClientMessage(Component.literal(s.name + ": this memory is still forming.").withStyle(ChatFormatting.DARK_GRAY), true);
+    /** An orb laid on an altar: the one in hand, if the altar takes it. The boss's head turns to the player; stepping onto the altar begins the fight. */
+    private static void lay(ServerPlayer p, Visit v, Shrine s) {
+        ServerLevel mem = p.serverLevel();
+        ItemStack hand = p.getMainHandItem();
+        if (s.sealed() || !(hand.getItem() instanceof MemoryOrb o) || o.tier.ordinal() < need(s).ordinal()) {   // it will not take it: smoke, a dull click
+            mem.sendParticles(ParticleTypes.SMOKE, s.at.getX() + 0.5, s.at.getY() + 1.1, s.at.getZ() + 0.5, 8, 0.2, 0.1, 0.2, 0.01);
+            mem.playSound(null, s.at, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundSource.BLOCKS, 0.7f, 0.6f);
             return;
         }
-        Records.Rec r = Records.of(p.server, p.getUUID(), s.boss);
-        boolean asc = p.isShiftKeyDown();
-        if (asc && r.wins == 0) {
-            p.displayClientMessage(Component.literal("Its Ascended form wakes once you have beaten " + s.name + ".").withStyle(ChatFormatting.RED), true);
-            return;
+        if (v.staked == s) return;
+        unstake(p, v);                                                         // an orb on another altar comes back first
+        ItemStack one = hand.copyWithCount(1);
+        if (!p.getAbilities().instabuild) hand.shrink(1);
+        stake(p, v, s, one);
+    }
+
+    private static void stake(ServerPlayer p, Visit v, Shrine s, ItemStack orb) {
+        ServerLevel mem = p.serverLevel();
+        MemoryOrb o = (MemoryOrb) orb.getItem();
+        v.stake = orb;
+        v.staked = s;
+        Journal.stake(p, o.tier, o.unquiet, orb.getTag());
+        CompoundTag t = new CompoundTag();
+        t.putString("id", "minecraft:item_display");
+        t.put("item", orb.save(new CompoundTag()));
+        t.putString("item_display", "ground");
+        t.putString("billboard", "fixed");
+        EntityType.create(t, mem).ifPresent(e -> {
+            e.setPos(s.at.getX() + 0.5, s.at.getY() + 1.05, s.at.getZ() + 0.5);
+            e.addTag(LABEL_TAG);
+            mem.addFreshEntity(e);
+            v.stakeShown = e.getUUID();
+        });
+        mem.playSound(null, s.at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 1f, 0.8f);
+        mem.sendParticles(ParticleTypes.REVERSE_PORTAL, s.at.getX() + 0.5, s.at.getY() + 1.3, s.at.getZ() + 0.5, 30, 0.3, 0.3, 0.3, 0.05);
+    }
+
+    /** The orb on an altar back in the bag (walked away, lost, left): nothing owed. */
+    private static void unstake(ServerPlayer p, Visit v) {
+        if (!v.stake.isEmpty()) giveOrb(p, v.stake);
+        spend(p, v);
+    }
+
+    /** The orb is gone from the altar (into the bag, or spent by a win): its display off, the journal settled. */
+    private static void spend(ServerPlayer p, Visit v) {
+        boolean had = !v.stake.isEmpty();
+        v.stake = ItemStack.EMPTY;
+        v.staked = null;
+        hideStake(p.serverLevel(), v);
+        if (had) Journal.settle(p);
+    }
+
+    private static void hideStake(@Nullable ServerLevel mem, Visit v) {
+        if (mem != null && v.stakeShown != null) {
+            Entity e = mem.getEntity(v.stakeShown);
+            if (e != null) e.discard();
         }
-        int cost = s.cost(asc);
-        if (v.pending != s || v.pendingAscended != asc || now - v.pendingAt > CONFIRM_TICKS) {
-            v.pending = s;
-            v.pendingAscended = asc;
-            v.pendingAt = now;
-            Records.Rec ra = Records.of(p.server, p.getUUID(), ascended(s.boss));
-            Records.Rec shown = asc ? ra : r;
-            String rec = shown.wins > 0 ? "Best " + time(shown.best) + ", " + shown.wins + " won of " + shown.tries : shown.tries > 0 ? shown.tries + " tries, not yet won" : "Never faced";
-            p.displayClientMessage(Component.literal((asc ? "Ascended " : "") + s.name + " · " + rec + " · costs " + cost + " souls (you have " + souls(p) + "). Use again to enter.")
-                    .withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD), true);
-            return;
-        }
-        v.pending = null;
-        while (souls(p) < cost && bankFromBag(p)) { }                              // short: an orb from the bag is banked
-        if (souls(p) < cost) {
-            p.displayClientMessage(Component.literal("You need " + cost + " souls for this memory; you have " + souls(p) + ". Win cheaper memories, or bring an orb.").withStyle(ChatFormatting.RED), true);
-            return;
-        }
-        addSouls(p, -cost);
-        fight(p, v, s, cost, asc);
+        v.stakeShown = null;
+    }
+
+    /** True when {@code p} stands on {@code s}'s altar. */
+    private static boolean onAltar(ServerPlayer p, Shrine s) {
+        double dx = p.getX() - (s.at.getX() + 0.5), dz = p.getZ() - (s.at.getZ() + 0.5);
+        return dx * dx + dz * dz <= 0.8 && p.getY() >= s.at.getY() + 0.9 && p.getY() <= s.at.getY() + 2;
     }
 
     /** The record key of {@code boss}'s Ascended form. */
-    static ResourceLocation ascended(ResourceLocation boss) {
+    public static ResourceLocation ascended(ResourceLocation boss) {
         return new ResourceLocation(boss.getNamespace(), boss.getPath() + "_ascended");
     }
 
-    /** {@code p}'s banked souls. */
-    public static int souls(ServerPlayer p) {
-        return Records.get(p.server).souls.getOrDefault(p.getUUID(), 0);
-    }
-
-    static void addSouls(ServerPlayer p, int n) {
-        Records.get(p.server).souls.merge(p.getUUID(), n, (a, b) -> Math.max(0, a + b));
-        Records.changed(p.server);
-    }
-
-    /** Banks an orb of {@code tier}: its souls added; how many. */
-    static int bank(ServerPlayer p, OrbTier tier, boolean unquiet) {
-        int n = ORB_SOULS[tier.ordinal()] * (unquiet ? 3 : 2) / 2;
-        addSouls(p, n);
-        return n;
-    }
-
-    /** Banks the smallest memory orb in {@code p}'s bag. False when there is none. */
-    private static boolean bankFromBag(ServerPlayer p) {
-        int best = -1;
-        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-            ItemStack st = p.getInventory().getItem(i);
-            if (st.getItem() instanceof MemoryOrb o && (best < 0 || o.tier.ordinal() < ((MemoryOrb) p.getInventory().getItem(best).getItem()).tier.ordinal())) best = i;
-        }
-        if (best < 0) return false;
-        ItemStack st = p.getInventory().getItem(best);
-        int n = bank(p, ((MemoryOrb) st.getItem()).tier, false);
-        if (!p.getAbilities().instabuild) st.shrink(1);
-        p.displayClientMessage(Component.literal("An orb is banked: +" + n + " souls.").withStyle(ChatFormatting.GOLD), false);
-        return true;
-    }
-
-    /** The orb tier a fight of {@code souls} is worth in rewards. */
-    private static OrbTier worth(int souls) {
-        return souls < 300 ? OrbTier.ARTIFACT : souls < 700 ? OrbTier.HEIRLOOM : OrbTier.ESOTERIC;
+    /** The orb an altar takes, from how hard its boss is ({@code souls} in hall.json): Artifact, Heirloom or Esoteric; a world memory, Esoteric. */
+    public static OrbTier need(Shrine s) {
+        return s.world ? OrbTier.ESOTERIC : s.souls < 300 ? OrbTier.ARTIFACT : s.souls < 700 ? OrbTier.HEIRLOOM : OrbTier.ESOTERIC;
     }
 
     private static void giveOrb(ServerPlayer p, ItemStack s) {
@@ -444,14 +450,17 @@ public final class Hall {
 
     // ---- the fight ----
 
-    private static void fight(ServerPlayer p, Visit v, Shrine s, int paid, boolean asc) {
+    /** The fight at {@code s}: the boss as first met, or its Ascended form once beaten. */
+    private static void fight(ServerPlayer p, Visit v, Shrine s) {
         ServerLevel mem = p.server.getLevel(MemoryRealm.DIM);
         int slot = Plots.take();
         if (mem == null || slot < 0) {
-            addSouls(p, paid);
-            p.displayClientMessage(Component.literal("The memories are all taken. Try again in a moment."), true);
+            unstake(p, v);
             return;
         }
+        boolean asc = Records.of(p.server, p.getUUID(), s.boss).wins > 0;
+        v.pays = !asc || Records.of(p.server, p.getUUID(), ascended(s.boss)).wins == 0;
+        hideStake(mem, v);
         BlockPos o = Plots.origin(slot);
         boolean world = s.world;
         v.ascended = asc;
@@ -466,7 +475,6 @@ public final class Hall {
                 Vec3 at = v.legend.start();
                 p.teleportTo(mem, at.x, at.y, at.z, 0f, 0f);
                 v.fighting = s;
-                v.paid = paid;
                 v.boss = null;
                 v.start = p.server.overworld().getGameTime();
                 v.gone = 0;
@@ -481,8 +489,7 @@ public final class Hall {
             if (a.kind().equals("minotaur")) {
                 if (!com.groid.cinematics.memory.delve.MinotaurBout.begin(mem, p)) {
                     clear(mem, v, false);
-                    addSouls(p, paid);
-                    p.displayClientMessage(Component.literal("The Minotaur's arena is taken. Try again in a moment. Your souls are kept."), true);
+                    unstake(p, v);
                     return;
                 }
                 v.minotaur = true;
@@ -496,9 +503,8 @@ public final class Hall {
                 if (pl == null) {
                     GroidCinematics.LOG.warn("[hall] {}'s arena {} could not be placed", s.name, a.id());
                     clear(mem, v, false);
-                    addSouls(p, paid);
+                    unstake(p, v);
                     toFlame(p, mem);
-                    p.displayClientMessage(Component.literal("This memory would not come. Your souls are kept."), true);
                     return;
                 }
                 v.ownBox = pl.box();
@@ -510,7 +516,6 @@ public final class Hall {
             }
             if (boss == null && (a.ownBoss() || !s.summon.isEmpty())) {           // the arena's own script (or a slow summon) brings it: awaited
                 v.fighting = s;
-                v.paid = paid;
                 v.boss = null;
                 v.awaiting = true;
                 v.start = p.server.overworld().getGameTime();
@@ -530,7 +535,6 @@ public final class Hall {
             if (boss == null) boss = summon(mem, s, floor(mem, c.offset(s.ground.bx(), 0, s.ground.bz()), s.ground.size().getY()));
             if (boss == null && !s.summon.isEmpty()) {                            // a summon that takes its time: the fight begins, the boss is awaited
                 v.fighting = s;
-                v.paid = paid;
                 v.boss = null;
                 v.awaiting = true;
                 v.start = p.server.overworld().getGameTime();
@@ -549,13 +553,11 @@ public final class Hall {
         if (boss == null) {
             GroidCinematics.LOG.warn("[hall] {} could not be summoned; the orb is given back", s.boss);
             clear(mem, v, world);
-            addSouls(p, paid);
+            unstake(p, v);
             toFlame(p, mem);
-            p.displayClientMessage(Component.literal("This memory would not come. Your souls are kept."), true);
             return;
         }
         v.fighting = s;
-        v.paid = paid;
         v.boss = boss.getUUID();
         v.start = p.server.overworld().getGameTime();
         v.gone = 0;
@@ -576,8 +578,7 @@ public final class Hall {
 
     private static void announce(ServerPlayer p, ServerLevel mem, Shrine s, boolean asc) {
         if (s.daylight) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MemoryEntities.DAYLIGHT.get(), FIGHT_LIMIT + 20 * 60, 0, false, false, false));
-        title(p, Component.literal((asc ? "Ascended " : "") + s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.DARK_RED),
-                Component.literal("A memory, one on one").withStyle(ChatFormatting.GRAY));
+        title(p, Component.literal(s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.DARK_RED), Component.empty());
         mem.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, asc ? 0.6f : 0.8f);
     }
 
@@ -632,27 +633,54 @@ public final class Hall {
         return true;
     }
 
+    /**
+     * A win. Paying (the boss's first, or its first Ascended): the orb is spent for the orb's table (twice over Ascended), the boss's trophy head (gilded
+     * Ascended) and the boss's own loot. Any other win pays nothing and the orb comes back: only the record moves.
+     */
     private static void won(ServerPlayer p, Visit v) {
         Shrine s = v.fighting;
         long ticks = p.server.overworld().getGameTime() - v.start;
         boolean asc = v.ascended;
         Records.Rec r = Records.of(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss);
-        boolean first = r.wins == 0;
         r.wins++;
         if (r.best <= 0 || ticks < r.best) r.best = ticks;
-        int pay = (int) Math.round(v.paid * (first ? FIRST : PAY));
-        addSouls(p, pay);
-        for (ItemStack it : MemoryData.reward(worth(v.paid), v.unquiet, p.getRandom())) giveOrb(p, it);
+        Records.changed(p.server);
+        boolean paid = v.pays && !v.stake.isEmpty();
+        if (paid) {
+            MemoryOrb o = (MemoryOrb) v.stake.getItem();
+            for (int i = 0; i < (asc ? 2 : 1); i++) for (ItemStack it : MemoryData.reward(o.tier, o.unquiet, p.getRandom())) giveOrb(p, it);
+            var row = com.groid.cinematics.trophy.Trophies.of(s.boss);
+            if (row != null) {
+                ItemStack head = row.stack(null);
+                if (asc && !head.isEmpty()) {                                      // gilded: the Ascended trophy shines
+                    net.minecraft.nbt.ListTag ench = new net.minecraft.nbt.ListTag();
+                    ench.add(new CompoundTag());
+                    head.getOrCreateTag().put("Enchantments", ench);
+                }
+                if (!head.isEmpty()) giveOrb(p, head);
+            }
+            v.loot = v.boss;
+            spend(p, v);
+        }
         endFight(p, v);
-        title(p, Component.literal(asc ? "Ascended memory reclaimed" : "Memory reclaimed").withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD),
-                Component.literal(s.name + " · " + time(ticks) + " · +" + pay + " souls" + (first ? " · first time" : "")).withStyle(ChatFormatting.GRAY));
-        if (first && !asc) p.displayClientMessage(Component.literal(s.name + "'s Ascended form is awake: sneak at its altar.").withStyle(ChatFormatting.LIGHT_PURPLE), false);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8f, 1f);
+        title(p, Component.literal(s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD), Component.literal(time(ticks)).withStyle(ChatFormatting.GRAY));
+        p.level().playSound(null, p.blockPosition(), paid ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8f, 1f);
+    }
+
+    /** A paying win's boss dropping its loot (after its death, so after {@link #won}): the drops go to the player. */
+    static void loot(Entity boss, java.util.Collection<net.minecraft.world.entity.item.ItemEntity> drops) {
+        for (Visit v : VISITS.values())
+            if (boss.getUUID().equals(v.loot)) {
+                v.loot = null;
+                ServerPlayer p = boss.getServer() == null ? null : boss.getServer().getPlayerList().getPlayer(v.player);
+                if (p != null) for (var d : drops) giveOrb(p, d.getItem().copy());
+                return;
+            }
     }
 
     private static void lost(ServerPlayer p, Visit v, String why) {
         endFight(p, v);
-        title(p, Component.literal(why).withStyle(ChatFormatting.DARK_RED), Component.literal("Rest at the Flame").withStyle(ChatFormatting.GRAY));
+        title(p, Component.literal(why).withStyle(ChatFormatting.DARK_RED), Component.empty());
     }
 
     /** The fight is over: the clamp off, the boss and the arena gone, the player at the Flame, rested. */
@@ -667,9 +695,9 @@ public final class Hall {
         }
         p.heal(p.getMaxHealth());
         p.removeAllEffects();
+        unstake(p, v);                                                         // not spent by a paying win: the orb comes back
         v.fighting = null;
         v.boss = null;
-        v.paid = 0;
         v.ascended = false;
         v.awaiting = false;
     }
@@ -762,10 +790,7 @@ public final class Hall {
                     v.boss = b.getUUID();
                     if (b instanceof Mob m) m.setTarget(p);
                     start(p, b, v.ascended);
-                } else if (now - v.start > 20 * (v.ownBox != null ? 45 : 20)) {      // an arena's own script waits for the player to step in
-                    addSouls(p, v.paid);
-                    lost(p, v, "The memory would not come. Your souls are kept.");
-                }
+                } else if (now - v.start > 20 * (v.ownBox != null ? 45 : 20)) lost(p, v, "");   // an arena's own script waits for the player to step in
             } else if (v.fighting != null && v.boss == null && v.legend != null) {     // waiting for the legend to step out of its statue
                 LivingEntity b = v.legend.boss();
                 if (b != null) {
@@ -783,23 +808,55 @@ public final class Hall {
                 if (v.ascended && b instanceof LivingEntity le && le.isAlive()) Ascend.tick(le);
                 if (v.gone >= 60) won(p, v);                                // a death its event never showed: gone three seconds is a win
                 else if (now - v.start > FIGHT_LIMIT) lost(p, v, "Time ran out.");
-            } else if (clock % 40 == 0) {
-                for (Shrine s : shrines())                                   // the altars you have beaten burn for you; an Ascended win, violet
-                    if (!s.sealed() && Records.of(server, p.getUUID(), s.boss).wins > 0)
-                        mem.sendParticles(p, Records.of(server, p.getUUID(), ascended(s.boss)).wins > 0 ? ParticleTypes.WITCH : ParticleTypes.SOUL_FIRE_FLAME, true,
-                                s.at.getX() + 0.5, s.at.getY() + 1.1, s.at.getZ() + 0.5, 6, 0.25, 0.3, 0.25, 0.01);
-                for (Shrine s : shrines())                                   // near a shrine: whose it is, in the action bar (no text hangs in the hall)
-                    if (p.blockPosition().distSqr(s.at) <= 12) {
-                        boolean beaten = !s.sealed() && Records.of(server, p.getUUID(), s.boss).wins > 0;
-                        String what = s.sealed() ? "still forming" : s.cost(false) + " souls" + (beaten ? " · Ascended " + s.cost(true) + " (sneak)" : "") + " · you have " + souls(p);
-                        p.displayClientMessage(Component.literal(s.name).withStyle(ChatFormatting.GOLD).append(Component.literal(" · " + what).withStyle(ChatFormatting.GRAY)), true);
-                        break;
-                    }
+            } else if (v.staked != null) {                                    // an orb on an altar: step onto it to go in, walk off and it comes back
+                if (onAltar(p, v.staked)) fight(p, v, v.staked);
+                else if (p.position().distanceToSqr(Vec3.atCenterOf(v.staked.at)) > 10 * 10) {
+                    mem.playSound(null, v.staked.at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.6f, 0.5f);
+                    unstake(p, v);
+                }
+            } else if (clock % 10 == 0) {
+                altarStates(p, mem);
                 BlockPos f = flame();
                 mem.sendParticles(ParticleTypes.SOUL, f.getX() + 0.5, f.getY() + 0.8, f.getZ() + 0.5, 2, 0.3, 0.4, 0.3, 0.01);
                 if (p.getY() < ORIGIN.getY() - 20) toFlame(p, mem);           // fell off the cliff: the Flame takes you back
             }
         }
+    }
+
+    /**
+     * What each altar shows this player, in fire, never words: not yet beaten, a faint shimmer in the colour of the orb it takes (brighter while they hold
+     * one that fits, close by); beaten, soul fire; beaten Ascended, violet.
+     */
+    private static void altarStates(ServerPlayer p, ServerLevel mem) {
+        OrbTier holding = p.getMainHandItem().getItem() instanceof MemoryOrb o ? o.tier : null;
+        for (Shrine s : shrines()) {
+            if (s.sealed()) continue;
+            double x = s.at.getX() + 0.5, y = s.at.getY() + 1.1, z = s.at.getZ() + 0.5;
+            if (Records.of(p.server, p.getUUID(), ascended(s.boss)).wins > 0) mem.sendParticles(p, ParticleTypes.WITCH, true, x, y, z, 2, 0.25, 0.3, 0.25, 0.01);
+            else if (Records.of(p.server, p.getUUID(), s.boss).wins > 0) mem.sendParticles(p, ParticleTypes.SOUL_FIRE_FLAME, true, x, y, z, 2, 0.25, 0.3, 0.25, 0.01);
+            else {
+                OrbTier need = need(s);
+                boolean fits = holding != null && holding.ordinal() >= need.ordinal() && p.blockPosition().distSqr(s.at) <= 8 * 8;
+                int c = need.color;
+                var dust = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f), fits ? 1.4f : 0.8f);
+                mem.sendParticles(p, dust, true, x, y, z, fits ? 6 : 1, 0.2, 0.15, 0.2, 0);
+            }
+        }
+    }
+
+    /** Dev: lays an orb of {@code tier} on {@code s} and steps onto it (the fight begins). */
+    public static void devStart(ServerPlayer p, Shrine s, OrbTier tier) {
+        Visit v = VISITS.get(p.getUUID());
+        if (v == null || v.fighting != null) return;
+        unstake(p, v);
+        stake(p, v, s, Orbs.stack(tier, false));
+        fight(p, v, s);
+    }
+
+    /** Dev: the orb lying on an altar, or EMPTY. */
+    public static ItemStack devStake(ServerPlayer p) {
+        Visit v = VISITS.get(p.getUUID());
+        return v == null ? ItemStack.EMPTY : v.stake;
     }
 
     /** Dev ({@code -Pautoshot=duel}): {@code boss} counted as beaten once. */

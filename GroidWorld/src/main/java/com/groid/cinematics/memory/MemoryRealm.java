@@ -129,7 +129,7 @@ public final class MemoryRealm {
         com.groid.cinematics.memory.delve.Facet facet = orb.isEmpty() ? null : com.groid.cinematics.memory.delve.Facet.of(orb);
         if (kind == null && (pact > 0 || facet != null) && com.groid.cinematics.memory.delve.Delve.available()) kind = Kind.DELVE;
         if (!force && !Unlock.open(server)) return no(p, "The memories do not stir.");
-        if (Hall.in(p)) return no(p, "Choose a shrine: an orb is spent only when you step through one.");
+        if (Hall.in(p)) return false;                                                           // in the hall an orb is laid on a shrine, not used
         if (RUNS.containsKey(p.getUUID()) || p.level().dimension().equals(DIM)) return no(p, "You are already in a memory.");
         if (Journal.exists(p)) return no(p, "Your last run has not finished closing. Log out and back in.");
         ServerLevel mem = server.getLevel(DIM);
