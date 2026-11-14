@@ -1,4 +1,4 @@
-"""Makes the mod's textures smaller on disk and in the jar (0.242.0). Two passes:
+"""Makes the mod's textures smaller on disk and in the jar (0.243.0). Two passes:
 
 1. Lossless: every .png is saved again at the strongest zlib setting, and as a palette PNG when it has 256 colours or fewer (the game reads those the
    same: every pixel still decodes to the same RGBA); kept only when the pixels are identical and the file is under 97% of what it was.

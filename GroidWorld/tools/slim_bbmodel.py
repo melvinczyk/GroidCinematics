@@ -1,4 +1,4 @@
-"""Strips the Exo Mechs' Blockbench models (assets/exo_mech/models/native/*.bbmodel) down to what the game reads (0.242.0). The mod ships its raw
+"""Strips the Exo Mechs' Blockbench models (assets/exo_mech/models/native/*.bbmodel) down to what the game reads (0.243.0). The mod ships its raw
 .bbmodel project files and parses them when the game starts (added/exomech/NativeGeometry, NativeRig); most of each file is editor state.
 
     python tools/slim_bbmodel.py [--dry]        (from GroidWorld/)

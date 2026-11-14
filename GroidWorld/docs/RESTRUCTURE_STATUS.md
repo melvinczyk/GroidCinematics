@@ -114,7 +114,7 @@ them) and extended (see `docs/CINEMATIC_ENGINE.md`). `GroidWorld/` (modid `groid
   methods repeated word for word outside `added/` found about 400 lines in all; what is left of it is pose-model `rot`/`pos` and scene-script helpers
   inside separate optional compats.
 
-## The jar diet of 2026-11-14 (0.242.0): 185 MB to 144 MB
+## The jar diet of 2026-11-14 (0.243.0): 185 MB to 144 MB
 
 What the jar is made of was measured first (compressed size per folder: `unzip -lv`), because the folder sizes on disk mislead: the Exo Mechs' 49 MB of
 models were 11 MB in the jar, the 120 MB of structures 25 MB.

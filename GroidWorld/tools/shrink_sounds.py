@@ -1,4 +1,4 @@
-"""Re-encodes the mod's sound effects smaller (0.242.0): mono for anything up to 20 s (an entity sound must be mono to fade with distance; stereo
+"""Re-encodes the mod's sound effects smaller (0.243.0): mono for anything up to 20 s (an entity sound must be mono to fade with distance; stereo
 ones played at full volume everywhere), 44.1 kHz at most, Vorbis q3. A file is replaced only if the result is under 90% of it.
 
     uv run --with soundfile --with numpy python tools/shrink_sounds.py [--dry]        (from GroidWorld/)
