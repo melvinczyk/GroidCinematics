@@ -67,7 +67,8 @@ Record decisions there, not here.
   the engine alone (its own `CinematicEngine/run/`).
   Autoshot hides the GUI (F1) for clean frames; `-Pautoshotgui` keeps it. Look at the frames before calling it done
   (from `GroidWorld/`: `python tools/sheet.py <glob> out.png`, `python tools/make_preview.py <scene> out.mp4`).
-- Jar size: audio is most of it. Music is Vorbis q3 (`tools/make_*_music.py`). Never re-encode the shipped voice
+- Jar size (144 MB at 0.242.0; measure with `unzip -lv`, not folder sizes): after porting a mod's assets run `tools/shrink_sounds.py`,
+  `tools/shrink_textures.py` and, for Blockbench-file models, `tools/slim_bbmodel.py` (docs/RESTRUCTURE_STATUS.md, the jar diet). Audio is most of it. Music is Vorbis q3 (`tools/make_*_music.py`). Never re-encode the shipped voice
   takes: they are already lossy, and a q2 pass over them (2026-10-28) sounded awful and was reverted.
 - Worktrees (only when a branch will not do): `git worktree add ../GroidCinematics-<task> -b claude/<task>`; `libs/` may be a symlink there,
   never commit it. Never put one inside the repo (`.claude/worktrees/` copies were the "mods inside the mod").
