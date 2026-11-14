@@ -1,4 +1,4 @@
-897	
+899	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -101,7 +101,7 @@
 1	 %s scale %s at %s;
 1	 %s=(%.1f %.1f %.1f)
 2	 '
-32	 (
+33	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
@@ -1168,7 +1168,7 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-83	)
+85	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1214,8 +1214,9 @@
 1	+-*/^
 1	+1 heart
 1	+=
-35	,
+36	,
 95	, 
+2	, IN BLOCKS
 1	, Paladin third (untouched) 
 1	, a player's 50 took 
 2	, about 
@@ -1228,10 +1229,12 @@
 1	, before armor. 0 means no limit.
 1	, below you
 1	, block entity 
+1	, body 
 1	, body %.0f head %.0f yaw %.0f
 3	, camera is 
 2	, chance 
 1	, chunks drawn 
+2	, clear
 1	, client body at 
 1	, critical
 1	, dest=
@@ -1242,6 +1245,7 @@
 1	, fighting 
 1	, food 
 1	, gone. Well done.
+1	, ground 
 1	, hands drawn 
 1	, healed 
 1	, heard only silence or noise: 
@@ -1317,7 +1321,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-53	-
+54	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1878,7 +1882,7 @@
 1	9sweep_mad
 1	9x5
 33	:
-52	: 
+53	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1887,6 +1891,7 @@
 1	: \\"
 1	: a particle's life is a number or a range, not a curve
 1	: absorption (
+1	: after 30 s at y 
 1	: after the idle reset 
 1	: as summoned          
 1	: as written
@@ -1899,21 +1904,24 @@
 1	: food (
 1	: found 
 1	: generated 
+1	: gone
 1	: gone after 
 1	: hands drawn by Player Animator 
 1	: health (
 2	: history sampler not allocated 
 1	: in a delve
 1	: in the overworld, alive
-1	: its arena is cleared
+1	: its arena is cleared (
 1	: max health (
 1	: no 
 1	: no boss from the structure alone, placing its mob piece  
 1	: no boss left behind
+1	: no ground at 
 1	: no layer named '
 1	: no layers
 1	: no points while held (
 1	: no skills learned while held (
+1	: no such mob
 1	: no tree modifier left on the player (
 1	: not a living entity
 1	: not in this game (mod absent or id different)
@@ -1925,6 +1933,7 @@
 1	: saved state keys 
 1	: scenes after reset = 
 1	: scenes before reset = 
+1	: sealed at y 
 1	: selected slot (
 1	: set 5 cows and 3 zombies round the resident
 1	: sound '
@@ -5461,6 +5470,7 @@
 1	ON_BITE: his bite only. ANY_DAMAGE: body contact, lasers and fireball impacts
 1	OPEN
 1	OPEN (forced)
+1	OUT
 1	Oath
 6	Objective
 1	Obsidian is a friend. Lava is not.
@@ -6052,6 +6062,7 @@
 1	SPEAR
 1	STABILITY
 1	STATS/ALERT
+1	STILL IN
 3	STILL THE DUMMY
 1	STILL THERE
 1	STOP/PAUSE
@@ -8204,6 +8215,9 @@
 1	[swapcheck] {}: bread={}/{} sword={}/{} totem={}/{} offhand={} -> {}
 1	[swapcheck] {}: sword={}/{} beef={}/{} pearl={}/{} hand={} -> {}
 1	[swapcheck] {}: totem={}/{} offhand={} -> {}
+1	[temper] {} blocked {} (target {}, home {}, nav done {})
+1	[temper] {} dug {} blocks
+1	[temper] {} moved out to {}
 1	[tremor] move {} at {} blocks, swimming {}
 1	[trophies] {}'s {} unowned trophies are now theirs
 1	[trophy] groid_trophies.json unreadable: {}
@@ -14060,6 +14074,8 @@
 1	entity_translucent_cull
 1	entity_translucent_emissive_cull
 1	entity_translucent_emissive_cull_depth
+1	entomb
+5	entomb 
 2	entrance
 1	entranceDarknessStrength
 1	entranceInvulnerableTicks
@@ -16033,6 +16049,7 @@
 1	groid_roamer
 1	groid_skill_hold
 2	groid_standard
+4	groid_stuck
 1	groid_tithe
 1	groid_torch
 1	groid_trial_mob
@@ -16044,11 +16061,12 @@
 1	groid_wisp_owned
 1	groid_world_apex
 1	groid_wrath
-7	groidcine.autoshot
+8	groidcine.autoshot
 1	groidcine.autoshotgui
 5	groidcine.debug
 1	groidcine.delvesteps
 2	groidcine.delvetheme
+1	groidcine.densonly
 1	groidcine.duelnew
 8	groidcine.fightlog
 2	groidcine.foesmatch
@@ -16058,6 +16076,7 @@
 1	groidcine.refrooms
 1	groidcine.roomname
 1	groidcine.roomset
+1	groidcine.temperlog
 1	groidcine.wisptrace
 1	groidcine_actor
 1	groidcine_autoreset
@@ -16225,9 +16244,11 @@
 6	groidcinematics:m3h_amphibianambient
 6	groidcinematics:m3h_arzu_damage
 6	groidcinematics:m3h_arzuroar
+1	groidcinematics:m3h_arzuros
 9	groidcinematics:m3h_bari_damage
 4	groidcinematics:m3h_bariroar
 15	groidcinematics:m3h_basar_damage
+1	groidcinematics:m3h_basarios
 4	groidcinematics:m3h_basaroar
 6	groidcinematics:m3h_boulderroll
 2	groidcinematics:m3h_chargebiped
@@ -16395,6 +16416,7 @@
 6	groidcinematics:um_entity.zinogre.heavy
 2	groidcinematics:um_entity.zinogre.hurt
 8	groidcinematics:um_entity.zinogre.idle
+1	groidcinematics:um_great_jagras
 1	groidcinematics:veilkeeper
 2	groidcinematics:viewdummy
 1	groidcinematics:voice.azazel.blip
@@ -21021,7 +21043,7 @@
 2	nobody likes you
 1	nocine
 2	noise
-46	none
+47	none
 1	none loaded
 1	nonesuch
 1	nonexistent
@@ -21390,7 +21412,7 @@
 5	overlay
 4	overpressure
 1	override
-2	overworld
+3	overworld
 1	overworld/earth
 1	overworld/royalty
 4	own
@@ -27903,7 +27925,7 @@
 1	wusp
 1	wut
 1	wyd
-27	x
+28	x
 4	x 
 2	x64
 3	x86_64
