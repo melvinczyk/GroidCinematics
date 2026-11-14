@@ -76,6 +76,8 @@ variants = [
    [ph(0.5, "The cells freeze over.", ["storm"], hazard=True, adds=2)], bar=False),
  v("malkuth_frozen", "Malkuth", "The Frozen Crown", "fdbosses:malkuth", "boss", "frost", ["barrage", "nova"],
    [ph(0.5, "The prison answers its crown.", ["storm"], hazard=True)], bar=False, hard=True),
+ v("frostbitten_colossus", "Frostbitten Colossus", "Lord of the Lower Halls", "legendary_monsters:frostbitten_golem", "boss", "frost", ["slam", "field", "nova"],
+   [ph(0.6, "The lower halls freeze over.", ["barrage"], hazard=True), ph(0.3, "It stops to chant.", ["rite"], every=60)], bar=False),
  v("rime_aptrgangr", "Rime-Bound Aptrgangr", "Jailer of the Deep Cells", "cataclysm:aptrgangr", "miniboss", "frost", ["slam", "lance"],
    [ph(0.5, "It calls the prisoners.", ["barrage"], adds=2)], bar=False),
  v("frostbitten_warden", "Frostbitten Golem", "Keeper of the Lower Halls", "legendary_monsters:frostbitten_golem", "miniboss", "frost", ["slam", "field"],
@@ -357,7 +359,7 @@ MORE = {
 # pack mobs that are a set's families were demoted to its elites (themes.json); their v() lines stay for re-use.
 rosters = {
  "frozen": {"element": "frost", "minibosses": ["rime_executioner", "frozen_mutant", "frozen_sentinel"], "guardians": ["rime_executioner", "frozen_mutant", "frozen_sentinel"],
-            "bosses": ["frost_sentinel", "rime_yeti", "malkuth_frozen"], "nemeses": ["frostbitten_warden", "rime_yeti"],
+            "bosses": ["frost_sentinel", "rime_yeti", "frostbitten_colossus", "malkuth_frozen"], "nemeses": ["frostbitten_warden", "rime_yeti"],
             "squads": common(["Ice Wall", "Cell Keeper", "Wolf Pack", "Frost-Mended", "Cold Snare", "Prisoners", "Watch Tower", "Warden's Guard"])},
  "tomb": {"element": "curse", "minibosses": ["tomb_crab", "mummified_aptrgangr", "tomb_gladiator", "tomb_wadjet", "tomb_trawler", "tomb_emperor_scorpion"], "guardians": ["tomb_crab", "mummified_aptrgangr", "tomb_gladiator", "tomb_wadjet"],
           "bosses": ["dune_sentinel_tomb", "cursed_pharaoh", "sirok_tomb"], "nemeses": ["sand_husk"],

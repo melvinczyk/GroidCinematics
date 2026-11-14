@@ -1,4 +1,4 @@
-830	
+831	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -1767,7 +1767,7 @@
 1	9sweep_mad
 1	9x5
 33	:
-49	: 
+50	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1947,6 +1947,7 @@
 1	A Wisp that is fed up with its player (cruelty, insults, harming the harmless) may stop hiding them from Helvar: their heat rises, and at worst it lets one of his envoys find them. Off: it only sulks and refuses.
 1	A bastion
 1	A beggar, of no city
+1	A blacksmith works here: right-click him
 1	A boss fight is abandoned when no player has fought the boss (hurt it, struck or shot at it or its end crystals, or been hit by it) for this many minutes and no fighter is near it: the boss heals to full and its fighters see Fight Abandoned. A fight with a fighter beside the boss is never abandoned this way.
 1	A boss fight is also abandoned when nobody has been near the boss or where the fight started for this many seconds (a fighter who died lately counts as on the way back).
 1	A boss? I'll hover near the exit. Supportively.
@@ -2102,6 +2103,7 @@
 2	After Helvar
 1	After a boss dies (and its cutscenes end), tell each fighter their fight time, their damage share when two or more fought, and \\"Soloed\\" for a solo.
 2	After the Enforcer
+1	After three minutes it hits harder every second.
 1	After what you said? Cute.
 1	Again. Of course.
 1	Again? You're running out of new ones.
@@ -2260,6 +2262,7 @@
 9	At
 1	At 1.0 that is 
 1	At dawn after an Eye night, faint blue script drifts across the clouds for a minute (a tally of the kept that night; atmosphere only).
+1	At the ceiling. Reforge: 
 1	At the limit the oldest is retired to make room for the new one.
 1	Atbasic
 4	Attack
@@ -2368,6 +2371,7 @@
 1	Belly Flop
 1	Belly Slam
 1	Below 1 makes him tankier without changing his health bar, which is
+1	Below a tenth of its health it goes berserk.
 2	Berserk
 1	Best
 1	Best 
@@ -2397,6 +2401,8 @@
 3	BlackBonePhase
 2	BlackHoleCooldownTicks
 1	BlackSunCollapseHandler
+1	Blacksmith
+1	Blacksmith: up to 
 2	Blaze Sweep
 1	Blazing Edict
 1	Blazing. Past the point where a plain rider comes. If he sends one now, it's the Pale Rider.
@@ -3763,6 +3769,7 @@
 1	Haunted
 1	He also reads names in battle. Your soul first, in a big host any name in the book.
 1	He arrives asking to be let in, like Cortés to the Papons. Don't let him.
+1	He cannot work that
 1	He cheated death. Again.
 1	He fell, just another body in a great pile. But eventually he awoke, crawling out from underneath the others.
 1	He fled the Nether. He's not going back easily.
@@ -4275,6 +4282,7 @@
 1	Ignored in dimensions with no open sky anywhere, like the End and the Nether,
 1	Immortal, and sealed, and now free. I hope he finds a name.
 2	Impacted
+1	Impatient
 1	Imperial Halo spear
 1	ImperialHaloBarrageHandler
 1	In I go. Say 'wisp, stop' to get me out.
@@ -4331,8 +4339,10 @@
 1	It hunts for something sealed. Keep moving.
 1	It hunts you and only you. I'll try to look supportive.
 1	It is heavy. Everything is slow now.
+1	It is losing patience
 1	It knows where you went. Another is coming through.
 1	It lost your scent. It's gone, for now.
+1	It makes its last stand
 1	It marked you! Break its guard, quick!
 1	It marked you. They are coming for you now.
 1	It never loses you. Past 110 blocks it rides the soul road. Fell the horse, then mind the knight.
@@ -4484,7 +4494,7 @@
 2	LandingCooldown
 2	Last
 1	Last 
-1	Last Stand
+2	Last Stand
 7	LastAttackState
 1	LastHurtByMob
 1	LastHurtByPlayer
@@ -4907,7 +4917,7 @@
 26	Neck
 25	Neck2
 27	Neck3
-7	Need 
+8	Need 
 1	Needs 
 1	Needs a key
 2	Nether
@@ -5113,6 +5123,7 @@
 1	Nothing alive within 32 blocks. Quiet.
 1	Nothing an altar called within 96.
 1	Nothing but blue for ages.
+1	Nothing here to work
 1	Nothing hostile. Just 
 1	Nothing hunts you.
 1	Nothing in your hand. I'd feel safer if there were.
@@ -6642,6 +6653,7 @@
 1	Titan of the End. Be ready for what comes after.
 1	Titan worship makes him bold.
 1	Titans don't tire.
+1	To 
 1	Tobyy
 4	Told
 1	Told 
@@ -8273,7 +8285,7 @@
 1	af_gmeteor
 1	affectsTerrain
 1	affirmative
-17	affix_data
+19	affix_data
 2	affixes
 1	afraid
 1	after a blow from nothing
@@ -11952,6 +11964,7 @@
 1	delve/draugr/slam
 1	delve:
 1	delve:kit:armor
+1	delve:kit:aspect
 1	delve:kit:dmg
 1	delve:kit:hp
 1	delve:kit:speed
@@ -20786,7 +20799,7 @@
 9	rare
 1	rare_material
 1	rarely
-17	rarity
+18	rarity
 1	rate
 8	rathalos
 1	rathalos.animation.json

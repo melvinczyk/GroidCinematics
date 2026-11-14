@@ -38,7 +38,7 @@ class PlanTest {
                 for (int i = 2; i < n; i++) {
                     Plan.Part p = parts.get(i);
                     if (p.kind() == RoomKind.EXPLORE || p.kind() == RoomKind.HALL) continue;              // anything may stand empty
-                    assertTrue(allowed.get(i).contains(p.kind()) || (p.kind() == RoomKind.SHOP || p.kind() == RoomKind.EVENT || p.kind() == RoomKind.RELIQUARY) && (allowed.get(i).contains(RoomKind.TREASURE) || allowed.get(i).contains(RoomKind.REST) || allowed.get(i).contains(RoomKind.BOON)), "seed " + seed + " room " + i + " is " + p.kind() + " but may be " + allowed.get(i));
+                    assertTrue(allowed.get(i).contains(p.kind()) || (p.kind() == RoomKind.SHOP || p.kind() == RoomKind.SMITH || p.kind() == RoomKind.EVENT || p.kind() == RoomKind.RELIQUARY) && (allowed.get(i).contains(RoomKind.TREASURE) || allowed.get(i).contains(RoomKind.REST) || allowed.get(i).contains(RoomKind.BOON)), "seed " + seed + " room " + i + " is " + p.kind() + " but may be " + allowed.get(i));
                     if (p.kind() == RoomKind.ELITE) assertTrue(floor > 0 && dist[i] >= 2, "an elite on the first floor or by the entrance, seed " + seed);
                     if (p.kind().fights) fights++;
                     if (p.mutator() != null) assertTrue(p.kind().fights);

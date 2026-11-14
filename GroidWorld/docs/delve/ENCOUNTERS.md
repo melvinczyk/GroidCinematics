@@ -235,3 +235,7 @@ elites or families only; the Hazmat Brute and Stone-Skinned Giant are out; Gilde
 a second Prowler in their own sets) are off the rosters. A miniboss's entity is no longer one of its set's elites (nor a family, where the set
 has another of its role). Minibosses now: Frozen 2, Tomb 5, Copper 2, Stone 4, Magnetic 4, Toxic 4, Keep 4, Asterion 4, Draugr 6, Dwemer 5,
 Sanctum 6; hue-shift types among them are placeholders until a set has four real ones.
+
+## Aspects (0.229.0)
+
+Boss rules are now Aspects (`Fight.BossRule`): Attended, Warded, Scorched, Relentless, plus **Impatient** (three minutes in, its damage ramps 2% a second) and **Last Stand** (under a tenth of its health it goes berserk). One a run, two at Pact 8; Impatient and Last Stand never come together. Frozen's finals gained the Frostbitten Colossus. Plan: `docs/proposals/DELVE_DEPTH.md`.

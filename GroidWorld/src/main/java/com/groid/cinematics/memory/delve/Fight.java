@@ -58,13 +58,20 @@ final class Fight {
         ATTENDED("Attended", "Calls foes at two thirds and one third."),
         WARDED("Warded", "Untouchable at each threshold until the wardstones are struck apart."),
         SCORCHED("Scorched", "Fire falls across the room; watch the rings."),
-        RELENTLESS("Relentless", "Learns a new trait at each threshold.");
+        RELENTLESS("Relentless", "Learns a new trait at each threshold."),
+        SOFT_ENRAGE("Impatient", "After three minutes it hits harder every second."),
+        LAST_STAND("Last Stand", "Below a tenth of its health it goes berserk.");
 
         final String label, desc;
 
         BossRule(String label, String desc) {
             this.label = label;
             this.desc = desc;
+        }
+
+        /** Aspects that undo each other: the enrage clock and the last stand both rewrite the boss's pace. */
+        boolean clashes(List<BossRule> held) {
+            return (this == SOFT_ENRAGE && held.contains(LAST_STAND)) || (this == LAST_STAND && held.contains(SOFT_ENRAGE));
         }
     }
 
@@ -937,6 +944,7 @@ final class Fight {
             phase++;
             threshold(p);
         }
+        aspects(p);
         if (rules.contains(BossRule.WARDED) && boss.mob.getTags().contains(Spawner.WARDED)) {
             nests(p);
             if (nestsLeft() == 0) {
@@ -953,6 +961,32 @@ final class Fight {
             level.playSound(null, p.blockPosition(), SoundEvents.TNT_PRIMED, SoundSource.HOSTILE, 0.8f, 1.1f);
         }
     }
+
+    private int aspectT;
+    private boolean berserk;
+
+    /** The Aspects that lean on the fight itself (the two that have no threshold): an enrage clock and a last stand. */
+    private void aspects(ServerPlayer p) {
+        if (kit == null) return;
+        aspectT++;
+        if (rules.contains(BossRule.SOFT_ENRAGE) && aspectT >= ENRAGE_AT && aspectT % 20 == 0) {
+            if (aspectT == ENRAGE_AT) {
+                level.playSound(null, boss.mob.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.4f, 0.6f);
+                host.say(p, "It is losing patience");
+            }
+            kit.pressure(1f + Math.min(1f, (aspectT - ENRAGE_AT) / 20 * 0.02f), 1f);
+        }
+        if (rules.contains(BossRule.LAST_STAND) && !berserk && boss.mob.getHealth() < boss.mob.getMaxHealth() * 0.1f) {
+            berserk = true;
+            kit.pressure(1.5f, 0.6f);
+            level.playSound(null, boss.mob.blockPosition(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 1.6f, 0.8f);
+            level.sendParticles(ParticleTypes.ANGRY_VILLAGER, boss.mob.getX(), boss.mob.getY() + boss.mob.getBbHeight() * .6, boss.mob.getZ(), 20, 0.8, 0.8, 0.8, 0.1);
+            host.say(p, "It makes its last stand");
+        }
+    }
+
+    /** Ticks of a boss fight before an Impatient boss starts to ramp (three minutes: the fight is built to last 150 s). */
+    private static final int ENRAGE_AT = 3600;
 
     private void threshold(ServerPlayer p) {
         level.playSound(null, boss.mob.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 1f, 0.8f);

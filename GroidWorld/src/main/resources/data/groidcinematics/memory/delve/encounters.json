@@ -275,6 +275,39 @@
       "hard": true
     },
     {
+      "id": "frostbitten_colossus",
+      "name": "Frostbitten Colossus",
+      "title": "Lord of the Lower Halls",
+      "entity": "legendary_monsters:frostbitten_golem",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [
+        "slam",
+        "field",
+        "nova"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "The lower halls freeze over.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "It stops to chant.",
+          "moves": [
+            "rite"
+          ],
+          "every": 60
+        }
+      ],
+      "bar": false
+    },
+    {
       "id": "rime_aptrgangr",
       "name": "Rime-Bound Aptrgangr",
       "title": "Jailer of the Deep Cells",
@@ -3557,6 +3590,7 @@
       "bosses": [
         "frost_sentinel",
         "rime_yeti",
+        "frostbitten_colossus",
         "malkuth_frozen"
       ],
       "nemeses": [

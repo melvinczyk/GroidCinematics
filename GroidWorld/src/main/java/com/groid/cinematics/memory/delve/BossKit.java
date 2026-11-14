@@ -60,7 +60,8 @@ final class BossKit {
     /** Tags: a staggered boss takes 1.5x ({@link DelveEvents}); a variant's id, for its skin ({@link DelveSkins}). */
     static final String EXPOSED = "delve_exposed";
     private static final UUID SPEED = UUID.nameUUIDFromBytes("delve:kit:speed".getBytes()), HP = UUID.nameUUIDFromBytes("delve:kit:hp".getBytes()),
-            DMG = UUID.nameUUIDFromBytes("delve:kit:dmg".getBytes()), ARMOR = UUID.nameUUIDFromBytes("delve:kit:armor".getBytes());
+            DMG = UUID.nameUUIDFromBytes("delve:kit:dmg".getBytes()), ARMOR = UUID.nameUUIDFromBytes("delve:kit:armor".getBytes()),
+            ASPECT = UUID.nameUUIDFromBytes("delve:kit:aspect".getBytes());
     private static final int INTRO = 50, WARD_TIME = 600, STAGGER = 90;
 
     private enum Shape { CIRCLE, RING, LINE, FIELD, SAFE }
@@ -98,6 +99,8 @@ final class BossKit {
     private final List<Vec3> safe = new ArrayList<>();
     private int t, phase, every, nextMove = INTRO + 40, busyUntil, exposedUntil = -1, riteUntil = -1, wardUntil = -1, nextHazard = -1;
     private float riteFrom;
+    /** An Aspect's pressure (Fight.BossRule): its moves hit {@code rage}x as hard and come {@code haste}x as often. */
+    private float rage = 1f, haste = 1f;
     @Nullable private Encounters.Move last;
     private boolean hazard;
 
@@ -287,14 +290,22 @@ final class BossKit {
             }
         }
         busyUntil = end;
-        nextMove = end + every - Math.min(every / 2, depth * 2);
+        nextMove = end + Math.round((every - Math.min(every / 2, depth * 2)) * haste);
     }
 
     private int pullAt = -1, chargeAt = -1;
     @Nullable private Vec3 chargeTo;
 
+    /** An Aspect leans on the fight: moves hit {@code rage}x as hard, come {@code haste}x as far apart (below 1 is sooner); its own blows too. */
+    public void pressure(float rage, float haste) {
+        this.rage = rage;
+        this.haste = haste;
+        mod(Attributes.ATTACK_DAMAGE, ASPECT, rage - 1, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        mod(Attributes.MOVEMENT_SPEED, ASPECT, Math.min(0.3, 1 / haste - 1), AttributeModifier.Operation.MULTIPLY_TOTAL);
+    }
+
     private float dmg() {
-        return (float) ((4 + depth * 0.45) * v.damage() * (v.tier() == Encounters.Tier.BOSS ? 1.25 : 1));
+        return (float) ((4 + depth * 0.45) * v.damage() * (v.tier() == Encounters.Tier.BOSS ? 1.25 : 1) * rage);
     }
 
     private void field(Vec3 at, double rad, int warn, int life, float dmg) {
