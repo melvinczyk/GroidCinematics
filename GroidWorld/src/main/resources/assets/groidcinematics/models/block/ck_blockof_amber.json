@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "groidcinematics:block/ck/block_of_amber",
+    "particle": "groidcinematics:block/ck/block_of_amber"
+  },
+  "render_type": "translucent"
+}

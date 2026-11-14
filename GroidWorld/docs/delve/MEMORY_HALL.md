@@ -34,6 +34,11 @@ twice at most and nothing can be ground. No text ever tells the player what to d
 - **Losing costs time only:** death, time out (15 min), a fight that cannot start, or leaving: back at the Flame, rested, the orb back. A crash or
   logout: the journal owes it back.
 
+Added 2026-11-14 (appended to `hubedit.py`'s roster so no earlier altar moved): the **Abyssal Warden** (Warden Reborn; a Heirloom orb, the plain plot)
+and **the Cruncher** (The Creaking Forest; an Artifact orb, fought in its own boss room, `creaking/boss_room`, sealed for the plot: its dome's gaps
+capped and its rim closed, since its near blow throws you up and its blink lands it up to 8 blocks off). Next: Vaskar's Bestiary's Skarrn,
+Deep Mother and Ice Colossus, and the Exo Mechs.
+
 Every ported boss with a boss bar is here except the KOTM kaiju and the Antarchy royals (the owner's call, 2026-11-13: they stay world beasts).
 
 ## An altar

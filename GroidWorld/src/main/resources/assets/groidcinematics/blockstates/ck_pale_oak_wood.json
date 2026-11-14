@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "groidcinematics:block/ck_pale_oak_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "groidcinematics:block/ck_pale_oak_wood"
+    },
+    "axis=z": {
+      "model": "groidcinematics:block/ck_pale_oak_wood",
+      "x": 90
+    }
+  }
+}

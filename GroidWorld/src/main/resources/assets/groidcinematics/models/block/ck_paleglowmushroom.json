@@ -1,0 +1,9 @@
+{
+  "parent": "groidcinematics:block/ck_custom_flover",
+  "textures": {
+    "all": "groidcinematics:block/ck/flover",
+    "particle": "groidcinematics:block/ck/flover",
+    "0": "groidcinematics:block/ck/flover"
+  },
+  "render_type": "translucent"
+}

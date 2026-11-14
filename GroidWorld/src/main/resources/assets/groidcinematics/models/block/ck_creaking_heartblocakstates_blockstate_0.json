@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ck/creaking_heart_top_no_anim",
+    "up": "groidcinematics:block/ck/creaking_heart_top_no_anim",
+    "north": "groidcinematics:block/ck/creaking_heart_no_anim",
+    "east": "groidcinematics:block/ck/creaking_heart_no_anim",
+    "south": "groidcinematics:block/ck/creaking_heart_no_anim",
+    "west": "groidcinematics:block/ck/creaking_heart_no_anim",
+    "particle": "groidcinematics:block/ck/creaking_heart_no_anim"
+  },
+  "render_type": "solid"
+}

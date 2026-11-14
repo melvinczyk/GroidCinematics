@@ -93,6 +93,8 @@ public final class HandMobs {
         com.groid.cinematics.added.mebahel.MebahelBoot.init(modBus);                 // Mebahel's Dwarven Automatons and Draugr, Fabric -> Forge (added/mebahel; docs/delve/MEBAHEL.md)
         com.groid.cinematics.added.dodo.DodoBoot.init(modBus);                       // Dodo's Mobs' Dead Horn (added/dodo; docs/delve/MEBAHEL.md)
         com.groid.cinematics.added.mythology.MythologyBoot.init(modBus);             // Mobs of Mythology's Automaton (added/mythology; docs/delve/MEBAHEL.md)
+        com.groid.cinematics.added.warden.WardenBoot.init(modBus);                   // the Abyssal Warden (Warden Reborn, MIT): a memory boss (added/warden; docs/THIRD_PARTY.md)
+        com.groid.cinematics.added.creaking.CkBoot.init(modBus);                     // the Cruncher (The Creaking Forest, GPLv3): a memory boss (added/creaking; docs/THIRD_PARTY.md)
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());
             e.put(CHARIOT.get(), com.groid.cinematics.openhand.caravan.CaravanChariot.attributes().build());

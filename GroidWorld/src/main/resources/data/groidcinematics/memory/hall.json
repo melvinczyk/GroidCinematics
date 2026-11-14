@@ -513,6 +513,52 @@
     16,
     77
    ]
+  },
+  {
+   "boss": "groidcinematics:wr_abyssal_warden",
+   "name": "Abyssal Warden",
+   "souls": 450,
+   "pos": [
+    55,
+    17,
+    67
+   ],
+   "summon": "groid wr summon"
+  },
+  {
+   "boss": "groidcinematics:ck_creaking_bossfight",
+   "name": "The Cruncher",
+   "souls": 280,
+   "pos": [
+    77,
+    16,
+    70
+   ],
+   "summon": "groid ck summon cruncher",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:creaking/boss_room",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     28,
+     19,
+     28
+    ],
+    "player": [
+     14,
+     23
+    ],
+    "boss": [
+     14,
+     14
+    ],
+    "boss_inside": false
+   }
   }
  ]
 }

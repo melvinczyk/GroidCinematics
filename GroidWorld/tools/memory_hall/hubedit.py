@@ -112,6 +112,8 @@ ROSTER = [  # boss entity id, label, souls (what a fight costs: by how hard it i
     ("groidcinematics:lb_herobrine", "Herobrine", 800), ("groidcinematics:lb_null", "Null", 800), ("groidcinematics:lb_entity_303", "Entity 303", 800),
     ("groidcinematics:lb_notch", "Notch", 850), ("groidcinematics:lb_naeus", "Naeus", 850), ("groidcinematics:lb_blackbone", "BlackBone", 850),
     ("groidcinematics:devourer_head", "Devourer of Gods", 1200), ("", "Thunder King", 0),
+    # added after the hall was laid out: appended so every earlier altar keeps its place
+    ("groidcinematics:wr_abyssal_warden", "Abyssal Warden", 450), ("groidcinematics:ck_creaking_bossfight", "The Cruncher", 280),
 ]
 FLAME = (64, 9, 71)       # the bowl's bottom, where Firelink's bonfire is
 ALTAR = "lodestone"       # one block: the stone you use; the boss's head turns over it

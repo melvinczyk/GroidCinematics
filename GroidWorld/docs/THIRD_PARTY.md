@@ -55,6 +55,18 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
   the venom and despair shelters), plus the four fire blocks they set, four effects and eight particles. Seven procedures FernFlower could not decompile (`new Vec3; .<init>`:
   the jump and dash moves) were decompiled with CFR instead. Not ported: items (so no drops: loot is Groid's), the Citadel Guardian, the Marble Extruder, the rest of the mod.
   `/groid cf summon agony_soul|marble_guardian|deep_darkest_spawn|deep_darkest_spawn_two`, `/groid cf cleanup`; dev frames `-Pautoshot=portedmem`.
+- **Warden Reborn** by jastkub (2.0.1, GeckoLib, MIT, docs/notices/NOTICE-wardenreborn.txt; 2026-11-14): the **Abyssal Warden** as a memory boss with his own AI,
+  `added/warden`, ids `groidcinematics:wr_*`, by `tools/port_warden.py`: the slam, sonic boom, spikes, burrow, soul beam, echo, seize, leap, grasp, soul
+  harvest, shrieker totems and Sculk Spawn, the Sculk Daze, screen shake and his boss bar. His Forge config is fixed values (`WRConfig`). Cut: the
+  replacement of every vanilla Warden and its Ancient City cooldowns, the Abyssal Talon (his loot is echo shards), Yazz's Dungeons compat, his music, and the
+  three action-bar lines ("stand still", "it heard you", "strike to break free": no text tells the player what to do). `/groid wr summon|cleanup`.
+- **The Creaking Forest** by Citron (1.1.0, MCreator, GPLv3, docs/notices/NOTICE-creakingforest.txt; 2026-11-14): **the Cruncher** (its fight,
+  `creaking_bossfight`) as a memory boss with its own AI procedures, `added/creaking`, ids `groidcinematics:ck_*`, by `tools/port_memory_mobs.py creaking`:
+  its near and far blows, shockwave, the nerves in the floor, the falling ceiling, the Creakings it calls (plain, tall, crawling), the weak point it bares,
+  Hallucination; the amber flies; its boss room (`tools/port_creaking_arena.py`) and the 18 blocks it is built of. Hand-written in place of the original:
+  its MCreator variables (per level, in memory; the player capability is never attached), the wandering Cruncher's tick and Contamination (empty: no pale
+  dimension). Cut: the pale dimension and its portal block, the creaking heart's and amber log's block entities and GUI (plain blocks here), items, world
+  gen. **GPLv3**: before Groid World is published anywhere, take this out or publish under the GPLv3. `/groid ck summon cruncher`, `/groid ck cleanup`.
 - **Ember and Icicle** (0.2.4, MCreator, All Rights Reserved; used on the owner's instruction for the private pack, 2026-11-13): two memory bosses ported 1:1
   with their own AI, `added/ember`, ids `groidcinematics:ei_*`, by `tools/port_memory_mobs.py ember`: the **Ice Sentinel** (its shield, missiles, spike bombs,
   ice beam, high spikes, blizzard; Cryo) and the **Fire Gargoyle** (magma balls and beam, fire tornado, meteors, the ancient flame circle; Eternal Flame), their
