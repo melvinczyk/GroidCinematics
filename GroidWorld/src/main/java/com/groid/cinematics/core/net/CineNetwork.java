@@ -420,10 +420,11 @@ public final class CineNetwork {
             for (int x : new int[]{m.floor(), m.floors(), m.fragments(), m.done(), m.quota(), m.fights(), m.foes(), m.boons(), m.curses()}) b.writeVarInt(x);
             b.writeBoolean(m.open());
             b.writeBoolean(m.fighting());
+            b.writeUtf(m.setId());
         }, b -> {
             boolean active = b.readBoolean();
             String theme = b.readUtf(), room = b.readUtf(), mut = b.readUtf();
-            return new DelveHud(active, theme, room, mut, b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readBoolean());
+            return new DelveHud(active, theme, room, mut, b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readBoolean(), b.readUtf());
         }, DelveHud::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, Choose.class, (m, b) -> {
             b.writeVarInt(m.entity());
@@ -797,7 +798,7 @@ public final class CineNetwork {
     public record PickCard(String kind, net.minecraft.world.item.ItemStack icon, String name, int color, int tier, String label, String text, java.util.List<String> tags, String note) {}
 
     /** What a delve's HUD shows, top left: the room set, the floor, Fragments, how many fight rooms are cleared against the quota that opens the way, where the player is and what it holds. {@code active} false takes it down. */
-    public record DelveHud(boolean active, String theme, String room, String mutator, int floor, int floors, int fragments, int done, int quota, int fights, int foes, int boons, int curses, boolean open, boolean fighting) {
+    public record DelveHud(boolean active, String theme, String room, String mutator, int floor, int floors, int fragments, int done, int quota, int fights, int foes, int boons, int curses, boolean open, boolean fighting, String setId) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ui.DelveHud.set(this)));
             ctx.get().setPacketHandled(true);

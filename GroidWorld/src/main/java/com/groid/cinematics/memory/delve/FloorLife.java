@@ -151,7 +151,8 @@ final class FloorLife {
         java.util.Collections.shuffle(quiet, new java.util.Random(r.nextLong()));
         for (int i = 0; i < Math.min(2, quiet.size()); i++) challenge(quiet.get(i), i == 0 ? r.nextBoolean() : !challenges.get(0).braziers.isEmpty());
         lock(floor);
-        patrols(floor, 1 + floorNo, p);
+        patrols(floor, 2 + 2 * floorNo, floorNo, p);
+        lurkers(floor, floorNo, p);
         total = walls.size() + challenges.size() + (locked != null ? 1 : 0);
         bonusAt = floor.rooms.get(1).center;
         int calm = 0;
@@ -281,7 +282,35 @@ final class FloorLife {
         }
     }
 
-    private void patrols(Floor floor, int n, ServerPlayer p) {
+    /** The halls, passages and quiet rooms were dead (2026-11-13): a few foes stand in each, idle until the player comes near. */
+    private final List<Mob> lurk = new ArrayList<>();
+
+    private void lurkers(Floor floor, int floorNo, ServerPlayer p) {
+        int made = 0;
+        for (Floor.Chamber c : floor.rooms) {
+            if (c.idx < 2 || c.calm || c == locked || c.low.size() < 30) continue;
+            int n = switch (c.kind) {
+                case HALL -> 2 + r.nextInt(3);
+                case EXPLORE -> 1 + r.nextInt(3);
+                case PASSAGE -> r.nextInt(3) == 0 ? 1 : 0;
+                case EVENT, TREASURE -> 1 + r.nextInt(2);
+                default -> 0;
+            };
+            for (int i = 0; i < n; i++) {
+                BlockPos at = c.low.get(r.nextInt(c.low.size()));
+                if (at.distSqr(c.center) < 4 && c.low.size() > 8) continue;
+                Mob m = host.spawn(at, false, p);
+                if (m != null) {
+                    m.setTarget(null);
+                    lurk.add(m);
+                    made++;
+                }
+            }
+        }
+        com.groid.cinematics.GroidCinematics.LOG.info("[delve-life] floor {}: {} lurkers", floorNo + 1, made);
+    }
+
+    private void patrols(Floor floor, int n, int floorNo, ServerPlayer p) {
         List<BlockPos> halls = new ArrayList<>();
         for (Floor.Chamber c : floor.rooms) if (c.idx >= 2 && !c.kind.fights && !c.calm && c != locked) halls.add(c.center);
         if (halls.size() < 3) return;
@@ -290,7 +319,7 @@ final class FloorLife {
             int start = r.nextInt(halls.size());
             for (int k = 0; k < 3; k++) route.add(halls.get((start + k * Math.max(1, halls.size() / 3)) % halls.size()));
             Patrol pt = new Patrol(route);
-            for (int k = 0, m = 2 + r.nextInt(3); k < m; k++) {
+            for (int k = 0, m = 3 + r.nextInt(3) + Math.min(2, floorNo); k < m; k++) {
                 Mob mob = host.spawn(route.get(0), false, p);
                 if (mob != null) {
                     mob.setTarget(null);
@@ -484,6 +513,8 @@ final class FloorLife {
     void clear() {
         for (Patrol pt : patrols) for (Mob m : pt.mobs) m.discard();
         for (Mob m : mimics) m.discard();
+        for (Mob m : lurk) m.discard();
+        lurk.clear();
         for (Challenge ch : challenges) for (Mob m : ch.called) m.discard();
         patrols.clear();
         mimics.clear();

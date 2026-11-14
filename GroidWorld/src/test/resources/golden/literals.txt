@@ -1,4 +1,4 @@
-824	
+829	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -7465,6 +7465,7 @@
 1	[delve-flow] floor {} room {}
 1	[delve-flow] {}
 1	[delve-life] floor {}: {} breakables, {} traps, {} cracked walls, {} challenges, locked {}, {} patrols, {} calm of {} rooms
+1	[delve-life] floor {}: {} lurkers
 1	[delve]   not reached: {}
 1	[delve] Apotheosis loot unavailable ({}): gear stays plain
 1	[delve] cannot read classes.json
@@ -7496,6 +7497,9 @@
 1	[delve] room {} ({}) has nowhere to stand
 1	[delve] room {} has no template {}
 1	[delve] room {}: variant {} is missing or does not match it
+1	[delve] set {}: boss {} is not registered, left out
+1	[delve] set {}: elite {} is not registered, left out
+1	[delve] set {}: mob {} is not registered, left out
 1	[delve] set {}: seal {} is not a block here, using stone bricks
 1	[delve] the Minotaur could not be woken; the run is called off and the orb given back
 1	[delve] the Minotaur is gone ({})
@@ -8232,6 +8236,7 @@
 1	alerting
 1	alerts
 26	alexscaves
+1	alexscaves:
 1	alexscaves:acid
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:fissile_core|minecraft:magma_cream
@@ -8331,7 +8336,22 @@
 1	am i safe
 1	am i your friend
 3	ambient
-2	ambient.soul_sand_valley.additions
+1	ambient.basalt_deltas.additions
+3	ambient.basalt_deltas.loop
+1	ambient.blizzard
+8	ambient.cave
+1	ambient.ice_maze.loop
+1	ambient.nether_wastes.additions
+1	ambient.nether_wastes.loop
+1	ambient.ship_horn
+3	ambient.soul_sand_valley.additions
+1	ambient.soul_sand_valley.black_ice_glaciers.loop
+1	ambient.soul_sand_valley.loop
+2	ambient.soul_sand_valley.mood
+2	ambient.vent_mire.loop
+2	ambient.vent_mire.mood
+1	ambient.warped_forest.additions
+1	ambient.warped_forest.loop
 3	amd64
 2	amethyst_shard
 1	amethyst_shell_barroth
@@ -8760,6 +8780,7 @@
 1	aptrgangr
 3	aqua
 1	aqua_affinity
+1	aquamirae:
 4	arbiter
 1	arbitrary
 1	arc
@@ -8773,7 +8794,7 @@
 2	archaicPhase
 2	archaicRaidAlive
 2	archaicRaidTotal
-5	archaion
+6	archaion
 1	archaion Path: [length=
 1	archaion/ancient_keep/main_path
 1	archaion/arena_mainhall
@@ -8971,7 +8992,7 @@
 2	asshole
 2	assists
 1	assume
-4	asterion
+5	asterion
 1	asterion/
 1	asterion:minotaur
 1	asterion:minotaur_axe
@@ -9903,6 +9924,7 @@
 7	block.iron_door.close
 2	block.iron_trapdoor.close
 2	block.soul_sand.step
+1	block.thin_black_ice.cracking
 1	block.wool.step
 2	block/barrel_door
 1	block/blackstone_axon.png
@@ -10986,7 +11008,7 @@
 1	coopScaling
 2	coordinates
 1	coords
-5	copper
+6	copper
 3	copper_monstrosity
 1	copy
 1	coral_golem
@@ -12000,7 +12022,7 @@
 1	dragonritual
 1	dragonwake
 1	dragonwings
-4	draugr
+5	draugr
 1	draugr_
 1	draugr_ambient_1
 1	draugr_ambient_2
@@ -12161,7 +12183,7 @@
 1	dwarven_spider_mining
 1	dwarven_spider_summoning_staff
 1	dwarven_spider_walk
-4	dwemer
+5	dwemer
 1	dwemer_
 1	dwemer_axe
 1	dwemer_dagger
@@ -13363,6 +13385,9 @@
 1	forget this spot
 1	forgive me
 1	forgive_after
+1	forlorn_hollows_ambience
+1	forlorn_hollows_ambience_additions
+1	forlorn_hollows_ambience_mood
 1	form>~churn
 1	form>~spin
 2	format
@@ -13462,7 +13487,7 @@
 1	frostmaw
 1	frostvein
 1	froze
-2	frozen
+3	frozen
 1	fuck
 1	fuck off
 1	fuck you
@@ -15724,7 +15749,7 @@
 1	icecream
 1	icespikemarkermodel
 15	icon
-60	id
+63	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -17537,7 +17562,10 @@
 1	magma_block
 1	magma_surge
 2	magma_wave
-2	magnetic
+3	magnetic
+1	magnetic_caves_ambience
+1	magnetic_caves_ambience_additions
+1	magnetic_caves_ambience_mood
 3	magnetic_ring2
 2	magnetic_ring3
 2	magnitude
@@ -17885,7 +17913,7 @@
 2	mind
 7	mine
 52	minecraft
-3	minecraft:
+4	minecraft:
 9	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
 4	minecraft:ambient.basalt_deltas.loop
@@ -18588,6 +18616,7 @@
 1	nether_star
 1	nether_wart
 5	netherexp
+1	netherexp:
 1	netherexp:banshee=2
 2	netherexp:gold_glimmer
 1	netherexp:red_smoke
@@ -20670,7 +20699,7 @@
 1	salute
 3	salvo
 1	samurai
-7	sanctum
+8	sanctum
 1	sanctumEnvoy
 1	sanctumEnvoyChanceMultiplier
 1	sanctumEnvoyCooldownMinutes
@@ -21969,7 +21998,7 @@
 2	stone_bricks
 4	stone_crack
 2	stone_hoe
-1	stone_labyrinth
+2	stone_labyrinth
 1	stone_pickaxe
 1	stone_shovel
 2	stone_sword
@@ -23461,7 +23490,7 @@
 2	token_type_ids
 3	told
 2	toll
-1	tomb
+2	tomb
 2	tomorrow
 1	tomorrow's
 1	tone
@@ -23549,7 +23578,10 @@
 6	tower
 2	tower_attack
 1	town
-2	toxic
+3	toxic
+1	toxic_caves_ambience
+1	toxic_caves_ambience_additions
+1	toxic_caves_ambience_mood
 4	tp 
 1	tp @e[tag=fxcam,limit=1] %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	tp @e[type=alexscaves:luxtructosaurus,limit=1] 

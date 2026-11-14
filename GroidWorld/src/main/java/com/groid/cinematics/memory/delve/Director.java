@@ -81,11 +81,11 @@ final class Director {
     }
 
     /**
-     * A fight's worth of foes at {@code depth} (2026-11-12: was 6 + 1.6 a depth, two or three foes a room; the owner asked for real fights). A normal room
+     * A fight's worth of foes at {@code depth} (2026-11-12: was 6 + 1.6 a depth, two or three foes a room; the owner asked for real fights; 2026-11-13: 19 + 2.3 a depth, raised again for more). A normal room
      * now buys six to nine of the cheap ones on the first floor, more and dearer deeper down; {@link #sizeMult} scales it to the room.
      */
     static double budget(int depth, boolean unquiet) {
-        return (19 + depth * 2.3) * (unquiet ? 1.3 : 1.0);
+        return (24 + depth * 2.8) * (unquiet ? 1.3 : 1.0);
     }
 
     /** More foes for more floor: a small room a little over half, a great hall nearly half again. */

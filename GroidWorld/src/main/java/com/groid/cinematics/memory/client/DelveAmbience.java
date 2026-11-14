@@ -1,0 +1,158 @@
+package com.groid.cinematics.memory.client;
+
+import com.groid.cinematics.GroidCinematics;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * A delve's air, client side: each room set plays the ambience of the pack mod whose place it resembles (Alex's Caves for the toxic and magnetic caves, Aquamirae's
+ * blizzard for the frozen prison, Nether Expansion's vents for copper, and so on): a loop that eases in under the whole run, a mood sound now and then from somewhere
+ * near, and a sparse extra. Their sound events are read from the other mods at run time, nothing is copied; one that is not installed is left out.
+ * Minecraft's own music is already silenced in the memory dimension ({@link DreadMusic}).
+ */
+@Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+public final class DelveAmbience {
+    /** A set's air: loops (event, volume), then one-shot moods and additions. */
+    private record Air(List<Loop> loops, List<String> moods, List<String> extras) {}
+
+    private record Loop(String event, float vol) {}
+
+    private static Loop l(String e, float v) {
+        return new Loop(e, v);
+    }
+
+    private static final String AC = "alexscaves:", AQ = "aquamirae:", NX = "netherexp:", MC = "minecraft:";
+    private static final Map<String, Air> AIR = Map.ofEntries(
+            Map.entry("toxic", new Air(List.of(l(AC + "toxic_caves_ambience", 0.9F)), List.of(AC + "toxic_caves_ambience_mood"), List.of(AC + "toxic_caves_ambience_additions"))),
+            Map.entry("magnetic", new Air(List.of(l(AC + "magnetic_caves_ambience", 0.9F)), List.of(AC + "magnetic_caves_ambience_mood"), List.of(AC + "magnetic_caves_ambience_additions"))),
+            Map.entry("tomb", new Air(List.of(l(AC + "forlorn_hollows_ambience", 0.85F)), List.of(AC + "forlorn_hollows_ambience_mood"), List.of(AC + "forlorn_hollows_ambience_additions"))),
+            Map.entry("frozen", new Air(List.of(l(AQ + "ambient.blizzard", 0.55F), l(AQ + "ambient.ice_maze.loop", 0.6F)), List.of(NX + "block.thin_black_ice.cracking", AQ + "ambient.ship_horn"), List.of(MC + "ambient.cave"))),
+            Map.entry("copper", new Air(List.of(l(NX + "ambient.vent_mire.loop", 0.9F)), List.of(NX + "ambient.vent_mire.mood"), List.of(MC + "ambient.cave"))),
+            Map.entry("dwemer", new Air(List.of(l(NX + "ambient.vent_mire.loop", 0.6F), l(MC + "ambient.basalt_deltas.loop", 0.4F)), List.of(NX + "ambient.vent_mire.mood"), List.of(MC + "ambient.cave"))),
+            Map.entry("sanctum", new Air(List.of(l(MC + "ambient.soul_sand_valley.loop", 0.8F)), List.of(MC + "ambient.soul_sand_valley.mood"), List.of(MC + "ambient.soul_sand_valley.additions"))),
+            Map.entry("draugr", new Air(List.of(l(NX + "ambient.soul_sand_valley.black_ice_glaciers.loop", 0.8F)), List.of(MC + "ambient.soul_sand_valley.mood"), List.of(MC + "ambient.cave"))),
+            Map.entry("archaion", new Air(List.of(l(MC + "ambient.basalt_deltas.loop", 0.7F)), List.of(MC + "ambient.cave"), List.of(MC + "ambient.basalt_deltas.additions"))),
+            Map.entry("asterion", new Air(List.of(l(MC + "ambient.nether_wastes.loop", 0.7F)), List.of(MC + "ambient.cave"), List.of(MC + "ambient.nether_wastes.additions"))),
+            Map.entry("stone_labyrinth", new Air(List.of(l(MC + "ambient.warped_forest.loop", 0.7F)), List.of(MC + "ambient.cave"), List.of(MC + "ambient.warped_forest.additions"))));
+    private static final Air DEFAULT = new Air(List.of(l(MC + "ambient.basalt_deltas.loop", 0.6F)), List.of(MC + "ambient.cave"), List.of());
+
+    private static String set = "";
+    private static boolean on, fighting;
+    private static final List<Layer> LAYERS = new ArrayList<>();
+    private static String playing = "";
+    private static int moodIn = 200, extraIn = 120;
+
+    private DelveAmbience() {}
+
+    /** From the delve's HUD packet: whether a run is on, its room set, and whether a fight is. */
+    public static void update(boolean active, String setId, boolean inFight) {
+        on = active;
+        set = setId == null ? "" : setId;
+        fighting = inFight;
+    }
+
+    private static SoundEvent event(String id) {
+        ResourceLocation rl = new ResourceLocation(id);
+        return ForgeRegistries.SOUND_EVENTS.containsKey(rl) ? ForgeRegistries.SOUND_EVENTS.getValue(rl) : null;
+    }
+
+    /** One loop: eased toward {@code goal}, stopped when it has faded out and is over. */
+    private static final class Layer extends AbstractTickableSoundInstance {
+        final float full;
+        boolean over;
+
+        Layer(SoundEvent ev, float full) {
+            super(ev, SoundSource.AMBIENT, RandomSource.create());
+            this.full = full;
+            looping = true;
+            delay = 0;
+            volume = 0.001F;
+            relative = true;
+            attenuation = SoundInstance.Attenuation.NONE;
+        }
+
+        @Override
+        public void tick() {
+            float goal = over ? 0F : fighting ? full * 0.55F : full;
+            volume = Mth.clamp(goal > volume ? Math.min(goal, volume + 0.004F) : Math.max(goal, volume - 0.01F), 0F, 1F);
+            if (over && volume <= 0.002F) stop();
+        }
+
+        @Override
+        public boolean canStartSilent() {
+            return true;
+        }
+    }
+
+    private static void oneShot(Minecraft mc, List<String> ids, float vol) {
+        if (ids.isEmpty() || mc.player == null) return;
+        SoundEvent ev = event(ids.get(mc.player.getRandom().nextInt(ids.size())));
+        if (ev == null) return;
+        RandomSource r = mc.player.getRandom();
+        double a = r.nextDouble() * Math.PI * 2, d = 6 + r.nextDouble() * 10;
+        mc.getSoundManager().play(new SimpleSoundInstance(ev, SoundSource.AMBIENT, vol, 0.9F + r.nextFloat() * 0.2F, RandomSource.create(),
+                mc.player.getX() + Math.cos(a) * d, mc.player.getY() + r.nextDouble() * 3 - 1, mc.player.getZ() + Math.sin(a) * d));
+    }
+
+    @SubscribeEvent
+    public static void tick(TickEvent.ClientTickEvent e) {
+        if (e.phase != TickEvent.Phase.END) return;
+        var mc = Minecraft.getInstance();
+        boolean live = on && mc.level != null && mc.player != null && !mc.isPaused();
+        if (!live) {
+            for (Layer l : LAYERS) l.over = true;
+            if (!on || mc.level == null) {
+                LAYERS.clear();
+                playing = "";
+            }
+            return;
+        }
+        Air air = AIR.getOrDefault(set, DEFAULT);
+        if (!playing.equals(set)) {                                                            // a new run, or a new set: the old air fades, the new one comes in
+            for (Layer l : LAYERS) l.over = true;
+            LAYERS.clear();
+            for (Loop lp : air.loops()) {
+                SoundEvent ev = event(lp.event());
+                if (ev == null) continue;
+                Layer layer = new Layer(ev, lp.vol());
+                LAYERS.add(layer);
+                mc.getSoundManager().play(layer);
+            }
+            playing = set;
+            moodIn = 100 + mc.player.getRandom().nextInt(200);
+            extraIn = 60 + mc.player.getRandom().nextInt(200);
+        } else {
+            for (int i = 0; i < LAYERS.size(); i++) if (LAYERS.get(i).isStopped() && !LAYERS.get(i).over) {                 // a loop the sound engine dropped (a world change): bring it back
+                Loop lp = air.loops().stream().filter(x -> event(x.event()) != null).skip(i).findFirst().orElse(null);
+                if (lp == null) continue;
+                Layer layer = new Layer(event(lp.event()), lp.vol());
+                LAYERS.set(i, layer);
+                mc.getSoundManager().play(layer);
+            }
+        }
+        if (--moodIn <= 0) {
+            oneShot(mc, air.moods(), 0.9F);
+            moodIn = (fighting ? 500 : 240) + mc.player.getRandom().nextInt(fighting ? 600 : 360);
+        }
+        if (--extraIn <= 0) {
+            oneShot(mc, air.extras(), 0.8F);
+            extraIn = 140 + mc.player.getRandom().nextInt(260);
+        }
+    }
+}
