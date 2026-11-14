@@ -89,6 +89,7 @@ public final class GroidCinematics {
         });
         com.groid.cinematics.dragon.GroidDragon.init(bus);
         com.groid.cinematics.memory.Orbs.init(bus);
+        com.groid.cinematics.ecology.den.Dens.init(bus);                                                  // beast dens in the far-out lands (docs/proposals/BEAST_ECOLOGY.md)
         com.groid.cinematics.ecology.Roaming.init();                                                      // gem-fed beasts roam the far-out lands (docs/proposals/BEAST_ECOLOGY.md)
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.memory.OrbBossDrops.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.memory.MemoryEvents.class);

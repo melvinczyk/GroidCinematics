@@ -59,7 +59,13 @@ def vines(d, rng, centre, rmax, chance, ymin, length=(4, 11)):
 
 def save(d, out, name, views, cut=None, scale=15):
     if d.real:
-        p = d.S.save(f'{out}/{name}.nbt'); print('wrote', p); return
+        from nbtlib import Compound, String
+        loot = getattr(d, 'loot', None)
+        for pos, st in list(d.S.blocks.items()):
+            kind = st.split('[')[0].split(':')[-1]
+            if loot and kind in ('chest', 'barrel'):
+                d.S.block_nbt[pos] = Compound({'id': String('minecraft:' + kind), 'LootTable': String(loot)})
+        p = d.S.save(f'{out}/{name}.nbt'); print('wrote', p, 'resident at', getattr(d, 'resident', None), 'size', d.S.size); return
     from mcstructure_mcp.assets import Assets
     from mcstructure_mcp.render import Renderer
     R = Renderer(Assets())
@@ -191,6 +197,7 @@ def eyrie(out, real):
         if math.hypot(x - nc[0], z - nc[1]) > 6.5 and d.air(x, h + 1, z) and h <= 6:
             d.put(x, h + 1, z, rng.choice(['dead_bush', 'moss_carpet', 'fern', 'bone_block']))
     d.player(c + 2, c + 14)
+    d.loot = 'groidcinematics:chests/den/rathalos_eyrie'; d.resident = (c, d.hm[(c, c + 6)] + 1, c + 6)
     save(d, out, 'eyrie3', ('se', 'sw', 'ne'), cut=(9, 'se'))
 
 # =====================================================================================================================
@@ -304,6 +311,7 @@ def kinghog(out, real):
         if d.air(x, h + 1, z) and math.hypot(x - pc[0], z - pc[1]) > 7.4 and h <= FL + 1:
             d.put(x, h + 1, z, rng.choice(['crimson_roots', 'crimson_fungus', 'nether_sprouts']))
     d.player(c + 3, c + 9)
+    d.loot = 'groidcinematics:chests/den/kinghog_caldera'; d.resident = (c, FL + 1, c + 9)
     save(d, out, 'kinghog3', ('se', 'sw', 'ne'))
 
 # =====================================================================================================================
@@ -427,6 +435,7 @@ def nostarion(out, real):
             y = min(ys) - 1
             for k in range(rng.randint(1, 3)): d.put(x, y - k, z, 'amethyst_cluster[facing=down]' if k else 'amethyst_block')
     d.player(tx + 3, tz + 6)
+    d.loot = 'groidcinematics:chests/den/great_cherry'; d.resident = (c + 9, TOP + 1, c - 2)
     save(d, out, 'nostarion3', ('se', 'sw', 'ne'), cut=(TOP + 4, 'se'))
     if not real:   # close-up of the hollow: the trunk cut open at chest height
         from mcstructure_mcp.assets import Assets

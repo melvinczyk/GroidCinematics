@@ -1,8 +1,8 @@
-869	
+871	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-738	 
+745	 
 19	  
 4	   
 1	    
@@ -93,7 +93,7 @@
 1	 %s scale %s at %s;
 1	 %s=(%.1f %.1f %.1f)
 2	 '
-31	 (
+32	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
@@ -193,6 +193,7 @@
 1	 /
 8	 / 
 1	 / phase 
+1	 /place -> 
 6	 0
 5	 0 
 1	 0 0
@@ -209,10 +210,14 @@
 1	 110 
 1	 12
 1	 135 25
+1	 140 
 1	 15
+1	 160 
 3	 180 0
 1	 180 10
+1	 180 15
 1	 180 22
+1	 180 30
 1	 180 5
 1	 20.5 -60 0.5 {Health:1f}
 1	 200 
@@ -349,7 +354,7 @@
 1	 armour
 11	 arrives.
 2	 as 
-7	 at 
+9	 at 
 1	 attributes changed
 1	 awake 
 1	 away.
@@ -389,6 +394,7 @@
 1	 boss(es) within 
 1	 boss(es), 
 1	 bosses=
+1	 box 
 1	 bytes
 2	 called 
 1	 cannot be harmed by mortals
@@ -655,6 +661,7 @@
 1	 must be at least 1
 1	 must not be a zero-length direction
 2	 named 
+1	 near 
 1	 near you.
 1	 nearly full.
 1	 netherman:nether_spawner
@@ -748,7 +755,7 @@
 1	 run groid 
 1	 run say Test passed
 1	 run tp @p ~ -60 ~
-3	 run tp @s 
+5	 run tp @s 
 1	 run tp @s ^ ^-13 ^14 facing entity 
 2	 run tp @s ~
 1	 run tp @s ~ ~
@@ -1144,7 +1151,7 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-80	)
+81	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1700,6 +1707,7 @@
 2	22
 1	24
 1	26
+1	26000
 1	260e8172-4da2-3777-82a2-395195fefbb2
 6	27
 1	2D image dimensions
@@ -1743,7 +1751,7 @@
 1	5 1 5
 1	5 9 5
 2	50
-1	5000
+2	5000
 1	54
 1	540
 1	55629f0c-7c57-3c0d-9e71-27f4703ece1e
@@ -1840,13 +1848,14 @@
 2	9
 2	90
 1	90% under 5 s, 130% to 8 s, 200% to 15 s, 300% to 22 s, 450% beyond (an ultimate x1.25)
+1	9000
 1	9513569b-57b6-41f5-814e-bdc49b81799f
 1	9fan_mad
 1	9nova_red
 1	9sweep_mad
 1	9x5
 33	:
-51	: 
+52	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1866,6 +1875,7 @@
 1	: experience level (
 1	: food (
 1	: found 
+1	: generated 
 1	: gone after 
 1	: hands drawn by Player Animator 
 1	: health (
@@ -1874,6 +1884,7 @@
 1	: in the overworld, alive
 1	: its arena is cleared
 1	: max health (
+1	: no 
 1	: no boss from the structure alone, placing its mob piece  
 1	: no boss left behind
 1	: no layer named '
@@ -1942,8 +1953,10 @@
 1	; inside its trunk %d ticks over %d drops (%.0f a drop), longest %d
 1	; it wasn't addressed: start with 'wisp'
 1	; owned 
+1	; residents 
 1	; the door is open to those past the Apex rule.
 1	; the door is shut.
+1	; top at centre 
 1	; tracked 
 2	<
 1	<< 
@@ -5848,6 +5861,8 @@
 2	RequiredPlayerRange
 1	Reroll
 1	Reserved/duplicate resource: 
+3	Resident
+2	ResidentPos
 1	Resistance to knockback, 0 to 1. 1 is Minecraft's ceiling.
 1	Rest
 1	Rest in pieces.
@@ -7569,7 +7584,7 @@
 1	[autoshot] dagon hard filmed
 1	[autoshot] dagon pace {}
 1	[autoshot] deleted old world {}
-71	[autoshot] done
+72	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -7932,6 +7947,7 @@
 1	[delve] {} was not added
 1	[delve] {} {} held to its band: {} -> {}
 1	[delve] {}: no {} of {} fits {} (clear {}, head {})
+1	[denstest] {}
 1	[dragon] 
 1	[dragon] adopted {} ({}, phase {}), home {}
 1	[dragon] called by Better End Island's ritual: waking it
@@ -8386,14 +8402,14 @@
 1	_6_hand.png
 1	_7_unmade.png
 3	_a
-5	_a.png
+6	_a.png
 1	_ahead
 1	_armor.tooltip
 1	_ascended
 1	_atlas.json
 1	_axe
 3	_b
-4	_b.png
+5	_b.png
 1	_back.png
 1	_beam_
 1	_beam_end_1
@@ -12559,6 +12575,11 @@
 3	delvesmith
 3	delveverbs
 3	dem
+2	den
+1	den/
+2	dens
+2	dens_
+1	dens_test
 1	density_multiplier
 2	depart
 2	depart_foot
@@ -13815,6 +13836,7 @@
 1	execute if data block 
 1	execute if entity @e[type=minecraft:item,distance=..3] run say junk-still-on-ground
 1	execute if entity @e[type=minecraft:item] run say items-on-ground
+2	execute in 
 3	execute in minecraft:overworld positioned 
 1	execute in minecraft:overworld positioned %.1f %.1f %.1f run groid helvar fight %s
 1	execute in minecraft:overworld positioned %.1f %.1f %.1f run groid helvar wait
@@ -14424,6 +14446,7 @@
 2	fling
 1	flint
 5	flip
+3	floating
 3	flood
 1	flood,breach,tail_slap,spawn
 5	floor
@@ -14769,20 +14792,20 @@
 2	gallop
 1	game
 72	gamemode creative
-26	gamemode spectator
+27	gamemode spectator
 79	gamemode survival
 2	gamerule announceAdvancements false
-84	gamerule doDaylightCycle false
+85	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
 1	gamerule doInsomnia false
-92	gamerule doMobSpawning false
+93	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 2	gamerule logAdminCommands false
 1	gamerule mobGriefing 
 4	gamerule mobGriefing false
 3	gamerule mobGriefing true
 6	gamerule screenShake false
-37	gamerule sendCommandFeedback false
+38	gamerule sendCommandFeedback false
 5	gamerule sendCommandFeedback true
 2	gang
 3	gap
@@ -15277,6 +15300,7 @@
 1	great job
 1	great news
 1	great work
+1	great_cherry
 7	great_girros
 1	great_girros.animation.json
 1	great_girros.geo.json
@@ -15600,6 +15624,7 @@
 2	groid_clerk
 1	groid_dagon_awake
 1	groid_delve_mark
+1	groid_den_resident
 1	groid_echo
 1	groid_facet
 1	groid_facet_set
@@ -15659,7 +15684,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-759	groidcinematics
+760	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -17098,6 +17123,7 @@
 3	ignis_intro
 3	ignis_soulfire
 6	ignite
+1	ignore_distance
 1	ill
 1	ill be back
 1	ill get it myself
@@ -17858,6 +17884,7 @@
 1	king_wing_flap
 2	kingdom
 3	kinghog
+1	kinghog_caldera
 1	kinghog_club
 1	kinghog_e
 1	kings_seal
@@ -19595,7 +19622,7 @@
 1	minecraft:elder_guardian
 1	minecraft:empty
 1	minecraft:end_barrens
-1	minecraft:end_highlands
+2	minecraft:end_highlands
 1	minecraft:end_midlands
 2	minecraft:end_rod
 5	minecraft:ender_dragon
@@ -19742,12 +19769,12 @@
 3	minecraft:meadow
 1	minecraft:mob_spawner
 1	minecraft:nautilus
-2	minecraft:nether_wastes
+3	minecraft:nether_wastes
 2	minecraft:oak_stairs[facing=east,half=top]
 1	minecraft:old_growth_birch_forest
 2	minecraft:old_growth_pine_taiga
 3	minecraft:old_growth_spruce_taiga
-6	minecraft:overworld
+7	minecraft:overworld
 27	minecraft:particle.soul_escape
 2	minecraft:ravager
 2	minecraft:redstone_block
@@ -19771,7 +19798,8 @@
 2	minecraft:taiga
 3	minecraft:text_display
 1	minecraft:textures/block/magma.png
-4	minecraft:the_nether
+1	minecraft:the_end
+5	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
 2	minecraft:villager
 2	minecraft:warden
@@ -19780,7 +19808,7 @@
 1	minecraft:white_ash
 1	minecraft:windswept_forest
 1	minecraft:windswept_gravelly_hills
-2	minecraft:windswept_hills
+3	minecraft:windswept_hills
 1	minecraft:windswept_savanna
 3	minecraft:wither
 9	minecraft:wither_skeleton
@@ -20252,6 +20280,7 @@
 1	nether fortress
 1	nether's
 1	nether/summon_wither
+3	nether_floor
 1	nether_keeper
 1	nether_star
 1	nether_wart
@@ -21215,6 +21244,7 @@
 1	place structure cataclysm:cursed_pyramid 
 1	place structure cataclysm:frosted_prison 
 1	place structure eeeabsmobs:coreforge_ruins 0 0 0
+1	place structure groidcinematics:den/
 1	place structure legendary_monsters:space_station 
 1	place template dungeonnowloading:temple_of_duality/boss_room 
 1	place template hadean_breathe:enforcer_arena 
@@ -21225,7 +21255,8 @@
 2	place:
 1	place_boss
 1	place_home
-2	placed
+3	placed
+1	placement
 1	places
 4	plain
 1	plains
@@ -21653,6 +21684,7 @@
 9	rathalos
 1	rathalos.animation.json
 1	rathalos.geo.json
+1	rathalos_eyrie
 1	rather
 2	ratio
 3	rattle
@@ -21778,6 +21810,7 @@
 1	refuse_heal
 1	refuse_hurt
 1	refuse_sub
+1	refused (water, slope or no floor)
 6	regal_cross
 3	regard
 2	regardRequired
@@ -21883,6 +21916,8 @@
 3	reset_to_idle/leaf_0_effects_0
 6	reset_to_idle/leaf_1_effects_0
 2	reset_to_idle/leaf_3_effects_0
+1	resident
+1	resident_pos
 2	resonant_custodian
 7	respawn
 2	respawner
@@ -22882,7 +22917,7 @@
 1	singleSegment
 1	single_annihilation_laser_shoot
 1	singularity
-11	sink
+12	sink
 5	siphon
 1	sir
 1	sirok_sandworm
@@ -24551,7 +24586,7 @@
 1	temperature
 1	temperatureInc
 1	tempest
-2	template
+3	template
 1	temple_duality
 1	temple_of_duality
 5	ten
@@ -25273,7 +25308,7 @@
 2	time set 13000
 1	time set 18000
 1	time set 23990
-6	time set 6000
+7	time set 6000
 42	time set midnight
 37	time set noon
 1	timeWithoutTarget
@@ -25510,7 +25545,7 @@
 1	tp @e[type=eeeabsmobs:realm_warden] 
 1	tp @e[type=legendary_monsters:posessed_paladin] 
 1	tp @e[type=netherman:azazel] %.2f %.2f %.2f 0 0
-68	tp @s 
+70	tp @s 
 1	tp @s %.1f %.1f %.1f -45 18
 1	tp @s %.1f %.1f %.1f -45 52
 1	tp @s %.1f %.1f %.1f 135 18
