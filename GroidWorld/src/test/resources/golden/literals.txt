@@ -3325,7 +3325,7 @@
 1	GRAVE/HOME
 1	GREEDY
 4	GRIEF
-1	GROID_TWIST
+2	GROID_TWIST
 1	Galactic
 1	Gamma
 1	Gapples? Fine, but not near him. He takes the gold right back.
