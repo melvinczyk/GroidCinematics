@@ -1002,7 +1002,7 @@ final class MemoryShots {
             server(p, () -> {
                 check("new: in the hall", flag && com.groid.cinematics.memory.Hall.in(p));
                 for (var s : com.groid.cinematics.memory.Hall.shrines())                     // every tier below IV beaten: the new shrines open
-                    if (s.boss() != null && !s.tier().equals("IV") && !s.tier().equals("W") && !s.tier().equals("S")) com.groid.cinematics.memory.Hall.devWin(p, s.boss());
+                    if (s.boss() != null) com.groid.cinematics.memory.Hall.devWin(p, s.boss());
                 for (String n : NEW_BOSSES) check("new: " + n + " has a live shrine", net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.containsKey(shrine(n.trim()).boss()));
             });
             return true;

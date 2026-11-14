@@ -647,7 +647,7 @@ public class NullEntity extends LegendBoss implements GeoEntity {
       this.moveTick = 0;
       this.moveTarget = target;
       this.moveAnchor = null;
-      this.moveCooldowns.put(move, move.cooldown);
+      this.moveCooldowns.put(move, com.groid.cinematics.memory.Ascend.gap(this, move.cooldown));
       this.flow.start(target);
       this.getNavigation().stop();
       if (move.nameKey != null && LegendRules.SHOW_MOVE_NAMES.get()) {

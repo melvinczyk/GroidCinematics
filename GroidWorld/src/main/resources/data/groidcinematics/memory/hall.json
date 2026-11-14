@@ -1,74 +1,63 @@
 {
- "_comment": "The Memory Hall (docs/delve/MEMORY_HALL.md): positions relative to the structure memory/hall (tools/memory_hall/hubedit.py). summon: the command(s, ';'-joined) run at the boss's spot (empty: the entity alone). arena: the boss's own arena, its pieces at their jigsaw offsets (boss_inside: the structure brings the boss).",
+ "_comment": "The Memory Hall's altars (docs/delve/MEMORY_HALL.md): positions from tools/memory_hall/hubedit.py; souls = what a fight costs (wins pay more; the Ascended form costs and pays more again).",
  "flame": [
   64,
-  29,
+  9,
   71
  ],
  "shrines": [
   {
-   "tier": "I",
    "boss": "groidcinematics:mb_copper_monstrosity",
    "name": "Copper Monstrosity",
+   "souls": 100,
    "pos": [
-    61,
-    29,
-    64
+    62,
+    10,
+    68
    ],
    "summon": "groid mb summon copper_monstrosity"
   },
   {
-   "tier": "I",
    "boss": "groidcinematics:cf_injured_ancient_guard",
    "name": "Marble Guardian",
+   "souls": 100,
    "pos": [
-    61,
-    29,
-    79
+    67,
+    10,
+    69
    ],
    "summon": "groid cf summon marble_guardian"
   },
   {
-   "tier": "I",
    "boss": "groidcinematics:cf_agonysoul",
    "name": "Agony Soul",
+   "souls": 120,
    "pos": [
-    75,
-    29,
-    76
+    62,
+    10,
+    74
    ],
    "summon": "groid cf summon agony_soul"
   },
   {
-   "tier": "II",
    "boss": "groidcinematics:cf_deepdarkestspawn",
    "name": "Deepest Spawn",
+   "souls": 200,
    "pos": [
-    83,
-    26,
-    95
+    65,
+    10,
+    66
    ],
    "summon": "groid cf summon deep_darkest_spawn"
   },
   {
-   "tier": "II",
-   "boss": "groidcinematics:mech_monstrosity",
-   "name": "Mech Monstrosity",
-   "pos": [
-    78,
-    26,
-    97
-   ],
-   "summon": "groid mechmonstrosity summon"
-  },
-  {
-   "tier": "II",
    "boss": "groidcinematics:slopstrocity",
    "name": "Slopstrocity",
+   "souls": 200,
    "pos": [
-    70,
-    28,
-    99
+    67,
+    11,
+    75
    ],
    "summon": "groid slopstrocity summon",
    "arena": {
@@ -116,35 +105,46 @@
    }
   },
   {
-   "tier": "II",
+   "boss": "groidcinematics:mech_monstrosity",
+   "name": "Mech Monstrosity",
+   "souls": 220,
+   "pos": [
+    70,
+    11,
+    71
+   ],
+   "summon": "groid mechmonstrosity summon"
+  },
+  {
    "boss": "groidcinematics:last_of_deepslate",
    "name": "Last of Deepslate",
+   "souls": 240,
    "pos": [
-    67,
-    28,
-    95
+    58,
+    11,
+    71
    ],
    "summon": "groid archaion summon lod; groid archaion wake"
   },
   {
-   "tier": "II",
    "boss": "groidcinematics:mb_draugr_overlord",
    "name": "Draugr Overlord",
+   "souls": 240,
    "pos": [
-    64,
-    19,
-    110
+    59,
+    11,
+    66
    ],
    "summon": ""
   },
   {
-   "tier": "II",
    "boss": "groidcinematics:ei_ice_sentinel",
    "name": "Ice Sentinel",
+   "souls": 260,
    "pos": [
-    64,
-    18,
-    118
+    61,
+    12,
+    78
    ],
    "summon": "groid ei summon ice_sentinel",
    "arena": {
@@ -173,13 +173,13 @@
    }
   },
   {
-   "tier": "II",
    "boss": "groidcinematics:ei_fire_gargoyle",
    "name": "Fire Gargoyle",
+   "souls": 260,
    "pos": [
-    63,
-    28,
-    99
+    58,
+    12,
+    76
    ],
    "summon": "groid ei summon fire_gargoyle",
    "arena": {
@@ -208,123 +208,122 @@
    }
   },
   {
-   "tier": "III",
    "boss": "groidcinematics:asterion_minotaur",
    "name": "Minotaur of Asterion",
+   "souls": 400,
    "pos": [
-    26,
-    36,
-    46
+    65,
+    12,
+    79
    ],
    "summon": ""
   },
   {
-   "tier": "III",
+   "boss": "groidcinematics:dodo_dead_horn",
+   "name": "Dead Horn",
+   "souls": 400,
+   "pos": [
+    70,
+    12,
+    77
+   ],
+   "summon": ""
+  },
+  {
    "boss": "groidcinematics:lothric",
    "name": "Lothric",
+   "souls": 420,
    "pos": [
-    46,
-    61,
-    30
+    70,
+    12,
+    64
    ],
    "summon": "groid soulslike lothric spawn"
   },
   {
-   "tier": "III",
-   "boss": "groidcinematics:melkor",
-   "name": "Melkor",
-   "pos": [
-    29,
-    71,
-    39
-   ],
-   "summon": "groid soulslike melkor spawn"
-  },
-  {
-   "tier": "III",
    "boss": "groidcinematics:abyss_watcher",
    "name": "Abyss Watcher",
+   "souls": 420,
    "pos": [
-    18,
-    83,
-    30
+    61,
+    12,
+    62
    ],
    "summon": "groid soulslike abyss_watcher spawn"
   },
   {
-   "tier": "III",
-   "boss": "groidcinematics:dodo_dead_horn",
-   "name": "Dead Horn",
+   "boss": "groidcinematics:melkor",
+   "name": "Melkor",
+   "souls": 450,
    "pos": [
-    27,
-    36,
-    32
+    67,
+    12,
+    62
+   ],
+   "summon": "groid soulslike melkor spawn"
+  },
+  {
+   "boss": "groidcinematics:bu_celestial_jellyfish",
+   "name": "Celestial Jellyfish",
+   "souls": 600,
+   "pos": [
+    54,
+    12,
+    70
+   ]
+  },
+  {
+   "boss": "groidcinematics:abyssal_corrupter",
+   "name": "Tide Sourcer",
+   "souls": 650,
+   "pos": [
+    74,
+    12,
+    70
    ],
    "summon": ""
   },
   {
-   "tier": "IV",
    "boss": "groidcinematics:soul_of_cinder",
    "name": "Soul of Cinder",
+   "souls": 700,
    "pos": [
-    63,
-    29,
-    52
+    57,
+    12,
+    63
    ],
    "summon": "groid soulslike soul_of_cinder spawn"
   },
   {
-   "tier": "IV",
    "boss": "groidcinematics:nightlord",
    "name": "Nightlord",
+   "souls": 700,
    "pos": [
-    67,
-    29,
-    50
+    64,
+    12,
+    60
    ],
    "summon": "groid soulslike nightlord spawn"
   },
   {
-   "tier": "IV",
-   "boss": "groidcinematics:abyssal_corrupter",
-   "name": "Tide Sourcer",
-   "pos": [
-    63,
-    29,
-    46
-   ],
-   "summon": ""
-  },
-  {
-   "tier": "IV",
    "boss": "groidcinematics:time_eraser",
    "name": "Time Eraser",
+   "souls": 750,
    "pos": [
-    67,
-    29,
-    44
+    63,
+    12,
+    82
    ],
    "summon": "groid soulslike time_eraser spawn"
   },
   {
-   "tier": "W",
-   "boss": "groidcinematics:devourer_head",
-   "name": "Devourer of Gods",
-   "pos": [
-    95,
-    61,
-    28
-   ],
-   "summon": "groid devourer summon"
-  },
-  {
-   "tier": "IV",
    "boss": "groidcinematics:lb_herobrine",
    "name": "Herobrine",
+   "souls": 800,
    "pos": [
-    57,
-    19,
-    110
+    66,
+    12,
+    84
    ],
    "summon": "",
    "arena": {
@@ -332,27 +331,13 @@
    }
   },
   {
-   "tier": "IV",
-   "boss": "groidcinematics:lb_notch",
-   "name": "Notch",
-   "pos": [
-    49,
-    20,
-    107
-   ],
-   "summon": "",
-   "arena": {
-    "legend": "notch"
-   }
-  },
-  {
-   "tier": "IV",
    "boss": "groidcinematics:lb_null",
    "name": "Null",
+   "souls": 800,
    "pos": [
-    58,
-    28,
-    100
+    61,
+    12,
+    85
    ],
    "summon": "",
    "arena": {
@@ -360,13 +345,13 @@
    }
   },
   {
-   "tier": "IV",
    "boss": "groidcinematics:lb_entity_303",
    "name": "Entity 303",
+   "souls": 800,
    "pos": [
-    51,
-    26,
-    100
+    64,
+    12,
+    87
    ],
    "summon": "",
    "arena": {
@@ -374,13 +359,27 @@
    }
   },
   {
-   "tier": "IV",
+   "boss": "groidcinematics:lb_notch",
+   "name": "Notch",
+   "souls": 850,
+   "pos": [
+    54,
+    16,
+    72
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "notch"
+   }
+  },
+  {
    "boss": "groidcinematics:lb_naeus",
    "name": "Naeus",
+   "souls": 850,
    "pos": [
-    51,
-    17,
-    117
+    74,
+    16,
+    72
    ],
    "summon": "",
    "arena": {
@@ -388,13 +387,13 @@
    }
   },
   {
-   "tier": "IV",
    "boss": "groidcinematics:lb_blackbone",
    "name": "BlackBone",
+   "souls": 850,
    "pos": [
-    43,
-    20,
-    102
+    74,
+    16,
+    77
    ],
    "summon": "",
    "arena": {
@@ -402,13 +401,25 @@
    }
   },
   {
-   "tier": "S",
+   "boss": "groidcinematics:devourer_head",
+   "name": "Devourer of Gods",
+   "souls": 1200,
+   "pos": [
+    54,
+    16,
+    77
+   ],
+   "world": true,
+   "summon": "groid devourer summon"
+  },
+  {
    "boss": "",
    "name": "Thunder King",
+   "souls": 0,
    "pos": [
-    58,
-    18,
-    115
+    55,
+    17,
+    67
    ]
   }
  ]

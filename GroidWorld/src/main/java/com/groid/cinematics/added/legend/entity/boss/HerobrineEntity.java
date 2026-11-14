@@ -651,7 +651,7 @@ public class HerobrineEntity extends LegendBoss implements GeoEntity {
       this.moveTarget = target;
       this.markerTick = -1;
       this.moveAnchor = null;
-      this.moveCooldowns.put(move, move.cooldown);
+      this.moveCooldowns.put(move, com.groid.cinematics.memory.Ascend.gap(this, move.cooldown));
       this.flow.start(target);
       this.getNavigation().stop();
       this.getMoveControl().strafe(0.0F, 0.0F);

@@ -42,14 +42,19 @@ import java.util.UUID;
 /**
  * The Memory Hall (docs/delve/MEMORY_HALL.md): the memory bosses' hub. An orb that opens a memory boss brings the player here in their own gear; they walk the
  * hall, pick a boss at its shrine, and fight it one on one ({@link Duel}) in its arena. Win or lose they come back to the Memory Flame; at the Flame they leave.
- * Tiers open in order: all of the tier below beaten. The hall is one shared structure ({@code memory/hall}), placed once; the fights are on run plots.
+ * Souls, not tiers: the orb that opens the hall is banked as souls, every fight costs its boss's souls and a win pays more back, so the strong
+ * bosses are saved up for. A boss once beaten offers its Ascended form (sneak at the altar): harder, its moves sharpened ({@link Ascend}); it costs
+ * and pays more. The hall is one shared structure ({@code memory/hall}), placed once; the fights are on run plots.
  */
 public final class Hall {
     /** The hall structure's corner in the memory dimension: clear of the run plots (they reach z 2304 + 384). */
     static final BlockPos ORIGIN = new BlockPos(-58, 40, 4600);
     private static final int FIGHT_LIMIT = 20 * 60 * 15, CONFIRM_TICKS = 100;
     static final String LABEL_TAG = "groid.hall";
-    private static final String[] TIERS = {"I", "II", "III", "IV", "W"};
+    /** An orb banked at the hall's door, in souls: Artifact, Heirloom, Esoteric (an unquiet one half again). */
+    private static final int[] ORB_SOULS = {400, 900, 2000};
+    /** An Ascended fight costs this much more than the boss's souls; a win pays {@link #PAY} (first win {@link #FIRST}) times what was paid. */
+    static final double ASC_COST = 2.5, PAY = 1.4, FIRST = 2.0;
 
     /** A boss's shrine: {@code at} is where the player stands to use it (its lodestone), structure-relative in the file. */
     /**
@@ -60,13 +65,15 @@ public final class Hall {
     record Ground(List<ResourceLocation> templates, List<BlockPos> offsets, @Nullable ResourceLocation processors, int px, int pz, BlockPos size, boolean bossInside, int bx, int bz) {}
 
     /** {@code legend}: a Legendary Boss's id (added/legend): the fight is its Monument and trial (LegendArena), the legend stepping out of its statue. */
-    public record Shrine(String tier, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend) {
+    /** {@code souls}: what a fight costs; {@code world}: a world memory (the Devourer: open sky, no arena). */
+    public record Shrine(int souls, boolean world, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend) {
         boolean sealed() {
             return boss == null || !ForgeRegistries.ENTITY_TYPES.containsKey(boss);
         }
 
-        int rank() {
-            return Math.max(0, java.util.Arrays.asList(TIERS).indexOf(tier));
+        /** What a fight costs, its Ascended form or not. */
+        public int cost(boolean ascended) {
+            return ascended ? (int) Math.round(souls * ASC_COST) : souls;
         }
     }
 
@@ -76,8 +83,8 @@ public final class Hall {
         final boolean unquiet;
         @Nullable Shrine fighting, pending;
         long pendingAt, leaveAt = -1, start;
-        OrbTier paid;
-        boolean paidFromCredit;
+        int paid;                           // souls paid for the fight under way
+        boolean ascended, pendingAscended;
         int slot = -1, gone;
         BlockPos arena;
         @Nullable Ground ground;
@@ -110,7 +117,8 @@ public final class Hall {
             for (var e : o.getAsJsonArray("shrines")) {
                 JsonObject s = e.getAsJsonObject();
                 String boss = s.get("boss").getAsString();
-                shrines.add(new Shrine(s.get("tier").getAsString(), boss.isEmpty() ? null : new ResourceLocation(boss), s.get("name").getAsString(), rel(s.getAsJsonArray("pos")),
+                int souls = s.has("souls") ? s.get("souls").getAsInt() : 100;
+                shrines.add(new Shrine(souls, s.has("world") && s.get("world").getAsBoolean(), boss.isEmpty() ? null : new ResourceLocation(boss), s.get("name").getAsString(), rel(s.getAsJsonArray("pos")),
                         s.has("summon") ? s.get("summon").getAsString() : "", s.has("arena") && s.getAsJsonObject("arena").has("pieces") ? ground(s.getAsJsonObject("arena")) : null,
                         s.has("arena") && s.getAsJsonObject("arena").has("legend") ? s.getAsJsonObject("arena").get("legend").getAsString() : null));
             }
@@ -152,7 +160,7 @@ public final class Hall {
     // ---- placing the hall ----
 
     /** The hall's version: a new one is placed over a cleared box (the old shrines would linger, as a structure never places air). */
-    private static final int VERSION = 4;
+    private static final int VERSION = 5;
 
     /** Places the hall once per world (and again when it changes), with a floating head over every shrine. */
     static void ensure(ServerLevel mem) {
@@ -199,12 +207,12 @@ public final class Hall {
         });
     }
 
-    private static final double HEAD_Y = 2.9;
+    private static final double HEAD_Y = 1.75;
     private static final Map<BlockPos, UUID> HEADS = new HashMap<>();
 
     /** A head's pose: turned {@code turn} radians, lifted {@code bob} blocks; a trophy at 1.6 blocks wide, a sealed shrine's chain smaller. */
     private static CompoundTag transform(float turn, float bob, boolean sealed) {
-        float k = sealed ? 1.2f : 3.2f;
+        float k = sealed ? 1.0f : 2.4f;
         CompoundTag t = new CompoundTag();
         net.minecraft.nbt.ListTag tr = new net.minecraft.nbt.ListTag(), sc = new net.minecraft.nbt.ListTag(), l = new net.minecraft.nbt.ListTag(), r = new net.minecraft.nbt.ListTag();
         tr.add(net.minecraft.nbt.FloatTag.valueOf(0));
@@ -234,8 +242,8 @@ public final class Hall {
                 e = found.get(0);
                 HEADS.put(s.at, e.getUUID());
             }
-            var glow = glow(s);                                                      // what holds it up: a shimmer under the head in its tier's colour
-            if (glow != null) mem.sendParticles(glow, s.at.getX() + 0.5, s.at.getY() + 1.6, s.at.getZ() + 0.5, 5, 0.18, 0.35, 0.18, 0.01);
+            var glow = glow(s);                                                      // what holds it up: a shimmer under the head, its colour how dear it is
+            if (glow != null) mem.sendParticles(glow, s.at.getX() + 0.5, s.at.getY() + 1.3, s.at.getZ() + 0.5, 4, 0.15, 0.25, 0.15, 0.01);
             CompoundTag t = e.saveWithoutId(new CompoundTag());
             t.put("transformation", transform(turn, bob, s.sealed()));
             t.putInt("interpolation_duration", 20);
@@ -246,14 +254,9 @@ public final class Hall {
 
     @Nullable
     private static net.minecraft.core.particles.ParticleOptions glow(Shrine s) {
-        return switch (s.tier) {
-            case "I" -> ParticleTypes.END_ROD;
-            case "II" -> ParticleTypes.SOUL_FIRE_FLAME;
-            case "III" -> ParticleTypes.FLAME;
-            case "IV" -> ParticleTypes.WAX_ON;
-            case "W" -> ParticleTypes.REVERSE_PORTAL;
-            default -> null;
-        };
+        if (s.sealed()) return null;
+        if (s.world) return ParticleTypes.REVERSE_PORTAL;
+        return s.souls < 200 ? ParticleTypes.END_ROD : s.souls < 400 ? ParticleTypes.SOUL_FIRE_FLAME : s.souls < 700 ? ParticleTypes.FLAME : ParticleTypes.WAX_ON;
     }
 
     private static void clearBox(ServerLevel mem, BlockPos a, BlockPos b) {
@@ -279,8 +282,11 @@ public final class Hall {
         if (mem == null) return false;
         ensure(mem);
         if (!Journal.save(p, tier, unquiet, orb, true)) return false;
-        VISITS.put(p.getUUID(), new Visit(p.getUUID(), tier, unquiet));
+        VISITS.put(p.getUUID(), new Visit(p.getUUID(), null, unquiet));
+        Journal.settle(p);                                                          // the orb is banked as souls: nothing to give back
+        int got = bank(p, tier, unquiet);
         toFlame(p, mem);
+        p.displayClientMessage(Component.literal("+" + got + " souls · " + souls(p) + " in all").withStyle(ChatFormatting.GOLD), false);
         title(p, Component.literal("The Memory Hall").withStyle(ChatFormatting.GOLD), Component.literal("Choose a memory at its shrine").withStyle(ChatFormatting.GRAY));
         mem.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8f, 0.7f);
         return true;
@@ -300,7 +306,6 @@ public final class Hall {
         Duel.end(p);
         CompoundTag j = Journal.restore(p);
         if (j == null) return;
-        if (v.credit != null && j.getBoolean("refund")) giveOrb(p, Orbs.refund(j, v.credit, v.unquiet));
         ServerLevel to = p.server.getLevel(Journal.dim(j));
         if (to == null) to = p.server.overworld();
         p.teleportTo(to, j.getDouble("x"), j.getDouble("y"), j.getDouble("z"), j.getFloat("yRot"), j.getFloat("xRot"));
@@ -344,67 +349,73 @@ public final class Hall {
             return;
         }
         Records.Rec r = Records.of(p.server, p.getUUID(), s.boss);
-        String missing = locked(p, s);
-        if (missing != null) {
-            p.displayClientMessage(Component.literal("Sealed: beat " + missing + " first.").withStyle(ChatFormatting.RED), true);
+        boolean asc = p.isShiftKeyDown();
+        if (asc && r.wins == 0) {
+            p.displayClientMessage(Component.literal("Its Ascended form wakes once you have beaten " + s.name + ".").withStyle(ChatFormatting.RED), true);
             return;
         }
-        OrbTier need = need(s);
-        if (v.pending != s || now - v.pendingAt > CONFIRM_TICKS) {
+        int cost = s.cost(asc);
+        if (v.pending != s || v.pendingAscended != asc || now - v.pendingAt > CONFIRM_TICKS) {
             v.pending = s;
+            v.pendingAscended = asc;
             v.pendingAt = now;
-            String rec = r.wins > 0 ? "Best " + time(r.best) + ", " + r.wins + " won of " + r.tries : r.tries > 0 ? r.tries + " tries, not yet won" : "Never faced";
-            boolean credit = v.credit != null && v.credit.ordinal() >= need.ordinal();
-            p.displayClientMessage(Component.literal(s.name + " · " + (s.tier.equals("W") ? "World" : "Tier " + s.tier) + " · " + rec + " · costs "
-                    + (credit ? "your orb" : "a " + need.id + " orb") + ". Use again to enter.").withStyle(ChatFormatting.GOLD), true);
+            Records.Rec ra = Records.of(p.server, p.getUUID(), ascended(s.boss));
+            Records.Rec shown = asc ? ra : r;
+            String rec = shown.wins > 0 ? "Best " + time(shown.best) + ", " + shown.wins + " won of " + shown.tries : shown.tries > 0 ? shown.tries + " tries, not yet won" : "Never faced";
+            p.displayClientMessage(Component.literal((asc ? "Ascended " : "") + s.name + " · " + rec + " · costs " + cost + " souls (you have " + souls(p) + "). Use again to enter.")
+                    .withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD), true);
             return;
         }
         v.pending = null;
-        OrbTier paid = pay(p, v, need);
-        if (paid == null) {
-            p.displayClientMessage(Component.literal("You need " + (need == OrbTier.ARTIFACT ? "an " : "a ") + need.id + " orb (or higher) for this memory.").withStyle(ChatFormatting.RED), true);
+        while (souls(p) < cost && bankFromBag(p)) { }                              // short: an orb from the bag is banked
+        if (souls(p) < cost) {
+            p.displayClientMessage(Component.literal("You need " + cost + " souls for this memory; you have " + souls(p) + ". Win cheaper memories, or bring an orb.").withStyle(ChatFormatting.RED), true);
             return;
         }
-        fight(p, v, s, paid);
+        addSouls(p, -cost);
+        fight(p, v, s, cost, asc);
     }
 
-    /** The orb a shrine's tier needs: Artifact for I and II, Heirloom for III, Esoteric for IV and the world memories. */
-    static OrbTier need(Shrine s) {
-        return s.rank() <= 1 ? OrbTier.ARTIFACT : s.rank() == 2 ? OrbTier.HEIRLOOM : OrbTier.ESOTERIC;
+    /** The record key of {@code boss}'s Ascended form. */
+    static ResourceLocation ascended(ResourceLocation boss) {
+        return new ResourceLocation(boss.getNamespace(), boss.getPath() + "_ascended");
     }
 
-    /** The tier still to beat before {@code s} opens, or null when it is open: every boss of the tier below, beaten once. */
-    @Nullable
-    static String locked(ServerPlayer p, Shrine s) {
-        if (s.rank() == 0) return null;
-        String below = TIERS[s.rank() - 1];
-        List<String> left = new ArrayList<>();
-        for (Shrine o : shrines())
-            if (o.tier.equals(below) && !o.sealed() && Records.of(p.server, p.getUUID(), o.boss).wins == 0) left.add(o.name);
-        return left.isEmpty() ? null : String.join(", ", left);
+    /** {@code p}'s banked souls. */
+    public static int souls(ServerPlayer p) {
+        return Records.get(p.server).souls.getOrDefault(p.getUUID(), 0);
     }
 
-    /** Spends the hall's own orb if it is enough, else an orb from the inventory (the lowest that is); the tier paid, or null. */
-    @Nullable
-    private static OrbTier pay(ServerPlayer p, Visit v, OrbTier need) {
-        if (v.credit != null && v.credit.ordinal() >= need.ordinal()) {
-            OrbTier t = v.credit;
-            v.credit = null;
-            v.paidFromCredit = true;
-            Journal.settle(p);
-            return t;
-        }
-        v.paidFromCredit = false;
+    static void addSouls(ServerPlayer p, int n) {
+        Records.get(p.server).souls.merge(p.getUUID(), n, (a, b) -> Math.max(0, a + b));
+        Records.changed(p.server);
+    }
+
+    /** Banks an orb of {@code tier}: its souls added; how many. */
+    static int bank(ServerPlayer p, OrbTier tier, boolean unquiet) {
+        int n = ORB_SOULS[tier.ordinal()] * (unquiet ? 3 : 2) / 2;
+        addSouls(p, n);
+        return n;
+    }
+
+    /** Banks the smallest memory orb in {@code p}'s bag. False when there is none. */
+    private static boolean bankFromBag(ServerPlayer p) {
         int best = -1;
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-            ItemStack s = p.getInventory().getItem(i);
-            if (s.getItem() instanceof MemoryOrb o && o.tier.ordinal() >= need.ordinal()
-                    && (best < 0 || o.tier.ordinal() < ((MemoryOrb) p.getInventory().getItem(best).getItem()).tier.ordinal())) best = i;
+            ItemStack st = p.getInventory().getItem(i);
+            if (st.getItem() instanceof MemoryOrb o && (best < 0 || o.tier.ordinal() < ((MemoryOrb) p.getInventory().getItem(best).getItem()).tier.ordinal())) best = i;
         }
-        if (best < 0) return null;
-        OrbTier t = ((MemoryOrb) p.getInventory().getItem(best).getItem()).tier;
-        if (!p.getAbilities().instabuild) p.getInventory().getItem(best).shrink(1);
-        return t;
+        if (best < 0) return false;
+        ItemStack st = p.getInventory().getItem(best);
+        int n = bank(p, ((MemoryOrb) st.getItem()).tier, false);
+        if (!p.getAbilities().instabuild) st.shrink(1);
+        p.displayClientMessage(Component.literal("An orb is banked: +" + n + " souls.").withStyle(ChatFormatting.GOLD), false);
+        return true;
+    }
+
+    /** The orb tier a fight of {@code souls} is worth in rewards. */
+    private static OrbTier worth(int souls) {
+        return souls < 300 ? OrbTier.ARTIFACT : souls < 700 ? OrbTier.HEIRLOOM : OrbTier.ESOTERIC;
     }
 
     private static void giveOrb(ServerPlayer p, ItemStack s) {
@@ -413,16 +424,17 @@ public final class Hall {
 
     // ---- the fight ----
 
-    private static void fight(ServerPlayer p, Visit v, Shrine s, OrbTier paid) {
+    private static void fight(ServerPlayer p, Visit v, Shrine s, int paid, boolean asc) {
         ServerLevel mem = p.server.getLevel(MemoryRealm.DIM);
         int slot = Plots.take();
         if (mem == null || slot < 0) {
-            refund(p, v, paid);
+            addSouls(p, paid);
             p.displayClientMessage(Component.literal("The memories are all taken. Try again in a moment."), true);
             return;
         }
         BlockPos o = Plots.origin(slot);
-        boolean world = s.tier.equals("W");
+        boolean world = s.world;
+        v.ascended = asc;
         v.slot = slot;
         v.arena = o;
         v.ground = s.ground;
@@ -438,10 +450,9 @@ public final class Hall {
                 v.boss = null;
                 v.start = p.server.overworld().getGameTime();
                 v.gone = 0;
-                Records.of(p.server, p.getUUID(), s.boss).tries++;
+                Records.of(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss).tries++;
                 Records.changed(p.server);
-                title(p, Component.literal(s.name).withStyle(ChatFormatting.DARK_RED), Component.literal("A memory, one on one").withStyle(ChatFormatting.GRAY));
-                mem.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, 0.8f);
+                announce(p, mem, s, asc);
                 return;
             }
         }
@@ -462,9 +473,9 @@ public final class Hall {
         if (boss == null) {
             GroidCinematics.LOG.warn("[hall] {} could not be summoned; the orb is given back", s.boss);
             clear(mem, v, world);
-            refund(p, v, paid);
+            addSouls(p, paid);
             toFlame(p, mem);
-            p.displayClientMessage(Component.literal("This memory would not come. Your orb is kept."), true);
+            p.displayClientMessage(Component.literal("This memory would not come. Your souls are kept."), true);
             return;
         }
         v.fighting = s;
@@ -473,19 +484,24 @@ public final class Hall {
         v.start = p.server.overworld().getGameTime();
         v.gone = 0;
         if (boss instanceof Mob m) m.setTarget(p);
-        Duel.begin(p, boss, 1, 1, 0);
-        Records.of(p.server, p.getUUID(), s.boss).tries++;
+        start(p, boss, asc);
+        Records.of(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss).tries++;
         Records.changed(p.server);
-        title(p, Component.literal(s.name).withStyle(ChatFormatting.DARK_RED), Component.literal("A memory, one on one").withStyle(ChatFormatting.GRAY));
-        mem.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, 0.8f);
+        announce(p, mem, s, asc);
     }
 
-    private static void refund(ServerPlayer p, Visit v, OrbTier paid) {
-        if (v.paidFromCredit) {
-            v.credit = paid;                                            // it was the hall's own orb: owed again
-            Journal.unsettle(p);
-        } else giveOrb(p, Orbs.stack(paid, false));
-        v.paid = null;
+    /** The duel begins: the boss fixed (its Ascended form harder and sharpened), the player clamped. */
+    private static void start(ServerPlayer p, LivingEntity boss, boolean asc) {
+        if (asc) {
+            Duel.begin(p, boss, Ascend.HEALTH, Ascend.DAMAGE, Ascend.ARMOR);
+            Ascend.apply(boss);
+        } else Duel.begin(p, boss, 1, 1, 0);
+    }
+
+    private static void announce(ServerPlayer p, ServerLevel mem, Shrine s, boolean asc) {
+        title(p, Component.literal((asc ? "Ascended " : "") + s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.DARK_RED),
+                Component.literal("A memory, one on one").withStyle(ChatFormatting.GRAY));
+        mem.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, asc ? 0.6f : 0.8f);
     }
 
     /** Summons {@code s}'s boss at {@code at}: its own command when it has one (the ported bosses' set-up), else the entity alone. */
@@ -542,14 +558,18 @@ public final class Hall {
     private static void won(ServerPlayer p, Visit v) {
         Shrine s = v.fighting;
         long ticks = p.server.overworld().getGameTime() - v.start;
-        Records.Rec r = Records.of(p.server, p.getUUID(), s.boss);
+        boolean asc = v.ascended;
+        Records.Rec r = Records.of(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss);
         boolean first = r.wins == 0;
         r.wins++;
         if (r.best <= 0 || ticks < r.best) r.best = ticks;
-        Records.changed(p.server);
-        for (ItemStack it : MemoryData.reward(v.paid, v.unquiet, p.getRandom())) giveOrb(p, it);
+        int pay = (int) Math.round(v.paid * (first ? FIRST : PAY));
+        addSouls(p, pay);
+        for (ItemStack it : MemoryData.reward(worth(v.paid), v.unquiet, p.getRandom())) giveOrb(p, it);
         endFight(p, v);
-        title(p, Component.literal("Memory reclaimed").withStyle(ChatFormatting.GOLD), Component.literal(s.name + " · " + time(ticks) + (first ? " · first time" : "")).withStyle(ChatFormatting.GRAY));
+        title(p, Component.literal(asc ? "Ascended memory reclaimed" : "Memory reclaimed").withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD),
+                Component.literal(s.name + " · " + time(ticks) + " · +" + pay + " souls" + (first ? " · first time" : "")).withStyle(ChatFormatting.GRAY));
+        if (first && !asc) p.displayClientMessage(Component.literal(s.name + "'s Ascended form is awake: sneak at its altar.").withStyle(ChatFormatting.LIGHT_PURPLE), false);
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8f, 1f);
     }
 
@@ -565,14 +585,15 @@ public final class Hall {
         if (mem != null) {
             Entity b = v.boss == null ? null : mem.getEntity(v.boss);
             if (b != null) b.discard();
-            clear(mem, v, v.fighting != null && v.fighting.tier.equals("W"));
+            clear(mem, v, v.fighting != null && v.fighting.world);
             if (p.level() == mem || p.level().dimension().equals(MemoryRealm.DIM)) toFlame(p, mem);
         }
         p.heal(p.getMaxHealth());
         p.removeAllEffects();
         v.fighting = null;
         v.boss = null;
-        v.paid = null;
+        v.paid = 0;
+        v.ascended = false;
     }
 
     private static void clear(ServerLevel mem, Visit v, boolean world) {
@@ -653,21 +674,24 @@ public final class Hall {
                         m.setTarget(p);
                     }
                     v.boss = b.getUUID();
-                    Duel.begin(p, b, 1, 1, 0);
+                    start(p, b, v.ascended);
                 } else if (now - v.start > 20 * 15) lost(p, v, "The memory would not wake.");
             } else if (v.fighting != null) {
                 Entity b = mem.getEntity(v.boss);
                 v.gone = b == null || !b.isAlive() ? v.gone + 1 : 0;
+                if (v.ascended && b instanceof LivingEntity le && le.isAlive()) Ascend.tick(le);
                 if (v.gone >= 60) won(p, v);                                // a death its event never showed: gone three seconds is a win
                 else if (now - v.start > FIGHT_LIMIT) lost(p, v, "Time ran out.");
             } else if (clock % 40 == 0) {
-                for (Shrine s : shrines())                                   // the shrines you have beaten burn for you
+                for (Shrine s : shrines())                                   // the altars you have beaten burn for you; an Ascended win, violet
                     if (!s.sealed() && Records.of(server, p.getUUID(), s.boss).wins > 0)
-                        mem.sendParticles(p, ParticleTypes.SOUL_FIRE_FLAME, true, s.at.getX() + 0.5, s.at.getY() + 1.1, s.at.getZ() + 0.5, 6, 0.25, 0.3, 0.25, 0.01);
+                        mem.sendParticles(p, Records.of(server, p.getUUID(), ascended(s.boss)).wins > 0 ? ParticleTypes.WITCH : ParticleTypes.SOUL_FIRE_FLAME, true,
+                                s.at.getX() + 0.5, s.at.getY() + 1.1, s.at.getZ() + 0.5, 6, 0.25, 0.3, 0.25, 0.01);
                 for (Shrine s : shrines())                                   // near a shrine: whose it is, in the action bar (no text hangs in the hall)
                     if (p.blockPosition().distSqr(s.at) <= 12) {
-                        String lock = s.sealed() ? "still forming" : locked(p, s) != null ? "sealed" : "use the stone";
-                        p.displayClientMessage(Component.literal(s.name).withStyle(ChatFormatting.GOLD).append(Component.literal(" · " + (s.tier.equals("W") ? "World" : s.tier.equals("S") ? "Sealed" : "Tier " + s.tier) + " · " + lock).withStyle(ChatFormatting.GRAY)), true);
+                        boolean beaten = !s.sealed() && Records.of(server, p.getUUID(), s.boss).wins > 0;
+                        String what = s.sealed() ? "still forming" : s.cost(false) + " souls" + (beaten ? " · Ascended " + s.cost(true) + " (sneak)" : "") + " · you have " + souls(p);
+                        p.displayClientMessage(Component.literal(s.name).withStyle(ChatFormatting.GOLD).append(Component.literal(" · " + what).withStyle(ChatFormatting.GRAY)), true);
                         break;
                     }
                 BlockPos f = flame();
@@ -733,6 +757,7 @@ public final class Hall {
         }
 
         final Map<UUID, Map<String, Rec>> players = new HashMap<>();
+        final Map<UUID, Integer> souls = new HashMap<>();
 
         static Records get(MinecraftServer server) {
             return server.overworld().getDataStorage().computeIfAbsent(Records::load, Records::new, "groidcinematics_memory_records");
@@ -764,11 +789,19 @@ public final class Hall {
                     r.players.put(UUID.fromString(k), m);
                 } catch (IllegalArgumentException ignored) {}
             }
+            CompoundTag sl = t.getCompound("souls");
+            for (String k : sl.getAllKeys())
+                try {
+                    r.souls.put(UUID.fromString(k), sl.getInt(k));
+                } catch (IllegalArgumentException ignored) {}
             return r;
         }
 
         @Override
         public CompoundTag save(CompoundTag t) {
+            CompoundTag sl = new CompoundTag();
+            souls.forEach((k, n) -> sl.putInt(k.toString(), n));
+            t.put("souls", sl);
             CompoundTag ps = new CompoundTag();
             players.forEach((k, m) -> {
                 CompoundTag bs = new CompoundTag();
