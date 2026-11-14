@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:cf/block/runestone_1",
+    "up": "groidcinematics:cf/block/dsd",
+    "north": "groidcinematics:cf/block/dsd",
+    "east": "groidcinematics:cf/block/dsd",
+    "south": "groidcinematics:cf/block/dsd",
+    "west": "groidcinematics:cf/block/dsd",
+    "particle": "groidcinematics:cf/block/runestone_1"
+  },
+  "render_type": "solid"
+}

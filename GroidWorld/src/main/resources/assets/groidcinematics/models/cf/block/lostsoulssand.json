@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:cf/block/lssd",
+    "up": "groidcinematics:cf/block/lssd",
+    "north": "groidcinematics:cf/block/lssd",
+    "east": "groidcinematics:cf/block/lssd",
+    "south": "groidcinematics:cf/block/lssd",
+    "west": "groidcinematics:cf/block/lssd",
+    "particle": "groidcinematics:cf/block/lssd"
+  },
+  "render_type": "solid"
+}

@@ -9648,5 +9648,14 @@
         "stream": false
       }
     ]
+  },
+  "memory.firelink": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "groidcinematics:memory/firelink",
+        "stream": true
+      }
+    ]
   }
 }

@@ -2983,5 +2983,6 @@
   "entity.groidcinematics.repulsor": "Repulsor",
   "entity.groidcinematics.lodestone_shulker": "Lodestone Shulker",
   "entity.groidcinematics.ferrous_hound": "Ferrous Hound",
-  "entity.groidcinematics.observer_array": "Observer Array"
+  "entity.groidcinematics.observer_array": "Observer Array",
+  "effect.groidcinematics.memory_daylight": "Memory Daylight"
 }

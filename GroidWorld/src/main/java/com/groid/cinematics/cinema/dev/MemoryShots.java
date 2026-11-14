@@ -987,6 +987,7 @@ final class MemoryShots {
     }
 
     private static net.minecraft.core.BlockPos newArena;
+    private static final String[] ARENA_BOSSES = {"Last of Deepslate", "Soul of Cinder", "Abyss Watcher", "Lothric", "Melkor", "Time Eraser", "Nightlord", "Minotaur of Asterion", "Devourer of Gods"};
     private static final String[] NEW_BOSSES = System.getProperty("groidcine.duelnew", "Ice Sentinel,Fire Gargoyle,Herobrine,Notch,Null,Entity 303,Naeus,BlackBone").split(",");
 
     /**
@@ -995,7 +996,143 @@ final class MemoryShots {
      * the player is kept from harm and watches it fight for 20 seconds (frames {@code duelnew_<boss>_<n>.png}, the log line {@code [duelnew]} each
      * 5 s), then it is killed: the win counts and the arena is gone. Ends with each new shrine's head, close.
      */
+    /** A look from {@code at} toward {@code to}: the player stood there (spectator: no walls in the way of the camera), a frame. */
+    private static void look(String name, double[] at, double[] to) {
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                double dx = to[0] - at[0], dy = to[1] - at[1], dz = to[2] - at[2];
+                p.connection.teleport(at[0], at[1], at[2], (float) Math.toDegrees(Math.atan2(-dx, dz)), (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz))));
+            });
+            return true;
+        });
+        AutoShot.wait(30);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "hall_" + name + ".png");
+            return true;
+        });
+    }
+
+    /**
+     * The Memory Hall itself (docs/delve/MEMORY_HALL.md): {@code -Pautoshot=hall}. In by an orb (banked as souls), then frames: the Flame, the bowl from its rim
+     * all round, the altars close, the sky; a fight bought with souls and won pays more back; an Ascended fight once it is beaten.
+     */
+    static void planHall() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            server(p, () -> {
+                p.getInventory().clearContent();
+                p.getInventory().setItem(0, new ItemStack(Items.NETHERITE_SWORD));
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.TRIAL);
+            });
+            return true;
+        });
+        AutoShot.wait(140);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                check("hall: in the hall", flag && com.groid.cinematics.memory.Hall.in(p));
+                check("hall: the orb is banked as souls", com.groid.cinematics.memory.Hall.souls(p) >= 400);
+                p.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+            });
+            return true;
+        });
+        var f = com.groid.cinematics.memory.Hall.flame();
+        double fx = f.getX() + 0.5, fy = f.getY(), fz = f.getZ() + 0.5;
+        look("flame", new double[]{fx, fy + 1.6, fz + 6}, new double[]{fx, fy + 1, fz});
+        for (int i = 0; i < 4; i++) {
+            double a = i * Math.PI / 2;
+            look("rim_" + i, new double[]{fx + Math.sin(a) * 19, fy + 22, fz + Math.cos(a) * 19}, new double[]{fx, fy + 2, fz});
+        }
+        look("sky", new double[]{fx, fy + 30, fz}, new double[]{fx - 60, fy + 34, fz - 25});
+        look("high", new double[]{fx + 70, fy + 70, fz + 95}, new double[]{fx, fy + 10, fz});
+        for (String n : new String[]{"Copper Monstrosity", "Soul of Cinder", "Herobrine", "Ice Sentinel"}) {
+            var s = shrine(n);
+            look("altar_" + n.toLowerCase().replace(' ', '_'), new double[]{s.at().getX() + 3.5, s.at().getY() + 2.2, s.at().getZ() + 3.5},
+                    new double[]{s.at().getX() + 0.5, s.at().getY() + 1.4, s.at().getZ() + 0.5});
+        }
+        for (var s : com.groid.cinematics.memory.Hall.shrines()) {                             // every head, close
+            String tag = s.name().toLowerCase().replace(' ', '_');
+            look("head_" + tag, new double[]{s.at().getX() + 0.5, s.at().getY() + 2.0, s.at().getZ() + 3.2},
+                    new double[]{s.at().getX() + 0.5, s.at().getY() + 1.9, s.at().getZ() + 0.5});
+        }
+        AutoShot.step((mc, p) -> {                                                              // a fight bought with souls, won
+            server(p, () -> {
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                var s = shrine("Copper Monstrosity");
+                int before = com.groid.cinematics.memory.Hall.souls(p);
+                p.teleportTo(s.at().getX() + 0.5, s.at().getY(), s.at().getZ() + 1.5);
+                com.groid.cinematics.memory.Hall.use(p, s.at());
+                com.groid.cinematics.memory.Hall.use(p, s.at());
+                check("hall: the fight began", com.groid.cinematics.memory.Hall.fighting(p));
+                check("hall: it cost its souls", com.groid.cinematics.memory.Hall.souls(p) == before - s.cost(false));
+                flagN = before - s.cost(false);
+            });
+            return true;
+        });
+        AutoShot.wait(80);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                var b = hallBoss(p);
+                if (b != null) {
+                    com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> b.setHealth(0));
+                    b.die(p.damageSources().playerAttack(p));
+                }
+            });
+            return true;
+        });
+        AutoShot.wait(20 * 6);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                var s = shrine("Copper Monstrosity");
+                check("hall: won, paid back more", !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.souls(p) > flagN + s.cost(false));
+                p.setShiftKeyDown(true);                                                       // its Ascended form, now awake
+                p.teleportTo(s.at().getX() + 0.5, s.at().getY(), s.at().getZ() + 1.5);
+                com.groid.cinematics.memory.Hall.use(p, s.at());
+                com.groid.cinematics.memory.Hall.use(p, s.at());
+                p.setShiftKeyDown(false);
+                check("hall: the Ascended fight began", com.groid.cinematics.memory.Hall.fighting(p));
+            });
+            return true;
+        });
+        AutoShot.wait(100);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                var b = hallBoss(p);
+                check("hall: the boss is Ascended", b != null && com.groid.cinematics.memory.Ascend.is(b));
+                if (b != null) {
+                    double dx = b.getX() - p.getX(), dz = b.getZ() - p.getZ();
+                    p.connection.teleport(p.getX(), p.getY(), p.getZ(), (float) Math.toDegrees(Math.atan2(-dx, dz)), 5f);
+                }
+            });
+            return true;
+        });
+        AutoShot.wait(5);
+        AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "hall_ascended.png");
+            return true;
+        });
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                var b = hallBoss(p);
+                if (b != null) b.discard();
+            });
+            return true;
+        });
+        AutoShot.wait(100);
+    }
+
+    private static int flagN;
+
     static void planDuelNew() {
+        duels(NEW_BOSSES, "duelnew");
+    }
+
+    /** The memory bosses' themed arenas (tools/memory_hall/arenas.py): {@code -Pautoshot=arenas}, each fought as in {@link #planDuelNew}; frames {@code arena_<boss>_<n>.png}. */
+    static void planArenas() {
+        duels(ARENA_BOSSES, "arena");
+    }
+
+    private static void duels(String[] list, String tag0) {
         AutoShot.step((mc, p) -> {
             CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
             server(p, () -> {
@@ -1013,12 +1150,12 @@ final class MemoryShots {
             server(p, () -> {
                 check("new: in the hall", flag && com.groid.cinematics.memory.Hall.in(p));
                 for (var s : com.groid.cinematics.memory.Hall.shrines())                     // every tier below IV beaten: the new shrines open
-                    if (s.boss() != null && !s.tier().equals("IV") && !s.tier().equals("W") && !s.tier().equals("S")) com.groid.cinematics.memory.Hall.devWin(p, s.boss());
-                for (String n : NEW_BOSSES) check("new: " + n + " has a live shrine", net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.containsKey(shrine(n.trim()).boss()));
+                    if (s.boss() != null) com.groid.cinematics.memory.Hall.devWin(p, s.boss());
+                for (String n : list) check("new: " + n + " has a live shrine", net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.containsKey(shrine(n.trim()).boss()));
             });
             return true;
         });
-        for (String raw : NEW_BOSSES) {
+        for (String raw : list) {
             String who = raw.trim(), tag = who.toLowerCase().replace(' ', '_');
             AutoShot.step((mc, p) -> {
                 server(p, () -> {
@@ -1033,6 +1170,18 @@ final class MemoryShots {
                 return true;
             });
             AutoShot.wait(110);                                                            // a legend steps out of its statue after ~3 s
+            int[] waited = {0};
+            AutoShot.step((mc, p) -> {                                                     // a ritual or an arena's own script can take longer: up to 40 s more
+                if (hallBoss(p) != null || ++waited[0] > 20 * 40) return true;
+                if (waited[0] % 100 == 1) server(p, () -> {                               // step toward the arena's centre, as a player would, so its markers wake
+                    var c = com.groid.cinematics.memory.Hall.devArena(p);
+                    if (c != null && p.distanceToSqr(c.getX(), p.getY(), c.getZ()) > 36) {
+                        double dx = c.getX() - p.getX(), dz = c.getZ() - p.getZ(), l = Math.sqrt(dx * dx + dz * dz);
+                        p.teleportTo(p.getX() + dx / l * 3, p.getY(), p.getZ() + dz / l * 3);
+                    }
+                });
+                return false;
+            });
             AutoShot.step((mc, p) -> {
                 server(p, () -> {
                     var b = hallBoss(p);
@@ -1062,7 +1211,7 @@ final class MemoryShots {
                 });
                 AutoShot.wait(4);
                 AutoShot.step((mc, p) -> {
-                    AutoShot.grab(mc, "duelnew_" + tag + "_" + n + ".png");
+                    AutoShot.grab(mc, tag0 + "_" + tag + "_" + n + ".png");
                     return true;
                 });
             }
@@ -1091,7 +1240,7 @@ final class MemoryShots {
             });
             AutoShot.wait(80);
         }
-        for (String raw : NEW_BOSSES) {                                                     // the new floating heads, close
+        for (String raw : list) {                                                     // the new floating heads, close
             String who = raw.trim();
             AutoShot.step((mc, p) -> {
                 server(p, () -> {
@@ -1110,7 +1259,7 @@ final class MemoryShots {
             });
             AutoShot.wait(30);
             AutoShot.step((mc, p) -> {
-                AutoShot.grab(mc, "duelnew_head_" + who.toLowerCase().replace(' ', '_') + ".png");
+                AutoShot.grab(mc, tag0 + "_head_" + who.toLowerCase().replace(' ', '_') + ".png");
                 return true;
             });
         }

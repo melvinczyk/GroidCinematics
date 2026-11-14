@@ -603,7 +603,7 @@ public class NotchEntity extends LegendBoss implements GeoEntity {
       this.moveDir = null;
       this.moveBlocks.clear();
       this.moveSpots.clear();
-      this.moveCooldowns.put(move, move.cooldown);
+      this.moveCooldowns.put(move, com.groid.cinematics.memory.Ascend.gap(this, move.cooldown));
       this.flow.start(target);
       this.getNavigation().stop();
       if (move.nameKey != null && LegendRules.SHOW_MOVE_NAMES.get()) {

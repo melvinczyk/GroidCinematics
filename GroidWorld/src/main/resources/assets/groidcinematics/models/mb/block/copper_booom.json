@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:mb/block/top",
+    "up": "groidcinematics:mb/block/top",
+    "north": "groidcinematics:mb/block/copper_boom",
+    "east": "groidcinematics:mb/block/copper_boom",
+    "south": "groidcinematics:mb/block/copper_boom",
+    "west": "groidcinematics:mb/block/copper_boom",
+    "particle": "groidcinematics:mb/block/top"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:cf/block/deepgrib",
+    "up": "groidcinematics:cf/block/deepgrib",
+    "north": "groidcinematics:cf/block/deepgrib",
+    "east": "groidcinematics:cf/block/deepgrib",
+    "south": "groidcinematics:cf/block/deepgrib",
+    "west": "groidcinematics:cf/block/deepgrib",
+    "particle": "groidcinematics:cf/block/deepgrib"
+  },
+  "render_type": "solid"
+}

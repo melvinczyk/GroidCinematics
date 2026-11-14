@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:mb/block/lava_top",
+    "up": "groidcinematics:mb/block/lava_top",
+    "north": "groidcinematics:mb/block/copper_lava",
+    "east": "groidcinematics:mb/block/copper_lava",
+    "south": "groidcinematics:mb/block/copper_lava",
+    "west": "groidcinematics:mb/block/copper_lava",
+    "particle": "groidcinematics:mb/block/lava_top"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:cf/block/imm_marble",
+    "up": "groidcinematics:cf/block/imm_marble",
+    "north": "groidcinematics:cf/block/imm_marble",
+    "east": "groidcinematics:cf/block/imm_marble",
+    "south": "groidcinematics:cf/block/imm_marble",
+    "west": "groidcinematics:cf/block/imm_marble",
+    "particle": "groidcinematics:cf/block/imm_marble"
+  },
+  "render_type": "solid"
+}

@@ -1,4 +1,4 @@
-830	
+833	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -144,6 +144,7 @@
 1	 (player %.1f from centre, half-width %.1f, jaws at %.1f)
 1	 (ready in 
 1	 (rewards x
+1	 (sneak)
 1	 (song 
 1	 (the Calling is not enabled: it is switched off, or GeckoLib is missing).
 1	 (the best)
@@ -436,7 +437,6 @@
 1	 fights in the ledger (
 1	 finally down. 
 1	 first
-1	 first.
 1	 foe
 3	 foe 
 1	 foes
@@ -497,6 +497,7 @@
 7	 in 
 1	 in (?:the )?nether$
 1	 in (?:the )?overworld$
+1	 in all
 1	 in all).
 1	 in hand
 1	 in manual test mode.
@@ -662,8 +663,6 @@
 1	 online, none near you.
 1	 online. Near you: 
 1	 open
-1	 orb
-1	 orb (or higher) for this memory.
 1	 orig
 2	 other
 1	 other chest
@@ -760,6 +759,11 @@
 1	 slot
 1	 solid=
 1	 soloed
+2	 souls
+1	 souls (you have 
+1	 souls for this memory; you have 
+1	 souls · 
+1	 souls.
 1	 speak yet. Beat 
 1	 speaking 
 1	 sqrt $1 
@@ -840,10 +844,13 @@
 1	 |%s (%.1f %.1f %.1f) %.1fx%.1f
 4	 ~
 1	 ~-
-8	 · 
+6	 · 
+1	 · +
+1	 · Ascended 
 1	 · Deep
 1	 · costs 
 1	 · first time
+1	 · you have 
 6	 »
 1	 × 
 1	 • 
@@ -992,6 +999,7 @@
 1	'Where's my grave' finds where you died, 'where's my bed' leads you home.
 1	'Who's next' or 'what should I do next' gets you a hint about a boss you haven't beaten. I won't say who or where, only what I've heard.
 1	'Wisp, more' makes me say more. While we're chatting you can drop the name.
+1	's Ascended form is awake: sneak at its altar.
 1	's Wisp now feels: 
 1	's Wisp: 
 1	's chest
@@ -1127,6 +1135,7 @@
 1	). Run again with: --setup turbo
 1	). Say 'wisp, ...' in chat.
 1	). Speak a sentence and pause.\\n
+1	). Use again to enter.
 2	):
 1	): 
 1	)?
@@ -1144,12 +1153,12 @@
 1	*glows brighter*
 1	*glows brighter* I didn't ask for that. But carry on.
 1	*turns away*
-19	+
+20	+
 1	+-*/^
 1	+1 heart
 1	+=
 34	,
-95	, 
+94	, 
 1	, Paladin third (untouched) 
 2	, about 
 1	, above you
@@ -1270,7 +1279,7 @@
 1	-8
 1	-=
 2	->
-180	.
+181	.
 6	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1313,7 +1322,7 @@
 1	. This world is 
 1	. Time to enchant something, before a creeper spends it for you.
 1	. Turbo is CPU-heavy: for a strong server only
-1	. Use again to enter.
+1	. Win cheaper memories, or bring an orb.
 1	. You hold the crown.
 1	. You told me 
 1	. Your body is safe. /view stop to return
@@ -1417,7 +1426,7 @@
 1	.part
 4	.passive
 1	.pdb
-211	.png
+212	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1684,6 +1693,7 @@
 1	5b0e7c1a-3f7d-4e62-9a8b-2d4c6e8f0a18
 1	5b0e8d21-6c4f-4a39-9e17-2d8c3f6a1b40
 1	5b17d7cb-294e-4379-88ab-136c372bec9b
+1	5b1f3f0e-6a1c-4c0e-9a51-a5ce0d000001
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1101
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1102
 1	5b2c9a64-6a0e-4a3b-9d6e-1c1e7f0a1103
@@ -1977,7 +1987,7 @@
 1	A little. It fades. Slowly.
 1	A living target is required for this test.
 1	A mason of the stone cities
-2	A memory, one on one
+1	A memory, one on one
 1	A merchant, and her mules
 1	A miner, lost below
 1	A minute left on your stuff. It's %s. Go!
@@ -2081,6 +2091,7 @@
 1	About one in this many map cells (400 blocks across) holds a camp of Helvar's out in the world (1: every cell).
 1	About this many minutes pass between stirrings of the King while a player is in the Nether.
 2	AbsorptionAmount
+1	Abyss Watcher
 1	Abyss Watcher: cue {}
 1	Abyss Watcher: no port for function {}
 2	Abyss Watchers
@@ -2167,6 +2178,7 @@
 1	An iron golem. I respect anyone that holds flowers and punches zombies into orbit.
 1	An ocean monument
 1	An optional boss on floors 2 and 3.
+1	An orb is banked: +
 1	An orb's rating goes up by one for each this share of the tier's far distance (orbFarOverworld and the like) it was found beyond it: 0.25 = every extra quarter. Rating raises the delve's Fragments (+12% each) and rewards (+8% each).
 1	Anchor 
 1	Ancient debris. Now THAT'S a find.
@@ -2235,6 +2247,8 @@
 7	ArzurosLeapTimer
 5	ArzurosLeapTimerATK
 7	ArzurosWATimer
+2	Ascended 
+1	Ascended memory reclaimed
 1	Ash everywhere, the ground trembling, red pulsing in the sky. Ignis isn't awake. It's only a sign that something down here heard the gate held. Don't panic. Panic a little.
 1	Ashwick
 1	Ask 'what enchants are on this' about what's in your hand, or 'what's my armor' for a stat.
@@ -2631,7 +2645,7 @@
 1	Cooldown of the five Firelink orbs (right-click with the staff in the off hand), in seconds.
 2	CooldownTicks
 1	Cooling. Not cooled. There's a difference. Barely.
-4	Copper Monstrosity
+7	Copper Monstrosity
 1	Cornelia is down, in the Ice Maze where the Deep is bound.
 1	Cosmic Entropy FBO: 0x
 1	Cosmic Flame armor
@@ -2894,6 +2908,7 @@
 1	Detoxed. Mostly.
 2	DevourCutscene
 1	Devourer departing: {}
+1	Devourer of Gods
 1	Devourer summoned: {} player(s) counted within {} blocks -> health {} (base {} x{})
 1	Devourer {} command failed: {}
 1	Diamonds! I'm not jealous. I'm shiny too.
@@ -3894,6 +3909,7 @@
 1	Here. Don't talk to me.
 1	Here. Gills, on the house.
 1	Here. This is where it happened.
+1	Herobrine
 3	HerobrinePhase
 1	Hexer 
 1	Hey! I was getting bored of floating.
@@ -4027,7 +4043,7 @@
 1	Hurt. And I'm good at holding it. It's the glow, it traps heat.
 2	HurtByTimestamp
 2	HurtTime
-5	I
+3	I
 1	I admire the commitment.
 1	I already brought 
 1	I also warn you of danger, comment on fights and crafts, and drop lore hints unprompted.
@@ -4227,8 +4243,8 @@
 1	I've lost you. Ask me again when you're ready.
 1	I've told you about: 
 132	IA
-5	II
-5	III
+3	II
+3	III
 1	IN CHAINS
 1	INFO
 1	INSTANCE
@@ -4237,9 +4253,10 @@
 1	INTERRUPT 
 4	INVOKE
 1	ISATKIcebeamloop
-6	IV
+3	IV
 1	IX
 1	Ice Pounce
+1	Ice Sentinel
 1	Ice Sentinel,Fire Gargoyle,Herobrine,Notch,Null,Entity 303,Naeus,BlackBone
 1	Ice Shard Barrage
 1	Ice Wave
@@ -4379,6 +4396,7 @@
 1	It's very dark here. A torch wouldn't kill you.
 2	Item
 1	Item Settings
+1	Its Ascended form wakes once you have beaten 
 1	Its banners are down
 1	Its biggest hound. Don't let it bite you, it takes you apart.
 1	Its death frees the reef's Coral Golems.
@@ -4479,6 +4497,7 @@
 2	Last
 1	Last 
 1	Last Stand
+1	Last of Deepslate
 7	LastAttackState
 1	LastHurtByMob
 1	LastHurtByPlayer
@@ -4575,7 +4594,7 @@
 1	Lost? Ask me 'where am I'. I only sound smug when I know.
 1	Lost? I could point. In vague directions.
 1	Lot of monsters around. Keep your back to a wall. I'll keep my glow on them.
-3	Lothric
+4	Lothric
 1	Lothric Castle
 1	Lothric Miracle Settings
 1	Lothric, Lord of Cinder
@@ -4695,7 +4714,7 @@
 1	Melee attack damage of the Farron Greatsword, in half-hearts.
 1	Melee attack damage of the Firelink Greatsword, in half-hearts.
 1	Melee attack damage of the Spear of Melkor, in half-hearts.
-2	Melkor
+3	Melkor
 1	Melkor Armor Multiplier
 1	Melkor Attacks Per Combo
 1	Melkor Damage Multiplier
@@ -4752,6 +4771,7 @@
 1	Minimum blocks between camps.
 1	Minimum seconds between taunts he throws for hurting a player.
 1	Mining! Take torches. Don't dig straight down. Or up.
+1	Minotaur of Asterion
 1	Minutes after a player is entered before their clone first hunts them.
 1	Minutes before another envoy may rise for the same player in the Nether.
 1	Minutes before another envoy may rise for the same player in the Overworld.
@@ -4936,7 +4956,7 @@
 1	Night Lord Speed Multiplier
 1	Night night. I'll keep the creepers company.
 1	Night. %s until the sun's back.
-1	Nightlord
+2	Nightlord
 2	No
 7	No 
 1	No Abyssal Corrupter found nearby.
@@ -5691,7 +5711,7 @@
 1	Running on empty, and your pack has nothing to eat. Find something soon.
 1	Runs
 2	Rupture
-10	S
+8	S
 9	SAD
 1	SAME as found
 1	SCALES with attack
@@ -5774,9 +5794,7 @@
 1	Scylla. The ocean's neutral guardian. She sealed the Leviathan, and her soul belongs to Helvar for it.
 1	Scylla: the Tide Wakes, the Tide Rises (2/3 health), the Deep Stirs (1/3 health), Tide Stilled (death).
 1	Scylla_Entity
-1	Sealed
 1	Sealed cache
-1	Sealed: beat 
 1	Search
 1	Search every setting...
 1	Search results from every section
@@ -5940,7 +5958,7 @@
 1	Soul Rider: hit it from the side. The front is armour and spite.
 1	Soul Spin
 2	Soul clones
-4	Soul of Cinder
+6	Soul of Cinder
 1	Soul of Cinder: no port for function {}
 1	Soul of Cinder: unhandled cue {}
 2	Soul riders and heat
@@ -6342,6 +6360,7 @@
 1	The Memory Hall
 1	The Minotaur comes through the north gate.
 1	The Minotaur could not be summoned.
+1	The Minotaur's arena is taken. Try again in a moment. Your souls are kept.
 1	The Minotaur's arena stands around the origin (x, z within 61; floor y 54).
 1	The Monstrosity is down. Whatever it held is stirring.
 1	The Monument stirs for 
@@ -6499,6 +6518,7 @@
 1	The memories do not stir.
 1	The memory fades.
 1	The memory realm and its orbs do not exist in the world until the True Azazel has fallen: no orb drops or lies in a chest, and none can be used. Off: always open (testing).
+1	The memory would not come. Your souls are kept.
 1	The memory would not wake.
 1	The mind is broken. His body still sleeps beneath the Overworld, though.
 1	The moon's up. So are the dead, usually.
@@ -6589,7 +6609,7 @@
 1	This is a long one. Back off and heal if you need to; it isn't going anywhere.
 1	This is his total health, not per phase: the phase change fires at half.
 1	This is the bit where you find out what I do when I'm stumped: this.
-1	This memory would not come. Your orb is kept.
+2	This memory would not come. Your souls are kept.
 1	This orb cannot open anything right now.
 1	This server's processor (
 1	This test requires a player target.
@@ -6615,11 +6635,11 @@
 2	TicksExisted
 1	Tide Sourcer
 1	Tidying you out. Books with books, ores with ores.
-2	Tier 
 1	Tiers: artifact, heirloom, esoteric
 1	Tiers: legionaries and zombies, then a Drummer and cavalry, then Charred Knights, then revenants and mutants.
 4	Time
 1	Time 
+1	Time Eraser
 1	Time of day he arrives at, in vanilla ticks.
 3	Time ran out
 2	Time ran out.
@@ -6787,7 +6807,7 @@
 1	Vortex
 1	Vosk
 1	Vosk (small, streaming: much less accurate than Whisper; 
-8	W
+1	W
 1	WAKING
 1	WALKED IN AGAIN     
 2	WANTED 
@@ -6961,7 +6981,6 @@
 1	WopFallenSnapUsed
 1	WopFallenVictor
 1	Words are cheap. But that's a start.
-2	World
 1	World camera hook did not run
 1	World days that pass before camps start to be found out in the world.
 1	World depth framebuffer is incomplete
@@ -7686,6 +7705,7 @@
 1	[hall] the Memory Hall (v{}) is placed at {}
 1	[hall] the structure memory/hall is missing
 1	[hall] {} could not be summoned; the orb is given back
+1	[hall] {}'s arena {} could not be placed
 1	[heard] '%s' as %s %s (%s) regard %.1f
 1	[helvar] clean texture {}: {}
 1	[helvar] phantom sword: {}
@@ -7972,7 +7992,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-60	_
+61	_
 1	_%s
 1	_1
 3	_1.png
@@ -8001,6 +8021,7 @@
 5	_a.png
 1	_ahead
 1	_armor.tooltip
+1	_ascended
 1	_atlas.json
 1	_axe
 3	_b
@@ -8037,6 +8058,7 @@
 1	_glowmask.png
 1	_green
 1	_happy
+1	_head_
 3	_helmet
 4	_help
 1	_hold_fp.png
@@ -8078,7 +8100,7 @@
 1	_white
 1	_yellow
 18	a
-11	a 
+9	a 
 1	a Cave Dweller is out (
 1	a Pursuer
 1	a Seraph over the nearest village, and raids on players' bases.
@@ -8465,6 +8487,7 @@
 1	altarCooldownTicks
 1	altarRitualRadius
 1	altarSummonTicks
+1	altar_
 1	altar_statue
 3	alternate_above_attack
 4	alternate_above_attack/leaf_0_effects_0
@@ -8518,7 +8541,7 @@
 1	amp
 1	amphibianambient
 14	an
-3	an 
+2	an 
 1	an Abyss Watcher
 1	an Echo of Paimon
 2	an explosion
@@ -9056,9 +9079,10 @@
 1	are you scared
 1	are you there
 1	area
-11	arena
+15	arena
 1	arena 
 1	arena_pillar_break
+3	arenas
 1	arent
 1	arkane_domains:curse_of_the_pharaoh
 1	arm
@@ -10305,7 +10329,7 @@
 3	boros_breath
 2	boros_volley
 1	bos
-69	boss
+71	boss
 1	boss progress
 1	boss.antarchy.king.boundary_warning
 1	boss.antarchy.king.phase_three
@@ -10825,7 +10849,8 @@
 1	cave_dweller:chase_step_4
 1	cave_dweller:spotted
 1	cb3f55d3-645c-4f38-a497-9c13a33db5cf
-1	cd
+2	cd
+1	cd_
 1	cease
 4	celebrate
 1	cell
@@ -10839,18 +10864,41 @@
 1	cf_abyss
 1	cf_agony
 1	cf_alientation
+1	cf_bluecrystall
+1	cf_carved_marble_block
+1	cf_chiseleddepthstonebricks
+1	cf_corruptedstone
+1	cf_darkstone
+1	cf_deep_energylight_stone
+1	cf_deepflower
+1	cf_deepgrass
+1	cf_depthcone
+1	cf_depthsforestgrass
+1	cf_depthsstonetiles
+1	cf_depthstonebricks
 1	cf_despair
 1	cf_despairdrops
 1	cf_despairfire
 1	cf_despairshield
 1	cf_energyflame
 1	cf_energysword
+1	cf_immemorialmarbleblock
+1	cf_lostsoulssand
+1	cf_lushsilentvines
 1	cf_marble
+1	cf_marble_block
+1	cf_marble_bricks
+1	cf_marble_stairs
 1	cf_screaming
+1	cf_silent_tree
+1	cf_silentleaves
+1	cf_silenttreetrapdoor
 1	cf_soul_flame_low
 1	cf_soulframe
+1	cf_soultree
 1	cf_spawn1
 1	cf_spawn2
+1	cf_stone_of_sacrificial
 1	cf_venom
 1	cf_venomdrops
 1	cf_venomfire
@@ -11285,7 +11333,7 @@
 1	cool
 1	cool down
 1	cool story
-4	cooldown
+5	cooldown
 1	cooldownMultiplier
 1	cooldownSeconds
 1	cooldowns
@@ -12433,9 +12481,7 @@
 1	duds
 2	due
 5	duel
-3	duelnew
-1	duelnew_
-1	duelnew_head_
+4	duelnew
 2	dum
 4	dumb
 1	dumb ghost
@@ -12882,6 +12928,7 @@
 3	enforcer_spin
 1	enforcer_uppercut
 1	engage
+1	engineer
 1	enhancement_scroll
 2	enough
 1	enough already
@@ -13715,7 +13762,7 @@
 1	fixstats
 9	flag
 2	flags
-31	flame
+32	flame
 1	flame_atronach
 1	flame_atronach_attack_1
 1	flame_atronach_death_1
@@ -14647,6 +14694,7 @@
 1	groid antarchy move 
 1	groid archaion keep
 1	groid archaion wake
+1	groid ascended
 1	groid asterion arena
 1	groid asterion fight
 5	groid azazel aggro
@@ -14878,6 +14926,7 @@
 1	groid-wisp-whisper
 1	groid-wisp-whisper-setup
 1	groid-wisp-whisper-warm
+1	groid.ascended
 1	groid.audit.packs
 1	groid.beastkit.log
 3	groid.damageaudit
@@ -14903,6 +14952,7 @@
 2	groidKaizoShardX
 2	groidKaizoShardY
 2	groidKaizoShardZ
+1	groid_ascended
 2	groid_banner
 2	groid_beast
 1	groid_bosses
@@ -14970,7 +15020,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-692	groidcinematics
+693	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -15468,25 +15518,33 @@
 14	halberd
 1	hale
 5	half
-1	hall
+4	hall
 1	hall: Tier II is sealed until Tier I is beaten
 1	hall: a second fight takes the bag's orb
 1	hall: at the Flame
 1	hall: capped (
 1	hall: dying in a memory is no death: back at the Flame
-1	hall: in the hall
+2	hall: in the hall
+1	hall: it cost its souls
 1	hall: no boss left behind
 1	hall: own sword kept
 1	hall: still wearing the chestplate
+1	hall: the Ascended fight began
 1	hall: the Flame lets you out
 1	hall: the bag's orb is untouched (the hall's own paid)
+1	hall: the boss is Ascended
 1	hall: the boss is there and fixed
 1	hall: the clamp is off (
+1	hall: the fight began
 1	hall: the first use only shows the card
+1	hall: the orb is banked as souls
 1	hall: the second use enters the fight
 1	hall: the sword is there once (
 1	hall: the win brings you back to the Flame
 1	hall: the win is recorded
+1	hall: won, paid back more
+1	hall_
+1	hall_ascended.png
 2	hall_every
 1	hall_fight.png
 1	hall_flame.png
@@ -15594,7 +15652,7 @@
 1	he'll
 1	he's court
 834	head
-1	head_
+2	head_
 30	head_anchor
 33	head_break
 3	head_center
@@ -15845,7 +15903,7 @@
 2	hide_harvested
 1	hiel
 2	hierophant
-2	high
+3	high
 1	high five
 4	highfive
 1	highkey
@@ -16289,7 +16347,7 @@
 1	icespikeleft2
 1	icespikemarkermodel
 15	icon
-63	id
+65	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -17040,7 +17098,7 @@
 12	kills
 2	kiln
 2	kiln_of_the_first_flame
-8	kind
+10	kind
 1	kind_
 1	kind_cure
 1	kind_gift
@@ -17770,7 +17828,7 @@
 1	lo
 1	loadLibrary
 4	lob
-1	local
+3	local
 5	locate
 1	location
 2	lock
@@ -18348,6 +18406,7 @@
 1	mark this spot
 1	mark_at
 3	marked
+2	marker
 2	marking
 1	marking mobs for you
 1	marks
@@ -18403,6 +18462,12 @@
 1	mb02
 6	mb_
 1	mb_copper
+1	mb_copper_booom
+1	mb_copper_fall
+1	mb_copper_grates
+1	mb_copper_lava
+1	mb_copper_pressure_plate
+1	mb_copper_structure_detect
 1	mb_dwarven_arrow
 1	mb_dwarven_centurion
 1	mb_dwarven_sphere
@@ -18410,6 +18475,7 @@
 1	mb_dwarven_spider_guardian
 1	mb_ebony_arrow
 2	mb_heavy
+1	mb_indestructible_block
 1	mb_model_custom_model
 2	mb_shock
 1	mb_steam_projectile
@@ -18514,10 +18580,12 @@
 1	melvin0czyk, Pebblez +2   4:12
 1	mem_
 2	members
-9	memory
+10	memory
 1	memory duel
 1	memory duel ceiling
+1	memory.firelink
 1	memory/hall
+1	memory_daylight
 1	memory_orb_
 1	memory_orb_artifact
 1	memory_orb_esoteric
@@ -18939,7 +19007,7 @@
 5	minion_spawn
 2	miniroar
 1	minoshroom
-2	minotaur
+3	minotaur
 1	minotaur_aggro
 1	minotaur_axe
 1	minotaur_axe_draw
@@ -19067,6 +19135,7 @@
 1	more often
 1	more than a compass bearing would tell you.
 1	more trident damage to sea creatures.
+1	morebosses
 2	morerelics
 2	morning
 2	moron
@@ -19539,7 +19608,7 @@
 2	niggers
 2	nigguh
 2	nigha
-9	night
+11	night
 1	night night
 1	night vision
 2	nightDay
@@ -19999,6 +20068,7 @@
 1	overworld/royalty
 4	own
 1	own Cosmic Flame. Add ids here to block anything that trivialises the
+2	own_boss
 4	owned
 4	owner
 1	ownerId
@@ -20352,7 +20422,7 @@
 1	platform not initialized
 1	play
 1	play time
-17	player
+19	player
 1	player 
 1	player hp 
 1	player.
@@ -20879,7 +20949,7 @@
 1	reforge_red_small1
 2	reform
 2	refrooms
-6	refund
+5	refund
 2	refuse
 1	refuse_cool
 1	refuse_fed_up
@@ -21252,6 +21322,7 @@
 1	rightwingfinger
 1	rightwingmembrane1
 1	rightwingmembrane3
+1	rim_
 2	rime_executioner
 10	ring
 1	ring (x power)
@@ -21689,7 +21760,6 @@
 1	seal_test
 1	seal_veil
 1	seal_veil_b
-1	sealed
 1	sealed, 
 2	seals
 1	search
@@ -22055,7 +22125,7 @@
 1	skull_barrage
 6	skull_herald
 1	skull_herald: 
-10	sky
+11	sky
 1	skyWheel
 1	sky_crush
 7	sky_lance
@@ -22567,7 +22637,7 @@
 3	soul_zombie
 5	soulfire
 1	soulrider
-6	souls
+10	souls
 2	soulslike
 6	soulslike/
 1	soulslike/melkors_keep
@@ -23916,6 +23986,7 @@
 1	textures/entity/wisp_glow_sad.png
 1	textures/entity/wisp_red_battle.png
 1	textures/entity/wither/wither_armor.png
+1	textures/environment/sun.png
 1	textures/fx/azazel/
 1	textures/fx/crack.png
 4	textures/fx/fire_column.png
@@ -24288,7 +24359,7 @@
 2	tidy
 1	tidy's
 1	tie dee
-21	tier
+20	tier
 2	tier.
 1	tier1
 1	tier2
@@ -24751,7 +24822,7 @@
 1	treat_hint_hard
 1	treat_hint_soft
 1	treat_unprompted
-3	tree
+4	tree
 1	tree_of_light
 1	tree_of_light_top/1
 1	tree_of_light_top/2
@@ -25129,7 +25200,6 @@
 2	urself
 8	us
 4	use
-1	use the stone
 1	used
 3	used_fire_cracks
 4	used_swing_pose
@@ -26184,7 +26254,7 @@
 4	work
 1	work was awful today
 2	working
-3	world
+5	world
 2	worldGenerated
 1	world_regen
 1	worm is far away at any moment, so this is the biggest performance
@@ -26376,7 +26446,6 @@
 1	your friend
 1	your name
 1	your name is 
-1	your orb
 1	your thoughts on {k}
 1	your thrown trident comes back.
 2	youre

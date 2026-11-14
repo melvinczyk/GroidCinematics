@@ -21,7 +21,7 @@ import java.util.UUID;
  * fight} builds it; the player comes in by the south gate and the Minotaur through the north one. One bout at a time: a second run that gets here meanwhile gets the
  * memory boss instead.
  */
-final class MinotaurBout {
+public final class MinotaurBout {
     static final ResourceLocation ID = Asterion.id("minotaur");
     private static final AABB ARENA = new AABB(-ArenaBuilder.RADIUS - 4, ArenaBuilder.FLOOR_Y - 4, -ArenaBuilder.RADIUS - 4, ArenaBuilder.RADIUS + 4, ArenaBuilder.FLOOR_Y + 52,
             ArenaBuilder.RADIUS + 4);
@@ -30,7 +30,7 @@ final class MinotaurBout {
     private MinotaurBout() {}
 
     /** Builds the arena and brings {@code p} in by the south gate; false when another run holds the arena. */
-    static boolean begin(ServerLevel level, ServerPlayer p) {
+    public static boolean begin(ServerLevel level, ServerPlayer p) {
         if (holder != null && !holder.equals(p.getUUID()) && level.getServer().getPlayerList().getPlayer(holder) != null) return false;
         holder = p.getUUID();
         sweep(level);
@@ -46,7 +46,7 @@ final class MinotaurBout {
      * building loaded is saved and reloaded at once, and loses its entrance). It, or null when it could not be made.
      */
     @Nullable
-    static MinotaurEntity wake(ServerLevel level, ServerPlayer p) {
+    public static MinotaurEntity wake(ServerLevel level, ServerPlayer p) {
         MinotaurEntity boss = MinotaurEntity.activateCenterBoss(level, p, null, MinotaurArenaEntrances.PLAYER_ENTRANCE);
         if (boss != null) boss.addTag(com.groid.cinematics.memory.MemoryRealm.TAG);
         return boss;
@@ -64,7 +64,7 @@ final class MinotaurBout {
     }
 
     /** The bout is over (won, lost or abandoned): the Minotaur and its axes gone, the arena disarmed and free for the next run. */
-    static void end(ServerLevel level, UUID player) {
+    public static void end(ServerLevel level, UUID player) {
         if (holder == null || !holder.equals(player)) return;
         sweep(level);
         gate(level, false);

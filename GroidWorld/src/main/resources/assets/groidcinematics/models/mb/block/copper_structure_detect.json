@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "groidcinematics:mb/block/none",
+    "particle": "groidcinematics:mb/block/none"
+  },
+  "render_type": "translucent"
+}

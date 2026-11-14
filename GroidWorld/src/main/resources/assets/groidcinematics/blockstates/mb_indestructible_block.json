@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "groidcinematics:mb/block/indestructible_block"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:cf/block/uiyy",
+    "up": "groidcinematics:cf/block/uiyy",
+    "north": "groidcinematics:cf/block/uiyy",
+    "east": "groidcinematics:cf/block/uiyy",
+    "south": "groidcinematics:cf/block/uiyy",
+    "west": "groidcinematics:cf/block/uiyy",
+    "particle": "groidcinematics:cf/block/uiyy"
+  },
+  "render_type": "solid"
+}

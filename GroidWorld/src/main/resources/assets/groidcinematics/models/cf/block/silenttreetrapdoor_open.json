@@ -1,0 +1,8 @@
+{
+  "parent": "block/template_orientable_trapdoor_open",
+  "textures": {
+    "texture": "groidcinematics:cf/block/std1",
+    "particle": "groidcinematics:cf/block/std1"
+  },
+  "render_type": "cutout"
+}

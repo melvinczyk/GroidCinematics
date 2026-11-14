@@ -37,6 +37,7 @@ public final class Orbs {
         com.groid.cinematics.memory.delve.TrialsBlocks.init(bus);
         OrbLoot.register(bus);
         MemoryEntities.init(bus);
+        ArenaBlocks.init(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES || !com.groid.cinematics.CineConfig.ORB_CREATIVE_TAB.get()) return;
             for (OrbTier t : OrbTier.values()) {
