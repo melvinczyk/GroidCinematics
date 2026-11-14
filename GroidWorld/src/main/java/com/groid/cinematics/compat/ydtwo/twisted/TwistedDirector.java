@@ -121,22 +121,10 @@ public final class TwistedDirector {
     }
 
     private static void hold(TwistedWardenEntity m) {
-        CompoundTag tag = m.getPersistentData();
-        CompoundTag was = new CompoundTag();
-        was.putBoolean("NoAI", m.isNoAi());
-        was.putBoolean("Invulnerable", m.isInvulnerable());
-        tag.put(HELD, was);
-        m.setNoAi(true);
-        m.setInvulnerable(true);
-        m.setTarget(null);
+        com.groid.cinematics.core.scene.SceneHold.hold(m, HELD);
     }
 
     private static void release(TwistedWardenEntity m) {
-        CompoundTag tag = m.getPersistentData();
-        if (!tag.contains(HELD)) return;
-        CompoundTag was = tag.getCompound(HELD);
-        m.setNoAi(was.getBoolean("NoAI"));
-        m.setInvulnerable(was.getBoolean("Invulnerable"));
-        tag.remove(HELD);
+        com.groid.cinematics.core.scene.SceneHold.release(m, HELD);
     }
 }

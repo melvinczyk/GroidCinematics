@@ -163,7 +163,7 @@ public class RoaringArmorLayer extends GeoRenderLayer<GroidArmorItem> {
       }
    }
 
-   private static Vec3 toArmorLocalDelta(Vec3 worldDelta, Entity entity, float partialTick) {
+   static Vec3 toArmorLocalDelta(Vec3 worldDelta, Entity entity, float partialTick) {
       float bodyYaw = getBodyYaw(entity, partialTick);
       Vec3 horizontalDelta = worldDelta.yRot((bodyYaw - 180.0F) * ((float)Math.PI / 180F));
       Vec3 local = new Vec3(-horizontalDelta.x, -horizontalDelta.y, horizontalDelta.z);

@@ -64,13 +64,7 @@ public final class ImmortalDirector {
     }
 
     private static float faceYaw(ServerLevel level, EntityImmortalBoss m) {
-        Player near = level.getNearestPlayer(m, 64);
-        float yaw = m.getYRot();
-        if (near != null) {
-            Vec3 d = near.position().subtract(m.position());
-            if (d.horizontalDistanceSqr() > 1e-4) yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90F;
-        }
-        return yaw;
+        return com.groid.cinematics.core.scene.SceneHold.faceYaw(level, m);
     }
 
     private static void startWake(ServerLevel level, EntityImmortalBoss m) {
@@ -117,23 +111,11 @@ public final class ImmortalDirector {
     }
 
     private static void hold(EntityImmortalBoss m) {
-        CompoundTag tag = m.getPersistentData();
-        CompoundTag was = new CompoundTag();
-        was.putBoolean("NoAI", m.isNoAi());
-        was.putBoolean("Invulnerable", m.isInvulnerable());
-        tag.put(HELD, was);
-        m.setNoAi(true);
-        m.setInvulnerable(true);
-        m.setTarget(null);
+        com.groid.cinematics.core.scene.SceneHold.hold(m, HELD);
     }
 
     private static void release(EntityImmortalBoss m) {
-        CompoundTag tag = m.getPersistentData();
-        if (!tag.contains(HELD)) return;
-        CompoundTag was = tag.getCompound(HELD);
-        m.setNoAi(was.getBoolean("NoAI"));
-        m.setInvulnerable(was.getBoolean("Invulnerable"));
-        tag.remove(HELD);
+        com.groid.cinematics.core.scene.SceneHold.release(m, HELD);
     }
 
     /** Every loaded Immortal back asleep, stage one, where it first stood. */

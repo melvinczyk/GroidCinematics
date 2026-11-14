@@ -151,14 +151,7 @@ public final class RemnantDirector {
     }
 
     private static void hold(Ancient_Remnant_Entity r) {
-        CompoundTag tag = r.getPersistentData();
-        CompoundTag was = new CompoundTag();
-        was.putBoolean("NoAI", r.isNoAi());
-        was.putBoolean("Invulnerable", r.isInvulnerable());
-        tag.put(HELD, was);
-        r.setNoAi(true);
-        r.setInvulnerable(true);
-        r.setTarget(null);
+        com.groid.cinematics.core.scene.SceneHold.hold(r, HELD);
     }
 
     private static void release(Ancient_Remnant_Entity r) {

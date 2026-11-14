@@ -1,7 +1,7 @@
 # Cinder bosses (Souls Like Bosses 1.1.2)
 
 Ported from Johann's Souls Like Bosses 1.1.2 (docs/notices/NOTICE-soulslike.txt). Code: `added/soulslike/cinder` (the original's `com.slb.cinder`, decompiled and remapped
-with `tools/srg_to_mojmap.py`, then adapted). Bosses: **Abyss Watchers** (`aw/`), **Soul of Cinder** (`soc/`), **Lothric** (`lo/`), **Time Eraser** (`te/`, Melkor's rewrite).
+with `tools/srg_to_moj.py --apply`, then adapted). Bosses: **Abyss Watchers** (`aw/`), **Soul of Cinder** (`soc/`), **Lothric** (`lo/`), **Time Eraser** (`te/`, Melkor's rewrite).
 Not ported: the Nightlord of 1.1.2 (the 1.0.4 one stays), the Bonfire, boss souls and their loot tables, music (as in the 1.0.4 port).
 
 ## How it works
@@ -25,7 +25,7 @@ empty element, so their jigsaw blocks place nothing.
 `/groid soulslike soul_of_cinder|abyss_watcher|lothric|time_eraser spawn`. Spawn eggs and the weapons (Firelink/Farron Greatswords, the four miracles) are in the "Cinder Bosses" tab.
 
 ## Re-porting
-`tools/port_cinder_assets.py <extracted jar>` and `tools/port_cinder_structures.py <extracted jar>`; the code is decompiled with ForgeFlower and run through `tools/srg_to_mojmap.py`.
+`tools/port_cinder_assets.py <extracted jar>` and `tools/port_cinder_structures.py <extracted jar>`; the code is decompiled with ForgeFlower and run through `tools/srg_to_moj.py --apply`.
 
 ## Groid tuning (0.191.0): faster, more aggressive
 On top of the config, so existing config files get it too.

@@ -312,7 +312,7 @@
 1	 arent junk
 1	 args in '
 1	 armour
-11	 arrives.
+6	 arrives.
 2	 as 
 9	 at 
 1	 attributes changed
@@ -1236,7 +1236,7 @@
 1	-8
 1	-=
 2	->
-175	.
+170	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -2610,7 +2610,7 @@
 1	Could not read the model of the beast {}
 1	Could not set the phase: 
 1	Could not spawn it.
-10	Could not spawn the 
+5	Could not spawn the 
 1	Could not spawn the Abyssal Warden.
 1	Could not spawn the Infinity Golem.
 1	Could not spawn the Mech Monstrosity.
@@ -4345,7 +4345,7 @@
 3	Invocation
 1	Invocation2
 1	Invulnerability window covering his whole body, in ticks. 20 is one second.
-50	Invulnerable
+41	Invulnerable
 1	Iota
 1	Iris/Oculus IrisApi reflection failed; assuming no shader pack is active.
 1	Is 
@@ -5099,7 +5099,7 @@
 1	No. Not after how you've talked to me. Say sorry and we'll see.
 1	No. Not for you. Not right now.
 1	No. {you} says thank you to me.
-42	NoAI
+33	NoAI
 6	NoGravity
 1	Nobody else. Just you and me.
 1	Nobody ever asks the wisp how its day was. ...It was fine, thanks.
@@ -6320,7 +6320,7 @@
 1	That's you. Wearing your stuff. Rude.
 1	That's... fair.
 1	That's... not what I heard.
-13	The 
+8	The 
 1	The Abyss is open. The reef's Coral Golems are free.
 1	The Abyssal Warden rises.
 1	The Aether has a king.
@@ -6412,7 +6412,7 @@
 1	The Mark is gone.
 1	The Mark weakens (
 1	The Mech Monstrosity rises.
-1	The Memory Duel (docs/delve/DUEL.md), read at the start of every duel. player_ceiling: attribute id -> the most the player has of it in a duel 
+1	The Memory Duel (docs/delve/MEMORY_HALL.md), read at the start of every duel. player_ceiling: attribute id -> the most the player has of it in a duel 
 1	The Memory Hall
 1	The Minotaur comes through the north gate.
 1	The Minotaur could not be summoned.
@@ -23476,7 +23476,7 @@
 1	sugar_cane
 2	sulfur_shellback
 1	sum
-44	summon
+39	summon
 9	summon 
 2	summon alexscaves:luxtructosaurus 
 1	summon armor_stand ~ ~ ~ {Marker:1b,Invisible:1b,NoGravity:1b,Tags:[\\"fxcam\\"],CustomName:'\\"fxcam\\"'}

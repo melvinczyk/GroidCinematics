@@ -129,7 +129,7 @@ public final class KaizoLayers {
       return v != null && v.rapidVisualActive();
    }
 
-   private static float[] hsv(float hue, float saturation, float value) {
+   public static float[] hsv(float hue, float saturation, float value) {
       float h = hue * 6.0F;
       int sector = (int)Math.floor((double)h);
       float f = h - (float)sector;

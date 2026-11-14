@@ -142,14 +142,7 @@ public final class HarbingerDirector {
     }
 
     private static void hold(The_Harbinger_Entity h) {
-        CompoundTag tag = h.getPersistentData();
-        CompoundTag was = new CompoundTag();
-        was.putBoolean("NoAI", h.isNoAi());
-        was.putBoolean("Invulnerable", h.isInvulnerable());
-        tag.put(HELD, was);
-        h.setNoAi(true);
-        h.setInvulnerable(true);
-        h.setTarget(null);
+        com.groid.cinematics.core.scene.SceneHold.hold(h, HELD);
     }
 
     private static void release(The_Harbinger_Entity h) {
