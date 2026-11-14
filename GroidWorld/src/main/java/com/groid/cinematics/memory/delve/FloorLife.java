@@ -154,7 +154,7 @@ final class FloorLife {
         java.util.Collections.shuffle(quiet, new java.util.Random(r.nextLong()));
         for (int i = 0; i < Math.min(2, quiet.size()); i++) challenge(quiet.get(i), i == 0 ? r.nextBoolean() : !challenges.get(0).braziers.isEmpty());
         lock(floor);
-        patrols(floor, 2 + 2 * floorNo, floorNo, p);
+        patrols(floor, 1 + floorNo, floorNo, p);
         lurkers(floor, floorNo, p);
         this.floor = floor;
         this.floorNo = floorNo;
@@ -295,10 +295,10 @@ final class FloorLife {
         for (Floor.Chamber c : floor.rooms) {
             if (c.idx < 2 || c.calm || c == locked || c.low.size() < 10) continue;
             int n = switch (c.kind) {
-                case HALL -> 2 + r.nextInt(3);
-                case EXPLORE -> 1 + r.nextInt(3);
-                case PASSAGE -> 1 + r.nextInt(2);
-                case EVENT, TREASURE -> 1 + r.nextInt(2);
+                case HALL -> 1 + r.nextInt(2);
+                case EXPLORE -> r.nextInt(2);
+                case PASSAGE -> r.nextInt(2);
+                case EVENT, TREASURE -> r.nextInt(2);
                 default -> 0;
             };
             for (int i = 0; i < n; i++) {
@@ -329,7 +329,7 @@ final class FloorLife {
         roam.removeIf(m -> !m.isAlive());
         for (Mob m : roam) if (m.getTarget() == null && m.getNavigation().isDone() && m.distanceToSqr(p) < 60 * 60)
             m.getNavigation().moveTo(p.getX(), p.getY(), p.getZ(), 0.85);                                   // still drifting toward the noise
-        if (roam.size() >= 6 + 2 * floorNo) return;
+        if (roam.size() >= 3 + floorNo) return;
         java.util.function.Predicate<Mob> near = m -> m.isAlive() && m.distanceToSqr(p) < 28 * 28;
         int close = (int) roam.stream().filter(near).count() + (int) lurk.stream().filter(near).count();
         for (Patrol pt : patrols) close += (int) pt.mobs.stream().filter(near).count();
@@ -337,7 +337,7 @@ final class FloorLife {
             roamQuiet = 0;
             return;
         }
-        if (++roamQuiet < 2) return;                                                                    // ten quiet seconds first
+        if (++roamQuiet < 8) return;                                                                    // forty quiet seconds first
         List<Floor.Chamber> from = new ArrayList<>();
         for (Floor.Chamber c : floor.rooms) {
             if (c.idx < 2 || c.calm || c.kind.fights || c == locked || c.low.isEmpty()) continue;
@@ -353,7 +353,7 @@ final class FloorLife {
                 net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS);   // only where the player cannot see them come
         if (cells.isEmpty()) return;
         roamQuiet = 0;
-        for (int i = 0, n = 2 + r.nextInt(2) + (floorNo >= 2 ? 1 : 0); i < n; i++) {
+        for (int i = 0, n = 1 + r.nextInt(2) + (floorNo >= 3 ? 1 : 0); i < n; i++) {
             Mob m = host.spawn(cells.get(r.nextInt(cells.size())), false, p);
             if (m == null) continue;
             m.setTarget(null);
@@ -371,7 +371,7 @@ final class FloorLife {
             int start = r.nextInt(halls.size()), legs = Math.min(5, halls.size());
             for (int k = 0; k < legs; k++) route.add(halls.get((start + k * Math.max(1, halls.size() / legs)) % halls.size()));
             Patrol pt = new Patrol(route);
-            for (int k = 0, m = 3 + r.nextInt(3) + Math.min(2, floorNo); k < m; k++) {
+            for (int k = 0, m = 2 + r.nextInt(2) + Math.min(1, floorNo); k < m; k++) {
                 Mob mob = host.spawn(route.get(0), false, p);
                 if (mob != null) {
                     mob.setTarget(null);

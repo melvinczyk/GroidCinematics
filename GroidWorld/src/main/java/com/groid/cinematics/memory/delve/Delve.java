@@ -78,8 +78,8 @@ public final class Delve {
 
             @Nullable
             public Mob spawn(BlockPos at, boolean elite, ServerPlayer p) {
-                Director.Spawn sp = elite ? director.hunter(theme, depth(), rnd) : director.one(theme, depth(), 5, rnd);
-                return sp == null ? null : Spawner.spawn(level, at, sp, depth(), null, unquiet, p, director.boost());
+                Director.Spawn sp = elite ? director.hunter(theme, depth(), rnd) : director.one(theme, Math.max(0, depth() - 2), 5, rnd);   // the halls' foes run two depths soft: a walk must not be a fight
+                return sp == null ? null : Spawner.spawn(level, at, sp, elite ? depth() : Math.max(0, depth() - 2), null, unquiet, p, director.boost());
             }
 
             public int depth() {
@@ -1246,8 +1246,8 @@ public final class Delve {
             lairs.add(new Lair(far, rnd.nextInt(3) == 0 ? Shrines.Tier.RARE : Shrines.Tier.UNCOMMON, 6));
             return;
         }
-        if (rnd.nextInt(100) < (passage ? 30 : c.kind == RoomKind.HALL ? 45 : 55)) {
-            roam(p, c, 3 + rnd.nextInt(3) + (c.kind == RoomKind.HALL ? 1 : 0) + depth() / 6);
+        if (rnd.nextInt(100) < (passage ? 10 : c.kind == RoomKind.HALL ? 18 : 28)) {
+            roam(p, c, 2 + rnd.nextInt(2) + depth() / 10);
             return;
         }
         if (rnd.nextInt(100) < (passage ? 15 : 50)) cache(p, c);
@@ -1255,7 +1255,7 @@ public final class Delve {
 
     /** A pack that roams: {@code n} foes of the set at the far side of the room, hunting the player, each worth Fragments. */
     private void roam(ServerPlayer p, Floor.Chamber c, int n) {
-        List<Director.Spawn> pack = director.adds(theme, depth(), Director.budget(depth(), unquiet) * 0.5, rnd);
+        List<Director.Spawn> pack = director.adds(theme, depth(), Director.budget(depth(), unquiet) * 0.3, rnd);
         if (pack.size() > n) pack = pack.subList(0, n);
         List<BlockPos> cells = new ArrayList<>(c.low);
         cells.addAll(c.high);
@@ -2263,6 +2263,35 @@ public final class Delve {
         }
         c.visitedHazards = true;
         if (finds) c.events.removeIf(m -> m.kind().equals("find"));
+        if (finds && c.grand() && !c.hunted && c.kind != RoomKind.BOSS) hunt(c);
+    }
+
+    /**
+     * A reason to explore a grand room (2026-11-14, the owner: "no reason to explore the huge rooms"): finds scattered to its far corners, spread as far from
+     * each other as the room allows. A rare one's beam shows from across the room; the rest are found by walking.
+     */
+    private void hunt(Floor.Chamber c) {
+        c.hunted = true;
+        List<BlockPos> cells = new ArrayList<>(c.low);
+        cells.addAll(c.high);
+        if (cells.size() < 20) return;
+        Shrines.Tier[] tiers = {Shrines.Tier.UNCOMMON, Shrines.Tier.RARE, Shrines.Tier.UNCOMMON, Shrines.Tier.COMMON, Shrines.Tier.COMMON, Shrines.Tier.UNCOMMON};
+        List<BlockPos> out = new ArrayList<>();
+        BlockPos first = cells.get(0);
+        for (BlockPos b : cells) if (b.distSqr(c.center) > first.distSqr(c.center)) first = b;
+        out.add(first);
+        while (out.size() < tiers.length) {                                                     // farthest-point spread
+            BlockPos best = null;
+            double bd = 0;
+            for (BlockPos b : cells) {
+                double d = Double.MAX_VALUE;
+                for (BlockPos q : out) d = Math.min(d, q.distSqr(b));
+                if (d > bd) { bd = d; best = b; }
+            }
+            if (best == null || bd < 14 * 14) break;
+            out.add(best);
+        }
+        for (int i = 0; i < out.size(); i++) find(out.get(i), tiers[i]);
     }
 
     /** A hidden find rises when the player is within five blocks of it, with a sound that turns the head. */
@@ -2476,8 +2505,11 @@ public final class Delve {
 
     // ---- small things ----
 
+    /** Every Fragment payout is doubled (2026-11-14, the owner: "too little now"). */
+    private static final float BASE_FRAGMENTS = 2f;
+
     private float fragMult() {
-        return 1 + (float) build.frag + (facet == Facet.MERCANTILE ? 0.25f : 0) + (float) (Rating.FRAGMENTS * rating());
+        return BASE_FRAGMENTS + (float) build.frag + (facet == Facet.MERCANTILE ? 0.25f : 0) + (float) (Rating.FRAGMENTS * rating());
     }
 
     private void award(int n) {

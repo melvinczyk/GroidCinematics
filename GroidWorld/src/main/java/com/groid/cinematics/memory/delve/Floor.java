@@ -66,6 +66,13 @@ final class Floor {
         boolean cleared, visited, visitedHazards;
         /** Left calm on purpose (FloorLife): nothing but the room, a breather. */
         boolean calm;
+        /** A grand room's scattered finds are laid (Delve.hunt), once. */
+        boolean hunted;
+
+        /** A room of Raldbthar's footprint or more: a grand room (Flow.GRAND_AREA). */
+        boolean grand() {
+            return (at.box.maxX() - at.box.minX() + 1) * (at.box.maxZ() - at.box.minZ() + 1) >= Flow.GRAND_AREA;
+        }
 
         Chamber(int idx, Layout.Placed at, Theme.Piece piece) {
             this.idx = idx;
@@ -245,10 +252,34 @@ final class Floor {
         f.sealLeaks(seal);
         for (Chamber c : f.rooms) {
             f.survey(c);
+            if (c.grand() && c.kind != RoomKind.BOSS) f.lightGrand(c);
             if (c.low.isEmpty() && c.high.isEmpty() && c.entries.isEmpty()) GroidCinematics.LOG.warn("[delve] room {} ({}) has nowhere to stand", c.idx, c.piece == null ? "?" : c.piece.id());
         }
         f.checkDoors();
         return f;
+    }
+
+    /**
+     * A grand room is never dark (2026-11-14, the owner): a lit candle cluster on the floor at every eighth cell of a grid over the room, snapped to the
+     * nearest cell a body can stand on, never in the same place twice, so the light does not depend on what the room's own builders left.
+     */
+    private void lightGrand(Chamber c) {
+        BlockState candle = Blocks.CANDLE.defaultBlockState().setValue(net.minecraft.world.level.block.CandleBlock.CANDLES, 4).setValue(net.minecraft.world.level.block.CandleBlock.LIT, true);
+        BoundingBox b = c.box();
+        int n = 0;
+        for (int gx = b.minX() + 4; gx <= b.maxX(); gx += 8)
+            for (int gz = b.minZ() + 4; gz <= b.maxZ(); gz += 8) {
+                BlockPos best = null;
+                double bd = 5 * 5;
+                for (BlockPos q : c.low) {
+                    double d = (q.getX() - gx) * (double) (q.getX() - gx) + (q.getZ() - gz) * (double) (q.getZ() - gz);
+                    if (d < bd) { bd = d; best = q; }
+                }
+                if (best == null || !level.getBlockState(best).isAir() || !level.getBlockState(best.below()).isFaceSturdy(level, best.below(), net.minecraft.core.Direction.UP)) continue;
+                level.setBlock(best, candle, 2);
+                n++;
+            }
+        GroidCinematics.LOG.info("[delve] grand room {} ({}): {} candle lights", c.idx, c.piece == null ? "?" : c.piece.id(), n);
     }
 
     /**

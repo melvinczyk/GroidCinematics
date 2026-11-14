@@ -192,3 +192,11 @@ python tools/room_meta.py && python tools/wire_flow.py && python tools/room_meta
 - **The deep stair** (a route before the last floor): foes three depths harder, one more elite; once taken, the run banks 35% of its Fragments instead of 25%.
 - **Secrets as keys**: the first secret found on a floor with a vault drops the vault's key.
 - **A crash refunds the starting shop**: a run cut short (disconnect, crash) gives the bank back what its shop took, as the orb is refunded.
+
+## 0.244.0 (2026-11-14): light, a reason to explore, Fragments
+
+- Every grand room is lit by a grid of lit four-candle clusters, one per eighth cell (`Floor.lightGrand`).
+- Finds are scattered to a grand room's far corners, farthest-point spread, one rare among them (`Delve.hunt`, once, when its finds are due).
+- Fragments doubled (`Delve.BASE_FRAGMENTS`).
+- Hall foes: quiet-room packs 10/18/28 % (passage/hall/explore), smaller and softer (two depths down, budget x0.3); lurkers, patrols and wanderers (cap 3 + floor, forty quiet seconds) fewer.
+- The 19 textures scaled down by the jar diet (Cinder bosses, trophies, lightning, shockwave) are back at full size; `tools/shrink_textures.py` no longer scales anything.

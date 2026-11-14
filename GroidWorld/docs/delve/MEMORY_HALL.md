@@ -19,7 +19,7 @@ The schematic is a fan copy of a FromSoftware level: fine in the pack, but it is
 ## Progression: an orb on an altar, two payouts (2026-11-14)
 
 The soul currency (v2) is gone, like the tier ladder before it: a currency earned by fighting gets farmed, and its cards were text. Now a boss pays out
-twice at most and nothing can be ground. No text ever tells the player what to do.
+twice at most and nothing can be ground. (Reversed 0.244.0, the owner: nobody could tell how to start a fight. The action bar now says what an altar takes, "step onto the altar" once an orb lies on it, and the welcome title names the right-click.)
 
 - **Open from the start:** every ported boss. What gates an altar is the orb it takes, from how hard the boss is (`souls` in `hall.json`, now only a
   difficulty: under 300 an Artifact orb, under 700 a Heirloom, else an Esoteric; a world memory Esoteric; a higher orb fits too, `Hall.need`). The
@@ -190,3 +190,8 @@ fire and cold damage 4, no overheal, ghost health or current-health damage. Thes
 
 Code: `memory/Duel.java` (rules, boss fix, clamp, summons), `memory/DuelMath.java` (unit tested), `MemoryRealm.enter` and `Journal` (own gear),
 `core/caps/DamageCaps` (backstop). In game: `./gradlew runClient -Pautoshot=duel` (the hall's whole loop).
+
+## 0.244.0 (2026-11-14)
+
+- Altar hints on the action bar (`Hall.hint`, `wants`, `nearHint`): what an altar takes, that the orb lies on it, to step onto it.
+- Firelink bowl: 12 floor holes round the bonfire (columns open down to y 1) filled in `hall.nbt`.

@@ -307,7 +307,7 @@ public final class Hall {
         VISITS.put(p.getUUID(), new Visit(p.getUUID()));
         Journal.settle(p);                                                          // the orb is kept (MemoryOrb does not spend it here): nothing owed until one lies on an altar
         toFlame(p, mem);
-        title(p, Component.literal("The Memory Hall").withStyle(ChatFormatting.GOLD), Component.empty());
+        title(p, Component.literal("The Memory Hall").withStyle(ChatFormatting.GOLD), Component.literal("Right-click an altar with a memory orb to challenge its boss").withStyle(ChatFormatting.GRAY));
         mem.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8f, 0.7f);
         return true;
     }
@@ -388,16 +388,32 @@ public final class Hall {
     private static void lay(ServerPlayer p, Visit v, Shrine s) {
         ServerLevel mem = p.serverLevel();
         ItemStack hand = p.getMainHandItem();
-        if (s.sealed() || !(hand.getItem() instanceof MemoryOrb o) || o.tier.ordinal() < need(s).ordinal()) {   // it will not take it: smoke, a dull click
+        if (s.sealed() || !(hand.getItem() instanceof MemoryOrb o) || o.tier.ordinal() < need(s).ordinal()) {   // it will not take it: smoke, a dull click, and what it wants
+            hint(p, s.sealed() ? Component.literal("This altar is sealed.").withStyle(ChatFormatting.GRAY) : wants(s, hand));
             mem.sendParticles(ParticleTypes.SMOKE, s.at.getX() + 0.5, s.at.getY() + 1.1, s.at.getZ() + 0.5, 8, 0.2, 0.1, 0.2, 0.01);
             mem.playSound(null, s.at, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundSource.BLOCKS, 0.7f, 0.6f);
             return;
         }
-        if (v.staked == s) return;
+        if (v.staked == s) {
+            hint(p, Component.literal("Step onto the altar to begin the fight.").withStyle(ChatFormatting.GOLD));
+            return;
+        }
         unstake(p, v);                                                         // an orb on another altar comes back first
         ItemStack one = hand.copyWithCount(1);
         if (!p.getAbilities().instabuild) hand.shrink(1);
         stake(p, v, s, one);
+        hint(p, Component.literal("The orb lies on the altar. Step onto it to begin the fight with " + s.name + ".").withStyle(ChatFormatting.GOLD));
+    }
+
+    private static void hint(ServerPlayer p, Component c) {
+        p.displayClientMessage(c, true);
+    }
+
+    /** What the altar asks of a player: the orb it takes, or to hold one. */
+    private static Component wants(Shrine s, ItemStack hand) {
+        String tier = need(s).id;
+        if (!(hand.getItem() instanceof MemoryOrb)) return Component.literal(s.name + ": hold a memory orb (" + tier + " or better) and right-click the altar.").withStyle(ChatFormatting.YELLOW);
+        return Component.literal(s.name + " needs a " + tier + " orb or better.").withStyle(ChatFormatting.RED);
     }
 
     private static void stake(ServerPlayer p, Visit v, Shrine s, ItemStack orb) {
@@ -884,9 +900,10 @@ public final class Hall {
                 else if (p.position().distanceToSqr(Vec3.atCenterOf(v.staked.at)) > 10 * 10) {
                     mem.playSound(null, v.staked.at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.6f, 0.5f);
                     unstake(p, v);
-                }
+                } else if (clock % 40 == 0) hint(p, Component.literal("Step onto the altar to begin the fight with " + v.staked.name + ".").withStyle(ChatFormatting.GOLD));
             } else if (clock % 10 == 0) {
                 altarStates(p, mem);
+                nearHint(p);
                 BlockPos f = flame();
                 mem.sendParticles(ParticleTypes.SMOKE, f.getX() + 0.5, f.getY() + 1.2, f.getZ() + 0.5, 1, 0.2, 0.3, 0.2, 0.005);
                 if (p.getY() < ORIGIN.getY() - 20) toFlame(p, mem);           // fell off the cliff: the Flame takes you back
@@ -898,6 +915,15 @@ public final class Hall {
      * What each altar shows this player, in fire, never words: not yet beaten, a faint shimmer in the colour of the orb it takes (brighter while they hold
      * one that fits, close by); beaten, soul fire; beaten Ascended, violet.
      */
+    /** Close to an altar with nothing laid down: what it is and what it takes, on the action bar. */
+    private static void nearHint(ServerPlayer p) {
+        for (Shrine s : shrines()) {
+            if (s.sealed() || p.position().distanceToSqr(Vec3.atCenterOf(s.at)) > 3.5 * 3.5) continue;
+            hint(p, wants(s, p.getMainHandItem()));
+            return;
+        }
+    }
+
     private static void altarStates(ServerPlayer p, ServerLevel mem) {
         OrbTier holding = p.getMainHandItem().getItem() instanceof MemoryOrb o ? o.tier : null;
         for (Shrine s : shrines()) {
