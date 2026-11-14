@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ei/ancientmagmablock",
+    "up": "groidcinematics:block/ei/ancientmagmablock",
+    "north": "groidcinematics:block/ei/ancientmagmablock",
+    "east": "groidcinematics:block/ei/ancientmagmablock",
+    "south": "groidcinematics:block/ei/ancientmagmablock",
+    "west": "groidcinematics:block/ei/ancientmagmablock",
+    "particle": "groidcinematics:block/ei/ancientmagmablock"
+  },
+  "render_type": "solid"
+}

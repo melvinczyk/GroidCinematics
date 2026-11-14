@@ -250,6 +250,60 @@ def roar_reset(s):
             % (NEWPKG, NEWPKG, mob, m.group(1), mob, mob))
 
 
+def pattern_temps(s):
+    """FernFlower spells `if (x() instanceof T t)` as `U name = x(); if (name instanceof ...)`, borrowing a name the method declares again later
+    ("variable agro is already defined"), or with an undeclared `varN`. The temp gets a name of its own up to the real declaration."""
+    lines = s.split('\n')
+    head = re.compile(r'\s+(public|private|protected)? ?(static )?(final )?\w[\w<>, .?\[\]]* \w+\(.*\) (throws [\w., ]+ )?\{$')
+    n = 0
+    for i, l in enumerate(lines):
+        m = re.match(r'(\s*)(Level|Entity|LivingEntity|Object|Player|LevelAccessor) (\w+) = ', l) or re.match(r'(\s*)()(var\d+) = ', l)
+        if not m:
+            continue
+        name = m.group(3)
+        j = i + 1
+        while j < len(lines) and not head.match(lines[j]) and not re.search(r'(^|[\s(])(?!(?:return|else|new|case|throw|instanceof|yield)\b)[A-Za-z_][\w<>.,?\[\]]* %s\s*(=(?!=)|;|:)' % name, lines[j]):
+            j += 1
+        undeclared = not m.group(2)
+        if j >= len(lines) or head.match(lines[j]):
+            if not undeclared or not re.search(r'\b%s instanceof ' % name, lines[i + 1] if i + 1 < len(lines) else ''):
+                continue
+            j = i + 2                                   # varN = x(); if (varN instanceof T t): those two lines only
+        n += 1
+        t = '_pm%d' % n
+        lines[i] = re.sub(r'\b%s\b' % name, t, lines[i], count=1)
+        if undeclared:
+            lines[i] = lines[i].replace(t + ' = ', 'Object ' + t + ' = ', 1)
+        for k in range(i + 1, j):
+            lines[k] = re.sub(r'(?<![.\w])%s\b' % name, t, lines[k])
+        if j < len(lines) and '=' in lines[j] and not head.match(lines[j]):    # the real declaration's own right side still reads the temp
+            a, b = lines[j].split('=', 1)
+            lines[j] = a + '=' + re.sub(r'(?<![.\w])%s\b' % name, t, b)
+    # FernFlower also reuses a slot by its old name: `name = this.level(); if (name instanceof ServerLevel) { ServerLevel s = (ServerLevel)name;` where
+    # `name` is now another type (or out of scope). Used on those lines only, it becomes a temp of its own.
+    for i, l in enumerate(lines):
+        m = re.match(r'(\s*)([a-z]\w*) = ([^;=]+);$', l)
+        if not m or i + 1 >= len(lines) or not re.search(r'\b%s instanceof ' % m.group(2), lines[i + 1]):
+            continue
+        name = m.group(2)
+        k = i + 2
+        if k < len(lines) and re.match(r'\s*\w[\w.<>]* \w+ = \([\w.<>]+\)%s;$' % name, lines[k]):
+            k += 1
+        end = k
+        while end < len(lines) and not head.match(lines[end]):
+            if re.search(r'(?<![.\w])%s\b' % name, lines[end]):
+                break
+            end += 1
+        if end < len(lines) and not head.match(lines[end]):
+            continue                                    # used again further on: a real variable, left alone
+        n += 1
+        t = '_pm%d' % n
+        lines[i] = '%sObject %s = %s;' % (m.group(1), t, m.group(3))
+        for q in range(i + 1, k):
+            lines[q] = re.sub(r'(?<![.\w])%s\b' % name, t, lines[q])
+    return '\n'.join(lines)
+
+
 def declare(s):
     """The decompiler drops some locals' declarations (varNN used, never declared): declared at the top of the method that uses them."""
     used = set(re.findall(r'\b(var\d+)\b', s))

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "groidcinematics:block/ei/icepinchtip",
+    "particle": "groidcinematics:block/ei/icepinchtip"
+  },
+  "render_type": "translucent"
+}

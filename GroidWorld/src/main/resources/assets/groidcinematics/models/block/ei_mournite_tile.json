@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ei/mournitetilesblock",
+    "up": "groidcinematics:block/ei/mournitetilesblock",
+    "north": "groidcinematics:block/ei/mournitetilesblock",
+    "east": "groidcinematics:block/ei/mournitetilesblock",
+    "south": "groidcinematics:block/ei/mournitetilesblock",
+    "west": "groidcinematics:block/ei/mournitetilesblock",
+    "particle": "groidcinematics:block/ei/mournitetilesblock"
+  },
+  "render_type": "solid"
+}

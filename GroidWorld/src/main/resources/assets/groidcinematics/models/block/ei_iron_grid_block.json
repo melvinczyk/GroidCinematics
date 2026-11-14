@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ei/irongridbllock",
+    "up": "groidcinematics:block/ei/irongridbllock",
+    "north": "groidcinematics:block/ei/irongridbllock",
+    "east": "groidcinematics:block/ei/irongridbllock",
+    "south": "groidcinematics:block/ei/irongridbllock",
+    "west": "groidcinematics:block/ei/irongridbllock",
+    "particle": "groidcinematics:block/ei/irongridbllock"
+  },
+  "render_type": "cutout_mipped"
+}

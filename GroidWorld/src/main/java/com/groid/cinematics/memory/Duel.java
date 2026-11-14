@@ -55,6 +55,8 @@ public final class Duel {
     private static final Set<UUID> BOSSES = ConcurrentHashMap.newKeySet();
     private static Rules rules = defaults();
     private static int clock;
+    /** Checks in a row a duel's boss could not be found: a boss just summoned on a fresh plot is not visible for a moment (its chunk still loading). */
+    private static final Map<UUID, Integer> UNSEEN = new HashMap<>();
 
     private Duel() {}
 
@@ -173,7 +175,7 @@ public final class Duel {
     /** Ends {@code p}'s duel, if any: the clamp comes off. */
     public static void end(ServerPlayer p) {
         Session s = BY_PLAYER.remove(p.getUUID());
-        if (s != null) BOSSES.remove(s.boss());
+        if (s != null) { BOSSES.remove(s.boss()); UNSEEN.remove(s.boss()); }
         unclamp(p);
     }
 
@@ -250,9 +252,11 @@ public final class Duel {
             if (p == null) {
                 BOSSES.remove(s.boss());
                 BY_PLAYER.remove(s.player());
-            } else if (!p.level().dimension().equals(MemoryRealm.DIM) || boss == null || !boss.isAlive()) {
+            } else if (!p.level().dimension().equals(MemoryRealm.DIM) || boss != null && !boss.isAlive() || boss == null && UNSEEN.merge(s.boss(), 1, Integer::sum) > 20) {
+                UNSEEN.remove(s.boss());
                 end(p);
             } else {
+                if (boss != null) UNSEEN.remove(s.boss());
                 clamp(p, rules);
             }
         }
