@@ -622,6 +622,7 @@ public final class Hall {
     @Nullable
     private static LivingEntity summon(ServerLevel mem, Shrine s, BlockPos at) {
         Vec3 c = Vec3.atBottomCenterOf(at);
+        Entity made = null;
         if (!s.summon.isEmpty()) {                                                 // one command, or several joined by ";" (Archaion's: summon, then wake)
             var src = mem.getServer().createCommandSourceStack().withLevel(mem).withPosition(c).withPermission(4).withSuppressedOutput();
             for (String cmd : s.summon.split(";")) mem.getServer().getCommands().performPrefixedCommand(src, cmd.trim());
@@ -630,10 +631,18 @@ public final class Hall {
             if (e != null) {
                 e.moveTo(c.x, c.y, c.z, 0f, 0f);
                 if (e instanceof Mob m) m.finalizeSpawn(mem, mem.getCurrentDifficultyAt(at), net.minecraft.world.entity.MobSpawnType.EVENT, null, null);
-                mem.addFreshEntity(e);
+                if (mem.addFreshEntity(e)) made = e;
             }
         }
-        return found(mem, s, new AABB(at).inflate(64));
+        LivingEntity b = found(mem, s, new AABB(at).inflate(64));
+        // A plot's chunk can be loaded but its entities not yet searchable (it ticks once the player's arrival reaches it): the search then misses a
+        // boss made a moment ago and the fight was refused (the Draugr Overlord, now and then, 2026-11-14). One made here is taken as it is.
+        if (b == null && made instanceof LivingEntity le && !le.isRemoved()) {
+            le.addTag(MemoryRealm.TAG);
+            if (le instanceof Mob m) m.setPersistenceRequired();
+            b = le;
+        }
+        return b;
     }
 
     /** The boss in {@code box} not yet taken by a memory, tagged as the memory's own. */
