@@ -1,0 +1,21 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:ice_spikes",
+    "minecraft:snowy_slopes"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/glacier_slide",
+  "placement": "ground",
+  "sink": 3,
+  "resident": "groidcinematics:leivekilth",
+  "resident_pos": [
+    24,
+    4,
+    39
+  ]
+}

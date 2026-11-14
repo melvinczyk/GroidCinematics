@@ -25,6 +25,54 @@ final class DenShots {
     }
 
     /** Livestock and zombies set round the resident: does it hunt them, and does a mob's blow hurt it less than a player's? */
+    /**
+     * Never stuck: a wild beast of this type is summoned 40 blocks off the player, sealed in a pit under two blocks of dirt and a block of stone
+     * (stone: only a big one can dig it), nothing to chase and no home. In 30 s it must be out (dug or moved), not in blocks.
+     */
+    private static void entomb(String type) {
+        java.util.UUID[] id = new java.util.UUID[1];
+        int[] ground = new int[1];
+        AutoShot.step((mc, p) -> {
+            p.getServer().execute(() -> {
+                ServerLevel level = p.serverLevel();
+                var t = net.minecraft.world.entity.EntityType.byString(type).orElse(null);
+                if (t == null || !(t.create(level) instanceof net.minecraft.world.entity.Mob r)) { log("entomb " + type + ": no such mob"); return; }
+                BlockPos at = p.blockPosition().offset(40, 0, 0);
+                for (int cx = -1; cx <= 1; cx++) for (int cz = -1; cz <= 1; cz++) level.getChunk((at.getX() >> 4) + cx, (at.getZ() >> 4) + cz);   // generated first
+                BlockPos c = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at);
+                if (c.getY() < level.getMinBuildHeight() + 20) { log("entomb " + type + ": no ground at " + at.toShortString()); return; }
+                int w = (int) Math.ceil(r.getBbWidth() / 2) + 1, hgt = (int) Math.ceil(r.getBbHeight()) + 1;
+                int floor = c.getY() - hgt - 3;
+                for (int x = -w - 1; x <= w + 1; x++)
+                    for (int z = -w - 1; z <= w + 1; z++)
+                        for (int y = floor - 1; y <= c.getY(); y++) {
+                            boolean inside = Math.abs(x) <= w && Math.abs(z) <= w && y >= floor && y < floor + hgt;
+                            var st = inside ? net.minecraft.world.level.block.Blocks.AIR : y == c.getY() - 2 ? net.minecraft.world.level.block.Blocks.STONE
+                                    : net.minecraft.world.level.block.Blocks.DIRT;
+                            level.setBlock(c.offset(x, y - c.getY(), z), st.defaultBlockState(), 2);
+                        }
+                r.moveTo(c.getX() + .5, floor, c.getZ() + .5, 0, 0);
+                r.setPersistenceRequired();
+                r.addTag(Dens.RESIDENT_TAG);          // wild, and left alone by the roaming sweep; no home set
+                level.addFreshEntity(r);
+                id[0] = r.getUUID(); ground[0] = c.getY();
+                log("entomb " + type + ": sealed at y " + floor + ", ground " + c.getY() + ", body " + r.getBbWidth() + "x" + r.getBbHeight());
+            });
+            return true;
+        });
+        AutoShot.wait(600);
+        AutoShot.step((mc, p) -> {
+            p.getServer().execute(() -> {
+                var r = id[0] == null ? null : p.serverLevel().getEntity(id[0]);
+                if (r == null) { log("entomb " + type + ": gone"); return; }
+                log("entomb " + type + ": after 30 s at y " + r.getBlockY() + " (" + (r.getBlockY() >= ground[0] - 1 ? "OUT" : "STILL IN") + ")"
+                        + (r.level().noCollision(r.getBoundingBox().deflate(0.15)) ? ", clear" : ", IN BLOCKS"));
+                r.discard();
+            });
+            return true;
+        });
+    }
+
     private static void temper(String name, BlockPos[] focus) {
         java.util.List<java.util.UUID> prey = new java.util.ArrayList<>();
         AutoShot.step((mc, p) -> {
@@ -82,9 +130,20 @@ final class DenShots {
         });
         String[][] dens = {{"honey_hollow", "minecraft:overworld", "26000", "minecraft:forest"}, {"mud_wallow", "minecraft:overworld", "26000", "minecraft:badlands"},
                 {"fang_cave", "minecraft:overworld", "26000", "minecraft:snowy_plains"}, {"ore_gnawings", "minecraft:the_nether", "5000", "minecraft:basalt_deltas"},
-                {"under_roost", "minecraft:the_end", "9000", "minecraft:end_highlands"}};
+                {"under_roost", "minecraft:the_end", "9000", "minecraft:end_highlands"},
+                {"tide_grotto", "minecraft:overworld", "26000", "minecraft:beach"}, {"shadow_hollow", "minecraft:overworld", "26000", "minecraft:dark_forest"},
+                {"floe_hole", "minecraft:overworld", "26000", "minecraft:snowy_plains"}, {"rubbing_rock", "minecraft:overworld", "26000", "minecraft:savanna"},
+                {"boulder_field", "minecraft:overworld", "26000", "minecraft:windswept_gravelly_hills"}, {"boulder_pond", "minecraft:the_nether", "5000", "minecraft:crimson_forest"},
+                {"trample_clearing", "minecraft:overworld", "26000", "minecraft:jungle"}, {"mud_mire", "minecraft:overworld", "26000", "minecraft:swamp"},
+                {"swallow_grove", "minecraft:overworld", "26000", "minecraft:forest"}, {"storm_crag", "minecraft:overworld", "26000", "minecraft:taiga"},
+                {"girros_warren", "minecraft:overworld", "26000", "minecraft:plains"}, {"glacier_slide", "minecraft:overworld", "26000", "minecraft:snowy_slopes"},
+                {"thunderhead_spire", "minecraft:overworld", "26000", "minecraft:stony_peaks"}};
+        String only = System.getProperty("groidcine.densonly", "");
+        if (only.isEmpty() || only.contains("entomb"))       // never stuck: a small beast (soil only), a middling one, a big one (digs stone)
+            for (String t : new String[]{"groidcinematics:m3h_basarios", "groidcinematics:m3h_arzuros", "groidcinematics:um_great_jagras"}) entomb(t);
         for (String[] d : dens) {
             String name = d[0], dim = d[1];
+            if (!only.isEmpty() && !java.util.Arrays.asList(only.split(",")).contains(name)) continue;
             int from = Integer.parseInt(d[2]);
             BlockPos[] found = new BlockPos[1];
             boolean[] ready = new boolean[1];
@@ -142,7 +201,8 @@ final class DenShots {
                     BlockPos c = found[0];
                     int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, c.getX(), c.getZ());
                     log(name + ": generated " + start.isValid() + (start.isValid() ? " box " + start.getBoundingBox() : "") + "; residents " + res.size()
-                            + (res.isEmpty() ? "" : " (" + res.get(0).getType().getDescriptionId() + " at " + res.get(0).blockPosition().toShortString() + ")") + "; top at centre " + top);
+                            + (res.isEmpty() ? "" : " (" + res.get(0).getType().getDescriptionId() + " at " + res.get(0).blockPosition().toShortString()
+                            + (res.get(0).level().noCollision(res.get(0).getBoundingBox().deflate(0.15)) ? ", clear" : ", IN BLOCKS") + ")") + "; top at centre " + top);
                     int y = start.isValid() ? start.getBoundingBox().maxY() : top;
                     BlockPos f = res.isEmpty() ? c.atY(top) : res.get(0).blockPosition();
                     focus[0] = f;

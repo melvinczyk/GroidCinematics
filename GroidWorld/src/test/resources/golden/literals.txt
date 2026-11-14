@@ -1730,7 +1730,7 @@
 2	22
 1	24
 1	26
-3	26000
+15	26000
 1	260e8172-4da2-3777-82a2-395195fefbb2
 6	27
 1	2D image dimensions
@@ -1774,7 +1774,7 @@
 1	5 1 5
 1	5 9 5
 2	50
-2	5000
+3	5000
 1	54
 1	540
 1	55629f0c-7c57-3c0d-9e71-27f4703ece1e
@@ -11106,6 +11106,8 @@
 1	both_fists
 1	both_sides
 3	bottle
+1	boulder_field
+1	boulder_pond
 1	boulderroll
 5	bounce
 2	bounties
@@ -14785,6 +14787,7 @@
 1	flint
 5	flip
 3	floating
+1	floe_hole
 3	flood
 1	flood,breach,tail_slap,spawn
 6	floor
@@ -15467,6 +15470,7 @@
 3	gimme
 1	gimmie
 2	girros
+1	girros_warren
 1	giv
 14	give
 1	give @s minecraft:bread 3
@@ -15499,6 +15503,7 @@
 1	glacial
 1	glacial_anvil
 1	glacier_hall
+1	glacier_slide
 1	glacier_warden
 1	glad (?:youre|you are|i have you|i met you|youre here|youre with me)
 1	glaive
@@ -19982,6 +19987,7 @@
 1	minecraft:badlands
 1	minecraft:barrel
 2	minecraft:basalt_deltas
+1	minecraft:beach
 20	minecraft:big_smoke_
 3	minecraft:birch_forest
 7	minecraft:block.amethyst_block.break
@@ -20065,8 +20071,8 @@
 3	minecraft:cherry_grove
 1	minecraft:chest[facing=north]{Items:[{Slot:0b,id:\\"minecraft:diamond\\",Count:3b}]}
 1	minecraft:chests/simple_dungeon
-3	minecraft:crimson_forest
-6	minecraft:dark_forest
+4	minecraft:crimson_forest
+7	minecraft:dark_forest
 4	minecraft:decorated_pot
 1	minecraft:deep_dark
 1	minecraft:deep_frozen_ocean
@@ -20170,7 +20176,7 @@
 1	minecraft:evoker
 56	minecraft:flame
 3	minecraft:flower_forest
-5	minecraft:forest
+6	minecraft:forest
 1	minecraft:frozen_ocean
 2	minecraft:frozen_peaks
 1	minecraft:frozen_river
@@ -20214,6 +20220,7 @@
 4	minecraft:item_display
 3	minecraft:jagged_peaks
 2	minecraft:jigsaw
+1	minecraft:jungle
 3	minecraft:large_smoke
 14	minecraft:lava
 1	minecraft:lukewarm_ocean
@@ -20227,33 +20234,34 @@
 3	minecraft:old_growth_birch_forest
 5	minecraft:old_growth_pine_taiga
 6	minecraft:old_growth_spruce_taiga
-9	minecraft:overworld
+21	minecraft:overworld
 27	minecraft:particle.soul_escape
+1	minecraft:plains
 2	minecraft:ravager
 2	minecraft:redstone_block
 1	minecraft:river
-1	minecraft:savanna
+2	minecraft:savanna
 2	minecraft:savanna_plateau
 2	minecraft:sea_lantern
 6	minecraft:skeleton
 1	minecraft:snowy_beach
-2	minecraft:snowy_plains
-1	minecraft:snowy_slopes
+3	minecraft:snowy_plains
+2	minecraft:snowy_slopes
 2	minecraft:snowy_taiga
 5	minecraft:soul
 12	minecraft:soul_
 44	minecraft:soul_fire_flame
 1	minecraft:soul_sand_valley
 3	minecraft:spark_
-3	minecraft:stony_peaks
+4	minecraft:stony_peaks
 2	minecraft:stony_shore
 3	minecraft:stray
-6	minecraft:swamp
-4	minecraft:taiga
+7	minecraft:swamp
+5	minecraft:taiga
 3	minecraft:text_display
 1	minecraft:textures/block/magma.png
 1	minecraft:the_end
-5	minecraft:the_nether
+6	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
 2	minecraft:villager
 2	minecraft:warden
@@ -20261,7 +20269,7 @@
 1	minecraft:weather.rain
 1	minecraft:white_ash
 2	minecraft:windswept_forest
-2	minecraft:windswept_gravelly_hills
+3	minecraft:windswept_gravelly_hills
 3	minecraft:windswept_hills
 1	minecraft:windswept_savanna
 3	minecraft:wither
@@ -20474,6 +20482,7 @@
 2	much appreciated
 1	much respect
 2	mud_body
+1	mud_mire
 2	mud_wallow
 1	muffin
 2	multiplayer.player.joined
@@ -22883,6 +22892,7 @@
 3	royal_wing_buffet
 1	royalty
 1	rpo_launcher_blast
+1	rubbing_rock
 1	rubbish
 1	rubble_throw
 3	rude
@@ -23275,6 +23285,7 @@
 2	shaders/program/
 1	shadow
 1	shadowRadius
+1	shadow_hollow
 1	shadow_radius
 1	shadow_step
 1	shadow_strength
@@ -24495,6 +24506,7 @@
 8	storm
 1	storm thunder lightning
 1	storm_clouds
+1	storm_crag
 1	storm_of_the_throne
 3	stormrods
 8	story
@@ -24707,6 +24719,7 @@
 4	sustain
 1	sux
 4	swallow
+1	swallow_grove
 1	swamp
 1	swamp_hollow
 1	swap
@@ -25862,6 +25875,7 @@
 7	thrust_windup
 2	thunder
 1	thunder: kind {} near {} far {} -> heard after {} ticks, volume {}, pitch {}
+1	thunderhead_spire
 1	thunderstruck
 4	thx
 2	tick
@@ -25872,6 +25886,7 @@
 2	ticks_existed
 13	tidal_lock
 5	tide
+1	tide_grotto
 2	tide_one
 2	tide_two
 1	tidied
@@ -26326,6 +26341,7 @@
 1	trails
 2	trains
 1	trample
+1	trample_clearing
 1	transfer
 6	transform
 3	transform_backward

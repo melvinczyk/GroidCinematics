@@ -1,0 +1,24 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:flower_forest",
+    "minecraft:meadow",
+    "minecraft:taiga"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "groidcinematics:den/girros_warren",
+  "placement": "ground",
+  "sink": 27,
+  "resident": "groidcinematics:um_great_girros",
+  "resident_pos": [
+    19,
+    3,
+    21
+  ]
+}

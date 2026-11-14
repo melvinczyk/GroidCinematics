@@ -185,6 +185,15 @@ Owner, 2026-11-14: beasts are super hostile, other mobs can hardly hurt them, th
   monsters; not other beasts, except the Popo herds, which are prey). Popo do not hunt.
 - **Only a player hurts it properly.** Damage from mobs, other beasts and the world is cut to a tenth (players, their pets and projectiles deal full);
   it never chokes in a wall or a crowd. In game a zombie's 50 took 0.04 health off Arzuros where a player's 50 took 0.9 (its armour does the rest).
+- **Never stuck in rock (0.236.0).** A den is written chunk by chunk, so the rock of the resident's neighbouring chunks used to land round it after
+  it was placed, and big bodies were shoved into den walls; the wall damage was cancelled, which hid it. Now a beast whose body is inside blocks for
+  two checks running (2 s) is moved to the nearest spot it fits standing on something (`Temper.unstick`, `freeSpot`), and patrols aim only at spots
+  its body fits. The dens test logs `clear` or `IN BLOCKS` for every resident.
+- **Never stuck at all, and griefs (owner, 0.236.0).** Every 3 s a beast that wants to move (a target out of reach, a path, strayed from home)
+  and has not moved a block is blocked: it digs the slab of its own body two blocks toward its goal (up through a roof or down when the goal is
+  above or below). Every beast breaks soil, sand, wood, leaves, plants, glass, ice; a big one (4 blocks wide or 300 health) stone and deepslate
+  too; never unbreakable blocks, block entities or obsidian. 12 s blocked and it is moved: by its target, else home, else the surface above it
+  (fallen into a cave). Wild beasts always pass the mobGriefing check (game rule and `modMobGriefing` ignored; `NoGrief` leaves them out).
 - **A resident keeps to its den.** It patrols within 24 blocks of home, hunts up to 56 from it, drops a chase that drags past 72 and walks home.
   Roamers wander free.
 - In game: Arzuros killed 7 of the 8 animals set round it (5 cows, 3 zombies) in 30 s, Barroth all 8.
@@ -213,8 +222,38 @@ Owner, 2026-11-14: beasts are super hostile, other mobs can hardly hurt them, th
 | Ore Gnawings | Uragaan | basalt deltas, nether wastes (Nether floor) | a basalt massif bored with round tunnels its own width (south mouth, a west loop, an east climb to a high exit) round a polished chamber; ore veins and bites only inside |
 | Under-Roost | Nightmare | outer End | an outer island with a black nest cup of obsidian hung beneath it on four stalks, chorus hanging into it; a shaft through the island drops into the cup |
 
-All five placed in game with their residents home. Still to build from the table: Plesioth, Nargacuga, Zamtrios, Rhenokaika, Basarios,
-Tetsucabra, Anjanath, Jyuratodus, Great Jagras, Zinogre, Great Girros, Leivekilth, Skrythe.
+All five placed in game with their residents home.
+
+## Built (0.236.0): the last thirteen dens
+
+Every den beast now has a den (`dens.py` wave 3; renders `run/review/dens/w3/`). Massing quality like the others: no loot, remains only.
+
+| Den | Beast | Dim, biomes | What it is |
+|---|---|---|---|
+| Tide Grotto | Plesioth | beach, stony shore | a sea cliff with a calcite crown; a domed hall half flooded behind a rock sill, kelp, glow lichen the only light; a kelp-and-driftwood nest on a dry shelf; a drowned passage west to an air pocket with a wreck's ribs |
+| Shadow Hollow | Nargacuga | jungles, dark forest | a giant dark-oak trunk fallen over a dip, its lair the dark under it; triple claw scores and tail spikes in the trunks round it; a closed canopy; a kill cache up the tallest trunk, climbed by its vines |
+| Floe Hole | Zamtrios | snowy beach, snowy plains | a sheet of sea ice with pressure ridges, a breathing hole ringed in blue ice; under it its own water, and a dry haul-out shelf under the ice reached by swimming |
+| Rubbing Rock | Rhenokaika | savannas | subtle: a lone granite outcrop worn polished on its south face, horn gouges cut through it, a trampled ring, an acacia snapped by a charge |
+| Boulder Field | Basarios | stony peaks and shore, gravelly hills | a grassy slope of mossy boulders with ore veins bitten out, round bites in them; the biggest has a gnawing hollow under it |
+| Boulder Pond | Tetsucabra | crimson forest, nether wastes (Nether floor) | a lava pond in a hollow ringed by huge crimson fungi; five tusk trenches from it; a stack of dug-up boulders to throw |
+| Trample Clearing | Anjanath | jungles, old-growth taiga | trunks snapped at house height, their tops thrown down; three scorch rings; a bone pit; its nest under a mossy rock overhang |
+| Mud Mire | Jyuratodus | swamps | a mud lake with puddles, lily pads and mounds; mangrove-root shore; a half-sunk boat; a sealed hollow under the mud (dig down) |
+| Swallow Grove | Great Jagras | jungles, forest, dark forest | a thicket pressed into a ring, two paths pushed through; a carcass half gone; piles of brought-up bones |
+| Storm Crag | Zinogre | grove, windswept forest, taigas | a crag with a ledge path round it to a scorched summit: a lightning-split spruce, weathered copper seams, a lightning rod; froglight "thunderbugs" in its faces |
+| Girros Warren | Great Girros | plains, forests, meadow, taiga (buried, sink 27) | a sinkhole with a stair of shelves into a dripstone chamber bored with burrows; amethyst it hoards, glow berries, its prey's bones |
+| Glacier Slide | Leivekilth | frozen and jagged peaks, ice spikes, snowy slopes | a belly-slide trench of blue ice down a glacier; skulls and bones frozen in clear ice along it; an ice-ribbed cavern at its foot |
+| Thunderhead Spire | Skrythe | jagged and stony peaks, windswept hills | a banded needle of rock with a spiral ledge to a calcite-rimmed nest; seismic fissures round its foot |
+
+**The beast's way (0.236.0, owner: residents were trapped).** The beasts are far bigger than the first dens allowed for (Plesioth's body is 13.3
+wide, Uragaan 10.5 by 10.5, Nargacuga 8 by 8.8), and ten dens trapped their beast or had no room for it at its spot. Rule now: every den's
+beast must walk (swim, fly) its own hitbox from its home spot out to open land and back. `tools/dens/reach.py` checks it for all dens from
+the entity registrations (run it after any den change: every line must say OUT). Where a design leaves no such room, `dens.py` sweeps the
+beast's way along a path in `WAYS` (its trail: a block or two wider than its body, two over its head, roof rounded, floor laid where the
+ground falls away, water left alone); Storm Crag's way is its spiral ledge widened, cut before the summit is dressed. The generator writes each
+den's resident spot into its worldgen file, so the two never drift.
+
+Known limits: water dens (Tide Grotto, Floe Hole, Mud Mire) carry their own water; the ground rule (no site with more than a block of water)
+keeps them off open water, so they sit at the shore. Girros Warren is the first buried den: its surface is only a sinkhole.
 
 - Test: `./gradlew runClient -Pautoshot=dens` places each den far out with `/place structure` and shoots it (`grep denstest`). All three placed,
   each with its resident home. `/place` skips terrain adaptation (`beard_box` for the eyrie and caldera), so a naturally generated one sits a little
