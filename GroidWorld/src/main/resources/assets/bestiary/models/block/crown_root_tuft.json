@@ -1,0 +1,129 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "bestiary:block/crown_root_bark",
+  "bark": "bestiary:block/crown_root_bark",
+  "end": "bestiary:block/crown_root_end",
+  "thorn": "bestiary:block/crown_root_thorn",
+  "stem": "bestiary:block/crown_root_stem",
+  "leaf": "bestiary:block/crown_root_leaf"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    2,
+    4
+   ],
+   "to": [
+    13,
+    2.5,
+    12
+   ],
+   "faces": {
+    "up": {
+     "texture": "#leaf",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#leaf",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.5,
+    0,
+    3
+   ],
+   "to": [
+    8.5,
+    9,
+    13
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     0,
+     8
+    ],
+    "axis": "x",
+    "angle": 22.5
+   },
+   "faces": {
+    "east": {
+     "texture": "#leaf",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#leaf",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    0,
+    7.5
+   ],
+   "to": [
+    13,
+    9,
+    8.5
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     0,
+     8
+    ],
+    "axis": "z",
+    "angle": -22.5
+   },
+   "faces": {
+    "north": {
+     "texture": "#leaf",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#leaf",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

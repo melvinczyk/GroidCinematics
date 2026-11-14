@@ -562,29 +562,27 @@
    "mood": "pale"
   },
   {
-   "boss": "",
+   "boss": "groidcinematics:bs_skarrn",
    "name": "Skarrn",
    "souls": 380,
    "pos": [
     83,
     16,
     72
-   ],
-   "planned": "groidcinematics:bs_skarrn"
+   ]
   },
   {
-   "boss": "",
+   "boss": "groidcinematics:bs_ice_colossus",
    "name": "Ice Colossus",
    "souls": 520,
    "pos": [
     45,
     18,
     63
-   ],
-   "planned": "groidcinematics:bs_ice_colossus"
+   ]
   },
   {
-   "boss": "",
+   "boss": "groidcinematics:bs_deep_mother",
    "name": "The Deep Mother",
    "souls": 560,
    "pos": [
@@ -592,10 +590,10 @@
     18,
     63
    ],
-   "planned": "groidcinematics:bs_deep_mother"
+   "terrain": "water"
   },
   {
-   "boss": "",
+   "boss": "groidcinematics:bs_sand_maw",
    "name": "The Sand Maw",
    "souls": 480,
    "pos": [
@@ -603,29 +601,27 @@
     20,
     59
    ],
-   "planned": "groidcinematics:bs_sand_maw"
+   "terrain": "sand"
   },
   {
-   "boss": "",
+   "boss": "groidcinematics:bs_ember_heart",
    "name": "The Ember Heart",
    "souls": 500,
    "pos": [
     78,
     20,
     59
-   ],
-   "planned": "groidcinematics:bs_ember_heart"
+   ]
   },
   {
-   "boss": "",
+   "boss": "groidcinematics:bs_trap_crown",
    "name": "The Trap Crown",
    "souls": 440,
    "pos": [
     54,
     19,
     58
-   ],
-   "planned": "groidcinematics:bs_trap_crown"
+   ]
   },
   {
    "boss": "groidcinematics:exo_stellar_mech",

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "tip=false": {
+   "model": "bestiary:block/icicle"
+  },
+  "tip=true": {
+   "model": "bestiary:block/icicle_tip"
+  }
+ }
+}

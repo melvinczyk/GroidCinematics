@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "half=lower": {
+   "model": "bestiary:block/burn_reed_bottom"
+  },
+  "half=upper": {
+   "model": "bestiary:block/burn_reed_top"
+  }
+ }
+}

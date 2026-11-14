@@ -36,8 +36,11 @@ twice at most and nothing can be ground. No text ever tells the player what to d
 
 Added 2026-11-14 (appended to `hubedit.py`'s roster so no earlier altar moved): the **Abyssal Warden** (Warden Reborn; a Heirloom orb, the plain plot)
 and **the Cruncher** (The Creaking Forest; an Artifact orb, fought in its own boss room, `creaking/boss_room`, sealed for the plot: its dome's gaps
-capped and its rim closed, since its near blow throws you up and its blink lands it up to 8 blocks off). Next: Vaskar's Bestiary's Skarrn,
-Deep Mother and Ice Colossus.
+capped and its rim closed, since its near blow throws you up and its blink lands it up to 8 blocks off).
+
+**Vaskar's Bestiary** (2026-11-14): Skarrn, the Ice Colossus, the Ember Heart and the Trap Crown on the plain plot; the Sand Maw on a floor of sand nine deep
+(it swims in it), the Deep Mother in a pool 15 across and 14 deep inside a stone shore (`"terrain"` in `hall.json`, `Arena.build`). Each dies as any boss
+(the Hall's win is its death). Their own arenas (the mod's lairs) are not ported yet. Checked by `-Pautoshot=bestiary`.
 
 **The Exo Mechs** (Exo Mech; an Esoteric orb, a world memory in open sky on the Devourer's platform, the altar facing his): four mechs assembled round the
 player, one chosen to lead off as the original's hologram would. Their end is their own: a mech that falls is one of four and lingers defeated, so the

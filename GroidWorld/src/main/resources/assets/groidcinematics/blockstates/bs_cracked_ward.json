@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "bestiary:block/cracked_ward"
+  },
+  "lit=false": {
+   "model": "bestiary:block/cracked_ward_dull"
+  }
+ }
+}

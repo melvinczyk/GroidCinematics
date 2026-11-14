@@ -72,6 +72,15 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
   its MCreator variables (per level, in memory; the player capability is never attached), the wandering Cruncher's tick and Contamination (empty: no pale
   dimension). Cut: the pale dimension and its portal block, the creaking heart's and amber log's block entities and GUI (plain blocks here), items, world
   gen. **GPLv3**: before Groid World is published anywhere, take this out or publish under the GPLv3. `/groid ck summon cruncher`, `/groid ck cleanup`.
+- **Vaskar's Bestiary** by Jonas Hoelscher (0.3.1, All Rights Reserved; used on the owner's instruction for the private pack, 2026-11-14): its six lair
+  bosses as memory bosses, `added/bestiary`, ids `groidcinematics:bs_*`, by `tools/port_bestiary.py` (CFR; the Sand Maw from FernFlower, which read its
+  tick where CFR could not; every fix kept in the script): **Skarrn** (its own rig and animation sets, read from `assets/bestiary/rigs|anims`), the **Sand Maw**,
+  the **Deep Mother**, the **Ember Heart**, the **Ice Colossus** and the **Trap Crown**, with their AI, moves, wounds and weak spots, telegraphs, particles,
+  sounds and blocks, and the NeoForge shim the mod runs on (`neo/`, its own event bus fed from Forge's, `BsBoot`). By hand: the Beasts hub (the six, their
+  projectiles and two effects only), Skarrn's types, boot and client set-up. Cut: items (loot, trophies, discs, spawn eggs; a memory pays the Hall's table),
+  every other creature, world generation and lairs, the one-per-world Ledger of dens (a stand-in lets each memory have its own), the bestiary book, boss
+  talk (no boss speaks), boss music, the intro, Discord and community screens, the "<boss> defeated" title, and its **telemetry** (opt-in anonymous HTTP
+  statistics: none of it is ported). Assets keep the `bestiary` namespace (12 MB); blockstates and particle definitions go under `groidcinematics/bs_*`.
 - **Exo Mech** (1.6.0, plain Java, All Rights Reserved; used on the owner's instruction for the private pack, 2026-11-14): **the Exo Mechs** (XF-09 Ares,
   XS-01 Artemis and XS-03 Apollo, XM-05 Thanatos) as one world memory, `added/exomech`, ids `groidcinematics:exo_*`, by `tools/port_exo.py` (CFR, then
   generic fixes for its slips and a few checked by hand against FernFlower). Their own rigs (`.bbmodel`, read at run time from `assets/exo_mech/`, which

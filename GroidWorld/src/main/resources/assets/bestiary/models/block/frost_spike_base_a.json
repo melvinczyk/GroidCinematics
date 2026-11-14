@@ -1,0 +1,107 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "blue": "minecraft:block/blue_ice",
+  "packed": "minecraft:block/packed_ice",
+  "particle": "minecraft:block/blue_ice"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#blue"
+    },
+    "south": {
+     "texture": "#blue"
+    },
+    "east": {
+     "texture": "#blue"
+    },
+    "west": {
+     "texture": "#blue"
+    },
+    "up": {
+     "texture": "#blue"
+    },
+    "down": {
+     "texture": "#blue"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    4,
+    3,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#packed"
+    },
+    "south": {
+     "texture": "#packed"
+    },
+    "east": {
+     "texture": "#packed"
+    },
+    "west": {
+     "texture": "#packed"
+    },
+    "up": {
+     "texture": "#packed"
+    },
+    "down": {
+     "texture": "#packed"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    0,
+    11
+   ],
+   "to": [
+    16,
+    2,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#packed"
+    },
+    "south": {
+     "texture": "#packed"
+    },
+    "east": {
+     "texture": "#packed"
+    },
+    "west": {
+     "texture": "#packed"
+    },
+    "up": {
+     "texture": "#packed"
+    },
+    "down": {
+     "texture": "#packed"
+    }
+   }
+  }
+ ]
+}

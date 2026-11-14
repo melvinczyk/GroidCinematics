@@ -1,0 +1,106 @@
+{
+ "variants": {
+  "part=0": [
+   {
+    "model": "bestiary:block/sand_spike_base_a",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/sand_spike_base_a",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/sand_spike_base_a",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/sand_spike_base_a",
+    "y": 270
+   },
+   {
+    "model": "bestiary:block/sand_spike_base_b",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/sand_spike_base_b",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/sand_spike_base_b",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/sand_spike_base_b",
+    "y": 270
+   }
+  ],
+  "part=1": [
+   {
+    "model": "bestiary:block/sand_spike_middle_a",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/sand_spike_middle_a",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/sand_spike_middle_a",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/sand_spike_middle_a",
+    "y": 270
+   },
+   {
+    "model": "bestiary:block/sand_spike_middle_b",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/sand_spike_middle_b",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/sand_spike_middle_b",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/sand_spike_middle_b",
+    "y": 270
+   }
+  ],
+  "part=2": [
+   {
+    "model": "bestiary:block/sand_spike_tip_a",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/sand_spike_tip_a",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/sand_spike_tip_a",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/sand_spike_tip_a",
+    "y": 270
+   },
+   {
+    "model": "bestiary:block/sand_spike_tip_b",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/sand_spike_tip_b",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/sand_spike_tip_b",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/sand_spike_tip_b",
+    "y": 270
+   }
+  ]
+ }
+}

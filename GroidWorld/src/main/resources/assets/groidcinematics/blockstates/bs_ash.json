@@ -1,0 +1,51 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "bestiary:block/ash"
+   },
+   {
+    "model": "bestiary:block/ash",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/ash",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/ash",
+    "y": 270
+   },
+   {
+    "model": "bestiary:block/ash1"
+   },
+   {
+    "model": "bestiary:block/ash1",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/ash1",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/ash1",
+    "y": 270
+   },
+   {
+    "model": "bestiary:block/ash2"
+   },
+   {
+    "model": "bestiary:block/ash2",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/ash2",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/ash2",
+    "y": 270
+   }
+  ]
+ }
+}

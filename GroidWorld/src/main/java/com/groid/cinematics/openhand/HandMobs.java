@@ -96,6 +96,7 @@ public final class HandMobs {
         com.groid.cinematics.added.warden.WardenBoot.init(modBus);                   // the Abyssal Warden (Warden Reborn, MIT): a memory boss (added/warden; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.creaking.CkBoot.init(modBus);                     // the Cruncher (The Creaking Forest, GPLv3): a memory boss (added/creaking; docs/THIRD_PARTY.md)
         com.groid.cinematics.added.exomech.ExoBoot.init(modBus);                    // the Exo Mechs (Exo Mech): a world memory (added/exomech; docs/THIRD_PARTY.md)
+        com.groid.cinematics.added.bestiary.BsBoot.init(modBus);                    // Vaskar's Bestiary's lair bosses: memory bosses (added/bestiary; docs/THIRD_PARTY.md)
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             for (Kind k : KINDS) e.put(k.type().get(), k.attrs().get().build());
             e.put(CHARIOT.get(), com.groid.cinematics.openhand.caravan.CaravanChariot.attributes().build());

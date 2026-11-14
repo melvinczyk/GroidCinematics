@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "bestiary:block/charred_log"
+  },
+  "axis=x": {
+   "model": "bestiary:block/charred_log",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z": {
+   "model": "bestiary:block/charred_log",
+   "x": 90
+  }
+ }
+}
