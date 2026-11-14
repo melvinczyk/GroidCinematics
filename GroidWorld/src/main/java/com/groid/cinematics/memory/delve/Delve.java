@@ -2789,6 +2789,15 @@ public final class Delve {
         return c.idx + " " + c.kind + " " + (c.piece == null ? "?" : c.piece.id()) + (c.foe == null ? "" : " foe " + c.foe);
     }
 
+    /** Dev: every room of the floor, its kind and part, one per line. */
+    public String devRoomList() {
+        StringBuilder b = new StringBuilder();
+        for (Floor.Chamber c : floor.rooms)
+            b.append(c.idx).append(' ').append(c.kind).append(' ').append(c.piece == null ? "?" : c.piece.id()).append(c.grand() ? " GRAND" : "").append(c.visited ? " visited" : "")
+                    .append(c.kind.fights ? " reward=" + c.reward + " goal=" + c.goal : "").append('\n');
+        return b.toString();
+    }
+
     public int devRooms() {
         return floor.rooms.size();
     }
@@ -2806,6 +2815,21 @@ public final class Delve {
         BlockPos at = peds.get(i).pos();
         p.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 3.5, 180f, 15f);
         return true;
+    }
+
+    /** Dev: the player is taken to the nearest reward and clicks it. Answers what it was, and the hidden finds still to come. */
+    public String devTakeNearest(ServerPlayer p, boolean secretFirst) {
+        if (secretFirst && !secrets.isEmpty()) {
+            Secret s = secrets.get(0);
+            p.teleportTo(level, s.at().getX() + 0.5, s.at().getY(), s.at().getZ() + 0.5, p.getYRot(), 0f);
+            return "walked onto a hidden " + s.tier() + " at " + s.at().toShortString();
+        }
+        Ped best = null;
+        for (Ped d : peds) if (d.group() != entranceGroup && (best == null || d.pos().distSqr(p.blockPosition()) < best.pos().distSqr(p.blockPosition()))) best = d;
+        if (best == null) return "no reward standing; hidden left " + secrets.size();
+        go(p, best.pos().relative(net.minecraft.core.Direction.SOUTH, 2));
+        clicked = best;
+        return "took " + best.tier() + " at " + best.pos().toShortString() + "; hidden left " + secrets.size() + ", rewards standing " + peds.size();
     }
 
     public void devPedestal(ServerPlayer p, int i) {
