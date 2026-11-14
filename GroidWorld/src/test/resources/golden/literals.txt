@@ -1364,7 +1364,7 @@
 1	.YellTime
 1	.ZillaYell
 1	.additions_slot
-12	.animation.json
+13	.animation.json
 1	.applies_to
 1	.base_slot
 2	.bin
@@ -1376,7 +1376,7 @@
 1	.fourth
 1	.fsh
 1	.g_flinch
-13	.geo.json
+14	.geo.json
 1	.glimmer
 2	.groid_whisper
 2	.idle
@@ -1390,7 +1390,7 @@
 1	.part
 4	.passive
 1	.pdb
-193	.png
+194	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1673,6 +1673,7 @@
 1	67
 1	68
 1	6A2FA0
+1	6a0e5d1c-7b0a-4b1e-9f3e-1b2f8a6c0d11
 2	6a102cb4-d735-4cb7-8ab2-3d383219a44e
 1	6c1f2b7e-6a0e-4c8f-9f63-1a7a2d0c4e11
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
@@ -3648,6 +3649,7 @@
 22	Hand
 1	Hand Swipe
 21	Hand2
+2	Hanging
 1	Happy to glow for you.
 1	Happy, mostly. With the occasional wobble of dread. It's fine.
 1	Harbinger armor
@@ -4584,6 +4586,7 @@
 1	Maybe. I'm still cross.
 1	Maybe. Maybe not.
 1	Meadow. Nice. Suspiciously nice.
+2	Meals
 1	Mech Monstrosity: 
 1	Meetings in the dark. Lights optional.
 1	Melee attack damage of the Dark Moon Greatsword, in half-hearts.
@@ -8567,7 +8570,7 @@
 2	animations/cf/shield.animation.json
 1	animations/cf/spawn2.animation.json
 1	animations/cf/spawn_2.animation.json
-2	animations/delve/
+3	animations/delve/
 1	animations/devourer/devourer_head.animation.json
 1	animations/devourer/devourer_segment.animation.json
 1	animations/dino/torvosaurus.animation.json
@@ -9846,7 +9849,7 @@
 3	birth
 4	bit
 2	bitch
-60	bite
+61	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -10010,6 +10013,7 @@
 9	body_flinch
 2	body_ice
 1	body_r1
+1	bodyfed1
 1	bodyicearmor
 2	boi
 2	boii
@@ -10880,7 +10884,7 @@
 1	clone_crit
 2	clone_strength
 1	clone_test
-10	close
+13	close
 1	close by
 1	close_wings
 1	closed, it stays closed while still on the pedestal
@@ -11088,6 +11092,7 @@
 2	crash
 3	crate
 1	crave
+1	crawl
 1	crayfish
 1	create
 2	create-from-soul-entity
@@ -11680,6 +11685,7 @@
 1	dev.shadowsoffire.apotheosis.adventure.loot.LootRarity
 1	dev.shadowsoffire.apotheosis.adventure.loot.RarityRegistry
 1	dev_barroth
+5	devour
 1	devoured_vitality
 3	devourer
 2	devourer.
@@ -11788,7 +11794,7 @@
 2	distance
 1	distortion_entity
 2	distortion_orb
-20	dive
+23	dive
 1	dive_bite
 4	dive_bomb
 2	dive_impact
@@ -12071,7 +12077,7 @@
 1	drone_ring
 1	drone_ring,drone_column,comb_cell,sting_dive
 1	drones
-15	drop
+19	drop
 1	drop a waypoint
 1	dropped
 1	dropping lore hints
@@ -12230,6 +12236,7 @@
 3	echo_blast
 3	echo_blast_intercept
 1	echo_mace_throw
+2	echo_reliquary
 2	echo_spin
 4	echo_star
 1	echo_star_blast
@@ -13294,9 +13301,10 @@
 1	flowers
 1	fluid
 3	flurry
-41	fly
+42	fly
 2	flyIntoWall
 1	fly_P2
+1	fly_angry
 1	fly_attack
 2	fly_backwards
 3	fly_bite
@@ -13729,7 +13737,7 @@
 2	geo/cf/shield.geo.json
 1	geo/cf/spawn2.geo.json
 1	geo/cf/spawn_2.geo.json
-2	geo/delve/
+3	geo/delve/
 1	geo/devourer/devourer_head.geo.json
 1	geo/devourer/devourer_segment.geo.json
 1	geo/devourer/devourer_tail.geo.json
@@ -13872,6 +13880,7 @@
 2	giant_bell
 1	giant_lily_pad_supporting_fluids
 1	giant_slaying
+2	gibbeted
 1	gie
 1	giev
 1	gifft
@@ -14410,6 +14419,7 @@
 2	groid_clerk
 1	groid_dagon_awake
 1	groid_delve_mark
+1	groid_echo
 1	groid_facet
 1	groid_facet_set
 1	groid_found
@@ -15380,6 +15390,7 @@
 2	holding
 1	holding 
 1	hollow
+2	hollowmaw
 1	holm
 1	hologram
 16	holy
@@ -15757,13 +15768,14 @@
 1	identify this item
 3	idiot
 1	idk
-176	idle
+178	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
 1	idle_P2
 1	idle_aggro
 1	idle_beckon
+1	idle_close
 1	idle_coil
 4	idle_combat
 3	idle_end_jump
@@ -15771,10 +15783,12 @@
 3	idle_end_tp_away/leaf_32_effects_0
 5	idle_end_tp_away/leaf_37_effects_0
 1	idle_gaze
+1	idle_hang
 1	idle_hover_watch
 7	idle_loop
 2	idle_loop/leaf_90_effects_0
 1	idle_normal
+1	idle_open
 1	idle_shrug
 1	idle_survey
 1	idle_tap
@@ -17483,7 +17497,7 @@
 1	lucky to have you
 2	lumen
 4	lunar
-5	lunge
+7	lunge
 2	lunge_bite
 3	lure
 2	lurk
@@ -17780,6 +17794,7 @@
 1	me_rhyza
 1	me_skrythe
 1	meadow
+1	meals
 3	mean
 1	mean it
 2	meant
@@ -19884,6 +19899,7 @@
 1	rainbow_ant_breeding_foods
 1	rainbow_portal_frames
 1	raining
+2	raise
 1	raise his health mid-fight.
 3	raise_shield
 2	raised
@@ -20079,6 +20095,7 @@
 1	rejitter
 1	relax
 2	relay
+4	release
 5	relic
 1	relic_annihilator
 1	relic_earthshaker
@@ -20146,6 +20163,7 @@
 3	reset_to_idle/leaf_0_effects_0
 6	reset_to_idle/leaf_1_effects_0
 2	reset_to_idle/leaf_3_effects_0
+2	resonant_custodian
 7	respawn
 2	respawner
 2	respawning
@@ -20430,7 +20448,7 @@
 1	rk_lookb_%02d.png
 2	rn
 632	rng_number
-105	roar
+109	roar
 1	roar wave (TremorBoss)
 1	roarCooldown
 4	roar_P2
@@ -20563,6 +20581,7 @@
 3	root_skeleton2
 2	root_snare
 3	roots
+1	rope
 1	rose_bush
 2	roster
 2	rosters
@@ -20682,6 +20701,10 @@
 1	saber_dash
 1	sabre
 1	sack
+1	sacraphague_attack
+1	sacraphague_idle
+1	sacraphague_spit
+1	sacraphague_walk
 1	sacrifice
 2	sad
 1	saddle
@@ -21050,7 +21073,8 @@
 1	showa_caligan
 2	shownNight
 1	shred
-1	shriek
+3	shriek
+2	shriekwing
 2	shrine
 1	shrines
 1	shroomlight
@@ -21196,7 +21220,7 @@
 3	sl_attack_triple
 3	sl_block_spin2
 2	slab_flip
-25	slam
+27	slam
 1	slam_charge
 9	slam_down
 2	slam_down/leaf_13_effects_0
@@ -21439,6 +21463,7 @@
 21	snap
 1	snap a photo
 1	snap a picture
+2	snare
 9	snatch
 1	snd
 1	sneak
@@ -21815,7 +21840,7 @@
 1	spinning_trail_rotation
 1	spirit
 1	spiritcaller
-8	spit
+9	spit
 3	spit_bug
 1	spit_bug_disrespect
 1	spit_bug_hurt
@@ -21871,7 +21896,7 @@
 2	stacks
 1	staff
 1	stage
-29	stagger
+34	stagger
 2	stagger_air
 2	stagger_heavy
 1	staggered_volley
@@ -22267,7 +22292,7 @@
 12	survival
 4	sustain
 1	sux
-1	swallow
+4	swallow
 1	swamp
 1	swap
 2	swap_held
@@ -22859,7 +22884,7 @@
 1	textures/entity/danger_zone.png
 1	textures/entity/dead_horn.png
 1	textures/entity/deepslate_sentinel.png
-3	textures/entity/delve/
+4	textures/entity/delve/
 2	textures/entity/distortion_orb.png
 1	textures/entity/draugr/draugr_cold.png
 1	textures/entity/draugr/draugr_cold_axe.png
@@ -24360,7 +24385,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-68	walk
+69	walk
 1	walk1
 3	walk2
 1	walk_P2
