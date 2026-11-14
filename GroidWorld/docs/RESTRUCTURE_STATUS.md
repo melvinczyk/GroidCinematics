@@ -114,6 +114,24 @@ them) and extended (see `docs/CINEMATIC_ENGINE.md`). `GroidWorld/` (modid `groid
   methods repeated word for word outside `added/` found about 400 lines in all; what is left of it is pose-model `rot`/`pos` and scene-script helpers
   inside separate optional compats.
 
+## The jar diet of 2026-11-14 (0.243.0): 185 MB to 144 MB
+
+What the jar is made of was measured first (compressed size per folder: `unzip -lv`), because the folder sizes on disk mislead: the Exo Mechs' 49 MB of
+models were 11 MB in the jar, the 120 MB of structures 25 MB.
+
+- **Sound effects, 59 MB to 37 MB** (`tools/shrink_sounds.py`): mono for anything up to 20 s (an entity sound has to be mono to fade with distance), 44.1 kHz
+  at most, Vorbis q3, replaced only when under 90% of the file. **Not touched: `sounds/voice`** (the cloned takes; the rule above stands) **and `sounds/music`**.
+- **Textures, 45 MB to 29 MB** (`tools/shrink_textures.py`): lossless for all but 19 files (strongest zlib, palette PNGs where a texture has 256 colours or
+  fewer; every pixel checked identical). The 19: the Soul of Cinder's 2048x3616 skin and two lightning strips at half size, a 1024 particle at 512, and every
+  boss trophy's texture capped at 512 on its long side (some were the boss's full skin). Our own hand-painted art is not in that list.
+- **Exo Mech models, 49 MB to 39 MB on disk, 11 MB to 7 MB in the jar** (`tools/slim_bbmodel.py`): the mod ships Blockbench project files and parses them at
+  start; editor state, embedded images, unused vertices and digits past a thousandth of a pixel are gone. All 286,589 faces were compared with the originals
+  (same order, same texture, within 0.0006 px); bones and animations are byte for byte. Fewer polygons would be an art change, not done.
+- **Structures: nothing gained, nothing changed.** Half of every delve room file is stored air, but the jar's own compression already removes it: stripping
+  it saved 1.2 MB of jar for a change to 1,001 rooms, so it was reverted. Their 24 MB is real blocks; only fewer or smaller rooms would cut it.
+- Also measured and not worth it: byte-identical duplicate files (0.9 MB of images and sounds), sounds no `sounds.json` names (0.6 MB).
+- What is left in the jar: sounds 51 MB (voice 10.6 and music 7.1 of it), textures 28 MB, structures 25 MB, classes 16 MB, Exo models 7 MB.
+
 ## Still to do
 - **Dead-code scan of the remaining hits.** The scan (a name that appears only at its declaration) also lists Minecraft overrides and `@SubscribeEvent` handlers;
   those are live. Things that look unused but were kept on purpose: `ScyllaBeats.SLEEP` and `ObliteratorBeats.RITUAL` (they document the other mod's values).
