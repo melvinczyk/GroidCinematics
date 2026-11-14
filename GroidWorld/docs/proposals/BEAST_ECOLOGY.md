@@ -166,7 +166,7 @@ outposts and Philips' ruins for scale), then a massing study like the dens, owne
 4. Calamity landmarks one at a time, each with its encounter.
 5. Beast behaviour (section 3, last paragraph) with the gem-fed overhaul.
 
-## Built (0.231.0)
+## Built (0.232.0)
 
 - **Null cracks**: `added/saintsdragons/NullCracks.java`; config `wilds.nullCracks`, `nullCrackChance` (0.02), `nullCrackCooldownMinutes` (20);
   `/groid null crack` opens one near you.
