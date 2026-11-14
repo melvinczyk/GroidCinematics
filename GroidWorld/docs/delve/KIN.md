@@ -44,12 +44,16 @@ Mebahel's Dwemer coffer whole onto the Dwarven Spider (`Variant.graft`).
 ## The Toxic Caves (lead and waste) — done (reworked 2026-11-13)
 
 The owner rejected the first Toxic pass (the Isotope Lugger on the Graveyard Ghoul and the Rod Slinger: "you cannot tell what they are
-supposed to do"); they were cut with the Keep's Gibbeted and the unbuilt Ka Wraith. In their place, mobs whose shape says their job:
+supposed to do"); they were cut with the Keep's Gibbeted and the unbuilt Ka Wraith. The second pass was rejected for its colours (host
+paint re-hued into one muddy colour) and shapes (the slime's drum, the trooper): the slime is now the vanilla slime and the trooper Alex's
+Caves' own suit and raygun, and every mob below keeps its host's own paint, its added parts painted with real blocks (`blk/<name>` in
+`variant_kit.BLOCKS`: Alex's Caves' radrock, acid, uranium, sulfur, rusty barrel, hazard stripes; vanilla sandstone, gold, lapis), lit ones
+with `blkg/`.
 
 | id | host (mod) | class / role | scale | signature and answer |
 |---|---|---|---|---|
-| sludge_slime | Crystalline Slime (Mob Compack) | normal melee | 1.4 (0.55 when small) | a cube of murky waste sludge with a rusted drum sunk in its crown, glowing eyes and core. Hops and lands hard; every landing leaves a puddle; striking it close up splashes you (poison). Dies into two small ones. |
-| hazmat_trooper | Slugger (Enemy Expansion) | normal ranged | 1.0 | a hooded ochre hazmat suit, dark visor, air tank, carrying a ray rifle (finned barrel, lit emitter and power cell). Shoulders it: a thin green sight line slides after you (slower than a run), brightens, then the beam fires down it (burn, poison). Sidestep or break line of sight. Backs off when you close. |
+| nuclear_slime | the vanilla slime (its own model) | normal melee | 2.0 (1.0 when small) | the vanilla slime, repainted from Alex's Caves' nuclear art: the gel in the acid's light greens (see-through, rendered translucent), a glowing core cut from the uranium block, dark eyes. Hops and lands hard; every landing leaves a puddle; striking it close up splashes you (poison). Dies into two small ones. |
+| hazmat_trooper | Alex's Caves' hazmat suit (HazmatArmorModel, both armour layers) + Alex's Caves' raygun (RaygunModel, read by `tools/citadel_model_geo.py`) | normal ranged | 1.0 | the Toxic Caves' own hazmat suit and gas mask, in its own paint, carrying the AC raygun. Shoulders it: a thin green sight line slides after you (slower than a run), brightens, then the beam fires down it (burn, poison). Sidestep or break line of sight. Backs off when you close. |
 | blistered_brute | Devolved (Metus Oblita) | **elite** brute | 1.6 | a beast broken out in three glowing waste boils (back, both flanks). Paws and charges in a line (a wall stuns it); snaps up close. An arrow pops a boil, a 5+ blow pops that flank's: the burst sprays everything near (its escort too), it rears, and it takes a third more for each boil gone. |
 | fallout_fly | Fly (Enemy Expansion) | normal flyer | 1.6 | a round radrock sac hangs behind it, waste showing through its sides. Marks the floor under you (a tightening ring) and drops a glob there: a splash and a small pool. Keep moving. |
 | sulfur_shellback | Dripper (More Critters) | normal support | 1.0 | crouches among its allies and fumes: Resistance to every foe within 5. Crouched it turns a third, but one 6+ blow cracks the vent (no fuming for 10 s, it reels). |
@@ -59,12 +63,11 @@ supposed to do"); they were cut with the Keep's Gibbeted and the unbuilt Ka Wrai
 
 | id | host (mod) | class / role | scale | signature and answer |
 |---|---|---|---|---|
-| canopic_priest | Goblin (Enemy Expansion) | normal support | 1.25 | an embalmer, face wrapped in linen under a terracotta hood, four canopic jars on a cedar yoke (lapis, gold-banded and lidded, each knob its gift's colour). Pours a gift on a fighting ally (swiftness, mending, strength, warding). An arrow or a 4+ blow knocks a jar off: it shatters into a cloud of its gift that anyone can use, you included. |
-| sarcophagus_bearer | Petriman (Enemy Expansion) | normal defender | 1.1 | carries a sarcophagus lid (gold mask, lapis nemes, gold bands) as a tower shield. From the front the lid takes the blow (arrows stop) and cracks; broken, it reels and fights bare and faster. Drives the lid into you: thrown back, and pinned a moment if a wall stops you. |
-| mummy_revenant | wave 2's model (Revenant, Graveyard) | **elite** melee | 1.4 | its nemes levelled and lapis now (review fixes). Slashes and lunges; at half health falls as if dead, scarab still burning: strike it three times while down and it stays dead, else it rises healed in 4 s. |
+| sarcophagus_bearer | Petriman (Enemy Expansion) | normal defender | 1.1 | a tomb guard turned to stone (the Petriman's own paint) carrying a sarcophagus lid of Cataclysm's glyph sandstone with gold bands, a gold mask and a lapis nemes. From the front the lid takes the blow (arrows stop) and cracks; broken, it reels and fights bare and faster. Drives the lid into you: thrown back, and pinned a moment if a wall stops you. |
 | sarcophagus_crab | wave 2's model (Giant Crab, Not So Shrimple) | **miniboss** (`tomb_crab`) | 1.0 | the lid shell turns blows from behind (60%), its face is soft (x1.25). Claw slam ahead (a ring first), side kick, cursed sand (a ring tightens on you: rooted 1.5 s, weakened). At half health it heaves the lid and throws sand twice as often. |
 
-The Tomb has four new here (the Ka Wraith was cut before it was wired).
+The Tomb has two new here: the Canopic Priest and the Mummy Revenant were cut (owner 2026-11-13: the priest "awful", and no more mobs on
+the Graveyard Revenant), the Ka Wraith before it was wired. The Crab keeps its own blue shell now, its lid in real gold and lapis.
 
 Shared: `kin/Pools` (waste pools on the floor). The nametag rule now covers every `groidcinematics:` mob everywhere (`DelveAmbience.nameTag`; a
 Soul Clone keeps its owner's name). `-Pautoshot=delvefoes` first logs every mob type of ours with no lang name (`[lang] missing ...`); the
@@ -73,7 +76,9 @@ Soul Clone keeps its owner's name). `-Pautoshot=delvefoes` first logs every mob 
 ## Left (wave 3)
 
 Frozen, Copper, Stone Labyrinth, Magnetic, Sanctum and Draugr still need their five; the Keep is at four after the Gibbeted's cut, the Tomb
-at four. Next by thinness: Copper (Patina Warden), Magnetic (Degausser, Observer Array), Stone (Wallwright).
+at two. Next by thinness: Copper (Patina Warden), Magnetic (Degausser, Observer Array), Stone (Wallwright).
 
 **The bar the owner set (2026-11-13):** a mob must read at a glance as what it does. Pick a host whose own shape already says the job, add
-few large parts that each depict something (a drum, a rifle, a boil, a jar), and never re-shaded scraps on boxes. Compare beside the host.
+few large parts that each depict something (a lid, a raygun, a boil), and never re-shaded scraps on boxes. Keep the host's own paint;
+paint added parts with real blocks in their own colours (`blk/`); never re-hue a host into the set's colour. Use the pack's own art for
+what it already has (the hazmat suit, the raygun, the vanilla slime). Compare beside the host.

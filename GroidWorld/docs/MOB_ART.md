@@ -131,6 +131,8 @@ and glow from the set palette, where the signature sits on the body. One owner p
 | One ramp over the whole mob, or saturated colour on big areas | a blue blob, a gold block | rules 19-21; `palette_check.py` |
 | A hue shift of a host called a variant | the same Prowler in six colours | a silhouette change (rule 24) |
 | A pack mob made a miniboss by multiplying its health | a wolf at x5 health | the miniboss bar |
+| Re-hueing a host's whole paint into the set's colour | washed-out desert mobs, muddy one-colour Toxic mobs (owner 2026-11-13) | keep the host's paint; added parts from real blocks (`blk/`, `blkg/` lit) in their own colours |
+| Inventing what the pack already has | a hazmat trooper of boxes beside Alex's Caves' own hazmat suit | use the source's own model and paint (`java_model_geo.py`, `citadel_model_geo.py`) |
 
 ## Known pitfalls (systematic bugs found in practice: add every new one here)
 

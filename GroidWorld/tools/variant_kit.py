@@ -95,6 +95,62 @@ def jar_png(jar_glob, path):
 
 # ------------------------------------------------------------------ materials ------------------------------------------------------------------
 
+# Real hand-painted block faces used as they are (no re-shade, no re-hue): 'blk/<name>' paints a face with a window of that texture, mirror-
+# tiled when the face is larger than it, so an added part is the material it depicts (owner 2026-11-13: re-hued host paint read washed out).
+BLOCKS = {
+    'polished_sandstone': ('L_Enders_Cataclysm*.jar', 'assets/cataclysm/textures/block/polished_sandstone.png'),
+    'sandstone': ('mc', 'assets/minecraft/textures/block/sandstone.png'),
+    'smooth_sandstone': ('mc', 'assets/minecraft/textures/block/sandstone_top.png'),
+    'cut_sandstone': ('mc', 'assets/minecraft/textures/block/cut_sandstone.png'),
+    'chiseled_sandstone': ('mc', 'assets/minecraft/textures/block/chiseled_sandstone.png'),
+    'gold': ('mc', 'assets/minecraft/textures/block/gold_block.png'),
+    'lapis': ('mc', 'assets/minecraft/textures/block/lapis_block.png'),
+    'terracotta': ('mc', 'assets/minecraft/textures/block/terracotta.png'),
+    'linen': ('mc', 'assets/minecraft/textures/block/white_wool.png'),
+    'dark_oak': ('mc', 'assets/minecraft/textures/block/dark_oak_planks.png'),
+    'radrock': ('alexscaves*.jar', 'assets/alexscaves/textures/block/radrock.png'),
+    'acidic_radrock': ('alexscaves*.jar', 'assets/alexscaves/textures/block/acidic_radrock.png'),
+    'uranium_ore': ('alexscaves*.jar', 'assets/alexscaves/textures/block/radrock_uranium_ore.png'),
+    'uranium': ('alexscaves*.jar', 'assets/alexscaves/textures/block/block_of_uranium.png'),
+    'acid': ('alexscaves*.jar', 'assets/alexscaves/textures/block/acid_still.png'),
+    'sulfur': ('alexscaves*.jar', 'assets/alexscaves/textures/block/sulfur.png'),
+    'rusty_barrel': ('alexscaves*.jar', 'assets/alexscaves/textures/block/rusty_barrel.png'),
+    'metal_barrel': ('alexscaves*.jar', 'assets/alexscaves/textures/block/metal_barrel.png'),
+    'hazard': ('alexscaves*.jar', 'assets/alexscaves/textures/block/hazmat_warning_block.png'),
+}
+_BLOCK_CACHE = {}
+
+
+def block_png(name):
+    if name not in _BLOCK_CACHE:
+        src, path = BLOCKS[name]
+        if src == 'mc':
+            cj = glob.glob(os.path.expanduser('~/.gradle/caches/forge_gradle/minecraft_repo/versions/1.20.1/client-extra.jar'))[0]
+            with zipfile.ZipFile(cj) as z:
+                im = Image.open(io.BytesIO(z.read(path))).convert('RGBA')
+        else:
+            im = jar_png(src, path)
+        _BLOCK_CACHE[name] = im.crop((0, 0, im.width, im.width))
+    return _BLOCK_CACHE[name]
+
+
+def block_face(name, w, h, salt):
+    t = block_png(name)
+    out = Image.new('RGBA', (w, h))
+    ox, oy = salt % max(1, t.width - min(w, t.width) + 1), (salt // 7) % max(1, t.height - min(h, t.height) + 1)
+    for ty in range(0, h, t.height):
+        for tx in range(0, w, t.width):
+            tile = t
+            if (tx // t.width) % 2:
+                tile = tile.transpose(Image.FLIP_LEFT_RIGHT)
+            if (ty // t.height) % 2:
+                tile = tile.transpose(Image.FLIP_TOP_BOTTOM)
+            win = tile.crop((ox if w <= t.width else 0, oy if h <= t.height else 0, (ox if w <= t.width else 0) + min(w, t.width),
+                             (oy if h <= t.height else 0) + min(h, t.height)))
+            out.paste(win, (tx, ty))
+    return out
+
+
 def ramp(*stops, n=8):
     """n even steps through the given colours, dark to light."""
     out = []
@@ -368,6 +424,14 @@ class Painter(P.Painter):
                 continue
             if mat in GLOWS and (style == 'lens' or name in ('north', 'south')):
                 self.lens_face(fx, fy, fw, fh, mat, tag)
+                continue
+            if mat in ('blk', 'blkg'):                              # a real block's own painted face, as it is ('blkg': lit, in its own colours)
+                face = block_face(style, fw, fh, salt)
+                half = face.crop((0, 0, (fw + 1) // 2, fh))
+                face.paste(half.transpose(Image.FLIP_LEFT_RIGHT), (fw - half.width, 0))
+                self.img.paste(face, (fx, fy))
+                if mat == 'blkg':
+                    self.glow.paste(face, (fx, fy))
                 continue
             if mat == 'sw':                                         # an artist's swatch (hems kept on side faces), optionally re-toned
                 sname, _, tone = style.partition('+')

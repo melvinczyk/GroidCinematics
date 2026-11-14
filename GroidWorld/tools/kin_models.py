@@ -61,6 +61,8 @@ def anim_file(vid):
     import variant_kit as VK
     hosts()
     h = HOST[vid]
+    if h not in REPO and h not in J.JAR_HOSTS:          # a host of ours with no clips of its own (the hazmat trooper): every clip is in kin_anims
+        return None
     if h in REPO:
         return os.path.join(VK.RES, REPO[h][2])
     a = J.files(h)[2]
@@ -447,92 +449,142 @@ def pressure_junction():
 
 
 def fallout_fly():
-    """Fallout Fly (Fly; flyer): a cave fly grown fat on the waste. Behind its dark body hangs a swollen abdomen, a round radrock sac
-    veined with the waste it carries (its lit point: what it drops on you), tipped with a dripping spout. A proboscis under its head."""
+    """Fallout Fly (Fly; flyer): a cave fly (its own brown paint) grown fat on the waste: behind it hangs a swollen sac of radrock skin with the
+    acid showing through it (Alex's Caves' radrock and acid, as painted; the acid lit), tipped with a spout. What it drops on you comes from
+    there."""
     hosts()
     v = Variant('ee_fly', rows=64, width=64)
-    v.skin([('wing', 'host'), ('legs', 'radrock', (1, 5)), ('body', 'radrock', (1, 6))])
     s = v.bone('sac', 'body', [0, 7, 5])
-    v.cube(s, [-3, 3.5, 5], [6, 6, 6], 'radrock/soft@body')                     # the sac, round from crossing stacks, hanging low behind
-    v.cube(s, [-3.5, 4, 5.5], [7, 5, 5], 'radrock/soft@body')
-    v.cube(s, [-2.5, 3, 5.5], [5, 7, 5], 'radrock/soft@body')
-    v.pair(s, s, [3.4, 5, 6.5], [0.3, 3, 3], 'acid/lens')                        # the waste showing through its sides, a vein underneath
-    v.cube(s, [-1, 2.9, 6.5], [2, 0.3, 3], 'acid/lens')
-    v.cube(s, [-1, 4, 11], [2, 2, 1.5], 'radrock/soft@body')                     # the spout, tapering
-    v.cube(s, [-0.5, 4.5, 12.5], [1, 1, 1], 'radrock/soft@body')
-    v.cube('body', [-0.75, 4, -6], [1.5, 1.5, 1.5], 'bone/soft@body')            # the proboscis, tapering down
-    v.cube('body', [-0.5, 2.5, -6.25], [1, 1.5, 1], 'bone/soft@body')
+    v.cube(s, [-3, 3.5, 5], [6, 6, 6], 'blk/acidic_radrock')                         # the sac, round from crossing stacks
+    v.cube(s, [-3.5, 4, 5.5], [7, 5, 5], 'blk/acidic_radrock')
+    v.cube(s, [-2.5, 3, 5.5], [5, 7, 5], 'blk/acidic_radrock')
+    v.pair(s, s, [3.4, 5, 6.5], [0.3, 3, 3], 'blkg/acid')                          # the acid showing through its sides and underneath
+    v.cube(s, [-1, 2.9, 6.5], [2, 0.3, 3], 'blkg/acid')
+    v.cube(s, [-1, 4, 11], [2, 2, 1.5], 'blk/radrock')                             # the spout
+    v.cube(s, [-0.5, 4.5, 12.5], [1, 1, 1], 'blk/radrock')
     return v
 
 
 def sulfur_shellback():
-    """Sulfur Shellback (Dripper; support): a slow crawler whose shell is a sulfur crust round a living vent. It crouches and fumes: foes in
+    """Sulfur Shellback (Dripper; support): a slow crawler (the Dripper's own sandy crust) grown round a living radrock vent, Alex's Caves' sulfur crystals on its rim. It crouches and fumes: foes in
     its haze shrug off blows. Sulfur crystals rise off the crust; the vent at its crown is lit (its weak point: a heavy blow cracks it)."""
     hosts()
     v = Variant('mc_dripper', rows=64)
-    v.skin([('tail', 'ochre', (1, 6)), ('arm', 'radrock', (1, 5)), ('leg', 'radrock', (1, 5)), ('body', 'ochre', (1, 6))])
     b = 'body'
     v.B(b)['cubes'] = [c for c in v.B(b)['cubes'] if c['size'] != [7, 9, 0]]    # the crown spike gives way to the vent
-    v.cube(b, [-2.5, 21, -1.5], [5, 2.5, 5], 'radrock/soft@body')                # the vent: a stepped radrock chimney, lit throat
-    v.cube(b, [-2, 23.5, -1], [4, 2, 4], 'radrock/soft@body')
-    v.cube(b, [-1.5, 25.1, -0.5], [3, 0.5, 3], 'acid/lens')
-    v.cube(b, [-3, 21, -2], [6, 1, 6], 'ochre/soft@tail')                        # a sulfur collar round its foot
+    v.cube(b, [-2.5, 21, -1.5], [5, 2.5, 5], 'blk/radrock')                # the vent: a stepped radrock chimney, lit throat
+    v.cube(b, [-2, 23.5, -1], [4, 2, 4], 'blk/radrock')
+    v.cube(b, [-1.5, 25.1, -0.5], [3, 0.5, 3], 'blkg/acid')
+    v.cube(b, [-3, 21, -2], [6, 1, 6], 'blk/sulfur')                        # a sulfur collar round its foot
     for x, z, h in ((4.5, -4.5, 4), (5, 0.5, 3)):                               # sulfur crystal clusters on the crust's rim, tapering (mirrored)
-        v.pair(b, b, [x, 21, z], [2, h, 2], 'ochre/soft@tail')
-        v.pair(b, b, [x + 0.5, 21 + h, z + 0.5], [1, 1.5, 1], 'ochre/soft@tail')
-    v.pair(b, b, [6.5, 15, -1], [0.75, 3, 3], 'radrock/soft@body')              # side vents
+        v.pair(b, b, [x, 21, z], [2, h, 2], 'blk/sulfur')
+        v.pair(b, b, [x + 0.5, 21 + h, z + 0.5], [1, 1.5, 1], 'blk/sulfur')
+    v.pair(b, b, [6.5, 15, -1], [0.75, 3, 3], 'blk/radrock')              # side vents
     return v
 
 
-def sludge_slime():
-    """Sludge Slime (Crystalline Slime; brute): a cube of waste sludge that has eaten a waste drum. The drum rides sunk in its crown, rusted
-    and split, rebar standing out beside it; its eyes and the core it grew round glow through the murk (its lit point). It hops, leaves
-    a puddle where it lands, and splits in two when it dies."""
-    hosts()
-    v = Variant('crystal_slime', rows=64)
-    v.hide('crystal2', 'crystal3')
-    v.skin([('eye', 'acid'), ('inner', 'sludge', (2, 6)), ('cube', 'sludge', (1, 5))])
-    d = 'outer'
-    v.cube(d, [-3, 10, -2], [6, 6, 6], 'rust/soft@cube', rotation=[-14, 0, 0])   # the drum, sunk in the crown and tipped toward you
-    v.cube(d, [-3.25, 15.25, -2.25], [6.5, 0.75, 6.5], 'rust/soft@cube', rotation=[-14, 0, 0], pivot=[0, 13, 1])
-    v.cube(d, [-3.25, 12, -2.25], [6.5, 0.75, 6.5], 'iron/soft@cube', rotation=[-14, 0, 0], pivot=[0, 13, 1])
-    v.cube(d, [-1.5, 15.9, -0.5], [3, 0.4, 3], 'acid/lens', rotation=[-14, 0, 0], pivot=[0, 13, 1])   # its split lid: the waste inside
-    v.pair(d, d, [4, 11.5, 1], [0.75, 6, 0.75], 'rust/soft@cube', rotation=[0, 0, -12])   # rebar standing out of it
-    v.pair(d, d, [4.6, 17.5, 1], [0.75, 1.5, 0.75], 'rust/soft@cube', rotation=[0, 0, -12], pivot=[4.4, 14.5, 1.4])
-    return v
+def nuclear_slime_host():
+    """The vanilla slime (SlimeModel: the 8-cube of gel, the 6-cube inside it, two eyes and a mouth; its 64x32 texture) as a host, repainted from
+    Alex's Caves' own nuclear art rather than re-hued: the gel takes the acid's greens (acid_still, its colours ranked by light and laid on the
+    slime's own light, the slime's translucency kept), the inner cube is cut from the acid texture itself (lit: the core you see through
+    the gel), the eyes and mouth keep the slime's dark."""
+    import os
+    import json as _j
+    from PIL import Image
+    import variant_kit as VK
+    C = J.CACHE
+    geo, png = os.path.join(C, 'nuclear_slime_host.geo.json'), os.path.join(C, 'nuclear_slime_host.png')
+    bones = [{'name': 'slime', 'pivot': [0, 0, 0]},
+             {'name': 'outer', 'parent': 'slime', 'pivot': [0, 0, 0], 'cubes': [{'origin': [-4, 0, -4], 'size': [8, 8, 8], 'uv': [0, 0]}]},
+             {'name': 'inner', 'parent': 'slime', 'pivot': [0, 4, 0], 'cubes': [{'origin': [-3, 1, -3], 'size': [6, 6, 6], 'uv': [0, 16]}]},
+             {'name': 'eyes', 'parent': 'inner', 'pivot': [0, 5, -3], 'cubes': [{'origin': [1.25, 4, -3.5], 'size': [2, 2, 2], 'uv': [32, 0]},
+                                                                           {'origin': [-3.25, 4, -3.5], 'size': [2, 2, 2], 'uv': [32, 4]}]},
+             {'name': 'mouth', 'parent': 'inner', 'pivot': [0, 2.5, -3], 'cubes': [{'origin': [-1, 2, -3.5], 'size': [1, 1, 1], 'uv': [32, 8]}]}]
+    _j.dump({'format_version': '1.12.0', 'minecraft:geometry': [{'description': {'identifier': 'geometry.nuclear_slime', 'texture_width': 64,
+             'texture_height': 32}, 'bones': bones}]}, open(geo, 'w'), indent=1)
+    import zipfile, glob, io
+    cj = glob.glob(os.path.expanduser('~/.gradle/caches/forge_gradle/minecraft_repo/versions/1.20.1/client-extra.jar'))[0]
+    with zipfile.ZipFile(cj) as z:
+        slime = Image.open(io.BytesIO(z.read('assets/minecraft/textures/entity/slime/slime.png'))).convert('RGBA')
+    acid = VK.jar_png('alexscaves*.jar', 'assets/alexscaves/textures/block/acid_still.png').crop((0, 0, 16, 16))
+    lum = lambda p: 0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2]
+    pal = sorted({p[:3] for p in acid.getdata()}, key=lum)
+    top = [c for c in pal if lum(c) > 120][:]                                      # the acid's light half: the glow of the gel
+    ramp = [top[int(i * (len(top) - 1) / 3)] for i in range(4)]                    # four close steps (rule 6), dark to light
+    out = slime.copy()
+    px = out.load()
+    gel = [(x, y) for y in range(0, 16) for x in range(0, 32) if slime.getpixel((x, y))[3]]
+    ls = sorted(lum(slime.getpixel(q)) for q in gel)
+    lo, hi = ls[len(ls) // 20], ls[-1 - len(ls) // 20]
+    for q in gel:
+        p = slime.getpixel(q)
+        k = min(3, max(0, int((lum(p) - lo) / max(1, hi - lo) * 3.999)))
+        px[q] = ramp[k] + (120 if p[3] < 255 else 150,)                            # the slime's own see-through, a little clearer
+    core = VK.jar_png('alexscaves*.jar', 'assets/alexscaves/textures/block/block_of_uranium.png')
+    for fx, fy in ((6, 16), (12, 16), (0, 22), (6, 22), (12, 22), (18, 22)):        # the inner cube: the heart of a uranium block
+        out.paste(core.crop((5, 5, 11, 11)), (fx, fy))
+    out.save(png)
+    glow = Image.new('RGBA', out.size)
+    for fx, fy in ((6, 16), (12, 16), (0, 22), (6, 22), (12, 22), (18, 22)):
+        glow.paste(out.crop((fx, fy, fx + 6, fy + 6)), (fx, fy))
+    glow.save(png[:-4] + '_glowmask.png')
+    VK.HOSTS['nuclear_slime_host'] = ('repo', geo, png)
+
+
+def nuclear_slime():
+    """Nuclear Slime (the vanilla slime; melee): a slime grown in the reactor's runoff. The vanilla slime's own shape, the gel in Alex's Caves'
+    acid greens, the inner cube a glowing core of acid you see through it, dark eyes. It hops, leaves a puddle where it lands, and splits
+    into two small ones when it dies."""
+    nuclear_slime_host()
+    return Variant('nuclear_slime_host', rows=8, width=64)
+
+
+def hazmat_suit_host():
+    """Alex's Caves' own hazmat suit (HazmatArmorModel, read by tools/java_model_geo.py) as a host: both armour layers on one atlas (the
+    jacket, hood, mask, gloves and boots on layer 1 at the top; the trousers and waist on layer 2 under it), so the trooper wears exactly
+    the suit the player can wear, in its own paint."""
+    import os
+    import json as _j
+    from PIL import Image
+    import variant_kit as VK
+    C = J.CACHE
+    geo, png = os.path.join(C, 'hazmat_trooper_host.geo.json'), os.path.join(C, 'hazmat_trooper_host.png')
+    g = _j.load(open(os.path.join(C, 'hazmat_armor.geo.json')))
+    bones = g['minecraft:geometry'][0]['bones']
+    for b in bones:
+        for c in b.get('cubes', []):
+            if b['name'] in ('right_pants', 'left_pants'):
+                c['uv'] = [c['uv'][0], c['uv'][1] + 128]
+    by = {b['name']: b for b in bones}
+    by['body']['cubes'].append({'origin': [-4, 12, -2], 'size': [8, 12, 4], 'uv': [16, 16 + 128], 'inflate': 0.5})   # the trousers' waist
+    for leg in ('right_leg', 'left_leg'):                                                                              # the trousers' legs
+        c0 = by[leg]['cubes'][0]
+        by[leg]['cubes'].append({'origin': list(c0['origin']), 'size': [4, 12, 4], 'uv': [0, 16 + 128], 'inflate': 0.5})
+    g['minecraft:geometry'][0]['description'].update({'texture_width': 128, 'texture_height': 256})
+    _j.dump(g, open(geo, 'w'), indent=1)
+    at = Image.new('RGBA', (128, 256))
+    for k, f in enumerate(('hazmat_suit_0.png', 'hazmat_suit_1.png')):
+        at.paste(VK.jar_png('alexscaves*.jar', 'assets/alexscaves/textures/armor/' + f), (0, 128 * k))
+    at.save(png)
+    VK.HOSTS['hazmat_trooper_host'] = ('repo', geo, png)
 
 
 def hazmat_trooper():
-    """Hazmat Trooper (Slugger; ranged): a containment trooper in a hooded ochre hazmat suit with a dark visor, a lead air tank on its back
-    hosed to its mask, lead gloves and boots, carrying a ray rifle: stock, receiver, a barrel ringed with cooling fins, a power cell on the
-    side and the emitter at the muzzle (its lit points: the cell and the emitter, where the beam comes from)."""
+    """Hazmat Trooper (Alex's Caves hazmat suit; ranged): a containment trooper in the Toxic Caves' own hazmat suit (yellow hood and jacket,
+    black straps, the gas mask with its two filters, shoulder guards, gloves and boots: Alex's Caves' paint, untouched) carrying Alex's
+    Caves' raygun (its model and paint: the green-lit chamber, the coil rings, the emitter ball). The raygun is the signature: the beam comes
+    out of its ball."""
     hosts()
-    v = Variant('ee_slugger', rows=96)
-    v.skin([('head', 'ochre', (1, 5)), ('arm', 'ochre', (1, 6)), ('leg', 'ochre', (1, 6)), ('body', 'ochre', (1, 6))])
-    v.cube('head', [-4.5, 31.5, -4.5], [9, 9, 9], 'ochre/cloth@body')           # the hood
-    v.cube('head', [-3.5, 33.5, -4.9], [7, 4, 0.5], 'iron/dark@body')            # the visor and its frame
-    v.cube('head', [-3.75, 37.5, -4.8], [7.5, 0.5, 0.4], 'lead/soft@body')
-    v.cube('head', [-1.5, 31.5, -5.6], [3, 2, 1.2], 'lead/soft@body')            # the respirator under it
-    v.cube('body', [-3, 18, 3], [6, 11, 3.5], 'lead/soft@body')                  # the air tank, its cap, the hose over the shoulder
-    v.cube('body', [-2.5, 17, 3.25], [5, 13, 3], 'lead/soft@body')
-    v.cube('body', [-1, 29, 4], [2, 1.5, 1.5], 'iron/soft@body')
-    v.cube('body', [-0.75, 30.5, 2], [1.5, 1, 3], 'lead/dark@body')
-    v.cube('body', [-5.25, 16, -2.6], [10.5, 1.5, 5.6], 'lead/soft@body')        # the belt
-    v.pair('leftarm', 'rightarm', [5, 15, -2.5], [5, 3, 5.5], 'lead/soft@body')   # gloves
-    v.pair('leftleg', 'rightleg', [-0.3, 0, -2.4], [5.4, 3.5, 5.6], 'lead/soft@body')   # boots
-    g = v.bone('rifle', 'rightarm', [-7.5, 16, 0.5])
-    v.cube(g, [-8.5, 14.5, 1], [2, 3, 4], 'iron/dark@body')                      # stock
-    v.cube(g, [-9, 15, -4], [3, 3.5, 5], 'lead/soft@body')                       # receiver
-    v.cube(g, [-8.5, 12, -2], [2, 3, 1.5], 'iron/dark@body')                     # grip
-    v.cube(g, [-8.25, 16, -12], [1.5, 1.5, 8], 'iron/soft@body')                 # barrel, cooling fins along it
-    for z in (-11, -9, -7):
-        v.cube(g, [-8.75, 15.5, z], [2.5, 2.5, 0.75], 'lead/soft@body')
-    v.cube(g, [-9, 15.25, -13.5], [3, 3, 1.5], 'lead/soft@body')                 # the emitter housing and its lens
-    v.cube(g, [-8.5, 15.75, -13.8], [2, 2, 0.4], 'acid/lens')
-    v.cube(g, [-10.5, 15, -3], [1.5, 2.5, 3], 'acid/lens')                       # the power cell on its side
-    v.cube(g, [-10.75, 14.75, -3.25], [2, 0.5, 3.5], 'iron/soft@body')
-    v.cube(g, [-10.75, 17.25, -3.25], [2, 0.5, 3.5], 'iron/soft@body')
-    v.cube(g, [-8, 18.5, -6], [1, 1, 3], 'iron/dark@body')                       # sight rail
+    import os
+    hazmat_suit_host()
+    v = Variant('hazmat_trooper_host', rows=64)
+    v.graft(os.path.join(J.CACHE, 'raygun.geo.json'), os.path.join(J.CACHE, 'raygun.png'), 'right_arm', [6, 6, -7.5], 'gun_')
+    v.bones()['gun_root']['pivot'] = [6, 11, 0]                                    # turns in the fist, so it stays in the hand when aimed
+    for y in range(v.p.top, v.p.img.height):                                       # the raygun's own lit green glows (its pixels, unchanged)
+        for x in range(v.p.img.width):
+            r, g, b, a = v.p.px[x, y]
+            if a and g > 170 and r < 170 and b < 170:
+                v.p.gx[x, y] = (r, g, b, 255)
     return v
 
 
@@ -550,14 +602,14 @@ def blistered_brute():
         rim = [o[0] - 0.5, o[1] - 0.25, o[2] - 0.5]
         if name == 'boil_back':
             v.cube(b, rim, [sz[0] + 1, 0.75, sz[2] + 1], 'brick/soft@body1')                           # raw flesh ring
-            v.cube(b, o, sz, 'acid/lens')
-            v.cube(b, [o[0] + 0.5, o[1] + sz[1], o[2] + 0.5], [sz[0] - 1, 0.75, sz[2] - 1], 'acid/lens')
+            v.cube(b, o, sz, 'blkg/acid')
+            v.cube(b, [o[0] + 0.5, o[1] + sz[1], o[2] + 0.5], [sz[0] - 1, 0.75, sz[2] - 1], 'blkg/acid')
         else:
             sx = 1 if o[0] > 0 else -1
             fx = o[0] - 0.25 if sx > 0 else o[0] + sz[0] - 0.5
             v.cube(b, [fx, o[1] - 0.5, o[2] - 0.5], [0.75, sz[1] + 1, sz[2] + 1], 'brick/soft@body1')
-            v.cube(b, o, sz, 'acid/lens')
-            v.cube(b, [o[0] + sz[0] if sx > 0 else o[0] - 1, o[1] + 0.5, o[2] + 0.5], [1, 2, 2], 'acid/lens')      # domed outward
+            v.cube(b, o, sz, 'blkg/acid')
+            v.cube(b, [o[0] + sz[0] if sx > 0 else o[0] - 1, o[1] + 0.5, o[2] + 0.5], [1, 2, 2], 'blkg/acid')      # domed outward
     for z, h in ((-3, 3), (1.5, 2.5), (5.5, 2)):                                               # bone spurs down the spine
         v.cube('body1', [-0.75, 16, z], [1.5, h, 1.5], 'bone/soft@body1')
         v.cube('body1', [-0.5, 16 + h, z + 0.25], [1, 1, 1], 'bone/soft@body1')
@@ -568,58 +620,26 @@ def blistered_brute():
 # Set palette: linen and sandstone dominant, lapis faience secondary, gold on trims; soulfire (the curse) as the one lit point. Family anchor:
 # linen wrappings with gold trims.
 
-# each jar's knob is its gift's colour: swiftness (verdigris), mending (brick), strength (amber-gold), warding (iron)
-JARS = (('jar_ne', 5.5, -1, 'verdigris'), ('jar_nw', -8.5, -1, 'brick'), ('jar_se', 7.5, 2.5, 'ochre'), ('jar_sw', -10.5, 2.5, 'iron'))
 
-
-def canopic_priest():
-    """Canopic Priest (Goblin; support): an embalmer, its face wrapped in linen under a hood that leaves it open, with a cedar yoke across its
-    shoulders and four canopic jars hanging from it: lapis faience, tapered to a foot, banded and lidded in gold, each lid's knob the colour
-    of its gift. It pours a jar's gift on an ally; strike a jar off and the gift spills as a cloud anyone can use."""
-    hosts()
-    v = Variant('ee_goblin', rows=96)
-    v.hide('earleft', 'earright')                                                    # the goblin's ears would pierce the hood
-    v.skin([('ear', 'linen', (2, 5)), ('nose', 'linen', (3, 6)), ('head', 'linen', (3, 5)), ('arm', 'linen', (2, 5)), ('leg', 'linen', (1, 4)),
-            ('torso', 'linen', (2, 5))])
-    v.cube('head', [-4.85, 24.1, -4.6], [9.7, 1, 9.45], 'brick/cloth@torso')          # the hood: crown, back and sides, the face left open
-    v.cube('head', [-4.85, 15.5, 4.1], [9.7, 8.6, 0.75], 'brick/cloth@torso')
-    v.pair('head', 'head', [4.1, 15.5, -3.5], [0.75, 8.6, 7.6], 'brick/cloth@torso')
-    v.cube('head', [-4.75, 14.5, -2], [9.5, 1.5, 6.75], 'brick/cloth@torso')        # where it falls onto the shoulders
-    v.cube('head', [-4.6, 22.75, -4.3], [9.2, 0.75, 0.5], 'gold/soft@torso')        # a gold band at its brow
-    y = v.bone('yoke', 'torso', [0, 16, 0])
-    v.cube(y, [-12, 16, -0.75], [24, 1.25, 1.5], 'wood/soft@torso')                # the yoke, capped in gold
-    v.pair(y, y, [11.5, 15.75, -1], [1, 1.75, 2], 'gold/soft@torso')
-    for name, x, z, knob in JARS:
-        j = v.bone(name, 'yoke', [x + 1.5, 16, z + 0.5])
-        v.cube(j, [x + 1.25, 13.5, z + 0.25], [0.5, 2.5, 0.5], 'linen/cloth@torso')   # the cord
-        v.cube(j, [x + 0.5, 6.5, z - 0.5], [2, 1, 2], 'lapis/soft@torso')              # the foot
-        v.cube(j, [x - 0.25, 7.5, z - 1.25], [3.5, 4, 3.5], 'lapis/soft@torso')        # the body, widest at its shoulder
-        v.cube(j, [x, 11.5, z - 1], [3, 0.75, 3], 'gold/soft@torso')                   # a gold band at the shoulder
-        v.cube(j, [x + 0.25, 12.25, z - 0.75], [2.5, 0.75, 2.5], 'lapis/soft@torso')  # the neck, the domed gold lid, the gift's knob
-        v.cube(j, [x, 13, z - 1], [3, 0.6, 3], 'gold/soft@torso')
-        v.cube(j, [x + 0.75, 13.6, z - 0.25], [1.5, 0.9, 1.5], knob + '/soft@torso')
-    return v
 
 
 def sarcophagus_bearer():
-    """Sarcophagus Bearer (Petriman; defender): a sandstone-skinned tomb guard carrying a standing sarcophagus lid before it as a tower shield:
-    a sandstone slab banded in gold, a gold face mask with a lapis-striped nemes at its head, arms crossed in relief. The lid cracks as it
-    takes blows; broken, the bearer fights bare."""
+    """Sarcophagus Bearer (Petriman; defender): a tomb guard turned to stone (the Petriman's own painted stone, untouched) carrying a
+    standing sarcophagus lid before it as a tower shield. The lid is built from the tomb's own materials, as they are painted: Cataclysm's
+    polished glyph sandstone for the slab, gold for the bands and the face mask, lapis for the striped nemes. It cracks as it takes blows;
+    broken, the bearer fights bare."""
     hosts()
     v = Variant('ee_petriman', rows=96)
-    v.skin([('head', 'sand', (1, 6)), ('arm', 'linen', (1, 5)), ('leg', 'linen', (1, 5)), ('body', 'sand', (1, 6))])
     lid = v.bone('lid', 'botharms', [0, 16, -10])
-    at(v, lid, [-6, 2, -12], [12, 22, 1.5], 'sand/soft@body')                     # the lid, tapering to the feet
-    at(v, lid, [-5, 0.5, -12], [10, 1.5, 1.5], 'sand/soft@body')
-    for yy in (6, 12):                                                              # gold bands
-        at(v, lid, [-6.2, yy, -12.3], [12.4, 1, 0.5], 'gold/soft@body')
-    at(v, lid, [-3, 17, -12.6], [6, 6, 0.6], 'gold/soft@head')                    # the face mask and its nemes
-    at(v, lid, [-4.5, 20, -12.4], [9, 4.5, 0.4], 'lapis/soft@head')
-    at(v, lid, [3, 14, -12.4], [1.5, 6, 0.4], 'lapis/soft@head', pair=True)
-    at(v, lid, [-3.5, 13.5, -12.5], [7, 1.2, 0.5], 'gold/soft@head')               # crossed arms in relief
-    at(v, lid, [-1, 22.5, -12.8], [2, 1.5, 0.4], 'gold/soft@head')                 # the cobra
-    at(v, 'head', [-4.3, 20, -4.3], [8.6, 1, 8.6], 'linen/cloth@body')             # linen bound round its brow and chest
-    at(v, 'body', [-4.3, 15, -2.3], [8.6, 1, 4.6], 'linen/cloth@body')
+    at(v, lid, [-6, 2, -12], [12, 22, 1.5], 'blk/polished_sandstone')              # the slab, the foot it stands on
+    at(v, lid, [-5, 0.5, -12], [10, 1.5, 1.5], 'blk/cut_sandstone')
+    for yy in (6, 11.5):                                                           # gold bands across it
+        at(v, lid, [-6.25, yy, -12.3], [12.5, 1, 0.5], 'blk/gold')
+    at(v, lid, [-4.5, 15, -12.4], [9, 8.5, 0.4], 'blk/lapis')                      # the nemes, gold-striped, its lappets
+    for yy in (17, 19.5, 22):
+        at(v, lid, [-4.6, yy, -12.6], [9.2, 0.5, 0.3], 'blk/gold')
+    at(v, lid, [-2.5, 16, -12.9], [5, 6, 0.5], 'blk/gold')                         # the gold face mask over it
+    at(v, lid, [-1, 22.5, -13], [2, 1.5, 0.4], 'blk/gold')                         # the cobra at its brow
     return v
 
 
@@ -642,10 +662,9 @@ MODELS = {
     'pressure_junction': pressure_junction,
     'fallout_fly': fallout_fly,
     'sulfur_shellback': sulfur_shellback,
-    'sludge_slime': sludge_slime,
+    'nuclear_slime': nuclear_slime,
     'hazmat_trooper': hazmat_trooper,
     'blistered_brute': blistered_brute,
-    'canopic_priest': canopic_priest,
     'sarcophagus_bearer': sarcophagus_bearer,
 }
 
@@ -654,5 +673,5 @@ HOST = {'shriekwing': 'shriekbat', 'resonant_custodian': 'ancient_custodian', 'e
         'maze_scorpion': 'scorpion', 'arachne': 'tarantula',
         'arc_spider': 'dw_spider', 'coffer_mimic': 'dw_spider', 'dwarven_bellows': 'dw_sphere', 'crucible_guardian': 'dw_guardian',
         'pressure_junction': 'dw_pipe', 'fallout_fly': 'ee_fly', 'sulfur_shellback': 'mc_dripper',
-        'sludge_slime': 'crystal_slime', 'hazmat_trooper': 'ee_slugger', 'blistered_brute': 'mo_devolved',
-        'canopic_priest': 'ee_goblin', 'sarcophagus_bearer': 'ee_petriman'}
+        'nuclear_slime': 'nuclear_slime_host', 'hazmat_trooper': 'hazmat_trooper_host', 'blistered_brute': 'mo_devolved',
+        'sarcophagus_bearer': 'ee_petriman'}

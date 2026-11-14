@@ -179,36 +179,35 @@ def box(v, bone):
 def sarcophagus_crab():
     """Sarcophagus Crab (Giant Crab): a dune crab that took a pharaoh's coffin lid for its shell. The spikes are gone; a gilded lid with a
     death mask, lapis bands and a carved border rides its back, its claws are wrapped in grave linen, a canopic jar hangs at each side and its
-    carapace is bleached sandstone. One lit point: the mask's eyes."""
+    carapace keeps its own paint. One lit point: the mask's eyes."""
     v = Variant('giant_crab', rows=120, width=512)
-    v.skin([('spikes', 'sand'), ('cube', 'sand'), ('chin', 'sand'), ('tail', 'sand'), ('attachment', 'sand'), ('eye', 'host'),
-            ('stalk', 'sand', (1, 5)), ('chela', 'linen'), ('dactylus', 'linen'), ('claw', 'linen'), ('leg', 'sand', (1, 5)), ('mandible', 'gold')])
+    # the crab keeps its own paint (re-hued sand read washed out: owner 2026-11-13); the lid is the tomb's own materials, as painted
     v.hide('spikes')
     lid = v.bone('sarc_lid', 'shell', [0, 27, -2])
-    v.cube(lid, [-24, 27, -15], [48, 3, 28], 'gold/soft@cube')                 # the lid: three crossing slabs, rounded at the corners
-    v.cube(lid, [-26, 27, -12], [52, 3, 22], 'gold/soft@cube')
-    v.cube(lid, [-20, 27, -17], [40, 3, 32], 'gold/soft@cube')
-    v.cube(lid, [-18, 30, -13], [36, 2, 24], 'lapis/soft@cube')             # the lapis field inside the border
+    v.cube(lid, [-24, 27, -15], [48, 3, 28], 'blk/gold')                 # the lid: three crossing slabs, rounded at the corners
+    v.cube(lid, [-26, 27, -12], [52, 3, 22], 'blk/gold')
+    v.cube(lid, [-20, 27, -17], [40, 3, 32], 'blk/gold')
+    v.cube(lid, [-18, 30, -13], [36, 2, 24], 'blk/lapis')             # the lapis field inside the border
     for z in (-9, -3, 3):
-        v.cube(lid, [-18.5, 30.2, z], [37, 2, 2], 'gold/soft@cube')            # bands across it
+        v.cube(lid, [-18.5, 30.2, z], [37, 2, 2], 'blk/gold')            # bands across it
     # the figure in relief along the lid, head to the front: the mask in its headdress, the chest, crossed arms with crook and flail, the feet
-    v.cube(lid, [-7, 30, -17], [14, 7, 9], 'lapis/soft@chin')               # the headdress, striped
-    v.cube(lid, [-7.5, 31, -15], [15, 1, 6], 'gold/soft@chin')
-    v.cube(lid, [-7.5, 33.5, -15], [15, 1, 6], 'gold/soft@chin')
-    v.cube(lid, [-5, 30.5, -18], [10, 7, 2], 'gold/soft@chin')                 # the face
-    v.cube(lid, [-1, 31, -19], [2, 3, 1], 'gold/soft@chin')                    # the nose and the false beard
-    v.cube(lid, [-1.5, 27.5, -19], [3, 3, 1.2], 'gold/soft@chin')
+    v.cube(lid, [-7, 30, -17], [14, 7, 9], 'blk/lapis')               # the headdress, striped
+    v.cube(lid, [-7.5, 31, -15], [15, 1, 6], 'blk/gold')
+    v.cube(lid, [-7.5, 33.5, -15], [15, 1, 6], 'blk/gold')
+    v.cube(lid, [-5, 30.5, -18], [10, 7, 2], 'blk/gold')                 # the face
+    v.cube(lid, [-1, 31, -19], [2, 3, 1], 'blk/gold')                    # the nose and the false beard
+    v.cube(lid, [-1.5, 27.5, -19], [3, 3, 1.2], 'blk/gold')
     v.pair(lid, lid, [1.5, 34, -18.4], [2.5, 1, 0.6], 'molten/lens')          # the mask's eyes
-    v.pair(lid, lid, [7, 28, -16], [3, 7, 6], 'lapis/soft@chin')           # the lappets down each side of the face
-    v.cube(lid, [-9, 30, -8], [18, 4, 9], 'gold/soft@cube')                    # the chest
-    v.pair(lid, lid, [0, 34, -7], [8, 2, 2.5], 'gold/soft@chin', rotation=[0, 30, 0])   # the crossed arms
-    v.pair(lid, lid, [7, 34, -9.5], [1.5, 5, 1.5], 'lapis/soft@chin')     # crook and flail in the fists
-    v.cube(lid, [-7, 30, 1], [14, 3, 8], 'gold/soft@cube')                     # the legs, narrowing to the feet
-    v.cube(lid, [-5, 30, 9], [10, 4, 4], 'gold/soft@cube')
-    v.pair('body', 'body', [22, 14, 2], [5, 7, 5], 'sand/soft@chin')          # canopic jars at the sides, a jackal lid on each
-    v.pair('body', 'body', [22.5, 21, 2.5], [4, 2, 4], 'gold/soft@chin')
-    v.pair('body', 'body', [23, 23, 3], [3, 2, 3], 'lapis/soft@chin')
-    v.pair('body', 'body', [21.5, 17, 1.5], [6, 1, 6], 'linen/cloth@chin')    # the cord it hangs from
+    v.pair(lid, lid, [7, 28, -16], [3, 7, 6], 'blk/lapis')           # the lappets down each side of the face
+    v.cube(lid, [-9, 30, -8], [18, 4, 9], 'blk/gold')                    # the chest
+    v.pair(lid, lid, [0, 34, -7], [8, 2, 2.5], 'blk/gold', rotation=[0, 30, 0])   # the crossed arms
+    v.pair(lid, lid, [7, 34, -9.5], [1.5, 5, 1.5], 'blk/lapis')     # crook and flail in the fists
+    v.cube(lid, [-7, 30, 1], [14, 3, 8], 'blk/gold')                     # the legs, narrowing to the feet
+    v.cube(lid, [-5, 30, 9], [10, 4, 4], 'blk/gold')
+    v.pair('body', 'body', [22, 14, 2], [5, 7, 5], 'blk/cut_sandstone')          # canopic jars at the sides, a jackal lid on each
+    v.pair('body', 'body', [22.5, 21, 2.5], [4, 2, 4], 'blk/gold')
+    v.pair('body', 'body', [23, 23, 3], [3, 2, 3], 'blk/lapis')
+    v.pair('body', 'body', [21.5, 17, 1.5], [6, 1, 6], 'blk/linen')    # the cord it hangs from
     return v
 
 
@@ -273,17 +272,17 @@ def fallout_incarnation():
     stripes, two glowing fuel rods driven up through its shoulders, a respirator mask over each head with its canisters, a cracked containment
     vent on its back leaking light, its veins re-lit acid green."""
     v = Variant('incarnation', rows=96)
-    v.skin([('sphere', 'acid'), ('head', 'ochre', (2, 6)), ('neck', 'radrock', (2, 6)), ('leg', 'radrock', (2, 6)), ('arm', 'lead', (2, 6)), ('body', 'lead', (2, 6))])     # hazmat hoods over its heads
-    at(v, 'body1', [-7.5, 34, -5.2], [15, 9, 1.5], 'iron@body')                     # lead plates
-    at(v, 'body1', [-6.5, 22, -5.2], [13, 9, 1.5], 'iron@body')
-    at(v, 'body1', [-7.6, 32.5, -5.4], [15.2, 1.2, 1.2], 'ochre@body')             # hazard stripes between them
-    at(v, 'body1', [-6.6, 31, -5.6], [1.2, 1.2, 0.6], 'iron@body', pair=True)       # rivets
-    at(v, 'body1', [8, 44, 2], [2, 12, 2], 'iron@body', pair=True)                   # fuel rods up through the shoulders
-    at(v, 'body1', [8.25, 56, 2.25], [1.5, 3, 1.5], 'acid/lens', pair=True)
-    at2(v, 'head1', 'head2', [-8, 36, -19.5], [6, 5, 2], 'rubber@body')            # respirators, a canister on each
-    at2(v, 'head1', 'head2', [-7, 34, -21], [4, 3, 2], 'ochre@body')
-    at(v, 'body1', [-4, 30, 19.5], [8, 10, 2], 'iron@body')                          # the vent on its back
-    at(v, 'body1', [-2.5, 32, 21], [5, 6, 1], 'radrock@body')                       # its grille (the core and rods are the lit points)
+    v.skin([('sphere', 'acid')])                                                     # its own flesh kept (re-hues read as mud: 2026-11-13); its core lit
+    at(v, 'body1', [-7.5, 34, -5.2], [15, 9, 1.5], 'blk/rusty_barrel')                     # lead plates
+    at(v, 'body1', [-6.5, 22, -5.2], [13, 9, 1.5], 'blk/rusty_barrel')
+    at(v, 'body1', [-7.6, 32.5, -5.4], [15.2, 1.2, 1.2], 'blk/hazard')             # hazard stripes between them
+    at(v, 'body1', [-6.6, 31, -5.6], [1.2, 1.2, 0.6], 'blk/rusty_barrel', pair=True)       # rivets
+    at(v, 'body1', [8, 44, 2], [2, 12, 2], 'blk/rusty_barrel', pair=True)                   # fuel rods up through the shoulders
+    at(v, 'body1', [8.25, 56, 2.25], [1.5, 3, 1.5], 'blkg/uranium', pair=True)
+    at2(v, 'head1', 'head2', [-8, 36, -19.5], [6, 5, 2], 'blk/metal_barrel')            # respirators, a canister on each
+    at2(v, 'head1', 'head2', [-7, 34, -21], [4, 3, 2], 'blk/hazard')
+    at(v, 'body1', [-4, 30, 19.5], [8, 10, 2], 'blk/rusty_barrel')                          # the vent on its back
+    at(v, 'body1', [-2.5, 32, 21], [5, 6, 1], 'blk/radrock')                       # its grille (the core and rods are the lit points)
     return v
 
 

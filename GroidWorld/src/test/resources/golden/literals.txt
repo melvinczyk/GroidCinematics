@@ -9257,7 +9257,7 @@
 1	atlas_size
 1	atm
 1	atomic_sweep,sculk_fissure,marching_quake,grab_crush
-136	attack
+135	attack
 1	attack 
 1	attack 1
 1	attack 2
@@ -10690,7 +10690,6 @@
 1	candy
 1	cannot
 1	cannt
-2	canopic_priest
 5	cant
 1	cant breathe
 1	cant see
@@ -12294,7 +12293,7 @@
 4	double_palm
 2	double_slash
 1	doughnut
-7	down
+4	down
 1	down bad for you
 4	down_jaw
 2	downjaw
@@ -13431,7 +13430,6 @@
 1	fairkeepers_wake
 2	fake
 3	fake_dead
-1	fake_death
 3	fake_death_cinematic
 1	fakedeath
 18	fall
@@ -16289,7 +16287,7 @@
 1	identify this item
 3	idiot
 1	idk
-197	idle
+195	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
@@ -16700,10 +16698,6 @@
 2	jackass
 4	jade_barroth
 1	jade_barroth_snowball
-1	jar_ne
-1	jar_nw
-1	jar_se
-1	jar_sw
 1	java.lang.IllegalStateException: Entity303 is not responding
 1	java.lang.NullPointerException
 359	jaw
@@ -16730,7 +16724,7 @@
 1	juggernaut
 1	juggl
 3	juggle
-9	jump
+8	jump
 132	jump_animation
 9	jump_attack
 2	jump_attack_2
@@ -17241,7 +17235,7 @@
 2	lance_charge
 1	lance_thrust_l
 1	lance_thrust_r
-20	land
+23	land
 3	land_heavy
 1	landed
 1	landing
@@ -18117,7 +18111,7 @@
 1	lucky to have you
 2	lumen
 4	lunar
-9	lunge
+8	lunge
 2	lunge_bite
 3	lure
 2	lurk
@@ -19125,7 +19119,6 @@
 2	mummified_aptrgangr
 1	mummified_caligan
 1	mummy-awake
-2	mummy_revenant
 1	mummy_spawn
 1	murderous
 1	mushroom
@@ -19714,6 +19707,7 @@
 1	nth_hit
 1	nuclear_explosion_rumble
 1	nuclear_siren
+2	nuclear_slime
 7	null
 1	null.erase
 1	null.rewrite
@@ -20466,7 +20460,7 @@
 3	pounceSlam
 1	pounce_takeoff
 1	pouncing
-6	pour
+4	pour
 1	pours
 1	power
 1	power 
@@ -20804,7 +20798,6 @@
 3	realm_wake
 5	realm_warden
 1	realm_warden_fight
-1	reanimate
 2	reap
 2	reap_hook
 2	reap_overhead
@@ -21254,7 +21247,7 @@
 1	ripen
 6	riposte
 1	riptide
-16	rise
+14	rise
 1	rise>~roll
 4	rise>~turn
 2	riseAt
@@ -21479,7 +21472,7 @@
 3	runic
 1	runic_power
 1	runic_tablet
-112	running
+111	running
 1	running out of air
 3	running_long_sword
 3	running_sideways
@@ -22068,7 +22061,7 @@
 3	slam_down_tp_in_and_away
 4	slam_raise
 3	slap
-21	slash
+20	slash
 5	slashTimer
 6	slash_1
 6	slash_2
@@ -22290,7 +22283,6 @@
 1	slow fall
 1	slowed
 6	slowness
-2	sludge_slime
 3	sm_move_forward
 10	smack
 14	small
@@ -25319,7 +25311,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-83	walk
+81	walk
 1	walk1
 3	walk2
 1	walk_P2

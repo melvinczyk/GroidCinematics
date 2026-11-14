@@ -24,16 +24,17 @@ import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.core.animation.RawAnimation;
 
 /**
- * Sludge Slime (Toxic Caves brute): a cube of waste sludge with a drum sunk in its crown. It hops at you and lands hard; every landing
+ * Nuclear Slime (Toxic Caves melee): the vanilla slime grown in the reactor's runoff, its gel in Alex's Caves' acid greens round a glowing
+ * uranium core. It hops at you and lands hard; every landing
  * leaves a puddle of waste for a few seconds, and whoever strikes it bare-handed close up is splashed (poison). Killed, it splits into two
  * small ones (they do not split again). Answer: fight it from range or across its puddles' gaps, and finish the halves fast.
  */
-public class SludgeSlime extends Kin {
-    private static final EntityDataAccessor<Integer> SIZE = SynchedEntityData.defineId(SludgeSlime.class, EntityDataSerializers.INT);
+public class NuclearSlime extends Kin {
+    private static final EntityDataAccessor<Integer> SIZE = SynchedEntityData.defineId(NuclearSlime.class, EntityDataSerializers.INT);
     private final Pools pools = new Pools(this, ParticleTypes.ITEM_SLIME);
     private boolean airborne;
 
-    public SludgeSlime(EntityType<? extends Monster> type, Level level) {
+    public NuclearSlime(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         move("hop", "jump", 24, 6, 0, 14, 10, false, e -> onGround(), (tg, t) -> {
             if (t == 3 && tg != null) {
@@ -47,6 +48,7 @@ public class SludgeSlime extends Kin {
                 sound(SoundEvents.SLIME_JUMP, 1.0f, big() ? 0.6f : 1.1f);
             }
         });
+        move("land", "land", 10, 0, 0, 99, 0, true, e -> false, (tg, t) -> {});
     }
 
     public static AttributeSupplier.Builder attributes() {
@@ -93,6 +95,7 @@ public class SludgeSlime extends Kin {
             particles(ParticleTypes.ITEM_SLIME, position().add(0, 0.2, 0), big() ? 20 : 8, getBbWidth() * 0.5, 0.1);
             hitAround(position(), getBbWidth() * 0.5 + 0.9, dmg(), 0.5);
             pools.add(position(), big() ? 1.6 : 1.0, 80, 1, e -> !friend(e) && e != this);
+            start("land", getTarget());
         }
     }
 
@@ -116,7 +119,7 @@ public class SludgeSlime extends Kin {
         super.die(src);
         if (!big() || !(level() instanceof ServerLevel s)) return;
         for (int i = 0; i < 2; i++) {
-            SludgeSlime c = KinFoes.SLUDGE_SLIME.get().create(s);
+            NuclearSlime c = KinFoes.NUCLEAR_SLIME.get().create(s);
             if (c == null) continue;
             c.makeSmall();
             c.moveTo(getX() + (i == 0 ? 0.6 : -0.6), getY() + 0.3, getZ(), random.nextFloat() * 360, 0);
@@ -134,7 +137,7 @@ public class SludgeSlime extends Kin {
 
     @Override
     protected RawAnimation locomotion(boolean moving) {
-        return raw(airborne ? "jump" : "idle");
+        return raw("idle");
     }
 
     @Override

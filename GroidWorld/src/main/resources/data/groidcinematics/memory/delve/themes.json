@@ -3306,13 +3306,6 @@
           "weight": 5
         },
         {
-          "entity": "groidcinematics:sludge_slime",
-          "role": "melee",
-          "cost": 4,
-          "min": 0,
-          "weight": 7
-        },
-        {
           "entity": "groidcinematics:hazmat_trooper",
           "role": "ranged",
           "cost": 3,
@@ -3325,6 +3318,13 @@
           "cost": 6,
           "min": 1,
           "weight": 4
+        },
+        {
+          "entity": "groidcinematics:nuclear_slime",
+          "role": "melee",
+          "cost": 4,
+          "min": 0,
+          "weight": 7
         }
       ],
       "elites": [
@@ -4605,32 +4605,17 @@
           "weight": 4
         },
         {
-          "entity": "groidcinematics:canopic_priest",
-          "role": "support",
-          "cost": 3,
-          "min": 0,
-          "weight": 5
-        },
-        {
           "entity": "groidcinematics:sarcophagus_bearer",
           "role": "defender",
           "cost": 4,
           "min": 0,
           "weight": 6
-        },
-        {
-          "entity": "groidcinematics:mummy_revenant",
-          "role": "melee",
-          "cost": 5,
-          "min": 1,
-          "weight": 4
         }
       ],
       "elites": [
         "arkane_domains:reanimated",
         "enemyexpansion:scorpion",
-        "groidcinematics:antarchy_manticore",
-        "groidcinematics:mummy_revenant"
+        "groidcinematics:antarchy_manticore"
       ],
       "flow": {
         "link_min": 1,

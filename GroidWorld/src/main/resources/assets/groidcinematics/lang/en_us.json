@@ -2969,11 +2969,9 @@
   "entity.groidcinematics.fallout_fly": "Fallout Fly",
   "entity.groidcinematics.sulfur_shellback": "Sulfur Shellback",
   "entity.groidcinematics.fallout_incarnation": "Fallout Incarnation",
-  "entity.groidcinematics.sludge_slime": "Sludge Slime",
   "entity.groidcinematics.hazmat_trooper": "Hazmat Trooper",
   "entity.groidcinematics.blistered_brute": "Blistered Brute",
-  "entity.groidcinematics.canopic_priest": "Canopic Priest",
   "entity.groidcinematics.sarcophagus_bearer": "Sarcophagus Bearer",
-  "entity.groidcinematics.mummy_revenant": "Mummy Revenant",
-  "entity.groidcinematics.sarcophagus_crab": "Sarcophagus Crab"
+  "entity.groidcinematics.sarcophagus_crab": "Sarcophagus Crab",
+  "entity.groidcinematics.nuclear_slime": "Nuclear Slime"
 }

@@ -54,7 +54,7 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<PressureJunction>> PRESSURE_JUNCTION = add("pressure_junction", PressureJunction::new, 1.4f, 1.6f, PressureJunction::attributes);
 
     // ---- the Toxic Caves ----
-    public static final RegistryObject<EntityType<SludgeSlime>> SLUDGE_SLIME = add("sludge_slime", SludgeSlime::new, 1.4f, 1.4f, SludgeSlime::attributes);
+    public static final RegistryObject<EntityType<NuclearSlime>> NUCLEAR_SLIME = add("nuclear_slime", NuclearSlime::new, 1.0f, 1.0f, NuclearSlime::attributes);
     public static final RegistryObject<EntityType<HazmatTrooper>> HAZMAT_TROOPER = add("hazmat_trooper", HazmatTrooper::new, 0.6f, 2.0f, HazmatTrooper::attributes);
     public static final RegistryObject<EntityType<BlisteredBrute>> BLISTERED_BRUTE = add("blistered_brute", BlisteredBrute::new, 1.6f, 1.7f, BlisteredBrute::attributes);
     public static final RegistryObject<EntityType<FalloutFly>> FALLOUT_FLY = add("fallout_fly", FalloutFly::new, 0.8f, 0.7f, FalloutFly::attributes);
@@ -62,9 +62,7 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<FalloutIncarnation>> FALLOUT_INCARNATION = add("fallout_incarnation", FalloutIncarnation::new, 1.6f, 4.0f, FalloutIncarnation::attributes);
 
     // ---- the Cursed Tomb ----
-    public static final RegistryObject<EntityType<CanopicPriest>> CANOPIC_PRIEST = add("canopic_priest", CanopicPriest::new, 0.7f, 1.9f, CanopicPriest::attributes);
     public static final RegistryObject<EntityType<SarcophagusBearer>> SARCOPHAGUS_BEARER = add("sarcophagus_bearer", SarcophagusBearer::new, 0.9f, 2.1f, SarcophagusBearer::attributes);
-    public static final RegistryObject<EntityType<MummyRevenant>> MUMMY_REVENANT = add("mummy_revenant", MummyRevenant::new, 0.9f, 3.0f, MummyRevenant::attributes);
     public static final RegistryObject<EntityType<SarcophagusCrab>> SARCOPHAGUS_CRAB = add("sarcophagus_crab", SarcophagusCrab::new, 3.0f, 2.2f, SarcophagusCrab::attributes);
 
     private KinFoes() {}

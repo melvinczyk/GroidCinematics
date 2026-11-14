@@ -355,26 +355,43 @@ def sulfur_shellback():
     return [clip('fume', 2.0, True, fume), clip('crack', 2.0, True, crack), clip('death', 1.5, 'hold_on_last_frame', death)]
 
 
-def sludge_slime():
-    """Host clips: squish (it lands), jump, idle. Ours: death (it slumps and spreads)."""
-    death = {'outer': {'position': pose((0, Z), (0.3, [0, 1, 0]), (0.9, [0, -6, 0]), (1.2, [0, -7, 0]))},
-             'inner': {'position': pose((0, Z), (0.9, [0, -4, 0]), (1.2, [0, -4.5, 0]))}}
-    return [clip('death', 1.2, 'hold_on_last_frame', death)]
+def nuclear_slime():
+    """No host clips (the vanilla slime squashes in code): ours. idle (the gel breathing, the core drifting in it), jump (it squats, then
+    stretches up as it leaves the ground), land (it splats flat and springs back), death (it slumps flat and spreads)."""
+    one = [1, 1, 1]
+    idle = {'slime': {'scale': pose((0, one), (1.0, [1.04, 0.96, 1.04]), (2.0, one))}, 'inner': {'position': wave([0, 0.4, 0], 2.0, 1)}}
+    jump = {'slime': {'scale': pose((0, one), (0.15, [1.25, 0.75, 1.25]), (0.3, [0.85, 1.25, 0.85]), (0.5, [0.95, 1.1, 0.95]))}}
+    land = {'slime': {'scale': pose((0, [0.95, 1.1, 0.95]), (0.1, [1.35, 0.65, 1.35]), (0.3, [0.92, 1.1, 0.92]), (0.5, one))},
+            'inner': {'position': pose((0, Z), (0.1, [0, -1, 0]), (0.5, Z))}}
+    death = {'slime': {'scale': pose((0, one), (0.3, [1.2, 0.8, 1.2]), (0.9, [1.6, 0.2, 1.6]), (1.2, [1.7, 0.1, 1.7]))}}
+    return [clip('idle', 2.0, True, idle), clip('jump', 0.5, 'hold_on_last_frame', jump), clip('land', 0.5, False, land),
+            clip('death', 1.2, 'hold_on_last_frame', death)]
 
 
 def hazmat_trooper():
-    """Host clips: idle, walk, sprint. Ours: aim (rifle up two-handed, the barrel level: held by code while the sight tracks you), fire (the
-    recoil at 0.1 s), death. The rifle hangs from the right hand: it counter-turns the arm so it stays level (pitfall 11)."""
-    aim = {'rightarm': {'rotation': hold([85, -10, 0], 1.0)}, 'rifle': {'rotation': hold([-85, 0, 0], 1.0)},
-           'leftarm': {'rotation': hold([80, 35, 0], 1.0)}, 'head': {'rotation': hold([0, -8, 0], 1.0)}, 'torso': {'rotation': hold([0, 10, 0], 1.0)}}
-    fire = {'rightarm': {'rotation': pose((0, [85, -10, 0]), (0.1, [100, -10, 0]), (0.5, [85, -10, 0]))},
-            'rifle': {'rotation': pose((0, [-85, 0, 0]), (0.1, [-85, 0, 0]), (0.5, [-85, 0, 0])), 'position': pose((0, Z), (0.1, [0, 0, 1.5]), (0.5, Z))},
-            'leftarm': {'rotation': pose((0, [80, 35, 0]), (0.1, [92, 35, 0]), (0.5, [80, 35, 0]))},
-            'torso': {'rotation': pose((0, [0, 10, 0]), (0.1, [6, 10, 0]), (0.5, [0, 10, 0]))}, 'head': {'rotation': hold([0, -8, 0], 0.5)}}
-    death = {'all': {'position': pose((0, Z), (0.5, [0, -2, 0]), (1.1, [0, -12, 6]), (1.5, [0, -12, 6])),
-                     'rotation': pose((0, Z), (0.5, [10, 0, 0]), (1.1, [85, 0, 0]), (1.5, [85, 0, 0]))},
-             'rightarm': {'rotation': pose((0, Z), (1.1, [-40, 0, -20]), (1.5, [-40, 0, -20]))}, 'leftarm': {'rotation': pose((0, Z), (1.1, [-40, 0, 20]), (1.5, [-40, 0, 20]))}}
-    return [clip('aim', 1.0, 'hold_on_last_frame', aim), clip('fire', 0.5, False, fire), clip('death', 1.5, 'hold_on_last_frame', death)]
+    """No host clips (Alex's Caves' suit is armour): ours are every clip. idle (breathing through the mask), walk, aim (the raygun up
+    two-handed, level: held by code while the sight tracks you), fire (recoil at 0.1 s), death. The raygun hangs from the right hand and
+    counter-turns the arm so it stays level (pitfall 11)."""
+    idle = {'body': {'rotation': wave([1.5, 0, 0], 3.0, 1)}, 'head': {'rotation': wave([2, 3, 0], 3.0, 1, phase=0.6)},
+            'right_arm': {'rotation': wave([2, 0, 1.5], 3.0, 1)}, 'left_arm': {'rotation': wave([2, 0, -1.5], 3.0, 1)}}
+    walk = {'right_leg': {'rotation': wave([28, 0, 0], 1.0, 1)}, 'left_leg': {'rotation': wave([-28, 0, 0], 1.0, 1)},
+            'right_arm': {'rotation': wave([-18, 0, 0], 1.0, 1)}, 'left_arm': {'rotation': wave([18, 0, 0], 1.0, 1)},
+            'body': {'rotation': wave([0, 4, 0], 1.0, 1)}, 'head': {'rotation': wave([0, -3, 0], 1.0, 1)}}
+    up = [80, -12, 0]
+    aim = {'right_arm': {'rotation': hold(up, 1.0)}, 'gun_root': {'rotation': hold([-80, 0, 0], 1.0)},
+           'left_arm': {'rotation': hold([78, 38, 0], 1.0)}, 'head': {'rotation': hold([0, -10, 0], 1.0)}, 'body': {'rotation': hold([0, 12, 0], 1.0)},
+           'right_leg': {'rotation': hold([-8, 0, 0], 1.0)}, 'left_leg': {'rotation': hold([10, 0, 0], 1.0)}}
+    fire = {'right_arm': {'rotation': pose((0, up), (0.1, [94, -12, 0]), (0.5, up))}, 'gun_root': {'rotation': hold([-80, 0, 0], 0.5)},
+            'left_arm': {'rotation': pose((0, [78, 38, 0]), (0.1, [90, 38, 0]), (0.5, [78, 38, 0]))},
+            'body': {'rotation': pose((0, [0, 12, 0]), (0.1, [5, 12, 0]), (0.5, [0, 12, 0]))}, 'head': {'rotation': hold([0, -10, 0], 0.5)},
+            'right_leg': {'rotation': hold([-8, 0, 0], 0.5)}, 'left_leg': {'rotation': hold([10, 0, 0], 0.5)}}
+    fall = pose((0, Z), (0.5, [10, 0, 0]), (1.1, [85, 0, 0]), (1.5, [85, 0, 0]))
+    sink = pose((0, Z), (0.5, [0, -2, 0]), (1.1, [0, -11, 8]), (1.5, [0, -11, 8]))
+    death = {b: {'rotation': fall, 'position': sink} for b in ('head', 'body', 'right_arm', 'left_arm', 'right_leg', 'left_leg')}
+    death['right_arm']['rotation'] = pose((0, Z), (1.1, [40, 0, 20]), (1.5, [40, 0, 20]))
+    death['left_arm']['rotation'] = pose((0, Z), (1.1, [40, 0, -20]), (1.5, [40, 0, -20]))
+    return [clip('idle', 3.0, True, idle), clip('walk', 1.0, True, walk), clip('aim', 1.0, 'hold_on_last_frame', aim), clip('fire', 0.5, False, fire),
+            clip('death', 1.5, 'hold_on_last_frame', death)]
 
 
 def blistered_brute():
@@ -397,20 +414,6 @@ def blistered_brute():
 
 # ---------------------------------------------------------------- The Cursed Tomb ----------------------------------------------------------------
 
-def canopic_priest():
-    """Host clips: idle, walk, sprint, slow_walk. Ours: pour (it bows, lifts its hands and the gift goes out at 0.6 s; the jars swing on the
-    yoke), death."""
-    sw = lambda a: {'rotation': pose((0, Z), (0.3, [a, 0, 0]), (0.6, [-a, 0, 0]), (1.0, Z))}
-    pour = {'torso': {'rotation': pose((0, Z), (0.3, [-14, 0, 0]), (0.6, [-20, 0, 0]), (1.0, Z))},
-            'leftarm': {'rotation': pose((0, Z), (0.3, [40, 0, -10]), (0.6, [75, 0, -15]), (1.0, Z))},
-            'rightarm': {'rotation': pose((0, Z), (0.3, [40, 0, 10]), (0.6, [75, 0, 15]), (1.0, Z))},
-            'head': {'rotation': pose((0, Z), (0.6, [-10, 0, 0]), (1.0, Z))},
-            'jar_ne': sw(12), 'jar_nw': sw(12), 'jar_se': sw(-10), 'jar_sw': sw(-10)}
-    death = {'all': {'position': pose((0, Z), (0.5, [0, -2, 0]), (1.1, [0, -6, 4]), (1.5, [0, -6, 4])),
-                     'rotation': pose((0, Z), (0.5, [10, 0, 0]), (1.1, [80, 0, 0]), (1.5, [80, 0, 0]))},
-             'yoke': {'rotation': pose((0, Z), (1.1, [0, 0, 12]), (1.5, [0, 0, 12]))}}
-    return [clip('pour', 1.0, False, pour), clip('death', 1.5, 'hold_on_last_frame', death)]
-
 
 def sarcophagus_bearer():
     """Host clips: idle, idle2, walk (the arms held out before it: the lid rides them), attack, attack2. Ours: press (it hefts the lid back
@@ -430,5 +433,4 @@ ANIMS = {'shriekwing': shriekwing, 'resonant_custodian': resonant_custodian, 'ec
          'maze_scorpion': maze_scorpion, 'arachne': arachne,
          'arc_spider': arc_spider, 'coffer_mimic': coffer_mimic, 'dwarven_bellows': dwarven_bellows, 'crucible_guardian': crucible_guardian,
          'pressure_junction': pressure_junction, 'fallout_fly': fallout_fly,
-         'sulfur_shellback': sulfur_shellback, 'sludge_slime': sludge_slime, 'hazmat_trooper': hazmat_trooper, 'blistered_brute': blistered_brute,
-         'canopic_priest': canopic_priest, 'sarcophagus_bearer': sarcophagus_bearer}
+         'sulfur_shellback': sulfur_shellback, 'nuclear_slime': nuclear_slime, 'hazmat_trooper': hazmat_trooper, 'blistered_brute': blistered_brute, 'sarcophagus_bearer': sarcophagus_bearer}
