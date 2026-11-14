@@ -113,7 +113,31 @@
     6,
     97
    ],
-   "summon": "groid mechmonstrosity summon"
+   "summon": "groid mechmonstrosity summon",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/proving_ground",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     80,
+     30,
+     64
+    ],
+    "player": [
+     40,
+     54
+    ],
+    "boss": [
+     40,
+     18
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:last_of_deepslate",
@@ -254,7 +278,31 @@
     16,
     81
    ],
-   "summon": ""
+   "summon": "",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/fossil_quarry",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     64,
+     34,
+     100
+    ],
+    "player": [
+     32,
+     74
+    ],
+    "boss": [
+     32,
+     46
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:lothric",
@@ -502,7 +550,18 @@
     33
    ],
    "world": true,
-   "summon": "groid devourer summon"
+   "summon": "groid devourer summon",
+   "arena": {
+    "kind": "overworld",
+    "player": [
+     0,
+     24
+    ],
+    "boss": [
+     0,
+     -24
+    ]
+   }
   },
   {
    "boss": "",
@@ -523,7 +582,32 @@
     16,
     72
    ],
-   "summon": "groid wr summon"
+   "summon": "groid wr summon",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/echo_well",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     64,
+     50,
+     64
+    ],
+    "player": [
+     32,
+     48
+    ],
+    "boss": [
+     32,
+     24
+    ],
+    "boss_inside": false
+   },
+   "night": true
   },
   {
    "boss": "groidcinematics:ck_creaking_bossfight",
@@ -633,7 +717,31 @@
     22
    ],
    "world": true,
-   "summon": "groid exo summon"
+   "summon": "groid exo summon",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/assembly_deck",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     99,
+     44,
+     99
+    ],
+    "player": [
+     49,
+     71
+    ],
+    "boss": [
+     65,
+     49
+    ],
+    "boss_inside": false
+   }
   }
  ]
 }

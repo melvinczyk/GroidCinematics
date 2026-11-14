@@ -98,9 +98,10 @@ because the Cinder mod's Time Eraser is its Melkor; Lothric's helmet is flat whi
 
 - **Arenas:** a boss with its own arena fights in it: `arena` in `hall.json` lists its structure's pieces at their jigsaw offsets, its processor list, where the
   player starts and whether the structure brings the boss (`Hall.Ground`); the arena is placed on the plot, the player on its floor, and it is cleared after.
-  Themed arenas (v2, `tools/memory_hall/arenas.py`, `memory/arenas/*`) for the bosses whose mods have none: Copper Monstrosity (copper foundry), Marble
-  Guardian (marble temple), Agony Soul (soul valley), Deepest Spawn (deep dark), Mech Monstrosity (iron works), Last of Deepslate (deepslate ruin), Draugr
-  Overlord (frozen barrow), Dead Horn (bone hollow, sculk), Tide Sourcer (drowned court), Time Eraser (shattered hour), Devourer (void rim, 81 wide).
+  Every boss gets its own arena (the plan and roster: `docs/proposals/MEMORY_ARENAS.md`; the v2 themed template was rejected). Authored for the five
+  whose mods have none (`tools/memory_hall/authored.py`, `structures/memory/arena/*`, 2026-11-14): the Mech Monstrosity's **Proving Ground**, the Dead
+  Horn's **Fossil Quarry**, the Abyssal Warden's **Echo Well** (a night arena), the Devourer's **sixteen chunks of overworld** (`memory/WorldArena`) and the Exo Mechs'
+  **Assembly Deck** (both world memories). A boss still without its arena fights on the plain disc and the log says so (`[hall] ... has no arena yet`).
   Done: the **Slopstrocity** in his Slopping Arena (he comes with it); the **Ice Sentinel** in the vault's round chamber and the **Fire Gargoyle** in the
   cathedral's great hall (`ember/*_arena`, cut from their dungeons); the **six legends** each in the Legendary Bosses' **Monument** (`"arena": {"legend": id}`:
   built on the plot by `added/legend/arena/LegendArena`, the chosen legend's statue stirs while its Domain reshapes the ring, the legend steps out about three

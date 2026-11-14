@@ -2211,6 +2211,7 @@
 1	Abyss Watcher: cue {}
 1	Abyss Watcher: no port for function {}
 2	Abyss Watchers
+1	Abyssal Warden
 2	AccelerationCooldownTicks
 1	Acropolis at 
 3	ActionAnimTicks
@@ -3092,6 +3093,7 @@
 1	Daylight left: %s. Make it count.
 1	Days after a Fetching begins before another can.
 1	Days of world time for a camp left alone to grow one strength.
+1	Dead Horn
 8	Death
 3	DeathBudget
 4	DeathTime
@@ -4978,6 +4980,7 @@
 1	Maybe. Maybe not.
 1	Meadow. Nice. Suspiciously nice.
 2	Meals
+1	Mech Monstrosity
 1	Mech Monstrosity: 
 1	Meetings in the dark. Lights optional.
 1	Melee attack damage of the Dark Moon Greatsword, in half-hearts.
@@ -6647,7 +6650,7 @@
 1	The Ender Dragon remade: the bbv dragon's body and animations, asleep on the portal until a player comes near (the Waking),
 1	The Ender Dragon. A Titan, and the Obliterator's jailer. Kill it and something starts looking for you.
 1	The Ender Guardian. The Builders' Great Ward of the End.
-4	The Exo Mechs
+5	The Exo Mechs
 1	The Exo Mechs assemble.
 1	The Eye is 
 1	The Eye is OPEN: 
@@ -8084,6 +8087,7 @@
 1	[hall] the Memory Hall (v{}) is placed at {}
 1	[hall] the structure memory/hall is missing
 1	[hall] {} could not be summoned; the orb is given back
+1	[hall] {} has no arena yet: fought on the plain {}
 1	[hall] {}'s arena {} could not be placed
 1	[heard] '%s' as %s %s (%s) regard %.1f
 1	[helvar] clean texture {}: {}
@@ -13011,6 +13015,7 @@
 2	disappear
 3	disarm
 1	disble
+1	disc
 1	discVisualizer
 1	disc_deep_mother
 1	disc_ember_heart
@@ -21741,6 +21746,7 @@
 2	plantedAt
 1	plasma_chase_sequence
 2	plate
+1	platform
 1	platform not initialized
 1	play
 1	play time
