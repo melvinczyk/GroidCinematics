@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ck/amber_inwood_top_no_visible",
+    "up": "groidcinematics:block/ck/amber_inwood_top_no_visible",
+    "north": "groidcinematics:block/ck/amber_inwood_non_visible",
+    "east": "groidcinematics:block/ck/amber_inwood_non_visible",
+    "south": "groidcinematics:block/ck/amber_inwood_non_visible",
+    "west": "groidcinematics:block/ck/amber_inwood_non_visible",
+    "particle": "groidcinematics:block/ck/amber_inwood_top_no_visible"
+  },
+  "render_type": "translucent"
+}

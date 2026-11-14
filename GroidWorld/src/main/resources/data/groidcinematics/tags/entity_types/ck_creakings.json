@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "groidcinematics:ck_amberentity",
+    "groidcinematics:ck_creaking",
+    "groidcinematics:ck_creaking_hold",
+    "groidcinematics:ck_creaking_tall",
+    "groidcinematics:ck_creakingboss",
+    "groidcinematics:ck_locatorentity",
+    "groidcinematics:ck_look_entity"
+  ]
+}

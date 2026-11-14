@@ -1,0 +1,9 @@
+{
+  "parent": "groidcinematics:block/ck_custom_nervs",
+  "textures": {
+    "all": "groidcinematics:block/ck/nervs",
+    "particle": "groidcinematics:block/ck/nervs",
+    "0": "groidcinematics:block/ck/nervs"
+  },
+  "render_type": "translucent"
+}

@@ -1,0 +1,20 @@
+package com.groid.cinematics.added.creaking.procedures;
+
+import net.minecraft.commands.CommandSource;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec2;
+import net.minecraft.world.phys.Vec3;
+
+public class PaleLeavesParticlesOnTickUpdateProcedure {
+   public static void execute(LevelAccessor world, double x, double y, double z) {
+      if (Math.random() < 0.04D && world.isEmptyBlock(BlockPos.containing(x, y - 1.0D, z)) && world instanceof ServerLevel _level) {
+         _level.getServer().getCommands().performPrefixedCommand((new CommandSourceStack(CommandSource.NULL, new Vec3(x + 0.5D, y + 1.0D, z + 0.5D), Vec2.ZERO, _level, 4, "", Component.literal(""), _level.getServer(), (Entity)null)).withSuppressedOutput(), "/photon fx photon:pale_leaves block ~ ~ ~");
+      }
+
+   }
+}
