@@ -226,6 +226,9 @@ final class Fight {
         fx = Encounters.element(Encounters.roster(theme.id()).element());
         if ((kind == RoomKind.COMBAT || kind == RoomKind.ELITE || kind == RoomKind.AMBUSH) && (g == Goal.PURGE || g == Goal.HUNT || g == Goal.HOLD || g == Goal.NEST) && r.nextInt(10) < (depth >= 6 ? 6 : 3))
             twist = Twist.values()[1 + r.nextInt(3)];
+        String force = System.getenv("GROID_TWIST");                                                  // dev: force a twist on every ordinary fight
+        if (force != null && (kind == RoomKind.COMBAT || kind == RoomKind.ELITE || kind == RoomKind.AMBUSH)) twist = Twist.valueOf(force);
+        if (twist != Twist.NONE) log("twist {}", twist);
         log("{} in {} ({} cells, {} entries): {} nests", g, c.piece == null ? "?" : c.piece.id(), c.low.size() + c.high.size(), c.entries.size(), nests.size());
         switch (g) {
             case PURGE -> waves.addAll(director.purge(theme, depth, kind == RoomKind.ELITE, kind == RoomKind.GUARDIAN, unquiet, 1, r));
