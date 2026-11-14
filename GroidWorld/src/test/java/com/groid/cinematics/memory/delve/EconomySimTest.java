@@ -79,6 +79,24 @@ class EconomySimTest {
         assertTrue(thorough >= 30 && thorough <= 110, "a full clear should pay about one to two and a half tables of 40: " + thorough);
     }
 
+    /** The gear audit (2026-11-14): free gear picks a floor's plan guarantees (guardian, miniboss, elites, gear-paying fights); finds and vaults come on top. */
+    @Test
+    void everyFloorPaysEnoughGearPicks() {
+        RandomSource r = RandomSource.create(21);
+        double[] picks = new double[Plan.FLOORS];
+        int n = 2000;
+        for (int i = 0; i < n; i++)
+            for (int f = 0; f < Plan.FLOORS; f++)
+                for (Plan.Part p : floor(f, Plan.Mods.NONE, r)) {
+                    if (p.kind() == RoomKind.GUARDIAN || p.kind() == RoomKind.MINIBOSS || p.kind() == RoomKind.ELITE || p.reward() == Reward.GEAR) picks[f]++;
+                }
+        for (int f = 0; f < Plan.FLOORS; f++) {
+            picks[f] /= n;
+            System.out.printf("[sim] floor %d: %.2f free gear picks from the plan%n", f + 1, picks[f]);
+            assertTrue(picks[f] >= 1.0, "floor " + (f + 1) + " pays too little gear: " + picks[f]);
+        }
+    }
+
     @Test
     void pushingOnIsARealRiskNotAlwaysCorrect() {
         RandomSource r = RandomSource.create(12);

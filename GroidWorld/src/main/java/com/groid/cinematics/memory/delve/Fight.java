@@ -194,6 +194,16 @@ final class Fight {
     enum Piece { NONE, CROSSFIRE, PINCER, HORDE, GAUNTLET }
 
     Piece piece = Piece.NONE;
+
+    /**
+     * A twist (2026-11-14, the owner: fights lack challenge): a turn in an ordinary fight room, drawn when it begins (six in ten from the second floor, three in ten before).
+     * BLOODLUST: when the second wave lands, every foe rages (fast, hard-hitting) for twelve seconds; LAST_STAND: the final foes of the room fight desperately
+     * (fast, hard-hitting, glowing) instead of being a clean-up; SIEGE: when the room is nearly won (two foes left) a second, smaller pack is called in.
+     */
+    enum Twist { NONE, BLOODLUST, LAST_STAND, SIEGE }
+
+    Twist twist = Twist.NONE;
+    private boolean twisted;
     /** The gauntlet's axis: the far end, and the near end where the player came in. */
     @Nullable private BlockPos farEnd, nearEnd;
 
@@ -214,6 +224,8 @@ final class Fight {
         events = c.events.isEmpty() ? null : new RoomEvents(level, c, r);
         director.room = Director.sizeOf(c.low.size(), c.high.size());
         fx = Encounters.element(Encounters.roster(theme.id()).element());
+        if ((kind == RoomKind.COMBAT || kind == RoomKind.ELITE || kind == RoomKind.AMBUSH) && (g == Goal.PURGE || g == Goal.HUNT || g == Goal.HOLD || g == Goal.NEST) && r.nextInt(10) < (depth >= 6 ? 6 : 3))
+            twist = Twist.values()[1 + r.nextInt(3)];
         log("{} in {} ({} cells, {} entries): {} nests", g, c.piece == null ? "?" : c.piece.id(), c.low.size() + c.high.size(), c.entries.size(), nests.size());
         switch (g) {
             case PURGE -> waves.addAll(director.purge(theme, depth, kind == RoomKind.ELITE, kind == RoomKind.GUARDIAN, unquiet, 1, r));
@@ -449,7 +461,10 @@ final class Fight {
         t++;
         if (events != null) events.tick();
         arrive(p);
-        if (t % 4 == 0) scan(p);
+        if (t % 4 == 0) {
+            scan(p);
+            twists(p);
+        }
         traits(p);
         zones(p);
         switch (goal) {
@@ -596,6 +611,36 @@ final class Fight {
         if (events != null) events.wave(waveNo);
         log("wave {}: {} ({} standing)", waveNo, w.stream().map(x -> x.entity().getPath() + (x.traits().isEmpty() ? "" : x.traits().toString())).toList(), foes.size());
         if (waveNo > 1) level.playSound(null, c.center, SoundEvents.WITHER_AMBIENT, SoundSource.HOSTILE, 0.35f, 1.6f);
+        if (twist == Twist.BLOODLUST && waveNo == 2) rage(240);
+    }
+
+    /** Every foe standing rages for {@code ticks}: quick, hard-hitting, a red fume over them and a horn to tell it. */
+    private void rage(int ticks) {
+        int amp = depth >= 12 ? 1 : 0;
+        for (Foe f : foes.values()) {
+            f.mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, ticks, amp, false, false));
+            f.mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks, amp, false, false));
+            level.sendParticles(ParticleTypes.ANGRY_VILLAGER, f.mob.getX(), f.mob.getY() + f.mob.getBbHeight() + 0.3, f.mob.getZ(), 4, 0.3, 0.2, 0.3, 0);
+        }
+        level.playSound(null, c.center, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.2f, 0.8f);
+    }
+
+    /** The twists that watch the fight as it runs. */
+    private void twists(ServerPlayer p) {
+        if (twist == Twist.LAST_STAND && !twisted && waveNo >= 2 && waves.isEmpty() && incoming.isEmpty() && !foes.isEmpty() && foes.size() <= 2) {
+            twisted = true;
+            for (Foe f : foes.values()) {
+                f.mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1, false, false));
+                f.mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 1, false, false));
+                f.mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 600, 0, false, false));
+            }
+            level.playSound(null, c.center, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, 1.8f);
+        }
+        if (twist == Twist.SIEGE && !twisted && waveNo >= 2 && waves.isEmpty() && incoming.isEmpty() && !foes.isEmpty() && foes.size() <= 2) {
+            twisted = true;                                                                              // the room is nearly won: a second pack comes in
+            waves.addAll(director.purge(theme, depth, false, false, unquiet, 0.5, r));
+            level.playSound(null, c.center, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 1.5f, 1f);
+        }
     }
 
     private void foretell(Director.Spawn s, BlockPos at, int due, From from, int nest) {
