@@ -206,8 +206,9 @@ PowerableMob {
 
     public void sendPhaseSwitchMessage() {
         this.getBossEvent().getPlayers().forEach(player -> {
+            if (player.level().dimension() == com.groid.cinematics.memory.MemoryRealm.DIM) return;   // GROID: no words on screen in a memory
             int phase = this.archaicSystem.getPhasesTriggered();
-            String key = String.format("misc.archaion.last_of_deepslate.phase_%s_notifier", phase + 1);
+            String key = String.format("misc.groidcinematics.last_of_deepslate.phase_%s_notifier", phase + 1);   // GROID: the port's namespace (was the raw key)
             int color = switch (phase) {
                 case 2 -> 16775017;
                 case 1 -> 46079;

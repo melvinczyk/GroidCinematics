@@ -3078,5 +3078,6 @@
   "entity.groidcinematics.bs_skarrn_corpse": "Skarrn's Remains",
   "entity.bestiary.sand_maw": "The Sand Maw",
   "effect.groidcinematics.bs_inked": "Inked",
-  "effect.groidcinematics.bs_beast_fall": "Felled"
+  "effect.groidcinematics.bs_beast_fall": "Felled",
+  "boss.starmech.phase": "Exo Mechs"
 }
