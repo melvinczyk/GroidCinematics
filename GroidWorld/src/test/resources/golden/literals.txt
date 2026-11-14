@@ -686,6 +686,7 @@
 21	 of 
 1	 of 36.
 2	 of 6)
+1	 of 8 still alive; resident 
 1	 of his within 40 blocks.
 1	 of it.
 1	 of nights.
@@ -826,7 +827,7 @@
 1	 takes 
 1	 takes (vanilla magic, and every damage type
 1	 tally phrases
-1	 target 
+2	 target 
 1	 test sentences understood
 1	 thanks timed right (a thanks counts within 
 1	 that I can feel.
@@ -1216,6 +1217,7 @@
 35	,
 95	, 
 1	, Paladin third (untouched) 
+1	, a player's 50 took 
 2	, about 
 1	, above you
 1	, absorption 
@@ -1244,6 +1246,7 @@
 1	, healed 
 1	, heard only silence or noise: 
 1	, hits for about 
+1	, home 
 1	, hunted by 
 1	, if I'm counting right.
 1	, in 
@@ -1727,7 +1730,7 @@
 2	22
 1	24
 1	26
-1	26000
+3	26000
 1	260e8172-4da2-3777-82a2-395195fefbb2
 6	27
 1	2D image dimensions
@@ -1923,11 +1926,15 @@
 1	: scenes after reset = 
 1	: scenes before reset = 
 1	: selected slot (
+1	: set 5 cows and 3 zombies round the resident
 1	: sound '
 1	: sound cue at 
 1	: sub-emitter '
 1	: summon 
 1	: tear 
+1	: temper: a zombie's 50 took 
+1	: temper: after 30 s 
+1	: temper: no resident
 1	: the arena is cleared
 1	: the boss is there (
 1	: the fight began
@@ -14456,6 +14463,7 @@
 11	family
 2	fan
 1	fancy_smoke_%d
+1	fang_cave
 6	far
 1	far out: 
 1	far view: viewing 
@@ -15647,7 +15655,6 @@
 1	great job
 1	great news
 1	great work
-1	great_cherry
 7	great_girros
 1	great_girros.animation.json
 1	great_girros.geo.json
@@ -15992,6 +15999,7 @@
 1	groid_helvar_hosts
 1	groid_helvar_regard
 1	groid_helvar_souls
+3	groid_home
 2	groid_kept
 1	groid_ladder_awake
 1	groid_last_hit
@@ -17074,6 +17082,7 @@
 1	honey
 1	honey_bottle
 1	honey_cell
+2	honey_hollow
 1	honeycomb
 1	hoof
 1	hoof_strike
@@ -18271,7 +18280,6 @@
 1	king_wing_flap
 2	kingdom
 3	kinghog
-1	kinghog_caldera
 1	kinghog_club
 1	kinghog_e
 1	kings_seal
@@ -19388,7 +19396,7 @@
 1	m3h_infuriated
 1	m3h_nargacuga
 1	m3h_plesioth
-1	m3h_popo
+2	m3h_popo
 1	m3h_rhenokaika
 1	m3h_stun
 1	m3h_stun_particle
@@ -19954,8 +19962,9 @@
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
 3	minecraft:ash
+1	minecraft:badlands
 1	minecraft:barrel
-1	minecraft:basalt_deltas
+2	minecraft:basalt_deltas
 20	minecraft:big_smoke_
 3	minecraft:birch_forest
 7	minecraft:block.amethyst_block.break
@@ -20144,7 +20153,7 @@
 1	minecraft:evoker
 56	minecraft:flame
 3	minecraft:flower_forest
-4	minecraft:forest
+5	minecraft:forest
 1	minecraft:frozen_ocean
 2	minecraft:frozen_peaks
 1	minecraft:frozen_river
@@ -20196,12 +20205,12 @@
 3	minecraft:meadow
 1	minecraft:mob_spawner
 1	minecraft:nautilus
-4	minecraft:nether_wastes
+3	minecraft:nether_wastes
 2	minecraft:oak_stairs[facing=east,half=top]
 3	minecraft:old_growth_birch_forest
 5	minecraft:old_growth_pine_taiga
 6	minecraft:old_growth_spruce_taiga
-7	minecraft:overworld
+9	minecraft:overworld
 27	minecraft:particle.soul_escape
 2	minecraft:ravager
 2	minecraft:redstone_block
@@ -20211,7 +20220,7 @@
 2	minecraft:sea_lantern
 6	minecraft:skeleton
 1	minecraft:snowy_beach
-1	minecraft:snowy_plains
+2	minecraft:snowy_plains
 1	minecraft:snowy_slopes
 2	minecraft:snowy_taiga
 5	minecraft:soul
@@ -20236,7 +20245,7 @@
 1	minecraft:white_ash
 2	minecraft:windswept_forest
 2	minecraft:windswept_gravelly_hills
-4	minecraft:windswept_hills
+3	minecraft:windswept_hills
 1	minecraft:windswept_savanna
 3	minecraft:wither
 9	minecraft:wither_skeleton
@@ -20448,6 +20457,7 @@
 2	much appreciated
 1	much respect
 2	mud_body
+2	mud_wallow
 1	muffin
 2	multiplayer.player.joined
 2	multiplayer.player.left
@@ -20985,7 +20995,7 @@
 2	nobody likes you
 1	nocine
 2	noise
-44	none
+46	none
 1	none loaded
 1	nonesuch
 1	nonexistent
@@ -21299,6 +21309,7 @@
 5	orbit
 3	orbit_cast
 1	orbit_radius
+1	ore_gnawings
 1	organ eyes
 2	organise
 2	organize
@@ -22144,7 +22155,6 @@
 9	rathalos
 1	rathalos.animation.json
 1	rathalos.geo.json
-1	rathalos_eyrie
 1	rather
 2	ratio
 3	rattle
@@ -26614,6 +26624,7 @@
 1	uncommon_material
 79	undefined
 1	under a minute
+1	under_roost
 1	underside
 1	underside_ceiling_short_gap
 1	underside_ceiling_spawners

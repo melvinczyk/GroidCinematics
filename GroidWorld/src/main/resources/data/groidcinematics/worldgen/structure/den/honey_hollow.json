@@ -1,0 +1,21 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/honey_hollow",
+  "placement": "ground",
+  "sink": 3,
+  "resident": "groidcinematics:m3h_arzuros",
+  "resident_pos": [
+    18,
+    4,
+    27
+  ]
+}

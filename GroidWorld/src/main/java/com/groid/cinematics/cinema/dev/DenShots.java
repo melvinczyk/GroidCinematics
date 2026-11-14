@@ -24,6 +24,52 @@ final class DenShots {
         GroidCinematics.LOG.info("[denstest] {}", s);
     }
 
+    /** Livestock and zombies set round the resident: does it hunt them, and does a mob's blow hurt it less than a player's? */
+    private static void temper(String name, BlockPos[] focus) {
+        java.util.List<java.util.UUID> prey = new java.util.ArrayList<>();
+        AutoShot.step((mc, p) -> {
+            p.getServer().execute(() -> {
+                if (focus[0] == null) return;
+                ServerLevel level = p.serverLevel();
+                for (int i = 0; i < 8; i++) {
+                    var t = i < 5 ? net.minecraft.world.entity.EntityType.COW : net.minecraft.world.entity.EntityType.ZOMBIE;
+                    var m = t.create(level);
+                    m.moveTo(focus[0].getX() + 8 * Math.cos(i), focus[0].getY() + 1, focus[0].getZ() + 8 * Math.sin(i), 0, 0);
+                    m.setPersistenceRequired();
+                    level.addFreshEntity(m);
+                    prey.add(m.getUUID());
+                }
+                log(name + ": set 5 cows and 3 zombies round the resident");
+            });
+            return true;
+        });
+        AutoShot.wait(600);
+        AutoShot.step((mc, p) -> {
+            p.getServer().execute(() -> {
+                ServerLevel level = p.serverLevel();
+                int alive = 0;
+                for (var id : prey) { var e = level.getEntity(id); if (e != null && e.isAlive()) alive++; }
+                var res = level.getEntities((Entity) null, new AABB(focus[0]).inflate(80, 60, 80), e -> e.getTags().contains(Dens.RESIDENT_TAG));
+                if (res.isEmpty()) { log(name + ": temper: no resident"); return; }
+                var r = (net.minecraft.world.entity.LivingEntity) res.get(0);
+                log(name + ": temper: after 30 s " + alive + " of 8 still alive; resident " + r.blockPosition().toShortString() + " target " + (r instanceof net.minecraft.world.entity.Mob mm && mm.getTarget() != null ? mm.getTarget().getType().getDescriptionId() : "none")
+                        + ", home " + (r.getPersistentData().contains("groid_home") ? BlockPos.of(r.getPersistentData().getLong("groid_home")).toShortString() : "none"));
+                var z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+                z.moveTo(r.getX(), r.getY(), r.getZ());
+                float h0 = r.getHealth();
+                r.invulnerableTime = 0;
+                r.hurt(level.damageSources().mobAttack(z), 50F);
+                float h1 = r.getHealth();
+                r.invulnerableTime = 0;
+                r.hurt(level.damageSources().playerAttack(p), 50F);
+                float h2 = r.getHealth();
+                log(name + ": temper: a zombie's 50 took " + (h0 - h1) + ", a player's 50 took " + (h1 - h2));
+            });
+            return true;
+        });
+        AutoShot.wait(20);
+    }
+
     static void plan() {
         AutoShot.wait(100);
         AutoShot.step((mc, p) -> {
@@ -34,7 +80,9 @@ final class DenShots {
             AutoShot.cmd(p, "gamerule sendCommandFeedback false");
             return true;
         });
-        String[][] dens = {{"rathalos_eyrie", "minecraft:overworld", "26000", "minecraft:windswept_hills"}, {"kinghog_caldera", "minecraft:the_nether", "5000", "minecraft:nether_wastes"}, {"great_cherry", "minecraft:the_end", "9000", "minecraft:end_highlands"}};
+        String[][] dens = {{"honey_hollow", "minecraft:overworld", "26000", "minecraft:forest"}, {"mud_wallow", "minecraft:overworld", "26000", "minecraft:badlands"},
+                {"fang_cave", "minecraft:overworld", "26000", "minecraft:snowy_plains"}, {"ore_gnawings", "minecraft:the_nether", "5000", "minecraft:basalt_deltas"},
+                {"under_roost", "minecraft:the_end", "9000", "minecraft:end_highlands"}};
         for (String[] d : dens) {
             String name = d[0], dim = d[1];
             int from = Integer.parseInt(d[2]);
@@ -114,6 +162,7 @@ final class DenShots {
             });
             AutoShot.wait(40);
             AutoShot.step((mc, p) -> { AutoShot.grab(mc, "dens_" + name + "_b.png"); return true; });
+            if (name.equals("honey_hollow") || name.equals("mud_wallow")) temper(name, focus);
         }
         AutoShot.step((mc, p) -> {
             GroidCinematics.LOG.info("[autoshot] done");
