@@ -27,6 +27,8 @@ Typing `/groid` (or `/groid config`) as a player opens the settings screen (`doc
 | `wisp ...` | Wisp tests: `call [warning]`, `banter`, `own <pos>`, `give`, `grave`, `read`, `reset`, `regard <-100..100>`, `feel <player> <tier>`, `name <player> <name>` | `wisp/WispTestCommands` |
 | `helvar ...` | Helvar's voice and bodies: `farewell` (the Wisp's farewell after his death), `face`, `say <kind>`, `heat <n>`, `ledger`, `dream`, `banner`, `rogue`, `brand`, `hound`, `herald`, `edict`, `soulrider [near\|far]`, `palerider [near]`, `knight`, `omen`, `candle place\|lit\|done\|lost`, `host spawn [tier]\|warn\|unit <kind>\|camp`, `clone enter\|hunt\|call\|free` | `helvar/HelvarTestCommands#helvar` |
 | `regard`, `eye`, `fetching`, `dawn`, `king` | world events (no `world` prefix): `regard on\|off\|status`, `eye start\|end\|status\|config` plus its live settings (`enabled`, `chance`, `seconds`, `heat`, `cover`, `banners`, `hounds`, `regardrequired`), `fetching start\|end\|status`, `dawn`, `king [preview]` | `helvar/HelvarTestCommands#world` |
+| `null summon <kind> [count]` / `null crack` / `null cleanup` | the null mobs: summon them, open a null crack near you (3-6 come through, it closes), clear them | `added/saintsdragons/NullCommands`, `NullCracks`; docs/proposals/BEAST_ECOLOGY.md |
+| `roam check` / `roam summon <beast>` | roaming beasts: does every roamer's entity resolve, are you in the far-out lands; bring one (with its group) to you now | `ecology/EcologyCommands`, `ecology/Roaming`; docs/proposals/BEAST_ECOLOGY.md |
 
 Boss names: `azazel`, `hadean`, `harbinger`, `helvar`, `ignis`, `immortal`, `leviathan`, `lux`, `maledictus`, `monstrosity`, `nameless`, `obliterator`, `paladin`, `realm`, `remnant`, `roaring`, `scylla`, `tremor`, `fairkeepers`.
 

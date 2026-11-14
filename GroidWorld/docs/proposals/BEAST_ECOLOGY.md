@@ -1,0 +1,178 @@
+# Beast ecology: dens, roaming beasts, calamities, null cracks and the far lands' structures
+
+Owner's brief, 2026-11-14. The gem-fed beasts should live in the world, not be scattered in it. This doc is the plan; the "Built" section at the end says
+what exists. Roster (owner's picks, kept as the baseline): 19 den beasts (all also roam), 12 more roamers, 20 calamities. Categories overlap.
+
+Where: the **far-out lands** only (past the orb distances: Overworld 25,000, Nether 4,000, End 8,000 today; `CineConfig` `orbFar*`). Inside them the
+world stays as the pack has it. Every beast is a 800-1,500 health boss with a real moveset, so they belong where players go when they are ready.
+
+## 0. Principles
+
+- A beast is **found before it is fought**: tracks, kills, scorch, a sound, a den. Evidence first, the beast second.
+- A beast lives **where its body makes sense**: fliers have height and perches, swimmers water, burrowers tunnels, giants room.
+- **Few and memorable** over many and samey. A far-out trip should meet a beast now and then, not every minute.
+- Rewards fit the creature (a hoarder hoards, a grazer leaves nothing but its ground), never the same chest everywhere.
+- No text, no quest log. The place says how it works.
+
+## 1. Null cracks (built, small on purpose)
+
+After the True Azazel has fallen, now and then (a 2% check a minute per player outdoors, 20 minutes' cooldown per player) a crack opens in the sky
+20-36 blocks away, 12-16 above the ground, facing the player. Over about five seconds **3-6 null mobs** (Winged, Latcher, Whettled; the walkers drift
+down on slow fall) come through one by one; it hangs open a moment and closes at ten seconds. That is the whole event: no waves, no boss, no progress,
+no loot of its own, no text. Overworld and End (the Nether has no sky). The crack is Antarchy's dimensional tear as a visual only.
+Not decided and not needed now: whether the null mobs drop anything special.
+
+## 2. What each category means
+
+| | What it is in the world | What the player does with it |
+|---|---|---|
+| **Den** | A place the beast lives: a home with evidence of it (kills, marks, its materials), a nest or lair, and something it keeps. One den, one resident. | Find it (often from the signs around it), get in, take what it keeps; the resident is home or comes home. |
+| **Roams** | The beast moves through its habitat: by its hours, alone or with its kind, among its prey. | Meet it on the road; avoid it, follow it, or fight it. |
+| **Calamity** | One of a kind in the world's eyes: signs long before the sight, a sight long before the fight, a place or a condition of its own. Each is handled its own way (section 4). Calamities never roam at random. | Notice the signs, decide to go after it. |
+
+How they combine:
+- **Den + roams** (19): the den is where the beast is when it is home; roaming copies of it are the same species out on their own. A den's resident is
+  placed with the den and is not removed by the roaming sweep.
+- **Den + calamity** (Kinghog, Nostarion): the den *is* the calamity's place; the calamity is always home and the den is its arena.
+- **Roams only** (12): no home to find; the world's wanderers, often in groups or with prey.
+- **Calamity only**: section 4 decides each.
+
+## 3. The ecology table
+
+Habitat, hours, company and rarity for every roamer (in code: `ecology/Habitats.java`). Rarity: frequent / middling / rare, against the other beasts that
+fit the same spot. **Den** column: the den concept for the 19 (section 5 for the three studies).
+
+| Beast | Dim | Habitat | Hours | Company | Rarity | Den concept |
+|---|---|---|---|---|---|---|
+| Arzuros | OW | forests, flower and birch forests, meadow | day | alone | frequent | **Honey Hollow**: a great hollow oak, hives in the crown, comb dripping down claw-scored bark, a bed of leaves inside. Small and gentle-looking; honey and comb, the odd lost tool of a beekeeper. |
+| Great Jagras | OW | jungles, forests, dark forest | any | alone | frequent | **Swallow Grove**: a flattened thicket with what it brought back up: bone piles, a half-digested carcass, scattered gear of things it ate. A scavenger's feeding ground, little treasure. |
+| Anjanath | OW | jungles, old-growth taiga | day | alone | middling | **Trample Clearing**: snapped jungle trunks the height of a house, scorch rings from its breath, a bone pit where it caches kills, a nest under a rock overhang. |
+| Nargacuga | OW | jungles, dark forest | night | alone | middling | **Shadow Hollow**: under a giant fallen dark-oak trunk, no light at all; claw slashes down every trunk around it (stripped logs), tail spikes in the bark. A cache in the canopy reached by climbing the scored trunk. Nearly invisible. |
+| Hercules Beetle | OW | jungles, dark forest | any | alone | frequent | (roams) |
+| Mantis | OW | flower forest, meadow, cherry grove, jungle | day | 1-2 | frequent | (roams) |
+| Zinogre | OW | grove, windswept forest, taiga, cherry grove | night | alone | middling | **Storm Crag**: a high crag in a mountain forest, a lightning-split tree, scorched rock with copper weathered green; thunderbugs (glowing motes) gather there at night, so the crag shows from afar. Reached by a ledge path. |
+| Bulldrome | OW | taiga, snowy taiga, old-growth taiga | any | with 2-4 Bullfango | frequent | (roams) |
+| Popo | OW | snowy plains and taiga, grove, ice spikes | day | herd of 3-5 | frequent | (roams: the prey the cold predators follow) |
+| Barioth | OW | frozen and jagged peaks, snowy slopes, ice spikes | any | alone | middling | **Fang Ice Cave**: a cave in a frozen peak with a floor of packed ice (slick: its own way of moving), ice teeth from the roof, a Popo frozen into the wall behind clear ice. |
+| Leivekilth | OW | frozen and jagged peaks, ice spikes | any | alone | rare | **Glacier Slide**: a long belly-slide trench down a glacier into an ice-ribbed cavern; things its breath caught stand frozen in ice blocks along the way. |
+| Zamtrios | OW | frozen oceans and rivers, snowy beach | any | alone | middling | **Floe Hole**: a breathing hole in the sea ice; under it a drowned ice cave with its nest on a dry shelf. |
+| Plesioth | OW | rivers, warm oceans, beaches | any | in water | middling | **Tide Grotto**: a sea cave in a coastal cliff, half flooded; a kelp-and-driftwood nest on a raised shelf, shed scales, and through a short underwater passage an air pocket with what it dragged in from wrecks. |
+| Jyuratodus | OW | swamps, mangrove swamps | any | shore | middling | **Mud Mire**: a mud lake with mud mounds and a half-sunk boat; under the mud, a sealed hollow you dig into. |
+| Basilisk | OW | swamps, mangrove swamps | any | alone | middling | (roams) |
+| Spit Bug | OW | swamps, river shores | any | 2-4 | frequent | (roams) |
+| Stratoshark | OW | over oceans, beaches, stony shores (high air) | day | 2-3 | middling | (roams: a pack in the sky) |
+| Barroth | OW | badlands | any | alone | middling | **Mud Wallow**: cracked mud terraces, a wallow pool, a terracotta wall split by its headbutts; things buried in the mud (suspicious gravel and sand: brushing is the treasure hunt). |
+| Emperor Scorpion | OW | desert, badlands | night | with 2-3 scorpions | middling | (roams) |
+| Rakoth | OW | desert, badlands | any | alone | rare | (roams) |
+| Rhenokaika | OW | savanna, savanna plateau, windswept savanna | day | alone | middling | **Rubbing Rock**: a lone outcrop on the savanna worn smooth and gouged by its horn, the grass trampled flat in a ring. Subtle: the den is the mark. |
+| Basarios | OW | stony peaks, stony shore, gravelly hills | any | alone | middling | **Boulder Field**: a slope of boulders, one of them the sleeping beast; gnawed stone, ore bitten out of the rock; under the biggest boulder a hollow of the ore it keeps. |
+| Rathalos | OW | windswept hills, meadow, savanna plateau, stony peaks | day | alone | middling | **Eyrie** (study done: section 5). |
+| Skrythe | OW | jagged and stony peaks, windswept hills | any | alone | rare | **Thunderhead Spire**: a lone needle of rock; seismic fissures round its foot, a spiral ledge to the wind-scoured nest at the top. |
+| Great Girros | OW | caves (dripstone, lush, any deep cave) | any | with 3-5 Girros | middling | **Girros Warren**: a cave chamber full of small burrows, prey left paralysed and half eaten, shiny things the pack brings in. |
+| Springbug | OW | lush and dripstone caves (on the roof) | any | 2-4 | frequent | (roams) |
+| Rhyza | OW | dripstone caves, deep dark, deep caves | any | alone | rare | (roams: an ambusher in the dark) |
+| Uragaan | Nether | basalt deltas, nether wastes | any | alone | middling | **Ore Gnawings**: a basalt cliff riddled with round tunnels its own width (it rolls); ore veins chewed out of the walls, the rest still there to mine. A tunnel maze. |
+| Tetsucabra | Nether | crimson forest, nether wastes | any | alone | middling | **Boulder Pond**: a soul-soil pond ringed with fungus, trenches its tusks dragged, the boulders it dug up stacked to throw. |
+| Manticore | Nether | soul sand valley, crimson forest | any | alone | middling | (roams; also comes through the Queen's tears) |
+| Nightmare | End | end highlands, midlands, barrens | any | alone | middling | **Under-Roost**: a nest hung under an outer island, upside down; you climb down and under the island to reach it. |
+
+Behaviour that makes them feel alive (not built: needs each beast's brain): grazers flee and regroup, predators shadow herds (Barioth near Popo, Zinogre
+at night in the forest), scavengers come to kills (Great Jagras to a fresh carcass), a den's resident returns home and rests, and beasts of one
+habitat do not fight beasts of another unless one is prey.
+
+## 4. Calamities, one by one
+
+None roams at random. Each has a sign seen first, a sight, and a place or a condition where it is met.
+
+| Calamity | Sign first | Where and when it is met |
+|---|---|---|
+| **Lucimus** | On clear nights far out, a white star crosses the sky and does not fall. | **Starfall Crater**, a glassy crater landmark; at night with a player near, it lands there. |
+| **Titanoserpant** | A wake line on deep ocean, too long for any ship. | **The Coil**, a ring of sea stacks in deep ocean it winds through; met in thunderstorms. |
+| **Vissiyah** | A road of burnt ground and charred bones across the Nether. | The end of the road: a basalt ruin it has taken; its four forms fought in turn there. |
+| **Caligan** | Plates of black-red armour sticking out of badlands cliffs. | **Fossil Ridge**: a giant skeleton in a badlands cliff (archaeology); brushing its heart wakes it. |
+| **Nostarion** | Cherry petals drifting over the void far out in the End. | **The Great Cherry** (den study: section 5). |
+| **Dragan** | A shadow passing over the void under the outer islands. | It hunts bridge-builders: met over the void, when a player bridges between outer islands. |
+| **Nectra** | Fields go quiet; bees fly one way. | **The Colossal Hive**, a hive landmark in a flower forest; it defends it. |
+| **Nectra (fish)** | At night the sea glows (bioluminescent water). | Surfaces in the glowing water, rare nights only. |
+| **Titano Salmon** | A salmon run goes up a great river. | **Leaping Falls**, a waterfall landmark; it leaps the falls during the run. |
+| **Skewdan** | Lava geysers in a Nether lava sea. | Erupts from the lava sea near the geysers. |
+| **Grumpzilla** | Huge footprints (craters) on a beach, going inland. | Comes ashore in storms; the footprints lead to it. |
+| **Anguirus** | Amethyst shards and cracked geodes in caves. | **The Mega Geode**, a cavern-sized geode; it rolls through it. |
+| **Jet Oxuwar** | Copper-scorched streaks on mountain tops. | A crash site of copper wreckage on a peak; it returns to it. |
+| **Anglopine** | A lone light on the dunes at night. | The light is its lure: walk to it and the sand opens. |
+| **Grugantuar** | A colossal mossy statue in a jungle. | **The Overgrown Colossus**, a jungle shrine; it is the statue, and wakes when the shrine is robbed. |
+| **Kinghog** | Thrown boulders and craters across the Nether far out. | **The Caldera** (den study: section 5); always home. |
+| **King Gumborah** | Drumming carries across the jungle. | **The Throne**, a giant tree-top platform; follow the drumming. |
+| **Kraken** | Storm clouds over deep ocean, tentacles in the lightning. | Over deep ocean in thunderstorms, in the air. |
+| **King** and **Queen** | Dimensional tears hanging still in the air (not null cracks: these do not close). | **The Royal Court**: the pair met together; the Queen's tears bring Manticores. |
+
+Structures for the calamities are the "landmark" class of section 6.
+
+## 5. The three den studies (massing, not finished)
+
+Generator: `tools/dens/dens.py` (renders three corners and a cutaway; `--nbt` writes the dens with real lava). Renders: `run/review/dens/*3_*.png`.
+A red two-block pillar in every render is a player, for scale. References: `run/review/dens/refs/` (Cataclysm amethyst nest, Legendary Monsters
+skeletosaurus and warped fungussus nests, Skarrier's lair).
+
+- **Rathalos Eyrie** (49 x 32 x 49): rock strata in coherent bands (deepslate to tuff to andesite to stone, swapping only in clumps), no speckle; a crisp
+  calcite lip only where the crest breaks over the bowl; the prey carcass is now a 2-thick spine with five 2-thick rib blades up to 15 high, curling
+  over it, and a 7-block skull at the gate (rathalos is 27 long; this was something bigger); vine curtains down every face; azalea draped on the rim.
+- **Kinghog Caldera** (51 x 34 x 51): tusks round in section, 5 blocks thick at the root, 21 tall, curving out then in, calcite tips; the hoard dais is a
+  four-step gilded ziggurat with a gold heap, chests, debris and netherite between two 14-block lit spires; a lava ribbon runs from a spring on the east
+  crest down the inner slope into the pool (in the nbt it is real lava and will cascade; check it in game); wart only as rare caps on the columns.
+- **Nostarion's Great Cherry** (51 x 62 x 51): a taller, cleaner trunk (5 short roots instead of 9), branches start high so the trunk reads; the canopy is a
+  dome of lumpy lobes broken by 3D noise with long drooping strands, never a slab; the hollow has a 5-high arched door on the path, lit, with the hoard
+  (chest, shulker box, amethyst, a dragon head) against the back wall; the gate is a round obsidian arch with a crying-obsidian keystone ring and a
+  purple-glass "portal".
+
+Still to judge: lava in game; whether the eyrie's lip should be a continuous band; the cherry's petal carpet density.
+
+## 6. New structures for the far lands
+
+The pack already has ruined architecture in quantity (Cataclysm's spire, prisons and occupied villages; Philips' temples, pyramids and bone dungeons;
+Dungeon Now Loading, Stalwart, Yazz's: renders in `run/review/dens/refs/pack_structures.png`). So ours should not be more ruins. Ours are **made by
+creatures or by nature, or are hunters' leftovers**, and each gives a reason to go further.
+
+1. **Hunters' Outposts** (the hub of the idea). An abandoned watch camp on a ridge overlooking a beast's habitat: a lookout, a broken ballista, trophies
+   of the beast it watched, a camp. **Its reward is direction**: a map on the wall to the nearest den (an explorer map), so finding one outpost leads to
+   a den. Small, frequent (for the far lands), quick to explore. Traversal: the lookout's ladder and a rope down the cliff to a cache.
+2. **Fossil Ridge**. A giant skeleton half out of a badlands or desert cliff. Climb the ribs (traversal), brush suspicious gravel for fossils and rare
+   bone materials; the biggest is Caligan's (section 4).
+3. **Beast Graveyard**. A valley of enormous bones where old beasts went: scavengers (Great Jagras) feeding, rare bone and scale materials, one fresh
+   carcass. Evidence of beasts the player has not met yet.
+4. **The Sinkhole**. A giant round sinkhole with ledges, vines and waterfalls spiralling down to a lush cave ecosystem at the bottom (Springbugs on the
+   roof, Great Girros in the side burrows). The descent is the exploration; the bottom has the rare plants and a way back up that is not obvious.
+5. **Calving Grounds**. A sheltered snowy valley where a Popo herd gathers, with tracks of the predators that follow (Barioth, Zamtrios on the shore).
+   Watch from the ridge; a frozen hunter's camp holds cold-weather gear.
+6. **Calamity landmarks** (section 4): Starfall Crater, the Coil, Fossil Ridge, the Colossal Hive, Leaping Falls, the Mega Geode, the Overgrown Colossus,
+   the Throne, the Royal Court. Each is visible from far off: the thing you see on the horizon and have to walk to.
+
+On the server today (the main pack instance): Cataclysm, Philips' Ruins, Dungeon Now Loading, Stalwart Dungeons, Yazz's Dungeons. **Only in the test
+instance, to be added to the server later** (owner, 2026-11-14): When Dungeons Arise, Lost Architects, Trials, Wesley's Roguelike Dungeons, dungeons2,
+Golem Dungeons, Legend of the Dwerden, Legendary Bosses, LR Dynamic Dungeon. When they land, the far lands get more ruins from them, which is one more
+reason ours stay creature-made and natural.
+
+Rewards across them: beast materials (scales, horns, fossils), maps to dens, cosmetic trophies, rare blocks (glowing amethyst, fossil bone), the
+calamity's own encounter. No generic loot chest in a structure that has no reason for one.
+
+Before building any: render the references for the kind (natural features: Alex's Caves biomes, Cataclysm's nests; hunters' camps: pillager
+outposts and Philips' ruins for scale), then a massing study like the dens, owner's yes, then the build.
+
+## 7. Order
+
+1. Owner judges the three den studies (section 5) and the plan (sections 2-6).
+2. Dens into worldgen: the three studies as structures in the far lands with their residents; then the den concepts of section 3 in groups by dimension.
+3. Hunters' Outposts with den maps.
+4. Calamity landmarks one at a time, each with its encounter.
+5. Beast behaviour (section 3, last paragraph) with the gem-fed overhaul.
+
+## Built (0.231.0)
+
+- **Null cracks**: `added/saintsdragons/NullCracks.java`; config `wilds.nullCracks`, `nullCrackChance` (0.02), `nullCrackCooldownMinutes` (20);
+  `/groid null crack` opens one near you.
+- **Roaming**: `ecology/Roaming.java` (spawner, sweep), `ecology/Habitats.java` (the table above); config `wilds.beastRoaming`, `beastRoamChance` (0.2 every
+  45 s per player far out), `beastRoamNearby` (2). Arrivals 48-96 blocks away in a fitting biome, at the right hour, on ground, in water, in the air or in
+  a cave; a group or escort with its lead; roamers with no player within 160 blocks (and no target) are removed every 30 s. `/groid roam check` (every
+  roamer's entity resolves; are you far out), `/groid roam summon <beast>`.
+- **Den studies**: `tools/dens/dens.py`.
+- Test: `./gradlew runClient -Pautoshot=wilds` (`grep wildstest GroidWorld/run/logs/latest.log`, frames `wilds_*`).

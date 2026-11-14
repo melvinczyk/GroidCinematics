@@ -99,6 +99,7 @@ public final class AutoShot {
             flat = true;
         }
         if (MODE.equals("bossresetstruct")) world = "reset_real";   // the bosses that come in a structure: a normal world, the structures placed whole
+        if (MODE.equals("wilds")) world = "wilds_test";              // roaming beasts and null cracks (WildsShots): a normal world, far out
         if (MODE.equals("helvardmg")) world = "helvar_dmg";   // Helvar's damage: a normal world, his Underworld Arena placed whole
         if (MODE.equals("armorpowers") || MODE.equals("weapons") || MODE.equals("solo") || MODE.equals("trophies")
                 || MODE.equals("trophystats") || MODE.equals("projector")) {     // the armor powers and boss weapons: a flat world of their own
@@ -363,6 +364,10 @@ public final class AutoShot {
         }
         if (MODE.startsWith("bossfix")) {
             FixShots.plan(MODE.equals("bossfixhunt"));
+            return;
+        }
+        if (MODE.equals("wilds")) {
+            WildsShots.plan();
             return;
         }
         if (MODE.equals("refrooms")) {

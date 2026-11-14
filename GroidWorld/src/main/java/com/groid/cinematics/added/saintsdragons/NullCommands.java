@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
-/** GROID: {@code /groid null summon latcher|winged|whettled [count]|cleanup} (operators). The only way the null mobs appear until the cracks exist ({@link SaintsDragonsBoot}). */
+/** GROID: {@code /groid null summon latcher|winged|whettled [count]|crack|cleanup} (operators): summon null mobs, open a null crack near you ({@link NullCracks}), clear them. */
 final class NullCommands {
     private NullCommands() {}
 
@@ -26,7 +26,13 @@ final class NullCommands {
         kind(summon, "latcher", SaintsDragonsBoot.LATCHER::get);
         kind(summon, "winged", SaintsDragonsBoot.WINGED::get);
         kind(summon, "whettled", SaintsDragonsBoot.WHETTLED::get);
-        root.then(Commands.literal("null").then(summon).then(Commands.literal("cleanup").executes(ctx -> {
+        var crack = Commands.literal("crack").executes(ctx -> {
+            var p = ctx.getSource().getPlayerOrException();
+            boolean ok = NullCracks.open(p, ctx.getSource().getServer().getTickCount());
+            ctx.getSource().sendSuccess(() -> Component.literal(ok ? "A crack opens in the sky." : "No open sky near you for a crack."), true);
+            return ok ? 1 : 0;
+        });
+        root.then(Commands.literal("null").then(summon).then(crack).then(Commands.literal("cleanup").executes(ctx -> {
             ServerLevel level = ctx.getSource().getLevel();
             List<Entity> found = new ArrayList<>();
             for (Entity e : level.getAllEntities()) if (e instanceof AbstractDraconianSwarmEntity) found.add(e);
