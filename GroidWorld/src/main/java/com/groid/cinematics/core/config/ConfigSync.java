@@ -31,11 +31,11 @@ public final class ConfigSync {
     public static final String[][] TABS = {
             {"Cinematics", "Boss cutscenes and the voices in the fights."},
             {"Helvar's world", "His nights, host, riders, envoys, camps and clones."},
-            {"World events", "The Open Hand (the Calling, caravans, Paimon), the Hunt, the titans, the wilds."},
+            {"World events", "The Open Hand, the Hunt, the titans, the wilds."},
             {"Wisp", "The Wisp companion: visits, voice and brain."},
             {"Memory", "Memory orbs, the Hall and the Delve."},
             {"Armor & weapons", "How hard each armor and weapon move hits."},
-            {"Boss fights", "Damage caps, fight reworks, move strength, fight tracking."},
+            {"Boss fights", "Damage caps, fight reworks, fight tracking."},
             {"Server", "What its creatures may break, and the log."},
             {"Other", "Anything not placed above."}};
 
