@@ -46,7 +46,7 @@ public final class MemoryOrb extends Item {
             return InteractionResultHolder.success(stack);
         }
         if (!MemoryRealm.enter(sp, tier, unquiet, false, null, Pact.of(stack), stack)) return InteractionResultHolder.fail(stack);
-        if (!sp.getAbilities().instabuild) stack.shrink(1);
+        if (!sp.getAbilities().instabuild && !Hall.in(sp)) stack.shrink(1);     // the Memory Hall keeps the orb: it is laid on a shrine and spent only by a paying win
         return InteractionResultHolder.consume(stack);
     }
 

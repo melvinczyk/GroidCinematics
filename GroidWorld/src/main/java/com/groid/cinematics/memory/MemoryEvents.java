@@ -50,7 +50,9 @@ public final class MemoryEvents {
     /** A memory's boss drops nothing: the reward is the memory's. */
     @SubscribeEvent
     public static void drops(LivingDropsEvent e) {
-        if (e.getEntity().getTags().contains(MemoryRealm.TAG)) e.setCanceled(true);
+        if (!e.getEntity().getTags().contains(MemoryRealm.TAG)) return;
+        Hall.loot(e.getEntity(), e.getDrops());                             // a memory boss's first win: its own loot goes to the player
+        e.setCanceled(true);
     }
 
     @SubscribeEvent

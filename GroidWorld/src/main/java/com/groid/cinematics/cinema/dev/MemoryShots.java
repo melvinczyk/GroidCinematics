@@ -797,6 +797,12 @@ final class MemoryShots {
         throw new IllegalStateException(name);
     }
 
+    private static boolean hasTrophy(ServerPlayer p) {
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++)
+            if (!p.getInventory().getItem(i).isEmpty() && com.groid.cinematics.trophy.Trophies.ofItem(p.getInventory().getItem(i).getItem()) != null) return true;
+        return false;
+    }
+
     private static int orbs(ServerPlayer p) {
         int n = 0;
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (p.getInventory().getItem(i).getItem() instanceof com.groid.cinematics.memory.MemoryOrb) n += p.getInventory().getItem(i).getCount();
@@ -830,12 +836,13 @@ final class MemoryShots {
         AutoShot.step((mc, p) -> {
             server(p, () -> {
                 check("hall: in the hall", flag && com.groid.cinematics.memory.Hall.in(p) && p.level().dimension().equals(MemoryRealm.DIM));
-                check("hall: at the Flame", p.blockPosition().distSqr(com.groid.cinematics.memory.Hall.flame()) < 36);
+                check("hall: at the Flame (" + p.blockPosition().toShortString() + " vs " + com.groid.cinematics.memory.Hall.flame().toShortString() + ")", p.blockPosition().distSqr(com.groid.cinematics.memory.Hall.flame()) < 36);
                 check("hall: own sword kept", p.getInventory().getItem(0).is(Items.NETHERITE_SWORD));
-                var s = shrine("Deepest Spawn");
-                com.groid.cinematics.memory.Hall.use(p, s.at());
-                com.groid.cinematics.memory.Hall.use(p, s.at());
-                check("hall: Tier II is sealed until Tier I is beaten", !com.groid.cinematics.memory.Hall.fighting(p));
+                check("hall: the orb is kept on the way in", orbs(p) == 1);
+                p.getInventory().selected = 1;                                      // the orb in hand
+                var hard = com.groid.cinematics.memory.Hall.shrines().stream().filter(x -> !x.sealed() && com.groid.cinematics.memory.Hall.need(x) == OrbTier.ESOTERIC).findFirst().orElseThrow();
+                com.groid.cinematics.memory.Hall.use(p, hard.at());
+                check("hall: an Esoteric altar will not take an Artifact orb", com.groid.cinematics.memory.Hall.devStake(p).isEmpty() && orbs(p) == 1);
             });
             AutoShot.grab(mc, "hall_flame.png");
             return true;
@@ -845,19 +852,25 @@ final class MemoryShots {
                 var s = shrine("Copper Monstrosity");
                 p.teleportTo(s.at().getX() + 0.5, s.at().getY(), s.at().getZ() + 2.5);
                 com.groid.cinematics.memory.Hall.use(p, s.at());
-                check("hall: the first use only shows the card", !com.groid.cinematics.memory.Hall.fighting(p));
+                check("hall: the orb lies on the altar; no fight yet", !com.groid.cinematics.memory.Hall.devStake(p).isEmpty() && orbs(p) == 0 && !com.groid.cinematics.memory.Hall.fighting(p));
             });
             AutoShot.grab(mc, "hall_shrine.png");
             return true;
         });
         AutoShot.step((mc, p) -> {
             server(p, () -> {
-                com.groid.cinematics.memory.Hall.use(p, shrine("Copper Monstrosity").at());
-                check("hall: the second use enters the fight", com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Duel.in(p));
+                var at = shrine("Copper Monstrosity").at();
+                p.connection.teleport(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 0f, 0f);     // onto the altar
+            });
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                check("hall: stepping onto the altar enters the fight", com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Duel.in(p));
                 check("hall: capped (" + p.getMaxHealth() + ")", Math.abs(p.getMaxHealth() - 60) < 0.01);
                 var b = hallBoss(p);
                 check("hall: the boss is there and fixed", b != null && com.groid.cinematics.memory.Duel.isBoss(b));
-                check("hall: the bag's orb is untouched (the hall's own paid)", orbs(p) == 1);
             });
             return true;
         });
@@ -879,20 +892,26 @@ final class MemoryShots {
                 check("hall: the win brings you back to the Flame", !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.in(p)
                         && p.blockPosition().distSqr(com.groid.cinematics.memory.Hall.flame()) < 36);
                 check("hall: the win is recorded", com.groid.cinematics.memory.Hall.wins(p, shrine("Copper Monstrosity").boss()) == 1);
+                check("hall: the first win spent the orb", orbs(p) == 0 && com.groid.cinematics.memory.Hall.devStake(p).isEmpty());
+                check("hall: the first win paid the trophy", hasTrophy(p));
                 check("hall: the clamp is off (" + p.getMaxHealth() + ")", Math.abs(p.getMaxHealth() - 100) < 0.01);
-                var s = shrine("Marble Guardian");
-                com.groid.cinematics.memory.Hall.use(p, s.at());
-                com.groid.cinematics.memory.Hall.use(p, s.at());
-                check("hall: a second fight takes the bag's orb", com.groid.cinematics.memory.Hall.fighting(p) && orbs(p) == 0);
+                com.groid.cinematics.memory.Hall.devStart(p, shrine("Copper Monstrosity"), OrbTier.ARTIFACT);
+                var b = hallBoss(p);
+                check("hall: beaten once, it comes back Ascended", com.groid.cinematics.memory.Hall.fighting(p) && b != null && com.groid.cinematics.memory.Ascend.is(b));
             });
             return true;
         });
         AutoShot.wait(40);
         AutoShot.step((mc, p) -> {
+            AutoShot.grab(mc, "hall_ascended.png");
             server(p, () -> p.hurt(p.damageSources().genericKill(), 10000));
             return true;
         });
         AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> check("hall: a loss gives the orb back", orbs(p) == 1 && com.groid.cinematics.memory.Hall.wins(p, com.groid.cinematics.memory.Hall.ascended(shrine("Copper Monstrosity").boss())) == 0));
+            return true;
+        });
         for (String who : new String[]{"Copper Monstrosity", "Soul of Cinder", "Tide Sourcer", "Slopstrocity", "Lothric"}) {   // the floating heads, close
             AutoShot.step((mc, p) -> {
                 server(p, () -> {                                                   // an open side of the shrine, looking up at its head
@@ -922,9 +941,7 @@ final class MemoryShots {
                 for (String w : new String[]{"Marble Guardian", "Agony Soul"}) com.groid.cinematics.memory.Hall.devWin(p, shrine(w).boss());
                 p.getInventory().add(com.groid.cinematics.memory.Orbs.stack(OrbTier.ARTIFACT, false));
                 p.connection.teleport(com.groid.cinematics.memory.Hall.flame().getX() + 0.5, com.groid.cinematics.memory.Hall.flame().getY(), com.groid.cinematics.memory.Hall.flame().getZ() + 3.5, 180f, 0f);
-                var s = shrine("Slopstrocity");
-                com.groid.cinematics.memory.Hall.use(p, s.at());
-                com.groid.cinematics.memory.Hall.use(p, s.at());
+                com.groid.cinematics.memory.Hall.devStart(p, shrine("Slopstrocity"), OrbTier.ARTIFACT);
                 check("slop: the fight began", com.groid.cinematics.memory.Hall.fighting(p));
                 var a = com.groid.cinematics.memory.Hall.devArena(p);
                 var b = hallBoss(p);
@@ -968,12 +985,12 @@ final class MemoryShots {
         AutoShot.wait(20);
         AutoShot.step((mc, p) -> {
             server(p, () -> {
-                check("hall: dying in a memory is no death: back at the Flame", p.isAlive() && !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.in(p));
+                check("hall: dying in a memory is no death: back at the Flame (alive " + p.isAlive() + ", fighting " + com.groid.cinematics.memory.Hall.fighting(p) + ", in " + com.groid.cinematics.memory.Hall.in(p) + ", " + p.level().dimension().location() + " " + p.blockPosition().toShortString() + ")", p.isAlive() && !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.in(p));
                 check("hall: no boss left behind", hallBoss(p) == null);
                 var f = com.groid.cinematics.memory.Hall.flame();
                 com.groid.cinematics.memory.Hall.use(p, f);
                 com.groid.cinematics.memory.Hall.use(p, f);
-                check("hall: the Flame lets you out", !com.groid.cinematics.memory.Hall.in(p) && !p.level().dimension().equals(MemoryRealm.DIM));
+                check("hall: the Flame lets you out (in " + com.groid.cinematics.memory.Hall.in(p) + ", " + p.level().dimension().location() + ")", !com.groid.cinematics.memory.Hall.in(p) && !p.level().dimension().equals(MemoryRealm.DIM));
                 int swords = 0;
                 for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (p.getInventory().getItem(i).is(Items.NETHERITE_SWORD)) swords++;
                 check("hall: the sword is there once (" + swords + ")", swords == 1);
@@ -1013,8 +1030,8 @@ final class MemoryShots {
     }
 
     /**
-     * The Memory Hall itself (docs/delve/MEMORY_HALL.md): {@code -Pautoshot=hall}. In by an orb (banked as souls), then frames: the Flame, the bowl from its rim
-     * all round, the altars close, the sky; a fight bought with souls and won pays more back; an Ascended fight once it is beaten.
+     * The Memory Hall itself (docs/delve/MEMORY_HALL.md): {@code -Pautoshot=hall}. In by an orb (kept), then frames: the Flame, the bowl from its rim
+     * all round, the altars close, the sky; an orb laid on an altar and stepped onto, won (the orb spent); then the boss's Ascended form.
      */
     static void planHall() {
         AutoShot.step((mc, p) -> {
@@ -1031,7 +1048,7 @@ final class MemoryShots {
         AutoShot.step((mc, p) -> {
             server(p, () -> {
                 check("hall: in the hall", flag && com.groid.cinematics.memory.Hall.in(p));
-                check("hall: the orb is banked as souls", com.groid.cinematics.memory.Hall.souls(p) >= 400);
+                check("hall: the orb is kept", orbs(p) == 0);                            // entered by command: no orb was used
                 p.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
             });
             return true;
@@ -1059,14 +1076,18 @@ final class MemoryShots {
             server(p, () -> {
                 p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                 var s = shrine("Copper Monstrosity");
-                int before = com.groid.cinematics.memory.Hall.souls(p);
+                p.getInventory().setItem(1, com.groid.cinematics.memory.Orbs.stack(OrbTier.ARTIFACT, false));
+                p.getInventory().selected = 1;
                 p.teleportTo(s.at().getX() + 0.5, s.at().getY(), s.at().getZ() + 1.5);
                 com.groid.cinematics.memory.Hall.use(p, s.at());
-                com.groid.cinematics.memory.Hall.use(p, s.at());
-                check("hall: the fight began", com.groid.cinematics.memory.Hall.fighting(p));
-                check("hall: it cost its souls", com.groid.cinematics.memory.Hall.souls(p) == before - s.cost(false));
-                flagN = before - s.cost(false);
+                check("hall: the orb lies on the altar", !com.groid.cinematics.memory.Hall.devStake(p).isEmpty() && orbs(p) == 0);
+                p.connection.teleport(s.at().getX() + 0.5, s.at().getY() + 1, s.at().getZ() + 0.5, 0f, 0f);
             });
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> check("hall: stepping onto it began the fight", com.groid.cinematics.memory.Hall.fighting(p)));
             return true;
         });
         AutoShot.wait(80);
@@ -1084,12 +1105,8 @@ final class MemoryShots {
         AutoShot.step((mc, p) -> {
             server(p, () -> {
                 var s = shrine("Copper Monstrosity");
-                check("hall: won, paid back more", !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.souls(p) > flagN + s.cost(false));
-                p.setShiftKeyDown(true);                                                       // its Ascended form, now awake
-                p.teleportTo(s.at().getX() + 0.5, s.at().getY(), s.at().getZ() + 1.5);
-                com.groid.cinematics.memory.Hall.use(p, s.at());
-                com.groid.cinematics.memory.Hall.use(p, s.at());
-                p.setShiftKeyDown(false);
+                check("hall: won, the orb spent, the trophy paid", !com.groid.cinematics.memory.Hall.fighting(p) && orbs(p) == 0 && hasTrophy(p));
+                com.groid.cinematics.memory.Hall.devStart(p, s, OrbTier.ARTIFACT);                                          // beaten: its Ascended form now
                 check("hall: the Ascended fight began", com.groid.cinematics.memory.Hall.fighting(p));
             });
             return true;
@@ -1162,8 +1179,7 @@ final class MemoryShots {
                     p.removeAllEffects();
                     var s = shrine(who);
                     p.teleportTo(s.at().getX() + 0.5, s.at().getY(), s.at().getZ() + 2.5);
-                    com.groid.cinematics.memory.Hall.use(p, s.at());
-                    com.groid.cinematics.memory.Hall.use(p, s.at());
+                    com.groid.cinematics.memory.Hall.devStart(p, s, OrbTier.ESOTERIC);
                     check("new: " + who + ": the fight began", com.groid.cinematics.memory.Hall.fighting(p));
                     p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 60, 4, false, false));
                 });

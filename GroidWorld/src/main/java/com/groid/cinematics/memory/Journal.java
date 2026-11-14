@@ -221,6 +221,22 @@ final class Journal {
         }
     }
 
+    /** An orb laid on a Memory Hall shrine: owed back (as it was) until a paying win spends it. */
+    static void stake(ServerPlayer p, OrbTier tier, boolean unquiet, @javax.annotation.Nullable CompoundTag orb) {
+        File f = file(p.server, p.getUUID());
+        try {
+            CompoundTag t = NbtIo.readCompressed(f);
+            t.putString("tier", tier.id);
+            t.putBoolean("unquiet", unquiet);
+            t.remove("orb");
+            if (orb != null) t.put("orb", orb.copy());
+            t.putBoolean("refund", true);
+            NbtIo.writeCompressed(t, f);
+        } catch (IOException e) {
+            GroidCinematics.LOG.warn("[memory] cannot stake {}'s orb", p.getGameProfile().getName(), e);
+        }
+    }
+
     /** The orb is owed again (a memory boss that would not come): rewrites the journal's flag. */
     static void unsettle(ServerPlayer p) {
         File f = file(p.server, p.getUUID());

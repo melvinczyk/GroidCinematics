@@ -16,24 +16,31 @@ placed once per world at (-58, 40, 4600) in the memory dimension (clear of the r
 
 The schematic is a fan copy of a FromSoftware level: fine in the pack, but it is not ours to publish on its own.
 
-## Souls, not tiers (v2)
+## Progression: an orb on an altar, two payouts (2026-11-14)
 
-No ladder: every boss is open. The orb that opens the hall is **banked as souls** (Artifact 400, Heirloom 900, Esoteric 2000; an unquiet orb half again); a
-fight costs its boss's souls (`souls` in `hall.json`: 100 for the Copper Monstrosity up to 1200 for the Devourer) and a win pays back 1.4 times what was paid
-(2 times the first time), so the strong bosses are saved up for. Short of souls at an altar, an orb from the bag is banked by itself. Balance and records in
-`Hall.Records` (per player). The cheapest altars stand nearest the Flame. New bosses (the revamped vanilla ones to come) join with one line in `ROSTER`.
+The soul currency (v2) is gone, like the tier ladder before it: a currency earned by fighting gets farmed, and its cards were text. Now a boss pays out
+twice at most and nothing can be ground. No text ever tells the player what to do.
 
-**Ascended**: once a boss is beaten, sneak and use its altar for its Ascended form: 2.5 times the souls, harder (health x1.75, damage x1.4, +6 armour, 20 %
-faster, knockback-resistant), its own moves sharpened (no new attacks): gaps between moves cut to 60 % (the Legendary Bosses through their move cooldowns,
-the rest through their cooldown countdowns, `memory/Ascend`), and it glows violet. Its record is its own; an altar whose Ascended form you have beaten burns violet.
+- **Open from the start:** every ported boss. What gates an altar is the orb it takes, from how hard the boss is (`souls` in `hall.json`, now only a
+  difficulty: under 300 an Artifact orb, under 700 a Heirloom, else an Esoteric; a world memory Esoteric; a higher orb fits too, `Hall.need`). The
+  easiest stand nearest the Flame.
+- **The orb is kept** on the way in (`MemoryOrb` does not spend it in the hall).
+- **Starting a fight:** right-click the altar with a fitting orb: the orb lies on it and the boss's head turns to you. Step onto the altar and you are in.
+  Walk away (10 blocks) and the orb comes back. One orb on one altar at a time. An altar that will not take what you hold puffs smoke with a dull click.
+- **Ascended, by itself:** once a boss is beaten, every fight at its altar is its **Ascended** form (no sneaking): health x1.75, damage x1.4, +6 armour,
+  20 % faster, knockback-resistant, its own moves sharpened (gaps cut to 60 %, `memory/Ascend`), glowing violet. Its record is its own.
+- **Payouts:** the first win spends the orb for the orb's table, the boss's trophy head and the boss's own loot (its drops, given to you). The first
+  Ascended win spends it for the table twice and a gilded head. Every other win only moves your record, and the orb comes back.
+- **Losing costs time only:** death, time out (15 min), a fight that cannot start, or leaving: back at the Flame, rested, the orb back. A crash or
+  logout: the journal owes it back.
 
 Every ported boss with a boss bar is here except the KOTM kaiju and the Antarchy royals (the owner's call, 2026-11-13: they stay world beasts).
 
 ## An altar
 
 One block (v2: the 3x3 stepped plinths are gone): a lodestone, used to choose the boss. Above it floats **the boss's head**, turning and bobbing, lit as by day,
-a shimmer under it whose colour says how dear the fight is (end rod, soul fire, flame, gold wax; portal for the Devourer). A sealed altar holds a chain. No text
-hangs in the hall: walk up to an altar and its name, souls, Ascended cost and your balance show in the action bar.
+and what the altar shows you in fire, never words: not yet beaten, a faint shimmer in the colour of the orb it takes (brighter while you hold one that
+fits); beaten, soul fire; beaten Ascended, violet. A sealed altar holds a chain and shows nothing.
 
 ## Light, sky and music (v2)
 
@@ -53,15 +60,12 @@ because the Cinder mod's Time Eraser is its Melkor; Lothric's helmet is flat whi
 
 ## How it plays
 
-- **In:** use an orb; you arrive at the Flame in your own gear. Nothing is taken off you.
-- **An altar:** right-click its stone: a card (name, your record, the cost, your souls). Right-click again within five seconds to step in. Sneak for the
-  Ascended form (once the boss is beaten).
-- **Cost:** souls (above). A fight that cannot be started (no free plot, the boss would not come) gives its souls back.
-- **The fight:** a Memory Duel on a run plot. Win: the reward (the orb's table), your time recorded, back at the Flame. Lose, die or run out of time (15 min):
-  no death, back at the Flame, rested.
-- **The Flame:** right-click to rest (full health); again within five seconds to leave, back where you stood.
-- **Progress shows:** a beaten boss's shrine burns with soul fire for you. Records: wins, tries, best time per boss (`groidcinematics_memory_records`); memory
-  kills stay out of the boss ledger.
+- **In:** use an orb; you arrive at the Flame in your own gear. Nothing is taken off you, the orb included.
+- **An altar:** lay a fitting orb on it, step onto it (above).
+- **The fight:** a Memory Duel on a run plot, in the boss's own arena where it has one. Win: the payout if one is due, your time recorded, back at the Flame.
+  Lose, die or run out of time (15 min): no death, back at the Flame, rested, the orb back.
+- **The Flame:** right-click to rest (it flares); again while it burns high (5 s) to leave, back where you stood.
+- Records: wins, tries, best time per boss and per Ascended form (`groidcinematics_memory_records`); memory kills stay out of the boss ledger.
 
 ## Not done yet
 
@@ -76,9 +80,16 @@ because the Cinder mod's Time Eraser is its Melkor; Lothric's helmet is flat whi
   seconds in, then the trial's leash, seal and Domain run as the mod ran them; its blocks are put back and the Monument cleared when the fight ends). Next with the same mechanism, each its own mod's arena: Melkor's Keep, the Tree of Light
   (Nightlord), the Cinder arenas (Kiln: Soul of Cinder; Carthus: Abyss Watcher; Lothric Castle: Lothric), the Minotaur's catacombs. Until then those six use the
   plain trial disc.
-- A boss whose summon takes its time (the Devourer's ritual) is awaited for up to 20 s after the fight begins; if it never comes the souls are given back.
+- A boss whose summon takes its time (the Devourer's ritual) is awaited for up to 20 s after the fight begins; if it never comes the orb is given back.
 - The Minotaur is created bare (its AI wants its catacomb arena).
 - A boss summoned on a freshly placed plot can be unseen for a moment (its chunk still loading): the duel waits up to 10 s for it before ending
   (`Duel.UNSEEN`), so the clamp never drops mid-fight. Test the second batch with `-Pautoshot=duelnew` (each new boss: shrine, arena, 20 s of its moves, win, cleanup).
 
 Code: `memory/Hall.java` (hall, shrines, fights, records), `memory/Duel.java`. In game: `./gradlew runClient -Pautoshot=duel` (the whole loop, checked).
+
+## Bosses to add (owner, 2026-11-14)
+
+Approved: Vaskar's Bestiary's six lair beasts (Skarrn, Sand Maw, Ice Colossus, Ember Heart, Deep Mother, Trap Crown; the Sand Maw and Deep Mother only in
+their own lairs), Warden Reborn's Abyssal Warden, Exo Mech's Exo Mechs with Draedon (endgame, open sky, beside the Devourer; check a capped melee player
+can reach them). Maybe: Creaking Forest's Cruncher (see it first). Skip: Salmon's Genesis (maybe its Nether Warlord). The Glacier Warden is an elite: Delve.
+Each new boss's model sheet is shown and approved before it is ported.
