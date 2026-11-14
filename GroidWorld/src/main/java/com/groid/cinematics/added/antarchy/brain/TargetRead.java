@@ -62,7 +62,7 @@ public final class TargetRead {
 
     /** Called from the boss's hurt: what has been hurting it, decaying over about ten seconds. */
     public void hurtBy(DamageSource source, float amount) {
-        if (source.getEntity() != target) return;
+        if (target == null || source.getEntity() != target) return;
         if (source.getDirectEntity() instanceof Projectile || boss.distanceTo(target) > 12) rangedHurt += amount;
         else meleeHurt += amount;
     }
