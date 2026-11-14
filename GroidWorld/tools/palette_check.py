@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Colour and value check for a mob of ours (docs/MOB_ART.md, rules 6, 7 and 19-23).
 
-    python tools/palette_check.py <id> [<id> ...] [--sheet <turnaround.png>] [--dir delve]
+    python tools/palette_check.py <id> [<id> ...] [--sheet <turnaround.png>] [--dir delve] [--files <folder>]
 
 Reads the exported geo and texture (`assets/groidcinematics/{geo,textures/entity}/<dir>/<id>`) and weighs every texture pixel by the faces
 that show it (box or per-face UVs), so a pixel counts as often as it is seen. Colour is measured as chroma (max - min of r, g, b), not HSV
@@ -46,11 +46,17 @@ def faces(cube, tw, th):
             (u + d + w, v + d, u + 2 * d + w, v + d + h), (u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h)]   # west, south
 
 
-def check(mid, sub='delve'):
-    geo = json.load(open(os.path.join(ROOT, 'geo', sub, mid + '.geo.json')))
+def check(mid, sub='delve', files=None):
+    """files: a folder holding <id>.geo.json, <id>.png and <id>_glowmask.png (a model before export: bb_variants' VARIANT_TMP)."""
+    if files:
+        gpath, tpath, gp = (os.path.join(files, mid + e) for e in ('.geo.json', '.png', '_glowmask.png'))
+    else:
+        gpath = os.path.join(ROOT, 'geo', sub, mid + '.geo.json')
+        tpath = os.path.join(ROOT, 'textures', 'entity', sub, mid + '.png')
+        gp = os.path.join(ROOT, 'textures', 'entity', sub, mid + '_glowmask.png')
+    geo = json.load(open(gpath))
     g = geo['minecraft:geometry'][0]
-    tex = Image.open(os.path.join(ROOT, 'textures', 'entity', sub, mid + '.png')).convert('RGBA')
-    gp = os.path.join(ROOT, 'textures', 'entity', sub, mid + '_glowmask.png')
+    tex = Image.open(tpath).convert('RGBA')
     glow = Image.open(gp).convert('RGBA') if os.path.exists(gp) else None
     W, H = tex.size
     sx, sy = W / g['description']['texture_width'], H / g['description']['texture_height']
@@ -128,7 +134,9 @@ def grey(sheet):
 
 
 if __name__ == '__main__':
-    args, sheet, sub = sys.argv[1:], None, 'delve'
+    args, sheet, sub, files = sys.argv[1:], None, 'delve', None
+    if '--files' in args:
+        i = args.index('--files'); files = args[i + 1]; del args[i:i + 2]
     if '--sheet' in args:
         i = args.index('--sheet'); sheet = args[i + 1]; del args[i:i + 2]
     if '--dir' in args:
@@ -137,7 +145,7 @@ if __name__ == '__main__':
         sys.exit(__doc__)
     bad = 0
     for a in args:
-        f = check(a, sub)
+        f = check(a, sub, files)
         bad += bool(f)
     if sheet:
         grey(sheet)

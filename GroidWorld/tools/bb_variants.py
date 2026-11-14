@@ -62,12 +62,41 @@ def four(name, gp, tp, out, face=-1):
     D.close()
 
 
-ANIM_MODULES = ('draugr_anims',)
+ANIM_MODULES = ('draugr_anims', 'frozen_anims')
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src', 'main', 'resources', 'assets', 'groidcinematics')
+
+
+def models():
+    """Every variant: the handoff and Draugr waves (variant_models), the second miniboss wave (wave2_models), the Frozen Prison's (frozen_models)."""
+    import variant_models as V
+    import wave2_models as W
+    import frozen_models as F
+    import kin_models as K
+    return {**V.MODELS, **W.MODELS, **F.MODELS, **K.MODELS}
+
+
+def host_anims(vid):
+    """A second-wave variant keeps its host's own animations (its bones keep their names): the host's file, or None."""
+    import wave2_models as W
+    import kin_models as K
+    import jar_hosts
+    if vid in K.MODELS:
+        K.hosts()
+        return jar_hosts.files(K.HOST[vid])[2]
+    if vid not in W.MODELS:
+        return None
+    jar_hosts.load_candidates()
+    return jar_hosts.files(W.HOST[vid])[2]
 
 
 def clips(vid):
     import importlib
+    import kin_models as K
+    if vid in K.MODELS:                                                          # our clips only (the host's ride along at export)
+        import kin_anims as KA
+        return KA, KA.ANIMS[vid]() if vid in KA.ANIMS else []
+    if host_anims(vid) is not None:
+        return None, []
     for m in ANIM_MODULES:
         mod = importlib.import_module(m)
         if vid in mod.ANIMS:
@@ -76,8 +105,7 @@ def clips(vid):
 
 
 def build(vid):
-    import variant_models as V
-    b = V.MODELS[vid]()
+    b = models()[vid]()
     gp, tp = b.finish(vid, TMP)
     load_files(vid, gp, tp)
     mod, cs = clips(vid)
@@ -116,8 +144,20 @@ def export(vid):
         os.makedirs(p, exist_ok=True)
     print(vid, bb_mcp.tool('geckolib_export_model', {'mode': 'compile', 'path': os.path.join(paths['geo'], vid + '.geo.json'), 'overwrite': True,
                                                       'max_content_length': 0})[:100])
-    print(vid, bb_mcp.tool('geckolib_export_animations', {'mode': 'compile', 'path': os.path.join(paths['animations'], vid + '.animation.json'),
-                                                           'overwrite': True, 'max_content_length': 0})[:100])
+    ha = host_anims(vid)
+    if ha:                                                                       # the host's own clips, with any of ours added (wave2_anims, kin_anims)
+        import wave2_models as W
+        import kin_models as K
+        a = json.load(open(ha))
+        if vid in K.MODELS:
+            import kin_anims as KA
+            a['animations'].update(KA.file_clips(vid))
+        else:
+            a['animations'].update(W.extra_anims(vid))
+        json.dump(a, open(os.path.join(paths['animations'], vid + '.animation.json'), 'w'), indent=1)
+    else:
+        print(vid, bb_mcp.tool('geckolib_export_animations', {'mode': 'compile', 'path': os.path.join(paths['animations'], vid + '.animation.json'),
+                                                               'overwrite': True, 'max_content_length': 0})[:100])
     Image.open(tp).save(os.path.join(paths['textures'], vid + '.png'))
     g = Image.open(os.path.join(TMP, vid + '_glowmask.png'))
     if g.getbbox():
@@ -132,23 +172,25 @@ def main():
         four(os.path.basename(gp).split('.')[0], gp, tp, out)
     elif cmd in ('sheet', 'sheets'):
         import variant_models as V
+        M = models()
         if cmd == 'sheet':
             ids, outs = [sys.argv[2]], [sys.argv[3]]
         else:
-            ids = sys.argv[3:] or list(V.MODELS)
+            ids = sys.argv[3:] or list(M)
             outs = [os.path.join(sys.argv[2], i + '.png') for i in ids]
         for vid, out in zip(ids, outs):
-            b = V.MODELS[vid]()
+            b = M[vid]()
             gp, tp = b.finish(vid, TMP)
-            bad = V.asymmetric(b)
+            import wave2_models as W
+            import kin_models as K
+            bad = W.asymmetric_world(b) if vid in W.MODELS or vid in K.MODELS else V.asymmetric(b)
             print(vid, 'symmetric' if not bad else 'ASYMMETRIC %s' % bad[:4])
             four(vid, gp, tp, out, b.face)
             time.sleep(1.0)
     elif cmd == 'anims':
         anims(sys.argv[2], sys.argv[3], sys.argv[4:])
     elif cmd == 'export':
-        import variant_models as V
-        for vid in (list(V.MODELS) if sys.argv[2] == 'all' else sys.argv[2:]):
+        for vid in (list(models()) if sys.argv[2] == 'all' else sys.argv[2:]):
             export(vid)
             time.sleep(1.0)
 

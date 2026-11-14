@@ -27,6 +27,7 @@ public final class DelveHud {
 
     /** From the server: the numbers, or (inactive) take it down. */
     public static void set(CineNetwork.DelveHud m) {
+        com.groid.cinematics.memory.client.DelveAmbience.update(m.active(), m.setId(), m.fighting());
         if (!m.active()) {
             s = null;
             clock = null;

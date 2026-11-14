@@ -1286,6 +1286,29 @@
       ]
     },
     {
+      "id": "keep_hollowmaw",
+      "name": "The Hollowmaw",
+      "title": "Glutton of the Keep",
+      "entity": "groidcinematics:hollowmaw",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It hungers.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "keep_warden_old",
       "name": "The Keep's Warden",
       "title": "Blind, and Listening",
@@ -3550,6 +3573,124 @@
             }
           ],
           "elite": true
+        },
+        {
+          "name": "Rime Brutes",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Hoarfrost Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Gaolers' Call",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Frostbite Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Cellblock Riot",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Breakout",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
         }
       ]
     },
@@ -3741,6 +3882,124 @@
             }
           ],
           "elite": true
+        },
+        {
+          "name": "Tomb Breakers",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Carrion Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Embalmers",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Scarab Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Necropolis Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Jackal Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
         }
       ]
     },
@@ -3926,6 +4185,124 @@
             }
           ],
           "elite": true
+        },
+        {
+          "name": "Hammer Crew",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Gyre Flight",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Foremen",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Sparkline Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Shift Change",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Rivet Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
         }
       ]
     },
@@ -4116,6 +4493,124 @@
             }
           ],
           "elite": true
+        },
+        {
+          "name": "Wall Breakers",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Vault Bats",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Shamans",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Moss Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Labyrinth Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Goblin Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
         }
       ]
     },
@@ -4305,6 +4800,124 @@
             }
           ],
           "elite": true
+        },
+        {
+          "name": "Ironclads",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Drone Swarm",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Coils",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Lodestone Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Ferrous Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Shard Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
         }
       ]
     },
@@ -4493,18 +5106,138 @@
             }
           ],
           "elite": true
+        },
+        {
+          "name": "Mutant Brutes",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Spore Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Breeders",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Gas Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Outbreak",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Roach Flood",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
         }
       ]
     },
     "archaion": {
       "element": "sculk",
       "minibosses": [
+        "keep_hollowmaw",
         "sculkbound_gladiator",
         "keep_sentinel",
         "keep_forsaken",
         "keep_wretch"
       ],
       "guardians": [
+        "keep_hollowmaw",
         "sculkbound_gladiator",
         "keep_sentinel"
       ],
@@ -4679,6 +5412,124 @@
             }
           ],
           "elite": true
+        },
+        {
+          "name": "Deepslate Brutes",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Shrieker Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Zealots",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Echo Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Keep Garrison",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Wight Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
         }
       ]
     },
@@ -4865,6 +5716,124 @@
             }
           ],
           "elite": true
+        },
+        {
+          "name": "Bull Breakers",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Harpy Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Acolytes",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Labyrinth Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Hoplite Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Satyr Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
         }
       ]
     },
@@ -5052,6 +6021,124 @@
             }
           ],
           "elite": true
+        },
+        {
+          "name": "Barrow Brutes",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Raven Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Seers",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Wolf Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Cairn Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Ghoul Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
         }
       ]
     },
@@ -5238,6 +6325,124 @@
             }
           ],
           "elite": true
+        },
+        {
+          "name": "Piston Crew",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Gyro Flight",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Forges",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Spider Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Hall Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Spider Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
         }
       ]
     },
@@ -5261,7 +6466,292 @@
       "nemeses": [
         "sanctum_spiritcaller"
       ],
-      "squads": []
+      "squads": [
+        {
+          "name": "Bone Wall",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Spiritcaller's Rite",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Wraith Raid",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Candle-Mended",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Soul Snare",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Ember Pack",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Reliquary Lofts",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Vigil Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Bone Brutes",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Wisp Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Candles",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Soul Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Vigil Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Ember Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
     }
   }
 }

@@ -43,13 +43,17 @@ final class DelveData {
             for (JsonElement f : o.getAsJsonArray("families")) {
                 JsonObject x = f.getAsJsonObject();
                 ResourceLocation id = new ResourceLocation(x.get("entity").getAsString());
-                if (!ForgeRegistries.ENTITY_TYPES.containsKey(id)) continue;
+                if (!ForgeRegistries.ENTITY_TYPES.containsKey(id)) {
+                    com.groid.cinematics.GroidCinematics.LOG.warn("[delve] set {}: mob {} is not registered, left out", o.get("id").getAsString(), id);
+                    continue;
+                }
                 fam.add(new Theme.Family(id, Theme.Role.valueOf(x.get("role").getAsString().toUpperCase(Locale.ROOT)), x.get("cost").getAsInt(), x.get("min").getAsInt(), x.get("weight").getAsInt()));
             }
             List<ResourceLocation> elites = new ArrayList<>();
             for (JsonElement f : o.getAsJsonArray("elites")) {
                 ResourceLocation id = new ResourceLocation(f.getAsString());
                 if (ForgeRegistries.ENTITY_TYPES.containsKey(id)) elites.add(id);
+                else com.groid.cinematics.GroidCinematics.LOG.warn("[delve] set {}: elite {} is not registered, left out", o.get("id").getAsString(), id);
             }
             List<Theme.Piece> pieces = new ArrayList<>();
             for (JsonElement f : o.getAsJsonArray("rooms")) {
@@ -63,7 +67,10 @@ final class DelveData {
                         x.has("max") ? x.get("max").getAsInt() : 1, kinds, variants, Arena.space(x.get("template").getAsString())));
             }
             ResourceLocation boss = o.has("boss") ? new ResourceLocation(o.get("boss").getAsString()) : null;
-            if (boss != null && !ForgeRegistries.ENTITY_TYPES.containsKey(boss)) boss = null;
+            if (boss != null && !ForgeRegistries.ENTITY_TYPES.containsKey(boss)) {
+                com.groid.cinematics.GroidCinematics.LOG.warn("[delve] set {}: boss {} is not registered, left out", o.get("id").getAsString(), boss);
+                boss = null;
+            }
             if (fam.isEmpty() || elites.isEmpty() || pieces.isEmpty()) continue;
             themes.add(new Theme(o.get("id").getAsString(), o.get("name").getAsString(), pieces, o.get("start").getAsString(), o.get("guardian").getAsString(),
                     o.get("size").getAsInt(), fam, elites, boss, new ResourceLocation(o.get("seal").getAsString()), new ResourceLocation(o.get("bars").getAsString()),

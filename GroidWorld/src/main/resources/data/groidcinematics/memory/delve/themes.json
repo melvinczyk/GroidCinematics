@@ -1152,13 +1152,42 @@
           "cost": 3,
           "min": 1,
           "weight": 4
+        },
+        {
+          "entity": "groidcinematics:shriekwing",
+          "role": "flyer",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "groidcinematics:resonant_custodian",
+          "role": "defender",
+          "cost": 5,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:gibbeted",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:echo_reliquary",
+          "role": "summoner",
+          "cost": 5,
+          "min": 1,
+          "weight": 3
         }
       ],
       "elites": [
         "groidcinematics:brave",
         "more_critters:custodian",
         "alexscaves:underzealot",
-        "alexscaves:watcher"
+        "alexscaves:watcher",
+        "groidcinematics:resonant_custodian"
       ],
       "boss_room": "arena",
       "flow": {

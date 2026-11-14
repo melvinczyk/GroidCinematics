@@ -59,6 +59,9 @@ final class FloorLife {
         @Nullable Mob spawn(BlockPos at, boolean elite, ServerPlayer p);
 
         int depth();
+
+        /** A fight or the boss is on: no wanderers come then. */
+        boolean fighting();
     }
 
     private final ServerLevel level;
@@ -139,8 +142,8 @@ final class FloorLife {
         List<Floor.Chamber> quiet = new ArrayList<>();
         for (Floor.Chamber c : floor.rooms) {
             if (c.idx < 2 || c.kind == RoomKind.BOSS || c.kind == RoomKind.GUARDIAN || c.kind == RoomKind.NEMESIS || c.kind == RoomKind.MINIBOSS) continue;
-            if (!c.kind.fights && c.kind != RoomKind.TREASURE && c.kind != RoomKind.SHOP && r.nextInt(5) == 0) {
-                c.calm = true;                                                                     // one in five: a breather
+            if (!c.kind.fights && c.kind != RoomKind.TREASURE && c.kind != RoomKind.SHOP && r.nextInt(8) == 0) {
+                c.calm = true;                                                                     // one in eight: a breather (was five; the floor felt empty, 2026-11-13)
                 continue;
             }
             breakables(c, c.kind == RoomKind.PASSAGE ? 1 + r.nextInt(2) : 2 + r.nextInt(4));
@@ -151,7 +154,10 @@ final class FloorLife {
         java.util.Collections.shuffle(quiet, new java.util.Random(r.nextLong()));
         for (int i = 0; i < Math.min(2, quiet.size()); i++) challenge(quiet.get(i), i == 0 ? r.nextBoolean() : !challenges.get(0).braziers.isEmpty());
         lock(floor);
-        patrols(floor, 1 + floorNo, p);
+        patrols(floor, 2 + 2 * floorNo, floorNo, p);
+        lurkers(floor, floorNo, p);
+        this.floor = floor;
+        this.floorNo = floorNo;
         total = walls.size() + challenges.size() + (locked != null ? 1 : 0);
         bonusAt = floor.rooms.get(1).center;
         int calm = 0;
@@ -281,16 +287,91 @@ final class FloorLife {
         }
     }
 
-    private void patrols(Floor floor, int n, ServerPlayer p) {
+    /** The halls, passages and quiet rooms were dead (2026-11-13): a few foes stand in each, idle until the player comes near. */
+    private final List<Mob> lurk = new ArrayList<>();
+
+    private void lurkers(Floor floor, int floorNo, ServerPlayer p) {
+        int made = 0;
+        for (Floor.Chamber c : floor.rooms) {
+            if (c.idx < 2 || c.calm || c == locked || c.low.size() < 10) continue;
+            int n = switch (c.kind) {
+                case HALL -> 2 + r.nextInt(3);
+                case EXPLORE -> 1 + r.nextInt(3);
+                case PASSAGE -> 1 + r.nextInt(2);
+                case EVENT, TREASURE -> 1 + r.nextInt(2);
+                default -> 0;
+            };
+            for (int i = 0; i < n; i++) {
+                BlockPos at = c.low.get(r.nextInt(c.low.size()));
+                if (at.distSqr(c.center) < 4 && c.low.size() > 8) continue;
+                Mob m = host.spawn(at, false, p);
+                if (m != null) {
+                    m.setTarget(null);
+                    lurk.add(m);
+                    made++;
+                }
+            }
+        }
+        com.groid.cinematics.GroidCinematics.LOG.info("[delve-life] floor {}: {} lurkers", floorNo + 1, made);
+    }
+
+    /**
+     * Wanderers (2026-11-13: "you can go through huge parts of the dungeon without seeing a mob"): every five seconds out of a fight, when fewer than two foes are
+     * alive within 28 blocks, a band of two to four comes out of a room 18-44 blocks off, out of the player's sight, and walks toward where the player was heard.
+     * Capped by the floor, never in a calm room, the entrance or a fight room.
+     */
+    private final List<Mob> roam = new ArrayList<>();
+    @Nullable private Floor floor;
+    private int floorNo, roamQuiet;
+
+    private void wanderers(ServerPlayer p) {
+        if (floor == null || host.fighting()) return;
+        roam.removeIf(m -> !m.isAlive());
+        for (Mob m : roam) if (m.getTarget() == null && m.getNavigation().isDone() && m.distanceToSqr(p) < 60 * 60)
+            m.getNavigation().moveTo(p.getX(), p.getY(), p.getZ(), 0.85);                                   // still drifting toward the noise
+        if (roam.size() >= 6 + 2 * floorNo) return;
+        java.util.function.Predicate<Mob> near = m -> m.isAlive() && m.distanceToSqr(p) < 28 * 28;
+        int close = (int) roam.stream().filter(near).count() + (int) lurk.stream().filter(near).count();
+        for (Patrol pt : patrols) close += (int) pt.mobs.stream().filter(near).count();
+        if (close >= 2) {
+            roamQuiet = 0;
+            return;
+        }
+        if (++roamQuiet < 2) return;                                                                    // ten quiet seconds first
+        List<Floor.Chamber> from = new ArrayList<>();
+        for (Floor.Chamber c : floor.rooms) {
+            if (c.idx < 2 || c.calm || c.kind.fights || c == locked || c.low.isEmpty()) continue;
+            double d = c.center.distSqr(p.blockPosition());
+            if (d < 18 * 18 || d > 44 * 44) continue;
+            from.add(c);
+        }
+        if (from.isEmpty()) return;
+        Floor.Chamber c = from.get(r.nextInt(from.size()));
+        List<BlockPos> cells = new ArrayList<>(c.low);
+        Vec3 eye = p.getEyePosition();
+        cells.removeIf(b -> level.clip(new net.minecraft.world.level.ClipContext(eye, Vec3.atCenterOf(b).add(0, 0.5, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS);   // only where the player cannot see them come
+        if (cells.isEmpty()) return;
+        roamQuiet = 0;
+        for (int i = 0, n = 2 + r.nextInt(2) + (floorNo >= 2 ? 1 : 0); i < n; i++) {
+            Mob m = host.spawn(cells.get(r.nextInt(cells.size())), false, p);
+            if (m == null) continue;
+            m.setTarget(null);
+            m.getNavigation().moveTo(p.getX(), p.getY(), p.getZ(), 0.85);
+            roam.add(m);
+        }
+    }
+
+    private void patrols(Floor floor, int n, int floorNo, ServerPlayer p) {
         List<BlockPos> halls = new ArrayList<>();
-        for (Floor.Chamber c : floor.rooms) if (c.idx >= 2 && !c.kind.fights && !c.calm && c != locked) halls.add(c.center);
+        for (Floor.Chamber c : floor.rooms) if (c.idx >= 2 && !c.kind.fights && !c.calm && c != locked && !c.low.isEmpty()) halls.add(c.center);
         if (halls.size() < 3) return;
         for (int i = 0; i < n; i++) {
             List<BlockPos> route = new ArrayList<>();
-            int start = r.nextInt(halls.size());
-            for (int k = 0; k < 3; k++) route.add(halls.get((start + k * Math.max(1, halls.size() / 3)) % halls.size()));
+            int start = r.nextInt(halls.size()), legs = Math.min(5, halls.size());
+            for (int k = 0; k < legs; k++) route.add(halls.get((start + k * Math.max(1, halls.size() / legs)) % halls.size()));
             Patrol pt = new Patrol(route);
-            for (int k = 0, m = 2 + r.nextInt(3); k < m; k++) {
+            for (int k = 0, m = 3 + r.nextInt(3) + Math.min(2, floorNo); k < m; k++) {
                 Mob mob = host.spawn(route.get(0), false, p);
                 if (mob != null) {
                     mob.setTarget(null);
@@ -421,6 +502,7 @@ final class FloorLife {
         if (age % 40 == 0) for (Wall w : walls) if (!w.open && w.face.distSqr(p.blockPosition()) < 400)          // the tell: dust falls from a crack
             level.sendParticles(new BlockParticleOption(ParticleTypes.FALLING_DUST, level.getBlockState(w.face)), w.face.getX() + 0.5, w.face.getY() + 1.9, w.face.getZ() + 0.5, 3, 0.3, 0.1, 0.3, 0);
         traps(p);
+        if (age % 100 == 0) wanderers(p);
         for (Challenge ch : challenges) {
             if (ch.done) continue;
             if (ch.deadline >= 0 && age > ch.deadline) {                                                // too slow: they go out
@@ -484,6 +566,10 @@ final class FloorLife {
     void clear() {
         for (Patrol pt : patrols) for (Mob m : pt.mobs) m.discard();
         for (Mob m : mimics) m.discard();
+        for (Mob m : lurk) m.discard();
+        lurk.clear();
+        for (Mob m : roam) m.discard();
+        roam.clear();
         for (Challenge ch : challenges) for (Mob m : ch.called) m.discard();
         patrols.clear();
         mimics.clear();

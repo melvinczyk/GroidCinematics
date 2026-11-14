@@ -85,6 +85,10 @@ public final class Delve {
             public int depth() {
                 return Delve.this.depth();
             }
+
+            public boolean fighting() {
+                return state != State.ROAM;
+            }
         };
     }
 
@@ -2489,14 +2493,14 @@ public final class Delve {
     /** The HUD's numbers to the player (when they change); {@code on} false takes it down. */
     private void hud(ServerPlayer p, boolean on) {
         CineNetwork.DelveHud m;
-        if (!on || floor == null) m = new CineNetwork.DelveHud(false, "", "", "", 0, 0, 0, 0, 0, 0, 0, 0, 0, false, false);
+        if (!on || floor == null) m = new CineNetwork.DelveHud(false, "", "", "", 0, 0, 0, 0, 0, 0, 0, 0, 0, false, false, "");
         else {
             int[] f = fightRooms();
             Floor.Chamber c = fighting != null ? fighting : last;
             int boons = 0;
             for (int n : build.stacks.values()) boons += n;
             m = new CineNetwork.DelveHud(true, theme.name() + (life == null || life.tally().isEmpty() ? "" : " · " + life.tally()), c == null ? "" : fight != null && c == fighting ? fight.label() : c.kind.label, c != null && c.mutator != null ? c.mutator.label : "", floorNo + 1, Plan.FLOORS, fragments, f[1], quota(), f[0],
-                    fight == null ? 0 : fight.alive(), boons, build.curses.size(), gateOpen, state != State.ROAM);
+                    fight == null ? 0 : fight.alive(), boons, build.curses.size(), gateOpen, state != State.ROAM, theme.id());
         }
         if (!m.equals(lastHud)) {
             lastHud = m;

@@ -1,4 +1,4 @@
-825	
+830	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -1388,7 +1388,7 @@
 1	.YellTime
 1	.ZillaYell
 1	.additions_slot
-12	.animation.json
+13	.animation.json
 1	.applies_to
 1	.base_slot
 2	.bin
@@ -1400,7 +1400,7 @@
 1	.fourth
 1	.fsh
 1	.g_flinch
-14	.geo.json
+15	.geo.json
 1	.glimmer
 2	.groid_whisper
 2	.idle
@@ -1416,7 +1416,7 @@
 1	.part
 4	.passive
 1	.pdb
-208	.png
+209	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1711,6 +1711,7 @@
 1	67
 1	68
 1	6A2FA0
+1	6a0e5d1c-7b0a-4b1e-9f3e-1b2f8a6c0d11
 2	6a102cb4-d735-4cb7-8ab2-3d383219a44e
 1	6c1f2b7e-6a0e-4c8f-9f63-1a7a2d0c4e11
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
@@ -3734,6 +3735,7 @@
 22	Hand
 1	Hand Swipe
 21	Hand2
+2	Hanging
 1	Happy to glow for you.
 1	Happy, mostly. With the occasional wobble of dread. It's fine.
 1	Harbinger armor
@@ -4684,6 +4686,7 @@
 1	Maybe. I'm still cross.
 1	Maybe. Maybe not.
 1	Meadow. Nice. Suspiciously nice.
+2	Meals
 1	Mech Monstrosity: 
 1	Meetings in the dark. Lights optional.
 1	Melee attack damage of the Dark Moon Greatsword, in half-hearts.
@@ -7605,6 +7608,7 @@
 1	[delve-flow] floor {} room {}
 1	[delve-flow] {}
 1	[delve-life] floor {}: {} breakables, {} traps, {} cracked walls, {} challenges, locked {}, {} patrols, {} calm of {} rooms
+1	[delve-life] floor {}: {} lurkers
 1	[delve]   not reached: {}
 1	[delve] Apotheosis loot unavailable ({}): gear stays plain
 1	[delve] cannot read classes.json
@@ -7636,6 +7640,9 @@
 1	[delve] room {} ({}) has nowhere to stand
 1	[delve] room {} has no template {}
 1	[delve] room {}: variant {} is missing or does not match it
+1	[delve] set {}: boss {} is not registered, left out
+1	[delve] set {}: elite {} is not registered, left out
+1	[delve] set {}: mob {} is not registered, left out
 1	[delve] set {}: seal {} is not a block here, using stone bricks
 1	[delve] the Minotaur could not be woken; the run is called off and the orb given back
 1	[delve] the Minotaur is gone ({})
@@ -8379,6 +8386,7 @@
 1	alerting
 1	alerts
 26	alexscaves
+1	alexscaves:
 1	alexscaves:acid
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:fissile_core|minecraft:magma_cream
@@ -8478,7 +8486,22 @@
 1	am i safe
 1	am i your friend
 3	ambient
-2	ambient.soul_sand_valley.additions
+1	ambient.basalt_deltas.additions
+3	ambient.basalt_deltas.loop
+1	ambient.blizzard
+8	ambient.cave
+1	ambient.ice_maze.loop
+1	ambient.nether_wastes.additions
+1	ambient.nether_wastes.loop
+1	ambient.ship_horn
+3	ambient.soul_sand_valley.additions
+1	ambient.soul_sand_valley.black_ice_glaciers.loop
+1	ambient.soul_sand_valley.loop
+2	ambient.soul_sand_valley.mood
+2	ambient.vent_mire.loop
+2	ambient.vent_mire.mood
+1	ambient.warped_forest.additions
+1	ambient.warped_forest.loop
 3	amd64
 3	amelet
 2	amethyst_shard
@@ -8744,7 +8767,7 @@
 2	animations/cf/shield.animation.json
 1	animations/cf/spawn2.animation.json
 1	animations/cf/spawn_2.animation.json
-2	animations/delve/
+3	animations/delve/
 1	animations/devourer/devourer_head.animation.json
 1	animations/devourer/devourer_segment.animation.json
 1	animations/dino/torvosaurus.animation.json
@@ -8978,6 +9001,7 @@
 1	aptrgangr
 3	aqua
 1	aqua_affinity
+1	aquamirae:
 4	arbiter
 1	arbitrary
 1	arc
@@ -8991,7 +9015,7 @@
 2	archaicPhase
 2	archaicRaidAlive
 2	archaicRaidTotal
-5	archaion
+6	archaion
 1	archaion Path: [length=
 1	archaion/ancient_keep/main_path
 1	archaion/arena_mainhall
@@ -9198,7 +9222,7 @@
 2	asshole
 2	assists
 1	assume
-4	asterion
+5	asterion
 1	asterion/
 1	asterion:minotaur
 1	asterion:minotaur_axe
@@ -10061,7 +10085,7 @@
 3	birth
 4	bit
 2	bitch
-60	bite
+61	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -10143,6 +10167,7 @@
 7	block.iron_door.close
 2	block.iron_trapdoor.close
 2	block.soul_sand.step
+1	block.thin_black_ice.cracking
 1	block.wool.step
 2	block/barrel_door
 1	block/blackstone_axon.png
@@ -10230,6 +10255,7 @@
 9	body_flinch
 2	body_ice
 1	body_r1
+1	bodyfed1
 1	bodyicearmor
 2	boi
 2	boii
@@ -11119,7 +11145,7 @@
 2	clone_strength
 1	clone_swarm
 1	clone_test
-10	close
+13	close
 1	close by
 1	close_wings
 1	closed, it stays closed while still on the pedestal
@@ -11253,7 +11279,7 @@
 1	coopScaling
 2	coordinates
 1	coords
-5	copper
+6	copper
 3	copper_monstrosity
 1	copy
 1	copy_paste
@@ -11337,6 +11363,7 @@
 2	crash
 3	crate
 1	crave
+1	crawl
 1	crayfish
 1	create
 2	create-from-soul-entity
@@ -11959,6 +11986,7 @@
 1	dev.shadowsoffire.apotheosis.adventure.loot.LootRarity
 1	dev.shadowsoffire.apotheosis.adventure.loot.RarityRegistry
 1	dev_barroth
+5	devour
 1	devoured_vitality
 3	devourer
 2	devourer.
@@ -12070,7 +12098,7 @@
 2	distance
 1	distortion_entity
 2	distortion_orb
-20	dive
+23	dive
 1	dive_bite
 4	dive_bomb
 2	dive_bomb_end
@@ -12310,7 +12338,7 @@
 1	dragonritual
 1	dragonwake
 1	dragonwings
-4	draugr
+5	draugr
 1	draugr_
 1	draugr_ambient_1
 1	draugr_ambient_2
@@ -12360,7 +12388,7 @@
 1	drone_ring
 1	drone_ring,drone_column,comb_cell,sting_dive
 1	drones
-15	drop
+19	drop
 1	drop a waypoint
 1	dropped
 1	dropping lore hints
@@ -12475,7 +12503,7 @@
 1	dwarven_spider_mining
 1	dwarven_spider_summoning_staff
 1	dwarven_spider_walk
-4	dwemer
+5	dwemer
 1	dwemer_
 1	dwemer_axe
 1	dwemer_dagger
@@ -12523,6 +12551,7 @@
 3	echo_blast
 3	echo_blast_intercept
 1	echo_mace_throw
+2	echo_reliquary
 2	echo_spin
 4	echo_star
 1	echo_star_blast
@@ -13703,9 +13732,10 @@
 1	flowers
 1	fluid
 3	flurry
-41	fly
+42	fly
 2	flyIntoWall
 1	fly_P2
+1	fly_angry
 1	fly_attack
 2	fly_backwards
 3	fly_bite
@@ -13794,6 +13824,9 @@
 1	forget this spot
 1	forgive me
 1	forgive_after
+1	forlorn_hollows_ambience
+1	forlorn_hollows_ambience_additions
+1	forlorn_hollows_ambience_mood
 1	form>~churn
 1	form>~spin
 3	format
@@ -13895,7 +13928,7 @@
 1	frostmaw
 1	frostvein
 1	froze
-2	frozen
+3	frozen
 1	fuck
 1	fuck off
 1	fuck you
@@ -14142,7 +14175,7 @@
 2	geo/cf/shield.geo.json
 1	geo/cf/spawn2.geo.json
 1	geo/cf/spawn_2.geo.json
-2	geo/delve/
+3	geo/delve/
 1	geo/devourer/devourer_head.geo.json
 1	geo/devourer/devourer_segment.geo.json
 1	geo/devourer/devourer_tail.geo.json
@@ -14305,6 +14338,7 @@
 2	giant_bell
 1	giant_lily_pad_supporting_fluids
 1	giant_slaying
+2	gibbeted
 1	gie
 1	giev
 1	gifft
@@ -14845,6 +14879,7 @@
 2	groid_clerk
 1	groid_dagon_awake
 1	groid_delve_mark
+1	groid_echo
 1	groid_facet
 1	groid_facet_set
 1	groid_found
@@ -15837,6 +15872,7 @@
 2	holding
 1	holding 
 1	hollow
+2	hollowmaw
 1	holm
 1	hologram
 16	holy
@@ -16218,7 +16254,7 @@
 1	icespikeleft2
 1	icespikemarkermodel
 15	icon
-60	id
+63	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	idems
@@ -16226,13 +16262,14 @@
 1	identify this item
 3	idiot
 1	idk
-178	idle
+180	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
 1	idle_P2
 1	idle_aggro
 1	idle_beckon
+1	idle_close
 1	idle_coil
 4	idle_combat
 3	idle_end_jump
@@ -16240,10 +16277,12 @@
 3	idle_end_tp_away/leaf_32_effects_0
 5	idle_end_tp_away/leaf_37_effects_0
 1	idle_gaze
+1	idle_hang
 1	idle_hover_watch
 7	idle_loop
 2	idle_loop/leaf_90_effects_0
 1	idle_normal
+1	idle_open
 1	idle_shrug
 1	idle_survey
 1	idle_tap
@@ -18047,7 +18086,7 @@
 1	lucky to have you
 2	lumen
 4	lunar
-8	lunge
+10	lunge
 2	lunge_bite
 3	lure
 2	lurk
@@ -18135,7 +18174,10 @@
 2	magma_wave
 1	magmabeangargoyleatktexture
 1	magmagargoyleballtexture
-2	magnetic
+3	magnetic
+1	magnetic_caves_ambience
+1	magnetic_caves_ambience_additions
+1	magnetic_caves_ambience_mood
 3	magnetic_ring2
 2	magnetic_ring3
 2	magnitude
@@ -18350,6 +18392,7 @@
 1	me_rhyza
 1	me_skrythe
 1	meadow
+1	meals
 3	mean
 1	mean it
 2	meant
@@ -18589,7 +18632,7 @@
 2	mind
 7	mine
 53	minecraft
-3	minecraft:
+4	minecraft:
 9	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
 4	minecraft:ambient.basalt_deltas.loop
@@ -19306,6 +19349,7 @@
 1	nether_star
 1	nether_wart
 5	netherexp
+1	netherexp:
 1	netherexp:banshee=2
 2	netherexp:gold_glimmer
 1	netherexp:red_smoke
@@ -20621,7 +20665,7 @@
 1	rainbow_ant_breeding_foods
 1	rainbow_portal_frames
 1	raining
-13	raise
+15	raise
 1	raise his health mid-fight.
 5	raise_dead
 3	raise_shield
@@ -20826,6 +20870,7 @@
 1	rejitter
 1	relax
 2	relay
+4	release
 5	relic
 1	relic_annihilator
 1	relic_earthshaker
@@ -20896,6 +20941,7 @@
 3	reset_to_idle/leaf_0_effects_0
 6	reset_to_idle/leaf_1_effects_0
 2	reset_to_idle/leaf_3_effects_0
+2	resonant_custodian
 7	respawn
 2	respawner
 2	respawning
@@ -21188,7 +21234,7 @@
 1	rm_rf
 2	rn
 632	rng_number
-109	roar
+113	roar
 1	roar wave (TremorBoss)
 1	roarCooldown
 4	roar_P2
@@ -21321,6 +21367,7 @@
 3	root_skeleton2
 2	root_snare
 3	roots
+1	rope
 1	rose_bush
 2	roster
 2	rosters
@@ -21440,6 +21487,10 @@
 1	saber_dash
 1	sabre
 1	sack
+1	sacraphague_attack
+1	sacraphague_idle
+1	sacraphague_spit
+1	sacraphague_walk
 1	sacrifice
 2	sad
 1	saddle
@@ -21457,7 +21508,7 @@
 1	salute
 3	salvo
 1	samurai
-7	sanctum
+8	sanctum
 1	sanctumEnvoy
 1	sanctumEnvoyChanceMultiplier
 1	sanctumEnvoyCooldownMinutes
@@ -21813,7 +21864,8 @@
 1	showa_caligan
 2	shownNight
 1	shred
-1	shriek
+3	shriek
+2	shriekwing
 2	shrine
 1	shrines
 1	shroomlight
@@ -21961,7 +22013,7 @@
 3	sl_attack_triple
 3	sl_block_spin2
 2	slab_flip
-28	slam
+30	slam
 1	slam_charge
 13	slam_down
 2	slam_down/leaf_13_effects_0
@@ -22218,7 +22270,7 @@
 21	snap
 1	snap a photo
 1	snap a picture
-2	snare
+4	snare
 9	snatch
 1	snd
 1	sneak
@@ -22608,7 +22660,7 @@
 1	spinning_trail_rotation
 1	spirit
 1	spiritcaller
-8	spit
+9	spit
 3	spit_bug
 1	spit_bug_disrespect
 1	spit_bug_hurt
@@ -22664,7 +22716,7 @@
 2	stacks
 1	staff
 1	stage
-33	stagger
+38	stagger
 2	stagger_air
 2	stagger_heavy
 1	staggered_volley
@@ -22796,7 +22848,7 @@
 2	stone_bricks
 4	stone_crack
 2	stone_hoe
-1	stone_labyrinth
+2	stone_labyrinth
 1	stone_pickaxe
 1	stone_shovel
 2	stone_sword
@@ -23070,7 +23122,7 @@
 12	survival
 4	sustain
 1	sux
-1	swallow
+4	swallow
 1	swamp
 1	swap
 2	swap_held
@@ -23670,7 +23722,7 @@
 1	textures/entity/danger_zone.png
 1	textures/entity/dead_horn.png
 1	textures/entity/deepslate_sentinel.png
-3	textures/entity/delve/
+4	textures/entity/delve/
 2	textures/entity/distortion_orb.png
 1	textures/entity/draugr/draugr_cold.png
 1	textures/entity/draugr/draugr_cold_axe.png
@@ -24332,7 +24384,7 @@
 2	token_type_ids
 3	told
 2	toll
-1	tomb
+2	tomb
 2	tomorrow
 1	tomorrow's
 1	tone
@@ -24423,7 +24475,10 @@
 6	tower
 2	tower_attack
 1	town
-2	toxic
+3	toxic
+1	toxic_caves_ambience
+1	toxic_caves_ambience_additions
+1	toxic_caves_ambience_mood
 4	tp 
 1	tp @e[tag=fxcam,limit=1] %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	tp @e[type=alexscaves:luxtructosaurus,limit=1] 
@@ -25215,7 +25270,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-68	walk
+69	walk
 1	walk1
 3	walk2
 1	walk_P2

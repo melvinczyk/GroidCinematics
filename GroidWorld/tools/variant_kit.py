@@ -46,6 +46,10 @@ HOSTS = {
                 'assets/cataclysm/textures/entity/factory/the_prowler.png'),
     'aptrgangr': ('java', 'L_Enders_Cataclysm*.jar', 'com.github.L_Ender.cataclysm.client.model.entity.Aptrgangr_Model',
                   'assets/cataclysm/textures/entity/draugar/aptrgangr.png'),
+    'c_draugr': ('java', 'L_Enders_Cataclysm*.jar', 'com.github.L_Ender.cataclysm.client.model.entity.Draugr_Model',
+                 'assets/cataclysm/textures/entity/draugar/draugr.png'),
+    'royal_draugr': ('java', 'L_Enders_Cataclysm*.jar', 'com.github.L_Ender.cataclysm.client.model.entity.Royal_Draugr_Model',
+                     'assets/cataclysm/textures/entity/draugar/royal_draugr.png'),
     'kobolediator': ('java', 'L_Enders_Cataclysm*.jar', 'com.github.L_Ender.cataclysm.client.model.entity.Kobolediator_Model',
                      'assets/cataclysm/textures/entity/koboleton/kobolediator.png'),
     'mzombie': ('java', 'MutantMonsters*.jar', 'fuzs.mutantmonsters.client.model.MutantZombieModel',
@@ -64,6 +68,11 @@ HOSTS = {
 
 def host_files(name):
     """The host's geo and texture on disk (a Java model converted once and cached)."""
+    if name not in HOSTS:                                                       # a GeckoLib model read from its mod's jar (tools/jar_hosts.py)
+        import jar_hosts
+        jar_hosts.load_candidates()
+        gp, tp, _ = jar_hosts.files(name)
+        return gp, tp
     kind, a, b, *rest = HOSTS[name]
     if kind == 'repo':
         return os.path.join(RES, a), os.path.join(RES, b)
@@ -127,14 +136,26 @@ RAMPS.update({
     'shroud': ramp((14, 18, 24), (46, 56, 66), (118, 134, 146)),
     'rime': ramp((14, 20, 32), (40, 56, 80), (112, 136, 160)),
     'cairn': ramp((30, 34, 38), (84, 90, 96), (156, 162, 164)),
+    # set palettes (docs/proposals/delve_set_palettes.png; MOB_ART rules 19-27): muted, for big areas
+    'lapis': ramp((18, 28, 44), (52, 82, 116), (132, 162, 190)),
+    'lead': ramp((28, 30, 28), (78, 82, 78), (156, 160, 150)),
+    'radrock': ramp((18, 20, 16), (50, 54, 44), (112, 116, 100)),
+    'ochre': ramp((56, 46, 22), (138, 120, 62), (206, 190, 128)),
+    'brick': ramp((40, 18, 16), (110, 50, 40), (180, 108, 88)),
+    'mazesteel': ramp((20, 18, 20), (54, 50, 52), (122, 114, 110)),
+    'hide': ramp((24, 26, 30), (72, 74, 80), (182, 180, 178)),
+    'glacier': ramp((52, 70, 88), (138, 164, 184), (226, 236, 242)),     # pale, grey-blue ice: the Frozen Prison's (rime grey to frost)
+    'granite': ramp((34, 34, 36), (102, 100, 96), (200, 196, 186)),       # stone with room for light (MOB_ART rule 23)
+    'deepslate': ramp((18, 20, 26), (60, 64, 74), (168, 172, 182)),     # the Keep's slate, its polished edges catching light
     # glows: painted lenses re-lit on these (the upper steps light up)
     'tesla': ramp((40, 70, 130), (120, 190, 250), (242, 252, 255)),
     'soulfire': ramp((10, 60, 66), (40, 190, 196), (220, 255, 250)),
     'acid': ramp((30, 70, 10), (130, 220, 40), (240, 255, 190)),
     'rune': ramp((20, 70, 110), (90, 190, 240), (230, 252, 255)),
     'molten': ramp((110, 30, 6), (250, 130, 24), (255, 244, 190)),
+    'amber': ramp((90, 44, 10), (228, 150, 62), (255, 238, 184)),
 })
-GLOWS = ('glow', 'ember', 'tesla', 'soulfire', 'acid', 'rune', 'molten')
+GLOWS = ('glow', 'ember', 'tesla', 'soulfire', 'acid', 'rune', 'molten', 'amber')
 P.GLOWING = tuple(set(P.GLOWING) | set(GLOWS))
 
 
@@ -357,8 +378,8 @@ class Painter(P.Painter):
                 self.img.paste(face, (fx, fy))
                 continue
             m = 'iron' if mat in GLOWS else mat
-            steps = {'soft': (2, 5), 'cloth': (1, 4), 'dark': (1, 4)}.get(style, (1, 6))   # cloth: dark, calm faces for big areas
-            face = reshade(pick(self.lib, fw, fh, salt, tag, smooth=style == 'cloth'), m, steps=steps)
+            steps = {'soft': (2, 5), 'cloth': (1, 4), 'dark': (1, 4), 'calm': (3, 5), 'still': (4, 5)}.get(style, (1, 6))   # cloth: dark, calm faces for big areas; calm: light ones (ice)
+            face = reshade(pick(self.lib, fw, fh, salt, tag, smooth=style in ('cloth', 'calm', 'still')), m, steps=steps)
             half = face.crop((0, 0, (fw + 1) // 2, fh))                  # symmetric about its centre line
             face.paste(half.transpose(Image.FLIP_LEFT_RIGHT), (fw - half.width, 0))
             self.img.paste(face, (fx, fy))

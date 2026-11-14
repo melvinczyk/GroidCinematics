@@ -160,6 +160,9 @@ variants = [
    [ph(0.5, "It screams.", ["pull"], hazard=True)], bar=False),
  v("keep_wretch", "Wretch", "Blind, and Hunting", "skarrier_mobs:wretch", "miniboss", "sculk", ["nova", "pull"],
    [ph(0.5, "It has your scent.", ["field"], hazard=True)]),
+ # ---- the wave-3 set mobs (docs/delve/KIN.md): their own moves lead, a light kit on top, rarely ----
+ v("keep_hollowmaw", "The Hollowmaw", "Glutton of the Keep", G + "hollowmaw", "miniboss", "sculk", ["field"],
+   [ph(0.5, "It hungers.", ["barrage"], hazard=True, adds=2)], every=160),
  v("keep_warden_old", "The Keep's Warden", "Blind, and Listening", "minecraft:warden", "boss", "sculk", ["nova", "field"],
    [ph(0.5, "The keep goes silent.", ["storm"], hazard=True)]),
  v("keep_warden", "Twisted Warden", "Echo of the Deep", "ydtwo:twisted_warden", "boss", "sculk", ["nova", "lance", "barrage"],
@@ -310,6 +313,32 @@ def common(names):
         sq(n[7], "A champion with its guard: the defender and mender first.", [("defender", 1, 1), ("support", 1, 1), ("melee", 1, 2)], elite=True),
     ]
 
+def more(names):
+    """Six more shapes (2026-11-13: the owner asked for more squad shapes), under each set's names. A shape whose role a set cannot fill is skipped."""
+    n = names
+    return [
+        sq(n[0], "Two brutes lead: split them up.", [("brute", 2, 2), ("melee", 1, 2)], ["MEDIUM", "LARGE"]),
+        sq(n[1], "Look up.", [("flyer", 2, 3), ("ranged", 1, 1)], ["LARGE", "VERTICAL"]),
+        sq(n[2], "Two callers behind a guard: get past it.", [("summoner", 2, 2), ("defender", 1, 1)], ["LARGE"]),
+        sq(n[3], "They snare, then pounce.", [("disruptor", 1, 1), ("skirmisher", 2, 3)], ["MEDIUM", "LARGE"]),
+        sq(n[4], "A whole warband: thin it from the back.", [("melee", 2, 3), ("ranged", 1, 2), ("support", 1, 1)], ["LARGE"]),
+        sq(n[5], "Fast ones, all at once.", [("skirmisher", 3, 4)], ["SMALL", "MEDIUM"]),
+    ]
+
+MORE = {
+ "frozen": ["Rime Brutes", "Hoarfrost Wings", "Gaolers' Call", "Frostbite Hunt", "Cellblock Riot", "Breakout"],
+ "tomb": ["Tomb Breakers", "Carrion Wings", "Twin Embalmers", "Scarab Hunt", "Necropolis Host", "Jackal Rush"],
+ "copper": ["Hammer Crew", "Gyre Flight", "Twin Foremen", "Sparkline Hunt", "Shift Change", "Rivet Rush"],
+ "stone_labyrinth": ["Wall Breakers", "Vault Bats", "Twin Shamans", "Moss Hunt", "Labyrinth Host", "Goblin Rush"],
+ "magnetic": ["Ironclads", "Drone Swarm", "Twin Coils", "Lodestone Hunt", "Ferrous Host", "Shard Rush"],
+ "toxic": ["Mutant Brutes", "Spore Wings", "Twin Breeders", "Gas Hunt", "Outbreak", "Roach Flood"],
+ "archaion": ["Deepslate Brutes", "Shrieker Wings", "Twin Zealots", "Echo Hunt", "Keep Garrison", "Wight Rush"],
+ "asterion": ["Bull Breakers", "Harpy Wings", "Twin Acolytes", "Labyrinth Hunt", "Hoplite Host", "Satyr Rush"],
+ "draugr": ["Barrow Brutes", "Raven Wings", "Twin Seers", "Wolf Hunt", "Cairn Host", "Ghoul Rush"],
+ "dwemer": ["Piston Crew", "Gyro Flight", "Twin Forges", "Spider Hunt", "Hall Host", "Spider Rush"],
+ "sanctum": ["Bone Brutes", "Wisp Wings", "Twin Candles", "Soul Hunt", "Vigil Host", "Ember Rush"],
+}
+
 # Minibosses meet the bar in docs/proposals/DELVE_MOB_ECOSYSTEM.md (2026-11-13): no family of the set, a learnable signature, presence;
 # pack mobs that are a set's families were demoted to its elites (themes.json); their v() lines stay for re-use.
 rosters = {
@@ -331,7 +360,7 @@ rosters = {
  "toxic": {"element": "toxic", "minibosses": ["blighted_executioner", "containment_prowler", "cave_brainiac", "toxic_mutant_zombie"], "guardians": ["blighted_executioner", "containment_prowler", "cave_brainiac"],
            "bosses": ["irradiated_creeper"], "nemeses": ["breached_prowler"],
            "squads": common(["Hazmat Line", "Breeder", "Roach Rush", "Gene-Mended", "Gas Snare", "Swarm", "Raycat Ledge", "Containment Guard"])},
- "archaion": {"element": "sculk", "minibosses": ["sculkbound_gladiator", "keep_sentinel", "keep_forsaken", "keep_wretch"], "guardians": ["sculkbound_gladiator", "keep_sentinel"], "bosses": [],
+ "archaion": {"element": "sculk", "minibosses": ["keep_hollowmaw", "sculkbound_gladiator", "keep_sentinel", "keep_forsaken", "keep_wretch"], "guardians": ["keep_hollowmaw", "sculkbound_gladiator", "keep_sentinel"], "bosses": [],
               "nemeses": ["keep_warden_old", "keep_warden"],
               "squads": common(["Guard Line", "Zealot's Chant", "Brave Raid", "Haunted Host", "Watcher's Snare", "Slated Pack", "Wight Gallery", "Sentinel's Guard"])},
  "asterion": {"element": "bronze", "minibosses": ["brazen_prowler", "maze_beheaded", "maze_mutant_skeleton", "maze_hercules"], "guardians": ["brazen_prowler", "maze_beheaded"], "bosses": [],
@@ -342,7 +371,8 @@ rosters = {
  "dwemer": {"element": "forge", "minibosses": ["dwemer_brass_prowler", "dwemer_sphere_prime", "dwemer_spider_queen", "dwemer_steam_ballista", "dwemer_arbiter"], "guardians": ["dwemer_brass_prowler", "dwemer_sphere_prime"], "bosses": [], "nemeses": ["dwemer_prime_prowler"],
             "squads": common(["Brass Line", "Forge Rite", "Spider Swarm", "Tinker Crew", "Steam Snare", "Worker Gang", "Gallery Guns", "Automaton's Guard"])},
  "sanctum": {"element": "soul", "minibosses": ["soul_executioner", "soul_abomination", "soul_skeletosaurus", "soul_mutant_wither", "soul_mutant_skeleton", "soul_mutant_knight"], "guardians": ["soul_executioner"], "bosses": ["soul_gladiator", "sanctum_spiritcaller"],
-             "nemeses": ["sanctum_spiritcaller"], "squads": []},
+             "nemeses": ["sanctum_spiritcaller"],
+             "squads": common(["Bone Wall", "Spiritcaller's Rite", "Wraith Raid", "Candle-Mended", "Soul Snare", "Ember Pack", "Reliquary Lofts", "Vigil Guard"])},
 }
 
 def fm(id, prefix, moves, phase, health=1.0, damage=1.0, speed=1.0, armor=0, every=1.0):
@@ -364,6 +394,8 @@ def forms4(el, bulwark, frenzy, caller, storm):
         fm(el + "_caller", caller[0], ["rite"], ph(0.66, caller[1], adds=2), health=1.1),
         fm(el + "_storm", storm[0], ["storm", "barrage"], ph(0.66, storm[1], hazard=True), health=1.05, every=0.9),
     ]
+
+for _k, _n in MORE.items(): rosters[_k]["squads"] += more(_n)
 
 # A miniboss, guardian or optional boss takes one of its element's forms (the last boss never): its name gets the prefix, its kit the moves and phase.
 forms = {
