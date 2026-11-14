@@ -584,6 +584,7 @@ public final class Hall {
             Duel.begin(p, boss, Ascend.HEALTH, Ascend.DAMAGE, Ascend.ARMOR);
             Ascend.apply(boss);
         } else Duel.begin(p, boss, 1, 1, 0);
+        com.groid.cinematics.added.exomech.ExoBoot.matchTeam(boss, asc);          // the Exo Mechs: the other three as the leader
     }
 
     private static void announce(ServerPlayer p, ServerLevel mem, Shrine s, boolean asc) {
@@ -624,7 +625,16 @@ public final class Hall {
         return best;
     }
 
-    static void bossDied(Entity boss) {
+    /** A boss whose own code broke the fight off without a win (the Exo Mechs' encounter given up): the memory is lost, nothing paid. */
+    public static void bossFled(Entity boss) {
+        for (Visit v : new ArrayList<>(VISITS.values()))
+            if (v.fighting != null && boss.getUUID().equals(v.boss)) {
+                ServerPlayer p = boss.getServer() == null ? null : boss.getServer().getPlayerList().getPlayer(v.player);
+                if (p != null) lost(p, v, "");
+            }
+    }
+
+    public static void bossDied(Entity boss) {
         for (Visit v : new ArrayList<>(VISITS.values()))
             if (v.fighting != null && boss.getUUID().equals(v.boss)) {
                 ServerPlayer p = boss.getServer() == null ? null : boss.getServer().getPlayerList().getPlayer(v.player);
@@ -638,7 +648,7 @@ public final class Hall {
         if (v == null) return false;
         p.setHealth(p.getMaxHealth());
         p.clearFire();
-        if (v.fighting != null) lost(p, v, "The memory fades.");
+        if (v.fighting != null) lost(p, v, "");
         else toFlame(p, p.serverLevel());
         return true;
     }
@@ -690,7 +700,7 @@ public final class Hall {
 
     private static void lost(ServerPlayer p, Visit v, String why) {
         endFight(p, v);
-        title(p, Component.literal(why).withStyle(ChatFormatting.DARK_RED), Component.empty());
+        if (!why.isEmpty()) title(p, Component.literal(why).withStyle(ChatFormatting.DARK_RED), Component.empty());   // a loss explains nothing: the player is simply back at the Flame
     }
 
     /** The fight is over: the clamp off, the boss and the arena gone, the player at the Flame, rested. */
@@ -699,6 +709,7 @@ public final class Hall {
         ServerLevel mem = p.server.getLevel(MemoryRealm.DIM);
         if (mem != null) {
             Entity b = v.boss == null ? null : mem.getEntity(v.boss);
+            if (b != null) com.groid.cinematics.added.exomech.ExoBoot.dismiss(b);   // the Exo Mechs: all four and their fire
             if (b != null) b.discard();
             clear(mem, v, v.fighting != null && v.fighting.world);
             if (p.level() == mem || p.level().dimension().equals(MemoryRealm.DIM)) toFlame(p, mem);
@@ -811,13 +822,15 @@ public final class Hall {
                     }
                     v.boss = b.getUUID();
                     start(p, b, v.ascended);
-                } else if (now - v.start > 20 * 15) lost(p, v, "The memory would not wake.");
+                } else if (now - v.start > 20 * 15) lost(p, v, "");
             } else if (v.fighting != null) {
                 Entity b = mem.getEntity(v.boss);
-                v.gone = b == null || !b.isAlive() ? v.gone + 1 : 0;
+                boolean own = com.groid.cinematics.added.exomech.ExoBoot.endsItself(v.fighting.boss);   // its own code says won or given up (ExoBoot.ended)
+                v.gone = b == null || !own && !b.isAlive() ? v.gone + 1 : 0;
                 if (v.ascended && b instanceof LivingEntity le && le.isAlive()) Ascend.tick(le);
-                if (v.gone >= 60) won(p, v);                                // a death its event never showed: gone three seconds is a win
-                else if (now - v.start > FIGHT_LIMIT) lost(p, v, "Time ran out.");
+                if (v.gone >= 60 && own) lost(p, v, "");                    // gone without its own ending: never a win
+                else if (v.gone >= 60) won(p, v);                           // a death its event never showed: gone three seconds is a win
+                else if (now - v.start > FIGHT_LIMIT) lost(p, v, "");
             } else if (v.staked != null) {                                    // an orb on an altar: step onto it to go in, walk off and it comes back
                 if (onAltar(p, v.staked)) fight(p, v, v.staked);
                 else if (p.position().distanceToSqr(Vec3.atCenterOf(v.staked.at)) > 10 * 10) {

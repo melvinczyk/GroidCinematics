@@ -628,7 +628,7 @@
    "planned": "groidcinematics:bs_trap_crown"
   },
   {
-   "boss": "",
+   "boss": "groidcinematics:exo_stellar_mech",
    "name": "The Exo Mechs",
    "souls": 1300,
    "pos": [
@@ -636,7 +636,8 @@
     30,
     70
    ],
-   "planned": "groidcinematics:exo_stellar_mech"
+   "world": true,
+   "summon": "groid exo summon"
   }
  ]
 }

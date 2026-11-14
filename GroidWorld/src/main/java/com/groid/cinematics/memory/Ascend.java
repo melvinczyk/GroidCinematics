@@ -25,7 +25,7 @@ import java.util.WeakHashMap;
  */
 public final class Ascend {
     public static final String TAG = "groid.ascended";
-    static final double HEALTH = 1.75, DAMAGE = 1.4, ARMOR = 6;
+    public static final double HEALTH = 1.75, DAMAGE = 1.4, ARMOR = 6;
     /** Gaps between moves: this share of the original. */
     public static final double GAPS = 0.6;
     private static final UUID SPEED = UUID.fromString("5b1f3f0e-6a1c-4c0e-9a51-a5ce0d000001");
@@ -46,7 +46,7 @@ public final class Ascend {
     }
 
     /** Makes {@code boss} Ascended: tagged, faster, glowing violet. Its health and damage are fixed by the duel. */
-    static void apply(LivingEntity boss) {
+    public static void apply(LivingEntity boss) {
         boss.addTag(TAG);
         var speed = boss.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null && speed.getModifier(SPEED) == null)

@@ -41,7 +41,7 @@ public final class MemoryEvents {
         if (e.getEntity().level().isClientSide) return;
         if (e.getEntity() instanceof ServerPlayer p) {
             if (MemoryRealm.playerDied(p) || Hall.playerDied(p)) e.setCanceled(true);
-        } else if (e.getEntity().getTags().contains(MemoryRealm.TAG)) {
+        } else if (e.getEntity().getTags().contains(MemoryRealm.TAG) && !com.groid.cinematics.added.exomech.ExoBoot.endsItself(e.getEntity())) {   // the Exo Mechs: one mech down is not the fight won
             MemoryRealm.bossDied(e.getEntity());
             Hall.bossDied(e.getEntity());
         }

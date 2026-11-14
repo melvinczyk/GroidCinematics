@@ -1,0 +1,88 @@
+{
+  "projection_open": {
+    "sounds": [
+      {
+        "name": "exo_mech:projection_open",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "projection_confirm": {
+    "sounds": [
+      {
+        "name": "exo_mech:projection_confirm",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "text_reveal": {
+    "sounds": [
+      {
+        "name": "exo_mech:text_reveal"
+      }
+    ]
+  },
+  "hit_confirm": {
+    "sounds": [
+      {
+        "name": "exo_mech:hit_confirm"
+      }
+    ]
+  },
+  "armor_hit": {
+    "sounds": [
+      {
+        "name": "exo_mech:armor_hit_1",
+        "attenuation_distance": 56
+      },
+      {
+        "name": "exo_mech:armor_hit_2",
+        "attenuation_distance": 56
+      },
+      {
+        "name": "exo_mech:armor_hit_3",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "armor_ricochet": {
+    "sounds": [
+      {
+        "name": "exo_mech:armor_ricochet",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "hydraulic": {
+    "sounds": [
+      {
+        "name": "exo_mech:hydraulic",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "gears": {
+    "sounds": [
+      {
+        "name": "exo_mech:gears",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "impact": {
+    "sounds": [
+      {
+        "name": "exo_mech:impact",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "assembly": {
+    "sounds": [
+      {
+        "name": "exo_mech:assembly",
+        "attenuation_distance": 40
+      }
+    ]
+  }
+}

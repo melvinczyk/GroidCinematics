@@ -1281,6 +1281,225 @@ final class MemoryShots {
         }
     }
 
+    /**
+     * The Exo Mechs in the Memory Hall: {@code -Pautoshot=exo}. Four mechs come round the player and fight; one mech down is not a win; all four down is,
+     * after their death scene (the Hall hears it from the encounter's own end, ExoBoot.ended); a lost fight leaves no mech behind. Frames {@code exo_<n>.png}.
+     */
+    static void planExo() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            server(p, () -> {
+                p.getInventory().clearContent();
+                p.getInventory().setItem(0, new ItemStack(Items.NETHERITE_SWORD));
+                for (int i = 0; i < 6; i++) p.getInventory().add(com.groid.cinematics.memory.Orbs.stack(OrbTier.ESOTERIC, false));
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.TRIAL);
+            });
+            return true;
+        });
+        AutoShot.wait(120);
+        exoFight("first");
+        AutoShot.step((mc, p) -> {                                                         // one mech down: the fight goes on
+            server(p, () -> {
+                var team = exoTeam(p);
+                check("exo: four mechs", team.size() == 4);
+                var lead = team.stream().filter(com.groid.cinematics.added.exomech.MechEntity::isLeader).findFirst().orElse(null);
+                if (lead != null) com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> lead.die(p.damageSources().playerAttack(p)));
+            });
+            return true;
+        });
+        AutoShot.wait(140);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                check("exo: the leader down is not a win", com.groid.cinematics.memory.Hall.fighting(p)
+                        && com.groid.cinematics.memory.Hall.wins(p, shrine("The Exo Mechs").boss()) == 0);
+                for (var m : exoTeam(p)) if (!m.defeated()) com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> m.die(p.damageSources().playerAttack(p)));
+            });
+            return true;
+        });
+        int[] waited = {0};
+        AutoShot.step((mc, p) -> com.groid.cinematics.memory.Hall.fighting(p) == false || ++waited[0] > 20 * 60);
+        AutoShot.wait(40);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                GroidCinematics.LOG.info("[exo] the death scene took {} ticks", waited[0]);
+                check("exo: all four down is a win", !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.wins(p, shrine("The Exo Mechs").boss()) == 1);
+                check("exo: no mech left after the win", exoAll(p) == 0);
+                check("exo: back at the Flame", com.groid.cinematics.memory.Hall.in(p) && !com.groid.cinematics.memory.Hall.fighting(p));
+            });
+            return true;
+        });
+        AutoShot.wait(60);
+        exoFight("ascended");
+        AutoShot.step((mc, p) -> {                                                         // lost: nothing left behind, nothing paid
+            server(p, () -> {
+                p.removeAllEffects();
+                p.kill();
+            });
+            return true;
+        });
+        AutoShot.wait(60);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                check("exo: lost, out of the fight", !com.groid.cinematics.memory.Hall.fighting(p) && p.isAlive());
+                check("exo: a loss is not a win", com.groid.cinematics.memory.Hall.wins(p, com.groid.cinematics.memory.Hall.ascended(shrine("The Exo Mechs").boss())) == 0);
+                check("exo: no mech left after the loss", exoAll(p) == 0);
+            });
+            return true;
+        });
+        AutoShot.wait(20);
+        AutoShot.step((mc, p) -> {
+            mc.stop();
+            return true;
+        });
+    }
+
+    /**
+     * The Cruncher's chase: {@code -Pautoshot=cruncher}. The player stands still, then backs off three times; the log reads its distance and the player's
+     * health each second ({@code [cruncher]}), the checks that it closed in after each retreat and landed blows. Frames {@code cruncher_<n>.png}.
+     */
+    private static BlockPos crStart;
+
+    static void planCruncher() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            server(p, () -> {
+                p.getInventory().clearContent();
+                p.getInventory().setItem(0, new ItemStack(Items.NETHERITE_SWORD));
+                for (int i = 0; i < 4; i++) p.getInventory().add(com.groid.cinematics.memory.Orbs.stack(OrbTier.ESOTERIC, false));
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.TRIAL);
+            });
+            return true;
+        });
+        AutoShot.wait(120);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                var s = shrine("The Cruncher");
+                p.teleportTo(s.at().getX() + 0.5, s.at().getY(), s.at().getZ() + 2.5);
+                com.groid.cinematics.memory.Hall.devStart(p, s, OrbTier.ESOTERIC);
+                check("cruncher: the fight began", com.groid.cinematics.memory.Hall.fighting(p));
+            });
+            return true;
+        });
+        AutoShot.wait(100);
+        float[] lost = {0};
+        double[] closest = {999};
+        for (int leg = 0; leg < 4; leg++) {
+            int L = leg;
+            AutoShot.step((mc, p) -> {                                                     // back off: the standing spot in the room farthest from it (after the first leg)
+                server(p, () -> {
+                    var b = hallBoss(p);
+                    if (L == 0) crStart = p.blockPosition();
+                    if (b == null || L == 0 || crStart == null) return;
+                    var lvl = p.serverLevel();
+                    BlockPos best = null;
+                    for (int dx = -9; dx <= 9; dx += 3) for (int dz = -9; dz <= 9; dz += 3) for (int dy = -2; dy <= 2; dy++) {
+                        BlockPos q = crStart.offset(dx, dy, dz);
+                        if (!lvl.getBlockState(q).isAir() || !lvl.getBlockState(q.above()).isAir() || !lvl.getBlockState(q.below()).isSolid()) continue;
+                        if (best == null || b.distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(q)) > b.distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(best))) best = q;
+                    }
+                    if (best != null) p.teleportTo(best.getX() + 0.5, best.getY(), best.getZ() + 0.5);
+                });
+                return true;
+            });
+            for (int t = 0; t < 6; t++) {
+                int T = t;
+                AutoShot.wait(20);
+                AutoShot.step((mc, p) -> {
+                    server(p, () -> {
+                        var b = hallBoss(p);
+                        if (b == null) {
+                            GroidCinematics.LOG.info("[cruncher] leg {} t{}: no boss", L, T);
+                            return;
+                        }
+                        double d = Math.sqrt(b.distanceToSqr(p));
+                        if (T == 0) closest[0] = d;
+                        closest[0] = Math.min(closest[0], d);
+                        lost[0] += Math.max(0, p.getMaxHealth() - p.getHealth());
+                        GroidCinematics.LOG.info("[cruncher] leg {} t{}: {} blocks off, player hp {}/{}, target {}", L, T, String.format("%.1f", d), (int) p.getHealth(), (int) p.getMaxHealth(),
+                                b instanceof net.minecraft.world.entity.Mob m && m.getTarget() != null ? m.getTarget().getName().getString() : "none");
+                        p.heal(p.getMaxHealth());
+                        double dx = b.getX() - p.getX(), dz = b.getZ() - p.getZ();
+                        p.connection.teleport(p.getX(), p.getY(), p.getZ(), (float) Math.toDegrees(Math.atan2(-dx, dz)), 10f);
+                        if (T == 5) check("cruncher: closed in on leg " + L + " (nearest " + String.format("%.1f", closest[0]) + ")", closest[0] < 3.5);
+                    });
+                    return true;
+                });
+                if (t == 2) {
+                    AutoShot.wait(2);
+                    AutoShot.step((mc, p) -> {
+                        AutoShot.grab(mc, "cruncher_" + L + ".png");
+                        return true;
+                    });
+                }
+            }
+        }
+        AutoShot.step((mc, p) -> {
+            server(p, () -> check("cruncher: it landed blows (" + (int) lost[0] + " hp over the test)", lost[0] > 0));
+            return true;
+        });
+        AutoShot.wait(10);
+        AutoShot.step((mc, p) -> {
+            mc.stop();
+            return true;
+        });
+    }
+
+    private static void exoFight(String tag) {
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                p.removeAllEffects();
+                var s = shrine("The Exo Mechs");
+                check("exo(" + tag + "): its shrine is live", !s.sealed());
+                p.teleportTo(s.at().getX() + 0.5, s.at().getY(), s.at().getZ() + 2.5);
+                com.groid.cinematics.memory.Hall.devStart(p, s, OrbTier.ESOTERIC);
+                check("exo(" + tag + "): the fight began", com.groid.cinematics.memory.Hall.fighting(p));
+            });
+            return true;
+        });
+        for (int i = 0; i < 6; i++) {
+            int n = i;
+            AutoShot.wait(i == 0 ? 160 : 80);
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 10, 2, false, false));
+                    var team = exoTeam(p);
+                    StringBuilder sb = new StringBuilder();
+                    com.groid.cinematics.added.exomech.MechEntity near = null;
+                    for (var m : team) {
+                        sb.append(String.format(" [v%d st%d ph%d md%d hp%.0f/%.0f d%.0f]", m.variant(), m.state(), m.phase(), m.mode(), m.health(), m.maxHealth(), Math.sqrt(m.distanceToSqr(p))));
+                        if (near == null || m.distanceToSqr(p) < near.distanceToSqr(p)) near = m;
+                    }
+                    GroidCinematics.LOG.info("[exo] {} t{}: player hp {} / {}, mechs {}:{}", tag, n, (int) p.getHealth(), (int) p.getMaxHealth(), team.size(), sb);
+                    if (n == 0) check("exo(" + tag + "): four mechs came", team.size() == 4);
+                    if (near != null) {
+                        double dx = near.getX() - p.getX(), dz = near.getZ() - p.getZ();
+                        p.connection.teleport(p.getX(), p.getY(), p.getZ(), (float) Math.toDegrees(Math.atan2(-dx, dz)),
+                                (float) -Math.toDegrees(Math.atan2(near.getY() + 2 - p.getEyeY(), Math.sqrt(dx * dx + dz * dz))));
+                    }
+                    p.heal(p.getMaxHealth());
+                });
+                return true;
+            });
+            AutoShot.wait(4);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "exo_" + tag + "_" + n + ".png");
+                return true;
+            });
+        }
+    }
+
+    private static java.util.List<com.groid.cinematics.added.exomech.MechEntity> exoTeam(ServerPlayer p) {
+        return p.serverLevel().getEntitiesOfClass(com.groid.cinematics.added.exomech.MechEntity.class, p.getBoundingBox().inflate(256), m -> !m.isRemoved());
+    }
+
+    private static int exoAll(ServerPlayer p) {
+        int n = 0;
+        for (var e : p.serverLevel().getAllEntities()) if (e instanceof com.groid.cinematics.added.exomech.MechEntity || e instanceof com.groid.cinematics.added.exomech.ExoProjectileEntity) n++;
+        return n;
+    }
+
     /** The delve's own keep rooms, one at a time: {@code -Pautoshot=keeprooms}, frames {@code keep_<room>_a|b.png} (from the doorway, from up high). */
     static void planKeepRooms() {
         AutoShot.step((mc, p) -> {

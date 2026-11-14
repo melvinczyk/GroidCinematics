@@ -1,0 +1,165 @@
+{
+  "ares": {
+    "source": "Normal_Ares/source/Ares_XF09_v9_rear_arms.bbmodel",
+    "sha256": "629df2b8fca002fe318e97550086e110903c4f4cf229832f9586bb71e8c952ac",
+    "elements": 1633,
+    "textures": [
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_body_v5.png",
+        "sha256": "d46c672956bf12c6dc5b19dabbc968efe6104252cafffe32ae9d332e69c3c31e"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_laser_v3.png",
+        "sha256": "9d626873d83a886373163054c35dfbacfba73d7d0ed667117f48b37fe5e01748"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_gauss_v3.png",
+        "sha256": "9d626873d83a886373163054c35dfbacfba73d7d0ed667117f48b37fe5e01748"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_tesla_v3.png",
+        "sha256": "9d626873d83a886373163054c35dfbacfba73d7d0ed667117f48b37fe5e01748"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_plasma_v3.png",
+        "sha256": "9d626873d83a886373163054c35dfbacfba73d7d0ed667117f48b37fe5e01748"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_arm_alloy_v5.png",
+        "sha256": "bfc1cd66e43ecac7b94fd256516fb6a189f94b636ac672e348dc0294ee97d6cb"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_dorsal_v7.png",
+        "sha256": "b4ca32a69ddf0e9b81ce2a6ba265733d8202ba3af07c6f96512689ba9dd8e0cc"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_rear_arm_v9.png",
+        "sha256": "3335ea57f32a449822cbb3ffe8171a7d4d42041947d079df22dc701e5a397f44"
+      }
+    ]
+  },
+  "ares_katana": {
+    "source": "Ares_two_arm/source/Ares_katana_two_arm_animated.bbmodel",
+    "sha256": "ae9666742e9787ad3cb4123aa5eddcc1390a7636321990a1add42d6c7976b47e",
+    "elements": 913,
+    "textures": [
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_body_v5.png",
+        "sha256": "d46c672956bf12c6dc5b19dabbc968efe6104252cafffe32ae9d332e69c3c31e"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_laser_v3.png",
+        "sha256": "9d626873d83a886373163054c35dfbacfba73d7d0ed667117f48b37fe5e01748"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_gauss_v3.png",
+        "sha256": "9d626873d83a886373163054c35dfbacfba73d7d0ed667117f48b37fe5e01748"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_tesla_v3.png",
+        "sha256": "9d626873d83a886373163054c35dfbacfba73d7d0ed667117f48b37fe5e01748"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_plasma_v3.png",
+        "sha256": "9d626873d83a886373163054c35dfbacfba73d7d0ed667117f48b37fe5e01748"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_arm_alloy_v5.png",
+        "sha256": "bfc1cd66e43ecac7b94fd256516fb6a189f94b636ac672e348dc0294ee97d6cb"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_dorsal_v7.png",
+        "sha256": "b4ca32a69ddf0e9b81ce2a6ba265733d8202ba3af07c6f96512689ba9dd8e0cc"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_rear_arm_v9.png",
+        "sha256": "3335ea57f32a449822cbb3ffe8171a7d4d42041947d079df22dc701e5a397f44"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_infernum_metal.png",
+        "sha256": "aff3e0d028c9ae568ca7e6988e6dac20d9d13aa29c602db24ec0ab937cb77370"
+      },
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/ares_infernum_energy.png",
+        "sha256": "66cfd371a210a552a563af4690a4dce47d45ce1bb2e96c929e1f53f374c94fcb"
+      }
+    ]
+  },
+  "artemis": {
+    "source": "Twins/Artemis/source/Artemis_v5.bbmodel",
+    "sha256": "c2e49e55df7282806c31f7da673d598e35e59a9d2560ff82fe658202a511327d",
+    "elements": 249,
+    "textures": [
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/artemis_v5_atlas.png",
+        "sha256": "c71239a64f54b8d79b0e433a42bd64250920e302190ab49ef9ce7d9ad92632e5"
+      }
+    ]
+  },
+  "artemis_phase2": {
+    "source": "Twins/Artemis/source/Artemis_phase2_v5.bbmodel",
+    "sha256": "4ff6b87fc799756f6938634287aa4e16e717cf448d6eeeb0eb1a3d75ee7f2586",
+    "elements": 249,
+    "textures": [
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/artemis_v5_atlas.png",
+        "sha256": "c71239a64f54b8d79b0e433a42bd64250920e302190ab49ef9ce7d9ad92632e5"
+      }
+    ]
+  },
+  "artemis_thruster": {
+    "source": "Twins/Artemis/source/Artemis_thruster_active_v5.bbmodel",
+    "sha256": "502cf85a1b94c956a743a1fe5454b8a0ad25141645394a099413b99a2f8efc70",
+    "elements": 249,
+    "textures": [
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/artemis_v5_atlas.png",
+        "sha256": "c71239a64f54b8d79b0e433a42bd64250920e302190ab49ef9ce7d9ad92632e5"
+      }
+    ]
+  },
+  "apollo": {
+    "source": "Twins/Apollo/source/Apollo_v5.bbmodel",
+    "sha256": "593f9826fedc3e974255b10e052789cf92e797d84cb21bdfcc22baaf826d95a1",
+    "elements": 208,
+    "textures": [
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/apollo_v5_atlas.png",
+        "sha256": "730cadc80b68ebec5ac92440b3210b6bad0e6f67b4d0a161175a22b24464676f"
+      }
+    ]
+  },
+  "apollo_phase2": {
+    "source": "Twins/Apollo/source/Apollo_phase2_v5.bbmodel",
+    "sha256": "c403abb295612d371497aca017b407fdc4a125454b40248a3507c65912e66658",
+    "elements": 208,
+    "textures": [
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/apollo_v5_atlas.png",
+        "sha256": "730cadc80b68ebec5ac92440b3210b6bad0e6f67b4d0a161175a22b24464676f"
+      }
+    ]
+  },
+  "apollo_thruster": {
+    "source": "Twins/Apollo/source/Apollo_thruster_active_v5.bbmodel",
+    "sha256": "b7a1e2947946b79d4698cacf8e16ceb227321cfa114f74eec60d32fcf49ee000",
+    "elements": 208,
+    "textures": [
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/apollo_v5_atlas.png",
+        "sha256": "730cadc80b68ebec5ac92440b3210b6bad0e6f67b4d0a161175a22b24464676f"
+      }
+    ]
+  },
+  "thanatos": {
+    "source": "Thanatos/source/Thanatos_XM05_v3_polished.bbmodel",
+    "sha256": "84e5079b094fc41c1f583d35c0de822162784ec85552814b6dd40c0f7c263a5a",
+    "elements": 4932,
+    "textures": [
+      {
+        "path": "src/main/resources/assets/exo_mech/textures/native/thanatos_armor.png",
+        "sha256": "8dcf9a8eb07df15bd521b073ec50712075a0a9e6ec12c0abd137e337bd229f85"
+      }
+    ]
+  }
+}

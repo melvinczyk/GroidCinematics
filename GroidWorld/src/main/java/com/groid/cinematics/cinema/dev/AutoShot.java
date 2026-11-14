@@ -82,7 +82,7 @@ public final class AutoShot {
             world = "fix_test";
             flat = true;
         }
-        if (MODE.equals("memory") || MODE.equals("labyrinth") || MODE.equals("delve") || MODE.equals("keeprooms") || MODE.equals("roomtool") || MODE.equals("delveboss") || MODE.equals("duel") || MODE.equals("duelnew") || MODE.equals("hall") || MODE.equals("arenas") || MODE.equals("delvepick") || MODE.equals("delvefight") || MODE.equals("delveverbs") || MODE.equals("delvedoors") || MODE.equals("delveflow") || MODE.equals("delvefoes") || MODE.equals("delveskills")) {         // the memory realm end to end (or only the Labyrinth): a flat world of its own
+        if (MODE.equals("memory") || MODE.equals("labyrinth") || MODE.equals("delve") || MODE.equals("keeprooms") || MODE.equals("roomtool") || MODE.equals("delveboss") || MODE.equals("duel") || MODE.equals("duelnew") || MODE.equals("hall") || MODE.equals("arenas") || MODE.equals("delvepick") || MODE.equals("delvefight") || MODE.equals("delveverbs") || MODE.equals("delvedoors") || MODE.equals("delveflow") || MODE.equals("delvefoes") || MODE.equals("delveskills") || MODE.equals("exo") || MODE.equals("cruncher")) {         // the memory realm end to end (or only the Labyrinth): a flat world of its own
             world = "memory_test";
             flat = true;
         }
@@ -374,12 +374,14 @@ public final class AutoShot {
             });
             return;
         }
-        if (MODE.equals("memory") || MODE.equals("labyrinth") || MODE.equals("delve") || MODE.equals("keeprooms") || MODE.equals("roomtool") || MODE.equals("delveboss") || MODE.equals("duel") || MODE.equals("duelnew") || MODE.equals("hall") || MODE.equals("arenas") || MODE.equals("delvepick") || MODE.equals("delvefight") || MODE.equals("delveverbs") || MODE.equals("delvedoors") || MODE.equals("delveflow") || MODE.equals("delvefoes") || MODE.equals("delveskills")) {
+        if (MODE.equals("memory") || MODE.equals("labyrinth") || MODE.equals("delve") || MODE.equals("keeprooms") || MODE.equals("roomtool") || MODE.equals("delveboss") || MODE.equals("duel") || MODE.equals("duelnew") || MODE.equals("hall") || MODE.equals("arenas") || MODE.equals("delvepick") || MODE.equals("delvefight") || MODE.equals("delveverbs") || MODE.equals("delvedoors") || MODE.equals("delveflow") || MODE.equals("delvefoes") || MODE.equals("delveskills") || MODE.equals("exo") || MODE.equals("cruncher")) {
             if (MODE.equals("memory")) MemoryShots.plan();
             else if (MODE.equals("delveboss")) MemoryShots.planDelveBoss();
             else if (MODE.equals("duel")) MemoryShots.planDuel();
             else if (MODE.equals("duelnew")) MemoryShots.planDuelNew();
             else if (MODE.equals("hall")) MemoryShots.planHall();
+            else if (MODE.equals("exo")) MemoryShots.planExo();
+            else if (MODE.equals("cruncher")) MemoryShots.planCruncher();
             else if (MODE.equals("arenas")) MemoryShots.planArenas();
             else if (MODE.equals("delvepick")) MemoryShots.planDelvePick();
             else if (MODE.equals("delvefight")) MemoryShots.planDelveFight();
