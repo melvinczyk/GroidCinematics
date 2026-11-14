@@ -47,6 +47,9 @@ public final class HallClient {
     private static float pale;              // 0 .. 1 in a fight with "mood": "pale" (the daylight effect at amplifier 1): a pale night, cold and close
     private static float ash;               // 0 .. 1 in the hall itself (not a fight): Firelink's dusk, ash and candlelight over the golden hour
     private static Song song;
+    private static long songAt = -1, songEnd;   // the next start, and when the playing one begins to fade (the song comes and goes: 0.245.0)
+    private static long clock;
+    private static final float SONG_VOLUME = 0.3F;
 
     private HallClient() {}
 
@@ -66,7 +69,7 @@ public final class HallClient {
 
     /** Is this sound the hall's own song (the memory dimension silences every other piece of music)? */
     static boolean ours(SoundInstance s) {
-        return s instanceof Song;
+        return s instanceof Song || s instanceof DelveAmbience.Track;
     }
 
     // ---- the song ----
@@ -91,7 +94,7 @@ public final class HallClient {
                 return;
             }
             float g = over ? 0F : goal;
-            volume = Mth.clamp(g > volume ? Math.min(g, volume + 0.01F) : Math.max(g, volume - 0.02F), 0.001F, 1F);
+            volume = Mth.clamp(g > volume ? Math.min(g, volume + 0.0012F) : Math.max(g, volume - 0.004F), 0.001F, 1F);   // in over ~15 s, out over ~5 s
         }
 
         @Override
@@ -114,13 +117,18 @@ public final class HallClient {
             pale += ((!in && dl != null && dl.getAmplifier() == 1 ? 1F : 0F) - pale) * 0.08F;
             var mc = Minecraft.getInstance();
             if (in && !mc.isPaused()) cinders(mc);
-            if (in && (song == null || song.isStopped())) {
+            clock++;
+            if (!in) songAt = -1;
+            else if (songAt < 0) songAt = clock + 20 * 20;                                      // a quiet start: the hall first, the song after twenty seconds
+            if (in && (song == null || song.isStopped()) && clock >= songAt) {
                 song = new Song();
                 mc.getSoundManager().play(song);
+                songEnd = clock + 20 * 120;                                                     // two minutes, then it fades and the hall is quiet for two to four
             }
             if (song != null) {
-                song.goal = 0.7F;
-                if (!in) {
+                song.goal = SONG_VOLUME;
+                if (!in || clock >= songEnd) {
+                    if (!song.over && in) songAt = clock + 20 * (120 + new java.util.Random().nextInt(120));
                     song.over = true;
                     if (song.isStopped()) song = null;
                 } else song.over = false;

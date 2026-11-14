@@ -52,6 +52,56 @@ public final class DelveAmbience {
             Map.entry("stone_labyrinth", new Air(List.of(l(MC + "ambient.warped_forest.loop", 0.7F)), List.of(MC + "ambient.cave"), List.of(MC + "ambient.warped_forest.additions"))));
     private static final Air DEFAULT = new Air(List.of(l(MC + "ambient.basalt_deltas.loop", 0.6F)), List.of(MC + "ambient.cave"), List.of());
 
+    /**
+     * Each set's music (2026-11-14, the owner: "you only play cave sounds, not actual music"): the pieces of the mod whose place the set resembles, Alex's Caves'
+     * biome music for its caves, Aquamirae's ice maze, Nether Expansion's and the Nether's own for the rest. One track now and then, eased in and left to end:
+     * never a loop. An event of a mod that is not installed is skipped.
+     */
+    private static final Map<String, List<String>> MUSIC = Map.ofEntries(
+            Map.entry("toxic", List.of(AC + "toxic_caves_music")),
+            Map.entry("magnetic", List.of(AC + "magnetic_caves_music")),
+            Map.entry("tomb", List.of(AC + "forlorn_hollows_music")),
+            Map.entry("frozen", List.of(AQ + "music.ice_maze_theme", AQ + "music.blizzard_theme")),
+            Map.entry("copper", List.of(NX + "music.nether.vent_mire")),
+            Map.entry("dwemer", List.of(AC + "abyssal_chasm_music", MC + "music.nether.basalt_deltas")),
+            Map.entry("sanctum", List.of(MC + "music.nether.soul_sand_valley")),
+            Map.entry("draugr", List.of(NX + "music.nether.soul_sand_valley.black_ice_glaciers")),
+            Map.entry("archaion", List.of(MC + "music.nether.basalt_deltas", AC + "primordial_caves_music")),
+            Map.entry("asterion", List.of(MC + "music.nether.nether_wastes", MC + "music.nether.crimson_forest")),
+            Map.entry("stone_labyrinth", List.of(NX + "music.nether.warped_forest", MC + "music.nether.warped_forest")));
+    private static final float MUSIC_VOLUME = 0.4F;
+
+    /** One piece of music: played once, eased in over ~10 s, quieter while a fight is on. */
+    static final class Track extends AbstractTickableSoundInstance {
+        Track(SoundEvent ev) {
+            super(ev, SoundSource.MUSIC, RandomSource.create());
+            looping = false;
+            delay = 0;
+            volume = 0.001F;
+            relative = true;
+            attenuation = SoundInstance.Attenuation.NONE;
+        }
+
+        @Override
+        public void tick() {
+            float goal = fighting ? MUSIC_VOLUME * 0.5F : MUSIC_VOLUME;
+            volume = Mth.clamp(goal > volume ? Math.min(goal, volume + 0.0015F) : Math.max(goal, volume - 0.006F), 0.001F, 1F);
+            if (!on) stop();
+        }
+
+        void end() {
+            stop();
+        }
+
+        @Override
+        public boolean canStartSilent() {
+            return true;
+        }
+    }
+
+    private static Track track;
+    private static int musicIn = 900;
+
     private static String set = "";
     private static boolean on, fighting;
     private static final List<Layer> LAYERS = new ArrayList<>();
@@ -116,6 +166,7 @@ public final class DelveAmbience {
         var mc = Minecraft.getInstance();
         boolean live = on && mc.level != null && mc.player != null && !mc.isPaused();
         if (!live) {
+            if (track != null && !on) track.end();
             for (Layer l : LAYERS) l.over = true;
             if (!on || mc.level == null) {
                 LAYERS.clear();
@@ -135,6 +186,7 @@ public final class DelveAmbience {
                 mc.getSoundManager().play(layer);
             }
             playing = set;
+            musicIn = 20 * (40 + mc.player.getRandom().nextInt(50));                          // the first piece after a minute or so
             moodIn = 100 + mc.player.getRandom().nextInt(200);
             extraIn = 60 + mc.player.getRandom().nextInt(200);
         } else {
@@ -144,6 +196,22 @@ public final class DelveAmbience {
                 Layer layer = new Layer(event(lp.event()), lp.vol());
                 LAYERS.set(i, layer);
                 mc.getSoundManager().play(layer);
+            }
+        }
+        if (track != null && track.isStopped()) {
+            track = null;
+            musicIn = 20 * (120 + mc.player.getRandom().nextInt(180));                         // then two to five quiet minutes
+        }
+        if (track == null && !fighting && --musicIn <= 0) {
+            List<SoundEvent> have = new ArrayList<>();
+            for (String id : MUSIC.getOrDefault(set, List.of())) {
+                SoundEvent ev = event(id);
+                if (ev != null) have.add(ev);
+            }
+            if (have.isEmpty()) musicIn = 20 * 600;
+            else {
+                track = new Track(have.get(mc.player.getRandom().nextInt(have.size())));
+                mc.getSoundManager().play(track);
             }
         }
         if (--moodIn <= 0) {

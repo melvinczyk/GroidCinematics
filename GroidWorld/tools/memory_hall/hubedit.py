@@ -195,7 +195,7 @@ def flame():
             if d == 0 or d > 3.2: continue
             q = (x + dx, y, z + dz)
             if d < 1.6:                                                    # the bed: embers and ash under a drift of ash
-                if solid((q[0], y - 1, q[2])): put((q[0], y - 1, q[2]), "groidcinematics:bs_embers" if (dx + dz) % 2 else "groidcinematics:bs_ash")
+                put((q[0], y - 1, q[2]), "groidcinematics:bs_embers" if (dx + dz) % 2 else "groidcinematics:bs_ash")   # always: a layer over air let the player fall (0.245.0)
                 if empty(q): put(q, "groidcinematics:bs_ash_layer[layers=%d]" % (2 if d < 1.2 else 1))
             elif 2.2 <= d <= 3.2 and empty(q) and solid((q[0], y - 1, q[2])):   # the ring
                 put(q, "groidcinematics:trials_tuff_brick_slab[type=bottom,waterlogged=false]")

@@ -195,3 +195,9 @@ Code: `memory/Duel.java` (rules, boss fix, clamp, summons), `memory/DuelMath.jav
 
 - Altar hints on the action bar (`Hall.hint`, `wants`, `nearHint`): what an altar takes, that the orb lies on it, to step onto it.
 - Firelink bowl: 12 floor holes round the bonfire (columns open down to y 1) filled in `hall.nbt`.
+
+## 0.245.0 (2026-11-14)
+
+- The bonfire's bed: a 1x3 strip of ash layer sat over air beside the fire (the player sank through it); ash blocks put under it in `hall.nbt` and `hubedit.py` now always lays the bed's floor.
+- The hall's song no longer loops all the time (`HallClient`): twenty quiet seconds after arriving, then it eases in over ~15 s at 0.3 volume (was 0.7), plays two minutes, fades out, and returns after two to four quiet minutes.
+- Delve music (`DelveAmbience.MUSIC`): each set plays its mod's own pieces (Alex's Caves biome music for Toxic, Magnetic, Tomb; Aquamirae's ice maze and blizzard themes for Frozen; Nether Expansion's vent mire, black ice glaciers and warped forest; the Nether's own for the rest), one track a few minutes apart, eased in, never in a fight, never a loop. The cave ambience stays under it.
