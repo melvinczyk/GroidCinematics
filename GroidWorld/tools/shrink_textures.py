@@ -17,14 +17,10 @@ from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources", "assets")
 DRY = "--dry" in sys.argv
 # path under assets/ (forward slashes) -> the longest side it may have
-HALVE = {
-    "groidcinematics/textures/cinder/entity/soul_of_cinder/soul_of_cinder.png": 1808,
-    "groidcinematics/textures/cinder/aj_rig/lightning_square.png": 4080,
-    "groidcinematics/textures/cinder/aj_rig/slb_nl_lightning/lightning_square.png": 4080,
-    "groidcinematics/textures/particle/monsterexpansion/shockwave_ring_particle.png": 512,
-}
+# Emptied 2026-11-14 (the owner: the downscaled textures, the Cinder bosses' above all, were restored at full size): nothing is scaled down any more.
+HALVE = {}
 TROPHY = "groidcinematics/textures/block/trophy/"
-TROPHY_MAX = 512
+TROPHY_MAX = 1 << 30   # no limit
 
 
 def premult_resize(im, size):
