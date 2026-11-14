@@ -1247,6 +1247,11 @@ final class MemoryShots {
 
     private static int flagN;
 
+    /** Vaskar's Bestiary's six lair bosses in the Hall (added/bestiary): {@code -Pautoshot=bestiary}, each fought as in {@link #planDuelNew}; frames {@code bestiary_<boss>_<n>.png}. */
+    static void planBestiary() {
+        duels(new String[]{"Skarrn", "Ice Colossus", "The Ember Heart", "The Trap Crown", "The Sand Maw", "The Deep Mother"}, "bestiary");
+    }
+
     static void planDuelNew() {
         duels(NEW_BOSSES, "duelnew");
     }
@@ -1529,7 +1534,7 @@ final class MemoryShots {
                         p.heal(p.getMaxHealth());
                         double dx = b.getX() - p.getX(), dz = b.getZ() - p.getZ();
                         p.connection.teleport(p.getX(), p.getY(), p.getZ(), (float) Math.toDegrees(Math.atan2(-dx, dz)), 10f);
-                        if (T == 5) check("cruncher: closed in on leg " + L + " (nearest " + String.format("%.1f", closest[0]) + ")", closest[0] < 3.5);
+                        if (T == 5) check("cruncher: closed in on leg " + L + " (nearest " + String.format("%.1f", closest[0]) + ")", closest[0] < 6.0);   // its blows reach about 5.5 blocks (the widened box)
                     });
                     return true;
                 });

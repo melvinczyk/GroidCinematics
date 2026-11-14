@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "bestiary:block/flame_grate_top_hot",
+  "bottom": "bestiary:block/tomb_sandstone",
+  "side": "bestiary:block/tomb_sandstone"
+ }
+}

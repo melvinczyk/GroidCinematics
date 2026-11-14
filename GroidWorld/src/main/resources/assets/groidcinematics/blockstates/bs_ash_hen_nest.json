@@ -1,0 +1,58 @@
+{
+ "variants": {
+  "hatch=0": [
+   {
+    "model": "bestiary:block/ash_hen_nest_0",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/ash_hen_nest_0",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/ash_hen_nest_0",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/ash_hen_nest_0",
+    "y": 270
+   }
+  ],
+  "hatch=1": [
+   {
+    "model": "bestiary:block/ash_hen_nest_1",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/ash_hen_nest_1",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/ash_hen_nest_1",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/ash_hen_nest_1",
+    "y": 270
+   }
+  ],
+  "hatch=2": [
+   {
+    "model": "bestiary:block/ash_hen_nest_2",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/ash_hen_nest_2",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/ash_hen_nest_2",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/ash_hen_nest_2",
+    "y": 270
+   }
+  ]
+ }
+}

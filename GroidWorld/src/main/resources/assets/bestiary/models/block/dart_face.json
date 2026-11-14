@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "bestiary:block/dart_face",
+  "side": "bestiary:block/tomb_sandstone",
+  "top": "bestiary:block/tomb_sandstone"
+ }
+}

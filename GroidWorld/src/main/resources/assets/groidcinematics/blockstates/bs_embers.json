@@ -1,0 +1,66 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "bestiary:block/embers"
+   },
+   {
+    "model": "bestiary:block/embers",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/embers",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/embers",
+    "y": 270
+   },
+   {
+    "model": "bestiary:block/embers1"
+   },
+   {
+    "model": "bestiary:block/embers1",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/embers1",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/embers1",
+    "y": 270
+   },
+   {
+    "model": "bestiary:block/embers2"
+   },
+   {
+    "model": "bestiary:block/embers2",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/embers2",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/embers2",
+    "y": 270
+   },
+   {
+    "model": "bestiary:block/embers3"
+   },
+   {
+    "model": "bestiary:block/embers3",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/embers3",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/embers3",
+    "y": 270
+   }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "bestiary:block/flame_grate"
+  },
+  "stage=1": {
+   "model": "bestiary:block/flame_grate_hot"
+  },
+  "stage=2": {
+   "model": "bestiary:block/flame_grate_hot"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "powered=false": {
+   "model": "bestiary:block/trip_stone"
+  },
+  "powered=true": {
+   "model": "bestiary:block/trip_stone_pressed"
+  }
+ }
+}

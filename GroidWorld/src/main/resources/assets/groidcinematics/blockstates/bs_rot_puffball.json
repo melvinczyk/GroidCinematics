@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "spent=false": {
+   "model": "bestiary:block/rot_puffball"
+  },
+  "spent=true": {
+   "model": "bestiary:block/rot_puffball_spent"
+  }
+ }
+}

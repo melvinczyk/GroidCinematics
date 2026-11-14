@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_four_turtle_eggs",
+ "textures": {
+  "all": "bestiary:block/cinder_iguana_eggs_1",
+  "particle": "bestiary:block/cinder_iguana_eggs_1"
+ }
+}

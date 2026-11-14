@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bestiary:block/dart_face"
+  },
+  "facing=east": {
+   "model": "bestiary:block/dart_face",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bestiary:block/dart_face",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bestiary:block/dart_face",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "variants": {
+  "hatch=0": [
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_0",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_0",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_0",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_0",
+    "y": 270
+   }
+  ],
+  "hatch=1": [
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_1",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_1",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_1",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_1",
+    "y": 270
+   }
+  ],
+  "hatch=2": [
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_2",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_2",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_2",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/cinder_iguana_eggs_2",
+    "y": 270
+   }
+  ]
+ }
+}

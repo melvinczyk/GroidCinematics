@@ -67,10 +67,11 @@ public final class Hall {
      * A boss's own mod arena built whole (OwnArenas): {@code kind} "structure" (a jigsaw structure {@code id}; its centre the {@code marker} it carries or
      * {@code local} in its first piece), "tree" (the Tree of Light's crown) or "minotaur" (Asterion's catacomb arena, delve/MinotaurBout). The player starts
      * {@code px, pz} from the centre, the boss {@code bx, bz}; {@code ownBoss}: the arena's own script brings the boss (the Cinder markers), so none is summoned.
+     * {@code terrain} (on a plain plot): "sand", a deep sand floor a burrower can swim in (the Sand Maw); "water", a deep pool in a stone shore (the Deep Mother).
      */
     record Own(String kind, @Nullable ResourceLocation id, @Nullable String marker, @Nullable BlockPos local, int px, int pz, int bx, int bz, boolean ownBoss) {}
 
-    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own, boolean pale) {
+    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own, boolean pale, String terrain) {
         public boolean sealed() {
             return boss == null || !ForgeRegistries.ENTITY_TYPES.containsKey(boss);
         }
@@ -84,7 +85,7 @@ public final class Hall {
         boolean ascended, pays;              // this fight: the Ascended form; a win pays (its first, or its first Ascended)
         @Nullable UUID loot;                 // a paying win's boss: its own drops go to the player
         long leaveAt = -1, start;
-        int slot = -1, gone;
+        int slot = -1, gone, idle;
         boolean awaiting;                   // its summon brings it later (the Devourer's ritual): looked for each tick, up to 20 s
         BlockPos arena;
         @Nullable Ground ground;
@@ -122,7 +123,7 @@ public final class Hall {
                         s.has("summon") ? s.get("summon").getAsString() : "", s.has("arena") && s.getAsJsonObject("arena").has("pieces") ? ground(s.getAsJsonObject("arena")) : null,
                         s.has("arena") && s.getAsJsonObject("arena").has("legend") ? s.getAsJsonObject("arena").get("legend").getAsString() : null,
                         s.has("arena") && s.getAsJsonObject("arena").has("kind") ? own(s.getAsJsonObject("arena")) : null,
-                        s.has("mood") && "pale".equals(s.get("mood").getAsString())));
+                        s.has("mood") && "pale".equals(s.get("mood").getAsString()), s.has("terrain") ? s.get("terrain").getAsString() : ""));
             }
         } catch (Exception ex) {
             GroidCinematics.LOG.error("[hall] cannot read memory/hall.json", ex);
@@ -556,7 +557,7 @@ public final class Hall {
             }
         } else {
             if (world) platform(mem, o, Blocks.DEEPSLATE_TILES.defaultBlockState());
-            else Arena.build(mem, o);
+            else Arena.build(mem, o, s.terrain);
             p.teleportTo(mem, o.getX() + 0.5, o.getY() + 1, o.getZ() + (world ? 20 : Arena.R - 4) + 0.5, 180f, 0f);
             boss = summon(mem, s, o.offset(0, 1, world ? -20 : -8));
         }
@@ -828,6 +829,14 @@ public final class Hall {
                 boolean own = com.groid.cinematics.added.exomech.ExoBoot.endsItself(v.fighting.boss);   // its own code says won or given up (ExoBoot.ended)
                 v.gone = b == null || !own && !b.isAlive() ? v.gone + 1 : 0;
                 if (v.ascended && b instanceof LivingEntity le && le.isAlive()) Ascend.tick(le);
+                if (b != null && now % 20 == 0) com.groid.cinematics.added.bestiary.BsBoot.engage(b, p);   // Skarrn grazes unless it has a foe: in a memory it always has one
+                if (b instanceof com.groid.cinematics.added.creaking.entity.CreakingBossfightEntity ck && now % 20 == 0) {   // the Cruncher drops its foe after each
+                    v.idle = ck.getTarget() == null ? v.idle + 1 : 0;                                                    // move (its own reset, left alone) and can
+                    if (v.idle >= 3 && p.isAlive()) {                                                                   // then sit idle: after 3 s it is given back
+                        ck.setTarget(p);
+                        v.idle = 0;
+                    }
+                }
                 if (v.gone >= 60 && own) lost(p, v, "");                    // gone without its own ending: never a win
                 else if (v.gone >= 60) won(p, v);                           // a death its event never showed: gone three seconds is a win
                 else if (now - v.start > FIGHT_LIMIT) lost(p, v, "");
