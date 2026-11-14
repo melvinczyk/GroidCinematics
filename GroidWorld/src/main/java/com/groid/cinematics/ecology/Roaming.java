@@ -44,6 +44,7 @@ public final class Roaming {
 
     public static void init() {
         MinecraftForge.EVENT_BUS.addListener(Roaming::tick);
+        Temper.init();
         com.groid.cinematics.core.command.CineCommand.branch(EcologyCommands::command);
     }
 

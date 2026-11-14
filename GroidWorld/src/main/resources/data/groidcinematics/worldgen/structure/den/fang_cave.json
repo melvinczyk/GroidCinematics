@@ -1,0 +1,22 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:snowy_plains",
+    "minecraft:ice_spikes",
+    "minecraft:snowy_slopes",
+    "minecraft:grove",
+    "minecraft:frozen_peaks"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/fang_cave",
+  "placement": "ground",
+  "sink": 2,
+  "resident": "groidcinematics:m3h_barioth",
+  "resident_pos": [
+    22,
+    4,
+    23
+  ]
+}

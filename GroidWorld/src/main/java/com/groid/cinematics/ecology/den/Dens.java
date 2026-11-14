@@ -187,6 +187,7 @@ public final class Dens {
             if (e instanceof Mob m) {
                 m.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.STRUCTURE, null, null);
                 m.setPersistenceRequired();
+                com.groid.cinematics.ecology.Temper.home(m, at);     // it keeps to its den (Temper)
             }
             e.addTag(RESIDENT_TAG);
             level.addFreshEntityWithPassengers(e);

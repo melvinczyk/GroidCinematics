@@ -1,0 +1,21 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:end_highlands",
+    "minecraft:end_midlands",
+    "minecraft:small_end_islands",
+    "minecraft:end_barrens"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "groidcinematics:den/under_roost",
+  "placement": "floating",
+  "sink": 0,
+  "resident": "groidcinematics:antarchy_nightmare",
+  "resident_pos": [
+    22,
+    19,
+    22
+  ]
+}

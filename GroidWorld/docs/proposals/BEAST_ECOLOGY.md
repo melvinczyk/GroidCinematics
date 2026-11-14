@@ -11,7 +11,8 @@ world stays as the pack has it. Every beast is a 800-1,500 health boss with a re
 - A beast is **found before it is fought**: tracks, kills, scorch, a sound, a den. Evidence first, the beast second.
 - A beast lives **where its body makes sense**: fliers have height and perches, swimmers water, burrowers tunnels, giants room.
 - **Few and memorable** over many and samey. A far-out trip should meet a beast now and then, not every minute.
-- Rewards fit the creature (a hoarder hoards, a grazer leaves nothing but its ground), never the same chest everywhere.
+- A den's reward is its beast (owner, 2026-11-14): finding it and killing it. Dens hold remains, not loot.
+- Beasts are **hostile to everything** and hard for anything but a player to hurt: they hunt the land round their dens empty (Temper, below).
 - No text, no quest log. The place says how it works.
 
 ## 1. Null cracks (built, small on purpose)
@@ -26,7 +27,7 @@ Not decided and not needed now: whether the null mobs drop anything special.
 
 | | What it is in the world | What the player does with it |
 |---|---|---|
-| **Den** | A place the beast lives: a home with evidence of it (kills, marks, its materials), a nest or lair, and something it keeps. One den, one resident. | Find it (often from the signs around it), get in, take what it keeps; the resident is home or comes home. |
+| **Den** | A place the beast lives: a home with evidence of it (kills, marks, remains), a nest or lair. One den, one resident, always home. **Not a treasure room** (owner, 2026-11-14): no chests, no ore or metal to take. | Find it (often from the signs around it) and kill the beast. The fight is the reward. |
 | **Roams** | The beast moves through its habitat: by its hours, alone or with its kind, among its prey. | Meet it on the road; avoid it, follow it, or fight it. |
 | **Calamity** | One of a kind in the world's eyes: signs long before the sight, a sight long before the fight, a place or a condition of its own. Each is handled its own way (section 4). Calamities never roam at random. | Notice the signs, decide to go after it. |
 
@@ -176,6 +177,18 @@ outposts and Philips' ruins for scale), then a massing study like the dens, owne
   roamer's entity resolves; are you far out), `/groid roam summon <beast>`.
 - **Den studies**: `tools/dens/dens.py`.
 
+## Temper (built 0.234.0): how a wild beast behaves
+
+Owner, 2026-11-14: beasts are super hostile, other mobs can hardly hurt them, they wander their dens hunting and terrorise the land.
+`ecology/Temper.java`, for every den resident and roamer:
+- **Hunts everything.** A player within 40 blocks is its target first; with none, the nearest other living thing within 24 (cattle, villagers,
+  monsters; not other beasts, except the Popo herds, which are prey). Popo do not hunt.
+- **Only a player hurts it properly.** Damage from mobs, other beasts and the world is cut to a tenth (players, their pets and projectiles deal full);
+  it never chokes in a wall or a crowd. In game a zombie's 50 took 0.04 health off Arzuros where a player's 50 took 0.9 (its armour does the rest).
+- **A resident keeps to its den.** It patrols within 24 blocks of home, hunts up to 56 from it, drops a chase that drags past 72 and walks home.
+  Roamers wander free.
+- In game: Arzuros killed 7 of the 8 animals set round it (5 cows, 3 zombies) in 30 s, Barroth all 8.
+
 ## Built (0.233.0): the three dens in the world
 
 - `ecology/den/Dens.java`: structure type `groidcinematics:den` (one template placed whole; only past the orb distance of its dimension; `ground`:
@@ -184,13 +197,25 @@ outposts and Philips' ruins for scale), then a massing study like the dens, owne
   **resident** in the chunk that holds it (persistent, tag `groid_den_resident`, untouched by the roaming sweep).
 - Data: `structures/den/*.nbt` (from `dens.py --nbt`, with real lava and loot tables in every chest), `worldgen/structure/den/*.json` (biomes,
   resident and its spot), `worldgen/structure_set/den_*.json` (random spread: eyrie every 40 chunks, caldera 56, cherry 48),
-  `loot_tables/chests/den/*.json` (each den's own: the eyrie's gold, feathers and fire; the caldera's gold, scrap, a snout trim; the cherry's amethyst,
-  pearls, rarely an elytra; far out, the orb loot modifier adds orbs as in any chest).
+  (0.234.0: the chests, gold, netherite and egg are gone; the hoards are remains: bones and skulls. No den loot tables.)
 - | Den | Biomes | Resident |
   |---|---|---|
   | Rathalos Eyrie | windswept hills, gravelly hills, windswept forest, meadow, savanna plateau, stony peaks | Rathalos (MHEF) |
   | Kinghog Caldera | nether wastes, crimson forest, basalt deltas | Kinghog |
   | Nostarion's Great Cherry | end highlands, midlands, barrens, small islands | Nostarion |
+## Built (0.234.0): five more dens
+
+| Den | Beast | Dim, biomes | What it is |
+|---|---|---|---|
+| Honey Hollow | Arzuros | forests, flower and birch forests | a great hollow oak over a trampled clearing: hives in the crown, honey down claw-scored bark, a bed of moss inside, a pushed-over trunk, berry bushes |
+| Mud Wallow | Barroth | badlands | a terraced bowl of banded terracotta round a mud wallow with puddles; a terracotta wall with a V knocked through it, rubble below; a carcass sunk to its ribs |
+| Fang Ice Cave | Barioth | snowy plains, ice spikes, slopes, grove, frozen peaks | a snowbound knoll with bare rock on its steep faces; ice fangs hang over the mouth like jaws; inside a dome floored with slick packed and blue ice, ice teeth from the roof, blue-ice skylights, a Popo frozen behind clear ice |
+| Ore Gnawings | Uragaan | basalt deltas, nether wastes (Nether floor) | a basalt massif bored with round tunnels its own width (south mouth, a west loop, an east climb to a high exit) round a polished chamber; ore veins and bites only inside |
+| Under-Roost | Nightmare | outer End | an outer island with a black nest cup of obsidian hung beneath it on four stalks, chorus hanging into it; a shaft through the island drops into the cup |
+
+All five placed in game with their residents home. Still to build from the table: Plesioth, Nargacuga, Zamtrios, Rhenokaika, Basarios,
+Tetsucabra, Anjanath, Jyuratodus, Great Jagras, Zinogre, Great Girros, Leivekilth, Skrythe.
+
 - Test: `./gradlew runClient -Pautoshot=dens` places each den far out with `/place structure` and shoots it (`grep denstest`). All three placed,
   each with its resident home. `/place` skips terrain adaptation (`beard_box` for the eyrie and caldera), so a naturally generated one sits a little
   better on the ground than the test frames show. How often they turn up naturally is set by the spacing above and not yet walked in game.

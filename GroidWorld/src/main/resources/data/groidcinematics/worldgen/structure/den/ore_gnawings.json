@@ -1,0 +1,19 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:basalt_deltas",
+    "minecraft:nether_wastes"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/ore_gnawings",
+  "placement": "nether_floor",
+  "sink": 3,
+  "resident": "groidcinematics:m3h_uragaan",
+  "resident_pos": [
+    23,
+    4,
+    23
+  ]
+}
