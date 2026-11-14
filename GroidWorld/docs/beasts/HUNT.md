@@ -4,6 +4,10 @@ Design, 2026-11-14 (owner's brief): every gem-fed beast (all 51 of the roster in
 fights as a body, not a health bar: parts you aim at, a stance you break, wounds you can see, a limp, a flight, a last stand. **The same underlying system for all of them**,
 whatever their tier; a calamity just has more parts, more stance and more acts. Damage numbers and scaling come later (`docs/proposals/FAR_PRESSURE.md`); this is the body.
 
+**Decided (owner, 2026-11-14):** wounds are our own per-part renderer (no Visual Health code or art); **Zinogre** is the pilot; a losing beast **flees to its den, sleeps, and heals some
+health (never its breaks)**; severed parts drop as **trophies only** (no stats, no crafting yet). Reaction clips extend `tools/gen_beast_anims.py` (its body-plan templates and `ROLES`
+already cover most families with `g_flinch`, `g_alert`, hops, trot, strafe, turns, idles).
+
 ## 0. What exists today (read from the code)
 
 | Family | Parts | Reactions |
