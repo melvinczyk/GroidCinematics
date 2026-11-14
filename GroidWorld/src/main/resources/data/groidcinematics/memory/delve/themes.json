@@ -2164,6 +2164,34 @@
           "cost": 2,
           "min": 0,
           "weight": 5
+        },
+        {
+          "entity": "groidcinematics:aspis_twin_shield",
+          "role": "defender",
+          "cost": 5,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:stymphalian_harpy",
+          "role": "flyer",
+          "cost": 4,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:bronze_cicada",
+          "role": "support",
+          "cost": 3,
+          "min": 0,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:maze_scorpion",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
         }
       ],
       "elites": [
@@ -2171,7 +2199,8 @@
         "eeeabsmobs:immortal_executioner",
         "alexsmobs:centipede_head",
         "twilightforest:minotaur",
-        "eeeabsmobs:immortal_knight"
+        "eeeabsmobs:immortal_knight",
+        "groidcinematics:aspis_twin_shield"
       ],
       "boss_room": "bull_gate",
       "flow": {

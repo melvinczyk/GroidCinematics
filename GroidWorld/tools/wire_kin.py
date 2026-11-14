@@ -15,11 +15,15 @@ G = 'groidcinematics:'
 FAMILIES = {
     'archaion': [('shriekwing', 'flyer', 3, 0, 6, False), ('resonant_custodian', 'defender', 5, 1, 4, True), ('gibbeted', 'disruptor', 4, 0, 5, False),
                  ('echo_reliquary', 'summoner', 5, 1, 3, False)],
+    'asterion': [('aspis_twin_shield', 'defender', 5, 1, 4, True), ('stymphalian_harpy', 'flyer', 4, 0, 5, False), ('bronze_cicada', 'support', 3, 0, 4, False),
+                 ('maze_scorpion', 'skirmisher', 3, 0, 6, False)],
 }
 
 NAMES = {
     'shriekwing': 'Shriekwing', 'resonant_custodian': 'Resonant Custodian', 'gibbeted': 'The Gibbeted', 'echo_reliquary': 'Echo Reliquary',
     'hollowmaw': 'The Hollowmaw',
+    'aspis_twin_shield': 'Aspis Twin-Shield', 'stymphalian_harpy': 'Stymphalian Harpy', 'bronze_cicada': 'Bronze Cicada', 'maze_scorpion': 'Maze Scorpion',
+    'arachne': 'Arachne, the Thread-Weaver',
 }
 
 

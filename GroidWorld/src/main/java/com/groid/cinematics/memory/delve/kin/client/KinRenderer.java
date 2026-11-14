@@ -76,5 +76,10 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         e.registerEntityRenderer(KinFoes.GIBBETED.get(), c -> new KinRenderer<>(c, "gibbeted", 1.0f, 0.4f, false));
         e.registerEntityRenderer(KinFoes.ECHO_RELIQUARY.get(), c -> new KinRenderer<>(c, "echo_reliquary", 1.5f, 0.8f, true));
         e.registerEntityRenderer(KinFoes.HOLLOWMAW.get(), c -> new KinRenderer<>(c, "hollowmaw", 1.7f, 1.4f, true));
+        e.registerEntityRenderer(KinFoes.ASPIS_TWIN_SHIELD.get(), c -> new KinRenderer<>(c, "aspis_twin_shield", 0.62f, 0.6f, false));
+        e.registerEntityRenderer(KinFoes.STYMPHALIAN_HARPY.get(), c -> new KinRenderer<>(c, "stymphalian_harpy", 0.75f, 0.4f, false));
+        e.registerEntityRenderer(KinFoes.BRONZE_CICADA.get(), c -> new KinRenderer<>(c, "bronze_cicada", 1.2f, 0.4f, true));
+        e.registerEntityRenderer(KinFoes.MAZE_SCORPION.get(), c -> new KinRenderer<>(c, "maze_scorpion", 1.2f, 0.8f, true));
+        e.registerEntityRenderer(KinFoes.ARACHNE.get(), c -> new KinRenderer<>(c, "arachne", 2.2f, 1.6f, true));
     }
 }

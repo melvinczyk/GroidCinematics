@@ -163,6 +163,8 @@ variants = [
  # ---- the wave-3 set mobs (docs/delve/KIN.md): their own moves lead, a light kit on top, rarely ----
  v("keep_hollowmaw", "The Hollowmaw", "Glutton of the Keep", G + "hollowmaw", "miniboss", "sculk", ["field"],
    [ph(0.5, "It hungers.", ["barrage"], hazard=True, adds=2)], every=160),
+ v("maze_arachne", "Arachne", "The Thread-Weaver", G + "arachne", "miniboss", "bronze", ["field"],
+   [ph(0.5, "Her web catches fire.", ["barrage"], hazard=True)], every=160),
  v("keep_warden_old", "The Keep's Warden", "Blind, and Listening", "minecraft:warden", "boss", "sculk", ["nova", "field"],
    [ph(0.5, "The keep goes silent.", ["storm"], hazard=True)]),
  v("keep_warden", "Twisted Warden", "Echo of the Deep", "ydtwo:twisted_warden", "boss", "sculk", ["nova", "lance", "barrage"],
@@ -363,7 +365,7 @@ rosters = {
  "archaion": {"element": "sculk", "minibosses": ["keep_hollowmaw", "sculkbound_gladiator", "keep_sentinel", "keep_forsaken", "keep_wretch"], "guardians": ["keep_hollowmaw", "sculkbound_gladiator", "keep_sentinel"], "bosses": [],
               "nemeses": ["keep_warden_old", "keep_warden"],
               "squads": common(["Guard Line", "Zealot's Chant", "Brave Raid", "Haunted Host", "Watcher's Snare", "Slated Pack", "Wight Gallery", "Sentinel's Guard"])},
- "asterion": {"element": "bronze", "minibosses": ["brazen_prowler", "maze_beheaded", "maze_mutant_skeleton", "maze_hercules"], "guardians": ["brazen_prowler", "maze_beheaded"], "bosses": [],
+ "asterion": {"element": "bronze", "minibosses": ["maze_arachne", "brazen_prowler", "maze_beheaded", "maze_mutant_skeleton", "maze_hercules"], "guardians": ["maze_arachne", "brazen_prowler", "maze_beheaded"], "bosses": [],
               "nemeses": ["maze_minoshroom", "maze_minoshroomtaur"],
               "squads": common(["Goblin Line", "Acolyte's Rite", "Revenant Raid", "Shaman's Host", "Chain Snare", "Ghoul Pack", "Archer Lofts", "Knight's Guard"])},
  "draugr": {"element": "frost", "minibosses": ["barrow_aptrgangr", "draugr_overlord", "draugr_jarl", "draugr_wraith_lord", "draugr_frost_volva", "draugr_skull_herald"], "guardians": ["barrow_aptrgangr", "draugr_overlord"], "bosses": [], "nemeses": ["barrow_king"],

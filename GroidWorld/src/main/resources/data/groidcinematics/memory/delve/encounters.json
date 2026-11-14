@@ -1309,6 +1309,28 @@
       ]
     },
     {
+      "id": "maze_arachne",
+      "name": "Arachne",
+      "title": "The Thread-Weaver",
+      "entity": "groidcinematics:arachne",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Her web catches fire.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "keep_warden_old",
       "name": "The Keep's Warden",
       "title": "Blind, and Listening",
@@ -5536,12 +5558,14 @@
     "asterion": {
       "element": "bronze",
       "minibosses": [
+        "maze_arachne",
         "brazen_prowler",
         "maze_beheaded",
         "maze_mutant_skeleton",
         "maze_hercules"
       ],
       "guardians": [
+        "maze_arachne",
         "brazen_prowler",
         "maze_beheaded"
       ],

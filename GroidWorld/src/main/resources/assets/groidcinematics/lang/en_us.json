@@ -2940,5 +2940,10 @@
   "entity.groidcinematics.resonant_custodian": "Resonant Custodian",
   "entity.groidcinematics.gibbeted": "The Gibbeted",
   "entity.groidcinematics.echo_reliquary": "Echo Reliquary",
-  "entity.groidcinematics.hollowmaw": "The Hollowmaw"
+  "entity.groidcinematics.hollowmaw": "The Hollowmaw",
+  "entity.groidcinematics.aspis_twin_shield": "Aspis Twin-Shield",
+  "entity.groidcinematics.stymphalian_harpy": "Stymphalian Harpy",
+  "entity.groidcinematics.bronze_cicada": "Bronze Cicada",
+  "entity.groidcinematics.maze_scorpion": "Maze Scorpion",
+  "entity.groidcinematics.arachne": "Arachne, the Thread-Weaver"
 }

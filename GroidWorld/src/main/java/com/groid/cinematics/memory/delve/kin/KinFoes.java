@@ -40,6 +40,13 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<EchoReliquary>> ECHO_RELIQUARY = add("echo_reliquary", EchoReliquary::new, 1.5f, 1.4f, EchoReliquary::attributes);
     public static final RegistryObject<EntityType<Hollowmaw>> HOLLOWMAW = add("hollowmaw", Hollowmaw::new, 2.4f, 3.0f, Hollowmaw::attributes);
 
+    // ---- the Labyrinth of Asterion ----
+    public static final RegistryObject<EntityType<AspisTwinShield>> ASPIS_TWIN_SHIELD = add("aspis_twin_shield", AspisTwinShield::new, 0.9f, 2.1f, AspisTwinShield::attributes);
+    public static final RegistryObject<EntityType<StymphalianHarpy>> STYMPHALIAN_HARPY = add("stymphalian_harpy", StymphalianHarpy::new, 0.8f, 1.6f, StymphalianHarpy::attributes);
+    public static final RegistryObject<EntityType<BronzeCicada>> BRONZE_CICADA = add("bronze_cicada", BronzeCicada::new, 0.9f, 1.0f, BronzeCicada::attributes);
+    public static final RegistryObject<EntityType<MazeScorpion>> MAZE_SCORPION = add("maze_scorpion", MazeScorpion::new, 1.6f, 1.2f, MazeScorpion::attributes);
+    public static final RegistryObject<EntityType<Arachne>> ARACHNE = add("arachne", Arachne::new, 3.0f, 2.4f, Arachne::attributes);
+
     private KinFoes() {}
 
     public static void init(IEventBus modBus) {

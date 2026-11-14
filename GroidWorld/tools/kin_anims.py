@@ -143,5 +143,101 @@ def hollowmaw():
             clip('stagger', 2.0, True, stagger), clip('death', 2.0, 'hold_on_last_frame', death)]
 
 
+# ---------------------------------------------------------------- The Labyrinth of Asterion ----------------------------------------------------------------
+
+GUARD_L, GUARD_R = [70, 60, 10], [70, -60, -10]
+
+
+def aspis_twin_shield():
+    """Host clips: idle, walk, spew. Ours: guard (both shields turned to the front, held), guard_walk, bash (from the guard, both shields
+    driven forward at 0.4 s), death."""
+    guard = {'leftarm': {'rotation': pose((0, Z), (0.3, GUARD_L), (0.5, GUARD_L))}, 'rightarm': {'rotation': pose((0, Z), (0.3, GUARD_R), (0.5, GUARD_R))},
+             'torso': {'rotation': pose((0, Z), (0.3, [-8, 0, 0]), (0.5, [-8, 0, 0]))}, 'head': {'rotation': pose((0, Z), (0.3, [6, 0, 0]), (0.5, [6, 0, 0]))}}
+    gw = {'leftarm': {'rotation': hold(GUARD_L, 1.0)}, 'rightarm': {'rotation': hold(GUARD_R, 1.0)}, 'torso': {'rotation': wave([2, 3, 0], 1.0, base=(-8, 0, 0))},
+          'head': {'rotation': hold([6, 0, 0], 1.0)}, 'leftleg': {'rotation': wave([22, 0, 0], 1.0)}, 'rightleg': {'rotation': wave([-22, 0, 0], 1.0)},
+          'all': {'position': wave([0, -0.6, 0], 1.0, 2, phase=1.57)}}
+    bash = {'leftarm': {'rotation': pose((0, GUARD_L), (0.25, [55, 70, 20]), (0.4, [92, 40, 0]), (0.6, [85, 45, 4]), (0.8, GUARD_L))},
+            'rightarm': {'rotation': pose((0, GUARD_R), (0.25, [55, -70, -20]), (0.4, [92, -40, 0]), (0.6, [85, -45, -4]), (0.8, GUARD_R))},
+            'torso': {'rotation': pose((0, [-8, 0, 0]), (0.25, [4, 0, 0]), (0.4, [-20, 0, 0]), (0.8, [-8, 0, 0]))},
+            'all': {'position': pose((0, Z), (0.25, [0, 0, 1.5]), (0.4, [0, -0.5, -4]), (0.8, Z))},
+            'leftleg': {'rotation': pose((0, Z), (0.4, [-24, 0, 0]), (0.8, Z))}, 'rightleg': {'rotation': pose((0, Z), (0.4, [18, 0, 0]), (0.8, Z))}}
+    death = {'all': {'position': pose((0, Z), (0.4, [0, -2, 0]), (1.0, [0, -14, 6]), (1.6, [0, -16, 8]))},
+             'torso': {'rotation': pose((0, Z), (0.4, [-14, 0, 0]), (1.0, [60, 0, 8]), (1.6, [80, 0, 10]))},
+             'leftarm': {'rotation': pose((0, Z), (1.0, [-40, 0, 30]), (1.6, [-50, 0, 40]))}, 'rightarm': {'rotation': pose((0, Z), (1.0, [-40, 0, -30]), (1.6, [-50, 0, -40]))},
+             'leftleg': {'rotation': pose((0, Z), (1.0, [80, 0, 0]), (1.6, [85, 0, 0]))}, 'rightleg': {'rotation': pose((0, Z), (1.0, [76, 0, 0]), (1.6, [82, 0, 0]))}}
+    return [clip('guard', 0.5, 'hold_on_last_frame', guard), clip('guard_walk', 1.0, True, gw), clip('bash', 0.8, False, bash),
+            clip('death', 1.6, 'hold_on_last_frame', death)]
+
+
+def stymphalian_harpy():
+    """Host clips: idle, walk. Ours: fly (wings beating, legs trailing), volley (wings swept forward, shedding feathers at 0.5 s), death."""
+    fly = {'leftwing': {'rotation': wave([0, 32, 0], 0.6)}, 'rightwing': {'rotation': wave([0, -32, 0], 0.6)},
+           'leftleg': {'rotation': hold([-30, 0, 0], 0.6)}, 'rightleg': {'rotation': hold([-30, 0, 0], 0.6)},
+           'torso': {'rotation': wave([3, 0, 0], 0.6, phase=1.0, base=(12, 0, 0))}, 'all': {'position': wave([0, 1.2, 0], 0.6, phase=1.57)}}
+    volley = {'leftwing': {'rotation': pose((0, Z), (0.3, [0, 50, 0]), (0.5, [0, -40, 0]), (0.7, [0, -30, 0]), (1.0, Z))},
+              'rightwing': {'rotation': pose((0, Z), (0.3, [0, -50, 0]), (0.5, [0, 40, 0]), (0.7, [0, 30, 0]), (1.0, Z))},
+              'torso': {'rotation': pose((0, Z), (0.3, [-12, 0, 0]), (0.5, [20, 0, 0]), (1.0, Z))},
+              'head': {'rotation': pose((0, Z), (0.3, [14, 0, 0]), (0.5, [-10, 0, 0]), (1.0, Z))},
+              'leftleg': {'rotation': hold([-30, 0, 0], 1.0)}, 'rightleg': {'rotation': hold([-30, 0, 0], 1.0)}}
+    death = {'all': {'position': pose((0, Z), (0.5, [0, -6, 0]), (1.2, [0, -14, 0]), (1.5, [0, -14, 0]))},
+             'torso': {'rotation': pose((0, Z), (0.5, [30, 0, 20]), (1.2, [80, 0, 40]), (1.5, [80, 0, 40]))},
+             'leftwing': {'rotation': pose((0, Z), (1.2, [0, -60, 30]), (1.5, [0, -60, 30]))}, 'rightwing': {'rotation': pose((0, Z), (1.2, [0, 60, -30]), (1.5, [0, 60, -30]))}}
+    return [clip('fly', 0.6, True, fly), clip('volley', 1.0, False, volley), clip('death', 1.5, 'hold_on_last_frame', death)]
+
+
+def bronze_cicada():
+    """Host clips: spawn, idle, attack. Ours: sing (the drum pulsing, wings a blur, held while it mends), death."""
+    sing = {'leftwing': {'rotation': wave([0, 0, 25], 0.2, 1)}, 'rightwing': {'rotation': wave([0, 0, -25], 0.2, 1)},
+            'torso': {'position': wave([0, 0.3, 0], 0.4, 2)}, 'all': {'position': wave([0, 1.0, 0], 1.6, 1)}}
+    sing['leftwing']['rotation'] = wave([0, 0, 25], 1.6, 8)
+    sing['rightwing']['rotation'] = wave([0, 0, -25], 1.6, 8)
+    death = {'all': {'position': pose((0, Z), (0.4, [0, 1, 0]), (1.0, [0, -10, 0]), (1.3, [0, -10, 0])),
+                     'rotation': pose((0, Z), (1.0, [0, 0, 160]), (1.3, [0, 0, 180]))}}
+    return [clip('sing', 1.6, True, sing), clip('death', 1.3, 'hold_on_last_frame', death)]
+
+
+def maze_scorpion():
+    """Host clips: walk, idle, attack. Ours: sting (the tail cocks back, then strikes over the head at 0.5 s), pinch (the claws snap shut at
+    0.3 s), death."""
+    sting = {'stinger': {'rotation': pose((0, Z), (0.35, [18, 0, 0]), (0.5, [-55, 0, 0]), (0.65, [-50, 0, 0]), (0.9, Z))},
+             'stringertorso': {'rotation': pose((0, Z), (0.35, [10, 0, 0]), (0.5, [-30, 0, 0]), (0.9, Z))},
+             'head': {'rotation': pose((0, Z), (0.35, [6, 0, 0]), (0.5, [-6, 0, 0]), (0.9, Z))}}
+    pinch = {'arml': {'rotation': pose((0, Z), (0.15, [0, 25, 0]), (0.3, [0, -20, 0]), (0.6, Z))},
+             'armr': {'rotation': pose((0, Z), (0.15, [0, -25, 0]), (0.3, [0, 20, 0]), (0.6, Z))},
+             'head': {'rotation': pose((0, Z), (0.15, [8, 0, 0]), (0.3, [-4, 0, 0]), (0.6, Z))}}
+    sink = pose((0, Z), (0.5, [0, 1, 0]), (1.2, [0, -3, 0]))
+    death = {'torso': {'position': sink}, 'head': {'position': sink, 'rotation': pose((0, Z), (1.2, [-12, 0, 0]))},
+             'stinger': {'position': sink, 'rotation': pose((0, Z), (0.5, [20, 0, 0]), (1.2, [-35, 0, 0]))},
+             'leftlegs': {'position': sink, 'rotation': pose((0, Z), (1.2, [0, 0, 25]))}, 'rightlegs': {'position': sink, 'rotation': pose((0, Z), (1.2, [0, 0, -25]))},
+             'arml': {'position': sink, 'rotation': pose((0, Z), (1.2, [-15, 0, 15]))}, 'armr': {'position': sink, 'rotation': pose((0, Z), (1.2, [-15, 0, -15]))}}
+    return [clip('sting', 0.9, False, sting), clip('pinch', 0.6, False, pinch), clip('death', 1.2, 'hold_on_last_frame', death)]
+
+
+def arachne():
+    """Host clips: idle, walk, sprint. Ours: roar (rears up, the intro), spin (abdomen up, a strand loosed at 0.6 s), bite (lunge, 0.4 s),
+    stomp (rears and brings both fore legs down at 0.6 s), ignite (rears and shudders: the web burns), stagger (held by code), death."""
+    rear = lambda a: {'body': {'rotation': a}}
+    roar = {'body': {'rotation': pose((0, Z), (0.6, [28, 0, 0]), (1.4, [26, 0, 0]), (2.0, Z)), 'position': pose((0, Z), (0.6, [0, 2, 2]), (1.4, [0, 2, 2]), (2.0, Z))},
+            'leftleg1': {'rotation': pose((0, Z), (0.6, [40, 0, -20]), (1.0, [20, 0, -10]), (1.4, [40, 0, -20]), (2.0, Z))},
+            'rightleg1': {'rotation': pose((0, Z), (0.6, [40, 0, 20]), (1.0, [20, 0, 10]), (1.4, [40, 0, 20]), (2.0, Z))}}
+    spin = {'buttox': {'rotation': pose((0, Z), (0.4, [-30, 0, 0]), (0.6, [-38, 0, 0]), (0.9, [-20, 0, 0]), (1.2, Z))},
+            'body': {'rotation': pose((0, Z), (0.4, [-8, 0, 0]), (0.6, [-6, 0, 0]), (1.2, Z))}}
+    bite = {'head': {'rotation': pose((0, Z), (0.2, [18, 0, 0]), (0.4, [-14, 0, 0]), (0.7, Z))},
+            'body': {'position': pose((0, Z), (0.2, [0, 0, 2]), (0.4, [0, -0.5, -5]), (0.7, Z)), 'rotation': pose((0, Z), (0.2, [8, 0, 0]), (0.4, [-6, 0, 0]), (0.7, Z))}}
+    stomp = {'body': {'rotation': pose((0, Z), (0.45, [30, 0, 0]), (0.6, [-6, 0, 0]), (1.0, Z)), 'position': pose((0, Z), (0.45, [0, 3, 2]), (0.6, [0, -1, -2]), (1.0, Z))},
+             'leftleg1': {'rotation': pose((0, Z), (0.45, [60, 0, -30]), (0.6, [-10, 0, 10]), (1.0, Z))},
+             'rightleg1': {'rotation': pose((0, Z), (0.45, [60, 0, 30]), (0.6, [-10, 0, -10]), (1.0, Z))},
+             'leftleg2': {'rotation': pose((0, Z), (0.45, [30, 0, -15]), (0.6, Z))}, 'rightleg2': {'rotation': pose((0, Z), (0.45, [30, 0, 15]), (0.6, Z))}}
+    ignite = {'body': {'rotation': pose((0, Z), (0.4, [24, 0, 0]), (1.1, [24, 0, 0]), (1.5, Z)), 'position': wave([0.6, 0, 0.6], 1.5, 6)},
+              'buttox': {'rotation': wave([4, 0, 6], 1.5, 5)}}
+    stagger = {'body': {'rotation': wave([3, 4, 5], 2.0, base=(-10, 0, 0)), 'position': wave([0, 0.5, 0], 2.0, base=(0, -2.5, 0))},
+               'head': {'rotation': wave([6, 6, 0], 2.0, phase=1.0, base=(-14, 0, 0))}}
+    death = {'body': {'position': pose((0, Z), (0.5, [0, 1, 0]), (1.4, [0, -6, 0]), (2.0, [0, -6, 0])), 'rotation': pose((0, Z), (1.4, [-10, 0, 10]), (2.0, [-10, 0, 10]))},
+             'leftlegs': {'rotation': pose((0, Z), (1.4, [0, 0, 30]), (2.0, [0, 0, 34]))}, 'rightlegs': {'rotation': pose((0, Z), (1.4, [0, 0, -30]), (2.0, [0, 0, -34]))}}
+    return [clip('roar', 2.0, False, roar), clip('spin', 1.2, False, spin), clip('bite', 0.7, False, bite), clip('stomp', 1.0, False, stomp),
+            clip('ignite', 1.5, False, ignite), clip('stagger', 2.0, True, stagger), clip('death', 2.0, 'hold_on_last_frame', death)]
+
+
 ANIMS = {'shriekwing': shriekwing, 'resonant_custodian': resonant_custodian, 'gibbeted': gibbeted, 'echo_reliquary': echo_reliquary,
-         'hollowmaw': hollowmaw}
+         'hollowmaw': hollowmaw, 'aspis_twin_shield': aspis_twin_shield, 'stymphalian_harpy': stymphalian_harpy, 'bronze_cicada': bronze_cicada,
+         'maze_scorpion': maze_scorpion, 'arachne': arachne}
