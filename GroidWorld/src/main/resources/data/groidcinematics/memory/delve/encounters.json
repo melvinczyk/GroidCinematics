@@ -1286,6 +1286,29 @@
       ]
     },
     {
+      "id": "keep_hollowmaw",
+      "name": "The Hollowmaw",
+      "title": "Glutton of the Keep",
+      "entity": "groidcinematics:hollowmaw",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It hungers.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "keep_warden_old",
       "name": "The Keep's Warden",
       "title": "Blind, and Listening",
@@ -5207,12 +5230,14 @@
     "archaion": {
       "element": "sculk",
       "minibosses": [
+        "keep_hollowmaw",
         "sculkbound_gladiator",
         "keep_sentinel",
         "keep_forsaken",
         "keep_wretch"
       ],
       "guardians": [
+        "keep_hollowmaw",
         "sculkbound_gladiator",
         "keep_sentinel"
       ],

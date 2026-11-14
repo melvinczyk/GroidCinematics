@@ -160,6 +160,9 @@ variants = [
    [ph(0.5, "It screams.", ["pull"], hazard=True)], bar=False),
  v("keep_wretch", "Wretch", "Blind, and Hunting", "skarrier_mobs:wretch", "miniboss", "sculk", ["nova", "pull"],
    [ph(0.5, "It has your scent.", ["field"], hazard=True)]),
+ # ---- the wave-3 set mobs (docs/delve/KIN.md): their own moves lead, a light kit on top, rarely ----
+ v("keep_hollowmaw", "The Hollowmaw", "Glutton of the Keep", G + "hollowmaw", "miniboss", "sculk", ["field"],
+   [ph(0.5, "It hungers.", ["barrage"], hazard=True, adds=2)], every=160),
  v("keep_warden_old", "The Keep's Warden", "Blind, and Listening", "minecraft:warden", "boss", "sculk", ["nova", "field"],
    [ph(0.5, "The keep goes silent.", ["storm"], hazard=True)]),
  v("keep_warden", "Twisted Warden", "Echo of the Deep", "ydtwo:twisted_warden", "boss", "sculk", ["nova", "lance", "barrage"],
@@ -357,7 +360,7 @@ rosters = {
  "toxic": {"element": "toxic", "minibosses": ["blighted_executioner", "containment_prowler", "cave_brainiac", "toxic_mutant_zombie"], "guardians": ["blighted_executioner", "containment_prowler", "cave_brainiac"],
            "bosses": ["irradiated_creeper"], "nemeses": ["breached_prowler"],
            "squads": common(["Hazmat Line", "Breeder", "Roach Rush", "Gene-Mended", "Gas Snare", "Swarm", "Raycat Ledge", "Containment Guard"])},
- "archaion": {"element": "sculk", "minibosses": ["sculkbound_gladiator", "keep_sentinel", "keep_forsaken", "keep_wretch"], "guardians": ["sculkbound_gladiator", "keep_sentinel"], "bosses": [],
+ "archaion": {"element": "sculk", "minibosses": ["keep_hollowmaw", "sculkbound_gladiator", "keep_sentinel", "keep_forsaken", "keep_wretch"], "guardians": ["keep_hollowmaw", "sculkbound_gladiator", "keep_sentinel"], "bosses": [],
               "nemeses": ["keep_warden_old", "keep_warden"],
               "squads": common(["Guard Line", "Zealot's Chant", "Brave Raid", "Haunted Host", "Watcher's Snare", "Slated Pack", "Wight Gallery", "Sentinel's Guard"])},
  "asterion": {"element": "bronze", "minibosses": ["brazen_prowler", "maze_beheaded", "maze_mutant_skeleton", "maze_hercules"], "guardians": ["brazen_prowler", "maze_beheaded"], "bosses": [],

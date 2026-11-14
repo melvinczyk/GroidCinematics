@@ -71,13 +71,18 @@ def models():
     import variant_models as V
     import wave2_models as W
     import frozen_models as F
-    return {**V.MODELS, **W.MODELS, **F.MODELS}
+    import kin_models as K
+    return {**V.MODELS, **W.MODELS, **F.MODELS, **K.MODELS}
 
 
 def host_anims(vid):
     """A second-wave variant keeps its host's own animations (its bones keep their names): the host's file, or None."""
     import wave2_models as W
+    import kin_models as K
     import jar_hosts
+    if vid in K.MODELS:
+        K.hosts()
+        return jar_hosts.files(K.HOST[vid])[2]
     if vid not in W.MODELS:
         return None
     jar_hosts.load_candidates()
@@ -86,6 +91,10 @@ def host_anims(vid):
 
 def clips(vid):
     import importlib
+    import kin_models as K
+    if vid in K.MODELS:                                                          # our clips only (the host's ride along at export)
+        import kin_anims as KA
+        return KA, KA.ANIMS[vid]() if vid in KA.ANIMS else []
     if host_anims(vid) is not None:
         return None, []
     for m in ANIM_MODULES:
@@ -136,10 +145,15 @@ def export(vid):
     print(vid, bb_mcp.tool('geckolib_export_model', {'mode': 'compile', 'path': os.path.join(paths['geo'], vid + '.geo.json'), 'overwrite': True,
                                                       'max_content_length': 0})[:100])
     ha = host_anims(vid)
-    if ha:                                                                       # the host's own clips, with any of ours added (wave2_anims)
+    if ha:                                                                       # the host's own clips, with any of ours added (wave2_anims, kin_anims)
         import wave2_models as W
+        import kin_models as K
         a = json.load(open(ha))
-        a['animations'].update(W.extra_anims(vid))
+        if vid in K.MODELS:
+            import kin_anims as KA
+            a['animations'].update(KA.file_clips(vid))
+        else:
+            a['animations'].update(W.extra_anims(vid))
         json.dump(a, open(os.path.join(paths['animations'], vid + '.animation.json'), 'w'), indent=1)
     else:
         print(vid, bb_mcp.tool('geckolib_export_animations', {'mode': 'compile', 'path': os.path.join(paths['animations'], vid + '.animation.json'),
@@ -168,7 +182,8 @@ def main():
             b = M[vid]()
             gp, tp = b.finish(vid, TMP)
             import wave2_models as W
-            bad = W.asymmetric_world(b) if vid in W.MODELS else V.asymmetric(b)
+            import kin_models as K
+            bad = W.asymmetric_world(b) if vid in W.MODELS or vid in K.MODELS else V.asymmetric(b)
             print(vid, 'symmetric' if not bad else 'ASYMMETRIC %s' % bad[:4])
             four(vid, gp, tp, out, b.face)
             time.sleep(1.0)
