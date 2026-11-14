@@ -1,4 +1,4 @@
-"""The Draugr Barrow wave's animations (docs/proposals/DUNGEON_ROSTER_EXPANSION.md; models: tools/variant_models.py), keyed in Blockbench
+"""The Draugr Barrow wave's animations (models: tools/variant_models.py), keyed in Blockbench
 editor values (docs/MOB_ART.md pitfall 1) and built by tools/bb_variants.py.
 
 The rig is Mebahel's: Hip > Torso > (RightArm, LeftArm, Body > Head), legs under Hip; one bone per arm, no forearms. Front is -z. Editor

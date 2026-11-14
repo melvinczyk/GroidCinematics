@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Queen's new attack props (docs/GEMFED_OVERHAUL.md, the Queen), kit-bashed from Antarchy's own art (tools/fx_kit.py, docs/MOB_ART.md):
+"""The Queen's new attack props (docs/beasts/GEMFED.md, the Queen), kit-bashed from Antarchy's own art (tools/fx_kit.py, docs/MOB_ART.md):
 its dream sand and dream sandstone (her desert) and its blood crystal (her glass). Mirror-symmetric about x = 0. 16 px to the block, up +y.
 
     python3 tools/queen_props.py [check|queen_hourglass|queen_clock_shard]

@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A Draugr Barrow mob of ours (docs/proposals/DUNGEON_ROSTER_EXPANSION.md): a {@link Foe} on a Mebahel Draugr model. Shared here: the undead
+ * A Draugr Barrow mob of ours: a {@link Foe} on a Mebahel Draugr model. Shared here: the undead
  * are its friends (its blows spare Mebahel's Draugr too), frost on a blow, the wave's effects (vfx/delve/draugr, tools/gen_draugr_vfx.py), the
  * Draugr's own voice, a flinch when hit hard between moves, and the stagger every one of them can be put into (blows land x1.4).
  */

@@ -77,7 +77,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics.added.antarchy.brain.BrainBoss {
-   // GROID: the overhaul (docs/ANTARCHY_OVERHAUL.md): her own mind and moves
+   // GROID: the overhaul (docs/beasts/ANTARCHY.md): her own mind and moves
    final QueenBrain brain = new QueenBrain(this);
    private static final EntityDataAccessor<Boolean> QUEEN_MUSIC_ACTIVE = SynchedEntityData.defineId(QueenEntity.class, EntityDataSerializers.BOOLEAN);
    private static final ResourceLocation ACCEL_SPEED_ID = AntarchyPort.id("queen_royal_acceleration_speed");
@@ -2515,7 +2515,7 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
       TAKEOFF;
    }
 
-   // ---- GROID: the brain (docs/ANTARCHY_OVERHAUL.md)
+   // ---- GROID: the brain (docs/beasts/ANTARCHY.md)
 
    @Override
    public boolean hurt(DamageSource source, float amount) {

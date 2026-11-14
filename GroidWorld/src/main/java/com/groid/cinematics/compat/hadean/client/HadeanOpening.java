@@ -11,7 +11,7 @@ import vzling.hadean.breathe.client.model.animation.HadeanEnforcerEntityAnimatio
 import vzling.hadean.breathe.client.model.animation.HadeanEnforcerEntityAnimation2;
 
 /**
- * The Hadean Enforcer as an actor in Reign of Helvar's opening (docs/HELVAR_OPENING.md): his own body and his own fighting clips, sampled at
+ * The Hadean Enforcer as an actor in Reign of Helvar's opening (docs/bosses/HELVAR_OPENING.md): his own body and his own fighting clips, sampled at
  * any second; between blows his guard. Only called with Hadean Breathe loaded.
  */
 public final class HadeanOpening {

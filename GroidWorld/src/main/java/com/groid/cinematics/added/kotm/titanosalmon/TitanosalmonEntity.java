@@ -91,7 +91,7 @@ public class TitanosalmonEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the tide, with its body. Its jaws snap at what is before it; it flops its whole weight down
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the tide, with its body. Its jaws snap at what is before it; it flops its whole weight down
      * on what is round it; its tail slaps whoever is beside it and sends a wall of water (a modelled wave that carries what it meets) down a lane;
      * from its tide it breaches under the quarry and comes down on it; its bubble net closes a ring of bubble columns and it rises through the
      * middle jaws first. The flood brings the tide (no harm in the water itself: the slam that brings it is the blow). The water jet and the gust

@@ -5,7 +5,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
-/** A Dwemer construct of the Delve (docs/delve/DWEMER.md): a {@link Foe} whose kin are the other constructs. */
+/** A Dwemer construct of the Delve (docs/delve/SETS.md): a {@link Foe} whose kin are the other constructs. */
 public abstract class Construct extends Foe {
     protected Construct(EntityType<? extends Monster> type, Level level) {
         super(type, level);

@@ -1,6 +1,6 @@
 package com.groid.cinematics.memory;
 
-/** The Memory Duel's arithmetic (docs/delve/DUEL.md), no Minecraft: unit tested. */
+/** The Memory Duel's arithmetic (docs/delve/MEMORY_HALL.md), no Minecraft: unit tested. */
 public final class DuelMath {
     private DuelMath() {}
 

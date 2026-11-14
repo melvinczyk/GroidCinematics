@@ -6,7 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * An orb's rating (docs/delve/RATING.md): how far out it was found, measured against the configured "far" distance for its tier (orbFarOverworld and the like). Each
+ * An orb's rating (docs/delve/ROGUELIKE.md): how far out it was found, measured against the configured "far" distance for its tier (orbFarOverworld and the like). Each
  * {@code orbRatingStep} (a share of that distance) beyond it adds one point, to {@code orbRatingMax}. The rating raises the delve's Fragments and rewards and, a little, its foes'
  * health and damage ({@link #boost}). An orb with no distance is a rating 0.
  */

@@ -24,7 +24,7 @@ import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
- * GROID: a modelled piece of an Antarchy boss's attack (docs/ANTARCHY_OVERHAUL.md): a tentacle out of the ground, a storm arc, an ink mass, a whirlpool.
+ * GROID: a modelled piece of an Antarchy boss's attack (docs/beasts/ANTARCHY.md): a tentacle out of the ground, a storm arc, an ink mass, a whirlpool.
  * Draws {@code geo/antarchy/prop/<model>.geo.json} with {@code textures/antarchy/prop/<model>.png} (glow: {@code <model>_glow.png}) and plays clips of
  * {@code animations/antarchy/prop/<model>.animation.json}: {@link #play} a sequence "erupt>hold" (the last one loops), restarted on every call. Facing,
  * size (and a separate length along its own y, for arcs stretched between two points), translucency and a fade-out are synced; what it does is given by

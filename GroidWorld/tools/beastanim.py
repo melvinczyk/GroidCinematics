@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Clip authoring for the gem-fed beasts (docs/GEMFED_OVERHAUL.md): poses keyed with GeckoLib easings, follow-through down bone chains, additive
+"""Clip authoring for the gem-fed beasts (docs/beasts/GEMFED.md): poses keyed with GeckoLib easings, follow-through down bone chains, additive
 loops, and planted feet (two-bone leg IK in the side plane, so a body that dips, rears or lunges keeps its feet where they stand).
 
     from beastanim import Rig, Clip

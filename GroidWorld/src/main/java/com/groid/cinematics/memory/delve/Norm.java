@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Delve foes fit the run, not the pack's overworld numbers (docs/delve/NORMALIZE.md, the owner's call 2026-11-13). The pack's AttributeSetter numbers and
+ * Delve foes fit the run, not the pack's overworld numbers (docs/delve/FIGHTS.md, the owner's call 2026-11-13). The pack's AttributeSetter numbers and
  * permanent effects are tuned for open-world bosses (a Brainiac 1,395 health, a Kobolediator 886 and 32 damage), and our own variant types got none of them (a
  * Petrified Gladiator 180), so one "miniboss" was five times another.
  * <ul>

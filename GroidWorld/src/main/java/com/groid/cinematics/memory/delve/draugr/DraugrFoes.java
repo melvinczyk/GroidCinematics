@@ -12,7 +12,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * The Draugr Barrow's mobs of ours (docs/proposals/DUNGEON_ROSTER_EXPANSION.md, the Draugr wave): four minibosses on Mebahel's Draugr models
+ * The Draugr Barrow's mobs of ours (the Draugr wave): four minibosses on Mebahel's Draugr models
  * (Jarl, Wraith Lord, Frost Völva, Skull Herald and its flying head) and the Cairnbearer with its chest. Models, textures and animations:
  * assets/groidcinematics/{geo,animations,textures/entity}/delve/&lt;id&gt; (tools/variant_models.py, tools/draugr_anims.py, tools/bb_variants.py);
  * effects: vfx/delve/draugr (tools/gen_draugr_vfx.py). Hitboxes are the Draugr's at each one's render scale.

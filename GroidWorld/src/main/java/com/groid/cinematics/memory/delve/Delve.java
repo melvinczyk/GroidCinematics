@@ -40,7 +40,7 @@ import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
 /**
- * A delve (docs/proposals/MEMORY_DUNGEONS.md §13): three floors of authored rooms, roamed freely. A fight room bars its doorways when you walk in and opens them
+ * A delve (docs/delve/ENGINE.md §13): three floors of authored rooms, roamed freely. A fight room bars its doorways when you walk in and opens them
  * when its last foe falls; quiet rooms (shrine, altar, rest, treasure) wait for you. When a quota of the floor's fight rooms is cleared (the rest are optional) the way to its guardian opens;
  * beat it, take a boon, choose the way down. The last floor ends in a boss. {@link MemoryRealm} owns the run (journal, plot, time limit) and calls {@link #tick}
  * until it answers {@link Result#WON} or {@link Result#LOST}.
@@ -196,7 +196,7 @@ public final class Delve {
 
     private int found;
 
-    /** Where the orb was found, in blocks (docs/delve/RATING.md), set before {@link #start}: it sets the foes' level and raises Fragments and rewards. */
+    /** Where the orb was found, in blocks (docs/delve/ROGUELIKE.md), set before {@link #start}: it sets the foes' level and raises Fragments and rewards. */
     public void rating(int blocks) {
         found = blocks;
         director.orbTier = tier;
@@ -239,7 +239,7 @@ public final class Delve {
             for (int i = 0; i <= pact; i++) r.add("clears.pact." + i, 1);
             if (build.curses.size() >= 3) r.add("cursed_clears", 1);
             if (build.curses.size() >= 5) r.add("cursed5_clears", 1);
-            String tc = build.cls == null ? Classes.WARRIOR : build.cls.base();                         // the class trials (docs/delve/BRANCHES.md)
+            String tc = build.cls == null ? Classes.WARRIOR : build.cls.base();                         // the class trials (docs/delve/ROGUELIKE.md)
             if (gearPicks == 0) r.add("trial1." + tc, 1);
             if (pact >= 3 && build.curses.size() >= 2) r.add("trial2." + tc, 1);
             if (pact >= 6) r.add("trial3." + tc, 1);
@@ -766,7 +766,7 @@ public final class Delve {
         });
     }
 
-    /** After a guardian: the first time, a class with more than one weapon path asks which; then the signature weapon takes its next form (docs/delve/BRANCHES.md). */
+    /** After a guardian: the first time, a class with more than one weapon path asks which; then the signature weapon takes its next form (docs/delve/ROGUELIKE.md). */
     private void evolve(ServerPlayer p, Runnable then) {
         Classes.Cls cl = build.cls;
         int step = evolveStep++;
@@ -1494,7 +1494,7 @@ public final class Delve {
         if (level.getEntity(id == null ? new UUID(0, 0) : id) instanceof Mob m) {                   // the run's rule on top of the mod's own fight
             endEvents();
             fight = Fight.boss(level, c, theme, director, depth(), unquiet, rnd, host, p, m, bossRules, 1 + director.bonusTraits);
-            if (!MinotaurBout.ID.equals(theme.boss()))                                                 // the last boss fits the run too (docs/delve/NORMALIZE.md)
+            if (!MinotaurBout.ID.equals(theme.boss()))                                                 // the last boss fits the run too (docs/delve/FIGHTS.md)
                 Norm.fight(m, Norm.stats(RoomKind.BOSS, Encounters.Tier.BOSS, null, depth(), director.boost(), unquiet));
             DelveEvents.fire(this, p, "room_start", null, build.power, false);
         }
@@ -1757,7 +1757,7 @@ public final class Delve {
     }
 
     /**
-     * The altar (docs/delve/CURSES.md): each pedestal binds a curse to a reward that grows with its severity (minor: a boon; major: a stronger boon and Fragments; dire, from the second
+     * The altar (docs/delve/ROGUELIKE.md): each pedestal binds a curse to a reward that grows with its severity (minor: a boon; major: a stronger boon and Fragments; dire, from the second
      * floor: a relic and Fragments). A third pedestal buys a curse off for Fragments; a rest lifts them too.
      */
     private void bargain(ServerPlayer p, Floor.Chamber c) {
@@ -2000,7 +2000,7 @@ public final class Delve {
         });
     }
 
-    // ---- the blacksmith (docs/delve/SMITH.md) ----
+    // ---- the blacksmith (docs/delve/ROGUELIKE.md) ----
 
     @Nullable private Entity smithNpc;
 

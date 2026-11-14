@@ -144,7 +144,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
    private final List<RoyalDecree> decrees = List.of(new SkyIsMineDecree(), new DoNotRunDecree(), new KneelDecree(), new CloseQuartersDecree(), new ComeNoCloserDecree(), new FightMeCowardDecree(), new NoRespiteDecree(), new StandTallDecree(), new StandYourGroundDecree(), new HandsOffTheCrownDecree(), new ShowNoMercyDecree());
    private Vec3 iceSpikeAimPoint = Vec3.ZERO;
    private int projectilePressure;
-   // GROID: the overhaul (docs/ANTARCHY_OVERHAUL.md): he comes down to fight on foot within seconds (was 20 s), and his brain picks his body moves
+   // GROID: the overhaul (docs/beasts/ANTARCHY.md): he comes down to fight on foot within seconds (was 20 s), and his brain picks his body moves
    private int groundAssaultCooldownTicks = 80;
    final KingBrain brain = new KingBrain(this);
    private KingEntity.KingLandingStage kingLandingStage = KingEntity.KingLandingStage.AERIAL;
@@ -2816,7 +2816,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
       KEEPING_FAR;
    }
 
-   // ---- GROID: the brain (docs/ANTARCHY_OVERHAUL.md)
+   // ---- GROID: the brain (docs/beasts/ANTARCHY.md)
 
    @Override
    protected void actuallyHurt(DamageSource source, float amount) {

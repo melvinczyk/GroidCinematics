@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Buys a room's enemies from the theme's table with a threat budget (docs/proposals/MEMORY_DUNGEONS.md §3, docs/delve/FIGHTS.md): by role, so a fight has a
+ * Buys a room's enemies from the theme's table with a threat budget (docs/delve/ENGINE.md §3, docs/delve/FIGHTS.md): by role, so a fight has a
  * shape (a brute with skirmishers and a shooter), never the same mix twice within a few rooms, with a variant now and then, and elites with traits. A fight is
  * cut into waves by role: the quick ones first, shooters next, brutes last.
  */
@@ -54,13 +54,13 @@ final class Director {
     /** The run's Pact (docs/delve/ROGUELIKE.md §4): traits added to every elite, a budget multiplier. */
     int bonusTraits;
     double budgetMult = 1;
-    /** The run's orb: its tier and where it was found (docs/delve/RATING.md): the foes' boost. */
+    /** The run's orb: its tier and where it was found (docs/delve/ROGUELIKE.md): the foes' boost. */
     com.groid.cinematics.memory.OrbTier orbTier;
     int foundBlocks;
 
     int pactLevel;
 
-    /** The orb's rating and the Pact as health and damage multipliers on every foe (docs/delve/RATING.md). */
+    /** The orb's rating and the Pact as health and damage multipliers on every foe (docs/delve/ROGUELIKE.md). */
     Rating.Boost boost() {
         return Rating.boost(orbTier, foundBlocks, pactLevel);
     }

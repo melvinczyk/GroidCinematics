@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
 
 /**
  * GROID: an Elder Scrolls Core standing stone (the Lover, Ranger, Strider, Thief, Traveler, Warrior), a pillar two blocks tall drawn by its lower half
- * as the original. Ported as the stone only, for the Draugr Barrow's stone circle (docs/delve/MEBAHEL.md): the original's blessing (a screen choosing
+ * as the original. Ported as the stone only, for the Draugr Barrow's stone circle (docs/delve/SETS.md): the original's blessing (a screen choosing
  * the stone's power, kept on the player by a mixin) is Elder Scrolls Core's own game and is not ported.
  */
 public class StandingStoneBlock extends Block {

@@ -1,6 +1,6 @@
 # Cinder bosses (Souls Like Bosses 1.1.2)
 
-Ported from Johann's Souls Like Bosses 1.1.2 (docs/NOTICE-soulslike.txt). Code: `added/soulslike/cinder` (the original's `com.slb.cinder`, decompiled and remapped
+Ported from Johann's Souls Like Bosses 1.1.2 (docs/notices/NOTICE-soulslike.txt). Code: `added/soulslike/cinder` (the original's `com.slb.cinder`, decompiled and remapped
 with `tools/srg_to_mojmap.py`, then adapted). Bosses: **Abyss Watchers** (`aw/`), **Soul of Cinder** (`soc/`), **Lothric** (`lo/`), **Time Eraser** (`te/`, Melkor's rewrite).
 Not ported: the Nightlord of 1.1.2 (the 1.0.4 one stays), the Bonfire, boss souls and their loot tables, music (as in the 1.0.4 port).
 

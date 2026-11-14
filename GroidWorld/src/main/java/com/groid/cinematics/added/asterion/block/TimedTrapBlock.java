@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
 /**
  * Asterion's fire burst trap and spewer: a face in the wall that breathes Greek fire in a line, or a cloud of poison. GROID: it fires on a rising redstone edge (the
- * memory delve's rooms pulse it while they are fought, docs/DELVE_ROOMS.md); its own timer runs only when the template gives it a {@code PeriodSeconds}.
+ * memory delve's rooms pulse it while they are fought, docs/delve/ROOMS.md); its own timer runs only when the template gives it a {@code PeriodSeconds}.
  */
 public final class TimedTrapBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;

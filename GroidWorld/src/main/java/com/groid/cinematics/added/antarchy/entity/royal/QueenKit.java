@@ -24,7 +24,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the Queen's gem-fed kit (docs/GEMFED_OVERHAUL.md, the Queen): Event Horizon, Void Maw, Tidal Lock, Twelve Hours, Wing Shear, Rewind,
+ * GROID: the Queen's gem-fed kit (docs/beasts/GEMFED.md, the Queen): Event Horizon, Void Maw, Tidal Lock, Twelve Hours, Wing Shear, Rewind,
  * Blink Strike, The Hour Falls and the gravity downbeat, with her reactions (flinches, the air stagger, the phase roar). Moves go on
  * {@link QueenBrain}'s mind; body blows hit on clip ticks (+ {@link QueenBrain#LAG}) from the limb's posed position, windows measured by
  * QueenReachTest.

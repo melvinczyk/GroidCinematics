@@ -19,7 +19,7 @@ public class KrakenModel extends GeoModel<KrakenEntity> {
       return new ResourceLocation("groidcinematics", "animations/antarchy/kraken.animation.json");
    }
 
-   // GROID: the reel's aim (docs/ANTARCHY_OVERHAUL.md): the driven arm pitched at the target, as KrakenBrain poses it on the server (file degrees, +x down)
+   // GROID: the reel's aim (docs/beasts/ANTARCHY.md): the driven arm pitched at the target, as KrakenBrain poses it on the server (file degrees, +x down)
    @Override
    public void setCustomAnimations(KrakenEntity kraken, long instanceId, software.bernie.geckolib.core.animation.AnimationState<KrakenEntity> state) {
       float aim = kraken.reelAim();

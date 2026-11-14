@@ -41,7 +41,7 @@ import java.util.Map;
 import java.util.function.Predicate;
 
 /**
- * A Delve mob of our own (docs/delve/DWEMER.md, docs/proposals/DUNGEON_ROSTER_EXPANSION.md): a GeckoLib mob that fights in named moves. Each move is an animation of its model, a length,
+ * A Delve mob of our own (docs/delve/SETS.md): a GeckoLib mob that fights in named moves. Each move is an animation of its model, a length,
  * a cooldown, the range it is used at, a weight, a condition, and the work it does tick by tick; the server picks one (weighted, among those whose
  * range, cooldown and condition allow) and the clients play its animation, restarted each time it is picked. A move can name the move it leads into.
  *

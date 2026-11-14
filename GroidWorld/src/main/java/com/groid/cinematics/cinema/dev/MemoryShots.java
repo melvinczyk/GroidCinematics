@@ -635,7 +635,7 @@ final class MemoryShots {
                     var d = MemoryRealm.delve(p);
                     if (d != null) GroidCinematics.LOG.info("[memory-test] {} {}: {}", st[0], kk, d.devFightState());
                     if (st[0].equals("shrine") && kk == 1 && d != null) server(p, () -> d.devShrine(p));
-                    if (kk == 2 || kk == 3) server(p, () -> {                                    // docs/delve/NORMALIZE.md: a blow must not put the pack's numbers back (BossFix)
+                    if (kk == 2 || kk == 3) server(p, () -> {                                    // docs/delve/FIGHTS.md: a blow must not put the pack's numbers back (BossFix)
                         for (var e : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(48),
                                 x -> x.getTags().contains(com.groid.cinematics.memory.delve.Norm.TAG) && x.getTags().contains("delve_elite"))) {
                             if (kk == 2) {

@@ -985,7 +985,7 @@ A skippable 40 s wordless sequence at first join:
 5. **The Obliterator's watch (the Hunt).** After the Dragon dies, its eyes are in every world: a **Wandering Eye** ✔
    comes near a player, watches, and blinks out; one that holds them in sight marks them. Marked enough, the
    **Annihilation Pursuer** ✔ is sent and follows them through every dimension; at the most, the Hunt Alpha. It ends
-   only with the Obliterator's death. Built: `docs/OBLITERATOR_HUNT.md`.
+   only with the Obliterator's death. Built: `docs/bosses/OBLITERATOR.md`.
 6. **The Ward awakening** (§II.5.6).
 7. **Azazel's offer** (True Azazel). **Bow**: the fight is skipped *this time* (it never counts as a kill, so the T5
    ledger and trophy still need a later fight; he stays, waiting). The player gains a permanent **Azazel's Mark** (a

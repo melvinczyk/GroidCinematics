@@ -94,7 +94,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
    private static final ResourceKey<Level> THORAXIS_KEY = ResourceKey.create(Registries.DIMENSION, AntarchyPort.id("thoraxis"));
    private static final ResourceKey<Biome> DREAM_DUNES = ResourceKey.create(Registries.BIOME, AntarchyPort.id("dream_dunes"));
    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
-   // GROID: the brain's clips (EmperorScorpionBrain, docs/ANTARCHY_OVERHAUL.md), on their own controller
+   // GROID: the brain's clips (EmperorScorpionBrain, docs/beasts/ANTARCHY.md), on their own controller
    private static final RawAnimation PIN_ANIM = RawAnimation.begin().thenPlay("pin");
    private static final RawAnimation SWEEP_L_ANIM = RawAnimation.begin().thenPlay("tail_sweep_l");
    private static final RawAnimation SWEEP_R_ANIM = RawAnimation.begin().thenPlay("tail_sweep_r");

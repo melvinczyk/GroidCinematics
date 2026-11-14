@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Reign of Helvar's opening titles (docs/HELVAR_OPENING.md; the parts: {@link HelvarOpening}). The scene's clock is laid on the song (song
+ * Reign of Helvar's opening titles (docs/bosses/HELVAR_OPENING.md; the parts: {@link HelvarOpening}). The scene's clock is laid on the song (song
  * time = the part's start + the scene's tick), and each moment of the song belongs to one reel: the throne, the host, the four, the two he
  * took. The camera is placed every frame from the reel's own paths, the world's mobs are hidden (only the actors are on the stage), and no
  * text is drawn: clean plates for the edit. Only Helvar's three lines are heard; the song is laid on in the edit.

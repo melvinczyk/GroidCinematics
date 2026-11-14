@@ -1,4 +1,4 @@
-"""Puts the Delve's wave-3 set mobs (docs/delve/KIN.md, memory/delve/kin) into their sets: families and elites in themes.json, names in the
+"""Puts the Delve's wave-3 set mobs (docs/delve/MOBS.md, memory/delve/kin) into their sets: families and elites in themes.json, names in the
 lang. Minibosses go in tools/make_encounters.py (a v() line and the set's roster). Idempotent: run after adding a set's mobs.
 
     python3 tools/wire_kin.py

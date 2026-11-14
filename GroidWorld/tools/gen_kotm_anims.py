@@ -64,19 +64,19 @@ ROLES = {
 
 # which new animations each mob gets (name: template(args)); lengths in seconds, tied to the attack's busy time in Java
 PLAN = {
-    'kc/gumpzilla': ['k_stomp', 'k_sow', 'walk', 'run', 'k_tail_l', 'k_tail_r', 'k_tongue', 'k_stagger', 'k_rake', 'k_bite', 'k_belly'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'kc/vissiyah': ['k_stomp', 'k_snatch', 'walk', 'run', 'k_breath:4.6', 'k_slam', 'k_spines', 'k_recall', 'k_mend', 'k_broken', 'k_strafe', 'k_pounce', 'k_claws', 'k_wingslam', 'k_impale', 'k_vtail_r', 'k_vtail_l'],   # docs/KOTM_OVERHAUL.md: her own poses; the slam is her landing
-    'grug/grugantuar': ['k_stomp', 'k_rails:4.0', 'k_mortar:2.4', 'walk', 'run', 'k_piston', 'k_vent', 'k_siege', 'k_siege_fire', 'k_shoulder'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'kc/oxuwar': ['k_stomp', 'k_hook', 'walk', 'run', 'k_fist_r', 'k_fist_l', 'k_hover', 'k_eject', 'k_slam', 'k_lunge', 'k_cross', 'k_jetpunch'],   # docs/KOTM_OVERHAUL.md: its own poses; the slam is its landing, the lunge its dash
+    'kc/gumpzilla': ['k_stomp', 'k_sow', 'walk', 'run', 'k_tail_l', 'k_tail_r', 'k_tongue', 'k_stagger', 'k_rake', 'k_bite', 'k_belly'],   # docs/beasts/KOTM.md: only its own poses
+    'kc/vissiyah': ['k_stomp', 'k_snatch', 'walk', 'run', 'k_breath:4.6', 'k_slam', 'k_spines', 'k_recall', 'k_mend', 'k_broken', 'k_strafe', 'k_pounce', 'k_claws', 'k_wingslam', 'k_impale', 'k_vtail_r', 'k_vtail_l'],   # docs/beasts/KOTM.md: her own poses; the slam is her landing
+    'grug/grugantuar': ['k_stomp', 'k_rails:4.0', 'k_mortar:2.4', 'walk', 'run', 'k_piston', 'k_vent', 'k_siege', 'k_siege_fire', 'k_shoulder'],   # docs/beasts/KOTM.md: only its own poses
+    'kc/oxuwar': ['k_stomp', 'k_hook', 'walk', 'run', 'k_fist_r', 'k_fist_l', 'k_hover', 'k_eject', 'k_slam', 'k_lunge', 'k_cross', 'k_jetpunch'],   # docs/beasts/KOTM.md: its own poses; the slam is its landing, the lunge its dash
     'kc/kinghog': ['k_club', 'k_grab', 'k_beat', 'k_throw', 'walk', 'run', 'k_slam', 'k_swipe', 'k_stomp', 'k_leap', 'k_cast:2.5', 'k_lunge'],
-    'sharp/thedragan': ['k_stomp', 'k_guillotine', 'walk', 'run', 'k_upper', 'k_lower', 'k_saw_throw', 'k_saber_throw', 'k_parry', 'k_winded', 'k_catch', 'k_dash'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'earth/anglopine': ['k_stomp', 'walk', 'run', 'k_onback', 'k_lure', 'k_burrow', 'k_emerge', 'k_bristle'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'earth/titanosalmon': ['walk', 'run', 'k_stomp', 'k_tailslap', 'k_dive', 'k_breach', 'k_strand', 'k_spawn', 'k_snap'],   # docs/KOTM_OVERHAUL.md: its own poses; the stomp calls its geysers
-    'kc/nostarioncompletecherry': ['k_stomp', 'k_rear', 'run', 'k_antler', 'k_plant', 'k_snare', 'k_reel'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'kc/anguirus_fish': ['k_stomp', 'k_heave', 'run', 'k_sniff', 'k_spoil', 'k_under', 'k_surface', 'k_tipped', 'k_backspines'],   # docs/KOTM_OVERHAUL.md: only its own poses
-    'kc/fish_nectra': ['k_sigil', 'k_mirror', 'k_stingdive', 'k_pin'],   # docs/KOTM_OVERHAUL.md: the hexer's own poses
-    'sharp/nectra': ['k_build', 'k_command', 'k_seal', 'k_stingdive', 'k_jab'],   # docs/KOTM_OVERHAUL.md: the queen's own poses
-    'kc/lucimus': ['k_orrery', 'k_seize', 'k_divebite'],   # docs/KOTM_OVERHAUL.md: only its own poses
+    'sharp/thedragan': ['k_stomp', 'k_guillotine', 'walk', 'run', 'k_upper', 'k_lower', 'k_saw_throw', 'k_saber_throw', 'k_parry', 'k_winded', 'k_catch', 'k_dash'],   # docs/beasts/KOTM.md: only its own poses
+    'earth/anglopine': ['k_stomp', 'walk', 'run', 'k_onback', 'k_lure', 'k_burrow', 'k_emerge', 'k_bristle'],   # docs/beasts/KOTM.md: only its own poses
+    'earth/titanosalmon': ['walk', 'run', 'k_stomp', 'k_tailslap', 'k_dive', 'k_breach', 'k_strand', 'k_spawn', 'k_snap'],   # docs/beasts/KOTM.md: its own poses; the stomp calls its geysers
+    'kc/nostarioncompletecherry': ['k_stomp', 'k_rear', 'run', 'k_antler', 'k_plant', 'k_snare', 'k_reel'],   # docs/beasts/KOTM.md: only its own poses
+    'kc/anguirus_fish': ['k_stomp', 'k_heave', 'run', 'k_sniff', 'k_spoil', 'k_under', 'k_surface', 'k_tipped', 'k_backspines'],   # docs/beasts/KOTM.md: only its own poses
+    'kc/fish_nectra': ['k_sigil', 'k_mirror', 'k_stingdive', 'k_pin'],   # docs/beasts/KOTM.md: the hexer's own poses
+    'sharp/nectra': ['k_build', 'k_command', 'k_seal', 'k_stingdive', 'k_jab'],   # docs/beasts/KOTM.md: the queen's own poses
+    'kc/lucimus': ['k_orrery', 'k_seize', 'k_divebite'],   # docs/beasts/KOTM.md: only its own poses
     'kom/caligan': ['k_sawlunge', 'k_sawthrow', 'k_sawsweep'],
     'kom/edit_skewdan': ['k_stail_r', 'k_stail_l', 'k_wgrab'],
     'kom/titanoserpant': ['k_lungebite', 'k_coil', 'k_tlash_r', 'k_tlash_l'],
@@ -787,7 +787,7 @@ def k_brace(r, L=3.2):
     return a
 
 
-# ---- the Dragan (docs/KOTM_OVERHAUL.md): four sabers on four arms. Upper pair left_arm2/right_arm2 (elbows l_bow2/r_bow2), lower pair left_arm/right_arm.
+# ---- the Dragan (docs/beasts/KOTM.md): four sabers on four arms. Upper pair left_arm2/right_arm2 (elbows l_bow2/r_bow2), lower pair left_arm/right_arm.
 
 def _dragan_arms(a, pair, fn):
     """fn(t, s) -> (shoulder [x, y, z], elbow x) for the side s (+1 its right_* bones, -1 its left_*); pair '2' the upper arms, '' the lower."""
@@ -910,7 +910,7 @@ def k_catch(r, L=0.8):
     return a
 
 
-# ---- Jet Oxuwar (docs/KOTM_OVERHAUL.md): arms right_arm > right_elbow > right_wrist (the fist block); legs right_leg > right_knee.
+# ---- Jet Oxuwar (docs/beasts/KOTM.md): arms right_arm > right_elbow > right_wrist (the fist block); legs right_leg > right_knee.
 
 def k_fist(r, L=1.2, side=1):
     """The rocket fist: that arm is drawn back with the trunk turned away (0-0.35), thrown level (0.4; the fist leaves at 0.45 and is hidden from then),
@@ -985,7 +985,7 @@ def k_eject(r, L=1.6):
     return a
 
 
-# ---- Vissiyah (docs/KOTM_OVERHAUL.md): wings left_wing/right_wing (outer joints bone2/bone), tail tail..tail_5, arms left_arm/right_arm.
+# ---- Vissiyah (docs/beasts/KOTM.md): wings left_wing/right_wing (outer joints bone2/bone), tail tail..tail_5, arms left_arm/right_arm.
 
 VTAIL = ['tail', 'tail_2', 'tail_3', 'tail_4', 'tail_5']
 
@@ -1102,7 +1102,7 @@ def k_strafe(r, L=1.0):
     return a
 
 
-# ---- the Anglopine (docs/KOTM_OVERHAUL.md): a squat quilled body on four short limbs (left_arm/right_arm before, left_leg/right_leg behind).
+# ---- the Anglopine (docs/beasts/KOTM.md): a squat quilled body on four short limbs (left_arm/right_arm before, left_leg/right_leg behind).
 
 def k_onback(r, L=4.0):
     """Thrown onto its back by a wall: it goes over sideways (0-0.4), lies belly up with all four limbs kicking, rocks, and rights itself (the last 0.7)."""
@@ -1172,7 +1172,7 @@ def k_bristle(r, L=3.2):
     return a
 
 
-# ---- the Titanosalmon (docs/KOTM_OVERHAUL.md): a fish on legs: body, neck, head, jaw, a tail of four joints (tail..tail4), small arms.
+# ---- the Titanosalmon (docs/beasts/KOTM.md): a fish on legs: body, neck, head, jaw, a tail of four joints (tail..tail4), small arms.
 
 STAIL = ['tail', 'tail2', 'tail3', 'tail4']
 
@@ -1266,7 +1266,7 @@ def k_spawn(r, L=2.0):
     return a
 
 
-# ---- the Anguirus (docs/KOTM_OVERHAUL.md): an armoured sniffer on six legs (left_leg, left_leg2, left_leg3 and the right ones), head with a nose, tail and tail_2.
+# ---- the Anguirus (docs/beasts/KOTM.md): an armoured sniffer on six legs (left_leg, left_leg2, left_leg3 and the right ones), head with a nose, tail and tail_2.
 
 ALEGS = [('left_leg', -1, 0), ('left_leg2', -1, 1), ('left_leg3', -1, 2), ('right_leg', 1, 0), ('right_leg2', 1, 1), ('right_leg3', 1, 2)]
 
@@ -1358,7 +1358,7 @@ def k_backspines(r, L=1.2):
     return a
 
 
-# ---- the Nostarion (docs/KOTM_OVERHAUL.md): a stag: neck, head with left_antler/right_antler, front legs left_leg/right_leg (knees left_knee/right_knee), hind legs back_left_leg/back_right_leg.
+# ---- the Nostarion (docs/beasts/KOTM.md): a stag: neck, head with left_antler/right_antler, front legs left_leg/right_leg (knees left_knee/right_knee), hind legs back_left_leg/back_right_leg.
 
 def k_antler(r, L=1.2):
     """The antler toss: the head goes down between the forelegs, antlers level with the ground (0-0.45), then is thrown up and back (0.5-0.62: the
@@ -1417,7 +1417,7 @@ def k_reel(r, L=2.0):
     return a
 
 
-# ---- the two Nectras (docs/KOTM_OVERHAUL.md): one body (antennae left_antenna/right_antenna, forelegs l_leg_1/r_leg_1, thorax, stinger, four wings), so no pose of one is the other's.
+# ---- the two Nectras (docs/beasts/KOTM.md): one body (antennae left_antenna/right_antenna, forelegs l_leg_1/r_leg_1, thorax, stinger, four wings), so no pose of one is the other's.
 
 def _hover(a, L, amp=1.0):
     for wing, s in (('left_wing', -1), ('right_wing', 1), ('left_low_wing', -1), ('right_low_wing', 1)):
@@ -1505,7 +1505,7 @@ def k_rays(r, L=3.0):
     return a
 
 
-# ---- the Lucimus (docs/KOTM_OVERHAUL.md): front tentacles RTen > bone31 > bone35 > bone34 and LTen > bone26 > bone27 > bone28; arms Larm/Rarm; Jaw.
+# ---- the Lucimus (docs/beasts/KOTM.md): front tentacles RTen > bone31 > bone35 > bone34 and LTen > bone26 > bone27 > bone28; arms Larm/Rarm; Jaw.
 
 def k_seize(r, L=3.4):
     """The tentacles: the front pair thrown forward and curled shut (0-0.4; they close at 0.4), then drawn up before its jaws and held, pulsing, as
@@ -1542,7 +1542,7 @@ def k_gate(r, L=3.2):
     return a
 
 
-# ---- round two (2026-11-10): the poses of the new signature moves (docs/KOTM_OVERHAUL.md, "Round two")
+# ---- round two (2026-11-10): the poses of the new signature moves (docs/beasts/KOTM.md, "Round two")
 
 def k_sow(r, L=1.8):
     """Grumpzilla sowing its bells: it rears (0-0.5), drives both fists down into the ground (0.6; the bells come up at 0.65), holds them there while
@@ -1737,7 +1737,7 @@ def k_orrery(r, L=3.0):
     return a
 
 
-# ---- round five (0.206, docs/KOTM_OVERHAUL.md): the physical blows. Each names its contact time; the Java KotmStrike contact tick is that x 20,
+# ---- round five (0.206, docs/beasts/KOTM.md): the physical blows. Each names its contact time; the Java KotmStrike contact tick is that x 20,
 # checked by tools/kotm_contacts.py (the tick of fastest motion). Signs as above; a y rotation swings a back-pointing part (tail) to the right and so a
 # front-pointing part (head, chest) to the left.
 

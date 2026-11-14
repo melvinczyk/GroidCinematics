@@ -24,7 +24,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * What a room does while it is fought (docs/DELVE_ROOMS.md). A room's template carries data markers: structure blocks in DATA mode whose metadata names an event and
+ * What a room does while it is fought (docs/delve/ROOMS.md). A room's template carries data markers: structure blocks in DATA mode whose metadata names an event and
  * its arguments ({@code "pulse every=60 phase=20"}). {@link Floor} reads them when it places the room and puts {@code base} in their place; this runs them from the
  * moment the doors bar until the room is cleared, then puts everything back.
  * <ul>

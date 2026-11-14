@@ -242,7 +242,7 @@ RAMPS.update({
     'shroud': ramp((14, 18, 24), (46, 56, 66), (118, 134, 146)),
     'rime': ramp((14, 20, 32), (40, 56, 80), (112, 136, 160)),
     'cairn': ramp((30, 34, 38), (84, 90, 96), (156, 162, 164)),
-    # set palettes (docs/proposals/delve_set_palettes.png; MOB_ART rules 19-27): muted, for big areas
+    # set palettes (MOB_ART rules 19-27): muted, for big areas
     'lapis': ramp((18, 28, 44), (52, 82, 116), (132, 162, 190)),
     'lead': ramp((28, 30, 28), (78, 82, 78), (156, 160, 150)),
     'radrock': ramp((18, 20, 16), (50, 54, 44), (112, 116, 100)),

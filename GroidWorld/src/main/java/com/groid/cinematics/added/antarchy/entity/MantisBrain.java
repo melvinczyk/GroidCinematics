@@ -17,7 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the Mantis's mind (docs/ANTARCHY_OVERHAUL.md: a stalker). While its target watches it, it holds still; when the target looks away it
+ * GROID: the Mantis's mind (docs/beasts/ANTARCHY.md: a stalker). While its target watches it, it holds still; when the target looks away it
  * darts in. Moves: the strike (its own), Feint (half a strike: a dodge made for it is the wrong one, and the real strike follows), Catch (the
  * raptorial arms shoot out at full stretch, snap shut on the target and haul it in, into a strike) and the Display (it rears and flares an orchid of
  * eyespotted petals at whoever is looking at it: they are dazed, then struck). Temperament: patient, then very fast.

@@ -75,7 +75,7 @@ public class DraganEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the duelist, all four blades. It presses (it no longer circles at sword's length) and every
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the duelist, all four blades. It presses (it no longer circles at sword's length) and every
      * cut is a blade's own band, landing on its pose's contact frame: the upper pair's cross-cut (wide, any height), the lower pair's scissor (low:
      * jump it, or be dragged in to its feet), the impale; a string of all three leaves it winded (the opening). It dashes through its quarry with all
      * four sabers out and comes round cutting; spins all four in a whirl; its guard parries and its riposte comes from behind. The saw and the upper

@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * The Delve's third wave of set mobs (docs/delve/KIN.md): five per dungeon on pack mobs' own models. Art: assets/groidcinematics/{geo,animations,
+ * The Delve's third wave of set mobs (docs/delve/MOBS.md): five per dungeon on pack mobs' own models. Art: assets/groidcinematics/{geo,animations,
  * textures/entity}/delve/&lt;id&gt; (tools/kin_models.py, tools/kin_anims.py, tools/bb_variants.py). Each is drawn by
  * {@link com.groid.cinematics.memory.delve.kin.client.KinRenderer} at its render scale; its hitbox is the model's at that scale.
  */

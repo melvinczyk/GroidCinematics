@@ -86,7 +86,7 @@ public class BasiliskEntity extends Monster implements GeoEntity, com.groid.cine
    private int hissChargeTimer = 0;
    private @Nullable UUID pendingTargetId;
    private int preyPetrifyCooldown = AntarchySettings.basiliskPreyPetrifyCooldownTicks();
-   final BasiliskBrain brain = new BasiliskBrain(this);     // GROID: docs/ANTARCHY_OVERHAUL.md
+   final BasiliskBrain brain = new BasiliskBrain(this);     // GROID: docs/beasts/ANTARCHY.md
    private static final RawAnimation STRIKE_ANIM = RawAnimation.begin().thenPlay("strike");
    private static final RawAnimation COIL_ANIM = RawAnimation.begin().thenPlay("coil");
    private static final RawAnimation SHED_ANIM = RawAnimation.begin().thenPlay("shed");

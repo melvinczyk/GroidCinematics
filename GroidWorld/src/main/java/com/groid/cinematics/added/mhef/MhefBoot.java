@@ -36,7 +36,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 /**
  * GROID: switches on the gem-fed beasts from MHEF (Anjanath, Rathalos; CC0) and Dinosauria (Torvosaurus), as {@code groidcinematics:mhef_anjanath},
  * {@code mhef_rathalos}, {@code dino_torvosaurus}. They fight through the beast engine ({@code added/beast}, switched on by {@code UmBoot}); nothing
- * spawns them but {@code /groid mh summon <beast>}, like the other gem-fed beasts. docs/MHEF_BEASTS.md.
+ * spawns them but {@code /groid mh summon <beast>}, like the other gem-fed beasts. docs/beasts/MHEF.md.
  */
 public final class MhefBoot {
     private MhefBoot() {}

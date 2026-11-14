@@ -99,9 +99,9 @@ public final class GroidCinematics {
         // the Void Worm's bite is a written number (its attack is never read); its shot is a projectile
         if (ModList.get().isLoaded("alexsmobs")) com.groid.cinematics.boss.BossScale.register("alexsmobs:void_worm", 0F, com.groid.cinematics.boss.BossScale.ALL);
         if (ModList.get().isLoaded("betterendisland"))com.groid.cinematics.compat.betterendisland.EndIslandCompat.init();
-        com.groid.cinematics.memory.delve.dwemer.DwemerConstructs.init(bus);                              // the Dwemer Ruin's constructs (docs/delve/DWEMER.md)
-        com.groid.cinematics.memory.delve.draugr.DraugrFoes.init(bus);                                    // the Draugr Barrow's mobs of ours (docs/proposals/DUNGEON_ROSTER_EXPANSION.md)
-        com.groid.cinematics.memory.delve.kin.KinFoes.init(bus);                                          // the Delve's wave-3 set mobs (docs/delve/KIN.md)
+        com.groid.cinematics.memory.delve.dwemer.DwemerConstructs.init(bus);                              // the Dwemer Ruin's constructs (docs/delve/SETS.md)
+        com.groid.cinematics.memory.delve.draugr.DraugrFoes.init(bus);                                    // the Draugr Barrow's mobs of ours
+        com.groid.cinematics.memory.delve.kin.KinFoes.init(bus);                                          // the Delve's wave-3 set mobs (docs/delve/MOBS.md)
         com.groid.cinematics.memory.delve.VariantTypes.init(bus);                                         // Delve boss variants: their own ids (docs/delve/ENCOUNTERS.md)
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.compat.cataclysm.delve.DelveVariants.init(bus);
         if (ModList.get().isLoaded("legendary_monsters")) com.groid.cinematics.compat.legendary.delve.DelveVariants.init(bus);

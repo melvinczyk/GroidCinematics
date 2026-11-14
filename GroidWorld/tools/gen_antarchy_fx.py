@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Antarchy bosses' attack props (docs/ANTARCHY_OVERHAUL.md): models, textures and clips that fx/AntarchyProp draws from
+"""The Antarchy bosses' attack props (docs/beasts/ANTARCHY.md): models, textures and clips that fx/AntarchyProp draws from
 geo/antarchy/prop, textures/antarchy/prop and animations/antarchy/prop. Everything is written from here:
 
     python3 tools/gen_antarchy_fx.py            # all

@@ -21,7 +21,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
- * <b>The Shy Guy</b>, the Labyrinth's hunter. Its body is the Shy Guy mod's (model, animations, screams: docs/SHY_GUY_NOTICE.txt); everything it does is ours and none of it is the
+ * <b>The Shy Guy</b>, the Labyrinth's hunter. Its body is the Shy Guy mod's (model, animations, screams: docs/notices/SHY_GUY_NOTICE.txt); everything it does is ours and none of it is the
  * mod's. It has no AI of its own and no gravity: {@link Labyrinth} tells it where to go and how fast, in blocks a second, and it walks there in a straight line (the maze's
  * corridors are). It cannot be hurt, pushed or made to stop. {@link #mode}: 0 still, 1 stalking (head bagged), 2 chasing (the bag off).
  */

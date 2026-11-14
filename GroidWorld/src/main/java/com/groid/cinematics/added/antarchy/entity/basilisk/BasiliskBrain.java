@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the Basilisk's mind and its new moves (docs/ANTARCHY_OVERHAUL.md, the Basilisk: looking at it is the mistake). The brain picks by fit:
+ * GROID: the Basilisk's mind and its new moves (docs/beasts/ANTARCHY.md, the Basilisk: looking at it is the mistake). The brain picks by fit:
  * its bite (the cone it had), Strike (the neck drawn back into an S and shot out eight blocks at where the target is going, its body following
  * through; it hangs extended after, the opening), Coil (the tail sweeps round and closes its ring on a target at its back or flank, which it
  * squeezes three times) and, once below half health, Shed (it leaves its skin where it lay and slips off unseen to strike from the side). Its gaze

@@ -162,7 +162,7 @@ variants = [
    [ph(0.5, "It screams.", ["pull"], hazard=True)], bar=False),
  v("keep_wretch", "Wretch", "Blind, and Hunting", "skarrier_mobs:wretch", "miniboss", "sculk", ["nova", "pull"],
    [ph(0.5, "It has your scent.", ["field"], hazard=True)]),
- # ---- the wave-3 set mobs (docs/delve/KIN.md): their own moves lead, a light kit on top, rarely ----
+ # ---- the wave-3 set mobs (docs/delve/MOBS.md): their own moves lead, a light kit on top, rarely ----
  v("keep_hollowmaw", "The Hollowmaw", "Glutton of the Keep", G + "hollowmaw", "miniboss", "sculk", ["field"],
    [ph(0.5, "It hungers.", ["barrage"], hazard=True, adds=2)], every=160),
  v("maze_arachne", "Arachne", "The Thread-Weaver", G + "arachne", "miniboss", "bronze", ["field"],
@@ -209,7 +209,7 @@ variants = [
    [ph(0.5, "Rubble rains from the vault.", ["field"], hazard=True)], bar=False),
  v("dwemer_automaton", "Automaton", "Bronze Warden of the Ruin", G + "myth_automaton", "miniboss", "forge", ["slam", "nova", "field"],
    [ph(0.5, "Steam vents from its joints.", ["barrage"], hazard=True)], health=2.0),
- # ---- Promotions (docs/proposals/DELVE_MINIBOSSES.md) ----
+ # ---- Promotions ----
  v("keep_custodian", "Custodian", "Statue of the Deep City", "more_critters:custodian", "miniboss", "sculk", ["lance", "nova"],
    [ph(0.5, "Its shell opens wide.", ["barrage"], hazard=True)], health=1.3),
  v("keep_brave", "Brave Duelist", "Last Blade of the Keep", G + "brave", "miniboss", "sculk", ["charge", "lance"],
@@ -264,7 +264,7 @@ variants = [
    [ph(0.5, "The barrow freezes over.", ["storm"], hazard=True)], health=3.5),
  v("dwemer_guardian", "Spider Guardian", "Keeper of the Brass Halls", G + "mb_dwarven_spider_guardian", "miniboss", "forge", ["charge", "slam"],
    [ph(0.5, "Its legs lock and steam.", ["field"], hazard=True)], health=3.0),
- # ---- Dwemer constructs (our own mobs with their own fights: docs/delve/DWEMER.md); a light kit on top, rarely ----
+ # ---- Dwemer constructs (our own mobs with their own fights: docs/delve/SETS.md); a light kit on top, rarely ----
  v("dwemer_sphere_prime", "Sphere Prime", "Shield of the Ruin", G + "sphere_prime", "miniboss", "forge", ["field"],
    [ph(0.5, "Its core runs hot.", ["barrage"], hazard=True)], every=160),
  v("dwemer_spider_queen", "Spider Queen", "Mother of the Works", G + "spider_queen", "miniboss", "forge", ["field"],
@@ -298,7 +298,7 @@ variants = [
    [ph(0.5, "Its boilers scream.", ["field"], hazard=True)]),
  v("dwemer_prime_prowler", "Brass Prowler Prime", "Heart of the Deep Halls", G + "brass_prowler", "boss", "forge", ["lance", "barrage", "slam", "nova"],
    [ph(0.6, "The halls' pipes open.", ["field"], hazard=True, adds=2), ph(0.3, "Its plates lock shut.", ["storm"], ward=True, every=60)], health=1.2),
- # ---- the Draugr Barrow's own (docs/proposals/DUNGEON_ROSTER_EXPANSION.md, the Draugr wave); a light kit on top, rarely ----
+ # ---- the Draugr Barrow's own (the Draugr wave); a light kit on top, rarely ----
  v("draugr_jarl", "Draugr Jarl", "King Under the Cairn", G + "draugr_jarl", "miniboss", "frost", ["field"],
    [ph(0.5, "His horn sounds through the barrow.", ["barrage"], hazard=True)], every=160),
  v("draugr_wraith_lord", "Wraith Lord", "Mist in the Walls", G + "wraith_lord", "miniboss", "frost", ["field"],
@@ -355,7 +355,7 @@ MORE = {
  "sanctum": ["Bone Brutes", "Wisp Wings", "Twin Candles", "Soul Hunt", "Vigil Host", "Ember Rush"],
 }
 
-# Minibosses meet the bar in docs/proposals/DELVE_MOB_ECOSYSTEM.md (2026-11-13): no family of the set, a learnable signature, presence;
+# Minibosses meet the bar (2026-11-13): no family of the set, a learnable signature, presence;
 # pack mobs that are a set's families were demoted to its elites (themes.json); their v() lines stay for re-use.
 rosters = {
  "frozen": {"element": "frost", "minibosses": ["rime_executioner", "frozen_mutant", "frozen_sentinel"], "guardians": ["rime_executioner", "frozen_mutant", "frozen_sentinel"],

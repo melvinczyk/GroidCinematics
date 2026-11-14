@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * Dev test (-Pautoshot=delveskills, Passive Skill Tree in libs/): the delve's skill hold (docs/delve/SKILL_HOLD.md). Learns real skills, enters a delve (the
+ * Dev test (-Pautoshot=delveskills, Passive Skill Tree in libs/): the delve's skill hold (docs/delve/FIGHTS.md). Learns real skills, enters a delve (the
  * tree must be held: no skills, no points, every attribute at its unskilled value), leaves by abandoning, by logging out and by dying,
  * and each time checks the skills, the points and every attribute are back exactly. Logged as {@code [memory-test] PASS|FAIL ...}.
  */
@@ -59,7 +59,7 @@ final class SkillHoldShots {
                         MemoryShots.check(exit + ": the tree is held", SkillHold.held(p));
                         MemoryShots.check(exit + ": no skills learned while held (" + ids(p).size() + ")", ids(p).isEmpty());
                         MemoryShots.check(exit + ": no points while held (" + points(p) + ")", points(p) == 0);
-                        if (exit.equals("leave")) {                                                             // Auto Leveling is barred from the realm (docs/delve/RATING.md)
+                        if (exit.equals("leave")) {                                                             // Auto Leveling is barred from the realm (docs/delve/ROGUELIKE.md)
                             var z = net.minecraft.world.entity.EntityType.ZOMBIE.create(p.serverLevel());
                             z.moveTo(p.getX(), p.getY(), p.getZ());
                             p.serverLevel().addFreshEntity(z);

@@ -85,7 +85,7 @@ public class SpringbugEntity extends Monster implements GeoEntity, com.groid.cin
    private int nextChaseRepathTick;
    private @Nullable Vec3 lastChaseTargetPos;
 
-   // GROID: its mind (SpringbugBrain, docs/ANTARCHY_OVERHAUL.md) and its clips, on their own controller
+   // GROID: its mind (SpringbugBrain, docs/beasts/ANTARCHY.md) and its clips, on their own controller
    final SpringbugBrain brain = new SpringbugBrain(this);
    private static final RawAnimation STOMP_ANIM = RawAnimation.begin().thenPlay("stomp");
    private static final RawAnimation HAUL_ANIM = RawAnimation.begin().thenPlay("haul");

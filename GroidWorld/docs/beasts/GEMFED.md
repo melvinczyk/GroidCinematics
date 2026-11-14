@@ -4,8 +4,8 @@ Every gem-fed beast of KOTM (17), Antarchy (12) and Unnamed Monster (9) gets a r
 own. Owner's calls: pilot one beast fully (**the King**), judged before the rest; each beast's design is approved **per beast**, shown as rendered
 clips (Blockbench GIFs, not client runs); clips are mixed (hand-placed poses with GeckoLib easings, generated cycles), "get creative".
 
-Earlier passes this builds on: `docs/ANTARCHY_OVERHAUL.md` (the Antarchy brain: `TargetRead`, `Mind`, `Reach`, `Rig`), `docs/KOTM_OVERHAUL.md`,
-`docs/BEAST_COMBAT.md` (Unnamed and M3H bodies, gait, contact).
+Earlier passes this builds on: `docs/beasts/ANTARCHY.md` (the Antarchy brain: `TargetRead`, `Mind`, `Reach`, `Rig`), `docs/beasts/KOTM.md`,
+`docs/beasts/COMBAT.md` (Unnamed and M3H bodies, gait, contact).
 
 ## Tools
 

@@ -1,7 +1,7 @@
 # Anjanath, Rathalos, Torvosaurus (MHEF and Dinosauria), and the KOTM beasts' movement
 
 Three gem-fed beasts (2026-11-11, branch `claude/mhef-dino-beasts`) and the movement work on the KOTM beasts that came with them. Code: `added/mhef/`,
-the beast engine `added/beast/` (shared with the M3H and Unnamed ports: `docs/BEAST_COMBAT.md`), `added/kotm/KotmBeast.java`.
+the beast engine `added/beast/` (shared with the M3H and Unnamed ports: `docs/beasts/COMBAT.md`), `added/kotm/KotmBeast.java`.
 
 ## The three beasts
 
@@ -15,7 +15,7 @@ the beast engine `added/beast/` (shared with the M3H and Unnamed ports: `docs/BE
 | summon | `/groid mh summon anjanath` | `/groid mh summon rathalos` | `/groid mh summon torvosaurus` |
 
 They replace the Unnamed Monster pair as the Anjanath and Rathalos to use: `um_anjanath` and `um_rathalos` stay registered so existing worlds keep theirs.
-Nothing spawns any of them on its own yet (gem-fed beasts: `docs/proposals/BEAST_CANDIDATES.md`, `POST_AZAZEL.md`).
+Nothing spawns any of them on its own yet (gem-fed beasts, `POST_AZAZEL.md`).
 
 **What MHEF and Dinosauria did and what is ours.** Both reference mods drive these models with SmartBrainLib and use few of their own clips (MHEF's
 Anjanath: two bites; Dinosauria's Torvosaurus: one melee attack). Every move here is one of the model's own hand-made clips, through our beast engine:

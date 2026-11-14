@@ -1,4 +1,8 @@
-# Delve wave 3: five new mobs for every dungeon (2026-11-13, in progress: five sets done)
+# Delve mobs: the waves
+
+The mobs made for the Delve, wave by wave. The roster and where each fights: `docs/delve/ENCOUNTERS.md`.
+
+## Delve wave 3: five new mobs for every dungeon (2026-11-13, in progress: five sets done)
 
 The owner asked for five new mobs per dungeon (variants of normal mobs and new minibosses), on top of wave 2 and the Frozen pair, built straight
 in Blockbench (no brief round). Each is a pack mob's own GeckoLib model, painting and animations, re-made for its set by `docs/MOB_ART.md`.
@@ -9,7 +13,7 @@ in Blockbench (no brief round). Each is a pack mob's own GeckoLib model, paintin
   `client/KinRenderer` at each mob's render scale). Wiring: `tools/wire_kin.py` (families, elites, lang), minibosses in `tools/make_encounters.py`.
 - In game: `./gradlew runClient -Pautoshot=delvefoes "-Pfoesmatch=groidcinematics:(<id>|...)$" -Pdelvetheme=<set>`.
 
-## The Ancient Keep (sculk) — done
+### The Ancient Keep (sculk) — done
 
 | id | host (mod) | class / role | scale | signature and answer |
 |---|---|---|---|---|
@@ -18,7 +22,7 @@ in Blockbench (no brief round). Each is a pack mob's own GeckoLib model, paintin
 | echo_reliquary | Ossuary (Graveyard) | normal summoner | 1.5 | cannot move; every foe that falls near it is raised again as a glowing echo at half strength (three at most); its echoes die with it. Break it first. |
 | hollowmaw | Sacraphague (Metus Oblita) | **miniboss** | 1.7 (+0.1 a meal) | the devour: jaws wide, it eats an ally in front of it (heals, grows, hits harder; three meals) or holds you and chews: hurt it by 5% while held and it chokes and reels. At half health it devours twice as often. |
 
-## The Labyrinth of Asterion (bronze) — done
+### The Labyrinth of Asterion (bronze) — done
 
 | id | host (mod) | class / role | scale | signature and answer |
 |---|---|---|---|---|
@@ -28,7 +32,7 @@ in Blockbench (no brief round). Each is a pack mob's own GeckoLib model, paintin
 | maze_scorpion | Scorpion (Enemy Expansion) | normal skirmisher | 1.2 | a lit line on the floor, then the sting comes down it (poison); three stings in 10 s and you are slowed hard. Step off the line. |
 | arachne | Tarantula (Enemy Expansion) | **miniboss** | 2.2 | strings silk strands to the walls (four, 20 s each) that hold whoever walks into them; runs a strand at you when you stand near one; at half health sets the web alight (fire for 5 s) and fights faster. |
 
-## The Dwemer Ruin (brass) — done
+### The Dwemer Ruin (brass) — done
 
 Hosts are Mebahel's own models in our assets (`kin_models.REPO`), so every added part is painted from that artist's faces; the Coffer Mimic grafts
 Mebahel's Dwemer coffer whole onto the Dwarven Spider (`Variant.graft`).
@@ -41,7 +45,7 @@ Mebahel's Dwemer coffer whole onto the Dwarven Spider (`Variant.graft`).
 | crucible_guardian | Spider Guardian | **elite** brute | 1.0 | a crucible of molten brass on its back. Rears and pours a 6-block cone (smoke outlines it first) that leaves the floor burning for 5 s. Strike the crucible while it is tipped (an arrow, or 5+) and it spills on itself: burns, reels. Claws, leaps. |
 | pressure_junction | Mebahel pipe works, rebuilt as a riveted boiler (Centurion brass) | normal hazard (ranged) | 1.4 | a steam boiler: brass drum, firebox glowing behind its grate, a pale gauge with a red needle, flanged mains with valve wheels. Never walks. Builds pressure (shivers, its mains puff), then blows steam jets out of both mains while turning: the jets sweep the room. Jump them or stand in close. Plating turns a third; a 4+ blow on the gauge (from in front) while it builds or blows bursts its valves: it stalls, x1.5. |
 
-## The Toxic Caves (lead and waste) — done (reworked 2026-11-13)
+### The Toxic Caves (lead and waste) — done (reworked 2026-11-13)
 
 The owner rejected the first Toxic pass (the Isotope Lugger on the Graveyard Ghoul and the Rod Slinger: "you cannot tell what they are
 supposed to do"); they were cut with the Keep's Gibbeted and the unbuilt Ka Wraith. The second pass was rejected for its colours (host
@@ -62,7 +66,7 @@ with `blkg/`.
 | sulfur_shellback | Dripper (More Critters) | normal support | 1.0 | crouches among its allies and fumes: Resistance to every foe within 5. Crouched it turns a third, but one 6+ blow cracks the vent (no fuming for 10 s, it reels). |
 | fallout_incarnation | wave 2's model (Incarnation, Metus Oblita) | **miniboss** (`toxic_fallout`) | 0.9 | lobs three globs onto tightening rings (each leaves a pool), calls Fallout Flies (three at most), swipes after a tell. **Meltdown** at 70% and 35%: a ring closes on it from 7 blocks; deal it 8% of its health first and it reels open, else it detonates (16, poison, pools). |
 
-## The Cursed Tomb (sandstone, linen, lapis) — done
+### The Cursed Tomb (sandstone, linen, lapis) — done
 
 | id | host (mod) | class / role | scale | signature and answer |
 |---|---|---|---|---|
@@ -76,7 +80,7 @@ Shared: `kin/Pools` (waste pools on the floor). The nametag rule now covers ever
 Soul Clone keeps its owner's name). `-Pautoshot=delvefoes` first logs every mob type of ours with no lang name (`[lang] missing ...`); the
 16 it found (the Mebahel ports, the Asterion Minotaur, Azazel's Gem Copy and Mirror Chariot) are named in `tools/wire_kin.py` (`MISSING`).
 
-## Left (wave 3)
+### Left (wave 3)
 
 Frozen, Copper, Stone Labyrinth, Magnetic, Sanctum and Draugr still need their five; the Keep is at four after the Gibbeted's cut, the Tomb
 at two. Next by thinness: Copper (Patina Warden), Magnetic (Degausser, Observer Array), Stone (Wallwright).
@@ -90,7 +94,7 @@ what it already has (the hazmat suit, the raygun, the vanilla slime). Compare be
 (`kin_models.repaint`, `v.p.hs`), reviewed one mob at a time over three passes (Blockbench sheets twice, then the in-game lineup);
 docs/MOB_ART.md, "Repainting a host".
 
-## The Copper Works — done (2026-11-14)
+### The Copper Works — done (2026-11-14)
 
 | id | host (mod) | class / role | scale | signature and answer |
 |---|---|---|---|---|
@@ -106,7 +110,7 @@ are not wired.
 | verdigris_mite | the vanilla silverfish (on the oxidized copper's colours) | normal swarm (skirmisher) | 1.0 | come in threes, fast; each bite also wears every armour piece you wear. Sweep them early. |
 | rod_sentry | a vanilla lightning rod on a cut-copper pedestal | normal hazard (ranged) | 1.0 | never moves: marks your spot (a ring closes for 2 s while the rod shivers), then calls a bolt there (8, fire). Keep moving; break it. |
 
-## The Magnetic Caves (galena, scarlet and azure) — done (2026-11-14)
+### The Magnetic Caves (galena, scarlet and azure) — done (2026-11-14)
 
 | id | host | class / role | scale | signature and answer |
 |---|---|---|---|---|
@@ -121,7 +125,7 @@ Alex's Caves' own magnetic mobs convert with `tools/citadel_model_geo.py` (`kin_
 seated: the Array's eyes on the ring line, a continuous sixteen-segment ring, spokes from hub to eye; the Degausser's coil touching its body;
 the Repulsor's frame joined by a neck column; the Hound's collar round its neck.
 
-## Wave 3c: ports (2026-11-14)
+### Wave 3c: ports (2026-11-14)
 
 The owner scrapped the session's hand-built Jackal, Scarab, Ward and Stalker ("awful") and asked for the thin sets instead, from other mods' mobs:
 both instances' mods were surveyed (renders of every candidate as shipped, `build/host_survey/`), the owner picked these, and they are ported whole
@@ -141,3 +145,193 @@ both instances' mods were surveyed (renders of every candidate as shipped, `buil
 | shock_cube | More Critters Shock Cube | Magnetic Caves, disruptor | charged (frames crackle; melee blows shock you back, half gets through) until it drifts into reach, then bursts round itself (ring first), 3 s dull (x1.5). Strike it dull; arrows are safe. |
 
 Filmed with `-Pautoshot=kinfight "-Pfoesmatch=<regex>"` (each mob alone against a still player; `[kinfight]` move lines, `[autoshot] struck by` hits): all nine start their moves and land them (2026-11-14).
+
+## Delve miniboss wave 2: twenty transformations on new hosts (in progress, 2026-11-13)
+
+The owner asked for 20 more miniboss variants: full transformations (not recolours) on pack mobs no delve used before (the crab and the
+lobster among them). Branch `claude/delve-miniboss-wave`.
+
+### Done
+
+- **Hosts** (`tools/jar_hosts.py`): GeckoLib models read straight from their mods' jars, with their own textures and animations.
+- **Models** (`tools/wave2_models.py`): each host's own model and paint, re-shaded bone by bone onto its set's materials, with symmetric parts
+  kit-bashed from the host's own faces. `at()`/`at2()` place parts by where they are drawn (Blockbench's convention for rotated bones: x mirrored,
+  angles (-x, -y, z), ZYX; checked against Blockbench's own bounds), `top()` roots parts on a surface, `asymmetric_world()` checks symmetry.
+- **Rendered** in Blockbench (`python3 tools/bb_variants.py sheets <dir> <id ...>`); sheets in `run/screenshots/wave2/`.
+- **Exported** with the GeckoLib plugin: `assets/groidcinematics/{geo,animations,textures/entity}/delve/<id>`. Each keeps its host's
+  animation file (bone names unchanged); every animated bone exists in the geo.
+
+| id | host (mod) | set | render scale / hitbox (planned) | signature mechanic (planned) |
+|---|---|---|---|---|
+| sarcophagus_crab | Giant Crab (Not So Shrimple) | Tomb | 1.0 / 3.0x2.2 | its lid shell: hits from behind -40%, to the face +25%; a thrown sand ring roots and curses |
+| mummy_revenant | Revenant (Graveyard) | Tomb | 1.4 / 0.9x3.0 | fake death at half health (fake_death), rises healed unless struck 3 times while down |
+| sump_crayfish | Crayfish (Not So Shrimple) | Toxic | 0.8 / 3.0x2.4 | claws, slam leaving acid pools, acid spit (snipe) |
+| fallout_incarnation | Incarnation (Metus Oblita) | Toxic | 0.9 / 1.6x4.0 | meltdown (explosion clip): break it with 8% of its health or it detonates |
+| sludge_purgeraux | Purgeraux (Enemy Expansion) | Toxic | 1.0 / 1.3x3.4 | puke cone; a sludge trail below half health |
+| lodestone_maneater | Maneater (Not So Shrimple) | Magnetic | 0.8 / 3.4x2.6 | magnetize: drags you in (harder in iron armour), then bites; ram |
+| ferrous_queen | Silver Queen (Enemy Expansion) | Magnetic | 1.6 / 1.2x3.0 | iron guard (block clips) that reflects; shard volley |
+| gaol_carnager | Carnager (Skarrier) | Frozen | 0.85 / 2.4x3.5 | shackle: tethered within 8 blocks until you hit it twice; destroyer strike |
+| rime_brutehound | Brutehound (Metus Oblita) | Frozen | 1.5 / 1.6x2.4 | frost breath cone (sitting as wind-up); pounce |
+| foundry_warden | Imp Guard (Realm RPG) | Copper | 1.5 / 1.3x3.0 | overheats after three landed blows: vents a fire ring and is exposed |
+| rivet_huntsman | Huntsman (Enemy Expansion) | Copper | 1.3 / 0.8x3.0 | rivets pin you briefly and stay as caltrops; dodges back when you close |
+| labyrinth_arataurus | Arataurus (Metus Oblita) | Stone | 1.3 / 1.6x3.0 | turns to stone (immune) until a heavy blow cracks it; fumes |
+| wall_colossus | Servus Colossus (Metus Oblita) | Stone | 0.7 / 1.6x4.0 | tongue strike drags you in, then crush |
+| hush_dragger | Dragger (Skarrier) | Keep | 1.5 / 1.1x3.0 | your noise fills its bell; at full it tolls (darkness, shockwave); drags |
+| bronze_gorespawn | Gorespawn Knight (Metus Oblita) | Asterion | 1.5 / 1.0x3.1 | oracle: a ghost circle shows its next strike; a raised shield then staggers it |
+| candle_curatrix | Curatrix (Metus Oblita) | Sanctum | 0.85 / 1.1x3.6 | candle ward (half damage) snuffed by projectiles; soul bolts |
+| soul_lich | Lich (Graveyard) | Sanctum | 1.1 / 1.1x3.6 (0.6 was smaller than a player: MOB_ART rule 26) | second phase at half health (phase_two clips); summons; corpse spell |
+| barrow_reaper | Reaper (Graveyard) | Draugr | 1.9 / 1.0x2.7 | blinks behind you (spawn clip); scythe sweep |
+| cairn_troll | Troll (Enemy Expansion) | Draugr | 1.5 / 1.2x3.2 | stone skin (petrified) regenerating until cracked; roar |
+| brass_bowlder | Bowlder (Skarrier) | Dwemer | 1.2 / 2.2x2.8 | spin, then vents steam and is exposed; rolling charge |
+
+### Left
+
+1. Java: a shared base (`memory/delve/wave2/Hosted extends Foe`: element status, hazard zones, tethers, telegraphed bolts, wards, stone skin), the
+   20 classes on their hosts' clip names, a registry and renderer (like `draugr/DraugrFoes` and `BarrowRenderer`), registered in `GroidCinematics`.
+2. Kits and rosters: a `v(...)` line each in `tools/make_encounters.py`, ids in the sets' `minibosses`; `EncountersTest` (`OURS`).
+3. Credits for each host mod's art in `docs/THIRD_PARTY.md`.
+4. In game: a lineup and a fight per mob (`-Pautoshot=delvefoes -Pfoesmatch=...`), screenshots, then build, version, merge, tag.
+
+### Review (2026-11-13)
+
+Judged against the miniboss bar (section 3): seven stay minibosses, one is on hold, twelve are
+reclassified (elite, advanced or normal), and every kept one has art fixes listed there before it is wired.
+
+#### Repainted (2026-11-13, MOB_ART rules 19-27)
+
+The seven kept minibosses, re-shaded onto the set palettes and checked with `python3 tools/palette_check.py <id>` (all pass), sheets in
+`run/screenshots/wave2/`: Sarcophagus Crab (lapis faience for the purple), Fallout Incarnation (lead and radrock body, ochre hazmat hoods, waste
+green only in its rods and core), Gaol Carnager (dark hide, iron, frost only on its blades and hoar on its arms, a soul-cold lantern), Labyrinth
+Arataurus (granite with moss grown in its darkest seams, pale horn, an amber-lit slab), Hush Dragger (deepslate with a pale polished face; the bell
+rebuilt as its focal part, flared crown to lip in verdigris bronze), Bronze Gorespawn (a full bronze ramp over mazesteel, brick-red crest and kilt),
+Soul Lich (render scale only). New ramps in `variant_kit.RAMPS`: lapis, lead, radrock, ochre, brick, mazesteel, hide, granite, deepslate, amber.
+`wave2_models.seams()` grows moss (or rust, soot) in a material's darkest painted step. **Skin rules match a bone or its ancestors, first rule
+wins: list heads and limbs before `body`**, or the body's rule paints them (it did, on three of these).
+
+Still to do for the twelve reclassified ones: their art fixes (DELVE_MOB_ECOSYSTEM.md, section 3) and their wiring as elites and families.
+
+## Frozen Prison wave: the Frostbound Prisoner and the Cellmaster (briefs, 2026-11-13, not built)
+
+The first designs under the miniboss bar and colour rules in `docs/MOB_ART.md` (rules 19-27, "What a miniboss is"); the case for them is (section 5: the Frozen Prison has two real minibosses and nothing that uses its prisoners). These are the
+briefs MOB_ART asks for before any model: approve or change them, then Blockbench.
+
+References: `frozen_wave/references.png` (both hosts as they ship, the Cataclysm art the new parts come from, the set palette).
+
+**Lore** (canon, `lore/GROID_LORE_BIBLE.md`): the Frosted Prison was Maledictus's; Helvar bargained for it to store his undead, "the kept", and
+filled it. The Prisoner is one of the kept still frozen in; the Cellmaster is their keeper. *The keeper is new flavour, not canon: approve it or
+name another.* Neither is Maledictus (the set's boss).
+
+**One family** (MOB_ART rule 27): both are Cataclysm draugr, the Prison's own mobs, so both keep the family's anchor: the dark iron helm with
+its antler spikes, the rotted red-brown wrappings with ragged pale hems, the cyan eyes. The set palette adds black steel, rime grey and frost
+at the edges.
+
+---
+
+### 1. Frostbound Prisoner (normal, melee; the set's "Prisoners" squad)
+
+**Concept.** One of the kept, still half inside the block of ice it was frozen in, shuffling out of its cell.
+
+**Host.** `cataclysm:draugr` (Java model, converted: `variant_kit` host `c_draugr`), render scale 1.0, hitbox about 1.1 x 2.0 while encased.
+
+**Silhouette change.** Its torso and both arms are locked in a rough block of ice from hips to shoulders, arms pinned crossed inside it; the
+head pokes out of the top, bowed; the legs are free. The block is not a box (rule 11): a 12x14x10 core crossed by a 14x12x8 and a 10x12x12,
+with icicle teeth along its bottom edge (the hem, rule 8) and two or three shards jutting from the shoulders (mirrored). Three painted crack
+stages on the block (shown by state: whole, cracked, splitting). Freed, it is the plain draugr silhouette with ice still clinging to its
+forearms and shins, which tells you it was a Prisoner.
+
+**Materials** (rules 19-21, 27). Dominant: the host's own rotted wrappings and iron, re-toned only toward the set (wrappings to a duller
+red-brown, never a new hue), about half of what you see. Secondary: the ice, painted from the frost layer of Cataclysm's own
+`frosted_stone_bricks` (its artist's frost: white over blue-grey, soft steps), cropped and nine-sliced onto the block, about a third.
+Accent: the helm's iron. Glow: its own cyan eyes, nothing else (one point).
+
+**Signature and answer.**
+- Encased: slow (about 0.6x), takes a fifth of damage, attacks by shouldering into you with the block (a short shove, small damage).
+- Fire (fire aspect, flame, burning, lava) or heavy blows (a hit of 8+) crack it: whole, cracked, splitting, then it **shatters** (shards
+  burst, the ice-shard sound) and out comes a **feral** prisoner: fast (about 1.4x), fragile (what health it has left), a lunging two-swipe
+  combo.
+- Answer: break it when you are ready for it, or walk away from it. In a squad, the encased ones are a slow wall you can leave for last.
+
+**Animations (12).** encased: idle (a sway, the head turning), shuffle walk, shoulder shove (wind-up, shove, recover), crack (a shudder at each
+stage), shatter (the burst out, arms flung wide). Feral: idle, run, lunge combo (two swipes), hit, death; encased death (the block topples).
+
+---
+
+### 2. The Cellmaster, Keeper of the Kept (miniboss)
+
+**Concept.** The gaoler of the kept, chained to the prisoners he guards: while they are kept, so is he.
+
+**Host.** `cataclysm:royal_draugr` (Java model, converted: host `royal_draugr`; demoted from miniboss under the bar, so its body is free for
+this). Render scale 1.5 (about 3 blocks tall; rule 26). The host's one-sided gold shield is hidden (rule 10).
+
+**Silhouette change.** Taller, and longer: a black-steel coat to the shins over the Royal Draugr's frame, its hem ragged and frosted; a
+collar yoke across the shoulders from which **three chains** run down his back and out across the floor (a centre one and a mirrored pair);
+a ring of keys at each hip (a pair); a soul lantern hung at the centre of his belt; the antlered helm kept, with a black-steel crest
+added. He walks hunched, the chains dragging behind.
+
+**Materials.** Dominant: black steel, from Cataclysm's own `black_steel_block` faces (dark iron with its rivet border), about 60%. Secondary:
+the Royal Draugr's own gold trim and red-brown wrappings, muted (rule 20: the source's gold stays as painted, but only on trims), about 30%.
+Accent: frost on the coat's hem and the chains' upper edges. Glow: the lantern (soul cyan) and the eyes: two points (rule 7). Chain links
+are Cataclysm's `chain_of_soul_binding` item sprite built as sprite-row cubes (rule 8), its soul purple re-toned to soul cyan and **unlit**;
+the keys are its `strange_key` sprite the same way.
+
+**Signature: the chains** (rules 22: the chains and the prisoners are the focal parts).
+- The fight starts with **three Frostbound Prisoners**, encased, set round the arena, each chained to his yoke (tethers drawn as chains, the
+  same tether code as the Gaol Carnager's).
+- While any chain holds, **three quarters of every blow on him runs down the chains** into the prisoners' ice (a pulse of soul light along the
+  chain, VFX not paint): hitting him slowly cracks them, hitting them directly is faster.
+- A prisoner's ice breaks: its chain snaps, **he staggers** (the Delve's stagger: 3 s, blows x1.5), and that prisoner wakes feral.
+- Last chain gone: **Unkept**. He tears the chains from his yoke and fights with them as a flail: faster, longer reach, no more shield.
+- Answer: free them one at a time and kill each feral before breaking the next; or pour everything into him and face three ferals at once.
+
+**Moves** (his own; a light BossKit layer on top only rarely, like the Draugr wave's `every=160`):
+
+| move | tell | answer |
+|---|---|---|
+| chain sweep | he plants and swings the chains round him low (a ring of frost dust at ankle height) | jump it |
+| lantern flare | he raises the lantern; it brightens over a second | look away or leave the cone: blindness and slowness |
+| key cast | he flings a key ring at you; a ring of frost under you tightens | step out or be rooted 1.5 s |
+| haul (Unkept only) | he winds a chain back over his shoulder | sidestep the line; it drags you to him |
+
+**Distinct from the Gaol Carnager** (signature register, DELVE_MOB_ECOSYSTEM section 6): the Carnager chains *you* to *it*; the Cellmaster is
+chained to *others*, and you choose when to break them.
+
+**Animations (16).** intro (he lifts the lantern and the chains go taut), idle, idle looking at a prisoner, walk with chains dragging, run
+(Unkept), chain sweep, lantern flare, key cast, chain snap stagger (one each for left, centre, right chain), Unkept (tearing the chains free),
+flail combo, haul, hit, death (he falls to his knees, the lantern rolls).
+
+---
+
+### Build order once approved
+
+1. Models in Blockbench (`tools/frozen_models.py`, registered with `bb_variants.py`): sheets beside their hosts (rule 24), symmetry check,
+   `palette_check.py`, crack stages, then animations (`frozen_anims.py`), frames at start, strike, end. **Shown before any Java.**
+2. Java on the wave-2 `Hosted extends Foe` base: tethers, damage redirected along chains, the shatter state; the Prisoner as a Frozen family
+   (melee, cost 2) and the Cellmaster in the set's minibosses and guardians; `EncountersTest`.
+3. In game: `-Pautoshot=delvefoes -Pdelvetheme=frozen`, a fight each, screenshots.
+
+Credits: Cataclysm (L_Ender) art for both models and their parts goes in `docs/THIRD_PARTY.md` with the wave.
+
+### Round 1 models (2026-11-13; approved briefs: keeper lore, 75% redirect, Cataclysm frost)
+
+`tools/frozen_models.py` (`frostbound_prisoner`, `frostbound_prisoner_freed`, `cellmaster`), sheets in `frozen_wave/models_v1.png`. Symmetry
+check clean, `palette_check.py` passes both. Not exported, no animations yet: shown first.
+
+- **Prisoner**: block = core, wider shoulder slab, narrower hip slab, shoulder chunks; faces are the helm's calmest faces re-shaded light onto a
+  new pale `glacier` ramp (a new `calm` style: smooth pick, steps 3-6), because Cataclysm paints no ice body; its frost (the frosted bricks'
+  cap with see-through drips) caps the block. Crack stages: Minecraft's breaking overlay (stages 2 and 5) darkened blue on the big faces.
+  Freed: ice cuffs on forearms and shins. The host's antlers are unequal: the larger one mirrored on both sides.
+- **Cellmaster**: Royal Draugr neutral-posed; its one-sided gold pauldron gone, black steel pauldrons with a gold rim on both; black steel
+  mantle, back and side coat panels (tails on their own bones), frosted hems; three chains of bright iron links down his back; strange keys at
+  both hips; a soul lantern at the belt.
+- **Known weak points to judge**: from a distance the chains read as stripes more than links; the keys' teal gem is busy beside the lantern
+  (rule 22); from the front he is still close to the Royal Draugr (the coat is open there to show the family's wrappings); the block is
+  still boxy from straight ahead.
+
+### Round 2 (2026-11-13): the weak points fixed
+
+`frozen_wave/models_v2.png`. Chains are open links now (four bars round a hole, front-on and side-on in turn, `link()`), hung clear of the
+coat; the keys' teal gem and glints re-toned onto the sprite's own iron greys (`refs/cataclysm/strange_key_iron.png`), so the lantern is his
+only cyan besides his eyes; the coat is closed at the front but for a gold-edged strip of the family's wrappings, with front tails on their
+own bones and a high collar behind the head; the block has facets turned off its front and back, crystals leaning off its sides low and high,
+and a bevelled top. Both now carry the Draugr's eye layer in the glowmask (Prisoner: eyes; Cellmaster: eyes and lantern). Checks: symmetric,
+`palette_check.py` ok.

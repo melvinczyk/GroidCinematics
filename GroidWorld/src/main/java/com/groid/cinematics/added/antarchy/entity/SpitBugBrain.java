@@ -9,7 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the Spit Bug's mind (docs/ANTARCHY_OVERHAUL.md: it keeps its distance). Moves: its spit (now a modelled glob that leaves a sticky
+ * GROID: the Spit Bug's mind (docs/beasts/ANTARCHY.md: it keeps its distance). Moves: its spit (now a modelled glob that leaves a sticky
  * puddle), Lob (behind cover, it arcs the spit high over what hides the target, at where it was last seen), Spray (cornered, three small gobs in a
  * fan and a hop back). Between them it holds seven to eleven blocks off: it backs away from anyone who closes.
  */

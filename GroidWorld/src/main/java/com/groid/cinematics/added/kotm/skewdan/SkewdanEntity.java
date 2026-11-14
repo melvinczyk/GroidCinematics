@@ -59,7 +59,7 @@ public class SkewdanEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the wyvern, with claws, wings and tail. On the ground: the claw, the swipe, the rend (its
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the wyvern, with claws, wings and tail. On the ground: the claw, the swipe, the rend (its
      * pose's two strokes), the wing sweep all round, the tail whip for whoever is at its flank or behind. In the air it no longer hangs back: it
      * holds a short circle and drops on its quarry, a dive that rakes as it arrives, or a swoop that takes the quarry in its feet and wing-hands,
      * climbs with it and throws it down. The fireballs, the sky breath, the fire nova and the roar's shockwave are gone.

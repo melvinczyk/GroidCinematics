@@ -33,7 +33,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * The opening's shared kit (docs/HELVAR_OPENING.md): the song's beat grid, the ground under a client-only body, the actors (Helvar, his host,
+ * The opening's shared kit (docs/bosses/HELVAR_OPENING.md): the song's beat grid, the ground under a client-only body, the actors (Helvar, his host,
  * the four players, the two he took), a flat colour stage, and the anime touches drawn over the frame (speed lines, a colour wash).
  * Everything is sampled from song time ({@code s}: ticks from the start of the song, between ticks included), so a part filmed on its own
  * and the full run give the same frame at the same moment of the song.

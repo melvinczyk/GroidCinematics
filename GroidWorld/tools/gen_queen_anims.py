@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Queen's gem-fed overhaul clips (docs/GEMFED_OVERHAUL.md, the Queen). Her body is the King's rig (same bones, root `Queen`), so the chain
+"""The Queen's gem-fed overhaul clips (docs/beasts/GEMFED.md, the Queen). Her body is the King's rig (same bones, root `Queen`), so the chain
 helpers come from tools/gen_king_anims.py; the clips are her own. Adds the clips below to queen.animation.json, replacing its own on a rerun.
 
     python3 tools/gen_queen_anims.py [clip ...]

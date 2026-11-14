@@ -18,22 +18,22 @@ The memory delve (`memory/delve/`) builds each floor from one room set in `data/
   Gammaroach, Nucleeper, Brainiac (without Alex's Caves the set has no mobs and is skipped). Entrance: the Cave Mouth. Guardian: the
   Containment Cavern. Boss room: the Meltdown Cavern, where the orb tier's memory boss is fought. Tunnels as passages.
 
-- **The Cursed Tomb** (Cataclysm's cursed pyramid): the trap-heavy set, `tools/make_tomb_rooms.py` (`structures/tomb/delve`), docs/delve/tomb.md.
+- **The Cursed Tomb** (Cataclysm's cursed pyramid): the trap-heavy set, `tools/make_tomb_rooms.py` (`structures/tomb/delve`), docs/delve/SETS.md.
 - **The Copper Works** (Trial Chambers, EEEAB's coreforge): a buried workshop-vault of tuff, dungeon brick and copper in every stage of weathering,
-  `tools/make_copper_rooms.py` (`structures/copper/delve`), docs/delve/copper.md. Mobs: EEEAB's Immortals. Guardian: the Crucible. Boss room:
+  `tools/make_copper_rooms.py` (`structures/copper/delve`), docs/delve/SETS.md. Mobs: EEEAB's Immortals. Guardian: the Crucible. Boss room:
   the Heart Engine (EEEAB's Immortal).
 - **The Frozen Prison** (Cataclysm's frosted prison): an ice-locked prison under a glacier, `tools/make_frozen_rooms.py` (`structures/frozen/delve`),
-  docs/delve/frozen.md. Mobs: draugr, strays, Aptrgangr. Guardian: the Warden's Hall. Boss room: the Frozen Chapel (Maledictus).
+  docs/delve/SETS.md. Mobs: draugr, strays, Aptrgangr. Guardian: the Warden's Hall. Boss room: the Frozen Chapel (Maledictus).
 - **The Stone Labyrinth** (Dungeon Now Loading, CC0): `tools/make_stone_labyrinth_rooms.py` (`structures/stone_labyrinth/delve`),
-  docs/delve/stone_labyrinth.md. Guardian: the Pillar Sanctum. Boss room: the Throne of Duality (Fairkeeper Ouros).
+  docs/delve/SETS.md. Guardian: the Pillar Sanctum. Boss room: the Throne of Duality (Fairkeeper Ouros).
 - **The Magnetic Caves** (Alex's Caves): galena caverns with the ruins of a magnet works, `tools/make_magnetic_rooms.py` (`structures/magnetic/delve`),
-  docs/delve/magnetic.md. Guardian: the Field Ring. Boss room: the Magnet Foundry (the orb tier's memory boss).
+  docs/delve/SETS.md. Guardian: the Field Ring. Boss room: the Magnet Foundry (the orb tier's memory boss).
 - **The Soul Sanctum** (Jaden's Nether Expansion): the mod's sanctum ported and grown to 74 rooms with rooms from five other libraries put into soul slate,
-  `tools/make_sanctum_rooms.py` (`structures/sanctum/delve`), docs/delve/sanctum.md. Guardian: the Sanctum Arena (the mod's own). Boss room: the
+  `tools/make_sanctum_rooms.py` (`structures/sanctum/delve`), docs/delve/SETS.md. Guardian: the Sanctum Arena (the mod's own). Boss room: the
   Treacherous Ring or the Nave, 105 across (the orb tier's memory boss).
 
 **Arenas** (boss rooms, guardians drawn for a set, kind `elite`): one floor, no second level and no stairs up to one. Archaion's final room
-(`archaion/ancient_keep/arena`) is the model: an open inlaid floor, the walls in buttressed bays, a great gate and a throne (docs/delve/sanctum.md).
+(`archaion/ancient_keep/arena`) is the model: an open inlaid floor, the walls in buttressed bays, a great gate and a throne (docs/delve/SETS.md).
 
 **How big a floor may be**: a floor spreads at most `Floor.REACH` (172) from its plot's centre and from 60 under to 180 over it; plots are 384 apart
 (`memory/Plots`). There is no room size limit besides that: a boss arena 105 across fits with a start room and a dozen others.
@@ -71,7 +71,7 @@ makes theirs good, and what every room here keeps to:
 - **Props with intent.** Every prop is there for a reason the room's story gives (the pot over the fire, the ink barrels by the desks), never
   a scatter of random blocks.
 - **Built by hand.** Each room is placed block by block (a cave as a drawn map of floor heights and head room), looked at from inside in
-  sectioned real-texture renders and in game from its doorways, and fixed until it reads: docs/proposals/DELVE_ROOMS_V2.md has the research.
+  sectioned real-texture renders and in game from its doorways, and fixed until it reads has the research.
 
 The generators share `tools/delve_kit.py`: the `Room` builder and its parts (`platform`, `balcony`, `flight`, `partition`, `pit`, `ladder`,
 `pillar`, `railing`), the walk check every room must pass before it is written (`check`, from `room_check.Walk`), `reach_lofts` (a ported room's
@@ -85,7 +85,6 @@ and checks it. docs/delve/REFERENCES.md ("Round 6") has the libraries surveyed, 
 
 ## The 2026-11 expansion
 
-docs/delve/EXPANSION.md: 65 rooms over Frozen, Stone Labyrinth, Tomb, Magnetic and Toxic (the Toxic Caves now a research facility), about half
 of them 40-55 across; `tools/delve_big.py` (parts for big rooms) and `tools/delve_port.py` (porting a reference mod's room, stamping its set pieces).
 
 ## Decoration and shared parts
@@ -168,5 +167,5 @@ the floor, every flight flush (`tools/stair_check.py` finds nothing): Copper's H
 bank of furnaces), Frozen's chapel (a cross-shaped nave, galleries down every arm), Stone Labyrinth's Throne of Duality (round, light west and dark east, two thrones), Magnetic's
 foundry (eight-sided, field-line rings, four coil towers), Tomb's Royal Burial (a three-tier ziggurat in a square colonnade), Toxic's Meltdown (a web of catwalks over a sump of acid).
 Archaion keeps its own arena and Asterion fights in the Minotaur's (MinotaurBout). Frozen, Stone Labyrinth, Tomb, Magnetic and Toxic each have a second arena,
-`boss_arena_b` (same box and doorway, a variant of the boss room: docs/delve/EXPANSION.md). Elite fights get a `grand_hall` (45 across, `tools/make_grand_rooms.py`). Not yet played through
+`boss_arena_b` (same box and doorway, a variant of the boss room). Elite fights get a `grand_hall` (45 across, `tools/make_grand_rooms.py`). Not yet played through
 in a real floor-3 run.

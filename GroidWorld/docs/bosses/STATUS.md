@@ -286,7 +286,7 @@ Always in the real arena (`hadean_breathe:enforcer_arena` placed in the Nether, 
 ## The Possessed Paladin / Orion (Legendary Monsters 2.2.3)
 
 Branch `claude/paladin-cinema`, package `com.groid.cinematics.legendary.paladin`, config `legendary_monsters.paladin`.
-Details: `docs/PALADIN_CINEMA.md`. Lore: the bible's ✎ fills of 2026-10-12 (Orion, warden of the Collapsed Kingdom).
+Details: `docs/bosses/PALADIN.md`. Lore: the bible's ✎ fills of 2026-10-12 (Orion, warden of the Collapsed Kingdom).
 
 | Scene | Key | When | Length |
 |---|---|---|---|

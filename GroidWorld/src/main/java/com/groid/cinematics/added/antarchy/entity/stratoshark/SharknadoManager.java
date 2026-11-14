@@ -162,7 +162,7 @@ public final class SharknadoManager {
    }
 
    /**
-    * GROID: the sharknado's body (docs/ANTARCHY_OVERHAUL.md, the Stratoshark): a funnel model stands on the ground under the orbit and follows it;
+    * GROID: the sharknado's body (docs/beasts/ANTARCHY.md, the Stratoshark): a funnel model stands on the ground under the orbit and follows it;
     * whatever stands in its foot (three blocks) is lifted and turned, a little hurt each second.
     */
    private static void tickFunnel(SharknadoManager.SharknadoEntry entry, ServerLevel level) {

@@ -28,7 +28,7 @@ import net.minecraftforge.registries.RegistryObject;
  * growing (a slam, a shockwave, a landing).</li>
  * <li>Server: {@link #spawn}; colours: {@link #tint} reads the move's own particle (fire orange, frost blue, thunder yellow...).</li>
  * </ul>
- * docs/MHEF_BEASTS.md "Effects", credits docs/THIRD_PARTY.md.
+ * docs/beasts/MHEF.md "Effects", credits docs/THIRD_PARTY.md.
  */
 public final class Cfx {
     private Cfx() {}

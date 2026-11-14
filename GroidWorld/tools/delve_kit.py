@@ -1,7 +1,7 @@
 """The room kit the delve's room generators share (make_keep_rooms.py, make_asterion_rooms.py, make_toxic_rooms.py): structure templates written
 as Minecraft reads them, a Room to build one in, the parts rooms are made of, and the walk check every room must pass before it is written.
 
-How a delve room is built (docs/DELVE_ROOMS.md, "Designing a room"): a place, not a hall. Two to four zones split by partitions with more than one
+How a delve room is built (docs/delve/ROOMS.md, "Designing a room"): a place, not a hall. Two to four zones split by partitions with more than one
 way between them, two or more floor levels joined by stairs, cover a player and a mob can use, and nowhere a player has to jump more than one
 block. Each room comes in variants: the same shell and doorways (a room's variants are placed in its stead, so they must match), other cover,
 traps and props. Structure is built from the room's own seed (R.r), dressing from the variant's (R.v).

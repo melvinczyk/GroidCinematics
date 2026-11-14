@@ -168,7 +168,7 @@ public final class Classes {
     }
 
     /**
-     * A guardian has fallen: the signature weapon {@code from} becomes the next form on the chosen path (docs/delve/KITS.md, BRANCHES.md), made Apotheosis loot of a rarity that grows with
+     * A guardian has fallen: the signature weapon {@code from} becomes the next form on the chosen path (docs/delve/ROGUELIKE.md, delve/ROGUELIKE.md), made Apotheosis loot of a rarity that grows with
      * the step (a step higher after the class's second trial). Only if the player still carries the weapon it replaces. Answers the new stack, or empty.
      */
     public static ItemStack evolve(ServerPlayer p, Cls c, int path, int step, String from, boolean boost, net.minecraft.util.RandomSource r) {

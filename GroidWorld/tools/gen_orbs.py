@@ -1,4 +1,4 @@
-"""Memory orb art: Gateways to Eternity's gate pearls (MIT, Shadows_of_Fire; see docs/ORB_ART_NOTICE.txt)
+"""Memory orb art: Gateways to Eternity's gate pearls (MIT, Shadows_of_Fire; see docs/notices/ORB_ART_NOTICE.txt)
 recoloured per tier, and the item models. Run from GroidWorld/:  python tools/gen_orbs.py [path/to/GatewaysToEternity.jar]
 
 memory_orb_<tier>: the pearl in the tier's colour (small, medium, large = Artifact, Heirloom, Esoteric).

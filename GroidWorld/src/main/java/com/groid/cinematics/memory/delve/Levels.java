@@ -13,7 +13,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.UUID;
 
 /**
- * Auto Leveling is barred from the memory realm (docs/delve/RATING.md): the delve scales its own foes by depth, orb rating and Pact, and a distance level on top
+ * Auto Leveling is barred from the memory realm (docs/delve/ROGUELIKE.md): the delve scales its own foes by depth, orb rating and Pact, and a distance level on top
  * (the realm's plots sit thousands of blocks out) made floor 1 level 70. The datapack {@code leveling_settings/dimensions/memory.json} pins the realm to level 1;
  * this takes even that off: after Auto Leveling's join handler, every living thing that joins the realm loses its level tag and its bonus modifier.
  */

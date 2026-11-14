@@ -1,5 +1,5 @@
 """The memory delve's Frozen Prison: an ice-locked prison-fortress under a glacier, built by hand in the manner of L_Ender's Cataclysm's Frosted
-Prison (docs/delve/frozen.md has the research and the roster).
+Prison (docs/delve/SETS.md has the research and the roster).
 
     python3 tools/make_frozen_rooms.py [room ...] [--draft DIR]      (from GroidWorld/)
 
@@ -11,7 +11,7 @@ thin on ledges, icicles under every eave. Where the glacier broke in, packed and
 dark oak for everything a jailer built: cots, tables, racks, decks.
 
 Every room is its own function with its coordinates chosen; variants (fn(1), ...) keep the shell and doorways and re-dress it. Traps are
-the pack's own blocks fired by pulses (docs/DELVE_ROOMS.md). Writes src/main/resources/data/groidcinematics/structures/frozen/delve/.
+the pack's own blocks fired by pulses (docs/delve/ROOMS.md). Writes src/main/resources/data/groidcinematics/structures/frozen/delve/.
 """
 import argparse, os, sys
 

@@ -1,6 +1,6 @@
 # The Delve as a roguelike: the loop, Pacts, Remembrance, Spoils
 
-Decided and built 2026-11-04 (0.168.0). Builds on `docs/proposals/DELVE_ROGUELIKE_DESIGN.md` (the plan and the owner's decisions of 3 Nov),
+Decided and built 2026-11-04 (0.168.0). Builds on the plan and the owner's decisions of 3 Nov,
 `DELVE_ROGUELIKE_RESEARCH.md`, `DELVE_GEAR_DESIGN.md` and `docs/delve/FIGHTS.md`. Those stay the record of what was built before; this file is
 the overall loop and the four systems added on top. **The next pass, `OVERHAUL.md`, supersedes parts of this: read it first** (relics, statuses, bosses, facets, oaths, deeds; Pacts to 10; Remembrance is opened from a pedestal, classes from Prepare).
 
@@ -152,3 +152,165 @@ bank. Tests: `SpoilsTest`, `RemembranceTest`, `BoonTagsTest` (duo boons load and
   ??? with their rarity and family), **Past runs** (the last 12: set, class, Pact, end, floor, spoils, Echoes, boons). This replaces the unlock
   pedestals.
 - Not built: Summoner and Engineer (they need their own mechanics), the weekly seed (set aside).
+
+## Weapon paths, the armory and class trials: the long tail
+
+Built 2026-11-04 on `claude/delve-branches-armory-trials` (0.176.0), on the owner's picks after the orb-rating talk (`delve/ROGUELIKE.md`): branching evolutions, an armory codex and class trials. Weekly rule sets were declined ("not yet"). Builds on `delve/ROGUELIKE.md`.
+Principle (OVERHAUL.md): a long career should open **options**, not add numbers. Nothing here raises raw power except trial II's rarity step.
+
+### Weapon paths (`classes.json` `branches`, `Delve.evolve`)
+
+- Each base class has its own evolve line (path 0) and **two alternative paths** (a different weapon family, same kind as its signature: a bow class gets bows, a melee class melee). Variants share their class's alternatives and have their own path 0.
+- At the **first guardian** the player chooses a path on the pick screen (card = first form, "then" the second); the second guardian steps along it. A class begins with **two** paths; the **third opens with the class's trial I**.
+- Tier curve is the same as the kits': start 1-2, forms 2-3, checked by `KitTest`. Examples: Warrior Longsword / Katana / Warhammer; Ranger Triple Bow / Frost bow / Echo bow; Pyromancer Emberblade line / Sunfire / Immolator.
+
+### The armory (`Remembrance.Record.armory`, `sig`)
+
+Every weapon taken in a run (a gear pick, a shop, an evolution) is remembered per player. At the entrance, after choosing the class, a **Signature weapon** screen appears when the armory holds low-tier (1-2) weapons of the class's kind: pick any of them
+to start with instead of the kit's own, or keep the kit's. The choice is stored per class. Evolving replaces whatever signature you carry, so the 440-weapon pool becomes a long collection game: a Ranger can start with any bow it has found. The kit's own weapon is always offered; strong (tier 3-4)
+finds are not, so the armory widens the start without raising its ceiling. (The Remembrance screen has no armory tab yet: it is the pick screen only.)
+
+### Class trials (`deeds.json`, `Delve.tally`)
+
+Three goals per base class, counted per class (a variant counts toward its class), shown with the other goals:
+| Trial | Condition (a clear) | Reward |
+|---|---|---|
+| I | no gear picks or gear bought | the **third weapon path** |
+| II | difficulty 3 or higher with 2 or more curses | evolved weapons gain a **rarity step** (rare/epic become epic/mythic) |
+| III | difficulty 6 or higher | 400 Points and the mark of a master; **no gameplay effect yet** (the slot for a later capstone) |
+
+### Persistence and multiplayer
+
+All of it is in the player's own `Remembrance.Record`; the run holds only the chosen path and signature. A run is solo, so one player's armory or trials never touch another's.
+
+### Not verified
+
+Unit tests (`KitTest`: paths, tiers, kinds, trials granted) only. Not tried in the game client: the Weapon path and Signature weapon pick screens (they reuse `pagedPick` and `plain` cards with an item-id icon, like the class screen), the weapon swap on the guardian,
+and the trial counts. Trial I counts gear picks and shop weapons; a curio taken from a gear pick also counts as a gear pick.
+
+## Delve curses, class mastery and the nine classes
+
+Built 2026-11-04 on `claude/delve-curses-mastery` (0.171.0); the kits were redone in `delve/ROGUELIKE.md` (0.172.0). Builds on `OVERHAUL.md` (read it first; its owner corrections still win: no dash/Arts/flasks, plain words, no new screens without a mockup).
+Audit result that started this pass: gear, boons, kits, Pacts, facets, deeds and Spoils already existed; the thin parts were **curses** (four stat trades, no severity,
+no way off them but a rest) and **kits** (six classes with nothing to master). Party runs and more events were left alone by the owner's call.
+
+### Curses (`boons.json` `curses`, `Delve.bargain`)
+
+- **Severity** is the record's `rarity`: common = minor, rare = major, epic = dire. **Kind** is `tags[0]`: *toll* (a plain trade), *hex* (a rule bends), *edict* (a bargain for rewards).
+- 14 curses. New effect `spoils_mult` (the payout, applied in `Spoils.paid` via `bonus`, floor -50%); new condition `when: per_curse` multiplies **any** effect by the curses held
+  (so a curse like Spite, or a boon, scales with how cursed you are). Existing effects (`heal_mult`, `taken_mult`, `no_heal`, `frag_mult`, procs, crits) do the rest.
+- **The altar** offers two curses (different severities where it can), each bound to a reward that grows with severity and is stated on the pedestal:
+  minor = a boon; major = a rare-leaning boon + 20-40 Fragments (+10 a floor); dire (never on the first floor) = a relic pick + 40-80 Fragments.
+- **Ways off a curse:** a rest lifts one (two with **Exorcist**), the full rest lifts all, the altar's **Cleanse** pedestal lifts the oldest for Fragments (Pact-priced). Declining is always free.
+- **Exploiting curses** (unlock **Curse Lore**): Brand of Ash (+12% damage per curse), Warded Pact (take -8% per curse), Debt Collector (+20% Fragments), Hex Drinker (kills heal), Scapegoat (speed);
+  with `penitents_chain`. Five curses at a clear is a goal.
+- Curses, boons and curios share one rule engine, so a curse that bleeds on crits feeds a bleed build, a no-regen curse pairs with kill-heal boons, and so on.
+
+### Classes and mastery (`classes.json`, `deeds.json`, `Classes`)
+
+Nine classes now: Warrior (free), Ranger, Berserker, Duelist, Pyromancer, Bulwark and three new ones, all built from existing mechanics and vanilla items (kit entries not installed are skipped):
+**Stormcaller** (shock on hit, shocked foes take more; lean Spark; 120 Points), **Gambler** (big crits and Fragments, take more; lean Mind; 100), **Alchemist** (consumable kit, healing +25%; lean Tide; 90).
+
+**Mastery** is two goals per class, so a class gives a reason to replay it and **widens** rather than inflates:
+- **Mastery I** (3 clears as the class): its **signature boon** can now be drafted (`unlock: mastery_<id>_1`, epic, family = the class's lean).
+- **Mastery II** (8 clears): a small **second passive** (`classes.json` `mastery`, applied in `Build.apply` when `mastery_<id>_2` is owned), e.g. Ranger +15% to far foes.
+Signature boons: Veteran's Stance, Longshot, Bloodrage, Riposte, Pyre Walker, Fortress Heart, Chain Storm, Loaded Dice, Second Brew.
+
+### Persistence and multiplayer
+
+Nothing new is stored: counters (`clears.class.<id>`, `cursed5_clears`) and grants live in the player's own `Remembrance.Record`; curses live on the run's `Build`, which the Journal already
+strips and restores. The run is solo, so one player's curses or grants never touch another's record.
+
+### Tests and not verified
+
+`CurseMasteryTest` (every curse has a severity, a kind and an upside; every class has mastery, ranks granted by goals, and every unlock a boon waits on exists), plus `BoonWebTest`/`BoonTagsTest`
+(new effect and condition names) and `DelveContentTest` (no repeated icons). **Not verified in the game client:** the altar pedestals with three severities, Cleanse, the new classes' kits,
+and the mastery boons showing in a draft; they were built against the existing pedestal/relic-pick code paths and unit tests only. Walk an altar room before relying on it.
+
+## Delve kits: pack gear, variants, evolving weapons
+
+Built 2026-11-04 on `claude/delve-kits-variants` (0.172.0), on the owner's call to redo kits from the whole pack. Builds on `delve/ROGUELIKE.md` (mastery, classes) and `OVERHAUL.md` (no Forge room, no verbs, plain words).
+
+### What a kit is now (`classes.json`)
+
+- **Ten base classes** (Warrior, Ranger, Berserker, Duelist, Pyromancer, Bulwark, Stormcaller, Gambler, Alchemist, **Summoner**) and **two variants each**: 30 forms.
+- **Kit:** a themed armour set (tier 1-2, from Epic Paladins, Immersive Armors, Twilight Forest, Aether or vanilla), the **signature weapon** (first item, tier 1-2) from Simply Swords, Simply Bows, Cataclysm,
+  Withers Weapons, Epic Paladins, Blazegear, Twilight Forest, Opposing Force, Aether and others, consumables, and one **real accessory** (`kit.curios`: Artifacts, Relics, More Relics, Odd Accessories,
+  Aether, Skill Tree) worn from the start. The accessory's tags count for synergies, so a Cryomancer's Ice Ring and a Reaver's Flaying Tool feed boons tagged ice and bleed from the first room.
+- **Variants** change the weapon family, armour, accessory and passive, not just numbers: Crusader (kills heal, reflect), Vanguard (absorb, take less), Sharpshooter (far foes, crits), Trapper (poison),
+  Reaver (bleed), Bloodsworn (life steal, wounded), Blade Dancer (speed on kill/crit), Assassin (opening strikes, deadly crits), Infernal Knight (burning), Cryomancer (chill, reactions),
+  Stoneward (absorb, blasts when struck), Thornguard (reflect), Thunder Knight (shock chain), Coil Mage (reactions), High Roller (huge crits), Smuggler (Fragments), Herbalist (healing),
+  Plague Doctor (poison), Necromancer (kills heal, bleed), Warden (golem scroll, absorb).
+- **Opening a variant:** mastery II of its class (8 clears as the class **or any of its variants**: `Build`/`Delve.tally` count a variant's clears toward its base). The class screen lists open variants
+  (it already pages). A variant has the base's mastery passive too; mastery boons are shared.
+
+### Evolving weapons (no new room or screen)
+
+Each form has two `evolve` steps. After each **guardian**, the signature weapon the player still carries becomes its next form, made Apotheosis loot (rare, then epic) so it gains affixes and sockets:
+`Classes.evolve`, called from `Delve` at the guardian clear, one step per guardian (`evolveStep`). If the player swapped the weapon away, nothing happens. The curve is tier 1-2 to 3 at most (so run
+gear and gear picks can still beat it), checked by `KitTest`. Examples: Warrior Iron Longsword -> Diamond Longsword -> Runic Longsword; Pyromancer Emberlash -> Nethersteel Sword -> Emberblade;
+Ranger Earth Bow -> Triple Bow -> Phoenix Bow.
+
+### Balance
+
+Starting kits are tier 1-2 only; the pack's strong items (tier 3-4) stay as drops and shop gear. Variants trade breadth for focus (a variant has no more power than its base passive plus its own, and most
+carry a cost: take-more, slower, or a narrower condition). Summoner scrolls are the pack's own mechanic, so the removed Summoner class returns without bespoke code.
+
+### Not verified
+
+Only data and unit tests were run (`KitTest`: every item is in gear.json/curios.json, tiers, two variants per class; plus the earlier suite). **Not tried in the game client:** the summoner scroll items
+(use, cooldown and whether the scrolls need a focus are the mod's), curios equipping from `Classes.equip`, the weapon swap at a guardian, and balance by play. Use `-Pautoshot` or walk a delve as
+each new form before relying on it.
+
+## Orb rating: the further out, the harder and richer
+
+Built 2026-11-04 on `claude/delve-orb-rating` (0.173.0), on the owner's call: an orb is stronger the further it was found, measured from the configured minimum distance, so a player short on Fragments goes further out for a higher-rated orb.
+
+### What was wrong
+
+The orb tier changed the boss and the payout, nothing else: `Director.budget` is the same for all three. Auto Leveling (pack config: +0.02375 levels per block from spawn, +0.05 per block of depth, random 0-4) ran on the delve's plots by accident: plots sit on a 256-block grid
+(`Plots`), so a delve's foe level depended on which slot it got, and bosses were the only mobs the mod pinned (`BossFix`).
+
+### The rating (`Rating.java`)
+
+- Every orb that is found records **where**: `groid_found` (blocks from the origin) on the stack. Far-out chests (`OrbLoot`) and Apotheosis boss drops (`OrbBossDrops`) set it; the orb a Pact 3+ clear gives back keeps the orb's distance.
+- **Rating** = whole steps beyond the tier's **configured far distance** (`orbFarOverworld` 25,000, `orbFarNether` 4,000, `orbFarEnd` 8,000): one point per `orbRatingStep` (0.25 = every extra quarter of that distance), up to `orbRatingMax` (10).
+  So the configured minimum is rating 0 whatever its value, and a nearer far distance (Nether) rates on the same scale. Orbs with no distance (commands, creative, fusions, older orbs) are rating 0.
+- Each point: **+12% Fragments** (`Delve.fragMult`) and **+8% rewards** (the Spoils payout, via `Spoils.bonus`). The tooltip says it: distance, rating, bonuses.
+
+### Foe strength: no Auto Leveling in the realm (2026-11-13)
+
+Auto Leveling is **barred from the memory realm** (`memory/delve/Levels.java`, the owner's call, for balance). The old stamped level (0.173.0-0.214.0)
+is gone, with its config (`delveLevelShare`, `delveLevelPerBlock`). Two layers keep it out:
+
+- the datapack `data/groidcinematics/leveling_settings/dimensions/memory.json` pins the realm to level 1 with no distance, depth or random bonus;
+- after Auto Leveling's own join handler, every living thing that joins the realm loses its `LEVEL` tag and Auto Leveling's bonus modifier
+  (`6a102cb4-...`) on every attribute, its health kept within its new maximum. `BossFix` skips its pinned level there too. No level plate shows.
+
+Foes are scaled by the delve alone: the depth ramp (`Spawner`: +6% health, +4% damage a depth step; `BossKit`: +3% health a step for variants),
+times the **boost** (`Rating.boost`): **+5% health and +3% damage per rating point** (so the top rating, 10, is x1.5 / x1.3), **+3% health and
++2% damage per Difficulty (Pact) level**. Unquiet stays x1.5 / x1.4.
+
+### Not done
+
+- A rating is not carried through the 4-to-1 Unquiet fusion (the result has none).
+- Tests: `RatingTest` (steps from the configured distance, caps, the boost by rating and Pact).
+
+## The blacksmith: Apotheosis reforging in the Delve 
+
+The blacksmith lives in **a shop of his own** (`smith_shop`, one per set in the set's stone, `tools/make_smithies.py`: a vestibule, a counter, behind it his
+forge, anvil, smithing table, grindstone and quench cauldron). It is a dead-end room hung off a **side path** (`Layout.branches` places it first, after a
+connector or two at times), `kinds: ["smith"]`, so every floor has exactly one (`DelveFloorsTest`: 40 of 40 floors of every set) and the player has to find it.
+Entering sets up `Delve.smith`: a villager armourer (no AI, invulnerable, **no name over his head**) where the room's `smith` data marker is. **Right-click
+him** for the pick screen: up to six pieces you carry, each with its price.
+
+- A piece below the ceiling is **brought up a rarity**: new Apotheosis loot of the next rarity from the same base item, affixes drawn anew (`GearPool.affix`).
+- A piece **at the ceiling** is **reforged**: same rarity, affixes drawn anew, two fifths of that rarity's price.
+- Prices (`Smith.UP`): uncommon 45, rare 110, epic 260, mythic 600 Fragments; helmet and boots x0.6, leggings x0.8; times the Difficulty price rise
+  (Pact 4+). A full kit to epic is a run's savings; mythic is an investment.
+- **Ceiling** (`Smith.cap`): the orb's (Artifact rare, Heirloom epic, Esoteric mythic, one more at Difficulty 6) and the floor's (uncommon on the first,
+  a step each floor, one more in a hard run). So an Artifact run ends at rare gear whatever it saves, and mythic needs the top orb on the last floor.
+- Run gear only (the Journal returns your own). Tests: `SmithTest`, `PlanTest`.
+
+Dev: `-Pautoshot=delvesmith` (his room, his screen). The dev client has no Apotheosis, so there the pieces stay plain and an upgrade cannot be tried: check it in the pack.
+Not built: rating bands raising the ceiling (DELVE_DEPTH.md), paging past six pieces.

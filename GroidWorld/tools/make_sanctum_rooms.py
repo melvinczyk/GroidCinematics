@@ -1,4 +1,4 @@
-"""The Sanctum (docs/delve/sanctum.md): the soul slate city of Jaden's Nether Expansion as a delve set. Its own pieces ported as they are (the streets,
+"""The Sanctum (docs/delve/SETS.md): the soul slate city of Jaden's Nether Expansion as a delve set. Its own pieces ported as they are (the streets,
 the arenas, the crypt, the brazier rooms, the church) and new rooms spliced from them: a piece's walls, stairs and alcoves are cut out and set
 together again into rooms the mod does not have, in the mod's own language.
 

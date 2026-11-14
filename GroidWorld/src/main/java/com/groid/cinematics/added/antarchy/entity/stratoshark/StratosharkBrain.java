@@ -19,7 +19,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: a Stratoshark's mind (docs/ANTARCHY_OVERHAUL.md: a pack of sky sharks). Sharks after the same target are a pack: the oldest is the bait
+ * GROID: a Stratoshark's mind (docs/beasts/ANTARCHY.md: a pack of sky sharks). Sharks after the same target are a pack: the oldest is the bait
  * (it holds in front at eye level, snaps and throws its halo), the rest flank (they dive from the side the target is not looking at). Moves: the
  * dive (its own), Snap, Halo throw (its halo flies out as a spinning blade to where the target is going and comes back), Breach (from high above,
  * a vertical barrel-roll dive), Feeding spiral (three or more: the bait calls it; the pack winds down round the target in a tightening helix and

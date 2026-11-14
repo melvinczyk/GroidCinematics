@@ -81,7 +81,7 @@ public class LucimusEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the constellation, hunting. It no longer hangs high and far: it holds a short, low circle round
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the constellation, hunting. It no longer hangs high and far: it holds a short, low circle round
      * its quarry and comes in. A diving bite, all of it behind its jaws, that leaves it on the ground a moment (the opening); its front tentacles
      * seize, lift and slam the quarry into the ground; lashed all round it, they clear anyone under it. Stars fall for it: each a modelled star
      * that comes down on a warned spot, strikes what it meets and craters where it lands. The worlds of its orrery roll on the ground. The gate

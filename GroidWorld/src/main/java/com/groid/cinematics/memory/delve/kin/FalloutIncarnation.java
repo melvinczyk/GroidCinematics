@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Fallout Incarnation (Toxic Caves miniboss; wave 2's model, docs/delve/WAVE2.md): the waste given a body, its core rods lit inside a lead
+ * Fallout Incarnation (Toxic Caves miniboss; wave 2's model, docs/delve/MOBS.md): the waste given a body, its core rods lit inside a lead
  * frame. It lobs globs of waste (each lands on a tightening ring and leaves a pool), calls Fallout Flies out of the fumes, and swipes.
  * <b>Meltdown</b> (at 70% and 35% health): it roots and its core flares while a ring closes on it from seven blocks. Deal it 8% of its
  * health before the ring closes and the meltdown breaks: it reels, open (blows x1.4). Fail, and it detonates (get out of the ring).

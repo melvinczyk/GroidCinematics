@@ -19,7 +19,7 @@ public class SpitBugProjectileRenderer extends EntityRenderer<SpitBugProjectileE
       return 15;
    }
 
-   /** GROID: modelled now (docs/ANTARCHY_OVERHAUL.md): the entity keeps a spit_glob prop in flight and a spit_puddle where it lies; no flat sprite. */
+   /** GROID: modelled now (docs/beasts/ANTARCHY.md): the entity keeps a spit_glob prop in flight and a spit_puddle where it lies; no flat sprite. */
    public void render(SpitBugProjectileEntity entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
       super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
    }

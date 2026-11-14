@@ -144,7 +144,7 @@ the bank and saves it before it gives anything; each is bought once a run; nothi
 
 ## 7. The Delve mechanic: review and what changed
 
-Read: `Delve`, `Flow`, `Layout`, `Plan`, `Floor`, `Fight`, `Director`, `Spoils`, `Remembrance`, OVERHAUL.md, CURSES.md, FLOW.md.
+Read: `Delve`, `Flow`, `Layout`, `Plan`, `Floor`, `Fight`, `Director`, `Spoils`, `Remembrance`, OVERHAUL.md, delve/ROGUELIKE.md, FLOW.md.
 
 What it is: a run of floors from an orb, each floor a spine of stops (fights never two running, halls, side rooms, a miniboss two-thirds along,
 the guardian or boss at the end) fitted from the set's rooms; the way to the end bars until a quota of fights is won; between floors a route choice

@@ -61,7 +61,7 @@ public class FishNectraEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the hexer, in close. She hangs low and near (no longer twelve blocks off, backing from a
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the hexer, in close. She hangs low and near (no longer twelve blocks off, backing from a
      * blade) and fights with her body: a stinger jab and a two-claw rake; a dive that drives her stinger in from above; a drop onto the quarry that
      * pins it under her six legs while she stings it. Her hexes are sigils drawn on the ground (modelled: they pin whoever stands in them) that a
      * moment later burst up into spikes. Her mirror (three false queens) stays. The antenna rays, the hex and the doom are gone, and struck she no

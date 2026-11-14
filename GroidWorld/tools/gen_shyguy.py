@@ -1,4 +1,4 @@
-"""The Labyrinth's monster body: the model, textures, animations and screams of The Shy Guy mod (Academic Free License 3.0; credits in docs/SHY_GUY_NOTICE.txt),
+"""The Labyrinth's monster body: the model, textures, animations and screams of The Shy Guy mod (Academic Free License 3.0; credits in docs/notices/SHY_GUY_NOTICE.txt),
 copied under our namespace. Only the assets: the mod's code is not used (the monster's behaviour is ours, memory/ShyGuy.java and memory/Labyrinth.java).
 Run from GroidWorld/:  python tools/gen_shyguy.py [path/to/ShyGuy-forge-1.20.1-3.7.jar]
 """

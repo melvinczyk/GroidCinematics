@@ -28,7 +28,7 @@ The combat overhaul of 2026-11-04 (0.172.0). Code: `memory/delve/` (`Plan`, `Dir
 | **nemesis** | a **dead end** at least two rooms from the entrance whose room allows `nemesis` (else `miniboss`) | the optional boss; floors 2 and 3, one in three (sure with Haunted, Pact 10 or the Pathfinder oath) |
 | boss | the set's boss room, last floor | the roster's `bosses` variant (Asterion keeps its Minotaur bout; a set with none keeps its themes.json boss) |
 
-`tools/wire_encounters.py` marks the arenas: a room built as one (its `kinds` list `elite` first, docs/DELVE_ROOMS.md) or a grand hall, 17+ across, takes
+`tools/wire_encounters.py` marks the arenas: a room built as one (its `kinds` list `elite` first, docs/delve/ROOMS.md) or a grand hall, 17+ across, takes
 `miniboss`; 25+ across also `nemesis`. Each floor's big rooms draw different foes (`Delve.foes`), chosen when the floor is planned so the door can name
 them (an optional boss's name only with the Pathfinder oath).
 
@@ -227,8 +227,7 @@ both now stand on the arena spot, fitted clear of walls (`Spawner.fit`).
 
 ## Minibosses meet a bar (2026-11-13)
 
-Rosters cut to the minibosses that pass the bar in `docs/MOB_ART.md` ("What a miniboss is"); the review and every verdict:
-`docs/proposals/DELVE_MOB_ECOSYSTEM.md`. Pack mobs that are a set's own families (Royal Draugr, Icy Stalker, Winter Wolf, Guster, Manticore,
+Rosters cut to the minibosses that pass the bar in `docs/MOB_ART.md` ("What a miniboss is"); the review and every verdict. Pack mobs that are a set's own families (Royal Draugr, Icy Stalker, Winter Wolf, Guster, Manticore,
 Relic Ripper, Boiler, Factory, Ballista Golem, Spawner Carrier, Carniflore, Boundroid, Viruleon, Custodian, Brave, Watcher, Immortal
 Executioner and Shaman, Centipede, Wither Knight, Corpor, Infernal Draugr, Scourge, Automaton, Spider Guardian) and the Frozen Aptrgangr are
 elites or families only; the Hazmat Brute and Stone-Skinned Giant are out; Gilded Gladiator and Verdigris Prowler (a second Kobolediator and

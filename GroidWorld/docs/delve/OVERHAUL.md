@@ -1,6 +1,6 @@
 # The Delve overhaul: verbs, relics, statuses, bosses, orbs, deeds
 
-See `CURSES.md` for the curse, mastery and class pass that followed.
+See `delve/ROGUELIKE.md` for the curse, mastery and class pass that followed.
 
 Decided and built 2026-11-04 on `claude/delve-roguelike-overhaul`, on the owner's brief "make players want to enter". Builds on `ROGUELIKE.md` and `FIGHTS.md`, which stay the
 record of what came before. Everything here is run-local or dungeon-only unless the table in section 11 says otherwise.

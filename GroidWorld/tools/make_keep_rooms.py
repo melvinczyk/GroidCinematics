@@ -1,4 +1,4 @@
-"""The Ancient Keep's rooms for the memory delve, built by hand in Archaion's own language (docs/proposals/DELVE_ROOMS_V2.md).
+"""The Ancient Keep's rooms for the memory delve, built by hand in Archaion's own language.
 
     python tools/make_keep_rooms.py [room ...] [--draft DIR]            (from GroidWorld/)
 

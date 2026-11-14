@@ -84,7 +84,7 @@ public class StratosharkEntity extends Monster implements GeoEntity, com.groid.c
    private StratosharkEntity.SharknadoMobState sharknadoMobState = StratosharkEntity.SharknadoMobState.SOLO;
    private int nextSharknadoRefreshTick = 0;
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
-   // GROID: the pack's mind (StratosharkBrain, docs/ANTARCHY_OVERHAUL.md) and its clips, on their own controller
+   // GROID: the pack's mind (StratosharkBrain, docs/beasts/ANTARCHY.md) and its clips, on their own controller
    final StratosharkBrain brain = new StratosharkBrain(this);
    private static final software.bernie.geckolib.core.animation.RawAnimation SNAP_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("snap");
    private static final software.bernie.geckolib.core.animation.RawAnimation BREACH_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("breach");

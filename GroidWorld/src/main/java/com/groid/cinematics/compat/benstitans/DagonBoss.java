@@ -30,7 +30,7 @@ import java.util.WeakHashMap;
  * Dagonzilla (Ben's Titans) as the Mythic Titan, the Drowned Father: Evolved Dagonzilla is its second form. Ben's Titans is not a
  * compile dependency; the entities are found by registry name and driven through the plain {@link LivingEntity} API. Here it is
  * made huge ({@link CineConfig#DAGONZILLA_SCALE}, collision on the server, drawing in {@code client.DagonRender}), given a mythic
- * health pool and a boss bar. See docs/proposals/DAGONZILLA.md.
+ * health pool and a boss bar. See docs/bosses/DAGONZILLA.md.
  */
 public final class DagonBoss {
     public static final ResourceLocation DAGON = new ResourceLocation("benstitans", "dagonzilla");

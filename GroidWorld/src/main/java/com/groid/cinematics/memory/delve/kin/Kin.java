@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 /**
- * A Delve set mob of the third wave (docs/delve/KIN.md): a {@link Foe} on a pack mob's own model, re-made for one dungeon (tools/kin_models.py).
+ * A Delve set mob of the third wave (docs/delve/MOBS.md): a {@link Foe} on a pack mob's own model, re-made for one dungeon (tools/kin_models.py).
  * Shared here: every dungeon foe is its friend (its blows spare them), the set's colour for its telegraphs, a stagger any of them can be put into
  * (blows land x1.4), a flinch on a heavy blow between moves, and a ring telegraph that tightens as it nears.
  */

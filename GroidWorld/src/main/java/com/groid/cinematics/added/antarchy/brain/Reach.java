@@ -14,7 +14,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: a boss's limbs as the {@link Rig} poses them (docs/ANTARCHY_OVERHAUL.md, the brain): whether a clip's limb passes through the target (and
+ * GROID: a boss's limbs as the {@link Rig} poses them (docs/beasts/ANTARCHY.md, the brain): whether a clip's limb passes through the target (and
  * the turn of the body that makes it), and the foes a limb sweeps through on a tick. A limb is a chain of points (bone + file pixels); hits are
  * capsules along it. {@code lag}: the controller's blend before the clip's frame 0.
  */

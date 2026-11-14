@@ -1,4 +1,4 @@
-"""Any structure as a delve room: set on the floor of a great cave (docs/delve/MEBAHEL.md, "Caves"). A surface building, a tower, a graveyard or a
+"""Any structure as a delve room: set on the floor of a great cave (docs/delve/SETS.md, "Caves"). A surface building, a tower, a graveyard or a
 whole fort is kept block for block as its mod built it; around it the cave gives it ground to stand on, rock walls with doorways at ground level,
 and a domed ceiling of natural rock high over its roof. So a delve can hold any structure, from any mod, not only rooms built with doorways.
 

@@ -3,7 +3,7 @@ are ported freely), and rooms hand-built in its manner (delve_kit).
 
     python tools/make_stone_labyrinth_rooms.py [room ...] [--draft DIR] [--jar <DNL jar>]      (from GroidWorld/)
 
-The look, read from DNL's own rooms (docs/delve/stone_labyrinth.md): stone-brick halls on a cobblestone footing with a smooth-stone course, a ceiling
+The look, read from DNL's own rooms (docs/delve/SETS.md): stone-brick halls on a cobblestone footing with a smooth-stone course, a ceiling
 about six over the floor ribbed with slabs, gone green with moss and grass; wooden wall racks and wall platforms as shelves and catwalks; dungeon
 wall torches; ore and ingot piles, book piles, cobblestone pebbles, cobwebs and candles in the corners; spike pits and explosive barrels as the
 hazards. The deeper rooms take the temple's finer stone: stone tiles, bordered-stone friezes, coiling stone pillars with capitals.

@@ -1,8 +1,44 @@
-# The Hunt (Obliterator, after the Dragon)
+# The Obliterator: his scenes and the Hunt
+
+## Obliterator cinematics: how the pieces work
+
+Source: `com.groid.cinematics.legendary.obliterator` (optional Legendary Monsters compat).
+
+### Posing the boss (`ObliteratorPoseModel`, `ObliteratorCineRenderer`, `ObliteratorStage.Acting`)
+The Obliterator's own animations are Java `AnimationDefinition`s and cannot be edited, so a scene *acts* on top of them: the renderer
+is replaced (registered after the mod's, in `LegendaryCompat`) with one whose model is a `Performance.Sink`. A script that implements
+`ObliteratorStage.Acting` gets `act(...)` as the boss is posed and lays a `perform/Performance` (timeline layers keyed in scene ticks)
+on the model's bones. Poses are offsets from rest, in the Java conventions (degrees, model units). The Door script does this
+(`ObliteratorWakeScript.perform()`): dormant slump, eye lights, shell tears open (the eight corner cubes), arms wide, one-hand dismissal,
+sweep, spread, roar (its own clip owns the body), sovereign, point.
+
+Design poses without the game: `tools/bb_pose.py poses.json out.png` (Blockbench MCP on :3000). Hound clips: `tools/bb_pursuer.py`.
+
+### Sound mix (`ObliteratorFx.line/at/flat`)
+Every effect in these scenes goes through `ObliteratorFx` and plays at 0.62 of its written volume, 0.26 while one of its lines is
+speaking. Lines are played with `ObliteratorFx.line`, which also starts the ducking. Never call `CineSound` directly from these scripts.
+
+### The sky eye (`ObliteratorFx.eye`)
+Flame tongues round a heavy slanted lid, a fibred iris and a slit pupil. It searches (snapping saccades) and periodically locks on the
+camera (iris slides to the lens, pupil narrows, fire flares, rays open). `lockOverride` forces the lock while it speaks.
+
+### The Dragon's death (`ObliteratorFreedScript`)
+The Obliterator has no body here (it is at its Station): only its eye. The scout comes out over the island above the horizon
+(`meet`/`scoutEnd`, 4.2 -> 2.2 blocks over the player's eyes) so the lens never looks at the ground. The hound vision is: dormant
+(`hound`), its face (`face`), eyes lit (`ignite`), it stands (`wake`), the order, its stance (`hunt`), the run (`RUN`), the leap
+(`LEAP`), through the portal (`GONE`). `HEAD_KNEEL/HEAD_STAND/EYE_*` place its helm and eyes for the close-up and the eye flares.
+
+### The Dragon's death, 0.68.0
+- Its eye here is `ObliteratorSkyEye` (built like Helvar's `EyeFx`: lens, sclera, veins, iris, slit; Eye-of-Ender greens), huge in the sky. The Door keeps `ObliteratorFx.eye`.
+- The speaker is `???` in this scene only (`cine.groidcinematics.obliterator.unknown`); the Door names it.
+- After "I see all": sky eye + beam on you (`skyLook`), the lens's own view with the scan HUD (`pov`, `weak`, `lock`, `mark`; your body is shown via `showSelf`), then the vision. In the hall a likeness of you is shown to the hound (`quarry`).
+- New lines `free_scan/weak/mark/quarry` (gen_voice accepts `obliterator a,b,c`). The scout model is drawn `SCOUT_LIFT` lower so the lens centres on the eye.
+
+## The Hunt (Obliterator, after the Dragon)
 
 Status: built (see below). Code lives only in `compat/legendary/obliterator/` (gated by `ModList.isLoaded`). Test commands go under `/groid hunt ...`.
 
-## Palette (sampled from Legendary Monsters 2.2.3: Annihilation Pursuer, Wandering Eye, Flameborn Guard, enderstone, Annihilation Lantern)
+### Palette (sampled from Legendary Monsters 2.2.3: Annihilation Pursuer, Wandering Eye, Flameborn Guard, enderstone, Annihilation Lantern)
 
 | Role | Colours |
 |---|---|
@@ -13,7 +49,7 @@ Status: built (see below). Code lives only in `compat/legendary/obliterator/` (g
 
 Endersent purple is a different faction: do not use it. New mobs reuse the Pursuer / Wandering Eye / Guard bodies and the enderstone brick look; glow layers use the Pursuer glow style.
 
-## The Hunt (as built, 0.70.0)
+### The Hunt (as built, 0.70.0)
 
 The Dragon was the Obliterator's jailer. When one dies (`HuntState.open`, also seeded from the End's own `hasPreviouslyKilledDragon`) the gate has no
 keeper and the Obliterator is free: from then on the Hunt runs in **every dimension**, forever, until the Obliterator is killed (`HuntState.end`, on any
@@ -45,7 +81,7 @@ the key to the Door, where the Hunt can be ended.
 The Null Eye is no longer dropped (the item stays registered so worlds keep it; using one still takes a Mark off).
 
 
-## The Annihilation Alpha
+### The Annihilation Alpha
 
 Its own entity (`AnnihilationAlpha`, a subclass of Legendary Monsters' Pursuer: same body, moves, sounds and loot table; in the `annihilation_team` tag),
 registered in `HuntEntities`. Alphas of the old kind (a Pursuer tagged `GroidAlpha`) are replaced by one when they load.
@@ -75,7 +111,7 @@ registered in `HuntEntities`. Alphas of the old kind (a Pursuer tagged `GroidAlp
   by `client/AlphaBeamRenderer` (after the animations: they undo a stretch put in `preRender`). `/groid hunt laser` makes it fire now.
 - **Check**: `-Pautoshot=huntalpha` logs its stats against a Pursuer's (and a blow through absorption), `-Pautoshot=huntlaser` films the laser.
 
-## The Wisp helps (it is the ally here)
+### The Wisp helps (it is the ally here)
 
 - **Warns**: new `Wisps#warn` kinds: *watcher near* (compass point, within 60 blocks), *scanned* (Mark rose), *pursuer coming* (before the rift opens), *crossing* (a Pursuer will follow you through the portal you are about to use).
 - **Marks Watchers** within 34 blocks (Glowing) like it marks the Helvar hosts, so you can hunt them.
@@ -83,7 +119,7 @@ registered in `HuntEntities`. Alphas of the old kind (a Pursuer tagged `GroidAlp
 - **Reads the Mark** when asked (level, what lowers it, nearest Watcher direction).
 - **Spark** also fires on a Pursuer bite that leaves you nearly dead.
 
-## New mobs (first pass)
+### New mobs (first pass)
 
 Watcher (Wandering Eye reuse), Annihilation Pursuer (hound clips from `tools/bb_pursuer.py`), plus:
 
@@ -95,20 +131,20 @@ Watcher (Wandering Eye reuse), Annihilation Pursuer (hound clips from `tools/bb_
 
 Textures sampled from the base mod's, low contrast. Models designed in Blockbench (check `localhost:3000` first), animations reviewed there.
 
-## Open questions
+### Open questions
 
 - Exact Null Eye drop rate and Eye-Seal recipe.
 - Whether Mark persists through death (suggest: yes).
 - One cue scene for the first Mark (no music, per rules); voice lines via `tools/gen_voice.py`.
 
-## Commands
+### Commands
 
 `/groid hunt mark <n> | watcher | pursuer | alpha | leave | lance | drone | veil | gate open|shut | end | status`. Autoshots: `-Pautoshot=hunt` (the
 Lance and Drone), `-Pautoshot=huntpack` (the hound sent, its steps, crowned, beside a plain one, leaving).
 
 Not yet: Watcher scans, a portal crossing and the Freed scene's marking checked in a real playthrough; the `/wisp veil` player command.
 
-## Models (Sky Lance, Seeker Drone)
+### Models (Sky Lance, Seeker Drone)
 
 What the mod's end mobs share (studied from the Pursuer, Guard, Warrior, Flame Drifter, Wandering Eye, Annihilator armour, buckler and the projectile armour): **cream/bone plating**
 bordered in teal-green with lime piping, **nested squares with a dark core**, Greek-key meanders, **fluted teal-green columns** (the Drifter's cannons), thin lime **wire frames** (the Drifter's
@@ -123,7 +159,7 @@ source cube (`paint_hunt.py`: Drifter head, cannon, muzzle and ring; the Eye's f
 Every cream texel is eased 22% toward the mod's teal so nothing washes out.
 Preview: `MOB=sky_lance|seeker_drone|rift_lurker python tools/bb_hunt.py sheet out.png rest:0 animation.<mob>.<anim>:<t>`. **Models only: no entity classes, renderers or behaviour yet.**
 
-## Entities (built, tested in `-Pautoshot=hunt`)
+### Entities (built, tested in `-Pautoshot=hunt`)
 
 `HuntMob` (base: GeckoLib body from `entity/hunt/<name>`, idle/move loops, named "act" moves, owner = the marked player), `SkyLance` (never moves; sees its quarry within 46 blocks, charges 1.8 s, aim
 follows 1.2 s, then freezes and shows a green line for 0.6 s, fires: 7 magic damage along it plus Slowness II, 80 tick cool-down; sinks away when its owner is below Mark 3 or gone 15 s; 20% Null Eye),
