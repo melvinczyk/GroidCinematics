@@ -1,0 +1,234 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 128,
+				"texture_height": 320,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "head",
+					"pivot": [0, 24, 0],
+					"cubes": [
+						{"origin": [-4, 24, -4], "size": [8, 8, 8], "inflate": 1, "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "mask",
+					"parent": "head",
+					"pivot": [0, 25.5, -4],
+					"cubes": [
+						{"origin": [-2, 22, -6], "size": [4, 5, 2], "inflate": 0.9, "uv": [116, 100]}
+					]
+				},
+				{
+					"name": "breather1",
+					"parent": "mask",
+					"pivot": [-2.5, 24.5, -3],
+					"rotation": [-22.5001, 45.0001, 0],
+					"cubes": [
+						{"origin": [-4, 22.5, -7], "size": [3, 3, 5], "inflate": 0.9, "uv": [78, 99], "mirror": true}
+					]
+				},
+				{
+					"name": "breather2",
+					"parent": "mask",
+					"pivot": [2.5, 24.5, -3],
+					"rotation": [-22.5001, -45.0001, 0],
+					"cubes": [
+						{"origin": [1, 22.5, -7], "size": [3, 3, 5], "inflate": 0.9, "uv": [78, 99]}
+					]
+				},
+				{
+					"name": "body",
+					"pivot": [0, 24, 0],
+					"cubes": [
+						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 1, "uv": [16, 16]},
+						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 0.5, "uv": [16, 144]}
+					]
+				},
+				{
+					"name": "jacket",
+					"parent": "body",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 1.25, "uv": [16, 32]}
+					]
+				},
+				{
+					"name": "right_arm",
+					"pivot": [5, 22, 0],
+					"cubes": [
+						{"origin": [4, 12, -2], "size": [4, 12, 4], "inflate": 1, "uv": [40, 16]}
+					]
+				},
+				{
+					"name": "right_sleeve",
+					"parent": "right_arm",
+					"pivot": [5, 22, 0],
+					"cubes": [
+						{"origin": [4, 12, -2], "size": [4, 12, 4], "inflate": 1.25, "uv": [40, 32]}
+					]
+				},
+				{
+					"name": "right_shoulder_guard",
+					"parent": "right_arm",
+					"pivot": [5, 22, 0],
+					"cubes": [
+						{"origin": [4, 20, -3], "size": [5, 6, 6], "inflate": 1.1, "uv": [42, 116], "mirror": true}
+					]
+				},
+				{
+					"name": "gun_root",
+					"parent": "right_arm",
+					"pivot": [6, 11, 0]
+				},
+				{
+					"name": "gun_handle",
+					"parent": "gun_root",
+					"pivot": [6, 9, -1],
+					"cubes": [
+						{"origin": [5, 6, -1.5], "size": [2, 6, 3], "uv": [14, 256]},
+						{"origin": [5, 6, -1.5], "size": [2, 6, 3], "inflate": 0.25, "uv": [0, 256]}
+					]
+				},
+				{
+					"name": "gun_trigger",
+					"parent": "gun_handle",
+					"pivot": [6, 10.5, -4.5],
+					"cubes": [
+						{"origin": [6, 8, -5.5], "size": [0, 5, 4], "uv": [0, 264]}
+					]
+				},
+				{
+					"name": "gun_main",
+					"parent": "gun_handle",
+					"pivot": [6, 6, -3.5],
+					"cubes": [
+						{"origin": [3, 12, -5.5], "size": [6, 6, 6], "inflate": 0.25, "uv": [18, 262]},
+						{"origin": [6, 16, -11.5], "size": [0, 5, 18], "uv": [0, 256]},
+						{"origin": [3, 12, -5.5], "size": [6, 6, 6], "uv": [24, 279]}
+					]
+				},
+				{
+					"name": "gun_barrel",
+					"parent": "gun_main",
+					"pivot": [6, 15, -9.5],
+					"cubes": [
+						{"origin": [4, 13, -11.5], "size": [4, 4, 6], "uv": [20, 291]},
+						{"origin": [4, 13, -11.5], "size": [4, 4, 6], "inflate": 0.25, "uv": [0, 291]}
+					]
+				},
+				{
+					"name": "gun_nose",
+					"parent": "gun_barrel",
+					"pivot": [6, 6, -3.5],
+					"cubes": [
+						{"origin": [5.5, 14.5, -17.5], "size": [1, 1, 6], "uv": [36, 270]}
+					]
+				},
+				{
+					"name": "gun_ring",
+					"parent": "gun_nose",
+					"pivot": [6, 15, -17.5],
+					"cubes": [
+						{"origin": [2.5, 11.5, -16.5], "size": [7, 7, 0], "uv": [42, 263]}
+					]
+				},
+				{
+					"name": "gun_ring2",
+					"parent": "gun_nose",
+					"pivot": [6, 15, -16.5],
+					"cubes": [
+						{"origin": [2.5, 11.5, -15.5], "size": [7, 7, 0], "uv": [42, 263]}
+					]
+				},
+				{
+					"name": "gun_ring3",
+					"parent": "gun_nose",
+					"pivot": [6, 15, -15.5],
+					"cubes": [
+						{"origin": [2.5, 11.5, -14.5], "size": [7, 7, 0], "uv": [42, 263]}
+					]
+				},
+				{
+					"name": "gun_ball",
+					"parent": "gun_nose",
+					"pivot": [6, 15, -19.5],
+					"cubes": [
+						{"origin": [5, 14, -19.5], "size": [2, 2, 2], "uv": [8, 268]}
+					]
+				},
+				{
+					"name": "gun_grip",
+					"parent": "gun_handle",
+					"pivot": [6, 12, -9],
+					"cubes": [
+						{"origin": [5, 11, -11], "size": [2, 2, 6], "inflate": 0.25, "uv": [48, 293]},
+						{"origin": [5, 11, -11], "size": [2, 2, 6], "uv": [48, 283]}
+					]
+				},
+				{
+					"name": "left_arm",
+					"pivot": [-5, 22, 0],
+					"cubes": [
+						{"origin": [-8, 12, -2], "size": [4, 12, 4], "inflate": 1, "uv": [40, 16], "mirror": true}
+					]
+				},
+				{
+					"name": "left_sleeve",
+					"parent": "left_arm",
+					"pivot": [-5, 22, 0],
+					"cubes": [
+						{"origin": [-8, 12, -2], "size": [4, 12, 4], "inflate": 1.25, "uv": [48, 49]}
+					]
+				},
+				{
+					"name": "left_shoulder_guard",
+					"parent": "left_arm",
+					"pivot": [-5, 22, 0],
+					"cubes": [
+						{"origin": [-9, 20, -3], "size": [5, 6, 6], "inflate": 1.1, "uv": [42, 116]}
+					]
+				},
+				{
+					"name": "right_leg",
+					"pivot": [1.9, 12, 0],
+					"cubes": [
+						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "inflate": 1, "uv": [0, 16]},
+						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "inflate": 0.5, "uv": [0, 144]}
+					]
+				},
+				{
+					"name": "right_pants",
+					"parent": "right_leg",
+					"pivot": [1.9, 12, 0],
+					"cubes": [
+						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "inflate": 1.1, "uv": [0, 160]}
+					]
+				},
+				{
+					"name": "left_leg",
+					"pivot": [-1.9, 12, 0],
+					"cubes": [
+						{"origin": [-3.9, 0, -2], "size": [4, 12, 4], "inflate": 1, "uv": [0, 16], "mirror": true},
+						{"origin": [-3.9, 0, -2], "size": [4, 12, 4], "inflate": 0.5, "uv": [0, 144]}
+					]
+				},
+				{
+					"name": "left_pants",
+					"parent": "left_leg",
+					"pivot": [-1.9, 12, 0],
+					"cubes": [
+						{"origin": [-3.9, 0, -2], "size": [4, 12, 4], "inflate": 1.1, "uv": [0, 176]}
+					]
+				}
+			]
+		}
+	]
+}

@@ -36,9 +36,49 @@ public final class KinFoes {
     // ---- the Ancient Keep ----
     public static final RegistryObject<EntityType<Shriekwing>> SHRIEKWING = add("shriekwing", Shriekwing::new, 1.2f, 0.9f, Shriekwing::attributes);
     public static final RegistryObject<EntityType<ResonantCustodian>> RESONANT_CUSTODIAN = add("resonant_custodian", ResonantCustodian::new, 1.3f, 2.0f, ResonantCustodian::attributes);
-    public static final RegistryObject<EntityType<Gibbeted>> GIBBETED = add("gibbeted", Gibbeted::new, 0.7f, 2.0f, Gibbeted::attributes);
     public static final RegistryObject<EntityType<EchoReliquary>> ECHO_RELIQUARY = add("echo_reliquary", EchoReliquary::new, 1.5f, 1.4f, EchoReliquary::attributes);
     public static final RegistryObject<EntityType<Hollowmaw>> HOLLOWMAW = add("hollowmaw", Hollowmaw::new, 2.4f, 3.0f, Hollowmaw::attributes);
+
+    // ---- the Labyrinth of Asterion ----
+    public static final RegistryObject<EntityType<AspisTwinShield>> ASPIS_TWIN_SHIELD = add("aspis_twin_shield", AspisTwinShield::new, 0.9f, 2.1f, AspisTwinShield::attributes);
+    public static final RegistryObject<EntityType<StymphalianHarpy>> STYMPHALIAN_HARPY = add("stymphalian_harpy", StymphalianHarpy::new, 0.8f, 1.6f, StymphalianHarpy::attributes);
+    public static final RegistryObject<EntityType<BronzeCicada>> BRONZE_CICADA = add("bronze_cicada", BronzeCicada::new, 0.9f, 1.0f, BronzeCicada::attributes);
+    public static final RegistryObject<EntityType<MazeScorpion>> MAZE_SCORPION = add("maze_scorpion", MazeScorpion::new, 1.6f, 1.2f, MazeScorpion::attributes);
+    public static final RegistryObject<EntityType<Arachne>> ARACHNE = add("arachne", Arachne::new, 3.0f, 2.4f, Arachne::attributes);
+
+    // ---- the Dwemer Ruin ----
+    public static final RegistryObject<EntityType<ArcSpider>> ARC_SPIDER = add("arc_spider", ArcSpider::new, 1.3f, 0.9f, ArcSpider::attributes);
+    public static final RegistryObject<EntityType<CofferMimic>> COFFER_MIMIC = add("coffer_mimic", CofferMimic::new, 1.0f, 1.6f, CofferMimic::attributes);
+    public static final RegistryObject<EntityType<DwarvenBellows>> DWARVEN_BELLOWS = add("dwarven_bellows", DwarvenBellows::new, 0.8f, 2.3f, DwarvenBellows::attributes);
+    public static final RegistryObject<EntityType<CrucibleGuardian>> CRUCIBLE_GUARDIAN = add("crucible_guardian", CrucibleGuardian::new, 1.6f, 1.9f, CrucibleGuardian::attributes);
+    public static final RegistryObject<EntityType<PressureJunction>> PRESSURE_JUNCTION = add("pressure_junction", PressureJunction::new, 1.4f, 1.6f, PressureJunction::attributes);
+
+    // ---- the Toxic Caves ----
+    public static final RegistryObject<EntityType<NuclearSlime>> NUCLEAR_SLIME = add("nuclear_slime", NuclearSlime::new, 1.0f, 1.0f, NuclearSlime::attributes);
+    public static final RegistryObject<EntityType<HazmatTrooper>> HAZMAT_TROOPER = add("hazmat_trooper", HazmatTrooper::new, 0.6f, 2.0f, HazmatTrooper::attributes);
+    public static final RegistryObject<EntityType<BlisteredBrute>> BLISTERED_BRUTE = add("blistered_brute", BlisteredBrute::new, 1.6f, 1.7f, BlisteredBrute::attributes);
+    public static final RegistryObject<EntityType<FalloutFly>> FALLOUT_FLY = add("fallout_fly", FalloutFly::new, 0.8f, 0.7f, FalloutFly::attributes);
+    public static final RegistryObject<EntityType<SulfurShellback>> SULFUR_SHELLBACK = add("sulfur_shellback", SulfurShellback::new, 1.2f, 1.6f, SulfurShellback::attributes);
+    public static final RegistryObject<EntityType<FalloutIncarnation>> FALLOUT_INCARNATION = add("fallout_incarnation", FalloutIncarnation::new, 1.6f, 4.0f, FalloutIncarnation::attributes);
+
+    // ---- the Cursed Tomb ----
+    public static final RegistryObject<EntityType<SarcophagusBearer>> SARCOPHAGUS_BEARER = add("sarcophagus_bearer", SarcophagusBearer::new, 0.9f, 2.1f, SarcophagusBearer::attributes);
+    public static final RegistryObject<EntityType<SarcophagusCrab>> SARCOPHAGUS_CRAB = add("sarcophagus_crab", SarcophagusCrab::new, 3.0f, 2.2f, SarcophagusCrab::attributes);
+
+    // ---- the Copper Works ----
+    public static final RegistryObject<EntityType<PatinaWarden>> PATINA_WARDEN = add("patina_warden", PatinaWarden::new, 1.6f, 3.0f, PatinaWarden::attributes);
+
+    public static final RegistryObject<EntityType<Coppersmith>> COPPERSMITH = add("coppersmith", Coppersmith::new, 0.6f, 1.95f, Coppersmith::attributes);
+    public static final RegistryObject<EntityType<CoilWisp>> COIL_WISP = add("coil_wisp", CoilWisp::new, 0.6f, 0.9f, CoilWisp::attributes);
+    public static final RegistryObject<EntityType<VerdigrisMite>> VERDIGRIS_MITE = add("verdigris_mite", VerdigrisMite::new, 0.4f, 0.3f, VerdigrisMite::attributes);
+    public static final RegistryObject<EntityType<RodSentry>> ROD_SENTRY = add("rod_sentry", RodSentry::new, 0.9f, 2.0f, RodSentry::attributes);
+
+    // ---- the Magnetic Caves ----
+    public static final RegistryObject<EntityType<Degausser>> DEGAUSSER = add("degausser", Degausser::new, 0.7f, 0.8f, Degausser::attributes);
+    public static final RegistryObject<EntityType<Repulsor>> REPULSOR = add("repulsor", Repulsor::new, 1.2f, 2.1f, Repulsor::attributes);
+    public static final RegistryObject<EntityType<LodestoneShulker>> LODESTONE_SHULKER = add("lodestone_shulker", LodestoneShulker::new, 1.0f, 1.0f, LodestoneShulker::attributes);
+    public static final RegistryObject<EntityType<FerrousHound>> FERROUS_HOUND = add("ferrous_hound", FerrousHound::new, 0.7f, 0.9f, FerrousHound::attributes);
+    public static final RegistryObject<EntityType<ObserverArray>> OBSERVER_ARRAY = add("observer_array", ObserverArray::new, 2.6f, 4.0f, ObserverArray::attributes);
 
     private KinFoes() {}
 

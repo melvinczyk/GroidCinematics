@@ -1309,6 +1309,116 @@
       ]
     },
     {
+      "id": "maze_arachne",
+      "name": "Arachne",
+      "title": "The Thread-Weaver",
+      "entity": "groidcinematics:arachne",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Her web catches fire.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "tomb_crab",
+      "name": "Sarcophagus Crab",
+      "title": "Shell of a Dead King",
+      "entity": "groidcinematics:sarcophagus_crab",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It heaves its lid.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "copper_patina",
+      "name": "Patina Warden",
+      "title": "Copper That Weathers",
+      "entity": "groidcinematics:patina_warden",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its plates turn faster.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "magnetic_array",
+      "name": "Observer Array",
+      "title": "The Works' Watch",
+      "entity": "groidcinematics:observer_array",
+      "tier": "miniboss",
+      "element": "magnetic",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "An eye blows out.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "toxic_fallout",
+      "name": "Fallout Incarnation",
+      "title": "The Waste Given Form",
+      "entity": "groidcinematics:fallout_incarnation",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its core runs hot.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "keep_warden_old",
       "name": "The Keep's Warden",
       "title": "Blind, and Listening",
@@ -3697,6 +3807,7 @@
     "tomb": {
       "element": "curse",
       "minibosses": [
+        "tomb_crab",
         "mummified_aptrgangr",
         "tomb_gladiator",
         "tomb_wadjet",
@@ -3704,6 +3815,7 @@
         "tomb_emperor_scorpion"
       ],
       "guardians": [
+        "tomb_crab",
         "mummified_aptrgangr",
         "tomb_gladiator",
         "tomb_wadjet"
@@ -4006,10 +4118,12 @@
     "copper": {
       "element": "forge",
       "minibosses": [
+        "copper_patina",
         "forge_prowler",
         "forge_wrought"
       ],
       "guardians": [
+        "copper_patina",
         "forge_prowler",
         "forge_wrought"
       ],
@@ -4617,12 +4731,14 @@
     "magnetic": {
       "element": "magnetic",
       "minibosses": [
+        "magnetic_array",
         "lodestone_gladiator",
         "tesla_executioner",
         "cave_magnetron",
         "magnetic_amethyst_crab"
       ],
       "guardians": [
+        "magnetic_array",
         "lodestone_gladiator",
         "cave_magnetron",
         "tesla_executioner"
@@ -4924,12 +5040,14 @@
     "toxic": {
       "element": "toxic",
       "minibosses": [
+        "toxic_fallout",
         "blighted_executioner",
         "containment_prowler",
         "cave_brainiac",
         "toxic_mutant_zombie"
       ],
       "guardians": [
+        "toxic_fallout",
         "blighted_executioner",
         "containment_prowler",
         "cave_brainiac"
@@ -5536,12 +5654,14 @@
     "asterion": {
       "element": "bronze",
       "minibosses": [
+        "maze_arachne",
         "brazen_prowler",
         "maze_beheaded",
         "maze_mutant_skeleton",
         "maze_hercules"
       ],
       "guardians": [
+        "maze_arachne",
         "brazen_prowler",
         "maze_beheaded"
       ],

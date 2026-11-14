@@ -502,6 +502,17 @@ final class MemoryShots {
             picked.sort(java.util.Comparator.comparing(Object::toString));
         }
         final java.util.List<net.minecraft.resources.ResourceLocation> types = picked;
+        AutoShot.step((mc, p) -> {                                                    // every mob of ours has a name in the lang (no raw ids in game)
+            int n = 0;
+            for (var e : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getEntries()) {
+                if (!e.getKey().location().getNamespace().equals(GroidCinematics.MOD_ID) || e.getValue().getCategory() == net.minecraft.world.entity.MobCategory.MISC) continue;
+                n++;
+                if (!net.minecraft.client.resources.language.I18n.exists(e.getValue().getDescriptionId()))
+                    GroidCinematics.LOG.warn("[lang] missing {} ({})", e.getValue().getDescriptionId(), e.getKey().location());
+            }
+            GroidCinematics.LOG.info("[lang] checked {} mob types", n);
+            return true;
+        });
         for (int i = 0; i < types.size(); i += 3) {
             final int from = i;
             AutoShot.step((mc, p) -> {

@@ -95,6 +95,112 @@ def jar_png(jar_glob, path):
 
 # ------------------------------------------------------------------ materials ------------------------------------------------------------------
 
+# Real hand-painted block faces used as they are (no re-shade, no re-hue): 'blk/<name>' paints a face with a window of that texture, mirror-
+# tiled when the face is larger than it, so an added part is the material it depicts (owner 2026-11-13: re-hued host paint read washed out).
+BLOCKS = {
+    'polished_sandstone': ('L_Enders_Cataclysm*.jar', 'assets/cataclysm/textures/block/polished_sandstone.png'),
+    'sandstone': ('mc', 'assets/minecraft/textures/block/sandstone.png'),
+    'smooth_sandstone': ('mc', 'assets/minecraft/textures/block/sandstone_top.png'),
+    'cut_sandstone': ('mc', 'assets/minecraft/textures/block/cut_sandstone.png'),
+    'chiseled_sandstone': ('mc', 'assets/minecraft/textures/block/chiseled_sandstone.png'),
+    'gold': ('mc', 'assets/minecraft/textures/block/gold_block.png'),
+    'lapis': ('mc', 'assets/minecraft/textures/block/lapis_block.png'),
+    'terracotta': ('mc', 'assets/minecraft/textures/block/terracotta.png'),
+    'linen': ('mc', 'assets/minecraft/textures/block/white_wool.png'),
+    'dark_oak': ('mc', 'assets/minecraft/textures/block/dark_oak_planks.png'),
+    'lightning_rod': ('mc', 'assets/minecraft/textures/block/lightning_rod.png'),
+    'cut_copper': ('mc', 'assets/minecraft/textures/block/cut_copper.png'),
+    'galena': ('alexscaves*.jar', 'assets/alexscaves/textures/block/galena.png'),
+    'packed_galena': ('alexscaves*.jar', 'assets/alexscaves/textures/block/packed_galena.png'),
+    'galena_bricks': ('alexscaves*.jar', 'assets/alexscaves/textures/block/galena_bricks.png'),
+    'energized_azure': ('alexscaves*.jar', 'assets/alexscaves/textures/block/energized_galena_azure.png'),
+    'energized_scarlet': ('alexscaves*.jar', 'assets/alexscaves/textures/block/energized_galena_scarlet.png'),
+    'blast_furnace': ('mc', 'assets/minecraft/textures/block/blast_furnace_front_on.png'),
+    'radrock': ('alexscaves*.jar', 'assets/alexscaves/textures/block/radrock.png'),
+    'acidic_radrock': ('alexscaves*.jar', 'assets/alexscaves/textures/block/acidic_radrock.png'),
+    'uranium_ore': ('alexscaves*.jar', 'assets/alexscaves/textures/block/radrock_uranium_ore.png'),
+    'uranium': ('alexscaves*.jar', 'assets/alexscaves/textures/block/block_of_uranium.png'),
+    'acid': ('alexscaves*.jar', 'assets/alexscaves/textures/block/acid_still.png'),
+    'sulfur': ('alexscaves*.jar', 'assets/alexscaves/textures/block/sulfur.png'),
+    'rusty_barrel': ('alexscaves*.jar', 'assets/alexscaves/textures/block/rusty_barrel.png'),
+    'metal_barrel': ('alexscaves*.jar', 'assets/alexscaves/textures/block/metal_barrel.png'),
+    'hazard': ('alexscaves*.jar', 'assets/alexscaves/textures/block/hazmat_warning_block.png'),
+}
+_BLOCK_CACHE = {}
+
+# Designed ramps for real repaints (Variant.recolor): eight steps, shadows cooled toward violet or teal and lights warmed toward yellow, the way
+# a pixel artist hue-shifts a ramp, never one hue scaled up and down (owner 2026-11-13: re-hues read washed out; unchanged paint read lazy).
+PALETTES = {
+    'containment': [(34, 20, 30), (66, 30, 34), (118, 48, 30), (170, 76, 34), (214, 112, 42), (238, 152, 66), (248, 196, 112), (252, 230, 170)],
+    'strap': [(14, 14, 22), (26, 26, 36), (40, 40, 50), (56, 56, 66), (76, 74, 82), (98, 96, 100), (124, 120, 118), (150, 146, 138)],
+    'visor': [(10, 24, 30), (16, 40, 46), (24, 62, 64), (36, 88, 84), (60, 124, 108), (98, 164, 132), (146, 204, 160), (200, 236, 190)],
+    'waste_grime': [(22, 26, 14), (38, 46, 22), (58, 70, 30), (80, 96, 38), (104, 122, 46), (132, 150, 58), (162, 176, 76), (190, 200, 100)],
+    'sand_shell': [(44, 30, 42), (82, 52, 52), (124, 84, 62), (164, 120, 78), (196, 154, 98), (222, 186, 124), (240, 214, 156), (250, 236, 194)],
+    'shell_shade': [(30, 26, 44), (52, 40, 58), (82, 58, 66), (114, 80, 72), (146, 106, 82), (176, 136, 98), (204, 168, 120), (228, 200, 150)],
+    'grave_linen': [(54, 46, 54), (88, 78, 80), (124, 112, 104), (158, 146, 128), (190, 178, 152), (216, 206, 178), (236, 228, 204), (248, 244, 228)],
+    'rad_chitin': [(14, 18, 24), (24, 32, 34), (36, 48, 40), (52, 66, 44), (74, 88, 48), (102, 112, 54), (134, 140, 66), (168, 168, 86)],
+    'sick_wing': [(60, 58, 52), (90, 88, 72), (122, 120, 92), (152, 150, 110), (178, 176, 128), (200, 198, 148), (220, 218, 170), (236, 234, 194)],
+    'sulfur_crust': [(40, 30, 40), (70, 52, 50), (102, 80, 56), (134, 108, 62), (164, 138, 72), (188, 164, 90), (208, 188, 118), (226, 210, 150)],
+    'irradiated_flesh': [(46, 22, 36), (82, 38, 48), (122, 62, 64), (160, 92, 82), (190, 124, 100), (210, 156, 120), (222, 186, 146), (232, 212, 176)],
+    'charred': [(10, 12, 14), (20, 24, 24), (32, 38, 34), (46, 54, 44), (62, 72, 54), (84, 92, 64), (110, 114, 76), (140, 138, 92)],
+    'vein_glow': [(30, 70, 10), (52, 110, 16), (76, 150, 24), (104, 190, 34), (136, 220, 54), (170, 238, 92), (204, 248, 140), (234, 255, 196)],
+    'tomb_stone': [(40, 34, 42), (70, 60, 62), (104, 92, 84), (136, 122, 104), (166, 150, 122), (192, 176, 142), (214, 200, 164), (232, 220, 188)],
+    # hue-shifted twins of the set materials ('<material>_hs'): a builder that sets v.p.hs paints its added parts on these, and repaint() lays
+    # the host's own paint on them, so host and parts share one ramp per material
+    'deepslate_hs': [(16, 16, 26), (28, 28, 40), (42, 42, 56), (58, 58, 72), (78, 78, 90), (100, 100, 108), (126, 124, 128), (152, 148, 148)],
+    'soul_hs': [(8, 22, 30), (10, 36, 44), (14, 54, 60), (22, 76, 78), (36, 100, 96), (60, 126, 114), (92, 156, 136), (130, 186, 160)],
+    'bone_hs': [(60, 50, 58), (96, 84, 84), (132, 120, 108), (166, 154, 132), (194, 184, 156), (216, 208, 178), (232, 226, 198), (244, 240, 218)],
+    'iron_hs': [(20, 22, 32), (36, 38, 50), (54, 58, 70), (76, 80, 90), (100, 104, 112), (128, 130, 134), (156, 156, 156), (184, 182, 176)],
+    'steel_hs': [(30, 30, 38), (50, 50, 58), (72, 72, 78), (96, 96, 100), (122, 120, 120), (148, 146, 142), (174, 170, 162), (198, 194, 182)],
+    'shroud_hs': [(14, 10, 20), (26, 18, 32), (40, 28, 46), (56, 40, 60), (74, 54, 74), (94, 70, 88), (116, 90, 104), (140, 112, 122)],
+    'bronze_hs': [(40, 22, 24), (70, 38, 28), (106, 60, 32), (144, 88, 40), (178, 118, 52), (206, 150, 70), (226, 182, 100), (240, 212, 140)],
+    'mazesteel_hs': [(18, 20, 28), (30, 32, 42), (46, 48, 58), (64, 64, 74), (86, 84, 92), (110, 106, 110), (136, 130, 128), (162, 154, 146)],
+    'brick_hs': [(34, 12, 20), (60, 20, 24), (92, 30, 28), (124, 44, 34), (152, 62, 42), (176, 84, 54), (196, 110, 70), (214, 138, 92)],
+    'hide_hs': [(30, 20, 26), (52, 34, 36), (78, 52, 46), (104, 72, 56), (128, 94, 68), (152, 118, 84), (174, 142, 104), (194, 168, 128)],
+    'verdigris_hs': [(14, 30, 34), (22, 50, 52), (32, 74, 70), (46, 100, 88), (66, 128, 106), (94, 154, 124), (126, 180, 146), (162, 204, 172)],
+    'linen_hs': [(54, 46, 54), (88, 78, 80), (124, 112, 104), (158, 146, 128), (190, 178, 152), (216, 206, 178), (236, 228, 204), (248, 244, 228)],
+    'dark_hs': [(14, 10, 14), (24, 18, 22), (36, 28, 30), (50, 38, 38), (64, 50, 46), (80, 64, 56), (98, 80, 68), (118, 98, 82)],
+    'brass_hs': [(46, 24, 18), (84, 46, 22), (126, 74, 26), (168, 108, 34), (204, 144, 48), (228, 178, 72), (242, 208, 108), (250, 232, 156)],
+    'copper_hs': [(44, 18, 22), (76, 32, 28), (112, 50, 34), (148, 72, 42), (180, 98, 56), (204, 128, 74), (222, 158, 98), (236, 188, 128)],
+    'leather_hs': [(24, 14, 18), (42, 24, 24), (62, 38, 30), (84, 52, 36), (106, 68, 44), (128, 86, 54), (150, 106, 68), (170, 128, 86)],
+    'ivory_hs': [(38, 30, 36), (64, 52, 54), (94, 80, 72), (124, 108, 90), (152, 136, 110), (178, 162, 130), (198, 184, 150), (214, 202, 170)],
+    'galena_hs': [(18, 16, 26), (30, 28, 42), (46, 42, 60), (64, 60, 80), (86, 80, 100), (110, 104, 122), (138, 130, 146), (166, 158, 170)],
+    'scarlet_hs': [(40, 6, 14), (74, 10, 20), (112, 16, 26), (152, 26, 32), (192, 40, 40), (222, 72, 62), (240, 116, 96), (250, 164, 140)],
+    'azure_hs': [(6, 16, 44), (10, 28, 78), (16, 44, 116), (24, 64, 156), (40, 92, 196), (70, 126, 226), (112, 164, 240), (164, 204, 250)],
+    'wood_hs': [(30, 18, 20), (52, 30, 26), (76, 46, 32), (100, 62, 40), (124, 80, 50), (146, 100, 62), (166, 122, 78), (184, 144, 98)],
+}
+
+
+def block_png(name):
+    if name not in _BLOCK_CACHE:
+        src, path = BLOCKS[name]
+        if src == 'mc':
+            cj = glob.glob(os.path.expanduser('~/.gradle/caches/forge_gradle/minecraft_repo/versions/1.20.1/client-extra.jar'))[0]
+            with zipfile.ZipFile(cj) as z:
+                im = Image.open(io.BytesIO(z.read(path))).convert('RGBA')
+        else:
+            im = jar_png(src, path)
+        _BLOCK_CACHE[name] = im.crop((0, 0, im.width, im.width))
+    return _BLOCK_CACHE[name]
+
+
+def block_face(name, w, h, salt):
+    t = block_png(name)
+    out = Image.new('RGBA', (w, h))
+    ox, oy = salt % max(1, t.width - min(w, t.width) + 1), (salt // 7) % max(1, t.height - min(h, t.height) + 1)
+    for ty in range(0, h, t.height):
+        for tx in range(0, w, t.width):
+            tile = t
+            if (tx // t.width) % 2:
+                tile = tile.transpose(Image.FLIP_LEFT_RIGHT)
+            if (ty // t.height) % 2:
+                tile = tile.transpose(Image.FLIP_TOP_BOTTOM)
+            win = tile.crop((ox if w <= t.width else 0, oy if h <= t.height else 0, (ox if w <= t.width else 0) + min(w, t.width),
+                             (oy if h <= t.height else 0) + min(h, t.height)))
+            out.paste(win, (tx, ty))
+    return out
+
+
 def ramp(*stops, n=8):
     """n even steps through the given colours, dark to light."""
     out = []
@@ -140,6 +246,7 @@ RAMPS.update({
     'lapis': ramp((18, 28, 44), (52, 82, 116), (132, 162, 190)),
     'lead': ramp((28, 30, 28), (78, 82, 78), (156, 160, 150)),
     'radrock': ramp((18, 20, 16), (50, 54, 44), (112, 116, 100)),
+    'sludge': ramp((26, 32, 16), (78, 92, 44), (150, 164, 100)),            # waste sludge: murky olive, never the acid's green (rule 20)
     'ochre': ramp((56, 46, 22), (138, 120, 62), (206, 190, 128)),
     'brick': ramp((40, 18, 16), (110, 50, 40), (180, 108, 88)),
     'mazesteel': ramp((20, 18, 20), (54, 50, 52), (122, 114, 110)),
@@ -155,6 +262,26 @@ RAMPS.update({
     'molten': ramp((110, 30, 6), (250, 130, 24), (255, 244, 190)),
     'amber': ramp((90, 44, 10), (228, 150, 62), (255, 238, 184)),
 })
+RAMPS.update(PALETTES)                                     # so a part's spec can name one ('bronze_hs/soft@head')
+
+
+def block_ramp(name, n=8):
+    """A ramp of a block texture's own colours: its distinct colours ranked by light, n picked evenly (the block artist's own hue shift)."""
+    t = block_png(name)
+    lum = lambda c: 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+    cs = sorted({px[:3] for px in t.getdata() if px[3]}, key=lum)
+    return [cs[int(i * (len(cs) - 1) / (n - 1))] for i in range(n)]
+
+
+for _k, _b in enumerate(('copper_block', 'exposed_copper', 'weathered_copper', 'oxidized_copper')):
+    BLOCKS.setdefault(_b, ('mc', 'assets/minecraft/textures/block/%s.png' % _b))
+    PALETTES['cu%d' % _k] = RAMPS['cu%d' % _k] = None          # filled on first use (needs the client jar)
+
+
+def copper_ramps():
+    for k, b in enumerate(('copper_block', 'exposed_copper', 'weathered_copper', 'oxidized_copper')):
+        if RAMPS.get('cu%d' % k) is None:
+            RAMPS['cu%d' % k] = PALETTES['cu%d' % k] = block_ramp(b)
 GLOWS = ('glow', 'ember', 'tesla', 'soulfire', 'acid', 'rune', 'molten', 'amber')
 P.GLOWING = tuple(set(P.GLOWING) | set(GLOWS))
 
@@ -359,6 +486,10 @@ class Painter(P.Painter):
         self.row_h = max(self.row_h, bh)
         spec, _, tag = spec.partition('@')
         mat, _, style = spec.partition('/')
+        if getattr(self, 'hs', False) and mat + '_hs' in RAMPS:    # a repainted mob: its parts on the hue-shifted twin
+            mat = mat + '_hs'
+        if mat == 'cu':                                            # copper at the mob's weathering stage (the Patina Warden: cu0..cu3)
+            mat = 'cu%d' % getattr(self, 'stage', 0)
         faces = [(u + d, v, w, d, 'top'), (u + d + w, v, w, d, 'bottom'), (u, v + d, d, h, 'east'),
                  (u + d, v + d, w, h, 'north'), (u + d + w, v + d, d, h, 'west'), (u + 2 * d + w, v + d, w, h, 'south')]
         salt = zlib.crc32(('%s %s %s' % (spec, size, self.y)).encode())
@@ -367,6 +498,14 @@ class Painter(P.Painter):
                 continue
             if mat in GLOWS and (style == 'lens' or name in ('north', 'south')):
                 self.lens_face(fx, fy, fw, fh, mat, tag)
+                continue
+            if mat in ('blk', 'blkg'):                              # a real block's own painted face, as it is ('blkg': lit, in its own colours)
+                face = block_face(style, fw, fh, salt)
+                half = face.crop((0, 0, (fw + 1) // 2, fh))
+                face.paste(half.transpose(Image.FLIP_LEFT_RIGHT), (fw - half.width, 0))
+                self.img.paste(face, (fx, fy))
+                if mat == 'blkg':
+                    self.glow.paste(face, (fx, fy))
                 continue
             if mat == 'sw':                                         # an artist's swatch (hems kept on side faces), optionally re-toned
                 sname, _, tone = style.partition('+')
@@ -464,6 +603,8 @@ class Variant:
     def drop(self, *names):
         """Removes bones (and their cubes) the variant has no use for (a host's empty spare bones)."""
         self.g['bones'] = [b for b in self.g['bones'] if b['name'] not in names]
+        live = {id(c) for b in self.g['bones'] for c in b.get('cubes', [])}
+        self.added = [c for c in self.added if id(c) in live]          # a dropped grafted bone's cubes leave the added list too
 
     def neutral(self, *names):
         """Clears a host bone's rest rotation (Mebahel poses its arms and head at rest): our animations key every pose, and a mirrored pair
@@ -651,6 +792,88 @@ class Variant:
                 else:
                     k = a + min(z - a, max(0, int((lum[q] - lo) / max(1, hi - lo) * (z - a + 0.999))))
                 self.p.px[q] = r[k] + (sp[q][3],)
+
+    # -- a real repaint: the source's shading kept, each colour class laid on its own designed, hue-shifted ramp --
+    def regions(self, bone_text=None, include_added=False):
+        """Host texture pixels of the bones whose name (or an ancestor's) holds bone_text (all bones when None); with include_added, the
+        added and grafted cubes' pixels too (a grafted model's own paint, to repaint it with its new host)."""
+        bones = self.bones()
+
+        def chain(n):
+            while n:
+                yield n
+                n = bones[n].get('parent')
+        W, H = self.p.img.size if include_added else self.p.base_size
+        added = set() if include_added else {id(a) for a in self.added}
+        pts = set()
+        for b in self.g['bones']:
+            if bone_text and not any(bone_text.lower() in n.lower() for n in chain(b['name'])):
+                continue
+            for c in b.get('cubes', []):
+                if id(c) in added:
+                    continue
+                for x, y, w, h, _ in cube_faces(c):
+                    for yy in range(y, min(H, y + h)):
+                        for xx in range(x, min(W, x + w)):
+                            pts.add((xx, yy))
+        return pts
+
+    def recolor(self, rules, keep=0.2, include_added=False, span=(1, 6)):
+        """rules: [(bone text or None, test(rgb) -> bool, palette name)], first match per pixel wins. Each rule's pixels are ranked by their
+        own light and spread over the palette's middle six steps (full contrast, never black or white), then a share (keep) of the source's
+        own colour deviation is mixed back so the paint keeps its life. Palettes are designed ramps (PALETTES): cool shadows, warm lights."""
+        src = self.p.img.copy()
+        sp = src.load()
+        lum = lambda c: 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+        done = set()
+        for bone_text, test, pal in rules:
+            pts = [q for q in self.regions(bone_text, include_added) if q not in done and sp[q][3] > 0 and self.p.gx[q][3] == 0 and test(sp[q][:3])]
+            if not pts:
+                continue
+            done.update(pts)
+            if pal is None:                                             # kept as painted (eyes, lenses)
+                continue
+            vals = sorted(lum(sp[q]) for q in pts)
+            lo, hi = vals[len(vals) // 30], vals[-1 - len(vals) // 30]
+            r = PALETTES[pal]
+            mean = [sum(sp[q][k] for q in pts) / len(pts) for k in range(3)]
+            for q in pts:
+                c = sp[q]
+                f = min(1.0, max(0.0, (lum(c) - lo) / max(1, hi - lo)))
+                t = span[0] + f * (span[1] - span[0])                # a busy source (Mebahel brass) takes a narrower span: rule 6
+                i = min(span[1] - 1, int(t))
+                a, b = r[i], r[min(span[1], i + 1)]
+                fr = t - i if f < 1 else 0
+                base = [a[k] + (b[k] - a[k]) * fr for k in range(3)]
+                dev = [(c[k] - mean[k]) - (lum(c) - lum(mean)) for k in range(3)]       # the source's own colour wobble, light taken out
+                out = tuple(int(min(255, max(0, base[k] + keep * dev[k]))) for k in range(3))
+                self.p.px[q] = out + (c[3],)
+
+    def grime(self, bone_text, rows, palette, strength=0.55):
+        """Dirt with a cause: the bottom rows of every side face of those bones blended toward a palette's dark steps, strongest at the hem."""
+        r = PALETTES[palette]
+        added = {id(a) for a in self.added}
+        bones = self.bones()
+        for b in self.g['bones']:
+            if bone_text.lower() not in b['name'].lower():
+                continue
+            for c in b.get('cubes', []):
+                if id(c) in added:
+                    continue
+                for x, y, w, h, name in cube_faces(c):
+                    if name in ('up', 'down') or h < 2:
+                        continue
+                    for k in range(min(rows, h)):
+                        yy = y + h - 1 - k
+                        f = strength * (1 - k / max(1, rows))
+                        for xx in range(x, x + w):
+                            if xx >= self.p.base_size[0] or yy >= self.p.base_size[1]:
+                                continue
+                            c0 = self.p.px[xx, yy]
+                            if c0[3] == 0:
+                                continue
+                            d = r[2]
+                            self.p.px[xx, yy] = tuple(int(c0[j] * (1 - f) + d[j] * f) for j in range(3)) + (c0[3],)
 
     def shift(self, dy):
         for b in self.g['bones']:

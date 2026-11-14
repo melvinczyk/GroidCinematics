@@ -1168,13 +1168,6 @@
           "weight": 4
         },
         {
-          "entity": "groidcinematics:gibbeted",
-          "role": "disruptor",
-          "cost": 4,
-          "min": 0,
-          "weight": 5
-        },
-        {
           "entity": "groidcinematics:echo_reliquary",
           "role": "summoner",
           "cost": 5,
@@ -2164,6 +2157,34 @@
           "cost": 2,
           "min": 0,
           "weight": 5
+        },
+        {
+          "entity": "groidcinematics:aspis_twin_shield",
+          "role": "defender",
+          "cost": 5,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:stymphalian_harpy",
+          "role": "flyer",
+          "cost": 4,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:bronze_cicada",
+          "role": "support",
+          "cost": 3,
+          "min": 0,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:maze_scorpion",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
         }
       ],
       "elites": [
@@ -2171,7 +2192,8 @@
         "eeeabsmobs:immortal_executioner",
         "alexsmobs:centipede_head",
         "twilightforest:minotaur",
-        "eeeabsmobs:immortal_knight"
+        "eeeabsmobs:immortal_knight",
+        "groidcinematics:aspis_twin_shield"
       ],
       "boss_room": "bull_gate",
       "flow": {
@@ -3268,12 +3290,48 @@
           "cost": 2,
           "min": 0,
           "weight": 6
+        },
+        {
+          "entity": "groidcinematics:fallout_fly",
+          "role": "flyer",
+          "cost": 2,
+          "min": 0,
+          "weight": 7
+        },
+        {
+          "entity": "groidcinematics:sulfur_shellback",
+          "role": "support",
+          "cost": 4,
+          "min": 1,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:hazmat_trooper",
+          "role": "ranged",
+          "cost": 3,
+          "min": 0,
+          "weight": 8
+        },
+        {
+          "entity": "groidcinematics:blistered_brute",
+          "role": "brute",
+          "cost": 6,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:nuclear_slime",
+          "role": "melee",
+          "cost": 4,
+          "min": 0,
+          "weight": 7
         }
       ],
       "elites": [
         "skarrier_mobs:viruleon",
         "alexscaves:nucleeper",
-        "more_critters:amalgam"
+        "more_critters:amalgam",
+        "groidcinematics:blistered_brute"
       ],
       "flow": {
         "link_min": 1,
@@ -4545,6 +4603,13 @@
           "cost": 2,
           "min": 0,
           "weight": 4
+        },
+        {
+          "entity": "groidcinematics:sarcophagus_bearer",
+          "role": "defender",
+          "cost": 4,
+          "min": 0,
+          "weight": 6
         }
       ],
       "elites": [
@@ -5594,6 +5659,34 @@
           "role": "ranged",
           "cost": 3,
           "min": 0,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:coppersmith",
+          "role": "support",
+          "cost": 3,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:coil_wisp",
+          "role": "flyer",
+          "cost": 2,
+          "min": 0,
+          "weight": 7
+        },
+        {
+          "entity": "groidcinematics:verdigris_mite",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:rod_sentry",
+          "role": "ranged",
+          "cost": 4,
+          "min": 1,
           "weight": 4
         }
       ],
@@ -8430,12 +8523,41 @@
           "cost": 4,
           "min": 1,
           "weight": 4
+        },
+        {
+          "entity": "groidcinematics:degausser",
+          "role": "support",
+          "cost": 3,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:repulsor",
+          "role": "disruptor",
+          "cost": 4,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:lodestone_shulker",
+          "role": "ranged",
+          "cost": 4,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:ferrous_hound",
+          "role": "skirmisher",
+          "cost": 2,
+          "min": 0,
+          "weight": 8
         }
       ],
       "elites": [
         "alexscaves:boundroid",
         "eeeabsmobs:relic_observer",
-        "opposing_force:dicer"
+        "opposing_force:dicer",
+        "groidcinematics:repulsor"
       ],
       "flow": {
         "link_min": 1,
@@ -10155,12 +10277,48 @@
           "cost": 7,
           "min": 1,
           "weight": 4
+        },
+        {
+          "entity": "groidcinematics:arc_spider",
+          "role": "disruptor",
+          "cost": 3,
+          "min": 0,
+          "weight": 7
+        },
+        {
+          "entity": "groidcinematics:coffer_mimic",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 3
+        },
+        {
+          "entity": "groidcinematics:dwarven_bellows",
+          "role": "support",
+          "cost": 3,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:crucible_guardian",
+          "role": "brute",
+          "cost": 6,
+          "min": 1,
+          "weight": 4
+        },
+        {
+          "entity": "groidcinematics:pressure_junction",
+          "role": "ranged",
+          "cost": 4,
+          "min": 1,
+          "weight": 3
         }
       ],
       "elites": [
         "groidcinematics:myth_automaton",
         "groidcinematics:mb_dwarven_spider_guardian",
-        "groidcinematics:brass_roller"
+        "groidcinematics:brass_roller",
+        "groidcinematics:crucible_guardian"
       ],
       "flow": {
         "link_min": 1,
