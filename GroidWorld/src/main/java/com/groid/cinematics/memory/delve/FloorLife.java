@@ -142,7 +142,7 @@ final class FloorLife {
         List<Floor.Chamber> quiet = new ArrayList<>();
         for (Floor.Chamber c : floor.rooms) {
             if (c.idx < 2 || c.kind == RoomKind.BOSS || c.kind == RoomKind.GUARDIAN || c.kind == RoomKind.NEMESIS || c.kind == RoomKind.MINIBOSS) continue;
-            if (!c.kind.fights && c.kind != RoomKind.TREASURE && c.kind != RoomKind.SHOP && r.nextInt(8) == 0) {
+            if (!c.kind.fights && c.kind != RoomKind.TREASURE && c.kind != RoomKind.SHOP && c.kind != RoomKind.SMITH && r.nextInt(8) == 0) {
                 c.calm = true;                                                                     // one in eight: a breather (was five; the floor felt empty, 2026-11-13)
                 continue;
             }
@@ -265,7 +265,7 @@ final class FloorLife {
     /** A dead end off the way on, barred; its key goes into a cracked wall's nook (or a breakable). */
     private void lock(Floor floor) {
         for (Floor.Chamber c : floor.rooms) {
-            if (c.idx < 2 || c.kind.fights || c.kind == RoomKind.TREASURE || c.kind == RoomKind.SHOP || c.calm || c.low.size() < 30 || c.piece != null && c.piece.id().startsWith("flow_")) continue;
+            if (c.idx < 2 || c.kind.fights || c.kind == RoomKind.TREASURE || c.kind == RoomKind.SHOP || c.kind == RoomKind.SMITH || c.calm || c.low.size() < 30 || c.piece != null && c.piece.id().startsWith("flow_")) continue;
             int links = 0, door = -1;
             for (int d = 0; d < c.at.link.length; d++) if (c.at.link[d] >= 0) {
                 links++;

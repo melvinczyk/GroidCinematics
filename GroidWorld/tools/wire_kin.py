@@ -14,17 +14,18 @@ G = 'groidcinematics:'
 # set: [(id, role, cost, min floor, weight, elite?)]
 FAMILIES = {
     'archaion': [('shriekwing', 'flyer', 3, 0, 6, False), ('resonant_custodian', 'defender', 5, 1, 4, True),
-                 ('echo_reliquary', 'summoner', 5, 1, 3, False)],
+                 ('echo_reliquary', 'summoner', 5, 1, 3, False), ('banshaa', 'flyer', 4, 0, 5, False)],
     'asterion': [('aspis_twin_shield', 'defender', 5, 1, 4, True), ('stymphalian_harpy', 'flyer', 4, 0, 5, False), ('bronze_cicada', 'support', 3, 0, 4, False),
                  ('maze_scorpion', 'skirmisher', 3, 0, 6, False)],
     'dwemer': [('arc_spider', 'disruptor', 3, 0, 7, False), ('coffer_mimic', 'skirmisher', 3, 0, 3, False), ('dwarven_bellows', 'support', 3, 0, 5, False),
-               ('crucible_guardian', 'brute', 6, 1, 4, True), ('pressure_junction', 'ranged', 4, 1, 3, False)],
+               ('crucible_guardian', 'brute', 6, 1, 4, True), ('pressure_junction', 'ranged', 4, 1, 3, False), ('magma_watcher', 'ranged', 4, 1, 3, False)],
     'toxic': [('fallout_fly', 'flyer', 2, 0, 7, False), ('sulfur_shellback', 'support', 4, 1, 5, False), ('nuclear_slime', 'melee', 4, 0, 7, False),
               ('hazmat_trooper', 'ranged', 3, 0, 8, False), ('blistered_brute', 'brute', 6, 1, 4, True)],
     'copper': [('coppersmith', 'support', 3, 0, 5, False), ('coil_wisp', 'flyer', 2, 0, 7, False), ('verdigris_mite', 'skirmisher', 3, 0, 5, False),
-               ('rod_sentry', 'ranged', 4, 1, 4, False)],
+               ('rod_sentry', 'ranged', 4, 1, 4, False), ('copper_reanimate', 'brute', 6, 1, 4, True)],
     'magnetic': [('degausser', 'support', 3, 0, 5, False), ('repulsor', 'disruptor', 4, 0, 5, True), ('lodestone_shulker', 'ranged', 4, 0, 5, False),
-                 ('ferrous_hound', 'skirmisher', 2, 0, 8, False)],
+                 ('ferrous_hound', 'skirmisher', 2, 0, 8, False), ('shock_cube', 'disruptor', 3, 0, 5, False)],
+    'frozen': [('shackled', 'melee', 3, 0, 6, False), ('frost_seer', 'ranged', 4, 0, 5, False), ('snowflake_spider', 'skirmisher', 3, 0, 6, False)],
     'tomb': [('sarcophagus_bearer', 'defender', 4, 0, 6, False)],
 }
 
@@ -40,6 +41,8 @@ NAMES = {
     'rod_sentry': 'Rod Sentry', 'sarcophagus_bearer': 'Sarcophagus Bearer',
     'sarcophagus_crab': 'Sarcophagus Crab', 'nuclear_slime': 'Nuclear Slime', 'hazmat_trooper': 'Hazmat Trooper', 'blistered_brute': 'Blistered Brute', 'sulfur_shellback': 'Sulfur Shellback',
     'fallout_incarnation': 'Fallout Incarnation',
+    'copper_reanimate': 'Copper Reanimate', 'banshaa': 'Banshaa', 'shackled': 'Shackled', 'frost_seer': 'Frost Seer', 'snowflake_spider': 'Snowflake Spider',
+    'prison_sentinel': 'Prison Sentinel', 'ghastly_general': 'Ghastly General', 'magma_watcher': 'Magma Watcher', 'shock_cube': 'Shock Cube',
 }
 
 

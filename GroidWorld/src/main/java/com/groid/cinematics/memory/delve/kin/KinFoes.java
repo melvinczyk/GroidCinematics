@@ -80,6 +80,17 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<FerrousHound>> FERROUS_HOUND = add("ferrous_hound", FerrousHound::new, 0.7f, 0.9f, FerrousHound::attributes);
     public static final RegistryObject<EntityType<ObserverArray>> OBSERVER_ARRAY = add("observer_array", ObserverArray::new, 2.6f, 4.0f, ObserverArray::attributes);
 
+    // ---- wave 3c: ports (tools/port_kin.py), the sources' own models ----
+    public static final RegistryObject<EntityType<CopperReanimate>> COPPER_REANIMATE = add("copper_reanimate", CopperReanimate::new, 1.4f, 2.2f, CopperReanimate::attributes);
+    public static final RegistryObject<EntityType<Banshaa>> BANSHAA = add("banshaa", Banshaa::new, 1.2f, 1.5f, Banshaa::attributes);
+    public static final RegistryObject<EntityType<Shackled>> SHACKLED = add("shackled", Shackled::new, 0.8f, 1.8f, Shackled::attributes);
+    public static final RegistryObject<EntityType<FrostSeer>> FROST_SEER = add("frost_seer", FrostSeer::new, 0.8f, 2.1f, FrostSeer::attributes);
+    public static final RegistryObject<EntityType<SnowflakeSpider>> SNOWFLAKE_SPIDER = add("snowflake_spider", SnowflakeSpider::new, 0.8f, 1.0f, SnowflakeSpider::attributes);
+    public static final RegistryObject<EntityType<PrisonSentinel>> PRISON_SENTINEL = add("prison_sentinel", PrisonSentinel::new, 1.8f, 3.4f, PrisonSentinel::attributes);
+    public static final RegistryObject<EntityType<GhastlyGeneral>> GHASTLY_GENERAL = add("ghastly_general", GhastlyGeneral::new, 0.9f, 2.4f, GhastlyGeneral::attributes);
+    public static final RegistryObject<EntityType<MagmaWatcher>> MAGMA_WATCHER = add("magma_watcher", MagmaWatcher::new, 1.8f, 2.6f, MagmaWatcher::attributes);
+    public static final RegistryObject<EntityType<ShockCube>> SHOCK_CUBE = add("shock_cube", ShockCube::new, 0.9f, 0.9f, ShockCube::attributes);
+
     private KinFoes() {}
 
     public static void init(IEventBus modBus) {

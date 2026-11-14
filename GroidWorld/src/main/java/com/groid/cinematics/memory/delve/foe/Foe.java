@@ -105,6 +105,7 @@ public abstract class Foe extends Monster implements GeoEntity {
     protected void start(String name, LivingEntity target) {
         Move m = moves.get(name);
         if (m == null) return;
+        if (Boolean.getBoolean("groidcine.fightlog")) com.groid.cinematics.GroidCinematics.LOG.info("[kinfight] {} starts {} (hp {})", net.minecraft.world.entity.EntityType.getKey(getType()).getPath(), name, Math.round(getHealth()));
         current = m;
         moveTarget = target;
         t = 0;

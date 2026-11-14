@@ -150,6 +150,7 @@ public final class Plan {
         List<RoomKind> quiet = new ArrayList<>();
         if (!mods.noShrine()) quiet.add(RoomKind.BOON);
         quiet.add(RoomKind.REST);
+        quiet.add(RoomKind.SMITH);                                                                  // a blacksmith on every floor (docs/delve/SMITH.md)
         if (mods.extraRest()) quiet.add(RoomKind.REST);
         if (mods.shopEvery()) quiet.add(RoomKind.SHOP);
         List<RoomKind> maybe = new ArrayList<>();
@@ -189,7 +190,7 @@ public final class Plan {
 
     /** Kinds that need no room of their own: any quiet room's shape will do. */
     private static boolean anyQuiet(RoomKind q) {
-        return q == RoomKind.SHOP || q == RoomKind.EVENT || q == RoomKind.RELIQUARY;
+        return q == RoomKind.SHOP || q == RoomKind.SMITH || q == RoomKind.EVENT || q == RoomKind.RELIQUARY;
     }
 
     /** Open floor (cells a foe can stand on) a room needs for nests or a hunt, and for an arena trial. */

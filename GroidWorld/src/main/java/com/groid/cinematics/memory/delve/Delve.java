@@ -396,7 +396,11 @@ public final class Delve {
         List<Fight.BossRule> all = new ArrayList<>(List.of(Fight.BossRule.values()));
         Collections.shuffle(all, new java.util.Random(rnd.nextLong()));
         bossRules.clear();
-        bossRules.addAll(all.subList(0, Pact.has(pact, 8) ? 2 : 1));
+        for (Fight.BossRule r : all) {                                                              // one Aspect, two at Pact 8; a pair that fights itself is skipped
+            if (bossRules.size() >= (Pact.has(pact, 8) ? 2 : 1)) break;
+            if (r.clashes(bossRules)) continue;
+            bossRules.add(r);
+        }
     }
 
     /** The run's Pact level (set from the orb before {@link #start}). */
@@ -1218,6 +1222,7 @@ public final class Delve {
             case REST -> rest(p, c);
             case TREASURE -> treasure(p, c);
             case SHOP -> shop(p, c);
+            case SMITH -> smith(p, c);
             case EVENT -> event(p, c);
             case RELIQUARY -> relicPick(p, () -> c.cleared = true);
             case NEMESIS -> shrine(p, c);
@@ -1995,6 +2000,96 @@ public final class Delve {
         });
     }
 
+    // ---- the blacksmith (docs/delve/SMITH.md) ----
+
+    @Nullable private Entity smithNpc;
+
+    /**
+     * A smithy in a quiet room: a villager armourer at his bench (anvil, smithing table, grindstone, a lit furnace, a hanging lantern) in the open middle of the
+     * room. Right-click him: the pieces you carry, each with what it costs to bring up a rarity (or to reforge it at the ceiling). No word floats over him.
+     */
+    private void smith(ServerPlayer p, Floor.Chamber c) {
+        c.cleared = true;
+        if (smithNpc != null && smithNpc.isAlive()) smithNpc.discard();
+        BlockPos at = spots(c, 1, p.blockPosition()).get(0);
+        int[][] ring = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}};
+        net.minecraft.world.level.block.state.BlockState[] props = {Blocks.ANVIL.defaultBlockState(), Blocks.SMITHING_TABLE.defaultBlockState(), Blocks.GRINDSTONE.defaultBlockState(),
+                Blocks.BLAST_FURNACE.defaultBlockState().setValue(net.minecraft.world.level.block.BlastFurnaceBlock.LIT, true), Blocks.BARREL.defaultBlockState(), Blocks.LANTERN.defaultBlockState()};
+        int placed = 0;
+        for (int i = 0; i < ring.length && placed < 4; i++) {                                         // only on open floor with open floor round it: the way through the room stays
+            BlockPos b = at.offset(ring[i][0], 0, ring[i][1]);
+            if (!c.low.contains(b) && !c.high.contains(b)) continue;
+            int open = 0;
+            for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) if (c.low.contains(b.offset(dx, 0, dz)) || c.high.contains(b.offset(dx, 0, dz))) open++;
+            if (open < 7 || !level.getBlockState(b).isAir()) continue;
+            level.setBlock(b, props[placed], 2 | 16);
+            placed++;
+        }
+        BlockPos top = at.above(3);
+        if (level.getBlockState(top).isAir() && !level.getBlockState(top.above()).isAir()) level.setBlock(top, Blocks.LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true), 2 | 16);
+        net.minecraft.world.entity.npc.Villager v = EntityType.VILLAGER.create(level);
+        if (v == null) return;
+        v.setVillagerData(v.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.ARMORER).setLevel(5));
+        v.setNoAi(true);
+        v.setInvulnerable(true);
+        v.setSilent(true);
+        v.setPersistenceRequired();
+        v.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, rnd.nextFloat() * 360f, 0f);
+        v.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, p.getEyePosition());
+        level.addFreshEntity(v);
+        smithNpc = v;
+        labels.add(v);
+        level.playSound(null, at, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5f, 1.2f);
+        say(p, "A blacksmith works here: right-click him");
+    }
+
+    private void smithScreen(ServerPlayer p) {
+        int cap = Smith.cap(tier.ordinal(), pact, hard(), floorNo);
+        var inv = p.getInventory();
+        List<Integer> slots = new ArrayList<>();
+        for (int i = 36; i < 40; i++) if (Smith.workable(inv.getItem(i))) slots.add(i);                    // armour first, then the hands, then the pack
+        if (Smith.workable(inv.getItem(40))) slots.add(40);
+        for (int i = 0; i < 36 && slots.size() < 6; i++) if (Smith.workable(inv.getItem(i))) slots.add(i);
+        if (slots.size() > 6) slots = slots.subList(0, 6);
+        List<CineNetwork.PickCard> cards = new ArrayList<>();
+        for (int i : slots) {
+            ItemStack s = inv.getItem(i);
+            int r = Smith.rarity(s);
+            cards.add(PickCards.gear(s, r < cap ? "To " + RunLoot.RARITY[r + 1] + ": " + Pact.price(pact, Smith.upPrice(s, r + 1)) : "At the ceiling. Reforge: " + Pact.price(pact, Smith.rerollPrice(s))));
+        }
+        if (cards.isEmpty()) {
+            say(p, "Nothing here to work");
+            return;
+        }
+        List<Integer> chosen = slots;
+        openPick(p, "Blacksmith: up to " + RunLoot.RARITY[cap], cards, 0, 0, i -> {
+            if (i < 0) return true;
+            int slot = chosen.get(i);
+            ItemStack s = inv.getItem(slot);
+            if (!Smith.workable(s)) return false;
+            int r = Smith.rarity(s);
+            boolean up = r < cap;
+            int price = Pact.price(pact, up ? Smith.upPrice(s, r + 1) : Smith.rerollPrice(s));
+            if (fragments < price) {
+                say(p, "Need " + price);
+                return false;
+            }
+            ItemStack out = GearPool.affix(new ItemStack(s.getItem()), RunLoot.RARITY[up ? r + 1 : Math.max(0, r)], rnd);
+            if (Smith.rarity(out) < 0) {
+                say(p, "He cannot work that");
+                return false;
+            }
+            fragments -= price;
+            inv.setItem(slot, out);
+            discover(p, out);
+            level.playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.8f, 1f);
+            level.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_WORK_ARMORER, SoundSource.NEUTRAL, 1f, 1f);
+            build.apply(p);
+            smithScreen(p);
+            return false;
+        });
+    }
+
     private void take(ServerPlayer p, Boon b) {
         build.add(b);
         if (mem.found.add(b.id())) {
@@ -2301,6 +2396,10 @@ public final class Delve {
 
     /** A right-click on one of the run's rewards (DelveEvents): it is taken on the next tick. True when {@code e} was one. */
     public boolean interact(ServerPlayer p, Entity e) {
+        if (e == smithNpc && smithNpc != null && smithNpc.isAlive()) {
+            smithScreen(p);
+            return true;
+        }
         for (Ped d : peds) if (d.shown().hit == e || d.shown().parts.contains(e)) {
             clicked = d;
             return true;

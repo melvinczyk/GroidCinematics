@@ -55,6 +55,11 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
   the venom and despair shelters), plus the four fire blocks they set, four effects and eight particles. Seven procedures FernFlower could not decompile (`new Vec3; .<init>`:
   the jump and dash moves) were decompiled with CFR instead. Not ported: items (so no drops: loot is Groid's), the Citadel Guardian, the Marble Extruder, the rest of the mod.
   `/groid cf summon agony_soul|marble_guardian|deep_darkest_spawn|deep_darkest_spawn_two`, `/groid cf cleanup`; dev frames `-Pautoshot=portedmem`.
+- **Delve wave 3c ports** (2026-11-14, on the owner's instruction for the private pack; models, paintings and animations copied whole by
+  `tools/port_kin.py` into `assets/groidcinematics/*/delve/`, our own code in `memory/delve/kin`, a few clips of ours added): **Fights & Frights with HIVE**
+  (2.3.0, test instance): Reanimated (as the Copper Reanimate), Banshaa, Shackled, Seer (its snow coat, as the Frost Seer), Ghastly General;
+  **Ember and Icicle** (0.2.4): the Magma Watcher, and the Ice Sentinel's model already ported (as the Prison Sentinel); **More Critters** (1.4.3):
+  the Snowflake Spider, the Shock Cube (its four frames).
 - **Ember and Icicle** (0.2.4, MCreator, All Rights Reserved; used on the owner's instruction for the private pack, 2026-11-13): two memory bosses ported 1:1
   with their own AI, `added/ember`, ids `groidcinematics:ei_*`, by `tools/port_memory_mobs.py ember`: the **Ice Sentinel** (its shield, missiles, spike bombs,
   ice beam, high spikes, blizzard; Cryo) and the **Fire Gargoyle** (magma balls and beam, fire tornado, meteors, the ancient flame circle; Eternal Flame), their
