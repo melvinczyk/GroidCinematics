@@ -2681,7 +2681,7 @@
 3	Damage
 1	Damage audit: live attack damage against the datapack and Auto Leveling, and what our moves do with it.
 1	Damage caps on the bosses listed under Boss fights > Damage caps. On: a capped boss never loses more health than its own limits allow, however hard the hit. Off: every boss takes whatever it is dealt.
-1	Damage caps, fight reworks, move strength, fight tracking.
+1	Damage caps, fight reworks, fight tracking.
 1	Damage dealt
 1	Damage dealt by a fireball hit, which also sets the target on fire.
 1	Damage dealt by each laser hit. Read per hit, so changes apply
@@ -6435,8 +6435,8 @@
 1	The Obliterator is dead (as far as the Hunt knows): it is over.
 1	The Obliterator. Tyrant of the End's sea of nothing. Azazel's influence never reached it.
 1	The Obliterator: the Doom Approaches (an Eye Crystal in the Teleport Machine, or it joining the world), its second and third phases, and its end.
-1	The Open Hand (the Calling, caravans, Paimon), the Hunt, the titans, the wilds.
 1	The Open Hand's own bodies (Occultore, Seeping, Weaver, the Hierophant): health and damage are multiplied by this. 1 is the shipped difficulty.
+1	The Open Hand, the Hunt, the titans, the wilds.
 1	The Overworld has a ward too, and it doesn't stay dead.
 1	The PALE Rider is hunting you, 
 1	The Pale Knight
