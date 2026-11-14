@@ -1,0 +1,62 @@
+# Agent testing: one client, driven over a socket
+
+Autoshot (`-Pautoshot=<mode>`) boots a client (about 2-4 minutes), makes a fresh world, runs one plan and quits. For an agent iterating on
+a change that is the expensive part, and screenshots are the only thing it gets back. The agent bridge keeps one client up and answers in
+data. Use it first; take screenshots only for what only pixels can show.
+
+## Which tool for which question
+
+| Question | Use |
+|---|---|
+| Pure logic: math, plans, maze/flow layout, damage caps | JUnit (`./gradlew test`): no game at all |
+| Does a mechanic work (HP, gear kept, gates, loot, AI targets, attack lands) | bridge: `cmd`, `ents`, `ent`, the mode's `PASS/FAIL` lines via `log` |
+| A whole existing test plan | bridge `mode <name>` then `waitidle`, then `log`; or batch launch `-Pautoshot=a,b,c` |
+| Textures, models, lang, sounds changed | bridge `reload` (no relaunch) |
+| Datapacks, loot, tags changed | bridge `datareload` |
+| Java changed | relaunch (`stop`, `start --keep`): the kept world skips world generation |
+| How it looks: framing, art, a scene | `shot` at the moments that matter, or a cinematic's mode with its `shots(...)` |
+| What happened in a finished run | `agent.py report`: PASS/FAIL, distinct errors with the first `com.groid` frame, bad camera frames, shots |
+
+## Commands
+
+From `GroidWorld/`:
+
+```
+python tools/agent.py start [--mode m[,m2]] [--keep] [--gui] [-- -Pother=x]   # background launch, returns when the bridge is up
+python tools/agent.py ping
+python tools/agent.py state                       # pos, dim, hp, screen, running scene + its tick, camera, fps, queue idle
+python tools/agent.py cmd summon zombie ~ ~ ~4    # any command, op 4; replies with its chat output
+python tools/agent.py ents 24 zombie              # nearby entities: id, type, pos, hp, target, running AI goals
+python tools/agent.py ent 123                     # one entity in full: attributes, effects, tags, motion, NBT
+python tools/agent.py mode memory                 # queue a test plan; then:
+python tools/agent.py waitidle 600
+python tools/agent.py log                         # new telling lines since the last call (PASS/FAIL, errors, [autoshot], camera clips)
+python tools/agent.py waitscene <key> 120         # block through a scene
+python tools/agent.py shot boss_open [gui]        # run/screenshots/boss_open.png (path printed)
+python tools/agent.py "cmd time set day ;; wait 20 ;; shot noon"   # several in one call
+python tools/agent.py report [log]                # summary of latest.log (also works on a normal autoshot run)
+python tools/agent.py stop
+```
+
+The bridge listens on 127.0.0.1 only (port 25599, `-Pagentport`, `GROID_AGENT_PORT` for the tool). Protocol: one line in; reply lines,
+then a line holding `.`. Code: `cinema/dev/AgentBridge.java`, launched by `AutoShot` in mode `agent` or with `-Pagent` after any mode.
+
+## Launch options
+
+- `-Pautoshot=a,b,c`: several modes in one launch and one world (the first mode's). A mode that wants another world logs a warning. A boss
+  compat's own modes (`helvar*`, `azaz*`, `dragon*`) run only as the first.
+- `-Pkeepworld`: reopen the last test world instead of deleting and generating it.
+- `-Pagent`: keep the client up after the plan and open the bridge.
+
+## Writing tests the bridge can read
+
+- Log checks as `[<area>-test] PASS|FAIL <what>` (`MemoryShots.check`): `log` and `report` pick them up.
+- Prefer facts over frames: log the numbers (HP before/after, distance, phase, which goal ran) next to any screenshot.
+- New plan: add it to `AutoShot.MODES`; it then runs from a launch, a batch and the bridge's `mode`.
+
+## Considered and not built
+
+- GameTests on a dedicated server: the pack's client-only mods do not load there (see `build.gradle`'s damageaudit note), and the
+  memory/Delve plans need a real player.
+- Java hotswap: plain JDK 17 swaps only method bodies; relaunch with `--keep` instead.
+- Pixel diffs against golden frames: the pack's random mobs, particles and lighting make frames differ run to run.

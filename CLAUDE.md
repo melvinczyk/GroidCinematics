@@ -62,6 +62,7 @@ Record decisions there, not here.
   `~/.gradle/caches/forge_gradle/deobf_dependencies/local/`.
 - `./gradlew build` (both jars: `CinematicEngine/build/libs`, `GroidWorld/build/libs`); `./gradlew test` (golden snapshots;
   `./gradlew test "-Pgolden.update"` re-records after a deliberate change). The pack needs both jars in `mods/`.
+- Agents testing in game: prefer the bridge (`python tools/agent.py start`, then `cmd`/`ents`/`mode`/`log`/`shot` on one live client; `docs/AGENT_TESTING.md`) over relaunching autoshot.
 - In game: `./gradlew runClient -Pautoshot=<mode>` (Groid World with the engine; modes: the `MODES` table in `cinema/dev/AutoShot`, plus each boss compat's own). Frames go to
   `GroidWorld/run/screenshots/`. The log names every bad camera frame: `grep "\[cine\] clip" GroidWorld/run/logs/latest.log`. `./gradlew runEngineClient`:
   the engine alone (its own `CinematicEngine/run/`).

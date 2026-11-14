@@ -40,6 +40,10 @@ minecraft {
             // (run/screenshots/cine_*.png), then quit
             if (project.hasProperty('autoshot')) {
                 property 'groidcine.autoshot', project.property('autoshot').toString()
+                // -Pautoshot=agent (or a,b,c then -Pagent): one client an agent drives over 127.0.0.1 (tools/agent.py, docs/AGENT_TESTING.md)
+                if (project.hasProperty('agent')) property 'groidcine.agent', 'true'
+                if (project.hasProperty('agentport')) property 'groidcine.agentport', project.property('agentport').toString()
+                if (project.hasProperty('keepworld')) property 'groidcine.keepworld', 'true'          // reopen the last test world instead of making a new one
                 if (project.hasProperty('cinedebug')) property 'groidcine.debug', 'true'
                 if (project.hasProperty('noghost')) property 'groidcine.noghost', 'true'
                 if (project.hasProperty('norunes')) property 'groidcine.norunes', 'true'
