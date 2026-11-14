@@ -1,8 +1,8 @@
-885	
+887	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-414	 
+417	 
 14	  
 4	   
 1	    
@@ -139,6 +139,7 @@
 1	 (expect attack x 
 1	 (find them further out for more)
 1	 (healed, not in a fight)
+1	 (help)
 1	 (in another world)
 1	 (its start is the arena hall; it spreads up to 110 blocks).
 1	 (last 
@@ -597,6 +598,7 @@
 1	 near you.
 1	 nearly full.
 1	 netherman:nether_spawner
+1	 never started
 1	 never touched you. I'd clap.
 1	 noai 
 1	 not beat
@@ -1106,7 +1108,7 @@
 1	+-*/^
 1	+1 heart
 1	+=
-33	,
+37	,
 93	, 
 2	, IN BLOCKS
 1	, Paladin third (untouched) 
@@ -1195,6 +1197,7 @@
 1	, your 
 1	,:!;
 1	,\\"groidcinematics:paimon\\":[{\\"time\\":\\"
+1	,\\n
 3	,\\n{\\"time\\":\\"
 1	,limit=1,sort=nearest]
 1	,limit=1,sort=nearest] at @s rotated ~ 0 positioned ^ ^ ^
@@ -1236,7 +1239,7 @@
 1	-8
 1	-=
 2	->
-170	.
+171	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1367,7 +1370,7 @@
 1	.part
 4	.passive
 1	.pdb
-186	.png
+188	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1383,7 +1386,7 @@
 1	.walk
 1	.wav
 1	.zip
-49	/
+50	/
 1	/=
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
@@ -1536,6 +1539,7 @@
 1	12.5 -60 21
 1	12000
 1	125 = a quarter more than a swing. -1 leaves the move's own written numbers.
+1	127.0.0.1
 1	128
 1	12x7
 1	13
@@ -1809,7 +1813,7 @@
 1	<Notch> /fill ~-14 ~ ~-14 ~14 ~3 ~14 minecraft:gold_block
 1	<colour>
 1	<n>
-10	=
+11	=
 1	=%.1f 
 3	== 
 1	=>
@@ -4714,6 +4718,7 @@
 5	MODEA06GL
 3	MODEA06HIT
 4	MODEJUMPNUM
+1	MODES
 1	MOUTH_LOCAL
 1	MUSIC category is also stopped; boss music is unaffected because it
 1	Made it. I'm all tingly.
@@ -7286,7 +7291,7 @@
 1	Zinogre
 1	Zombies never say sorry. Have you noticed?
 2	Zone
-3	[
+7	[
 1	[%.1f s of audio, %.1f s to read] nothing it could read%n
 1	[%.1f s of audio, %.1f s to read]%n  heard : %s%n  fixed : %s%n  wisp  : %s%s%n%n
 1	[%.1f s of audio] ignored: not speech (%s)%n%n
@@ -7348,6 +7353,7 @@
 1	[[0,0],[0.1,1],[1,0]]
 1	[\\\\r\\\\n\\\\t|]+
 1	[^0-9]
+1	[^A-Za-z0-9_.-]
 2	[^a-z ]
 2	[^a-z' ]
 1	[^a-z0-9 ,]
@@ -7366,6 +7372,11 @@
 1	[a-z0-9']+
 1	[a-z0-9_.-]+:[a-z0-9_./-]+
 3	[a-z]+
+1	[agent] /{}
+1	[agent] bridge could not open port {}: {}
+1	[agent] bridge listening on 127.0.0.1:{}
+1	[agent] connection: {}
+1	[agent] {} failed
 1	[antbrain] kraken idle: intent {}, dist {}, edge {}, height {}, covered {}, aloft {}
 1	[antbrain] nightmare: target {}, busy {}, intent {}, fly {}, noGrav {}, portal {}, swoop {}, atk {}/{}/{}, roar {}, landCd {}, forcedGround {}, unseen {}, pos {} / {}
 1	[antbrain] queen {} hits {} for {}
@@ -7412,6 +7423,8 @@
 1	[autoshot] live tier {} {} owner {} -> {}
 1	[autoshot] lux moves filmed
 1	[autoshot] lux react filmed
+1	[autoshot] mode {} begins
+1	[autoshot] mode {} wants world {}, runs in {}
 1	[autoshot] nameless after madness: powered {}
 1	[autoshot] nameless after waking: active {}, target {}, noAI {}
 1	[autoshot] nameless filmed
@@ -7427,9 +7440,11 @@
 1	[autoshot] no Simply Swords Tempest in this run
 1	[autoshot] no safe floor near {} {} {}
 1	[autoshot] no such mode: {} (modes: {})
+1	[autoshot] opening kept world {}
 1	[autoshot] paimon {}: id {} true {} state {} alive {} invisible {} gem {} death {} at {} age {}
 1	[autoshot] paimon {}: {} of him
 1	[autoshot] phase {} probe: health {}/{} phase {} state {} mercy {} aggro {} age {} noai {} invisible {}
+1	[autoshot] plan done; agent bridge stays open
 1	[autoshot] portrait copy swings {} ({})
 1	[autoshot] portrait copy {}: at {} head {} chest {} legs {} feet {} main {} off {} | curios {} | attack damage {} speed {} armor {} (player: {} {} {})
 1	[autoshot] portrait near: {} at {}
@@ -7874,7 +7889,7 @@
 1	[wisp] read '%s' as %s slot='%s' (%.1f)
 1	[wisp] tells '{}'
 1	[wisp] {}
-8	\\"
+9	\\"
 1	\\" 
 1	\\",Count:1b},Tags:[\\"caried_item\\"],transformation:{scale:[0.4f,0.4f,0.4f]},interpolation_duration:10}
 3	\\",\\"durationMs\\":75123,\\"participants\\":{\\"
@@ -7892,6 +7907,8 @@
 1	\\\\.$
 1	\\\\.\\\\d{8}-\\\\d{6}\\\\.nbt
 1	\\\\[[^\\\\]]*\\\\]|\\\\([^)]*\\\\)|\\\\*[^*]*\\\\*|♪[^♪]*♪?
+1	\\\\\\"
+1	\\\\\\\\
 1	\\\\b(?:in|for|after)\\\\s+(an?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|forty five|sixty|\\\\d+(?:\\\\.\\\\d+)?)\\\\s*(seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|ingame days?|minecraft days?)\\\\b
 1	\\\\b(?:it|that|them|they|those|this|him|her)\\\\b
 1	\\\\b(?:save[ds]?|saving|saviour|savior|totem(?:s)?|li(?:fe|ves)|alive|di(?:e|ed|es|ing)|death|dead|resurrect(?:ed|ion)?|revive[ds]?|respawn(?:ed)?|survive[ds]?|off\\\\s*-?\\\\s*hand|(?:bring|brings|bringing|brought) me back|second chance|from the brink)\\\\b
@@ -7907,12 +7924,14 @@
 6	\\\\d{1,4}
 2	\\\\d{1,4}x?
 1	\\\\d{1,4}x?|x\\\\d{1,4}
+1	\\\\n
 1	\\\\p{M}
 1	\\\\s*(?:[,;.!?]+\\\\s*(?:and\\\\s+)?((?:and\\\\s+)?then|after that|afterwards|also|next)?\\\\s*|\\\\s+(?:and\\\\s+)?((?:and\\\\s+)?then|after that|afterwards|also|plus|next)\\\\s+|\\\\s+and\\\\s+)
-30	\\\\s+
+34	\\\\s+
 1	\\\\s+$
+1	\\\\u%04x
 12	\\\\|
-17	\\n
+20	\\n
 2	\\n    
 2	\\n+
 1	\\nAllowed: 
@@ -8063,7 +8082,7 @@
 1	\\uff1a\\u5168\\u5c40\\u6700\\u5927\\u751f\\u547d\\uff0c\\u540c\\u4e00\\u6e38\\u620f/\\u670d\\u52a1\\u7aef\\u76ee\\u5f55\\u7684\\u6240\\u6709\\u5b58\\u6863\\u5171\\u7528\\u3002
 1	\\uff1a\\u673a\\u52a8\\u548c\\u666e\\u901a\\u653b\\u51fb\\u9636\\u6bb5\\u3002\\u65f6\\u95f4\\u5355\\u4f4d\\u4e3a\\u523b\\uff0c20\\u523b=1\\u79d2\\uff1b\\u8ddd\\u79bb\\u5355\\u4f4d\\u4e3a\\u683c\\u3002
 1	\\uff1b\\u672a\\u5217\\u51fa\\u7684\\u53c2\\u6570\\u4e0d\\u9002\\u7528\\u4e8e\\u8be5\\u6280\\u80fd\\u3002\\u4fee\\u6539\\u65f6\\u95f4\\u5efa\\u8bae\\u6218\\u6597\\u7ed3\\u675f\\u540e\\u91cd\\u65b0\\u53ec\\u5524\\u3002
-9	]
+13	]
 2	] 
 1	]  surfaceY=
 1	] angle, /view stop
@@ -8142,7 +8161,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-65	_
+66	_
 1	_%s
 9	_0
 2	_1
@@ -8373,6 +8392,7 @@
 1	activate
 5	active
 1	activeBars
+1	activity
 5	actually
 3	add
 1	add waypoint
@@ -8429,6 +8449,9 @@
 1	afternoon
 9	again
 7	age
+2	agent
+1	agent_
+1	agent_test
 2	aggression
 5	aggressive
 1	aggressiveSpeed
@@ -8563,7 +8586,7 @@
 1	alexscaves:waste_drum
 1	alexsmobs
 2	alexsmobs:void_worm
-5	alive
+6	alive
 1	alive 
 21	all
 1	all alone
@@ -9540,6 +9563,7 @@
 1	attribute.groidcinematics.mech_mmm
 1	attribute.groidcinematics.mech_monstrosity_data
 1	attribute.name.generic.scale
+1	attributes
 1	attributesetter/entity/
 15	attributeslib
 3	attrs
@@ -10860,7 +10884,7 @@
 4	by
 1	by itself
 1	by yourself
-3	bye
+4	bye
 2	bye bye
 1	byebye
 1	bypasses_bloodglass
@@ -10926,7 +10950,7 @@
 1	calm down
 2	cam
 1	camel_spider
-2	camera
+3	camera
 7	camp
 1	campGarrisonScale
 1	campGrowDays
@@ -11512,6 +11536,8 @@
 10	club
 2	cluster
 1	clutch
+1	cmd
+1	cmd <command>             run a command as the player (op 4), on the server thread; replies with its chat output
 1	cmon
 1	cnt
 1	cobbled_deepslate
@@ -12156,6 +12182,8 @@
 1	data_points
 1	datapack enable \\"file/GroidTags.zip\\"
 1	datapack to grant nothing.
+1	datareload
+1	datareload                /reload (datapacks, loot, recipes, tags)
 3	dawg
 3	dawn
 2	dawnBells
@@ -12445,7 +12473,7 @@
 1	dig_u
 1	dilated_blacklist
 1	diliver
-9	dim
+10	dim
 1	dim:aether
 1	dim:end
 1	dim:nether
@@ -12517,7 +12545,7 @@
 9	display
 1	dissable
 1	dissonance
-1	dist
+2	dist
 2	distance
 2	distortion_orb
 23	dive
@@ -13072,7 +13100,7 @@
 1	effect_amp
 1	effect_ticks
 1	effective_for_bosses
-3	effects
+4	effects
 1	effects shown: 
 1	efficiency
 1	egg
@@ -13304,7 +13332,8 @@
 3	enraged_rush_rerush
 3	enraged_rush_slide
 3	enraged_rush_turn
-1	ent
+2	ent
+1	ent <id>                  one entity in full (attributes, effects, tags, NBT size)
 1	ent_creak
 1	ent_groan
 1	enter
@@ -13519,6 +13548,8 @@
 1	entranceDarknessStrength
 1	entranceInvulnerableTicks
 2	entries
+1	ents
+1	ents [radius] [match]     entities near the player: type, id, pos, hp, target, running AI goals
 5	env
 7	envoy
 1	envoyArmorBonus
@@ -13541,6 +13572,13 @@
 1	erase waypoint
 1	erase_line
 2	erm
+2	error: 
+1	error: no entity 
+1	error: no server player
+1	error: no such mode 
+1	error: no world yet
+1	error: scene 
+1	error: unknown command 
 1	erupt
 1	erupt>hold
 1	erupt>~vent
@@ -14230,7 +14268,7 @@
 2	followup_fast_light_slam_down/leaf_15_effects_0
 4	followup_fast_light_wave
 1	fond
-11	food
+12	food
 1	food's
 2	fool
 3	foot
@@ -14305,6 +14343,7 @@
 2	fourth
 1	fourth run: in the memory
 2	fov
+1	fps
 3	fr
 1	fr fr
 1	frac
@@ -14539,6 +14578,7 @@
 2	gallop
 1	galloping
 1	game
+1	gamemode
 29	gamemode creative
 10	gamemode spectator
 30	gamemode survival
@@ -14933,6 +14973,7 @@
 1	go to hell
 4	go_dive
 2	goal
+1	goals
 2	goat
 1	goated
 2	god
@@ -15189,6 +15230,7 @@
 1	groid twisted move 
 2	groid view dummy
 2	groid view dummy mob
+1	groid-agent-bridge
 1	groid-boss-ledger
 1	groid-wisp-brain-setup
 1	groid-wisp-ears
@@ -15278,6 +15320,8 @@
 1	groid_wisp_owned
 1	groid_world_apex
 1	groid_wrath
+1	groidcine.agent
+1	groidcine.agentport
 8	groidcine.autoshot
 1	groidcine.autoshotgui
 5	groidcine.debug
@@ -15288,6 +15332,7 @@
 8	groidcine.fightlog
 2	groidcine.foesmatch
 1	groidcine.keeprooms
+1	groidcine.keepworld
 1	groidcine.noghost
 1	groidcine.reflit
 1	groidcine.refrooms
@@ -15732,6 +15777,7 @@
 1	guardians gain a power; an optional boss on every floor from the second
 1	guarding
 2	guards
+1	gui
 1	gui:
 1	gui:crystal_barrage
 1	gui:dark_fan
@@ -16094,7 +16140,7 @@
 1	helloo
 1	hellooo
 2	helmet
-15	help
+16	help
 1	help help
 1	help me
 1	help me again
@@ -16461,7 +16507,7 @@
 1	hows it going
 1	hows my health
 1	hows {k}
-9	hp
+11	hp
 1	hp 
 1	hp = min(hp, max(20, maxHp / 2));  absorption = 0;
 3	hpGate25
@@ -16521,6 +16567,7 @@
 1	hurt(Ljava/util/List;)V
 1	hurt(Lnet/minecraft/world/entity/boss/EnderDragonPart;Lnet/minecraft/world/damagesource/DamageSource;F)Z
 1	hurt1
+1	hurtBy
 1	hurt_effect
 1	hurt_headless
 1	hurt_nova
@@ -16662,7 +16709,7 @@
 1	icespikemarkermodel
 2	icicle
 15	icon
-68	id
+69	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	iddle
@@ -16671,7 +16718,8 @@
 1	identify this item
 3	idiot
 1	idk
-211	idle
+214	idle
+1	idle                      true when no plan steps are queued
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
@@ -17293,7 +17341,7 @@
 4	kept_cavalier
 3	kept_legionary
 1	kerry
-3	key
+4	key
 1	key takes t plus time/value pairs in '
 6	key.categories.groidcinematics
 1	key.groidcinematics.delve_build
@@ -18708,6 +18756,7 @@
 1	maxConcurrentFireballs
 1	maxGroup
 3	maxHealth
+2	maxHp
 1	maxLevel
 2	maxLifetime
 2	max_health
@@ -19429,7 +19478,8 @@
 2	mod
 2	modMobGriefing
 1	modd
-10	mode
+13	mode
+1	mode <name>               queue an autoshot mode's plan (its PASS/FAIL lines go to the log: agent.py log)
 5	model
 4	model.bin
 4	model.onnx
@@ -19438,7 +19488,8 @@
 2	models
 1	models/
 1	models/entity/draedon_projection.json
-1	modes
+2	modes
+1	modes                     the mode names
 2	modid
 2	modifier
 2	modifiers
@@ -19492,7 +19543,7 @@
 1	most
 1	mostly noise: only 
 1	mote
-1	motion
+2	motion
 4	motionStart
 1	mountain
 1	mountain_troll
@@ -19677,7 +19728,7 @@
 3	naga
 1	nagging
 5	nah
-101	name
+102	name
 1	named
 55	nameless
 9	nameless2
@@ -19733,7 +19784,7 @@
 1	nauseous
 1	naw
 1	nay
-4	nbt
+5	nbt
 1	nd
 4	near
 1	near by
@@ -20050,6 +20101,7 @@
 1	no voiced stretch (
 1	no way through
 1	no whisper-jni.jar / model.bin in 
+1	noAi
 1	noContext
 1	noSpeechThold
 1	noTimestamps
@@ -20144,7 +20196,7 @@
 1	nuclear_siren
 2	nuclear_slime
 1	nuke_and_plasma
-10	null
+11	null
 1	null.erase
 1	null.rewrite
 2	nullCrackChance
@@ -20228,7 +20280,7 @@
 1	oi oi
 2	oil_drop
 2	oil_engineer
-17	ok
+20	ok
 1	ok  
 10	okay
 1	oke
@@ -20705,7 +20757,8 @@
 1	pin this spot
 11	pincer
 2	pinch
-9	ping
+10	ping
+1	ping                      alive? (tick, idle, world)
 1	ping me in
 1	pinging
 2	pink
@@ -20720,7 +20773,7 @@
 1	piston_crush
 2	piston_fist
 4	pit
-5	pitch
+6	pitch
 1	pitch_span
 2	pitch_steps
 1	pitcher_plant
@@ -20850,7 +20903,7 @@
 3	portednew
 1	portedshow
 1	portion
-11	pos
+14	pos
 2	posX
 2	posY
 2	posZ
@@ -21027,6 +21080,7 @@
 1	queen_royal_acceleration_speed
 1	quetzalcoatl
 1	queued
+1	queued 
 7	quick
 1	quick_charge
 3	quick_slash
@@ -21042,7 +21096,8 @@
 1	quip
 1	quipping
 5	quips
-3	quit
+4	quit
+1	quit                      close the client
 1	quite
 2	qw
 2	qx
@@ -21327,7 +21382,8 @@
 1	relic_found
 4	relics
 1	relight
-6	reload
+8	reload
+1	reload                    reload resource packs (textures, models, lang, sounds)
 2	remains
 1	remark
 1	remarking
@@ -21404,6 +21460,7 @@
 1	restore
 1	rests and mending rooms heal a quarter
 1	rests and mending rooms heal half
+1	result 
 3	resume
 1	resume's
 1	resumé
@@ -22013,6 +22070,7 @@
 2	scared
 1	scares me
 3	scatter
+1	scene
 1	scenes
 1	scenes.enabled
 1	scent
@@ -22046,6 +22104,7 @@
 7	scream
 1	scream/leaf_126_effects_0
 3	scream/leaf_12_effects_0
+2	screen
 1	screen 
 1	screen.groidcinematics.ledger
 1	screen.groidcinematics.ledger.count
@@ -22053,6 +22112,7 @@
 1	screen.groidcinematics.ledger.title
 2	screenShakeEnabled
 1	screenShakeStrength
+1	screenshots/
 1	screw you
 1	scripted_death
 1	scroll
@@ -22271,7 +22331,8 @@
 1	short_grass
 5	short_hum
 1	shoryuken
-4	shot
+5	shot
+1	shot <name> [gui]         a screenshot to run/screenshots/<name>.png (gui: with HUD)
 5	should
 1	should i worry
 1	shouldApply
@@ -23283,7 +23344,8 @@
 1	stass
 2	stat
 1	stat_resetters
-13	state
+14	state
+1	state                     player, dimension, screen, running scene, queue
 1	state FIGHT
 1	statistics
 1	stats
@@ -23642,7 +23704,7 @@
 1	sx
 1	sy
 1	sz
-13	t
+14	t
 1	t1_0
 1	tTicks
 2	t_bow1
@@ -23679,7 +23741,7 @@
 3	tag
 1	tag that
 1	tagging
-4	tags
+5	tags
 410	tail
 14	tail*
 4	tail0
@@ -23777,7 +23839,8 @@
 1	tar_slug_marker
 2	tard
 1	tarded
-12	target
+13	target
+1	target:
 1	target=
 4	targetAngle
 9	targetUUID
@@ -24708,7 +24771,7 @@
 1	thunderhead_spire
 1	thunderstruck
 4	thx
-2	tick
+4	tick
 1	tick,event,state,phase,hp,a,b,c,d,e\\n
 4	tick.mcfunction
 3	tickMultipart
@@ -24751,6 +24814,7 @@
 4	time_eraser
 1	time_field
 1	timed_trap
+1	timeout
 18	timer
 2	timers
 1	times
@@ -25254,7 +25318,7 @@
 6	ty
 1	ty bro
 1	ty fam
-8	type
+9	type
 3	tyrannical
 3	tysm
 1	tysm bro
@@ -25508,6 +25572,7 @@
 7	variants
 2	vars
 12	vector
+1	vehicle
 1	veil
 1	veil 
 1	veil.frag
@@ -25638,10 +25703,15 @@
 1	wa_hitbox
 1	wadjet
 10	waist
-10	wait
+11	wait
+1	wait <ticks>              block for that many client ticks
 1	wait point
+1	waitidle
+1	waitidle [seconds]        block until the queue is empty (default 600)
 1	waitin
 1	waiting
+1	waitscene
+1	waitscene <key> [seconds] block until scene <key> has started and ended
 30	wake
 1	wake me
 1	wake up
@@ -26254,7 +26324,7 @@
 2	word
 4	work
 1	work was awful today
-4	world
+6	world
 2	worldGenerated
 1	world_regen
 1	worldgen
@@ -26337,7 +26407,7 @@
 2	yank
 1	yapping
 1	yass
-8	yaw
+9	yaw
 1	yaw_span
 2	yaw_steps
 1	yay
@@ -26528,7 +26598,7 @@
 1	zombies?|creepers?|skeletons?|spiders?|endermen|enderman|witch(?:es)?|phantoms?|ghasts?|blazes?|piglins?|brutes?|hoglins?|zoglins?|drowned|pillagers?|vindicators?|evokers?|ravagers?|wardens?|withers?|wither skeletons?|slimes?|guardians?|elder guardians?|shulkers?|silverfish|husks?|strays?|vexes|vex|striders?|ender dragon|dragon|soul riders?|riders?|pale riders?|knights?|hounds?|villagers?|golems?|iron golems?|bats?|cows?|sheep|pigs?|wolf|wolves|horses?
 3	zone
 4	zoom
-1	{
+2	{
 1	{ForgeData:{Soloist:\\"melvin0czyk\\",SoloMs:83412L}}
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b}
 1	{\\"minecraft:husk\\":[]

@@ -33,8 +33,16 @@ import java.util.Set;
  */
 @Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class AutoShot {
-    private static final String MODE = System.getProperty("groidcine.autoshot", "");
+    /** The modes asked for: one, or several comma separated (-Pautoshot=a,b,c runs them one after another in one launch and one world: the first's). */
+    private static final String[] BATCH = System.getProperty("groidcine.autoshot", "").split(",");
+    private static final String MODE = BATCH[0].trim();
     private static final boolean ENABLED = !MODE.isEmpty() && !MODE.equals("false");
+    /** The mode whose plan is running now ({@link #mode()}): changes as a batch moves on. */
+    private static volatile String current = MODE;
+    /** -Pautoshot=agent: no plan and no quit; {@link AgentBridge} takes commands from tools/agent.py. Also on with -Pagent after another mode's plan. */
+    static final boolean AGENT = MODE.equals("agent") || Boolean.getBoolean("groidcine.agent");
+    /** -Pkeepworld: open the last run's world instead of making a fresh one (faster, but leftovers stay). */
+    private static final boolean KEEP_WORLD = Boolean.getBoolean("groidcine.keepworld");
     /** Keep the HUD in frames (F1 off), for shots that are about subtitles or other overlays. */
     private static final boolean SHOW_GUI = Boolean.getBoolean("groidcine.autoshotgui");
     /** The test world (a boss mod may ask for its own, and for it flat). */
@@ -56,6 +64,7 @@ public final class AutoShot {
 
     // Every mode this class runs itself (a boss's own modes come from its compat: otherPlan). Plans are lambdas, so a compat's class loads only when its mode runs.
     static {
+        modes("agent_test", true, () -> {}, "agent");                                                     // tools/agent.py drives it (AgentBridge)
         modes("armor_test", true, ConfigShots::plan, "configgui");                                       // the operator's settings screen
         modes("view_test", true, ViewShots::plan, "battleview");                                         // battle view
         modes("power_test", true, SoloShots::plan, "solo");
@@ -175,6 +184,7 @@ public final class AutoShot {
         if (tick == 1) {
             mc.options.pauseOnLostFocus = false;                 // a window that loses focus must not pause the server mid-test
             if (!SHOW_GUI) mc.options.hideGui = true;           // F1 from the start: frames without hotbar and chat (-Pautoshotgui keeps them; a plan may still show it per shot)
+            if (AGENT) AgentBridge.start();
             if (!MODE.equals("damageaudit")) plan();           // the audit only needs the world: boss.DamageAudit runs and quits on its own
         }
         shoot(mc);
@@ -187,6 +197,11 @@ public final class AutoShot {
     private static void openWorld(Minecraft mc) {
         worldAsked = true;
         // a fresh world every run: the last one's leftovers (sleeping bosses, scenes saved mid-way) never leak into this one
+        if (KEEP_WORLD && mc.getLevelSource().levelExists(world)) {
+            GroidCinematics.LOG.info("[autoshot] opening kept world {}", world);
+            mc.createWorldOpenFlows().loadLevel(mc.screen, world);
+            return;
+        }
         if (mc.getLevelSource().levelExists(world)) {
             try (var access = mc.getLevelSource().createAccess(world)) {
                 access.deleteLevel();
@@ -265,7 +280,7 @@ public final class AutoShot {
     }
 
     public static String mode() {
-        return MODE;
+        return current;
     }
 
     public static int now() {
@@ -280,15 +295,54 @@ public final class AutoShot {
     @org.jetbrains.annotations.Nullable public static Runnable otherPlan;
 
     private static void plan() {
-        Mode m = MODES.get(MODE);
-        if (m != null) m.plan.run();
-        else if (otherPlan != null) otherPlan.run();
-        else GroidCinematics.LOG.warn("[autoshot] no such mode: {} (modes: {})", MODE, new java.util.TreeSet<>(MODES.keySet()));
+        for (String b : BATCH) runMode(b.trim());
+        if (AGENT) {
+            step((mc, p) -> {
+                GroidCinematics.LOG.info("[autoshot] plan done; agent bridge stays open");
+                return true;
+            });
+            return;
+        }
         step((mc, p) -> {
             GroidCinematics.LOG.info("[autoshot] done");
             mc.stop();
             return true;
         });
+    }
+
+    /**
+     * Queues mode {@code name}'s plan behind whatever is queued (a batch, or the agent's "mode" command). False when no such mode. A boss compat's
+     * own modes ({@link #otherPlan}) are known only for the launch's first mode.
+     */
+    static boolean runMode(String name) {
+        Mode m = MODES.get(name);
+        Runnable plan = m != null ? m.plan : name.equals(MODE) ? otherPlan : null;
+        if (plan == null) {
+            GroidCinematics.LOG.warn("[autoshot] no such mode: {} (modes: {})", name, new java.util.TreeSet<>(MODES.keySet()));
+            return false;
+        }
+        if (m != null && !m.world.equals(world)) GroidCinematics.LOG.warn("[autoshot] mode {} wants world {}, runs in {}", name, m.world, world);
+        step((mc, p) -> {
+            current = name;
+            GroidCinematics.LOG.info("[autoshot] mode {} begins", name);
+            return true;
+        });
+        String was = current;
+        current = name;                                  // a plan may read mode() while it queues
+        try {
+            plan.run();
+        } finally {
+            current = was;
+        }
+        return true;
+    }
+
+    static boolean idle() {
+        return STEPS.isEmpty() && tick >= waitUntil;
+    }
+
+    static boolean showGui() {
+        return SHOW_GUI;
     }
 
     /** Waits for the scene to start, then for it to end (or two minutes). */
