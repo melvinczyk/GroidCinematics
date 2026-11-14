@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "groidcinematics:den/rubbing_rock",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 14,
+    "salt": 731905532
+  }
+}

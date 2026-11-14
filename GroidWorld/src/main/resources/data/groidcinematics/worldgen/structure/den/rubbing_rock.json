@@ -1,0 +1,20 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/rubbing_rock",
+  "placement": "ground",
+  "sink": 3,
+  "resident": "groidcinematics:m3h_rhenokaika",
+  "resident_pos": [
+    16,
+    4,
+    24
+  ]
+}

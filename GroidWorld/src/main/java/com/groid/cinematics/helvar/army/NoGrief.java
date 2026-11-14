@@ -39,6 +39,7 @@ public final class NoGrief {
     public static boolean ours(Entity e) {
         if (e == null) return false;
         if (e instanceof Projectile p && p.getOwner() != null) e = p.getOwner();
+        if (com.groid.cinematics.ecology.Temper.wild(e)) return false;     // wild beasts always grief (Temper)
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
         if (id != null && id.getNamespace().equals("groidcinematics")) return true;
         for (String t : TAGS) if (e.getPersistentData().contains(t)) return true;
