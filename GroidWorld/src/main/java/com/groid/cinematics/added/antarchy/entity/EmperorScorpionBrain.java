@@ -27,7 +27,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the Emperor Scorpion's mind and its new moves (docs/ANTARCHY_OVERHAUL.md: an armoured duelist that holds you still to sting you). The
+ * GROID: the Emperor Scorpion's mind and its new moves (docs/beasts/ANTARCHY.md: an armoured duelist that holds you still to sting you). The
  * brain picks its snap, sting and venom (now fired from range when the target shoots, flees or climbs, and leaving a pool of venom that eats at
  * whoever stands in it), and: Claw pin (the right claw shuts on the target and holds it up while the tail stings it twice; hit it hard and it lets
  * go), Tail sweep (a target behind or at its flank meets the tail swept flat along the ground: jump it), Burrow (it digs in, travels unseen under a

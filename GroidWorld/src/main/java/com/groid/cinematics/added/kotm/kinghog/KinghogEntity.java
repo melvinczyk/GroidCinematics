@@ -75,7 +75,7 @@ public class KinghogEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the brawler (docs/KOTM_OVERHAUL.md). Everything is its fists and its weight: a jab, cross, overhand chain, each a fist's own hit; a grab that beats
+     * GROID: the brawler (docs/beasts/KOTM.md). Everything is its fists and its weight: a jab, cross, overhand chain, each a fist's own hit; a grab that beats
      * the target on the ground twice before throwing it; a bull rush that breaks soft walls and is stopped cold by hard ones (it sits stunned: the opening);
      * a pillar torn from the ground and thrown, which stands where it lands until one of its own blows shatters it; a chest beat that is a stack of rage each
      * time. Enraged, the rampage: three rushes on end.
@@ -653,7 +653,7 @@ public class KinghogEntity extends KotmBeast {
         return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(grow), e -> e != this && !(e instanceof KotmBeast) && !e.isSpectator() && e.isAlive());
     }
 
-    // ---- GROID 0.206: its blows from the body (docs/KOTM_OVERHAUL.md "Round five") --------------------------------------------------------------
+    // ---- GROID 0.206: its blows from the body (docs/beasts/KOTM.md "Round five") --------------------------------------------------------------
 
     /** attack_2: a backhand swept across its front, left to right (its stroke at 15-18). */
     private KotmStrike backhand() {

@@ -38,6 +38,6 @@ public final class ModBlocks {
       for (String s : STONES) r.add(s + "_standing_stone", new StandingStoneBlock(Properties.copy(Blocks.STONE).strength(-1.0F, 3600000.0F).noOcclusion()));
    }
 
-   /** The standing stones (docs/delve/MEBAHEL.md): the stone only, unbreakable as in the original, without its blessing. */
+   /** The standing stones (docs/delve/SETS.md): the stone only, unbreakable as in the original, without its blessing. */
    public static final String[] STONES = {"lover", "ranger", "strider", "thief", "traveler", "warrior"};
 }

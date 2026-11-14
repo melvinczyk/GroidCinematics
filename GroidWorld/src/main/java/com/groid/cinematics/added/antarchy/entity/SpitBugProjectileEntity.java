@@ -27,7 +27,7 @@ public class SpitBugProjectileEntity extends ThrowableItemProjectile {
    private boolean lingering;
    private int lingeringTicks;
    private float directHitDamage = 8.0F;
-   // GROID: its body is modelled (docs/ANTARCHY_OVERHAUL.md, the Spit Bug): a glob prop rides it, a puddle prop is where it lies
+   // GROID: its body is modelled (docs/beasts/ANTARCHY.md, the Spit Bug): a glob prop rides it, a puddle prop is where it lies
    private @org.jetbrains.annotations.Nullable com.groid.cinematics.added.antarchy.fx.AntarchyProp glob, puddle;
    private float puddleScale = 1.0F;
 

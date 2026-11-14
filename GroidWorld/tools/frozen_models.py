@@ -1,4 +1,4 @@
-"""The Frozen Prison's own mobs (docs/delve/FROZEN_WAVE.md): the Frostbound Prisoner and the Cellmaster, on Cataclysm's Draugr and Royal
+"""The Frozen Prison's own mobs (docs/delve/MOBS.md): the Frostbound Prisoner and the Cellmaster, on Cataclysm's Draugr and Royal
 Draugr (the Frosted Prison's own kept), by docs/MOB_ART.md. Registered with bb_variants:
 
     python3 tools/bb_variants.py sheet <id> out.png

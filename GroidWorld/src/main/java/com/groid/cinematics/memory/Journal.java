@@ -55,7 +55,7 @@ final class Journal {
     }
 
     /**
-     * {@code own}: the player keeps their own body (a memory boss, docs/delve/DUEL.md): only where they stood and the orb are written, and {@link #restore} puts
+     * {@code own}: the player keeps their own body (a memory boss, docs/delve/MEMORY_HALL.md): only where they stood and the orb are written, and {@link #restore} puts
      * nothing back, so what they spent in the fight stays spent and nothing is doubled.
      */
     static boolean save(ServerPlayer p, OrbTier tier, boolean unquiet, @javax.annotation.Nullable CompoundTag orb, boolean own) {

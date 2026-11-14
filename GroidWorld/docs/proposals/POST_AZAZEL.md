@@ -101,7 +101,7 @@ players grow in order. An orb is spent on use; a crash or disconnect refunds it.
 
 ### 5.2 Built so far (0.142.0 and 0.143.0)
 
-Code in `com.groid.cinematics.memory`. Orbs (art from Gateways to Eternity's pearls, MIT notice in `docs/ORB_ART_NOTICE.txt`), the dimension `groidcinematics:memory` (void, fixed night, no spawns, one plot per run),
+Code in `com.groid.cinematics.memory`. Orbs (art from Gateways to Eternity's pearls, MIT notice in `docs/notices/ORB_ART_NOTICE.txt`), the dimension `groidcinematics:memory` (void, fixed night, no spawns, one plot per run),
 the **Journal** (inventory, curios, attribute modifiers, effects, health, food, XP, position; restored on clear, loss, disconnect and crash; tested with `-Pautoshot=memory`), one boss-room trial from `trials.json`
 (stand-ins, Warrior kit) and the **Labyrinth** (a 17x17 maze in darkness, bare, a burning torch, Shy Guy hunters, shifting walls, 26 traps, a goal that opens the exit). A 20-minute limit; `/groid memory leave`.
 Gaps: one class, two layouts, stand-in bosses not empowered, rewards are dummy values (the planned table is under `_planned` in `rewards.json`), the Passive Skill Tree and worn backpacks are not in the journal.
@@ -176,7 +176,7 @@ Done: journal, orbs, boss room, Labyrinth. Next: classes, boons, run currency; t
 ## 11. Open questions
 
 Mechanics: the Spire's body, the Crossing's lives, Time Loop length, more main events. Materials: rarity and amounts, the rarity rules for the rungs, sigils per event, Fabled's repeat rule. The audit page
-(`docs/POST_AZAZEL_AUDIT.html`, local only) carries the full question list.
+(a local page, not kept) carried the full question list.
 
 ## 12. Implementation notes (later)
 

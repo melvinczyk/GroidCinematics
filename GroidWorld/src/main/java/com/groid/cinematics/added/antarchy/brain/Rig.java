@@ -19,7 +19,7 @@ import org.joml.Matrix4d;
 import org.joml.Vector3d;
 
 /**
- * GROID: a boss's GeckoLib model posed on the server, so a hit lands where the limb is on the frame the clip shows it (docs/ANTARCHY_OVERHAUL.md, the
+ * GROID: a boss's GeckoLib model posed on the server, so a hit lands where the limb is on the frame the clip shows it (docs/beasts/ANTARCHY.md, the
  * brain). Reads the same {@code geo} and {@code animation} files the client draws and evaluates them the way GeckoLib 4.8 does: a keyframe's segment
  * runs from the previous key's value with the destination key's easing; {@code catmullrom} is GeckoLib's spline with p0 = p1 and p3 = the next key;
  * rotations add to the bone's rest rotation; x is mirrored (pivots, cubes, x and y rotations) and positions translate by (-x, y, z). The entity

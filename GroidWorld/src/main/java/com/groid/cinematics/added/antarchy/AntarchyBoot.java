@@ -138,7 +138,7 @@ public final class AntarchyBoot {
             return 1;
         })));
         d.then(summon);
-        // the bosses on the brain (docs/ANTARCHY_OVERHAUL.md): force a move by name on the nearest one; "list" names them
+        // the bosses on the brain (docs/beasts/ANTARCHY.md): force a move by name on the nearest one; "list" names them
         d.then(Commands.literal("move").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
             CommandSourceStack src = ctx.getSource();
             String name = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name");

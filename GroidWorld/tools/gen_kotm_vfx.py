@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The KOTM beasts' effect files (docs/VFX.md, docs/KOTM_OVERHAUL.md "Effects"): assets/groidcinematics/vfx/kotm/<beast>/<effect>.json.
+"""The KOTM beasts' effect files (docs/VFX.md, docs/beasts/KOTM.md "Effects"): assets/groidcinematics/vfx/kotm/<beast>/<effect>.json.
 
 Each beast has its own visual language, built from the layer blocks below (Photon's idea of reusable emitters, kept small): what its blows throw
 off (sparks off iron, a sonic pulse, a splash, petals, rock chips...), how its power gathers and goes off, how it dies. No beast's effect is another's

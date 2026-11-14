@@ -1,6 +1,6 @@
 # The Mech Monstrosity
 
-Ported from MechMonstrosity 1.19.2 Beta 0.2.1 by bbsdbz / Judica (MCreator, with permission; `docs/NOTICE-mechmonstrosity.txt`) into `added/mechmonstrosity`,
+Ported from MechMonstrosity 1.19.2 Beta 0.2.1 by bbsdbz / Judica (MCreator, with permission; `docs/notices/NOTICE-mechmonstrosity.txt`) into `added/mechmonstrosity`,
 a memory trial boss: never spawned by the world. `/groid mechmonstrosity summon|cleanup|attack <name>`; `-Pautoshot=portedmech` films it
 (`MECH_ATTACKS=laser,gatling,... ./gradlew runClient -Pautoshot=portedmech` one frame set per attack; `MECH_FIGHT=1` lets it fight a decoy villager unaided).
 

@@ -93,7 +93,7 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho, 
    private @Nullable UUID glimmerEchoOwner;
    private @Nullable BlockPos lastSummonerPos;
 
-   // GROID: its mind (ManticoreBrain, docs/ANTARCHY_OVERHAUL.md) and its clips, on their own controller
+   // GROID: its mind (ManticoreBrain, docs/beasts/ANTARCHY.md) and its clips, on their own controller
    final ManticoreBrain brain = new ManticoreBrain(this);
    private static final RawAnimation VOLLEY_ANIM = RawAnimation.begin().thenPlay("volley");
    private static final RawAnimation POUNCE_ANIM = RawAnimation.begin().thenPlay("pounce");

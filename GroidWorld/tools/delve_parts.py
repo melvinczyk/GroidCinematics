@@ -1,4 +1,4 @@
-"""Parts shared by the delve's room makers beyond what delve_kit offers (see docs/DELVE_ROOMS.md, "Designing a room")."""
+"""Parts shared by the delve's room makers beyond what delve_kit offers (see docs/delve/ROOMS.md, "Designing a room")."""
 
 
 def spiral(R, x0, z0, x1, z1, y0, a, b, c, stairs, deck, fill, rail=None):

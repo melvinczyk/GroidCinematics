@@ -423,7 +423,7 @@ final class PortShots {
     }
 
     /**
-     * {@code -Pautoshot=antkraken|antking|antqueen} (docs/ANTARCHY_OVERHAUL.md): the boss over a pool, every move of its brain forced in turn (the
+     * {@code -Pautoshot=antkraken|antking|antqueen} (docs/beasts/ANTARCHY.md): the boss over a pool, every move of its brain forced in turn (the
      * boss's own picking held off), third person behind the player, six frames each with the server's rig points shown as end rods; then a free
      * fight of 40 s, a frame every two seconds, the brain's picks in the log ({@code [antbrain]}). {@code -Dant.only=reel,undertow} narrows the moves.
      */
@@ -512,7 +512,7 @@ final class PortShots {
         AutoShot.step((mc, p) -> { com.groid.cinematics.added.antarchy.brain.Mind.devRig = false; return true; });
     }
 
-    /** The Draugr Barrow's own (docs/proposals/DUNGEON_ROSTER_EXPANSION.md): each fights the player for 12 s with two Draugr beside it (the Jarl's
+    /** The Draugr Barrow's own: each fights the player for 12 s with two Draugr beside it (the Jarl's
      *  wall, the Völva's bond and the chest's mending need them), a frame every 0.75 s; the Herald is set just under half health to take its head off. */
     private static void draugr() {
         String[][] mobs = {{"draugr_jarl", "summon groidcinematics:draugr_jarl ~ ~ ~8", "summon groidcinematics:mb_draugr ~-3 ~ ~10", "summon groidcinematics:mb_draugr ~3 ~ ~10"},
@@ -548,7 +548,7 @@ final class PortShots {
         }
     }
 
-    /** The Dwemer constructs (docs/delve/DWEMER.md): each fights the player for 12 s, a frame every 0.75 s; then a Roller with a Ballista behind it walls up. */
+    /** The Dwemer constructs (docs/delve/SETS.md): each fights the player for 12 s, a frame every 0.75 s; then a Roller with a Ballista behind it walls up. */
     private static void dwemer() {
         String[][] mobs = {{"sphere_prime", "summon groidcinematics:sphere_prime ~ ~ ~7"}, {"spider_queen", "summon groidcinematics:spider_queen ~ ~ ~8"},
                 {"steam_ballista", "summon groidcinematics:steam_ballista ~ ~ ~12"}, {"arbiter", "summon groidcinematics:arbiter ~ ~ ~8"},

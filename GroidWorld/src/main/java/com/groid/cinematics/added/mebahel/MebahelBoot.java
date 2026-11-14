@@ -24,7 +24,7 @@ import net.minecraftforge.registries.RegisterEvent;
 
 /**
  * GROID: switches on Mebahel's Creatures (Dwarven Automatons 1.4.0, Draugr Invasion 2.2.1, and what they use of Mebahel's API and Elder Scrolls Core;
- * CC0, by Mebahel), ported from Fabric by tools/port_mebahel.py (docs/delve/MEBAHEL.md). This is what the two mods' Fabric initializers did: their
+ * CC0, by Mebahel), ported from Fabric by tools/port_mebahel.py (docs/delve/SETS.md). This is what the two mods' Fabric initializers did: their
  * registries (as groidcinematics:mb_&lt;original id&gt;; sounds as groidcinematics:mb/&lt;mod&gt;/&lt;name&gt;), attributes, events and client hooks.
  * The originals register at class load, which Forge forbids, so each registry class fills its fields from the matching {@link RegisterEvent}.
  * Nothing spawns these mobs in the world: the delve sets do (Dwemer Ruin, Draugr Barrow), and {@code /summon groidcinematics:mb_*}.

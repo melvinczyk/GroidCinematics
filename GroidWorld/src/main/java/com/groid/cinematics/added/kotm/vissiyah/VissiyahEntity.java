@@ -68,7 +68,7 @@ public class VissiyahEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the last of her line, on the ground and from the air, with her body. A pounce that lands claws
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the last of her line, on the ground and from the air, with her body. A pounce that lands claws
      * first into a right-left rake; her wings brought down on what is before her; her tail cocked over her back and driven through the quarry, which
      * she holds pinned on it; her tail swept round for whoever is behind; and from the air, a climb, a glide over the quarry and a drop onto it that
      * crushes all under her and comes up raking. Her spines, the pyre snatch, her young and her mending are kept. Her breath and the strafing beam are

@@ -1,7 +1,7 @@
 """Classify each ported beast's attack animations by what moves most (tools/beast_moves.py, run from GroidWorld/).
 
 Prints, per animation: the bone groups' motion (sum of rotation change, degrees; root travel, pixels) and the move type
-the rule below picks. BeastDamage's MOVES table is this output, read over by hand (see docs/BEAST_COMBAT.md).
+the rule below picks. BeastDamage's MOVES table is this output, read over by hand (see docs/beasts/COMBAT.md).
 """
 import json, glob, os, re
 

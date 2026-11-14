@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A delve is fought on what you carry, not on your Passive Skill Tree (docs/delve/SKILL_HOLD.md). While a player is in a delve (a {@link Delve} run and the memory
+ * A delve is fought on what you carry, not on your Passive Skill Tree (docs/delve/FIGHTS.md). While a player is in a delve (a {@link Delve} run and the memory
  * realm), their learned skills are <b>held</b>: every skill's attribute modifiers are taken off, the learned list is emptied (so no event bonus reads it) and the
  * skill points set to 0 (so nothing can be learned meanwhile). What was learned and the points are written first, into the player's persisted data, which is saved
  * in the same file as the tree and survives death, logout and a crash. Out of the delve, by any road, the hold is given back exactly: the same skills, put back the

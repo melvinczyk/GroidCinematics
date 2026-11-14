@@ -141,7 +141,7 @@ public final class MemoryRealm {
         if (what == Kind.TRIAL && trial == null) return no(p, "This orb cannot open anything right now.");
         int slot = Plots.take();
         if (slot < 0) return no(p, "The memories are all taken. Try again in a moment.");
-        boolean own = what == Kind.TRIAL;                                                       // a memory boss: one on one in your own gear, capped (docs/delve/DUEL.md)
+        boolean own = what == Kind.TRIAL;                                                       // a memory boss: one on one in your own gear, capped (docs/delve/MEMORY_HALL.md)
         if (!Journal.save(p, tier, unquiet, orb.isEmpty() || orb.getTag() == null ? null : orb.getTag(), own)) {
             Plots.free(slot);
             return no(p, "Your gear could not be set aside. Nothing was taken.");

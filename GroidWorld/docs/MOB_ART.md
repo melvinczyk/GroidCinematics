@@ -68,7 +68,7 @@ and **animations** where nothing comes apart. If it would look out of place stan
     attacks and death. Attack lengths in the animation must match the move length in ticks (ticks / 20 = seconds).
 18. **Telegraph, hit, recover.** The windup must read from a distance, the strike frame must line up with the tick the code deals damage.
 
-### Colour and value (added 2026-11-13, after the Delve wave 2 sheets: `docs/proposals/DELVE_MOB_ECOSYSTEM.md`)
+### Colour and value (added 2026-11-13, after the Delve wave 2 sheets)
 
 Rules 4-9 make each face hand-painted; these make the whole mob read. `python tools/palette_check.py <id> [--sheet <sheet.png>]` measures
 rules 19-21 and 23 (calibrated on the passed Dwemer and Draugr mobs) and writes a greyscale sheet; flat fills, shapes and patterns still
@@ -92,7 +92,7 @@ need the eye.
     patch on the Arataurus's feet, an ice slab on the Cairn Troll's head.
 26. **Presence by class.** Normal and advanced mobs near player size; elites a head taller or broader; minibosses at least 1.5x player
     height or 2x width at their render scale. *Hit:* the Soul Lich at 0.6.
-27. **Set palette and family anchor.** A mob's dominant and glow come from its set's table (`docs/proposals/delve_set_palettes.png`); a
+27. **Set palette and family anchor.** A mob's dominant and glow come from its set's table; a
     family keeps one anchor material and one silhouette feature across all its members (Mebahel draugr: leather, iron, frost hems;
     Dwemer: brass). Draugr and Dwemer use Mebahel's own ramps.
 
@@ -108,8 +108,7 @@ answer), **elite** (dangerous by what it does, never alone), **miniboss** (its o
 5. It is **not one of its set's families or elites**.
 
 Before any model, write a **brief** and show it: concept in one sentence, class against this bar, the silhouette change, three materials
-and glow from the set palette, where the signature sits on the body. One owner per signature across the Delve (the register in
-`docs/proposals/DELVE_MOB_ECOSYSTEM.md`, section 6).
+and glow from the set palette, where the signature sits on the body. One owner per signature across the Delve (the register, section 6).
 
 ## Never do
 

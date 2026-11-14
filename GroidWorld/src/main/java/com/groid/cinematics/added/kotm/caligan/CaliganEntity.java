@@ -62,7 +62,7 @@ public class CaliganEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the saw. Every blow lands on its pose's own contact frame (the originals' were off by up to
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the saw. Every blow lands on its pose's own contact frame (the originals' were off by up to
      * ten ticks): a claw into a slash, the double slash (13 and 48), the saw ground into what is before it, a lunge behind the spinning saw, the
      * twister, the leap that brings the saw down on a marked spot. Its saw is thrown (a modelled disc, flat, out and back like a boomerang, biting
      * whatever it crosses both ways; a wall stops it and it sticks there a while). The head cannon's bolts, the shotgun's pellets and the roar's

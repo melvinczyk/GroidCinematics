@@ -1,5 +1,5 @@
 """The Dwemer Ruin and the Draugr Barrow: two delve sets built from Mebahel's dungeons (Dwarven Automatons 1.4.0, Draugr Invasion 2.2.1; CC0),
-kept as Mebahel built them (docs/delve/MEBAHEL.md). Run from GroidWorld/:
+kept as Mebahel built them (docs/delve/SETS.md). Run from GroidWorld/:
 
     python tools/make_mebahel_rooms.py [room ...] [--dry] [--list]
 
@@ -7,7 +7,7 @@ What a port changes, and nothing else:
 - **Blocks stay the source's.** Vanilla blocks as they are; Mebahel's building blocks are Groid World's copies (groidcinematics:mb_*: Dwemer metal, pipes,
   gears, nirnroot, deathbell, hanging moss, glowing mushrooms). What Groid World does not port becomes a plain stand-in: chests a barrel (the delve pays),
   the Draugr altar and the spellcaster traps chiseled stone brick, the dormant spider block Dwemer metal. Spawners, structure blocks and the mod's baked-in
-  mobs go: the delve spawns its own (rooms keep the source's mobs as their foes, docs/delve/MEBAHEL.md).
+  mobs go: the delve spawns its own (rooms keep the source's mobs as their foes, docs/delve/SETS.md).
 - **Doorways where Mebahel joined its pieces.** Every horizontal jigsaw on a face becomes a delve doorway (port_reference.doors).
 - **Mega-structures are assembled first** from their own jigsaws (tools/jigsaw_layout.py): Raldbthar (4 tiles), Blackreach (30), the Draugr Fort (6) and
   Bastion (45). Their outer jigsaws are their doorways.

@@ -95,11 +95,30 @@ them) and extended (see `docs/CINEMATIC_ENGINE.md`). `GroidWorld/` (modid `groid
 - **Not split:** `memory/delve/Delve.java` (2.9k lines) and `wisp/WispMind.java` (2.4k) are single stateful classes with no nested-type seam; splitting them
   is design work on features still being built, not a mechanical move.
 
+## The cleanup of 2026-11-14, second pass (0.241.0): docs, tools, shared code
+
+- **Tools: 68 MB to 6 MB.** `tools/refs/` (721 structure pieces of other mods) is no longer tracked: `tools/refs/README.md` says which jar each came from,
+  for the day a new room is ported. Deleted: 33 one-off scripts (the `_more`/`_expanse`/`_3` room makers, the `fix_*` and old `wire_*` passes, checks
+  that newer tools replaced), the two picker pages, `srg_to_mojmap.py` (a copy of `srg_to_moj.py --apply`). **Kept on purpose:** each set's base room
+  maker (`make_<set>_rooms.py`): newer tools import them for their palettes and parts (`make_smithies.py`, `delve_kit.py`, `make_flow_arenas.py`), and every
+  `port_*.py` (they hold the fixes a re-port needs).
+- **Docs: 93 files to 53, 11 MB to 1.2 MB.** Built or dropped proposals, one-time audits, research and all images deleted. One doc per feature:
+  `delve/SETS.md` (the eleven set notes), `delve/ROGUELIKE.md` (+ branches, curses, kits, rating, smith), `delve/MOBS.md` (the mob waves),
+  `delve/FIGHTS.md` (+ normalize, skill hold), `delve/MEMORY_HALL.md` (+ duel), `WISP.md` (the four wisp docs), `bosses/` (every boss doc; `boss.md` is
+  `bosses/STATUS.md`), `beasts/`. `delve/ENGINE.md` is the old Memory Dungeons proposal: the code cites it by section. Every path in code, tools and docs
+  was repointed. `proposals/` holds only what is not built.
+- **Resources: left alone.** A name scan flagged under 4 MB of 366 MB, nearly all names built at runtime (Wisp faces, glow masks, numbered frames). The
+  size is real content: structures 123 MB, sounds 70 MB, textures 53 MB, the Exo Mechs' models 49 MB.
+- **Shared code.** `core/scene/SceneHold` (hold, release, face the nearest player: eleven identical copies in the boss directors now call it),
+  `added/PortCommands.summon` (six ported mods' identical summon command), the Roaring armor layers share `hsv` and `toArmorLocalDelta`. A scan for
+  methods repeated word for word outside `added/` found about 400 lines in all; what is left of it is pose-model `rot`/`pos` and scene-script helpers
+  inside separate optional compats.
+
 ## Still to do
 - **Dead-code scan of the remaining hits.** The scan (a name that appears only at its declaration) also lists Minecraft overrides and `@SubscribeEvent` handlers;
   those are live. Things that look unused but were kept on purpose: `ScyllaBeats.SLEEP` and `ObliteratorBeats.RITUAL` (they document the other mod's values).
 - **Large files** worth splitting next, by size: `memory/delve/Delve.java` (~2.9k), `wisp/WispMind.java` (~2.4k), `cinema/dev/MemoryShots.java` (~2.3k), `wisp/Wisp.java` (~1.9k), `wisp/Wisps.java` (~1.4k; its commands could move to `wisp/WispCommands`).
-- **Duplicated boss plumbing.** Every `compat/*/*Commands` repeats "find the nearest boss within N blocks, else fail". A shared helper in `core/command` would cut that.
+- **Duplicated boss plumbing.** Every `compat/*/*Commands` repeats "find the nearest boss within N blocks, else fail" (each with its own class and range). A shared helper in `core/command` would cut that.
 - Port long `if (t < ...)` scene scripts to `Storyboard` when they are next touched (not before: they work).
 - Check the renamed commands in game (`-Pautoshot=eye`, `-Pautoshot=host`, the boss autoshots).
 

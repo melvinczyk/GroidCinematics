@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
  * GROID: the Grugantuar (KOTM Grugantuar by Kody P). The original's AI timer, its numbers and its beam are kept; the moves only a rider could start (the three heavy sweeps, the jump, the
  * block) are given to the AI, so no animation is lost. Not ported: taming, riding, the totem, the upgrades (Anglopine skins), the iron and iron block healing.
  *
- * <p>Its fight is docs/KOTM_OVERHAUL.md's siege engine: mortar shells that may bury themselves as duds, which its own lasers, smash and Annihilator set
+ * <p>Its fight is docs/beasts/KOTM.md's siege engine: mortar shells that may bury themselves as duds, which its own lasers, smash and Annihilator set
  * off; a piston fist down a lane; guns that make heat, and a vent at full heat in which it is hurt half again; a siege stance at range, plated in front.
  */
 public class GrugantuarEntity extends KotmBeast {
@@ -76,7 +76,7 @@ public class GrugantuarEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the siege engine fights with its weight and its machinery. Up close its fists, each on its
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the siege engine fights with its weight and its machinery. Up close its fists, each on its
      * pose's own contact frame and chained (the sweep into the launch into the piston fist), a two-fisted smash for whoever is round it or behind it,
      * an uppercut, a shove that throws the quarry across the field; the shoulder charge runs the quarry down. At range its rails fire slugs (modelled
      * darts with a real flight; a slug that passes a dud sets it off) and its mortar lobs shells; enraged, the rail cannon: one great slug down a

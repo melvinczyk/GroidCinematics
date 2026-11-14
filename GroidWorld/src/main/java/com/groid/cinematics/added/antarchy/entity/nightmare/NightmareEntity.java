@@ -116,7 +116,7 @@ public class NightmareEntity extends Monster implements GeoEntity, com.groid.cin
    private static final RawAnimation PORTAL_ENTER_ANIM = RawAnimation.begin().thenPlay("portal_enter");
    private static final RawAnimation PORTAL_EXIT_ANIM = RawAnimation.begin().thenPlay("portal_out");
    private static final RawAnimation DEATH_ANIM = RawAnimation.begin().thenPlayAndHold("death");
-   // GROID: the brain's moves (NightmareBrain, docs/ANTARCHY_OVERHAUL.md)
+   // GROID: the brain's moves (NightmareBrain, docs/beasts/ANTARCHY.md)
    private static final RawAnimation HAG_RIDE_ANIM = RawAnimation.begin().thenPlay("hag_ride");
    private static final RawAnimation ECLIPSE_ANIM = RawAnimation.begin().thenPlay("eclipse");
    private static final RawAnimation TAIL_L_ANIM = RawAnimation.begin().thenPlay("tail_spike_l");

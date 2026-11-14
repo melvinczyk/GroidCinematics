@@ -32,7 +32,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the King's gem-fed kit (docs/GEMFED_OVERHAUL.md): Gilded Scales, Regal Cross, Wall of Succession, Triune Sweep, Sovereign Dive,
+ * GROID: the King's gem-fed kit (docs/beasts/GEMFED.md): Gilded Scales, Regal Cross, Wall of Succession, Triune Sweep, Sovereign Dive,
  * Coronation, Bite Combo, Head Sweep, Tail Hammer, Wing Buffet, and his reactions (flinches, stagger, knockdown, the phase roar). Moves are added
  * to {@link KingBrain}'s mind; hit ticks are clip ticks plus {@link KingBrain#LAG}, read from the clips through the brain's rig.
  */

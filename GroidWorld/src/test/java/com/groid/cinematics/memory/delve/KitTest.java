@@ -14,7 +14,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** docs/delve/KITS.md: every kit and evolution item is a real pack item (gear.json or curios.json, from the pack's own dumps), the signature weapon starts at tier 1-2 and ends at tier 3 at most, and each class has two variants. */
+/** docs/delve/ROGUELIKE.md: every kit and evolution item is a real pack item (gear.json or curios.json, from the pack's own dumps), the signature weapon starts at tier 1-2 and ends at tier 3 at most, and each class has two variants. */
 class KitTest {
     private static JsonObject res(String f) throws Exception {
         try (var in = KitTest.class.getResourceAsStream("/data/groidcinematics/memory/delve/" + f)) {
@@ -47,7 +47,7 @@ class KitTest {
                 last = tier.get(it);
             }
             assertEquals(2, c.getAsJsonArray("evolve").size(), id + " needs two evolutions");
-            if (c.has("branches")) {                                                   // docs/delve/BRANCHES.md: two more weapon paths, same kind as the signature, same tier curve
+            if (c.has("branches")) {                                                   // docs/delve/ROGUELIKE.md: two more weapon paths, same kind as the signature, same tier curve
                 assertEquals(2, c.getAsJsonArray("branches").size(), id + " needs two alternative paths");
                 String kind = kindOf.get(sig);
                 for (var b : c.getAsJsonArray("branches")) {

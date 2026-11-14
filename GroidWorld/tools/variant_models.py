@@ -1,4 +1,4 @@
-"""The Delve miniboss variants' models (docs/MOB_ART.md, docs/proposals/DELVE_VARIANTS.md): each is its host's own model and painting, re-shaded
+"""The Delve miniboss variants' models (docs/MOB_ART.md): each is its host's own model and painting, re-shaded
 bone by bone, with parts added (painted from the host's own faces, or the host's own cubes placed again). Kit: tools/variant_kit.py;
 Blockbench: python3 tools/bb_variants.py sheets <dir> [id ...]. Front is -z, y up, host units."""
 import os

@@ -66,7 +66,7 @@ public class SpitBugEntity extends Monster implements GeoEntity, com.groid.cinem
    private int nextChaseRepathTick;
    private Vec3 lastChaseTargetPos;
 
-   // GROID: its mind (SpitBugBrain, docs/ANTARCHY_OVERHAUL.md); what the next release throws (a lob's point, a spray's count)
+   // GROID: its mind (SpitBugBrain, docs/beasts/ANTARCHY.md); what the next release throws (a lob's point, a spray's count)
    final SpitBugBrain brain = new SpitBugBrain(this);
    private @Nullable Vec3 lobAt;
    private int spitCount = 1;

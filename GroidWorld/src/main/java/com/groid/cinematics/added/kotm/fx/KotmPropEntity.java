@@ -23,7 +23,7 @@ import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
- * GROID: a modelled thing an attack throws, plants or leaves behind (docs/KOTM_OVERHAUL.md): one entity type that draws any Blockbench model under
+ * GROID: a modelled thing an attack throws, plants or leaves behind (docs/beasts/KOTM.md): one entity type that draws any Blockbench model under
  * {@code geo/kotm/prop/<model>.geo.json} with {@code textures/kotm/prop/<model>.png} (and {@code <model>_glow.png} if there is one) and loops an animation of
  * {@code animations/kotm/prop/<model>.animation.json}. It flies on its motion, falls, points along its flight, and stops where it lands; what it does on
  * the way, on a body and on the ground is given by its attack (server side, never saved). A: its scale.

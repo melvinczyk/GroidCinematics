@@ -73,7 +73,7 @@ public class JetOxuwarEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the pilot, up close. It comes straight on (it used to skate round its quarry and never
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the pilot, up close. It comes straight on (it used to skate round its quarry and never
      * arrive) and fights with its fists and feet, each landing on its pose's own contact frame: a jab into a cross, a kick, an uppercut that throws
      * the quarry into the air, a flurry; a punch with its elbow jet lit behind it that steps it in and throws whatever it meets across the field; a
      * boost to the quarry's flank that comes out of the jets swinging; a jet-boosted leap that brings its whole weight down on the quarry. The

@@ -90,18 +90,7 @@ public final class M3hBoot {
 
     private static void command(LiteralArgumentBuilder<CommandSourceStack> root) {
         var d = Commands.literal("m3h");
-        var summon = Commands.literal("summon");
-        SUMMONABLE.forEach((name, type) -> summon.then(Commands.literal(name).executes(ctx -> {
-            CommandSourceStack src = ctx.getSource();
-            Entity mob = type.get().spawn(src.getLevel(), BlockPos.containing(src.getPosition()), MobSpawnType.COMMAND);
-            if (mob == null) {
-                src.sendFailure(Component.literal("Could not spawn the " + name + "."));
-                return 0;
-            }
-            if (mob instanceof net.minecraft.world.entity.Mob m) m.setPersistenceRequired();   // Bulldrome and Popo are not persistent of themselves
-            src.sendSuccess(() -> Component.literal("The " + name + " arrives."), true);
-            return 1;
-        })));
+        var summon = com.groid.cinematics.added.PortCommands.summon(SUMMONABLE);   // kept: Bulldrome and Popo are not persistent of themselves
         d.then(summon);
         root.then(d);
     }

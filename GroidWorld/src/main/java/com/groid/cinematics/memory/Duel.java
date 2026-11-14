@@ -32,7 +32,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The Memory Duel (docs/delve/DUEL.md): one player against one memory boss, the same fight every time. The boss's health, damage and armor are fixed (every
+ * The Memory Duel (docs/delve/MEMORY_HALL.md): one player against one memory boss, the same fight every time. The boss's health, damage and armor are fixed (every
  * modifier on them taken off: no Auto Leveling, depth, Pact, Unquiet or trait; then its own authored numbers, or its base times its table's multipliers); the
  * player's own stats are clamped to a ceiling while it lasts, and a blow on the boss is capped as a backstop for what attributes miss. Nobody's summons come in.
  * All numbers are {@code config/groidcinematics-duel.json}, read at the start of every duel.
@@ -127,7 +127,7 @@ public final class Duel {
 
     private static void save(Path f, Rules r) {
         JsonObject root = new JsonObject();
-        root.addProperty("_help", "The Memory Duel (docs/delve/DUEL.md), read at the start of every duel. player_ceiling: attribute id -> the most the player has of it in a duel "
+        root.addProperty("_help", "The Memory Duel (docs/delve/MEMORY_HALL.md), read at the start of every duel. player_ceiling: attribute id -> the most the player has of it in a duel "
                 + "(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most "
                 + "health the boss loses to one blow / in one second (0: no limit). bosses: entity id -> "
                 + "{health, damage, armor, toughness}, the boss's fixed numbers (a field left out keeps the boss's base times its table's multiplier).");

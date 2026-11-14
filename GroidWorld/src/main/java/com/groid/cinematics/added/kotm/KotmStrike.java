@@ -4,7 +4,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 /**
- * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): one physical blow of a beast's body: a jaw, a fist, a tail, a foot, its whole bulk. What it hits is
+ * GROID 0.206 (docs/beasts/KOTM.md "Round five"): one physical blow of a beast's body: a jaw, a fist, a tail, a foot, its whole bulk. What it hits is
  * a band round the body in the body's own frame: from bearing {@link #a0} to {@link #a1} (degrees, 0 straight ahead, positive to its right), from
  * {@link #r0} to {@link #r1} blocks out from its middle, from {@link #y0} to {@link #y1} above its feet. The band is live from the animation's contact
  * frame ({@link #contact} ticks in) for {@link #active} ticks; a {@link #sweep} band travels from a0 to a1 over those ticks (a tail coming round, an arm

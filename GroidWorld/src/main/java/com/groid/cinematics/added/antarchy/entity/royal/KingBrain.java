@@ -29,7 +29,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the King's mind and his new body moves (docs/ANTARCHY_OVERHAUL.md, the King: the tyrant). He fights on foot; the brain picks his body moves
+ * GROID: the King's mind and his new body moves (docs/beasts/ANTARCHY.md, the King: the tyrant). He fights on foot; the brain picks his body moves
  * on the BODY lane by their fit (his heads', tail's and foot's real reach from the {@link Rig}), while the original heads keep biting and shooting on
  * their own lanes and his decrees keep judging. Moves: Three-crown pincer, Tail flail (either side), Pin, Steam rupture (fire lane x frost lane),
  * Glacier rampart, Ground charge (ends in a winded skid: the opening).

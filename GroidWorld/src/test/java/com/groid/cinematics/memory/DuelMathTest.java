@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** docs/delve/DUEL.md: the player's ceiling brings a stat down to it exactly and never raises one. */
+/** docs/delve/MEMORY_HALL.md: the player's ceiling brings a stat down to it exactly and never raises one. */
 class DuelMathTest {
     @Test
     void overTheCeilingLandsOnIt() {

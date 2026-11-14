@@ -98,7 +98,7 @@ public class NostarionEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the grove (docs/KOTM_OVERHAUL.md): it plants the fight. Saplings it sets grow in eight seconds into cherry trees: each standing tree
+     * GROID: the grove (docs/beasts/KOTM.md): it plants the fight. Saplings it sets grow in eight seconds into cherry trees: each standing tree
      * mends it, and holds fast whoever stands under it. An axe fells a tree in three strokes (anything else in ten), and every tree felled staggers
      * it: the opening. Its antlers scoop and throw; roots hold the target until struck off; a bank of petals crosses the field and hides everything
      * in it. Enraged, it plants three at once.
@@ -555,7 +555,7 @@ public class NostarionEntity extends KotmBeast {
         return new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.THORNS));
     }
 
-    // ---- GROID 0.206: its blows from the body (docs/KOTM_OVERHAUL.md "Round five") --------------------------------------------------------------
+    // ---- GROID 0.206: its blows from the body (docs/beasts/KOTM.md "Round five") --------------------------------------------------------------
 
     /** attack_2: the antlers driven into what is before it (its contact, tick 7). */
     private KotmStrike goreStrike() {

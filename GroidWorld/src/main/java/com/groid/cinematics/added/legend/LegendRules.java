@@ -3,7 +3,7 @@ package com.groid.cinematics.added.legend;
 /**
  * GROID (by hand, never overwritten by tools/port_legendary.py): the switches the Legendary Bosses' moves read, fixed at the original's defaults. The
  * mod's config (LBConfig: boss toggles, health and damage profiles, scaling per player and per mod pack) is not ported: a memory boss's numbers are the
- * Memory Duel's (docs/delve/DUEL.md). {@code Boss} only names each legend.
+ * Memory Duel's (docs/delve/MEMORY_HALL.md). {@code Boss} only names each legend.
  */
 public final class LegendRules {
     private LegendRules() {}

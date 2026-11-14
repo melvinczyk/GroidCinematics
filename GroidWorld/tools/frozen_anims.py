@@ -1,4 +1,4 @@
-"""The Frozen Prison wave's animations (docs/delve/FROZEN_WAVE.md; models: tools/frozen_models.py), keyed in Blockbench editor values
+"""The Frozen Prison wave's animations (docs/delve/MOBS.md; models: tools/frozen_models.py), keyed in Blockbench editor values
 (docs/MOB_ART.md pitfall 1) and built by tools/bb_variants.py.
 
 The rig is Cataclysm's draugr: root > body (pivot at the hips) > head, left_arm (at -x), right_arm (at +x); legs under root. Front is -z.

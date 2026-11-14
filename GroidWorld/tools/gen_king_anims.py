@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The King's gem-fed overhaul clips (docs/GEMFED_OVERHAUL.md, the King). Run after tools/gen_antarchy_anims.py king (which rebuilds the file from
+"""The King's gem-fed overhaul clips (docs/beasts/GEMFED.md, the King). Run after tools/gen_antarchy_anims.py king (which rebuilds the file from
 Antarchy's originals plus the first overhaul's clips); this adds the clips below, replacing its own on a rerun.
 
     python3 tools/gen_king_anims.py

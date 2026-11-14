@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Queen's effect files for the gem-fed overhaul (docs/GEMFED_OVERHAUL.md, docs/VFX.md for the format): vfx/antarchy/queen/<name>.json.
+"""The Queen's effect files for the gem-fed overhaul (docs/beasts/GEMFED.md, docs/VFX.md for the format): vfx/antarchy/queen/<name>.json.
 Her look: tint = deep violet (gravity), tint2 = blood-crystal red or dream-sand, chosen by the code. Built on gen_king_vfx's layer helpers.
 
     python3 tools/gen_queen_vfx.py

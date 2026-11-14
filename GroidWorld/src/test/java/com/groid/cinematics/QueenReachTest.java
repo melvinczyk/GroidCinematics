@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 /**
- * The Queen's body blows must reach a player beside her (docs/GEMFED_OVERHAUL.md, the Queen; the King's lesson, docs/MOB_ART.md pitfall 8):
+ * The Queen's body blows must reach a player beside her (docs/beasts/GEMFED.md, the Queen; the King's lesson, docs/MOB_ART.md pitfall 8):
  * each striking limb's tip, posed by the server's own rig at the renderer's scale 2, must come within reach of the ground (or sweep wide, for
  * the tail and the wings) inside the window QueenKit gates and hits on.
  */

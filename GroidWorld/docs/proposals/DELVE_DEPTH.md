@@ -1,7 +1,7 @@
 # Delve depth: final-boss variety, rating bands, the material ladder (proposal, 2026-11-14, not built)
 
 Audit of the Delve as of 0.226.x, then three pieces the owner picked: **final-boss roster + Aspects**, **rating bands that unlock rules**, **a material ladder across the three new tiers**.
-Read with `docs/delve/ENCOUNTERS.md`, `RATING.md`, `NORMALIZE.md`, `OVERHAUL.md`, `docs/proposals/POST_AZAZEL.md`.
+Read with `docs/delve/ENCOUNTERS.md`, `delve/ROGUELIKE.md`, `delve/FIGHTS.md`, `OVERHAUL.md`, `docs/proposals/POST_AZAZEL.md`.
 
 ## 1. Audit: what is thin
 
@@ -13,7 +13,7 @@ Read with `docs/delve/ENCOUNTERS.md`, `RATING.md`, `NORMALIZE.md`, `OVERHAUL.md`
 | 4 | **Tier-4 "hard" finals exist for 5 sets only** (Frozen Malkuth, Tomb Sirok, Stone Ouros, Magnetic Chesed, Keep Twisted Warden). None for Copper, Toxic, Asterion, Draugr, Dwemer, Sanctum. | rosters |
 | 5 | **Difficulty is numbers, capped low.** Boss health is `150 s x assumed player dps` (`Norm`); rating gives x1.05 hp / x1.03 dmg a point (x1.5 / x1.3 at 10), Pact +3% / +2% a level. Pact 10 + rating 10 is about x1.95 health. No new content appears at any rating. | `Norm`, `Rating` |
 | 6 | **Orb tier changes the payout and one boss gate, nothing structural.** Artifact, Heirloom and Esoteric runs are the same three floors (`Plan.FLOORS`). `hard()` is the only tier effect on play. | `Delve.hard()` |
-| 7 | **Rating has no reason to be chased.** +12% Fragments and +8% rewards a point is small against the trip. Rating 10 is 3.5x the far distance (87,500 blocks overworld; 14,000 Nether). Unless the pack's border is that wide the top bands are unreachable (**check**). | `RATING.md` |
+| 7 | **Rating has no reason to be chased.** +12% Fragments and +8% rewards a point is small against the trip. Rating 10 is 3.5x the far distance (87,500 blocks overworld; 14,000 Nether). Unless the pack's border is that wide the top bands are unreachable (**check**). | `delve/ROGUELIKE.md` |
 | 8 | **Materials ladder is paper.** `rewards.json` already names `apotheotic_additions:*` ids with Apotheosis fallbacks, but the instance has only Apotheosis and `ancientreforging`; the Artifact/Heirloom/Esoteric items and the `esotericreforging` table are not in the pack yet. The three tiers share no link beyond dimension. | pack `mods/`, `rewards.json` |
 | 9 | Pacts 1-10 are mostly prices, healing and trait counts; only 5, 7, 8, 10 change play. Fine as an opt-in dial, but nothing in it is a final-boss change besides Pact 8. | `Pact.java` |
 

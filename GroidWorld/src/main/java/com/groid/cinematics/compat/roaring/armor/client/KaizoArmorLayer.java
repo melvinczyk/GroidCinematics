@@ -114,11 +114,11 @@ public class KaizoArmorLayer extends GeoRenderLayer<GroidArmorItem> {
                      float pulse = 0.85F + 0.1F * (float)Math.sin((double)((age + (float)rendered * 0.6F) * 3.5F));
                      float brightness = Math.min(1.0F, pulse + 0.05F);
                      float hue = Mth.frac((float)sample.tick * 0.035F + (float)rendered * 0.14F);
-                     float[] rgb = hsv(hue, 0.82F, 1.0F);
+                     float[] rgb = com.groid.cinematics.compat.roaring.kaizo.client.KaizoLayers.hsv(hue, 0.82F, 1.0F);
                      float red = rgb[0] * brightness;
                      float green = rgb[1] * brightness;
                      float blue = rgb[2] * brightness;
-                     Vec3 delta = toArmorLocalDelta(sample.position.subtract(current), entity, partialTick);
+                     Vec3 delta = RoaringArmorLayer.toArmorLocalDelta(sample.position.subtract(current), entity, partialTick);
                      poseStack.pushPose();
                      poseStack.translate(delta.x, delta.y, delta.z);
                      poseStack.scale(scale, scale, scale);
@@ -166,35 +166,6 @@ public class KaizoArmorLayer extends GeoRenderLayer<GroidArmorItem> {
       }
    }
 
-   private static Vec3 toArmorLocalDelta(Vec3 worldDelta, Entity entity, float partialTick) {
-      float bodyYaw = getBodyYaw(entity, partialTick);
-      Vec3 horizontalDelta = worldDelta.yRot((bodyYaw - 180.0F) * ((float)Math.PI / 180F));
-      Vec3 local = new Vec3(-horizontalDelta.x, -horizontalDelta.y, horizontalDelta.z);
-      if (entity instanceof AbstractClientPlayer player) {
-         if (player.isFallFlying()) {
-            float flyingTicks = (float)player.getFallFlyingTicks() + partialTick;
-            float flightFactor = Mth.clamp(flyingTicks * flyingTicks / 100.0F, 0.0F, 1.0F);
-            float flightPitch = flightFactor * (-90.0F - player.getXRot());
-            Vec3 flightSpace = (new Vec3(-local.x, -local.y, local.z)).xRot(flightPitch * ((float)Math.PI / 180F));
-            Vec3 view = player.getViewVector(partialTick);
-            Vec3 motion = player.getDeltaMovementLerped(partialTick);
-            double motionHorizontal = motion.horizontalDistanceSqr();
-            double viewHorizontal = view.horizontalDistanceSqr();
-            if (motionHorizontal > 1.0E-7D && viewHorizontal > 1.0E-7D) {
-               double cosine = (motion.x * view.x + motion.z * view.z) / Math.sqrt(motionHorizontal * viewHorizontal);
-               cosine = Mth.clamp(cosine, -1.0D, 1.0D);
-               double cross = motion.x * view.z - motion.z * view.x;
-               float flightYaw = (float)(Math.signum(cross) * Math.acos(cosine));
-               flightSpace = flightSpace.yRot(-flightYaw);
-            }
-
-            local = new Vec3(-flightSpace.x, -flightSpace.y, flightSpace.z);
-         }
-      }
-
-      return local;
-   }
-
    private static float getBodyYaw(Entity entity, float partialTick) {
       if (entity instanceof LivingEntity livingEntity) {
          return Mth.rotLerp(partialTick, livingEntity.yBodyRotO, livingEntity.yBodyRot);
@@ -209,37 +180,6 @@ public class KaizoArmorLayer extends GeoRenderLayer<GroidArmorItem> {
       } else {
          return RoaringArmor.hasFullKaizoSet(livingEntity);
       }
-   }
-
-   private static float[] hsv(float hue, float saturation, float value) {
-      float h = hue * 6.0F;
-      int sector = (int)Math.floor((double)h);
-      float f = h - (float)sector;
-      float p = value * (1.0F - saturation);
-      float q = value * (1.0F - saturation * f);
-      float t = value * (1.0F - saturation * (1.0F - f));
-      float[] var10000;
-      switch (sector % 6) {
-         case 0:
-            var10000 = new float[]{value, t, p};
-            break;
-         case 1:
-            var10000 = new float[]{q, value, p};
-            break;
-         case 2:
-            var10000 = new float[]{p, value, t};
-            break;
-         case 3:
-            var10000 = new float[]{p, q, value};
-            break;
-         case 4:
-            var10000 = new float[]{t, p, value};
-            break;
-         default:
-            var10000 = new float[]{value, p, q};
-      }
-
-      return var10000;
    }
 
    private static record TrailSample(Vec3 position, int tick) {

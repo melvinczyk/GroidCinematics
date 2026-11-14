@@ -3,7 +3,7 @@
     python tools/make_boss_arenas.py [theme ...]          # copper (more to come: frozen stone_labyrinth magnetic tomb toxic)
 
 Writes <set>/delve/boss_arena.nbt, the set's boss room (themes.json `boss_room` piece). One block for the mass and one for the floor, no random mixes; every
-flight ends flush with what it reaches (tools/stair_check.py must find nothing). Run from GroidWorld/.
+flight ends flush with what it reaches (tools/room_check.py must find nothing). Run from GroidWorld/.
 """
 import copy, math, os, sys
 

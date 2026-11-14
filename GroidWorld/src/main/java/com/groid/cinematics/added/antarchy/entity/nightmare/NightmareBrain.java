@@ -20,7 +20,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the Nightmare's mind and its new moves (docs/ANTARCHY_OVERHAUL.md, the Nightmare: it comes from where you are not looking). The brain picks
+ * GROID: the Nightmare's mind and its new moves (docs/beasts/ANTARCHY.md, the Nightmare: it comes from where you are not looking). The brain picks
  * every move by its fit to the {@link TargetRead}: the original bite and swoop, Night terror (its portal, from phase one, exiting in the target's blind
  * side ahead of where it is going), Hag ride (it drops onto the target from the air, pins it and bites twice; jumping throws it), Eclipse (its wings
  * close round the target as a cocoon of membrane, then the head lunges into the dark) and Tail spike (a target at its flank is skewered by the hooked

@@ -31,7 +31,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the Queen's mind and her new moves (docs/ANTARCHY_OVERHAUL.md, the Queen: the sovereign of the hours). She keeps her distance and bends where
+ * GROID: the Queen's mind and her new moves (docs/beasts/ANTARCHY.md, the Queen: the sovereign of the hours). She keeps her distance and bends where
  * the target is: Blink (a skip through time when it closes in or presses her, leaving shattered glass and an Echo), Echo (her afterimage repeats a cast
  * two seconds later, aimed where the target went), Heavy and light (gravity halos on the ground: pinned or lifted, then the heavy one crushes),
  * Reversal (bolts and arrows fired at her turn back on the shooter), Orbit (a lens drags the target round itself, faster each turn). Her original
@@ -67,7 +67,7 @@ final class QueenBrain {
         mind.add("reversal", r -> r.ranged() && reversal <= 0 ? 8 : 0, r -> reversal()).cooldown(260);
         mind.add("orbit", r -> r.distance() <= 32 && queen.hasLineOfSight(r.target()) ? 4 + (r.fleeing() ? 3 : 0) : 0, r -> orbit()).cooldown(220);
         mind.add("echo_volley", r -> r.distance() >= 8 && r.distance() <= 48 ? 3 + (r.habit() != TargetRead.Dodge.STILL ? 3 : 0) : 0, r -> volley()).cooldown(90);
-        // GROID (gem-fed, docs/GEMFED_OVERHAUL.md, the Queen): the flee-blink is gone; closed on, she blinks to the target's back and bites
+        // GROID (gem-fed, docs/beasts/GEMFED.md, the Queen): the flee-blink is gone; closed on, she blinks to the target's back and bites
         // (QueenKit.blinkStrike). Her body blows measure their reach on her own rig at the renderer's scale (QueenReachTest).
         this.reach = new Reach(queen, Rig.of("geo/antarchy/queen.geo.json", "animations/antarchy/queen.animation.json"), 2.0, LAG, "idle");
         this.kit = new QueenKit(this, queen);

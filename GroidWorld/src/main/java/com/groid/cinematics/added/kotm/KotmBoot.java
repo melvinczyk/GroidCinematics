@@ -38,7 +38,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
 
 /**
- * GROID: switches on the ported KOTM mobs, the gem-fed beast picks of docs/proposals/BEAST_CANDIDATES.md (docs/THIRD_PARTY.md): mobs only, all hostile to players, no items, taming, owners,
+ * GROID: switches on the ported KOTM mobs, the owner's gem-fed beast picks (docs/THIRD_PARTY.md): mobs only, all hostile to players, no items, taming, owners,
  * riding, natural spawns or drops. Nothing spawns them yet but {@code /groid kotm summon}. Each mob's package has a {@code <Mob>Reg}; a new mob adds its two lines here.
  */
 public final class KotmBoot {

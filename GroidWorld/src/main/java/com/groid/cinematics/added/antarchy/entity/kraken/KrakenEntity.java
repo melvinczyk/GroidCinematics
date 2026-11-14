@@ -97,7 +97,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
    private static final EntityDataAccessor<Boolean> ROARING = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Boolean> PHASE_TWO = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.INT);
-   // GROID: the overhaul (docs/ANTARCHY_OVERHAUL.md): a clip restarts when this changes; the reel's aim pitch on the right shoulder
+   // GROID: the overhaul (docs/beasts/ANTARCHY.md): a clip restarts when this changes; the reel's aim pitch on the right shoulder
    private static final EntityDataAccessor<Integer> ANIM_SERIAL = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Float> REEL_AIM = SynchedEntityData.defineId(KrakenEntity.class, EntityDataSerializers.FLOAT);
    private static final RawAnimation REEL_ANIM = RawAnimation.begin().thenPlay("reel");
@@ -274,7 +274,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-      // GROID: one controller for idle and actions with a 4-tick blend (docs/ANTARCHY_OVERHAUL.md): the original's idle and action controllers had no
+      // GROID: one controller for idle and actions with a 4-tick blend (docs/beasts/ANTARCHY.md): the original's idle and action controllers had no
       // blend, so every attack snapped the body from the idle's height to the clip's and back
       controllers.add(new AnimationController[]{(new AnimationController(this, "main", KrakenBrain.LAG, this::mainAnimController)).setSoundKeyframeHandler(AutoPlayingSoundKeyframeHandlerCompat.create())});
    }
@@ -2121,7 +2121,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       }
    }
 
-   // ---- GROID: for KrakenBrain and the dev tools (docs/ANTARCHY_OVERHAUL.md)
+   // ---- GROID: for KrakenBrain and the dev tools (docs/beasts/ANTARCHY.md)
 
    @Override
    public java.util.Set<String> moveNames() {

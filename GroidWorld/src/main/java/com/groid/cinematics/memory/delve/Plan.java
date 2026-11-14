@@ -150,7 +150,7 @@ public final class Plan {
         List<RoomKind> quiet = new ArrayList<>();
         if (!mods.noShrine()) quiet.add(RoomKind.BOON);
         quiet.add(RoomKind.REST);
-        quiet.add(RoomKind.SMITH);                                                                  // a blacksmith on every floor (docs/delve/SMITH.md)
+        quiet.add(RoomKind.SMITH);                                                                  // a blacksmith on every floor (docs/delve/ROGUELIKE.md)
         if (mods.extraRest()) quiet.add(RoomKind.REST);
         if (mods.shopEvery()) quiet.add(RoomKind.SHOP);
         List<RoomKind> maybe = new ArrayList<>();

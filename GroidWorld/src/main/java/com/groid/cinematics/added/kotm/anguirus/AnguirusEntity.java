@@ -92,7 +92,7 @@ public class AnguirusEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the digger (docs/KOTM_OVERHAUL.md): armour and earth. It does not come to you; the ground does. It sniffs the target out, tunnels to
+     * GROID: the digger (docs/beasts/KOTM.md): armour and earth. It does not come to you; the ground does. It sniffs the target out, tunnels to
      * it (the ground caves in along its way) and comes up behind it. What it digs out it throws: a geode that splits into amethyst shards where it
      * lands. Its carapace turns blows from before and above it; whoever goes behind it gets its back spines. The pits are the original's, and the
      * way in: a pit opened while the target stands against it takes its own feet, and it lies on its back with its belly showing.
@@ -471,7 +471,7 @@ public class AnguirusEntity extends KotmBeast {
         playSound(AnguirusReg.WALK.get(), 0.15F, 1.0F);
     }
 
-    // ---- GROID 0.206: its blows from the body (docs/KOTM_OVERHAUL.md "Round five") --------------------------------------------------------------
+    // ---- GROID 0.206: its blows from the body (docs/beasts/KOTM.md "Round five") --------------------------------------------------------------
 
     /** attack2: a forefoot stamped down before it (tick 9). */
     private KotmStrike stompStrike() {

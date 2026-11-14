@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * The blacksmith (docs/delve/SMITH.md): a shop on every floor where run gear is paid up a rarity (Apotheosis loot of the next rarity, affixes drawn anew) or
+ * The blacksmith (docs/delve/ROGUELIKE.md): a shop on every floor where run gear is paid up a rarity (Apotheosis loot of the next rarity, affixes drawn anew) or
  * reforged (same rarity, affixes drawn anew). A big Fragment sink, and a ceiling the run cannot pass, so the gear never outgrows the orb: the ceiling is the
  * orb's (Artifact rare, Heirloom epic, Esoteric mythic; one more at Difficulty 6) and the floor's (uncommon on the first, a step more each floor, one more in a hard run).
  */

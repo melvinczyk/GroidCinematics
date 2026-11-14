@@ -36,7 +36,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the Kraken's mind and its new moves (docs/ANTARCHY_OVERHAUL.md, the Kraken). The brain picks every move by its fit to the read of the target
+ * GROID: the Kraken's mind and its new moves (docs/beasts/ANTARCHY.md, the Kraken). The brain picks every move by its fit to the read of the target
  * (its arms' real reach from {@link Rig}, the target's range, cover, water, habits); the hits of the arm moves land where the limbs are on the clip's
  * own frames. New: Reel (the right arm drives out on the target and hauls it to the beak), Undertow (its tentacles come up out of the ground round the
  * target, one where it habitually dodges, and stay as pillars), Stormrods (the storm arcs between risen tentacles), Maelstrom, Ink pall, Uproot. Server

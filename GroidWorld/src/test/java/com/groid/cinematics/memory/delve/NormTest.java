@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** docs/delve/NORMALIZE.md: big fights last what the owner asked for at every depth; ordinary foes stay inside their cost's band. */
+/** docs/delve/FIGHTS.md: big fights last what the owner asked for at every depth; ordinary foes stay inside their cost's band. */
 class NormTest {
     @Test
     void bigFightsLastTheirTime() {

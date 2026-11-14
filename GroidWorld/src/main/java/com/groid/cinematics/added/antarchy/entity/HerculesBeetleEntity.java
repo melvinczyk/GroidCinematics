@@ -111,7 +111,7 @@ public class HerculesBeetleEntity extends TamableAnimal implements GeoEntity, Fl
    private static final int ANIM_FLY_ATTACK = 5;
    private static final int ANIM_DEATH = 13;
    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
-   // GROID: the brain's clips (HerculesBeetleBrain, docs/ANTARCHY_OVERHAUL.md), on their own controller
+   // GROID: the brain's clips (HerculesBeetleBrain, docs/beasts/ANTARCHY.md), on their own controller
    private static final RawAnimation HORN_LIFT_ANIM = RawAnimation.begin().thenPlay("horn_lift");
    private static final RawAnimation GALE_ANIM = RawAnimation.begin().thenPlay("gale");
    private static final RawAnimation DROP_ANIM = RawAnimation.begin().thenPlay("drop");

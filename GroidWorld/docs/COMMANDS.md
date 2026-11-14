@@ -21,7 +21,7 @@ Typing `/groid` (or `/groid config`) as a player opens the settings screen (`doc
 | `scene list\|stop\|pause\|resume\|step\|seek\|view\|debug` | the engine's scene controls | engine `command/SceneCommands` |
 | `<boss> ...` | each boss's scenes on demand and its fight controls (`/groid ignis intro`, `/groid azazel quiet on`) | `compat/<mod>/*Commands`, added with `CineCommand.branch` from the compat's init |
 | `<ported mod> summon <name>` (and the few `arena`, `move`, `wake`, `keep`, `fight`, `attack` the Hall and the autoshots call) | the ported bosses and beasts; the Memory Hall summons with these (`memory/hall.json`) | `added/<mod>/*Boot` |
-| `memory orb\|enter\|leave\|delve ...`, `delve place\|status\|save\|restore\|goto\|clear <set>` | memories and the delve; the room editing workflow (docs/DELVE_ROOMS.md) | `memory/MemoryCommands` |
+| `memory orb\|enter\|leave\|delve ...`, `delve place\|status\|save\|restore\|goto\|clear <set>` | memories and the delve; the room editing workflow (docs/delve/ROOMS.md) | `memory/MemoryCommands` |
 | `wisp give` / `reset` / `feel <player> <tier>` / `name <player> <name>` | give a Wisp, reset what it remembers, set how it feels and the name it knows | `wisp/WispOpCommands` |
 | `regard on\|off\|status`, `eye start\|end\|status`, `fetching start\|end\|status`, `dawn`, `king` | Helvar's world events, switched by hand | `helvar/WorldEventCommands` |
 | `age [status\|on\|off]`, `altar status\|start\|call\|rung <rung>\|end` (+ `cult`, `veil`, `raid`, `sacrifice` with Holy Hell), `paimon status\|<tier>\|move <move>\|fell\|rise`, `caravan start\|status\|end` | the Age of the Open Hand | `openhand/OpenHandCommands`, `compat/holyhell/CultCommands` |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Antarchy bosses' clips (docs/ANTARCHY_OVERHAUL.md): the originals kept as Antarchy made them (saved once to tools/data/antarchy_original/,
+"""The Antarchy bosses' clips (docs/beasts/ANTARCHY.md): the originals kept as Antarchy made them (saved once to tools/data/antarchy_original/,
 never overwritten; later runs start from those), fixes to them, and the new clips the overhaul's moves play. Every new clip starts and ends on the
 idle's first frame for the bones it moves, so the main controller's blend in and out is clean.
 
@@ -347,7 +347,7 @@ def queen():
 
 
 def nightmare():
-    """The Nightmare's new clips (docs/ANTARCHY_OVERHAUL.md, the Nightmare). Front -z; wings span x, tail runs +z. Its existing clips are kept."""
+    """The Nightmare's new clips (docs/beasts/ANTARCHY.md, the Nightmare). Front -z; wings span x, tail runs +z. Its existing clips are kept."""
     d = load('nightmare')
     A = d['animations']
     idle = A['idle']
@@ -428,7 +428,7 @@ def nightmare():
 
 
 def basilisk():
-    """The Basilisk's new clips (docs/ANTARCHY_OVERHAUL.md, the Basilisk). Front -z, the neck rises from upper_body to the head; the tail (five
+    """The Basilisk's new clips (docs/beasts/ANTARCHY.md, the Basilisk). Front -z, the neck rises from upper_body to the head; the tail (five
     segments) already lies curled to one side in its idle: the Coil closes that ring."""
     d = load('basilisk')
     A = d['animations']
@@ -490,7 +490,7 @@ def basilisk():
 
 
 def emperor_scorpion():
-    """The Emperor Scorpion's new clips (docs/ANTARCHY_OVERHAUL.md). Front -z; claws on right_arm/right_arm2/right_claw (pincer jaw right_claw_open:
+    """The Emperor Scorpion's new clips (docs/beasts/ANTARCHY.md). Front -z; claws on right_arm/right_arm2/right_claw (pincer jaw right_claw_open:
     y -32.5 open, +7.5 shut, as its own snap); the tail rises from tail_base over the back (sting swings tail_base 90 forward)."""
     d = load('emperor_scorpion')
     A = d['animations']
@@ -564,7 +564,7 @@ def emperor_scorpion():
 
 
 def hercules_beetle():
-    """The Hercules Beetle's new clips (docs/ANTARCHY_OVERHAUL.md: a wrestler; it moves you). Front -z; the long upper horn (upper_mandibule) and
+    """The Hercules Beetle's new clips (docs/beasts/ANTARCHY.md: a wrestler; it moves you). Front -z; the long upper horn (upper_mandibule) and
     the lower horn close like a pincer; the golden wingcases open as in its open_wings (left 25.3/46.6/4.9), the wings are scaled 0 at rest."""
     d = load('hercules_beetle')
     A = d['animations']
@@ -645,7 +645,7 @@ def hercules_beetle():
 
 
 def stratoshark():
-    """The Stratoshark's new clips (docs/ANTARCHY_OVERHAUL.md: a pack of sky sharks). Front -z; the jaw opens on +x; +x on `shark` dips the nose.
+    """The Stratoshark's new clips (docs/beasts/ANTARCHY.md: a pack of sky sharks). Front -z; the jaw opens on +x; +x on `shark` dips the nose.
     The golden halo over its head is a weapon: `halo_throw` flicks it off (the halo hidden, held there) until `halo_catch` puts it back."""
     d = load('stratoshark')
     A = d['animations']
@@ -701,7 +701,7 @@ def stratoshark():
 
 
 def mantis():
-    """The Mantis's new clips (docs/ANTARCHY_OVERHAUL.md: a stalker). Front -z; the raptorial arm is rightArm/rightElbow/rightClaw (and left), its
+    """The Mantis's new clips (docs/beasts/ANTARCHY.md: a stalker). Front -z; the raptorial arm is rightArm/rightElbow/rightClaw (and left), its
     rest folded (elbow -115, claw 87.5); its own `attack` throws them out (arm -55, elbow -72.5) and snaps the claw to 145."""
     d = load('mantis')
     A = d['animations']
@@ -752,7 +752,7 @@ def mantis():
 
 
 def manticore():
-    """The Manticore's new clips (docs/ANTARCHY_OVERHAUL.md). Front -z; the scorpion tail (tail, tail2, tail3, sting) curls up over its back
+    """The Manticore's new clips (docs/beasts/ANTARCHY.md). Front -z; the scorpion tail (tail, tail2, tail3, sting) curls up over its back
     (+x on each segment curls it forward); its own `sting` swings tail 77.5 and the sting -90."""
     d = load('manticore')
     A = d['animations']
@@ -798,7 +798,7 @@ def manticore():
 
 
 def springbug():
-    """The Springbug's new clips (docs/ANTARCHY_OVERHAUL.md: a leaping ambusher). Front -z; long legs out to the sides (thigh, knee, leg, foot;
+    """The Springbug's new clips (docs/beasts/ANTARCHY.md: a leaping ambusher). Front -z; long legs out to the sides (thigh, knee, leg, foot;
     +z on a right thigh lifts the leg), raptorial arms (rightArm/rightElbow/rightClaw) in front."""
     d = load('springbug')
     A = d['animations']

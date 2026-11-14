@@ -75,7 +75,7 @@ public class GrumpzillaEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the thing that hears you, fought with its body. Before it: a claw rake into the lunging bite
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the thing that hears you, fought with its body. Before it: a claw rake into the lunging bite
      * that takes the quarry in its jaws, wrenches it aside and slings it; the belly slam, its whole bulk thrown down on what is before it (rearing for
      * it is its opening: hurt it enough then and it reels); its tongue for whoever stands off. At its flanks and behind, its tail. Through the ground,
      * lines of sculk spikes driven up from its fists: a wall that rises under whoever made a sound. No breath, no beam: the original's atomic breath

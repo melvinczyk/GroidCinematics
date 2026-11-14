@@ -1,4 +1,4 @@
-"""The Delve's second miniboss wave (docs/delve/WAVE2.md): twenty pack mobs no delve used before, each transformed for one dungeon. Each is its
+"""The Delve's second miniboss wave (docs/delve/MOBS.md): twenty pack mobs no delve used before, each transformed for one dungeon. Each is its
 host's own GeckoLib model and painting (read from its mod's jar: tools/jar_hosts.py), re-shaded bone by bone onto its set's materials, with parts
 kit-bashed on from the host's own faces (tools/variant_kit.py; docs/MOB_ART.md). The host's own animations ride along (the bones keep their names).
 

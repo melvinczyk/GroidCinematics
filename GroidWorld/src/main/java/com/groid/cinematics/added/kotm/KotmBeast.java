@@ -321,7 +321,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         // between its reach and sixteen blocks, with nothing in the way, the chase closes faster than a long-range move lands: its walk and its
         // gap closers are what it reaches for, not a beam or a lob from where it stands
         boolean midRange = !close && !stuck && d < 16;
-        // GROID: a read of the fight (docs/KOTM_OVERHAUL.md "Brain, round three"), taken only when a move is picked: is the quarry backing off, up in
+        // GROID: a read of the fight (docs/beasts/KOTM.md "Brain, round three"), taken only when a move is picked: is the quarry backing off, up in
         // the air, behind a shield, has it just hurt this badly, are there several foes; each favours the moves tagged for it
         boolean fleeing = d > meleeRange() + 1 && d - distWas > 1.5, airborne = !t.onGround() && t.getY() - getY() > 1.5 || t.getY() - getY() > 4;
         boolean guarded = t.isBlocking(), hurtBad = harmLately > getMaxHealth() * 0.08F, punish = guarded || age - bigBlowAt < 30;
@@ -371,7 +371,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         fire(pick, t);
     }
 
-    // ---- GROID 0.205: the chase and the body (docs/KOTM_OVERHAUL.md "Round four") -------------------------------------------------------
+    // ---- GROID 0.205: the chase and the body (docs/beasts/KOTM.md "Round four") -------------------------------------------------------
 
     /** Its walk speed's multiple when chasing: it closes like a predator, faster from afar (a charge), faster still enraged. */
     protected double chaseSpeed(double reach) {

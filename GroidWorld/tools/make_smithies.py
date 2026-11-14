@@ -1,4 +1,4 @@
-"""The blacksmith's shop (docs/delve/SMITH.md): one small dead-end room per set, in the set's own stone, that a floor hangs off a side path so the
+"""The blacksmith's shop (docs/delve/ROGUELIKE.md): one small dead-end room per set, in the set's own stone, that a floor hangs off a side path so the
 player has to find it. A vestibule with a bench and barrels; a counter across the room with a gap at the east end; behind it the smith's workshop
 (forge, anvil, smithing table, grindstone, a quench cauldron, hung lanterns). A data marker `smith` stands where he does (Delve.smith).
 

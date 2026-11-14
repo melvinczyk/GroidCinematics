@@ -1037,11 +1037,6 @@ public final class TremorBoss {
     }
 
     private static void release(TremorzillaEntity m) {
-        CompoundTag tag = m.getPersistentData();
-        if (!tag.contains(HELD)) return;
-        CompoundTag was = tag.getCompound(HELD);
-        m.setNoAi(was.getBoolean("NoAI"));
-        m.setInvulnerable(was.getBoolean("Invulnerable"));
-        tag.remove(HELD);
+        com.groid.cinematics.core.scene.SceneHold.release(m, HELD);
     }
 }

@@ -70,7 +70,7 @@ public class NectraEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the hive, and its queen's own sting. She comes in (her old flight goal hit on touch and lifted
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the hive, and its queen's own sting. She comes in (her old flight goal hit on touch and lifted
      * every player within twenty blocks: gone) and fights with her body: a rake of her forelegs, a stinger jab, a buffet of her wings all round; the
      * sting dive drives her stinger in from above and leaves it there: in the quarry, poisoning it, if it struck, else in the ground; until she
      * tears it back she cannot sting and every blow on her counts for more (the opening). Her comb cell walls the quarry in, her drones fly in a

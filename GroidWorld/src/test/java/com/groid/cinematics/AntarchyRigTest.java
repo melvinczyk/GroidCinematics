@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 /**
- * The server's pose of the Kraken (added/antarchy/brain/Rig, docs/ANTARCHY_OVERHAUL.md) against Blockbench's own (bb_mcp: the clip previewed,
+ * The server's pose of the Kraken (added/antarchy/brain/Rig, docs/beasts/ANTARCHY.md) against Blockbench's own (bb_mcp: the clip previewed,
  * the hand group's world position). Blockbench's view space is GeckoLib's (x mirrored), so a Blockbench point b is at (-b.x, b.y, -b.z) * 1.5 / 16
  * from a Kraken facing yaw 0. GeckoLib's spline differs from Blockbench's between keys (metres where a channel swings hard), so the cases sit on keyframes.
  */

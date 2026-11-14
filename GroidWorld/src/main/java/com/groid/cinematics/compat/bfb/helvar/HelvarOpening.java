@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Locale;
 
 /**
- * Reign of Helvar's opening titles (docs/HELVAR_OPENING.md): an anime-style opening cut to Linkin Park's "Faint" (136 BPM), the song laid
+ * Reign of Helvar's opening titles (docs/bosses/HELVAR_OPENING.md): an anime-style opening cut to Linkin Park's "Faint" (136 BPM), the song laid
  * on in the edit, never played here. Purely cinematic: every body in it is a client-only actor, nothing is spawned, nothing fights.
  * {@code /groid helvar opening <part> [here]} films one part where it belongs, each part's clock laid on its own stretch of the song so its
  * recording drops straight into the edit at that time. The parts that fight (real mobs, staged: {@link HelvarOpeningStage}) open on

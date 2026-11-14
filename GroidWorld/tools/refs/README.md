@@ -1,5 +1,10 @@
 # Reference pieces
 
+**Not kept in the repo since 0.241.0** (62 MB of other mods' structure files; this folder is in `.gitignore`). The tools that read them
+(`port_reference.py`, `make_cave_ports.py`, `make_mebahel_rooms.py`, `port_flow.py`, `frozen_models.py`) need the pieces copied back here first,
+from the jars named below, under the paths the table gives. The rooms they made are shipped and are edited with the room tools; the pieces are
+only needed to port a new one.
+
 Structure pieces copied from the reference dungeon mods, read by `tools/port_reference.py` and `tools/make_ported_rooms.py` (and, for
 `trials/`, `tools/make_copper_trials.py`). Used with the owner's permission in a private mod (2026-11-04). Only the pieces a port reads are
 here, under their names inside the jar; never run anything from a jar.
@@ -17,7 +22,7 @@ The jars are in the test instance (`~/curseforge/minecraft/Instances/Test modpac
 structure library and what each piece is good for.
 
 Also here (2026-11-11, the Mebahel sets and every set's huge cave rooms): `mebahel_dw/`, `mebahel_dr/`, `mebahel_es/` (Mebahel, CC0), `antarchy/`, `cftd/`, `eai/`, `la/`,
-`morebosses/`, `thunder/`, `travel/`: read by `tools/make_mebahel_rooms.py` and `tools/make_cave_ports.py`; which piece became which room is in `docs/delve/MEBAHEL.md`.
+`morebosses/`, `thunder/`, `travel/`: read by `tools/make_mebahel_rooms.py` and `tools/make_cave_ports.py`; which piece became which room is in `docs/delve/SETS.md`.
 
 `cataclysm/` (2026-11-13, the Frozen Prison wave, `tools/frozen_models.py`): L_Ender's Cataclysm 3.31 textures used as painted sources for the
 Frostbound Prisoner and the Cellmaster: `frosted_stone_bricks.png`, its frost cap cut out as `frost_hem.png` (brick behind the drips made

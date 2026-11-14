@@ -37,7 +37,7 @@ The other references (`REFERENCES.md`) were re-measured for arenas and connector
    as the set has rooms of Raldbthar's footprint (`Flow.GRAND_AREA`, 4400: 85x64 and up, two or more doorways, not a passage). Only such a room fills a grand
    beat, so a huge room stands on every floor, not one in a few (before, Raldbthar's weight 6 against the plain halls' 10 kept it off most floors). A floor that
    cannot be fitted gives up its plain beats first; after three tries a grand beat becomes a plain hall. Every set has two or more: the Mebahel sets their
-   ruins and caves, the others whole structures of other mods set in a cave (`tools/make_cave_ports.py`, docs/delve/MEBAHEL.md "Caves").
+   ruins and caves, the others whole structures of other mods set in a cave (`tools/make_cave_ports.py`, docs/delve/SETS.md "Caves").
 2. **`Layout.flow`** finds rooms for it. The **spine** is searched depth first with backtracking from the entrance (the exit with the most open ground first) and must end in the end room, so an 80-across arena always fits. A script that cannot be fitted loses a beat, never the end room.
 3. **Branches** grow from the spine's spare doors: sometimes a connector, then a side room (quiet, treasure, or a fight worth its reward); some go on. If the floor may have an optional boss, one branch ends in an arena.
 4. **Loops**: `Layout.route` looks for pairs of spare doors a corridor can join (straight, with a jog, round one corner, level or with a flight). It is cut from the set's `corridor` stone in `Floor.stitch`, five wide and four high. Never to the end room, and never between rooms more than `LOOP_REACH` (6) apart along the way, so a loop cannot shortcut most of the floor.

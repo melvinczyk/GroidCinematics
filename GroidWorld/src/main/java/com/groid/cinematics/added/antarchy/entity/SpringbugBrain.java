@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the Springbug's mind (docs/ANTARCHY_OVERHAUL.md: a leaping ambusher). Its swing, pounce and ceiling drop stay its own; the brain adds
+ * GROID: the Springbug's mind (docs/beasts/ANTARCHY.md: a leaping ambusher). Its swing, pounce and ceiling drop stay its own; the brain adds
  * Ricochet (two hops off to either side of the target, never the same line twice, and the pounce from the third: you cannot read where it comes
  * from), Stomp (close in, the front legs rear and come down: the ground shakes them off their feet) and Haul (from the ceiling it reaches down,
  * takes the target up against its body and lets it fall; hit it hard and it lets go early).

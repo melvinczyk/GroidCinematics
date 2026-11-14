@@ -1,4 +1,4 @@
-"""Ports a reference mod's room into a delve set (docs/delve/EXPANSION.md): load its template, crop it, remap its blocks to the set's palette,
+"""Ports a reference mod's room into a delve set: load its template, crop it, remap its blocks to the set's palette,
 take out what the delve cannot use (the mod's jigsaws, structure blocks and voids, spawners, redstone contraptions, the six concretes Floor reads
 as spawn spots), seal the box so nothing opens on the void, turn the mod's own connectors into delve doorways, give lofts its builders reached
 by a jump a ladder (delve_kit.reach_lofts), set spawn spots, and walk-check it like any hand-built room.

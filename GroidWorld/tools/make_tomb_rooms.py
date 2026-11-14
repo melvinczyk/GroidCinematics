@@ -7,7 +7,7 @@ Legendary Monsters' spike traps on pulses, Dungeon Now Loading's spikes in pits,
 
     python tools/make_tomb_rooms.py [room ...] [--draft DIR]      (from GroidWorld/)
 
-Every room is placed by hand (docs/proposals/DELVE_ROOMS_V2.md): its hollow, its levels and stairs, then every column, coffin, trap, prop and light
+Every room is placed by hand: its hollow, its levels and stairs, then every column, coffin, trap, prop and light
 at chosen coordinates. Loops only draw walls, rows and bands given here. The traps are readable: a trap tile looks unlike the floor round it, a
 dart trap sits in a carved eye in a pilaster, and every trap room keeps a line through it that a careful player can walk.
 Writes src/main/resources/data/groidcinematics/structures/tomb/delve/<room>.nbt (<room>_b... for a room's variants).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The KOTM attack props (docs/KOTM_OVERHAUL.md): the models, textures and animations KotmPropEntity draws, and the parts added to a beast's own model
+"""The KOTM attack props (docs/beasts/KOTM.md): the models, textures and animations KotmPropEntity draws, and the parts added to a beast's own model
 for a move. Everything is written from here, so a prop is changed by editing its function and running:
 
     python3 tools/gen_kotm_props.py            # all

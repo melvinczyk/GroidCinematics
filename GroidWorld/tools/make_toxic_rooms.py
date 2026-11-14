@@ -6,7 +6,7 @@ rebar, waste drums), joined by cave tunnels.
     python tools/make_toxic_rooms.py [room ...] [--draft DIR]      (from GroidWorld/)
 
 Every room is drawn by hand: its floor as a map of heights, its head room over that floor, then each ruin, walkway, prop and light placed where
-it goes (docs/proposals/DELVE_ROOMS_V2.md). The maps are checked before anything is built: no neighbouring floors more than a block apart.
+it goes. The maps are checked before anything is built: no neighbouring floors more than a block apart.
 Writes src/main/resources/data/groidcinematics/structures/toxic/delve/<room>.nbt (or to --draft for a look).
 """
 import argparse, math, os, sys

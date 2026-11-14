@@ -75,7 +75,7 @@ public class AnglopineEntity extends KotmBeast {
     }
 
     /**
-     * GROID: the lure in the dark (docs/KOTM_OVERHAUL.md): an ambush. Its roll sheds quills that stand in its track, and its roar fires every one
+     * GROID: the lure in the dark (docs/beasts/KOTM.md): an ambush. Its roll sheds quills that stand in its track, and its roar fires every one
      * of them at the target; a roll that meets a wall throws it on its back (the opening). The lure: darkness, the beast unseen, two lights coming
      * on, one of them false (it beats quicker), and the pounce from the true one. It burrows and comes up under the target. Bristling, a blade
      * that strikes it is cut in half and costs the striker. Enraged, the bristle ends with its quills thrown all round.
@@ -511,7 +511,7 @@ public class AnglopineEntity extends KotmBeast {
         playSound(AnglopineReg.WALK.get(), 10.0F, 1.0F);
     }
 
-    // ---- GROID 0.206: its blows from the body (docs/KOTM_OVERHAUL.md "Round five") --------------------------------------------------------------
+    // ---- GROID 0.206: its blows from the body (docs/beasts/KOTM.md "Round five") --------------------------------------------------------------
 
     /** attack2: its quills thrown out round it at 26, the original's tick. */
     private KotmStrike burstStrike() {

@@ -40,7 +40,7 @@ import java.util.stream.Stream;
 
 /**
  * Dev tool: every room file of a delve set placed raw (jigsaws, markers and event blocks as authored) in a labelled grid, so they can be walked,
- * edited by hand and saved back to the exact file each came from. See docs/DELVE_ROOMS.md ("Editing rooms in game").
+ * edited by hand and saved back to the exact file each came from. See docs/delve/ROOMS.md ("Editing rooms in game").
  *
  * <p>Rooms are read from the source tree ({@code <gameDir>/../src/main/resources/...}, or {@code -Dgroid.rooms.root=...}), not the jar, so a
  * saved edit shows up on the next {@code place} with no rebuild. Each placed room is recorded in {@code <gameDir>/delve_rooms/<set>.json} with a

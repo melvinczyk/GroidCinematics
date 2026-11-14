@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: what a boss knows of the one it fights (docs/ANTARCHY_OVERHAUL.md, the brain): where it stands against the body, what it is doing (flying,
+ * GROID: what a boss knows of the one it fights (docs/beasts/ANTARCHY.md, the brain): where it stands against the body, what it is doing (flying,
  * swimming, hiding under a roof, pillared up, behind a shield, running), how it has been fighting (bow or blade), and where it goes when a move is
  * telegraphed. Server side, one per boss, updated every tick with the current target.
  */

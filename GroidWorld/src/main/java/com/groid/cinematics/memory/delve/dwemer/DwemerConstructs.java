@@ -12,7 +12,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * The Dwemer Ruin's constructs (docs/delve/DWEMER.md): four minibosses built on the Mebahel automatons (their models with parts added, their own
+ * The Dwemer Ruin's constructs (docs/delve/SETS.md): four minibosses built on the Mebahel automatons (their models with parts added, their own
  * moves) and the Brass Roller. Models, textures and animations: assets/groidcinematics/{geo,animations,textures/entity}/delve/&lt;id&gt;, made in
  * Blockbench by tools/bb_dwemer.py.
  */

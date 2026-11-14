@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** docs/delve/RATING.md: the rating counts from the configured far distance, the foes' boost rises with rating and Pact (no Auto Leveling in the realm). */
+/** docs/delve/ROGUELIKE.md: the rating counts from the configured far distance, the foes' boost rises with rating and Pact (no Auto Leveling in the realm). */
 class RatingTest {
     @Test
     void ratingStartsAtTheConfiguredDistance() {

@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the KOTM roster's attacks checked against their assets, read from the sources: every pose a beast
+ * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the KOTM roster's attacks checked against their assets, read from the sources: every pose a beast
  * plays or strikes with is in its model's animation file, every blow's contact frame lies inside its pose, every modelled prop it throws exists, and
  * no beast harms with an effect alone (the beam, orb, arc, vortex and sky-beam kit, or a shockwave that does damage).
  */

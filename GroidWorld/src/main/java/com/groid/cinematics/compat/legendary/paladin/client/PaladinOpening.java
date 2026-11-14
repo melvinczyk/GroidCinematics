@@ -12,7 +12,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Possessed Paladin as an actor in Reign of Helvar's opening (docs/HELVAR_OPENING.md): his own body and his own clips, sampled at any
+ * The Possessed Paladin as an actor in Reign of Helvar's opening (docs/bosses/HELVAR_OPENING.md): his own body and his own clips, sampled at any
  * second (slow motion is just a slower clock). Only called with Legendary Monsters loaded, so nothing of that mod loads without it.
  */
 public final class PaladinOpening {

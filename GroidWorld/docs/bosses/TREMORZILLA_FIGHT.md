@@ -12,7 +12,7 @@ trembling, then bursts into a grown Tremorzilla facing whoever set it down, whic
 Alex's Caves' own hatching (only in a nuke, into a baby) is never reached. Any other wild adult (a spawn egg, `/summon`) is crowned
 the same way. `/groid tremor spawn` ignores the
 biome. Size 2.0 (`tremorzilla_size`; was 3.5 as `tremorzilla_scale`, renamed in 0.92.0 so old configs take the new size). In the lore it is
-Dagonzilla's brood (`docs/proposals/DAGONZILLA.md`), but nothing on screen says so: its titles are "Tremorzilla / Nuclear Titan", Ultra
+Dagonzilla's brood (`docs/bosses/DAGONZILLA.md`), but nothing on screen says so: its titles are "Tremorzilla / Nuclear Titan", Ultra
 "Unstable Tremorzilla / Nuclear Titan", its death "Titan Killed", and the eyes after it have no title at all (a secret).
 
 Its tail parts (Alex's Caves' `TremorzillaPartEntity`, five) are sized by its size event and placed at its size by

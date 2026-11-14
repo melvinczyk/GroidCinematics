@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 /**
- * The King's melee clips must reach a player standing on the ground (docs/GEMFED_OVERHAUL.md, the King). Filmed 2026-11-12: his heads ride about
+ * The King's melee clips must reach a player standing on the ground (docs/beasts/GEMFED.md, the King). Filmed 2026-11-12: his heads ride about
  * 11 blocks up; bite_combo and head_sweep were gated and timed on the wrong head (one cocked back or lifted out of the way), so their reach check never passed and the brain never picked them. Each striking
  * head's tip (the points KingBrain's reach uses, at the renderer's scale 2) must come down near the ground ahead of him inside the clip's
  * contact window.

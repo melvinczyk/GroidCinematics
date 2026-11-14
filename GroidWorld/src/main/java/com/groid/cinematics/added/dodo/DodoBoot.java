@@ -12,7 +12,7 @@ import net.minecraftforge.fml.DistExecutor;
 /**
  * GROID: Dodo's Mobs' Dead Horn (dodosmobs 1.0.1 beta, Forge 1.20.1), the huge horned dinosaur skeleton, ported by tools/port_dodo.py with the
  * Cataclysm-style machinery it fights with. The mod's other bosses, items, structures and boss music are not ported. Nothing spawns it in the world:
- * the delve does (docs/delve/MEBAHEL.md), and {@code /summon groidcinematics:dodo_dead_horn}.
+ * the delve does (docs/delve/SETS.md), and {@code /summon groidcinematics:dodo_dead_horn}.
  */
 public final class DodoBoot {
    private DodoBoot() {}

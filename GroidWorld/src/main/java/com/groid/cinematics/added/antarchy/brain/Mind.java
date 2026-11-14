@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 import net.minecraft.util.RandomSource;
 
 /**
- * GROID: how a boss picks its next move (docs/ANTARCHY_OVERHAUL.md, the brain). Each move scores its fit to the {@link TargetRead} (0: cannot), times
+ * GROID: how a boss picks its next move (docs/beasts/ANTARCHY.md, the brain). Each move scores its fit to the {@link TargetRead} (0: cannot), times
  * its weight, times its novelty (the last three moves score low); a move may name follow-ups that come next while they fit (combos). The best few are
  * drawn with the boss's temperature (high: erratic, low: deliberate). Between moves it has an intent: press, reposition after a run of moves, or
  * recover after a big one (an opening).

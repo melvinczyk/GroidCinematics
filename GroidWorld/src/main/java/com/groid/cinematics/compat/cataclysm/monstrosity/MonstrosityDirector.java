@@ -113,14 +113,7 @@ public final class MonstrosityDirector {
     }
 
     private static void hold(Netherite_Monstrosity_Entity m) {
-        CompoundTag tag = m.getPersistentData();
-        CompoundTag was = new CompoundTag();
-        was.putBoolean("NoAI", m.isNoAi());
-        was.putBoolean("Invulnerable", m.isInvulnerable());
-        tag.put(HELD, was);
-        m.setNoAi(true);
-        m.setInvulnerable(true);
-        m.setTarget(null);
+        com.groid.cinematics.core.scene.SceneHold.hold(m, HELD);
     }
 
     private static void release(Netherite_Monstrosity_Entity m) {

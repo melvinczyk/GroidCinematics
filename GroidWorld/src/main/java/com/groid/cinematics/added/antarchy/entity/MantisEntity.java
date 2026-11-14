@@ -97,7 +97,7 @@ public class MantisEntity extends Monster implements GeoEntity, GlimmerEcho, com
    private int lastControllerState = 0;
    private int missingOwnerTicks;
 
-   // GROID: its mind (MantisBrain, docs/ANTARCHY_OVERHAUL.md) and its clips, on their own controller
+   // GROID: its mind (MantisBrain, docs/beasts/ANTARCHY.md) and its clips, on their own controller
    final MantisBrain brain = new MantisBrain(this);
    private static final software.bernie.geckolib.core.animation.RawAnimation FEINT_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("feint");
    private static final software.bernie.geckolib.core.animation.RawAnimation CATCH_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("catch");

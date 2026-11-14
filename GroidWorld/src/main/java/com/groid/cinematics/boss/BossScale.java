@@ -28,8 +28,7 @@ import java.util.function.Supplier;
  * mod gives it, times its strength ({@link BossStrength}). So each move is a fixed multiple of the boss's attack. The part of a blow that is a share of the victim's max health is kept as written. Projectile-typed blows are left alone (Auto Leveling's projectile bonus already raises them), and so
  * are blows of ours that scale themselves ({@link #own}).
  *
- * <p>Each mod's compat registers its bosses ({@link #register}) with what its fixed moves are: {@link Moves}. The audit and the numbers:
- * {@code docs/BOSS_DAMAGE_AUDIT.md}.
+ * <p>Each mod's compat registers its bosses ({@link #register}) with what its fixed moves are: {@link Moves}.
  */
 public final class BossScale {
     /**

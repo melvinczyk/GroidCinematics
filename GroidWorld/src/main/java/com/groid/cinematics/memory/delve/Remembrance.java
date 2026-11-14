@@ -42,7 +42,7 @@ public final class Remembrance extends SavedData {
         public final Set<String> found = new LinkedHashSet<>();
         public final List<String> history = new ArrayList<>();
         public String cls = Classes.WARRIOR;
-        /** The weapons ever taken in a run (the armory) and the signature weapon chosen per class (docs/delve/BRANCHES.md). */
+        /** The weapons ever taken in a run (the armory) and the signature weapon chosen per class (docs/delve/ROGUELIKE.md). */
         public final Set<String> armory = new LinkedHashSet<>();
         public final Map<String, String> sig = new HashMap<>();
         public static final int HISTORY = 12;

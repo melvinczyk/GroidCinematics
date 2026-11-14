@@ -63,7 +63,7 @@ public class TitanoserpantEntity extends KotmBeast {
     }
 
     /**
-     * GROID 0.206 (docs/KOTM_OVERHAUL.md "Round five"): the serpent, all body. Its jaws are seven blocks before its middle (its old bite struck at
+     * GROID 0.206 (docs/beasts/KOTM.md "Round five"): the serpent, all body. Its jaws are seven blocks before its middle (its old bite struck at
      * two and a half and missed whoever stood before its head): a quick bite, a striking lunge from a drawn-back neck, the claws; it coils round
      * what it catches and crushes it (hit it to break free); its thirty-block tail lashes round its flanks; it spins its whole length. The sonar and
      * the roar's shockwave are gone.

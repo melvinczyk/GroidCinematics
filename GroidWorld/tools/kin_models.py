@@ -1,4 +1,4 @@
-"""The Delve's set mobs, wave 3 (docs/delve/KIN.md): five new mobs for every dungeon, each a pack mob's own GeckoLib model and painting (read
+"""The Delve's set mobs, wave 3 (docs/delve/MOBS.md): five new mobs for every dungeon, each a pack mob's own GeckoLib model and painting (read
 from its mod's jar: tools/jar_hosts.py), re-shaded bone by bone onto its set's materials, with parts kit-bashed on from the host's own faces
 (tools/variant_kit.py; docs/MOB_ART.md). The host's own animations ride along (bones keep their names); clips of ours are in tools/kin_anims.py.
 

@@ -265,7 +265,7 @@ final class Layout {
             for (int d = 0; d < p.link.length; d++) if (p.link[d] < 0) open.add(new int[]{i, d});
         }
         Collections.shuffle(open, new java.util.Random(r.nextLong()));
-        if (pool.stream().anyMatch(s -> s.kinds().contains(RoomKind.SMITH))) {                      // the blacksmith's shop: a side path of its own, found by whoever looks (docs/delve/SMITH.md)
+        if (pool.stream().anyMatch(s -> s.kinds().contains(RoomKind.SMITH))) {                      // the blacksmith's shop: a side path of its own, found by whoever looks (docs/delve/ROGUELIKE.md)
             List<int[]> trySmith = new ArrayList<>(open);
             if (branch(trySmith, pool, used, script, s -> s.kinds().contains(RoomKind.SMITH))) open = trySmith;
         }

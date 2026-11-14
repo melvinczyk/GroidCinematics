@@ -23,7 +23,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the Manticore's mind (docs/ANTARCHY_OVERHAUL.md). Moves: its bite and sting (its own), Quill volley (the scorpion tail whips over its head
+ * GROID: the Manticore's mind (docs/beasts/ANTARCHY.md). Moves: its bite and sting (its own), Quill volley (the scorpion tail whips over its head
  * twice and throws a fan of five spines each time, at where the target is going; they stick in what they hit) and Pounce (a wing-beat leap onto
  * the target that bears it down). Close it bites and stings; at range it throws; a target that keeps away gets the pounce.
  */

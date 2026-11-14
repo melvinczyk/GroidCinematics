@@ -1,4 +1,4 @@
-"""Parts for the delve's large rooms (docs/delve/EXPANSION.md): halls 40 to 60 across, caverns with several storeys, landmarks and second
+"""Parts for the delve's large rooms: halls 40 to 60 across, caverns with several storeys, landmarks and second
 boss arenas. Every part is placed by the room maker at chosen coordinates (a loop runs a wall, a deck or a flight; nothing is laid at random), and
 every climb is a flight whose top step is flush with what it reaches, a ladder, or scaffolding, so the rooms pass delve_kit.check.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ports Mebahel's Creatures (Dwarven Automatons 1.4.0, Draugr Invasion 2.2.1, and the parts of Mebahel's API 1.1.5 and Elder Scrolls Core 1.4.0 they use;
 all CC0, by Mebahel) from Fabric to Forge, into com.groid.cinematics.added.mebahel: the mobs, their AI, projectiles, particles and sounds, and the blocks
-their dungeons are built of (docs/delve/MEBAHEL.md). Groid World needs none of the four mods.
+their dungeons are built of (docs/delve/SETS.md). Groid World needs none of the four mods.
 
   java -jar forgeflower.jar <jar> <out>; unzip the result into <out>/src          (each of the four jars)
   python tools/intermediary_to_moj.py <inter2moj.tsv> <out>/src                    (Fabric intermediary names -> Mojang's)

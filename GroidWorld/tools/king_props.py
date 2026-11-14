@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The King's attack props (docs/GEMFED_OVERHAUL.md), written by tools/gen_antarchy_fx.py king. Built to docs/MOB_ART.md from the source mods'
+"""The King's attack props (docs/beasts/GEMFED.md), written by tools/gen_antarchy_fx.py king. Built to docs/MOB_ART.md from the source mods'
 own effect art (tools/fx_kit.py): Antarchy's ice spikes, Fallen King crown, lucid bolt and fire ball sheets, the Royal Guardian's gold, and
 Cursed Fate's meteor magma, flame-pillar rock and white smoke. Source parts keep their own UVs; new cubes are cut from those painted faces.
 Every prop is mirror-symmetric about x = 0 (`python tools/king_props.py check`). 16 px to the block, front +z, up +y. Clip names are the ones

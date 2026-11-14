@@ -166,7 +166,7 @@ LINES = {
         'w_next': 'You are next.',
         # the Possessed Paladin's memory: his verdict on the warden who stood against him
         'p_gate': 'Keep your gate, warden. Forever.',
-        # Reign of Helvar's opening titles (docs/HELVAR_OPENING.md): on his dais in the dark, the song's quiet intro; the last line is the spiral
+        # Reign of Helvar's opening titles (docs/bosses/HELVAR_OPENING.md): on his dais in the dark, the song's quiet intro; the last line is the spiral
         'g_done': 'I see what you have done.',
         'g_near': 'The time is near.',
         'g_god': 'Are you ready... to fight a god?',

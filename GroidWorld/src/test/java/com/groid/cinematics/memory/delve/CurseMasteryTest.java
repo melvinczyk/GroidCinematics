@@ -8,7 +8,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** docs/delve/CURSES.md: curses carry a severity and a kind and a real upside; every mastery rank opens something that exists. */
+/** docs/delve/ROGUELIKE.md: curses carry a severity and a kind and a real upside; every mastery rank opens something that exists. */
 class CurseMasteryTest {
     @Test
     void cursesHaveSeverityKindAndAnUpside() {

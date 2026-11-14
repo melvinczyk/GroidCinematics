@@ -24,7 +24,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * GROID: the Hercules Beetle's mind and its new moves (docs/ANTARCHY_OVERHAUL.md: a wrestler; it does not hit you, it moves you). The brain picks
+ * GROID: the Hercules Beetle's mind and its new moves (docs/beasts/ANTARCHY.md: a wrestler; it does not hit you, it moves you). The brain picks
  * its horn bite and its charge (the original moves), and: Horn lift (the horns dip under the target, shut on it, and the beetle rears and flicks
  * it back over itself), Wingcase gale (the cases snap open and the wings beat a cone of wind that shoves everything in front away and turns arrows
  * back: its answer to being shot at) and Drop (it flies up over a target that climbs or keeps away and drops its whole body on it; the ground

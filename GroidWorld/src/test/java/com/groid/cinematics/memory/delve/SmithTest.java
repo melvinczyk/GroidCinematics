@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The blacksmith's ceiling (docs/delve/SMITH.md): the orb's and the floor's, never past mythic, and every step costs more than the last. */
+/** The blacksmith's ceiling (docs/delve/ROGUELIKE.md): the orb's and the floor's, never past mythic, and every step costs more than the last. */
 class SmithTest {
     @Test
     void ceilingRisesWithFloorAndOrb() {

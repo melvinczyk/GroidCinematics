@@ -148,13 +148,7 @@ public final class RealmDirector {
     }
 
     private static float faceYaw(ServerLevel level, EntityRealmWarden m) {
-        Player near = level.getNearestPlayer(m, 64);
-        float yaw = m.getYRot();
-        if (near != null) {
-            Vec3 d = near.position().subtract(m.position());
-            if (d.horizontalDistanceSqr() > 1e-4) yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90F;
-        }
-        return yaw;
+        return com.groid.cinematics.core.scene.SceneHold.faceYaw(level, m);
     }
 
     /** The Warden Wakes, on this Warden (also {@code /groid realm wake}). */
@@ -254,14 +248,7 @@ public final class RealmDirector {
     }
 
     private static void hold(EntityRealmWarden m) {
-        CompoundTag tag = m.getPersistentData();
-        CompoundTag was = new CompoundTag();
-        was.putBoolean("NoAI", m.isNoAi());
-        was.putBoolean("Invulnerable", m.isInvulnerable());
-        tag.put(HELD, was);
-        m.setNoAi(true);
-        m.setInvulnerable(true);
-        m.setTarget(null);
+        com.groid.cinematics.core.scene.SceneHold.hold(m, HELD);
     }
 
     private static void release(EntityRealmWarden m) {

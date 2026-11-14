@@ -1,4 +1,4 @@
-"""Delve wave 3c (docs/delve/KIN.md, "Ports"): pack and test-instance mobs ported whole into the Delve: the source mod's own model, painting and
+"""Delve wave 3c (docs/delve/MOBS.md, "Ports"): pack and test-instance mobs ported whole into the Delve: the source mod's own model, painting and
 animations, copied from its jar into assets/groidcinematics/{geo,animations,textures/entity}/delve/<id>, with clips of ours added where the source has
 none for a move (keyed in Blockbench editor values, tools/kin_anims.py conventions). The code is ours (memory/delve/kin). Idempotent.
 

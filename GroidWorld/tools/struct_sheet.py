@@ -1,6 +1,6 @@
 """Contact sheet: one cutaway (se, near wall stripped, cut at a height; auto = three under the top) per structure, four to a row.
 
-    $PY -I tools/struct_sheet.py OUT.png CUT|auto a.nbt b.nbt ...      (env: docs/delve/REFERENCES.md, "The render kit")
+    $PY -I tools/struct_sheet.py OUT.png CUT|auto a.nbt b.nbt ...      (env, "The render kit")
 """
 import sys, os
 from PIL import Image, ImageDraw

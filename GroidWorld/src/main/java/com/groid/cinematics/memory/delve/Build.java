@@ -220,7 +220,7 @@ public final class Build {
         for (Boon.Effect f : b.fx()) {
             int k = f.tag().isEmpty() ? n : tagCount.getOrDefault(f.tag(), 0);     // strength: stacks, the relics held, or the items held with the effect's tag
             double v = f.v() * k;
-            if ("per_curse".equals(f.when())) v *= curses.size();                    // a boon that feeds on the curses held (docs/delve/CURSES.md)
+            if ("per_curse".equals(f.when())) v *= curses.size();                    // a boon that feeds on the curses held (docs/delve/ROGUELIKE.md)
             switch (f.t()) {
                 case "attr" -> attr(p, f.attr(), f.op(), v, b.id() + ":" + i);
                 case "lifesteal" -> lifesteal += v;

@@ -17,7 +17,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 /**
  * GROID: Mobs of Mythology's Automaton (PixelDreamStudios, 3.1.0), as groidcinematics:myth_automaton. Its geo, animations, texture and voice ship in
- * the mobs_of_mythology namespace. The mod's other mobs, items and structures are not ported. The delve spawns it (docs/delve/MEBAHEL.md).
+ * the mobs_of_mythology namespace. The mod's other mobs, items and structures are not ported. The delve spawns it (docs/delve/SETS.md).
  */
 public final class MythologyBoot {
    private MythologyBoot() {}

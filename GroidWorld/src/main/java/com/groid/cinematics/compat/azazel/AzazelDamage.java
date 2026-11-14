@@ -26,7 +26,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
  * What the Divine Chariot's blows take, all on one scale: a share of his live attack damage ({@link AzazelFight#damage}: the datapack's and
- * Auto Leveling's), so nothing of his hits like nothing against a levelled player (docs/BOSS_DAMAGE_AUDIT.md).
+ * Auto Leveling's), so nothing of his hits like nothing against a levelled player.
  * <ul>
  * <li>Our blows ({@link #strike}) are already on it.</li>
  * <li>The mod's own, written as fixed config numbers, are put on it as they land: his launch, pull, wind and wheel (their config over the launch's

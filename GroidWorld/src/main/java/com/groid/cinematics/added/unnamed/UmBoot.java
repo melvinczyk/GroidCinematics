@@ -99,18 +99,7 @@ public final class UmBoot {
 
     private static void command(LiteralArgumentBuilder<CommandSourceStack> root) {
         var d = Commands.literal("um");
-        var summon = Commands.literal("summon");
-        SUMMONABLE.forEach((name, type) -> summon.then(Commands.literal(name).executes(ctx -> {
-            CommandSourceStack src = ctx.getSource();
-            Entity mob = type.get().spawn(src.getLevel(), BlockPos.containing(src.getPosition()), MobSpawnType.COMMAND);
-            if (mob == null) {
-                src.sendFailure(Component.literal("Could not spawn the " + name + "."));
-                return 0;
-            }
-            if (mob instanceof net.minecraft.world.entity.Mob m) m.setPersistenceRequired();
-            src.sendSuccess(() -> Component.literal("The " + name + " arrives."), true);
-            return 1;
-        })));
+        var summon = com.groid.cinematics.added.PortCommands.summon(SUMMONABLE);
         d.then(summon);
         root.then(d);
     }

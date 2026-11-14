@@ -131,8 +131,8 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
   or owner could start (roars, sprints, punches, flights, sweeps) is given to the AI, so no attack animation is lost. **Not ported:** items of any kind (so no drops), taming, owners,
   riding, sitting and following, spawn eggs, altars and blocks, themes, rival-kaiju targeting, natural spawns. Not picked: Baby G (Grumpy), Dragan Arms, Earth and Water's Nectra.
   `/groid kotm summon <mob>|move <move>|cleanup`; dev frames `-Pautoshot=portedkotm` (every mob, every move forced in turn).
-  **Added 2026-11-11 (0.200.0):** Caligan, Skewdan and Titanoserpant from *King Of The Mobsters, Caligan Beta Update* (`kom`, kodyd, AFL-3.0; modkey `kom`, jar in the Test modpack's `mods/`; `tools/port_kotm_assets.py`). Mobs only: the original's tamed, sitting, flying, chef, water and armour forms, items and menus are not ported (docs/KOTM_BEASTS.md).
-  **Tuned 2026-11-07 (docs/KOTM_BEASTS.md):** a combat brain and an attack kit of model-drawn effects (`added/kotm/fx`): beams, shockwaves, blasts with a
+  **Added 2026-11-11 (0.200.0):** Caligan, Skewdan and Titanoserpant from *King Of The Mobsters, Caligan Beta Update* (`kom`, kodyd, AFL-3.0; modkey `kom`, jar in the Test modpack's `mods/`; `tools/port_kotm_assets.py`). Mobs only: the original's tamed, sitting, flying, chef, water and armour forms, items and menus are not ported (docs/beasts/KOTM.md).
+  **Tuned 2026-11-07 (docs/beasts/KOTM.md):** a combat brain and an attack kit of model-drawn effects (`added/kotm/fx`): beams, shockwaves, blasts with a
   mushroom cloud, orbs, ground spikes, crescents, telegraphs. Its art: **Alex's Caves** by AlexModGuy (LGPL-3.0): the Tremorzilla beam textures and the
   mushroom cloud model and textures; **Ben's Titans** (GPL-3.0): the Dagonzilla beam and pulse textures and the titan portals (`textures/kotm/fx/`,
   `tools/port_kotm_fx.py`; docs/notices/NOTICE-kotm.txt). Dev frames `-Pautoshot=kotmfx`.
@@ -198,7 +198,7 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
   `/groid null summon latcher|winged|whettled [count]|cleanup`.
 - **MHEF (Monster Hunter Endless Frontier)** (`mhef-forge-1.20.1-0.0.4-SNAPSHOT.jar`, by Nyfaria; **CC0 1.0**, its `LICENSE` file; 2026-11-11): the
   Anjanath and Rathalos models, animations and textures (`geo|animations|textures/mhef/`), driven by our beast engine (`added/mhef`,
-  `docs/MHEF_BEASTS.md`). No code copied.
+  `docs/beasts/MHEF.md`). No code copied.
 - **Dinosauria** (`dinosauria-forge-1.20.1-0.0.2-indev-all.jar`, by Nyfaria; All Rights Reserved, used with the owner's permission in this private mod as the
   pack's other mods' art; 2026-11-11): the Torvosaurus model, animations, 17 hides and seven sounds (re-encoded to mono Vorbis: six were WAV files
   named .ogg). No code copied.
@@ -210,7 +210,7 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
   `tools/refs/mebahel_items/`: the ebony axe, Ancient Nord sword and Dragon Priest frost staff, built into the models): ported from Fabric to Forge into `added/mebahel` by `tools/port_mebahel.py` (decompiled, Fabric intermediary
   names mapped to Mojang's by `tools/intermediary_to_moj.py`; Fabric registries, events and networking rewritten for Forge, marked `GROID`; bug fixes
   marked `GROID FIX`). Every mob, its projectiles, particles and sounds; the building blocks of their dungeons. Their dungeon pieces are the Dwemer Ruin and
-  Draugr Barrow delve sets (`docs/delve/MEBAHEL.md`, `tools/make_mebahel_rooms.py`). Groid World needs none of the four mods.
+  Draugr Barrow delve sets (`docs/delve/SETS.md`, `tools/make_mebahel_rooms.py`). Groid World needs none of the four mods.
 - **Mobs of Mythology** 3.1.0 by Pixel Dream Studios et al. (**MIT**): the **Automaton** (`added/mythology`), moved from AzureLib to GeckoLib.
 - **Dodo's Mobs** 1.0.1 beta by dodo3737 (no licence stated: All Rights Reserved by default; ported on the owner's instruction for the private pack, like the
   other ARR ports): the **Dead Horn** and the machinery it fights with (`added/dodo`, `tools/port_dodo.py`). Its other bosses, items and structures are not ported.

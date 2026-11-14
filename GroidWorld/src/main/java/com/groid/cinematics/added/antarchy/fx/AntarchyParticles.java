@@ -7,7 +7,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
 
 /**
- * GROID: the Antarchy bosses' own particles (docs/ANTARCHY_OVERHAUL.md), accents to their modelled props. {@link #BLACK_SPARK}: a crack of black
+ * GROID: the Antarchy bosses' own particles (docs/beasts/ANTARCHY.md), accents to their modelled props. {@link #BLACK_SPARK}: a crack of black
  * lightning edged in red where the Nightmare's teeth or tail land (frames from Cursed Fate's black flash, textures/particle/antarchy/black_spark_*).
  */
 public final class AntarchyParticles {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The King's effect files for the gem-fed overhaul (docs/GEMFED_OVERHAUL.md, docs/VFX.md for the format): vfx/antarchy/king/<name>.json.
+"""The King's effect files for the gem-fed overhaul (docs/beasts/GEMFED.md, docs/VFX.md for the format): vfx/antarchy/king/<name>.json.
 His look: gilded gold (tint) and the element of the head that acts (tint2: fire orange, crown lightning pale gold, frost blue), chosen by the code.
 
     python3 tools/gen_king_vfx.py
