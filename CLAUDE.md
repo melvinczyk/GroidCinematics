@@ -56,13 +56,17 @@ Record decisions there, not here.
 
 ## Build and test
 
+- **Test in game through the agent bridge: this is how we test everything now.** Start one client (`python tools/agent.py start --keep` from
+  `GroidWorld/`) and keep it up; drive it live with `cmd`, `state`, `ents`/`ent`, `mode <test>` + `waitidle`, `log`, `report`, `shot`, `reload`
+  (assets) and `datareload` (datapacks); restart (`stop`, `start --keep`) only for Java changes. Check facts (PASS/FAIL, entity data) before
+  frames. A one-shot `-Pautoshot` launch is only for a final contact sheet or a batch (`-Pautoshot=a,b,c`). Guide: `docs/AGENT_TESTING.md`.
+
 - `libs/` holds the pack's mod jars (gitignored, versions in `gradle.properties`); copy updated ones from the pack instance's `mods/`.
   The `-dev` jars (Simply Swords, Simply Tooltips: SRG mixins, no refmap) are never plain copies, or `runClient` dies at launch:
   make them with `python GroidWorld/tools/dev_remap_mixins.py <pack jar> libs/<name>-dev.jar`, then delete their folders in
   `~/.gradle/caches/forge_gradle/deobf_dependencies/local/`.
 - `./gradlew build` (both jars: `CinematicEngine/build/libs`, `GroidWorld/build/libs`); `./gradlew test` (golden snapshots;
   `./gradlew test "-Pgolden.update"` re-records after a deliberate change). The pack needs both jars in `mods/`.
-- Agents testing in game: prefer the bridge (`python tools/agent.py start`, then `cmd`/`ents`/`mode`/`log`/`shot` on one live client; `docs/AGENT_TESTING.md`) over relaunching autoshot.
 - In game: `./gradlew runClient -Pautoshot=<mode>` (Groid World with the engine; modes: the `MODES` table in `cinema/dev/AutoShot`, plus each boss compat's own). Frames go to
   `GroidWorld/run/screenshots/`. The log names every bad camera frame: `grep "\[cine\] clip" GroidWorld/run/logs/latest.log`. `./gradlew runEngineClient`:
   the engine alone (its own `CinematicEngine/run/`).
