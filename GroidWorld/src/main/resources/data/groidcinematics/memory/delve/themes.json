@@ -1173,6 +1173,13 @@
           "cost": 5,
           "min": 1,
           "weight": 3
+        },
+        {
+          "entity": "groidcinematics:banshaa",
+          "role": "flyer",
+          "cost": 4,
+          "min": 0,
+          "weight": 5
         }
       ],
       "elites": [
@@ -5688,13 +5695,21 @@
           "cost": 4,
           "min": 1,
           "weight": 4
+        },
+        {
+          "entity": "groidcinematics:copper_reanimate",
+          "role": "brute",
+          "cost": 6,
+          "min": 1,
+          "weight": 4
         }
       ],
       "elites": [
         "illageandspillage:factory",
         "eeeabsmobs:relic_ripper",
         "ydtwo:flame_construct",
-        "groidcinematics:sm_armoredblaze"
+        "groidcinematics:sm_armoredblaze",
+        "groidcinematics:copper_reanimate"
       ],
       "flow": {
         "link_min": 1,
@@ -6776,6 +6791,27 @@
           "cost": 4,
           "min": 1,
           "weight": 4
+        },
+        {
+          "entity": "groidcinematics:shackled",
+          "role": "melee",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "groidcinematics:frost_seer",
+          "role": "ranged",
+          "cost": 4,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:snowflake_spider",
+          "role": "skirmisher",
+          "cost": 3,
+          "min": 0,
+          "weight": 6
         }
       ],
       "elites": [
@@ -8551,6 +8587,13 @@
           "cost": 2,
           "min": 0,
           "weight": 8
+        },
+        {
+          "entity": "groidcinematics:shock_cube",
+          "role": "disruptor",
+          "cost": 3,
+          "min": 0,
+          "weight": 5
         }
       ],
       "elites": [
@@ -10308,6 +10351,13 @@
         },
         {
           "entity": "groidcinematics:pressure_junction",
+          "role": "ranged",
+          "cost": 4,
+          "min": 1,
+          "weight": 3
+        },
+        {
+          "entity": "groidcinematics:magma_watcher",
           "role": "ranged",
           "cost": 4,
           "min": 1,

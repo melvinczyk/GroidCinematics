@@ -1417,7 +1417,7 @@
 1	.part
 4	.passive
 1	.pdb
-211	.png
+213	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -2168,6 +2168,7 @@
 1	An ocean monument
 1	An optional boss on floors 2 and 3.
 1	An orb's rating goes up by one for each this share of the tier's far distance (orbFarOverworld and the like) it was found beyond it: 0.25 = every extra quarter. Rating raises the delve's Fragments (+12% each) and rewards (+8% each).
+3	Anchor
 1	Anchor 
 1	Ancient debris. Now THAT'S a find.
 2	And 
@@ -2261,6 +2262,7 @@
 1	At dawn after an Eye night, faint blue script drifts across the clouds for a minute (a tally of the kept that night; atmosphere only).
 1	At the limit the oldest is retired to make room for the new one.
 1	Atbasic
+4	Attack
 1	Attack config multiplier
 10	AttackCooldown
 2	AttackType
@@ -2327,6 +2329,8 @@
 1	Bad lore tooltip file in {}
 1	Badly. Ask me about the insult count.
 1	Banner-boy's right there. I've marked him. You're welcome.
+1	Banshaa.IdleWalk
+1	Banshaa.Scream
 1	Bare hands. Bold.
 1	Bargain\\n
 1	Barioth
@@ -2543,6 +2547,7 @@
 1	Chance that a natural undead spawn carries Helvar's banner (it empowers undead near it and raises more; 0 turns it off).
 2	Charge
 2	ChargeCooldown
+3	Charged
 1	Charger
 1	Charges down a line it marks on the floor.
 1	Chatting again, then. Idle talk is back.
@@ -2869,7 +2874,7 @@
 1	Daylight left: %s. Make it count.
 1	Days after a Fetching begins before another can.
 1	Days of world time for a camp left alone to grow one strength.
-5	Death
+6	Death
 3	DeathBudget
 4	DeathTime
 2	DebrisCycloneCooldownTicks
@@ -3233,6 +3238,7 @@
 1	Floating. Thinking. Mostly floating.
 1	Floor 
 1	Flower
+1	Fly
 4	Flying
 1	Follow
 1	Follow me.
@@ -4246,7 +4252,7 @@
 2	IceSpike
 7	Id
 2	Idl
-15	Idle
+18	Idle
 1	If I had a coin for every time you walked into lava, I'd still have no pockets.
 1	If I had a heart, it'd be doing a thing right now.
 1	If a skeleton says it's fine, it isn't.
@@ -5682,6 +5688,7 @@
 1	Rude. Quiet it is.
 1	Rudolph
 1	Rumour. It's all rumour. And glow.
+2	Run
 1	Run as the server at permission 4, positioned on him: @s is him and ~ ~ ~ is
 2	Run cleared.
 1	Run it in Helvar's hall (no Helvar within 128 blocks).
@@ -5835,13 +5842,14 @@
 1	She's fading.
 1	She's not our enemy. She's owed something.
 1	Shh! Not so loud. He listens for his name.
-1	Shield
+2	Shield
 1	Shielding
 1	Shields in front, archers behind. Classic. Go for the banner.
 1	Shields the foes around it.
 1	Shimmers; blows struck then come back at half.
 1	Shiny! Keep it. No, really. It's yours.
 1	Shiny. I'm shinier, but fine.
+1	Shoot
 1	Shop
 2	Short
 1	Short invulnerable entrance time applied after altar summoning.
@@ -6042,7 +6050,7 @@
 4	StunParticlesActive
 3	SuckedBlocks
 1	Sulking. For now.
-4	Summon
+5	Summon
 3	SummonCooldown
 4	SummonOwner
 6	SummonTicks
@@ -6153,6 +6161,7 @@
 1	Tear down every banner first: the Standard is warded till then. Don't fight on his ground.
 1	Tear down his banners, then the Standard
 2	TelegraphOnly
+1	Teleport
 1	Teleport Miracle Cooldown
 1	Tell me about you: 'my name is ...', 'my favourite food is ...', 'I love building', 'I have a dog named Rex'.
 1	Tell me what to get out of your chests: 'get my sword'.
@@ -6803,7 +6812,8 @@
 3	WON
 3	WakeUpTimer
 3	WakingUp
-1	Walking
+4	Walk
+2	Walking
 2	Wall
 1	Wander
 1	Wander somewhere you haven't been. I'll come.
@@ -7972,7 +7982,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-60	_
+61	_
 1	_%s
 1	_1
 3	_1.png
@@ -8793,7 +8803,7 @@
 1	animations/ei/fgameteor.animation.json
 1	animations/ei/fgmeteorinvocation.animation.json
 1	animations/ei/firegargoyle.animation.json
-1	animations/ei/icesentinelr.animation.json
+2	animations/ei/icesentinelr.animation.json
 1	animations/ei/ishighicespike.animation.json
 1	animations/ei/isicebeamatk.animation.json
 1	animations/ei/ismissileprojectile.animation.json
@@ -9801,6 +9811,7 @@
 1	bannerHealthBonus
 1	bannerNetherMultiplier
 8	banners
+2	banshaa
 1	banshee
 1	banter
 3	bar
@@ -10095,7 +10106,7 @@
 3	birth
 4	bit
 2	bitch
-70	bite
+72	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -10155,7 +10166,7 @@
 1	blinded
 2	blindhustler
 1	blindhustler   3:34
-9	blink
+10	blink
 3	blink_out
 10	blink_strike
 2	blistered_brute
@@ -10729,8 +10740,10 @@
 2	cast_ice_ray_start
 1	cast_light
 4	cast_missiles
+1	cast_shield_loop
+1	cast_shield_start
 5	cast_spikes
-2	cast_spikes_rain
+3	cast_spikes_rain
 1	cast_ultimate
 1	cast_ultimate_end
 4	caster
@@ -10894,7 +10907,7 @@
 3	charge_running
 7	charge_start
 1	chargebiped
-1	charged
+2	charged
 1	chargedbrave
 1	chargedlastofdeepslate
 1	chargequad
@@ -10904,7 +10917,7 @@
 22	charred
 3	charred_knight
 3	charred_revenant
-2	chase
+3	chase
 1	chaseSpeed
 1	chaseUntil
 1	chat
@@ -11109,7 +11122,7 @@
 2	clash_detonation
 4	class_
 2	classes
-6	claw
+7	claw
 1	claw,slash,double_slash,buzz_saw,twister,flying_saw,lazer,shotgun,roar
 1	claw,swipe,rend,wing_sweep,fire_breath,roar_slam
 2	claw_lunge
@@ -11291,6 +11304,7 @@
 1	cooldowns
 1	cooled
 1	cooled down
+4	cooling
 1	coopCountCreativePlayers
 1	coopDamageMultiplierPerPlayer
 1	coopHealthMultiplierPerPlayer
@@ -11300,6 +11314,7 @@
 1	coords
 6	copper
 3	copper_monstrosity
+2	copper_reanimate
 2	coppersmith
 1	copy
 1	copy_paste
@@ -12107,6 +12122,7 @@
 3	disarm
 1	disble
 1	discVisualizer
+5	discharge
 5	disco
 1	discombobulated
 1	disengage
@@ -12363,6 +12379,7 @@
 1	dragonritual
 1	dragonwake
 1	dragonwings
+4	drained
 5	draugr
 1	draugr_
 1	draugr_ambient_1
@@ -13843,6 +13860,7 @@
 16	forearmleft
 16	forearmright
 1	forecast
+2	foresee
 4	forest
 2	forever
 1	forge
@@ -13948,6 +13966,7 @@
 2	frost_bolt
 1	frost_charge
 1	frost_mote_particle
+2	frost_seer
 2	frost_sentinel
 1	frost_spell_3
 1	frost_spike_break
@@ -14234,7 +14253,7 @@
 1	geo/ei/fgameteor.geo.json
 1	geo/ei/fgmeteorinvocation.geo.json
 1	geo/ei/firegargoyle.geo.json
-1	geo/ei/icesentinelr.geo.json
+2	geo/ei/icesentinelr.geo.json
 1	geo/ei/ishighicespike.geo.json
 1	geo/ei/isicebeamatk.geo.json
 1	geo/ei/ismissileprojectile.geo.json
@@ -14362,6 +14381,7 @@
 1	gg
 1	gg nice pog poggers clutch yay woo sheesh lets
 1	ghast ghasts blaze blazes piglin piglins
+2	ghastly_general
 2	ghost
 1	ghost_health
 1	ghostie
@@ -14970,7 +14990,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-692	groidcinematics
+693	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -15346,7 +15366,7 @@
 1	grumpzilla_e
 1	gtfo
 1	gtg
-33	guard
+35	guard
 1	guard_charred
 1	guard_knight
 1	guard_walk
@@ -15652,7 +15672,7 @@
 1	heart_of_the_sea
 1	heart_of_the_wraith
 2	hearts
-6	heat
+8	heat
 1	heatCoolPerMinute
 1	heatKindred
 1	heatPerKill
@@ -16292,12 +16312,13 @@
 63	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
+1	iddle
 1	idems
 1	identify that
 1	identify this item
 3	idiot
 1	idk
-205	idle
+208	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
@@ -17344,7 +17365,7 @@
 3	lean
 2	lean_in
 2	lean_out
-40	leap
+43	leap
 1	leaping_to_ceiling
 2	learn
 1	learnSkill
@@ -18207,6 +18228,7 @@
 1	magma_gargoyle_ball
 1	magma_surge
 1	magma_tide
+2	magma_watcher
 2	magma_wave
 1	magmabeangargoyleatktexture
 1	magmagargoyleballtexture
@@ -18403,6 +18425,7 @@
 1	mb02
 6	mb_
 1	mb_copper
+1	mb_draugr
 1	mb_dwarven_arrow
 1	mb_dwarven_centurion
 1	mb_dwarven_sphere
@@ -18493,15 +18516,15 @@
 4	melee
 1	melee builds, since the body is about 335 blocks long and passes
 1	melee_combo
-1	melee_double_spin
-1	melee_double_spin_end
-1	melee_double_spin_start
+2	melee_double_spin
+2	melee_double_spin_end
+2	melee_double_spin_start
 2	melee_hammer_down
 3	melee_left
 1	melee_left_swing
 3	melee_right
-1	melee_right_swing
-1	melee_stomp
+2	melee_right_swing
+2	melee_stomp
 7	melkor
 2	melkor_clock
 2	melkor_fire_pillar
@@ -20525,6 +20548,7 @@
 3	prismRainTimer
 1	prism_summon
 2	prison
+1	prison_sentinel
 2	prisoners
 1	pro
 1	proc
@@ -21647,7 +21671,7 @@
 2	scratch
 1	scratch,sting,spin,cloud,roar
 2	scratch_combo
-5	scream
+7	scream
 1	scream/leaf_126_effects_0
 3	scream/leaf_12_effects_0
 1	screen 
@@ -21813,6 +21837,7 @@
 1	several
 1	several body segments, which is easy to do up close and with sweeping
 2	severing_steps
+2	shackled
 1	shaddup
 9	shade
 1	shaded
@@ -21860,7 +21885,7 @@
 1	shelterer
 1	sheltervenom
 1	shes
-11	shield
+12	shield
 2	shield_bash
 2	shield_cast
 2	shield_idle
@@ -21874,12 +21899,13 @@
 1	shit
 1	shitty
 7	shock
+2	shock_cube
 1	shocked
 9	shockwave
 1	shockwave_ring_particle
 1	shoes
 1	shoo
-26	shoot
+27	shoot
 9	shootDelay
 3	shoot_1
 2	shoot_2
@@ -22067,7 +22093,7 @@
 3	sl_attack_triple
 3	sl_block_spin2
 2	slab_flip
-32	slam
+33	slam
 1	slam_charge
 13	slam_down
 2	slam_down/leaf_13_effects_0
@@ -22078,7 +22104,7 @@
 3	slam_down_tp_in_and_away
 4	slam_raise
 3	slap
-20	slash
+22	slash
 5	slashTimer
 6	slash_1
 6	slash_2
@@ -22345,6 +22371,7 @@
 1	snowball
 1	snowflake_hand_particle
 1	snowflake_particle
+2	snowflake_spider
 5	so
 1	so (?:cute|smart|helpful|cool)
 1	so adding one to the list above is enough on its own.
@@ -22682,17 +22709,18 @@
 4	spider_queen
 7	spike
 1	spike_line
+1	spikes
 1	spikes1
 1	spikes2
 1	spikes3
 1	spikes4
-35	spin
+37	spin
 1	spinAttackCooldown
 1	spin_
 2	spin_cleave
-2	spin_end
+4	spin_end
 2	spin_loop
-3	spin_start
+4	spin_start
 2	spin_x
 2	spin_y
 2	spin_z
@@ -22891,7 +22919,7 @@
 1	stinky_repelled_hostiles
 1	stir
 2	stock me up
-57	stomp
+58	stomp
 1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
@@ -23037,7 +23065,7 @@
 1	sugar_cane
 2	sulfur_shellback
 1	sum
-39	summon
+41	summon
 10	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
@@ -23202,7 +23230,7 @@
 3	swim_idle
 2	swiming
 1	swimming
-7	swing
+8	swing
 1	swing frame 
 1	swing,roar,fling,ferral,bellow,beat,punch,charge
 3	swing1
@@ -23754,6 +23782,7 @@
 1	textures/ei/entities/fgafiretornadotexture.png
 1	textures/ei/entities/firegargoylebosstextureemissive.png
 1	textures/ei/entities/icesentinelbossshieldtextu.png
+1	textures/ei/entities/icesentinelbosstextu.png
 1	textures/ei/entities/icesentinelbosstextuemissive.png
 1	textures/ei/entities/isicebeamtextureemissive.png
 1	textures/ei/entities/ismissileprojectiletextureemissive.png
@@ -24528,7 +24557,7 @@
 1	totems
 1	toten
 1	totum
-1	touch
+2	touch
 2	toughness
 6	tower
 2	tower_attack
@@ -25175,7 +25204,7 @@
 2	venom
 1	venom_shield
 1	venomous
-9	vent
+12	vent
 2	vent_fog
 1	verbs
 1	verbs_%s_%d.png
@@ -25329,7 +25358,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-85	walk
+86	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -26247,6 +26276,7 @@
 17	y
 3	yRot
 4	ya
+2	yank
 1	yapping
 1	yass
 5	yaw

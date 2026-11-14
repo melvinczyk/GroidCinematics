@@ -21,7 +21,11 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
     private final float scale;
 
     public KinRenderer(EntityRendererProvider.Context ctx, String id, float scale, float shadow, boolean glow) {
-        super(ctx, new Model<>(id));
+        this(ctx, new Model<>(id), scale, shadow, glow);
+    }
+
+    private KinRenderer(EntityRendererProvider.Context ctx, Model<T> model, float scale, float shadow, boolean glow) {
+        super(ctx, model);
         this.scale = scale;
         shadowRadius = shadow;
         if (glow) addRenderLayer(new AutoGlowingGeoLayer<>(this));
@@ -38,6 +42,9 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
 
     @Override
     public net.minecraft.client.renderer.RenderType getRenderType(T animatable, ResourceLocation texture, MultiBufferSource buffers, float partialTick) {
+        if (animatable instanceof com.groid.cinematics.memory.delve.kin.PrisonSentinel || animatable instanceof com.groid.cinematics.memory.delve.kin.Banshaa
+                || animatable instanceof com.groid.cinematics.memory.delve.kin.Shackled || animatable instanceof com.groid.cinematics.memory.delve.kin.ShockCube)
+            return net.minecraft.client.renderer.RenderType.entityTranslucent(texture);
         if (animatable instanceof com.groid.cinematics.memory.delve.kin.NuclearSlime) return net.minecraft.client.renderer.RenderType.entityTranslucent(texture);
         return super.getRenderType(animatable, texture, buffers, partialTick);
     }
@@ -47,6 +54,7 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
                           float partialTick, int light, int overlay, float r, float g, float b, float a) {
         if (e instanceof Hollowmaw h) model.getBone("bodyfed1").ifPresent(bone -> bone.setHidden(h.meals() == 0));
         if (e instanceof com.groid.cinematics.memory.delve.kin.SarcophagusBearer sb) model.getBone("lid").ifPresent(bone -> bone.setHidden(!sb.hasLid()));
+        if (e instanceof com.groid.cinematics.memory.delve.kin.PrisonSentinel ps) model.getBone("Shield").ifPresent(bone -> bone.setHidden(!ps.shielded()));
         if (e instanceof com.groid.cinematics.memory.delve.kin.ObserverArray oa) {
             model.getBone("eye_r").ifPresent(bone -> bone.setHidden(oa.eyes() < 3));
             model.getBone("eye_l").ifPresent(bone -> bone.setHidden(oa.eyes() < 2));
@@ -65,9 +73,15 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         private final ResourceLocation geo, anim, tex;
 
         Model(String id) {
-            geo = GroidCinematics.id("geo/delve/" + id + ".geo.json");
-            anim = GroidCinematics.id("animations/delve/" + id + ".animation.json");
-            tex = GroidCinematics.id("textures/entity/delve/" + id + ".png");
+            this(GroidCinematics.id("geo/delve/" + id + ".geo.json"), GroidCinematics.id("animations/delve/" + id + ".animation.json"),
+                    GroidCinematics.id("textures/entity/delve/" + id + ".png"));
+        }
+
+        /** A model shipped elsewhere in our assets (the Prison Sentinel: the Memory Hall's Ice Sentinel port). */
+        Model(ResourceLocation geo, ResourceLocation anim, ResourceLocation tex) {
+            this.geo = geo;
+            this.anim = anim;
+            this.tex = tex;
         }
 
         @Override
@@ -77,6 +91,10 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
 
         @Override
         public ResourceLocation getTextureResource(T a) {
+            if (a instanceof com.groid.cinematics.memory.delve.kin.ShockCube sc && sc.charged()) {             // its own four crackle frames, cycling
+                int f = (int) ((((net.minecraft.world.entity.Entity) a).tickCount / 2) % 4);
+                if (f > 0) return new ResourceLocation(tex.getNamespace(), tex.getPath().replace(".png", "_" + f + ".png"));
+            }
             if (a instanceof com.groid.cinematics.memory.delve.kin.PatinaWarden w && w.stage() > 0)        // its plates' weathering stage
                 return new ResourceLocation(tex.getNamespace(), tex.getPath().replace(".png", "_" + w.stage() + ".png"));
             return tex;
@@ -120,6 +138,16 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         e.registerEntityRenderer(KinFoes.OBSERVER_ARRAY.get(), c -> new KinRenderer<>(c, "observer_array", 3.0f, 1.4f, true));
         e.registerEntityRenderer(KinFoes.FALLOUT_FLY.get(), c -> new KinRenderer<>(c, "fallout_fly", 1.6f, 0.3f, true));
         e.registerEntityRenderer(KinFoes.SULFUR_SHELLBACK.get(), c -> new KinRenderer<>(c, "sulfur_shellback", 1.0f, 0.7f, true));
+        e.registerEntityRenderer(KinFoes.COPPER_REANIMATE.get(), c -> new KinRenderer<>(c, "copper_reanimate", 0.8f, 1.0f, true));
+        e.registerEntityRenderer(KinFoes.BANSHAA.get(), c -> new KinRenderer<>(c, "banshaa", 0.9f, 0.5f, false));
+        e.registerEntityRenderer(KinFoes.SHACKLED.get(), c -> new KinRenderer<>(c, "shackled", 1.0f, 0.4f, false));
+        e.registerEntityRenderer(KinFoes.FROST_SEER.get(), c -> new KinRenderer<>(c, "frost_seer", 0.95f, 0.5f, true));
+        e.registerEntityRenderer(KinFoes.SNOWFLAKE_SPIDER.get(), c -> new KinRenderer<>(c, "snowflake_spider", 0.9f, 0.4f, true));
+        e.registerEntityRenderer(KinFoes.GHASTLY_GENERAL.get(), c -> new KinRenderer<>(c, "ghastly_general", 1.1f, 0.6f, true));
+        e.registerEntityRenderer(KinFoes.MAGMA_WATCHER.get(), c -> new KinRenderer<>(c, "magma_watcher", 0.9f, 1.0f, true));
+        e.registerEntityRenderer(KinFoes.SHOCK_CUBE.get(), c -> new KinRenderer<>(c, "shock_cube", 0.9f, 0.4f, false));
+        e.registerEntityRenderer(KinFoes.PRISON_SENTINEL.get(), c -> new KinRenderer<>(c, new Model<>(GroidCinematics.id("geo/ei/icesentinelr.geo.json"),
+                GroidCinematics.id("animations/ei/icesentinelr.animation.json"), GroidCinematics.id("textures/ei/entities/icesentinelbosstextu.png")), 0.55f, 1.2f, false));
         e.registerEntityRenderer(KinFoes.FALLOUT_INCARNATION.get(), c -> new KinRenderer<>(c, "fallout_incarnation", 0.9f, 1.2f, true));
     }
 }

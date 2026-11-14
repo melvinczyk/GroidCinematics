@@ -1419,6 +1419,50 @@
       ]
     },
     {
+      "id": "frozen_sentinel",
+      "name": "Prison Sentinel",
+      "title": "The Gaol's Last Warden",
+      "entity": "groidcinematics:prison_sentinel",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It rains ice.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "draugr_ghastly_general",
+      "name": "Ghastly General",
+      "title": "Commander of the Barrow",
+      "entity": "groidcinematics:ghastly_general",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "He calls his guard.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "keep_warden_old",
       "name": "The Keep's Warden",
       "title": "Blind, and Listening",
@@ -3502,11 +3546,13 @@
       "element": "frost",
       "minibosses": [
         "rime_executioner",
-        "frozen_mutant"
+        "frozen_mutant",
+        "frozen_sentinel"
       ],
       "guardians": [
         "rime_executioner",
-        "frozen_mutant"
+        "frozen_mutant",
+        "frozen_sentinel"
       ],
       "bosses": [
         "frost_sentinel",
@@ -5965,7 +6011,8 @@
         "draugr_jarl",
         "draugr_wraith_lord",
         "draugr_frost_volva",
-        "draugr_skull_herald"
+        "draugr_skull_herald",
+        "draugr_ghastly_general"
       ],
       "guardians": [
         "barrow_aptrgangr",

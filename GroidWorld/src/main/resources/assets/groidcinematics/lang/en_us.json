@@ -2983,5 +2983,14 @@
   "entity.groidcinematics.repulsor": "Repulsor",
   "entity.groidcinematics.lodestone_shulker": "Lodestone Shulker",
   "entity.groidcinematics.ferrous_hound": "Ferrous Hound",
-  "entity.groidcinematics.observer_array": "Observer Array"
+  "entity.groidcinematics.observer_array": "Observer Array",
+  "entity.groidcinematics.copper_reanimate": "Copper Reanimate",
+  "entity.groidcinematics.banshaa": "Banshaa",
+  "entity.groidcinematics.shackled": "Shackled",
+  "entity.groidcinematics.frost_seer": "Frost Seer",
+  "entity.groidcinematics.snowflake_spider": "Snowflake Spider",
+  "entity.groidcinematics.prison_sentinel": "Prison Sentinel",
+  "entity.groidcinematics.ghastly_general": "Ghastly General",
+  "entity.groidcinematics.magma_watcher": "Magma Watcher",
+  "entity.groidcinematics.shock_cube": "Shock Cube"
 }
