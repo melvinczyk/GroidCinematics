@@ -93,7 +93,7 @@ public final class Plan {
             if (best >= 0) kind[best] = RoomKind.NEMESIS;
         }
         // a miniboss in one of the set's arenas: now and then on the first floor, every floor after; the furthest one on the way on
-        if (floor > 0 || r.nextBoolean())
+        if (floor > 0 || r.nextInt(3) != 0)
             for (int k = way.size() - 1; k >= way.size() / 2; k--) {
                 int i = way.get(k);
                 if (kind[i] == null && allowed.get(i).contains(RoomKind.MINIBOSS)) {
@@ -239,7 +239,7 @@ public final class Plan {
             case AMBUSH -> r.nextBoolean() ? Reward.BOON_RARE : Reward.FRAGMENTS;
             case COMBAT -> {
                 int x = r.nextInt(20);
-                yield x < 8 ? Reward.BOON : x < 13 ? Reward.FRAGMENTS : x < 16 ? Reward.HEAL : x < 18 ? Reward.VITALITY : Reward.RELIC;
+                yield x < 7 ? Reward.BOON : x < 11 ? Reward.FRAGMENTS : x < 14 ? Reward.HEAL : x < 16 ? Reward.VITALITY : x < 17 ? Reward.RELIC : Reward.GEAR;
             }
             default -> Reward.NONE;
         };

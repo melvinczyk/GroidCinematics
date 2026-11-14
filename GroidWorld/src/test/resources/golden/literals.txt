@@ -597,6 +597,7 @@
 1	 near 
 1	 near you.
 1	 nearly full.
+1	 needs a 
 1	 netherman:nether_spawner
 1	 never started
 1	 never touched you. I'd clap.
@@ -629,6 +630,8 @@
 1	 online, none near you.
 1	 online. Near you: 
 1	 open
+1	 or better) and right-click the altar.
+1	 orb or better.
 1	 orig
 2	 other
 1	 other chest
@@ -1239,7 +1242,7 @@
 1	-8
 1	-=
 2	->
-171	.
+173	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1731,6 +1734,7 @@
 1	: hands drawn by Player Animator 
 1	: health (
 2	: history sampler not allocated 
+1	: hold a memory orb (
 1	: in a delve
 1	: in the overworld, alive
 1	: its arena is cleared (
@@ -1830,7 +1834,7 @@
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
 1	><
-47	?
+48	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 6	???
@@ -3320,7 +3324,7 @@
 1	Gamma
 1	Gapples? Fine, but not near him. He takes the gold right back.
 2	GauntletVisualOnly
-1	Gear
+2	Gear
 1	Gear up. I'll help from behind, being useless.
 1	Gem-fed beasts roam the far-out lands (past the orb distances), each in its own habitat. docs/proposals/BEAST_ECOLOGY.md.
 1	General
@@ -5707,6 +5711,7 @@
 1	Right-Click
 1	Right-Click in Offhand: Unleash Flame Wave
 1	Right-click
+1	Right-click an altar with a memory orb to challenge its boss
 1	Right.
 1	Right. Back where I found it.
 1	Right. Carry on.
@@ -6076,6 +6081,8 @@
 3	Stay unwritten.
 1	Steel: Leaping Ruin
 1	Steel: Rending Fissure
+1	Step onto the altar to begin the fight with 
+1	Step onto the altar to begin the fight.
 1	Steps through the air to your back.
 1	Still ahead of you, among the 
 1	Still annoyed. Still here. Figure that out.
@@ -6598,6 +6605,7 @@
 1	The most health the boss can lose inside one window, however many blows land. 0 = no limit.
 1	The ones who keep the great beasts' lairs.
 1	The opening is already playing (/groid scene stop).
+1	The orb lies on the altar. Step onto it to begin the fight with 
 1	The pack's miniboss list is empty. The full bosses are a different matter.
 1	The perilous way
 1	The player count is taken once, when he is summoned. At 1.5 with a
@@ -6677,6 +6685,7 @@
 1	They're glowing now. You're welcome.
 4	Thickness
 1	Third move
+1	This altar is sealed.
 1	This boss's caps are on. Off: it takes whatever it is dealt.
 1	This is %1$s: a %2$s. You're at y %3$d, looking %4$s.
 1	This is a long one. Back off and heal if you need to; it isn't going anywhere.
@@ -7704,6 +7713,7 @@
 1	[delve] floor {} of {}: {} rooms ({})
 1	[delve] gave back {}'s skill tree: {} skills, {} points ({} gone from the tree, refunded)
 1	[delve] gear pool: {} items from the mods that are loaded
+1	[delve] grand room {} ({}): {} candle lights
 1	[delve] held {}'s skill tree: {} skills, {} points
 1	[delve] no boss could be made for {}; the run is called off and the orb given back
 1	[delve] no clear ground for {} near {}
@@ -8370,6 +8380,7 @@
 1	abyss_watcher_spawn_egg
 3	abyss_watcher_to_running
 2	abyssal
+1	abyssal_chasm_music
 2	abyssal_corrupter
 1	abyssal_corrupter_spawn_egg
 3	abyssal_summoning_altar
@@ -9244,7 +9255,7 @@
 2	archaicPhase
 2	archaicRaidAlive
 2	archaicRaidTotal
-6	archaion
+7	archaion
 1	archaion Path: [length=
 1	archaion/ancient_keep/main_path
 1	archaion/arena_mainhall
@@ -9474,7 +9485,7 @@
 2	asshole
 2	assists
 1	assume
-5	asterion
+6	asterion
 1	asterion/
 1	asterion:minotaur
 1	asterion:minotaur_axe
@@ -11672,7 +11683,7 @@
 1	coopScaling
 2	coordinates
 1	coords
-6	copper
+7	copper
 3	copper_monstrosity
 2	copper_reanimate
 2	coppersmith
@@ -12801,7 +12812,7 @@
 1	drake_shatter
 1	drake_sting
 1	drake_stream
-4	draugr
+5	draugr
 1	draugr_
 1	draugr_ambient_1
 1	draugr_ambient_2
@@ -12961,7 +12972,7 @@
 1	dwarven_spider_mining
 1	dwarven_spider_summoning_staff
 1	dwarven_spider_walk
-4	dwemer
+5	dwemer
 1	dwemer_
 1	dwemer_axe
 1	dwemer_dagger
@@ -14323,6 +14334,7 @@
 1	forlorn_hollows_ambience
 1	forlorn_hollows_ambience_additions
 1	forlorn_hollows_ambience_mood
+1	forlorn_hollows_music
 1	form>~churn
 1	form>~spin
 3	format
@@ -14444,7 +14456,7 @@
 1	frostmaw
 1	frostvein
 1	froze
-3	frozen
+4	frozen
 1	fuck
 1	fuck off
 1	fuckin
@@ -18589,10 +18601,11 @@
 2	magma_wave
 1	magmabeangargoyleatktexture
 1	magmagargoyleballtexture
-3	magnetic
+4	magnetic
 1	magnetic_caves_ambience
 1	magnetic_caves_ambience_additions
 1	magnetic_caves_ambience_mood
+1	magnetic_caves_music
 3	magnetic_ring2
 2	magnetic_ring3
 2	magnitude
@@ -19605,9 +19618,18 @@
 1	mushroom_cloud_pink_glow
 1	music
 2	music.
+1	music.blizzard_theme
 1	music.helvar
 1	music.helvar.calm
 1	music.helvar.war
+1	music.ice_maze_theme
+2	music.nether.basalt_deltas
+1	music.nether.crimson_forest
+1	music.nether.nether_wastes
+1	music.nether.soul_sand_valley
+1	music.nether.soul_sand_valley.black_ice_glaciers
+1	music.nether.vent_mire
+2	music.nether.warped_forest
 1	music.paimon.one
 1	music.paimon.two
 2	musicPhase
@@ -20966,6 +20988,7 @@
 1	prices and rerolls cost a third more
 1	primal_magma
 1	primary
+1	primordial_caves_music
 1	printProgress
 1	printRealtime
 1	printSpecial
@@ -22004,7 +22027,7 @@
 3	salvo
 1	sample
 1	samurai
-8	sanctum
+9	sanctum
 2	sanctumEnvoyChanceMultiplier
 2	sanctumEnvoyCooldownMinutes
 1	sanctums
@@ -23404,7 +23427,7 @@
 2	stone_bricks
 4	stone_crack
 2	stone_hoe
-2	stone_labyrinth
+3	stone_labyrinth
 1	stone_pickaxe
 1	stone_shovel
 2	stone_sword
@@ -24939,7 +24962,7 @@
 2	token_type_ids
 3	told
 2	toll
-3	tomb
+4	tomb
 1	tomb_guard
 1	tomb_mummy
 2	tomorrow
@@ -25034,10 +25057,11 @@
 6	tower
 2	tower_attack
 1	town
-3	toxic
+4	toxic
 1	toxic_caves_ambience
 1	toxic_caves_ambience_additions
 1	toxic_caves_ambience_mood
+1	toxic_caves_music
 2	tp 
 1	tp @e[tag=fxcam,limit=1] %.2f %.2f %.2f facing %.2f %.2f %.2f
 1	tp @e[type=alexscaves:luxtructosaurus,limit=1] 

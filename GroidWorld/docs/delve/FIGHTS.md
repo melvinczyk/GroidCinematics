@@ -164,3 +164,10 @@ inside one, and must come back exactly when the player leaves. Code: `memory/del
 `libs/ItemProductionLib-1.20.1-1.0.2b-all.jar`, copied from the pack's `mods/`): learns six attribute skills, then three times enters a delve
 (checks: held, no skills, no points, every attribute at its unskilled value) and leaves it, by abandoning, by logging out and by dying (checks: the
 same skills, the same points, every attribute back to the exact value). `grep "\[memory-test\]" GroidWorld/run/logs/latest.log`.
+
+## 0.246.0 (2026-11-14): gear supply, secrets, hoards, twists
+
+- **Gear audit.** Free gear picks (take one of weapon, armour, curio) came from the guardian, a miniboss (half the first floors), a rare find and a sealed cache; elites paid only a boon or relic. Now an **elite also pays a gear pick**, a plain fight room pays **Gear** one time in twenty (door label "Gear"), and a first-floor miniboss is two in three. `EconomySimTest.everyFloorPaysEnoughGearPicks` holds at least one plan pick a floor.
+- **Secrets.** A third of ordinary rooms hide a cache in their furthest corner (`Delve.secretCorner`); every secret shimmers (enchant motes, a chime close) from 18 blocks and rises when stood within five. Grand rooms hide two or three of their seven finds the same way (`Delve.hunt`).
+- **The hoard.** Take every find of a grand room, hidden ones too, and a major find rises on its highest ground (a toast sound).
+- **Twists** (`Fight.Twist`; combat, elite and ambush rooms of purge, hunt, hold or nest, 3 in 10 before depth 6, 6 in 10 after): BLOODLUST (second wave lands: every foe rages 12 s), LAST STAND (the last two foes go fast, hard and glowing), SIEGE (two foes left: a second smaller pack arrives with a horn).

@@ -1637,7 +1637,8 @@ public final class Delve {
         }
         switch (c.reward) {
             case BOON -> draft(p, c, 0, () -> c.cleared = true);
-            case BOON_RARE -> draft(p, c, 1, () -> c.cleared = true);
+            case BOON_RARE -> draft(p, c, 1, c.kind == RoomKind.ELITE ? () -> gearPick(p, c, RunLoot.Source.ELITE, () -> c.cleared = true) : () -> c.cleared = true);
+            case GEAR -> gearPick(p, c, RunLoot.Source.ELITE, () -> c.cleared = true);
             case FRAGMENTS -> award(10 + depth(), p.position());
             case HEAL -> {
                 p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + p.getMaxHealth() * 0.4f * Pact.healMult(pact)));
@@ -2224,7 +2225,11 @@ public final class Delve {
     // ---- what a room holds besides its fight (docs/delve/GRAND_ROOMS.md): finds and hazards, data markers its builder set ----
 
     /** A find waiting to be seen: it rises when the player comes near. */
-    private record Secret(BlockPos at, Shrines.Tier tier) {}
+    private record Secret(BlockPos at, Shrines.Tier tier, @Nullable Runnable taken) {
+        Secret(BlockPos at, Shrines.Tier tier) {
+            this(at, tier, null);
+        }
+    }
 
     /** A place that hurts to stand in, shown all the time so it is never a surprise. */
     private record Hazard(BlockPos at, String kind, int r) {}
@@ -2264,6 +2269,15 @@ public final class Delve {
         c.visitedHazards = true;
         if (finds) c.events.removeIf(m -> m.kind().equals("find"));
         if (finds && c.grand() && !c.hunted && c.kind != RoomKind.BOSS) hunt(c);
+        if (finds && !c.grand() && !c.hunted && c.idx > 1 && c.kind != RoomKind.BOSS && c.kind != RoomKind.GUARDIAN && c.low.size() >= 30 && rnd.nextInt(100) < 35) secretCorner(c);
+    }
+
+    /** An ordinary room's hidden cache (a third of them): in the corner furthest from its centre; it shimmers when you come near and rises when you stand on it. */
+    private void secretCorner(Floor.Chamber c) {
+        c.hunted = true;
+        BlockPos far = c.low.get(0);
+        for (BlockPos b : c.low) if (b.distSqr(c.center) > far.distSqr(c.center)) far = b;
+        secrets.add(new Secret(far, rnd.nextInt(10) < 3 ? Shrines.Tier.RARE : Shrines.Tier.UNCOMMON));
     }
 
     /**
@@ -2275,7 +2289,7 @@ public final class Delve {
         List<BlockPos> cells = new ArrayList<>(c.low);
         cells.addAll(c.high);
         if (cells.size() < 20) return;
-        Shrines.Tier[] tiers = {Shrines.Tier.UNCOMMON, Shrines.Tier.RARE, Shrines.Tier.UNCOMMON, Shrines.Tier.COMMON, Shrines.Tier.COMMON, Shrines.Tier.UNCOMMON};
+        Shrines.Tier[] tiers = {Shrines.Tier.UNCOMMON, Shrines.Tier.RARE, Shrines.Tier.UNCOMMON, Shrines.Tier.UNCOMMON, Shrines.Tier.RARE, Shrines.Tier.UNCOMMON, Shrines.Tier.COMMON};
         List<BlockPos> out = new ArrayList<>();
         BlockPos first = cells.get(0);
         for (BlockPos b : cells) if (b.distSqr(c.center) > first.distSqr(c.center)) first = b;
@@ -2291,17 +2305,37 @@ public final class Delve {
             if (best == null || bd < 14 * 14) break;
             out.add(best);
         }
-        for (int i = 0; i < out.size(); i++) find(out.get(i), tiers[i]);
+        // the hoard: every find of the room taken (the hidden ones too) raises a major find on its high ground
+        int[] left = {out.size()};
+        BlockPos top = cells.get(0);
+        for (BlockPos b : cells) if (b.getY() > top.getY()) top = b;
+        BlockPos hoard = top;
+        Runnable taken = () -> {
+            if (--left[0] > 0) return;
+            level.playSound(null, hoard, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1.5f, 1f);
+            find(hoard, Shrines.Tier.MAJOR);
+        };
+        for (int i = 0; i < out.size(); i++) {
+            if (i >= 3 && i % 2 == 1) secrets.add(new Secret(out.get(i), tiers[i], taken));     // two or three of them lie hidden: they shimmer when you are near
+            else find(out.get(i), tiers[i], taken);
+        }
     }
 
     /** A hidden find rises when the player is within five blocks of it, with a sound that turns the head. */
     private void secrets(ServerPlayer p) {
         for (var it = secrets.iterator(); it.hasNext(); ) {
             Secret s = it.next();
-            if (s.at().distSqr(p.blockPosition()) > 25) continue;
+            double d2 = s.at().distSqr(p.blockPosition());
+            if (d2 > 25) {
+                if (d2 < 18 * 18 && age % 20 == 0) {                                          // a shimmer a careful eye catches
+                    level.sendParticles(ParticleTypes.ENCHANT, s.at().getX() + 0.5, s.at().getY() + 0.8, s.at().getZ() + 0.5, 6, 0.4, 0.5, 0.4, 0.3);
+                    if (d2 < 10 * 10) level.playSound(null, s.at(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.4f, 0.6f);
+                }
+                continue;
+            }
             it.remove();
             level.playSound(null, s.at(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.5f, 0.5f);
-            find(s.at(), s.tier());
+            find(s.at(), s.tier(), s.taken());
             if (!secretKeyGiven && floor.rooms.stream().anyMatch(c -> c.kind == RoomKind.TREASURE && !c.cleared)) {   // the first secret of a floor with a vault keeps its key
                 secretKeyGiven = true;
                 dropKey(Vec3.atCenterOf(s.at()).add(0, 0.5, 0));
@@ -2314,6 +2348,10 @@ public final class Delve {
      * Fragments are dropped as orbs where it stands (the pickup sound tells how much).
      */
     private void find(BlockPos at, Shrines.Tier t) {
+        find(at, t, null);
+    }
+
+    private void find(BlockPos at, Shrines.Tier t, @Nullable Runnable taken) {
         int g = ++groups;
         ItemStack icon = switch (t) {
             case COMMON, CHOICE -> DelveItems.fragment(3);
@@ -2343,6 +2381,7 @@ public final class Delve {
                     draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.VAULT, () -> { }));
                 }
             }
+            if (taken != null) taken.run();
             return true;
         });
     }
